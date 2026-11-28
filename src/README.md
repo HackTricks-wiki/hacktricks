@@ -34,7 +34,7 @@ export HT_LANG="master" # Leave master for English
 docker run -d --rm --platform linux/amd64 -p 3337:3000 --name hacktricks -v $(pwd)/hacktricks:/app ghcr.io/hacktricks-wiki/hacktricks-cloud/translator-image bash -c "mkdir -p ~/.ssh && ssh-keyscan -H github.com >> ~/.ssh/known_hosts && cd /app && git config --global --add safe.directory /app && git checkout $HT_LANG && git pull && MDBOOK_PREPROCESSOR__HACKTRICKS__ENV=dev mdbook serve --hostname 0.0.0.0"
 ```
 
-HackTricks のローカルコピーは、5分以内に [http://localhost:3337](http://localhost:3337) で利用可能になります（書籍のビルドが必要なので、しばらくお待ちください）。
+HackTricks のローカルコピーは、5分以内に **[http://localhost:3337](http://localhost:3337) で利用可能になります**（書籍のビルドが必要なので、しばらくお待ちください）。
 
 または、Docker Compose がある場合は、リポジトリのルートから以下を実行してください。
 
