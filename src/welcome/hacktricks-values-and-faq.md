@@ -144,8 +144,8 @@ Hierdie lisensie verleen geen handelsmerk- of handelsnaamregte met betrekking to
 
 ## References
 
-- [1] [HackTricks-wiki/hacktricks — GitHub repository](https://github.com/HackTricks-wiki/hacktricks)
-- [2] [HackTricks-wiki/hacktricks-cloud — GitHub repository](https://github.com/HackTricks-wiki/hacktricks-cloud)
+- [1] [HackTricks-wiki/hacktricks — GitHub-bewaarplek](https://github.com/HackTricks-wiki/hacktricks)
+- [2] [HackTricks-wiki/hacktricks-cloud — GitHub-bewaarplek](https://github.com/HackTricks-wiki/hacktricks-cloud)
 - [3] [GitHub Sponsors — Carlos Polop](https://github.com/sponsors/carlospolop)
 - [4] [HackTricks-lisensie](https://github.com/HackTricks-wiki/hacktricks/blob/master/src/LICENSE.md)
 - [5] [Creative Commons CC BY-NC 4.0-akte](https://creativecommons.org/licenses/by-nc/4.0/)
