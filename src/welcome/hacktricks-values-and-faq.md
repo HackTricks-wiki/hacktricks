@@ -37,8 +37,8 @@
 
 你可以通过向相应的 GitHub 仓库提交 **pull request**，与社区**分享新的技巧，或修复**你在书中发现的 bug。<sup>[[1]](#references)[[2]](#references)</sup>
 
-- [HackTricks repository](https://github.com/HackTricks-wiki/hacktricks)
-- [HackTricks Cloud repository](https://github.com/HackTricks-wiki/hacktricks-cloud)
+- [HackTricks 仓库](https://github.com/HackTricks-wiki/hacktricks)
+- [HackTricks Cloud 仓库](https://github.com/HackTricks-wiki/hacktricks-cloud)
 
 > [!TIP]
 >
