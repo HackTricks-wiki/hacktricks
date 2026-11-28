@@ -61,6 +61,10 @@ on:
         description: "Rebuild and publish only the existing Values and FAQ page for the selected languages"
         type: boolean
         default: false
+      welcome_only:
+        description: "Publish the existing Author, Cookies Policy, and Values and FAQ pages"
+        type: boolean
+        default: false
       files:
         description: "Optional comma-separated src/*.md paths to retry in addition to the language backlog"
         required: false
@@ -89,7 +93,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 78731db73336d0f6c6e7983230aa003fd1b55443
+  SHARED_TRANSLATOR_REF: f58e6f1426653661a23527b2734f1218a7bbd8d7
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -265,7 +269,7 @@ jobs:
       - id: select
         env:
           ONLY_LANGUAGE: ${{ inputs.only_language }}
-          STATIC_ONLY: ${{ inputs.landing_only || inputs.faq_only }}
+          STATIC_ONLY: ${{ inputs.landing_only || inputs.faq_only || inputs.welcome_only }}
         run: |
           if [[ "$STATIC_ONLY" == true && -z "$ONLY_LANGUAGE" ]]; then
             echo "Scoped page publishing requires an explicit language selection." >&2
@@ -287,7 +291,7 @@ jobs:
     # Run N languages in parallel (tune max-parallel if needed)
     strategy:
       fail-fast: false
-      max-parallel: ${{ inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && 8 || 17 }}
+      max-parallel: ${{ inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && 8 || 17 }}
       matrix: ${{ fromJSON(needs.select-languages.outputs.matrix) }}
 
     # Ensure only one job per branch runs at a time (even across workflow runs)
@@ -300,7 +304,7 @@ jobs:
 
     env:
       LANDING_ONLY: ${{ inputs.landing_only }}
-      STATIC_ONLY: ${{ inputs.landing_only || inputs.faq_only }}
+      STATIC_ONLY: ${{ inputs.landing_only || inputs.faq_only || inputs.welcome_only }}
       NAVIGATION_ONLY: ${{ inputs.navigation_only }}
       LANGUAGE: ${{ matrix.language }}
       BRANCH:   ${{ matrix.branch }}
@@ -351,7 +355,7 @@ jobs:
           cp theme/discount.css /tmp/discount.css
 
       - name: Save reference data
-        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only }}
+        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         run: python /tmp/get_and_save_refs.py
 
       - name: Download language branch and update refs
@@ -375,7 +379,7 @@ jobs:
           fi
 
       - name: Translate and verify pending pages
-        if: ${{ !inputs.landing_only && !inputs.faq_only }}
+        if: ${{ !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         shell: bash
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -462,7 +466,7 @@ jobs:
           cp /tmp/ht_searcher.js ./book/theme/ht_searcher.js
       
       - name: Push search index to hacktricks-searchindex repo
-        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only }}
+        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         shell: bash
         env:
           PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
@@ -604,7 +608,7 @@ jobs:
             --paths "/$BRANCH/toc.html" "/$BRANCH/toc.js"
 
       - name: Post-process SEO artifacts
-        if: ${{ !inputs.navigation_only || inputs.landing_only || inputs.faq_only }}
+        if: ${{ !inputs.navigation_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only }}
         run: |
           python3 /tmp/seo_postprocess.py pages \
             --book-dir ./book \
@@ -626,22 +630,32 @@ jobs:
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" \
             --paths "/$BRANCH/" "/$BRANCH/index.html"
 
-      - name: Publish only the localized Values and FAQ page
-        if: ${{ inputs.faq_only }}
+      - name: Publish only the selected localized welcome pages
+        if: ${{ inputs.faq_only || inputs.welcome_only }}
         shell: bash
         env:
           DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+          WELCOME_ONLY: ${{ inputs.welcome_only }}
         run: |
           set -euo pipefail
-          page=welcome/hacktricks-values-and-faq.html
-          test -s "book/$page"
+          pages=(welcome/hacktricks-values-and-faq.html)
+          if [[ "$WELCOME_ONLY" == true ]]; then
+            pages+=(welcome/about-the-author.html welcome/cookies-policy.html)
+          fi
+          for page in "${pages[@]}"; do
+            test -s "book/$page"
+          done
           test "$(git rev-parse HEAD)" = "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)"
-          aws s3 cp "book/$page" "s3://hacktricks-wiki/$BRANCH/$page" --content-type "text/html; charset=utf-8" --no-progress
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/$BRANCH/$page"
+          paths=()
+          for page in "${pages[@]}"; do
+            aws s3 cp "book/$page" "s3://hacktricks-wiki/$BRANCH/$page" --content-type "text/html; charset=utf-8" --no-progress
+            paths+=("/$BRANCH/$page")
+          done
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}"
 
       # Sync the build to S3
       - name: Sync to S3
-        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only }}
+        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         run: |
           echo "Current branch:"
           git rev-parse --abbrev-ref HEAD
@@ -665,7 +679,7 @@ jobs:
   finalize-deployment:
     name: Finalize translated deployment
     needs: translate
-    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && !inputs.validate_only && !inputs.audit_only && !inputs.error_pages_only && !inputs.ui_assets_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && needs.translate.result != 'skipped' }}
+    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && !inputs.validate_only && !inputs.audit_only && !inputs.error_pages_only && !inputs.ui_assets_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && needs.translate.result != 'skipped' }}
     permissions:
       packages: write
       id-token: write
