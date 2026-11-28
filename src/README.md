@@ -2,7 +2,7 @@
 
 <figure><img src="images/hacktricks.gif" alt=""><figcaption></figcaption></figure>
 
-_Hacktricks 标志与动态设计由_ [_@ppieranacho_](https://www.instagram.com/ppieranacho/)_ 制作。_
+_Hacktricks 标志与动态设计由_ [_@ppieranacho_](https://www.instagram.com/ppieranacho/) _制作。_
 
 ### 本地运行 HackTricks
 
@@ -56,7 +56,7 @@ docker compose up
 
 STM Cyber 提供渗透测试、安全审计、exploit 和研究工作、工具以及安全意识服务。其网站介绍了一支由渗透测试人员、程序员和安全研究人员组成的团队，拥有十多年的经验。<sup>[[1]](#references)</sup>
 
-你可以访问他们的[**博客**](https://blog.stmcyber.com)。
+你可以在 [**https://blog.stmcyber.com**](https://blog.stmcyber.com) 访问他们的**博客**。
 
 **STM Cyber** 也支持 HackTricks 等网络安全开源项目 :)
 
