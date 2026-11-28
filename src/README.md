@@ -72,7 +72,7 @@ Intigriti ni mtoa huduma wa usalama wa crowdsourced anayetoa huduma za bug bount
 
 ---
 
-### [Modern Security – AI & Application Security Training Platform](https://modernsecurity.io/)
+### <span class="translation-source-anchor" id="modern-security--ai--application-security-training-platform"></span>[Modern Security – Jukwaa la mafunzo ya usalama wa akili bandia na programu](https://modernsecurity.io/)
 
 <figure class="sponsor-logo"><img src="images/modern_security_logo.png" alt="Modern Security"><figcaption></figcaption></figure>
 
@@ -93,7 +93,7 @@ Kwa maelezo zaidi, angalia [**blogu**](https://serpapi.com/blog/) yao, jaribu mf
 
 ---
 
-### [8kSec Academy – In-Depth Mobile & AI Security Courses](https://academy.8ksec.io/)
+### <span class="translation-source-anchor" id="8ksec-academy--in-depth-mobile--ai-security-courses"></span>[8kSec Academy – Kozi za kina za usalama wa vifaa vya mkononi na akili bandia](https://academy.8ksec.io/)
 
 <figure class="sponsor-logo"><img src="images/image (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -103,7 +103,7 @@ Vinjari [orodha ya kozi za 8kSec Academy](https://academy.8ksec.io/).
 
 ---
 
-### [NaxusAI – Autonomous Offensive Security](https://www.naxusai.com/)
+### <span class="translation-source-anchor" id="naxusai--autonomous-offensive-security"></span>[NaxusAI – Usalama wa kiushambulizi unaojiendesha](https://www.naxusai.com/)
 
 <figure class="sponsor-logo"><img src="images/logo-naxus.png" alt="Nembo ya NaxusAI"><figcaption></figcaption></figure>
 
@@ -150,7 +150,7 @@ Pata habari za hivi punde kuhusu cybersecurity kwa kutembelea [**blogu**](https:
 
 ---
 
-### [Beaki — Food that fits you](https://www.beaki.app/)
+### <span class="translation-source-anchor" id="beaki--food-that-fits-you"></span>[Beaki — Chakula kinachokufaa](https://www.beaki.app/)
 
 <figure class="sponsor-logo"><img src="images/beaki-logo.png" alt="Nembo ya Beaki"><figcaption></figcaption></figure>
 
