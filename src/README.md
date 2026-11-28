@@ -72,7 +72,7 @@ Intigriti 是一家 crowdsourced security 服务提供商，通过全球研究�
 
 ---
 
-### [Modern Security – AI & Application Security Training Platform](https://modernsecurity.io/)
+### <span class="translation-source-anchor" id="modern-security--ai--application-security-training-platform"></span>[Modern Security – AI 与应用安全培训平台](https://modernsecurity.io/)
 
 <figure class="sponsor-logo"><img src="images/modern_security_logo.png" alt="Modern Security"><figcaption></figcaption></figure>
 
@@ -93,7 +93,7 @@ https://www.modernsecurity.io/courses/ai-security-certification
 
 ---
 
-### [8kSec Academy – In-Depth Mobile & AI Security Courses](https://academy.8ksec.io/)
+### <span class="translation-source-anchor" id="8ksec-academy--in-depth-mobile--ai-security-courses"></span>[8kSec Academy – 移动端与 AI 安全进阶课程](https://academy.8ksec.io/)
 
 <figure class="sponsor-logo"><img src="images/image (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -103,7 +103,7 @@ https://www.modernsecurity.io/courses/ai-security-certification
 
 ---
 
-### [NaxusAI – Autonomous Offensive Security](https://www.naxusai.com/)
+### <span class="translation-source-anchor" id="naxusai--autonomous-offensive-security"></span>[NaxusAI – 自主式进攻性安全](https://www.naxusai.com/)
 
 <figure class="sponsor-logo"><img src="images/logo-naxus.png" alt="NaxusAI 标志"><figcaption></figcaption></figure>
 
@@ -150,7 +150,7 @@ Last Tower Solutions 专注于为**教育**和**金融科技**行业提供网络
 
 ---
 
-### [Beaki — Food that fits you](https://www.beaki.app/)
+### <span class="translation-source-anchor" id="beaki--food-that-fits-you"></span>[Beaki — 适合你的饮食](https://www.beaki.app/)
 
 <figure class="sponsor-logo"><img src="images/beaki-logo.png" alt="Beaki 标志"><figcaption></figcaption></figure>
 
