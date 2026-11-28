@@ -2,7 +2,7 @@
 
 <figure><img src="images/hacktricks.gif" alt=""><figcaption></figcaption></figure>
 
-_Hacktricks logoları ve hareketli tasarım_ [_@ppieranacho_](https://www.instagram.com/ppieranacho/)_ tarafından._
+_Hacktricks logoları ve hareketli tasarım_ [_@ppieranacho_](https://www.instagram.com/ppieranacho/) _tarafından._
 
 ### HackTricks'i Yerel Olarak Çalıştırın
 
@@ -42,7 +42,7 @@ Alternatif olarak, Docker Compose'unuz varsa depo kök dizininden aşağıdakini
 docker compose up
 ```
 
-Bu, canlı yeniden yükleme özelliğiyle ana makinede şu anda checkout edilmiş branch'i [http://localhost:3337](http://localhost:3337) adresinde sunmak için birlikte gelen `docker-compose.yml` dosyasını kullanır. Compose kullanırken dili değiştirmek için servisi başlatmadan önce istediğiniz dilin branch'ini checkout edin.
+Birlikte gelen `docker-compose.yml` dosyası, ana makinede seçili dalı canlı yeniden yüklemeyle [http://localhost:3337](http://localhost:3337) adresinde sunar. Compose kullanırken dili değiştirmek için hizmeti başlatmadan önce istediğiniz dilin dalına geçin.
 
 ## HackTricks İş Ortakları
 
