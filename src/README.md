@@ -72,7 +72,7 @@ Intigriti は、世界中のリサーチャーコミュニティを通じて bug
 
 ---
 
-### [Modern Security – AI & Application Security Training Platform](https://modernsecurity.io/)
+### <span class="translation-source-anchor" id="modern-security--ai--application-security-training-platform"></span>[Modern Security – AIとアプリケーションセキュリティの研修プラットフォーム](https://modernsecurity.io/)
 
 <figure class="sponsor-logo"><img src="images/modern_security_logo.png" alt="Modern Security"><figcaption></figcaption></figure>
 
@@ -93,7 +93,7 @@ https://www.modernsecurity.io/courses/ai-security-certification
 
 ---
 
-### [8kSec Academy – In-Depth Mobile & AI Security Courses](https://academy.8ksec.io/)
+### <span class="translation-source-anchor" id="8ksec-academy--in-depth-mobile--ai-security-courses"></span>[8kSec Academy – モバイルとAIのセキュリティを深く学ぶコース](https://academy.8ksec.io/)
 
 <figure class="sponsor-logo"><img src="images/image (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -103,7 +103,7 @@ https://www.modernsecurity.io/courses/ai-security-certification
 
 ---
 
-### [NaxusAI – Autonomous Offensive Security](https://www.naxusai.com/)
+### <span class="translation-source-anchor" id="naxusai--autonomous-offensive-security"></span>[NaxusAI – 自律型オフェンシブセキュリティ](https://www.naxusai.com/)
 
 <figure class="sponsor-logo"><img src="images/logo-naxus.png" alt="NaxusAIのロゴ"><figcaption></figcaption></figure>
 
@@ -150,7 +150,7 @@ Last Tower Solutions は、**教育**と**FinTech**分野のサイバーセキ�
 
 ---
 
-### [Beaki — Food that fits you](https://www.beaki.app/)
+### <span class="translation-source-anchor" id="beaki--food-that-fits-you"></span>[Beaki — あなたに合った食事](https://www.beaki.app/)
 
 <figure class="sponsor-logo"><img src="images/beaki-logo.png" alt="Beakiのロゴ"><figcaption></figcaption></figure>
 
