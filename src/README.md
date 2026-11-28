@@ -72,7 +72,7 @@ Intigriti, küresel bir araştırmacı topluluğu aracılığıyla bug bounty ve
 
 ---
 
-### [Modern Security – AI & Application Security Training Platform](https://modernsecurity.io/)
+### <span class="translation-source-anchor" id="modern-security--ai--application-security-training-platform"></span>[Modern Security – Yapay Zekâ ve Uygulama Güvenliği Eğitim Platformu](https://modernsecurity.io/)
 
 <figure class="sponsor-logo"><img src="images/modern_security_logo.png" alt="Modern Security"><figcaption></figcaption></figure>
 
@@ -93,7 +93,7 @@ Daha fazla bilgi için [**bloglarına**](https://serpapi.com/blog/) göz atın, 
 
 ---
 
-### [8kSec Academy – In-Depth Mobile & AI Security Courses](https://academy.8ksec.io/)
+### <span class="translation-source-anchor" id="8ksec-academy--in-depth-mobile--ai-security-courses"></span>[8kSec Academy – Kapsamlı Mobil ve Yapay Zekâ Güvenliği Kursları](https://academy.8ksec.io/)
 
 <figure class="sponsor-logo"><img src="images/image (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -103,7 +103,7 @@ Daha fazla bilgi için [**bloglarına**](https://serpapi.com/blog/) göz atın, 
 
 ---
 
-### [NaxusAI – Autonomous Offensive Security](https://www.naxusai.com/)
+### <span class="translation-source-anchor" id="naxusai--autonomous-offensive-security"></span>[NaxusAI – Otonom Ofansif Güvenlik](https://www.naxusai.com/)
 
 <figure class="sponsor-logo"><img src="images/logo-naxus.png" alt="NaxusAI logosu"><figcaption></figcaption></figure>
 
@@ -150,7 +150,7 @@ Siber güvenlik alanındaki en son gelişmelerden haberdar olmak için [**blogum
 
 ---
 
-### [Beaki — Food that fits you](https://www.beaki.app/)
+### <span class="translation-source-anchor" id="beaki--food-that-fits-you"></span>[Beaki — Size Uygun Yemekler](https://www.beaki.app/)
 
 <figure class="sponsor-logo"><img src="images/beaki-logo.png" alt="Beaki logosu"><figcaption></figcaption></figure>
 
