@@ -56,7 +56,7 @@ docker compose up
 
 STM Cyber는 침투 테스트, 보안 감사, exploit 및 연구 작업, 도구, 보안 인식 서비스를 제공합니다. 웹사이트에 따르면 10년 이상의 경험을 갖춘 침투 테스터, 프로그래머, 보안 연구원으로 구성된 팀입니다.<sup>[[1]](#references)</sup>
 
-[**블로그**](https://blog.stmcyber.com)에서 자세한 내용을 확인할 수 있습니다.
+더 자세한 내용은 STM Cyber의 **블로그** [**https://blog.stmcyber.com**](https://blog.stmcyber.com)에서 확인할 수 있습니다.
 
 **STM Cyber**는 HackTricks와 같은 사이버 보안 오픈소스 프로젝트도 지원합니다 :)
 
