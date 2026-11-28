@@ -1,5 +1,6 @@
 """Check generated language metadata and localized book navigation."""
 
+import html
 import json
 from pathlib import Path
 import re
@@ -7,7 +8,7 @@ import tempfile
 import unittest
 from xml.etree import ElementTree
 
-from seo_postprocess import generate_language_sitemap, update_document
+from seo_postprocess import DEFAULT_LANGUAGES, LOCALIZED_SITE_DESCRIPTIONS, SITE_DESCRIPTIONS, generate_language_sitemap, update_document
 
 
 class TranslationMetadataTests(unittest.TestCase):
@@ -33,6 +34,27 @@ class TranslationMetadataTests(unittest.TestCase):
                 companion_links = re.findall(r'<a data-companion-book href="([^"]+)"', html)
                 self.assertEqual(len(companion_links), 2)
                 self.assertTrue(all(link.endswith(f"/{branch}/") for link in companion_links))
+
+    def test_homepage_metadata_has_one_localized_description_per_language(self):
+        site_name = "HackTricks"
+        self.assertEqual(set(LOCALIZED_SITE_DESCRIPTIONS), set(DEFAULT_LANGUAGES) - {"en"})
+        self.assertEqual(len(set(LOCALIZED_SITE_DESCRIPTIONS.values())), len(DEFAULT_LANGUAGES) - 1)
+        source = '<html lang="pt"><head><title>Guide</title><meta name="description" content="old"></head></html>'
+        expected = {"en": SITE_DESCRIPTIONS[site_name], **LOCALIZED_SITE_DESCRIPTIONS}
+        for language, description in expected.items():
+            with self.subTest(language=language):
+                rendered = update_document(
+                    source.replace('lang="pt"', f'lang="{language}"'),
+                    self.site, language, Path("index.html"), DEFAULT_LANGUAGES, "en", site_name, "2025-01-01",
+                )
+                for selector in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+                    self.assertIn(f'<meta {selector} content="{html.escape(description, quote=True)}">', rendered)
+                structured = re.search(r'<script type="application/ld\+json">(.*?)</script>', rendered)[1]
+                records = json.loads(structured)
+                self.assertEqual(
+                    {record["@type"]: record["description"] for record in records if "description" in record},
+                    {kind: description for kind in ("Organization", "WebSite", "WebPage")},
+                )
 
     def test_sitemap_uses_the_same_locale_tags_and_urls(self):
         with tempfile.TemporaryDirectory() as directory:

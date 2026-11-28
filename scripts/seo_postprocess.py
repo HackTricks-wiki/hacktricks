@@ -39,6 +39,25 @@ SITE_DESCRIPTIONS = {
         "web, cloud, binary exploitation, and privilege escalation techniques."
     ),
 }
+LOCALIZED_SITE_DESCRIPTIONS = {
+    "af": "HackTricks is ’n kuberveiligheidskennisbasis met praktiese gidse oor penetrasietoetsing, rooispanne, web- en wolksekuriteit, binêre uitbuiting en regteverhoging.",
+    "de": "HackTricks ist eine Wissensdatenbank zur Cybersicherheit mit Praxisleitfäden zu Penetrationstests, Red Teaming, Web- und Cloud-Sicherheit, Binärausnutzung und Rechteausweitung.",
+    "el": "Το HackTricks είναι βάση γνώσεων κυβερνοασφάλειας με πρακτικούς οδηγούς για δοκιμές διείσδυσης, red teaming, ασφάλεια ιστού και νέφους, εκμετάλλευση δυαδικών αρχείων και κλιμάκωση προνομίων.",
+    "es": "HackTricks es una base de conocimientos de ciberseguridad con guías prácticas sobre pruebas de penetración, equipos rojos, seguridad web y en la nube, explotación de binarios y escalada de privilegios.",
+    "fr": "HackTricks est une base de connaissances en cybersécurité avec des guides pratiques sur les tests d’intrusion, les équipes rouges, la sécurité web et cloud, l’exploitation de binaires et l’élévation de privilèges.",
+    "hi": "HackTricks साइबर सुरक्षा का ज्ञानकोश है। इसमें पेनेट्रेशन टेस्टिंग, रेड टीमिंग, वेब और क्लाउड सुरक्षा, बाइनरी शोषण और विशेषाधिकार बढ़ाने पर व्यावहारिक मार्गदर्शिकाएँ हैं।",
+    "it": "HackTricks è una base di conoscenze sulla sicurezza informatica, con guide pratiche su test di penetrazione, red teaming, sicurezza web e cloud, sfruttamento di binari ed escalation dei privilegi.",
+    "ja": "HackTricksは、ペネトレーションテスト、レッドチーム、ウェブとクラウドのセキュリティ、バイナリの脆弱性悪用、権限昇格を扱う実践的なセキュリティ知識ベースです。",
+    "ko": "HackTricks는 침투 테스트, 레드팀 활동, 웹 및 클라우드 보안, 바이너리 취약점 악용, 권한 상승에 관한 실용적인 가이드를 제공하는 사이버 보안 지식 기반입니다.",
+    "pl": "HackTricks to baza wiedzy o cyberbezpieczeństwie z praktycznymi poradnikami dotyczącymi testów penetracyjnych, red teamingu, bezpieczeństwa sieci i chmury, wykorzystania podatności w plikach binarnych oraz eskalacji uprawnień.",
+    "pt": "O HackTricks é uma base de conhecimento em cibersegurança com guias práticos de testes de invasão, red team, segurança web e em nuvem, exploração de binários e escalonamento de privilégios.",
+    "sr": "HackTricks је база знања о сајбер безбедности са практичним водичима за пенетрационо тестирање, рад црвеног тима, веб и безбедност облака, експлоатацију бинарних програма и ескалацију привилегија.",
+    "sw": "HackTricks ni hazina ya maarifa ya usalama wa mtandao yenye miongozo ya vitendo kuhusu majaribio ya kupenya mifumo, timu nyekundu, usalama wa wavuti na wingu, udhaifu wa programu na upandishaji wa ruhusa.",
+    "tr": "HackTricks, sızma testleri, kırmızı takım çalışmaları, web ve bulut güvenliği, ikili dosyalardaki açıkların istismarı ve yetki yükseltme için pratik rehberler sunan bir siber güvenlik bilgi tabanıdır.",
+    "uk": "HackTricks — база знань із кібербезпеки з практичними посібниками з тестування на проникнення, роботи червоних команд, веббезпеки й безпеки хмар, експлуатації бінарних файлів і підвищення привілеїв.",
+    "vi": "HackTricks là kho kiến thức an ninh mạng với hướng dẫn thực hành về kiểm thử xâm nhập, đội đỏ, bảo mật web và đám mây, khai thác tệp nhị phân và leo thang đặc quyền.",
+    "zh": "HackTricks 是一个网络安全知识库，提供渗透测试、红队演练、Web 与云安全、二进制漏洞利用和权限提升的实用指南。",
+}
 SITE_ALTERNATE_NAMES = {
     "HackTricks": ["HT", "HackTricks Wiki"],
 }
@@ -177,7 +196,9 @@ def extract_description(document, fallback):
     return trim_description(clean_text(scope), fallback)
 
 
-def homepage_description(site_name):
+def homepage_description(site_name, lang="en"):
+    if site_name == "HackTricks" and lang in LOCALIZED_SITE_DESCRIPTIONS:
+        return LOCALIZED_SITE_DESCRIPTIONS[lang]
     return SITE_DESCRIPTIONS.get(site_name, f"{site_name}: practical cybersecurity guides and references.")
 
 
@@ -260,7 +281,7 @@ def build_structured_data(site_url, lang, rel_path, title, description, site_nam
                     "name": site_name,
                     "alternateName": SITE_ALTERNATE_NAMES.get(site_name, []),
                     "url": site_root,
-                    "description": homepage_description(site_name),
+                    "description": description,
                     "logo": {"@type": "ImageObject", "url": image_url},
                     "sameAs": SITE_SAME_AS.get(site_name, []),
                 },
@@ -271,7 +292,7 @@ def build_structured_data(site_url, lang, rel_path, title, description, site_nam
                     "url": site_root,
                     "name": site_name,
                     "alternateName": SITE_ALTERNATE_NAMES.get(site_name, []),
-                    "description": homepage_description(site_name),
+                    "description": description,
                     "inLanguage": [LANGUAGE_TAGS.get(code, code) for code in languages],
                     "publisher": {"@id": f"{site_root}/#organization"},
                 },
@@ -371,7 +392,7 @@ def update_document(document, site_url, lang, rel_path, languages, default_lang,
     title_match = re.search(r"<title>(.*?)</title>", document, flags=re.I | re.S)
     page_title = clean_text(title_match.group(1)) if title_match else site_name
     fallback_description = f"{site_name}: {page_title}"
-    description = homepage_description(site_name) if is_homepage(rel_path) else extract_description(document, fallback_description)
+    description = homepage_description(site_name, lang) if is_homepage(rel_path) else extract_description(document, fallback_description)
     seo_block = build_seo_block(
         site_url, lang, rel_path, languages, default_lang, page_title, description, site_name, lastmod
     )

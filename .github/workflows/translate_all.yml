@@ -319,6 +319,7 @@ jobs:
           source_ref=$(git rev-parse refs/remotes/origin/master)
           echo "SOURCE_REF=$source_ref" >> "$GITHUB_ENV"
           cp scripts/render_localized_error.py scripts/translation_matrix.py /tmp/
+          cp scripts/seo_postprocess.py /tmp/seo_postprocess.py
           git checkout --detach "$source_ref"
           python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 regex==2026.11.25
           cp .github/build_compact_search_index.py /tmp/build_compact_search_index.py
@@ -348,7 +349,6 @@ jobs:
             /tmp/immutable-images/
           cp theme/discount.js /tmp/discount.js
           cp theme/discount.css /tmp/discount.css
-          cp scripts/seo_postprocess.py /tmp/seo_postprocess.py
 
       - name: Save reference data
         if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only }}
