@@ -89,7 +89,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 8b4c523829cbf75fdda7183ac277a4744e01bbf5
+  SHARED_TRANSLATOR_REF: 72cb487d3f8d1c82d39a0eef01115787b3e60188
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -113,7 +113,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0
+          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 regex==2026.11.25
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           workdir=$(mktemp -d)
           for script in translator translation_backlog translation_quality \
@@ -148,7 +148,7 @@ jobs:
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0
+          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 regex==2026.11.25
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           workdir=$(mktemp -d)
           for script in translation_backlog translation_quality audit_translation_editions; do
@@ -320,7 +320,7 @@ jobs:
           echo "SOURCE_REF=$source_ref" >> "$GITHUB_ENV"
           cp scripts/render_localized_error.py scripts/translation_matrix.py /tmp/
           git checkout --detach "$source_ref"
-          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0
+          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 regex==2026.11.25
           cp .github/build_compact_search_index.py /tmp/build_compact_search_index.py
           cp theme/ht_searcher.js /tmp/ht_searcher.js
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
