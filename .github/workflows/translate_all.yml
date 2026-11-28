@@ -93,7 +93,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: cd6194fe506ebdfe2da1cb103a46aef8719a694b
+  SHARED_TRANSLATOR_REF: 7790cd233d6b76641e27dfbf4727f80b12da2eda
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -445,7 +445,7 @@ jobs:
           if [ "$NAVIGATION_ONLY" = true ] && [ "$STATIC_ONLY" != true ]; then
             export MDBOOK_OUTPUT__HTML__SEARCH__ENABLE=false
           else
-            python /tmp/translation_backlog.py restore-anchors --language "$BRANCH" --source-ref "$SOURCE_REF"
+            python /tmp/translation_backlog.py restore-anchors --language "$BRANCH" --source-ref "$SOURCE_REF" --reference-footers
             python /tmp/render_localized_error.py --language "$BRANCH"
           fi
           python /tmp/translation_backlog.py localize-installation --language "$BRANCH"
