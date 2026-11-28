@@ -89,6 +89,14 @@ LANGUAGE_LOCALES = {
     "vi": "vi_VN",
     "zh": "zh_CN",
 }
+REFERENCE_LABELS = {
+    "af": "Verwysings", "de": "Quellen", "el": "Πηγές", "en": "References",
+    "es": "Referencias", "fr": "Références", "hi": "संदर्भ", "it": "Riferimenti",
+    "ja": "参考資料", "ko": "참고 자료", "pl": "Źródła", "pt": "Referências",
+    "sr": "Литература", "sw": "Marejeleo", "tr": "Kaynaklar", "uk": "Джерела",
+    "vi": "Tài liệu tham khảo", "zh": "参考资料",
+}
+REFERENCE_HEADING = '<h2 id="references"><a class="header" href="#references">References</a></h2>'
 DESCRIPTION_SKIP_PATTERNS = (
     "hacktricks logos",
     "learn & practice",
@@ -388,6 +396,20 @@ def update_language_menu_links(document, rel_path, languages):
     return LANGUAGE_MENU_LINK_RE.sub(replace, document)
 
 
+def localize_reference_heading(document, lang):
+    label = REFERENCE_LABELS.get(lang)
+    if not label or label == "References" or REFERENCE_HEADING not in document:
+        return document
+    heading = REFERENCE_HEADING.replace(">References<", f">{html.escape(label)}<")
+    return re.sub(
+        r"(<main\b[^>]*>)(.*?)(</main>)",
+        lambda match: match[1] + match[2].replace(REFERENCE_HEADING, heading, 1) + match[3],
+        document,
+        count=1,
+        flags=re.I | re.S,
+    )
+
+
 def update_document(document, site_url, lang, rel_path, languages, default_lang, site_name, lastmod):
     title_match = re.search(r"<title>(.*?)</title>", document, flags=re.I | re.S)
     page_title = clean_text(title_match.group(1)) if title_match else site_name
@@ -432,7 +454,7 @@ def update_document(document, site_url, lang, rel_path, languages, default_lang,
         document = re.sub(r'(<html\b[^>]*?\s+lang=")[^"]*(")', rf'\g<1>{tag}\2', document, count=1, flags=re.I)
     if lang in DEFAULT_LANGUAGES:
         document = COMPANION_BOOK_LINK_RE.sub(rf'\g<1>/{lang}/\2', document)
-    return document
+    return localize_reference_heading(document, lang)
 
 
 def update_noindex_document(document, rel_path, languages):

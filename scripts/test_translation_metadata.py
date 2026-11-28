@@ -8,7 +8,10 @@ import tempfile
 import unittest
 from xml.etree import ElementTree
 
-from seo_postprocess import DEFAULT_LANGUAGES, LOCALIZED_SITE_DESCRIPTIONS, SITE_DESCRIPTIONS, generate_language_sitemap, update_document
+from seo_postprocess import (
+    DEFAULT_LANGUAGES, LOCALIZED_SITE_DESCRIPTIONS, REFERENCE_HEADING, REFERENCE_LABELS,
+    SITE_DESCRIPTIONS, generate_language_sitemap, localize_reference_heading, update_document,
+)
 
 
 class TranslationMetadataTests(unittest.TestCase):
@@ -55,6 +58,21 @@ class TranslationMetadataTests(unittest.TestCase):
                     {record["@type"]: record["description"] for record in records if "description" in record},
                     {kind: description for kind in ("Organization", "WebSite", "WebPage")},
                 )
+
+    def test_rendered_reference_headings_use_the_same_labels_as_the_browser_fallback(self):
+        theme = Path("theme/book.js").read_text(encoding="utf-8")
+        block = re.search(r"const referenceLabels = \{(.*?)\};", theme, re.S)[1]
+        self.assertEqual(dict(re.findall(r'(\w+): "([^"]+)"', block)), REFERENCE_LABELS)
+        self.assertEqual(set(REFERENCE_LABELS), set(DEFAULT_LANGUAGES))
+        example = html.escape(REFERENCE_HEADING)
+        citation = '<sup><a href="#references">[1]</a></sup>'
+        source = REFERENCE_HEADING + f'<main>{citation}{REFERENCE_HEADING}<pre>{example}</pre></main>'
+        for language, label in REFERENCE_LABELS.items():
+            with self.subTest(language=language):
+                updated = localize_reference_heading(source, language)
+                localized = REFERENCE_HEADING.replace(">References<", f">{label}<")
+                self.assertEqual(updated, REFERENCE_HEADING + f'<main>{citation}{localized}<pre>{example}</pre></main>')
+                self.assertEqual(localize_reference_heading(updated, language), updated)
 
     def test_sitemap_uses_the_same_locale_tags_and_urls(self):
         with tempfile.TemporaryDirectory() as directory:
