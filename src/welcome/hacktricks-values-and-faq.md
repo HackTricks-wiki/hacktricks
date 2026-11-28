@@ -37,8 +37,8 @@
 
 Μπορείτε να **μοιραστείτε νέα tips και κόλπα με την κοινότητα ή να διορθώσετε σφάλματα** που εντοπίζετε στα βιβλία, στέλνοντας ένα **pull request** στα αντίστοιχα GitHub repositories.<sup>[[1]](#references)[[2]](#references)</sup>
 
-- [HackTricks repository](https://github.com/HackTricks-wiki/hacktricks)
-- [HackTricks Cloud repository](https://github.com/HackTricks-wiki/hacktricks-cloud)
+- [Αποθετήριο HackTricks](https://github.com/HackTricks-wiki/hacktricks)
+- [Αποθετήριο HackTricks Cloud](https://github.com/HackTricks-wiki/hacktricks-cloud)
 
 > [!TIP]
 >
