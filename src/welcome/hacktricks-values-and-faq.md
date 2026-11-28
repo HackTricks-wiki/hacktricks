@@ -37,8 +37,8 @@
 
 आप समुदाय के साथ **नई टिप्स और ट्रिक्स साझा कर सकते हैं या किताबों में मिली गलतियाँ ठीक कर सकते हैं**। इसके लिए संबंधित GitHub repositories में **pull request** भेजें।<sup>[[1]](#references)[[2]](#references)</sup>
 
-- [HackTricks repository](https://github.com/HackTricks-wiki/hacktricks)
-- [HackTricks Cloud repository](https://github.com/HackTricks-wiki/hacktricks-cloud)
+- [HackTricks रिपॉज़िटरी](https://github.com/HackTricks-wiki/hacktricks)
+- [HackTricks Cloud रिपॉज़िटरी](https://github.com/HackTricks-wiki/hacktricks-cloud)
 
 > [!TIP]
 >
@@ -144,8 +144,8 @@ HackTricks के मूल पाठ का [CC BY-NC 4.0](../LICENSE.md) क�
 
 ## References
 
-- [1] [HackTricks-wiki/hacktricks — GitHub repository](https://github.com/HackTricks-wiki/hacktricks)
-- [2] [HackTricks-wiki/hacktricks-cloud — GitHub repository](https://github.com/HackTricks-wiki/hacktricks-cloud)
+- [1] [HackTricks-wiki/hacktricks — GitHub रिपॉज़िटरी](https://github.com/HackTricks-wiki/hacktricks)
+- [2] [HackTricks-wiki/hacktricks-cloud — GitHub रिपॉज़िटरी](https://github.com/HackTricks-wiki/hacktricks-cloud)
 - [3] [GitHub Sponsors — Carlos Polop](https://github.com/sponsors/carlospolop)
 - [4] [HackTricks लाइसेंस](https://github.com/HackTricks-wiki/hacktricks/blob/master/src/LICENSE.md)
 - [5] [Creative Commons CC BY-NC 4.0 अनुज्ञप्ति](https://creativecommons.org/licenses/by-nc/4.0/)
