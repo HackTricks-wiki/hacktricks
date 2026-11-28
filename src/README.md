@@ -103,7 +103,7 @@ https://www.modernsecurity.io/courses/ai-security-certification
 
 ---
 
-### [NaxusAI – Autonomous Offensive Security](https://www.naxusai.com/)
+### <span class="translation-source-anchor" id="naxusai--autonomous-offensive-security"></span>[NaxusAI – स्वायत्त आक्रामक सुरक्षा](https://www.naxusai.com/)
 
 <figure class="sponsor-logo"><img src="images/logo-naxus.png" alt="NaxusAI का लोगो"><figcaption></figcaption></figure>
 
