@@ -110,7 +110,7 @@ curl -s https://www.rdap.net/domain/suspicious-example.com | jq
 
 ### 用于发现 AiTM 基础设施的 TLS/JAx 指纹
 
-凭据钓鱼可能会使用**对手中间人（AiTM）**反向代理（例如 Evilginx）窃取会话令牌。<sup>[[11]](#references)</sup>你可以添加网络侧检测：
+凭据钓鱼可能会使用**对手中间人（AiTM）反向代理**（例如 Evilginx）窃取会话令牌。<sup>[[11]](#references)</sup>你可以添加网络侧检测：
 
 - 在出口流量记录 TLS/HTTP 指纹（JA3/JA4/JA4S/JA4H）。据观察，某些 Evilginx 版本使用稳定的 JA4 客户端/服务器值。仅将已知恶意指纹作为弱信号触发告警，并始终结合内容和域名情报进行确认。<sup>[[12]](#references)</sup>
 - 主动记录通过 CT 或 urlscan 发现的相似域名主机的 TLS 证书元数据（颁发者、SAN 数量、通配符使用情况、有效期），并与 DNS 年限和地理位置进行关联。
