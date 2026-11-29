@@ -1,245 +1,257 @@
-# Deep Learning
+# <span class="translation-source-anchor" id="deep-learning"></span>Βαθιά μάθηση
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Deep Learning <sup>[[1]](#references)</sup>
+## Βαθιά μάθηση <sup>[[1]](#references)</sup>
 
-Το deep learning είναι υποσύνολο του machine learning που χρησιμοποιεί neural networks με πολλαπλά layers (deep neural networks) για τη μοντελοποίηση σύνθετων μοτίβων σε δεδομένα. Έχει επιτύχει αξιοσημείωτα αποτελέσματα σε διάφορους τομείς, όπως computer vision, natural language processing και speech recognition.
+Η βαθιά μάθηση είναι υποσύνολο της μηχανικής μάθησης που χρησιμοποιεί νευρωνικά δίκτυα με πολλαπλά επίπεδα (βαθιά νευρωνικά δίκτυα) για να μοντελοποιεί σύνθετα μοτίβα στα δεδομένα. Έχει σημειώσει αξιοσημείωτη επιτυχία σε διάφορους τομείς, όπως η υπολογιστική όραση, η επεξεργασία φυσικής γλώσσας και η αναγνώριση ομιλίας.
 
-### Neural Networks
+### <span class="translation-source-anchor" id="neural-networks"></span>Νευρωνικά δίκτυα
 
-Τα neural networks αποτελούν τα δομικά στοιχεία του deep learning. Αποτελούνται από διασυνδεδεμένους κόμβους (neurons) οργανωμένους σε layers. Κάθε neuron λαμβάνει εισόδους, εφαρμόζει ένα weighted sum και περνά το αποτέλεσμα μέσα από μια activation function για να παράγει έξοδο. Τα layers μπορούν να κατηγοριοποιηθούν ως εξής:
-- **Input Layer**: Το πρώτο layer που λαμβάνει τα input δεδομένα.
-- **Hidden Layers**: Ενδιάμεσα layers που εκτελούν μετασχηματισμούς στα input δεδομένα. Ο αριθμός των hidden layers και των neurons σε κάθε layer μπορεί να διαφέρει, οδηγώντας σε διαφορετικές αρχιτεκτονικές.
-- **Output Layer**: Το τελικό layer που παράγει την έξοδο του network, όπως class probabilities σε εργασίες classification.
+Τα νευρωνικά δίκτυα είναι τα δομικά στοιχεία της βαθιάς μάθησης. Αποτελούνται από διασυνδεδεμένους κόμβους (νευρώνες), οργανωμένους σε επίπεδα. Κάθε νευρώνας λαμβάνει εισόδους, εφαρμόζει ένα σταθμισμένο άθροισμα και περνά το αποτέλεσμα μέσα από μια συνάρτηση ενεργοποίησης για να παράγει μια έξοδο. Τα επίπεδα μπορούν να κατηγοριοποιηθούν ως εξής:
+- **Επίπεδο εισόδου**: Το πρώτο επίπεδο, το οποίο λαμβάνει τα δεδομένα εισόδου.
+- **Κρυφά επίπεδα**: Ενδιάμεσα επίπεδα που εκτελούν μετασχηματισμούς στα δεδομένα εισόδου. Ο αριθμός των κρυφών επιπέδων και των νευρώνων σε κάθε επίπεδο μπορεί να διαφέρει, οδηγώντας σε διαφορετικές αρχιτεκτονικές.
+- **Επίπεδο εξόδου**: Το τελικό επίπεδο, το οποίο παράγει την έξοδο του δικτύου, όπως πιθανότητες κλάσεων σε εργασίες ταξινόμησης.
 
 
-### Activation Functions
+### <span class="translation-source-anchor" id="activation-functions"></span>Συναρτήσεις ενεργοποίησης
 
-Όταν ένα layer από neurons επεξεργάζεται input δεδομένα, κάθε neuron εφαρμόζει ένα weight και ένα bias στο input (`z = w * x + b`), όπου το `w` είναι το weight, το `x` είναι το input και το `b` είναι το bias. Η έξοδος του neuron περνά στη συνέχεια μέσα από μια **activation function για την εισαγωγή μη γραμμικότητας** στο model. Αυτή η activation function υποδεικνύει ουσιαστικά αν το επόμενο neuron «θα πρέπει να ενεργοποιηθεί και σε ποιον βαθμό». Αυτό επιτρέπει στο network να μαθαίνει σύνθετα μοτίβα και σχέσεις στα δεδομένα, επιτρέποντάς του να προσεγγίζει οποιαδήποτε συνεχή συνάρτηση.
+Όταν ένα επίπεδο νευρώνων επεξεργάζεται δεδομένα εισόδου, κάθε νευρώνας εφαρμόζει ένα βάρος και μια μεροληψία στην είσοδο (`z = w * x + b`), όπου `w` είναι το βάρος, `x` είναι η είσοδος και `b` είναι η μεροληψία. Στη συνέχεια, η έξοδος του νευρώνα περνά μέσα από μια **συνάρτηση ενεργοποίησης για να εισαχθεί μη γραμμικότητα** στο μοντέλο. Αυτή η συνάρτηση ενεργοποίησης ουσιαστικά υποδεικνύει αν ο επόμενος νευρώνας «πρέπει να ενεργοποιηθεί και σε ποιον βαθμό». Έτσι, το δίκτυο μπορεί να μάθει σύνθετα μοτίβα και σχέσεις στα δεδομένα, αποκτώντας τη δυνατότητα να προσεγγίζει οποιαδήποτε συνεχή συνάρτηση.
 
-Επομένως, οι activation functions εισάγουν μη γραμμικότητα στο neural network, επιτρέποντάς του να μαθαίνει σύνθετες σχέσεις στα δεδομένα. Οι συνηθισμένες activation functions περιλαμβάνουν:
-- **Sigmoid**: Αντιστοιχίζει τις input τιμές σε ένα εύρος μεταξύ 0 και 1 και χρησιμοποιείται συχνά σε binary classification.
-- **ReLU (Rectified Linear Unit)**: Εξάγει απευθείας το input αν είναι θετικό· διαφορετικά, εξάγει μηδέν. Χρησιμοποιείται ευρέως λόγω της απλότητας και της αποτελεσματικότητάς της στην εκπαίδευση deep networks.
-- **Tanh**: Αντιστοιχίζει τις input τιμές σε ένα εύρος μεταξύ -1 και 1 και χρησιμοποιείται συχνά σε hidden layers.
-- **Softmax**: Μετατρέπει τα raw scores σε probabilities και χρησιμοποιείται συχνά στο output layer για multi-class classification.
+Επομένως, οι συναρτήσεις ενεργοποίησης εισάγουν μη γραμμικότητα στο νευρωνικό δίκτυο, επιτρέποντάς του να μάθει σύνθετες σχέσεις στα δεδομένα. Στις συνήθεις συναρτήσεις ενεργοποίησης περιλαμβάνονται:
+- **Sigmoid**: Αντιστοιχίζει τις τιμές εισόδου σε ένα εύρος μεταξύ 0 και 1 και χρησιμοποιείται συχνά σε δυαδική ταξινόμηση.
+- **ReLU (Rectified Linear Unit)**: Εξάγει απευθείας την είσοδο αν είναι θετική· διαφορετικά, εξάγει μηδέν. Χρησιμοποιείται ευρέως λόγω της απλότητας και της αποτελεσματικότητάς της στην εκπαίδευση βαθιών δικτύων.
+- **Tanh**: Αντιστοιχίζει τις τιμές εισόδου σε ένα εύρος μεταξύ -1 και 1 και χρησιμοποιείται συχνά σε κρυφά επίπεδα.
+- **Softmax**: Μετατρέπει τις ακατέργαστες βαθμολογίες σε πιθανότητες και χρησιμοποιείται συχνά στο επίπεδο εξόδου για ταξινόμηση πολλών κλάσεων.
 
-### Backpropagation
+### <span class="translation-source-anchor" id="backpropagation"></span>Οπισθοδιάδοση
 
-Το backpropagation είναι ο αλγόριθμος που χρησιμοποιείται για την εκπαίδευση neural networks, προσαρμόζοντας τα weights των συνδέσεων μεταξύ των neurons. Λειτουργεί υπολογίζοντας το gradient της loss function ως προς κάθε weight και ενημερώνοντας τα weights προς την αντίθετη κατεύθυνση του gradient, ώστε να ελαχιστοποιηθεί η loss. Τα βήματα του backpropagation είναι:
+Η οπισθοδιάδοση είναι ο αλγόριθμος που χρησιμοποιείται για την εκπαίδευση νευρωνικών δικτύων, προσαρμόζοντας τα βάρη των συνδέσεων μεταξύ των νευρώνων. Λειτουργεί υπολογίζοντας την κλίση της συνάρτησης απώλειας ως προς κάθε βάρος και ενημερώνοντας τα βάρη προς την αντίθετη κατεύθυνση από την κλίση, ώστε να ελαχιστοποιηθεί η απώλεια. Τα βήματα της οπισθοδιάδοσης είναι τα εξής:
 
-1. **Forward Pass**: Υπολογισμός της εξόδου του network, περνώντας το input μέσα από τα layers και εφαρμόζοντας activation functions.
-2. **Loss Calculation**: Υπολογισμός της loss (σφάλματος) μεταξύ της προβλεπόμενης εξόδου και του πραγματικού target, χρησιμοποιώντας μια loss function (π.χ. mean squared error για regression, cross-entropy για classification).
-3. **Backward Pass**: Υπολογισμός των gradients της loss ως προς κάθε weight, χρησιμοποιώντας τον chain rule του λογισμού.
-4. **Weight Update**: Ενημέρωση των weights με χρήση ενός optimization algorithm (π.χ. stochastic gradient descent, Adam), ώστε να ελαχιστοποιηθεί η loss.
+1. **Πρόσθια διέλευση**: Υπολογισμός της εξόδου του δικτύου περνώντας την είσοδο μέσα από τα επίπεδα και εφαρμόζοντας συναρτήσεις ενεργοποίησης.
+2. **Υπολογισμός απώλειας**: Υπολογισμός της απώλειας (σφάλματος) μεταξύ της προβλεπόμενης εξόδου και του πραγματικού στόχου, με χρήση μιας συνάρτησης απώλειας (π.χ. μέσο τετραγωνικό σφάλμα για παλινδρόμηση, διασταυρούμενη εντροπία για ταξινόμηση).
+3. **Οπίσθια διέλευση**: Υπολογισμός των κλίσεων της απώλειας ως προς κάθε βάρος, με χρήση του κανόνα αλυσίδας του διαφορικού λογισμού.
+4. **Ενημέρωση βαρών**: Ενημέρωση των βαρών με χρήση ενός αλγορίθμου βελτιστοποίησης (π.χ. στοχαστική κατάβαση κλίσης, Adam), ώστε να ελαχιστοποιηθεί η απώλεια.
 
-## Convolutional Neural Networks (CNNs) <sup>[[2]](#references)</sup>
+## Συνελικτικά νευρωνικά δίκτυα (CNN) <sup>[[2]](#references)</sup>
 
-Τα Convolutional Neural Networks (CNNs) είναι ένας εξειδικευμένος τύπος neural network, σχεδιασμένος για την επεξεργασία grid-like δεδομένων, όπως images. Είναι ιδιαίτερα αποτελεσματικά σε εργασίες computer vision, χάρη στην ικανότητά τους να μαθαίνουν αυτόματα spatial hierarchies χαρακτηριστικών.
+Τα Συνελικτικά Νευρωνικά Δίκτυα (CNN) είναι ένας εξειδικευμένος τύπος νευρωνικού δικτύου, σχεδιασμένος για την επεξεργασία δεδομένων με δομή πλέγματος, όπως οι εικόνες. Είναι ιδιαίτερα αποτελεσματικά σε εργασίες υπολογιστικής όρασης, χάρη στην ικανότητά τους να μαθαίνουν αυτόματα χωρικές ιεραρχίες χαρακτηριστικών.
 
-Τα κύρια components των CNNs περιλαμβάνουν:
-- **Convolutional Layers**: Εφαρμόζουν convolution operations στα input δεδομένα, χρησιμοποιώντας learnable filters (kernels) για την εξαγωγή local features. Κάθε filter μετακινείται πάνω από το input και υπολογίζει ένα dot product, παράγοντας ένα feature map.
-- **Pooling Layers**: Μειώνουν το μέγεθος των feature maps για να περιορίσουν τις spatial dimensions τους, διατηρώντας παράλληλα τα σημαντικά features. Οι συνηθισμένες pooling operations περιλαμβάνουν max pooling και average pooling.
-- **Fully Connected Layers**: Συνδέουν κάθε neuron ενός layer με κάθε neuron του επόμενου layer, παρόμοια με τα παραδοσιακά neural networks. Αυτά τα layers χρησιμοποιούνται συνήθως στο τέλος του network για εργασίες classification.
+Τα κύρια στοιχεία των CNN περιλαμβάνουν:
+- **Συνελικτικά επίπεδα**: Εφαρμόζουν πράξεις συνέλιξης στα δεδομένα εισόδου, χρησιμοποιώντας εκπαιδεύσιμα φίλτρα (πυρήνες) για την εξαγωγή τοπικών χαρακτηριστικών. Κάθε φίλτρο ολισθαίνει πάνω από την είσοδο και υπολογίζει ένα εσωτερικό γινόμενο, παράγοντας έναν χάρτη χαρακτηριστικών.
+- **Επίπεδα συγκέντρωσης**: Υποδειγματοληπτούν τους χάρτες χαρακτηριστικών για να μειώσουν τις χωρικές διαστάσεις τους, διατηρώντας παράλληλα σημαντικά χαρακτηριστικά. Συνήθεις πράξεις συγκέντρωσης είναι η μέγιστη συγκέντρωση και η μέση συγκέντρωση.
+- **Πλήρως συνδεδεμένα επίπεδα**: Συνδέουν κάθε νευρώνα ενός επιπέδου με κάθε νευρώνα του επόμενου επιπέδου, όπως στα παραδοσιακά νευρωνικά δίκτυα. Αυτά τα επίπεδα χρησιμοποιούνται συνήθως στο τέλος του δικτύου για εργασίες ταξινόμησης.
 
-Μέσα στα **`Convolutional Layers`** ενός CNN, μπορούμε επίσης να διακρίνουμε:
-- **Initial Convolutional Layer**: Το πρώτο convolutional layer που επεξεργάζεται τα raw input δεδομένα (π.χ. μια image) και είναι χρήσιμο για τον εντοπισμό βασικών χαρακτηριστικών, όπως edges και textures.
-- **Intermediate Convolutional Layers**: Τα επόμενα convolutional layers που βασίζονται στα features τα οποία μαθεύτηκαν από το initial layer, επιτρέποντας στο network να μαθαίνει πιο σύνθετα μοτίβα και αναπαραστάσεις.
-- **Final Convolutional Layer**: Τα τελευταία convolutional layers πριν από τα fully connected layers, τα οποία ανιχνεύουν features υψηλού επιπέδου και προετοιμάζουν τα δεδομένα για classification.
+Στα **`Convolutional Layers`** ενός CNN μπορούμε επίσης να διακρίνουμε τα εξής:
+- **Αρχικό συνελικτικό επίπεδο**: Το πρώτο συνελικτικό επίπεδο, το οποίο επεξεργάζεται τα ακατέργαστα δεδομένα εισόδου (π.χ. μια εικόνα) και είναι χρήσιμο για τον εντοπισμό βασικών χαρακτηριστικών, όπως ακμές και υφές.
+- **Ενδιάμεσα συνελικτικά επίπεδα**: Τα επόμενα συνελικτικά επίπεδα, τα οποία βασίζονται στα χαρακτηριστικά που έμαθε το αρχικό επίπεδο, επιτρέποντας στο δίκτυο να μάθει πιο σύνθετα μοτίβα και αναπαραστάσεις.
+- **Τελικά συνελικτικά επίπεδα**: Τα τελευταία συνελικτικά επίπεδα πριν από τα πλήρως συνδεδεμένα επίπεδα, τα οποία καταγράφουν χαρακτηριστικά υψηλού επιπέδου και προετοιμάζουν τα δεδομένα για ταξινόμηση.
 
 > [!TIP]
-> Τα CNNs είναι ιδιαίτερα αποτελεσματικά για εργασίες image classification, object detection και image segmentation, χάρη στην ικανότητά τους να μαθαίνουν spatial hierarchies χαρακτηριστικών σε grid-like δεδομένα και να μειώνουν τον αριθμό των parameters μέσω weight sharing.
-> Επιπλέον, λειτουργούν καλύτερα με δεδομένα που υποστηρίζουν την αρχή της feature locality, όπου τα γειτονικά δεδομένα (pixels) είναι πιθανότερο να σχετίζονται μεταξύ τους απ’ ό,τι τα απομακρυσμένα pixels, κάτι που μπορεί να μην ισχύει για άλλους τύπους δεδομένων, όπως το text.
-> Επιπλέον, σημειώστε ότι τα CNNs μπορούν να εντοπίζουν ακόμη και σύνθετα features, αλλά δεν μπορούν να εφαρμόσουν spatial context. Αυτό σημαίνει ότι το ίδιο feature που εντοπίζεται σε διαφορετικά σημεία της image θα θεωρείται το ίδιο.
+> Τα CNN είναι ιδιαίτερα αποτελεσματικά για εργασίες ταξινόμησης εικόνων, εντοπισμού αντικειμένων και τμηματοποίησης εικόνων, χάρη στην ικανότητά τους να μαθαίνουν χωρικές ιεραρχίες χαρακτηριστικών σε δεδομένα με δομή πλέγματος και να μειώνουν τον αριθμό των παραμέτρων μέσω του επιμερισμού βαρών.
+> Επιπλέον, αποδίδουν καλύτερα με δεδομένα που υποστηρίζουν την αρχή της τοπικότητας των χαρακτηριστικών, σύμφωνα με την οποία τα γειτονικά δεδομένα (εικονοστοιχεία) είναι πιθανότερο να σχετίζονται μεταξύ τους απ’ ό,τι τα απομακρυσμένα εικονοστοιχεία, κάτι που ενδέχεται να μην ισχύει για άλλους τύπους δεδομένων, όπως το κείμενο.
+> Επιπρόσθετα, σημειώστε ότι τα CNN μπορούν να αναγνωρίσουν ακόμη και σύνθετα χαρακτηριστικά, αλλά δεν μπορούν να εφαρμόσουν χωρικό πλαίσιο. Αυτό σημαίνει ότι το ίδιο χαρακτηριστικό που εντοπίζεται σε διαφορετικά σημεία της εικόνας θα θεωρείται το ίδιο.
 
-### Example defining a CNN
+### <span class="translation-source-anchor" id="example-defining-a-cnn"></span>Παράδειγμα ορισμού ενός CNN
 
-*Εδώ θα βρείτε μια περιγραφή για το πώς να ορίσετε ένα Convolutional Neural Network (CNN) στο PyTorch, το οποίο ξεκινά με ένα batch από RGB images ως dataset μεγέθους 48x48 και χρησιμοποιεί convolutional layers και maxpool για την εξαγωγή features, ακολουθούμενα από fully connected layers για classification.*
+*Εδώ θα βρείτε μια περιγραφή του τρόπου ορισμού ενός Συνελικτικού Νευρωνικού Δικτύου (CNN) στο PyTorch, το οποίο ξεκινά με μια παρτίδα εικόνων RGB ως σύνολο δεδομένων μεγέθους 48x48 και χρησιμοποιεί συνελικτικά επίπεδα και maxpool για την εξαγωγή χαρακτηριστικών, ακολουθούμενα από πλήρως συνδεδεμένα επίπεδα για ταξινόμηση.*
 
-Έτσι μπορείτε να ορίσετε 1 convolutional layer στο PyTorch: `self.conv1 = nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)`.
+Έτσι μπορείτε να ορίσετε ένα συνελικτικό επίπεδο στο PyTorch: `self.conv1 = nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)`.
 
-- `in_channels`: Αριθμός των input channels. Στην περίπτωση RGB images, είναι 3 (ένα για κάθε color channel). Αν εργάζεστε με grayscale images, θα είναι 1.
+- `in_channels`: Αριθμός καναλιών εισόδου. Για εικόνες RGB, είναι 3 (ένα για κάθε κανάλι χρώματος). Αν εργάζεστε με εικόνες σε κλίμακα του γκρι, θα είναι 1.
 
-- `out_channels`: Αριθμός των output channels (filters) που θα μάθει το convolutional layer. Αυτό είναι ένα hyperparameter που μπορείτε να προσαρμόσετε ανάλογα με την αρχιτεκτονική του model σας.
+- `out_channels`: Αριθμός καναλιών εξόδου (φίλτρων) που θα μάθει το συνελικτικό επίπεδο. Πρόκειται για υπερπαράμετρο που μπορείτε να προσαρμόσετε ανάλογα με την αρχιτεκτονική του μοντέλου σας.
 
-- `kernel_size`: Μέγεθος του convolutional filter. Μια συνηθισμένη επιλογή είναι 3x3, που σημαίνει ότι το filter θα καλύπτει μια περιοχή 3x3 της input image. Πρόκειται για ένα colour stamp 3×3×3 που χρησιμοποιείται για την παραγωγή των out_channels από τα in_channels:
-1. Τοποθετήστε αυτό το stamp 3×3×3 στην επάνω αριστερή γωνία του image cube.
-2. Πολλαπλασιάστε κάθε weight με το pixel που βρίσκεται από κάτω, προσθέστε τα όλα και προσθέστε το bias → λαμβάνετε έναν αριθμό.
-3. Γράψτε αυτόν τον αριθμό σε έναν κενό map στη θέση (0, 0).
-4. Μετακινήστε το stamp κατά ένα pixel προς τα δεξιά (stride = 1) και επαναλάβετε μέχρι να γεμίσετε ένα πλήρες grid 48×48.
+- `kernel_size`: Μέγεθος του συνελικτικού φίλτρου. Μια συνηθισμένη επιλογή είναι 3x3, πράγμα που σημαίνει ότι το φίλτρο θα καλύπτει μια περιοχή 3x3 της εικόνας εισόδου. Είναι σαν μια έγχρωμη σφραγίδα 3×3×3 που χρησιμοποιείται για να δημιουργήσει τα out_channels από τα in_channels:
+  1. Τοποθετήστε αυτή τη σφραγίδα 3×3×3 στην επάνω αριστερή γωνία του κύβου της εικόνας.
+  2. Πολλαπλασιάστε κάθε βάρος με το εικονοστοιχείο από κάτω του, προσθέστε τα όλα και προσθέστε τη μεροληψία → παίρνετε έναν αριθμό.
+  3. Γράψτε αυτόν τον αριθμό σε έναν κενό χάρτη στη θέση (0, 0).
+  4. Σύρετε τη σφραγίδα ένα εικονοστοιχείο προς τα δεξιά (stride = 1) και επαναλάβετε μέχρι να συμπληρώσετε ένα ολόκληρο πλέγμα 48×48.
 
-- `padding`: Αριθμός των pixels που προστίθενται σε κάθε πλευρά του input. Το padding βοηθά στη διατήρηση των spatial dimensions του input, επιτρέποντας μεγαλύτερο έλεγχο στο μέγεθος της εξόδου. Για παράδειγμα, με kernel 3x3 και input 48x48 pixels, padding ίσο με 1 θα διατηρήσει το ίδιο μέγεθος εξόδου (48x48) μετά τη convolution operation. Αυτό συμβαίνει επειδή το padding προσθέτει ένα border 1 pixel γύρω από την input image, επιτρέποντας στο kernel να μετακινείται πάνω από τις edges χωρίς να μειώνονται οι spatial dimensions.
+- `padding`: Αριθμός εικονοστοιχείων που προστίθενται σε κάθε πλευρά της εισόδου. Η συμπλήρωση βοηθά στη διατήρηση των χωρικών διαστάσεων της εισόδου, επιτρέποντας μεγαλύτερο έλεγχο του μεγέθους εξόδου. Για παράδειγμα, με έναν πυρήνα 3x3, μια είσοδο 48x48 εικονοστοιχείων και συμπλήρωση 1, το μέγεθος εξόδου θα παραμείνει το ίδιο (48x48) μετά την πράξη συνέλιξης. Αυτό συμβαίνει επειδή η συμπλήρωση προσθέτει ένα περίγραμμα πλάτους 1 εικονοστοιχείου γύρω από την εικόνα εισόδου, επιτρέποντας στον πυρήνα να ολισθαίνει πάνω από τα άκρα χωρίς να μειώνονται οι χωρικές διαστάσεις.
 
-Στη συνέχεια, ο αριθμός των trainable parameters σε αυτό το layer είναι:
-- (3x3x3 (kernel size) + 1 (bias)) x 32 (out_channels) = 896 trainable parameters.
+Στη συνέχεια, ο αριθμός των εκπαιδεύσιμων παραμέτρων σε αυτό το επίπεδο είναι:
+- (3x3x3 (μέγεθος πυρήνα) + 1 (μεροληψία)) x 32 (out_channels) = 896 εκπαιδεύσιμες παράμετροι.
 
-Σημειώστε ότι προστίθεται ένα Bias (+1) ανά kernel που χρησιμοποιείται, επειδή η λειτουργία κάθε convolutional layer είναι να μαθαίνει έναν linear transformation του input, ο οποίος αναπαρίσταται από την εξίσωση:
+Σημειώστε ότι προστίθεται μία μεροληψία (+1) για κάθε πυρήνα που χρησιμοποιείται, επειδή η λειτουργία κάθε συνελικτικού επιπέδου είναι να μαθαίνει έναν γραμμικό μετασχηματισμό της εισόδου, ο οποίος αναπαρίσταται από την εξίσωση:
+
 ```plaintext
 Y = f(W * X + b)
 ```
-όπου το `W` είναι ο πίνακας βαρών (τα learned filters, 3x3x3 = 27 params), ενώ το `b` είναι το διάνυσμα bias, με τιμή +1 για κάθε output channel.
 
-Σημειώστε ότι το output του `self.conv1 = nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)` θα είναι ένα tensor σχήματος `(batch_size, 32, 48, 48)`, επειδή το 32 είναι ο νέος αριθμός των generated channels μεγέθους 48x48 pixels.
+όπου το `W` είναι ο πίνακας βαρών (τα εκπαιδευμένα φίλτρα, 3x3x3 = 27 παράμετροι), και το `b` είναι το διάνυσμα μεροληψίας, το οποίο είναι +1 για κάθε κανάλι εξόδου.
 
-Στη συνέχεια, θα μπορούσαμε να συνδέσουμε αυτό το convolutional layer με ένα ακόμη convolutional layer ως εξής: `self.conv2 = nn.Conv2d(in_channels=32, out_channels=64, kernel_size=3, padding=1)`.
+Σημειώστε ότι η έξοδος του `self.conv1 = nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)` θα είναι ένας τανυστής σχήματος `(batch_size, 32, 48, 48)`, επειδή το 32 είναι ο νέος αριθμός των παραγόμενων καναλιών μεγέθους 48x48 pixel.
 
-Αυτό θα προσθέσει: (32x3x3 (kernel size) + 1 (bias)) x 64 (out_channels) = 18,496 trainable parameters και output σχήματος `(batch_size, 64, 48, 48)`.
+Στη συνέχεια, θα μπορούσαμε να συνδέσουμε αυτό το συνελικτικό επίπεδο με ένα άλλο συνελικτικό επίπεδο ως εξής: `self.conv2 = nn.Conv2d(in_channels=32, out_channels=64, kernel_size=3, padding=1)`.
 
-Όπως βλέπετε, **ο αριθμός των parameters αυξάνεται γρήγορα με κάθε επιπλέον convolutional layer**, ιδιαίτερα όσο αυξάνεται ο αριθμός των output channels.
+Αυτό θα προσθέσει: (32x3x3 (μέγεθος πυρήνα) + 1 (μεροληψία)) x 64 (out_channels) = 18,496 εκπαιδεύσιμες παραμέτρους και μια έξοδο σχήματος `(batch_size, 64, 48, 48)`.
 
-Μια επιλογή για τον έλεγχο της ποσότητας των δεδομένων που χρησιμοποιούνται είναι η χρήση **max pooling** μετά από κάθε convolutional layer. Το max pooling μειώνει τις spatial διαστάσεις των feature maps, γεγονός που βοηθά στη μείωση του αριθμού των parameters και της υπολογιστικής πολυπλοκότητας, διατηρώντας παράλληλα τα σημαντικά features.
+Όπως βλέπετε, **ο αριθμός των παραμέτρων αυξάνεται γρήγορα με κάθε επιπλέον συνελικτικό επίπεδο**, ιδίως καθώς αυξάνεται ο αριθμός των καναλιών εξόδου.
 
-Μπορεί να δηλωθεί ως εξής: `self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)`. Αυτό υποδεικνύει ουσιαστικά τη χρήση ενός grid 2x2 pixels και την επιλογή της μέγιστης τιμής από κάθε grid, ώστε να μειωθεί το μέγεθος του feature map στο μισό. Επιπλέον, το `stride=2` σημαίνει ότι η pooling operation θα μετακινείται κατά 2 pixels κάθε φορά, αποτρέποντας σε αυτή την περίπτωση οποιαδήποτε επικάλυψη μεταξύ των pooling regions.
+Μια επιλογή για τον έλεγχο της ποσότητας των δεδομένων που χρησιμοποιούνται είναι να εφαρμόζουμε **μέγιστη συγκέντρωση (max pooling)** μετά από κάθε συνελικτικό επίπεδο. Η μέγιστη συγκέντρωση μειώνει τις χωρικές διαστάσεις των χαρτών χαρακτηριστικών, συμβάλλοντας στη μείωση του αριθμού των παραμέτρων και της υπολογιστικής πολυπλοκότητας, διατηρώντας παράλληλα σημαντικά χαρακτηριστικά.
 
-Με αυτό το pooling layer, το output shape μετά το πρώτο convolutional layer θα ήταν `(batch_size, 64, 24, 24)` αφού εφαρμοστεί το `self.pool1` στο output του `self.conv2`, μειώνοντας το μέγεθος στο 1/4 του προηγούμενου layer.
+Μπορεί να δηλωθεί ως εξής: `self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)`. Αυτό ουσιαστικά υποδεικνύει τη χρήση ενός πλέγματος 2x2 pixel και τη λήψη της μέγιστης τιμής από κάθε πλέγμα, ώστε να μειωθεί στο μισό το μέγεθος του χάρτη χαρακτηριστικών. Επιπλέον, το `stride=2` σημαίνει ότι η λειτουργία συγκέντρωσης θα μετακινείται κατά 2 pixel κάθε φορά, αποτρέποντας σε αυτήν την περίπτωση την επικάλυψη μεταξύ των περιοχών συγκέντρωσης.
+
+Με αυτό το επίπεδο συγκέντρωσης, το σχήμα της εξόδου μετά το πρώτο συνελικτικό επίπεδο θα είναι `(batch_size, 64, 24, 24)`, αφού εφαρμοστεί το `self.pool1` στην έξοδο του `self.conv2`, μειώνοντας το μέγεθος στο 1/4 του προηγούμενου επιπέδου.
 
 > [!TIP]
-> Είναι σημαντικό να εφαρμόζετε pooling μετά τα convolutional layers, ώστε να μειώνονται οι spatial διαστάσεις των feature maps. Αυτό βοηθά στον έλεγχο του αριθμού των parameters και της υπολογιστικής πολυπλοκότητας, ενώ επιτρέπει στην αρχική παράμετρο να μάθει σημαντικά features.
->You can see the convolutions before a pooling layer as a way to extract features from the input data (like lines, edges), this information will still be present in the pooled output, but the next convolutional layer will not be able to see the original input data, only the pooled output, which is a reduced version of the previous layer with that information.
->In the usual order: `Conv → ReLU → Pool` each 2×2 pooling window now contends with feature activations (“edge present / not”), not raw pixel intensities. Keeping the strongest activation really does keep the most salient evidence.
+> Είναι σημαντικό να εφαρμόζεται συγκέντρωση μετά τα συνελικτικά επίπεδα, ώστε να μειώνονται οι χωρικές διαστάσεις των χαρτών χαρακτηριστικών. Αυτό συμβάλλει στον έλεγχο του αριθμού των παραμέτρων και της υπολογιστικής πολυπλοκότητας, ενώ επιτρέπει στην αρχική παράμετρο να μαθαίνει σημαντικά χαρακτηριστικά.
+>Μπορείτε να δείτε τις συνελίξεις πριν από ένα επίπεδο συγκέντρωσης ως έναν τρόπο εξαγωγής χαρακτηριστικών από τα δεδομένα εισόδου (όπως γραμμές, ακμές). Αυτές οι πληροφορίες θα εξακολουθούν να υπάρχουν στην έξοδο συγκέντρωσης, αλλά το επόμενο συνελικτικό επίπεδο δεν θα μπορεί να δει τα αρχικά δεδομένα εισόδου, παρά μόνο την έξοδο συγκέντρωσης, η οποία είναι μια μειωμένη εκδοχή του προηγούμενου επιπέδου που διατηρεί αυτές τις πληροφορίες.
+>Στη συνηθισμένη σειρά: `Conv → ReLU → Pool`, κάθε παράθυρο συγκέντρωσης 2×2 έχει πλέον να αντιμετωπίσει ενεργοποιήσεις χαρακτηριστικών («υπάρχει ακμή / δεν υπάρχει»), και όχι ακατέργαστες εντάσεις pixel. Η διατήρηση της ισχυρότερης ενεργοποίησης διατηρεί πράγματι τα πιο σημαντικά στοιχεία.
 
-Στη συνέχεια, αφού προσθέσουμε όσα convolutional και pooling layers χρειάζονται, μπορούμε να κάνουμε flatten το output, ώστε να το τροφοδοτήσουμε σε fully connected layers. Αυτό γίνεται με την αλλαγή σχήματος του tensor σε ένα 1D vector για κάθε sample του batch:
+Στη συνέχεια, αφού προσθέσουμε όσα συνελικτικά επίπεδα και επίπεδα συγκέντρωσης χρειάζονται, μπορούμε να ισοπεδώσουμε την έξοδο για να την τροφοδοτήσουμε σε πλήρως συνδεδεμένα επίπεδα. Αυτό γίνεται αλλάζοντας το σχήμα του τανυστή σε ένα μονοδιάστατο διάνυσμα για κάθε δείγμα της δέσμης:
+
 ```python
 x = x.view(-1, 64*24*24)
 ```
-Και με αυτό το 1D διάνυσμα, που περιέχει όλες τις παραμέτρους εκπαίδευσης οι οποίες δημιουργήθηκαν από τα προηγούμενα convolutional και pooling layers, μπορούμε να ορίσουμε ένα fully connected layer όπως:
+
+Και με αυτό το μονοδιάστατο διάνυσμα, το οποίο περιέχει όλες τις παραμέτρους εκπαίδευσης που δημιουργήθηκαν από τα προηγούμενα συνελικτικά και συγκεντρωτικά επίπεδα, μπορούμε να ορίσουμε ένα πλήρως συνδεδεμένο επίπεδο ως εξής:
+
 ```python
 self.fc1 = nn.Linear(64 * 24 * 24, 512)
 ```
-Το οποίο θα λάβει την ισοπεδωμένη έξοδο του προηγούμενου layer και θα τη χαρτογραφήσει σε 512 hidden units.
 
-Σημειώστε ότι αυτό το layer πρόσθεσε `(64 * 24 * 24 + 1 (bias)) * 512 = 3,221,504` trainable parameters, το οποίο αποτελεί σημαντική αύξηση σε σύγκριση με τα convolutional layers. Αυτό συμβαίνει επειδή τα fully connected layers συνδέουν κάθε neuron ενός layer με κάθε neuron του επόμενου layer, οδηγώντας σε μεγάλο αριθμό parameters.
+Η οποία θα λάβει την πεπλατυσμένη έξοδο του προηγούμενου επιπέδου και θα τη χαρτογραφήσει σε 512 κρυφές μονάδες.
 
-Τέλος, μπορούμε να προσθέσουμε ένα output layer για την παραγωγή των τελικών class logits:
+Παρατηρήστε ότι αυτό το επίπεδο πρόσθεσε `(64 * 24 * 24 + 1 (bias)) * 512 = 3,221,504` εκπαιδεύσιμες παραμέτρους, κάτι που αποτελεί σημαντική αύξηση σε σύγκριση με τα συνελικτικά επίπεδα. Αυτό συμβαίνει επειδή τα πλήρως συνδεδεμένα επίπεδα συνδέουν κάθε νευρώνα ενός επιπέδου με κάθε νευρώνα του επόμενου επιπέδου, με αποτέλεσμα μεγάλο αριθμό παραμέτρων.
+
+Τέλος, μπορούμε να προσθέσουμε ένα επίπεδο εξόδου για την παραγωγή των τελικών λογιστών κλάσεων:
+
 ```python
 self.fc2 = nn.Linear(512, num_classes)
 ```
-Αυτό θα προσθέσει `(512 + 1 (bias)) * num_classes` trainable parameters, όπου το `num_classes` είναι ο αριθμός των classes στην εργασία classification (π.χ. 43 για το dataset GTSRB).
 
-Μια τελευταία συνηθισμένη πρακτική είναι να προσθέσετε ένα dropout layer πριν από τα fully connected layers, για την αποφυγή του overfitting. Αυτό μπορεί να γίνει με:
+Αυτό θα προσθέσει `(512 + 1 (bias)) * num_classes` εκπαιδεύσιμες παραμέτρους, όπου το `num_classes` είναι ο αριθμός των κλάσεων στην εργασία ταξινόμησης (π.χ. 43 για το σύνολο δεδομένων GTSRB).
+
+Μια ακόμη συνηθισμένη πρακτική είναι να προσθέσετε ένα επίπεδο dropout πριν από τα πλήρως συνδεδεμένα επίπεδα, ώστε να αποτρέψετε την υπερπροσαρμογή. Αυτό μπορεί να γίνει με:
+
 ```python
 self.dropout = nn.Dropout(0.5)
 ```
-Αυτό το επίπεδο μηδενίζει τυχαία ένα μέρος των μονάδων εισόδου κατά την εκπαίδευση, γεγονός που συμβάλλει στην αποτροπή του overfitting μειώνοντας την εξάρτηση από συγκεκριμένους νευρώνες.
+Αυτό το επίπεδο μηδενίζει τυχαία ένα ποσοστό των μονάδων εισόδου κατά την εκπαίδευση, γεγονός που βοηθά στην αποτροπή της υπερπροσαρμογής μειώνοντας την εξάρτηση από συγκεκριμένους νευρώνες.
 
-### Παράδειγμα κώδικα CNN
+### <span class="translation-source-anchor" id="cnn-code-example"></span>Παράδειγμα κώδικα CNN
+
 ```python
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 class MY_NET(nn.Module):
-def __init__(self, num_classes=32):
-super(MY_NET, self).__init__()
-# Initial conv layer: 3 input channels (RGB), 32 output channels, 3x3 kernel, padding 1
-# This layer will learn basic features like edges and textures
-self.conv1 = nn.Conv2d(
-in_channels=3, out_channels=32, kernel_size=3, padding=1
-)
-# Output: (Batch Size, 32, 48, 48)
+    def __init__(self, num_classes=32):
+        super(MY_NET, self).__init__()
+        # Initial conv layer: 3 input channels (RGB), 32 output channels, 3x3 kernel, padding 1
+        # This layer will learn basic features like edges and textures
+        self.conv1 = nn.Conv2d(
+          in_channels=3, out_channels=32, kernel_size=3, padding=1
+        )
+        # Output: (Batch Size, 32, 48, 48)
 
-# Conv Layer 2: 32 input channels, 64 output channels, 3x3 kernel, padding 1
-# This layer will learn more complex features based on the output of conv1
-self.conv2 = nn.Conv2d(
-in_channels=32, out_channels=64, kernel_size=3, padding=1
-)
-# Output: (Batch Size, 64, 48, 48)
+        # Conv Layer 2: 32 input channels, 64 output channels, 3x3 kernel, padding 1
+        # This layer will learn more complex features based on the output of conv1
+        self.conv2 = nn.Conv2d(
+            in_channels=32, out_channels=64, kernel_size=3, padding=1
+        )
+        # Output: (Batch Size, 64, 48, 48)
 
-# Max Pooling 1: Kernel 2x2, Stride 2. Reduces spatial dimensions by half (1/4th of the previous layer).
-self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)
-# Output: (Batch Size, 64, 24, 24)
+        # Max Pooling 1: Kernel 2x2, Stride 2. Reduces spatial dimensions by half (1/4th of the previous layer).
+        self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)
+        # Output: (Batch Size, 64, 24, 24)
 
-# Conv Layer 3: 64 input channels, 128 output channels, 3x3 kernel, padding 1
-# This layer will learn even more complex features based on the output of conv2
-# Note that the number of output channels can be adjusted based on the complexity of the task
-self.conv3 = nn.Conv2d(
-in_channels=64, out_channels=128, kernel_size=3, padding=1
-)
-# Output: (Batch Size, 128, 24, 24)
+        # Conv Layer 3: 64 input channels, 128 output channels, 3x3 kernel, padding 1
+        # This layer will learn even more complex features based on the output of conv2
+        # Note that the number of output channels can be adjusted based on the complexity of the task
+        self.conv3 = nn.Conv2d(
+            in_channels=64, out_channels=128, kernel_size=3, padding=1
+        )
+        # Output: (Batch Size, 128, 24, 24)
 
-# Max Pooling 2: Kernel 2x2, Stride 2. Reduces spatial dimensions by half again.
-# Reducing the dimensions further helps to control the number of parameters and computational complexity.
-self.pool2 = nn.MaxPool2d(kernel_size=2, stride=2)
-# Output: (Batch Size, 128, 12, 12)
+        # Max Pooling 2: Kernel 2x2, Stride 2. Reduces spatial dimensions by half again.
+        # Reducing the dimensions further helps to control the number of parameters and computational complexity.
+        self.pool2 = nn.MaxPool2d(kernel_size=2, stride=2)
+        # Output: (Batch Size, 128, 12, 12)
 
-# From the second pooling layer, we will flatten the output to feed it into fully connected layers.
-# The feature size is calculated as follows:
-# Feature size = Number of output channels * Height * Width
-self._feature_size = 128 * 12 * 12
+        # From the second pooling layer, we will flatten the output to feed it into fully connected layers.
+        # The feature size is calculated as follows:
+        # Feature size = Number of output channels * Height * Width
+        self._feature_size = 128 * 12 * 12
 
-# Fully Connected Layer 1 (Hidden): Maps flattened features to hidden units.
-# This layer will learn to combine the features extracted by the convolutional layers.
-self.fc1 = nn.Linear(self._feature_size, 512)
+        # Fully Connected Layer 1 (Hidden): Maps flattened features to hidden units.
+        # This layer will learn to combine the features extracted by the convolutional layers.
+        self.fc1 = nn.Linear(self._feature_size, 512)
 
-# Fully Connected Layer 2 (Output): Maps hidden units to class logits.
-# Output size MUST match num_classes
-self.fc2 = nn.Linear(512, num_classes)
+        # Fully Connected Layer 2 (Output): Maps hidden units to class logits.
+        # Output size MUST match num_classes
+        self.fc2 = nn.Linear(512, num_classes)
 
-# Dropout layer configuration with a dropout rate of 0.5.
-# This layer is used to prevent overfitting by randomly setting a fraction of the input units to zero during training.
-self.dropout = nn.Dropout(0.5)
+        # Dropout layer configuration with a dropout rate of 0.5.
+        # This layer is used to prevent overfitting by randomly setting a fraction of the input units to zero during training.
+        self.dropout = nn.Dropout(0.5)
 
-def forward(self, x):
-"""
-The forward method defines the forward pass of the network.
-It takes an input tensor `x` and applies the convolutional layers, pooling layers, and fully connected layers in sequence.
-The input tensor `x` is expected to have the shape (Batch Size, Channels, Height, Width), where:
-- Batch Size: Number of samples in the batch
-- Channels: Number of input channels (e.g., 3 for RGB images)
-- Height: Height of the input image (e.g., 48 for 48x48 images)
-- Width: Width of the input image (e.g., 48 for 48x48 images)
-The output of the forward method is the logits for each class, which can be used for classification tasks.
-Args:
-x (torch.Tensor): Input tensor of shape (Batch Size, Channels, Height, Width)
-Returns:
-torch.Tensor: Output tensor of shape (Batch Size, num_classes) containing the class logits.
-"""
+    def forward(self, x):
+        """
+        The forward method defines the forward pass of the network.
+        It takes an input tensor `x` and applies the convolutional layers, pooling layers, and fully connected layers in sequence.
+        The input tensor `x` is expected to have the shape (Batch Size, Channels, Height, Width), where:
+        - Batch Size: Number of samples in the batch
+        - Channels: Number of input channels (e.g., 3 for RGB images)
+        - Height: Height of the input image (e.g., 48 for 48x48 images)
+        - Width: Width of the input image (e.g., 48 for 48x48 images)
+        The output of the forward method is the logits for each class, which can be used for classification tasks.
+        Args:
+            x (torch.Tensor): Input tensor of shape (Batch Size, Channels, Height, Width)
+        Returns:
+            torch.Tensor: Output tensor of shape (Batch Size, num_classes) containing the class logits.
+        """
 
-# Conv1 -> ReLU -> Conv2 -> ReLU -> Pool1 -> Conv3 -> ReLU -> Pool2
-x = self.conv1(x)
-x = F.relu(x)
-x = self.conv2(x)
-x = F.relu(x)
-x = self.pool1(x)
-x = self.conv3(x)
-x = F.relu(x)
-x = self.pool2(x)
-# At this point, x has shape (Batch Size, 128, 12, 12)
+        # Conv1 -> ReLU -> Conv2 -> ReLU -> Pool1 -> Conv3 -> ReLU -> Pool2
+        x = self.conv1(x)
+        x = F.relu(x)
+        x = self.conv2(x)
+        x = F.relu(x)
+        x = self.pool1(x)
+        x = self.conv3(x)
+        x = F.relu(x)
+        x = self.pool2(x)
+        # At this point, x has shape (Batch Size, 128, 12, 12)
 
-# Flatten the output to feed it into fully connected layers
-x = torch.flatten(x, 1)
+        # Flatten the output to feed it into fully connected layers
+        x = torch.flatten(x, 1)
 
-# Apply dropout to prevent overfitting
-x = self.dropout(x)
-
-# First FC layer with ReLU activation
-x = F.relu(self.fc1(x))
-
-# Apply Dropout again
-x = self.dropout(x)
-# Final FC layer to get logits
-x = self.fc2(x)
-# Output shape will be (Batch Size, num_classes)
-# Note that the output is not passed through a softmax activation here, as it is typically done in the loss function (e.g., CrossEntropyLoss)
-return x
+        # Apply dropout to prevent overfitting
+        x = self.dropout(x)
+        
+        # First FC layer with ReLU activation
+        x = F.relu(self.fc1(x))
+        
+        # Apply Dropout again
+        x = self.dropout(x)
+        # Final FC layer to get logits
+        x = self.fc2(x)
+        # Output shape will be (Batch Size, num_classes)
+        # Note that the output is not passed through a softmax activation here, as it is typically done in the loss function (e.g., CrossEntropyLoss)
+        return x
 ```
-### CNN Code training example
 
-Ο ακόλουθος κώδικας θα δημιουργήσει training data και θα εκπαιδεύσει το μοντέλο `MY_NET` που ορίστηκε παραπάνω. Μερικές ενδιαφέρουσες τιμές που αξίζει να σημειωθούν:
+### <span class="translation-source-anchor" id="cnn-code-training-example"></span>Παράδειγμα εκπαίδευσης κώδικα CNN
 
-- Το `EPOCHS` είναι ο αριθμός των φορών που το μοντέλο θα δει ολόκληρο το dataset κατά την εκπαίδευση. Αν το EPOCH είναι πολύ μικρό, το μοντέλο ενδέχεται να μην μάθει αρκετά· αν είναι πολύ μεγάλο, μπορεί να προκύψει overfitting.
-- Το `LEARNING_RATE` είναι το μέγεθος βήματος για τον optimizer. Ένα μικρό learning rate μπορεί να οδηγήσει σε αργή σύγκλιση, ενώ ένα μεγάλο μπορεί να ξεπεράσει τη βέλτιστη λύση και να αποτρέψει τη σύγκλιση.
-- Το `WEIGHT_DECAY` είναι ένας όρος regularization που βοηθά στην αποτροπή του overfitting, penalizing τα μεγάλα βάρη.
+Ο παρακάτω κώδικας θα δημιουργήσει κάποια δεδομένα εκπαίδευσης και θα εκπαιδεύσει το μοντέλο `MY_NET` που ορίστηκε παραπάνω. Μερικές ενδιαφέρουσες τιμές που αξίζει να σημειωθούν:
 
-Όσον αφορά το training loop, ακολουθούν ορισμένες ενδιαφέρουσες πληροφορίες:
-- Το `criterion = nn.CrossEntropyLoss()` είναι η loss function που χρησιμοποιείται για multi-class classification tasks. Συνδυάζει softmax activation και cross-entropy loss σε μία συνάρτηση, γεγονός που την καθιστά κατάλληλη για την εκπαίδευση μοντέλων που παράγουν class logits.
-- Αν το μοντέλο αναμενόταν να παράγει άλλους τύπους outputs, όπως binary classification ή regression, θα χρησιμοποιούσαμε διαφορετικές loss functions, όπως `nn.BCEWithLogitsLoss()` για binary classification ή `nn.MSELoss()` για regression.
-- Το `optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)` αρχικοποιεί τον Adam optimizer, ο οποίος αποτελεί δημοφιλή επιλογή για την εκπαίδευση deep learning models. Προσαρμόζει το learning rate για κάθε parameter με βάση την πρώτη και τη δεύτερη ροπή των gradients.
-- Θα μπορούσαν επίσης να χρησιμοποιηθούν άλλοι optimizers, όπως `optim.SGD` (Stochastic Gradient Descent) ή `optim.RMSprop`, ανάλογα με τις συγκεκριμένες απαιτήσεις του training task.
-- Η μέθοδος `model.train()` θέτει το μοντέλο σε training mode, επιτρέποντας σε layers όπως τα dropout και batch normalization να συμπεριφέρονται διαφορετικά κατά την εκπαίδευση σε σχέση με το evaluation.
-- Η `optimizer.zero_grad()` διαγράφει τα gradients όλων των optimized tensors πριν από το backward pass, κάτι που είναι απαραίτητο επειδή τα gradients συσσωρεύονται από προεπιλογή στο PyTorch. Αν δεν διαγραφούν, τα gradients από προηγούμενες iterations θα προστίθενταν στα τρέχοντα gradients, οδηγώντας σε εσφαλμένες updates.
-- Η `loss.backward()` υπολογίζει τα gradients της loss ως προς τα model parameters, τα οποία στη συνέχεια χρησιμοποιούνται από τον optimizer για την ενημέρωση των weights.
-- Η `optimizer.step()` ενημερώνει τα model parameters με βάση τα υπολογισμένα gradients και το learning rate.
+- Το `EPOCHS` είναι ο αριθμός των φορών που το μοντέλο θα δει ολόκληρο το σύνολο δεδομένων κατά την εκπαίδευση. Αν το EPOCH είναι πολύ μικρό, το μοντέλο μπορεί να μην μάθει αρκετά· αν είναι πολύ μεγάλο, μπορεί να παρουσιάσει υπερπροσαρμογή.
+- Το `LEARNING_RATE` είναι το μέγεθος βήματος του βελτιστοποιητή. Ένας μικρός ρυθμός μάθησης μπορεί να οδηγήσει σε αργή σύγκλιση, ενώ ένας μεγάλος μπορεί να υπερβεί τη βέλτιστη λύση και να εμποδίσει τη σύγκλιση.
+- Το `WEIGHT_DECAY` είναι ένας όρος κανονικοποίησης που βοηθά στην αποτροπή της υπερπροσαρμογής, επιβάλλοντας ποινή στα μεγάλα βάρη.
+
+Όσον αφορά τον βρόχο εκπαίδευσης, υπάρχουν μερικές ενδιαφέρουσες πληροφορίες που αξίζει να γνωρίζετε:
+- Η `criterion = nn.CrossEntropyLoss()` είναι η συνάρτηση απώλειας που χρησιμοποιείται για εργασίες ταξινόμησης πολλών κλάσεων. Συνδυάζει την ενεργοποίηση softmax και την απώλεια cross-entropy σε μία συνάρτηση, καθιστώντας την κατάλληλη για την εκπαίδευση μοντέλων που παράγουν λογίτες κλάσεων.
+    - Αν αναμενόταν από το μοντέλο να παράγει άλλους τύπους εξόδων, όπως για δυαδική ταξινόμηση ή παλινδρόμηση, θα χρησιμοποιούσαμε διαφορετικές συναρτήσεις απώλειας, όπως την `nn.BCEWithLogitsLoss()` για δυαδική ταξινόμηση ή την `nn.MSELoss()` για παλινδρόμηση.
+- Η `optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)` αρχικοποιεί τον βελτιστοποιητή Adam, ο οποίος αποτελεί δημοφιλή επιλογή για την εκπαίδευση μοντέλων βαθιάς μάθησης. Προσαρμόζει τον ρυθμό μάθησης για κάθε παράμετρο με βάση την πρώτη και τη δεύτερη ροπή των κλίσεων.
+    - Θα μπορούσαν επίσης να χρησιμοποιηθούν και άλλοι βελτιστοποιητές, όπως ο `optim.SGD` (Στοχαστική Κάθοδος Κλίσης) ή ο `optim.RMSprop`, ανάλογα με τις συγκεκριμένες απαιτήσεις της εργασίας εκπαίδευσης.
+- Η μέθοδος `model.train()` θέτει το μοντέλο σε λειτουργία εκπαίδευσης, επιτρέποντας σε επίπεδα όπως το dropout και η κανονικοποίηση κατά παρτίδες να συμπεριφέρονται διαφορετικά κατά την εκπαίδευση σε σύγκριση με την αξιολόγηση.
+- Η `optimizer.zero_grad()` μηδενίζει τις κλίσεις όλων των βελτιστοποιούμενων τενσόρων πριν από το πέρασμα οπισθοδιάδοσης, κάτι που είναι απαραίτητο επειδή στο PyTorch οι κλίσεις συσσωρεύονται από προεπιλογή. Αν δεν μηδενιστούν, οι κλίσεις από προηγούμενες επαναλήψεις θα προστεθούν στις τρέχουσες, οδηγώντας σε λανθασμένες ενημερώσεις.
+- Η `loss.backward()` υπολογίζει τις κλίσεις της απώλειας ως προς τις παραμέτρους του μοντέλου, τις οποίες χρησιμοποιεί στη συνέχεια ο βελτιστοποιητής για να ενημερώσει τα βάρη.
+- Η `optimizer.step()` ενημερώνει τις παραμέτρους του μοντέλου με βάση τις υπολογισμένες κλίσεις και τον ρυθμό μάθησης.
+
 ```python
 import torch, torch.nn.functional as F
 from torch import nn, optim
@@ -268,30 +280,30 @@ MNIST_STD  = (0.3081, 0.3081, 0.3081)
 # ---------------------------------------------------------------------------
 # 1) Baseline transform: resize + tensor (no colour/aug/no normalise)
 transform_base = transforms.Compose([
-transforms.Resize((IMG_SIZE, IMG_SIZE)),      # 🔹 Resize – force all images to 48 × 48 so the CNN sees a fixed geometry
-transforms.Grayscale(num_output_channels=3),  # 🔹 Grayscale→RGB – MNIST is 1-channel; duplicate into 3 channels for convnet
-transforms.ToTensor(),                        # 🔹 ToTensor – convert PIL image [0‒255] → float tensor [0.0‒1.0]
+    transforms.Resize((IMG_SIZE, IMG_SIZE)),      # 🔹 Resize – force all images to 48 × 48 so the CNN sees a fixed geometry
+    transforms.Grayscale(num_output_channels=3),  # 🔹 Grayscale→RGB – MNIST is 1-channel; duplicate into 3 channels for convnet
+    transforms.ToTensor(),                        # 🔹 ToTensor – convert PIL image [0‒255] → float tensor [0.0‒1.0]
 ])
 
 # 2) Training transform: augment  + normalise
 transform_norm = transforms.Compose([
-transforms.Resize((IMG_SIZE, IMG_SIZE)),      # keep 48 × 48 input size
-transforms.Grayscale(num_output_channels=3),  # still need 3 channels
-transforms.RandomRotation(10),                # 🔹 RandomRotation(±10°) – small tilt ⇢ rotation-invariance, combats overfitting
-transforms.ColorJitter(brightness=0.2,
-contrast=0.2),         # 🔹 ColorJitter – pseudo-RGB brightness/contrast noise; extra variety
-transforms.ToTensor(),                        # convert to tensor before numeric ops
-transforms.Normalize(mean=MNIST_MEAN,
-std=MNIST_STD),          # 🔹 Normalize – zero-centre & scale so every channel ≈ N(0,1)
+    transforms.Resize((IMG_SIZE, IMG_SIZE)),      # keep 48 × 48 input size
+    transforms.Grayscale(num_output_channels=3),  # still need 3 channels
+    transforms.RandomRotation(10),                # 🔹 RandomRotation(±10°) – small tilt ⇢ rotation-invariance, combats overfitting
+    transforms.ColorJitter(brightness=0.2,
+                           contrast=0.2),         # 🔹 ColorJitter – pseudo-RGB brightness/contrast noise; extra variety
+    transforms.ToTensor(),                        # convert to tensor before numeric ops
+    transforms.Normalize(mean=MNIST_MEAN,
+                         std=MNIST_STD),          # 🔹 Normalize – zero-centre & scale so every channel ≈ N(0,1)
 ])
 
 # 3) Test/validation transform: only resize + normalise (no aug)
 transform_test = transforms.Compose([
-transforms.Resize((IMG_SIZE, IMG_SIZE)),      # same spatial size as train
-transforms.Grayscale(num_output_channels=3),  # match channel count
-transforms.ToTensor(),                        # tensor conversion
-transforms.Normalize(mean=MNIST_MEAN,
-std=MNIST_STD),          # 🔹 keep test data on same scale as training data
+    transforms.Resize((IMG_SIZE, IMG_SIZE)),      # same spatial size as train
+    transforms.Grayscale(num_output_channels=3),  # match channel count
+    transforms.ToTensor(),                        # tensor conversion
+    transforms.Normalize(mean=MNIST_MEAN,
+                         std=MNIST_STD),          # 🔹 keep test data on same scale as training data
 ])
 
 # ---------------------------------------------------------------------------
@@ -318,36 +330,36 @@ optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT
 # 5. Training loop
 # ---------------------------------------------------------------------------
 for epoch in range(1, EPOCHS + 1):
-model.train()                          # Set model to training mode enabling dropout and batch norm
+    model.train()                          # Set model to training mode enabling dropout and batch norm
+    
+    running_loss = 0.0                     # sums batch losses to compute epoch average
+    correct      = 0                       # number of correct predictions
+    total        = 0                       # number of samples seen
+    
+    # tqdm wraps the loader to show a live progress-bar per epoch
+    for X_batch, y_batch in tqdm(train_loader, desc=f"Epoch {epoch}", leave=False):
+        # 3-a) Move data to GPU (if available) ----------------------------------
+        X_batch, y_batch = X_batch.to(device), y_batch.to(device)
 
-running_loss = 0.0                     # sums batch losses to compute epoch average
-correct      = 0                       # number of correct predictions
-total        = 0                       # number of samples seen
+        # 3-b) Forward pass -----------------------------------------------------
+        logits = model(X_batch)            # raw class scores (shape: [B, NUM_CLASSES])
+        loss   = criterion(logits, y_batch)
 
-# tqdm wraps the loader to show a live progress-bar per epoch
-for X_batch, y_batch in tqdm(train_loader, desc=f"Epoch {epoch}", leave=False):
-# 3-a) Move data to GPU (if available) ----------------------------------
-X_batch, y_batch = X_batch.to(device), y_batch.to(device)
+        # 3-c) Backward pass & parameter update --------------------------------
+        optimizer.zero_grad()              # clear old gradients
+        loss.backward()                    # compute new gradients
+        optimizer.step()                   # gradient → weight update
 
-# 3-b) Forward pass -----------------------------------------------------
-logits = model(X_batch)            # raw class scores (shape: [B, NUM_CLASSES])
-loss   = criterion(logits, y_batch)
+        # 3-d) Statistics -------------------------------------------------------
+        running_loss += loss.item() * X_batch.size(0)     # sum of (batch loss × batch size)
+        preds   = logits.argmax(dim=1)                    # predicted class labels
+        correct += (preds == y_batch).sum().item()        # correct predictions in this batch
+        total   += y_batch.size(0)                        # samples processed so far
 
-# 3-c) Backward pass & parameter update --------------------------------
-optimizer.zero_grad()              # clear old gradients
-loss.backward()                    # compute new gradients
-optimizer.step()                   # gradient → weight update
-
-# 3-d) Statistics -------------------------------------------------------
-running_loss += loss.item() * X_batch.size(0)     # sum of (batch loss × batch size)
-preds   = logits.argmax(dim=1)                    # predicted class labels
-correct += (preds == y_batch).sum().item()        # correct predictions in this batch
-total   += y_batch.size(0)                        # samples processed so far
-
-# 3-e) Epoch-level metrics --------------------------------------------------
-epoch_loss = running_loss / total
-epoch_acc  = 100.0 * correct / total
-print(f"[Epoch {epoch}] loss = {epoch_loss:.4f} | accuracy = {epoch_acc:.2f}%")
+    # 3-e) Epoch-level metrics --------------------------------------------------
+    epoch_loss = running_loss / total
+    epoch_acc  = 100.0 * correct / total
+    print(f"[Epoch {epoch}] loss = {epoch_loss:.4f} | accuracy = {epoch_acc:.2f}%")
 
 print("\n✅ Training finished.\n")
 
@@ -356,13 +368,13 @@ print("\n✅ Training finished.\n")
 # ---------------------------------------------------------------------------
 model.eval() # Set model to evaluation mode (disables dropout and batch norm)
 with torch.no_grad():
-logits_all, labels_all = [], []
-for X, y in test_loader:
-logits_all.append(model(X.to(device)).cpu())
-labels_all.append(y)
-logits_all = torch.cat(logits_all)
-labels_all = torch.cat(labels_all)
-preds_all  = logits_all.argmax(1)
+    logits_all, labels_all = [], []
+    for X, y in test_loader:
+        logits_all.append(model(X.to(device)).cpu())
+        labels_all.append(y)
+    logits_all = torch.cat(logits_all)
+    labels_all = torch.cat(labels_all)
+    preds_all  = logits_all.argmax(1)
 
 test_loss = criterion(logits_all, labels_all).item()
 test_acc  = (preds_all == labels_all).float().mean().item() * 100
@@ -376,47 +388,48 @@ print(classification_report(labels_all, preds_all, zero_division=0))
 print("Confusion matrix (rows = true, cols = pred):")
 print(confusion_matrix(labels_all, preds_all))
 ```
+
 ## Επαναλαμβανόμενα Νευρωνικά Δίκτυα (RNNs) <sup>[[3]](#references)</sup>
 
-Τα Επαναλαμβανόμενα Νευρωνικά Δίκτυα (RNNs) είναι μια κατηγορία νευρωνικών δικτύων σχεδιασμένων για την επεξεργασία διαδοχικών δεδομένων, όπως χρονοσειρές ή φυσική γλώσσα. Σε αντίθεση με τα παραδοσιακά νευρωνικά δίκτυα feedforward, τα RNNs διαθέτουν συνδέσεις που επιστρέφουν στον εαυτό τους, επιτρέποντάς τους να διατηρούν μια κρυφή κατάσταση που καταγράφει πληροφορίες σχετικά με προηγούμενες εισόδους της ακολουθίας.
+Τα Επαναλαμβανόμενα Νευρωνικά Δίκτυα (RNNs) είναι μια κατηγορία νευρωνικών δικτύων σχεδιασμένων για την επεξεργασία διαδοχικών δεδομένων, όπως χρονοσειρών ή φυσικής γλώσσας. Σε αντίθεση με τα παραδοσιακά νευρωνικά δίκτυα πρόσθιας τροφοδότησης, τα RNNs διαθέτουν συνδέσεις που επανακάμπτουν στον εαυτό τους, επιτρέποντάς τους να διατηρούν μια κρυφή κατάσταση η οποία καταγράφει πληροφορίες για προηγούμενες εισόδους της ακολουθίας.
 
-Τα κύρια στοιχεία των RNNs περιλαμβάνουν:
-- **Επαναλαμβανόμενα Επίπεδα**: Αυτά τα επίπεδα επεξεργάζονται τις ακολουθίες εισόδου ένα χρονικό βήμα κάθε φορά, ενημερώνοντας την κρυφή τους κατάσταση με βάση την τρέχουσα είσοδο και την προηγούμενη κρυφή κατάσταση. Αυτό επιτρέπει στα RNNs να μαθαίνουν χρονικές εξαρτήσεις στα δεδομένα.
-- **Κρυφή Κατάσταση**: Η κρυφή κατάσταση είναι ένα διάνυσμα που συνοψίζει τις πληροφορίες από προηγούμενα χρονικά βήματα. Ενημερώνεται σε κάθε χρονικό βήμα και χρησιμοποιείται για την πραγματοποίηση προβλέψεων σχετικά με την τρέχουσα είσοδο.
-- **Επίπεδο Εξόδου**: Το επίπεδο εξόδου παράγει τις τελικές προβλέψεις με βάση την κρυφή κατάσταση. Σε πολλές περιπτώσεις, τα RNNs χρησιμοποιούνται για εργασίες όπως η μοντελοποίηση γλώσσας, όπου η έξοδος είναι μια κατανομή πιθανοτήτων πάνω στην επόμενη λέξη μιας ακολουθίας.
+Τα κύρια συστατικά των RNNs περιλαμβάνουν:
+- **Επαναλαμβανόμενα Επίπεδα**: Αυτά τα επίπεδα επεξεργάζονται τις ακολουθίες εισόδου ένα χρονικό βήμα τη φορά, ενημερώνοντας την κρυφή τους κατάσταση με βάση την τρέχουσα είσοδο και την προηγούμενη κρυφή κατάσταση. Αυτό επιτρέπει στα RNNs να μαθαίνουν χρονικές εξαρτήσεις στα δεδομένα.
+- **Κρυφή Κατάσταση**: Η κρυφή κατάσταση είναι ένα διάνυσμα που συνοψίζει τις πληροφορίες από προηγούμενα χρονικά βήματα. Ενημερώνεται σε κάθε χρονικό βήμα και χρησιμοποιείται για την πραγματοποίηση προβλέψεων για την τρέχουσα είσοδο.
+- **Επίπεδο Εξόδου**: Το επίπεδο εξόδου παράγει τις τελικές προβλέψεις με βάση την κρυφή κατάσταση. Σε πολλές περιπτώσεις, τα RNNs χρησιμοποιούνται για εργασίες όπως η γλωσσική μοντελοποίηση, όπου η έξοδος είναι μια κατανομή πιθανότητας πάνω στην επόμενη λέξη μιας ακολουθίας.
 
-Για παράδειγμα, σε ένα μοντέλο γλώσσας, το RNN επεξεργάζεται μια ακολουθία λέξεων, για παράδειγμα, "The cat sat on the" και προβλέπει την επόμενη λέξη με βάση το πλαίσιο που παρέχουν οι προηγούμενες λέξεις, σε αυτή την περίπτωση, "mat".
+Για παράδειγμα, σε ένα γλωσσικό μοντέλο, το RNN επεξεργάζεται μια ακολουθία λέξεων, για παράδειγμα, «Η γάτα κάθισε πάνω στο» και προβλέπει την επόμενη λέξη με βάση το πλαίσιο που παρέχουν οι προηγούμενες λέξεις, δηλαδή, σε αυτή την περίπτωση, «χαλάκι».
 
-### Long Short-Term Memory (LSTM) και Gated Recurrent Unit (GRU) <sup>[[3]](#references)</sup>
+### Μακρά Βραχυπρόθεσμη Μνήμη (LSTM) και Μονάδα Επαναλαμβανόμενης Πύλης (GRU) <sup>[[3]](#references)</sup>
 
-Τα RNNs είναι ιδιαίτερα αποτελεσματικά για εργασίες που περιλαμβάνουν διαδοχικά δεδομένα, όπως η μοντελοποίηση γλώσσας, η αυτόματη μετάφραση και η αναγνώριση ομιλίας. Ωστόσο, μπορεί να δυσκολεύονται με **εξαρτήσεις μεγάλης εμβέλειας λόγω προβλημάτων όπως τα gradients που εξαφανίζονται**.
+Τα RNNs είναι ιδιαίτερα αποτελεσματικά για εργασίες που περιλαμβάνουν διαδοχικά δεδομένα, όπως η γλωσσική μοντελοποίηση, η αυτόματη μετάφραση και η αναγνώριση ομιλίας. Ωστόσο, μπορεί να δυσκολεύονται με **εξαρτήσεις μεγάλης εμβέλειας λόγω προβλημάτων όπως η εξαφάνιση των κλίσεων**.
 
-Για την αντιμετώπιση αυτού του προβλήματος, αναπτύχθηκαν εξειδικευμένες αρχιτεκτονικές όπως τα Long Short-Term Memory (LSTM) και Gated Recurrent Unit (GRU). Αυτές οι αρχιτεκτονικές εισάγουν μηχανισμούς πυλών που ελέγχουν τη ροή των πληροφοριών, επιτρέποντάς τους να καταγράφουν αποτελεσματικότερα εξαρτήσεις μεγάλης εμβέλειας.
+Για την αντιμετώπιση αυτού του προβλήματος, αναπτύχθηκαν εξειδικευμένες αρχιτεκτονικές όπως η Μακρά Βραχυπρόθεσμη Μνήμη (LSTM) και η Μονάδα Επαναλαμβανόμενης Πύλης (GRU). Αυτές οι αρχιτεκτονικές εισάγουν μηχανισμούς πυλών που ελέγχουν τη ροή των πληροφοριών, επιτρέποντάς τους να αποτυπώνουν αποτελεσματικότερα εξαρτήσεις μεγάλης εμβέλειας.
 
-- **LSTM**: Τα δίκτυα LSTM χρησιμοποιούν τρεις πύλες (πύλη εισόδου, πύλη λήθης και πύλη εξόδου) για να ρυθμίζουν τη ροή των πληροφοριών προς και από την κατάσταση του cell, επιτρέποντάς τους να θυμούνται ή να ξεχνούν πληροφορίες σε μεγάλες ακολουθίες. Η πύλη εισόδου ελέγχει πόσες νέες πληροφορίες θα προστεθούν με βάση την είσοδο και την προηγούμενη κρυφή κατάσταση, ενώ η πύλη λήθης ελέγχει πόσες πληροφορίες θα απορριφθούν. Συνδυάζοντας την πύλη εισόδου και την πύλη λήθης, λαμβάνουμε τη νέα κατάσταση. Τέλος, συνδυάζοντας τη νέα κατάσταση του cell με την είσοδο και την προηγούμενη κρυφή κατάσταση, λαμβάνουμε επίσης τη νέα κρυφή κατάσταση.
-- **GRU**: Τα δίκτυα GRU απλοποιούν την αρχιτεκτονική LSTM συνδυάζοντας τις πύλες εισόδου και λήθης σε μία ενιαία πύλη ενημέρωσης, καθιστώντας τα υπολογιστικά αποδοτικότερα, ενώ εξακολουθούν να καταγράφουν εξαρτήσεις μεγάλης εμβέλειας.
+- **LSTM**: Τα δίκτυα LSTM χρησιμοποιούν τρεις πύλες (πύλη εισόδου, πύλη λήθης και πύλη εξόδου) για να ρυθμίζουν τη ροή των πληροφοριών προς και από την κατάσταση του κελιού, επιτρέποντάς τους να θυμούνται ή να ξεχνούν πληροφορίες σε μεγάλες ακολουθίες. Η πύλη εισόδου ελέγχει πόσες νέες πληροφορίες θα προστεθούν με βάση την είσοδο και την προηγούμενη κρυφή κατάσταση, ενώ η πύλη λήθης ελέγχει πόσες πληροφορίες θα απορριφθούν. Συνδυάζοντας την πύλη εισόδου και την πύλη λήθης, λαμβάνουμε τη νέα κατάσταση. Τέλος, συνδυάζοντας τη νέα κατάσταση του κελιού με την είσοδο και την προηγούμενη κρυφή κατάσταση, λαμβάνουμε επίσης τη νέα κρυφή κατάσταση.
+- **GRU**: Τα δίκτυα GRU απλοποιούν την αρχιτεκτονική LSTM συνδυάζοντας τις πύλες εισόδου και λήθης σε μία ενιαία πύλη ενημέρωσης, καθιστώντας τα υπολογιστικά αποδοτικότερα, ενώ εξακολουθούν να αποτυπώνουν εξαρτήσεις μεγάλης εμβέλειας.
 
-## LLMs (Μεγάλα Γλωσσικά Μοντέλα)
+## <span class="translation-source-anchor" id="llms-large-language-models"></span>LLMs (Μεγάλα Γλωσσικά Μοντέλα)
 
-Τα Μεγάλα Γλωσσικά Μοντέλα (LLMs) είναι ένας τύπος μοντέλου deep learning, σχεδιασμένος ειδικά για εργασίες επεξεργασίας φυσικής γλώσσας. Εκπαιδεύονται σε τεράστιες ποσότητες δεδομένων κειμένου και μπορούν να δημιουργούν κείμενο που μοιάζει με ανθρώπινο, να απαντούν σε ερωτήσεις, να μεταφράζουν γλώσσες και να εκτελούν διάφορες άλλες εργασίες που σχετίζονται με τη γλώσσα.
-Τα LLMs βασίζονται συνήθως σε αρχιτεκτονικές transformer, οι οποίες χρησιμοποιούν μηχανισμούς self-attention για να καταγράφουν τις σχέσεις μεταξύ των λέξεων μιας ακολουθίας, επιτρέποντάς τους να κατανοούν το πλαίσιο και να δημιουργούν συνεκτικό κείμενο.
+Τα Μεγάλα Γλωσσικά Μοντέλα (LLMs) είναι ένας τύπος μοντέλου βαθιάς μάθησης ειδικά σχεδιασμένου για εργασίες επεξεργασίας φυσικής γλώσσας. Εκπαιδεύονται σε τεράστιες ποσότητες δεδομένων κειμένου και μπορούν να παράγουν κείμενο που μοιάζει με ανθρώπινο, να απαντούν σε ερωτήσεις, να μεταφράζουν γλώσσες και να εκτελούν διάφορες άλλες εργασίες που σχετίζονται με τη γλώσσα.
+Τα LLMs βασίζονται συνήθως σε αρχιτεκτονικές Transformer, οι οποίες χρησιμοποιούν μηχανισμούς αυτοπροσοχής για να αποτυπώνουν τις σχέσεις μεταξύ των λέξεων μιας ακολουθίας, επιτρέποντάς τους να κατανοούν το πλαίσιο και να παράγουν συνεκτικό κείμενο.
 
 ### Αρχιτεκτονική Transformer <sup>[[4]](#references)</sup>
-Η αρχιτεκτονική transformer αποτελεί τη βάση πολλών LLMs. Αποτελείται από μια δομή encoder-decoder, όπου ο encoder επεξεργάζεται την ακολουθία εισόδου και ο decoder δημιουργεί την ακολουθία εξόδου. Τα βασικά στοιχεία της αρχιτεκτονικής transformer περιλαμβάνουν:
-- **Μηχανισμός Self-Attention**: Αυτός ο μηχανισμός επιτρέπει στο μοντέλο να σταθμίζει τη σημασία διαφορετικών λέξεων σε μια ακολουθία κατά τη δημιουργία αναπαραστάσεων. Υπολογίζει scores attention με βάση τις σχέσεις μεταξύ των λέξεων, επιτρέποντας στο μοντέλο να εστιάζει στο σχετικό πλαίσιο.
-- **Multi-Head Attention**: Αυτό το στοιχείο επιτρέπει στο μοντέλο να καταγράφει πολλαπλές σχέσεις μεταξύ των λέξεων χρησιμοποιώντας πολλαπλές κεφαλές attention, καθεμία από τις οποίες εστιάζει σε διαφορετικές πτυχές της εισόδου.
-- **Positional Encoding**: Επειδή οι transformers δεν διαθέτουν ενσωματωμένη αντίληψη της σειράς των λέξεων, προστίθεται positional encoding στα embeddings εισόδου ώστε να παρέχονται πληροφορίες σχετικά με τη θέση των λέξεων στην ακολουθία.
+Η αρχιτεκτονική Transformer αποτελεί τη βάση πολλών LLMs. Αποτελείται από μια δομή κωδικοποιητή-αποκωδικοποιητή, όπου ο κωδικοποιητής επεξεργάζεται την ακολουθία εισόδου και ο αποκωδικοποιητής παράγει την ακολουθία εξόδου. Τα βασικά συστατικά της αρχιτεκτονικής Transformer περιλαμβάνουν:
+- **Μηχανισμός Αυτοπροσοχής**: Αυτός ο μηχανισμός επιτρέπει στο μοντέλο να σταθμίζει τη σημασία διαφορετικών λέξεων σε μια ακολουθία κατά την παραγωγή αναπαραστάσεων. Υπολογίζει βαθμολογίες προσοχής με βάση τις σχέσεις μεταξύ των λέξεων, επιτρέποντας στο μοντέλο να εστιάζει στο σχετικό πλαίσιο.
+- **Προσοχή Πολλαπλών Κεφαλών**: Αυτό το συστατικό επιτρέπει στο μοντέλο να αποτυπώνει πολλαπλές σχέσεις μεταξύ των λέξεων χρησιμοποιώντας πολλαπλές κεφαλές προσοχής, καθεμία από τις οποίες εστιάζει σε διαφορετικές πτυχές της εισόδου.
+- **Κωδικοποίηση Θέσης**: Επειδή οι Transformers δεν διαθέτουν ενσωματωμένη έννοια της σειράς των λέξεων, προστίθεται κωδικοποίηση θέσης στις ενσωματώσεις εισόδου, ώστε να παρέχονται πληροφορίες σχετικά με τη θέση των λέξεων στην ακολουθία.
 
-## Μοντέλα Diffusion <sup>[[5]](#references)</sup>
-Τα μοντέλα diffusion είναι μια κατηγορία generative μοντέλων που μαθαίνουν να δημιουργούν δεδομένα προσομοιώνοντας μια διαδικασία diffusion. Είναι ιδιαίτερα αποτελεσματικά για εργασίες όπως η δημιουργία εικόνων και έχουν γίνει δημοφιλή τα τελευταία χρόνια.
-Τα μοντέλα diffusion λειτουργούν μετασχηματίζοντας σταδιακά μια απλή κατανομή θορύβου σε μια σύνθετη κατανομή δεδομένων μέσω μιας σειράς βημάτων diffusion. Τα βασικά στοιχεία των μοντέλων diffusion περιλαμβάνουν:
-- **Διαδικασία Forward Diffusion**: Αυτή η διαδικασία προσθέτει σταδιακά θόρυβο στα δεδομένα, μετασχηματίζοντάς τα σε μια απλή κατανομή θορύβου. Η διαδικασία forward diffusion ορίζεται συνήθως από μια σειρά επιπέδων θορύβου, όπου κάθε επίπεδο αντιστοιχεί σε συγκεκριμένη ποσότητα θορύβου που προστίθεται στα δεδομένα.
-- **Διαδικασία Reverse Diffusion**: Αυτή η διαδικασία μαθαίνει να αντιστρέφει τη διαδικασία forward diffusion, αποθορυβοποιώντας σταδιακά τα δεδομένα για να δημιουργήσει δείγματα από την κατανομή-στόχο. Η διαδικασία reverse diffusion εκπαιδεύεται χρησιμοποιώντας μια συνάρτηση loss που ενθαρρύνει το μοντέλο να ανακατασκευάζει τα αρχικά δεδομένα από θορυβώδη δείγματα.
+## Μοντέλα Διάχυσης <sup>[[5]](#references)</sup>
+Τα μοντέλα διάχυσης είναι μια κατηγορία παραγωγικών μοντέλων που μαθαίνουν να παράγουν δεδομένα προσομοιώνοντας μια διαδικασία διάχυσης. Είναι ιδιαίτερα αποτελεσματικά για εργασίες όπως η δημιουργία εικόνων και έχουν γίνει δημοφιλή τα τελευταία χρόνια.
+Τα μοντέλα διάχυσης λειτουργούν μετασχηματίζοντας σταδιακά μια απλή κατανομή θορύβου σε μια σύνθετη κατανομή δεδομένων μέσω μιας σειράς βημάτων διάχυσης. Τα βασικά συστατικά των μοντέλων διάχυσης περιλαμβάνουν:
+- **Διαδικασία Πρόσθιας Διάχυσης**: Αυτή η διαδικασία προσθέτει σταδιακά θόρυβο στα δεδομένα, μετασχηματίζοντάς τα σε μια απλή κατανομή θορύβου. Η διαδικασία πρόσθιας διάχυσης ορίζεται συνήθως από μια σειρά επιπέδων θορύβου, όπου κάθε επίπεδο αντιστοιχεί σε συγκεκριμένη ποσότητα θορύβου που προστίθεται στα δεδομένα.
+- **Διαδικασία Αντίστροφης Διάχυσης**: Αυτή η διαδικασία μαθαίνει να αντιστρέφει τη διαδικασία πρόσθιας διάχυσης, αφαιρώντας σταδιακά τον θόρυβο από τα δεδομένα ώστε να παράγει δείγματα από την κατανομή-στόχο. Η διαδικασία αντίστροφης διάχυσης εκπαιδεύεται με τη χρήση μιας συνάρτησης απώλειας που ενθαρρύνει το μοντέλο να ανακατασκευάζει τα αρχικά δεδομένα από δείγματα με θόρυβο.
 
-Επιπλέον, για να δημιουργήσουν μια εικόνα από ένα prompt κειμένου, τα μοντέλα diffusion ακολουθούν συνήθως τα εξής βήματα:
-1. **Κωδικοποίηση Κειμένου**: Το prompt κειμένου κωδικοποιείται σε μια λανθάνουσα αναπαράσταση χρησιμοποιώντας έναν text encoder (π.χ. ένα μοντέλο βασισμένο σε transformer). Αυτή η αναπαράσταση καταγράφει τη σημασιολογική σημασία του κειμένου.
-2. **Δειγματοληψία Θορύβου**: Γίνεται δειγματοληψία ενός τυχαίου διανύσματος θορύβου από μια Gaussian κατανομή.
-3. **Βήματα Diffusion**: Το μοντέλο εφαρμόζει μια σειρά βημάτων diffusion, μετασχηματίζοντας σταδιακά το διάνυσμα θορύβου σε μια εικόνα που αντιστοιχεί στο prompt κειμένου. Κάθε βήμα περιλαμβάνει την εφαρμογή μαθημένων μετασχηματισμών για την αποθορυβοποίηση της εικόνας.
+Επιπλέον, για να δημιουργήσουν μια εικόνα από μια προτροπή κειμένου, τα μοντέλα διάχυσης ακολουθούν συνήθως τα εξής βήματα:
+1. **Κωδικοποίηση Κειμένου**: Η προτροπή κειμένου κωδικοποιείται σε μια λανθάνουσα αναπαράσταση με τη χρήση ενός κωδικοποιητή κειμένου (π.χ., ενός μοντέλου βασισμένου σε Transformer). Αυτή η αναπαράσταση αποτυπώνει τη σημασιολογική σημασία του κειμένου.
+2. **Δειγματοληψία Θορύβου**: Γίνεται δειγματοληψία ενός τυχαίου διανύσματος θορύβου από μια Γκαουσιανή κατανομή.
+3. **Βήματα Διάχυσης**: Το μοντέλο εφαρμόζει μια σειρά βημάτων διάχυσης, μετασχηματίζοντας σταδιακά το διάνυσμα θορύβου σε μια εικόνα που αντιστοιχεί στην προτροπή κειμένου. Κάθε βήμα περιλαμβάνει την εφαρμογή μαθημένων μετασχηματισμών για την αφαίρεση θορύβου από την εικόνα.
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
@@ -424,6 +437,6 @@ print(confusion_matrix(labels_all, preds_all))
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)
 - [3] [PyTorch - LSTM](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html)
 - [4] [PyTorch - Transformer](https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html)
-- [5] [Μοντέλα Πιθανοτικής Diffusion με Αποθορυβοποίηση](https://arxiv.org/abs/2006.11239)
+- [5] [Μοντέλα Πιθανοτικής Διάχυσης Αφαίρεσης Θορύβου](https://arxiv.org/abs/2006.11239)
 
 {{#include ../banners/hacktricks-training.md}}
