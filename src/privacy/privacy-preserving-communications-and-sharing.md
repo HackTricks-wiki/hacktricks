@@ -130,7 +130,7 @@ exiftool -a -u -g1 ./original/photo.jpg
 
 # Write a new JPEG while retaining color-profile/color-space information
 exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags \
--o ./clean/photo.jpg ./original/photo.jpg
+  -o ./clean/photo.jpg ./original/photo.jpg
 
 # Re-inspect the output
 exiftool -a -u -g1 ./clean/photo.jpg
