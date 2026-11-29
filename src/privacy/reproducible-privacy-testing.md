@@ -9,9 +9,9 @@ Privacy 配置并不是在成功连接时就完成了。只有当其声明的边
 使用三个角色，最好分别位于不同的 provider/network：
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 在每次测试前记录：
@@ -51,7 +51,7 @@ ip -6 route get 2001:db8::10
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 使用由 tester 控制的真实 domain、经过身份验证的 TLS，以及不包含敏感信息的 path token。检查 server log：
 
