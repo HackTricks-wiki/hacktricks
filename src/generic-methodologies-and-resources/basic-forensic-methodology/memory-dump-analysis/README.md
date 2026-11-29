@@ -4,7 +4,7 @@
 
 ## 开始
 
-开始在 **pcap** 中**搜索** **malware**。使用 [**恶意软件分析**](../malware-analysis.md) 中提到的 **tools**。
+开始在 PCAP 中**搜索** **恶意软件**。使用 [**恶意软件分析**](../malware-analysis.md) 中提到的 **工具**。
 
 ## [Volatility](volatility-cheatsheet.md)
 
@@ -30,7 +30,7 @@
 
 无论如何，Visual Studio 并不是执行深度转储分析的最佳工具。
 
-你应该使用 **IDA** 或 **Radare** 打开它，以便进行**深入**检查。
+你应该使用 **IDA** 或 **Radare** **打开**它，以便进行**深入**检查。
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
