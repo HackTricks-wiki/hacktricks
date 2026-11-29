@@ -208,7 +208,7 @@ True
 
 Επιπλέον, μπορείτε να χρησιμοποιήσετε το `proj.hook_symbol(name, hook)`, δίνοντας το όνομα ενός symbol ως πρώτο όρισμα, για να κάνετε hook στη διεύθυνση όπου βρίσκεται το symbol<sup>[[1]](#references)</sup>
 
-## Examples
+## <span class="translation-source-anchor" id="examples"></span>Παραδείγματα
 
 Για πρακτική εύρεση διαδρομών, μοντελοποίηση εισόδου, function hooks και έλεγχο instruction pointers που ελέγχονται από την είσοδο, δείτε τα [angr examples](angr-examples.md).
 
