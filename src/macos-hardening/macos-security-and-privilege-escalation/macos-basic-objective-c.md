@@ -70,7 +70,7 @@ Os métodos de classe são definidos com o **sinal de mais** (+), não com o hí
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Métodos de leitura e escrita de propriedades
 
 Para **definir** e **obter** propriedades, você poderia fazer isso com uma **notação de ponto** ou como se estivesse **chamando um método**:
 ```objectivec
@@ -91,7 +91,7 @@ _numberOfWheels = +10000;
 NSLog(@"Number of wheels: %i", self.numberOfLeaves);
 }
 ```
-### Protocols
+### <span class="translation-source-anchor" id="protocols"></span>Protocolos
 
 Protocols são conjuntos de declarações de métodos (sem properties). Uma class que implementa um protocol implementa os métodos declarados.
 
