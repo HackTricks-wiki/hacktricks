@@ -89,7 +89,7 @@ sha256sum case123-os.vhd > case123-os.vhd.sha256
 
 악성 파일시스템은 호스트 커널의 파티션 및 파일시스템 파서를 공격할 수 있습니다. QEMU는 신뢰할 수 없는 게스트 이미지를 호스트 NBD에 연결해 마운트하지 말라고 명시적으로 경고하며, libguestfs는 신뢰할 수 없는 게스트 파일시스템을 loop 또는 `kpartx`로 직접 마운트하지 말 것을 권장합니다.<sup>[[2]](#references)[[16]](#references)</sup>
 
-알 수 없거나 공격자가 제어하는 이미지에는 `guestmount`를 사용하는 것이 좋습니다. `guestmount`는 작은 appliance 안에서 게스트를 파싱하고 마운트한 다음, FUSE를 통해 파일을 노출합니다. 자동 감지 대신 알려진 형식을 지정하고 appliance 쪽은 읽기 전용으로 유지하세요.<sup>[[17]](#references)</sup>
+알 수 없거나 공격자가 제어하는 이미지에는 `guestmount`를 사용하는 것이 좋습니다. guestmount는 작은 appliance 안에서 게스트를 파싱하고 마운트한 다음, FUSE를 통해 파일을 노출합니다. 자동 감지 대신 알려진 형식을 지정하고 appliance 쪽은 읽기 전용으로 유지하세요.<sup>[[17]](#references)</sup>
 
 ```bash
 mkdir -p /mnt/evidence
