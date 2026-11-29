@@ -9,9 +9,9 @@ Podešavanje privatnosti nije završeno kada se poveže. Završeno je tek kada j
 Koristite tri uloge, po mogućstvu na odvojenim provajderima/mrežama:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Pre svakog testa zabeležite:
@@ -51,7 +51,7 @@ Postavite URL endpointa u vašem vlasništvu, a zatim zatražite jedinstvenu bez
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Koristite domen kojim upravlja tester, authenticated TLS i token putanje koji nije osetljiv. Pregledajte server log za:
 
