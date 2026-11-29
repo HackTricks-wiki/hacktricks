@@ -47,7 +47,7 @@ Bu durumda `osadecompile` normal kaynak kodunu kurtarmayı reddeder; ancak bytec
 
 SentinelOne'ın run-only araştırması, bu kısıtlamaya rağmen yapının nasıl kurtarılabileceğini açıklar. `applescript-disassembler` ve `aevt_decompile`, derlenmiş scripti ve Apple Event verilerini incelemeye yardımcı olur.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [macOS TCC User Privacy Protections'ı Yanlışlıkla ve Tasarım Gereği Bypass Etme](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [2] [AppleScript'i macOS CLI Tools'ta Çalıştırma: Belgelenmemiş Kısımlar](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)

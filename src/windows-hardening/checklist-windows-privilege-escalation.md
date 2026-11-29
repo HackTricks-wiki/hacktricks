@@ -119,7 +119,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Project Zero - UI Access'i kötüye kullanarak Administrator Protection'ı atlatma](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [MDSec - RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)

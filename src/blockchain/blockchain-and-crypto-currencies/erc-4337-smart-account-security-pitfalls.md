@@ -116,7 +116,7 @@ owner = newOwner;
 - Yayına almadan önce bundler'ın multi-pass validation işlemini ve trace edilmiş full-bundle kontrolünü çalıştırın.
 - ERC-7702 için init işlemini EOA authorization'a bağlayın ve yalnızca bir kez çalışmasına izin verin; ERC-4337 akışlarında caller'ı `EntryPoint.senderCreator()` ile sınırlandırın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [ERC1271 Replay - 15+ Etkilenen Ekip (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
 - [2] [ERC-4337 smart account'larında altı hata (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)

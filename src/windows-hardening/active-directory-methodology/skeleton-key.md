@@ -45,7 +45,7 @@ Injection işleminden sonra herhangi bir domain hesabıyla, ancak `mimikatz` par
 
 Ek credential-hardening rehberliği için [Windows credentials protections](../stealing-credentials/credentials-protections.md) sayfasına bakın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Netwrix – Active Directory'de Skeleton Key saldırısı (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

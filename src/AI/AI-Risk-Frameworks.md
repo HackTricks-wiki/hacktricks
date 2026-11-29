@@ -247,7 +247,7 @@ Bu durum aynı anda birkaç AI risk kategorisine girer: **AI tedarik zinciri sal
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [OWASP Makine Öğreniminin En Önemli 10 Güvenlik Açığı](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – Riskler](https://saif.google/secure-ai-framework/risks)

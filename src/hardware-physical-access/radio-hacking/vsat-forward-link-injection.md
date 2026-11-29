@@ -18,7 +18,7 @@ Kullanıcı trafiği için kullanılan bir IPsec veya VPN tüneli, daha önceki 
 
 İlk I/Q incelemesi için [radyo sinyali analizine](../hardware-hacking/radio.md) bakın. Kart üzerindeki firmware ve parser incelemesi için [firmware analizine](../firmware-analysis/) bakın. Diğer arayüzler için [Radio Hacking genel bakışına](./) dönün.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Bisping et al. - VSAT Uydu Modemlerine Yönelik Kablosuz Sinyal Enjeksiyonu Saldırıları (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: Mevcut VSAT Sistemi Uygulamalarındaki Yerleşik Güvenlik Sorunlarının Ortaya Çıkarılması (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

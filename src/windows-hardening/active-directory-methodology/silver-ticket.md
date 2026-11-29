@@ -220,7 +220,7 @@ dcsync.md
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Kerberos: Silver Tickets - ired.team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-silver-tickets)
 - [2] [Kerberos (II): Kerberos'a nasıl saldırılır? - Tarlogic](https://www.tarlogic.com/blog/how-to-attack-kerberos/)

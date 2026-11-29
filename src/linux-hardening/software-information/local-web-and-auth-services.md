@@ -142,6 +142,6 @@ Bir ana bilgisayar kullanıcısı, container içinde çalışan AWS uyumlu bir e
 
 Saklanan bir sır, yerel ayrıcalık yükseltmesi için ancak mevcut API kimliği bu sırrı alabiliyorsa ve ayrıcalıkları daha yüksek başka bir hesap ele geçirilen kimlik bilgisini kabul ediyorsa işe yarar. Şifrelenmiş yerel bir blob için ayrıca dosyayı okuma erişimi, eşleşen ve kullanılabilir bir KMS anahtarı ile algoritma ve etkin şifre çözme erişimi gerekir. [Asimetrik bir KMS anahtarı](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html) için şifre çözme isteğinde, blob'u şifrelemek üzere kullanılan algoritma belirtilmelidir. Rutin envanter sırasında otomatik ana bilgisayar envanterini süreç, dinleyici, yapılandırma yolu ve dosya izinlerine ilişkin kanıtlarla sınırlayın; sır değerlerini veya şifresi çözülmüş düz metni istemeyin ya da yazdırmayın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [VulnCheck - CWP2Shell: Asla Hayır Demeyen Giriş Sayfası](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

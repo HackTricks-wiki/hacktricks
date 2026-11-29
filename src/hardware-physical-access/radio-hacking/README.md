@@ -16,7 +16,7 @@ Uygulanabilir bir iş akışında frekans bandını ve kanal genişliğini belir
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Great Scott Gadgets - HackRF ile Yazılım Tanımlı Radyo](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

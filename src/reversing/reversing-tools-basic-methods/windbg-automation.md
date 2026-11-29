@@ -83,7 +83,7 @@ Komut dilinde yazılması zahmetli olan mantıklar için PyKD; türü belirlenmi
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Corelan: Hata Ayıklama - WinDBG(X) Otomasyonu ve Betik Yazımı - Bölüm 1](https://corelan.be/index.php/2026/04/17/debugging-windbgx-automation-scripting-part-1)
 - [2] [Microsoft: sx, sxd, sxe, sxi, sxn, sxr, sx- (İstisnaları Ayarlama)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)

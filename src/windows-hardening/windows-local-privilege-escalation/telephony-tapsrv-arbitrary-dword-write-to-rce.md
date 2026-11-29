@@ -42,7 +42,7 @@ CreateFileW(pszDomainUser, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_EXISTING, 
 - Client tarafından sağlanan path'leri açmadan önce mailslot namespace validation (`\\*\MAILSLOT\`) uygulayın.
 - `C:\Windows\TAPI\tsec.ini` ACL'lerini sıkılaştırın ve değişiklikleri monitor edin; default olmayan path'leri yükleyen `GetUIDllName` çağrılarını alert'leyin.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Kim hatta? Windows Telephony Service'te RCE Exploiting (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)

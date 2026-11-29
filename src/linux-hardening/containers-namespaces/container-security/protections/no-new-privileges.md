@@ -132,7 +132,7 @@ Burada ilginç olanlar:
 
 Bu protection çoğu zaman runtime bunu desteklemediği için değil, hiç kimse etkinleştirmediği için yoktur.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Linux kernel documentation: No New Privileges Flag](https://docs.kernel.org/userspace-api/no_new_privs.html)
 - [2] [Kubernetes: Configure a Security Context for a Pod or Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

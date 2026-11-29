@@ -44,7 +44,7 @@ Birleşik PoC şu sırayı kullanır; bellek kopyalama APC'leri, uzaktan yazma h
 
 `NtWriteVirtualMemory` kullanılmaması, hedefte hiç yazma olmadığı **anlamına gelmez**: `GetThreadDescription` ve `RtlMoveMemory` bu yazmaları hedefin içinde gerçekleştirir.<sup>[[1]](#references)[[3]](#references)</sup> Normal kullanıcı APC'lerinin iletilmesi de seçilen thread'in APC kuyruğunu işlemesine bağlıdır; `WrQueue` anlık görüntüsü ve bir alert, yürütmenin hemen gerçekleşeceğini genel olarak garanti etmez.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> Örnek, uzaktan thread oluşturma, askıya alma ve doğrudan context değiştirme işlemlerinden kaçınır; ancak APC'leri ve koruma geçişi gözlemlenebilir olmaya devam eder.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Bekleyen Thread Hijacking](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

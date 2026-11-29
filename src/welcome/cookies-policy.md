@@ -46,7 +46,7 @@ Uygulamalarımızdaki veya ilgili yasalardaki değişiklikleri yansıtmak için 
 
 Bu Çerez Politikası hakkında sorularınız veya endişeleriniz varsa lütfen [support@hacktricks.xyz](mailto:support@hacktricks.xyz) adresinden bize ulaşın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [GitBook — Ziyaretçi Kimlik Doğrulaması: çerezler](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

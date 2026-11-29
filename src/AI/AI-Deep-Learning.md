@@ -418,7 +418,7 @@ Ayrıca diffusion models, bir text prompt'tan image üretmek için genellikle ş
 2. **Noise Sampling**: Gaussian distribution'dan rastgele bir noise vector örneklenir.
 3. **Diffusion Steps**: Model, noise vector'ü text prompt'a karşılık gelen bir image'a kademeli olarak dönüştürmek için bir dizi diffusion step uygular. Her step, image'ın noise'unu gidermek için öğrenilmiş transformations'ların uygulanmasını içerir.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [PyTorch - Neural Networks öğreticisi](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

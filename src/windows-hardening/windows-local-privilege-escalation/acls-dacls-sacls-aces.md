@@ -145,7 +145,7 @@ Her ACE; kuralın kime uygulanacağı (Security Identifier veya SID kullanılara
 | 30          | Generic Write                      | Bir dosyaya yazmak için gereken her şey    |
 | 31          | Generic Read                       | Bir dosyayı okumak için gereken her şey    |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Sistemin ACL'leri Kullanma Biçimi - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL ve ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

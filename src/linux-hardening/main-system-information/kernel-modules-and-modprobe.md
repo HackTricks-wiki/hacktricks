@@ -259,7 +259,7 @@ Beklenmedik modül adlarını, yolları, bağımlılıkları, imzaları ve yükl
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [/proc/sys/kernel// için belgeler — Linux Kernel belgeleri](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Kernel modülü imzalama özelliği — Linux Kernel belgeleri](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

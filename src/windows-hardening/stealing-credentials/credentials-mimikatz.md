@@ -235,7 +235,7 @@ Microsoft Entra, ilişkili oturum anahtarının sahiplik kanıtını gerektirdi�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [The Hacker Tools – Mimikatz modülleri](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB ve Entra ID: Yeni önbellek akışınızla tanışın](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

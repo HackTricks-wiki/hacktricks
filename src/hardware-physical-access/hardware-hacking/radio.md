@@ -201,7 +201,7 @@ Sembol taşıyan frekansları bulduktan sonra sembol hızını bulmak için **AM
 
 Sinyalin **frekans modülasyonlu olduğunu** ve **sembol hızını** belirledikten sonra bitleri almak için **AM örneğinde kullanılan yöntemin aynısını** kullanabilirsiniz.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [SigDigger - GNU/Linux ve macOS için ücretsiz dijital sinyal analiz aracı](https://github.com/BatchDrake/SigDigger)
 

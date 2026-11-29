@@ -145,7 +145,7 @@ Pratik ipucu: CT sonuçlarını incelerken NRD'lere, güvenilmeyen/bilinmeyen ka
 
 Ek sezgisel yöntem: belirli **dosya uzantısı biçimindeki TLD'leri** (ör. `.zip`, `.mov`) uyarılarda daha şüpheli değerlendirin. Bunlar oltalama mesajlarında sıklıkla dosya adlarıyla karıştırılır; daha isabetli sonuçlar için TLD sinyalini marka anahtar kelimeleri ve NRD yaşıyla birleştirin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Remy Hax – Windows.com'da Bitsquatting](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Bit flipping ile Microsoft'un windows.com trafiğini ele geçirme](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

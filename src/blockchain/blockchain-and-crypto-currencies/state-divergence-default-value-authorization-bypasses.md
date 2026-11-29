@@ -75,7 +75,7 @@ Yüksek sinyalli regresyon özellikleri şunlardır:<sup>[[1]](#references)[[2]]
 - Başarısız self-grant işlemleri ACL'yi değiştirmez veya sonraki ayrıcalıklı çağrıları etkinleştirmez.
 - Mod değişiklikleri, yetkilendirme denetiminin hangi gösterimi yetkili kabul ettiğini sessizce değiştiremez.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Durum uyuşmazlığı yetkisiz erişimi mümkün kılıyor (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Güncelliğini yitirmiş arz denetimlerini düzeltme](https://github.com/provenance-io/provenance/pull/2734)

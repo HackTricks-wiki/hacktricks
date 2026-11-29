@@ -60,7 +60,7 @@ signtool.exe sign /f C:\tmp\rick.pfx C:\tmp\Ethereal\rick.msi
 ```
 Saldırgan daha sonra imzalanmış paketi `D:\DEV\MSIs` konumuna yerleştirdi ve ayrıcalıklı workflow/kullanıcının paketi çalıştırmasını bekledi. Tekniği uyarlarken bu ön koşulu koruyun: yükseltilmiş bir installation path, `AlwaysInstallElevated` gibi unsafe bir policy veya ayrıcalıklı bir victim olmadan bu paket yalnızca mevcut kullanıcının yetkileriyle çalışır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Hack The Box - Ethereal: Kötü amaçlı msi oluşturma ve root elde etme - 0xRick's Blog](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Kısa bir giriş: WiX ile MSI installer oluşturma - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))

@@ -125,7 +125,7 @@ Bir alan adını (kayıt kuruluşu, kayıt ve sona erme tarihleri, ad sunucular�
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) çevrimiçi bir alt alan adı keşif arayüzü sağlar.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

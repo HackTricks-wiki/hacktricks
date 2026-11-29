@@ -179,7 +179,7 @@ Avcılık fikirleri
 ./winrm.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [PsExec - Sysinternals | Microsoft Learn](https://learn.microsoft.com/sysinternals/downloads/psexec)
 - [2] [Windows Server 2025 ve Windows 11'de SMB güvenlik güçlendirmesi](https://techcommunity.microsoft.com/blog/filecab/smb-security-hardening-in-windows-server-2025--windows-11/4226591)

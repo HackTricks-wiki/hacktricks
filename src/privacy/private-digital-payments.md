@@ -108,7 +108,7 @@ Crypto-specific seçimler için [Cryptocurrency Privacy](cryptocurrency-privacy.
 - [ ] Threshold avoidance, prohibited counterparty, mule, stolen credential veya third-party identity söz konusu değil.
 - [ ] Gerekli receipt, approval, tax record ve recovery information encrypted ve access-controlled durumda.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [US CFPB — Consumer payment ve diğer kişisel finansal verilerin toplanması, kullanılması ve monetization'ı hakkında bilgi talebi](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [European Central Bank — Euro bölgesindeki tüketicilerin ödeme tutumları araştırması (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

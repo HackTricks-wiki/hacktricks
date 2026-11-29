@@ -125,7 +125,7 @@ Agent kartı alanları ve görev sonuçları da çağıran agent için güvenilm
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [A2A Protocol Specification](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — Announcing the Agent2Agent Protocol (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

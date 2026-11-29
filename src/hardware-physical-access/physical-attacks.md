@@ -235,7 +235,7 @@ Onuncu döngüden sonra EC, BIOS'a bir sonraki yeniden başlatmada NVRAM'i temiz
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [GDDRHammer: DRAM Satırlarını Büyük Ölçüde Bozma — Modern GPU'lardan Kaynaklanan Bileşenler Arası Rowhammer Saldırıları](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: GPU Sayfa Tablolarını Eğlence ve Kâr İçin Sahtelemek Üzere GDDR Belleğe Hammering Uygulama](https://stefan1wan.github.io/files/GeForge.pdf)

@@ -293,7 +293,7 @@ else:
     print("failed to solve")
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Z3Py Rehberi, Örneklerle (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Z3 Rehberi - Bit-Vektörleri teorisi (Microsoft z3guide)](https://microsoft.github.io/z3guide/)

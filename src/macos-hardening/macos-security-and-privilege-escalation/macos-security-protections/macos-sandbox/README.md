@@ -377,7 +377,7 @@ Ayrıca, Sandbox'ın kullandığı yüzlerce hook arasından özellikle ilginç 
 
 Sandbox'ın ayrıca `com.apple.sandboxd` XPC Mach service'ini sunan ve kernel extension'ın iletişim kurmak için kullandığı özel port 14'ü (`HOST_SEATBELT_PORT`) bind eden bir user daemon'ı vardır. MIG kullanarak bazı işlevler sunar.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [XNU — `security/mac_policy.h` (Sandbox kext'in register ettiği MACF hooks)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`__mac_syscall`, `__sandbox_ms` arkasındaki entry point)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

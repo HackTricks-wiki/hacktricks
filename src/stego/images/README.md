@@ -301,7 +301,7 @@ Repo: https://github.com/dhsdshdhk/stegpy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Flagvent 2025 (Medium) — pink, Santa’nın İstek Listesi, Noel Metadata’sı, Yakalanan Gürültü](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [HackVent 2024 çözüm yazısı — Bükülmüş Renkler](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

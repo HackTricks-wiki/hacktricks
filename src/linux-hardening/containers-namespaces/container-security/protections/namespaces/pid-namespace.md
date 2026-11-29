@@ -212,7 +212,7 @@ Host PID paylaşımıyla çalışan bir container keşfederseniz, bunu kozmetik 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [runc güvenlik duyurusu: mount yarış koşulları nedeniyle "masked path" kötüye kullanımı yoluyla container'dan kaçış (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Araç sürümü – insject: Linux Namespace Injector](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

@@ -197,7 +197,7 @@ Tespit ve hardening fikirleri:
 - DA/Admin oturum açma işlemlerini belirli servislerle sınırlandırın.
 - Ayrıcalıklı hesaplarda "Account is sensitive and cannot be delegated" seçeneğini ayarlayın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HTB: Delegate — SYSVOL kimlik bilgileri → Targeted Kerberoast → Unconstrained Delegation → DA için DCSync](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

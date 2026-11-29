@@ -139,7 +139,7 @@ Anti-forensics, log destruction, compromised relays veya false subscriber identi
 - [ ] Provider abuse cases kapatılır ve client'a final source indicators verilir.
 - [ ] İkinci bir operator hiçbir infrastructure'ın aktif kalmadığını doğrular.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [NIST CSRC — Rules of Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final)

@@ -116,7 +116,7 @@ Container FIM, gerçek yazma yolunu sıklıkla gözden kaçırır. Docker `overl
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [osquery ile File Integrity Monitoring](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Linux'ı izleme: Bir file integrity monitoring kullanım senaryosu (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

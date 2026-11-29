@@ -394,7 +394,7 @@ bool csb_csm_managed;
 #endif
 };
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [XNU — `osfmk/kern/cs_blobs.h` (`CodeDirectory`, `CS_*` flags, blob magic değerleri)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
 - [2] [XNU — `bsd/kern/ubc_subr.c` (`cs_blob` işleme ve imza doğrulama)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/ubc_subr.c)

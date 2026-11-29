@@ -62,7 +62,7 @@ Content-Type: application/json
 
 [Cloud SSRF rehberi](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws) IMDSv2 token değişimini ele alır; bu route, `PUT` isteğine izin vermeli ve her iki metadata header'ını da iletmelidir.<sup>[[5]](#references)</sup> LiteLLM'in genel pass-through header işleme mekanizması, iletmeden önce `x-pass-` önekini kaldırır; bu nedenle `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` ve `x-pass-X-aws-ec2-metadata-token: <token>` bu header'ları sağlayabilir.<sup>[[2]](#references)[[7]](#references)</sup> Proxy, IMDS'ye erişebilmeli, token yanıtı yapılandırılmış hop limitini aşabilmeli ve token isteği `X-Forwarded-For` içermemelidir.<sup>[[5]](#references)</sup> Gateway'e özgü varyasyon, **admin tarafından kontrol edilen kalıcı route ile istek header'larının aktarılmasıdır**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Check Point Research — LLM Gateway'leri yanlış çalıştığında: LiteLLM bulguları](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — Hazırlıksız yakalanmak: LiteLLM'i authentication bypass'tan cloud compromise'a kadar kırmak](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

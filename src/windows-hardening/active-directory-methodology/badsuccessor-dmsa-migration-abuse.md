@@ -101,7 +101,7 @@ OU'larda **Nesne Denetimi**'ni etkinleştirin ve aşağıdaki Windows Güvenlik 
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [BadSuccessor: Active Directory'de Ayrıcalıkları Yükseltmek için dMSA'yı Kötüye Kullanma – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – İyi Hesaplar Kötüye Gittiğinde: Delegated Managed Service Accounts'tan Yararlanma](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

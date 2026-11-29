@@ -53,7 +53,7 @@ Gerçek bir hedefte etkin `ZDOTDIR`/`HOME` değerlerini belirleyin, hem metin do
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Zsh başlangıç ve kapanış dosyaları](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Shell başlangıç ortamı enjeksiyonu güvenlik duyurusu](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

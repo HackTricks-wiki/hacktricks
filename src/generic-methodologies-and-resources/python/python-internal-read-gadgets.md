@@ -99,7 +99,7 @@ Environment variables, read'den full compromise'a geçmek için sıklıkla gerek
 
 Yakın tarihli CTF'ler ve pyjail araştırmaları, yalnızca attribute access ve subclass enumeration kullanılarak oluşturulmuş güvenilir read chain'ler gösteriyor. [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker) gibi community-maintained listeler, object'lerden `__globals__`, `sys.modules` ve son olarak sensitive data'ya geçmek için birleştirebileceğiniz yüzlerce minimal gadget'ı kataloglar.<sup>[[2]](#references)</sup> Raw subclass index'leri yerine **attribute/name based search** kullanmayı tercih edin; çünkü `os._wrap_close`, `FileLoader`, `warnings.catch_warnings` vb. öğelerin konumu Python sürümleri arasında ve ek imported library'lerle birlikte değişir.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Django cryptographic signing docs](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – Python sandbox gadget wiki](https://github.com/jailctf/pyjailbreaker)

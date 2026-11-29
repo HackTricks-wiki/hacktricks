@@ -93,7 +93,7 @@ VMProtect 3.x packing analizi için [emulated unpacking ve import repair](../gen
 ../generic-hacking/reverse-shells/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [RISC-Y Business: Payload Obfuscation için RISC-V Virtual Machine Oluşturma](https://secret.club/2023/12/24/riscy-business.html)
 - [2] [Fox-IT: EDR Çağında Red Teaming — Malware Virtualisation ile Evasion](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)

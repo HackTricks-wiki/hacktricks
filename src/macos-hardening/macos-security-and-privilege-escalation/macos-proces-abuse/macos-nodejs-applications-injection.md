@@ -81,7 +81,7 @@ Kabul edilen flag'ler release'ler arasında değiştiğinden, her zaman kullanı
 - Bir target'ın environment'ını ayarlayabilme yeteneğini (config injection, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, CI variables, Lambda/container config), başlattığı herhangi bir Node process'inde code execution ile eşdeğer kabul edin.
 - Process exec işlemlerini, [Shield](https://github.com/theevilbit/Shield) tarafından `ELECTRON_RUN_AS_NODE` ve dyld injection variables için verilen alert'lerle aynı şekilde bu variables açısından monitor edin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Node.js CLI documentation — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` ve `data:` URLs](https://nodejs.org/api/esm.html#data-imports)

@@ -183,7 +183,7 @@ Administrators şunları izlemeli ve bunlar için alert oluşturmalıdır:
 - `altSecurityIdentities` değişiklikleri ile Enrollment Agent ve User certificates issuance/renewal işlemleri.
 - On-behalf-of requests ve olağandışı renewal pattern'leri için CA issuance log'ları.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft Support – KB5014754: Certificate-based authentication changes on Windows domain controllers](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [SpecterOps – ADCS ESC14 Abuse Technique](https://specterops.io/blog/2024/02/28/adcs-esc14-abuse-technique/)

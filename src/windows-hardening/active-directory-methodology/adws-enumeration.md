@@ -243,7 +243,7 @@ Kerberos S4U zincirine [Resource-Based Constrained Delegation](resource-based-co
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [SpecterOps – ADWS Kullanarak Gizli AD Toplama İçin Operatör Rehberi: SOAP(y) Kullandığınızdan Emin Olun](https://specterops.io/blog/2025/07/25/make-sure-to-use-soapy-an-operators-guide-to-stealthy-ad-collection-using-adws/)
 - [2] [SoaPy GitHub](https://github.com/logangoins/soapy)

@@ -127,7 +127,7 @@ valid accounts + native tools
 | Infrastructure paylaşılır ve kısa ömürlüdür | China-nexus ORB'leri | behavior/topology'yi cluster edin ve role change'lerini zaman içinde izleyin |
 | Birkaç zayıf ayrım birleşir | DPRK persona'ları + VPN + crypto + OTC | identity, device, network, payment ve physical evidence'ı birleştirin |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Volexity — The Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — GRU-controlled Moobot router botnet'inin engellenmesi](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

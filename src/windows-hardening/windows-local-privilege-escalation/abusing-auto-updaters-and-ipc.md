@@ -396,7 +396,7 @@ Bir driver-install broker için, catalog validation'ın **installer'a iletilen t
 
 Hizmet, `pnputil` INF'yi açmadan önce validation handle'larını serbest bırakır; böylece executable update yerine driver-installation sink içeren bir [TOCTOU gap](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) oluşur. Bir oplock, kontrol ile installer'ın dosyayı açması arasındaki değiştirme anını belirlemeyi sağlayabilir. Aynı IPC, ayrı consent ön koşullarına bağlı olarak [secure-desktop input forwarding](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring) özelliğini de sunar. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 - [1] [Danışma – Windows için Netskope Client – Rogue Server aracılığıyla Local Privilege Escalation (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Netskope Güvenlik Danışma Belgesi NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – Netskope plugin](https://github.com/AmberWolfCyber/NachoVPN)

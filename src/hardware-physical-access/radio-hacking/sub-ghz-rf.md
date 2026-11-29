@@ -80,7 +80,7 @@ Bir RollJam uygulaması, alıcı bant genişliğinden yararlanır: jammer, arac�
 
 Bir araca kurulu satış sonrası rolling code sisteminde yapılan testte, **aynı kodun iki kez gönderilmesi** alarmı ve immobiliser'ı hemen etkinleştirerek benzersiz bir **hizmet reddi** fırsatı sağladı. İşin ironik yanı, alarmı ve immobiliser'ı **devre dışı bırakmanın** yolu **uzaktan kumandaya basmaktı**; bu da saldırgana **sürekli DoS saldırısı gerçekleştirme** olanağı verdi. Ya da mağdur saldırıyı mümkün olduğunca çabuk durdurmak isteyeceğinden, bu saldırıyı **önceki saldırıyla birleştirerek daha fazla kod elde edebilirsiniz**.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Flipper Zero belgeleri - bölgesel Sub-GHz frekansları](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Rolling Code Sistemlerini Atlatma - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

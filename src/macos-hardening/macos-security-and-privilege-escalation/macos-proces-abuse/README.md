@@ -357,7 +357,7 @@ Bu işlevi çağırmak için süreci çalıştıranla **aynı uid** değerine ve
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Shield — macOS süreç injection'ını tespit eden açık kaynaklı araç (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — EndpointSecurity framework](https://developer.apple.com/documentation/endpointsecurity)

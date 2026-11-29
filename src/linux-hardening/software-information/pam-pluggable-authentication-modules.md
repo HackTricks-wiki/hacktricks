@@ -211,7 +211,7 @@ Bu, hem saldırı hem de triage açısından önemlidir: `/etc/pam.d/system-auth
 Plague Linux backdoor'u hakkında 2025'te yayımlanan güncel raporlar, aynı temel fikrin daha ileri taşındığını gösterdi: **statik bir bypass parolası** içeren kötü amaçlı bir PAM bileşeni ve oturum izlerini azaltmak için login sonrasında SSH ile ilgili environment variable'ların ve shell history'nin (`HISTFILE=/dev/null`) temizlenmesi.<sup>[[3]](#references)</sup> Bu, kullanışlı bir hunting pattern'dir; çünkü backdoor mantığı PAM içinde bulunurken stealth izleri yalnızca authentication başarılı **olduktan sonra** ortaya çıkabilir.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [pam.conf(5) / pam.d(5) - Linux-PAM Kılavuzu](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [Gizli Operatörün Oyun Kitabı: Küresel Telekomünikasyon Ağlarına Sızma - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

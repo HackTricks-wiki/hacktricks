@@ -164,7 +164,7 @@ Uygulamanızı `com.apple.security.get-task-allow` entitlement'ı **olmadan** da
 
 > Bu projelerin source code'unu okumak, macOS 13/14'te sunulan API değişikliklerini anlamak ve Intel ↔ Apple Silicon arasında uyumluluğu korumak için faydalıdır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [task_threads() kullanarak platform binary kısıtlamalarını aşma - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
 - [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)

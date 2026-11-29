@@ -660,7 +660,7 @@ Client-side hiçbir test investigator veya defender'ın izlediğini kanıtlayama
 7. Kontrol ettiğiniz her component'teki logs'u karşılaştırın.
 8. Residual timing, provider, endpoint ve physical links'i kaydedin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

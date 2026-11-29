@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Mekanizma, **issue** başlığını, `hel`/`hey` işaretleyicilerini veya burada gösterilen belirli şifreleme seçeneklerini gerektirmez; bunlar tek bir uygulamaya özgüdür. Yeniden kullanılabilir fikir, değiştirilebilir host durumunu çift yönlü şifrelenmiş nesnelerden ayırmak ve her ikisini de bir host ID'ye bağlamaktır.<sup>[[1]](#references)</sup> Başka bir GitHub-issue taşıma yöntemi için [AdaptixC2 özel listener notlarına](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema) bakın. Oturum durumu taşımak yerine repository kimlik bilgilerini döndüren bir issue-comment yedeği için [Web services and dead-drop resolvers](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers) sayfasına bakın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Kaspersky Securelist – FlashHole Operasyonu](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – Issues için REST API uç noktaları](https://docs.github.com/en/rest/issues/issues)

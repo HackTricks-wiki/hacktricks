@@ -209,7 +209,7 @@ Pasif code-execution hedefiniz yalnızca bir klasöre göz atmakla veya bir dosy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Objective-See - Özel URL Schemes üzerinden Uzaktan Mac Exploitation](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Gatekeeper'ı aşmak: macOS'taki Gatekeeper açıklarına daha yakından bakış](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

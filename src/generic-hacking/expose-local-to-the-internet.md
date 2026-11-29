@@ -174,7 +174,7 @@ Pro'da özel domain'ler ve kalıcı tüneller talep edebilirsiniz.<sup>[[22]](#r
 
 Saldırganlar, Cloudflare'ın kimlik doğrulaması gerektirmeyen `trycloudflare.com` uç noktaları da dahil olmak üzere geçici tünelleri kötüye kullanarak geçici altyapı üzerinden Remote Access Trojan'lar dağıttı. Proofpoint, ilk olarak Şubat 2024'te gözlemlenen ve Xworm, AsyncRAT, VenomRAT, GuLoader ve Remcos'u içeren faaliyetleri bildirdi ve geçici tünellerin statik engelleme listelerine dayanan savunmaları zorlaştırdığını belirtti.<sup>[[23]](#references)</sup> Tünelleri ve domain'leri proaktif olarak değiştirmeyi ve blue-team tespiti veya altyapı engelleme girişimlerini erken fark edebilmek için kullandığınız tünel hizmetine yönelik tipik harici DNS sorgularını izlemeyi değerlendirin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Serveo Belgeleri](https://serveo.net/docs/)
 - [2] [SocketXP Belgeleri - Başlarken](https://docs.socketxp.com/guide/getting-started/getting-started/)

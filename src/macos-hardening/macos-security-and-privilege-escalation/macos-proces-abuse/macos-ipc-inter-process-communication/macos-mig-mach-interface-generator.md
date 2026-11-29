@@ -401,7 +401,7 @@ MIG tarafından oluşturulan kod, giriş ve çıkıştaki işlemlerle ilgili log
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [bootstrap_cmds — `migcom.tproj` (MIG derleyicisinin kendisi)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (örnek MIG alt sistemi tanımı)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

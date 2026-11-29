@@ -214,7 +214,7 @@ Pratik path finding, girdi modelleme, function hook'ları ve girdi tarafından k
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [angr belgeleri](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

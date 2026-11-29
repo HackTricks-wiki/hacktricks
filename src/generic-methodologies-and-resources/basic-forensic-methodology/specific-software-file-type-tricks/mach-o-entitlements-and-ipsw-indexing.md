@@ -202,7 +202,7 @@ DB portability hakkında notlar (kendi indexer’ınızı geliştiriyorsanız):<
 Code signing internals (Code Directory, special slots, DER entitlements) hakkında daha fazla bilgi için bkz.: [macOS Code Signing](../../../macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md)
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Corentin Liaud (Synacktiv), Apple platformları için bir research support tool olan appledb_rs](https://www.synacktiv.com/publications/appledbrs-un-outil-daide-a-la-recherche-sur-plateformes-apple.html)
 - [2] [synacktiv/appledb_rs](https://github.com/synacktiv/appledb_rs)

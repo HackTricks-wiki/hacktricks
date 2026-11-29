@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix ve birçok Elixir sürümü nihayetinde Erlang VM'yi başla
 
 Dosya tabanlı tekniklerin çoğundan farklı olarak, `-eval` payload'ı saldırganın kontrolündeki bir dosyaya ihtiyaç duymaz. Güvenilir bir wrapper, runtime'ı başlatmadan önce üç Erlang flag değişkenini de (Elixir için `ELIXIR_ERL_OPTIONS` değişkenini de) temizlemelidir; parser ve sıralama tam olarak anlaşılmadığı sürece tek tek VM flag'lerine izin vermeye çalışmayın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [PHP yapılandırma dosyası](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

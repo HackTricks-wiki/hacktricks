@@ -151,7 +151,7 @@ Erişilebilir bir uzak MCP endpoint'inden başlayan bir çalışma için OAuth b
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Dikkatleri yönlendirmek: Saldırganlar AI CLI araçlarını nasıl kötüye kullanıyor (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Model Context Protocol (MCP)](https://modelcontextprotocol.io)

@@ -148,7 +148,7 @@ Görünüşte yerel bir kaynak şüphe uyandırdığında tek bir zaman çizelge
 6. şüpheli cihazı ve uçucu ağ durumunu koruyun; gelişigüzel şekilde gücü kesip açmayın;
 7. görünürdeki kaynağın aktörün kontrolündeki altyapı mı yoksa başka bir kurban mı olduğunu belirleyin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Volexity — En Yakın Komşu Saldırısı: Bir Rus APT'si yakındaki Wi-Fi ağlarını gizli erişim için nasıl silah haline getirdi](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Uydu Turla: Gökyüzünde APT komuta ve kontrolü](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

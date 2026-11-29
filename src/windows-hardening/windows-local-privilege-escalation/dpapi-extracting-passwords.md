@@ -509,7 +509,7 @@ Decryption, beklenen değeriyle birlikte her **device posture check** dahil olma
 
 > TIP: Diğer şifrelenmiş artefact’lar (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`), DPAPI ile **entropy olmadan** (`16` sıfır baytı) korunur. Bu nedenle SYSTEM yetkileri elde edildikten sonra `ProtectedData.Unprotect` ile doğrudan çözülebilirler.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Synacktiv – Zero trust'ınıza güvenmeli misiniz? Zscaler posture check'lerini atlatma](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [DPAPI Secrets. DPAPI'de güvenlik analizi ve veri kurtarma](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

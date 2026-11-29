@@ -113,7 +113,7 @@ Temel çıkarım, geçmişteki exploit’in tam olarak nasıl uygulandığı de�
 
 `runc` içindeki `CVE-2024-21626`, BuildKit mount yarış koşulları ve containerd ayrıştırma hataları gibi güncel runtime CVE’leri aynı noktayı pekiştiriyor. Runtime sürümü ve yama seviyesi, yalnızca bakım ayrıntıları değil, güvenlik sınırının bir parçasıdır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [runC aracılığıyla Docker’dan kaçış – CVE-2019-5736 açıklaması](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

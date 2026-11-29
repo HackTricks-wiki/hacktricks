@@ -14,7 +14,7 @@ CVE-2025-6019, `udisks2` üzerinden kullanılan `libblockdev` içindeki bir yetk
 
 Pasif bir inceleme için UDisks hizmet meta verilerini, `org.freedesktop.udisks2.modify-device` politikasını, `xfs_growfs` dosyasını ve kurulu `libbd_fs2` paketini kontrol edin. SUSE, `libbd_fs2` sürümü `2.26-150400.3.5.1` için openSUSE Leap 15.6'da düzeltme yayımlandığını belirtiyor; tam düzeltilmiş sürüm ürüne bağlıdır. Politikanın ve paketin mevcut olması tek başına, bir çağıranın aygıt bağlayabileceğini veya yeniden boyutlandırabileceğini kanıtlamaz. Envanter çıkarırken bağlama noktalarını değiştirmekten veya D-Bus yöntemlerini çağırmaktan kaçının.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [SUSE CVE-2025-6018 güvenlik duyurusu](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [SUSE pam-config güvenlik güncellemesi](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)

@@ -383,7 +383,7 @@ sc.exe \\dc01 qc <service>
 
 Bir hizmet ACL'si bu gruba değiştirme/başlatma izinleri veriyorsa, hizmeti rastgele bir komutu çalıştıracak şekilde ayarlayın, `LocalSystem` olarak başlatın ve ardından özgün `binPath` değerini geri yükleyin. Hizmet denetimi kısıtlanmışsa `NTDS.dit` dosyasını kopyalamak için yukarıdaki `Backup Operators` tekniklerine başvurun.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [ired.team – Ayrıcalıklı Hesaplar ve Token Ayrıcalıkları](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Ayrıcalık Yükseltme için SeLoadDriverPrivilege'i Kötüye Kullanma](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

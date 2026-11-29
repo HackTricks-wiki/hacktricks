@@ -10,7 +10,7 @@ Carlos, HackTricks'i yönetmektedir. Proje, pratik güvenlik tekniklerini derley
 
 HackTricks ayrıca araştırmacılara yeni bulguları paylaşabilecekleri bir alan sunarak okuyucuların güncel güvenlik tekniklerini takip etmelerine yardımcı olur.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HackTricks-wiki/hacktricks — GitHub deposu](https://github.com/HackTricks-wiki/hacktricks)
 

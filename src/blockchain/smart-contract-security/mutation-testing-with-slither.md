@@ -168,7 +168,7 @@ Aksi takdirde, uygulamadaki tesadüfi davranışları test paketine sabitleme ve
 - Çalışma süresini yönetilebilir tutmak için iki aşamalı veya hedef başına kampanyalar yürütün.
 - Tüm mutantlar etkisiz hâle getirilene ya da yorumlar ve gerekçelerle açıklanana kadar yineleyin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Ajan tabanlı çağ için mutation testing](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Testlerinizin yakalayamadığı hataları bulmak için mutation testing kullanın (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

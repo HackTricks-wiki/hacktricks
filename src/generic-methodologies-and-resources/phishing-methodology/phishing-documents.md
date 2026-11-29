@@ -420,7 +420,7 @@ Yalıtılmış bir analiz sisteminden kimlik doğrulaması yapmadan çözülmü�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HTB Job – LibreOffice macro → IIS webshell → GodPotato](https://0xdf.gitlab.io/2026/01/26/htb-job.html)
 - [2] [Check Point Research – ZipLine Campaign: ABD şirketlerini hedef alan gelişmiş bir phishing saldırısı](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

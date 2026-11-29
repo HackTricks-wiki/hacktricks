@@ -205,7 +205,7 @@ enrolling-devices-in-other-organisations.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [macOS MDM'ye Derinlemesine Bir Bakış (ve Nasıl Ele Geçirilebileceği)](https://www.youtube.com/watch?v=ku8jZe-MHUU)
 - [2] [Duo Labs — "MDM Me Maybe?" (DEP/MDM kayıt güvenliği araştırması)](https://duo.com/labs/research/mdm-me-maybe)

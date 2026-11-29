@@ -871,7 +871,7 @@ if __name__ == '__main__':
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [jakespringer/angr_ctf - GitHub deposu](https://github.com/jakespringer/angr_ctf)
 - [2] [angr scanf biçim ayrıştırıcısı kaynak kodu](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)

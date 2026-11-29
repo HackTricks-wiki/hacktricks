@@ -35,7 +35,7 @@ Fiziksel bir anahtardan okunmuş veya elle girilmiş olmasına bakılmaksızın,
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Flipper Zero ile iButton Anahtarlarını Kontrol Altına Almak](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Flipper Zero belgeleri - iButton anahtarlarını okuma](https://docs.flipper.net/zero/ibutton/read)

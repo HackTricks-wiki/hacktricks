@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Drop share üzerinde yazma erişimi olan bir saldırgan, test edilen paketi yükleyip paketi kullanan işin çalışmasını bekleyebilir. Checkpoint örneğinde bu yazma erişimini, hesabı geri yüklenen hesabın share erişimi sağlıyordu; düşük ayrıcalıklı başlangıç hesabı ise share'i yalnızca okuyabiliyordu. Bu iki ön koşulu birbirinden ayrı tutun. **Visual Studio** extensions için bu VS Code iş akışı yerine ayrı [Visual Studio VSIX extension abuse](visual-studio-vsix-extension-abuse.md) bölümünü kullanın.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Etkinleştirme Olayları](https://code.visualstudio.com/api/references/activation-events)

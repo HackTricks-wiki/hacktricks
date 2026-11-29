@@ -2378,7 +2378,7 @@ Daha fazla bilgi edinmek ve diğer keşif/izleme yığınlarına uygulanabilecek
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [0xdf – HTB Planning (Crontab UI privesc, zip -P kimlik bilgisi yeniden kullanımı)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: cron tarafından çalıştırılan monitor için sahte .text_sig payload'u](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

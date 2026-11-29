@@ -28,7 +28,7 @@ Bir Automation grantini gönderen ve alıcıyla eşleştirmek için bkz. [TCC Ap
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Apple Geliştirici Belgeleri - Apple Event Yöneticisi](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Apple Geliştirici Belgeleri - App Sandbox Geçici İstisna Yetkilendirmeleri](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

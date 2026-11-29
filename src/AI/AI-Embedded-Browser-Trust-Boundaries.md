@@ -54,7 +54,7 @@ Aynı `fetch("file:///etc/hosts")` çağrısını üst belgede ve worker'da çal
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [EMBRACE: Masaüstü AI Asistanlarındaki Gömülü Browser'ların Teknik İncelemesi](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Gömülü Browser'lara Sahip Beş AI Asistanını Hack'lemek](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

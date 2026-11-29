@@ -259,7 +259,7 @@ Notlar
 - Aynı mantığı diğer yüksek frekanslı COM bileşenlerine de uygulayabilirsiniz; önce `HKCR\CLSID\{CLSID}\TypeLib` yolundan gerçek `LIBID` değerini bulun.
 - 64-bit sistemlerde 64-bit tüketiciler için `win64` alt anahtarını da ekleyebilirsiniz.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [TypeLib'i Ele Geçirme – Yeni COM kalıcılık tekniği (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – ZipLine Kampanyası: ABD Şirketlerini Hedefleyen Gelişmiş Bir Oltalama Saldırısı](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

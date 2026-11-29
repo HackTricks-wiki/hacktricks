@@ -185,7 +185,7 @@ Bilgi paylaşımı ayrıştırılmış relay'ler, rota zorlamalı iş yükleri, 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [EFF — Size Uygun VPN'i Seçmek](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Cihaz güvenliği kılavuzu: Virtual Private Networks](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

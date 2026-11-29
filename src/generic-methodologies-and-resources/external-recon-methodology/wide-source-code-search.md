@@ -121,7 +121,7 @@ Bu, özellikle ilginç string yalnızca bir **release branch**, **tag** veya **d
 
 Dedicated secret hunting, org-wide GitHub dork'ları ve TruffleHog/Gitleaks gibi tooling için [GitHub leaked secrets sayfasına](github-leaked-secrets.md) bakın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [GitHub Code Search syntax](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

@@ -129,7 +129,7 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - Security Event ID 4670 (Nesne için Audit Policy etkinleştirilmelidir) – Bir nesnenin izinleri değiştirildi
 - AD ACL Scanner - ACL raporları oluşturun ve karşılaştırın. [https://github.com/canix1/ADACLScanner](https://github.com/canix1/ADACLScanner)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Impacket Değişiklik Günlüğü](https://github.com/fortra/impacket/blob/master/ChangeLog.md)
 - [2] [DirSync: Replication Get-Changes ve Get-Changes-In-Filtered-Set'ten Yararlanma](https://simondotsh.com/infosec/2022/07/11/dirsync.html)

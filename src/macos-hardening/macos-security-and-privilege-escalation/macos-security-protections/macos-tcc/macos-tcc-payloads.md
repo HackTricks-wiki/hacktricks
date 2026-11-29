@@ -1007,7 +1007,7 @@ return 0;
 > [!TIP]
 > Daha yeni macOS sürümleri masaüstü oturumu kötüye kullanımını ayrıca **Input Monitoring** (`kTCCServiceListenEvent`) ve **synthetic input** (`kTCCServicePostEvent`) olarak ayırır. AXUIElement otomasyonu yerine keylogging, ekran görüntüsü alma veya ham olay enjeksiyonuna ihtiyacınız varsa [macOS Input Monitoring, Screen Capture & Accessibility Abuse](../macos-input-monitoring-screen-capture-accessibility.md) sayfasına bakın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Cisco Talos - macOS için Microsoft uygulamalarındaki birden çok güvenlik açığı izinlerin çalınmasının önünü nasıl açıyor](https://blog.talosintelligence.com/how-multiple-vulnerabilities-in-microsoft-apps-for-macos-pave-the-way-to-stealing-permissions/)
 - [2] [CoreLocationCLI](https://github.com/fulldecent/corelocationcli)

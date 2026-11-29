@@ -57,7 +57,7 @@ Bu yaklaşım, doğrudan dosya indirmelerini önler ve kullanıcı şüphesini a
 - Discord server boost durumunu ve vanity URL taleplerini izleyin.<sup>[[1]](#references)[[2]](#references)</sup>
 - Kullanıcıları server gerçekliğini doğrulamaları ve clipboard'a yapıştırılmış komutları çalıştırmaktan kaçınmaları konusunda eğitin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Güvenden Tehdide: Multi-Stage Malware Delivery İçin Kullanılan Ele Geçirilmiş Discord Invite'ları](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Özel Invite Linki – Discord Support](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

@@ -81,7 +81,7 @@ Privileged Linux software'ını audit ederken şu kombinasyonları arayın:
 
 Kernel'i audit ederken, özellikle başarının doğrudan `task->files`'a veya önceden yetkilendirilmiş diğer process resource'larına erişim sağladığı durumlarda, **task teardown** sırasında **ptrace-equivalent authorization** gerçekleştiren her path'i yüksek riskli kabul edin.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [CVE-2026-46333: Linux Kernel ptrace Path'inde Local Root Privilege Escalation ve Credential Disclosure (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [Qualys advisory TXT](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

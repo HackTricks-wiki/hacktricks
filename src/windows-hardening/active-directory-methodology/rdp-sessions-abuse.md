@@ -162,7 +162,7 @@ Devamındaki abuse senaryoları için AD CS sayfalarına bakın:
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [SensePost - Düz ağlardan katmanlama modelleriyle kilitlenmiş etki alanlarına](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – `mstsc` gölge oturumu seçenekleri](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

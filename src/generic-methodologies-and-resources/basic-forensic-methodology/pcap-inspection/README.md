@@ -212,7 +212,7 @@ wifi-pcap-analysis.md
 usb-keystrokes.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Wireshark Kullanıcı Kılavuzu: Capture Dosyalarını Açma](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - çevrimiçi pcap / pcapng onarım hizmeti](https://f00l.de/hacking/pcapfix.php)

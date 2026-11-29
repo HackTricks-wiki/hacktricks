@@ -201,7 +201,7 @@ Erken boot sırasında SPI/NAND flash ile etkileşimde bulunurken dikkatli olun 
 - Hedef dual-slot / A/B güncellemeleri kullanıyorsa, bootloader dışındaki updater'a özgü güven boşluklarını gözden kaçırmamak için [firmware analysis overview](README.md) içindeki anti-rollback ve slot-desync tekniklerini inceleyin.
 - Userland `fw_printenv/fw_setenv` sağlıyorsa, `/etc/fw_env.config` dosyasının gerçek env depolama alanıyla eşleştiğini doğrulayın. Hatalı yapılandırılmış offset'ler yanlış MTD bölgesini okumanıza/yazmanıza neden olur.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Firmware Güvenliği Test Metodolojisi](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [LogoFAIL'i keşfetmek: Sistem boot ederken görüntü ayrıştırmanın tehlikeleri](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

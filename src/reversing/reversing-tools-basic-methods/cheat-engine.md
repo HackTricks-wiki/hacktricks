@@ -259,7 +259,7 @@ Build'leri resmi siteden indirin veya yayımlanmış source code'u derleyin. Sec
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Cheat Engine 7.5 sürüm notları](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [Uzak hedefler için frida-ceserver bridge'i](https://github.com/gmh5225/frida-ceserver)

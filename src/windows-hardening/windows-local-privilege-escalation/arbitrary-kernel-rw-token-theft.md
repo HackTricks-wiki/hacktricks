@@ -115,7 +115,7 @@ Notlar:
 - Kernel Driver Blocklist (HVCI/CI), DeviceGuard ve Attack Surface Reduction kuralları, vulnerable driver'ların yüklenmesini önleyebilir.
 - EDR, arbitrary read/write gerçekleştiren şüpheli IOCTL sequence'lerini ve token swap'lerini izleyebilir.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HTB Reaper: Format-string leak + stack BOF → VirtualAlloc ROP (RCE) and kernel token theft](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
 - [2] [FuzzySecurity – Windows Kernel ExploitDev (token stealing examples)](https://www.fuzzysecurity.com/tutorials/expDev/17.html)

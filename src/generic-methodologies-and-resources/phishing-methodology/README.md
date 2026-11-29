@@ -702,7 +702,7 @@ Savunma ipuçları:
 - Kısıtlanmış içeriği açığa çıkarmak için crawler'ları mobil benzeri fingerprint'lerle ve JS etkin şekilde çalıştırın.
 - Yeni kaydedilmiş domain'lerde `POST /detect` sonrasında gelen şüpheli 500 yanıtları için uyarı oluşturun.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Phishing'de Kullanılan Domain Varyasyonlarını Oluşturma (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Phishing'i Bulma: Araçlar ve Teknikler (0xPatrik)](https://0xpatrik.com/phishing-domains/)

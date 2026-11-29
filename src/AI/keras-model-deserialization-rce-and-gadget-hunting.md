@@ -296,7 +296,7 @@ Keras, farklı koruma önlemlerine ve biçimlere sahip birden fazla kod tabanın
 
 Regresyonları veya eksik korumaları ortaya çıkarmak için testleri farklı kod tabanlarında ve biçimlerde (.keras ile eski HDF5) tekrarlayın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Keras Model Deserialization'da Güvenlik Açıklarının Araştırılması (huntr blog)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – Serileştirmeye kontroller eklendi](https://github.com/keras-team/keras/pull/20751)

@@ -141,7 +141,7 @@ Beklenmeyen binary'lere library inject etmeyi denemeyi planlıyorsanız, library
 ```bash
 sudo log stream --style syslog --predicate 'eventMessage CONTAINS[c] "[+] dylib"'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [CVE-2023-26818 - macOS'ta Telegram ile TCC'yi Bypass Etme](https://danrevah.github.io/2023/05/15/CVE-2023-26818-Bypass-TCC-with-Telegram/)
 

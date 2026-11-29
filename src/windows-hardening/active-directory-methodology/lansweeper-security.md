@@ -159,7 +159,7 @@ Tarayıcı, deployment executable dosyasını `C:\Windows\LSDeployment` altında
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 - [1] [HTB: Sweep — Lansweeper Scanning, AD ACLs ve Secrets'ı Kötüye Kullanarak DC'yi Ele Geçirme (0xdf)](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame (SSH honeypot'u)](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

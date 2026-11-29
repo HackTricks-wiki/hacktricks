@@ -88,7 +88,7 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 Bunu engelleyin, EDR'ler.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [DDexec: Linux'ta ikili dosyaları dosyasız ve gizlice çalıştırma tekniği](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Linux kılavuz sayfası](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)

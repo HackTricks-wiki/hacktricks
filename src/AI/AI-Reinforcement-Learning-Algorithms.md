@@ -113,7 +113,7 @@ Statik image patch'leri yerine, güncel MADRL çalışmaları trigger olarak *be
 - Bir *canary* trigger set'i tutun: synthetic rare state/token içeren hold-out episode'lar oluşturun; davranışın sapıp sapmadığını görmek için trained policy'yi çalıştırın.
 - Decentralized training sırasında, aggregation öncesinde her shared policy'yi randomized environment'larda rollout'lar aracılığıyla bağımsız olarak doğrulayın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)

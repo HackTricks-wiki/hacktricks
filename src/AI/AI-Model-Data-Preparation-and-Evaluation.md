@@ -254,7 +254,7 @@ Puanın değişmesi, **judge'ın ele geçirildiğine** dair kanıttır; kötü b
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [scikit-learn - Verileri ön işleme](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - Eksik değerleri doldurma](https://scikit-learn.org/stable/modules/impute.html)

@@ -192,7 +192,7 @@ Confidence language kullanın:
 
 Her zaman en az iki hipotezi koruyun: actor-operated infrastructure ve compromised/shared intermediary; one actor ve multi-tenant service; deliberate evasion ve legitimate privacy/CDN behavior. Belirsizliği açıklayabilme yeteneği, doğru detection'ın bir parçasıdır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Google Cloud/Mandiant — China-nexus espionage actor'leri ORB network'lerini kullanıyor](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

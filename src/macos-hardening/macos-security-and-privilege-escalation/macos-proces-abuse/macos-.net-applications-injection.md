@@ -127,7 +127,7 @@ x64 sistemlerde, `libcorclr.dll` içindeki `_hlpDynamicFuncTable` sembolüne bir
 
 PowerShell'e injection için tam POC koduna [buradan](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6) erişilebilir.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Adam Chester (xpnsec) - Third Party Frameworks üzerinden macOS Injection](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [.NET runtime host startup hook tasarımı](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)

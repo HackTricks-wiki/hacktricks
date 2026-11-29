@@ -1689,7 +1689,7 @@ File capabilities kullanan güncel Linux kernel'lerinde **`CAP_SETPCAP`**, bir t
 
 `capset()` system call'u bir thread'in kendi effective, permitted ve inheritable set'lerini ayarlayabilir; ancak yeni permitted set, mevcut permitted set'in dışında capabilities içeremez ve inheritable güncellemeleri kernel kısıtlamalarına tabi olmaya devam eder.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [AttackDefense (Pentester Academy) - Linux capabilities ayrıcalık yükseltme lab'ları](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Linux'ta ayrıcalık yükseltme](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

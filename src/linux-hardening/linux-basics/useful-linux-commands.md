@@ -357,7 +357,7 @@ Daha sıkı filtrelere ihtiyaç duyduğunuzda `--grep 'Invalid user' --case-sens
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [eBPFmon: eBPF uygulamalarını keşfetmek ve onlarla etkileşim kurmak için yeni bir araç](https://redcanary.com/blog/linux-security/ebpfmon/)
 - [2] [Linux günlüklerini görüntülemek için journalctl komutu nasıl kullanılır](https://www.hostinger.com/tutorials/journalctl-command)

@@ -60,7 +60,7 @@ Finding’i değerlendirirken katmanları birbirinden ayırın:<sup>[[3]](#refer
 
 `lean4checker` savunmaya derinlik katar ancak `.olean` dosyalarının yapısal doğruluğuna güvenir; ayrıca güvenilmeyen Lean meta-code çalıştırmak, denetleme ortamının kendisini tehlikeye atabilir. Yüksek riskli ispatlarda comparator, ispatı sandbox dışına aktarır, ifadeyi güvenilir challenge ile karşılaştırır ve bağımsız olarak uygulanmış checker’lar üzerinden yeniden oynatabilir; uygulama çeşitliliği, tek bir compiler, runtime veya kernel kusurunun aynı yanlış sonucu her yerde doğrulaması ihtimalini azaltır.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [`String.Pos.Raw.extract` model/runtime uyumsuzluğu ve use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [`String.Pos.Raw.extract` model/runtime uyumsuzluğunun düzeltilmesi - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

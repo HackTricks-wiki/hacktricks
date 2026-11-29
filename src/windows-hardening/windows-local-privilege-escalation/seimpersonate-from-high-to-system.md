@@ -249,7 +249,7 @@ Bu process içinde "Administrators", muhtemelen Administrators'ın bu process ta
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft: CreateProcessWithTokenW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithtokenw)
 - [2] [SensePost: Active Directory'yi LSASS'e dokunmadan tehlikeye atmak için Windows token'larını kötüye kullanma](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)

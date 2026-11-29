@@ -590,7 +590,7 @@ Bir yöntemin erişilebilir olup olmadığını doğrulamak için `dbusmap --ena
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Ubuntu Desktop’ta USBCreator D-Bus ayrıcalık yükseltmesi](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752: D-Bus servisi, ayrıcalığı olmayan herhangi bir kullanıcının yapılandırma yapmasına izin veriyor](https://github.com/PixlOne/logiops/issues/473)

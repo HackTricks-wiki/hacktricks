@@ -341,7 +341,7 @@ Unit 42, beacon'lar (C/C++ ve Go) ve loader API hashing sabitleri için temel YA
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [AdaptixC2: Gerçek Dünya Saldırılarında Kullanılan Yeni Bir Açık Kaynak Framework (Unit 42)](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [AdaptixC2 GitHub](https://github.com/Adaptix-Framework/AdaptixC2)

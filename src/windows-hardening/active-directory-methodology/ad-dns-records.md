@@ -119,7 +119,7 @@ Broker tarafındaki numaralandırma ve saklanan mesaj iş akışı için bkz. [N
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [ADIDNS Yeniden İncelendi - WPAD, GQBL ve Daha Fazlası](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [DHCP DNS Dinamik Güncellemelerini Kötüye Kullanarak DNS Kayıtlarını Spoof Etme](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

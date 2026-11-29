@@ -378,7 +378,7 @@ Ek code-search iş akışları için [Wide Source Code Search](wide-source-code-
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Gizli bilgileri herkese açık depolardan uzak tutma (GitHub Blog, 29 Şubat 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – leaked kimlik bilgilerini bulma, doğrulama ve analiz etme](https://github.com/trufflesecurity/trufflehog)

@@ -164,7 +164,7 @@ sudo eslogger lookup | grep vmoption # Give FDA to the Terminal
 ```
 Bu örnekte Android Studio'nun **`/Applications/Android Studio.app.vmoptions`** dosyasını yüklemeye çalıştığına dikkat edin; bu konuma **`admin` grubundaki herhangi bir kullanıcı yazma erişimine sahiptir**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [OpenJDK — `arguments.cpp` içinde `_JAVA_OPTIONS` ayrıştırması](https://cr.openjdk.org/~never/bsd_headers/src/share/vm/runtime/arguments.cpp.html)
 - [2] [Oracle Java — `java.lang.instrument` paket belirtimi](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html)

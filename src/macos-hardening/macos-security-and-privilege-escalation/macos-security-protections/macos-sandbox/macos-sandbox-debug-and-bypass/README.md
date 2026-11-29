@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Sandbox aşılmış olsa bile TCC**, kullanıcıya işlemin masaüstündeki dosyaları okumasına izin verip vermediğini soracaktır
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Jonathan Levin - Apple Sandbox: Bataklığın Derinliklerine (HITB GSEC 2016 slaytları)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Mac App Store Sandbox Escape](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

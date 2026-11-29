@@ -73,7 +73,7 @@ tccutil reset All
 
 Sonunda bu durum, yeni **`kTCCServiceEndpointSecurityClient`** izninin **`tccd`** tarafından yönetilen security app'e verilmesiyle düzeltildi; böylece `tccutil` bu uygulamanın izinlerini temizleyemiyor ve uygulamanın çalışmasını engelleyemiyor.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [OBTS v3.0: "Endpoint Security & Insecurity" - Scott Knight](https://www.youtube.com/watch?v=jaVkpM1UqOs)
 - [2] [Knight.sc - System Extension Internals](https://knight.sc/reverse%20engineering/2019/08/24/system-extension-internals.html)

@@ -586,7 +586,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - `X`: Bilinmeyen dosyalar
 - `B`: Bozuk dosyalar
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Linux Sistemleri için Malware Forensics Field Guide: Digital Forensics Field Guides – Bölüm 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Linux Logları Açıklaması](https://www.plesk.com/blog/featured/linux-logs-explained/)

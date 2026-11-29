@@ -499,7 +499,7 @@ Security Event ID 1102, Security denetim günlüğünün temizlendiğini kaydede
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Windows Tak ve Kullan Temizliği](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - Yaygın Windows İşlemlerini İnceleme](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

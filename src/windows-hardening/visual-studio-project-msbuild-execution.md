@@ -23,7 +23,7 @@ Bildirilen proje, kaynak dosyalarını tanımladıktan sonra yan yana bulunan bi
 
 Bu, geliştirici projelerindeki bir yürütme yüzeyidir; VSIX uzantısı kurulumu değildir ve tek başına ayrıcalık yükseltme sağlamaz. Hazırlanan yürütülebilir dosya kötü amaçlı bir bitişik `.exe.config` veya DLL kullanıyorsa [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/) konusuna geçin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Unit 42 - Blinder Tunnel Kampanyası Irak Altyapısını Hedef Alıyor](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Visual Studio Entegrasyonu (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

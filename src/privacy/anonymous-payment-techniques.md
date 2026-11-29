@@ -659,7 +659,7 @@ Payment denial, compliance review veya wallet'ın offline olması investigation 
 6. Backup/recovery ve deliberate audit disclosure'ı test et.
 7. Gerekli source, ownership, tax, sanctions ve engagement kayıtlarını doğru fakat access-controlled tut.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Büyük ödeme platformlarının data collection uygulamalarına ilişkin gözlemler](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

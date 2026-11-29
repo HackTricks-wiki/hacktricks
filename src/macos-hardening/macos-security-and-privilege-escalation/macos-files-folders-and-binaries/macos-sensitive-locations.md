@@ -338,7 +338,7 @@ Bunlar, kullanıcının ekranda görmesi gereken bildirimlerdir:
 - **The Bulletin Board**: iOS'ta görünen ve kaybolduktan sonra Notification Center'da saklanan bir banner gösterir.
 - **`NSUserNotificationCenter`**: macOS'teki eski bildirim merkezi hizmeti. Eski sürümlerde veritabanı genellikle `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db` konumunda bulunur; Sequoia ve sonraki sürümlerde `~/Library/Group Containers/group.com.apple.usernoted/db2/db` konumuna taşınmıştır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HelpNetSecurity – macOS gcore entitlement'ı Keychain ana anahtarının çıkarılmasına izin verdi (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Keychain verilerinin korunması](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

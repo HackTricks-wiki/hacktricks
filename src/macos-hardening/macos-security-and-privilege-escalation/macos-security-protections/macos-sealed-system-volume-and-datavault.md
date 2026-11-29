@@ -203,7 +203,7 @@ Bu davranış sürüme ve yedekleme düzenine bağlıdır. Hedef build üzerinde
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft, macOS'ta System Integrity Protection'ı aşabilen yeni bir güvenlik açığı olan Shrootless'ı buldu](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 - [2] [Teknik Analiz: CVE-2022-22583 - Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html)

@@ -58,7 +58,7 @@ Secure Desktop accessibility registry propagation LPE (RegPwn):
 secure-desktop-accessibility-registry-propagation-regpwn.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [UI Access'i Kötüye Kullanarak Administrator Protection'ı Bypass Etme](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [GetProcessHandleFromHwnd (GPHFH) Derinlemesine İnceleme](https://projectzero.google/2026/02/gphfh-deep-dive.html)

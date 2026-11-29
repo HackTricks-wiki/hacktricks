@@ -98,7 +98,7 @@ Weaponized bir plugin, Notepad++'ı **reflective DLL loader**'a dönüştürebil
 - Meşru plugin'leri baseline olarak belirleyin ve normal Notepad++ plugin arayüzünü dışa aktaran ancak aynı zamanda shell, PowerShell veya network beacon başlatan yeni DLL'leri araştırın.
 - Plugin kurulumunu yalnızca **Plugins Admin** aracılığıyla yapılacak şekilde zorunlu kılın ve güvenilmeyen konumlardan portable kopyaların çalıştırılmasını kısıtlayın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [TrustedSec - Notepad++ Eklentileri: Tak ve Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ Kullanım Kılavuzu - Eklentiler](https://npp-user-manual.org/docs/plugins/)

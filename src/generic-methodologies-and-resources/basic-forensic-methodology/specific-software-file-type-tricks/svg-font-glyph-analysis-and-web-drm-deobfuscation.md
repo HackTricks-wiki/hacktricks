@@ -276,7 +276,7 @@ Parametrelemeyi (book ASIN, page window, viewport) okuyucunun isteklerine uyacak
 - Atıf yapılan 920 sayfalık testte 361 benzersiz glyph eşleştirildi (%100); ortalama SSIM değeri 0,9527 idi.<sup>[[1]](#references)</sup>
 - Source report, yeniden oluşturulan EPUB'nin orijinalinden neredeyse ayırt edilemez olduğunu belirtiyor.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Amazon'un Kindle Web Obfuscation'ını Uygulaması Berbat Olduğu İçin Nasıl Tersine Mühendislik Yaptım (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – SVG'den PNG'ye renderer](https://cairosvg.org/)

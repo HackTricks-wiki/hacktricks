@@ -131,7 +131,7 @@ Her sessiz probe'un şifresinin çözülmesi ve onaylanması gerektiğinden, rea
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Careless Whisper: Mobil anlık mesajlaşma uygulamalarında sessiz teslimat makbuzlarından yararlanarak kullanıcıları izleme](https://arxiv.org/html/2411.11194v4)
 - [2] [Hope of Delivery: Mobil anlık mesajlaşma uygulamalarından kullanıcı konumlarını çıkarma](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

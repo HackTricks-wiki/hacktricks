@@ -176,7 +176,7 @@ client.write(b"OP\x00\x01...")
 - CreateProcessWithTokenW, caller üzerinde SeImpersonatePrivilege gerektirir. Bu işlem ERROR_PRIVILEGE_NOT_HELD (1314) ile başarısız olursa, SYSTEM'ı zaten impersonate ettikten sonra CreateProcessAsUser kullanın.
 - Pipe'ınızı harden ediyorsanız, security descriptor'ınızın hedef service'in bağlanmasına izin verdiğinden emin olun; varsayılan olarak \\.\pipe altındaki pipe'lara erişim server'ın DACL'ına göre belirlenir.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Windows: ImpersonateNamedPipeClient documentation](https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-impersonatenamedpipeclient)
 - [2] [ired.team: Windows named pipes privilege escalation](https://ired.team/offensive-security/privilege-escalation/windows-namedpipes-privilege-escalation)

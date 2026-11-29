@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **Nadiren kullanılan özellikleri engelleyin** – Reader'daki kurumsal “Enhanced Security” ayarları JavaScript'i, multimedya içeriğini ve 3D işlemeyi devre dışı bırakmaya olanak tanır.
 5. **Kullanıcıları eğitin** – Sosyal mühendislik (fatura ve özgeçmiş tuzakları) hâlâ ilk saldırı vektörüdür; çalışanlara şüpheli ekleri IR ekibine iletmeyi öğretin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Forensics CTF Saha Rehberi](https://trailofbits.github.io/ctf/forensics/)
 - [2] [PDF İçinde MalDoc – Kötü amaçlı bir Word dosyası PDF dosyasına gömülerek algılamanın atlatılması](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

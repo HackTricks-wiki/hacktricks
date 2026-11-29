@@ -205,7 +205,7 @@ pip install pycryptodome gmpy2 sympy pwntools z3-solver
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [CrackStation](https://crackstation.net/)
 - [2] [MD5Decrypt](https://md5decrypt.net/)

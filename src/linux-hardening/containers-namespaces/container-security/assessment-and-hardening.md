@@ -155,7 +155,7 @@ Burada dikkat çekenler:
 - Şüpheli mount'lar ve runtime socket'leri, çoğu zaman herhangi bir kernel exploit'ten daha hızlı etki yaratma yolu sunar.
 - Zayıf runtime duruşu ile zayıf kaynak limitlerinin bir arada bulunması, genellikle tekil bir hatadan ziyade genel olarak izinleri geniş bir container ortamına işaret eder.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Kubernetes Pod Güvenlik Standartları](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker Güvenlik Uyarısı: runc, BuildKit ve Moby'de Birden Fazla Güvenlik Açığı](https://docs.docker.com/security/security-announcements/)

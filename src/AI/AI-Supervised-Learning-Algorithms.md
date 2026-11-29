@@ -979,7 +979,7 @@ Bunun gibi ensemble yöntemleri, *"birden fazla modelin birleştirilmesi genelli
 
 [deep-learning page](AI-Deep-Learning.md) içinde açıklanan neural-network yaklaşımları, dataset ve compute budget ek karmaşıklığı haklı çıkardığında intrusion detection için bu klasik modelleri tamamlayabilir.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Cybersecurity'de AI ve Machine Learning - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regression Açıklaması - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

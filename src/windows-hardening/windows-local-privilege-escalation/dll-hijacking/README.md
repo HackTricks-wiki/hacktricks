@@ -854,7 +854,7 @@ Savunma için inceleme noktaları
 - Proxy DLL tarafından oluşturulup şifresi çözülmüş bir adla ikinci bir DLL'de hemen `LoadLibrary` çağıran thread'ler.
 - `ProgramData`, `%TEMP%` veya açılmış arşiv yolları gibi yazılabilir staging dizinlerinde satıcı executable'larının yanına yerleştirilmiş, tüm export'ları proxy eden DLL'ler.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Red Canary – Intelligence Insights: Ocak 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - TPQMAssistant.exe Kullanılarak Yetki Yükseltme](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

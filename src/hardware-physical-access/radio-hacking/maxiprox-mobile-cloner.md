@@ -77,7 +77,7 @@ Burada anlatılan dönüşüm, TrustedSec’in “Let’s Clone a Cloner – Par
 | Okuma menzili yok | Pil veya kablolar antenin *üzerinde* duruyor | Kabloların yönünü değiştirin ve ferrit döngünün çevresinde 2 cm boşluk bırakın |
 | Buzzer hâlâ ötüyor | Anahtar negatif yerine pozitif hatta bağlanmış | Devreyi **negatif** hoparlör hattından kesecek şekilde anahtarı taşıyın |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Let’s Clone a Cloner – Part 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

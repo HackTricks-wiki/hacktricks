@@ -274,7 +274,7 @@ Safari'de bir dosya indirildiğinde, dosya "güvenli" ise **otomatik olarak aç�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Apple Toplamaya Gittim: 2021'de MacOS Ortamlarında Red Teaming - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [MacHound'u Tanıtıyoruz: macOS Active Directory Tabanlı Saldırılara Yönelik Bir Çözüm](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

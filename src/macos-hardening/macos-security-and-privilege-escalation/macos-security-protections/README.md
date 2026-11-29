@@ -131,7 +131,7 @@ T
 ```
 - **Hata**: **persistence'ı oluşturan process hemen ardından çıkarsa**, daemon bu process hakkında **bilgi almaya** çalışır, **başarısız olur** ve yeni bir öğenin persistence gerçekleştirdiğini belirten **event'i gönderemez**.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [OBTS v6.0: "macOS'un Background Task Management'ını Gizemden Arındırma (& Bypass Etme)" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Yeni (Developer) Tool: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

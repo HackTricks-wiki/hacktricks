@@ -291,7 +291,7 @@ Root sudo indirme yardımcısı, `curl <caller input> -o <fixed output>` gibi bi
 - Dosya düzenleme gerekiyorsa tam dosya yolunu kısıtlayın ve yaması uygulanmış sudo sürümleriyle sıkı ortam işleme kullanan `sudoedit` seçeneğini değerlendirin.<sup>[[1]](#references)[[2]](#references)</sup>
 - `SETENV`, `env_keep`, yazılabilir çalışma dizinlerini, yazılabilir modül/import yollarını, `NOEXEC`, `use_pty` ve günlük kaydını inceleyin; ancak bunları eksiksiz bir sandbox olarak değerlendirmeyin.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [sudo(8) — Linux manual page](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux manual page](https://man7.org/linux/man-pages/man5/sudoers.5.html)

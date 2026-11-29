@@ -129,7 +129,7 @@ Material value, cross-border activity, privacy-enhancing coordination veya busin
 
 Bitcoin Silent Payments, fully shielded Zcash, GNU Taler, federated Chaumian e-cash ve BOLT 12 için [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md) sayfasına devam edin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Bitcoin.org — Privacy'nizi koruyun](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Privacy özellikleri](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

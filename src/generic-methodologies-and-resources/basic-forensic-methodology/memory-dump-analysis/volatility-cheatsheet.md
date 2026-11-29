@@ -747,7 +747,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 ```
 BIOS tabanlı sistemlerde, 0. sektördeki MBR, ana önyükleme kodunu ve bölüm tablosunu içerir. Microsoft, `bootsect /mbr` komutunun bu tabloyu değiştirmeden kodu güncellediğini belirtir.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Volatility, kendi cheatsheet'im (Bölüm 1): Image Identification](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [Kernel Debugger Block'u Bulma](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

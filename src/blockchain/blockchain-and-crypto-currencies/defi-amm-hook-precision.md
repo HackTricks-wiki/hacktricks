@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Bir sınırı kıl payı aşan ve avantajlı bir yuvarlama dalı oluşturan Δin değeri oluşturabilir misiniz? Her iki yönü ve hem exactInput hem de exactOutput durumlarını test edin.
 - Hook, daha sonra çekilebilecek çağıran başına kredileri veya delta değerlerini izliyor mu? Artık değerin etkisiz hâle getirildiğinden emin olun.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Bunni Exploit Sonrası İnceleme (Eylül 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Bunni V2 Exploit: Tam Hack Analizi](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

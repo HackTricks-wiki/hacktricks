@@ -118,7 +118,7 @@ Burada dikkat çekenler:
 
 Maskelenmiş yollar genellikle varsayılan olarak mevcuttur. Operasyonel açıdan temel sorun runtime'da bulunmamaları değil, maskelemenin kasıtlı olarak kaldırılması veya korumayı etkisiz kılan host bind mount'larıdır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Open Container Initiative - Linux container yapılandırması: Maskelenmiş Yollar](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Podman belgeleri - `podman run` güvenlik seçenekleri](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

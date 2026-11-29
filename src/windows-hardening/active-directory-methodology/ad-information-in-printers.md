@@ -138,7 +138,7 @@ Sonucu yalnızca yetkili varlıkları doğrulamak için kullanın. Parolanın ç
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Sadece bir yazıcı… Olabilecek en kötü şey ne?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Xerox Versalink C7025 Çok İşlevli Yazıcı: Pass-Back Saldırısı Güvenlik Açıkları (Düzeltildi)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

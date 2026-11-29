@@ -156,7 +156,7 @@ Exploitation sırasında kullanılan temsili path şöyledir:<sup>[[4]](#referen
 ```
 Splunk çok fazla yetkiyle çalışıyorsa veya `splunk` kullanıcısının tehlikeli script'lere, yazılabilir service unit'lerine ya da hatalı `sudo` kurallarına erişimi varsa bu, temiz bir **LPE** zincirine dönüşür.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Splunk Forwarder'larını RCE ve Persistence için Kötüye Kullanma](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [TraitorWare'e Dikkat: Persistence için Splunk Kullanma](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

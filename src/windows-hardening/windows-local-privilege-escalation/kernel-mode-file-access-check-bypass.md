@@ -105,7 +105,7 @@ Driver kodu için şu kuralları uygulayın:<sup>[[3]](#references)[[4]](#refere
 - Kullanıcı kaynaklı işlemlerde `File*BypassAccessCheck` sınıflarından kaçının. İç kodun bunlara gerçekten ihtiyacı varsa, bu yolu kullanıcı denetimindeki access flag'lerinden bağımsız bir yetkilendirme kararıyla kısıtlayın.
 - Etkilenen sistemlere patch uygulayın. Virtual Machine Platform `storvsp.sys` dosyasını yüklediğinde savunmasız yüzey önem taşır.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

@@ -310,7 +310,7 @@ Bunlar uygulama ayrıntılarıdır; kararlı bir genel ilke API’si değildir. 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Apple - Dosya Sistemi Programlama Kılavuzu](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 - [2] [Apple - Bundle Programlama Kılavuzu](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AboutBundles/AboutBundles.html)

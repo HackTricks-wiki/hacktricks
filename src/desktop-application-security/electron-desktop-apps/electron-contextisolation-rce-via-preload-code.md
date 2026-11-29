@@ -85,7 +85,7 @@ Genellikle _execa_, `nvidiaSmiPath` değişkeninde belirtilen "_nvidia-smi.exe_"
 
 Daha spesifik olarak, argüman tarihsel `cross-spawn` ayrıştırıcısındaki komut çözümleme ve argüman işleme yolları etkilenerek değiştirilir.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Electron: Bağlam izolasyonunun eksikliğini kötüye kullanma - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [Discord Desktop uygulamasında RCE](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

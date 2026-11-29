@@ -183,7 +183,7 @@ Abuse, hardlink'in izinleri değiştirmesi değildir. Abuse, yol karmaşasıdır
 - `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` dosya ve dizinlerini ve beklenmeyen SUID dosyalarını izleyin.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Hardlink'lenmiş SUID dosyalarını inceleyin ve standart sistem yollarının dışındaki özel SUID wrapper'larını araştırın.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [ld.so(8) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man1/strace.1.html)

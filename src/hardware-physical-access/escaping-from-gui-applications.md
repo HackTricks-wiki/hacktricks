@@ -287,7 +287,7 @@ Bu kısayollar, iPad'in kullanımına bağlı olarak visual settings ve sound se
 | ⌘.                         | Mevcut tab'ın yüklenmesini durdur |
 | ⌘⌥F (Command-Option/Alt-F) | Mailbox'ında ara       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Citrix ve diğer Restricted Desktop Environments'tan çıkış](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
 - [2] [Bana bir browser verin, size bir shell vereyim](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)

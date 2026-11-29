@@ -140,7 +140,7 @@ This yalnızca **SelectiveAuthentication devre dışıysa** ve **SID filtering**
 
 **CVE-2024-26248**/**CVE-2024-29056** için PAC signature validation güncellemeleri, inter-forest ticket'larda signing enforcement ekler. **Compatibility mode**'da forged inter-realm PAC/SIDHistory/S4U path'leri, patch uygulanmamış DC'lerde hâlâ çalışabilir. **Enforcement mode**'da, hedef forest trust key'ine de sahip olmadığınız sürece forest trust üzerinden geçen unsigned veya değiştirilmiş PAC verileri reddedilir. Registry override'ları (`PacSignatureValidationLevel`, `CrossDomainFilteringLevel`), kullanılabilir oldukları sürece bu güvenliği zayıflatabilir.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft KB5037754 – CVE-2024-26248 ve CVE-2024-29056 için PAC validation değişiklikleri](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [MS-PAC spec – SID filtering ve claims transformation ayrıntıları](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

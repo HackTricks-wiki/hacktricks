@@ -426,7 +426,7 @@ Kubernetes için önemli nokta, API'nin evrensel bir varsayılan capability küm
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [capabilities(7) - Linux kılavuz sayfası](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - Linux container yapılandırması](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

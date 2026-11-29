@@ -72,7 +72,7 @@ Flipper Zero düşük düzeyli verilerden kart türünü belirleyemiyorsa `Extra
 
 Daha eski Flipper firmware'leri ve uyumlu EMV kartları, UID'den fazlasını açığa çıkarabiliyordu. Kartın sunduğu kayıtlara bağlı olarak bu veriler PAN'ı, son kullanma tarihini, kart sahibinin adını veya işlem günlüğünü içerebilirdi. Verilerin kullanılabilirliği karta, uygulamaya ve firmware'e göre değişir. Kartın üzerinde yazılı manyetik şerit CVV'si bu yolla açığa çıkmaz ve bu kayıtların okunması, temassız ödeme yapmak için gereken kriptografik işlem yeteneğini klonlamaz.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Flipper Zero ile RFID Protokollerini İncelemek](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero belgeleri - NFC](https://docs.flipper.net/zero/nfc)

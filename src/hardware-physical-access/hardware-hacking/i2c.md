@@ -251,7 +251,7 @@ En kısa geçerli çerçeve ve checksum belirlendikten sonra opcode genişliğin
 
 Bir test çevre birimini kilitlerse harici bir denetleyiciden, her açılışta tek bir yalıtılmış vaka çalıştıracak şekilde otomasyon kurun: SSH üzerinden bağlanın, vakayı çalıştırın, ham istek/yanıtı ve zamanlamayı kaydedin, yeniden başlatın veya gücü kesip verin, sağlık kontrollerinin normale dönmesini bekleyin ve devam edin. Bileşeni daha sonra mikrodenetleyici kontrollü bir test düzeneğine taşımak; deterministik sıfırlamalar, doğrudan güç kontrolü ve daha hızlı fuzzing sağlayabilir.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Bus Pirate belgeleri — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — I²C-bus belirtimi ve kullanıcı kılavuzu](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

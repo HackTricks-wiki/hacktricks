@@ -148,7 +148,7 @@ Yapısal kuralların kapsadığı tespitler şunlardır:<sup>[[1]](#references)[
 - False positive'ler: yapısal sezgisel yöntemler ihtiyatlıdır, ancak nadir görülen bozuk fakat zararsız media dosyalarını işaretleyebilir.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Örnekleri Alamadığınızda Ancak Tehdidi Yine de Tespit Etmeniz Gerektiğinde: ELEGANTBOUNCER](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [ElegantBouncer projesi (GitHub)](https://github.com/msuiche/elegant-bouncer)

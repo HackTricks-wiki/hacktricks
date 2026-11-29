@@ -45,7 +45,7 @@ Benzer şekilde, görseldeki HID kartında ID'sini oluşturan üç baytın yaln�
 
 Bir etiketi okuduktan veya ID'sini manuel olarak girdikten sonra Flipper Zero, kaydedilen kimlik bilgisini emüle edebilir. Desteklenen yazılabilir etiketlerde, kaydedilen verileri uyumlu bir karta da yazabilir.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Flipper Zero: RFID Protokollerine Derinlemesine Bakış](https://blog.flipperzero.one/rfid/)
 

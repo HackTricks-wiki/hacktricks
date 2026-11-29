@@ -155,7 +155,7 @@ Authorized bir red team için trafiği daha az recognizable hale getirme girişi
 | Disposable session sona erdi | Instance state yok; approved evidence ayrı olarak korundu | Persistence boundary başarısız |
 | Controller lookup uygulandı | Activity hızlı biçimde engagement/operator'a eşlendi | Red-team accountability başarısız |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

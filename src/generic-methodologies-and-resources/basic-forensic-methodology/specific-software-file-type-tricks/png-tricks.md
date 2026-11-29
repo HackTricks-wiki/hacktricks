@@ -175,7 +175,7 @@ Hassas kanıtlarla çalışırken daima bir **kopya** üzerinde çalışın ve o
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [aCropalypse Açığından Yararlanma: Kesilmiş PNG'leri Kurtarma](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [PNG'lerde kalıcı PHP payload'ları: Bir görsele PHP kodu nasıl eklenir ve orada nasıl tutulur](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

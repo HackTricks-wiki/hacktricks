@@ -62,7 +62,7 @@ Gerekli koşul, doğrulayıcıya gönderilen bozuk bir açık anahtarı değil, 
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [SageMath](https://www.sagemath.org/)
 - [2] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)

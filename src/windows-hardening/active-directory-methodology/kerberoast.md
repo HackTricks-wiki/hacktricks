@@ -285,7 +285,7 @@ Additional ideas:
 - Kullanıcı account'larından gereksiz SPN'leri kaldırın.<sup>[[7]](#references)</sup>
 - Managed account'lar kullanılamıyorsa servis account'ları için uzun, rastgele parolalar (25+ karakter) kullanın; yaygın parolaları yasaklayın ve düzenli olarak denetleyin.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HTB: Breach – NetExec LDAP kerberoast + hashcat ile uygulamada hash kırma](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

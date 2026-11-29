@@ -361,7 +361,7 @@ Linux veya macOS'ta kullanıldığında bazı ilgi çekici komutları vardır:
 - `run`: Hedef sistemde binary veya script çalıştırmak için diskten bir komutu argümanlarıyla yürütür.
 - `pty`: Hedef sistemdeki shell ile doğrudan etkileşim kurmak için interaktif bir PTY açar.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Mythic Community Agent Özellik Matrisi](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)

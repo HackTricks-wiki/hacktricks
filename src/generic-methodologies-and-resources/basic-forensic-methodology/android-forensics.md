@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME bunun yerine `path=/sdcard/ram.lime` kullanarak cihazın depolama alanına yazabilir; ancak bu, cihazın depolama alanını değiştirir ve yeterli boş alan gerektirir. Bu yan etkiyi kaydedin ve elde edilen imajın hash'ini alın.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [NIST SP 800-101 Rev. 1 - Mobil Cihaz Adli İncelemesi için Yönergeler](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Akıllı Telefon Dokunmatik Ekranlarında Smudge Saldırıları](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

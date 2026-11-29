@@ -51,7 +51,7 @@ Apple'ın Python application'ı quarantined bir script file'ını reddetse de vu
 1. Arbitrary Python commands içeren bir **`~$exploit.py`** file'ı bırakın.
 2. `open --stdin='~$exploit.py' -a Python` komutunu çalıştırın. Launch edilen Python application, bırakılan code'u standard input üzerinden alır ve vulnerable version'larda Word'ün sandbox'ı dışında çalışır; bunun nedeni LaunchServices'ın application'ı `launchd` altında oluşturmasıdır.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Sandbox'tan kaçış – macOS üzerinde Microsoft Office](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [macOS üzerinde Office Dramı](https://objective-see.org/blog/blog_0x4B.html)

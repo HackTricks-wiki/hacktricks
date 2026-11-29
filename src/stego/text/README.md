@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 Aralıklar her bildirimde birden fazla değer içeriyorsa önce virgüllere göre bölün ve normalize edin (`tr ',+' '\n'`). Biçim tutarsız olduğunda Python baytları ayrıştırıp çıktı olarak verebilir.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Unicode Teknik Raporu #36: Unicode Güvenliğiyle İlgili Hususlar](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: Sıfır Genişlikli Karakterler ve Homogliflerle Unicode Steganografisi](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

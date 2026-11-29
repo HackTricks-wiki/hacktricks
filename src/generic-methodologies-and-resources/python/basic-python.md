@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` **güvenli değildir**; saldırgan denetimindeki verileri asla unpickle etmeyin.
 - Daha derin ofansif numaralar için [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) ve [Python deserializations](../../pentesting-web/deserialization/README.md) sayfalarına göz atın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Python tarfile belgeleri](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – tarfile.extractall() için filtre](https://peps.python.org/pep-0706/)

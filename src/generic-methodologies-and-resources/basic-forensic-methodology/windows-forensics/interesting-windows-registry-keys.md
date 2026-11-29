@@ -86,7 +86,7 @@ Windows Registry hive’ları, _ne oldu?_ sorusundan _hangi kullanıcı, ne zama
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Windows Registry Forensics Hızlı Başvuru Sayfası 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [Windows 10 ve 11’de USB Aygıtı Forensics’i - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

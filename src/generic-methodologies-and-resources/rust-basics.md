@@ -451,7 +451,7 @@ Fuzz target'ı repo'nuza ekleyin ve pipeline'ınızda çalıştırın.
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [RustSec Danışma Veritabanı](https://rustsec.org)
 - [2] [Cargo-vet: "Rust Bağımlılıklarınızı Denetleme"](https://mozilla.github.io/cargo-vet/)

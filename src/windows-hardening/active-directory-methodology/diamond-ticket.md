@@ -95,7 +95,7 @@ Bu varyantı kullanırken dikkat edilmesi gereken temel OPSEC işaretleri:<sup>[
 - Microsoft, CVE-2026-20833 nedeniyle **RC4 hizmet bileti oluşturma** desteğini aşamalı olarak kaldırmaya başladı; KDC’de yalnızca AES etype’larını zorunlu kılmak hem etki alanını güçlendirir hem de diamond/sapphire araçlarıyla uyumludur (/opsec zaten AES’i zorunlu kılar). Sahte PAC’lere RC4 eklemek giderek daha fazla dikkat çekecektir.<sup>[[6]](#references)</sup>
 - Splunk Security Content projesi, diamond ticket’lar için attack-range telemetrisi ve *Windows Domain Admin Impersonation Indicator* gibi; olağandışı Event ID 4768/4769/4624 dizilerini ve PAC grup değişikliklerini ilişkilendiren tespitler dağıtır. Bu veri kümesini yeniden oynatmak (veya yukarıdaki komutlarla kendinizinkini oluşturmak), T1558.001 için SOC kapsamını doğrulamaya ve kaçınmanız gereken somut uyarı mantığını görmeye yardımcı olur.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Palo Alto Unit 42 – Kerberos Saldırılarının Yeni Nesli: Değerli Taşlar (2022)](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket: Biletlerle Oynamayı Seviyoruz (2023)](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

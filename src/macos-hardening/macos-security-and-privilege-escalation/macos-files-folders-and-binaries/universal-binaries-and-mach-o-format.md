@@ -495,7 +495,7 @@ Ayrıca bkz.: [Reflective Mach-O Loading](../macos-proces-abuse/reflective-mach-
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Mach-O dilimleri düşündüğünüz kadar basit değil](https://objective-see.org/blog/blog_0x80.html)
 - [2] [dyld_info(1) man sayfası](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

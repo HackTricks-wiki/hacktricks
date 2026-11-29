@@ -194,7 +194,7 @@ PoC'yi yeniden üretirken yayımlanmış source'taki üç reliability defect'i d
 - User-controlled name'leri dereference etmeden önce OM path depth/length için upper bound'lar uygulayın. Aşırı uzun name'leri reddetmek attacker'ları yeniden microsecond window'una zorlar.
 - Şüpheli thousands-of-components chain'lerini `\BaseNamedObjects` altında tespit etmek için Object Manager namespace growth'ı (ETW `Microsoft-Windows-Kernel-Object`) instrument edin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Project Zero – Windows Exploitation Techniques: Path Lookup'larıyla Race Condition'ları Kazanma](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

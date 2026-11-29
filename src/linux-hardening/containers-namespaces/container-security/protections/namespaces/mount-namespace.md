@@ -113,7 +113,7 @@ Burada ilgi çekici olanlar:
 
 Bu kontroller, **bu namespace içinde hangi kaynakların görünür olduğunu**, **hangilerinin host kaynaklı olduğunu** ve **hangilerinin writable veya security-sensitive olduğunu** belirler.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [When Containers Lie: Escaping Root and Breaking Docker Isolation](https://www.kayssel.com/post/docker-security-2/)
 

@@ -163,7 +163,7 @@ math.isqrt(2500)  # 50
 
 Steganografi yardımcı programları ve tekniğe özgü kaynaklardan oluşan daha geniş koleksiyonlar için birlikte sunulan stego-toolkit’e ve 0xRick’in derlediği listeye bakın.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [DominicBreuker/stego-toolkit - En popüler steganografi araçlarının bir arada sunulduğu Docker imajı](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — ECMA-376 Açık Paketleme Kuralları](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

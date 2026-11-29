@@ -87,7 +87,7 @@ En güçlü sinyal tek bir filename veya hash değil, katmanlar arasındaki uyu�
 4. Object/registry/process/image callback’leri, minifilter instance’ları ve adresleri normal biçimde listelenen bir driver’a ait olmayan hook’lar.
 5. Liste tabanlı ve tarama tabanlı process, module, callback ve network envanterleri arasındaki farklar.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Kaspersky Securelist - HoneyMyte, CoolClient'ı İmzalı Bir Windows Kernel Rootkit ile Geliştiriyor](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [LocalStranger README dosyası](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

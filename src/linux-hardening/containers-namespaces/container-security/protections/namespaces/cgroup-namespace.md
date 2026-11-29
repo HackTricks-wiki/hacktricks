@@ -117,7 +117,7 @@ Burada ilginç olanlar:
 
 Cgroup namespace, birincil escape-prevention mechanism'ı olarak değil, visibility-hardening layer olarak değerlendirilmelidir. Host cgroup yapısının gereksiz şekilde açığa çıkarılması, attacker için reconnaissance değerini artırır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [cgroup_namespaces(7) — Linux manual page](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
 - [2] [Control Group v2 — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)

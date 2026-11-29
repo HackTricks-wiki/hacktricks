@@ -451,7 +451,7 @@ Bu özellik, **yetkisiz dosya erişimi** veya **race condition** gibi bazı güv
 - `guarded_close_np`: File descriptor'ı kapatır
 - `change_fdguard_np`: Bir tanımlayıcıdaki guard işaretlerini değiştirir (guard korumasını kaldırmak da dahil)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [POSIX.1-2024 — Temel Tanımlar, Böl. 4 (Dosya Erişim İzinleri, Dizin Koruması, Yol Adı Çözümleme)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` man sayfası](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

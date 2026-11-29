@@ -1084,7 +1084,7 @@ Yaygın AD tradecraft’ını tespit etmek istiyorsanız, yalnızca operatörün
   - **Ticket Impersonation**: Ticket oluşturmak için **aes** key’leri kullanmak, NTLM’e düşüş yapmayarak tespitten kaçmaya yardımcı olur.
   - **DCSync Saldırıları**: ATA tarafından tespit edilmemek için işlemin Domain Controller olmayan bir makineden gerçekleştirilmesi önerilir; doğrudan Domain Controller’dan çalıştırılması uyarıları tetikler.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Domain Trust'larına Saldırı Rehberi](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Active Directory'de Deception için Trust Oluşturma](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

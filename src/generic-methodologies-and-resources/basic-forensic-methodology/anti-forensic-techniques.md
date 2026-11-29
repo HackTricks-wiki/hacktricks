@@ -331,7 +331,7 @@ Düzleştirilmiş control flow analizi için bkz. [dar bir yürütme dilimiyle d
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Sophos X-Ops – AuKill: EDR’yi devre dışı bırakmak için silahlandırılmış savunmasız bir sürücü (Mart 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Gizlilik için EtwEventWrite’ı yamalama: Tespit ve tehdit avcılığı (Haziran 2024)](https://redcanary.com/blog/etw-patching-detection)

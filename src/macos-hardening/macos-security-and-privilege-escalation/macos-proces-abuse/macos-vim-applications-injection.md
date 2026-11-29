@@ -114,7 +114,7 @@ package.cpath = drop_cwd(package.cpath)
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Vim belgeleri — `starting.txt` (başlatma, `VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [2] [Neovim belgeleri — başlatma ve ilklendirme](https://neovim.io/doc/user/starting/)

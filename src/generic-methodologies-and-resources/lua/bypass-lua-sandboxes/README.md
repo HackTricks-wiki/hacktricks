@@ -108,7 +108,7 @@ Bu yol engine/version-specific'tir ve RE gerektirir. Ayrıntılı incelemeler, e
 - Client side: Lua'yı minimal bir _ENV ile çalıştırın, bytecode loading'i yasaklayın, strict bir bytecode verifier veya signature checks yeniden ekleyin ve client process'ten process creation'ı engelleyin.
 - Telemetry: script load işleminden kısa süre sonra gameclient → child process creation gerçekleştiğinde alert üretin; bunu UI/chat/script event'leriyle ilişkilendirin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Bu Ev Perili: AION client'ında on yıllık bir RCE (housing Lua VM)](https://appsec.space/posts/aion-housing-exploit/)
 - [2] [Bytecode Breakdown: Factorio'nun Lua Security Flaws'ını çözümlemek](https://memorycorruption.net/posts/rce-lua-factorio/)

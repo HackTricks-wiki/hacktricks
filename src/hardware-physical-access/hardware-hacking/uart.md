@@ -255,7 +255,7 @@ Binwalk, yeniden oluşturulan binary içindeki bilinen imzaları bulur. Konsol v
 
 U-Boot kesme işlemini devre dışı bırakabilir, satıcıya özgü bir tuş dizisi gerektirebilir veya bellek/flash komutlarını kilitleyebilir. Tuşlara gelişigüzel basmak yerine autoboot istemini ve açılış günlüğünü izleyin. Konsol kesilemiyorsa açılış günlüğünü saklayın ve müdahalesiz bir firmware edinme yöntemine geçin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microchip PIC32 Ailesi Başvuru Kılavuzu - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Bus Pirate belgeleri - UART modu ve elektriksel sınırlar](https://docs.buspirate.com/docs/command-reference/#uart)

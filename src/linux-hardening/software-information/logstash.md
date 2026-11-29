@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 Bu, özellikle yerel dosyalar salt okunur olduğunda ancak Logstash zaten pipeline'ları uzaktan alacak şekilde kaydedilmiş olduğunda kullanışlıdır.<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Elastic Docs: Yapılandırma Dosyasını Yeniden Yükleme](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Elastic Docs: Merkezi Pipeline Yönetimini Yapılandırma](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

@@ -40,7 +40,7 @@ Bir KYC veya liveness integration'ını incelerken şunları doğrulayın:<sup>[
 - önceden kaydedilip generation pipeline'a beslenebilecek **stable veya predictable challenge**'lar kullanıp kullanmadığını;
 - **`getUserMedia` monkeypatching**, virtual camera'lar, tutarsız browser hardware telemetry veya eksik device attestation tespit edip etmediğini.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Synacktiv - Generative video models kullanarak yaş doğrulamayı bypass etme](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

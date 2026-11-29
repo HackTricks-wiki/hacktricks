@@ -228,7 +228,7 @@ Pass/fail:
 Remediation + retest ID:
 Evidence retention/deletion date:
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Tor Project — Bağlantı kontrolü](https://check.torproject.org/)
 - [2] [WireGuard — Yönlendirme ve Network Namespaces](https://www.wireguard.com/netns/)

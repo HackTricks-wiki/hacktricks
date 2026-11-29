@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - LDAP signing/channel binding **devre dışıysa** ve bir machine account oluşturabiliyorsanız, **KrbRelayUp** gibi araçlar zorlanmış bir Kerberos auth'u LDAP'ye relay edebilir, hedef bilgisayar nesnesindeki `msDS-AllowedToActOnBehalfOfOtherIdentity` değerini machine account'unuz için ayarlayabilir ve host dışından S4U aracılığıyla hemen **Administrator** kimliğine bürünebilir.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Köpeği Kuyruğundan Sallamak: Active Directory'ye Saldırmak için Resource-Based Constrained Delegation'ı Kötüye Kullanma](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Delegation Üzerine Başka Bir Söz – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

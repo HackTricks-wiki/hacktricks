@@ -126,7 +126,7 @@ Privacy ve audit birlikte var olabilir:
 - [ ] Gerekli identity, tax, sanctions, source ve organizational records doğru kalmıştır.
 - [ ] Recovery ve audit proof dahil küçük bir end-to-end test başarıyla tamamlanmıştır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

@@ -318,7 +318,7 @@ OpenBSD'de S/Key yapılandırıldığında `/etc/skey`, `root:auth` tarafından 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [GUI oturumu olmadan pkexec/pkttyagent kimlik doğrulaması (NixOS issue #18012)](https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903)
 - [2] [SystemGroups - Debian Wiki](https://wiki.debian.org/SystemGroups)

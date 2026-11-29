@@ -227,7 +227,7 @@ Burada dikkat çekici olanlar:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [containerd socket istismarının 1. bölümü](https://thegreycorner.com/2025/02/12/containerd-socket-exploitation-part-1.html)
 - [2] [Kubernetes API Server Bypass Riskleri](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/)

@@ -42,7 +42,7 @@ type "C:\Users\Public\msi-wrapper-context.txt"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [MSI Wrapper belgeleri - Başlarken](https://www.exemsi.com/documentation/getting-started/)
 - [2] [Microsoft Learn - Yönetici olmayan bir kullanıcı için yükseltilmiş ayrıcalıklarla paket yükleme](https://learn.microsoft.com/en-us/windows/win32/msi/installing-a-package-with-elevated-privileges-for-a-non-admin)

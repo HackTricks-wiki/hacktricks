@@ -19,7 +19,7 @@ Etkilenen kernel'lerde, bir AppArmor securityfs policy-control dosyasını ayrı
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Qualys CrackArmor teknik duyurusu](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Ubuntu CrackArmor güvenlik açığı bilgi bankası](https://ubuntu.com/security/vulnerabilities/crackarmor)

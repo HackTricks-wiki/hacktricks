@@ -123,7 +123,7 @@ Zero-copy networking'i denetlerken aramayı yalnızca fragment'leri kopyalayan v
 
 Sağlam bir düzeltme, skb'nin hayatta kalabileceği tüm yolları (action continuation ve recirculation dahil) kapsamalı ve klonların `skb_shinfo()` yapısını paylaştığını hesaba katmalıdır. Tüketici tarafında, kimlik doğrulama hatası, yerinde çalışan bir AEAD dönüşümünün önceden gerçekleştirdiği açık metin yazımlarını geri almaz; bu nedenle yabancı depolama kontrolleri, şifre çözme başlamadan önce yapılmalıdır.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Doyensec netdev düzeltme serisi: net: iletilen bir skb'den zerocopy frag işaretçilerini kaldırmayın](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Open vSwitch iletilen skb işaretçilerinin kaldırılması, deterministik ESP Page-Cache LPE'yi mümkün kılıyor](https://blog.doyensec.com/2026/09/17/ovs.html)

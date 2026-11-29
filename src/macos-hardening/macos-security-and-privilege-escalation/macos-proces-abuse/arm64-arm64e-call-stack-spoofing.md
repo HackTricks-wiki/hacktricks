@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Sonuç, stack tabanlı tespitler için önemli bir güven sınırı hatasıdır: Bir chain yalnızca eşlenmiş ve sembolleştirilebilir Apple framework PC’leri içerebilir, ancak yine de gerçek kontrol akışını temsil etmeyebilir. Bu nedenle unwind çıktısı, bir yürütme izi olarak kabul edilmek yerine, iş parçacığının yürütülebilir bellek kökeni ve hassas API çevresindeki gerçek geçişler hakkındaki bağımsız kanıtlarla doğrulanmalıdır.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [MDSec - Apple Silicon'da ARM64 stack iç yapısı ve obfuscation](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Mach-O compact unwind encoding tanımları](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

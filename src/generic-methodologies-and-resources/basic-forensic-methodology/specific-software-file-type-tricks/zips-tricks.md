@@ -281,7 +281,7 @@ Bu konu paket ekosistemlerinin ötesinde de önem taşır: aynı belirsizlik sı
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [CTF Adli Bilişim Saha Rehberi (Mike's Blog, CTF kategorisi)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Bölüm 1 – Çok aşamalı dropper (APK ZIP anti-reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

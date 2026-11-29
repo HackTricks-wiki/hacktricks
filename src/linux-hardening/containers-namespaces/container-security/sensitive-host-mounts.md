@@ -411,7 +411,7 @@ Bu sayfadaki pratik zincirler yerel bir Linux minikube node'u üzerinde kontrol 
 
 Aynı node'da `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` ve `config.gz` da açığa çıkmıştı; ancak `uevent_helper`, EFI değişkenleri, thermal girdileri veya `sched_debug` açığa çıkmamıştı. Yıkıcı kernel tetikleyicileri çalıştırılmadı. Bu, host-root, `/var`, kubelet durumu, soket ve host-consumer zincirlerinin yeniden üretilebilir olduğunu; procfs/sysfs helper tekniklerinin ise kullanılan kernel'e, mount moduna, payload yoluna ve tetikleyiciye bağlı olduğunu doğrular.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Kubelet Tarafından Kullanılan Yerel Dosyalar ve Yollar](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [cilium-agent container, `hostPath` mount üzerinden host'a erişebilir](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

@@ -236,7 +236,7 @@ Bu işlemi gerçekleştirseniz bile dosyanın varlığının kaydedildiği **ba�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [GUID Bölümleme Tablosu - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Silinmiş dosyalara ilişkin kanıtları bulmak için NTFS $I30 (dizin) girdileri nasıl taranır](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

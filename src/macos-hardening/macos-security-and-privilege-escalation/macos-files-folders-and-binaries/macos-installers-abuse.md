@@ -220,7 +220,7 @@ EOF
 # Build final
 productbuild --distribution dist.xml --package-path myapp.pkg final-installer.pkg
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [DEF CON 27 - Pkg'leri Açmak: macOS Installer Paketlerinin İçine Bir Bakış ve Yaygın Security Açıkları](https://www.youtube.com/watch?v=iASSG0_zobQ)
 - [2] [OBTS v4.0: "macOS Installer'larının Vahşi Dünyası" - Tony Lambert](https://www.youtube.com/watch?v=Eow5uNHtmIg)

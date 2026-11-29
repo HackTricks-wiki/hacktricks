@@ -47,7 +47,7 @@ Kullanıcının kontrolündeki bir OCI bundle'ı kabul eden ayrıcalıklı bir w
 
 Ayrıca, [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv), `1.0.0-rc93` ile `1.1.11` arasındaki upstream `runc` sürümlerini etkiledi; `1.1.12` upstream düzeltmesini içerir. Leaked file descriptor'lar ve yetersiz çalışma dizini doğrulaması, belirli `runc run` veya `runc exec` iş akışlarında container sürecini root dizininin dışına çıkarabilirdi. File descriptor numaraları çağrıya bağlıdır ve bir sürüm dizesi, bir vendor düzeltmeleri backport etmişse veya çağıran taraf ayrıcalıklı bir runtime çağrısını etkileyemiyorsa, açığın kullanılabilir olduğunu göstermez.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [runc: Container'ları başlatmak ve çalıştırmak için CLI aracı](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI Runtime Specification: Mount'lar](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

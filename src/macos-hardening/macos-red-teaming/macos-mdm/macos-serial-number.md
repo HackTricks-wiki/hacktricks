@@ -32,7 +32,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 ```
 Seri numarasını bir kimlik olarak değerlendirin, doğrulayıcı olarak değil: kayıt veya sahiplik kararları vermeden önce cihazı ilgili Apple veya MDM envanter iş akışı üzerinden doğrulayın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [MacRumors - Apple rastgeleleştirilmiş seri numaralarına geçişi başlatıyor](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Mac model adınızı ve seri numaranızı bulma](https://support.apple.com/en-us/102767)

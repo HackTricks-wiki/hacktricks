@@ -101,7 +101,7 @@ AADAPT davranışlarıyla doğrudan eşleşen simülasyonlar tasarlamak için bu
   2. İzleme gecikmesini zorlamak için transferleri hızlandırın (dakikalar/bloklar içinde birden çok hop).
 - **Ölçüm**: Telemetri ve ticari zincir analitiği genelinde olayları ilişkilendirme süresi, yeniden oluşturulan yolun eksiksizliği, gerçek bir olayda dondurma noktalarını belirleyebilme ve anormal cross-chain hız/değer için uyarıların doğruluğu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Dijital Varlıklar için AADAPT(TM) Cyber Threat Framework (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Red Team Yol Haritası olarak MITRE AADAPT Framework (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

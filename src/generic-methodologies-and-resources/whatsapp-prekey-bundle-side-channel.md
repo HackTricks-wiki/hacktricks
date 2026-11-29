@@ -23,7 +23,7 @@ Her yanıt için cihaz JID'sini, bundle timestamp `t` değerini, signed-prekey I
 
 Her sorgu bir one-time key tüketir; bu nedenle sürekli çalışan bir oracle için tekrarlanan prekey retrieval yapabilen özel bir istemci gerekir; herkese açık artifact yalnızca manuel sorguları gösterir. Rezervi boş tutmak, diğer kullanıcıların one-time prekey olmadan yeni oturumlar kurmasına yol açabilir. Bu, yeni bir ratchet adımına kadar ilk mesajların forward secrecy korumasını azaltır; ancak kaydedilmiş ciphertext'i istismar etmek için ayrıca E2EE ciphertext'e erişim ve ilgili uzun ve orta vadeli özel anahtarların daha sonra ele geçirilmesi gerekir. Önceden kurulmuş oturumların güvenlik seviyesi otomatik olarak düşürülmez.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Prekey Pogo: WhatsApp'ın Handshake Mekanizmasındaki Güvenlik ve Gizlilik Sorunlarını İnceleme](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)

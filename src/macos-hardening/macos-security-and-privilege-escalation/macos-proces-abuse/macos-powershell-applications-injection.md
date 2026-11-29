@@ -71,7 +71,7 @@ macos-.net-applications-injection.md
 
 Windows'ta **`$Env:PSExecutionPolicyPreference`** ortam değişkeninin ayarlanması (örneğin `Bypass` veya `Unrestricted` olarak), ilgili process için geçerli Execution Policy'yi geçersiz kılar — bu, tam olarak `Set-ExecutionPolicy -Scope Process` komutunun yazdığı değerdir. Tek başına code execution sağlamaz; ancak "unsigned scripts are blocked" güvenlik önlemini kaldırır ve yukarıdaki primitive'lerden birinin (yerleştirilmiş bir profile / module) gerçekten çalışmasını sağlamak için çoğu zaman eksik olan bağlantıyı oluşturur. Execution Policy yalnızca Windows'a özgüdür ve hiçbir zaman bir security boundary olmamıştır.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [PowerShell ortam değişkenleri ve XDG yolları](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [PowerShell profilleri](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

@@ -106,7 +106,7 @@ Kontrollü hataları yan kanal gözlemleriyle birleştirmek, bazı algoritmalar 
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [ChipWhisperer Belgeleri](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Hertzbleed Saldırısı Makalesi](https://www.hertzbleed.com/)

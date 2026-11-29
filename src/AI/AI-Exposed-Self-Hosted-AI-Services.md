@@ -138,7 +138,7 @@ Payload'ların belge metni, kullanıcı tanımlayıcıları veya tenant adları 
 
 Bu sunucularda kimlik doğrulama da çok geç devreye girebilir. Chroma'nın Python FastAPI sunucusunda (1.0.0'dan en az 1.5.8'e kadar, CVE-2026-45829), collection oluşturma route'u, kimlik doğrulama kontrolünden önce istemcinin sağladığı embedding function'ı oluşturuyordu. `trust_remote_code: true` ayarıyla saldırganın kontrolündeki bir Hugging Face modelini referans göstermek, istek reddedilse bile saldırganın kodunu çalıştırıyordu. Rust frontend etkilenmedi.<sup>[[32]](#references)</sup> İstek model veya plugin yapılandırması içeriyorsa, bunu kimlik bilgileri olmadan test edin ve model deponuza dışarıya yönelik bir fetch olup olmadığını izleyin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Ollama SSS](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Ollama API belgeleri](https://github.com/ollama/ollama/blob/main/docs/api.md)

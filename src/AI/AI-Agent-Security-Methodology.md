@@ -124,7 +124,7 @@ Prompt filtreleri ve daha iyi bir sistem prompt'u saldırganın maliyetini artı
 
 A2A agent card'ları, görev akışları ve saldırı yüzeyleri için [A2A Protocol Security](AI-A2A-Protocol.md) bölümüne bakın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [2026 için OWASP Agentic Applications İlk 10 Listesi](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [AI Agent'lara Saldırı: Hacker'ın Rehberi](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

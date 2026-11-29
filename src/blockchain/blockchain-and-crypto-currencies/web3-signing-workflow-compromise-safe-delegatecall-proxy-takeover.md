@@ -70,7 +70,7 @@ Yürütme yolu:<sup>[[1]](#references)[[3]](#references)</sup>
 - **Contract tasarımı**: Kesinlikle gerekli olmadığı sürece multisig/treasury wallet'larda arbitrary delegatecall açığa çıkarmaktan kaçının. Her implementation pointer'ını bir upgrade primitive olarak ele alın: açık access control ile koruyun ve delegatecall hedeflerini/selector'larını guard ile denetleyin; pointer'ı tek başına başka bir slot'a taşımak eksiksiz bir defense değildir.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitoring**: Treasury fonları tutan wallet'lardan gerçekleştirilen delegatecall execution'ları ve `operation` değerini tipik `call` pattern'lerinden değiştiren proposal'ları alert ile izleyin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Bybit Safe exploit'inin AnChain.AI forensic breakdown'ı](https://www.anchain.ai/blog/bybit)
 - [2] [Safe bundle compromise üzerine Zero Hour Technology analysis'i](https://www.panewslab.com/en/articles/7r34t0qk9a15)

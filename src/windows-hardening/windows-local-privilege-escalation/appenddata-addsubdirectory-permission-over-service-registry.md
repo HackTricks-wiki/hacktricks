@@ -99,7 +99,7 @@ Bu primitive **yalnızca tarihsel** değildir. **Ocak 2025'te** Microsoft, **`Ne
 
 Dolayısıyla modern ders geneldir: düşük yetkili bir principal'ın **`HKLM\SYSTEM\CurrentControlSet\Services\<service>`** üzerinde **`CreateSubKey`** yetkisi olduğu her durumda, bulguyu göz ardı etmeden önce bir **`Performance`** child key'inin yeterli olup olmadığını kontrol edin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft Learn - Creating the Application's Performance Key](https://learn.microsoft.com/en-us/windows/win32/perfctrs/creating-the-applications-performance-key)
 - [2] [BirkeP - Active Directory Domain Services Elevation of Privilege Vulnerability (CVE-2025-21293)](https://birkep.github.io/posts/Windows-LPE/)

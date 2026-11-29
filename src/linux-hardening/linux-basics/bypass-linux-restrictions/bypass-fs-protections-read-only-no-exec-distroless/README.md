@@ -117,7 +117,7 @@ Ele geçirilmiş uygulamada bir dil runtime'ı varsa (örneğin, Flask uygulamas
 
 RCE zafiyetlerini istismar ederek scripting language **reverse shell**'leri elde etme ve binary'leri bellekten çalıştırma **örneklerini** [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE) içinde bulabilirsiniz.<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [DEF CON 31 - Gizlilik ve Kaçınma için Linux Bellek Manipülasyonunu İnceleme](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [DDexec-ng ve bellek içi dlopen() ile gizli sızmalar - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

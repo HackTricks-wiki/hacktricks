@@ -54,7 +54,7 @@ Ardından inceleyin:
 - `word/_rels/` içindeki harici ilişkiler
 - `word/media/` içindeki gömülü medya
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Poppler pdfdetach kılavuzu](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [qpdf belgeleri - QDF modu ve nesne akışları](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

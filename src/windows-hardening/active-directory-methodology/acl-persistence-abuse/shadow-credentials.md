@@ -61,7 +61,7 @@ Doğrudan LDAP filtrelendiğinde key-credential yazma işlemi ADWS üzerinden ge
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Shadow Credentials: Hesap Ele Geçirme için Key Trust Hesap Eşlemesinin Kötüye Kullanılması](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - msDS-KeyCredentialLink'i manipüle ederek AD hesaplarını ele geçirme aracı](https://github.com/eladshamir/Whisker)

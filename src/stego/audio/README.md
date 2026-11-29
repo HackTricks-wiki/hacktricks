@@ -101,7 +101,7 @@ DTMF, her tuş sinyalini düşük frekans grubundan bir frekans ve yüksek freka
 - `dtmf-detect` tarayıcı aracı.<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, çevrimdışı bir ses dosyası kod çözücüsü.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Flagvent 2025 (Medium) — pembe, Noel Baba'nın İstek Listesi, Noel Metadata'sı, Yakalanan Gürültü](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

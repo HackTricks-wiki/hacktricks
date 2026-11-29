@@ -174,7 +174,7 @@ Kullanışlı bağımlı seçenekler arasında, desteklendiğinde daha kısa bir
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [msfvenom nasıl kullanılır](https://github.com/rapid7/metasploit-framework/wiki/How-to-use-msfvenom/eb69bce6cf0d2ba0e876c57b87793bf31c915bb7)
 - [2] [Fetch Payloads nasıl kullanılır](https://docs.metasploit.com/docs/development/developing-modules/guides/how-to-use-fetch-payloads.html)

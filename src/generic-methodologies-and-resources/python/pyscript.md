@@ -226,7 +226,7 @@ Güvenilmeyen input için `display()` kullanın ve güvenilmeyen string'leri `HT
 * **Kullanıcı tarafından sağlanan `<py-script>` / `<script type="py">` etiketlerine izin vermeyin** – diğer kullanıcılara geri göndermeden önce HTML'i sunucuda sanitize edin.
 * **Worker'ları izole edin** – worker'ların DOM'a senkron erişimine ihtiyacınız yoksa `SharedArrayBuffer`'ı ve bununla ilişkili CORS header gereksinimlerini önlemek için `sync_main_only` flag'ini etkinleştirin.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [PyScript Built-ins documentation – `display` & `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

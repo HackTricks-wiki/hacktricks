@@ -39,7 +39,7 @@ Bu yöntem yeniden başlatma sonrasında kalıcı olmaz.<sup>[[2]](#references)[
 
 Uyumlu olduğu durumlarda ek LSA protection özelliğini etkinleştirin ve imzasız veya beklenmeyen SSP DLL'lerini araştırın. Microsoft, LSA protection özelliğini kimlik bilgilerini tehlikeye atabilecek code injection saldırılarına karşı özel olarak bir güvenlik önlemi olarak belgeler.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft Learn - SSP/AP DLL'lerini kaydetme](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

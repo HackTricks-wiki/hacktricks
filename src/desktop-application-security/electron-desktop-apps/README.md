@@ -590,7 +590,7 @@ npm start
 
 Yer işaretleri için daha önce yayımlanmış adres: [Electron masaüstü uygulamaları](https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-web/electron-desktop-apps/index.html#rce-xss--contextisolation). Tüm sayfa yolu buraya yönlendirir; geçmişteki fragment korunmamıştır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Electron uygulamalarında phishing ve kimlik bilgisi toplama](https://shabarkin.medium.com/unsafe-content-loading-electron-js-76296b6ac028)
 - [2] [Facebook Messenger Desktop App'te keyfi dosya okuma](https://medium.com/@renwa/facebook-messenger-desktop-app-arbitrary-file-read-db2374550f6d)

@@ -732,7 +732,7 @@ Bir diğer şüpheli ilkel **native-code preloading**’dir. `LD_PRELOAD` ayarla
 - Herkese açık skill pazar yerlerini yalnızca dokümantasyonun yeniden kullanımı değil, **güvenilmeyen kod çalıştırma** ve **prompt injection** kaynağı olarak değerlendirin.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Model Context Protocol – Giriş](https://modelcontextprotocol.io/introduction)
 - [2] [MCP Güvenlik Bildirimi: Tool Poisoning Saldırıları](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

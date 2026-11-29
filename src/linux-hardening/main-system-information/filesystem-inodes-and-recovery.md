@@ -171,7 +171,7 @@ Sıralamayı bir ipucu olarak değerlendirin, kanıt olarak değil. Copy işleml
 - `/proc/<pid>/fd` erişimini kısıtlayın; bu link'lerin dereference edilmesi ptrace access check'leri ve file permission'ları tarafından kontrol edilir.<sup>[[6]](#references)</sup> Daha geniş process metadata'sını ve kullanıcılar arası inspection'ı mümkün olduğunca kısıtlayın.
 - Writable mount point'lerini, privileged file'lara işaret eden beklenmedik hardlink'leri ve silinmiş ancak açık durumdaki hassas file'ları monitor edin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [mount(8) — Linux manual page](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — Linux manual page](https://man7.org/linux/man-pages/man8/debugfs.8.html)

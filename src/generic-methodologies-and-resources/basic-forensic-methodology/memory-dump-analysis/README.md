@@ -32,7 +32,7 @@ Her hâlükârda Visual Studio, dökümü derinlemesine analiz etmek için en iy
 
 Dökümü derinlemesine incelemek için **IDA** veya **Radare** kullanarak **açmalısınız**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Volatility Kullanımı](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

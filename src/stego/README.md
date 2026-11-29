@@ -58,7 +58,7 @@ Payload teslimatı, verileri piksellerde gizlemek yerine işaretçilerle sınır
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [NIST CSRC Sözlüğü - Steganografi](https://csrc.nist.gov/glossary/term/steganography)
 

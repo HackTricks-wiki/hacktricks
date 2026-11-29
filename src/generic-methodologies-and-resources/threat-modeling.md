@@ -110,7 +110,7 @@ Artık tamamlanmış model'iniz aşağıdakine benzer görünmelidir. OWASP Thre
 
 Microsoft's Threat Modeling Tool, software design analysis için ücretsiz olarak indirilebilen bir araçtır. Workflow'u bir diyagram oluşturur, threat'leri belirler ve STRIDE yaklaşımını kullanarak mitigation ve validation desteği sunar.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Threat Modeling - The Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

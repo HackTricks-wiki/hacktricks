@@ -108,7 +108,7 @@ Sırf dMSA bulunduğu için bir Windows Server 2025 etki alanının savunmasız 
 - [SharpSuccessor](https://github.com/logangoins/SharpSuccessor)
 - [NetExec `badsuccessor` module](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HTB: Eighteen - BadSuccessor dMSA kötüye kullanımıyla Domain Admin olma (0xdf)](https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html)
 - [2] [Akamai - BadSuccessor: Active Directory'de ayrıcalıkları yükseltmek için dMSA kötüye kullanımı](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)

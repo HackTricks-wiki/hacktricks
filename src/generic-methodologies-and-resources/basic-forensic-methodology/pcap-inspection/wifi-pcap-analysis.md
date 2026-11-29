@@ -44,7 +44,7 @@ WPA/WPA2 için Wireshark'ın genellikle EAPOL dört yönlü el sıkışmasına v
 
 Wi-Fi trafiğini kurtardıktan sonra uygulama katmanındaki TLS şifre çözme hakkında bilgi için [Wireshark tricks](wireshark-tricks.md#decrypting-tls) sayfasına bakın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Wireshark Kullanım Kılavuzu: WLAN Trafiği](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

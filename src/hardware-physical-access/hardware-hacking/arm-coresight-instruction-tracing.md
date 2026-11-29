@@ -50,7 +50,7 @@ Birbirinden bağımsız iki firmware eylemi, geçerli bir trace'i durdurabilir. 
 
 Ayrıca firmware, SWO pad'ini başka bir peripheral'a yönlendirebilir. Örnekte GPIO alternate-function kurulumu PB3'ü I2C2 SDA olarak değiştirdi; bu nedenle hiçbir decoder ayarı o wire üzerindeki trace'i geri getiremezdi. Firmware'deki ilgili GPIO başlatma işlemini bulun ve ardından çağrı noktalarını aynı boyutta Thumb NOP'larla (her halfword için `0xBF00`) değiştirin ya da core'u durdurup SWD üzerinden trace ile uyumlu pin yapılandırmasını geri yükleyin. Her iki yöntem de yerinden edilen peripheral'ı devre dışı bırakabilir; çalışma anında yapılan bir geri yükleme de firmware tarafından tekrar üzerine yazılabilir. Pini çalışma anında geri yüklerken SWO divider'ını mevcut HCLK'ye göre ayarlayın.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Talimatları İzleme: ETM, ITM ve TPIU ile Canlı ARM Tracing](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD ETM/TPIU yapılandırması](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

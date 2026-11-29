@@ -386,7 +386,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **Daha fazla Autoruns benzeri kayıt defteri girdisini şu adreste bulabilirsiniz:** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Yaygın malware kalıcılık mekanizmaları](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – Önyükleme veya Oturum Açma Otomatik Başlatma Yürütmesi: Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/)

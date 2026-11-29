@@ -12,7 +12,7 @@ Video challenges genellikle audio ve video streams'lerini bir araya getiren cont
 
 Bu araçlar dizisi, CTF challenges'larında gereken versatility'yi vurgular; katılımcılar audio ve video files içindeki gizli verileri ortaya çıkarmak için geniş bir analiz ve manipulation teknikleri yelpazesi kullanmalıdır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Video ve Audio file analysis – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

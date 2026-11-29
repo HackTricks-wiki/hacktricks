@@ -68,7 +68,7 @@ popfq
 
 Handler yalnızca bir adım istiyorsa, devam etmeden önce devam ettirilen context'in `EFlags` alanındaki `0x100` değerini temizleyin. Tetikleyen adresi ve debug durumunu kontrol ederek TF kaynaklı adımları hardware-breakpoint olaylarından da ayırt edin; her ikisi de `EXCEPTION_SINGLE_STEP` olarak görünebilir.<sup>[[8]](#references)[[9]](#references)</sup> WinDbg'nin `sxe`, `sxd` ve `sxi` birinci/ikinci şans ayarları için bkz. [WinDbg exception otomasyonu](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Check Point Research - Anti-Debug: İstisnalar](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Debugger İstisna İşleme](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

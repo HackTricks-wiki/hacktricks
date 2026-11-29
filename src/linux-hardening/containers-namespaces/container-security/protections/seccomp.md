@@ -195,7 +195,7 @@ Bir container'da zaten şüpheli mount'lar, geniş capabilities veya paylaşıla
 
 Kubernetes davranışı, operator'leri en sık şaşırtan konudur. Birçok cluster'da Pod bunu talep etmediği veya kubelet `RuntimeDefault` kullanacak şekilde yapılandırılmadığı sürece seccomp hâlâ yoktur.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Linux kernel documentation: Seccomp BPF (SECure COMPuting with filters)](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 - [2] [Docker Docs: Seccomp security profiles for Docker](https://docs.docker.com/engine/security/seccomp/)

@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath cebirsel, lattice, RSA ve elliptic-curve hesaplamalarında sıklıkla kullanışlıdır.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [PyCryptodome belgeleri - Kurulum](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath belgeleri - Kurulum kılavuzu](https://doc.sagemath.org/html/en/installation/)

@@ -86,7 +86,7 @@ Enterprise CA'nın özel anahtarını machine key store'dan okuyabiliyorsanız, 
 - CA anahtarı yolu dışındaki uygulama sırları için DPAPI veya DPAPI-NG, kopyalanmış bir veri dosyasını kullanıcıya, makineye, gruba veya başka bir yetkili principal'a bağlayarak yetersiz hâle getirebilir. Bu, ele geçirilmiş principal'ın zaten erişebildiği düz metni korumaz.<sup>[[4]](#references)</sup>
 - Upload, temp ve çıkarma yollarını çalıştırılamaz ve birbirinden ayrı tutun (bu zincirin post-exploitation aşamasında sıklıkla eşlik eden web bağlamı savunması).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft – Birim bakım görevlerini gerçekleştirme (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (CA anahtarını okumak için SeManageVolumePrivilege kullanımı → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

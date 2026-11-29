@@ -48,7 +48,7 @@ Bu, fiziksel süreç açısından tehlike oluşturur; canlı sistemde güvenli b
 - [OPC UA testi](../network-services-pentesting/4840-pentesting-opc-ua.md), endüstriyel veri alışverişi hizmetini kapsar.
 - [BACnet testi](../network-services-pentesting/47808-udp-bacnet.md), bina otomasyon kontrol ağlarını kapsar.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [NIST SP 800-82 Rev. 3 - Operasyonel Teknoloji (OT) Güvenlik Kılavuzu](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Danfoss System-Managers SM800 ve SC255'te kimlik doğrulama atlatma](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

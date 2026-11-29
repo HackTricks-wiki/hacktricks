@@ -90,7 +90,7 @@ Tüm file ve folder'ların açık bir minimum integrity label'ı yoktur, **ancak
 
 Bu kısıtlamalar nedeniyle en güvenli yaklaşım, **her process'i amaçlanan işlevini gerçekleştirmesine hâlâ izin veren en düşük integrity level'da çalıştırmaktır**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft Learn – Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – MANDATORY_LEVEL enumeration](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

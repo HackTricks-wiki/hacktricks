@@ -262,7 +262,7 @@ macOS'e özgü Chromium yeniden başlatma, extension ve CDP teknikleri için bkz
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - CEF/Chromium debugger inceleme ve exploit aracı](https://github.com/taviso/cefdebug)

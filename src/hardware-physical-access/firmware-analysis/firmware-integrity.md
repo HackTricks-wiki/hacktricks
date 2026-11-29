@@ -134,7 +134,7 @@ Bunu şu amaçlarla kullanın:
 - Küçük payload'ları flash'a yazmadan önce test etmek
 - İşaretçileri, metinleri ve descriptor tablolarını güvenle kurtarmak
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Pwnd Blaster: Hoparlörünüze dokunmadan onu kullanarak PC'nizi hacklemek](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

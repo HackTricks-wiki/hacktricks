@@ -899,7 +899,7 @@ Bu, saldırgan şifrelenmiş blob'u veya API token sayaçlarını görmese bile 
 - Padding / gecikme ve token raporlamasının normalleştirilmesini değerlendirin; zamanlama savunmalarının gürültülü ve maliyetli olduğunu göz önünde bulundurun.
 - Sağlayıcılar, farklı bağlamlar arasında replay'i reddetmek için reasoning öğelerini cryptographic olarak account, session, model, request ve transcript bağlamına bağlamalıdır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 - [1] [AI agent'ınızın config'i artık payload: Saldırganlar developer agent harness'lerini nasıl hedef alıyor](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Saldırganlar için prompt injection mühendisliği: GitHub Copilot'tan yararlanma](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Prompt Injection ile GitHub Copilot Üzerinden Remote Code Execution](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

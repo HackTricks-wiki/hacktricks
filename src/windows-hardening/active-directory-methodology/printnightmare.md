@@ -144,7 +144,7 @@ Driver yüklemek yerine spooler üzerinden **kimlik doğrulamayı zorlamak** ist
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft – KB5005652: Yeni Point & Print varsayılan driver yükleme davranışını yönetme](https://support.microsoft.com/en-us/topic/kb5005652-manage-new-point-and-print-default-driver-installation-behavior-cve-2021-34481-873642bf-2634-49c5-a23b-6d8e9a302872)
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)

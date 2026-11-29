@@ -56,7 +56,7 @@ Bir doğrulayıcıyı veya güven kararını incelerken RFC 5280'deki sertifika 
 
 Certificate Transparency, verilen sertifikaların herkese açık şekilde denetlenebilir günlüklerini sağlar.<sup>[[6]](#references)</sup> Yetkili varlık keşfi sırasında crt.sh ile bir alan adını arayın.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [OpenSSL belgeleri - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [OpenSSL belgeleri - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

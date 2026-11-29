@@ -190,7 +190,7 @@ Python API'si ve eşdeğer Go ve Rust uygulamaları referans olarak mevcuttur; a
 
 Ele geçirilen bir secret'ı başka bir hesapta kullanabilmek için, açığa çıkan hash'in **aynı** secret ve dönüşümle oluşturulduğuna dair kanıtın yanı sıra ayrı bir kimlik bilgisi veya oturum açma yolu da gerekir. Root yetkisiyle çalışan bir hash yardımcısı, yalnızca düşük yetkili kullanıcı onu etkin politika kapsamında çağırabiliyorsa oracle olarak incelenmelidir; pasif sunucu keşfi, bu yardımcının çağrılmasını veya seçilmiş parolaların gönderilmesini gerektirmez.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [SkullSecurity - Hash length-extension saldırıları hakkında bilmeniz gereken her şey](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Anahtarlı Hash Mesaj Kimlik Doğrulama Kodu](https://csrc.nist.gov/pubs/fips/198-1/final)

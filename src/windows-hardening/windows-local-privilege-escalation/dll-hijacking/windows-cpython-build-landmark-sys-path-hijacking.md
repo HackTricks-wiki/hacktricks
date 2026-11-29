@@ -84,7 +84,7 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 ```
 Upstream fix, `VPATH\Modules\Setup.local` fallback'ini kaldırır ve `pybuilddir.txt` dosyasını build tree'nin tek göstergesi haline getirir. Sabit bir build'i veya güncel Python install manager ile yönetilen kullanıcı başına bir kurulumu tercih edin. Yükseltmenin geçici olarak mümkün olmadığı durumlarda, çözümlenen üst dizini koruyun ve `Modules` dizinini kısıtlayıcı ACL'lerle önceden oluşturun; kontrollü `._pth` dosyaları veya `PYTHONHOME` da discovery sürecini değiştirebilir, ancak uygulama uyumluluğu testi gerektirir.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Bishop Fox - CVE-2026-12003: Windows CPython Search-Path Hijacking ve Local Privilege Escalation](https://bishopfox.com/blog/python-software-foundation-python-3-11-0a3-to-3-15-0b2)
 - [2] [CPython issue #151544 - In-tree search paths, install directory değiştirilmeden etkinleştirilebilir](https://github.com/python/cpython/issues/151544)

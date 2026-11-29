@@ -126,7 +126,7 @@ Sanitization, kanıta veya özgünlüğe zarar verebilir. Muhafaza zinciri veya 
 - [ ] Provider-visible metadata ve retention period anlaşılmış durumda.
 - [ ] Teardown, evidence retention ve account-recovery procedures belgelenmiş durumda.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [EFF Surveillance Self-Defense — Güvenlik Planınız](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Social Networks'te Kendinizi Koruma](https://ssd.eff.org/module/protecting-yourself-social-networks)

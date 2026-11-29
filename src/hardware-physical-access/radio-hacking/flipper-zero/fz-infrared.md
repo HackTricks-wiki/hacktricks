@@ -33,7 +33,7 @@ Bu tür brute-force işlemleri zaman alır. Sözlük ne kadar büyükse işlemin
 
 Flipper Zero **bir kızılötesi sinyal yakalayabilir**. Protokolü ve komutu tanırsa çözümlenmiş biçimini saklar; aksi takdirde daha sonra yeniden oynatmak üzere ham zamanlama verisini saklayabilir.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Flipper Zero Kızılötesi Bağlantı Noktasıyla TV'lerin Kontrolünü Ele Alma](https://blog.flipperzero.one/infrared/)
 

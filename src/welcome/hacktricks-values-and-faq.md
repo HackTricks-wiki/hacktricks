@@ -142,7 +142,7 @@ Bu lisans, içerikle ilgili herhangi bir ticari marka veya marka kullanma hakkı
 >
 > Kullanıcı, bu kitabı kullanarak, kitabın veya içerdiği herhangi bir bilginin kullanımından kaynaklanabilecek her türlü hasar, kayıp veya zarara ilişkin olarak yazarları ve yayıncıları tüm sorumluluk ve yükümlülüklerden muaf tutmayı kabul eder.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HackTricks-wiki/hacktricks — GitHub deposu](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — GitHub deposu](https://github.com/HackTricks-wiki/hacktricks-cloud)

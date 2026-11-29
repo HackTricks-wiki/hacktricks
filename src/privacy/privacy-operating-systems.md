@@ -75,7 +75,7 @@ Kurallar:
 - Seed'lerin/anahtarların şifrelenmiş offline backup'larını tutun ve geri yüklemeyi izole bir ortamda test edin.
 - Şüpheli compromise sonrasında bir compartment'ı yeniden oluşturun; egress IP'sini değiştirmek yeterli değildir.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Tails — Uyarılar: Tails güvenlidir ancak sihirli değildir](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Captive portal kullanarak bir ağa giriş yapma](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

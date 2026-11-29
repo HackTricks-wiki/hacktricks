@@ -69,7 +69,7 @@ Bu, araştırma aşamasındaki bir **white-box** tekniktir; dağıtılmış bir 
 
 Görüntü MLP'leri, özellik bileşimini alışılmadık ölçüde doğrudan hâle getirir. Transformer'lar daha zordur; çünkü attention, seçilen özellik aktivasyonlarını aynı residual stream içinde bir araya getirmelidir. Makale, dağılım dışı bir kombinasyon için bunun nasıl zorlanacağını göstermez. Dolayısıyla davranış veya ret yönlerini, fiziksel görme sistemlerini ya da öncü modelleri manipüle etmeye ilişkin iddialar hipotez olarak kalmaktadır.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Wilkinson ve Anley — Superposition'da Özellik Girişimi Yoluyla Yorumlanabilir Adversarial Saldırılara Yönelik Bir Ön İnceleme (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Superposition'da Yorumlanabilir Adversarial Saldırılar](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

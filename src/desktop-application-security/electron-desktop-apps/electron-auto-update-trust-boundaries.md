@@ -35,7 +35,7 @@ Hedefin ayrıca aşağıdaki özellikleri sağladığını doğrulayın.<sup>[[1
 - üretim ortamını üretim dışı ortamlardan farklı anahtarlar/kanallar veya kimliği doğrulanmış yayın politikası verileriyle ayırır; ve
 - aynı pathname'i yeniden çözümlemek yerine, önceden doğrulanmış açık dosyayı (veya eşdeğer bir değişmez handle/nesneyi) yükler.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Doyensec ElectronSafeUpdater referans uygulaması](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Güvenli bir Electron Otomatik Güncelleme Mekanizması Tasarlama](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

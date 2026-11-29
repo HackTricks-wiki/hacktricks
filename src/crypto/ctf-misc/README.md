@@ -30,7 +30,7 @@ Bir challenge ezoterik dilde kaynak kodu kabul edip bunu **özel bir interpreter
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Esolang, ezoterik programlama dilleri wiki'si](https://esolangs.org/wiki/Main_Page)
 - [2] [WolvCTF 2024 Befuddled1 özgün writeup'ı](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

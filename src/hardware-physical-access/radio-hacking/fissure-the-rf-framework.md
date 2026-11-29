@@ -192,7 +192,7 @@ Aşağıdaki geliştiricilere teşekkür eder, katkılarını takdir ederiz:
 
 Bu projeye katkılarından dolayı Dr. Samuel Mantravadi ve Joseph Reith'e özel teşekkürlerimizi sunarız.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [FISSURE - RF Framework'ü (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [FISSURE Makalesi (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)

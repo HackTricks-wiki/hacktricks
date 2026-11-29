@@ -102,7 +102,7 @@ Herhangi bir nedenle tam bir TTY elde edemezseniz, **yine de kullanıcı girdisi
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [ReverseSSH - CTF'ler ve benzeri amaçlar için reverse shell işlevine sahip statik olarak bağlanmış ssh sunucusu](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - Kullanımı kolaylaştırmak için bazı işlemleri otomatikleştiren shell handler](https://github.com/brightio/penelope)

@@ -69,7 +69,7 @@ Unlike `PYTHONWARNINGS`/`PYTHONPATH`, bunun için hedefin gerçekten bir `breakp
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Ortam Değişkenleriyle Hacking - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — Siteye Özgü Yapılandırma Hook'u](https://docs.python.org/3/library/site.html)

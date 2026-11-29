@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Sonuç, tam bir chip dump değil, sınırlı bir gözlem olarak kalır.<sup>[[5]](#references)[[6]](#references)</sup> Yazma işlemlerini ayrı incelemek için `0x06` write-enable, `0x05` durum sorgularını, silme opcode’larını ve `0x02` page-program komutlarını ilişkilendirin. Page-program verileri MOSI üzerinden adresin ardından gelir ve yalnızca okuma yapan yeniden yapılandırmaya dahil edilmez.<sup>[[5]](#references)</sup> Ortaya çıkan imajı, okuma kapsamı bilgilerini koruyarak [firmware analysis](../firmware-analysis/) ile analiz edin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Analog Devices — SPI Arayüzüne Giriş](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [flashrom kılavuzu — CH341A SPI programlayıcısı ve okuma/yazma seçenekleri](https://flashrom.org/classic_cli_manpage.html)

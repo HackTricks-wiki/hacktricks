@@ -51,7 +51,7 @@ SWD, Arm'ın iki pinli, paket tabanlı debug arayüzüdür.<sup>[[4]](#reference
 
 Arayüz, veri için çift yönlü **SWDIO**, clock içinse **SWCLK** kullanır. Birçok cihaz, paylaşılan pinlerde SWD ile JTAG arasında seçim yapılmasını sağlayan bir **Serial Wire/JTAG Debug Port (SWJ-DP)** uygular.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [IEEE 1149.1 çalışma grubu — JTAG ve boundary scan](https://sagroups.ieee.org/1149/1/)
 - [2] [JTAGulator belgeleri](https://github.com/grandideastudio/jtagulator/wiki)

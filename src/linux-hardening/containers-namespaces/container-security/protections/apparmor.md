@@ -275,7 +275,7 @@ AppArmor için en önemli değişken çoğu zaman yalnızca çalışma zamanı d
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Kubernetes güvenlik bağlamı: AppArmor profil alanları ve düğüm desteği davranışı](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Ubuntu 24.04 `apparmor.d(5)` manpage: exec geçişleri, `change_profile`, `userns` ve profil bayrakları](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

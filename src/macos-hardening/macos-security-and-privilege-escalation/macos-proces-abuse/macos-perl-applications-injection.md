@@ -94,7 +94,7 @@ Apple bu sorunu macOS **Ventura 13.4**, **Monterey 12.6.6** ve **Big Sur 11.7.7*
 3. **Vendor script'lerini `-T` (taint mode) ile çalıştırın**; böylece taint checking etkinleştirildiğinde Perl, `PERL5OPT` ve diğer güvenli olmayan switch'leri yok sayar.
 4. **macOS'u güncel tutun** – “Migraine” güncel release'lerde tamamen patch'lenmiştir.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft Security Blog – Yeni macOS vulnerability'si, Migraine, System Integrity Protection'ı bypass edebilir (CVE-2023-32369)](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
 - [2] [Hackyboiz – macOS: Part1 - SIP Bypass](https://hackyboiz.github.io/2025/05/11/clalxk/MacOS_SIP-Bypass_en/)

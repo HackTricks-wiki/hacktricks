@@ -14,6 +14,6 @@
 - [**Python sanal ortamları (`venv`) ve wheel derlemeleri**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**Seçilen girdilerle MD5 soneki ve sayısal sıfır hash aramaları**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 {{#include ../../banners/hacktricks-training.md}}

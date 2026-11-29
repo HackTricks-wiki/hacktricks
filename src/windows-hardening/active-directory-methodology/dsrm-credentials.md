@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior` üzerindeki değişiklikleri denetleyin. Anahtarın SACL'si **Set Value** işlemlerini denetleyecek şekilde yapılandırıldığında, 4657 güvenlik olayı bir kayıt defteri değerinin değiştirilmesini kaydeder.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Microsoft: Directory Services Restore Mode yönetici parolasını sıfırlama](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Gizli Active Directory Persistence #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

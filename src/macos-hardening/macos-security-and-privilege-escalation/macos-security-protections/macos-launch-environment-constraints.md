@@ -185,7 +185,7 @@ Düzeltmeden sonra hem yerleşik hem de sağlanan constraints doğrulanır; dola
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Objective by the Sea #OBTS v6.0 2. Gün (Canlı Yayın)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: macOS'ta Launch Constraints'i Atlatma (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

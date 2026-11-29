@@ -342,7 +342,7 @@ Sanal bakiyeleri önbelleğe alan ve `supply == 0` olduğunda zehirlenebilen ço
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Proof of stake - Vikipedi](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [Public Key ve Private Key Açıklaması - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)

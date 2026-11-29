@@ -29,7 +29,7 @@
 
 - [Leaker](https://github.com/vflame6/leaker) - E-posta, kullanıcı adı, alan adı, anahtar kelime veya telefon numarasına göre birden fazla çevrimiçi kaynağı arayan pasif leak keşif CLI aracı.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [GreyNoise Visualizer'ı kullanma](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

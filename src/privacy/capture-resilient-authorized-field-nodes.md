@@ -237,7 +237,7 @@ Pass criteria: sıfır personal account/workstation key; sıfır cross-engagemen
 6. Venue NAC/DHCP reservation'larını, broker route'larını, DNS'i, cloud role'larını, alert rule'larını ve temporary contact'ları kaldırın.
 7. Observed detection'ı, kaçırılan telemetry'yi, quarantine süresini ve capture'ın ortaya çıkardığı her artifact'i belgeleyin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

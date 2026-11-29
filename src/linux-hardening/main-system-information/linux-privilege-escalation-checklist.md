@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Sudo duyurusu: sudoedit ile rastgele dosya düzenleme](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Oracle Linux belgeleri: systemd drop-in yapılandırması](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Yalnızca yerel erişime açık olan, daha ayrıcalıklı bir kullanıcı olarak çalışan, yönetim/hata ayıklama işlevleri sunan veya loopback/container ağı istemcilerine güvenen hizmetlere öncelik verin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [ss(8) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man8/ip.8.html)

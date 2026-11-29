@@ -335,7 +335,7 @@ Ek azaltım fikirleri
 - Güvenilmeyen girdiler üzerinde rastgele `CodeType.replace(...)` kullanımına izin vermeyin veya ortaya çıkan code object üzerinde katı yapısal kontroller uygulayın.
 - Güvenilmeyen code'u CPython semantics'e güvenmek yerine OS-level sandboxing (seccomp, job objects, containers) ile ayrı bir process'te çalıştırmayı değerlendirin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Splitline'ın HITCON CTF 2022 writeup'ı "V O I D" (bu technique'in ve high-level exploit chain'in kaynağı)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Python 3.13 `dis` documentation (bytecode indices, packed name operands ve inline caches)](https://docs.python.org/3.13/library/dis.html)

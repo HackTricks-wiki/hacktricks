@@ -224,7 +224,7 @@ f.write(all_bytes)
 f.close()
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Wireshark TLS vikisi](https://wiki.wireshark.org/TLS)
 - [2] [Wireshark'ta HTTP/3 trafiğinin şifresini çözme ve ayrıştırma](https://blog.elmo.sg/posts/parsing-decrypted-quic-traffic-in-wireshark/)

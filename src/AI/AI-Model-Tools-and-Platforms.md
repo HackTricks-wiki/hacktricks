@@ -81,7 +81,7 @@ Self-hosted model runner’lar, agent builder’lar, ML demo UI’ları, compute
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

@@ -35,7 +35,7 @@ Yerel bir listener'ı internet üzerinden erişilebilir kılmak için [public HT
 - **xc**, Linux ve Windows için küçük, platformlar arası bir reverse shell'dir.<sup>[[7]](#references)</sup>
 - **pyminifier** bir shell oluşturucu değildir; ancak bu dönüşümün yararlı olduğu durumlarda Python payload'larını küçültebilir veya obfuscate edebilir.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [reverse-shell.sh - Reverse shell oluşturucu](https://reverse-shell.sh/)
 - [2] [revshells.com - Reverse shell oluşturucu](https://www.revshells.com/)

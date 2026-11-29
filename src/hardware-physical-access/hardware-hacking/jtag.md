@@ -177,7 +177,7 @@ Cihazın boundary register bit sıralamasını bilmek için BSDL gerekir. Bazı 
 - Kolay erişilebilir test pad’leri kullanmayın; test via’larını gizleyin, TAP’i yalıtmak için dirençleri çıkarın/takın, anahtarlamalı konektörler veya pogo-pin fikstürleri kullanın.
 - Güç açılışında debug kilidi: TAP’i güvenli boot’u uygulayan erken ROM’un arkasına alın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [OpenOCD Kullanıcı Kılavuzu – JTAG Komutları ve yapılandırma](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Espressif ESP32‑S3 JTAG debug (USB‑JTAG, OpenOCD kullanımı)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

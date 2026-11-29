@@ -100,7 +100,7 @@ Bu veritabanındaki diğer tablolar daha ilginç bilgiler içerir:
 - **deleted_fields**: Dropbox'tan silinen dosyalar
 - **date_added**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Dropbox yazılım güvenliğinin eleştirel bir analizi (hack.lu 2012)](http://archive.hack.lu/2012/Dropbox%20security.pdf)
 - [2] [Dropbox DBX şifre çözme bilgilerini tazeleyin](https://blog.digital-forensics.it/2017/04/brush-up-on-dropbox-dbx-decryption.html)

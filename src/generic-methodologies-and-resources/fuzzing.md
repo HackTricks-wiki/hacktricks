@@ -504,7 +504,7 @@ Bir campaign'den sonra, ayrı bir corpus'u manuel olarak dışa aktarmadan Go ka
 
 Aynı package içinden ve aynı `-fuzz` hedefiyle komutu çalıştırın; böylece gosentry doğru önbelleğe alınmış campaign state'i çözümler.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Mutasyonel grammar fuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

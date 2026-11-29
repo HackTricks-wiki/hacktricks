@@ -94,7 +94,7 @@ Linux'ta, host'un ancestor PID namespace'i bir container'ın child PID namespace
 
 Host credentials, capabilities ve LSM/ptrace policy izin verdiğinde, yeterli ayrıcalıklara sahip bir host investigator **process memory dökümü alabilir** ve **credentials** arayabilir; tıpkı [**aşağıdaki örnekte olduğu gibi**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Docker container farkı](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container kopyalama](https://docs.docker.com/reference/cli/docker/container/cp/)

@@ -29,7 +29,7 @@ Social-Engineer Toolkit (SET) repository, SET'i yetkilendirilmiş sosyal mühend
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [GNU Wget Kılavuzu](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Python `http.server` belgeleri](https://docs.python.org/3/library/http.server.html)

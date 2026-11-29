@@ -748,7 +748,7 @@ Verilen bir kapsama karşı önerilen işlemlerin bir kısmını gerçekleştire
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Jason Haddix – Bug Hunter Metodolojisi v4.0: Recon Sürümü](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

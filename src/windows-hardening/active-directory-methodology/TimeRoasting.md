@@ -42,7 +42,7 @@ netexec smb <dc_fqdn> -u IT-COMPUTER3$ -p 'RecoveredPass' -k
 - Gerekirse AD realm için krb5.conf oluşturun: `netexec smb <dc_fqdn> --generate-krb5-file krb5.conf`
 - Herhangi bir authenticated foothold elde ettikten sonra RID'leri LDAP/BloodHound üzerinden principal'larla eşleyin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [MS-SNTP: Microsoft Basit Ağ Zaman Protokolü](https://winprotocoldoc.z19.web.core.windows.net/MS-SNTP/%5bMS-SNTP%5d.pdf)
 - [2] [Secura – Timeroasting teknik raporu](https://www.secura.com/uploads/whitepapers/Secura-WP-Timeroasting-v3.pdf)

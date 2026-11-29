@@ -95,7 +95,7 @@ Public writeup'ta kullanılan tipik tooling:<sup>[[1]](#references)</sup>
 - **EFSRPC / PetitPotam-style** trigger'lar gibi coercion fırsatlarını inceleyin<sup>[[1]](#references)</sup>
 - Mümkün olan yerlerde SMB signing'i zorunlu kılın; Synacktiv, bunun Windows 11 24H2 üzerinde relay işlemlerini engellediğini özellikle belirtiyor<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

@@ -599,7 +599,7 @@ Ayrıca `RemoteServiceDiscovery.framework`, `com.apple.remoted.plugin`'dan bilgi
 bridgeOS ile host arasındaki iletişim, özel bir IPv6 arayüzü üzerinden gerçekleşir. `MultiverseSupport.framework`, dosya tanımlayıcıları iletişim için kullanılan soketler oluşturur.\
 Bu iletişimleri `netstat`, `nettop` veya açık kaynaklı alternatif `netbottom` ile bulmak mümkündür.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — XPC Hizmetleri Oluşturma](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

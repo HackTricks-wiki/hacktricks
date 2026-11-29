@@ -153,7 +153,7 @@ for raw in sys.stdin:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [HackIT CTF 2017 Çözüm Yazısı: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [USB Klavye Paket Yakalama Analizi](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

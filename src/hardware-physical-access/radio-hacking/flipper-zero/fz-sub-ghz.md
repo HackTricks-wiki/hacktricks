@@ -99,7 +99,7 @@ Flipper Zero'nun desteklenen satıcılar listesini inceleyin.<sup>[[5]](#referen
 > [!TIP]
 > Kaydedilmiş frekansların dBm değerlerini görüntüleme
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Sub-GHz - Flipper Zero Kullanıcı Belgeleri](https://docs.flipperzero.one/sub-ghz)
 - [2] [Texas Instruments CC1101 veri sayfası](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

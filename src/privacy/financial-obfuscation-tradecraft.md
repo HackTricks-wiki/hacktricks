@@ -145,7 +145,7 @@ Authorized bir ekibin, engagement controller accountability'yi korurken target S
 
 Bu, **exercise participant'a karşı blindness** oluşturur; law, provider veya governance'a karşı blindness oluşturmaz.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [US DOJ — Cryptocurrency Enforcement Framework (peel-chain example and DPRK investigations)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — ChipMixer takedown'ı](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

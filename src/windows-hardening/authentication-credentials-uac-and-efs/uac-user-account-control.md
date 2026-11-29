@@ -416,7 +416,7 @@ Orta bütünlük düzeyindeki bir kullanıcı, güvenli masaüstü yardımcısı
 
 Halkada 173 baytlık 128 yuva bulunur. Yazma ve okuma sayaçları `0x414` ve `0x418` adreslerindedir; `N` yuvası `0x41c + 173*N` adresindedir. Yuvanın ilk baytını düz metin için `0` olarak ayarlayın, hemen arkasına 40 baytlık bir Windows `INPUT` yapısı kopyalayın ve ardından yazma sayacını ilerletin. Onay istemiyle karşılaşan orta bütünlük düzeyindeki bir yönetici için, yükseltme isteyen bir yürütülebilir dosyayı başlattıktan sonra klavyeden `Y` tuşuna basıp bırakmak, UAC onay düğmesini etkinleştirebilir; standart kullanıcı kimlik bilgisi istemini yanıtlayamaz. **Onay kapısı yine de önemlidir**: yardımcı, yalnızca kullanıcı mevcut 90 günlük yetkilendirme dönemi için `InputEnabled` istemini onayladıktan sonra girdiyi iletir. Salt okunabilir/yazılabilir bir eşlemenin bulunması, girdinin isteme ulaştığını kanıtlamaz; kontrollü bir test öncesi ve sonrası okuma sayacını karşılaştırın. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Kullanıcı Hesabı Denetimi nasıl çalışır?](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

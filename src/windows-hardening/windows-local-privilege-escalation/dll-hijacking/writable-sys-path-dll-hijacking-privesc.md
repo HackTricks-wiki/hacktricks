@@ -147,7 +147,7 @@ Her Machine `PATH` directory'sinden zayıf write izinlerini kaldırın ve stale 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Windows DLL Hijacking (Umarım) Açıklığa Kavuşturuldu](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [Persistence veya Privilege Escalation için Şüpheli DLL Yüklendi](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

@@ -153,7 +153,7 @@ Tespit ve azaltma yöntemleri
 - Yalnızca yöneticinin yazabildiği kurulum konumlarını tercih edin; v8_context_snapshot.bin ve browser_v8_context_snapshot.bin dosyalarının hash değerlerini temel değer olarak belirleyip izleyin.
 - Erken çalışma zamanındaki yerleşik öğe clobbering işlemlerini ve beklenmeyen snapshot değişikliklerini tespit edin; deserialize edilen snapshot'lar beklenen değerlerle eşleşmediğinde uyarı verin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [JS-Tap v3: JavaScript implantlarıyla uç nokta post-exploitation](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Kod bütünlüğü denetimlerini aşarak Signal, 1Password, Slack ve diğerlerine yerel arka kapı ekleme](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

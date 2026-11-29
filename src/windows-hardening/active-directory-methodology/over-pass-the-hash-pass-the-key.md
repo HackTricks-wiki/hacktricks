@@ -87,7 +87,7 @@ Benzer bir isolation işlemini, sacrificial **logon type 9** session kullanarak 
 ```
 Bu, mevcut session TGT'sinin üzerine yazılmasını önler ve ticket'ı mevcut logon session'ınıza import etmekten genellikle daha güvenlidir.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Tarlogic - Kerberos (II): ¿Cómo atacar Kerberos?](https://www.tarlogic.com/es/blog/como-atacar-kerberos/)
 - [2] [GhostPack - Rubeus (GitHub repository)](https://github.com/GhostPack/Rubeus)

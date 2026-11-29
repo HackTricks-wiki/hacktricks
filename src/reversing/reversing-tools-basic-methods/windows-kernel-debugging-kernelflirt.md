@@ -141,7 +141,7 @@ ad ntqsi off
 
 Bu işlemler process ve kernel durumunu değiştirir. Bir çökme, eski bir inline hook, yanlış bir yapı ofseti veya tamamlanmamış bir yama geri yüklemesi VM’yi kararsız hâle getirebilir; bu nedenle snapshot’lar ve yalıtılmış bir test-signing ortamı zorunludur.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [KernelFlirt deposu ve ana belgeleri](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt konsol başvuru belgesi](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

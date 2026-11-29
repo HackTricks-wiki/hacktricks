@@ -39,7 +39,7 @@ Parola ile şifrelenmiş Office belgeleri için [gramer odaklı çevrimdışı k
 
 OLE/CFBF kullanan Revit RFA dosyaları için [ECC yeniden hesaplama, kontrollü gzip ve deserializer istismarına](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md) bakın; bu parser istismarı iş akışı, Office belgelerinin ön incelemesinden ayrıdır.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [OLE Bileşik Dosya (CFBF) belgeleri](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Adli Bilişim CTF Saha Rehberi](https://trailofbits.github.io/ctf/forensics/)

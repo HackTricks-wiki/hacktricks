@@ -161,7 +161,7 @@ Pratikte LLL için Sage ve ilgili örneğe özel bilinen bir template kullanırs
 - Sage CTF crypto şablonları: https://github.com/defund/coppersmith
 - Survey tarzı bir kaynak: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Trail of Bits - Polinomlarla "short-sleeve" RSA anahtarlarını çarpanlarına ayırma](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)

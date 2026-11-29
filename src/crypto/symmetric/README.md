@@ -206,7 +206,7 @@ Referans writeup (HTB Kryptos):
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Trail of Bits – Kriptografide özensizlik ve ustalık](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - Blok Şifreleme Modları için Öneri](https://csrc.nist.gov/pubs/sp/800/38/a/final)

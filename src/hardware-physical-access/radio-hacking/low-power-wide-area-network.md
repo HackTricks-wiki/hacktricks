@@ -94,7 +94,7 @@ Tepkisel bir jammer, LoRa preamble'ını algıladıktan sonra iletim yaparak fra
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [LoRaWAN Denetim Framework'ü (LAF)](https://github.com/IOActive/laf)
 - [2] [Trend Micro LoRaPWN genel bakışı](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)

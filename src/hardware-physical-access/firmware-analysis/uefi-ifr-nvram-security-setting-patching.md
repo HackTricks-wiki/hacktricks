@@ -69,7 +69,7 @@ Başarılı ve build uyumlu bir patch sonrasında, Windows oturum açma ekranın
 
 Doğrulama için firmware menüsüne güvenmeyin. **System Information (`msinfo32.exe`) → Kernel DMA Protection** bölümünü kontrol edin, VBS'yi ayrıca doğrulayın, işletim sisteminin geçerli bir DMAR tablosu alıp almadığını inceleyin ve gerçek DMA erişilebilirliğini test edin. Windows, Kernel DMA Protection'ı yalnızca platform ve firmware gerekli IOMMU yapılandırmasını desteklediğinde bildirir.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [DMAReaper - Pre-boot DMAR overwrite ile Kernel DMA Protection'ı devre dışı bırakma](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Direct Memory Access saldırı yazılımı](https://github.com/ufrisk/pcileech)

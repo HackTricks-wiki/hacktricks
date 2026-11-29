@@ -88,7 +88,7 @@ CLI şu seçenekleri ve çıktı adlarını tanımlar:<sup>[[2]](#references)</s
 - Çıkarılan webhook URL'lerini kimlik bilgileri olarak değerlendirin. Çalışıp çalışmadıklarını sınamak için bu URL'leri kullanmayın; güvenli biçimde saklayın, iptal veya yenileme işlemlerini koordine edin ve geriye dönük tehdit avcılığı için ilgili ağ telemetrisinden yararlanın.<sup>[[7]](#references)</sup>
 - Sunucu tarafında silme işlemi, yerel olarak cache'lenmiş baytların yok edildiğini garanti etmez. Edinim mümkünse, temizlenmeden veya cache yeniden oluşturulmadan önce `Cache` dizininin tamamını ve ilgili kardeş cache'leri (`Code Cache`, `GPUCache`) toplayın.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Discord Forensic Suite (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord Forensic Suite CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

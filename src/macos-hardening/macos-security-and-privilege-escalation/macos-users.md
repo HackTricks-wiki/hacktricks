@@ -33,7 +33,7 @@ Yerel hesap parolası doğrulama materyali ve bunun çıkarılmasına yönelik i
 
 macOS, harici sağlayıcılardan gelen uygulama hesaplarını da destekler. `accountsd` daemon'ı (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) Accounts framework verilerine aracılık eder ve kimlik doğrulama eklentileri `/System/Library/Accounts/Authentication/` altında bulunabilir. Bunlar uygulama/hizmet hesaplarıdır; macOS giriş penceresinde oturum açabilen kimlikler olmaları şart değildir. `accountsd`, bilinen hesap türlerini `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist` dosyasından da okur.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Apple Developer — Accounts aygıt yönetimi payload'u](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD izinleri ve sahiplik: yönetici ve root hesapları](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

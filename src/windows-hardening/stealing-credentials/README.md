@@ -560,7 +560,7 @@ This, **hardware binding'in cihaz dışına aktarımı önlediği ancak ele geç
 - Tekrarlanan **Google Password Manager kurtarma PIN'i** istemlerini veya beklenmedik yeniden onboarding'i araştırın.
 - WebAuthn **`signCount`** değerinin senkronize passkey'lerde çoğu zaman yararlı olmadığını, sabit kalabileceğini ve bu nedenle klasik clone tespitinin zayıf olduğunu unutmayın.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Unit 42 – Yüksek Değerli Sektörleri Hedef Alan, Yıllarca Fark Edilmeyen Operasyonlara Yönelik Bir İnceleme](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
 - [2] [0xdf – HTB/VulnLab JobTwo: SMTP üzerinden Word VBA macro phishing → hMailServer credential çözme → Veeam CVE-2023-27532 ile SYSTEM yetkisi](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)

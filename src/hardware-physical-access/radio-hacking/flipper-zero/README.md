@@ -15,7 +15,7 @@ Flipper Zero, aşağıdaki özellikleri destekleyen taşınabilir bir donanım �
 
 Topluluk tarafından sürdürülen firmware, uygulamalar, veritabanları ve diğer kaynaklar için Awesome Flipper Zero koleksiyonuna göz atın.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Flipper Zero - Resmi Ürün Tanıtımı](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

@@ -295,7 +295,7 @@ Her yol için dağıtımdan önce ve veri toplama sonrasında bu tabloyu dolduru
 
 Sıradan bir sağlayıcı tüm sütunları doldurabiliyorsa mimari, hedeften gizlenme sağlar ancak sağlam bir ayrım sunmaz. Kurum içindeki hiçbir denetleyici etkinliği bir çalışmayla ilişkilendiremiyorsa bu mimari profesyonel red teaming için uygun değildir.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [MITRE ATT&CK — Altyapı edinme (T1583), altyapıyı ele geçirme (T1584) ve Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Çin bağlantılı casusluk aktörleri ORB ağlarını kullanıyor](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

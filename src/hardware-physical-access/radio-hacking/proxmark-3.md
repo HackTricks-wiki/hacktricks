@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Bir **valid card**'ın verilerini kopyaladıktan sonra **tag reader**'ları **fuzz testine tabi tutmak** için bir script oluşturabilirsiniz: bir veya daha fazla rastgele **byte**'ı rastgele hale getiren bir **Lua script** yazıp her iterasyonda **reader**'ın çöküp çökmediğini kontrol edin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Proxmark3 wiki: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3 wiki: HF Magic cards](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

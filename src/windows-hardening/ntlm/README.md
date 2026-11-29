@@ -350,7 +350,7 @@ Serileştirilmiş bir target-information DNS adı, zorlanmış kimlik doğrulama
 ../windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 - [1] [evilmog/ntlmv1-multi – NTLMv1 Çok Amaçlı Araç](https://github.com/evilmog/ntlmv1-multi)
 - [2] [Hashcat örnek hash'leri – NetNTLMv2 (mode 5600)](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [3] [Kevin-Robertson/Invoke-TheHash – PowerShell Pass The Hash yardımcı araçları](https://github.com/Kevin-Robertson/Invoke-TheHash)

@@ -133,7 +133,7 @@ Firmware 1.0 (Eylül 2024), evrensel uzaktan kumanda kütüphanesini genişletti
 * Optik covert channel'ları kesmek için gizli alanların çevresine IR-cut filtreleri veya sürekli dalga dedektörleri yerleştirin.
 * Kontrol edilebilir IR LED'leri olan kamera/IoT cihazlarının firmware bütünlüğünü izleyin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Flipper Zero Kızılötesi blog yazısı](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen Attack: Çok Kanallı Uzaktan Kumanda Taklidiyle Smart TV Ele Geçirme (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

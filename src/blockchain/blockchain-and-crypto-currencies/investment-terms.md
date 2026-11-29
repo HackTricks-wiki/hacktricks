@@ -65,7 +65,7 @@ Opsiyon alıcısı, sözleşme koşullarına göre kullanma hakkı elde eder; an
 * **Vadeli İşlemler:** Kâr veya zarar, vade sonundaki piyasa fiyatı ile sözleşmede üzerinde anlaşılmış fiyat arasındaki farka bağlıdır.
 * **Opsiyonlar:** Piyasa, kullanım fiyatının ötesinde ve ödenen primden daha fazla lehte hareket ederse alıcı kâr eder. Opsiyon kullanılmazsa satıcı primi elinde tutarak kâr eder.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [CFTC - Vadeli işlem piyasalarının ekonomik amacı](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Vadeli İşlem Piyasalarının Temelleri](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
