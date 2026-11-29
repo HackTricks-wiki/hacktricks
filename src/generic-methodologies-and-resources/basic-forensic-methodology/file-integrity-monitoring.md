@@ -52,18 +52,18 @@ aide --check
 Παράδειγμα διαμόρφωσης `osquery` για FIM, εστιασμένο σε paths persistence επιτιθέμενων:<sup>[[1]](#references)</sup>
 ```json
 {
-"schedule": {
-"fim": {
-"query": "SELECT * FROM file_events;",
-"interval": 300,
-"removed": false
-}
-},
-"file_paths": {
-"etc": ["/etc/%%"],
-"systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
-"ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
-}
+  "schedule": {
+    "fim": {
+      "query": "SELECT * FROM file_events;",
+      "interval": 300,
+      "removed": false
+    }
+  },
+  "file_paths": {
+    "etc": ["/etc/%%"],
+    "systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
+    "ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
+  }
 }
 ```
 Αν χρειάζεστε **απόδοση διεργασίας** αντί μόνο για αλλαγές σε επίπεδο διαδρομής, προτιμήστε telemetry που υποστηρίζεται από audit, όπως το `osquery` `process_file_events` ή τη λειτουργία `whodata` του Wazuh.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
