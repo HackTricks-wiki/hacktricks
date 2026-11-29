@@ -6,7 +6,7 @@
 
 ### <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
-首先，建议准备一个包含**已知良好二进制文件和库的 USB**（可以直接获取 Ubuntu，并复制文件夹 _/bin_、_/sbin_、_/lib,_ 和 _/lib64_），然后挂载 USB，并修改环境变量以使用这些二进制文件：
+首先，建议准备一个 **USB**，其中存有 **已知良好的二进制文件和库**（可以直接获取 Ubuntu，并复制文件夹 _/bin_、_/sbin_、_/lib,_ 和 _/lib64_），然后挂载 USB，并修改环境变量以使用这些二进制文件：
 ```bash
 export PATH=/mnt/usb/bin:/mnt/usb/sbin
 export LD_LIBRARY_PATH=/mnt/usb/lib:/mnt/usb/lib64
@@ -29,7 +29,7 @@ cat /etc/passwd #Unexpected data?
 cat /etc/shadow #Unexpected data?
 find /directory -type f -mtime -1 -print #Find modified files during the last minute in the directory
 ```
-#### 可疑信息
+#### <span class="translation-source-anchor" id="suspicious-information"></span>可疑信息
 
 在获取基本信息时，应检查以下异常情况：
 
@@ -59,16 +59,16 @@ LiME 支持 3 种 **formats**：
 
 LiME 也可以用于通过 **network** 发送 dump，而不是将其存储在系统上，例如：`path=tcp:4444`
 
-### 磁盘镜像
+### <span class="translation-source-anchor" id="disk-imaging"></span>磁盘镜像
 
-#### 关机
+#### <span class="translation-source-anchor" id="shutting-down"></span>关机
 
 首先，你需要 **关闭系统**。这并不总是可行，因为有时系统可能是公司无法承担停机损失的生产服务器。\
-关闭系统有 **2 种方式**：**正常关机**和**“拔掉电源”关机**。第一种方式会允许 **processes 按正常方式终止**，并使 **filesystem** 得到 **synchronized**，但也会让可能存在的 **malware** 有机会 **destroy evidence**。**“拔掉电源”** 的方式可能会造成 **一些信息丢失**（由于我们已经获取了内存镜像，因此不会丢失太多信息），并且 **malware 不会有任何机会** 对系统采取行动。因此，如果你 **怀疑** 可能存在 **malware**，只需在系统上执行 **`sync`** **command**，然后拔掉电源。
+关闭系统有 **2 种方式**：**正常关机**和**拔掉电源关机**。第一种方式会允许 **processes 按正常方式终止**，并使 **filesystem** 得到 **synchronized**，但也会让可能存在的 **malware** 有机会 **destroy evidence**。拔掉电源的方式可能会造成 **一些信息丢失**（由于我们已经获取了内存镜像，因此不会丢失太多信息），并且 **malware 不会有任何机会** 对系统采取行动。因此，如果你 **怀疑** 可能存在 **malware**，只需在系统上执行 **`sync`** **command**，然后拔掉电源。
 
-#### 获取磁盘镜像
+#### <span class="translation-source-anchor" id="taking-an-image-of-the-disk"></span>获取磁盘镜像
 
-需要注意的是，**在将计算机连接到任何与案件相关的设备之前**，你必须确认它将以 **read only** 方式 **mounted**，以避免修改任何信息。
+需要注意的是，**在将计算机连接到任何与案件相关的设备之前**，你必须确认它将以 **只读方式挂载**，以避免修改任何信息。
 ```bash
 #Create a raw copy of the disk
 dd if=<subject device> of=<image file> bs=512
@@ -77,7 +77,7 @@ dd if=<subject device> of=<image file> bs=512
 dcfldd if=<subject device> of=<image file> bs=512 hash=<algorithm> hashwindow=<chunk size> hashlog=<hash file>
 dcfldd if=/dev/sdc of=/media/usb/pc.image hash=sha256 hashwindow=1M hashlog=/media/usb/pc.hashes
 ```
-### 磁盘映像预分析
+### <span class="translation-source-anchor" id="disk-image-pre-analysis"></span>磁盘映像预分析
 
 对不再包含更多数据的磁盘映像进行成像。
 ```bash
@@ -91,12 +91,12 @@ raw
 #You can list supported types with
 img_stat -i list
 Supported image format types:
-raw (Single or split raw file (dd))
-aff (Advanced Forensic Format)
-afd (AFF Multiple File)
-afm (AFF with external metadata)
-afflib (All AFFLIB image formats (including beta ones))
-ewf (Expert Witness Format (EnCase))
+        raw (Single or split raw file (dd))
+        aff (Advanced Forensic Format)
+        afd (AFF Multiple File)
+        afm (AFF with external metadata)
+        afflib (All AFFLIB image formats (including beta ones))
+        ewf (Expert Witness Format (EnCase))
 
 #Data of the image
 fsstat -i raw -f ext4 disk.img
@@ -132,16 +132,16 @@ r/r 16: secret.txt
 icat -i raw -f ext4 disk.img 16
 ThisisTheMasterSecret
 ```
-## 搜索已知 Malware
+## <span class="translation-source-anchor" id="search-for-known-malware"></span>搜索已知 Malware
 
-### 修改过的系统文件
+### <span class="translation-source-anchor" id="modified-system-files"></span>修改过的系统文件
 
 Linux 提供了用于确保系统组件完整性的工具，这对于发现可能存在问题的文件至关重要。<sup>[[1]](#references)</sup>
 
 - **基于 RedHat 的系统**：使用 `rpm -Va` 进行全面检查。
 - **基于 Debian 的系统**：使用 `dpkg --verify` 进行初步验证，然后使用 `debsums | grep -v "OK$"` 识别问题（先通过 `apt-get install debsums` 安装 `debsums`）。
 
-### Malware/Rootkit 检测器
+### <span class="translation-source-anchor" id="malwarerootkit-detectors"></span>Malware/Rootkit 检测器
 
 阅读以下页面，了解可用于查找 Malware 的工具：
 
@@ -150,7 +150,7 @@ Linux 提供了用于确保系统组件完整性的工具，这对于发现可�
 malware-analysis.md
 {{#endref}}
 
-## 搜索已安装的程序
+## <span class="translation-source-anchor" id="search-installed-programs"></span>搜索已安装的程序
 
 要有效搜索 Debian 和 RedHat 系统上已安装的程序，可以结合使用系统日志、数据库以及对常见目录的手动检查。<sup>[[1]](#references)</sup>
 
@@ -173,7 +173,7 @@ find /sbin/ –exec rpm -qf {} \; | grep "is not"
 # Find exacuable files
 find / -type f -executable | grep <something>
 ```
-## 恢复已删除的运行中二进制文件
+## <span class="translation-source-anchor" id="recover-deleted-running-binaries"></span>恢复已删除的运行中二进制文件
 
 假设某个进程从 /tmp/exec 执行，随后该文件被删除。仍然可以将其提取出来
 ```bash
@@ -181,14 +181,14 @@ cd /proc/3746/ #PID with the exec file deleted
 head -1 maps #Get address of the file. It was 08048000-08049000
 dd if=mem bs=1 skip=08048000 count=1000 of=/tmp/exec2 #Recorver it
 ```
-## 使用 SQLite 和 FTS5 进行 Syscall Trace 分流分析
+## <span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>使用 SQLite 和 FTS5 进行 Syscall Trace 分流分析
 
 当进程仍在运行，或可以在 lab 中重新执行时，**`strace`** 可以在无需 kernel modules 或完整 EDR telemetry 的情况下，快速提供行为 trace。对于大型 trace，避免直接读取原始日志或将其粘贴到 LLM 中：将其存储在 **SQLite** 数据库中，并且只查询所需的最小子集。<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
 
 > [!WARNING]
 > 附加 `strace` 会改变进程 timing，并可能影响 race conditions 或其他脆弱的 bugs。尽可能优先在副本或 lab 系统上进行复现。
 
-### 捕获
+### <span class="translation-source-anchor" id="capture"></span>捕获
 
 对于新进程：
 ```bash
@@ -205,30 +205,30 @@ strace -ff -ttt -yy -s 4096 -o /tmp/trace.log -p <PID>
 - `-yy`：在可能的情况下，将文件描述符解析为其对应的路径/套接字
 - `-s 4096`：避免长路径和缓冲区参数被截断
 
-### 标准化
+### <span class="translation-source-anchor" id="normalize"></span>标准化
 
 一种实用的 schema 是每个 syscall 一行、每个参数一行：
 ```sql
 CREATE TABLE syscalls (
-id        INTEGER PRIMARY KEY,
-pid       INTEGER NOT NULL,
-timestamp REAL    NOT NULL,
-name      TEXT    NOT NULL,
-ret_val   INTEGER,
-errno     TEXT
+    id        INTEGER PRIMARY KEY,
+    pid       INTEGER NOT NULL,
+    timestamp REAL    NOT NULL,
+    name      TEXT    NOT NULL,
+    ret_val   INTEGER,
+    errno     TEXT
 );
 
 CREATE TABLE syscall_args (
-id         INTEGER PRIMARY KEY,
-syscall_id INTEGER NOT NULL REFERENCES syscalls(id),
-position   INTEGER NOT NULL,
-raw        TEXT    NOT NULL,
-type       INTEGER NOT NULL
+    id         INTEGER PRIMARY KEY,
+    syscall_id INTEGER NOT NULL REFERENCES syscalls(id),
+    position   INTEGER NOT NULL,
+    raw        TEXT    NOT NULL,
+    type       INTEGER NOT NULL
 );
 ```
 这样可以避免将异构的 syscall 行强行压平成一个宽表，并在 triage 期间保持 join 行为可预测。
 
-### 使用 FTS5 为文本密集型参数建立索引
+### <span class="translation-source-anchor" id="index-text-heavy-arguments-with-fts5"></span>使用 FTS5 为文本密集型参数建立索引
 
 在大型 trace 上，使用 `LIKE "%...%"` 进行朴素的路径搜索会变得非常缓慢。为参数文本创建 FTS5 索引，然后改用该索引进行搜索：
 ```sql
@@ -245,17 +245,17 @@ FROM syscall_args_fts f
 JOIN syscall_args a ON a.id = f.rowid
 JOIN syscalls s ON s.id = a.syscall_id
 WHERE syscall_args_fts MATCH 'tmp'
-AND s.name IN ('openat', 'stat', 'lstat', 'rename', 'unlink', 'execve')
+  AND s.name IN ('openat', 'stat', 'lstat', 'rename', 'unlink', 'execve')
 ORDER BY s.timestamp;
 ```
-### 高信号量调查
+### <span class="translation-source-anchor" id="high-signal-investigations"></span>高信号量调查
 
 - **PATH hijacking / fake sudo**：搜索 `~/.local/bin/` 下的写入以及 `chmod`/`rename` 活动，然后与之后对 `sudo` 等看起来具有特权的名称执行 `execve` 的行为进行关联。
 - **临时文件上的 TOCTOU**：围绕同一个 `/tmp/...` 路径，关联 `stat`、`access`、`openat`、`rename`、`unlink`、`link`、`symlink` 和 `execve`，以识别检查与使用之间的时间间隔。
 - **崩溃根因**：将某进程对文件的 `mmap` 与另一个进程对同一 inode/路径的写入或截断操作进行关联，然后检查信号/退出序列中是否存在 `SIGBUS`。
 - **恢复网络目标**：过滤 `connect`、`sendto`、`sendmsg`、`recvfrom` 以及与 socket 相关的参数，以提取对端 IP 和端口。
 
-### LLM 辅助的 trace 分析
+### <span class="translation-source-anchor" id="llm-assisted-trace-analysis"></span>LLM 辅助的 trace 分析
 
 如果你希望 LLM 提供辅助，请提供一个**只读**的 SQLite handle，并将完整 schema 提供给它。让它直接执行原始 SQL，而不是将数据库封装在范围狭窄的 helper functions 后面。对于 joins、时间关联和 FTS 查询，这通常效果更好。
 
@@ -265,13 +265,13 @@ ORDER BY s.timestamp;
 - 为模型提供有效的 `JOIN` 和 `FTS5 MATCH` 查询示例。
 - **不要**将原始的多 GB `strace` 日志粘贴到 prompt 中。
 - 提出聚焦的问题，例如：
-- “列出此程序写入的持久化文件。”
-- “它是否在用户可控的 PATH 目录中创建或替换了可执行文件？”
-- “解释此 trace 为何以 SIGBUS 结束。”
+  - “列出此程序写入的持久化文件。”
+  - “它是否在用户可控的 PATH 目录中创建或替换了可执行文件？”
+  - “解释此 trace 为何以 SIGBUS 结束。”
 
-## 检查 Autostart 位置
+## <span class="translation-source-anchor" id="inspect-autostart-locations"></span>检查 Autostart 位置
 
-### 计划任务
+### <span class="translation-source-anchor" id="scheduled-tasks"></span>计划任务
 ```bash
 cat /var/spool/cron/crontabs/*  \
 /var/spool/cron/atjobs \
@@ -285,7 +285,7 @@ cat /var/spool/cron/crontabs/*  \
 #MacOS
 ls -l /usr/lib/cron/tabs/ /Library/LaunchAgents/ /Library/LaunchDaemons/ ~/Library/LaunchAgents/
 ```
-#### Hunt: 通过 0anacron 和可疑存根滥用 Cron/Anacron
+#### <span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>Hunt: 通过 0anacron 和可疑存根滥用 Cron/Anacron
 攻击者经常编辑每个 /etc/cron.*/ 目录下的 0anacron 存根，以确保定期执行。<sup>[[4]](#references)</sup>
 ```bash
 # List 0anacron files and their timestamps/sizes
@@ -294,7 +294,7 @@ for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron
 # Look for obvious execution of shells or downloaders embedded in cron stubs
 grep -R --line-number -E 'curl|wget|/bin/sh|python|bash -c' /etc/cron.*/* 2>/dev/null
 ```
-#### Hunt：SSH hardening 回滚和后门 shell
+#### <span class="translation-source-anchor" id="hunt-ssh-hardening-rollback-and-backdoor-shells"></span>Hunt：SSH hardening 回滚和后门 shell
 对 sshd_config 和系统账户 shell 的修改是常见的 post-exploitation 手段，用于维持访问权限。<sup>[[4]](#references)</sup>
 ```bash
 # Root login enablement (flag "yes" or lax values)
@@ -303,15 +303,15 @@ grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
 # System accounts with interactive shells (e.g., games → /bin/sh)
 awk -F: '($7 ~ /bin\/(sh|bash|zsh)/ && $1 ~ /^(games|lp|sync|shutdown|halt|mail|operator)$/) {print}' /etc/passwd
 ```
-#### Hunt：Cloud C2 markers（Dropbox/Cloudflare Tunnel）
+#### <span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>Hunt：Cloud C2 markers（Dropbox/Cloudflare Tunnel）
 - Dropbox API beacons 通常通过 HTTPS 使用 api.dropboxapi.com 或 content.dropboxapi.com，并携带 Authorization: Bearer tokens。
-- 在 proxy/Zeek/NetFlow 中 Hunt 服务器发起的异常 Dropbox 出站流量。
+  - 在 proxy/Zeek/NetFlow 中 Hunt 服务器发起的异常 Dropbox 出站流量。
 - Cloudflare Tunnel（`cloudflared`）通过出站 443 提供备用 C2。<sup>[[4]](#references)</sup>
 ```bash
 ps aux | grep -E '[c]loudflared|trycloudflare'
 systemctl list-units | grep -i cloudflared
 ```
-### 服务
+### <span class="translation-source-anchor" id="services"></span>服务
 
 恶意软件可能作为服务安装在以下路径：
 
@@ -325,7 +325,7 @@ systemctl list-units | grep -i cloudflared
 - **\~/.config/autostart/**：用于存放用户特定的自动启动应用程序，也可能成为针对用户的恶意软件的隐藏位置。
 - **/lib/systemd/system/**：由已安装软件包提供的系统范围默认 unit 文件。
 
-#### 排查：systemd timers 和 transient units
+#### <span class="translation-source-anchor" id="hunt-systemd-timers-and-transient-units"></span>排查：systemd timers 和 transient units
 
 systemd persistence 不仅限于 `.service` 文件。还应检查 `.timer` units、用户级 units，以及运行时创建的 **transient units**。
 ```bash
@@ -369,7 +369,7 @@ Linux 系统通过各种日志文件记录用户活动和系统事件。这些�
 
 - **/var/log/syslog**（Debian）或 **/var/log/messages**（RedHat）：记录系统范围的消息和活动。
 - **/var/log/auth.log**（Debian）或 **/var/log/secure**（RedHat）：记录身份验证尝试以及成功和失败的登录。
-- 使用 `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log` 筛选相关的身份验证事件。
+  - 使用 `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log` 筛选相关的身份验证事件。
 - **/var/log/boot.log**：包含系统启动消息。
 - **/var/log/maillog** 或 **/var/log/mail.log**：记录邮件服务器活动，有助于追踪与电子邮件相关的服务。
 - **/var/log/kern.log**：存储 kernel 消息，包括错误和警告。
@@ -410,7 +410,7 @@ journalctl _EXE=/usr/sbin/useradd
 ```
 用于 triage 的实用 journal 字段包括 `_SYSTEMD_UNIT`、`_EXE`、`_COMM`、`_CMDLINE`、`_UID`、`_GID`、`_PID`、`_BOOT_ID` 和 `MESSAGE`。如果 journald 配置为不使用持久化存储，则只能在 `/run/log/journal/` 下找到近期数据。
 
-### Audit framework triage（`auditd`）
+### <span class="translation-source-anchor" id="audit-framework-triage-auditd"></span>Audit framework triage（`auditd`）
 
 如果启用了 `auditd`，当你需要对文件更改、命令执行、登录活动或软件包安装进行**进程归因**时，应优先使用它。<sup>[[6]](#references)</sup>
 ```bash
@@ -461,18 +461,18 @@ ausearch --start this-week -k <rule_key> --raw | aureport --user --summary -i
 - **Less**：分析 _\~/.lesshst_ 中的使用历史，包括查看过的文件和执行过的命令。
 - **Git**：检查 _\~/.gitconfig_ 和项目中的 _.git/logs_，了解仓库的变更。
 
-### USB 日志
+### <span class="translation-source-anchor" id="usb-logs"></span>USB 日志
 
 [**usbrip**](https://github.com/snovvcrash/usbrip) 是一款使用纯 Python 3 编写的小型软件，可解析 Linux 日志文件（具体取决于发行版，通常为 `/var/log/syslog*` 或 `/var/log/messages*`），用于构建 USB 事件历史表。
 
 了解**所有曾使用过的 USB 设备**很有意义。如果你拥有一份经过授权的 USB 设备列表，那么查找“违规事件”（使用不在该列表中的 USB 设备）将更加有用。
 
-### 安装
+### <span class="translation-source-anchor" id="installation"></span>安装
 ```bash
 pip3 install usbrip
 usbrip ids download #Download USB ID database
 ```
-### 示例
+### <span class="translation-source-anchor" id="examples"></span>示例
 ```bash
 usbrip events history #Get USB history of your curent linux machine
 usbrip events history --pid 0002 --vid 0e0f --user kali #Search by pid OR vid OR user
@@ -514,7 +514,7 @@ ls -lai /bin | sort -n```
 > [!TIP]
 > 请注意，**attacker** 可以**修改** **time**，使**文件看起来** **legitimate**，但他**无法**修改 **inode**。如果你发现某个**文件**显示其创建和修改时间与同一文件夹中的其他文件**相同**，但其 **inode** 却**异常更大**，那么该文件的**时间戳已被修改**。
 
-### 以 inode 为重点的快速分诊
+### <span class="translation-source-anchor" id="inode-focused-quick-triage"></span>以 inode 为重点的快速分诊
 
 如果你怀疑存在反取证行为，请尽早执行以下以 inode 为重点的检查：
 ```bash
@@ -537,9 +537,9 @@ Useful fields:
 - **dtime**：inode 被解除链接时设置的删除时间戳。
 - **ctime/mtime**：帮助将元数据或内容变更与事件时间线相关联。
 
-### Capabilities、xattrs 和基于 preload 的 userland rootkits
+### <span class="translation-source-anchor" id="capabilities-xattrs-and-preload-based-userland-rootkits"></span>Capabilities、xattrs 和基于 preload 的 userland rootkits
 
-现代 Linux persistence 通常会避免明显的 **setuid** 二进制文件，转而滥用 **file capabilities**、**extended attributes** 和 dynamic loader。
+现代 Linux persistence 通常会避免明显的 `setuid` 二进制文件，转而滥用 **file capabilities**、**extended attributes** 和 dynamic loader。
 ```bash
 # Enumerate file capabilities (think cap_setuid, cap_sys_admin, cap_dac_override)
 getcap -r / 2>/dev/null
@@ -576,15 +576,15 @@ git diff --no-index --diff-filter=M path/to/old_version/ path/to/new_version/ | 
 git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 ```
 - **Filter options** (`--diff-filter`) 可帮助缩小范围，仅查看特定类型的更改，例如新增 (`A`)、删除 (`D`) 或修改 (`M`) 的文件。
-- `A`：新增文件
-- `C`：复制的文件
-- `D`：删除的文件
-- `M`：修改的文件
-- `R`：重命名的文件
-- `T`：类型更改（例如文件变为 symlink）
-- `U`：未合并的文件
-- `X`：未知文件
-- `B`：损坏的文件
+  - `A`：新增文件
+  - `C`：复制的文件
+  - `D`：删除的文件
+  - `M`：修改的文件
+  - `R`：重命名的文件
+  - `T`：类型更改（例如文件变为 symlink）
+  - `U`：未合并的文件
+  - `X`：未知文件
+  - `B`：损坏的文件
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
