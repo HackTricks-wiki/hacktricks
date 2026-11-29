@@ -34,6 +34,13 @@ K-Means zakłada, że **klastry są sferyczne i mają jednakowy rozmiar**, co mo
 </summary>
 Poniżej symulujemy dane dotyczące ruchu sieciowego i używamy K-Means do ich klasteryzacji. Załóżmy, że mamy zdarzenia z cechami takimi jak czas trwania połączenia i liczba bajtów. Tworzymy 3 klastry „normalnego” ruchu oraz 1 mały klaster reprezentujący wzorzec ataku. Następnie uruchamiamy K-Means, aby sprawdzić, czy rozdzieli te grupy.
 
+<div>
+<span class="translation-source-anchor" id="simulate-synthetic-network-traffic-data-eg-duration-bytes"></span>
+<span class="translation-source-anchor" id="three-normal-clusters-and-one-small-attack-cluster"></span>
+<span class="translation-source-anchor" id="run-k-means-clustering-into-4-clusters-we-expect-it-to-find-the-4-groups"></span>
+<span class="translation-source-anchor" id="analyze-resulting-clusters"></span>
+</div>
+
 ```python
 import numpy as np
 from sklearn.cluster import KMeans
@@ -133,6 +140,12 @@ Klasteryzacja rozpoczyna się od wybrania nieodwiedzonego punktu rdzeniowego i o
 <details>
 <summary>Przykład -- Klasteryzacja z szumem
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="generate-synthetic-data-2-normal-clusters-and-5-outlier-points"></span>
+<span class="translation-source-anchor" id="run-dbscan-with-chosen-eps-and-minpts"></span>
+<span class="translation-source-anchor" id="analyze-clusters-and-noise"></span>
+</div>
 
 ```python
 from sklearn.cluster import DBSCAN
@@ -275,6 +288,12 @@ Z drugiej strony GMM wymaga określenia liczby komponentów K (można jednak uż
 <details>
 <summary>Przykład -- Miękka klasteryzacja i wyniki anomalii
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="fit-a-gmm-with-3-components-to-the-normal-traffic-data"></span>
+<span class="translation-source-anchor" id="print-the-learned-gaussian-parameters"></span>
+<span class="translation-source-anchor" id="take-a-sample-attack-like-point-and-evaluate-it"></span>
+</div>
 
 ```python
 from sklearn.mixture import GaussianMixture
@@ -470,6 +489,11 @@ Tutaj połączyliśmy nasz wcześniejszy normalny zbiór danych 4D z garścią w
 <details>
 <summary>Przykład – wykrywanie kanałów beaconing C2</summary>
 
+<div>
+<span class="translation-source-anchor" id="df-has-features-extracted-from-proxy-logs"></span>
+<span class="translation-source-anchor" id="anything-with-label---1-is-noise--inspect-as-potential-c2"></span>
+</div>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -525,6 +549,10 @@ Zyskujące popularność mitigations:
 
 <details>
 <summary>Szybki przykład PyOD – ensemble ECOD + Isolation Forest</summary>
+
+<div>
+<span class="translation-source-anchor" id="majority-vote--flag-if-any-model-thinks-it-is-anomalous"></span>
+</div>
 
 ```python
 from pyod.models import ECOD, IForest
