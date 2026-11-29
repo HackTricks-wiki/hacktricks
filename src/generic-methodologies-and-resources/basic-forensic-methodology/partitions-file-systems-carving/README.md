@@ -48,7 +48,7 @@ Dans les **octets 440 à 443** du MBR se trouve la **signature de disque Windows
 
 Pour examiner une partition dans une image MBR de disque entier, commencez par obtenir son LBA de départ et la taille du secteur logique. `mount` prend un **décalage en octets**, et non un LBA ; l’exemple ci-dessous ne convient qu’à une image avec des secteurs de 512 octets dont la partition commence au LBA 63. Pour les images non fiables ou les systèmes de fichiers journalisés, utilisez plutôt la procédure isolée en lecture seule décrite dans [Acquisition et montage d’image](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Partitions - MBR (master Boot Record) : pour monter un MBR sous Linux, vous devez d’abord obtenir le décalage de départ (vous pouvez utiliser fdisk et la commande p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Partitions - MBR (master Boot Record) : pour monter un MBR sous Linux, vous devez d’abord obtenir le décalage de départ (vous pouvez utiliser fdisk et la commande p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
