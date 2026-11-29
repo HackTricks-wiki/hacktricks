@@ -54,7 +54,7 @@ pub enum Option<T> {
 }
 ```
 
-You kannst Funktionen wie `is_some()` oder `is_none()` verwenden, um den Wert von `Option` zu überprüfen.
+You kannst Funktionen wie `is_some()` oder `is_none()` verwenden, um den Wert von Option zu überprüfen.
 
 
 ### Result, Ok & Err
