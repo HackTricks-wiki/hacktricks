@@ -338,7 +338,7 @@ sudo sqlite3 /Library/Application\ Support/ApplePushService/aps.db
 - **The Bulletin Board**: Εμφανίζει στο iOS ένα banner που εξαφανίζεται και αποθηκεύεται στο Notification Center.
 - **`NSUserNotificationCenter`**: Η παλαιότερη υπηρεσία notification-center στο macOS. Σε παλαιότερες εκδόσεις, η βάση δεδομένων βρίσκεται συνήθως στο `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`· από το Sequoia και μετά, μεταφέρθηκε στο `~/Library/Group Containers/group.com.apple.usernoted/db2/db`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [HelpNetSecurity – Το entitlement gcore του macOS επέτρεπε την εξαγωγή του κύριου κλειδιού του Keychain (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Προστασία δεδομένων Keychain](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

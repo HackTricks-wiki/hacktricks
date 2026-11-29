@@ -509,7 +509,7 @@ Console.WriteLine(Encoding.UTF8.GetString(clear));
 
 > ΣΥΜΒΟΥΛΗ: Τα άλλα κρυπτογραφημένα artefacts (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) προστατεύονται με DPAPI **χωρίς** entropy (με `16` μηδενικά bytes). Επομένως, μπορούν να αποκρυπτογραφηθούν απευθείας με `ProtectedData.Unprotect` μόλις αποκτηθούν προνόμια SYSTEM.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Synacktiv – Πρέπει να εμπιστεύεστε το zero trust; Παράκαμψη των ελέγχων στάσης του Zscaler](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [Μυστικά DPAPI. Ανάλυση ασφάλειας και ανάκτηση δεδομένων στο DPAPI](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

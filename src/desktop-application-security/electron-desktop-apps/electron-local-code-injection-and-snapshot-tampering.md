@@ -153,7 +153,7 @@ Array.isArray = function() {
 - Προτιμήστε τοποθεσίες εγκατάστασης όπου μπορεί να γράψει μόνο ο διαχειριστής· ορίστε βασικές τιμές και παρακολουθείτε τα hash των v8_context_snapshot.bin και browser_v8_context_snapshot.bin.
 - Εντοπίστε την αντικατάσταση builtin κατά την πρώιμη εκτέλεση και τις απροσδόκητες αλλαγές snapshot· ειδοποιήστε όταν τα snapshots που αποσειριοποιούνται δεν αντιστοιχούν στις αναμενόμενες τιμές.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [JS-Tap v3: Μετεκμετάλλευση endpoint με εμφυτεύματα JavaScript](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Παράκαμψη ελέγχων ακεραιότητας κώδικα για τοπική κερκόπορτα στα Signal, 1Password, Slack και άλλα](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

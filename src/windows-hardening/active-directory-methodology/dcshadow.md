@@ -96,7 +96,7 @@ Select-Object Name,SamAccountName
 
 [**Περισσότερες πληροφορίες σχετικά με το DCShadow στο ired.team.**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [TrustedSec - Περιπέτειες στη συμπεριφορά, την αναφορά και την εκμετάλλευση του Primary Group](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [Ανάλυση του DCShadow στο ired.team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)

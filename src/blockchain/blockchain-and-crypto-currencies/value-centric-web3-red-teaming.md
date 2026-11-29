@@ -101,7 +101,7 @@
   2. Επιταχύνετε τις μεταφορές για να δοκιμάσετε την καθυστέρηση παρακολούθησης (πολλαπλά hops μέσα σε λεπτά/blocks).
 - **Μέτρηση**: Χρόνος συσχέτισης συμβάντων μεταξύ τηλεμετρίας και εμπορικών chain analytics, πληρότητα της ανασυντεθειμένης διαδρομής, δυνατότητα εντοπισμού choke points για πάγωμα σε πραγματικό περιστατικό και ακρίβεια των alerts για ασυνήθιστη ταχύτητα/αξία κινήσεων μεταξύ αλυσίδων.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Πλαίσιο κυβερνοαπειλών AADAPT(TM) για ψηφιακά περιουσιακά στοιχεία (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Το πλαίσιο MITRE AADAPT ως οδικός χάρτης για Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

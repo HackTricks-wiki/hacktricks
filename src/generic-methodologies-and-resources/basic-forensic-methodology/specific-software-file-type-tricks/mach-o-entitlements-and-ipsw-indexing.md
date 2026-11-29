@@ -202,7 +202,7 @@ WHERE e.name = 'launchd';
 Για περισσότερα σχετικά με τα εσωτερικά του code signing (Code Directory, special slots, DER entitlements), δείτε: [macOS Code Signing](../../../macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md)
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Corentin Liaud (Synacktiv), appledb_rs: ένα εργαλείο υποστήριξης έρευνας για Apple platforms](https://www.synacktiv.com/publications/appledbrs-un-outil-daide-a-la-recherche-sur-plateformes-apple.html)
 - [2] [synacktiv/appledb_rs](https://github.com/synacktiv/appledb_rs)

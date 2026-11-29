@@ -341,7 +341,7 @@ Trojanized υπογεγραμμένο λογισμικό / staged shellcode load
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [AdaptixC2: Ένα νέο open-source framework που αξιοποιείται σε πραγματικές επιθέσεις (Unit 42)](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [AdaptixC2 στο GitHub](https://github.com/Adaptix-Framework/AdaptixC2)

@@ -225,7 +225,7 @@ find /run /var/run -maxdepth 3 \( -name 'buildkitd.sock' -o -name 'podman.sock' 
 | CRI-O | Τοπικό socket με αυξημένα δικαιώματα | Το CRI endpoint προορίζεται για έμπιστα στοιχεία του ίδιου node | προσάρτηση του `crio.sock`, έκθεση του CRI endpoint σε μη έμπιστα workloads |
 | Kubernetes kubelet | API διαχείρισης τοπικό στο node | Το kubelet δεν θα πρέπει να είναι ευρέως προσβάσιμο από Pods· ανάλογα με το authn/authz, η πρόσβαση μπορεί να αποκαλύψει κατάσταση Pods, credentials και δυνατότητες εκτέλεσης | προσάρτηση kubelet sockets ή certs, αδύναμο kubelet auth, host networking σε συνδυασμό με προσβάσιμο kubelet endpoint |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Εκμετάλλευση socket containerd, μέρος 1](https://thegreycorner.com/2025/02/12/containerd-socket-exploitation-part-1.html)
 - [2] [Κίνδυνοι παράκαμψης του Kubernetes API Server](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/)

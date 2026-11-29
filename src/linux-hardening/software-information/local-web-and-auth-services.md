@@ -142,6 +142,6 @@ done
 
 Ένα αποθηκευμένο secret είναι χρήσιμο για τοπική κλιμάκωση προνομίων μόνο αν η τρέχουσα ταυτότητα API μπορεί να το ανακτήσει και ένας ξεχωριστός λογαριασμός με υψηλότερα προνόμια αποδέχεται το ανακτημένο credential. Ένα κρυπτογραφημένο τοπικό blob απαιτεί επίσης δικαίωμα ανάγνωσης του αρχείου, το αντίστοιχο διαθέσιμο KMS key και algorithm, καθώς και αποτελεσματικό δικαίωμα αποκρυπτογράφησης. Για ένα [asymmetric KMS key](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html), το αίτημα decrypt πρέπει να καθορίζει τον algorithm που χρησιμοποιήθηκε για την κρυπτογράφηση του blob. Περιορίστε την αυτόματη απογραφή του host σε στοιχεία για διεργασίες, listeners, διαδρομές ρυθμίσεων και δικαιώματα αρχείων· κατά τη συνήθη απαρίθμηση, μην ζητάτε ούτε εμφανίζετε τιμές secret ή αποκρυπτογραφημένο plaintext.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [VulnCheck - CWP2Shell: Η σελίδα σύνδεσης που δεν λέει ποτέ όχι](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

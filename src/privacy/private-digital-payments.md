@@ -108,7 +108,7 @@
 - [ ] Δεν εμπλέκονται αποφυγή ορίου, απαγορευμένος αντισυμβαλλόμενος, mule, κλεμμένο credential ή ταυτότητα τρίτου.
 - [ ] Οι απαιτούμενες αποδείξεις, εγκρίσεις, φορολογικά αρχεία και recovery information είναι κρυπτογραφημένα και access-controlled.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [US CFPB — Αίτημα για πληροφορίες σχετικά με τη συλλογή, χρήση και monetization των δεδομένων πληρωμών καταναλωτών και άλλων προσωπικών οικονομικών δεδομένων](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [European Central Bank — Μελέτη για τις στάσεις των καταναλωτών απέναντι στις πληρωμές στη ζώνη του ευρώ (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

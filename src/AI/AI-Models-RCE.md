@@ -419,7 +419,7 @@ with tarfile.open("symlink_demo.model", "w:gz") as tf:
 keras-model-deserialization-rce-and-gadget-hunting.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [OffSec blog – "CVE-2024-12029 – Αποσειριοποίηση μη έμπιστων δεδομένων στο InvokeAI"](https://www.offsec.com/blog/cve-2024-12029/)
 - [2] [Patch commit 756008d του InvokeAI](https://github.com/invoke-ai/invokeai/commit/756008dc5899081c5aa51e5bd8f24c1b3975a59e)

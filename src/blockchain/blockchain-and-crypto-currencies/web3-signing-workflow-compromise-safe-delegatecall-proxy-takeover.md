@@ -70,7 +70,7 @@ stor0 = uint256(uint160(_to));
 - **Σχεδιασμός contract**: αποφεύγετε την έκθεση arbitrary delegatecall σε multisig/treasury wallets, εκτός αν είναι απολύτως απαραίτητο. Αντιμετωπίζετε κάθε implementation pointer ως upgrade primitive: προστατέψτε το με explicit access control και guard στα delegatecall targets/selectors· η μετακίνηση του pointer σε άλλο slot από μόνη της δεν αποτελεί πλήρη άμυνα.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitoring**: alerting για delegatecall executions από wallets που διατηρούν treasury funds και για proposals που αλλάζουν το `operation` από τυπικά `call` patterns.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Forensic breakdown του Bybit Safe exploit από την AnChain.AI](https://www.anchain.ai/blog/bybit)
 - [2] [Ανάλυση του Safe bundle compromise από τη Zero Hour Technology](https://www.panewslab.com/en/articles/7r34t0qk9a15)

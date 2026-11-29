@@ -121,7 +121,7 @@ git -C "$REPO_DIR" log --all -p -G 'gh[pousr]_|github_pat_|BEGIN [A-Z ]+PRIVATE 
 
 Για dedicated secret hunting, org-wide GitHub dorks και εργαλεία όπως τα TruffleHog/Gitleaks, δείτε [τη σελίδα του GitHub για leaked secrets](github-leaked-secrets.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Σύνταξη GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

@@ -899,7 +899,7 @@ globs: ["**/*"]
 - Εξετάστε το padding / την κανονικοποίηση της καθυστέρησης και της αναφοράς token, έχοντας υπόψη ότι οι άμυνες χρονισμού είναι ασταθείς και δαπανηρές.
 - Οι providers πρέπει να συνδέουν κρυπτογραφικά τα artifacts συλλογισμού με τον λογαριασμό, τη συνεδρία, το μοντέλο, το αίτημα και το πλαίσιο του transcript, ώστε να απορρίπτουν επαναλήψεις μεταξύ διαφορετικών πλαισίων.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 - [1] [Η διαμόρφωση του AI agent σας είναι πλέον το payload: Πώς οι attackers στοχεύουν το harness του developer agent](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Μηχανική prompt injection για attackers: Εκμετάλλευση του GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Απομακρυσμένη εκτέλεση κώδικα μέσω Prompt Injection στο GitHub Copilot](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

@@ -49,7 +49,7 @@ End With
 
 End Function
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Εκτέλεση ερωτήματος Visual Basic Scripting Edition (Microsoft Learn)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/indexsrv/running-a-visual-basic-scripting-edition-query)
 - [2] [Εργασία με γλώσσες scripting (Microsoft Learn)](https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms525153%28v%3Dvs.90%29)

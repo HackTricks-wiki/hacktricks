@@ -1244,7 +1244,7 @@ def check_permission(super_user):
 
 θα παρακαμφθεί
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Pyjail](https://lbarman.ch/blog/pyjail/)
 - [2] [Διαφυγή από Python Sandbox - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)

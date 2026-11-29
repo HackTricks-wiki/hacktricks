@@ -383,7 +383,7 @@ sc.exe \\dc01 qc <service>
 
 Αν το ACL μιας υπηρεσίας παρέχει σε αυτή την ομάδα δικαιώματα αλλαγής/εκκίνησης, ορίστε στην υπηρεσία μια αυθαίρετη εντολή, εκκινήστε την ως `LocalSystem` και, στη συνέχεια, επαναφέρετε το αρχικό `binPath`. Αν ο έλεγχος υπηρεσιών είναι περιορισμένος, χρησιμοποιήστε ως εναλλακτική τις παραπάνω τεχνικές `Backup Operators` για να αντιγράψετε το `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [ired.team – Προνομιούχοι λογαριασμοί και δικαιώματα token](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Κατάχρηση του SeLoadDriverPrivilege για κλιμάκωση δικαιωμάτων](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

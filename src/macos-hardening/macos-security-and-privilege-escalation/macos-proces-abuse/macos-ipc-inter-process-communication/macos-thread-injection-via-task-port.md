@@ -164,7 +164,7 @@ WHERE event_type = 'REMOTE_THREAD_CREATE';
 
 > Η μελέτη του source code αυτών των projects είναι χρήσιμη για την κατανόηση των αλλαγών στα APIs που εισήχθησαν στα macOS 13/14 και για τη διατήρηση συμβατότητας μεταξύ Intel ↔ Apple Silicon.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Παράκαμψη περιορισμών platform binary με task_threads() - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
 - [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)

@@ -155,7 +155,7 @@ find / -maxdepth 3 \( -name docker.sock -o -name containerd.sock -o -name crio.s
 - Οι ύποπτες προσαρτήσεις και τα runtime sockets συχνά προσφέρουν ταχύτερο δρόμο προς την επίτευξη αντίκτυπου από οποιοδήποτε kernel exploit.
 - Ο συνδυασμός αδύναμης στάσης runtime και αδύναμων ορίων πόρων συνήθως υποδεικνύει ένα γενικά επιτρεπτικό περιβάλλον container, και όχι ένα μεμονωμένο λάθος.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Πρότυπα ασφάλειας Pod του Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Ενημέρωση ασφάλειας Docker: Πολλαπλές ευπάθειες στα runc, BuildKit και Moby](https://docs.docker.com/security/security-announcements/)

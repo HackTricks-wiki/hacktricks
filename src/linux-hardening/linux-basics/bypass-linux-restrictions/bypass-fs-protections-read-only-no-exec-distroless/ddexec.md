@@ -88,7 +88,7 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 Μπλοκάρετέ το, EDRs.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [DDexec: Μια τεχνική για την εκτέλεση δυαδικών αρχείων χωρίς εγγραφή σε δίσκο και με διακριτικό τρόπο στο Linux](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Σελίδα εγχειριδίου Linux](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)

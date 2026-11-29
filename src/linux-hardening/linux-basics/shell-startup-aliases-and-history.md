@@ -53,7 +53,7 @@ zsh -f -c 'zcompile -t "$1"' _ "$lab/.zshenv.zwc"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Αρχεία εκκίνησης και τερματισμού του Zsh](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Συμβουλευτική ειδοποίηση για έγχυση στο περιβάλλον εκκίνησης του shell](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

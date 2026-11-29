@@ -386,7 +386,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **Βρείτε περισσότερα Autoruns όπως τα μητρώα στο** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Συνήθεις μηχανισμοί persistence κακόβουλου λογισμικού](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – Αυτόματη εκτέλεση κατά την εκκίνηση ή τη σύνδεση: κλειδιά εκτέλεσης μητρώου / φάκελος εκκίνησης](https://attack.mitre.org/techniques/T1547/001/)

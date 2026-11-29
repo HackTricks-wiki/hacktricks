@@ -732,7 +732,7 @@ EOF
 - Θεωρήστε τα δημόσια skill marketplaces ως **μη έμπιστη εκτέλεση κώδικα** μαζί με **prompt injection**, όχι απλώς ως επαναχρησιμοποίηση τεκμηρίωσης.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Model Context Protocol – Εισαγωγή](https://modelcontextprotocol.io/introduction)
 - [2] [Ειδοποίηση ασφαλείας MCP: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

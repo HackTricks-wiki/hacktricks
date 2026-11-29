@@ -14,7 +14,7 @@
 
 Για παθητικό έλεγχο, εξετάστε τα μεταδεδομένα της υπηρεσίας UDisks, την πολιτική `org.freedesktop.udisks2.modify-device`, το `xfs_growfs` και το εγκατεστημένο πακέτο `libbd_fs2`. Το SUSE καταγράφει την έκδοση `2.26-150400.3.5.1` του `libbd_fs2` ως διορθωμένη για το openSUSE Leap 15.6· η ακριβής διορθωμένη έκδοση εξαρτάται από το προϊόν. Η παρουσία πολιτικής και πακέτου αποτελεί μόνο ένδειξη, όχι απόδειξη ότι ένας καλών μπορεί να προσαρτήσει ή να αλλάξει το μέγεθος μιας συσκευής. Αποφύγετε την αλλαγή προσαρτήσεων ή την κλήση μεθόδων D-Bus κατά την καταγραφή.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Συμβουλευτική ανακοίνωση SUSE για το CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Ενημέρωση ασφαλείας SUSE για το pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)

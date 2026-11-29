@@ -39,7 +39,7 @@ misc::memssp
 
 Όπου είναι συμβατό, ενεργοποιήστε την added LSA protection και διερευνήστε μη υπογεγραμμένα ή μη αναμενόμενα SSP DLLs. Η Microsoft τεκμηριώνει την LSA protection συγκεκριμένα ως μέτρο ελέγχου κατά του code injection που θα μπορούσε να θέσει σε κίνδυνο credentials.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Microsoft Learn - Εγγραφή SSP/AP DLLs](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

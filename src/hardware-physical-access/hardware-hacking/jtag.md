@@ -177,7 +177,7 @@ jtag> dr  <bit pattern for boundary register>
 - Μην οδηγείτε εύκολα προσβάσιμα test pads· θάψτε τα test vias, αφαιρέστε/τοποθετήστε αντιστάσεις για να απομονώσετε το TAP και χρησιμοποιήστε connectors με κλειδί ή fixtures με pogo pins.
 - Κλείδωμα debug κατά την ενεργοποίηση: απομονώστε το TAP πίσω από την early ROM, η οποία επιβάλλει secure boot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Οδηγός χρήσης του OpenOCD – Εντολές JTAG και ρύθμιση](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Espressif ESP32‑S3 JTAG debugging (USB‑JTAG, χρήση του OpenOCD)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

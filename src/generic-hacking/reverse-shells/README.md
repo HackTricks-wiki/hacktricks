@@ -35,7 +35,7 @@
 - Το **xc** είναι ένα μικρό cross-platform reverse shell για Linux και Windows.<sup>[[7]](#references)</sup>
 - Το **pyminifier** δεν είναι generator shell, αλλά μπορεί να κάνει minify ή obfuscate Python payloads όταν αυτή η μετατροπή είναι χρήσιμη.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [reverse-shell.sh - Δημιουργός reverse shell](https://reverse-shell.sh/)
 - [2] [revshells.com - Δημιουργός reverse shell](https://www.revshells.com/)

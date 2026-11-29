@@ -44,7 +44,7 @@ NtAlertThread(thread)
 
 Η απουσία του `NtWriteVirtualMemory` **δεν** σημαίνει ότι δεν γίνονται εγγραφές στον target: τα `GetThreadDescription` και `RtlMoveMemory` τις εκτελούν μέσα στον target.<sup>[[1]](#references)[[3]](#references)</sup> Η παράδοση συνηθισμένων user APC εξαρτάται επίσης από το αν το επιλεγμένο thread εξυπηρετεί την ουρά APC του· μια στιγμιαία κατάσταση `WrQueue` και μια ειδοποίηση δεν εγγυώνται γενικά άμεση εκτέλεση.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> Το παράδειγμα αποφεύγει τη δημιουργία remote thread, την αναστολή και την άμεση αντικατάσταση του context, αλλά παραμένει ανιχνεύσιμο μέσω των APCs και της αλλαγής προστασίας.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Check Point Research – Κλήση μέσω ονόματος thread](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Παραβίαση thread σε αναμονή](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

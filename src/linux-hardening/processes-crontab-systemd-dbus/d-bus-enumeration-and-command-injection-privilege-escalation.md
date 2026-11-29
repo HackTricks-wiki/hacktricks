@@ -590,7 +590,7 @@ finish:
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Κλιμάκωση προνομίων μέσω D-Bus στο USBCreator του Ubuntu Desktop](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752: Η υπηρεσία D-Bus επιτρέπει τη ρύθμιση παραμέτρων από οποιονδήποτε μη προνομιούχο χρήστη](https://github.com/PixlOne/logiops/issues/473)

@@ -401,7 +401,7 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [bootstrap_cmds — `migcom.tproj` (ο ίδιος ο compiler MIG)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (παράδειγμα ορισμού υποσυστήματος MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

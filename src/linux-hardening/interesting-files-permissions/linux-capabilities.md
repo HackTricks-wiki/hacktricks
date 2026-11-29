@@ -1689,7 +1689,7 @@ debugfs -R 'cat /etc/hostname' "/proc/${container_pid}/root/dev/ht-node-root"
 
 Η system call `capset()` μπορεί να προσαρμόσει τα effective, permitted και inheritable sets ενός thread, αλλά το νέο permitted set δεν μπορεί να περιέχει capabilities που δεν υπάρχουν στο ήδη υπάρχον permitted set, ενώ οι ενημερώσεις του inheritable set εξακολουθούν να υπόκεινται στους περιορισμούς του kernel.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [AttackDefense (Pentester Academy) - Εργαστήρια κλιμάκωσης προνομίων με Linux capabilities](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Κλιμάκωση προνομίων στο Linux](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

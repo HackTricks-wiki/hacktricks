@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Ένας επιτιθέμενος με πρόσβαση εγγραφής στο drop share μπορεί να ανεβάσει το δοκιμασμένο πακέτο και να περιμένει να το χρησιμοποιήσει η εργασία. Στο παράδειγμα του Checkpoint, την πρόσβαση εγγραφής στο share την παρείχε ο λογαριασμός που ανακτήθηκε· ο αρχικός λογαριασμός με χαμηλά προνόμια μπορούσε μόνο να διαβάσει από το share. Μην συγχέετε αυτές τις δύο προϋποθέσεις. Για τις επεκτάσεις **Visual Studio**, χρησιμοποιήστε το ξεχωριστό κεφάλαιο [κατάχρηση επεκτάσεων Visual Studio VSIX](visual-studio-vsix-extension-abuse.md) αντί για αυτήν τη ροή εργασίας του VS Code.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Συμβάντα ενεργοποίησης](https://code.visualstudio.com/api/references/activation-events)

@@ -1146,7 +1146,7 @@ dir \\HOST.DOMAIN\C$
 Και τα δύο σενάρια οδηγούν σε **διεύρυνση της επιφάνειας επίθεσης** από το ένα forest στο άλλο. Ένας attacker θα μπορούσε να εκμεταλλευτεί τις ρυθμίσεις του certificate template για να αποκτήσει πρόσθετα δικαιώματα σε ξένο domain.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [aniqfakhrul/CVE-2026-54121 Αποθετήριο PoC](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Τεχνική ανάλυση του Certighost](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

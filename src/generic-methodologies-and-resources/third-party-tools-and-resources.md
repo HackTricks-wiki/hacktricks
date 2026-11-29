@@ -120,7 +120,7 @@ Aqui un firware con vulnerabilidades para analizar: [https://github.com/scriptin
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : Η λίστα καλύπτει θέματα ασφάλειας σχετικά με το Electron.js.
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : Πληροφορίες για προγράμματα BB
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Οδηγός δοκιμών ασφάλειας web του OWASP](https://owasp.org/www-project-web-security-testing-guide/)
 

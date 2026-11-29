@@ -247,7 +247,7 @@ owner /srv/llm/** rw,
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Οι 10 κορυφαίες ευπάθειες Machine Learning του OWASP](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – Κίνδυνοι](https://saif.google/secure-ai-framework/risks)

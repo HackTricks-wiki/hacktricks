@@ -71,7 +71,7 @@ $_.ProviderName -eq 'Microsoft-Windows-Kerberos-Key-Distribution-Center' -and $_
 - **`KRB_AP_ERR_SKEW`** → Η ώρα σας δεν είναι σωστή. Κάντε sync με το DC πριν κάνετε οτιδήποτε άλλο για debugging.
 - **`KDC_ERR_BADOPTION`** κατά τη διάρκεια ροών S4U / delegation → συχνά σημαίνει **sensitive/not-delegable users**, λάθος μοντέλο delegation ή ότι προσπαθείτε να κάνετε **classic KCD**, ενώ μόνο το **RBCD** θα αποδεχόταν ένα non-forwardable S4U2Self ticket.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 - [1] [Microsoft Learn - Εντοπισμός και αποκατάσταση χρήσης RC4 στο Kerberos](https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos)
 - [2] [Microsoft Support - Τελευταίες οδηγίες hardening των Windows και σημαντικές ημερομηνίες](https://support.microsoft.com/en-us/topic/latest-windows-hardening-guidance-and-key-dates-eb1bd411-f68c-4d74-a4e1-456721a6551b)
 - [3] [Kerberos (I): Πώς λειτουργεί το Kerberos; – Θεωρία](https://www.tarlogic.com/en/blog/how-kerberos-works/)

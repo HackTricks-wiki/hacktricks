@@ -145,7 +145,7 @@ t0, amount A                    t1, amount B - fees
 
 Αυτό δημιουργεί **blindness ως προς τον participant της άσκησης**, όχι blindness ως προς τον νόμο, τον provider ή το governance.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [US DOJ — Πλαίσιο επιβολής για τα Cryptocurrency (παράδειγμα peel-chain και έρευνες DPRK)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Κατάργηση του ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

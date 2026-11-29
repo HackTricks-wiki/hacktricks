@@ -161,7 +161,7 @@ done < $passfile
 
 Αυτές οι διαδρομές και οι εντολές είναι απαραίτητες για την πρόσβαση και την κατανόηση των δεδομένων περιήγησης που αποθηκεύουν διαφορετικοί web browsers.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Ψηφιακή εγκληματολογική ανάλυση web browsers: Οδηγός για την εγκληματολογική ανάλυση web browsers](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Απόκριση σε περιστατικά macOS | Μέρος 3: Χειραγώγηση συστήματος](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

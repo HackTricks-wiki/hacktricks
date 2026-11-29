@@ -658,7 +658,7 @@
 7. Συγκρίνετε logs σε κάθε component που ελέγχετε.
 8. Καταγράψτε residual timing, provider, endpoint και physical links.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

@@ -236,7 +236,7 @@ file-data-carving-recovery-tools.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Πίνακας διαμερισμάτων GUID - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Πώς να σαρώσετε τις εγγραφές NTFS $I30 (καταλόγου) για στοιχεία σχετικά με διαγραμμένα αρχεία](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

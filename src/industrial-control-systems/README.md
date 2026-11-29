@@ -48,7 +48,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 - Η [δοκιμή OPC UA](../network-services-pentesting/4840-pentesting-opc-ua.md) καλύπτει την υπηρεσία βιομηχανικής ανταλλαγής δεδομένων.
 - Η [δοκιμή BACnet](../network-services-pentesting/47808-udp-bacnet.md) καλύπτει τα δίκτυα ελέγχου αυτοματισμού κτιρίων.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [NIST SP 800-82 Rev. 3 - Οδηγός για την ασφάλεια της Operational Technology (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Παράκαμψη ελέγχου ταυτότητας στους Danfoss System-Managers SM800 και SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

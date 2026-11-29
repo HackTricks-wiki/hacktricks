@@ -68,7 +68,7 @@ popfq
 
 Αν ο handler θέλει μόνο ένα βήμα, κάντε clear το `0x100` στο `EFlags` του context που θα συνεχίσει, πριν συνεχίσετε. Επίσης, διακρίνετε τα βήματα που προκαλούνται από το TF από τα συμβάντα hardware-breakpoint, ελέγχοντας τη διεύθυνση που προκάλεσε το συμβάν και την κατάσταση debug· και τα δύο μπορεί να εμφανιστούν ως `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Για τις ρυθμίσεις first-/second-chance των `sxe`, `sxd` και `sxi` του WinDbg, δείτε [Αυτοματοποίηση εξαιρέσεων στο WinDbg](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Check Point Research - Anti-Debug: Εξαιρέσεις](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Χειρισμός εξαιρέσεων από debugger](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

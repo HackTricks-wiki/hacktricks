@@ -396,7 +396,7 @@ config case_sensitive = false
 
 Η υπηρεσία απελευθερώνει τα handles επικύρωσης πριν το `pnputil` ανοίξει το INF, αφήνοντας ένα [κενό TOCTOU](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) με sink εγκατάστασης driver αντί για executable update. Ένα oplock μπορεί να συγχρονίσει μια αντικατάσταση μεταξύ του ελέγχου και του ανοίγματος από τον installer. Το ίδιο IPC εκθέτει [προώθηση εισόδου secure desktop](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring), με ξεχωριστές προϋποθέσεις συναίνεσης. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 - [1] [Συμβουλευτικό δελτίο – Netskope Client for Windows – Local Privilege Escalation μέσω Rogue Server (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Συμβουλευτικό δελτίο ασφαλείας NSKPSA-2025-002 της Netskope](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – plugin Netskope](https://github.com/AmberWolfCyber/NachoVPN)

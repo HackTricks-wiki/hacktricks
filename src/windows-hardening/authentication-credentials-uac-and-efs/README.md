@@ -309,7 +309,7 @@ $command = "Write-Host 'My voice is my passport, verify me.'" $bytes = [System.T
 uac-user-account-control.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Relaying για gMSA – cube0x0 (Internet Archive)](https://web.archive.org/web/20200724233424/https://cube0x0.github.io/Relaying-for-gMSA/)
 - [2] [GMSAPasswordReader](https://github.com/rvazarkar/GMSAPasswordReader)

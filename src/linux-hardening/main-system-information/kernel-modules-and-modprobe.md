@@ -259,7 +259,7 @@ cat /proc/sys/kernel/tainted
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση για το /proc/sys/kernel/ — τεκμηρίωση Linux Kernel](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Μηχανισμός υπογραφής kernel module — τεκμηρίωση Linux Kernel](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

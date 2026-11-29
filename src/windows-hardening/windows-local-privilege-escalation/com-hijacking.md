@@ -259,7 +259,7 @@ Remove-Item -Force 'C:\\ProgramData\\Udate_Srv.sct' 2>$null
 - Μπορείτε να εφαρμόσετε την ίδια λογική και σε άλλα COM στοιχεία υψηλής συχνότητας· να επιλύετε πάντα πρώτα το πραγματικό `LIBID` από το `HKCR\CLSID\{CLSID}\TypeLib`.
 - Σε συστήματα 64-bit μπορείτε επίσης να συμπληρώσετε το δευτερεύον κλειδί `win64` για καταναλωτές 64-bit.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Παραβίαση του TypeLib – Νέα τεχνική persistence μέσω COM (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – Εκστρατεία ZipLine: Μια εξελιγμένη επίθεση phishing με στόχο εταιρείες των ΗΠΑ](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

@@ -162,7 +162,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [OWASP Top 10 για την ασφάλεια Machine Learning](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google — Πλαίσιο Secure AI (SAIF)](https://saif.google/)

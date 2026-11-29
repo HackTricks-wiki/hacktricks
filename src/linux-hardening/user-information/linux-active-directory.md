@@ -231,7 +231,7 @@ klist
 ../../windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Kerberos (II): Πώς να επιτεθείτε στο Kerberos;](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Πρόσβαση στο AD με managed service account – Άμεση ενσωμάτωση συστημάτων RHEL με το Active Directory](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/integrating_rhel_systems_directly_with_windows_active_directory/assembly_accessing-ad-with-a-managed-service-account_integrating-rhel-systems-directly-with-active-directory)

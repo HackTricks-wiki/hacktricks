@@ -233,7 +233,7 @@ README.md
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 - [1] [HTB: Breach – Δολώματα σε εγγράψιμο share + capture από Responder → crack NetNTLMv2 → Kerberoast svc_mssql](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [HTB Fluffy – leak authentication από ZIP .library‑ms (CVE‑2025‑24071/24055) → GenericWrite → AD CS ESC16 για DA (0xdf)](https://0xdf.gitlab.io/2025/09/20/htb-fluffy.html)
 - [3] [HTB: Media — leak NTLM από WMP → junction NTFS προς webroot RCE → FullPowers + GodPotato για SYSTEM](https://0xdf.gitlab.io/2025/09/04/htb-media.html)

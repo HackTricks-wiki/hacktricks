@@ -194,7 +194,7 @@ CfHydratePlaceholder(placeholder_handle, {0}, CF_EOF, 0, NULL);
 - Επιβάλετε upper bounds στο OM path depth/length πριν από το dereferencing user-controlled names. Η απόρριψη υπερβολικά μεγάλων names αναγκάζει τους attackers να επιστρέψουν στο microsecond window.
 - Instrument το object manager namespace growth (ETW `Microsoft-Windows-Kernel-Object`) για τον εντοπισμό ύποπτων chains με χιλιάδες components κάτω από το `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Project Zero – Τεχνικές Windows Exploitation: Κερδίζοντας Race Conditions με Path Lookups](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

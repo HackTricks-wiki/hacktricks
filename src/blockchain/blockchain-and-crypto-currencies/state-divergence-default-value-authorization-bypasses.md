@@ -75,7 +75,7 @@ controlsAllSupply(caller, asset) == true
 - Οι αποτυχημένες αυτο-απονομές δεν τροποποιούν την ACL ούτε ενεργοποιούν μεταγενέστερες προνομιούχες κλήσεις.
 - Οι αλλαγές λειτουργίας δεν μπορούν να αλλάξουν σιωπηρά ποια αναπαράσταση θεωρεί έγκυρη ένας έλεγχος εξουσιοδότησης.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Η απόκλιση κατάστασης επιτρέπει μη εξουσιοδοτημένη πρόσβαση (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Διόρθωση ελέγχων παρωχημένης προσφοράς](https://github.com/provenance-io/provenance/pull/2734)

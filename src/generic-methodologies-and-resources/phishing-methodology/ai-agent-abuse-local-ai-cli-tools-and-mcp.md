@@ -151,7 +151,7 @@ Return a short summary only; no file contents.
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Προσέλκυση της προσοχής: Πώς οι αντίπαλοι καταχρώνται τα AI CLI tools (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Πρωτόκολλο Model Context (MCP)](https://modelcontextprotocol.io)

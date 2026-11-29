@@ -62,7 +62,7 @@ Content-Type: application/json
 
 Ο [οδηγός Cloud SSRF](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws) καλύπτει την ανταλλαγή token IMDSv2· αυτή η διαδρομή πρέπει να επιτρέπει το αίτημα `PUT` και να προωθεί και τις δύο κεφαλίδες μεταδεδομένων.<sup>[[5]](#references)</sup> Ο γενικός χειρισμός κεφαλίδων pass-through του LiteLLM αφαιρεί το πρόθεμα `x-pass-` πριν από την προώθηση, επομένως τα `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` και `x-pass-X-aws-ec2-metadata-token: <token>` μπορούν να παρέχουν αυτές τις κεφαλίδες.<sup>[[2]](#references)[[7]](#references)</sup> Ο proxy πρέπει να έχει πρόσβαση στο IMDS, η απόκριση του token πρέπει να διασχίσει το διαμορφωμένο όριο hop και το αίτημα του token δεν πρέπει να περιέχει `X-Forwarded-For`.<sup>[[5]](#references)</sup> Η ειδική για το gateway παραλλαγή είναι η **επίμονη διαδρομή που ελέγχεται από τον διαχειριστή, μαζί με την προώθηση κεφαλίδων αιτήματος**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Check Point Research — Όταν τα LLM Gateways πάνε στραβά: Ευρήματα από το LiteLLM](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — Εκτός επιφυλακής: Παραβιάζοντας το LiteLLM, από παράκαμψη αυθεντικοποίησης έως παραβίαση cloud](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

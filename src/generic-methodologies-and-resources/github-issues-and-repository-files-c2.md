@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Ο μηχανισμός **δεν** απαιτεί τον τίτλο του issue, τους δείκτες `hel`/`hey` ή τις συγκεκριμένες επιλογές κρυπτογράφησης που εμφανίζονται εδώ· αυτά προσδιορίζουν μία υλοποίηση. Η επαναχρησιμοποιήσιμη ιδέα είναι να διαχωρίζεται η μεταβλητή κατάσταση του host από τα αμφίδρομα κρυπτογραφημένα αντικείμενα και να συνδέονται και τα δύο με ένα host ID.<sup>[[1]](#references)</sup> Για μια άλλη μέθοδο μεταφοράς μέσω GitHub issue, δείτε τις [σημειώσεις για custom listener του AdaptixC2](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Για μια εναλλακτική λύση μέσω σχολίων issue, η οποία ανανεώνει τα διαπιστευτήρια του repository αντί να μεταφέρει την κατάσταση της συνεδρίας, δείτε τις [Υπηρεσίες ιστού και dead-drop resolvers](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Kaspersky Securelist – Επιχείρηση FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – Τελικά σημεία REST API για issues](https://docs.github.com/en/rest/issues/issues)

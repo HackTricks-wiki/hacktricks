@@ -174,7 +174,7 @@ ssh -p 443 -R0:localhost:3000 qr@free.pinggy.io
 
 Adversaries έχουν καταχραστεί εφήμερα tunneling, συμπεριλαμβανομένων των unauthenticated endpoints `trycloudflare.com` της Cloudflare, για να παραδώσουν Remote Access Trojans μέσω προσωρινής υποδομής. Η Proofpoint ανέφερε δραστηριότητα που εντοπίστηκε για πρώτη φορά τον Φεβρουάριο του 2024, η οποία περιλάμβανε τα Xworm, AsyncRAT, VenomRAT, GuLoader και Remcos, και σημείωσε ότι τα προσωρινά tunnels δυσκολεύουν τις άμυνες που βασίζονται σε static blocklists.<sup>[[23]](#references)</sup> Εξετάστε το ενδεχόμενο προληπτικής εναλλαγής tunnels και domains, καθώς και παρακολούθησης για ενδεικτικά εξωτερικά DNS lookups προς τον tunneler που χρησιμοποιείτε, ώστε να εντοπίζετε έγκαιρα την ανίχνευση από blue team ή απόπειρες αποκλεισμού της υποδομής.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση Serveo](https://serveo.net/docs/)
 - [2] [Τεκμηρίωση SocketXP - Ξεκινώντας](https://docs.socketxp.com/guide/getting-started/getting-started/)

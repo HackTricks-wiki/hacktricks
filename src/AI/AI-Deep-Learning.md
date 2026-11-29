@@ -418,7 +418,7 @@ print(confusion_matrix(labels_all, preds_all))
 2. **Δειγματοληψία Θορύβου**: Γίνεται δειγματοληψία ενός τυχαίου διανύσματος θορύβου από μια Gaussian κατανομή.
 3. **Βήματα Diffusion**: Το μοντέλο εφαρμόζει μια σειρά βημάτων diffusion, μετασχηματίζοντας σταδιακά το διάνυσμα θορύβου σε μια εικόνα που αντιστοιχεί στο prompt κειμένου. Κάθε βήμα περιλαμβάνει την εφαρμογή μαθημένων μετασχηματισμών για την αποθορυβοποίηση της εικόνας.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [PyTorch - Εκμάθηση Νευρωνικών Δικτύων](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

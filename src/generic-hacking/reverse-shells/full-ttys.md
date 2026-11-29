@@ -102,7 +102,7 @@ sftp -P 8888 127.0.0.1
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [ReverseSSH - Statically-linked ssh server με reverse shell functionality για CTFs και παρόμοιες περιπτώσεις](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - Shell handler που αυτοματοποιεί μερικά πράγματα για να κάνει τη ζωή ευκολότερη](https://github.com/brightio/penelope)

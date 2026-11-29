@@ -87,7 +87,7 @@ for code in (0x2220F0, 0x222120, 0x2221E0):
 4. Object/registry/process/image callbacks, minifilter instances και hooks των οποίων οι διευθύνσεις δεν ανήκουν σε driver που απαριθμείται κανονικά.
 5. Διαφορές μεταξύ απογραφών process, module, callback και δικτύου που βασίζονται σε λίστες και σε σαρώσεις.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Kaspersky Securelist - Το HoneyMyte ενισχύει το CoolClient με υπογεγραμμένο Windows Kernel Rootkit](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [README του LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

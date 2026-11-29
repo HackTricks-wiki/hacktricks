@@ -562,7 +562,7 @@ NCryptSignHash(...)
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Unit 42 – Διερεύνηση επιχειρήσεων που στόχευαν επί χρόνια τομείς υψηλής αξίας χωρίς να εντοπιστούν](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
 - [2] [0xdf – HTB/VulnLab JobTwo: ηλεκτρονικό ψάρεμα μέσω μακροεντολής Word VBA μέσω SMTP → αποκρυπτογράφηση διαπιστευτηρίων hMailServer → Veeam CVE-2023-27532 για SYSTEM](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)

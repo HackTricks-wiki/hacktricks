@@ -275,7 +275,7 @@ system_u:system_r:container_t:s0:c647,c780
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση Red Hat: Χρήση του SELinux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/using_selinux/index)
 - [2] [SETools: Εργαλεία ανάλυσης πολιτικών για το SELinux](https://github.com/SELinuxProject/setools)

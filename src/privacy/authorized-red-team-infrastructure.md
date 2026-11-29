@@ -139,7 +139,7 @@ authorized targets
 - [ ] Τα provider abuse cases έχουν κλείσει και ο client έχει λάβει τα τελικά source indicators.
 - [ ] Ένας δεύτερος operator επαληθεύει ότι δεν παραμένει ενεργή infrastructure.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [NIST CSRC — Κανόνες Εμπλοκής](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Τεχνικός Οδηγός για Testing και Assessment Ασφάλειας Πληροφοριών](https://csrc.nist.gov/pubs/sp/800/115/final)

@@ -499,7 +499,7 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Εκκαθάριση Windows Plug and Play](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - Διερεύνηση συνηθισμένων διεργασιών των Windows](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

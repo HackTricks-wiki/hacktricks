@@ -50,7 +50,7 @@ self.info("All good!")
 - Οι συσκευές όπου η διεύθυνση/το μέγεθος του DA2 δεν ελέγχονται και το DA1 διατηρεί το expected hash writable είναι ευάλωτες. Αν ένα μεταγενέστερο Preloader/DA επιβάλλει address bounds ή διατηρεί το hash immutable, το Carbonara έχει γίνει mitigated.
 - Η ενεργοποίηση του DAA και η διασφάλιση ότι τα DA1/Preloader επικυρώνουν τις παραμέτρους του BOOT_TO (bounds + authenticity του DA2) κλείνουν το primitive. Το κλείσιμο μόνο του hash patch χωρίς bounding του load εξακολουθεί να αφήνει κίνδυνο arbitrary write.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Carbonara: The MediaTek exploit nobody served](https://shomy.is-a.dev/blog/article/serving-carbonara)
 - [2] [Carbonara exploit documentation](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)

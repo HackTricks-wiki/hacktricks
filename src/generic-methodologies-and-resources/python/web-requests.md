@@ -150,7 +150,7 @@ return 1
 term = Terminal()
 term.cmdloop()
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Διεπαφή προγραμματιστών του Requests](https://requests.readthedocs.io/en/stable/api/)
 - [2] [Python `cmd` — Υποστήριξη για command interpreters προσανατολισμένους σε γραμμές](https://docs.python.org/3/library/cmd.html)

@@ -40,7 +40,7 @@
 - χρησιμοποιεί **stable ή predictable challenges** που μπορούν να προ-καταγραφούν και να τροφοδοτηθούν σε generation pipeline·
 - ανιχνεύει **`getUserMedia` monkeypatching**, virtual cameras, inconsistent browser hardware telemetry ή missing device attestation.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Synacktiv - KYC: Παράκαμψη age verification με χρήση generative video models](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

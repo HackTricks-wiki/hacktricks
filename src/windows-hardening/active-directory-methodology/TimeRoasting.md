@@ -42,7 +42,7 @@ netexec smb <dc_fqdn> -u IT-COMPUTER3$ -p 'RecoveredPass' -k
 - Εάν χρειάζεται, δημιουργήστε το krb5.conf για το AD realm: `netexec smb <dc_fqdn> --generate-krb5-file krb5.conf`
 - Αντιστοιχίστε αργότερα τα RIDs με principals μέσω LDAP/BloodHound, μόλις αποκτήσετε οποιοδήποτε authenticated foothold.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [MS-SNTP: Microsoft Simple Network Time Protocol](https://winprotocoldoc.z19.web.core.windows.net/MS-SNTP/%5bMS-SNTP%5d.pdf)
 - [2] [Secura – Timeroasting whitepaper](https://www.secura.com/uploads/whitepapers/Secura-WP-Timeroasting-v3.pdf)

@@ -599,7 +599,7 @@ static void customConstructor(int argc, const char **argv)
 Η επικοινωνία μεταξύ του bridgeOS και του host πραγματοποιείται μέσω μιας αποκλειστικής διεπαφής IPv6. Το `MultiverseSupport.framework` δημιουργεί sockets, των οποίων τα file descriptors χρησιμοποιούνται για την επικοινωνία.\
 Μπορείτε να εντοπίσετε αυτές τις επικοινωνίες με τα `netstat`, `nettop` ή την εναλλακτική λύση ανοικτού κώδικα `netbottom`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — Δημιουργία υπηρεσιών XPC](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

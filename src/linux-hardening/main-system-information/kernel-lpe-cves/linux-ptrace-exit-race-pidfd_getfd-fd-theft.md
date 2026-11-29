@@ -81,7 +81,7 @@ int stolen = pidfd_getfd(p, victim_fd, 0);
 
 Κατά τον έλεγχο του kernel, θεωρήστε υψηλού κινδύνου κάθε path που εκτελεί **ptrace-equivalent authorization** κατά το **task teardown**, ειδικά αν η επιτυχία παρέχει άμεση πρόσβαση στο `task->files` ή σε άλλους ήδη εξουσιοδοτημένους πόρους διεργασιών.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [CVE-2026-46333: Local Root Privilege Escalation and Credential Disclosure in the Linux Kernel ptrace Path (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [Κείμενο TXT του advisory της Qualys](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

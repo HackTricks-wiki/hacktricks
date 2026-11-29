@@ -101,7 +101,7 @@ Online αποκωδικοποιητές:
 - Εργαλείο browser `dtmf-detect`.<sup>[[8]](#references)</sup>
 - Το `ribt/dtmf-decoder`, ένας αποκωδικοποιητής αρχείων ήχου που λειτουργεί offline.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Flagvent 2025 (Medium) — ροζ, η λίστα επιθυμιών του Santa, χριστουγεννιάτικα metadata, καταγεγραμμένος θόρυβος](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

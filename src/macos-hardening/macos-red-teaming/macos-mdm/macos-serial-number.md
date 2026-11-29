@@ -32,7 +32,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 ```
 Αντιμετωπίστε έναν serial number ως identifier και όχι ως authenticator: επιβεβαιώστε τη συσκευή μέσω της σχετικής ροής inventory της Apple ή του MDM πριν λάβετε αποφάσεις σχετικά με το enrollment ή την ιδιοκτησία.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [MacRumors - Η Apple ξεκινά τη μετάβαση σε τυχαιοποιημένους serial numbers](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Βρείτε το όνομα μοντέλου και τον serial number του Mac σας](https://support.apple.com/en-us/102767)

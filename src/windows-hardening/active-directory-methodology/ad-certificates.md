@@ -223,7 +223,7 @@ Rubeus.exe asktgt /user:<USER> /certificate:C:\temp\leaked.pfx /password:<PFX_PA
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [EKUwu: Όχι απλώς άλλο ένα AD CS ESC](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: Αλλαγές στον έλεγχο ταυτότητας βάσει πιστοποιητικών σε domain controllers των Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

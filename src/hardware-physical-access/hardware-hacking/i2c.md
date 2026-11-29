@@ -251,7 +251,7 @@ if (n < 0)
 
 Αν μια δοκιμή κολλήσει το περιφερειακό, αυτοματοποιήστε μία μεμονωμένη περίπτωση ανά εκκίνηση από εξωτερικό controller: συνδεθείτε μέσω SSH, εκτελέστε την περίπτωση, αποθηκεύστε το raw request/response και τους χρονισμούς, κάντε reboot ή power-cycle, περιμένετε να αποκατασταθούν οι έλεγχοι υγείας και συνεχίστε. Η μελλοντική μεταφορά του στοιχείου σε fixture ελεγχόμενο από microcontroller μπορεί να προσφέρει ντετερμινιστικά resets, άμεσο έλεγχο τροφοδοσίας και ταχύτερο fuzzing.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση του Bus Pirate — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — Προδιαγραφή και εγχειρίδιο χρήστη του I²C-bus](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

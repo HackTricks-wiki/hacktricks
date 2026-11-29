@@ -163,7 +163,7 @@ math.isqrt(2500)  # 50
 
 Για ευρύτερες συλλογές εργαλείων στεγανογραφίας και πόρους για συγκεκριμένες τεχνικές, δείτε το ενσωματωμένο stego-toolkit και την επιμελημένη λίστα του 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [DominicBreuker/stego-toolkit - Εικόνα Docker με τα δημοφιλέστερα εργαλεία στεγανογραφίας σε ένα πακέτο](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — Συμβάσεις ανοιχτής συσκευασίας ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

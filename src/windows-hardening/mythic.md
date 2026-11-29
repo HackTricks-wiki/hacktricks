@@ -318,7 +318,7 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 - `run`: Εκτελεί μια εντολή από τον δίσκο με arguments, επιτρέποντας την εκτέλεση binaries ή scripts στο σύστημα-στόχο.
 - `pty`: Ανοίγει ένα interactive PTY, επιτρέποντας την άμεση αλληλεπίδραση με το shell στο σύστημα-στόχο.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Πίνακας χαρακτηριστικών agents της κοινότητας Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [README του Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)

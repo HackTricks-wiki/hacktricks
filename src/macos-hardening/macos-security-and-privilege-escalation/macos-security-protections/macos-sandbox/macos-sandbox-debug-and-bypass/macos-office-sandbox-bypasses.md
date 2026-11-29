@@ -51,7 +51,7 @@
 1. Κάντε drop ένα **`~$exploit.py`** file με arbitrary Python commands.
 2. Εκτελέστε `open --stdin='~$exploit.py' -a Python`. Η Python application που εκκινείται λαμβάνει τον κώδικα που έγινε drop μέσω standard input και, στις ευάλωτες versions, εκτελείται εκτός του sandbox του Word, επειδή το LaunchServices τη δημιουργεί υπό το `launchd`.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Escaping από το Sandbox – Microsoft Office σε macOS](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [Office Drama σε macOS](https://objective-see.org/blog/blog_0x4B.html)

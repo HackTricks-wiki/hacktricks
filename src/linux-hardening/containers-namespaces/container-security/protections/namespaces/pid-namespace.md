@@ -212,7 +212,7 @@ capsh --print 2>/dev/null | grep -E 'Current:|Bounding'
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Συμβουλευτική ασφαλείας του runc: διαφυγή από container μέσω κατάχρησης «masked path» λόγω συνθηκών ανταγωνισμού στα mounts (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Κυκλοφορία εργαλείου – insject: Ένα εργαλείο εισαγωγής σε Linux Namespace](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

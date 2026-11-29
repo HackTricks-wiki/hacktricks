@@ -411,7 +411,7 @@ find /sys -maxdepth 4 -writable 2>/dev/null | head -n 50
 
 Το ίδιο node εξέθετε τα `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` και `config.gz`, αλλά δεν εξέθετε τα `uevent_helper`, μεταβλητές EFI, thermal entries ή `sched_debug`. Δεν εκτελέστηκαν καταστροφικά kernel triggers. Αυτό επιβεβαιώνει ότι οι αλυσίδες μέσω host-root, `/var`, κατάστασης kubelet, sockets και host-consumer είναι αναπαραγώγιμες, ενώ οι τεχνικές helper μέσω procfs/sysfs πρέπει να παραμένουν υπό όρους, ανάλογα με τον ακριβή kernel, τη λειτουργία του mount, τη διαδρομή του payload και το trigger.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τοπικά αρχεία και διαδρομές που χρησιμοποιεί το Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Το container cilium-agent μπορεί να αποκτήσει πρόσβαση στον host μέσω mount `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

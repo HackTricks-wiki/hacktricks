@@ -34,7 +34,7 @@
 
 Για συμπληρωματικές τεχνικές που διευρύνουν σκόπιμα τα race κατά την αναζήτηση διαδρομών στα Windows, δείτε [Εκμετάλλευση race condition πυρήνα μέσω αργών διαδρομών του Object Manager](kernel-race-condition-object-manager-slowdown.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Exodus Intelligence - Κλιμάκωση προνομίων TOCTOU στο minifilter Cloud Files των Microsoft Windows](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - Συνάρτηση CfCreatePlaceholders](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

@@ -14,6 +14,6 @@
 - [**Εικονικά περιβάλλοντα Python (`venv`) και δημιουργία wheel**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**Αναζήτηση κατακερματισμών με επιλεγμένο επίθημα MD5 και αριθμητικό μηδέν**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Microsoft Security Blog — Η αχίλλειος πτέρνα του Gatekeeper: Αποκάλυψη μιας ευπάθειας macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — Συσκευασία λογισμικού Mac για διανομή με `ditto`](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

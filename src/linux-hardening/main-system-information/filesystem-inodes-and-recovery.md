@@ -171,7 +171,7 @@ find /path -xdev -newermt '2026-01-01' -ls 2>/dev/null
 - Περιορίστε την πρόσβαση στο `/proc/<pid>/fd`· το dereferencing αυτών των links ελέγχεται από ptrace access checks και file permissions.<sup>[[6]](#references)</sup> Περιορίστε, όπου είναι δυνατό, τα ευρύτερα process metadata και το cross-user inspection.
 - Παρακολουθείτε writable mount points, απρόσμενα hardlinks προς privileged files και ευαίσθητα αρχεία που έχουν διαγραφεί αλλά παραμένουν ανοιχτά.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [mount(8) — Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man8/debugfs.8.html)

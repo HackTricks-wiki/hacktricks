@@ -183,7 +183,7 @@ find / -xdev -samefile /path/to/suid-wrapper -ls 2>/dev/null
 - Παρακολουθείτε τα `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` και τυχόν μη αναμενόμενα SUID αρχεία.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Ελέγχετε τα SUID αρχεία με hardlink και διερευνάτε προσαρμοσμένα SUID wrappers εκτός των τυπικών διαδρομών του συστήματος.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [ld.so(8) — Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man1/strace.1.html)

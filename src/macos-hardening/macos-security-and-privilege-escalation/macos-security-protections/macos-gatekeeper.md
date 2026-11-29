@@ -589,7 +589,7 @@ find ./out -type d -name '*.app' -prune -exec sh -c \
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Apple Platform Security: Πληροφορίες για το περιεχόμενο ασφάλειας του macOS Sonoma 14.4 (περιλαμβάνει το CVE-2024-27853)](https://support.apple.com/en-us/HT214084)
 - [2] [Eclectic Light: Πώς το macOS παρακολουθεί πλέον την προέλευση των εφαρμογών](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)

@@ -235,7 +235,7 @@ mimikatz "dpapi::cloudapkd /context:<CONTEXT> /derivedkey:<DERIVED_KEY> /prt:<PR
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τα εργαλεία του Hacker – Mimikatz modules](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB και Entra ID: Γνωρίστε τη νέα ροή cache](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

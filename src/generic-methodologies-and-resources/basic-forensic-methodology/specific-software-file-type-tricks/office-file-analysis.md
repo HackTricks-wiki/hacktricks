@@ -39,7 +39,7 @@ olevba -c /path/to/document #Extract macros
 
 Για αρχεία Revit RFA που χρησιμοποιούν OLE/CFBF, δείτε [επανυπολογισμό ECC, ελεγχόμενο gzip και εκμετάλλευση deserializer](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md)· αυτή η ροή εργασίας εκμετάλλευσης parser είναι ξεχωριστή από την αρχική διαλογή εγγράφων Office.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση OLE Compound File (CFBF)](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Οδηγός πεδίου για Forensics CTF](https://trailofbits.github.io/ctf/forensics/)

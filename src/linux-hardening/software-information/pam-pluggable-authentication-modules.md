@@ -211,7 +211,7 @@ authselect apply-changes
 Πρόσφατες αναφορές του 2025 για το **Plague**, ένα Linux backdoor, έδειξαν την ίδια βασική ιδέα σε πιο εξελιγμένη μορφή: ένα κακόβουλο στοιχείο PAM με **στατικό bypass password**, καθώς και εκκαθάριση μεταβλητών περιβάλλοντος που σχετίζονται με το SSH και του ιστορικού του shell (`HISTFILE=/dev/null`), ώστε να περιορίζονται τα ίχνη της συνεδρίας μετά το login.<sup>[[3]](#references)</sup> Αυτό αποτελεί χρήσιμο μοτίβο για hunting, επειδή η λογική του backdoor μπορεί να βρίσκεται στο PAM, ενώ τα artifacts απόκρυψης εμφανίζονται μόνο **μετά** την επιτυχή πιστοποίηση.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [pam.conf(5) / pam.d(5) - Εγχειρίδιο Linux-PAM](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [Το εγχειρίδιο του Covert Operator: Διείσδυση σε παγκόσμια δίκτυα τηλεπικοινωνιών - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

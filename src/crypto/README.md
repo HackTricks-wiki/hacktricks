@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 Το SageMath είναι συχνά χρήσιμο για αλγεβρικούς υπολογισμούς, υπολογισμούς lattice, RSA και ελλειπτικών καμπυλών.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση PyCryptodome - Εγκατάσταση](https://www.pycryptodome.org/src/installation)
 - [2] [Τεκμηρίωση SageMath - Οδηγός εγκατάστασης](https://doc.sagemath.org/html/en/installation/)

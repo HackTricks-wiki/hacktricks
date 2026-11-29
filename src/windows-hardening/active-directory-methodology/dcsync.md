@@ -129,7 +129,7 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - Security Event ID 4670 (Πρέπει να είναι ενεργοποιημένη η πολιτική ελέγχου για το αντικείμενο) – Άλλαξαν τα δικαιώματα σε ένα αντικείμενο
 - AD ACL Scanner - Δημιουργήστε και συγκρίνετε αναφορές ACL. [https://github.com/canix1/ADACLScanner](https://github.com/canix1/ADACLScanner)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Αρχείο αλλαγών του Impacket](https://github.com/fortra/impacket/blob/master/ChangeLog.md)
 - [2] [DirSync: Αξιοποίηση των Replication Get-Changes και Get-Changes-In-Filtered-Set](https://simondotsh.com/infosec/2022/07/11/dirsync.html)

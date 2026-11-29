@@ -60,7 +60,7 @@ rg -n 'native_decide|decide\s+\+native|bv_decide|sorry|axiom' .
 
 Το `lean4checker` παρέχει χρήσιμη άμυνα σε βάθος, αλλά εμπιστεύεται τη δομική ορθότητα των αρχείων `.olean`, ενώ η εκτέλεση μη έμπιστου Lean meta-code μπορεί από μόνη της να θέσει σε κίνδυνο το περιβάλλον ελέγχου. Για αποδείξεις υψηλού κινδύνου, το comparator εξάγει την απόδειξη εκτός του sandbox, ελέγχει τη δήλωση σε σχέση με την έμπιστη πρόκληση και μπορεί να την επαναλάβει μέσω ελεγκτών που έχουν υλοποιηθεί ανεξάρτητα· η ποικιλομορφία υλοποιήσεων μειώνει την πιθανότητα ένα ελάττωμα στον ίδιο compiler, runtime ή kernel να επικυρώσει το ίδιο ψευδές αποτέλεσμα παντού.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [`String.Pos.Raw.extract` ασυμφωνία μοντέλου/runtime και use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Διόρθωση της ασυμφωνίας μοντέλου/runtime του `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

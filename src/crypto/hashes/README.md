@@ -190,7 +190,7 @@ tag = mac.result_with_customizer(b"example:v1:request-mac")
 
 Η χρήση ενός secret που ανακτήθηκε σε διαφορετικό λογαριασμό απαιτεί επίσης αποδεικτικά στοιχεία ότι το εκτεθειμένο hash δημιουργήθηκε με το **ίδιο** secret και transform, καθώς και ξεχωριστό credential ή login path. Ένα helper κατακερματισμού που εκτελείται ως root πρέπει να εξετάζεται ως oracle μόνο αν ο χρήστης με χαμηλότερα προνόμια μπορεί να το καλέσει βάσει της ισχύουσας πολιτικής· η παθητική αναγνώριση του host δεν χρειάζεται να το καλέσει ή να υποβάλει επιλεγμένους κωδικούς πρόσβασης.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [SkullSecurity - Όσα πρέπει να γνωρίζετε για τις επιθέσεις επέκτασης μήκους hash](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Ο κώδικας αυθεντικοποίησης μηνυμάτων keyed-hash](https://csrc.nist.gov/pubs/fips/198-1/final)

@@ -296,7 +296,7 @@ homograph-attacks.md
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Διόρθωση του Click: Αποτροπή του διανύσματος επίθεσης ClickFix](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [PoC Pastejacking – GitHub](https://github.com/dxa4481/Pastejacking)

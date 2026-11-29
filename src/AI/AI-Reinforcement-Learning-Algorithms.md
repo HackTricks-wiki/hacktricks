@@ -113,7 +113,7 @@ policy.update(buffer)  # standard PPO/SAC update
 - Διατήρησε ένα *canary* trigger set: hold-out episodes που περιέχουν συνθετικά σπάνια states/tokens· εκτέλεσε την trained policy για να δεις αν η συμπεριφορά αποκλίνει.
 - Κατά τη διάρκεια του decentralized training, επαλήθευσε ανεξάρτητα κάθε shared policy μέσω rollouts σε randomized environments πριν από το aggregation.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)

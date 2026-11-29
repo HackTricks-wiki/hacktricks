@@ -35,7 +35,7 @@ sudo fs_usage -w -f filesystem "$PID" | rg -i 'update|latest|\.ya?ml|\.zip|\.dmg
 - διαχωρίζει την παραγωγή από τα μη παραγωγικά περιβάλλοντα μέσω διαφορετικών κλειδιών/καναλιών ή αυθεντικοποιημένων δεδομένων πολιτικής διάθεσης· και
 - εγκαθιστά το ήδη επαληθευμένο ανοιχτό αρχείο (ή ένα ισοδύναμο αμετάβλητο handle/αντικείμενο), αντί να επιλύει ξανά την ίδια διαδρομή.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Υλοποίηση αναφοράς Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Σχεδιάζοντας έναν ασφαλή μηχανισμό αυτόματης ενημέρωσης για Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

@@ -659,7 +659,7 @@ Payment denial, compliance review ή wallet που τίθεται offline δεν
 6. Δοκίμασε backup/recovery και deliberate audit disclosure.
 7. Κράτησε τα απαιτούμενα source, ownership, tax, sanctions και engagement records accurate αλλά access-controlled.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Observations on data collection by large payment platforms](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

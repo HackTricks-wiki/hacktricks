@@ -106,7 +106,7 @@ corr = np.corrcoef(leakage_model(k), traces[:,sample])
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση ChipWhisperer](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Εργασία για την επίθεση Hertzbleed](https://www.hertzbleed.com/)

@@ -1084,7 +1084,7 @@ ldap-signing-and-channel-binding.md
   - **Impersonation εισιτηρίων**: Η χρήση κλειδιών **aes** για τη δημιουργία εισιτηρίων βοηθά στην αποφυγή ανίχνευσης, καθώς δεν γίνεται υποβάθμιση σε NTLM.
   - **Επιθέσεις DCSync**: Συνιστάται η εκτέλεσή τους από υπολογιστή που δεν είναι Domain Controller για την αποφυγή ανίχνευσης από το ATA, καθώς η απευθείας εκτέλεση από Domain Controller θα προκαλέσει ειδοποιήσεις.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Οδηγός επίθεσης σε σχέσεις εμπιστοσύνης τομέων](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Πλαστογράφηση σχέσεων εμπιστοσύνης για deception στο Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

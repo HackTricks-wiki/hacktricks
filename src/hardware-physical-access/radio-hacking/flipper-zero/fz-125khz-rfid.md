@@ -45,7 +45,7 @@
 
 Μετά την ανάγνωση ενός tag ή τη μη αυτόματη εισαγωγή του ID του, το Flipper Zero μπορεί να εξομοιώσει το αποθηκευμένο διαπιστευτήριο. Για υποστηριζόμενα εγγράψιμα tags, μπορεί επίσης να εγγράψει τα αποθηκευμένα δεδομένα σε συμβατή κάρτα.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Flipper Zero: Μια βουτιά στα πρωτόκολλα RFID](https://blog.flipperzero.one/rfid/)
 

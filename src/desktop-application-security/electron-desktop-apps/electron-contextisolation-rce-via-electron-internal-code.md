@@ -58,7 +58,7 @@ Exploit:
 
 <figure><img src="../../images/image (89).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση Electron - Απομόνωση context](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [2] [Electron: Κατάχρηση της έλλειψης απομόνωσης context - CureCon](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=41)

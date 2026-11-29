@@ -141,7 +141,7 @@ ad ntqsi off
 
 Αυτές οι λειτουργίες αλλάζουν την κατάσταση της διεργασίας και του kernel. Ένα crash, ένα παρωχημένο inline hook, ένα λανθασμένο offset δομής ή μια ημιτελής επαναφορά patch μπορεί να αποσταθεροποιήσει την VM· γι’ αυτό είναι υποχρεωτικά τα snapshots και ένα απομονωμένο περιβάλλον δοκιμών με υπογραφή.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Αποθετήριο KernelFlirt και κύρια τεκμηρίωση](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Αναφορά κονσόλας KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

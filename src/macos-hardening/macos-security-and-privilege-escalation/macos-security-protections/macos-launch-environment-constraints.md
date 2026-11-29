@@ -185,7 +185,7 @@ struct trust_cache_entry2 {
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Objective by the Sea #OBTS v6.0 Day 2 (Ζωντανή μετάδοση)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: Παράκαμψη των Launch Constraints στο macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

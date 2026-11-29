@@ -124,7 +124,7 @@ attacker-controlled source
 
 Για τις κάρτες agent A2A, τις ροές εργασιών και την επιφάνεια επίθεσής τους, δείτε το [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [OWASP Top 10 για Agentic Applications του 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [Ο οδηγός του hacker για την επίθεση σε AI agents](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

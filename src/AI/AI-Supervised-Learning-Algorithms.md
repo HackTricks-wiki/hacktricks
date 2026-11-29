@@ -979,7 +979,7 @@ ROC AUC  : 0.992
 
 Οι προσεγγίσεις neural-network που περιγράφονται στη [σελίδα deep-learning](AI-Deep-Learning.md) μπορούν να συμπληρώσουν αυτά τα κλασικά models για intrusion detection, όταν το dataset και το compute budget δικαιολογούν την πρόσθετη πολυπλοκότητα.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [AI και Machine Learning στην Κυβερνοασφάλεια - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regression, Επεξήγηση - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

@@ -168,7 +168,7 @@ INFO:Slither-Mutate:[CR] Line 33: 'cmdsToExecute.last().value = _cmd.value' ==> 
 - Χρησιμοποιήστε εκστρατείες δύο φάσεων ή ανά στόχο, ώστε να διατηρήσετε διαχειρίσιμο τον χρόνο εκτέλεσης.
 - Επαναλάβετε μέχρι να εξουδετερωθούν όλοι οι mutants ή να αιτιολογηθούν με σχόλια και σκεπτικό.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Mutation testing for the agentic era](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Use mutation testing to find the bugs your tests don't catch (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

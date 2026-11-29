@@ -201,7 +201,7 @@ data-size     = distance + 3 = 0x102fee27
 - Αν ο στόχος χρησιμοποιεί ενημερώσεις dual-slot / A/B, εξετάστε τις τεχνικές anti-rollback και slot-desync στην [επισκόπηση ανάλυσης firmware](README.md), ώστε να μην παραβλέψετε κενά εμπιστοσύνης που αφορούν μόνο το updater, έξω από τον ίδιο τον bootloader.
 - Αν το userland παρέχει `fw_printenv/fw_setenv`, επιβεβαιώστε ότι το `/etc/fw_env.config` αντιστοιχεί στην πραγματική αποθήκευση env. Οι εσφαλμένες μετατοπίσεις επιτρέπουν την ανάγνωση/εγγραφή σε λάθος περιοχή MTD.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Μεθοδολογία δοκιμών ασφάλειας firmware](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [Εντοπισμός του LogoFAIL: Οι κίνδυνοι της ανάλυσης εικόνων κατά την εκκίνηση του συστήματος](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

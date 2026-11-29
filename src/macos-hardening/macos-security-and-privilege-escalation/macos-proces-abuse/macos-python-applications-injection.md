@@ -69,7 +69,7 @@ ls -la /tmp/py-bp-executed
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Hacking με Μεταβλητές Περιβάλλοντος - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — Hook ρύθμισης παραμέτρων ειδικό για το site](https://docs.python.org/3/library/site.html)

@@ -44,7 +44,7 @@ aircrack-ng -w pwds-file.txt -b <BSSID> file.pcap
 
 Για αποκρυπτογράφηση TLS στο application layer μετά την ανάκτηση της κίνησης Wi-Fi, δείτε τα [κόλπα του Wireshark](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Οδηγός χρήσης του Wireshark: Κίνηση WLAN](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

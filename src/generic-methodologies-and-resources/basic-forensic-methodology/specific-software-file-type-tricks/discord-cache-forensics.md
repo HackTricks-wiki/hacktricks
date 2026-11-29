@@ -88,7 +88,7 @@ python discord_forensic_suite_cli `
 - Αντιμετωπίστε τα webhook URLs που εξήχθησαν ως διαπιστευτήρια. Μην τα χρησιμοποιείτε απλώς για να ελέγξετε αν είναι ενεργά· διαφυλάξτε τα με ασφάλεια, συντονίστε την ανάκληση ή την αλλαγή τους και χρησιμοποιήστε σχετικά network telemetry για retro-hunting.<sup>[[7]](#references)</sup>
 - Η διαγραφή από την πλευρά του server δεν εγγυάται ότι έχουν καταστραφεί τα τοπικά cached bytes. Αν είναι δυνατή η απόκτηση, συλλέξτε ολόκληρο τον κατάλογο `Cache` και τις σχετικές γειτονικές cache (`Code Cache`, `GPUCache`) πριν από την εκκαθάριση ή την αναδημιουργία της cache.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Discord Forensic Suite (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord Forensic Suite CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

@@ -192,7 +192,7 @@ Chris Poore - Assured Information Security, Inc. - poorec@ainfosec.com
 
 Ιδιαίτερες ευχαριστίες στους Dr. Samuel Mantravadi και Joseph Reith για τη συνεισφορά τους σε αυτό το έργο.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [FISSURE - Το RF Framework (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [Άρθρο για το FISSURE (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)

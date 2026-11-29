@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - Η `pickle.loads()` **δεν** είναι ασφαλής· μην κάνετε ποτέ unpickle bytes που ελέγχονται από επιτιθέμενο.
 - Για πιο προχωρημένα offensive tricks, δείτε τα [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) και [Python deserializations](../../pentesting-web/deserialization/README.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση Python tarfile](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – Φίλτρο για το tarfile.extractall()](https://peps.python.org/pep-0706/)

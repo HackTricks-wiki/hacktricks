@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Μπορείτε να δημιουργήσετε ένα script για να κάνετε **fuzzing στους αναγνώστες καρτών**: αντιγράψτε τα δεδομένα μιας **έγκυρης κάρτας** και γράψτε απλώς ένα **Lua script** που **τυχαιοποιεί** ένα ή περισσότερα τυχαία **bytes** και ελέγχει αν ο **αναγνώστης καταρρέει** σε κάποια επανάληψη.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Proxmark3 wiki: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3 wiki: Κάρτες HF Magic](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

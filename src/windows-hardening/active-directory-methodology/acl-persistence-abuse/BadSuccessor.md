@@ -108,7 +108,7 @@ KRB5CCNAME=operator.ccache bloodyAD -d example.local --host dc.example.local -k 
 - [SharpSuccessor](https://github.com/logangoins/SharpSuccessor)
 - [Μονάδα `badsuccessor` του NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [HTB: Eighteen - Κατάχρηση dMSA μέσω BadSuccessor για Domain Admin (0xdf)](https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html)
 - [2] [Akamai - BadSuccessor: Κατάχρηση dMSA για κλιμάκωση προνομίων στο Active Directory](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)

@@ -18,7 +18,7 @@
 
 Για αρχική επιθεώρηση I/Q, δείτε την [ανάλυση ραδιοσημάτων](../hardware-hacking/radio.md). Για επιθεώρηση firmware και parser από την πλευρά της πλακέτας, δείτε την [ανάλυση firmware](../firmware-analysis/). Επιστρέψτε στην [επισκόπηση Radio Hacking](./) για άλλες διεπαφές.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Bisping et al. - Επιθέσεις έγχυσης ασύρματου σήματος σε δορυφορικά modem VSAT (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: Αποκάλυψη εγγενών ζητημάτων ασφάλειας στις τρέχουσες πρακτικές συστημάτων VSAT (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

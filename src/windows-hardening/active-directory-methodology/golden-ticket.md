@@ -88,7 +88,7 @@ diamond-ticket.md
 
 Άλλα μικρά tricks που μπορούν να εφαρμόσουν οι defenders είναι να **δημιουργούν alert για 4769 σε sensitive users**, όπως ο προεπιλεγμένος domain administrator account, και να δημιουργούν alert για **χρήση RC4 από το `krbtgt`** σε domains που κανονικά εκδίδουν AES tickets.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Kerberos (II): How to attack Kerberos?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Kerberos: Golden Tickets](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)

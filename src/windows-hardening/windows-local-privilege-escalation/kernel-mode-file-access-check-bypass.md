@@ -105,7 +105,7 @@ CreateProcessAsUserW(primary, L"C:\\Windows\\System32\\cmd.exe",
 - Αποφύγετε τις κλάσεις `File*BypassAccessCheck` για λειτουργίες που ξεκινούν από τον χρήστη. Αν ο εσωτερικός κώδικας τις χρειάζεται πραγματικά, περιορίστε αυτή τη διαδρομή με απόφαση εξουσιοδότησης ανεξάρτητη από τις ελεγχόμενες από τον χρήστη σημαίες πρόσβασης.
 - Εγκαταστήστε τις ενημερώσεις στα επηρεαζόμενα συστήματα. Η ευάλωτη επιφάνεια έχει σημασία όταν το Virtual Machine Platform φορτώνει το `storvsp.sys`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

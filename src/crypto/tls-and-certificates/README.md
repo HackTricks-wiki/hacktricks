@@ -56,7 +56,7 @@ openssl pkcs12 -in file.pfx -out out.pem
 
 Το Certificate Transparency παρέχει δημόσια ελέγξιμα αρχεία καταγραφής εκδοθέντων πιστοποιητικών.<sup>[[6]](#references)</sup> Αναζητήστε ένα domain στο crt.sh κατά την εξουσιοδοτημένη ανακάλυψη στοιχείων ενεργητικού.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση OpenSSL - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [Τεκμηρίωση OpenSSL - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

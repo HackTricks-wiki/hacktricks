@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Το αποτέλεσμα παραμένει μια αραιή παρατήρηση, όχι ένα πλήρες chip dump.<sup>[[5]](#references)[[6]](#references)</sup> Για να εξετάσετε ξεχωριστά τις εγγραφές, συσχετίστε την ενεργοποίηση εγγραφής `0x06`, τις αναγνώσεις κατάστασης `0x05`, τους κωδικούς λειτουργίας διαγραφής και τις εντολές προγραμματισμού σελίδας `0x02`. Τα δεδομένα προγραμματισμού σελίδας ακολουθούν τη διεύθυνση στο MOSI και δεν περιλαμβάνονται στην ανακατασκευή μόνο για ανάγνωση.<sup>[[5]](#references)</sup> Αναλύστε την εικόνα που προκύπτει με [ανάλυση firmware](../firmware-analysis/), διατηρώντας παράλληλα τις πληροφορίες κάλυψης ανάγνωσης.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Analog Devices — Εισαγωγή στη διεπαφή SPI](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [Εγχειρίδιο flashrom — Προγραμματιστής CH341A SPI και επιλογές ανάγνωσης/εγγραφής](https://flashrom.org/classic_cli_manpage.html)

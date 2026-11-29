@@ -134,7 +134,7 @@ ble.write <MAC> <UUID> <HEX_DATA>
 - Δοκιμάσετε μικρά payloads πριν τα γράψετε στο flash
 - Ανακτήσετε με ασφάλεια function pointers, strings και descriptor tables
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Pwnd Blaster: Παραβίαση του PC σας μέσω των ηχείων του χωρίς καν να το αγγίξετε](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

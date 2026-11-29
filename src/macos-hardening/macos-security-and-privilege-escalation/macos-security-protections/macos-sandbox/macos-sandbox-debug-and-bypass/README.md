@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Ακόμα και αν παρακαμφθεί το Sandbox, το TCC** θα ρωτήσει τον χρήστη αν θέλει να επιτρέψει στη διεργασία να διαβάσει αρχεία από την επιφάνεια εργασίας
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Jonathan Levin - Το Apple Sandbox: Βαθύτερα στον βούρκο (διαφάνειες HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Διαφυγή από το Mac App Store Sandbox](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

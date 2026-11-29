@@ -854,7 +854,7 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - Νήματα που δημιουργούνται από proxy DLL και καλούν αμέσως `LoadLibrary` για ένα δεύτερο DLL με αποκρυπτογραφημένο όνομα.
 - Proxy DLL που εξάγουν όλες τις συναρτήσεις και τοποθετούνται δίπλα σε εκτελέσιμα αρχεία προμηθευτών, μέσα σε εγγράψιμους καταλόγους staging, όπως `ProgramData`, `%TEMP%` ή διαδρομές αποσυμπιεσμένων αρχείων.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Red Canary – Πληροφορίες από τις υπηρεσίες πληροφοριών: Ιανουάριος 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - Κλιμάκωση προνομίων μέσω του TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: Εάν η **διεργασία που δημιούργησε το persistence τερματιστεί αμέσως μετά**, ο daemon προσπαθεί να **λάβει πληροφορίες** για αυτήν, **αποτυγχάνει** και **δεν μπορεί να στείλει το event** που υποδεικνύει ότι ένα νέο item παραμένει persistent.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [OBTS v6.0: «Απομυθοποίηση (και παράκαμψη) της διαχείρισης εργασιών παρασκηνίου του macOS» - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Νέο εργαλείο (για developers): «DumpBTM» - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

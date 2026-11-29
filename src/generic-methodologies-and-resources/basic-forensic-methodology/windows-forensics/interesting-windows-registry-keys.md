@@ -86,7 +86,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Φύλλο αναφοράς ψηφιακής εγκληματολογίας Windows Registry 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [Ψηφιακή εγκληματολογία συσκευών USB στα Windows 10 και 11 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

@@ -140,7 +140,7 @@ Rubeus.exe s4u /ticket:interrealm_tgt.kirbi /impersonate:EXTERNAL\Administrator 
 
 Οι ενημερώσεις επικύρωσης υπογραφής PAC για τα **CVE-2024-26248**/**CVE-2024-29056** προσθέτουν υποχρεωτική υπογραφή στα inter-forest tickets. Σε **Compatibility mode**, τα forged inter-realm PAC/SIDHistory/S4U paths μπορούν ακόμη να λειτουργούν σε μη ενημερωμένους DCs. Σε **Enforcement mode**, τα unsigned ή τροποποιημένα δεδομένα PAC που διασχίζουν ένα forest trust απορρίπτονται, εκτός αν διαθέτετε επίσης το trust key του target forest. Οι registry overrides (`PacSignatureValidationLevel`, `CrossDomainFilteringLevel`) μπορούν να το αποδυναμώσουν όσο παραμένουν διαθέσιμες.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Microsoft KB5037754 – Αλλαγές στην επικύρωση PAC για τα CVE-2024-26248 & CVE-2024-29056](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [Προδιαγραφή MS-PAC – Λεπτομέρειες για SID filtering & claims transformation](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

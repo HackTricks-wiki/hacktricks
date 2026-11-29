@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 Αυτό είναι ιδιαίτερα χρήσιμο όταν τα τοπικά αρχεία είναι μόνο για ανάγνωση, αλλά το Logstash είναι ήδη καταχωρισμένο ώστε να ανακτά pipelines απομακρυσμένα.<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Έγγραφα Elastic: Επαναφόρτωση του αρχείου διαμόρφωσης](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Έγγραφα Elastic: Διαμόρφωση κεντρικής διαχείρισης pipelines](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

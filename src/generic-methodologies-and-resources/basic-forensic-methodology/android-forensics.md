@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 Το LiME μπορεί εναλλακτικά να γράψει στον αποθηκευτικό χώρο της συσκευής με `path=/sdcard/ram.lime`, αλλά αυτό μεταβάλλει τον αποθηκευτικό χώρο της συσκευής και απαιτεί αρκετό ελεύθερο χώρο. Καταγράψτε αυτή την παρενέργεια και υπολογίστε το hash του αποκτηθέντος image.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [NIST SP 800-101 Rev. 1 - Κατευθυντήριες γραμμές για την εγκληματολογική εξέταση κινητών συσκευών](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Επιθέσεις Smudge στις οθόνες αφής smartphone](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

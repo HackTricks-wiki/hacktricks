@@ -40,7 +40,7 @@ for (uint8_t *cursor = sectionStart;
 
 Στις δοκιμές του συγγραφέα, μια εικόνα που φορτώνεται ανακλαστικά δεν εμφανίζεται στο `dyld_all_image_infos`. Αντίθετα, οι ανώνυμες εκτελέσιμες αντιστοιχίσεις μνήμης της μπορεί να εμφανίζονται ως ανώνυμες περιοχές `dylib` στο `vmmap`, ενώ τα δειγματοληπτημένα frames μπορεί να εμφανίζονται ως `<unknown binary>`. Αυτά αποτελούν ενδείξεις για την επιθεώρηση και όχι αξιόπιστη απόδοση σε αυτόν τον loader, ενώ η πρόσβαση στις πληροφορίες task μιας άλλης διεργασίας περιορίζεται από entitlements. Δείτε το [macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md) για τους περιορισμούς πρόσβασης σε διεργασίες.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [LLVM JIT, Objective-C και Swift στο macOS: συλλογή γνώσεων](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [Επαναφορά της ανακλαστικής φόρτωσης κώδικα στο macOS (Μέρος I)](https://objective-see.org/blog/blog_0x7C.html)

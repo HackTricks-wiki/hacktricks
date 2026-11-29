@@ -451,7 +451,7 @@ int main() {
 - `guarded_close_np`: Κλείνει το
 - `change_fdguard_np`: Αλλάζει τα guard flags ενός descriptor (ακόμη και αφαιρώντας την προστασία του guard)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [POSIX.1-2024 — Βασικοί ορισμοί, Κεφ. 4 (Δικαιώματα πρόσβασης αρχείων, προστασία καταλόγων, επίλυση ονομάτων διαδρομών)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` man page](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

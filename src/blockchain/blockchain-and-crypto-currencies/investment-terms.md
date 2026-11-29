@@ -65,7 +65,7 @@
 * **Συμβόλαια μελλοντικής εκπλήρωσης:** Το κέρδος ή η ζημία βασίζεται στη διαφορά μεταξύ της αγοραίας τιμής κατά τη λήξη και της συμφωνημένης τιμής του συμβολαίου.
 * **Options:** Ο αγοραστής κερδίζει όταν η αγορά κινηθεί ευνοϊκά πέρα από την τιμή άσκησης, κατά ποσό μεγαλύτερο από το premium που κατέβαλε. Ο πωλητής κερδίζει κρατώντας το premium αν το option δεν ασκηθεί.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [CFTC - Ο οικονομικός σκοπός των αγορών συμβολαίων μελλοντικής εκπλήρωσης](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Βασικά στοιχεία της αγοράς συμβολαίων μελλοντικής εκπλήρωσης](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

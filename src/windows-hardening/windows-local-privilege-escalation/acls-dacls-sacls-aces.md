@@ -145,7 +145,7 @@
 | 30          | Γενική πρόσβαση Write                      | Όλα όσα απαιτούνται για την εγγραφή σε ένα αρχείο   |
 | 31          | Γενική πρόσβαση Read                       | Όλα όσα απαιτούνται για την ανάγνωση ενός αρχείου       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Πώς χρησιμοποιεί το σύστημα τις ACLs - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL και ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

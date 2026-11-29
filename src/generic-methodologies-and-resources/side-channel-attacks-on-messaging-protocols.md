@@ -131,7 +131,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Careless Whisper: Εκμετάλλευση σιωπηλών αποδείξεων παράδοσης για την παρακολούθηση χρηστών σε mobile instant messengers](https://arxiv.org/html/2411.11194v4)
 - [2] [Hope of Delivery: Εξαγωγή τοποθεσιών χρηστών από mobile instant messengers](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

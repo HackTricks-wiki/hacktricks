@@ -50,7 +50,7 @@ mww 0xe0041000 0x0000191E     ;# ETM_CR: leave programming mode
 
 Ξεχωριστά, το firmware μπορεί να αντιστοιχίσει ξανά το pad SWO σε άλλο peripheral. Στο παράδειγμα, η ρύθμιση alternate-function του GPIO άλλαξε το PB3 σε I2C2 SDA, οπότε καμία ρύθμιση decoder δεν μπορούσε να επαναφέρει την ιχνηλάτηση σε αυτό το καλώδιο. Εντοπίστε στο firmware την αντίστοιχη αρχικοποίηση GPIO και, στη συνέχεια, είτε αντικαταστήστε τα σημεία κλήσης της με Thumb NOPs ίδιου μεγέθους (`0xBF00` ανά halfword) είτε σταματήστε τον πυρήνα και επαναφέρετε μέσω SWD τη διαμόρφωση pin που είναι συμβατή με την ιχνηλάτηση. Και οι δύο προσεγγίσεις μπορούν να απενεργοποιήσουν το peripheral που εκτοπίζεται· μια επαναφορά κατά την εκτέλεση μπορεί επίσης να αντικατασταθεί ξανά από το firmware. Όταν επαναφέρετε το pin κατά την εκτέλεση, ορίστε τον διαιρέτη SWO σύμφωνα με το τρέχον HCLK.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Ακολουθώντας τις εντολές: Ζωντανή ιχνηλάτηση ARM με ETM, ITM και TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: Διαμόρφωση STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

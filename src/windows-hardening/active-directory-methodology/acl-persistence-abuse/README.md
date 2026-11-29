@@ -449,7 +449,7 @@ rlwrap -cAr nc -lnvp 443
 - Μετά τη χρήση, επαναφέρετε το αρχικό περιεχόμενο και τις χρονικές σημάνσεις.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Κατάχρηση ACL/ACE του Active Directory](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Προνομιούχοι λογαριασμοί και δικαιώματα token](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

@@ -30,7 +30,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Esolang, το wiki των εσωτερικών γλωσσών προγραμματισμού](https://esolangs.org/wiki/Main_Page)
 - [2] [Αρχικό writeup του Befuddled1 στο WolvCTF 2024](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

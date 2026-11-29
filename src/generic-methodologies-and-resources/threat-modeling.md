@@ -110,7 +110,7 @@
 
 Το Microsoft's Threat Modeling Tool είναι ένα δωρεάν downloadable εργαλείο για την ανάλυση software design. Η ροή εργασίας του δημιουργεί ένα διάγραμμα, εντοπίζει απειλές και υποστηρίζει mitigation και validation χρησιμοποιώντας την προσέγγιση STRIDE.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Cheat Sheet Μοντελοποίησης Απειλών](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Μοντελοποίηση Απειλών - Το Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

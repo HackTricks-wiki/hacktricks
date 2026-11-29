@@ -119,7 +119,7 @@ nc 10.10.11.78 4222 | head -1 | nc -lnvp 4222
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Το ADIDNS ξανά: WPAD, GQBL και άλλα](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [Πλαστογράφηση εγγραφών DNS μέσω κατάχρησης των dynamic updates DNS του DHCP](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

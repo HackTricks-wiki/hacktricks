@@ -210,7 +210,7 @@ Backtrace:
 
 <figure><img src="../../images/image (1166).png" alt="" width="563"><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [libdispatch — `src/queue.c` (υλοποίηση queue/thread-pool)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/queue.c)
 - [2] [libdispatch — `src/source.c` (dispatch sources)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/source.c)

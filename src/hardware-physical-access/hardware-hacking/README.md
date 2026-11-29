@@ -51,7 +51,7 @@
 
 Η διεπαφή χρησιμοποιεί το αμφίδρομο **SWDIO** για τα δεδομένα και το **SWCLK** για το ρολόι. Πολλές συσκευές υλοποιούν μια **Serial Wire/JTAG Debug Port (SWJ-DP)**, η οποία επιτρέπει την επιλογή μεταξύ SWD και JTAG σε κοινές ακίδες.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Ομάδα εργασίας IEEE 1149.1 — JTAG και boundary scan](https://sagroups.ieee.org/1149/1/)
 - [2] [Τεκμηρίωση JTAGulator](https://github.com/grandideastudio/jtagulator/wiki)

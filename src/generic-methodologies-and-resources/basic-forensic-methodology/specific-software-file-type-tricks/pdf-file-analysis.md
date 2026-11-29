@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **Αποκλείετε λειτουργίες που χρησιμοποιούνται σπάνια** – οι ρυθμίσεις «Enhanced Security» για επιχειρήσεις στο Reader επιτρέπουν την απενεργοποίηση JavaScript, πολυμέσων και απόδοσης 3D.
 5. **Εκπαίδευση χρηστών** – η κοινωνική μηχανική (παγίδες με τιμολόγια και βιογραφικά) εξακολουθεί να αποτελεί το αρχικό διάνυσμα επίθεσης· μάθετε στους εργαζομένους να προωθούν ύποπτα συνημμένα στην ομάδα IR.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Οδηγός πεδίου Forensics CTF](https://trailofbits.github.io/ctf/forensics/)
 - [2] [MalDoc in PDF – Παράκαμψη ανίχνευσης με ενσωμάτωση κακόβουλου αρχείου Word σε αρχείο PDF](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

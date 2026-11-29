@@ -276,7 +276,7 @@ curl 'https://read.amazon.com/renderer/render' \
 - Στο αναφερόμενο test των 920 σελίδων, αντιστοιχίστηκαν 361 μοναδικά glyphs (100%) με μέσο SSIM 0.9527.<sup>[[1]](#references)</sup>
 - Η αναφορά της πηγής περιγράφει το ανακατασκευασμένο EPUB ως σχεδόν μη διακρίσιμο από το πρωτότυπο.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Πώς αντέστρεψα το Kindle Web Obfuscation της Amazon επειδή η εφαρμογή τους ήταν χάλια (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – renderer από SVG σε PNG](https://cairosvg.org/)

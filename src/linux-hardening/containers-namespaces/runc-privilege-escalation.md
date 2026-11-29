@@ -47,7 +47,7 @@ runc run demo
 
 Ξεχωριστά, το [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) επηρέασε τις upstream εκδόσεις του `runc` από `1.0.0-rc93` έως `1.1.11`· η έκδοση `1.1.12` περιλαμβάνει τη διόρθωση upstream. Διαρροές file descriptors και ανεπαρκής επικύρωση του working directory μπορούσαν, σε ορισμένες ροές εργασίας `runc run` ή `runc exec`, να οδηγήσουν μια διεργασία container έξω από το root της. Οι αριθμοί των file descriptors εξαρτώνται από την κλήση, ενώ μια συμβολοσειρά έκδοσης δεν αποδεικνύει ότι είναι δυνατή η εκμετάλλευση, αν ένας προμηθευτής έχει κάνει backport τις διορθώσεις ή ο καλών δεν μπορεί να επηρεάσει μια προνομιούχα κλήση του runtime.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [runc: Εργαλείο CLI για την εκκίνηση και εκτέλεση containers](https://github.com/opencontainers/runc#using-runc)
 - [2] [Προδιαγραφή OCI Runtime: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

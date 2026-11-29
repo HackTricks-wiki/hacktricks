@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Αν το LDAP signing/channel binding είναι **απενεργοποιημένο** και μπορείτε να δημιουργήσετε machine account, εργαλεία όπως το **KrbRelayUp** μπορούν να κάνουν relay ένα coerced Kerberos auth στο LDAP, να ορίσουν το `msDS-AllowedToActOnBehalfOfOtherIdentity` για το machine account σας στο computer object του στόχου και να κάνουν αμέσως impersonate τον **Administrator** μέσω S4U από off-host.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Κουνώντας τον σκύλο: Κατάχρηση του Resource-Based Constrained Delegation για επίθεση στο Active Directory](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Μια ακόμη λέξη για το Delegation – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

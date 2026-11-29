@@ -201,7 +201,7 @@ sigdigger_20220308_170858Z_2560000_433500000_float32_iq.raw
 
 Μπορείτε να χρησιμοποιήσετε **την ίδια τεχνική με εκείνη του παραδείγματος AM** για να εξαγάγετε τα bits, αφού **διαπιστώσετε ότι το σήμα είναι διαμορφωμένο κατά συχνότητα** και βρείτε τον **ρυθμό συμβόλων**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [SigDigger - Δωρεάν αναλυτής ψηφιακών σημάτων για GNU/Linux και macOS](https://github.com/BatchDrake/SigDigger)
 

@@ -58,7 +58,7 @@ documents/README.md
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Γλωσσάριο NIST CSRC - Στεγανογραφία](https://csrc.nist.gov/glossary/term/steganography)
 

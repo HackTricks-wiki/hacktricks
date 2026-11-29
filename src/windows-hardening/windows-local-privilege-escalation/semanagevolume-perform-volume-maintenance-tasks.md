@@ -86,7 +86,7 @@ class R {
 - Για application secrets εκτός της διαδρομής CA-key, τα DPAPI ή DPAPI-NG μπορούν να διασφαλίσουν ότι η αντιγραφή ενός αρχείου δεδομένων δεν αρκεί, προστατεύοντάς το για έναν χρήστη, υπολογιστή, ομάδα ή άλλο εξουσιοδοτημένο principal. Αυτό δεν προστατεύει plaintext που είναι ήδη προσβάσιμο στο παραβιασμένο principal.<sup>[[4]](#references)</sup>
 - Διατηρείτε τα paths για uploads, προσωρινά αρχεία και εξαγωγή μη εκτελέσιμα και διαχωρισμένα (άμυνα στο web context που συχνά συνοδεύει αυτή την αλυσίδα post-exploitation).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Microsoft – Εκτέλεση εργασιών συντήρησης τόμου (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (χρήση του SeManageVolumePrivilege για ανάγνωση του CA key → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

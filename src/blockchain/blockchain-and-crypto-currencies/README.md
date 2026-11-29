@@ -342,7 +342,7 @@ defi-amm-hook-precision.md
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Απόδειξη συμμετοχής - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [Επεξήγηση δημόσιου και ιδιωτικού κλειδιού - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)

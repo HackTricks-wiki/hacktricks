@@ -113,7 +113,7 @@ docker exec -it <container-name> /bin/sh
 
 Πρόσφατα CVE σε runtime, όπως το `CVE-2024-21626` στο `runc`, τα race conditions στα mounts του BuildKit και τα σφάλματα ανάλυσης του containerd, ενισχύουν το ίδιο συμπέρασμα. Η έκδοση του runtime και το επίπεδο ενημερώσεων κώδικα αποτελούν μέρος του ορίου ασφαλείας και δεν είναι απλώς ασήμαντες λεπτομέρειες συντήρησης.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Διαφυγή από το Docker μέσω runC – Επεξήγηση του CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

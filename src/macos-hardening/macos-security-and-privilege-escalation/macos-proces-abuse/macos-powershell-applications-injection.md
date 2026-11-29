@@ -71,7 +71,7 @@ macos-.net-applications-injection.md
 
 Στα Windows, ο ορισμός της μεταβλητής περιβάλλοντος **`$Env:PSExecutionPolicyPreference`** (π.χ. σε `Bypass` ή `Unrestricted`) παρακάμπτει την ισχύουσα Execution Policy για τη συγκεκριμένη διεργασία — αυτό ακριβώς γράφει το `Set-ExecutionPolicy -Scope Process`. Από μόνο του δεν εκτελεί κώδικα, αλλά καταργεί το προστατευτικό μέτρο «αποκλείονται τα unsigned scripts», το οποίο συχνά είναι ο κρίκος που λείπει για να εκτελεστεί πραγματικά ένα από τα παραπάνω primitives (ένα planted profile / module). Η Execution Policy αφορά μόνο τα Windows και δεν αποτέλεσε ποτέ security boundary.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Μεταβλητές περιβάλλοντος του PowerShell και διαδρομές XDG](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [Profiles του PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

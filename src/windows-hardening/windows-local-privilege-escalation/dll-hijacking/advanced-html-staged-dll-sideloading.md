@@ -117,7 +117,7 @@ pathlib.Path("stage.bin").write_bytes(blob)
 - Παρακολουθήστε **ανακατευθύνσεις C2** που επιστρέφουν payloads μόνο για ακριβή strings `User-Agent` και διαφορετικά ανακατευθύνουν σε νόμιμους ειδησεογραφικούς ή υγειονομικούς τομείς.
 - Παρακολουθήστε για **binaries Rclone** εκτός τοποθεσιών που διαχειρίζεται το IT, νέα αρχεία `rclone.conf` ή εργασίες συγχρονισμού από καταλόγους σταδιοποίησης όπως το `C:\Users\Public`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Ashen Lepus, συνδεόμενος με τη Hamas, στοχεύει διπλωματικές οντότητες στη Μέση Ανατολή με τη νέα σουίτα κακόβουλου λογισμικού AshTag](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Κρυμμένα ανάμεσα στα tags: Ενημερώσεις για τις τεχνικές αποφυγής εντοπισμού στο HTML smuggling](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

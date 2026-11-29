@@ -133,7 +133,7 @@ flipper-zero/fz-infrared.md
 * Εγκαταστήστε φίλτρα IR-cut ή ανιχνευτές συνεχούς κύματος γύρω από διαβαθμισμένους χώρους, ώστε να διακόπτετε τα οπτικά covert channels.
 * Παρακολουθείτε την ακεραιότητα του firmware σε κάμερες/συσκευές IoT που διαθέτουν ελεγχόμενα LED IR.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Ανάρτηση ιστολογίου Flipper Zero για το Infrared](https://blog.flipperzero.one/infrared/)
 - [2] [Επίθεση EvilScreen: Παραβίαση Smart TV μέσω μίμησης τηλεχειριστηρίου πολλαπλών καναλιών (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

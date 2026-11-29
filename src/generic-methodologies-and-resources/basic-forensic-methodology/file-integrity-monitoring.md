@@ -116,7 +116,7 @@ fsutil usn readdata C:\Windows\Temp\sample.bin
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Παρακολούθηση ακεραιότητας αρχείων με το osquery](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Tracing Linux: Μια περίπτωση χρήσης για την παρακολούθηση ακεραιότητας αρχείων (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

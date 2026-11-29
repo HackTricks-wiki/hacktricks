@@ -98,7 +98,7 @@ SendMessage(nppData._nppHandle, NPPM_GETPLUGINSCONFIGDIR, MAX_PATH, (LPARAM)cfg)
 - Καταγράψτε τα νόμιμα plugin ως baseline και διερευνήστε κάθε νέα DLL που εξάγει το κανονικό interface plugin του Notepad++ αλλά δημιουργεί επίσης shells, PowerShell ή network beacons.
 - Επιβάλετε την εγκατάσταση plugin αποκλειστικά μέσω του **Plugins Admin** και περιορίστε την εκτέλεση portable αντιγράφων από μη έμπιστες διαδρομές.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [TrustedSec - Notepad++ Plugins: Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ User Manual - Plugins](https://npp-user-manual.org/docs/plugins/)

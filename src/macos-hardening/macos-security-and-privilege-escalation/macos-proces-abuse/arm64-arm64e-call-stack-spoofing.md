@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Το αποτέλεσμα αποτελεί σημαντική αστοχία στα όρια εμπιστοσύνης για τις ανιχνεύσεις που βασίζονται στη στοίβα: μια αλυσίδα μπορεί να περιέχει μόνο PCs από αντιστοιχισμένα Apple frameworks, για τα οποία μπορούν να προσδιοριστούν σύμβολα, και παρ' όλα αυτά να μην αντιπροσωπεύει την πραγματική ροή ελέγχου. Επομένως, τα αποτελέσματα του unwind πρέπει να διασταυρώνονται με ανεξάρτητα στοιχεία σχετικά με την προέλευση της εκτελέσιμης μνήμης του thread και τις πραγματικές μεταβάσεις γύρω από το ευαίσθητο API, αντί να αντιμετωπίζονται ως ίχνος εκτέλεσης.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [MDSec - Εσωτερικά στοιχεία της στοίβας ARM64 και obfuscation σε Apple Silicon](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Ορισμοί κωδικοποίησης compact unwind του Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

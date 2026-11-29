@@ -155,7 +155,7 @@ target service
 | Disposable session ended | Το instance state έχει εξαφανιστεί· το approved evidence διατηρείται ξεχωριστά | Το persistence boundary απέτυχε |
 | Controller lookup exercised | Η activity αντιστοιχίζεται άμεσα σε engagement/operator | Η red-team accountability απέτυχε |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Apple Platform Security — Ασφάλεια του iCloud Private Relay](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

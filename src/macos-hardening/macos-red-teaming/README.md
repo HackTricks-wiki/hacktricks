@@ -274,7 +274,7 @@ macos-keychain.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Μαζεύοντας μήλα: Red Teaming περιβάλλοντος MacOS το 2021 - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Παρουσιάζουμε το MacHound: Μια λύση για επιθέσεις σε macOS Active Directory](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

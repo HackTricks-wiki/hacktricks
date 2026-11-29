@@ -69,7 +69,7 @@ y_super = C(h_hat)
 
 Τα MLP εικόνας καθιστούν τη σύνθεση χαρακτηριστικών ασυνήθιστα άμεση. Ένας transformer είναι δυσκολότερος, επειδή το attention πρέπει να συγκεντρώσει τις επιλεγμένες ενεργοποιήσεις χαρακτηριστικών στην ίδια residual stream· η εργασία δεν δείχνει πώς μπορεί να επιβληθεί αυτό για έναν συνδυασμό εκτός κατανομής. Επομένως, οι ισχυρισμοί σχετικά με τη χειραγώγηση κατευθύνσεων συμπεριφοράς ή άρνησης, φυσικών συστημάτων όρασης ή μοντέλων αιχμής παραμένουν υποθέσεις.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Wilkinson and Anley — Μια προκαταρκτική διερεύνηση ερμηνεύσιμων adversarial επιθέσεων μέσω παρεμβολής χαρακτηριστικών σε υπέρθεση (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Ερμηνεύσιμες adversarial επιθέσεις σε υπέρθεση](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

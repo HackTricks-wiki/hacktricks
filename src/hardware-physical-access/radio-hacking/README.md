@@ -16,7 +16,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Great Scott Gadgets - Ραδιόφωνο οριζόμενο από λογισμικό με HackRF](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

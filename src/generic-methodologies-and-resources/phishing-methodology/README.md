@@ -702,7 +702,7 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - Εκτελέστε crawlers με mobile-like fingerprints και ενεργοποιημένο JS, ώστε να αποκαλύπτεται το περιεχόμενο πίσω από περιορισμούς.
 - Δημιουργήστε ειδοποίηση για ύποπτες αποκρίσεις 500 που ακολουθούν `POST /detect` σε πρόσφατα καταχωρισμένα domains.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Δημιουργία παραλλαγών domain που χρησιμοποιούνται στο phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Εντοπισμός phishing: Εργαλεία και τεχνικές (0xPatrik)](https://0xpatrik.com/phishing-domains/)

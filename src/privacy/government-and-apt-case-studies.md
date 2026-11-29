@@ -127,7 +127,7 @@ valid accounts + native tools
 | Η infrastructure είναι shared και short-lived | China-nexus ORBs | ομαδοποιείτε behavior/topology και παρακολουθείτε τις αλλαγές ρόλων με την πάροδο του χρόνου |
 | Πολλοί αδύναμοι διαχωρισμοί συνδυάζονται | DPRK personas + VPN + crypto + OTC | συνδέστε identity, device, network, payment και physical evidence |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Volexity — Η επίθεση Nearest Neighbor](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Διακοπή του Moobot router botnet που ελεγχόταν από τη GRU](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

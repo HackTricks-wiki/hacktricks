@@ -98,6 +98,6 @@ anti-forensic-techniques.md
 file-integrity-monitoring.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 {{#include ../../banners/hacktricks-training.md}}

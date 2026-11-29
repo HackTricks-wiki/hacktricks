@@ -15,7 +15,7 @@
 
 Για firmware, εφαρμογές, βάσεις δεδομένων και άλλους πόρους που συντηρούνται από την κοινότητα, δείτε τη συλλογή Awesome Flipper Zero.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Flipper Zero - Επίσημη επισκόπηση προϊόντος](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

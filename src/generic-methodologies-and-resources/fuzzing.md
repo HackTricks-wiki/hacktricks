@@ -504,7 +504,7 @@ proof-assistant-formal-verification-security.md
 
 Εκτελέστε την εντολή από το **ίδιο package** και με τον **ίδιο στόχο `-fuzz`**, ώστε το gosentry να εντοπίσει τη σωστή αποθηκευμένη κατάσταση του campaign.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Fuzzing με μεταλλακτική γραμματική](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

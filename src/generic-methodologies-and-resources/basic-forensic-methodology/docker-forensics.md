@@ -94,7 +94,7 @@ for d in `find * -maxdepth 0 -type d`; do cd $d; tar -xf ./layer.tar; cd ..; don
 
 Όταν τα credentials του host, τα capabilities και η πολιτική LSM/ptrace το επιτρέπουν, ένας κατάλληλα προνομιούχος investigator του host μπορεί να **κάνει dump τη μνήμη των processes** και να αναζητήσει **credentials**, [**όπως ακριβώς στο ακόλουθο παράδειγμα**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Docker container diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

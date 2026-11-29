@@ -165,7 +165,7 @@ if status == errSecSuccess, let items = result as? [[String: Any]] {
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [#OBTS v5.0: "Παραβίαση της macOS Keychain με Lock Picking" - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

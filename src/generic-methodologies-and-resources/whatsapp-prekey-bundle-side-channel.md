@@ -23,7 +23,7 @@ go run .
 
 Κάθε ερώτημα καταναλώνει ένα one-time key, επομένως για ένα oracle που λειτουργεί διαρκώς απαιτείται ένας custom client ικανός να ανακτά prekey επανειλημμένα· το δημόσιο artifact παρουσιάζει μόνο χειροκίνητα ερωτήματα. Η διατήρηση του αποθέματος στο μηδέν μπορεί να κάνει άλλους χρήστες να δημιουργούν νέες συνεδρίες χωρίς one-time prekey. Αυτό μειώνει την forward secrecy για τα αρχικά μηνύματα μέχρι να γίνει ένα νέο βήμα ratchet, αλλά για την εκμετάλλευση καταγεγραμμένου ciphertext απαιτείται επιπλέον πρόσβαση στο ciphertext E2EE και μεταγενέστερη παραβίαση των σχετικών ιδιωτικών κλειδιών μακράς και μεσαίας διάρκειας. Οι ήδη ενεργές συνεδρίες δεν υποβαθμίζονται αυτόματα.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Prekey Pogo: Διερεύνηση ζητημάτων ασφάλειας και ιδιωτικότητας στον μηχανισμό χειραψίας του WhatsApp](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [Το πρωτόκολλο συμφωνίας κλειδιών X3DH](https://signal.org/docs/specifications/x3dh/)

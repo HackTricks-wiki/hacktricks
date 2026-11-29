@@ -138,7 +138,7 @@ run
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Είναι απλώς ένας εκτυπωτής… Τι θα μπορούσε να συμβεί στη χειρότερη περίπτωση;](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Πολυλειτουργικός εκτυπωτής Xerox Versalink C7025: ευπάθειες επίθεσης Pass-Back (διορθώθηκαν)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

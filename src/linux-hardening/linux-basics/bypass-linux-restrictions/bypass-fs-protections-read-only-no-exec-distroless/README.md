@@ -117,7 +117,7 @@ ddexec.md
 
 Μπορείτε να βρείτε **παραδείγματα** εκμετάλλευσης ευπαθειών RCE για την απόκτηση **reverse shells** μέσω γλωσσών scripting και την εκτέλεση binaries από τη μνήμη στο [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [DEF CON 31 - Εξερεύνηση χειρισμού μνήμης Linux για απόκρυψη και αποφυγή εντοπισμού](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Αόρατες εισβολές με DDexec-ng & dlopen() στη μνήμη - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

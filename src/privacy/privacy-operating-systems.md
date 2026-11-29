@@ -73,7 +73,7 @@ disp-untrusted       links and document rendering
 - Διατηρείτε κρυπτογραφημένα offline backups των seeds/keys και δοκιμάζετε την αποκατάσταση σε isolated environment.
 - Ανακατασκευάζετε ένα compartment μετά από υποψία compromise· η αλλαγή του egress IP δεν επαρκεί.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Tails — Προειδοποιήσεις: Το Tails είναι ασφαλές, αλλά όχι μαγικό](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Σύνδεση σε δίκτυο μέσω captive portal](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

@@ -334,7 +334,7 @@ docker cp himitsu_core:/var/work/safeLauncher .
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Sophos X-Ops – AuKill: Ένας οπλισμένος ευάλωτος driver για την απενεργοποίηση του EDR (Μάρτιος 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Επιδιόρθωση του EtwEventWrite για stealth: Ανίχνευση και hunting (Ιούνιος 2024)](https://redcanary.com/blog/etw-patching-detection)

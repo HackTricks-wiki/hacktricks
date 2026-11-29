@@ -126,7 +126,7 @@
 - [ ] Τα απαιτούμενα identity, tax, sanctions, source και organizational records παραμένουν ακριβή.
 - [ ] Ένα μικρό end-to-end test, συμπεριλαμβανομένων recovery και audit proof, ολοκληρώθηκε με επιτυχία.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Ενοποιημένες διευθύνσεις](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

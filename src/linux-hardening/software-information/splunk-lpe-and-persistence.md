@@ -156,7 +156,7 @@ High-level flow:<sup>[[3]](#references)[[4]](#references)</sup>
 ```
 Αν το Splunk εκτελείται με υπερβολικά πολλά δικαιώματα ή αν ο χρήστης `splunk` έχει πρόσβαση σε επικίνδυνα scripts, εγγράψιμα service units ή κακούς κανόνες `sudo`, αυτό δημιουργεί μια καθαρή αλυσίδα **LPE**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Κατάχρηση Splunk Forwarders για RCE και Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Προσοχή στο TraitorWare: Χρήση του Splunk για Persistence](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

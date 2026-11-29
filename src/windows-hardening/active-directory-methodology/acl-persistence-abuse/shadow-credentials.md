@@ -61,7 +61,7 @@ python3 pywhisker.py -d "domain.local" -u "user1" -p "complexpassword" --target 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Shadow Credentials: Κατάχρηση του Key Trust Account Mapping για takeover λογαριασμού](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - Εργαλείο για takeover λογαριασμών AD μέσω χειρισμού του msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

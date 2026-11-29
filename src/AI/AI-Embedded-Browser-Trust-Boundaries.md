@@ -54,7 +54,7 @@ new Worker(URL.createObjectURL(blob));
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [EMBRACE: Τεχνική επισκόπηση των ενσωματωμένων browsers σε desktop AI assistants](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Hacking πέντε AI assistants με ενσωματωμένους browsers](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

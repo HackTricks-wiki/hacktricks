@@ -209,7 +209,7 @@ open 'applescript://com.apple.scripteditor?action=new&script=display%20dialog%20
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Objective-See - Απομακρυσμένη εκμετάλλευση Mac μέσω προσαρμοσμένων URL schemes](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Παράκαμψη της πύλης: Μια πιο προσεκτική ματιά στα ελαττώματα του Gatekeeper στο macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

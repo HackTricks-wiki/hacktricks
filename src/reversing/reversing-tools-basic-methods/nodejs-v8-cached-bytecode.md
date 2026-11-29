@@ -95,7 +95,7 @@ root_shift = intersection(candidate_sets)
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Σπάζοντας τη σφραγίδα: Στατική αποσυσκότιση του μεταγλωττισμένου bytecode V8 του JSCeal](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

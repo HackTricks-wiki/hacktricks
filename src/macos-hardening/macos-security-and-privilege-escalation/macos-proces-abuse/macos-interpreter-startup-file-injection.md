@@ -168,7 +168,7 @@ ERL_AFLAGS="-noshell -eval 'file:write_file(\"/tmp/erl-aflags-executed\", <<\"ok
 
 Σε αντίθεση με τις περισσότερες τεχνικές που βασίζονται σε αρχεία, το payload του `-eval` δεν χρειάζεται αρχείο ελεγχόμενο από τον επιτιθέμενο. Ένα έμπιστο wrapper πρέπει να καθαρίζει και τις τρεις μεταβλητές flags της Erlang (και την `ELIXIR_ERL_OPTIONS` για το Elixir) πριν από την εκκίνηση του runtime· μην επιχειρείτε να επιτρέψετε μεμονωμένες VM flags, εκτός αν κατανοείτε πλήρως τον parser και τη σειρά τους.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Αρχείο ρυθμίσεων PHP](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

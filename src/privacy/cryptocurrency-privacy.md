@@ -129,7 +129,7 @@
 
 Για Bitcoin Silent Payments, fully shielded Zcash, GNU Taler, federated Chaumian e-cash και BOLT 12, συνεχίστε στο [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Bitcoin.org — Προστατέψτε το απόρρητό σας](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Λειτουργίες απορρήτου](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

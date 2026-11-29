@@ -138,7 +138,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 
 Η αυθεντικοποίηση σε αυτούς τους servers μπορεί επίσης να γίνεται πολύ αργά. Στον Python FastAPI server του Chroma (1.0.0 έως τουλάχιστον 1.5.8, CVE-2026-45829), το route δημιουργίας συλλογής δημιουργούσε το embedding function που παρείχε ο client πριν από τον έλεγχο αυθεντικοποίησης. Μια διαμόρφωση που αναφερόταν σε ένα μοντέλο Hugging Face ελεγχόμενο από τον attacker, με `trust_remote_code: true`, εκτελούσε τον κώδικα του attacker ακόμη κι όταν το αίτημα απορριπτόταν. Το Rust frontend δεν επηρεαζόταν.<sup>[[32]](#references)</sup> Όταν ένα αίτημα περιλαμβάνει διαμόρφωση μοντέλου ή plugin, δοκιμάστε το χωρίς διαπιστευτήρια και παρακολουθήστε αν γίνεται outbound fetch προς το model repository σας.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Συχνές ερωτήσεις για το Ollama](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Τεκμηρίωση API του Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md)

@@ -54,7 +54,7 @@ qpdf --qdf --object-streams=disable file.pdf out.pdf
 - `word/_rels/` για εξωτερικές σχέσεις
 - ενσωματωμένα μέσα στο `word/media/`
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Εγχειρίδιο του Poppler pdfdetach](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [Τεκμηρίωση του qpdf - λειτουργία QDF και ροές αντικειμένων](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

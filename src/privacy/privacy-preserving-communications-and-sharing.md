@@ -177,7 +177,7 @@ pdfinfo ./clean/report.pdf
 - [ ] Το recovery λειτουργεί χωρίς bridging unrelated identities.
 - [ ] Τα logs, το history και τα temporary share services έχουν κανόνα shutdown/retention.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Signal — Απόρρητο αριθμού τηλεφώνου και usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

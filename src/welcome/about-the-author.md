@@ -10,7 +10,7 @@
 
 Το HackTricks προσφέρει επίσης στους ερευνητές έναν χώρο για να μοιράζονται νέα ευρήματα, βοηθώντας τους αναγνώστες να παραμένουν ενημερωμένοι για τις σύγχρονες τεχνικές ασφάλειας.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [HackTricks-wiki/hacktricks — Repository του GitHub](https://github.com/HackTricks-wiki/hacktricks)
 

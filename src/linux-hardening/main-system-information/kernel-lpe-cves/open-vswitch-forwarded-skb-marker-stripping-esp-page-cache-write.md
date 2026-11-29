@@ -123,7 +123,7 @@ install esp6 /bin/false
 
 Μια ανθεκτική διόρθωση πρέπει να καλύπτει όλες τις διαδρομές μέσω των οποίων μπορεί να επιβιώσει το skb —συμπεριλαμβανομένων της συνέχισης action και της επανακυκλοφορίας— και να λαμβάνει υπόψη ότι τα clones μοιράζονται το `skb_shinfo()`. Από την πλευρά του consumer, η αποτυχία authentication δεν αναιρεί τις εγγραφές plaintext που έχουν ήδη πραγματοποιηθεί από έναν in-place μετασχηματισμό AEAD. Επομένως, οι έλεγχοι για foreign storage πρέπει να γίνονται πριν αρχίσει η αποκρυπτογράφηση.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Σειρά διορθώσεων της Doyensec για το netdev: net: να μην αφαιρούνται οι δείκτες frag zerocopy από ένα προωθημένο skb](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Η αφαίρεση δεικτών από προωθημένο SKB του Open vSwitch επιτρέπει ντετερμινιστικό ESP Page-Cache LPE](https://blog.doyensec.com/2026/09/17/ovs.html)

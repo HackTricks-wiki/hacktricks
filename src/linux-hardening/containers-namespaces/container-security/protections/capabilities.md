@@ -426,7 +426,7 @@ grep '^Cap' /proc/self/status    # Raw kernel capability bitmasks
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [capabilities(7) - Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - Διαμόρφωση Linux container](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

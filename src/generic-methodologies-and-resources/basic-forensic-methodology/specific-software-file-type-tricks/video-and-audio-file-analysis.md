@@ -12,7 +12,7 @@
 
 Αυτή η συλλογή εργαλείων υπογραμμίζει την ευελιξία που απαιτείται στα CTF challenges, όπου οι συμμετέχοντες πρέπει να χρησιμοποιούν ένα ευρύ φάσμα τεχνικών ανάλυσης και χειραγώγησης για να αποκαλύψουν κρυμμένα δεδομένα μέσα σε αρχεία Audio και video.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Ανάλυση αρχείων Video και Audio – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

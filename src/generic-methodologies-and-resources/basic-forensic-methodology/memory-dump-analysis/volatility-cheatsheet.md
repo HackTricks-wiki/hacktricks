@@ -747,7 +747,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 ```
 Σε συστήματα που βασίζονται σε BIOS, το MBR στον τομέα 0 περιέχει τον κύριο κώδικα εκκίνησης και τον πίνακα διαμερισμάτων. Η Microsoft τεκμηριώνει ότι το `bootsect /mbr` ενημερώνει τον κώδικα χωρίς να αλλάζει τον συγκεκριμένο πίνακα.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Volatility, το δικό μου cheatsheet (Μέρος 1): Αναγνώριση Image](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [Εύρεση του Kernel Debugger Block](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

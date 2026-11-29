@@ -148,7 +148,7 @@ actor uplink request -> C2 server -> Internet -> satellite gateway
 6. διατηρήστε την ύποπτη συσκευή και την πτητική κατάσταση του δικτύου· μην κάνετε επανεκκίνηση στα τυφλά·
 7. εξακριβώστε αν η φαινομενική πηγή είναι υποδομή υπό τον έλεγχο του δράστη ή άλλο θύμα.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Volexity — Η επίθεση Nearest Neighbor: Πώς ένα ρωσικό APT οπλοποίησε κοντινά δίκτυα Wi-Fi](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Δορυφορικό Turla: Διοίκηση και έλεγχος APT στον ουρανό](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

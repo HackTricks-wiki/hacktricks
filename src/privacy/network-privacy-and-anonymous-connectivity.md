@@ -185,7 +185,7 @@ sudo tcpdump -ni any "host $TEST_IP"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [EFF — Επιλογή του κατάλληλου VPN για εσάς](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Οδηγίες ασφάλειας συσκευών: Εικονικά ιδιωτικά δίκτυα](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

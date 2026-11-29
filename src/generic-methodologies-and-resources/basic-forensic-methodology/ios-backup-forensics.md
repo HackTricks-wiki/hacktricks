@@ -148,7 +148,7 @@ $ elegant-bouncer --scan --messaging /tmp/reconstructed
 - False positives: οι δομικές heuristics είναι συντηρητικές, αλλά ενδέχεται να επισημάνουν σπάνια κατεστραμμένα αλλά benign αρχεία πολυμέσων.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [ELEGANTBOUNCER: Όταν δεν μπορείτε να αποκτήσετε τα δείγματα αλλά εξακολουθείτε να πρέπει να εντοπίσετε την απειλή](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [Project ElegantBouncer (GitHub)](https://github.com/msuiche/elegant-bouncer)

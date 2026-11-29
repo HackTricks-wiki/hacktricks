@@ -80,7 +80,7 @@ flipper-zero/fz-sub-ghz.md
 
 Κατά τη δοκιμή σε ένα aftermarket σύστημα rolling code εγκατεστημένο σε αυτοκίνητο, η **αποστολή του ίδιου κωδικού δύο φορές** ενεργοποίησε αμέσως τον συναγερμό και το immobiliser, προσφέροντας μια μοναδική ευκαιρία για **denial of service**. Κατά ειρωνικό τρόπο, ο τρόπος **απενεργοποίησης του συναγερμού** και του immobiliser ήταν να **πατήσει κανείς** το **τηλεχειριστήριο**, δίνοντας στον επιτιθέμενο τη δυνατότητα να **εκτελεί συνεχώς DoS attack**. Εναλλακτικά, συνδυάστε αυτή την επίθεση με την **προηγούμενη για να αποκτήσετε περισσότερους κωδικούς**, καθώς το θύμα θα θέλει να σταματήσει την επίθεση το συντομότερο δυνατό.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση Flipper Zero - περιφερειακές συχνότητες Sub-GHz](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Παράκαμψη συστημάτων Rolling Code - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

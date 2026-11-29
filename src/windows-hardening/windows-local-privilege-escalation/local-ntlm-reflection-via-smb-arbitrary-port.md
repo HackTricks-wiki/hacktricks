@@ -95,7 +95,7 @@ Typical tooling από το public writeup:<sup>[[1]](#references)</sup>
 - Ελέγξτε coercion opportunities, όπως triggers τύπου **EFSRPC / PetitPotam**<sup>[[1]](#references)</sup>
 - Επιβάλετε SMB signing όπου είναι δυνατό· η Synacktiv σημειώνει συγκεκριμένα ότι αυτό μπλόκαρε το relay τους στα Windows 11 24H2<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

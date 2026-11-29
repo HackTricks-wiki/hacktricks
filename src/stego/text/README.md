@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 Αν τα ranges περιέχουν πολλαπλές τιμές ανά δήλωση, διαχωρίστε πρώτα με κόμματα και κανονικοποιήστε (`tr ',+' '\n'`). Η Python μπορεί να αναλύσει και να εξαγάγει τα bytes όταν η μορφοποίηση είναι ασυνεπής.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Unicode Τεχνική Έκθεση #36: Ζητήματα ασφάλειας Unicode](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: Unicode Steganography με χαρακτήρες μηδενικού πλάτους και ομόγλυφα](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

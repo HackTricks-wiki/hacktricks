@@ -228,7 +228,7 @@ Pass/fail:
 Remediation + retest ID:
 Evidence retention/deletion date:
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Tor Project — Έλεγχος σύνδεσης](https://check.torproject.org/)
 - [2] [WireGuard — Δρομολόγηση και χώροι ονομάτων δικτύου](https://www.wireguard.com/netns/)

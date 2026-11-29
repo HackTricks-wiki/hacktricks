@@ -281,7 +281,7 @@ zipinfo -v suspect.zip | grep -E "file name|offset|comment"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Οδηγός πεδίου για CTF Forensics (Ιστολόγιο του Mike, κατηγορία CTF)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Μέρος 1 – Ένα multistage dropper (αντι-αντίστροφη μηχανική APK ZIP)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

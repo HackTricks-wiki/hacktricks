@@ -118,7 +118,7 @@ done
 
 Τα masked paths υπάρχουν συνήθως από προεπιλογή. Το κύριο λειτουργικό πρόβλημα δεν είναι η απουσία τους από το runtime, αλλά η σκόπιμη άρση του masking ή οι bind mounts του host που αναιρούν την προστασία.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Open Container Initiative - Διαμόρφωση Linux container: Masked Paths](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Τεκμηρίωση Podman - Επιλογές ασφαλείας `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

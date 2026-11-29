@@ -357,7 +357,7 @@ macos-vim-applications-injection.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Shield — ανίχνευση process injection στο macOS ανοιχτού κώδικα (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — πλαίσιο EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)

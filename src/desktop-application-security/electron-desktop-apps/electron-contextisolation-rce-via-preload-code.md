@@ -85,7 +85,7 @@ module.exports.getGPUDriverVersions = async () => {
 
 Συγκεκριμένα, το όρισμα αντικαθίσταται μέσω της επίδρασης στις διαδρομές επίλυσης εντολών και επεξεργασίας ορισμάτων στον ιστορικό αναλυτή `cross-spawn`.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Electron: Κατάχρηση της έλλειψης απομόνωσης περιβάλλοντος - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [RCE στην εφαρμογή Discord για υπολογιστές](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

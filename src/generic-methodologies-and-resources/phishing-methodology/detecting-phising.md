@@ -145,7 +145,7 @@ curl -s https://www.rdap.net/domain/suspicious-example.com | jq
 
 Πρόσθετος ευρετικός κανόνας: αντιμετωπίζετε ορισμένα **TLD επεκτάσεων αρχείων** (π.χ. `.zip`, `.mov`) με αυξημένη υποψία κατά τη δημιουργία ειδοποιήσεων. Συχνά συγχέονται με ονόματα αρχείων σε παραπλανητικά μηνύματα· συνδυάστε το σήμα TLD με λέξεις-κλειδιά επωνυμιών και την ηλικία NRD για μεγαλύτερη ακρίβεια.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Remy Hax – Bitsquatting στο Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Παραβίαση της κίνησης προς το windows.com της Microsoft με bitflipping](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

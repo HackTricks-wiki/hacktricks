@@ -147,7 +147,7 @@ Get-CimInstance Win32_Service -Filter "Name='Schedule'" | Select-Object Name, St
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Το Windows DLL Hijacking (ελπίζουμε) αποσαφηνισμένο](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [Ύποπτο DLL που φορτώθηκε για Persistence ή Privilege Escalation](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

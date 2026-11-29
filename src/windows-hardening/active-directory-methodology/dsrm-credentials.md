@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - Ελέγχετε τις αλλαγές στο `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior`. Το Security event 4657 καταγράφει μια τροποποίηση τιμής μητρώου όταν το SACL του κλειδιού έχει ρυθμιστεί ώστε να ελέγχει λειτουργίες **Set Value**.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Microsoft: Επαναφορά του κωδικού πρόσβασης διαχειριστή του Directory Services Restore Mode](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Ύπουλη persistence στο Active Directory #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

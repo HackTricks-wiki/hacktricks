@@ -285,7 +285,7 @@ Get-WinEvent -FilterHashtable @{Logname='Security'; ID=4769} -MaxEvents 1000 |
 - Αφαιρέστε τα περιττά SPN από user accounts.<sup>[[7]](#references)</sup>
 - Αν δεν είναι εφικτή η χρήση managed accounts, χρησιμοποιήστε μεγάλους, τυχαίους κωδικούς πρόσβασης για service accounts (25+ χαρακτήρες)· απαγορεύστε τους κοινούς κωδικούς πρόσβασης και διενεργείτε τακτικά ελέγχους.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [HTB: Breach – NetExec LDAP kerberoast + hashcat cracking στην πράξη](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

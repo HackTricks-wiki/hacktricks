@@ -101,7 +101,7 @@ dir \\DC01\C$
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [BadSuccessor: Κατάχρηση dMSA για κλιμάκωση προνομίων στο Active Directory – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – Όταν οι καλοί λογαριασμοί γίνονται κακοί: Εκμετάλλευση Delegated Managed Service Accounts](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

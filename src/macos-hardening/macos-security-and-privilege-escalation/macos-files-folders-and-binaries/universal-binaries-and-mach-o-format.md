@@ -495,7 +495,7 @@ size -m /bin/ls
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τα Mach-O slices δεν είναι τόσο απλά όσο ίσως νομίζετε](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Σελίδα man του dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

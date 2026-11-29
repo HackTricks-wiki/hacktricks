@@ -69,7 +69,7 @@ sudo ./pcileech patch -sig stickykeys_cmd_win
 
 Μην εμπιστεύεστε το μενού του firmware ως validation. Ελέγξτε **System Information (`msinfo32.exe`) → Kernel DMA Protection**, επαληθεύστε ξεχωριστά το VBS, ελέγξτε αν το OS έλαβε έναν έγκυρο πίνακα DMAR και δοκιμάστε την πραγματική δυνατότητα πρόσβασης μέσω DMA. Τα Windows αναφέρουν Kernel DMA Protection μόνο όταν η πλατφόρμα και το firmware υποστηρίζουν την απαιτούμενη διαμόρφωση IOMMU.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [DMAReaper - Απενεργοποίηση του Kernel DMA Protection μέσω overwrite του DMAR πριν από την εκκίνηση](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Λογισμικό επίθεσης Direct Memory Access](https://github.com/ufrisk/pcileech)

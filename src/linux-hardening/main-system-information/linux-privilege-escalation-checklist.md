@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Συμβουλή ασφαλείας sudo: επεξεργασία αυθαίρετων αρχείων μέσω sudoedit](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Τεκμηρίωση Oracle Linux: ρύθμιση systemd drop-in](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

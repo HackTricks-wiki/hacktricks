@@ -32,7 +32,7 @@
 
 Θα πρέπει να το **ανοίξετε** χρησιμοποιώντας **IDA** ή **Radare**, για να το επιθεωρήσετε σε **βάθος**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Χρήση του Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

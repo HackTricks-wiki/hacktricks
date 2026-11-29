@@ -192,7 +192,7 @@ unusual process
 
 Διατηρείτε πάντα τουλάχιστον δύο hypotheses: actor-operated infrastructure έναντι compromised/shared intermediary· ένας actor έναντι multi-tenant service· deliberate evasion έναντι legitimate privacy/CDN behavior. Η δυνατότητα εξήγησης της αβεβαιότητας αποτελεί μέρος ενός correct detection.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Google Cloud/Mandiant — Actors κατασκοπείας με nexus την Κίνα χρησιμοποιούν δίκτυα ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

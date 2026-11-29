@@ -126,7 +126,7 @@ exiftool -all= -o cleaned-file path/to/file
 - [ ] Τα metadata που είναι ορατά στον provider και η περίοδος retention είναι κατανοητά.
 - [ ] Οι διαδικασίες teardown, διατήρησης evidence και account recovery είναι τεκμηριωμένες.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [EFF Surveillance Self-Defense — Το πλάνο ασφάλειάς σας](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Προστασία στα social networks](https://ssd.eff.org/module/protecting-yourself-social-networks)

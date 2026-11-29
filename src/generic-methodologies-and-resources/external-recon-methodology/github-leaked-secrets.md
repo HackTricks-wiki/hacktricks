@@ -378,7 +378,7 @@ AWS SECRET
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Διατηρώντας τα secrets έξω από δημόσια repositories (GitHub Blog, 29 Φεβρουαρίου 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – Εντοπισμός, επαλήθευση και ανάλυση διαπιστευτηρίων που έχουν leaked](https://github.com/trufflesecurity/trufflehog)

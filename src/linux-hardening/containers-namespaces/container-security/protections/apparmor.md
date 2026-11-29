@@ -275,7 +275,7 @@ grep -REn '(^|[[:space:]])(ux|Ux|px|Px|cx|Cx|pix|Pix|cix|Cix|pux|PUx|cux|CUx|cha
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Πλαίσιο ασφάλειας του Kubernetes: πεδία profile AppArmor και συμπεριφορά υποστήριξης κόμβων](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Σελίδα man `apparmor.d(5)` του Ubuntu 24.04: μεταβάσεις exec, `change_profile`, `userns` και flags profile](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

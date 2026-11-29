@@ -99,7 +99,7 @@
 > [!TIP]
 > Λάβετε τις τιμές dBm των αποθηκευμένων συχνοτήτων
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Sub-GHz - Τεκμηρίωση χρήστη του Flipper Zero](https://docs.flipperzero.one/sub-ghz)
 - [2] [Φύλλο δεδομένων CC1101 της Texas Instruments](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

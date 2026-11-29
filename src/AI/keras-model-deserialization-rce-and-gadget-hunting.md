@@ -296,7 +296,7 @@ layer = keras.saving.deserialize_keras_object(cfg, safe_mode=True)  # Observe be
 
 Επαναλάβετε τις δοκιμές σε διαφορετικές codebases και formats (.keras έναντι legacy HDF5), για να εντοπίσετε regressions ή ελλείπουσες δικλίδες ασφαλείας.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Εντοπισμός ευπαθειών στην αποσειριοποίηση μοντέλων Keras (ιστολόγιο huntr)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – Προσθήκη ελέγχων στη σειριοποίηση](https://github.com/keras-team/keras/pull/20751)

@@ -295,7 +295,7 @@ def wordlist_domain(image: bytes, adjectives: list[str], nouns: list[str], verbs
 
 Αν ένας συνηθισμένος πάροχος μπορεί να συμπληρώσει κάθε στήλη, η αρχιτεκτονική προσφέρει απόκρυψη από τον στόχο, αλλά όχι ισχυρό διαχωρισμό. Αν κανένας εσωτερικός controller δεν μπορεί να αντιστοιχίσει τη δραστηριότητα με μια ανάθεση, η αρχιτεκτονική είναι ακατάλληλη για επαγγελματικό red teaming.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [MITRE ATT&CK — Απόκτηση υποδομής (T1583), παραβίαση υποδομής (T1584) και Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Actors κατασκοπείας με δεσμούς με την Κίνα χρησιμοποιούν δίκτυα ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

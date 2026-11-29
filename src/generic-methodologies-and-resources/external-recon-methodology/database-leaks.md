@@ -29,7 +29,7 @@
 
 - [Leaker](https://github.com/vflame6/leaker) - Παθητικό CLI εντοπισμού leaks, το οποίο αναζητά σε πολλές διαδικτυακές πηγές με βάση email, όνομα χρήστη, domain, λέξη-κλειδί ή τηλέφωνο.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Χρήση του GreyNoise Visualizer](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

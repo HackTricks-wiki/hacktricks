@@ -57,7 +57,7 @@ navigator.clipboard.writeText(cmd);
 - Παρακολουθείτε την κατάσταση boost του Discord server και τις διεκδικήσεις vanity URL.<sup>[[1]](#references)[[2]](#references)</sup>
 - Εκπαιδεύστε τους χρήστες να επαληθεύουν τη γνησιότητα του server και να αποφεύγουν την εκτέλεση εντολών που έχουν γίνει paste από το clipboard.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Από την εμπιστοσύνη στην απειλή: Hijacked Discord Invites που χρησιμοποιούνται για Multi-Stage Malware Delivery](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Custom Invite Link – Υποστήριξη Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

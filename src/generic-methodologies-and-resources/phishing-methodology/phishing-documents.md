@@ -420,7 +420,7 @@ zbarimg --quiet image-*.png page-*.png
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [HTB Job – Macro LibreOffice → IIS webshell → GodPotato](https://0xdf.gitlab.io/2026/01/26/htb-job.html)
 - [2] [Check Point Research – Καμπάνια ZipLine: Μια εξελιγμένη επίθεση phishing με στόχο εταιρείες στις ΗΠΑ](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

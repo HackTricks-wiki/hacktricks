@@ -19,7 +19,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεχνική γνωμοδότηση της Qualys για το CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Βάση γνώσεων ευπαθειών CrackArmor του Ubuntu](https://ubuntu.com/security/vulnerabilities/crackarmor)

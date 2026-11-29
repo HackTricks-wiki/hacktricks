@@ -33,7 +33,7 @@ for i in "${state[@]}"; do sysadminctl -"${i}" status; done;
 
 Το macOS υποστηρίζει επίσης λογαριασμούς εφαρμογών από εξωτερικούς παρόχους. Το daemon `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) μεσολαβεί για την πρόσβαση στα δεδομένα του Accounts framework, ενώ τα plug-ins ελέγχου ταυτότητας βρίσκονται στη διαδρομή `/System/Library/Accounts/Authentication/`. Πρόκειται για λογαριασμούς εφαρμογών/υπηρεσιών και όχι απαραίτητα για ταυτότητες που μπορούν να συνδεθούν από το παράθυρο σύνδεσης του macOS. Το `accountsd` διαβάζει επίσης τους γνωστούς τύπους λογαριασμών από το `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Apple Developer — Φορτίο διαχείρισης συσκευών Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Δικαιώματα και ιδιοκτησία BSD: λογαριασμοί διαχειριστή και root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

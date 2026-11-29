@@ -195,7 +195,7 @@ docker inspect <container> | jq '.[0].HostConfig.SecurityOpt'   # Runtime securi
 
 Η συμπεριφορά του Kubernetes είναι αυτή που εκπλήσσει συχνότερα τους operators. Σε πολλά clusters, το seccomp εξακολουθεί να απουσιάζει, εκτός αν το Pod το ζητήσει ή το kubelet έχει ρυθμιστεί να χρησιμοποιεί από προεπιλογή το `RuntimeDefault`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Linux kernel documentation: Seccomp BPF (SECure COMPuting with filters)](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 - [2] [Docker Docs: Seccomp security profiles for Docker](https://docs.docker.com/engine/security/seccomp/)

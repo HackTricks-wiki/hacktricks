@@ -586,7 +586,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - `X`: Άγνωστα αρχεία
 - `B`: Κατεστραμμένα αρχεία
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Οδηγός πεδίου για την εγκληματολογική ανάλυση Malware σε Linux Systems: Οδηγοί πεδίου ψηφιακής εγκληματολογικής ανάλυσης – Κεφάλαιο 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Επεξήγηση των Linux Logs](https://www.plesk.com/blog/featured/linux-logs-explained/)

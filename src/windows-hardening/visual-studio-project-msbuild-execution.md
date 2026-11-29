@@ -23,7 +23,7 @@
 
 Αυτή είναι μια επιφάνεια εκτέλεσης project ανάπτυξης, όχι εγκατάσταση επέκτασης VSIX, και από μόνη της δεν αποτελεί privilege escalation. Αν το staged εκτελέσιμο χρησιμοποιεί ένα κακόβουλο παρακείμενο `.exe.config` ή DLL, συνεχίστε με το [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Unit 42 - Η καμπάνια Blinder Tunnel στοχεύει ιρακινές υποδομές](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Ενσωμάτωση Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

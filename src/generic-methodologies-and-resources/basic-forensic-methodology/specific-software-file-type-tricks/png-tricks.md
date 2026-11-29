@@ -175,7 +175,7 @@ exiftool -Trailer:All= -overwrite_original suspect.png
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Εκμετάλλευση του aCropalypse: Ανάκτηση περικομμένων PNG](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Μόνιμα PHP payloads σε PNG: Πώς να εισαγάγετε κώδικα PHP σε μια εικόνα — και να παραμείνει εκεί](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

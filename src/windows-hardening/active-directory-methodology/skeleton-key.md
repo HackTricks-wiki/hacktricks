@@ -45,7 +45,7 @@ mimikatz # misc::skeleton                               # inject master password
 
 Για πρόσθετες οδηγίες σχετικά με το credential hardening, ελέγξτε το [Windows credentials protections](../stealing-credentials/credentials-protections.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Netwrix – Επίθεση Skeleton Key στο Active Directory (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

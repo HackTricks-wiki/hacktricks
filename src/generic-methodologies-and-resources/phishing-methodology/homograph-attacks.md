@@ -97,7 +97,7 @@ Tools such as **dnstwist** (`--fuzzers homoglyph`) or **urlcrazy** can enumerate
 
 Αυτά τα δείγματα προέρχονται από έρευνα της Unit 42 (Ιούλιος 2025) και δείχνουν πώς η κατάχρηση homograph συνδυάζεται με URL redirection και CAPTCHA evasion για την παράκαμψη αυτοματοποιημένης ανάλυσης.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Η ψευδαίσθηση του Homograph: Δεν είναι όλα όπως φαίνονται](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Πίνακες κωδικών χαρακτήρων Unicode](https://www.unicode.org/charts/)

@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Μπορείς να κατασκευάσεις Δin που υπερβαίνει οριακά ένα όριο και ενεργοποιεί ευνοϊκό κλάδο στρογγυλοποίησης; Δοκίμασε και τις δύο κατευθύνσεις, καθώς και exactInput και exactOutput.
 - Παρακολουθεί το hook credits ή deltas ανά caller, τα οποία μπορούν να αποσυρθούν αργότερα; Βεβαιώσου ότι το υπόλοιπο εξουδετερώνεται.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Απολογισμός μετά το exploit του Bunni (Σεπ. 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Exploit του Bunni V2: Πλήρης ανάλυση του hack](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

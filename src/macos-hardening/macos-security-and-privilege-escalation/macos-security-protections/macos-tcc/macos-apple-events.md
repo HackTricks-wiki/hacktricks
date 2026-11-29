@@ -28,7 +28,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Τεκμηρίωση Apple Developer - Διαχειριστής Apple Event](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Τεκμηρίωση Apple Developer - Δικαιώματα προσωρινών εξαιρέσεων App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

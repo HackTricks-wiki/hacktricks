@@ -90,7 +90,7 @@ Mandatory Label\Low Mandatory Level:(NW)
 
 Λόγω αυτών των περιορισμών, η ασφαλέστερη προσέγγιση είναι να **εκτελείται κάθε διεργασία στο χαμηλότερο επίπεδο ακεραιότητας που εξακολουθεί να της επιτρέπει να εκτελεί την προβλεπόμενη εργασία της**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Microsoft Learn – Υποχρεωτικός έλεγχος ακεραιότητας](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – Απαρίθμηση MANDATORY_LEVEL](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

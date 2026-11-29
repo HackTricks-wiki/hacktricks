@@ -117,7 +117,7 @@ owner = newOwner;
 - Εκτελέστε το multi-pass validation του bundler και έναν traced full-bundle check πριν από το shipping.
 - Για το ERC-7702, συνδέστε το init με την εξουσιοδότηση του EOA και επιτρέψτε το μόνο μία φορά· στις ροές ERC-4337, περιορίστε τον caller στο `EntryPoint.senderCreator()`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Replay του ERC1271 - Επηρεάστηκαν περισσότερες από 15 ομάδες (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
 - [2] [Έξι λάθη σε smart accounts ERC-4337 (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)

@@ -235,7 +235,7 @@ Release                 →  wait 2 s
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [GDDRHammer: Σοβαρή διατάραξη γραμμών DRAM — Επιθέσεις Rowhammer μεταξύ στοιχείων από σύγχρονες GPU](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: Χρήση Rowhammer στη μνήμη GDDR για πλαστογράφηση πινάκων σελίδων GPU, για διασκέδαση και κέρδος](https://stefan1wan.github.io/files/GeForge.pdf)

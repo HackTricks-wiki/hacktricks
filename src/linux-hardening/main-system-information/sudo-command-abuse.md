@@ -291,7 +291,7 @@ reset; /bin/sh 1>&0 2>&0
 - Αν απαιτείται επεξεργασία αρχείων, περιορίστε την ακριβή διαδρομή αρχείου και εξετάστε το `sudoedit` με διορθωμένες εκδόσεις sudo και αυστηρό χειρισμό περιβάλλοντος.<sup>[[1]](#references)[[2]](#references)</sup>
 - Εξετάστε τα `SETENV`, `env_keep`, εγγράψιμους τρέχοντες καταλόγους, εγγράψιμες διαδρομές module/import, `NOEXEC`, `use_pty` και logging, αλλά μην τα θεωρείτε πλήρες sandbox.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [sudo(8) — Εγχειρίδιο Linux](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Εγχειρίδιο Linux](https://man7.org/linux/man-pages/man5/sudoers.5.html)

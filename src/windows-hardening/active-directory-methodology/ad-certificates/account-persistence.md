@@ -183,7 +183,7 @@ certipy auth -pfx attacker_user.pfx -dc-ip 10.0.0.10 -ldap-shell -ldap-scheme ld
 - Αλλαγές στο `altSecurityIdentities` και issuance/renewals των Enrollment Agent και User certificates.
 - Τα CA issuance logs για on-behalf-of requests και ασυνήθιστα renewal patterns.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Microsoft Support – KB5014754: Αλλαγές στο certificate-based authentication σε Windows domain controllers](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [SpecterOps – ADCS ESC14 Abuse Technique](https://specterops.io/blog/2024/02/28/adcs-esc14-abuse-technique/)

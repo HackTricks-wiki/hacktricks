@@ -142,7 +142,7 @@
 >
 > Με τη χρήση αυτού του βιβλίου, ο χρήστης συμφωνεί να απαλλάξει τους συγγραφείς και τους εκδότες από κάθε ευθύνη και υποχρέωση για οποιεσδήποτε ζημίες, απώλειες ή βλάβες ενδέχεται να προκύψουν από τη χρήση αυτού του βιβλίου ή οποιασδήποτε από τις πληροφορίες που περιέχονται σε αυτό.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [HackTricks-wiki/hacktricks — Αποθετήριο GitHub](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — Αποθετήριο GitHub](https://github.com/HackTricks-wiki/hacktricks-cloud)

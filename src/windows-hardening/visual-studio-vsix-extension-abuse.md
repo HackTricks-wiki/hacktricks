@@ -79,7 +79,7 @@ rg -n -i 'Login Data|logins\.json|key4\.db|wallet\.dat|\.aws[/\\]credentials|Loa
 
 Μια ξεχωριστή επίθεση κατά τη φόρτωση project μπορεί να εκτελέσει ένα κακόβουλο [MSBuild `GetFrameworkPaths` target](visual-studio-project-msbuild-execution.md) χωρίς εγκατάσταση VSIX.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [MDSec - Οι επεκτάσεις Visual Studio υπό νέο πρίσμα](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - Σχετικά με το VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

@@ -197,7 +197,7 @@ KRB5CCNAME=DC1$@DOMAIN.TLD_krbtgt@DOMAIN.TLD.ccache \
 - Περιορίστε τα DA/Admin logins σε συγκεκριμένες υπηρεσίες.
 - Ορίστε την επιλογή «Ο λογαριασμός είναι ευαίσθητος και δεν μπορεί να γίνει delegation» για προνομιούχους λογαριασμούς.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [HTB: Delegate — διαπιστευτήρια SYSVOL → Targeted Kerberoast → Unconstrained Delegation → DCSync για DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)
