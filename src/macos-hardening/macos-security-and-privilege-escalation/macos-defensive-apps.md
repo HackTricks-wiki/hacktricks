@@ -43,12 +43,12 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
-`systemextensionsctl list`에 **`[activated enabled]`**로 sensor가 표시되면, 해당 extension이 실제로 활성 상태라는 가장 빠른 지표인 경우가 많습니다. **macOS 15 Sequoia 이상**에서는 MDM이 특정 security extension을 UI에서 **제거 불가**로 표시할 수도 있으므로, "System Settings에서 disable하면 된다"라고 더 이상 안전하게 가정할 수 없습니다. 내부 동작은 [macOS System Extensions](mac-os-architecture/macos-system-extensions.md)을 참조하세요.
+`systemextensionsctl list`에 **`[activated enabled]`** 로 sensor가 표시되면, 해당 extension이 실제로 활성 상태라는 가장 빠른 지표인 경우가 많습니다. **macOS 15 Sequoia 이상**에서는 MDM이 특정 security extension을 UI에서 **제거 불가**로 표시할 수도 있으므로, "System Settings에서 disable하면 된다"라고 더 이상 안전하게 가정할 수 없습니다. 내부 동작은 [macOS System Extensions](mac-os-architecture/macos-system-extensions.md)을 참조하세요.
 
 ## Defenders가 수집할 수 있는 최신 native telemetry
 
@@ -56,7 +56,7 @@ done
 
 - **macOS 15+**: Endpoint Security client는 **`gatekeeper_user_override`** 이벤트를 수신할 수 있으므로, 수동 Gatekeeper bypass를 중앙에서 logging할 수 있습니다.
 - **Current macOS Endpoint Security tooling**은 **XProtect malware detection** 이벤트도 ingest할 수 있으므로, Apple이 endpoint에서 이미 탐지한 항목을 더 쉽게 확인할 수 있습니다.
-- **macOS 15.4+**: Endpoint Security에 **`tcc_modify`**가 추가되어, defenders가 TCC debug log를 scraping하는 대신 지원되는 방식으로 **TCC grants/revokes**를 모니터링할 수 있게 되었습니다.<sup>[[1]](#references)</sup>
+- **macOS 15.4+**: Endpoint Security에 **`tcc_modify`** 가 추가되어, defenders가 TCC debug log를 scraping하는 대신 지원되는 방식으로 **TCC grants/revokes**를 모니터링할 수 있게 되었습니다.<sup>[[1]](#references)</sup>
 ```bash
 # Gatekeeper user overrides
 sudo eslogger gatekeeper_user_override
