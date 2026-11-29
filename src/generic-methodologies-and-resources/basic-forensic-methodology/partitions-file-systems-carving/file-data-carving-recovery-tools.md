@@ -27,7 +27,7 @@ binwalk -Me -d extracted firmware.bin # Extract and recursively scan results
 binwalk -e -l results.json firmware.bin
 ```
 
-पुरानी v2 `--dd='.*'` recipe, v3 में `-c` के बराबर नहीं है; पुराने CTF/write-up commands का पालन करते समय पहले `binwalk --version` जाँचें।<sup>[[11]](#references)</sup>
+पुरानी v2 `--dd='.*'` recipe, v3 में `-c` के बराबर **नहीं** है; पुराने CTF/write-up commands का पालन करते समय पहले `binwalk --version` जाँचें।<sup>[[11]](#references)</sup>
 
 ⚠️  **सुरक्षा नोट** – **2.1.2b से 2.3.3** तक के versions **Path Traversal** vulnerability (CVE-2022-4510) से प्रभावित हैं; advisory में कोई patched pip version सूचीबद्ध नहीं है। प्रभावित releases से untrusted samples extract करने से बचें, या tool को container/non-privileged UID के साथ isolate करें।<sup>[[4]](#references)</sup>
 
