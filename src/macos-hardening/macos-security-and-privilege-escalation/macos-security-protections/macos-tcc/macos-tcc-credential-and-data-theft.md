@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>概要
 
 macOS TCC (Transparency, Consent, and Control) は、機密性の高いユーザーデータへのアクセスを保護します。攻撃者が**すでにTCC grantsを持つbinaryをcompromise**すると、そのpermissionsを引き継ぎます。このページでは、data-theftに関連する各TCC permissionの悪用可能性について説明します。<sup>[[2]](#references)</sup>
 

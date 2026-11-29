@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>概要
 
 Linux の **control groups** は、accounting、制限、優先順位付け、policy enforcement のためにプロセスをまとめてグループ化する、kernel の仕組みです。namespaces が主にリソースの見え方を分離するためのものだとすれば、cgroups は主にプロセス群がそれらのリソースを**どれだけ**消費できるか、場合によっては**どの種類のリソース**とやり取りできるかを管理するためのものです。ユーザーが直接確認することがなくても、containers は常に cgroups に依存しています。これは、現代のほぼすべての runtime が kernel に「これらのプロセスはこの workload に属しており、これらが適用される resource rules である」と伝える方法を必要とするためです。
 

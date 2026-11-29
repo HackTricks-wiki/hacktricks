@@ -4,7 +4,7 @@
 
 **これらは、非常におすすめの書籍** [**https://www.manning.com/books/build-a-large-language-model-from-scratch**](https://www.manning.com/books/build-a-large-language-model-from-scratch) **からの私のメモに、追加情報を加えたものです。**<sup>[[1]](#references)</sup>
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
 まず、知っておくべき基本概念について、この投稿を読んでください:
 

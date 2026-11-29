@@ -10,7 +10,7 @@
 
 残りの payload では、取得した name を再利用して sandbox escape を構築します。<sup>[[1]](#references)</sup>
 
-### Overview <a href="#overview-1" id="overview-1"></a>
+### <span class="translation-source-anchor" id="overview"></span>概要 <a href="#overview-1" id="overview-1"></a>
 
 challenge wrapper は短く、評価する前に1つの expression を compile します。<sup>[[1]](#references)</sup>
 ```python
