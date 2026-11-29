@@ -250,4 +250,5 @@ Bu, **herhangi bir Windows endpoint'e dokunmadan**, bu gMSA'ya bağlı SPN'ler i
 - [15] [FreeIPA 4.11.0 sürüm notları](https://www.freeipa.org/release-notes/4-11-0.html)
 - [16] [Yama – Linux Kernel documentation](https://docs.kernel.org/admin-guide/LSM/Yama.html)
 - [17] [klist – MIT Kerberos Documentation](https://web.mit.edu/kerberos/krb5-current/doc/user/user_commands/klist.html)
+
 {{#include ../../banners/hacktricks-training.md}}

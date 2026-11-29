@@ -278,4 +278,5 @@ Yalnızca yerel erişime açık olan, daha ayrıcalıklı bir kullanıcı olarak
 - [26] [CWE-78: Bir İşletim Sistemi Komutunda Özel Öğelerin Hatalı Etkisizleştirilmesi](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [aiohttp geliştirici duyurusu: follow_symlinks ile statik rota geçişi](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — systemd ve süreç argümanları üzerinden açığa çıkan Jupyter token'ı](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

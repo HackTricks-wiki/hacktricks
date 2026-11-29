@@ -265,4 +265,5 @@ U-Boot kesme işlemini devre dışı bırakabilir, satıcıya özgü bir tuş di
 - [6] [Rigol MSO5000 Programlama Kılavuzu](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — Backend yapılandırma](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — Donanım Hacking Bilgilerini Tazeleme, Bölüm 2](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

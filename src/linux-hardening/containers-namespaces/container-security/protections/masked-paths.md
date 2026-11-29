@@ -126,4 +126,5 @@ Maskelenmiş yollar genellikle varsayılan olarak mevcuttur. Operasyonel açıda
 - [4] [runc güvenlik duyurusu: masked-path mount kaynak yarışı](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [5] [findmnt(8) kılavuzu](https://man7.org/linux/man-pages/man8/findmnt.8.html)
 - [6] [keyrings(7) kılavuzu](https://man7.org/linux/man-pages/man7/keyrings.7.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

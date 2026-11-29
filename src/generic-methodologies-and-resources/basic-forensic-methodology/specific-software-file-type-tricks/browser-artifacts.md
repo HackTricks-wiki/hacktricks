@@ -166,4 +166,5 @@ Bu yollar ve komutlar, farklı web tarayıcılarında saklanan tarama verilerine
 - [1] [Web Tarayıcıları Adli İncelemesi: Web Tarayıcılarında Adli Analiz Yapma Rehberi](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS Olay Müdahalesi | Bölüm 3: Sistem Manipülasyonu](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [OS X Olay Müdahalesi: Jaron Bradley’nin Betik Yazımı ve Analiz Çalışması](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

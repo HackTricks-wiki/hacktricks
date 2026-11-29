@@ -131,4 +131,5 @@ PowerShell'e injection için tam POC koduna [buradan](https://gist.github.com/xp
 
 - [1] [Adam Chester (xpnsec) - Third Party Frameworks üzerinden macOS Injection](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [.NET runtime host startup hook tasarımı](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

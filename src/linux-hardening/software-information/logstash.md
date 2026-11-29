@@ -195,4 +195,5 @@ Bu, özellikle yerel dosyalar salt okunur olduğunda ancak Logstash zaten pipeli
 - [16] [Elasticsearch API: Logstash pipeline oluşturma veya güncelleme](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash API: Pipeline'lar için ayarları alma](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash API: Pipeline'lar için istatistikleri alma](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -140,4 +140,5 @@ Firmware 1.0 (Eylül 2024), evrensel uzaktan kumanda kütüphanesini genişletti
 - [3] [aIR-Jumper: Güvenlik Kameraları ve Kızılötesi (IR) Üzerinden Gizli Air-Gap Veri Sızdırma/İçeri Sızma (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Flipper Zero Blog - Firmware 1.0 Yayımlandı](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - kullanım ve protokol belgeleri](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

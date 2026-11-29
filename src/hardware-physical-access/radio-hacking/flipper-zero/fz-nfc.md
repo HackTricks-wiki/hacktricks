@@ -76,4 +76,5 @@ Daha eski Flipper firmware'leri ve uyumlu EMV kartları, UID'den fazlasını aç
 
 - [1] [Flipper Zero ile RFID Protokollerini İncelemek](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero belgeleri - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

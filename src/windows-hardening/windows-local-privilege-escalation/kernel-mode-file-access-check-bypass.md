@@ -112,4 +112,5 @@ Driver kodu için şu kuralları uygulayın:<sup>[[3]](#references)[[4]](#refere
 - [3] [Exodus Intelligence - Sanal Paylaşımdan Fiziksel Shell'e: LPE için Windows'un Tutarsız Erişim Denetiminden Yararlanma](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - Nesne Handle'ları](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - CreateProcessAsUserW işlevi](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

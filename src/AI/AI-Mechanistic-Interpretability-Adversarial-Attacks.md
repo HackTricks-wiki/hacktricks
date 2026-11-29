@@ -73,4 +73,5 @@ Görüntü MLP'leri, özellik bileşimini alışılmadık ölçüde doğrudan h�
 
 - [1] [Wilkinson ve Anley — Superposition'da Özellik Girişimi Yoluyla Yorumlanabilir Adversarial Saldırılara Yönelik Bir Ön İnceleme (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Superposition'da Yorumlanabilir Adversarial Saldırılar](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -66,4 +66,5 @@ Finding’i değerlendirirken katmanları birbirinden ayırın:<sup>[[3]](#refer
 - [2] [`String.Pos.Raw.extract` model/runtime uyumsuzluğunun düzeltilmesi - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Lean Dil Referansı: Bir Lean İspatını Doğrulama](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [Kenar Boşluğuna Sığan Bir Fermat’nın Son Teoremi “İspatı”](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

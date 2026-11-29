@@ -785,5 +785,6 @@ Bir diğer şüpheli ilkel **native-code preloading**’dir. `LD_PRELOAD` ayarla
 - [49] [LiteLLM v1.84.0 sürüm notları](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [Development Containers JSON başvurusu — yaşam döngüsü komutları](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit — depo ve ortam otomatik çalıştırma örnekleri](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 

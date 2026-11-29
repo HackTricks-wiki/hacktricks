@@ -891,4 +891,5 @@ Savunma için inceleme noktaları
 - [33] [Mandiant – LIGHTSHOW'u Çalmak (Birinci Bölüm)](https://cloud.google.com/blog/topics/threat-intelligence/lightshow-north-korea-unc2970/)
 - [34] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – NetamLoader: XAML tabanlı .NET yükleme framework'ü](https://securelist.com/netamloader/121676)
+
 {{#include ../../../banners/hacktricks-training.md}}

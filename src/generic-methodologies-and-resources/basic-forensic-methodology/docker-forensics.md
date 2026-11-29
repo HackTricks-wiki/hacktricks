@@ -111,4 +111,5 @@ Host credentials, capabilities ve LSM/ptrace policy izin verdiğinde, yeterli ay
 - [13] [Docker image yükleme](https://docs.docker.com/reference/cli/docker/image/load/)
 - [14] [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)
 - [15] [ptrace(2)](https://man7.org/linux/man-pages/man2/ptrace.2.html)
+
 {{#include ../../banners/hacktricks-training.md}}

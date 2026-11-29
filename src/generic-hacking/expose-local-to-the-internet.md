@@ -200,4 +200,5 @@ Saldırganlar, Cloudflare'ın kimlik doğrulaması gerektirmeyen `trycloudflare.
 - [22] [Pinggy - Basit Localhost tünelleri](https://pinggy.io/)
 - [23] [Proofpoint - Tehdit aktörü, RAT dağıtmak için Cloudflare Tunnels'ı kötüye kullanıyor](https://www.proofpoint.com/uk/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
 - [24] [Cloudflare Belgeleri - Tunnel yönlendirmesi ve desteklenen protokoller](https://developers.cloudflare.com/tunnel/concepts/routing/)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -770,4 +770,5 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [26] [gore key-recovery uygulaması](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
 - [27] [gore şifreli blob formatı](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [gore komut ve recovery uygulaması](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

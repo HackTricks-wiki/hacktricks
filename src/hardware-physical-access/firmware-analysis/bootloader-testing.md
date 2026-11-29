@@ -219,4 +219,5 @@ Erken boot sırasında SPI/NAND flash ile etkileşimde bulunurken dikkatli olun 
 - [14] [Secure Boot değişiklikleri için Windows Boot Manager iptallerini yönetme](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [U-Boot yaması: Harici veriyi okumadan önce boyutunu sınırlandırma](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [Gizli FIT avantajları: U-Boot SPL'de imza doğrulamasını atlatma](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+
 {{#include ../../banners/hacktricks-training.md}}

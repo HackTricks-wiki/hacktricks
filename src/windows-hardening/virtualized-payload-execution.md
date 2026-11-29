@@ -99,4 +99,5 @@ VMProtect 3.x packing analizi için [emulated unpacking ve import repair](../gen
 - [2] [Fox-IT: EDR Çağında Red Teaming — Malware Virtualisation ile Evasion](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian: Centurion — Kendi Execution Environment'ınızı Getirin](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian - WasmForge'a Giriş: Sliver'ı WebAssembly'e Derleme](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

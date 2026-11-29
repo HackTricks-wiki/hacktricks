@@ -58,4 +58,5 @@ Arayüz, veri için çift yönlü **SWDIO**, clock içinse **SWCLK** kullanır. 
 - [3] [JTAGenum — Arduino JTAG pinlerini belirleme](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Çok cihazlı sistemler için düşük pin sayılı debug arayüzleri](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Debug ve programlama kablosu footprint'leri](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

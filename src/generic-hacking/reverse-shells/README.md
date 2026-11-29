@@ -47,4 +47,5 @@ Yerel bir listener'ı internet üzerinden erişilebilir kılmak için [public HT
 - [8] [Reverse Shell Generator](https://weibell.github.io/reverse-shell-generator/)
 - [9] [revshellgen - Python 3 ile yazılmış reverse shell oluşturucu](https://github.com/t0thkr1s/revshellgen)
 - [10] [rsg (ReverShellGenerator) - Reverse shell oluşturmanın çeşitli yollarını sağlayan araç](https://github.com/mthbernardes/rsg)
+
 {{#include ../../banners/hacktricks-training.md}}

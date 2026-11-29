@@ -1265,4 +1265,5 @@ atlatılacaktır
 - [17] [AWS MCP Python Sandbox'ını Kırma](https://xplo1t-sec.github.io/posts/breaking-the-aws-mcp-python-sandbox/)
 - [18] [PEP 634 - Yapısal Örüntü Eşleştirme: Belirtim](https://peps.python.org/pep-0634/#class-patterns)
 - [19] [Python belgeleri - Yerleşik İşlevler: `eval()` ve `str()`](https://docs.python.org/3/library/functions.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -317,4 +317,5 @@ Regresyonları veya eksik korumaları ortaya çıkarmak için testleri farklı k
 - [17] [Keras Lambda layer kaynak kodu (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/layers/core/lambda_layer.py)
 - [18] [Keras Python utilities kaynak kodu (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/utils/python_utils.py)
 - [19] [Keras `get_file` API'si](https://keras.io/api/utils/python_utils/#get_file-function)
+
 {{#include ../banners/hacktricks-training.md}}

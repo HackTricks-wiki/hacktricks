@@ -97,4 +97,5 @@ CLI şu seçenekleri ve çıktı adlarını tanımlar:<sup>[[2]](#references)</s
 - [5] [Disk Cache](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Discord'u C2 Olarak Kullanmak ve Geride Bıraktığı Cache Kanıtları](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord Webhooks – Webhook'u Çalıştırma](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

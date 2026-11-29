@@ -314,4 +314,5 @@ Sıradan bir sağlayıcı tüm sütunları doldurabiliyorsa mimari, hedeften giz
 - [15] [Unit 42 - Blinder Tunnel kampanyası Irak altyapısını hedef alıyor](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: AI arayüz katmanlarını oluşturdu. Kurbanlar PIN’lerini kaybediyor](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Geçmişin numaraları imzalı ChatGPT ve Claude binary’leri aracılığıyla yeniden kullanılıyor](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

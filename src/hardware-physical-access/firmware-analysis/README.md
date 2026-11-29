@@ -748,4 +748,5 @@ Bu, "encrypted firmware" sorununu daha genel bir probleme dönüştürür: **cih
 - [13] [R3n5k1/dellpwn - Dell BIOS parola kurtarma araçları](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Donanım Hacking Üzerine Bilgileri Tazeleme Bölüm 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Cypherock Donanım Cüzdanını Nasıl ve Neden Hackledik: Tüm Hikâye](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -204,4 +204,5 @@ Sinyalin **frekans modülasyonlu olduğunu** ve **sembol hızını** belirledikt
 ## References
 
 - [1] [SigDigger - GNU/Linux ve macOS için ücretsiz dijital sinyal analiz aracı](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

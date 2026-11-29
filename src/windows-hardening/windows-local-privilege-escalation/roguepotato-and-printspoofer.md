@@ -250,4 +250,5 @@ Ek binary'ler içerdiğinden, AV/EDR tarafından daha fazla uyarı tetiklemesini
 - [13] [BeichenDream/PrintNotifyPotato](https://github.com/BeichenDream/PrintNotifyPotato)
 - [14] [Check Point Research – Ink Dragon'ın iç yüzü: Gizli saldırı operasyonunun relay ağı ve işleyişinin ortaya çıkarılması](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
 - [15] [DeadPotato – Yerleşik post-ex modülleriyle GodPotato'nun yeniden düzenlenmiş sürümü](https://github.com/lypd0/DeadPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

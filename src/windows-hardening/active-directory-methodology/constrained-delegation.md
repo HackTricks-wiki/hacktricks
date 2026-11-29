@@ -190,4 +190,5 @@ Invoke-Mimikatz -Command '"kerberos::ptt TGS_Administrator@dollarcorp.moneycorp.
 - [4] [Kerberosity Killed the Domain: Offensive Kerberos'a Genel Bakış (SpecterOps)](https://posts.specterops.io/kerberosity-killed-the-domain-an-offensive-kerberos-overview-eb04b1402c61)
 - [5] [Elad Shamir - SPN-jacking: WriteSPN Abuse'da Bir Uç Durum](https://www.semperis.com/blog/spn-jacking-an-edge-case-in-writespn-abuse/)
 - [6] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

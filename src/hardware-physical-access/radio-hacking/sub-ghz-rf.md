@@ -88,4 +88,5 @@ Bir araca kurulu satış sonrası rolling code sisteminde yapılan testte, **ayn
 - [4] [Bir Araba Nasıl Hacklenir - YARD Stick One / RTL-SDR ile RollJam'in yeniden oluşturulması](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [OpenSesame kaynak kodu](https://github.com/samyk/opensesame)
 - [6] [FCC Uygulama Uyarısı - Jammer Uygulaması](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

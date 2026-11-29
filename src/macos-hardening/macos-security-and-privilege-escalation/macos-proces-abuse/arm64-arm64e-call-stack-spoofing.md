@@ -130,4 +130,5 @@ Sonuç, stack tabanlı tespitler için önemli bir güven sınırı hatasıdır:
 - [2] [LLVM - Mach-O compact unwind encoding tanımları](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Pointer Authentication](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Arm 64-bit Architecture için Procedure Call Standard](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

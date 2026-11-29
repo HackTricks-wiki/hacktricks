@@ -46,4 +46,5 @@ Uyumlu olduğu durumlarda ek LSA protection özelliğini etkinleştirin ve imzas
 - [3] [Mimikatz repository - `mimilib`](https://github.com/gentilkiwi/mimikatz/tree/master/mimilib)
 - [4] [Microsoft Learn - Security event 4657](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
 - [5] [Microsoft Learn - Ek LSA protection özelliğini yapılandırma](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+
 {{#include ../../banners/hacktricks-training.md}}

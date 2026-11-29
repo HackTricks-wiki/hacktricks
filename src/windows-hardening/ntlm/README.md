@@ -358,4 +358,5 @@ Serileştirilmiş bir target-information DNS adı, zorlanmış kimlik doğrulama
 - [5] [NTLM Reflection öldü, yaşasın NTLM Reflection!](https://www.synacktiv.com/en/publications/ntlm-reflection-is-dead-long-live-ntlm-reflection-an-in-depth-analysis-of-cve-2025)
 - [6] [MSRC – CVE-2025-33073](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-33073)
 - [7] [NTLMv2 Hash'ini Kırma – 801Labs (Internet Archive)](https://web.archive.org/web/20211206031936/http://www.801labs.org/research-portal/post/cracking-an-ntlmv2-hash/)
+
 {{#include ../../banners/hacktricks-training.md}}

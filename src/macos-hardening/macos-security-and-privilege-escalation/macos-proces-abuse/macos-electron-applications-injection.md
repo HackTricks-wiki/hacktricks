@@ -510,4 +510,5 @@ Loki, Electron uygulamalarını backdoor'lamak için tasarlandı. Bunun için uy
 - [8] [HackerOne Raporu #1274695 - Electron debugging, istenen dosyaların indirilmesi için kötüye kullanıldı](https://hackerone.com/reports/1274695)
 - [9] [Cookie Kavanozunda Eller: Chromium'un Remote Debugger Port'u ile Cookie'leri Dump Etme - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Chromium'un Remote Debugger'ı ile Cookie Dumping Hatalarını Ayıklama - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -10,4 +10,5 @@ Yaygın teknikler, besleme gerilimini veya saat sinyalini değiştirir, elektrom
 
 - [1] [Hayashi et al. - Kasıtlı Elektromanyetik Girişime Dayalı, Tetikleyicisiz Hata Enjeksiyonu Yöntemi](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [ChipWhisperer Documentation - Yakalama Donanımına Genel Bakış ve Karşılaştırma](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

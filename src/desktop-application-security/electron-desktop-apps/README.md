@@ -617,4 +617,5 @@ Yer işaretleri için daha önce yayımlanmış adres: [Electron masaüstü uygu
 - [23] [REA: Her Şeyi Tersine Mühendislikle İnceleyin](https://github.com/morluto/rea)
 - [24] [REA JavaScript artifact yeniden oluşturma](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [REA katmanlar arası JavaScript uygulama iş akışları](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

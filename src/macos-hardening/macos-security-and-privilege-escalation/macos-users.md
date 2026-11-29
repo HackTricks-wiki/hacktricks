@@ -37,4 +37,5 @@ macOS, harici sağlayıcılardan gelen uygulama hesaplarını da destekler. `acc
 
 - [1] [Apple Developer — Accounts aygıt yönetimi payload'u](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD izinleri ve sahiplik: yönetici ve root hesapları](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

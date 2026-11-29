@@ -125,4 +125,5 @@ Kontrollü hataları yan kanal gözlemleriyle birleştirmek, bazı algoritmalar 
 - [15] [USENIX Security — Yazıcılara Yönelik Akustik Yan Kanal Saldırıları](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [DRAM Kullanarak Sıcaklığı Gözetleme](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Komutları İzlemek: ETM, ITM ve TPIU ile Canlı ARM İzleme](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

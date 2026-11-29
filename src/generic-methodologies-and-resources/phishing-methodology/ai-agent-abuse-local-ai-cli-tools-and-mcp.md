@@ -160,4 +160,5 @@ Erişilebilir bir uzak MCP endpoint'inden başlayan bir çalışma için OAuth b
 - [5] [OpenAI Codex CLI güvenlik açığı: Command Injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Miasma kampanyasının yeni tedarik zinciri tehdit modeli ve geliştirici kimlik bilgilerine yönelik yeraltı pazarı hakkında ortaya koydukları](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: zararlı npm paketleri, LLM ve MCP müdahalesi](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

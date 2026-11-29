@@ -38,4 +38,5 @@ Dökümü derinlemesine incelemek için **IDA** veya **Radare** kullanarak **aç
 - [2] [Volatility Kullanımı](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Minidump Dosyaları](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Visual Studio debugger'da dump dosyalarını kullanma](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -263,4 +263,5 @@ python-internal-read-gadgets.md
 - [4] [inspect — Canlı nesneleri inceleme](https://docs.python.org/3/library/inspect.html)
 - [5] [subprocess — Alt süreç yönetimi](https://docs.python.org/3/library/subprocess.html)
 - [6] [Hızlı başlangıç — Flask Belgeleri](https://flask.palletsprojects.com/en/stable/quickstart/)
+
 {{#include ../../banners/hacktricks-training.md}}

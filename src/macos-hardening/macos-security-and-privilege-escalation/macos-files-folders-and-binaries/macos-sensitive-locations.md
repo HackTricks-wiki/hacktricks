@@ -346,4 +346,5 @@ Bunlar, kullanıcının ekranda görmesi gereken bildirimlerdir:
 - [4] [9to5Mac – Apple, macOS Sequoia'daki Notification Center veritabanıyla ilgili gizlilik endişelerini gideriyor](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/)
 - [5] [SRA Labs – macOS Password Cracking](https://labs.sra.io/posts/macospasswordcracking)
 - [6] [Hashcat örnek hash'leri – macOS v10.8+ (PBKDF2-SHA512)](https://hashcat.net/wiki/doku.php?id=example_hashes)
+
 {{#include ../../../banners/hacktricks-training.md}}

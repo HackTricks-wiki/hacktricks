@@ -19,4 +19,5 @@ Topluluk tarafından sürdürülen firmware, uygulamalar, veritabanları ve diğ
 
 - [1] [Flipper Zero - Resmi Ürün Tanıtımı](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

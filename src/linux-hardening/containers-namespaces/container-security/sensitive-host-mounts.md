@@ -415,4 +415,5 @@ Aynı node'da `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `k
 
 - [1] [Kubelet Tarafından Kullanılan Yerel Dosyalar ve Yollar](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [cilium-agent container, `hostPath` mount üzerinden host'a erişebilir](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

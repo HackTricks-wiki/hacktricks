@@ -39,4 +39,5 @@ Hedefin ayrıca aşağıdaki özellikleri sağladığını doğrulayın.<sup>[[1
 
 - [1] [Doyensec ElectronSafeUpdater referans uygulaması](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Güvenli bir Electron Otomatik Güncelleme Mekanizması Tasarlama](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -232,4 +232,5 @@ Plague Linux backdoor'u hakkında 2025'te yayımlanan güncel raporlar, aynı te
 - [17] [pam_ldap(5) - Debian Manpages](https://manpages.debian.org/testing/libpam-ldap/pam_ldap.5.en.html)
 - [18] [pam_sm_setcred(3) - Linux-PAM Kılavuzu](https://man7.org/linux/man-pages/man3/pam_sm_setcred.3.html)
 - [19] [Değişiklikler/Authselect'i Zorunlu Kılma - Fedora Project Wiki](https://fedoraproject.org/wiki/Changes/Make_Authselect_Mandatory)
+
 {{#include ../../banners/hacktricks-training.md}}

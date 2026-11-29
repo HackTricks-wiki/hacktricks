@@ -145,4 +145,5 @@ Bu işlemler process ve kernel durumunu değiştirir. Bir çökme, eski bir inli
 
 - [1] [KernelFlirt deposu ve ana belgeleri](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt konsol başvuru belgesi](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

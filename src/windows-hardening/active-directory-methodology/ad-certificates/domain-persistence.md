@@ -148,4 +148,5 @@ If domain controller'lar **Full Enforcement** durumundaysa, yenilenen leaf serti
 - [3] [SpecterOps – Certify 2.0 (SID desteğine sahip entegre forge)](https://specterops.io/blog/2025/08/11/certify-2-0/)
 - [4] [ESC14 yenileme suistimaline genel bakış](https://www.adcs-security.com/attacks/esc14)
 - [5] [SpecterOps – Certified Pre-Owned: Active Directory Certificate Services'ın suistimali](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

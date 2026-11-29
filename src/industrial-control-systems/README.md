@@ -54,4 +54,5 @@ Bu, fiziksel süreç açısından tehlike oluşturur; canlı sistemde güvenli b
 - [2] [Synacktiv - Danfoss System-Managers SM800 ve SC255'te kimlik doğrulama atlatma](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
 - [3] [Claroty Team82 - Denetleyiciyi Dondur, Yiyeceğin Buzunu Çöz](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
 - [4] [Pen Test Partners - Buzdolabını ısıtmak için ulus devlet olmanız gerekmez](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
+
 {{#include ../banners/hacktricks-training.md}}

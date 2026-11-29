@@ -65,4 +65,5 @@ Saldırgan daha sonra imzalanmış paketi `D:\DEV\MSIs` konumuna yerleştirdi ve
 - [1] [Hack The Box - Ethereal: Kötü amaçlı msi oluşturma ve root elde etme - 0xRick's Blog](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Kısa bir giriş: WiX ile MSI installer oluşturma - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))
 - [3] [Microsoft Learn — Ertelenmiş yürütme custom actions (`Impersonate`)](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-in-script-execution-options)
+
 {{#include ../../banners/hacktricks-training.md}}

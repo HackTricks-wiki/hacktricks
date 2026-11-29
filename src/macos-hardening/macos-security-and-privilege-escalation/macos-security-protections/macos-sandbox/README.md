@@ -387,4 +387,5 @@ Sandbox'ın ayrıca `com.apple.sandboxd` XPC Mach service'ini sunan ve kernel ex
 - [6] [Mac sandbox escape](https://lapcatsoftware.com/articles/sandbox-escape.html)
 - [7] [Office365 MacOS Sandbox Escape](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [8] [HITBGSEC 2016 SG - The Apple Sandbox: Deeper Into The Quagmire - Jonathan Levin](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s)
+
 {{#include ../../../../banners/hacktricks-training.md}}

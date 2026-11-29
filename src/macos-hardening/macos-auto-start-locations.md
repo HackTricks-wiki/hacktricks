@@ -2715,4 +2715,5 @@ macOS 26'da salt okunur gözlem: `/Library/DirectoryServices/PlugIns` ve `/usr/l
 - [58] [PEP 829 — Paket başlangıç yapılandırma dosyaları](https://peps.python.org/pep-0829/)
 - [59] [Python 3.15 `site` belgeleri — başlangıç giriş noktaları](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 ve `.start` dosyaları](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

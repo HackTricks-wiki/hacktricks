@@ -48,4 +48,5 @@ OLE/CFBF kullanan Revit RFA dosyaları için [ECC yeniden hesaplama, kontrollü 
 - [5] [Document.Open olayı (Word) (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn - Koleksiyonlar, denetimler ve nesneler (Microsoft Forms)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn - `GetObject` işlevi](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

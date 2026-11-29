@@ -116,4 +116,5 @@ Temel çıkarım, geçmişteki exploit’in tam olarak nasıl uygulandığı de�
 ## References
 
 - [1] [runC aracılığıyla Docker’dan kaçış – CVE-2019-5736 açıklaması](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
+
 {{#include ../../../banners/hacktricks-training.md}}

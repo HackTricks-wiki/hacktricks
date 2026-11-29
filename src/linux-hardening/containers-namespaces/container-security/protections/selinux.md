@@ -192,4 +192,5 @@ grep -Ei 'SELinux|conflicting SELinux labels'
 - [2] [Kubernetes: Pod veya Container için Security Context Yapılandırma](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [3] [Podman run documentation: SELinux labels and volume relabeling](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 - [4] [Kubernetes v1.37 release: SELinuxMount and SELinuxChangePolicy](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -54,4 +54,5 @@ Ayrıca firmware, SWO pad'ini başka bir peripheral'a yönlendirebilir. Örnekte
 
 - [1] [Talimatları İzleme: ETM, ITM ve TPIU ile Canlı ARM Tracing](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD ETM/TPIU yapılandırması](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

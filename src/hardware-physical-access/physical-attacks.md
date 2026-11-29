@@ -261,4 +261,5 @@ Onuncu döngüden sonra EC, BIOS'a bir sonraki yeniden başlatmada NVRAM'i temiz
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Root'lu Bir Android Telefonu Bilgisayarınız İçin NFC Kimlik Doğrulayıcı ve Otomasyon Aracına Dönüştürme](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

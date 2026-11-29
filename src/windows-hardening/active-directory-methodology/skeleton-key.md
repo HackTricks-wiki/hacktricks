@@ -51,4 +51,5 @@ Ek credential-hardening rehberliği için [Windows credentials protections](../s
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)
 - [3] [TheHacker.Tools – Mimikatz misc::skeleton module'ü](https://tools.thehacker.recipes/mimikatz/modules/misc/skeleton)
 - [4] [Microsoft Learn — Eklenen LSA protection'ı yapılandırma](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+
 {{#include ../../banners/hacktricks-training.md}}

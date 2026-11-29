@@ -29,4 +29,5 @@ Bu, geliştirici projelerindeki bir yürütme yüzeyidir; VSIX uzantısı kurulu
 - [2] [Microsoft Learn - Visual Studio Entegrasyonu (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)
 - [3] [Microsoft Learn - MSBuild Hedefleri](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets)
 - [4] [Microsoft Learn - MSBuild Komut Satırı Başvurusu](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=visualstudio)
+
 {{#include ../banners/hacktricks-training.md}}

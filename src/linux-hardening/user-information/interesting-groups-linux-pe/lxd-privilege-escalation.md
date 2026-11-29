@@ -169,4 +169,5 @@ find / -xdev -type f -perm -4000 2>/dev/null
 - [9] [Tür: disk](https://canonical.com/lxd/docs/latest/reference/devices_disk/)
 - [10] [STAR Labs LXD group ayrıcalık yükseltme raporu ve PoC](https://github.com/star-sg/lxd-group-privesc-report)
 - [11] [Eski şarap yeni şişede: On yıllık LXD group root erişimi yeniden silahlandırıldı](https://starlabs.sg/blog/2026/06-old-wine-in-a-new-bottle-a-decade-old-lxd-group-root-re-armed)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -1119,4 +1119,5 @@ Aynı raporda, aşağıda özetlenen varsayılanlar, joker karakterli dinleyicil
 - [65] [Yggdrasil yapılandırması: eşlere bağlanma](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil SSS: anonimlik ve eşleşme](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: MythicRatatoskr Yggdrasil destekli arka kapısı](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

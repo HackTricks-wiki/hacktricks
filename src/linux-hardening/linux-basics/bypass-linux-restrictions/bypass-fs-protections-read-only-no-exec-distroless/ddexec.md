@@ -92,4 +92,5 @@ Bunu engelleyin, EDR'ler.
 
 - [1] [DDexec: Linux'ta ikili dosyaları dosyasız ve gizlice çalıştırma tekniği](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Linux kılavuz sayfası](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

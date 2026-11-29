@@ -108,4 +108,5 @@ Bu veritabanındaki diğer tablolar daha ilginç bilgiler içerir:
 - [4] [NIST CFReDS Veri Sızıntısı Vakası: Sızıntı Yanıtları](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Dropbox Adli İncelemesi](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Windows'ta Google Drive Kullanımına Ait İzler](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

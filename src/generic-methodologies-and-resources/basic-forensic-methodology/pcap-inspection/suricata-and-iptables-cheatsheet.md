@@ -236,4 +236,5 @@ drop tcp any any -> any 8000 (msg:"8000 port"; sid:1000;)
 - [7] [15. Linux için IPS/inline kurulumu — Suricata 7.0.15 belgeleri](https://docs.suricata.io/en/suricata-7.0.15/setting-up-ipsinline-for-linux.html)
 - [8] [9.3. Kural Yeniden Yüklemeleri — Suricata 7.0.14 belgeleri](https://docs.suricata.io/en/suricata-7.0.14/rule-management/rule-reload.html)
 - [9] [8. Suricata Kuralları — Suricata 8.0.3 belgeleri](https://docs.suricata.io/en/suricata-8.0.3/rules/index.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

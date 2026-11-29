@@ -68,4 +68,5 @@ SageMath cebirsel, lattice, RSA ve elliptic-curve hesaplamalarında sıklıkla k
 
 - [1] [PyCryptodome belgeleri - Kurulum](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath belgeleri - Kurulum kılavuzu](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

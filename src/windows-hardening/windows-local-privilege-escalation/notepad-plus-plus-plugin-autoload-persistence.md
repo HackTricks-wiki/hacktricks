@@ -103,4 +103,5 @@ Weaponized bir plugin, Notepad++'ı **reflective DLL loader**'a dönüştürebil
 - [1] [TrustedSec - Notepad++ Eklentileri: Tak ve Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ Kullanım Kılavuzu - Eklentiler](https://npp-user-manual.org/docs/plugins/)
 - [3] [Notepad++ Kullanım Kılavuzu - Plugin İletişimi](https://npp-user-manual.org/docs/plugin-communication/)
+
 {{#include ../../banners/hacktricks-training.md}}

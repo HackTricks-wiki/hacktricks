@@ -61,4 +61,5 @@ Bu yaklaşım, doğrudan dosya indirmelerini önler ve kullanıcı şüphesini a
 
 - [1] [Güvenden Tehdide: Multi-Stage Malware Delivery İçin Kullanılan Ele Geçirilmiş Discord Invite'ları](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Özel Invite Linki – Discord Support](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)
+
 {{#include ../../banners/hacktricks-training.md}}

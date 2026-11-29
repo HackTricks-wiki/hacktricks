@@ -138,4 +138,5 @@ Dedicated secret hunting, org-wide GitHub dork'ları ve TruffleHog/Gitleaks gibi
 - [13] [Grep.app](https://grep.app/)
 - [14] [Dev Container Feature yazımı](https://containers.dev/guide/author-a-feature)
 - [15] [Security incident'ları için investigation tooling'i](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
+
 {{#include ../../banners/hacktricks-training.md}}

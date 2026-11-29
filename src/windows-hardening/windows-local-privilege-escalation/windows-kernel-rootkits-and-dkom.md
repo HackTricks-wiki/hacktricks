@@ -99,4 +99,5 @@ En güçlü sinyal tek bir filename veya hash değil, katmanlar arasındaki uyu�
 - [8] [LocalStranger PE mapping](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [LocalStranger kernel ve syscall context’i](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [LocalStranger virtual-memory IOCTL wrapper’ları](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

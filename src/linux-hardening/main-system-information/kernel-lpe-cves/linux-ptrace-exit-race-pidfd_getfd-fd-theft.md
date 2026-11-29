@@ -88,4 +88,5 @@ Kernel'i audit ederken, özellikle başarının doğrudan `task->files`'a veya �
 - [3] [pidfd_getfd(2) manual page](https://man7.org/linux/man-pages/man2/pidfd_getfd.2.html)
 - [4] [Linux kernel Yama documentation](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html)
 - [5] [pidfd_open(2) manual page](https://man7.org/linux/man-pages/man2/pidfd_open.2.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

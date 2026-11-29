@@ -159,4 +159,5 @@ Burada dikkat çekenler:
 
 - [1] [Kubernetes Pod Güvenlik Standartları](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker Güvenlik Uyarısı: runc, BuildKit ve Moby'de Birden Fazla Güvenlik Açığı](https://docs.docker.com/security/security-announcements/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -254,4 +254,5 @@ Bu process içinde "Administrators", muhtemelen Administrators'ın bu process ta
 - [1] [Microsoft: CreateProcessWithTokenW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithtokenw)
 - [2] [SensePost: Active Directory'yi LSASS'e dokunmadan tehlikeye atmak için Windows token'larını kötüye kullanma](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)
 - [3] [Process Token'larını Anlama ve Kötüye Kullanma — Bölüm II](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962)
+
 {{#include ../../banners/hacktricks-training.md}}

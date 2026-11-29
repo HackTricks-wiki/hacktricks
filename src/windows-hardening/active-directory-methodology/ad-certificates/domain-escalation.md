@@ -1175,4 +1175,5 @@ Her iki senaryo da forest’lar arasındaki **saldırı yüzeyini genişletir**.
 - [25] [Microsoft – Olay 4768: Kerberos kimlik doğrulama ticket’ı istendi](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – Olay 4769: Kerberos servis ticket’ı istendi](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – AD CS PowerShell istismar araç seti](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

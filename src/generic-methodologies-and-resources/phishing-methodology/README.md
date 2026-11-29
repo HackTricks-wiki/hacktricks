@@ -718,4 +718,5 @@ Savunma ipuçları:
 - [12] [Aşk mı? Aslında: Pakistan'da hedefli bir spyware kampanyasında yem olarak kullanılan sahte flört uygulaması](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoC'leri ve örnekleri](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection'ı Ortaya Çıkarmak: Discover-Tech, Hedefli Reklamları Sıfır Tıklamalı Paralı Asker Spyware'i için Nasıl Bir Dağıtım Hattına Dönüştürdü](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

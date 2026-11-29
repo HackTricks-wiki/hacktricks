@@ -92,4 +92,5 @@ Enterprise CA'nın özel anahtarını machine key store'dan okuyabiliyorsanız, 
 - [2] [0xdf – HTB: Certificate (CA anahtarını okumak için SeManageVolumePrivilege kullanımı → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` fiziksel diskleri ve birimleri](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - Kriptografi API'si: Next Generation ve DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

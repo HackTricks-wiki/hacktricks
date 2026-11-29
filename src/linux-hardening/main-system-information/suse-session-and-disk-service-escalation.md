@@ -19,4 +19,5 @@ Pasif bir inceleme için UDisks hizmet meta verilerini, `org.freedesktop.udisks2
 - [1] [SUSE CVE-2025-6018 güvenlik duyurusu](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [SUSE pam-config güvenlik güncellemesi](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)
 - [3] [SUSE CVE-2025-6019 güvenlik duyurusu](https://www.suse.com/security/cve/CVE-2025-6019.html)
+
 {{#include ../../banners/hacktricks-training.md}}

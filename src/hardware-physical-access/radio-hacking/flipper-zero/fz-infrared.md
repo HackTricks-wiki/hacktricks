@@ -36,4 +36,5 @@ Flipper Zero **bir kızılötesi sinyal yakalayabilir**. Protokolü ve komutu ta
 ## References
 
 - [1] [Flipper Zero Kızılötesi Bağlantı Noktasıyla TV'lerin Kontrolünü Ele Alma](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

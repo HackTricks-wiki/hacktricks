@@ -15,4 +15,5 @@ Bu araçlar dizisi, CTF challenges'larında gereken versatility'yi vurgular; kat
 ## References
 
 - [1] [Video ve Audio file analysis – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
+
 {{#include ../../../banners/hacktricks-training.md}}

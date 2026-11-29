@@ -100,4 +100,5 @@ Bu durumda yalnızca bir değil, **birkaç değişiklik** yapmanız gerekir. **`
 
 - [1] [TrustedSec - Primary Group Davranışı, Raporlama ve Exploitation Üzerine İncelemeler](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [ired.team üzerinde DCShadow yazısı](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)
+
 {{#include ../../banners/hacktricks-training.md}}

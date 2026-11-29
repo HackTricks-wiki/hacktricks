@@ -182,4 +182,5 @@ Dosya tabanlı tekniklerin çoğundan farklı olarak, `-eval` payload'ı saldır
 - [10] [Ruby belgeleri - Ruby komut satırı seçenekleri](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [`erl` komutu ve ortam değişkenleri](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Elixir release'leri ve VM ortam seçenekleri](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

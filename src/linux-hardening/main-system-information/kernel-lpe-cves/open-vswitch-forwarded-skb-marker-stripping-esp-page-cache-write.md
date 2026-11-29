@@ -132,4 +132,5 @@ Sağlam bir düzeltme, skb'nin hayatta kalabileceği tüm yolları (action conti
 - [5] [Linux ESP tüketici tarafı paylaşılan fragment kontrolü (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: IPsec ESP'de Galois/Counter Mode (GCM) Kullanımı](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Open vSwitch kernel datapath belgeleri](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

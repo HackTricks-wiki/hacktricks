@@ -150,4 +150,5 @@ Driver yüklemek yerine spooler üzerinden **kimlik doğrulamayı zorlamak** ist
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – 2024'te PrintNightmare için Pratik Bir Kılavuz](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare Henüz Bitmedi](https://itm4n.github.io/printnightmare-not-over/)
+
 {{#include ../../banners/hacktricks-training.md}}

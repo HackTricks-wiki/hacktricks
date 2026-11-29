@@ -648,4 +648,5 @@ Ardından metni windows-shell'e kopyalayıp yapıştırın; nc.exe adlı bir dos
 - [12] [RubyHack – RubyGems ve RubyDoc incelemesi](https://www.rubyhack.ai/)
 - [13] [JFrog Security Research – GemStuffer analizi](https://research.jfrog.com/post/gemstuffer-openai-rubygems)
 - [14] [RubyGems.org API – gem ve webhook yöntemleri](https://guides.rubygems.org/rubygems-org-api/)
+
 {{#include ../banners/hacktricks-training.md}}

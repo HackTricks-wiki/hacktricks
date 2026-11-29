@@ -88,4 +88,5 @@ Bunu hâlâ destekleyen sürümlerde `/usr/libexec/security_authtrampoline` kull
 - [3] [`security(1)` macOS manual page](https://keith.github.io/xcode-man-pages/security.1.html)
 - [4] [Apple - Daemons and Services Programming Guide: launchd jobs oluşturma](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 - [5] [Apple open-source Security projesi - `authd`](https://github.com/apple-oss-distributions/Security/tree/main/OSX/authd)
+
 {{#include ../../../banners/hacktricks-training.md}}

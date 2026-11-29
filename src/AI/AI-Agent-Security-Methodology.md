@@ -135,4 +135,5 @@ A2A agent card'ları, görev akışları ve saldırı yüzeyleri için [A2A Prot
 - [7] [Bir yargıç olarak Jev: Sahte policy, Jev'i nasıl yönlendiriyor?](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Sıfır İzinle Manipülasyon: Büyük Multimodal Model Destekli GUI Agent'larına Güvenebilir miyiz?](https://arxiv.org/html/2601.12349v1)
 - [9] [Bir AI Asistanı Hacker'ın Saldırı Zincirinin Parçası Olduğunda | Doubao Phone'un Güvenlik Analizi](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

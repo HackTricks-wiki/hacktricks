@@ -434,4 +434,5 @@ Bir arka plan işi, duraklatılmış bir iş ve son komut doğru şekilde tamaml
 - [9] [Vim belgeleri - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath ve PowerShell modüllerinin otomatik yüklenmesi](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [.NET hata ayıklama ve profil oluşturma yapılandırma ayarları (`CORECLR_`/`DOTNET_`/`COR_` profiler değişkenleri)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -35,4 +35,5 @@ Social-Engineer Toolkit (SET) repository, SET'i yetkilendirilmiş sosyal mühend
 - [2] [Python `http.server` belgeleri](https://docs.python.org/3/library/http.server.html)
 - [3] [goclone deposu](https://github.com/imthaghost/goclone)
 - [4] [Social-Engineer Toolkit deposu](https://github.com/trustedsec/social-engineer-toolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

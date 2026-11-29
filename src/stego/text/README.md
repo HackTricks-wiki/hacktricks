@@ -51,4 +51,5 @@ Aralıklar her bildirimde birden fazla değer içeriyorsa önce virgüllere gör
 - [2] [Irongeek: Sıfır Genişlikli Karakterler ve Homogliflerle Unicode Steganografisi](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — Santa'nın İstek Listesi](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Debian kılavuzu: `stegsnow` boşluk steganografisi](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

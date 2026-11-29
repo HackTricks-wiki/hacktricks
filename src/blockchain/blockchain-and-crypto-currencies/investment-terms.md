@@ -71,4 +71,5 @@ Opsiyon alıcısı, sözleşme koşullarına göre kullanma hakkı elde eder; an
 - [2] [CFTC - Vadeli İşlem Piyasalarının Temelleri](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC - Sanal para birimi işlemlerinin risklerini anlayın](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [CFTC Sözlüğü - Opsiyon, prim ve kullanım](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

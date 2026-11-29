@@ -52,4 +52,5 @@ Ayrıca, [CVE-2024-21626](https://github.com/opencontainers/runc/security/adviso
 - [1] [runc: Container'ları başlatmak ve çalıştırmak için CLI aracı](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI Runtime Specification: Mount'lar](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)
 - [3] [Paylaşılan alt ağaçlar](https://docs.kernel.org/filesystems/sharedsubtree.html)
+
 {{#include ../../banners/hacktricks-training.md}}

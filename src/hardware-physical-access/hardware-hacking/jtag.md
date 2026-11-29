@@ -185,4 +185,5 @@ Cihazın boundary register bit sıralamasını bilmek için BSDL gerekir. Bazı 
 - [4] [VoidStar Security — Raspberry Pi ile JTAG hacking](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — GPIO JTAG enumerasyonu](https://github.com/gremwell/go-jtagenum)
 - [6] [OpenOCD Kullanıcı Kılavuzu — Debug Adapter yapılandırması](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -91,4 +91,5 @@ Daha spesifik olarak, argüman tarihsel `cross-spawn` ayrıştırıcısındaki k
 - [2] [Discord Desktop uygulamasında RCE](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Bağlam izolasyonu](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [`node-cross-spawn` ayrıştırıcı revizyonu ve zincirde kullanılan tam yollar (36–55. satırlar)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

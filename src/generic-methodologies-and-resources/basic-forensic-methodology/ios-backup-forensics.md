@@ -160,4 +160,5 @@ Yapısal kuralların kapsadığı tespitler şunlardır:<sup>[[1]](#references)[
 - [8] [iPhone, iPad veya iPod touch cihazınızdaki encrypted backup'lar hakkında (Apple Support)](https://support.apple.com/en-ie/108353)
 - [9] [Belkasoft X ile iOS WhatsApp Forensics](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [ElegantBouncer WhatsApp scanner ve path resolver](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

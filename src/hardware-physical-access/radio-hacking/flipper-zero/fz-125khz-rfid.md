@@ -48,4 +48,5 @@ Bir etiketi okuduktan veya ID'sini manuel olarak girdikten sonra Flipper Zero, k
 ## References
 
 - [1] [Flipper Zero: RFID Protokollerine Derinlemesine Bakış](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

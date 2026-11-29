@@ -37,4 +37,5 @@ Seri numarasını bir kimlik olarak değerlendirin, doğrulayıcı olarak değil
 - [1] [MacRumors - Apple rastgeleleştirilmiş seri numaralarına geçişi başlatıyor](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Mac model adınızı ve seri numaranızı bulma](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Bir Apple seri numarasının ardındaki anlamı çözümleme](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -78,4 +78,5 @@ Windows'ta **`$Env:PSExecutionPolicyPreference`** ortam değişkeninin ayarlanma
 - [3] [`about_PSModulePath` ve module auto-loading](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [4] [.NET debugging ve profiling yapılandırma ayarları (CORECLR_/DOTNET_ profiler değişkenleri)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [`about_Execution_Policies` (PSExecutionPolicyPreference) hakkında](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
 {{#include ../../../banners/hacktricks-training.md}}

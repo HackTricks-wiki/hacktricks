@@ -63,4 +63,5 @@ secure-desktop-accessibility-registry-propagation-regpwn.md
 - [1] [UI Access'i Kötüye Kullanarak Administrator Protection'ı Bypass Etme](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [GetProcessHandleFromHwnd (GPHFH) Derinlemesine İnceleme](https://projectzero.google/2026/02/gphfh-deep-dive.html)
 - [3] [Microsoft Learn — UIAccess uygulamaları](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#uiaccess-applications)
+
 {{#include ../../banners/hacktricks-training.md}}

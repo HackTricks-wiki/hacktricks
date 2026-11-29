@@ -166,5 +166,6 @@ Pratikte LLL için Sage ve ilgili örneğe özel bilinen bir template kullanırs
 - [1] [Trail of Bits - Polinomlarla "short-sleeve" RSA anahtarlarını çarpanlarına ayırma](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [badkeys standalone tool](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

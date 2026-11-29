@@ -107,4 +107,5 @@ Flipper Zero'nun desteklenen satıcılar listesini inceleyin.<sup>[[5]](#referen
 - [4] [Flipper Zero - Elle oluşturulmuş bir uzaktan kumanda ekleme](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - Desteklenen Sub-GHz satıcıları](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - Bölgesel Sub-GHz frekansları](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

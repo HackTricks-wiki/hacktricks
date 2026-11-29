@@ -585,4 +585,5 @@ WinPWN](https://github.com/SecureThisShit/WinPwn) Bazı offensive PS modules ve 
 - [26] [Empire Wiki](https://bc-security.gitbook.io/empire-wiki/)
 - [27] [multi_generate_agent | Empire Wiki](https://bc-security.gitbook.io/empire-wiki/stagers/multi_generate_agent)
 - [28] [Unit 42 - Blinder Tunnel Campaign'ın hedefindeki Irak altyapısı](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
+
 {{#include ../../banners/hacktricks-training.md}}

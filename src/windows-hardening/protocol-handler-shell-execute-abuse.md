@@ -45,4 +45,5 @@ Markdown veya HTML render eden Windows uygulamaları, tıklanan hedefleri `Shell
 - [1] [CVE-2026-20841: Windows Notepad'de Keyfi Kod Yürütme](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)
+
 {{#include ../banners/hacktricks-training.md}}

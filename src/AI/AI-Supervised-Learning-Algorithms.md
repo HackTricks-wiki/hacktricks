@@ -994,4 +994,5 @@ Bunun gibi ensemble yöntemleri, *"birden fazla modelin birleştirilmesi genelli
 - [11] [GBDT Açıklaması: LightGBM, XGBoost ve CatBoost Nasıl Çalışır? - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: Güçlü Yönleri Birleştirerek Model Performansını Artırma - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Deep Learning Intrusion Detection System'lerini Nasıl Geliştirir?](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

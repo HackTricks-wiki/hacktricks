@@ -526,4 +526,5 @@ Decryption, beklenen değeriyle birlikte her **device posture check** dahil olma
 - [13] [CyberStrikeAI sahada: kuruluşlara yönelik gerçek saldırılarda AI kullanımı](https://securelist.com/tr/cyberstrikeai-attacks/121715)
 - [14] [Microsoft Learn - Şifrelenmiş Report Server verilerini depolama](https://learn.microsoft.com/en-us/sql/reporting-services/install-windows/ssrs-encryption-keys-store-encrypted-report-server-data?view=sql-server-ver16)
 - [15] [Microsoft Learn - RSReportServer.config yapılandırma dosyası](https://learn.microsoft.com/en-us/sql/reporting-services/report-server/rsreportserver-config-configuration-file?view=sql-server-ver17)
+
 {{#include ../../banners/hacktricks-training.md}}

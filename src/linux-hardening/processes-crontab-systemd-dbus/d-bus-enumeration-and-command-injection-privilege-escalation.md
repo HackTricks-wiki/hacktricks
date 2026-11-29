@@ -599,4 +599,5 @@ Bir yöntemin erişilebilir olup olmadığını doğrulamak için `dbusmap --ena
 - [5] [taviso/dbusmap - "D-Bus için Nmap"](https://github.com/taviso/dbusmap)
 - [6] [initstring/uptux](https://github.com/initstring/uptux)
 - [7] [dbus.freedesktop.org - D-Bus belgeleri](http://dbus.freedesktop.org/doc/dbus-specification.html)
+
 {{#include ../../banners/hacktricks-training.md}}

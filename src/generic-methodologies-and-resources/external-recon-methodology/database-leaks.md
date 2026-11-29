@@ -46,4 +46,5 @@
 - [13] [Leaked.Domains - Evrensel Arama](https://leaked.domains/)
 - [14] [WhiteIntel - Dark Web İstihbarat ve İzleme Platformu](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

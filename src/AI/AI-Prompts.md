@@ -931,4 +931,5 @@ Bu, saldırgan şifrelenmiş blob'u veya API token sayaçlarını görmese bile 
 - [29] [Unicode code chart – Tags (U+E0000–U+E007F)](https://www.unicode.org/charts/PDF/UE0000.pdf)
 - [30] [Check Point Research — Modeli Serbest Bırak, Gateway'i Sat: Jailbreak Paketlerinde Gizlenen Prompt Adware](https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/)
 - [31] [AGENTS.md ile Codex özel talimatları](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
 {{#include ../banners/hacktricks-training.md}}

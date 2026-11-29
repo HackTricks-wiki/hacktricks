@@ -43,4 +43,5 @@ flipper-zero/fz-ibutton.md
 
 - [1] [Flipper Zero ile iButton'ı evcilleştirmek](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — Yazılım üzerinden 1-Wire iletişimi](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -116,4 +116,5 @@ Bu yol engine/version-specific'tir ve RE gerektirir. Ayrıntılı incelemeler, e
 - [4] [Lua 5.1 bytecode'unu Exploit etmek (verifier bypass'ları/notları içeren gist)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Lua 5.1 Reference Manual](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Lua 5.2 Reference Manual](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

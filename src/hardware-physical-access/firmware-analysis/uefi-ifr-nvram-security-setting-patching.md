@@ -80,4 +80,5 @@ Doğrulama için firmware menüsüne güvenmeyin. **System Information (`msinfo3
 - [7] [UEFITool - UEFI firmware image görüntüleyicisi ve parser'ı](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - UEFI IFR'yi insan tarafından okunabilir metne çıkarma](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [flashrom manual - programmer'lar ve read/write işlemleri](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}
