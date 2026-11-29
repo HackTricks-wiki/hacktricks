@@ -1,20 +1,21 @@
-# Suricata & Iptables チートシート
+# <span class="translation-source-anchor" id="suricata--iptables-cheatsheet"></span>Suricata & Iptables チートシート
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 ## Iptables
 
-### チェーン
+### <span class="translation-source-anchor" id="chains"></span>チェーン
 
-iptables では、各チェーンはパケットに一致するルールを順番に並べたリストです。デフォルトの `filter` テーブルには、組み込みの `INPUT`、`FORWARD`、`OUTPUT` チェーンがあります。`nat` などの他のテーブルは、カーネルの設定やロードされているモジュールによって利用できる場合があります。<sup>[[1]](#references)</sup>
+iptables では、各チェーンはパケットに一致するルールを順に並べたリストです。デフォルトの `filter` テーブルには、組み込みの `INPUT`、`FORWARD`、`OUTPUT` チェーンがあります。`nat` などの他のテーブルは、カーネルの設定やロードされているモジュールによって利用できる場合があります。<sup>[[1]](#references)</sup>
 
-- **入力チェーン**: 受信接続の動作を管理するために使用されます。
-- **転送チェーン**: ローカルシステム宛てではない受信接続を処理するために使用されます。これは、受信したデータを別の宛先へ転送するルーターとして動作するデバイスで一般的です。このチェーンは、主にシステムがルーティング、NAT、または類似の処理に関与している場合に関係します。
-- **出力チェーン**: 送信接続を制御するために使用されます。
+- **Input Chain**: 着信接続の動作を管理するために使用されます。
+- **Forward Chain**: ローカルシステム宛てではない着信接続を処理するために使用されます。これは、受信したデータを別の宛先に転送するルーターなどの機器で一般的です。このチェーンは、主にシステムがルーティング、NAT などの処理に関与している場合に関係します。
+- **Output Chain**: 発信接続を制御するためのチェーンです。
 
-これらのチェーンにより、ネットワークトラフィックが秩序立って処理され、システムへのデータの流入、システム内の通過、システムからの流出を制御する詳細なルールを指定できます。
+これらのチェーンにより、ネットワークトラフィックが順序立てて処理され、システムへのデータの流入、システム内の通過、システムからの流出を制御する詳細なルールを指定できます。
 
-文字列マッチの例では標準の `string` マッチを使用します。`--icase` を指定しない限り、大文字と小文字は区別されます。また、`--algo` によって BM または KMP の検索方式を選択できます。<sup>[[2]](#references)</sup>
+文字列一致の例では、標準の `string` マッチを使用しています。一致判定では `--icase` を指定しない限り大文字と小文字が区別され、`--algo` は BM または KMP の検索方式を選択します。<sup>[[2]](#references)</sup>
+
 ```bash
 # Delete all rules
 iptables -F
@@ -51,11 +52,13 @@ iptables-save > /etc/sysconfig/iptables
 ip6tables-save > /etc/sysconfig/ip6tables
 iptables-restore < /etc/sysconfig/iptables
 ```
+
 ## Suricata
 
-### インストールと設定
+### <span class="translation-source-anchor" id="install--config"></span>インストールと設定
 
-以下のパッケージコマンドはディストリビューションおよびリリース固有です。公式のインストールガイドでは、Ubuntu PPA、Debian backports、RPM packages、systemd service managementについて説明しています。<sup>[[3]](#references)</sup>
+以下のパッケージコマンドはディストリビューションおよびリリースによって異なります。公式インストールガイドには、Ubuntu PPA、Debian backports、RPMパッケージ、systemdサービスの管理方法が記載されています。<sup>[[3]](#references)</sup>
+
 ```bash
 # Package installation details vary by distribution and release; see References.
 # Ubuntu
@@ -65,7 +68,7 @@ apt-get install suricata
 
 # Debian
 echo "deb http://http.debian.net/debian buster-backports main" > \
-/etc/apt/sources.list.d/backports.list
+    /etc/apt/sources.list.d/backports.list
 apt-get update
 apt-get install suricata -t buster-backports
 
@@ -81,7 +84,7 @@ suricata-update
 ## To use the dowloaded rules update the following line in /etc/suricata/suricata.yaml
 default-rule-path: /var/lib/suricata/rules
 rule-files:
-- suricata.rules
+  - suricata.rules
 
 # Run
 ## Add rules in /etc/suricata/rules/suricata.rules
@@ -99,8 +102,8 @@ suricata -T -c /etc/suricata/suricata.yaml -v
 ## Config drop to generate alerts
 ## Search for the following lines in /etc/suricata/suricata.yaml and remove comments:
 - drop:
-alerts: yes
-flows: all
+    alerts: yes
+    flows: all
 
 ## Forward all packages to the queue where suricata can act as IPS
 iptables -I INPUT -j NFQUEUE
@@ -118,72 +121,78 @@ Type=simple
 
 systemctl daemon-reload
 ```
-`suricata-update` の手順は、ルールソースの取得、一覧表示、有効化、読み込みを行う Suricata の文書化されたワークフローに従います。<sup>[[4]](#references)</sup> 上記の `suricatasc` コマンドは、文書化されている非ブロッキングの Unix ソケットによるルール再読み込み方法です。<sup>[[8]](#references)</sup> NFQUEUE ルールはローカルの入力/出力トラフィックを Suricata に送信し、`-q 0` は inline 処理用のキュー 0 を選択します。<sup>[[7]](#references)</sup>
 
-### ルールの定義
+`suricata-update` の一連の処理は、ルールソースの取得、一覧表示、有効化、読み込みに関する Suricata の文書化されたワークフローに従います。<sup>[[4]](#references)</sup> 上記の `suricatasc` コマンドは、文書化されたノンブロッキングの Unix ソケットによるルール再読み込み方法です。<sup>[[8]](#references)</sup> NFQUEUE ルールはローカルの入力／出力トラフィックを Suricata に送信し、`-q 0` はインライン処理にキュー 0 を選択します。<sup>[[7]](#references)</sup>
 
-Suricata のルール/シグネチャには 3 つの部分があります。<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="rules-definitions"></span>ルールの定義
 
-- **action** は、シグネチャが一致したときに何が起こるかを指定します。
-- **header** は、プロトコル、IP アドレス、ポート、方向を選択します。
-- **rule options** は、一致に固有の詳細を定義します。
+Suricata のルール／シグネチャは 3 つの部分で構成されます。<sup>[[5]](#references)</sup>
+
+- **アクション**は、シグネチャが一致した場合に何が起きるかを指定します。
+- **ヘッダー**は、プロトコル、IP アドレス、ポート、方向を選択します。
+- **ルールオプション**は、一致条件固有の詳細を定義します。
+
 ```bash
 alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"HTTP GET Request Containing Rule in URI"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"rule"; fast_pattern; classtype:bad-unknown; sid:123; rev:1;)
 ```
-#### **有効なアクション**
 
-- alert - alert を生成する
+#### <span class="translation-source-anchor" id="valid-actions-are"></span>**有効なアクション**
+
+- alert - アラートを生成する
 - pass - パケットの以降の検査を停止する
-- **drop** - パケットを drop し、alert を生成する
-- **reject** - 一致したパケットの送信元に RST/ICMP unreachable エラーを送信する。
+- **drop** - パケットを破棄し、アラートを生成する
+- **reject** - 一致したパケットの送信元にRST/ICMP到達不能エラーを送信する。
 - rejectsrc - _reject_ と同じ
-- rejectdst - 一致したパケットの受信先に RST/ICMP エラーパケットを送信する。
-- rejectboth - 通信の両側に RST/ICMP エラーパケットを送信する。
+- rejectdst - 一致したパケットの受信先にRST/ICMPエラーパケットを送信する。
+- rejectboth - 通信の両側にRST/ICMPエラーパケットを送信する。
 
-#### **Protocols**
+#### <span class="translation-source-anchor" id="protocols"></span>**プロトコル**
 
-- tcp (tcp-traffic 用)
+- tcp（tcpトラフィック用）
 - udp
 - icmp
-- ip (ip は「all」または「any」を意味する)
-- _layer7 protocols_: http、ftp、tls、smb、dns、ssh、その他。<sup>[[5]](#references)</sup>
+- ip（ipは「すべて」または「任意」を表す）
+- _layer7プロトコル_: http、ftp、tls、smb、dns、ssh、その他。<sup>[[5]](#references)</sup>
 
-#### Source and Destination Addresses
+#### <span class="translation-source-anchor" id="source-and-destination-addresses"></span>送信元および宛先アドレス
 
-Suricata は、IP 範囲、否定、およびグループ化されたアドレスリストをサポートする。<sup>[[5]](#references)</sup>
+Suricataは、IP範囲、否定、およびグループ化されたアドレスリストをサポートします。<sup>[[5]](#references)</sup>
 
-| Example                       | Meaning                                  |
-| ----------------------------- | ---------------------------------------- |
-| ! 1.1.1.1                     | 1.1.1.1 以外のすべての IP アドレス       |
-| !\[1.1.1.1, 1.1.1.2]          | 1.1.1.1 と 1.1.1.2 以外のすべての IP アドレス |
-| $HOME_NET                     | yaml 内の HOME_NET の設定                |
-| \[$EXTERNAL\_NET, !$HOME_NET] | EXTERNAL_NET かつ HOME_NET ではない      |
-| \[10.0.0.0/24, !10.0.0.5]     | 10.0.0.5 を除く 10.0.0.0/24              |
+| 例                            | 意味                                       |
+| ----------------------------- | ------------------------------------------ |
+| ! 1.1.1.1                     | 1.1.1.1以外のすべてのIPアドレス             |
+| !\[1.1.1.1, 1.1.1.2]          | 1.1.1.1と1.1.1.2以外のすべてのIPアドレス     |
+| $HOME_NET                     | yamlでのHOME_NETの設定値                   |
+| \[$EXTERNAL\_NET, !$HOME_NET] | EXTERNAL_NETであり、HOME_NETではないもの    |
+| \[10.0.0.0/24, !10.0.0.5]     | 10.0.0.5を除く10.0.0.0/24                  |
 
-#### Source and Destination Ports
+#### <span class="translation-source-anchor" id="source-and-destination-ports"></span>送信元および宛先ポート
 
-Suricata は、ポート範囲、否定、およびポートのリストをサポートする。<sup>[[5]](#references)</sup>
+Suricataは、ポート範囲、否定、およびポートのリストをサポートします。<sup>[[5]](#references)</sup>
 
-| Example         | Meaning                                |
-| --------------- | -------------------------------------- |
-| any             | 任意のアドレス                         |
-| \[80, 81, 82]   | ポート 80、81、82                      |
-| \[80: 82]       | 80 から 82 までの範囲                  |
-| \[1024: ]       | 1024 から最大のポート番号まで          |
-| !80             | 80 以外のすべてのポート               |
-| \[80:100,!99]   | 80 から 100 までの範囲。ただし 99 を除く |
-| \[1:80,!\[2,4]] | 1 から 80 までの範囲。ただしポート 2 と 4 を除く |
+| 例              | 意味                                     |
+| --------------- | ---------------------------------------- |
+| any             | 任意のアドレス                           |
+| \[80, 81, 82]   | ポート80、81、および82                   |
+| \[80: 82]       | 80から82までの範囲                       |
+| \[1024: ]       | 1024からポート番号の最大値まで           |
+| !80             | 80以外のすべてのポート                   |
+| \[80:100,!99]   | 99を除く80から100までの範囲              |
+| \[1:80,!\[2,4]] | ポート2と4を除く1から80までの範囲         |
 
-#### Direction
+#### <span class="translation-source-anchor" id="direction"></span>方向
 
-Suricata のルールでは、評価対象となる通信方向を指定できる。<sup>[[5]](#references)</sup>
+Suricataのルールでは、評価対象となる通信の方向を指定できます。<sup>[[5]](#references)</sup>
+
 ```
 source -> destination
 source <> destination  (both directions)
 ```
-#### キーワード
 
-以下の例では、Suricata のルールキーワード（metadata、IP、ICMP、payload、アプリケーション層オプションなど）を使用しています。公式のルールドキュメントでは、これらの分類と構文がまとめられています。<sup>[[6]](#references)[[9]](#references)</sup>
+#### <span class="translation-source-anchor" id="keywords"></span>キーワード
+
+以下の例では、メタデータ、IP、ICMP、ペイロード、アプリケーション層のオプションなど、Suricataのルールキーワードを使用しています。公式のルールドキュメントには、これらの分類と構文が記載されています。<sup>[[6]](#references)[[9]](#references)</sup>
+
 ```bash
 # Meta Keywords
 msg: "description"; #Set a description to the rule
@@ -225,15 +234,16 @@ drop tcp any any -> any any (msg:"regex"; pcre:"/CTF\{[\w]{3}/i"; sid:10001;)
 ## Drop by port
 drop tcp any any -> any 8000 (msg:"8000 port"; sid:1000;)
 ```
+
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [iptables(8) — Linux マニュアルページ](https://man7.org/linux/man-pages/man8/iptables.8.html)
 - [2] [iptables-extensions(8) — Linux マニュアルページ](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html)
 - [3] [3. インストール — Suricata 7.0.14 ドキュメント](https://docs.suricata.io/en/suricata-7.0.14/install.html)
 - [4] [9.1. Suricata-Update によるルール管理 — Suricata 8.0.1 ドキュメント](https://docs.suricata.io/en/suricata-8.0.1/rule-management/suricata-update.html)
-- [5] [8.1. ルール形式 — Suricata 8.0.3 ドキュメント](https://docs.suricata.io/en/suricata-8.0.3/rules/intro.html)
-- [6] [8.7. Payload キーワード — Suricata 8.0.3 ドキュメント](https://docs.suricata.io/en/suricata-8.0.3/rules/payload-keywords.html)
-- [7] [15. Linux での IPS/inline のセットアップ — Suricata 7.0.15 ドキュメント](https://docs.suricata.io/en/suricata-7.0.15/setting-up-ipsinline-for-linux.html)
+- [5] [8.1. ルールの形式 — Suricata 8.0.3 ドキュメント](https://docs.suricata.io/en/suricata-8.0.3/rules/intro.html)
+- [6] [8.7. ペイロードキーワード — Suricata 8.0.3 ドキュメント](https://docs.suricata.io/en/suricata-8.0.3/rules/payload-keywords.html)
+- [7] [15. Linux での IPS/インラインのセットアップ — Suricata 7.0.15 ドキュメント](https://docs.suricata.io/en/suricata-7.0.15/setting-up-ipsinline-for-linux.html)
 - [8] [9.3. ルールの再読み込み — Suricata 7.0.14 ドキュメント](https://docs.suricata.io/en/suricata-7.0.14/rule-management/rule-reload.html)
 - [9] [8. Suricata ルール — Suricata 8.0.3 ドキュメント](https://docs.suricata.io/en/suricata-8.0.3/rules/index.html)
 
