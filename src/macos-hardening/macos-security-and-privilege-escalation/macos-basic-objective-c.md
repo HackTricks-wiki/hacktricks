@@ -70,7 +70,7 @@ Metode klase definišu se **znakom plus** (+), a ne crticom (-) koja se koristi 
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Metode za postavljanje i čitanje svojstava
 
 Da biste **postavili** i **dohvatili** svojstva, to možete uraditi pomoću **tačkaste notacije** ili kao da **pozivate metod**:
 ```objectivec
