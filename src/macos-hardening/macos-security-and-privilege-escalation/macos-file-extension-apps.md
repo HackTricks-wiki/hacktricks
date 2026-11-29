@@ -209,7 +209,7 @@ open 'applescript://com.apple.scripteditor?action=new&script=display%20dialog%20
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Objective-See — віддалена експлуатація Mac через користувацькі URL-схеми](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs — обхід Gate: детальніший погляд на вразливості Gatekeeper у macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

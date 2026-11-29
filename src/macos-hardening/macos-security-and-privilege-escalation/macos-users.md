@@ -33,7 +33,7 @@ for i in "${state[@]}"; do sysadminctl -"${i}" status; done;
 
 macOS також підтримує облікові записи програм від зовнішніх постачальників. Демон `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) надає доступ до даних Accounts framework, а модулі автентифікації можна знайти в `/System/Library/Accounts/Authentication/`. Це облікові записи програм і служб, які не обов’язково є ідентичностями, що можуть входити в систему через вікно входу macOS. `accountsd` також зчитує відомі типи облікових записів із `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Apple Developer — корисне навантаження керування обліковими записами пристрою](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — дозволи BSD і власність: облікові записи адміністратора та root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

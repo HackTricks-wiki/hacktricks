@@ -28,7 +28,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація Apple для розробників — Apple Event Manager](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Документація Apple для розробників — тимчасові винятки App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

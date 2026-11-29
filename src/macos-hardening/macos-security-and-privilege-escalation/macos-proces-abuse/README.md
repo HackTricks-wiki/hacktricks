@@ -357,7 +357,7 @@ macos-vim-applications-injection.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Shield — виявлення ін’єкції в процеси macOS з відкритим кодом (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — фреймворк EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)

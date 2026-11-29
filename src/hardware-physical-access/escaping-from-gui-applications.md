@@ -287,7 +287,7 @@ Explorer: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](
 | ⌘.                         | Зупинити завантаження поточної вкладки |
 | ⌘⌥F (Command-Option/Alt-F) | Пошук у поштовій скриньці       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Breaking Out of Citrix and other Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
 - [2] [Give me a browser, I'll give you a shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)

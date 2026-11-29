@@ -14,7 +14,7 @@ CVE-2025-6019 була шляхом підвищення привілеїв у `
 
 Для пасивної перевірки перегляньте метадані служби UDisks, політику `org.freedesktop.udisks2.modify-device`, `xfs_growfs` та встановлений пакет `libbd_fs2`. SUSE вказує версію `libbd_fs2` `2.26-150400.3.5.1` як виправлену для openSUSE Leap 15.6; конкретна виправлена версія залежить від продукту. Наявність політики та пакета — це лише зачіпки, а не доказ того, що виклик може монтувати пристрій або змінювати його розмір. Під час переліку не змінюйте точки монтування та не викликайте методи D-Bus.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Повідомлення SUSE про CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Оновлення безпеки SUSE pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)

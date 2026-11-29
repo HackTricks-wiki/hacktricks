@@ -88,7 +88,7 @@ diamond-ticket.md
 
 Інші невеликі хитрощі, які можуть застосувати захисники: **створювати сповіщення про події 4769 для важливих користувачів**, наприклад стандартного облікового запису адміністратора домену, а також створювати сповіщення про **використання RC4 для `krbtgt`** у доменах, які зазвичай видають квитки AES.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Kerberos (II): How to attack Kerberos?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Kerberos: Golden Tickets](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)

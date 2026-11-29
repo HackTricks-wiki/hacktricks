@@ -163,7 +163,7 @@ math.isqrt(2500)  # 50
 
 Щоб ознайомитися з ширшими добірками утиліт для стеганографії та ресурсів для конкретних технік, перегляньте stego-toolkit і добірку 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [DominicBreuker/stego-toolkit — Docker-образ із найпопулярнішими інструментами стеганографії](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston та ін. — специфікація ECMA-376 Open Packaging Conventions](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

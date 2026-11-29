@@ -138,7 +138,7 @@ run
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Це ж просто принтер… Що найгірше може статися?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Багатофункціональний принтер Xerox Versalink C7025: уразливості до Pass-Back-атаки (виправлено)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

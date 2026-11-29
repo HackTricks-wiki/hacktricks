@@ -95,7 +95,7 @@ python3 psexec.py lab.local/DAuser@dc.lab.local -k -no-pass
 - Microsoft почала поступово відмовлятися від **видачі сервісних квитків RC4** через CVE-2026-20833; використання лише AES etypes на KDC одночасно посилює захист домену та узгоджується з інструментами для diamond/sapphire (`/opsec` уже примусово використовує AES). Використання RC4 у підроблених PAC дедалі частіше буде помітним.<sup>[[6]](#references)</sup>
 - Проєкт Splunk Security Content надає телеметрію attack-range для diamond ticket, а також засоби виявлення, як-от *Індикатор імперсонації адміністратора домену Windows*, що зіставляє незвичні послідовності Event ID 4768/4769/4624 і зміни груп PAC. Повторне відтворення цього набору даних (або створення власного за допомогою команд вище) допоможе перевірити покриття SOC для T1558.001 і водночас надасть конкретну логіку сповіщень, яку можна обійти.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Palo Alto Unit 42 – Дорогоцінне каміння: нове покоління атак Kerberos (2022)](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket: ми любимо гратися з квитками (2023)](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

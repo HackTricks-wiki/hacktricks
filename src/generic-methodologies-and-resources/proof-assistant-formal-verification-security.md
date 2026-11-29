@@ -60,7 +60,7 @@ rg -n 'native_decide|decide\s+\+native|bv_decide|sorry|axiom' .
 
 `lean4checker` забезпечує корисний додатковий рівень захисту, але довіряє структурній коректності файлів `.olean`, а запуск недовіреного Lean meta-code сам по собі може скомпрометувати середовище перевірки. Для доказів високого ризику comparator експортує доказ за межі sandbox, звіряє твердження з довіреним завданням і може відтворити доказ за допомогою незалежно реалізованих перевіряльників; різноманітність реалізацій зменшує ймовірність того, що один і той самий хибний результат буде прийнятий усюди через дефект компілятора, середовища виконання або ядра.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [`String.Pos.Raw.extract` model/runtime mismatch and use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Fix `String.Pos.Raw.extract` model/runtime mismatch - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

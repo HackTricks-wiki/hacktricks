@@ -153,7 +153,7 @@ $ tar xf SynologyPhotos-rtd1619b-1.7.0-0794.tar
 * [`libsodium`](https://github.com/jedisct1/libsodium) – еталонна реалізація secretstream XChaCha20-Poly1305.
 * [`msgpack`](https://msgpack.org/) – серіалізація заголовків.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Extraction of Synology encrypted archives – Synacktiv (Pwn2Own IE 2024)](https://www.synacktiv.com/publications/extraction-des-archives-chiffrees-synology-pwn2own-irlande-2024.html)
 - [2] [synodecrypt on GitHub](https://github.com/synacktiv/synodecrypt)

@@ -254,7 +254,7 @@ MAE = (1/n) * Σ|y_i - ŷ_i|
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [scikit-learn — Попередня обробка даних](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn — Імпутація пропущених значень](https://scikit-learn.org/stable/modules/impute.html)

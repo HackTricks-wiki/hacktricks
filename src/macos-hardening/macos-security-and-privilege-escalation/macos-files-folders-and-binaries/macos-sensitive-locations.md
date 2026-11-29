@@ -338,7 +338,7 @@ sudo sqlite3 /Library/Application\ Support/ApplePushService/aps.db
 - **The Bulletin Board**: в iOS він показує банер, який зникає та зберігається в Notification Center.
 - **`NSUserNotificationCenter`**: застаріла служба центру сповіщень у macOS. У старіших версіях база даних зазвичай розташована в `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`; у Sequoia та новіших версіях її перенесли до `~/Library/Group Containers/group.com.apple.usernoted/db2/db`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [HelpNetSecurity – entitlement macOS gcore дозволив вилучити головний ключ Keychain (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Безпека платформ Apple – захист даних Keychain](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

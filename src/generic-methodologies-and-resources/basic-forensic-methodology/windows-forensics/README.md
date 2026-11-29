@@ -499,7 +499,7 @@ Security Event ID 1102 фіксує очищення журналу аудиту
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Очищення Plug and Play у Windows](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com — Дослідження поширених процесів Windows](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

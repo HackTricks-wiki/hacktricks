@@ -93,7 +93,7 @@ Apple виправила проблему в macOS **Ventura 13.4**, **Monterey 
 3. **Постачайте скрипти з `-T` (taint mode)**, щоб Perl ігнорував `PERL5OPT` та інші небезпечні перемикачі, коли ввімкнено перевірку taint.
 4. **Підтримуйте macOS в актуальному стані** – “Migraine” повністю виправлено в поточних релізах.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Microsoft Security Blog – New macOS vulnerability, Migraine, could bypass System Integrity Protection (CVE-2023-32369)](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
 - [2] [Hackyboiz – macOS: Part1 - SIP Bypass](https://hackyboiz.github.io/2025/05/11/clalxk/MacOS_SIP-Bypass_en/)

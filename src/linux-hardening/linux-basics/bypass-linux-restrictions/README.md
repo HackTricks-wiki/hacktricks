@@ -384,7 +384,7 @@ bypass-fs-protections-read-only-no-exec-distroless/
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [PayloadsAllTheThings - Ін’єкція команд](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection#exploits)
 - [2] [Bo0oM - Шпаргалка з обходу WAF](https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet)

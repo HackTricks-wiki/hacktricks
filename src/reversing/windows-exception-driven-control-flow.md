@@ -68,7 +68,7 @@ popfq
 
 Якщо handler потрібен лише один крок, очистіть `0x100` у `EFlags` відновленого контексту перед продовженням. Також відрізняйте кроки, зумовлені TF, від подій апаратних точок зупинки, перевіряючи адресу, що спричинила подію, і стан налагодження; обидва типи можуть з’являтися як `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Щодо налаштувань першого й другого шансу `sxe`, `sxd` і `sxi` у WinDbg див. [Автоматизація винятків у WinDbg](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Check Point Research — Anti-Debug: винятки](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn — обробка винятків налагоджувачем](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

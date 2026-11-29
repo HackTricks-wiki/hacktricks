@@ -155,7 +155,7 @@ find / -maxdepth 3 \( -name docker.sock -o -name containerd.sock -o -name crio.s
 - Підозрілі монтування та runtime-сокети часто дають швидший шлях до впливу, ніж будь-який kernel exploit.
 - Поєднання слабких налаштувань runtime та слабких обмежень ресурсів зазвичай свідчить про загалом надто permissive середовище контейнерів, а не про одну окрему помилку.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Стандарти безпеки Pod у Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Повідомлення Docker про безпеку: кілька вразливостей у runc, BuildKit і Moby](https://docs.docker.com/security/security-announcements/)

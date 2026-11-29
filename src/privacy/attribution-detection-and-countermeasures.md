@@ -192,7 +192,7 @@ Defenders можуть створювати high-confidence signals, не нам
 
 Завжди підтримуйте щонайменше дві гіпотези: infrastructure, якою керує actor, проти compromised/shared intermediary; один actor проти multi-tenant service; deliberate evasion проти legitimate privacy/CDN behavior. Здатність пояснити невизначеність є частиною коректного detection.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Google Cloud/Mandiant — Актори шпигунства, пов'язані з Китаєм, використовують ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

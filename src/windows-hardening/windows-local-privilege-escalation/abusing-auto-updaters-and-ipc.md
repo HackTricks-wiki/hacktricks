@@ -396,7 +396,7 @@ Google також повідомила про змінений `Notifycfg.ini`, 
 
 Служба закриває дескриптори перевірки до того, як `pnputil` відкриє INF, залишаючи [TOCTOU-вікно](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk), яке веде до інсталяції драйвера, а не до виконуваного файла оновлення. Oplock дає змогу синхронізувати підміну між перевіркою та відкриттям файла інсталятором. Той самий IPC також надає [переспрямування вводу з secure desktop](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring) за окремих умов, пов’язаних із згодою користувача. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 - [1] [Рекомендація з безпеки — Netskope Client для Windows — локальне підвищення привілеїв через підроблений сервер (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Рекомендація з безпеки Netskope NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN — плагін Netskope](https://github.com/AmberWolfCyber/NachoVPN)

@@ -201,7 +201,7 @@ sigdigger_20220308_170858Z_2560000_433500000_float32_iq.raw
 
 Щоб отримати біти після **визначення частотної модуляції сигналу** та **швидкості символів**, можна скористатися **тим самим методом, що й у прикладі AM**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [SigDigger — безкоштовний аналізатор цифрових сигналів для GNU/Linux і macOS](https://github.com/BatchDrake/SigDigger)
 

@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath часто корисний для алгебраїчних обчислень, обчислень із ґратками, RSA та еліптичними кривими.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація PyCryptodome — встановлення](https://www.pycryptodome.org/src/installation)
 - [2] [Документація SageMath — посібник зі встановлення](https://doc.sagemath.org/html/en/installation/)

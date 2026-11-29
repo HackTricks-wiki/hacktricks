@@ -101,7 +101,7 @@
   2. Прискорте перекази, щоб перевірити затримку моніторингу (кілька переходів за хвилини/блоки).
 - **Вимірювання**: час зіставлення подій між телеметрією та комерційною аналітикою блокчейну, повнота відновленого шляху, здатність визначити точки блокування під час реального інциденту та точність сповіщень про аномальну швидкість/вартість переміщення активів між блокчейнами.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Кіберфреймворк загроз для цифрових активів AADAPT(TM) (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Фреймворк MITRE AADAPT як дорожня карта для Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

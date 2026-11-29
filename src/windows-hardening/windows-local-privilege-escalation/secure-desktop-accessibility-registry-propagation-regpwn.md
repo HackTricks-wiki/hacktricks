@@ -73,7 +73,7 @@ C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml
 uiaccess-admin-protection-bypass.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [RegPwn PoC](https://github.com/mdsecactivebreach/RegPwn)

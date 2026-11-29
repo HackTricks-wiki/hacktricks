@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - Аудитуйте зміни в `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior`. Подія безпеки 4657 реєструє зміну значення реєстру, коли для ключа налаштовано SACL для аудиту операцій **Set Value**.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Microsoft: Скидання пароля адміністратора Directory Services Restore Mode](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Підступне закріплення в Active Directory №11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

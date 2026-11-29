@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **Блокуйте функції, що рідко використовуються** – налаштування “Enhanced Security” у Reader для підприємств дають змогу вимкнути JavaScript, мультимедіа та 3D-візуалізацію.
 5. **Навчайте користувачів** – social engineering (приманки у вигляді рахунків і резюме) залишається початковим вектором; навчіть співробітників пересилати підозрілі вкладення до IR.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Довідник з форензики для CTF](https://trailofbits.github.io/ctf/forensics/)
 - [2] [MalDoc in PDF – обхід виявлення шляхом вбудовування шкідливого файла Word у PDF](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

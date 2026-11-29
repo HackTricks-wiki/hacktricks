@@ -758,7 +758,7 @@ litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash 
 - [https://github.com/bnagy/francis/tree/master/exploitaben](https://github.com/bnagy/francis/tree/master/exploitaben)
 - [https://github.com/ant4g0nist/crashwrangler](https://github.com/ant4g0nist/crashwrangler)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Реагування на інциденти в OS X: скриптинг та аналіз](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
 - [2] [Джеремі Браун — Літо fuzzing: MacOS — село AppSec на DEF CON 29](https://www.youtube.com/watch?v=T5xfL9tEg44)

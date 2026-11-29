@@ -30,7 +30,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Esolang, вікі езатеричних мов програмування](https://esolangs.org/wiki/Main_Page)
 - [2] [Оригінальний writeup WolvCTF 2024 Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

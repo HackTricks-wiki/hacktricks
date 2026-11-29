@@ -451,7 +451,7 @@ cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [База даних рекомендацій RustSec](https://rustsec.org)
 - [2] [Cargo-vet: «Аудит залежностей Rust»](https://mozilla.github.io/cargo-vet/)

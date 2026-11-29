@@ -378,7 +378,7 @@ AWS SECRET
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Як не допустити потрапляння секретів до публічних репозиторіїв (GitHub Blog, 29 лютого 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – Знайти, перевірити й проаналізувати leaked credentials](https://github.com/trufflesecurity/trufflehog)

@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Механізм **не** потребує назви issue, маркерів `hel`/`hey` чи конкретних варіантів шифрування, показаних тут; вони лише ідентифікують одну реалізацію. Ідея, яку можна повторно використовувати, — відокремити змінюваний стан хоста від двонапрямлених зашифрованих об’єктів і прив’язати обидва до ID хоста.<sup>[[1]](#references)</sup> Інший спосіб передавання через GitHub issue описано в [нотатках щодо користувацького listener AdaptixC2](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Запасний варіант через коментар до issue, який змінює облікові дані репозиторію замість передавання стану сеансу, описано в розділі [Вебсервіси та dead-drop-резолвери](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Kaspersky Securelist – Операція FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – Кінцеві точки REST API для issues](https://docs.github.com/en/rest/issues/issues)

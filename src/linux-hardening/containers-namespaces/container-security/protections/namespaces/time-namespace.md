@@ -153,7 +153,7 @@ PY
 
 Для більшості container breakout time namespace не буде першим механізмом, який ви досліджуватимете. Однак повний розділ про container security має згадати його, оскільки він є частиною сучасної моделі kernel і час від часу має значення в advanced runtime scenarios.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Linux `time_namespaces(7)` manual page](https://man7.org/linux/man-pages/man7/time_namespaces.7.html)
 - [2] [Time Namespaces: Per-Container Clock Offsets for CLOCK_MONOTONIC / CLOCK_BOOTTIME - Linux Kernel Internals](https://kernel-internals.org/time/time-namespaces/)

@@ -69,7 +69,7 @@ y_super = C(h_hat)
 
 У MLP для зображень композиція ознак особливо прямолінійна. З transformer складніше, оскільки attention має зібрати вибрані активації ознак в одному residual stream; стаття не показує, як примусово забезпечити це для комбінації поза розподілом. Тож твердження про маніпулювання поведінковими напрямами чи напрямами відмови, фізичними системами комп’ютерного зору або передовими моделями залишаються гіпотезами.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Wilkinson and Anley — Попереднє дослідження інтерпретованих adversarial-атак через інтерференцію ознак у superposition (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Інтерпретовані adversarial-атаки в superposition](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

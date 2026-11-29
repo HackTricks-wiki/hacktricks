@@ -185,7 +185,7 @@ Mixnet, як-от Nym або Katzenpost, використовують пакет
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [EFF — Як вибрати VPN, що підходить саме вам](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Рекомендації з безпеки пристроїв: віртуальні приватні мережі](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

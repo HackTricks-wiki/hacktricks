@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME може натомість записати дані у сховище пристрою, використавши `path=/sdcard/ram.lime`, але це змінить сховище пристрою й потребує достатньо вільного місця. Зафіксуйте цей побічний ефект і обчисліть хеш отриманого образу.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [NIST SP 800-101 Rev. 1 — Настанови з криміналістичного аналізу мобільних пристроїв](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 — Атаки Smudge на сенсорні екрани смартфонів](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

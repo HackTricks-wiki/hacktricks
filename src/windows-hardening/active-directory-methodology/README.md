@@ -1084,7 +1084,7 @@ ldap-signing-and-channel-binding.md
   - **Імперсонація квитка**: Використання ключів **aes** для створення квитків допомагає уникнути виявлення, оскільки не відбувається перехід на NTLM.
   - **Атаки DCSync**: Рекомендується виконувати їх не з Domain Controller, щоб уникнути виявлення ATA, оскільки безпосередній запуск із Domain Controller спричинить сповіщення.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Посібник з атак на довіру між доменами](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Підроблення довіри для deception в Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

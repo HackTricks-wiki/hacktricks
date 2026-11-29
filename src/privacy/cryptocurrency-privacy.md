@@ -129,7 +129,7 @@ Monero використовує one-time stealth addresses для outputs, RingC
 
 Для Bitcoin Silent Payments, повністю shielded Zcash, GNU Taler, federated Chaumian e-cash і BOLT 12 перейдіть до [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Bitcoin.org — Захистіть свою приватність](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Функції приватності](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

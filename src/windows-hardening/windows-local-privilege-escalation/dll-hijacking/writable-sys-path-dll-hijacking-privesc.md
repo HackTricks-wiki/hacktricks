@@ -147,7 +147,7 @@ Get-CimInstance Win32_Service -Filter "Name='Schedule'" | Select-Object Name, St
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Windows DLL Hijacking (сподіваюся) — пояснення](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [Підозрілий DLL, завантажений для persistence або privilege escalation](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

@@ -69,7 +69,7 @@ ls -la /tmp/py-bp-executed
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Злам за допомогою змінних середовища - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — хук конфігурації для конкретного сайту](https://docs.python.org/3/library/site.html)

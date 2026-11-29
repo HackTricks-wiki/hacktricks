@@ -342,7 +342,7 @@ defi-amm-hook-precision.md
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Proof of stake - Wikipedia — Доказ частки](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [Public Key & Private Key Explained - Mycryptopedia — Пояснення відкритого та закритого ключів](https://www.mycryptopedia.com/public-key-private-key-explained/)

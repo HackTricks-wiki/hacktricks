@@ -110,7 +110,7 @@ OWASP Threat Dragon — це безкоштовний кросплатформн
 
 Microsoft's Threat Modeling Tool — це безкоштовний інструмент, який можна завантажити, для аналізу проєктування програмного забезпечення. Його workflow створює діаграму, ідентифікує загрози та підтримує їх пом’якшення й перевірку за допомогою підходу STRIDE.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Пам’ятка з моделювання загроз](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Моделювання загроз — The Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

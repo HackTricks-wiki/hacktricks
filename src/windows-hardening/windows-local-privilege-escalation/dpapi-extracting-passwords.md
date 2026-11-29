@@ -509,7 +509,7 @@ Console.WriteLine(Encoding.UTF8.GetString(clear));
 
 > ПОРАДА: інші зашифровані артефакти (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) захищені DPAPI **без** ентропії (`16` нульових байтів). Тому їх можна розшифрувати безпосередньо за допомогою `ProtectedData.Unprotect`, щойно буде отримано привілеї SYSTEM.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Synacktiv — Чи варто довіряти вашому zero trust? Обхід перевірок стану Zscaler](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [Секрети DPAPI. Аналіз безпеки та відновлення даних у DPAPI](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

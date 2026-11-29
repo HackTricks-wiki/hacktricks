@@ -296,7 +296,7 @@ homograph-attacks.md
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Виправлення кліку: запобігання вектору атаки ClickFix](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [PoC Pastejacking – GitHub](https://github.com/dxa4481/Pastejacking)

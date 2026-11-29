@@ -174,7 +174,7 @@ privilege-escalation-abusing-tokens.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Розуміння токенів доступу та зловживання ними — Частина II](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962)
 - [2] [Зловживання токенами Windows для компрометації Active Directory без взаємодії з LSASS](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)

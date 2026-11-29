@@ -212,7 +212,7 @@ capsh --print 2>/dev/null | grep -E 'Current:|Bounding'
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Попередження безпеки runc: вихід із контейнера через зловживання «замаскованим шляхом» унаслідок гонок під час монтування (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Випуск інструмента – insject: інжектор просторів імен Linux](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

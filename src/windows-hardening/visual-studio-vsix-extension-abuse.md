@@ -79,7 +79,7 @@ VS Code використовує інший extension host і маніфест. 
 
 Окрема атака під час завантаження проєкту може виконати шкідливий [таргет MSBuild `GetFrameworkPaths`](visual-studio-project-msbuild-execution.md) без встановлення VSIX.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [MDSec — Повторний аналіз розширень Visual Studio](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn — Про VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

@@ -411,7 +411,7 @@ find /sys -maxdepth 4 -writable 2>/dev/null | head -n 50
 
 На тому самому вузлі були доступні `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` і `config.gz`, але не були доступні `uevent_helper`, змінні EFI, записи thermal або `sched_debug`. Деструктивні тригери ядра не запускалися. Це підтверджує, що ланцюжки з host-root, `/var`, станом kubelet, сокетами й обробниками на host можна відтворити, тоді як методи з помічниками procfs/sysfs залежать від конкретної версії ядра, режиму монтування, шляху payload і тригера.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Локальні файли та шляхи, які використовує Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Контейнер cilium-agent може отримати доступ до host через mount `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

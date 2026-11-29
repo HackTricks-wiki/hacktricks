@@ -206,7 +206,7 @@ RC4 — застарілий потоковий шифр; шифрування �
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Trail of Bits — Недбалість проти майстерності в криптографії](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A — Рекомендації щодо режимів роботи блокових шифрів](https://csrc.nist.gov/pubs/sp/800/38/a/final)

@@ -54,7 +54,7 @@ new Worker(URL.createObjectURL(blob));
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [EMBRACE: Технічний огляд вбудованих браузерів у настільних AI-асистентах](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Злам п’яти AI-асистентів із вбудованими браузерами](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

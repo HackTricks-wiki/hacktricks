@@ -119,7 +119,7 @@ nc 10.10.11.78 4222 | head -1 | nc -lnvp 4222
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [ADIDNS знову: WPAD, GQBL та інше](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [Підміна записів DNS через зловживання динамічними оновленнями DNS у DHCP](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

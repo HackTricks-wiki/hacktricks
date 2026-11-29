@@ -88,7 +88,7 @@ The CLI визначає такі параметри та назви вихід�
 - Вважайте витягнуті URL-адреси webhook обліковими даними. Не викликайте їх лише для перевірки доступності; зберігайте їх у безпечному місці, узгодьте відкликання або ротацію та використовуйте пов’язану мережеву телеметрію для ретроспективного пошуку.<sup>[[7]](#references)</sup>
 - Видалення на сервері не гарантує знищення локально кешованих байтів. Якщо є можливість отримати дані, скопіюйте весь каталог `Cache` і пов’язані сусідні кеші (`Code Cache`, `GPUCache`) до їх очищення або повторного створення кешу.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Набір інструментів для комп’ютерної криміналістики Discord (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [CLI набору інструментів для комп’ютерної криміналістики Discord](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Результат залишається неповним спостереженням, а не повним дампом чипа.<sup>[[5]](#references)[[6]](#references)</sup> Щоб окремо перевірити операції запису, зіставте `0x06` (дозвіл на запис), `0x05` (опитування статусу), команди стирання та команди запису сторінки `0x02`. Дані для запису сторінки передаються через MOSI після адреси й не включаються до реконструкції лише для читання.<sup>[[5]](#references)</sup> Проаналізуйте отриманий образ за допомогою [аналізу прошивки](../firmware-analysis/), зберігаючи інформацію про охоплення читанням.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Analog Devices — Вступ до інтерфейсу SPI](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [Посібник flashrom — програматор CH341A SPI та параметри читання/запису](https://flashrom.org/classic_cli_manpage.html)

@@ -156,7 +156,7 @@ Splunk використовує `etc/auth/splunk.secret` для захисту �
 ```
 Якщо Splunk працює з надмірними привілеями або користувач `splunk` має доступ до небезпечних скриптів, модулів служб, доступних для запису, чи небезпечних правил `sudo`, це утворює чіткий ланцюжок **LPE**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Зловживання Splunk Forwarders для RCE і Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Остерігайтеся TraitorWare: використання Splunk для Persistence](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

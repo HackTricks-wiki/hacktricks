@@ -138,7 +138,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 
 На цих серверах автентифікація також може спрацьовувати запізно. У Python FastAPI-сервері Chroma (від версії 1.0.0 принаймні до 1.5.8, CVE-2026-45829) маршрут створення колекції створював передану клієнтом функцію embedding до перевірки автентифікації. Конфігурація, що посилалася на контрольовану зловмисником модель Hugging Face з параметром `trust_remote_code: true`, виконувала код зловмисника, навіть коли запит відхилявся. Rust frontend не був уразливим.<sup>[[32]](#references)</sup> Коли запит містить конфігурацію моделі чи плагіна, перевірте його без облікових даних і стежте за вихідним запитом до вашого репозиторію моделі.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Ollama: поширені запитання](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Документація API Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md)

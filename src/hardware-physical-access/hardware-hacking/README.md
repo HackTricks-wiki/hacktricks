@@ -51,7 +51,7 @@ SWD — це двоконтактний налагоджувальний інт�
 
 Для передавання даних інтерфейс використовує двонапрямлений **SWDIO**, а для тактового сигналу — **SWCLK**. У багатьох пристроях реалізовано **Serial Wire/JTAG Debug Port (SWJ-DP)**, який дає змогу вибирати між SWD і JTAG на спільних контактах.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Робоча група IEEE 1149.1 — JTAG і граничне сканування](https://sagroups.ieee.org/1149/1/)
 - [2] [Документація JTAGulator](https://github.com/grandideastudio/jtagulator/wiki)

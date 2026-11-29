@@ -383,7 +383,7 @@ sc.exe \\dc01 qc <service>
 
 Якщо ACL служби надає цій групі права на зміну конфігурації та запуск, вкажіть для служби довільну команду, запустіть її як `LocalSystem`, а потім відновіть початкове значення `binPath`. Якщо керування службами заблоковано, скористайтеся наведеними вище техніками `Backup Operators`, щоб скопіювати `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [ired.team – Привілейовані облікові записи та привілеї токенів](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Зловживання SeLoadDriverPrivilege для підвищення привілеїв](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

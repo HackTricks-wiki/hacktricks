@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix і багато релізів Elixir зрештою зап
 
 На відміну від більшості методів, що використовують файли, для payload `-eval` не потрібен файл, контрольований атакувальником. Довірений wrapper має очищати всі три змінні прапорців Erlang (а для Elixir — також `ELIXIR_ERL_OPTIONS`) перед запуском runtime; не намагайтеся дозволяти окремі прапорці VM за списком, якщо ви повністю не розумієте парсер і порядок їх обробки.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Файл конфігурації PHP](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

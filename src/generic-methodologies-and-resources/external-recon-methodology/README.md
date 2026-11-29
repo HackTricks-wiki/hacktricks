@@ -748,7 +748,7 @@ _Зверніть увагу: інструменти, які намагають�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Jason Haddix – Методологія bug hunter-а, версія 4.0: розвідка](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

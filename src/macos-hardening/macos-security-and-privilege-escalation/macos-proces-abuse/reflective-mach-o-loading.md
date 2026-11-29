@@ -40,7 +40,7 @@ PoC спирається на внутрішню поведінку Objective-C 
 
 У тестах автора reflectively loaded image не з'являється в `dyld_all_image_infos`. Натомість його анонімні виконувані мапінги можуть відображатися у `vmmap` як безіменні ділянки `dylib`; вибіркові stack frames можуть показуватися як `<unknown binary>`. Це підказки для перевірки, а не надійна атрибуція саме цьому завантажувачу; доступ до інформації про task іншого процесу обмежений entitlement-ами. Див. [дамп пам'яті macOS](../macos-files-folders-and-binaries/macos-memory-dumping.md), щоб дізнатися про обмеження доступу до процесів.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [LLVM JIT, Objective-C і Swift у macOS: збірка знань](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [Відновлення reflectively code loading у macOS (частина I)](https://objective-see.org/blog/blog_0x7C.html)

@@ -177,7 +177,7 @@ jtag> dr  <bit pattern for boundary register>
 - Не виводьте доступні тестові площадки; приховуйте тестові via, знімайте/встановлюйте резистори для ізоляції TAP, використовуйте ключовані роз’єми або контактні пристрої з pogo pin.
 - Блокування debug під час увімкнення живлення: обмежте доступ до TAP за допомогою раннього ROM, який забезпечує secure boot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Посібник користувача OpenOCD – команди JTAG та конфігурація](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Налагодження JTAG на Espressif ESP32‑S3 (USB‑JTAG, використання OpenOCD)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

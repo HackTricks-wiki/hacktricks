@@ -57,7 +57,7 @@ navigator.clipboard.writeText(cmd);
 - Відстежуйте boost status Discord server і заявки на vanity URL.<sup>[[1]](#references)[[2]](#references)</sup>
 - Навчайте користувачів перевіряти автентичність server і не виконувати команди, вставлені з clipboard.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Від довіри до загрози: викрадені Discord invites використовуються для доставки malware у кілька етапів](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Custom Invite Link – Підтримка Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

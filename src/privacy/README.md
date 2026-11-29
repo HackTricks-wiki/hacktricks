@@ -129,7 +129,7 @@
 | Bitcoin, PayJoin/CoinJoin, Lightning і Monero | [Cryptocurrency Privacy](cryptocurrency-privacy.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments, Zcash, Taler і federated e-cash | [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [EFF — Самозахист від surveillance — Ваш план безпеки](https://ssd.eff.org/module/your-security-plan)
 - [2] [US Code, 18 USC §1030 — Шахрайство та пов'язана діяльність щодо комп'ютерів](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

@@ -586,7 +586,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - `X`: Невідомі файли
 - `B`: Пошкоджені файли
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Польовий посібник із криміналістики шкідливого ПЗ для Linux-систем: польові посібники з цифрової криміналістики — розділ 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Пояснення журналів Linux](https://www.plesk.com/blog/featured/linux-logs-explained/)

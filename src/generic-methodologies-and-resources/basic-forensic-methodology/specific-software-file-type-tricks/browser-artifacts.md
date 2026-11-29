@@ -161,7 +161,7 @@ Microsoft Edge зберігає дані користувача в `%userprofile
 
 Ці шляхи та команди важливі для доступу до даних перегляду, збережених різними веббраузерами, і розуміння їхнього вмісту.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Криміналістичний аналіз веббраузерів: посібник з аналізу веббраузерів](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Реагування на інциденти в macOS | Частина 3: маніпуляції системою](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

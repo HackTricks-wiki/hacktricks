@@ -212,7 +212,7 @@ wifi-pcap-analysis.md
 usb-keystrokes.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Посібник користувача Wireshark: відкриття файлів захоплення](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix — онлайн-сервіс відновлення pcap / pcapng](https://f00l.de/hacking/pcapfix.php)

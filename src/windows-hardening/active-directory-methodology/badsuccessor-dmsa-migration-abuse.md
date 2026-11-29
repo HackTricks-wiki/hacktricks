@@ -101,7 +101,7 @@ dir \\DC01\C$
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [BadSuccessor: зловживання dMSA для підвищення привілеїв в Active Directory – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – коли хороші облікові записи стають поганими: експлуатація делегованих керованих облікових записів служб](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

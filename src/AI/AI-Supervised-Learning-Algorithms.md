@@ -979,7 +979,7 @@ Stacked ensemble використовує взаємодоповнювальні
 
 Підходи на основі neural network, описані на [сторінці deep-learning](AI-Deep-Learning.md), можуть доповнювати ці класичні моделі для intrusion detection, якщо набір даних і обчислювальний бюджет виправдовують додаткову складність.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [AI та Machine Learning у cybersecurity - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regression: пояснення - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

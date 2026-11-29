@@ -274,7 +274,7 @@ Red Teaming у MacOS відрізняється від звичайного Red 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Збирання яблук: Red Teaming середовищ MacOS у 2021 році — Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Представляємо MacHound: рішення для атак на Active Directory у macOS](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

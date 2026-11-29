@@ -251,7 +251,7 @@ JAVA_HOME=/path/to/jdk-21 ./gradlew clean shadowJar
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Інтеграція Burp MCP + Codex CLI та виправлення handshake у Caddy](https://pentestbook.six2dez.com/others/burp)
 - [2] [BApp-сервер Burp MCP](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

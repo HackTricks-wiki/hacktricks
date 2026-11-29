@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Ви можете створити скрипт для **fuzz-тестування зчитувачів міток**: скопіюйте дані з **валідної картки**, напишіть **Lua-скрипт**, який **рандомізує** один або кілька випадкових **байтів**, і перевірте, чи не **аварійно завершує роботу зчитувач** під час будь-якої ітерації.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Вікі Proxmark3: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Вікі Proxmark3: HF Magic cards](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

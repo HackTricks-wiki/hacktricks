@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Навіть після обходу Sandbox TCC** запитає користувача, чи дозволити процесу читати файли з робочого стола
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Jonathan Levin — Пісочниця Apple: глибше в трясовині (слайди HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha — Обхід Sandbox Mac App Store](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

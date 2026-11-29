@@ -333,7 +333,7 @@ Poseidon — це агент на Golang, який компілюється у �
 - `run`: Запустити команду з диска з аргументами для виконання бінарних файлів або скриптів у цільовій системі.
 - `pty`: Відкрити інтерактивний PTY для безпосередньої взаємодії з оболонкою в цільовій системі.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Матриця можливостей агентів спільноти Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)

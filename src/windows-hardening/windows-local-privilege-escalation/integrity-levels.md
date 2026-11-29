@@ -90,7 +90,7 @@ Mandatory Label\Low Mandatory Level:(NW)
 
 Через ці обмеження найбезпечніший підхід — **запускати кожен процес на найнижчому рівні цілісності, який усе ще дає йому змогу виконувати призначену роботу**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Microsoft Learn – Обов'язковий контроль цілісності](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – Перелік MANDATORY_LEVEL](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

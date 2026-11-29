@@ -148,7 +148,7 @@ $ elegant-bouncer --scan --messaging /tmp/reconstructed
 - Хибні спрацювання: structural heuristics є консервативними, але можуть позначати рідкісні пошкоджені, проте безпечні media.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [ELEGANTBOUNCER: Коли ви не можете отримати зразки, але все одно маєте виявити загрозу](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [Проєкт ElegantBouncer (GitHub)](https://github.com/msuiche/elegant-bouncer)

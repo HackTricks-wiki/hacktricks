@@ -151,7 +151,7 @@ AI CLI часто виступають клієнтами MCP, щоб отрим
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Привернення уваги: як зловмисники використовують AI CLI-інструменти (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Протокол контексту моделі (MCP)](https://modelcontextprotocol.io)

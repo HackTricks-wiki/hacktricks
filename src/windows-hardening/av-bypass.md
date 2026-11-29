@@ -1562,7 +1562,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - `create_memory_based_log` проходить глобальну таблицю вказівників на функції `memory_generators` і запускає окремий потік для кожного ввімкненого модуля (Telegram, Discord, Steam, знімки екрана, документи, розширення браузера тощо). Кожен потік записує результати у спільні буфери та звітує про кількість файлів після приблизно 45-секундного очікування завершення.
 - Після завершення все архівується за допомогою статично скомпонованої бібліотеки `miniz` у `%TEMP%\\Log.zip`. Потім `ThreadPayload1` чекає 15 секунд і передає архів частинами по 10 MB через HTTP POST на `http://<C2>:6767/upload`, підроблюючи межу браузера `multipart/form-data` (`----WebKitFormBoundary***`). Кожна частина містить `User-Agent: upload`, `auth: <build_id>`, необов’язковий `w: <campaign_tag>`, а в останній частині додається `complete: true`, щоб C2 знав, що збирання архіву завершено.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Передові методи ухилення: точне підміщення модулів](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)

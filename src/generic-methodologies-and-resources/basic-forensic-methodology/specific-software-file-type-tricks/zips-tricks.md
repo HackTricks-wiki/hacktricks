@@ -281,7 +281,7 @@ zipinfo -v suspect.zip | grep -E "file name|offset|comment"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Посібник із комп'ютерної криміналістики для CTF (блог Майка, категорія CTF)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather — частина 1 — багатоступеневий дропер (APK ZIP anti-reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

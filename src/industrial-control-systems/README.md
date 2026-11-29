@@ -48,7 +48,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 - [Тестування OPC UA](../network-services-pentesting/4840-pentesting-opc-ua.md) охоплює сервіс обміну промисловими даними.
 - [Тестування BACnet](../network-services-pentesting/47808-udp-bacnet.md) охоплює мережі керування автоматизацією будівель.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [NIST SP 800-82 Rev. 3 — Посібник із безпеки операційних технологій (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv — Обхід автентифікації в Danfoss System-Managers SM800 і SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

@@ -168,7 +168,7 @@ INFO:Slither-Mutate:[CR] Line 33: 'cmdsToExecute.last().value = _cmd.value' ==> 
 - Використовуйте кампанії з двома етапами або окремо для кожної цілі, щоб керувати тривалістю виконання.
 - Повторюйте процес, доки всі мутанти не буде знищено або обґрунтовано коментарями.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Тестування мутаціями в епоху агентів](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Використовуйте тестування мутаціями, щоб знаходити помилки, які ваші тести не виявляють (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

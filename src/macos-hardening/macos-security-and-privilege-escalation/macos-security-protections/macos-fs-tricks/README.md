@@ -451,7 +451,7 @@ int main() {
 - `guarded_close_np`: Закриває його
 - `change_fdguard_np`: Змінює прапорці захисту дескриптора (навіть знімаючи захист)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [POSIX.1-2024 — Основні визначення, розд. 4 (права доступу до файлів, захист каталогів, розв’язання шляхів)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` сторінка довідки](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

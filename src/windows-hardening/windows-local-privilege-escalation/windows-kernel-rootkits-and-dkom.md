@@ -87,7 +87,7 @@ Rootkit може поєднувати документовані callback-мех
 4. Callback-функції об’єктів/реєстру/процесів/образів, екземпляри minifilter і хуки, адреси яких не належать жодному звичайно переліченому драйверу.
 5. Відмінності між інвентаризаціями процесів, модулів, callback-функцій і мережі, побудованими на основі списків та сканування.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Kaspersky Securelist - HoneyMyte посилює CoolClient за допомогою підписаного rootkit ядра Windows](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [README LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

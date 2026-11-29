@@ -121,7 +121,7 @@ git -C "$REPO_DIR" log --all -p -G 'gh[pousr]_|github_pat_|BEGIN [A-Z ]+PRIVATE 
 
 Для спеціалізованого пошуку secrets, GitHub dorks на рівні всієї org і таких інструментів, як TruffleHog/Gitleaks, перегляньте [сторінку GitHub leaked secrets](github-leaked-secrets.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Синтаксис GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

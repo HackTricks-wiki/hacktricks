@@ -113,7 +113,7 @@ policy.update(buffer)  # standard PPO/SAC update
 - Підтримуйте набір *canary* triggers: hold-out епізоди, що містять синтетичні рідкісні states/tokens; запускайте навчену policy, щоб перевірити, чи відхиляється її behavior.
 - Під час децентралізованого навчання незалежно перевіряйте кожну shared policy через rollouts у рандомізованих середовищах перед агрегацією.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)

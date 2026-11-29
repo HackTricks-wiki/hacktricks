@@ -99,7 +99,7 @@ powershell.exe -NoProfile -Command "Get-WmiObject -List | Where-Object { $_.Name
 
 Отже, сучасний висновок є загальним: якщо low-privileged principal має **`CreateSubKey`** на **`HKLM\SYSTEM\CurrentControlSet\Services\<service>`**, перевірте, чи достатньо дочірнього ключа **`Performance`**, перш ніж відкидати це finding.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Microsoft Learn - Creating the Application's Performance Key](https://learn.microsoft.com/en-us/windows/win32/perfctrs/creating-the-applications-performance-key)
 - [2] [BirkeP - Active Directory Domain Services Elevation of Privilege Vulnerability (CVE-2025-21293)](https://birkep.github.io/posts/Windows-LPE/)

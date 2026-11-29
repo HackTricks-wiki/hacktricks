@@ -126,7 +126,7 @@ exiftool -all= -o cleaned-file path/to/file
 - [ ] Метадані, видимі provider, і період зберігання зрозумілі.
 - [ ] Процедури teardown, зберігання доказів і відновлення облікових записів задокументовано.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [EFF Surveillance Self-Defense — Ваш план безпеки](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Захист себе в соціальних мережах](https://ssd.eff.org/module/protecting-yourself-social-networks)

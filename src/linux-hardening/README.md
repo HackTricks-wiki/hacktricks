@@ -19,7 +19,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Технічний бюлетень Qualys про CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [База знань Ubuntu про вразливість CrackArmor](https://ubuntu.com/security/vulnerabilities/crackarmor)

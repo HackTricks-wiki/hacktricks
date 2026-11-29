@@ -42,7 +42,7 @@ CreateFileW(pszDomainUser, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_EXISTING, 
 - Реалізуйте перевірку простору імен mailslot (`\\*\MAILSLOT\`) перед відкриттям шляхів, наданих клієнтом.
 - Обмежте ACL для `C:\Windows\TAPI\tsec.ini` і відстежуйте зміни; створюйте сповіщення про виклики `GetUIDllName`, які завантажують нестандартні шляхи.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Хто на лінії? Exploiting RCE у Windows Telephony Service (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)

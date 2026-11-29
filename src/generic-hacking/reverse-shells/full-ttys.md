@@ -102,7 +102,7 @@ sftp -P 8888 127.0.0.1
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [ReverseSSH - статично скомпільований ssh-сервер із функцією reverse shell для CTF та подібних завдань](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - обробник shell, який автоматизує деякі дії для спрощення роботи](https://github.com/brightio/penelope)

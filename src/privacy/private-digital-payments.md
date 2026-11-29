@@ -108,7 +108,7 @@ Capital One і Google документують, що віртуальні ном
 - [ ] Не задіяно уникнення порогів, забороненого контрагента, мула, викрадених облікових даних або особи третьої сторони.
 - [ ] Необхідні чеки, схвалення, податкові записи та інформацію для відновлення зашифровано й захищено контролем доступу.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [US CFPB — Запит інформації щодо збору, використання та монетизації споживчих платіжних та інших персональних фінансових даних](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [Європейський центральний банк — Дослідження платіжних уподобань споживачів у єврозоні (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

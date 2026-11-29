@@ -118,7 +118,7 @@ done
 
 Зазвичай masked paths присутні за замовчуванням. Головна операційна проблема — не їх відсутність у runtime, а навмисне скасування маскування або host bind mounts, які нівелюють захист.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Open Container Initiative — конфігурація Linux-контейнерів: Masked Paths](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Документація Podman — параметри безпеки `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

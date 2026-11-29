@@ -418,7 +418,7 @@ Diffusion models працюють шляхом поступового перет
 2. **Вибірка шуму**: випадковий вектор шуму вибирається з гауссового розподілу.
 3. **Кроки дифузії**: модель застосовує низку кроків дифузії, поступово перетворюючи вектор шуму на зображення, що відповідає текстовому prompt. Кожен крок передбачає застосування навчених перетворень для усунення шуму із зображення.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [PyTorch - Посібник з нейронних мереж](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

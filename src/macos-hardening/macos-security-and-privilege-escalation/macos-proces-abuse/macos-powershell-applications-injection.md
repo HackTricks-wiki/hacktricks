@@ -71,7 +71,7 @@ macos-.net-applications-injection.md
 
 У Windows встановлення змінної середовища **`$Env:PSExecutionPolicyPreference`** (наприклад, у `Bypass` або `Unrestricted`) перевизначає ефективну Execution Policy для цього процесу — саме це записує `Set-ExecutionPolicy -Scope Process`. Сама по собі вона не виконує code execution, але усуває обмеження «непідписані scripts блокуються», що часто є відсутньою ланкою для фактичного запуску одного з наведених вище primitives (встановленого profile / module). Execution Policy існує лише у Windows і ніколи не була security boundary.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Змінні середовища PowerShell і шляхи XDG](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [Профілі PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

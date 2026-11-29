@@ -162,7 +162,7 @@ schtasks /run /S <HOST> /TN "Updater"
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [SensePost — від плоских мереж до заблокованих доменів за допомогою моделей tiering](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn — параметри тіньового сеансу `mstsc`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

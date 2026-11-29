@@ -201,7 +201,7 @@ data-size     = distance + 3 = 0x102fee27
 - Якщо ціль використовує оновлення з двома слотами / A/B, перегляньте методи обходу anti-rollback і розсинхронізації слотів в [огляді аналізу firmware](README.md), щоб не пропустити прогалини довіри, наявні лише в засобі оновлення, поза межами самого bootloader.
 - Якщо userland надає `fw_printenv/fw_setenv`, перевірте, чи відповідає `/etc/fw_env.config` фактичному сховищу env. Неправильно налаштовані зміщення дають змогу читати/записувати не той регіон MTD.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Методологія тестування безпеки firmware](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [Виявлення LogoFAIL: небезпека обробки зображень під час завантаження системи](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

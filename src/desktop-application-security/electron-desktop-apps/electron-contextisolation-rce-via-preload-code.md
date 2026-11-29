@@ -85,7 +85,7 @@ module.exports.getGPUDriverVersions = async () => {
 
 Зокрема, аргумент замінюється через вплив на шляхи визначення команди й обробки аргументів в історичному парсері `cross-spawn`.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Electron: зловживання відсутністю ізоляції контексту — CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [RCE у десктопному застосунку Discord](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

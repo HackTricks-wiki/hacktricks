@@ -226,7 +226,7 @@ display(HTML("<b>not-escaped</b>")) # executes as HTML -> potential XSS if untru
 * **Забороніть надані користувачами теги `<py-script>` / `<script type="py">`** – sanitise HTML на сервері перед тим, як повертати його іншим користувачам.
 * **Ізолюйте workers** – якщо вам не потрібен синхронний доступ до DOM із workers, увімкніть прапорець `sync_main_only`, щоб уникнути `SharedArrayBuffer` і пов'язаних із ним вимог до CORS header.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [Документація PyScript Built-ins – `display` і `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

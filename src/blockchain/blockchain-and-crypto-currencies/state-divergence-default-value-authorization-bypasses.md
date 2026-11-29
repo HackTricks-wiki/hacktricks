@@ -75,7 +75,7 @@ controlsAllSupply(caller, asset) == true
 - Невдалі спроби надати права самому собі не змінюють ACL і не активують подальші привілейовані виклики.
 - Зміни режиму не можуть непомітно змінити, яке представлення перевірка авторизації вважає авторитетним.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Розбіжність стану дає змогу отримати несанкціонований доступ (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 — виправлення перевірок застарілої пропозиції](https://github.com/provenance-io/provenance/pull/2734)

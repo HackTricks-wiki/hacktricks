@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Рекомендація з безпеки sudo: довільне редагування файлів через sudoedit](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Документація Oracle Linux: конфігурація drop-in для systemd](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

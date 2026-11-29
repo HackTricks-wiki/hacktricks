@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Чи можна сконструювати Δin, що ледь перетинає межу й забезпечує вигідну гілку округлення? Перевірте обидва напрямки, а також exactInput і exactOutput.
 - Чи обліковує hook кредити або дельти для кожного caller, які можна згодом вивести? Переконайтеся, що залишок нейтралізується.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Розбір інциденту Bunni (вересень 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Експлойт Bunni V2: повний аналіз злому](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

@@ -175,7 +175,7 @@ exiftool -Trailer:All= -overwrite_original suspect.png
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Експлуатація aCropalypse: відновлення обрізаних PNG](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Постійні PHP-пейлоади в PNG: як впровадити PHP-код у зображення — і зберегти його там](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

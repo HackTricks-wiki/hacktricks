@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: Якщо **процес, який створив persistence, одразу після цього завершується**, daemon намагається **отримати інформацію** про нього, **зазнає невдачі** й **не може надіслати подію**, яка вказує, що новий елемент зберігається.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [OBTS v6.0: «Розвінчання міфів про керування фоновими завданнями macOS (і його обхід)» - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Новий інструмент для розробників: «DumpBTM» - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

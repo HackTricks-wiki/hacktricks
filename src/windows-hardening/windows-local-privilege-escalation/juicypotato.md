@@ -145,7 +145,7 @@ c:\Users\Public>
 
 **Перевірте** робочі CLSID **за допомогою параметра -c**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [README Juicy Potato (ohpe/juicy-potato)](https://github.com/ohpe/juicy-potato/blob/master/README.md)
 - [2] [Другий шанс для JuicyPotato: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)

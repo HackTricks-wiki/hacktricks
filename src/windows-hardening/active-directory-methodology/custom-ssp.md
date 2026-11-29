@@ -39,7 +39,7 @@ misc::memssp
 
 Якщо це сумісно, увімкніть додатковий захист LSA та досліджуйте непідписані або неочікувані SSP DLL. Microsoft описує захист LSA саме як засіб протидії ін'єкції коду, яка може скомпрометувати облікові дані.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Microsoft Learn - Реєстрація SSP/AP DLL](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

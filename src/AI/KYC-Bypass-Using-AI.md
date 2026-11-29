@@ -40,7 +40,7 @@ Desktop web-процеси зазвичай не мають еквівалент
 - використовує **стабільні або передбачувані challenges**, які можна попередньо записати та передати в generation pipeline;
 - виявляє **monkeypatching `getUserMedia`**, virtual cameras, невідповідні browser hardware telemetry або відсутність device attestation.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Synacktiv - Обхід перевірки віку за допомогою генеративних відеомоделей](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

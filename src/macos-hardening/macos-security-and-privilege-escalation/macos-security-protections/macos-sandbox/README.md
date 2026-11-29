@@ -377,7 +377,7 @@ sbtool <pid> all
 
 Sandbox також має user daemon, який працює та expose-ить XPC Mach service `com.apple.sandboxd`, прив’язуючи special port 14 (`HOST_SEATBELT_PORT`), який kernel extension використовує для communication із ним. Він expose-ить деякі functions за допомогою MIG.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [XNU — `security/mac_policy.h` (MACF hooks, які реєструє Sandbox kext)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`__mac_syscall`, entry point за `__sandbox_ms`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

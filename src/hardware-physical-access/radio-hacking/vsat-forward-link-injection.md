@@ -18,7 +18,7 @@ IPsec- або VPN-тунель для трафіку користувача не
 
 Для початкового аналізу I/Q див. [аналіз радіосигналу](../hardware-hacking/radio.md). Для перевірки прошивки та парсера на рівні плати див. [аналіз прошивки](../firmware-analysis/). Щоб переглянути інші інтерфейси, поверніться до [огляду Radio Hacking](./).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Bisping et al. - Атаки з ін’єкцією бездротового сигналу на супутникові модеми VSAT (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: виявлення вразливих за своєю суттю аспектів безпеки в поточних практиках використання систем VSAT (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

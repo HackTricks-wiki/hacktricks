@@ -105,7 +105,7 @@ CreateProcessAsUserW(primary, L"C:\\Windows\\System32\\cmd.exe",
 - Уникайте класів `File*BypassAccessCheck` для операцій, ініційованих користувачем. Якщо внутрішньому коду вони справді потрібні, обмежте цей шлях рішенням про авторизацію, незалежним від контрольованих користувачем прапорців доступу.
 - Встановлюйте виправлення на вразливих системах. Ця вразлива поверхня актуальна, коли Virtual Machine Platform завантажує `storvsp.sys`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Центр реагування на безпеку Microsoft - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Центр реагування на безпеку Microsoft - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

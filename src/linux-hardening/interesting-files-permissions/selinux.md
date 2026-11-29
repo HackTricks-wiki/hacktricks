@@ -275,7 +275,7 @@ system_u:system_r:container_t:s0:c647,c780
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація Red Hat: використання SELinux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/using_selinux/index)
 - [2] [SETools: інструменти аналізу політик для SELinux](https://github.com/SELinuxProject/setools)

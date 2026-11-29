@@ -86,7 +86,7 @@ class R {
 - Для секретів застосунків поза шляхом ключа CA DPAPI або DPAPI-NG можуть зробити копіювання файлу даних недостатнім, захищаючи його для користувача, комп’ютера, групи або іншого уповноваженого суб’єкта. Це не захищає відкритий текст, уже доступний скомпрометованому суб’єкту.<sup>[[4]](#references)</sup>
 - Зберігайте завантаження, тимчасові файли та шляхи розпакування в окремих каталогах, де заборонено виконання файлів (захист вебсередовища, який часто доповнює цей ланцюжок post‑exploitation).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Microsoft — Виконання завдань з обслуговування томів (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf — HTB: Certificate (SeManageVolumePrivilege використовується для читання ключа CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

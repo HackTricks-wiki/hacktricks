@@ -341,7 +341,7 @@ Unit 42 опублікувала базові YARA-правила для beacons
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [AdaptixC2: Новий фреймворк з відкритим вихідним кодом, що використовується в реальних атаках (Unit 42)](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [AdaptixC2 на GitHub](https://github.com/Adaptix-Framework/AdaptixC2)

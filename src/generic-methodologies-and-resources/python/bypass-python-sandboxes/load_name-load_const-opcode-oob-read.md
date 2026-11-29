@@ -335,7 +335,7 @@ raise ValueError("Bytecode refers to name index beyond co_names length")
 - Не дозволяйте довільний `CodeType.replace(...)` для ненадійних вхідних даних або додайте суворі структурні перевірки отриманого code object.
 - Розгляньте можливість запуску ненадійного code в окремому процесі із sandboxing на рівні ОС (seccomp, job objects, containers), замість покладання на семантику CPython.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [writeup Splitline's HITCON CTF 2022 "V O I D" (походження цієї technique та exploit chain на високому рівні)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Документація Python 3.13 `dis` (індекси bytecode, упаковані operands names та inline caches)](https://docs.python.org/3.13/library/dis.html)

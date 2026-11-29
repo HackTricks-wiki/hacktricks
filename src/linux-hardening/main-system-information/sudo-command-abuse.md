@@ -291,7 +291,7 @@ Shell-скрипт, запущений через sudo від root, який в�
 - Якщо потрібно редагувати файли, обмежте точний шлях до файла й розгляньте `sudoedit` із виправленими версіями sudo та суворою обробкою середовища.<sup>[[1]](#references)[[2]](#references)</sup>
 - Перевірте `SETENV`, `env_keep`, робочі каталоги й шляхи імпорту, доступні для запису, `NOEXEC`, `use_pty` і журналювання, але не вважайте їх повноцінною пісочницею.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [sudo(8) — Linux manual page](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux manual page](https://man7.org/linux/man-pages/man5/sudoers.5.html)

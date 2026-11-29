@@ -139,7 +139,7 @@ Raspberry Pi або подібний appliance прийнятний лише т�
 - [ ] Provider abuse cases закрито, а клієнт отримав фінальні source indicators.
 - [ ] Другий оператор перевіряє, що жодна infrastructure не залишається активною.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [NIST CSRC — Правила взаємодії](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Технічний посібник із тестування та оцінювання безпеки інформації](https://csrc.nist.gov/pubs/sp/800/115/final)

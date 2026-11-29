@@ -69,7 +69,7 @@ sudo eslogger tcc_modify
 ```
 Це корисно як для defenders, так і для red teamers, які проводять self-assessment: якщо target має зрілий стек на базі ES, **ланцюжки обходу Gatekeeper / TCC, схвалені користувачем, можуть бути значно помітнішими, ніж раніше**. Додаткову інформацію про ці засоби захисту див. у розділах [Gatekeeper / Quarantine / XProtect](macos-security-protections/macos-gatekeeper.md) і [TCC](macos-security-protections/macos-tcc/README.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 
 - [1] [Objective-See - TCCing is Believing! Apple finally adds TCC events to Endpoint Security!](https://objective-see.org/blog/blog_0x7F.html)

@@ -896,7 +896,7 @@ Malware також може містити непряму prompt injection у д
 - Розгляньте вирівнювання / нормалізацію затримки та звітів про токени, враховуючи, що захисти на основі часу є неточними й дорогими.
 - Провайдери мають криптографічно прив’язувати артефакти міркування до облікового запису, сесії, моделі, запиту та контексту транскрипту, щоб відхиляти повторне відтворення між контекстами.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 - [1] [Конфігурація вашого AI-агента стала payload: як зловмисники націлюються на harness агентів для розробників](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Розробка prompt injection для зловмисників: експлуатація GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Віддалене виконання коду через prompt injection у GitHub Copilot](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

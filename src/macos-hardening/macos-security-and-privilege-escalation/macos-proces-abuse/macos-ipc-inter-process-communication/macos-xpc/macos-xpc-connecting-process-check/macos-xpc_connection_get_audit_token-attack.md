@@ -170,7 +170,7 @@ dup = a_client; // use `dup` when crafting B’s connect packet instead of a fre
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Sector 7 – Не говоріть усі одночасно! Підвищення привілеїв у macOS за допомогою підроблення Audit Token](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
 - [2] [Apple – Про вміст security updates macOS Ventura 13.4 (CVE‑2023‑32405)](https://support.apple.com/en-us/106333)

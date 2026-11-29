@@ -599,7 +599,7 @@ static void customConstructor(int argc, const char **argv)
 Зв’язок між bridgeOS і хостом відбувається через спеціальний IPv6-інтерфейс. `MultiverseSupport.framework` створює сокети, файлові дескриптори яких використовуються для зв’язку.\
 Цей трафік можна знайти за допомогою `netstat`, `nettop` або альтернативи з відкритим вихідним кодом `netbottom`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Архів Apple Developer — Створення служб XPC](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

@@ -237,7 +237,7 @@ Sentinel credential не повинен надавати **жодного дос
 6. Видаліть venue NAC/DHCP reservations, broker routes, DNS, cloud roles, alert rules і тимчасові contacts.
 7. Задокументуйте виявлене detection, пропущену telemetry, time to quarantine і кожен artifact, який capture розкрив.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [NIST — Каталог можливостей кібербезпеки IoT-пристроїв](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Концепції та короткоживучі workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

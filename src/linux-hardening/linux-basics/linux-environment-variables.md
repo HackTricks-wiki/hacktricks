@@ -421,7 +421,7 @@ Root:
 
 ![PERL5OPT & PERL5LIB - PS1: Одне фонове завдання, одне призупинене, а остання команда завершилася з помилкою](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Посібник GNU Bash — файли запуску Bash](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) — сторінка посібника Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)

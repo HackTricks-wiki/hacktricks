@@ -42,7 +42,7 @@ Get-RemoteCachedCredential -ComputerName <remotehost> -Verbose
 ```
 Перегляньте [**Silver Tickets**](silver-ticket.md), щоб дізнатися, як можна використати hash облікового запису комп’ютера Domain Controller.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Мова визначення дескриптора безпеки - Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-definition-language)
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)

@@ -296,7 +296,7 @@ Keras існує в кількох кодових базах/версіях із
 
 Повторіть тести в різних кодових базах і форматах (.keras і застарілий HDF5), щоб виявити регресії або відсутні механізми захисту.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Пошук вразливостей у десеріалізації моделей Keras (блог huntr)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [PR Keras #20751 — додано перевірки до серіалізації](https://github.com/keras-team/keras/pull/20751)

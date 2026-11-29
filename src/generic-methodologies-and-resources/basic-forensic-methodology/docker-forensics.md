@@ -94,7 +94,7 @@ for d in `find * -maxdepth 0 -type d`; do cd $d; tar -xf ./layer.tar; cd ..; don
 
 Якщо облікові дані хоста, capabilities і політика LSM/ptrace це дозволяють, відповідно привілейований дослідник на хості може **скинути пам'ять процесу** та виконати пошук **облікових даних** [**як у наведеному прикладі**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Docker container diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

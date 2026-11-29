@@ -125,7 +125,7 @@
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) надає онлайн-інтерфейс для пошуку піддоменів.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

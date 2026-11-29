@@ -45,7 +45,7 @@ mimikatz # misc::skeleton                               # inject master password
 
 Додаткові рекомендації щодо зміцнення захисту облікових даних див. у матеріалі [захист облікових даних Windows](../stealing-credentials/credentials-protections.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Netwrix – атака Skeleton Key в Active Directory (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

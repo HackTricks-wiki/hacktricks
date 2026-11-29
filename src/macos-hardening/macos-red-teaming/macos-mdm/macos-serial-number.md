@@ -32,7 +32,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 ```
 Сприймайте серійний номер як ідентифікатор, а не як автентифікатор: підтверджуйте пристрій через відповідний робочий процес інвентаризації Apple або MDM, перш ніж ухвалювати рішення щодо enrollment або права власності.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [MacRumors - Apple починає перехід на рандомізовані серійні номери](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Як знайти назву моделі та серійний номер Mac](https://support.apple.com/en-us/102767)

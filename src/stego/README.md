@@ -58,7 +58,7 @@ documents/README.md
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Глосарій NIST CSRC — стеганографія](https://csrc.nist.gov/glossary/term/steganography)
 

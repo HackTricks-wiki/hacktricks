@@ -225,7 +225,7 @@ drop tcp any any -> any any (msg:"regex"; pcre:"/CTF\{[\w]{3}/i"; sid:10001;)
 ## Drop by port
 drop tcp any any -> any 8000 (msg:"8000 port"; sid:1000;)
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [iptables(8) — сторінка посібника Linux](https://man7.org/linux/man-pages/man8/iptables.8.html)
 - [2] [iptables-extensions(8) — сторінка посібника Linux](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html)

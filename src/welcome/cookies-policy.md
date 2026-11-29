@@ -46,7 +46,7 @@
 
 Якщо у вас є запитання або зауваження щодо цієї Політики щодо файлів cookie, зв’яжіться з нами за адресою [support@hacktricks.xyz](mailto:support@hacktricks.xyz).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [GitBook — Автентифікація відвідувачів: cookies](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

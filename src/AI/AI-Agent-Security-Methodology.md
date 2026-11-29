@@ -124,7 +124,7 @@ attacker-controlled source
 
 Щоб дізнатися про картки агентів A2A, потоки завдань і пов’язану з ними поверхню атак, дивіться [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Топ-10 OWASP для агентних застосунків 2026 року](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [Посібник хакера з атак на AI-агентів](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

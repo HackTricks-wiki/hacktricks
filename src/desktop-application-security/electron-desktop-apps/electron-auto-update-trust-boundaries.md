@@ -35,7 +35,7 @@ sudo fs_usage -w -f filesystem "$PID" | rg -i 'update|latest|\.ya?ml|\.zip|\.dmg
 - розділяє виробниче та невиробничі середовища за допомогою окремих ключів/каналів або автентифікованих даних політики випуску; і
 - встановлює вже перевірений відкритий файл (або еквівалентний незмінний дескриптор/об’єкт), а не повторно визначає той самий шлях.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Довідкова реалізація Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: розробка безпечного механізму автоматичного оновлення Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

@@ -119,7 +119,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Project Zero — обхід захисту адміністратора за допомогою зловживання UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [MDSec — RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)

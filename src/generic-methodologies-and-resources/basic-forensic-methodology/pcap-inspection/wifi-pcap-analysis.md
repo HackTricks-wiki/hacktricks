@@ -44,7 +44,7 @@ Wireshark використовує `wlan.ta` як адресу передава�
 
 Щоб розшифрувати TLS на прикладному рівні після відновлення трафіку Wi-Fi, див. [поради щодо Wireshark](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Посібник користувача Wireshark: трафік WLAN](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

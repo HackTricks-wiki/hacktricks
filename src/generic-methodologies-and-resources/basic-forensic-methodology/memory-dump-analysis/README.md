@@ -32,7 +32,7 @@
 
 Вам слід **відкрити** його за допомогою **IDA** або **Radare**, щоб виконати його **глибокий** аналіз.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Фреймворк Volatility](https://github.com/volatilityfoundation/volatility)
 - [2] [Використання Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

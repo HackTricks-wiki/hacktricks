@@ -228,7 +228,7 @@ Pass/fail:
 Remediation + retest ID:
 Evidence retention/deletion date:
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Tor Project — Перевірка з'єднання](https://check.torproject.org/)
 - [2] [WireGuard — Маршрутизація та мережеві простори імен](https://www.wireguard.com/netns/)

@@ -419,7 +419,7 @@ with tarfile.open("symlink_demo.model", "w:gz") as tf:
 keras-model-deserialization-rce-and-gadget-hunting.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Блог OffSec – "CVE-2024-12029 – десеріалізація недовірених даних в InvokeAI"](https://www.offsec.com/blog/cve-2024-12029/)
 - [2] [Коміт виправлення InvokeAI 756008d](https://github.com/invoke-ai/invokeai/commit/756008dc5899081c5aa51e5bd8f24c1b3975a59e)

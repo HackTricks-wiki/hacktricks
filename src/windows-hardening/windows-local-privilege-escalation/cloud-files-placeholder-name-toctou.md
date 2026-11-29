@@ -34,7 +34,7 @@
 
 Додаткові методи навмисного розширення гонок під час пошуку шляхів у Windows описано в статті [Експлуатація race condition ядра через повільні шляхи Object Manager](kernel-race-condition-object-manager-slowdown.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Exodus Intelligence — TOCTOU-ескалація привілеїв у мініфільтрі Microsoft Windows Cloud Files](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn — функція CfCreatePlaceholders](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

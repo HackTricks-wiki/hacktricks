@@ -116,7 +116,7 @@ Container FIM часто не відстежує реальний шлях за�
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Моніторинг цілісності файлів за допомогою osquery](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Трасування Linux: приклад використання моніторингу цілісності файлів (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

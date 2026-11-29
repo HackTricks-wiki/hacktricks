@@ -117,7 +117,7 @@ ddexec.md
 
 Приклади експлуатації вразливостей RCE для отримання **reverse shell** на основі мови сценаріїв і запуску бінарних файлів із пам'яті можна знайти в [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [DEF CON 31 — Дослідження маніпуляцій пам'яттю Linux для приховування та уникнення виявлення](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Приховані вторгнення з DDexec-ng і dlopen() у пам'яті — HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

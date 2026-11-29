@@ -702,7 +702,7 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - Запускайте краулери з відбитками, схожими на мобільні пристрої, та ввімкненим JS, щоб виявити прихований вміст.
 - Налаштуйте сповіщення про підозрілі відповіді 500 після `POST /detect` на щойно зареєстрованих доменах.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Створення варіантів доменів, які використовують у phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Виявлення phishing: інструменти та методи (0xPatrik)](https://0xpatrik.com/phishing-domains/)

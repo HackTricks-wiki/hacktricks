@@ -227,7 +227,7 @@ swift-inspect dump-concurrency <pid-or-name> # Darwin-only
 - `sleepimage` залишається актуальним переважно для сценаріїв **hibernate/safe sleep**, але сучасні системи зазвичай захищають його, тому його слід розглядати як **джерело артефактів для перевірки**, а не як надійний шлях отримання даних.
 - У нових версіях macOS **dump на рівні процесу** зазвичай реалістичніший за **повне створення образу фізичної пам’яті**, якщо ви не контролюєте політику завантаження, стан SIP і завантаження kext.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [To Allow or Not to get-task-allow: macOS Security Analysis](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
 - [2] [leaks(1) man page](https://keith.github.io/xcode-man-pages/leaks.1.html)

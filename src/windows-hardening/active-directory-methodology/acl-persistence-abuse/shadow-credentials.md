@@ -61,7 +61,7 @@ ADWS може передавати запис облікових даних кл
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Shadow Credentials: зловживання зіставленням облікових записів на основі довіри до ключа для захоплення облікового запису](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker — інструмент для захоплення облікових записів AD через маніпуляції з msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

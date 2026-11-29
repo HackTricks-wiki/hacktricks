@@ -81,7 +81,7 @@ security authorizationdb read com.apple.tcc.util.admin
 
 <figure><img src="../../../images/image (10).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [authenticate-admin-nonshared - Огляд права авторизації macOS](https://www.dssw.co.uk/reference/authorization-rights/authenticate-admin-nonshared/)
 - [2] [Посібник Apple з програмування Authorization Services (архів)](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/)

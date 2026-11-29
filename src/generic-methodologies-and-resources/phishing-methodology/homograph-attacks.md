@@ -97,7 +97,7 @@ print(puny)  # xn--ypal-9nd08d.com
 
 Ці зразки походять із дослідження Unit 42 (липень 2025 року) та демонструють, як зловживання homograph поєднується з перенаправленням URL і обходом CAPTCHA, щоб обійти автоматизований аналіз.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Ілюзія Homograph: не все є таким, як здається](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Таблиці кодів символів Unicode](https://www.unicode.org/charts/)

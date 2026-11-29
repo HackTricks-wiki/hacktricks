@@ -259,7 +259,7 @@ cat /proc/sys/kernel/tainted
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація для /proc/sys/kernel/ — Документація ядра Linux](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Механізм підписування модулів ядра — Документація ядра Linux](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

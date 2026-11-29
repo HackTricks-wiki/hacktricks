@@ -159,7 +159,7 @@ OPSEC
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 - [1] [HTB: Sweep — Зловживання скануванням Lansweeper, ACL AD і секретами для захоплення DC (0xdf)](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame (SSH honeypot)](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

@@ -1146,7 +1146,7 @@ dir \\HOST.DOMAIN\C$
 Обидва сценарії призводять до **розширення поверхні атаки** між лісами. Зловмисник може скористатися налаштуваннями шаблону сертифіката, щоб отримати додаткові привілеї в зовнішньому домені.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [aniqfakhrul/CVE-2026-54121 — репозиторій PoC](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n — технічний аналіз Certighost](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

@@ -192,7 +192,7 @@ Chris Poore - Assured Information Security, Inc. - poorec@ainfosec.com
 
 Особлива подяка доктору Samuel Mantravadi та Joseph Reith за їхній внесок у цей проєкт.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [FISSURE - RF-фреймворк (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [Стаття про FISSURE (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)

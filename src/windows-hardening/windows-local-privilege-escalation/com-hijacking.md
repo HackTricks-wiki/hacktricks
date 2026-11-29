@@ -258,7 +258,7 @@ Remove-Item -Force 'C:\\ProgramData\\Udate_Srv.sct' 2>$null
 - Ви можете застосувати ту саму логіку до інших поширених COM-компонентів; спочатку завжди визначайте справжній `LIBID` у `HKCR\CLSID\{CLSID}\TypeLib`.
 - У 64-бітних системах можна також додати підрозділ `win64` для 64-бітних споживачів.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Перехоплення TypeLib — нова техніка COM persistence (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research — кампанія ZipLine: складна фішингова атака на компанії США](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

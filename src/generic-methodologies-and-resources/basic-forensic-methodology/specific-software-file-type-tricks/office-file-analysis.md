@@ -39,7 +39,7 @@ VBA UserForms можуть зберігати дані в елементах к�
 
 Файли Revit RFA, що використовують OLE/CFBF: див. [перерахунок ECC, керований gzip і експлуатацію десеріалізатора](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md); цей процес експлуатації парсера відрізняється від первинного аналізу документів Office.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація OLE Compound File (CFBF)](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Посібник із цифрової криміналістики для CTF](https://trailofbits.github.io/ctf/forensics/)

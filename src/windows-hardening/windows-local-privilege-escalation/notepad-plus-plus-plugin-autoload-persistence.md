@@ -98,7 +98,7 @@ Weaponized plugin може перетворити Notepad++ на **reflective DL
 - Створити базовий перелік легітимних плагінів і перевіряти будь-яку нову DLL, яка експортує стандартний інтерфейс плагіна Notepad++, але також запускає shell, PowerShell або мережеві beacon-и.
 - Дозволяти встановлення плагінів лише через **Plugins Admin** і обмежити запуск portable-копій із ненадійних шляхів.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [TrustedSec - Плагіни Notepad++: підключення та payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Посібник користувача Notepad++ - Плагіни](https://npp-user-manual.org/docs/plugins/)

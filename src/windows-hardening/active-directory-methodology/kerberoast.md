@@ -285,7 +285,7 @@ Get-WinEvent -FilterHashtable @{Logname='Security'; ID=4769} -MaxEvents 1000 |
 - Видаліть непотрібні SPN з облікових записів користувачів.<sup>[[7]](#references)</sup>
 - Якщо використання керованих облікових записів неможливе, задайте для облікових записів служб довгі випадкові паролі (від 25 символів); забороніть поширені паролі та регулярно проводьте аудит.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [HTB: Breach — Kerberoast через NetExec LDAP і злам за допомогою hashcat на практиці](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

@@ -10,7 +10,7 @@ Carlos очолює HackTricks. Проєкт є вікі з кібербезпе
 
 HackTricks також надає дослідникам місце для поширення нових знахідок, допомагаючи читачам стежити за актуальними методиками безпеки.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Репозиторій GitHub HackTricks-wiki/hacktricks](https://github.com/HackTricks-wiki/hacktricks)
 

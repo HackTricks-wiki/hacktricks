@@ -2653,7 +2653,7 @@ Writeup: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-
 - [https://github.com/cedowens/Persistent-Swift](https://github.com/cedowens/Persistent-Swift)
 - [https://github.com/D00MFist/PersistentJXA](https://github.com/D00MFist/PersistentJXA)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [2025: рік Infostealer](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [За межами звичних LaunchAgents — 1 — файли запуску shell](https://theevilbit.github.io/beyond/beyond_0001/)

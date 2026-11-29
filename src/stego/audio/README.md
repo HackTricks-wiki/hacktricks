@@ -101,7 +101,7 @@ DTMF кодує кожен сигнал клавіатури за допомог
 - Браузерний інструмент `dtmf-detect`.<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, офлайн-декодер аудіофайлів.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Flagvent 2025 (Medium) — рожевий, список бажань Санти, різдвяні метадані, захоплений шум](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

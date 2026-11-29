@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Якщо підписування LDAP і channel binding **вимкнені**, а ви можете створити обліковий запис комп’ютера, такі інструменти, як **KrbRelayUp**, можуть передати примусово викликану автентифікацію Kerberos через relay до LDAP, встановити `msDS-AllowedToActOnBehalfOfOtherIdentity` для облікового запису вашого комп’ютера в об’єкті цільового комп’ютера й одразу імперсонувати **Administrator** через S4U з іншого хоста.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Виляючи собакою: зловживання делегуванням з обмеженнями на основі ресурсів для атаки на Active Directory](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Ще одне слово про делегування – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

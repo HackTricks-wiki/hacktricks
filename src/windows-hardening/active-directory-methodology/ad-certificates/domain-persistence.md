@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 Якщо контролери домену працюють у режимі **Full Enforcement**, додайте `-sid <victim SID>` (або використайте шаблон, який і далі містить розширення безпеки SID), щоб оновлений кінцевий сертифікат і надалі надійно зіставлявся без змін `altSecurityIdentities`. Зловмисники з правами адміністратора CA також можуть змінити `policy\RenewalValidityPeriodUnits`, щоб збільшити строк дії оновлених сертифікатів перед тим, як видати собі сертифікат.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Microsoft KB5014754 – Зміни автентифікації на основі сертифікатів на контролерах домену Windows (графік застосування та надійні зіставлення)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – Довідник команд і використання forge/auth](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

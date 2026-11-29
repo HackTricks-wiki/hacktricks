@@ -171,7 +171,7 @@ find /path -xdev -newermt '2026-01-01' -ls 2>/dev/null
 - Обмежуйте доступ до `/proc/<pid>/fd`; розіменування цих посилань контролюється перевірками доступу ptrace та дозволами на файли.<sup>[[6]](#references)</sup> За можливості обмежуйте ширший доступ до метаданих процесів і перевірку між користувачами.
 - Відстежуйте точки монтування, доступні для запису, неочікувані жорсткі посилання на привілейовані файли та конфіденційні файли, які видалено, але залишаються відкритими.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [mount(8) — сторінка посібника Linux](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — сторінка посібника Linux](https://man7.org/linux/man-pages/man8/debugfs.8.html)

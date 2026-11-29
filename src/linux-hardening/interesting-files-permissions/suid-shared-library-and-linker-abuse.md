@@ -183,7 +183,7 @@ find / -xdev -samefile /path/to/suid-wrapper -ls 2>/dev/null
 - Відстежуйте `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` і неочікувані SUID-файли.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Перевіряйте SUID-файли з жорсткими посиланнями та досліджуйте нестандартні SUID-обгортки поза стандартними системними шляхами.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [ld.so(8) — сторінка посібника Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — сторінка посібника Linux](https://man7.org/linux/man-pages/man1/strace.1.html)

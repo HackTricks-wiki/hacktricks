@@ -81,7 +81,7 @@ macos-electron-applications-injection.md
 - Розглядайте можливість встановлення environment цільового процесу (config injection, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, CI variables, Lambda/container config) як еквівалент code execution у будь-якому Node process, який він запускає.
 - Відстежуйте process exec для цих variables так само, як [Shield](https://github.com/theevilbit/Shield) сповіщає про `ELECTRON_RUN_AS_NODE` і dyld injection variables.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація Node.js CLI — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` і URL-адреси `data:`](https://nodejs.org/api/esm.html#data-imports)

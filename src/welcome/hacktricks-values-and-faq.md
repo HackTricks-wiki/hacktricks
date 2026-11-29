@@ -142,7 +142,7 @@
 >
 > Користуючись цією книгою, користувач погоджується звільнити авторів та видавців від будь-якої відповідальності за будь-які збитки, втрати чи шкоду, що можуть виникнути внаслідок використання цієї книги або будь-якої інформації, що в ній міститься.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [HackTricks-wiki/hacktricks — репозиторій GitHub](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — репозиторій GitHub](https://github.com/HackTricks-wiki/hacktricks-cloud)

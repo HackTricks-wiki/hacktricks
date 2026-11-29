@@ -86,7 +86,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Пам’ятка з комп’ютерної криміналістики реєстру Windows, 2026 — Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [Комп’ютерна криміналістика USB-пристроїв у Windows 10 і 11 — ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

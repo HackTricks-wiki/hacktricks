@@ -174,7 +174,7 @@ ssh -p 443 -R0:localhost:3000 qr@free.pinggy.io
 
 Зловмисники використовували ефемерне тунелювання, зокрема неавтентифіковані кінцеві точки Cloudflare `trycloudflare.com`, щоб доставляти Remote Access Trojans через тимчасову інфраструктуру. Proofpoint повідомила про активність, уперше зафіксовану в лютому 2024 року, пов’язану з Xworm, AsyncRAT, VenomRAT, GuLoader та Remcos, і зазначила, що тимчасові тунелі ускладнюють захист, який покладається на статичні списки блокування.<sup>[[23]](#references)</sup> Розгляньте можливість завчасно змінювати тунелі й домени та відстежуйте характерні зовнішні DNS-запити до тунелювального сервісу, яким користуєтеся. Це допоможе завчасно виявити спроби blue team виявити вашу інфраструктуру або заблокувати її.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація Serveo](https://serveo.net/docs/)
 - [2] [Документація SocketXP — початок роботи](https://docs.socketxp.com/guide/getting-started/getting-started/)

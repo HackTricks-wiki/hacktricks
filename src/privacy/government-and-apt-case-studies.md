@@ -127,7 +127,7 @@ valid accounts + native tools
 | Інфраструктура спільна та короткоживуча | China-nexus ORBs | кластеризуйте поведінку/топологію та відстежуйте зміни ролей у часі |
 | Кілька слабких розділень утворюють ланцюг | DPRK personas + VPN + crypto + OTC | об'єднуйте докази ідентичності, пристрою, мережі, платежів і фізичного середовища |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Volexity — Атака Nearest Neighbor](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Припинення роботи router botnet Moobot, контрольованого GRU](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

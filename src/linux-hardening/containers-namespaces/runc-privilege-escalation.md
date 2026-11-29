@@ -47,7 +47,7 @@ runc run demo
 
 Окремо, [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) стосувалася upstream-версій `runc` від `1.0.0-rc93` до `1.1.11`; у версії `1.1.12` міститься upstream-виправлення. Витік файлових дескрипторів і недостатня перевірка робочого каталогу могли призвести до того, що процес контейнера опинявся поза його кореневим каталогом у певних робочих процесах `runc run` або `runc exec`. Номери файлових дескрипторів залежать від способу виклику, а номер версії сам по собі не свідчить про можливість експлуатації, якщо постачальник переніс виправлення або викликач не може впливати на виклик привілейованого runtime.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [runc: інструмент CLI для запуску та виконання контейнерів](https://github.com/opencontainers/runc#using-runc)
 - [2] [Специфікація OCI Runtime: монтування](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

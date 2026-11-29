@@ -660,7 +660,7 @@
 7. Порівняти logs кожного контрольованого компонента.
 8. Записати residual timing, provider, endpoint і physical links.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

@@ -35,7 +35,7 @@
 - **xc** — невеликий кросплатформний reverse shell для Linux і Windows.<sup>[[7]](#references)</sup>
 - **pyminifier** — не генератор shell, але може мінімізувати або обфускувати Python payload, якщо таке перетворення потрібне.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [reverse-shell.sh - Генератор reverse shell](https://reverse-shell.sh/)
 - [2] [revshells.com - Генератор reverse shell](https://www.revshells.com/)

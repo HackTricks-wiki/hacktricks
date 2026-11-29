@@ -15,7 +15,7 @@ Flipper Zero — це портативний апаратний мультиту
 
 Колекцію Awesome Flipper Zero з прошивками, застосунками, базами даних та іншими ресурсами, які підтримує спільнота, дивіться тут.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Flipper Zero — офіційний огляд продукту](https://flipper.net/)
 - [2] [GitHub — Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

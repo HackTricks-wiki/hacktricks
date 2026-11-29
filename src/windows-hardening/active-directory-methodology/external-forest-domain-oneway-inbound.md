@@ -140,7 +140,7 @@ Rubeus.exe s4u /ticket:interrealm_tgt.kirbi /impersonate:EXTERNAL\Administrator 
 
 Оновлення перевірки підпису PAC для **CVE-2024-26248**/**CVE-2024-29056** додають вимогу підписування для міжлісових квитків. У **Compatibility mode** підроблені міжреальнісні PAC/SIDHistory/S4U-шляхи все ще можуть працювати на невиправлених DC. У **Enforcement mode** непідписані або змінені дані PAC, що проходять через forest trust, відхиляються, якщо ви також не маєте ключа trust цільового forest. Registry overrides (`PacSignatureValidationLevel`, `CrossDomainFilteringLevel`) можуть послабити цей захист, поки вони залишаються доступними.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Microsoft KB5037754 – зміни перевірки PAC для CVE-2024-26248 і CVE-2024-29056](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [Специфікація MS-PAC – SID filtering і деталі трансформації claims](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

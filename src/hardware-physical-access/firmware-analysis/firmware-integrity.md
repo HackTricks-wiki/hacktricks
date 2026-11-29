@@ -134,7 +134,7 @@ Secure element не засвідчує запущений код лише тим
 - Тестувати невеликі payload перед записом у flash
 - Безпечно отримувати покажчики на функції, рядки та таблиці дескрипторів
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Pwnd Blaster: Hacking your PC using your speaker without ever touching it](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

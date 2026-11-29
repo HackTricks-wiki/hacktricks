@@ -113,7 +113,7 @@ docker exec -it <container-name> /bin/sh
 
 Нещодавні CVE середовищ виконання, як-от `CVE-2024-21626` у `runc`, гонки монтування BuildKit і помилки обробки даних у containerd, підтверджують те саме. Версія середовища виконання та рівень оновлень — частина межі безпеки, а не просто незначний аспект технічного обслуговування.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Вихід із Docker через runC — пояснення CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

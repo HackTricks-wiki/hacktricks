@@ -106,7 +106,7 @@ CPA є стандартним базовим методом. Template attacks, m
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація ChipWhisperer](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Стаття про атаку Hertzbleed](https://www.hertzbleed.com/)

@@ -66,7 +66,7 @@ echo 'touch /tmp/env-executed' > /tmp/env-hook.sh
 echo 'exit' | ENV=/tmp/env-hook.sh dash -i
 test -e /tmp/env-executed && echo 'ENV executed'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Файли запуску Bash](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files)
 - [2] [Виклик Bash](https://www.gnu.org/software/bash/manual/html_node/Invoking-Bash.html)

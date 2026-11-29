@@ -95,7 +95,7 @@ net use \\192.168.56.3\share /tcpport:12345
 - Перевіряйте можливості coercion, зокрема тригери на кшталт **EFSRPC / PetitPotam**<sup>[[1]](#references)</sup>
 - Увімкніть SMB signing, де це можливо; Synacktiv окремо зазначає, що це заблокувало їхній relay у Windows 11 24H2<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Synacktiv - Обхід mitigation для Windows authentication reflection для SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Налаштування альтернативних SMB-портів для Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

@@ -77,7 +77,7 @@
 | Немає дальності зчитування | Батарея або проводи лежать *над* антеною | Перекладіть кабелі й залиште зазор 2 cm навколо феритового контуру |
 | Звуковий сигнал усе ще лунає | Перемикач під’єднано до позитивного проводу, а не до негативного | Перенесіть вимикач так, щоб він розривав **негативну** доріжку динаміка |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Let’s Clone a Cloner – Part 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

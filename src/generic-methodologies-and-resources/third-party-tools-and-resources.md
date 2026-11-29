@@ -120,7 +120,7 @@ Aqui un firware con vulnerabilidades para analizar: [https://github.com/scriptin
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : Список охоплює теми, пов’язані з безпекою Electron.js.
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : Інформація про програми BB
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Посібник OWASP з тестування безпеки вебзастосунків](https://owasp.org/www-project-web-security-testing-guide/)
 

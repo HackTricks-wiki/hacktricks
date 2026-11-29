@@ -81,7 +81,7 @@ curl -NsS -H "Authorization: Bearer $HF_TOKEN" \
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

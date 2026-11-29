@@ -386,7 +386,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **Знайдіть більше записів Autoruns, як-от розділи реєстру, тут:** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Поширені механізми закріплення шкідливого ПЗ](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – Автоматичне виконання під час завантаження або входу: ключі реєстру Run / папка автозапуску](https://attack.mitre.org/techniques/T1547/001/)

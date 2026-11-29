@@ -117,7 +117,7 @@ AshenStager створює заплановані завдання, що мас�
 - Відстежуйте **перенаправлення C2**, які повертають payload лише для точних рядків `User-Agent`, а в інших випадках перенаправляють на легітимні новинні чи медичні домени.
 - Стежте за появою бінарних файлів **Rclone** поза розташуваннями, якими керує IT, нових файлів `rclone.conf` або завдань синхронізації з каталогів staging на кшталт `C:\Users\Public`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Пов’язані з ХАМАС Ashen Lepus атакують дипломатичні установи Близького Сходу новим набором шкідливого ПЗ AshTag](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Приховане між тегами: аналіз методів ухилення в HTML smuggling](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

@@ -44,7 +44,7 @@ WhisperHijack демонструє комбінований робочий пр�
 
 Відсутність `NtWriteVirtualMemory` **не означає**, що запису в цільовий процес не відбувається: `GetThreadDescription` і `RtlMoveMemory` виконують його всередині цільового процесу.<sup>[[1]](#references)[[3]](#references)</sup> Доставка звичайного user APC також залежить від того, чи обробляє вибраний потік свою чергу APC; знімок `WrQueue` і сигнал не гарантують негайного виконання в усіх випадках.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> У прикладі не створюється віддалений потік, не призупиняється потік і не відбувається пряма заміна контексту, але його APC і зміна захисту пам’яті все одно можна виявити.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Waiting Thread Hijacking](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

@@ -498,7 +498,7 @@ Shell binding requested. Check `nc 127.0.0.1 12345`
 
 Loki створено для встановлення backdoor в Electron-застосунки шляхом заміни JavaScript-файлів застосунків на JavaScript-файли Loki Command & Control.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Запобіжники Electron](https://www.electronjs.org/docs/latest/tutorial/fuses)
 - [2] [Ін'єкція в macOS через сторонні фреймворки - TrustedSec](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks)

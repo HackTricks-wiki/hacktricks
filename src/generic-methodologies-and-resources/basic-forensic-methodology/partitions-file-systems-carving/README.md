@@ -236,7 +236,7 @@ file-data-carving-recovery-tools.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Таблиця розділів GUID — Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Як сканувати записи NTFS $I30 (каталогу), щоб знайти докази видалених файлів](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

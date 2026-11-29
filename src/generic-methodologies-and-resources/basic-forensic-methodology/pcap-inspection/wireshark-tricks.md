@@ -224,7 +224,7 @@ f.write(all_bytes)
 f.close()
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Вікі Wireshark TLS](https://wiki.wireshark.org/TLS)
 - [2] [Розшифрування та розбір трафіку HTTP/3 у Wireshark](https://blog.elmo.sg/posts/parsing-decrypted-quic-traffic-in-wireshark/)

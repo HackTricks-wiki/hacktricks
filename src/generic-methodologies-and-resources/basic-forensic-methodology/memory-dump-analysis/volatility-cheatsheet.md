@@ -747,7 +747,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 ```
 У системах на базі BIOS MBR у секторі 0 містить головний завантажувальний код і таблицю розділів. Microsoft зазначає, що `bootsect /mbr` оновлює код, не змінюючи цю таблицю.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Volatility, моя власна шпаргалка (частина 1): ідентифікація образу](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [Пошук блоку налагодження kernel](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

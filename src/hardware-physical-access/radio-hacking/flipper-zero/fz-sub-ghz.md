@@ -99,7 +99,7 @@ Flipper Zero має вбудований модуль із частотою ни
 > [!TIP]
 > Перегляд рівня dBm збережених частот
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Sub-GHz — документація користувача Flipper Zero](https://docs.flipperzero.one/sub-ghz)
 - [2] [Технічний опис Texas Instruments CC1101](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

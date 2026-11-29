@@ -101,7 +101,7 @@ sqlite -k <Obtained Key> config.dbx ".backup config.db" #This decompress the con
 - **deleted_fields**: видалені файли Dropbox
 - **date_added**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Критичний аналіз безпеки програмного забезпечення Dropbox (hack.lu 2012)](http://archive.hack.lu/2012/Dropbox%20security.pdf)
 - [2] [Освіжіть знання про розшифрування Dropbox DBX](https://blog.digital-forensics.it/2017/04/brush-up-on-dropbox-dbx-decryption.html)

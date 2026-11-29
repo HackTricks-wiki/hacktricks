@@ -854,7 +854,7 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - Потоки, створені proxy DLL, які відразу викликають `LoadLibrary` для другої DLL із розшифрованим ім’ям.
 - Proxy DLL з повним набором export-функцій, розміщені поруч із виконуваними файлами виробника в доступних для запису каталогах підготовки, таких як `ProgramData`, `%TEMP%` або каталоги розпакованих архівів.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Red Canary – Аналітичні огляди розвідки: січень 2026 року](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 — підвищення привілеїв за допомогою TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

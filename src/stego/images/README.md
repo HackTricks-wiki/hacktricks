@@ -301,7 +301,7 @@ stegcracker file.jpg wordlist.txt
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Flagvent 2025 (Medium) — pink, Список бажань Санти, Різдвяні метадані, Захоплений шум](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [Звіт HackVent 2024 — Twisted Colors](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

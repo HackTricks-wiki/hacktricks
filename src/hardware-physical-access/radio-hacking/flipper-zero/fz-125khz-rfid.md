@@ -45,7 +45,7 @@
 
 Після зчитування тега або ручного введення його ID Flipper Zero може емулювати збережені облікові дані. Для сумісних тегів, які підтримують запис, він також може записати збережені дані на сумісну картку.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Flipper Zero: Занурення у протоколи RFID](https://blog.flipperzero.one/rfid/)
 

@@ -148,7 +148,7 @@ actor uplink request -> C2 server -> Internet -> satellite gateway
 6. збережіть підозрілий пристрій і мінливий стан мережі; не перезавантажуйте пристрій бездумно;
 7. з’ясуйте, чи є видиме джерело інфраструктурою під контролем актора, чи іншим постраждалим пристроєм.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Volexity — Атака Nearest Neighbor: як російська APT використовувала сусідні мережі Wi-Fi для прихованого доступу](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla: командування та керування APT у небі](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

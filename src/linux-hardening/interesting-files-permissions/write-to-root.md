@@ -406,7 +406,7 @@ initcall_blacklist=algif_aead_init
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [HTB Bamboo — перехоплення скрипту, що запускається від root, у доступному для запису користувачем каталозі PaperCut](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

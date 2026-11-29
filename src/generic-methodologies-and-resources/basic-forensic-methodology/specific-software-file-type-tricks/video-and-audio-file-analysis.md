@@ -12,7 +12,7 @@
 
 Цей набір інструментів підкреслює універсальність, необхідну в CTF challenges, де учасники мають застосовувати широкий спектр технік аналізу та маніпуляцій для виявлення прихованих даних в аудіо- та відеофайлах.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Аналіз відео- та аудіофайлів – CTF Field Guide від Trail of Bits](https://trailofbits.github.io/ctf/forensics/)
 

@@ -202,7 +202,7 @@ WHERE e.name = 'launchd';
 Докладніше про internals code signing (Code Directory, special slots, DER entitlements) див. [macOS Code Signing](../../../macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md)
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Corentin Liaud (Synacktiv), appledb_rs: інструмент підтримки досліджень для платформ Apple](https://www.synacktiv.com/publications/appledbrs-un-outil-daide-a-la-recherche-sur-plateformes-apple.html)
 - [2] [synacktiv/appledb_rs](https://github.com/synacktiv/appledb_rs)

@@ -177,7 +177,7 @@ Privacy Pass — це функція застосунку, а не те, що к
 - [ ] Відновлення працює без поєднання не пов’язаних між собою ідентичностей.
 - [ ] Для журналів, історії та тимчасових сервісів обміну визначено правило вимкнення/зберігання.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Signal — Конфіденційність номера телефону та імена користувачів](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

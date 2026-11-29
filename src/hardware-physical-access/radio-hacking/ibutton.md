@@ -39,7 +39,7 @@ Flipper може працювати як контролер під час зчи
 flipper-zero/fz-ibutton.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Приборкання iButton за допомогою Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — передавання даних через 1-Wire за допомогою програмного забезпечення](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)

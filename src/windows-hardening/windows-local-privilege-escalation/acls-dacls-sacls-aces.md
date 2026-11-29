@@ -145,7 +145,7 @@ ACE — це окремі правила в ACL. Вони визначають �
 | 30          | Загальний дозвіл на запис                      | Усе необхідне для запису у файл   |
 | 31          | Загальний дозвіл на читання                       | Усе необхідне для читання файлу       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Як система використовує ACL — NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL і ACE — secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

@@ -295,7 +295,7 @@ def wordlist_domain(image: bytes, adjectives: list[str], nouns: list[str], verbs
 
 Якщо один звичайний провайдер може заповнити всі стовпці, архітектура приховує діяльність від цілі, але не забезпечує надійного розділення. Якщо жоден внутрішній контролер не може пов’язати діяльність із конкретним завданням, така архітектура непридатна для професійної red team.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [MITRE ATT&CK — Отримання інфраструктури (T1583), компрометація інфраструктури (T1584) і Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Шпигунські угруповання, пов’язані з Китаєм, використовують ORB-мережі](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

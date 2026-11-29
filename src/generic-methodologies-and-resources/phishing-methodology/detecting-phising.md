@@ -145,7 +145,7 @@ curl -s https://www.rdap.net/domain/suspicious-example.com | jq
 
 Додаткова евристика: під час налаштування сповіщень із підвищеною підозрою ставтеся до певних **TLD із розширеннями файлів** (наприклад, `.zip`, `.mov`). У фішингових приманках їх часто можна сплутати з назвами файлів; поєднуйте сигнал TLD із ключовими словами бренду та віком NRD, щоб підвищити точність.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Remy Hax – Бітсквотинг Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Перехоплення трафіку до windows.com від Microsoft за допомогою бітфліпінгу](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

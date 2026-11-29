@@ -141,7 +141,7 @@ ad ntqsi off
 
 Ці операції змінюють стан процесу та ядра. Збій, застарілий inline hook, неправильне зміщення структури або незавершене відновлення патча можуть дестабілізувати VM, тому знімки стану та ізольоване середовище з тестовим підписуванням є обов’язковими.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Репозиторій KernelFlirt та основна документація](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Довідник консолі KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

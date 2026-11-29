@@ -211,7 +211,7 @@ authselect apply-changes
 У звітах за 2025 рік про Linux-бекдор **Plague** показано, як ту саму базову ідею розвинули далі: шкідливий компонент PAM зі **статичним паролем обходу**, а також очищення змінних середовища, пов’язаних з SSH, і історії shell (`HISTFILE=/dev/null`), щоб зменшити кількість слідів сеансу після входу.<sup>[[3]](#references)</sup> Це корисний шаблон для пошуку: логіка бекдора може міститися в PAM, а артефакти приховування з’являються лише **після** успішної автентифікації.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [pam.conf(5) / pam.d(5) — посібник Linux-PAM](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [Посібник таємного оператора: проникнення в глобальні телекомунікаційні мережі — Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

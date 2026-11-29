@@ -153,7 +153,7 @@ Array.isArray = function() {
 - Віддавайте перевагу каталогам встановлення, доступним для запису лише адміністраторам; зберігайте еталонні хеші та відстежуйте зміни v8_context_snapshot.bin і browser_v8_context_snapshot.bin.
 - Виявляйте перевизначення вбудованих методів на ранніх етапах виконання та неочікувані зміни snapshot; створюйте сповіщення, якщо десеріалізовані snapshot не відповідають очікуваним значенням.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [JS-Tap v3: Постексплуатація кінцевих пристроїв за допомогою JavaScript-імплантів](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Як обійти перевірки цілісності коду й локально впровадити бекдор у Signal, 1Password, Slack та інші програми](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

@@ -14,6 +14,6 @@
 - [**Віртуальні середовища Python (`venv`) і збирання wheel-пакетів**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**Пошук суфікса MD5 для вибраного вводу та хешів, що дорівнюють нулю**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 {{#include ../../banners/hacktricks-training.md}}

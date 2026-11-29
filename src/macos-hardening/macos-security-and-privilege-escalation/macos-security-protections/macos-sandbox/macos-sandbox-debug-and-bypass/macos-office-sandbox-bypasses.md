@@ -51,7 +51,7 @@
 1. Створіть файл **`~$exploit.py`** із довільними Python-командами.
 2. Запустіть `open --stdin='~$exploit.py' -a Python`. Запущена Python application отримує переданий код через стандартний ввід і в уразливих версіях працює поза sandbox Word, оскільки LaunchServices створює її через `launchd`.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Вихід із Sandbox – Microsoft Office у macOS](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [Драма Office у macOS](https://objective-see.org/blog/blog_0x4B.html)

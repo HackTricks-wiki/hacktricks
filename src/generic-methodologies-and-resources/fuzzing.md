@@ -504,7 +504,7 @@ proof-assistant-formal-verification-security.md
 
 Запускайте команду з **того самого пакета** та з тією самою ціллю `-fuzz`, щоб gosentry знайшов правильний стан кешованої кампанії.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Мутаційне граматичне fuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

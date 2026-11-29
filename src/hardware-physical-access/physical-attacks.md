@@ -235,7 +235,7 @@ Release                 →  wait 2 s
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [GDDRHammer: Greatly Disturbing DRAM Rows — Cross-Component Rowhammer Attacks from Modern GPUs](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: Hammering GDDR Memory to Forge GPU Page Tables for Fun and Profit](https://stefan1wan.github.io/files/GeForge.pdf)

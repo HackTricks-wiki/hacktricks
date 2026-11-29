@@ -732,7 +732,7 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 
 - [https://www.attify-store.com/products/offensive-iot-exploitation](https://www.attify-store.com/products/offensive-iot-exploitation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Злам прошивки за допомогою Claude: навички рівня старшого фахівця, автономність рівня молодшого](https://bishopfox.com/blog/cracking-firmware-with-claude-senior-level-skill-junior-level-autonomy)
 - [2] [Методологія тестування безпеки прошивки](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)

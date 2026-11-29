@@ -1689,7 +1689,7 @@ debugfs -R 'cat /etc/hostname' "/proc/${container_pid}/root/dev/ht-node-root"
 
 Системний виклик `capset()` може змінювати власні effective, permitted та inheritable sets потоку, але новий permitted set не може містити capabilities поза наявним permitted set, а зміни inheritable set і далі обмежуються правилами ядра.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [AttackDefense (Pentester Academy) — лабораторні роботи з підвищення привілеїв за допомогою Linux capabilities](https://attackdefense.pentesteracademy.com)
 - [2] [Гримуар хакера — підвищення привілеїв у Linux](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

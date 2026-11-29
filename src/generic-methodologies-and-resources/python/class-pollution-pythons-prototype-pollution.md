@@ -255,7 +255,7 @@ __init__.__globals__.__loader__.__init__.__globals__.sys.modules.__main__.app.se
 python-internal-read-gadgets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Prototype Pollution у Python](https://blog.abdulrah33m.com/prototype-pollution-in-python/)
 - [2] [writeup завдання task manager на idekCTF 2022 (оригінал)](https://kdxcxs.github.io/posts/wp/idekctf-2022-task-manager-wp/)

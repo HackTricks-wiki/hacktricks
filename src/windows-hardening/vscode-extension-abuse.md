@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Зловмисник із правом запису до drop share може завантажити перевірений пакет і чекати на job, який його використає. У прикладі з Checkpoint доступ до share відновленого облікового запису надав це право; початковий обліковий запис із низькими привілеями міг лише читати share. Не плутайте ці дві передумови. Для розширень **Visual Studio** скористайтеся окремим розділом [Зловживання розширеннями Visual Studio VSIX](visual-studio-vsix-extension-abuse.md), а не цим сценарієм для VS Code.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Події активації](https://code.visualstudio.com/api/references/activation-events)

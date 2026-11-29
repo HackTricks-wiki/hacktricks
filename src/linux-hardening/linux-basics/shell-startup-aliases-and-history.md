@@ -53,7 +53,7 @@ zsh -f -c 'zcompile -t "$1"' _ "$lab/.zshenv.zwc"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Файли запуску та завершення роботи Zsh](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Рекомендації щодо ін'єкції змінних середовища під час запуску shell](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

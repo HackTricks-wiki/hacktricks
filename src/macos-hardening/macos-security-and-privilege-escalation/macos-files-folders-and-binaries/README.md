@@ -310,7 +310,7 @@ LaunchServices, карантин файлів і Gatekeeper разом визн�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Apple — Посібник з програмування файлової системи](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 - [2] [Apple — Посібник з програмування пакетів](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AboutBundles/AboutBundles.html)

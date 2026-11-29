@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 Це особливо корисно, коли локальні файли доступні лише для читання, але Logstash уже налаштовано на віддалене отримання pipeline.<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація Elastic: Перезавантаження файлу конфігурації](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Документація Elastic: Налаштування централізованого керування pipeline](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

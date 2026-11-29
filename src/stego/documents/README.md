@@ -54,7 +54,7 @@ qpdf --qdf --object-streams=disable file.pdf out.pdf
 - `word/_rels/` на наявність зовнішніх зв’язків
 - вбудовані медіафайли в `word/media/`
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Посібник Poppler pdfdetach](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [Документація qpdf — режим QDF і потоки об’єктів](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

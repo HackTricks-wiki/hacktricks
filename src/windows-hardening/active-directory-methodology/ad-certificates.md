@@ -223,7 +223,7 @@ Microsoft запровадила поетапне розгортання у тр
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [EKUwu: не просто чергова ESC в AD CS](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: зміни автентифікації на основі сертифікатів на контролерах домену Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

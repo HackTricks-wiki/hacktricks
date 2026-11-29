@@ -659,7 +659,7 @@ Payment denial, compliance review або wallet offline не доводять н
 6. Протестувати backup/recovery і deliberate audit disclosure.
 7. Зберігати required source, ownership, tax, sanctions і engagement records accurate, але access-controlled.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Observations on data collection by large payment platforms](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

@@ -165,7 +165,7 @@ if status == errSecSuccess, let items = result as? [[String: Any]] {
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [#OBTS v5.0: «Зламування замка macOS Keychain» — Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

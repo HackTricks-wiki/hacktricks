@@ -731,7 +731,7 @@ EOF
 - Вважайте публічні маркетплейси skill-ів джерелом **недовіреного виконання коду** та **prompt injection**, а не просто повторного використання документації.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Model Context Protocol — вступ](https://modelcontextprotocol.io/introduction)
 - [2] [Сповіщення про безпеку MCP: атаки з отруєнням інструментів](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

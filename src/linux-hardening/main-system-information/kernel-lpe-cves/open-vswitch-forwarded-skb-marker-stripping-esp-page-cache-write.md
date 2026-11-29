@@ -123,7 +123,7 @@ install esp6 /bin/false
 
 Надійне виправлення має охоплювати всі шляхи, якими skb може зберегтися, зокрема продовження дії та повторну циркуляцію, а також враховувати клони, що спільно використовують `skb_shinfo()`. На боці споживача помилка автентифікації не скасовує запис plaintext, який уже виконало AEAD-перетворення на місці, тому перевірки стороннього сховища потрібно виконувати до початку дешифрування.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Серія виправлень Doyensec для netdev: net: не видаляти маркери frag zerocopy з пересланого skb](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: видалення маркерів пересланого skb в Open vSwitch дає змогу детерміновано виконати LPE через кеш сторінок ESP](https://blog.doyensec.com/2026/09/17/ovs.html)

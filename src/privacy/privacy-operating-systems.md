@@ -75,7 +75,7 @@ disp-untrusted       links and document rendering
 - Зберігайте зашифровані offline backups seed-фраз/ключів і перевіряйте відновлення в ізольованому середовищі.
 - Перебудовуйте compartment після підозри на компрометацію; зміни його egress IP недостатньо.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Tails — Попередження: Tails безпечна, але не магічна](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Вхід у мережу через captive portal](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

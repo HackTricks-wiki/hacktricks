@@ -2379,7 +2379,7 @@ DEVICE=eth0
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [0xdf – HTB Planning (підвищення привілеїв через Crontab UI, повторне використання облікових даних zip -P)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: підроблений payload .text_sig для монітора, що запускається через cron](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

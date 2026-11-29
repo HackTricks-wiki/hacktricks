@@ -117,7 +117,7 @@ mount | grep cgroup
 
 cgroup namespace слід розглядати як рівень hardening видимості, а не як основний механізм запобігання escape. Непотрібне розкриття структури cgroup хоста додає атакувальнику цінну інформацію для розвідки.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [cgroup_namespaces(7) — сторінка посібника Linux](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
 - [2] [Control Group v2 — документація Linux Kernel](https://docs.kernel.org/admin-guide/cgroup-v2.html)

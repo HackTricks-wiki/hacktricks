@@ -276,7 +276,7 @@ curl 'https://read.amazon.com/renderer/render' \
 - У наведеному тесті на 920 сторінках було зіставлено 361 унікальний glyph (100%) із середнім SSIM 0.9527.<sup>[[1]](#references)</sup>
 - У вихідному звіті зазначено, що реконструйований EPUB майже не відрізняється від оригіналу.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Як я здійснив reverse engineering веб-обфускації Amazon Kindle, бо їхній застосунок був жахливим (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – рендерер SVG у PNG](https://cairosvg.org/)

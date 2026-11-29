@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Результат виявляє важливий збій межі довіри для виявлення на основі стека: ланцюжок може містити лише відображені в пам’ять адреси PC фреймворків Apple, для яких можна визначити символи, і водночас не відображати реальний потік керування. Тому результати розмотування стека слід підтверджувати незалежними даними про походження виконуваної пам’яті потоку та реальні переходи навколо чутливого API, а не сприймати як трасу виконання.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [MDSec - Внутрішня будова стека ARM64 та обфускація на Apple Silicon](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Визначення кодування compact unwind для Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

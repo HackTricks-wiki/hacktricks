@@ -145,7 +145,7 @@ Treasury заявило, що Lazarus використовував Blender.io д
 
 Це створює **сліпоту щодо учасника вправи**, але не сліпоту щодо закону, провайдера чи governance.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [US DOJ — Рамкова програма правозастосування щодо Cryptocurrency (приклад peel-chain і розслідування DPRK)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Ліквідація ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

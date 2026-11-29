@@ -495,7 +495,7 @@ size -m /bin/ls
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Слайси Mach-O не такі прості, як може здатися](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Сторінка man dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

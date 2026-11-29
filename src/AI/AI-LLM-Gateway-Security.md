@@ -62,7 +62,7 @@ Content-Type: application/json
 
 [Cloud SSRF guide](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws) описує обмін токенами IMDSv2; цей маршрут має дозволяти запит `PUT` і передавати обидва заголовки метаданих.<sup>[[5]](#references)</sup> Загальна обробка заголовків для pass-through у LiteLLM видаляє префікс `x-pass-` перед пересиланням, тож `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` і `x-pass-X-aws-ec2-metadata-token: <token>` можуть передати ці заголовки.<sup>[[2]](#references)[[7]](#references)</sup> Проксі має мати доступ до IMDS, відповідь із токеном має проходити через налаштований ліміт переходів, а запит токена не повинен містити `X-Forwarded-For`.<sup>[[5]](#references)</sup> Специфічний для gateway варіант — це **постійний маршрут, контрольований адміністратором, і передавання заголовків запиту**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Check Point Research — Коли LLM Gateway дають збій: результати дослідження LiteLLM](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — Не вартуй на сторожі: злам LiteLLM — від обходу автентифікації до компрометації хмари](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

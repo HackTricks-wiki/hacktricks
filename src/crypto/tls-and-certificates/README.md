@@ -56,7 +56,7 @@ openssl pkcs12 -in file.pfx -out out.pem
 
 Certificate Transparency надає загальнодоступні журнали виданих сертифікатів, які можна перевірити.<sup>[[6]](#references)</sup> Під час авторизованого пошуку ресурсів перевіряйте домен за допомогою crt.sh.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Документація OpenSSL — `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [Документація OpenSSL — `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

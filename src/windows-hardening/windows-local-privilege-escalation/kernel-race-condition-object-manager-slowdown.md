@@ -194,7 +194,7 @@ High-signal detection корелює namespace transition із privileged consum
 - Встановлюйте upper bounds для OM path depth/length перед dereferencing user-controlled names. Відхилення надто довгих імен змушує attackers повернутися до microsecond window.
 - Інструментуйте namespace growth Object Manager (ETW `Microsoft-Windows-Kernel-Object`), щоб виявляти підозрілі ланцюжки з тисяч компонентів під `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Project Zero – Методи експлуатації Windows: перемога в race conditions під час пошуку paths](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

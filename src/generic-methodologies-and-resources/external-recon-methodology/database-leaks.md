@@ -29,7 +29,7 @@
 
 - [Leaker](https://github.com/vflame6/leaker) — CLI для пасивного пошуку leaks, який перевіряє кілька онлайн-джерел за адресою електронної пошти, іменем користувача, доменом, ключовим словом або номером телефону.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Використання GreyNoise Visualizer](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

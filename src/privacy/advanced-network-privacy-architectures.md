@@ -155,7 +155,7 @@ I2P створює окремі односпрямовані inbound і outbound
 | Disposable session завершено | Стан instance зник; схвалене evidence збережено окремо | Межа persistence не спрацювала |
 | Виконано controller lookup | Activity оперативно пов’язується з engagement/operator | Red-team accountability failed |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Безпека Apple Platform Security — безпека iCloud Private Relay](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

@@ -278,7 +278,7 @@ Get-LapsADPassword -Identity wkstn-2 -AsPlainText -IncludeHistory -Port 50000 -R
 
 Потім скомпілюйте новий `AdmPwd.PS.dll` і завантажте його на машину в `C:\Tools\admpwd\Main\AdmPwd.PS\bin\Debug\AdmPwd.PS.dll` (і змініть час модифікації).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Вступ до Microsoft LAPS – Local Administrator Password Solution](https://4sysops.com/archives/introduction-to-microsoft-laps-local-administrator-password-solution/)
 - [2] [Схема Windows LAPS і розширення прав для Windows Server Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference)

@@ -590,7 +590,7 @@ finish:
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Підвищення привілеїв через USBCreator D-Bus в Ubuntu Desktop](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752: служба D-Bus дозволяє будь-якому непривілейованому користувачу змінювати конфігурацію](https://github.com/PixlOne/logiops/issues/473)

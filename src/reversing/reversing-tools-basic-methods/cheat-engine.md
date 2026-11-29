@@ -259,7 +259,7 @@ adb forward tcp:52736 tcp:52736
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Нотатки до випуску Cheat Engine 7.5](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [bridge frida-ceserver для віддалених цілей](https://github.com/gmh5225/frida-ceserver)
