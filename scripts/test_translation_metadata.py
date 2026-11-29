@@ -80,7 +80,11 @@ class TranslationMetadataTests(unittest.TestCase):
             root = Path(directory)
             book = root / "book"
             book.mkdir()
-            markup = '<html lang="pt"><head><title>Manual</title></head><body><main>Conteúdo</main></body></html>'
+            markup = (
+                '<html lang="pt"><head><title>Reference Guide - Book</title></head><body><main>'
+                '<h1><span class="translation-source-anchor" id="reference-guide"></span>Guia de referência</h1>'
+                '<p>Conteúdo</p></main></body></html>'
+            )
             chapter = book / "Guia de referência.html"
             unrelated = book / "unrelated.html"
             sitemap = book / "sitemap.xml"
@@ -98,7 +102,11 @@ class TranslationMetadataTests(unittest.TestCase):
 
             manifest.write_text(f"{chapter.name}\n", encoding="utf-8")
             process_pages(args)
-            self.assertIn('<html lang="pt-BR"', chapter.read_text(encoding="utf-8"))
+            rendered = chapter.read_text(encoding="utf-8")
+            self.assertIn('<html lang="pt-BR"', rendered)
+            self.assertIn('<title>Guia de referência - Book</title>', rendered)
+            self.assertIn('<meta property="og:title" content="Guia de referência - Book">', rendered)
+            self.assertNotIn("Reference Guide - Book", rendered)
             self.assertEqual(unrelated.read_text(encoding="utf-8"), markup)
             self.assertEqual(sitemap.read_text(encoding="utf-8"), "Existing sitemap")
 

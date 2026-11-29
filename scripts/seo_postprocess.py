@@ -429,9 +429,19 @@ def localize_reference_heading(document, lang):
     )
 
 
-def update_document(document, site_url, lang, rel_path, languages, default_lang, site_name, lastmod):
+def update_document(document, site_url, lang, rel_path, languages, default_lang, site_name, lastmod, *,
+                    chapter_title_from_heading=False):
     title_match = re.search(r"<title>(.*?)</title>", document, flags=re.I | re.S)
     page_title = clean_text(title_match.group(1)) if title_match else site_name
+    title_markup = title_match.group(0) if title_match else None
+    if chapter_title_from_heading and lang != default_lang and not is_homepage(rel_path) and title_match:
+        main = re.search(r"<main\b[^>]*>(.*?)</main>", document, flags=re.I | re.S)
+        heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", main[1], flags=re.I | re.S) if main else None
+        heading_title = clean_text(heading[1]) if heading else ""
+        if heading_title:
+            page_title = f"{heading_title} - {site_name}"
+            title_markup = f"<title>{html.escape(page_title)}</title>"
+            document = document[:title_match.start()] + title_markup + document[title_match.end():]
     fallback_description = f"{site_name}: {page_title}"
     description = homepage_description(site_name, lang) if is_homepage(rel_path) else extract_description(document, fallback_description)
     seo_block = build_seo_block(
@@ -453,10 +463,10 @@ def update_document(document, site_url, lang, rel_path, languages, default_lang,
             count=1,
             flags=re.I,
         )
-    elif title_match:
+    elif title_markup:
         document = document.replace(
-            title_match.group(0),
-            title_match.group(0) + f'\n        <meta name="description" content="{html.escape(description, quote=True)}">',
+            title_markup,
+            title_markup + f'\n        <meta name="description" content="{html.escape(description, quote=True)}">',
             1,
         )
 
@@ -567,6 +577,7 @@ def process_pages(args):
             args.default_lang,
             args.site_name,
             lastmod,
+            chapter_title_from_heading=args.html_list is not None,
         )
         html_file.write_text(updated, encoding="utf-8")
 
