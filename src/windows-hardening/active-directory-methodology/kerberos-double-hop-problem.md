@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>Giriş
 
 Kerberos "Double Hop" problemi, bir saldırganın örneğin **PowerShell**/**WinRM** kullanarak **iki** **hop** üzerinden **Kerberos authentication** kullanmaya çalışmasıyla ortaya çıkar.
 

@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>Giriş
 
 **System-wide `PATH`** içinde (yalnızca kullanıcı `PATH`'inizde değil) bir dizine **yazabiliyorsanız**, sistemde **privilege escalation** gerçekleştirebilirsiniz.
 
