@@ -1,3 +1,5 @@
+<div><span class="translation-source-anchor" id="überwachte-lernalgorithmen"></span></div>
+
 # <span class="translation-source-anchor" id="supervised-learning-algorithms"></span>Algorithmen des überwachten Lernens
 
 {{#include ../banners/hacktricks-training.md}}
@@ -165,9 +167,13 @@ Wo:
 > [!TIP]
 > *Anwendungsfälle in der Cybersicherheit:* Da viele Sicherheitsprobleme im Wesentlichen Ja/Nein-Entscheidungen sind, wird Logistic Regression häufig eingesetzt. Beispielsweise könnte ein Intrusion-Detection-System Logistic Regression verwenden, um anhand der Merkmale einer Netzwerkverbindung zu entscheiden, ob es sich um einen Angriff handelt. Bei der Phishing-Erkennung kann Logistic Regression Merkmale einer Website (URL-Länge, Vorhandensein des Symbols „@“ usw.) zu einer Wahrscheinlichkeit zusammenfassen, dass es sich um Phishing handelt. Sie wurde in Spam-Filtern der frühen Generation eingesetzt und ist weiterhin eine starke Baseline für viele Classification-Aufgaben.
 
+<div><span class="translation-source-anchor" id="logistische-regression-für-nicht-binäre-klassifizierung"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>Logistic Regression für nicht binäre Classification
 
 Logistic Regression ist für binäre Classification konzipiert, kann aber mithilfe von Techniken wie **one-vs-rest** (OvR) oder **softmax regression** auf Multi-Class-Probleme erweitert werden. Bei OvR wird für jede Klasse ein separates Logistic-Regression-Modell trainiert, wobei diese Klasse als positive Klasse gegenüber allen anderen behandelt wird. Die Klasse mit der höchsten vorhergesagten Wahrscheinlichkeit wird als endgültige Vorhersage ausgewählt. Softmax regression verallgemeinert Logistic Regression auf mehrere Klassen, indem die Softmax-Funktion auf die Ausgabeschicht angewendet wird und eine Wahrscheinlichkeitsverteilung über alle Klassen erzeugt wird.
+
+<div><span class="translation-source-anchor" id="wichtige-eigenschaften-der-logistischen-regression"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Wichtige Eigenschaften von Logistic Regression:**
 
@@ -686,6 +692,8 @@ Wenn wir beispielsweise klassifizieren möchten, ob ein Text von einem Kind oder
 Wie Sie an diesem Beispiel sehen können, ist der Naive-Bayes-Klassifikator sehr einfach und schnell. Er nimmt jedoch an, dass die Features unabhängig sind, was bei realen Daten nicht immer der Fall ist.
 
 
+<div><span class="translation-source-anchor" id="arten-von-naive-bayes-klassifikatoren"></span></div>
+
 #### <span class="translation-source-anchor" id="types-of-naive-bayes-classifiers"></span>Typen von Naive-Bayes-Klassifikatoren
 
 Es gibt mehrere Typen von Naive-Bayes-Klassifikatoren, abhängig von der Art der Daten und der Verteilung der Features:
@@ -694,6 +702,8 @@ Es gibt mehrere Typen von Naive-Bayes-Klassifikatoren, abhängig von der Art der
 - **Bernoulli Naive Bayes**: Nimmt an, dass die Features binär sind (0 oder 1). Geeignet für binäre Daten, beispielsweise das Vorhandensein oder Fehlen von Wörtern bei der Textklassifizierung.
 - **Categorical Naive Bayes**: Nimmt an, dass die Features kategoriale Variablen sind. Geeignet für kategoriale Daten, beispielsweise zur Klassifizierung von Früchten anhand ihrer Farbe und Form.
 
+
+<div><span class="translation-source-anchor" id="wichtige-merkmale-von-naive-bayes"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-naive-bayes"></span>**Wichtige Eigenschaften von Naive Bayes:**
 
@@ -795,6 +805,8 @@ Trotz seiner Einfachheit kann k-NN sehr komplexe Entscheidungsgrenzen modelliere
 
 *Anwendungsfälle in der Cybersicherheit:* k-NN wurde bei der Anomalieerkennung eingesetzt -- beispielsweise könnte ein Intrusion-Detection-System ein Netzwerkereignis als bösartig markieren, wenn die meisten seiner nearest neighbors (vorherige Ereignisse) bösartig waren. Wenn normaler Traffic Cluster bildet und Angriffe Ausreißer sind, entspricht ein K-NN-Ansatz (mit k=1 oder einem kleinen k) im Wesentlichen einer **Anomalieerkennung durch nearest neighbors**. K-NN wurde außerdem zur Klassifizierung von Malware-Familien anhand binärer Feature-Vektoren eingesetzt: Eine neue Datei könnte als Mitglied einer bestimmten Malware-Familie klassifiziert werden, wenn sie im Feature-Raum bekannten Instanzen dieser Familie sehr ähnlich ist. In der Praxis wird k-NN nicht so häufig eingesetzt wie besser skalierbare Algorithmen, ist aber konzeptionell unkompliziert und wird gelegentlich als Baseline oder für Probleme mit kleinem Umfang verwendet.
 
+<div><span class="translation-source-anchor" id="wichtige-eigenschaften-von-k-nn"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-k-nn"></span>**Wichtige Merkmale von k-NN:**
 
 -   **Problemtyp:** Klassifizierung (und Varianten für Regression sind vorhanden). Es handelt sich um ein Verfahren des *lazy learning* -- es wird kein explizites Modell erstellt.
@@ -882,6 +894,8 @@ ROC AUC:   0.837
 Das k-NN-Modell klassifiziert eine Verbindung, indem es die 5 nächstgelegenen Verbindungen in der Teilmenge des Trainingsdatensatzes betrachtet. Wenn beispielsweise 4 dieser Nachbarn Angriffe (Anomalien) und 1 normal ist, wird die neue Verbindung als Angriff klassifiziert. Die Leistung kann angemessen sein, liegt jedoch oft nicht so hoch wie bei einem gut abgestimmten Random Forest oder SVM auf denselben Daten. k-NN kann jedoch manchmal überzeugen, wenn die Klassenverteilungen sehr unregelmäßig und komplex sind -- im Grunde durch eine speicherbasierte Suche. In der Cybersicherheit könnte k-NN (mit k=1 oder einem kleinen k) zur Erkennung bekannter Angriffsmuster anhand von Beispielen oder als Komponente in komplexeren Systemen eingesetzt werden (z. B. zum Clustering und anschließenden Klassifizieren anhand der Clusterzugehörigkeit).
 </details>
 
+<div><span class="translation-source-anchor" id="gradient-boosting-maschinen-z-b-xgboost"></span></div>
+
 ### <span class="translation-source-anchor" id="gradient-boosting-machines-eg-xgboost"></span>Gradient Boosting Machines (z. B. XGBoost)
 
 Gradient Boosting Machines gehören zu den leistungsfähigsten Algorithmen für strukturierte Daten. **Gradient boosting** bezeichnet die Technik, ein Ensemble schwacher Lerner (häufig Entscheidungsbäume) sequenziell aufzubauen, wobei jedes neue Modell die Fehler des vorherigen Ensembles korrigiert. Im Gegensatz zu Bagging (Random Forests), bei dem Bäume parallel erstellt und gemittelt werden, baut Boosting die Bäume *nacheinander* auf, wobei jeder Baum sich stärker auf die Instanzen konzentriert, die von den vorherigen Bäumen falsch vorhergesagt wurden.<sup>[[11]](#references)</sup>
@@ -889,6 +903,8 @@ Gradient Boosting Machines gehören zu den leistungsfähigsten Algorithmen für 
 Die beliebtesten Implementierungen der letzten Jahre sind **XGBoost**, **LightGBM** und **CatBoost**, die allesamt Bibliotheken für Gradient Boosting Decision Trees (GBDT) sind. Sie waren bei Machine-Learning-Wettbewerben und in verschiedenen Anwendungen äußerst erfolgreich und **erreichen bei tabellarischen Datensätzen häufig eine State-of-the-Art-Leistung**. In der Cybersicherheit haben Forscher und Praktiker Gradient-Boosted Trees für Aufgaben wie **Malware-Erkennung** (unter Verwendung aus Dateien oder Laufzeitverhalten extrahierter Merkmale) und **Network Intrusion Detection** eingesetzt. Beispielsweise kann ein Gradient-Boosting-Modell viele schwache Regeln (Bäume) wie „wenn viele SYN-Pakete und ein ungewöhnlicher Port -> wahrscheinlich Scan“ zu einem starken kombinierten Detektor verbinden, der viele subtile Muster berücksichtigt.
 
 Warum sind Boosted Trees so effektiv? Jeder Baum in der Sequenz wird anhand der *residualen Fehler* (Gradienten) der Vorhersagen des aktuellen Ensembles trainiert. Auf diese Weise **„boostet“** das Modell schrittweise die Bereiche, in denen es schwach ist. Die Verwendung von Entscheidungsbäumen als Basislerner ermöglicht es dem finalen Modell, komplexe Wechselwirkungen und nichtlineare Beziehungen zu erfassen. Außerdem verfügt Boosting grundsätzlich über eine Form integrierter Regularisierung: Durch das Hinzufügen vieler kleiner Bäume (und die Verwendung einer Lernrate zur Skalierung ihrer Beiträge) generalisiert es häufig gut, ohne stark zu überfitten, sofern geeignete Parameter gewählt werden.
+
+<div><span class="translation-source-anchor" id="wichtige-eigenschaften-von-gradient-boosting"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-gradient-boosting"></span>**Wichtige Merkmale von Gradient Boosting:**
 
