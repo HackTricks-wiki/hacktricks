@@ -386,7 +386,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **Trova altri Autoruns simili alle chiavi di registro in** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Meccanismi comuni di persistenza del malware](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – Esecuzione automatica all'avvio o all'accesso: chiavi di registro Run / cartella Esecuzione automatica](https://attack.mitre.org/techniques/T1547/001/)

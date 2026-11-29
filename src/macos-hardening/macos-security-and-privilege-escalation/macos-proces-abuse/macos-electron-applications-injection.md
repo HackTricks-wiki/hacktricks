@@ -498,7 +498,7 @@ Shell binding requested. Check `nc 127.0.0.1 12345`
 
 Loki è stato progettato per inserire una backdoor nelle applicazioni Electron, sostituendo i file JavaScript delle applicazioni con i file JavaScript di Command & Control di Loki.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Fuse di Electron](https://www.electronjs.org/docs/latest/tutorial/fuses)
 - [2] [Iniezione in macOS tramite framework di terze parti - TrustedSec](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks)

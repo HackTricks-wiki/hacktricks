@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Un attaccante con accesso in scrittura alla share di drop può caricare il pacchetto testato e attendere il job che lo consuma. Nell'esempio Checkpoint, l'accesso alla share dell'account ripristinato ha fornito tale accesso in scrittura; l'account iniziale con privilegi limitati poteva solo leggere la share. Tieni distinti questi due prerequisiti. Per le estensioni di **Visual Studio**, consulta il capitolo separato [Abuso delle estensioni VSIX di Visual Studio](visual-studio-vsix-extension-abuse.md), invece di seguire questo flusso di lavoro di VS Code.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Eventi di attivazione](https://code.visualstudio.com/api/references/activation-events)

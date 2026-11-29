@@ -156,7 +156,7 @@ Un percorso rappresentativo utilizzato durante l'exploitation è:<sup>[[4]](#ref
 ```
 Se Splunk è in esecuzione con troppi privilegi, oppure se l'utente `splunk` ha accesso a script pericolosi, unità di servizio scrivibili o regole `sudo` errate, questo si trasforma in una catena **LPE** pulita.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Abusare dei Forwarder Splunk per ottenere RCE e Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Attenzione a TraitorWare: usare Splunk per la Persistence](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

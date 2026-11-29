@@ -179,7 +179,7 @@ Senza richieste di conferma
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [2025, l’anno dell’Infostealer](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Manuale Apple di sw_vers](https://keith.github.io/xcode-man-pages/sw_vers.1.html)

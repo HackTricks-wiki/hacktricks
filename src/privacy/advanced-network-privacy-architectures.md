@@ -155,7 +155,7 @@ Per un red team autorizzato, qualsiasi tentativo di rendere il traffico meno ric
 | Sessione usa-e-getta terminata | Lo stato dell'istanza è scomparso; le evidenze approvate sono conservate separatamente | Il confine di persistenza è fallito |
 | Lookup del controller eseguito | L'attività viene associata rapidamente all'engagement/operatore | La responsabilità del red team è fallita |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Apple Platform Security — sicurezza di iCloud Private Relay](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

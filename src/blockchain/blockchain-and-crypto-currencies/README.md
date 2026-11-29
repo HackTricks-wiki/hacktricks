@@ -342,7 +342,7 @@ Per i pool multi-asset ponderati che memorizzano nella cache i saldi virtuali e 
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Proof of stake - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [Chiave pubblica e chiave privata: spiegazione - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)

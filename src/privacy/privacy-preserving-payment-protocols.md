@@ -126,7 +126,7 @@ Privacy e audit possono coesistere:
 - [ ] I record obbligatori relativi a identità, imposte, sanzioni, origine e organizzazione rimangono accurati.
 - [ ] Un piccolo test end-to-end, incluso recovery e audit proof, è andato a buon fine.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [BIP 352 — Pagamenti silenziosi](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Indirizzi unificati](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

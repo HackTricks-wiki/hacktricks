@@ -562,7 +562,7 @@ Questo significa che **il binding hardware impedisce l’esportazione al di fuor
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Unit 42 – Un’indagine su anni di operazioni non rilevate che hanno preso di mira settori di alto valore](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
 - [2] [0xdf – HTB/VulnLab JobTwo: phishing con macro Word VBA via SMTP → decrittazione delle credenziali di hMailServer → Veeam CVE-2023-27532 per ottenere SYSTEM](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)

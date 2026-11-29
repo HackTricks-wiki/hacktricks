@@ -220,7 +220,7 @@ EOF
 # Build final
 productbuild --distribution dist.xml --package-path myapp.pkg final-installer.pkg
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [DEF CON 27 - Scompattare i Pkg: uno sguardo all'interno dei pacchetti Installer di macOS e alle comuni falle di sicurezza](https://www.youtube.com/watch?v=iASSG0_zobQ)
 - [2] [OBTS v4.0: "Il mondo selvaggio degli Installer di macOS" - Tony Lambert](https://www.youtube.com/watch?v=Eow5uNHtmIg)

@@ -29,7 +29,7 @@ Per informazioni sull'accesso API e sulle avvertenze specifiche dei servizi dura
 
 - [Leaker](https://github.com/vflame6/leaker) - CLI passiva per individuare leak che cerca in più fonti online per email, nome utente, dominio, parola chiave o numero di telefono.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Usare GreyNoise Visualizer](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

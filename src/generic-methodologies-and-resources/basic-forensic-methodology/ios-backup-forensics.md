@@ -148,7 +148,7 @@ Le rilevazioni coperte dalle regole strutturali includono:<sup>[[1]](#references
 - Falsi positivi: le euristiche strutturali sono conservative, ma possono segnalare file multimediali rari, malformati e tuttavia innocui.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [ELEGANTBOUNCER: quando non puoi ottenere i sample ma devi comunque rilevare la minaccia](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [Progetto ElegantBouncer (GitHub)](https://github.com/msuiche/elegant-bouncer)

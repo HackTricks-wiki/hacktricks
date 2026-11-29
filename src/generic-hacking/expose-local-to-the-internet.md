@@ -174,7 +174,7 @@ Puoi richiedere domini personalizzati e tunnel persistenti con Pro.<sup>[[22]](#
 
 Gli attori malevoli hanno abusato dei tunnel effimeri, inclusi gli endpoint `trycloudflare.com` di Cloudflare che non richiedono autenticazione, per distribuire Remote Access Trojans tramite infrastrutture temporanee. Proofpoint ha segnalato attività osservate per la prima volta nel febbraio 2024 che coinvolgevano Xworm, AsyncRAT, VenomRAT, GuLoader e Remcos, osservando che i tunnel temporanei complicano le difese basate su blocklist statiche.<sup>[[23]](#references)</sup> Valuta di ruotare proattivamente tunnel e domini e monitora eventuali lookup DNS esterni indicativi verso il tunneler che stai usando, così da individuare tempestivamente il rilevamento da parte del blue team o tentativi di bloccare l'infrastruttura.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Documentazione di Serveo](https://serveo.net/docs/)
 - [2] [Documentazione di SocketXP - Per iniziare](https://docs.socketxp.com/guide/getting-started/getting-started/)

@@ -275,7 +275,7 @@ Per AppArmor, la variabile più importante è spesso l’**host**, non solo il r
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Contesto di sicurezza Kubernetes: campi del profilo AppArmor e comportamento in base al supporto del nodo](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Pagina man di `apparmor.d(5)` di Ubuntu 24.04: transizioni di esecuzione, `change_profile`, `userns` e flag dei profili](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

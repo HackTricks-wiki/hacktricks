@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Dai priorità ai servizi accessibili solo localmente, eseguiti da un utente con privilegi maggiori, che espongono funzioni di amministrazione/debug o si fidano dei client sulla rete loopback/container.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [ss(8) — pagina del manuale Linux](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — pagina del manuale Linux](https://man7.org/linux/man-pages/man8/ip.8.html)

@@ -235,7 +235,7 @@ Dopo il decimo ciclo, l'EC imposta un flag che ordina al BIOS di cancellare la N
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [GDDRHammer: disturbare notevolmente le righe DRAM — attacchi Rowhammer tra componenti da GPU moderne](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: usare il Rowhammer sulla memoria GDDR per contraffare le tabelle delle pagine GPU, per divertimento e profitto](https://stefan1wan.github.io/files/GeForge.pdf)

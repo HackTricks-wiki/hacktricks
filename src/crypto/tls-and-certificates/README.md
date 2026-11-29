@@ -56,7 +56,7 @@ Applica i requisiti di elaborazione dei certificati definiti in RFC 5280 quando 
 
 Certificate Transparency fornisce log pubblicamente verificabili dei certificati emessi.<sup>[[6]](#references)</sup> Cerca un dominio con crt.sh durante l'individuazione autorizzata degli asset.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Documentazione di OpenSSL - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [Documentazione di OpenSSL - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

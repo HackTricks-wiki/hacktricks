@@ -177,7 +177,7 @@ jtag> dr  <bit pattern for boundary register>
 - Evitare di esporre facilmente i test pad; nascondere le vie di test, rimuovere/inserire resistori per isolare TAP e usare connettori con chiave o fixture con pogo pin.
 - Blocco del debug all’accensione: subordinare l’accesso al TAP alla ROM iniziale che impone il secure boot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Guida utente di OpenOCD – Comandi JTAG e configurazione](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Debug JTAG su Espressif ESP32‑S3 (USB‑JTAG, utilizzo di OpenOCD)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

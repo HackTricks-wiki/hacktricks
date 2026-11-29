@@ -190,7 +190,7 @@ Un helper richiamabile che restituisce `bcrypt(user_input || secret)` può espor
 
 Usare un secret recuperato per accedere a un account diverso richiede anche prove che l'hash esposto sia stato generato con lo **stesso** secret e la stessa trasformazione, oltre a un percorso di autenticazione o credenziali separati. Un helper di hashing eseguito come root dovrebbe essere considerato un oracle solo se l'utente con privilegi inferiori può invocarlo secondo le policy effettive; l'enumerazione passiva dell'host non deve necessariamente invocarlo né inviare password scelte.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [SkullSecurity - Tutto ciò che devi sapere sugli attacchi di estensione della lunghezza degli hash](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Codice di autenticazione dei messaggi con hash con chiave](https://csrc.nist.gov/pubs/fips/198-1/final)

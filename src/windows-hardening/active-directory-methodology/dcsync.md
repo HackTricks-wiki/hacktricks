@@ -129,7 +129,7 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - Security Event ID 4670 (Audit Policy for object must be enabled) – Sono state modificate le autorizzazioni su un oggetto
 - AD ACL Scanner - Crea e confronta report delle ACL. [https://github.com/canix1/ADACLScanner](https://github.com/canix1/ADACLScanner)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Registro delle modifiche di Impacket](https://github.com/fortra/impacket/blob/master/ChangeLog.md)
 - [2] [DirSync: sfruttare Get-Changes e Get-Changes-In-Filtered-Set per la replica](https://simondotsh.com/infosec/2022/07/11/dirsync.html)

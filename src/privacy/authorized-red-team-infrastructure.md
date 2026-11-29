@@ -139,7 +139,7 @@ Non aggiungere anti-forensics, distruzione dei log, relay compromessi o false id
 - [ ] I casi di abuso presso i provider sono chiusi e il cliente riceve gli indicatori finali delle source.
 - [ ] Un secondo operatore verifica che non rimanga attiva alcuna infrastruttura.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [NIST CSRC — Regole di ingaggio](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Guida tecnica al test e alla valutazione della sicurezza delle informazioni](https://csrc.nist.gov/pubs/sp/800/115/final)

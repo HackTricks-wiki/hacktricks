@@ -101,7 +101,7 @@ Usa questi schemi ripetibili per progettare simulazioni direttamente riconducibi
   2. Accelera i trasferimenti per mettere sotto pressione la latenza del monitoraggio (più hop in pochi minuti/blocchi).
 - **Misurazione**: Tempo necessario per correlare gli eventi tra telemetria e strumenti commerciali di analisi delle chain, completezza del percorso ricostruito, capacità di identificare i punti di blocco in un incidente reale e precisione degli alert per velocità/valore cross-chain anomali.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Framework di cyber threat AADAPT(TM) per gli asset digitali (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Il framework MITRE AADAPT come roadmap per il red team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

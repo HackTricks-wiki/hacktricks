@@ -161,7 +161,7 @@ I dati di Opera si trovano in `/Users/$USER/Library/Application Support/com.oper
 
 Questi percorsi e comandi sono fondamentali per accedere ai dati di navigazione memorizzati dai diversi browser web e comprenderli.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Analisi forense dei browser web: guida all'analisi forense dei browser web](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Risposta agli incidenti su macOS | Parte 3: manipolazione del sistema](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

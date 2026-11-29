@@ -871,7 +871,7 @@ if __name__ == '__main__':
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [jakespringer/angr_ctf - repository GitHub](https://github.com/jakespringer/angr_ctf)
 - [2] [sorgente del parser di formato scanf di angr](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)

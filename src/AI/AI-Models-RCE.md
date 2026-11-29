@@ -419,7 +419,7 @@ Per una guida dettagliata sugli aspetti interni di .keras, l’RCE tramite Lambd
 keras-model-deserialization-rce-and-gadget-hunting.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Blog di OffSec – "CVE-2024-12029 – Deserializzazione di dati non attendibili in InvokeAI"](https://www.offsec.com/blog/cve-2024-12029/)
 - [2] [Commit della patch di InvokeAI 756008d](https://github.com/invoke-ai/invokeai/commit/756008dc5899081c5aa51e5bd8f24c1b3975a59e)

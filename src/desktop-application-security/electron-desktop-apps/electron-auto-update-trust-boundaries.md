@@ -35,7 +35,7 @@ Verifica che il target fornisca anche queste proprietà.<sup>[[1]](#references)[
 - separa produzione e ambienti non di produzione mediante chiavi/canali distinti o dati autenticati relativi alla policy di release; e
 - installa il file già verificato e aperto (o un handle/oggetto immutabile equivalente), invece di risolvere di nuovo lo stesso percorso.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Implementazione di riferimento Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: progettare un meccanismo sicuro di aggiornamento automatico per Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

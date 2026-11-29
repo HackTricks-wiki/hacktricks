@@ -702,7 +702,7 @@ Suggerimenti per la difesa:
 - Eseguire i crawler con impronte digitali simili a quelle dei dispositivi mobili e JavaScript abilitato, per rivelare i contenuti nascosti.
 - Generare avvisi per risposte 500 sospette successive a `POST /detect` su domini registrati di recente.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Generare variazioni di dominio usate nel phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Individuare il phishing: strumenti e tecniche (0xPatrik)](https://0xpatrik.com/phishing-domains/)

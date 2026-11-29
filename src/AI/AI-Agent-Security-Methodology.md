@@ -124,7 +124,7 @@ I filtri dei prompt e un system prompt migliore possono aumentare il costo per l
 
 Per le schede agent A2A, i flussi di task e la loro superficie di attacco, consulta [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Top 10 OWASP per le applicazioni agentiche del 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [La guida degli hacker per attaccare gli agent AI](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

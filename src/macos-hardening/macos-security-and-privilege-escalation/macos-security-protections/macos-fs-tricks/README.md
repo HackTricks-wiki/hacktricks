@@ -451,7 +451,7 @@ Questa funzionalità è particolarmente utile per prevenire alcune categorie di 
 - `guarded_close_np`: lo chiude
 - `change_fdguard_np`: modifica i flag della guard su un descriptor (può anche rimuovere la protezione)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [POSIX.1-2024 — Definizioni di base, cap. 4 (Autorizzazioni di accesso ai file, protezione delle directory, risoluzione dei nomi di percorso)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` man page](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

@@ -175,7 +175,7 @@ Per le prove sensibili, lavora sempre su una **copia** e conserva gli hash dell'
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Sfruttare aCropalypse: recuperare PNG troncati](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Payload PHP persistenti nei PNG: come iniettare codice PHP in un'immagine e mantenerlo lì](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

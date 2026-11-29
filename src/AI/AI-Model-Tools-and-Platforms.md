@@ -81,7 +81,7 @@ Per il fingerprinting black-box e il testing di model runner self-hosted, agent 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

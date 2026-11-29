@@ -163,7 +163,7 @@ Helper da binario a immagine:
 
 Per raccolte più ampie di utility per la steganografia e risorse specifiche per le tecniche, consulta lo stego-toolkit incluso e l’elenco curato da 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [DominicBreuker/stego-toolkit - Immagine Docker con i più diffusi strumenti di steganografia raccolti insieme](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — Convenzioni di packaging aperto ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

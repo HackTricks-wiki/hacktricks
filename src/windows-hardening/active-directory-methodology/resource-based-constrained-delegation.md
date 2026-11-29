@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Se LDAP signing/channel binding sono **disabilitati** e puoi creare un account computer, strumenti come **KrbRelayUp** possono inoltrare a LDAP un'autenticazione Kerberos forzata, impostare `msDS-AllowedToActOnBehalfOfOtherIdentity` per il tuo account computer sull'oggetto computer target e impersonare immediatamente **Administrator** tramite S4U da un host esterno.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Scodinzolare con il cane: abusare della delega vincolata basata sulle risorse per attaccare Active Directory](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Un'altra parola sulla delega – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

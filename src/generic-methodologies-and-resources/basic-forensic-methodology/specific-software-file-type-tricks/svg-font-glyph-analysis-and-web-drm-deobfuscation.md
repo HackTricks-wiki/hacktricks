@@ -276,7 +276,7 @@ Adatta la parametrizzazione (ASIN del libro, intervallo di pagine, viewport) all
 - Nel test citato di 920 pagine, sono stati associati 361 glifi unici (100%) con uno SSIM medio di 0,9527.<sup>[[1]](#references)</sup>
 - Il report originale descrive l'EPUB ricostruito come quasi indistinguibile dall'originale.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Come ho fatto il reverse engineering dell'offuscamento web di Amazon Kindle perché la loro app faceva schifo (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – renderer da SVG a PNG](https://cairosvg.org/)

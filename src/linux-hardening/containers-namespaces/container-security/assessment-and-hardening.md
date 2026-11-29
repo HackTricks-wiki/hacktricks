@@ -155,7 +155,7 @@ Cosa è interessante qui:
 - Mount sospetti e socket runtime spesso offrono un percorso verso l'impatto più rapido di qualsiasi exploit del kernel.
 - La combinazione di una configurazione runtime permissiva e limiti di risorse deboli indica solitamente un ambiente container generalmente permissivo, anziché un singolo errore isolato.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Standard di sicurezza dei Pod Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Avviso di sicurezza Docker: vulnerabilità multiple in runc, BuildKit e Moby](https://docs.docker.com/security/security-announcements/)

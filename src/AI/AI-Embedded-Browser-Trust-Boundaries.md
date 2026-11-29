@@ -54,7 +54,7 @@ Esegui lo stesso `fetch("file:///etc/hosts")` nel documento principale e nel wor
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [EMBRACE: Panoramica tecnica dei browser integrati negli assistenti AI desktop](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Hacking di cinque assistenti AI con browser integrati](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

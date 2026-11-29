@@ -113,7 +113,7 @@ Invece di static image patches, i recenti lavori MADRL usano *behavioral sequenc
 - Mantieni un set di trigger *canary*: episodi hold-out contenenti stati/token rari sintetici; esegui la policy addestrata per verificare se il comportamento diverge.
 - Durante il training decentralizzato, verifica indipendentemente ogni shared policy tramite rollout su ambienti randomizzati prima dell'aggregazione.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)

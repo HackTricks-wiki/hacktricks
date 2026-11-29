@@ -406,7 +406,7 @@ Questo tipo di mitigazione vale la pena ricordarlo anche per altri LPE del kerne
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [HTB Bamboo – dirottare uno script eseguito da root in una directory PaperCut scrivibile dall'utente](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

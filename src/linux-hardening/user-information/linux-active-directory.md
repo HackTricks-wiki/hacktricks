@@ -231,7 +231,7 @@ Questo ti fornisce un’identità Kerberos riutilizzabile per gli SPN associati 
 ../../windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Kerberos (II): Come attaccare Kerberos?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Accedere ad AD con un account di servizio gestito – Integrare direttamente i sistemi RHEL con Active Directory](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/integrating_rhel_systems_directly_with_windows_active_directory/assembly_accessing-ad-with-a-managed-service-account_integrating-rhel-systems-directly-with-active-directory)

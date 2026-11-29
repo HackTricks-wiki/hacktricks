@@ -195,7 +195,7 @@ Se un container presenta già mount sospetti, capabilities ampie o namespace del
 
 Il comportamento di Kubernetes è quello che sorprende più spesso gli operatori. In molti cluster, seccomp è ancora assente a meno che il Pod non lo richieda o kubelet non sia configurato per usare `RuntimeDefault` come valore predefinito.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Linux kernel documentation: Seccomp BPF (SECure COMPuting with filters)](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 - [2] [Docker Docs: Seccomp security profiles for Docker](https://docs.docker.com/engine/security/seccomp/)

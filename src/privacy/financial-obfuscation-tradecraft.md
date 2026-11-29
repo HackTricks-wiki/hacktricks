@@ -145,7 +145,7 @@ Un team autorizzato potrebbe aver bisogno che il SOC del target non riconosca il
 
 Questo crea **cecità nei confronti del partecipante all'esercizio**, non cecità nei confronti della legge, del provider o della governance.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [US DOJ — Framework per l'Enforcement delle criptovalute (esempio di peel-chain e indagini sulla DPRK)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Smantellamento di ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

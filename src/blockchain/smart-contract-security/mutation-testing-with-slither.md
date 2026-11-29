@@ -168,7 +168,7 @@ Altrimenti rischi di codificare nel test suite gli effetti accidentali dell'impl
 - Usa campagne in due fasi o per target per mantenere gestibili i tempi di esecuzione.
 - Ripeti finché tutti i mutanti non vengono eliminati o giustificati con commenti e motivazioni.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Mutation testing per l'era agentica](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Usa il mutation testing per trovare i bug che i tuoi test non rilevano (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

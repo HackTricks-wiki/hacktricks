@@ -496,7 +496,7 @@ Per un reversing più approfondito, specifico per prodotto, consulta le pagine d
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [XNU — `security/mac_policy.h` (il vettore completo delle operazioni delle policy MACF)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`mac_policy_register`, `__mac_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

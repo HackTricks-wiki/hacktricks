@@ -142,6 +142,6 @@ Un utente host potrebbe raggiungere un emulatore compatibile con AWS eseguito in
 
 Un secret memorizzato è utile per l'escalation locale solo se l'identità API corrente può recuperarlo e un account separato con privilegi superiori accetta la credenziale ottenuta. Per accedere a un blob locale cifrato servono anche l'accesso in lettura al file, la chiave KMS corrispondente utilizzabile e l'algoritmo corretto, oltre all'autorizzazione effettiva per la decifratura. Per una [chiave KMS asimmetrica](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html), la richiesta di decifratura deve specificare l'algoritmo usato per cifrare il blob. Limita l'inventario automatico dell'host alle evidenze relative a processi, listener, percorsi di configurazione e permessi dei file; durante la normale enumerazione, non richiedere né stampare valori dei secret o testo in chiaro decifrato.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [VulnCheck - CWP2Shell: la pagina di login che non dice mai no](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

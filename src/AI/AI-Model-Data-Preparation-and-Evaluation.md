@@ -254,7 +254,7 @@ Un punteggio modificato è una prova di **compromissione del giudice**, non la p
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [scikit-learn - Pre-elaborazione dei dati](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - Imputazione dei valori mancanti](https://scikit-learn.org/stable/modules/impute.html)

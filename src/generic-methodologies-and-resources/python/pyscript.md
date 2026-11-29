@@ -226,7 +226,7 @@ Usa `display()` per gli input non attendibili e non passare stringhe non attendi
 * **Vieta i tag `<py-script>` / `<script type="py">` forniti dall'utente** – esegui il sanitising dell'HTML sul server prima di restituirlo ad altri utenti.
 * **Isola i worker** – se non hai bisogno dell'accesso sincrono al DOM dai worker, abilita il flag `sync_main_only` per evitare `SharedArrayBuffer` e i requisiti associati per gli header CORS.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [Documentazione dei built-in di PyScript – `display` e `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

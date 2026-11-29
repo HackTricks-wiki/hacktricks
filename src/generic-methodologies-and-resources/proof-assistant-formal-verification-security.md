@@ -60,7 +60,7 @@ Distinguere i livelli quando si esamina un finding:<sup>[[3]](#references)</sup>
 
 `lean4checker` offre un’utile difesa in profondità, ma si fida della correttezza strutturale dei file `.olean` e l’esecuzione di meta-code Lean non attendibile può compromettere l’ambiente di verifica. Per le prove ad alto rischio, comparator esporta la prova al di fuori della sandbox, verifica l’enunciato rispetto alla challenge attendibile e può riprodurla tramite checker implementati in modo indipendente; la diversità delle implementazioni riduce la probabilità che un singolo difetto del compilatore, del runtime o del kernel convalidi ovunque lo stesso risultato falso.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [`String.Pos.Raw.extract`: discrepanza tra modello e runtime e use-after-free - issue #14684 di Lean](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Correzione della discrepanza tra modello e runtime di `String.Pos.Raw.extract` - PR #14717 di Lean](https://github.com/leanprover/lean4/pull/14717)

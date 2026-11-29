@@ -251,7 +251,7 @@ Una volta noti il frame valido più breve e il checksum, enumera l’intera larg
 
 Se un test blocca la periferica, automatizza un singolo caso isolato per ogni avvio da un controller esterno: connettiti tramite SSH, esegui il caso, salva la richiesta e la risposta grezze e i relativi tempi, riavvia o spegni e riaccendi il dispositivo, attendi che i controlli dello stato di salute siano superati, quindi continua. In seguito, spostare il componente su un fixture controllato da microcontrollore può consentire reset deterministici, controllo diretto dell’alimentazione e test fuzzing più rapidi.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Documentazione Bus Pirate — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — Specifica del bus I²C e manuale utente](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

@@ -660,7 +660,7 @@ Nessun test lato client dimostra che un investigatore o defender stia osservando
 7. Confrontare i log di ogni componente sotto il proprio controllo.
 8. Registrare i collegamenti residui temporali, provider, endpoint e fisici.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

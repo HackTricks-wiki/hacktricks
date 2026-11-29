@@ -33,7 +33,7 @@ I dati locali per la verifica delle password degli account e il relativo process
 
 macOS supporta anche account delle applicazioni forniti da provider esterni. Il daemon `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) gestisce i dati del framework Accounts, mentre i plug-in di autenticazione si trovano in `/System/Library/Accounts/Authentication/`. Si tratta di account di applicazioni o servizi, non necessariamente di identità che possono accedere dalla finestra di login di macOS. `accountsd` legge anche i tipi di account noti da `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Apple Developer — Payload di gestione dei dispositivi Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Permessi e proprietà BSD: account amministrativi e root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

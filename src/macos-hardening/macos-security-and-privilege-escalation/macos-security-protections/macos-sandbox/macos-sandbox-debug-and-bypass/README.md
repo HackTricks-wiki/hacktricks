@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Anche quando il Sandbox è stato aggirato, TCC chiederà all'utente se desidera consentire al processo di leggere i file dal desktop**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Jonathan Levin - Apple Sandbox: più a fondo nel pantano (slide HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Evasione del Sandbox del Mac App Store](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

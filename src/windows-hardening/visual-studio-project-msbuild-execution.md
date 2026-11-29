@@ -23,7 +23,7 @@ Il progetto segnalato dichiarava file di risorse, quindi usava `MakeDir`, `Copy`
 
 Questa è una superficie di esecuzione dei progetti per sviluppatori, non un’installazione di un’estensione VSIX e, di per sé, non costituisce un’escalation dei privilegi. Se l’eseguibile predisposto usa un file `.exe.config` o una DLL adiacenti malevoli, continua con [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Unit 42 - La campagna Blinder Tunnel prende di mira le infrastrutture irachene](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Integrazione di Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

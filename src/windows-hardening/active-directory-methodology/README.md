@@ -1083,7 +1083,7 @@ Per rilevare le tecniche AD più comuni, **non affidarti soltanto agli artefatti
   - **Impersonificazione dei ticket**: l’uso di chiavi **aes** per creare ticket aiuta a eludere il rilevamento, evitando il downgrade a NTLM.
   - **Attacchi DCSync**: si consiglia di eseguirli da un host che non sia un Domain Controller per evitare il rilevamento da parte di ATA, poiché l’esecuzione diretta da un Domain Controller attiverà gli avvisi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Una guida agli attacchi ai trust di dominio](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Creare trust falsi per la deception in Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

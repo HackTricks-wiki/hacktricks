@@ -153,7 +153,7 @@ Rilevamento e mitigazioni
 - Preferisci percorsi di installazione scrivibili solo dagli amministratori; crea baseline e monitora gli hash di v8_context_snapshot.bin e browser_v8_context_snapshot.bin.
 - Rileva le sovrascritture di builtin nelle prime fasi del runtime e le modifiche impreviste agli snapshot; genera un alert quando gli snapshot deserializzati non corrispondono ai valori previsti.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [JS-Tap v3: Post-exploitation degli endpoint con implant JavaScript](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Eludere i controlli di integrità del codice per inserire backdoor locali in Signal, 1Password, Slack e altro](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

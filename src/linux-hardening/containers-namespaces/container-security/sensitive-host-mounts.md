@@ -411,7 +411,7 @@ Le catene pratiche descritte in questa pagina sono state verificate su un nodo L
 
 Lo stesso nodo esponeva `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` e `config.gz`, ma non esponeva `uevent_helper`, variabili EFI, voci termiche o `sched_debug`. Non sono stati eseguiti trigger kernel distruttivi. Questo conferma che le catene basate su root dell'host, `/var`, stato Kubelet, socket e consumer dell'host sono riproducibili, mentre le tecniche basate su helper procfs/sysfs devono restare condizionali al kernel esatto, alla modalità di mount, al percorso del payload e al trigger.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [File e percorsi locali utilizzati da Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Il container cilium-agent può accedere all'host tramite un mount `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

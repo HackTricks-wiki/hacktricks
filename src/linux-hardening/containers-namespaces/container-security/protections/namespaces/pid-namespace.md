@@ -212,7 +212,7 @@ Se scopri un container in esecuzione con la condivisione dei PID dell'host, non 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Avviso di sicurezza di runc: fuga dal container tramite abuso di "masked path" a causa di race condition nei mount (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Rilascio dello strumento – insject: un injector di Linux Namespace](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

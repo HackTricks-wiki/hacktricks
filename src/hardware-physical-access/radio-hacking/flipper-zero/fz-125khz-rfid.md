@@ -45,7 +45,7 @@ Allo stesso modo, la scheda HID raffigurata riporta solo due dei tre byte dell'I
 
 Dopo aver letto un tag o aver inserito manualmente il suo ID, Flipper Zero può emulare la credenziale salvata. Per i tag riscrivibili supportati, può anche scrivere i dati salvati su una scheda compatibile.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Flipper Zero: Approfondimento sui protocolli RFID](https://blog.flipperzero.one/rfid/)
 

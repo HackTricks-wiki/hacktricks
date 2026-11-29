@@ -233,7 +233,7 @@ DeadPotato.exe -sharphound
 
 Poiché include binari aggiuntivi, aspettati più rilevamenti da AV/EDR; usa GodPotato/SigmaPotato, più leggeri, quando la stealth è importante.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [PrintSpoofer – Abuso dei privilegi di impersonificazione su Windows 10 e Server 2019](https://itm4n.github.io/printspoofer-abusing-impersonate-privileges/)
 - [2] [itm4n/PrintSpoofer](https://github.com/itm4n/PrintSpoofer)

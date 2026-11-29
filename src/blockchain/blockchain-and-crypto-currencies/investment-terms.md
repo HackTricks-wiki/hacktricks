@@ -65,7 +65,7 @@ L'acquirente di un'opzione riceve il diritto, ma non l'obbligo, di esercitarla s
 * **Futures:** Il profitto o la perdita si basa sulla differenza tra il prezzo di mercato alla scadenza e il prezzo concordato nel contratto.
 * **Opzioni:** L'acquirente guadagna quando il mercato si muove a suo favore oltre il prezzo d'esercizio di un importo superiore al premio pagato. Il venditore guadagna trattenendo il premio se l'opzione non viene esercitata.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [CFTC - Lo scopo economico dei mercati futures](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Nozioni di base sui mercati futures](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

@@ -18,7 +18,7 @@ Un tunnel IPsec o VPN per il traffico utente non autentica la segnalazione DVB-R
 
 Per un'analisi iniziale I/Q, consulta [analisi del segnale radio](../hardware-hacking/radio.md). Per l'analisi del firmware e del parser lato scheda, consulta [analisi del firmware](../firmware-analysis/). Torna alla [panoramica del Radio Hacking](./) per altre interfacce.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Bisping et al. - Attacchi di iniezione di segnali wireless ai modem satellitari VSAT (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: alla scoperta di problemi di sicurezza intrinseci nelle pratiche dei sistemi VSAT attuali (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

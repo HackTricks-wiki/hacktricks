@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix e molte release di Elixir avviano infine la Erlang VM e pos
 
 A differenza della maggior parte delle tecniche basate su file, il payload `-eval` non richiede alcun file controllato dall'attaccante. Un wrapper attendibile dovrebbe cancellare tutte e tre le variabili dei flag Erlang (e `ELIXIR_ERL_OPTIONS` per Elixir) prima di avviare il runtime; non cercare di consentire singoli flag della VM tramite allowlist, a meno che il parser e l'ordine non siano pienamente compresi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [File di configurazione PHP](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

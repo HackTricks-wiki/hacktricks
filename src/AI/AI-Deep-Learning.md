@@ -418,7 +418,7 @@ Inoltre, per generare un'immagine da un text prompt, i modelli di diffusione seg
 2. **Campionamento del rumore**: un vettore di rumore casuale viene campionato da una distribuzione gaussiana.
 3. **Diffusion step**: il modello applica una serie di diffusion step, trasformando gradualmente il vettore di rumore in un'immagine corrispondente al text prompt. Ogni passaggio comporta l'applicazione di trasformazioni apprese per eliminare il rumore dall'immagine.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [PyTorch - Tutorial sulle reti neurali](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

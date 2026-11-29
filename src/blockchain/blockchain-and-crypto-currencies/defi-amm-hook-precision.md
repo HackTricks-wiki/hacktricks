@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Puoi costruire un Δin che superi di poco un confine e produca un ramo di arrotondamento favorevole? Testa entrambe le direzioni e sia exactInput sia exactOutput.
 - L’hook tiene traccia di crediti o delta per-caller che possono essere prelevati in seguito? Assicurati che i residui vengano neutralizzati.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Analisi post mortem dell’exploit di Bunni (settembre 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Exploit di Bunni V2: analisi completa dell’hack](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

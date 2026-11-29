@@ -101,7 +101,7 @@ La correlazione tra `4662` (modifica di attributi), `4741` (creazione di un acco
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [BadSuccessor: abuso di dMSA per aumentare i privilegi in Active Directory – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – Quando gli account buoni diventano cattivi: sfruttamento degli account di servizio gestiti delegati](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

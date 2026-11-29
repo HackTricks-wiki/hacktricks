@@ -1244,7 +1244,7 @@ def check_permission(super_user):
 
 sarà aggirato
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Pyjail](https://lbarman.ch/blog/pyjail/)
 - [2] [Evasione dalla sandbox Python - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)

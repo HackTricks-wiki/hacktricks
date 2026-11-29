@@ -69,7 +69,7 @@ A differenza di `PYTHONWARNINGS`/`PYTHONPATH`, in questo caso il target deve eff
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Hacking con le variabili d'ambiente - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — Hook di configurazione specifico del sito](https://docs.python.org/3/library/site.html)

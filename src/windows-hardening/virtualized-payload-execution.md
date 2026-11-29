@@ -93,7 +93,7 @@ Per l'analisi del packing VMProtect 3.x, vedere [unpacking emulato e riparazione
 ../generic-hacking/reverse-shells/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [RISC-Y Business: Creare una macchina virtuale RISC-V per l'offuscamento dei payload](https://secret.club/2023/12/24/riscy-business.html)
 - [2] [Fox-IT: Red teaming nell'era EDR — Evasione tramite virtualizzazione del malware](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)

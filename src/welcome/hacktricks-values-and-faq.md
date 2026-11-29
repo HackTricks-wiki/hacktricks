@@ -142,7 +142,7 @@ Questa licenza non concede diritti su marchi o branding relativi ai contenuti. T
 >
 > Utilizzando questo libro, l'utente accetta di esonerare gli autori e gli editori da ogni responsabilità e obbligo per eventuali danni, perdite o lesioni che possano derivare dall'uso di questo libro o delle informazioni in esso contenute.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [HackTricks-wiki/hacktricks — repository GitHub](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — repository GitHub](https://github.com/HackTricks-wiki/hacktricks-cloud)

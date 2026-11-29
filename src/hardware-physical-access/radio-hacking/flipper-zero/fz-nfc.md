@@ -72,7 +72,7 @@ Se Flipper Zero non è in grado di identificare il tipo di scheda dai dati a bas
 
 I firmware meno recenti di Flipper e le schede EMV compatibili potevano esporre più dell'UID, potenzialmente includendo PAN, data di scadenza, nome del titolare o registro delle transazioni, se tali record erano resi disponibili dalla scheda. La disponibilità varia in base alla carta, all'applicazione e al firmware. Il CVV della banda magnetica stampato sulla carta non viene esposto in questo modo; inoltre, la lettura di questi record non clona la funzionalità crittografica necessaria per effettuare un pagamento contactless.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Esplorazione dei protocolli RFID con Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Documentazione di Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)

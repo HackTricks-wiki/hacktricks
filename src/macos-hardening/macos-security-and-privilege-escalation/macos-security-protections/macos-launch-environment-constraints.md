@@ -185,7 +185,7 @@ Dopo la correzione, vengono convalidati **sia** i vincoli integrati sia quelli f
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Objective by the Sea #OBTS v6.0, giorno 2 (diretta)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: aggirare i vincoli di avvio su macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

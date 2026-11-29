@@ -401,7 +401,7 @@ Il codice generato da MIG chiama anche `kernel_debug` per generare log sulle ope
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [bootstrap_cmds — `migcom.tproj` (il compilatore MIG stesso)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (esempio di definizione di un sottosistema MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

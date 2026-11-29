@@ -46,7 +46,7 @@ Potremmo aggiornare periodicamente la presente Informativa sui cookie per riflet
 
 Per domande o dubbi sulla presente Informativa sui cookie, contattaci all'indirizzo [support@hacktricks.xyz](mailto:support@hacktricks.xyz).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [GitBook — Autenticazione dei visitatori: cookie](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

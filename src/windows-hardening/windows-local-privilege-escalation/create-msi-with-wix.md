@@ -60,7 +60,7 @@ signtool.exe sign /f C:\tmp\rick.pfx C:\tmp\Ethereal\rick.msi
 ```
 L'attacker ha quindi posizionato il package firmato in `D:\DEV\MSIs` e ha atteso che il workflow/utente con privilegi lo eseguisse. Mantieni questa precondizione quando adatti la tecnica: senza un percorso di installazione elevato, una policy non sicura come `AlwaysInstallElevated` o una vittima con privilegi, questo package viene eseguito solo con i diritti dell'utente corrente.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Hack The Box - Ethereal: Creazione di un msi malevolo e ottenimento di root - Blog di 0xRick](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Una rapida introduzione: creare un installer MSI con WiX - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))

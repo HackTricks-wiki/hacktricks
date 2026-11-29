@@ -274,7 +274,7 @@ Quando si scarica un file con Safari, se è un file "sicuro", viene **aperto aut
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Raccogliere mele: Red Teaming degli ambienti MacOS nel 2021 - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Presentazione di MacHound: una soluzione agli attacchi basati su Active Directory su macOS](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

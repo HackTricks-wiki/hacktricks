@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Puoi creare uno script per **eseguire fuzzing sui lettori di tag**: copia i dati di una **carta valida**, scrivi semplicemente uno **script Lua** che **randomizzi** uno o più **byte** casuali e verifica se il **lettore va in crash** in una qualsiasi iterazione.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Wiki Proxmark3: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Wiki Proxmark3: carte HF Magic](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

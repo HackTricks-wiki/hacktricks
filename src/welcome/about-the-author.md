@@ -10,7 +10,7 @@ Carlos guida HackTricks. Il progetto è una wiki di cybersecurity gestita dalla 
 
 HackTricks offre inoltre ai ricercatori uno spazio per condividere nuove scoperte, aiutando i lettori a rimanere aggiornati sulle tecniche di sicurezza attuali.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [HackTricks-wiki/hacktricks — Repository GitHub](https://github.com/HackTricks-wiki/hacktricks)
 

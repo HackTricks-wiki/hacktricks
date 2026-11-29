@@ -77,7 +77,7 @@ La conversione descritta si basa sulla serie di ricerche di TrustedSec “Let’
 | Nessuna portata di lettura | La batteria o i cavi si trovano *sopra* l’antenna | Sposta i cavi e mantieni 2 cm di distanza dalla spira in ferrite |
 | Il beeper emette ancora dei bip | L’interruttore è stato collegato sul cavo positivo invece che su quello negativo | Sposta il kill-switch in modo da interrompere la traccia **negativa** dell’altoparlante |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Cloniamo un clone – Parte 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

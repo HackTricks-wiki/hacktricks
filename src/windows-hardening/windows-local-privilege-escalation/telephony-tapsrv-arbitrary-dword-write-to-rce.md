@@ -42,7 +42,7 @@ senza verificare che `pszDomainUser` sia un percorso mailslot (`\\*\MAILSLOT\...
 - Applicare la validazione del namespace mailslot (`\\*\MAILSLOT\`) prima di aprire percorsi forniti dal client.
 - Limitare le ACL di `C:\Windows\TAPI\tsec.ini` e monitorare le modifiche; generare alert sulle chiamate `GetUIDllName` che caricano percorsi non predefiniti.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Chi è in linea? Sfruttare una RCE nel servizio Windows Telephony (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)

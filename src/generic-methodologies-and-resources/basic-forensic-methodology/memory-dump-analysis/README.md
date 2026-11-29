@@ -32,7 +32,7 @@ In ogni caso, Visual Studio non è lo strumento migliore per eseguire un'analisi
 
 Dovresti **aprirlo** usando **IDA** o **Radare** per ispezionarlo in **profondità**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Utilizzo di Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

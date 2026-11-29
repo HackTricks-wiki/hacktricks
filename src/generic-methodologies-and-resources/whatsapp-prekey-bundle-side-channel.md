@@ -23,7 +23,7 @@ Per prima cosa, esegui una calibrazione su un dispositivo che controlli: richied
 
 Ogni query consuma una key monouso, quindi un oracolo persistente richiede un client personalizzato in grado di recuperare prekey ripetutamente; l'artifact pubblico mostra solo query manuali. Mantenere la riserva vuota può far sì che altri utenti stabiliscano nuove sessioni senza una prekey monouso. Questo riduce la forward secrecy dei messaggi iniziali fino a un nuovo ratchet step, ma per sfruttare ciphertext registrati occorre anche accedere al ciphertext E2EE e compromettere in seguito le relative chiavi private a lungo e medio termine. Le sessioni già stabilite non vengono declassate automaticamente.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Prekey Pogo: indagine sui problemi di sicurezza e privacy nel meccanismo di handshake di WhatsApp](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [Il protocollo di accordo sulle chiavi X3DH](https://signal.org/docs/specifications/x3dh/)

@@ -197,7 +197,7 @@ Idee per il rilevamento e l’hardening:
 - Limita gli accessi DA/Admin a servizi specifici
 - Imposta "Account is sensitive and cannot be delegated" per gli account privilegiati.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [HTB: Delegate — credenziali SYSVOL → Targeted Kerberoast → Unconstrained Delegation → DCSync per ottenere DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

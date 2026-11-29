@@ -81,7 +81,7 @@ Conferma sempre il runtime e la versione esatti, poiché i flag accettati cambia
 - Considera la possibilità di impostare l'ambiente di un target (config injection, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, variabili CI, configurazione Lambda/container) equivalente alla code execution in qualsiasi processo Node avviato.
 - Monitora l'esecuzione dei processi per queste variabili nello stesso modo in cui [Shield](https://github.com/theevilbit/Shield) genera alert per `ELECTRON_RUN_AS_NODE` e le variabili di dyld injection.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Documentazione CLI di Node.js — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [ESM di Node.js — `--import` e URL `data:`](https://nodejs.org/api/esm.html#data-imports)

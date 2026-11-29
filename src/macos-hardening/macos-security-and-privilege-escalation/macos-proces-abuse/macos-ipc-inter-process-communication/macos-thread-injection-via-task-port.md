@@ -164,7 +164,7 @@ Distribuire la propria applicazione **senza** l'entitlement `com.apple.security.
 
 > Leggere il source code di questi progetti è utile per comprendere i cambiamenti alle API introdotti in macOS 13/14 e per mantenere la compatibilità tra Intel ↔ Apple Silicon.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Bypassare le restrizioni dei platform binary con task_threads() - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
 - [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)

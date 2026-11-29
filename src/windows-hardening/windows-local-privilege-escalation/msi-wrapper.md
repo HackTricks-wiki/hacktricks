@@ -42,7 +42,7 @@ type "C:\Users\Public\msi-wrapper-context.txt"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Documentazione di MSI Wrapper - Primi passi](https://www.exemsi.com/documentation/getting-started/)
 - [2] [Microsoft Learn - Installare un pacchetto con privilegi elevati per un utente non amministratore](https://learn.microsoft.com/en-us/windows/win32/msi/installing-a-package-with-elevated-privileges-for-a-non-admin)

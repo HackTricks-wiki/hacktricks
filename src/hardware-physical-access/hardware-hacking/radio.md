@@ -201,7 +201,7 @@ Una volta trovate le frequenze che trasportano i simboli, puoi usare la **stessa
 
 Dopo aver **stabilito che il segnale è modulato in frequenza** e aver trovato il **symbol rate**, puoi usare la **stessa tecnica dell'esempio AM** per ottenere i bit.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [SigDigger - Analizzatore gratuito di segnali digitali per GNU/Linux e macOS](https://github.com/BatchDrake/SigDigger)
 

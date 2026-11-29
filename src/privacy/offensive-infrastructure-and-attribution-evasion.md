@@ -295,7 +295,7 @@ Per ogni percorso, compilate questa tabella prima del deployment e dopo la racco
 
 Se un singolo provider ordinario può compilare tutte le colonne, l'architettura offre occultamento rispetto al target, ma non una separazione solida. Se nessun responsabile interno può ricondurre l'attività a un engagement, l'architettura non è adatta a un red team professionale.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [MITRE ATT&CK — Acquisire infrastruttura (T1583), Compromettere infrastruttura (T1584) e Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Attori di spionaggio legati alla Cina utilizzano reti ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

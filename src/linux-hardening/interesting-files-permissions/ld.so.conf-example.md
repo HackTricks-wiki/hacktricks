@@ -268,7 +268,7 @@ Questo non equivale automaticamente all'esecuzione arbitraria di codice. È una 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [ld.so(8) - pagina del manuale Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [ldconfig(8) - pagina del manuale Linux](https://man7.org/linux/man-pages/man8/ldconfig.8.html)

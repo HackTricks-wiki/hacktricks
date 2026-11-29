@@ -332,7 +332,7 @@ Per analizzare il flusso di controllo appiattito, vedi [aggirare il flusso di co
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Sophos X-Ops – AuKill: un driver vulnerabile trasformato in arma per disabilitare gli EDR (marzo 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Modificare EtwEventWrite per operare furtivamente: rilevamento e threat hunting (giugno 2024)](https://redcanary.com/blog/etw-patching-detection)

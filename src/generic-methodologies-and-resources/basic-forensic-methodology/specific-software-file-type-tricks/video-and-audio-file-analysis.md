@@ -12,7 +12,7 @@ Le sfide video spesso coinvolgono formati container che raggruppano stream audio
 
 Questo insieme di strumenti sottolinea la versatilità richiesta nelle sfide CTF, in cui i partecipanti devono impiegare un ampio spettro di tecniche di analisi e manipolazione per scoprire dati nascosti all'interno di file audio e video.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Analisi dei file video e audio – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

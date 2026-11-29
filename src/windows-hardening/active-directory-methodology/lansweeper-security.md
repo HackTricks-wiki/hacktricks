@@ -159,7 +159,7 @@ Lo scanner scrive il proprio eseguibile di deployment in `C:\Windows\LSDeploymen
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 - [1] [HTB: Sweep — Abuso della scansione Lansweeper, delle ACL AD e dei secret per ottenere il controllo di un DC (0xdf)](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame (honeypot SSH)](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

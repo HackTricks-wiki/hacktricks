@@ -223,7 +223,7 @@ Valutare ESC11 sull'host che esegue la CA, che potrebbe essere un server membro 
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [EKUwu: Non solo un altro AD CS ESC](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: Modifiche all'autenticazione basata su certificati nei domain controller Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

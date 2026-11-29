@@ -236,7 +236,7 @@ Potresti notare che, anche dopo aver eseguito questa operazione, l'esistenza del
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Tabella delle partizioni GUID - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Come analizzare le voci $I30 (directory) di NTFS per trovare prove di file eliminati](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

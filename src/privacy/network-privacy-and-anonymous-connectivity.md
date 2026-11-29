@@ -185,7 +185,7 @@ Per relay con conoscenza suddivisa, workload con routing imposto, transport plug
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [EFF — Scegliere la VPN giusta per te](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Indicazioni sulla sicurezza dei dispositivi: Virtual Private Networks](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

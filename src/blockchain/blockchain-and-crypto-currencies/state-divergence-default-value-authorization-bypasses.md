@@ -75,7 +75,7 @@ Le proprietà di regressione più significative sono:<sup>[[1]](#references)[[2]
 - I tentativi non riusciti di concedersi privilegi non modificano l’ACL né abilitano chiamate privilegiate successive.
 - Le modifiche di modalità non possono cambiare silenziosamente quale rappresentazione un controllo di autorizzazione considera autorevole.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [La divergenza dello stato consente accessi non autorizzati (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Correzione dei controlli sull’offerta obsoleti](https://github.com/provenance-io/provenance/pull/2734)

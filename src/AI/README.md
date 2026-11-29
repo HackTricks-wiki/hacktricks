@@ -162,7 +162,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [OWASP — I 10 principali rischi di sicurezza del machine learning](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google — Framework di sicurezza per l'AI (SAIF)](https://saif.google/)

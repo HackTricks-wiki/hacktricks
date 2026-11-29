@@ -97,7 +97,7 @@ Tools such as **dnstwist** (`--fuzzers homoglyph`) or **urlcrazy** can enumerate
 
 Questi campioni provengono da una ricerca di Unit 42 (luglio 2025) e illustrano come l'abuso degli homoglyph venga combinato con il reindirizzamento degli URL e l'elusione dei CAPTCHA per aggirare l'analisi automatizzata.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [L'illusione degli homoglyph: non tutto è come sembra](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Grafici dei codici dei caratteri Unicode](https://www.unicode.org/charts/)

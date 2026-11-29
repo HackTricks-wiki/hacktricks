@@ -291,7 +291,7 @@ Uno script shell eseguito come root tramite sudo che invoca [`mktemp -u` / `--dr
 - Se è necessario modificare file, limita il percorso esatto del file e valuta `sudoedit` con versioni di sudo aggiornate e una gestione rigorosa dell’ambiente.<sup>[[1]](#references)[[2]](#references)</sup>
 - Esamina `SETENV`, `env_keep`, directory di lavoro scrivibili, percorsi di moduli/import scrivibili, `NOEXEC`, `use_pty` e il logging, ma non considerarli una sandbox completa.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [sudo(8) — pagina del manuale Linux](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — pagina del manuale Linux](https://man7.org/linux/man-pages/man5/sudoers.5.html)

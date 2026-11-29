@@ -87,7 +87,7 @@ Il segnale più forte è la discordanza tra i livelli, non un singolo nome di fi
 4. Callback di oggetti/registro/processi/immagini, istanze di minifilter e hook i cui indirizzi non appartengono a un driver normalmente enumerato.
 5. Le differenze tra gli inventari di processi, moduli, callback e rete basati su elenchi e quelli basati su scansioni.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Kaspersky Securelist - HoneyMyte migliora CoolClient con un rootkit firmato per il kernel di Windows](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [README di LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

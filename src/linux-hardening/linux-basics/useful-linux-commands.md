@@ -357,7 +357,7 @@ Aggiungi `--grep 'Invalid user' --case-sensitive` oppure `-k` (solo messaggi del
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [eBPFmon: Un nuovo strumento per esplorare e interagire con le applicazioni eBPF](https://redcanary.com/blog/linux-security/ebpfmon/)
 - [2] [Come usare il comando journalctl per visualizzare i log di Linux](https://www.hostinger.com/tutorials/journalctl-command)

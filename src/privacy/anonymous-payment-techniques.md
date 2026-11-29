@@ -659,7 +659,7 @@ Un rifiuto del pagamento, una revisione di compliance o un wallet offline non pr
 6. Testare backup/recovery e divulgazione deliberata per audit.
 7. Mantenere accurati, ma access-controlled, i record richiesti di origine, proprietà, tasse, sanzioni ed engagement.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [EMVCo — Tokenizzazione dei pagamenti](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Osservazioni sulla raccolta dei dati da parte delle grandi piattaforme di pagamento](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

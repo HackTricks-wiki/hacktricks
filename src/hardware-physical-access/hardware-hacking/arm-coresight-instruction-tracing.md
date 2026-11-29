@@ -50,7 +50,7 @@ Due azioni indipendenti del firmware possono interrompere una traccia valida. Un
 
 Separatamente, il firmware potrebbe rimappare il pad SWO su un’altra periferica. Nell’esempio, la configurazione della funzione alternativa GPIO ha impostato PB3 come SDA di I2C2, quindi nessuna impostazione del decoder poteva ripristinare la traccia su quel filo. Individua nel firmware l’inizializzazione GPIO pertinente, quindi sostituisci i relativi punti di chiamata con NOP Thumb della stessa dimensione (`0xBF00` per halfword) oppure arresta il core e ripristina tramite SWD una configurazione dei pin compatibile con la traccia. Entrambi gli approcci possono disabilitare la periferica rimossa; inoltre, il firmware potrebbe sovrascrivere di nuovo un ripristino effettuato in fase di esecuzione. Quando ripristini il pin in fase di esecuzione, imposta il divisore SWO in base all’HCLK corrente.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Seguire le istruzioni: tracing ARM live con ETM, ITM e TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: configurazione ETM/TPIU di STM32F4 OpenOCD](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

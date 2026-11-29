@@ -899,7 +899,7 @@ Ciò significa che è sufficiente il **solo timing** per rivelare segreti tramit
 - Valutare l’aggiunta di padding / la normalizzazione della latenza e del reporting dei token, tenendo presente che le difese basate sul timing sono imprecise e costose.
 - I provider dovrebbero vincolare crittograficamente gli artefatti di reasoning all’account, alla sessione, al modello, alla richiesta e al contesto del transcript, per rifiutare i replay tra contesti diversi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 - [1] [La configurazione del tuo agente AI è diventata il payload: come gli attaccanti prendono di mira l’harness dell’agente per sviluppatori](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Prompt injection engineering per gli attaccanti: sfruttare GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Esecuzione di codice da remoto tramite prompt injection in GitHub Copilot](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

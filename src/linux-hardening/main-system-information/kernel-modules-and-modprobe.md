@@ -259,7 +259,7 @@ Esamina nomi, percorsi, dipendenze, firme e tempi di caricamento dei moduli inat
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Documentazione per /proc/sys/kernel/ — Documentazione del kernel Linux](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Funzionalità di firma dei moduli kernel — Documentazione del kernel Linux](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

@@ -39,7 +39,7 @@ Per i documenti Office protetti da password, consulta il [flusso di lavoro di re
 
 Per i file Revit RFA che usano OLE/CFBF, consulta [ricalcolo ECC, gzip controllato e sfruttamento del deserializzatore](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md); questo flusso di lavoro di sfruttamento del parser è distinto dall'analisi preliminare dei documenti Office.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Documentazione di OLE Compound File (CFBF)](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Guida pratica forense per le CTF](https://trailofbits.github.io/ctf/forensics/)

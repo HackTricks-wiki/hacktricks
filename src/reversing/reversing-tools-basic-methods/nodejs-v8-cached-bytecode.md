@@ -95,7 +95,7 @@ Riconosci anche le closure che invocano una funzione memorizzata una sola volta,
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [La rottura del sigillo: deobfuscazione statica del bytecode V8 compilato di JSCeal](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

@@ -68,7 +68,7 @@ popfq
 
 Se l'handler vuole un solo step, azzera `0x100` in `EFlags` del contesto ripristinato prima di continuare. Distingui inoltre gli step causati da TF dagli eventi di hardware breakpoint controllando l'indirizzo che li ha generati e lo stato di debug: entrambi possono apparire come `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Per le impostazioni di first-/second-chance di `sxe`, `sxd` e `sxi` di WinDbg, consulta [Automazione delle eccezioni di WinDbg](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Check Point Research - Anti-Debug: eccezioni](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Gestione delle eccezioni del debugger](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

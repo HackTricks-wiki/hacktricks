@@ -396,7 +396,7 @@ Per un broker di installazione driver, verifica se la convalida del catalogo è 
 
 Il servizio rilascia gli handle di convalida prima che `pnputil` apra l'INF, lasciando una [finestra TOCTOU](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) con un sink di installazione driver anziché un aggiornamento di eseguibile. Un oplock può sincronizzare la sostituzione tra il controllo e l'apertura da parte dell'installer. Lo stesso IPC espone l'[inoltro dell'input del desktop protetto](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring), soggetto a prerequisiti di consenso separati. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 - [1] [Avviso – Netskope Client per Windows – Escalation dei privilegi locale tramite server rogue (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Avviso di sicurezza Netskope NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – plugin Netskope](https://github.com/AmberWolfCyber/NachoVPN)

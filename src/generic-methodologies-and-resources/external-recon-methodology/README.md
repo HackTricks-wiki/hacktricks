@@ -748,7 +748,7 @@ Esistono diversi strumenti che eseguono parte delle attività proposte su un det
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Jason Haddix – La metodologia del bug hunter v4.0: edizione Recon](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

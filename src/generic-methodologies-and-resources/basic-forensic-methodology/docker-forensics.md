@@ -94,7 +94,7 @@ Su Linux, il PID namespace antenato dell'host può visualizzare i processi nel P
 
 Quando le credenziali dell'host, le capability e i criteri LSM/ptrace lo consentono, un investigatore dell'host con privilegi appropriati può **eseguire il dump della memoria dei processi** e cercare **credenziali** proprio [**come nell'esempio seguente**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Differenze del container Docker](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Copia del container Docker](https://docs.docker.com/reference/cli/docker/container/cp/)

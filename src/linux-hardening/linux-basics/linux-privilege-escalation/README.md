@@ -2379,7 +2379,7 @@ Per saperne di più e vedere un pattern generalizzato applicabile ad altri stack
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [0xdf – HTB Planning (escalatione dei privilegi tramite interfaccia Crontab, riutilizzo delle credenziali con zip -P)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: payload .text_sig forgiato per monitor eseguito da cron](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

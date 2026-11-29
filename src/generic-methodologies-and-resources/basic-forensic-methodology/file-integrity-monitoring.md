@@ -116,7 +116,7 @@ Il FIM dei container spesso non rileva il reale percorso di scrittura. Con Docke
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Monitoraggio dell'integrità dei file con osquery](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Tracing Linux: un caso d'uso del monitoraggio dell'integrità dei file (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

@@ -28,7 +28,7 @@ Per associare un’autorizzazione Automation al mittente e al destinatario, cons
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Documentazione Apple Developer - Gestore Apple Event](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Documentazione Apple Developer - Entitlement per eccezioni temporanee di App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

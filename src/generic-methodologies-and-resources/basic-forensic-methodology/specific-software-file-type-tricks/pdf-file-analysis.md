@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **Bloccare le funzionalità usate di rado** – le impostazioni enterprise “Enhanced Security” di Reader consentono di disabilitare JavaScript, i contenuti multimediali e il rendering 3D.
 5. **Formazione degli utenti** – il social engineering (esche con fatture e curriculum) resta il vettore iniziale; insegnare ai dipendenti a inoltrare gli allegati sospetti al team IR.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Guida pratica CTF di informatica forense](https://trailofbits.github.io/ctf/forensics/)
 - [2] [MalDoc in PDF – Bypass del rilevamento tramite incorporamento di un file Word dannoso in un file PDF](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

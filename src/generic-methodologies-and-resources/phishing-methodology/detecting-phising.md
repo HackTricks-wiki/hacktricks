@@ -145,7 +145,7 @@ Un'altra opzione consiste nel raccogliere i domini registrati di recente per TLD
 
 Un'euristica aggiuntiva: considera alcuni **TLD con estensione di file** (ad esempio, `.zip`, `.mov`) particolarmente sospetti negli avvisi. Spesso vengono confusi con nomi di file nei messaggi-esca; combina il segnale del TLD con le parole chiave dei brand e l'età NRD per ottenere una maggiore precisione.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Remy Hax – Bitsquatting Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Dirottamento del traffico verso windows.com di Microsoft tramite bit flipping](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

@@ -57,7 +57,7 @@ Questo approccio evita i download diretti dei file e sfrutta elementi dell'inter
 - Monitorare lo stato dei boost del server Discord e le richieste di vanity URL.<sup>[[1]](#references)[[2]](#references)</sup>
 - Informare gli utenti affinché verifichino l'autenticità del server ed evitino di eseguire comandi incollati dagli appunti.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Dalla fiducia alla minaccia: gli inviti Discord compromessi utilizzati per la distribuzione di malware in più fasi](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Link di invito personalizzato – Supporto Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

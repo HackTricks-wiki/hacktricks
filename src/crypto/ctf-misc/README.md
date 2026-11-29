@@ -30,7 +30,7 @@ Se una challenge accetta codice sorgente in un linguaggio esoterico e lo esegue 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Esolang, il wiki dei linguaggi di programmazione esoterici](https://esolangs.org/wiki/Main_Page)
 - [2] [Writeup originale di WolvCTF 2024 Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

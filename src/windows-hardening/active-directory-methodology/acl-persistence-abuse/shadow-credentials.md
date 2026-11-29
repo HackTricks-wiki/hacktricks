@@ -61,7 +61,7 @@ ADWS può trasportare la scrittura delle key credential quando LDAP diretto è f
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Shadow Credentials: abuso del mapping degli account Key Trust per la compromissione dell’account](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - Strumento per compromettere account AD manipolando msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

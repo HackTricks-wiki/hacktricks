@@ -138,7 +138,7 @@ Verifica se i payload contengono testo di documenti, identificativi utente o nom
 
 Anche su questi server l’autenticazione può essere verificata troppo tardi. Nel server Python FastAPI di Chroma (dalla versione 1.0.0 almeno fino alla 1.5.8, CVE-2026-45829), la route di creazione delle collection costruiva la funzione di embedding fornita dal client prima di verificare l’autenticazione. Una configurazione che faceva riferimento a un modello Hugging Face controllato dall’attaccante con `trust_remote_code: true` eseguiva il codice dell’attaccante anche quando la richiesta veniva rifiutata. Il frontend Rust non era interessato.<sup>[[32]](#references)</sup> Quando una richiesta include configurazioni di modelli o plugin, testala senza credenziali e controlla se viene effettuata una richiesta in uscita verso il repository del modello.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [FAQ di Ollama](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Documentazione API di Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md)

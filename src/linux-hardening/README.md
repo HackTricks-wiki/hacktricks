@@ -19,7 +19,7 @@ Nei kernel vulnerabili, l'apertura di un file di controllo delle policy di AppAr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Avviso tecnico di Qualys su CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Knowledge base di Ubuntu sulla vulnerabilità CrackArmor](https://ubuntu.com/security/vulnerabilities/crackarmor)

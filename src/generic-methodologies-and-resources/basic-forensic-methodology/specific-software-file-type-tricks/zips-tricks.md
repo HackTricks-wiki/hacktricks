@@ -281,7 +281,7 @@ Questo aspetto è rilevante anche al di fuori degli ecosistemi di pacchetti: la 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Guida pratica all'analisi forense CTF (blog di Mike, categoria CTF)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Parte 1 – Un dropper multistadio (tecnica anti-reversing per ZIP APK)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

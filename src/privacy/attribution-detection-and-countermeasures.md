@@ -192,7 +192,7 @@ Usa un linguaggio che esprima il livello di confidenza:
 
 Mantieni sempre almeno due ipotesi: infrastruttura gestita dall'attore contro intermediario compromesso/condiviso; un singolo attore contro un servizio multi-tenant; evasione deliberata contro comportamento legittimo di privacy/CDN. La capacità di spiegare l'incertezza fa parte di un rilevamento corretto.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Google Cloud/Mandiant — Gli attori dello spionaggio con legami con la Cina usano reti ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

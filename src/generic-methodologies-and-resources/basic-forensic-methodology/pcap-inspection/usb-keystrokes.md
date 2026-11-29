@@ -153,7 +153,7 @@ Forniscigli le righe esadecimali semplici estratte in precedenza per ottenere un
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Resoconto di HackIT CTF 2017: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [Analisi dell’acquisizione dei pacchetti della tastiera USB](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

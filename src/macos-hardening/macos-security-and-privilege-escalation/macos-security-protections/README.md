@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: Se il **processo che ha creato la persistenza termina subito dopo**, il daemon tenta di **ottenere informazioni** su di esso, **fallisce** e **non può inviare l'evento** che indica che un nuovo elemento è persistente.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [OBTS v6.0: "Svelare (e bypassare) la gestione delle attività in background di macOS" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Nuovo strumento (per sviluppatori): "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

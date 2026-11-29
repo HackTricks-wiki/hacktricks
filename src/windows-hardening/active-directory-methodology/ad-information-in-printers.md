@@ -138,7 +138,7 @@ Usa il risultato solo per convalidare asset autorizzati. La password funziona o 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [È solo una stampante… Qual è la cosa peggiore che potrebbe succedere?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Stampante multifunzione Xerox Versalink C7025: vulnerabilità di Pass-Back Attack (risolte)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

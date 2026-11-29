@@ -416,7 +416,7 @@ Un helper del desktop sicuro può compromettere il prompt UAC se un utente con i
 
 Il ring ha 128 slot da 173 byte. I contatori di scrittura e lettura si trovano rispettivamente agli offset `0x414` e `0x418`, mentre lo slot `N` si trova a `0x41c + 173*N`. Imposta il primo byte dello slot a `0` per indicare testo in chiaro, copia subito dopo una struttura Windows `INPUT` di 40 byte, quindi incrementa il contatore di scrittura. Per un amministratore con integrità media che visualizza un prompt di consenso, l’evento key-down/key-up del tasto `Y` può attivare il controllo UAC affermativo dopo aver avviato un eseguibile che richiede l’elevazione; non può rispondere a un prompt di credenziali per un utente standard. **Il passaggio di consenso resta importante**: l’helper inoltra l’input solo dopo che l’utente ha approvato il prompt `InputEnabled` per il periodo di autorizzazione corrente di 90 giorni. Una mappatura leggibile/scrivibile, da sola, non dimostra che l’input raggiunga il prompt; confronta il contatore di lettura prima e dopo un test controllato. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Come funziona il Controllo dell'account utente](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

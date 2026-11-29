@@ -118,7 +118,7 @@ Aspetti interessanti:
 
 I percorsi mascherati sono solitamente presenti per impostazione predefinita. Il problema operativo principale non è la loro assenza dal runtime, ma la rimozione deliberata della mascheratura o i bind mount dell'host che annullano la protezione.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Open Container Initiative - Configurazione dei container Linux: percorsi mascherati](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Documentazione Podman - opzioni di sicurezza di `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

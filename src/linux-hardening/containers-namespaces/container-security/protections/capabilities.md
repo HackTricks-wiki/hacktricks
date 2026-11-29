@@ -426,7 +426,7 @@ Per Kubernetes, il punto importante è che l'API non definisce un unico set di c
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [capabilities(7) - pagina del manuale Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - configurazione dei container Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

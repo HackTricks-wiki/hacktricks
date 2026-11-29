@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Il risultato rimane un’osservazione parziale, non un dump completo del chip.<sup>[[5]](#references)[[6]](#references)</sup> Per esaminare separatamente le operazioni di scrittura, correla l’abilitazione alla scrittura `0x06`, i controlli dello stato `0x05`, gli opcode di cancellazione e i comandi di programmazione delle pagine `0x02`. I dati di programmazione delle pagine seguono l’indirizzo su MOSI e non sono inclusi nella ricostruzione in sola lettura.<sup>[[5]](#references)</sup> Analizza l’immagine risultante con [analisi del firmware](../firmware-analysis/), conservando le informazioni sulla copertura della lettura.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Analog Devices — Introduzione all’interfaccia SPI](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [Manuale di flashrom — programmatore SPI CH341A e opzioni di lettura/scrittura](https://flashrom.org/classic_cli_manpage.html)

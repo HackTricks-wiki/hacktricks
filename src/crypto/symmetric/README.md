@@ -206,7 +206,7 @@ Writeup di riferimento (HTB Kryptos):
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Trail of Bits – Disattenzione versus perizia in crittografia](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - Raccomandazione per le modalità operative dei cifrari a blocchi](https://csrc.nist.gov/pubs/sp/800/38/a/final)

@@ -119,7 +119,7 @@ Per l'enumerazione lato broker e il workflow dei messaggi conservati, vedi [NATS
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [ADIDNS rivisitato - WPAD, GQBL e altro](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [Spoofing dei record DNS abusando degli aggiornamenti dinamici DNS di DHCP](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

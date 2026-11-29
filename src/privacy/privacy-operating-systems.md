@@ -75,7 +75,7 @@ Regole:
 - Conserva backup offline crittografati di seed/chiavi e prova il ripristino in un ambiente isolato.
 - Ricrea un compartimento dopo una sospetta compromissione; cambiare l'IP di uscita non è sufficiente.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Tails — Avvertenze: Tails è sicuro, ma non è magico](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Accesso a una rete tramite captive portal](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

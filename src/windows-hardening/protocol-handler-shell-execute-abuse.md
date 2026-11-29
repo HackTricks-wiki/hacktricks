@@ -41,7 +41,7 @@ Le applicazioni Windows che renderizzano Markdown o HTML possono passare i targe
 ```
 - La correzione del vendor descritta da ZDI limita le destinazioni accettate ai file locali e a HTTP(S). Se necessario, estendi il rilevamento ad altri gestori di protocollo installati, poiché la superficie di attacco registrata varia da un sistema all’altro.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 - [1] [CVE-2026-20841: esecuzione di codice arbitrario in Windows Notepad](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [PoC di CVE-2026-20841](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

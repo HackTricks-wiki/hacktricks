@@ -590,7 +590,7 @@ Usa `dbusmap --enable-probes` o `busctl call` manualmente per verificare se un m
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Escalation dei privilegi tramite D-Bus di USBCreator in Ubuntu Desktop](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752: il servizio D-Bus consente a qualsiasi utente senza privilegi di modificare la configurazione](https://github.com/PixlOne/logiops/issues/473)

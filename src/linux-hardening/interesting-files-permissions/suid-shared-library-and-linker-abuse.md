@@ -183,7 +183,7 @@ L'abuso non consiste nel fatto che un hardlink modifichi i permessi. L'abuso è 
 - Monitora `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` e i file SUID inattesi.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Esamina i file SUID con hardlink e indaga sui wrapper SUID personalizzati al di fuori dei percorsi di sistema standard.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [ld.so(8) — pagina del manuale Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — pagina del manuale Linux](https://man7.org/linux/man-pages/man1/strace.1.html)

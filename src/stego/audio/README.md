@@ -101,7 +101,7 @@ Decoder online:
 - Strumento browser `dtmf-detect`.<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, un decoder offline per file audio.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Flagvent 2025 (Medium) — rosa, Lista dei desideri di Santa, Metadati natalizi, Rumore catturato](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

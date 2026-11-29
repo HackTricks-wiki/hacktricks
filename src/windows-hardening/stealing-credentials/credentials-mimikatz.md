@@ -235,7 +235,7 @@ Una stringa PRT da sola non è sufficiente perché Microsoft Entra richiede la p
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Gli strumenti dell'hacker – Moduli Mimikatz](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB e Entra ID: dai il benvenuto al tuo nuovo flusso di cache](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

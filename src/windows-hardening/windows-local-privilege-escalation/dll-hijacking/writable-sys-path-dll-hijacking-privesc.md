@@ -147,7 +147,7 @@ Rimuovi i permessi di scrittura deboli da ogni directory del `PATH` della macchi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [DLL Hijacking di Windows (si spera) chiarito](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [DLL sospetta caricata per persistenza o escalation dei privilegi](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

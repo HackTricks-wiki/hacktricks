@@ -123,7 +123,7 @@ Quando si esegue un audit del networking zero-copy, non limitare la ricerca agli
 
 Una correzione robusta deve coprire tutti i percorsi tramite i quali skb può sopravvivere, inclusi la continuazione dell'azione e il recircolo, e deve tenere conto dei cloni che condividono `skb_shinfo()`. Sul lato del consumer, il fallimento dell'autenticazione non annulla le scritture in chiaro già eseguite da una trasformazione AEAD in-place, quindi i controlli sullo storage esterno devono avvenire prima che inizi la decrittografia.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Serie di correzioni netdev di Doyensec: net: non rimuovere i marker frag zerocopy da uno skb inoltrato](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: la rimozione dei marker dagli skb inoltrati di Open vSwitch consente una LPE deterministica sulla page cache ESP](https://blog.doyensec.com/2026/09/17/ovs.html)

@@ -86,7 +86,7 @@ Se riesci a leggere la chiave privata della Enterprise CA dal machine key store,
 - Per i segreti delle applicazioni al di fuori del percorso delle chiavi CA, DPAPI o DPAPI-NG possono rendere insufficiente la copia di un file di dati, proteggendolo per un utente, una macchina, un gruppo o un altro principal autorizzato. Questo non protegge i dati in chiaro già accessibili al principal compromesso.<sup>[[4]](#references)</sup>
 - Mantieni le directory di upload, temporanee ed estrazione non eseguibili e separate (una difesa nel contesto web che spesso si affianca a questa catena post-exploitation).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Microsoft – Esegui attività di manutenzione dei volumi (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege usato per leggere la chiave CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

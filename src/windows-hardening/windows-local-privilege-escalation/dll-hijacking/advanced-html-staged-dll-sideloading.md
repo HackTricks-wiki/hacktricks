@@ -117,7 +117,7 @@ Poiché Rclone è ampiamente usato per flussi di lavoro di backup legittimi, i d
 - Monitorare i **reindirizzamenti C2** che restituiscono payload solo per stringhe `User-Agent` esatte e, altrimenti, rimandano a domini legittimi di notizie/salute.
 - Monitorare la comparsa di binari **Rclone** al di fuori delle posizioni gestite dall'IT, di nuovi file `rclone.conf` o di job di sincronizzazione che prelevano dati da directory di staging come `C:\Users\Public`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Ashen Lepus, affiliato ad Hamas, prende di mira entità diplomatiche mediorientali con la nuova suite malware AshTag](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Nascosto tra i tag: approfondimenti sulle tecniche di evasione nell'HTML smuggling](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

@@ -209,7 +209,7 @@ Se il tuo obiettivo è ottenere l'esecuzione passiva di codice semplicemente apr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Objective-See - Sfruttamento remoto dei Mac tramite schemi URL personalizzati](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Bypassare il gate: uno sguardo più da vicino alle vulnerabilità di Gatekeeper su macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

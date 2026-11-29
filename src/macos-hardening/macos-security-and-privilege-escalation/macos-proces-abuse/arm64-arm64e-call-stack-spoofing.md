@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Il risultato rappresenta una grave violazione del confine di fiducia per i rilevamenti basati sullo stack: una catena può contenere solo PC di framework Apple mappati e associabili a simboli, senza per questo rappresentare il flusso di controllo effettivo. L’output dell’unwinding dovrebbe quindi essere corroborato da prove indipendenti sulla provenienza della memoria eseguibile del thread e sulle transizioni reali attorno all’API sensibile, anziché essere trattato come una traccia di esecuzione.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [MDSec - Internals dello stack ARM64 e offuscamento su Apple Silicon](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Definizioni della codifica compact unwind di Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

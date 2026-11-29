@@ -194,7 +194,7 @@ Quando si riproduce il PoC, tenere conto di tre difetti di affidabilità nel sou
 - Applicare limiti superiori alla profondità/lunghezza del path OM prima di dereferenziare nomi controllati dall'utente. Rifiutare nomi eccessivamente lunghi costringe gli attacker a tornare nella finestra dei microsecondi.
 - Strumentare la crescita del namespace dell'Object Manager (ETW `Microsoft-Windows-Kernel-Object`) per rilevare chain sospette composte da migliaia di componenti sotto `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Project Zero – Tecniche di exploitation di Windows: vincere le race condition con i path lookup](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

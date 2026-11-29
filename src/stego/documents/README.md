@@ -54,7 +54,7 @@ Quindi ispeziona:
 - `word/_rels/` per le relazioni esterne
 - i media incorporati in `word/media/`
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Manuale di Poppler pdfdetach](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [Documentazione di qpdf - modalità QDF e flussi di oggetti](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

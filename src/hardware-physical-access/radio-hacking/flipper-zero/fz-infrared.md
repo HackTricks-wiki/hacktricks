@@ -33,7 +33,7 @@ Questo tipo di brute-force richiede tempo. Più ampio è il dizionario, più tem
 
 Flipper Zero può **acquisire un segnale a infrarossi**. Se riconosce il protocollo e il comando, ne memorizza una rappresentazione decodificata; altrimenti, può memorizzare i dati temporali grezzi per riprodurli in seguito.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Prendere il controllo delle TV con la porta a infrarossi di Flipper Zero](https://blog.flipperzero.one/infrared/)
 

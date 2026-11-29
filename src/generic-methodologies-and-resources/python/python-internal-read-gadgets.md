@@ -99,7 +99,7 @@ Le variabili d'ambiente sono frequentemente gli unici segreti necessari per pass
 
 CTF recenti e la ricerca sui pyjail mostrano catene di lettura affidabili costruite utilizzando solo l'accesso agli attributi e l'enumerazione delle sottoclassi. Liste gestite dalla community, come [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker), catalogano centinaia di gadget minimi che possono essere combinati per attraversare il percorso dagli oggetti a `__globals__`, `sys.modules` e infine ai dati sensibili.<sup>[[2]](#references)</sup> Preferisci ricerche basate su **attributi/nomi** rispetto agli indici grezzi delle sottoclassi, perché la posizione di `os._wrap_close`, `FileLoader`, `warnings.catch_warnings`, ecc. cambia tra le versioni di Python e in presenza di librerie aggiuntive importate.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Documentazione sulla firma crittografica di Django](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – wiki dei gadget per sandbox Python](https://github.com/jailctf/pyjailbreaker)

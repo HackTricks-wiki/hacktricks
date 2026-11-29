@@ -86,7 +86,7 @@ Gli hive del registro di Windows sono uno dei modi più rapidi per passare da _c
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Promemoria di analisi forense del registro di Windows 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [Analisi forense dei dispositivi USB su Windows 10 e 11 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

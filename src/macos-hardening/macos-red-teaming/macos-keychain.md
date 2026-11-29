@@ -165,7 +165,7 @@ Per una lettura autorizzata di un segreto, crea una query **nuova** e circoscrit
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [#OBTS v5.0: "Scassinare il portachiavi di macOS" - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

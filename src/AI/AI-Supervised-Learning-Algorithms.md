@@ -979,7 +979,7 @@ I metodi ensemble come questo dimostrano il principio secondo cui *"la combinazi
 
 Gli approcci basati sulle reti neurali descritti nella [pagina sul deep learning](AI-Deep-Learning.md) possono integrare questi modelli classici per il rilevamento delle intrusioni quando il dataset e il budget computazionale giustificano la complessità aggiuntiva.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [AI e machine learning nella cybersecurity - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [La regressione lineare, spiegata - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

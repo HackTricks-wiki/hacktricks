@@ -87,7 +87,7 @@ La ricerca ha evidenziato problemi significativi di sicurezza:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Duo Labs — MDM Me Maybe: Sicurezza del Device Enrollment Program](https://duo.com/labs/research/mdm-me-maybe)
 - [2] [Apple Platform Deployment — Enrollment automatizzato dei device](https://support.apple.com/guide/deployment/automated-device-enrollment-and-mdm-dep73069dd57/web)

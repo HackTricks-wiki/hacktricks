@@ -451,7 +451,7 @@ Aggiungi il target fuzz al tuo repository ed eseguilo nella pipeline.
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Database degli avvisi RustSec](https://rustsec.org)
 - [2] [Cargo-vet: "Verifica delle dipendenze Rust"](https://mozilla.github.io/cargo-vet/)

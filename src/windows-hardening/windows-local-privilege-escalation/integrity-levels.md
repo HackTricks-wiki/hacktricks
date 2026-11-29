@@ -90,7 +90,7 @@ Non tutti i file e le cartelle hanno un'etichetta di integrità minima esplicita
 
 A causa di queste restrizioni, l'approccio più sicuro consiste nell'**eseguire ogni processo al livello di integrità più basso che gli consenta comunque di svolgere il lavoro previsto**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Microsoft Learn – Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – enumerazione MANDATORY_LEVEL](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

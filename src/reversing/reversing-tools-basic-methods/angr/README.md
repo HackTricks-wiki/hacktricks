@@ -214,7 +214,7 @@ Per esempi pratici di ricerca di percorsi, modellazione degli input, hook delle 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [documentazione di angr](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

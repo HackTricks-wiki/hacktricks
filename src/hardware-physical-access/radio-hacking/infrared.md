@@ -133,7 +133,7 @@ Il firmware 1.0 (settembre 2024) ha ampliato la libreria dei telecomandi univers
 * Installare filtri IR-cut o rilevatori a onda continua intorno alle aree classificate per interrompere i canali covert ottici.
 * Monitorare l’integrità del firmware di telecamere e dispositivi IoT che espongono LED IR controllabili.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Post del blog sull’infrarosso di Flipper Zero](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen Attack: dirottamento di smart TV tramite imitazione del controllo remoto multicanale (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

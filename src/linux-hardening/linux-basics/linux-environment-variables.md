@@ -421,7 +421,7 @@ Un job in background, uno sospeso e l’ultimo comando non è stato completato c
 
 ![PERL5OPT & PERL5LIB - PS1: Un job in background, uno sospeso e l’ultimo comando non è stato completato correttamente](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Manuale GNU Bash - File di avvio di Bash](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - pagina del manuale di Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)

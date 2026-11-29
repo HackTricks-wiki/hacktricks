@@ -131,7 +131,7 @@ Poiché ogni probe silenzioso deve essere decifrato e confermato, inviare contin
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Sussurro incauto: sfruttare le ricevute di consegna silenziose per monitorare gli utenti sui messenger mobili](https://arxiv.org/html/2411.11194v4)
 - [2] [La speranza di una consegna: estrarre la posizione degli utenti dai messenger mobili](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

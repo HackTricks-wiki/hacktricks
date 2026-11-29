@@ -285,7 +285,7 @@ Idee aggiuntive:
 - Rimuovere gli SPN non necessari dagli account utente.<sup>[[7]](#references)</sup>
 - Se non è possibile usare account gestiti, impostare password lunghe e casuali per gli account di servizio (almeno 25 caratteri); vietare le password comuni ed eseguire audit regolari.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [HTB: Breach – Kerberoast LDAP con NetExec e cracking con hashcat nella pratica](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Il meccanismo **non** richiede il titolo della issue, i marker `hel`/`hey` o le specifiche scelte di cifratura mostrate qui: questi elementi identificano una singola implementazione. L’idea riutilizzabile consiste nel separare lo stato mutabile dell’host dagli oggetti cifrati bidirezionali e associare entrambi a un ID host.<sup>[[1]](#references)</sup> Per un altro trasporto basato su GitHub issue, consulta le [note sul custom listener di AdaptixC2](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Per un fallback basato sui commenti delle issue che ruota le credenziali del repository invece di trasportare lo stato della sessione, consulta [Servizi web e resolver dead-drop](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Kaspersky Securelist – Operazione FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [Documentazione GitHub – Endpoint REST API per le issue](https://docs.github.com/en/rest/issues/issues)

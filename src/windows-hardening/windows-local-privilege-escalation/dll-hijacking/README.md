@@ -854,7 +854,7 @@ Indicatori difensivi
 - Thread creati da una DLL proxy che chiamano subito `LoadLibrary` su una seconda DLL con un nome decifrato.
 - DLL proxy con tutti gli export, posizionate accanto a eseguibili di vendor in directory di staging scrivibili come `ProgramData`, `%TEMP%` o percorsi di archivi estratti.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Red Canary – Approfondimenti di intelligence: gennaio 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - Escalation dei privilegi tramite TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

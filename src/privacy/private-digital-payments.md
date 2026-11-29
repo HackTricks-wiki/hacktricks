@@ -108,7 +108,7 @@ Per le scelte specifiche relative alle crypto, continua con [Privacy delle Crypt
 - [ ] Non sono coinvolti elusione di soglie, controparti vietate, mule, credenziali rubate o identità di terzi.
 - [ ] Ricevute, approvazioni, documenti fiscali e informazioni di recupero richiesti sono cifrati e soggetti a controllo degli accessi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [US CFPB — Richiesta di informazioni riguardante la raccolta, l'uso e la monetizzazione dei dati dei pagamenti dei consumatori e di altri dati finanziari personali](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [Banca centrale europea — Studio sugli atteggiamenti dei consumatori dell'area euro nei confronti dei pagamenti (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

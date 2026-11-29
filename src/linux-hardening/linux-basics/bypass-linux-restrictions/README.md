@@ -384,7 +384,7 @@ I casi d’uso pratici in target embedded con restrizioni includono:<sup>[[5]](#
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [PayloadsAllTheThings - Iniezione di comandi](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection#exploits)
 - [2] [Bo0oM - Cheat sheet per il bypass dei WAF](https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet)

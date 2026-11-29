@@ -126,7 +126,7 @@ La sanitizzazione può danneggiare le prove o l'autenticità. Conserva un origin
 - [ ] I metadata visibili al provider e il periodo di conservazione sono noti.
 - [ ] Le procedure di teardown, conservazione delle prove e recupero degli account sono documentate.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [EFF Surveillance Self-Defense — Il tuo piano di sicurezza](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Proteggersi sui social network](https://ssd.eff.org/module/protecting-yourself-social-networks)

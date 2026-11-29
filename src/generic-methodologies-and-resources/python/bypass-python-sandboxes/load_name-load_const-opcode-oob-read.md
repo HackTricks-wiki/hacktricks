@@ -335,7 +335,7 @@ Idee aggiuntive per la mitigazione
 - Non consentire `CodeType.replace(...)` arbitrari su input non attendibili oppure aggiungere controlli strutturali rigorosi sull'oggetto codice risultante.
 - Valuta l'esecuzione del codice non attendibile in un processo separato con sandboxing a livello del sistema operativo (seccomp, job objects, container), invece di fare affidamento sulla semantica di CPython.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Writeup di Splitline per HITCON CTF 2022 "V O I D" (origin of this technique and high-level exploit chain)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Documentazione `dis` di Python 3.13 (bytecode indices, packed name operands, and inline caches)](https://docs.python.org/3.13/library/dis.html)

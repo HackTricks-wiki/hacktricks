@@ -125,7 +125,7 @@ Cerca un dominio (registrar, date di registrazione e scadenza, name server, IP d
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) fornisce un'interfaccia online per la subdomain discovery.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [API di BotScout](https://botscout.com/api.htm)

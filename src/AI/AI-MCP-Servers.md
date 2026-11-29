@@ -732,7 +732,7 @@ Un altro elemento sospetto è il **precaricamento di codice nativo**. Una skill 
 - Considera i marketplace pubblici di skill come **esecuzione di codice non attendibile** e **prompt injection**, non come semplice riutilizzo di documentazione.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Model Context Protocol – Introduzione](https://modelcontextprotocol.io/introduction)
 - [2] [Avviso di sicurezza MCP: attacchi di Tool Poisoning](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

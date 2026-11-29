@@ -39,7 +39,7 @@ Gli iButton possono essere attaccati con Flipper Zero:
 flipper-zero/fz-ibutton.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Addomesticare iButton con Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — Comunicazione 1-Wire tramite software](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)

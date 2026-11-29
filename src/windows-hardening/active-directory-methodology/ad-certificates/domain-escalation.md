@@ -1146,7 +1146,7 @@ Quando si autentica attraverso un trust, AD aggiunge il **SID Authenticated User
 Entrambi gli scenari comportano un **ampliamento della superficie di attacco** da una foresta all'altra. Un attacker potrebbe sfruttare le impostazioni del template di certificato per ottenere privilegi aggiuntivi in un dominio esterno.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [aniqfakhrul/CVE-2026-54121 repository PoC](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Analisi tecnica di Certighost](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

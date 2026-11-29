@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 Se gli intervalli contengono più valori per dichiarazione, separali prima in corrispondenza delle virgole e normalizzali (`tr ',+' '\n'`). Python può analizzarli e generare i byte quando la formattazione è incoerente.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Rapporto tecnico Unicode #36: considerazioni sulla sicurezza Unicode](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: steganografia Unicode con caratteri a larghezza zero e omoglifi](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

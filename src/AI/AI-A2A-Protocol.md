@@ -125,7 +125,7 @@ Anche i campi della scheda dell’agent e i risultati dei task sono input non at
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Specifiche del protocollo A2A](https://a2a-protocol.org/latest/specification/)
 - [2] [Blog di Google Developers — Annuncio del protocollo Agent2Agent (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

@@ -237,7 +237,7 @@ Criteri di superamento: zero account personali/chiavi di workstation; zero autor
 6. Rimuovere le prenotazioni NAC/DHCP della sede, le route del broker, il DNS, i ruoli cloud, le regole degli alert e i contatti temporanei.
 7. Documentare il rilevamento osservato, la telemetria mancante, il tempo necessario per la quarantena e ogni artefatto esposto dalla cattura.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

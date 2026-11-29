@@ -58,7 +58,7 @@ La distribuzione dei payload può avvenire tramite file apparentemente validi, c
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Glossario NIST CSRC - Steganografia](https://csrc.nist.gov/glossary/term/steganography)
 

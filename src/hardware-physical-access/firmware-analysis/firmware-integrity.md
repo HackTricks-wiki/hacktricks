@@ -134,7 +134,7 @@ Usalo per:
 - Testare payload di piccole dimensioni prima di scriverli nella flash
 - Recuperare in sicurezza puntatori a funzioni, stringhe e tabelle di descrittori
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Pwnd Blaster: Hacking il tuo PC usando il suo speaker senza mai toccarlo](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

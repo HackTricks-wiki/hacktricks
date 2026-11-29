@@ -296,7 +296,7 @@ Keras esiste in più codebase/generazioni, con diversi meccanismi di protezione 
 
 Ripeti i test tra codebase e formati (.keras e HDF5 legacy) per individuare regressioni o controlli mancanti.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Ricerca di vulnerabilità nella deserializzazione dei modelli Keras (blog huntr)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [PR Keras #20751 – Aggiunti controlli alla serializzazione](https://github.com/keras-team/keras/pull/20751)

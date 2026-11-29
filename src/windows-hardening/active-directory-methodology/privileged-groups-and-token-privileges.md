@@ -383,7 +383,7 @@ L'impossibilità di elencare i servizi non esclude l'accesso a un **servizio not
 
 Se l'ACL di un servizio concede a questo gruppo i diritti di modifica/avvio, imposta il servizio affinché esegua un comando arbitrario, avvialo come `LocalSystem`, quindi ripristina il `binPath` originale. Se il controllo del servizio è bloccato, ripiega sulle tecniche di `Backup Operators` descritte sopra per copiare `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [ired.team – Account privilegiati e privilegi dei token](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Abuso di SeLoadDriverPrivilege per l'escalation dei privilegi](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

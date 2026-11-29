@@ -34,7 +34,7 @@ La primitiva consente soltanto di creare file o directory protetti. Per ottenere
 
 Per tecniche complementari che ampliano intenzionalmente le race di lookup dei percorsi in Windows, vedi [Sfruttamento delle race condition del kernel tramite i percorsi lenti dell'Object Manager](kernel-race-condition-object-manager-slowdown.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Exodus Intelligence - Escalation dei privilegi TOCTOU nel minifilter Cloud Files di Microsoft Windows](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - Funzione CfCreatePlaceholders](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

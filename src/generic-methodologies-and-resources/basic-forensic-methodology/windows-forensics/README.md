@@ -499,7 +499,7 @@ Security Event ID 1102 registra che il log di controllo Security è stato cancel
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Pulizia di Windows Plug and Play](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - Analisi dei processi comuni di Windows](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

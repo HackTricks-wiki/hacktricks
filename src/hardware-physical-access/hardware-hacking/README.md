@@ -51,7 +51,7 @@ SWD è un'interfaccia di debug Arm a due pin basata su pacchetti.<sup>[[4]](#ref
 
 L'interfaccia usa **SWDIO** bidirezionale per i dati e **SWCLK** per il clock. Molti dispositivi implementano un **Serial Wire/JTAG Debug Port (SWJ-DP)** che consente di selezionare SWD o JTAG sui pin condivisi.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Gruppo di lavoro IEEE 1149.1 — JTAG e boundary scan](https://sagroups.ieee.org/1149/1/)
 - [2] [Documentazione JTAGulator](https://github.com/grandideastudio/jtagulator/wiki)

@@ -251,7 +251,7 @@ Precauzioni operative: i backend cloud possono esfiltrare cookie di sessione/PII
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Integrazione di Burp MCP + Codex CLI e correzione dell'handshake Caddy](https://pentestbook.six2dez.com/others/burp)
 - [2] [Burp MCP Server BApp](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

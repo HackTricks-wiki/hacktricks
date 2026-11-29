@@ -85,7 +85,7 @@ Di solito _execa_ prova a eseguire "_nvidia-smi.exe_", specificato nella variabi
 
 Nello specifico, l'argomento viene sostituito influenzando i percorsi di risoluzione dei comandi e di elaborazione degli argomenti nel parser storico di `cross-spawn`.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Electron: sfruttare la mancanza di isolamento del contesto - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [RCE nell'app desktop di Discord](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

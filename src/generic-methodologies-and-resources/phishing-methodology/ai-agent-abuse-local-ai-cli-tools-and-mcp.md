@@ -151,7 +151,7 @@ Per un incarico che parte da un endpoint MCP remoto raggiungibile, usa il [workf
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Attirare l’attenzione: come gli avversari abusano degli strumenti CLI AI (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Model Context Protocol (MCP)](https://modelcontextprotocol.io)

@@ -148,7 +148,7 @@ Quando una sorgente apparentemente locale desta sospetti, crea un'unica timeline
 6. preserva il dispositivo sospetto e lo stato volatile della rete; non riavviare alla cieca;
 7. determina se la sorgente apparente è un'infrastruttura controllata dall'attore o un'altra vittima.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Volexity — L'attacco del vicino più prossimo: come un APT russo ha armato le reti Wi-Fi vicine per ottenere accesso occulto](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla: comando e controllo APT nel cielo](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
