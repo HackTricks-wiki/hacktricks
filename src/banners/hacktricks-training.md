@@ -8,7 +8,7 @@
 > <summary>HackTricks 지원하기</summary>
 >
 > - [**구독 플랜**](https://github.com/sponsors/carlospolop)을 확인하세요!
-> - 💬 [**Discord 그룹**](https://discord.gg/hRep4RUj7f)과 [**telegram 그룹**](https://t.me/peass)에 **참여하고**, X/Twitter에서 [**@hacktricks_live**](https://twitter.com/hacktricks_live)를 **팔로우하거나**, [**LinkedIn 페이지**](https://www.linkedin.com/company/hacktricks/)와 [**YouTube 채널**](https://www.youtube.com/@hacktricks_LIVE)을 확인하세요.
+> - 💬 [**Discord 그룹**](https://discord.gg/hRep4RUj7f)과 [**telegram 그룹**](https://t.me/peass)에 **참여하고**, **X/Twitter**에서 [**@hacktricks_live**](https://twitter.com/hacktricks_live)를 **팔로우하거나**, [**LinkedIn 페이지**](https://www.linkedin.com/company/hacktricks/)와 [**YouTube 채널**](https://www.youtube.com/@hacktricks_LIVE)을 확인하세요.
 > - [**HackTricks**](https://github.com/carlospolop/hacktricks) 및 [**HackTricks Cloud**](https://github.com/carlospolop/hacktricks-cloud) GitHub 저장소에 PR을 제출해 hacking 팁을 **공유하세요**.
 >
 > </details>
