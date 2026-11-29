@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 `systemextensionsctl list` çıktısı bir sensörü **`[activated enabled]`** olarak gösteriyorsa bu, extension'ın gerçekten etkin olduğunun genellikle en hızlı göstergesidir. **macOS 15 Sequoia ve sonraki sürümlerde** MDM, belirli security extension'larını **UI üzerinden kaldırılamaz** olarak da işaretleyebilir; bu nedenle "System Settings üzerinden devre dışı bırak" artık güvenli bir varsayım değildir. Dahili bileşenler için bkz. [macOS System Extensions](mac-os-architecture/macos-system-extensions.md).
