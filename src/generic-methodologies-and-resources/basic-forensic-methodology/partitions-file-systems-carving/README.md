@@ -48,7 +48,7 @@ En los **bytes 440 a 443** del MBR puedes encontrar la **Windows Disk Signature*
 
 Para inspeccionar una partición en una imagen MBR de disco completo, primero obtén su LBA inicial y el tamaño del sector lógico. `mount` requiere un **desplazamiento en bytes**, no un LBA; el siguiente ejemplo solo es válido para una imagen con sectores de 512 bytes cuya partición comienza en el LBA 63. Para imágenes no confiables o sistemas de archivos con journaling, usa en su lugar el procedimiento aislado y de solo lectura de [Image Acquisition & Mount](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Particiones - MBR (master Boot Record): Para montar un MBR en Linux, primero necesitas obtener el desplazamiento inicial (puedes usar fdisk y el comando p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Particiones - MBR (master Boot Record): Para montar un MBR en Linux, primero necesitas obtener el desplazamiento inicial (puedes usar fdisk y el comando p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
