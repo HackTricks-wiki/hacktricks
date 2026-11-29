@@ -87,7 +87,7 @@ sha256sum case123-os.vhd > case123-os.vhd.sha256
 
 ### Images als nicht vertrauenswürdige Eingaben behandeln
 
-Ein bösartiges Dateisystem kann die Partitions- und Dateisystemparser des Host-Kernels angreifen. QEMU warnt ausdrücklich davor, ein nicht vertrauenswürdiges Gast-Image zum Einbinden mit dem Host-NBD zu verbinden. libguestfs empfiehlt außerdem, ein nicht vertrauenswürdiges Gastdateisystem niemals direkt mit `loop` oder `kpartx` einzubinden.<sup>[[2]](#references)[[16]](#references)</sup>
+Ein bösartiges Dateisystem kann die Partitions- und Dateisystemparser des Host-Kernels angreifen. QEMU warnt ausdrücklich davor, ein nicht vertrauenswürdiges Gast-Image zum Einbinden mit dem Host-NBD zu verbinden. libguestfs empfiehlt außerdem, ein nicht vertrauenswürdiges Gastdateisystem niemals direkt mit loop oder `kpartx` einzubinden.<sup>[[2]](#references)[[16]](#references)</sup>
 
 Verwende für ein unbekanntes oder von Angreifern kontrolliertes Image bevorzugt `guestmount`. Dabei wird das Gastdateisystem in einer kleinen Appliance analysiert und eingebunden; anschließend werden die Dateien über FUSE bereitgestellt. Gib das bekannte Format an, statt es automatisch erkennen zu lassen, und stelle sicher, dass die Appliance nur lesenden Zugriff hat.<sup>[[17]](#references)</sup>
 
