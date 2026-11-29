@@ -17,7 +17,7 @@ DriverKit/System Extensions로 작성된 User-land drivers는 crash 또는 memor
 
 > 📝 macOS Sequoia (15)부터 Apple은 여러 레거시 networking 및 USB KPI를 완전히 제거했습니다. vendor가 사용할 수 있는 유일한 forward-compatible solution은 System Extensions로 migrate하는 것입니다.
 
-### Requirements
+### <span class="translation-source-anchor" id="requirements"></span>요구 사항
 
 당연히 이는 매우 강력한 기능이므로 **kernel extension을 로드하는 과정은 복잡**합니다. kernel extension이 로드되려면 다음 **requirements**를 충족해야 합니다.
 
