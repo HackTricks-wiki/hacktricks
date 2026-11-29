@@ -104,7 +104,7 @@ JuicyPotatoNG.exe -t * -p "C:\Windows\System32\cmd.exe" -a "/c whoami"
 ```
 Windows 10 1809 / Server 2019 hedefliyorsanız ve classic JuicyPotato patch’lenmişse, üstte bağlantıları verilen alternatifleri (RoguePotato, PrintSpoofer, EfsPotato/GodPotato vb.) tercih edin. NG, build ve service durumuna bağlı olarak durumsal olabilir.
 
-## Examples
+## <span class="translation-source-anchor" id="examples"></span>Örnekler
 
 Not: Deneyebileceğiniz CLSID’lerin listesi için [bu sayfayı](https://ohpe.it/juicy-potato/CLSID/) ziyaret edin.
 

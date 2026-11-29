@@ -4,7 +4,7 @@
 
 ## Initial Information Gathering
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>Temel bilgiler
 
 Her şeyden önce, üzerinde **bilinen iyi ikili dosyalar ve kütüphaneler bulunan bir USB** bulundurmanız önerilir (ubuntu alıp _/bin_, _/sbin_, _/lib,_ ve _/lib64_ klasörlerini kopyalayabilirsiniz); ardından USB'yi mount edin ve bu ikili dosyaları kullanmak için env değişkenlerini değiştirin:
 ```bash

@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Genel bakış
 
 Vim'in kendi scripting language'ı (Vimscript), başlangıçta environment variable'lardan **arbitrary Ex commands ve shell commands** çalıştırabilir. Daha fazla yetkiye sahip bir process (bir maintenance/root workflow, `sudo vim …`, başka bir tool tarafından başlatılan bir editor, `crontab -e`, `visudo`, bir editor çağıran `git`/`less` vb.) saldırganın etkileyebildiği bir environment ile Vim/Neovim başlatırsa, saldırgan bu context'te code execution elde eder.
 

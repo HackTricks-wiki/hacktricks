@@ -767,7 +767,7 @@ laps.md
 
 Microsoft, **Forest**'ı güvenlik sınırı olarak kabul eder. Bu, **tek bir etki alanının ele geçirilmesinin tüm Forest'ın ele geçirilmesine yol açabileceği** anlamına gelir.<sup>[[1]](#references)</sup>
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>Temel bilgiler
 
 [**Domain trust**](<http://technet.microsoft.com/en-us/library/cc759554(v=ws.10).aspx>), bir **etki alanındaki** kullanıcının başka bir **etki alanındaki** kaynaklara erişmesini sağlayan bir güvenlik mekanizmasıdır. Temelde, iki etki alanının kimlik doğrulama sistemleri arasında bağlantı kurarak kimlik doğrulama denetimlerinin sorunsuz şekilde yapılmasını sağlar. Etki alanları trust kurduğunda, trust'ın bütünlüğü açısından kritik olan belirli **key**'leri kendi **Domain Controller (DC)**'ları arasında paylaşır ve saklar.
 

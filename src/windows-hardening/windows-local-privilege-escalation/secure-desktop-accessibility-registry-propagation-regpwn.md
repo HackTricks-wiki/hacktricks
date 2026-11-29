@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Genel bakış
 
 Windows Accessibility özellikleri kullanıcı yapılandırmasını HKCU altında kalıcı hâle getirir ve bunu session başına HKLM konumlarına aktarır. Bir **Secure Desktop** geçişi (kilit ekranı veya UAC prompt'u) sırasında **SYSTEM** bileşenleri bu değerleri yeniden kopyalar. **per-session HKLM key** kullanıcı tarafından yazılabilir durumdaysa, bu key **registry symbolic links** ile yönlendirilebilen ayrıcalıklı bir write choke point'e dönüşür ve **arbitrary SYSTEM registry write** elde edilir.<sup>[[1]](#references)</sup>
 
