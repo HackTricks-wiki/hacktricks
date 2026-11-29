@@ -1,4 +1,4 @@
-# iOS Backup Forensics (Messaging‑centric triage)
+# <span class="translation-source-anchor" id="ios-backup-forensics-messagingcentric-triage"></span>iOS बैकअप का फ़ॉरेंसिक विश्लेषण (मैसेजिंग डेटा की शुरुआती जाँच)
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -10,7 +10,7 @@ Goals:
 - attachment paths resolve करना, जहाँ supported हो वहाँ embedded objects (PDF/Images/Fonts) extract करना, और उन्हें structural detectors को feed करना
 
 
-## Reconstructing an iOS backup
+## <span class="translation-source-anchor" id="reconstructing-an-ios-backup"></span>iOS बैकअप की फ़ाइल संरचना फिर से बनाना
 
 MobileSync के अंतर्गत stored backups में ऐसे hashed filenames होते हैं जो human‑readable नहीं होते। Manifest.db SQLite database प्रत्येक stored object को उसके logical path से map करता है।<sup>[[1]](#references)[[2]](#references)</sup>
 
@@ -57,14 +57,14 @@ $ mvt-ios check-backup -i indicators.stix2.json -o /tmp/mvt-results /tmp/dec-bac
 ```
 `-o` के साथ, JSON results `/tmp/mvt-results/` के अंतर्गत लिखे जाते हैं; IOC matches में `_detected` suffix का उपयोग होता है और इन्हें नीचे recovered attachment paths के साथ correlate किया जा सकता है।<sup>[[3]](#references)</sup>
 
-### General artifact parsing (iLEAPP)
+### <span class="translation-source-anchor" id="general-artifact-parsing-ileapp"></span>फ़ॉरेंसिक अवशेषों का सामान्य विश्लेषण (iLEAPP)
 
 Messaging से आगे की timeline/metadata के लिए, raw backup folder पर iLEAPP चलाएँ; इसका `itunes` input type iTunes/Finder backups स्वीकार करता है और current releases iOS/iPadOS 11 से लेकर current versions तक support करते हैं।<sup>[[7]](#references)</sup>
 ```bash
 $ mkdir -p /tmp/ileapp-report
 $ python3 ileapp.py -t itunes -i /tmp/dec-backup -o /tmp/ileapp-report
 ```
-## Messaging app attachment enumeration
+## <span class="translation-source-anchor" id="messaging-app-attachment-enumeration"></span>मैसेजिंग ऐप के अटैचमेंट की सूची बनाना
 
 Reconstruction के बाद, लोकप्रिय apps के attachments enumerate करें। Exact schema app/version के अनुसार अलग हो सकता है, लेकिन approach समान है: messaging database को query करें, messages को attachments के साथ join करें, और disk पर paths resolve करें।<sup>[[1]](#references)[[2]](#references)</sup>
 
@@ -75,12 +75,12 @@ Example queries:
 ```sql
 -- List attachments with basic message linkage
 SELECT
-m.ROWID            AS message_rowid,
-a.ROWID            AS attachment_rowid,
-a.filename         AS attachment_path,
-m.handle_id,
-m.date,
-m.is_from_me
+  m.ROWID            AS message_rowid,
+  a.ROWID            AS attachment_rowid,
+  a.filename         AS attachment_path,
+  m.handle_id,
+  m.date,
+  m.is_from_me
 FROM message m
 JOIN message_attachment_join maj ON maj.message_id = m.ROWID
 JOIN attachment a ON a.ROWID = maj.attachment_id
@@ -88,9 +88,9 @@ ORDER BY m.date DESC;
 
 -- Include chat names via chat_message_join
 SELECT
-c.display_name,
-a.filename AS attachment_path,
-m.date
+  c.display_name,
+  a.filename AS attachment_path,
+  m.date
 FROM chat c
 JOIN chat_message_join cmj ON cmj.chat_id = c.ROWID
 JOIN message m ON m.ROWID = cmj.message_id
@@ -104,10 +104,10 @@ Attachment paths reconstructed tree under Library/SMS/Attachments के सा�
 सामान्य linkage: message table ↔ media/attachment table (version के अनुसार naming अलग हो सकती है)। on-disk paths प्राप्त करने के लिए media rows को query करें। Belkasoft `ZWAMEDIAITEM` में `ZMEDIALOCALPATH` को media-file location के रूप में पहचानता है; ElegantBouncer का current implementation `ZWAMEDIAITEM.ZMESSAGE` को `ZWAMESSAGE.Z_PK` से जोड़ता है और `Media/` से शुरू होने वाले path को resolve करते समय आगे `Message/` जोड़ता है।<sup>[[9]](#references)[[10]](#references)</sup>
 ```sql
 SELECT
-m.Z_PK                 AS message_pk,
-mi.ZMEDIALOCALPATH     AS media_path,
-datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
-CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
+  m.Z_PK                 AS message_pk,
+  mi.ZMEDIALOCALPATH     AS media_path,
+  datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
+  CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
 FROM ZWAMEDIAITEM mi
 JOIN ZWAMESSAGE m ON mi.ZMESSAGE = m.Z_PK
 WHERE mi.ZMEDIALOCALPATH IS NOT NULL
@@ -140,7 +140,7 @@ Structural rules द्वारा covered detections में शामिल
 - DNG/TIFF CVE‑2025‑43300: metadata और stream component mismatches
 
 
-## Validation, caveats, and false positives
+## <span class="translation-source-anchor" id="validation-caveats-and-false-positives"></span>सत्यापन, सावधानियाँ और ग़लत अलर्ट
 
 - Time conversions: कुछ versions में iMessage dates को Apple epochs/units में store करता है; reporting के दौरान उचित रूप से convert करें।<sup>[[2]](#references)</sup>
 - Schema drift: app SQLite schemas समय के साथ बदलते हैं; प्रत्येक device build के अनुसार table/column names की पुष्टि करें
