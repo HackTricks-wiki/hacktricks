@@ -448,7 +448,7 @@ Ghi chú:
 - Việc thực thi diễn ra dưới token của người dùng ghi log (không phải SYSTEM). Phạm vi là liên kết GPO (OU, site, domain) áp dụng script đó.
 - Sau khi sử dụng, hãy khôi phục nội dung/dấu thời gian ban đầu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Lạm dụng ACL/ACE của Active Directory](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Tài khoản đặc quyền và quyền đặc quyền của token](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

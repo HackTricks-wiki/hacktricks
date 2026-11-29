@@ -35,7 +35,7 @@ Hãy xác minh rằng mục tiêu cũng cung cấp các thuộc tính sau.<sup>[
 - tách biệt production với non-production bằng các key/channel riêng hoặc dữ liệu chính sách phát hành đã được xác thực; và
 - cài đặt tệp đã mở được xác minh (hoặc handle/object bất biến tương đương) thay vì phân giải lại cùng pathname.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bản triển khai tham chiếu ElectronSafeUpdater của Doyensec](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Thiết kế cơ chế tự động cập nhật Electron an toàn](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

@@ -136,7 +136,7 @@ netdom trust root.local /domain:ext.local /resetOneSide /passwordT:<NEWPASS> /us
 netdom trust ext.local /domain:root.local /resetOneSide /passwordT:<NEWPASS> /userO:administrator /passwordO:*
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [SID filter như ranh giới bảo mật giữa các domain? (Phần 7) – Tấn công tài khoản trust – từ domain tin cậy đến domain được tin cậy](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-7)
 - [2] [Khôi phục AD Forest – Đặt lại mật khẩu trust](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-trust)

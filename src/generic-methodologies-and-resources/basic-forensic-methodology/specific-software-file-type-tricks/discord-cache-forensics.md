@@ -88,7 +88,7 @@ CLI định nghĩa các tùy chọn và tên đầu ra sau:<sup>[[2]](#reference
 - Xem các URL webhook đã trích xuất như thông tin xác thực. Không gọi chúng chỉ để kiểm tra xem chúng còn hoạt động hay không; hãy bảo quản an toàn, phối hợp thu hồi hoặc xoay vòng và dùng dữ liệu đo từ xa mạng liên quan để retro-hunting.<sup>[[7]](#references)</sup>
 - Xóa ở phía server không đảm bảo byte được lưu trong cache cục bộ đã bị xóa. Nếu có thể thu thập, hãy lấy toàn bộ thư mục `Cache` và các cache cùng cấp liên quan (`Code Cache`, `GPUCache`) trước khi chúng bị xóa hoặc cache được tạo lại.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bộ công cụ pháp chứng Discord (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [CLI của Bộ công cụ pháp chứng Discord](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

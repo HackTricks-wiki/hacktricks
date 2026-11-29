@@ -48,7 +48,7 @@ Sau khi có quyền quản trị, hãy xác định các bộ điều khiển t�
 - [Kiểm thử OPC UA](../network-services-pentesting/4840-pentesting-opc-ua.md) đề cập đến dịch vụ trao đổi dữ liệu công nghiệp.
 - [Kiểm thử BACnet](../network-services-pentesting/47808-udp-bacnet.md) đề cập đến các mạng điều khiển tự động hóa tòa nhà.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [NIST SP 800-82 Rev. 3 - Hướng dẫn bảo mật Operational Technology (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Bypass xác thực trên Danfoss System-Managers SM800 và SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

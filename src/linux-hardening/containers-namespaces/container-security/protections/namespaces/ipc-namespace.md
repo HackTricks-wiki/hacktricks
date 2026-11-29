@@ -101,7 +101,7 @@ mount | grep shm             # Shared-memory mounts, especially /dev/shm
 
 IPC hiếm khi được chú ý nhiều như các loại namespace lớn hơn, nhưng trong những môi trường sử dụng IPC nhiều, việc chia sẻ nó với host rõ ràng là một quyết định về bảo mật.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [`ipc_namespaces(7)` - Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
 - [2] [`shm_overview(7)` - Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man7/shm_overview.7.html)

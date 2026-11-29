@@ -342,7 +342,7 @@ Với các pool weighted đa tài sản cache số dư ảo và có thể bị �
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bằng chứng cổ phần - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [Giải thích về khóa công khai và khóa riêng tư - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)

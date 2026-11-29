@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Bạn có thể tạo một script để **fuzz đầu đọc thẻ**: chỉ cần sao chép dữ liệu từ một **thẻ hợp lệ**, viết một **Lua script** để **ngẫu nhiên hóa** một hoặc nhiều **byte** ngẫu nhiên rồi kiểm tra xem **đầu đọc có bị crash** ở bất kỳ lần lặp nào không.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Wiki Proxmark3: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Wiki Proxmark3: thẻ HF Magic](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

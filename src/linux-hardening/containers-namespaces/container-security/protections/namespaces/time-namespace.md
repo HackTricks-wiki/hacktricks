@@ -165,7 +165,7 @@ PY
 
 Với hầu hết các trường hợp container breakout, time namespace không phải là cơ chế kiểm soát đầu tiên bạn cần kiểm tra. Tuy vậy, một phần hoàn chỉnh về bảo mật container vẫn nên đề cập đến nó, vì đây là một phần của mô hình kernel hiện đại và đôi khi có ý nghĩa trong các tình huống runtime nâng cao.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Trang hướng dẫn Linux `time_namespaces(7)`](https://man7.org/linux/man-pages/man7/time_namespaces.7.html)
 - [2] [Time Namespaces: Độ lệch đồng hồ theo từng container cho CLOCK_MONOTONIC / CLOCK_BOOTTIME - Linux Kernel Internals](https://kernel-internals.org/time/time-namespaces/)

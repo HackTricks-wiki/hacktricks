@@ -28,7 +28,7 @@ Entitlement công khai `com.apple.security.temporary-exception.apple-events` có
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu dành cho nhà phát triển của Apple - Apple Event Manager](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Tài liệu dành cho nhà phát triển của Apple - Các entitlement ngoại lệ tạm thời của App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

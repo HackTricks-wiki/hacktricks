@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Ưu tiên các dịch vụ chỉ hoạt động cục bộ, chạy với người dùng có đặc quyền cao hơn, cung cấp chức năng quản trị/gỡ lỗi hoặc tin cậy các client trên loopback/mạng container.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [ss(8) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/ip.8.html)

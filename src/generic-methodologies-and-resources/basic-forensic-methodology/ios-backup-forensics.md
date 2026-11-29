@@ -163,7 +163,7 @@ Các phát hiện được bao quát bởi các quy tắc cấu trúc bao gồm:
 - Dương tính giả: heuristic cấu trúc được thiết kế thận trọng nhưng vẫn có thể gắn cờ các tệp media hiếm gặp, bị lỗi định dạng nhưng vô hại.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [ELEGANTBOUNCER: Khi bạn không thể lấy mẫu nhưng vẫn cần phát hiện mối đe dọa](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [Dự án ElegantBouncer (GitHub)](https://github.com/msuiche/elegant-bouncer)

@@ -250,7 +250,7 @@ Remediation + retest ID:
 Evidence retention/deletion date:
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tor Project — Kiểm tra kết nối](https://check.torproject.org/)
 - [2] [WireGuard — Định tuyến và Network Namespaces](https://www.wireguard.com/netns/)

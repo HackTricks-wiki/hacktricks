@@ -176,7 +176,7 @@ for f in /tmp/fuzz_corpus/*; do
 done
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Apple Developer — Hướng dẫn lập trình Quick Look](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Introduction/Introduction.html)
 - [2] [Bản cập nhật bảo mật của Apple — CVE về Quick Look](https://support.apple.com/en-us/HT201222)

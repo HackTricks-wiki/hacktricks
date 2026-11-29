@@ -210,7 +210,7 @@ Ghi chú về tính khả chuyển của DB (nếu bạn tự triển khai index
 Để tìm hiểu thêm về các thành phần bên trong của code signing (Code Directory, special slot, DER entitlement), xem: [macOS Code Signing](../../../macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md)
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Corentin Liaud (Synacktiv), appledb_rs: công cụ hỗ trợ nghiên cứu các nền tảng Apple](https://www.synacktiv.com/publications/appledbrs-un-outil-daide-a-la-recherche-sur-plateformes-apple.html)
 - [2] [synacktiv/appledb_rs](https://github.com/synacktiv/appledb_rs)

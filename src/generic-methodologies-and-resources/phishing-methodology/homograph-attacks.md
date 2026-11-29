@@ -101,7 +101,7 @@ Các công cụ như **dnstwist** (`--fuzzers homoglyph`) hoặc **urlcrazy** c�
 
 Các mẫu này xuất phát từ nghiên cứu của Unit 42 (tháng 7 năm 2025) và minh họa cách lạm dụng homograph kết hợp chuyển hướng URL và né tránh CAPTCHA để vượt qua phân tích tự động.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ảo ảnh Homograph: Không phải mọi thứ đều như vẻ ngoài](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Bảng mã ký tự Unicode](https://www.unicode.org/charts/)

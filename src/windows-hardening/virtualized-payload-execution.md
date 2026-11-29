@@ -93,7 +93,7 @@ Virtualization tạo thêm chi phí diễn giải, làm tăng độ phức tạp
 ../generic-hacking/reverse-shells/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [RISC-Y Business: Xây dựng máy ảo RISC-V để làm rối payload](https://secret.club/2023/12/24/riscy-business.html)
 - [2] [Fox-IT: Red Teaming trong kỷ nguyên EDR — Né tránh bằng cách ảo hóa malware](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)

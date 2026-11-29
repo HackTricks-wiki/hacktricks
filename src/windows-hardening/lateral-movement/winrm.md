@@ -248,7 +248,7 @@ Hai lưu ý thực tế:
 - Nếu chỉ cần chạy một lệnh, `winrs.exe` hoặc thực thi WinRM một lần có thể ít gây chú ý hơn một phiên remoting tương tác kéo dài.
 - Nếu có Kerberos, hãy ưu tiên **FQDN + Kerberos** thay vì IP + NTLM để giảm cả vấn đề trust lẫn việc phải thay đổi `TrustedHosts` ở phía client.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft: Các lưu ý bảo mật về JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)

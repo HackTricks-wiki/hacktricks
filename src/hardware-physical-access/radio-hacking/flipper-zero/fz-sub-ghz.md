@@ -99,7 +99,7 @@ Hãy kiểm tra danh sách tần số chính thức theo khu vực trước khi 
 > [!TIP]
 > Xem giá trị dBm của các tần số đã lưu
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Sub-GHz - Tài liệu hướng dẫn sử dụng Flipper Zero](https://docs.flipperzero.one/sub-ghz)
 - [2] [Bảng dữ liệu CC1101 của Texas Instruments](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

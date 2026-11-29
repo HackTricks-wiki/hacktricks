@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **Chặn các tính năng ít được sử dụng** – cài đặt “Enhanced Security” dành cho doanh nghiệp trong Reader cho phép tắt JavaScript, nội dung đa phương tiện và kết xuất 3D.
 5. **Đào tạo người dùng** – social engineering (dụ dỗ bằng hóa đơn và hồ sơ xin việc) vẫn là vector tấn công ban đầu; hướng dẫn nhân viên chuyển tiếp các tệp đính kèm đáng ngờ cho IR.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn thực địa CTF về pháp chứng](https://trailofbits.github.io/ctf/forensics/)
 - [2] [MalDoc trong PDF – Vượt qua cơ chế phát hiện bằng cách nhúng tệp Word độc hại vào tệp PDF](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

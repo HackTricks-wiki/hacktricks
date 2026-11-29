@@ -854,7 +854,7 @@ Các điểm cần tập trung khi phòng thủ
 - Các thread do proxy DLL tạo ra, ngay lập tức gọi `LoadLibrary` trên DLL thứ hai có tên đã giải mã.
 - Các proxy DLL có đầy đủ export được đặt cạnh executable của nhà cung cấp trong các thư mục staging có quyền ghi, chẳng hạn `ProgramData`, `%TEMP%` hoặc đường dẫn chứa archive đã giải nén.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Red Canary – Thông tin chuyên sâu về tình báo: Tháng 1 năm 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - Leo thang đặc quyền bằng TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

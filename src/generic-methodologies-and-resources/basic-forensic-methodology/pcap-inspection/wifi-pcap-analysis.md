@@ -44,7 +44,7 @@ Với WPA/WPA2, Wireshark thường cần EAPOL four-way handshake và password/
 
 Để giải mã TLS ở tầng ứng dụng sau khi khôi phục lưu lượng Wi-Fi, xem [mẹo Wireshark](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn sử dụng Wireshark: Lưu lượng WLAN](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

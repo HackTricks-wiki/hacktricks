@@ -174,7 +174,7 @@ Bạn có thể yêu cầu domain tùy chỉnh và tunnel duy trì trên Pro.<su
 
 Các đối thủ đã lạm dụng tunnel tạm thời, bao gồm cả các endpoint `trycloudflare.com` không yêu cầu xác thực của Cloudflare, để phát tán Remote Access Trojan thông qua cơ sở hạ tầng tạm thời. Proofpoint báo cáo hoạt động được ghi nhận lần đầu vào tháng 2 năm 2024, liên quan đến Xworm, AsyncRAT, VenomRAT, GuLoader và Remcos; đồng thời lưu ý rằng tunnel tạm thời gây khó khăn cho các biện pháp phòng thủ dựa vào blocklist tĩnh.<sup>[[23]](#references)</sup> Hãy chủ động xoay vòng tunnel và domain, đồng thời theo dõi các truy vấn DNS bên ngoài đặc trưng đến tunneler bạn đang dùng để sớm phát hiện hoạt động phát hiện của blue team hoặc nỗ lực chặn cơ sở hạ tầng.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu Serveo](https://serveo.net/docs/)
 - [2] [Tài liệu SocketXP - Bắt đầu](https://docs.socketxp.com/guide/getting-started/getting-started/)

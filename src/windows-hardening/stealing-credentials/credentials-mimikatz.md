@@ -235,7 +235,7 @@ Chỉ có chuỗi PRT là chưa đủ vì Microsoft Entra yêu cầu bằng ch�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Các công cụ của Hacker – module Mimikatz](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB và Entra ID: Làm quen với luồng cache mới](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

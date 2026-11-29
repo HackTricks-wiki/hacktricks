@@ -384,7 +384,7 @@ Các trường hợp sử dụng thực tế trên những thiết bị nhúng b
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [PayloadsAllTheThings - Chèn lệnh](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection#exploits)
 - [2] [Bo0oM - Tài liệu tham khảo về cách vượt qua WAF](https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet)

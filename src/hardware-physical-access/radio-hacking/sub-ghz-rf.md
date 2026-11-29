@@ -80,7 +80,7 @@ Một cách triển khai RollJam khai thác băng thông bộ thu: thiết bị 
 
 Khi thử nghiệm trên một hệ thống rolling code lắp thêm cho xe, **gửi cùng một mã hai lần** đã ngay lập tức **kích hoạt chuông báo động** và thiết bị chống khởi động, tạo ra cơ hội **từ chối dịch vụ** đặc biệt. Trớ trêu thay, cách **tắt chuông báo động** và thiết bị chống khởi động lại là **bấm** remote, cho phép kẻ tấn công **liên tục thực hiện DoS attack**. Hoặc kết hợp cuộc tấn công này với cuộc tấn công **trước đó để thu thêm mã**, vì nạn nhân có thể muốn dừng cuộc tấn công càng sớm càng tốt.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu Flipper Zero - tần số Sub-GHz theo khu vực](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Vượt qua hệ thống Rolling Code - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

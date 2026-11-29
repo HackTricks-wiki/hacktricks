@@ -1244,7 +1244,7 @@ def check_permission(super_user):
 
 sẽ bị bypass
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Pyjail](https://lbarman.ch/blog/pyjail/)
 - [2] [Thoát khỏi Python Sandbox - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)

@@ -81,7 +81,7 @@ Ghi chú:
 - Loại lỗi này phát sinh khi tin cậy các giá trị bắt nguồn từ trạng thái của client không đặc quyền (TID) rồi gắn chúng với signal handler hoặc logic có đặc quyền.<sup>[[1]](#references)</sup>
 - Tăng cường bảo mật bằng cách áp dụng xác thực trên socket, xác thực định dạng thông điệp và tách các thao tác có đặc quyền khỏi các định danh luồng do bên ngoài cung cấp.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Jailbreak webOS cho vui (chỉ để giải trí)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS TV: Path Traversal, vượt qua xác thực và chiếm quyền kiểm soát hoàn toàn thiết bị (công bố của SSD)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

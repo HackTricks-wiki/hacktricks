@@ -120,7 +120,7 @@ Nếu vì lý do nào đó bạn không thể có được TTY đầy đủ, b�
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [ReverseSSH - Máy chủ ssh liên kết tĩnh có chức năng reverse shell dành cho CTF và các trường hợp tương tự](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - Shell handler tự động hóa một số việc để sử dụng dễ dàng hơn](https://github.com/brightio/penelope)

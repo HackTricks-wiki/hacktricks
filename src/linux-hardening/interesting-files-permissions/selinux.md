@@ -275,7 +275,7 @@ Trang này trình bày ngắn gọn phần nội dung về container để trán
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu Red Hat: Sử dụng SELinux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/using_selinux/index)
 - [2] [SETools: Công cụ phân tích policy cho SELinux](https://github.com/SELinuxProject/setools)

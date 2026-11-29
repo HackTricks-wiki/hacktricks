@@ -338,7 +338,7 @@ Cũng có thể lấy thông tin về daemon và các kết nối bằng cách s
 - **The Bulletin Board**: Trên iOS, dịch vụ này hiển thị banner rồi banner sẽ biến mất và được lưu trong Notification Center.
 - **`NSUserNotificationCenter`**: Dịch vụ notification-center cũ trên macOS. Trên các phiên bản cũ hơn, cơ sở dữ liệu thường nằm tại `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`; từ Sequoia trở đi, cơ sở dữ liệu được chuyển đến `~/Library/Group Containers/group.com.apple.usernoted/db2/db`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [HelpNetSecurity – Entitlement gcore của macOS cho phép trích xuất khóa chính Keychain (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Bảo vệ dữ liệu Keychain](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

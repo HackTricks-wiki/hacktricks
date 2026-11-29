@@ -295,7 +295,7 @@ Với mỗi đường đi, hãy điền bảng này trước khi triển khai v�
 
 Nếu một nhà cung cấp thông thường có thể điền mọi cột, kiến trúc đó giúp che giấu trước mục tiêu nhưng không tạo ra sự phân tách vững chắc. Nếu không có người điều phối nội bộ nào có thể quy hoạt động về một đợt diễn tập, kiến trúc đó không phù hợp với red teaming chuyên nghiệp.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [MITRE ATT&CK — Thu thập hạ tầng (T1583), Xâm phạm hạ tầng (T1584) và Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Các tác nhân gián điệp có liên hệ với Trung Quốc sử dụng mạng ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

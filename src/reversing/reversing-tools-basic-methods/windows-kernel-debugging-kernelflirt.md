@@ -141,7 +141,7 @@ ad ntqsi off
 
 Các thao tác này làm thay đổi trạng thái của process và kernel. Sự cố crash, inline hook lỗi thời, offset cấu trúc không chính xác hoặc quá trình khôi phục patch chưa hoàn tất có thể khiến VM mất ổn định. Vì vậy, bắt buộc phải có snapshot và môi trường test-signing biệt lập.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Kho lưu trữ KernelFlirt và tài liệu chính](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Tài liệu tham khảo console KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

@@ -114,7 +114,7 @@ Thay vì các mảng ảnh tĩnh, những nghiên cứu MADRL gần đây dùng 
 - Duy trì một tập trigger *canary*: các episode giữ lại có chứa state/token hiếm được tạo tổng hợp; chạy policy đã train để xem hành vi có sai lệch không.
 - Trong quá trình train phi tập trung, xác minh độc lập từng policy được chia sẻ bằng các rollout trên môi trường ngẫu nhiên trước khi tổng hợp.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [BLAST: Tấn công backdoor Leverage trong RL đa agent cộng tác](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Tạo các cuộc tấn công backdoor trong học tăng cường an toàn](https://arxiv.org/abs/2507.00485)

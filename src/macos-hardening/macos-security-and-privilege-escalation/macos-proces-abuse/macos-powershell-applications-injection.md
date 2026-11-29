@@ -77,7 +77,7 @@ macos-.net-applications-injection.md
 
 Trên Windows, việc đặt biến môi trường **`$Env:PSExecutionPolicyPreference`** (ví dụ thành `Bypass` hoặc `Unrestricted`) sẽ ghi đè Execution Policy có hiệu lực cho tiến trình đó — đây chính xác là giá trị mà `Set-ExecutionPolicy -Scope Process` thiết lập. Bản thân nó không thực thi mã, nhưng loại bỏ rào cản “chặn các script chưa ký”, vốn thường là mắt xích còn thiếu để một trong các primitive ở trên (profile/module được cài cắm) thực sự chạy. Execution Policy chỉ có trên Windows và chưa bao giờ là ranh giới bảo mật.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Biến môi trường PowerShell và đường dẫn XDG](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [Profile PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

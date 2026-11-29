@@ -47,7 +47,7 @@ Một wrapper đặc quyền chấp nhận OCI bundle do người gọi kiểm s
 
 Riêng [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) ảnh hưởng đến các phiên bản `runc` upstream từ `1.0.0-rc93` đến `1.1.11`; `1.1.12` có bản vá upstream. File descriptor bị leak và việc xác thực thư mục làm việc không đầy đủ có thể khiến tiến trình container nằm ngoài root của nó trong một số quy trình `runc run` hoặc `runc exec`. Số file descriptor phụ thuộc vào cách gọi, và chuỗi phiên bản không đủ để xác định khả năng khai thác nếu nhà cung cấp đã backport bản vá hoặc người gọi không thể kiểm soát một lần gọi runtime có đặc quyền.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [runc: Công cụ CLI để tạo và chạy container](https://github.com/opencontainers/runc#using-runc)
 - [2] [Đặc tả OCI Runtime: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

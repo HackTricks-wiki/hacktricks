@@ -202,7 +202,7 @@ fi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn bảo mật nền tảng Apple — Quy trình khởi động](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
 - [2] [Bản cập nhật bảo mật Apple — CVE liên quan đến NVRAM](https://support.apple.com/en-us/HT201222)

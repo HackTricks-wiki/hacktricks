@@ -59,7 +59,7 @@ Cách tiếp cận này tránh tải tệp trực tiếp và tận dụng các y
 - Theo dõi trạng thái boost của máy chủ Discord và các yêu cầu nhận vanity URL.<sup>[[1]](#references)[[2]](#references)</sup>
 - Hướng dẫn người dùng xác minh tính xác thực của máy chủ và tránh thực thi các lệnh được dán từ clipboard.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Từ niềm tin đến mối đe dọa: Invite Discord bị chiếm đoạt được dùng để phát tán malware qua nhiều giai đoạn](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Liên kết invite tùy chỉnh – Hỗ trợ Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

@@ -236,7 +236,7 @@ Sau chu kỳ thứ mười, EC đặt một cờ để yêu cầu BIOS xóa NVRA
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [GDDRHammer: Làm nhiễu mạnh các hàng DRAM — Tấn công Rowhammer xuyên thành phần từ các GPU hiện đại](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: Tấn công GDDR để giả mạo bảng trang GPU, vừa vui vừa có lợi](https://stefan1wan.github.io/files/GeForge.pdf)

@@ -203,7 +203,7 @@ Quản trị viên nên giám sát và cảnh báo về:
 - Các thay đổi đối với `altSecurityIdentities` và việc cấp/gia hạn chứng chỉ Enrollment Agent và User.
 - Nhật ký cấp chứng chỉ của CA đối với các yêu cầu thay mặt người khác và các kiểu gia hạn bất thường.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft Support – KB5014754: Những thay đổi về xác thực dựa trên chứng chỉ trên bộ điều khiển miền Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [SpecterOps – Kỹ thuật lạm dụng ADCS ESC14](https://specterops.io/blog/2024/02/28/adcs-esc14-abuse-technique/)

@@ -154,7 +154,7 @@ Quy trình:
 raiseChild.py -target-exec 10.10.10.10 <child_domain>/username
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Persistence lén lút trong Active Directory #14: SID History - adsecurity.org](https://adsecurity.org/?p=1772)
 - [2] [Security Identifier (SID) là gì? - SentinelOne](https://www.sentinelone.com/blog/windows-sid-history-injection-exposure-blog/)

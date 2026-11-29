@@ -285,7 +285,7 @@ Get-WinEvent -FilterHashtable @{Logname='Security'; ID=4769} -MaxEvents 1000 |
 - Xóa các SPN không cần thiết khỏi user account.<sup>[[7]](#references)</sup>
 - Nếu không thể dùng tài khoản được quản lý, hãy dùng mật khẩu service account dài, ngẫu nhiên (từ 25 ký tự trở lên); cấm các mật khẩu phổ biến và thường xuyên kiểm tra.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [HTB: Breach – NetExec LDAP kerberoast + cracking hashcat trong thực tế](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

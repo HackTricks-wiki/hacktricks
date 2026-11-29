@@ -40,7 +40,7 @@ Khi rà soát một tích hợp KYC hoặc kiểm tra tính sống, hãy xác mi
 - sử dụng **thử thách ổn định hoặc dễ đoán**, có thể được ghi trước và đưa vào quy trình tạo sinh;
 - phát hiện **việc monkeypatch `getUserMedia`**, camera ảo, dữ liệu đo phần cứng trình duyệt không nhất quán hoặc thiếu chứng thực thiết bị.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Synacktiv - KYC: Bỏ qua xác minh độ tuổi bằng các mô hình video tạo sinh](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Kiểm tra tính sống khuôn mặt](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

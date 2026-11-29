@@ -106,7 +106,7 @@ Bản thảo trước cũng nêu: một thiết lập EM **500 MHz–3 GHz** kh�
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu ChipWhisperer](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Bài báo về tấn công Hertzbleed](https://www.hertzbleed.com/)

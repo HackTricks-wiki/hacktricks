@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Kẻ tấn công có quyền ghi vào drop share có thể tải lên package đã kiểm tra và chờ job sử dụng package đó. Trong ví dụ Checkpoint, quyền truy cập share của tài khoản được khôi phục cho phép ghi; tài khoản quyền thấp ban đầu chỉ có thể đọc share. Hãy phân biệt rõ hai điều kiện tiên quyết này. Với extension **Visual Studio**, hãy tham khảo chương [lạm dụng extension Visual Studio VSIX](visual-studio-vsix-extension-abuse.md) riêng thay vì quy trình VS Code này.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Sự kiện kích hoạt](https://code.visualstudio.com/api/references/activation-events)

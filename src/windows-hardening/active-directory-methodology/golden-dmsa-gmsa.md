@@ -117,7 +117,7 @@ GoldenGMSA.exe compute --sid PARENT_GMSA_SID --domain example.local --forest chi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Golden dMSA - bỏ qua xác thực đối với Managed Service Account được ủy quyền](https://www.semperis.com/blog/golden-dmsa-what-is-dmsa-authentication-bypass/)
 - [2] [Các cuộc tấn công Active Directory nhắm vào gMSA](https://www.semperis.com/blog/golden-gmsa-attack/)

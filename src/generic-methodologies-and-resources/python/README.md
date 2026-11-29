@@ -14,6 +14,6 @@
 - [**Môi trường ảo Python (`venv`) và bản dựng wheel**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**Tìm kiếm hậu tố MD5 với đầu vào được chọn và hash có giá trị số 0**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 {{#include ../../banners/hacktricks-training.md}}

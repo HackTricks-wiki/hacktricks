@@ -208,7 +208,7 @@ capsh --print 2>/dev/null | grep -E 'Current:|Bounding'
 
 Nếu phát hiện container đang chạy với host PID sharing, đừng xem đó là một khác biệt chỉ mang tính hình thức. Điều này làm thay đổi đáng kể những gì workload có thể quan sát và có khả năng tác động đến.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Khuyến cáo bảo mật runc: thoát container bằng cách lạm dụng "masked path" do điều kiện tranh chấp khi mount (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Phát hành công cụ – insject: Công cụ đưa vào Linux Namespace](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

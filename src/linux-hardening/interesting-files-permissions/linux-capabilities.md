@@ -1689,7 +1689,7 @@ Trên các kernel Linux hiện tại có file capabilities, **`CAP_SETPCAP`** ch
 
 Lệnh gọi hệ thống `capset()` có thể điều chỉnh các set effective, permitted và inheritable của chính thread đó, nhưng permitted set mới không thể chứa capability nằm ngoài permitted set hiện có, còn các cập nhật inheritable vẫn phải tuân theo những ràng buộc của kernel.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [AttackDefense (Pentester Academy) - Các bài thực hành leo thang đặc quyền bằng Linux capabilities](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Leo thang đặc quyền trên Linux](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

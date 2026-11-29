@@ -52,7 +52,7 @@ MediaTek đã vá Carbonara; một lỗ hổng mới hơn, **heapb8**, nhắm v�
 - Các thiết bị không kiểm tra địa chỉ/kích thước DA2 và để DA1 giữ hash dự kiến ở trạng thái có thể ghi thì dễ bị tấn công. Nếu Preloader/DA ở giai đoạn sau áp dụng giới hạn địa chỉ hoặc giữ hash ở trạng thái bất biến, Carbonara sẽ được giảm thiểu.
 - Bật DAA và đảm bảo DA1/Preloader xác thực các tham số BOOT_TO (giới hạn + tính xác thực của DA2) sẽ khắc phục primitive này. Chỉ chặn việc vá hash mà không giới hạn vùng load vẫn để lại nguy cơ ghi tùy ý.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Carbonara: Exploit MediaTek mà không ai cung cấp](https://shomy.is-a.dev/blog/article/serving-carbonara)
 - [2] [Tài liệu về exploit Carbonara](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)

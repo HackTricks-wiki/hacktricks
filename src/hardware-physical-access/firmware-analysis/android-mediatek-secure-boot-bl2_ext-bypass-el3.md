@@ -134,7 +134,7 @@ async fn main() -> Result<()> {
 ```
 </details>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Fenrir – bypass secure-boot bl2_ext của MediaTek (PoC)](https://github.com/R0rt1z2/fenrir)
 - [2] [Cyber Security News – Phát hành PoC exploit cho lỗ hổng thực thi mã trên Nothing Phone](https://cybersecuritynews.com/nothing-phone-code-execution-vulnerability/)

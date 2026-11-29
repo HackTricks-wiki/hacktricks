@@ -39,7 +39,7 @@ Có thể tấn công iButton bằng Flipper Zero:
 flipper-zero/fz-ibutton.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Chế ngự iButton bằng Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — Giao tiếp 1-Wire bằng phần mềm](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)

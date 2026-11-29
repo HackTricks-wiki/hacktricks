@@ -30,7 +30,7 @@ Nếu thử thách chấp nhận source code của ngôn ngữ lập trình dị
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Esolang, wiki về các ngôn ngữ lập trình kỳ quặc](https://esolangs.org/wiki/Main_Page)
 - [2] [Bài writeup gốc của WolvCTF 2024 Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

@@ -223,7 +223,7 @@ Trên client, thu thập `C:\Windows\CCM\Logs\AppEnforce.log` để xem chi ti�
   abusing-ad-mssql.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 - [1] [Tôi muốn nói chuyện với quản lý của bạn: Đánh cắp bí mật bằng Management Point Relay](https://specterops.io/blog/2025/07/15/id-like-to-speak-to-your-manager-stealing-secrets-with-management-point-relays/)
 - [2] [PXEthief](https://github.com/MWR-CyberSec/PXEThief)
 - [3] [Misconfiguration Manager – ELEVATE-4 & ELEVATE-5](https://github.com/subat0mik/Misconfiguration-Manager)

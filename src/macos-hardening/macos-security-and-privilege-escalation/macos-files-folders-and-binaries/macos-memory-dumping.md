@@ -255,7 +255,7 @@ swift-inspect dump-concurrency <pid-or-name> # Darwin-only
 - `sleepimage` vẫn chủ yếu liên quan đến các tình huống **hibernate/safe sleep**, nhưng các hệ thống hiện đại thường bảo vệ nó; vì vậy, nên xem đây là **nguồn artifact cần kiểm tra**, chứ không phải một phương thức thu thập đáng tin cậy.
 - Trên các phiên bản macOS gần đây, **dump ở cấp process** thường khả thi hơn **tạo ảnh toàn bộ bộ nhớ vật lý**, trừ khi bạn kiểm soát chính sách khởi động, trạng thái SIP và việc tải kext.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Cho phép hay không cho phép get-task-allow: Phân tích bảo mật macOS](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
 - [2] [Trang hướng dẫn man của leaks(1)](https://keith.github.io/xcode-man-pages/leaks.1.html)

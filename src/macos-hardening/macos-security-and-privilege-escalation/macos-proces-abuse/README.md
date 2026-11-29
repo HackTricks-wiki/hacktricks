@@ -357,7 +357,7 @@ Lưu ý rằng để gọi hàm này, bạn cần có **cùng uid** với ngư�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Shield — phát hiện process injection trên macOS, mã nguồn mở (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — framework EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)

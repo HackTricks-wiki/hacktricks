@@ -53,7 +53,7 @@ Với một mục tiêu thực tế, hãy xác định `ZDOTDIR`/`HOME` thực t
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Các tệp khởi động và thoát của Zsh](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Khuyến cáo về việc chèn mã vào môi trường khởi động shell](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

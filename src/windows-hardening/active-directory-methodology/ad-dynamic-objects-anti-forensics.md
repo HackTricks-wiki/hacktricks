@@ -74,7 +74,7 @@ repadmin /showobjmeta <DC> <distinguishedName>
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Dynamic Objects trong Active Directory: Mối đe dọa ẩn mình](https://www.tenable.com/blog/active-directory-dynamic-objects-stealthy-threat)
 - [2] [Khám phá hành vi, báo cáo và khai thác Primary Group](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)

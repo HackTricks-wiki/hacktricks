@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Cơ chế này **không** yêu cầu tiêu đề issue, các marker `hel`/`hey` hay các lựa chọn cipher cụ thể được trình bày ở đây; chúng chỉ xác định một cách triển khai. Ý tưởng có thể tái sử dụng là tách trạng thái host có thể thay đổi khỏi các object được mã hóa hai chiều, đồng thời liên kết cả hai với một host ID.<sup>[[1]](#references)</sup> Để xem một phương thức truyền tải khác qua GitHub issue, hãy xem [ghi chú về custom listener của AdaptixC2](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Để xem phương án dự phòng dùng issue comment và xoay vòng thông tin xác thực của repository thay vì mang theo trạng thái phiên, hãy xem [Web services and dead-drop resolvers](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – Các endpoint REST API cho issues](https://docs.github.com/en/rest/issues/issues)

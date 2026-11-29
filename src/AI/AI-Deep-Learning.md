@@ -431,7 +431,7 @@ Ngoài ra, để tạo ảnh từ prompt văn bản, diffusion models thường 
 2. **Noise Sampling**: Một vector nhiễu ngẫu nhiên được lấy mẫu từ phân phối Gaussian.
 3. **Diffusion Steps**: Mô hình áp dụng một chuỗi bước khuếch tán, dần biến đổi vector nhiễu thành ảnh tương ứng với prompt văn bản. Mỗi bước gồm việc áp dụng các phép biến đổi đã học để khử nhiễu ảnh.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [PyTorch - Hướng dẫn về Neural Networks](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

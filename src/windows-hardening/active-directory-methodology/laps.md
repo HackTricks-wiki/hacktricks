@@ -304,7 +304,7 @@ Có thể tìm thấy mã nguồn ban đầu của Microsoft LAPS cũ [tại đ�
 
 Sau đó, biên dịch `AdmPwd.PS.dll` mới và tải nó lên máy tại `C:\Tools\admpwd\Main\AdmPwd.PS\bin\Debug\AdmPwd.PS.dll` (đồng thời thay đổi thời gian sửa đổi).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Giới thiệu về Microsoft LAPS – Giải pháp mật khẩu quản trị viên cục bộ](https://4sysops.com/archives/introduction-to-microsoft-laps-local-administrator-password-solution/)
 - [2] [Lược đồ Windows LAPS và các phần mở rộng quyền cho Windows Server Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference)

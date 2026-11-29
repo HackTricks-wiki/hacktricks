@@ -133,7 +133,7 @@ Firmware 1.0 (tháng 9 năm 2024) mở rộng thư viện điều khiển từ x
 * Triển khai bộ lọc IR-cut hoặc thiết bị phát hiện sóng liên tục quanh các khu vực mật để phá vỡ các kênh bí mật quang học.
 * Giám sát tính toàn vẹn firmware của camera/thiết bị IoT có đèn LED IR điều khiển được.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bài đăng blog về hồng ngoại của Flipper Zero](https://blog.flipperzero.one/infrared/)
 - [2] [Tấn công EvilScreen: Chiếm quyền điều khiển smart TV bằng cách mô phỏng điều khiển từ xa đa kênh (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

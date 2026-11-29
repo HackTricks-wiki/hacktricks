@@ -153,7 +153,7 @@ macos-launch-environment-constraints.md
 
 Trong nghiên cứu iOS và jailbreak, bạn vẫn sẽ thấy mô hình truyền thống dùng **loadable trust caches** để đưa các binary được ký ad-hoc vào danh sách cho phép.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [XNU — `security/mac_policy.h` (các thao tác policy MACF mà AMFI đăng ký, bao gồm `mpo_policy_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `osfmk/kern/cs_blobs.h` (các cờ ký mã `CS_*` mà AMFI thiết lập)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)

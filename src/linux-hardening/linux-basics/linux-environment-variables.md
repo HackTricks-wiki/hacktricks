@@ -421,7 +421,7 @@ Một công việc chạy nền, một công việc bị tạm dừng và lệnh
 
 ![PERL5OPT & PERL5LIB - PS1: Một công việc chạy nền, một công việc bị tạm dừng và lệnh cuối cùng không hoàn tất chính xác](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Sổ tay GNU Bash - Tệp khởi động Bash](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)

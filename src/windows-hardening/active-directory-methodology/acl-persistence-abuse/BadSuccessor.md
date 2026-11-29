@@ -108,7 +108,7 @@ Hành vi BadSuccessor ban đầu **không chỉ là vấn đề lý thuyết tro
 - [SharpSuccessor](https://github.com/logangoins/SharpSuccessor)
 - [NetExec `badsuccessor` module](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [HTB: Eighteen - Lạm dụng dMSA với BadSuccessor để trở thành Domain Admin (0xdf)](https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html)
 - [2] [Akamai - BadSuccessor: Lạm dụng dMSA để leo thang đặc quyền trong Active Directory](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)

@@ -117,7 +117,7 @@ Nếu không có các biện pháp bảo vệ **read-only/no-exec**, một kênh
 
 Bạn có thể tìm thấy **ví dụ** khai thác lỗ hổng RCE để tạo **Reverse Shell** bằng ngôn ngữ lập trình và thực thi binary từ bộ nhớ trong [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [DEF CON 31 - Khám phá thao tác bộ nhớ Linux để ẩn mình và né tránh](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Xâm nhập ẩn mình bằng DDexec-ng và dlopen() trong bộ nhớ - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

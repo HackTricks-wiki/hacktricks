@@ -81,7 +81,7 @@ Xem thêm về tradecraft và công cụ WebSocket:
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Mặt tối của tình yêu: Chiến dịch tống tiền SarangTrap](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)

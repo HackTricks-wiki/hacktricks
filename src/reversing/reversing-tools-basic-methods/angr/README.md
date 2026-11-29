@@ -214,7 +214,7 @@ Ngoài ra, bạn có thể sử dụng `proj.hook_symbol(name, hook)`, truyền 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu angr](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

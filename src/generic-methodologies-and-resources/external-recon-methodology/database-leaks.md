@@ -29,7 +29,7 @@
 
 - [Leaker](https://github.com/vflame6/leaker) - CLI tìm kiếm leak thụ động trên nhiều nguồn trực tuyến theo email, tên người dùng, domain, từ khóa hoặc số điện thoại.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Sử dụng GreyNoise Visualizer](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

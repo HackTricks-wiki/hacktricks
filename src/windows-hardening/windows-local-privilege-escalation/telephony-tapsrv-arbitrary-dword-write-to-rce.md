@@ -42,7 +42,7 @@ Khi dịch vụ Windows Telephony (TapiSrv, `tapisrv.dll`) được cấu hình 
 - Xác thực namespace mailslot (`\\*\MAILSLOT\`) trước khi mở các đường dẫn do client cung cấp.
 - Siết chặt ACL của `C:\Windows\TAPI\tsec.ini` và giám sát các thay đổi; cảnh báo khi có lệnh gọi `GetUIDllName` nạp các đường dẫn không mặc định.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ai đang gọi? Khai thác RCE trong Windows Telephony Service (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)

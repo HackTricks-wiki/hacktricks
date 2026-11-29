@@ -95,7 +95,7 @@ Các dấu hiệu OPSEC quan trọng khi dùng biến thể này:<sup>[[5]](#ref
 - Microsoft đã bắt đầu loại bỏ dần **việc cấp service ticket bằng RC4** do CVE-2026-20833; áp dụng etype chỉ dùng AES trên KDC vừa tăng cường bảo mật domain, vừa phù hợp với các công cụ diamond/sapphire (`/opsec` đã buộc dùng AES). Việc trộn RC4 vào forged PAC sẽ ngày càng dễ bị chú ý.<sup>[[6]](#references)</sup>
 - Dự án Security Content của Splunk phân phối telemetry attack-range cho diamond ticket cùng các quy tắc phát hiện như *Windows Domain Admin Impersonation Indicator*, giúp đối chiếu các chuỗi Event ID 4768/4769/4624 bất thường và thay đổi group trong PAC. Phát lại dataset đó (hoặc tự tạo dataset bằng các lệnh ở trên) giúp xác thực mức độ bao phủ của SOC đối với T1558.001, đồng thời cung cấp logic cảnh báo cụ thể để né tránh.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Palo Alto Unit 42 – Đá quý quý giá: Thế hệ tấn công Kerberos mới (2022)](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket: Chúng tôi thích chơi với ticket (2023)](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

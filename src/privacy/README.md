@@ -129,7 +129,7 @@ Sau đó, chọn các biện pháp kiểm soát tối thiểu có thể duy trì
 | Bitcoin, PayJoin/CoinJoin, Lightning và Monero | [Quyền riêng tư của tiền mã hóa](cryptocurrency-privacy.md) | [Kiểm thử quyền riêng tư thanh toán](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments, Zcash, Taler và tiền điện tử liên bang | [Giao thức thanh toán bảo vệ quyền riêng tư](privacy-preserving-payment-protocols.md) | [Kiểm thử quyền riêng tư thanh toán](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [EFF Surveillance Self-Defense — Kế hoạch bảo mật của bạn](https://ssd.eff.org/module/your-security-plan)
 - [2] [Bộ luật Hoa Kỳ, 18 USC §1030 — Gian lận và các hoạt động liên quan đến máy tính](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

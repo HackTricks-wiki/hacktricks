@@ -236,7 +236,7 @@ Bạn có thể nhận thấy rằng ngay cả khi thực hiện thao tác đó,
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bảng phân vùng GUID - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Cách quét các mục NTFS $I30 (thư mục) để tìm bằng chứng về tệp đã xóa](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

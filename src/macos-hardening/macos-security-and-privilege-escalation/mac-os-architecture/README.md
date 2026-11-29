@@ -104,7 +104,7 @@ Các chi tiết triển khai quan trọng được ghi nhận trên hệ điều
 - Bản tải xuống RSR thường nhỏ hơn bản cập nhật OS đầy đủ và trước đây có các điều kiện cài đặt ít hạn chế hơn, chẳng hạn ngưỡng pin thấp hơn; các chính sách này có thể thay đổi.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Apple Open Source - XNU](https://github.com/apple-oss-distributions/xnu)
 - [2] [Bảo mật nền tảng Apple - Tổng quan về bảo mật phần cứng](https://support.apple.com/guide/security/hardware-security-overview-secf020d1074/web)

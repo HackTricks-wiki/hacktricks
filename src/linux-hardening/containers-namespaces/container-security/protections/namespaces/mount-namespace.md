@@ -130,7 +130,7 @@ cat /proc/self/mountinfo | head -n 40   # Kernel-level mount details
 
 Các bước kiểm tra này xác định **những tài nguyên nào hiển thị trong namespace này**, **tài nguyên nào bắt nguồn từ host** và **tài nguyên nào có thể ghi hoặc nhạy cảm về bảo mật**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Khi container nói dối: Thoát khỏi quyền root và phá vỡ cơ chế cô lập của Docker](https://www.kayssel.com/post/docker-security-2/)
 

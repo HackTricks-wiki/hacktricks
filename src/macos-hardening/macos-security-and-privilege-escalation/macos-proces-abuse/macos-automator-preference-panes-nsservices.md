@@ -367,7 +367,7 @@ Một ví dụ gần đây tiêu biểu là **CVE-2022-48574**, trong đó cơ c
 5. Exfiltrate while placing it on clipboard normally
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Apple — Giới thiệu về nội dung bảo mật của macOS Ventura 13.7, Sonoma 14.7 và Sequoia 15](https://support.apple.com/en-us/121238)
 - [2] [Moonlock — Cách thức khai thác NSServices hoạt động trên macOS](https://moonlock.com/nsservices-macos)

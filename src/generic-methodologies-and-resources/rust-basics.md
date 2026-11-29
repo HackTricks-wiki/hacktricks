@@ -451,7 +451,7 @@ Thêm fuzz target vào repo và chạy nó trong pipeline.
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Cơ sở dữ liệu tư vấn RustSec](https://rustsec.org)
 - [2] [Cargo-vet: "Kiểm tra các dependency Rust của bạn"](https://mozilla.github.io/cargo-vet/)

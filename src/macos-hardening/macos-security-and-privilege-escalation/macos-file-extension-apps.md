@@ -209,7 +209,7 @@ Nếu mục tiêu của bạn là thực thi mã thụ động chỉ bằng các
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Objective-See - Khai thác Mac từ xa qua custom URL schemes](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Vượt qua cổng bảo vệ: Tìm hiểu sâu hơn về các lỗ hổng của Gatekeeper trên macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

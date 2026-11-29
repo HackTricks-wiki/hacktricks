@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Ngay cả khi đã bypass Sandbox, TCC vẫn sẽ hỏi người dùng có muốn cho phép tiến trình đọc các tệp trong thư mục Desktop hay không**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Jonathan Levin - Apple Sandbox: Đi sâu hơn vào vũng lầy (slide HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Thoát khỏi Sandbox của Mac App Store](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

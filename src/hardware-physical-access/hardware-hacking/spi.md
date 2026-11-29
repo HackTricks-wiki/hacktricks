@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Kết quả vẫn chỉ là một quan sát thưa, không phải bản dump đầy đủ của chip.<sup>[[5]](#references)[[6]](#references)</sup> Để kiểm tra riêng các thao tác ghi, hãy đối chiếu lệnh bật ghi `0x06`, các lần thăm dò trạng thái `0x05`, opcode xóa và lệnh ghi trang `0x02`. Dữ liệu ghi trang đi theo địa chỉ trên MOSI và không được đưa vào quá trình tái dựng chỉ đọc.<sup>[[5]](#references)</sup> Phân tích image thu được bằng [firmware analysis](../firmware-analysis/) và lưu giữ thông tin về phạm vi đọc.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Analog Devices — Giới thiệu về giao diện SPI](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [Hướng dẫn sử dụng flashrom — Bộ lập trình SPI CH341A và các tùy chọn đọc/ghi](https://flashrom.org/classic_cli_manpage.html)

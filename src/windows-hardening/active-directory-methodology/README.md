@@ -1083,7 +1083,7 @@ Nếu muốn phát hiện tradecraft AD phổ biến, **đừng chỉ dựa vào
   - **Giả mạo ticket**: Dùng khóa **aes** để tạo ticket giúp né phát hiện bằng cách không hạ cấp xuống NTLM.
   - **Tấn công DCSync**: Nên thực hiện từ máy không phải Domain Controller để tránh bị ATA phát hiện, vì thực hiện trực tiếp từ Domain Controller sẽ kích hoạt cảnh báo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn tấn công Domain Trusts](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Giả mạo Trusts để đánh lạc hướng trong Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

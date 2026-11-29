@@ -289,7 +289,7 @@ Các phím tắt này dùng cho cài đặt hiển thị và âm thanh, tùy the
 | ⌘.                         | Dừng tải tab hiện tại          |
 | ⌘⌥F (Command-Option/Alt-F) | Tìm kiếm trong hộp thư         |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Thoát khỏi Citrix và các môi trường desktop bị giới hạn khác](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
 - [2] [Đưa tôi một trình duyệt, tôi sẽ đưa bạn một shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)

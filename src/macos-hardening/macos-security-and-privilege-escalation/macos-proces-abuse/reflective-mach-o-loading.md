@@ -40,7 +40,7 @@ PoC dựa vào hành vi nội bộ của Objective-C runtime và không hỗ tr�
 
 Trong các thử nghiệm của tác giả, image được nạp reflective không xuất hiện trong `dyld_all_image_infos`. Thay vào đó, các vùng nhớ thực thi vô danh có thể xuất hiện dưới dạng vùng `dylib` không tên trong `vmmap`; các frame được lấy mẫu có thể hiển thị là `<unknown binary>`. Đây là những manh mối để kiểm tra, không phải căn cứ đáng tin cậy để quy kết cho loader này; quyền truy cập thông tin task của một tiến trình khác bị giới hạn bởi entitlement. Xem [macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md) để biết các giới hạn khi truy cập tiến trình.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [LLVM JIT, Objective-C và Swift trên macOS: tổng hợp kiến thức](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [Khôi phục Reflective Code Loading trên macOS (Phần I)](https://objective-see.org/blog/blog_0x7C.html)

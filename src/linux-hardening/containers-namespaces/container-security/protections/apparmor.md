@@ -275,7 +275,7 @@ Với AppArmor, biến số quan trọng nhất thường là **host**, không c
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ngữ cảnh bảo mật của Kubernetes: các trường profile AppArmor và cách hoạt động của hỗ trợ từ node](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Trang man `apparmor.d(5)` của Ubuntu 24.04: chuyển đổi khi thực thi, `change_profile`, `userns` và các cờ profile](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

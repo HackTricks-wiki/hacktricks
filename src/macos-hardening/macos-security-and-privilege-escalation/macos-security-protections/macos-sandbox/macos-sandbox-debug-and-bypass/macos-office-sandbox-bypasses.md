@@ -51,7 +51,7 @@ Mặc dù ứng dụng Python của Apple từ chối chạy file script bị qu
 1. Tạo file **`~$exploit.py`** chứa các lệnh Python tùy ý.
 2. Chạy `open --stdin='~$exploit.py' -a Python`. Ứng dụng Python được khởi chạy nhận mã đã tạo qua standard input và, trên các phiên bản dễ bị tấn công, chạy bên ngoài sandbox của Word vì LaunchServices tạo tiến trình đó dưới `launchd`.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Thoát khỏi Sandbox – Microsoft Office trên macOS](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [Rắc rối với Office trên macOS](https://objective-see.org/blog/blog_0x4B.html)

@@ -163,7 +163,7 @@ Trợ lý chuyển đổi nhị phân sang hình ảnh:
 
 Để xem thêm các bộ sưu tập công cụ steganography và tài nguyên chuyên biệt theo kỹ thuật, hãy tham khảo stego-toolkit đi kèm và danh sách được 0xRick tuyển chọn.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [DominicBreuker/stego-toolkit - Docker image với các công cụ steganography phổ biến nhất được đóng gói cùng nhau](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston và cộng sự — Các quy ước đóng gói mở ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

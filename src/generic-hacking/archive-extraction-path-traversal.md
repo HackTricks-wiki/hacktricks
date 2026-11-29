@@ -186,7 +186,7 @@ Nếu giải nén thành công, `exfil` vẫn hiển thị bên trong cây đầ
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Trend Micro ZDI-25-949 – Lỗi ZIP path traversal qua symlink của 7-Zip (CVE-2025-11001)](https://www.zerodayinitiative.com/advisories/ZDI-25-949/)
 - [2] [Nghiên cứu của JFrog – Zip-Slip trong mholt/archiver (CVE-2025-3445)](https://research.jfrog.com/vulnerabilities/archiver-zip-slip/)

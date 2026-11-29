@@ -341,7 +341,7 @@ Unit 42 đã công bố YARA cơ bản cho beacon (C/C++ và Go) cùng các hằ
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [AdaptixC2: Framework mã nguồn mở mới được khai thác trong các cuộc tấn công thực tế (Unit 42)](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [GitHub của AdaptixC2](https://github.com/Adaptix-Framework/AdaptixC2)

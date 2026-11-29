@@ -171,7 +171,7 @@ grep -a '@' /proc/net/unix   # Quick view of abstract AF_UNIX sockets in this ne
 
 Khi đánh giá một container, hãy luôn xem xét network namespace cùng với tập capability. Dùng host networking và có network capability mạnh tạo ra tư thế bảo mật rất khác so với dùng bridge networking và tập capability mặc định hạn chế.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Các lưu ý về Kubernetes NetworkPolicy và `hostNetwork`](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 - [2] [Linux `network_namespaces(7)` và tính cô lập của abstract UNIX socket](https://man7.org/linux/man-pages/man7/network_namespaces.7.html)

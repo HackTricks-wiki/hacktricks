@@ -255,7 +255,7 @@ Binwalk sau đó nhận diện các chữ ký đã biết trong binary được 
 
 U-Boot có thể tắt chức năng ngắt, yêu cầu chuỗi phím riêng của nhà cung cấp hoặc khóa các lệnh bộ nhớ/flash. Hãy làm theo lời nhắc autoboot và log khởi động thay vì gửi ký tự một cách mù quáng. Nếu không thể ngắt console, hãy lưu lại log khởi động và chuyển sang phương thức thu thập firmware không xâm lấn.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Sổ tay tham khảo dòng Microchip PIC32 - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Tài liệu Bus Pirate - chế độ UART và giới hạn điện](https://docs.buspirate.com/docs/command-reference/#uart)

@@ -401,7 +401,7 @@ Code do MIG tạo ra cũng gọi `kernel_debug` để tạo log về các thao t
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [bootstrap_cmds — `migcom.tproj` (bản thân trình biên dịch MIG)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (ví dụ về định nghĩa subsystem MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

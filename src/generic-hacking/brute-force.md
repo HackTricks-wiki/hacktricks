@@ -1021,7 +1021,7 @@ Cracking các hash ứng dụng phổ biến
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bên trong GoBruteforcer: cấu hình máy chủ mặc định do AI tạo, mật khẩu yếu và các chiến dịch tập trung vào crypto](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
 - [2] [John the Ripper: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)

@@ -748,7 +748,7 @@ Có một số công cụ có thể thực hiện một phần các thao tác đ
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Jason Haddix – Phương pháp của bug hunter v4.0: Phiên bản Recon](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

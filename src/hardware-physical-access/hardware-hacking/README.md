@@ -51,7 +51,7 @@ SWD là giao diện debug dạng gói hai chân của Arm.<sup>[[4]](#references
 
 Giao diện này sử dụng **SWDIO** hai chiều để truyền dữ liệu và **SWCLK** làm xung nhịp. Nhiều thiết bị triển khai **Serial Wire/JTAG Debug Port (SWJ-DP)**, cho phép chọn giữa SWD và JTAG trên các chân dùng chung.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Nhóm công tác IEEE 1149.1 — JTAG và boundary scan](https://sagroups.ieee.org/1149/1/)
 - [2] [Tài liệu JTAGulator](https://github.com/grandideastudio/jtagulator/wiki)

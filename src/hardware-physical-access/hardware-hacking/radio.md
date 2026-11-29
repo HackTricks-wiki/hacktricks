@@ -201,7 +201,7 @@ Sau khi tìm thấy các tần số mang ký hiệu, bạn có thể dùng **cù
 
 Sau khi **xác định tín hiệu được điều chế theo tần số** và tìm được **tốc độ ký hiệu**, bạn có thể dùng **cùng phương pháp như trong ví dụ AM** để lấy bit.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [SigDigger - Trình phân tích tín hiệu số miễn phí cho GNU/Linux và macOS](https://github.com/BatchDrake/SigDigger)
 

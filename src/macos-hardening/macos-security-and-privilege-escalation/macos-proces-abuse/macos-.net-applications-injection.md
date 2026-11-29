@@ -143,7 +143,7 @@ Hàm debugger `MT_GetDCB` cung cấp thông tin hữu ích, bao gồm địa ch�
 
 Có thể xem toàn bộ mã POC để injection vào PowerShell [tại đây](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Adam Chester (xpnsec) - Injection trên macOS qua framework của bên thứ ba](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [Thiết kế host startup hook của .NET runtime](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)

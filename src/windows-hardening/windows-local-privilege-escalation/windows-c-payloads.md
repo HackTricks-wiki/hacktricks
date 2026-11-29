@@ -325,7 +325,7 @@ Bản sửa tối thiểu cho một weaponized build: dùng `VirtualAlloc` để
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Mục đầu tiên: Chào mừng và fileless UAC bypass (fodhelper.exe / ms-settings DelegateExecute)](https://winscripting.blog/2017/05/12/first-entry-welcome-and-uac-bypass/)
 - [2] [Memory Patching AMSI Bypass](https://rastamouse.me/memory-patching-amsi-bypass/)

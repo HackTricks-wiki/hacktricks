@@ -185,7 +185,7 @@ Mixnet như Nym hoặc Katzenpost bổ sung packet có kích thước cố đị
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [EFF — Chọn VPN phù hợp với bạn](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Hướng dẫn bảo mật thiết bị: Mạng riêng ảo](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

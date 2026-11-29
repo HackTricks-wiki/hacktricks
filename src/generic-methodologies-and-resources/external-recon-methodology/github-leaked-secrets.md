@@ -378,7 +378,7 @@ AWS SECRET
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Giữ bí mật khỏi các kho lưu trữ công khai (GitHub Blog, 29 tháng 2, 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – Tìm, xác minh và phân tích thông tin xác thực bị leak](https://github.com/trufflesecurity/trufflehog)

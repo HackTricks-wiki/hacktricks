@@ -18,7 +18,7 @@ Trường hợp MDM2200 được công bố sử dụng một mô-đun nguồn G
 
 Để kiểm tra I/Q ban đầu, xem [phân tích tín hiệu vô tuyến](../hardware-hacking/radio.md). Để kiểm tra firmware và parser trên bo mạch, xem [phân tích firmware](../firmware-analysis/). Quay lại [tổng quan Radio Hacking](./) để xem các giao diện khác.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bisping et al. - Các cuộc tấn công chèn tín hiệu không dây vào modem vệ tinh VSAT (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: Phát hiện các vấn đề bảo mật vốn có trong thực tiễn sử dụng hệ thống VSAT hiện nay (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

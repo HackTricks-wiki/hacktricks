@@ -319,7 +319,7 @@ Kỹ thuật tác chiến gần đây cũng chuyển sang **distributed cloud sp
 - [https://github.com/Rhynorater/Okta-Password-Sprayer](https://github.com/Rhynorater/Okta-Password-Sprayer)
 - [https://github.com/knavesec/CredMaster](https://github.com/knavesec/CredMaster)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [SpearSpray – Nâng cao Password Spraying Active Directory bằng thông tin tình báo về người dùng](https://github.com/sikumy/spearspray)
 - [2] [TarlogicSecurity/kerbrute – Brute-force Kerberos bằng Impacket (Python)](https://github.com/TarlogicSecurity/kerbrute)

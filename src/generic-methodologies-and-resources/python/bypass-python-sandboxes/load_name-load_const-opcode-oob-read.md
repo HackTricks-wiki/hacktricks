@@ -357,7 +357,7 @@ Các ý tưởng giảm thiểu bổ sung
 - Không cho phép gọi `CodeType.replace(...)` tùy ý trên đầu vào không đáng tin cậy, hoặc bổ sung các kiểm tra cấu trúc nghiêm ngặt đối với code object được tạo ra.
 - Cân nhắc chạy mã không đáng tin cậy trong một tiến trình riêng với sandbox ở cấp hệ điều hành (seccomp, job objects, containers), thay vì dựa vào ngữ nghĩa của CPython.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bài viết phân tích "V O I D" của Splitline tại HITCON CTF 2022 (nguồn gốc của kỹ thuật này và chuỗi khai thác ở mức khái quát)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Tài liệu `dis` của Python 3.13 (chỉ số bytecode, toán hạng tên được đóng gói và inline cache)](https://docs.python.org/3.13/library/dis.html)

@@ -44,7 +44,7 @@ PoC kết hợp sử dụng chuỗi thao tác sau; các APC sao chép bộ nhớ
 
 Việc không có `NtWriteVirtualMemory` **không** có nghĩa là không có thao tác ghi vào tiến trình đích: `GetThreadDescription` và `RtlMoveMemory` thực hiện các thao tác đó bên trong tiến trình đích.<sup>[[1]](#references)[[3]](#references)</sup> Việc phân phối user APC thông thường cũng phụ thuộc vào việc thread được chọn xử lý hàng đợi APC của nó; snapshot `WrQueue` và một lệnh alert không đảm bảo APC sẽ được thực thi ngay lập tức trong mọi trường hợp.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> Ví dụ này tránh tạo remote thread, suspend thread và thay thế context trực tiếp, nhưng vẫn có thể bị phát hiện thông qua APC và thay đổi quyền bảo vệ bộ nhớ.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Waiting Thread Hijacking](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

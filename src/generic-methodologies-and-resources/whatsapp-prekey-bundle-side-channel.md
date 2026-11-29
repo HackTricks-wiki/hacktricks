@@ -23,7 +23,7 @@ Trước tiên, hãy hiệu chuẩn trên thiết bị bạn kiểm soát: liên
 
 Mỗi truy vấn tiêu thụ một key dùng một lần, vì vậy để duy trì oracle cần một client tùy chỉnh có khả năng truy xuất prekey lặp lại; artifact công khai chỉ minh họa các truy vấn thủ công. Việc giữ cho số key dự trữ luôn bằng không có thể khiến những người dùng khác thiết lập session mới mà không có prekey dùng một lần. Điều đó làm giảm forward secrecy của các tin nhắn ban đầu cho đến khi có bước ratchet mới, nhưng để khai thác ciphertext đã ghi lại còn cần truy cập ciphertext E2EE và sau đó chiếm được các private key dài hạn và trung hạn liên quan. Các session đã thiết lập không tự động bị hạ cấp.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Prekey Pogo: Điều tra các vấn đề về bảo mật và quyền riêng tư trong cơ chế bắt tay của WhatsApp](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [Giao thức thỏa thuận khóa X3DH](https://signal.org/docs/specifications/x3dh/)

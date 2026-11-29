@@ -228,7 +228,7 @@ wifi-pcap-analysis.md
 usb-keystrokes.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn người dùng Wireshark: Mở tệp capture](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - dịch vụ sửa chữa pcap / pcapng trực tuyến](https://f00l.de/hacking/pcapfix.php)

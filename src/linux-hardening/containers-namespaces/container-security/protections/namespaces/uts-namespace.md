@@ -80,7 +80,7 @@ cat /proc/sys/kernel/hostname   # Kernel hostname value in this namespace
 
 Trong hầu hết môi trường, UTS namespace nên được xem là một lớp cô lập hỗ trợ. Đây hiếm khi là điều đầu tiên bạn kiểm tra khi tìm cách breakout, nhưng vẫn là một phần trong tính nhất quán và an toàn tổng thể của góc nhìn container.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [`uts_namespaces(7)` - Linux manual page](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
 - [2] [Open Container Initiative - Linux container namespaces](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)

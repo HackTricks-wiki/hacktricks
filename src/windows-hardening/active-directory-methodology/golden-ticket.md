@@ -96,7 +96,7 @@ Ngoài ra còn có **các giới hạn từ môi trường** đối với khả 
 
 Một số thủ thuật nhỏ khác mà đội phòng thủ có thể áp dụng là **cảnh báo khi có sự kiện 4769 cho người dùng nhạy cảm**, chẳng hạn như tài khoản quản trị viên domain mặc định, và cảnh báo khi **`krbtgt` sử dụng RC4** trong các domain thường cấp ticket AES.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Kerberos (II): Cách tấn công Kerberos?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Kerberos: Golden Tickets](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)

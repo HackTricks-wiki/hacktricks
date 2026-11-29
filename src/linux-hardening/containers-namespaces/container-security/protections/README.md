@@ -62,7 +62,7 @@ Nhiều vụ escape thực tế cũng phụ thuộc vào nội dung của host �
 ../sensitive-host-mounts.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [namespaces(7) - trang hướng dẫn Linux](https://man7.org/linux/man-pages/man7/namespaces.7.html)
 - [2] [Control Group v2 - tài liệu kernel Linux](https://docs.kernel.org/admin-guide/cgroup-v2.html)

@@ -118,7 +118,7 @@ Sử dụng kiểm tra mount chính xác vì file bị che vẫn có thể tồn
 
 Các đường dẫn bị che thường được thiết lập mặc định. Vấn đề vận hành chính không phải là runtime không có chúng, mà là việc chủ động bỏ che hoặc sử dụng bind mount từ host làm vô hiệu hóa biện pháp bảo vệ.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Open Container Initiative - Cấu hình container Linux: Đường dẫn bị che](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Tài liệu Podman - Tùy chọn bảo mật `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

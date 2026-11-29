@@ -153,7 +153,7 @@ Rubeus.exe s4u /ticket:interrealm_tgt.kirbi /impersonate:EXTERNAL\Administrator 
 
 Các bản cập nhật xác thực chữ ký PAC cho **CVE-2024-26248**/**CVE-2024-29056** bổ sung yêu cầu ký đối với ticket giữa các forest. Trong **Compatibility mode**, các đường tấn công giả mạo PAC/SIDHistory/S4U giữa các realm vẫn có thể hoạt động trên những DC chưa được vá. Trong **Enforcement mode**, dữ liệu PAC không có chữ ký hoặc đã bị sửa đổi khi đi qua forest trust sẽ bị từ chối, trừ khi bạn cũng nắm giữ khóa trust của forest đích. Các tùy chỉnh registry (`PacSignatureValidationLevel`, `CrossDomainFilteringLevel`) có thể làm suy yếu cơ chế này trong thời gian chúng vẫn còn được hỗ trợ.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft KB5037754 – Các thay đổi về xác thực PAC liên quan đến CVE-2024-26248 và CVE-2024-29056](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [Đặc tả MS-PAC – Chi tiết về SID filtering và chuyển đổi claims](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

@@ -118,7 +118,7 @@ Hướng này phụ thuộc vào engine/phiên bản và đòi hỏi RE. Xem cá
 - Phía client: chạy Lua với _ENV tối giản, cấm tải bytecode, bổ sung lại bytecode verifier nghiêm ngặt hoặc kiểm tra chữ ký, và chặn việc tạo tiến trình từ tiến trình client.
 - Telemetry: cảnh báo khi gameclient tạo tiến trình con ngay sau khi tải script; đối chiếu với các sự kiện UI/chat/script.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ngôi nhà này bị ma ám: RCE đã tồn tại cả thập kỷ trong client AION (chứa Lua VM cho nhà ở trong game)](https://appsec.space/posts/aion-housing-exploit/)
 - [2] [Phân tích bytecode: Làm sáng tỏ các lỗ hổng bảo mật Lua của Factorio](https://memorycorruption.net/posts/rce-lua-factorio/)

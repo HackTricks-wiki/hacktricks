@@ -98,7 +98,7 @@ Không phải mọi tệp và thư mục đều có nhãn toàn vẹn tối thi�
 
 Do những hạn chế này, cách an toàn nhất là **chạy mỗi tiến trình ở mức toàn vẹn thấp nhất mà vẫn cho phép nó thực hiện công việc dự định**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft Learn – Kiểm soát toàn vẹn bắt buộc](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – Kiểu liệt kê MANDATORY_LEVEL](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

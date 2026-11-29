@@ -225,7 +225,7 @@ find /run /var/run -maxdepth 3 \( -name 'buildkitd.sock' -o -name 'podman.sock' 
 | CRI-O | Socket đặc quyền cục bộ | CRI endpoint dành cho các thành phần đáng tin cậy trên cùng node | mount `crio.sock`, mở CRI endpoint cho workload không đáng tin cậy |
 | Kubernetes kubelet | API quản lý cục bộ trên node | Không nên để Pod truy cập kubelet trên phạm vi rộng; tùy theo cấu hình authn/authz, quyền truy cập có thể làm lộ trạng thái Pod, thông tin xác thực và các chức năng thực thi | mount socket hoặc chứng chỉ kubelet, xác thực kubelet yếu, dùng host networking cùng kubelet endpoint có thể truy cập được |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [khai thác socket containerd phần 1](https://thegreycorner.com/2025/02/12/containerd-socket-exploitation-part-1.html)
 - [2] [Rủi ro bypass Kubernetes API Server](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/)

@@ -128,7 +128,7 @@ Việc khử dữ liệu có thể làm hỏng bằng chứng hoặc tính xác 
 - [ ] Đã hiểu rõ metadata mà nhà cung cấp có thể thấy và thời hạn lưu giữ.
 - [ ] Đã ghi lại quy trình dọn dẹp, lưu giữ bằng chứng và khôi phục tài khoản.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [EFF Surveillance Self-Defense — Kế hoạch bảo mật của bạn](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Bảo vệ bản thân trên mạng xã hội](https://ssd.eff.org/module/protecting-yourself-social-networks)

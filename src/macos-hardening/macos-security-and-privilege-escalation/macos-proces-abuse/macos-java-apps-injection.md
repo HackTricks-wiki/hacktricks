@@ -184,7 +184,7 @@ sudo eslogger lookup | grep vmoption # Give FDA to the Terminal
 
 Lưu ý rằng Android Studio trong ví dụ này cố tải **`/Applications/Android Studio.app.vmoptions`**, một vị trí mà bất kỳ người dùng nào trong nhóm **`admin` đều có quyền ghi**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [OpenJDK — Phân tích cú pháp `_JAVA_OPTIONS` trong `arguments.cpp`](https://cr.openjdk.org/~never/bsd_headers/src/share/vm/runtime/arguments.cpp.html)
 - [2] [Oracle Java — Đặc tả gói `java.lang.instrument`](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html)

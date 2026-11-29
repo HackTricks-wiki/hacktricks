@@ -163,7 +163,7 @@ named-pipe-client-impersonation.md
 - Theo dõi các lượt tra cứu EPM đáng ngờ đối với UUID của service đặc quyền và các lần thử kết nối named pipe xảy ra trước khi service khởi chạy.
 - Hạn chế những ai có thể sửa đổi trigger của service; xem các lỗi BFE bất thường sau khi thay đổi trigger là dấu hiệu đáng ngờ.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 - [1] [Có nhiều cách để kích hoạt Windows Service (TrustedSec)](https://trustedsec.com/blog/theres-more-than-one-way-to-trigger-a-windows-service)
 - [2] [Hàm QueryServiceConfig2 (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2a)
 - [3] [MS-SCMR: Giao thức từ xa Service Control Manager – QueryServiceConfig2](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-scmr/705b624a-13de-43cc-b8a2-99573da3635f)

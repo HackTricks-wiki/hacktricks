@@ -135,7 +135,7 @@ mount | grep cgroup
 
 Cgroup namespace nên được xem là một lớp tăng cường bảo mật về khả năng hiển thị, chứ không phải cơ chế chính để ngăn thoát khỏi container. Việc để lộ cấu trúc cgroup của host một cách không cần thiết sẽ cung cấp thêm thông tin trinh sát cho attacker.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [cgroup_namespaces(7) — Trang hướng dẫn sử dụng Linux](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
 - [2] [Control Group v2 — Tài liệu Linux Kernel](https://docs.kernel.org/admin-guide/cgroup-v2.html)

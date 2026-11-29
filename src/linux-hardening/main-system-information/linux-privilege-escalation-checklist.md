@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Khuyến cáo bảo mật của Sudo: sudoedit cho phép sửa tệp tùy ý](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Tài liệu Oracle Linux: cấu hình systemd drop-in](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

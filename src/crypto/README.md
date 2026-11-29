@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath thường hữu ích cho các phép tính đại số, lattice, RSA và đường cong elliptic.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu PyCryptodome - Cài đặt](https://www.pycryptodome.org/src/installation)
 - [2] [Tài liệu SageMath - Hướng dẫn cài đặt](https://doc.sagemath.org/html/en/installation/)

@@ -386,7 +386,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **Tìm thêm các mục Autoruns như registry tại** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Các cơ chế duy trì sự tồn tại phổ biến của malware](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – Thực thi tự động khi khởi động hoặc đăng nhập: Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/)

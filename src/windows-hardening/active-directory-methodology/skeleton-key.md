@@ -49,7 +49,7 @@ Sau khi injection, xác thực bằng bất kỳ tài khoản miền nào nhưng
 
 Để biết thêm hướng dẫn tăng cường bảo vệ thông tin xác thực, hãy xem [các biện pháp bảo vệ thông tin xác thực của Windows](../stealing-credentials/credentials-protections.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Netwrix – Tấn công Skeleton Key trong Active Directory (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

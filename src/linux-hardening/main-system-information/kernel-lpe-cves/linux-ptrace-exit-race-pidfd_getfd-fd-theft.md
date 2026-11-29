@@ -83,7 +83,7 @@ Khi kiểm tra phần mềm Linux có đặc quyền, hãy tìm các tổ hợp 
 
 Khi kiểm tra kernel, hãy coi mọi đường xử lý thực hiện **cơ chế cấp quyền tương đương ptrace** trong lúc **task teardown** là có rủi ro cao, đặc biệt nếu thành công sẽ cấp quyền truy cập trực tiếp vào `task->files` hoặc các tài nguyên tiến trình đã được cấp quyền khác.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [CVE-2026-46333: Leo thang đặc quyền cục bộ lên root và tiết lộ thông tin xác thực trong đường xử lý ptrace của Linux Kernel (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [Thông báo bảo mật Qualys TXT](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

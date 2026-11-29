@@ -1309,7 +1309,7 @@ HALS_Object + 0x68  -> controlled_object
 3. Kiểm tra các register/bộ nhớ để xác minh nguồn gốc của `rdi` (đối tượng cơ sở) và `rax` (con trỏ vtable), đồng thời xem các offset trên có thể truy cập bằng dữ liệu được kiểm soát hay không.
 4. Dùng sơ đồ offset để heap-shape chuỗi **0x68 -> 0x0 -> 0x168** và biến lỗi nhầm kiểu thành một vụ chiếm quyền điều khiển luồng thực thi đáng tin cậy bên trong Mach service.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Mach Ports – Tài liệu Darling](https://docs.darlinghq.org/internals/macos-specifics/mach-ports.html)
 - [2] [Chèn mã trên macOS – knight.sc](https://knight.sc/malware/2019/03/15/code-injection-on-macos.html)

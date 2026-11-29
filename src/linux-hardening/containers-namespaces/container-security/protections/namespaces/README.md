@@ -128,7 +128,7 @@ Khi đọc các trang này, hãy ghi nhớ hai ý. Thứ nhất, mỗi namespace
 
 Quy tắc chính để đảm bảo tính di động rất đơn giản: **khái niệm** chia sẻ namespace của host là phổ biến giữa các runtime, nhưng **cú pháp** thì tùy runtime.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [namespaces(7) - trang hướng dẫn Linux](https://man7.org/linux/man-pages/man7/namespaces.7.html)
 - [2] [Open Container Initiative - namespace container Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)

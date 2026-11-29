@@ -243,7 +243,7 @@ Tiếp tục chuỗi Kerberos S4U trong [Resource-Based Constrained Delegation](
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [SpecterOps – Hãy nhớ sử dụng SOAP(y) – Hướng dẫn cho operator về thu thập AD bí mật bằng ADWS](https://specterops.io/blog/2025/07/25/make-sure-to-use-soapy-an-operators-guide-to-stealthy-ad-collection-using-adws/)
 - [2] [SoaPy trên GitHub](https://github.com/logangoins/soapy)

@@ -62,7 +62,7 @@ Content-Type: application/json
 
 [Cloud SSRF guide](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws) trình bày quy trình trao đổi token IMDSv2; route này phải cho phép yêu cầu `PUT` và chuyển tiếp cả hai metadata header.<sup>[[5]](#references)</sup> Cơ chế xử lý header pass-through chung của LiteLLM loại bỏ tiền tố `x-pass-` trước khi chuyển tiếp, vì vậy `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` và `x-pass-X-aws-ec2-metadata-token: <token>` có thể cung cấp các header đó.<sup>[[2]](#references)[[7]](#references)</sup> Proxy phải kết nối được với IMDS, phản hồi token phải vượt qua hop limit đã cấu hình và yêu cầu token không được chứa `X-Forwarded-For`.<sup>[[5]](#references)</sup> Biến thể riêng của gateway là **route tồn tại lâu dài do admin kiểm soát, kết hợp với chuyển tiếp request header**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Check Point Research — Khi LLM gateway gặp sự cố: Những phát hiện từ LiteLLM](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — Mất cảnh giác: Tấn công LiteLLM từ vượt qua xác thực đến chiếm quyền kiểm soát cloud](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

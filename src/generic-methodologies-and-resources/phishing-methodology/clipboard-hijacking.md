@@ -296,7 +296,7 @@ Telemetry gần đây của Red Canary cho thấy chỉ báo ổn định **khô
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Khắc phục Click: Ngăn chặn phương thức tấn công ClickFix](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [PoC Pastejacking – GitHub](https://github.com/dxa4481/Pastejacking)

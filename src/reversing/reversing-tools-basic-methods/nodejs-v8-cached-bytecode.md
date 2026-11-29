@@ -95,7 +95,7 @@ Ngoài ra, hãy nhận diện các closure gọi một hàm được lưu trữ 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Phá vỡ lớp bảo vệ: Deobfuscation tĩnh bytecode V8 đã biên dịch của JSCeal](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

@@ -177,7 +177,7 @@ Bạn cần BSDL của thiết bị để biết thứ tự bit của boundary r
 - Tránh bố trí test pad dễ tiếp cận; chôn test via, tháo/lắp điện trở để cô lập TAP, sử dụng đầu nối có định hướng hoặc đồ gá pogo-pin.
 - Khóa debug khi bật nguồn: đặt TAP sau một ROM sớm thực thi secure boot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn sử dụng OpenOCD – Lệnh và cấu hình JTAG](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Gỡ lỗi JTAG trên Espressif ESP32‑S3 (USB‑JTAG, cách dùng OpenOCD)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

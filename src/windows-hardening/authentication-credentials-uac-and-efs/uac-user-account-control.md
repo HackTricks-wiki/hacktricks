@@ -416,7 +416,7 @@ Một helper trên secure desktop có thể làm suy yếu UAC prompt nếu ngư
 
 Ring có 128 slot, mỗi slot dài 173 byte. Bộ đếm ghi và đọc nằm tại `0x414` và `0x418`; slot `N` nằm tại `0x41c + 173*N`. Đặt byte đầu tiên của slot thành `0` để chỉ dữ liệu plaintext, sao chép một Windows `INPUT` dài 40 byte ngay sau đó, rồi tăng bộ đếm ghi. Với administrator có integrity level trung bình đang thấy consent prompt, nhấn phím `Y` xuống rồi nhả có thể kích hoạt nút xác nhận UAC sau khi khởi chạy executable yêu cầu nâng quyền; thao tác này không thể trả lời credential prompt dành cho standard user. **Consent gate vẫn có tác dụng**: helper chỉ chuyển tiếp đầu vào sau khi người dùng chấp thuận prompt `InputEnabled` cho thời hạn ủy quyền hiện tại là 90 ngày. Chỉ có mapping cho phép đọc/ghi không chứng minh được rằng đầu vào đến được prompt; hãy so sánh bộ đếm đọc trước và sau một phép thử có kiểm soát. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Cách User Account Control hoạt động](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

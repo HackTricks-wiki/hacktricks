@@ -126,7 +126,7 @@ Quyền riêng tư và kiểm toán có thể cùng tồn tại:
 - [ ] Hồ sơ định danh, thuế, chế tài, nguồn tiền và hồ sơ tổ chức bắt buộc vẫn chính xác.
 - [ ] Đã thử thành công quy trình đầu cuối trên khoản nhỏ, bao gồm khôi phục và bằng chứng kiểm toán.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [BIP 352 — Thanh toán im lặng](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Địa chỉ hợp nhất](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

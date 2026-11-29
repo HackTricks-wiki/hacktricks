@@ -168,7 +168,7 @@ Nếu không, bạn có nguy cơ biến các sự cố ngẫu nhiên trong imple
 - Dùng chiến dịch hai giai đoạn hoặc theo từng mục tiêu để kiểm soát thời gian chạy.
 - Lặp lại cho đến khi mọi mutant bị loại bỏ hoặc được giải trình bằng comment và lý do.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Kiểm thử đột biến cho kỷ nguyên agentic](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Dùng kiểm thử đột biến để tìm lỗi mà test của bạn không phát hiện được (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

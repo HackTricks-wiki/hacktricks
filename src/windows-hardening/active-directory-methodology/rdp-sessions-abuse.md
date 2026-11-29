@@ -162,7 +162,7 @@ Xem các trang AD CS để tìm hiểu các cách lạm dụng tiếp theo:
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [SensePost - Từ mạng phẳng đến domain bị khóa chặt bằng mô hình phân tầng](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – Tùy chọn shadow-session của `mstsc`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

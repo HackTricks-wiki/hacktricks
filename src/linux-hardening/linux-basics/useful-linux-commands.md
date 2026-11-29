@@ -357,7 +357,7 @@ Thêm `--grep 'Invalid user' --case-sensitive` hoặc `-k` (chỉ thông báo ke
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [eBPFmon: Công cụ mới để khám phá và tương tác với các ứng dụng eBPF](https://redcanary.com/blog/linux-security/ebpfmon/)
 - [2] [Cách sử dụng lệnh journalctl để xem log Linux](https://www.hostinger.com/tutorials/journalctl-command)

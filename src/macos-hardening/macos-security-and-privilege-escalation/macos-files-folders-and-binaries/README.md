@@ -310,7 +310,7 @@ Trên các bản phát hành có metadata rủi ro CoreTypes cũ tại `/System/
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Apple - Hướng dẫn lập trình hệ thống tệp](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 - [2] [Apple - Hướng dẫn lập trình Bundle](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AboutBundles/AboutBundles.html)

@@ -590,7 +590,7 @@ Dùng `dbusmap --enable-probes` hoặc `busctl call` thủ công để xác nh�
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [USBCreator: leo thang đặc quyền qua D-Bus trong Ubuntu Desktop](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752: D-Bus service cho phép mọi người dùng không có đặc quyền cấu hình](https://github.com/PixlOne/logiops/issues/473)

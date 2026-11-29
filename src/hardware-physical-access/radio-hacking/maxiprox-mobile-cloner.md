@@ -77,7 +77,7 @@ Quy trình chuyển đổi này dựa trên loạt nghiên cứu “Let’s Clon
 | Không có tầm đọc | Pin hoặc dây nằm *trên* ăng-ten | Đi lại dây và giữ khoảng cách 2 cm quanh vòng ferrite |
 | Còi vẫn kêu | Công tắc được mắc vào dây dương thay vì dây âm | Chuyển công tắc ngắt sang ngắt đường **âm** của loa |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Clone một thiết bị clone – Phần 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

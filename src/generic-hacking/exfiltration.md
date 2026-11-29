@@ -632,7 +632,7 @@ wine exe2bat.exe nc.exe nc.txt
 
 Sau đó, sao chép và dán văn bản vào windows-shell; một tệp có tên nc.exe sẽ được tạo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Chuyển tệp sang Windows](https://chryzsh.gitbooks.io/pentestbook/content/transfering_files_to_windows.html)
 - [2] [Google Public DNS - DNS-over-HTTPS (DoH)](https://developers.google.com/speed/public-dns/docs/doh)

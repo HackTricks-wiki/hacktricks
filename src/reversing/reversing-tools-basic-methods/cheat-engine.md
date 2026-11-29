@@ -263,7 +263,7 @@ Tải các bản build từ trang chính thức hoặc compile source đã công
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ghi chú phát hành Cheat Engine 7.5](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [Bridge frida-ceserver dành cho mục tiêu từ xa](https://github.com/gmh5225/frida-ceserver)

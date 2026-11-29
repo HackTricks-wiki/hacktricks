@@ -254,7 +254,7 @@ Với judge open-weight có prompt template đã biết, [JudgeDeceiver](https:/
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [scikit-learn - Tiền xử lý dữ liệu](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - Điền các giá trị bị thiếu](https://scikit-learn.org/stable/modules/impute.html)

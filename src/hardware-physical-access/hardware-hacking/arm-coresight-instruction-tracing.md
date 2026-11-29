@@ -50,7 +50,7 @@ Hai thao tác độc lập trong firmware có thể làm dừng trace đang ho�
 
 Riêng biệt, firmware có thể remap pad SWO sang một peripheral khác. Trong ví dụ, thiết lập alternate-function của GPIO đã chuyển PB3 sang I2C2 SDA, vì vậy không cài đặt bộ giải mã nào có thể khôi phục trace trên dây đó. Tìm phần khởi tạo GPIO liên quan trong firmware, sau đó thay các vị trí gọi nó bằng các Thumb NOP có kích thước tương ứng (`0xBF00` cho mỗi halfword) hoặc halt core và khôi phục cấu hình pin tương thích với trace thông qua SWD. Cả hai cách đều có thể vô hiệu hóa peripheral bị thay thế; thao tác khôi phục lúc runtime cũng có thể bị firmware ghi đè lần nữa. Khi khôi phục pin lúc runtime, hãy đặt bộ chia SWO theo HCLK hiện tại.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Theo dõi lệnh: ARM tracing trực tiếp với ETM, ITM và TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: Cấu hình STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

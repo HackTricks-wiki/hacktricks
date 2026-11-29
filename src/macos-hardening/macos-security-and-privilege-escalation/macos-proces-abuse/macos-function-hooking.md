@@ -411,7 +411,7 @@ static void customConstructor(int argc, const char **argv) {
 }
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Method Swizzling - NSHipster](https://nshipster.com/method-swizzling/)
 - [2] [facebook/fishhook: Thư viện đơn giản hóa quy trình liên kết lại động các symbol trong tệp nhị phân Mach-O](https://github.com/facebook/fishhook)

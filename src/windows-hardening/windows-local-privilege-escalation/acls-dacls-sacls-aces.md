@@ -145,7 +145,7 @@ Tóm lại, ACL và ACE giúp xác định quyền kiểm soát truy cập chín
 | 30          | Generic Write                      | Tất cả những gì cần thiết để ghi vào tệp   |
 | 31          | Generic Read                       | Tất cả những gì cần thiết để đọc tệp       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Cách hệ thống sử dụng ACL - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL và ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

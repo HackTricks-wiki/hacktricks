@@ -32,7 +32,7 @@ Dù vậy, Visual Studio không phải là công cụ tốt nhất để phân t
 
 Bạn nên **mở** tệp bằng **IDA** hoặc **Radare** để kiểm tra **chuyên sâu**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Framework Volatility](https://github.com/volatilityfoundation/volatility)
 - [2] [Cách sử dụng Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

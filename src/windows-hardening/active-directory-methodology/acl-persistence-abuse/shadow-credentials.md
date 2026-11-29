@@ -61,7 +61,7 @@ ADWS có thể thực hiện thao tác ghi key credential khi LDAP trực tiếp
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Shadow Credentials: Lạm dụng ánh xạ tài khoản Key Trust để chiếm quyền tài khoản](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - Công cụ chiếm quyền tài khoản AD bằng cách thao túng msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

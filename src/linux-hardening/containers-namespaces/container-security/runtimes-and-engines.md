@@ -113,7 +113,7 @@ Bài học then chốt không nằm ở cách triển khai chính xác của exp
 
 Các CVE runtime gần đây như `CVE-2024-21626` trong `runc`, các race condition khi mount của BuildKit và lỗi phân tích cú pháp của containerd càng củng cố điểm này. Phiên bản runtime và mức độ vá lỗi là một phần của ranh giới bảo mật, chứ không chỉ là chi tiết bảo trì.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Thoát khỏi Docker thông qua runC – Giải thích CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

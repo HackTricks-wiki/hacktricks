@@ -293,7 +293,7 @@ else:
     print("failed to solve")
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn Z3Py kèm ví dụ (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Hướng dẫn Z3 - Lý thuyết Bit-Vector (Microsoft z3guide)](https://microsoft.github.io/z3guide/)

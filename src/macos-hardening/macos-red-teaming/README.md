@@ -274,7 +274,7 @@ Khi tải xuống một tệp trong Safari, nếu đó là tệp "an toàn", t�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Đi hái táo: Red Teaming môi trường MacOS năm 2021 - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Giới thiệu MacHound: Giải pháp cho các cuộc tấn công dựa trên Active Directory trên macOS](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

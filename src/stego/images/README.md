@@ -301,7 +301,7 @@ Repo: https://github.com/dhsdshdhk/stegpy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Flagvent 2025 (Medium) — pink, Danh sách mong ước của Santa, Metadata Giáng sinh, Nhiễu được ghi lại](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [Bài viết hướng dẫn HackVent 2024 — Twisted Colors](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

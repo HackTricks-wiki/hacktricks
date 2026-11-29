@@ -186,7 +186,7 @@ log stream --predicate 'subsystem == "com.apple.networkextension"' --style syslo
 3. Đăng ký bộ lọc nội dung Network Extension của riêng bạn bằng Objective-C/Swift theo cách lập trình.  
    Mã PoC rootless tối thiểu chuyển tiếp các gói tin đến một socket cục bộ có trong mã nguồn **LuLu** của Patrick Wardle.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [DEF CON 26 - Patrick Wardle - Fire & Ice: Tạo dựng và phá vỡ firewall macOS](https://www.youtube.com/watch?v=UlT5KFTMn2k)
 - [2] [Lỗ hổng bypass bộ lọc nội dung web của Apple cho phép truy cập không hạn chế vào nội dung bị chặn (CVE-2024-44206) - Nosebeard Labs](https://nosebeard.co/advisories/nbl-001.html)

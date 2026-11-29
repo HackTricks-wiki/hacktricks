@@ -346,7 +346,7 @@ Với API listener cấp thấp hiện đại trên macOS 26+, `xpc_listener_set
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tìm hiểu khai thác XPC - Phần 2: Đừng tin PID!](https://wojciechregula.blog/post/learn-xpc-exploitation-part-2-say-no-to-the-pid/)
 - [2] [Đừng tin PID! Những câu chuyện về một lỗi logic đơn giản và cách tìm ra nó - Samuel Groß (WarCon 2018)](https://saelo.github.io/presentations/warcon18_dont_trust_the_pid.pdf)

@@ -451,7 +451,7 @@ Tính năng này đặc biệt hữu ích để ngăn một số dạng lỗ h�
 - `guarded_close_np`: Đóng file descriptor
 - `change_fdguard_np`: Thay đổi các cờ guard trên descriptor (thậm chí xóa bỏ cơ chế bảo vệ guard)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [POSIX.1-2024 — Định nghĩa cơ sở, Ch. 4 (Quyền truy cập file, Bảo vệ thư mục, Phân giải pathname)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` trang man](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

@@ -183,7 +183,7 @@ Việc abuse không phải là hardlink thay đổi quyền. Abuse nằm ở s�
 - Giám sát `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` và các file SUID bất thường.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Kiểm tra các file SUID được hardlink và điều tra các wrapper SUID tùy chỉnh nằm ngoài những đường dẫn hệ thống tiêu chuẩn.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [ld.so(8) — Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man1/strace.1.html)

@@ -143,7 +143,7 @@ Tìm hiểu thêm về Gatekeeper, quarantine và các thay đổi về provenan
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [xpn – DirtyNIB (bài viết gốc với ví dụ về Pages)](https://blog.xpnsec.com/dirtynib/)
 - [2] [Sector7 – Đưa process injection vào tầm nhìn: khai thác mọi ứng dụng macOS bằng nib file (ngày 5 tháng 4 năm 2024)](https://sector7.computest.nl/post/2024-04-bringing-process-injection-into-view-exploiting-all-macos-apps-using-nib-files/)

@@ -224,7 +224,7 @@ f.write(all_bytes)
 f.close()
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Wiki TLS của Wireshark](https://wiki.wireshark.org/TLS)
 - [2] [Giải mã và phân tích lưu lượng HTTP/3 trong Wireshark](https://blog.elmo.sg/posts/parsing-decrypted-quic-traffic-in-wireshark/)

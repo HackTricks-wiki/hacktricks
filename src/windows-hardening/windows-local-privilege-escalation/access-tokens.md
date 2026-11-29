@@ -175,7 +175,7 @@ Xem [**tất cả các đặc quyền token có thể có và một số định
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tìm hiểu và lạm dụng Access Token — Phần II](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962)
 - [2] [Lạm dụng token Windows để xâm phạm Active Directory mà không đụng đến LSASS](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)

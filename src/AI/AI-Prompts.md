@@ -899,7 +899,7 @@ Cách trích xuất thường gặp:
 - Cân nhắc đệm / chuẩn hóa độ trễ và báo cáo token; lưu ý rằng các biện pháp chống rò rỉ qua thời gian thường nhiễu và tốn kém.
 - Nhà cung cấp nên ràng buộc các hiện vật suy luận bằng mật mã với tài khoản, phiên, model, yêu cầu và ngữ cảnh transcript để từ chối phát lại chéo ngữ cảnh.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 - [1] [Cấu hình AI agent giờ chính là payload: Cách kẻ tấn công nhắm vào developer agent harness](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Kỹ thuật prompt injection dành cho kẻ tấn công: Khai thác GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Thực thi mã từ xa qua prompt injection trong GitHub Copilot](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

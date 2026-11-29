@@ -129,7 +129,7 @@ Trước khi xử lý giá trị đáng kể, hoạt động xuyên biên giới
 
 Để tìm hiểu Bitcoin Silent Payments, Zcash được che chắn hoàn toàn, GNU Taler, e-cash Chaumian liên kết liên bang và BOLT 12, hãy tiếp tục đến [Các giao thức thanh toán bảo vệ quyền riêng tư](privacy-preserving-payment-protocols.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bitcoin.org — Bảo vệ quyền riêng tư của bạn](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Tính năng quyền riêng tư](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

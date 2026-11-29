@@ -46,7 +46,7 @@ Thay đổi đối với Chính sách Cookie này
 
 Nếu có câu hỏi hoặc thắc mắc về Chính sách Cookie này, vui lòng liên hệ với chúng tôi qua địa chỉ [support@hacktricks.xyz](mailto:support@hacktricks.xyz).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [GitBook — Xác thực khách truy cập: cookie](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

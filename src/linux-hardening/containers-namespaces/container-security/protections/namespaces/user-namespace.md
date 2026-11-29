@@ -133,7 +133,7 @@ cat /proc/self/setgroups 2>/dev/null   # GID-mapping restrictions for unprivileg
 
 Nếu workload chạy với UID 0 và mapping cho thấy UID này tương ứng gần như với root trên host, bạn nên đánh giá các quyền khác của container một cách nghiêm ngặt hơn nhiều.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [`user_namespaces(7)` - trang hướng dẫn Linux](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
 - [2] [Tài liệu Docker - Cô lập container bằng user namespace](https://docs.docker.com/engine/security/userns-remap/)

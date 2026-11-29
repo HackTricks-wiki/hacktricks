@@ -251,7 +251,7 @@ Lưu ý vận hành: cloud backend có thể exfiltrate session cookie/PII nếu
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tích hợp Burp MCP + Codex CLI và cách khắc phục handshake của Caddy](https://pentestbook.six2dez.com/others/burp)
 - [2] [BApp Burp MCP Server](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

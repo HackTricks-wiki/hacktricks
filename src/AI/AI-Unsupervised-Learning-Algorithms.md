@@ -545,7 +545,7 @@ evaluate_print("Ensemble", y_test, anomaly_scores)
 
 </details>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [HDBSCAN – Phân cụm phân cấp dựa trên mật độ](https://github.com/scikit-learn-contrib/hdbscan)
 - [2] Chen, X. *et al.* “Tính dễ bị tổn thương của phương pháp phát hiện bất thường không giám sát trước hành vi đầu độc dữ liệu.” *IEEE Symposium on Security and Privacy*, 2024.

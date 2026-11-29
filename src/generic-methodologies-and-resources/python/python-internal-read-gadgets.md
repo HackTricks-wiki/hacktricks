@@ -119,7 +119,7 @@ Các biến môi trường thường là những bí mật duy nhất cần có 
 
 Các CTF gần đây và nghiên cứu pyjail cho thấy có những chuỗi đọc đáng tin cậy chỉ cần truy cập thuộc tính và liệt kê subclass. Các danh sách do cộng đồng duy trì như [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker) tập hợp hàng trăm gadget tối giản mà bạn có thể kết hợp để đi từ các đối tượng đến `__globals__`, `sys.modules` và cuối cùng là dữ liệu nhạy cảm.<sup>[[2]](#references)</sup> Nên tìm kiếm dựa trên **thuộc tính/tên** thay vì chỉ số subclass thô, vì vị trí của `os._wrap_close`, `FileLoader`, `warnings.catch_warnings`, v.v. thay đổi giữa các phiên bản Python và tùy theo các thư viện được import thêm.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu về ký mã hóa của Django](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – wiki gadget cho sandbox Python](https://github.com/jailctf/pyjailbreaker)

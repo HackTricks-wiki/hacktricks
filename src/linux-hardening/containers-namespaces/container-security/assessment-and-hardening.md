@@ -155,7 +155,7 @@ find / -maxdepth 3 \( -name docker.sock -o -name containerd.sock -o -name crio.s
 - Các mount đáng ngờ và socket runtime thường giúp gây tác động nhanh hơn bất kỳ kernel exploit nào.
 - Sự kết hợp giữa cấu hình runtime yếu và giới hạn tài nguyên yếu thường cho thấy môi trường container nhìn chung dễ dãi, thay vì chỉ có một sai sót riêng lẻ.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Các tiêu chuẩn bảo mật Pod của Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Thông báo bảo mật Docker: Nhiều lỗ hổng trong runc, BuildKit và Moby](https://docs.docker.com/security/security-announcements/)

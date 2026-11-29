@@ -117,7 +117,7 @@ Ghi chú:
 - Kernel Driver Blocklist (HVCI/CI), DeviceGuard và các quy tắc Attack Surface Reduction có thể ngăn các driver dễ bị tấn công được load.
 - EDR có thể theo dõi các chuỗi IOCTL đáng ngờ dùng để thực hiện arbitrary read/write và các lần hoán đổi token.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [HTB Reaper: Lỗi leak format string + stack BOF → VirtualAlloc ROP (RCE) và đánh cắp kernel token](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
 - [2] [FuzzySecurity – Windows Kernel ExploitDev (ví dụ đánh cắp token)](https://www.fuzzysecurity.com/tutorials/expDev/17.html)

@@ -1067,7 +1067,7 @@ int main() {
 > [!TIP]
 > Các phiên bản macOS mới hơn cũng tách việc lạm dụng desktop session giữa **Input Monitoring** (`kTCCServiceListenEvent`) và **synthetic input** (`kTCCServicePostEvent`). Nếu bạn cần keylogging, chụp màn hình hoặc injection sự kiện thô thay vì tự động hóa AXUIElement, hãy xem [macOS Input Monitoring, Screen Capture & Accessibility Abuse](../macos-input-monitoring-screen-capture-accessibility.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Cisco Talos - Cách nhiều lỗ hổng trong các ứng dụng Microsoft dành cho macOS mở đường cho việc đánh cắp quyền](https://blog.talosintelligence.com/how-multiple-vulnerabilities-in-microsoft-apps-for-macos-pave-the-way-to-stealing-permissions/)
 - [2] [CoreLocationCLI](https://github.com/fulldecent/corelocationcli)

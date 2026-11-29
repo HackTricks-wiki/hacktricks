@@ -185,7 +185,7 @@ Sau khi được khắc phục, **cả hai** loại ràng buộc — tích hợp
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Objective by the Sea #OBTS v6.0 Ngày 2 (Phát trực tiếp)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: Vượt qua Launch Constraints trên macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

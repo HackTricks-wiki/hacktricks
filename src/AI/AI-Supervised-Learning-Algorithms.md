@@ -1009,7 +1009,7 @@ Các phương pháp ensemble như thế này minh họa nguyên lý *"kết hợ
 
 Các phương pháp tiếp cận neural network được mô tả trong [trang deep-learning](AI-Deep-Learning.md) có thể bổ trợ cho những mô hình cổ điển này trong việc phát hiện xâm nhập khi tập dữ liệu và ngân sách tính toán đủ đáp ứng độ phức tạp tăng thêm.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [AI và Machine Learning trong an ninh mạng - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Giải thích về Linear Regression - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

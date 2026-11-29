@@ -110,7 +110,7 @@ Mô hình hoàn chỉnh của bạn sẽ trông tương tự như sau. Đây là
 
 Microsoft Threat Modeling Tool là công cụ có thể tải xuống miễn phí để phân tích thiết kế phần mềm. Quy trình làm việc của công cụ tạo sơ đồ, xác định mối đe dọa và hỗ trợ giảm thiểu cũng như xác thực bằng phương pháp STRIDE.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu hướng dẫn nhanh về mô hình hóa mối đe dọa](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Mô hình hóa mối đe dọa - Tiêu chuẩn thực hiện Penetration Testing](https://www.pentest-standard.org/index.php/Threat_Modeling)

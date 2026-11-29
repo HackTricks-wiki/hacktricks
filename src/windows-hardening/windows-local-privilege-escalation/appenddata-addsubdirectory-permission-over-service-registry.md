@@ -109,7 +109,7 @@ Primitive này **không chỉ thuộc về lịch sử**. Vào **tháng 1 năm 2
 
 Vì vậy, bài học hiện đại mang tính tổng quát là: bất cứ khi nào một principal có đặc quyền thấp có quyền **`CreateSubKey`** trên **`HKLM\SYSTEM\CurrentControlSet\Services\<service>`**, hãy kiểm tra xem chỉ cần một khóa con **`Performance`** có đủ hay không trước khi bỏ qua phát hiện này.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft Learn - Tạo khóa Performance của ứng dụng](https://learn.microsoft.com/en-us/windows/win32/perfctrs/creating-the-applications-performance-key)
 - [2] [BirkeP - Lỗ hổng nâng cao đặc quyền trong Active Directory Domain Services (CVE-2025-21293)](https://birkep.github.io/posts/Windows-LPE/)

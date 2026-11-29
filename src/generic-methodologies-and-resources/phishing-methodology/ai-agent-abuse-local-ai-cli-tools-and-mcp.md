@@ -151,7 +151,7 @@ Với một hoạt động kiểm thử bắt đầu từ MCP endpoint từ xa c
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Thu hút sự chú ý: Cách các đối thủ đang lạm dụng công cụ AI CLI (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Model Context Protocol (MCP)](https://modelcontextprotocol.io)

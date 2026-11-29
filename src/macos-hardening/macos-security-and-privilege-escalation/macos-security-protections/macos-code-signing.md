@@ -408,7 +408,7 @@ struct cs_blob {
 };
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [XNU — `osfmk/kern/cs_blobs.h` (`CodeDirectory`, cờ `CS_*`, các giá trị magic của blob)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
 - [2] [XNU — `bsd/kern/ubc_subr.c` (xử lý `cs_blob` và xác thực chữ ký)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/ubc_subr.c)

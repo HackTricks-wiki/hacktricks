@@ -175,7 +175,7 @@ Với bằng chứng nhạy cảm, luôn làm việc trên **bản sao** và lư
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Khai thác aCropalypse: Khôi phục các tệp PNG bị cắt cụt](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Payload PHP tồn tại dai dẳng trong PNG: Cách chèn mã PHP vào ảnh và giữ nguyên mã trong đó](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

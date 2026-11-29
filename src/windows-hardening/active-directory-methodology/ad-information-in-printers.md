@@ -138,7 +138,7 @@ Chỉ sử dụng kết quả để xác thực các tài sản được ủy qu
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Chỉ là một chiếc máy in… Điều tệ nhất có thể xảy ra là gì?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Máy in đa chức năng Xerox Versalink C7025: Các lỗ hổng tấn công Pass-Back (Đã khắc phục)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

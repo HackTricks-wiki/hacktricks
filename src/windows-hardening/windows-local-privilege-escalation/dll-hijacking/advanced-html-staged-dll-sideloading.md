@@ -117,7 +117,7 @@ Vì Rclone được sử dụng rộng rãi trong các quy trình sao lưu hợp
 - Theo dõi **redirect C2** chỉ trả payload cho các chuỗi `User-Agent` chính xác và trong các trường hợp khác thì chuyển hướng đến các domain tin tức/sức khỏe hợp pháp.
 - Giám sát **binary Rclone** xuất hiện bên ngoài các vị trí do bộ phận IT quản lý, các file `rclone.conf` mới hoặc các job đồng bộ lấy dữ liệu từ thư mục staging như `C:\Users\Public`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ashen Lepus có liên hệ với Hamas nhắm vào các cơ quan ngoại giao Trung Đông bằng bộ malware AshTag mới](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Ẩn giữa các thẻ: Những hiểu biết về kỹ thuật né tránh trong HTML smuggling](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

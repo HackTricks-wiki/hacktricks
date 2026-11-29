@@ -141,7 +141,7 @@ T
 
 - **Bug**: Nếu **process tạo persistence thoát ngay sau đó**, daemon cố gắng **lấy thông tin** về process đó nhưng **thất bại**, và **không thể gửi sự kiện** cho biết một mục mới đang được persist.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [OBTS v6.0: "Giải mã (& Bypass) Background Task Management của macOS" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Công cụ mới dành cho nhà phát triển: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

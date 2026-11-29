@@ -587,7 +587,7 @@ Xem [macOS FS Tricks](macos-fs-tricks/README.md#avoid-quarantine-xattrs-tricks) 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bảo mật nền tảng Apple: Về nội dung bảo mật của macOS Sonoma 14.4 (bao gồm CVE-2024-27853)](https://support.apple.com/en-us/HT214084)
 - [2] [Eclectic Light: Cách macOS hiện theo dõi nguồn gốc của ứng dụng](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)

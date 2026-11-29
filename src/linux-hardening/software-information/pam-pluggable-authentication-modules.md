@@ -211,7 +211,7 @@ authselect apply-changes
 Các báo cáo gần đây năm 2025 về backdoor Linux **Plague** cho thấy cùng ý tưởng cốt lõi được phát triển thêm: một thành phần PAM độc hại với **mật khẩu bypass tĩnh**, cùng với việc dọn các biến môi trường liên quan đến SSH và lịch sử shell (`HISTFILE=/dev/null`) nhằm giảm dấu vết phiên sau khi đăng nhập.<sup>[[3]](#references)</sup> Đây là một mẫu hữu ích để săn tìm, vì logic của backdoor có thể nằm trong PAM, trong khi các artifact ẩn chỉ xuất hiện **sau khi** xác thực thành công.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [pam.conf(5) / pam.d(5) - Tài liệu Linux-PAM](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [Sổ tay của Covert Operator: Xâm nhập các mạng viễn thông toàn cầu - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

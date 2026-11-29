@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME cũng có thể ghi vào bộ nhớ thiết bị bằng `path=/sdcard/ram.lime`, nhưng việc này làm thay đổi bộ nhớ của thiết bị và cần đủ dung lượng trống. Ghi lại tác động phụ đó và hash image đã thu thập.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [NIST SP 800-101 Rev. 1 - Hướng dẫn về pháp chứng thiết bị di động](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Tấn công Smudge trên màn hình cảm ứng điện thoại thông minh](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

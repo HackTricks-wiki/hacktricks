@@ -383,7 +383,7 @@ Không liệt kê được các service không có nghĩa là không thể truy 
 
 Nếu ACL của service cấp cho nhóm này quyền thay đổi/start, hãy trỏ service đến một lệnh tùy ý, khởi động service dưới danh nghĩa `LocalSystem`, rồi khôi phục `binPath` ban đầu. Nếu quyền kiểm soát service bị hạn chế, hãy chuyển sang các kỹ thuật `Backup Operators` ở trên để sao chép `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [ired.team – Tài khoản đặc quyền và quyền Token](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Lạm dụng SeLoadDriverPrivilege để leo thang đặc quyền](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

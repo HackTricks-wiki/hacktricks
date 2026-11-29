@@ -120,7 +120,7 @@ Giả lập firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) là n�
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : Danh sách này bao quát các chủ đề liên quan đến bảo mật Electron.js.
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : Thông tin về các chương trình BB
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn kiểm thử bảo mật web OWASP](https://owasp.org/www-project-web-security-testing-guide/)
 

@@ -99,7 +99,7 @@ Các công cụ thường dùng trong bài viết công khai:<sup>[[1]](#referen
 - Rà soát các cơ hội coercion như trigger kiểu **EFSRPC / PetitPotam**<sup>[[1]](#references)</sup>
 - Bật SMB signing khi có thể; Synacktiv lưu ý rằng biện pháp này đã chặn relay của họ trên Windows 11 24H2<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Synacktiv - Vượt qua các biện pháp giảm thiểu reflection xác thực Windows để lấy shell SYSTEM - Phần 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Cấu hình các port SMB thay thế cho Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

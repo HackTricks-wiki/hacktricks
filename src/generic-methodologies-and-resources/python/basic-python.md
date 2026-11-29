@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` **không an toàn**; tuyệt đối không unpickle byte do kẻ tấn công kiểm soát.
 - Để tìm hiểu sâu hơn về các thủ thuật tấn công, hãy xem [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) và [Python deserializations](../../pentesting-web/deserialization/README.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu Python tarfile](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – Bộ lọc cho tarfile.extractall()](https://peps.python.org/pep-0706/)

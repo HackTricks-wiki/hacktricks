@@ -101,7 +101,7 @@ Các công cụ giải mã trực tuyến:
 - Công cụ trên trình duyệt `dtmf-detect`.<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, công cụ giải mã tệp âm thanh ngoại tuyến.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Flagvent 2025 (Medium) — pink, Santa’s Wishlist, Christmas Metadata, Captured Noise](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

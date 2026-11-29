@@ -328,7 +328,7 @@ Với mỗi lab, hãy ghi lại:
 
 Bài thực hành chưa hoàn tất cho đến khi detection được chạy lại sau khi áp dụng biện pháp giảm thiểu và mọi tài nguyên của lab đã được gỡ bỏ.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [MITRE ATT&CK — Multi-hop Proxy (T1090.003)](https://attack.mitre.org/techniques/T1090/003/)
 - [2] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)

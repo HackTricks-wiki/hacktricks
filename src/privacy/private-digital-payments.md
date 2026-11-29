@@ -108,7 +108,7 @@ Một hoạt động cần kín đáo với bên ngoài nhưng phải có thể 
 - [ ] Không có hành vi né ngưỡng, giao dịch với bên bị cấm, sử dụng người chuyển tiền hộ, thông tin xác thực bị đánh cắp hoặc danh tính của bên thứ ba.
 - [ ] Hóa đơn, phê duyệt, hồ sơ thuế và thông tin khôi phục bắt buộc được mã hóa và kiểm soát truy cập.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [US CFPB — Yêu cầu cung cấp thông tin về việc thu thập, sử dụng và kiếm tiền từ dữ liệu thanh toán của người tiêu dùng và dữ liệu tài chính cá nhân khác](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [European Central Bank — Nghiên cứu về thái độ thanh toán của người tiêu dùng trong khu vực đồng euro (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

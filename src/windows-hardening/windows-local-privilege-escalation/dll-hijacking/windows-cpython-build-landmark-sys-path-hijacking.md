@@ -92,7 +92,7 @@ Get-ChildItem C:\Lib -Recurse -File -ErrorAction SilentlyContinue |
 
 Bản sửa upstream loại bỏ fallback `VPATH\Modules\Setup.local` và dùng `pybuilddir.txt` làm chỉ dấu duy nhất cho build tree. Ưu tiên dùng bản build cố định hoặc bản cài đặt theo từng người dùng được quản lý bằng Python install manager hiện tại. Nếu tạm thời chưa thể nâng cấp, hãy bảo vệ thư mục tổ tiên đã phân giải và tạo trước `Modules` với ACL hạn chế; các tệp `._pth` được kiểm soát hoặc `PYTHONHOME` cũng có thể thay đổi cơ chế tìm kiếm, nhưng cần kiểm tra tính tương thích của ứng dụng.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bishop Fox - CVE-2026-12003: Chiếm quyền đường dẫn tìm kiếm Windows CPython và leo thang đặc quyền cục bộ](https://bishopfox.com/blog/python-software-foundation-python-3-11-0a3-to-3-15-0b2)
 - [2] [Sự cố CPython #151544 - Có thể bật đường dẫn tìm kiếm trong cây mã nguồn mà không cần sửa đổi thư mục cài đặt](https://github.com/python/cpython/issues/151544)

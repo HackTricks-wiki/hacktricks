@@ -244,7 +244,7 @@ Sử dụng `display()` cho dữ liệu đầu vào không đáng tin cậy và 
 * **Không cho phép các thẻ `<py-script>` / `<script type="py">` do người dùng cung cấp** – làm sạch HTML trên máy chủ trước khi gửi lại cho người dùng khác.
 * **Cô lập worker** – nếu không cần truy cập DOM đồng bộ từ worker, hãy bật cờ `sync_main_only` để tránh `SharedArrayBuffer` và các yêu cầu về header CORS liên quan.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [Tài liệu Built-ins của PyScript – `display` & `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

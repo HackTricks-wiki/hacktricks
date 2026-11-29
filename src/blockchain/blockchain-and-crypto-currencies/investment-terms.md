@@ -65,7 +65,7 @@ Người mua quyền chọn nhận được quyền, chứ không phải nghĩa 
 * **Hợp đồng tương lai:** Lãi hoặc lỗ dựa trên chênh lệch giữa giá thị trường khi đáo hạn và giá đã thỏa thuận trong hợp đồng.
 * **Quyền chọn:** Người mua có lãi khi thị trường biến động theo hướng có lợi và vượt qua giá thực hiện một mức lớn hơn khoản phí đã trả. Người bán có lãi bằng cách giữ khoản phí nếu quyền chọn không được thực hiện.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [CFTC - Mục đích kinh tế của thị trường hợp đồng tương lai](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Những điều cơ bản về thị trường hợp đồng tương lai](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

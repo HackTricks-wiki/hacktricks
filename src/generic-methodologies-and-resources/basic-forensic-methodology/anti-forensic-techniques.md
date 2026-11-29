@@ -335,7 +335,7 @@ Hãy kiểm tra tính tương thích của script trước khi phụ thuộc và
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Sophos X-Ops – AuKill: Driver dễ bị tấn công được vũ khí hóa để vô hiệu hóa EDR (tháng 3 năm 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Vá EtwEventWrite để ẩn mình: Phát hiện và săn tìm (tháng 6 năm 2024)](https://redcanary.com/blog/etw-patching-detection)

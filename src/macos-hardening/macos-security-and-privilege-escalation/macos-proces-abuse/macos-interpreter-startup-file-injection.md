@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix và nhiều bản phát hành Elixir cuối cùng đều kh
 
 Không giống hầu hết các kỹ thuật dựa trên tệp, payload `-eval` không cần tệp do attacker kiểm soát. Một wrapper đáng tin cậy nên xóa cả ba biến cờ Erlang (và `ELIXIR_ERL_OPTIONS` đối với Elixir) trước khi khởi chạy runtime; đừng cố tạo allowlist cho từng cờ VM trừ khi đã hiểu rõ parser và thứ tự xử lý.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tệp cấu hình PHP](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

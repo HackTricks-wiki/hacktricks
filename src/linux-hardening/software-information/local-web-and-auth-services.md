@@ -142,6 +142,6 @@ Người dùng trên máy có thể truy cập trình giả lập tương thích
 
 Một secret được lưu trữ chỉ hữu ích cho việc leo thang đặc quyền cục bộ nếu danh tính API hiện tại có thể truy xuất nó và một tài khoản riêng có đặc quyền cao hơn chấp nhận thông tin xác thực khôi phục được. Blob cục bộ đã mã hóa cũng cần có quyền đọc tệp, khóa KMS tương ứng có thể sử dụng, thuật toán phù hợp và quyền giải mã thực tế. Với [khóa KMS bất đối xứng](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html), yêu cầu giải mã phải chỉ định thuật toán đã dùng để mã hóa blob. Khi tự động kiểm kê máy chủ, chỉ thu thập bằng chứng về tiến trình, listener, đường dẫn cấu hình và quyền tệp; không yêu cầu hoặc in giá trị secret hay plaintext đã giải mã trong quá trình kiểm kê thông thường.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [VulnCheck - CWP2Shell: Trang đăng nhập không bao giờ từ chối](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

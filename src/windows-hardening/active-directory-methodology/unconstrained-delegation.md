@@ -197,7 +197,7 @@ Ghi chú và yêu cầu:
 - Giới hạn các lần đăng nhập DA/Admin vào những service cụ thể
 - Đặt "Account is sensitive and cannot be delegated" cho các tài khoản có đặc quyền.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [HTB: Delegate — Thông tin đăng nhập SYSVOL → Kerberoast có mục tiêu → Unconstrained Delegation → DCSync để lên DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

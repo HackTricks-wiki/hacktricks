@@ -426,7 +426,7 @@ Sau khi thu thập thông tin capability thô, bước tiếp theo là diễn gi
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [capabilities(7) - Trang hướng dẫn sử dụng Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - Cấu hình container Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

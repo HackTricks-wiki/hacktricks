@@ -122,7 +122,7 @@ FIM trong container thường bỏ sót đường dẫn ghi thực tế. Với D
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Giám sát tính toàn vẹn file bằng osquery](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Tracing Linux: Trường hợp sử dụng giám sát tính toàn vẹn file (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

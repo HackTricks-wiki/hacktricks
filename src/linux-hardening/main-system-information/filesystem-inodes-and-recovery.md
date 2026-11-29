@@ -203,7 +203,7 @@ Hãy xem thứ tự là manh mối, không phải bằng chứng. Các thao tác
 - Hạn chế quyền truy cập vào `/proc/<pid>/fd`; việc tham chiếu các liên kết này chịu sự kiểm soát của các bước kiểm tra quyền truy cập ptrace và quyền đối với tệp.<sup>[[6]](#references)</sup> Khi có thể, hãy hạn chế metadata tiến trình nói chung và việc kiểm tra chéo giữa các người dùng.
 - Giám sát các điểm mount có thể ghi, hardlink bất thường trỏ đến tệp có đặc quyền và các tệp nhạy cảm đã bị xóa nhưng vẫn đang mở.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [mount(8) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/debugfs.8.html)

@@ -68,7 +68,7 @@ signtool.exe sign /f C:\tmp\rick.pfx C:\tmp\Ethereal\rick.msi
 
 Kẻ tấn công sau đó đặt package đã ký vào `D:\DEV\MSIs` và chờ workflow/người dùng có đặc quyền thực thi nó. Hãy giữ nguyên điều kiện tiên quyết này khi áp dụng kỹ thuật: nếu không có đường dẫn cài đặt nâng quyền, policy không an toàn như `AlwaysInstallElevated` hoặc nạn nhân có đặc quyền, package này chỉ thực thi với quyền của người dùng hiện tại.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hack The Box - Ethereal: Tạo MSI độc hại và chiếm quyền root - Blog của 0xRick](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Giới thiệu nhanh: Tạo trình cài đặt MSI bằng WiX - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))

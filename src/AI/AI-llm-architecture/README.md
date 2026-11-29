@@ -109,7 +109,7 @@ Bạn nên bắt đầu bằng cách đọc bài viết này để nắm một s
 7.2.-fine-tuning-to-follow-instructions.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Build a Large Language Model (From Scratch) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 

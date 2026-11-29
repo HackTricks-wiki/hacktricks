@@ -162,7 +162,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Top 10 bảo mật Machine Learning của OWASP](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google — Framework AI bảo mật (SAIF)](https://saif.google/)

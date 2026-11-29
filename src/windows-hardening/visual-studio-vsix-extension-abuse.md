@@ -79,7 +79,7 @@ VS Code sử dụng extension host và manifest khác. Để xem cách một wri
 
 Một kiểu tấn công khác khi tải project có thể thực thi một [MSBuild `GetFrameworkPaths` target](visual-studio-project-msbuild-execution.md) độc hại mà không cần cài VSIX.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [MDSec - Các extension của Visual Studio được xem xét lại](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - Giới thiệu về VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

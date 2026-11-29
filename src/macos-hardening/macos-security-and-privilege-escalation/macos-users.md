@@ -33,7 +33,7 @@ Thông tin xác minh mật khẩu tài khoản cục bộ và quy trình trích 
 
 macOS cũng hỗ trợ các tài khoản ứng dụng từ nhà cung cấp bên ngoài. Daemon `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) làm trung gian cho dữ liệu của Accounts framework; có thể tìm thấy các authentication plug-in trong `/System/Library/Accounts/Authentication/`. Đây là các tài khoản ứng dụng/dịch vụ, không nhất thiết là các danh tính có thể đăng nhập tại cửa sổ đăng nhập macOS. `accountsd` cũng đọc các loại tài khoản đã biết từ `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Apple Developer — Payload quản lý thiết bị Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Quyền và quyền sở hữu BSD: tài khoản quản trị và root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

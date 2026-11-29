@@ -509,7 +509,7 @@ Giải mã sẽ thu được cấu hình JSON đầy đủ, bao gồm mọi **ki
 
 > MẸO: các tạo phẩm được mã hóa khác (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) được bảo vệ bằng DPAPI **không có** entropy (`16` byte 0). Do đó, sau khi có được quyền SYSTEM, có thể giải mã trực tiếp chúng bằng `ProtectedData.Unprotect`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Synacktiv – Có nên tin vào zero trust? Bypass các bước kiểm tra trạng thái của Zscaler](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [Bí mật DPAPI. Phân tích bảo mật và khôi phục dữ liệu trong DPAPI](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

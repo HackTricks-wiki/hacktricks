@@ -54,7 +54,7 @@ Sau đó kiểm tra:
 - `word/_rels/` để tìm các external relationship
 - media được nhúng trong `word/media/`
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn sử dụng Poppler pdfdetach](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [Tài liệu qpdf - chế độ QDF và object stream](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

@@ -56,7 +56,7 @@ Coi `out.pem` là dữ liệu nhạy cảm: trừ khi dùng các tùy chọn nh�
 
 Certificate Transparency cung cấp các nhật ký công khai có thể kiểm tra về những chứng chỉ đã được cấp.<sup>[[6]](#references)</sup> Tìm kiếm miền bằng crt.sh trong quá trình phát hiện tài sản được ủy quyền.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu OpenSSL - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [Tài liệu OpenSSL - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

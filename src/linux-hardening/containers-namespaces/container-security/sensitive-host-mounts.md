@@ -411,7 +411,7 @@ Các chuỗi khai thác thực tế trên trang này đã được kiểm tra tr
 
 Node đó cũng để lộ `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` và `config.gz`, nhưng không để lộ `uevent_helper`, biến EFI, các mục thermal hoặc `sched_debug`. Các trigger kernel có tính phá hoại không được thực thi. Điều này xác nhận rằng các chuỗi khai thác liên quan đến host-root, `/var`, trạng thái kubelet, socket và host-consumer có thể tái hiện được, trong khi các kỹ thuật helper procfs/sysfs phải được xem là có điều kiện tùy theo kernel, chế độ mount, đường dẫn payload và trigger cụ thể.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Các tệp và đường dẫn cục bộ được Kubelet sử dụng](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [container cilium-agent có thể truy cập host thông qua mount `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

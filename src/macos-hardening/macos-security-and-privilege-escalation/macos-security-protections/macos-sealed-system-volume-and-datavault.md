@@ -203,7 +203,7 @@ Hành vi này phụ thuộc vào phiên bản và bố cục bản sao lưu. Hã
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft phát hiện lỗ hổng macOS mới Shrootless, có thể bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 - [2] [Phân tích kỹ thuật: CVE-2022-22583 - Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html)

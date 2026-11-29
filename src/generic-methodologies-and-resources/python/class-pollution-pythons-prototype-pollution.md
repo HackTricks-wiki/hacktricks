@@ -270,7 +270,7 @@ Cũng xem trang sau để biết thêm các read-only gadget:
 python-internal-read-gadgets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Prototype Pollution trong Python](https://blog.abdulrah33m.com/prototype-pollution-in-python/)
 - [2] [Bài viết lời giải task manager idekCTF 2022 (bản gốc)](https://kdxcxs.github.io/posts/wp/idekctf-2022-task-manager-wp/)

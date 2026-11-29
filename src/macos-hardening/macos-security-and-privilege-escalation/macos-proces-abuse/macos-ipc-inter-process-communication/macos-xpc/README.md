@@ -599,7 +599,7 @@ Có thể lấy thông tin về các service từ xa bằng CLI `/usr/libexec/re
 Việc giao tiếp giữa bridgeOS và host diễn ra thông qua một giao diện IPv6 chuyên dụng. `MultiverseSupport.framework` thiết lập các socket có file descriptor được dùng cho giao tiếp.\
 Có thể tìm các giao tiếp này bằng `netstat`, `nettop` hoặc `netbottom`, một giải pháp thay thế mã nguồn mở.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — Tạo XPC Services](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

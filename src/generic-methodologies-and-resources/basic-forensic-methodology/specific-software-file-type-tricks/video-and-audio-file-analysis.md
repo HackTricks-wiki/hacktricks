@@ -12,7 +12,7 @@ Các thử thách về video thường liên quan đến định dạng containe
 
 Loạt công cụ này cho thấy sự đa dạng cần có trong các thử thách CTF, nơi người tham gia phải sử dụng nhiều kỹ thuật phân tích và thao tác để tìm ra dữ liệu ẩn trong các tệp âm thanh và video.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Phân tích tệp video và âm thanh – Cẩm nang CTF của Trail of Bits](https://trailofbits.github.io/ctf/forensics/)
 

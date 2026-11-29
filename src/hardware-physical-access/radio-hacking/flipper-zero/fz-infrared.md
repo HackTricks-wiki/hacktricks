@@ -33,7 +33,7 @@ Quá trình brute-force này mất thời gian. Từ điển càng lớn thì c�
 
 Flipper Zero có thể **thu tín hiệu hồng ngoại**. Nếu nhận diện được protocol và lệnh, thiết bị sẽ lưu bản biểu diễn đã giải mã; nếu không, thiết bị có thể lưu dữ liệu thời gian thô để phát lại sau.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Chiếm quyền điều khiển TV bằng cổng hồng ngoại của Flipper Zero](https://blog.flipperzero.one/infrared/)
 

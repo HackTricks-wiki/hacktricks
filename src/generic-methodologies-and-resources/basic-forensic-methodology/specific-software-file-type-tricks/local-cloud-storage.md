@@ -101,7 +101,7 @@ Các bảng khác trong cơ sở dữ liệu này chứa những thông tin thú
 - **deleted_fields**: Các tệp Dropbox đã xóa
 - **date_added**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Phân tích quan trọng về bảo mật phần mềm Dropbox (hack.lu 2012)](http://archive.hack.lu/2012/Dropbox%20security.pdf)
 - [2] [Tìm hiểu về giải mã DBX của Dropbox](https://blog.digital-forensics.it/2017/04/brush-up-on-dropbox-dbx-decryption.html)

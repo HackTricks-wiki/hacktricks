@@ -259,7 +259,7 @@ Rà soát các tên module, đường dẫn, dependency, chữ ký và thời đ
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu về /proc/sys/kernel/ — Tài liệu Linux Kernel](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Cơ chế ký module kernel — Tài liệu Linux Kernel](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

@@ -208,7 +208,7 @@ Khi tái hiện PoC, cần lưu ý ba lỗi về độ tin cậy trong source đ
 - Áp đặt giới hạn trên cho độ sâu/độ dài OM path trước khi dereference tên do người dùng kiểm soát. Từ chối tên quá dài buộc attacker quay lại cửa sổ microsecond.
 - Theo dõi sự tăng trưởng namespace của Object Manager (ETW `Microsoft-Windows-Kernel-Object`) để phát hiện các chuỗi gồm hàng nghìn thành phần đáng ngờ bên dưới `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Project Zero – Kỹ thuật khai thác Windows: Thắng race condition bằng tra cứu đường dẫn](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

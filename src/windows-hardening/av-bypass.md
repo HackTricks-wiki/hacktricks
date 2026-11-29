@@ -1562,7 +1562,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - `create_memory_based_log` duyệt bảng con trỏ hàm toàn cục `memory_generators` và tạo một thread cho mỗi module được bật (Telegram, Discord, Steam, ảnh chụp màn hình, tài liệu, tiện ích mở rộng trình duyệt, v.v.). Mỗi thread ghi kết quả vào các buffer dùng chung và báo số lượng file sau khoảng thời gian join ~45 giây.
 - Sau khi hoàn tất, mọi thứ được nén bằng thư viện `miniz` liên kết tĩnh thành `%TEMP%\\Log.zip`. Sau đó, `ThreadPayload1` sleep 15 giây rồi gửi archive theo từng đoạn 10 MB qua HTTP POST đến `http://<C2>:6767/upload`, giả mạo boundary `multipart/form-data` của trình duyệt (`----WebKitFormBoundary***`). Mỗi đoạn thêm `User-Agent: upload`, `auth: <build_id>`, `w: <campaign_tag>` nếu có, và đoạn cuối cùng thêm `complete: true` để C2 biết quá trình ghép lại đã hoàn tất.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Chiến thuật né tránh nâng cao: Precision Module Stomping](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)

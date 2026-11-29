@@ -55,7 +55,7 @@ Trong trường hợp đó, `osadecompile` từ chối khôi phục mã nguồn 
 
 Nghiên cứu về run-only của SentinelOne mô tả cách khôi phục cấu trúc dù gặp hạn chế đó. `applescript-disassembler` và `aevt_decompile` hỗ trợ kiểm tra script đã biên dịch và dữ liệu Apple Event.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Vô tình và có chủ đích vượt qua các biện pháp bảo vệ quyền riêng tư người dùng TCC của macOS](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [2] [Giúp AppleScript hoạt động trong các công cụ CLI của macOS: Những phần không được tài liệu hóa](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)

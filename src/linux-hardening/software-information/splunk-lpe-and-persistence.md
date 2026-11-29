@@ -170,7 +170,7 @@ Một đường dẫn tiêu biểu được dùng khi khai thác là:<sup>[[4]](
 
 Nếu Splunk chạy với quá nhiều quyền, hoặc người dùng `splunk` có quyền truy cập vào các script nguy hiểm, service unit có thể ghi hoặc các quy tắc `sudo` không an toàn, thì đây sẽ trở thành một chuỗi **LPE** gọn gàng.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Lạm dụng Splunk Forwarder để thực thi mã từ xa và duy trì quyền truy cập](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Cảnh giác với TraitorWare: Dùng Splunk để duy trì quyền truy cập](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

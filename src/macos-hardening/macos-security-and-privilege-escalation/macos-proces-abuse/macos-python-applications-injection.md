@@ -69,7 +69,7 @@ Unlike `PYTHONWARNINGS`/`PYTHONPATH`, cách này yêu cầu tiến trình đích
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hack bằng biến môi trường - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — Hook cấu hình riêng cho từng site](https://docs.python.org/3/library/site.html)

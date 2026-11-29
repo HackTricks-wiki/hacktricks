@@ -499,7 +499,7 @@ Security Event ID 1102 ghi nhận nhật ký kiểm tra Security đã bị xóa 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Dọn dẹp Windows Plug and Play](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - Điều tra các tiến trình Windows phổ biến](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

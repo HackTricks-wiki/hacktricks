@@ -165,7 +165,7 @@ find /sys -maxdepth 3 -writable 2>/dev/null | head                # Writable sys
 
 Điểm mấu chốt là các đường dẫn hệ thống chỉ đọc thường được runtime thiết lập mặc định, nhưng rất dễ bị vô hiệu hóa bằng chế độ có đặc quyền hoặc bind mount từ host.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Đặc tả OCI Runtime: Cấu hình Linux Container (maskedPaths / readonlyPaths)](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md)
 - [2] [Tham chiếu API Kubernetes: Pod v1 (SecurityContext.procMount)](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/)

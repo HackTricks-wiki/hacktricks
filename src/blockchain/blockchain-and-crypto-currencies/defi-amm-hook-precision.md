@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Bạn có thể tạo Δin vừa đủ vượt qua một ranh giới để nhận được nhánh làm tròn có lợi không? Hãy kiểm tra cả hai chiều và cả exactInput lẫn exactOutput.
 - Hook có theo dõi khoản tín dụng hoặc delta riêng cho từng caller để có thể rút sau này không? Đảm bảo phần dư được triệt tiêu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Báo cáo hậu kiểm về vụ khai thác Bunni (tháng 9 năm 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Vụ khai thác Bunni V2: Phân tích đầy đủ vụ hack](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

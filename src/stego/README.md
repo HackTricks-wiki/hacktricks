@@ -58,7 +58,7 @@ Việc phân phối payload có thể sử dụng các file trông hợp lệ, c
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bảng thuật ngữ NIST CSRC - Steganography](https://csrc.nist.gov/glossary/term/steganography)
 

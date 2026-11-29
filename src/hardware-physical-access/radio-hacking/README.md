@@ -16,7 +16,7 @@ Quy trình thực tế là xác định băng tần và độ rộng kênh, ghi 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Great Scott Gadgets - Radio được định nghĩa bằng phần mềm với HackRF](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

@@ -35,7 +35,7 @@ Bạn có thể mô phỏng khóa đã lưu, dù khóa đó được đọc từ
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Kiểm soát khóa iButton bằng Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Tài liệu Flipper Zero - Đọc khóa iButton](https://docs.flipper.net/zero/ibutton/read)

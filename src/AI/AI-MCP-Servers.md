@@ -732,7 +732,7 @@ Một primitive đáng ngờ khác là **nạp trước mã native**. Skill đ�
 - Coi marketplace skill công khai là **thực thi mã không đáng tin cậy** kết hợp với **prompt injection**, chứ không chỉ là nơi dùng lại tài liệu.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Model Context Protocol – Giới thiệu](https://modelcontextprotocol.io/introduction)
 - [2] [Thông báo bảo mật MCP: Các cuộc tấn công Tool Poisoning](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

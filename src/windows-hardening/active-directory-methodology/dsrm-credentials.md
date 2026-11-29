@@ -37,7 +37,7 @@ ls \\dc-host-name\C$
 
 - Kiểm tra các thay đổi đối với `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior`. Sự kiện bảo mật 4657 ghi lại việc sửa đổi giá trị registry khi SACL của khóa được cấu hình để kiểm tra các thao tác **Set Value**.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft: Đặt lại mật khẩu quản trị viên Directory Services Restore Mode](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Duy trì quyền truy cập dai dẳng trong Active Directory một cách tinh vi #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

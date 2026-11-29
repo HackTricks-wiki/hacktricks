@@ -88,7 +88,7 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 Chặn cái này đi, EDR.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [DDexec: Kỹ thuật chạy file binary không cần tệp và một cách kín đáo trên Linux](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — trang hướng dẫn sử dụng Linux](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)

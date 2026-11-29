@@ -45,7 +45,7 @@ Tương tự, thẻ HID trong hình chỉ in hai trong ba byte ID.
 
 Sau khi đọc thẻ hoặc nhập ID theo cách thủ công, Flipper Zero có thể mô phỏng thông tin xác thực đã lưu. Với các thẻ có thể ghi được hỗ trợ, thiết bị cũng có thể ghi dữ liệu đã lưu lên thẻ tương thích.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Flipper Zero: Tìm hiểu sâu về các giao thức RFID](https://blog.flipperzero.one/rfid/)
 

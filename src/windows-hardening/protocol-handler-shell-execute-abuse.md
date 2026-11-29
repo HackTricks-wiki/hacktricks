@@ -41,7 +41,7 @@ Các ứng dụng Windows render Markdown hoặc HTML có thể chuyển các m�
 ```
 - Bản sửa lỗi của nhà cung cấp được ZDI mô tả giới hạn các đích được chấp nhận ở tệp cục bộ và HTTP(S). Mở rộng phạm vi phát hiện để bao gồm các protocol handler khác đã cài đặt khi cần, vì bề mặt tấn công đã đăng ký thay đổi tùy theo hệ thống.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 - [1] [CVE-2026-20841: Thực thi mã tùy ý trong Windows Notepad](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [PoC CVE-2026-20841](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

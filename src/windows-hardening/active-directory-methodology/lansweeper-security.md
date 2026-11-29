@@ -179,7 +179,7 @@ Scanner ghi executable triển khai vào `C:\Windows\LSDeployment` thông qua `C
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 - [1] [HTB: Sweep — Khai thác Lansweeper Scanning, AD ACL và secret để chiếm quyền Domain Controller (0xdf)](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame (SSH honeypot)](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

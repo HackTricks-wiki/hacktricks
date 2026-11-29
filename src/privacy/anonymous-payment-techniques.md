@@ -659,7 +659,7 @@ Việc thanh toán bị từ chối, bị rà soát tuân thủ hoặc wallet ng
 6. Thử sao lưu/khôi phục và tiết lộ có chủ đích cho kiểm toán.
 7. Giữ hồ sơ chính xác về nguồn tiền, quyền sở hữu, thuế, lệnh trừng phạt và engagement, đồng thời kiểm soát quyền truy cập.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [EMVCo — Token hóa thanh toán](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Quan sát về việc các nền tảng thanh toán lớn thu thập dữ liệu](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

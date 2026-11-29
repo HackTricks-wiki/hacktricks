@@ -153,7 +153,7 @@ Phát hiện và giảm thiểu
 - Ưu tiên cài đặt ở vị trí chỉ admin mới có quyền ghi; thiết lập baseline và giám sát hash của v8_context_snapshot.bin và browser_v8_context_snapshot.bin.
 - Phát hiện việc ghi đè builtin trong early runtime và các thay đổi snapshot bất thường; cảnh báo khi snapshot được deserialize không khớp với giá trị dự kiến.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [JS-Tap v3: Hậu khai thác endpoint bằng implant JavaScript](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Vượt qua các kiểm tra tính toàn vẹn của code để cài backdoor cục bộ vào Signal, 1Password, Slack và nhiều ứng dụng khác](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

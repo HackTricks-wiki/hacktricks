@@ -702,7 +702,7 @@ Mẹo phòng thủ:
 - Chạy crawler với fingerprint giống thiết bị di động và bật JS để phát hiện nội dung bị ẩn.
 - Cảnh báo về các phản hồi 500 đáng ngờ xảy ra sau `POST /detect` trên các domain mới đăng ký.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tạo các biến thể domain được sử dụng trong phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Tìm kiếm phishing: Công cụ và kỹ thuật (0xPatrik)](https://0xpatrik.com/phishing-domains/)

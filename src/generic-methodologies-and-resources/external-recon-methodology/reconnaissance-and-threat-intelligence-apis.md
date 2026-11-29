@@ -125,7 +125,7 @@ Tra cứu domain (nhà đăng ký, ngày đăng ký và hết hạn, name server
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) cung cấp giao diện trực tuyến để khám phá subdomain.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

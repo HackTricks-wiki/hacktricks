@@ -116,7 +116,7 @@ Ngoài ra, tài liệu ghi nhận rằng Kekeo có thể xử lý các certifica
 
 Phần giải thích này tóm lược quy trình và các công cụ liên quan đến việc đánh cắp thông tin xác thực NTLM thông qua PKINIT, tập trung vào việc lấy NTLM hash từ TGT nhận được bằng PKINIT và các tiện ích hỗ trợ quy trình này.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Certified Pre-Owned: Lạm dụng Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
 

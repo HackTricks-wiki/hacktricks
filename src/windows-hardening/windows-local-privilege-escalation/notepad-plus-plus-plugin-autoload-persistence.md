@@ -98,7 +98,7 @@ Một plugin được weaponize có thể biến Notepad++ thành **reflective D
 - Lập baseline cho các plugin hợp lệ và điều tra mọi DLL mới export giao diện plugin Notepad++ thông thường nhưng cũng spawn shell, PowerShell hoặc network beacon.
 - Chỉ cho phép cài plugin qua **Plugins Admin**, đồng thời hạn chế chạy các bản portable từ đường dẫn không đáng tin cậy.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [TrustedSec - Plugin Notepad++: Cắm và Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Sổ tay người dùng Notepad++ - Plugins](https://npp-user-manual.org/docs/plugins/)

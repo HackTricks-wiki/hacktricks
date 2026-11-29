@@ -281,7 +281,7 @@ Heuristics:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Cẩm nang thực địa về pháp y CTF (Blog của Mike, danh mục CTF)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Phần 1 – Dropper nhiều giai đoạn (APK ZIP anti-reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

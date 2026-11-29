@@ -233,7 +233,7 @@ README.md
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 - [1] [HTB: Breach – Mồi nhử bằng share có quyền ghi + Responder capture → crack NetNTLMv2 → Kerberoast svc_mssql](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [HTB Fluffy – leak xác thực qua ZIP .library‑ms (CVE‑2025‑24071/24055) → GenericWrite → AD CS ESC16 lên DA (0xdf)](https://0xdf.gitlab.io/2025/09/20/htb-fluffy.html)
 - [3] [HTB: Media — WMP làm lộ NTLM → NTFS junction đến webroot để RCE → FullPowers + GodPotato lên SYSTEM](https://0xdf.gitlab.io/2025/09/04/htb-media.html)

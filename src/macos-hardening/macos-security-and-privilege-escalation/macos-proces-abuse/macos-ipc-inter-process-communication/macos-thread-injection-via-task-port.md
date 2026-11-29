@@ -182,7 +182,7 @@ Phân phối ứng dụng của bạn **mà không có** entitlement `com.apple.
 
 > Đọc mã nguồn của các dự án này sẽ giúp hiểu những thay đổi API được giới thiệu trong macOS 13/14 và duy trì khả năng tương thích giữa Intel ↔ Apple Silicon.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Vượt qua các hạn chế đối với platform binary bằng task_threads() - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
 - [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)

@@ -205,7 +205,7 @@ enrolling-devices-in-other-organisations.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tìm hiểu sâu về macOS MDM (và cách hệ thống này có thể bị xâm phạm)](https://www.youtube.com/watch?v=ku8jZe-MHUU)
 - [2] [Duo Labs — "MDM Me Maybe?" (nghiên cứu bảo mật về đăng ký DEP/MDM)](https://duo.com/labs/research/mdm-me-maybe)

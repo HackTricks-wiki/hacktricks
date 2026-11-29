@@ -153,7 +153,7 @@ Tiếp theo, tải [test_clsid.bat ](https://github.com/ohpe/juicy-potato/blob/m
 
 **Kiểm tra** các CLSID hoạt động **bằng tham số -c**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [README của Juicy Potato (ohpe/juicy-potato)](https://github.com/ohpe/juicy-potato/blob/master/README.md)
 - [2] [Trao cho JuicyPotato cơ hội thứ hai: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)

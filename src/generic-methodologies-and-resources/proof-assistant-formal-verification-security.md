@@ -60,7 +60,7 @@ Phân biệt các lớp khi phân loại một phát hiện:<sup>[[3]](#referenc
 
 `lean4checker` cung cấp thêm một lớp phòng vệ hữu ích, nhưng tin cậy vào tính đúng đắn về cấu trúc của các tệp `.olean`; việc chạy meta-code Lean không đáng tin cậy cũng có thể tự làm tổn hại môi trường kiểm tra. Với các chứng minh có rủi ro cao, comparator xuất chứng minh ra ngoài sandbox, đối chiếu mệnh đề với thử thách đáng tin cậy và có thể phát lại chứng minh qua các checker được triển khai độc lập; sự đa dạng trong triển khai làm giảm khả năng một lỗi của compiler, runtime hoặc kernel khiến cùng một kết quả sai được xác thực ở mọi nơi.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [`String.Pos.Raw.extract` sai khác giữa mô hình/runtime và use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Sửa lỗi sai khác giữa mô hình/runtime của `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

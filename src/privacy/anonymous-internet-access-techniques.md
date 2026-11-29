@@ -660,7 +660,7 @@ Không phép kiểm tra phía client nào chứng minh được điều tra viê
 7. So sánh log tại mọi thành phần bạn kiểm soát.
 8. Ghi nhận các liên kết còn lại về thời gian, nhà cung cấp, endpoint và vật lý.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [EFF — Chọn VPN phù hợp với bạn](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — HTTP ẩn danh](https://www.rfc-editor.org/rfc/rfc9458.html)

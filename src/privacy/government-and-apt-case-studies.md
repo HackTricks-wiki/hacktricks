@@ -129,7 +129,7 @@ PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
 | Hạ tầng được chia sẻ và tồn tại ngắn hạn | China-nexus ORB | gom cụm theo hành vi/địa hình và theo dõi thay đổi vai trò theo thời gian |
 | Nhiều lớp phân tách yếu kết hợp với nhau | Danh tính giả DPRK + VPN + crypto + OTC | liên kết bằng chứng về danh tính, thiết bị, mạng, thanh toán và vật lý |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Volexity — Tấn công Nearest Neighbor](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Triệt phá botnet router Moobot do GRU kiểm soát](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

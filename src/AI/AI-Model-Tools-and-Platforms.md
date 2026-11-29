@@ -81,7 +81,7 @@ Sử dụng token của tài khoản Hub được cấp quyền của bạn; đ�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

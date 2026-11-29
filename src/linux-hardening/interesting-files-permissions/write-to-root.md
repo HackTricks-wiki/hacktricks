@@ -406,7 +406,7 @@ Kiểu giảm thiểu này cũng đáng ghi nhớ đối với các LPE kernel k
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [HTB Bamboo – chiếm quyền điều khiển script chạy với root trong thư mục PaperCut cho phép người dùng ghi](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

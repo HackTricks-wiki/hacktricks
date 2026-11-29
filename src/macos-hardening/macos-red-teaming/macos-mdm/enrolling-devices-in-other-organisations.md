@@ -91,7 +91,7 @@ Nghiên cứu nhấn mạnh các mối lo ngại đáng kể về bảo mật:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Duo Labs — MDM Me Maybe: Bảo mật chương trình đăng ký thiết bị](https://duo.com/labs/research/mdm-me-maybe)
 - [2] [Triển khai nền tảng Apple — Đăng ký thiết bị tự động](https://support.apple.com/guide/deployment/automated-device-enrollment-and-mdm-dep73069dd57/web)

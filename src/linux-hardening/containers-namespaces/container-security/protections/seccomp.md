@@ -221,7 +221,7 @@ Nếu một container đã có các mount đáng ngờ, capabilities quá rộng
 
 Hành vi của Kubernetes là điều thường khiến các operator bất ngờ nhất. Ở nhiều cluster, seccomp vẫn chưa được áp dụng trừ khi Pod yêu cầu hoặc kubelet được cấu hình để mặc định dùng `RuntimeDefault`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu kernel Linux: Seccomp BPF (SECure COMPuting with filters)](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 - [2] [Tài liệu Docker: Seccomp security profile cho Docker](https://docs.docker.com/engine/security/seccomp/)

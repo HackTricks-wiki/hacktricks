@@ -89,7 +89,7 @@ Luôn xác nhận chính xác runtime và phiên bản, vì các flag được c
 - Coi khả năng thiết lập môi trường của mục tiêu (chèn cấu hình, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, biến CI, cấu hình Lambda/container) tương đương với thực thi mã trong mọi tiến trình Node mà nó khởi chạy.
 - Theo dõi việc thực thi tiến trình để phát hiện các biến này, tương tự như cách [Shield](https://github.com/theevilbit/Shield) cảnh báo về `ELECTRON_RUN_AS_NODE` và các biến chèn dyld.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu CLI Node.js — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` và URL `data:`](https://nodejs.org/api/esm.html#data-imports)

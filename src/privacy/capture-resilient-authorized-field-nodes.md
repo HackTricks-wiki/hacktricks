@@ -243,7 +243,7 @@ Tiêu chí đạt: không có tài khoản cá nhân/khóa máy trạm; không c
 6. Gỡ bỏ cấu hình NAC/DHCP tại địa điểm, route broker, DNS, vai trò cloud, quy tắc cảnh báo và đầu mối tạm thời.
 7. Ghi lại hoạt động phát hiện đã quan sát, telemetry bị bỏ sót, thời gian cần để cách ly và mọi dấu vết bị lộ khi thu giữ.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

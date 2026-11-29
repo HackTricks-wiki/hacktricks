@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft Security Blog — Gót chân Achilles của Gatekeeper: Phát hiện một lỗ hổng macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — Đóng gói phần mềm Mac để phân phối bằng `ditto`](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

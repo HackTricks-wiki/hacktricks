@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Kết quả này cho thấy một lỗi ranh giới tin cậy nghiêm trọng đối với các phương pháp phát hiện dựa trên stack: một chain có thể chỉ chứa các PC đã được map và có thể symbolicate thuộc framework của Apple nhưng vẫn không phản ánh luồng điều khiển thực tế. Vì vậy, cần đối chiếu kết quả unwind với bằng chứng độc lập về nguồn gốc bộ nhớ executable của thread và các chuyển tiếp thực tế xung quanh API nhạy cảm, thay vì xem đó là execution trace.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [MDSec - Nội bộ stack ARM64 và kỹ thuật obfuscation trên Apple Silicon](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Định nghĩa mã hóa compact unwind của Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

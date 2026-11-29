@@ -101,7 +101,7 @@ Dùng các bản thiết kế có thể lặp lại này để xây dựng mô p
   2. Tăng tốc độ chuyển để gây áp lực lên độ trễ giám sát (nhiều bước chuyển trong vài phút/block).
 - **Đo lường**: Thời gian tương quan sự kiện giữa telemetry và phân tích chain thương mại, mức độ đầy đủ của đường đi được tái dựng, khả năng xác định điểm nghẽn để đóng băng trong sự cố thực tế, và độ chính xác của cảnh báo về tốc độ/giá trị cross-chain bất thường.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Framework MITRE AADAPT(TM) về mối đe dọa mạng đối với tài sản số](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Framework MITRE AADAPT như lộ trình Red Team](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

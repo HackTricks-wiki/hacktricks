@@ -291,7 +291,7 @@ Shell script chạy bằng root qua sudo gọi [`mktemp -u` / `--dry-run`](https
 - Nếu cần chỉnh sửa tệp, hãy giới hạn chính xác đường dẫn tệp và cân nhắc dùng `sudoedit` với phiên bản sudo đã vá cùng xử lý môi trường nghiêm ngặt.<sup>[[1]](#references)[[2]](#references)</sup>
 - Rà soát `SETENV`, `env_keep`, working directory có quyền ghi, đường dẫn module/import có quyền ghi, `NOEXEC`, `use_pty` và logging, nhưng không coi chúng là sandbox hoàn chỉnh.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [sudo(8) — Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man5/sudoers.5.html)

@@ -15,7 +15,7 @@ Flipper Zero là một thiết bị đa năng phần cứng di động hỗ tr�
 
 Để tìm firmware, ứng dụng, cơ sở dữ liệu và các tài nguyên khác do cộng đồng duy trì, hãy xem bộ sưu tập Awesome Flipper Zero.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Flipper Zero - Tổng quan sản phẩm chính thức](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

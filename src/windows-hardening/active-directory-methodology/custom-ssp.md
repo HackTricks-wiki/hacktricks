@@ -45,7 +45,7 @@ Theo dõi các thay đổi đối với `...\Lsa\Security Packages` và các DLL
 
 Khi tương thích, hãy bật tính năng bảo vệ LSA bổ sung và điều tra các DLL SSP không được ký hoặc không mong đợi. Microsoft mô tả cụ thể tính năng bảo vệ LSA là một biện pháp kiểm soát chống lại việc chèn mã có thể làm lộ thông tin xác thực.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft Learn - Đăng ký DLL SSP/AP](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

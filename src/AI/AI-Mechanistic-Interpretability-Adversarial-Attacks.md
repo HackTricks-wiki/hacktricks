@@ -69,7 +69,7 @@ Bài báo cũng khảo sát SAE Gemma Scope `layer 20 / width 65k / average L0 2
 
 MLP xử lý ảnh giúp việc kết hợp feature đặc biệt trực tiếp. Transformer khó hơn vì attention phải tập hợp các activation feature đã chọn vào cùng một residual stream; bài báo không chỉ ra cách ép buộc điều này với một tổ hợp nằm ngoài phân phối. Do đó, các tuyên bố về việc thao túng hướng hành vi hoặc hướng từ chối, hệ thống thị giác vật lý hay mô hình tiên tiến vẫn chỉ là giả thuyết.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Wilkinson and Anley — A Preliminary Investigation Into Interpretable Adversarial Attacks Through Feature Interference in Superposition (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpretable Adversarial Attacks in Superposition](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

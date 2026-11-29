@@ -75,7 +75,7 @@ tccutil reset All
 
 Cuối cùng, vấn đề này được khắc phục bằng cách cấp quyền mới **`kTCCServiceEndpointSecurityClient`** cho ứng dụng bảo mật do **`tccd`** quản lý, để `tccutil` không xóa các quyền của ứng dụng, khiến ứng dụng không thể chạy.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [OBTS v3.0: "Bảo mật điểm cuối & Sự thiếu an toàn" - Scott Knight](https://www.youtube.com/watch?v=jaVkpM1UqOs)
 - [2] [Knight.sc - Các thành phần bên trong của System Extension](https://knight.sc/reverse%20engineering/2019/08/24/system-extension-internals.html)

@@ -145,7 +145,7 @@ Một lựa chọn khác là thu thập các domain mới đăng ký theo TLD (v
 
 Heuristic bổ sung: hãy tăng mức độ cảnh giác khi cảnh báo về một số **TLD có phần mở rộng giống tên tệp** (ví dụ: `.zip`, `.mov`). Những TLD này thường bị nhầm với tên tệp trong các nội dung dụ nhấp; hãy kết hợp tín hiệu TLD với từ khóa thương hiệu và tuổi NRD để tăng độ chính xác.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Remy Hax – Bit-squatting Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Chiếm quyền lưu lượng truy cập đến windows.com của Microsoft bằng cách lật bit](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

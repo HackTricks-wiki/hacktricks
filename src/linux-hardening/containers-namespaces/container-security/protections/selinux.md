@@ -216,7 +216,7 @@ kubectl get events -A --sort-by=.lastTimestamp |
 
 Bộ điều khiển `selinux-warning-controller` tùy chọn của kube-controller-manager phát hiện các Pod dùng chung volume nhưng có nhãn không tương thích và cung cấp metric `selinux_warning_controller_selinux_volume_conflict`. Hãy bật và kiểm tra bộ điều khiển này trước khi nâng cấp hoặc thay đổi cách gán nhãn volume; nó giúp phân biệt xung đột policy thực sự với lỗi CSI hoặc hệ thống tệp thông thường.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu Podman: --security-opt=option (label=disable)](https://docs.podman.io/en/v4.6.0/markdown/options/security-opt.html)
 - [2] [Kubernetes: Cấu hình Security Context cho Pod hoặc Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

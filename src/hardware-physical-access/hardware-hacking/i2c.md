@@ -251,7 +251,7 @@ Sau khi xác định được frame hợp lệ ngắn nhất và checksum, hãy 
 
 Nếu một bài kiểm thử khiến thiết bị ngoại vi bị treo, hãy tự động hóa mỗi lần khởi động chỉ một trường hợp riêng biệt từ bộ điều khiển bên ngoài: kết nối qua SSH, chạy trường hợp kiểm thử, lưu request/response thô cùng thời gian, khởi động lại hoặc ngắt rồi cấp lại nguồn, chờ các bước kiểm tra tình trạng hoạt động hoàn tất rồi tiếp tục. Sau này, chuyển linh kiện sang bộ gá được điều khiển bằng vi điều khiển có thể giúp reset ổn định, điều khiển nguồn trực tiếp và fuzzing nhanh hơn.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu Bus Pirate — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — Đặc tả và hướng dẫn sử dụng bus I²C](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

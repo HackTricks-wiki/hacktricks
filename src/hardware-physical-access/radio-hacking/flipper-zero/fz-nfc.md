@@ -72,7 +72,7 @@ Nếu Flipper Zero không thể xác định loại thẻ từ dữ liệu mức
 
 Các phiên bản firmware Flipper cũ hơn và thẻ EMV tương thích có thể để lộ nhiều dữ liệu hơn UID, có khả năng bao gồm PAN, ngày hết hạn, tên chủ thẻ hoặc nhật ký giao dịch nếu thẻ cung cấp các bản ghi đó. Tính khả dụng tùy thuộc vào thẻ, ứng dụng và firmware. CVV của dải từ được in trên thẻ không thể được truy xuất theo cách này; việc đọc các bản ghi này cũng không sao chép được khả năng giao dịch mật mã cần thiết để thanh toán không tiếp xúc.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tìm hiểu sâu về giao thức RFID với Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Tài liệu Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)

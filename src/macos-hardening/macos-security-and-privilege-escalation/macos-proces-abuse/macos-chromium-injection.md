@@ -150,7 +150,7 @@ voodoo intercept -b chrome
 
 Tìm thêm ví dụ trong các liên kết công cụ.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Chrome DevTools Protocol - miền Runtime](https://chromedevtools.github.io/devtools-protocol/v8/Runtime/)
 - [2] [Chrome DevTools Protocol - miền Page](https://chromedevtools.github.io/devtools-protocol/tot/Page/)

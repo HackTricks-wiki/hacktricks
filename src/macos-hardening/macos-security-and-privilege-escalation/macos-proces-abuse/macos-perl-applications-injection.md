@@ -109,7 +109,7 @@ Apple đã khắc phục vấn đề này trong macOS **Ventura 13.4**, **Monter
 3. **Đóng gói script cùng với `-T` (taint mode)** để Perl bỏ qua `PERL5OPT` và các switch không an toàn khác khi bật taint checking.
 4. **Luôn cập nhật macOS** – “Migraine” đã được vá hoàn toàn trong các bản phát hành hiện tại.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft Security Blog – Lỗ hổng macOS mới, Migraine, có thể vượt qua System Integrity Protection (CVE-2023-32369)](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
 - [2] [Hackyboiz – macOS: Phần 1 - SIP Bypass](https://hackyboiz.github.io/2025/05/11/clalxk/MacOS_SIP-Bypass_en/)

@@ -34,7 +34,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 
 Hãy xem số sê-ri là mã định danh, không phải thông tin xác thực: xác minh thiết bị qua quy trình kiểm kê Apple hoặc MDM phù hợp trước khi quyết định đăng ký hoặc quyền sở hữu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [MacRumors - Apple bắt đầu chuyển sang số sê-ri ngẫu nhiên](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Tìm tên kiểu máy và số sê-ri của máy Mac](https://support.apple.com/en-us/102767)

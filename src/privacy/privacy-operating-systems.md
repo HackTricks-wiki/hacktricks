@@ -77,7 +77,7 @@ Quy tắc:
 - Lưu bản sao lưu seed/key đã mã hóa ở chế độ ngoại tuyến và thử khôi phục trong môi trường cô lập.
 - Dựng lại một compartment nếu nghi ngờ bị xâm phạm; đổi IP egress là chưa đủ.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tails — Cảnh báo: Tails an toàn nhưng không phải phép màu](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Đăng nhập vào mạng qua captive portal](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

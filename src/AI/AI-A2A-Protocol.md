@@ -125,7 +125,7 @@ Các trường trong agent card và kết quả tác vụ cũng là đầu vào 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Đặc tả giao thức A2A](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — Công bố giao thức Agent2Agent (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

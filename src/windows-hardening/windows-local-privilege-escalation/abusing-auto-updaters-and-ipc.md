@@ -396,7 +396,7 @@ Với một broker cài driver, hãy kiểm tra xem bước xác thực catalog 
 
 Service đóng các handle xác thực trước khi `pnputil` mở INF, tạo ra một [khoảng trống TOCTOU](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) với điểm đích là cài driver thay vì cập nhật executable. Có thể dùng oplock để canh thời điểm thay thế giữa bước kiểm tra và lúc installer mở tệp. Cùng IPC này cũng cho phép [chuyển tiếp input trên secure desktop](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring) khi đáp ứng các điều kiện đồng ý riêng. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 - [1] [Tư vấn bảo mật – Netskope Client cho Windows – Leo thang đặc quyền cục bộ qua máy chủ giả mạo (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Tư vấn bảo mật Netskope NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – plugin Netskope](https://github.com/AmberWolfCyber/NachoVPN)

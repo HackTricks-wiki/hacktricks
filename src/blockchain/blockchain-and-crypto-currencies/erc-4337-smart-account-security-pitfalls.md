@@ -128,7 +128,7 @@ function initialize(address newOwner, bytes calldata initSig) external {
 - Chạy validation nhiều lượt của bundler và kiểm tra toàn bộ bundle có trace trước khi phát hành.
 - Với ERC-7702, ràng buộc init với ủy quyền của EOA và chỉ cho phép thực hiện một lần; trong các luồng ERC-4337, giới hạn caller là `EntryPoint.senderCreator()`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Replay ERC1271 - Ảnh hưởng đến hơn 15 đội ngũ (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
 - [2] [Sáu sai lầm trong smart account ERC-4337 (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)

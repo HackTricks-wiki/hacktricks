@@ -157,7 +157,7 @@ Với red team được ủy quyền, mọi nỗ lực làm cho lưu lượng kh
 | Kết thúc phiên dùng một lần | Trạng thái instance đã biến mất; bằng chứng được phê duyệt vẫn được lưu riêng | Ranh giới lưu giữ đã thất bại |
 | Thử tra cứu từ controller | Hoạt động nhanh chóng được liên kết với engagement/người vận hành | Khả năng giải trình của red team đã thất bại |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bảo mật nền tảng Apple — Bảo mật iCloud Private Relay](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

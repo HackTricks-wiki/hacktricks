@@ -235,7 +235,7 @@ drop tcp any any -> any any (msg:"regex"; pcre:"/CTF\{[\w]{3}/i"; sid:10001;)
 drop tcp any any -> any 8000 (msg:"8000 port"; sid:1000;)
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [iptables(8) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/iptables.8.html)
 - [2] [iptables-extensions(8) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html)

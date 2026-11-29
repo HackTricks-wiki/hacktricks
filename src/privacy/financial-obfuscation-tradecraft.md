@@ -151,7 +151,7 @@ Một nhóm được ủy quyền có thể cần SOC của mục tiêu không n
 
 Cách này tạo ra **sự không nhận biết về người tham gia diễn tập**, chứ không phải sự không nhận biết đối với pháp luật, nhà cung cấp hay cơ chế quản trị.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [US DOJ — Khung thực thi về tiền mã hóa (ví dụ về peel-chain và các cuộc điều tra DPRK)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Chiến dịch triệt phá ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

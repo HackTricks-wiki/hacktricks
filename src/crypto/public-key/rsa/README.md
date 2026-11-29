@@ -161,7 +161,7 @@ Các tài liệu khởi đầu hữu ích:
 - Template crypto CTF cho Sage: https://github.com/defund/coppersmith
 - Tài liệu tham khảo dạng khảo sát: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Trail of Bits - Phân tích thừa số các khóa RSA "short-sleeve" bằng đa thức](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)

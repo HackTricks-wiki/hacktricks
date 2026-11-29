@@ -247,7 +247,7 @@ Hãy xem đây là vấn đề giám sát domain chủ động, không chỉ là
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Top 10 lỗ hổng Machine Learning của OWASP](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – Rủi ro](https://saif.google/secure-ai-framework/risks)

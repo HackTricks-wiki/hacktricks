@@ -131,7 +131,7 @@ Vì mọi probe im lặng đều phải được giải mã và xác nhận, vi�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Careless Whisper: Khai thác Silent Delivery Receipts để theo dõi người dùng trên các ứng dụng nhắn tin tức thời di động](https://arxiv.org/html/2411.11194v4)
 - [2] [Hope of Delivery: Trích xuất vị trí người dùng từ các ứng dụng nhắn tin tức thời di động](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

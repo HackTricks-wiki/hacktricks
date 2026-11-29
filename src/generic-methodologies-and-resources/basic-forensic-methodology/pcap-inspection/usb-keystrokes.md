@@ -153,7 +153,7 @@ Dùng các dòng hex thuần đã trích xuất trước đó làm đầu vào �
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bài giải HackIT CTF 2017: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [Phân tích bản capture gói tin bàn phím USB](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

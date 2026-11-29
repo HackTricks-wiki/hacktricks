@@ -101,7 +101,7 @@ Tương quan `4662` (chỉnh sửa thuộc tính), `4741` (tạo tài khoản m�
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [BadSuccessor: Lạm dụng dMSA để leo thang đặc quyền trong Active Directory – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – Khi tài khoản tốt trở nên xấu: Khai thác tài khoản dịch vụ được ủy quyền](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

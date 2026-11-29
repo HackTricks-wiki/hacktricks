@@ -350,7 +350,7 @@ Tên DNS chứa thông tin đích được tuần tự hóa cũng có thể hư�
 ../windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 - [1] [evilmog/ntlmv1-multi – Công cụ đa năng NTLMv1](https://github.com/evilmog/ntlmv1-multi)
 - [2] [Hash mẫu của Hashcat – NetNTLMv2 (mode 5600)](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [3] [Kevin-Robertson/Invoke-TheHash – Tiện ích Pass The Hash cho PowerShell](https://github.com/Kevin-Robertson/Invoke-TheHash)

@@ -6,7 +6,7 @@ Fault injection—thường được gọi là **glitching** trong lĩnh vực b
 
 Các kỹ thuật phổ biến thao túng điện áp nguồn hoặc xung nhịp, đưa nhiễu điện từ vào thiết bị hoặc sử dụng kích thích quang học hay laser.<sup>[[1]](#references)</sup> Mức độ chính xác và xâm lấn của các kỹ thuật này khác nhau, nhưng thử nghiệm thành công thường cần một tín hiệu kích hoạt có thể lặp lại và việc quét có hệ thống các thông số về thời điểm, độ rộng xung và cường độ. Hãy bắt đầu với trạng thái cơ sở ổn định, ghi nhận riêng các lần khởi động lại và đầu ra sai định dạng, đồng thời chỉ thay đổi một thông số mỗi lần.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hayashi và cộng sự - Phương pháp Fault Injection không xâm lấn, không cần tín hiệu kích hoạt, dựa trên nhiễu điện từ có chủ đích](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Tài liệu ChipWhisperer - Tổng quan và so sánh phần cứng thu thập](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)

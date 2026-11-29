@@ -206,7 +206,7 @@ Bài writeup tham khảo (HTB Kryptos):
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Trail of Bits – Sự cẩu thả và sự tỉ mỉ trong mật mã học](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - Khuyến nghị về các chế độ hoạt động của block cipher](https://csrc.nist.gov/pubs/sp/800/38/a/final)

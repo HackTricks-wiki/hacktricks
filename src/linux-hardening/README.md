@@ -19,7 +19,7 @@ Trên các kernel bị ảnh hưởng, việc người dùng không có đặc q
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Thông báo kỹ thuật CrackArmor của Qualys](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Cơ sở kiến thức về lỗ hổng CrackArmor của Ubuntu](https://ubuntu.com/security/vulnerabilities/crackarmor)

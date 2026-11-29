@@ -85,7 +85,7 @@ Trên các phiên bản vẫn hỗ trợ tính năng này, lệnh sử dụng `/
 
 <figure><img src="../../../images/image (10).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [authenticate-admin-nonshared - Tổng quan về Authorization Right của macOS](https://www.dssw.co.uk/reference/authorization-rights/authenticate-admin-nonshared/)
 - [2] [Hướng dẫn lập trình Apple Authorization Services (lưu trữ)](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/)

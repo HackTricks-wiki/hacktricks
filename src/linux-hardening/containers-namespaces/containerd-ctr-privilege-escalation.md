@@ -49,7 +49,7 @@ Bạn có thể chạy một container ở chế độ privileged bằng mạng 
 container-security/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bắt đầu với containerd](https://github.com/containerd/containerd/blob/main/docs/getting-started.md)
 - [2] [Triển khai lệnh ctr image](https://github.com/containerd/containerd/blob/main/cmd/ctr/commands/images/images.go)

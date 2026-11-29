@@ -273,7 +273,7 @@ if (ObjC.available) {
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 
 - [1] [Clang/LLVM: Xác thực con trỏ và các intrinsic của ptrauth.h (arm64e ABI)](https://clang.llvm.org/docs/PointerAuthentication.html)

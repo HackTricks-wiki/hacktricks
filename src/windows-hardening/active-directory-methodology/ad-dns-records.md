@@ -119,7 +119,7 @@ Mô hình này áp dụng cho mọi dịch vụ tích hợp AD dựa vào TCP ha
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [ADIDNS xem xét lại - WPAD, GQBL và hơn thế nữa](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [Giả mạo bản ghi DNS bằng cách lạm dụng DHCP DNS Dynamic Update](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

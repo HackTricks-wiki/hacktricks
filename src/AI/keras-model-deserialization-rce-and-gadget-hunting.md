@@ -296,7 +296,7 @@ Keras tồn tại trong nhiều codebase/era với các cơ chế bảo vệ và
 
 Lặp lại các bài kiểm tra trên nhiều codebase và định dạng (.keras so với HDF5 legacy) để phát hiện hồi quy hoặc thiếu cơ chế bảo vệ.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Săn tìm lỗ hổng trong quá trình giải tuần tự hóa model Keras (blog huntr)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – Bổ sung kiểm tra cho serialization](https://github.com/keras-team/keras/pull/20751)

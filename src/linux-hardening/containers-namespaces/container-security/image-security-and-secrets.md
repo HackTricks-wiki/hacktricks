@@ -135,7 +135,7 @@ grep -RniE 'secret|token|apikey|password' /etc /app /srv /usr/src 2>/dev/null | 
 | Kubernetes | Các đối tượng Secret gốc và volume được chiếu | Phân phối secret lúc chạy là tính năng cốt lõi, nhưng mức độ lộ phụ thuộc vào RBAC, thiết kế pod và mount từ host | mount Secret quá rộng, sử dụng sai token service account, truy cập `hostPath` vào các volume do kubelet quản lý |
 | Registry | Tính toàn vẹn là tùy chọn trừ khi được thực thi | Cả registry công khai lẫn riêng tư đều phụ thuộc vào chính sách, việc ký và quyết định admission | tự do pull image chưa được ký, kiểm soát admission yếu, quản lý khóa kém |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Đặc tả định dạng Image của Open Container Initiative](https://github.com/opencontainers/image-spec/blob/main/spec.md)
 - [2] [Tài liệu Docker - Content trust trong Docker](https://docs.docker.com/engine/security/trust/)

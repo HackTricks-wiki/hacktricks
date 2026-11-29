@@ -299,7 +299,7 @@ Tiền tố `-`/`nonoverridable` ngăn `GLIBC_TUNABLES` ghi đè giá trị đã
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [ld.so(8) - Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [ldconfig(8) - Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/ldconfig.8.html)

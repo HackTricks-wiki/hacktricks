@@ -54,7 +54,7 @@ Chạy cùng `fetch("file:///etc/hosts")` trong tài liệu cấp cao nhất và
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [EMBRACE: Tổng quan kỹ thuật về các trình duyệt nhúng trong trợ lý AI trên máy tính để bàn](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Hack năm trợ lý AI bằng trình duyệt nhúng](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

@@ -48,7 +48,7 @@ Get-RemoteCachedCredential -ComputerName <remotehost> -Verbose
 
 Xem [**Silver Tickets**](silver-ticket.md) để tìm hiểu cách bạn có thể sử dụng hash của tài khoản máy tính của Domain Controller.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ngôn ngữ định nghĩa Security Descriptor - Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-definition-language)
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)

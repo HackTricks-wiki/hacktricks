@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 Nếu domain controller đang ở chế độ **Full Enforcement**, hãy thêm `-sid <victim SID>` (hoặc dùng template vẫn bao gồm SID security extension) để certificate lá được gia hạn tiếp tục ánh xạ mạnh mà không cần chỉnh sửa `altSecurityIdentities`. Attacker có quyền CA admin cũng có thể điều chỉnh `policy\RenewalValidityPeriodUnits` để kéo dài thời hạn của certificate được gia hạn trước khi cấp certificate cho chính mình.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft KB5014754 – Các thay đổi về xác thực dựa trên certificate trên domain controller Windows (lộ trình enforcement và strong mapping)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – Tham chiếu lệnh và cách dùng forge/auth](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

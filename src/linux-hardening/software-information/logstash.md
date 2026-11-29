@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 Điều này đặc biệt hữu ích khi các tệp cục bộ chỉ có quyền đọc nhưng Logstash đã được đăng ký để lấy pipeline từ xa.<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu Elastic: Tải lại tệp cấu hình](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Tài liệu Elastic: Cấu hình quản lý pipeline tập trung](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

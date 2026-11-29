@@ -348,7 +348,7 @@ if ([fileManager copyItemAtURL:sourceURL toURL:destinationURL error:nil]) {
 }
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Apple Developer - môi trường thực thi Objective-C](https://developer.apple.com/documentation/objectivec/objective-c_runtime)
 - [2] [Apple - Lập trình với Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/)

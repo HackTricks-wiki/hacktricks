@@ -273,7 +273,7 @@ Nếu phát hiện **cgroup v1**, các mount controller có thể ghi và contai
 
 Điểm khác biệt quan trọng là **sự tồn tại của cgroup** thường là mặc định, còn **các giới hạn tài nguyên hữu ích** thường là tùy chọn, trừ khi được cấu hình rõ ràng.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tìm hiểu về các cách thoát khỏi Docker container](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Thoát khỏi container privileged - Control Groups release_agent](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)

@@ -297,7 +297,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 
 > ℹ️ KDP chỉ cung cấp **giao diện chỉ đọc**. Để dynamic instrumentation, bạn cần patch binary trên ổ đĩa, tận dụng **kernel function hooking** (ví dụ: `mach_override`) hoặc chuyển driver sang **hypervisor** để có đầy đủ khả năng đọc/ghi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bảo mật DriverKit cho macOS - Hướng dẫn Bảo mật Nền tảng Apple](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Phân tích CVE-2024-44243, một cách bypass System Integrity Protection trên macOS thông qua kernel extensions - Blog Bảo mật Microsoft](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)

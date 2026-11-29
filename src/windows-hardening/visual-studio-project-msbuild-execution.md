@@ -23,7 +23,7 @@ Dự án được báo cáo khai báo các tệp tài nguyên, sau đó dùng `M
 
 Đây là một bề mặt thực thi trong project dành cho nhà phát triển, không phải cài đặt tiện ích mở rộng VSIX và bản thân nó không phải là leo thang đặc quyền. Nếu executable được đặt vào thư mục staging sử dụng tệp `.exe.config` hoặc DLL độc hại nằm cạnh nó, hãy tiếp tục với [chiếm quyền điều khiển AppDomainManager và DLL sideloading](windows-local-privilege-escalation/dll-hijacking/).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Unit 42 - Chiến dịch Blinder Tunnel nhắm vào hạ tầng Iraq](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Tích hợp Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

@@ -68,7 +68,7 @@ popfq
 
 Nếu handler chỉ muốn thực hiện một bước, hãy xóa `0x100` trong `EFlags` của context được tiếp tục trước khi tiếp tục chạy. Đồng thời phân biệt các bước do TF kích hoạt với sự kiện hardware-breakpoint bằng cách kiểm tra địa chỉ kích hoạt và trạng thái debug; cả hai đều có thể xuất hiện dưới dạng `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Để biết về các thiết lập first-chance/second-chance của `sxe`, `sxd` và `sxi` trong WinDbg, xem [Tự động hóa exception trong WinDbg](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Check Point Research - Anti-Debug: Exceptions](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Xử lý exception của debugger](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

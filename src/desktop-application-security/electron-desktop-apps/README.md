@@ -591,7 +591,7 @@ npm start
 
 Địa chỉ đã xuất bản trước đây dành cho dấu trang hiện có: [Ứng dụng desktop Electron](https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-web/electron-desktop-apps/index.html#rce-xss--contextisolation). Tuyến dẫn đến toàn bộ trang sẽ chuyển hướng đến đây; fragment lịch sử không được duy trì.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Phishing và thu thập thông tin xác thực trong ứng dụng Electron](https://shabarkin.medium.com/unsafe-content-loading-electron-js-76296b6ac028)
 - [2] [Đọc file tùy ý trong ứng dụng Facebook Messenger Desktop](https://medium.com/@renwa/facebook-messenger-desktop-app-arbitrary-file-read-db2374550f6d)

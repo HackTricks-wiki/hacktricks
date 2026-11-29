@@ -562,7 +562,7 @@ NCryptSignHash(...)
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Unit 42 – Điều tra các chiến dịch kéo dài nhiều năm, không bị phát hiện, nhắm vào các lĩnh vực có giá trị cao](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
 - [2] [0xdf – HTB/VulnLab JobTwo: Lừa đảo bằng macro Word VBA qua SMTP → giải mã thông tin xác thực hMailServer → Veeam CVE-2023-27532 để lên SYSTEM](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)

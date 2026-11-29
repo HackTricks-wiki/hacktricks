@@ -31,7 +31,7 @@ Danh sách firmlinks có thể tìm thấy trong tệp **`/usr/share/firmlinks`*
 
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hướng dẫn APFS - Tính năng - Tài liệu dành cho nhà phát triển Apple](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/Features/Features.html)
 

@@ -10,7 +10,7 @@ Carlos điều hành HackTricks. Đây là một wiki an ninh mạng do cộng �
 
 HackTricks cũng tạo nơi để các nhà nghiên cứu chia sẻ phát hiện mới, giúp độc giả cập nhật các kỹ thuật bảo mật hiện hành.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [HackTricks-wiki/hacktricks — kho lưu trữ GitHub](https://github.com/HackTricks-wiki/hacktricks)
 

@@ -127,7 +127,7 @@ git -C "$REPO_DIR" log --all -p -G 'gh[pousr]_|github_pat_|BEGIN [A-Z ]+PRIVATE 
 
 Để săn tìm secret chuyên biệt, dùng GitHub dork trên toàn tổ chức và các công cụ như TruffleHog/Gitleaks, hãy xem [trang GitHub leaked secrets](github-leaked-secrets.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Cú pháp GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

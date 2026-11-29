@@ -87,7 +87,7 @@ Dấu hiệu mạnh nhất là sự bất nhất giữa các lớp, không phả
 4. Object/registry/process/image callback, minifilter instance và hook có address không thuộc về driver được liệt kê bình thường.
 5. Khác biệt giữa inventory process, module, callback và network dựa trên list với dựa trên scan.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Kaspersky Securelist - HoneyMyte cải tiến CoolClient bằng Windows kernel rootkit có chữ ký](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [README LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

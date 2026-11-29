@@ -73,7 +73,7 @@ sudo eslogger tcc_modify
 
 Điều này hữu ích cho cả defender lẫn red teamer đang tự đánh giá: nếu mục tiêu có stack dựa trên ES đã trưởng thành, **các chuỗi bypass Gatekeeper / TCC được người dùng phê duyệt có thể dễ bị phát hiện hơn trước rất nhiều**. Để tìm hiểu về các biện pháp bảo vệ này, xem [Gatekeeper / Quarantine / XProtect](macos-security-protections/macos-gatekeeper.md) và [TCC](macos-security-protections/macos-tcc/README.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 
 - [1] [Objective-See - TCCing là Tin mới được! Apple cuối cùng đã thêm các sự kiện TCC vào Endpoint Security!](https://objective-see.org/blog/blog_0x7F.html)

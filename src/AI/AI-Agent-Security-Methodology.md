@@ -124,7 +124,7 @@ Bộ lọc prompt và system prompt tốt hơn có thể làm tăng chi phí cho
 
 Để tìm hiểu về agent card A2A, luồng tác vụ và bề mặt tấn công của chúng, xem [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Top 10 ứng dụng Agentic năm 2026 của OWASP](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [Cẩm nang của hacker về tấn công AI Agent](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

@@ -85,7 +85,7 @@ Thông thường, _execa_ cố gắng thực thi "_nvidia-smi.exe_", được ch
 
 Cụ thể, đối số bị thay thế bằng cách tác động đến các đường xử lý phân giải lệnh và xử lý đối số trong parser `cross-spawn` phiên bản cũ.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Electron: Lạm dụng việc thiếu context isolation - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [RCE trong ứng dụng Discord Desktop](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

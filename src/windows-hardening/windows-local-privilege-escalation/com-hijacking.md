@@ -259,7 +259,7 @@ Notes
 - Bạn có thể áp dụng cùng logic này cho các thành phần COM khác được gọi thường xuyên; luôn xác định `LIBID` thực từ `HKCR\CLSID\{CLSID}\TypeLib` trước.
 - Trên hệ thống 64-bit, bạn cũng có thể tạo khóa con `win64` cho các consumer 64-bit.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Chiếm quyền điều khiển TypeLib – Kỹ thuật duy trì COM mới (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – Chiến dịch ZipLine: Cuộc tấn công phishing tinh vi nhắm vào các công ty Hoa Kỳ](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

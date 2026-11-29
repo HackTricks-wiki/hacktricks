@@ -148,7 +148,7 @@ Khi một nguồn có vẻ cục bộ bị nghi ngờ, hãy lập một dòng th
 6. bảo quản thiết bị bị nghi ngờ và trạng thái mạng khả biến; không tùy tiện tắt rồi bật nguồn;
 7. xác định liệu nguồn có vẻ là cơ sở hạ tầng do tác nhân kiểm soát hay là một nạn nhân khác.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Volexity — Tấn công Nearest Neighbor: Cách một APT của Nga vũ khí hóa các mạng Wi-Fi lân cận](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Turla vệ tinh: C2 của APT trên bầu trời](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

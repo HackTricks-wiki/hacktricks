@@ -123,7 +123,7 @@ Khi audit mạng zero-copy, đừng chỉ tìm các helper sao chép hoặc di c
 
 Một bản sửa lỗi vững chắc phải bao quát mọi đường đi khiến skb có thể tồn tại—bao gồm cả action continuation và recirculation—đồng thời tính đến các clone dùng chung `skb_shinfo()`. Ở phía consumer, lỗi xác thực không hoàn tác các lần ghi plaintext đã được thực hiện bởi phép biến đổi AEAD tại chỗ, vì vậy cần kiểm tra foreign-storage trước khi bắt đầu giải mã.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Loạt bản sửa lỗi netdev của Doyensec: net: không xóa dấu frag zerocopy khỏi skb được forward](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Việc xóa dấu Forwarded-SKB trong Open vSwitch cho phép LPE page-cache ESP có thể tái hiện một cách xác định](https://blog.doyensec.com/2026/09/17/ovs.html)

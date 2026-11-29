@@ -35,7 +35,7 @@ Một số công cụ web và dòng lệnh có thể tạo payload bind shell v�
 - **xc** là một reverse shell nhỏ, đa nền tảng dành cho Linux và Windows.<sup>[[7]](#references)</sup>
 - **pyminifier** không phải là công cụ tạo shell, nhưng có thể rút gọn hoặc làm rối payload Python khi cần đến phép biến đổi đó.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [reverse-shell.sh - Công cụ tạo reverse shell](https://reverse-shell.sh/)
 - [2] [revshells.com - Công cụ tạo reverse shell](https://www.revshells.com/)

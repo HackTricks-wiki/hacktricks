@@ -190,7 +190,7 @@ Một helper có thể gọi được, trả về `bcrypt(user_input || secret)`
 
 Để dùng secret đã khôi phục cho một tài khoản khác, cũng cần có bằng chứng rằng hash bị lộ của tài khoản đó được tạo bằng **cùng** secret và phép biến đổi, cùng với một thông tin xác thực hoặc đường đăng nhập riêng biệt. Chỉ nên xem helper băm chạy bằng quyền root là một oracle nếu người dùng có quyền thấp hơn có thể gọi nó theo chính sách quyền hiện hành; việc liệt kê máy chủ một cách thụ động không nhất thiết phải gọi helper hoặc gửi mật khẩu tùy chọn.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [SkullSecurity - Mọi điều cần biết về các cuộc tấn công mở rộng độ dài hash](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Mã xác thực thông điệp bằng hash có khóa](https://csrc.nist.gov/pubs/fips/198-1/final)

@@ -105,7 +105,7 @@ Các bản cập nhật tháng 12 năm 2025 của Microsoft đã khắc phục c
 - Tránh các lớp `File*BypassAccessCheck` cho thao tác do user điều khiển. Nếu mã nội bộ thực sự cần dùng chúng, hãy giới hạn đường dẫn đó bằng một quyết định cấp quyền độc lập với các cờ truy cập do user kiểm soát.
 - Vá các hệ thống bị ảnh hưởng. Bề mặt dễ bị tấn công có liên quan khi Virtual Machine Platform tải `storvsp.sys`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

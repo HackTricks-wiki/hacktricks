@@ -361,7 +361,7 @@ kern_return_t kr = IOConnectCallStructMethod(conn, X, buf, sizeof(buf), buf, &ou
 | CVE-2021-30838 | Nhầm lẫn kiểu user-client của IOKit trong các driver đồ họa |
 | CVE-2024-44197 | Ghi OOB trong IOGPUFamily thông qua các đối số DriverKit sai định dạng |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bản cập nhật bảo mật của Apple – macOS Sequoia 15.1 / Sonoma 14.7.1 (IOGPUFamily)](https://support.apple.com/en-us/121564)
 - [2] [Rapid7 – Tóm tắt IOHIDFamily CVE-2024-27799](https://www.rapid7.com/db/vulnerabilities/apple-osx-iohidfamily-cve-2024-27799/)

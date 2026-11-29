@@ -75,7 +75,7 @@ Một chuỗi khai thác đơn giản là ghi đè giá trị **cấu hình serv
 uiaccess-admin-protection-bypass.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tạm biệt RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [PoC RegPwn](https://github.com/mdsecactivebreach/RegPwn)

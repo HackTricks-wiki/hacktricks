@@ -644,7 +644,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
   - `X`: Tệp không xác định
   - `B`: Tệp bị hỏng
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Cẩm nang thực địa về điều tra pháp chứng malware trên hệ thống Linux: Cẩm nang thực địa về điều tra pháp chứng kỹ thuật số – Chương 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Giải thích về log Linux](https://www.plesk.com/blog/featured/linux-logs-explained/)

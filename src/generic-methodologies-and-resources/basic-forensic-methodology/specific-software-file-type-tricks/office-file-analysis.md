@@ -39,7 +39,7 @@ Trong quá trình phân tích động, hàm `GetObject` của VBA có thể lấ
 
 Đối với các tệp Revit RFA sử dụng OLE/CFBF, xem [tính toán lại ECC, gzip có kiểm soát và khai thác deserializer](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md); quy trình khai thác parser này tách biệt với việc phân loại ban đầu tài liệu Office.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu về OLE Compound File (CFBF)](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Cẩm nang thực địa Forensics CTF](https://trailofbits.github.io/ctf/forensics/)

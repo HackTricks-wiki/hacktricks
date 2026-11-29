@@ -171,7 +171,7 @@ Group3r.exe -f gpo.log   # -s to stdout
 PingCastle.exe --healthcheck --server corp.local --user bob --password "P@ssw0rd!"
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [BloodHound Community Edition v8 ra mắt với OpenGraph: Các đường tấn công danh tính vượt ra ngoài Active Directory & Entra ID](https://specterops.io/blog/2025/07/29/bloodhound-community-edition-v8-launches-with-opengraph-identity-attack-paths-beyond-active-directory-entra-id/)
 - [2] [RustHound-CE](https://github.com/g0h4n/RustHound-CE)

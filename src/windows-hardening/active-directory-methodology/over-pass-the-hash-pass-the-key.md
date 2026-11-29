@@ -101,7 +101,7 @@ Bạn cũng có thể tạo vùng cách ly tương tự ngay trong Rubeus bằng
 
 Điều này giúp tránh ghi đè TGT của phiên hiện tại và thường an toàn hơn so với nhập ticket vào phiên đăng nhập hiện có.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tarlogic - Kerberos (II): Tấn công Kerberos như thế nào?](https://www.tarlogic.com/es/blog/como-atacar-kerberos/)
 - [2] [GhostPack - Rubeus (Kho lưu trữ GitHub)](https://github.com/GhostPack/Rubeus)

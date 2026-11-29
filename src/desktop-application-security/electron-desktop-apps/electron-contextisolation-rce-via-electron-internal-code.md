@@ -58,7 +58,7 @@ Exploit:
 
 <figure><img src="../../images/image (89).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tài liệu Electron - Cách ly ngữ cảnh](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [2] [Electron: Lợi dụng việc thiếu cách ly ngữ cảnh - CureCon](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=41)

@@ -138,7 +138,7 @@ Kiểm tra xem payloads có chứa văn bản tài liệu, mã định danh ngư
 
 Trên các server này, quá trình xác thực cũng có thể diễn ra quá muộn. Trong server Python FastAPI của Chroma (từ phiên bản 1.0.0 đến ít nhất 1.5.8, CVE-2026-45829), route tạo collection đã khởi tạo hàm embedding do client cung cấp trước khi kiểm tra xác thực. Một cấu hình tham chiếu đến model Hugging Face do attacker kiểm soát với `trust_remote_code: true` đã chạy code của attacker ngay cả khi request bị từ chối. Rust frontend không bị ảnh hưởng.<sup>[[32]](#references)</sup> Khi request mang theo cấu hình model hoặc plugin, hãy kiểm tra request không có thông tin xác thực và theo dõi xem có yêu cầu fetch ra ngoài đến repository model của bạn hay không.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Câu hỏi thường gặp về Ollama](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Tài liệu API Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md)

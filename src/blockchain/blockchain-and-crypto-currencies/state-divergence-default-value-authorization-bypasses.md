@@ -75,7 +75,7 @@ Các thuộc tính hồi quy có tín hiệu cao là:<sup>[[1]](#references)[[2]
 - Các thao tác tự cấp quyền thất bại không được làm thay đổi ACL hoặc bật các lời gọi đặc quyền ở bước sau.
 - Việc thay đổi chế độ không thể âm thầm thay đổi biểu diễn mà kiểm tra phân quyền coi là có thẩm quyền.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Sai lệch trạng thái dẫn đến truy cập trái phép (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Sửa các bước kiểm tra nguồn cung cũ](https://github.com/provenance-io/provenance/pull/2734)

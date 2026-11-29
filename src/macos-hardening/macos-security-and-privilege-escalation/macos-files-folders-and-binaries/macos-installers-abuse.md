@@ -238,7 +238,7 @@ productbuild --distribution dist.xml --package-path myapp.pkg final-installer.pk
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [DEF CON 27 - Giải nén Pkgs: Nhìn bên trong các gói cài đặt macOS và những lỗi bảo mật phổ biến](https://www.youtube.com/watch?v=iASSG0_zobQ)
 - [2] [OBTS v4.0: "Thế giới hoang dã của các bộ cài macOS" - Tony Lambert](https://www.youtube.com/watch?v=Eow5uNHtmIg)

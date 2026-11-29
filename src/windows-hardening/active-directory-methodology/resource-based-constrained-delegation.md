@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Nếu LDAP signing/channel binding **bị tắt** và bạn có thể tạo machine account, các công cụ như **KrbRelayUp** có thể relay Kerberos auth bị ép buộc đến LDAP, đặt `msDS-AllowedToActOnBehalfOfOtherIdentity` cho machine account của bạn trên computer object mục tiêu, rồi lập tức mạo danh **Administrator** qua S4U từ máy bên ngoài host.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Vẫy đuôi chó: Lạm dụng Resource-Based Constrained Delegation để tấn công Active Directory](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Một góc nhìn khác về Delegation – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

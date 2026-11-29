@@ -165,7 +165,7 @@ if status == errSecSuccess, let items = result as? [[String: Any]] {
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [#OBTS v5.0: "Bẻ khóa Keychain của macOS" - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

@@ -282,7 +282,7 @@ curl 'https://read.amazon.com/renderer/render' \
 - Trong thử nghiệm 920 trang được trích dẫn, 361 glyph duy nhất đã được khớp (100%) với SSIM trung bình là 0.9527.<sup>[[1]](#references)</sup>
 - Báo cáo nguồn mô tả EPUB được tái dựng là gần như không thể phân biệt với bản gốc.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Cách tôi đảo ngược cơ chế làm rối trên Kindle Web của Amazon vì ứng dụng của họ quá tệ (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – Công cụ kết xuất SVG sang PNG](https://cairosvg.org/)

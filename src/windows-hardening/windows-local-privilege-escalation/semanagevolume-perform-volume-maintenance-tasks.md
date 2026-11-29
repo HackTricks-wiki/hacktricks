@@ -86,7 +86,7 @@ Nếu bạn có thể đọc private key của Enterprise CA từ kho machine ke
 - Với application secret nằm ngoài đường dẫn CA-key, DPAPI hoặc DPAPI-NG có thể khiến việc sao chép tệp dữ liệu không đủ để truy cập, bằng cách bảo vệ tệp theo user, machine, group hoặc principal được ủy quyền khác. Cách này không bảo vệ plaintext vốn đã có thể được principal bị xâm phạm truy cập.<sup>[[4]](#references)</sup>
 - Đảm bảo các đường dẫn upload, temp và extraction không thể thực thi và được tách biệt (biện pháp phòng thủ trong web context thường đi kèm với chuỗi post-exploitation này).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft – Thực hiện tác vụ bảo trì volume (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege được dùng để đọc CA key → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

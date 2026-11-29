@@ -79,7 +79,7 @@ Sau một bản vá thành công và tương thích với bản build, gọi Sti
 
 Đừng tin vào menu firmware như một cách xác thực. Kiểm tra **System Information (`msinfo32.exe`) → Kernel DMA Protection**, xác minh riêng VBS, kiểm tra xem hệ điều hành có nhận được bảng DMAR hợp lệ hay không, và kiểm tra khả năng truy cập DMA thực tế. Windows chỉ báo cáo Kernel DMA Protection khi nền tảng và firmware hỗ trợ cấu hình IOMMU bắt buộc.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [DMAReaper - Vô hiệu hóa Kernel DMA Protection bằng cách ghi đè DMAR trước khi khởi động](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Phần mềm tấn công Direct Memory Access](https://github.com/ufrisk/pcileech)

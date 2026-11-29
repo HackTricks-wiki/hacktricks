@@ -141,7 +141,7 @@ Không thêm anti-forensics, hủy log, relay bị xâm nhập hoặc danh tính
 - [ ] Các vụ việc lạm dụng với nhà cung cấp đã được đóng và khách hàng nhận được các source indicator cuối cùng.
 - [ ] Operator thứ hai xác minh không còn hạ tầng nào hoạt động.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [NIST CSRC — Quy tắc tham gia](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Hướng dẫn kỹ thuật về kiểm thử và đánh giá an toàn thông tin](https://csrc.nist.gov/pubs/sp/800/115/final)

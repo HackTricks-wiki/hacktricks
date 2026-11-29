@@ -118,7 +118,7 @@ Trên Linux, PID namespace tổ tiên của host có thể nhìn thấy các pro
 
 Khi thông tin xác thực, capabilities và chính sách LSM/ptrace của host cho phép, một điều tra viên trên host có đủ quyền có thể **dump bộ nhớ process** và tìm kiếm **thông tin xác thực**, [**giống như trong ví dụ sau**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Docker container diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

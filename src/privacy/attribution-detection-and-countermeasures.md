@@ -200,7 +200,7 @@ Dùng các mức độ tin cậy:
 
 Luôn duy trì ít nhất hai giả thuyết: hạ tầng do tác nhân vận hành so với trung gian bị xâm phạm/dùng chung; một tác nhân so với dịch vụ nhiều bên thuê; né tránh có chủ đích so với hành vi bảo mật/CDN hợp pháp. Khả năng giải thích sự không chắc chắn là một phần của quá trình phát hiện chính xác.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Google Cloud/Mandiant — Các tác nhân gián điệp liên hệ với Trung Quốc sử dụng mạng ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — DNS Fast Flux (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

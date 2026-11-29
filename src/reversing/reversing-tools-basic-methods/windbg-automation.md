@@ -83,7 +83,7 @@ Với những logic khó viết bằng command language, PyKD cung cấp quyền
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Corelan: Gỡ lỗi - Tự động hóa và viết script trong WinDBG(X) - Phần 1](https://corelan.be/index.php/2026/04/17/debugging-windbgx-automation-scripting-part-1)
 - [2] [Microsoft: sx, sxd, sxe, sxi, sxn, sxr, sx- (Thiết lập ngoại lệ)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)

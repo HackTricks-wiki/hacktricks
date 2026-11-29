@@ -1146,7 +1146,7 @@ Khi xác thực qua một trust, AD thêm **SID của Authenticated Users** vào
 Cả hai tình huống đều làm **tăng bề mặt tấn công** giữa các forest. Kẻ tấn công có thể khai thác các thiết lập của certificate template để giành thêm đặc quyền trong một domain bên ngoài.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [aniqfakhrul/CVE-2026-54121 kho lưu trữ PoC](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Phân tích kỹ thuật Certighost](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

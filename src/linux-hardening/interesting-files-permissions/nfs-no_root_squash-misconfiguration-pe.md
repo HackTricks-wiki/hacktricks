@@ -153,7 +153,7 @@ drwxr-x---  6 1008 1009 1024 Apr  5  2017 9.3_old
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [lnv42/libnfs](https://github.com/lnv42/libnfs)
 - [2] [Câu chuyện về một kỹ thuật nâng quyền NFS ít được biết đến](https://www.errno.fr/nfs_privesc.html)

@@ -189,7 +189,7 @@ Privacy Pass là một tính năng ứng dụng, không phải thứ người d�
 - [ ] Có thể khôi phục mà không liên kết các danh tính không liên quan.
 - [ ] Log, lịch sử và dịch vụ chia sẻ tạm thời có quy tắc ngừng hoạt động/lưu giữ.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Signal — Quyền riêng tư số điện thoại và tên người dùng](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

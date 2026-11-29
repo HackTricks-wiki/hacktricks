@@ -192,7 +192,7 @@ Chúng tôi ghi nhận và biết ơn những nhà phát triển sau:
 
 Đặc biệt cảm ơn Tiến sĩ Samuel Mantravadi và Joseph Reith đã đóng góp cho dự án này.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [FISSURE - Khung RF (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [Bài báo về FISSURE (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)

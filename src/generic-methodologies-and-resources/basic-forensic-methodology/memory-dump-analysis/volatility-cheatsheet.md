@@ -897,7 +897,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 
 Trên các hệ thống dựa trên BIOS, MBR ở sector 0 chứa mã khởi động chính và bảng phân vùng. Microsoft ghi rõ rằng `bootsect /mbr` cập nhật mã mà không thay đổi bảng đó.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Volatility, ghi chú nhanh của tôi (Phần 1): Nhận dạng ảnh](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [Tìm Kernel Debugger Block](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

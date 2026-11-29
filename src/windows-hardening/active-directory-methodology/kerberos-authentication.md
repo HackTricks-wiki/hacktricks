@@ -73,7 +73,7 @@ Diễn giải thực tế:
 - **`KRB_AP_ERR_SKEW`** → Đồng hồ của bạn bị lệch. Hãy đồng bộ thời gian với DC trước khi kiểm tra bất kỳ vấn đề nào khác.
 - **`KDC_ERR_BADOPTION`** trong các luồng S4U / delegation → thường có nghĩa là **người dùng nhạy cảm/không thể ủy quyền**, dùng sai mô hình delegation, hoặc bạn đang thử **classic KCD** trong khi chỉ **RBCD** mới chấp nhận ticket S4U2Self không thể forward.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 - [1] [Microsoft Learn - Phát hiện và khắc phục việc sử dụng RC4 trong Kerberos](https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos)
 - [2] [Microsoft Support - Hướng dẫn hardening Windows mới nhất và các mốc thời gian quan trọng](https://support.microsoft.com/en-us/topic/latest-windows-hardening-guidance-and-key-dates-eb1bd411-f68c-4d74-a4e1-456721a6551b)
 - [3] [Kerberos (I): Kerberos hoạt động như thế nào? – Lý thuyết](https://www.tarlogic.com/en/blog/how-kerberos-works/)

@@ -318,7 +318,7 @@ Trên OpenBSD, khi S/Key được cấu hình, `/etc/skey` thuộc sở hữu c�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Xác thực pkexec/pkttyagent không cần phiên GUI (sự cố NixOS #18012)](https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903)
 - [2] [SystemGroups - Wiki Debian](https://wiki.debian.org/SystemGroups)

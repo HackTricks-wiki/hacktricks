@@ -134,7 +134,7 @@ Dùng cách này để:
 - Thử payload nhỏ trước khi ghi chúng vào flash
 - Khôi phục function pointer, chuỗi và bảng descriptor một cách an toàn
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Pwnd Blaster: Hack PC bằng loa mà không cần chạm vào máy](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

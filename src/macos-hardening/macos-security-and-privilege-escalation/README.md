@@ -120,7 +120,7 @@ macos-privilege-escalation.md
 
 - [https://github.com/usnistgov/macos_security](https://github.com/usnistgov/macos_security)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ứng phó sự cố OS X: Lập trình và phân tích](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
 - [2] [Nghệ thuật phân tích malware trên Mac, Tập 1 - Phân tích](https://taomm.org/)

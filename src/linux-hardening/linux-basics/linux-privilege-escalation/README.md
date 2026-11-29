@@ -2378,7 +2378,7 @@ Tìm hiểu thêm và xem một pattern tổng quát có thể áp dụng cho c�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [0xdf – HTB Planning (nâng quyền qua giao diện Crontab, tái sử dụng thông tin xác thực zip -P)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: payload .text_sig giả mạo cho monitor được cron thực thi](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

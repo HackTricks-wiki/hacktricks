@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 Nếu các khoảng chứa nhiều giá trị trong mỗi khai báo, trước tiên hãy tách theo dấu phẩy rồi chuẩn hóa (`tr ',+' '\n'`). Python có thể phân tích và xuất các byte khi định dạng không nhất quán.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Báo cáo kỹ thuật Unicode #36: Các cân nhắc về bảo mật Unicode](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: Steganography Unicode bằng ký tự có độ rộng bằng không và homoglyph](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

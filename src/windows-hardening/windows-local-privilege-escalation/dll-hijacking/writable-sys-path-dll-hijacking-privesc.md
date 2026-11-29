@@ -155,7 +155,7 @@ Xóa các quyền ghi yếu khỏi mọi thư mục trong Machine `PATH` và xó
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Windows DLL Hijacking (hy vọng đã được giải thích rõ)](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [DLL đáng ngờ được tải để duy trì truy cập hoặc leo thang đặc quyền](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

@@ -122,7 +122,7 @@ csrutil status                    # Check SIP state
 spctl --status                    # Confirm Gatekeeper state
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Joseph Ravichandran - TRAVERTINE: CVE-2025-24118](https://jprx.io/cve-2025-24118/)
 - [2] [Microsoft Security Blog - Phân tích CVE-2024-44243, lỗ hổng bypass System Integrity Protection trên macOS thông qua kernel extension](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)

@@ -339,7 +339,7 @@ protections/namespaces/pid-namespace.md
 protections/namespaces/network-namespace.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Thoát khỏi privileged container cho vui](https://pwning.systems/posts/escaping-containers-for-fun/)
 

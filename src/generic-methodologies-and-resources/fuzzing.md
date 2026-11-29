@@ -504,7 +504,7 @@ Sau một campaign, chạy lại corpus hàng đợi đã lưu để tạo báo 
 
 Chạy lệnh từ **cùng package** và với **cùng mục tiêu `-fuzz`** để gosentry phân giải đúng trạng thái campaign được lưu trong cache.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Fuzzing ngữ pháp đột biến](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

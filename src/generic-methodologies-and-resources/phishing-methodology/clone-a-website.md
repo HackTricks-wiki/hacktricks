@@ -35,7 +35,7 @@ Kho lưu trữ Social-Engineer Toolkit (SET) mô tả SET là một framework ki
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Sổ tay GNU Wget](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Tài liệu Python `http.server`](https://docs.python.org/3/library/http.server.html)

@@ -173,7 +173,7 @@ $ tar xf SynologyPhotos-rtd1619b-1.7.0-0794.tar
 * [`libsodium`](https://github.com/jedisct1/libsodium) – triển khai tham chiếu của XChaCha20-Poly1305 secretstream.
 * [`msgpack`](https://msgpack.org/) – tuần tự hóa header.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Trích xuất archive Synology được mã hóa – Synacktiv (Pwn2Own IE 2024)](https://www.synacktiv.com/publications/extraction-des-archives-chiffrees-synology-pwn2own-irlande-2024.html)
 - [2] [synodecrypt trên GitHub](https://github.com/synacktiv/synodecrypt)

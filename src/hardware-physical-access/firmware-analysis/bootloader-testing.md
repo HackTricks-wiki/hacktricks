@@ -201,7 +201,7 @@ Thận trọng khi tương tác với SPI/NAND flash trong giai đoạn đầu c
 - Nếu mục tiêu sử dụng cập nhật hai phân vùng / A/B, hãy xem lại các kỹ thuật chống rollback và làm lệch trạng thái phân vùng trong [tổng quan phân tích firmware](README.md) để không bỏ sót các lỗ hổng tin cậy chỉ xuất hiện ở trình cập nhật, bên ngoài chính bootloader.
 - Nếu userland cung cấp `fw_printenv/fw_setenv`, hãy xác thực rằng `/etc/fw_env.config` khớp với vùng lưu trữ env thực tế. Offset cấu hình sai có thể khiến bạn đọc/ghi nhầm vùng MTD.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Phương pháp kiểm thử bảo mật firmware](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [Phát hiện LogoFAIL: Mối nguy hiểm từ việc phân tích hình ảnh trong quá trình khởi động hệ thống](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

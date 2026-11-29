@@ -34,7 +34,7 @@ Primitive này chỉ cho phép tạo file hoặc directory được bảo vệ. 
 
 Để xem các kỹ thuật bổ trợ nhằm chủ động kéo dài race trong Windows path lookup, hãy xem [Khai thác race condition trong kernel qua slow path của Object Manager](kernel-race-condition-object-manager-slowdown.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Exodus Intelligence - Lỗ hổng leo thang đặc quyền TOCTOU trong Windows Cloud Files Minifilter của Microsoft](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - Hàm CfCreatePlaceholders](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

@@ -50,7 +50,7 @@ netexec smb <dc_fqdn> -u IT-COMPUTER3$ -p 'RecoveredPass' -k
 - Nếu cần, hãy tạo krb5.conf cho realm AD: `netexec smb <dc_fqdn> --generate-krb5-file krb5.conf`
 - Sau này, hãy ánh xạ RID sang principal qua LDAP/BloodHound khi bạn đã có bất kỳ foothold nào đã xác thực.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [MS-SNTP: Giao thức thời gian mạng đơn giản của Microsoft](https://winprotocoldoc.z19.web.core.windows.net/MS-SNTP/%5bMS-SNTP%5d.pdf)
 - [2] [Secura – Sách trắng về Timeroasting](https://www.secura.com/uploads/whitepapers/Secura-WP-Timeroasting-v3.pdf)

@@ -495,7 +495,7 @@ Xem thêm: [Nạp Mach-O phản chiếu](../macos-proces-abuse/reflective-mach-o
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Các slice Mach-O không đơn giản như bạn nghĩ](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Trang hướng dẫn sử dụng dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

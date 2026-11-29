@@ -74,7 +74,7 @@ function transfer(address _to, uint256 _value) external {
 - **Thiết kế hợp đồng**: tránh cho phép delegatecall tùy ý trong ví multisig/treasury, trừ khi thực sự cần thiết. Coi mọi con trỏ triển khai là một cơ chế nâng cấp: bảo vệ bằng kiểm soát truy cập rõ ràng và giới hạn mục tiêu/selector của delegatecall; chỉ chuyển con trỏ sang một slot khác không phải là biện pháp phòng thủ đầy đủ.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Giám sát**: cảnh báo khi ví nắm giữ tiền treasury thực thi delegatecall, cũng như khi đề xuất thay đổi `operation` khỏi các mẫu `call` thông thường.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Phân tích pháp chứng của AnChain.AI về vụ khai thác Safe của Bybit](https://www.anchain.ai/blog/bybit)
 - [2] [Phân tích của Zero Hour Technology về vụ xâm phạm bundle của Safe](https://www.panewslab.com/en/articles/7r34t0qk9a15)

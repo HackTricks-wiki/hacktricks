@@ -327,7 +327,7 @@ Khi dùng trên Linux hoặc macOS, nó có một số lệnh thú vị:
 - `run`: Thực thi một lệnh từ đĩa kèm tham số, cho phép chạy binary hoặc script trên hệ thống target.
 - `pty`: Mở một PTY tương tác, cho phép tương tác trực tiếp với shell trên hệ thống target.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ma trận tính năng Agent của cộng đồng Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [README của Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)

@@ -142,7 +142,7 @@ Giấy phép này không cấp bất kỳ quyền nào đối với nhãn hiệu
 >
 > Khi sử dụng cuốn sách này, người dùng đồng ý miễn trừ các tác giả và nhà xuất bản khỏi mọi trách nhiệm và nghĩa vụ pháp lý đối với bất kỳ thiệt hại, tổn thất hoặc tổn hại nào có thể phát sinh từ việc sử dụng cuốn sách này hoặc bất kỳ thông tin nào trong đó.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [HackTricks-wiki/hacktricks — Kho lưu trữ GitHub](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — Kho lưu trữ GitHub](https://github.com/HackTricks-wiki/hacktricks-cloud)
