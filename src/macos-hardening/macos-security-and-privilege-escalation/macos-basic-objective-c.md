@@ -70,7 +70,7 @@ Los métodos de clase se definen con el **signo más** (+), no con el guion (-) 
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Métodos de lectura y escritura de propiedades
 
 Para **establecer** y **obtener** propiedades, puedes hacerlo mediante la **notación de punto** o como si estuvieras **llamando a un método**:
 ```objectivec
