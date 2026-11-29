@@ -157,7 +157,7 @@ Nghiên cứu đó ghi nhận các bản sao trong `%LOCALAPPDATA%\Temp\WPDNSE\{
 
 Trên Vista trở lên, hãy kiểm tra `C:\Windows\inf\setupapi.dev.log` để tìm hoạt động cài đặt thiết bị. Tiêu đề phần có chứa dấu thời gian `Section start`; chúng ghi lại quá trình xử lý thiết lập và cần được đối chiếu với các bằng chứng kết nối khác, thay vì được xem là thời điểm cắm thiết bị thực tế chính xác.<sup>[[17]](#references)</sup>
 
-![Thông tin Registry - setupapi: Kiểm tra tệp C: Windows inf setupapi.dev.log để lấy dấu thời gian về thời điểm kết nối USB (tìm Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Thông tin Registry - setupapi: Kiểm tra tệp C: Windows inf setupapi.dev.log để lấy dấu thời gian về thời điểm kết nối USB (tìm Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
