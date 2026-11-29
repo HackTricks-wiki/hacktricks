@@ -105,4 +105,5 @@ python3 lorapwn/bruteforce_join.py --pcap smartcity.pcap --wordlist top1m.txt
 - [7] [NVD — CVE-2022-45228](https://nvd.nist.gov/vuln/detail/CVE-2022-45228)
 - [8] [Каталог магістерських робіт CTU — аналіз безпеки протоколів LPWAN із використанням технології SDR](https://fit.cvut.cz/en/faculty/people/5076-ing-jiri-dostal-ph-d/theses)
 - [9] [Трансивер GNU Radio `gr-lora_sdr` від EPFL](https://github.com/tapparelj/gr-lora_sdr)
+
 {{#include ../../banners/hacktricks-training.md}}

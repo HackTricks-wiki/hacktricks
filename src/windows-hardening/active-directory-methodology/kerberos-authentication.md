@@ -80,4 +80,5 @@ $_.ProviderName -eq 'Microsoft-Windows-Kerberos-Key-Distribution-Center' -and $_
 - [6] [Microsoft - Вразливість зіставлення сертифікатів Kerberos CVE-2025-26647](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-26647)
 - [7] [Microsoft Learn - Огляд Delegated Managed Service Accounts](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-overview)
 - [8] [Microsoft Learn - Вимоги до сертифікатів Smart Card і перевірка KDC](https://learn.microsoft.com/en-us/windows/security/identity-protection/smart-cards/smart-card-certificate-requirements-and-enumeration)
+
 {{#include ../../banners/hacktricks-training.md}}

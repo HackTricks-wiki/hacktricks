@@ -140,4 +140,5 @@ flipper-zero/fz-infrared.md
 - [3] [aIR-Jumper: приховане виведення даних з ізольованих мереж і проникнення в них через камери безпеки та інфрачервоне випромінювання (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Блог Flipper Zero — випуск прошивки 1.0](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote — документація з використання та протоколів](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -68,4 +68,5 @@ SageMath часто корисний для алгебраїчних обчис�
 
 - [1] [Документація PyCryptodome — встановлення](https://www.pycryptodome.org/src/installation)
 - [2] [Документація SageMath — посібник зі встановлення](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

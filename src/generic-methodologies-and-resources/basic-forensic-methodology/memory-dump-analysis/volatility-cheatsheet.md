@@ -758,4 +758,5 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 - [7] [Параметри командного рядка Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Посібник — plugins Volatility і аналіз malware](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [README Volatility 3](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

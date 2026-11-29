@@ -130,4 +130,5 @@ implant -> synthetic state -> sensitive API
 - [2] [LLVM - Визначення кодування compact unwind для Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Аутентифікація вказівників](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Стандарт викликів процедур для 64-бітної архітектури Arm](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

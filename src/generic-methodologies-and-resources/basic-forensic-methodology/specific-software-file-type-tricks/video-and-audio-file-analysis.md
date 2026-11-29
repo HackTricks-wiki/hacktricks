@@ -15,4 +15,5 @@
 ## References
 
 - [1] [Аналіз відео- та аудіофайлів – CTF Field Guide від Trail of Bits](https://trailofbits.github.io/ctf/forensics/)
+
 {{#include ../../../banners/hacktricks-training.md}}

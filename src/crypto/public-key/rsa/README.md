@@ -166,5 +166,6 @@ bignumLimbs[numLimbs - 1] |= 0x80000000;
 - [1] [Trail of Bits - Факторизація ключів RSA із "short-sleeve" за допомогою поліномів](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [badkeys: окремий інструмент](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

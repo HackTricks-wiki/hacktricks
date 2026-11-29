@@ -37,4 +37,5 @@ macOS також підтримує облікові записи програм
 
 - [1] [Apple Developer — корисне навантаження керування обліковими записами пристрою](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — дозволи BSD і власність: облікові записи адміністратора та root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

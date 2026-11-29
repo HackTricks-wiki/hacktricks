@@ -37,4 +37,5 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 - [1] [MacRumors - Apple починає перехід на рандомізовані серійні номери](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Як знайти назву моделі та серійний номер Mac](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Розшифрування значення серійного номера Apple](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

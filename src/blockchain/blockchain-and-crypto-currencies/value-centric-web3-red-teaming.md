@@ -105,4 +105,5 @@
 
 - [1] [Кіберфреймворк загроз для цифрових активів AADAPT(TM) (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Фреймворк MITRE AADAPT як дорожня карта для Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

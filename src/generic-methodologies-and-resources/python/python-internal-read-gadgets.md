@@ -106,4 +106,5 @@ __loader__.__init__.__globals__['sys'].modules['os'].environ['FLAG']
 - [3] [CTFtime.org / idekCTF 2022 / task manager / Writeup](https://ctftime.org/writeup/36082)
 - [4] [Tweedle Dum & Dee – writeup FCSC 2023](https://vozec.fr/writeups/tweedle-dum-dee/)
 - [5] [Вразливість Django-Unicorn Class Pollution, що призводить до RCE, XSS, DoS і Authentication Bypass (GHSA-g9wf-5777-gq43)](https://github.com/adamghill/django-unicorn/security/advisories/GHSA-g9wf-5777-gq43)
+
 {{#include ../../banners/hacktricks-training.md}}

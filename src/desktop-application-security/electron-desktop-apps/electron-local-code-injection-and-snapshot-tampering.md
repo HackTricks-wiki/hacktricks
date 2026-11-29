@@ -165,4 +165,5 @@ Array.isArray = function() {
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium: вимкнення завантаження непідписаного коду (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
 - [10] [Поширені запитання про безпеку Chrome: атаки з фізичним локальним доступом поза межами моделі загроз](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+
 {{#include ../../banners/hacktricks-training.md}}

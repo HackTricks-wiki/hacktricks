@@ -58,4 +58,5 @@ SWD — це двоконтактний налагоджувальний інт�
 - [3] [JTAGenum — перебір контактів JTAG на Arduino](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — налагоджувальні інтерфейси з малою кількістю контактів для систем із кількома пристроями](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — контактні майданчики для налагоджувальних і програмувальних кабелів](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -182,4 +182,5 @@ Elixir, Mix, Phoenix і багато релізів Elixir зрештою зап
 - [10] [Документація Ruby — параметри командного рядка Ruby](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [Команда `erl` і змінні середовища](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Релізи Elixir і параметри середовища VM](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

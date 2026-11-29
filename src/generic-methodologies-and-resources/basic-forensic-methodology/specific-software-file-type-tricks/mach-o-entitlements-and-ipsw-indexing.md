@@ -213,4 +213,5 @@ WHERE e.name = 'launchd';
 - [7] [XNU mach-o/loader.h](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h)
 - [8] [Типи даних SQLite](https://sqlite.org/datatype3.html)
 - [9] [Автоматичне збільшення SQLite](https://sqlite.org/autoinc.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -1119,4 +1119,5 @@ Check Point описує модуль ShadowPad для IIS як засіб пе�
 - [65] [Конфігурація Yggdrasil: підключення до вузлів](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Поширені запитання Yggdrasil: анонімність і підключення до вузлів](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: бекдор MythicRatatoskr із підтримкою Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -38,4 +38,5 @@
 - [2] [Використання Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Файли Minidump](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Використання файлів дампа у debugger Visual Studio](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

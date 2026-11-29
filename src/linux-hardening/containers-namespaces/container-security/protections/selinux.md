@@ -192,4 +192,5 @@ grep -Ei 'SELinux|conflicting SELinux labels'
 - [2] [Kubernetes: Налаштування Security Context для Pod або Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [3] [Документація Podman run: мітки SELinux і повторне маркування volume](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 - [4] [Реліз Kubernetes v1.37: SELinuxMount і SELinuxChangePolicy](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

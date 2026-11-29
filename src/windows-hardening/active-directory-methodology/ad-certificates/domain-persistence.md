@@ -148,4 +148,5 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 - [3] [SpecterOps – Certify 2.0 (інтегрований forge із підтримкою SID)](https://specterops.io/blog/2025/08/11/certify-2-0/)
 - [4] [Огляд зловживання поновленням ESC14](https://www.adcs-security.com/attacks/esc14)
 - [5] [SpecterOps – Сертифікований власник: зловживання Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

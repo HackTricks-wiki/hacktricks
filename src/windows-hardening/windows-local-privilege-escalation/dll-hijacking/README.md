@@ -891,4 +891,5 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - [33] [Mandiant — викрадення LIGHTSHOW (частина перша)](https://cloud.google.com/blog/topics/threat-intelligence/lightshow-north-korea-unc2970/)
 - [34] [Kaspersky Securelist — операція FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist — фреймворк завантаження .NET на основі XAML NetamLoader](https://securelist.com/netamloader/121676)
+
 {{#include ../../../banners/hacktricks-training.md}}

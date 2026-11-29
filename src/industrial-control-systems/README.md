@@ -54,4 +54,5 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 - [2] [Synacktiv — Обхід автентифікації в Danfoss System-Managers SM800 і SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
 - [3] [Claroty Team82 — Заморозити контролер, розморозити продукти: виявлення вразливостей у контролерах холодильного обладнання Danfoss](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
 - [4] [Pen Test Partners — Щоб нагріти холодильник, не потрібна держава-зловмисник](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
+
 {{#include ../banners/hacktricks-training.md}}

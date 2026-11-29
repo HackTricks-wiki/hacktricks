@@ -298,4 +298,5 @@ systemextensionsctl list
 - [12] [Apple Developer — Entitlement для вимкнення захисту виконуваної пам’яті](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple Developer — Entitlements](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Архів Apple Developer — Посібник із програмування Authorization Services](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

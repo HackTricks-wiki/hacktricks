@@ -48,4 +48,5 @@
 ## References
 
 - [1] [Flipper Zero: Занурення у протоколи RFID](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

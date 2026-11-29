@@ -129,4 +129,5 @@ Container FIM часто не відстежує реальний шлях за�
 - [9] [Розширені налаштування Wazuh FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [io_uring Rootkit обходить Linux Security Tools (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Доступ до імен файлів: синхронні, асинхронні, відображені та шляхи truncation (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

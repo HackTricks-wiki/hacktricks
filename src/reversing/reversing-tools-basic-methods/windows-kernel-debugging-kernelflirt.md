@@ -145,4 +145,5 @@ ad ntqsi off
 
 - [1] [Репозиторій KernelFlirt та основна документація](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Довідник консолі KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

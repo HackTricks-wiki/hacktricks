@@ -10,4 +10,5 @@
 
 - [1] [Hayashi та ін. — Неінвазивний метод ін'єкції збоїв без тригера на основі навмисних електромагнітних перешкод](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Документація ChipWhisperer — Огляд і порівняння обладнання для захоплення сигналів](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

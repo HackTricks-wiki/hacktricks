@@ -71,4 +71,5 @@ Content-Type: application/json
 - [5] [AWS — як працює Instance Metadata Service версії 2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-v2-how-it-works.html)
 - [6] [LiteLLM advisory — endpoint конфігурації проксі без обмежень](https://github.com/advisories/GHSA-53mr-6c8q-9789)
 - [7] [Реалізація пересилання заголовків LiteLLM pass-through](https://github.com/BerriAI/litellm/blob/v1.84.0/litellm/passthrough/utils.py)
+
 {{#include ../banners/hacktricks-training.md}}

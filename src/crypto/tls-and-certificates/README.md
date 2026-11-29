@@ -66,4 +66,5 @@ Certificate Transparency надає загальнодоступні журна�
 - [6] [RFC 9162 — Certificate Transparency версії 2.0](https://www.rfc-editor.org/rfc/rfc9162)
 - [7] [crt.sh — Пошук сертифікатів](https://crt.sh/)
 - [8] [RFC 9525 — Ідентичність служби в TLS](https://www.rfc-editor.org/rfc/rfc9525)
+
 {{#include ../../banners/hacktricks-training.md}}

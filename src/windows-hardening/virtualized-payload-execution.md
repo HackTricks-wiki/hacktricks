@@ -99,4 +99,5 @@ Centurion перевірила весь ланцюжок за допомогою
 - [2] [Fox-IT: Red Teaming в епоху EDR — ухилення за допомогою віртуалізації malware](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian: Centurion — власне середовище виконання](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian — Відкрийте для себе WasmForge: компіляція Sliver у WebAssembly](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

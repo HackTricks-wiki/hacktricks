@@ -103,4 +103,5 @@ Weaponized plugin може перетворити Notepad++ на **reflective DL
 - [1] [TrustedSec - Плагіни Notepad++: підключення та payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Посібник користувача Notepad++ - Плагіни](https://npp-user-manual.org/docs/plugins/)
 - [3] [Посібник користувача Notepad++ - Взаємодія плагінів](https://npp-user-manual.org/docs/plugin-communication/)
+
 {{#include ../../banners/hacktricks-training.md}}

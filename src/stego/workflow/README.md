@@ -172,4 +172,5 @@ math.isqrt(2500)  # 50
 - [5] [dCode — зображення з двійкового коду](https://www.dcode.fr/binary-image)
 - [6] [Branah — перекладач шрифту Брайля](https://www.branah.com/braille-translator)
 - [7] [0xRick — ресурси зі стеганографії](https://0xrick.github.io/lists/stego/)
+
 {{#include ../../banners/hacktricks-training.md}}

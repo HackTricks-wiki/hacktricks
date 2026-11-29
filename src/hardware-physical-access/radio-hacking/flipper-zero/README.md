@@ -19,4 +19,5 @@ Flipper Zero — це портативний апаратний мультиту
 
 - [1] [Flipper Zero — офіційний огляд продукту](https://flipper.net/)
 - [2] [GitHub — Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

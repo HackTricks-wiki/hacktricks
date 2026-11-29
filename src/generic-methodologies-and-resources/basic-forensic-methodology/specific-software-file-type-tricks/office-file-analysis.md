@@ -48,4 +48,5 @@ VBA UserForms можуть зберігати дані в елементах к�
 - [5] [Подія Document.Open (Word) (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn — колекції, елементи керування та об’єкти (Microsoft Forms)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn — функція `GetObject`](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

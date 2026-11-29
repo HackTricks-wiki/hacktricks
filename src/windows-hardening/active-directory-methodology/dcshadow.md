@@ -100,4 +100,5 @@ Select-Object Name,SamAccountName
 
 - [1] [TrustedSec - Дослідження поведінки, звітності та експлуатації Primary Group](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [Опис DCShadow на ired.team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)
+
 {{#include ../../banners/hacktricks-training.md}}

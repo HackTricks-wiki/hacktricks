@@ -111,4 +111,5 @@ window.electronSend = (event, data) => {
 - [2] [Як я зламав Microsoft Teams і отримав $150,000 на Pwn2Own](https://speakerdeck.com/masatokinugawa/how-i-hacked-microsoft-teams-and-got-150000-dollars-in-pwn2own)
 - [3] [Electron — контрольний список безпеки](https://www.electronjs.org/docs/latest/tutorial/security)
 - [4] [Electron — ізоляція контексту та безпечне надання API](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
+
 {{#include ../../banners/hacktricks-training.md}}

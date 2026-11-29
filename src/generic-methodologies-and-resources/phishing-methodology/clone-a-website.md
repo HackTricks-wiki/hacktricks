@@ -35,4 +35,5 @@ goclone <url>
 - [2] [Документація Python `http.server`](https://docs.python.org/3/library/http.server.html)
 - [3] [Репозиторій goclone](https://github.com/imthaghost/goclone)
 - [4] [Репозиторій Social-Engineer Toolkit](https://github.com/trustedsec/social-engineer-toolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

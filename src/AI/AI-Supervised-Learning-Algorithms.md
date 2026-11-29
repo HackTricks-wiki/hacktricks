@@ -994,4 +994,5 @@ Stacked ensemble використовує взаємодоповнювальні
 - [11] [GBDT без таємниць: як працюють LightGBM, XGBoost і CatBoost - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: підвищення продуктивності моделей шляхом поєднання переваг - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Як Deep Learning покращує Intrusion Detection Systems](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

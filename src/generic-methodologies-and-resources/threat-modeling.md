@@ -122,4 +122,5 @@ Microsoft's Threat Modeling Tool — це безкоштовний інстру�
 - [8] [Моделювання загроз PASTA: пояснення 7 етапів](https://versprite.com/cybersecurity-listings/devsecops/pasta-threat-modeling/)
 - [9] [Документ методології Trike v1](https://trike.sourceforge.net/papers/Trike_v1_Methodology_Document-draft.pdf)
 - [10] [Моделювання загроз: огляд доступних методів](https://www.sei.cmu.edu/documents/569/2018_019_001_524597.pdf)
+
 {{#include ../banners/hacktricks-training.md}}

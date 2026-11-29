@@ -97,4 +97,5 @@ The CLI визначає такі параметри та назви вихід�
 - [5] [Дисковий кеш](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Discord як C2 і кешовані докази, що залишилися після нього](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord Webhooks – виконання webhook](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

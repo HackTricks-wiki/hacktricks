@@ -76,4 +76,5 @@ Flipper Zero може зчитувати NFC-картки, але не реал�
 
 - [1] [Занурення у протоколи RFID з Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Документація Flipper Zero — NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -298,4 +298,5 @@ else:
 - [1] [Посібник із Z3Py з прикладами (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Посібник Z3 — теорія бітових векторів (Microsoft z3guide)](https://microsoft.github.io/z3guide/)
 - [3] [Програмування Z3 (Nikolaj Bjørner, Leonardo de Moura, Lev Nachmanson, Christoph Wintersteiger)](https://theory.stanford.edu/~nikolaj/programmingz3.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -88,4 +88,5 @@ flipper-zero/fz-sub-ghz.md
 - [4] [Як зламати автомобіль — відтворення RollJam за допомогою YARD Stick One / RTL-SDR](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [Вихідний код OpenSesame](https://github.com/samyk/opensesame)
 - [6] [Попередження FCC щодо правозастосування — правозастосування щодо глушників](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

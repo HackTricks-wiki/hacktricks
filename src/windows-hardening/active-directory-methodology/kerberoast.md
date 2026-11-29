@@ -297,4 +297,5 @@ Get-WinEvent -FilterHashtable @{Logname='Security'; ID=4769} -MaxEvents 1000 |
 - [8] [SpecterOps — документація команди kerberoast у Rubeus](https://docs.specterops.io/ghostpack-docs/Rubeus-mdx/commands/roasting/kerberoast)
 - [9] [HTB: Delegate — облікові дані SYSVOL → Targeted Kerberoast → Unconstrained Delegation → DCSync для DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [10] [Semperis — Нові шляхи атак? Запитані квитки служб (Charlie Clark, вересень 2022)](https://www.semperis.com/blog/new-attack-paths-as-requested-sts/)
+
 {{#include ../../banners/hacktricks-training.md}}

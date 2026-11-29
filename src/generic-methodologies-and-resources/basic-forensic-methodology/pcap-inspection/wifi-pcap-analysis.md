@@ -51,4 +51,5 @@ Wireshark використовує `wlan.ta` як адресу передава�
 - [3] [Посібник користувача Wireshark: створення виразів фільтрів відображення](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
 - [4] [Довідник фільтрів відображення Wireshark: бездротова локальна мережа IEEE 802.11](https://www.wireshark.org/docs/dfref/w/wlan.html)
 - [5] [Посібник користувача Wireshark: ключі розшифрування WLAN IEEE 802.11](https://www.wireshark.org/docs/wsug_html_chunked/Ch80211Keys.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

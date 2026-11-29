@@ -88,4 +88,5 @@ security authorizationdb read com.apple.tcc.util.admin
 - [3] [Сторінка посібника macOS для `security(1)`](https://keith.github.io/xcode-man-pages/security.1.html)
 - [4] [Apple - Посібник з програмування Daemons and Services: створення завдань launchd](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 - [5] [Проєкт Security з відкритим кодом Apple - `authd`](https://github.com/apple-oss-distributions/Security/tree/main/OSX/authd)
+
 {{#include ../../../banners/hacktricks-training.md}}

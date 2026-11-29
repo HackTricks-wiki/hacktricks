@@ -2715,4 +2715,5 @@ Writeup: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-
 - [58] [PEP 829 — файли конфігурації запуску пакетів](https://peps.python.org/pep-0829/)
 - [59] [Документація Python 3.15 `site` — точки входу під час запуску](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 і файли `.start`](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

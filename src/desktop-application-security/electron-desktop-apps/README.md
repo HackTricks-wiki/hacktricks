@@ -618,4 +618,5 @@ npm start
 - [23] [REA: зворотне проєктування будь-чого](https://github.com/morluto/rea)
 - [24] [Відновлення JavaScript-артефактів у REA](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [Робочі процеси JavaScript-застосунків між рівнями в REA](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

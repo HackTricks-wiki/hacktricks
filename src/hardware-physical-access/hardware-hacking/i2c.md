@@ -258,4 +258,5 @@ if (n < 0)
 - [3] [Microchip — опис мікросхеми послідовної EEPROM AT24C256C з інтерфейсом I²C](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Black Box Probing: аналіз безпеки захищеного чипа MJA1 від Xiaomi](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Обгортка криптографії MJA1 для Mijia BLE SDK](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

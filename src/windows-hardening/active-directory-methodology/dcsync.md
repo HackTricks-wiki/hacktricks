@@ -136,4 +136,5 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - [3] [DCSync: отримання хешів паролів із контролера домену](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/dump-password-hashes-from-domain-controller-with-dcsync)
 - [4] [DCSync](https://yojimbosecurity.ninja/dcsync/)
 - [5] [HTB: Delegate — облікові дані SYSVOL → цільовий Kerberoast → необмежене делегування → DCSync для DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -132,4 +132,5 @@ install esp6 /bin/false
 - [5] [Перевірка спільних фрагментів на боці споживача ESP у Linux (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: використання режиму Galois/Counter (GCM) в IPsec ESP](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Документація ядрового datapath Open vSwitch](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

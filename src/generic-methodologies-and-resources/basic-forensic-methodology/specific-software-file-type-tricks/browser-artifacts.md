@@ -166,4 +166,5 @@ Microsoft Edge зберігає дані користувача в `%userprofile
 - [1] [Криміналістичний аналіз веббраузерів: посібник з аналізу веббраузерів](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Реагування на інциденти в macOS | Частина 3: маніпуляції системою](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Реагування на інциденти в OS X: скрипти та аналіз, автор Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

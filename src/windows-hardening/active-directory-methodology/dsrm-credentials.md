@@ -37,4 +37,5 @@ ls \\dc-host-name\C$
 - [2] [ADSecurity: Підступне закріплення в Active Directory №11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)
 - [3] [ADSecurity: Підступне закріплення в Active Directory №13 — DSRM Persistence v2](https://adsecurity.org/?p=1785)
 - [4] [Microsoft: Подія 4657 — Значення реєстру було змінено](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
+
 {{#include ../../banners/hacktricks-training.md}}

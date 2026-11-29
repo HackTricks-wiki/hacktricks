@@ -233,4 +233,5 @@ usb-keystrokes.md
 - [17] [Репозиторій RITA](https://github.com/activecm/rita)
 - [18] [Документація Wireshark `editcap`](https://www.wireshark.org/docs/wsug_html_chunked/AppToolseditcap.html)
 - [19] [Оголошення про Upload API PacketTotal](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
+
 {{#include ../../../banners/hacktricks-training.md}}

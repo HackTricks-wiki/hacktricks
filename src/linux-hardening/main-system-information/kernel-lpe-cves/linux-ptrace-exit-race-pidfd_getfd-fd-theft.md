@@ -88,4 +88,5 @@ int stolen = pidfd_getfd(p, victim_fd, 0);
 - [3] [Сторінка довідки pidfd_getfd(2)](https://man7.org/linux/man-pages/man2/pidfd_getfd.2.html)
 - [4] [Документація Linux kernel щодо Yama](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html)
 - [5] [Сторінка довідки pidfd_open(2)](https://man7.org/linux/man-pages/man2/pidfd_open.2.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

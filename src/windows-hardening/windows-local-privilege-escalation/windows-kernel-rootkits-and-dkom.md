@@ -99,4 +99,5 @@ Rootkit може поєднувати документовані callback-мех
 - [8] [Відображення PE у LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Контекст ядра та системних викликів LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Обгортки IOCTL для віртуальної пам’яті LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

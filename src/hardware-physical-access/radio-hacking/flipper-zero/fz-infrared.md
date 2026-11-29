@@ -36,4 +36,5 @@ Flipper Zero може **захоплювати інфрачервоний сиг
 ## References
 
 - [1] [Захоплення контролю над телевізорами за допомогою інфрачервоного порту Flipper Zero](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -648,4 +648,5 @@ wine exe2bat.exe nc.exe nc.txt
 - [12] [RubyHack — дослідження RubyGems і RubyDoc](https://www.rubyhack.ai/)
 - [13] [Дослідження безпеки JFrog — аналіз GemStuffer](https://research.jfrog.com/post/gemstuffer-openai-rubygems)
 - [14] [API RubyGems.org — методи gem і webhook](https://guides.rubygems.org/rubygems-org-api/)
+
 {{#include ../banners/hacktricks-training.md}}

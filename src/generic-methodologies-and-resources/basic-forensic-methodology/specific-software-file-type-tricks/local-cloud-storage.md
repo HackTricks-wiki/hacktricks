@@ -109,4 +109,5 @@ sqlite -k <Obtained Key> config.dbx ".backup config.db" #This decompress the con
 - [4] [Витік даних у справі NIST CFReDS: відповіді щодо витоку](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Криміналістичний аналіз Dropbox](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Артефакти використання Google Drive у Windows](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

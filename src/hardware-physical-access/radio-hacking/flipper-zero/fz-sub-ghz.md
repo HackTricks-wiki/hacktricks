@@ -107,4 +107,5 @@ Flipper Zero має вбудований модуль із частотою ни
 - [4] [Flipper Zero — додавання вручну створеного пульта](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero — підтримувані виробники Sub-GHz](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero — регіональні частоти Sub-GHz](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

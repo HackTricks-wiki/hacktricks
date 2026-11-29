@@ -43,4 +43,5 @@ flipper-zero/fz-ibutton.md
 
 - [1] [Приборкання iButton за допомогою Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — передавання даних через 1-Wire за допомогою програмного забезпечення](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)
+
 {{#include ../../banners/hacktricks-training.md}}

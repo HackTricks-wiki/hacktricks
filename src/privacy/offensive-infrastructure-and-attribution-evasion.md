@@ -314,4 +314,5 @@ def wordlist_domain(image: bytes, adjectives: list[str], nouns: list[str], verbs
 - [15] [Unit 42 — Кампанія Blinder Tunnel націлена на інфраструктуру Іраку](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: ШІ створив накладки. Жертви втрачають PIN-коди](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Прийоми з минулого у підписаних бінарних файлах ChatGPT і Claude](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

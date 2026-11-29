@@ -1175,4 +1175,5 @@ dir \\HOST.DOMAIN\C$
 - [25] [Microsoft — подія 4768: запит на отримання квитка автентифікації Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft — подія 4769: запит на отримання квитка служби Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai — набір інструментів експлуатації AD CS для PowerShell](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

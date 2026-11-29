@@ -87,4 +87,5 @@ socket.on("downloadComplete", () => {
 - [2] [Socket.IO](https://socket.io)
 - [3] [Налаштування payload Web Clips для пристроїв Apple](https://support.apple.com/guide/deployment/web-clips-payload-settings-depbc7c7808/web)
 - [4] [Банківський троян, націлений на користувачів Android в Індонезії та В’єтнамі](https://dti.domaintools.com/banker-trojan-targeting-indonesian-and-vietnamese-android-users/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -90,4 +90,5 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 - [2] [CPython issue #151544 - search paths у дереві вихідного коду можна ввімкнути без зміни директорії інсталяції](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - вилучення fallback `VPATH/Modules/Setup.local`](https://github.com/python/cpython/pull/151545)
 - [4] [Документація Python - файли конфігурації шляхів `site`](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

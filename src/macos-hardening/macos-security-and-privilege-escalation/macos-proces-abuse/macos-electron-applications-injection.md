@@ -510,4 +510,5 @@ Loki створено для встановлення backdoor в Electron-за�
 - [8] [Звіт HackerOne #1274695 - Зловживання налагодженням Electron для завантаження довільних файлів](https://hackerone.com/reports/1274695)
 - [9] [Руки в банці з печивом: вилучення cookies через порт віддаленого налагоджувача Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Налагодження помилок вилучення cookies через віддалений налагоджувач Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

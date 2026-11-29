@@ -136,4 +136,5 @@ T
 - [1] [OBTS v6.0: «Розвінчання міфів про керування фоновими завданнями macOS (і його обхід)» - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Новий інструмент для розробників: «DumpBTM» - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
 - [3] [Керування елементами входу та фоновими завданнями на Mac - розгортання платформ Apple](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

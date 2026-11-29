@@ -71,4 +71,5 @@
 - [2] [CFTC — Основи ф'ючерсного ринку](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC — Розуміння ризиків торгівлі віртуальною валютою](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [Глосарій CFTC — Опціон, премія та виконання](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

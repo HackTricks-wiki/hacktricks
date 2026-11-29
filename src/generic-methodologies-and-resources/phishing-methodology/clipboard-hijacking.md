@@ -306,4 +306,5 @@ homograph-attacks.md
 - [6] [Red Canary – огляд розвідданих: лютий 2026 року](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – огляд розвідданих: червень 2026 року](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – Від зірочок до голосів: фальшива репутація допомагає викрадачу криптовалюти з буфера обміну](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

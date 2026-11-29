@@ -718,4 +718,5 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [Кохання? Насправді: підроблений застосунок для знайомств використали як приманку в цільовій кампанії зі шпигунським ПЗ у Пакистані](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [IoC і зразки ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Викриття AdFection: як Discover-Tech перетворила таргетовану рекламу на канал поширення шпигунського ПЗ для найманців без взаємодії з користувачем](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

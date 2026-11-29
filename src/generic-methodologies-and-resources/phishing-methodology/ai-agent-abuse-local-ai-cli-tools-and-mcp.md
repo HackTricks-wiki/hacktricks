@@ -160,4 +160,5 @@ AI CLI часто виступають клієнтами MCP, щоб отрим
 - [5] [Вразливість OpenAI Codex CLI: ін’єкція команд](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Що кампанія Miasma показує про нову модель загроз для ланцюга постачання та підпільний ринок облікових даних розробників](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: шкідливі npm-пакети, перехоплення LLM і MCP](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

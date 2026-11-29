@@ -66,4 +66,5 @@ rg -n 'native_decide|decide\s+\+native|bv_decide|sorry|axiom' .
 - [2] [Fix `String.Pos.Raw.extract` model/runtime mismatch - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Lean Language Reference: Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [A «доказ» останньої теореми Ферма, що вміщується на полях](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

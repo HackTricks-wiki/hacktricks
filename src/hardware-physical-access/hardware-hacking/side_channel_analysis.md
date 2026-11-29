@@ -125,4 +125,5 @@ CPA є стандартним базовим методом. Template attacks, m
 - [15] [USENIX Security — акустичні атаки на принтери через побічний канал](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [Стеження за температурою за допомогою DRAM](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Відстеження інструкцій: трасування ARM у реальному часі за допомогою ETM, ITM і TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

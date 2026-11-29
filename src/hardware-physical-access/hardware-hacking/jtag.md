@@ -185,4 +185,5 @@ jtag> dr  <bit pattern for boundary register>
 - [4] [VoidStar Security — злам JTAG за допомогою Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — пошук JTAG через GPIO](https://github.com/gremwell/go-jtagenum)
 - [6] [Посібник користувача OpenOCD — конфігурація адаптера налагодження](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -39,5 +39,6 @@
 
 - [1] [Приборкання ключів iButton за допомогою Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Документація Flipper Zero - Зчитування ключів iButton](https://docs.flipper.net/zero/ibutton/read)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

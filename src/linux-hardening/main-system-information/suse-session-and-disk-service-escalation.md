@@ -19,4 +19,5 @@ CVE-2025-6019 була шляхом підвищення привілеїв у `
 - [1] [Повідомлення SUSE про CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Оновлення безпеки SUSE pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)
 - [3] [Повідомлення SUSE про CVE-2025-6019](https://www.suse.com/security/cve/CVE-2025-6019.html)
+
 {{#include ../../banners/hacktricks-training.md}}

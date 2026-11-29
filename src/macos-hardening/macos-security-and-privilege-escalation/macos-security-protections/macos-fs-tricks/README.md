@@ -460,4 +460,5 @@ int main() {
 - [5] [The Eclectic Light Company — Які файлові системи та хмарні сервіси зберігають розширені атрибути?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) — Нова ера обходів macOS Sandbox](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji — Виявлення вразливостей Apple: аудит diskarbitrationd і storagekitd, частина 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

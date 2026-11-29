@@ -52,4 +52,5 @@ runc run demo
 - [1] [runc: інструмент CLI для запуску та виконання контейнерів](https://github.com/opencontainers/runc#using-runc)
 - [2] [Специфікація OCI Runtime: монтування](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)
 - [3] [Спільні піддерева](https://docs.kernel.org/filesystems/sharedsubtree.html)
+
 {{#include ../../banners/hacktricks-training.md}}

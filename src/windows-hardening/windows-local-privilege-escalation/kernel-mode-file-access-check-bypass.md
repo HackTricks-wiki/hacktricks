@@ -112,4 +112,5 @@ CreateProcessAsUserW(primary, L"C:\\Windows\\System32\\cmd.exe",
 - [3] [Exodus Intelligence - Від віртуального спільного ресурсу до фізичної оболонки: використання непослідовного контролю доступу Windows для LPE](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - Дескриптори об’єктів](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - Функція CreateProcessAsUserW](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

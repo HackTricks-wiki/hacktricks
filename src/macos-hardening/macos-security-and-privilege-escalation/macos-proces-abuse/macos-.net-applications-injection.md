@@ -131,4 +131,5 @@ Debugger-функція `MT_GetDCB` надає корисну інформаці
 
 - [1] [Adam Chester (xpnsec) - Ін’єкція в macOS через сторонні Frameworks](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [Проєктування startup hook для host у .NET runtime](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

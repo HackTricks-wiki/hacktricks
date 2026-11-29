@@ -317,4 +317,5 @@ Keras існує в кількох кодових базах/версіях із
 - [17] [Вихідний код шару Lambda у Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/layers/core/lambda_layer.py)
 - [18] [Вихідний код утиліт Python у Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/utils/python_utils.py)
 - [19] [API `get_file` у Keras](https://keras.io/api/utils/python_utils/#get_file-function)
+
 {{#include ../banners/hacktricks-training.md}}

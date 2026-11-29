@@ -46,4 +46,5 @@
 - [13] [Leaked.Domains — універсальний пошук](https://leaked.domains/)
 - [14] [WhiteIntel — платформа розвідки та моніторингу dark web](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -197,4 +197,5 @@ Chris Poore - Assured Information Security, Inc. - poorec@ainfosec.com
 - [1] [FISSURE - RF-фреймворк (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [Стаття про FISSURE (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)
 - [3] [Документація FISSURE - Встановлення](https://fissure.readthedocs.io/en/latest/pages/installation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

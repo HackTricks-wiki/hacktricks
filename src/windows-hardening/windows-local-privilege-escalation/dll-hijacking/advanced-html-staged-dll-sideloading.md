@@ -126,4 +126,5 @@ AshenStager створює заплановані завдання, що мас�
 - [5] [Програма-вимагач Hive використовує нову техніку IPfuscation для уникнення виявлення](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [Можливе sideloading системних DLL із несистемних розташувань](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [Додавання прихованого тексту до електронних листів із загрозами](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

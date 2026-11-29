@@ -236,4 +236,5 @@ display(HTML("<b>not-escaped</b>")) # executes as HTML -> potential XSS if untru
 - [6] [Pyodide – Завантаження пакетів](https://pyodide.org/en/stable/usage/loading-packages.html)
 - [7] [NVD – CVE-2022-30286](https://nvd.nist.gov/vuln/detail/CVE-2022-30286)
 - [8] [Реалізація `pyscript.py` у PyScript 2022.05.1](https://github.com/pyscript/pyscript/blob/2022.05.1/pyscriptjs/src/pyscript.py)
+
 {{#include ../../banners/hacktricks-training.md}}

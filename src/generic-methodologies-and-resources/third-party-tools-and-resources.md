@@ -123,4 +123,5 @@ Aqui un firware con vulnerabilidades para analizar: [https://github.com/scriptin
 ## References
 
 - [1] [Посібник OWASP з тестування безпеки вебзастосунків](https://owasp.org/www-project-web-security-testing-guide/)
+
 {{#include ../banners/hacktricks-training.md}}
