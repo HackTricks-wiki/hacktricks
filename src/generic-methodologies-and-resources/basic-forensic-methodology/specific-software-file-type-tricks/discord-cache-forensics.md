@@ -44,7 +44,7 @@
 - キャッシュエントリを変更時刻順に並べ、大まかな時系列を作成します。mtime はファイルシステム上のシグナルであり、それだけでは Discord のオブジェクトが取得または送信された時刻を特定できません。<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
   - Windows PowerShell: Get-ChildItem "$env:AppData\discord\Cache\Cache_Data" -File -Recurse | Sort-Object LastWriteTime | Select-Object LastWriteTime, FullName
 
-## `f_*` エントリの解析 (HTTP body + headers)
+## f_* エントリの解析 (HTTP body + headers)
 
 blockfile 形式では、`f_######` ファイルは個別のデータストリームであり、完全な HTTP response で始まるとは限りません。取得したファイルにシリアライズされた HTTP ヘッダーが含まれ、その後に `\r\n\r\n` が続く場合は、最初の区切りで分割して以下を調べます。<sup>[[2]](#references)[[5]](#references)</sup>
 - Content-Type: メディアタイプの推定
