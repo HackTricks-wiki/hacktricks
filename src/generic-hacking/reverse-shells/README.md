@@ -47,4 +47,5 @@
 - [8] [Reverse Shell Generator](https://weibell.github.io/reverse-shell-generator/)
 - [9] [revshellgen - Δημιουργός reverse shell γραμμένος σε Python 3](https://github.com/t0thkr1s/revshellgen)
 - [10] [rsg (ReverShellGenerator) - Εργαλείο για τη δημιουργία διάφορων τρόπων εκτέλεσης reverse shell](https://github.com/mthbernardes/rsg)
+
 {{#include ../../banners/hacktricks-training.md}}

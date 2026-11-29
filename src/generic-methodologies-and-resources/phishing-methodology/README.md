@@ -718,4 +718,5 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [Έρωτας; Στην πραγματικότητα: Ψεύτικη εφαρμογή γνωριμιών χρησιμοποιήθηκε ως δόλωμα σε στοχευμένη εκστρατεία spyware στο Πακιστάν](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [IoC και δείγματα του ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Αποκάλυψη του AdFection: Πώς η Discover-Tech μετέτρεψε τις στοχευμένες διαφημίσεις σε δίαυλο για spyware μισθοφόρων χωρίς κλικ](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

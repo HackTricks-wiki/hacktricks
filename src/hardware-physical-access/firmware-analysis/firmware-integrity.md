@@ -141,4 +141,5 @@ ble.write <MAC> <UUID> <HEX_DATA>
 - [3] [Firmware Analysis Toolkit](https://github.com/attify/firmware-analysis-toolkit)
 - [4] [Metasploit - Πώς να χρησιμοποιήσετε το `msfvenom`](https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html)
 - [5] [Πώς και γιατί παραβιάσαμε το hardware wallet Cypherock: Η πλήρης ιστορία](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

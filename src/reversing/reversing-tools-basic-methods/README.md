@@ -770,4 +770,5 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [26] [Υλοποίηση ανάκτησης κλειδιού του gore](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
 - [27] [Μορφή encrypted blob του gore](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [Υλοποίηση εντολών και ανάκτησης του gore](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -52,4 +52,5 @@ runc run demo
 - [1] [runc: Εργαλείο CLI για την εκκίνηση και εκτέλεση containers](https://github.com/opencontainers/runc#using-runc)
 - [2] [Προδιαγραφή OCI Runtime: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)
 - [3] [Κοινόχρηστα subtrees](https://docs.kernel.org/filesystems/sharedsubtree.html)
+
 {{#include ../../banners/hacktricks-training.md}}

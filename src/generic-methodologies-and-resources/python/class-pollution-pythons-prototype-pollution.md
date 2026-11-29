@@ -263,4 +263,5 @@ python-internal-read-gadgets.md
 - [4] [inspect — Επιθεώρηση live objects](https://docs.python.org/3/library/inspect.html)
 - [5] [subprocess — Διαχείριση subprocesses](https://docs.python.org/3/library/subprocess.html)
 - [6] [Γρήγορη εκκίνηση — Τεκμηρίωση Flask](https://flask.palletsprojects.com/en/stable/quickstart/)
+
 {{#include ../../banners/hacktricks-training.md}}

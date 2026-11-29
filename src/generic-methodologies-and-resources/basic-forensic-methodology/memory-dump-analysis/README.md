@@ -38,4 +38,5 @@
 - [2] [Χρήση του Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Αρχεία Minidump](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Χρήση dump files στο Visual Studio debugger](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

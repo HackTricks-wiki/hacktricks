@@ -314,4 +314,5 @@ def wordlist_domain(image: bytes, adjectives: list[str], nouns: list[str], verbs
 - [15] [Unit 42 - Η εκστρατεία Blinder Tunnel στοχεύει κρίσιμες υποδομές στο Ιράκ](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: Η AI δημιούργησε τα overlays. Τα θύματα χάνουν τα PIN τους](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Κόλπα από το παρελθόν χρησιμοποιούνται μέσω υπογεγραμμένων binaries ChatGPT και Claude](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

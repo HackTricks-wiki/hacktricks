@@ -112,4 +112,5 @@
 ## References
 
 - [1] [Κατασκευάζοντας ένα Large Language Model (Από την αρχή) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
+
 {{#include ../../banners/hacktricks-training.md}}

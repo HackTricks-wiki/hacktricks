@@ -166,4 +166,5 @@ done < $passfile
 - [1] [Ψηφιακή εγκληματολογική ανάλυση web browsers: Οδηγός για την εγκληματολογική ανάλυση web browsers](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Απόκριση σε περιστατικά macOS | Μέρος 3: Χειραγώγηση συστήματος](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Απόκριση σε περιστατικά OS X: Scripting και ανάλυση, του Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

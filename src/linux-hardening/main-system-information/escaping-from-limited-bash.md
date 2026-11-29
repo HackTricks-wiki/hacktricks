@@ -332,4 +332,5 @@ debug.debug()
 - [15] [ssh_config(5) – Σελίδα εγχειριδίου OpenBSD](https://man.openbsd.org/ssh_config)
 - [16] [Εγχειρίδιο αναφοράς Lua 5.4](https://www.lua.org/manual/5.4/manual.html)
 - [17] [GTFOArgs: Λίστα διανυσμάτων εκμετάλλευσης εισαγωγής ορισμάτων](https://gtfoargs.github.io/)
+
 {{#include ../../banners/hacktricks-training.md}}

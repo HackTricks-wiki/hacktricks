@@ -132,4 +132,5 @@ install esp6 /bin/false
 - [5] [Έλεγχος κοινόχρηστων fragments στην πλευρά consumer του Linux ESP (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: Η χρήση του Galois/Counter Mode (GCM) στο IPsec ESP](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Τεκμηρίωση του kernel datapath του Open vSwitch](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

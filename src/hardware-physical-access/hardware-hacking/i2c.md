@@ -258,4 +258,5 @@ if (n < 0)
 - [3] [Microchip — Φύλλο δεδομένων σειριακής EEPROM AT24C256C I²C](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Διερεύνηση black box: ανάλυση ασφάλειας του ασφαλούς chip MJA1 της Xiaomi](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Wrapper κρυπτογραφίας MJA1 του Mijia BLE SDK](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

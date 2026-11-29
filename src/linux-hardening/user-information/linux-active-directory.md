@@ -250,4 +250,5 @@ klist
 - [15] [Σημειώσεις έκδοσης FreeIPA 4.11.0](https://www.freeipa.org/release-notes/4-11-0.html)
 - [16] [Yama – Τεκμηρίωση πυρήνα Linux](https://docs.kernel.org/admin-guide/LSM/Yama.html)
 - [17] [klist – Τεκμηρίωση MIT Kerberos](https://web.mit.edu/kerberos/krb5-current/doc/user/user_commands/klist.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -136,4 +136,5 @@ T
 - [1] [OBTS v6.0: «Απομυθοποίηση (και παράκαμψη) της διαχείρισης εργασιών παρασκηνίου του macOS» - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Νέο εργαλείο (για developers): «DumpBTM» - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
 - [3] [Διαχείριση στοιχείων σύνδεσης και εργασιών παρασκηνίου σε Mac - Ανάπτυξη πλατφορμών Apple](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

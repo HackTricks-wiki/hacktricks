@@ -320,4 +320,5 @@ done
 - [3] [Νέα ευπάθεια του macOS, Migraine, θα μπορούσε να παρακάμψει το System Integrity Protection — Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
 - [4] [CVE-2022-26712: Το POC για την παράκαμψη του SIP μπορεί να δημοσιευτεί ακόμη και ως Tweet](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
 - [5] [Objective-See — Επικύρωση client XPC και Rootpipe](https://objective-see.org/blog/blog_0x3E.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

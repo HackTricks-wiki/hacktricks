@@ -19,4 +19,5 @@
 
 - [1] [Flipper Zero - Επίσημη επισκόπηση προϊόντος](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

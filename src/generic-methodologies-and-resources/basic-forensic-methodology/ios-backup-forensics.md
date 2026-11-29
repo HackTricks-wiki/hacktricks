@@ -160,4 +160,5 @@ $ elegant-bouncer --scan --messaging /tmp/reconstructed
 - [8] [Σχετικά με τα κρυπτογραφημένα backup στο iPhone, iPad ή iPod touch σας (Apple Support)](https://support.apple.com/en-ie/108353)
 - [9] [iOS WhatsApp Forensics με το Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [WhatsApp scanner και path resolver του ElegantBouncer](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

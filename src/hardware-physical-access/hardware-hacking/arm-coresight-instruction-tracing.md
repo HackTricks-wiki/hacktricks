@@ -54,4 +54,5 @@ mww 0xe0041000 0x0000191E     ;# ETM_CR: leave programming mode
 
 - [1] [Ακολουθώντας τις εντολές: Ζωντανή ιχνηλάτηση ARM με ETM, ITM και TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: Διαμόρφωση STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

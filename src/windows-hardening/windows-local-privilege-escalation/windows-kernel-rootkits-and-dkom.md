@@ -99,4 +99,5 @@ for code in (0x2220F0, 0x222120, 0x2221E0):
 - [8] [Χαρτογράφηση PE του LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Πλαίσιο kernel και syscall του LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Wrappers IOCTL εικονικής μνήμης του LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

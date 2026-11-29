@@ -61,4 +61,5 @@ navigator.clipboard.writeText(cmd);
 
 - [1] [Από την εμπιστοσύνη στην απειλή: Hijacked Discord Invites που χρησιμοποιούνται για Multi-Stage Malware Delivery](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Custom Invite Link – Υποστήριξη Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)
+
 {{#include ../../banners/hacktricks-training.md}}

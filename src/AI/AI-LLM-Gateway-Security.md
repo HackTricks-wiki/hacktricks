@@ -71,4 +71,5 @@ Content-Type: application/json
 - [5] [AWS — Πώς λειτουργεί η έκδοση 2 του Instance Metadata Service](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-v2-how-it-works.html)
 - [6] [Συμβουλή ασφαλείας LiteLLM — endpoint διαμόρφωσης proxy χωρίς περιορισμούς](https://github.com/advisories/GHSA-53mr-6c8q-9789)
 - [7] [Υλοποίηση προώθησης κεφαλίδων pass-through του LiteLLM](https://github.com/BerriAI/litellm/blob/v1.84.0/litellm/passthrough/utils.py)
+
 {{#include ../banners/hacktricks-training.md}}

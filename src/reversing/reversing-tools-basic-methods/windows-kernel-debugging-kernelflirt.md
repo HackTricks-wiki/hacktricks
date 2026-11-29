@@ -145,4 +145,5 @@ ad ntqsi off
 
 - [1] [Αποθετήριο KernelFlirt και κύρια τεκμηρίωση](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Αναφορά κονσόλας KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

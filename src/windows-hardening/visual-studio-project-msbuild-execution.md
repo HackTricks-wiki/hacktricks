@@ -29,4 +29,5 @@
 - [2] [Microsoft Learn - Ενσωμάτωση Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)
 - [3] [Microsoft Learn - Targets του MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets)
 - [4] [Microsoft Learn - Αναφορά γραμμής εντολών MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=visualstudio)
+
 {{#include ../banners/hacktricks-training.md}}

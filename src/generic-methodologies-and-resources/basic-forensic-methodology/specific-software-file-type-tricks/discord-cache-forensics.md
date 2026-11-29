@@ -97,4 +97,5 @@ python discord_forensic_suite_cli `
 - [5] [Cache δίσκου](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Το Discord ως C2 και τα cached στοιχεία που αφήνονται πίσω](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord Webhooks – Εκτέλεση Webhook](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

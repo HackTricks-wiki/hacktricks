@@ -420,4 +420,5 @@ adws-enumeration.md
 - [20] [Impacket PR #2324 - S4U2Proxy με U2U](https://github.com/fortra/impacket/pull/2324)
 - [21] [Microsoft MS-SFU - Χρήση του ServicesAllowedToSendForwardedTicketsTo](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sfu/6d76bf10-3c48-4e14-9992-df1bd456455e)
 - [22] [Microsoft Learn - Ενεργοποίηση καταγραφής συμβάντων Kerberos](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-kerberos-event-logging)
+
 {{#include ../../banners/hacktricks-training.md}}

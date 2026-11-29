@@ -306,4 +306,5 @@ homograph-attacks.md
 - [6] [Red Canary – Πληροφορίες πληροφοριών: Φεβρουάριος 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – Πληροφορίες πληροφοριών: Ιούνιος 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – Από τα αστέρια στις θετικές ψήφους: Ψεύτικη φήμη τροφοδοτεί hijacker clipboard κρυπτονομισμάτων](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

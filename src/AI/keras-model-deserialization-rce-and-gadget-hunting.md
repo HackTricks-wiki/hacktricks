@@ -317,4 +317,5 @@ layer = keras.saving.deserialize_keras_object(cfg, safe_mode=True)  # Observe be
 - [17] [Πηγαίος κώδικας του επιπέδου Lambda του Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/layers/core/lambda_layer.py)
 - [18] [Πηγαίος κώδικας των βοηθητικών προγραμμάτων Python του Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/utils/python_utils.py)
 - [19] [API `get_file` του Keras](https://keras.io/api/utils/python_utils/#get_file-function)
+
 {{#include ../banners/hacktricks-training.md}}

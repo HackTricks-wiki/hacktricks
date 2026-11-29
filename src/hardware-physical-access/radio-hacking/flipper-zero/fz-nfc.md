@@ -76,4 +76,5 @@
 
 - [1] [Μια εις βάθος ματιά στα πρωτόκολλα RFID με το Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Τεκμηρίωση Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

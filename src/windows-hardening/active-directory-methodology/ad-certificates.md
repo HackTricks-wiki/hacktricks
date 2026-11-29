@@ -232,4 +232,5 @@ Rubeus.exe asktgt /user:<USER> /certificate:C:\temp\leaked.pfx /password:<PFX_PA
 - [5] [Τι είναι ο έλεγχος ταυτότητας client SSL/TLS και πώς λειτουργεί;](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
+
 {{#include ../../banners/hacktricks-training.md}}

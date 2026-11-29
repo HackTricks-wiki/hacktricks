@@ -65,4 +65,5 @@ signtool.exe sign /f C:\tmp\rick.pfx C:\tmp\Ethereal\rick.msi
 - [1] [Hack The Box - Ethereal: Δημιουργία κακόβουλου msi και απόκτηση root - Blog του 0xRick](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Μια σύντομη εισαγωγή: Δημιουργία MSI installer με WiX - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))
 - [3] [Microsoft Learn — Custom actions deferred execution (`Impersonate`)](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-in-script-execution-options)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -58,4 +58,5 @@
 - [3] [JTAGenum — Απαρίθμηση ακίδων JTAG σε Arduino](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Διεπαφές αποσφαλμάτωσης με λίγες ακίδες για συστήματα πολλαπλών συσκευών](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Αποτυπώματα καλωδίων αποσφαλμάτωσης και προγραμματισμού](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

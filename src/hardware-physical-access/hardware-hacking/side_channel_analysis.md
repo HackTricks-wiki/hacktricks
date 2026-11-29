@@ -125,4 +125,5 @@ corr = np.corrcoef(leakage_model(k), traces[:,sample])
 - [15] [USENIX Security — Ακουστικές επιθέσεις side-channel σε εκτυπωτές](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [Κατασκοπεία της θερμοκρασίας με χρήση DRAM](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Ακολουθώντας τις εντολές: Ζωντανή ανίχνευση ARM με τα ETM, ITM και TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

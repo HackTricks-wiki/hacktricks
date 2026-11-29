@@ -130,4 +130,5 @@ implant -> synthetic state -> sensitive API
 - [2] [LLVM - Ορισμοί κωδικοποίησης compact unwind του Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Pointer Authentication](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Πρότυπο κλήσεων διαδικασιών για την αρχιτεκτονική Arm 64-bit](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

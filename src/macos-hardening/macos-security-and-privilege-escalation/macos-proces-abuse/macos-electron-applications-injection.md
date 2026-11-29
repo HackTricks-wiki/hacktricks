@@ -510,4 +510,5 @@ Shell binding requested. Check `nc 127.0.0.1 12345`
 - [8] [Αναφορά HackerOne #1274695 - Κατάχρηση του debugging του Electron για τη λήψη αυθαίρετων αρχείων](https://hackerone.com/reports/1274695)
 - [9] [Χέρι στο βάζο με τα cookies: Εξαγωγή cookies με τη θύρα Remote Debugger του Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Αντιμετώπιση προβλημάτων αποτυχίας εξαγωγής cookies με το Remote Debugger του Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

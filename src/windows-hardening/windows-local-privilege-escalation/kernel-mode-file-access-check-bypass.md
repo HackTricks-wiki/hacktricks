@@ -112,4 +112,5 @@ CreateProcessAsUserW(primary, L"C:\\Windows\\System32\\cmd.exe",
 - [3] [Exodus Intelligence - Από το Virtual Share στο Physical Shell: Αξιοποίηση του ασυνεπούς ελέγχου πρόσβασης των Windows για LPE](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - Χειριστές αντικειμένων](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - Συνάρτηση CreateProcessAsUserW](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

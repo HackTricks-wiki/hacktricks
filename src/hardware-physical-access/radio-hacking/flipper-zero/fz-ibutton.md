@@ -39,5 +39,6 @@
 
 - [1] [Εξημερώνοντας τα κλειδιά iButton με το Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Τεκμηρίωση Flipper Zero - Ανάγνωση κλειδιών iButton](https://docs.flipper.net/zero/ibutton/read)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

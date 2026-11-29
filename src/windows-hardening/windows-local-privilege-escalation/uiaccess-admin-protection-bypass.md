@@ -63,4 +63,5 @@ secure-desktop-accessibility-registry-propagation-regpwn.md
 - [1] [Παράκαμψη του Administrator Protection μέσω κατάχρησης του UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [Σε βάθος ανάλυση του GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)
 - [3] [Microsoft Learn — εφαρμογές UIAccess](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#uiaccess-applications)
+
 {{#include ../../banners/hacktricks-training.md}}

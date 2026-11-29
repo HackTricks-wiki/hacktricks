@@ -99,4 +99,5 @@
 - [2] [Fox-IT: Red Teaming στην εποχή του EDR — Αποφυγή εντοπισμού μέσω Malware Virtualisation](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian: Centurion — Bring Your Own Execution Environment](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian - Μπείτε στο WasmForge: Μεταγλώττιση του Sliver σε WebAssembly](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

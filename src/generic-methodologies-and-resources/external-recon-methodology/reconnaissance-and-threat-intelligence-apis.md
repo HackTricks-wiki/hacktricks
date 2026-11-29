@@ -159,4 +159,5 @@
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [Εύρεση subdomain NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [Τεκμηρίωση API NetAPI](https://netapi.com/help/api/)
+
 {{#include ../../banners/hacktricks-training.md}}

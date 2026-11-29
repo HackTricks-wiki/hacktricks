@@ -107,4 +107,5 @@
 - [4] [Flipper Zero - Προσθήκη τηλεχειριστηρίου που δημιουργήθηκε χειροκίνητα](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - Υποστηριζόμενοι προμηθευτές Sub-GHz](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - Περιφερειακές συχνότητες Sub-GHz](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

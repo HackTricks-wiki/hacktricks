@@ -122,4 +122,5 @@
 - [8] [Μοντελοποίηση Απειλών με PASTA: Τα 7 Στάδια εξηγημένα](https://versprite.com/cybersecurity-listings/devsecops/pasta-threat-modeling/)
 - [9] [Έγγραφο Μεθοδολογίας Trike v1](https://trike.sourceforge.net/papers/Trike_v1_Methodology_Document-draft.pdf)
 - [10] [Μοντελοποίηση Απειλών: Σύνοψη των διαθέσιμων μεθόδων](https://www.sei.cmu.edu/documents/569/2018_019_001_524597.pdf)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -434,4 +434,5 @@ Root:
 - [9] [Τεκμηρίωση Vim - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath και αυτόματη φόρτωση modules του PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [Ρυθμίσεις διαμόρφωσης αποσφαλμάτωσης και profiling του .NET (μεταβλητές profiler `CORECLR_`/`DOTNET_`/`COR_`)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

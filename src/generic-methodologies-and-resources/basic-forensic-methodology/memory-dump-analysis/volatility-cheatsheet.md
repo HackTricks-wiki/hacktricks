@@ -758,4 +758,5 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 - [7] [Επιλογές γραμμής εντολών του Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Οδηγός - Volatility plugins και ανάλυση malware](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [Volatility 3 README](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -172,4 +172,5 @@ math.isqrt(2500)  # 50
 - [5] [dCode — Δυαδική εικόνα](https://www.dcode.fr/binary-image)
 - [6] [Branah — Μεταφραστής Μπράιγ](https://www.branah.com/braille-translator)
 - [7] [0xRick - Πόροι στεγανογραφίας](https://0xrick.github.io/lists/stego/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -1175,4 +1175,5 @@ dir \\HOST.DOMAIN\C$
 - [25] [Microsoft – Συμβάν 4768: Ζητήθηκε ticket αυθεντικοποίησης Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – Συμβάν 4769: Ζητήθηκε ticket υπηρεσίας Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – Εργαλειοθήκη εκμετάλλευσης AD CS για PowerShell](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

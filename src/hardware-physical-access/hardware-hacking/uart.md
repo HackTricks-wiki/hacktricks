@@ -265,4 +265,5 @@ binwalk -e firmware.bin
 - [6] [Οδηγός προγραμματισμού Rigol MSO5000](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — Ρύθμιση του backend](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — Επανάληψη βασικών γνώσεων στο hardware hacking, Μέρος 2](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -232,4 +232,5 @@ authselect apply-changes
 - [17] [pam_ldap(5) - Debian Manpages](https://manpages.debian.org/testing/libpam-ldap/pam_ldap.5.en.html)
 - [18] [pam_sm_setcred(3) - Εγχειρίδιο Linux-PAM](https://man7.org/linux/man-pages/man3/pam_sm_setcred.3.html)
 - [19] [Changes/Make Authselect Mandatory - Wiki του Fedora Project](https://fedoraproject.org/wiki/Changes/Make_Authselect_Mandatory)
+
 {{#include ../../banners/hacktricks-training.md}}

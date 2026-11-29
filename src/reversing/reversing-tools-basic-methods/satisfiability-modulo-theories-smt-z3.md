@@ -298,4 +298,5 @@ else:
 - [1] [Οδηγός Z3Py με παραδείγματα (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Οδηγός Z3 - θεωρία Bit-Vectors (Microsoft z3guide)](https://microsoft.github.io/z3guide/)
 - [3] [Προγραμματισμός με Z3 (Nikolaj Bjørner, Leonardo de Moura, Lev Nachmanson, Christoph Wintersteiger)](https://theory.stanford.edu/~nikolaj/programmingz3.html)
+
 {{#include ../../banners/hacktricks-training.md}}

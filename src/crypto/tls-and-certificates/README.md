@@ -66,4 +66,5 @@ openssl pkcs12 -in file.pfx -out out.pem
 - [6] [RFC 9162 - Certificate Transparency έκδοση 2.0](https://www.rfc-editor.org/rfc/rfc9162)
 - [7] [crt.sh - Αναζήτηση πιστοποιητικών](https://crt.sh/)
 - [8] [RFC 9525 - Ταυτότητα υπηρεσίας στο TLS](https://www.rfc-editor.org/rfc/rfc9525)
+
 {{#include ../../banners/hacktricks-training.md}}

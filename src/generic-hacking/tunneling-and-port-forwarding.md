@@ -1119,4 +1119,5 @@ o.Run "stl.exe -m 256M -drive file=tc.qcow2,if=ide -netdev user,id=n0,hostfwd=tc
 - [65] [Ρυθμίσεις Yggdrasil: σύνδεση σε peers](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Συχνές ερωτήσεις του Yggdrasil: ανωνυμία και peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: Backdoor MythicRatatoskr με δυνατότητες Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

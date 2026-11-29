@@ -105,4 +105,5 @@
 
 - [1] [Πλαίσιο κυβερνοαπειλών AADAPT(TM) για ψηφιακά περιουσιακά στοιχεία (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Το πλαίσιο MITRE AADAPT ως οδικός χάρτης για Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

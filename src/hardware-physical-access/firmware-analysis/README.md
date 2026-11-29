@@ -749,4 +749,5 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [13] [R3n5k1/dellpwn - Εργαλεία ανάκτησης κωδικών πρόσβασης BIOS της Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Επανάληψη των βασικών του hardware hacking, Μέρος 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Πώς και γιατί χακάραμε το hardware wallet Cypherock: Η πλήρης ιστορία](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

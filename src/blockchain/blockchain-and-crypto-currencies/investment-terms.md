@@ -71,4 +71,5 @@
 - [2] [CFTC - Βασικά στοιχεία της αγοράς συμβολαίων μελλοντικής εκπλήρωσης](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC - Κατανοήστε τους κινδύνους των συναλλαγών εικονικών νομισμάτων](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [Γλωσσάρι CFTC - Option, premium και άσκηση](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

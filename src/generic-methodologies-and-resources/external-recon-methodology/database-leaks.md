@@ -46,4 +46,5 @@
 - [13] [Leaked.Domains - Καθολική αναζήτηση](https://leaked.domains/)
 - [14] [WhiteIntel - Πλατφόρμα πληροφοριών και παρακολούθησης του Dark Web](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

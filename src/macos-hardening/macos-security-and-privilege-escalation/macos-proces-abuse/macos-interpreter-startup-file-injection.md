@@ -182,4 +182,5 @@ ERL_AFLAGS="-noshell -eval 'file:write_file(\"/tmp/erl-aflags-executed\", <<\"ok
 - [10] [Τεκμηρίωση Ruby - Επιλογές γραμμής εντολών της Ruby](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [Εντολή `erl` και μεταβλητές περιβάλλοντος](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Εκδόσεις Elixir και επιλογές περιβάλλοντος της VM](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

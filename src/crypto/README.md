@@ -68,4 +68,5 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 - [1] [Τεκμηρίωση PyCryptodome - Εγκατάσταση](https://www.pycryptodome.org/src/installation)
 - [2] [Τεκμηρίωση SageMath - Οδηγός εγκατάστασης](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

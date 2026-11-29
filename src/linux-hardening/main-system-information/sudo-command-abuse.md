@@ -321,4 +321,5 @@ reset; /bin/sh 1>&0 2>&0
 - [26] [PKGBUILD(5) scripts εγκατάστασης — Σελίδες εγχειριδίου Arch](https://man.archlinux.org/man/core/pacman/PKGBUILD.5.en)
 - [27] [Volexity — VerdantBamboo: Άλλο ένα BRICKSTORM στο firewall](https://www.volexity.com/blog/2026/06/04/verdantbamboo-just-another-brickstorm-in-the-firewall/)
 - [28] [GNU Coreutils — `tee`: Ανακατεύθυνση εξόδου σε πολλά αρχεία ή διεργασίες](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

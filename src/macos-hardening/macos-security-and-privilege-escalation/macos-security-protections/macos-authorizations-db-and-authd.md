@@ -88,4 +88,5 @@ security authorizationdb read com.apple.tcc.util.admin
 - [3] [Σελίδα εγχειριδίου macOS για το `security(1)`](https://keith.github.io/xcode-man-pages/security.1.html)
 - [4] [Apple - Οδηγός προγραμματισμού Daemons and Services: Δημιουργία jobs του launchd](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 - [5] [Έργο Security ανοιχτού κώδικα της Apple - `authd`](https://github.com/apple-oss-distributions/Security/tree/main/OSX/authd)
+
 {{#include ../../../banners/hacktricks-training.md}}

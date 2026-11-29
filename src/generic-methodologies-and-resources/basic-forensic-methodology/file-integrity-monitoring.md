@@ -129,4 +129,5 @@ fsutil usn readdata C:\Windows\Temp\sample.bin
 - [9] [Προηγμένες ρυθμίσεις Wazuh FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [Το io_uring Rootkit παρακάμπτει τα Linux Security Tools (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Πρόσβαση σε filenames: κάλυψη synchronous, asynchronous, mapped και truncation paths (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

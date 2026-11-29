@@ -618,4 +618,5 @@ npm start
 - [23] [REA: Αντίστροφη μηχανική οτιδήποτε](https://github.com/morluto/rea)
 - [24] [Ανακατασκευή τεχνουργημάτων JavaScript με το REA](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [Ροές εργασίας εφαρμογών JavaScript μεταξύ επιπέδων με το REA](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

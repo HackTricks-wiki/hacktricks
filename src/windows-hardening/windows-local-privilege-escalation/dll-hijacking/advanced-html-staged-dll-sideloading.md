@@ -126,4 +126,5 @@ pathlib.Path("stage.bin").write_bytes(blob)
 - [5] [Το Hive Ransomware αναπτύσσει μια νέα τεχνική IPfuscation για την αποφυγή εντοπισμού](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [Πιθανό System DLL Sideloading από μη System τοποθεσίες](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [Προσθήκη κρυφού text salting σε απειλητικά email](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

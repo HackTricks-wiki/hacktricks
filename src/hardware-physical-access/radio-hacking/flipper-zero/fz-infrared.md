@@ -36,4 +36,5 @@
 ## References
 
 - [1] [Κατάληψη τηλεοράσεων με τη θύρα υπερύθρων του Flipper Zero](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

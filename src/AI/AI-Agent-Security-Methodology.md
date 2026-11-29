@@ -135,4 +135,5 @@ attacker-controlled source
 - [7] [Το Jev ως κριτής: Πώς η πλαστή πολιτική κατευθύνει το Jev](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Χειραγώγηση χωρίς δικαιώματα: Μπορούμε να εμπιστευτούμε GUI agents που υποστηρίζονται από μεγάλα πολυτροπικά μοντέλα;](https://arxiv.org/html/2601.12349v1)
 - [9] [Όταν ένας AI Assistant γίνεται μέρος της αλυσίδας επίθεσης ενός hacker | Ανάλυση ασφάλειας του Doubao Phone](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

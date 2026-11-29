@@ -994,4 +994,5 @@ ROC AUC  : 0.992
 - [11] [GBDT χωρίς μυστήρια: Πώς λειτουργούν τα LightGBM, XGBoost και CatBoost - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: Βελτίωση της απόδοσης των models μέσω συνδυασμού των πλεονεκτημάτων τους - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Πώς το Deep Learning βελτιώνει τα Intrusion Detection Systems](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

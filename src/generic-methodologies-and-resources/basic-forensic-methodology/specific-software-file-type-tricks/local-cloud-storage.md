@@ -109,4 +109,5 @@ sqlite -k <Obtained Key> config.dbx ".backup config.db" #This decompress the con
 - [4] [Υπόθεση διαρροής δεδομένων NIST CFReDS: Απαντήσεις σχετικά με τη διαρροή](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Δικανική ανάλυση του Dropbox](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Τεκμήρια χρήσης του Google Drive στα Windows](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

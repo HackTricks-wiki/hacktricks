@@ -73,4 +73,5 @@ y_super = C(h_hat)
 
 - [1] [Wilkinson and Anley — Μια προκαταρκτική διερεύνηση ερμηνεύσιμων adversarial επιθέσεων μέσω παρεμβολής χαρακτηριστικών σε υπέρθεση (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Ερμηνεύσιμες adversarial επιθέσεις σε υπέρθεση](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

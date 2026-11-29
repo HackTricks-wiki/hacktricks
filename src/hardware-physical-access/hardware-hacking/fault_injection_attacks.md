@@ -10,4 +10,5 @@
 
 - [1] [Hayashi et al. - Μη επεμβατική μέθοδος έγχυσης σφαλμάτων χωρίς σκανδάλη, βασισμένη σε σκόπιμη ηλεκτρομαγνητική παρεμβολή](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Τεκμηρίωση ChipWhisperer - Επισκόπηση και σύγκριση υλικού καταγραφής](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

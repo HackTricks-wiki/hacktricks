@@ -534,4 +534,5 @@ Process 2517 exited with status = 0 (0x00000000)
 - [6] [Vicarius vSociety - CVE-2023-26818 (Sandbox): Παράκαμψη του macOS TCC με Telegram μέσω DyLib Injection (Μέρος 2)](https://www.vicarius.io/vsociety/posts/cve-2023-26818-sandbox-macos-tcc-bypass-w-telegram-using-dylib-injection-part-2-3?q=CVE-2023-26818)
 - [7] [Διαφυγή από το Apple Sandbox μέσω εκκίνησης ενός εκτελέσιμου αρχείου](https://wts.dev/posts/sandbox-spawnattrs-escape/)
 - [8] [Siguza - sandbox-exec, αλλά για ενσωματωμένα profiles](https://gist.github.com/Siguza/e9e6e2387b11ee5aec1b1c27c60d43ec)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

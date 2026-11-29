@@ -105,4 +105,5 @@ Tools such as **dnstwist** (`--fuzzers homoglyph`) or **urlcrazy** can enumerate
 - [4] [dnstwist – μηχανή permutations domain](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – generator για domain typos και variations](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Internationalized Domain Names for Applications (IDNA): Ορισμοί και πλαίσιο εγγράφου](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -57,4 +57,5 @@ End Function
 - [4] [Ανάγνωση και εγγραφή binary αρχείου σε VBScript (Stack Overflow)](https://stackoverflow.com/questions/6060529/read-and-write-binary-file-in-vbscript/6087783)
 - [5] [Μέθοδος CreateTextFile (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/createtextfile-method)
 - [6] [Αντικείμενο TextStream (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/textstream-object)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -140,4 +140,5 @@ flipper-zero/fz-infrared.md
 - [3] [aIR-Jumper: Κρυφή εξαγωγή/εισαγωγή δεδομένων μέσω air-gap με κάμερες ασφαλείας και υπέρυθρη ακτινοβολία (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Ιστολόγιο Flipper Zero - Κυκλοφόρησε το Firmware 1.0](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - τεκμηρίωση χρήσης και πρωτοκόλλων](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

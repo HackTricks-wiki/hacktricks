@@ -37,4 +37,5 @@ for i in "${state[@]}"; do sysadminctl -"${i}" status; done;
 
 - [1] [Apple Developer — Φορτίο διαχείρισης συσκευών Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Δικαιώματα και ιδιοκτησία BSD: λογαριασμοί διαχειριστή και root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

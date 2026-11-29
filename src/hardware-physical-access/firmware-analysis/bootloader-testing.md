@@ -219,4 +219,5 @@ data-size     = distance + 3 = 0x102fee27
 - [14] [Πώς να διαχειριστείτε τις ανακλήσεις του Windows Boot Manager για αλλαγές στο Secure Boot](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [Patch U-Boot: Περιορισμός του μεγέθους των εξωτερικών δεδομένων πριν από την ανάγνωσή τους](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [Κρυφά beneFITs: Παράκαμψη επαλήθευσης υπογραφής στο U-Boot SPL](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+
 {{#include ../../banners/hacktricks-training.md}}

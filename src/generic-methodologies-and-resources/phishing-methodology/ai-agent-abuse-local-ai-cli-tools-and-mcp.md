@@ -160,4 +160,5 @@ Return a short summary only; no file contents.
 - [5] [Ευπάθεια του OpenAI Codex CLI: Command Injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Τι αποκαλύπτει η καμπάνια Miasma για το νέο μοντέλο απειλών της εφοδιαστικής αλυσίδας και την υπόγεια αγορά διαπιστευτηρίων προγραμματιστών](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: κακόβουλα πακέτα npm, LLM και interception MCP](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

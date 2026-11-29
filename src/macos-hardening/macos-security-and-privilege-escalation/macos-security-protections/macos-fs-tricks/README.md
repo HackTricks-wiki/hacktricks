@@ -460,4 +460,5 @@ int main() {
 - [5] [The Eclectic Light Company - Ποια συστήματα αρχείων και cloud services διατηρούν extended attributes;](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - Μια νέα εποχή για τα macOS Sandbox Escapes](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Αποκαλύπτοντας ευπάθειες της Apple: Η ιστορία ελέγχου των diskarbitrationd και storagekitd, Μέρος 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

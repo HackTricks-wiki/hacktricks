@@ -98,4 +98,5 @@ Mandatory Label\Low Mandatory Level:(NW)
 - [4] [Microsoft Learn – icacls](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls)
 - [5] [Πηγαίος κώδικας του Chromium – Προεπιλεγμένη πολιτική sandbox ακεραιότητας των Windows](https://github.com/chromium/chromium/blob/main/sandbox/policy/win/sandbox_win.cc#L212-L216)
 - [6] [Microsoft Learn – Γνωστά SID](https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids)
+
 {{#include ../../banners/hacktricks-training.md}}

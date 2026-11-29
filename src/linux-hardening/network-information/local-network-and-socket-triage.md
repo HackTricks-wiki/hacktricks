@@ -278,4 +278,5 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 - [26] [CWE-78: Ακατάλληλη εξουδετέρωση ειδικών στοιχείων που χρησιμοποιούνται σε εντολή λειτουργικού συστήματος](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Συμβουλή maintainer του aiohttp: διέλευση διαδρομής στατικό route με follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — Έκθεση token Jupyter μέσω systemd και ορισμάτων διεργασίας](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

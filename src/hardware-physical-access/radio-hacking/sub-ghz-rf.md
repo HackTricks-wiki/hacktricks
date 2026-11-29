@@ -88,4 +88,5 @@ flipper-zero/fz-sub-ghz.md
 - [4] [Πώς να χακάρετε ένα αυτοκίνητο - αναδημιουργία RollJam με YARD Stick One / RTL-SDR](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [Πηγαίος κώδικας του OpenSesame](https://github.com/samyk/opensesame)
 - [6] [Ειδοποίηση επιβολής της FCC - επιβολή κατά των jammer](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

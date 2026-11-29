@@ -34,4 +34,5 @@ python3 dnscat_decoder.py sample.pcap bad_domain
 - [1] [τεκμηρίωση πρωτοκόλλου dnscat2](https://github.com/iagox86/dnscat2/blob/master/doc/protocol.md)
 - [2] [ανάλυση forensics pcap του DNSCat2 – BSidesSF 2017 CTF](https://github.com/jrmdev/ctf-writeups/tree/master/bsidessf-2017/dnscap)
 - [3] [DNScat-Decoder](https://github.com/josemlwdf/DNScat-Decoder)
+
 {{#include ../../../banners/hacktricks-training.md}}
