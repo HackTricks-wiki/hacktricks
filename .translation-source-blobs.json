@@ -591,7 +591,7 @@
     "src/mobile-pentesting/android-app-pentesting/reversing-native-libraries.md": "6e3e0f48b78fd0b91a82eece68f2742b5b5c26f4",
     "src/mobile-pentesting/android-app-pentesting/shizuku-privileged-api.md": "6a2b108864eeb526bcf71a6f337c074d305aad6e",
     "src/mobile-pentesting/android-app-pentesting/smali-changes.md": "f212730fefb5cbf328e9ff9d72d90f420bf61598",
-    "src/mobile-pentesting/android-app-pentesting/spoofing-your-location-in-play-store.md": "5d65f50d070a2b78105a70878dd461e024b31b57",
+    "src/mobile-pentesting/android-app-pentesting/spoofing-your-location-in-play-store.md": "ff99f027c05ea958efd607553fed78d0ac437d86",
     "src/mobile-pentesting/android-app-pentesting/tapjacking.md": "a9b7424642f9e60449929afb3714113d22e09f54",
     "src/mobile-pentesting/android-app-pentesting/telegram-mini-app-privacy-analysis.md": "fbf2e15c1ad3fa6f0c11af5eb58c9b193a7c3036",
     "src/mobile-pentesting/android-app-pentesting/webview-attacks.md": "ee7d9a5774be5f008faefc677acf44170fadff62",
