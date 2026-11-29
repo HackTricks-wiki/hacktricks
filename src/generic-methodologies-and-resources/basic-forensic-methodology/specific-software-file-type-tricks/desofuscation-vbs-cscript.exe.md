@@ -57,4 +57,5 @@ End Function
 - [4] [VBScript でバイナリファイルを読み書きする (Stack Overflow)](https://stackoverflow.com/questions/6060529/read-and-write-binary-file-in-vbscript/6087783)
 - [5] [CreateTextFile メソッド (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/createtextfile-method)
 - [6] [TextStream オブジェクト (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/textstream-object)
+
 {{#include ../../../banners/hacktricks-training.md}}

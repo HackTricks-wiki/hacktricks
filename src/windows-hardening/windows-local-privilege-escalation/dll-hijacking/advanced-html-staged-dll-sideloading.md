@@ -126,4 +126,5 @@ Rclone は正規のバックアップ業務で広く使われているため、�
 - [5] [Hive ランサムウェア、検知回避に新しい IPfuscation 手法を採用](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [システム以外の場所からのシステム DLL sideloading の可能性](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [隠しテキストによるソルティングでメールの脅威を味付けする](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

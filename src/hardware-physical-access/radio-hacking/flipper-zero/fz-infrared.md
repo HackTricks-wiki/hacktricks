@@ -36,4 +36,5 @@ Flipper Zeroは**赤外線信号を取得できます**。プロトコルとコ�
 ## References
 
 - [1] [Flipper Zeroの赤外線ポートでテレビを乗っ取る](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

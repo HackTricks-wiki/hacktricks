@@ -278,4 +278,5 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 - [26] [CWE-78: OS コマンドで使用される特殊要素の不適切な無害化](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [aiohttp メンテナーのアドバイザリ: follow_symlinks を使用した静的ルートのトラバーサル](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — systemd とプロセス引数を介した Jupyter トークンの露出](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

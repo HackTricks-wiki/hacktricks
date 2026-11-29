@@ -135,4 +135,5 @@ A2A agent card、タスクフロー、およびその攻撃対象領域につい
 - [7] [審査員としてのJev：偽造ポリシーがJevを誘導する仕組み](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [権限不要の操作：大規模マルチモーダルモデルを活用するGUIエージェントを信頼できるか？](https://arxiv.org/html/2601.12349v1)
 - [9] [AIアシスタントがハッカーの攻撃チェーンの一部となるとき | Doubao Phoneのセキュリティ分析](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

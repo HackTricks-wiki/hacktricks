@@ -314,4 +314,5 @@ GitHub、クラウドストレージ、ソーシャルメディアをすべて�
 - [15] [Unit 42 - Blinder Tunnel作戦、イラクのインフラを標的に](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: AIがオーバーレイを構築。被害者はPINを失う](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — 署名済みChatGPTおよびClaudeバイナリを介して展開された過去の手口](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

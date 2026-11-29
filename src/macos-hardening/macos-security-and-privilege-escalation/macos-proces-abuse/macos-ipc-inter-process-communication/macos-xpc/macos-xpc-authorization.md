@@ -445,4 +445,5 @@ NSLog(@"Finished!");
 - [8] [CVE-2019-8805: Apple EndpointSecurity framework の Privilege Escalation (SecureLayer7)](https://blog.securelayer7.net/applied-endpointsecurity-framework-previlege-escalation/?utm_source=pocket_shared)
 - [9] [Apple Open Source — AuthorizationDB.h](https://github.com/aosm/Security/blob/master/Security/libsecurity_authorization/lib/AuthorizationDB.h)
 - [10] [Authorization Rights Reference (dssw.co.uk)](https://www.dssw.co.uk/reference/authorization-rights/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

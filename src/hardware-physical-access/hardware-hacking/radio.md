@@ -204,4 +204,5 @@ IQには周波数を示すフィールドがありません（中心からの距
 ## References
 
 - [1] [SigDigger - GNU/LinuxおよびmacOS向け無料デジタル信号アナライザー](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

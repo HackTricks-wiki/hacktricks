@@ -80,4 +80,5 @@ controlsAllSupply(caller, asset) == true
 - [1] [状態の不整合による不正アクセスの可能性 (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - 古い供給量チェックを修正](https://github.com/provenance-io/provenance/pull/2734)
 - [3] [Provenance commit c81fd65 - 総供給量がゼロの場合に認可ショートカットを拒否](https://github.com/provenance-io/provenance/commit/c81fd65f8ad48de42d5a6d68e761a0851c7e72c4)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -140,4 +140,5 @@ Firmware 1.0（2024年9月）では、ユニバーサルリモコンのライブ
 - [3] [aIR-Jumper: セキュリティカメラと赤外線（IR）を介した covert air-gap データの持ち出し/持ち込み (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Flipper Zero Blog - Firmware 1.0 リリース](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - 使用方法とプロトコルのドキュメント](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

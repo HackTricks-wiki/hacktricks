@@ -718,4 +718,5 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [恋? それとも本当に? パキスタンを標的としたスパイウェアキャンペーンで、おとりとして使われた偽の出会い系アプリ](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat の IoC とサンプル](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection の実態: Discover-Tech がターゲティング広告をゼロクリック型傭兵スパイウェアの供給網に変えた方法](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

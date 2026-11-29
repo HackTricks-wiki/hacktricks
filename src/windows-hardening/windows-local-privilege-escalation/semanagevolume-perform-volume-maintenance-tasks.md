@@ -92,4 +92,5 @@ Enterprise CA の秘密鍵をマシンキー ストアから読み取れる場�
 - [2] [0xdf – HTB: Certificate（SeManageVolumePrivilege を使って CA キーを読み取り → Golden Certificate）](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` の物理ディスクとボリューム](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - 暗号化 API: Next Generation と DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

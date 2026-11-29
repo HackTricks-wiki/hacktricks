@@ -196,4 +196,5 @@ find /path -xdev -newermt '2026-01-01' -ls 2>/dev/null
 - [21] [readlink(1) — Linux マニュアルページ](https://man7.org/linux/man-pages/man1/readlink.1.html)
 - [22] [cp(1) — Linux マニュアルページ](https://man7.org/linux/man-pages/man1/cp.1.html)
 - [23] [id(1) — Linux マニュアルページ](https://man7.org/linux/man-pages/man1/id.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

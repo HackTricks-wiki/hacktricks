@@ -189,4 +189,5 @@ PsExec-like techniques の使用時にホストやネットワーク上に残る
 - [6] [GitHub - SharpMove](https://github.com/0xthirteen/SharpMove)
 - [7] [Microsoft Learn - LocalSystem アカウント](https://learn.microsoft.com/en-us/windows/win32/services/localsystem-account)
 - [8] [Microsoft Learn - `CreateService` 関数](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicea)
+
 {{#include ../../banners/hacktricks-training.md}}

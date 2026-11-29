@@ -1265,4 +1265,5 @@ def check_permission(super_user):
 - [17] [AWS MCP Python Sandboxの突破](https://xplo1t-sec.github.io/posts/breaking-the-aws-mcp-python-sandbox/)
 - [18] [PEP 634 - 構造的パターンマッチング: 仕様](https://peps.python.org/pep-0634/#class-patterns)
 - [19] [Pythonドキュメント - 組み込み関数: `eval()`と`str()`](https://docs.python.org/3/library/functions.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

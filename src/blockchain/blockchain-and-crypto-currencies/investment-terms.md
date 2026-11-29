@@ -71,4 +71,5 @@
 - [2] [CFTC - 先物市場の基本](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC - 仮想通貨取引のリスクを理解する](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [CFTC用語集 - オプション、プレミアム、権利行使](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

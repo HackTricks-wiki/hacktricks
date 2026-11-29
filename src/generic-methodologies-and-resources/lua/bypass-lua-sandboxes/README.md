@@ -116,4 +116,5 @@ load/loadstring/loadfile に到達可能で、io/os が制限されている場�
 - [4] [Lua 5.1 bytecode の Exploiting（verifier bypasses/notes 付き gist）](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Lua 5.1 Reference Manual](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Lua 5.2 Reference Manual](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

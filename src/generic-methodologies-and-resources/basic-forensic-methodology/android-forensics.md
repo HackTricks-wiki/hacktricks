@@ -71,4 +71,5 @@ LiMEは代わりに`path=/sdcard/ram.lime`を指定してデバイスのスト�
 - [4] [Android Developers - Android 12のADBバックアップ制限](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions)
 - [5] [504ensicsLabs - Linux Memory Extractor (LiME)](https://github.com/504ensicsLabs/LiME)
 - [6] [Android Backup Extractor](https://sourceforge.net/projects/adbextractor/)
+
 {{#include ../../banners/hacktricks-training.md}}

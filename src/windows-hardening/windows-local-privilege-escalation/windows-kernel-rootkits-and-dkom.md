@@ -99,4 +99,5 @@ rootkit は、文書化されたコールバックフレームワークを DKOM 
 - [8] [LocalStranger の PE マッピング](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [LocalStranger のカーネルと syscall コンテキスト](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [LocalStranger の仮想メモリ IOCTL ラッパー](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

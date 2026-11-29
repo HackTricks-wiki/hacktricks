@@ -37,4 +37,5 @@ macOSは外部プロバイダーのアプリケーションアカウントにも
 
 - [1] [Apple Developer — Accountsデバイス管理ペイロード](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSDの権限と所有権: 管理者アカウントとrootアカウント](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

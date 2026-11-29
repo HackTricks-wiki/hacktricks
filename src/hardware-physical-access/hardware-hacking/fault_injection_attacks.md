@@ -10,4 +10,5 @@ Fault injection（hardware security分野ではしばしば**glitching**と呼�
 
 - [1] [Hayashi et al. - 意図的な電磁干渉に基づく、トリガー不要の非侵襲的Fault Injection手法](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [ChipWhisperer Documentation - Captureハードウェアの概要と比較](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

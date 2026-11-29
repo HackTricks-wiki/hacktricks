@@ -73,4 +73,5 @@ y_super = C(h_hat)
 
 - [1] [Wilkinson and Anley — 重ね合わせにおける特徴干渉を通じた解釈可能な敵対的攻撃に関する予備調査 (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — 重ね合わせにおける解釈可能な敵対的攻撃](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

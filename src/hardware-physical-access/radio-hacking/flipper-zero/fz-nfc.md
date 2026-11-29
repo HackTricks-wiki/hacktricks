@@ -76,4 +76,5 @@ Flipper Zeroが低レベルデータからカードのタイプを特定でき�
 
 - [1] [Flipper ZeroでRFIDプロトコルを詳しく見る](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero documentation - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

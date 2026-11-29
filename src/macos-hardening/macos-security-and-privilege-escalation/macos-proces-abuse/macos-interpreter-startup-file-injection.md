@@ -182,4 +182,5 @@ Elixir、Mix、Phoenix、および多くのElixirリリースは最終的にErla
 - [10] [Rubyドキュメント - Rubyコマンドラインオプション](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [`erl`コマンドと環境変数](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [ElixirリリースとVM環境オプション](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

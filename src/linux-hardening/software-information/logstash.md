@@ -195,4 +195,5 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 - [16] [Elasticsearch API: Logstash pipelineの作成または更新](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash API: pipelineの設定の取得](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash API: pipelineの統計情報の取得](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

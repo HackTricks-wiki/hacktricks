@@ -166,5 +166,6 @@ Lattice 手法 (LLL/Coppersmith) は、部分的な情報がある場合に使�
 - [1] [Trail of Bits - 多項式を使った「short-sleeve」RSA key の素因数分解](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [badkeys 単体ツール](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

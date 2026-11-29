@@ -174,4 +174,5 @@ ad-certificates/account-persistence.md
 - [8] [Microsoft - query sessionコマンド](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/query-session)
 - [9] [Microsoft - ms-DS-GroupMSAMembership属性](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [10] [Microsoft - LDAPチャネルバインディングとリレー対策](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding)
+
 {{#include ../../banners/hacktricks-training.md}}

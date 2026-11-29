@@ -2715,4 +2715,5 @@ macOS 26で読み取り専用の確認を行ったところ、`/Library/Director
 - [58] [PEP 829 — Package Startup Configuration Files](https://peps.python.org/pep-0829/)
 - [59] [Python 3.15 `site`のドキュメント — 起動時のエントリーポイント](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829と`.start`ファイル](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

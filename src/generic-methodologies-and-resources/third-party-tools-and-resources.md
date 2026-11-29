@@ -123,4 +123,5 @@ OWASPファームウェアテスト方法論: [https://github.com/scriptingxss/o
 ## References
 
 - [1] [OWASP Webセキュリティテストガイド](https://owasp.org/www-project-web-security-testing-guide/)
+
 {{#include ../banners/hacktricks-training.md}}

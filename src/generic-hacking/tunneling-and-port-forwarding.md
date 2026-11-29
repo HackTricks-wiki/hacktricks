@@ -1119,4 +1119,5 @@ Check Point によると、ShadowPad の IIS モジュールは、`HttpAddUrl` �
 - [65] [Yggdrasilの設定：peerへの接続](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil FAQ：匿名性とpeering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research：MythicRatatoskr Yggdrasil対応backdoor](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

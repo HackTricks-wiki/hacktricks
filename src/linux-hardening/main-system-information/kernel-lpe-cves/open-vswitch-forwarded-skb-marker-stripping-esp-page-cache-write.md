@@ -132,4 +132,5 @@ zero-copy networking を監査する際は、フラグメントをコピーま�
 - [5] [Linux ESP コンシューマー側の共有フラグメントチェック (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: IPsec ESP における Galois/Counter Mode (GCM) の使用](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Open vSwitch カーネル datapath のドキュメント](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

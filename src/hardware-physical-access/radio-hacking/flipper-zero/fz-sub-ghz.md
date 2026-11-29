@@ -107,4 +107,5 @@ Flipper Zeroの対応ベンダー一覧を確認してください。<sup>[[5]](
 - [4] [Flipper Zero - 手動で作成したリモコンを追加する](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - 対応Sub-GHzベンダー](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - 地域別Sub-GHz周波数](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

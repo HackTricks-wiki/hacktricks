@@ -171,4 +171,5 @@ Splunk が過剰な権限で実行されている場合、または `splunk` ユ
 - [11] [deployment apps を作成する](https://help.splunk.com/splunk-enterprise/administer/update-your-deployment/9.4/configure-the-deployment-system/create-deployment-apps)
 - [12] [deployment updates の仕組み](https://help.splunk.com/en/splunk-enterprise/administer/update-your-deployment/9.2/deployment-server-and-forwarder-management/how-deployment-updates-happen)
 - [13] [CLI でユーザーを設定する](https://help.splunk.com/en/splunk-enterprise/administer/manage-users-and-security/9.4/perform-advanced-user-and-role-management-in-splunk-enterprise/configure-users-with-the-cli)
+
 {{#include ../../banners/hacktricks-training.md}}

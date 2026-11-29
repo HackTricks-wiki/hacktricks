@@ -86,4 +86,5 @@ accepted flags は releases ごとに変わるため、必ず正確な runtime �
 - [1] [Node.js CLI documentation — `NODE_OPTIONS`、`--require`、`--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` と `data:` URLs](https://nodejs.org/api/esm.html#data-imports)
 - [3] [Node.js REPL — `NODE_REPL_EXTERNAL_MODULE`](https://nodejs.org/api/repl.html#environment-variable-options)
+
 {{#include ../../../banners/hacktricks-training.md}}

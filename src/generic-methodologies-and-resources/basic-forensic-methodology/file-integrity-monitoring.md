@@ -129,4 +129,5 @@ Container FIMでは、実際のwrite pathを見落とすことがよくありま
 - [9] [Wazuh FIM advanced settings](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [io_uring RootkitによるLinux Security ToolsのBypasses（ARMO）](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Filename access: synchronous、asynchronous、mapped、およびtruncation pathsを網羅（Tetragon）](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

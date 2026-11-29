@@ -235,4 +235,5 @@ Or [**post**](https://www.leeholmes.com/adjusting-token-privileges-in-powershell
 - [4] [Microsoft – Robocopy（`/b` backup mode による file/folder ACL check の回避）](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – volume maintenance tasks の実行（SeManageVolumePrivilege）](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [6] [0xdf – HTB: Certificate（SeManageVolumePrivilege → CA key の exfil → Golden Certificate）](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

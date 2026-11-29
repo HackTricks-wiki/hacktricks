@@ -172,4 +172,5 @@ math.isqrt(2500)  # 50
 - [5] [dCode — バイナリ画像](https://www.dcode.fr/binary-image)
 - [6] [Branah — 点字翻訳ツール](https://www.branah.com/braille-translator)
 - [7] [0xRick - ステガノグラフィのリソース](https://0xrick.github.io/lists/stego/)
+
 {{#include ../../banners/hacktricks-training.md}}

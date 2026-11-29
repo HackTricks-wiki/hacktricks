@@ -19,4 +19,5 @@ Flipper Zeroは、次の機能に対応したポータブルなハードウェ�
 
 - [1] [Flipper Zero - 公式製品概要](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

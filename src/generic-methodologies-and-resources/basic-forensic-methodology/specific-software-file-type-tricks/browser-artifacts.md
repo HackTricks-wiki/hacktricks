@@ -166,4 +166,5 @@ Operaのデータは`/Users/$USER/Library/Application Support/com.operasoftware.
 - [1] [Webブラウザーのフォレンジック: Webブラウザーのフォレンジック分析ガイド](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOSインシデント対応 | Part 3: システム操作](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [OS Xインシデント対応: Jaron Bradleyによるスクリプト作成と分析](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

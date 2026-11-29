@@ -80,4 +80,5 @@ sudo ./pcileech patch -sig stickykeys_cmd_win
 - [7] [UEFITool - UEFI firmware image viewerおよびparser](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - UEFI IFRを人間が読めるテキストに抽出](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [flashrom manual - programmersおよびread/write操作](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

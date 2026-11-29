@@ -130,4 +130,5 @@ stack-based detectionにとって、これは重要な信頼境界の破綻で�
 - [2] [LLVM - Mach-O compact unwindエンコーディングの定義](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Pointer Authentication](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Arm 64-bit ArchitectureのProcedure Call Standard](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

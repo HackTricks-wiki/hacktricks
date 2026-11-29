@@ -58,4 +58,5 @@ SWD は、Arm の2ピン式パケットベースのデバッグインターフ�
 - [3] [JTAGenum — Arduino による JTAG ピンの列挙](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — マルチデバイスシステム向け低ピン数デバッグインターフェース](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — デバッグおよびプログラミングケーブル用フットプリント](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

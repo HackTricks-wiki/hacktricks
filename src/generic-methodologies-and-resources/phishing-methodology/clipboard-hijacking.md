@@ -306,4 +306,5 @@ Red Canary の最近のテレメトリによると、安定した指標は**特�
 - [6] [Red Canary – Intelligence Insights: 2026年2月](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – Intelligence Insights: 2026年6月](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – 星から高評価へ: 偽の評判を利用するCrypto Clipboard Hijacker](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -48,4 +48,5 @@ OLE/CFBF を使用する Revit RFA ファイルについては、[ECC の再計�
 - [5] [Document.Open イベント (Word) (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn - コレクション、コントロール、オブジェクト (Microsoft Forms)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn - `GetObject` 関数](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -141,4 +141,5 @@ MCUコード実行とFlash書き込みアクセスを得た攻撃では、アプ
 - [3] [Firmware Analysis Toolkit](https://github.com/attify/firmware-analysis-toolkit)
 - [4] [Metasploit - `msfvenom`の使い方](https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html)
 - [5] [Cypherockハードウェアウォレットをハッキングした方法と理由: 全容](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

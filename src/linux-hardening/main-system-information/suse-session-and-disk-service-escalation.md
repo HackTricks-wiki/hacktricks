@@ -19,4 +19,5 @@ CVE-2025-6019は、`udisks2`経由で使用される`libblockdev`の権限昇格
 - [1] [SUSE CVE-2025-6018のアドバイザリ](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [SUSE pam-configのセキュリティアップデート](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)
 - [3] [SUSE CVE-2025-6019のアドバイザリ](https://www.suse.com/security/cve/CVE-2025-6019.html)
+
 {{#include ../../banners/hacktricks-training.md}}

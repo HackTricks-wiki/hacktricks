@@ -165,4 +165,5 @@ Detection and mitigations
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium: 署名されていないコードの読み込みを無効化 (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
 - [10] [Chrome セキュリティ FAQ: 物理的にローカルで行われる攻撃は対象外](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+
 {{#include ../../banners/hacktricks-training.md}}

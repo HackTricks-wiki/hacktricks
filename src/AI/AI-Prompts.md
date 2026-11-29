@@ -931,4 +931,5 @@ reasoning blob 自体が暗号化されていても、**metadata**から secret 
 - [29] [Unicode code chart – Tags (U+E0000–U+E007F)](https://www.unicode.org/charts/PDF/UE0000.pdf)
 - [30] [Check Point Research — モデルを自由にし、Gateway を売る: Jailbreak bundle に隠された Prompt Adware](https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/)
 - [31] [AGENTS.md を使った Codex のカスタム指示](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
 {{#include ../banners/hacktricks-training.md}}

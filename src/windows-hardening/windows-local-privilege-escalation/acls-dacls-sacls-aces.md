@@ -149,4 +149,5 @@ ACEs は ACL 内の個々のルールです。ユーザーやグループを識�
 
 - [1] [システムによる ACL の使用方法 - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL、DACL、SACL と ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)
+
 {{#include ../../banners/hacktricks-training.md}}

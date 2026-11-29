@@ -138,4 +138,5 @@ git -C "$REPO_DIR" log --all -p -G 'gh[pousr]_|github_pat_|BEGIN [A-Z ]+PRIVATE 
 - [13] [Grep.app](https://grep.app/)
 - [14] [Dev Container Feature の作成](https://containers.dev/guide/author-a-feature)
 - [15] [Security incident の investigation tools](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
+
 {{#include ../../banners/hacktricks-training.md}}

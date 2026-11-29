@@ -90,4 +90,5 @@ upstream fixでは`VPATH\Modules\Setup.local`のfallbackを削除し、`pybuildd
 - [2] [CPython issue #151544 - install directoryを変更せずにin-tree search pathsを有効化可能](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - `VPATH/Modules/Setup.local`のfallbackを削除](https://github.com/python/cpython/pull/151545)
 - [4] [Python documentation - `site` path configuration files](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

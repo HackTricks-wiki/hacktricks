@@ -769,4 +769,5 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [26] [gore の key-recovery 実装](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
 - [27] [gore の encrypted-blob 形式](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [gore のコマンドおよびリカバリー実装](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

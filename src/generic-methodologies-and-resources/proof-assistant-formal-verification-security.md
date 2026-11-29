@@ -66,4 +66,5 @@ finding をトリアージする際は、各レイヤーを区別してくださ
 - [2] [`String.Pos.Raw.extract` のモデルとランタイムの不一致を修正 - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Lean 言語リファレンス: Lean の証明を検証する](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [余白に収まるフェルマーの最終定理の「証明」](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

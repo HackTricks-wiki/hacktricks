@@ -66,4 +66,5 @@ Certificate Transparency は、発行済み証明書を公開監査可能なロ�
 - [6] [RFC 9162 - Certificate Transparency バージョン 2.0](https://www.rfc-editor.org/rfc/rfc9162)
 - [7] [crt.sh - 証明書検索](https://crt.sh/)
 - [8] [RFC 9525 - TLS におけるサービス ID](https://www.rfc-editor.org/rfc/rfc9525)
+
 {{#include ../../banners/hacktricks-training.md}}

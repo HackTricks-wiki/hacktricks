@@ -159,4 +159,5 @@ IPのgeolocationと、OSINTを目的とした特定の情報を取得します�
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [NMMapper Subdomain Finder](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API documentation](https://netapi.com/help/api/)
+
 {{#include ../../banners/hacktricks-training.md}}

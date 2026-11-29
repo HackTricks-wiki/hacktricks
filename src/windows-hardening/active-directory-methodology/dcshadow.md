@@ -100,4 +100,5 @@ object の現在の ACE を取得するには: `(New-Object System.DirectoryServ
 
 - [1] [TrustedSec - Primary Group の動作、レポート、および Exploitation に関する考察](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [ired.team の DCShadow write-up](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)
+
 {{#include ../../banners/hacktricks-training.md}}

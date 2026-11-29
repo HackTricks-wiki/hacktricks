@@ -415,4 +415,5 @@ find /sys -maxdepth 4 -writable 2>/dev/null | head -n 50
 
 - [1] [Kubelet が使用するローカルファイルとパス](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [cilium-agent コンテナが `hostPath` マウントを介してホストにアクセスできる](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -535,4 +535,5 @@ campaign後、保存済みのqueue corpusを再実行すると、別途corpusを
 - [27] [snapshot による CVE-2026-9539 への到達](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
 - [29] [Project Zero - fuzzer 対 AI：JavaScript engine における Fuzzilli と BigSleep の比較](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+
 {{#include ../banners/hacktricks-training.md}}

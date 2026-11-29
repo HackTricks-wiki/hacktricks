@@ -1175,4 +1175,5 @@ Trust を介して認証されると、AD によって **Authenticated Users SID
 - [25] [Microsoft – イベント 4768: Kerberos 認証 ticket が要求された](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – イベント 4769: Kerberos service ticket が要求された](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – AD CS PowerShell exploitation toolkit](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

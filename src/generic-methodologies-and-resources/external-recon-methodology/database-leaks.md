@@ -46,4 +46,5 @@
 - [13] [Leaked.Domains - ユニバーサル検索](https://leaked.domains/)
 - [14] [WhiteIntel - ダークウェブインテリジェンスおよびモニタリングプラットフォーム](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

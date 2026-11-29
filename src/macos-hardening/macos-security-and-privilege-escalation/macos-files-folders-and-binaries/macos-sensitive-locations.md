@@ -346,4 +346,5 @@ sudo sqlite3 /Library/Application\ Support/ApplePushService/aps.db
 - [4] [9to5Mac – Apple、macOS SequoiaのNotification Centerデータベースをめぐるプライバシー上の懸念に対処](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/)
 - [5] [SRA Labs – macOSのパスワード解析](https://labs.sra.io/posts/macospasswordcracking)
 - [6] [Hashcatのサンプルハッシュ – macOS v10.8以降 (PBKDF2-SHA512)](https://hashcat.net/wiki/doku.php?id=example_hashes)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -250,4 +250,5 @@ DeadPotato.exe -sharphound
 - [13] [BeichenDream/PrintNotifyPotato](https://github.com/BeichenDream/PrintNotifyPotato)
 - [14] [Check Point Research – Ink Dragonの内部に迫る：ステルス性の高い攻撃作戦の中継ネットワークと内部動作を解明](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
 - [15] [DeadPotato – post-exモジュールを内蔵したGodPotatoの改良版](https://github.com/lypd0/DeadPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

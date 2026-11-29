@@ -39,4 +39,5 @@ Windowsのパス検索におけるraceを意図的に拡大する補完的な手
 - [1] [Exodus Intelligence - Microsoft Windows Cloud Files MinifilterのTOCTOUによる特権昇格](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - CfCreatePlaceholders関数](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)
 - [3] [Microsoft Learn - MmProbeAndLockPages関数](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-mmprobeandlockpages)
+
 {{#include ../../banners/hacktricks-training.md}}

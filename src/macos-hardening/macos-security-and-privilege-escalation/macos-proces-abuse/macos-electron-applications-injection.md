@@ -510,4 +510,5 @@ Loki は Electron アプリケーションに backdoor を仕込むために設�
 - [8] [HackerOne Report #1274695 - Electron のデバッグ機能を悪用して任意のファイルをダウンロード](https://hackerone.com/reports/1274695)
 - [9] [Cookie Jar に手を入れる: Chromium の Remote Debugger Port を使った Cookie のダンプ - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Chromium の Remote Debugger を使った Cookie ダンプの失敗をデバッグする - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

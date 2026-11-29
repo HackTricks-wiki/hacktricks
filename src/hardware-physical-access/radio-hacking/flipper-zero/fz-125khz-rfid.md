@@ -48,4 +48,5 @@ Flipper Zeroにタグデータを手動で入力して保存し、その後エ�
 ## References
 
 - [1] [Flipper Zero: RFIDプロトコルを掘り下げる](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

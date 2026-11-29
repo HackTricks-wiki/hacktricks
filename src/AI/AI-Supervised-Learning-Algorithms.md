@@ -994,4 +994,5 @@ Stacked ensembleは、base modelそれぞれの相補的な強みを活用しま
 - [11] [GBDTの謎を解く：LightGBM、XGBoost、CatBoostの仕組み - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning：強みを組み合わせてModel Performanceを向上させる - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Deep LearningがIntrusion Detection Systemsを強化する方法](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

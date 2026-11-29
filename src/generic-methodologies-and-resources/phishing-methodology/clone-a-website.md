@@ -35,4 +35,5 @@ Social-Engineer Toolkit (SET) の repository では、SET を authorized な soc
 - [2] [Python `http.server` ドキュメント](https://docs.python.org/3/library/http.server.html)
 - [3] [goclone リポジトリ](https://github.com/imthaghost/goclone)
 - [4] [Social-Engineer Toolkit リポジトリ](https://github.com/trustedsec/social-engineer-toolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -54,4 +54,5 @@ SWO rate は `HCLK / (TPIU_ACPR + 1)` です。HCLK が 16 MHz で `ACPR=3` の�
 
 - [1] [命令を追う: ETM、ITM、TPIU による ARM のライブトレース](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD ETM/TPIU 設定](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -526,4 +526,5 @@ Console.WriteLine(Encoding.UTF8.GetString(clear));
 - [13] [CyberStrikeAI の実態: 組織への実際の攻撃における AI の利用](https://securelist.com/tr/cyberstrikeai-attacks/121715)
 - [14] [Microsoft Learn - 暗号化された Report Server データの保存](https://learn.microsoft.com/en-us/sql/reporting-services/install-windows/ssrs-encryption-keys-store-encrypted-report-server-data?view=sql-server-ver16)
 - [15] [Microsoft Learn - RSReportServer.config 構成ファイル](https://learn.microsoft.com/en-us/sql/reporting-services/report-server/rsreportserver-config-configuration-file?view=sql-server-ver17)
+
 {{#include ../../banners/hacktricks-training.md}}

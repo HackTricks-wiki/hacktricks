@@ -265,4 +265,5 @@ U-Bootでは、割り込みが無効化されていたり、ベンダー固有�
 - [6] [Rigol MSO5000プログラミングガイド](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — バックエンドの設定](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — ハードウェアハッキングの基礎を再確認、その2](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

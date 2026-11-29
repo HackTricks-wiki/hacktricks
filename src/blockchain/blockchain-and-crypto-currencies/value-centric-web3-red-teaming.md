@@ -105,4 +105,5 @@ AADAPTの行動に直接対応するシミュレーションを設計するた�
 
 - [1] [AADAPT(TM) デジタル資産向けサイバー脅威フレームワーク（MITRE）](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Red TeamロードマップとしてのMITRE AADAPTフレームワーク（Bishop Fox）](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

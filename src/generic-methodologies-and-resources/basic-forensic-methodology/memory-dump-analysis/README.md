@@ -38,4 +38,5 @@ Visual Studio がインストールされている場合、このファイルを
 - [2] [Volatility Usage](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Minidump Files](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Use dump files in the Visual Studio debugger](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

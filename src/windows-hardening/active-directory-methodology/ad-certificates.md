@@ -232,4 +232,5 @@ ESC11 は CA が実行されているホストで評価してください。そ�
 - [5] [SSL/TLS クライアント認証とは何か、どのように機能するのか？](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
+
 {{#include ../../banners/hacktricks-training.md}}
