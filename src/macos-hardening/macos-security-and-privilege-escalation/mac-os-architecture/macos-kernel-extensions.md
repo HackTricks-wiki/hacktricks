@@ -17,7 +17,7 @@ DriverKit/System Extensions से लिखे गए User-land drivers attack 
 
 > 📝 macOS Sequoia (15) से Apple ने कई legacy networking और USB KPIs को पूरी तरह हटा दिया है – vendors के लिए एकमात्र forward-compatible solution System Extensions पर migrate करना है।
 
-### Requirements
+### <span class="translation-source-anchor" id="requirements"></span>आवश्यकताएँ
 
 जाहिर है, यह इतना powerful है कि **kernel extension को load करना complicated** है। Kernel extension को load करने के लिए उसे इन **requirements** को पूरा करना होगा:
 

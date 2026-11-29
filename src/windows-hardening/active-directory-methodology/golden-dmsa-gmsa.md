@@ -19,7 +19,7 @@ dMSA सामान्यतः operational रूप से अलग हो�
 
 KDS root key extract करने के बाद attacker उन accounts के passwords derive कर सकता है जो उस key से जुड़े हैं, बिना `msDS-ManagedPassword` पढ़े। यह per-account password-retrieval ACL को bypass करता है और सामान्य managed-password rotations के बाद भी काम करता रहता है, जब तक compromised root key उपयोग में है। gMSAs के लिए readable `msDS-ManagedPasswordId` सामान्यतः exact key identifier प्रदान करता है। ACL-restricted dMSAs के लिए Golden dMSA missing identifier को केवल **1,024 candidates** तक सीमित कर देता है।<sup>[[1]](#references)[[2]](#references)</sup>
 
-### Prerequisites
+### <span class="translation-source-anchor" id="prerequisites"></span>पूर्वापेक्षाएँ
 
 * Relevant KDS root-key object, जो सामान्यतः Enterprise Admin / forest-root Domain Admin rights, DC पर `SYSTEM`, या exposed DC database अथवा backup से प्राप्त किया जाता है।<sup>[[1]](#references)[[2]](#references)</sup>
 * Target account का SID, DNS domain, forest name और `sAMAccountName`।<sup>[[1]](#references)[[2]](#references)</sup>
