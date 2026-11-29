@@ -2715,4 +2715,5 @@ Uchunguzi wa kusoma pekee kwenye macOS 26: `/Library/DirectoryServices/PlugIns` 
 - [58] [PEP 829 — Faili za Usanidi wa Kuanzisha Package](https://peps.python.org/pep-0829/)
 - [59] [Nyaraka za Python 3.15 `site` — sehemu za kuanzisha](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 na faili za `.start`](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -131,4 +131,5 @@ Msimbo kamili wa POC wa injection ndani ya PowerShell unapatikana [hapa](https:/
 
 - [1] [Adam Chester (xpnsec) - Injection ya macOS kupitia Third Party Frameworks](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [Muundo wa host startup hook wa .NET runtime](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

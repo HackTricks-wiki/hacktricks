@@ -357,4 +357,5 @@ defi-amm-virtual-balance-cache-exploitation.md
 - [11] [Injini ya static-analysis ya MASM](https://github.com/trailofbits/masm-lsp/tree/main/crates/masm-analysis)
 - [12] [Muundo wa MASM-to-Lean na proofs za usahihi](https://github.com/trailofbits/masm-lean)
 - [13] [Ukaguzi katika enzi ya AI (inayotosha kwa kiwango kizuri)](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/)
+
 {{#include ../../banners/hacktricks-training.md}}

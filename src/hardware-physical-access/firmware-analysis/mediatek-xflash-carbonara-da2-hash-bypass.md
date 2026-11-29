@@ -56,4 +56,5 @@ MediaTek ili-patch Carbonara; vulnerability mpya zaidi, **heapb8**, inalenga DA2
 - [2] [Nyaraka za Carbonara exploit](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)
 - [3] [Source code ya Penumbra Carbonara](https://github.com/shomykohai/penumbra/blob/main/core/src/exploit/carbonara.rs)
 - [4] [heapb8: ku-exploit Download Agents za V6 zilizopatchiwa](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/)
+
 {{#include ../../banners/hacktricks-training.md}}

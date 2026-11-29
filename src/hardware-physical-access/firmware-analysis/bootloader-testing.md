@@ -219,4 +219,5 @@ Kuwa mwangalifu unaposhughulikia SPI/NAND flash wakati wa boot ya awali (kwa mfa
 - [14] [Jinsi ya kudhibiti ubatilishaji wa Windows Boot Manager kwa mabadiliko ya Secure Boot](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [Kiraka cha U-Boot: Weka kikomo cha ukubwa wa data ya nje kabla ya kuisoma](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [Faida zilizofichwa: Kukwepa uhakiki wa sahihi katika U-Boot SPL](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -54,4 +54,5 @@ Kando na hilo, firmware inaweza kuelekeza upya padi ya SWO kwenye peripheral nyi
 
 - [1] [Kufuata Maelekezo: Ufuatiliaji wa ARM wa Moja kwa Moja kwa kutumia ETM, ITM, na TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: Usanidi wa STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

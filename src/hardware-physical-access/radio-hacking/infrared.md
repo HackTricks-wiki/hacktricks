@@ -140,4 +140,5 @@ Firmware 1.0 (Septemba 2024) ilipanua maktaba ya remote za jumla na kuongeza upa
 - [3] [aIR-Jumper: Utoaji/uingizaji fiche wa data kupitia Air-Gap kwa kutumia kamera za usalama na infrared (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Blogu ya Flipper Zero - Firmware 1.0 imetolewa](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - matumizi na nyaraka za itifaki](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

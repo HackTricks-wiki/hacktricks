@@ -250,4 +250,5 @@ Kwa kuwa inajumuisha binaries za ziada, tarajia flags nyingi zaidi za AV/EDR; tu
 - [13] [BeichenDream/PrintNotifyPotato](https://github.com/BeichenDream/PrintNotifyPotato)
 - [14] [Utafiti wa Check Point – Ndani ya Ink Dragon: Kufichua Mtandao wa Relay na Jinsi Operesheni ya Kivita ya Stealth Inavyofanya Kazi](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
 - [15] [DeadPotato – Toleo lililofanyiwa kazi upya la GodPotato lenye moduli za post-ex zilizojengewa ndani](https://github.com/lypd0/DeadPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

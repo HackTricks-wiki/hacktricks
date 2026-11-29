@@ -185,4 +185,5 @@ Unahitaji BSDL ya kifaa ili kujua mpangilio wa biti za rejista ya boundary. Taha
 - [4] [VoidStar Security — JTAG Hacking kwa kutumia Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — Uhesabuji wa GPIO JTAG](https://github.com/gremwell/go-jtagenum)
 - [6] [Mwongozo wa Mtumiaji wa OpenOCD — Usanidi wa Debug Adapter](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

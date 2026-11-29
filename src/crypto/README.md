@@ -68,4 +68,5 @@ SageMath mara nyingi ni muhimu kwa hesabu za algebra, lattice, RSA na elliptic-c
 
 - [1] [PyCryptodome documentation - Usakinishaji](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath documentation - Mwongozo wa usakinishaji](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

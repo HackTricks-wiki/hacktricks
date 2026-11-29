@@ -88,4 +88,5 @@ Katika jaribio lililofanywa dhidi ya mfumo wa rolling code wa ziada uliowekwa kw
 - [4] [Jinsi ya Kudukua Gari - kutengeneza upya RollJam kwa YARD Stick One / RTL-SDR](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [Msimbo chanzo wa OpenSesame](https://github.com/samyk/opensesame)
 - [6] [Ushauri wa Utekelezaji wa FCC - Utekelezaji dhidi ya Jammer](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

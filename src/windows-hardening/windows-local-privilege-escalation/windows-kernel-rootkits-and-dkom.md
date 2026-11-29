@@ -99,4 +99,5 @@ Ishara yenye nguvu zaidi ni kutokubaliana kati ya tabaka, si jina moja la faili 
 - [8] [PE mapping ya LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Muktadha wa kernel na syscall wa LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Wrappers za virtual-memory IOCTL za LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -126,4 +126,5 @@ Kwa kawaida, paths zilizofichwa huwa zimewekwa kwa chaguomsingi. Tatizo kuu la k
 - [4] [Ushauri wa runc: race ya chanzo cha mount ya path iliyofichwa](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [5] [Mwongozo wa findmnt(8)](https://man7.org/linux/man-pages/man8/findmnt.8.html)
 - [6] [Mwongozo wa keyrings(7)](https://man7.org/linux/man-pages/man7/keyrings.7.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

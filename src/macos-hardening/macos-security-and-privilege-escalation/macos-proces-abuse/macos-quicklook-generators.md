@@ -162,4 +162,5 @@ done
 
 - [1] [Apple Developer — Mwongozo wa Programming wa Quick Look](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Introduction/Introduction.html)
 - [2] [Sasisho za Usalama za Apple — Quick Look CVEs](https://support.apple.com/en-us/HT201222)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -1718,4 +1718,5 @@ System call ya `capset()` inaweza kurekebisha seti za effective, permitted, na i
 - [25] [setcap(8) - ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/setcap.8.html)
 - [26] [capsh(1) - ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/capsh.1.html)
 - [27] [ioctl_iflags(2) - ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man2/ioctl_iflags.2.html)
+
 {{#include ../../banners/hacktricks-training.md}}

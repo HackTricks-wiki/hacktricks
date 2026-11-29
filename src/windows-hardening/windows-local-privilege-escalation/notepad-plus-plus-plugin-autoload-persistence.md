@@ -103,4 +103,5 @@ Plugin iliyowekewa uwezo wa kushambulia inaweza kugeuza Notepad++ kuwa **reflect
 - [1] [TrustedSec - Notepad++ Plugins: Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ User Manual - Plugins](https://npp-user-manual.org/docs/plugins/)
 - [3] [Notepad++ User Manual - Plugin Communication](https://npp-user-manual.org/docs/plugin-communication/)
+
 {{#include ../../banners/hacktricks-training.md}}

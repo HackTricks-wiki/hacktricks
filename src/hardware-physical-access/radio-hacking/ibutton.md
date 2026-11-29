@@ -43,4 +43,5 @@ flipper-zero/fz-ibutton.md
 
 - [1] [Kudhibiti iButton kwa Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — Mawasiliano ya 1-Wire kupitia programu](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)
+
 {{#include ../../banners/hacktricks-training.md}}

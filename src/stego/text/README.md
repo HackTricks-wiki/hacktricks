@@ -51,4 +51,5 @@ Ikiwa ranges zina values nyingi kwa kila declaration, gawanya kwanza kwa koma na
 - [2] [Irongeek: Steganography ya Unicode kwa Kutumia Herufi za Zero-Width na Homoglyphs](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — Orodha ya Matamanio ya Santa](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Mwongozo wa Debian: Steganography ya whitespace ya `stegsnow`](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -346,4 +346,5 @@ Inapotumika kwenye Linux au macOS, ina baadhi ya amri za kuvutia:
 - [6] [Kuboresha Red Team Ops kwa kutumia Vipengele Vilivyofichika vya Mythic: Browser Scripting](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: Sheria za YARA za Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Kutoka Fork hadi Framework: Mambo Tuliyojifunza Kuhusu Agent Invasion kwa Kurekebisha Apollo](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+
 {{#include ../banners/hacktricks-training.md}}

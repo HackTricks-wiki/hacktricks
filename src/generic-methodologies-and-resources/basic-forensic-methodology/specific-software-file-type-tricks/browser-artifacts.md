@@ -166,4 +166,5 @@ Njia na amri hizi ni muhimu kwa kufikia na kuelewa data ya kuvinjari iliyohifadh
 - [1] [Uchunguzi wa Kiforensiki wa Web Browsers: Mwongozo wa Kufanya Uchambuzi wa Kiforensiki wa Web Browsers](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Majibu ya Matukio ya macOS | Sehemu ya 3: Udanganyifu wa Mfumo](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Majibu ya Matukio ya OS X: Uandishi wa Scripts na Uchambuzi, na Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -192,4 +192,5 @@ Kidhibiti cha hiari cha kube-controller-manager `selinux-warning-controller` hut
 - [2] [Kubernetes: Kusanidi Security Context kwa Pod au Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [3] [Nyaraka za podman run: SELinux labels na volume relabeling](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 - [4] [Kubernetes v1.37 release: SELinuxMount na SELinuxChangePolicy](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

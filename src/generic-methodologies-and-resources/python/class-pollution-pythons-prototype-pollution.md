@@ -263,4 +263,5 @@ python-internal-read-gadgets.md
 - [4] [inspect — Kukagua objects zilizo hai](https://docs.python.org/3/library/inspect.html)
 - [5] [subprocess — Usimamizi wa subprocess](https://docs.python.org/3/library/subprocess.html)
 - [6] [Mwanzo wa haraka — Nyaraka za Flask](https://flask.palletsprojects.com/en/stable/quickstart/)
+
 {{#include ../../banners/hacktricks-training.md}}

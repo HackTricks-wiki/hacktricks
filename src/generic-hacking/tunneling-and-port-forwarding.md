@@ -1119,4 +1119,5 @@ Ripoti hiyo hiyo inaeleza chaguomsingi, listeners za wildcard, usimbuaji wa paki
 - [65] [Usanidi wa Yggdrasil: Kuunganisha kwa peers](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Maswali Yanayoulizwa Mara kwa Mara ya Yggdrasil: Kutotambulika na Peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: Backdoor ya MythicRatatoskr inayowezeshwa na Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

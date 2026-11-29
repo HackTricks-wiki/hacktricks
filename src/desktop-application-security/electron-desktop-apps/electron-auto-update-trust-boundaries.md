@@ -39,4 +39,5 @@ Thibitisha kuwa lengwa pia lina sifa hizi.<sup>[[1]](#references)[[2]](#referenc
 
 - [1] [Utekelezaji rejea wa ElectronSafeUpdater wa Doyensec](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Kubuni Utaratibu Salama wa Kusasisha Electron Kiotomatiki](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

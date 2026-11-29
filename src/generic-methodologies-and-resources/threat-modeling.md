@@ -122,4 +122,5 @@ Microsoft's Threat Modeling Tool ni tool ya bure inayoweza kupakuliwa kwa ajili 
 - [8] [PASTA Threat Modeling: The 7 Stages Explained](https://versprite.com/cybersecurity-listings/devsecops/pasta-threat-modeling/)
 - [9] [Trike v1 Methodology Document](https://trike.sourceforge.net/papers/Trike_v1_Methodology_Document-draft.pdf)
 - [10] [Threat Modeling: A Summary of Available Methods](https://www.sei.cmu.edu/documents/569/2018_019_001_524597.pdf)
+
 {{#include ../banners/hacktricks-training.md}}

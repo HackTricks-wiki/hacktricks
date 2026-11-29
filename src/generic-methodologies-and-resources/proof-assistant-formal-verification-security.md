@@ -66,4 +66,5 @@ Tofautisha tabaka unapofanya triage ya finding:<sup>[[3]](#references)</sup>
 - [2] [Rekebisha kutolingana kwa modeli/runtime kwa `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Rejea ya Lugha ya Lean: Kuthibitisha Proof ya Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [“Proof” ya Nadharia ya Mwisho ya Fermat Inayotoshea Pembezoni](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

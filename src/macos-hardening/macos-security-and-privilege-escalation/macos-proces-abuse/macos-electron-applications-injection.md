@@ -510,4 +510,5 @@ Loki iliundwa kuweka backdoor kwenye Electron applications kwa kubadilisha faili
 - [8] [Ripoti ya HackerOne #1274695 - Utatuzi wa Electron ulitumiwa vibaya kupakua faili holela](https://hackerone.com/reports/1274695)
 - [9] [Mikono kwenye Mtungi wa Cookie: Kutoa Cookies kwa kutumia Chromium's Remote Debugger Port - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Kutafuta Chanzo cha Kushindwa kwa Utoaji wa Cookies kwa kutumia Chromium's Remote Debugger - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

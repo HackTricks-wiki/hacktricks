@@ -160,4 +160,5 @@ Kwa tukio linaloanza kwenye endpoint ya mbali ya MCP inayofikika, tumia [mtiriri
 - [5] [Athari ya OpenAI Codex CLI: Uingizaji wa amri](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Kampeni ya Miasma inafichua nini kuhusu modeli mpya ya vitisho vya supply chain na soko la chinichini la vitambulisho vya wasanidi](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: vifurushi hasidi vya npm, LLM na uingiliaji wa MCP](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

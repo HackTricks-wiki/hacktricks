@@ -994,4 +994,5 @@ Mbinu za neural-network zilizoelezwa katika [ukurasa wa deep-learning](AI-Deep-L
 - [11] [GBDT Imefafanuliwa: Jinsi LightGBM, XGBoost na CatBoost Zinavyofanya Kazi - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: Kuboresha Utendaji wa Model kwa Kuchanganya Nguvu - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Jinsi Deep Learning Inavyoboresha Intrusion Detection Systems](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

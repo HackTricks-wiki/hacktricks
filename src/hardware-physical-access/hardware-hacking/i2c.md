@@ -258,4 +258,5 @@ Ikiwa jaribio litasababisha peripheral kukwama, otomatisha kesi moja pekee kwa k
 - [3] [Microchip — Datasheet ya AT24C256C I²C serial EEPROM](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Black Box Probing: Uchambuzi wa usalama wa chipu salama ya MJA1 ya Xiaomi](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Kifungashio cha cryptography cha Mijia BLE SDK MJA1](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

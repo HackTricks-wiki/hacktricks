@@ -36,4 +36,5 @@ Flipper Zero inaweza **kunasa mawimbi ya infrared**. IkItambua protocol na amri,
 ## References
 
 - [1] [Kudhibiti TV kwa kutumia Mlango wa Infrared wa Flipper Zero](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -71,4 +71,5 @@ Mwongozo wa [Cloud SSRF](../pentesting-web/ssrf-server-side-request-forgery/clou
 - [5] [AWS — Jinsi Toleo la 2 la Instance Metadata Service linavyofanya kazi](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-v2-how-it-works.html)
 - [6] [Ushauri wa LiteLLM — endpoint ya usanidi wa proxy isiyo na vizuizi](https://github.com/advisories/GHSA-53mr-6c8q-9789)
 - [7] [Utekelezaji wa usambazaji wa headers za pass-through katika LiteLLM](https://github.com/BerriAI/litellm/blob/v1.84.0/litellm/passthrough/utils.py)
+
 {{#include ../banners/hacktricks-training.md}}

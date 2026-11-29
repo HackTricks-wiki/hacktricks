@@ -758,4 +758,5 @@ Kwenye mifumo inayotumia BIOS, MBR iliyo kwenye sector 0 huwa na msimbo mkuu wa 
 - [7] [Chaguo za Mstari wa Amri za Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Mafunzo - Volatility plugins na uchanganuzi wa malware](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [README ya Volatility 3](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

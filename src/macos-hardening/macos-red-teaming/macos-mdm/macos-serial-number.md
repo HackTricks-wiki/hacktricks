@@ -37,4 +37,5 @@ Chukulia nambari ya seriali kama kitambulishi, si authenticator: thibitisha kifa
 - [1] [MacRumors - Apple inaanza mabadiliko kuelekea nambari za seriali zilizobahatishwa](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Tafuta jina la modeli na nambari ya seriali ya Mac yako](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Fafanua maana iliyo nyuma ya nambari ya seriali ya Apple](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

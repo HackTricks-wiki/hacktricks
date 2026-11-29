@@ -19,4 +19,5 @@ Kwa firmware, programu, hifadhidata na rasilimali nyingine zinazodumishwa na jum
 
 - [1] [Flipper Zero - Muhtasari Rasmi wa Bidhaa](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

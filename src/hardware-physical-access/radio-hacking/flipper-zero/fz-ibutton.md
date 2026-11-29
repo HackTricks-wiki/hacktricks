@@ -39,5 +39,6 @@ Unaweza kuiga ufunguo uliohifadhiwa, iwe ulisomwa kutoka kwenye ufunguo halisi a
 
 - [1] [Kudhibiti Funguo za iButton kwa Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Nyaraka za Flipper Zero - Kusoma funguo za iButton](https://docs.flipper.net/zero/ibutton/read)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

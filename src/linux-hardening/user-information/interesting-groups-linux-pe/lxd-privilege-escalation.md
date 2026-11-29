@@ -169,4 +169,5 @@ find / -xdev -type f -perm -4000 2>/dev/null
 - [9] [Aina: disk](https://canonical.com/lxd/docs/latest/reference/devices_disk/)
 - [10] [Ripoti ya STAR Labs kuhusu kupandisha mamlaka kupitia kundi la LXD na PoC](https://github.com/star-sg/lxd-group-privesc-report)
 - [11] [Divai ya Zamani kwenye Chupa Mpya: Root kupitia kundi la LXD ya Muongo Mmoja Imepewa Silaha Tena](https://starlabs.sg/blog/2026/06-old-wine-in-a-new-bottle-a-decade-old-lxd-group-root-re-armed)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -284,4 +284,5 @@ Rekebisha parameterization (book ASIN, page window, viewport) ili ilingane na ma
 - [4] [scikit-image – Structural Similarity Index (SSIM)](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity)
 - [5] [SVG 1.1 – Sifa za fill](https://www.w3.org/TR/SVG11/painting.html#FillRuleProperty)
 - [6] [resvg – library ya SVG rendering](https://github.com/linebender/resvg)
+
 {{#include ../../../banners/hacktricks-training.md}}

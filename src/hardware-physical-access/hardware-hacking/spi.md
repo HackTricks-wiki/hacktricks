@@ -109,4 +109,5 @@ Matokeo bado ni uchunguzi wenye taarifa chache, si chip dump kamili.<sup>[[5]](#
 - [5] [VoidStar Security — Kupanua Scapy kwa Reverse Engineering ya Hardware](https://voidstarsec.com/blog/scapy-spi-reconstruction)
 - [6] [spidump — Kunasa na kujenga upya ufuatiliaji wa SPI/QSPI](https://github.com/wrongbaud/spidump)
 - [7] [Kichanganuzi cha QSPI cha Saleae Logic/KingstVIS](https://github.com/AddioElectronics/QSPI-Analyzer)
+
 {{#include ../../banners/hacktricks-training.md}}

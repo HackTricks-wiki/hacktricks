@@ -297,4 +297,5 @@ Mawazo ya ziada:
 - [8] [SpecterOps – Nyaraka za amri ya Rubeus kerberoast](https://docs.specterops.io/ghostpack-docs/Rubeus-mdx/commands/roasting/kerberoast)
 - [9] [HTB: Delegate — Sifa za SYSVOL → Targeted Kerberoast → Unconstrained Delegation → DCSync hadi DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [10] [Semperis – Njia Mpya za Mashambulizi? Tiketi za Huduma Zilizoombwa Kama (Charlie Clark, Sept 2022)](https://www.semperis.com/blog/new-attack-paths-as-requested-sts/)
+
 {{#include ../../banners/hacktricks-training.md}}

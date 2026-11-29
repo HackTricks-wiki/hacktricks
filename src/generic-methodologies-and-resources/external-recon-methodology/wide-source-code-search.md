@@ -138,4 +138,5 @@ Kwa secret hunting maalum, GitHub dorks za org-wide, na tooling kama TruffleHog/
 - [13] [Grep.app](https://grep.app/)
 - [14] [Kuandika Dev Container Feature](https://containers.dev/guide/author-a-feature)
 - [15] [Investigation tools za security incidents](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
+
 {{#include ../../banners/hacktricks-training.md}}

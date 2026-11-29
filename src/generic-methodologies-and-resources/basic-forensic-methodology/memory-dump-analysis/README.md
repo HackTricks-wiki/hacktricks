@@ -38,4 +38,5 @@ Unapaswa **kuifungua** kwa kutumia **IDA** au **Radare** ili kuikagua kwa **kina
 - [2] [Matumizi ya Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Faili za Minidump](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Tumia faili za dump katika debugger ya Visual Studio](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

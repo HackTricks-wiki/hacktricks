@@ -109,4 +109,5 @@ Majedwali mengine ndani ya hifadhidata hii yana taarifa nyingine za kuvutia zaid
 - [4] [Kesi ya NIST CFReDS ya kuvuja kwa data: Majibu kuhusu kuvuja](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Uchunguzi wa kiuchunguzi wa Dropbox](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Mabaki ya matumizi ya Google Drive kwenye Windows](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

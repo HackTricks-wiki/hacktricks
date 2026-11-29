@@ -71,4 +71,5 @@ LiME inaweza badala yake kuandika kwenye hifadhi ya kifaa kwa kutumia `path=/sdc
 - [4] [Android Developers - Kizuizi cha Android 12 cha ADB backup](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions)
 - [5] [504ensicsLabs - Kichimbaji cha Kumbukumbu cha Linux (LiME)](https://github.com/504ensicsLabs/LiME)
 - [6] [Android Backup Extractor](https://sourceforge.net/projects/adbextractor/)
+
 {{#include ../../banners/hacktricks-training.md}}

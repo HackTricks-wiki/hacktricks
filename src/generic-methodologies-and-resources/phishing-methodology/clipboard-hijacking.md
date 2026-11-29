@@ -306,4 +306,5 @@ Telemetry ya hivi karibuni ya Red Canary inaonyesha kuwa kiashiria thabiti **si 
 - [6] [Red Canary – Maarifa ya Ujasusi: Februari 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – Maarifa ya Ujasusi: Juni 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – Kutoka Stars hadi Upvotes: Sifa Bandia Zinavyochochea Mtekaji wa Clipboard ya Crypto](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

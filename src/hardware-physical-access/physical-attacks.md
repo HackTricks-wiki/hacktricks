@@ -265,4 +265,5 @@ Baada ya mzunguko wa kumi, EC huweka alama inayoelekeza BIOS kufuta NVRAM wakati
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Geuza Simu ya Android Yenye Root Kuwa Kithibitishaji cha NFC na Zana ya Uendeshaji wa Kiotomatiki kwa Kompyuta Yako](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

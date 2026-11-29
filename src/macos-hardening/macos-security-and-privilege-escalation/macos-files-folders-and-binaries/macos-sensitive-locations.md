@@ -346,4 +346,5 @@ Hizi ni arifa ambazo mtumiaji anapaswa kuona kwenye skrini:
 - [4] [9to5Mac – Apple yashughulikia masuala ya faragha kuhusu hifadhidata ya Notification Center kwenye macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/)
 - [5] [SRA Labs – Kuvunja nywila za macOS](https://labs.sra.io/posts/macospasswordcracking)
 - [6] [Hashcat example hashes – macOS v10.8+ (PBKDF2-SHA512)](https://hashcat.net/wiki/doku.php?id=example_hashes)
+
 {{#include ../../../banners/hacktricks-training.md}}

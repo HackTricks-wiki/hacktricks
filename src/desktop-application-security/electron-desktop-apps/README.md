@@ -618,4 +618,5 @@ Anwani iliyochapishwa awali kwa alamisho zilizopo: [Electron desktop apps](https
 - [23] [REA: Fanya reverse engineering ya chochote](https://github.com/morluto/rea)
 - [24] [Uundaji upya wa artifacts za JavaScript wa REA](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [Mtiririko wa kazi wa programu za JavaScript za cross-layer wa REA](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

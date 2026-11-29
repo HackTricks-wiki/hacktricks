@@ -136,4 +136,5 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - [3] [DCSync: Toa Hash za Nenosiri kutoka kwa Domain Controller](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/dump-password-hashes-from-domain-controller-with-dcsync)
 - [4] [DCSync](https://yojimbosecurity.ninja/dcsync/)
 - [5] [HTB: Delegate — Hati za siri za SYSVOL → Kerberoast Inayolengwa → Unconstrained Delegation → DCSync hadi DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -160,4 +160,5 @@ Mifumo ya ugunduzi inayoshughulikiwa na structural rules inajumuisha:<sup>[[1]](
 - [8] [Kuhusu backups zilizosimbwa kwa njia fiche kwenye iPhone, iPad au iPod touch yako (Apple Support)](https://support.apple.com/en-ie/108353)
 - [9] [Uchunguzi wa iOS WhatsApp kwa Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [ElegantBouncer WhatsApp scanner na path resolver](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

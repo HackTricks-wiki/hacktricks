@@ -415,4 +415,5 @@ Node hiyo hiyo ilifichua `core_pattern`, `modprobe`, `binfmt_misc/register`, `ka
 
 - [1] [Faili na Njia za Ndani Zinazotumiwa na Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Container ya cilium-agent inaweza kufikia host kupitia mount ya `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

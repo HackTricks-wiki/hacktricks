@@ -116,4 +116,5 @@ Njia hii inategemea engine/version maalum na inahitaji RE. Tazama references kwa
 - [4] [Kutumia vibaya Lua 5.1 bytecode (gist yenye verifier bypasses/notes)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Mwongozo wa Marejeo wa Lua 5.1](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Mwongozo wa Marejeo wa Lua 5.2](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

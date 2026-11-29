@@ -47,4 +47,5 @@ Baadhi ya zana za wavuti na za command line zinaweza kuzalisha payload za bind s
 - [8] [Reverse Shell Generator](https://weibell.github.io/reverse-shell-generator/)
 - [9] [revshellgen - Jenereta ya reverse shell iliyoandikwa kwa Python 3](https://github.com/t0thkr1s/revshellgen)
 - [10] [rsg (ReverShellGenerator) - Zana ya kutengeneza njia mbalimbali za kufanya reverse shell](https://github.com/mthbernardes/rsg)
+
 {{#include ../../banners/hacktricks-training.md}}

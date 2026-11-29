@@ -135,4 +135,5 @@ Kwa agent cards za A2A, mtiririko wa tasks na eneo lake la mashambulizi, angalia
 - [7] [Jev kama mwamuzi: Jinsi sera ghushi inavyoelekeza Jev](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Udanganyifu Bila Ruhusa: Je, Tunaweza Kuamini GUI Agents Zinazoendeshwa na Large Multimodal Models?](https://arxiv.org/html/2601.12349v1)
 - [9] [Wakati AI Assistant Inakuwa Sehemu ya Msururu wa Mashambulizi wa Hacker | Uchambuzi wa Usalama wa Doubao Phone](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

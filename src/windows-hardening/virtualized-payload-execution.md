@@ -99,4 +99,5 @@ Kwa uchanganuzi wa VMProtect 3.x packing, tazama [emulated unpacking na import r
 - [2] [Fox-IT: Red Teaming katika Enzi ya EDR — Kukwepa Detection kwa Malware Virtualisation](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian: Centurion — Leta Mazingira Yako ya Utekelezaji](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian - Ingia WasmForge: Kukompile Sliver kuwa WebAssembly](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

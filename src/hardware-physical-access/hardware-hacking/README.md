@@ -58,4 +58,5 @@ Kiolesura hiki hutumia **SWDIO** inayoweza kutuma na kupokea data, pamoja na **S
 - [3] [JTAGenum — Enumeration ya pini za JTAG za Arduino](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Violesura vya utatuzi vyenye pini chache kwa mifumo ya vifaa vingi](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Footprint za kebo za utatuzi na programu](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -130,4 +130,5 @@ Matokeo haya ni kushindwa muhimu kwa mpaka wa uaminifu katika detections zinazot
 - [2] [LLVM - Ufafanuzi wa usimbaji wa compact unwind wa Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Pointer Authentication](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Kiwango cha Procedure Call cha usanifu wa Arm wa biti 64](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

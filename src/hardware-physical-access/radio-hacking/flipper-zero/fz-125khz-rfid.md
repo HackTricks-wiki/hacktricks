@@ -48,4 +48,5 @@ Baada ya kusoma tag au kuweka kitambulisho chake mwenyewe, Flipper Zero inaweza 
 ## References
 
 - [1] [Flipper Zero: Kuchunguza kwa Kina Itifaki za RFID](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

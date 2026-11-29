@@ -105,4 +105,5 @@ Tumia michoro hii inayoweza kurudiwa ili kubuni simulations zinazoendana moja kw
 
 - [1] [Mfumo wa MITRE AADAPT wa Vitisho vya Mtandaoni kwa Mali za Kidijitali (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Mfumo wa MITRE AADAPT kama Ramani ya Njia ya Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

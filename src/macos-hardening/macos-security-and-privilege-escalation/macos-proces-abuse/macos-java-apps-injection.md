@@ -171,4 +171,5 @@ Kumbuka kwamba Android Studio katika mfano huu hujaribu kupakia **`/Applications
 - [3] [JetBrains — Kusanidi JVM options na platform properties](https://intellij-support.jetbrains.com/hc/en-us/articles/206544869-Configuring-JVM-options-and-platform-properties)
 - [4] [Oracle Java — `JAVA_TOOL_OPTIONS`](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/envvars002.html)
 - [5] [Kizindua cha `java` — `JDK_JAVA_OPTIONS`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html#using-the-jdk_java_options-launcher-environment-variable)
+
 {{#include ../../../banners/hacktricks-training.md}}

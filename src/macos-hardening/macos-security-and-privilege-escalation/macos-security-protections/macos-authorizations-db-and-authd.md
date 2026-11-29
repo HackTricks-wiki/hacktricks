@@ -88,4 +88,5 @@ Kwenye matoleo ambayo bado yana support hiyo, hii hutumia `/usr/libexec/security
 - [3] [Ukurasa wa manual wa `security(1)` wa macOS](https://keith.github.io/xcode-man-pages/security.1.html)
 - [4] [Apple - Mwongozo wa Programming wa Daemons and Services: Kuunda launchd jobs](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 - [5] [Mradi wa Apple wa Security wenye source code wazi - `authd`](https://github.com/apple-oss-distributions/Security/tree/main/OSX/authd)
+
 {{#include ../../../banners/hacktricks-training.md}}

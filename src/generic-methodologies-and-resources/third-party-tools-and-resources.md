@@ -123,4 +123,5 @@ Uigaji wa firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) ni jukwa
 ## References
 
 - [1] [Mwongozo wa OWASP wa Majaribio ya Usalama wa Wavuti](https://owasp.org/www-project-web-security-testing-guide/)
+
 {{#include ../banners/hacktricks-training.md}}

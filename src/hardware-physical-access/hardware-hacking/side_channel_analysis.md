@@ -125,4 +125,5 @@ Rasimu ya awali pia ilidai kuwa: usanidi wa EM wa **500 MHz–3 GHz** ulirejesha
 - [15] [USENIX Security — Mashambulizi ya Akustiki ya Side-Channel kwenye Printa](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [Upelelezi wa Halijoto kwa Kutumia DRAM](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Kufuatilia Maagizo: Ufuatiliaji wa ARM wa Moja kwa Moja kwa ETM, ITM na TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

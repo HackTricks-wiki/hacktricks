@@ -107,4 +107,5 @@ Angalia orodha rasmi ya frequency za maeneo kabla ya kutuma mawimbi.<sup>[[6]](#
 - [4] [Flipper Zero - Ongeza remote iliyoundwa mwenyewe](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - Wachuuzi wa Sub-GHz wanaotumika](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - Frequency za Sub-GHz kulingana na eneo](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -314,4 +314,5 @@ Ikiwa mtoa huduma mmoja wa kawaida anaweza kujaza safu zote, usanifu huficha shu
 - [15] [Unit 42 - Kampeni ya Blinder Tunnel Inalenga Miundombinu ya Iraq](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: AI Ilijenga Overlays. Waathiriwa Wanapoteza PIN Zao](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Mbinu za Zamani Zilizotumika Kupitia Binaries Zilizosainiwa za ChatGPT na Claude](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

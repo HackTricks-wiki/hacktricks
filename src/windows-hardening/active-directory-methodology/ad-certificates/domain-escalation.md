@@ -1175,4 +1175,5 @@ Hali zote mbili husababisha **kuongezeka kwa eneo la mashambulizi** kutoka fores
 - [25] [Microsoft – Tukio 4768: Tiketi ya uthibitishaji ya Kerberos imeombwa](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – Tukio 4769: Tiketi ya huduma ya Kerberos imeombwa](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – Zana ya PowerShell ya kutumia vibaya AD CS](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

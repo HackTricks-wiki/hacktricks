@@ -45,4 +45,5 @@ Programu za Windows zinazo-render Markdown au HTML zinaweza kupeleka malengo yal
 - [1] [CVE-2026-20841: Utekelezaji wa Msimbo Holela katika Windows Notepad](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [PoC ya CVE-2026-20841](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)
+
 {{#include ../banners/hacktricks-training.md}}

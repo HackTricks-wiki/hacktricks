@@ -148,4 +148,5 @@ Ikiwa domain controllers ziko katika **Full Enforcement**, ongeza `-sid <victim 
 - [3] [SpecterOps – Certify 2.0 (forge iliyounganishwa yenye usaidizi wa SID)](https://specterops.io/blog/2025/08/11/certify-2-0/)
 - [4] [Muhtasari wa matumizi mabaya ya ESC14 wakati wa kufanya upya](https://www.adcs-security.com/attacks/esc14)
 - [5] [SpecterOps – Certified Pre-Owned: Matumizi mabaya ya Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

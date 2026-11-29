@@ -35,4 +35,5 @@ Hifadhi ya SET inaitambua SET kama framework ya open-source ya penetration-testi
 - [2] [Nyaraka za Python `http.server`](https://docs.python.org/3/library/http.server.html)
 - [3] [Hifadhi ya goclone](https://github.com/imthaghost/goclone)
 - [4] [Hifadhi ya Social-Engineer Toolkit](https://github.com/trustedsec/social-engineer-toolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

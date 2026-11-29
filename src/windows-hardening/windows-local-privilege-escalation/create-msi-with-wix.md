@@ -65,4 +65,5 @@ Mshambulizi kisha aliweka package iliyotiwa saini katika `D:\DEV\MSIs` na kusubi
 - [1] [Hack The Box - Ethereal: Kuunda msi yenye madhara na kupata root - Blogu ya 0xRick](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Utangulizi mfupi: Kuunda MSI installer kwa kutumia WiX - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))
 - [3] [Microsoft Learn — Custom actions za deferred execution (`Impersonate`)](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-in-script-execution-options)
+
 {{#include ../../banners/hacktricks-training.md}}

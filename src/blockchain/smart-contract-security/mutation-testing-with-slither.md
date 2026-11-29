@@ -177,4 +177,5 @@ Vinginevyo, unaweza kuweka kwa nguvu makosa ya bahati mbaya ya implementation kw
 - [5] [Nyaraka za Slither Mutator](https://github.com/crytic/slither/blob/master/docs/src/tools/Mutator.md)
 - [6] [mewt](https://github.com/trailofbits/mewt)
 - [7] [MuTON](https://github.com/trailofbits/muton)
+
 {{#include ../../banners/hacktricks-training.md}}

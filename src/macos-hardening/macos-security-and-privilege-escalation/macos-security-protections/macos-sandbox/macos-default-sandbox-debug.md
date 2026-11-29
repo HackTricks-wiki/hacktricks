@@ -111,4 +111,5 @@ codesign --remove-signature SandboxedShellApp.app
 
 - [1] [Mwongozo wa Apple wa Code Signing: Kuongeza Entitlements kwa Sandboxing Kibinafsi](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html#//apple_ref/doc/uid/TP40005929-CH4-SW31)
 - [2] [Apple: `com.apple.security.files.downloads.read-write` entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.files.downloads.read-write)
+
 {{#include ../../../../banners/hacktricks-training.md}}

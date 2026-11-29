@@ -132,4 +132,5 @@ Marekebisho thabiti lazima yashughulikie njia zote ambazo skb inaweza kuendelea 
 - [5] [Ukaguzi wa Linux wa fragments zilizoshirikiwa upande wa consumer wa ESP (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: Matumizi ya Galois/Counter Mode (GCM) katika IPsec ESP](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Nyaraka za kernel datapath ya Open vSwitch](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

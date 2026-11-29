@@ -298,4 +298,5 @@ Kwa maelezo ya kina kuhusu exploitation ya IOKit/DriverKit, angalia:
 - [12] [Apple Developer — Entitlement ya Kuzima Executable Memory Protection](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple Developer — Entitlements](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Apple Developer Archive — Mwongozo wa Kuprogramu Authorization Services](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

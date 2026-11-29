@@ -129,4 +129,5 @@ Container FIM mara nyingi hukosa njia halisi ya uandishi. Kwa Docker `overlay2`,
 - [9] [Mipangilio ya kina ya Wazuh FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [io_uring Rootkit Inazipita Linux Security Tools (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Ufikiaji wa filename: kushughulikia njia za synchronous, asynchronous, mapped, na truncation (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

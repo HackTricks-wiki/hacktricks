@@ -460,4 +460,5 @@ Kipengele hiki ni muhimu hasa katika kuzuia aina fulani za udhaifu wa usalama ka
 - [5] [The Eclectic Light Company - Ni mifumo gani ya faili na huduma za cloud huhifadhi sifa zilizopanuliwa?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - Enzi Mpya ya Kutoroka kutoka macOS Sandbox](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Kufichua Udhaifu wa Apple: Hadithi ya Ukaguzi wa diskarbitrationd na storagekitd, Sehemu ya 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

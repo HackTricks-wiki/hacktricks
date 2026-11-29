@@ -46,4 +46,5 @@ Kwa ufikiaji wa API na tahadhari mahususi za huduma unapotafuta data za breach a
 - [13] [Leaked.Domains - Utafutaji wa Jumla](https://leaked.domains/)
 - [14] [WhiteIntel - Jukwaa la Dark Web Intelligence na Monitoring](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

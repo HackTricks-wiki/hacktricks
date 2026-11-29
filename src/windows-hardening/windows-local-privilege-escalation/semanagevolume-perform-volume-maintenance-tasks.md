@@ -92,4 +92,5 @@ Ukiweza kusoma private key ya Enterprise CA kutoka kwenye machine key store, una
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege imetumika kusoma CA key → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` kwa physical disks na volumes](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - Cryptography API: Next Generation na DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

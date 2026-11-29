@@ -820,4 +820,5 @@ macos-tcc-bypasses/
 - [9] [Entitlement ya kamera](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
 - [10] [Mipangilio ya payload ya usimamizi wa kifaa ya Privacy Preferences Policy Control kwa vifaa vya Apple](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
 - [11] [Kuchambua uvamizi wa macOS kuanzia mtego hadi kuathiriwa](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

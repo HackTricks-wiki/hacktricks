@@ -52,4 +52,5 @@ Kando na hilo, [CVE-2024-21626](https://github.com/opencontainers/runc/security/
 - [1] [runc: Zana ya CLI ya kuanzisha na kuendesha containers](https://github.com/opencontainers/runc#using-runc)
 - [2] [Vipimo vya OCI Runtime: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)
 - [3] [Subtrees za Pamoja](https://docs.kernel.org/filesystems/sharedsubtree.html)
+
 {{#include ../../banners/hacktricks-training.md}}

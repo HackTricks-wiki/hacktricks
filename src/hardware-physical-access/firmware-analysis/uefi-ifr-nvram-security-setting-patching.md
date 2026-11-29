@@ -80,4 +80,5 @@ Usiitegemee firmware menu kama uthibitishaji. Angalia **System Information (`msi
 - [7] [UEFITool - Kitazamaji na parser wa picha za UEFI firmware](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - Toa UEFI IFR kuwa maandishi yanayoweza kusomeka na binadamu](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [flashrom manual - programmers na shughuli za kusoma/kuandika](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

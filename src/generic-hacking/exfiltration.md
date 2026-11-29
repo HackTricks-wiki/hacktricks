@@ -648,4 +648,5 @@ Kisha nakili-na-kubandika maandishi kwenye windows-shell, na faili inayoitwa nc.
 - [12] [RubyHack – Uchunguzi wa RubyGems na RubyDoc](https://www.rubyhack.ai/)
 - [13] [Utafiti wa Usalama wa JFrog – Uchambuzi wa GemStuffer](https://research.jfrog.com/post/gemstuffer-openai-rubygems)
 - [14] [API ya RubyGems.org – njia za gem na webhook](https://guides.rubygems.org/rubygems-org-api/)
+
 {{#include ../banners/hacktricks-training.md}}

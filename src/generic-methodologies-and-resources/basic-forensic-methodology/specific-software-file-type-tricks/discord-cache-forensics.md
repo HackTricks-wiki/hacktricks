@@ -97,4 +97,5 @@ CLI inafafanua chaguo hizi na majina ya matokeo:<sup>[[2]](#references)</sup>
 - [5] [Cache ya Diski](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Discord kama C2 na ushahidi wa cache ulioachwa nyuma](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord Webhooks – Tekeleza Webhook](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

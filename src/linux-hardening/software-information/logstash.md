@@ -195,4 +195,5 @@ Hili ni muhimu hasa wakati faili za ndani ni za kusoma tu, lakini Logstash tayar
 - [16] [Elasticsearch API: Kuunda au kusasisha pipeline ya Logstash](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash API: Kupata mipangilio ya pipelines](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash API: Kupata takwimu za pipelines](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

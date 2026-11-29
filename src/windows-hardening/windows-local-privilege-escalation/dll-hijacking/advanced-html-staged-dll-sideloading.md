@@ -126,4 +126,5 @@ Kwa kuwa Rclone hutumika sana katika workflows halali za backup, watetezi wanapa
 - [5] [Hive Ransomware Yatumia Mbinu Mpya ya IPfuscation Kuepuka Ugunduzi](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [Uwezekano wa System DLL Sideloading kutoka Maeneo Yasiyo ya System](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [Kuongeza ladha kwa vitisho vya barua pepe kwa hidden text salting](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

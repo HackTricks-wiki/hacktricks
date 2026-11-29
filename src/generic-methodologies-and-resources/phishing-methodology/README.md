@@ -718,4 +718,5 @@ Vidokezo vya ulinzi:
 - [12] [Mapenzi? Kwa Kweli: App bandia ya kuchumbiana iliyotumiwa kama chambo katika kampeni ya spyware inayolenga watu nchini Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [IoCs na sampuli za ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Kufichua AdFection: Jinsi Discover-Tech Ilivyogeuza Matangazo Yanayolenga Watu kuwa Njia ya Usambazaji wa Spyware ya Mercenary Isiyohitaji Bofyo](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

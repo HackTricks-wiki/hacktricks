@@ -145,4 +145,5 @@ Operesheni hizi hubadilisha hali ya process na kernel. Crash, inline hook iliyob
 
 - [1] [Repository ya KernelFlirt na nyaraka kuu](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Marejeleo ya console ya KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

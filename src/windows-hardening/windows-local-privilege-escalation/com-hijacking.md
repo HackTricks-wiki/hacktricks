@@ -272,5 +272,6 @@ Notes
 - [9] [Dark Elevator: Kupandisha Haki za Ndani kupitia Huduma ya Usakinishaji ya Windows (calif.io)](https://blog.calif.io/p/dark-elevator-windows-install-service)
 - [10] [Orodha ya CLSCTX (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/wtypesbase/ne-wtypesbase-clsctx)
 - [11] [Function ya CoCreateInstance (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance)
+
 {{#include ../../banners/hacktricks-training.md}}
 

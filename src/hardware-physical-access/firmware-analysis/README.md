@@ -749,4 +749,5 @@ Hii inabadilisha tatizo la "firmware iliyosimbwa kwa njia fiche" kuwa tatizo la 
 - [13] [R3n5k1/dellpwn - Zana za kurejesha nywila za Dell BIOS](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Kukumbushia Udukuzi wa Vifaa, Sehemu ya 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Jinsi na Kwa Nini Tulidukua Wallet ya Vifaa ya Cypherock: Hadithi Kamili](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

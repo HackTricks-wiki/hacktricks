@@ -105,4 +105,5 @@ These samples originate from Unit 42 research (July 2025) and illustrate how hom
 - [4] [dnstwist – domain permutation engine](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – domain typo and variation generator](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Internationalized Domain Names for Applications (IDNA): Definitions and Document Framework](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

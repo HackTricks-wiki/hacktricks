@@ -200,4 +200,5 @@ Wavamizi wametumia vibaya ephemeral tunneling, ikiwemo endpoints za Cloudflare `
 - [22] [Pinggy - Tunnels rahisi za Localhost](https://pinggy.io/)
 - [23] [Proofpoint - Mhusika wa Tishio Atumia Vibaya Cloudflare Tunnels Kusambaza RATs](https://www.proofpoint.com/uk/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
 - [24] [Nyaraka za Cloudflare - Uelekezaji wa tunnel na protokali zinazotumika](https://developers.cloudflare.com/tunnel/concepts/routing/)
+
 {{#include ../banners/hacktricks-training.md}}

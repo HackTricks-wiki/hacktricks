@@ -19,4 +19,5 @@ Kwa ukaguzi usiobadilisha mfumo, kagua metadata ya huduma ya UDisks, sera ya `or
 - [1] [Ushauri wa SUSE kuhusu CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Sasisho la usalama la SUSE pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)
 - [3] [Ushauri wa SUSE kuhusu CVE-2025-6019](https://www.suse.com/security/cve/CVE-2025-6019.html)
+
 {{#include ../../banners/hacktricks-training.md}}

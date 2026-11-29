@@ -136,4 +136,5 @@ T
 - [1] [OBTS v6.0: "Kufafanua (& Kupita) Usimamizi wa Background Tasks wa macOS" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Tool Mpya ya (Developer): "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
 - [3] [Dhibiti login items na background tasks kwenye Mac - Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

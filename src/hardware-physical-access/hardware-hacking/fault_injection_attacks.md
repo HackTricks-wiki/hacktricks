@@ -10,4 +10,5 @@ Mbinu za kawaida hudhibiti voltage ya usambazaji au clock, huingiza electromagne
 
 - [1] [Hayashi et al. - Mbinu ya Fault Injection isiyovamizi na isiyohitaji Trigger, inayotegemea Kuingiza kwa Makusudi Usumbufu wa Kielektromagnetiki](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Nyaraka za ChipWhisperer - Muhtasari na Ulinganisho wa Vifaa vya Kunasa](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

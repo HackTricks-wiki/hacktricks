@@ -278,4 +278,5 @@ Zipe kipaumbele huduma zinazopatikana tu ndani ya mfumo, zinazoendeshwa na mtumi
 - [26] [CWE-78: Kutokubatilisha Vizuri Vipengele Maalum Vinavyotumika kwenye Amri ya OS](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Ilani ya mshughulikiaji wa aiohttp: traversal ya njia tuli kwa kutumia follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — tokeni ya Jupyter imefichuliwa kupitia systemd na hoja za mchakato](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

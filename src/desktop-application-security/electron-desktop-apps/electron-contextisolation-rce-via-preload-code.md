@@ -91,4 +91,5 @@ Hasa, argument inabadilishwa kwa kuathiri njia za utatuzi wa amri na uchakataji 
 - [2] [Discord Desktop app RCE](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Utenganishaji wa muktadha](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [`node-cross-spawn` marekebisho ya parser na njia halisi zilizotumiwa na mnyororo (mistari 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

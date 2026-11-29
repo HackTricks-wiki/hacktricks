@@ -253,4 +253,5 @@ Kwa vizuizi vya multi-hop baada ya kupata session ya kwanza ya WinRM, angalia:
 - [1] [Microsoft: Masuala ya Usalama ya JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)
 - [3] [Microsoft: Hitilafu `0x80090322` wakati wa kuunganisha PowerShell kwenye seva ya mbali kupitia WinRM](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 {{#include ../../banners/hacktricks-training.md}}

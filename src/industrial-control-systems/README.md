@@ -54,4 +54,5 @@ Hii ni hatari kwa mchakato wa kimwili, si uthibitisho salama wa dhana kwenye mfu
 - [2] [Synacktiv - Njia ya kukwepa uthibitishaji katika Danfoss System-Managers SM800 na SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
 - [3] [Claroty Team82 - Gandisha Kidhibiti, Yeyusha Barafu kwenye Chakula](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
 - [4] [Pen Test Partners - Huhitaji taifa lenye uwezo mkubwa ili kupasha friji joto](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
+
 {{#include ../banners/hacktricks-training.md}}

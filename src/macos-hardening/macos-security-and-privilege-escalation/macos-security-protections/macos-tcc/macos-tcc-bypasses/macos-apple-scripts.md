@@ -56,4 +56,5 @@ Utafiti wa SentinelOne kuhusu run-only unaeleza jinsi ya kurejesha muundo licha 
 - [5] [Jinmo/applescript-disassembler](https://github.com/Jinmo/applescript-disassembler)
 - [6] [SentineLabs/aevt_decompile](https://github.com/SentineLabs/aevt_decompile)
 - [7] [Mifano ya AppleScripts ya abbeycode](https://github.com/abbeycode/AppleScripts)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

@@ -131,4 +131,5 @@ Unaweza kupata **mifano** ya kutumia udhaifu wa RCE kupata **reverse shells** za
 - [10] [memdlopen](https://github.com/arget13/memdlopen)
 - [11] [GoogleContainerTools/distroless](https://github.com/GoogleContainerTools/distroless)
 - [12] [DistrolessRCE](https://github.com/carlospolop/DistrolessRCE)
+
 {{#include ../../../../banners/hacktricks-training.md}}

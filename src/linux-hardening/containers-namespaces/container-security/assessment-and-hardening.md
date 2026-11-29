@@ -159,4 +159,5 @@ Ni nini kinachovutia hapa:
 
 - [1] [Viwango vya Usalama wa Pod za Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Taarifa ya Usalama ya Docker: Udhaifu Mwingi katika runc, BuildKit na Moby](https://docs.docker.com/security/security-announcements/)
+
 {{#include ../../../banners/hacktricks-training.md}}

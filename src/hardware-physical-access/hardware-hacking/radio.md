@@ -204,4 +204,5 @@ Unaweza kutumia **mbinu ileile iliyotumiwa katika mfano wa AM** kupata bits baad
 ## References
 
 - [1] [SigDigger - Kichanganuzi huria cha ishara za kidijitali kwa GNU/Linux na macOS](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

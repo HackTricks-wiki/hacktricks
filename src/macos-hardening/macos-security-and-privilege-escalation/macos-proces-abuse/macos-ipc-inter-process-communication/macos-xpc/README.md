@@ -606,4 +606,5 @@ Inawezekana kupata mawasiliano haya kwa kutumia `netstat`, `nettop`, au mbadala 
 - [5] [hot3eed/xpcspy](https://github.com/hot3eed/xpcspy)
 - [6] [NewOSXBook — XPoCe2](https://newosxbook.com/tools/XPoCe2.html)
 - [7] [Reverse Society - Attacking macOS XPC Helpers: Uhandisi wa Reverse wa Itifaki](https://blog.reversesociety.co/blog/2025/how-to-attack-macos-application-xpc-helpers)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

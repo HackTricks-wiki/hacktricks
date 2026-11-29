@@ -48,4 +48,5 @@ Kwa faili za Revit RFA zinazotumia OLE/CFBF, angalia [ukokotoaji upya wa ECC, gz
 - [5] [Tukio la Document.Open (Word) (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn - Mikusanyiko, vidhibiti na vitu (Microsoft Forms)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn - Kitendakazi cha `GetObject`](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

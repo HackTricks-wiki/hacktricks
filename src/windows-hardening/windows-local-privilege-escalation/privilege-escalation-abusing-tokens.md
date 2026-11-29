@@ -234,4 +234,5 @@ Cheatsheet kamili ya token privileges inapatikana kwenye [https://github.com/gtw
 - [4] [Microsoft – Robocopy (`/b` backup mode huruka ukaguzi wa ACL za faili/folda)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – Tekeleza kazi za matengenezo ya volume (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → utoaji wa CA key → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

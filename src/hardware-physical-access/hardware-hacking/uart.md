@@ -265,4 +265,5 @@ U-Boot inaweza kuzima uwezekano wa kukatiza uanzishaji, kuhitaji mfuatano wa vit
 - [6] [Mwongozo wa Programu wa Rigol MSO5000](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — Kusanidi backend](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — Kukumbushia misingi ya Hardware Hacking, Sehemu ya 2](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

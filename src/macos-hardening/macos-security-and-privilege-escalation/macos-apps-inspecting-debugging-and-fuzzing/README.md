@@ -779,4 +779,5 @@ litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash 
 - [18] [Project Zero - CoreAudioFuzz harness](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz)
 - [19] [Project Zero - Jackalope fuzzer](https://github.com/googleprojectzero/Jackalope)
 - [20] [Kaspersky Securelist - Toleo jipya la MacSync macOS stealer linalenga wapenda crypto na wasanidi programu](https://securelist.com/macsync-new-version/121383/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -46,4 +46,5 @@ Inapooana, wezesha LSA protection ya ziada na chunguza SSP DLL ambazo hazijasain
 - [3] [Hazina ya Mimikatz - `mimilib`](https://github.com/gentilkiwi/mimikatz/tree/master/mimilib)
 - [4] [Microsoft Learn - Tukio la usalama 4657](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
 - [5] [Microsoft Learn - Sanidi LSA protection ya ziada](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+
 {{#include ../../banners/hacktricks-training.md}}

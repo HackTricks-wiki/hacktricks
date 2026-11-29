@@ -29,4 +29,5 @@ Hii ni sehemu ya utekelezaji wa project ya developer, si usakinishaji wa kiendel
 - [2] [Microsoft Learn - Ujumuishaji wa Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)
 - [3] [Microsoft Learn - Targets za MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets)
 - [4] [Microsoft Learn - Marejeleo ya Mstari wa Amri wa MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=visualstudio)
+
 {{#include ../banners/hacktricks-training.md}}

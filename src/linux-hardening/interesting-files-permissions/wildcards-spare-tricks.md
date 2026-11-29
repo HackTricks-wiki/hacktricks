@@ -309,4 +309,5 @@ sudo tcpdump -c10 -w/var/cache/captures/a/ -V /root/root.txt \
 - [16] [Nyaraka za usanidi wa Git](https://git-scm.com/docs/git-config)
 - [17] [Mwongozo wa `scp` wa OpenBSD](https://man.openbsd.org/scp)
 - [18] [Mwongozo wa tcpdump(8)](https://man7.org/linux/man-pages/man8/tcpdump.8.html)
+
 {{#include ../../banners/hacktricks-training.md}}

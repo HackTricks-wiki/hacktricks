@@ -930,4 +930,5 @@ Hii ina maana kwamba **muda pekee** unaweza kutosha kufichua siri kupitia UI ya 
 - [29] [Chati ya misimbo ya Unicode – Tags (U+E0000–U+E007F)](https://www.unicode.org/charts/PDF/UE0000.pdf)
 - [30] [Check Point Research — Iachilie Modeli, Uza Gateway: Prompt Adware Iliyofichwa katika Jailbreak Bundles](https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/)
 - [31] [Maagizo maalum ya Codex kwa kutumia AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -783,5 +783,6 @@ Primitive nyingine yenye kutia shaka ni **upakiaji wa awali wa native code**. Sk
 - [49] [Maelezo ya toleo la LiteLLM v1.84.0](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [Rejeleo la Development Containers JSON — Amri za lifecycle](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit — Repository na mifano ya autorun ya mazingira](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 

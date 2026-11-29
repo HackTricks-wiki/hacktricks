@@ -182,4 +182,5 @@ Tofauti na mbinu nyingi zinazotegemea faili, payload ya `-eval` haihitaji faili 
 - [10] [Nyaraka za Ruby - Chaguo za mstari wa amri za Ruby](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [Amri ya `erl` na vigeu vya mazingira](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Matoleo ya Elixir na chaguo za mazingira za VM](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

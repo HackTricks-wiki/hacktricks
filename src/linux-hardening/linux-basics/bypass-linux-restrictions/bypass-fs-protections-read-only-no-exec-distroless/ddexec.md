@@ -92,4 +92,5 @@ Zuieni hili, EDRs.
 
 - [1] [DDexec: Mbinu ya kuendesha faili za binary bila faili na kwa kujificha kwenye Linux](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — ukurasa wa mwongozo wa Linux](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

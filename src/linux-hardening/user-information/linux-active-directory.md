@@ -250,4 +250,5 @@ Hii inakupa utambulisho wa Kerberos unaoweza kutumika tena kwa SPN zilizofungama
 - [15] [Maelezo ya toleo la FreeIPA 4.11.0](https://www.freeipa.org/release-notes/4-11-0.html)
 - [16] [Yama – Nyaraka za Linux Kernel](https://docs.kernel.org/admin-guide/LSM/Yama.html)
 - [17] [klist – Nyaraka za MIT Kerberos](https://web.mit.edu/kerberos/krb5-current/doc/user/user_commands/klist.html)
+
 {{#include ../../banners/hacktricks-training.md}}

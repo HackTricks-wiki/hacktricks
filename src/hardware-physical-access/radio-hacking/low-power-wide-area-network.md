@@ -105,4 +105,5 @@ Reactive jammer inaweza kutuma mawimbi baada ya kutambua preamble ya LoRa na kuv
 - [7] [NVD - CVE-2022-45228](https://nvd.nist.gov/vuln/detail/CVE-2022-45228)
 - [8] [Orodha ya thesis za CTU - Uchambuzi wa Usalama wa Itifaki za LPWAN kwa Kutumia Teknolojia ya SDR](https://fit.cvut.cz/en/faculty/people/5076-ing-jiri-dostal-ph-d/theses)
 - [9] [Transceiver ya GNU Radio ya EPFL `gr-lora_sdr`](https://github.com/tapparelj/gr-lora_sdr)
+
 {{#include ../../banners/hacktricks-training.md}}

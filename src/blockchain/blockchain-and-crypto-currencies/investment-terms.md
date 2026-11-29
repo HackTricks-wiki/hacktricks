@@ -71,4 +71,5 @@ Mnunuzi wa option hupata haki, si wajibu, wa kutekeleza mkataba kulingana na mas
 - [2] [CFTC - Misingi ya Masoko ya Futures](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC - Fahamu hatari za biashara ya virtual currency](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [Kamusi ya CFTC - Option, premium na utekelezaji](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

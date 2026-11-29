@@ -51,4 +51,5 @@ Kwa usimbuaji wa TLS wa application layer baada ya kurejesha traffic ya Wi-Fi, a
 - [3] [Mwongozo wa Mtumiaji wa Wireshark: Kuunda Miunganiko ya Display Filter](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
 - [4] [Marejeleo ya Wireshark Display Filter: IEEE 802.11 wireless LAN](https://www.wireshark.org/docs/dfref/w/wlan.html)
 - [5] [Mwongozo wa Mtumiaji wa Wireshark: Ufunguo wa Usimbuaji wa IEEE 802.11 WLAN](https://www.wireshark.org/docs/wsug_html_chunked/Ch80211Keys.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -37,4 +37,5 @@ macOS pia hutumia akaunti za programu kutoka kwa watoa huduma wa nje. Daemon ya 
 
 - [1] [Apple Developer — Payload ya usimamizi wa kifaa cha Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Ruhusa na umiliki wa BSD: akaunti za usimamizi na root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

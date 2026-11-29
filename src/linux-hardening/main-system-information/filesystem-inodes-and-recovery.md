@@ -196,4 +196,5 @@ Chukulia mpangilio kama kidokezo, si uthibitisho. Operesheni za kunakili, uchang
 - [21] [readlink(1) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/readlink.1.html)
 - [22] [cp(1) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/cp.1.html)
 - [23] [id(1) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/id.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -76,4 +76,5 @@ Firmware za zamani za Flipper na kadi za EMV zinazooana zinaweza kuonyesha zaidi
 
 - [1] [Kuchunguza kwa Kina Protocol za RFID kwa kutumia Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Nyaraka za Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}
