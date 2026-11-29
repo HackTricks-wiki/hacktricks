@@ -85,7 +85,7 @@ sudo make install
 bulk_extractor -o out_folder -S jpeg_carve_mode=2 /evidence/disk.img
 ```
 
-Das gebündelte `bulk_diff.py` vergleicht zwei `bulk_extractor`-Läufe, während `bulk_extractor_reader.py` die Report- und Feature-Dateien liest.<sup>[[3]](#references)</sup>
+Das gebündelte `bulk_diff.py` vergleicht zwei bulk_extractor-Läufe, während `bulk_extractor_reader.py` die Report- und Feature-Dateien liest.<sup>[[3]](#references)</sup>
 
 ### PhotoRec
 
