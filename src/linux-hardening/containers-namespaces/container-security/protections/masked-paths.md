@@ -109,7 +109,7 @@ Exact-mount जाँच का उपयोग करें, क्योंक
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| रनटाइम / प्लेटफ़ॉर्म | डिफ़ॉल्ट स्थिति | डिफ़ॉल्ट व्यवहार | सुरक्षा कमज़ोर करने वाली सामान्य मैन्युअल सेटिंग्स |
 | --- | --- | --- | --- |
 | Docker Engine | डिफ़ॉल्ट रूप से Enabled | Docker एक default masked path list तय करता है | host proc/sys mounts को expose करना, `--privileged` |
 | Podman | डिफ़ॉल्ट रूप से Enabled | Podman, जब तक manually unmask न किया जाए, default masked paths लागू करता है | `--security-opt unmask=ALL`, targeted unmasking, `--privileged` |

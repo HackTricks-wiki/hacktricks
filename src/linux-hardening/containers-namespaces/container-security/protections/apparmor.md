@@ -264,7 +264,7 @@ grep -REn '(^|[[:space:]])(ux|Ux|px|Px|cx|Cx|pix|Pix|cix|Cix|pux|PUx|cux|CUx|cha
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| रनटाइम / प्लेटफ़ॉर्म | डिफ़ॉल्ट स्थिति | डिफ़ॉल्ट व्यवहार | सुरक्षा कमज़ोर करने वाली सामान्य मैन्युअल सेटिंग्स |
 | --- | --- | --- | --- |
 | Docker Engine | AppArmor-सक्षम hosts पर default रूप से enabled | जब तक override न किया जाए, `docker-default` AppArmor profile का उपयोग करता है | `--security-opt apparmor=unconfined`, `--security-opt apparmor=<profile>`, `--privileged` |
 | Podman | Host पर निर्भर | `--security-opt` के ज़रिए AppArmor समर्थित है, लेकिन सटीक default host/runtime पर निर्भर करता है और Docker के documented `docker-default` profile जितना universal नहीं है | `--security-opt apparmor=unconfined`, `--security-opt apparmor=<profile>`, `--privileged` |
