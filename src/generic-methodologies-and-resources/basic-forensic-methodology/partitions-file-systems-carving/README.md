@@ -48,7 +48,7 @@ Nei **byte da 440 a 443** dell'MBR è possibile trovare la **firma del disco di 
 
 Per esaminare una partizione in un'immagine MBR dell'intero disco, ricava prima il suo LBA iniziale e la dimensione del settore logico. `mount` richiede un **offset in byte**, non un LBA; l'esempio seguente è valido solo per un'immagine con settori da 512 byte e una partizione che inizia all'LBA 63. Per immagini non attendibili o file system con journaling, usa invece la procedura isolata e in sola lettura descritta in [Acquisizione e montaggio di immagini](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Partizioni - MBR (Master Boot Record): per montare un MBR in Linux, devi prima ottenere l'offset iniziale (puoi usare fdisk e il comando p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Partizioni - MBR (Master Boot Record): per montare un MBR in Linux, devi prima ottenere l'offset iniziale (puoi usare fdisk e il comando p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -82,7 +82,7 @@ La GUID Partition Table (GPT) memorizza un GUID univoco per ogni partizione e us
 
 [Da Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-Nei sistemi operativi che supportano **l'avvio basato su GPT tramite** i servizi **BIOS** anziché EFI, il primo settore può ancora essere usato per memorizzare il codice del primo stadio del **bootloader**, ma **modificato** per riconoscere le **partizioni** **GPT**. Il bootloader nell'MBR non deve presupporre una dimensione del settore di 512 byte.
+Nei sistemi operativi che supportano **l'avvio basato su GPT tramite i servizi BIOS** anziché EFI, il primo settore può ancora essere usato per memorizzare il codice del primo stadio del **bootloader**, ma **modificato** per riconoscere le **partizioni** **GPT**. Il bootloader nell'MBR non deve presupporre una dimensione del settore di 512 byte.
 
 **Header della tabella delle partizioni (LBA 1)**
 
