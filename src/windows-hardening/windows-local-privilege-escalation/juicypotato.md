@@ -19,7 +19,7 @@ _这是_ [_RottenPotatoNG_](https://github.com/breenmachine/RottenPotatoNG)_ 的
 - 当当前上下文拥有 SeImpersonatePrivilege 或 SeAssignPrimaryTokenPrivilege 时，可靠支持 Windows 10 1803 和 Windows Server 2016 及更早版本。
 - 在 Windows 10 1809 / Windows Server 2019 及更高版本中，Microsoft 的 hardening 使其失效。对于这些版本，请优先使用上面链接的替代方案。
 
-### Summary <a href="#summary" id="summary"></a>
+### 总结 <a href="#summary" id="summary"></a>
 
 [**来自 juicy-potato Readme**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**：**<sup>[[1]](#references)</sup>
 

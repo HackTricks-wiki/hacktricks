@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>简介
 
 如果你可以**写入系统范围 `PATH` 中的某个目录**（而不仅仅是你的用户 `PATH`），则可能能够在系统上**提升权限**。
 

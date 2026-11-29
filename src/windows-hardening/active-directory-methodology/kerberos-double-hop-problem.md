@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>简介
 
 当攻击者尝试通过两个 **hops** 使用 **Kerberos authentication** 时，就会出现 Kerberos "Double Hop" problem，例如使用 **PowerShell**/**WinRM**。
 
