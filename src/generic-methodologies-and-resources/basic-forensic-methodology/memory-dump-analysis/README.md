@@ -30,7 +30,7 @@ Jy kan ook die uitsondering inspekteer en die module se disassembly sien.<sup>[[
 
 In elk geval is Visual Studio nie die beste tool om 'n ontleding van die dump se diepte uit te voer nie.
 
-Jy behoort dit met **IDA** of **Radare** oop te maak om dit **in diepte** te inspekteer.
+Jy behoort dit met **IDA** of **Radare** **oop te maak** om dit **in diepte** te inspekteer.
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
