@@ -48,7 +48,7 @@ Katika **baiti 440 hadi 443** za MBR unaweza kupata **Windows Disk Signature** (
 
 Ili kukagua partition katika image ya MBR ya diski nzima, kwanza pata start LBA yake na ukubwa wa logical sector. `mount` hutumia **byte offset**, si LBA; mfano ulio hapa chini unatumika tu kwa image yenye sekta za baiti 512 ambayo partition yake inaanzia LBA 63. Kwa image zisizoaminika au mifumo ya faili inayotumia journal, badala yake tumia utaratibu uliotengwa, wa kusoma tu, katika [Image Acquisition & Mount](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Partitions - MBR (master Boot Record): Ili ku-mount MBR kwenye Linux, kwanza unahitaji kupata offset ya mwanzo (unaweza kutumia fdisk na amri ya p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Partitions - MBR (master Boot Record): Ili ku-mount MBR kwenye Linux, kwanza unahitaji kupata offset ya mwanzo (unaweza kutumia fdisk na amri ya p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -82,7 +82,7 @@ GUID Partition Table (GPT) huhifadhi GUID ya kipekee kwa kila partition na hutum
 
 [From Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-Katika mifumo ya uendeshaji inayotumia **boot ya GPT kupitia** huduma za **BIOS** badala ya EFI, sector ya kwanza bado inaweza kutumika kuhifadhi msimbo wa hatua ya kwanza ya **bootloader**, lakini **umebadilishwa** ili kutambua **partition** za **GPT**. Bootloader katika MBR haipaswi kudhani kuwa ukubwa wa sector ni baiti 512.
+Katika mifumo ya uendeshaji inayotumia **boot ya GPT kupitia huduma za BIOS** badala ya EFI, sector ya kwanza bado inaweza kutumika kuhifadhi msimbo wa hatua ya kwanza ya **bootloader**, lakini **umebadilishwa** ili kutambua **partition** za **GPT**. Bootloader katika MBR haipaswi kudhani kuwa ukubwa wa sector ni baiti 512.
 
 **Header ya partition table (LBA 1)**
 
