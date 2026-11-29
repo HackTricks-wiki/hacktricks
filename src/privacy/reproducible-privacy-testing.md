@@ -9,9 +9,9 @@ Privacy setup은 연결될 때 완료되는 것이 아닙니다. 주장한 경�
 이상적으로는 서로 다른 provider/network에 분리된 다음 세 가지 역할을 사용하세요:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 各テストの前に記録する:
@@ -51,7 +51,7 @@ ip -6 route get 2001:db8::10
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 実際に tester が管理する domain、authenticated TLS、そして機密性のない path token を使用します。server log を確認して、以下を調べます。
 
