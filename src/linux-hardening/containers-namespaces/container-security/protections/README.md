@@ -1,24 +1,24 @@
-# Container Protections का अवलोकन
+# <span class="translation-source-anchor" id="container-protections-का-अवलोकन"></span><span class="translation-source-anchor" id="container-protections-overview"></span>कंटेनर सुरक्षा-उपायों का अवलोकन
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-Container hardening में सबसे महत्वपूर्ण विचार यह है कि "container security" नाम का कोई एकल control नहीं होता। जिसे लोग container isolation कहते हैं, वह वास्तव में कई Linux security और resource-management mechanisms के साथ मिलकर काम करने का परिणाम है। यदि documentation इनमें से केवल एक mechanism का वर्णन करती है, तो readers उसकी strength को जरूरत से अधिक आंकने लगते हैं। यदि documentation interaction समझाए बिना इन सभी के नामों की सूची देती है, तो readers को नामों की catalog तो मिल जाती है, लेकिन कोई वास्तविक model नहीं मिलता। यह section दोनों गलतियों से बचने का प्रयास करता है।
+कंटेनर को सुरक्षित बनाने का सबसे महत्वपूर्ण विचार यह है कि "कंटेनर सुरक्षा" नाम का कोई एकल नियंत्रण नहीं होता। लोग जिसे कंटेनर आइसोलेशन कहते हैं, वह वास्तव में Linux की कई सुरक्षा और संसाधन-प्रबंधन व्यवस्थाओं के साथ मिलकर काम करने का परिणाम है। यदि दस्तावेज़ इनमें से केवल एक का वर्णन करते हैं, तो पाठक उसकी ताकत को बढ़ा-चढ़ाकर आँकते हैं। यदि दस्तावेज़ यह समझाए बिना उन सभी की सूची देते हैं कि वे आपस में कैसे काम करते हैं, तो पाठकों को नामों की सूची तो मिलती है, लेकिन कोई वास्तविक मॉडल नहीं। यह अनुभाग इन दोनों गलतियों से बचने की कोशिश करता है।
 
-इस model के केंद्र में **namespaces** हैं, जो यह isolate करते हैं कि workload क्या देख सकता है। ये process को filesystem mounts, PIDs, networking, IPC objects, hostnames, user/group mappings, cgroup paths और कुछ clocks का private या partially private view देते हैं। लेकिन namespaces अकेले यह तय नहीं करते कि process क्या करने की अनुमति रखता है। यहीं अगली layers काम आती हैं।
+इस मॉडल के केंद्र में **namespaces** हैं, जो इस बात को अलग-थलग रखते हैं कि वर्कलोड क्या देख सकता है। वे प्रक्रिया को फ़ाइलसिस्टम माउंट, PIDs, नेटवर्किंग, IPC ऑब्जेक्ट्स, होस्टनाम, user/group मैपिंग, cgroup पथों और कुछ क्लॉक्स का निजी या आंशिक रूप से निजी दृश्य देते हैं। लेकिन namespaces अकेले यह तय नहीं करते कि किसी प्रक्रिया को क्या करने की अनुमति है। यहीं अगली परतें काम आती हैं। <sup>[[1]](#references)</sup>
 
-**cgroups** resource usage को नियंत्रित करते हैं। ये mount या PID namespaces के समान अर्थ में मुख्यतः isolation boundary नहीं हैं, लेकिन operational रूप से अत्यंत महत्वपूर्ण हैं क्योंकि ये memory, CPU, PIDs, I/O और device access को सीमित करते हैं। इनका security relevance भी है क्योंकि historical breakout techniques ने writable cgroup features का दुरुपयोग किया था, विशेष रूप से cgroup v1 environments में।
+**cgroups** संसाधनों के उपयोग को नियंत्रित करते हैं। mount या PID namespaces की तरह, वे मुख्य रूप से आइसोलेशन सीमा नहीं हैं, लेकिन परिचालन की दृष्टि से वे अत्यंत महत्वपूर्ण हैं, क्योंकि वे मेमोरी, CPU, PIDs, I/O और डिवाइस तक पहुँच को सीमित करते हैं। उनकी सुरक्षा-संबंधी अहमियत भी है, क्योंकि ऐतिहासिक breakout तकनीकों ने लिखने योग्य cgroup सुविधाओं का दुरुपयोग किया था, खासकर cgroup v1 परिवेशों में। <sup>[[2]](#references)</sup>
 
-**Capabilities** पुराने all-powerful root model को छोटे privilege units में विभाजित करती हैं। Containers के लिए यह fundamental है क्योंकि कई workloads अभी भी container के अंदर UID 0 के रूप में चलते हैं। इसलिए प्रश्न केवल "क्या process root है?" नहीं है, बल्कि "कौन-सी capabilities बची हैं, किन namespaces के अंदर, और किन seccomp तथा MAC restrictions के अंतर्गत?" यही कारण है कि एक container में root process अपेक्षाकृत constrained हो सकता है, जबकि दूसरे container में root process व्यवहार में host root से लगभग अलग पहचान में नहीं आता।
+**Capabilities** पुराने सर्वशक्तिमान root मॉडल को छोटे विशेषाधिकार इकाइयों में बाँटती हैं। कंटेनरों के लिए यह बुनियादी बात है, क्योंकि कई वर्कलोड अब भी कंटेनर के अंदर UID 0 के रूप में चलते हैं। इसलिए सवाल केवल यह नहीं है कि "क्या प्रक्रिया root है?", बल्कि यह है कि "कौन-सी capabilities बची हैं, किन namespaces के भीतर, और किन seccomp तथा MAC प्रतिबंधों के अधीन?" इसी वजह से एक कंटेनर में root प्रक्रिया अपेक्षाकृत सीमित हो सकती है, जबकि दूसरे कंटेनर में root प्रक्रिया व्यवहार में होस्ट root से लगभग अलग न पहचानी जा सके। <sup>[[3]](#references)</sup>
 
-**seccomp** syscalls को filter करता है और workload के सामने मौजूद kernel attack surface को कम करता है। अक्सर यही mechanism स्पष्ट रूप से खतरनाक calls जैसे `unshare`, `mount`, `keyctl` या breakout chains में उपयोग किए जाने वाले अन्य syscalls को block करता है। यदि किसी process के पास ऐसी capability भी हो जो सामान्यतः किसी operation की अनुमति देती, तब भी seccomp syscall path को block कर सकता है, इससे पहले कि kernel उसे पूरी तरह process करे।
+**seccomp** syscalls को फ़िल्टर करता है और वर्कलोड के सामने आने वाली kernel attack surface को कम करता है। यह अक्सर वह तंत्र होता है जो `unshare`, `mount`, `keyctl` और breakout चेन में उपयोग किए जाने वाले अन्य syscalls जैसी खतरनाक calls को रोकता है, जब सक्रिय प्रोफ़ाइल उन्हें अस्वीकार करती है। भले ही किसी प्रक्रिया के पास ऐसी capability हो जो अन्यथा किसी कार्रवाई की अनुमति देती, seccomp syscall के रास्ते को तब भी रोक सकता है, इससे पहले कि kernel उसे पूरी तरह प्रोसेस करे। <sup>[[4]](#references)</sup>
 
-**AppArmor** और **SELinux** सामान्य filesystem और privilege checks के ऊपर Mandatory Access Control जोड़ते हैं। ये विशेष रूप से महत्वपूर्ण हैं क्योंकि तब भी प्रभावी रहते हैं जब container के पास आवश्यकता से अधिक capabilities हों। किसी workload के पास किसी action का प्रयास करने के लिए theoretical privilege हो सकता है, लेकिन फिर भी वह उसे पूरा करने से रोका जा सकता है क्योंकि उसका label या profile संबंधित path, object या operation तक access को प्रतिबंधित करता है।
+**AppArmor** और **SELinux**, सामान्य फ़ाइलसिस्टम और विशेषाधिकार जाँचों के ऊपर Mandatory Access Control जोड़ते हैं। ये विशेष रूप से महत्वपूर्ण हैं, क्योंकि कंटेनर के पास आवश्यकता से अधिक capabilities होने पर भी ये मायने रखते हैं। किसी वर्कलोड के पास किसी कार्रवाई का प्रयास करने का सैद्धांतिक विशेषाधिकार हो सकता है, लेकिन फिर भी उसे कार्रवाई करने से रोका जा सकता है, क्योंकि उसका लेबल या प्रोफ़ाइल संबंधित पथ, ऑब्जेक्ट या ऑपरेशन तक पहुँच को प्रतिबंधित करता है।
 
-अंत में, कुछ अतिरिक्त hardening layers हैं जिन पर कम ध्यान दिया जाता है, लेकिन real attacks में उनका नियमित रूप से महत्व होता है: `no_new_privs`, masked procfs paths, read-only system paths, read-only root filesystems और सावधानीपूर्वक निर्धारित runtime defaults। ये mechanisms अक्सर compromise के "last mile" को रोकते हैं, विशेष रूप से तब जब attacker code execution को व्यापक privilege gain में बदलने का प्रयास करता है।
+अंत में, कुछ अतिरिक्त hardening परतें हैं जिन पर कम ध्यान दिया जाता है, लेकिन जो वास्तविक हमलों में नियमित रूप से मायने रखती हैं: `no_new_privs`, masked procfs पथ, केवल-पढ़ने योग्य सिस्टम पथ, केवल-पढ़ने योग्य root फ़ाइलसिस्टम, और सावधानीपूर्वक चुने गए runtime डिफ़ॉल्ट। ये तंत्र अक्सर किसी समझौते के "आखिरी चरण" को रोकते हैं, खासकर तब जब कोई हमलावर कोड निष्पादन को व्यापक विशेषाधिकार-वृद्धि में बदलने की कोशिश करता है।
 
-इस folder के बाकी भाग में इनमें से प्रत्येक mechanism को अधिक विस्तार से समझाया गया है, जिसमें यह भी शामिल है कि संबंधित kernel primitive वास्तव में क्या करता है, इसे locally कैसे observe करें, common runtimes इसका उपयोग कैसे करते हैं और operators अनजाने में इसे कैसे कमजोर कर देते हैं।
+इस फ़ोल्डर के बाकी हिस्से में इनमें से हर तंत्र को अधिक विस्तार से समझाया गया है, जिसमें यह भी शामिल है कि kernel primitive वास्तव में क्या करता है, इसे स्थानीय रूप से कैसे देखा जा सकता है, सामान्य runtimes इसका उपयोग कैसे करते हैं, और ऑपरेटर अनजाने में इसे कैसे कमज़ोर कर देते हैं।
 
-## आगे पढ़ें
+## <span class="translation-source-anchor" id="read-next"></span>आगे पढ़ें
 
 {{#ref}}
 namespaces/
@@ -56,10 +56,17 @@ masked-paths.md
 read-only-paths.md
 {{#endref}}
 
-कई वास्तविक escapes इस बात पर भी निर्भर करते हैं कि workload में host का कौन-सा content mount किया गया था। इसलिए core protections पढ़ने के बाद आगे पढ़ना उपयोगी है:
+कई वास्तविक escapes इस बात पर भी निर्भर करते हैं कि वर्कलोड में होस्ट की कौन-सी सामग्री mount की गई थी, इसलिए मूल सुरक्षा-उपाय पढ़ने के बाद आगे यह पढ़ना उपयोगी होगा:
 
 {{#ref}}
 ../sensitive-host-mounts.md
 {{#endref}}
+
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
+
+- [1] [namespaces(7) - Linux मैनुअल पृष्ठ](https://man7.org/linux/man-pages/man7/namespaces.7.html)
+- [2] [Control Group v2 - Linux kernel दस्तावेज़ीकरण](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+- [3] [capabilities(7) - Linux मैनुअल पृष्ठ](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+- [4] [Seccomp BPF - Linux kernel दस्तावेज़ीकरण](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 
 {{#include ../../../../banners/hacktricks-training.md}}
