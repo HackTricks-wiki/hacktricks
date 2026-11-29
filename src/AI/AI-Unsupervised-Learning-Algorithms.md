@@ -34,6 +34,13 @@ K-Means neem aan dat **clusters sferies en ewe groot is**, wat moontlik nie vir 
 </summary>
 Hieronder simuleer ons network traffic-data en gebruik ons K-Means om dit te cluster. Gestel ons het events met features soos connection duration en byte count. Ons skep 3 clusters van “normale” traffic en 1 klein cluster wat ’n attack pattern verteenwoordig. Dan voer ons K-Means uit om te sien of dit hulle skei.
 
+<div>
+<span class="translation-source-anchor" id="simulate-synthetic-network-traffic-data-eg-duration-bytes"></span>
+<span class="translation-source-anchor" id="three-normal-clusters-and-one-small-attack-cluster"></span>
+<span class="translation-source-anchor" id="run-k-means-clustering-into-4-clusters-we-expect-it-to-find-the-4-groups"></span>
+<span class="translation-source-anchor" id="analyze-resulting-clusters"></span>
+</div>
+
 ```python
 import numpy as np
 from sklearn.cluster import KMeans
@@ -133,6 +140,12 @@ Klusterverwerking begin deur ’n onbesoekte kernpunt te kies, dit as ’n nuwe 
 <details>
 <summary>Voorbeeld -- Klustering met Ruis
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="generate-synthetic-data-2-normal-clusters-and-5-outlier-points"></span>
+<span class="translation-source-anchor" id="run-dbscan-with-chosen-eps-and-minpts"></span>
+<span class="translation-source-anchor" id="analyze-clusters-and-noise"></span>
+</div>
 
 ```python
 from sklearn.cluster import DBSCAN
@@ -275,6 +288,12 @@ Aan die negatiewe kant vereis GMM dat die aantal komponente K gespesifiseer word
 <details>
 <summary>Voorbeeld -- Sagte Clustering en Anomalietellings
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="fit-a-gmm-with-3-components-to-the-normal-traffic-data"></span>
+<span class="translation-source-anchor" id="print-the-learned-gaussian-parameters"></span>
+<span class="translation-source-anchor" id="take-a-sample-attack-like-point-and-evaluate-it"></span>
+</div>
 
 ```python
 from sklearn.mixture import GaussianMixture
@@ -470,6 +489,11 @@ Hier het ons ons vorige 4D-normale datastel gekombineer met ’n handvol ekstrem
 <details>
 <summary>Voorbeeld – Opsporing van C2-kanale wat gereeld seine uitstuur</summary>
 
+<div>
+<span class="translation-source-anchor" id="df-has-features-extracted-from-proxy-logs"></span>
+<span class="translation-source-anchor" id="anything-with-label---1-is-noise--inspect-as-potential-c2"></span>
+</div>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -525,6 +549,10 @@ Mitigations wat toenemend gebruik word:
 
 <details>
 <summary>Vinnige PyOD-voorbeeld – ECOD + Isolation Forest-ensemble</summary>
+
+<div>
+<span class="translation-source-anchor" id="majority-vote--flag-if-any-model-thinks-it-is-anomalous"></span>
+</div>
 
 ```python
 from pyod.models import ECOD, IForest
