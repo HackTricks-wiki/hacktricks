@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Przegląd
 - Windows AppInfo udostępnia wewnętrzną ścieżkę `RAiLaunchAdminProcess`, używaną do uruchamiania aplikacji UIAccess dla ułatwień dostępu. UIAccess umożliwia wybranym aplikacjom interakcję poprzez granice User Interface Privilege Isolation (UIPI); nie jest to ogólny bypass każdej granicy bezpieczeństwa procesów.<sup>[[1]](#references)[[3]](#references)</sup>
 - Bezpośrednie włączenie UIAccess wymaga `NtSetInformationToken(TokenUIAccess)` z **SeTcbPrivilege**, dlatego low-priv callers korzystają z usługi. Usługa wykonuje trzy kontrole docelowego pliku binarnego przed ustawieniem UIAccess:
 - Osadzony manifest zawiera `uiAccess="true"`.

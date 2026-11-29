@@ -10,7 +10,7 @@ Operand `LOAD_NAME` lub `LOAD_CONST` może odczytać dane spoza celowo skrócone
 
 Pozostała część payloadu ponownie wykorzystuje odzyskaną nazwę do zbudowania sandbox escape.<sup>[[1]](#references)</sup>
 
-### Overview <a href="#overview-1" id="overview-1"></a>
+### <span class="translation-source-anchor" id="overview"></span>Przegląd <a href="#overview-1" id="overview-1"></a>
 
 Wrapper challenge'u jest krótki i kompiluje jedno wyrażenie przed jego ewaluacją:<sup>[[1]](#references)</sup>
 ```python

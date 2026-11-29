@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Przegląd
 
 Kradzież z cold-walleta obejmowała **supply-chain compromise interfejsu webowego Safe{Wallet}** oraz **on-chain primitive delegatecall, który nadpisał wskaźnik implementacji proxy (slot 0)**. Najważniejsze wnioski:
 

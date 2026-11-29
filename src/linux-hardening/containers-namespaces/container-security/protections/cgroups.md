@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Przegląd
 
 Linuxowe **grupy kontrolne** to mechanizm jądra używany do grupowania procesów na potrzeby rozliczania, ograniczania, ustalania priorytetów i egzekwowania zasad. Jeśli namespaces dotyczą głównie izolowania widoku zasobów, cgroups dotyczą przede wszystkim kontrolowania **ilości** zasobów, jakie może zużywać dany zestaw procesów, a w niektórych przypadkach także **klas zasobów**, z którymi mogą one w ogóle wchodzić w interakcję. Containers stale korzystają z cgroups, nawet gdy użytkownik nigdy nie zagląda do nich bezpośrednio, ponieważ niemal każdy nowoczesny runtime potrzebuje sposobu, aby przekazać jądru: „te procesy należą do tego workloadu, a te reguły zasobów mają do nich zastosowanie”.
 

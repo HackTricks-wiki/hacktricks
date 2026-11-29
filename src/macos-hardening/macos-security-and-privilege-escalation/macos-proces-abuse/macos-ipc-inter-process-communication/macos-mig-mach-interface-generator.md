@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>Podstawowe informacje
 
 MIG stworzono, aby **uprościć tworzenie kodu Mach IPC**. Zasadniczo **generuje wymagany kod**, który umożliwia komunikację serwera i klienta na podstawie podanej definicji. Nawet jeśli wygenerowany kod jest nieczytelny, programista musi jedynie go zaimportować, a jego kod będzie znacznie prostszy niż wcześniej.<sup>[[1]](#references)</sup>
 

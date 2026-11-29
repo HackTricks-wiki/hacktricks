@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Przegląd
 
 Obraz kontenera **distroless** zawiera **minimalny zestaw komponentów runtime wymaganych do uruchomienia jednej konkretnej aplikacji**, celowo pomijając typowe narzędzia dystrybucji, takie jak menedżery pakietów, powłoki i duże zestawy ogólnych narzędzi userland. W praktyce obrazy distroless często zawierają tylko plik binarny aplikacji lub runtime, biblioteki współdzielone, pakiety certyfikatów i bardzo niewielki układ systemu plików. <sup>[[1]](#references)</sup>
 

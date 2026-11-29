@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Przegląd
 
 SELinux to system **Mandatory Access Control oparty na etykietach**. Każdy istotny proces i obiekt może mieć kontekst bezpieczeństwa, a polityka określa, które domeny mogą wchodzić w interakcję z danymi typami oraz w jaki sposób. W środowiskach konteneryzowanych zazwyczaj oznacza to, że runtime uruchamia proces kontenera w ramach ograniczonej domeny kontenera i oznacza zawartość kontenera odpowiadającymi jej typami. Jeśli polityka działa prawidłowo, proces może odczytywać i zapisywać elementy, do których jego etykieta powinna mieć dostęp, a jednocześnie ma odmawiany dostęp do innych zasobów hosta, nawet jeśli staną się one widoczne przez mount.
 

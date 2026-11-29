@@ -208,7 +208,7 @@ True
 
 Ponadto możesz użyć `proj.hook_symbol(name, hook)`, podając nazwę symbolu jako pierwszy argument, aby założyć hook pod adresem, pod którym znajduje się symbol<sup>[[1]](#references)</sup>
 
-## Examples
+## <span class="translation-source-anchor" id="examples"></span>Przykłady
 
 Praktyczne przykłady wyszukiwania ścieżek, modelowania danych wejściowych, hooków funkcji i sprawdzania wskaźników instrukcji kontrolowanych przez dane wejściowe znajdziesz w [przykładach angr](angr-examples.md).
 

@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Przegląd
 
 Windows Managed Service Accounts to principal domenowe przeznaczone do uruchamiania usług bez konieczności obsługiwania przez administratora długotrwałego hasła:
 
