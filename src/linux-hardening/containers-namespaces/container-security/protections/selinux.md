@@ -161,10 +161,10 @@ cat /proc/self/attr/current             # Current process security context
 Монтування може мати лише один такий контекст. Через це Pods із **різними мітками SELinux**, які використовують один і той самий відповідний volume на одному вузлі, більше не можуть співіснувати за стандартної поведінки `MountOption`: один із них залишається у стані `ContainerCreating` з помилкою `conflicting SELinux labels of volume`. Розглядайте це і як проблему доступності, і як корисну ознаку того, що workloads неявно спільно використовували storage через межі MCS. Якщо таке спільне використання є навмисним — наприклад, privileged Pod із `spc_t` і confined Pod використовують один volume — сумісним обходом для окремого Pod є `seLinuxChangePolicy: Recursive`; не застосовуйте його до всього кластера, не з’ясувавши, які шляхи runtime перемаркує.<sup>[[2]](#references)[[4]](#references)</sup>
 ```yaml
 spec:
-securityContext:
-seLinuxOptions:
-level: "s0:c123,c456"
-seLinuxChangePolicy: Recursive
+  securityContext:
+    seLinuxOptions:
+      level: "s0:c123,c456"
+    seLinuxChangePolicy: Recursive
 ```
 Корисні перевірки на стороні кластера:<sup>[[2]](#references)</sup>
 ```bash
@@ -173,18 +173,18 @@ kubectl get csidriver -o custom-columns=NAME:.metadata.name,SELINUX_MOUNT:.spec.
 
 # Explicit levels or recursive-policy exceptions
 kubectl get pods -A -o json | jq -r '
-.items[] |
-select(.spec.securityContext.seLinuxOptions or
-.spec.securityContext.seLinuxChangePolicy) |
-[.metadata.namespace,.metadata.name,
-(.spec.securityContext.seLinuxOptions.level // "-"),
-(.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
+  .items[] |
+  select(.spec.securityContext.seLinuxOptions or
+         .spec.securityContext.seLinuxChangePolicy) |
+  [.metadata.namespace,.metadata.name,
+   (.spec.securityContext.seLinuxOptions.level // "-"),
+   (.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
 
 # Start failures and warnings caused by incompatible labels
 kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'SELinux|conflicting SELinux labels'
+  grep -Ei 'SELinux|conflicting SELinux labels'
 ```
-Необов’язковий `kube-controller-manager` `selinux-warning-controller` виявляє Pod, які спільно використовують volume з несумісними мітками, і надає метрику `selinux_warning_controller_selinux_volume_conflict`. Увімкніть і перевірте його перед оновленнями або перед зміною поведінки маркування volume; це допомагає відрізнити справжній конфлікт політик від звичайної помилки CSI або файлової системи.<sup>[[2]](#references)</sup>
+Необов’язковий kube-controller-manager `selinux-warning-controller` виявляє Pod, які спільно використовують volume з несумісними мітками, і надає метрику `selinux_warning_controller_selinux_volume_conflict`. Увімкніть і перевірте його перед оновленнями або перед зміною поведінки маркування volume; це допомагає відрізнити справжній конфлікт політик від звичайної помилки CSI або файлової системи.<sup>[[2]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
