@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>Grundlegende Informationen
 
 Es registriert einen **neuen Domain Controller** in der AD und verwendet ihn, um **Attribute** (SIDHistory, SPNs ...) auf angegebenen Objekten zu **pushen**, ohne **Logs** zu den **Änderungen** zu hinterlassen. Du **benötigst DA**-Berechtigungen und musst dich innerhalb der **Root-Domain** befinden.\
 Beachte, dass bei der Verwendung falscher Daten ziemlich unschöne Logs erscheinen.<sup>[[2]](#references)</sup>

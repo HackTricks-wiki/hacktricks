@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>Grundlegende Informationen
 
 **MACF** steht für **Mandatory Access Control Framework**. Es ist ein in das Betriebssystem integriertes Sicherheitssystem, das deinen Computer schützt. Dazu legt es **strenge Regeln dafür fest, wer oder was auf bestimmte Teile des Systems zugreifen darf**, etwa auf Dateien, Anwendungen und Systemressourcen. Durch die automatische Durchsetzung dieser Regeln stellt MACF sicher, dass nur autorisierte Benutzer und Prozesse bestimmte Aktionen ausführen können. Dadurch wird das Risiko unbefugten Zugriffs oder böswilliger Aktivitäten verringert.
 

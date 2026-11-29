@@ -10,7 +10,7 @@ Ein `LOAD_NAME`- oder `LOAD_CONST`-Operand kann außerhalb eines absichtlich ver
 
 Der verbleibende Payload verwendet diesen wiederhergestellten Namen erneut, um einen Sandbox escape aufzubauen.<sup>[[1]](#references)</sup>
 
-### Overview <a href="#overview-1" id="overview-1"></a>
+### <span class="translation-source-anchor" id="overview"></span>Überblick <a href="#overview-1" id="overview-1"></a>
 
 Der Challenge-Wrapper ist kurz und kompiliert einen Ausdruck, bevor er ihn evaluiert:<sup>[[1]](#references)</sup>
 ```python
