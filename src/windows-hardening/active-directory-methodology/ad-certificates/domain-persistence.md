@@ -148,4 +148,5 @@ Ako su kontroleri domena u režimu **Full Enforcement**, dodajte `-sid <victim S
 - [3] [SpecterOps – Certify 2.0 (integrisani forge sa podrškom za SID)](https://specterops.io/blog/2025/08/11/certify-2-0/)
 - [4] [Pregled zloupotrebe obnove ESC14](https://www.adcs-security.com/attacks/esc14)
 - [5] [SpecterOps – Certified Pre-Owned: Zloupotreba Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

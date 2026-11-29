@@ -130,4 +130,5 @@ Rezultat predstavlja važan propust na granici poverenja za detekcije zasnovane 
 - [2] [LLVM - Definicije kodiranja za Mach-O compact unwind](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Autentifikacija pokazivača](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Standard za pozivanje procedura za 64-bitnu arhitekturu Arm](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

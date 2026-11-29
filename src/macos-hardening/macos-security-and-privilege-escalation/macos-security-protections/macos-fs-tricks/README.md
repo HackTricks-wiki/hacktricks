@@ -460,4 +460,5 @@ Ova funkcija je naročito korisna za sprečavanje određenih vrsta bezbednosnih 
 - [5] [The Eclectic Light Company - Koji sistemi datoteka i cloud servisi čuvaju extended attributes?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - Nova era zaobilaženja macOS sandboxa](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Otkrivanje Apple ranjivosti: priča o reviziji diskarbitrationd i storagekitd, 1. deo](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

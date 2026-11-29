@@ -236,4 +236,5 @@ Koristite `display()` za nepouzdan unos i ne prosleđujte nepouzdane stringove f
 - [6] [Pyodide – Učitavanje paketa](https://pyodide.org/en/stable/usage/loading-packages.html)
 - [7] [NVD – CVE-2022-30286](https://nvd.nist.gov/vuln/detail/CVE-2022-30286)
 - [8] [Implementacija `pyscript.py` u PyScript 2022.05.1](https://github.com/pyscript/pyscript/blob/2022.05.1/pyscriptjs/src/pyscript.py)
+
 {{#include ../../banners/hacktricks-training.md}}

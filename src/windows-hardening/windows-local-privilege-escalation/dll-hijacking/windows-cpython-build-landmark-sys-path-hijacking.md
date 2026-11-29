@@ -90,4 +90,5 @@ Uzvodna ispravka uklanja fallback `VPATH\Modules\Setup.local` i čini `pybuilddi
 - [2] [CPython issue #151544 - Search paths u source tree-u mogu biti omogućeni bez izmene install direktorijuma](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - Uklanjanje fallback-a `VPATH/Modules/Setup.local`](https://github.com/python/cpython/pull/151545)
 - [4] [Python documentation - konfiguracioni fajlovi za `site` path](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

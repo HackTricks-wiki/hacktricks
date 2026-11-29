@@ -608,4 +608,5 @@ Ovu komunikaciju je moguće pronaći pomoću alata `netstat`, `nettop` ili otvor
 - [5] [hot3eed/xpcspy](https://github.com/hot3eed/xpcspy)
 - [6] [NewOSXBook — XPoCe2](https://newosxbook.com/tools/XPoCe2.html)
 - [7] [Reverse Society - Napadi na macOS XPC pomoćne procese: reverzno inženjerstvo protokola](https://blog.reversesociety.co/blog/2025/how-to-attack-macos-application-xpc-helpers)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

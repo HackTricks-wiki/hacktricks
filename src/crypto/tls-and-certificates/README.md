@@ -66,4 +66,5 @@ Certificate Transparency obezbeđuje javno proverljive evidencije izdatih sertif
 - [6] [RFC 9162 - Certificate Transparency, verzija 2.0](https://www.rfc-editor.org/rfc/rfc9162)
 - [7] [crt.sh - Pretraga sertifikata](https://crt.sh/)
 - [8] [RFC 9525 - Identitet usluge u TLS-u](https://www.rfc-editor.org/rfc/rfc9525)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -204,4 +204,5 @@ Kada **utvrdite da je signal frekvencijski modulisan** i saznate **brzinu simbol
 ## References
 
 - [1] [SigDigger - Besplatan digitalni analizator signala za GNU/Linux i macOS](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

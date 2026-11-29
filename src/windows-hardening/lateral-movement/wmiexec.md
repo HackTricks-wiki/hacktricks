@@ -123,4 +123,5 @@ SharpMove.exe action=executevbs computername=remote.host.local eventname=Debug a
 - [1] [Korišćenje akreditiva za preuzimanje kontrole nad Windows računarima - 3. deo (WMI i WinRM)](https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-3-wmi-and-winrm/)
 - [2] [Fortra Impacket – dcomexec.py](https://github.com/fortra/impacket/blob/master/examples/dcomexec.py)
 - [3] [Vodič za početnike kroz Impacket Tool Kit, 1. deo – Hacking Articles (Internet Archive)](https://web.archive.org/web/20190822180831/https://www.hackingarticles.in/beginners-guide-to-impacket-tool-kit-part-1/)
+
 {{#include ../../banners/hacktricks-training.md}}

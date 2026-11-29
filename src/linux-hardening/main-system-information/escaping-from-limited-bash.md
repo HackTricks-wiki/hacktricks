@@ -332,4 +332,5 @@ debug.debug()
 - [15] [ssh_config(5) – OpenBSD stranica priručnika](https://man.openbsd.org/ssh_config)
 - [16] [Lua 5.4 referentni priručnik](https://www.lua.org/manual/5.4/manual.html)
 - [17] [GTFOArgs: Lista vektora za eksploataciju ubacivanjem argumenata](https://gtfoargs.github.io/)
+
 {{#include ../../banners/hacktricks-training.md}}

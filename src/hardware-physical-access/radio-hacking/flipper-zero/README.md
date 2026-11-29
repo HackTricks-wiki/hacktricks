@@ -19,4 +19,5 @@ Za firmware, aplikacije, baze podataka i druge resurse koje održava zajednica, 
 
 - [1] [Flipper Zero - Zvanični pregled proizvoda](https://flipper.net/)
 - [2] [GitHub - Odlični Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

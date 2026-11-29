@@ -749,4 +749,5 @@ Time „šifrovani firmware“ postaje opštiji problem: **oporavite operativne 
 - [13] [R3n5k1/dellpwn - Alat za oporavak Dell BIOS lozinki](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Osvežavanje znanja o hakovanju hardvera, 2. deo](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Kako i zašto smo hakovali hardverski novčanik Cypherock: cela priča](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -54,4 +54,5 @@ Nakon dobijanja administratorskog pristupa, utvrdite koji su kontroleri rashladn
 - [2] [Synacktiv - Заобилажење аутентификације у Danfoss System-Managers SM800 и SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
 - [3] [Claroty Team82 - Замрзните контролер, одмрзните храну](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
 - [4] [Pen Test Partners - Не треба вам државни актер да бисте загрејали фрижидер](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
+
 {{#include ../banners/hacktricks-training.md}}

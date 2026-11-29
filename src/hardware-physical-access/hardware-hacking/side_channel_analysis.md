@@ -125,4 +125,5 @@ Raniji nacrt je takođe tvrdio da postoji: EM postavka od **500 MHz–3 GHz** ko
 - [15] [USENIX Security — Akustični napadi bočnim kanalom na štampače](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [Špijuniranje temperature pomoću DRAM-a](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Praćenje instrukcija: ARM praćenje uživo pomoću ETM, ITM i TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

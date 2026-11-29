@@ -112,4 +112,5 @@ Za kod drajvera primenite ova pravila:<sup>[[3]](#references)[[4]](#references)<
 - [3] [Exodus Intelligence - Од виртуелног дељеног ресурса до физичке љуске: искоришћавање недоследне контроле приступа у Windows-у за LPE](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - Handle-ови објеката](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - Функција CreateProcessAsUserW](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

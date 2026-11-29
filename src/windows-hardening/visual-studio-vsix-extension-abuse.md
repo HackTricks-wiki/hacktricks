@@ -87,4 +87,5 @@ Odvojen napad pri učitavanju projekta može da izvrši zlonamerni [MSBuild `Get
 - [4] [Microsoft Learn - Anatomija VSIX paketa](https://learn.microsoft.com/en-us/visualstudio/extensibility/anatomy-of-a-vsix-package?view=visualstudio)
 - [5] [ILSpy - ilspycmd .NET alat](https://github.com/icsharpcode/ILSpy/blob/master/ICSharpCode.ILSpyCmd/README.md)
 - [6] [Unit 42 - Kampanja Blinder Tunnel cilja iračku infrastrukturu](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
+
 {{#include ../banners/hacktricks-training.md}}

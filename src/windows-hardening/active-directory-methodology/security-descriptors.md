@@ -48,4 +48,5 @@ Pogledajte [**Silver Tickets**](silver-ticket.md) da biste saznali kako možete 
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)
 - [3] [DAMP - Projekat izmene diskrecionih ACL-ova](https://github.com/HarmJ0y/DAMP)
 - [4] [Microsoft Learn — Format stringe bezbednosnog deskriptora](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -80,4 +80,5 @@ Ovde opisana prepravka zasniva se na istraživačkoj seriji TrustedSec „Hajde 
 ## References
 
 - [1] [Hajde da kloniramo kloner – 3. deo (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
+
 {{#include ../../banners/hacktricks-training.md}}

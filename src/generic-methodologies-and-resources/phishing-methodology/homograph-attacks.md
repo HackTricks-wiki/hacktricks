@@ -105,4 +105,5 @@ Ovi primeri potiču iz istraživanja Unit 42 (jul 2025) i ilustruju kako se zlou
 - [4] [dnstwist – engine za permutacije domena](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – generator grešaka u nazivima domena i varijacija](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Internacionalizovani nazivi domena za aplikacije (IDNA): definicije i okvir dokumenta](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

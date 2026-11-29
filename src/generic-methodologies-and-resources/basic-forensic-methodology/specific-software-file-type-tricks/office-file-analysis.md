@@ -48,4 +48,5 @@ Za Revit RFA datoteke koje koriste OLE/CFBF pogledajte [ponovno izračunavanje E
 - [5] [Događaj Document.Open (Word) (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn - Kolekcije, kontrole i objekti (Microsoft Forms)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn - funkcija `GetObject`](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

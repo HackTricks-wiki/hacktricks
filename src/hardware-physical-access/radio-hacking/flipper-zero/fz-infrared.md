@@ -36,4 +36,5 @@ Flipper Zero može da **uhvati infracrveni signal**. Ako prepozna protokol i kom
 ## References
 
 - [1] [Preuzimanje kontrole nad televizorima pomoću infracrvenog porta uređaja Flipper Zero](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

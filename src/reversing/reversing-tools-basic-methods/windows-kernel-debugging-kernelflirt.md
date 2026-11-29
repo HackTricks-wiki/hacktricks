@@ -145,4 +145,5 @@ Ove operacije menjaju stanje procesa i kernela. Crash, zastareo inline hook, net
 
 - [1] [KernelFlirt repozitorijum i glavna dokumentacija](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt referenca za konzolu](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

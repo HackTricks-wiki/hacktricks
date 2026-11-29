@@ -195,4 +195,5 @@ Ovo je naročito korisno kada su lokalne datoteke samo za čitanje, ali je Logst
 - [16] [Elasticsearch API: Kreiranje ili ažuriranje Logstash pipeline-a](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash API: Dobavljanje podešavanja za pipeline-ove](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash API: Dobavljanje statistike za pipeline-ove](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

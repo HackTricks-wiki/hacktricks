@@ -46,4 +46,5 @@ Za pristup API-ju i napomene specifične za pojedine usluge pri pretraživanju p
 - [13] [Leaked.Domains - Univerzalna pretraga](https://leaked.domains/)
 - [14] [WhiteIntel - Platforma za obaveštajne podatke i monitoring dark web-a](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

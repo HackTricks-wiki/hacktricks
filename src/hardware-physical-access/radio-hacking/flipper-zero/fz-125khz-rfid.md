@@ -48,4 +48,5 @@ Nakon očitavanja oznake ili ručnog unosa njenog ID-ja, Flipper Zero može da e
 ## References
 
 - [1] [Flipper Zero: Upoznavanje sa RFID protokolima](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

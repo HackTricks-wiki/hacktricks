@@ -261,4 +261,5 @@ Nakon desetog ciklusa, EC postavlja zastavicu koja nalaže BIOS-u da obriše NVR
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Претворите рутовани Android телефон у NFC аутентификатор и алат за аутоматизацију на рачунару](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

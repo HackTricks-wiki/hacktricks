@@ -182,4 +182,5 @@ Za razliku od većine tehnika zasnovanih na datotekama, payload za `-eval` ne za
 - [10] [Ruby dokumentacija - opcije komandne linije za Ruby](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [`erl` komanda i promenljive okruženja](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Elixir izdanja i opcije okruženja VM-a](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

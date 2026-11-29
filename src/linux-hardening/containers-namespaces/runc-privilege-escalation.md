@@ -52,4 +52,5 @@ Odvojeno od toga, [CVE-2024-21626](https://github.com/opencontainers/runc/securi
 - [1] [runc: CLI alat za pokretanje kontejnera](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI specifikacija runtime-a: Mount-ovi](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)
 - [3] [Deljena podstabla](https://docs.kernel.org/filesystems/sharedsubtree.html)
+
 {{#include ../../banners/hacktricks-training.md}}

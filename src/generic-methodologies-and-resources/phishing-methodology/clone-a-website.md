@@ -35,4 +35,5 @@ Repozitorijum Social-Engineer Toolkit (SET) navodi SET kao open-source penetrati
 - [2] [Python `http.server` dokumentacija](https://docs.python.org/3/library/http.server.html)
 - [3] [goclone repozitorijum](https://github.com/imthaghost/goclone)
 - [4] [Social-Engineer Toolkit repozitorijum](https://github.com/trustedsec/social-engineer-toolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

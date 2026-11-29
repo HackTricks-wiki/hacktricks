@@ -197,4 +197,5 @@ Posebno zahvaljujemo dr Samuelu Mantravadi-ju i Josephu Reith-u na doprinosu ovo
 - [1] [FISSURE - RF okvir (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [Rad o FISSURE-u (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)
 - [3] [Dokumentacija za FISSURE - Instalacija](https://fissure.readthedocs.io/en/latest/pages/installation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

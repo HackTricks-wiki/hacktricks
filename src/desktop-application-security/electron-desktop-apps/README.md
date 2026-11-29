@@ -618,4 +618,5 @@ Ranije objavljena adresa za postojeće obeleživače: [Electron desktop aplikaci
 - [23] [REA: Obrnuti inženjering bilo čega](https://github.com/morluto/rea)
 - [24] [REA rekonstrukcija JavaScript artefakata](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [REA tokovi rada JavaScript aplikacija kroz različite slojeve](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

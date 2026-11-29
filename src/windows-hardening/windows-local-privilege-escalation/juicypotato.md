@@ -151,4 +151,5 @@ Zatim preuzmite [test_clsid.bat ](https://github.com/ohpe/juicy-potato/blob/mast
 - [2] [Pružanje druge šanse alatu JuicyPotato: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)
 - [3] [Stranica projekta Juicy Potato (ohpe.it)](http://ohpe.it/juicy-potato/)
 - [4] [Rotten Potato - Eskalacija privilegija sa servisnih naloga na SYSTEM](https://foxglovesecurity.com/2016/09/26/rotten-potato-privilege-escalation-from-service-accounts-to-system/)
+
 {{#include ../../banners/hacktricks-training.md}}

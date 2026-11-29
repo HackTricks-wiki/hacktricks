@@ -718,4 +718,5 @@ Saveti za odbranu:
 - [12] [Ljubav? Zapravo: lažna aplikacija za upoznavanje korišćena kao mamac u ciljanoj kampanji špijunskog softvera u Pakistanu](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoC-ovi i uzorci](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Razotkrivanje AdFection-a: kako je Discover-Tech pretvorio ciljane oglase u kanal za špijunski softver za plaćenike bez potrebe za klikom](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

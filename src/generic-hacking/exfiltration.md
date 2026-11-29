@@ -648,4 +648,5 @@ Zatim kopirajte i nalepite tekst u windows-shell, pa će biti kreirana datoteka 
 - [12] [RubyHack – Istraga RubyGems-a i RubyDoc-a](https://www.rubyhack.ai/)
 - [13] [JFrog istraživanje bezbednosti – analiza GemStuffer-a](https://research.jfrog.com/post/gemstuffer-openai-rubygems)
 - [14] [RubyGems.org API – gem i webhook metode](https://guides.rubygems.org/rubygems-org-api/)
+
 {{#include ../banners/hacktricks-training.md}}

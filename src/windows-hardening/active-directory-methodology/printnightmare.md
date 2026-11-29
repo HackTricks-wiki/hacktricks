@@ -150,4 +150,5 @@ Ako želite da **iznudite autentifikaciju** preko spooler-a umesto da učitavate
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Praktični vodič za PrintNightmare u 2024.](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare još nije završen](https://itm4n.github.io/printnightmare-not-over/)
+
 {{#include ../../banners/hacktricks-training.md}}

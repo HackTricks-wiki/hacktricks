@@ -78,4 +78,5 @@ Na Windows-u, postavljanje promenljive okruženja **`$Env:PSExecutionPolicyPrefe
 - [3] [about_PSModulePath i automatsko učitavanje modula](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [4] [Podešavanja za .NET debugging i profiling (CORECLR_/DOTNET_ profiler promenljive)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [about_Execution_Policies (PSExecutionPolicyPreference)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
 {{#include ../../../banners/hacktricks-training.md}}

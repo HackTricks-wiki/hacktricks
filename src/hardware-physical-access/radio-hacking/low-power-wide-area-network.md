@@ -105,4 +105,5 @@ Reaktivni ometač može da emituje signal nakon što detektuje LoRa preambulu i 
 - [7] [NVD - CVE-2022-45228](https://nvd.nist.gov/vuln/detail/CVE-2022-45228)
 - [8] [Katalog teza CTU - Analiza bezbednosti LPWAN protokola uz SDR tehnologiju](https://fit.cvut.cz/en/faculty/people/5076-ing-jiri-dostal-ph-d/theses)
 - [9] [EPFL `gr-lora_sdr` GNU Radio transiver](https://github.com/tapparelj/gr-lora_sdr)
+
 {{#include ../../banners/hacktricks-training.md}}

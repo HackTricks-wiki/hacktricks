@@ -39,4 +39,5 @@ Proverite da li cilj obezbeđuje i sledeća svojstva.<sup>[[1]](#references)[[2]
 
 - [1] [Referentna implementacija Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Projektovanje bezbednog mehanizma za automatsko ažuriranje Electron aplikacija](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

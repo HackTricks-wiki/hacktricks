@@ -117,4 +117,5 @@ Nemojte pretpostaviti da je domen Windows Server 2025 ranjiv samo zato što post
 - [5] [Akamai - BadSuccessor je mrtav, živeo BadSuccessor(?) ](https://www.akamai.com/blog/security-research/badsuccessor-is-dead-analyzing-badsuccessor-patch)
 - [6] [Altered Security - BetterSuccessor: I dalje zloupotreba dMSA nakon zakrpe](https://www.alteredsecurity.com/post/bettersuccessor-still-abusing-dmsa-for-privilege-escalation-badsuccessor-after-patch)
 - [7] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

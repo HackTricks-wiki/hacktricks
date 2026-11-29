@@ -297,4 +297,5 @@ Dodatne ideje:
 - [8] [SpecterOps – dokumentacija za komandu Rubeus kerberoast](https://docs.specterops.io/ghostpack-docs/Rubeus-mdx/commands/roasting/kerberoast)
 - [9] [HTB: Delegate — SYSVOL akreditivi → Targeted Kerberoast → Unconstrained Delegation → DCSync do DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [10] [Semperis – Nove putanje napada? Zahtevani servisni tiketi (Charlie Clark, septembar 2022)](https://www.semperis.com/blog/new-attack-paths-as-requested-sts/)
+
 {{#include ../../banners/hacktricks-training.md}}

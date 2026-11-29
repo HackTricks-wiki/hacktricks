@@ -132,4 +132,5 @@ Robusna ispravka mora da obuhvati sve putanje kojima skb može da opstane—uklj
 - [5] [Linux provera deljenih fragmenata na strani ESP potrošača (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: Upotreba režima Galois/Counter (GCM) u IPsec ESP-u](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Dokumentacija o putanji podataka kernela Open vSwitch](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

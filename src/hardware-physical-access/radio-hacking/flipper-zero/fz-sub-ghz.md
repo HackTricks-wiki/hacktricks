@@ -107,4 +107,5 @@ Pre emitovanja proverite zvaničnu listu regionalnih frekvencija.<sup>[[6]](#ref
 - [4] [Flipper Zero – dodavanje ručno kreiranog daljinskog upravljača](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero – podržani Sub-GHz proizvođači](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero – regionalne Sub-GHz frekvencije](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

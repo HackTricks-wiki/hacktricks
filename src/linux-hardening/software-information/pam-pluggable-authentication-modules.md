@@ -232,4 +232,5 @@ Nedavni izveštaji iz 2025. o Linux backdoor-u **Plague** pokazali su istu osnov
 - [17] [pam_ldap(5) - Debian stranice priručnika](https://manpages.debian.org/testing/libpam-ldap/pam_ldap.5.en.html)
 - [18] [pam_sm_setcred(3) - Linux-PAM priručnik](https://man7.org/linux/man-pages/man3/pam_sm_setcred.3.html)
 - [19] [Changes/Obavezna upotreba Authselect-a - Fedora Project Wiki](https://fedoraproject.org/wiki/Changes/Make_Authselect_Mandatory)
+
 {{#include ../../banners/hacktricks-training.md}}

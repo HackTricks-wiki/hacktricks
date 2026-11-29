@@ -58,4 +58,5 @@ Interfejs koristi dvosmerni **SWDIO** za podatke i **SWCLK** za takt. Mnogi ure�
 - [3] [JTAGenum — enumeracija Arduino JTAG pinova](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Debug interfejsi sa malim brojem pinova za sisteme sa više uređaja](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Rasporedi kontakata za debug i programiranje](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -54,4 +54,5 @@ Odvojeno od toga, firmware može da preusmeri SWO pin na drugu periferiju. U pri
 
 - [1] [Praćenje instrukcija: ARM tracing uživo pomoću ETM-a, ITM-a i TPIU-a](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD konfiguracija ETM/TPIU-a](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

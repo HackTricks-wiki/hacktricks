@@ -10,4 +10,5 @@ Uobičajene tehnike menjaju napon napajanja ili takt, ubacuju elektromagnetne sm
 
 - [1] [Hayashi et al. - Neinvazivna metoda ubrizgavanja grešaka bez okidača zasnovana na namernim elektromagnetnim smetnjama](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [ChipWhisperer dokumentacija - Pregled i poređenje hardvera za hvatanje signala](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

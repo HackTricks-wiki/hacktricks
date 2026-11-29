@@ -219,4 +219,5 @@ Budite oprezni pri radu sa SPI/NAND flash memorijom tokom ranog pokretanja (npr.
 - [14] [Kako upravljati opozivima Windows Boot Manager-a za promene u Secure Boot-u](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [Zakrpa za U-Boot: Ograničavanje veličine spoljašnjih podataka pre njihovog čitanja](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [Skriveni beneFIT-i: Zaobilaženje provere potpisa u U-Boot SPL-u](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+
 {{#include ../../banners/hacktricks-training.md}}

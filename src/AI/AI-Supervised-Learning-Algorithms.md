@@ -994,4 +994,5 @@ Pristupi zasnovani na neural-network modelima opisani na [stranici o deep-learni
 - [11] [GBDT razjašnjen: kako rade LightGBM, XGBoost i CatBoost - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: poboljšanje performansi modela kombinovanjem prednosti - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Kako Deep Learning unapređuje Intrusion Detection Systems](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

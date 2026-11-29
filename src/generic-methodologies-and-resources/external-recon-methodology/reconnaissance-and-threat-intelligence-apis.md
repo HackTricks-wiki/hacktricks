@@ -159,4 +159,5 @@ Pretražite domen (registrar, datume registracije i isteka, name servere, IP adr
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [NMMapper Subdomain Finder](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API dokumentacija](https://netapi.com/help/api/)
+
 {{#include ../../banners/hacktricks-training.md}}

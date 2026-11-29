@@ -200,4 +200,5 @@ Napadači su zloupotrebljavali ephemeral tunneling, uključujući Cloudflare-ove
 - [22] [Pinggy - Jednostavni localhost tuneli](https://pinggy.io/)
 - [23] [Proofpoint - Akter pretnje zloupotrebljava Cloudflare Tunnels za isporuku RAT-ova](https://www.proofpoint.com/uk/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
 - [24] [Cloudflare dokumentacija - Rutiranje tunela i podržani protokoli](https://developers.cloudflare.com/tunnel/concepts/routing/)
+
 {{#include ../banners/hacktricks-training.md}}

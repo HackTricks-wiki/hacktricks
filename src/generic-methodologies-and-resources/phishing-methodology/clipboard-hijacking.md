@@ -306,4 +306,5 @@ Nedavna telemetrija Red Canary-ja pokazuje da stabilan indikator **nije jedna ko
 - [6] [Red Canary – Uvidi u obaveštajne podatke: februar 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – Uvidi u obaveštajne podatke: jun 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – Od zvezdica do glasova: lažna reputacija podstiče kradljivca kripto-valuta iz clipboard-a](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

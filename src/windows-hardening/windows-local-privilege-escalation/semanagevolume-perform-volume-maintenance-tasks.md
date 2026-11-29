@@ -92,4 +92,5 @@ Ako možete da pročitate privatni ključ Enterprise CA-a iz skladišta mašinsk
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege korišćen za čitanje CA ključa → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` za fizičke diskove i volumene](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - Cryptography API: Next Generation i DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

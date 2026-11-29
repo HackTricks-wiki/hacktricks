@@ -51,4 +51,5 @@ Ako opsezi sadrže više vrednosti po deklaraciji, prvo ih razdvojte po zarezima
 - [2] [Irongeek: Unicode steganografija pomoću znakova nulte širine i homoglifâ](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (srednji nivo) — Deda Mrazova lista želja](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Debian priručnik: `stegsnow` steganografija pomoću belina](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

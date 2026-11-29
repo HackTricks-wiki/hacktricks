@@ -29,4 +29,5 @@ Ovo je površina za izvršavanje developerskih projekata, a ne instalacija VSIX 
 - [2] [Microsoft Learn - Integracija Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)
 - [3] [Microsoft Learn - MSBuild target-i](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets)
 - [4] [Microsoft Learn - Referenca za komandnu liniju MSBuild-a](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=visualstudio)
+
 {{#include ../banners/hacktricks-training.md}}

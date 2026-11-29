@@ -51,4 +51,5 @@ Za dešifrovanje TLS-a na aplikacionom sloju nakon oporavka Wi-Fi saobraćaja po
 - [3] [Korisnički vodič za Wireshark: Izrada izraza filtera za prikaz](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
 - [4] [Referenca filtera za prikaz u Wiresharku: IEEE 802.11 bežični LAN](https://www.wireshark.org/docs/dfref/w/wlan.html)
 - [5] [Korisnički vodič za Wireshark: Ključevi za dešifrovanje IEEE 802.11 WLAN-a](https://www.wireshark.org/docs/wsug_html_chunked/Ch80211Keys.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

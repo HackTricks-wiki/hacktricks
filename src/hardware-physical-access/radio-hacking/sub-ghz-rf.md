@@ -88,4 +88,5 @@ Tokom testiranja sistema rolling code sa dodatnom opremom, ugrađenog u automobi
 - [4] [Kako hakovati automobil — rekonstrukcija RollJam napada pomoću YARD Stick One / RTL-SDR](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [Izvorni kod za OpenSesame](https://github.com/samyk/opensesame)
 - [6] [FCC — obaveštenje o sprovođenju propisa: suzbijanje upotrebe ometača](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -1175,4 +1175,5 @@ Oba slučaja dovode do **povećanja površine napada** između šuma. Napadač b
 - [25] [Microsoft – Događaj 4768: Zatražena je Kerberos autentifikaciona karta](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – Događaj 4769: Zatražena je Kerberos karta za uslugu](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – Komplet alata za iskorišćavanje AD CS-a pomoću PowerShell-a](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

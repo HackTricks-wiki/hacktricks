@@ -599,4 +599,5 @@ Koristite `dbusmap --enable-probes` ili ručni `busctl call` da potvrdite da li 
 - [5] [taviso/dbusmap – „Nmap za D-Bus“](https://github.com/taviso/dbusmap)
 - [6] [initstring/uptux](https://github.com/initstring/uptux)
 - [7] [dbus.freedesktop.org – D-Bus dokumentacija](http://dbus.freedesktop.org/doc/dbus-specification.html)
+
 {{#include ../../banners/hacktricks-training.md}}

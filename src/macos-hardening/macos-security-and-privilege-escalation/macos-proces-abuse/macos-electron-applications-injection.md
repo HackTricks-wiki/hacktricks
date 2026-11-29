@@ -510,4 +510,5 @@ Loki je osmišljen za backdoor-ovanje Electron aplikacija tako što zamenjuje nj
 - [8] [HackerOne prijava #1274695 - Zloupotreba Electron debagovanja za preuzimanje proizvoljnih fajlova](https://hackerone.com/reports/1274695)
 - [9] [Ruke u tegli s kolačićima: izvlačenje kolačića pomoću Chromium Remote Debugger porta - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Otklanjanje grešaka pri neuspelom izvlačenju kolačića pomoću Chromium Remote Debugger-a - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

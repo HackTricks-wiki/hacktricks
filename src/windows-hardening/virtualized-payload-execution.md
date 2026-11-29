@@ -99,4 +99,5 @@ Za analizu VMProtect 3.x pakovanja pogledajte [emulisano raspakivanje i popravku
 - [2] [Fox-IT: Red teaming u eri EDR-a — izbegavanje detekcije kroz virtuelizaciju malware-a](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian: Centurion — obezbedite sopstveno okruženje za izvršavanje](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian - Ulazak u WasmForge: kompajliranje Sliver-a u WebAssembly](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

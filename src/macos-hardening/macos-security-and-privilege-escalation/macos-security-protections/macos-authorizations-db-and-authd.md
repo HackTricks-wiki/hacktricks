@@ -88,4 +88,5 @@ Na izdanjima koja ga i dalje podržavaju, ovo koristi `/usr/libexec/security_aut
 - [3] [`security(1)` macOS stranica priručnika](https://keith.github.io/xcode-man-pages/security.1.html)
 - [4] [Apple - Daemons and Services Programming Guide: Kreiranje launchd poslova](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 - [5] [Apple open-source Security projekat - `authd`](https://github.com/apple-oss-distributions/Security/tree/main/OSX/authd)
+
 {{#include ../../../banners/hacktricks-training.md}}

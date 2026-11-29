@@ -98,4 +98,5 @@ Zbog ovih ograničenja, najbezbedniji pristup je da se **svaki proces pokreće n
 - [4] [Microsoft Learn – icacls](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls)
 - [5] [Chromium source – Default Windows sandbox integrity policy](https://github.com/chromium/chromium/blob/main/sandbox/policy/win/sandbox_win.cc#L212-L216)
 - [6] [Microsoft Learn – Well-known SIDs](https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids)
+
 {{#include ../../banners/hacktricks-training.md}}

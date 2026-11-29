@@ -265,4 +265,5 @@ U-Boot može da onemogući prekid pokretanja, zahteva sekvencu tastera specifič
 - [6] [Programski vodič za Rigol MSO5000](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — Konfigurisanje backend-a](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — Obnavljanje znanja o hardware hackingu, 2. deo](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -105,4 +105,5 @@ Koristite ove ponovljive nacrte za osmišljavanje simulacija koje se direktno ma
 
 - [1] [AADAPT(TM) okvir za sajber pretnje digitalnoj imovini (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [MITRE AADAPT okvir kao red-team putokaz (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

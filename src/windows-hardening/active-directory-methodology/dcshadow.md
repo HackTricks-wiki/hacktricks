@@ -100,4 +100,5 @@ U ovom slučaju potrebno je da izvršite **nekoliko izmena**, a ne samo jednu. U
 
 - [1] [TrustedSec - Avanture u ponašanju, izveštavanju i eksploataciji Primary Group](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [DCShadow vodič na sajtu ired.team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)
+
 {{#include ../../banners/hacktricks-training.md}}

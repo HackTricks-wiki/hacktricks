@@ -250,4 +250,5 @@ Ovo vam daje ponovo upotrebljiv Kerberos identitet za SPN-ove povezane sa tim gM
 - [15] [Beleške o izdanju FreeIPA 4.11.0](https://www.freeipa.org/release-notes/4-11-0.html)
 - [16] [Yama – Dokumentacija Linux kernela](https://docs.kernel.org/admin-guide/LSM/Yama.html)
 - [17] [klist – MIT Kerberos dokumentacija](https://web.mit.edu/kerberos/krb5-current/doc/user/user_commands/klist.html)
+
 {{#include ../../banners/hacktricks-training.md}}

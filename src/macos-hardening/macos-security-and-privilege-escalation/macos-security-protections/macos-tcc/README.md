@@ -817,4 +817,5 @@ macos-tcc-bypasses/
 - [9] [Ovlašćenje za kameru](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
 - [10] [Podešavanja korisnog sadržaja za upravljanje uređajima pomoću kontrole pravila za privatnost na Apple uređajima](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
 - [11] [Analiza upada u macOS od mamca do kompromitovanja](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

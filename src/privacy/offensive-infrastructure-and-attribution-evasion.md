@@ -314,4 +314,5 @@ Front задржава стабилан логички идентитет, до�
 - [15] [Unit 42 - Кампања Blinder Tunnel циља инфраструктуру Ирака](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: AI је направио преклапајуће слојеве. Жртве губе PIN-ове](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Трикови из прошлости примењени преко потписаних ChatGPT и Claude бинарних фајлова](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

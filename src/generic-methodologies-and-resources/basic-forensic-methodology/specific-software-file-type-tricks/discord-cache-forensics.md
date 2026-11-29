@@ -97,4 +97,5 @@ CLI definiše ove opcije i nazive izlaznih datoteka:<sup>[[2]](#references)</sup
 - [5] [Keš diska](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Discord kao C2 i keširani dokazi koji ostaju](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord Webhooks – izvršavanje Webhooka](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

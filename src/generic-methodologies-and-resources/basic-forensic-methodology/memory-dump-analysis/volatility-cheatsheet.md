@@ -758,4 +758,5 @@ Na sistemima zasnovanim na BIOS-u, MBR u sektoru 0 sadrži glavni boot kod i par
 - [7] [Opcije komandne linije za Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Uputstvo - Volatility plugins i analiza malware-a](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [Volatility 3 README](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

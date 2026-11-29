@@ -129,4 +129,5 @@ FIM kontejnera često ne registruje stvarnu putanju upisa. Kod Docker `overlay2`
 - [9] [Napredna Wazuh FIM podešavanja](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [io_uring Rootkit zaobilaženja Linux security alata (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Pristup imenima fajlova: sinhrone, asinhrone, mapirane i truncation putanje (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

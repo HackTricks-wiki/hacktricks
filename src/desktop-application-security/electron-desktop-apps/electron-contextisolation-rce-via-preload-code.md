@@ -91,4 +91,5 @@ Konkretno, argument se zamenjuje uticajem na putanje za razrešavanje komande i 
 - [2] [RCE u Discord desktop aplikaciji](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Izolacija konteksta](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [`node-cross-spawn`: revizija parsera i tačne putanje korišćene u lancu (redovi 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

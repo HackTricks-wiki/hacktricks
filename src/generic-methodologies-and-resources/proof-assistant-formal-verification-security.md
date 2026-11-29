@@ -66,4 +66,5 @@ Razlikujte slojeve prilikom trijaže nalaza:<sup>[[3]](#references)</sup>
 - [2] [Ispravka neusaglašenosti modela i okruženja izvršavanja za `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Referenca za jezik Lean: Validacija Lean dokaza](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [„Dokaz“ Fermatove poslednje teoreme koji staje na margini](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

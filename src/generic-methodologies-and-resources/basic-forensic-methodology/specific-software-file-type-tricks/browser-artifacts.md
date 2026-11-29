@@ -166,4 +166,5 @@ Ove putanje i komande ključne su za pristup podacima o pregledanju koje čuvaju
 - [1] [Forenzika veb-pregledača: vodič za forenzičku analizu veb-pregledača](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Reagovanje na incidente u macOS-u | Deo 3: manipulacija sistemom](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Reagovanje na incidente u OS X-u: skriptovanje i analiza, Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

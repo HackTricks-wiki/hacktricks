@@ -387,4 +387,5 @@ Sandbox takođe ima user daemon koji radi u pozadini, izlaže XPC Mach servis `c
 - [6] [Izlazak iz Mac sandbox-a](https://lapcatsoftware.com/articles/sandbox-escape.html)
 - [7] [Izlazak iz Office365 MacOS sandbox-a](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [8] [HITBGSEC 2016 SG - Apple Sandbox: dublje u živo blato - Jonathan Levin](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s)
+
 {{#include ../../../../banners/hacktricks-training.md}}

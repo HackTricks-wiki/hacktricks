@@ -192,4 +192,5 @@ Opcioni kube-controller-manager `selinux-warning-controller` detektuje Pod-ove k
 - [2] [Kubernetes: Konfigurisanje Security Context-a za Pod ili Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [3] [Podman run dokumentacija: SELinux oznake i ponovno označavanje volume-a](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 - [4] [Kubernetes v1.37 izdanje: SELinuxMount i SELinuxChangePolicy](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

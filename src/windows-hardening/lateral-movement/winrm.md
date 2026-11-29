@@ -253,4 +253,5 @@ Za ograničenja pri višestrukim hopovima nakon uspostavljanja prve WinRM sesije
 - [1] [Microsoft: Bezbednosna razmatranja za JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)
 - [3] [Microsoft: Greška `0x80090322` pri povezivanju PowerShell-a sa udaljenim serverom preko WinRM-a](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 {{#include ../../banners/hacktricks-training.md}}

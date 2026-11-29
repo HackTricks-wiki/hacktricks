@@ -2715,4 +2715,5 @@ Posmatranje samo za čitanje na macOS 26: `/Library/DirectoryServices/PlugIns` i
 - [58] [PEP 829 — Konfiguracione datoteke za pokretanje paketa](https://peps.python.org/pep-0829/)
 - [59] [Python 3.15 `site` dokumentacija — ulazne tačke pri pokretanju](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 i `.start` datoteke](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

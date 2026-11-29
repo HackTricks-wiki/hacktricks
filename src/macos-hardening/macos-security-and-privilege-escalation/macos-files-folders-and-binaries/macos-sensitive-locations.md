@@ -346,4 +346,5 @@ Ovo su obaveštenja koja korisnik treba da vidi na ekranu:
 - [4] [9to5Mac – Apple rešava pitanja privatnosti u vezi sa bazom Notification Center-a u macOS Sequoia-i](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/)
 - [5] [SRA Labs – Razbijanje lozinki u macOS-u](https://labs.sra.io/posts/macospasswordcracking)
 - [6] [Hashcat example hashes – macOS v10.8+ (PBKDF2-SHA512)](https://hashcat.net/wiki/doku.php?id=example_hashes)
+
 {{#include ../../../banners/hacktricks-training.md}}

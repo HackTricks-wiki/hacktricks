@@ -258,4 +258,5 @@ Ako test zaglavi periferiju, automatizujte po jedan izolovan slučaj pri svakom 
 - [3] [Microchip — Tehnički list za serijsku I²C EEPROM memoriju AT24C256C](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Ispitivanje crne kutije: bezbednosna analiza Xiaomi-jevog bezbednosnog čipa MJA1](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Kriptografski omotač MJA1 za Mijia BLE SDK](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

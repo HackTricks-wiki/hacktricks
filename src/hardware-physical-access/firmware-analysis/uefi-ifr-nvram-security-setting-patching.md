@@ -80,4 +80,5 @@ Ne verujte meniju firmvera kao potvrdi. Proverite **System Information (`msinfo3
 - [7] [UEFITool - Pregledač i parser UEFI firmware image-a](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - Ekstrakcija UEFI IFR-a u tekst čitljiv ljudima](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [flashrom manual - Programatori i operacije čitanja/pisanja](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

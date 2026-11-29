@@ -76,4 +76,5 @@ Stariji firmware za Flipper i kompatibilne EMV kartice mogli su da otkriju više
 
 - [1] [Uvod u RFID protokole uz Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Dokumentacija za Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

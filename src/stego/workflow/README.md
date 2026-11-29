@@ -172,4 +172,5 @@ Za šire zbirke steganografskih alata i resurse za specifične tehnike pogledajt
 - [5] [dCode — Binarna slika](https://www.dcode.fr/binary-image)
 - [6] [Branah — Prevodilac za Brailleovo pismo](https://www.branah.com/braille-translator)
 - [7] [0xRick - Steganografski resursi](https://0xrick.github.io/lists/stego/)
+
 {{#include ../../banners/hacktricks-training.md}}

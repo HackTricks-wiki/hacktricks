@@ -166,5 +166,6 @@ Dobri početni izvori:
 - [1] [Trail of Bits - Faktorisanje RSA ključeva sa „kratkim rukavima“ pomoću polinoma](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [badkeys samostalni alat](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

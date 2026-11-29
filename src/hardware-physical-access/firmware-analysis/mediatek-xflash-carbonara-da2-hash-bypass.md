@@ -56,4 +56,5 @@ MediaTek je patch-ovao Carbonara; novija ranjivost, **heapb8**, cilja DA2 USB fi
 - [2] [Dokumentacija Carbonara exploit-a](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)
 - [3] [Izvorni kod Penumbra Carbonara exploit-a](https://github.com/shomykohai/penumbra/blob/main/core/src/exploit/carbonara.rs)
 - [4] [heapb8: exploitation patch-ovanih V6 Download Agents](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/)
+
 {{#include ../../banners/hacktricks-training.md}}

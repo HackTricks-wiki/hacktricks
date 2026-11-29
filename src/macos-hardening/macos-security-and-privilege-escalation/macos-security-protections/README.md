@@ -136,4 +136,5 @@ T
 - [1] [OBTS v6.0: „Razjašnjavanje (i zaobilaženje) upravljanja macOS pozadinskim zadacima“ - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Novi (Developer) alat: „DumpBTM“ - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
 - [3] [Upravljanje login item-ima i pozadinskim zadacima na Mac-u - Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

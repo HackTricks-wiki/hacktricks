@@ -37,4 +37,5 @@ Tretirajte serijski broj kao identifikator, a ne kao autentifikator: potvrdite u
 - [1] [MacRumors - Apple započinje prelazak na nasumične serijske brojeve](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Pronađite naziv modela i serijski broj svog Mac računara](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Dekodirajte značenje Apple serijskog broja](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

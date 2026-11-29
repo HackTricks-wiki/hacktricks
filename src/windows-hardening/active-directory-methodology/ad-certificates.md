@@ -232,4 +232,5 @@ Procenu ESC11 obavite na hostu na kom radi CA, a koji može biti server član do
 - [5] [Šta je SSL/TLS autentifikacija klijenta i kako funkcioniše?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
+
 {{#include ../../banners/hacktricks-training.md}}

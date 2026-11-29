@@ -71,4 +71,5 @@ LiME može umesto toga da upisuje u prostor za skladištenje na uređaju pomoću
 - [4] [Android Developers - Ograničenje ADB backup-a u Androidu 12](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions)
 - [5] [504ensicsLabs - Linux Memory Extractor (LiME)](https://github.com/504ensicsLabs/LiME)
 - [6] [Android Backup Extractor](https://sourceforge.net/projects/adbextractor/)
+
 {{#include ../../banners/hacktricks-training.md}}

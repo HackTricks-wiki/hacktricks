@@ -15,4 +15,5 @@ Ovaj skup alata naglašava svestranost potrebnu u CTF izazovima, gde učesnici m
 ## References
 
 - [1] [Analiza video i audio datoteka – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
+
 {{#include ../../../banners/hacktricks-training.md}}

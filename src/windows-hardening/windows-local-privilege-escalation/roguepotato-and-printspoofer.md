@@ -250,4 +250,5 @@ Pošto dolazi uz dodatne binarne fajlove, očekujte više AV/EDR upozorenja; kad
 - [13] [BeichenDream/PrintNotifyPotato](https://github.com/BeichenDream/PrintNotifyPotato)
 - [14] [Check Point Research – Unutar Ink Dragon-a: otkrivanje relay mreže i načina rada prikrivene ofanzivne operacije](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
 - [15] [DeadPotato – prerada GodPotato-a sa ugrađenim post-ex modulima](https://github.com/lypd0/DeadPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

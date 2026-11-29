@@ -72,4 +72,5 @@ Možete da napravite skriptu za **fuzz testiranje čitača tagova**: kopirajte p
 - [3] [NXP izjava o Crypto1 u MIFARE Classic karticama](https://www.mifare.net/en/products/chip-card-ics/mifare-classic/security-statement-on-crypto1-implementations/)
 - [4] [Iskorišćavanje ranjivosti NFC kartice u KioSoft Stored Value sistemu (SEC Consult)](https://sec-consult.com/vulnerability-lab/advisory/nfc-card-vulnerability-exploitation-leading-to-free-top-up-kiosoft-payment-solution/)
 - [5] [RRG/Iceman Proxmark3 — instalacija za Linux](https://github.com/RfidResearchGroup/proxmark3/blob/master/doc/md/Installation_Instructions/Linux-Installation-Instructions.md)
+
 {{#include ../../banners/hacktricks-training.md}}

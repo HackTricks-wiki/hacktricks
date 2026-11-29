@@ -434,4 +434,5 @@ Jedan zadatak u pozadini, jedan zaustavljen, a poslednja komanda nije ispravno z
 - [9] [Vim dokumentacija - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath i automatsko učitavanje PowerShell modula](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [Podešavanja za otklanjanje grešaka i profilisanje u .NET-u (promenljive profilera `CORECLR_`/`DOTNET_`/`COR_`)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

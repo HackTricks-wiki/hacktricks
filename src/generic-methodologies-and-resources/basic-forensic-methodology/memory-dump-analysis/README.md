@@ -38,4 +38,5 @@ Trebalo bi da ga **otvorite** pomoću alata **IDA** ili **Radare** kako biste ga
 - [2] [Upotreba alata Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Minidump fajlovi](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Korišćenje dump fajlova u Visual Studio debugger-u](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

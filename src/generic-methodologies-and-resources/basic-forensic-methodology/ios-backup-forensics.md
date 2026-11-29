@@ -160,4 +160,5 @@ Detekcije obuhvaćene strukturnim pravilima uključuju:<sup>[[1]](#references)[[
 - [8] [O encrypted backups na vašem iPhone-u, iPad-u ili iPod touch-u (Apple Support)](https://support.apple.com/en-ie/108353)
 - [9] [iOS WhatsApp Forensics pomoću Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [ElegantBouncer WhatsApp scanner i path resolver](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -278,4 +278,5 @@ Dajte prioritet servisima koji su dostupni samo lokalno, rade pod privilegovanij
 - [26] [CWE-78: Nepravilna neutralizacija specijalnih elemenata korišćenih u OS komandi](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Obaveštenje održavaoca aiohttp-a: prolazak kroz direktorijume u statičkoj ruti uz follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — Jupyter token izložen preko systemd-a i argumenata procesa](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -57,4 +57,5 @@ End Function
 - [4] [Čitanje i upisivanje binarne datoteke u VBScript (Stack Overflow)](https://stackoverflow.com/questions/6060529/read-and-write-binary-file-in-vbscript/6087783)
 - [5] [Metod CreateTextFile (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/createtextfile-method)
 - [6] [Objekat TextStream (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/textstream-object)
+
 {{#include ../../../banners/hacktricks-training.md}}

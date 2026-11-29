@@ -71,4 +71,5 @@ Content-Type: application/json
 - [5] [AWS — Kako funkcioniše Instance Metadata Service Version 2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-v2-how-it-works.html)
 - [6] [LiteLLM savetodavno obaveštenje — endpoint za neograničenu konfiguraciju proxy-ja](https://github.com/advisories/GHSA-53mr-6c8q-9789)
 - [7] [Implementacija prosleđivanja pass-through zaglavlja u LiteLLM-u](https://github.com/BerriAI/litellm/blob/v1.84.0/litellm/passthrough/utils.py)
+
 {{#include ../banners/hacktricks-training.md}}

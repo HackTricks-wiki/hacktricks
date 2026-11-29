@@ -126,4 +126,5 @@ Maskirane putanje су обично присутне подразумевано.
 - [4] [runc bezbednosno obaveštenje: utrka u izvoru mount-a za maskiranu putanju](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [5] [Priručnik za findmnt(8)](https://man7.org/linux/man-pages/man8/findmnt.8.html)
 - [6] [Priručnik za keyrings(7)](https://man7.org/linux/man-pages/man7/keyrings.7.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

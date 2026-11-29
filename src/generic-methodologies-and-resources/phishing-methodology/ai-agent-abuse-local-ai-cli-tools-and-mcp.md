@@ -160,4 +160,5 @@ Ako angažman počinje od dostupne udaljene MCP krajnje tačke, koristite [tok r
 - [5] [Ranjivost OpenAI Codex CLI-ja: Command Injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Šta kampanja Miasma otkriva o novom modelu pretnji u lancu snabdevanja i crnom tržištu akreditivnih podataka programera](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: zlonamerni npm paketi, LLM i MCP presretanje](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

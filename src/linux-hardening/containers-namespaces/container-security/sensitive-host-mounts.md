@@ -415,4 +415,5 @@ Isti čvor je izložio `core_pattern`, `modprobe`, `binfmt_misc/register`, `kall
 
 - [1] [Lokalne datoteke i putanje koje koristi Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Kontejner cilium-agent može da pristupi hostu preko `hostPath` mount-a](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

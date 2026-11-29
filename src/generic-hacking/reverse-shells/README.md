@@ -47,4 +47,5 @@ Nekoliko veb i komandnolinijskih alata može da generiše bind i reverse shell p
 - [8] [Reverse Shell Generator](https://weibell.github.io/reverse-shell-generator/)
 - [9] [revshellgen - Generator reverse shell-ova napisan u Python-u 3](https://github.com/t0thkr1s/revshellgen)
 - [10] [rsg (ReverShellGenerator) - Alat za generisanje različitih načina za pokretanje reverse shell-a](https://github.com/mthbernardes/rsg)
+
 {{#include ../../banners/hacktricks-training.md}}

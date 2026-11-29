@@ -116,4 +116,5 @@ Ovaj put zavisi od engine-a i verzije i zahteva RE. Pogledajte reference za deta
 - [4] [Exploiting Lua 5.1 bytecode (gist sa verifier bypass-ima/beleškama)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Referentno uputstvo za Lua 5.1](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Referentno uputstvo za Lua 5.2](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

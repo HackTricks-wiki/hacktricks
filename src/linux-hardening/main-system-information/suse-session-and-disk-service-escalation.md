@@ -19,4 +19,5 @@ Za pasivni pregled proverite metapodatke UDisks servisa, pravilo `org.freedeskto
 - [1] [SUSE savet za CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [SUSE bezbednosno ažuriranje za pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)
 - [3] [SUSE savet za CVE-2025-6019](https://www.suse.com/security/cve/CVE-2025-6019.html)
+
 {{#include ../../banners/hacktricks-training.md}}

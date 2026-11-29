@@ -99,4 +99,5 @@ Najjači signal je neslaganje između slojeva, a ne jedno ime datoteke ili hash.
 - [8] [PE mapiranje u LocalStranger-у](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Kontekst kernel-а i syscall-a u LocalStranger-у](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Wrapper-i za IOCTL virtuelne memorije u LocalStranger-у](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

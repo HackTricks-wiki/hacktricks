@@ -65,4 +65,5 @@ Napadač je zatim postavio potpisani paket u `D:\DEV\MSIs` i sačekao da ga priv
 - [1] [Hack The Box - Ethereal: Kreiranje zlonamernog msi-ja i dobijanje root-a - 0xRick's Blog](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Kratak uvod: Kreiranje MSI instalera pomoću WiX-a - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))
 - [3] [Microsoft Learn — Prilagođene akcije sa odloženim izvršavanjem (`Impersonate`)](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-in-script-execution-options)
+
 {{#include ../../banners/hacktricks-training.md}}

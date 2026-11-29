@@ -185,4 +185,5 @@ Potreban vam je BSDL uređaja da biste znali redosled bitova u boundary registru
 - [4] [VoidStar Security — JTAG hakovanje pomoću Raspberry Pi-ja](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — enumeracija GPIO JTAG-a](https://github.com/gremwell/go-jtagenum)
 - [6] [OpenOCD korisnički vodič — konfiguracija debug adaptera](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

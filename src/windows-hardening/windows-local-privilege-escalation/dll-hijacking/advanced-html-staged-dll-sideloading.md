@@ -126,4 +126,5 @@ Pošto se Rclone često koristi za legitimne procese pravljenja rezervnih kopija
 - [5] [Hive Ransomware koristi novu IPfuscation tehniku za izbegavanje detekcije](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [Mogući sideloading sistemskih DLL-ova sa lokacija koje nisu sistemske](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [Začinjavanje pretnji putem e-pošte skrivenim tekstom](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

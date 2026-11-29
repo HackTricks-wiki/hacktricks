@@ -108,4 +108,5 @@ Ostale tabele u ovoj bazi podataka sadrže još zanimljivih informacija:
 - [4] [Slučaj NIST CFReDS o curenju podataka: odgovori o curenju](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Dropbox forenzika](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Artefakti korišćenja Google Drive-a u Windows-u](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

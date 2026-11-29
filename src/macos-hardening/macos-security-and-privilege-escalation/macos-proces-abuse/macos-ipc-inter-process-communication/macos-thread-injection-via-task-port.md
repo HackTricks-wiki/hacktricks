@@ -169,4 +169,5 @@ Distribuiranje vaše aplikacije **bez** entitlement-a `com.apple.security.get-ta
 - [1] [Zaobilaženje ograničenja platformskih binarnih datoteka pomoću task_threads() - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
 - [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)
 - [3] [ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE - Apple Developer Documentation](https://developer.apple.com/documentation/endpointsecurity/es_event_type_notify_remote_thread_create)
+
 {{#include ../../../../banners/hacktricks-training.md}}

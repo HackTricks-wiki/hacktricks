@@ -68,4 +68,5 @@ SageMath je često koristan za algebarske proračune, proračune s rešetkama, R
 
 - [1] [PyCryptodome dokumentacija - Instalacija](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath dokumentacija - Vodič za instalaciju](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

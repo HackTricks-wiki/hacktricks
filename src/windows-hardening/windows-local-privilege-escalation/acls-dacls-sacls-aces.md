@@ -149,4 +149,5 @@ Ukratko, ACL-ovi i ACE-ovi omogućavaju definisanje precizne kontrole pristupa, 
 
 - [1] [Kako sistem koristi ACL-ove - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL i ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)
+
 {{#include ../../banners/hacktricks-training.md}}

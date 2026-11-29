@@ -92,4 +92,5 @@ Blokirajte ovo, EDR-ovi.
 
 - [1] [DDexec: Tehnika za neprimetno pokretanje binarnih datoteka na Linuxu](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — stranica priručnika za Linux](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

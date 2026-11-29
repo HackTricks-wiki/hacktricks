@@ -165,4 +165,5 @@ Otkrivanje i mere za ublažavanje
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium: Onemogućavanje učitavanja nepotpisanog koda (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
 - [10] [Česta pitanja o bezbednosti Chrome-a: fizički lokalni napadi su van opsega](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+
 {{#include ../../banners/hacktricks-training.md}}

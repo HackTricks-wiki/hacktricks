@@ -122,4 +122,5 @@ Microsoft-ov Threat Modeling Tool je besplatan alat koji se preuzima i koristi z
 - [8] [PASTA modeliranje pretnji: Objašnjenje 7 faza](https://versprite.com/cybersecurity-listings/devsecops/pasta-threat-modeling/)
 - [9] [Trike v1 dokument metodologije](https://trike.sourceforge.net/papers/Trike_v1_Methodology_Document-draft.pdf)
 - [10] [Modeliranje pretnji: Pregled dostupnih metoda](https://www.sei.cmu.edu/documents/569/2018_019_001_524597.pdf)
+
 {{#include ../banners/hacktricks-training.md}}

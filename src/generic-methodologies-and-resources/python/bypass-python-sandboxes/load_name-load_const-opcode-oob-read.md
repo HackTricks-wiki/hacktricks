@@ -342,4 +342,5 @@ Dodatne ideje za ublažavanje
 - [3] [CPython 3.13.5 tuple-access makroi (`GETITEM`)](https://github.com/python/cpython/blob/v3.13.5/Python/ceval_macros.h#L133-L143)
 - [4] [Writeup izazova `awpcode` sa B01lers CTF 2024 (CygnusX)](https://github.com/b01lers/b01lers-ctf-2024-public/tree/main/misc/awpcode)
 - [5] [Python C API: Objekti koda](https://docs.python.org/3/c-api/code.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

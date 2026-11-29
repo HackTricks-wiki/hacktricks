@@ -123,4 +123,5 @@ Emulacija firmware-a: FIRMADYNE (https://github.com/firmadyne/firmadyne/) je pla
 ## References
 
 - [1] [OWASP vodič za testiranje bezbednosti veba](https://owasp.org/www-project-web-security-testing-guide/)
+
 {{#include ../banners/hacktricks-training.md}}

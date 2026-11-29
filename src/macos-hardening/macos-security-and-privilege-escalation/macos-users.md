@@ -37,4 +37,5 @@ macOS podržava i naloge aplikacija kod spoljnih provajdera. Daemon `accountsd` 
 
 - [1] [Apple Developer — korisni teret za upravljanje uređajem Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD dozvole i vlasništvo: administratorski i root nalozi](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

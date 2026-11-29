@@ -1119,4 +1119,5 @@ Isti izveštaj detaljno opisuje podrazumevane vrednosti, wildcard listenere, de�
 - [65] [Konfiguracija Yggdrasil-a: povezivanje sa peer-ovima](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Česta pitanja o Yggdrasil-u: anonimnost i peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: backdoor MythicRatatoskr sa podrškom za Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}
