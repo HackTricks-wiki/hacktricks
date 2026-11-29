@@ -276,7 +276,7 @@ Pas parameterisering (boek-ASIN, bladsyvenster, viewport) aan om by die leser se
 - In die aangehaalde toets van 920 bladsye is 361 unieke glyphs ooreenstemmend gevind (100%), met ’n gemiddelde SSIM van 0.9527.<sup>[[1]](#references)</sup>
 - Die bronverslag beskryf die gerekonstrueerde EPUB as byna ononderskeibaar van die oorspronklike.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Hoe ek Amazon se Kindle-webobfuskasie omgekeer het omdat hul toepassing swak was (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – SVG-na-PNG-renderder](https://cairosvg.org/)

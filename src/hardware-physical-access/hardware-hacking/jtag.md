@@ -177,7 +177,7 @@ Jy benodig die toestel se BSDL om die bitvolgorde van die boundary register te k
 - Moenie maklik toeganklike test pads aanlê nie; versteek test-vias, verwyder of plaas resistors om TAP te isoleer, en gebruik verbindings met ’n sleutel of pogo-pin-toebehore.
 - Debug-sluiting tydens aanskakeling: plaas die TAP agter vroeë ROM wat secure boot afdwing.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [OpenOCD-gebruikersgids – JTAG-opdragte en konfigurasie](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Espressif ESP32‑S3 JTAG-ontfouting (USB‑JTAG, OpenOCD-gebruik)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

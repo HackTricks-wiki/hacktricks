@@ -69,7 +69,7 @@ Anders as `PYTHONWARNINGS`/`PYTHONPATH` vereis dit dat die teiken werklik ’n `
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Inbraak met omgewingsveranderlikes - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — Werf-spesifieke konfigurasiehook](https://docs.python.org/3/library/site.html)

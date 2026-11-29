@@ -85,7 +85,7 @@ Gewoonlik probeer _execa_ "_nvidia-smi.exe_" uitvoer, wat in die `nvidiaSmiPath`
 
 Spesifiek word die argument verander deur die opdragresolusie- en argumentverwerkingspaaie in die historiese `cross-spawn`-ontleder te beïnvloed.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Electron: Misbruik van die gebrek aan konteksisolering - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [RCE in die Discord-rekenaartoepassing](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

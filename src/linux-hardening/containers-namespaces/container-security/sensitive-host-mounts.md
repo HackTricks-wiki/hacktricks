@@ -411,7 +411,7 @@ Die praktiese kettings op hierdie bladsy is teen ’n plaaslike Linux minikube-n
 
 Dieselfde node het `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` en `config.gz` blootgestel, maar nie `uevent_helper`, EFI-veranderlikes, termiese inskrywings of `sched_debug` nie. Vernietigende kernel-snellers is nie uitgevoer nie. Dit bevestig dat host-root-, `/var`-, kubelet-status-, sok- en host-verbruikerkettings herhaalbaar is, terwyl procfs-/sysfs-hulptegnieke afhanklik moet bly van die presiese kernel, mount-modus, loonvragpad en sneller.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Plaaslike lêers en paaie wat deur die Kubelet gebruik word](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Die cilium-agent-container kan via ’n `hostPath`-mount toegang tot die host kry](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

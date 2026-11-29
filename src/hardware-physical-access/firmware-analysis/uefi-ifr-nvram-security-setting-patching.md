@@ -69,7 +69,7 @@ Na 'n suksesvolle, build-versoenbare patch het die gebruik van Sticky Keys by di
 
 Moenie die firmware-kieslys as validering vertrou nie. Kontroleer **System Information (`msinfo32.exe`) → Kernel DMA Protection**, verifieer VBS afsonderlik, ondersoek of die bedryfstelsel 'n geldige DMAR-tabel ontvang het, en toets werklike DMA-bereikbaarheid. Windows rapporteer Kernel DMA Protection slegs wanneer die platform en firmware die vereiste IOMMU-konfigurasie ondersteun.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [DMAReaper - Deaktiveer Kernel DMA Protection deur 'n pre-boot DMAR-oorwriting](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Direct Memory Access-aanvalsagteware](https://github.com/ufrisk/pcileech)

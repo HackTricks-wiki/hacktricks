@@ -148,7 +148,7 @@ Deteksies wat deur strukturele reëls gedek word, sluit in:<sup>[[1]](#reference
 - Vals positiewe: strukturele heuristieke is konserwatief, maar kan seldsame misvormde dog onskadelike media merk.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [ELEGANTBOUNCER: Wanneer jy nie die samples kan kry nie, maar steeds die threat moet opspoor](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [ElegantBouncer-projek (GitHub)](https://github.com/msuiche/elegant-bouncer)

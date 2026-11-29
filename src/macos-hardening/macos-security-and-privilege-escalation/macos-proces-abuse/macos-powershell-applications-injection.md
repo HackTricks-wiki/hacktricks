@@ -71,7 +71,7 @@ macos-.net-applications-injection.md
 
 Op Windows ignoreer die instelling van die omgewingsveranderlike **`$Env:PSExecutionPolicyPreference`** (byvoorbeeld na `Bypass` of `Unrestricted`) die effektiewe Execution Policy vir daardie proses — dit is presies wat `Set-ExecutionPolicy -Scope Process` skryf. Dit is nie op sigself code execution nie, maar dit verwyder die "unsigned scripts are blocked"-beskermingsmaatreël, wat dikwels die ontbrekende skakel is om een van die primitives hierbo (a planted profile / module) werklik te laat loop. Execution Policy is slegs vir Windows en was nooit 'n security boundary nie.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [PowerShell environment variables and XDG paths](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [PowerShell profiles](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

@@ -357,7 +357,7 @@ Voeg `--grep 'Invalid user' --case-sensitive` of `-k` (slegs kernboodskappe) by 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [eBPFmon: ’n Nuwe hulpmiddel om eBPF-toepassings te verken en daarmee te werk](https://redcanary.com/blog/linux-security/ebpfmon/)
 - [2] [Hoe om die journalctl-opdrag te gebruik om Linux-logboeke te bekyk](https://www.hostinger.com/tutorials/journalctl-command)

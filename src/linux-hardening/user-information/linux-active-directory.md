@@ -231,7 +231,7 @@ Dit gee jou ’n herbruikbare Kerberos-identiteit vir die SPNs wat aan daardie g
 ../../windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Kerberos (II): Hoe om Kerberos aan te val?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Toegang tot AD met ’n bestuurde diensrekening – Integrasie van RHEL-stelsels direk met Active Directory](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/integrating_rhel_systems_directly_with_windows_active_directory/assembly_accessing-ad-with-a-managed-service-account_integrating-rhel-systems-directly-with-active-directory)

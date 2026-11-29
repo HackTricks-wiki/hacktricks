@@ -28,7 +28,7 @@ Om 'n Automation-toestemming aan sy sender en ontvanger te koppel, sien [TCC App
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Apple-ontwikkelaardokumentasie - Apple Event Manager](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Apple-ontwikkelaardokumentasie - Tydelike uitsonderingstoestemmings vir App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

@@ -81,7 +81,7 @@ Op vrystellings wat dit steeds ondersteun, gebruik dit `/usr/libexec/security_au
 
 <figure><img src="../../../images/image (10).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [authenticate-admin-nonshared - Oorsig van die macOS Authorization Right](https://www.dssw.co.uk/reference/authorization-rights/authenticate-admin-nonshared/)
 - [2] [Apple Authorization Services Programming Guide (argief)](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/)

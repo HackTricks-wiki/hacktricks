@@ -72,7 +72,7 @@ As Flipper Zero nie die kaarttipe uit die laevlakdata kan bepaal nie, kan jy in 
 
 Ouer Flipper-firmware en versoenbare EMV-kaarte kon meer as die UID blootlê, moontlik insluitend die PAN, vervaldatum, kaarthouer se naam of transaksielogboek, indien die kaart daardie rekords beskikbaar gestel het. Beskikbaarheid wissel na gelang van die kaart, toepassing en firmware. Die CVV van die magnetiese streep wat op die kaart gedruk is, word nie op hierdie manier blootgelê nie, en die lees van hierdie rekords kloon nie die kriptografiese transaksievermoë wat nodig is om ’n kontaklose betaling te maak nie.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Verkenning van RFID-protokolle met Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero-dokumentasie - NFC](https://docs.flipper.net/zero/nfc)

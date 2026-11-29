@@ -54,7 +54,7 @@ Voer dieselfde `fetch("file:///etc/hosts")` in die topvlakdokument en in die wor
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [EMBRACE: Tegniese oorsig van ingebedde blaaiers in AI-assistente vir rekenaars](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Vyf AI-assistente met ingebedde blaaiers gehack](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

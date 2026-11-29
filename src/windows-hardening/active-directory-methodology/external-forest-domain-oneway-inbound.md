@@ -140,7 +140,7 @@ Dit werk slegs wanneer **SelectiveAuthentication gedeaktiveer is** en **SID filt
 
 PAC signature validation-opdaterings vir **CVE-2024-26248**/**CVE-2024-29056** voeg signing enforcement op inter-forest tickets by. In **Compatibility mode** kan forged inter-realm PAC/SIDHistory/S4U-paaie steeds op ongepatchte DCs werk. In **Enforcement mode** word unsigned of gemanipuleerde PAC-data wat ’n forest trust kruis, verwerp tensy jy ook die target forest trust key besit. Registry overrides (`PacSignatureValidationLevel`, `CrossDomainFilteringLevel`) kan dit verswak solank hulle beskikbaar bly.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft KB5037754 – PAC validation-veranderinge vir CVE-2024-26248 & CVE-2024-29056](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [MS-PAC-spesifikasie – besonderhede oor SID filtering & claims transformation](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

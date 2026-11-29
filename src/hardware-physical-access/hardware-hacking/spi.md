@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Die resultaat bly ’n beperkte waarneming, nie ’n volledige chip-dump nie.<sup>[[5]](#references)[[6]](#references)</sup> Om skryfbewerkings afsonderlik te inspekteer, korreleer `0x06`-skryfaktivering, `0x05`-statuspeilings, uitvee-opkodes en `0x02`-bladsyprogrammeeropdragte. Bladsyprogrammeerdata volg die adres op MOSI en word nie by leesalleen-rekonstruksie ingesluit nie.<sup>[[5]](#references)</sup> Ontleed die resulterende beeld met [firmware analysis](../firmware-analysis/) en behou terselfdertyd die leesdekkingsinligting.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Analog Devices — Inleiding tot die SPI-koppelvlak](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [flashrom-handleiding — CH341A SPI-programmeerder en lees-/skryfopsies](https://flashrom.org/classic_cli_manpage.html)

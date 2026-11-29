@@ -106,7 +106,7 @@ Die vorige konsep het ook beweer: ’n **500 MHz–3 GHz** EM-opstelling wat ’
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [ChipWhisperer-dokumentasie](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Hertzbleed-aanvalartikel](https://www.hertzbleed.com/)

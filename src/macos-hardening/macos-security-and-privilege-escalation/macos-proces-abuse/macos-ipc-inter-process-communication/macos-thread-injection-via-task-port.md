@@ -164,7 +164,7 @@ Die verspreiding van jou toepassing **sonder** die `com.apple.security.get-task-
 
 > Dit is nuttig om die bronkode van hierdie projekte te lees om API-veranderinge wat in macOS 13/14 ingestel is, te verstaan en versoenbaarheid oor Intel ↔ Apple Silicon heen te behou.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Om platform binary restrictions met task_threads() te omseil - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
 - [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)

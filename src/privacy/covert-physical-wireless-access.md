@@ -148,7 +148,7 @@ Wanneer ’n skynbaar plaaslike bron verdag is, stel een tydlyn saam:
 6. bewaar die verdagte toestel en die vlugtige netwerktoestand; moenie dit blindelings af- en aanskakel nie;
 7. bepaal of die oënskynlike bron infrastruktuur is wat deur die akteur beheer word, of ’n ander slagoffer.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Volexity — Die Nearest Neighbor-aanval: Hoe ’n Russiese APT nabygeleë Wi-Fi-netwerke bewapen het](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla: APT-beheer en -beheer in die lug](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` is **nie veilig nie**; moenie ooit aanvallerbeheerde grepe unpickle nie.
 - Vir meer gevorderde offensiewe truuks, kyk na [Omseiling van Python-sandboxes](bypass-python-sandboxes/README.md), [Python-interne leesgadgets](python-internal-read-gadgets.md) en [Python-deserialiserings](../../pentesting-web/deserialization/README.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Python tarfile-dokumentasie](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – Filter vir tarfile.extractall()](https://peps.python.org/pep-0706/)

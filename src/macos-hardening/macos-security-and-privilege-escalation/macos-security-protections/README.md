@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: As die **proses wat die persistence geskep het onmiddellik daarna afsluit**, probeer die daemon om **inligting** daaroor te **verkry**, **faal**, en **kan dit nie die gebeurtenis stuur** wat aandui dat ’n nuwe item voortduur nie.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [OBTS v6.0: "Ontmystifisering (en omseiling) van macOS se agtergrondtaakbestuur" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Nuwe (Developer)-nutsding: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

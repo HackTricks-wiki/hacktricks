@@ -341,7 +341,7 @@ Unit 42 het basiese YARA vir beacons (C/C++ en Go) en loader-API-hashing-konstan
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [AdaptixC2: ’n Nuwe oopbronraamwerk wat in werklike aanvalle gebruik word (Unit 42)](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [AdaptixC2 GitHub](https://github.com/Adaptix-Framework/AdaptixC2)

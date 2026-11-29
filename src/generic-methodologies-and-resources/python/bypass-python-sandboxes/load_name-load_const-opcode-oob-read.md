@@ -335,7 +335,7 @@ Bykomende mitigation-idees
 - Moenie arbitrêre `CodeType.replace(...)` op onbetroubare invoer toelaat nie, of voeg streng strukturele kontroles by die resulterende code object.
 - Oorweeg dit om onbetroubare code in ’n aparte proses met OS-vlak-sandboxing (seccomp, job objects, containers) uit te voer, eerder as om op CPython-semantiek staat te maak.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Splitline se HITCON CTF 2022 writeup "V O I D" (oorsprong van hierdie tegniek en die exploit chain op hoë vlak)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Python 3.13 `dis`-dokumentasie (bytecode-indekse, packed name operands en inline caches)](https://docs.python.org/3.13/library/dis.html)

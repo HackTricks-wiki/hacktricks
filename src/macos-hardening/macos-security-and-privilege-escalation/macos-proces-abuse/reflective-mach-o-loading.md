@@ -40,7 +40,7 @@ Die PoC maak staat op interne gedrag van die Objective-C-runtime en ondersteun n
 
 In die outeur se toetse verskyn ’n beeld wat reflektief gelaai is nie in `dyld_all_image_infos` nie. Die anonieme uitvoerbare memory mappings kan eerder as naamlose `dylib`-streke in `vmmap` verskyn; gemonsterde stapelrame kan as `<unknown binary>` vertoon word. Dit is leidrade vir inspeksie, nie ’n betroubare manier om dit aan hierdie laaier toe te skryf nie. Toegang tot ’n ander proses se taak-inligting word deur entitlements beperk. Sien [macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md) vir beperkings op prosestoegang.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [LLVM JIT, Objective-C en Swift op macOS: kennisversameling](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [Herstel van Reflective Code Loading op macOS (Deel I)](https://objective-see.org/blog/blog_0x7C.html)

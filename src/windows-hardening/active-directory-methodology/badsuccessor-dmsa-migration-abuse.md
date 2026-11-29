@@ -101,7 +101,7 @@ Korrelasie van `4662` (kenmerkwysiging), `4741` (skepping van 'n rekenaar-/diens
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [BadSuccessor: Misbruik van dMSA om voorregte in Active Directory te verhoog – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – Wanneer goeie rekeninge sleg raak: Uitbuiting van gedelegeerde bestuurde diensrekeninge](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

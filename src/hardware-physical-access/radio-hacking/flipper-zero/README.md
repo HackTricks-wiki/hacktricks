@@ -15,7 +15,7 @@ Flipper Zero is â€™n draagbare hardeware-multigereedskap wat die volgende vermoÃ
 
 Sien die Awesome Flipper Zero-versameling vir firmware, toepassings, databasisse en ander hulpbronne wat deur die gemeenskap onderhou word.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Flipper Zero - Amptelike produktoorsig](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

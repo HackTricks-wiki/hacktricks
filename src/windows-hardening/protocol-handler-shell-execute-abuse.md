@@ -41,7 +41,7 @@ Windows-toepassings wat Markdown of HTML weergee, kan geklikte teikens aan `Shel
 ```
 - Die verskafferoplossing wat deur ZDI beskryf word, beperk aanvaarde teikens tot plaaslike lêers en HTTP(S). Brei opsporing uit na ander geïnstalleerde protocol handlers soos nodig, aangesien die geregistreerde aanvaloppervlak van stelsel tot stelsel verskil.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 - [1] [CVE-2026-20841: Arbitrêre kode-uitvoering in Windows Notepad](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

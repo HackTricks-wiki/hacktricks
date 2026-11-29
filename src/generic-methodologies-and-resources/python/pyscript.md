@@ -226,7 +226,7 @@ Gebruik `display()` vir onvertroude invoer en moenie onvertroude stringe aan `HT
 * **Verbied gebruiker-verskafte `<py-script>` / `<script type="py">`-tags** – sanitiseer HTML op die bediener voordat dit aan ander gebruikers teruggestuur word.
 * **Isoleer workers** – indien jy nie sinchrone toegang tot die DOM vanaf workers benodig nie, aktiveer die `sync_main_only`-flag om `SharedArrayBuffer` en die gepaardgaande CORS-headervereistes te vermy.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [PyScript Built-ins-dokumentasie – `display` & `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

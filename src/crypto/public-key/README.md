@@ -62,7 +62,7 @@ Private-sleutel-validering verskil van handtekeningverifikasie. In die gerapport
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [SageMath](https://www.sagemath.org/)
 - [2] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)

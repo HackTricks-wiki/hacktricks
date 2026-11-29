@@ -322,7 +322,7 @@ echo -e "\n[*] iCloud-entitled binaries:"
 sqlite3 /tmp/executables.db "
 SELECT path FROM executables WHERE iCloudAccs = 1;" 2>/dev/null
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Apple-ontwikkelaar — Keychain Services](https://developer.apple.com/documentation/security/keychain_services)
 - [2] [Apple-ontwikkelaar — TCC](https://developer.apple.com/documentation/security/protecting-the-user-s-privacy)

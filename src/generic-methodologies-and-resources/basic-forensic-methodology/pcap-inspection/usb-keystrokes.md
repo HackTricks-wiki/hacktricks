@@ -153,7 +153,7 @@ Voer dit met die gewone heksadesimale reëls wat vroeër uitgevoer is om onmidde
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [HackIT CTF 2017-verslag: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [Ontleding van USB-sleutelbordpakkievaslegging](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

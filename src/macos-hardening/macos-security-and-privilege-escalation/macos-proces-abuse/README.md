@@ -357,7 +357,7 @@ Let daarop dat jy **dieselfde uid** moet hê as die gebruiker wat die proses uit
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Shield — oopbron-macOS-opsporing van proses-injection (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — EndpointSecurity-raamwerk](https://developer.apple.com/documentation/endpointsecurity)

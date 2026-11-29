@@ -142,6 +142,6 @@ Gaan `/etc/motioneye/motioneye.conf` na vir `conf_path`, en hersien dan `motion.
 
 ’n Gestoorde geheim is slegs nuttig vir plaaslike eskalasie as die huidige API-identiteit dit kan herwin en ’n afsonderlike rekening met hoër voorregte die herwonne geloofsbrief aanvaar. ’n Geënkripteerde plaaslike blob vereis ook leestoegang tot die lêer, die ooreenstemmende bruikbare KMS-sleutel en algoritme, en effektiewe dekriptoegang. Vir ’n [asimmetriese KMS-sleutel](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html) moet die dekripteerversoek die algoritme spesifiseer wat gebruik is om die blob te enkripteer. Beperk outomatiese gasheerinventarisering tot bewyse oor prosesse, luisteraars, konfigurasiepaaie en lêertoestemmings; moenie tydens roetine-inventarisering geheime waardes of gedekripteerde gewone teks aanvra of druk nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [VulnCheck - CWP2Shell: Die aanmeldbladsy wat nooit nee sê nie](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

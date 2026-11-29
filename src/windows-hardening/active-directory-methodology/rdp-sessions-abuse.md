@@ -162,7 +162,7 @@ Sien die AD CS-bladsye vir verdere misbruik:
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [SensePost - Van plat netwerke tot afgeslote domeine met tiering-modelle](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – `mstsc`-opsies vir skadu-sessies](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

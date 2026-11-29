@@ -39,7 +39,7 @@ Vir Office-dokumente wat met ’n wagwoord geënkripteer is, sien die [grammatik
 
 Vir Revit RFA-lêers wat OLE/CFBF gebruik, sien [ECC-herberekening, beheerde gzip en deserializer-uitbuiting](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md); dié parser-uitbuitingswerkvloei is apart van Office-dokumenttriage.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Dokumentasie oor OLE Compound File (CFBF)](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Veldgids vir Forensics CTF](https://trailofbits.github.io/ctf/forensics/)

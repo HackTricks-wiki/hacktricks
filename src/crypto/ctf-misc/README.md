@@ -30,7 +30,7 @@ As ’n uitdaging esoteriese-taalbron aanvaar en dit in ’n **pasgemaakte inter
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Esolang, die esoteriese programmeertale-wiki](https://esolangs.org/wiki/Main_Page)
 - [2] [WolvCTF 2024 Befuddled1-oorspronklike writeup](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

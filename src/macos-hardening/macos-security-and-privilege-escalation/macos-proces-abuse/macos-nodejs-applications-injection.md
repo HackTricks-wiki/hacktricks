@@ -81,7 +81,7 @@ Bevestig altyd die presiese runtime en weergawe, aangesien die aanvaarbare flags
 - Behandel die vermoë om 'n target se environment te stel (config injection, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, CI variables, Lambda/container config) as equivalent aan code execution in enige Node process wat dit launch.
 - Monitor process exec vir hierdie variables op dieselfde manier as wat [Shield](https://github.com/theevilbit/Shield) waarskuwings oor `ELECTRON_RUN_AS_NODE` en dyld injection variables genereer.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Node.js CLI-dokumentasie — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` en `data:` URLs](https://nodejs.org/api/esm.html#data-imports)

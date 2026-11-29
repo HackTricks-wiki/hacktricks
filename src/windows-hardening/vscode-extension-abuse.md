@@ -40,7 +40,7 @@ export function deactivate() {}
 
 'n Aanvaller met skryftoegang tot die drop share kan die getoetste pakket oplaai en vir die verbruikende taak wag. In die Checkpoint-voorbeeld het die herstelde rekening se toegang tot die share die skryftoegang verskaf; die rekening met lae voorregte waarmee daar begin is, kon net die share lees. Hou hierdie twee voorvereistes apart. Gebruik vir **Visual Studio**-uitbreidings die afsonderlike hoofstuk [Visual Studio VSIX-uitbreidingsmisbruik](visual-studio-vsix-extension-abuse.md), nie hierdie VS Code-werkvloei nie.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Aktiveringsgebeurtenisse](https://code.visualstudio.com/api/references/activation-events)

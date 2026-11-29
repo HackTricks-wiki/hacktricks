@@ -556,7 +556,7 @@ Nog ’n manier deur [**CoreGraphics events**](https://objectivebythesea.org/v2/
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [CVE-2020–9934: Om die macOS Transparency, Consent, and Control (TCC)-raamwerk te omseil](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8)
 - [2] [Om macOS TCC-gebruikersprivaatheidsbeskerming per ongeluk en doelbewus te omseil](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)

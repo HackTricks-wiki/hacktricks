@@ -275,7 +275,7 @@ Vir AppArmor is die **gasheer** dikwels die belangrikste veranderlike, nie net d
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Kubernetes-sekuriteitskonteks: AppArmor-profielvelde en gedrag van node-ondersteuning](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Ubuntu 24.04 `apparmor.d(5)`-manblad: exec-oorgange, `change_profile`, `userns` en profielvlae](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

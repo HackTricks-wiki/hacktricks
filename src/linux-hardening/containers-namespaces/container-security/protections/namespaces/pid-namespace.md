@@ -212,7 +212,7 @@ As jy ontdek dat ’n houer met host PID sharing loop, moet dit nie as ’n kosm
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [runc-sekuriteitsadvies: ontsnapping uit ’n houer via misbruik van "masked path" weens mount-renvoorwaardes (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Nutsmiddelvrystelling – insject: ’n Linux-naamruimte-inspuiter](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

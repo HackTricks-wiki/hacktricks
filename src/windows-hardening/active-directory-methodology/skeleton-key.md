@@ -45,7 +45,7 @@ Na inspuiting, authentiseer met enige domeinrekening, maar gebruik die wagwoord 
 
 Vir bykomende leiding oor credential-hardening, raadpleeg [Windows-beskerming van credentials](../stealing-credentials/credentials-protections.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Netwrix – Skeleton Key-aanval in Active Directory (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

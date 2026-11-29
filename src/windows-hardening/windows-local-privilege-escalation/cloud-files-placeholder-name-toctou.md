@@ -34,7 +34,7 @@ Die primitief maak slegs die skep van beskermde lêers of gidse moontlik. Om dit
 
 Vir aanvullende tegnieke wat Windows-padsoek-wedrenne doelbewus verleng, sien [Kernel Race Condition Exploitation via Object Manager Slow Paths](kernel-race-condition-object-manager-slowdown.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Exodus Intelligence - Microsoft Windows Cloud Files-minifilter-TOCTOU-bevoorregte eskalasie](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - CfCreatePlaceholders-funksie](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

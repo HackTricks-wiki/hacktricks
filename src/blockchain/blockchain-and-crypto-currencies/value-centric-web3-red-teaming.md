@@ -101,7 +101,7 @@ Gebruik hierdie herhaalbare bloudrukke om simulasies te ontwerp wat direk met AA
   2. Versnel oordragte om moniteringvertraging te beproef (verskeie hops binne minute/blokke).
 - **Meting**: Tyd om gebeurtenisse oor telemetrie en kommersiële kettingontledings heen te korreleer, volledigheid van die gerekonstrueerde pad, vermoë om knelpunte vir bevriesing tydens ’n werklike voorval te identifiseer, en waarskuwingsgetrouheid vir abnormale cross-chain-snelheid/-waarde.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [AADAPT(TM)-kubervoorbedreigingsraamwerk vir digitale bates (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Die MITRE AADAPT-raamwerk as ’n rooi-spanpadkaart (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

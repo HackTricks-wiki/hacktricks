@@ -350,7 +350,7 @@ Vir die plaaslike reflection-variant van **Maart 2026** wat **SMB arbitrary port
 ../windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 - [1] [evilmog/ntlmv1-multi – NTLMv1-multigereedskap](https://github.com/evilmog/ntlmv1-multi)
 - [2] [Hashcat-voorbeeldhashes – NetNTLMv2 (modus 5600)](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [3] [Kevin-Robertson/Invoke-TheHash – PowerShell Pass The Hash-hulpmiddels](https://github.com/Kevin-Robertson/Invoke-TheHash)

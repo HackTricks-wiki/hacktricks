@@ -108,7 +108,7 @@ Moenie aanvaar dat ’n Windows Server 2025-domein kwesbaar is net omdat dMSA be
 - [SharpSuccessor](https://github.com/logangoins/SharpSuccessor)
 - [NetExec `badsuccessor`-module](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [HTB: Eighteen - BadSuccessor dMSA-misbruik tot Domain Admin (0xdf)](https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html)
 - [2] [Akamai - BadSuccessor: Misbruik van dMSA om voorregte in Active Directory te verhoog](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)

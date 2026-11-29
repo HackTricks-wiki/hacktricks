@@ -46,7 +46,7 @@ Ons kan hierdie Koekiebeleid van tyd tot tyd bywerk om veranderinge in ons prakt
 
 As jy enige vrae of bekommernisse oor hierdie Koekiebeleid het, kontak ons asseblief by [support@hacktricks.xyz](mailto:support@hacktricks.xyz).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [GitBook — Besoekersverifikasie: koekies](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

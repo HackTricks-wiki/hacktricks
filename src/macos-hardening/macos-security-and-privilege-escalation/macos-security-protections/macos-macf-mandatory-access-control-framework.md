@@ -496,7 +496,7 @@ Vir dieper, produkspesifieke reversing, kyk na die toegewyde bladsye oor [macOS 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [XNU — `security/mac_policy.h` (die volledige MACF-beleidsbewerkingsvektor)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`mac_policy_register`, `__mac_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

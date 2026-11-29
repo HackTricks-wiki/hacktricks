@@ -33,7 +33,7 @@ Plaaslike rekeningwagwoordverifikasiemateriaal en die onttrekkingswerkvloei word
 
 macOS ondersteun ook toepassingrekeninge van eksterne verskaffers. Die `accountsd`-daemon (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) tree op as ’n tussenganger vir Accounts-raamwerkdata, en verifikasie-inproppe kan gevind word onder `/System/Library/Accounts/Authentication/`. Dit is toepassing-/diensrekeninge, nie noodwendig identiteite wat by die macOS-aanmeldvenster kan aanmeld nie. `accountsd` lees ook die bekende rekeningsoorte vanaf `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Apple Developer — Rekeninge se toestelbestuurlas](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD-toestemmings en eienaarskap: administratiewe en root-rekeninge](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

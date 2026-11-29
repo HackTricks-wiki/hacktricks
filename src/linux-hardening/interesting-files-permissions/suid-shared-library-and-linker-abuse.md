@@ -183,7 +183,7 @@ Die misbruik behels nie dat ’n hardlink toestemmings verander nie. Dit is padv
 - Monitor `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` en onverwagte SUID-lêers.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Gaan hardlinked SUID-lêers na en ondersoek pasgemaakte SUID-wrappers buite standaardstelselpaaie.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [ld.so(8) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man1/strace.1.html)

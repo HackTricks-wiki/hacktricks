@@ -161,7 +161,7 @@ Goeie beginpunte:
 - Sage CTF-crypto-templates: https://github.com/defund/coppersmith
 - ’n Oorsigagtige verwysing: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Trail of Bits - Faktorisering van "short-sleeve"-RSA-sleutels met polinome](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)

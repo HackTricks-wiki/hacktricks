@@ -35,7 +35,7 @@ Verifieer dat die teiken ook die volgende eienskappe bied.<sup>[[1]](#references
 - produksie van nie-produksie skei deur afsonderlike sleutels/kanale of geverifieerde vrystellingsbeleidsdata; en
 - die reeds geverifieerde oop lêer (of ’n ekwivalente onveranderlike handvatsel/objek) installeer, in plaas daarvan om dieselfde pad weer op te los.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Doyensec ElectronSafeUpdater-verwysingsimplementering](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Ontwerp van ’n veilige Electron-outomatiese opdateringsmeganisme](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

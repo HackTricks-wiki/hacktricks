@@ -384,7 +384,7 @@ Praktiese gebruiksgevalle in beperkte ingebedde teikens sluit in:<sup>[[5]](#ref
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [PayloadsAllTheThings - Opdraginspuiting](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection#exploits)
 - [2] [Bo0oM - WAF-omseil-cheat sheet](https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet)

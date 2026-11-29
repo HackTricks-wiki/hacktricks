@@ -599,7 +599,7 @@ Dit is moontlik om inligting oor afgeleë dienste te verkry met die `/usr/libexe
 Kommunikasie tussen bridgeOS en die gasheer vind deur ’n toegewyde IPv6-koppelvlak plaas. `MultiverseSupport.framework` stel sokkies op waarvan die lêerbeskrywers vir kommunikasie gebruik word.\
 Dit is moontlik om hierdie kommunikasie met `netstat`, `nettop` of die oopbron-alternatief `netbottom` te vind.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — Skep XPC-dienste](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

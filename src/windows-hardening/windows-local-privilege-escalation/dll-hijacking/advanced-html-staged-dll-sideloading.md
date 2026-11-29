@@ -117,7 +117,7 @@ Omdat Rclone wyd vir wettige rugsteunwerkvloeie gebruik word, moet verdedigers o
 - Volg **C2-herleidings** wat net loonvragte vir presiese `User-Agent`-stringe terugstuur en andersins na wettige nuus-/gesondheidsdomeine herlei.
 - Monitor vir **Rclone**-binaries buite IT-bestuurde liggings, nuwe `rclone.conf`-lêers of sync-take wat data uit staging-gidse soos `C:\Users\Public` oordra.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Ashen Lepus, verbonde aan Hamas, teiken diplomatieke instellings in die Midde-Ooste met die nuwe AshTag-malwarepakket](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Versteek tussen die tags: insigte in ontduikingstegnieke in HTML-smuggling](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

@@ -2378,7 +2378,7 @@ Lees hier meer en sien ’n algemene patroon wat op ander ontdekking- en moniter
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [0xdf – HTB Planning (Crontab UI privilege escalation, hergebruik van zip -P-aanmeldbesonderhede)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: vervalste .text_sig-payload vir cron-uitgevoerde monitor](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

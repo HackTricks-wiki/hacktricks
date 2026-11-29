@@ -118,7 +118,7 @@ SharpMove.exe action=executevbs computername=remote.host.local eventname=Debug a
 - Jy kan ook **Impacket se `wmiexec`** gebruik.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Gebruik geloofsbriewe om beheer oor Windows-rekenaars te verkry - Deel 3 (WMI en WinRM)](https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-3-wmi-and-winrm/)
 - [2] [Fortra Impacket – dcomexec.py](https://github.com/fortra/impacket/blob/master/examples/dcomexec.py)

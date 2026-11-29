@@ -83,7 +83,7 @@ Vir logika wat ongemaklik is in die opdragtaal, stel PyKD getikte strukture, reg
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Corelan: Ontfouting - WinDBG(X)-outomatisering en skriptering - Deel 1](https://corelan.be/index.php/2026/04/17/debugging-windbgx-automation-scripting-part-1)
 - [2] [Microsoft: sx, sxd, sxe, sxi, sxn, sxr, sx- (Stel uitsonderings in)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)

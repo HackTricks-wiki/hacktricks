@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix en baie Elixir-vrystellings begin uiteindelik die Erlang VM
 
 Anders as die meeste lêergebaseerde tegnieke, benodig die `-eval`-payload geen lêer wat deur die aanvaller beheer word nie. ’n Betroubare wrapper behoort al drie Erlang-vlagveranderlikes (en `ELIXIR_ERL_OPTIONS` vir Elixir) skoon te maak voordat die runtime begin; moenie probeer om individuele VM-vlae toe te laat nie, tensy die parser en volgorde ten volle verstaan word nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [PHP-konfigurasielêer](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

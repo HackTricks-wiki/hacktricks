@@ -86,7 +86,7 @@ Windows-registerkorwe is een van die vinnigste maniere om van _wat het gebeur?_ 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Bedrogblad vir Windows-registerforensika 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [USB-toestelforensika op Windows 10 en 11 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

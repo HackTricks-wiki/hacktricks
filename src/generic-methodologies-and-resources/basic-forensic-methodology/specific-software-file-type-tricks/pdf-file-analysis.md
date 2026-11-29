@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **Blokkeer kenmerke wat selde gebruik word** – Reader se ondernemingsinstellings vir “Enhanced Security” laat toe dat JavaScript, multimedia en 3D-weergawe gedeaktiveer word.
 5. **Gebruikersopleiding** – social engineering (lokmiddels met fakture en CV’s) bly die aanvanklike aanvalvektor; leer werknemers om verdagte aanhegsels na IR aan te stuur.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Forensiese CTF-veldgids](https://trailofbits.github.io/ctf/forensics/)
 - [2] [MalDoc in PDF – Omseiling van opsporing deur ’n kwaadwillige Word-lêer in ’n PDF-lêer in te bed](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

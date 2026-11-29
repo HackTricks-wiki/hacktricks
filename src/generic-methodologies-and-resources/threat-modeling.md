@@ -110,7 +110,7 @@ Jou voltooide model behoort nou ongeveer soos volg te lyk. Só maak jy 'n eenvou
 
 Microsoft se Threat Modeling Tool is 'n gratis aflaaibare tool vir sagteware-ontwerpanalise. Die workflow skep 'n diagram, identifiseer threats en ondersteun mitigation en validation deur die STRIDE-benadering te gebruik.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Threat Modeling - The Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

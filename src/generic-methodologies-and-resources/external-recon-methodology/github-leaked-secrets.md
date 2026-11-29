@@ -378,7 +378,7 @@ Vir bykomende code-soekwerkvloeie, sien [Wide Source Code Search](wide-source-co
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Hou geheime uit publieke repositories (GitHub Blog, 29 Feb. 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – Vind, verifieer en ontleed leaked credentials](https://github.com/trufflesecurity/trufflehog)

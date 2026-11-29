@@ -223,7 +223,7 @@ Beoordeel ESC11 op die gasheer waarop die CA loop, wat ’n domeinlidbediener ee
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [EKUwu: Nie net nog ’n AD CS ESC nie](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: Veranderinge aan sertifikaatgebaseerde stawing op Windows-domeinbeheerders](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

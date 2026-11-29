@@ -192,7 +192,7 @@ Gebruik confidence-taal:
 
 Hou altyd minstens twee hipoteses: actor-operated infrastructure teenoor 'n compromised/shared intermediary; een actor teenoor 'n multi-tenant service; doelbewuste evasion teenoor legitimate privacy/CDN behavior. Die vermoë om onsekerheid te verduidelik is deel van korrekte detection.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Google Cloud/Mandiant — China-nexus espionage actors use ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

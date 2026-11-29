@@ -174,7 +174,7 @@ Jy kan pasgemaakte domeine en volgehoue tonnels op Pro aanvra.<sup>[[22]](#refer
 
 Teenstanders het tydelike tonnels misbruik, insluitend Cloudflare se ongeverifieerde `trycloudflare.com`-eindpunte, om Remote Access Trojans deur tydelike infrastruktuur af te lewer. Proofpoint het aktiwiteit gerapporteer wat die eerste keer in Februarie 2024 waargeneem is en Xworm, AsyncRAT, VenomRAT, GuLoader en Remcos behels het. Hulle het ook opgemerk dat tydelike tonnels verdediging bemoeilik wat op statiese bloklyste staatmaak.<sup>[[23]](#references)</sup> Oorweeg dit om tonnels en domeine proaktief te roteer, en monitor vir kenmerkende eksterne DNS-navrae na die tunneler wat jy gebruik, sodat jy blou-span-opsporing of pogings om infrastruktuur te blokkeer vroeg kan opmerk.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Serveo-dokumentasie](https://serveo.net/docs/)
 - [2] [SocketXP-dokumentasie - Aan die gang](https://docs.socketxp.com/guide/getting-started/getting-started/)

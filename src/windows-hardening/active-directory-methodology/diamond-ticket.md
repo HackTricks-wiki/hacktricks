@@ -95,7 +95,7 @@ Belangrike OPSEC-aanwysers wanneer hierdie variant gebruik word:<sup>[[5]](#refe
 - Microsoft het begin om **RC4-uitreiking van dienstickets** uit te faseer weens CVE-2026-20833; die afdwing van slegs AES-etipes op die KDC versterk die domein en strook met diamond/sapphire-gereedskap ( /opsec dwing reeds AES af). Die vermenging van RC4 in vervalste PAC’s sal al hoe meer uitstaan.<sup>[[6]](#references)</sup>
 - Splunk se Security Content-projek versprei aanvalreeks-telemetrie vir diamond tickets, plus opsporings soos *Windows Domain Admin-nabootsingsaanwyser*, wat ongewone Event ID 4768/4769/4624-reekse en PAC-groepveranderinge korreleer. Deur daardie datastel weer af te speel (of jou eie met die opdragte hierbo te genereer), kan jy SOC-dekking vir T1558.001 bekragtig en terselfdertyd konkrete waarskuwingslogika kry om te ontduik.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Palo Alto Unit 42 – Edelgesteentes: Die nuwe generasie Kerberos-aanvalle (2022)](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket: Ons hou daarvan om tickets te speel (2023)](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

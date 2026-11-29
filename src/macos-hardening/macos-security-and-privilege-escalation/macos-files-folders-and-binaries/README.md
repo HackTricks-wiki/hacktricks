@@ -310,7 +310,7 @@ Dit is implementeringsbesonderhede, nie ’n stabiele openbare beleids-API nie; 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Apple - Gids vir lêerstelselprogrammering](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 - [2] [Apple - Gids vir bondelprogrammering](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AboutBundles/AboutBundles.html)

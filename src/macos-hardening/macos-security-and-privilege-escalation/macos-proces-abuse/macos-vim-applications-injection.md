@@ -114,7 +114,7 @@ package.cpath = drop_cwd(package.cpath)
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Vim-dokumentasie — `starting.txt` (inisialisering, `VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [2] [Neovim-dokumentasie — opstart en inisialisering](https://neovim.io/doc/user/starting/)

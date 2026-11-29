@@ -96,7 +96,7 @@ Die `cs_*`-konstantes hierbo is die code-signing flags wat in XNU se `osfmk/kern
 #define CS_REQUIRE_LV               0x00002000  /* require library validation */
 #define CS_RUNTIME                  0x00010000  /* Apply hardened runtime policies */
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Apple Developer — Taal vir Code Signing Requirements](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/RequirementLang/RequirementLang.html)
 - [2] [Apple Developer — `SecCodeCheckValidity`](https://developer.apple.com/documentation/security/seccodecheckvalidity(_:_:_:))

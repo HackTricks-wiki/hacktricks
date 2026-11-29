@@ -125,7 +125,7 @@ Agentkaartvelde en taakresultate is ook onbetroubare invoer vir die agent wat di
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [A2A-protokolspesifikasie](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — Kondig die Agent2Agent-protokol (A2A) aan](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

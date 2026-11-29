@@ -214,7 +214,7 @@ Vir praktiese padvinding, invoermodellering, function hooks en die nagaan van in
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [angr-dokumentasie](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

@@ -70,7 +70,7 @@ Uitvoeringspad:<sup>[[1]](#references)[[3]](#references)</sup>
 - **Contract-ontwerp**: vermy die blootstelling van arbitrêre delegatecall in multisig/treasury wallets, tensy dit streng nodig is. Behandel enige implementation pointer as ’n upgrade primitive: beskerm dit met eksplisiete access control en guard delegatecall-teikens/selectors; om die pointer alleen na ’n ander slot te verskuif, is nie ’n volledige verdediging nie.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitering**: waarsku oor delegatecall-uitvoerings vanaf wallets wat treasury-fondse hou, en oor proposals wat `operation` vanaf tipiese `call`-patrone verander.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [AnChain.AI forensiese ontleding van die Bybit Safe-exploit](https://www.anchain.ai/blog/bybit)
 - [2] [Zero Hour Technology se ontleding van die Safe-bundelkompromittering](https://www.panewslab.com/en/articles/7r34t0qk9a15)

@@ -108,7 +108,7 @@ Hierdie pad is engine-/weergawe-spesifiek en vereis RE. Sien verwysings vir diep
 - Client side: laat Lua met 'n minimale _ENV loop, verbied bytecode loading, stel 'n streng bytecode verifier of signature checks weer in, en blokkeer process creation vanuit die client process.
 - Telemetry: genereer 'n alert vir gameclient → child process creation kort ná script load; korreleer dit met UI/chat/script events.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Hierdie huis is spookagtig: 'n dekade-oue RCE in die AION-client (housing Lua VM)](https://appsec.space/posts/aion-housing-exploit/)
 - [2] [Bytecode Breakdown: Ontrafeling van Factorio se Lua-sekuriteitsfoute](https://memorycorruption.net/posts/rce-lua-factorio/)

@@ -58,7 +58,7 @@ Loodsvragaflewering kan lêers gebruik wat geldig lyk, soos GIF- of PNG-beelde, 
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [NIST CSRC-woordelys - Steganografie](https://csrc.nist.gov/glossary/term/steganography)
 

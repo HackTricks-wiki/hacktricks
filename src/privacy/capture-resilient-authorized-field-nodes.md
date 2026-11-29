@@ -237,7 +237,7 @@ Pass criteria: zero personal accounts/workstation keys; zero cross-engagement- o
 6. Remove venue NAC/DHCP reservations, broker routes, DNS, cloud roles, alert rules en temporary contacts.
 7. Document observed detection, missed telemetry, time to quarantine en elke artifact wat capture exposed.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [NIST — Katalogus van IoT-device-cybersecurity-vermoëns](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts en kortstondige workload-identiteite](https://spiffe.io/docs/latest/spiffe/concepts/)

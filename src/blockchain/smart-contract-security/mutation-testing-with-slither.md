@@ -168,7 +168,7 @@ Anders loop jy die risiko om implementeringsongelukke in die toetsstel vas te l�
 - Gebruik tweefase- of per-teikenv­­eldtogte om die looptyd hanteerbaar te hou.
 - Herhaal totdat alle mutante uitgeskakel of met kommentaar en redes geregverdig is.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Mutasietoetsing vir die agentiese era](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Gebruik mutasietoetsing om die foute te vind wat jou toetse nie opvang nie (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

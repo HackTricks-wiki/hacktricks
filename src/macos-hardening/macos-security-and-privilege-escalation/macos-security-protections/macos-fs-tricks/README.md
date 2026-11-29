@@ -451,7 +451,7 @@ Hierdie funksie is veral nuttig om sekere soorte sekuriteitskwesbaarhede, soos *
 - `guarded_close_np`: Maak dit toe
 - `change_fdguard_np`: Verander bewakingsvlaggies op ’n lêerbeskrywer (en verwyder selfs die bewakingsbeskerming)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [POSIX.1-2024 — Basisdefinisies, Hoofstuk 4 (Lêertoegangstoestemmings, Gidsbeskerming, Padnaamresolusie)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)`-manbladsy](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

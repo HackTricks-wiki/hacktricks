@@ -62,7 +62,7 @@ Content-Type: application/json
 
 Die [Cloud SSRF guide](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws) dek die IMDSv2-tokenuitruiling; hierdie roete moet die `PUT`-versoek toelaat en albei metadata-opskrifte deurgee.<sup>[[5]](#references)</sup> LiteLLM se generiese hantering van deurgangsopskrifte verwyder die `x-pass-`-voorvoegsel voordat dit aangestuur word, dus kan `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` en `x-pass-X-aws-ec2-metadata-token: <token>` daardie opskrifte verskaf.<sup>[[2]](#references)[[7]](#references)</sup> Die proxy moet IMDS kan bereik, die tokenrespons moet die gekonfigureerde hop limit deurkruis, en die tokenversoek mag nie `X-Forwarded-For` bevat nie.<sup>[[5]](#references)</sup> Die gateway-spesifieke variasie is die **admin-beheerde volgehoue roete plus versoekopskrif-deurgif**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Check Point Research — Wanneer LLM-gateways verkeerd loop: bevindings oor LiteLLM](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — Onkant gevang: LiteLLM gebreek, van verifikasie-omseiling tot wolkkompromittering](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

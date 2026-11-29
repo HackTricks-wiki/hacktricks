@@ -259,7 +259,7 @@ Hersien onverwagte modulename, paaie, afhanklikhede, handtekeninge en laaitye. K
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Dokumentasie vir /proc/sys/kernel/ — Die Linux-kerneldokumentasie](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Kernel-moduleondertekeningsfasiliteit — Die Linux-kerneldokumentasie](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

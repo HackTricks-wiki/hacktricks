@@ -101,7 +101,7 @@ Aanlyn-dekodeerders:
 - `dtmf-detect`-blaaiernutsding.<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, ’n vanlyn oudiolêer-dekodeerder.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Flagvent 2025 (Medium) — pienk, Kersvader se wenslys, Kersmetadata, vasgelegde geraas](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

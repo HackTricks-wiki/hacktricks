@@ -17,7 +17,7 @@ Windows ondersteun verskeie meganismes waarmee opdragte op afgeleë stelsels uit
 - **Pass the PRT** (wolk)<sup>[[2]](#references)</sup>
 - **Pass the Microsoft Entra ID certificate** (wolk)<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [HackTricks Cloud - Pass the cookie](https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/az-lateral-movement-cloud-on-prem/az-pass-the-cookie.html)
 - [2] [HackTricks Cloud - Pass the PRT](https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/az-lateral-movement-cloud-on-prem/pass-the-prt.html)

@@ -10,7 +10,7 @@ Carlos lei HackTricks. Die projek is 'n gemeenskapsonderhoude kubersekuriteitswi
 
 HackTricks bied navorsers ook 'n plek om nuwe bevindings te deel, wat lesers help om op hoogte te bly van huidige sekuriteitstegnieke.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [HackTricks-wiki/hacktricks — GitHub-bewaarplek](https://github.com/HackTricks-wiki/hacktricks)
 

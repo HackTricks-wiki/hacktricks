@@ -124,7 +124,7 @@ Prompt-filters en ’n beter system prompt kan die aanvaller se koste verhoog, m
 
 Vir A2A-agentkaarte, taakvloeie en hul aanvalsoppervlak, raadpleeg [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [OWASP Top 10 vir Agentic Applications vir 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [Die Hacker se gids vir die aanval op AI-agente](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

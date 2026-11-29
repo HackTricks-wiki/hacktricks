@@ -254,7 +254,7 @@ Vir 'n oopgewig-beoordelaar met 'n bekende prompt-sjabloon bied [JudgeDeceiver](
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [scikit-learn - Voorverwerking van data](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - Imputasie van ontbrekende waardes](https://scikit-learn.org/stable/modules/impute.html)

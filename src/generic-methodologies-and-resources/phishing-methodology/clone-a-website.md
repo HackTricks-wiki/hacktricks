@@ -29,7 +29,7 @@ Die Social-Engineer Toolkit (SET)-repository identifiseer SET as 'n open-source 
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [GNU Wget-handleiding](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Python `http.server`-dokumentasie](https://docs.python.org/3/library/http.server.html)

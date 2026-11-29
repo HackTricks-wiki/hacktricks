@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME kan eerder na toestelberging skryf met `path=/sdcard/ram.lime`, maar dit verander die toestel se berging en vereis genoeg vrye spasie. Teken dié newe-effek aan en has die verkrygde beeld.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [NIST SP 800-101 Rev. 1 - Riglyne vir forensiese ondersoek van mobiele toestelle](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Smudge-aanvalle op slimfoonskerms](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

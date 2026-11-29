@@ -126,7 +126,7 @@ Privaatheid en oudit kan saam bestaan:
 - [ ] Vereiste identiteit-, belasting-, sanksie-, bron- en organisatoriese rekords bly akkuraat.
 - [ ] 'n Klein end-tot-end-toets, insluitend herstel- en ouditbewys, was suksesvol.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

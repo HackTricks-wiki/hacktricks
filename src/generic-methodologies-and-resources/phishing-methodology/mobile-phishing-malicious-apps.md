@@ -81,7 +81,7 @@ Sien ook WebSocket tradecraft en gereedskap:
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Die donker kant van romanse: SarangTrap-afpersingsveldtog](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)

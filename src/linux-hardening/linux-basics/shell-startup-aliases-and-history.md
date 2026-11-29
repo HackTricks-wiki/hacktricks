@@ -53,7 +53,7 @@ Vir ’n werklike teiken, bepaal die effektiewe `ZDOTDIR`/`HOME`, ondersoek beid
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Zsh-opstart- en afsluitlêers](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Advies oor inspuiting in die dop se opstartomgewing](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

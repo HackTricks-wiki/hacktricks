@@ -274,7 +274,7 @@ Wanneer ’n lêer in Safari afgelaai word, word dit **outomaties oopgemaak** as
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Appels pluk: Red Teaming van MacOS-omgewings in 2021 - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Bekendstelling van MacHound: ’n oplossing vir macOS-aanvalle gebaseer op Active Directory](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

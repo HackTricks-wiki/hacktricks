@@ -86,7 +86,7 @@ As jy die Enterprise CA se private sleutel uit die masjiensleutelstoor kan lees,
 - Vir programgeheime buite die CA-sleutelpad kan DPAPI of DPAPI-NG verseker dat ’n gekopieerde datalêer nie voldoende is nie, deur dit aan ’n gebruiker, masjien, groep of ander gemagtigde principal te beskerm. Dit beskerm nie gewone teks wat reeds vir die gekompromitteerde principal toeganklik is nie.<sup>[[4]](#references)</sup>
 - Hou oplaai-, tydelike en onttrekkingspaaie nie-uitvoerbaar en apart (’n verdediging op webkonteksvlak wat dikwels met hierdie post-exploitation-ketting gepaardgaan).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft – Voer volum in standhoudingstake uit (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege gebruik om CA-sleutel te lees → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

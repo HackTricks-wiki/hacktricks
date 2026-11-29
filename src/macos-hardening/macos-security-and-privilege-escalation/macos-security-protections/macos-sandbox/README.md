@@ -377,7 +377,7 @@ Let daarop dat **`_cred_sb_evalutate`** ’n wrapper oor **`sb_evaluate_internal
 
 Sandbox het ook ’n user daemon wat loop en die XPC Mach service `com.apple.sandboxd` blootstel, asook die special port 14 (`HOST_SEATBELT_PORT`) bind wat die kernel extension gebruik om daarmee te communicate. Dit stel sommige funksies met MIG bloot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [XNU — `security/mac_policy.h` (MACF hooks wat die Sandbox kext register)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`__mac_syscall`, die entry point agter `__sandbox_ms`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

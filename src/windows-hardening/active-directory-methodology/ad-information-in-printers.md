@@ -138,7 +138,7 @@ Gebruik die resultaat slegs om gemagtigde bates te valideer. Of die wagwoord wer
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Dis net 'n printer… Wat is die ergste wat kan gebeur?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Xerox Versalink C7025 Multifunction Printer: Pass-Back-aanvalkwesbaarhede (reggestel)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

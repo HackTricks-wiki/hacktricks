@@ -127,7 +127,7 @@ valid accounts + native tools
 | Infrastructure word gedeel en is kortstondig | China-nexus ORBs | cluster behavior/topology en track role changes met verloop van tyd |
 | Verskeie swak separations vorm ’n geheel | DPRK personas + VPN + crypto + OTC | verbind identity-, device-, network-, payment- en physical-evidence |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Volexity — Die Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Ontwrigting van die GRU-beheerde Moobot-router-botnet](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

@@ -318,7 +318,7 @@ Op OpenBSD, wanneer S/Key opgestel is, is `/etc/skey` die eiendom van `root:auth
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [pkexec/pkttyagent-verifikasie sonder ’n GUI-sessie (NixOS-kwessie #18012)](https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903)
 - [2] [Stelselgroepe - Debian Wiki](https://wiki.debian.org/SystemGroups)

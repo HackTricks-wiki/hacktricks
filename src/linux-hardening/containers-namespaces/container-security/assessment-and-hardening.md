@@ -155,7 +155,7 @@ Wat hier interessant is:
 - Verdagte mounts en runtime-sockets bied dikwels ’n vinniger pad na impak as enige kernel-exploit.
 - Die kombinasie van ’n swak runtime-opstelling en swak hulpbronlimiete dui gewoonlik op ’n oor die algemeen permissiewe container-omgewing eerder as ’n enkele geïsoleerde fout.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Kubernetes Pod-sekuriteitstandaarde](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker-sekuriteitsadvies: Veelvuldige kwesbaarhede in runc, BuildKit en Moby](https://docs.docker.com/security/security-announcements/)

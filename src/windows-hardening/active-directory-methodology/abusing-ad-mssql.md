@@ -292,7 +292,7 @@ Kyk hoe die verstek SQL-rolle van SCCM **Management Points** misbruik kan word o
 sccm-management-point-relay-sql-policy-secrets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [ScorpionesLabs – MSSqlPwner](https://github.com/ScorpionesLabs/MSSqlPwner)
 - [2] [NetSPI – PowerUpSQL](https://github.com/NetSPI/PowerUpSQL)

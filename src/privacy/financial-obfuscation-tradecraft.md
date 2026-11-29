@@ -145,7 +145,7 @@ Die les is bidirectional: state actors gebruik gewone kommersiële/criminal serv
 
 Dit skep **blindness to the exercise participant**, nie blindness to law, provider of governance nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [US DOJ — Cryptocurrency Enforcement Framework (peel-chain example and DPRK investigations)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — ChipMixer takedown](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

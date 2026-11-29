@@ -109,7 +109,7 @@ Jy behoort hierdie plasing te lees vir 'n paar basiese konsepte waarvan jy bewus
 7.2.-fine-tuning-to-follow-instructions.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Bou 'n groot taalmodel (van nuuts af) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 

@@ -251,7 +251,7 @@ Sodra die kortste geldige raam en kontrolesom bekend is, enumereer die volledige
 
 As 'n toets die randtoestel laat hang, outomatiseer een geïsoleerde geval per selflaai vanaf 'n eksterne beheerder: koppel oor SSH, voer die geval uit, stoor die rou versoek/response en tydsberekening, herlaai of skakel die krag af en aan, wag totdat gesondheidstoetse weer slaag, en gaan voort. Om die komponent na 'n mikrobeheerderbeheerde toetsopstelling te skuif, kan later deterministiese terugstellings, direkte kragbeheer en vinniger fuzzing moontlik maak.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Bus Pirate-dokumentasie — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — I²C-bus-spesifikasie en gebruikershandleiding](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

@@ -95,7 +95,7 @@ Tipiese tooling uit die public writeup:<sup>[[1]](#references)</sup>
 - Hersien coercion opportunities soos **EFSRPC / PetitPotam-style** triggers<sup>[[1]](#references)</sup>
 - Enforce SMB signing waar moontlik; Synacktiv merk spesifiek op dat dit hul relay op Windows 11 24H2 geblokkeer het<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

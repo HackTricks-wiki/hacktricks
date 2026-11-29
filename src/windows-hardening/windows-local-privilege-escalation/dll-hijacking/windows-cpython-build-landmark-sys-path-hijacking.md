@@ -84,7 +84,7 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 ```
 Die stroomopwaartse regstelling verwyder die `VPATH\Modules\Setup.local`-terugval en maak `pybuilddir.txt` die enigste aanduiding van die build-boom. Verkies ’n vaste build of ’n per-gebruiker-installering wat met die huidige Python-installasiemanager bestuur word. Waar opgradering tydelik onmoontlik is, beskerm die opgeloste voorouer en skep vooraf `Modules` met beperkende ACLs; beheerde `._pth`-lêers of `PYTHONHOME` kan ook ontdekking verander, maar vereis verenigbaarheidstoetsing van die toepassing.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Bishop Fox - CVE-2026-12003: Windows CPython-soekpadkaping en plaaslike voorregeskalering](https://bishopfox.com/blog/python-software-foundation-python-3-11-0a3-to-3-15-0b2)
 - [2] [CPython issue #151544 - Soekpaaie binne die bronboom kan geaktiveer word sonder om die installasiegids te wysig](https://github.com/python/cpython/issues/151544)

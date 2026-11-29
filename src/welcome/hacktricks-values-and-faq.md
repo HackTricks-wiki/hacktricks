@@ -142,7 +142,7 @@ Hierdie lisensie verleen geen handelsmerk- of handelsnaamregte met betrekking to
 >
 > Deur hierdie boek te gebruik, stem die gebruiker in om die outeurs en uitgewers vry te stel van enige en alle aanspreeklikheid en verantwoordelikheid vir enige skade, verliese of leed wat mag voortspruit uit die gebruik van hierdie boek of enige inligting daarin.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [HackTricks-wiki/hacktricks — GitHub-bewaarplek](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — GitHub-bewaarplek](https://github.com/HackTricks-wiki/hacktricks-cloud)

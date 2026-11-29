@@ -151,7 +151,7 @@ Vir 'n toetsopdrag wat begin by 'n bereikbare afgeleë MCP-eindpunt, gebruik die
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Aandag trek: Hoe teenstanders AI CLI-tools misbruik (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Model Context Protocol (MCP)](https://modelcontextprotocol.io)

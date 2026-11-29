@@ -189,7 +189,7 @@ Vir meer gedetailleerde inligting, raadpleeg die amptelike [dokumentasie](https:
 | Schema Admins           | Schema Admins            | Schema Admins                                                                 | Schema Admins                |
 | Server Operators        | Server Operators         | Server Operators                                                              | Server Operators             |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [CreateProcessAsPPL – minimale PPL-proseslanseerder](https://github.com/2x7EQ13/CreateProcessAsPPL)
 - [2] [STARTUPINFOEX-struktuur (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-startupinfoexw)

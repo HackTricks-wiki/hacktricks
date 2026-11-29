@@ -145,7 +145,7 @@ Praktiese wenk: Wanneer jy CT-treffers triage, prioritiseer NRD's, onbetroubare/
 
 Bykomende heuristiek: behandel sekere **lêeruitbreiding-TLD's** (bv. `.zip`, `.mov`) met ekstra agterdog in waarskuwings. Dit word dikwels in lokmiddels met lêername verwar; kombineer die TLD-sein met handelsmerksleutelwoorde en NRD-ouderdom vir beter akkuraatheid.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Remy Hax – Bitsquatting van Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Verkeer na Microsoft se windows.com kaap met bitflipping](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

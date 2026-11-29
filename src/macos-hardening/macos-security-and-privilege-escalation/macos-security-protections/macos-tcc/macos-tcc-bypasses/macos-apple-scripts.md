@@ -47,7 +47,7 @@ In daardie geval weier `osadecompile` om normale bronkode te herstel, maar die b
 
 SentinelOne se run-only-navorsing beskryf hoe om die struktuur ondanks daardie beperking te herstel. `applescript-disassembler` en `aevt_decompile` help om die gekompileerde script en Apple Event-data te inspekteer.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Om macOS TCC User Privacy Protections per ongeluk en volgens ontwerp te omseil](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [2] [Om AppleScript in macOS CLI Tools te laat werk: Die ongedokumenteerde dele](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)

@@ -75,7 +75,7 @@ Reëls:
 - Hou geënkripteerde offline backups van seeds/keys en toets herstel in ’n geïsoleerde omgewing.
 - Bou ’n compartment weer nadat ’n compromise vermoed word; om sy egress IP te verander is onvoldoende.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Tails — Waarskuwings: Tails is veilig, maar nie magies nie](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Meld by ’n netwerk aan deur ’n captive portal te gebruik](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

@@ -32,7 +32,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 ```
 Behandel ’n reeksnommer as ’n identifiseerder, nie as ’n authentiseerder nie: bevestig die toestel deur die relevante Apple- of MDM-inventariswerkvloei voordat jy besluite oor inskrywing of eienaarskap neem.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [MacRumors - Apple begin met die oorgang na gerandomiseerde reeksnommers](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Vind jou Mac-modelnaam en reeksnommer](https://support.apple.com/en-us/102767)

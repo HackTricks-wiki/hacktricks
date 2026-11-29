@@ -262,7 +262,7 @@ Vir Chromium-herbegin, uitbreidings en CDP-tegnieke spesifiek vir macOS, sien [m
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - CEF/Chromium-debuggerinspeksie- en exploitationsinstrument](https://github.com/taviso/cefdebug)

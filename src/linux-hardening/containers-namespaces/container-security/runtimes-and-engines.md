@@ -113,7 +113,7 @@ Die belangrikste les is nie die presiese historiese implementering van die explo
 
 Onlangse runtime-CVE's soos `CVE-2024-21626` in `runc`, BuildKit-mount-resies en containerd-ontleedfoute versterk dieselfde punt. Die runtime-weergawe en pleistervlak vorm deel van die sekuriteitsgrens, en is nie bloot onderhoudsbesonderhede nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Breek uit Docker via runC – verduideliking van CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

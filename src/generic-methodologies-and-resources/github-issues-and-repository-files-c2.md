@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Die meganisme vereis **nie** die issue-titel, `hel`-/`hey`-merkers of die spesifieke keuses van syfersleutels wat hier gewys word nie; dit dui op een implementering. Die herbruikbare idee is om veranderlike gasheertoestand van tweerigting-geënkripteerde voorwerpe te skei en albei aan ’n gasheer-ID te koppel.<sup>[[1]](#references)</sup> Vir nog ’n GitHub-issue-vervoermetode, sien die [AdaptixC2-aantekeninge oor pasgemaakte luisteraars](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Vir ’n terugvalopsie met issue-kommentaar wat bewaarplekbewyse roteer eerder as om sessietoestand te dra, sien [Webdienste en dead-drop-oplossers](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Kaspersky Securelist – Operasie FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – REST API-eindpunte vir issues](https://docs.github.com/en/rest/issues/issues)

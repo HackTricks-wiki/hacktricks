@@ -426,7 +426,7 @@ Vir Kubernetes is die belangrike punt dat die API nie een universele verstek-cap
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [capabilities(7) - Linux-handleidingbladsy](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - Linux-containerkonfigurasie](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

@@ -47,7 +47,7 @@ runc run demo
 
 Afsonderlik het [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) upstream `runc`-weergawes van `1.0.0-rc93` tot en met `1.1.11` geraak; `1.1.12` bevat die upstream-regstelling. Leaked lêerbeskrywers en onvoldoende validering van die werkgids kon veroorsaak dat ’n container-proses tydens sekere `runc run`- of `runc exec`-werkvloeie buite sy root beland. Lêerbeskrywergetalle hang van die aanroep af, en ’n weergawe-string bewys nie dat die kwesbaarheid uitbuitbaar is wanneer ’n vendor regstellings teruggeporteer het of die oproeper nie ’n bevoorregte runtime-aanroep kan beïnvloed nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [runc: CLI-nutsding om containers te skep en uit te voer](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI Runtime Specification: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

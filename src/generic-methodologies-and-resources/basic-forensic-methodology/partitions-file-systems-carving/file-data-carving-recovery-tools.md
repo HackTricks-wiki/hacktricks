@@ -187,7 +187,7 @@ Jy kan die Linux-opdraglyn-nutsmiddel **pdftotext** gebruik om ’n PDF na teks 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Autopsy 4.21-vrystellingnotas](https://github.com/sleuthkit/autopsy/releases/tag/autopsy-4.21.0)
 - [2] [bulk_extractor v2.1.1 README](https://github.com/simsong/bulk_extractor/blob/v2.1.1/README.md)

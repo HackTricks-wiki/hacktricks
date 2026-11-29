@@ -325,7 +325,7 @@ Wanneer dit op Linux of macOS gebruik word, het dit ’n paar interessante opdra
 - `run`: Voer ’n opdrag vanaf die skyf met argumente uit, wat die uitvoering van binaries of skripte op die teikenstelsel moontlik maak.
 - `pty`: Maak ’n interaktiewe PTY oop, wat direkte interaksie met die shell op die teikenstelsel moontlik maak.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Mythic Community Agent Feature Matrix](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)

@@ -35,7 +35,7 @@ Verskeie web- en opdragreëlhulpmiddels kan bind- en reverse-shell-payloads vir 
 - **xc** is ’n klein kruisplatform-reverse shell vir Linux en Windows.<sup>[[7]](#references)</sup>
 - **pyminifier** is nie ’n shell-opwekker nie, maar kan Python-payloads verklein of verdoesel wanneer daardie transformasie nuttig is.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [reverse-shell.sh - Reverse-shell-opwekker](https://reverse-shell.sh/)
 - [2] [revshells.com - Reverse-shell-opwekker](https://www.revshells.com/)

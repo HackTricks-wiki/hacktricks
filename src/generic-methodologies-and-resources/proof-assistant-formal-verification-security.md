@@ -60,7 +60,7 @@ Onderskei die lae wanneer jy ’n bevinding triage:<sup>[[3]](#references)</sup>
 
 `lean4checker` bied nuttige verdediging in diepte, maar vertrou op die strukturele korrektheid van `.olean`-lêers; die uitvoering van onbetroubare Lean-meta-kode kan ook die nagaanomgewing self kompromitteer. Vir hoërisikobewyse voer comparator die bewys buite die sandbox uit, kontroleer die stelling teen die vertroude uitdaging en kan dit deur onafhanklik geïmplementeerde checkers herafspeel. Implementeringsdiversiteit verminder die kans dat een samesteller-, looptyd- of kernfout dieselfde vals resultaat oral valideer.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [`String.Pos.Raw.extract`-model/looptyd-wanaanpassing en gebruik-na-vrymaking - Lean-kwessie #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Herstel `String.Pos.Raw.extract`-model/looptyd-wanaanpassing - Lean-PR #14717](https://github.com/leanprover/lean4/pull/14717)

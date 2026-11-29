@@ -116,7 +116,7 @@ owner = newOwner;
 - Voer die bundler se multi-pass-validasie en ’n traced full-bundle check uit voordat dit vrygestel word.
 - Vir ERC-7702, bind init aan EOA-autorisering en laat dit slegs een keer toe; in ERC-4337-vloeie, beperk die caller tot `EntryPoint.senderCreator()`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [ERC1271 Replay - 15+ spanne geraak (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
 - [2] [Ses foute in ERC-4337 smart accounts (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)

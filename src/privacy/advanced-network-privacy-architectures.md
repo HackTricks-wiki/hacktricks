@@ -155,7 +155,7 @@ Vir 'n gemagtigde red team moet enige poging om verkeer minder herkenbaar te maa
 | Weggooibare sessie beëindig | Instanstoestand weg; goedgekeurde bewyse afsonderlik behou | Volhardingsgrens het misluk |
 | Beheerder-opsoek uitgevoer | Aktiwiteit karteer onmiddellik na engagement/operateur | Red-team-aanspreeklikheid het misluk |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Apple Platform Security — iCloud Private Relay-sekuriteit](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

@@ -97,7 +97,7 @@ Gereedskap soos **dnstwist** (`--fuzzers homoglyph`) of **urlcrazy** kan visueel
 
 Hierdie voorbeelde is afkomstig van Unit 42-navorsing (Julie 2025) en illustreer hoe homograafmisbruik met URL-herleiding en CAPTCHA-ontduiking gekombineer word om geoutomatiseerde ontleding te omseil.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Die Homograaf-illusie: Nie Alles Is Soos Dit Lyk Nie](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Unicode-karakterkodetabelle](https://www.unicode.org/charts/)

@@ -406,7 +406,7 @@ Hierdie soort versagting is ook die moeite werd om vir ander kernel-LPE's te ont
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [HTB Bamboo – kaping van 'n script wat as root uitgevoer word in 'n PaperCut-gids wat deur gebruikers beskryfbaar is](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

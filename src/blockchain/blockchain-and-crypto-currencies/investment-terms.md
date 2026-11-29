@@ -65,7 +65,7 @@ Hefboomwerking vergroot sowel winste as verliese en maak likwidasie moontlik ná
 * **Termynkontrakte:** Die wins of verlies is gebaseer op die verskil tussen die markprys by verstryking en die ooreengekome prys in die kontrak.
 * **Opsies:** Die koper maak wins wanneer die mark gunstig beweeg tot verby die uitoefenprys met meer as die betaalde premie. Die verkoper maak wins deur die premie te behou as die opsie nie uitgeoefen word nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [CFTC - Die ekonomiese doel van termynmarkte](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Grondbeginsels van termynmarkte](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

@@ -80,7 +80,7 @@ Een RollJam-implementering benut die ontvanger se bandwydte: die jammer stuur na
 
 Tydens toetsing teen ’n aftermarket rolling code-stelsel wat in ’n motor geïnstalleer is, het **die onmiddellike stuur van dieselfde kode twee keer** die alarm en immobiliseerder **geaktiveer**, wat ’n unieke **denial of service**-geleentheid gebied het. Ironies genoeg was die manier om die alarm en immobiliseerder **te deaktiveer** om die **afstandbeheerder te druk**, wat ’n aanvaller die vermoë gee om **aanhoudend ’n DoS-aanval uit te voer**. Of kombineer hierdie aanval met die **vorige een om meer kodes te bekom**, aangesien die slagoffer die aanval so gou moontlik sal wil stop.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Flipper Zero-dokumentasie - Sub-GHz-frekwensies volgens streek](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Omseiling van Rolling Code-stelsels - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

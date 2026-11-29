@@ -44,7 +44,7 @@ Die gekombineerde PoC gebruik die volgende volgorde; die geheuekopie-APC’s wor
 
 Die afwesigheid van `NtWriteVirtualMemory` beteken **nie** dat daar geen skryfbewerkings in die teiken is nie: `GetThreadDescription` en `RtlMoveMemory` voer dit binne die teiken uit.<sup>[[1]](#references)[[3]](#references)</sup> Gewone user-APC-aflewering hang ook daarvan af dat die gekose thread sy APC-tou verwerk; ’n `WrQueue`-momentopname en ’n alert waarborg nie onmiddellike uitvoering in die algemeen nie.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> Die voorbeeld vermy die skep van afgeleë threads, opskorting en direkte konteksvervanging, maar bly waarneembaar deur sy APC’s en beskermingsoorgang.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Waiting Thread Hijacking](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

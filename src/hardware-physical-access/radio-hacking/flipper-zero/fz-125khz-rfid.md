@@ -45,7 +45,7 @@ Net so druk die afgebeelde HID-kaart slegs twee van die drie ID-grepe af.
 
 Nadat ’n tag gelees is of sy ID handmatig ingevoer is, kan Flipper Zero die gestoorde toegangsbewys naboots. Vir ondersteunde skryfbare tags kan dit ook die gestoorde data na ’n versoenbare kaart skryf.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Flipper Zero: ’n Diepduik in RFID-protokolle](https://blog.flipperzero.one/rfid/)
 

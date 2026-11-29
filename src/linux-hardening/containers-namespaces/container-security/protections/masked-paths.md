@@ -118,7 +118,7 @@ Wat hier interessant is:
 
 Gemaskerde paaie is gewoonlik by verstek teenwoordig. Die grootste operasionele probleem is nie dat hulle in die runtime ontbreek nie, maar dat hulle doelbewus ontmasker word of dat host bind mounts die beskerming ongedaan maak.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Open Container Initiative - Linux-containerkonfigurasie: Gemaskerde paaie](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Podman-dokumentasie - sekuriteitsopsies vir `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

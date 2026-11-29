@@ -899,7 +899,7 @@ Dit beteken dat **tydsberekening alleen** genoeg kan wees om geheime deur ’n g
 - Oorweeg opvulling / normalisering van latensie en tokenverslagdoening, met die besef dat tydsberekeningsverdediging raserig en duur is.
 - Verskaffers behoort redenasie-artefakte kriptografies aan rekening, sessie, model, versoek en transkripsiekonteks te bind om herhaling oor verskillende kontekste te verwerp.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 - [1] [Jou AI-agent se konfigurasie is nou die payload: Hoe aanvallers ontwikkelaar-agent-harnasse teiken](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Prompt injection-ingenieurswese vir aanvallers: Uitbuiting van GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Afstandkode-uitvoering via prompt injection in GitHub Copilot](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

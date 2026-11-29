@@ -185,7 +185,7 @@ Vir relays met verdeelde kennis, roete-afgedwonge werkladings, pluggable transpo
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [EFF — Kies die VPN wat reg is vir jou](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Riglyne vir toestelbeveiliging: Virtuele privaat netwerke](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

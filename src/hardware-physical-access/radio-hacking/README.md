@@ -16,7 +16,7 @@ Radio-sekuriteitstoetsing ondersoek hoe ’n toestel draadlose seine uitstuur, o
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Great Scott Gadgets - Sagtewaregedefinieerde radio met HackRF](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

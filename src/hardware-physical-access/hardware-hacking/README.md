@@ -51,7 +51,7 @@ SWD is Arm se tweepen-, pakketgebaseerde ontfoutingskoppelvlak.<sup>[[4]](#refer
 
 Die koppelvlak gebruik die tweerigting-**SWDIO** vir data en **SWCLK** vir die klok. Baie toestelle implementeer ’n **Serial Wire/JTAG Debug Port (SWJ-DP)** wat die keuse tussen SWD en JTAG op gedeelde penne moontlik maak.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [IEEE 1149.1-werkgroep — JTAG en grensskandering](https://sagroups.ieee.org/1149/1/)
 - [2] [JTAGulator-dokumentasie](https://github.com/grandideastudio/jtagulator/wiki)

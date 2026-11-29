@@ -161,7 +161,7 @@ Opera se data is geleë in `/Users/$USER/Library/Application Support/com.operaso
 
 Hierdie paaie en opdragte is noodsaaklik om toegang te verkry tot die blaaidata wat deur verskillende webblaaiers gestoor word en dit te verstaan.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Forensiese ondersoek van webblaaiers: 'n Gids tot forensiese ontleding van webblaaiers](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS-insidentreaksie | Deel 3: Stelselmanipulasie](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

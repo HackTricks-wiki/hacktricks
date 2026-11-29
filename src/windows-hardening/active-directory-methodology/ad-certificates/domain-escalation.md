@@ -1146,7 +1146,7 @@ Wanneer verifikasie oor ’n trust plaasvind, voeg AD die **Authenticated Users 
 Albei scenario’s lei tot ’n **vergroting van die aanvalsoppervlak** van een forest na ’n ander. ’n Aanvaller kan die instellings van die sertifikaatsjabloon uitbuit om bykomende voorregte in ’n buitelandse domein te verkry.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [aniqfakhrul/CVE-2026-54121 PoC-bewaarplek](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Certighost tegniese ontleding](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

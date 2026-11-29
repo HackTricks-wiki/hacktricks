@@ -190,7 +190,7 @@ Die Python-API en ekwivalente Go- en Rust-implementasies is as verwysings beskik
 
 Om ’n herwonne geheim teen ’n ander rekening te gebruik, vereis ook bewyse dat die blootgestelde hash met **dieselfde** geheim en transformasie gegenereer is, plus ’n afsonderlike toegangspad of aanmeldpad. ’n Hashing-helper wat as root loop, behoort slegs as ’n orakel beskou te word as die gebruiker met laer voorregte dit onder die geldende beleid kan aanroep; passiewe gasheerenumerasie hoef dit nie aan te roep of gekose wagwoorde in te dien nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [SkullSecurity - Alles wat jy moet weet oor hash-lengte-uitbreidingsaanvalle](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Die HMAC (Keyed-Hash Message Authentication Code)](https://csrc.nist.gov/pubs/fips/198-1/final)

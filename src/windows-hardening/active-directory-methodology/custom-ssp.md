@@ -39,7 +39,7 @@ Monitor veranderinge aan `...\Lsa\Security Packages` en onverwagte DLL-ladings i
 
 Waar dit versoenbaar is, aktiveer bykomende LSA-beskerming en ondersoek ongetekende of onverwagte SSP DLL's. Microsoft dokumenteer LSA-beskerming spesifiek as 'n beheermaatreël teen kode-inspuiting wat geloofsbriewe kan kompromitteer.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft Learn - Registrasie van SSP/AP DLL's](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

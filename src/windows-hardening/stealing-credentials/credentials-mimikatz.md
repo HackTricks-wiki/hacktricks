@@ -235,7 +235,7 @@ Kopieer die **ooreenstemmende** `Context` en `Derived Key` van die eerste opdrag
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [The Hacker Tools – Mimikatz-modules](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB en Entra ID: Sê hallo vir jou nuwe kasvloei](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

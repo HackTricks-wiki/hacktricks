@@ -179,7 +179,7 @@ Sonder aanporings
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [2025, die jaar van die Infostealer](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Apple sw_vers-handleiding](https://keith.github.io/xcode-man-pages/sw_vers.1.html)

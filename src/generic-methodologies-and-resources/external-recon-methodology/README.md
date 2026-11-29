@@ -748,7 +748,7 @@ Daar is verskeie nutsmiddels beskikbaar wat sommige van die voorgestelde aksies 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Jason Haddix – Die Bug Hunter's Methodology v4.0: Recon-uitgawe](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

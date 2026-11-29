@@ -255,7 +255,7 @@ Binwalk identifiseer dan bekende handtekeninge in die gerekonstrueerde binêre l
 
 U-Boot kan onderbreking deaktiveer, ’n verskafferspesifieke sleutelkombinasie vereis, of geheue-/flash-opdragte sluit. Volg die autoboot-aanporboodskap en selflaailog eerder as om blindelings karakters te stuur. As die konsole nie onderbreek kan word nie, behou die selflaailog en gebruik ’n nie-indringende firmware-verkrygingsmetode.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microchip PIC32-familieverwysingshandleiding - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Bus Pirate-dokumentasie - UART-modus en elektriese limiete](https://docs.buspirate.com/docs/command-reference/#uart)

@@ -35,7 +35,7 @@ Jy kan ’n gestoorde sleutel emuleer, ongeag of dit van ’n fisiese sleutel ge
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Tem iButton-sleutels met Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Flipper Zero-dokumentasie - Lees iButton-sleutels](https://docs.flipper.net/zero/ibutton/read)

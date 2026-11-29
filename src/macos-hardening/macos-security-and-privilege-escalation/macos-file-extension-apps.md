@@ -209,7 +209,7 @@ As jou doel passiewe kode-uitvoering is deur bloot na 'n vouer te blaai of 'n l√
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Objective-See - Afstandelike Mac-uitbuiting via pasgemaakte URL-skemas](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Om die hek te omseil: 'n nader kyk na Gatekeeper-foute op macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

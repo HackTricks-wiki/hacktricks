@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - As LDAP signing/channel binding **gedeaktiveer** is en jy ’n masjienrekening kan skep, kan tools soos **KrbRelayUp** ’n afgedwonge Kerberos-auth na LDAP relay, `msDS-AllowedToActOnBehalfOfOtherIdentity` vir jou masjienrekening op die teikenrekenaarobjek stel, en onmiddellik **Administrator** via S4U vanaf ’n ander host naboots.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Die hond swaai: Misbruik van hulpbron-gebaseerde beperkte delegering om Active Directory aan te val](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Nog ’n woord oor delegering – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

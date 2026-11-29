@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 Dit is veral nuttig wanneer plaaslike lêers leesalleen is, maar Logstash reeds geregistreer is om pyplyne op afstand te gaan haal.<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Elastic Docs: Herlaai die konfigurasielêer](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Elastic Docs: Stel gesentraliseerde pyplynbestuur op](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

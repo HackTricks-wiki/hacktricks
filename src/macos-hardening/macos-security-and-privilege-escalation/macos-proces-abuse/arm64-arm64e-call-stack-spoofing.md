@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Die resultaat is ’n belangrike vertrouensgrensfaling vir stack-gebaseerde opsporing: ’n ketting kan slegs gemapte, simboliseerbare Apple-raamwerk-PC’s bevat en steeds nie werklike beheervloei verteenwoordig nie. Unwind-uitvoer moet dus met onafhanklike bewyse oor die draad se herkoms van uitvoerbare geheue en die werklike oorgange rondom die sensitiewe API bevestig word, eerder as om dit as ’n uitvoeringspoor te beskou.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [MDSec - ARM64-stackinterne en verduistering op Apple Silicon](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Definisies van Mach-O compact unwind-kodering](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

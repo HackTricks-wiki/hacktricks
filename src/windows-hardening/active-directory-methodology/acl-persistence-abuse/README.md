@@ -449,7 +449,7 @@ Notas:
 - Maak ná gebruik skoon deur die oorspronklike inhoud/tydstempels te herstel.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Misbruik van Active Directory ACLs/ACEs](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Bevoorregte rekeninge en token-voorregte](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

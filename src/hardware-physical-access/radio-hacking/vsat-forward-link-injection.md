@@ -18,7 +18,7 @@ Die gepubliseerde MDM2200-geval het ’n GNU Radio-bronmodule vir DVB-RCS/MPE/MP
 
 Sien [radioseinanalisering](../hardware-hacking/radio.md) vir aanvanklike I/Q-ondersoek. Sien [firmware-ontleding](../firmware-analysis/) vir ontleding van firmware en ontleders aan die bordkant. Gaan terug na die [oorsig van Radio Hacking](./) vir ander koppelvlakke.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Bisping et al. - Draadlose seininspuitingsaanvalle op VSAT-satellietmodems (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: Blootlegging van inherente sekuriteitsprobleme in huidige VSAT-stelselpraktyke (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

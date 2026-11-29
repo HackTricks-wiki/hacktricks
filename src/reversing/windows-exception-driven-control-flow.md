@@ -68,7 +68,7 @@ popfq
 
 As die handler net een stap wil hê, maak `0x100` in die hervatte konteks se `EFlags` skoon voordat jy voortgaan. Onderskei ook TF-gedrewe stappe van hardewarebreekpuntgebeurtenisse deur die snelleradres en ontfoutingstoestand na te gaan; albei kan as `EXCEPTION_SINGLE_STEP` verskyn.<sup>[[8]](#references)[[9]](#references)</sup> Sien [WinDbg-uitsonderingsoutomatisering](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception) vir WinDbg se first-/second-chance-instellings vir `sxe`, `sxd` en `sxi`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Check Point Research - Anti-Debug: Uitsonderings](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Foutafhandeling deur die debugger](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

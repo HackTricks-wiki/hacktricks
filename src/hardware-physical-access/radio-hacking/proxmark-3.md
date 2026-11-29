@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Jy kan ’n skrip skep om **tag-lesers te fuzz**. Nadat jy die data van ’n **geldige kaart** gekopieer het, skryf bloot ’n **Lua-skrip** wat een of meer ewekansige **bytes** lukraak verander en kyk of die **leser** met enige iterasie ineenstort.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Proxmark3-wiki: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3-wiki: HF Magic-kaarte](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

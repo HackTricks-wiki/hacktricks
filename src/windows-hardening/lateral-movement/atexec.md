@@ -48,7 +48,7 @@ Verwyder testing tasks na gebruik:
 ```bash
 schtasks /delete /S <VICTIM> /TN <TASK_NAME> /F
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft Learn - sktasks create](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create)
 - [2] [Fortra Impacket - atexec.py](https://github.com/fortra/impacket/blob/master/examples/atexec.py)

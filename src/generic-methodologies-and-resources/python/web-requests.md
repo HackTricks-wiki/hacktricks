@@ -150,7 +150,7 @@ return 1
 term = Terminal()
 term.cmdloop()
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Requests Developer Interface](https://requests.readthedocs.io/en/stable/api/)
 - [2] [Python `cmd` — Ondersteuning vir lyngeoriënteerde command interpreters](https://docs.python.org/3/library/cmd.html)

@@ -58,7 +58,7 @@ Secure Desktop accessibility registry propagation LPE (RegPwn):
 secure-desktop-accessibility-registry-propagation-regpwn.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Om Administrator Protection te omseil deur UI Access te misbruik](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [GPHFH Deep Dive](https://projectzero.google/2026/02/gphfh-deep-dive.html)

@@ -296,7 +296,7 @@ Keras bestaan in verskeie kodebasisse/eras met verskillende beveiligingsmaatreë
 
 Herhaal toetse oor kodebasisse en formate (.keras teenoor legacy HDF5) om regressies of ontbrekende beveiligingsmaatreëls te ontbloot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Jag op kwesbaarhede in Keras-modeldeserialisering (huntr-blog)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – Kontroles vir serialisering bygevoeg](https://github.com/keras-team/keras/pull/20751)

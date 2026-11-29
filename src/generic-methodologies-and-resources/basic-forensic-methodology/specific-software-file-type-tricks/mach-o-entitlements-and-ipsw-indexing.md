@@ -202,7 +202,7 @@ Notas oor DB-draagbaarheid (indien jy jou eie indexer implementeer):<sup>[[1]](#
 Vir meer oor code signing-internals (Code Directory, special slots, DER entitlements), sien: [macOS Code Signing](../../../macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md)
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Corentin Liaud (Synacktiv), appledb_rs: ’n navorsingsondersteuningsnutsding vir Apple-platforms](https://www.synacktiv.com/publications/appledbrs-un-outil-daide-a-la-recherche-sur-plateformes-apple.html)
 - [2] [synacktiv/appledb_rs](https://github.com/synacktiv/appledb_rs)

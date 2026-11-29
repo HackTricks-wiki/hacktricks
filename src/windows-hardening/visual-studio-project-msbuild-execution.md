@@ -23,7 +23,7 @@ Die gerapporteerde projek het hulpbronlêers verklaar en daarna `MakeDir`, `Copy
 
 Dit is ’n uitvoeringsoppervlak vir ontwikkelaarprojekte, nie ’n VSIX-uitbreidingsinstallasie nie, en op sigself ook nie ’n voorregteverhoging nie. As die opgevoerbare uitvoerbare lêer ’n kwaadwillige aangrensende `.exe.config`-lêer of DLL gebruik, gaan voort met [AppDomainManager-kaping en DLL-sideloading](windows-local-privilege-escalation/dll-hijacking/).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Unit 42 - Blinder Tunnel-veldtog teiken Irakse infrastruktuur](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Visual Studio-integrasie (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

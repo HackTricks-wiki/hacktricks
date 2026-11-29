@@ -338,7 +338,7 @@ Dit is kennisgewings wat die gebruiker op die skerm moet sien:
 - **The Bulletin Board**: Dit wys in iOS ’n banier wat verdwyn en in die Notification Center gestoor word.
 - **`NSUserNotificationCenter`**: Die verouderde kennisgewingsentrumdiens op macOS. Op ouer weergawes is die databasis gewoonlik hier: `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`; op Sequoia en later is dit verskuif na `~/Library/Group Containers/group.com.apple.usernoted/db2/db`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [HelpNetSecurity – macOS gcore-reg het onttrekking van die Keychain-hoofsleutel toegelaat (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Beskerming van Keychain-data](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

@@ -32,7 +32,7 @@ In elk geval is Visual Studio nie die beste tool om 'n ontleding van die dump se
 
 Jy behoort dit met **IDA** of **Radare** oop te maak om dit **in diepte** te inspekteer.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Volatility-raamwerk](https://github.com/volatilityfoundation/volatility)
 - [2] [Volatility-gebruik](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

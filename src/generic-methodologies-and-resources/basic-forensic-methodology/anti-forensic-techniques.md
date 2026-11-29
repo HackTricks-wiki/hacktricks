@@ -333,7 +333,7 @@ Vir ontleding van afgeplatte control flow, sien [om afgeplatte control flow met 
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Sophos X-Ops – AuKill: ’n Gewapende kwesbare drywer om EDR te deaktiveer (Maart 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Patching EtwEventWrite vir stealth: Opsporing en jag (Junie 2024)](https://redcanary.com/blog/etw-patching-detection)

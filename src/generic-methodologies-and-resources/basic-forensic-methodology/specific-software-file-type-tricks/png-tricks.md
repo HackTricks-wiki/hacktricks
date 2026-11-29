@@ -175,7 +175,7 @@ Vir sensitiewe bewyse, werk altyd op ’n **kopie** en bewaar hashes van die oor
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Uitbuiting van aCropalypse: Herstel van afgesnyde PNG’s](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Aanhoudende PHP-payloads in PNG’s: Hoe om PHP-kode in ’n beeld in te sluit – en dit daar te hou](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

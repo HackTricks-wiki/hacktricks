@@ -129,7 +129,7 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - Security Event ID 4670 (Ouditbeleid vir objek moet geaktiveer wees) – Toestemmings op ’n objek is verander
 - AD ACL Scanner - Skep en vergelyk verslae van ACL’s. [https://github.com/canix1/ADACLScanner](https://github.com/canix1/ADACLScanner)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Impacket Veranderingslogboek](https://github.com/fortra/impacket/blob/master/ChangeLog.md)
 - [2] [DirSync: Benutting van replikasie-Get-Changes en Get-Changes-In-Filtered-Set](https://simondotsh.com/infosec/2022/07/11/dirsync.html)

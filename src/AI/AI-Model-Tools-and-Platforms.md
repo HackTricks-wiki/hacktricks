@@ -81,7 +81,7 @@ Vir black-box-vingerafdrukbepaling en toetsing van self-hosted model runners, ag
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

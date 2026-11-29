@@ -129,7 +129,7 @@ Voor beduidende waarde, grensoverschrijdende aktiwiteit, privacy-enhancing coord
 
 Vir Bitcoin Silent Payments, fully shielded Zcash, GNU Taler, federated Chaumian e-cash en BOLT 12, gaan voort na [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Bitcoin.org — Beskerm jou privaatheid](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Privaatheidskenmerke](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

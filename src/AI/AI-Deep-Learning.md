@@ -418,7 +418,7 @@ Daarbenewens volg diffusiemodelle tipies hierdie stappe om 'n beeld uit 'n teksa
 2. **Geraasmonsterneming**: 'n Ewekansige geraasvektor word uit 'n Gaussiese verspreiding gemonster.
 3. **Diffusiestappe**: Die model pas 'n reeks diffusiestappe toe en omskep die geraasvektor geleidelik in 'n beeld wat met die teksaanwysing ooreenstem. Elke stap behels die toepassing van aangeleerde transformasies om die geraas uit die beeld te verwyder.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [PyTorch - Tutoriaal oor neurale netwerke](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

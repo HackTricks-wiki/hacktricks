@@ -117,7 +117,7 @@ As daar geen **read-only/no-exec**-beskermings is nie, kan ’n command channel 
 
 Jy kan **voorbeelde** vind van die uitbuiting van RCE-kwesbaarhede om scripting-language-**reverse shells** te verkry en binaries vanuit geheue uit te voer in [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [DEF CON 31 - Verkenning van Linux-geheue-manipulasie vir stealth en evasion](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Stealth-inbrake met DDexec-ng & dlopen() in geheue - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

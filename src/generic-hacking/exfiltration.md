@@ -632,7 +632,7 @@ wine exe2bat.exe nc.exe nc.txt
 
 Kopieer-plak dan die teks in die windows-shell, en ’n lêer met die naam nc.exe sal geskep word.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Lêers na Windows oordra](https://chryzsh.gitbooks.io/pentestbook/content/transfering_files_to_windows.html)
 - [2] [Google Public DNS - DNS-over-HTTPS (DoH)](https://developers.google.com/speed/public-dns/docs/doh)

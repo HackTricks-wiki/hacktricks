@@ -383,7 +383,7 @@ Versuim om dienste te lys, sluit nie toegang tot ’n **bekende diens** uit nie.
 
 As ’n diens-ACL hierdie groep regte gee om die diens te verander en te begin, wys die diens na ’n arbitrêre opdrag, begin dit as `LocalSystem` en herstel dan die oorspronklike `binPath`. As diensbeheer beperk is, gebruik eerder die `Backup Operators`-tegnieke hierbo om `NTDS.dit` te kopieer.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [ired.team – Bevoorregte rekeninge en token privileges](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Misbruik van SeLoadDriverPrivilege vir voorregte-eskalasie](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

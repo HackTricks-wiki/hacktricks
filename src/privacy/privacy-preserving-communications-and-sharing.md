@@ -177,7 +177,7 @@ Privacy Pass is ’n toepassingfunksie, nie iets wat ’n gebruiker op ’n arbi
 - [ ] Herstel werk sonder om onverwante identiteite te oorbrug.
 - [ ] Logs, geskiedenis en tydelike deeldienste het ’n afsluitings-/retensiereël.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Signal — Privaatheid van telefoonnommers en gebruikersname](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

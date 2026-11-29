@@ -141,7 +141,7 @@ ad ntqsi off
 
 Hierdie bewerkings verander proses- en kerneltoestand. ’n Omval, ’n verouderde inline hook, ’n verkeerde struktuur-offset of onvoltooide patch-herstel kan die VM destabiliseer. Daarom is snapshots en ’n geïsoleerde toetsondertekeningsomgewing verpligtend.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [KernelFlirt-bewaarplek en hoofdokumentasie](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt-konsoleverwysing](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

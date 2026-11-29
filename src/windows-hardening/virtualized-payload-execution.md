@@ -93,7 +93,7 @@ Vir ontleding van VMProtect 3.x-packing, sien [geëmuleerde uitpak en invoerhers
 ../generic-hacking/reverse-shells/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [RISC-Y Business: Bou van 'n RISC-V-virtuele masjien vir payload-verduistering](https://secret.club/2023/12/24/riscy-business.html)
 - [2] [Fox-IT: Red teaming in die era van EDR — ontduiking deur malware-virtualisering](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)

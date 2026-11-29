@@ -291,7 +291,7 @@ Selfs ’n vaste uitvoerlêernaam kan tussen skryf en uitvoering vervang word wa
 - As lêerwysiging nodig is, beperk die presiese lêerpad en oorweeg `sudoedit` met reggestelde sudo-weergawes en streng omgewingshantering.<sup>[[1]](#references)[[2]](#references)</sup>
 - Hersien `SETENV`, `env_keep`, skryfbare werkgidse, skryfbare module-/invoerpaie, `NOEXEC`, `use_pty` en logging, maar moenie dit as ’n volledige sandbox beskou nie.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [sudo(8) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man5/sudoers.5.html)

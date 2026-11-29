@@ -40,7 +40,7 @@ Wanneer ’n KYC- of liveness-integrasie hersien word, verifieer of dit:<sup>[[1
 - **stabiele of voorspelbare challenges** gebruik wat vooraf opgeneem en in ’n generasiepyplyn gevoer kan word;
 - **`getUserMedia`-monkeypatching**, virtuele kameras, inkonsekwente blaaier-hardewaretelemetrie of ontbrekende device-attestation opspoor.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Synacktiv - KYC: Omseil ouderdomsverifikasie met generatiewe videomodelle](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

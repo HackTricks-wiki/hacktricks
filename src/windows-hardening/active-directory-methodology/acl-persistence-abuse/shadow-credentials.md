@@ -61,7 +61,7 @@ ADWS kan die skryf van sleutelbewyse hanteer wanneer direkte LDAP gefiltreer wor
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Shadow Credentials: Misbruik van Key Trust-rekeningkartering om rekeninge oor te neem](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - Gereedskap om AD-rekeninge oor te neem deur msDS-KeyCredentialLink te manipuleer](https://github.com/eladshamir/Whisker)

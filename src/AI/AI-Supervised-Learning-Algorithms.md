@@ -979,7 +979,7 @@ Ensemble methods soos hierdie demonstreer die beginsel dat *"die kombinasie van 
 
 Die neural-network-benaderings wat op die [deep-learning-bladsy](AI-Deep-Learning.md) beskryf word, kan hierdie klassieke modelle vir intrusion detection aanvul wanneer die dataset en compute budget die bykomende kompleksiteit regverdig.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [AI en Machine Learning in Cybersecurity - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regression, verduidelik - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

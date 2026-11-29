@@ -57,7 +57,7 @@ Hierdie benadering vermy direkte lêeraflaaie en benut bekende UI-elemente om ge
 - Monitor Discord-bedienerbooststatus en vanity-URL-eise.<sup>[[1]](#references)[[2]](#references)</sup>
 - Leer gebruikers om die egtheid van bedieners te verifieer en te vermy om opdragte wat vanaf die knipbord geplak is, uit te voer.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Van Vertroue tot Bedreiging: Gekaapte Discord-uitnodigings wat vir meerfase-wanwareaflewering gebruik word](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Pasgemaakte uitnodigingskakel – Discord Support](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

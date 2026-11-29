@@ -120,7 +120,7 @@ Firmware-emulasie: FIRMADYNE (https://github.com/firmadyne/firmadyne/) is ’n p
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : Hierdie lys poog om sekuriteitsverwante onderwerpe oor Electron.js te dek.
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : Inligting oor BB-programme
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [OWASP-gids vir websekuriteitstoetsing](https://owasp.org/www-project-web-security-testing-guide/)
 

@@ -259,7 +259,7 @@ Notas
 - Jy kan dieselfde logika op ander COM-komponente met hoë gebruiksfrekwensie toepas; bepaal altyd eers die werklike `LIBID` vanaf `HKCR\CLSID\{CLSID}\TypeLib`.
 - Op 64-bis-stelsels kan jy ook die `win64`-subsleutel vir 64-bis-verbruikers invul.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Kaping van die TypeLib – Nuwe COM-volhardingstegniek (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – ZipLine-veldtog: ’n Gesofistikeerde uitvissingaanval wat Amerikaanse maatskappye teiken](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

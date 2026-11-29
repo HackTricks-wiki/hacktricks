@@ -147,7 +147,7 @@ Verwyder swak skryftoestemmings uit elke Machine `PATH`-gids en verwyder veroude
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Windows DLL Hijacking (Hopelik) Toegelig](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [Verdagte DLL Gelaai vir Persistence of Privilege Escalation](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

@@ -23,7 +23,7 @@ Kalibreer eers op ’n toestel wat jy beheer: versoek herhaaldelik die toestel s
 
 Elke navraag verbruik ’n eenmalige sleutel, dus vereis ’n volgehoue orakel ’n pasgemaakte kliënt wat herhaalde prekey-opvraging kan doen; die publieke artefak demonstreer slegs handmatige navrae. As die reserwe leeg gehou word, kan ander gebruikers nuwe sessies vestig sonder ’n eenmalige prekey. Dit verminder forward secrecy vir aanvanklike boodskappe totdat ’n nuwe ratchet-stap plaasvind, maar om opgeneemde ciphertext te ontgin, vereis ook toegang tot die E2EE-ciphertext en latere kompromittering van die betrokke langtermyn- en mediumtermyn-private sleutels. Bestaande gevestigde sessies word nie outomaties afgegradeer nie.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Prekey Pogo: Ondersoek na sekuriteits- en privaatheidskwessies in WhatsApp se handdrukmeganisme](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [Die X3DH-sleutelooreenkomsprotokol](https://signal.org/docs/specifications/x3dh/)

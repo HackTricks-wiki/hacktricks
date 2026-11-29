@@ -285,7 +285,7 @@ Additional idees:
 - Verwyder onnodige SPNs van gebruikersrekeninge.<sup>[[7]](#references)</sup>
 - Gebruik lang, ewekansige diensrekeningwagwoorde (25+ karakters) as bestuurde rekeninge nie haalbaar is nie; verbied algemene wagwoorde en oudit gereeld.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [HTB: Breach – NetExec LDAP kerberoast + hashcat cracking in die praktyk](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

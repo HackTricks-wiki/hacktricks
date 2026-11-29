@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - Oudit veranderinge aan `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior`. Sekuriteitsgebeurtenis 4657 teken 'n registerwaarde-wysiging aan wanneer die sleutel se SACL gekonfigureer is om **Set Value**-bewerkings te oudit.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft: Stel die Directory Services Restore Mode-administrateurwagwoord terug](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Listige Active Directory-volharding #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

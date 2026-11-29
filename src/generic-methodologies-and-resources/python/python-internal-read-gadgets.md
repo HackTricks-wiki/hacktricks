@@ -99,7 +99,7 @@ Omgewingsveranderlikes is dikwels die enigste secrets wat nodig is om van read n
 
 Onlangse CTFs en pyjail-navorsing toon betroubare read chains wat slegs met attribute access en subclass enumeration gebou is. Community-maintained lists soos [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker) katalogiseer honderde minimale gadgets wat jy kan kombineer om van objects na `__globals__`, `sys.modules` en uiteindelik sensitiewe data te beweeg.<sup>[[2]](#references)</sup> Verkies **attribute/name based searches** bo raw subclass indexes, omdat die posisie van `os._wrap_close`, `FileLoader`, `warnings.catch_warnings`, ens. tussen Python-weergawes en met ekstra imported libraries verander.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Django-dokumentasie oor kriptografiese signing](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – Python sandbox gadget-wiki](https://github.com/jailctf/pyjailbreaker)

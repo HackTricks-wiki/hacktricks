@@ -1084,7 +1084,7 @@ As jy algemene AD-taktieke wil opspoor, **moenie net staatmaak op artefakte waar
   - **Kaartjie-identiteitsnabootsing**: Die gebruik van **aes**-sleutels vir kaartjieskepping help om opsporing te ontduik deur nie na NTLM af te gradeer nie.
   - **DCSync-aanvalle**: Dit word aanbeveel om dit vanaf ’n nie-Domain Controller uit te voer om ATA-opsporing te vermy, aangesien direkte uitvoering vanaf ’n Domain Controller waarskuwings sal aktiveer.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [’n Gids vir die aanval op domeinvertrouensverhoudings](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Vertrouensverhoudings vervals vir misleiding in Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

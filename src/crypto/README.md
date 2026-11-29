@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath is dikwels nuttig vir algebraïese, rooster-, RSA- en elliptiesekromme-berekeninge.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [PyCryptodome-dokumentasie - Installasie](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath-dokumentasie - Installasiegids](https://doc.sagemath.org/html/en/installation/)

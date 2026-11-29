@@ -504,7 +504,7 @@ Speel ná ’n veldtog die gestoorde toukorpus weer af om ’n Go-dekkingsversla
 
 Voer die opdrag uit vanuit dieselfde pakket en met dieselfde `-fuzz`-teiken sodat gosentry die korrekte kasveldtogtoestand oplos.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Mutasionele grammatikafuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

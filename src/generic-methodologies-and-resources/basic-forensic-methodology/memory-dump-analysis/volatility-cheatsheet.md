@@ -747,7 +747,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 ```
 Op BIOS-gebaseerde stelsels bevat die MBR by sektor 0 die hooflaaikode en die partisietabel. Microsoft dokumenteer dat `bootsect /mbr` die kode bywerk sonder om daardie tabel te verander.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Volatility, my own cheatsheet (Part 1): Beeldidentifikasie](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [Vind die Kernel Debugger Block](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

@@ -1689,7 +1689,7 @@ Op huidige Linux-kerne met lêervermoëns laat **`CAP_SETPCAP`** ’n thread toe
 
 Die `capset()`-stelseloproep kan ’n thread se eie effective, permitted en inheritable stelle aanpas, maar die nuwe permitted stel kan nie vermoëns bevat wat buite die bestaande permitted stel val nie, en inheritable-opdaterings bly onderhewig aan kernbeperkings.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [AttackDefense (Pentester Academy) - Linux-vermoëns-privilege-escalation-laboratoriums](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Privilege-escalation in Linux](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

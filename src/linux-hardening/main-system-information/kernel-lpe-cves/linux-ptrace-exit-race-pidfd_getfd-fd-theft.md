@@ -81,7 +81,7 @@ Wanneer bevoorregte Linux-sagteware geoudit word, let op hierdie kombinasies:
 
 Wanneer die kernel geoudit word, behandel enige pad wat **ptrace-ekwivalente magtiging** tydens **taakafbreekwerk** uitvoer as hoërisiko, veral indien sukses direkte toegang tot `task->files` of ander reeds-gemagtigde prosesbronne verleen.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [CVE-2026-46333: Plaaslike root-privilege-eskalasie en credential-onthulling in die Linux-kernel se ptrace-pad (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [Qualys-advies TXT](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

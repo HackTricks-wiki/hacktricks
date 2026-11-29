@@ -39,7 +39,7 @@ iButtons kan met Flipper Zero aangeval word:
 flipper-zero/fz-ibutton.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [iButton tem met Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — 1-Wire-kommunikasie deur sagteware](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)

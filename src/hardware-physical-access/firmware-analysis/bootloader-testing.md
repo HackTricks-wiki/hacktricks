@@ -201,7 +201,7 @@ Wees versigtig wanneer jy tydens vroeë opstart met SPI/NAND-flitsgeheue werk (b
 - As die teiken dual-slot-/A/B-opdaterings gebruik, gaan die anti-rollback- en slot-desync-tegnieke in die [oorsig van firmware-ontleding](README.md) na sodat jy nie updater-only trust gaps buite die bootloader self miskyk nie.
 - As userland `fw_printenv/fw_setenv` verskaf, bevestig dat `/etc/fw_env.config` met die werklike env-berging ooreenstem. Verkeerd ingestelde offsets laat jou toe om die verkeerde MTD-streek te lees/skryf.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Metodologie vir firmware-sekuriteitstoetsing](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [Finding LogoFAIL: Die gevare van beeldontleding tydens stelselopstart](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

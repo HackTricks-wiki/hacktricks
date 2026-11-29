@@ -79,7 +79,7 @@ VS Code gebruik ’n ander extension host en manifest. Sien [VS Code extension d
 
 ’n Afsonderlike projeklaai-aanval kan ’n kwaadwillige [MSBuild `GetFrameworkPaths` target](visual-studio-project-msbuild-execution.md) uitvoer sonder om ’n VSIX te installeer.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [MDSec - Visual Studio-uitbreidings herbesoek](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - Meer oor VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

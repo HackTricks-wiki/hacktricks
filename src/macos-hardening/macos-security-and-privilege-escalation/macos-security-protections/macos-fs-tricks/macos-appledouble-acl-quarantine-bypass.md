@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft Security Blog — Gatekeeper se Achilleshiel: Ontdekking van ’n macOS-kwesbaarheid](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — Verpak Mac-sagteware vir verspreiding met `ditto`](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

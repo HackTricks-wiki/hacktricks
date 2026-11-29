@@ -126,7 +126,7 @@ Sanitisering kan bewyse of egtheid beskadig. Bewaar ’n geënkripteerde oorspro
 - [ ] Die metadata wat vir die provider sigbaar is en die retensieperiode word verstaan.
 - [ ] Teardown-, bewysretensie- en rekeningherstelprosedures is gedokumenteer.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [EFF Surveillance Self-Defense — Jou sekuriteitsplan](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Beskerming van jouself op sosiale netwerke](https://ssd.eff.org/module/protecting-yourself-social-networks)

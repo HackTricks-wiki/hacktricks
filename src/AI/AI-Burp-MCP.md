@@ -251,7 +251,7 @@ Operasionele waarskuwings: wolk-agterkante kan sessiekoekies/PII eksfiltreer ten
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Burp MCP + Codex CLI-integrasie en Caddy-handdrukoplossing](https://pentestbook.six2dez.com/others/burp)
 - [2] [Burp MCP Server BApp](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

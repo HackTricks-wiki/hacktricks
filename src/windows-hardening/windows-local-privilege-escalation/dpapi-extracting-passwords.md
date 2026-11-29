@@ -509,7 +509,7 @@ Decryption lewer die volledige JSON-konfigurasie, insluitend elke **device postu
 
 > WENK: die ander geënkripteerde artefakte (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) word met DPAPI beskerm **sonder** entropy (`16` nulgrepe). Hulle kan dus direk met `ProtectedData.Unprotect` gedekripteer word sodra SYSTEM-regte verkry is.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Synacktiv – Moet jy jou zero trust vertrou? Omseiling van Zscaler posture checks](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [DPAPI-geheime. Sekuriteitsontleding en dataherwinning in DPAPI](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

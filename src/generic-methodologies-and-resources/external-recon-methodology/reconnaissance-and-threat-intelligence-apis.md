@@ -125,7 +125,7 @@ Soek 'n domein op (registrateur, registrasie- en vervaldatums, naam-bedieners, g
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) verskaf 'n aanlyn-koppelvlak vir subdomeinontdekking.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

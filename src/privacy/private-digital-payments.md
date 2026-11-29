@@ -108,7 +108,7 @@ Vir crypto-spesifieke keuses, gaan voort na [Cryptocurrency Privacy](cryptocurre
 - [ ] Geen drempelvermyding, verbode teenparty, geldmuil, gesteelde credential of derdeparty-identiteit is betrokke nie.
 - [ ] Vereiste kwitansies, goedkeurings, belastingrekords en herstelinligting is geënkripteer en toegangsbeheer.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [US CFPB — Versoek om inligting rakende die insameling, gebruik en monetisering van verbruikersbetalings- en ander persoonlike finansiële data](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [European Central Bank — Studie oor verbruikers se betalingshoudings in die eurogebied (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

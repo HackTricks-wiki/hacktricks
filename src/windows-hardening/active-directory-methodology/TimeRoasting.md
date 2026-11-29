@@ -42,7 +42,7 @@ netexec smb <dc_fqdn> -u IT-COMPUTER3$ -p 'RecoveredPass' -k
 - Indien nodig, genereer krb5.conf vir die AD-realm: `netexec smb <dc_fqdn> --generate-krb5-file krb5.conf`
 - Map RIDs later na principals via LDAP/BloodHound sodra jy enige geauthentiseerde foothold het.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [MS-SNTP: Microsoft Simple Network Time Protocol](https://winprotocoldoc.z19.web.core.windows.net/MS-SNTP/%5bMS-SNTP%5d.pdf)
 - [2] [Secura – Timeroasting-witskrif](https://www.secura.com/uploads/whitepapers/Secura-WP-Timeroasting-v3.pdf)

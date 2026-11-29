@@ -586,7 +586,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - `X`: Onbekende lêers
 - `B`: Beskadigde lêers
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Veldgids vir malware-forensika vir Linux-stelsels: Digitale forensika-veldgidse – Hoofstuk 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Linux-logs verduidelik](https://www.plesk.com/blog/featured/linux-logs-explained/)

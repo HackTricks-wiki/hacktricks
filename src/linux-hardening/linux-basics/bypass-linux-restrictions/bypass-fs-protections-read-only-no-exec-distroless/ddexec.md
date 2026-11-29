@@ -88,7 +88,7 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 Blokkeer dit, EDR's.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [DDexec: ’n Tegniek om binêre lêers lêerloos en ongemerk op Linux uit te voer](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Linux-handleidingbladsy](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)

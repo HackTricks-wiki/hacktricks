@@ -42,7 +42,7 @@ sonder om te valideer dat `pszDomainUser` ’n mailslot path (`\\*\MAILSLOT\...`
 - Enforce mailslot namespace validation (`\\*\MAILSLOT\`) voordat client-supplied paths oopgemaak word.
 - Lock down `C:\Windows\TAPI\tsec.ini` ACLs en monitor changes; alert op `GetUIDllName` calls wat non-default paths laai.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Wie is aan die lyn? Exploiting RCE in Windows Telephony Service (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)

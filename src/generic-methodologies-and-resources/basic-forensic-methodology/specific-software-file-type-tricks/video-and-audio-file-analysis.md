@@ -12,7 +12,7 @@ Video-uitdagings behels dikwels container-formate wat oudio- en videostrome bund
 
 Hierdie verskeidenheid tools beklemtoon die veelsydigheid wat in CTF-uitdagings vereis word, waar deelnemers ’n breë spektrum van analise- en manipuleringstegnieke moet gebruik om versteekte data binne oudio- en videolêers te ontbloot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Video- en oudiolêer-analise – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

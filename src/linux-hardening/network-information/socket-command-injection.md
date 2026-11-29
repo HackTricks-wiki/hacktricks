@@ -71,7 +71,7 @@ Notas:
 - Hierdie klas bugs ontstaan wanneer waardes wat van unprivileged client state (TIDs) afgelei is, vertrou word en aan bevoorregte signal handlers of logika gekoppel word.<sup>[[1]](#references)</sup>
 - Verhard dit deur credentials op die socket af te dwing, message-formate te valideer en bevoorregte bewerkings van eksterne thread identifiers te ontkoppel.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Jailbreak webOS vir pret (net vir pret)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS TV Path Traversal, Authentication Bypass en Volledige Device Takeover (SSD Disclosure)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

@@ -56,7 +56,7 @@ Pas die sertifikaatverwerkingsvereistes in RFC 5280 toe wanneer ’n valideerder
 
 Certificate Transparency verskaf publiek ouditbare logboeke van uitgereikte sertifikate.<sup>[[6]](#references)</sup> Soek na ’n domein met crt.sh tydens gemagtigde bate-ontdekking.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [OpenSSL-dokumentasie - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [OpenSSL-dokumentasie - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

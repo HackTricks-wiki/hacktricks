@@ -301,7 +301,7 @@ Repo: https://github.com/dhsdshdhk/stegpy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Flagvent 2025 (Medium) — pink, Santa se wenslys, Kersfees-metadata, vasgelegde geraas](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [HackVent 2024-verslag — verwronge kleure](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

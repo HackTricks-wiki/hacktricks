@@ -139,7 +139,7 @@ Moenie anti-forensics, log destruction, compromised relays of false subscriber i
 - [ ] Provider-abuse cases is closed en die kliënt ontvang finale source indicators.
 - [ ] 'n Tweede operator verifieer dat geen infrastructure aktief oorbly nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [NIST CSRC — Reëls vir Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Tegniese Gids tot Information Security Testing en Assessment](https://csrc.nist.gov/pubs/sp/800/115/final)

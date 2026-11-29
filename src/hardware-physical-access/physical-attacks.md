@@ -235,7 +235,7 @@ Na die tiende siklus stel die EC ’n vlag wat die BIOS opdrag gee om NVRAM by d
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [GDDRHammer: Ry-Rowhammer-aanvalle van moderne GPU’s wat DRAM-rye grootliks versteur — Rowhammer-aanvalle oor komponente heen](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: GDDR-geheue hamer om GPU-bladsytabelle vir pret en wins te vervals](https://stefan1wan.github.io/files/GeForge.pdf)

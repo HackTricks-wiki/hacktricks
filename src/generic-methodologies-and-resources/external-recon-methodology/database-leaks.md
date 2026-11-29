@@ -29,7 +29,7 @@ Vir API-toegang en diensspesifieke waarskuwings wanneer jy na breach- of reputas
 
 - [Leaker](https://github.com/vflame6/leaker) - Passiewe CLI vir leak-opsporing wat verskeie aanlynbronne volgens e-posadres, gebruikersnaam, domein, sleutelwoord of telefoon deursoek.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Gebruik van die GreyNoise Visualizer](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

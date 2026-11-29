@@ -660,7 +660,7 @@ Geen client-side test bewys dat ’n investigator of defender watch nie. Monitor
 7. Compare logs by elke component wat jy beheer.
 8. Record residual timing, provider-, endpoint- en physical links.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

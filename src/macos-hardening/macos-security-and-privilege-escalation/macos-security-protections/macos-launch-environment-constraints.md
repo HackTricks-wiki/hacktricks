@@ -185,7 +185,7 @@ Ná die regstelling word **beide** die ingeboude en die verskafde constraints ge
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Objective by the Sea #OBTS v6.0 Dag 2 (Regstreekse stroom)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: Omseiling van Launch Constraints op macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

@@ -75,7 +75,7 @@ Eienskappe vir hoë-sein-regressietoetse is:<sup>[[1]](#references)[[2]](#refere
 - Mislukte selftoekennings wysig nie die ACL of aktiveer daaropvolgende bevoorregte oproepe nie.
 - Modusveranderinge kan nie stilweg verander watter voorstelling ’n magtigingskontrole as gesaghebbend beskou nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Toestandafwyking maak ongemagtigde toegang moontlik (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Stel verouderde aanbodkontroles reg](https://github.com/provenance-io/provenance/pull/2734)

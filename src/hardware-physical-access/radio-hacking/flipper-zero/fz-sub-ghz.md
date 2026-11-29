@@ -99,7 +99,7 @@ Gaan die amptelike lys van streekfrekwensies na voordat jy seine uitstuur.<sup>[
 > [!TIP]
 > Kry dBm-waardes van die gestoorde frekwensies
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Sub-GHz - Flipper Zero-gebruikersdokumentasie](https://docs.flipperzero.one/sub-ghz)
 - [2] [Texas Instruments CC1101-datablad](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

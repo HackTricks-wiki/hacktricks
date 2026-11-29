@@ -401,7 +401,7 @@ Die kode wat deur MIG gegenereer word, roep ook `kernel_debug` aan om logs oor b
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [bootstrap_cmds — `migcom.tproj` (die MIG-samesteller self)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (voorbeeld van ’n MIG-substelseldefinisie)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

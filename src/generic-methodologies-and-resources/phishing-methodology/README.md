@@ -702,7 +702,7 @@ Verdedigingswenke:
 - Laat crawlers met mobiele vingerafdrukke en JS geaktiveer loop om inhoud wat agter kontroles versteek word, bloot te lê.
 - Stel waarskuwings in vir verdagte 500-antwoorde ná `POST /detect` op domeine wat onlangs geregistreer is.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Genereer domeinvariasies wat in phishing gebruik word (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Phishing opspoor: Gereedskap en tegnieke (0xPatrik)](https://0xpatrik.com/phishing-domains/)

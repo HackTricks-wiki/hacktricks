@@ -131,7 +131,7 @@ Omdat elke stille probe gedekripteer en bevestig moet word, veroorsaak die aanho
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Roekelose gefluister: Uitbuiting van stille afleweringsbewyse om gebruikers op mobiele kitsboodskappers te monitor](https://arxiv.org/html/2411.11194v4)
 - [2] [Hoop op aflewering: Onttrekking van gebruikersliggings uit mobiele kitsboodskappers](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

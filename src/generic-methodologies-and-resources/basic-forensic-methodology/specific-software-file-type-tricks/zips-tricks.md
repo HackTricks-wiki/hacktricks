@@ -281,7 +281,7 @@ Dit is nie net vir pakket-ekosisteme belangrik nie: dieselfde klas dubbelsinnigh
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [CTF-forensiese veldgids (Mike se blog, CTF-kategorie)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Deel 1 – ’n Multi-stadium dropper (APK ZIP-teen-omkering)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

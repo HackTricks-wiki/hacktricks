@@ -94,7 +94,7 @@ Op Linux kan die ancestor PID namespace van die host prosesse in 'n container se
 
 Wanneer host credentials, capabilities en LSM/ptrace-beleid dit toelaat, kan 'n toepaslik bevoorregte host-ondersoeker **prosesgeheue dump** en vir **credentials** soek, [**net soos in die volgende voorbeeld**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Docker container diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

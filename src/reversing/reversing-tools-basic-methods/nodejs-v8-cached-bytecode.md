@@ -95,7 +95,7 @@ Herken ook closures wat ’n gestoorde funksie een keer aanroep, sy verwysing ui
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Breek die seël: Statiese deobfuskasie van JSCeal se gecompileerde V8-bytecode](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

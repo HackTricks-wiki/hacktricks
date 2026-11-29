@@ -77,7 +77,7 @@ Die omskakeling hier is gebaseer op TrustedSec se navorsingsreeks “Kom ons klo
 | Geen leesreikafstand nie | Battery of bedrading lê *bo-op* die antenna | Lei kabels anders en hou 2 cm speling rondom die ferrietlus |
 | Gonser tjirp steeds | Skakelaar is op die positiewe draad in plaas van die negatiewe bedraad | Skuif die afskakelskakelaar sodat dit die **negatiewe** luidsprekerspoor onderbreek |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Kom ons kloon ’n kloner – Deel 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

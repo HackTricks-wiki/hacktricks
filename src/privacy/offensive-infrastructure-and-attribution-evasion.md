@@ -295,7 +295,7 @@ Vul hierdie tabel vir elke roete in voor ontplooiing en ná data-insameling:
 
 As een gewone verskaffer elke kolom kan invul, bied die argitektuur verberging teenoor die teiken, maar nie robuuste skeiding nie. As geen interne beheerder aktiwiteit aan ’n opdrag kan koppel nie, is dit ongeskik vir professionele red teaming.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [MITRE ATT&CK — Acquire Infrastructure (T1583), Compromise Infrastructure (T1584), and Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — China-nexus espionage actors use ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

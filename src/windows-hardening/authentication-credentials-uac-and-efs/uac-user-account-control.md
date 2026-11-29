@@ -416,7 +416,7 @@ logman stop AdminProtectionTrace -ets
 
 Die ring het 128 gleuwe van 173 grepe. Sy skryf- en leestellers is by `0x414` en `0x418`, met gleuf `N` by `0x41c + 173*N`. Stel die gleuf se eerste greep op `0` vir gewone teks, kopieer ’n 40-greep Windows `INPUT` onmiddellik daarna, en verhoog dan die skryfteller. Vir ’n administrateur met medium integriteit wat ’n toestemmingsaanporboodskap sien, kan ’n sleutelbord-`Y`-druk-en-loslaat die bevestigende UAC-beheer aktiveer nadat ’n uitvoerbare lêer wat verhoging versoek, begin is; dit kan nie ’n aanmeldbewysaanporboodskap vir ’n standaardgebruiker beantwoord nie. Die **toestemmingshek bly belangrik**: die hulpproses stuur invoer slegs aan nadat die gebruiker sy `InputEnabled`-aanporboodskap vir die huidige magtigingstydperk van 90 dae goedgekeur het. ’n Leesbare/skryfbare afbeelding alleen bewys nie dat invoer die aanporboodskap bereik nie; vergelyk die leesteller voor en ná ’n beheerde toets. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Hoe User Account Control werk](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

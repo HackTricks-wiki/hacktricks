@@ -105,7 +105,7 @@ Pas hierdie reëls toe vir driver-kode:<sup>[[3]](#references)[[4]](#references)
 - Vermy `File*BypassAccessCheck`-klasse vir gebruiker-gedrewe bewerkings. As interne kode dit werklik nodig het, beperk daardie pad met ’n magtigingsbesluit wat onafhanklik is van gebruiker-beheerde toegangsvlae.
 - Patch die betrokke stelsels. Die kwesbare aanvalsvlak is relevant wanneer Virtual Machine Platform `storvsp.sys` laai.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

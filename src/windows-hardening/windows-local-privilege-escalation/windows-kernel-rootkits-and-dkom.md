@@ -87,7 +87,7 @@ Die sterkste sein is teenstrydigheid tussen lae, nie een lêernaam of hash nie. 
 4. Object-/registry-/process-/image-callbacks, minifilter-instances en hooks waarvan die adresse nie aan ’n normaal geënumeerde driver behoort nie.
 5. Verskille tussen lysgebaseerde en scan-gebaseerde inventarisse van prosesse, modules, callbacks en netwerke.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Kaspersky Securelist - HoneyMyte verbeter CoolClient met ’n ondertekende Windows-kernel-rootkit](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [LocalStranger README](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

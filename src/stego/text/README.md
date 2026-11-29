@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 As reekse verskeie waardes per verklaring bevat, skei dit eers op kommas en normaliseer dit (`tr ',+' '\n'`). Python kan die grepe ontleed en uitvoer wanneer die formatering inkonsekwent is.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Unicode Tegniese Verslag #36: Unicode-sekuriteitsoorwegings](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: Unicode-steganografie met zero-width-karakters en homoglife](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

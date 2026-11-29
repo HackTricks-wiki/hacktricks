@@ -562,7 +562,7 @@ Dit beteken dat **hardware binding uitvoer van die toestel af verhoed, maar nie 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Unit 42 – ’n Ondersoek na jare se onopgemerkte operasies wat sektore met hoë waarde geteiken het](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
 - [2] [0xdf – HTB/VulnLab JobTwo: Word VBA-makro-phishing via SMTP → hMailServer-aanmeldingsbewysdekripsie → Veeam CVE-2023-27532 na SYSTEM](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)

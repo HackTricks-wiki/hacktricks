@@ -88,7 +88,7 @@ Die CLI definieer die volgende opsies en uitvoerlêername:<sup>[[2]](#references
 - Behandel onttrekte webhook-URL’s as geloofsbriewe. Moenie hulle bloot aanroep om te toets of hulle werk nie; bewaar hulle veilig, koördineer herroeping of rotasie, en gebruik verwante netwerktelemetrie vir terugwerkende soektogte.<sup>[[7]](#references)</sup>
 - Uitwissing aan die bedienerkant waarborg nie dat plaaslik gekaste grepe vernietig is nie. Indien verkryging moontlik is, versamel die hele `Cache`-gids en verwante gidse op dieselfde vlak (`Code Cache`, `GPUCache`) voordat hulle verwyder word of die kas herskep word.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Discord Forensiese Suite (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord Forensiese Suite CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

@@ -94,7 +94,7 @@ Hierdie opdragte behou die oorspronklike werkvloei as **illustratiewe sintaksis*
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [LoRaWAN-ouditraamwerk (LAF)](https://github.com/IOActive/laf)
 - [2] [Trend Micro LoRaPWN-oorsig](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)

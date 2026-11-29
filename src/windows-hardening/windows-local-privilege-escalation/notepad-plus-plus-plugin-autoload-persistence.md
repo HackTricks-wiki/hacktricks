@@ -98,7 +98,7 @@ Operasioneel is dit nuttig wanneer jy die volgende wil hê:
 - Stel ’n basislyn van wettige inproppe op en ondersoek enige nuwe DLL wat die normale Notepad++-inprop-koppelvlak uitvoer, maar ook shells, PowerShell of netwerkbeacons begin.
 - Dwing inpro 설치 via **Plugins Admin** af en beperk die uitvoering van portable kopieë vanaf onbetroubare paaie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [TrustedSec - Notepad++ Inproppe: Inprop en loonvrag](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ Gebruikershandleiding - Inproppe](https://npp-user-manual.org/docs/plugins/)

@@ -138,7 +138,7 @@ Kontroleer of die payloads dokumentteks, gebruikeridentifiseerders of tenantname
 
 Verifikasie op hierdie bedieners kan ook te laat plaasvind. In Chroma se Python FastAPI-bediener (1.0.0 tot minstens 1.5.8, CVE-2026-45829) het die roete vir die skep van versamelings die kliëntverskafde inbeddingsfunksie gebou voordat die verifikasiekontrole plaasgevind het. ’n Konfigurasie wat na ’n aanvaller-beheerde Hugging Face-model met `trust_remote_code: true` verwys het, het die aanvaller se kode uitgevoer, selfs toe die versoek afgekeur is. Die Rust-frontend is nie geraak nie.<sup>[[32]](#references)</sup> Wanneer ’n versoek model- of plugin-konfigurasie bevat, toets dit sonder geloofsbriewe en kyk vir ’n uitgaande versoek na jou modelbewaarplek.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Ollama FAQ](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Ollama API-dokumentasie](https://github.com/ollama/ollama/blob/main/docs/api.md)

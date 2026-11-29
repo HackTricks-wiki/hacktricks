@@ -119,7 +119,7 @@ Sien [NATS / JetStream pentesting](../../network-services-pentesting/4222-pentes
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [ADIDNS herbesoek - WPAD, GQBL en meer](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [DNS-rekords vervals deur DHCP DNS Dynamic Updates te misbruik](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

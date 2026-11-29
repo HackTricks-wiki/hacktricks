@@ -48,7 +48,7 @@ Dit hou ’n gevaar vir die fisiese proses in en is nie ’n veilige bewys-van-k
 - [OPC UA-toetsing](../network-services-pentesting/4840-pentesting-opc-ua.md) dek die industriële data-uitruildiens.
 - [BACnet-toetsing](../network-services-pentesting/47808-udp-bacnet.md) dek beheernetwerke vir gebou-outomatisering.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [NIST SP 800-82 Rev. 3 - Gids tot sekuriteit vir operasionele tegnologie (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Omseiling van verifikasie in Danfoss System-Managers SM800 en SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

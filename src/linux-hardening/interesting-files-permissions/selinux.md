@@ -275,7 +275,7 @@ Hierdie bladsy hou die container-inhoud kort om duplisering te vermy. Kyk na die
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Red Hat-dokumentasie: Gebruik van SELinux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/using_selinux/index)
 - [2] [SETools: Beleidontledingsnutsmiddels vir SELinux](https://github.com/SELinuxProject/setools)

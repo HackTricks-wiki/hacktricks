@@ -732,7 +732,7 @@ Nog ’n verdagte primitief is **native-code preloading**. ’n Skill wat `LD_PR
 - Aanvaar dat openbare skill-markplekke **onbetroubare kode-uitvoering** plus **prompt injection** behels, nie net hergebruik van dokumentasie nie.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Model Context Protocol – Inleiding](https://modelcontextprotocol.io/introduction)
 - [2] [MCP-sekuriteitskennisgewing: tool-poisoning-aanvalle](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

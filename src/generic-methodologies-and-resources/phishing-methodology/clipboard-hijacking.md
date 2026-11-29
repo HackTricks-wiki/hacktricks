@@ -296,7 +296,7 @@ Onlangse Red Canary-telemetrie toon dat die bestendige aanwyser **nie een spesif
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Herstel die klik: voorkoming van die ClickFix-aanvalsvektor](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [Pastejacking PoC – GitHub](https://github.com/dxa4481/Pastejacking)

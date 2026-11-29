@@ -123,7 +123,7 @@ Wanneer jy zero-copy-netwerkverkeer oudit, moet jy nie jou soektog beperk tot he
 
 ’n Robuuste oplossing moet alle roetes dek waardeur die skb kan voortbestaan—insluitend action continuation en recirculation—en moet rekening hou met clones wat `skb_shinfo()` deel. Aan die consumer-kant maak authentication failure nie plaintext-skrywings ongedaan wat reeds deur ’n in-place AEAD-transformasie uitgevoer is nie; daarom moet kontroles vir vreemde stoorspasie plaasvind voordat dekripsie begin.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Doyensec netdev-regstellingsreeks: net: moenie zerocopy-fragmerkers van ’n aangestuurde skb stroop nie](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Open vSwitch se verwydering van aangestuurde skb-merkers maak deterministiese ESP-page-cache-LPE moontlik](https://blog.doyensec.com/2026/09/17/ovs.html)

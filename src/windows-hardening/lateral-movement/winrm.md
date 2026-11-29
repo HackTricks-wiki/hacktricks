@@ -248,7 +248,7 @@ Vir beperkings op meer as een hop nadat jy ’n eerste WinRM-sessie verkry het, 
 - As jy net ’n enkele opdrag nodig het, kan `winrs.exe` of eenmalige WinRM-uitvoering stiller wees as ’n langdurige interaktiewe remoting-sessie.
 - As Kerberos beskikbaar is, verkies **FQDN + Kerberos** bo IP + NTLM om vertrouenskwessies én ongemaklike kliëntkant-`TrustedHosts`-veranderinge te beperk.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft: JEA-sekuriteitsoorwegings](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp LEESMY](https://github.com/jborean93/pypsrp)

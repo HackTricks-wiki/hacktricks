@@ -212,7 +212,7 @@ wifi-pcap-analysis.md
 usb-keystrokes.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Wireshark User's Guide: Maak vaslegginglêers oop](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - aanlyn pcap / pcapng-hersteldiens](https://f00l.de/hacking/pcapfix.php)

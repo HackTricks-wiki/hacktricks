@@ -171,7 +171,7 @@ Behandel ordening as 'n leidraad, nie as bewys nie. Kopieerbewerkings, argief-ek
 - Beperk toegang tot `/proc/<pid>/fd`; dereferensiëring van hierdie skakels word deur ptrace-toegangskontroles en lêertoestemmings beheer.<sup>[[6]](#references)</sup> Beperk breër prosesmetadata en inspeksie oor gebruikers heen waar moontlik.
 - Monitor skryfbare mount-punte, onverwagte hardlinks na bevoorregte lêers en sensitiewe lêers wat geskrap is maar steeds oop is.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [mount(8) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man8/debugfs.8.html)

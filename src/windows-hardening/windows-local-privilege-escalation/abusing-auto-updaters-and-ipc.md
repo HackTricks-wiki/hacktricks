@@ -396,7 +396,7 @@ Kyk vir ’n driver-install-broker of sy catalog validation **die presiese INF b
 
 Die diens stel sy validation-handles vry voordat `pnputil` die INF oopmaak, wat ’n [TOCTOU-gap](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) laat met ’n driver-installation sink eerder as ’n uitvoerbare update. ’n Oplock kan ’n vervanging tussen die kontrole en die installer se open-aksie tydsbereken. Dieselfde IPC stel [secure-desktop input forwarding](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring) beskikbaar, mits afsonderlike toestemmingsvoorvereistes nagekom word. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 - [1] [Advies – Netskope Client for Windows – Plaaslike privilege escalation via ’n kwaadwillige server (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Netskope-sekuriteitsadvies NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – Netskope-plugin](https://github.com/AmberWolfCyber/NachoVPN)

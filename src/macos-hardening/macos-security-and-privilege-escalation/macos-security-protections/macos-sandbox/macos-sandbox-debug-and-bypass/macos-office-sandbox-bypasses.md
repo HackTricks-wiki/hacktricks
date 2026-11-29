@@ -51,7 +51,7 @@ Hoewel Apple se Python application 'n quarantined script file sou verwerp, kon d
 1. Drop 'n **`~$exploit.py`**-lêer met arbitrêre Python commands.
 2. Run `open --stdin='~$exploit.py' -a Python`. Die geloodsde Python application ontvang die gedropte code op standard input en, in die kwesbare weergawes, loop dit buite Word se sandbox omdat LaunchServices dit onder `launchd` skep.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Ontsnap uit die Sandbox – Microsoft Office op macOS](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [Office Drama op macOS](https://objective-see.org/blog/blog_0x4B.html)

@@ -133,7 +133,7 @@ Firmware 1.0 (September 2024) het die biblioteek vir universele afstandbeheerder
 * Ontplooi IR-snyfilters of deurlopendegolfdetektors rondom geklassifiseerde gebiede om optiese versteekte kanale te onderbreek.
 * Monitor die firmware-integriteit van kameras/IoT-toestelle wat beheerbare IR-LED's blootstel.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Flipper Zero-infrarooi-blogplasing](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen Attack: Smart TV Hijacking via Multi-channel Remote Control Mimicry (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

@@ -50,7 +50,7 @@ Twee onafhanklike firmware-aksies kan ’n geldige spoor stop. ’n PLL-verander
 
 Afsonderlik kan firmware die SWO-pad na ’n ander randtoestel herkarteer. In die voorbeeld het GPIO-alternatiewe-funksie-opstelling PB3 na I2C2 SDA oorgeskakel, so geen dekodeerderinstelling kon die spoor op daardie draad herstel nie. Vind die betrokke GPIO-initialisering in die firmware, en vervang dan óf die oproeppunte daarvan met Thumb-NOP’s wat dieselfde grootte het (`0xBF00` per halfwoord), óf stop die kern en herstel die spoorversoenbare penkonfigurasie deur SWD. Albei benaderings kan die randtoestel wat die pen verloor, deaktiveer; ’n herstel tydens looptyd kan ook weer deur firmware oorskryf word. Wanneer jy die pen tydens looptyd herstel, stel die SWO-verdeler vir die huidige HCLK in.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Following the Instructions: Live ARM Tracing with the ETM, ITM, and TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD ETM/TPIU configuration](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

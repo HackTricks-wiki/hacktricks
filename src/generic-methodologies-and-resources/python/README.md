@@ -14,6 +14,6 @@
 - [**Python-virtuele omgewings (`venv`) en wheel-bouwerk**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**MD5-agtervoegsel- en numeriese-nul-hashsoektogte met gekose invoer**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 {{#include ../../banners/hacktricks-training.md}}

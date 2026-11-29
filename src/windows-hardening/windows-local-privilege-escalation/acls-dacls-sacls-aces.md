@@ -145,7 +145,7 @@ Kortom, ACL’s en ACEs help om presiese toegangsbeheer te definieer. Dit versek
 | 30          | Generiese Write                      | Alles wat nodig is om na ’n lêer te skryf   |
 | 31          | Generiese Read                       | Alles wat nodig is om ’n lêer te lees       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Hoe die stelsel ACL’s gebruik - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL en die ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

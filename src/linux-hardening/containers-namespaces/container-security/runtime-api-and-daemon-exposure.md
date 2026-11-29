@@ -227,7 +227,7 @@ Wat hier interessant is:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [containerd-sokuitbuiting deel 1](https://thegreycorner.com/2025/02/12/containerd-socket-exploitation-part-1.html)
 - [2] [Risiko’s van Kubernetes API Server-omseiling](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/)

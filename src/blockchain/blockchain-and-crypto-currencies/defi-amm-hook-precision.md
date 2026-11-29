@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Kan jy ’n Δin opstel wat net-net ’n grens oorskry en ’n gunstige afrondingstak oplewer? Toets albei rigtings en sowel exactInput as exactOutput.
 - Hou die hook krediete of delta’s per oproeper by wat later onttrek kan word? Maak seker dat oorskiet geneutraliseer word.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Bunni-uitbuiting: Nadoodse verslag (Sep 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Bunni V2-uitbuiting: Volledige hack-ontleding](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

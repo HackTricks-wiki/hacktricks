@@ -101,7 +101,7 @@ Ander tabelle in hierdie databasis bevat meer interessante inligting:
 - **deleted_fields**: Dropbox-lêers wat uitgevee is
 - **date_added**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [’n Kritiese ontleding van Dropbox-sagtewaresekuriteit (hack.lu 2012)](http://archive.hack.lu/2012/Dropbox%20security.pdf)
 - [2] [Hersien Dropbox DBX-dekripsie](https://blog.digital-forensics.it/2017/04/brush-up-on-dropbox-dbx-decryption.html)

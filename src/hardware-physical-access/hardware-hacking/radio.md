@@ -201,7 +201,7 @@ Jy kan **dieselfde tegniek as in die AM-voorbeeld** gebruik om die simbooltempo 
 
 Jy kan **dieselfde tegniek as in die AM-voorbeeld** gebruik om die bisse te kry sodra jy **vasgestel het dat die sein in frekwensie gemoduleer is** en die **simbooltempo** bepaal het.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [SigDigger - Gratis digitale seinontleder vir GNU/Linux en macOS](https://github.com/BatchDrake/SigDigger)
 

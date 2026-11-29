@@ -90,7 +90,7 @@ Nie alle lêers en vouers het ’n eksplisiete minimum-integriteitsetiket nie, *
 
 Weens hierdie beperkings is die veiligste benadering om **elke proses by die laagste integriteitsvlak te laat loop wat dit steeds toelaat om sy beoogde werk uit te voer**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft Learn – Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – MANDATORY_LEVEL-enumerasie](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

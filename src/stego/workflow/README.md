@@ -163,7 +163,7 @@ Binêr-na-beeld-hulpmiddel:
 
 Vir breër versamelings steganografie-nutsprogramme en tegniekspesifieke bronne, sien die saamgevoegde stego-toolkit en 0xRick se saamgestelde lys.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [DominicBreuker/stego-toolkit - Docker-beeld met die gewildste steganografie-nutsprogramme saamgevoeg](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — ECMA-376 Oop Pakketkonvensies](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

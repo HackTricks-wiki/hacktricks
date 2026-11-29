@@ -165,7 +165,7 @@ Vir ’n toegelate geheimeis, bou ’n **nuwe**, beperkte navraag vir die gesele
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [#OBTS v5.0: "Slotpluk van die macOS Keychain" - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

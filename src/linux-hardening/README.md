@@ -19,7 +19,7 @@ Op geraakte kernels kan ’n onbevoorregte gebruiker ’n AppArmor securityfs-be
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Qualys CrackArmor-tegniese advies](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Ubuntu CrackArmor-kwesbaarheidkennisbasis](https://ubuntu.com/security/vulnerabilities/crackarmor)

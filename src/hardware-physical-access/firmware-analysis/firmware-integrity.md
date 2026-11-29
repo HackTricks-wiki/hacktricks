@@ -134,7 +134,7 @@ Gebruik dit om:
 - Klein payloads te toets voordat jy dit in flash inbrand
 - Funksiewysers, stringe en descriptortabelle veilig te herwin
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Pwnd Blaster: Hacking your PC using your speaker without ever touching it](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

@@ -153,7 +153,7 @@ Opsporing en versagtings
 - Verkies installasieliggings waar slegs administrateurs kan skryf; stel basislyne vas en monitor hashes vir v8_context_snapshot.bin en browser_v8_context_snapshot.bin.
 - Bespeur die oorheersing van ingeboude funksies vroeg tydens looptyd en onverwagte snapshot-veranderinge; waarsku wanneer gedeserialiseerde snapshots nie met verwagte waardes ooreenstem nie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [JS-Tap v3: Eindpunt-post-exploitation met JavaScript-inplantings](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Omseiling van kode-integriteitskontroles om Signal, 1Password, Slack en meer plaaslik met agterdeure te besmet](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

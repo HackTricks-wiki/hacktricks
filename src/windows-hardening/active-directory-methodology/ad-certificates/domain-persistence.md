@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 As domeinbeheerders in **Full Enforcement** is, voeg `-sid <victim SID>` by (of gebruik ’n template wat steeds die SID-sekuriteitsuitbreiding insluit) sodat die hernude leaf-sertifikaat steeds sterk karteer sonder om aan `altSecurityIdentities` te raak. Aanvallers met CA-administrateurregte kan ook `policy\RenewalValidityPeriodUnits` aanpas om hernude sertifikate se geldigheidstydperk te verleng voordat hulle vir hulself ’n sertifikaat uitreik.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Microsoft KB5014754 – Veranderinge aan sertifikaatgebaseerde verifikasie op Windows-domeinbeheerders (afdwingtydlyn en sterk karterings)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – Opdragverwysing en forge/auth-gebruik](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

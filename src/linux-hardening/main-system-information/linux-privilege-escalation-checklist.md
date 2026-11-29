@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Sudo-advies: sudoedit wysig arbitrêre lêers](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Oracle Linux-dokumentasie: systemd-invoegkonfigurasie](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

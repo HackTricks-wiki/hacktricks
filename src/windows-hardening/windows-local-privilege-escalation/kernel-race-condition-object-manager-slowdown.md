@@ -194,7 +194,7 @@ Wanneer jy die PoC reproduseer, neem drie reliability defects in die gepubliseer
 - Dwing upper bounds op OM path depth/length af voordat user-controlled names gedereferenceer word. Deur buitensporig lang name te verwerp, word attackers teruggedwing na die mikrosekonde-window.
 - Instrumenteer Object Manager-namespace growth (ETW `Microsoft-Windows-Kernel-Object`) om verdagte chains met duisende komponente onder `\BaseNamedObjects` op te spoor.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Project Zero – Windows Exploitation Techniques: Wen wedrenvoorwaardes met Path Lookups](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

@@ -236,7 +236,7 @@ Jy sal dalk agterkom dat die lêer se bestaan selfs ná dié handeling steeds op
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [GUID-partisietabel - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Hoe om NTFS $I30 (gids)-inskrywings te skandeer vir bewyse van geskrapte lêers](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

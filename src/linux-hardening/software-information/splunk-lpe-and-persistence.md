@@ -156,7 +156,7 @@ Die belangrikste offensive takeaway is dat hierdie pad **post-auth RCE sonder ap
 ```
 As Splunk met te veel voorregte loop, of as die `splunk`-gebruiker toegang het tot gevaarlike scripts, skryfbare diens-eenhede of swak `sudo`-reëls, word dit ’n duidelike **LPE**-ketting.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Misbruik van Splunk Forwarders vir RCE en Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Pasop vir TraitorWare: Gebruik Splunk vir Persistence](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

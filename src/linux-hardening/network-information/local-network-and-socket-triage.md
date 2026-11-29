@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Prioritiseer dienste wat slegs plaaslik beskikbaar is, as ’n gebruiker met meer voorregte loop, admin-/debug-funksies blootstel, of loopback-/houernetwerk-kliënte vertrou.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [ss(8) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man8/ip.8.html)

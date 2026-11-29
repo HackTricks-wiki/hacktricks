@@ -259,7 +259,7 @@ Laai builds van die amptelike webwerf af of compile die gepubliseerde source. Se
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Cheat Engine 7.5-vrystellingsnotas](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [frida-ceserver bridge for remote targets](https://github.com/gmh5225/frida-ceserver)

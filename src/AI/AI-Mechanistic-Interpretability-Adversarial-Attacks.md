@@ -69,7 +69,7 @@ Dit is ’n **white-box**-tegniek in die navorsingstadium, nie ’n gedemonstree
 
 Beeld-MLP’s maak kenmerksamestelling buitengewoon direk. ’n Transformer is moeiliker omdat attention die gekose kenmerkaktiverings in dieselfde residuele stroom moet versamel; die artikel wys nie hoe om dit vir ’n kombinasie buite die verspreiding af te dwing nie. Bewerings oor die manipulering van gedrags- of weieringsrigtings, fisiese visiestelsels of grensmodelle bly dus hipoteses.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Wilkinson and Anley — ’n Voorlopige ondersoek na interpreteerbare adversariële aanvalle deur kenmerkinmenging in superposisie (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpreteerbare adversariële aanvalle in superposisie](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

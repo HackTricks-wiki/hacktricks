@@ -211,7 +211,7 @@ Dit is belangrik vir beide aanvalle en triage: as `/etc/pam.d/system-auth` die b
 Onlangse beriggewing in 2025 oor die **Plague** Linux-backdoor het gewys hoe dieselfde kernidee verder gevoer is: ’n kwaadwillige PAM-komponent met ’n **statiese omseilwagwoord**, plus die skoonmaak van SSH-verwante omgewingsveranderlikes en shell-geskiedenis (`HISTFILE=/dev/null`) om sessiespore ná aanmelding te verminder.<sup>[[3]](#references)</sup> Dit is ’n nuttige jagpatroon omdat die backdoor-logika in PAM kan voorkom, terwyl die stealth-artefakte eers **ná** suksesvolle verifikasie verskyn.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [pam.conf(5) / pam.d(5) - Linux-PAM-handleiding](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [Die geheime operateur se speelboek: Infiltrasie van globale telekommunikasienetwerke - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

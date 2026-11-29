@@ -44,7 +44,7 @@ Vir WPA/WPA2 benodig Wireshark gewoonlik die EAPOL-vierrigting-handdruk en die o
 
 Vir TLS-dekripsie op die toepassingslaag nadat Wi-Fi-verkeer herwin is, sien [Wireshark-truuks](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Wireshark User's Guide: WLAN-verkeer](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)
