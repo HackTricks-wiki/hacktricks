@@ -653,7 +653,7 @@ There are several types of Naive Bayes classifiers, depending on the type of dat
 - **Categorical Naive Bayes**: Assumes that the features are categorical variables. It is suitable for categorical data, such as classifying fruits based on their color and shape.
 
 
-#### **Key characteristics of Naive Bayes:**
+#### **Key characteristics of Naive Bayes:**
 
 -   **Type of Problem:** Classification (binary or multi-class). Commonly used for text classification tasks in cybersecurity (spam, phishing, etc.).
 
