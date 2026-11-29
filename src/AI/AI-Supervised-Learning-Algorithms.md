@@ -1,3 +1,5 @@
+<div><span class="translation-source-anchor" id="algoritmes-vir-toesigleer"></span></div>
+
 # <span class="translation-source-anchor" id="supervised-learning-algorithms"></span>Toesigleer-algoritmes
 
 {{#include ../banners/hacktricks-training.md}}
@@ -61,6 +63,8 @@ y = w1*x1 + w2*x2 + ... + wn*xn + b
 
 > [!TIP]
 > *Gebruiksgevalle in kuberveiligheid:* Linear regression self is minder algemeen vir kernsekuriteitstake (wat dikwels classification is), maar dit kan toegepas word om numeriese uitkomste te voorspel. Byvoorbeeld, kan linear regression gebruik word om die **volume van netwerkverkeer te voorspel** of **die aantal aanvalle in ’n tydperk te skat** op grond van historiese data. Dit kan ook ’n risikotelling of die verwagte tyd tot die opsporing van ’n aanval voorspel, gegewe sekere stelselmetrieke. In die praktyk word classification algorithms (soos logistic regression of trees) meer dikwels gebruik om intrusions of malware op te spoor, maar linear regression dien as ’n grondslag en is nuttig vir regression-georiënteerde ontledings.
+
+<div><span class="translation-source-anchor" id="belangrike-kenmerke-van-lineêre-regressie"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-linear-regression"></span>**Belangrike kenmerke van Linear Regression:**
 
@@ -165,9 +169,13 @@ Waar:
 > [!TIP]
 > *Gebruiksgevalle in kuberveiligheid:* Omdat baie sekuriteitsprobleme in wese ja/nee-besluite is, word Logistic Regression wyd gebruik. Byvoorbeeld, ’n intrusion detection system kan Logistic Regression gebruik om te besluit of ’n netwerkverbinding ’n aanval is op grond van die kenmerke van daardie verbinding. In phishing detection kan Logistic Regression kenmerke van ’n webwerf (URL-lengte, teenwoordigheid van die "@"-simbool, ens.) kombineer tot ’n waarskynlikheid dat dit phishing is. Dit is in vroeë-generasie spam filters gebruik en bly ’n sterk basislyn vir baie classification-take.
 
+<div><span class="translation-source-anchor" id="logistiese-regressie-vir-nie-binêre-klassifikasie"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>Logistic Regression for nie-binêre klassifikasie
 
 Logistic Regression is ontwerp vir binêre klassifikasie, maar dit kan uitgebrei word om multi-class-probleme te hanteer deur tegnieke soos **one-vs-rest** (OvR) of **softmax regression** te gebruik. In OvR word ’n aparte Logistic Regression-model vir elke klas opgelei, waar die klas as die positiewe klas teenoor al die ander behandel word. Die klas met die hoogste voorspelde waarskynlikheid word as die finale voorspelling gekies. Softmax regression veralgemeen Logistic Regression na veelvuldige klasse deur die softmax-funksie op die uitsetlaag toe te pas, wat ’n waarskynlikheidsverdeling oor al die klasse lewer.
+
+<div><span class="translation-source-anchor" id="belangrike-eienskappe-van-logistiese-regressie"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Sleutelkenmerke van Logistic Regression:**
 
@@ -244,6 +252,8 @@ In hierdie phishing detection-voorbeeld lewer logistic regression ’n waarskynl
 
 </details>
 
+<div><span class="translation-source-anchor" id="besluitbome"></span></div>
+
 ### <span class="translation-source-anchor" id="decision-trees"></span>Besluitnemingsbome
 
 ’n Besluitnemingsboom is ’n veelsydige **toesig-leeralgoritme** wat vir sowel klassifikasie- as regressietake gebruik kan word. Dit leer ’n hiërargiese boomagtige model van besluite gebaseer op die data se kenmerke. Elke interne node van die boom verteenwoordig ’n toets op ’n spesifieke kenmerk, elke tak verteenwoordig ’n uitkoms van daardie toets, en elke blaarnode verteenwoordig ’n voorspelde klas (vir klassifikasie) of waarde (vir regressie).<sup>[[5]](#references)</sup>
@@ -271,6 +281,8 @@ Daar is 3 hoofkomponente van ’n besluitnemingsboom:
 
 > [!TIP]
 > *Gebruiksgevalle in cybersecurity:* Besluitbome is in intrusion detection systems gebruik om **reëls** af te lei vir die identifisering van aanvalle. Byvoorbeeld, vroeë IDS soos ID3/C4.5-gebaseerde stelsels sou mensleesbare reëls genereer om normale en kwaadwillige verkeer te onderskei. Hulle word ook in malware-analise gebruik om te bepaal of ’n lêer kwaadwillig is op grond van sy attribute (lêergrootte, seksie-entropie, API calls, ens.). Die duidelikheid van besluitbome maak hulle nuttig wanneer deursigtigheid nodig is -- ’n ontleder kan die boom inspekteer om die detection-logika te valideer.
+
+<div><span class="translation-source-anchor" id="belangrike-kenmerke-van-besluitbome"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-decision-trees"></span>**Sleutelkenmerke van besluitbome:**
 
@@ -644,6 +656,8 @@ Die SVM-model sal maatstawwe lewer wat ons met logistic regression vir dieselfde
 
 </details>
 
+<div><span class="translation-source-anchor" id="verskille-tussen-logistiese-regressie-en-svm"></span></div>
+
 #### <span class="translation-source-anchor" id="differences-between-logistic-regression-and-svm"></span>Verskille tussen Logistic Regression en SVM
 
 | Aspect | **Logistic Regression** | **Support Vector Machines** |
@@ -694,6 +708,8 @@ Daar is verskeie tipes Naive Bayes classifiers, afhangend van die tipe data en d
 - **Bernoulli Naive Bayes**: Neem aan dat die kenmerke binêr (0 of 1) is. Dit is geskik vir binêre data, soos die teenwoordigheid of afwesigheid van woorde in teksklassifikasie.
 - **Categorical Naive Bayes**: Neem aan dat die kenmerke kategoriese veranderlikes is. Dit is geskik vir kategoriese data, soos om vrugte op grond van hul kleur en vorm te klassifiseer.
 
+
+<div><span class="translation-source-anchor" id="belangrike-kenmerke-van-naive-bayes"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-naive-bayes"></span>**Belangrike eienskappe van Naive Bayes:**
 
