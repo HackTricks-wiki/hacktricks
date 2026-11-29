@@ -62,6 +62,8 @@ y = w1*x1 + w2*x2 + ... + wn*xn + b
 > [!TIP]
 > *사이버보안에서의 사용 사례:* Linear regression 자체는 핵심 보안 작업(대개 classification이 사용됨)에는 덜 일반적이지만, 수치 결과를 예측하는 데 적용할 수 있습니다. 예를 들어 과거 데이터를 기반으로 **네트워크 트래픽의 양을 예측**하거나 **특정 기간의 공격 횟수를 추정**하는 데 Linear regression을 사용할 수 있습니다. 또한 특정 시스템 지표가 주어졌을 때 risk score 또는 공격이 탐지될 때까지의 예상 시간을 예측할 수도 있습니다. 실제로는 침입이나 malware를 탐지하는 데 classification algorithms(logistic regression이나 trees 등)이 더 자주 사용되지만, Linear regression은 기초로 활용되며 regression 중심 분석에 유용합니다.
 
+<div><span class="translation-source-anchor" id="선형-회귀의-주요-특성"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-linear-regression"></span>**Linear Regression의 주요 특징:**
 
 -   **문제 유형:** Regression(연속값 예측). 출력값에 threshold를 적용하지 않는 한 직접적인 classification에는 적합하지 않습니다.
@@ -272,6 +274,8 @@ tree는 다음과 같은 형태가 될 수 있습니다:
 > [!TIP]
 > *사이버 보안에서의 사용 사례:* Decision trees는 공격을 식별하기 위한 **규칙**을 도출하는 intrusion detection systems에서 사용되어 왔습니다. 예를 들어 ID3/C4.5 기반의 초기 IDS는 정상 트래픽과 악성 트래픽을 구분하기 위해 사람이 읽을 수 있는 규칙을 생성했습니다. 또한 malware analysis에서 파일의 속성(파일 크기, 섹션 entropy, API 호출 등)을 기반으로 파일이 악성인지 판단하는 데 사용됩니다. Decision trees의 명확성은 투명성이 필요한 경우 유용합니다 -- analyst는 detection logic을 검증하기 위해 tree를 직접 검사할 수 있습니다.
 
+<div><span class="translation-source-anchor" id="결정-트리의-주요-특징"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-decision-trees"></span>**Decision Trees의 주요 특징:**
 
 -   **문제 유형:** Classification과 regression 모두에 사용됩니다. 공격과 정상 트래픽 등을 classification하는 데 일반적으로 사용됩니다.
@@ -405,6 +409,8 @@ Random Forest는 성능을 향상하기 위해 decision tree를 기반으로 구
 
 Random Forest는 intrusion detection, malware classification, spam detection과 같은 작업에서 **workhorse in cybersecurity**로 자리 잡았습니다. 일반적으로 별도의 tuning을 거의 하지 않아도 우수한 성능을 내며, 많은 feature set을 처리할 수 있습니다. 예를 들어 intrusion detection에서 Random Forest는 더 미묘한 attack pattern을 탐지하고 false positive를 줄여 개별 decision tree보다 뛰어난 성능을 낼 수 있습니다. 연구에 따르면 NSL-KDD 및 UNSW-NB15와 같은 dataset에서 attack을 classification할 때 Random Forest는 다른 algorithm과 비교해 유리한 성능을 보였습니다.<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
+<div><span class="translation-source-anchor" id="random-forests의-주요-특징"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-random-forests"></span>**Random Forests의 주요 특성:**
 
 -   **문제 유형:** 주로 classification에 사용됩니다(regression에도 사용됨). Security log에서 일반적인 고차원 구조화 데이터에 매우 적합합니다.
@@ -531,6 +537,8 @@ SVM은 high-dimensional feature space(예: text data 또는 malware opcode seque
 
 그러나 SVM은 매우 큰 dataset으로 쉽게 확장되지 않습니다(training complexity가 sample 수에 대해 super-linear하게 증가하고, 많은 support vector를 저장해야 할 수 있으므로 memory 사용량도 높을 수 있습니다). 실제로 수백만 개의 record를 사용하는 network intrusion detection task에서는 신중한 subsampling이나 approximate method를 사용하지 않으면 SVM이 너무 느릴 수 있습니다.
 
+<div><span class="translation-source-anchor" id="svm의-주요-특징"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-svm"></span>**SVM의 주요 특성:**
 
 -   **문제 유형:** Classification(one-vs-one/one-vs-rest를 통한 binary 또는 multiclass) 및 regression variant. 명확한 margin separation이 있는 binary classification에 자주 사용됩니다.
@@ -644,6 +652,8 @@ SVM 모델은 동일한 작업에서 logistic regression과 비교할 수 있는
 
 </details>
 
+<div><span class="translation-source-anchor" id="로지스틱-회귀와-svm의-차이점"></span></div>
+
 #### <span class="translation-source-anchor" id="differences-between-logistic-regression-and-svm"></span>Logistic Regression과 SVM의 차이
 
 | 측면 | **Logistic Regression** | **Support Vector Machines** |
@@ -686,6 +696,8 @@ Where:
 이 예제에서 볼 수 있듯이 Naive Bayes classifier는 매우 단순하고 빠르지만, features가 independent하다고 가정합니다. 이는 real-world data에서 항상 성립하지는 않습니다.
 
 
+<div><span class="translation-source-anchor" id="naive-bayes-classifier의-유형"></span></div>
+
 #### <span class="translation-source-anchor" id="types-of-naive-bayes-classifiers"></span>Naive Bayes Classifiers의 유형
 
 데이터 유형과 features의 distribution에 따라 여러 유형의 Naive Bayes classifiers가 있습니다.
@@ -694,6 +706,8 @@ Where:
 - **Bernoulli Naive Bayes**: features가 binary(0 또는 1)라고 가정합니다. text classification에서 단어의 존재 여부와 같은 binary data에 적합합니다.
 - **Categorical Naive Bayes**: features가 categorical variables라고 가정합니다. 색상과 모양을 기준으로 과일을 classify하는 것과 같은 categorical data에 적합합니다.
 
+
+<div><span class="translation-source-anchor" id="naive-bayes의-주요-특징"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-naive-bayes"></span>**Naive Bayes의 주요 특성:**
 
@@ -967,6 +981,8 @@ ROC AUC:   0.990
 Gradient boosting model은 이 phishing dataset에서 매우 높은 accuracy와 AUC를 달성할 가능성이 높습니다(적절히 tuning하면 이러한 모델은 해당 데이터에서 종종 95% 이상의 accuracy를 달성할 수 있으며, 이는 관련 문헌에서도 확인됩니다. 이는 GBDT가 *"the state of the art model for tabular dataset"* 으로 간주되는 이유를 보여 줍니다. GBDT는 복잡한 패턴을 포착하여 더 단순한 algorithm보다 뛰어난 성능을 내는 경우가 많습니다.<sup>[[11]](#references)</sup> Cybersecurity context에서는 miss를 줄이면서 더 많은 phishing 사이트나 attack을 탐지할 수 있다는 의미입니다. 물론 overfitting에 주의해야 합니다. 이러한 model을 deployment용으로 개발할 때는 일반적으로 cross-validation과 같은 technique을 사용하고 validation set에서 performance를 모니터링합니다.
 
 </details>
+
+<div><span class="translation-source-anchor" id="모델-결합-ensemble-learning-및-stacking"></span></div>
 
 ### <span class="translation-source-anchor" id="combining-models-ensemble-learning-and-stacking"></span>Model 결합: Ensemble Learning 및 Stacking
 
