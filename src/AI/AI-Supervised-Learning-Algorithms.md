@@ -405,6 +405,8 @@ Ao calcular a média dos resultados de muitas árvores, o random forest reduz a 
 
 Random forests se tornaram uma **ferramenta essencial em cybersecurity** para tarefas como detecção de intrusão, classificação de malware e detecção de spam. Eles frequentemente apresentam bom desempenho imediatamente, com pouca necessidade de tuning, e conseguem lidar com grandes conjuntos de features. Por exemplo, na detecção de intrusão, um random forest pode superar uma árvore de decisão individual ao detectar padrões mais sutis de ataques com menos falsos positivos. Pesquisas demonstraram que random forests apresentam desempenho favorável em comparação com outros algoritmos na classificação de ataques em datasets como NSL-KDD e UNSW-NB15.<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
+<div><span class="translation-source-anchor" id="características-principais-de-random-forests"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-random-forests"></span>**Principais características de Random Forests:**
 
 -   **Tipo de problema:** Principalmente classificação (também usado para regressão). Muito adequado para dados estruturados de alta dimensionalidade, comuns em security logs.
@@ -530,6 +532,8 @@ Um elemento fundamental do poder dos SVMs é a capacidade de usar **funções de
 Os SVMs são conhecidos por terem bom desempenho em situações com espaços de features de alta dimensionalidade (como dados de texto ou sequências de opcodes de malware) e em casos nos quais o número de features é grande em relação ao número de amostras. Eles foram populares em muitas aplicações iniciais de cibersegurança, como classificação de malware e detecção de intrusões baseada em anomalias nos anos 2000, frequentemente apresentando alta precisão.
 
 No entanto, os SVMs não escalam facilmente para datasets muito grandes (a complexidade do treinamento é superlinear em relação ao número de amostras, e o uso de memória pode ser alto, pois pode ser necessário armazenar muitos support vectors). Na prática, para tarefas como detecção de intrusões de rede com milhões de registros, o SVM pode ser lento demais sem uma subamostragem cuidadosa ou o uso de métodos aproximados.
+
+<div><span class="translation-source-anchor" id="principais-características-das-svms"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-svm"></span>**Principais características do SVM:**
 
@@ -794,6 +798,8 @@ K-NN não requer *treinamento explícito* -- a fase de "treinamento" consiste ap
 Apesar de sua simplicidade, k-NN pode modelar fronteiras de decisão muito complexas (já que, na prática, a fronteira de decisão pode ter qualquer formato determinado pela distribuição dos exemplos). Ele tende a funcionar bem quando a fronteira de decisão é muito irregular e há muitos dados -- essencialmente permitindo que os dados "falem por si". No entanto, em dimensões elevadas, as métricas de distância podem se tornar menos significativas (a maldição da dimensionalidade), e o método pode ter dificuldades a menos que você tenha um número enorme de amostras.
 
 *Casos de uso em cybersecurity:* k-NN foi aplicado à detecção de anomalias -- por exemplo, um sistema de detecção de intrusão pode classificar um evento de rede como malicioso se a maioria de seus vizinhos mais próximos (eventos anteriores) tiver sido maliciosa. Se o tráfego normal formar clusters e os ataques forem outliers, uma abordagem K-NN (com k=1 ou um k pequeno) será essencialmente uma **detecção de anomalias baseada no vizinho mais próximo**. K-NN também foi usado para classificar famílias de malware por meio de vetores de features binárias: um novo arquivo pode ser classificado como pertencente a determinada família de malware se estiver muito próximo (no espaço de features) de instâncias conhecidas dessa família. Na prática, k-NN não é tão comum quanto algoritmos mais escaláveis, mas é conceitualmente direto e às vezes usado como baseline ou para problemas de pequena escala.
+
+<div><span class="translation-source-anchor" id="características-principais-do-k-nn"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-k-nn"></span>**Principais características do k-NN:**
 
