@@ -18,13 +18,13 @@
 
 ## Endpoint telemetry / execution control
 
-- [**Santa**](https://santa.dev/): macOS向けのBinary authorizationおよびmonitoring systemです。**Endpoint Security** clientを使用して、codeが実行される前に**`exec`** eventsをauthorizeするため、post-execution detectionだけでなく、**allowlisting/denylisting**を重視するenterprise fleetsで一般的に使用されています。
+- [**Santa**](https://santa.dev/): macOS向けのBinary authorizationおよびmonitoring systemです。**Endpoint Security** clientを使用して、codeが実行される前に **`exec`** イベントを承認するため、post-execution detectionだけでなく、**allowlisting/denylisting**を重視するenterprise fleetsで一般的に使用されています。
 - [**Mac Monitor**](https://github.com/redcanaryco/mac-monitor): Procmonに似たmacOSのdynamic analysis toolです。**Endpoint Security telemetry**（process、file、interprocess、login、およびXProtect関連のevents）を取り込み、成熟したESベースのsensorが実際に何をobserveできるかを理解するのに役立ちます。<sup>[[2]](#references)</sup>
 - [**ProcessMonitor / FileMonitor / DNSMonitor**](https://objective-see.org/products/utilities.html): **process**、**file**、**DNS** telemetry向けの軽量なObjective-See toolsです。modern macOSでは、**root**、**Terminal Full Disk Access**、または**System/Network Extension approval**などの追加prerequisitesがあります。instrumentationのアイデアについては、[macOS app inspection/debuggingに関するこちらの別ページ](macos-apps-inspecting-debugging-and-fuzzing/README.md)を確認してください。
 
 ## Quick triage of defensive tooling
 
-現代のmacOS security productsの多くは、**System Extensions / Endpoint Security clients**、**launchd agents/daemons**、およびFull Disk Accessを持つapplicationsの組み合わせとして動作します。operator向けの簡単なchecklist:
+現代のmacOS security productsの多くは、**System Extensions / Endpoint Security clients**、**launchd agents/daemons**、および**フルディスクアクセス**を持つアプリケーションの組み合わせとして動作します。operator向けの簡単なchecklist:
 ```bash
 # System / network extensions (EDRs, DNS filters, firewalls, VPNs)
 systemextensionsctl list
@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 `systemextensionsctl list` に **`[activated enabled]`** と表示される場合、通常はその extension が実際に稼働中であることを示す最も迅速な指標です。**macOS 15 Sequoia 以降**では、MDM によって特定の security extension を **UI から削除できない状態**にすることもできるため、「System Settings から disable できる」という前提はもはや安全ではありません。内部の仕組みについては、[macOS System Extensions](mac-os-architecture/macos-system-extensions.md) を参照してください。
@@ -55,7 +55,7 @@ done
 最近の macOS リリースでは、これまで検出が煩雑だった、ユーザー主導の bypass の一部について、blue team にとってより多くの telemetry が生成されるようになりました。
 
 - **macOS 15+**: Endpoint Security clients は **`gatekeeper_user_override`** events を受信できるため、手動での Gatekeeper bypass を centrally log できます。
-- **Current macOS Endpoint Security tooling** は **XProtect malware detection** events も ingest できるため、Apple が endpoint 上ですでに検出した内容を確認しやすくなります。
+- **現在の macOS Endpoint Security ツール**は、**XProtect によるマルウェア検出**のイベントも取り込めるため、Apple が端末上ですでに検出した内容を確認しやすくなります。
 - **macOS 15.4+**: Endpoint Security に **`tcc_modify`** が追加され、TCC debug logs を scrape する代わりに、defenders がサポートされた方法で **TCC grants/revokes** を monitor できるようになりました。<sup>[[1]](#references)</sup>
 ```bash
 # Gatekeeper user overrides
