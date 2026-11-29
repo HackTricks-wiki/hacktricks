@@ -208,7 +208,7 @@ Dùng số tiền nhỏ nhất được phép hoặc mạng thử nghiệm/sandb
 
 1. Ghi lại những gì người trả tiền, người nhận/đơn vị bán hàng, bên phát hành/sàn giao dịch, mạng/nút, sổ cái công khai và kế toán/đơn vị kiểm soát dự kiến có thể thấy.
 2. Tạo hóa đơn/ngữ cảnh đơn vị bán hàng thử nghiệm riêng, không dùng danh tính giả.
-3. Thanh toán một lần, sau đó thu thập biên nhận, sao kê, bảng điều khiển của đơn vị bán hàng, nhật ký ví/nút và chế độ xem blockchain công khai của chính bạn, nếu có.
+3. Thanh toán một lần, sau đó thu thập biên nhận, sao kê, bảng điều khiển của đơn vị bán hàng, nhật ký ví/nút và chế độ xem blockchain công khai **của chính bạn**, nếu có.
 4. Kiểm tra xem số tiền, dấu thời gian, địa chỉ/token, tài khoản, IP/thiết bị, giao hàng và phương thức hoàn tiền có khớp với bảng quan sát viên không.
 5. Với Bitcoin, kiểm tra việc tái sử dụng địa chỉ, các đầu vào được chọn, tiền thừa và việc gộp tiền về sau trong chế độ kiểm soát coin của ví.
 6. Với các giao thức có shielded pool, xác minh pool/đường đi thực tế và những gì viewing key tiết lộ; đừng suy luận về quyền riêng tư chỉ từ thương hiệu ví.
