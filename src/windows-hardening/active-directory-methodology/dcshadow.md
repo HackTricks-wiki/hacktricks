@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>Basiese inligting
 
 Dit registreer 'n **new Domain Controller** in die AD en gebruik dit om **attributes te push** (SIDHistory, SPNs...) op gespesifiseerde objekte **sonder om enige logs** oor die **modifications** agter te laat. Jy **het DA**-privileges nodig en moet binne die **root domain** wees.\
 Let daarop dat indien jy verkeerde data gebruik, taamlik lelike logs sal verskyn.<sup>[[2]](#references)</sup>
