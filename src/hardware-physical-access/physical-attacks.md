@@ -261,4 +261,5 @@ Tras el décimo ciclo, el EC establece una marca que indica al BIOS que borre la
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Convierte un teléfono Android con root en un autenticador NFC y una herramienta de automatización para tu PC](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

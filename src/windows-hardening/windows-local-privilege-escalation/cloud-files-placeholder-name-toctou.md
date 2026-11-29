@@ -39,4 +39,5 @@ Para ver técnicas complementarias que amplían deliberadamente las carreras de 
 - [1] [Exodus Intelligence - Escalada de privilegios TOCTOU en el minifiltro Cloud Files de Microsoft Windows](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - función CfCreatePlaceholders](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)
 - [3] [Microsoft Learn - función MmProbeAndLockPages](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-mmprobeandlockpages)
+
 {{#include ../../banners/hacktricks-training.md}}

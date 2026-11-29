@@ -235,4 +235,5 @@ La cheatsheet completa de token privileges está en [https://github.com/gtworek/
 - [4] [Microsoft – Robocopy (el modo de copia de seguridad `/b` omite las comprobaciones de ACL de archivos/carpetas)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – Realizar tareas de mantenimiento de volumen (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → exfiltración de la clave de CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -117,4 +117,5 @@ No des por sentado que un dominio de Windows Server 2025 es vulnerable solo porq
 - [5] [Akamai - BadSuccessor ha muerto, larga vida a BadSuccessor(?) ](https://www.akamai.com/blog/security-research/badsuccessor-is-dead-analyzing-badsuccessor-patch)
 - [6] [Altered Security - BetterSuccessor: seguir abusando de dMSA después del parche](https://www.alteredsecurity.com/post/bettersuccessor-still-abusing-dmsa-for-privilege-escalation-badsuccessor-after-patch)
 - [7] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

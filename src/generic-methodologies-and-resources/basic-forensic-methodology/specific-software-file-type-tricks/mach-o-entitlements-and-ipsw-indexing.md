@@ -213,4 +213,5 @@ Para obtener más información sobre los componentes internos de code signing (C
 - [7] [XNU mach-o/loader.h](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h)
 - [8] [Tipos de datos de SQLite](https://sqlite.org/datatype3.html)
 - [9] [Autoincrement de SQLite](https://sqlite.org/autoinc.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

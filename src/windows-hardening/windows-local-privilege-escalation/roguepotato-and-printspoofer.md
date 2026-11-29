@@ -250,4 +250,5 @@ Como incluye binarios adicionales, espera más alertas de AV/EDR; usa GodPotato/
 - [13] [BeichenDream/PrintNotifyPotato](https://github.com/BeichenDream/PrintNotifyPotato)
 - [14] [Check Point Research – Dentro de Ink Dragon: revelando la red de relay y el funcionamiento interno de una operación ofensiva sigilosa](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
 - [15] [DeadPotato – Reimplementación de GodPotato con módulos de post-explotación integrados](https://github.com/lypd0/DeadPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

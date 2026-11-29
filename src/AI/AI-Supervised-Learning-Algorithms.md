@@ -994,4 +994,5 @@ Los enfoques de neural networks descritos en la [página de deep learning](AI-De
 - [11] [GBDT explicado: cómo funcionan LightGBM, XGBoost y CatBoost - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: mejorar el rendimiento de los modelos combinando fortalezas - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Cómo Deep Learning mejora los sistemas de detección de intrusiones](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

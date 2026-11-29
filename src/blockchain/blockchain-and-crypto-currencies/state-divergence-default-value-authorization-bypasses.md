@@ -80,4 +80,5 @@ Las propiedades de regresión más importantes son:<sup>[[1]](#references)[[2]](
 - [1] [La divergencia de estado permite el acceso no autorizado (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [PR #2734 de Provenance: corregir las comprobaciones de suministro obsoletas](https://github.com/provenance-io/provenance/pull/2734)
 - [3] [Commit c81fd65 de Provenance: rechazar el suministro cero en el atajo de autorización del suministro total](https://github.com/provenance-io/provenance/commit/c81fd65f8ad48de42d5a6d68e761a0851c7e72c4)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -109,4 +109,5 @@ El resultado sigue siendo una observación parcial, no un volcado completo del c
 - [5] [VoidStar Security — Ampliación de Scapy para la ingeniería inversa de hardware](https://voidstarsec.com/blog/scapy-spi-reconstruction)
 - [6] [spidump — Captura y reconstrucción de trazas SPI/QSPI](https://github.com/wrongbaud/spidump)
 - [7] [Analizador QSPI para Saleae Logic/KingstVIS](https://github.com/AddioElectronics/QSPI-Analyzer)
+
 {{#include ../../banners/hacktricks-training.md}}

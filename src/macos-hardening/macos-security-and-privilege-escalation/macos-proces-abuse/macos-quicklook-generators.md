@@ -162,4 +162,5 @@ done
 
 - [1] [Apple Developer — Guía de programación de Quick Look](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Introduction/Introduction.html)
 - [2] [Actualizaciones de seguridad de Apple — CVE de Quick Look](https://support.apple.com/en-us/HT201222)
+
 {{#include ../../../banners/hacktricks-training.md}}

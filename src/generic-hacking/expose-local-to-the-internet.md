@@ -200,4 +200,5 @@ Los adversarios han abusado de la tunelización efímera, incluidos los endpoint
 - [22] [Pinggy - Túneles sencillos de localhost](https://pinggy.io/)
 - [23] [Proofpoint - Un actor de amenazas abusa de Cloudflare Tunnels para distribuir RATs](https://www.proofpoint.com/uk/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
 - [24] [Documentación de Cloudflare - Enrutamiento de túneles y protocolos compatibles](https://developers.cloudflare.com/tunnel/concepts/routing/)
+
 {{#include ../banners/hacktricks-training.md}}

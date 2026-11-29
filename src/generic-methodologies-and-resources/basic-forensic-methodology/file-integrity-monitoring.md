@@ -129,4 +129,5 @@ El FIM de contenedores suele pasar por alto la ruta de escritura real. Con Docke
 - [9] [Configuración avanzada del FIM de Wazuh](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [Bypasses de io_uring Rootkit para herramientas de seguridad de Linux (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Acceso a nombres de archivo: rutas síncronas, asíncronas, mapeadas y de truncamiento (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

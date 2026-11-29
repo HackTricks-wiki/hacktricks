@@ -71,4 +71,5 @@ LiME también puede escribir en el almacenamiento del dispositivo con `path=/sdc
 - [4] [Android Developers - Restricción de las copias de seguridad de ADB en Android 12](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions)
 - [5] [504ensicsLabs - Linux Memory Extractor (LiME)](https://github.com/504ensicsLabs/LiME)
 - [6] [Android Backup Extractor](https://sourceforge.net/projects/adbextractor/)
+
 {{#include ../../banners/hacktricks-training.md}}

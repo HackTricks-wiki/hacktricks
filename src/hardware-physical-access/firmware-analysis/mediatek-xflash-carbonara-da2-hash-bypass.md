@@ -56,4 +56,5 @@ MediaTek parcheó Carbonara; una vulnerabilidad más reciente, **heapb8**, apunt
 - [2] [Documentación del exploit Carbonara](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)
 - [3] [Código fuente de Carbonara de Penumbra](https://github.com/shomykohai/penumbra/blob/main/core/src/exploit/carbonara.rs)
 - [4] [heapb8: explotando Download Agents V6 parcheados](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/)
+
 {{#include ../../banners/hacktricks-training.md}}

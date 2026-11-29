@@ -48,4 +48,5 @@ Consulta [**Silver Tickets**](silver-ticket.md) para saber cómo podrías usar e
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)
 - [3] [DAMP - Proyecto de modificación de ACL discrecionales](https://github.com/HarmJ0y/DAMP)
 - [4] [Microsoft Learn — Formato de cadena del descriptor de seguridad](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)
+
 {{#include ../../banners/hacktricks-training.md}}

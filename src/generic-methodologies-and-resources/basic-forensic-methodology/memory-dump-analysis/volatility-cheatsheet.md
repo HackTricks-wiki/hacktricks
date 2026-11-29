@@ -758,4 +758,5 @@ En los sistemas basados en BIOS, el MBR del sector 0 contiene el código de arra
 - [7] [Opciones de línea de comandos de Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Tutorial - plugins de Volatility y análisis de malware](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [README de Volatility 3](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

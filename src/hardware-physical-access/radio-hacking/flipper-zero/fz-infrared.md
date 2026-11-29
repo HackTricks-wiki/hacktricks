@@ -36,4 +36,5 @@ Flipper Zero puede **capturar una señal infrarroja**. Si reconoce el protocolo 
 ## References
 
 - [1] [Tomar el control de televisores con el puerto infrarrojo de Flipper Zero](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

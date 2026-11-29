@@ -387,4 +387,5 @@ Sandbox también dispone de un daemon de usuario que expone el servicio XPC Mach
 - [6] [Escape del sandbox de Mac](https://lapcatsoftware.com/articles/sandbox-escape.html)
 - [7] [Escape del sandbox de Office365 en MacOS](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [8] [HITBGSEC 2016 SG - Apple Sandbox: más profundamente en el atolladero - Jonathan Levin](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s)
+
 {{#include ../../../../banners/hacktricks-training.md}}

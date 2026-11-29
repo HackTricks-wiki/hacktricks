@@ -51,4 +51,5 @@ Para descifrar TLS de la capa de aplicación después de recuperar el tráfico W
 - [3] [Guía del usuario de Wireshark: creación de expresiones de filtros de visualización](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
 - [4] [Referencia de filtros de visualización de Wireshark: LAN inalámbrica IEEE 802.11](https://www.wireshark.org/docs/dfref/w/wlan.html)
 - [5] [Guía del usuario de Wireshark: claves de descifrado WLAN IEEE 802.11](https://www.wireshark.org/docs/wsug_html_chunked/Ch80211Keys.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

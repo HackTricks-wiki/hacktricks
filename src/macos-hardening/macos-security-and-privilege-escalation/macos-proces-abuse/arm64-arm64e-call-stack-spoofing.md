@@ -130,4 +130,5 @@ El resultado es un fallo importante en los límites de confianza de las deteccio
 - [2] [LLVM - Definiciones de codificación compact unwind de Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Autenticación de punteros](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Estándar de llamada a procedimientos para la arquitectura Arm de 64 bits](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

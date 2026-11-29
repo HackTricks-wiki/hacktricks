@@ -105,4 +105,5 @@ Usa estos planes repetibles para diseñar simulaciones que se relacionen directa
 
 - [1] [Marco de amenazas cibernéticas AADAPT(TM) para activos digitales (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [El marco MITRE AADAPT como hoja de ruta para Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -73,4 +73,5 @@ Las MLP de imágenes hacen que la composición de características sea inusualme
 
 - [1] [Wilkinson and Anley — Una investigación preliminar sobre ataques adversariales interpretables mediante interferencia de características en superposición (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Ataques adversariales interpretables en superposición](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

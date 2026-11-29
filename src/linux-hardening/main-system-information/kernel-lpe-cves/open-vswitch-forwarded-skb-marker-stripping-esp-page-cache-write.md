@@ -132,4 +132,5 @@ Una solución robusta debe cubrir todas las rutas por las que el skb puede sobre
 - [5] [Comprobación de fragmentos compartidos del consumidor ESP de Linux (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: Uso del modo Galois/Counter (GCM) en IPsec ESP](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Documentación del datapath del kernel de Open vSwitch](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -135,4 +135,5 @@ Para consultar las fichas de agente A2A, los flujos de tareas y su superficie de
 - [7] [Jev como juez: cómo una política falsa manipula a Jev](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Manipulación sin permisos: ¿podemos confiar en agentes GUI basados en modelos multimodales grandes?](https://arxiv.org/html/2601.12349v1)
 - [9] [Cuando un asistente de IA pasa a formar parte de la cadena de ataque del hacker | Análisis de seguridad de Doubao Phone](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

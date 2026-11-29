@@ -197,4 +197,5 @@ El abuso no consiste en que un enlace duro cambie los permisos. El abuso radica 
 - [10] [objdump (utilidades binarias de GNU)](https://www.sourceware.org/binutils/docs/binutils/objdump.html)
 - [11] [chroot(2) — página del manual de Linux](https://man7.org/linux/man-pages/man2/chroot.2.html)
 - [12] [proc_pid_fd(5) — página del manual de Linux](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html)
+
 {{#include ../../banners/hacktricks-training.md}}

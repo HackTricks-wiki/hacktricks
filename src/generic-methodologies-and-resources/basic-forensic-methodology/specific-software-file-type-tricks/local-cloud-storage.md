@@ -109,4 +109,5 @@ Otras tablas de esta base de datos contienen información más interesante:
 - [4] [Caso de filtración de datos de NIST CFReDS: respuestas sobre la filtración](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Análisis forense de Dropbox](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Artefactos del uso de Google Drive en Windows](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

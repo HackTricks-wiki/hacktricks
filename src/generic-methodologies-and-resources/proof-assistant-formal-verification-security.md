@@ -66,4 +66,5 @@ Distingue las capas al clasificar un hallazgo:<sup>[[3]](#references)</sup>
 - [2] [Corregir el desajuste entre el modelo y el runtime de `String.Pos.Raw.extract` - PR #14717 de Lean](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Referencia del lenguaje Lean: validar una prueba de Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [Una «prueba» del último teorema de Fermat que cabe en el margen](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

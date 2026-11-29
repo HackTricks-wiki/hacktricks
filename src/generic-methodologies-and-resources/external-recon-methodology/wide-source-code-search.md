@@ -138,4 +138,5 @@ Para la búsqueda específica de secrets, los dorks de GitHub para toda la organ
 - [13] [Grep.app](https://grep.app/)
 - [14] [Authoring a Dev Container Feature](https://containers.dev/guide/author-a-feature)
 - [15] [Herramientas de investigación para incidentes de seguridad](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
+
 {{#include ../../banners/hacktricks-training.md}}

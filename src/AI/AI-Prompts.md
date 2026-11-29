@@ -931,4 +931,5 @@ Esto significa que **el tiempo por sí solo** puede bastar para filtrar secretos
 - [29] [Tabla de códigos Unicode – Tags (U+E0000–U+E007F)](https://www.unicode.org/charts/PDF/UE0000.pdf)
 - [30] [Check Point Research — Libera el modelo, vende el gateway: adware de prompts oculto en paquetes de jailbreak](https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/)
 - [31] [Instrucciones personalizadas de Codex con AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -61,4 +61,5 @@ Este enfoque evita las descargas directas de archivos y aprovecha elementos fami
 
 - [1] [De la confianza a la amenaza: invitaciones de Discord secuestradas utilizadas para la distribución de malware en varias etapas](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Enlace de invitación personalizado – Soporte de Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)
+
 {{#include ../../banners/hacktricks-training.md}}

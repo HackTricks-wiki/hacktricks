@@ -891,4 +891,5 @@ Indicadores defensivos
 - [33] [Mandiant – Robando el LIGHTSHOW (primera parte)](https://cloud.google.com/blog/topics/threat-intelligence/lightshow-north-korea-unc2970/)
 - [34] [Kaspersky Securelist – Operación FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Framework de carga .NET basado en XAML NetamLoader](https://securelist.com/netamloader/121676)
+
 {{#include ../../../banners/hacktricks-training.md}}

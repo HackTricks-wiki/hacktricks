@@ -2715,4 +2715,5 @@ Observación de solo lectura en macOS 26: existen `/Library/DirectoryServices/Pl
 - [58] [PEP 829 — Archivos de configuración de inicio de paquetes](https://peps.python.org/pep-0829/)
 - [59] [Documentación de `site` de Python 3.15: puntos de entrada de inicio](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 y archivos `.start`](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

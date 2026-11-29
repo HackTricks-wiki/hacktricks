@@ -197,4 +197,5 @@ Agradecemos especialmente al Dr. Samuel Mantravadi y a Joseph Reith por sus cont
 - [1] [FISSURE - El framework RF (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [Artículo sobre FISSURE (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)
 - [3] [Documentación de FISSURE - Instalación](https://fissure.readthedocs.io/en/latest/pages/installation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

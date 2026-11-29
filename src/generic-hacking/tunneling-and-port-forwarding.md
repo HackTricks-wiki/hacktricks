@@ -1119,4 +1119,5 @@ El mismo informe detalla los valores predeterminados, los listeners comodín, el
 - [65] [Configuración de Yggdrasil: conexión con peers](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Preguntas frecuentes de Yggdrasil: anonimato y peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: backdoor MythicRatatoskr con Yggdrasil, desplegado mediante colaboración entre UAC0099 y Sandworm](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

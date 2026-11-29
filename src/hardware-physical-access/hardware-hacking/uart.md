@@ -265,4 +265,5 @@ U-Boot puede deshabilitar la interrupción, requerir una secuencia de teclas esp
 - [6] [Guía de programación del Rigol MSO5000](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — Configuración del backend](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — Repaso del hacking de hardware, parte 2](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

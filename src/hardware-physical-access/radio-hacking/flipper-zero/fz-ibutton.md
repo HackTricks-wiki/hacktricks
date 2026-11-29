@@ -39,5 +39,6 @@ Puedes emular una llave guardada, tanto si se leyó de una llave física como si
 
 - [1] [Domando las llaves iButton con Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Documentación de Flipper Zero: lectura de llaves iButton](https://docs.flipper.net/zero/ibutton/read)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

@@ -37,4 +37,5 @@ macOS también admite cuentas de aplicaciones de proveedores externos. El daemon
 
 - [1] [Apple Developer — Carga de administración de dispositivos Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Permisos y propiedad de BSD: cuentas administrativas y root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -126,4 +126,5 @@ Las rutas enmascaradas suelen estar presentes de forma predeterminada. El princi
 - [4] [Aviso de runc: condición de carrera en el origen del montaje de rutas enmascaradas](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [5] [Manual de findmnt(8)](https://man7.org/linux/man-pages/man8/findmnt.8.html)
 - [6] [Manual de keyrings(7)](https://man7.org/linux/man-pages/man7/keyrings.7.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

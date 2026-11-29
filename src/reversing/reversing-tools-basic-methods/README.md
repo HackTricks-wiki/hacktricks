@@ -770,4 +770,5 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [26] [Implementación de recuperación de claves de gore](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
 - [27] [Formato de blobs cifrados de gore](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [Implementación de comandos y recuperación de gore](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

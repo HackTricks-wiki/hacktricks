@@ -298,4 +298,5 @@ else:
 - [1] [Guía de Z3Py con ejemplos (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Guía de Z3 - teoría de vectores de bits (Microsoft z3guide)](https://microsoft.github.io/z3guide/)
 - [3] [Programación de Z3 (Nikolaj Bjørner, Leonardo de Moura, Lev Nachmanson, Christoph Wintersteiger)](https://theory.stanford.edu/~nikolaj/programmingz3.html)
+
 {{#include ../../banners/hacktricks-training.md}}

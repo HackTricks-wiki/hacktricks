@@ -80,4 +80,5 @@ Interpretación práctica:
 - [6] [Microsoft - CVE-2025-26647 Vulnerabilidad de mapeo de certificados de Kerberos](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-26647)
 - [7] [Microsoft Learn - Descripción general de las cuentas de servicio administradas delegadas](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-overview)
 - [8] [Microsoft Learn - Requisitos de los certificados de smart card y validación del KDC](https://learn.microsoft.com/en-us/windows/security/identity-protection/smart-cards/smart-card-certificate-requirements-and-enumeration)
+
 {{#include ../../banners/hacktricks-training.md}}

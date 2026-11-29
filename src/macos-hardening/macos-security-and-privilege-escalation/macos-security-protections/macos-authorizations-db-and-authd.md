@@ -88,4 +88,5 @@ En las versiones que todavía lo admiten, esto utiliza `/usr/libexec/security_au
 - [3] [Página del manual de macOS de `security(1)`](https://keith.github.io/xcode-man-pages/security.1.html)
 - [4] [Apple - Guía de programación de Daemons and Services: Creación de trabajos de launchd](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 - [5] [Proyecto Security de código abierto de Apple - `authd`](https://github.com/apple-oss-distributions/Security/tree/main/OSX/authd)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -785,5 +785,6 @@ Otra primitiva sospechosa es la **precarga de código nativo**. Una skill que es
 - [49] [Notas de la versión v1.84.0 de LiteLLM](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [Referencia JSON de Development Containers: comandos del ciclo de vida](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit: ejemplos de ejecución automática en repositorios y entornos](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 

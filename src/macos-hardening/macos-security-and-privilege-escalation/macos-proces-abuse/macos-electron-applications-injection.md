@@ -510,4 +510,5 @@ Loki se diseñó para instalar una puerta trasera en aplicaciones Electron reemp
 - [8] [Informe de HackerOne n.º 1274695: se abusó de la depuración de Electron para descargar archivos arbitrarios](https://hackerone.com/reports/1274695)
 - [9] [Con las manos en el tarro de las cookies: volcado de cookies con el puerto de depuración remota de Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Depuración de errores al volcar cookies con el depurador remoto de Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

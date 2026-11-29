@@ -90,4 +90,5 @@ La corrección upstream elimina el fallback `VPATH\Modules\Setup.local` y hace q
 - [2] [CPython issue #151544 - Las rutas de búsqueda dentro del árbol pueden habilitarse sin modificar el directorio de instalación](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - Eliminar el fallback `VPATH/Modules/Setup.local`](https://github.com/python/cpython/pull/151545)
 - [4] [Documentación de Python - Archivos de configuración de rutas de `site`](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

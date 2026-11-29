@@ -460,4 +460,5 @@ Esta función es especialmente útil para prevenir ciertas clases de vulnerabili
 - [5] [The Eclectic Light Company - ¿Qué sistemas de archivos y servicios en la nube conservan los atributos extendidos?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - Una nueva era de escapes del sandbox de macOS](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Descubriendo vulnerabilidades de Apple: la auditoría de diskarbitrationd y storagekitd, parte 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

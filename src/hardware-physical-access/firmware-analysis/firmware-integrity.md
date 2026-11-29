@@ -141,4 +141,5 @@ Una vez que sea posible parchear el firmware, una forma compacta de acelerar el 
 - [3] [Kit de herramientas de análisis de firmware](https://github.com/attify/firmware-analysis-toolkit)
 - [4] [Metasploit: cómo usar `msfvenom`](https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html)
 - [5] [Cómo y por qué hackeamos el wallet de hardware Cypherock: la historia completa](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

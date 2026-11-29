@@ -87,4 +87,5 @@ Consulta también tradecraft y herramientas de WebSocket:
 - [2] [Socket.IO](https://socket.io)
 - [3] [Ajustes del payload Web Clips para dispositivos Apple](https://support.apple.com/guide/deployment/web-clips-payload-settings-depbc7c7808/web)
 - [4] [Troyano bancario dirigido a usuarios de Android de Indonesia y Vietnam](https://dti.domaintools.com/banker-trojan-targeting-indonesian-and-vietnamese-android-users/)
+
 {{#include ../../banners/hacktricks-training.md}}

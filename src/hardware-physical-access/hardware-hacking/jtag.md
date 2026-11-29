@@ -185,4 +185,5 @@ Necesitas el BSDL del dispositivo para conocer el orden de bits del boundary reg
 - [4] [VoidStar Security: hacking de JTAG con una Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum: enumeración JTAG mediante GPIO](https://github.com/gremwell/go-jtagenum)
 - [6] [Guía del usuario de OpenOCD: configuración del adaptador de depuración](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

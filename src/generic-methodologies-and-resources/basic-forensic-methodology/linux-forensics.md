@@ -597,4 +597,5 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - [7] [Say hi to Pike!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
 - [8] [strace](https://strace.io/)
 - [9] [Extensión FTS5 de SQLite](https://www.sqlite.org/fts5.html)
+
 {{#include ../../banners/hacktricks-training.md}}

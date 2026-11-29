@@ -123,4 +123,5 @@ SharpMove.exe action=executevbs computername=remote.host.local eventname=Debug a
 - [1] [Usar credenciales para apoderarse de equipos Windows - Parte 3 (WMI y WinRM)](https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-3-wmi-and-winrm/)
 - [2] [Fortra Impacket - dcomexec.py](https://github.com/fortra/impacket/blob/master/examples/dcomexec.py)
 - [3] [Guía para principiantes del kit de herramientas Impacket, parte 1 - Hacking Articles (Internet Archive)](https://web.archive.org/web/20190822180831/https://www.hackingarticles.in/beginners-guide-to-impacket-tool-kit-part-1/)
+
 {{#include ../../banners/hacktricks-training.md}}

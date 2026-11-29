@@ -91,4 +91,5 @@ En concreto, el argumento se reemplaza al influir en las rutas de resolución de
 - [2] [RCE en la aplicación de escritorio de Discord](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Aislamiento de contexto](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [Revisión del parser de `node-cross-spawn` y rutas exactas usadas por la cadena (líneas 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

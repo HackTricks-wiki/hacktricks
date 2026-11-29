@@ -78,4 +78,5 @@ En Windows, configurar la variable de entorno **`$Env:PSExecutionPolicyPreferenc
 - [3] [about_PSModulePath y auto-carga de módulos](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [4] [Configuración de debugging y profiling de .NET (variables de profiler CORECLR_/DOTNET_)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [about_Execution_Policies (PSExecutionPolicyPreference)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
 {{#include ../../../banners/hacktricks-training.md}}

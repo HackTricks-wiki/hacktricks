@@ -99,4 +99,5 @@ La señal más sólida es el desacuerdo entre capas, no un único nombre de arch
 - [8] [Mapeo PE de LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Contexto del kernel y de los syscalls en LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Wrappers de IOCTL de memoria virtual de LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

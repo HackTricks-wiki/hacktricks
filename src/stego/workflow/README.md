@@ -172,4 +172,5 @@ Para ver colecciones más amplias de utilidades de esteganografía y recursos es
 - [5] [dCode — Imagen binaria](https://www.dcode.fr/binary-image)
 - [6] [Branah — Traductor de Braille](https://www.branah.com/braille-translator)
 - [7] [0xRick - Recursos de esteganografía](https://0xrick.github.io/lists/stego/)
+
 {{#include ../../banners/hacktricks-training.md}}

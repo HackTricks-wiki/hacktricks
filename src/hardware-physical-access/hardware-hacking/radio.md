@@ -204,4 +204,5 @@ Puedes utilizar **la misma técnica que en el ejemplo de AM** para obtener los b
 ## References
 
 - [1] [SigDigger - Analizador gratuito de señales digitales para GNU/Linux y macOS](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

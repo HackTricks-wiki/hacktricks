@@ -48,4 +48,5 @@ Después de leer una etiqueta o introducir su ID manualmente, Flipper Zero puede
 ## References
 
 - [1] [Flipper Zero: Explorando los protocolos RFID](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -92,4 +92,5 @@ Bloqueen esto, EDRs.
 
 - [1] [DDexec: Una técnica para ejecutar binarios sin archivos y de forma sigilosa en Linux](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — página del manual de Linux](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

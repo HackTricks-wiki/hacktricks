@@ -278,4 +278,5 @@ Prioriza los servicios que solo están disponibles localmente, se ejecutan con u
 - [26] [CWE-78: neutralización incorrecta de elementos especiales usados en un comando del sistema operativo](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Aviso del mantenedor de aiohttp: traversal de rutas estáticas con follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — token de Jupyter expuesto mediante systemd y argumentos del proceso](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

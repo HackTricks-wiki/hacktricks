@@ -160,4 +160,5 @@ Las detecciones cubiertas por las reglas estructurales incluyen:<sup>[[1]](#refe
 - [8] [Acerca de las copias de seguridad cifradas en tu iPhone, iPad o iPod touch (soporte de Apple)](https://support.apple.com/en-ie/108353)
 - [9] [Forense de WhatsApp en iOS con Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [Scanner de WhatsApp y resolvedor de rutas de ElegantBouncer](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

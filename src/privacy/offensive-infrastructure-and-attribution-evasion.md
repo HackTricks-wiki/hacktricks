@@ -314,4 +314,5 @@ Si un proveedor común puede completar todas las columnas, la arquitectura ocult
 - [15] [Unit 42 - La campaña Blinder Tunnel apunta a la infraestructura iraquí](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: la IA creó las superposiciones. Las víctimas pierden sus PIN](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Trucos del pasado desplegados mediante binarios firmados de ChatGPT y Claude](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

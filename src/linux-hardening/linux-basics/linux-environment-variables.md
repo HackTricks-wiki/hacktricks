@@ -434,4 +434,5 @@ Un trabajo en segundo plano, uno detenido y el último comando no terminó corre
 - [9] [Documentación de Vim - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath y carga automática de módulos de PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [Configuración de depuración y generación de perfiles de .NET (variables de perfilador `CORECLR_`/`DOTNET_`/`COR_`)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -166,4 +166,5 @@ Estas rutas y comandos son fundamentales para acceder a los datos de navegación
 - [1] [Informática forense de navegadores web: guía para realizar análisis forenses de navegadores web](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Respuesta a incidentes en macOS | Parte 3: Manipulación del sistema](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Respuesta a incidentes en OS X: scripting y análisis, por Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

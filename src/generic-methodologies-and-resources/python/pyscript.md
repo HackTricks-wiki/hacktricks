@@ -236,4 +236,5 @@ Usa `display()` para entradas no confiables y no pases cadenas no confiables a `
 - [6] [Pyodide – Carga de paquetes](https://pyodide.org/en/stable/usage/loading-packages.html)
 - [7] [NVD – CVE-2022-30286](https://nvd.nist.gov/vuln/detail/CVE-2022-30286)
 - [8] [Implementación de `pyscript.py` de PyScript 2022.05.1](https://github.com/pyscript/pyscript/blob/2022.05.1/pyscriptjs/src/pyscript.py)
+
 {{#include ../../banners/hacktricks-training.md}}

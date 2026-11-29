@@ -165,4 +165,5 @@ Detección y mitigaciones
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium: desactivar la carga de código sin firmar (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
 - [10] [Preguntas frecuentes sobre seguridad de Chrome: los ataques físicamente locales quedan fuera del alcance](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+
 {{#include ../../banners/hacktricks-training.md}}

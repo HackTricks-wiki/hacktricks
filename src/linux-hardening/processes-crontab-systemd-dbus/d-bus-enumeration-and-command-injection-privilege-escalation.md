@@ -599,4 +599,5 @@ Usa `dbusmap --enable-probes` o una llamada manual con `busctl call` para confir
 - [5] [taviso/dbusmap - «Nmap para D-Bus»](https://github.com/taviso/dbusmap)
 - [6] [initstring/uptux](https://github.com/initstring/uptux)
 - [7] [dbus.freedesktop.org - documentación de D-Bus](http://dbus.freedesktop.org/doc/dbus-specification.html)
+
 {{#include ../../banners/hacktricks-training.md}}

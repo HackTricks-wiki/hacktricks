@@ -272,5 +272,6 @@ Notas
 - [9] [Dark Elevator: escalada de privilegios locales mediante el servicio de instalación de Windows (calif.io)](https://blog.calif.io/p/dark-elevator-windows-install-service)
 - [10] [Enumeración de CLSCTX (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/wtypesbase/ne-wtypesbase-clsctx)
 - [11] [Función CoCreateInstance (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance)
+
 {{#include ../../banners/hacktricks-training.md}}
 

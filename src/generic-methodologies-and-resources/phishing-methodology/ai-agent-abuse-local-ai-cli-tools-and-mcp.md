@@ -160,4 +160,5 @@ Si un engagement comienza con un endpoint MCP remoto accesible, utiliza el [fluj
 - [5] [Vulnerabilidad de OpenAI Codex CLI: inyección de comandos](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Lo que revela la campaña Miasma sobre el nuevo modelo de amenazas a la cadena de suministro y el mercado clandestino de credenciales de desarrolladores](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: paquetes npm maliciosos, interceptación de LLM y MCP](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

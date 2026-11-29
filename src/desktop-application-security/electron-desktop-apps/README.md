@@ -618,4 +618,5 @@ Dirección publicada anteriormente para los marcadores existentes: [Aplicaciones
 - [23] [REA: ingeniería inversa de cualquier cosa](https://github.com/morluto/rea)
 - [24] [Reconstrucción de artefactos JavaScript con REA](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [Flujos de trabajo de aplicaciones JavaScript entre capas con REA](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -58,4 +58,5 @@ La interfaz utiliza **SWDIO** bidireccional para los datos y **SWCLK** para el r
 - [3] [JTAGenum — Enumeración de pines JTAG con Arduino](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Interfaces de depuración con pocos pines para sistemas multidispositivo](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Huellas para cables de depuración y programación](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

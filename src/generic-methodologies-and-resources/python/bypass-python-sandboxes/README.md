@@ -1265,4 +1265,5 @@ se eludirá
 - [17] [Cómo romper el sandbox de Python de AWS MCP](https://xplo1t-sec.github.io/posts/breaking-the-aws-mcp-python-sandbox/)
 - [18] [PEP 634 - Coincidencia de patrones estructurales: especificación](https://peps.python.org/pep-0634/#class-patterns)
 - [19] [Documentación de Python - Funciones integradas: `eval()` y `str()`](https://docs.python.org/3/library/functions.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

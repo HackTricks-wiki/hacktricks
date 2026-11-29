@@ -105,4 +105,5 @@ Un jammer reactivo puede transmitir tras detectar un preámbulo LoRa e interrump
 - [7] [NVD - CVE-2022-45228](https://nvd.nist.gov/vuln/detail/CVE-2022-45228)
 - [8] [Catálogo de tesis de CTU - Análisis de seguridad de protocolos LPWAN mediante tecnología SDR](https://fit.cvut.cz/en/faculty/people/5076-ing-jiri-dostal-ph-d/theses)
 - [9] [Transceptor GNU Radio `gr-lora_sdr` de EPFL](https://github.com/tapparelj/gr-lora_sdr)
+
 {{#include ../../banners/hacktricks-training.md}}

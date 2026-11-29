@@ -182,4 +182,5 @@ A diferencia de la mayoría de las técnicas basadas en archivos, el payload de 
 - [10] [Documentación de Ruby: opciones de línea de comandos de Ruby](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [Comando `erl` y variables de entorno](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Versiones de Elixir y opciones de entorno de la VM](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

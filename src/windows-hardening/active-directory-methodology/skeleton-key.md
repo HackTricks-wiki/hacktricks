@@ -51,4 +51,5 @@ Para obtener orientación adicional sobre el hardening de credenciales, consulta
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)
 - [3] [TheHacker.Tools – Módulo misc::skeleton de Mimikatz](https://tools.thehacker.recipes/mimikatz/modules/misc/skeleton)
 - [4] [Microsoft Learn — Configurar protección LSA adicional](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+
 {{#include ../../banners/hacktricks-training.md}}

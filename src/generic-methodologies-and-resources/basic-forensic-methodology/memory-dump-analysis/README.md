@@ -38,4 +38,5 @@ Debes **abrirlo** con **IDA** o **Radare** para inspeccionarlo en **profundidad*
 - [2] [Uso de Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Archivos Minidump](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Usar archivos de volcado en el depurador de Visual Studio](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

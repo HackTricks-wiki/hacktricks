@@ -140,4 +140,5 @@ El firmware 1.0 (septiembre de 2024) amplió la biblioteca de mandos universales
 - [3] [aIR-Jumper: exfiltración/infiltración encubierta de un espacio aislado mediante cámaras de seguridad e infrarrojos (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Blog de Flipper Zero - Publicación del firmware 1.0](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - documentación de uso y protocolos](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

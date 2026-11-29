@@ -177,4 +177,5 @@ De lo contrario, corres el riesgo de codificar accidentes de implementación en 
 - [5] [Documentación de Slither Mutator](https://github.com/crytic/slither/blob/master/docs/src/tools/Mutator.md)
 - [6] [mewt](https://github.com/trailofbits/mewt)
 - [7] [MuTON](https://github.com/trailofbits/muton)
+
 {{#include ../../banners/hacktricks-training.md}}

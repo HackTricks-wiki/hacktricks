@@ -92,4 +92,5 @@ Si puedes leer la clave privada de la Enterprise CA del almacén de claves de eq
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege usado para leer la clave de CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` discos físicos y volúmenes](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - API de criptografía: Next Generation y DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

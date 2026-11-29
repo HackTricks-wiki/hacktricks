@@ -51,4 +51,5 @@ Si los rangos contienen varios valores por declaración, primero sepáralos por 
 - [2] [Irongeek: Esteganografía Unicode con caracteres de ancho cero y homoglifos](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — Lista de deseos de Santa](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Manual de Debian: esteganografía de espacios en blanco con `stegsnow`](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

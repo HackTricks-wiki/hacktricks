@@ -535,4 +535,5 @@ Ejecuta el comando desde el **mismo paquete** y con el mismo objetivo `-fuzz` pa
 - [27] [Cómo llegamos a CVE-2026-9539 mediante snapshots](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [slirp_snapshots_stateful de Quarkslab](https://github.com/quarkslab/slirp_snapshots_stateful)
 - [29] [Project Zero: fuzzers contra IA: comparación de Fuzzilli y BigSleep en motores JavaScript](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+
 {{#include ../banners/hacktricks-training.md}}

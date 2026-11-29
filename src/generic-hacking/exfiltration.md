@@ -648,4 +648,5 @@ Luego copia y pega el texto en windows-shell y se creará un archivo llamado nc.
 - [12] [RubyHack: investigación de RubyGems y RubyDoc](https://www.rubyhack.ai/)
 - [13] [Investigación de seguridad de JFrog: análisis de GemStuffer](https://research.jfrog.com/post/gemstuffer-openai-rubygems)
 - [14] [API de RubyGems.org: métodos de gem y webhook](https://guides.rubygems.org/rubygems-org-api/)
+
 {{#include ../banners/hacktricks-training.md}}
