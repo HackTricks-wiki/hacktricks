@@ -123,7 +123,7 @@ kubectl get pod <pod> -n <ns> -o jsonpath='{.spec.containers[*].securityContext.
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| Середовище виконання / платформа | Стан за замовчуванням | Поведінка за замовчуванням | Типові ручні налаштування, що послаблюють захист |
 | --- | --- | --- | --- |
 | Docker Engine | Не увімкнено за замовчуванням | Вмикається явно через `--security-opt no-new-privileges=true`; також існує загальносистемне налаштування за замовчуванням через `dockerd --no-new-privileges` | пропуск flag, `--privileged` |
 | Podman | Не увімкнено за замовчуванням | Вмикається явно через `--security-opt no-new-privileges` або еквівалентну security configuration | пропуск option, `--privileged` |
