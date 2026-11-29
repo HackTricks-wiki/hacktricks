@@ -147,7 +147,7 @@ Entferne schwache Schreibberechtigungen aus jedem Verzeichnis im Machine-`PATH` 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Windows-DLL-Hijacking (hoffentlich) geklärt](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [Verdächtige DLL für Persistenz oder Privilege Escalation geladen](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

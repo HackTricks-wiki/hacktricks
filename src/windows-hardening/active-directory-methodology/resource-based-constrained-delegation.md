@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Wenn LDAP signing/channel binding **deaktiviert** ist und du ein Computerkonto erstellen kannst, können Tools wie **KrbRelayUp** eine erzwungene Kerberos-Authentifizierung an LDAP weiterleiten, `msDS-AllowedToActOnBehalfOfOtherIdentity` für dein Computerkonto am Computerobjekt des Ziels setzen und anschließend **Administrator** per S4U von einem anderen Host aus impersonieren.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Den Hund wedeln lassen: Resource-Based Constrained Delegation missbrauchen, um Active Directory anzugreifen](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Noch ein Wort zur Delegation – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

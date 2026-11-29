@@ -69,7 +69,7 @@ Nach einem erfolgreichen, build-kompatiblen Patch öffnete das Aufrufen von Stic
 
 Vertraue dem Firmware-Menü nicht als Validierung. Prüfe **System Information (`msinfo32.exe`) → Kernel DMA Protection**, verifiziere VBS separat, untersuche, ob das Betriebssystem eine gültige DMAR-Tabelle erhalten hat, und teste die tatsächliche DMA-Erreichbarkeit. Windows meldet Kernel DMA Protection nur, wenn Plattform und Firmware die erforderliche IOMMU-Konfiguration unterstützen.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [DMAReaper - Kernel DMA Protection via Pre-Boot-DMAR-Überschreibung deaktivieren](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Software für Direct-Memory-Access-Angriffe](https://github.com/ufrisk/pcileech)

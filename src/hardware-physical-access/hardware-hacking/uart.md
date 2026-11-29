@@ -255,7 +255,7 @@ Binwalk erkennt anschließend bekannte Signaturen in der rekonstruierten Binärd
 
 U-Boot kann das Unterbrechen des Bootvorgangs deaktivieren, eine herstellerspezifische Tastenkombination erfordern oder Speicher-/Flash-Befehle sperren. Orientiere dich an der Autoboot-Eingabeaufforderung und dem Boot-Log, anstatt blind Zeichen zu senden. Wenn sich die Konsole nicht unterbrechen lässt, sichere das Boot-Log und wechsle zu einem nicht-invasiven Verfahren zur Firmware-Erfassung.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microchip PIC32 Family Reference Manual - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Bus Pirate-Dokumentation - UART-Modus und elektrische Grenzwerte](https://docs.buspirate.com/docs/command-reference/#uart)

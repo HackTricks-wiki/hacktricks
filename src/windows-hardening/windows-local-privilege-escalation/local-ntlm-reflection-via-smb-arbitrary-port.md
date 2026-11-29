@@ -95,7 +95,7 @@ Typische Tools aus der öffentlichen Beschreibung:<sup>[[1]](#references)</sup>
 - Coercion-Möglichkeiten wie **EFSRPC-/PetitPotam-ähnliche** Trigger überprüfen<sup>[[1]](#references)</sup>
 - SMB signing nach Möglichkeit erzwingen; Synacktiv weist ausdrücklich darauf hin, dass dies ihr Relay unter Windows 11 24H2 blockierte<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

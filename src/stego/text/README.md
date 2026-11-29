@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 Wenn Bereiche mehrere Werte pro Deklaration enthalten, zuerst an Kommas aufteilen und normalisieren (`tr ',+' '\n'`). Python kann die Bytes parsen und ausgeben, wenn die Formatierung uneinheitlich ist.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Unicode Technical Report #36: Unicode-Sicherheitsüberlegungen](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: Unicode-Steganografie mit Zero-Width-Zeichen und Homoglyphen](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

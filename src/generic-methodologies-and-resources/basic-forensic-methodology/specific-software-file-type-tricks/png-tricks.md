@@ -175,7 +175,7 @@ Bewahren Sie bei sensiblen Beweismitteln immer eine **Kopie** auf und sichern Si
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [aCropalypse ausnutzen: abgeschnittene PNGs wiederherstellen](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Persistente PHP-Payloads in PNGs: PHP-Code in ein Bild einschleusen – und dort behalten](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

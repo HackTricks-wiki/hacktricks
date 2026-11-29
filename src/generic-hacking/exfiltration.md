@@ -632,7 +632,7 @@ wine exe2bat.exe nc.exe nc.txt
 
 Kopiere den Text anschließend in die Windows-Shell. Daraufhin wird eine Datei namens nc.exe erstellt.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Dateien nach Windows übertragen](https://chryzsh.gitbooks.io/pentestbook/content/transfering_files_to_windows.html)
 - [2] [Google Public DNS – DNS-over-HTTPS (DoH)](https://developers.google.com/speed/public-dns/docs/doh)

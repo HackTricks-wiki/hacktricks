@@ -165,7 +165,7 @@ Für einen zulässigen geheimen Lesezugriff erstellen Sie eine **neue**, eng gef
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [#OBTS v5.0: „Das macOS Keychain knacken“ – Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

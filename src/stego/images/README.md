@@ -301,7 +301,7 @@ Repo: https://github.com/dhsdshdhk/stegpy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Flagvent 2025 (Medium) — pink, Wunschliste des Weihnachtsmanns, Weihnachts-Metadaten, Aufgezeichnetes Rauschen](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [HackVent 2024-Bericht — Verdrehte Farben](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

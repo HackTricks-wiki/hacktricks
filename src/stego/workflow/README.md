@@ -163,7 +163,7 @@ Binär-zu-Bild-Hilfsprogramm:
 
 Weitere Sammlungen von Steganografie-Hilfsprogrammen und technikspezifischen Ressourcen findest du im gebündelten stego-toolkit und in der kuratierten Liste von 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [DominicBreuker/stego-toolkit – Docker-Image mit den beliebtesten gebündelten Steganografie-Tools](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — ECMA-376: Open Packaging Conventions](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

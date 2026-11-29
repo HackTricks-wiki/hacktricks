@@ -80,7 +80,7 @@ Eine RollJam-Implementierung nutzt die Empfängerbandbreite aus: Der Jammer send
 
 Bei Tests mit einem nachgerüsteten Rolling-Code-System in einem Auto **aktivierte das zweimalige Senden desselben Codes** sofort den Alarm und die Wegfahrsperre. Dadurch entstand eine besondere Möglichkeit für einen **Denial-of-Service-Angriff**. Ironischerweise ließ sich der Alarm und die Wegfahrsperre durch Drücken der **Fernbedienung** **deaktivieren**, sodass ein Angreifer den DoS-Angriff **fortlaufend ausführen** konnte. Alternativ lässt sich dieser Angriff mit dem **vorherigen kombinieren, um mehr Codes zu erhalten**, da das Opfer den Angriff so schnell wie möglich beenden möchte.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Flipper-Zero-Dokumentation – regionale Sub-GHz-Frequenzen](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Rolling-Code-Systeme umgehen – Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

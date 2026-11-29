@@ -335,7 +335,7 @@ Eine Analyse von abgeflachtem Control Flow findest du unter [Umgehung von abgefl
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Sophos X-Ops – AuKill: Ein bewaffneter verwundbarer Treiber zum Deaktivieren von EDR (März 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – EtwEventWrite für Stealth patchen: Erkennung und Hunting (Juni 2024)](https://redcanary.com/blog/etw-patching-detection)

@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` ist **nicht sicher**; deserialisiere niemals vom Angreifer kontrollierte Bytes.
 - Weitere offensive Tricks findest du unter [Python-Sandboxen umgehen](bypass-python-sandboxes/README.md), [Python-interne Read-Gadgets](python-internal-read-gadgets.md) und [Python-Deserialisierung](../../pentesting-web/deserialization/README.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Python-tarfile-Dokumentation](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – Filter für tarfile.extractall()](https://peps.python.org/pep-0706/)

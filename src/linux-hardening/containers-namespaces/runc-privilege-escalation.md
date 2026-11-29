@@ -47,7 +47,7 @@ Ein privilegierter Wrapper, der ein vom Aufrufer kontrolliertes OCI-Bundle akzep
 
 Unabhängig davon betraf [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) Upstream-Versionen von `runc` von `1.0.0-rc93` bis einschließlich `1.1.11`; `1.1.12` enthält den Upstream-Fix. Durchgesickerte Dateideskriptoren und eine unzureichende Validierung des Arbeitsverzeichnisses konnten bei bestimmten `runc run`- oder `runc exec`-Workflows dazu führen, dass ein Container-Prozess außerhalb seines Root-Verzeichnisses ausgeführt wurde. Die Dateideskriptor-Nummern hängen vom Aufruf ab, und eine Versionszeichenfolge belegt keine Ausnutzbarkeit, wenn ein Anbieter Fixes zurückportiert hat oder der Aufrufer einen privilegierten Runtime-Aufruf nicht beeinflussen kann.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [runc: CLI-Werkzeug zum Starten und Ausführen von Containern](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI-Runtime-Spezifikation: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

@@ -79,7 +79,7 @@ VS Code verwendet einen anderen Extension Host und ein anderes Manifest. Informa
 
 Ein separater Project-Load-Angriff kann ein schädliches [MSBuild-`GetFrameworkPaths`-Target](visual-studio-project-msbuild-execution.md) ausführen, ohne ein VSIX zu installieren.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [MDSec - Visual Studio-Erweiterungen erneut betrachtet](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - Über VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

@@ -110,7 +110,7 @@ Dein fertiges Model sollte nun ungefähr so aussehen. So erstellst du ein einfac
 
 Das Threat Modeling Tool von Microsoft ist ein kostenlos herunterladbares Tool zur Analyse von Softwaredesigns. Sein Workflow erstellt ein Diagramm, identifiziert Bedrohungen und unterstützt Mitigation und Validierung mithilfe des STRIDE-Ansatzes.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Threat Modeling - Der Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

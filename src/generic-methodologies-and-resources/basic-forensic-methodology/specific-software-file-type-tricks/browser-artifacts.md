@@ -161,7 +161,7 @@ Operas Daten befinden sich unter `/Users/$USER/Library/Application Support/com.o
 
 Diese Pfade und Befehle sind entscheidend, um auf die von verschiedenen Webbrowsern gespeicherten Browserdaten zuzugreifen und sie zu verstehen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Forensik von Webbrowsern: Ein Leitfaden zur forensischen Analyse von Webbrowsern](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS Incident Response | Teil 3: Systemmanipulation](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

@@ -243,7 +243,7 @@ Setze die Kerberos-S4U-Kette in [Resource-Based Constrained Delegation](resource
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [SpecterOps – SOAP(y) verwenden – Ein Leitfaden für Operatoren zur unauffälligen AD-Erfassung mit ADWS](https://specterops.io/blog/2025/07/25/make-sure-to-use-soapy-an-operators-guide-to-stealthy-ad-collection-using-adws/)
 - [2] [SoaPy auf GitHub](https://github.com/logangoins/soapy)

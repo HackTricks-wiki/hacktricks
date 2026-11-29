@@ -251,7 +251,7 @@ Operative Hinweise: Cloud-Backends können Sitzungscookies/PII exfiltrieren, sof
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Burp MCP + Codex CLI-Integration und Caddy-Handshake-Fix](https://pentestbook.six2dez.com/others/burp)
 - [2] [Burp MCP Server BApp](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

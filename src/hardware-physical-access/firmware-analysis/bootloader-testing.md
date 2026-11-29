@@ -201,7 +201,7 @@ Seien Sie beim Zugriff auf SPI/NAND-Flash während der frühen Bootphase vorsich
 - Wenn das Zielsystem Dual-Slot-/A/B-Updates verwendet, sehen Sie sich die Anti-Rollback- und Slot-Desync-Techniken in der [Übersicht zur Firmware-Analyse](README.md) an, damit Ihnen keine Vertrauenslücken entgehen, die nur den Updater und nicht den Bootloader selbst betreffen.
 - Wenn im Userspace `fw_printenv/fw_setenv` verfügbar ist, prüfen Sie, ob `/etc/fw_env.config` dem tatsächlichen Speicherort der Umgebung entspricht. Falsch konfigurierte Offsets ermöglichen das Lesen/Schreiben der falschen MTD-Region.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Methodik zum Testen der Firmware-Sicherheit](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [LogoFAIL aufgedeckt: Die Gefahren der Bildverarbeitung während des Systemstarts](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

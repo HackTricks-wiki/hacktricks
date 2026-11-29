@@ -87,7 +87,7 @@ Die Forschung hob erhebliche Sicherheitsbedenken hervor:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Duo Labs — MDM Me Maybe: Sicherheit des Device Enrollment Program](https://duo.com/labs/research/mdm-me-maybe)
 - [2] [Apple Platform Deployment — Automatisiertes Device Enrollment](https://support.apple.com/guide/deployment/automated-device-enrollment-and-mdm-dep73069dd57/web)

@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: Wenn der **Prozess, der die Persistenz erstellt hat, unmittelbar danach beendet wird**, versucht der Daemon, **Informationen** darüber abzurufen, scheitert dabei und **kann das Ereignis nicht senden**, das angibt, dass ein neues Element persistiert.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [OBTS v6.0: "Entmystifizierung (und Umgehung) der macOS-Hintergrundaufgabenverwaltung" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Neues (Entwickler-)Tool: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

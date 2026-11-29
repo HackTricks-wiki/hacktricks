@@ -276,7 +276,7 @@ Parameterisierung (Buch-ASIN, Seitenfenster, Viewport) an die Anfragen des Leser
 - Im zitierten 920-seitigen Test wurden 361 einzigartige Glyphen (100 %) mit einem durchschnittlichen SSIM von 0,9527 abgeglichen.<sup>[[1]](#references)</sup>
 - Der Quellbericht beschreibt das rekonstruierte EPUB als nahezu nicht vom Original unterscheidbar.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Wie ich Amazons Kindle-Web-Obfuscation rückgängig machte, weil ihre App miserabel war (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – SVG-zu-PNG-Renderer](https://cairosvg.org/)

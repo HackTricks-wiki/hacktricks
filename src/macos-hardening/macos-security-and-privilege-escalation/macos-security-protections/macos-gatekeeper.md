@@ -589,7 +589,7 @@ Unter [macOS FS Tricks](macos-fs-tricks/README.md#avoid-quarantine-xattrs-tricks
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Apple Platform Security: Informationen zu den Sicherheitsinhalten von macOS Sonoma 14.4 (einschließlich CVE-2024-27853)](https://support.apple.com/en-us/HT214084)
 - [2] [Eclectic Light: Wie macOS jetzt die Herkunft von Apps nachverfolgt](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)

@@ -28,7 +28,7 @@ Um eine Automation-Berechtigung ihrem Sender und Empfänger zuzuordnen, siehe [T
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Apple-Entwicklerdokumentation – Apple Event Manager](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Apple-Entwicklerdokumentation – Berechtigungen für temporäre Ausnahmen der App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

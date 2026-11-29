@@ -23,7 +23,7 @@ Kalibrieren Sie zunächst mit einem Gerät, das Sie kontrollieren: Fragen Sie wi
 
 Jede Abfrage verbraucht einen einmaligen Key. Ein dauerhaftes Orakel erfordert daher einen Custom Client, der wiederholte Prekey-Abfragen durchführen kann; das öffentliche Artefakt demonstriert nur manuelle Abfragen. Wenn der Vorrat leer bleibt, können andere Nutzer neue Sessions ohne einmaligen Prekey aufbauen. Das verringert die Forward Secrecy für initiale Nachrichten bis zu einem frischen Ratchet-Schritt. Um aufgezeichneten Ciphertext auszunutzen, müssen jedoch zusätzlich Zugriff auf den E2EE-Ciphertext und eine spätere Kompromittierung der relevanten privaten Langzeit- und mittelfristigen Schlüssel erfolgen. Bereits bestehende Sessions werden nicht automatisch herabgestuft.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Prekey Pogo: Untersuchung von Sicherheits- und Datenschutzproblemen im Handshake-Mechanismus von WhatsApp](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)

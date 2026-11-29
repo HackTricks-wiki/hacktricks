@@ -202,7 +202,7 @@ Hinweise zur DB-Portabilität (falls du deinen eigenen Indexer implementierst):<
 Weitere Informationen zu den Interna von Code Signing (Code Directory, special slots, DER entitlements) findest du unter: [macOS Code Signing](../../../macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md)
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Corentin Liaud (Synacktiv), appledb_rs: ein Tool zur Forschungsunterstützung für Apple-Plattformen](https://www.synacktiv.com/publications/appledbrs-un-outil-daide-a-la-recherche-sur-plateformes-apple.html)
 - [2] [synacktiv/appledb_rs](https://github.com/synacktiv/appledb_rs)

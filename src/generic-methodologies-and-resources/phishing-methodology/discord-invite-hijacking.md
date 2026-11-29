@@ -57,7 +57,7 @@ Dieser Ansatz vermeidet direkte Datei-Downloads und nutzt vertraute UI-Elemente,
 - Überwacht den Boost-Status des Discord-Servers und die Beanspruchung von vanity URLs.<sup>[[1]](#references)[[2]](#references)</sup>
 - Klärt Benutzer darüber auf, die Authentizität des Servers zu überprüfen und das Ausführen aus der Zwischenablage eingefügter Befehle zu vermeiden.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [From Trust to Threat: Hijacked Discord Invites Used for Multi-Stage Malware Delivery](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Benutzerdefinierter Einladungslink – Discord Support](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

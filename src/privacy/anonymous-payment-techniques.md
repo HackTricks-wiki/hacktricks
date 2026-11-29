@@ -659,7 +659,7 @@ Zahlungsverweigerung, Compliance Review oder Offlinegehen einer Wallet beweist k
 6. Backup/Recovery und absichtliche Audit-Offenlegung testen.
 7. Erforderliche Quellen-, Eigentums-, Steuer-, Sanktions- und Engagement-Daten korrekt, aber zugriffsgeschützt führen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Beobachtungen zur Datenerfassung durch große Payment-Plattformen](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

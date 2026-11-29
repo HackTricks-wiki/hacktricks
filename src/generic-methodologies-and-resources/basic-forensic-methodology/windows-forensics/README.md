@@ -499,7 +499,7 @@ Security Event ID 1102 zeichnet auf, dass das Security-Überwachungsprotokoll ge
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Windows Plug-and-Play-Bereinigung](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com – Untersuchung gängiger Windows-Prozesse](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

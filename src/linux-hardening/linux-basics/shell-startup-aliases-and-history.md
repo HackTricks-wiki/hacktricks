@@ -53,7 +53,7 @@ Für ein echtes Ziel ermitteln Sie das effektive `ZDOTDIR`/`HOME`, prüfen Sie s
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Zsh-Start- und Beendigungsdateien](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Sicherheitshinweis zur Umgebungsinjektion beim Shell-Start](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

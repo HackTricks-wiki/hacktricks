@@ -162,7 +162,7 @@ Weitere Informationen zu nachfolgenden Angriffsmöglichkeiten findest du auf den
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [SensePost - Von flachen Netzwerken zu gesperrten Domänen mit Tiering-Modellen](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – `mstsc`-Optionen für Shadow-Sitzungen](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

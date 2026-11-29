@@ -113,7 +113,7 @@ Die entscheidende Lehre ist nicht die genaue Implementierung des historischen Ex
 
 Aktuelle Runtime-CVEs wie `CVE-2024-21626` in `runc`, BuildKit-Mount-Races und Parsing-Fehler in containerd unterstreichen denselben Punkt. Runtime-Version und Patch-Stand sind Teil der Sicherheitsgrenze und nicht bloß unwichtige Wartungsdetails.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Ausbruch aus Docker über runC – CVE-2019-5736 erklärt](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

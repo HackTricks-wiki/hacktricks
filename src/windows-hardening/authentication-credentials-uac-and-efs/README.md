@@ -309,7 +309,7 @@ Die [Benutzerkontensteuerung (UAC)](https://docs.microsoft.com/en-us/windows/sec
 uac-user-account-control.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Relaying für gMSA – cube0x0 (Internet Archive)](https://web.archive.org/web/20200724233424/https://cube0x0.github.io/Relaying-for-gMSA/)
 - [2] [GMSAPasswordReader](https://github.com/rvazarkar/GMSAPasswordReader)

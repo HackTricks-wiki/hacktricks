@@ -99,7 +99,7 @@ Umgebungsvariablen sind häufig die einzigen Secrets, die benötigt werden, um v
 
 Aktuelle CTFs und Pyjail-Forschung zeigen zuverlässige Read-Chains, die ausschließlich mit Attribute Access und Subclass Enumeration aufgebaut werden. Community-maintained Listen wie [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker) katalogisieren Hunderte minimaler Gadgets, die kombiniert werden können, um von Objekten zu `__globals__`, `sys.modules` und schließlich zu sensiblen Daten zu navigieren.<sup>[[2]](#references)</sup> Bevorzuge **attribute/name based searches** gegenüber rohen Subclass-Indexes, da sich die Position von `os._wrap_close`, `FileLoader`, `warnings.catch_warnings` usw. zwischen Python-Versionen und durch zusätzlich importierte Libraries ändert.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Django-Dokumentation zu kryptografischer Signierung](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – Python-Sandbox-Gadget-Wiki](https://github.com/jailctf/pyjailbreaker)

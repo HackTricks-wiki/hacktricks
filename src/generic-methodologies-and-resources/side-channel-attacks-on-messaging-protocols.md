@@ -131,7 +131,7 @@ Da jeder stille Probe entschlüsselt und bestätigt werden muss, führt das kont
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Sorgloses Flüstern: Stille Zustellbestätigungen ausnutzen, um Nutzer mobiler Instant Messenger zu überwachen](https://arxiv.org/html/2411.11194v4)
 - [2] [Hoffnung auf Zustellung: Nutzerstandorte aus mobilen Instant Messengern extrahieren](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

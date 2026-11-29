@@ -177,7 +177,7 @@ Sie benötigen die BSDL des Geräts, um die Bitreihenfolge des Boundary-Register
 - Leicht zugängliche Test-Pads vermeiden; Test-Vias vergraben, Widerstände entfernen/bestücken, um den TAP zu isolieren, sowie Steckverbinder mit Verpolungsschutz oder Pogo-Pin-Fixtures verwenden.
 - Debug-Sperre beim Einschalten: Den TAP hinter einem frühen ROM blockieren, das Secure Boot durchsetzt.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [OpenOCD-Benutzerhandbuch – JTAG-Befehle und Konfiguration](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Espressif ESP32‑S3 JTAG-Debugging (USB‑JTAG, OpenOCD-Nutzung)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

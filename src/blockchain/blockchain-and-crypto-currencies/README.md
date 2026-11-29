@@ -342,7 +342,7 @@ Für gewichtete Multi-Asset-Pools, die virtuelle Salden zwischenspeichern und be
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Proof of Stake - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [Öffentlicher Schlüssel und privater Schlüssel erklärt - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)

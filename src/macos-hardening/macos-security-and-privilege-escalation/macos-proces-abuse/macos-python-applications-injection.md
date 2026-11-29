@@ -69,7 +69,7 @@ Anders als bei `PYTHONWARNINGS`/`PYTHONPATH` muss das Ziel tatsächlich einen Au
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Hacking mit Umgebungsvariablen - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — hooks für sitespezifische Konfiguration](https://docs.python.org/3/library/site.html)

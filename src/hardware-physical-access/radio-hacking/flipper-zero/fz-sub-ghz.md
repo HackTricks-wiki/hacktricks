@@ -99,7 +99,7 @@ Prüfe vor dem Senden die offizielle Liste der regionalen Frequenzen.<sup>[[6]](
 > [!TIP]
 > dBm-Werte der gespeicherten Frequenzen anzeigen
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Sub-GHz – Benutzerhandbuch für Flipper Zero](https://docs.flipperzero.one/sub-ghz)
 - [2] [Datenblatt zum Texas Instruments CC1101](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

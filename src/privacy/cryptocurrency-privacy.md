@@ -129,7 +129,7 @@ Vor der Verwendung erheblicher Werte, grenzüberschreitender Aktivitäten, Priva
 
 Für Bitcoin Silent Payments, vollständig abgeschirmtes Zcash, GNU Taler, föderiertes Chaumian E-Cash und BOLT 12 siehe weiterhin [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Bitcoin.org — Schütze deine Privatsphäre](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Privacy-Funktionen](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

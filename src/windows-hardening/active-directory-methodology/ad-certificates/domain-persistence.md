@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 Wenn sich die Domain Controller im **Full Enforcement**-Modus befinden, füge `-sid <victim SID>` hinzu (oder verwende eine Vorlage, die weiterhin die SID-Sicherheitserweiterung enthält), damit das erneuerte Leaf-Zertifikat weiterhin stark zugeordnet wird, ohne `altSecurityIdentities` anzufassen. Angreifer mit CA-Adminrechten können außerdem `policy\RenewalValidityPeriodUnits` ändern, um die Gültigkeitsdauer erneuerter Zertifikate zu verlängern, bevor sie sich selbst ein Zertifikat ausstellen.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microsoft KB5014754 – Änderungen bei der zertifikatsbasierten Authentifizierung auf Windows-Domain-Controllern (Durchsetzungszeitplan und starke Zuordnungen)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – Befehlsreferenz und Verwendung von forge/auth](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

@@ -448,7 +448,7 @@ Hinweise:
 - Die Ausführung erfolgt unter dem Token des protokollierenden Benutzers (nicht SYSTEM). Der GPO-Link (OU, Standort, Domäne), der das Skript anwendet, bestimmt den Geltungsbereich.
 - Nach der Verwendung den ursprünglichen Inhalt und die Zeitstempel wiederherstellen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Missbrauch von Active Directory-ACLs/ACEs](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Privilegierte Konten und Token-Privilegien](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

@@ -145,7 +145,7 @@ Eine weitere Möglichkeit besteht darin, neu registrierte Domains nach TLD zu sa
 
 Zusätzliche Heuristik: Behandeln Sie bestimmte **Dateiendungs-TLDs** (z. B. `.zip`, `.mov`) bei der Alarmierung mit besonderer Vorsicht. Sie werden in Ködern häufig mit Dateinamen verwechselt. Kombinieren Sie das TLD-Signal mit Marken-Schlüsselwörtern und dem NRD-Alter, um die Präzision zu erhöhen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Remy Hax – Bitsquatting bei Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Datenverkehr zu Microsofts windows.com mit Bitflipping kapern](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

@@ -2644,7 +2644,7 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Grundlagen der Windows Privilege Escalation](http://www.fuzzysecurity.com/tutorials/16.html)
 - [2] [Privilege Escalation durch Ausnutzen schwacher Ordnerberechtigungen](http://www.greyhathacker.net/?p=738)

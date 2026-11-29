@@ -133,7 +133,7 @@ Firmware 1.0 (September 2024) erweiterte die Bibliothek der Universalfernbedienu
 * Installieren Sie IR-Sperrfilter oder Dauerstrahlungsdetektoren in der Nähe von klassifizierten Bereichen, um optische verdeckte Kanäle zu unterbrechen.
 * Überwachen Sie die Firmware-Integrität von Kameras und IoT-Geräten mit steuerbaren IR-LEDs.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Flipper Zero-Infrarot-Blogbeitrag](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen-Angriff: Übernahme von Smart-TVs durch Nachahmung einer Mehrkanal-Fernbedienung (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

@@ -159,7 +159,7 @@ Der Scanner schreibt seine Deployment-Datei über `C$` nach `C:\Windows\LSDeploy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 - [1] [HTB: Sweep — Missbrauch von Lansweeper Scanning, AD-ACLs und Secrets zur Übernahme eines DC (0xdf)](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame (SSH-Honeypot)](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

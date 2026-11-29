@@ -86,7 +86,7 @@ Wenn du den privaten Schlüssel der Enterprise CA aus dem Machine Key Store lese
 - Für Anwendungs-Secrets außerhalb des CA-Schlüsselpfads können DPAPI oder DPAPI-NG dafür sorgen, dass eine kopierte Datendatei nicht ausreicht, indem sie an einen Benutzer, einen Computer, eine Gruppe oder einen anderen autorisierten Principal gebunden wird. Das schützt keine Klartextdaten, auf die der kompromittierte Principal bereits zugreifen kann.<sup>[[4]](#references)</sup>
 - Halte Upload-, Temp- und Extraktionspfade nicht ausführbar und getrennt (eine Web-Kontext-Abwehrmaßnahme, die häufig mit dieser Post-Exploitation-Kette kombiniert wird).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microsoft – Aufgaben zur Volume-Wartung ausführen (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege zum Lesen des CA-Schlüssels verwendet → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

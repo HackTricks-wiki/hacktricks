@@ -209,7 +209,7 @@ Wenn dein Ziel passive Codeausführung allein durch das Öffnen eines Ordners od
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Objective-See - Remote-Ausnutzung von Macs über benutzerdefinierte URL-Schemas](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Gatekeeper umgehen: Ein genauerer Blick auf Schwachstellen in Gatekeeper unter macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

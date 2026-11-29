@@ -44,7 +44,7 @@ Für WPA/WPA2 benötigt Wireshark normalerweise den EAPOL-Vier-Wege-Handshake un
 
 Informationen zur TLS-Entschlüsselung auf Anwendungsebene nach der Wiederherstellung des Wi-Fi-Datenverkehrs findest du unter [Wireshark tricks](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Wireshark-Benutzerhandbuch: WLAN-Datenverkehr](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

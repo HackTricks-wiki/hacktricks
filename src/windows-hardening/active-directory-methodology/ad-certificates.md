@@ -223,7 +223,7 @@ Bewerte ESC11 auf dem Host, auf dem die CA ausgeführt wird; dabei kann es sich 
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [EKUwu: Nicht einfach ein weiterer AD CS ESC](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: Änderungen bei der zertifikatbasierten Authentifizierung auf Windows-Domain-Controllern](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

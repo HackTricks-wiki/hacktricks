@@ -30,7 +30,7 @@ Wenn eine Challenge Quellcode in einer esoterischen Sprache akzeptiert und ihn i
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Esolang, das Wiki zu esoterischen Programmiersprachen](https://esolangs.org/wiki/Main_Page)
 - [2] [Original-Writeup zu WolvCTF 2024 Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

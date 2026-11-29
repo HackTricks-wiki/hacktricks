@@ -295,7 +295,7 @@ Füllt diese Tabelle für jeden Pfad vor dem Einsatz und nach der Datenerfassung
 
 Wenn ein gewöhnlicher Provider jede Spalte ausfüllen kann, bietet die Architektur dem Ziel gegenüber Verschleierung, aber keine robuste Trennung. Wenn kein interner Verantwortlicher Aktivitäten einem Engagement zuordnen kann, ist die Architektur für professionelles Red Teaming ungeeignet.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [MITRE ATT&CK — Acquire Infrastructure (T1583), Compromise Infrastructure (T1584), and Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — China-nexus espionage actors use ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

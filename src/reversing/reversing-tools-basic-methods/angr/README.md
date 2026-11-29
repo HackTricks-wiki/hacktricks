@@ -214,7 +214,7 @@ Praktische Beispiele zur Pfadsuche, Eingabemodellierung, zu Function-Hooks und z
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [angr-Dokumentation](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

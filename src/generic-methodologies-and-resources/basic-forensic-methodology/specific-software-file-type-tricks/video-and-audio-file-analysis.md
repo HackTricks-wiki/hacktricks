@@ -12,7 +12,7 @@ Video-Challenges beinhalten häufig Containerformate, die Audio- und Videostream
 
 Diese Auswahl an Tools verdeutlicht die erforderliche Vielseitigkeit bei CTF-Challenges, bei denen Teilnehmer ein breites Spektrum an Analyse- und Manipulationstechniken einsetzen müssen, um versteckte Daten in Audio- und Videodateien aufzudecken.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Analyse von Video- und Audiodateien – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

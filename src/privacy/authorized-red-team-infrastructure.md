@@ -139,7 +139,7 @@ Füge keine Anti-Forensik, Log-Zerstörung, kompromittierten Relays oder falsche
 - [ ] Provider-Abuse-Fälle wurden geschlossen und der Kunde hat die endgültigen Quellindikatoren erhalten.
 - [ ] Ein zweiter Operator überprüft, dass keine Infrastruktur aktiv bleibt.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [NIST CSRC — Regeln für Engagements](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Technischer Leitfaden für Tests und Bewertungen der Informationssicherheit](https://csrc.nist.gov/pubs/sp/800/115/final)

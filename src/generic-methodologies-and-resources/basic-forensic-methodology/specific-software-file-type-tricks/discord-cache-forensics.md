@@ -88,7 +88,7 @@ Die CLI definiert diese Optionen und Ausgabenamen:<sup>[[2]](#references)</sup>
 - Behandeln Sie extrahierte Webhook-URLs wie Zugangsdaten. Rufen Sie sie nicht einfach auf, um ihre Erreichbarkeit zu testen; bewahren Sie sie sicher auf, stimmen Sie deren Widerruf oder Rotation ab und verwenden Sie zugehörige Netzwerk-Telemetrie für die rückwirkende Suche.<sup>[[7]](#references)</sup>
 - Eine serverseitige Löschung garantiert nicht, dass lokal zwischengespeicherte Bytes vernichtet wurden. Wenn eine Erfassung möglich ist, sammeln Sie das gesamte Verzeichnis `Cache` und die zugehörigen benachbarten Caches (`Code Cache`, `GPUCache`), bevor sie bereinigt oder neu erstellt werden.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Discord Forensic Suite (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord Forensic Suite CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

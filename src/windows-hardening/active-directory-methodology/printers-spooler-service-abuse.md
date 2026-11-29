@@ -254,7 +254,7 @@ _Denk daran, dass du zum Cracken von NTLMv1 die Responder-Challenge auf „11223
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Unit 42 – Die Authentifizierungs-Coercion entwickelt sich ständig weiter](https://unit42.paloaltonetworks.com/authentication-coercion/)
 - [2] [Microsoft – MS-RPRN: RpcRemoteFindFirstPrinterChangeNotificationEx (Opnum 65)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rprn/eb66b221-1c1f-4249-b8bc-c5befec2314d)

@@ -1146,7 +1146,7 @@ Bei der Authentifizierung über einen Trust hinweg wird die **Authenticated User
 Beide Szenarien führen zu einer **Vergrößerung der Angriffsfläche** zwischen Forests. Ein Angreifer könnte die Einstellungen der Zertifikatvorlage ausnutzen, um zusätzliche Rechte in einer fremden Domäne zu erlangen.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [aniqfakhrul/CVE-2026-54121 PoC-Repository](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n – Technische Analyse von Certighost](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

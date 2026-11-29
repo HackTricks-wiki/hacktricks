@@ -660,7 +660,7 @@ Kein clientseitiger Test beweist, dass ein Ermittler oder Verteidiger zusieht. �
 7. Logs jeder kontrollierten Komponente vergleichen.
 8. Verbleibende Timing-, Provider-, Endpunkt- und physische Verknüpfungen dokumentieren.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

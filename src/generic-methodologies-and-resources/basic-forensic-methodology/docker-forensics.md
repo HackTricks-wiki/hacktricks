@@ -94,7 +94,7 @@ Unter Linux kann der übergeordnete PID-Namensraum des Hosts Prozesse im unterge
 
 Wenn die Host-Credentials, Capabilities und die LSM-/ptrace-Richtlinie dies erlauben, kann ein entsprechend privilegierter Host-Untersucher den **Prozessspeicher auslesen** und nach **Credentials** suchen, genau [**wie im folgenden Beispiel**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Docker-Container-Diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker-Container kopieren](https://docs.docker.com/reference/cli/docker/container/cp/)

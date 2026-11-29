@@ -235,7 +235,7 @@ Nach dem zehnten Zyklus setzt der EC ein Flag, das das BIOS anweist, beim nächs
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [GDDRHammer: DRAM-Zeilen massiv stören – Rowhammer-Angriffe über mehrere Komponenten mit modernen GPUs](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: GDDR-Speicher manipulieren, um GPU-Seitentabellen zu fälschen – zum Spaß und Profit](https://stefan1wan.github.io/files/GeForge.pdf)

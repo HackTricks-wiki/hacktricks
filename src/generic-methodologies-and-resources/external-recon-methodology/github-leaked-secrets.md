@@ -378,7 +378,7 @@ Für zusätzliche Code-Such-Workflows siehe [Wide Source Code Search](wide-sourc
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Geheimnisse aus öffentlichen Repositories heraushalten (GitHub Blog, Feb 29, 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – Find, verify, and analyze leaked credentials](https://github.com/trufflesecurity/trufflehog)

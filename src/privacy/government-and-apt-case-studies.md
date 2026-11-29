@@ -127,7 +127,7 @@ valid accounts + native tools
 | Infrastruktur wird geteilt und ist kurzlebig | China-nexus ORBs | Verhalten/Topologie clustern und Rollenänderungen über die Zeit verfolgen |
 | Mehrere schwache Trennungen ergeben zusammen ein Ganzes | DPRK-Personas + VPN + Krypto + OTC | Identitäts-, Geräte-, Netzwerk-, Zahlungs- und physische Beweise zusammenführen |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Volexity — Der Nearest-Neighbor-Angriff](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Unterbrechung des vom GRU kontrollierten Moobot-Router-Botnets](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

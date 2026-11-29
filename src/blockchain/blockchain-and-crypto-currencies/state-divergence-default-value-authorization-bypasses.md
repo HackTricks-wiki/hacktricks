@@ -75,7 +75,7 @@ Regressionseigenschaften mit hoher Aussagekraft sind:<sup>[[1]](#references)[[2]
 - Fehlgeschlagene Selbstvergaben verändern weder die ACL noch ermöglichen sie nachgelagerte privilegierte Aufrufe.
 - Modusänderungen dürfen nicht unbemerkt ändern, welche Repräsentation eine Autorisierungsprüfung als maßgeblich behandelt.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Zustandsabweichungen ermöglichen unbefugten Zugriff (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 – Veraltete Supply-Prüfungen beheben](https://github.com/provenance-io/provenance/pull/2734)

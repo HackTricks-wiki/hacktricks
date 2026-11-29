@@ -119,7 +119,7 @@ Informationen zur Enumeration auf Broker-Seite und zum Workflow für gespeichert
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ADIDNS erneut betrachtet – WPAD, GQBL und mehr](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [DNS-Einträge fälschen durch Missbrauch dynamischer DHCP-DNS-Updates](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

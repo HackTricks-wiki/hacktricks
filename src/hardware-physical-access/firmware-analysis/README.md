@@ -732,7 +732,7 @@ Damit wird „verschlüsselte Firmware“ zu einem allgemeineren Problem: **die 
 
 - [https://www.attify-store.com/products/offensive-iot-exploitation](https://www.attify-store.com/products/offensive-iot-exploitation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Firmware mit Claude knacken: Senior-Level-Können, Junior-Level-Autonomie](https://bishopfox.com/blog/cracking-firmware-with-claude-senior-level-skill-junior-level-autonomy)
 - [2] [Methodik für Firmware-Sicherheitstests](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)

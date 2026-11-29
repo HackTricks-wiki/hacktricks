@@ -1082,7 +1082,7 @@ Wenn Sie gängige AD-Techniken erkennen möchten, **sollten Sie sich nicht allei
   - **Ticket-Impersonation**: Die Verwendung von **aes**-Schlüsseln zur Ticket-Erstellung hilft, die Erkennung zu umgehen, da kein Downgrade auf NTLM erfolgt.
   - **DCSync-Angriffe**: Es wird empfohlen, diese von einem Nicht-Domain-Controller auszuführen, um eine Erkennung durch ATA zu vermeiden, da die direkte Ausführung auf einem Domain Controller Alerts auslöst.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Ein Leitfaden zum Angriff auf Domain Trusts](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Trusts zur Täuschung in Active Directory fälschen](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

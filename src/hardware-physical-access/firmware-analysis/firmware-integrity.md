@@ -134,7 +134,7 @@ Verwenden Sie dies, um:
 - Kleine Payloads zu testen, bevor sie in den Flash geschrieben werden
 - Funktionszeiger, Strings und Descriptor-Tabellen sicher auszulesen
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Pwnd Blaster: Hacken Sie Ihren PC mit Ihrem Lautsprecher, ohne ihn jemals zu berühren](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

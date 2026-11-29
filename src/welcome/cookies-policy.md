@@ -46,7 +46,7 @@ Wir können diese Cookie-Richtlinie von Zeit zu Zeit aktualisieren, um Änderung
 
 Wenn Sie Fragen oder Bedenken zu dieser Cookie-Richtlinie haben, kontaktieren Sie uns bitte unter [support@hacktricks.xyz](mailto:support@hacktricks.xyz).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [GitBook — Besucherauthentifizierung: cookies](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

@@ -426,7 +426,7 @@ Für Kubernetes ist wichtig, dass die API kein universelles Standard-Capability-
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [capabilities(7) - Linux-Handbuchseite](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - Linux-Containerkonfiguration](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

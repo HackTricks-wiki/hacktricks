@@ -35,7 +35,7 @@ Verschiedene Web- und Kommandozeilen-Helfer können bind- und reverse-shell-Payl
 - **xc** ist eine kleine plattformübergreifende Reverse Shell für Linux und Windows.<sup>[[7]](#references)</sup>
 - **pyminifier** ist kein Shell-Generator, kann aber Python-Payloads minimieren oder verschleiern, wenn diese Transformation nützlich ist.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [reverse-shell.sh - Reverse-Shell-Generator](https://reverse-shell.sh/)
 - [2] [revshells.com - Reverse-Shell-Generator](https://www.revshells.com/)

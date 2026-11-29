@@ -292,7 +292,7 @@ Hier erfahren Sie, wie die standardmäßigen SQL-Rollen von SCCM-**Management Po
 sccm-management-point-relay-sql-policy-secrets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ScorpionesLabs – MSSqlPwner](https://github.com/ScorpionesLabs/MSSqlPwner)
 - [2] [NetSPI – PowerUpSQL](https://github.com/NetSPI/PowerUpSQL)

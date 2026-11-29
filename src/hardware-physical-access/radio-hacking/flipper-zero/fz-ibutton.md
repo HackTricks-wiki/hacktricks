@@ -35,7 +35,7 @@ Du kannst einen gespeicherten Schlüssel emulieren, unabhängig davon, ob er von
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [iButton-Schlüssel mit dem Flipper Zero zähmen](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Flipper Zero-Dokumentation – iButton-Schlüssel auslesen](https://docs.flipper.net/zero/ibutton/read)

@@ -145,7 +145,7 @@ Ein autorisiertes Team muss möglicherweise verhindern, dass das Ziel-SOC seine 
 
 Dadurch entsteht **Blindheit gegenüber dem Übungsteilnehmer**, nicht Blindheit gegenüber Gesetz, Provider oder Governance.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [US DOJ — Rahmenwerk zur Durchsetzung von Kryptowährungsvorschriften (Peel-Chain-Beispiel und DPRK-Ermittlungen)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Zerschlagung von ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

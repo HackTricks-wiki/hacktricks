@@ -96,7 +96,7 @@ In diesem Fall musst du **mehrere Änderungen** vornehmen, nicht nur eine. Verwe
 
 [**Weitere Informationen zu DCShadow bei ired.team.**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [TrustedSec - Abenteuer mit dem Verhalten, der Berichterstattung und der Ausnutzung von Primary Groups](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [DCShadow-Bericht bei ired.team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)

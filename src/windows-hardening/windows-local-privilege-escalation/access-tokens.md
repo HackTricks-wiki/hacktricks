@@ -174,7 +174,7 @@ Sieh dir [**alle möglichen Token-Berechtigungen und einige Definitionen auf die
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Access Tokens verstehen und missbrauchen — Teil II](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962)
 - [2] [Windows-Tokens missbrauchen, um Active Directory ohne Zugriff auf LSASS zu kompromittieren](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)

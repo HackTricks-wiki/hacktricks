@@ -39,7 +39,7 @@ Informationen zu passwortverschlüsselten Office-Dokumenten finden Sie im [gramm
 
 Informationen zu Revit-RFA-Dateien mit OLE/CFBF finden Sie unter [ECC-Neuberechnung, kontrolliertes gzip und Ausnutzung des Deserializers](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md); dieser Parser-Exploitation-Workflow ist von der Triage von Office-Dokumenten getrennt.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [OLE Compound File (CFBF)-Dokumentation](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Forensics-CTF-Leitfaden](https://trailofbits.github.io/ctf/forensics/)

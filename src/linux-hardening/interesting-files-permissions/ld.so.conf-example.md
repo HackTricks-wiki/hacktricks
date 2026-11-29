@@ -266,7 +266,7 @@ Dies führt nicht automatisch zur Ausführung beliebigen Codes. Es handelt sich 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ld.so(8) - Linux-Handbuchseite](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [ldconfig(8) - Linux-Handbuchseite](https://man7.org/linux/man-pages/man8/ldconfig.8.html)

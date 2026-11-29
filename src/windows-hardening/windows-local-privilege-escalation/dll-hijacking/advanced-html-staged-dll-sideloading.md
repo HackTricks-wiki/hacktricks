@@ -117,7 +117,7 @@ Da Rclone häufig für legitime Backup-Abläufe verwendet wird, müssen Verteidi
 - **C2-Weiterleitungen** nachverfolgen, die Payloads nur bei exakten `User-Agent`-Zeichenfolgen zurückgeben und andernfalls auf legitime Nachrichten- oder Gesundheitsdomains weiterleiten.
 - Auf **Rclone**-Binärdateien außerhalb von IT-verwalteten Speicherorten, neue `rclone.conf`-Dateien oder Sync-Jobs achten, die Daten aus Staging-Verzeichnissen wie `C:\Users\Public` abrufen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Ashen Lepus mit Hamas-Bezug zielt mit neuer AshTag-Malware-Suite auf diplomatische Einrichtungen im Nahen Osten](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Zwischen den Tags verborgen: Einblicke in Umgehungstechniken beim HTML smuggling](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

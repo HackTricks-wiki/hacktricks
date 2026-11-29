@@ -124,7 +124,7 @@ Prompt-Filter und ein besserer System-Prompt können den Aufwand für Angreifer 
 
 Informationen zu A2A-Agent-Cards, Aufgabenabläufen und ihrer Angriffsfläche findest du unter [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [OWASP Top 10 für agentische Anwendungen 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [Der Leitfaden des Hackers zum Angriff auf AI-Agenten](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

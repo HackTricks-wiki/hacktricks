@@ -123,7 +123,7 @@ Bei der Prüfung von Zero-Copy-Netzwerken sollte die Suche nicht auf Hilfsfunkti
 
 Eine robuste Behebung muss alle Wege abdecken, über die der skb weiterbestehen kann – einschließlich der Fortsetzung von Aktionen und der Rezirkulation – und berücksichtigen, dass Klone `skb_shinfo()` gemeinsam nutzen. Auf der Seite des Consumers macht ein Authentifizierungsfehler bereits erfolgte Klartext-Schreibvorgänge einer In-Place-AEAD-Transformation nicht rückgängig. Daher müssen Prüfungen auf fremden Speicher erfolgen, bevor die Entschlüsselung beginnt.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Doyensec-netdev-Fix-Serie: net: Zerocopy-Fragmentmarker nicht aus einem weitergeleiteten skb entfernen](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Das Entfernen von Markern aus weitergeleiteten SKBs in Open vSwitch ermöglicht deterministisches ESP-Page-Cache-LPE](https://blog.doyensec.com/2026/09/17/ovs.html)

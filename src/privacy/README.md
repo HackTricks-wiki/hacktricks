@@ -129,7 +129,7 @@ Wähle anschließend die kleinsten dauerhaft umsetzbaren Kontrollen. Ein kompliz
 | Bitcoin, PayJoin/CoinJoin, Lightning und Monero | [Privatsphäre bei Kryptowährungen](cryptocurrency-privacy.md) | [Test der Zahlungsprivatsphäre](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments, Zcash, Taler und föderiertes E-Cash | [Privatsphäreschonende Zahlungsprotokolle](privacy-preserving-payment-protocols.md) | [Test der Zahlungsprivatsphäre](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [EFF Surveillance Self-Defense — Dein Sicherheitsplan](https://ssd.eff.org/module/your-security-plan)
 - [2] [US Code, 18 USC §1030 — Betrug und damit verbundene Aktivitäten im Zusammenhang mit Computern](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

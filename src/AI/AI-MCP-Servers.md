@@ -731,7 +731,7 @@ Ein weiteres verdächtiges Primitiv ist das **Vorabladen von nativem Code**. Ein
 - Gehe davon aus, dass öffentliche Skill-Marktplätze **nicht vertrauenswürdige Codeausführung** plus **Prompt Injection** bedeuten und nicht bloß die Wiederverwendung von Dokumentation.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Model Context Protocol – Einführung](https://modelcontextprotocol.io/introduction)
 - [2] [MCP-Sicherheitsmeldung: Tool-Poisoning-Angriffe](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

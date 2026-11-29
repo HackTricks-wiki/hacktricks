@@ -62,7 +62,7 @@ Die Validierung privater Schlüssel ist von der Signaturverifizierung zu untersc
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [SageMath](https://www.sagemath.org/)
 - [2] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)

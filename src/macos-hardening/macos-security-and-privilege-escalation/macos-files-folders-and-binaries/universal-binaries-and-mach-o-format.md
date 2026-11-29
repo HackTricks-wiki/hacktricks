@@ -495,7 +495,7 @@ Siehe auch: [Reflective Mach-O Loading](../macos-proces-abuse/reflective-mach-o-
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Mach-O-Slices sind nicht so unkompliziert, wie du vielleicht denkst](https://objective-see.org/blog/blog_0x80.html)
 - [2] [dyld_info(1)-Manpage](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

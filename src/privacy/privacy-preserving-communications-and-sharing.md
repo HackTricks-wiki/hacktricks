@@ -177,7 +177,7 @@ Privacy Pass ist ein Application Feature und nichts, das ein Benutzer nachträgl
 - [ ] Die Wiederherstellung funktioniert, ohne nicht zusammengehörige Identitäten zu verbinden.
 - [ ] Für Logs, Verlauf und temporäre Share-Services gibt es eine Regel für Abschaltung/Aufbewahrung.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Signal — Datenschutz für Telefonnummern und Usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

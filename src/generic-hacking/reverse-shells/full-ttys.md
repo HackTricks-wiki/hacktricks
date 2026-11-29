@@ -102,7 +102,7 @@ Wenn du aus irgendeinem Grund keinen vollständigen TTY erhalten kannst, **kanns
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ReverseSSH - Statisch gelinkter ssh-Server mit Reverse-Shell-Funktionalität für CTFs und Ähnliches](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - Shell-Handler, der einige Dinge automatisiert, um das Leben zu erleichtern](https://github.com/brightio/penelope)

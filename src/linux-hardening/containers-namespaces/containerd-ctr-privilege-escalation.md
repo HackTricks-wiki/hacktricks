@@ -41,7 +41,7 @@ ctr run --privileged --net-host -t registry:5000/modified-ubuntu:latest ubuntu b
 container-security/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Erste Schritte mit containerd](https://github.com/containerd/containerd/blob/main/docs/getting-started.md)
 - [2] [Implementierung des `ctr image`-Befehls](https://github.com/containerd/containerd/blob/main/cmd/ctr/commands/images/images.go)

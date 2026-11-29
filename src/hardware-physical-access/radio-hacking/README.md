@@ -16,7 +16,7 @@ Ein praktischer Ablauf besteht darin, das Frequenzband und die Kanalbreite zu be
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Great Scott Gadgets – Softwaredefiniertes Radio mit HackRF](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

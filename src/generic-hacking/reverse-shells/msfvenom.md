@@ -174,7 +174,7 @@ Nützliche abhängige Optionen umfassen `FETCH_PIPE=true`, um, sofern unterstüt
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Verwendung von msfvenom](https://github.com/rapid7/metasploit-framework/wiki/How-to-use-msfvenom/eb69bce6cf0d2ba0e876c57b87793bf31c915bb7)
 - [2] [Verwendung von Fetch Payloads](https://docs.metasploit.com/docs/development/developing-modules/guides/how-to-use-fetch-payloads.html)

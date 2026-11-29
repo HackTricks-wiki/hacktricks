@@ -235,7 +235,7 @@ Ein PRT-String allein reicht nicht aus, da Microsoft Entra den Besitznachweis de
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [The Hacker Tools – Mimikatz-Module](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB und Entra ID: Begrüßen Sie Ihren neuen Cache-Flow](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

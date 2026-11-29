@@ -201,7 +201,7 @@ Mit der **gleichen Methode wie im AM-Beispiel** kannst du die Symbolrate ermitte
 
 Mit der **gleichen Methode wie im AM-Beispiel** kannst du die Bits ermitteln, sobald du herausgefunden hast, dass das Signal **frequenzmoduliert ist**, und die **Symbolrate** bestimmt hast.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [SigDigger – Kostenloser Digitalsignalanalysator für GNU/Linux und macOS](https://github.com/BatchDrake/SigDigger)
 

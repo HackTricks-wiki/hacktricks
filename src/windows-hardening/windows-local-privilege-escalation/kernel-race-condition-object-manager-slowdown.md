@@ -194,7 +194,7 @@ Bei der Reproduktion des PoC sind drei Zuverlässigkeitsfehler in der veröffent
 - Erzwinge Obergrenzen für Tiefe und Länge von OM-Pfaden, bevor benutzerkontrollierte Namen dereferenziert werden. Das Zurückweisen übermäßig langer Namen zwingt Angreifer zurück in das Mikrosekunden-Zeitfenster.
 - Instrumentiere das Wachstum des Object-Manager-Namespace (ETW `Microsoft-Windows-Kernel-Object`), um verdächtige Ketten mit Tausenden von Komponenten unter `\BaseNamedObjects` zu erkennen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Project Zero – Windows Exploitation Techniques: Winning Race Conditions with Path Lookups](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

@@ -153,7 +153,7 @@ Füttere es mit den zuvor ausgegebenen einfachen Hex-Zeilen, um sofort eine grob
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [HackIT CTF 2017 Write-up: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [Analyse eines USB-Tastatur-Paketmitschnitts](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

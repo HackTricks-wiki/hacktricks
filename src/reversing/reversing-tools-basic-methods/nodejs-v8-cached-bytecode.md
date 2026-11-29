@@ -95,7 +95,7 @@ Erkenne außerdem Closures, die eine gespeicherte Funktion einmal aufrufen, dere
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Das Siegel brechen: Statische Deobfuskation von kompiliertem V8-Bytecode aus JSCeal](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

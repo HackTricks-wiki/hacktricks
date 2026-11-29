@@ -190,7 +190,7 @@ Ein aufrufbarer Helper, der `bcrypt(user_input || secret)` zurückgibt, kann Inf
 
 Um ein wiederhergestelltes Secret gegen ein anderes Konto zu verwenden, muss außerdem belegt sein, dass dessen offengelegter Hash mit **demselben** Secret und derselben Transformation erzeugt wurde. Zusätzlich ist ein separater Zugangsdaten- oder Login-Pfad erforderlich. Ein mit Root-Rechten ausgeführter Hashing-Helper sollte nur dann als Oracle betrachtet werden, wenn der Nutzer mit geringeren Rechten ihn gemäß den geltenden Richtlinien aufrufen kann; bei einer passiven Host-Aufzählung muss der Helper weder aufgerufen noch mit frei gewählten Passwörtern gefüttert werden.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [SkullSecurity - Alles, was du über Hash-Längen-Erweiterungsangriffe wissen musst](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Der Keyed-Hash Message Authentication Code](https://csrc.nist.gov/pubs/fips/198-1/final)

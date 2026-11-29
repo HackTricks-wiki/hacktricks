@@ -296,7 +296,7 @@ Keras gibt es in mehreren Codebasen/Generationen mit unterschiedlichen Schutzma�
 
 Wiederhole die Tests über verschiedene Codebasen und Formate hinweg (.keras gegenüber Legacy-HDF5), um Regressionen oder fehlende Schutzmaßnahmen aufzudecken.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Auf der Suche nach Schwachstellen bei der Deserialisierung von Keras-Modellen (huntr-Blog)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – Prüfungen zur Serialisierung hinzugefügt](https://github.com/keras-team/keras/pull/20751)

@@ -148,7 +148,7 @@ Durch strukturelle Regeln abgedeckte Erkennungen umfassen:<sup>[[1]](#references
 - False Positives: Strukturelle Heuristiken sind konservativ, können jedoch seltene, fehlerhafte, aber harmlose Medien kennzeichnen.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ELEGANTBOUNCER: Wenn Sie die Samples nicht erhalten können, die Bedrohung aber trotzdem erkennen müssen](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [ElegantBouncer-Projekt (GitHub)](https://github.com/msuiche/elegant-bouncer)

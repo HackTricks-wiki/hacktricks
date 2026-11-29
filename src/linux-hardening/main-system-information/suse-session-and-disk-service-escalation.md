@@ -14,7 +14,7 @@ CVE-2025-6019 war ein Pfad zur Rechteausweitung in `libblockdev`, der über `udi
 
 Prüfen Sie bei einer passiven Überprüfung die UDisks-Dienstmetadaten, die Richtlinie `org.freedesktop.udisks2.modify-device`, `xfs_growfs` und das installierte Paket `libbd_fs2`. SUSE führt die Version `2.26-150400.3.5.1` von `libbd_fs2` als korrigiert für openSUSE Leap 15.6; die genaue korrigierte Version hängt vom Produkt ab. Das Vorhandensein einer Richtlinie und eines Pakets sind lediglich Anhaltspunkte und kein Beweis dafür, dass ein aufrufender Benutzer ein Gerät einhängen oder dessen Größe ändern kann. Vermeiden Sie es, während der Bestandsaufnahme Einhängepunkte zu ändern oder D-Bus-Methoden aufzurufen.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [SUSE-Sicherheitshinweis zu CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Sicherheitsupdate von SUSE für pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)

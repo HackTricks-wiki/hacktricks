@@ -421,7 +421,7 @@ Ein Job im Hintergrund, einer angehalten und der letzte Befehl nicht korrekt bee
 
 ![PERL5OPT & PERL5LIB - PS1: Ein Job im Hintergrund, einer angehalten und der letzte Befehl nicht korrekt beendet](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [GNU-Bash-Handbuch - Bash-Startdateien](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Linux-Handbuchseite](https://man7.org/linux/man-pages/man8/ld.so.8.html)

@@ -32,7 +32,7 @@ Visual Studio ist jedoch nicht das beste Tool für eine gründliche Analyse des 
 
 Du solltest ihn mit **IDA** oder **Radare** öffnen, um ihn **eingehend** zu untersuchen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Volatility Usage](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

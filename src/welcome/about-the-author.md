@@ -10,7 +10,7 @@ Carlos leitet HackTricks. Das Projekt ist ein von der Community gepflegtes Cyber
 
 HackTricks bietet Forschern außerdem einen Ort, an dem sie neue Findings teilen können, damit Leser mit aktuellen Security-Techniken Schritt halten können.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [HackTricks-wiki/hacktricks — GitHub-Repository](https://github.com/HackTricks-wiki/hacktricks)
 

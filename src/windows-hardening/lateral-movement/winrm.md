@@ -248,7 +248,7 @@ Informationen zu Einschränkungen bei mehreren Hops nach dem Aufbau einer ersten
 - Wenn du nur einen einzelnen Befehl brauchst, sind `winrs.exe` oder eine einmalige WinRM-Ausführung möglicherweise unauffälliger als eine länger laufende interaktive Remoting-Sitzung.
 - Wenn Kerberos verfügbar ist, bevorzuge **FQDN + Kerberos** gegenüber IP + NTLM, um sowohl Vertrauensprobleme als auch umständliche Änderungen an `TrustedHosts` auf Clientseite zu reduzieren.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microsoft: JEA-Sicherheitsüberlegungen](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)

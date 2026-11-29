@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix und viele Elixir-Releases starten letztlich die Erlang VM u
 
 Im Gegensatz zu den meisten dateibasierten Techniken benötigt die `-eval`-Payload keine vom Angreifer kontrollierte Datei. Ein vertrauenswürdiger Wrapper sollte alle drei Erlang-Flag-Variablen (und bei Elixir `ELIXIR_ERL_OPTIONS`) vor dem Start der Laufzeitumgebung löschen. Versuche nicht, einzelne VM-Flags per Allowlist zuzulassen, sofern Parser und Reihenfolge nicht vollständig verstanden sind.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [PHP-Konfigurationsdatei](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

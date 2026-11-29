@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Kannst du ein Δin konstruieren, das eine Grenze gerade so überschreitet und dadurch einen vorteilhaften Rundungszweig auslöst? Teste beide Richtungen sowie exactInput und exactOutput.
 - Erfasst der Hook Credits oder Deltas pro Aufrufer, die später abgehoben werden können? Stelle sicher, dass Restbeträge neutralisiert werden.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Bunni-Exploit: Bericht nach dem Vorfall (Sep 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Bunni-V2-Exploit: Vollständige Hack-Analyse](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

@@ -121,7 +121,7 @@ Das ist besonders nützlich, wenn der interessante String nur in einem **release
 
 Für die gezielte Secret-Suche, GitHub-Dorks für die gesamte Organisation und Tools wie TruffleHog/Gitleaks siehe [die GitHub-Secrets-leak-Seite](github-leaked-secrets.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [GitHub-Code-Search-Syntax](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

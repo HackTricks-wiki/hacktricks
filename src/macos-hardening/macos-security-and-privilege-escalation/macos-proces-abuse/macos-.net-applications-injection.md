@@ -127,7 +127,7 @@ Die Debugger-Funktion `MT_GetDCB` liefert nützliche Informationen, darunter die
 
 Der vollständige POC-Code für die Injection in PowerShell ist [hier](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6) verfügbar.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Adam Chester (xpnsec) - macOS-Injection über Third-Party-Frameworks](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [Design des .NET-Runtime-Host-Startup-Hooks](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)

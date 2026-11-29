@@ -34,7 +34,7 @@ Das Primitive ermöglicht lediglich die Erstellung geschützter Dateien oder Ver
 
 Ergänzende Techniken, die Windows-Pfadauflösungs-Races gezielt verlängern, findest du unter [Ausnutzung von Kernel-Race-Conditions über langsame Object-Manager-Pfade](kernel-race-condition-object-manager-slowdown.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Exodus Intelligence – TOCTOU-Privilege-Escalation im Microsoft-Windows-Cloud-Files-Minifilter](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn – CfCreatePlaceholders-Funktion](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

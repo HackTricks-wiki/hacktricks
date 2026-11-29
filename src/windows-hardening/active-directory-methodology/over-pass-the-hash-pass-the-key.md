@@ -87,7 +87,7 @@ Eine ähnliche Isolation kannst du direkt mit Rubeus über eine separate **logon
 ```
 Dies verhindert das Überschreiben des aktuellen Session-TGT und ist in der Regel sicherer, als das Ticket in deine bestehende Logon-Session zu importieren.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Tarlogic - Kerberos (II): ¿Cómo atacar Kerberos?](https://www.tarlogic.com/es/blog/como-atacar-kerberos/)
 - [2] [GhostPack - Rubeus (GitHub repository)](https://github.com/GhostPack/Rubeus)

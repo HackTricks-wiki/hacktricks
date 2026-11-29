@@ -81,7 +81,7 @@ Informationen zu Black-Box-Fingerprinting und Tests von self-hosted Model Runner
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

@@ -153,7 +153,7 @@ Erkennung und Gegenmaßnahmen
 - Installationsorte bevorzugen, auf die nur Admins Schreibzugriff haben; Hashes für v8_context_snapshot.bin und browser_v8_context_snapshot.bin als Baseline erfassen und überwachen.
 - Frühes Überschreiben von Built-ins zur Laufzeit und unerwartete Snapshot-Änderungen erkennen; alarmieren, wenn deserialisierte Snapshots nicht den erwarteten Werten entsprechen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [JS-Tap v3: Endpoint-Post-Exploitation mit JavaScript-Implants](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Umgehung von Code-Integritätsprüfungen, um Signal, 1Password, Slack und mehr lokal zu backdooren](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

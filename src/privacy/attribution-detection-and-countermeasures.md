@@ -192,7 +192,7 @@ Verwende Formulierungen zur Konfidenz:
 
 Behalte immer mindestens zwei Hypothesen bei: vom Akteur betriebene Infrastruktur gegenüber einem kompromittierten/geteilten Intermediär; ein Akteur gegenüber einem Multi-Tenant-Service; absichtliche Umgehung gegenüber legitimem Privacy-/CDN-Verhalten. Die Fähigkeit, Unsicherheit zu erklären, ist Bestandteil einer korrekten Erkennung.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Google Cloud/Mandiant — Spionageakteure mit China-Bezug nutzen ORB-Netzwerke](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast-Flux-DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

@@ -251,7 +251,7 @@ Sobald der kürzeste gültige Frame und die Prüfsumme bekannt sind, ermittle de
 
 Wenn ein Test das Peripheriegerät blockiert, automatisiere über einen externen Controller jeweils einen isolierten Fall pro Boot: Verbinde dich über SSH, führe den Fall aus, speichere die rohe Anfrage/Antwort und das Timing, starte das Gerät neu oder schalte es aus und wieder ein, warte, bis die Zustandsprüfungen wieder erfolgreich sind, und fahre fort. Die spätere Verlagerung der Komponente auf ein mikrocontrollergesteuertes Test-Setup ermöglicht deterministische Resets, direkte Stromsteuerung und schnelleres Fuzzing.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Bus-Pirate-Dokumentation — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — I²C-Bus-Spezifikation und Benutzerhandbuch](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

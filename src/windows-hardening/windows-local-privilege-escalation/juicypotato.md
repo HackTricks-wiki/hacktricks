@@ -145,7 +145,7 @@ Lade anschließend [test_clsid.bat ](https://github.com/ohpe/juicy-potato/blob/m
 
 **Überprüfe** die funktionierenden CLSIDs **mit dem Parameter -c**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Juicy Potato README (ohpe/juicy-potato)](https://github.com/ohpe/juicy-potato/blob/master/README.md)
 - [2] [JuicyPotato eine zweite Chance geben: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)

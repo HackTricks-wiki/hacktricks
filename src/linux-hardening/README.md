@@ -19,7 +19,7 @@ Bei betroffenen Kerneln kann das Öffnen einer AppArmor-Policy-Control-Datei in 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Technischer Sicherheitshinweis von Qualys zu CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Ubuntu-Wissensdatenbank zur CrackArmor-Sicherheitslücke](https://ubuntu.com/security/vulnerabilities/crackarmor)

@@ -97,7 +97,7 @@ Tools wie **dnstwist** (`--fuzzers homoglyph`) oder **urlcrazy** können visuell
 
 Diese Beispiele stammen aus einer Untersuchung von Unit 42 (Juli 2025) und veranschaulichen, wie Homograph-Missbrauch mit URL-Weiterleitung und CAPTCHA-Umgehung kombiniert wird, um automatisierte Analysen zu umgehen.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Die Homograph-Illusion: Nicht alles ist so, wie es scheint](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Unicode-Zeichencode-Tabellen](https://www.unicode.org/charts/)

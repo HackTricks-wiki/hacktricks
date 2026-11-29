@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME kann stattdessen mit `path=/sdcard/ram.lime` in den Gerätespeicher schreiben. Dadurch wird der Speicher des Geräts verändert und es ist ausreichend freier Speicherplatz erforderlich. Dokumentieren Sie diese Nebenwirkung und hashen Sie das erfasste Abbild.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [NIST SP 800-101 Rev. 1 - Leitlinien zur Forensik mobiler Geräte](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Smudge Attacks on Smartphone Touch Screens](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

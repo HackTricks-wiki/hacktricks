@@ -274,7 +274,7 @@ Wenn in Safari eine Datei heruntergeladen wird und es sich um eine „sichere“
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Apple-Ernte: Red Teaming von MacOS-Umgebungen im Jahr 2021 – Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Vorstellung von MacHound: Eine Lösung für Angriffe auf macOS mit Active Directory](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

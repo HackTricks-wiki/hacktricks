@@ -45,7 +45,7 @@ Auf der abgebildeten HID-Karte sind ebenfalls nur zwei der drei ID-Bytes aufgedr
 
 Nach dem Lesen eines Tags oder der manuellen Eingabe seiner ID kann Flipper Zero die gespeicherten Zugangsdaten emulieren. Bei unterstützten beschreibbaren Tags kann das Gerät die gespeicherten Daten auch auf eine kompatible Karte schreiben.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Flipper Zero: Ein tiefer Einblick in RFID-Protokolle](https://blog.flipperzero.one/rfid/)
 

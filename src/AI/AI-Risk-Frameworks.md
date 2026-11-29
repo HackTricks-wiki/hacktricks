@@ -247,7 +247,7 @@ Dies fällt gleichzeitig in mehrere AI-Risikokategorien: **AI-Supply-Chain-Angri
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [OWASP Top 10 für Machine-Learning-Schwachstellen](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – Risiken](https://saif.google/secure-ai-framework/risks)

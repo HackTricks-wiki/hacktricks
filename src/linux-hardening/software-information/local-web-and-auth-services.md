@@ -142,6 +142,6 @@ Ein Host-Benutzer kann über den veröffentlichten Loopback-Endpunkt auf einen i
 
 Ein gespeichertes Geheimnis ist nur dann für eine lokale Rechteausweitung nützlich, wenn die aktuelle API-Identität es abrufen kann und ein separates Konto mit höheren Berechtigungen die wiederhergestellten Anmeldedaten akzeptiert. Für ein verschlüsseltes lokales Blob sind außerdem Dateizugriff, der passende nutzbare KMS-Schlüssel und Algorithmus sowie effektiver Entschlüsselungszugriff erforderlich. Bei einem [asymmetrischen KMS-Schlüssel](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html) muss die Entschlüsselungsanfrage den zum Verschlüsseln des Blobs verwendeten Algorithmus angeben. Beschränke die automatische Host-Inventarisierung auf Belege zu Prozessen, Listenern, Konfigurationspfaden und Dateiberechtigungen; fordere bei der routinemäßigen Enumeration keine Geheimniswerte oder entschlüsselten Klartext an und gib solche Daten nicht aus.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [VulnCheck - CWP2Shell: Die Login-Seite, die niemals Nein sagt](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

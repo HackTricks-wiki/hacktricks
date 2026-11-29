@@ -125,7 +125,7 @@ Agentenkartenfelder und Aufgabenergebnisse sind für den aufrufenden Agenten ebe
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [A2A-Protokollspezifikation](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — Ankündigung des Agent2Agent-Protokolls (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

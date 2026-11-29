@@ -145,7 +145,7 @@ Zusammenfassend lässt sich sagen, dass ACLs und ACEs dabei helfen, präzise Zug
 | 30          | Generic Write                      | Alles, was zum Schreiben in eine Datei erforderlich ist |
 | 31          | Generic Read                       | Alles, was zum Lesen einer Datei erforderlich ist |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [So verwendet das System ACLs - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL und die ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

@@ -14,6 +14,6 @@
 - [**Python-virtuelle Umgebungen (`venv`) und Wheel-Builds**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**MD5-Suffixe und numerische Null-Hashes für ausgewählte Eingaben suchen**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -141,7 +141,7 @@ ad ntqsi off
 
 Diese Vorgänge verändern Prozess- und Kernelzustände. Ein Absturz, ein veralteter Inline-Hook, ein falscher Struktur-Offset oder eine nicht abgeschlossene Wiederherstellung von Patches können die VM destabilisieren. Deshalb sind Snapshots und eine isolierte Test-Signing-Umgebung zwingend erforderlich.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [KernelFlirt-Repository und Hauptdokumentation](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt-Konsolenreferenz](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

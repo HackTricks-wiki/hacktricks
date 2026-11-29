@@ -44,7 +44,7 @@ Das kombinierte PoC verwendet die folgende Abfolge; die Memory-Copy-APCs werden 
 
 Das Fehlen von `NtWriteVirtualMemory` **bedeutet nicht**, dass keine Schreibzugriffe im Ziel stattfinden: `GetThreadDescription` und `RtlMoveMemory` führen sie innerhalb des Ziels aus.<sup>[[1]](#references)[[3]](#references)</sup> Die Zustellung gewöhnlicher User-APCs hängt außerdem davon ab, dass der ausgewählte Thread seine APC-Warteschlange verarbeitet; ein `WrQueue`-Snapshot und ein Alert garantieren keine sofortige Ausführung.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> Das Beispiel vermeidet das Erstellen eines Remote-Threads, das Suspendieren und das direkte Ersetzen des Kontexts, bleibt aber durch seine APCs und den Wechsel der Speicherschutzrechte beobachtbar.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Waiting Thread Hijacking](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

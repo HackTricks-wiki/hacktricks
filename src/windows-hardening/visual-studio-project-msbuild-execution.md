@@ -23,7 +23,7 @@ Das beschriebene Projekt deklarierte Ressourcendateien und verwendete anschließ
 
 Dies ist eine Ausführungsfläche für Entwicklerprojekte, keine Installation einer VSIX-Erweiterung und für sich genommen keine Rechteausweitung. Wenn die bereitgestellte ausführbare Datei eine bösartige benachbarte `.exe.config`- oder DLL-Datei verwendet, fahre mit [AppDomainManager-Hijacking und DLL-Sideloading](windows-local-privilege-escalation/dll-hijacking/) fort.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Unit 42 - Blinder-Tunnel-Kampagne zielt auf irakische Infrastruktur](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Visual-Studio-Integration (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

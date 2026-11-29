@@ -155,7 +155,7 @@ Für ein autorisiertes Red Team muss jeder Versuch, Traffic weniger erkennbar zu
 | Disposable-Session beendet | Instanzstatus verschwunden; genehmigte Evidence separat erhalten | Persistenzgrenze fehlgeschlagen |
 | Controller-Lookup durchgeführt | Aktivität wird zeitnah Engagement/Operator zugeordnet | Red-Team-Accountability fehlgeschlagen |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

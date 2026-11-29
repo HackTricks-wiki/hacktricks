@@ -899,7 +899,7 @@ Das bedeutet, dass **allein das Timing** ausreichen kann, um Geheimnisse über e
 - Latenz- und Token-Angaben gegebenenfalls durch Padding / Normalisierung angleichen; dabei berücksichtigen, dass Timing-Abwehrmaßnahmen unzuverlässig und kostspielig sind.
 - Anbieter sollten Reasoning-Artefakte kryptografisch an Konto, Sitzung, Modell, Anfrage und Transcript-Kontext binden, um Replay über verschiedene Kontexte hinweg abzulehnen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 - [1] [Die Konfiguration Ihres AI-Agenten ist jetzt die Payload: Wie Angreifer das Developer-Agent-Harness ins Visier nehmen](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Prompt-Injection-Engineering für Angreifer: GitHub Copilot ausnutzen](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Remote Code Execution in GitHub Copilot durch Prompt Injection](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

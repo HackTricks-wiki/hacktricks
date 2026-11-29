@@ -285,7 +285,7 @@ Zusätzliche Ideen:
 - Nicht benötigte SPNs aus Benutzerkonten entfernen.<sup>[[7]](#references)</sup>
 - Lange, zufällige Dienstkontopasswörter (25+ Zeichen) verwenden, wenn verwaltete Konten nicht infrage kommen; gängige Passwörter verbieten und regelmäßig überprüfen.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [HTB: Breach – NetExec LDAP kerberoast + hashcat-Cracking in der Praxis](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

@@ -83,7 +83,7 @@ Für Logik, die sich nur umständlich in der Befehlssprache ausdrücken lässt, 
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Corelan: Debugging – WinDBG(X)-Automatisierung und Scripting – Teil 1](https://corelan.be/index.php/2026/04/17/debugging-windbgx-automation-scripting-part-1)
 - [2] [Microsoft: sx, sxd, sxe, sxi, sxn, sxr, sx- (Ausnahmen festlegen)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)

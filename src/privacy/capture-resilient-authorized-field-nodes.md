@@ -237,7 +237,7 @@ Erfolgskriterien: keine persönlichen Konten/Workstation-Schlüssel; keine engag
 6. Venue-NAC-/DHCP-Reservierungen, Broker-Routen, DNS, Cloud-Rollen, Alert-Regeln und temporäre Kontakte entfernen.
 7. Erkannte Aktivitäten, fehlende Telemetrie, Zeit bis zur Quarantäne und jedes durch die Capture-Situation offengelegte Artefakt dokumentieren.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [NIST — Katalog der Cybersecurity-Fähigkeiten für IoT-Geräte](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Konzepte und kurzlebige Workload-Identitäten](https://spiffe.io/docs/latest/spiffe/concepts/)

@@ -56,7 +56,7 @@ Wende bei der Überprüfung eines Validators oder einer Vertrauensentscheidung d
 
 Certificate Transparency stellt öffentlich überprüfbare Logs ausgestellter Zertifikate bereit.<sup>[[6]](#references)</sup> Durchsuche während der autorisierten Asset-Erkundung eine Domain mit crt.sh.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [OpenSSL-Dokumentation - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [OpenSSL-Dokumentation - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

@@ -138,7 +138,7 @@ Verwende das Ergebnis ausschließlich zur Validierung autorisierter Assets. Ob d
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Es ist doch nur ein Drucker … Was könnte schon passieren?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Xerox Versalink C7025 Multifunktionsdrucker: Pass-Back-Angriffsschwachstellen (behoben)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

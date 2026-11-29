@@ -259,7 +259,7 @@ Notes
 - Dieselbe Logik lässt sich auf andere häufig verwendete COM-Komponenten anwenden. Ermittle zuerst immer die tatsächliche `LIBID` unter `HKCR\CLSID\{CLSID}\TypeLib`.
 - Auf 64-Bit-Systemen kannst du auch den Unterschlüssel `win64` für 64-Bit-Consumer anlegen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Die TypeLib hijacken – Neue COM-Persistenztechnik (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – ZipLine-Kampagne: Ein ausgeklügelter Phishing-Angriff auf US-Unternehmen](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

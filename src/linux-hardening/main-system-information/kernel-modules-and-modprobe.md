@@ -259,7 +259,7 @@ Untersuche unerwartete Modulnamen, Pfade, Abhängigkeiten, Signaturen und Ladeze
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Dokumentation zu /proc/sys/kernel/ — Linux-Kernel-Dokumentation](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Einrichtung zum Signieren von Kernel-Modulen — Linux-Kernel-Dokumentation](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

@@ -71,7 +71,7 @@ macos-.net-applications-injection.md
 
 Unter Windows überschreibt das Setzen der Umgebungsvariable **`$Env:PSExecutionPolicyPreference`** (z. B. auf `Bypass` oder `Unrestricted`) die effektive Execution Policy für diesen Prozess – genau das schreibt `Set-ExecutionPolicy -Scope Process`. Dies führt nicht selbst Code aus, entfernt jedoch die Schutzmaßnahme „nicht signierte Skripte werden blockiert“, die häufig das fehlende Bindeglied ist, damit eine der oben genannten Primitives (ein platziertes Profil / Modul) tatsächlich ausgeführt wird. Die Execution Policy gilt nur für Windows und war nie eine Sicherheitsgrenze.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [PowerShell-Umgebungsvariablen und XDG-Pfade](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [PowerShell-Profile](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

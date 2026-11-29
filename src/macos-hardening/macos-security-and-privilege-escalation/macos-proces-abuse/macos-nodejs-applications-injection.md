@@ -81,7 +81,7 @@ Bestätige immer die genaue Laufzeit und Version, da sich die akzeptierten Flags
 - Behandle die Möglichkeit, die Umgebung eines Ziels festzulegen (Config-Injection, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, CI-Variablen, Lambda-/Container-Konfiguration), als gleichbedeutend mit Code Execution in jedem von ihm gestarteten Node-Prozess.
 - Überwache die Prozessausführung auf diese Variablen genauso, wie [Shield](https://github.com/theevilbit/Shield) bei `ELECTRON_RUN_AS_NODE` und dyld injection variables warnt.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Node.js-CLI-Dokumentation — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` und `data:`-URLs](https://nodejs.org/api/esm.html#data-imports)

@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Priorisieren Sie Dienste, die nur lokal verfügbar sind, mit einem privilegierteren Benutzer ausgeführt werden, Admin-/Debug-Funktionen bereitstellen oder Loopback-/Container-Netzwerk-Clients vertrauen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ss(8) — Linux-Handbuchseite](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — Linux-Handbuchseite](https://man7.org/linux/man-pages/man8/ip.8.html)

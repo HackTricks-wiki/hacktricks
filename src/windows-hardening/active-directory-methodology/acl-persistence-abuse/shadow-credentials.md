@@ -61,7 +61,7 @@ ADWS kann den Schreibvorgang für Key Credentials übernehmen, wenn direktes LDA
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Shadow Credentials: Missbrauch von Key Trust Account Mapping zur Kontoübernahme](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker – Tool zur Übernahme von AD-Konten durch Manipulation von msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

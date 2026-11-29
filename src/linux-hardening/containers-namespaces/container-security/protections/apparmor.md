@@ -275,7 +275,7 @@ Bei AppArmor ist der **Host** oft die wichtigste Variable, nicht nur die Runtime
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Kubernetes-Sicherheitskontext: AppArmor-Profilfelder und Verhalten bei Node-Unterstützung](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Ubuntu 24.04 `apparmor.d(5)`-Manpage: Exec-Übergänge, `change_profile`, `userns` und Profil-Flags](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

@@ -108,7 +108,7 @@ Dieser Pfad ist Engine-/Versions-spezifisch und erfordert RE. Siehe die Referenz
 - Clientseitig: Lua mit einem minimalen _ENV ausführen, das Laden von Bytecode verbieten, wieder einen strikten Bytecode-Verifizierer oder Signaturprüfungen einführen und die Prozesserstellung aus dem Client-Prozess blockieren.
 - Telemetrie: Auf die Erstellung eines Child-Prozesses durch gameclient kurz nach dem Laden eines Scripts alerten; dies mit UI-/Chat-/Script-Ereignissen korrelieren.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Dieses Haus ist verflucht: Eine zehn Jahre alte RCE im AION-Client (Lua-VM für Housing)](https://appsec.space/posts/aion-housing-exploit/)
 - [2] [Bytecode Breakdown: Entschlüsselung der Lua-Sicherheitslücken in Factorio](https://memorycorruption.net/posts/rce-lua-factorio/)

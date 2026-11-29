@@ -50,7 +50,7 @@ Zwei voneinander unabhängige Firmware-Aktionen können eine gültige Trace-Aufz
 
 Unabhängig davon kann die Firmware den SWO-Pad einem anderen Peripheriegerät zuweisen. Im Beispiel änderte die GPIO-Alternate-Function-Konfiguration PB3 zu I2C2 SDA, sodass sich die Trace-Ausgabe auf dieser Leitung durch keine Decodereinstellung wiederherstellen ließ. Suche die entsprechende GPIO-Initialisierung in der Firmware und ersetze dann entweder ihre Aufrufstellen durch größenangepasste Thumb-NOPs (`0xBF00` pro Halfword), oder halte den Core an und stelle über SWD die Trace-kompatible Pin-Konfiguration wieder her. Beide Methoden können das verdrängte Peripheriegerät deaktivieren; außerdem kann die Firmware eine zur Laufzeit vorgenommene Wiederherstellung erneut überschreiben. Stelle beim Wiederherstellen des Pins zur Laufzeit den SWO-Teiler passend zum aktuellen HCLK ein.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Den Instruktionen folgen: Live-ARM-Tracing mit ETM, ITM und TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4-OpenOCD-Konfiguration für ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

@@ -60,7 +60,7 @@ Unterscheiden Sie beim Triage eines Findings die Ebenen:<sup>[[3]](#references)<
 
 `lean4checker` bietet eine nützliche zusätzliche Schutzebene, vertraut aber auf die strukturelle Korrektheit von `.olean`-Dateien. Außerdem kann das Ausführen nicht vertrauenswürdigen Lean-Meta-Codes selbst die Prüfungsumgebung kompromittieren. Bei Beweisen mit hohem Risiko exportiert comparator den Beweis aus der Sandbox, prüft die Aussage anhand der vertrauenswürdigen Challenge und kann ihn durch unabhängig implementierte Prüfer erneut ausführen. Die Vielfalt der Implementierungen verringert die Wahrscheinlichkeit, dass ein einzelner Compiler-, Laufzeit- oder Kernel-Fehler überall dasselbe falsche Ergebnis bestätigt.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [`String.Pos.Raw.extract`: Abweichung zwischen Modell und Laufzeit sowie Use-after-free – Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Behebung der Abweichung zwischen Modell und Laufzeit bei `String.Pos.Raw.extract` – Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

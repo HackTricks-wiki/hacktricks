@@ -41,7 +41,7 @@ Windows-Anwendungen, die Markdown oder HTML rendern, können angeklickte Ziele a
 ```
 - Die vom Anbieter in ZDI beschriebene Korrektur beschränkt zulässige Ziele auf lokale Dateien und HTTP(S). Erweitert die Erkennungsmechanismen bei Bedarf auf weitere installierte Protokollhandler, da die registrierte Angriffsfläche je nach System variiert.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 - [1] [CVE-2026-20841: Beliebige Codeausführung in Windows Notepad](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

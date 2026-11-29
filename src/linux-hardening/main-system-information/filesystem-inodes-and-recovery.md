@@ -171,7 +171,7 @@ Behandle die Reihenfolge als Hinweis, nicht als Beweis. Kopiervorgänge, Archive
 - Beschränke den Zugriff auf `/proc/<pid>/fd`; das Dereferenzieren dieser Links wird durch ptrace-Zugriffsprüfungen und Dateiberechtigungen kontrolliert.<sup>[[6]](#references)</sup> Beschränke, wo möglich, umfassendere Prozessmetadaten und die Inspektion über Benutzergrenzen hinweg.
 - Überwache beschreibbare Mountpoints, unerwartete Hardlinks auf privilegierte Dateien sowie gelöschte, aber noch geöffnete sensible Dateien.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [mount(8) — Linux-Handbuchseite](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — Linux-Handbuchseite](https://man7.org/linux/man-pages/man8/debugfs.8.html)

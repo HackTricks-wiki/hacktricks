@@ -90,7 +90,7 @@ Nicht alle Dateien und Ordner verfügen über eine explizite minimale Integritä
 
 Aufgrund dieser Einschränkungen besteht der sicherste Ansatz darin, **jeden Prozess mit der niedrigsten Integritätsstufe auszuführen, die noch die vorgesehene Aufgabe ermöglicht**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microsoft Learn – Obligatorische Integritätskontrolle](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – Aufzählung MANDATORY_LEVEL](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

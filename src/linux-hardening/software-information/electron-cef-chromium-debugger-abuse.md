@@ -262,7 +262,7 @@ Für macOS-spezifische Chromium-Relaunch-, Extension- und CDP-Techniken siehe [m
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - CEF/Chromium-Debugger-Inspektions- und Exploitation-Tool](https://github.com/taviso/cefdebug)

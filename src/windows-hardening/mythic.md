@@ -362,7 +362,7 @@ Bei Verwendung unter Linux oder macOS bietet es einige interessante Befehle:
 - `run`: Führt einen Befehl von der Festplatte mit Argumenten aus und ermöglicht die Ausführung von Binaries oder Scripts auf dem Zielsystem.
 - `pty`: Öffnet eine interaktive PTY und ermöglicht die direkte Interaktion mit der Shell auf dem Zielsystem.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Funktionsmatrix der Mythic-Community-Agents](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo-README](https://github.com/MythicAgents/Apollo/blob/master/README.md)

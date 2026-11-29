@@ -155,7 +155,7 @@ Was hier interessant ist:
 - Verdächtige Mounts und Runtime-Sockets bieten oft einen schnelleren Weg zu Auswirkungen als ein Kernel-Exploit.
 - Die Kombination aus schwacher Runtime-Konfiguration und schwachen Ressourcenbeschränkungen deutet meist auf eine allgemein permissive Container-Umgebung hin und nicht auf einen einzelnen isolierten Fehler.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Kubernetes Pod-Sicherheitsstandards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker-Sicherheitshinweis: Mehrere Schwachstellen in runc, BuildKit und Moby](https://docs.docker.com/security/security-announcements/)

@@ -105,7 +105,7 @@ Beachte für Treibercode diese Regeln:<sup>[[3]](#references)[[4]](#references)<
 - Vermeide `File*BypassAccessCheck`-Klassen für benutzergesteuerte Operationen. Wenn interner Code sie tatsächlich benötigt, muss dieser Pfad durch eine Autorisierungsentscheidung abgesichert sein, die unabhängig von benutzergesteuerten Zugriffsflags ist.
 - Spiele Patches auf betroffenen Systemen ein. Die verwundbare Angriffsfläche ist relevant, wenn Virtual Machine Platform `storvsp.sys` lädt.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

@@ -65,7 +65,7 @@ Ein Optionskäufer erhält das Recht, aber nicht die Pflicht, die Option gemäß
 * **Futures:** Der Gewinn oder Verlust ergibt sich aus der Differenz zwischen dem Marktpreis bei Fälligkeit und dem im Vertrag vereinbarten Preis.
 * **Optionen:** Der Käufer erzielt einen Gewinn, wenn sich der Marktpreis über den Ausübungspreis hinaus und um mehr als die gezahlte Prämie zu seinen Gunsten bewegt. Der Verkäufer erzielt einen Gewinn, wenn er die Prämie behält, weil die Option nicht ausgeübt wird.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [CFTC – Der wirtschaftliche Zweck von Futures-Märkten](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC – Grundlagen des Futures-Marktes](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

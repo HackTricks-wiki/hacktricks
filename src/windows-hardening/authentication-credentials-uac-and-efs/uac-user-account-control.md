@@ -416,7 +416,7 @@ Ein Secure-Desktop-Helfer kann die UAC-Abfrage untergraben, wenn ein Benutzer mi
 
 Der Ringpuffer hat 128 Slots mit jeweils 173 Bytes. Die Schreib- und Lesezähler befinden sich bei `0x414` und `0x418`, Slot `N` bei `0x41c + 173*N`. Setze das erste Byte des Slots für Klartext auf `0`, kopiere unmittelbar danach eine 40 Byte große Windows-`INPUT`-Struktur und erhöhe anschließend den Schreibzähler. Bei einem Administrator mit mittlerer Integritätsstufe, der eine Zustimmungsabfrage sieht, kann ein Tastendruck mit `Y` (Taste runter und wieder hoch) die zustimmende UAC-Schaltfläche aktivieren, nachdem eine Anwendung gestartet wurde, die eine Erhöhung anfordert; eine Anmeldeinformationsabfrage für einen Standardbenutzer lässt sich damit nicht beantworten. Die **Zustimmungsschranke ist weiterhin relevant**: Der Helfer leitet Eingaben nur weiter, nachdem der Benutzer der Eingabeaufforderung `InputEnabled` für den aktuellen 90-tägigen Autorisierungszeitraum zugestimmt hat. Eine les- und beschreibbare Speicherzuordnung allein beweist nicht, dass Eingaben die Abfrage erreichen; vergleiche bei einem kontrollierten Test den Lesezähler vor und nach dem Test. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Funktionsweise der Benutzerkontensteuerung](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

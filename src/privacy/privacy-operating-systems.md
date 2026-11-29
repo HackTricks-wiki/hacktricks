@@ -75,7 +75,7 @@ Regeln:
 - Bewahre verschlüsselte Offline-Backups von Seeds/Keys auf und teste die Wiederherstellung in einer isolierten Umgebung.
 - Erstelle ein Compartment nach einem vermuteten Kompromiss neu; das Ändern der Egress-IP ist nicht ausreichend.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Tails — Warnungen: Tails ist sicher, aber keine Magie](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Anmelden bei einem Netzwerk über ein Captive Portal](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - Überwachen Sie Änderungen an `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior`. Das Sicherheitsereignis 4657 protokolliert eine Änderung eines Registrierungswerts, wenn die SACL des Schlüssels für die Überwachung von **Set Value**-Vorgängen konfiguriert ist.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microsoft: Zurücksetzen des Administratorkennworts für den Directory Services Restore Mode](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Heimliche Persistenz in Active Directory Nr. 11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

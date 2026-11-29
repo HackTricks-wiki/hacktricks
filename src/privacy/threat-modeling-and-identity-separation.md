@@ -126,7 +126,7 @@ Die Bereinigung kann Beweise oder Authentizität beschädigen. Bewahren Sie ein 
 - [ ] Die für den Anbieter sichtbaren Metadaten und die Aufbewahrungsdauer sind bekannt.
 - [ ] Verfahren für Teardown, Beweissicherung und Kontowiederherstellung sind dokumentiert.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [EFF Surveillance Self-Defense — Ihr Sicherheitsplan](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Schutz Ihrer Identität in sozialen Netzwerken](https://ssd.eff.org/module/protecting-yourself-social-networks)

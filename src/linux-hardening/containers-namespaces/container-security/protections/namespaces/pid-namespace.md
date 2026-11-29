@@ -212,7 +212,7 @@ Wenn du entdeckst, dass ein Container die Host-PIDs gemeinsam nutzt, solltest du
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [runc-Sicherheitswarnung: Container-Escape durch Missbrauch eines „masked path“ aufgrund von Mount-Race-Bedingungen (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Tool-Veröffentlichung – insject: Ein Linux-Namespace-Injektor](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

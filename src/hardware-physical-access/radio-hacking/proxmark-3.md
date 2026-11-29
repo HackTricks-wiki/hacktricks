@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Du kannst ein Skript schreiben, um **Tag-Leser zu fuzz testen**. Kopiere dazu die Daten einer **gültigen Karte** und schreibe einfach ein **Lua-Skript**, das ein oder mehrere zufällige **Bytes** verändert und bei jeder Iteration prüft, ob der **Leser abstürzt**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Proxmark3-Wiki: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3-Wiki: HF Magic-Karten](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

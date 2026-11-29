@@ -58,7 +58,7 @@ Bei der Payload-Auslieferung können gültig wirkende Dateien wie GIF- oder PNG-
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [NIST CSRC-Glossar – Steganografie](https://csrc.nist.gov/glossary/term/steganography)
 

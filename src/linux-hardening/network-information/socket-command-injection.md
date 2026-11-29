@@ -71,7 +71,7 @@ Hinweise:
 - Diese Klasse von Bugs entsteht, wenn Werten vertraut wird, die aus dem Zustand eines nicht privilegierten Clients (TIDs) abgeleitet und an privilegierte Signal-Handler oder Logik gebunden werden.<sup>[[1]](#references)</sup>
 - Härten Sie das System, indem Sie Credentials auf dem Socket erzwingen, Nachrichtenformate validieren und privilegierte Vorgänge von extern bereitgestellten Thread-Identifikatoren entkoppeln.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Jailbreak von webOS zum Spaß (wirklich nur zum Spaß)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS TV Path Traversal, Authentifizierungsumgehung und vollständige Geräteübernahme (SSD Disclosure)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

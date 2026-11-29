@@ -117,7 +117,7 @@ Wenn kein **read-only/no-exec**-Schutz besteht, kann ein Command Channel Binarie
 
 Beispiele für das Ausnutzen von RCE-Schwachstellen, um **Reverse Shells** in Skriptsprachen zu erhalten und Binaries aus dem Speicher auszuführen, findest du in [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [DEF CON 31 - Linux-Speichermanipulation für Stealth und Umgehung untersuchen](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Stealth-Intrusionen mit DDexec-ng und dlopen() im Speicher - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

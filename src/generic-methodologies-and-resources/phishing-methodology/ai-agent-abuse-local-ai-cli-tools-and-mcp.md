@@ -151,7 +151,7 @@ Wenn ein Engagement mit einem erreichbaren Remote-MCP-Endpunkt beginnt, verwende
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Aufmerksamkeit erregen: Wie Angreifer AI-CLI-Tools missbrauchen (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Model Context Protocol (MCP)](https://modelcontextprotocol.io)

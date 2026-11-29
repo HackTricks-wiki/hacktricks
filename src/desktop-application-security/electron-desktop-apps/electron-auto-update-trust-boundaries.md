@@ -35,7 +35,7 @@ Prüfen, ob das Zielsystem zusätzlich die folgenden Eigenschaften aufweist.<sup
 - trennt Produktion und Nichtproduktion durch unterschiedliche Schlüssel/Kanäle oder authentifizierte Release-Richtliniendaten; und
 - installiert die bereits verifizierte geöffnete Datei (oder ein gleichwertiges unveränderliches Handle/Objekt), statt denselben Pfad erneut aufzulösen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Doyensec ElectronSafeUpdater-Referenzimplementierung](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Entwicklung eines sicheren Electron-Auto-Update-Mechanismus](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

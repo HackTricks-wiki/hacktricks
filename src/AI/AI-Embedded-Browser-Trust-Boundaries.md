@@ -54,7 +54,7 @@ Führe dasselbe `fetch("file:///etc/hosts")` im Top-Level-Dokument und im Worker
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [EMBRACE: Technischer Überblick über eingebettete Browser in Desktop-KI-Assistenten](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Fünf KI-Assistenten mit eingebetteten Browsern hacken](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

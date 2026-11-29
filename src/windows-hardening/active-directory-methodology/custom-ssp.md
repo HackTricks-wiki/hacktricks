@@ -39,7 +39,7 @@ Diese Methode bleibt über einen Neustart hinweg nicht bestehen.<sup>[[2]](#refe
 
 Aktivieren Sie, sofern kompatibel, den zusätzlichen LSA-Schutz und untersuchen Sie nicht signierte oder unerwartete SSP-DLLs. Microsoft dokumentiert den LSA-Schutz ausdrücklich als Maßnahme gegen Code-Injection, die Anmeldedaten kompromittieren könnte.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microsoft Learn - Registrieren von SSP/AP-DLLs](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

@@ -174,7 +174,7 @@ Sie können unter Pro.<sup>[[22]](#references)</sup> benutzerdefinierte Domains 
 
 Angreifer haben kurzlebige Tunneling-Dienste missbraucht, darunter Cloudflares nicht authentifizierte `trycloudflare.com`-Endpunkte, um über temporäre Infrastruktur Remote Access Trojans auszuliefern. Proofpoint berichtete über Aktivitäten, die erstmals im Februar 2024 beobachtet wurden und Xworm, AsyncRAT, VenomRAT, GuLoader und Remcos umfassten. Außerdem wurde darauf hingewiesen, dass temporäre Tunnel Abwehrmaßnahmen erschweren, die auf statischen Blocklisten beruhen.<sup>[[23]](#references)</sup> Erwägen Sie, Tunnel und Domains proaktiv zu wechseln, und überwachen Sie verräterische externe DNS-Abfragen an den von Ihnen verwendeten Tunneling-Dienst. So können Sie frühzeitig Blue-Team-Erkennungsversuche oder Versuche, Ihre Infrastruktur zu blockieren, bemerken.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Serveo-Dokumentation](https://serveo.net/docs/)
 - [2] [SocketXP-Dokumentation – Erste Schritte](https://docs.socketxp.com/guide/getting-started/getting-started/)

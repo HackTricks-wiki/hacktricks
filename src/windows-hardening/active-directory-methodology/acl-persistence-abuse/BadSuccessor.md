@@ -108,7 +108,7 @@ Gehe nicht davon aus, dass eine Windows-Server-2025-Domäne allein deshalb verwu
 - [SharpSuccessor](https://github.com/logangoins/SharpSuccessor)
 - [NetExec `badsuccessor` module](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [HTB: Eighteen - BadSuccessor-dMSA-Missbrauch zur Domain-Admin-Eskalation (0xdf)](https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html)
 - [2] [Akamai - BadSuccessor: dMSA-Missbrauch zur Rechteausweitung in Active Directory](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)

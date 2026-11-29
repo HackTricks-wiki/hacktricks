@@ -156,7 +156,7 @@ Ein beim Exploitation-Prozess verwendeter repräsentativer Pfad ist:<sup>[[4]](#
 ```
 Wenn Splunk mit zu vielen Berechtigungen ausgeführt wird oder der Benutzer `splunk` Zugriff auf gefährliche Skripte, beschreibbare Service-Units oder unsichere `sudo`-Regeln hat, entsteht daraus eine saubere **LPE**-Kette.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Splunk Forwarders für RCE und Persistence missbrauchen](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Vorsicht vor TraitorWare: Splunk für Persistence verwenden](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

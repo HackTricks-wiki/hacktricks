@@ -418,7 +418,7 @@ Um ein Bild aus einem Text-Prompt zu erzeugen, führen Diffusionsmodelle typisch
 2. **Rausch-Sampling**: Ein zufälliger Rauschvektor wird aus einer Gaußverteilung gesampelt.
 3. **Diffusionsschritte**: Das Modell wendet eine Reihe von Diffusionsschritten an und transformiert den Rauschvektor schrittweise in ein Bild, das dem Text-Prompt entspricht. Jeder Schritt umfasst die Anwendung erlernter Transformationen, um das Bild zu entrauschen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [PyTorch - Tutorial zu neuronalen Netzen](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

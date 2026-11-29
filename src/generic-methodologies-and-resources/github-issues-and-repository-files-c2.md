@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Der Mechanismus erfordert **weder** den Issue-Titel noch die `hel`-/`hey`-Marker oder die hier gezeigte spezifische Chiffreauswahl; diese kennzeichnen lediglich eine Implementierung. Die wiederverwendbare Idee besteht darin, den veränderlichen Host-Zustand von bidirektionalen verschlüsselten Objekten zu trennen und beides an eine Host-ID zu binden.<sup>[[1]](#references)</sup> Für einen anderen GitHub-Issue-Transport siehe die [Notizen zum benutzerdefinierten Listener von AdaptixC2](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Ein Issue-Kommentar-Fallback, der Repository-Anmeldedaten rotiert, anstatt den Sitzungszustand zu übertragen, wird unter [Web services and dead-drop resolvers](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers) beschrieben.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – REST-API-Endpunkte für Issues](https://docs.github.com/en/rest/issues/issues)

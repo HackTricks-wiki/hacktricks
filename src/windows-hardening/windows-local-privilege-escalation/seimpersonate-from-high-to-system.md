@@ -249,7 +249,7 @@ In diesem Prozess können „Administrators“ „Read Memory“ und „Read Per
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microsoft: CreateProcessWithTokenW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithtokenw)
 - [2] [SensePost: Missbrauch von Windows-Tokens zur Kompromittierung von Active Directory ohne LSASS anzufassen](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)

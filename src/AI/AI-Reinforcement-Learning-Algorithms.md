@@ -113,7 +113,7 @@ Statt statischer Bild-Patches verwendet aktuelle MADRL-Forschung *Verhaltenssequ
 - Halte ein *canary*-trigger-Set bereit: Halte-out-Episoden mit synthetischen seltenen Zuständen/Tokens; führe die trainierte Policy aus, um zu prüfen, ob das Verhalten abweicht.
 - Während des dezentralisierten Trainings überprüfe jede geteilte Policy unabhängig anhand von Rollouts in randomisierten Umgebungen, bevor sie aggregiert wird.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)

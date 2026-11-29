@@ -979,7 +979,7 @@ Ensemble-Methoden wie diese veranschaulichen das Prinzip, dass *„die Kombinati
 
 Die auf der [Deep-Learning-Seite](AI-Deep-Learning.md) beschriebenen neuronalen Netzwerkansätze können diese klassischen Modelle bei der Intrusion Detection ergänzen, wenn der Datensatz und das verfügbare Compute-Budget die zusätzliche Komplexität rechtfertigen.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [KI und Machine Learning in der Cybersicherheit - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Lineare Regression erklärt - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

@@ -854,7 +854,7 @@ Ansatzpunkte für die Abwehr
 - Von einer Proxy-DLL erstellte Threads, die unmittelbar `LoadLibrary` mit einer entschlüsselten DLL-Bezeichnung aufrufen.
 - Vollständige Export-Proxy-DLLs neben Hersteller-Executables in beschreibbaren Staging-Verzeichnissen wie `ProgramData`, `%TEMP%` oder entpackten Archivpfaden.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Red Canary – Erkenntnisse zur Bedrohungslage: Januar 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 – Rechteausweitung mithilfe von TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

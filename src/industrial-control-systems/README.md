@@ -48,7 +48,7 @@ Dies stellt eine Gefahr für den physischen Prozess dar und ist kein sicherer Pr
 - [OPC-UA-Tests](../network-services-pentesting/4840-pentesting-opc-ua.md) behandeln den industriellen Datenaustauschdienst.
 - [BACnet-Tests](../network-services-pentesting/47808-udp-bacnet.md) behandeln Gebäudeautomations-Steuernetzwerke.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [NIST SP 800-82 Rev. 3 – Leitfaden zur Sicherheit von Operational Technology (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv – Authentifizierungsumgehung bei Danfoss System-Managern SM800 und SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

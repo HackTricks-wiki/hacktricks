@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Ein Angreifer mit Schreibzugriff auf die Drop-Freigabe kann das getestete Paket hochladen und auf den Job warten, der es verwendet. Im Checkpoint-Beispiel ermöglichte der Share-Zugriff des wiederhergestellten Kontos diesen Schreibzugriff; das Konto mit niedrigen Privilegien, mit dem der Angriff begann, konnte die Freigabe nur lesen. Halte diese beiden Voraussetzungen auseinander. Verwende für **Visual Studio**-Erweiterungen das separate Kapitel [Visual Studio VSIX extension abuse](visual-studio-vsix-extension-abuse.md) statt dieses VS-Code-Workflows.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Aktivierungsereignisse](https://code.visualstudio.com/api/references/activation-events)

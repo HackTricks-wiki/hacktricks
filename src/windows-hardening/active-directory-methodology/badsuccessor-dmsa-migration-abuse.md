@@ -101,7 +101,7 @@ Die Korrelation von `4662` (Attributänderung), `4741` (Erstellung eines Compute
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [BadSuccessor: Missbrauch von dMSA zur Rechteausweitung in Active Directory – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – Wenn gute Konten schlecht werden: Ausnutzung delegierter verwalteter Dienstkonten](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

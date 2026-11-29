@@ -396,7 +396,7 @@ Prüfe bei einem Broker für Treiberinstallationen, ob seine Katalogvalidierung 
 
 Der Service gibt seine Validierungs-Handles frei, bevor `pnputil` die INF-Datei öffnet. Dadurch entsteht eine [TOCTOU-Lücke](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) mit einer Treiberinstallation als Ziel statt einem ausführbaren Update. Ein Oplock kann einen Austausch zwischen der Prüfung und dem Öffnen durch den Installer zeitlich abstimmen. Dieselbe IPC ermöglicht unter separaten Zustimmungsvoraussetzungen auch [Eingabeweiterleitung auf dem Secure Desktop](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring). <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 - [1] [Sicherheitshinweis – Netskope Client für Windows – lokale Rechteausweitung über einen Rogue Server (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Netskope-Sicherheitshinweis NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – Netskope-Plugin](https://github.com/AmberWolfCyber/NachoVPN)

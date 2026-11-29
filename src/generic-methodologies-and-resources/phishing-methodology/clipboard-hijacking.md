@@ -296,7 +296,7 @@ Aktuelle Telemetriedaten von Red Canary zeigen, dass der beständige Indikator *
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ClickFix stoppen: So verhindern Sie den ClickFix-Angriffsvektor](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [Pastejacking-PoC – GitHub](https://github.com/dxa4481/Pastejacking)

@@ -226,7 +226,7 @@ Verwende `display()` für nicht vertrauenswürdige Eingaben und übergib keine n
 * **Vom Benutzer bereitgestellte `<py-script>`- / `<script type="py">`-Tags verbieten** – bereinige HTML auf dem Server, bevor du es an andere Benutzer zurückgibst.
 * **Worker isolieren** – wenn du keinen synchronen Zugriff von Workern auf das DOM benötigst, aktiviere das Flag `sync_main_only`, um `SharedArrayBuffer` und die damit verbundenen Anforderungen an CORS-Header zu vermeiden.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [PyScript-Dokumentation zu integrierten Funktionen – `display` und `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

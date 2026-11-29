@@ -411,7 +411,7 @@ Die praktischen Angriffsketten auf dieser Seite wurden auf einem lokalen Linux-m
 
 Auf demselben Node waren `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` und `config.gz` verfügbar, aber nicht `uevent_helper`, EFI-Variablen, Thermal-Einträge oder `sched_debug`. Destruktive Kernel-Trigger wurden nicht ausgeführt. Dies bestätigt, dass Angriffsketten über Host-root, `/var`, den Kubelet-State, Sockets und Host-Consumer reproduzierbar sind. Procfs-/sysfs-Helfertechniken müssen dagegen vom jeweiligen Kernel, Mount-Modus, Payload-Pfad und Trigger abhängig bleiben.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Lokale Dateien und Pfade, die vom Kubelet verwendet werden](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Der cilium-agent-Container kann über einen `hostPath`-Mount auf den Host zugreifen](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

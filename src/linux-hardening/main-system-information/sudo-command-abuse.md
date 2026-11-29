@@ -291,7 +291,7 @@ Ein root-sudo-Shellskript, das [`mktemp -u` / `--dry-run`](https://www.gnu.org/s
 - Wenn Dateibearbeitung erforderlich ist, beschränke den genauen Dateipfad und erwäge `sudoedit` mit gepatchten sudo-Versionen und strikter Behandlung der Umgebung.<sup>[[1]](#references)[[2]](#references)</sup>
 - Prüfe `SETENV`, `env_keep`, beschreibbare Arbeitsverzeichnisse, beschreibbare Modul-/Importpfade, `NOEXEC`, `use_pty` und Protokollierung; behandle sie jedoch nicht als vollständige Sandbox.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [sudo(8) — Linux-Handbuchseite](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux-Handbuchseite](https://man7.org/linux/man-pages/man5/sudoers.5.html)

@@ -168,7 +168,7 @@ Andernfalls riskierst du, Implementierungszufälle in der Testsuite festzuschrei
 - Nutze Zwei-Phasen-Kampagnen oder Kampagnen pro Ziel, um die Laufzeit überschaubar zu halten.
 - Wiederhole den Vorgang, bis alle Mutanten beseitigt oder mit Kommentaren und Begründung gerechtfertigt sind.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Mutationstests für das agentische Zeitalter](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Nutze Mutationstests, um Bugs zu finden, die deine Tests nicht erkennen (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

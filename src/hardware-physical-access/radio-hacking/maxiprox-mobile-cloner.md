@@ -77,7 +77,7 @@ Der hier beschriebene Umbau basiert auf TrustedSecs Forschungsreihe „Let’s C
 | Keine Lesereichweite | Batterie oder Kabel liegen *auf* der Antenne | Kabel neu verlegen und 2 cm Abstand zur Ferritschleife einhalten |
 | Beeper gibt weiterhin Töne aus | Schalter ist statt in die negative Leitung in die positive Leitung eingebaut | Kill-Switch so verlegen, dass die **negative** Lautsprecherleitung unterbrochen wird |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Einen Cloner klonen – Teil 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

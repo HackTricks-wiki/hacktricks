@@ -451,7 +451,7 @@ Diese Funktion ist besonders nützlich, um bestimmte Arten von Sicherheitslücke
 - `guarded_close_np`: Schließt ihn
 - `change_fdguard_np`: Ändert die Guard-Flags eines Deskriptors (und kann den Guard-Schutz sogar entfernen)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [POSIX.1-2024 — Grundlegende Definitionen, Kap. 4 (Dateizugriffsrechte, Verzeichnisschutz, Auflösung von Pfadnamen)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)`-Manpage](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

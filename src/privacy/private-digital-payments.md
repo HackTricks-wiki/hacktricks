@@ -108,7 +108,7 @@ Für kryptospezifische Entscheidungen fahre mit [Cryptocurrency Privacy](cryptoc
 - [ ] Es sind keine Schwellenwertvermeidung, verbotenen Gegenparteien, Geldkuriere, gestohlenen Zugangsdaten oder Identitäten Dritter beteiligt.
 - [ ] Erforderliche Quittungen, Genehmigungen, Steuerunterlagen und Wiederherstellungsinformationen sind verschlüsselt und zugriffsgesteuert.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [US CFPB — Informationsersuchen zur Erhebung, Nutzung und Monetarisierung von Zahlungs- und anderen persönlichen Finanzdaten von Verbrauchern](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [Europäische Zentralbank — Studie zu den Zahlungsverhalten von Verbrauchern im Euroraum (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

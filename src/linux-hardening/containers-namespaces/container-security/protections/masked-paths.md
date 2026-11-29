@@ -118,7 +118,7 @@ Was hier interessant ist:
 
 Maskierte Pfade sind normalerweise standardmäßig vorhanden. Das zentrale Betriebsproblem ist nicht ihr Fehlen in der Runtime, sondern das gezielte Aufheben der Maskierung oder Host-Bind-Mounts, die den Schutz aushebeln.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Open Container Initiative - Linux-Containerkonfiguration: Maskierte Pfade](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Podman-Dokumentation - Sicherheitsoptionen von `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

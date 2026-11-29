@@ -70,7 +70,7 @@ Ausführungspfad:<sup>[[1]](#references)[[3]](#references)</sup>
 - **Contract-Design**: Das beliebige Ausführen von delegatecall in Multisig-/Treasury-Wallets vermeiden, sofern es nicht unbedingt erforderlich ist. Jeden Implementation-Pointer als Upgrade-Primitiv behandeln: mit expliziter Zugriffskontrolle schützen und Delegatecall-Ziele/Selectoren absichern; den Pointer allein in einen anderen Slot zu verschieben, ist keine vollständige Abwehr.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitoring**: Bei delegatecall-Ausführungen aus Wallets, die Treasury-Gelder halten, sowie bei proposals alarmieren, die `operation` von typischen `call`-Mustern ändern.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Forensische Analyse des Bybit-Safe-Exploits von AnChain.AI](https://www.anchain.ai/blog/bybit)
 - [2] [Analyse des Safe-Bundle-Compromises von Zero Hour Technology](https://www.panewslab.com/en/articles/7r34t0qk9a15)

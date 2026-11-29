@@ -69,7 +69,7 @@ Dies ist eine Technik im Forschungsstadium für **White-Box**-Analysen und kein 
 
 Bei Bild-MLPs ist die Zusammensetzung von Features ungewöhnlich direkt. Bei einem Transformer ist sie schwieriger, da die Attention die ausgewählten Feature-Aktivierungen im selben Residual Stream zusammenführen muss. Die Arbeit zeigt nicht, wie sich dies für eine Out-of-Distribution-Kombination erzwingen lässt. Behauptungen über die Manipulation von Verhaltens- oder Refusal-Richtungen, physischen Vision-Systemen oder führenden Modellen bleiben daher Hypothesen.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Wilkinson and Anley — Eine vorläufige Untersuchung interpretierbarer adversarialer Angriffe durch Feature-Interferenz in Superposition (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpretierbare adversariale Angriffe in Superposition](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

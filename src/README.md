@@ -168,7 +168,7 @@ Siehe den Eintrag „HackTricks Values & FAQ“ im Abschnitt „References“ un
 
 ![HackTricks-GitHub-Statistiken](https://repobeats.axiom.co/api/embed/68f8746802bcf1c8462e889e6e9302d4384f164b.svg)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [STM Cyber](https://www.stmcyber.com/)
 - [2] [Intigriti](https://www.intigriti.com/)

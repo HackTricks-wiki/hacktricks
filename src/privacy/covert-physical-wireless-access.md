@@ -148,7 +148,7 @@ Wenn eine scheinbar lokale Quelle verdächtig ist, erstellen Sie eine gemeinsame
 6. das verdächtige Gerät und den flüchtigen Netzwerkstatus sichern; nicht blind aus- und wieder einschalten;
 7. feststellen, ob die scheinbare Quelle eine vom Akteur kontrollierte Infrastruktur oder ein weiteres Opfer ist.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Volexity — Der Angriff des nächsten Nachbarn: Wie eine russische APT nahegelegene Wi-Fi-Netzwerke für verdeckten Zugriff missbrauchte](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla: APT-Kommando und -Kontrolle am Himmel](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

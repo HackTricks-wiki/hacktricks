@@ -183,7 +183,7 @@ Der Missbrauch besteht nicht darin, dass ein Hardlink Berechtigungen ändert. De
 - Überwache `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` und unerwartete SUID-Dateien.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Überprüfe hartverlinkte SUID-Dateien und untersuche benutzerdefinierte SUID-Wrapper außerhalb der standardmäßigen Systempfade.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ld.so(8) — Linux-Handbuchseite](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Linux-Handbuchseite](https://man7.org/linux/man-pages/man1/strace.1.html)

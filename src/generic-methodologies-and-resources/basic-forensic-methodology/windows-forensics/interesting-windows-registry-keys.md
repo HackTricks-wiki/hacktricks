@@ -86,7 +86,7 @@ Windows-Registry-Hives sind eine der schnellsten Möglichkeiten, von _Was ist pa
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Cheat Sheet zur Windows-Registry-Forensik 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [USB-Geräteforensik unter Windows 10 und 11 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

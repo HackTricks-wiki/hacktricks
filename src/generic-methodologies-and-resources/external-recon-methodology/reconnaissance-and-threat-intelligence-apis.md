@@ -125,7 +125,7 @@ Rufen Sie Informationen zu einer Domain ab (Registrar, Registrierungs- und Ablau
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) bietet eine Online-Oberfläche zur Subdomain-Ermittlung.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

@@ -29,7 +29,7 @@ Informationen zum API-Zugriff und zu dienstspezifischen Einschränkungen bei der
 
 - [Leaker](https://github.com/vflame6/leaker) - Passives CLI-Tool zur Suche nach Leaks in mehreren Online-Quellen anhand von E-Mail-Adresse, Benutzername, Domain, Stichwort oder Telefonnummer.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [GreyNoise Visualizer verwenden](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

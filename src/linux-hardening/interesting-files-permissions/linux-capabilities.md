@@ -1689,7 +1689,7 @@ Auf aktuellen Linux-Kernels mit File-Capabilities kann ein Thread mit **`CAP_SET
 
 Der Systemaufruf `capset()` kann die eigenen Effective-, Permitted- und Inheritable-Sets eines Threads anpassen. Die neue Permitted-Set darf jedoch keine Capabilities enthalten, die nicht bereits in der vorhandenen Permitted-Set sind, und Aktualisierungen der Inheritable-Set unterliegen weiterhin den Einschränkungen des Kernels.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [AttackDefense (Pentester Academy) - Linux-Capabilities-Labs zur Rechteausweitung](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Rechteausweitung unter Linux](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

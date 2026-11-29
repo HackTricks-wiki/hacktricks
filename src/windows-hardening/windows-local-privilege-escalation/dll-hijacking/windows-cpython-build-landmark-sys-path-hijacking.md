@@ -84,7 +84,7 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 ```
 Der Upstream-Fix entfernt den Fallback `VPATH\Modules\Setup.local` und macht `pybuilddir.txt` zum alleinigen Indikator für den Build-Tree. Bevorzugt sollten ein fester Build oder eine per-user-Installation verwendet werden, die mit dem aktuellen Python install manager verwaltet wird. Wenn ein Upgrade vorübergehend nicht möglich ist, sollte der aufgelöste übergeordnete Pfad geschützt und `Modules` mit restriktiven ACLs vorab erstellt werden; kontrollierte `._pth`-Dateien oder `PYTHONHOME` können die Erkennung ebenfalls verändern, erfordern jedoch Kompatibilitätstests der Anwendung.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Bishop Fox - CVE-2026-12003: Windows CPython Search-Path-Hijacking und lokale Privilege Escalation](https://bishopfox.com/blog/python-software-foundation-python-3-11-0a3-to-3-15-0b2)
 - [2] [CPython issue #151544 - In-tree-Suchpfade können aktiviert werden, ohne das Installationsverzeichnis zu ändern](https://github.com/python/cpython/issues/151544)

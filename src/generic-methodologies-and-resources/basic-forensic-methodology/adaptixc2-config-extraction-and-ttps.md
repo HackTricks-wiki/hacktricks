@@ -341,7 +341,7 @@ Unit 42 veröffentlichte grundlegende YARA-Regeln für beacons (C/C++ und Go) so
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [AdaptixC2: Ein neues Open-Source-Framework, das bei realen Angriffen eingesetzt wird (Unit 42)](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [AdaptixC2 auf GitHub](https://github.com/Adaptix-Framework/AdaptixC2)

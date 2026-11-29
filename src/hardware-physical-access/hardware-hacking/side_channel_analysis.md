@@ -106,7 +106,7 @@ Der frühere Entwurf behauptete außerdem: ein **500 MHz–3 GHz**-EM-Aufbau, de
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ChipWhisperer-Dokumentation](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Hertzbleed-Angriffspapier](https://www.hertzbleed.com/)

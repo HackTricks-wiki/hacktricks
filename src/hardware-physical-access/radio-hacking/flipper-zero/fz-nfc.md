@@ -72,7 +72,7 @@ Falls Flipper Zero den Kartentyp anhand der Low-Level-Daten nicht ermitteln kann
 
 Ältere Flipper-Firmware und kompatible EMV-Karten konnten mehr als nur die UID preisgeben, möglicherweise auch die PAN, das Ablaufdatum, den Namen des Karteninhabers oder das Transaktionsprotokoll, sofern diese Datensätze auf der Karte verfügbar waren. Die Verfügbarkeit hängt von der Karte, der Anwendung und der Firmware ab. Der auf die Karte gedruckte CVV des Magnetstreifens wird auf diese Weise nicht ausgelesen. Außerdem lässt sich durch das Auslesen dieser Datensätze nicht die kryptografische Transaktionsfähigkeit klonen, die für kontaktloses Bezahlen erforderlich ist.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Ein Einblick in RFID-Protokolle mit Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper-Zero-Dokumentation - NFC](https://docs.flipper.net/zero/nfc)

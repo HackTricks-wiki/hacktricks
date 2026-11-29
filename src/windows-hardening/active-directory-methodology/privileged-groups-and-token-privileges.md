@@ -383,7 +383,7 @@ Wenn Dienste nicht aufgelistet werden können, schließt das den Zugriff auf ein
 
 Wenn eine Dienst-ACL dieser Gruppe Änderungs-/Startrechte gewährt, richte den Dienst auf einen beliebigen Befehl aus, starte ihn als `LocalSystem` und setze anschließend den ursprünglichen `binPath` wieder zurück. Wenn die Dienststeuerung eingeschränkt ist, greife auf die obigen `Backup Operators`-Techniken zurück, um `NTDS.dit` zu kopieren.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [ired.team – Privilegierte Konten und Token-Berechtigungen](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Ausnutzen von SeLoadDriverPrivilege zur Rechteausweitung](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

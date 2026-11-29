@@ -206,7 +206,7 @@ Referenz-Write-up (HTB Kryptos):
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Trail of Bits – Nachlässigkeit versus handwerkliches Können in der Kryptografie](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A – Empfehlung für Betriebsmodi von Blockchiffren](https://csrc.nist.gov/pubs/sp/800/38/a/final)

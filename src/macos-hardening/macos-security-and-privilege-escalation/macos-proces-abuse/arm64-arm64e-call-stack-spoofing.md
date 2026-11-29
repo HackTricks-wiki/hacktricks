@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Das Ergebnis ist ein schwerwiegendes Versagen der Vertrauensgrenze bei stackbasierten Erkennungen: Eine Chain kann ausschließlich gemappte, symbolisierbare PCs aus Apple-Frameworks enthalten und dennoch keinen tatsächlichen Kontrollfluss darstellen. Die Unwind-Ausgabe sollte daher durch unabhängige Belege zur Herkunft des ausführbaren Speichers des Threads und zu den tatsächlichen Übergängen rund um die sensible API bestätigt werden, statt sie als Ausführungsspur zu behandeln.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [MDSec - ARM64-Stack-Interna und -Verschleierung auf Apple Silicon](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Definitionen der Mach-O-Compact-Unwind-Kodierung](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

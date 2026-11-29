@@ -33,7 +33,7 @@ Material zur Überprüfung lokaler Kontopasswörter und dessen Extraktions-Workf
 
 macOS unterstützt auch Anwendungskonten externer Anbieter. Der Daemon `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) vermittelt den Zugriff auf Daten des Accounts-Frameworks. Authentifizierungs-Plug-ins befinden sich unter `/System/Library/Accounts/Authentication/`. Dies sind Anwendungs-/Dienstkonten, also nicht unbedingt Identitäten, mit denen man sich am macOS-Anmeldefenster anmelden kann. `accountsd` liest außerdem die bekannten Kontotypen aus `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Apple Developer — Payload für die Geräteverwaltung von Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD-Berechtigungen und Eigentümerschaft: Administrations- und Root-Konten](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

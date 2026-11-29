@@ -335,7 +335,7 @@ Zusätzliche Ideen zur Mitigation
 - Erlaube kein beliebiges `CodeType.replace(...)` mit nicht vertrauenswürdigen Eingaben oder füge strenge strukturelle Prüfungen für das resultierende Code-Objekt hinzu.
 - Ziehe in Betracht, nicht vertrauenswürdigen Code in einem separaten Prozess mit Sandbox auf Betriebssystemebene (seccomp, job objects, Containern) auszuführen, anstatt dich auf die CPython-Semantik zu verlassen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Splitlines HITCON CTF 2022 writeup „V O I D“ (Ursprung dieser Technik und Exploit-Kette auf hoher Ebene)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Python-3.13-`dis`-Dokumentation (Bytecode-Indizes, gepackte Name-Operanden und Inline-Caches)](https://docs.python.org/3.13/library/dis.html)

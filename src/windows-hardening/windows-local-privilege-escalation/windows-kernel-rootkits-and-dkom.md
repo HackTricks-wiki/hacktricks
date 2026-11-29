@@ -87,7 +87,7 @@ Das stärkste Signal ist eine Diskrepanz zwischen Ebenen, nicht ein einzelner Da
 4. Objekt-/Registry-/Prozess-/Image-Callbacks, MiniFilter-Instanzen und Hooks, deren Adressen nicht zu einem normal aufgelisteten Treiber gehören.
 5. Unterschiede zwischen listenbasierten und scanbasierten Inventaren von Prozessen, Modulen, Callbacks und Netzwerken.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Kaspersky Securelist - HoneyMyte erweitert CoolClient um ein signiertes Windows-Kernel-Rootkit](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [LocalStranger-README](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

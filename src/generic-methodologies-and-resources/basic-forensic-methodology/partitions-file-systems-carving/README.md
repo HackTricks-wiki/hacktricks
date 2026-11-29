@@ -236,7 +236,7 @@ Du wirst möglicherweise feststellen, dass selbst danach **an anderen Stellen we
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [GUID-Partitionstabelle – Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [So untersuchst du NTFS-$I30-Verzeichniseinträge auf Hinweise zu gelöschten Dateien](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Microsoft Security Blog — Gatekeepers Achillesferse: Eine macOS-Sicherheitslücke aufdecken](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — Mac-Software mit `ditto` für die Verteilung verpacken](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

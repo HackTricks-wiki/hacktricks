@@ -2377,7 +2377,7 @@ Weitere Informationen und ein verallgemeinertes Muster, das auch auf andere Disc
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [0xdf – HTB Planning (Crontab-UI-Privesc, Wiederverwendung von zip -P-Zugangsdaten)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: gefälschte .text_sig-Payload für einen per Cron ausgeführten Monitor](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

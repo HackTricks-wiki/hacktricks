@@ -18,7 +18,7 @@ Ein IPsec- oder VPN-Tunnel für Nutzerdaten authentifiziert weder die vorherige 
 
 Zur ersten I/Q-Untersuchung siehe [Funksignalanalyse](../hardware-hacking/radio.md). Zur Untersuchung von Firmware und Parsern auf Platinenebene siehe [Firmware-Analyse](../firmware-analysis/). Kehre zur [Übersicht über Radio Hacking](./) zurück, um weitere Schnittstellen zu finden.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Bisping et al. - Angriffe durch drahtlose Signalinjektion auf VSAT-Satellitenmodems (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: Aufdeckung inhärenter Sicherheitsprobleme in aktuellen VSAT-Systempraktiken (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

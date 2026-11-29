@@ -101,7 +101,7 @@ Andere Tabellen in dieser Datenbank enthalten weitere interessante Informationen
 - **deleted_fields**: Von Dropbox gelöschte Dateien
 - **date_added**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Eine kritische Analyse der Sicherheit der Dropbox-Software (hack.lu 2012)](http://archive.hack.lu/2012/Dropbox%20security.pdf)
 - [2] [Dropbox-DBX-Entschlüsselung auffrischen](https://blog.digital-forensics.it/2017/04/brush-up-on-dropbox-dbx-decryption.html)

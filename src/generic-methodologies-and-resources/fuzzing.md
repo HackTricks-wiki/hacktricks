@@ -504,7 +504,7 @@ Spiele nach einer Kampagne den gespeicherten Queue-Corpus erneut ab, um einen Go
 
 Führe den Befehl aus demselben Package und mit demselben `-fuzz`-Target aus, damit gosentry den richtigen gecachten Campaign-Zustand findet.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Mutational Grammar Fuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

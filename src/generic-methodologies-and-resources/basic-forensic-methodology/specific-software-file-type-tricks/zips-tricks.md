@@ -281,7 +281,7 @@ Das ist nicht nur für Paket-Ökosysteme relevant: Dieselbe Art von Mehrdeutigke
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [CTF-Forensik-Feldhandbuch (Mike's Blog, CTF-Kategorie)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Teil 1 – Ein mehrstufiger Dropper (APK-ZIP-Anti-Reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

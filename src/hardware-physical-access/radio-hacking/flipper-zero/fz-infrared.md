@@ -33,7 +33,7 @@ Ein solcher Brute-Force-Vorgang braucht Zeit. Je größer das Wörterbuch ist, d
 
 Der Flipper Zero kann ein **Infrarotsignal aufzeichnen**. Erkennt er das Protokoll und den Befehl, speichert er eine decodierte Darstellung; andernfalls kann er die rohen Zeitdaten zur späteren Wiedergabe speichern.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Fernseher mit dem Infrarotanschluss des Flipper Zero übernehmen](https://blog.flipperzero.one/infrared/)
 

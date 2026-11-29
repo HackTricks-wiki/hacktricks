@@ -68,7 +68,7 @@ popfq
 
 Wenn der Handler nur einen Schritt ausführen soll, lösche `0x100` im `EFlags` des fortgesetzten Kontexts, bevor du fortfährst. Unterscheide außerdem TF-gesteuerte Schritte von Hardware-Breakpoint-Ereignissen, indem du die auslösende Adresse und den Debug-Status prüfst; beide können als `EXCEPTION_SINGLE_STEP` auftreten.<sup>[[8]](#references)[[9]](#references)</sup> Informationen zu den First-/Second-Chance-Einstellungen `sxe`, `sxd` und `sxi` in WinDbg findest du unter [WinDbg-Ausnahmeautomatisierung](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Check Point Research - Anti-Debug: Ausnahmen](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Ausnahmebehandlung im Debugger](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

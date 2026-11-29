@@ -138,7 +138,7 @@ Prüfe, ob die Payloads Dokumenttexte, Benutzerkennungen oder Tenant-Namen entha
 
 Auch bei diesen Servern kann die Authentifizierung zu spät greifen. Im Python-FastAPI-Server von Chroma (1.0.0 bis mindestens 1.5.8, CVE-2026-45829) wurde die vom Client bereitgestellte Embedding-Funktion in der Route zur Collection-Erstellung erstellt, bevor die Authentifizierungsprüfung erfolgte. Eine Konfiguration, die auf ein vom Angreifer kontrolliertes Hugging-Face-Modell mit `trust_remote_code: true` verwies, führte den Code des Angreifers aus, selbst wenn die Anfrage abgelehnt wurde. Das Rust-Frontend war nicht betroffen.<sup>[[32]](#references)</sup> Wenn eine Anfrage eine Modell- oder Plugin-Konfiguration enthält, teste sie ohne Anmeldedaten und achte auf ausgehende Abrufe aus deinem Modell-Repository.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Ollama-FAQ](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Ollama-API-Dokumentation](https://github.com/ollama/ollama/blob/main/docs/api.md)

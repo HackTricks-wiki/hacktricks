@@ -185,7 +185,7 @@ Nach der Behebung werden **sowohl** die integrierten als auch die bereitgestellt
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Objective by the Sea #OBTS v6.0 Tag 2 (Livestream)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: Umgehung von Launch Constraints unter macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)
