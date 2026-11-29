@@ -264,6 +264,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
+      source_ref: ${{ steps.select.outputs.source_ref }}
     steps:
       - uses: actions/checkout@v6
       - id: select
@@ -271,11 +272,14 @@ jobs:
           ONLY_LANGUAGE: ${{ inputs.only_language }}
           STATIC_ONLY: ${{ inputs.landing_only || inputs.faq_only || inputs.welcome_only }}
         run: |
+          set -euo pipefail
           if [[ "$STATIC_ONLY" == true && -z "$ONLY_LANGUAGE" ]]; then
             echo "Scoped page publishing requires an explicit language selection." >&2
             exit 1
           fi
           python3 scripts/translation_matrix.py --only "$ONLY_LANGUAGE" >> "$GITHUB_OUTPUT"
+          source_ref=$(git ls-remote --exit-code origin refs/heads/master | cut -f1)
+          echo "source_ref=$source_ref" >> "$GITHUB_OUTPUT"
 
   translate:
     name: Translate → ${{ matrix.name }} (${{ matrix.branch }})
@@ -307,6 +311,7 @@ jobs:
       STATIC_ONLY: ${{ inputs.landing_only || inputs.faq_only || inputs.welcome_only }}
       NAVIGATION_ONLY: ${{ inputs.navigation_only }}
       INPUT_FILES: ${{ inputs.files }}
+      SOURCE_REF: ${{ needs.select-languages.outputs.source_ref }}
       LANGUAGE: ${{ matrix.language }}
       BRANCH:   ${{ matrix.branch }}
 
@@ -316,16 +321,14 @@ jobs:
         with:
           fetch-depth: 0
       
-      - name: Pin source and download shared translation scripts
+      - name: Check out pinned source and download shared translation scripts
         shell: bash
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          source_ref=$(git rev-parse refs/remotes/origin/master)
-          echo "SOURCE_REF=$source_ref" >> "$GITHUB_ENV"
           cp scripts/render_localized_error.py scripts/translation_matrix.py /tmp/
           cp scripts/seo_postprocess.py /tmp/seo_postprocess.py
-          git checkout --detach "$source_ref"
+          git checkout --detach "$SOURCE_REF"
           python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 regex==2026.11.25
           cp .github/build_compact_search_index.py /tmp/build_compact_search_index.py
           cp theme/ht_searcher.js /tmp/ht_searcher.js
