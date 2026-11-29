@@ -192,7 +192,7 @@ Utiliza lenguaje de confianza:
 
 Mantén siempre al menos dos hipótesis: infraestructura operada por el actor frente a un intermediario comprometido/compartido; un actor frente a un servicio multi-tenant; evasión deliberada frente a un comportamiento legítimo de privacidad/CDN. La capacidad de explicar la incertidumbre forma parte de una detección correcta.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Google Cloud/Mandiant — Actores de espionaje vinculados a China utilizan redes ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — DNS Fast Flux (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

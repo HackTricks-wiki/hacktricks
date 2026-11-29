@@ -227,7 +227,7 @@ Qué resulta interesante aquí:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Explotación del socket de containerd, parte 1](https://thegreycorner.com/2025/02/12/containerd-socket-exploitation-part-1.html)
 - [2] [Riesgos de omisión del API Server de Kubernetes](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/)

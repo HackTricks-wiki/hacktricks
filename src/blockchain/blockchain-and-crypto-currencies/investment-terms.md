@@ -65,7 +65,7 @@ El comprador de una opción recibe el derecho, pero no la obligación, de ejerce
 * **Futuros:** Las ganancias o pérdidas se basan en la diferencia entre el precio de mercado al vencimiento y el precio acordado en el contrato.
 * **Opciones:** El comprador obtiene ganancias cuando el mercado se mueve a su favor más allá del precio de ejercicio por un importe superior a la prima pagada. El vendedor obtiene ganancias al quedarse con la prima si no se ejerce la opción.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [CFTC - El propósito económico de los mercados de futuros](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Conceptos básicos del mercado de futuros](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

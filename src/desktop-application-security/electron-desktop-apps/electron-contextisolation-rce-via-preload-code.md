@@ -85,7 +85,7 @@ Normalmente, _execa_ intenta ejecutar "_nvidia-smi.exe_", especificado en la var
 
 En concreto, el argumento se reemplaza al influir en las rutas de resolución de comandos y procesamiento de argumentos del parser histórico de `cross-spawn`.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Electron: Abusar de la falta de aislamiento de contexto - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [RCE en la aplicación de escritorio de Discord](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

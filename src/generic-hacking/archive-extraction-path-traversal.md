@@ -186,7 +186,7 @@ Si la extracción se realiza correctamente, `exfil` permanece visiblemente dentr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Trend Micro ZDI-25-949 – Traversal de ZIP con enlaces simbólicos en 7-Zip (CVE-2025-11001)](https://www.zerodayinitiative.com/advisories/ZDI-25-949/)
 - [2] [Investigación de JFrog – Zip-Slip de mholt/archiver (CVE-2025-3445)](https://research.jfrog.com/vulnerabilities/archiver-zip-slip/)

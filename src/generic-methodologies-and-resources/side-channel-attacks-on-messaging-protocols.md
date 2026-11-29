@@ -131,7 +131,7 @@ Como cada sondeo silencioso debe descifrarse y recibir confirmación, enviar con
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Susurro descuidado: explotación de confirmaciones de entrega silenciosas para monitorizar a usuarios en servicios de mensajería instantánea móvil](https://arxiv.org/html/2411.11194v4)
 - [2] [Esperanza de entrega: extracción de ubicaciones de usuarios a partir de servicios de mensajería instantánea móvil](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

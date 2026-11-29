@@ -62,7 +62,7 @@ La validación de la clave privada es distinta de la verificación de firmas. En
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [SageMath](https://www.sagemath.org/)
 - [2] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)

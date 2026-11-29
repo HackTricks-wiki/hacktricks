@@ -108,7 +108,7 @@ No des por sentado que un dominio de Windows Server 2025 es vulnerable solo porq
 - [SharpSuccessor](https://github.com/logangoins/SharpSuccessor)
 - [Módulo `badsuccessor` de NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [HTB: Eighteen - abuso de dMSA con BadSuccessor para obtener Domain Admin (0xdf)](https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html)
 - [2] [Akamai - BadSuccessor: abuso de dMSA para escalar privilegios en Active Directory](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)

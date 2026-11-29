@@ -185,7 +185,7 @@ Para conocer los relays de conocimiento dividido, las cargas de trabajo con ruta
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [EFF — Cómo elegir la VPN adecuada](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Guía de seguridad de dispositivos: redes privadas virtuales](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

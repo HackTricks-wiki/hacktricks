@@ -126,7 +126,7 @@ La sanitización puede dañar las pruebas o la autenticidad. Conserva un origina
 - [ ] Se comprenden los metadatos visibles para el proveedor y el periodo de retención.
 - [ ] Los procedimientos de desmontaje, conservación de pruebas y recuperación de cuentas están documentados.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [EFF Surveillance Self-Defense — Tu plan de seguridad](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Cómo protegerte en las redes sociales](https://ssd.eff.org/module/protecting-yourself-social-networks)

@@ -183,7 +183,7 @@ Los administradores deben monitorizar y generar alertas sobre:
 - Cambios en `altSecurityIdentities` y emisiones/renovaciones de certificados de Enrollment Agent y User.
 - Registros de emisión de la CA para solicitudes en nombre de terceros y patrones de renovación inusuales.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Microsoft Support – KB5014754: Certificate-based authentication changes on Windows domain controllers](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [SpecterOps – ADCS ESC14 Abuse Technique](https://specterops.io/blog/2024/02/28/adcs-esc14-abuse-technique/)

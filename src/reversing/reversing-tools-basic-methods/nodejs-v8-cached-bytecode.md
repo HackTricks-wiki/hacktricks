@@ -95,7 +95,7 @@ Reconoce también los closures que invocan una vez una función almacenada, borr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Rompiendo el sello: desofuscación estática del bytecode compilado de V8 de JSCeal](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

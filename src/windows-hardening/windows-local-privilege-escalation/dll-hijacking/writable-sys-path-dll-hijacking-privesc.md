@@ -147,7 +147,7 @@ Elimina los permisos de escritura débiles de todos los directorios de Machine `
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Secuestro de DLL de Windows (con suerte) aclarado](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [DLL sospechosa cargada para persistencia o escalada de privilegios](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

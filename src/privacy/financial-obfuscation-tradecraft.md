@@ -145,7 +145,7 @@ Un equipo autorizado puede necesitar que el SOC objetivo no reconozca su pago de
 
 Esto crea **ceguera respecto al participante del ejercicio**, no ceguera respecto a la ley, el proveedor o la gobernanza.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [US DOJ — Marco de aplicación de la ley sobre criptomonedas (ejemplo de peel-chain e investigaciones sobre DPRK)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Desmantelamiento de ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

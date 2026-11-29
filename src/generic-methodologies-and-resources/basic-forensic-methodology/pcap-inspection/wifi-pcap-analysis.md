@@ -44,7 +44,7 @@ Para WPA/WPA2, Wireshark normalmente necesita el handshake de cuatro vías EAPOL
 
 Para descifrar TLS de la capa de aplicación después de recuperar el tráfico Wi-Fi, consulta [Trucos de Wireshark](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Guía del usuario de Wireshark: tráfico WLAN](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

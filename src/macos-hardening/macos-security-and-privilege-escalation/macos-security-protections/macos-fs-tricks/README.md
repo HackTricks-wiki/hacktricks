@@ -451,7 +451,7 @@ Esta función es especialmente útil para prevenir ciertas clases de vulnerabili
 - `guarded_close_np`: Lo cierra
 - `change_fdguard_np`: Cambia las marcas de protección de un descriptor (incluso elimina la protección)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [POSIX.1-2024 — Definiciones base, cap. 4 (Permisos de acceso a archivos, protección de directorios, resolución de nombres de ruta)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` man page](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

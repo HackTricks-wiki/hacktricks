@@ -40,7 +40,7 @@ El PoC se basa en el comportamiento interno del runtime de Objective-C y no admi
 
 En las pruebas del autor, una imagen cargada de forma reflectiva no aparece en `dyld_all_image_infos`. En su lugar, sus mappings ejecutables anónimos pueden aparecer como regiones `dylib` sin nombre en `vmmap`; los frames muestreados pueden mostrarse como `<unknown binary>`. Estas son pistas para la inspección, no una atribución fiable a este loader, y el acceso a la información de tareas de otro proceso está limitado por los entitlements. Consulta [macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md) para conocer las restricciones de acceso a procesos.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [LLVM JIT, Objective-C y Swift en macOS: recopilación de conocimientos](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [Restaurar la carga reflectiva de código en macOS (Parte I)](https://objective-see.org/blog/blog_0x7C.html)

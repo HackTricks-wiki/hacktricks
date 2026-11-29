@@ -28,7 +28,7 @@ Para asociar un permiso de Automation con su remitente y destinatario, consulta 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Documentación para desarrolladores de Apple - Administrador de Apple Events](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Documentación para desarrolladores de Apple - Derechos de excepción temporal de App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

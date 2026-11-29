@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 Si los controladores de dominio están en **Full Enforcement**, añade `-sid <victim SID>` (o usa una plantilla que siga incluyendo la extensión de seguridad SID) para que el certificado leaf renovado siga asignándose de forma segura sin modificar `altSecurityIdentities`. Los atacantes con privilegios de administrador de CA también pueden modificar `policy\RenewalValidityPeriodUnits` para ampliar la duración de los certificados renovados antes de emitirse uno.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Microsoft KB5014754: cambios en la autenticación basada en certificados en los controladores de dominio de Windows (cronología de aplicación y asignaciones seguras)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy: referencia de comandos y uso de forge/auth](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

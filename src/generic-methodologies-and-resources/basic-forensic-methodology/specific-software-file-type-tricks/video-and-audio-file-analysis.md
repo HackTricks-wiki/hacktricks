@@ -12,7 +12,7 @@ Los retos de video suelen implicar formatos contenedores que agrupan streams de 
 
 Este conjunto de herramientas destaca la versatilidad necesaria en los retos de CTF, donde los participantes deben emplear un amplio espectro de técnicas de análisis y manipulación para descubrir datos ocultos en archivos de audio y video.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Análisis de archivos de video y audio – Guía de campo de CTF de Trail of Bits](https://trailofbits.github.io/ctf/forensics/)
 

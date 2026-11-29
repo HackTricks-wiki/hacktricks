@@ -201,7 +201,7 @@ Ten cuidado al interactuar con la flash SPI/NAND durante el arranque temprano (p
 - Si el objetivo usa actualizaciones de doble ranura / A/B, revisa las técnicas anti-rollback y de desincronización de ranuras en la [descripción general del análisis de firmware](README.md) para no pasar por alto brechas de confianza exclusivas del actualizador, externas al bootloader.
 - Si el espacio de usuario proporciona `fw_printenv/fw_setenv`, valida que `/etc/fw_env.config` coincida con el almacenamiento real del entorno. Los desplazamientos mal configurados permiten leer/escribir la región MTD incorrecta.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Metodología de pruebas de seguridad de firmware](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [Descubriendo LogoFAIL: los peligros del análisis de imágenes durante el arranque del sistema](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

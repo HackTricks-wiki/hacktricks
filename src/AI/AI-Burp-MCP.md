@@ -251,7 +251,7 @@ Precauciones operativas: los backends en la nube pueden exfiltrar cookies de ses
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Integración de Burp MCP + Codex CLI y solución al handshake de Caddy](https://pentestbook.six2dez.com/others/burp)
 - [2] [BApp de Burp MCP Server](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

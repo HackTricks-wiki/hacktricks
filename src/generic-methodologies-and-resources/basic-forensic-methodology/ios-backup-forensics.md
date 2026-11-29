@@ -148,7 +148,7 @@ Las detecciones cubiertas por las reglas estructurales incluyen:<sup>[[1]](#refe
 - Falsos positivos: las heurísticas estructurales son conservadoras, pero pueden señalar medios poco comunes, malformados y benignos.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [ELEGANTBOUNCER: Cuando no puedes obtener las muestras, pero aún necesitas detectar la amenaza](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [Proyecto ElegantBouncer (GitHub)](https://github.com/msuiche/elegant-bouncer)

@@ -499,7 +499,7 @@ Security Event ID 1102 registra que se borró el registro de auditoría Security
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Limpieza de Plug and Play de Windows](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - Investigación de procesos comunes de Windows](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

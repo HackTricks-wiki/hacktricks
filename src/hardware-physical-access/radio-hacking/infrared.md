@@ -133,7 +133,7 @@ El firmware 1.0 (septiembre de 2024) amplió la biblioteca de mandos universales
 * Instala filtros de corte IR o detectores de onda continua alrededor de áreas clasificadas para interrumpir los canales encubiertos ópticos.
 * Supervisa la integridad del firmware de las cámaras y los dispositivos IoT que exponen LED IR controlables.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Publicación del blog de infrarrojos de Flipper Zero](https://blog.flipperzero.one/infrared/)
 - [2] [Ataque EvilScreen: secuestro de Smart TV mediante imitación de control remoto multicanal (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

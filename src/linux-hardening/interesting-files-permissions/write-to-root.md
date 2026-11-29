@@ -406,7 +406,7 @@ Este tipo de mitigación también conviene tenerlo presente para otros LPE del k
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [HTB Bamboo: secuestro de un script ejecutado como root en un directorio de PaperCut donde los usuarios pueden escribir](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

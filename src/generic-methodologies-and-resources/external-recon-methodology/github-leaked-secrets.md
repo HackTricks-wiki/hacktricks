@@ -378,7 +378,7 @@ Para ver otros workflows de búsqueda de código, consulta [Wide Source Code Sea
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Cómo mantener los secretos fuera de los repositorios públicos (GitHub Blog, 29 de febrero de 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – Encuentra, verifica y analiza credenciales leaked](https://github.com/trufflesecurity/trufflehog)

@@ -33,7 +33,7 @@ El material de verificación de contraseñas de cuentas locales y el flujo de tr
 
 macOS también admite cuentas de aplicaciones de proveedores externos. El daemon `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) gestiona los datos del framework Accounts, y se pueden encontrar plug-ins de autenticación en `/System/Library/Accounts/Authentication/`. Estas son cuentas de aplicaciones/servicios y no necesariamente identidades que puedan iniciar sesión en la ventana de inicio de sesión de macOS. `accountsd` también lee los tipos de cuenta conocidos desde `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Apple Developer — Carga de administración de dispositivos Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Permisos y propiedad de BSD: cuentas administrativas y root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

@@ -51,7 +51,7 @@ SWD es la interfaz de depuración de dos pines y basada en paquetes de Arm.<sup>
 
 La interfaz utiliza **SWDIO** bidireccional para los datos y **SWCLK** para el reloj. Muchos dispositivos implementan un **puerto de depuración Serial Wire/JTAG (SWJ-DP)** que permite seleccionar entre SWD y JTAG en pines compartidos.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Grupo de trabajo IEEE 1149.1 — JTAG y escaneo de límites](https://sagroups.ieee.org/1149/1/)
 - [2] [Documentación de JTAGulator](https://github.com/grandideastudio/jtagulator/wiki)

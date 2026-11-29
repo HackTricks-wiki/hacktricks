@@ -165,7 +165,7 @@ Para una lectura autorizada de secretos, crea una consulta **nueva** y acotada p
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [#OBTS v5.0: «Forzar la cerradura del llavero de macOS» - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

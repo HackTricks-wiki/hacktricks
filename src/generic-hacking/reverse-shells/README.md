@@ -35,7 +35,7 @@ Varias herramientas web y de línea de comandos pueden generar payloads de bind 
 - **xc** es una reverse shell pequeña y multiplataforma para Linux y Windows.<sup>[[7]](#references)</sup>
 - **pyminifier** no es un generador de shell, pero puede minimizar u ofuscar payloads de Python cuando esa transformación resulta útil.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [reverse-shell.sh - Generador de reverse shell](https://reverse-shell.sh/)
 - [2] [revshells.com - Generador de reverse shell](https://www.revshells.com/)

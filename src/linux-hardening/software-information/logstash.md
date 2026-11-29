@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 Esto resulta especialmente útil cuando los archivos locales son de solo lectura, pero Logstash ya está registrado para obtener pipelines de forma remota.<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Elastic Docs: Recargar el archivo de configuración](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Elastic Docs: Configurar la administración centralizada de pipelines](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

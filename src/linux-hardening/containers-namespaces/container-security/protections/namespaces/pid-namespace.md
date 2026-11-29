@@ -212,7 +212,7 @@ Si descubres que un contenedor se ejecuta compartiendo el PID del host, no lo tr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Aviso de seguridad de runc: escape del contenedor mediante abuso de "masked path" debido a condiciones de carrera en el montaje (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Lanzamiento de herramienta – insject: un inyector de Linux Namespace](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

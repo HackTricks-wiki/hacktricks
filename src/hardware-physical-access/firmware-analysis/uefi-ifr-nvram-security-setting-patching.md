@@ -69,7 +69,7 @@ Tras un parche compatible con la build aplicado correctamente, invocar Sticky Ke
 
 No confíes en el menú del firmware como validación. Comprueba **Información del sistema (`msinfo32.exe`) → Protección DMA del kernel**, verifica VBS por separado, inspecciona si el sistema operativo recibió una tabla DMAR válida y prueba la accesibilidad DMA real. Windows informa de la Protección DMA del kernel únicamente cuando la plataforma y el firmware admiten la configuración IOMMU requerida.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [DMAReaper - Deshabilitar la Protección DMA del kernel mediante la sobrescritura de DMAR previa al arranque](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Software de ataque de acceso directo a memoria](https://github.com/ufrisk/pcileech)

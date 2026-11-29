@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix y muchas versiones de Elixir inician en última instancia l
 
 A diferencia de la mayoría de las técnicas basadas en archivos, el payload de `-eval` no necesita ningún archivo controlado por el atacante. Un wrapper de confianza debería eliminar las tres variables de flags de Erlang (y `ELIXIR_ERL_OPTIONS` para Elixir) antes de iniciar el runtime; no intentes permitir flags individuales de la VM a menos que conozcas por completo el parser y el orden de procesamiento.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Archivo de configuración de PHP](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

@@ -262,7 +262,7 @@ Para conocer técnicas específicas de macOS para reiniciar Chromium, extensione
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - Herramienta de inspección y explotación del debugger de CEF/Chromium](https://github.com/taviso/cefdebug)

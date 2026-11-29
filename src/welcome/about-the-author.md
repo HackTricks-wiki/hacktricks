@@ -10,7 +10,7 @@ Carlos lidera HackTricks. El proyecto es una wiki de ciberseguridad mantenida po
 
 HackTricks también ofrece a los investigadores un lugar para compartir nuevos hallazgos, ayudando a los lectores a mantenerse al día con las técnicas de seguridad actuales.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [HackTricks-wiki/hacktricks — repositorio de GitHub](https://github.com/HackTricks-wiki/hacktricks)
 

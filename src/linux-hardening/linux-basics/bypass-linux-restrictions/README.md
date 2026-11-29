@@ -384,7 +384,7 @@ Entre los casos de uso prácticos en objetivos embebidos con restricciones se in
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [PayloadsAllTheThings - Inyección de comandos](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection#exploits)
 - [2] [Bo0oM - Guía rápida para evadir WAF](https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet)

@@ -1146,7 +1146,7 @@ Al autenticarse a través de una relación de confianza, AD agrega el **SID de A
 Ambos escenarios **amplían la superficie de ataque** de un bosque a otro. Un atacante podría explotar la configuración de la plantilla de certificado para obtener privilegios adicionales en un dominio externo.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [aniqfakhrul/CVE-2026-54121 repositorio de PoC](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Análisis técnico de Certighost](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Puedes crear un script para **hacer fuzzing de lectores de tags**. Después de copiar los datos de una **tarjeta válida**, solo tienes que escribir un **script Lua** que **aleatorice** uno o más **bytes** y comprobar si el **lector se bloquea** en alguna iteración.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Wiki de Proxmark3: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Wiki de Proxmark3: tarjetas HF Magic](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

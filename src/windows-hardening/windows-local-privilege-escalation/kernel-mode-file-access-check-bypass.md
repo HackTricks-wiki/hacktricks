@@ -105,7 +105,7 @@ Para el código de los controladores, aplica estas reglas:<sup>[[3]](#references
 - Evita las clases `File*BypassAccessCheck` en operaciones iniciadas por el usuario. Si el código interno realmente las necesita, restringe esa ruta mediante una decisión de autorización independiente de los indicadores de acceso controlados por el usuario.
 - Aplica los parches a los sistemas afectados. La superficie vulnerable es relevante cuando Virtual Machine Platform carga `storvsp.sys`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

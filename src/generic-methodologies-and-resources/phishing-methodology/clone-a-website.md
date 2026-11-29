@@ -29,7 +29,7 @@ El repositorio de Social-Engineer Toolkit (SET) identifica SET como un framework
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Manual de GNU Wget](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Documentación de Python `http.server`](https://docs.python.org/3/library/http.server.html)

@@ -53,7 +53,7 @@ Para un objetivo real, determina su `ZDOTDIR`/`HOME` efectivo, inspecciona tanto
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Archivos de inicio y cierre de Zsh](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Aviso sobre la inyección en el entorno de inicio del shell](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

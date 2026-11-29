@@ -498,7 +498,7 @@ Shell binding requested. Check `nc 127.0.0.1 12345`
 
 Loki se diseñó para instalar una puerta trasera en aplicaciones Electron reemplazando los archivos JavaScript de las aplicaciones por los archivos JavaScript de Command & Control de Loki.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Fusibles de Electron](https://www.electronjs.org/docs/latest/tutorial/fuses)
 - [2] [Inyección en macOS mediante frameworks de terceros - TrustedSec](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks)

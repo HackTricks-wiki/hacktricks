@@ -235,7 +235,7 @@ Tras el décimo ciclo, el EC establece una marca que indica al BIOS que borre la
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [GDDRHammer: alteración drástica de filas DRAM — ataques Rowhammer entre componentes desde GPU modernas](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: usar Rowhammer en memoria GDDR para falsificar tablas de páginas de GPU por diversión y beneficio](https://stefan1wan.github.io/files/GeForge.pdf)

@@ -35,7 +35,7 @@ Verifica que el objetivo también proporcione estas propiedades.<sup>[[1]](#refe
 - separa producción de los entornos no productivos mediante claves/canales distintos o datos autenticados de la política de publicación; y
 - instala el archivo abierto ya verificado (o un identificador/objeto inmutable equivalente) en vez de resolver de nuevo la misma ruta.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Implementación de referencia Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Diseño de un mecanismo seguro de actualización automática para Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

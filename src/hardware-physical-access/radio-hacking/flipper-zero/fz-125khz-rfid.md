@@ -45,7 +45,7 @@ De forma similar, la tarjeta HID de la imagen solo muestra dos de sus tres bytes
 
 Después de leer una etiqueta o introducir su ID manualmente, Flipper Zero puede emular la credencial guardada. En el caso de las etiquetas grabables compatibles, también puede escribir los datos guardados en una tarjeta compatible.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Flipper Zero: Explorando los protocolos RFID](https://blog.flipperzero.one/rfid/)
 

@@ -153,7 +153,7 @@ Detección y mitigaciones
 - Prefiere las ubicaciones de instalación donde solo los administradores tengan permisos de escritura; establece una línea base y supervisa los hashes de v8_context_snapshot.bin y browser_v8_context_snapshot.bin.
 - Detecta la sobrescritura de builtins durante la ejecución inicial y los cambios inesperados en los snapshots; genera alertas cuando los snapshots deserializados no coincidan con los valores esperados.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [JS-Tap v3: post-explotación de endpoints con implantes de JavaScript](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Subvertir las comprobaciones de integridad de código para instalar puertas traseras locales en Signal, 1Password, Slack y otras aplicaciones](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

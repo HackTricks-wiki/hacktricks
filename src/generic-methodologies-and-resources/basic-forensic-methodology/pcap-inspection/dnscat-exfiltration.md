@@ -29,7 +29,7 @@ El repositorio [DNScat-Decoder](https://github.com/josemlwdf/DNScat-Decoder) pro
 ```
 python3 dnscat_decoder.py sample.pcap bad_domain
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [documentación del protocolo dnscat2](https://github.com/iagox86/dnscat2/blob/master/doc/protocol.md)
 - [2] [writeup de forensics de pcap de DNSCat2 – BSidesSF 2017 CTF](https://github.com/jrmdev/ctf-writeups/tree/master/bsidessf-2017/dnscap)

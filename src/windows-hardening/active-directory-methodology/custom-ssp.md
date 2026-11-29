@@ -39,7 +39,7 @@ Supervisa los cambios en `...\Lsa\Security Packages` y las cargas inesperadas de
 
 Cuando sea compatible, habilita la protección LSA adicional e investiga las DLL de SSP sin firma o inesperadas. Microsoft documenta específicamente la protección LSA como un control contra la inyección de código que podría comprometer las credenciales.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Microsoft Learn - Registro de DLL SSP/AP](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

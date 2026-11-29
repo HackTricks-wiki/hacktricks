@@ -125,7 +125,7 @@ Los campos de las tarjetas de agentes y los resultados de las tareas también so
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Especificación del protocolo A2A](https://a2a-protocol.org/latest/specification/)
 - [2] [Blog de Google Developers — Anuncio del protocolo Agent2Agent (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

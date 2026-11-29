@@ -116,7 +116,7 @@ El FIM de contenedores suele pasar por alto la ruta de escritura real. Con Docke
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Monitorización de la integridad de archivos con osquery](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Tracing Linux: un caso de uso de monitorización de la integridad de archivos (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

@@ -504,7 +504,7 @@ Después de una campaña, vuelve a ejecutar el corpus de la cola guardado para g
 
 Ejecuta el comando desde el **mismo paquete** y con el mismo objetivo `-fuzz` para que gosentry resuelva el estado de campaña en caché correcto.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Fuzzing de gramática mutacional](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

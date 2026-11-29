@@ -295,7 +295,7 @@ Para cada ruta, completa esta tabla antes del despliegue y después de la recopi
 
 Si un proveedor común puede completar todas las columnas, la arquitectura oculta la actividad al objetivo, pero no proporciona una separación sólida. Si ningún controlador interno puede atribuir la actividad a un engagement, no es adecuada para un red team profesional.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [MITRE ATT&CK — Adquirir infraestructura (T1583), Comprometer infraestructura (T1584) y Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Actores de espionaje vinculados a China usan redes ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

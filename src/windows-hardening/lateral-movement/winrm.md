@@ -248,7 +248,7 @@ Para conocer las limitaciones de varios saltos después de obtener una primera s
 - Si solo necesitas ejecutar un comando, `winrs.exe` o la ejecución puntual de WinRM pueden generar menos ruido que una sesión interactiva de remoting de larga duración.
 - Si Kerberos está disponible, prefiere **FQDN + Kerberos** en lugar de IP + NTLM para reducir tanto los problemas de confianza como los cambios incómodos en `TrustedHosts` del cliente.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Microsoft: Consideraciones de seguridad de JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [README de pypsrp](https://github.com/jborean93/pypsrp)

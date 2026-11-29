@@ -39,7 +39,7 @@ Se pueden atacar los iButton con Flipper Zero:
 flipper-zero/fz-ibutton.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Domar iButton con Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — Comunicación 1-Wire mediante software](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)

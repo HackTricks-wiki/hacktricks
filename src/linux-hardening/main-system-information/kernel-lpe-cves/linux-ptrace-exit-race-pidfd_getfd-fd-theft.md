@@ -81,7 +81,7 @@ Al auditar software Linux privilegiado, busca estas combinaciones:
 
 Al auditar el kernel, trata cualquier ruta que realice una **autorización equivalente a ptrace** durante el **desmantelamiento de una task** como de alto riesgo, especialmente si el éxito proporciona acceso directo a `task->files` u otros recursos de proceso ya autorizados.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [CVE-2026-46333: Escalada local de privilegios de root y divulgación de credenciales en la ruta ptrace del kernel de Linux (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [TXT del advisory de Qualys](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

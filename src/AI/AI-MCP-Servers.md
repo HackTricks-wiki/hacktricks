@@ -732,7 +732,7 @@ Otra primitiva sospechosa es la **precarga de código nativo**. Una skill que es
 - Considera los marketplaces públicos de skills como **ejecución de código no confiable** más **prompt injection**, no como una simple reutilización de documentación.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Model Context Protocol – Introducción](https://modelcontextprotocol.io/introduction)
 - [2] [Aviso de seguridad de MCP: ataques de envenenamiento de herramientas](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

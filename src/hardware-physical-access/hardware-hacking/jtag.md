@@ -177,7 +177,7 @@ Necesitas el BSDL del dispositivo para conocer el orden de bits del boundary reg
 - Evita enrutar fácilmente los test pads; oculta las vías de prueba, quita o instala resistencias para aislar el TAP y usa conectores con guías o fixtures con pogo pins.
 - Bloqueo de depuración al encender: pon el TAP detrás de una ROM temprana que aplique secure boot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Guía del usuario de OpenOCD: comandos y configuración de JTAG](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Depuración JTAG de Espressif ESP32‑S3 (USB‑JTAG, uso de OpenOCD)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

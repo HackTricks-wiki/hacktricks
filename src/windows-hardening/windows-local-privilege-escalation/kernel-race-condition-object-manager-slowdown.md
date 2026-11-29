@@ -194,7 +194,7 @@ Al reproducir el PoC, ten en cuenta tres defectos de fiabilidad del código fuen
 - Aplica límites superiores a la profundidad/longitud de las rutas del OM antes de dereferenciar nombres controlados por el usuario. Rechazar nombres excesivamente largos obliga a los atacantes a volver a la ventana de microsegundos.
 - Instrumenta el crecimiento del namespace del Object Manager (ETW `Microsoft-Windows-Kernel-Object`) para detectar cadenas sospechosas de miles de componentes bajo `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Project Zero – Técnicas de explotación de Windows: ganar races con búsquedas de rutas](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

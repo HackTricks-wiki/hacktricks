@@ -153,7 +153,7 @@ Aliméntalo con las líneas hexadecimales sin procesar volcadas anteriormente pa
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Resolución de HackIT CTF 2017: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [Análisis de captura de paquetes de un teclado USB](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

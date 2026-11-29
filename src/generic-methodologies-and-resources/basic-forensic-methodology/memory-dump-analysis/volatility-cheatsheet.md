@@ -747,7 +747,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 ```
 En los sistemas basados en BIOS, el MBR del sector 0 contiene el código de arranque maestro y la tabla de particiones. Microsoft documenta que `bootsect /mbr` actualiza el código sin modificar dicha tabla.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Volatility, mi propia cheatsheet (Parte 1): Identificación de la imagen](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [Encontrando el Kernel Debugger Block](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

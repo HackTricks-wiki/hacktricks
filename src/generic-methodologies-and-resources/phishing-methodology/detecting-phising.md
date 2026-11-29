@@ -145,7 +145,7 @@ Otra opción es recopilar dominios recién registrados por TLD (por ejemplo, med
 
 Heurística adicional: considera ciertos **TLD de extensiones de archivo** (p. ej., `.zip`, `.mov`) especialmente sospechosos al generar alertas. A menudo se confunden con nombres de archivo en los señuelos; combina la señal del TLD con palabras clave de marcas y la antigüedad del NRD para mejorar la precisión.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Remy Hax – Bitsquatting en Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Secuestro del tráfico hacia windows.com de Microsoft mediante bitflipping](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

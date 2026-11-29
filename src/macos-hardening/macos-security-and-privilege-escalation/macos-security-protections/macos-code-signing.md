@@ -394,7 +394,7 @@ bool csb_csm_managed;
 #endif
 };
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [XNU — `osfmk/kern/cs_blobs.h` (`CodeDirectory`, indicadores `CS_*`, valores mágicos de blob)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
 - [2] [XNU — `bsd/kern/ubc_subr.c` (gestión de `cs_blob` y validación de firmas)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/ubc_subr.c)

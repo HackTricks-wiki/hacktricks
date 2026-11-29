@@ -416,7 +416,7 @@ Un helper del escritorio seguro puede socavar el aviso de UAC si un usuario con 
 
 El búfer circular tiene 128 ranuras de 173 bytes. Sus contadores de escritura y lectura están en `0x414` y `0x418`, y la ranura `N` está en `0x41c + 173*N`. Establece el primer byte de la ranura en `0` para indicar texto sin cifrar, copia inmediatamente después una estructura `INPUT` de Windows de 40 bytes y luego incrementa el contador de escritura. Para un administrador con integridad media que se enfrenta a un aviso de consentimiento, una pulsación de tecla `Y` (tecla abajo/tecla arriba) puede activar el control afirmativo de UAC después de iniciar un ejecutable que solicite elevación; no puede responder a un aviso de credenciales de un usuario estándar. La **autorización de consentimiento sigue siendo necesaria**: el helper reenvía la entrada solo después de que el usuario haya aprobado el aviso `InputEnabled` para el período de autorización actual de 90 días. Que una asignación sea legible y escribible no demuestra por sí solo que la entrada llegue al aviso; compara el contador de lectura antes y después de una prueba controlada. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Cómo funciona el Control de cuentas de usuario](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

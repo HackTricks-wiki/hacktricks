@@ -68,7 +68,7 @@ popfq
 
 Si el handler solo quiere un paso, borra `0x100` en `EFlags` del contexto reanudado antes de continuar. Distingue también los pasos impulsados por TF de los eventos de puntos de interrupción de hardware comprobando la dirección que los desencadena y el estado de depuración; ambos pueden aparecer como `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Para la configuración de primera y segunda oportunidad de `sxe`, `sxd` y `sxi` de WinDbg, consulta [Automatización de excepciones en WinDbg](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Check Point Research - Anti-Debug: Excepciones](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Manejo de excepciones del depurador](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

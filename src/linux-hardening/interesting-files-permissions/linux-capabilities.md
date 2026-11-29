@@ -1689,7 +1689,7 @@ En los kernels Linux actuales con file capabilities, **`CAP_SETPCAP`** permite q
 
 La llamada al sistema `capset()` puede ajustar los conjuntos efectivo, permitido e heredable de un thread propio, pero el nuevo conjunto permitido no puede contener capacidades que no estén en el conjunto permitido existente, y las actualizaciones del conjunto heredable siguen sujetas a las restricciones del kernel.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [AttackDefense (Pentester Academy): laboratorios de escalada de privilegios con Linux capabilities](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire: escalada de privilegios en Linux](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

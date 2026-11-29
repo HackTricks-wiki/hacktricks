@@ -335,7 +335,7 @@ Ideas adicionales de mitigación
 - No permitas `CodeType.replace(...)` arbitrario sobre entradas no confiables, o añade comprobaciones estructurales estrictas sobre el objeto de código resultante.
 - Considera ejecutar el código no confiable en un proceso separado con sandboxing a nivel del sistema operativo (seccomp, job objects, containers) en lugar de depender de la semántica de CPython.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Writeup de Splitline sobre HITCON CTF 2022, "V O I D" (origen de esta técnica y cadena de exploit de alto nivel)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Documentación de `dis` de Python 3.13 (índices de bytecode, operandos de nombres empaquetados y cachés inline)](https://docs.python.org/3.13/library/dis.html)

@@ -209,7 +209,7 @@ Si tu objetivo es lograr ejecución pasiva de código con solo navegar a una car
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Objective-See - Explotación remota de Mac mediante esquemas de URL personalizados](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Bypass de Gate: un análisis más detallado de las fallas de Gatekeeper en macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

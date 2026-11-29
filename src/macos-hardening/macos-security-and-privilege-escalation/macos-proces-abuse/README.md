@@ -357,7 +357,7 @@ Ten en cuenta que para llamar a esa función debes tener **el mismo uid** que el
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Shield — detección de process injection en macOS de código abierto (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — framework EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)

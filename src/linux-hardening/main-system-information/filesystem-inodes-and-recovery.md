@@ -171,7 +171,7 @@ Considera el orden como una pista, no como una prueba. Las operaciones de copia,
 - Restringe el acceso a `/proc/<pid>/fd`; la desreferenciación de esos enlaces está controlada por las comprobaciones de acceso de ptrace y los permisos de archivo.<sup>[[6]](#references)</sup> Restringe, cuando sea posible, los metadatos de procesos más amplios y la inspección entre usuarios.
 - Monitoriza los puntos de montaje modificables, los hardlinks inesperados a archivos privilegiados y los archivos sensibles eliminados pero aún abiertos.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [mount(8) — página del manual de Linux](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — página del manual de Linux](https://man7.org/linux/man-pages/man8/debugfs.8.html)

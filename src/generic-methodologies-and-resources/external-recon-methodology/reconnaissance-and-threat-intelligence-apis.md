@@ -125,7 +125,7 @@ Busca un dominio (registrador, fechas de registro y vencimiento, servidores de n
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) proporciona una interfaz en línea para descubrir subdominios.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [API de BotScout](https://botscout.com/api.htm)

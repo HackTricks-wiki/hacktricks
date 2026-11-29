@@ -276,7 +276,7 @@ Ajusta la parametrización (ASIN del libro, ventana de páginas, viewport) para 
 - En la prueba citada de 920 páginas, se emparejaron 361 glifos únicos (100 %) con un SSIM medio de 0.9527.<sup>[[1]](#references)</sup>
 - El informe fuente describe el EPUB reconstruido como prácticamente indistinguible del original.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Cómo revertí la ofuscación web de Kindle de Amazon porque su app era terrible (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – Renderizador de SVG a PNG](https://cairosvg.org/)

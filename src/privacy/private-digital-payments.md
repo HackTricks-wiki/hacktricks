@@ -108,7 +108,7 @@ Para opciones específicas de crypto, continúa en [Privacidad de Cryptocurrency
 - [ ] No intervienen la elusión de umbrales, una contraparte prohibida, una mula, una credencial robada ni la identidad de un tercero.
 - [ ] Los recibos, aprobaciones, registros fiscales y datos de recuperación obligatorios están cifrados y tienen el acceso controlado.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [US CFPB — Solicitud de información relativa a la recopilación, uso y monetización de los datos financieros personales de los consumidores y de otros datos de pagos](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [Banco Central Europeo — Estudio sobre las actitudes de pago de los consumidores en la zona del euro (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

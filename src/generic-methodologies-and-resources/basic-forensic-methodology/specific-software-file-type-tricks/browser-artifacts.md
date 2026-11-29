@@ -161,7 +161,7 @@ Los datos de Opera se encuentran en `/Users/$USER/Library/Application Support/co
 
 Estas rutas y comandos son fundamentales para acceder a los datos de navegación almacenados por distintos navegadores web y comprenderlos.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Informática forense de navegadores web: guía para realizar análisis forenses de navegadores web](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Respuesta a incidentes en macOS | Parte 3: Manipulación del sistema](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

@@ -84,7 +84,7 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 ```
 La corrección upstream elimina el fallback `VPATH\Modules\Setup.local` y hace que `pybuilddir.txt` sea el único indicador del árbol de compilación. Prefiere una compilación fija o una instalación por usuario gestionada con el administrador de instalación actual de Python. Cuando actualizar sea temporalmente imposible, protege el ancestro resuelto y precrea `Modules` con ACLs restrictivas; los archivos `._pth` controlados o `PYTHONHOME` también pueden alterar la detección, pero requieren pruebas de compatibilidad de la aplicación.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Bishop Fox - CVE-2026-12003: Hijacking de rutas de búsqueda de Windows CPython y escalada de privilegios local](https://bishopfox.com/blog/python-software-foundation-python-3-11-0a3-to-3-15-0b2)
 - [2] [CPython issue #151544 - Las rutas de búsqueda dentro del árbol pueden habilitarse sin modificar el directorio de instalación](https://github.com/python/cpython/issues/151544)

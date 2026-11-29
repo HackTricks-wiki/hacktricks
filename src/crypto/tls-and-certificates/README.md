@@ -56,7 +56,7 @@ Aplica los requisitos de procesamiento de certificados de RFC 5280 al revisar un
 
 Certificate Transparency proporciona registros de certificados emitidos que son auditables públicamente.<sup>[[6]](#references)</sup> Busca un dominio con crt.sh durante el descubrimiento autorizado de activos.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Documentación de OpenSSL - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [Documentación de OpenSSL - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

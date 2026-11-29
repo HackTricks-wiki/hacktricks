@@ -77,7 +77,7 @@ La conversión descrita aquí se basa en la serie de investigación de TrustedSe
 | No hay alcance de lectura | La batería o el cableado están *encima* de la antena | Reubica los cables y deja 2 cm de espacio alrededor del lazo de ferrita |
 | El beeper sigue sonando | El interruptor está conectado al cable positivo en vez de al negativo | Mueve el interruptor para que interrumpa la pista **negativa** del altavoz |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Let’s Clone a Cloner – Part 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

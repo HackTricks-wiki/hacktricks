@@ -33,7 +33,7 @@ Este tipo de fuerza bruta lleva tiempo. Cuanto mayor sea el diccionario, más ta
 
 Flipper Zero puede **capturar una señal infrarroja**. Si reconoce el protocolo y el comando, almacena una representación decodificada; de lo contrario, puede guardar los datos de temporización sin procesar para reproducirlos más adelante.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Tomar el control de televisores con el puerto infrarrojo de Flipper Zero](https://blog.flipperzero.one/infrared/)
 

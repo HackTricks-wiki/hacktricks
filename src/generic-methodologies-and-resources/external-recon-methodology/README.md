@@ -748,7 +748,7 @@ Existen varias herramientas que realizan parte de las acciones propuestas para u
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Jason Haddix – La metodología del Bug Hunter v4.0: edición de recon](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

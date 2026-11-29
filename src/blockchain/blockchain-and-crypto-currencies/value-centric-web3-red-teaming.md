@@ -101,7 +101,7 @@ Usa estos planes repetibles para diseñar simulaciones que se relacionen directa
   2. Acelera las transferencias para someter a presión la latencia de monitorización (varios saltos en minutos/bloques).
 - **Medición**: tiempo para correlacionar eventos entre la telemetría y los análisis comerciales de cadenas, integridad de la ruta reconstruida, capacidad para identificar puntos de control para congelar fondos en un incidente real y precisión de las alertas sobre velocidad/valor cross-chain anómalos.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Marco de amenazas cibernéticas AADAPT(TM) para activos digitales (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [El marco MITRE AADAPT como hoja de ruta para Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

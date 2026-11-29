@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Un atacante con acceso de escritura al recurso compartido de entrega puede cargar el paquete probado y esperar al job que lo consuma. En el ejemplo de Checkpoint, el acceso al recurso compartido de la cuenta restaurada proporcionó ese permiso de escritura; la cuenta inicial con pocos privilegios solo podía leer el recurso compartido. Mantén estos dos requisitos previos diferenciados. Para las extensiones de **Visual Studio**, consulta el capítulo independiente [Abuso de extensiones VSIX de Visual Studio](visual-studio-vsix-extension-abuse.md) en lugar de este flujo de trabajo de VS Code.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Eventos de activación](https://code.visualstudio.com/api/references/activation-events)

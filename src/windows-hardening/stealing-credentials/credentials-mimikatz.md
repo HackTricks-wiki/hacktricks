@@ -235,7 +235,7 @@ Una cadena PRT por sí sola no es suficiente porque Microsoft Entra requiere una
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Las herramientas de The Hacker – módulos de Mimikatz](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB y Entra ID: descubre tu nuevo flujo de caché](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

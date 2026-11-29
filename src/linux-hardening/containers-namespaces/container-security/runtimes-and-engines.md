@@ -113,7 +113,7 @@ La lección clave no es la implementación exacta del exploit histórico, sino s
 
 CVE recientes de runtimes, como `CVE-2024-21626` en `runc`, las carreras en los montajes de BuildKit y los errores de análisis de containerd refuerzan el mismo punto. La versión y el nivel de parches del runtime forman parte del límite de seguridad; no son meros detalles de mantenimiento.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Breaking out of Docker via runC – Explaining CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

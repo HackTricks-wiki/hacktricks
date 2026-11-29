@@ -255,7 +255,7 @@ Binwalk identifica entonces firmas conocidas en el binario reconstruido. Una lec
 
 U-Boot puede deshabilitar la interrupción, requerir una secuencia de teclas específica del fabricante o bloquear los comandos de memoria/flash. Sigue el aviso de autoboot y el registro de arranque en lugar de transmitir caracteres a ciegas. Si no se puede interrumpir la consola, conserva el registro de arranque y utiliza un método no invasivo para adquirir el firmware.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Manual de referencia de la familia Microchip PIC32 - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Documentación de Bus Pirate - modo UART y límites eléctricos](https://docs.buspirate.com/docs/command-reference/#uart)

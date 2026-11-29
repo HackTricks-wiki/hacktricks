@@ -69,7 +69,7 @@ Esta es una técnica de **caja blanca** en fase de investigación, no un ataque 
 
 Las MLP de imágenes hacen que la composición de características sea inusualmente directa. Un transformer es más difícil porque la atención debe reunir las activaciones de las características elegidas en el mismo flujo residual; el artículo no muestra cómo forzar esto para una combinación fuera de distribución. Por tanto, las afirmaciones sobre manipular direcciones de comportamiento o de rechazo, sistemas de visión física o modelos de frontera siguen siendo hipótesis.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Wilkinson and Anley — Una investigación preliminar sobre ataques adversariales interpretables mediante interferencia de características en superposición (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Ataques adversariales interpretables en superposición](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

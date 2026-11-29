@@ -226,7 +226,7 @@ Usa `display()` para entradas no confiables y no pases cadenas no confiables a `
 * **Prohíbe las etiquetas `<py-script>` / `<script type="py">` proporcionadas por el usuario** – sanitiza el HTML en el servidor antes de devolvérselo a otros usuarios.
 * **Aísla los workers** – si no necesitas acceso síncrono al DOM desde los workers, habilita el indicador `sync_main_only` para evitar `SharedArrayBuffer` y sus requisitos asociados de cabeceras CORS.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [Documentación de los built-ins de PyScript – `display` y `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

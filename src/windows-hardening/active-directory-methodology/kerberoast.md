@@ -285,7 +285,7 @@ Ideas adicionales:
 - Elimina los SPN innecesarios de las cuentas de usuario.<sup>[[7]](#references)</sup>
 - Usa contraseñas largas y aleatorias para las cuentas de servicio (25 caracteres o más) si no es viable usar cuentas administradas; prohíbe las contraseñas comunes y realiza auditorías con regularidad.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [HTB: Breach – kerberoast de LDAP con NetExec + cracking con hashcat en la práctica](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

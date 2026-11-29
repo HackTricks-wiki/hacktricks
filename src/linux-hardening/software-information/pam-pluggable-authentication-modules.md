@@ -211,7 +211,7 @@ Esto es importante tanto para la ofensiva como para el triaje: si `/etc/pam.d/sy
 Un informe reciente de 2025 sobre la puerta trasera de Linux **Plague** mostró la misma idea central llevada más lejos: un componente PAM malicioso con una **contraseña de bypass estática**, además de la limpieza de variables de entorno relacionadas con SSH y del historial del shell (`HISTFILE=/dev/null`) para reducir los rastros de la sesión después del inicio de sesión.<sup>[[3]](#references)</sup> Este es un patrón de búsqueda útil porque la lógica de la puerta trasera puede estar en PAM, mientras que los artefactos de sigilo solo aparecen **después** de que la autenticación se realiza correctamente.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [pam.conf(5) / pam.d(5) - Manual de Linux-PAM](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [El manual del operador encubierto: infiltración de redes globales de telecomunicaciones - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

@@ -418,7 +418,7 @@ Además, para generar una imagen a partir de un prompt de texto, los modelos de 
 2. **Muestreo de ruido**: Se muestrea un vector de ruido aleatorio a partir de una distribución gaussiana.
 3. **Pasos de difusión**: El modelo aplica una serie de pasos de difusión, transformando gradualmente el vector de ruido en una imagen que corresponde al prompt de texto. Cada paso implica aplicar transformaciones aprendidas para eliminar el ruido de la imagen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [PyTorch - Tutorial de redes neuronales](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

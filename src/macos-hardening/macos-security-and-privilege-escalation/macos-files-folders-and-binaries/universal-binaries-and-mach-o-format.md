@@ -495,7 +495,7 @@ Consulta también: [Carga reflectiva de Mach-O](../macos-proces-abuse/reflective
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Los slices de Mach-O no son tan sencillos como podrías pensar](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Página man de dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

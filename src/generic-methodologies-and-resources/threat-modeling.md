@@ -110,7 +110,7 @@ Ahora tu modelo terminado debería tener un aspecto similar a este. Así es como
 
 Microsoft's Threat Modeling Tool es una herramienta gratuita descargable para el análisis de diseños de software. Su flujo de trabajo crea un diagrama, identifica amenazas y permite la mitigación y validación mediante el enfoque STRIDE.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Hoja de trucos de modelado de amenazas](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Modelado de amenazas - The Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

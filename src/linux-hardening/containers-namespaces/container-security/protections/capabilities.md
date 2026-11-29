@@ -426,7 +426,7 @@ En Kubernetes, lo importante es que la API no define un único conjunto universa
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [capabilities(7) - página del manual de Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - configuración de contenedores Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

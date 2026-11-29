@@ -155,7 +155,7 @@ Para un red team autorizado, cualquier intento de hacer que el tráfico sea meno
 | Sesión desechable finalizada | El estado de la instancia desapareció; las evidencias aprobadas se conservaron por separado | Falló el límite de persistencia |
 | Consulta del controller ejercida | La actividad se asigna rápidamente al engagement/operador | Falló la trazabilidad del red team |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Seguridad de las plataformas de Apple — Seguridad de iCloud Private Relay](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

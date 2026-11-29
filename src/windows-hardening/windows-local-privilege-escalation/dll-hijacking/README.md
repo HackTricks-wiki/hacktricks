@@ -854,7 +854,7 @@ Indicadores defensivos
 - Hilos creados por una DLL proxy que llaman inmediatamente a `LoadLibrary` para cargar una segunda DLL con un nombre descifrado.
 - DLL proxy que exportan todas las funciones, ubicadas junto a ejecutables de proveedores dentro de directorios de preparación con permisos de escritura, como `ProgramData`, `%TEMP%` o rutas de archivos comprimidos extraídos.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Red Canary – Perspectivas de inteligencia: enero de 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - Escalada de privilegios mediante TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

@@ -591,7 +591,7 @@ npm start
 
 Dirección publicada anteriormente para los marcadores existentes: [Aplicaciones de escritorio de Electron](https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-web/electron-desktop-apps/index.html#rce-xss--contextisolation). La ruta de la página completa redirige aquí; el fragmento histórico no se mantiene.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Phishing y recopilación de credenciales en aplicaciones Electron](https://shabarkin.medium.com/unsafe-content-loading-electron-js-76296b6ac028)
 - [2] [Lectura arbitraria de archivos en la aplicación de escritorio de Facebook Messenger](https://medium.com/@renwa/facebook-messenger-desktop-app-arbitrary-file-read-db2374550f6d)

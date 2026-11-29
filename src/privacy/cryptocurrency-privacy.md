@@ -129,7 +129,7 @@ Antes de manejar un valor significativo, realizar actividad transfronteriza, coo
 
 Para Bitcoin Silent Payments, Zcash totalmente shielded, GNU Taler, federated Chaumian e-cash y BOLT 12, continúa en [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Bitcoin.org — Protege tu privacidad](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Funciones de privacidad](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

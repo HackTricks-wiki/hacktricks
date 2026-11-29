@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Si la firma LDAP y el channel binding están **deshabilitados** y puedes crear una cuenta de equipo, herramientas como **KrbRelayUp** pueden retransmitir a LDAP una autenticación Kerberos forzada, establecer `msDS-AllowedToActOnBehalfOfOtherIdentity` para tu cuenta de equipo en el objeto del equipo objetivo e suplantar inmediatamente a **Administrator** mediante S4U desde otro host.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Meneando al perro: abuso de la delegación restringida basada en recursos para atacar Active Directory](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Otra palabra sobre delegación – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

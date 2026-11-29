@@ -586,7 +586,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - `X`: Archivos desconocidos
 - `B`: Archivos dañados
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Guía de campo de Malware Forensics para sistemas Linux: Guías de campo de análisis forense digital – Capítulo 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Explicación de los logs de Linux](https://www.plesk.com/blog/featured/linux-logs-explained/)

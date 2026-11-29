@@ -50,7 +50,7 @@ Dos acciones de firmware independientes pueden detener una traza válida. Un cam
 
 Por separado, el firmware puede reasignar el pad SWO a otro periférico. En el ejemplo, la configuración de función alternativa de GPIO cambió PB3 a SDA de I2C2, por lo que ningún ajuste del decodificador podía restaurar la traza en ese cable. Busca la inicialización GPIO pertinente en el firmware y, después, reemplaza sus puntos de llamada por NOP Thumb del mismo tamaño (`0xBF00` por cada medio word) o detén el core y restaura mediante SWD la configuración de pines compatible con la traza. Ambos métodos pueden deshabilitar el periférico desplazado; además, el firmware podría volver a sobrescribir una restauración en tiempo de ejecución. Al restaurar el pin en tiempo de ejecución, configura el divisor SWO para el HCLK actual.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Seguir las instrucciones: trazado ARM en vivo con ETM, ITM y TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: configuración STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

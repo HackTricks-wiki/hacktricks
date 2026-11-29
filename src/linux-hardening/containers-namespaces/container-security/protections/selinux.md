@@ -186,7 +186,7 @@ grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 El `selinux-warning-controller` opcional de `kube-controller-manager` detecta los Pods que comparten un volumen con etiquetas incompatibles y expone la métrica `selinux_warning_controller_selinux_volume_conflict`. Habilítalo y revísalo antes de realizar actualizaciones o cambiar el comportamiento del etiquetado de volúmenes; ayuda a distinguir un conflicto de políticas genuino de un fallo ordinario de CSI o del sistema de archivos.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Documentación de Podman: --security-opt=option (label=disable)](https://docs.podman.io/en/v4.6.0/markdown/options/security-opt.html)
 - [2] [Kubernetes: Configurar un contexto de seguridad para un Pod o contenedor](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

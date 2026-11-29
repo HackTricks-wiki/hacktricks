@@ -75,7 +75,7 @@ Reglas:
 - Mantén backups offline cifrados de seeds/keys y prueba la restauración en un entorno aislado.
 - Reconstruye un compartimento tras sospechar una intrusión; cambiar su IP de egress es insuficiente.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Tails — Advertencias: Tails es seguro, pero no es magia](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Iniciar sesión en una red mediante un portal cautivo](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

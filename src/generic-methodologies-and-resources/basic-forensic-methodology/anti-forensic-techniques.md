@@ -336,7 +336,7 @@ Para analizar el flujo de control aplanado, consulta [cómo evadir el flujo de c
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Sophos X-Ops – AuKill: un controlador vulnerable convertido en arma para deshabilitar EDR (marzo de 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Aplicación de parches a EtwEventWrite para operar de forma sigilosa: detección e investigación (junio de 2024)](https://redcanary.com/blog/etw-patching-detection)

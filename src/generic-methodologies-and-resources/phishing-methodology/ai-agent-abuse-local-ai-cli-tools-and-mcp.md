@@ -151,7 +151,7 @@ Si un engagement comienza con un endpoint MCP remoto accesible, utiliza el [fluj
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Cómo captar la atención: cómo los adversarios están abusando de las herramientas CLI de IA (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Protocolo de contexto del modelo (MCP)](https://modelcontextprotocol.io)

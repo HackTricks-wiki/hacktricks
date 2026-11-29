@@ -44,7 +44,7 @@ El PoC combinado sigue esta secuencia; las APC que copian memoria se ejecutan en
 
 La ausencia de `NtWriteVirtualMemory` **no** significa que no haya escrituras en el proceso objetivo: `GetThreadDescription` y `RtlMoveMemory` las realizan dentro del proceso objetivo.<sup>[[1]](#references)[[3]](#references)</sup> La entrega normal de APC a user mode también depende de que el thread seleccionado atienda su cola de APC; una captura de `WrQueue` y una alerta no garantizan que se ejecuten de inmediato en todos los casos.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> El ejemplo evita la creación de remote threads, la suspensión y el reemplazo directo del contexto, pero sigue siendo observable por sus APC y el cambio de protección.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Check Point Research – Llamada mediante el nombre del thread](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Secuestro de un thread en espera](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

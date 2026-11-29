@@ -23,7 +23,7 @@ Primero, calibra con un dispositivo que controles: solicita su bundle repetidame
 
 Cada consulta consume una key de un solo uso, así que un oracle sostenido requiere un cliente personalizado capaz de recuperar prekeys repetidamente; el artefacto público solo demuestra consultas manuales. Mantener agotada la reserva puede hacer que otros usuarios establezcan sesiones nuevas sin una prekey de un solo uso. Eso reduce la forward secrecy de los mensajes iniciales hasta que se produzca un nuevo paso de ratchet, pero explotar el ciphertext grabado también requiere acceder al ciphertext E2EE y comprometer posteriormente las claves privadas pertinentes de largo y medio plazo. Las sesiones ya establecidas no se degradan automáticamente.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Prekey Pogo: Investigating Security and Privacy Issues in WhatsApp's Handshake Mechanism](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)

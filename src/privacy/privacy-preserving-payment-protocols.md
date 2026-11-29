@@ -126,7 +126,7 @@ La privacidad y la auditoría pueden coexistir:
 - [ ] Los registros obligatorios de identidad, impuestos, sanciones, origen y organización siguen siendo precisos.
 - [ ] Una prueba end-to-end pequeña, incluida la recuperación y la prueba de auditoría, tuvo éxito.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Direcciones unificadas](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

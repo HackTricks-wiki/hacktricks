@@ -899,7 +899,7 @@ Esto significa que **el tiempo por sí solo** puede bastar para filtrar secretos
 - Considera añadir relleno/normalizar la latencia y los informes de tokens, teniendo en cuenta que las defensas basadas en tiempo son ruidosas y costosas.
 - Los proveedores deberían vincular criptográficamente los artefactos de razonamiento a la cuenta, sesión, modelo, solicitud y contexto de la transcripción para rechazar reproducciones entre contextos.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 - [1] [La configuración de tu agente de IA ahora es el payload: cómo los atacantes apuntan al arnés del agente de desarrollo](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Ingeniería de prompt injection para atacantes: explotación de GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Ejecución remota de código en GitHub Copilot mediante prompt injection](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

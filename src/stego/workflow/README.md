@@ -163,7 +163,7 @@ Ayudante de binario a imagen:
 
 Para ver colecciones más amplias de utilidades de esteganografía y recursos específicos de técnicas, consulta el stego-toolkit incluido y la lista seleccionada por 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [DominicBreuker/stego-toolkit - Imagen Docker con las herramientas de esteganografía más populares reunidas](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — Convenciones de empaquetado abierto ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

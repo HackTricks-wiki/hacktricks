@@ -23,7 +23,7 @@ El proyecto descrito declaraba archivos de recursos y luego utilizaba `MakeDir`,
 
 Esta es una superficie de ejecución de proyectos de desarrollo, no una instalación de una extensión VSIX ni una escalada de privilegios por sí misma. Si el ejecutable preparado usa un `.exe.config` o una DLL maliciosos adyacentes, continúa con [AppDomainManager hijacking y DLL sideloading](windows-local-privilege-escalation/dll-hijacking/).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Unit 42 - La campaña Blinder Tunnel apunta a la infraestructura iraquí](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Integración con Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

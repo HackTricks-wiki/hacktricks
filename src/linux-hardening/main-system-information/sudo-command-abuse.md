@@ -291,7 +291,7 @@ Un script de shell ejecutado mediante sudo como root que llama a [`mktemp -u` / 
 - Si se requiere editar archivos, restringe la ruta exacta del archivo y considera `sudoedit` con versiones de sudo corregidas y un manejo estricto del entorno.<sup>[[1]](#references)[[2]](#references)</sup>
 - Revisa `SETENV`, `env_keep`, los directorios de trabajo modificables, las rutas de módulos/imports modificables, `NOEXEC`, `use_pty` y el registro, pero no los consideres una zona segura completa.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [sudo(8) — página del manual de Linux](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — página del manual de Linux](https://man7.org/linux/man-pages/man5/sudoers.5.html)

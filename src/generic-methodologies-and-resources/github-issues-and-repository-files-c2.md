@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 El mecanismo **no** requiere el título del issue, los marcadores `hel`/`hey` ni las opciones de cifrado concretas que se muestran aquí; esos elementos identifican una implementación. La idea reutilizable es separar el estado mutable del host de los objetos cifrados bidireccionales y vincular ambos a un ID de host.<sup>[[1]](#references)</sup> Para otro transporte basado en GitHub issues, consulta las [notas sobre el listener personalizado de AdaptixC2](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Para una alternativa basada en comentarios de issues que rota las credenciales del repositorio en lugar de transportar el estado de la sesión, consulta [Servicios web y resolutores dead-drop](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Kaspersky Securelist – Operación FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – Endpoints de la API REST para issues](https://docs.github.com/en/rest/issues/issues)

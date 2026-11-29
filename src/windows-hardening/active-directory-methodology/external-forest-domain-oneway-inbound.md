@@ -140,7 +140,7 @@ Esto solo funciona cuando **SelectiveAuthentication está deshabilitado** y **SI
 
 Las actualizaciones de validación de firmas PAC para **CVE-2024-26248**/**CVE-2024-29056** añaden la exigencia de firma en los tickets entre forests. En el **Compatibility mode**, las rutas falsificadas de PAC inter-realm, SIDHistory y S4U aún pueden funcionar en DCs sin parchear. En el **Enforcement mode**, los datos PAC sin firma o manipulados que atraviesen un forest trust se rechazan, a menos que también tengas la trust key del forest de destino. Los overrides del registro (`PacSignatureValidationLevel`, `CrossDomainFilteringLevel`) pueden debilitar esto mientras sigan disponibles.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Microsoft KB5037754 – Cambios en la validación de PAC para CVE-2024-26248 y CVE-2024-29056](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [Especificación MS-PAC – Detalles sobre SID filtering y la transformación de claims](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

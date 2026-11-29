@@ -117,7 +117,7 @@ Si no hay protecciones **read-only/no-exec**, un canal de comandos puede escribi
 
 Puedes encontrar **ejemplos** de explotación de vulnerabilidades RCE para obtener **reverse shells** en lenguajes de scripting y ejecutar binarios desde la memoria en [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [DEF CON 31 - Explorando la manipulación de memoria de Linux para el sigilo y la evasión](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Intrusiones sigilosas con DDexec-ng y dlopen() en memoria - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

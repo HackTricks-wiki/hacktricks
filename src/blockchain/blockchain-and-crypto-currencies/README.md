@@ -342,7 +342,7 @@ Para pools ponderados multi-activo que almacenan en caché saldos virtuales y pu
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Prueba de participación - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [Clave pública y clave privada: explicación - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)

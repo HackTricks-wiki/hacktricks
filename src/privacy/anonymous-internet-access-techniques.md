@@ -660,7 +660,7 @@ Ninguna prueba del lado del cliente demuestra que un investigador o defensor est
 7. Comparar los logs de cada componente controlado.
 8. Registrar los vínculos residuales de tiempo, proveedor, endpoint y presencia física.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

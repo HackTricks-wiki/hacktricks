@@ -142,6 +142,6 @@ Un usuario del host puede acceder a un emulador compatible con AWS que se ejecut
 
 Un secreto almacenado solo es útil para una escalada local si la identidad de la API actual puede recuperarlo y otra cuenta con mayores privilegios acepta la credencial obtenida. Un blob local cifrado también requiere acceso de lectura al archivo, la clave KMS correspondiente y utilizable, el algoritmo adecuado y permisos efectivos de descifrado. Para una [clave KMS asimétrica](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html), la solicitud de descifrado debe especificar el algoritmo utilizado para cifrar el blob. Limita el inventario automático del host a evidencias sobre procesos, listeners, rutas de configuración y permisos de archivos; durante la enumeración rutinaria, no solicites ni muestres valores de secretos o texto sin cifrar descifrado.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [VulnCheck - CWP2Shell: La página de inicio de sesión que nunca dice que no](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

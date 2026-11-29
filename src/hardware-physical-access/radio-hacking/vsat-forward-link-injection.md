@@ -18,7 +18,7 @@ Un túnel IPsec o VPN para el tráfico de usuario no autentica la señalización
 
 Para una inspección inicial de I/Q, consulta [análisis de señales de radio](../hardware-hacking/radio.md). Para inspeccionar el firmware y el parser desde la placa, consulta [análisis de firmware](../firmware-analysis/). Vuelve a la [página general de Radio Hacking](./) para ver otras interfaces.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Bisping et al. - Ataques de inyección de señales inalámbricas contra módems satelitales VSAT (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: Descubriendo problemas de seguridad inherentes a las prácticas actuales de los sistemas VSAT (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

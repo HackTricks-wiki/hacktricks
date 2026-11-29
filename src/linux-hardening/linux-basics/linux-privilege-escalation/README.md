@@ -2378,7 +2378,7 @@ Aquí encontrarás más información y un patrón generalizable a otras herramie
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [0xdf – HTB Planning (privesc mediante la interfaz de Crontab y reutilización de credenciales de zip -P)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: payload .text_sig falsificado para un monitor ejecutado por cron](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

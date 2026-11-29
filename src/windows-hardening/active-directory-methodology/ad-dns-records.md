@@ -119,7 +119,7 @@ Para ver la enumeración del lado del broker y el flujo de trabajo con mensajes 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [ADIDNS revisitado: WPAD, GQBL y más](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [Suplantación de registros DNS mediante el abuso de las actualizaciones dinámicas de DNS de DHCP](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

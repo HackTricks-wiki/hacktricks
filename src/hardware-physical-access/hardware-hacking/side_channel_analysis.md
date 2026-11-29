@@ -106,7 +106,7 @@ El borrador anterior también afirmaba que: una configuración EM de **500 MHz�
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Documentación de ChipWhisperer](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Artículo sobre el ataque Hertzbleed](https://www.hertzbleed.com/)

@@ -30,7 +30,7 @@ Si un reto acepta código fuente en un lenguaje esotérico y lo ejecuta en un **
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Esolang, la wiki de los lenguajes de programación esotéricos](https://esolangs.org/wiki/Main_Page)
 - [2] [Writeup original de WolvCTF 2024 Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

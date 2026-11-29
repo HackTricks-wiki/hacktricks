@@ -148,7 +148,7 @@ Cuando una fuente aparentemente local resulte sospechosa, crea una única cronol
 6. preserva el dispositivo sospechoso y el estado volátil de la red; no lo apagues y vuelvas a encender a ciegas;
 7. determina si la infraestructura que parece ser el origen está controlada por el actor o pertenece a otra víctima.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Volexity — El ataque Nearest Neighbor: cómo un APT ruso armó redes Wi-Fi cercanas para obtener acceso encubierto](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Turla satelital: comando y control de APT en el cielo](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

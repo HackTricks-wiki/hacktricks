@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 Si los rangos contienen varios valores por declaración, primero sepáralos por comas y normalízalos (`tr ',+' '\n'`). Python puede analizar y emitir los bytes cuando el formato es inconsistente.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Informe técnico Unicode n.º 36: Consideraciones de seguridad de Unicode](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: Esteganografía Unicode con caracteres de ancho cero y homoglifos](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

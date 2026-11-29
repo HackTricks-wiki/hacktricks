@@ -94,7 +94,7 @@ Un jammer reactivo puede transmitir tras detectar un preámbulo LoRa e interrump
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [LoRaWAN Auditing Framework (LAF)](https://github.com/IOActive/laf)
 - [2] [Resumen de LoRaPWN de Trend Micro](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)

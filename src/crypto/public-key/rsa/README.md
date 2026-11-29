@@ -161,7 +161,7 @@ Buenos puntos de partida:
 - Plantillas de criptografía de Sage CTF: https://github.com/defund/coppersmith
 - Una referencia tipo reseña: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Trail of Bits - Factorizar claves RSA de "manga corta" con polinomios](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)

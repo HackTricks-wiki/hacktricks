@@ -247,7 +247,7 @@ Esto encaja en varias categorías de riesgo de IA a la vez: **ataque a la cadena
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Diez principales vulnerabilidades de machine learning de OWASP](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework): riesgos](https://saif.google/secure-ai-framework/risks)

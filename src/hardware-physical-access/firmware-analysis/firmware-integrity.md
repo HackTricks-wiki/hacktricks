@@ -134,7 +134,7 @@ Una vez que sea posible parchear el firmware, una forma compacta de acelerar el 
 - Probar payloads pequeños antes de grabarlos en flash
 - Recuperar de forma segura punteros a funciones, cadenas y tablas de descriptores
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Pwnd Blaster: Hackear tu PC usando el altavoz sin tocarlo nunca](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [kit de modificación de firmware](https://github.com/rampageX/firmware-mod-kit)

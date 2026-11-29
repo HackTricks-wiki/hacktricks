@@ -411,7 +411,7 @@ Las cadenas prácticas de esta página se comprobaron en un nodo local de Linux 
 
 El mismo nodo exponía `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` y `config.gz`, pero no exponía `uevent_helper`, variables EFI, entradas térmicas ni `sched_debug`. No se ejecutaron activadores destructivos del kernel. Esto confirma que las cadenas de root del host, `/var`, estado de Kubelet, sockets y consumidores del host son reproducibles, mientras que las técnicas con helpers de procfs/sysfs deben depender del kernel exacto, el modo de montaje, la ruta del payload y el activador.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Archivos y rutas locales utilizados por Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [El contenedor cilium-agent puede acceder al host mediante un mount `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

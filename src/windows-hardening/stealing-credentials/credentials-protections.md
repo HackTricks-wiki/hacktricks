@@ -189,7 +189,7 @@ Para obtener información más detallada, consulta la [documentación oficial](h
 | Schema Admins            | Schema Admins            | Schema Admins                                                                 | Schema Admins                |
 | Server Operators        | Server Operators        | Server Operators                                                              | Server Operators             |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [CreateProcessAsPPL – lanzador de procesos PPL minimalista](https://github.com/2x7EQ13/CreateProcessAsPPL)
 - [2] [Estructura STARTUPINFOEX (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-startupinfoexw)

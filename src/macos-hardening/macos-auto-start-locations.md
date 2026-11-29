@@ -2653,7 +2653,7 @@ Observación de solo lectura en macOS 26: existen `/Library/DirectoryServices/Pl
 - [https://github.com/cedowens/Persistent-Swift](https://github.com/cedowens/Persistent-Swift)
 - [https://github.com/D00MFist/PersistentJXA](https://github.com/D00MFist/PersistentJXA)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [2025, el año del infostealer](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Más allá de los LaunchAgents de siempre - 1 - archivos de inicio del shell](https://theevilbit.github.io/beyond/beyond_0001/)

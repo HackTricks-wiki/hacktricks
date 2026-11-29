@@ -383,7 +383,7 @@ No poder enumerar servicios no descarta el acceso a un **servicio conocido**. Se
 
 Si la ACL de un servicio concede a este grupo permisos para modificarlo e iniciarlo, apunta el servicio a un comando arbitrario, inícialo como `LocalSystem` y luego restaura el `binPath` original. Si el control del servicio está restringido, recurre a las técnicas de `Backup Operators` anteriores para copiar `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [ired.team – Cuentas privilegiadas y privilegios de token](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Abusar de SeLoadDriverPrivilege para escalar privilegios](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

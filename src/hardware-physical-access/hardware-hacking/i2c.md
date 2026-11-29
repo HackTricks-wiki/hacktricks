@@ -251,7 +251,7 @@ Una vez conocidos el frame válido más corto y la suma de comprobación, enumer
 
 Si una prueba bloquea el periférico, automatiza un caso aislado por arranque desde un controlador externo: conéctate por SSH, ejecuta el caso, guarda la solicitud/respuesta sin procesar y los tiempos, reinicia o corta y restablece la alimentación, espera a que se recuperen las comprobaciones de estado y continúa. Más adelante, trasladar el componente a un montaje controlado por microcontrolador puede proporcionar reinicios deterministas, control directo de alimentación y fuzzing más rápido.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Documentación de Bus Pirate — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — Especificación del bus I²C y manual del usuario](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

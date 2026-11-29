@@ -72,7 +72,7 @@ $request.Attributes.Add((New-Object "System.DirectoryServices.Protocols.Director
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Objetos dinámicos en Active Directory: la amenaza sigilosa](https://www.tenable.com/blog/active-directory-dynamic-objects-stealthy-threat)
 - [2] [Aventuras en el comportamiento, los informes y la explotación del grupo principal](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)

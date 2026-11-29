@@ -214,7 +214,7 @@ Para encontrar rutas de forma práctica, modelar entradas, enganchar funciones y
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [documentación de angr](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

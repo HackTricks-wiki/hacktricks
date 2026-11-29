@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath suele ser útil para realizar cálculos algebraicos, de retículas, RSA y de curvas elípticas.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Documentación de PyCryptodome - Instalación](https://www.pycryptodome.org/src/installation)
 - [2] [Documentación de SageMath - Guía de instalación](https://doc.sagemath.org/html/en/installation/)

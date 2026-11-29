@@ -32,7 +32,7 @@ En cualquier caso, Visual Studio no es la mejor herramienta para realizar un an√
 
 Debes **abrirlo** con **IDA** o **Radare** para inspeccionarlo en **profundidad**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Uso de Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

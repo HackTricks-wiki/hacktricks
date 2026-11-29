@@ -183,7 +183,7 @@ El abuso no consiste en que un enlace duro cambie los permisos. El abuso radica 
 - Supervisa `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` y los archivos SUID inesperados.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Revisa los archivos SUID con enlaces duros e investiga los wrappers SUID personalizados fuera de las rutas estándar del sistema.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [ld.so(8) — página del manual de Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — página del manual de Linux](https://man7.org/linux/man-pages/man1/strace.1.html)

@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME también puede escribir en el almacenamiento del dispositivo con `path=/sdcard/ram.lime`, pero esto modifica el almacenamiento del dispositivo y requiere suficiente espacio libre. Registra ese efecto secundario y calcula el hash de la imagen adquirida.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [NIST SP 800-101 Rev. 1 - Directrices para el análisis forense de dispositivos móviles](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Ataques Smudge en pantallas táctiles de smartphones](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

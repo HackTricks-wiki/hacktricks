@@ -206,7 +206,7 @@ Writeup de referencia (HTB Kryptos):
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Trail of Bits – Descuidos frente a artesanía en criptografía](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - Recomendación para modos de operación de cifrados de bloque](https://csrc.nist.gov/pubs/sp/800/38/a/final)

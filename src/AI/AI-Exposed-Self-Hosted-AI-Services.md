@@ -138,7 +138,7 @@ Comprueba si los payloads contienen texto de documentos, identificadores de usua
 
 La autenticación en estos servidores también puede llegar demasiado tarde. En el servidor FastAPI de Python de Chroma (de la versión 1.0.0 hasta, al menos, la 1.5.8; CVE-2026-45829), la ruta de creación de colecciones construía la función de embeddings proporcionada por el cliente antes de comprobar la autenticación. Una configuración que hacía referencia a un modelo de Hugging Face controlado por un atacante con `trust_remote_code: true` ejecutaba el código del atacante incluso cuando se rechazaba la solicitud. El frontend de Rust no se vio afectado.<sup>[[32]](#references)</sup> Cuando una solicitud incluya una configuración de modelo o plugin, pruébala sin credenciales y comprueba si se realiza una solicitud saliente al repositorio del modelo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Preguntas frecuentes de Ollama](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Documentación de la API de Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md)

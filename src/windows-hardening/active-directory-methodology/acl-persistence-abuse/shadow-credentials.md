@@ -61,7 +61,7 @@ ADWS puede transportar la escritura de key credentials cuando se filtra LDAP dir
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Shadow Credentials: Abuso de Key Trust Account Mapping para tomar el control de una cuenta](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker: herramienta para tomar el control de cuentas de AD mediante la manipulación de msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

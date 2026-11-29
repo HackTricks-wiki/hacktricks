@@ -75,7 +75,7 @@ Las propiedades de regresión más importantes son:<sup>[[1]](#references)[[2]](
 - Los intentos fallidos de otorgarse permisos a sí mismo no modifican la ACL ni habilitan llamadas privilegiadas posteriores.
 - Los cambios de modo no pueden cambiar silenciosamente qué representación considera autoritativa una comprobación de autorización.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [La divergencia de estado permite el acceso no autorizado (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [PR #2734 de Provenance: corregir las comprobaciones de suministro obsoletas](https://github.com/provenance-io/provenance/pull/2734)

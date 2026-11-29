@@ -1083,7 +1083,7 @@ Si quieres detectar tradecraft habitual de AD, **no te bases únicamente en arte
   - **Suplantación de tickets**: Usar claves **aes** para crear tickets ayuda a evadir la detección al evitar bajar de nivel a NTLM.
   - **Ataques DCSync**: Se recomienda ejecutarlos desde un equipo que no sea Domain Controller para evitar la detección de ATA, ya que ejecutarlos directamente desde un Domain Controller activará alertas.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Guía para atacar las relaciones de confianza de dominio](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Forjar relaciones de confianza para deception en Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

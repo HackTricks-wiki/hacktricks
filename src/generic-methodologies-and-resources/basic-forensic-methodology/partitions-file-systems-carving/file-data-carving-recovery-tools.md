@@ -187,7 +187,7 @@ Puedes usar la herramienta de línea de comandos de Linux **pdftotext** para con
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Notas de la versión 4.21 de Autopsy](https://github.com/sleuthkit/autopsy/releases/tag/autopsy-4.21.0)
 - [2] [README de bulk_extractor v2.1.1](https://github.com/simsong/bulk_extractor/blob/v2.1.1/README.md)

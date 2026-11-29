@@ -86,7 +86,7 @@ Las colmenas del Registro de Windows son una de las formas más rápidas de pasa
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Guía rápida de análisis forense del Registro de Windows 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [Análisis forense de dispositivos USB en Windows 10 y 11 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

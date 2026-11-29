@@ -281,7 +281,7 @@ Esto importa más allá de los ecosistemas de paquetes: la misma clase de ambig�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Guía de campo de análisis forense en CTF (blog de Mike, categoría CTF)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Parte 1 – Un dropper de varias etapas (anti-reversing de APK ZIP)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

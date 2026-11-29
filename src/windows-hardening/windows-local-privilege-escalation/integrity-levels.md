@@ -90,7 +90,7 @@ No todos los archivos y carpetas tienen una etiqueta de integridad mínima expl�
 
 Debido a estas restricciones, el enfoque más seguro consiste en **ejecutar cada proceso con el nivel de integridad más bajo que aún le permita realizar su trabajo previsto**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Microsoft Learn – Control de integridad obligatorio](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – Enumeración MANDATORY_LEVEL](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

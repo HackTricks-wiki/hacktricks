@@ -124,7 +124,7 @@ Los filtros de prompt y un mejor system prompt pueden aumentar el costo para el 
 
 Para consultar las fichas de agente A2A, los flujos de tareas y su superficie de ataque, revisa [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [OWASP Top 10 para aplicaciones agénticas de 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [La guía del hacker para atacar agentes de IA](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

@@ -19,7 +19,7 @@ En kernels afectados, un usuario sin privilegios puede abrir un archivo de contr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Aviso técnico de Qualys sobre CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Base de conocimientos sobre la vulnerabilidad CrackArmor de Ubuntu](https://ubuntu.com/security/vulnerabilities/crackarmor)

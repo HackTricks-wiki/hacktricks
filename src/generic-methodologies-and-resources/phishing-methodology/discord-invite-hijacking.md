@@ -57,7 +57,7 @@ Este enfoque evita las descargas directas de archivos y aprovecha elementos fami
 - Supervisa el estado de boost del servidor de Discord y las solicitudes de vanity URL.<sup>[[1]](#references)[[2]](#references)</sup>
 - Educa a los usuarios para que verifiquen la autenticidad del servidor y eviten ejecutar comandos pegados desde el portapapeles.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [De la confianza a la amenaza: invitaciones de Discord secuestradas utilizadas para la distribución de malware en varias etapas](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Enlace de invitación personalizado – Soporte de Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

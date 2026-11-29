@@ -259,7 +259,7 @@ Descarga las builds desde el sitio oficial o compila el código fuente publicado
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Notas de lanzamiento de Cheat Engine 7.5](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [Bridge frida-ceserver para objetivos remotos](https://github.com/gmh5225/frida-ceserver)

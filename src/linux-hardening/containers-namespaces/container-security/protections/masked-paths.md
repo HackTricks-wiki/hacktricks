@@ -118,7 +118,7 @@ Qué resulta interesante aquí:
 
 Las rutas enmascaradas suelen estar presentes de forma predeterminada. El principal problema operativo no es su ausencia en el runtime, sino quitarlas deliberadamente o usar montajes bind del host que anulan la protección.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Open Container Initiative - Configuración de contenedores Linux: rutas enmascaradas](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Documentación de Podman - opciones de seguridad de `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

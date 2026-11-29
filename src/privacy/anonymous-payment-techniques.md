@@ -659,7 +659,7 @@ La denegación de un pago, una revisión de compliance o la desconexión de un w
 6. Probar backup/recovery y divulgación de auditoría deliberada.
 7. Mantener exactos, pero con acceso controlado, los registros requeridos de origen, propiedad, impuestos, sanciones y engagement.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [EMVCo — Tokenización de pagos](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Observaciones sobre la recopilación de datos por grandes plataformas de pago](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

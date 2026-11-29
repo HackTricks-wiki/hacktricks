@@ -123,7 +123,7 @@ Al auditar redes zero-copy, no limites la búsqueda a los helpers que copian o m
 
 Una solución robusta debe cubrir todas las rutas por las que el skb puede sobrevivir, incluida la continuación de acciones y la recirculación, y debe tener en cuenta que los clones comparten `skb_shinfo()`. En el lado del consumidor, un fallo de autenticación no revierte las escrituras de texto plano que ya haya realizado una transformación AEAD in-place, por lo que las comprobaciones de almacenamiento ajeno deben realizarse antes de iniciar el descifrado.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Serie de correcciones de Doyensec en netdev: net: no elimines los marcadores de frag de zerocopy de un skb reenviado](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: la eliminación de marcadores de skb reenviados en Open vSwitch permite un LPE determinista en la caché de páginas ESP](https://blog.doyensec.com/2026/09/17/ovs.html)

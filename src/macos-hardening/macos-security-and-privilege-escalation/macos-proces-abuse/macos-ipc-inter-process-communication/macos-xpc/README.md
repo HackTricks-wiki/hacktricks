@@ -599,7 +599,7 @@ Se puede obtener información sobre servicios remotos con la CLI `/usr/libexec/r
 La comunicación entre bridgeOS y el host se realiza a través de una interfaz IPv6 dedicada. `MultiverseSupport.framework` establece sockets cuyos descriptores de archivo se utilizan para la comunicación.\
 Es posible encontrar estas comunicaciones con `netstat`, `nettop` o la alternativa de código abierto `netbottom`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Archivo de Apple Developer — Creación de servicios XPC](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

@@ -296,7 +296,7 @@ La telemetría reciente de Red Canary muestra que el indicador estable **no es u
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Soluciona el clic: cómo prevenir el vector de ataque ClickFix](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [PoC de Pastejacking – GitHub](https://github.com/dxa4481/Pastejacking)

@@ -87,7 +87,7 @@ La señal más sólida es el desacuerdo entre capas, no un único nombre de arch
 4. Callbacks de objetos/registro/procesos/imágenes, instancias de minifiltros y hooks cuyas direcciones no pertenezcan a un controlador enumerado normalmente.
 5. Diferencias entre inventarios de procesos, módulos, callbacks y redes basados en listas y los basados en análisis.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Kaspersky Securelist: HoneyMyte mejora CoolClient con un rootkit firmado para el kernel de Windows](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [README de LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/README.md)
