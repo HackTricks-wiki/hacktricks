@@ -4,7 +4,7 @@
 
 ## Automator Actions & Workflows
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>Informacje podstawowe
 
 **Automator** to wizualne narzędzie macOS do automatyzacji. Wykonuje **workflows** (bundle `.workflow`) złożone z **actions** (bundle `.action`). Automator obsługuje również integrację z **Folder Actions**, **Quick Actions** i **Shortcuts**. We współczesnym macOS workflows można także **importować do Shortcuts**, dlatego ta sama złośliwa logika może pojawić się jako Finder Quick Action, user service w `~/Library/Services/` lub shortcut korzystający ze starszych Automator actions.
 
