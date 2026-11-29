@@ -70,7 +70,7 @@ Class methods को **plus sign** (+) से define किया जाता �
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>गुण पढ़ने और सेट करने की विधियाँ
 
 **properties** को **set** और **get** करने के लिए, आप इसे **dot notation** से या ऐसे कर सकते हैं जैसे आप **method** को **call** कर रहे हों:
 ```objectivec
@@ -91,7 +91,7 @@ _numberOfWheels = +10000;
 NSLog(@"Number of wheels: %i", self.numberOfLeaves);
 }
 ```
-### Protocols
+### <span class="translation-source-anchor" id="protocols"></span>प्रोटोकॉल
 
 Protocols, methods declarations (बिना properties) का एक set होते हैं। जो class किसी protocol को implement करती है, वह उसमें declare किए गए methods को implement करती है।
 
