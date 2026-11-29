@@ -93,7 +93,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: b38e9e198bf1317d97719e1fe1201a4b785216ee
+  SHARED_TRANSLATOR_REF: 0091f39d536e980b2d960280a6510adc2c48d373
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -120,7 +120,7 @@ jobs:
           python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 regex==2026.11.25
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           workdir=$(mktemp -d)
-          for script in translator translation_backlog translation_quality \
+          for script in translator translation_backlog translation_quality compare_and_fix_refs \
               test_translator_directives test_translator_batch test_translator_code_blocks test_translator_tokenizers \
               test_translation_backlog audit_translation_editions test_translation_editions; do
             wget -O "$workdir/$script.py" "$shared_url/$script.py"
@@ -370,7 +370,7 @@ jobs:
         if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         run: python /tmp/get_and_save_refs.py
 
-      - name: Download language branch and update refs
+      - name: Download language branch and identify reference mismatches
         shell: bash
         run: |
           set -euo pipefail
@@ -381,14 +381,7 @@ jobs:
           if [[ "$NAVIGATION_ONLY" == true || "$STATIC_ONLY" == true ]]; then
             exit 0
           fi
-          python /tmp/compare_and_fix_refs.py --files-unmatched-paths /tmp/ref-mismatches.txt
-          # Separate the CSV emitted by the refs helper from any manual paths.
-          printf '\n' >> /tmp/ref-mismatches.txt
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Fix unmatched refs"
-            bash /tmp/push_branch_with_retry.sh "$BRANCH"
-          fi
+          python /tmp/compare_and_fix_refs.py --report-only --files-unmatched-paths /tmp/ref-mismatches.txt
 
       - name: Translate and verify pending pages
         if: ${{ !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
