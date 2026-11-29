@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 Jeśli `systemextensionsctl list` pokazuje sensor jako **`[activated enabled]`**, jest to zwykle najszybszy wskaźnik, że rozszerzenie faktycznie działa. W **macOS 15 Sequoia i nowszych** MDM może również oznaczyć określone rozszerzenia bezpieczeństwa jako **niemożliwe do usunięcia z UI**, więc założenie, że można je „wyłączyć w Ustawieniach systemowych”, nie jest już bezpieczne. Szczegóły wewnętrzne znajdziesz tutaj: [macOS System Extensions](mac-os-architecture/macos-system-extensions.md).
