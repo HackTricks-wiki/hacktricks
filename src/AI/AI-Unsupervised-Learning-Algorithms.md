@@ -63,7 +63,7 @@ for idx, center in enumerate(kmeans.cluster_centers_):
 Trong ví dụ này, K-Means sẽ tìm 4 cụm. Cụm tấn công nhỏ (có thời lượng cao bất thường, khoảng 200) sẽ lý tưởng nhất là tạo thành một cụm riêng do nằm cách xa các cụm bình thường. Chúng ta in kích thước và tâm của các cụm để diễn giải kết quả. Trong tình huống thực tế, có thể gắn nhãn cụm có ít điểm là các bất thường tiềm ẩn hoặc kiểm tra các điểm trong cụm để tìm hoạt động độc hại.
 </details>
 
-### Hierarchical Clustering
+### <span class="translation-source-anchor" id="hierarchical-clustering"></span>Phân cụm phân cấp
 
 Phân cụm phân cấp xây dựng một hệ thống phân cấp các cụm bằng cách tiếp cận từ dưới lên (agglomerative) hoặc từ trên xuống (divisive):
 
@@ -77,12 +77,12 @@ Phân cụm phân cấp tạo ra dendrogram, một cấu trúc dạng cây thể
 > [!TIP]
 > *Các trường hợp sử dụng trong an ninh mạng:* Phân cụm phân cấp có thể sắp xếp các sự kiện hoặc thực thể thành một cây để phát hiện các mối quan hệ. Ví dụ, trong phân tích malware, phân cụm agglomerative có thể nhóm các mẫu dựa trên độ tương đồng về hành vi, qua đó làm lộ ra hệ thống phân cấp của các họ và biến thể malware. Trong an ninh mạng, người ta có thể phân cụm các luồng lưu lượng IP rồi dùng dendrogram để xem các nhóm con của lưu lượng (ví dụ: theo giao thức, rồi theo hành vi). Vì không cần chọn trước K, phương pháp này hữu ích khi khám phá dữ liệu mới mà chưa biết số lượng danh mục tấn công.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations"></span>Giả định và hạn chế
 
 Phân cụm phân cấp không giả định một hình dạng cụm cụ thể và có thể phát hiện các cụm lồng nhau. Phương pháp này hữu ích để khám phá hệ thống phân loại hoặc mối quan hệ giữa các nhóm (ví dụ: nhóm malware theo các nhóm nhỏ trong cùng một họ). Phương pháp này có tính xác định (không gặp vấn đề khởi tạo ngẫu nhiên). Một ưu điểm quan trọng là dendrogram, giúp cung cấp thông tin về cấu trúc phân cụm của dữ liệu ở mọi mức độ — các nhà phân tích an ninh có thể chọn ngưỡng cắt thích hợp để xác định các cụm có ý nghĩa. Tuy nhiên, phương pháp này tốn nhiều tài nguyên tính toán (thường có độ phức tạp thời gian $O(n^2)$ hoặc cao hơn với các cách triển khai đơn giản) và không khả thi với các tập dữ liệu rất lớn. Đây cũng là một quy trình tham lam — khi đã thực hiện thao tác gộp hoặc chia, không thể hoàn tác, nên có thể dẫn đến các cụm chưa tối ưu nếu mắc sai lầm ở bước đầu. Các điểm ngoại lệ cũng có thể ảnh hưởng đến một số chiến lược liên kết (single-link có thể gây ra hiệu ứng “chaining”, trong đó các cụm được nối với nhau thông qua các điểm ngoại lệ).
 
 <details>
-<summary>Example -- Agglomerative Clustering of Events
+<summary>Ví dụ -- Phân cụm kết tụ các sự kiện
 </summary>
 
 Chúng ta sẽ dùng lại dữ liệu tổng hợp từ ví dụ K-Means (3 cụm bình thường + 1 cụm tấn công) và áp dụng phân cụm agglomerative. Sau đó, chúng ta minh họa cách tạo dendrogram và nhãn cụm.
@@ -160,7 +160,7 @@ Trong đoạn mã này, chúng ta đã tinh chỉnh `eps` và `min_samples` cho 
 
 </details>
 
-### Principal Component Analysis (PCA)
+### <span class="translation-source-anchor" id="principal-component-analysis-pca"></span>Phân tích thành phần chính (PCA)
 
 PCA là kỹ thuật **giảm chiều dữ liệu**, tìm một tập hợp trục trực giao mới (các thành phần chính) giúp nắm bắt phương sai lớn nhất trong dữ liệu. Nói đơn giản, PCA xoay và chiếu dữ liệu lên một hệ tọa độ mới sao cho thành phần chính thứ nhất (PC1) giải thích phương sai lớn nhất có thể, thành phần chính thứ hai (PC2) giải thích phương sai lớn nhất trong không gian trực giao với PC1, v.v. Về mặt toán học, PCA tính các eigenvector của ma trận hiệp phương sai của dữ liệu — các eigenvector này là hướng của các thành phần chính, còn eigenvalue tương ứng cho biết lượng phương sai được giải thích. PCA thường được dùng để trích xuất đặc trưng, trực quan hóa và giảm nhiễu.
 
@@ -237,7 +237,7 @@ print("First 5 data points in PCA space:\n", data_2d[:5])
 </details>
 
 
-### Gaussian Mixture Models (GMM)
+### <span class="translation-source-anchor" id="gaussian-mixture-models-gmm"></span>Mô hình hỗn hợp Gauss (GMM)
 
 Gaussian Mixture Model giả định rằng dữ liệu được tạo ra từ hỗn hợp gồm **một số phân phối Gaussian (normal) với các tham số chưa biết**. Về bản chất, đây là một mô hình phân cụm xác suất: mô hình cố gắng gán mềm mỗi điểm vào một trong K thành phần Gaussian. Mỗi thành phần Gaussian k có một vector trung bình (μ_k), ma trận hiệp phương sai (Σ_k) và trọng số hỗn hợp (π_k), biểu thị mức độ phổ biến của cụm đó. Khác với K-Means, vốn thực hiện gán “cứng”, GMM cung cấp cho mỗi điểm xác suất thuộc về từng cụm.
 
@@ -335,7 +335,7 @@ print("Number of anomalies detected:", np.sum(preds == -1))
 print("Example anomaly scores (lower means more anomalous):", anomaly_scores[:5])
 ```
 
-Trong đoạn code này, chúng ta khởi tạo `IsolationForest` với 100 cây và đặt `contamination=0.15` (nghĩa là dự kiến khoảng 15% là anomaly; model sẽ đặt ngưỡng điểm sao cho khoảng 15% điểm bị đánh dấu). Chúng ta fit model trên `X_test_if`, chứa cả điểm bình thường lẫn điểm tấn công (lưu ý: thông thường bạn sẽ fit model trên dữ liệu huấn luyện rồi dùng `predict` trên dữ liệu mới, nhưng ở đây để minh họa, chúng ta fit và predict trên cùng một tập nhằm quan sát trực tiếp kết quả).
+Trong đoạn code này, chúng ta khởi tạo `IsolationForest` với 100 cây và đặt `contamination=0.15` (nghĩa là dự kiến khoảng 15% là anomaly; model sẽ đặt ngưỡng điểm sao cho khoảng 15% điểm bị đánh dấu). Chúng ta fit model trên `X_test_if`, chứa cả điểm bình thường lẫn điểm tấn công (lưu ý: thông thường bạn sẽ fit model trên dữ liệu huấn luyện rồi dùng predict trên dữ liệu mới, nhưng ở đây để minh họa, chúng ta fit và predict trên cùng một tập nhằm quan sát trực tiếp kết quả).
 
 Kết quả hiển thị các nhãn dự đoán cho 20 điểm đầu tiên (trong đó -1 biểu thị anomaly). Chúng ta cũng in tổng số anomaly được phát hiện và một số điểm anomaly mẫu. Dự kiến khoảng 18 trong số 120 điểm sẽ được gán nhãn -1 (vì contamination được đặt là 15%). Nếu 20 mẫu tấn công thực sự là những điểm khác biệt nhất, phần lớn chúng sẽ xuất hiện trong các dự đoán -1 đó. Điểm anomaly (hàm decision của Isolation Forest) cao hơn đối với các điểm bình thường và thấp hơn (âm hơn) đối với anomaly – chúng ta in một vài giá trị để quan sát mức độ phân tách. Trong thực tế, người ta có thể sắp xếp dữ liệu theo điểm số để xem các điểm ngoại lai nổi bật nhất và điều tra chúng. Vì vậy, Isolation Forest cung cấp một cách hiệu quả để sàng lọc lượng lớn dữ liệu bảo mật chưa gán nhãn và chọn ra những trường hợp bất thường nhất để con người phân tích hoặc tiếp tục kiểm tra tự động.
 </details>
@@ -451,7 +451,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-Ở đây, chúng ta kết hợp dataset chuẩn 4D trước đó với một vài outlier cực đoan (một feature (“duration”) của các outlier được đặt ở mức rất cao, v.v. để mô phỏng một mẫu bất thường). Chúng ta chạy t-SNE với perplexity điển hình là 30. Dữ liệu đầu ra `data_2d` có shape (1505, 2). Trong văn bản này, chúng ta sẽ không vẽ biểu đồ, nhưng nếu có, ta kỳ vọng sẽ thấy khoảng ba cụm chặt chẽ tương ứng với 3 cụm chuẩn và 5 outlier xuất hiện thành các điểm riêng lẻ, nằm cách xa những cụm đó. Trong quy trình làm việc tương tác, ta có thể tô màu các điểm theo nhãn của chúng (bình thường hoặc thuộc cụm nào, so với anomaly) để xác minh cấu trúc này. Ngay cả khi không có nhãn, nhà phân tích có thể nhận thấy 5 điểm đó nằm trong vùng trống trên biểu đồ 2D và đánh dấu chúng. Điều này cho thấy t-SNE có thể hỗ trợ mạnh mẽ cho việc phát hiện anomaly bằng trực quan hóa và kiểm tra cụm trong dữ liệu an ninh mạng, bổ trợ cho các thuật toán tự động ở trên.
+Ở đây, chúng ta kết hợp dataset chuẩn 4D trước đó với một vài outlier cực đoan (một feature (“duration”) của các outlier được đặt ở mức rất cao, v.v. để mô phỏng một mẫu bất thường). Chúng ta chạy t-SNE với perplexity điển hình là 30. Dữ liệu đầu ra data_2d có shape (1505, 2). Trong văn bản này, chúng ta sẽ không vẽ biểu đồ, nhưng nếu có, ta kỳ vọng sẽ thấy khoảng ba cụm chặt chẽ tương ứng với 3 cụm chuẩn và 5 outlier xuất hiện thành các điểm riêng lẻ, nằm cách xa những cụm đó. Trong quy trình làm việc tương tác, ta có thể tô màu các điểm theo nhãn của chúng (bình thường hoặc thuộc cụm nào, so với anomaly) để xác minh cấu trúc này. Ngay cả khi không có nhãn, nhà phân tích có thể nhận thấy 5 điểm đó nằm trong vùng trống trên biểu đồ 2D và đánh dấu chúng. Điều này cho thấy t-SNE có thể hỗ trợ mạnh mẽ cho việc phát hiện anomaly bằng trực quan hóa và kiểm tra cụm trong dữ liệu an ninh mạng, bổ trợ cho các thuật toán tự động ở trên.
 
 </details>
 
