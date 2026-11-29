@@ -157,7 +157,7 @@ Windows XPおよびWindows 7のMTPワークフローについて記録された�
 
 Vista以降では、デバイスのインストール状況を調べるために`C:\Windows\inf\setupapi.dev.log`を確認してください。セクションヘッダーには`Section start`のタイムスタンプが含まれます。これらはセットアップ処理を記録したものであり、正確な物理的挿入時刻として扱うのではなく、他の接続証拠と照合してください。<sup>[[17]](#references)</sup>
 
-![レジストリ情報 - setupapi: USB接続がいつ行われたかのタイムスタンプを確認するには、ファイルC: Windows inf setupapi.dev.logを調べてください（Section startを検索）](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![レジストリ情報 - setupapi: USB接続がいつ行われたかのタイムスタンプを確認するには、ファイルC: Windows inf setupapi.dev.logを調べてください（Section startを検索）](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
@@ -383,7 +383,7 @@ Service Control Managerのデータベースは`SYSTEM\CurrentControlSet\Service
 
 ### **Windows Store**
 
-インストール済みのWindows Storeアプリケーションは、データベース**`StateRepository-Machine.srd`**などを含む`\ProgramData\Microsoft\Windows\AppRepository\`に記録されている場合があります。スキーマとパスはWindowsのリリースによって異なります。<sup>[[71]](#references)</sup>
+インストール済みのWindows Storeアプリケーションは、データベース **`StateRepository-Machine.srd`** などを含む`\ProgramData\Microsoft\Windows\AppRepository\`に記録されている場合があります。スキーマとパスはWindowsのリリースによって異なります。<sup>[[71]](#references)</sup>
 
 データベースには、アプリケーション識別子、パッケージ番号、表示名が含まれる場合があります。識別子に欠番があることだけでは、アプリケーションがアンインストールされた証拠にはなりません。パッケージとレジストリの状態を照合してください。
 
@@ -401,7 +401,7 @@ Service Control Managerのデータベースは`SYSTEM\CurrentControlSet\Service
 
 Windows Vistaより前のイベントログは、通常`C:\Windows\System32\config`以下のレガシーなバイナリ形式を使用していました。Vista以降ではWindows Event Log形式が使用され、通常は`C:\Windows\System32\winevt\Logs`以下に`.evtx`ファイルとして保存され、イベントデータはXMLとして表示されます。<sup>[[46]](#references)[[47]](#references)</sup>
 
-SYSTEMレジストリには、**`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`**以下にチャネル構成が保存されており、設定されたファイルパスや保持設定などが含まれます。<sup>[[47]](#references)</sup>
+SYSTEMレジストリには、**`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`** 以下にチャネル構成が保存されており、設定されたファイルパスや保持設定などが含まれます。<sup>[[47]](#references)</sup>
 
 Windows Event Viewer（**`eventvwr.msc`**）や、[**Event Log Explorer**](https://eventlogxp.com)、[**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md)などのツールで表示できます。<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
 
