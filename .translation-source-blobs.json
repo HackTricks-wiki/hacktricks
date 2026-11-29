@@ -26,6 +26,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md": "4ce27aee677825b5a10c5352a30b438800a92477",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md": "20f6aeb057b7dfc3e2e199b66208e02d5478d632",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md": "dfaa7402e1ff3d8e60452bcf9d6f164f01c1d108",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/mach-o-entitlements-and-ipsw-indexing.md": "15cb3884eda98b67d23eedbbeedeb41b3ddc7a67",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/video-and-audio-file-analysis.md": "95328d9a45c53465659608b507c5d51764a0635c",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "966260eef12bb4727f5643256e8a0f98e1106876",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md": "1ffdcab4d689f0f1d96a92a068d6cd48ffe83268",
