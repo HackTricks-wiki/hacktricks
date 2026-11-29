@@ -9,9 +9,9 @@ Konfiguracja prywatności nie jest ukończona w momencie nawiązania połączeni
 Użyj trzech ról, najlepiej w oddzielnych dostawcach/sieciach:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Zarejestruj przed każdym testem:
@@ -51,7 +51,7 @@ Ustaw URL kontrolowanego endpointu, a następnie wyślij żądanie do unikalnej,
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Użyj domeny kontrolowanej przez testera, uwierzytelnionego TLS oraz niewrażliwego tokenu w ścieżce. Sprawdź log serwera pod kątem:
 
