@@ -157,7 +157,7 @@ Ese estudio observó copias en `%LOCALAPPDATA%\Temp\WPDNSE\{FolderGUID}`; en sus
 
 En Vista y versiones posteriores, inspecciona `C:\Windows\inf\setupapi.dev.log` para encontrar actividad de instalación de dispositivos. Los encabezados de sección incluyen marcas de tiempo `Section start`; documentan el procesamiento de la instalación y deben correlacionarse con otras pruebas de conexión, en lugar de tratarse como la hora exacta de la conexión física.<sup>[[17]](#references)</sup>
 
-![Información del registro - setupapi: Consulta el archivo C: Windows inf setupapi.dev.log para obtener las marcas de tiempo de cuándo se produjo la conexión USB (busca Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Información del registro - setupapi: Consulta el archivo C: Windows inf setupapi.dev.log para obtener las marcas de tiempo de cuándo se produjo la conexión USB (busca Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
