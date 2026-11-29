@@ -8,7 +8,7 @@
 > <summary>HackTricks'i Destekleyin</summary>
 >
 > - [**Abonelik planlarına**](https://github.com/sponsors/carlospolop) göz atın!
-> - 💬 [**Discord grubuna**](https://discord.gg/hRep4RUj7f) ve [**telegram grubuna**](https://t.me/peass) **katılın**, X/Twitter'da [**@hacktricks_live**](https://twitter.com/hacktricks_live) hesabını **takip edin** ya da [**LinkedIn sayfasına**](https://www.linkedin.com/company/hacktricks/) ve [**YouTube kanalına**](https://www.youtube.com/@hacktricks_LIVE) göz atın.
+> - 💬 [**Discord grubuna**](https://discord.gg/hRep4RUj7f) ve [**telegram grubuna**](https://t.me/peass) **katılın**, **X/Twitter**'da [**@hacktricks_live**](https://twitter.com/hacktricks_live) hesabını **takip edin** ya da [**LinkedIn sayfasına**](https://www.linkedin.com/company/hacktricks/) ve [**YouTube kanalına**](https://www.youtube.com/@hacktricks_LIVE) göz atın.
 > - [**HackTricks**](https://github.com/carlospolop/hacktricks) ve [**HackTricks Cloud**](https://github.com/carlospolop/hacktricks-cloud) GitHub depolarına PR göndererek hacking ipuçlarını **paylaşın**.
 >
 > </details>
