@@ -1,4 +1,4 @@
-# LLM Training - Data Preparation
+# <span class="translation-source-anchor" id="llm-training---data-preparation"></span>LLMのトレーニング - データ準備
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -6,103 +6,103 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-まず、知っておくべき基本概念について、この投稿を読んでください:
+知っておくべき基本概念を学ぶため、まずはこの投稿を読むことをおすすめします:
 
 
 {{#ref}}
 0.-basic-llm-concepts.md
 {{#endref}}
 
-## 1. Tokenization
+## <span class="translation-source-anchor" id="1-tokenization"></span>1. トークン化
 
 > [!TIP]
-> このフェーズの目的は、**入力をトークンに分割し、それらをトークン ID にマッピングすること**です。
+> このフェーズの目標は、**入力をトークンに分割し、それらをトークンIDに対応付けること**です。
 
 
 {{#ref}}
 1.-tokenizing.md
 {{#endref}}
 
-## 2. Data Sampling
+## <span class="translation-source-anchor" id="2-data-sampling"></span>2. データのサンプリング
 
 > [!TIP]
-> このフェーズの目的は、選択したコンテキスト長の学習シーケンスと、それに対応するシフトされた予測対象を準備することです。
+> このフェーズの目標は、選択したコンテキスト長のトレーニングシーケンスと、それに対応するシフトされた予測ターゲットを用意することです。
 
 
 {{#ref}}
 2.-data-sampling.md
 {{#endref}}
 
-## 3. Token Embeddings
+## <span class="translation-source-anchor" id="3-token-embeddings"></span>3. トークン埋め込み
 
 > [!TIP]
-> この第 3 フェーズの目的は非常に単純です。**語彙内の各トークンに、モデルの学習に使用する目的の次元数のベクトルを割り当てます。** 語彙内の各単語は、X 次元の空間上の点になります。\
-> なお、最初は空間内の各単語の位置は「ランダムに」初期化され、これらの位置は学習可能なパラメータです（学習中に改善されます）。
+> この第3フェーズの目標は非常にシンプルです。**語彙内の各トークンに、モデルをトレーニングするための、指定された次元数のベクトルを割り当てます。** 語彙内の各単語は、X次元空間内の一点になります。\
+> 最初は、空間内の各単語の位置は単に「ランダムに」初期化されており、これらの位置は学習可能なパラメーターです（トレーニング中に改善されます）。
 >
-> さらに、token embedding の際には、**別の embedding layer が作成されます**。これは、この場合、**学習用の文中における単語の絶対位置**を表します。これにより、文中の異なる位置にある単語は、異なる表現を持つことになります。
+> さらに、トークン埋め込みでは、（この場合）**トレーニング文における単語の絶対位置**を表す**別の埋め込みレイヤーが作成されます**。これにより、文中の異なる位置にある単語は、それぞれ異なる表現になります。
 
 
 {{#ref}}
 3.-token-embeddings.md
 {{#endref}}
 
-## 4. Attention Mechanisms
+## <span class="translation-source-anchor" id="4-attention-mechanisms"></span>4. アテンション機構
 
 > [!TIP]
-> この第 4 フェーズの目的は非常に単純です。**いくつかの attention mechanisms を適用します**。これらは、**LLM の学習に使用されている現在の文において、語彙内の単語とその隣接する単語との関係を捉える**、多数の**反復レイヤー**になります。\
-> これには多数のレイヤーが使用されるため、多くの学習可能なパラメータがこの情報を捉えることになります。
+> この第4フェーズの目標は非常にシンプルです。**いくつかのアテンション機構を適用します**。これらは、**LLMのトレーニングに使われている現在の文において、語彙内の単語とその近傍の単語との関係を捉える**、多数の**反復レイヤー**になります。\
+> このために多くのレイヤーが使われ、その情報を捉えるために多数の学習可能なパラメーターが使われます。
 
 
 {{#ref}}
 4.-attention-mechanisms.md
 {{#endref}}
 
-## 5. LLM Architecture
+## <span class="translation-source-anchor" id="5-llm-architecture"></span>5. LLMアーキテクチャ
 
 > [!TIP]
-> この第 5 フェーズの目的は非常に単純です。**完全な LLM の architecture を構築します**。すべてを組み合わせ、すべてのレイヤーを適用し、テキストを生成したり、テキストを ID に変換したり、その逆を行ったりするためのすべての関数を作成します。
+> この第5フェーズの目標は非常にシンプルです。**LLM全体のアーキテクチャを構築します**。すべてを組み合わせ、すべてのレイヤーを適用し、テキストを生成したり、テキストをIDに変換したり、その逆を行ったりするためのすべての関数を作成します。
 >
-> この architecture は、学習と、学習後のテキスト予測の両方に使用されます。
+> このアーキテクチャは、トレーニングと、トレーニング後のテキスト予測の両方に使われます。
 
 
 {{#ref}}
 5.-llm-architecture.md
 {{#endref}}
 
-## 6. Pre-training & Loading models
+## <span class="translation-source-anchor" id="6-pre-training--loading-models"></span>6. 事前トレーニングとモデルの読み込み
 
 > [!TIP]
-> この第 6 フェーズの目的は非常に単純です。**モデルをゼロから学習させます**。そのために、前述の LLM architecture を使用し、定義した loss functions と optimizer によってモデルのすべてのパラメータを学習させるため、データセットを反復処理します。
+> この第6フェーズの目標は非常にシンプルです。**モデルをゼロからトレーニングします**。そのために、前述のLLMアーキテクチャを使い、定義した損失関数とオプティマイザーを用いてデータセットを繰り返し処理し、モデルのすべてのパラメーターをトレーニングします。
 
 
 {{#ref}}
 6.-pre-training-and-loading-models.md
 {{#endref}}
 
-## 7.0. LoRA Improvements in fine-tuning
+## <span class="translation-source-anchor" id="70-lora-improvements-in-fine-tuning"></span>7.0. ファインチューニングにおけるLoRAの改善
 
 > [!TIP]
-> LoRA は、pretrained model の fine-tuning に必要な学習可能なパラメータ数と optimizer state を大幅に削減します。
+> LoRAは、事前トレーニング済みモデルをファインチューニングするために必要な学習可能なパラメーターとオプティマイザーの状態の数を大幅に削減します。
 
 
 {{#ref}}
 7.0.-lora-improvements-in-fine-tuning.md
 {{#endref}}
 
-## 7.1. Fine-Tuning for Classification
+## <span class="translation-source-anchor" id="71-fine-tuning-for-classification"></span>7.1. 分類のためのファインチューニング
 
 > [!TIP]
-> このセクションの目的は、すでに pre-trained model となっているモデルを fine-tuning し、新しいテキストを生成するのではなく、LLM が**与えられたテキストが各カテゴリーに分類される確率**（テキストが spam であるかどうかなど）を選択して示す方法を説明することです。
+> このセクションの目標は、すでに事前トレーニング済みのモデルをファインチューニングして、新しいテキストを生成するのではなく、LLMが**与えられたテキストが各カテゴリに分類される確率**（テキストがスパムかどうかなど）を示す方法を説明することです。
 
 
 {{#ref}}
 7.1.-fine-tuning-for-classification.md
 {{#endref}}
 
-## 7.2. Fine-Tuning to follow instructions
+## <span class="translation-source-anchor" id="72-fine-tuning-to-follow-instructions"></span>7.2. 指示に従うためのファインチューニング
 
 > [!TIP]
-> このセクションの目的は、単にテキストを生成するのではなく、**指示に従うように、すでに pre-trained model となっているモデルを fine-tuning する**方法を説明することです。たとえば、chat bot としてタスクに応答する場合などです。
+> このセクションの目標は、単にテキストを生成するのではなく、たとえばチャットボットとしてタスクに応答するなど、**指示に従うように、すでに事前トレーニング済みのモデルをファインチューニングする**方法を説明することです。
 
 
 {{#ref}}

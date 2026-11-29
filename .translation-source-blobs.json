@@ -4,11 +4,13 @@
   "sources": {
     "src/AI/AI-llm-architecture/0.-basic-llm-concepts.md": "80059ca22e10d8c8ee1687e00813d66245aa7eb6",
     "src/AI/AI-llm-architecture/1.-tokenizing.md": "49dbc1169c27dc906add67d38d10727a5b3e93e0",
+    "src/AI/AI-llm-architecture/3.-token-embeddings.md": "6476ede4347828e05648a870a28155e5b4e5f9eb",
     "src/AI/AI-llm-architecture/4.-attention-mechanisms.md": "36cca082861f6e33c92276c1c555849223746691",
     "src/AI/AI-llm-architecture/5.-llm-architecture.md": "ac783f8d47d07bb7d1459c8af559d23615c92872",
     "src/AI/AI-llm-architecture/6.-pre-training-and-loading-models.md": "1edd096a54d62999f3e0d2caff97e60746491d9d",
     "src/AI/AI-llm-architecture/7.0.-lora-improvements-in-fine-tuning.md": "33a0c992846d269be2d7ccf1ebda685ac6d4ba08",
     "src/AI/AI-llm-architecture/7.1.-fine-tuning-for-classification.md": "b4a9dfac9b4b324e229952dbd0b1ea0e79c63ebb",
+    "src/AI/AI-llm-architecture/README.md": "956becdc37915db37ad83c6f640a58cb9d8c73f9",
     "src/SUMMARY.md": "219cf0ae52c687cc4909903d6830b986d430ced5"
   }
 }
