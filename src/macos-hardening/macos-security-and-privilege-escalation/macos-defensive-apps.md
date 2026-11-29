@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 如果 `systemextensionsctl list` 显示某个 sensor 为 **`[activated enabled]`**，这通常是确认该 extension 实际处于运行状态的最快指标。在 **macOS 15 Sequoia 及更高版本**中，MDM 还可以将特定的 security extensions 标记为**无法从 UI 移除**，因此“从 System Settings 中禁用它”不再是一个安全假设。有关内部机制，请参阅 [macOS System Extensions](mac-os-architecture/macos-system-extensions.md)。
