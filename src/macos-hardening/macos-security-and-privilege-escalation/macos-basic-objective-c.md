@@ -70,7 +70,7 @@ Klasmetodes word met die **plusteken** (+) gedefinieer, nie die koppelteken (-) 
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Lees- en skryfmetodes vir eienskappe
 
 Om eienskappe te **set** & **get**, kan jy dit met **dot notation** doen of asof jy ’n **method** **call**:
 ```objectivec
