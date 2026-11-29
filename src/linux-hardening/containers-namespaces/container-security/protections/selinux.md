@@ -145,7 +145,7 @@ cat /proc/self/attr/current             # Current process security context
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| 运行时／平台 | 默认状态 | 默认行为 | 常见的削弱防护的手动配置 |
 | --- | --- | --- | --- |
 | Docker Engine | 取决于主机 | 在启用 SELinux 的主机上可使用 SELinux separation，但具体行为取决于主机和 daemon 配置 | `--security-opt label=disable`、对 bind mounts 进行宽泛 relabeling、`--privileged` |
 | Podman | 在启用 SELinux 的主机上通常启用 | 在 SELinux 系统上，除非被禁用，否则 SELinux separation 是 Podman 的正常组成部分 | `--security-opt label=disable`、`containers.conf` 中的 `label=false`、`--privileged` |
@@ -161,10 +161,10 @@ Kubernetes 1.37 将 `SELinuxMount` 设为 stable，并默认启用。对于符�
 一个 mount 只能携带一个这样的 context。因此，在默认的 `MountOption` 行为下，使用同一节点上同一符合条件的 volume、但具有**不同 SELinux labels**的 Pod 将无法再共存：其中一个 Pod 会因 `conflicting SELinux labels of volume` 错误停留在 `ContainerCreating` 状态。应将其同时视为可用性问题，以及 workload 隐式跨 MCS boundaries 共享 storage 的有用迹象。如果这种共享是有意的——例如，一个 privileged `spc_t` Pod 与一个 confined Pod 使用同一 volume——则针对单个 Pod 的兼容性 escape hatch 是 `seLinuxChangePolicy: Recursive`；在不了解 Runtime 将对哪些路径执行 relabel 的情况下，不要在整个 cluster 范围内应用它。<sup>[[2]](#references)[[4]](#references)</sup>
 ```yaml
 spec:
-securityContext:
-seLinuxOptions:
-level: "s0:c123,c456"
-seLinuxChangePolicy: Recursive
+  securityContext:
+    seLinuxOptions:
+      level: "s0:c123,c456"
+    seLinuxChangePolicy: Recursive
 ```
 有用的集群侧检查：<sup>[[2]](#references)</sup>
 ```bash
@@ -173,16 +173,16 @@ kubectl get csidriver -o custom-columns=NAME:.metadata.name,SELINUX_MOUNT:.spec.
 
 # Explicit levels or recursive-policy exceptions
 kubectl get pods -A -o json | jq -r '
-.items[] |
-select(.spec.securityContext.seLinuxOptions or
-.spec.securityContext.seLinuxChangePolicy) |
-[.metadata.namespace,.metadata.name,
-(.spec.securityContext.seLinuxOptions.level // "-"),
-(.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
+  .items[] |
+  select(.spec.securityContext.seLinuxOptions or
+         .spec.securityContext.seLinuxChangePolicy) |
+  [.metadata.namespace,.metadata.name,
+   (.spec.securityContext.seLinuxOptions.level // "-"),
+   (.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
 
 # Start failures and warnings caused by incompatible labels
 kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'SELinux|conflicting SELinux labels'
+  grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 可选的 kube-controller-manager `selinux-warning-controller` 会检测共享卷且标签不兼容的 Pods，并公开 `selinux_warning_controller_selinux_volume_conflict` metric。在升级前或更改卷标签行为前启用并检查它；它有助于区分真正的 policy 冲突与普通的 CSI 或文件系统故障。<sup>[[2]](#references)</sup>
 
