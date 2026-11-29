@@ -83,6 +83,10 @@ on:
         description: "Optional language branch code to resume only that language"
         required: false
         default: ''
+      retry_only:
+        description: "Translate and publish only the requested chapter files"
+        type: boolean
+        default: false
       batch_size:
         description: "Pages per translation batch"
         type: choice
@@ -95,7 +99,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: cb7914a491da8c93c220ecdcff4cbc502fd23eea
+  SHARED_TRANSLATOR_REF: c1826730c4d70675f2654f94dbaf3e1d340249f8
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -109,6 +113,11 @@ jobs:
     container:
       image: ghcr.io/hacktricks-wiki/hacktricks-cloud/translator-image:latest
     steps:
+      - name: Check chapter-only retry mode
+        if: ${{ inputs.retry_only && (inputs.files == '' || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.ui_assets_only || inputs.navigation_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '') }}
+        run: |
+          echo "Chapter-only retries require chapter paths and cannot be combined with other run modes." >&2
+          exit 1
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -313,6 +322,7 @@ jobs:
       STATIC_ONLY: ${{ inputs.landing_only || inputs.faq_only || inputs.welcome_only }}
       NAVIGATION_ONLY: ${{ inputs.navigation_only }}
       INPUT_FILES: ${{ inputs.files }}
+      RETRY_ONLY: ${{ inputs.retry_only }}
       SOURCE_REF: ${{ needs.select-languages.outputs.source_ref }}
       LANGUAGE: ${{ matrix.language }}
       BRANCH:   ${{ matrix.branch }}
@@ -361,7 +371,7 @@ jobs:
           cp theme/discount.css /tmp/discount.css
 
       - name: Validate requested retry files
-        if: ${{ inputs.files != '' }}
+        if: ${{ inputs.files != '' || inputs.retry_only }}
         shell: bash
         run: |
           set -euo pipefail
@@ -369,10 +379,14 @@ jobs:
             echo "The files input requires the chapter translation workflow." >&2
             exit 1
           fi
-          python /tmp/translation_backlog.py check-retry-paths --language "$BRANCH" --source-ref "$SOURCE_REF" --extra-env INPUT_FILES
+          options=()
+          if [[ "$RETRY_ONLY" == true ]]; then
+            options+=(--only-requested)
+          fi
+          python /tmp/translation_backlog.py check-retry-paths --language "$BRANCH" --source-ref "$SOURCE_REF" --extra-env INPUT_FILES "${options[@]}"
 
       - name: Save reference data
-        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
+        if: ${{ !inputs.retry_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         run: python /tmp/get_and_save_refs.py
 
       - name: Download language branch and identify reference mismatches
@@ -383,7 +397,7 @@ jobs:
           git config --global user.email 'github-actions@github.com'
           git checkout "$BRANCH"
           git pull --ff-only origin "$BRANCH"
-          if [[ "$NAVIGATION_ONLY" == true || "$STATIC_ONLY" == true ]]; then
+          if [[ "$NAVIGATION_ONLY" == true || "$STATIC_ONLY" == true || "$RETRY_ONLY" == true ]]; then
             exit 0
           fi
           python /tmp/compare_and_fix_refs.py --report-only --files-unmatched-paths /tmp/ref-mismatches.txt
@@ -418,8 +432,13 @@ jobs:
 
           backlog=(python /tmp/translation_backlog.py)
           scope=(--language "$BRANCH" --source-ref "$SOURCE_REF" --initial-source-ref "$INITIAL_SOURCE_REF")
-          "${backlog[@]}" plan "${scope[@]}" \
-            --output /tmp/pending-pages.txt --extras /tmp/ref-mismatches.txt --extra-env INPUT_FILES
+          plan_options=(--extras /tmp/ref-mismatches.txt --extra-env INPUT_FILES)
+          verify_options=()
+          if [[ "$RETRY_ONLY" == true ]]; then
+            plan_options=(--only-requested --extra-env INPUT_FILES)
+            verify_options=("${plan_options[@]}")
+          fi
+          "${backlog[@]}" plan "${scope[@]}" --output /tmp/pending-pages.txt "${plan_options[@]}"
 
           if [ -s /tmp/pending-pages.txt ]; then
             split -l "$BATCH_SIZE" -d -a 3 /tmp/pending-pages.txt /tmp/translation-batch-
@@ -431,7 +450,9 @@ jobs:
           last_batch="${batches[${#batches[@]}-1]}"
           for batch in "${batches[@]}"; do
             options=()
-            if [[ "$batch" != "$last_batch" ]]; then
+            if [[ "$RETRY_ONLY" == true ]]; then
+              options+=(--chapters-only)
+            elif [[ "$batch" != "$last_batch" ]]; then
               options+=(--keep-removed)
             fi
             git checkout --detach "$SOURCE_REF"
@@ -440,12 +461,15 @@ jobs:
               --source-ref "$SOURCE_REF" --initial-source-ref "$INITIAL_SOURCE_REF" \
               --record-source --file-list "$batch" --threads 3 "${options[@]}"
           done
-          "${backlog[@]}" verify "${scope[@]}"
+          "${backlog[@]}" verify "${scope[@]}" "${verify_options[@]}"
 
       - name: Build mdBook
         shell: bash
         run: |
           git checkout "$BRANCH"
+          if [[ "$RETRY_ONLY" == true ]]; then
+            exec env MDBOOK_BOOK__LANGUAGE="$BRANCH" mdbook build
+          fi
           navigation_options=()
           if [ "$LANDING_ONLY" = true ]; then
             navigation_options+=(--landing)
@@ -475,7 +499,7 @@ jobs:
           cp /tmp/ht_searcher.js ./book/theme/ht_searcher.js
       
       - name: Push search index to hacktricks-searchindex repo
-        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
+        if: ${{ !inputs.retry_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         shell: bash
         env:
           PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
@@ -664,9 +688,37 @@ jobs:
           done
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}"
 
+      - name: Publish only the requested localized chapters
+        if: ${{ inputs.retry_only }}
+        shell: bash
+        env:
+          DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          set -euo pipefail
+          python /tmp/translation_backlog.py list-rendered-chapters --language "$BRANCH" \
+            --source-ref "$SOURCE_REF" --extra-env INPUT_FILES > /tmp/requested-html.txt
+          python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
+          paths=()
+          incomplete=0
+          while IFS= read -r page; do
+            if ! aws s3 cp "book/$page" "s3://hacktricks-wiki/$BRANCH/$page" --content-type "text/html; charset=utf-8" --no-progress; then
+              incomplete=1
+              continue
+            fi
+            url_path=$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1]))' "/$BRANCH/$page")
+            paths+=("$url_path")
+            if [[ "$page" == index.html || "$page" == */index.html ]]; then
+              paths+=("${url_path%index.html}")
+            fi
+          done < /tmp/requested-html.txt
+          if ((${#paths[@]})); then
+            aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}"
+          fi
+          exit "$incomplete"
+
       # Sync the build to S3
       - name: Sync to S3
-        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
+        if: ${{ !inputs.retry_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         shell: bash
         run: |
           set -euo pipefail
@@ -691,7 +743,7 @@ jobs:
   finalize-deployment:
     name: Finalize translated deployment
     needs: translate
-    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && !inputs.validate_only && !inputs.audit_only && !inputs.error_pages_only && !inputs.ui_assets_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && needs.translate.result != 'skipped' }}
+    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && !inputs.validate_only && !inputs.audit_only && !inputs.retry_only && !inputs.error_pages_only && !inputs.ui_assets_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && needs.translate.result != 'skipped' }}
     permissions:
       packages: write
       id-token: write
