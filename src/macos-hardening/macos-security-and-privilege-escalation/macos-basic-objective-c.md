@@ -70,7 +70,7 @@ MyVehicle *newVehicle = [MyVehicle new];
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>세터와 게터
 
 **속성**을 **설정**하고 **가져오려면**, **점 표기법**을 사용하거나 **method를 호출**하는 것처럼 수행할 수 있습니다:
 ```objectivec
