@@ -18,6 +18,7 @@
     "src/SUMMARY.md": "219cf0ae52c687cc4909903d6830b986d430ced5",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md": "5016b25197389ac6461edca2e4738697ce5755fd",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md": "86a5ecb25c7da75e314c3a7f200c58e5ce2d0628",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md": "ef73efa48828074ab88750e994c23b75ce8dff1c",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "966260eef12bb4727f5643256e8a0f98e1106876",
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
     "src/linux-hardening/containers-namespaces/container-security/protections/README.md": "b5619c53063a7d3e44549286b0d5f7bacb4b480e",
