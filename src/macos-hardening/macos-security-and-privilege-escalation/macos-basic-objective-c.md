@@ -70,7 +70,7 @@ Klassenmethoden werden mit dem **Pluszeichen** (+) und nicht mit dem Bindestrich
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Setter und Getter
 
 Um **Eigenschaften zu setzen** und **auszulesen**, kannst du die **Punktnotation** verwenden oder so vorgehen, als würdest du eine **Methode aufrufen**:
 ```objectivec
