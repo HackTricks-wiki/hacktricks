@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>はじめに
 
 **system-wide `PATH`**（単なるユーザーの `PATH` ではない）のディレクトリに**書き込み可能**である場合、システム上で**privilege escalation**を実行できる可能性があります。
 

@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>はじめに
 
 Electronは、特権を持つ **Node.js** のメインプロセスと **Chromium** のレンダラープロセスを組み合わせています。ElectronはWebブラウザーではありません。アプリケーションコードは、ファイルシステムやshellへのアクセスなどの機能を意図的に公開できるため、信頼できないコンテンツを読み込む場合は、通常のWebサイトよりも厳格な境界設計が必要です。<sup>[[21]](#references)</sup>
 

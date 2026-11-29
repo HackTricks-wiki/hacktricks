@@ -19,7 +19,7 @@ _RottenPotatoNG_ の [_甘い version_](https://github.com/breenmachine/RottenPo
 - 現在の context に SeImpersonatePrivilege または SeAssignPrimaryTokenPrivilege がある場合、Windows 10 1803 および Windows Server 2016 まで安定して動作します。
 - Windows 10 1809 / Windows Server 2019 以降では、Microsoft の hardening により動作しません。これらの build では、上記でリンクされている alternatives を優先してください。
 
-### Summary <a href="#summary" id="summary"></a>
+### まとめ <a href="#summary" id="summary"></a>
 
 [**juicy-potato Readme より**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
 

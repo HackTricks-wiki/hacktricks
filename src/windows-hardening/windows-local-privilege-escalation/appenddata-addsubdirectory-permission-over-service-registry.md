@@ -4,7 +4,7 @@
 
 **The original post is** [**https://itm4n.github.io/windows-registry-rpceptmapper-eop/**](https://itm4n.github.io/windows-registry-rpceptmapper-eop/)<sup>[[3]](#references)</sup>
 
-## Summary
+## <span class="translation-source-anchor" id="summary"></span>まとめ
 
 サービスの Registry key に **`Create Subkey`** / **`AppendData/AddSubdirectory`** しかない場合でも、これは privesc の有力な手がかりになります。通常、`ImagePath`、`ServiceDll`、その他の既存の値を直接上書きすることは**できません**が、以下の場所に **`Performance`** child key を作成できる可能性があります。
 
