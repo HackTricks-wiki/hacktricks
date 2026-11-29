@@ -11,7 +11,7 @@ Chapisho hili linatokana na dhana kwamba **washambuliaji watajaribu kwa njia ful
 ## Tofauti za majina ya domain
 
 Ni **rahisi** kwa kiasi **kugundua** majaribio hayo ya **phishing** yanayotumia jina la **domain linalofanana** ndani ya barua pepe.\
-Inatosha **kutengeneza orodha ya majina ya phishing yanayowezekana zaidi** ambayo mshambuliaji anaweza kutumia na **kuangalia** ikiwa yamesajiliwa, au kuangalia tu kama kuna **IP** yoyote inayoyatumia.
+Inatosha **kutengeneza orodha ya majina ya phishing yanayowezekana zaidi** ambayo mshambuliaji anaweza kutumia na **kuangalia** ikiwa **yamesajiliwa**, au kuangalia tu kama kuna **IP** yoyote inayoyatumia.
 
 ### Kutafuta domain zinazotia shaka
 
