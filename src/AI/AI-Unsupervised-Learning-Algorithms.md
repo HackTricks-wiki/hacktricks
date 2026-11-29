@@ -33,6 +33,7 @@ K-Means presuppone che i **cluster siano sferici e di dimensioni uguali**, cosa 
 <summary>Esempio -- Clustering degli eventi di rete
 </summary>
 Di seguito simuliamo i dati del traffico di rete e utilizziamo K-Means per raggrupparli. Supponiamo di avere eventi con feature come la durata della connessione e il numero di byte. Creiamo 3 cluster di traffico “normale” e 1 piccolo cluster che rappresenta un pattern di attacco. Quindi eseguiamo K-Means per verificare se riesce a separarli.
+
 ```python
 import numpy as np
 from sklearn.cluster import KMeans
@@ -56,8 +57,9 @@ print(f"Cluster labels: {clusters}")
 print(f"Cluster sizes: {counts}")
 print("Cluster centers (duration, bytes):")
 for idx, center in enumerate(kmeans.cluster_centers_):
-print(f"  Cluster {idx}: {center}")
+    print(f"  Cluster {idx}: {center}")
 ```
+
 In questo esempio, K-Means dovrebbe individuare 4 cluster. Il piccolo cluster di attacco (con una durata insolitamente elevata, ~200) idealmente formerà un cluster distinto, data la sua distanza dai cluster normali. Stampiamo le dimensioni e i centri dei cluster per interpretare i risultati. In uno scenario reale, si potrebbe etichettare il cluster con pochi punti come potenziali anomalie oppure esaminare i suoi elementi alla ricerca di attività malevole.
 </details>
 
@@ -84,6 +86,7 @@ Il clustering gerarchico non presuppone una forma specifica dei cluster e può i
 </summary>
 
 Riutilizzeremo i dati sintetici dell’esempio di K-Means (3 cluster normali + 1 cluster di attacco) e applicheremo il clustering agglomerativo. Illustreremo quindi come ottenere un dendrogramma e le etichette dei cluster.
+
 ```python
 from sklearn.cluster import AgglomerativeClustering
 from scipy.cluster.hierarchy import linkage, dendrogram
@@ -103,7 +106,7 @@ print(f"Cluster sizes for 3 clusters: {np.bincount(clusters_3)}")
 ```
 </details>
 
-### DBSCAN (Density-Based Spatial Clustering of Applications with Noise)
+### <span class="translation-source-anchor" id="dbscan-density-based-spatial-clustering-of-applications-with-noise"></span>DBSCAN (Raggruppamento spaziale basato sulla densità con rumore)
 
 DBSCAN è un algoritmo di clustering basato sulla densità che raggruppa i punti strettamente vicini tra loro, classificando invece i punti nelle regioni a bassa densità come outlier. È particolarmente utile per dataset con densità variabili e forme non sferiche.
 
@@ -121,15 +124,16 @@ Il clustering procede selezionando un punto core non visitato, contrassegnandolo
 > [!TIP]
 > *Casi d'uso nella cybersecurity:* DBSCAN è utile per il rilevamento di anomalie nel network traffic. Ad esempio, la normale attività degli utenti potrebbe formare uno o più cluster densi nello spazio delle feature, mentre i comportamenti di attacco nuovi apparirebbero come punti sparsi che DBSCAN classificherà come rumore (outlier). È stato utilizzato per raggruppare i record dei network flow, consentendo di rilevare port scan o traffico di denial-of-service come regioni sparse di punti. Un'altra applicazione consiste nel raggruppamento delle varianti di malware: se la maggior parte dei sample si raggruppa per famiglia, ma alcuni non si adattano ad alcun gruppo, questi ultimi potrebbero essere malware zero-day. La capacità di segnalare il rumore consente ai security team di concentrarsi sull'analisi di questi outlier.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations"></span>Ipotesi e limiti
 
 **Assumptions & Strengths:**: DBSCAN non presume cluster sferici: è in grado di trovare cluster di forma arbitraria (anche cluster adiacenti o concatenati). Determina automaticamente il numero di cluster in base alla densità dei dati e può identificare efficacemente gli outlier come rumore. Questo lo rende potente per i dati reali con forme irregolari e rumore. È robusto rispetto agli outlier (a differenza di K-Means, che li forza all'interno dei cluster). Funziona bene quando i cluster hanno una densità approssimativamente uniforme.
 
 **Limitations**: Le prestazioni di DBSCAN dipendono dalla scelta di valori appropriati per ε e MinPts. Può avere difficoltà con dati caratterizzati da densità variabili: un singolo ε non può gestire contemporaneamente cluster densi e sparsi. Se ε è troppo piccolo, classifica la maggior parte dei punti come rumore; se è troppo grande, i cluster potrebbero fondersi erroneamente. Inoltre, DBSCAN può essere inefficiente su dataset molto grandi (ingenuamente $O(n^2)$, anche se l'indicizzazione spaziale può essere d'aiuto). Negli spazi delle feature ad alta dimensionalità, il concetto di “distanza entro ε” può diventare meno significativo (la maledizione della dimensionalità), e DBSCAN potrebbe richiedere un'attenta configurazione dei parametri oppure potrebbe non riuscire a trovare cluster intuitivi. Nonostante ciò, estensioni come HDBSCAN risolvono alcuni problemi (come la densità variabile).
 
 <details>
-<summary>Example -- Clustering with Noise
+<summary>Esempio -- Raggruppamento con rumore
 </summary>
+
 ```python
 from sklearn.cluster import DBSCAN
 
@@ -151,11 +155,12 @@ num_noise = np.sum(labels == -1)
 print(f"DBSCAN found {num_clusters} clusters and {num_noise} noise points")
 print("Cluster labels for first 10 points:", labels[:10])
 ```
+
 In questo snippet, abbiamo regolato `eps` e `min_samples` in base alla scala dei nostri dati (15.0 nelle unità delle feature e richiedendo 5 punti per formare un cluster). DBSCAN dovrebbe trovare 2 cluster (i cluster del traffico normale) e contrassegnare i 5 outlier inseriti come noise. Produciamo il numero di cluster rispetto ai punti noise per verificarlo. In un contesto reale, si potrebbe iterare su ε (utilizzando un'euristica basata su un grafico delle k-distanze per scegliere ε) e MinPts (spesso impostato approssimativamente sulla dimensionalità dei dati + 1 come regola empirica) per trovare risultati di clustering stabili. La capacità di etichettare esplicitamente il noise aiuta a separare i potenziali dati di attacco per ulteriori analisi.
 
 </details>
 
-### Principal Component Analysis (PCA)
+### <span class="translation-source-anchor" id="principal-component-analysis-pca"></span>Analisi delle componenti principali (PCA)
 
 PCA è una tecnica di **riduzione della dimensionalità** che individua un nuovo insieme di assi ortogonali (componenti principali) che catturano la massima varianza nei dati. In termini semplici, PCA ruota e proietta i dati su un nuovo sistema di coordinate in modo che la prima componente principale (PC1) spieghi la maggiore varianza possibile, la seconda componente principale (PC2) spieghi la maggiore varianza ortogonale a PC1 e così via. Matematicamente, PCA calcola gli autovettori della matrice di covarianza dei dati: questi autovettori sono le direzioni delle componenti principali, mentre gli autovalori corrispondenti indicano la quantità di varianza spiegata da ciascuna di esse. Viene spesso utilizzata per l'estrazione delle feature, la visualizzazione e la riduzione del noise.
 
@@ -186,12 +191,12 @@ Spieghiamolo con un esempio. Immagina di avere un dataset contenente molte immag
 
 1. **Standardizzazione**: centra i dati sottraendo dal dataset la media di ogni feature (pixel).
 2. **Matrice di covarianza**: calcola la matrice di covarianza dei dati standardizzati, che cattura il modo in cui le feature (pixel) variano insieme.
-- Nota che la covarianza tra due variabili (in questo caso, i pixel) indica quanto cambiano insieme; l'idea è quindi scoprire quali pixel tendono ad aumentare o diminuire insieme secondo una relazione lineare.
-- Ad esempio, se il pixel 1 e il pixel 2 tendono ad aumentare insieme, la covarianza tra loro sarà positiva.
-- La matrice di covarianza sarà una matrice 10.000x10.000, in cui ogni elemento rappresenta la covarianza tra due pixel.
+  - Nota che la covarianza tra due variabili (in questo caso, i pixel) indica quanto cambiano insieme; l'idea è quindi scoprire quali pixel tendono ad aumentare o diminuire insieme secondo una relazione lineare.
+  - Ad esempio, se il pixel 1 e il pixel 2 tendono ad aumentare insieme, la covarianza tra loro sarà positiva.
+  - La matrice di covarianza sarà una matrice 10.000x10.000, in cui ogni elemento rappresenta la covarianza tra due pixel.
 3. **Risoluzione dell'equazione degli autovalori**: l'equazione degli autovalori da risolvere è `C * v = λ * v`, dove C è la matrice di covarianza, v è l'autovettore e λ è l'autovalore. Può essere risolta utilizzando metodi come:
-- **Decomposizione degli autovalori**: esegue la decomposizione agli autovalori sulla matrice di covarianza per ottenere gli autovalori e gli autovettori.
-- **Singular Value Decomposition (SVD)**: in alternativa, puoi utilizzare SVD per scomporre la matrice dei dati in valori e vettori singolari, ottenendo così anche le componenti principali.
+  - **Decomposizione degli autovalori**: esegue la decomposizione agli autovalori sulla matrice di covarianza per ottenere gli autovalori e gli autovettori.
+  - **Singular Value Decomposition (SVD)**: in alternativa, puoi utilizzare SVD per scomporre la matrice dei dati in valori e vettori singolari, ottenendo così anche le componenti principali.
 4. **Selezione delle componenti principali**: ordina gli autovalori in ordine decrescente e seleziona i primi K autovettori corrispondenti agli autovalori più elevati. Questi autovettori rappresentano le direzioni di massima varianza nei dati.
 
 > [!TIP]
@@ -206,6 +211,7 @@ PCA presuppone che gli **assi principali della varianza siano significativi**: �
 </summary>
 
 Supponiamo di avere log di connessioni di rete con molteplici feature (ad esempio, durate, byte, conteggi). Genereremo un dataset sintetico a 4 dimensioni (con una certa correlazione tra le feature) e utilizzeremo PCA per ridurlo a 2 dimensioni ai fini della visualizzazione o di ulteriori analisi.
+
 ```python
 from sklearn.decomposition import PCA
 
@@ -225,12 +231,13 @@ print("Original shape:", data_4d.shape, "Reduced shape:", data_2d.shape)
 # We can examine a few transformed points
 print("First 5 data points in PCA space:\n", data_2d[:5])
 ```
+
 Qui abbiamo preso i cluster del traffico normale precedente ed esteso ogni punto dati con due feature aggiuntive (packets ed errors) correlate con bytes e duration. PCA viene quindi utilizzato per comprimere le 4 feature in 2 componenti principali. Stampiamo il rapporto di varianza spiegata, che potrebbe mostrare, ad esempio, che più del 95% della varianza è catturato da 2 componenti (con una conseguente perdita minima di informazioni). L'output mostra anche la riduzione della forma dei dati da (1500, 4) a (1500, 2). I primi punti nello spazio PCA sono forniti come esempio. Nella pratica, si potrebbe tracciare data_2d per verificare visivamente se i cluster sono distinguibili. Se fosse presente un'anomalia, potrebbe apparire come un punto distante dal cluster principale nello spazio PCA. PCA aiuta quindi a distillare dati complessi in una forma gestibile per l'interpretazione umana o come input per altri algoritmi.
 
 </details>
 
 
-### Gaussian Mixture Models (GMM)
+### <span class="translation-source-anchor" id="gaussian-mixture-models-gmm"></span>Modelli di mistura gaussiana (GMM)
 
 Un Gaussian Mixture Model presume che i dati siano generati da una combinazione di **diverse distribuzioni Gaussiane (normali) con parametri sconosciuti**. In sostanza, è un modello probabilistico di clustering: tenta di assegnare in modo soft ogni punto a uno degli K componenti Gaussiani. Ogni componente Gaussiano k ha un vettore media (μ_k), una matrice di covarianza (Σ_k) e un peso di mixing (π_k) che rappresenta la prevalenza di quel cluster. A differenza di K-Means, che esegue assegnazioni “hard”, GMM assegna a ogni punto una probabilità di appartenere a ciascun cluster.
 
@@ -239,17 +246,17 @@ Il fitting di GMM viene generalmente eseguito tramite l'algoritmo Expectation-Ma
 - **Inizializzazione**: si parte da stime iniziali per medie, covarianze e coefficienti di mixing (oppure si usano i risultati di K-Means come punto di partenza).
 
 - **E-step (Expectation)**: dati i parametri correnti, si calcola la responsabilità di ogni cluster per ciascun punto: essenzialmente `r_nk = P(z_k | x_n)`, dove z_k è la variabile latente che indica l'appartenenza al cluster del punto x_n. Questo viene eseguito utilizzando il teorema di Bayes, calcolando la probabilità a posteriori che ogni punto appartenga a ciascun cluster sulla base dei parametri correnti. Le responsabilità vengono calcolate come:
-```math
-r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
-```
-dove:
-- \( \pi_k \) è il coefficiente di mixing per il cluster k (probabilità a priori del cluster k),
-- \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \) è la funzione di densità di probabilità Gaussiana per il punto \( x_n \), data la media \( \mu_k \) e la covarianza \( \Sigma_k \).
+  ```math
+  r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
+  ```
+  dove:
+  - \( \pi_k \) è il coefficiente di mixing per il cluster k (probabilità a priori del cluster k),
+  - \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \) è la funzione di densità di probabilità Gaussiana per il punto \( x_n \), data la media \( \mu_k \) e la covarianza \( \Sigma_k \).
 
 - **M-step (Maximization)**: si aggiornano i parametri utilizzando le responsabilità calcolate nell'E-step:
-- si aggiorna ogni media μ_k come media pesata dei punti, dove i pesi sono le responsabilità;
-- si aggiorna ogni covarianza Σ_k come covarianza pesata dei punti assegnati al cluster k;
-- si aggiornano i coefficienti di mixing π_k come responsabilità media per il cluster k.
+  - si aggiorna ogni media μ_k come media pesata dei punti, dove i pesi sono le responsabilità;
+  - si aggiorna ogni covarianza Σ_k come covarianza pesata dei punti assegnati al cluster k;
+  - si aggiornano i coefficienti di mixing π_k come responsabilità media per il cluster k.
 
 - Si **iterano** gli step E e M fino alla convergenza (quando i parametri si stabilizzano o il miglioramento della likelihood scende al di sotto di una soglia).
 
@@ -258,7 +265,7 @@ Il risultato è un insieme di distribuzioni Gaussiane che modellano collettivame
 > [!TIP]
 > *Casi d'uso nella cybersecurity:* GMM può essere utilizzato per l'anomaly detection modellando la distribuzione dei dati normali: qualsiasi punto con probabilità molto bassa secondo la mixture appresa viene segnalato come anomalia. Ad esempio, si potrebbe addestrare un GMM sulle feature del traffico di rete legittimo; una connessione di attacco che non assomiglia a nessun cluster appreso avrebbe una likelihood bassa. I GMM vengono utilizzati anche per raggruppare attività i cui cluster potrebbero avere forme diverse, ad esempio raggruppando gli utenti in base ai profili comportamentali, dove le feature di ciascun profilo potrebbero avere un andamento simile a quello Gaussiano, ma con una propria struttura della varianza. Un altro scenario riguarda il phishing detection: le feature delle email legittime potrebbero formare un cluster Gaussiano, quelle del phishing noto un altro, mentre nuove campagne di phishing potrebbero manifestarsi come una Gaussiana separata o come punti con likelihood bassa rispetto alla mixture esistente.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-1"></span>Ipotesi e limiti
 
 GMM è una generalizzazione di K-Means che incorpora la covarianza, quindi i cluster possono essere ellissoidali (non solo sferici). Gestisce cluster di dimensioni e forme diverse se la covarianza è full. Il clustering soft è un vantaggio quando i confini dei cluster sono sfumati: ad esempio, nella cybersecurity, un evento potrebbe presentare caratteristiche di più tipologie di attacco; GMM può riflettere questa incertezza tramite le probabilità. GMM fornisce inoltre una stima probabilistica della densità dei dati, utile per rilevare gli outlier (punti con likelihood bassa secondo tutti i componenti della mixture).
 
@@ -266,8 +273,9 @@ Di contro, GMM richiede di specificare il numero di componenti K (anche se è po
 
 
 <details>
-<summary>Example --  Soft Clustering & Anomaly Scores
+<summary>Esempio -- Raggruppamento probabilistico e punteggi di anomalia
 </summary>
+
 ```python
 from sklearn.mixture import GaussianMixture
 
@@ -286,6 +294,7 @@ log_likelihood = gmm.score_samples(sample_attack)
 print("Cluster membership probabilities for sample attack:", probs)
 print("Log-likelihood of sample attack under GMM:", log_likelihood)
 ```
+
 In questo codice, addestriamo un GMM con 3 gaussiane sul traffico normale (supponendo di conoscere 3 profili di traffico legittimo). Le medie e le covarianze stampate descrivono questi cluster (per esempio, una media potrebbe essere intorno a [50,500], corrispondente al centro di uno dei cluster, ecc.). Testiamo quindi una connessione sospetta [duration=200, bytes=800]. predict_proba restituisce la probabilità che questo punto appartenga a ciascuno dei 3 cluster: ci aspetteremmo che queste probabilità siano molto basse o fortemente sbilanciate, poiché [200,800] è lontano dai cluster normali. Viene stampato il valore complessivo di score_samples (log-likelihood); un valore molto basso indica che il punto non si adatta bene al modello, segnalandolo come anomalia. In pratica, si potrebbe impostare una soglia sul log-likelihood (o sulla probabilità massima) per decidere se un punto è sufficientemente improbabile da essere considerato malicious. GMM fornisce quindi un modo basato su principi solidi per il rilevamento delle anomalie e produce anche cluster soft che tengono conto dell’incertezza.
 </details>
 
@@ -309,6 +318,7 @@ Il rilevamento delle anomalie viene eseguito osservando la lunghezza del percors
 </summary>
 
 Utilizzeremo il dataset di test precedente (che contiene punti normali e alcuni punti relativi ad attacchi) ed eseguiremo un Isolation Forest per verificare se riesce a separare gli attacchi. Supporremo che circa il 15% dei dati sia anomalo (a scopo dimostrativo).
+
 ```python
 from sklearn.ensemble import IsolationForest
 
@@ -324,13 +334,14 @@ print("Isolation Forest predicted labels (first 20):", preds[:20])
 print("Number of anomalies detected:", np.sum(preds == -1))
 print("Example anomaly scores (lower means more anomalous):", anomaly_scores[:5])
 ```
+
 In questo codice, istanziamo `IsolationForest` con 100 alberi e impostiamo `contamination=0.15` (ovvero prevediamo circa il 15% di anomalie; il modello imposterà la soglia del punteggio in modo che circa il 15% dei punti venga segnalato). Lo adattiamo a `X_test_if`, che contiene un insieme di punti normali e di attacco (nota: normalmente lo si adatterebbe ai dati di training e poi si userebbe predict su nuovi dati, ma qui, a scopo illustrativo, eseguiamo fit e predict sullo stesso insieme per osservare direttamente i risultati).
 
 L’output mostra le etichette previste per i primi 20 punti (dove -1 indica un’anomalia). Stampiamo inoltre quante anomalie sono state rilevate in totale e alcuni esempi di punteggi di anomalia. Ci aspetteremmo che circa 18 punti su 120 vengano etichettati come -1 (poiché contamination era impostato al 15%). Se i nostri 20 campioni di attacco sono realmente i più fuori distribuzione, la maggior parte di essi dovrebbe comparire tra le predizioni -1. Il punteggio di anomalia (la decision function di Isolation Forest) è più alto per i punti normali e più basso (più negativo) per le anomalie: stampiamo alcuni valori per osservare la separazione. Nella pratica, si potrebbero ordinare i dati in base al punteggio per visualizzare gli outlier principali e analizzarli. Isolation Forest fornisce quindi un metodo efficiente per filtrare grandi quantità di dati di sicurezza non etichettati e individuare le istanze più irregolari per l’analisi umana o per ulteriori controlli automatizzati.
 </details>
 
 
-### t-SNE (t-Distributed Stochastic Neighbor Embedding)
+### <span class="translation-source-anchor" id="t-sne-t-distributed-stochastic-neighbor-embedding"></span>t-SNE (Embedding stocastico dei vicini con distribuzione t)
 
 **t-SNE** è una tecnica non lineare di riduzione della dimensionalità progettata specificamente per visualizzare dati ad alta dimensionalità in 2 o 3 dimensioni. Converte le similarità tra i punti dati in distribuzioni di probabilità congiunte e cerca di preservare la struttura dei vicinati locali nella proiezione a dimensionalità inferiore. In termini più semplici, t-SNE posiziona i punti in (ad esempio) 2D in modo che i punti simili (nello spazio originale) finiscano vicini tra loro e quelli dissimili finiscano lontani con alta probabilità.
 
@@ -356,6 +367,7 @@ Tuttavia, t-SNE è computazionalmente più pesante (approssimativamente $O(n^2)$
 </summary>
 
 Useremo t-SNE per ridurre a 2D un dataset con più feature. A scopo illustrativo, prendiamo i precedenti dati 4D (che contenevano 3 cluster naturali di traffico normale) e aggiungiamo alcuni punti anomali. Eseguiamo quindi t-SNE e visualizziamo (concettualmente) i risultati.
+
 ```python
 # 1 ─────────────────────────────────────────────────────────────────────
 #    Create synthetic 4-D dataset
@@ -385,10 +397,10 @@ data_4d = np.column_stack([base_data, packets, errors])  # (1500, 4)
 
 # Outlier / attack points
 outliers_4d = np.column_stack([
-rng.normal(250, 1, size=5),     # extreme duration
-rng.normal(1000, 1, size=5),    # moderate bytes
-rng.normal(5, 1, size=5),       # very low packets
-rng.normal(25, 1, size=5)       # high errors
+    rng.normal(250, 1, size=5),     # extreme duration
+    rng.normal(1000, 1, size=5),    # moderate bytes
+    rng.normal(5, 1, size=5),       # very low packets
+    rng.normal(25, 1, size=5)       # high errors
 ])
 
 data_viz = np.vstack([data_4d, outliers_4d])             # (1505, 4)
@@ -403,11 +415,11 @@ data_scaled = scaler.fit_transform(data_viz)
 #    Run t-SNE to project 4-D → 2-D
 # ──────────────────────────────────────────────────────────────────────
 tsne = TSNE(
-n_components=2,
-perplexity=30,
-learning_rate='auto',
-init='pca',
-random_state=0
+    n_components=2,
+    perplexity=30,
+    learning_rate='auto',
+    init='pca',
+    random_state=0
 )
 data_2d = tsne.fit_transform(data_scaled)
 print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
@@ -417,18 +429,18 @@ print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
 # ──────────────────────────────────────────────────────────────────────
 plt.figure(figsize=(8, 6))
 plt.scatter(
-data_2d[:-5, 0], data_2d[:-5, 1],
-label="Normal traffic",
-alpha=0.6,
-s=10
+    data_2d[:-5, 0], data_2d[:-5, 1],
+    label="Normal traffic",
+    alpha=0.6,
+    s=10
 )
 plt.scatter(
-data_2d[-5:, 0], data_2d[-5:, 1],
-label="Outliers / attacks",
-alpha=0.9,
-s=40,
-marker="X",
-edgecolor='k'
+    data_2d[-5:, 0], data_2d[-5:, 1],
+    label="Outliers / attacks",
+    alpha=0.9,
+    s=40,
+    marker="X",
+    edgecolor='k'
 )
 
 plt.title("t-SNE Projection of Synthetic Network Traffic")
@@ -438,12 +450,13 @@ plt.legend()
 plt.tight_layout()
 plt.show()
 ```
-Qui abbiamo combinato il nostro precedente dataset normale 4D con una manciata di outlier estremi (gli outlier hanno una feature ("duration") impostata su un valore molto alto, ecc., per simulare un pattern anomalo). Eseguiamo t-SNE con una perplexity tipica di 30. L'output `data_2d` ha forma (1505, 2). In questo testo non tracceremo effettivamente il grafico, ma, se lo facessimo, ci aspetteremmo di vedere forse tre cluster molto compatti corrispondenti ai 3 cluster normali, con i 5 outlier visualizzati come punti isolati lontani da quei cluster. In un workflow interattivo, potremmo colorare i punti in base alla loro label (normale o relativo a uno dei cluster, rispetto ad anomalia) per verificare questa struttura. Anche senza label, un analista potrebbe notare quei 5 punti collocati in uno spazio vuoto nel grafico 2D e segnalarli. Questo mostra come t-SNE possa essere un potente ausilio per il rilevamento visivo delle anomalie e l'ispezione dei cluster nei dati di cybersecurity, complementare agli algoritmi automatizzati descritti sopra.
+
+Qui abbiamo combinato il nostro precedente dataset normale 4D con una manciata di outlier estremi (gli outlier hanno una feature ("duration") impostata su un valore molto alto, ecc., per simulare un pattern anomalo). Eseguiamo t-SNE con una perplexity tipica di 30. L'output data_2d ha forma (1505, 2). In questo testo non tracceremo effettivamente il grafico, ma, se lo facessimo, ci aspetteremmo di vedere forse tre cluster molto compatti corrispondenti ai 3 cluster normali, con i 5 outlier visualizzati come punti isolati lontani da quei cluster. In un workflow interattivo, potremmo colorare i punti in base alla loro label (normale o relativo a uno dei cluster, rispetto ad anomalia) per verificare questa struttura. Anche senza label, un analista potrebbe notare quei 5 punti collocati in uno spazio vuoto nel grafico 2D e segnalarli. Questo mostra come t-SNE possa essere un potente ausilio per il rilevamento visivo delle anomalie e l'ispezione dei cluster nei dati di cybersecurity, complementare agli algoritmi automatizzati descritti sopra.
 
 </details>
 
 
-### HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise)
+### <span class="translation-source-anchor" id="hdbscan-hierarchical-density-based-spatial-clustering-of-applications-with-noise"></span>HDBSCAN (Raggruppamento spaziale gerarchico basato sulla densità con rumore)
 
 **HDBSCAN** è un'estensione di DBSCAN che elimina la necessità di scegliere un singolo valore globale `eps` ed è in grado di recuperare cluster con **densità diverse**, costruendo una gerarchia di componenti connesse per densità e condensandola successivamente. Rispetto al DBSCAN vanilla, di solito
 
@@ -456,6 +469,7 @@ Qui abbiamo combinato il nostro precedente dataset normale 4D con una manciata d
 
 <details>
 <summary>Esempio – Individuazione dei canali C2 di beaconing</summary>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -463,15 +477,15 @@ from sklearn.preprocessing import StandardScaler
 
 # df has features extracted from proxy logs
 features = [
-"avg_interval",      # seconds between requests
-"uri_length_mean",   # average URI length
-"user_agent_entropy" # Shannon entropy of UA string
+    "avg_interval",      # seconds between requests
+    "uri_length_mean",   # average URI length
+    "user_agent_entropy" # Shannon entropy of UA string
 ]
 X = StandardScaler().fit_transform(df[features])
 
 hdb = HDBSCAN(min_cluster_size=15,  # at least 15 similar beacons to be a group
-metric="euclidean",
-prediction_data=True)
+              metric="euclidean",
+              prediction_data=True)
 labels = hdb.fit_predict(X)
 
 df["cluster"] = labels
@@ -479,6 +493,7 @@ df["cluster"] = labels
 suspects = df[df["cluster"] == -1]
 print("Suspect beacon count:", len(suspects))
 ```
+
 </details>
 
 ---
@@ -502,22 +517,23 @@ Mitigazioni che stanno guadagnando popolarità:
 ### Tooling Open-Source moderno (2024-2025)
 
 * **PyOD 2.x** (rilasciato a maggio 2024) ha aggiunto i detector *ECOD*, *COPOD* e *AutoFormer* accelerati tramite GPU. Ora include un sub-command `benchmark` che consente di confrontare oltre 30 algoritmi sul proprio dataset con **una sola riga di codice**:
-```bash
-pyod benchmark --input logs.csv --label attack --n_jobs 8
-```
+  ```bash
+  pyod benchmark --input logs.csv --label attack --n_jobs 8
+  ```
 * **Anomalib v1.5** (febbraio 2025) si concentra sulla computer vision, ma contiene anche un'implementazione generica di **PatchCore**, utile per il rilevamento di phishing page basato su screenshot.
 * **scikit-learn 1.5** (novembre 2024) espone finalmente `score_samples` per *HDBSCAN* tramite il nuovo wrapper `cluster.HDBSCAN`, quindi non è necessario il package contrib esterno quando si usa Python 3.12.
 
 <details>
 <summary>Rapido esempio PyOD – ensemble ECOD + Isolation Forest</summary>
+
 ```python
 from pyod.models import ECOD, IForest
 from pyod.utils.data import generate_data, evaluate_print
 from pyod.utils.example import visualize
 
 X_train, y_train, X_test, y_test = generate_data(
-n_train=5000, n_test=1000, n_features=16,
-contamination=0.02, random_state=42)
+    n_train=5000, n_test=1000, n_features=16,
+    contamination=0.02, random_state=42)
 
 models = [ECOD(), IForest()]
 
@@ -526,13 +542,12 @@ anomaly_scores = sum(m.fit(X_train).decision_function(X_test) for m in models) /
 
 evaluate_print("Ensemble", y_test, anomaly_scores)
 ```
+
 </details>
 
 ## Riferimenti
 
 - [1] [HDBSCAN – Clustering gerarchico basato sulla densità](https://github.com/scikit-learn-contrib/hdbscan)
 - [2] Chen, X. *et al.* “Sulla vulnerabilità dell'anomaly detection non supervisionato al data poisoning.” *IEEE Symposium on Security and Privacy*, 2024.
-
-
 
 {{#include ../banners/hacktricks-training.md}}
