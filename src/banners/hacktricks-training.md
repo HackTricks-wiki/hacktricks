@@ -9,7 +9,7 @@
 >
 > - Sieh dir die [**Abonnementpläne**](https://github.com/sponsors/carlospolop) an!
 > - **Tritt der** 💬 [**Discord-Gruppe**](https://discord.gg/hRep4RUj7f) oder der [**Telegram-Gruppe**](https://t.me/peass) **bei, folge** [**@hacktricks_live**](https://twitter.com/hacktricks_live) auf **X/Twitter** oder sieh dir die [**LinkedIn-Seite**](https://www.linkedin.com/company/hacktricks/) und den [**YouTube-Kanal**](https://www.youtube.com/@hacktricks_LIVE) an.
-> - **Teile Hacking-Tricks, indem du PRs an die GitHub-Repositories** [**HackTricks**](https://github.com/carlospolop/hacktricks) und [**HackTricks Cloud**](https://github.com/carlospolop/hacktricks-cloud) **sendest.**
+> - **Teile Hacking-Tricks, indem du PRs an die GitHub-Repositories** [**HackTricks**](https://github.com/carlospolop/hacktricks) und [**HackTricks Cloud**](https://github.com/carlospolop/hacktricks-cloud) sendest.
 >
 > </details>
 
