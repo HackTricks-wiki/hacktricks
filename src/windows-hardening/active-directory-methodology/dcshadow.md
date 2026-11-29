@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
 它会在 AD 中注册一个**新的 Domain Controller**，并使用它向指定对象**推送属性**（SIDHistory、SPNs……），且不会留下任何关于这些**修改**的**logs**。你**需要 DA** 权限，并且必须位于**根域**中。\
 注意，如果使用了错误的数据，就会出现非常难看的 logs。<sup>[[2]](#references)</sup>

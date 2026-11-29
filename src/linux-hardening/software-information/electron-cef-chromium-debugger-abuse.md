@@ -4,7 +4,7 @@
 
 历史上的实战示例包括 Multimaster 演练和 CVE-2019-1414 Visual Studio Code debugger 攻击；应将它们视为特定版本的背景信息，而不要假设所有当前的 Electron 或 Chromium 目标都暴露了相同的原语。<sup>[[1]](#references)[[3]](#references)</sup>
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
 [根据文档](https://nodejs.org/learn/getting-started/debugging)：使用 `--inspect` 开关启动时，Node.js 进程会监听调试客户端。**默认**情况下，它会在主机和端口 **`127.0.0.1:9229`** 上监听。每个进程还会被分配一个**唯一**的 **UUID**。<sup>[[4]](#references)</sup>
 

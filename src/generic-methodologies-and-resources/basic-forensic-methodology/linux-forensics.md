@@ -4,7 +4,7 @@
 
 ## Initial Information Gathering
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
 首先，建议准备一个包含**已知良好二进制文件和库的 USB**（可以直接获取 Ubuntu，并复制文件夹 _/bin_、_/sbin_、_/lib,_ 和 _/lib64_），然后挂载 USB，并修改环境变量以使用这些二进制文件：
 ```bash

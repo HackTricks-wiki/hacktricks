@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
 Quick Look 是 macOS 的**文件预览框架**。当用户在 Finder 中选择文件、按下空格键、将鼠标悬停在文件上，或查看启用了缩略图的目录时，Quick Look 会**自动加载 generator plugin**，解析文件并渲染可视化预览。<sup>[[1]](#references)</sup>
 
