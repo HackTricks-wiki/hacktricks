@@ -264,7 +264,7 @@ What is interesting here:
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| 运行时／平台 | 默认状态 | 默认行为 | 常见的削弱防护的手动配置 |
 | --- | --- | --- | --- |
 | Docker Engine | 在支持 AppArmor 的主机上默认启用 | 除非另有指定，否则使用 `docker-default` AppArmor profile | `--security-opt apparmor=unconfined`、`--security-opt apparmor=<profile>`、`--privileged` |
 | Podman | 取决于主机 | 支持通过 `--security-opt` 使用 AppArmor，但确切的默认行为取决于主机和 runtime，不像 Docker 文档中的 `docker-default` profile 那样普遍适用 | `--security-opt apparmor=unconfined`、`--security-opt apparmor=<profile>`、`--privileged` |
