@@ -620,7 +620,7 @@ The SVM model will output metrics that we can compare to logistic regression on 
 * **If you need a flexible model that can capture non‑linear relations without manual feature engineering — choose SVM (with kernels).**
 * Both optimise convex objectives, so **global minima are guaranteed**, but SVM’s kernels add hyper‑parameters and computational cost.
 
-### Naive Bayes
+### Naive Bayes
 
 Naive Bayes is a family of **probabilistic classifiers** based on applying Bayes' Theorem with a strong independence assumption between features. Despite this "naive" assumption, Naive Bayes often works surprisingly well for certain applications, especially those involving text or categorical data, such as spam detection.<sup>[[9]](#references)</sup>
 
@@ -653,7 +653,7 @@ There are several types of Naive Bayes classifiers, depending on the type of dat
 - **Categorical Naive Bayes**: Assumes that the features are categorical variables. It is suitable for categorical data, such as classifying fruits based on their color and shape.
 
 
-#### **Key characteristics of Naive Bayes:**
+#### **Key characteristics of Naive Bayes:**
 
 -   **Type of Problem:** Classification (binary or multi-class). Commonly used for text classification tasks in cybersecurity (spam, phishing, etc.).
 
