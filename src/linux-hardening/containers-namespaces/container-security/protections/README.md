@@ -1,24 +1,24 @@
-# Pregled zaštita kontejnera
+# <span class="translation-source-anchor" id="container-protections-overview"></span>Pregled zaštita kontejnera
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-Najvažnija ideja u hardeningu kontejnera jeste da ne postoji jedna kontrola koja se zove „container security“. Ono što ljudi nazivaju izolacijom kontejnera zapravo je rezultat zajedničkog rada nekoliko Linux mehanizama za bezbednost i upravljanje resursima. Ako dokumentacija opisuje samo jedan od njih, čitaoci imaju tendenciju da precene njegovu snagu. Ako dokumentacija navede sve mehanizme bez objašnjenja njihove međusobne interakcije, čitaoci dobijaju katalog naziva, ali ne i stvarni model. Ovaj odeljak pokušava da izbegne obe greške.
+Najvažnija ideja pri jačanju bezbednosti kontejnera jeste da ne postoji jedna jedina kontrola koja se zove „bezbednost kontejnera“. Ono što ljudi nazivaju izolacijom kontejnera zapravo je rezultat zajedničkog delovanja nekoliko mehanizama Linuxa za bezbednost i upravljanje resursima. Ako dokumentacija opisuje samo jedan od njih, čitaoci obično precenjuju njegovu snagu. Ako dokumentacija navodi sve njih, a ne objašnjava kako međusobno deluju, čitaoci dobijaju katalog naziva, ali ne i stvarni model. Ovaj odeljak nastoji da izbegne obe greške.
 
-U središtu modela nalaze se **namespaces**, koji izoluju ono što workload može da vidi. Oni procesu daju privatni ili delimično privatni prikaz mount-ova fajl sistema, PID-ova, mreže, IPC objekata, hostname-ova, mapiranja korisnika/grupa, cgroup putanja i nekih satova. Međutim, sami namespaces ne određuju šta proces sme da uradi. Tu stupaju na scenu sledeći slojevi.
+U središtu modela su **namespaces**, koji izoluju ono što workload može da vidi. Oni procesu daju privatni ili delimično privatni prikaz mount-ova sistema datoteka, PID-ova, umrežavanja, IPC objekata, imena hostova, mapiranja korisnika/grupa, putanja cgroup-a i nekih časovnika. Ali namespaces sami po sebi ne određuju šta proces sme da radi. Tu stupaju na scenu naredni slojevi. <sup>[[1]](#references)</sup>
 
-**cgroups** upravljaju korišćenjem resursa. Oni prvenstveno nisu granica izolacije u istom smislu kao mount ili PID namespaces, ali su operativno ključni jer ograničavaju memoriju, CPU, PID-ove, I/O i pristup uređajima. Takođe su bezbednosno relevantni zato što su istorijske breakout tehnike zloupotrebljavale funkcije cgroup-a sa mogućnošću upisivanja, naročito u cgroup v1 okruženjima.
+**cgroups** upravljaju korišćenjem resursa. Oni prvenstveno nisu granica izolacije u istom smislu kao mount ili PID namespaces, ali su operativno ključni jer ograničavaju memoriju, CPU, PID-ove, I/O i pristup uređajima. Važni su i za bezbednost zato što su istorijske tehnike za bekstvo zloupotrebljavale funkcije cgroup-a sa mogućnošću upisivanja, naročito u okruženjima sa cgroup v1. <sup>[[2]](#references)</sup>
 
-**Capabilities** dele stari, svemoćni model root-a na manje jedinice privilegija. To je fundamentalno za kontejnere jer mnogi workload-i i dalje rade kao UID 0 unutar kontejnera. Zato pitanje nije samo „da li je proces root?“, već pre „koje capabilities su preživele, unutar kojih namespaces, pod kojim seccomp i MAC ograničenjima?“ Zbog toga root proces u jednom kontejneru može biti relativno ograničen, dok se root proces u drugom kontejneru u praksi može gotovo ne razlikovati od root-a na hostu.
+**Capabilities** dele nekadašnji model root-a sa svim privilegijama na manje jedinice privilegija. To je od suštinskog značaja za kontejnere jer se mnogi workload-i i dalje pokreću kao UID 0 unutar kontejnera. Zato pitanje nije samo „da li je proces root?“, već i „koje capabilities su preostale, unutar kojih namespaces, i pod kojim ograničenjima seccomp-a i MAC-a?“ Zato root proces u jednom kontejneru može biti relativno ograničen, dok se root proces u drugom kontejneru u praksi gotovo ne razlikuje od root-a na hostu. <sup>[[3]](#references)</sup>
 
-**seccomp** filtrira syscalls i smanjuje kernel attack surface izložen workload-u. To je često mehanizam koji blokira očigledno opasne pozive kao što su `unshare`, `mount`, `keyctl` ili drugi syscalls koji se koriste u breakout lancima. Čak i ako proces ima capability koja bi mu inače omogućila neku operaciju, seccomp i dalje može blokirati syscall putanju pre nego što je kernel u potpunosti obradi.
+**seccomp** filtrira sistemske pozive i smanjuje površinu napada na kernel kojoj je workload izložen. Često je to mehanizam koji blokira opasne pozive kao što su `unshare`, `mount`, `keyctl` i drugi sistemski pozivi koji se koriste u lancima za bekstvo, kada ih aktivni profil zabranjuje. Čak i ako proces ima capability koja bi inače dozvoljavala neku operaciju, seccomp i dalje može da blokira putanju sistemskog poziva pre nego što je kernel u potpunosti obradi. <sup>[[4]](#references)</sup>
 
-**AppArmor** i **SELinux** dodaju Mandatory Access Control preko uobičajenih provera fajl sistema i privilegija. Oni su posebno važni zato što nastavljaju da budu relevantni čak i kada kontejner ima više capabilities nego što bi trebalo. Workload može posedovati teorijsku privilegiju da pokuša neku radnju, ali i dalje može biti sprečen da je izvrši zato što njegov label ili profile zabranjuje pristup relevantnoj putanji, objektu ili operaciji.
+**AppArmor** i **SELinux** dodaju obaveznu kontrolu pristupa (MAC) povrh uobičajenih provera sistema datoteka i privilegija. Oni su naročito važni zato što ostaju bitni i kada kontejner ima više capabilities nego što bi trebalo. Workload može imati teorijsku privilegiju da pokuša neku radnju, ali i dalje može biti sprečen da je izvrši zato što njegova oznaka ili profil zabranjuje pristup relevantnoj putanji, objektu ili operaciji.
 
-Na kraju, postoje dodatni slojevi hardeninga kojima se posvećuje manje pažnje, ali koji su redovno važni u stvarnim napadima: `no_new_privs`, maskirane procfs putanje, putanje sistema samo za čitanje, root fajl sistemi samo za čitanje i pažljivo podešeni runtime podrazumevani parametri. Ovi mehanizmi često zaustavljaju „poslednju deonicu“ kompromitovanja, naročito kada napadač pokušava da pretvori izvršavanje koda u šire povećanje privilegija.
+Konačno, postoje dodatni slojevi ojačavanja bezbednosti kojima se poklanja manje pažnje, ali su redovno važni u stvarnim napadima: `no_new_privs`, maskirane putanje u procfs-u, putanje sistema koje su samo za čitanje, korenski sistemi datoteka samo za čitanje i pažljivo podešene podrazumevane vrednosti runtime-a. Ovi mehanizmi često sprečavaju „poslednji korak“ kompromitovanja, naročito kada napadač pokuša da izvršavanje koda pretvori u šire sticanje privilegija.
 
-Ostatak ovog foldera detaljnije objašnjava svaki od ovih mehanizama, uključujući ono što kernel primitive zapravo radi, kako ga lokalno posmatrati, kako ga uobičajeni runtime-i koriste i kako ga operatori slučajno oslabljuju.
+Ostatak ovog direktorijuma detaljnije objašnjava svaki od ovih mehanizama, uključujući šta tačno radi primitiv kernela, kako ga lokalno posmatrati, kako ga koriste uobičajeni runtime-ovi i kako ga operatori slučajno oslabe.
 
-## Pročitajte sledeće
+## <span class="translation-source-anchor" id="pročitajte-sledeće"></span><span class="translation-source-anchor" id="read-next"></span>Sledeće za čitanje
 
 {{#ref}}
 namespaces/
@@ -56,10 +56,17 @@ masked-paths.md
 read-only-paths.md
 {{#endref}}
 
-Mnogi stvarni escapes takođe zavise od toga koji je sadržaj sa hosta mount-ovan u workload, pa je nakon čitanja osnovnih zaštita korisno nastaviti sa:
+Mnoga stvarna bekstva zavise i od sadržaja hosta koji je montiran u workload, pa je nakon čitanja o osnovnim zaštitama korisno nastaviti sa:
 
 {{#ref}}
 ../sensitive-host-mounts.md
 {{#endref}}
+
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [namespaces(7) - Linux stranica priručnika](https://man7.org/linux/man-pages/man7/namespaces.7.html)
+- [2] [Kontrolna grupa v2 - dokumentacija Linux kernela](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+- [3] [capabilities(7) - Linux stranica priručnika](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+- [4] [Seccomp BPF - dokumentacija Linux kernela](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 
 {{#include ../../../../banners/hacktricks-training.md}}
