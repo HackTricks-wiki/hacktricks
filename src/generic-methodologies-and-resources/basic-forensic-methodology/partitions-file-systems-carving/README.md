@@ -48,7 +48,7 @@ Nos **bytes 440 a 443** do MBR, você pode encontrar a **Windows Disk Signature*
 
 Para inspecionar uma partição em uma imagem MBR de disco inteiro, primeiro obtenha o LBA inicial e o tamanho do setor lógico. `mount` recebe um **deslocamento em bytes**, não um LBA; o exemplo abaixo só é válido para uma imagem com setores de 512 bytes cuja partição começa no LBA 63. Para imagens não confiáveis ou sistemas de arquivos com journaling, use o fluxo de trabalho isolado e somente leitura em [Image Acquisition & Mount](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Partições - MBR (master Boot Record): para montar um MBR no Linux, primeiro você precisa obter o deslocamento inicial (você pode usar fdisk e o comando p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Partições - MBR (master Boot Record): para montar um MBR no Linux, primeiro você precisa obter o deslocamento inicial (você pode usar fdisk e o comando p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -82,7 +82,7 @@ A GUID Partition Table (GPT) armazena um GUID exclusivo para cada partição e u
 
 [Da Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-Em sistemas operacionais que oferecem suporte à **inicialização baseada em GPT por meio** de serviços **BIOS**, em vez de EFI, o primeiro setor também pode continuar sendo usado para armazenar o código do primeiro estágio do **bootloader**, mas **modificado** para reconhecer **partições** **GPT**. O bootloader no MBR não deve presumir um tamanho de setor de 512 bytes.
+Em sistemas operacionais que oferecem suporte à **inicialização baseada em GPT por meio de serviços BIOS**, em vez de EFI, o primeiro setor também pode continuar sendo usado para armazenar o código do primeiro estágio do **bootloader**, mas **modificado** para reconhecer **partições** **GPT**. O bootloader no MBR não deve presumir um tamanho de setor de 512 bytes.
 
 **Cabeçalho da tabela de partições (LBA 1)**
 
