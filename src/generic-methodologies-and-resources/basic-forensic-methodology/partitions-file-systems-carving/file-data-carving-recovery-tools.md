@@ -85,7 +85,7 @@ sudo make install
 bulk_extractor -o out_folder -S jpeg_carve_mode=2 /evidence/disk.img
 ```
 
-El `bulk_diff.py` incluido compara dos ejecuciones de `bulk_extractor`, mientras que `bulk_extractor_reader.py` lee los archivos de informes y de características.<sup>[[3]](#references)</sup>
+El `bulk_diff.py` incluido compara dos ejecuciones de bulk_extractor, mientras que `bulk_extractor_reader.py` lee los archivos de informes y de características.<sup>[[3]](#references)</sup>
 
 ### PhotoRec
 
@@ -178,7 +178,7 @@ yr scan --recursive --threads 8 --print-meta rules/index.yar out_folder/
 
 ## Herramientas complementarias
 
-Puedes usar [**viu** ](https://github.com/atanq/viu) para ver imágenes desde la terminal.  \
+Puedes usar [**viu** ](https://github.com/atanunq/viu) para ver imágenes desde la terminal.  \
 Puedes usar la herramienta de línea de comandos de Linux **pdftotext** para convertir un PDF en texto y leerlo.
 
 
