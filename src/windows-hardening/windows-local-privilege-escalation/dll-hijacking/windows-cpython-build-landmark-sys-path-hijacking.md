@@ -84,7 +84,7 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 ```
 Uzvodna ispravka uklanja fallback `VPATH\Modules\Setup.local` i čini `pybuilddir.txt` jedinim indikatorom build-tree-a. Prednost treba dati fiksnom build-u ili per-user instalaciji kojom se upravlja pomoću aktuelnog Python install manager-a. Kada je nadogradnja privremeno nemoguća, zaštitite razrešenog pretka i unapred kreirajte `Modules` sa restriktivnim ACL-ovima; kontrolisani `._pth` fajlovi ili `PYTHONHOME` takođe mogu izmeniti discovery, ali zahtevaju testiranje kompatibilnosti aplikacije.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Bishop Fox - CVE-2026-12003: Hijacking search-path-a i local privilege escalation u Windows CPython-u](https://bishopfox.com/blog/python-software-foundation-python-3-11-0a3-to-3-15-0b2)
 - [2] [CPython issue #151544 - Search paths u source tree-u mogu biti omogućeni bez izmene install direktorijuma](https://github.com/python/cpython/issues/151544)

@@ -126,7 +126,7 @@ Sanitizacija može oštetiti dokaze ili autentičnost. Sačuvajte šifrovani ori
 - [ ] Metapodaci vidljivi provideru i period zadržavanja su razumljivi.
 - [ ] Procedure za teardown, zadržavanje dokaza i oporavak naloga su dokumentovane.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [EFF Surveillance Self-Defense — Vaš bezbednosni plan](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Zaštita na društvenim mrežama](https://ssd.eff.org/module/protecting-yourself-social-networks)

@@ -732,7 +732,7 @@ Time „šifrovani firmware“ postaje opštiji problem: **oporavite operativne 
 
 - [https://www.attify-store.com/products/offensive-iot-exploitation](https://www.attify-store.com/products/offensive-iot-exploitation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Razbijanje firmware-a pomoću Claude-a: veštine na seniorskom nivou, autonomija na juniorskom nivou](https://bishopfox.com/blog/cracking-firmware-with-claude-senior-level-skill-junior-level-autonomy)
 - [2] [Metodologija testiranja bezbednosti firmware-a](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)

@@ -12,7 +12,7 @@ Video izazovi često uključuju container formate koji objedinjuju audio i video
 
 Ovaj skup alata naglašava svestranost potrebnu u CTF izazovima, gde učesnici moraju da primenjuju širok spektar tehnika analize i manipulacije kako bi otkrili skrivene podatke unutar audio i video datoteka.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Analiza video i audio datoteka – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

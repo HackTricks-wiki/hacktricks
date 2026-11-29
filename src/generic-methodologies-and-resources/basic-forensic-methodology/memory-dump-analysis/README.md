@@ -32,7 +32,7 @@ U svakom slučaju, Visual Studio nije najbolji alat za sprovođenje detaljne ana
 
 Trebalo bi da ga **otvorite** pomoću alata **IDA** ili **Radare** kako biste ga pregledali **detaljno**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Upotreba alata Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

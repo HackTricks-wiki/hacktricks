@@ -295,7 +295,7 @@ Front задржава стабилан логички идентитет, до�
 
 Ако један уобичајени провајдер може да попуни сваку колону, архитектура прикрива активности од циља, али не обезбеђује робусно раздвајање. Ако ниједан интерни контролор не може да повеже активности са ангажовањем, архитектура није погодна за професионални red teaming.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [MITRE ATT&CK — Прибављање инфраструктуре (T1583), компромитовање инфраструктуре (T1584) и Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Шпијунски актери повезани са Кином користе ORB мреже](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

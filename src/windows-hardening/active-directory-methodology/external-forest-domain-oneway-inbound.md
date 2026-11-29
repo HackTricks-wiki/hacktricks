@@ -140,7 +140,7 @@ Ovo funkcioniše samo kada je **SelectiveAuthentication onemogućen** i kada **S
 
 Ažuriranja validacije PAC potpisa za **CVE-2024-26248**/**CVE-2024-29056** uvode obavezno potpisivanje inter-forest tiketa. U režimu **Compatibility mode**, falsifikovani inter-realm PAC/SIDHistory/S4U putevi i dalje mogu funkcionisati na nezakrpljenim DC-ovima. U režimu **Enforcement mode**, nepotpisani ili izmenjeni PAC podaci koji prelaze forest trust odbacuju se, osim ako takođe posedujete trust ključ ciljnog forest-a. Registry override-i (`PacSignatureValidationLevel`, `CrossDomainFilteringLevel`) mogu oslabiti ovu zaštitu dok su još dostupni.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft KB5037754 – Promene PAC validacije za CVE-2024-26248 i CVE-2024-29056](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [MS-PAC spec – Detalji SID filtering-a i transformacije claim-ova](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

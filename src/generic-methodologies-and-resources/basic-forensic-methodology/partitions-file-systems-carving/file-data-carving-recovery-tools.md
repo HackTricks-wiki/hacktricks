@@ -187,7 +187,7 @@ Možete da koristite Linux alat komandne linije **pdftotext** za pretvaranje PDF
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Beleške o izdanju Autopsy 4.21](https://github.com/sleuthkit/autopsy/releases/tag/autopsy-4.21.0)
 - [2] [bulk_extractor v2.1.1 README](https://github.com/simsong/bulk_extractor/blob/v2.1.1/README.md)

@@ -659,7 +659,7 @@ Payment denial, compliance review ili wallet koji odlazi offline ne dokazuju da 
 6. Testirati backup/recovery i namerno audit disclosure.
 7. Obavezne source, ownership, tax, sanctions i engagement records voditi tačno, uz kontrolisan pristup.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [EMVCo — Tokenizacija plaćanja](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Zapažanja o prikupljanju podataka velikih payment platformi](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

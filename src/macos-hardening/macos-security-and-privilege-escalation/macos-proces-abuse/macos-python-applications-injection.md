@@ -69,7 +69,7 @@ Za razliku od `PYTHONWARNINGS`/`PYTHONPATH`, ovo zahteva da cilj zaista dođe do
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Hakovanje pomoću promenljivih okruženja - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — Kuka za konfiguraciju specifičnu za lokaciju](https://docs.python.org/3/library/site.html)

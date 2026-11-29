@@ -94,7 +94,7 @@ Na Linux-u, PID namespace pretka hosta može da vidi procese u child PID namespa
 
 Kada host credentials, capabilities i LSM/ptrace policy to dozvoljavaju, odgovarajuće privilegovan host investigator može da **dump-uje memoriju procesa** i pretraži je u potrazi za **credentials**, baš [**kao u sledećem primeru**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Docker container diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

@@ -383,7 +383,7 @@ Nemogućnost izlistavanja servisa ne isključuje pristup **poznatom servisu**. S
 
 Ako ACL servisa ovoj grupi daje prava za promenu konfiguracije i pokretanje, podesite servis da izvršava proizvoljnu komandu, pokrenite ga kao `LocalSystem`, a zatim vratite originalni `binPath`. Ako je kontrola servisa ograničena, upotrebite prethodno opisane tehnike za `Backup Operators` da biste kopirali `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [ired.team – Privilegovani nalozi i privilegije tokena](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Zloupotreba SeLoadDriverPrivilege-a za eskalaciju privilegija](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

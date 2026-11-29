@@ -1689,7 +1689,7 @@ Na aktuelnim Linux kernelima koji podržavaju capabilities datoteka, **`CAP_SETP
 
 Sistemski poziv `capset()` može da podesi sopstvene effective, permitted i inheritable setove niti, ali novi permitted set ne može da sadrži capabilities izvan postojećeg permitted seta, a izmene inheritable seta i dalje podležu ograničenjima kernela.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [AttackDefense (Pentester Academy) - laboratorijske vežbe za eskalaciju privilegija pomoću Linux capabilities](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - eskalacija privilegija u Linuxu](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

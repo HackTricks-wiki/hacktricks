@@ -979,7 +979,7 @@ Ensemble metode poput ove pokazuju princip da *"kombinovanje više modela običn
 
 Pristupi zasnovani na neural-network modelima opisani na [stranici o deep-learning-u](AI-Deep-Learning.md) mogu da dopune ove klasične modele za detekciju upada kada dataset i compute budžet opravdavaju dodatnu složenost.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [AI i Machine Learning u sajber-bezbednosti - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regression, objašnjena - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

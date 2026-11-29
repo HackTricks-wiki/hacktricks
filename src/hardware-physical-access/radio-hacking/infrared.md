@@ -132,7 +132,7 @@ Firmver 1.0 (septembar 2024) proširio je biblioteku univerzalnih daljinskih upr
 * Postavite IR-cut filtere ili detektore kontinuiranog talasa oko klasifikovanih područja kako biste prekinuli optičke skrivene kanale.
 * Nadgledajte integritet firmware-a kamera/IoT uređaja koji imaju IR LED diode kojima se može upravljati.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Flipper Zero blog objava o infracrvenom zračenju](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen Attack: Otmica smart-TV uređaja pomoću oponašanja višekanalnog daljinskog upravljanja (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

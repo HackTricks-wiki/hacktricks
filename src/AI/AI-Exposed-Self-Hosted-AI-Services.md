@@ -138,7 +138,7 @@ Proverite da li payload-i sadrže tekst dokumenata, identifikatore korisnika ili
 
 Autentifikacija na ovim serverima može da se izvrši i prekasno. Na Chroma Python FastAPI serveru (od verzije 1.0.0 do najmanje 1.5.8, CVE-2026-45829), ruta za kreiranje kolekcije napravila je embedding funkciju koju je dostavio klijent pre provere autentifikacije. Konfiguracija koja je upućivala na Hugging Face model pod kontrolom napadača, uz `trust_remote_code: true`, pokrenula je kod napadača čak i kada je zahtev odbijen. Rust frontend nije bio pogođen.<sup>[[32]](#references)</sup> Kada zahtev sadrži konfiguraciju modela ili dodatka, testirajte ga bez akreditiva i pratite da li dolazi do odlaznog zahteva ka vašem repozitorijumu modela.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Ollama FAQ](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Ollama API dokumentacija](https://github.com/ollama/ollama/blob/main/docs/api.md)

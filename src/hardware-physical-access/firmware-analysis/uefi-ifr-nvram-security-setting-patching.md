@@ -69,7 +69,7 @@ Nakon uspešnog patch-a kompatibilnog sa buildom, pokretanje Sticky Keys-a na Wi
 
 Ne verujte meniju firmvera kao potvrdi. Proverite **System Information (`msinfo32.exe`) → Kernel DMA Protection**, zasebno proverite VBS, utvrdite da li je OS primio ispravnu DMAR tabelu i testirajte stvarnu DMA dostupnost. Windows prikazuje Kernel DMA Protection samo kada platforma i firmver podržavaju zahtevanu IOMMU konfiguraciju.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [DMAReaper - Onemogućavanje Kernel DMA Protection-a prepisivanjem DMAR-a pre pokretanja sistema](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Softver za napade putem direktnog pristupa memoriji](https://github.com/ufrisk/pcileech)

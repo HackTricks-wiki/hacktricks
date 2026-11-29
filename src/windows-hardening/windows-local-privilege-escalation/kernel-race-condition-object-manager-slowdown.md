@@ -194,7 +194,7 @@ Prilikom reprodukcije PoC-a uzmite u obzir tri reliability defekta u objavljenom
 - Nametnite gornje granice za OM path depth/length pre dereferenciranja user-controlled name-ova. Odbacivanje predugačkih name-ova vraća napadače u microsecond window.
 - Instrumentujte rast Object Manager namespace-a (ETW `Microsoft-Windows-Kernel-Object`) kako biste otkrili sumnjive chains sa hiljadama komponenti ispod `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Project Zero – Tehnike Windows Exploitation-a: Pobeđivanje race condition-a pomoću path lookup-a](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

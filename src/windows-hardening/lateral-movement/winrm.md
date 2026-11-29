@@ -248,7 +248,7 @@ Za ograničenja pri višestrukim hopovima nakon uspostavljanja prve WinRM sesije
 - Ako vam je potrebna samo jedna komanda, `winrs.exe` ili jednokratno izvršavanje preko WinRM-a mogu biti tiši od dugotrajne interaktivne remoting sesije.
 - Ako je Kerberos dostupan, dajte prednost kombinaciji **FQDN + Kerberos** u odnosu na IP + NTLM da biste smanjili probleme sa poverenjem i nezgodne izmene klijentskog `TrustedHosts`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft: Bezbednosna razmatranja za JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)

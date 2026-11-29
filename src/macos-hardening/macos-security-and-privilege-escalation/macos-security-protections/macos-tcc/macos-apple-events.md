@@ -28,7 +28,7 @@ Da biste povezali Automation dozvolu sa pošiljaocem i primaocem, pogledajte [TC
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Apple Developer Documentation - Menadžer Apple događaja](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Apple Developer Documentation - Privremena izuzeća iz App Sandbox ovlašćenja](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

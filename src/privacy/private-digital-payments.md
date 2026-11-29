@@ -108,7 +108,7 @@ Za izbore specifične za crypto nastavite na [Cryptocurrency Privacy](cryptocurr
 - [ ] Nisu uključeni izbegavanje praga, zabranjena druga strana, mule, ukradeni credential ili identitet treće strane.
 - [ ] Obavezni računi, odobrenja, poreski zapisi i recovery informacije su šifrovani i zaštićeni kontrolom pristupa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [US CFPB — Zahtev za informacije u vezi sa prikupljanjem, korišćenjem i monetizacijom podataka o potrošačkim plaćanjima i drugih ličnih finansijskih podataka](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [European Central Bank — Studija o stavovima potrošača prema plaćanju u evrozoni (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

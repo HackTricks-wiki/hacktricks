@@ -205,7 +205,7 @@ enrolling-devices-in-other-organisations.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Detaljan pregled macOS MDM-a (i kako se može kompromitovati)](https://www.youtube.com/watch?v=ku8jZe-MHUU)
 - [2] [Duo Labs — „MDM Me Maybe?“ (bezbednosno istraživanje DEP/MDM upisa)](https://duo.com/labs/research/mdm-me-maybe)

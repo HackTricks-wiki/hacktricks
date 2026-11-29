@@ -117,7 +117,7 @@ Ako nema **read-only/no-exec** zaštita, komandni kanal može da upiše binarne 
 
 **Primere** iskorišćavanja RCE ranjivosti za dobijanje **reverse shell-ova** zasnovanih na skriptnim jezicima i izvršavanje binarnih datoteka iz memorije možete pronaći u projektu [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [DEF CON 31 - Istraživanje Linux manipulacije memorijom radi prikrivanja i izbegavanja](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Prikriveni upadi pomoću DDexec-ng i dlopen() iz memorije - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

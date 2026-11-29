@@ -86,7 +86,7 @@ Windows Registry hive-ovi jedan su od najbržih načina da pređete sa pitanja _
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Windows Registry Forensics Cheat Sheet 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [USB Device Forensics on Windows 10 and 11 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

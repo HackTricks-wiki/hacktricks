@@ -2378,7 +2378,7 @@ Više informacija i uopšteni obrazac primenljiv na druge sisteme za otkrivanje/
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [0xdf – HTB Planning (eskalacija privilegija preko Crontab UI-ja, ponovna upotreba zip -P akreditiva)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: falsifikovani .text_sig payload za cron-om pokrenuti monitor](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

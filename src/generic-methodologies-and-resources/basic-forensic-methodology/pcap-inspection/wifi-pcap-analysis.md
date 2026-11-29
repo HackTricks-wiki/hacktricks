@@ -44,7 +44,7 @@ Za WPA/WPA2, Wiresharku su obično potrebni četvorostruko rukovanje EAPOL i odg
 
 Za dešifrovanje TLS-a na aplikacionom sloju nakon oporavka Wi-Fi saobraćaja pogledajte [Wireshark tricks](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Korisnički vodič za Wireshark: WLAN saobraćaj](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

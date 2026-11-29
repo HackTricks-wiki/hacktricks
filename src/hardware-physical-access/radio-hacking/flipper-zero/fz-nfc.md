@@ -72,7 +72,7 @@ Ako Flipper Zero ne može da utvrdi tip kartice na osnovu podataka niskog nivoa,
 
 Stariji firmware za Flipper i kompatibilne EMV kartice mogli su da otkriju više od UID-a, uključujući potencijalno PAN, datum isteka, ime vlasnika kartice ili evidenciju transakcija, ako su ti podaci bili dostupni na kartici. Dostupnost zavisi od kartice, aplikacije i firmware-a. CVV sa magnetne trake, odštampan na kartici, ne može se ovako očitati. Čitanje ovih zapisa takođe ne kopira kriptografsku funkcionalnost za transakcije potrebnu za beskontaktno plaćanje.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Uvod u RFID protokole uz Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Dokumentacija za Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)

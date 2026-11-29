@@ -220,7 +220,7 @@ EOF
 # Build final
 productbuild --distribution dist.xml --package-path myapp.pkg final-installer.pkg
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [DEF CON 27 - Raspakivanje Pkgs: Pogled unutar macOS instalacionih paketa i uobičajenih bezbednosnih propusta](https://www.youtube.com/watch?v=iASSG0_zobQ)
 - [2] [OBTS v4.0: "Divlji svet macOS instalacionih programa" - Tony Lambert](https://www.youtube.com/watch?v=Eow5uNHtmIg)

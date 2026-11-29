@@ -18,7 +18,7 @@ IPsec ili VPN tunel za korisnički saobraćaj ne autentifikuje raniju DVB-RCS si
 
 Za početni pregled I/Q сигнала погледајте [анализу радио-сигнала](../hardware-hacking/radio.md). За анализу firmware-а и parser-а на нивоу плоче погледајте [анализу firmware-а](../firmware-analysis/). Вратите се на [преглед Radio Hacking-а](./) за друге интерфејсе.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Bisping et al. - Napadi ubrizgavanjem bežičnog signala na VSAT satelitske modeme (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: Otkrivanje inherentnih bezbednosnih problema u aktuelnim praksama VSAT sistema (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

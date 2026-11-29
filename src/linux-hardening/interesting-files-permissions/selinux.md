@@ -275,7 +275,7 @@ Ova stranica sadrži malo sadržaja o kontejnerima kako bi se izbeglo ponavljanj
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Red Hat dokumentacija: Korišćenje SELinux-a](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/using_selinux/index)
 - [2] [SETools: Alatke za analizu SELinux politika](https://github.com/SELinuxProject/setools)

@@ -228,7 +228,7 @@ Pass/fail:
 Remediation + retest ID:
 Evidence retention/deletion date:
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Tor Project — Provera veze](https://check.torproject.org/)
 - [2] [WireGuard — Rutiranje i mrežni namespace-ovi](https://www.wireguard.com/netns/)

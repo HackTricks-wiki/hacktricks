@@ -19,7 +19,7 @@ Na pogođenim kernelima, neprivilegovani korisnik može uspešno da otvori AppAr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Tehničko upozorenje kompanije Qualys o CrackArmor-u](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Baza znanja o ranjivosti CrackArmor-a kompanije Ubuntu](https://ubuntu.com/security/vulnerabilities/crackarmor)

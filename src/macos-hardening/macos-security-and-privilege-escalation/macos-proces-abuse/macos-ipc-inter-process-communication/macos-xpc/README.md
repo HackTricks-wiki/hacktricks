@@ -599,7 +599,7 @@ Informacije o udaljenim servisima moguće je dobiti pomoću CLI alata `/usr/libe
 Komunikacija između bridgeOS-a i hosta odvija se preko namenskog IPv6 interfejsa. `MultiverseSupport.framework` uspostavlja sokete čiji se deskriptori datoteka koriste za komunikaciju.\
 Ovu komunikaciju je moguće pronaći pomoću alata `netstat`, `nettop` ili otvorene alternative `netbottom`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — Kreiranje XPC servisa](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

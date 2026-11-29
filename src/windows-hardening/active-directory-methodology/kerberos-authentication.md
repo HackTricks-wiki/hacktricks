@@ -71,7 +71,7 @@ Praktično tumačenje:
 - **`KRB_AP_ERR_SKEW`** → Vreme na vašem sistemu nije tačno. Sinhronizujte ga sa DC-om pre nego što otklanjate bilo koji drugi problem.
 - **`KDC_ERR_BADOPTION`** tokom S4U / delegation tokova → često znači **sensitive/not-delegable users**, pogrešan delegation model ili da pokušavate **classic KCD** tamo gde bi samo **RBCD** prihvatio non-forwardable S4U2Self ticket.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 - [1] [Microsoft Learn - Otkrivanje i otklanjanje upotrebe RC4 u Kerberosu](https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos)
 - [2] [Microsoft Support - Najnovije smernice za Windows hardening i ključni datumi](https://support.microsoft.com/en-us/topic/latest-windows-hardening-guidance-and-key-dates-eb1bd411-f68c-4d74-a4e1-456721a6551b)
 - [3] [Kerberos (I): Kako Kerberos funkcioniše? – Teorija](https://www.tarlogic.com/en/blog/how-kerberos-works/)

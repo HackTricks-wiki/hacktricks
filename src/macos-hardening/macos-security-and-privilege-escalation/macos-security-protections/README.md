@@ -131,7 +131,7 @@ T
 ```
 - **Greška**: Ako **proces koji je kreirao persistence odmah nakon toga izađe**, daemon pokušava da **dobije informacije** o njemu, **ne uspeva** i **ne može da pošalje događaj** koji ukazuje da novi item persistira.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [OBTS v6.0: „Razjašnjavanje (i zaobilaženje) upravljanja macOS pozadinskim zadacima“ - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Novi (Developer) alat: „DumpBTM“ - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

@@ -495,7 +495,7 @@ Pogledajte i: [Reflektivno učitavanje Mach-O fajlova](../macos-proces-abuse/ref
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Mach-O slices nisu tako jednostavni kao što možda mislite](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Stranica priručnika za dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

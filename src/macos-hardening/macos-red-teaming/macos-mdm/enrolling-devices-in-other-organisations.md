@@ -87,7 +87,7 @@ Istraživanje je istaklo značajne bezbednosne probleme:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Duo Labs — Bezbednost Device Enrollment Programa](https://duo.com/labs/research/mdm-me-maybe)
 - [2] [Apple Platform Deployment — Automated Device Enrollment](https://support.apple.com/guide/deployment/automated-device-enrollment-and-mdm-dep73069dd57/web)

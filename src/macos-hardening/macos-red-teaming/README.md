@@ -274,7 +274,7 @@ Kada se datoteka preuzme u Safariju, ako je „bezbedna“, biće **automatski o
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Branje Apple plodova: Red Teaming MacOS okruženja 2021. godine - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Predstavljamo MacHound: rešenje za napade zasnovane na macOS Active Directory-ju](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

@@ -81,7 +81,7 @@ Pogledajte i WebSocket tradecraft i alate:
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Tamna strana ljubavi: SarangTrap kampanja iznude](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)

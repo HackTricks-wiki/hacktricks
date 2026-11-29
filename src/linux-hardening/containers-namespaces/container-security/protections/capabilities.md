@@ -426,7 +426,7 @@ Za Kubernetes je važno da API ne definiše jedan univerzalni podrazumevani skup
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [capabilities(7) - Linux stranica priručnika](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - Linux konfiguracija kontejnera](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

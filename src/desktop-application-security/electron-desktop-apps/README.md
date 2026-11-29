@@ -591,7 +591,7 @@ npm start
 
 Ranije objavljena adresa za postojeće obeleživače: [Electron desktop aplikacije](https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-web/electron-desktop-apps/index.html#rce-xss--contextisolation). Putanja cele stranice preusmerava ovde; istorijski fragment se ne održava.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Phishing i prikupljanje akreditiva u Electron aplikacijama](https://shabarkin.medium.com/unsafe-content-loading-electron-js-76296b6ac028)
 - [2] [Čitanje proizvoljnih datoteka u Facebook Messenger Desktop aplikaciji](https://medium.com/@renwa/facebook-messenger-desktop-app-arbitrary-file-read-db2374550f6d)

@@ -162,7 +162,7 @@ Pogledajte AD CS stranice za naknadnu zloupotrebu:
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [SensePost - Od ravnih mreža do zaključanih domena pomoću modela tiering-a](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – opcije `mstsc` shadow-session-a](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

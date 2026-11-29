@@ -51,7 +51,7 @@ Iako bi Apple-ova Python aplikacija odbila quarantined script datoteku, ranjivi 
 1. Ostavite datoteku **`~$exploit.py`** sa proizvoljnim Python komandama.
 2. Pokrenite `open --stdin='~$exploit.py' -a Python`. Pokrenuta Python aplikacija prima ostavljeni kod preko standardnog ulaza i, u ranjivim verzijama, izvršava se izvan Word sandbox-a zato što je LaunchServices kreira pod `launchd`-om.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Izlazak iz Sandbox-a – Microsoft Office na macOS-u](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [Office drama na macOS-u](https://objective-see.org/blog/blog_0x4B.html)

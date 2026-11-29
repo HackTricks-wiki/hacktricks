@@ -211,7 +211,7 @@ Ovo je važno i za ofanzivu i za trijažu: ako `/etc/pam.d/system-auth` sadrži 
 Nedavni izveštaji iz 2025. o Linux backdoor-u **Plague** pokazali su istu osnovnu ideju u naprednijem obliku: zlonamernu PAM komponentu sa **statičkom lozinkom za zaobilaženje provere**, uz uklanjanje SSH promenljivih okruženja i istorije shell-a (`HISTFILE=/dev/null`) radi smanjenja tragova sesije nakon prijavljivanja.<sup>[[3]](#references)</sup> Ovo je koristan obrazac za lov na pretnje jer logika backdoor-a može biti smeštena u PAM-u, dok se artefakti prikrivanja pojavljuju tek **nakon** uspešne autentifikacije.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [pam.conf(5) / pam.d(5) - Linux-PAM priručnik](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [Priručnik tajnog operativca: infiltracija globalnih telekomunikacionih mreža - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

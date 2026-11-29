@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Rezultat predstavlja važan propust na granici poverenja za detekcije zasnovane na steku: lanac može sadržati isključivo mapirane PC-jeve Apple okvira čije se simboličko značenje može odrediti, a da pritom ne predstavlja stvarni tok kontrole. Zato izlaz unwind-a treba potkrepiti nezavisnim dokazima o poreklu izvršne memorije niti i stvarnim prelazima oko osetljivog API-ja, umesto da se tretira kao trag izvršavanja.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [MDSec - Interni mehanizmi steka ARM64 i obfuskacija na Apple Silicon uređajima](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Definicije kodiranja za Mach-O compact unwind](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

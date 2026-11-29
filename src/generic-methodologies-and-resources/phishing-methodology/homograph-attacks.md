@@ -97,7 +97,7 @@ Alati kao što su **dnstwist** (`--fuzzers homoglyph`) ili **urlcrazy** mogu da 
 
 Ovi primeri potiču iz istraživanja Unit 42 (jul 2025) i ilustruju kako se zloupotreba homoglifova kombinuje sa URL redirekcijom i CAPTCHA evazijom radi zaobilaženja automatizovane analize.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Iluzija homoglifova: Nije sve onako kako izgleda](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Tabele kodova Unicode znakova](https://www.unicode.org/charts/)

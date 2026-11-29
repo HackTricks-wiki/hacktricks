@@ -2653,7 +2653,7 @@ Posmatranje samo za čitanje na macOS 26: `/Library/DirectoryServices/PlugIns` i
 - [https://github.com/cedowens/Persistent-Swift](https://github.com/cedowens/Persistent-Swift)
 - [https://github.com/D00MFist/PersistentJXA](https://github.com/D00MFist/PersistentJXA)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [2025, godina Infostealer-a](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Iza dobrih starih LaunchAgents - 1 - datoteke za pokretanje shell-a](https://theevilbit.github.io/beyond/beyond_0001/)

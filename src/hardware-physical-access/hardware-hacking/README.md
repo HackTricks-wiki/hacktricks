@@ -51,7 +51,7 @@ SWD je Arm-ov dvožični debug interfejs zasnovan na paketima.<sup>[[4]](#refere
 
 Interfejs koristi dvosmerni **SWDIO** za podatke i **SWCLK** za takt. Mnogi uređaji implementiraju **Serial Wire/JTAG Debug Port (SWJ-DP)**, koji omogućava izbor između SWD-a i JTAG-a na zajedničkim pinovima.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Radna grupa IEEE 1149.1 — JTAG i boundary scan](https://sagroups.ieee.org/1149/1/)
 - [2] [Dokumentacija za JTAGulator](https://github.com/grandideastudio/jtagulator/wiki)

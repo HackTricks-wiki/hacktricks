@@ -47,7 +47,7 @@ Privilegovani wrapper koji prihvata OCI bundle pod kontrolom pozivaoca može izl
 
 Odvojeno od toga, [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) uticao je na upstream verzije `runc`-a od `1.0.0-rc93` do `1.1.11`; `1.1.12` sadrži upstream ispravku. Leaked deskriptori datoteka i nedovoljna provera radnog direktorijuma mogli su da smeste proces kontejnera izvan njegovog root-a tokom određenih tokova rada `runc run` ili `runc exec`. Brojevi deskriptora datoteka zavise od načina pozivanja, a broj verzije ne dokazuje da je sistem ranjiv ako je dobavljač preneo ispravke na starije verzije ili ako pozivalac ne može da utiče na privilegovano pozivanje runtime-a.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [runc: CLI alat za pokretanje kontejnera](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI specifikacija runtime-a: Mount-ovi](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

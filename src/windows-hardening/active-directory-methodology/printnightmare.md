@@ -144,7 +144,7 @@ Ako želite da **iznudite autentifikaciju** preko spooler-a umesto da učitavate
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft – KB5005652: Upravljanje novim podrazumevanim ponašanjem instalacije drajvera za Point and Print](https://support.microsoft.com/en-us/topic/kb5005652-manage-new-point-and-print-default-driver-installation-behavior-cve-2021-34481-873642bf-2634-49c5-a23b-6d8e9a302872)
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)

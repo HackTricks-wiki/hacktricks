@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Možete da napravite skriptu za **fuzz testiranje čitača tagova**: kopirajte podatke sa **važeće kartice**, napišite samo **Lua skriptu** koja **nasumično menja** jedan ili više nasumičnih **bajtova** i proverite da li se **čitač ruši** u bilo kojoj iteraciji.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Proxmark3 viki: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3 viki: HF Magic kartice](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

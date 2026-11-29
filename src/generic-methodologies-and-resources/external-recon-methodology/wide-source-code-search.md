@@ -121,7 +121,7 @@ Ovo je naročito korisno kada je zanimljiv string postojao samo u **release bran
 
 Za namenski lov na secrets, GitHub dorks na nivou cele organizacije i alate kao što su TruffleHog/Gitleaks, pogledajte [GitHub stranicu sa procurelim secrets](github-leaked-secrets.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Sintaksa GitHub Code Search-a](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

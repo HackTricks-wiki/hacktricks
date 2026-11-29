@@ -357,7 +357,7 @@ Dodajte `--grep 'Invalid user' --case-sensitive` ili `-k` (samo poruke kernela) 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [eBPFmon: Novi alat za istraživanje eBPF aplikacija i interakciju s njima](https://redcanary.com/blog/linux-security/ebpfmon/)
 - [2] [Kako koristiti komandu journalctl za pregled Linux logova](https://www.hostinger.com/tutorials/journalctl-command)

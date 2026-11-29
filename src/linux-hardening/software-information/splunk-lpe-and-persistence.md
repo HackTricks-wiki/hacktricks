@@ -156,7 +156,7 @@ Reprezentativna putanja korišćena tokom eksploatacije jeste:<sup>[[4]](#refere
 ```
 Ako Splunk radi sa previše privilegija ili ako korisnik `splunk` ima pristup opasnim skriptama, servisnim jedinicama u koje je moguće upisivati ili lošim `sudo` pravilima, ovo postaje čist lanac **LPE**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Zloupotreba Splunk Forwardera za RCE i Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Čuvajte se TraitorWare-a: korišćenje Splunk-a za Persistence](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

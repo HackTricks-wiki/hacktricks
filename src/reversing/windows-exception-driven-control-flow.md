@@ -68,7 +68,7 @@ popfq
 
 Ako handler želi samo jedan korak, obrišite `0x100` u polju `EFlags` konteksta koji se nastavlja, pa nastavite. Takođe razlikujte korake pokrenute pomoću TF-a od događaja hardverskih breakpointova proverom adrese okidača i stanja za otklanjanje grešaka; oba se mogu pojaviti kao `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Za WinDbg `sxe`, `sxd` i `sxi` postavke za first-/second-chance izuzetke pogledajte [automatizaciju izuzetaka u WinDbg-u](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Check Point Research - Anti-Debug: Izuzeci](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Obrada izuzetaka u debugger-u](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

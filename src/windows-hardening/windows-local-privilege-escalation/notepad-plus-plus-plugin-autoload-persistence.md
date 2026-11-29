@@ -98,7 +98,7 @@ Weaponized plugin može da pretvori Notepad++ u **reflective DLL loader**:<sup>[
 - Napravite osnovni spisak legitimnih plugin-ova i istražite svaki novi DLL koji izvozi uobičajeni Notepad++ plugin interfejs, ali i pokreće shell-ove, PowerShell ili mrežne beacon-e.
 - Zahtevajte instalaciju plugin-ova isključivo putem **Plugins Admin** i ograničite izvršavanje prenosivih kopija iz nepouzdanih putanja.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [TrustedSec - Notepad++ Plugins: Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ User Manual - Plugins](https://npp-user-manual.org/docs/plugins/)

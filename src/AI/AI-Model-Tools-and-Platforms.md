@@ -81,7 +81,7 @@ Za black-box fingerprinting i testiranje model-runner-a, agent builder-a, ML dem
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

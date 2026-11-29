@@ -85,7 +85,7 @@ Obično _execa_ pokušava da izvrši "_nvidia-smi.exe_", koji je naveden u prome
 
 Konkretno, argument se zamenjuje uticajem na putanje za razrešavanje komande i obradu argumenata u istorijskom parseru `cross-spawn`.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Electron: Zloupotreba nedostatka izolacije konteksta - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [RCE u Discord desktop aplikaciji](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

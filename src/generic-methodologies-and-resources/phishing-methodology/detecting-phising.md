@@ -145,7 +145,7 @@ Druga opcija je prikupljanje novoregistrovanih domena po TLD-u (na primer, preko
 
 Dodatna heuristika: pri obradi upozorenja tretirajte određene **TLD-ove sa ekstenzijama datoteka** (npr. `.zip`, `.mov`) sa dodatnim oprezom. U mamcima se često mogu pomešati sa nazivima datoteka; za veću preciznost kombinujte signal TLD-a sa ključnim rečima brenda i starošću NRD-a.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Remy Hax – Bit-skvotovanje Windows.com-a](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Preusmeravanje saobraćaja ka Microsoftovom windows.com pomoću bit-flippinga](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

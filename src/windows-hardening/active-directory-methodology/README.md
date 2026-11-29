@@ -1084,7 +1084,7 @@ Ako želite da otkrijete uobičajene AD tehnike, **nemojte se oslanjati samo na 
   - **Impersonacija tiketa**: Korišćenje **aes** ključeva za kreiranje tiketa pomaže u izbegavanju detekcije, jer se ne prelazi na NTLM.
   - **DCSync napadi**: Preporučuje se izvršavanje sa računara koji nije Domain Controller radi izbegavanja ATA detekcije, pošto će direktno izvršavanje sa Domain Controller-a pokrenuti upozorenja.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Vodič za napade na Domain Trusts](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Kovanje Trusts za obmanu u Active Directory-ju](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

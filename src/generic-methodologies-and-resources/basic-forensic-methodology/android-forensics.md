@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME može umesto toga da upisuje u prostor za skladištenje na uređaju pomoću `path=/sdcard/ram.lime`, ali to menja skladište uređaja i zahteva dovoljno slobodnog prostora. Zabeležite tu nuspojavu i izračunajte hash pribavljene slike.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [NIST SP 800-101 Rev. 1 - Smernice za forenziku mobilnih uređaja](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Smudge napadi na ekrane osetljive na dodir pametnih telefona](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

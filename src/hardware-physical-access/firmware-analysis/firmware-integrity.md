@@ -134,7 +134,7 @@ Koristite ovo za:
 - Testiranje manjih payload-ova pre nego što ih upišete u flash
 - Bezbedno pronalaženje function pointer-a, string-ova i descriptor tabela
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Pwnd Blaster: Hacking your PC using your speaker without ever touching it](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

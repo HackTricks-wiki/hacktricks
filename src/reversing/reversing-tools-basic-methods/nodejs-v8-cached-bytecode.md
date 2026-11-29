@@ -95,7 +95,7 @@ Prepoznaj i closure-e koji jednom pozivaju sačuvanu funkciju, brišu njenu refe
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Razbijanje pečata: statička deobfuskacija kompajliranog V8 bajtkoda JSCeal-a](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

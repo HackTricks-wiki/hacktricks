@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Mehanizam **ne** zahteva naslov issue-a, markere `hel`/`hey` niti konkretne izbore šifara prikazane ovde; oni identifikuju jednu implementaciju. Ideja koja se može ponovo koristiti jeste da se promenljivo stanje hosta razdvoji od dvosmerno šifrovanih objekata i da se oboje povežu sa ID-jem hosta.<sup>[[1]](#references)</sup> Za drugi GitHub-issue transport pogledajte [beleške o prilagođenom listener-u AdaptixC2](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Za rezervnu opciju koja koristi komentare na issue-u i rotira akreditive repozitorijuma umesto da prenosi stanje sesije, pogledajte [Veb servisi i dead-drop razrešivači](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Kaspersky Securelist – Operacija FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – REST API krajnje tačke za issue-e](https://docs.github.com/en/rest/issues/issues)

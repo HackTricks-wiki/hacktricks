@@ -125,7 +125,7 @@ Pretražite domen (registrar, datume registracije i isteka, name servere, IP adr
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) pruža onlajn interfejs za otkrivanje poddomena.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

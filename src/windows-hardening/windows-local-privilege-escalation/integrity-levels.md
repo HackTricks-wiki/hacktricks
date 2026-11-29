@@ -90,7 +90,7 @@ Nemaju sve datoteke i fascikle eksplicitnu minimalnu oznaku integriteta, **ali s
 
 Zbog ovih ograničenja, najbezbedniji pristup je da se **svaki proces pokreće na najnižem nivou integriteta koji mu i dalje omogućava da obavlja predviđeni posao**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft Learn – Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – MANDATORY_LEVEL enumeration](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

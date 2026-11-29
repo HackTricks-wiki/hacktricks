@@ -183,7 +183,7 @@ Zloupotreba nije u tome što hardlink menja dozvole. Zloupotreba je zabuna oko p
 - Nadgledajte `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` i neočekivane SUID datoteke.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Proveravajte SUID datoteke sa hardlinkovima i istražite prilagođene SUID omotače izvan standardnih sistemskih putanja.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [ld.so(8) — Linux stranica priručnika](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Linux stranica priručnika](https://man7.org/linux/man-pages/man1/strace.1.html)

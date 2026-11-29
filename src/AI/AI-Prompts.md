@@ -899,7 +899,7 @@ To znači da **samo vreme odziva** može biti dovoljno da otkrije tajne preko ob
 - Razmotrite dodavanje padding-a / normalizaciju latencije i izveštavanja o tokenima, uz svest da su odbrane zasnovane na vremenu nepouzdane i skupe.
 - Provajderi bi trebalo kriptografski da vežu artefakte rezonovanja za nalog, sesiju, model, zahtev i kontekst transkripta kako bi odbili ponovnu reprodukciju u drugom kontekstu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 - [1] [Konfiguracija vašeg AI agenta sada je payload: Kako napadači ciljaju harness agentskih alata za programere](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Inženjering prompt injection-a za napadače: Iskorišćavanje GitHub Copilot-a](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Daljinsko izvršavanje koda u GitHub Copilot-u putem prompt injection-a](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

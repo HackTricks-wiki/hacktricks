@@ -223,7 +223,7 @@ Procenu ESC11 obavite na hostu na kom radi CA, a koji može biti server član do
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [EKUwu: Ne samo još jedan AD CS ESC](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: Promene autentifikacije zasnovane na sertifikatima na Windows kontrolerima domena](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

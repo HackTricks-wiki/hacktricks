@@ -259,7 +259,7 @@ Preuzimajte builds sa zvaničnog sajta ili kompajlirajte objavljeni source. Secu
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Beleške o izdanju Cheat Engine 7.5](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [frida-ceserver bridge za remote targets](https://github.com/gmh5225/frida-ceserver)

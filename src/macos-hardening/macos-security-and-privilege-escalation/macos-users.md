@@ -33,7 +33,7 @@ Materijal za proveru lozinki lokalnih naloga i postupak njegovog izdvajanja obra
 
 macOS podržava i naloge aplikacija kod spoljnih provajdera. Daemon `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) posreduje u radu sa podacima Accounts frameworka, a dodaci za autentifikaciju mogu se pronaći u direktorijumu `/System/Library/Accounts/Authentication/`. To su nalozi aplikacija/usluga, a ne nužno identiteti koji mogu da se prijave na macOS prozoru za prijavljivanje. `accountsd` takođe čita poznate tipove naloga iz fajla `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Apple Developer — korisni teret za upravljanje uređajem Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD dozvole i vlasništvo: administratorski i root nalozi](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

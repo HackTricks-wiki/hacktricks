@@ -854,7 +854,7 @@ Odbrambene tačke za proveru
 - Niti koje kreira proxy DLL, a koje odmah pozivaju `LoadLibrary` za drugi DLL sa dešifrovanim nazivom.
 - Proxy DLL-ovi sa svim exportima, smešteni pored izvršnih datoteka dobavljača u direktorijumima za pripremu koji omogućavaju upis, kao što su `ProgramData`, `%TEMP%` ili putanje do raspakovanih arhiva.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Red Canary – Obaveštajni uvidi: januar 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - Podizanje privilegija pomoću TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

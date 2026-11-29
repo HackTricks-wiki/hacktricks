@@ -175,7 +175,7 @@ Za osetljive dokaze uvek radite na **kopiji** i sačuvajte hash vrednosti origin
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Iskorišćavanje aCropalypse: oporavak skraćenih PNG datoteka](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Trajni PHP payload-i u PNG datotekama: kako ubaciti PHP kod u sliku — i zadržati ga u njoj](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

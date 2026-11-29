@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Napadač sa write pristupom drop share-u može da otpremi testirani paket i sačeka da ga job koji ga koristi preuzme. U primeru sa Checkpoint-om, pristup share-u sa obnovljenog naloga omogućio je taj write; početni nalog sa niskim privilegijama mogao je samo da čita sadržaj share-a. Razlikujte ta dva preduslova. Za ekstenzije za **Visual Studio** koristite zasebno poglavlje [Visual Studio VSIX extension abuse](visual-studio-vsix-extension-abuse.md), a ne ovaj VS Code tok rada.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Događaji aktivacije](https://code.visualstudio.com/api/references/activation-events)

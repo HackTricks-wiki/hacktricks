@@ -190,7 +190,7 @@ Pozivni pomoćni program koji vraća `bcrypt(user_input || secret)` može otkrit
 
 За коришћење откривене тајне против другог налога потребан је и доказ да је изложени hash генерисан помоћу **исте** тајне и трансформације, као и засебан пут за приступ акредитивима или пријаву. Помоћни програм за хеширање који се покреће као root треба посматрати као oracle само ако корисник са нижим привилегијама може да га позове у складу са важећом политиком; пасивно испитивање хоста не мора да га позива нити да му шаље изабране лозинке.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [SkullSecurity - Sve što treba da znate o napadima produžavanja dužine hash-a](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Kod za autentifikaciju poruka sa ključem i hash-om](https://csrc.nist.gov/pubs/fips/198-1/final)

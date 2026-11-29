@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Rezultat ostaje oskudno opažanje, a ne kompletan dump čipa.<sup>[[5]](#references)[[6]](#references)</sup> Da biste zasebno pregledali upise, povežite `0x06` omogućavanje upisa, `0x05` provere statusa, opcode-ove za brisanje i komande `0x02` za programiranje stranice. Podaci za programiranje stranice slede adresu na MOSI-ju i nisu obuhvaćeni rekonstrukcijom koja samo čita.<sup>[[5]](#references)</sup> Analizirajte dobijenu sliku pomoću [analize firmvera](../firmware-analysis/) i pritom sačuvajte informacije o pokrivenosti čitanjem.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Analog Devices — Uvod u SPI interfejs](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [flashrom priručnik — CH341A SPI programator i opcije za čitanje/upisivanje](https://flashrom.org/classic_cli_manpage.html)

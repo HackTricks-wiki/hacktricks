@@ -106,7 +106,7 @@ Raniji nacrt je takođe tvrdio da postoji: EM postavka od **500 MHz–3 GHz** ko
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Dokumentacija za ChipWhisperer](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Rad o napadu Hertzbleed](https://www.hertzbleed.com/)

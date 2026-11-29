@@ -259,7 +259,7 @@ Beleške
 - Istu logiku možete primeniti i na druge COM komponente koje se često koriste; uvek prvo utvrdite stvarni `LIBID` iz `HKCR\CLSID\{CLSID}\TypeLib`.
 - Na 64-bitnim sistemima možete popuniti i potključ `win64` za 64-bitne potrošače.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Otmica TypeLib-a – Nova COM tehnika postojanosti (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – ZipLine kampanja: sofisticirani phishing napad usmeren na kompanije u SAD](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

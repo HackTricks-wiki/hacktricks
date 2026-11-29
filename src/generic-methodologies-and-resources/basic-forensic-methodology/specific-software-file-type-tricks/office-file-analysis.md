@@ -39,7 +39,7 @@ Za Office dokumente šifrovane lozinkom pogledajte [tok oporavka van mreže zasn
 
 Za Revit RFA datoteke koje koriste OLE/CFBF pogledajte [ponovno izračunavanje ECC-a, kontrolisani gzip i iskorišćavanje deserijalizatora](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md); taj tok iskorišćavanja parsera odvojen je od trijaže Office dokumenata.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Dokumentacija za OLE Compound File (CFBF)](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Terenski vodič za CTF forenziku](https://trailofbits.github.io/ctf/forensics/)

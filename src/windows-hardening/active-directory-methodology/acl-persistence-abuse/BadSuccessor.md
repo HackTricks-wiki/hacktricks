@@ -108,7 +108,7 @@ Nemojte pretpostaviti da je domen Windows Server 2025 ranjiv samo zato što post
 - [SharpSuccessor](https://github.com/logangoins/SharpSuccessor)
 - [NetExec `badsuccessor` modul](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [HTB: Eighteen - Zloupotreba BadSuccessor dMSA za sticanje Domain Admin privilegija (0xdf)](https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html)
 - [2] [Akamai - BadSuccessor: Zloupotreba dMSA za eskalaciju privilegija u Active Directory-ju](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)

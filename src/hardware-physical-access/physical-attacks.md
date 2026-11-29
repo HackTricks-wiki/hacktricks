@@ -235,7 +235,7 @@ Nakon desetog ciklusa, EC postavlja zastavicu koja nalaže BIOS-u da obriše NVR
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [GDDRHammer: Значајно ометање DRAM редова — Rowhammer напади између компоненти помоћу савремених GPU-ова](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: Форсирање GDDR меморије ради креирања GPU табела страница из забаве и користи](https://stefan1wan.github.io/files/GeForge.pdf)

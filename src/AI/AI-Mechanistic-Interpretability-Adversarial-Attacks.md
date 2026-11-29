@@ -69,7 +69,7 @@ Ovo je tehnika u fazi istraživanja **white-box**, a ne demonstrirani napad na C
 
 MLP-ovi za slike omogućavaju neuobičajeno direktno kombinovanje osobina. Transformer je teži jer pažnja mora da prikupi izabrane aktivacije osobina u isti rezidualni tok; rad ne pokazuje kako to nametnuti za kombinaciju van distribucije. Tvrdnje o manipulisanju pravcima ponašanja ili odbijanja, fizičkim sistemima vida ili frontier modelima stoga ostaju hipoteze.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Wilkinson and Anley — Preliminarno istraživanje interpretabilnih adversarijalnih napada posredstvom interferencije osobina u superpoziciji (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpretabilni adversarijalni napadi u superpoziciji](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

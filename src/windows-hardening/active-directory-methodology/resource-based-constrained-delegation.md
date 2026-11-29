@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Ako su LDAP signing/channel binding **isključeni** i možete da napravite machine account, alati poput **KrbRelayUp** mogu da proslede prinudno izazvanu Kerberos autentifikaciju na LDAP, podese `msDS-AllowedToActOnBehalfOfOtherIdentity` za vaš machine account na objektu ciljnog računara i odmah se predstave kao **Administrator** pomoću S4U-a sa udaljenog računara.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Mahanje repom psa: Zloupotreba Resource-Based Constrained Delegation za napad na Active Directory](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Još jedna reč o delegiranju – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

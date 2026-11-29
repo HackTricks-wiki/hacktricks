@@ -318,7 +318,7 @@ Na OpenBSD-u, kada je S/Key konfigurisan, `/etc/skey` je u vlasništvu `root:aut
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [pkexec/pkttyagent autentifikacija bez GUI sesije (NixOS issue #18012)](https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903)
 - [2] [SystemGroups - Debian Wiki](https://wiki.debian.org/SystemGroups)

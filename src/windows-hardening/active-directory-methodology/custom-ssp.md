@@ -39,7 +39,7 @@ Pratite promene u `...\Lsa\Security Packages` i neočekivano učitavanje DLL-ova
 
 Kada je kompatibilno, omogućite dodatnu LSA zaštitu i istražite nepotpisane ili neočekivane SSP DLL-ove. Microsoft posebno dokumentuje LSA zaštitu kao kontrolu protiv code injection-a koji bi mogao ugroziti credentiale.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft Learn - Registrovanje SSP/AP DLL-ova](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

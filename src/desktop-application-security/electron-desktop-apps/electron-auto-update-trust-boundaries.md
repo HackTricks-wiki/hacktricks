@@ -35,7 +35,7 @@ Proverite da li cilj obezbeđuje i sledeća svojstva.<sup>[[1]](#references)[[2]
 - razdvaja produkciju od neprodukcije pomoću različitih ključeva/kanala ili autentifikovanih podataka o smernicama za izdanja; i
 - instalira već verifikovanu otvorenu datoteku (ili ekvivalentni nepromenljivi rukovalac/objekat) umesto da ponovo razrešava istu putanju.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Referentna implementacija Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Projektovanje bezbednog mehanizma za automatsko ažuriranje Electron aplikacija](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

@@ -14,6 +14,6 @@
 - [**Python virtuelna okruženja (`venv`) i izgradnja wheel paketa**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**Pretrage MD5 sufiksa za izabrani ulaz i heševa numeričke nule**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 {{#include ../../banners/hacktricks-training.md}}

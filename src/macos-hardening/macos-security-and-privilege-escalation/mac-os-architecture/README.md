@@ -118,7 +118,7 @@ macos-system-extensions.md
 - RSR update-i su uglavnom mnogo manji od potpunih OS update-a i zahtevaju niži nivo baterije za instalaciju.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [The Mac Hacker's Handbook](https://www.amazon.com/-/es/Charlie-Miller-ebook-dp-B004U7MUMU/dp/B004U7MUMU/ref=mt_other?_encoding=UTF8&me=&qid=)
 - [2] [The Art of Mac Malware, Vol. 1 — Analysis](https://taomm.org/vol1/analysis.html)

@@ -235,7 +235,7 @@ Sam PRT string nije dovoljan jer Microsoft Entra zahteva dokaz posedovanja povez
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Alati hakera – Mimikatz moduli](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB i Entra ID: Upoznajte svoj novi cache flow](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

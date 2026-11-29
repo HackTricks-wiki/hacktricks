@@ -95,7 +95,7 @@ Ključni OPSEC pokazatelji pri korišćenju ove varijante:<sup>[[5]](#references
 - Microsoft je počeo postepeno da ukida **izdavanje servisnih ticket-a pomoću RC4** zbog CVE-2026-20833; nametanje samo AES etype-ova na KDC-u istovremeno ojačava domen i usklađeno je s diamond/sapphire alatima (/opsec već nameće AES). Upotreba RC4 u falsifikovanim PAC-ovima sve će više upadati u oči.<sup>[[6]](#references)</sup>
 - Splunk Security Content projekat distribuira telemetriju iz attack-range okruženja za diamond tickets, kao i detekcije poput *Windows Domain Admin Impersonation Indicator*, koja povezuje neuobičajene nizove događaja Event ID 4768/4769/4624 i promene grupa u PAC-u. Ponovno puštanje tog skupa podataka (ili generisanje sopstvenog pomoću gorenavedenih komandi) pomaže u proveri SOC pokrivenosti za T1558.001, uz pružanje konkretne logike upozorenja koju možete izbeći.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Palo Alto Unit 42 – Dragoceno drago kamenje: Nova generacija Kerberos napada (2022)](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket: Volimo da se igramo ticketima (2023)](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

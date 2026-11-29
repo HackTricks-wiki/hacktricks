@@ -86,7 +86,7 @@ Ako možete da pročitate privatni ključ Enterprise CA-a iz skladišta mašinsk
 - Za tajne aplikacija koje nisu povezane sa putanjom CA ključa, DPAPI ili DPAPI-NG mogu učiniti kopiranu datoteku sa podacima nedovoljnom tako što je štite za korisnika, mašinu, grupu ili drugi ovlašćeni principal. Ovo ne štiti običan tekst koji je već dostupan kompromitovanom principalu.<sup>[[4]](#references)</sup>
 - Održavajte putanje za otpremanje, privremene datoteke i izdvajanje kao neizvršne i odvojene (odbrana u web kontekstu koja se često kombinuje sa ovim lancem post‑exploitation).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft – Zadaci održavanja volumena (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege korišćen za čitanje CA ključa → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

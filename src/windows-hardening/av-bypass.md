@@ -1548,7 +1548,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - `create_memory_based_log` prolazi kroz globalnu tabelu pokazivača na funkcije `memory_generators` i pokreće po jednu nit za svaki omogućen modul (Telegram, Discord, Steam, snimci ekrana, dokumenti, ekstenzije pregledača itd.). Svaka nit upisuje rezultate u deljene bafere i prijavljuje broj svojih fajlova nakon čekanja od približno 45 sekundi na niti.
 - Po završetku, sve se pakuje u ZIP pomoću statički povezane biblioteke `miniz` kao `%TEMP%\\Log.zip`. `ThreadPayload1` zatim čeka 15 sekundi i šalje arhivu u segmentima od 10 MB putem HTTP POST zahteva na `http://<C2>:6767/upload`, lažno predstavljajući granicu pregledača `multipart/form-data` (`----WebKitFormBoundary***`). Svaki segment dodaje `User-Agent: upload`, `auth: <build_id>`, opcioni `w: <campaign_tag>`, a poslednji segment dodaje `complete: true` kako bi C2 znao da je ponovno sastavljanje završeno.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Advanced Evasion Tradecraft: Precision Module Stomping](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)

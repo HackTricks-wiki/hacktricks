@@ -101,7 +101,7 @@ Povezivanje događaja `4662` (izmena atributa), `4741` (kreiranje računara/nalo
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [BadSuccessor: Zloupotreba dMSA-a za eskalaciju privilegija u Active Directory-ju – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – Kada dobri nalozi krenu po zlu: Iskorišćavanje Delegated Managed Service Accounts](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

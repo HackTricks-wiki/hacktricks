@@ -504,7 +504,7 @@ Nakon kampanje, ponovo pustite sačuvani korpus reda čekanja da biste generisal
 
 Pokrenite komandu iz **istog paketa** i sa istim ciljem `-fuzz` kako bi gosentry razrešio odgovarajuće stanje keširane kampanje.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Fuzzing mutacionom gramatikom](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

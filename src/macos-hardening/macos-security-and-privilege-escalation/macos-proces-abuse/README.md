@@ -357,7 +357,7 @@ Imajte na umu da za pozivanje ove funkcije morate imati **isti uid** kao proces 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Shield — detekcija ubacivanja u macOS procese otvorenog koda (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — EndpointSecurity framework](https://developer.apple.com/documentation/endpointsecurity)

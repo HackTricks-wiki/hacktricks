@@ -335,7 +335,7 @@ Dodatne ideje za ublažavanje
 - Ne dozvolite proizvoljan `CodeType.replace(...)` nad nepouzdanim ulazom ili uvedite stroge strukturne provere rezultujućeg code objekta.
 - Razmotrite pokretanje nepouzdanog koda u zasebnom procesu uz sandboxing na nivou OS-a (seccomp, job objects, containers), umesto oslanjanja na CPython semantiku.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Splitline-ov HITCON CTF 2022 writeup „V O I D“ (poreklo ove tehnike i exploit chain na visokom nivou)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Python 3.13 `dis` dokumentacija (bytecode indeksi, upakovani operandi imena i inline caches)](https://docs.python.org/3.13/library/dis.html)

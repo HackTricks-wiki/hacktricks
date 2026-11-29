@@ -197,7 +197,7 @@ Ideje za detekciju i ojačavanje bezbednosti:
 - Ograničite DA/Admin prijavljivanja na određene servise.
 - Za privilegovane naloge postavite opciju „Nalog je osetljiv i ne može se delegirati“.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [HTB: Delegate — kredencijali SYSVOL-a → Targeted Kerberoast → Unconstrained Delegation → DCSync do DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

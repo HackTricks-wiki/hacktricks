@@ -155,7 +155,7 @@ find / -maxdepth 3 \( -name docker.sock -o -name containerd.sock -o -name crio.s
 - Sumnjivi mount-ovi i runtime socket-i često omogućavaju brži put do uticaja nego bilo koji kernel exploit.
 - Kombinacija slabih runtime podešavanja i slabih ograničenja resursa obično ukazuje na generalno permisivno container okruženje, a ne na jednu izolovanu grešku.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Kubernetes standardi bezbednosti podova](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Bezbednosno obaveštenje za Docker: višestruke ranjivosti u runc, BuildKit i Moby](https://docs.docker.com/security/security-announcements/)

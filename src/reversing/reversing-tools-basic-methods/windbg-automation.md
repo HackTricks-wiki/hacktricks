@@ -83,7 +83,7 @@ Za logiku koju je nezgodno izraziti u komandnom jeziku, PyKD Python-u izlaže ti
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Corelan: Debugging - WinDBG(X) automatizacija i skriptovanje - 1. deo](https://corelan.be/index.php/2026/04/17/debugging-windbgx-automation-scripting-part-1)
 - [2] [Microsoft: sx, sxd, sxe, sxi, sxn, sxr, sx- (Postavljanje izuzetaka)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)

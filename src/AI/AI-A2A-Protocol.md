@@ -125,7 +125,7 @@ Polja agent kartice i rezultati zadataka takođe su nepouzdan ulaz za agenta koj
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Specifikacija protokola A2A](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — Predstavljamo Agent2Agent Protocol (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

@@ -416,7 +416,7 @@ Pomoćni proces za bezbednu radnu površinu može da ugrozi UAC prompt ako koris
 
 Ring bafer ima 128 slotova od po 173 bajta. Brojači upisa i čitanja nalaze se na adresama `0x414` i `0x418`, a slot `N` na adresi `0x41c + 173*N`. Postavite prvi bajt slota na `0` za običan tekst, kopirajte 40-bajtni Windows `INPUT` odmah iza njega, a zatim uvećajte brojač upisa. Za administratora sa srednjim nivoom integriteta koji vidi prompt za saglasnost, pritisak i otpuštanje tastera `Y` može da aktivira potvrdno UAC dugme nakon pokretanja izvršne datoteke koja traži povišene privilegije; ne može da odgovori na prompt za akreditive standardnog korisnika. **Provera saglasnosti je i dalje bitna**: pomoćni proces prosleđuje unos tek pošto korisnik odobri njegov `InputEnabled` prompt za tekući period autorizacije od 90 dana. Samo mapiranje sa dozvolama za čitanje i pisanje nije dokaz da unos stiže do prompta; uporedite brojač čitanja pre i posle kontrolisanog testa. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Kako funkcioniše User Account Control](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

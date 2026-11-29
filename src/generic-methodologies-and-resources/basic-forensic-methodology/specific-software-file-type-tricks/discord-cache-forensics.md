@@ -88,7 +88,7 @@ CLI definiše ove opcije i nazive izlaznih datoteka:<sup>[[2]](#references)</sup
 - Tretirajte izdvojene URL-ove webhookova kao akreditive. Nemojte ih pozivati samo da biste proverili da li su aktivni; bezbedno ih sačuvajte, koordinirajte njihovo opozivanje ili rotaciju i koristite povezanu mrežnu telemetriju za retroaktivnu potragu.<sup>[[7]](#references)</sup>
 - Brisanje na strani servera ne garantuje uništenje lokalno keširanih bajtova. Ako je moguće prikupljanje, pre uklanjanja ili ponovnog kreiranja keša prikupite ceo direktorijum `Cache` i povezane susedne keševe (`Code Cache`, `GPUCache`).<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Discord Forensic Suite (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord Forensic Suite CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

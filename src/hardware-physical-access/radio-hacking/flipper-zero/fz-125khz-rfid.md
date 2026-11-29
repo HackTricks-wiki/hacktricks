@@ -45,7 +45,7 @@ Slično tome, na prikazanoj HID kartici odštampana su samo dva od tri bajta ID-
 
 Nakon očitavanja oznake ili ručnog unosa njenog ID-ja, Flipper Zero može da emulira sačuvani credential. Za podržane upisive oznake, može i da upiše sačuvane podatke na kompatibilnu karticu.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Flipper Zero: Upoznavanje sa RFID protokolima](https://blog.flipperzero.one/rfid/)
 

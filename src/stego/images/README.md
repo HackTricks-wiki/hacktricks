@@ -301,7 +301,7 @@ Repozitorijum: https://github.com/dhsdshdhk/stegpy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Flagvent 2025 (Medium) — pink, Santa-in spisak želja, Božićni metapodaci, uhvaćeni šum](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [HackVent 2024 write-up — Izokrenute boje](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

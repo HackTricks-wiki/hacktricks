@@ -145,7 +145,7 @@ Ukratko, ACL-ovi i ACE-ovi omogućavaju definisanje precizne kontrole pristupa, 
 | 30          | Generic Write                      | Sve što je potrebno za upis u datoteku    |
 | 31          | Generic Read                       | Sve što je potrebno za čitanje datoteke   |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Kako sistem koristi ACL-ove - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL i ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

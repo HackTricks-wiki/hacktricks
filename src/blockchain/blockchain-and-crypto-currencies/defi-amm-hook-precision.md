@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Možete li da konstruišete Δin koji jedva prelazi granicu i aktivira povoljnu granu zaokruživanja? Testirajte oba smera i exactInput i exactOutput.
 - Da li hook prati kredite ili razlike po pozivaocu koje se kasnije mogu povući? Pobrinite se da se ostatak neutrališe.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Naknadna analiza Bunni eksploatacije (septembar 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Bunni V2 eksploatacija: potpuna analiza hakovanja](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

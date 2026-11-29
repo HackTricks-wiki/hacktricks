@@ -296,7 +296,7 @@ Nedavna telemetrija Red Canary-ja pokazuje da stabilan indikator **nije jedna ko
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Ispravite klik: sprečavanje ClickFix vektora napada](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [Pastejacking PoC – GitHub](https://github.com/dxa4481/Pastejacking)

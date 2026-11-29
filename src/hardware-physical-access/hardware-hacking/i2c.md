@@ -251,7 +251,7 @@ Kada utvrdite najkraći ispravan okvir i kontrolni zbir, ispitajte sve vrednosti
 
 Ako test zaglavi periferiju, automatizujte po jedan izolovan slučaj pri svakom pokretanju, koristeći eksterni kontroler: povežite se preko SSH-a, izvršite slučaj, sačuvajte sirov zahtev/odgovor i vremenske podatke, ponovo pokrenite sistem ili ga isključite pa uključite, sačekajte da se zdravstvene provere oporave i nastavite. Kasnije premeštanje komponente na fixture kojim upravlja mikrokontroler može da omogući deterministička resetovanja, direktnu kontrolu napajanja i brže fuzz testiranje.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Dokumentacija za Bus Pirate — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — Specifikacija I²C-bus-a i korisnički priručnik](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

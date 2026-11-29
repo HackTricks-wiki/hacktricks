@@ -113,7 +113,7 @@ Ključna pouka nije tačna implementacija istorijskog exploita, već implikacija
 
 Nedavni runtime CVE-ovi, kao što su `CVE-2024-21626` u `runc`, utrke pri mountovanju u BuildKit-u i greške u parsiranju u containerd-u, potvrđuju isto. Verzija runtime-a i nivo zakrpa deo su bezbednosne granice, a ne samo nebitni detalji održavanja.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Izlazak iz Docker-a pomoću runC – objašnjenje CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

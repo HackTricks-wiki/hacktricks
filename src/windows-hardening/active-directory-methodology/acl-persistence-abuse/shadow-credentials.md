@@ -61,7 +61,7 @@ ADWS može da prenese upis key credential-a kada je direktni LDAP filtriran. Pog
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Shadow Credentials: Zloupotreba mapiranja naloga pomoću Key Trust-a za preuzimanje naloga](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - Alat za preuzimanje AD naloga manipulacijom atributom msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

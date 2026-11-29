@@ -411,7 +411,7 @@ Praktični lanci na ovoj stranici provereni su na lokalnom Linux minikube čvoru
 
 Isti čvor je izložio `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` i `config.gz`, ali nije izložio `uevent_helper`, EFI promenljive, termalne unose ni `sched_debug`. Destruktivni okidači jezgra nisu pokrenuti. Ovo potvrđuje da se lanci koji uključuju host-root, `/var`, kubelet stanje, sockete i procese na hostu mogu reprodukovati, dok tehnike sa procfs/sysfs pomoćnim mehanizmima moraju zavisiti od konkretnog jezgra, režima mount-a, putanje payload-a i okidača.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Lokalne datoteke i putanje koje koristi Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Kontejner cilium-agent može da pristupi hostu preko `hostPath` mount-a](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

@@ -81,7 +81,7 @@ Na izdanjima koja ga i dalje podržavaju, ovo koristi `/usr/libexec/security_aut
 
 <figure><img src="../../../images/image (10).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [authenticate-admin-nonshared - Pregled macOS Authorization Right-a](https://www.dssw.co.uk/reference/authorization-rights/authenticate-admin-nonshared/)
 - [2] [Apple Authorization Services Programming Guide (arhiva)](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/)

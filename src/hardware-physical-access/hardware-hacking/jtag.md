@@ -177,7 +177,7 @@ Potreban vam je BSDL uređaja da biste znali redosled bitova u boundary registru
 - Nemojte postavljati lako dostupne test padove; sakrijte testne vias, uklonite/postavite otpornike da biste izolovali TAP, koristite konektore sa ključem ili pogo-pin fixture-e.
 - Zaključavanje debug-a pri uključivanju: blokirajte TAP dok se ne pokrene ROM koji sprovodi secure boot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [OpenOCD korisnički vodič – JTAG komande i konfiguracija](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Espressif ESP32‑S3 JTAG debagovanje (USB‑JTAG, upotreba OpenOCD-a)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

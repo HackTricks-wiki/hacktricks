@@ -171,7 +171,7 @@ Redosled tretirajte kao smernicu, a ne kao dokaz. Operacije kopiranja, ekstrakci
 - Ograničite pristup putanji `/proc/<pid>/fd`; dereferenciranje ovih linkova kontrolišu ptrace provere pristupa i dozvole fajlova.<sup>[[6]](#references)</sup> Gde je moguće, ograničite šire metapodatke o procesima i inspekciju između korisnika.
 - Nadgledajte writable mount point-e, neočekivane hardlinkove ka privilegovanim fajlovima i osetljive fajlove koji su obrisani, ali su i dalje otvoreni.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [mount(8) — Linux stranica priručnika](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — Linux stranica priručnika](https://man7.org/linux/man-pages/man8/debugfs.8.html)

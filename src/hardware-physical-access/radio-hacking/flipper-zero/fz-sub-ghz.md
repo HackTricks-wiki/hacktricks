@@ -99,7 +99,7 @@ Pre emitovanja proverite zvaničnu listu regionalnih frekvencija.<sup>[[6]](#ref
 > [!TIP]
 > Prikažite dBm vrednosti sačuvanih frekvencija
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Sub-GHz – korisnička dokumentacija za Flipper Zero](https://docs.flipperzero.one/sub-ghz)
 - [2] [Tehnički list CC1101 kompanije Texas Instruments](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

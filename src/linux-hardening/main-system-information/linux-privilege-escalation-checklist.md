@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Sudo bezbednosno obaveštenje: sudoedit omogućava proizvoljno uređivanje fajlova](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Oracle Linux dokumentacija: systemd drop-in konfiguracija](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

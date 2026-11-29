@@ -105,7 +105,7 @@ window.electronSend = (event, data) => {
 ```
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Hakovanje savremenih desktop aplikacija pomoću XSS-a i RCE-a — radionica](https://www.youtube.com/watch?v=xILfQGkLXQo)
 - [2] [Kako sam hakovao Microsoft Teams i dobio 150.000 dolara na Pwn2Own takmičenju](https://speakerdeck.com/masatokinugawa/how-i-hacked-microsoft-teams-and-got-150000-dollars-in-pwn2own)

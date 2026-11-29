@@ -1146,7 +1146,7 @@ Pri autentifikaciji preko poverenja, AD dodaje **Authenticated Users SID** u kor
 Oba slučaja dovode do **povećanja površine napada** između šuma. Napadač bi mogao da iskoristi postavke šablona sertifikata kako bi stekao dodatne privilegije u stranom domenu.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [aniqfakhrul/CVE-2026-54121 PoC repozitorijum](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Tehnička analiza Certighost-a](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

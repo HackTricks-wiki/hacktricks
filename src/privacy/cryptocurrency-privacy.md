@@ -129,7 +129,7 @@ Pre raspolaganja značajnom vrednošću, prekogranične aktivnosti, koordinacije
 
 Za Bitcoin Silent Payments, potpuno shielded Zcash, GNU Taler, federated Chaumian e-cash i BOLT 12, nastavite na [Protokole plaćanja koji čuvaju privatnost](privacy-preserving-payment-protocols.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Bitcoin.org — Zaštitite svoju privatnost](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Funkcije privatnosti](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

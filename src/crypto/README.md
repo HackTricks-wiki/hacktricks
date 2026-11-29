@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath je često koristan za algebarske proračune, proračune s rešetkama, RSA i proračune eliptičkih krivih.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [PyCryptodome dokumentacija - Instalacija](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath dokumentacija - Vodič za instalaciju](https://doc.sagemath.org/html/en/installation/)

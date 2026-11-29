@@ -1244,7 +1244,7 @@ def check_permission(super_user):
 
 biće zaobiđeno
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Pyjail](https://lbarman.ch/blog/pyjail/)
 - [2] [Izlazak iz Python sandboxa - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)

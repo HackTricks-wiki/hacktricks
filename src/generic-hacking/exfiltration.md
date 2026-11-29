@@ -632,7 +632,7 @@ wine exe2bat.exe nc.exe nc.txt
 
 Zatim kopirajte i nalepite tekst u windows-shell, pa će biti kreirana datoteka pod nazivom nc.exe.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Prenos datoteka u Windows](https://chryzsh.gitbooks.io/pentestbook/content/transfering_files_to_windows.html)
 - [2] [Google Public DNS - DNS-over-HTTPS (DoH)](https://developers.google.com/speed/public-dns/docs/doh)

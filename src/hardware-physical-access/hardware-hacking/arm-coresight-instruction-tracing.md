@@ -50,7 +50,7 @@ Dve nezavisne radnje firmware-a mogu da prekinu ispravan trace. Promena PLL-a po
 
 Odvojeno od toga, firmware može da preusmeri SWO pin na drugu periferiju. U primeru, podešavanje GPIO alternate-function-a prebacilo je PB3 na I2C2 SDA, pa nijedno podešavanje dekodera nije moglo da vrati trace na tu žicu. Pronađite odgovarajuću GPIO inicijalizaciju u firmware-u, pa ili zamenite njene pozive Thumb NOP-ovima iste veličine (`0xBF00` po halfword-u) ili zaustavite jezgro i vratite konfiguraciju pina kompatibilnu sa trace-om preko SWD-a. Oba pristupa mogu da onemoguće preusmerenu periferiju; firmware može ponovo da prepiše i podešavanje pina vraćeno tokom izvršavanja. Pri vraćanju pina tokom izvršavanja, podesite SWO delilac za trenutni HCLK.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Praćenje instrukcija: ARM tracing uživo pomoću ETM-a, ITM-a i TPIU-a](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD konfiguracija ETM/TPIU-a](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

@@ -54,7 +54,7 @@ Pokrenite isti `fetch("file:///etc/hosts")` u glavnom dokumentu i u worker-u da 
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [EMBRACE: Tehnički pregled ugrađenih pregledača u desktop AI asistentima](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Hakovanje pet AI asistenata pomoću ugrađenih pregledača](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

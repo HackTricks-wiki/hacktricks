@@ -105,7 +105,7 @@ Za kod drajvera primenite ova pravila:<sup>[[3]](#references)[[4]](#references)<
 - Izbegavajte klase `File*BypassAccessCheck` za operacije pokrenute od korisnika. Ako im je interni kod zaista potreban, ograničite tu putanju одлуком о ауторизацији која је независна од заставица приступа које контролише корисник.
 - Закрпите погођене системе. Рањива површина је релевантна када Virtual Machine Platform учитава `storvsp.sys`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

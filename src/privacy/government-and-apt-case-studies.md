@@ -127,7 +127,7 @@ valid accounts + native tools
 | Infrastruktura je deljena i kratkog veka | China-nexus ORBs | klasterizujte ponašanje/topologiju i pratite promene uloga tokom vremena |
 | Više slabih razdvajanja se kombinuje | DPRK personas + VPN + crypto + OTC | povežite identity, device, network, payment i fizičke dokaze |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Volexity — The Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Disruption of the GRU-controlled Moobot router botnet](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

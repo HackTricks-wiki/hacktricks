@@ -214,7 +214,7 @@ Za praktično pronalaženje putanja, modelovanje ulaza, hook-ove funkcija i prov
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [angr dokumentacija](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

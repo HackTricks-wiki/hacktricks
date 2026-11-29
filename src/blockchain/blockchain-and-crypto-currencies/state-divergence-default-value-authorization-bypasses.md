@@ -75,7 +75,7 @@ Regresiona svojstva koja otkrivaju najviše problema su:<sup>[[1]](#references)[
 - Neuspešni pokušaji dodele ovlašćenja samom sebi ne menjaju ACL niti omogućavaju naknadne privilegovane pozive.
 - Promene režima ne mogu neprimetno da promene koja se reprezentacija smatra merodavnom pri proveri ovlašćenja.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Odstupanje stanja omogućava neovlašćen pristup (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Ispravka provera zastarele ponude](https://github.com/provenance-io/provenance/pull/2734)

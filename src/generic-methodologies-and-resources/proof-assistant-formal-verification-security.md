@@ -60,7 +60,7 @@ Razlikujte slojeve prilikom trijaže nalaza:<sup>[[3]](#references)</sup>
 
 `lean4checker` pruža korisnu višeslojnu odbranu, ali veruje strukturnoj ispravnosti `.olean` datoteka, a pokretanje nepouzdanog Lean meta-koda samo po sebi može da ugrozi okruženje za proveru. Za dokaze visokog rizika, comparator izvozi dokaz izvan sandbox-a, proverava iskaz u odnosu na pouzdani izazovni iskaz i može ponovo da ga izvrši kroz nezavisno implementirane proverivače; raznovrsnost implementacija smanjuje mogućnost da jedna te ista greška kompajlera, okruženja izvršavanja ili kernela svuda potvrdi isti netačan rezultat.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [`String.Pos.Raw.extract` neusaglašenost modela i okruženja izvršavanja i upotreba nakon oslobađanja memorije - Lean problem #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Ispravka neusaglašenosti modela i okruženja izvršavanja za `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

@@ -448,7 +448,7 @@ cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
 Dodajte fuzz target u svoj repozitorijum i pokrenite ga u svom pipeline-u.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Baza podataka RustSec bezbednosnih saveta](https://rustsec.org)
 - [2] [Cargo-vet: „Revizija Rust zavisnosti“](https://mozilla.github.io/cargo-vet/)

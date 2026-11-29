@@ -151,7 +151,7 @@ Ako angažman počinje od dostupne udaljene MCP krajnje tačke, koristite [tok r
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Privlačenje pažnje: kako napadači zloupotrebljavaju AI CLI alate (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Model Context Protocol (MCP)](https://modelcontextprotocol.io)

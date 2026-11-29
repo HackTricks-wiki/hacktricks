@@ -406,7 +406,7 @@ Ovu vrstu ublažavanja vredi imati na umu i kod drugih kernel LPE-ova: ako ekspl
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [HTB Bamboo – otmica skripte koja se izvršava kao root u PaperCut direktorijumu koji korisnik može da menja](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

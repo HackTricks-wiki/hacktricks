@@ -48,7 +48,7 @@ Nakon dobijanja administratorskog pristupa, utvrdite koji su kontroleri rashladn
 - [Тестирање OPC UA-а](../network-services-pentesting/4840-pentesting-opc-ua.md) обухвата индустријску услугу за размену података.
 - [Тестирање BACnet-а](../network-services-pentesting/47808-udp-bacnet.md) обухвата мреже за контролу аутоматизације зграда.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [NIST SP 800-82 Rev. 3 - Водич за безбедност оперативне технологије (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Заобилажење аутентификације у Danfoss System-Managers SM800 и SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

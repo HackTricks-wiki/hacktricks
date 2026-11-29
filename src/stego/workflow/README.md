@@ -163,7 +163,7 @@ Pomoćnik za pretvaranje binarnog zapisa u sliku:
 
 Za šire zbirke steganografskih alata i resurse za specifične tehnike pogledajte objedinjeni stego-toolkit i pažljivo odabranu listu 0xRick-a.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [DominicBreuker/stego-toolkit - Docker slika sa objedinjenim najpopularnijim steganografskim alatima](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — ECMA-376 konvencije za otvoreno pakovanje](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

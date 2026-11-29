@@ -1050,7 +1050,7 @@ Isti izveštaj detaljno opisuje podrazumevane vrednosti, wildcard listenere, de�
 - [https://github.com/securesocketfunneling/ssf](https://github.com/securesocketfunneling/ssf)
 - [https://github.com/z3APA3A/3proxy](https://github.com/z3APA3A/3proxy)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Skrivanje u senkama: skriveni tuneli pomoću QEMU virtualizacije](https://trustedsec.com/blog/hiding-in-the-shadows-covert-tunnels-via-qemu-virtualization)
 - [2] [Check Point Research – Pre ToolShell-a: istraživanje prethodnih ransomware operacija grupe Storm-2603](https://research.checkpoint.com/2025/before-toolshell-exploring-storm-2603s-previous-ransomware-operations/)

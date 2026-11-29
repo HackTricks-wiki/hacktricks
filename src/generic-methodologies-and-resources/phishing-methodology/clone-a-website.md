@@ -29,7 +29,7 @@ Repozitorijum Social-Engineer Toolkit (SET) navodi SET kao open-source penetrati
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [GNU Wget priručnik](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Python `http.server` dokumentacija](https://docs.python.org/3/library/http.server.html)

@@ -40,7 +40,7 @@ Prilikom pregleda KYC ili liveness integracije proverite da li ona:<sup>[[1]](#r
 - koristi **stabilne ili predvidive izazove** koji se mogu unapred snimiti i proslediti u generation pipeline;
 - detektuje **monkeypatching funkcije `getUserMedia`**, virtuelne kamere, nedoslednu telemetriju browser hardvera ili nedostatak device attestation-a.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Synacktiv - Zaobilaženje provere uzrasta pomoću generativnih video modela](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

@@ -87,7 +87,7 @@ Najjači signal je neslaganje između slojeva, a ne jedno ime datoteke ili hash.
 4. Callback-ovi za objekte/registar/procese/slike, minifilter instance i hook-ovi čije adrese ne pripadaju normalno nabrojanom driver-у.
 5. Razlike između inventara procesa, modula, callback-ова i mreže zasnovanih na listama i onih zasnovanih na skeniranju.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Kaspersky Securelist - HoneyMyte unapređuje CoolClient pomoću potpisanog Windows kernel rootkit-а](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [LocalStranger README datoteka](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

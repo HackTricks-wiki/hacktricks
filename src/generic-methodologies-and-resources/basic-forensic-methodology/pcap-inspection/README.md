@@ -212,7 +212,7 @@ wifi-pcap-analysis.md
 usb-keystrokes.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Wireshark vodič za korisnike: Otvaranje datoteka snimanja](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - online servis za popravku pcap / pcapng datoteka](https://f00l.de/hacking/pcapfix.php)

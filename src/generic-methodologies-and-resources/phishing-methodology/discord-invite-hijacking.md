@@ -57,7 +57,7 @@ Ovaj pristup izbegava direktna preuzimanja datoteka i koristi poznate elemente k
 - Pratite status boostovanja Discord servera i preuzimanje vanity URL-ova.<sup>[[1]](#references)[[2]](#references)</sup>
 - Edukujte korisnike da provere autentičnost servera i izbegavaju izvršavanje komandi nalepljenih iz clipboard-a.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Od poverenja do pretnje: Hijacked Discord invite linkovi korišćeni za višestepenu isporuku malware-a](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Custom Invite Link – Discord podrška](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

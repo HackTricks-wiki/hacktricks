@@ -702,7 +702,7 @@ Saveti za odbranu:
 - Pokrećite crawler-e sa fingerprint-ovima nalik onima na mobilnim uređajima i omogućenim JS-om da biste otkrili skriveni sadržaj.
 - Upozoravajte na sumnjive odgovore 500 nakon `POST /detect` na novoregistrovanim domenima.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Generisanje varijacija domena koje se koriste u phishingu (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Pronalaženje phishinga: alati i tehnike (0xPatrik)](https://0xpatrik.com/phishing-domains/)

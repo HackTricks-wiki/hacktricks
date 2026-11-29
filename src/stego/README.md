@@ -58,7 +58,7 @@ Za isporuku payload-a mogu da se koriste datoteke koje izgledaju ispravno, kao �
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [NIST CSRC Rečnik pojmova - Steganografija](https://csrc.nist.gov/glossary/term/steganography)
 

@@ -747,7 +747,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 ```
 Na sistemima zasnovanim na BIOS-u, MBR u sektoru 0 sadrži glavni boot kod i particionu tabelu. Microsoft dokumentuje da `bootsect /mbr` ažurira kod bez menjanja te tabele.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Volatility, moja lična cheatsheet lista (1. deo): Identifikacija image-a](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [Pronalaženje bloka za kernel debugger](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

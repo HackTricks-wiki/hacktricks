@@ -378,7 +378,7 @@ Za dodatne tokove rada za pretragu koda, pogledajte [Wide Source Code Search](wi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Čuvanje tajni van javnih repozitorijuma (GitHub Blog, 29. februar 2024.)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – Pronalaženje, provera i analiza procurelih akreditiva](https://github.com/trufflesecurity/trufflehog)

@@ -54,7 +54,7 @@ Zatim pregledajte:
 - `word/_rels/` za spoljne relacije
 - ugrađene medije u `word/media/`
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Priručnik za Poppler pdfdetach](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [qpdf dokumentacija - QDF režim i tokovi objekata](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

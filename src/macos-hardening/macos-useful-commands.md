@@ -179,7 +179,7 @@ Bez upita
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [2025, godina infostealer-a](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Apple sw_vers priručnik](https://keith.github.io/xcode-man-pages/sw_vers.1.html)

@@ -509,7 +509,7 @@ Dešifrovanjem se dobija kompletna JSON konfiguracija, uključujući svaku **pro
 
 > SAVET: ostali šifrovani artefakti (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) zaštićeni su DPAPI-jem **bez** entropije (`16` nultih bajtova). Zato se mogu direktno dešifrovati pomoću `ProtectedData.Unprotect` čim se dobiju SYSTEM privilegije.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Synacktiv – Da li treba verovati svom zero trust-u? Zaobilaženje Zscaler provera stanja](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [DPAPI tajne. Bezbednosna analiza i oporavak podataka u DPAPI-ju](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

@@ -34,7 +34,7 @@ Ovaj primitive omogućuje samo kreiranje zaštićene datoteke или direktoriju
 
 За комплементарне технике које намерно проширују Windows трке у проналажењу путање, погледајте [Kernel Race Condition Exploitation via Object Manager Slow Paths](kernel-race-condition-object-manager-slowdown.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Exodus Intelligence - Microsoft Windows Cloud Files Minifilter TOCTOU ескалација привилегија](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - функција CfCreatePlaceholders](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

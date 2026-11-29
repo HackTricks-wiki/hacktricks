@@ -60,7 +60,7 @@ signtool.exe sign /f C:\tmp\rick.pfx C:\tmp\Ethereal\rick.msi
 ```
 Napadač je zatim postavio potpisani paket u `D:\DEV\MSIs` i sačekao da ga privilegovani workflow/korisnik izvrši. Zadržite taj preduslov prilikom prilagođavanja tehnike: bez privilegovanog puta instalacije, nesigurne politike kao što je `AlwaysInstallElevated` ili privilegovane žrtve, ovaj paket se izvršava samo sa pravima trenutnog korisnika.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Hack The Box - Ethereal: Kreiranje zlonamernog msi-ja i dobijanje root-a - 0xRick's Blog](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Kratak uvod: Kreiranje MSI instalera pomoću WiX-a - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))

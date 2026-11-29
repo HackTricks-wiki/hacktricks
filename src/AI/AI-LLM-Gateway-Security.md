@@ -62,7 +62,7 @@ Content-Type: application/json
 
 [Cloud SSRF vodič](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws) pokriva razmenu IMDSv2 tokena; ova ruta mora da dozvoli zahtev `PUT` i prosledi oba metapodatkovna zaglavlja.<sup>[[5]](#references)</sup> LiteLLM-ovo generičko rukovanje pass-through zaglavljima uklanja prefiks `x-pass-` pre prosleđivanja, pa `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` i `x-pass-X-aws-ec2-metadata-token: <token>` mogu da obezbede ta zaglavlja.<sup>[[2]](#references)[[7]](#references)</sup> Proxy mora da može da dosegne IMDS, odgovor sa tokenom mora da prođe kroz podešeno ograničenje broja skokova, a zahtev za token ne sme da sadrži `X-Forwarded-For`.<sup>[[5]](#references)</sup> Varijacija specifična za gateway jeste **trajna ruta pod kontrolom administratora uz prosleđivanje zaglavlja zahteva**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Check Point Research — Kada LLM gateway-i pođu po zlu: nalazi iz LiteLLM](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — Off Guard: Kako kompromitovati LiteLLM, od zaobilaženja autentifikacije do kompromitovanja cloud-a](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Dajte prioritet servisima koji su dostupni samo lokalno, rade pod privilegovanijim korisnikom, izlažu administratorske/debug funkcije ili veruju klijentima sa loopback adrese/mreže kontejnera.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [ss(8) — stranica Linux priručnika](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — stranica Linux priručnika](https://man7.org/linux/man-pages/man8/ip.8.html)

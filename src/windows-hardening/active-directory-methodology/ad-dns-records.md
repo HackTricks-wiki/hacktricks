@@ -119,7 +119,7 @@ Za enumeraciju na strani brokera i postupak rada sa sačuvanim porukama pogledaj
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [ADIDNS ponovo razmotren: WPAD, GQBL i još mnogo toga](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [Lažiranje DNS zapisa zloupotrebom dinamičkih DNS ažuriranja putem DHCP-a](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

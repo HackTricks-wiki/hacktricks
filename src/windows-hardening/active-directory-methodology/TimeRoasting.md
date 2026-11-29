@@ -42,7 +42,7 @@ netexec smb <dc_fqdn> -u IT-COMPUTER3$ -p 'RecoveredPass' -k
 - Ako je potrebno, generišite krb5.conf za AD realm: `netexec smb <dc_fqdn> --generate-krb5-file krb5.conf`
 - Kasnije mapirajte RID-ove na principals putem LDAP/BloodHound-a, kada budete imali bilo kakav authenticated foothold.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [MS-SNTP: Microsoftov jednostavni mrežni protokol za vreme](https://winprotocoldoc.z19.web.core.windows.net/MS-SNTP/%5bMS-SNTP%5d.pdf)
 - [2] [Secura – whitepaper o Timeroasting-u](https://www.secura.com/uploads/whitepapers/Secura-WP-Timeroasting-v3.pdf)

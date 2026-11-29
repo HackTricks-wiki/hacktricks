@@ -153,7 +153,7 @@ Prosledite mu obične hex linije iz prethodnog ispisa da biste odmah dobili grub
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [HackIT CTF 2017 Writeup: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [Analiza snimka paketa USB tastature](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

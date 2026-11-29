@@ -142,6 +142,6 @@ Korisnik na hostu može da pristupi AWS-kompatibilnom emulatoru koji radi u kont
 
 Sačuvana tajna je korisna za lokalnu eskalaciju samo ako trenutni API identitet može da je preuzme, a zaseban nalog sa višim privilegijama prihvata dobijeni kredencijal. Za šifrovani lokalni blob takođe su potrebni pristup za čitanje datoteke, odgovarajući upotrebljiv KMS ključ i algoritam, kao i efektivna dozvola za dešifrovanje. Za [asimetrični KMS ključ](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html), zahtev za dešifrovanje mora da navede algoritam korišćen za šifrovanje blob-a. Automatska inventarizacija hosta treba da obuhvati samo dokaze o procesima, listenerima, putanjama konfiguracije i dozvolama nad datotekama; tokom rutinske enumeracije nemojte zahtevati niti ispisivati vrednosti tajni ili dešifrovani otvoreni tekst.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [VulnCheck - CWP2Shell: Stranica za prijavu koja nikada ne kaže ne](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

@@ -81,7 +81,7 @@ Uvek potvrdite tačan runtime i verziju, jer se podržani flagovi menjaju izmeđ
 - Mogućnost podešavanja environment-a cilja (config injection, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, CI varijable, Lambda/container config) tretirajte kao ekvivalentnu code execution-u u svakom Node procesu koji on pokrene.
 - Nadzirite process exec za ove varijable na isti način na koji [Shield](https://github.com/theevilbit/Shield) upozorava na `ELECTRON_RUN_AS_NODE` i dyld injection varijable.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Node.js CLI dokumentacija — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` i `data:` URL-ovi](https://nodejs.org/api/esm.html#data-imports)

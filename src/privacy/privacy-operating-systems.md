@@ -75,7 +75,7 @@ Pravila:
 - Čuvajte šifrovane offline backup-e seed-ova/ključeva i testirajte restoration u izolovanom okruženju.
 - Ponovo izgradite compartment nakon sumnje na kompromitaciju; promena njegovog egress IP-ja nije dovoljna.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Tails — Upozorenja: Tails je bezbedan, ali nije magičan](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Prijavljivanje na mrežu korišćenjem captive portal-a](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

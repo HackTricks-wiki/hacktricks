@@ -310,7 +310,7 @@ Ovo su detalji implementacije, a ne stabilan javni API za pravila; proverite stv
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Apple - Vodič za programiranje sistema datoteka](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 - [2] [Apple - Vodič za programiranje bundle-ova](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AboutBundles/AboutBundles.html)

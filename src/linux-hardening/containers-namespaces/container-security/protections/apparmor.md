@@ -275,7 +275,7 @@ Kod AppArmor-a, najvažnija promenljiva često je **host**, a ne samo runtime ok
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Kubernetes bezbednosni kontekst: polja AppArmor profila i ponašanje u zavisnosti od podrške čvora](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Ubuntu 24.04 `apparmor.d(5)` manpage: exec transitions, `change_profile`, `userns` i oznake profila](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

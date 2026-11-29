@@ -124,7 +124,7 @@ Prompt filteri i bolji system prompt mogu povećati trošak napadača, ali ne tr
 
 Za agent cards protokola A2A, tokove zadataka i njihovu površinu napada, pogledajte [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [OWASP Top 10 za Agentic Applications za 2026.](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [Hakerov vodič za napad na AI agente](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

@@ -62,7 +62,7 @@ Validacija privatnog ključa razlikuje se od verifikacije potpisa. U prijavljeno
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [SageMath](https://www.sagemath.org/)
 - [2] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)

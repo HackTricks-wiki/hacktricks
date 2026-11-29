@@ -50,7 +50,7 @@ MediaTek je patch-ovao Carbonara; novija ranjivost, **heapb8**, cilja DA2 USB fi
 - Uređaji kod kojih se DA2 adresa/veličina ne proveravaju, a DA1 zadržava upisiv očekivani hash, ranjivi su. Ako noviji Preloader/DA primenjuje ograničenja adresa ili hash održava nepromenljivim, Carbonara je mitigovan.
 - Omogućavanje DAA i obezbeđivanje da DA1/Preloader validiraju BOOT_TO parametre (bounds + autentičnost DA2) zatvara ovaj primitive. Zatvaranje samo hash patch-a bez ograničavanja load-a i dalje ostavlja rizik od proizvoljnog upisa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Carbonara: MediaTek exploit koji niko nije poslužio](https://shomy.is-a.dev/blog/article/serving-carbonara)
 - [2] [Dokumentacija Carbonara exploit-a](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)

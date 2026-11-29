@@ -247,7 +247,7 @@ Ovo istovremeno spada u nekoliko kategorija rizika AI-ja: **napad na lanac snabd
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [OWASP Top 10 ranjivosti mašinskog učenja](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – Rizici](https://saif.google/secure-ai-framework/risks)

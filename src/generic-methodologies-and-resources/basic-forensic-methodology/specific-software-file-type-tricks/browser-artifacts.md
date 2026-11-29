@@ -161,7 +161,7 @@ Podaci Opera pregledača nalaze se u `/Users/$USER/Library/Application Support/c
 
 Ove putanje i komande ključne su za pristup podacima o pregledanju koje čuvaju različiti veb-pregledači i njihovo razumevanje.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Forenzika veb-pregledača: vodič za forenzičku analizu veb-pregledača](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Reagovanje na incidente u macOS-u | Deo 3: manipulacija sistemom](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

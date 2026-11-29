@@ -139,7 +139,7 @@ Ne dodajte anti-forensics, uništavanje logova, kompromitovane relays ili lažne
 - [ ] Provider abuse slučajevi su zatvoreni, a klijent je primio konačne source indicators.
 - [ ] Drugi operator potvrđuje da nijedna infrastruktura nije ostala aktivna.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [NIST CSRC — Pravila angažovanja](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Tehnički vodič za testiranje i procenu bezbednosti informacija](https://csrc.nist.gov/pubs/sp/800/115/final)

@@ -418,7 +418,7 @@ Pored toga, za generisanje slike iz tekstualnog prompta, diffusion modeli običn
 2. **Uzorkovanje šuma**: Nasumični vektor šuma uzorkuje se iz Gausove distribucije.
 3. **Diffusion koraci**: Model primenjuje niz diffusion koraka, postepeno transformišući vektor šuma u sliku koja odgovara tekstualnom promptu. Svaki korak uključuje primenu naučenih transformacija za uklanjanje šuma sa slike.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [PyTorch - Tutorijal za neuronske mreže](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

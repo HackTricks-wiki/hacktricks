@@ -262,7 +262,7 @@ Za macOS-specifične Chromium tehnike ponovnog pokretanja, proširenja i CDP-a, 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - alat za pregled i eksploataciju CEF/Chromium debugger-a](https://github.com/taviso/cefdebug)

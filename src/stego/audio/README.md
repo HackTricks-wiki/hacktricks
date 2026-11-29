@@ -101,7 +101,7 @@ Onlajn dekoderi:
 - Veb-alat `dtmf-detect`.<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, dekoder audio datoteka koji radi van mreže.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Flagvent 2025 (Medium) — pink, Deda Mrazova lista želja, božićni metapodaci, snimljeni šum](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` nije **bezbedan**; nikada nemojte koristiti `unpickle` nad bajtovima koje kontroliše napadač.
 - Za naprednije ofanzivne trikove pogledajte [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) i [Python deserializations](../../pentesting-web/deserialization/README.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Python tarfile dokumentacija](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – Filter za tarfile.extractall()](https://peps.python.org/pep-0706/)

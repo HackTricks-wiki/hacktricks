@@ -123,7 +123,7 @@ Pri reviziji zero-copy umrežavanja, nemojte ograničiti pretragu na pomoćne fu
 
 Robusna ispravka mora da obuhvati sve putanje kojima skb može da opstane—uključujući nastavak akcije i recirkulaciju—i mora da uzme u obzir klonove koji dele `skb_shinfo()`. Na strani potrošača, neuspešna autentifikacija ne poništava upise otvorenog teksta koji su već obavljeni in-place AEAD transformacijom, pa provere stranog skladišta moraju da se obave pre početka dešifrovanja.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Doyensec netdev serija ispravki: net: ne uklanjati oznake zerocopy fragmenata sa prosleđenog skb-a](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Uklanjanje oznaka sa prosleđenog skb-a u Open vSwitch-u omogućava deterministički ESP page-cache LPE](https://blog.doyensec.com/2026/09/17/ovs.html)

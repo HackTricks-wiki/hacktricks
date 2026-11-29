@@ -201,7 +201,7 @@ Budite oprezni pri radu sa SPI/NAND flash memorijom tokom ranog pokretanja (npr.
 - Ako cilj koristi ažuriranja sa dva slota / A/B, pregledajte tehnike protiv vraćanja na stariju verziju i desinhronizacije slotova u [pregledu analize firmware-a](README.md) kako ne biste propustili nedostatke poverenja prisutne samo u programu za ažuriranje, izvan samog bootloader-a.
 - Ako korisnički prostor nudi `fw_printenv/fw_setenv`, proverite da li se `/etc/fw_env.config` podudara sa stvarnim skladištem env-a. Pogrešno podešeni pomaci omogućavaju čitanje/upisivanje u pogrešan MTD region.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Metodologija testiranja bezbednosti firmware-a](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [Otkrivanje LogoFAIL-a: Opasnosti parsiranja slika tokom pokretanja sistema](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

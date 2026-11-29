@@ -451,7 +451,7 @@ Ova funkcija je naročito korisna za sprečavanje određenih vrsta bezbednosnih 
 - `guarded_close_np`: Zatvara ga
 - `change_fdguard_np`: Menja zastavice zaštite na deskriptoru (može i da ukloni zaštitu)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [POSIX.1-2024 — Osnovne definicije, pogl. 4 (Dozvole za pristup datotekama, zaštita direktorijuma, razrešavanje putanja)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` man page](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

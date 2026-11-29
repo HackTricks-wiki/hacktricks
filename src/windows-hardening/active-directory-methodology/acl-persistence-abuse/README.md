@@ -449,7 +449,7 @@ Napomene:
 - Nakon upotrebe vratite prvobitni sadržaj i vremenske oznake.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Zloupotreba Active Directory ACL-ova/ACE-ova](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Privilegovani nalozi i privilegije tokena](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

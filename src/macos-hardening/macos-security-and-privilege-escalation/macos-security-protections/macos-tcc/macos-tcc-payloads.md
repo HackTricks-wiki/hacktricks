@@ -1007,7 +1007,7 @@ return 0;
 > [!TIP]
 > Novije verzije macOS-a takođe razdvajaju zloupotrebu desktop sesije na **Input Monitoring** (`kTCCServiceListenEvent`) i **synthetic input** (`kTCCServicePostEvent`). Ako su vam umesto AXUIElement automation potrebni keylogging, screen grabs ili raw event injection, pogledajte [macOS Input Monitoring, Screen Capture & Accessibility Abuse](../macos-input-monitoring-screen-capture-accessibility.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Cisco Talos - Kako višestruke ranjivosti u Microsoft aplikacijama za macOS omogućavaju krađu dozvola](https://blog.talosintelligence.com/how-multiple-vulnerabilities-in-microsoft-apps-for-macos-pave-the-way-to-stealing-permissions/)
 - [2] [CoreLocationCLI](https://github.com/fulldecent/corelocationcli)

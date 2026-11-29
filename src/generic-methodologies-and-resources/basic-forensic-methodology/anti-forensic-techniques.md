@@ -334,7 +334,7 @@ Za analizu izravnatog kontrolnog toka pogledajte [zaobilaženje izravnatog kontr
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Sophos X-Ops – AuKill: naoružani ranjivi drajver za onemogućavanje EDR-a (mart 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Izmena EtwEventWrite za skrivenost: detekcija i potraga (jun 2024)](https://redcanary.com/blog/etw-patching-detection)

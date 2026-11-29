@@ -41,7 +41,7 @@ Windows aplikacije koje prikazuju Markdown ili HTML mogu proslediti kliknute cil
 ```
 - Popravka dobavljača koju opisuje ZDI ograničava prihvaćene ciljeve na lokalne datoteke i HTTP(S). Po potrebi proširite detekcije i na druge instalirane rukovaoce protokolima, jer se registrovana površina napada razlikuje od sistema do sistema.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 - [1] [CVE-2026-20841: Proizvoljno izvršavanje koda u Windows Notepad-u](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

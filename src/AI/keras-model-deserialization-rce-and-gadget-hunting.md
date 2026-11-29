@@ -296,7 +296,7 @@ Keras postoji u više codebase-ova/generacija sa različitim zaštitnim mehanizm
 
 Ponovite testove kroz različite codebase-ove i formate (.keras naspram legacy HDF5) da biste otkrili regresije ili nedostajuće zaštitne mehanizme.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Pronalaženje ranjivosti u Keras deserializaciji modela (huntr blog)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – Dodate provere u serijalizaciju](https://github.com/keras-team/keras/pull/20751)

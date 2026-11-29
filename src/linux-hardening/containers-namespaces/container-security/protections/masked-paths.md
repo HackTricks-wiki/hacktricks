@@ -118,7 +118,7 @@ Koristite proveru tačnog mountpoint-a jer maskirana datoteka i dalje može da p
 
 Maskirane putanje су обично присутне подразумевано. Главни оперативни проблем није њихово одсуство из runtime окружења, већ намерно уклањање маскирања или host bind mount-ови који поништавају заштиту.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Open Container Initiative - Konfiguracija Linux kontejnera: maskirane putanje](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Podman dokumentacija - bezbednosne opcije za `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

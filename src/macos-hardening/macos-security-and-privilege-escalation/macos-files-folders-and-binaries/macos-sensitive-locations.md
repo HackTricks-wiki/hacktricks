@@ -338,7 +338,7 @@ Ovo su obaveštenja koja korisnik treba da vidi na ekranu:
 - **The Bulletin Board**: U iOS-u prikazuje baner koji nestaje i čuva se u Notification Center-u.
 - **`NSUserNotificationCenter`**: Zastarela usluga centra za obaveštenja u macOS-u. U starijim izdanjima baza podataka se obično nalazi u `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`; u Sequoia i novijim verzijama premeštena je u `~/Library/Group Containers/group.com.apple.usernoted/db2/db`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [HelpNetSecurity – macOS gcore entitlement omogućio izdvajanje glavnog ključa iz Keychain-a (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Zaštita podataka Keychain-a](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

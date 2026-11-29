@@ -42,7 +42,7 @@ Get-RemoteCachedCredential -ComputerName <remotehost> -Verbose
 ```
 Pogledajte [**Silver Tickets**](silver-ticket.md) da biste saznali kako možete koristiti hash naloga računara Domain Controller-a.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Jezik definicije bezbednosnih deskriptora - Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-definition-language)
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)

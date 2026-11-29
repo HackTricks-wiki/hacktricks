@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **Blokirajte retko korišćene funkcije** – poslovna podešavanja „Enhanced Security“ u Reader-u omogućavaju onemogućavanje JavaScript-a, multimedije i 3D renderovanja.
 5. **Edukacija korisnika** – social engineering (mamci u vidu faktura i biografija) i dalje je početni vektor; naučite zaposlene da prosleđuju sumnjive priloge IR timu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Terenski vodič za forenziku na CTF takmičenjima](https://trailofbits.github.io/ctf/forensics/)
 - [2] [MalDoc in PDF – Zaobilaženje detekcije ugrađivanjem zlonamerne Word datoteke u PDF datoteku](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

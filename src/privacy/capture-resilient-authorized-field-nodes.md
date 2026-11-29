@@ -237,7 +237,7 @@ Kriterijumi prolaza: nula ličnih naloga/workstation key-eva; nula cross-engagem
 6. Uklonite venue NAC/DHCP reservations, broker routes, DNS, cloud roles, alert rules i privremene kontakte.
 7. Dokumentujte uočenu detekciju, propuštenu telemetriju, vreme do quarantine-a i svaki artefakt koji je capture izložio.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

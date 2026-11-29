@@ -33,7 +33,7 @@ Ovakav brute-force postupak zahteva vreme. Što je rečnik veći, duže će traj
 
 Flipper Zero može da **uhvati infracrveni signal**. Ako prepozna protokol i komandu, čuva njihovu dekodiranu reprezentaciju; u suprotnom, može da sačuva sirove vremenske podatke za kasnije ponovno emitovanje.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Preuzimanje kontrole nad televizorima pomoću infracrvenog porta uređaja Flipper Zero](https://blog.flipperzero.one/infrared/)
 

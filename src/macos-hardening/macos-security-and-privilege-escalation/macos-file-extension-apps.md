@@ -209,7 +209,7 @@ Ako vam je cilj pasivno izvršavanje koda samo pregledanjem fascikle ili izborom
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Objective-See - Daljinsko iskorišćavanje Mac računara putem prilagođenih URL šema](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Zaobilaženje kapije: Bliži pogled na propuste Gatekeeper-a u macOS-u](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

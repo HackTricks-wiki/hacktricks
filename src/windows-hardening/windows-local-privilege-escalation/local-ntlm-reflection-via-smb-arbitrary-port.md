@@ -95,7 +95,7 @@ Tipični alati iz javno dostupnog writeup-a:<sup>[[1]](#references)</sup>
 - Proverite mogućnosti za coercion, kao što su okidači u stilu **EFSRPC / PetitPotam**<sup>[[1]](#references)</sup>
 - Gde je moguće, primenite SMB signing; Synacktiv posebno navodi da je to blokiralo njihov relay na Windows 11 24H2<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

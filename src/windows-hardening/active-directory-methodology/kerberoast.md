@@ -285,7 +285,7 @@ Dodatne ideje:
 - Uklonite nepotrebne SPN-ove sa korisničkih naloga.<sup>[[7]](#references)</sup>
 - Koristite duge, nasumične lozinke za servisne naloge (25+ znakova) ako upotreba upravljanih naloga nije moguća; zabranite uobičajene lozinke i redovno sprovodite reviziju.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [HTB: Breach – NetExec LDAP kerberoast + hashcat cracking u praksi](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

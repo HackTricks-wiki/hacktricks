@@ -153,7 +153,7 @@ Otkrivanje i mere za ublažavanje
 - Dajte prednost lokacijama za instalaciju u koje mogu da upisuju samo administratori; napravite osnovnu referentnu vrednost i nadgledajte hash vrednosti za v8_context_snapshot.bin i browser_v8_context_snapshot.bin.
 - Otkrivajte prepisivanje ugrađenih objekata u ranoj fazi izvršavanja i neočekivane promene snapshot-a; izdajite upozorenje kada deserijalizovani snapshot-i ne odgovaraju očekivanim vrednostima.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [JS-Tap v3: Eksploatacija krajnjih tačaka nakon kompromitovanja pomoću JavaScript implantata](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Potkopavanje provera integriteta koda radi lokalnog postavljanja backdoor-a u Signal, 1Password, Slack i druge aplikacije](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

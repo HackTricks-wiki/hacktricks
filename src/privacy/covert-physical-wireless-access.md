@@ -148,7 +148,7 @@ Kada je izvor koji deluje lokalno sumnjiv, napravite jednu vremensku liniju:
 6. sačuvajte sumnjivi uređaj i volatilno stanje mreže; nemojte ga naslepo isključivati i ponovo uključivati;
 7. utvrdite da li je prividni izvor infrastruktura pod kontrolom aktera ili druga žrtva.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Volexity — Napad najbližeg suseda: kako je ruski APT naoružao obližnje Wi-Fi mreže za prikriveni pristup](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satelitski Turla: APT komandovanje i kontrola na nebu](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

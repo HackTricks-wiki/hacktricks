@@ -96,7 +96,7 @@ Konstante `cs_*` iznad predstavljaju zastavice za code-signing definisane u XNU-
 #define CS_REQUIRE_LV               0x00002000  /* require library validation */
 #define CS_RUNTIME                  0x00010000  /* Apply hardened runtime policies */
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Apple Developer — Jezik zahteva za potpisivanje koda](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/RequirementLang/RequirementLang.html)
 - [2] [Apple Developer — `SecCodeCheckValidity`](https://developer.apple.com/documentation/security/seccodecheckvalidity(_:_:_:))

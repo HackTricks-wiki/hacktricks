@@ -40,7 +40,7 @@ PoC se oslanja na interno ponašanje Objective-C runtime-a i ne podržava sve fu
 
 U testovima autora, reflectively loaded image se ne pojavljuje u `dyld_all_image_infos`. Njegova anonimna izvršna mapiranja mogu se pojaviti kao neimenovane `dylib` oblasti u `vmmap`; uzorkovani stack frame-ovi mogu biti prikazani kao `<unknown binary>`. Ovo su smernice za inspekciju, a ne pouzdana atribucija ovom loader-u, a pristup informacijama o task-u drugog procesa ograničen je entitlement-ima. Pogledajte [macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md) za ograničenja pristupa procesima.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [LLVM JIT, Objective-C i Swift na macOS-u: pregled znanja](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [Vraćanje reflective code loading-a na macOS (I deo)](https://objective-see.org/blog/blog_0x7C.html)

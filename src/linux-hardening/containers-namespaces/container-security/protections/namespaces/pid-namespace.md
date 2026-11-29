@@ -212,7 +212,7 @@ Ako otkrijete da kontejner radi uz deljenje PID prostora hosta, nemojte to smatr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Bezbednosno obaveštenje za runc: izlazak iz kontejnera zloupotrebom „masked path“ usled uslova utrke pri montiranju (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Izdanje alata – insject: Linux Namespace Injector](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

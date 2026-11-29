@@ -80,7 +80,7 @@ Jedna implementacija RollJam-a koristi širinu frekventnog opsega prijemnika: om
 
 Tokom testiranja sistema rolling code sa dodatnom opremom, ugrađenog u automobil, **slanje istog koda dva puta** odmah je **aktiviralo alarm** i imobilajzer, što je omogućilo jedinstven vid **denial of service** napada. Ironično, načinom **isključivanja alarma** i imobilajzera bilo je da se pritisne **daljinski upravljač**, čime je napadaču omogućeno da **neprekidno izvodi DoS attack**. Ovaj napad se može i kombinovati sa **prethodnim kako bi se dobilo više kodova**, jer bi žrtva želela da što pre zaustavi napad.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Dokumentacija za Flipper Zero — regionalne Sub-GHz frekvencije](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Zaobilaženje sistema Rolling Code — Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

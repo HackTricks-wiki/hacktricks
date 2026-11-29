@@ -35,7 +35,7 @@ Možete emulirati sačuvani ključ, bilo da je očitan sa fizičkog ključa ili 
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Obuzdavanje iButton ključeva pomoću Flipper Zero uređaja](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Dokumentacija za Flipper Zero - Očitavanje iButton ključeva](https://docs.flipper.net/zero/ibutton/read)

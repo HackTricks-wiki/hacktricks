@@ -58,7 +58,7 @@ Secure Desktop accessibility registry propagation LPE (RegPwn):
 secure-desktop-accessibility-registry-propagation-regpwn.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Zaobilaženje Administrator Protection zloupotrebom UI Access-a](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [Detaljna analiza GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)

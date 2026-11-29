@@ -147,7 +147,7 @@ Uklonite slabe write dozvole iz svakog Machine `PATH` direktorijuma i uklonite z
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Windows DLL Hijacking (Nadam se) razjašnjen](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [Sumnjivi DLL učitan radi Persistence-a ili Privilege Escalation-a](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

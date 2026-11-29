@@ -29,7 +29,7 @@ Za pristup API-ju i napomene specifične za pojedine usluge pri pretraživanju p
 
 - [Leaker](https://github.com/vflame6/leaker) - Pasivni CLI alat za pronalaženje leak-ova koji pretražuje više izvora na mreži prema imejlu, korisničkom imenu, domenu, ključnoj reči ili telefonu.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Korišćenje GreyNoise Visualizer-a](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

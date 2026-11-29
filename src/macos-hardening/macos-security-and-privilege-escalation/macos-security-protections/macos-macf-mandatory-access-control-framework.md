@@ -496,7 +496,7 @@ Za dublji reverse engineering specifičnih proizvoda, pogledajte posebne stranic
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [XNU — `security/mac_policy.h` (kompletny vektor operacija MACF politike)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`mac_policy_register`, `__mac_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

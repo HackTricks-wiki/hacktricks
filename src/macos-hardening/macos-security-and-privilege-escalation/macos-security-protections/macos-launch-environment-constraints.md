@@ -185,7 +185,7 @@ Nakon ispravke, proveravaju se **i ugrađena i dostavljena ograničenja**, pa do
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Objective by the Sea #OBTS v6.0, 2. dan (prenos uživo)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: Zaobilaženje Launch Constraints na macOS-u (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

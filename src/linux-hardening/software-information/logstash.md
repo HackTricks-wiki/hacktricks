@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 Ovo je naročito korisno kada su lokalne datoteke samo za čitanje, ali je Logstash već podešen da udaljeno preuzima pipeline-ove.<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Elastic Docs: Ponovno učitavanje konfiguracione datoteke](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Elastic Docs: Podešavanje centralizovanog upravljanja pipeline-ovima](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

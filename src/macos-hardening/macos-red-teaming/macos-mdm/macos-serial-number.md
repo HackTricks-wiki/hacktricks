@@ -32,7 +32,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 ```
 Tretirajte serijski broj kao identifikator, a ne kao autentifikator: potvrdite uređaj kroz odgovarajući Apple ili MDM inventarski tok pre donošenja odluka o upisu ili vlasništvu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [MacRumors - Apple započinje prelazak na nasumične serijske brojeve](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Pronađite naziv modela i serijski broj svog Mac računara](https://support.apple.com/en-us/102767)

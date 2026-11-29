@@ -732,7 +732,7 @@ Još jedan sumnjiv primitiv je **native-code preloading**. Skill koji postavlja 
 - Pretpostavite da su javna tržišta skill-ova **nepouzdano izvršavanje koda** uz **prompt injection**, a ne samo ponovno korišćenje dokumentacije.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Model Context Protocol – Uvod](https://modelcontextprotocol.io/introduction)
 - [2] [Bezbednosno obaveštenje za MCP: napadi trovanjem alata](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

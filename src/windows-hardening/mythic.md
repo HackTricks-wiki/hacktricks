@@ -356,7 +356,7 @@ Kada se koristi na Linux-u ili macOS-u, nudi neke zanimljive komande:
 - `run`: Izvrši komandu sa diska uz argumente, što omogućava izvršavanje binarnih datoteka ili skripti na ciljnom sistemu.
 - `pty`: Otvori interaktivni PTY, što omogućava direktnu interakciju sa shell-om na ciljnom sistemu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Matrica funkcija Mythic Community agenta](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)

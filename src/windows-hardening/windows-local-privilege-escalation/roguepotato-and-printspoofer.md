@@ -233,7 +233,7 @@ DeadPotato.exe -sharphound
 
 Pošto dolazi uz dodatne binarne fajlove, očekujte više AV/EDR upozorenja; kada je stealth važan, koristite kompaktniji GodPotato/SigmaPotato.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [PrintSpoofer – Zloupotreba privilegija za impersonaciju u Windows 10 i Server 2019](https://itm4n.github.io/printspoofer-abusing-impersonate-privileges/)
 - [2] [itm4n/PrintSpoofer](https://github.com/itm4n/PrintSpoofer)

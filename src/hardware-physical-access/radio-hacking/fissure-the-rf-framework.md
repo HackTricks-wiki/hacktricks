@@ -192,7 +192,7 @@ Zahvaljujemo se sledećim programerima:
 
 Posebno zahvaljujemo dr Samuelu Mantravadi-ju i Josephu Reith-u na doprinosu ovom projektu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [FISSURE - RF okvir (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [Rad o FISSURE-u (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)

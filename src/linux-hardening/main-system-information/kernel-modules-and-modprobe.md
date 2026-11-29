@@ -259,7 +259,7 @@ Pregledajte neočekivane nazive modula, putanje, zavisnosti, potpise i vreme uč
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Dokumentacija za /proc/sys/kernel/ — Dokumentacija Linux kernela](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Mogućnost potpisivanja kernel modula — Dokumentacija Linux kernela](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

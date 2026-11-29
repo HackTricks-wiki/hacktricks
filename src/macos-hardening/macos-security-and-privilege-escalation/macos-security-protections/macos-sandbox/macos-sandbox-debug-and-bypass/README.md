@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Čak i kada je Sandbox zaobiđen, TCC** će pitati korisnika da li želi da dozvoli procesu da čita datoteke sa radne površine
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Jonathan Levin - Apple Sandbox: Dublje u živo blato (slajdovi sa HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Izlazak iz sandboxa Mac App Store-a](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

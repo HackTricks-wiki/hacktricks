@@ -201,7 +201,7 @@ Kada pronađete frekvencije koje nose simbole, možete da koristite **istu tehni
 
 Kada **utvrdite da je signal frekvencijski modulisan** i saznate **brzinu simbola**, možete da koristite **istu tehniku kao u primeru AM-a** za dobijanje bitova.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [SigDigger - Besplatan digitalni analizator signala za GNU/Linux i macOS](https://github.com/BatchDrake/SigDigger)
 

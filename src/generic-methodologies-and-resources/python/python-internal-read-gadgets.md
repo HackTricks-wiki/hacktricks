@@ -99,7 +99,7 @@ Environment variables su često jedine tajne potrebne za prelazak sa read na ful
 
 Nedavni CTF-ovi i pyjail istraživanja pokazuju pouzdane read chains izgrađene isključivo pomoću attribute access-a i subclass enumeration-a. Community-maintained liste kao što je [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker) katalogizuju stotine minimalnih gadgeta koje možete kombinovati za kretanje od objekata do `__globals__`, `sys.modules` i, na kraju, osetljivih podataka.<sup>[[2]](#references)</sup> Dajte prednost pretragama zasnovanim na atributima/nazivima u odnosu na raw subclass indexes, zato što se pozicija `os._wrap_close`, `FileLoader`, `warnings.catch_warnings` itd. menja između Python verzija i sa dodatnim importovanim bibliotekama.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Django dokumentacija o kriptografskom potpisivanju](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – wiki o Python sandbox gadgetima](https://github.com/jailctf/pyjailbreaker)

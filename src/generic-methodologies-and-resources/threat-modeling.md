@@ -110,7 +110,7 @@ Vaš završeni model sada bi trebalo da izgleda otprilike ovako. Ovo je način n
 
 Microsoft-ov Threat Modeling Tool je besplatan alat koji se preuzima i koristi za analizu dizajna softvera. Njegov workflow kreira dijagram, identifikuje pretnje i podržava ublažavanje i validaciju pomoću STRIDE pristupa.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Cheat Sheet za modeliranje pretnji](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Modeliranje pretnji - Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

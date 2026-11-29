@@ -748,7 +748,7 @@ Postoji nekoliko alata koji će obaviti deo predloženih radnji nad zadatim opse
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Jason Haddix – Metodologija lovca na bagove v4.0: Recon izdanje](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

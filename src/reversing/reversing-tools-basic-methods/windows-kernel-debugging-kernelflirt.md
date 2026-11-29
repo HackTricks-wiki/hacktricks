@@ -141,7 +141,7 @@ ad ntqsi off
 
 Ove operacije menjaju stanje procesa i kernela. Crash, zastareo inline hook, netačan pomeraj strukture ili nedovršeno vraćanje patch-a mogu destabilizovati VM, zato su snimci stanja i izolovano okruženje za testno potpisivanje obavezni.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [KernelFlirt repozitorijum i glavna dokumentacija](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt referenca za konzolu](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

@@ -660,7 +660,7 @@ Nijedan client-side test ne dokazuje da investigator ili defender posmatra saobr
 7. Uporedite logove svake komponente koju kontrolišete.
 8. Zabeležite preostale timing, provider, endpoint i fizičke veze.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [EFF — Izbor odgovarajućeg VPN-a](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

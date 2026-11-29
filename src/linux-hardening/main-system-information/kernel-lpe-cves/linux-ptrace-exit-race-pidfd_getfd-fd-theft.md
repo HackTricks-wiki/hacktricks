@@ -81,7 +81,7 @@ Prilikom audita privilegovanog Linux softvera, tražite sledeće kombinacije:
 
 Prilikom audita kernela, svaku putanju koja obavlja **ptrace-ekvivalentnu autorizaciju** tokom **teardown-a task-a** tretirajte kao visokorizičnu, naročito ako uspeh omogućava direktan pristup `task->files` ili drugim već autorizovanim resursima procesa.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [CVE-2026-46333: Lokalna eskalacija root privilegija i otkrivanje kredencijala u Linux kernel ptrace putanji (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [Qualys TXT savet](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

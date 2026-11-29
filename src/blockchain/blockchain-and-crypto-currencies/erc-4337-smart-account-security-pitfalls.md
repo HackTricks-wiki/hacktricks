@@ -116,7 +116,7 @@ owner = newOwner;
 - Pre isporuke pokrenite multi-pass validaciju bundler-a i proveru celog bundle-a sa trace-om.
 - Za ERC-7702 povežite init sa autorizacijom EOA-a i dozvolite ga samo jednom; u ERC-4337 tokovima ograničite pozivaoca na `EntryPoint.senderCreator()`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Replay ERC1271 - pogođeno više od 15 timova (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
 - [2] [Šest grešaka u ERC-4337 smart account-ima (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)

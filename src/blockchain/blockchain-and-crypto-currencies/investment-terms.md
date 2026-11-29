@@ -65,7 +65,7 @@ Kupac opcije stiče pravo, ali ne i obavezu, da izvrši ugovor pod njegovim uslo
 * **Fjučersi:** Dobit ili gubitak zavise od razlike između tržišne cene na dan isteka i ugovorene cene.
 * **Opcije:** Kupac ostvaruje dobit kada se tržište povoljno pomeri iznad izvršne cene za više od plaćene premije. Prodavac ostvaruje dobit zadržavanjem premije ako se opcija ne izvrši.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [CFTC - Ekonomska svrha fjučers tržišta](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Osnove fjučers tržišta](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

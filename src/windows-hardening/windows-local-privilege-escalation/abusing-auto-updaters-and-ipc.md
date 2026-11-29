@@ -396,7 +396,7 @@ Kod brokera za instalaciju drajvera proverite da li njegova validacija kataloga 
 
 Servis oslobađa handle-ove za validaciju pre nego što `pnputil` otvori INF, čime nastaje [TOCTOU praznina](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) sa mestom za instalaciju drajvera umesto izvršnog ažuriranja. Oplock može da tempira zamenu između provere i otvaranja u instalacionom programu. Isti IPC izlaže i [prosleđivanje unosa na bezbednu radnu površinu](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring), uz zasebne preduslove za saglasnost. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 - [1] [Savetodavno obaveštenje – Netskope Client za Windows – Lokalna eskalacija privilegija putem lažnog servera (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Netskope bezbednosno savetodavno obaveštenje NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – Netskope dodatak](https://github.com/AmberWolfCyber/NachoVPN)

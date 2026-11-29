@@ -35,7 +35,7 @@ Nekoliko veb i komandnolinijskih alata može da generiše bind i reverse shell p
 - **xc** je mali cross-platform reverse shell za Linux i Windows.<sup>[[7]](#references)</sup>
 - **pyminifier** nije generator shell-ova, ali može da minimizuje ili obfuskira Python payload-e kada je takva transformacija korisna.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [reverse-shell.sh - Generator reverse shell-ova](https://reverse-shell.sh/)
 - [2] [revshells.com - Generator reverse shell-ova](https://www.revshells.com/)

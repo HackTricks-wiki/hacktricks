@@ -108,7 +108,7 @@ Ovaj put zavisi od engine-a i verzije i zahteva RE. Pogledajte reference za deta
 - Client side: pokrenite Lua sa minimalnim _ENV, zabranite učitavanje bytecode-a, ponovo uvedite strogi bytecode verifier ili signature checks i blokirajte kreiranje procesa iz client process-a.
 - Telemetrija: generišite alert na gameclient → child process creation ubrzo nakon učitavanja script-a; povežite to sa UI/chat/script događajima.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Ova kuća je ukleta: RCE stari čitavu deceniju u AION client-u (housing Lua VM)](https://appsec.space/posts/aion-housing-exploit/)
 - [2] [Analiza bytecode-a: razotkrivanje bezbednosnih propusta Lua-e u Factorio-u](https://memorycorruption.net/posts/rce-lua-factorio/)

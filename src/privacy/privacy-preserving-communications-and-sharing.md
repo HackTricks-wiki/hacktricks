@@ -177,7 +177,7 @@ Privacy Pass je funkcija aplikacije, a ne nešto što korisnik može naknadno do
 - [ ] Recovery funkcioniše bez povezivanja nepovezanih identiteta.
 - [ ] Za logove, istoriju i privremene share servise postoji pravilo za gašenje/čuvanje.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Signal — Privatnost phone number-a i usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

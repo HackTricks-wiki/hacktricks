@@ -77,7 +77,7 @@ Ovde opisana prepravka zasniva se na istraživačkoj seriji TrustedSec „Hajde 
 | Nema dometa očitavanja | Baterija ili žice se nalaze *iznad* antene | Premestiti kablove i ostaviti 2 cm razmaka oko feritne petlje |
 | Beeper i dalje pišti | Prekidač je povezan na pozitivni umesto na negativni vod | Premestiti kill-switch tako da prekida **negativnu** liniju zvučnika |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Hajde da kloniramo kloner – 3. deo (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

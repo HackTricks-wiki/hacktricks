@@ -168,7 +168,7 @@ U suprotnom, rizikujete da u testni skup ugradite slučajnosti implementacije i 
 - Koristite kampanje u dve faze ili po ciljnoj meti da biste održali prihvatljivo vreme izvršavanja.
 - Ponavljajte postupak dok se svi mutanti ne uklone ili ne obrazlože komentarima i razlozima.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Testiranje mutacijama za agentičku eru](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Koristite testiranje mutacijama da pronađete greške koje vaši testovi ne otkrivaju (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

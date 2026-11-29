@@ -192,7 +192,7 @@ Koristite jezik nivoa pouzdanosti:
 
 Uvek zadržite najmanje dve hipoteze: infrastructure kojom upravlja akter nasuprot kompromitovanom/deljenom posredniku; jedan akter nasuprot multi-tenant servisu; namerna evazija nasuprot legitimnom privacy/CDN ponašanju. Sposobnost objašnjavanja neizvesnosti deo je ispravne detekcije.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Google Cloud/Mandiant — Špijunski akteri povezani sa Kinom koriste ORB mreže](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

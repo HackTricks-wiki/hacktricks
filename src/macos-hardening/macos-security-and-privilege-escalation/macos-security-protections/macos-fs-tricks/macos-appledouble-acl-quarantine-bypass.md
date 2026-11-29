@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft Security Blog — Ahilova peta Gatekeeper-a: otkrivanje ranjivosti u macOS-u](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — Pakovanje Mac softvera za distribuciju pomoću `ditto`](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

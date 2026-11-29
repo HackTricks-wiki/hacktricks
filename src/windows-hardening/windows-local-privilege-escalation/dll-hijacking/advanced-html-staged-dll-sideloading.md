@@ -117,7 +117,7 @@ Pošto se Rclone često koristi za legitimne procese pravljenja rezervnih kopija
 - Pratite **C2 preusmeravanja** koja vraćaju payload-e samo za tačne `User-Agent` stringove, a u suprotnom preusmeravaju na legitimne vesti ili zdravstvene domene.
 - Nadgledajte pojavu **Rclone** binarnih fajlova izvan lokacija kojima upravlja IT, nove fajlove `rclone.conf` ili poslove sinhronizacije koji preuzimaju podatke iz staging direktorijuma kao što je `C:\Users\Public`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Ashen Lepus, povezan sa Hamasom, cilja diplomatske subjekte na Bliskom istoku novim paketom malvera AshTag](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Skriveno između tagova: uvidi u tehnike izbegavanja detekcije u HTML smuggling-u](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

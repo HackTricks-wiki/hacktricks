@@ -126,7 +126,7 @@ Privatnost i revizija mogu postojati istovremeno:
 - [ ] Obavezne evidencije identiteta, poreza, sankcija, porekla i organizacije ostaju tačne.
 - [ ] Mali end-to-end test, uključujući oporavak i dokaz revizije, uspešno je završen.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

@@ -226,7 +226,7 @@ Koristite `display()` za nepouzdan unos i ne prosleđujte nepouzdane stringove f
 * **Onemogućite korisničke `<py-script>` / `<script type="py">` tagove** – sanitizujte HTML na serveru pre nego što ga vratite drugim korisnicima.
 * **Izolujte workere** – ako vam nije potreban sinhroni pristup DOM-u iz workera, omogućite zastavicu `sync_main_only` kako biste izbegli `SharedArrayBuffer` i zahteve za CORS header-ima koji su s njim povezani.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [Dokumentacija ugrađenih funkcija PyScript-a – `display` i `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

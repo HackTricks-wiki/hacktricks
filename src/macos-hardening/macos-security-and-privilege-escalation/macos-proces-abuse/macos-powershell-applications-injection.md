@@ -71,7 +71,7 @@ macos-.net-applications-injection.md
 
 Na Windows-u, postavljanje promenljive okruženja **`$Env:PSExecutionPolicyPreference`** (npr. na `Bypass` ili `Unrestricted`) zamenjuje važeću Execution Policy za taj proces — upravo to upisuje `Set-ExecutionPolicy -Scope Process`. Samo po sebi ne izvršava code, ali uklanja zaštitnu meru „unsigned scripts are blocked“, što je često karika koja nedostaje da bi se jedan od prethodnih primitives (postavljen profile / module) zaista pokrenuo. Execution Policy postoji samo na Windows-u i nikada nije predstavljala bezbednosnu granicu.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [PowerShell promenljive okruženja i XDG putanje](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [PowerShell profili](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

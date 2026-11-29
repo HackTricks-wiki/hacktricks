@@ -155,7 +155,7 @@ Za authorized red team, svaki pokušaj da se saobraćaj učini manje prepoznatlj
 | Disposable session završen | Instance state je nestao; odobreni dokazi su zasebno sačuvani | Persistence boundary je otkazao |
 | Controller lookup testiran | Aktivnost se pravovremeno mapira na engagement/operator-a | Red-team accountability je otkazao |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

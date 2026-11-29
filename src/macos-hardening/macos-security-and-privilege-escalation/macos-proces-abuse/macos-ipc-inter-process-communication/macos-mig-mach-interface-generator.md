@@ -401,7 +401,7 @@ Kod koji generiše MIG takođe poziva `kernel_debug` da bi beležio operacije pr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [bootstrap_cmds — `migcom.tproj` (sam MIG kompajler)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (primer definicije MIG podsistema)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

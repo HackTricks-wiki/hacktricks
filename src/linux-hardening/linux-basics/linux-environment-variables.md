@@ -421,7 +421,7 @@ Jedan zadatak u pozadini, jedan zaustavljen, a poslednja komanda nije ispravno z
 
 ![PERL5OPT & PERL5LIB - PS1: Jedan zadatak u pozadini, jedan zaustavljen, a poslednja komanda nije ispravno završena](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [GNU Bash Manual - Datoteke za pokretanje Bash-a](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Priručnik za Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)

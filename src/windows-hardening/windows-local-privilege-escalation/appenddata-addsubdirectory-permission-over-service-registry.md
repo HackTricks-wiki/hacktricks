@@ -99,7 +99,7 @@ Ovaj primitive **nije samo istorijski**. U **januaru 2025.**, Microsoft je zakrp
 
 Zato je savremena lekcija generička: kad god principal sa niskim privilegijama ima **`CreateSubKey`** nad ključem **`HKLM\SYSTEM\CurrentControlSet\Services\<service>`**, proverite da li je dovoljan child key **`Performance`** pre nego što odbacite nalaz.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft Learn - Creating the Application's Performance Key](https://learn.microsoft.com/en-us/windows/win32/perfctrs/creating-the-applications-performance-key)
 - [2] [BirkeP - Active Directory Domain Services Elevation of Privilege Vulnerability (CVE-2025-21293)](https://birkep.github.io/posts/Windows-LPE/)

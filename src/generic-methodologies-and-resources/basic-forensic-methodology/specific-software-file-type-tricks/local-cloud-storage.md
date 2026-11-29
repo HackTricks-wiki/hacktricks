@@ -100,7 +100,7 @@ Ostale tabele u ovoj bazi podataka sadrže još zanimljivih informacija:
 - **deleted_fields**: Izbrisane Dropbox datoteke
 - **date_added**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Kritička analiza bezbednosti Dropbox softvera (hack.lu 2012)](http://archive.hack.lu/2012/Dropbox%20security.pdf)
 - [2] [Obnavljanje znanja o dešifrovanju Dropbox DBX-a](https://blog.digital-forensics.it/2017/04/brush-up-on-dropbox-dbx-decryption.html)

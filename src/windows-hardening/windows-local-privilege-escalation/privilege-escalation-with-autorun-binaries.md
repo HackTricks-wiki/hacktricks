@@ -386,7 +386,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **Pronađite još registara sličnih Autoruns-u na** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Uobičajeni mehanizmi održavanja postojanosti malvera](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – Automatsko pokretanje pri podizanju sistema ili prijavljivanju: ključevi Run u registru / fascikla Startup](https://attack.mitre.org/techniques/T1547/001/)

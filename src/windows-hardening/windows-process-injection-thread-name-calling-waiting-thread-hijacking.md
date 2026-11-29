@@ -44,7 +44,7 @@ Kombinovani PoC koristi sledeći redosled; APC-ovi za kopiranje memorije izvrša
 
 Odsustvo funkcije `NtWriteVirtualMemory` **ne** znači da nema upisa u ciljni proces: funkcije `GetThreadDescription` i `RtlMoveMemory` obavljaju ih unutar ciljnog procesa.<sup>[[1]](#references)[[3]](#references)</sup> Isporuka običnog user APC-a takođe zavisi od toga da li izabrana nit obrađuje svoj APC red; snimak stanja `WrQueue` i poziv funkcije za alert ne garantuju opšte ni trenutno izvršavanje.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> Primer izbegava kreiranje udaljene niti, njeno suspendovanje i direktnu zamenu konteksta, ali je i dalje uočljiv kroz APC-ove i promenu zaštite.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Check Point Research – Pozivanje imena niti (Thread Name-Calling)](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Otimanje niti u čekanju (Waiting Thread Hijacking)](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

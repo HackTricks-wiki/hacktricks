@@ -102,7 +102,7 @@ Ako iz nekog razloga ne možete da dobijete puni TTY, **i dalje možete da komun
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [ReverseSSH - Statički linkovan ssh server sa reverse shell funkcionalnošću za CTF-ove i slično](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - Shell handler koji automatizuje nekoliko stvari kako bi olakšao život](https://github.com/brightio/penelope)

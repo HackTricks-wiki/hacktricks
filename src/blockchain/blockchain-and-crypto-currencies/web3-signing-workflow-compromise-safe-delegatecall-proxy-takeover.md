@@ -70,7 +70,7 @@ Putanja izvršavanja:<sup>[[1]](#references)[[3]](#references)</sup>
 - **Dizajn contract-a**: izbegavajte izlaganje proizvoljnog delegatecall-a u multisig/treasury wallet-ima osim kada je strogo neophodno. Svaki implementation pointer tretirajte kao upgrade primitiv: zaštitite ga eksplicitnom kontrolom pristupa i guard-ujte delegatecall target-e/selektore; samo premeštanje pointer-a u drugi slot nije potpuna odbrana.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitoring**: generišite upozorenja za delegatecall izvršavanja iz wallet-a koji drže treasury sredstva, kao i za proposals koji menjaju `operation` iz uobičajenih `call` obrazaca.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Forenzička analiza Bybit Safe exploita kompanije AnChain.AI](https://www.anchain.ai/blog/bybit)
 - [2] [Analiza kompromitovanja Safe bundle-a kompanije Zero Hour Technology](https://www.panewslab.com/en/articles/7r34t0qk9a15)

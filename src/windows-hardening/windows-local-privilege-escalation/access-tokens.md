@@ -174,7 +174,7 @@ Pogledajte [**sve moguće privilegije tokena i neka objašnjenja na ovoj ekstern
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Razumevanje i zloupotreba tokena za pristup — II deo](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962)
 - [2] [Zloupotreba Windows tokena za kompromitovanje Active Directory-ja bez pristupa LSASS-u](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)

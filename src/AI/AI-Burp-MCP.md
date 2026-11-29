@@ -251,7 +251,7 @@ Operativni oprez: cloud backend-ovi mogu da eksfiltriraju session cookies/PII ak
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Integracija Burp MCP + Codex CLI i ispravka Caddy handshake-a](https://pentestbook.six2dez.com/others/burp)
 - [2] [Burp MCP Server BApp](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

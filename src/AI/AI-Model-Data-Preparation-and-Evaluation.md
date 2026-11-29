@@ -254,7 +254,7 @@ Promenjena ocena je dokaz **kompromitovanja ocenjivača**, a ne dokaz da je loš
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [scikit-learn - Pretprocesiranje podataka](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - Popunjavanje nedostajućih vrednosti](https://scikit-learn.org/stable/modules/impute.html)

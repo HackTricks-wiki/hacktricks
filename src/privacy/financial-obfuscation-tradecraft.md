@@ -145,7 +145,7 @@ Ovlašćenom timu može biti potrebno da ciljni SOC ne prepozna hosting payment,
 
 Time se stvara **slepoća prema učesniku vežbe**, a ne slepoća prema zakonu, provider-u ili governance-u.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [US DOJ — Okvir za sprovođenje zakona u oblasti cryptocurrency-ja (primer peel-chain-a i istrage DPRK-a)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Obaranje ChipMixer-a](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

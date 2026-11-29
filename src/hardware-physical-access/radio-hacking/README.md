@@ -16,7 +16,7 @@ Praktičan postupak podrazumeva utvrđivanje frekvencijskog opsega i širine kan
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Great Scott Gadgets - Softverski definisan radio sa HackRF](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

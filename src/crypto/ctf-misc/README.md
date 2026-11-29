@@ -30,7 +30,7 @@ Ako izazov prihvata izvorni kod na ezoteričnom jeziku i pokreće ga u **prilago
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Esolang, wiki o ezoteričnim programskim jezicima](https://esolangs.org/wiki/Main_Page)
 - [2] [Izvorni writeup za WolvCTF 2024 Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

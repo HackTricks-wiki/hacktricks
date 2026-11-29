@@ -276,7 +276,7 @@ Prilagodite parameterizaciju (ASIN knjige, opseg stranica, viewport) zahtevima �
 - U navedenom testu sa 920 stranica, pronađeno je podudaranje za 361 jedinstveni glyph (100%), uz prosečni SSIM od 0.9527.<sup>[[1]](#references)</sup>
 - Izvorni izveštaj opisuje rekonstruisani EPUB kao gotovo nerazlučiv od originala.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Kako sam preokrenuo Amazonovu Kindle Web Obfuscation jer je njihova aplikacija bila loša (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – SVG u PNG renderer](https://cairosvg.org/)

@@ -148,7 +148,7 @@ Detekcije obuhvaćene strukturnim pravilima uključuju:<sup>[[1]](#references)[[
 - False positives: strukturne heuristike su konzervativne, ali mogu označiti retke neispravne, a bezopasne medije.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [ELEGANTBOUNCER: Kada ne možete da dobijete uzorke, ali i dalje morate da otkrijete pretnju](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [ElegantBouncer projekat (GitHub)](https://github.com/msuiche/elegant-bouncer)

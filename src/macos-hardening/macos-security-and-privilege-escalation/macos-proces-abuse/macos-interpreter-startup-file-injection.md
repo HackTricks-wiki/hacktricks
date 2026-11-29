@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix i mnoga Elixir izdanja na kraju pokreću Erlang VM i mogu n
 
 Za razliku od većine tehnika zasnovanih na datotekama, payload za `-eval` ne zahteva datoteku pod kontrolom napadača. Pouzdani wrapper treba da ukloni sve tri Erlang promenljive za zastavice (i `ELIXIR_ERL_OPTIONS` za Elixir) pre pokretanja runtime-a; nemojte pokušavati da dozvolite pojedinačne VM zastavice osim ako u potpunosti razumete parser i redosled.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Konfiguraciona datoteka PHP-a](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

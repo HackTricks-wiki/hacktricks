@@ -255,7 +255,7 @@ Binwalk zatim prepoznaje poznate potpise u rekonstruisanom binarnom fajlu. Direk
 
 U-Boot može da onemogući prekid pokretanja, zahteva sekvencu tastera specifičnu za proizvođača ili zaključa komande za memoriju/flash. Pratite prompt za automatsko pokretanje i zapis pokretanja umesto da nasumično šaljete znakove. Ako se pokretanje ne može prekinuti preko konzole, sačuvajte zapis pokretanja i pređite na nedestruktivan način pribavljanja firmware-a.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Referentni priručnik za porodicu Microchip PIC32 - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Dokumentacija za Bus Pirate - UART režim i električna ograničenja](https://docs.buspirate.com/docs/command-reference/#uart)

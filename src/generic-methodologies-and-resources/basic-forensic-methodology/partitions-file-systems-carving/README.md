@@ -236,7 +236,7 @@ Možda ćete primetiti da se i nakon toga **postojanje datoteke i dalje beleži 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [GUID Partition Table - Vikipedija](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Kako skenirati NTFS $I30 (direktorijumske) unose u potrazi za dokazima o obrisanim datotekama](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

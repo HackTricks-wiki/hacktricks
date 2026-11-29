@@ -94,7 +94,7 @@ Reaktivni ometač može da emituje signal nakon što detektuje LoRa preambulu i 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Okvir za bezbednosnu proveru LoRaWAN-a (LAF)](https://github.com/IOActive/laf)
 - [2] [Pregled alata Trend Micro LoRaPWN](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)

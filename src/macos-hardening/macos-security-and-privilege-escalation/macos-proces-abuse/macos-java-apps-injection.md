@@ -164,7 +164,7 @@ sudo eslogger lookup | grep vmoption # Give FDA to the Terminal
 ```
 Imajte na umu da Android Studio u ovom primeru pokušava da učita **`/Applications/Android Studio.app.vmoptions`**, lokaciju kojoj bilo koji korisnik u **`admin` grupi ima dozvolu za upis**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [OpenJDK — parsiranje `_JAVA_OPTIONS` u `arguments.cpp`](https://cr.openjdk.org/~never/bsd_headers/src/share/vm/runtime/arguments.cpp.html)
 - [2] [Oracle Java — specifikacija paketa `java.lang.instrument`](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html)

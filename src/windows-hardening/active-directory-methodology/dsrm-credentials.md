@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - Nadzirite promene na `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior`. Security event 4657 beleži izmenu vrednosti registra kada je SACL ključa konfigurisan da nadzire operacije **Set Value**.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft: Resetovanje lozinke administratora za Directory Services Restore Mode](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Podmukla Active Directory Persistence #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

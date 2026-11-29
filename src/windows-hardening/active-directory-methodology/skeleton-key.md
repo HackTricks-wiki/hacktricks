@@ -45,7 +45,7 @@ Nakon injection-a, autentifikujte se pomoću bilo kog domain naloga, ali koristi
 
 Za dodatne smernice o credential-hardening-u pogledajte [Windows zaštite credentials-a](../stealing-credentials/credentials-protections.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Netwrix – Skeleton Key napad u Active Directory-ju (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

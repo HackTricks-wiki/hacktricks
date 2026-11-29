@@ -56,7 +56,7 @@ Prilikom provere validatora ili odluke o poverenju primenite zahteve za obradu s
 
 Certificate Transparency obezbeđuje javno proverljive evidencije izdatih sertifikata.<sup>[[6]](#references)</sup> Tokom ovlašćenog otkrivanja resursa pretražite domen pomoću crt.sh.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [OpenSSL dokumentacija - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [OpenSSL dokumentacija - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

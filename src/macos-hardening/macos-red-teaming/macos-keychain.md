@@ -165,7 +165,7 @@ Za dozvoljeno čitanje tajne napravite **novi**, usko definisan upit za izabranu
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [#OBTS v5.0: „Obijanje brave macOS Keychain-a“ - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

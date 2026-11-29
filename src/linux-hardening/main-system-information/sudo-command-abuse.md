@@ -291,7 +291,7 @@ Root sudo shell скрипта која позива [`mktemp -u` / `--dry-run`]
 - Ако је потребно уређивање датотеке, ограничите тачну путању датотеке и размотрите `sudoedit` уз исправљене sudo верзије и строго руковање окружењем.<sup>[[1]](#references)[[2]](#references)</sup>
 - Прегледајте `SETENV`, `env_keep`, радне директоријуме и путање модула/импорта у које се може уписивати, `NOEXEC`, `use_pty` и евидентирање, али их немојте сматрати потпуним sandbox-ом.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [sudo(8) — Linux manual page](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux manual page](https://man7.org/linux/man-pages/man5/sudoers.5.html)

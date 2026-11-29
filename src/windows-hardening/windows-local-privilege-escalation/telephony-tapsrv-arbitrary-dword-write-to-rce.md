@@ -42,7 +42,7 @@ bez provere da je `pszDomainUser` putanja do mailslot-a (`\\*\MAILSLOT\...`). Pr
 - Uvedite validaciju mailslot namespace-a (`\\*\MAILSLOT\`) pre otvaranja putanja koje dostavlja klijent.
 - Ograničite ACL-ove za `C:\Windows\TAPI\tsec.ini` i nadzirite promene; generišite alert za `GetUIDllName` pozive koji učitavaju putanje koje nisu podrazumevane.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Ko je na liniji? Exploiting RCE in Windows Telephony Service (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)

@@ -47,7 +47,7 @@ U tom slučaju `osadecompile` odbija da povrati uobičajeni source, ali se bytec
 
 SentinelOne-ovo istraživanje run-only skripti opisuje kako povratiti strukturu uprkos tom ograničenju. `applescript-disassembler` i `aevt_decompile` pomažu pri pregledanju kompajlirane skripte i Apple Event podataka.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Slučajno i namerno zaobilaženje macOS TCC zaštite privatnosti korisnika](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [2] [Kako koristiti AppleScript u macOS CLI alatima: nedokumentovani delovi](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)

@@ -281,7 +281,7 @@ Ovo je važno i izvan ekosistema paketa: ista klasa dvosmislenosti može da sakr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Vodič za CTF forenziku (Mike's Blog, CTF kategorija)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – 1. deo – Višestepeni dropper (APK ZIP zaštita od reverznog inženjeringa)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

@@ -23,7 +23,7 @@ Prijavljeni projekat je deklarisao datoteke resursa, a zatim koristio `MakeDir`,
 
 Ovo je površina za izvršavanje developerskih projekata, a ne instalacija VSIX ekstenzije, i samo po sebi ne predstavlja eskalaciju privilegija. Ako pripremljena izvršna datoteka koristi zlonamerni susedni `.exe.config` ili DLL, nastavite sa [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Unit 42 - Kampanja Blinder Tunnel cilja iračku infrastrukturu](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Integracija Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

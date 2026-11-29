@@ -174,7 +174,7 @@ Možete da zatražite prilagođene domene i trajne tunele na Pro.<sup>[[22]](#re
 
 Napadači su zloupotrebljavali ephemeral tunneling, uključujući Cloudflare-ove neautentifikovane `trycloudflare.com` endpoint-e, za isporuku Remote Access Trojans-a putem privremene infrastrukture. Proofpoint je prijavio aktivnost prvi put uočenu u februaru 2024. koja je uključivala Xworm, AsyncRAT, VenomRAT, GuLoader i Remcos, i napomenuo da privremeni tuneli otežavaju odbranu koja se oslanja na statičke blocklist-e.<sup>[[23]](#references)</sup> Razmotrite proaktivnu rotaciju tunela i domena i nadgledajte karakteristične eksterne DNS upite ka tunneler-u koji koristite, kako biste ranije uočili pokušaje blue-team detekcije ili blokiranja infrastrukture.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Serveo dokumentacija](https://serveo.net/docs/)
 - [2] [SocketXP dokumentacija - Početak rada](https://docs.socketxp.com/guide/getting-started/getting-started/)

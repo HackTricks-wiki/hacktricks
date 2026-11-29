@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 Ako su kontroleri domena u režimu **Full Enforcement**, dodajte `-sid <victim SID>` (ili koristite šablon koji i dalje uključuje SID bezbednosnu ekstenziju) kako bi se obnovljeni leaf sertifikat i dalje snažno mapirao, bez menjanja `altSecurityIdentities`. Napadači sa CA administratorskim pravima mogu takođe da izmene `policy\RenewalValidityPeriodUnits` i produže važenje obnovljenih sertifikata pre nego što izdaju sebi cert.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Microsoft KB5014754 – Promene u autentifikaciji zasnovanoj na sertifikatima na Windows kontrolerima domena (vremenska linija sprovođenja i snažna mapiranja)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – Referenca komandi i upotreba forge/auth](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

@@ -168,7 +168,7 @@ Pogledajte stavku HackTricks Values & FAQ u odeljku References ispod.
 
 ![Статистика пројекта HackTricks на GitHub-у](https://repobeats.axiom.co/api/embed/68f8746802bcf1c8462e889e6e9302d4384f164b.svg)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [STM Cyber](https://www.stmcyber.com/)
 - [2] [Intigriti](https://www.intigriti.com/)

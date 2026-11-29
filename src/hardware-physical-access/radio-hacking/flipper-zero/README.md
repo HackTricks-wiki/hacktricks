@@ -15,7 +15,7 @@ Flipper Zero je prenosivi hardverski višenamenski alat koji podržava sledeće 
 
 Za firmware, aplikacije, baze podataka i druge resurse koje održava zajednica, pogledajte kolekciju Awesome Flipper Zero.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Flipper Zero - Zvanični pregled proizvoda](https://flipper.net/)
 - [2] [GitHub - Odlični Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

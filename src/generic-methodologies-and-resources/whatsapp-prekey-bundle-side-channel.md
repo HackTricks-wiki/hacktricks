@@ -23,7 +23,7 @@ Najpre izvršite kalibraciju na uređaju koji kontrolišete: više puta zatraži
 
 Svaki upit troši jedan jednokratni ključ, pa je za stalno korišćenje oracle-a potreban prilagođeni klijent koji može ponavljano da preuzima preključeve; javni artefakt prikazuje samo ručno slanje upita. Pražnjenje rezerve može dovesti do toga da drugi korisnici uspostave nove sesije bez jednokratnog preključa. To smanjuje forward secrecy za početne poruke do sledećeg svežeg koraka ratchet-a, ali iskorišćavanje snimljenog šifrata dodatno zahteva pristup E2EE šifratu i naknadno kompromitovanje relevantnih dugoročnih i srednjoročnih privatnih ključeva. Postojeće uspostavljene sesije ne prelaze automatski na slabiju zaštitu.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Prekey Pogo: Istraživanje bezbednosnih i privatnosnih problema u mehanizmu rukovanja WhatsApp-a](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [Protokol usaglašavanja ključeva X3DH](https://signal.org/docs/specifications/x3dh/)

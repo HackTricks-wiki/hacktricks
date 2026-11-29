@@ -185,7 +185,7 @@ Za releje sa podeljenim znanjem, radna opterećenja sa rutiranjem nametnutim pra
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [EFF — Izbor VPN-a koji vam odgovara](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Smernice za bezbednost uređaja: virtuelne privatne mreže](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

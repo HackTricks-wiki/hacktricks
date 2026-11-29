@@ -53,7 +53,7 @@ Za stvarnu metu, utvrdite efektivne vrednosti `ZDOTDIR`/`HOME`, pregledajte i te
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Zsh datoteke za pokretanje i gašenje](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Bezbednosno upozorenje o ubacivanju u okruženje pri pokretanju shell-a](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

@@ -131,7 +131,7 @@ Pošto svaku tihu probu treba dešifrovati i potvrditi, neprekidno slanje promen
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Литература
 
 - [1] [Careless Whisper: Iskorišćavanje tihih potvrda isporuke za praćenje korisnika u mobilnim aplikacijama za razmenu trenutnih poruka](https://arxiv.org/html/2411.11194v4)
 - [2] [Hope of Delivery: Izdvajanje lokacija korisnika iz mobilnih aplikacija za razmenu trenutnih poruka](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)
