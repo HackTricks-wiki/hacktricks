@@ -62,6 +62,8 @@ y = w1*x1 + w2*x2 + ... + wn*xn + b
 > [!TIP]
 > *Przypadki użycia w cyberbezpieczeństwie:* Linear regression sama w sobie jest rzadziej stosowana w podstawowych zadaniach związanych z bezpieczeństwem (które często są zadaniami klasyfikacji), ale można jej używać do przewidywania wyników liczbowych. Można na przykład wykorzystać linear regression do **przewidywania natężenia ruchu sieciowego** lub **szacowania liczby ataków w danym okresie** na podstawie danych historycznych. Może także przewidywać wynik ryzyka lub oczekiwany czas do wykrycia ataku na podstawie określonych metryk systemu. W praktyce algorytmy klasyfikacji (takie jak logistic regression lub drzewa) są częściej używane do wykrywania intruzji lub malware, ale linear regression stanowi podstawę i jest przydatna w analizach ukierunkowanych na regression.
 
+<div><span class="translation-source-anchor" id="kluczowe-cechy-regresji-liniowej"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-linear-regression"></span>**Kluczowe cechy Linear Regression:**
 
 -   **Typ problemu:** Regression (przewidywanie wartości ciągłych). Nie nadaje się do bezpośredniej klasyfikacji, chyba że do wyniku zostanie zastosowany próg.
@@ -164,6 +166,8 @@ Gdzie:
 
 > [!TIP]
 > *Zastosowania w cyberbezpieczeństwie:* Ponieważ wiele problemów związanych z bezpieczeństwem sprowadza się zasadniczo do decyzji tak/nie, regresja logistyczna jest szeroko stosowana. Na przykład system wykrywania włamań może używać regresji logistycznej do określenia, czy połączenie sieciowe jest atakiem, na podstawie cech tego połączenia. W wykrywaniu phishingu regresja logistyczna może łączyć cechy witryny (długość URL, obecność symbolu "@” itd.) w prawdopodobieństwo, że jest ona phishingowa. Była stosowana we wczesnych filtrach spamu i nadal pozostaje dobrym rozwiązaniem bazowym dla wielu zadań klasyfikacji.
+
+<div><span class="translation-source-anchor" id="regresja-logistyczna-w-klasyfikacji-niebinarnej"></span></div>
 
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>Regresja logistyczna dla klasyfikacji niebinarnej
 
@@ -405,6 +409,8 @@ Uśrednianie wyników wielu drzew zmniejsza wariancję, którą może mieć poje
 
 Random forests stały się **workhorse w cybersecurity** w zadaniach takich jak intrusion detection, klasyfikacja malware i wykrywanie spamu. Często dobrze działają bezpośrednio po uruchomieniu, przy minimalnym dostrajaniu, i mogą obsługiwać duże zestawy cech. Na przykład w intrusion detection random forest może przewyższać pojedyncze drzewo decyzyjne, wykrywając bardziej subtelne wzorce ataków przy mniejszej liczbie false positives. Badania wykazały, że random forests wypadają korzystnie w porównaniu z innymi algorytmami podczas klasyfikowania ataków w zbiorach danych takich jak NSL-KDD i UNSW-NB15.<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
+<div><span class="translation-source-anchor" id="kluczowe-cechy-lasów-losowych"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-random-forests"></span>**Najważniejsze cechy Random Forests:**
 
 -   **Rodzaj problemu:** Przede wszystkim klasyfikacja (stosowane również do regresji). Bardzo dobrze nadają się do wielowymiarowych danych strukturalnych typowych dla security logs.
@@ -531,6 +537,8 @@ Modele SVM są znane z dobrego działania w sytuacjach obejmujących wielowymiar
 
 SVM nie skaluje się jednak łatwo do bardzo dużych zbiorów danych. Złożoność treningu jest superliniowa względem liczby próbek, a zużycie pamięci może być wysokie, ponieważ model może wymagać przechowywania wielu wektorów nośnych. W praktyce, w zadaniach takich jak wykrywanie włamań sieciowych obejmujących miliony rekordów, SVM może działać zbyt wolno bez starannego subsamplingu lub zastosowania metod przybliżonych.
 
+<div><span class="translation-source-anchor" id="kluczowe-cechy-svm"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-svm"></span>**Najważniejsze cechy SVM:**
 
 -   **Typ problemu:** Klasyfikacja, binarna lub wieloklasowa za pomocą one-vs-one/one-vs-rest, oraz warianty regresji. Często używany w klasyfikacji binarnej z wyraźnym rozdzieleniem marginesem.
@@ -643,6 +651,8 @@ ROC AUC  : 0.989
 Model SVM będzie zwracał metryki, które możemy porównać z Logistic Regression dla tego samego zadania. Możemy stwierdzić, że SVM osiąga wysoką accuracy i AUC, jeśli dane są dobrze rozdzielone przez cechy. Z drugiej strony, jeśli dataset zawiera dużo szumu lub nakładające się klasy, SVM może nie przewyższać znacząco Logistic Regression. W praktyce SVM może zapewnić poprawę, gdy między cechami a klasą występują złożone, nieliniowe zależności — kernel RBF potrafi odwzorować zakrzywione granice decyzyjne, których Logistic Regression nie wykryje. Podobnie jak w przypadku wszystkich modeli, konieczne jest staranne dostrojenie parametru `C` (regularyzacja) oraz parametrów kernela (takich jak `gamma` dla RBF), aby zachować równowagę między obciążeniem a wariancją.
 
 </details>
+
+<div><span class="translation-source-anchor" id="różnice-między-regresją-logistyczną-a-svm"></span></div>
 
 #### <span class="translation-source-anchor" id="differences-between-logistic-regression-and-svm"></span>Różnice między Logistic Regression a SVM
 
@@ -882,6 +892,8 @@ ROC AUC:   0.837
 Model k-NN sklasyfikuje połączenie, sprawdzając 5 najbliższych połączeń w podzbiorze zbioru treningowego. Jeśli na przykład 4 z tych sąsiadów to ataki (anomalie), a 1 jest normalny, nowe połączenie zostanie sklasyfikowane jako atak. Wydajność może być zadowalająca, choć często nie jest tak wysoka jak w przypadku dobrze dostrojonego Random Forest lub SVM na tych samych danych. Jednak k-NN może czasami sprawdzać się wyjątkowo dobrze, gdy rozkłady klas są bardzo nieregularne i złożone — skutecznie działając jako wyszukiwanie oparte na pamięci. W cybersecurity k-NN (z k=1 lub małym k) może być używany do wykrywania znanych wzorców ataków na podstawie przykładów albo jako komponent bardziej złożonych systemów (np. do grupowania, a następnie klasyfikowania na podstawie przynależności do klastra).
 </details>
 
+<div><span class="translation-source-anchor" id="maszyny-gradient-boosting-np-xgboost"></span></div>
+
 ### <span class="translation-source-anchor" id="gradient-boosting-machines-eg-xgboost"></span>Gradient Boosting Machines (np. XGBoost)
 
 Gradient Boosting Machines należą do najpotężniejszych algorytmów dla danych strukturalnych. **Gradient boosting** odnosi się do techniki budowania zespołu słabych learnerów (często drzew decyzyjnych) sekwencyjnie, gdzie każdy nowy model koryguje błędy poprzedniego zespołu. W przeciwieństwie do baggingu (Random Forest), który buduje drzewa równolegle i uśrednia ich wyniki, boosting buduje drzewa *jedno po drugim*, przy czym każde z nich koncentruje się bardziej na przypadkach, które poprzednie drzewa sklasyfikowały błędnie.<sup>[[11]](#references)</sup>
@@ -967,6 +979,8 @@ ROC AUC:   0.990
 Model gradient boosting prawdopodobnie osiągnie bardzo wysoką dokładność i wartość AUC na tym zbiorze danych dotyczącym phishingu (często modele te, po odpowiednim dostrojeniu, mogą osiągać ponad 95% dokładności na takich danych, jak pokazują publikacje naukowe. Pokazuje to, dlaczego GBDT są uznawane za *„state of the art model for tabular dataset”* — często przewyższają prostsze algorytmy, ponieważ wykrywają złożone wzorce.<sup>[[11]](#references)</sup> W kontekście cybersecurity może to oznaczać wykrywanie większej liczby stron phishingowych lub ataków przy mniejszej liczbie przeoczeń. Oczywiście należy uważać na overfitting — podczas tworzenia takiego modelu do wdrożenia zazwyczaj stosuje się techniki takie jak cross-validation oraz monitoruje wydajność na zbiorze walidacyjnym.
 
 </details>
+
+<div><span class="translation-source-anchor" id="łączenie-modeli-uczenie-zespołowe-i-stacking"></span></div>
 
 ### <span class="translation-source-anchor" id="combining-models-ensemble-learning-and-stacking"></span>Łączenie modeli: Ensemble Learning i Stacking
 
