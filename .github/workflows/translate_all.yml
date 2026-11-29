@@ -19,6 +19,10 @@ on:
       - 'scripts/test_translat*.py'
       - 'scripts/test_navigation_l10n.js'
       - 'scripts/test_search.js'
+      # Theme-only changes do not require a translation backfill.
+      - 'theme/book.js'
+      - 'theme/ht_searcher.js'
+      - 'theme/index.hbs'
   pull_request:
     branches: [master]
     paths:
