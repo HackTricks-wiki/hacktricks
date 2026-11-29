@@ -419,7 +419,7 @@ Kwa mwongozo mahususi kuhusu mambo ya ndani ya .keras, RCE kupitia Lambda-layer,
 keras-model-deserialization-rce-and-gadget-hunting.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [OffSec blog – "CVE-2024-12029 – InvokeAI: Deserialization ya Data Isiyoaminika"](https://www.offsec.com/blog/cve-2024-12029/)
 - [2] [Commit ya marekebisho ya InvokeAI 756008d](https://github.com/invoke-ai/invokeai/commit/756008dc5899081c5aa51e5bd8f24c1b3975a59e)

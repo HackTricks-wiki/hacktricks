@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 Ikiwa domain controllers ziko katika **Full Enforcement**, ongeza `-sid <victim SID>` (au tumia template ambayo bado inajumuisha SID security extension) ili leaf certificate inayofanywa upya iendelee kumapishwa kwa nguvu bila kugusa `altSecurityIdentities`. Washambuliaji wenye CA admin rights wanaweza pia kurekebisha `policy\RenewalValidityPeriodUnits` ili kuongeza muda wa uhalali wa vyeti vinavyofanywa upya kabla ya kujitolea cheti.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft KB5014754 – Mabadiliko ya uthibitishaji unaotegemea vyeti kwenye domain controllers za Windows (ratiba ya enforcement na strong mappings)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – Marejeleo ya amri na matumizi ya forge/auth](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

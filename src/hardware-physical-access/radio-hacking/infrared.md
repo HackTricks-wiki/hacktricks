@@ -133,7 +133,7 @@ Firmware 1.0 (Septemba 2024) ilipanua maktaba ya remote za jumla na kuongeza upa
 * Weka vichujio vya IR-cut au vitambuzi vya continuous-wave karibu na maeneo yaliyotengwa ili kuvunja njia fiche za mawasiliano za macho.
 * Fuatilia uadilifu wa firmware ya kamera/vifaa vya IoT vinavyowezesha kudhibiti LED za IR.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Makala ya blogu ya Flipper Zero kuhusu Infrared](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen Attack: Utekaji wa Smart TV kupitia uigaji wa udhibiti wa rimoti wa njia nyingi (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

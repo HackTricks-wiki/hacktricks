@@ -142,6 +142,6 @@ Mtumiaji wa host anaweza kufikia emulator inayooana na AWS inayoendeshwa kwenye 
 
 Secret iliyohifadhiwa inaweza kusaidia privilege escalation ya ndani tu ikiwa utambulisho wa API wa sasa unaweza kuipata na akaunti tofauti yenye ruhusa za juu zaidi inakubali credential iliyopatikana. Blob ya ndani iliyosimbwa pia huhitaji ufikiaji wa kusoma faili, ufunguo wa KMS unaolingana na unaoweza kutumika, algoriti sahihi, na ruhusa halisi za kusimbua. Kwa [ufunguo wa KMS wa asymmetric](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html), ombi la decrypt lazima libainishe algoriti iliyotumiwa kusimba blob. Orodhesha taarifa za host kiotomatiki kwa ushahidi wa michakato, listener, njia za usanidi na ruhusa za faili pekee; usiombe wala kuchapisha thamani za secret au maandishi yaliyosimbuliwa wakati wa ukaguzi wa kawaida.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [VulnCheck - CWP2Shell: The Login Page That Never Says No](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

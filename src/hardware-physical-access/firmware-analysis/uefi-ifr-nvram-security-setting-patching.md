@@ -69,7 +69,7 @@ Baada ya patch iliyofanikiwa na inayooana na build, kuendesha Sticky Keys kwenye
 
 Usiitegemee firmware menu kama uthibitishaji. Angalia **System Information (`msinfo32.exe`) → Kernel DMA Protection**, thibitisha VBS kando, kagua ikiwa OS ilipokea jedwali halali la DMAR, na ujaribu DMA reachability halisi. Windows huripoti Kernel DMA Protection pekee wakati platform na firmware zinaunga mkono usanidi unaohitajika wa IOMMU.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [DMAReaper - Zima Kernel DMA Protection kupitia pre-boot DMAR overwrite](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Software ya mashambulizi ya Direct Memory Access](https://github.com/ufrisk/pcileech)

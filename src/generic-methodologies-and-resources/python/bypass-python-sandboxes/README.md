@@ -1244,7 +1244,7 @@ def check_permission(super_user):
 
 itakwepukwa
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Pyjail](https://lbarman.ch/blog/pyjail/)
 - [2] [Kutoroka Sandbox ya Python - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)

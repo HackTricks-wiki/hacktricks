@@ -33,7 +33,7 @@ Nyenzo za uthibitishaji wa nywila za akaunti za ndani na utaratibu wa kuzitoa zi
 
 macOS pia hutumia akaunti za programu kutoka kwa watoa huduma wa nje. Daemon ya `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) huratibu data ya Accounts framework, na programu-jalizi za uthibitishaji zinaweza kupatikana chini ya `/System/Library/Accounts/Authentication/`. Hizi ni akaunti za programu/huduma, na si lazima ziwe utambulisho unaoweza kuingia kwenye dirisha la kuingia la macOS. `accountsd` pia husoma aina za akaunti zinazojulikana kutoka `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Apple Developer — Payload ya usimamizi wa kifaa cha Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Ruhusa na umiliki wa BSD: akaunti za usimamizi na root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

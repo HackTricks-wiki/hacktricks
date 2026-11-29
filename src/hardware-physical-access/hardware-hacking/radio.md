@@ -201,7 +201,7 @@ Unaweza kutumia **mbinu ileile iliyotumiwa katika mfano wa AM** kupata symbol ra
 
 Unaweza kutumia **mbinu ileile iliyotumiwa katika mfano wa AM** kupata bits baada ya **kubaini kuwa ishara imemodulishwa kwa frequency** na kupata **symbol rate**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [SigDigger - Kichanganuzi huria cha ishara za kidijitali kwa GNU/Linux na macOS](https://github.com/BatchDrake/SigDigger)
 

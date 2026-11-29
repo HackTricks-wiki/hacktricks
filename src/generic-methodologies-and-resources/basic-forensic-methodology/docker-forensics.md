@@ -94,7 +94,7 @@ Kwenye Linux, namespace ya PID ya mzazi wa host inaweza kuona processes katika n
 
 Wakati credentials, capabilities na sera za LSM/ptrace za host zinaruhusu, mchunguzi wa host mwenye privileges zinazofaa anaweza **dump process memory** na kutafuta **credentials** [**kama katika mfano ufuatao**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Docker container diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

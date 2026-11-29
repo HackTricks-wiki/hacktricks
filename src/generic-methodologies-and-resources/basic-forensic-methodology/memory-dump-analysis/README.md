@@ -32,7 +32,7 @@ Hata hivyo, Visual Studio si zana bora zaidi ya kufanya uchambuzi wa kina wa dum
 
 Unapaswa **kuifungua** kwa kutumia **IDA** au **Radare** ili kuikagua kwa **kina**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Framework ya Volatility](https://github.com/volatilityfoundation/volatility)
 - [2] [Matumizi ya Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

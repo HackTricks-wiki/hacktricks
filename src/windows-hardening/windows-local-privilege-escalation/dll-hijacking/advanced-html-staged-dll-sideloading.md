@@ -117,7 +117,7 @@ Kwa kuwa Rclone hutumika sana katika workflows halali za backup, watetezi wanapa
 - Fuatilia **C2 redirects** zinazorejesha payloads kwa strings halisi za `User-Agent` pekee na vinginevyo kuelekeza kwenye domains halali za habari/afya.
 - Fuatilia **binary za Rclone** zinazoonekana nje ya maeneo yanayosimamiwa na IT, faili mpya za `rclone.conf`, au kazi za sync zinazochukua data kutoka saraka za staging kama `C:\Users\Public`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Ashen Lepus Inayohusishwa na Hamas Yalenga Taasisi za Kidiplomasia za Mashariki ya Kati kwa Kifurushi Kipya cha Malware cha AshTag](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Iliyofichwa kati ya tags: Maarifa kuhusu mbinu za evasion katika HTML smuggling](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

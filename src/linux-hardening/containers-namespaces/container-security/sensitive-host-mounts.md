@@ -411,7 +411,7 @@ Minyororo ya vitendo kwenye ukurasa huu ilikaguliwa dhidi ya node ya ndani ya Li
 
 Node hiyo hiyo ilifichua `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore`, na `config.gz`, lakini haikufichua `uevent_helper`, vigeu vya EFI, maingizo ya joto, au `sched_debug`. Vichochezi vya kernel vinavyoharibu havikutekelezwa. Hii inathibitisha kuwa minyororo ya root ya host, `/var`, hali ya kubelet, soketi, na watumiaji wa host inaweza kurudiwa, ilhali mbinu za procfs/sysfs helper lazima zibaki kutegemea kernel halisi, hali ya mount, njia ya payload, na kichochezi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Faili na Njia za Ndani Zinazotumiwa na Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Container ya cilium-agent inaweza kufikia host kupitia mount ya `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

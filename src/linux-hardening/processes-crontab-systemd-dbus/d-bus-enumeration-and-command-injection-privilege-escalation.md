@@ -590,7 +590,7 @@ Tumia `dbusmap --enable-probes` au `busctl call` kwa mkono ili kuthibitisha kama
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuongezeka kwa Privilege kupitia USBCreator D-Bus katika Ubuntu Desktop](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752: Service ya D-Bus inaruhusu mtumiaji yeyote asiye na privileges kufanya usanidi](https://github.com/PixlOne/logiops/issues/473)

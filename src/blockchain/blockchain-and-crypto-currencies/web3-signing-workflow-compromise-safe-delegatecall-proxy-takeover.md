@@ -70,7 +70,7 @@ Njia ya utekelezaji:<sup>[[1]](#references)[[3]](#references)</sup>
 - **Contract design**: epuka kufichua arbitrary delegatecall katika multisig/treasury wallets isipokuwa ni lazima kabisa. Chukulia implementation pointer yoyote kama upgrade primitive: ilinde kwa explicit access control na guard delegatecall targets/selectors; kuhamisha pointer kwenye slot nyingine pekee si defense kamili.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitoring**: toa alert kwenye delegatecall executions kutoka kwenye wallets zinazoshikilia treasury funds, na kwenye proposals zinazobadilisha `operation` kutoka kwenye typical `call` patterns.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Uchambuzi wa kiforensiki wa AnChain.AI kuhusu Safe exploit ya Bybit](https://www.anchain.ai/blog/bybit)
 - [2] [Uchambuzi wa Zero Hour Technology kuhusu bundle compromise ya Safe](https://www.panewslab.com/en/articles/7r34t0qk9a15)

@@ -285,7 +285,7 @@ Mawazo ya ziada:
 - Ondoa SPN zisizohitajika kwenye akaunti za watumiaji.<sup>[[7]](#references)</sup>
 - Tumia nywila ndefu na nasibu za akaunti za huduma (herufi 25 au zaidi) ikiwa haiwezekani kutumia akaunti zinazosimamiwa; kataza nywila za kawaida na fanya ukaguzi mara kwa mara.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [HTB: Breach – Matumizi ya NetExec LDAP kerberoast + kuvunja kwa hashcat kwa vitendo](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

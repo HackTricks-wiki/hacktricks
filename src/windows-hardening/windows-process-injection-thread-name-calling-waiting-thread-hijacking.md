@@ -44,7 +44,7 @@ PoC iliyounganishwa hutumia mfuatano huu; memory copy APCs hutekelezwa ndani ya 
 
 Kutokuwepo kwa `NtWriteVirtualMemory` **hakumaanishi** kwamba hakuna maandishi yanayofanyika kwenye target: `GetThreadDescription` na `RtlMoveMemory` huyafanya ndani ya target.<sup>[[1]](#references)[[3]](#references)</sup> Uwasilishaji wa kawaida wa user APC pia hutegemea thread iliyochaguliwa kushughulikia APC queue yake; snapshot ya `WrQueue` na alert si dhamana ya jumla ya utekelezaji wa mara moja.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> Mfano huu huepuka kuunda remote-thread, kusimamisha thread na kubadilisha context moja kwa moja, lakini bado unaweza kuonekana kupitia APCs zake na mabadiliko ya protection.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Utekaji wa Waiting Thread](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

@@ -274,7 +274,7 @@ Faili inapopakuliwa katika Safari, ikiwa ni faili "salama", **hufunguliwa kiotom
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuchuma Tufaha: Red Teaming Mazingira ya MacOS mwaka 2021 - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Tunakuletea MacHound: Suluhisho la Mashambulizi dhidi ya Active Directory ya macOS](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

@@ -98,7 +98,7 @@ Plugin iliyowekewa uwezo wa kushambulia inaweza kugeuza Notepad++ kuwa **reflect
 - Weka rekodi msingi ya plugin halali na uchunguze DLL yoyote mpya inayotoa interface ya kawaida ya plugin ya Notepad++ lakini pia inayoanzisha shell, PowerShell au network beacon.
 - Tekeleza usakinishaji wa plugin kupitia **Plugins Admin** pekee, na uzuie utekelezaji wa nakala zinazobebeka kutoka kwenye njia zisizoaminika.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [TrustedSec - Notepad++ Plugins: Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ User Manual - Plugins](https://npp-user-manual.org/docs/plugins/)

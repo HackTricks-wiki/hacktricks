@@ -383,7 +383,7 @@ Kushindwa kuorodhesha services hakumaanishi kuwa hakuna ufikiaji wa **service in
 
 Ikiwa ACL ya service italipa kundi hili haki za kubadilisha/kuiwasha, elekeza service itekeleze amri yoyote, iwashe ikiwa `LocalSystem`, kisha urejeshe `binPath` ya awali. Ikiwa udhibiti wa service umefungwa, tumia tena mbinu za `Backup Operators` zilizo hapo juu kunakili `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [ired.team – Akaunti za Upendeleo na Haki za Tokeni](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Kutumia Vibaya SeLoadDriverPrivilege kwa Kuongeza Upendeleo](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

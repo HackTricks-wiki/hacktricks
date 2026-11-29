@@ -14,6 +14,6 @@
 - [**Mazingira pepe ya Python (`venv`) na ujenzi wa wheel**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**Utafutaji wa suffix ya MD5 kwa ingizo lililochaguliwa na hash za sufuri za nambari**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 {{#include ../../banners/hacktricks-training.md}}

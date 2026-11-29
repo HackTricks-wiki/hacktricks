@@ -51,7 +51,7 @@ SWD ni kiolesura cha utatuzi cha Arm chenye pini mbili na kinachotumia pakiti.<s
 
 Kiolesura hiki hutumia **SWDIO** inayoweza kutuma na kupokea data, pamoja na **SWCLK** kwa saa. Vifaa vingi hutumia **Serial Wire/JTAG Debug Port (SWJ-DP)** inayoruhusu kuchagua kati ya SWD na JTAG kwenye pini zinazotumiwa kwa pamoja.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kikundi kazi cha IEEE 1149.1 — JTAG na boundary scan](https://sagroups.ieee.org/1149/1/)
 - [2] [Nyaraka za JTAGulator](https://github.com/grandideastudio/jtagulator/wiki)

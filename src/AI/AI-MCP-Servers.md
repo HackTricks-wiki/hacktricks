@@ -730,7 +730,7 @@ Primitive nyingine yenye kutia shaka ni **upakiaji wa awali wa native code**. Sk
 - Chukulia marketplaces za umma za skill kama **utekelezaji wa msimbo usioaminika** pamoja na **prompt injection**, si matumizi tena ya nyaraka tu.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Model Context Protocol – Utangulizi](https://modelcontextprotocol.io/introduction)
 - [2] [Taarifa ya Usalama ya MCP: Mashambulizi ya Tool Poisoning](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

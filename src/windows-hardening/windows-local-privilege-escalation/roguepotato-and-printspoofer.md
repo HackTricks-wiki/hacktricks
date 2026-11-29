@@ -233,7 +233,7 @@ DeadPotato.exe -sharphound
 
 Kwa kuwa inajumuisha binaries za ziada, tarajia flags nyingi zaidi za AV/EDR; tumia GodPotato/SigmaPotato ambazo ni ndogo zaidi pale stealth inapohitajika.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [PrintSpoofer – Kutumia Vibaya Haki za Uigaji kwenye Windows 10 na Server 2019](https://itm4n.github.io/printspoofer-abusing-impersonate-privileges/)
 - [2] [itm4n/PrintSpoofer](https://github.com/itm4n/PrintSpoofer)

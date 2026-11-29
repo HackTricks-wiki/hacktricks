@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix na matoleo mengi ya Elixir hatimaye huwasha Erlang VM na hu
 
 Tofauti na mbinu nyingi zinazotegemea faili, payload ya `-eval` haihitaji faili inayodhibitiwa na mshambuliaji. Wrapper inayoaminika inapaswa kufuta vigeu vyote vitatu vya Erlang flag (na `ELIXIR_ERL_OPTIONS` kwa Elixir) kabla ya kuwasha runtime; usijaribu kuruhusu VM flags mahususi pekee isipokuwa parser na mpangilio wake umeeleweka kikamilifu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Faili ya usanidi ya PHP](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

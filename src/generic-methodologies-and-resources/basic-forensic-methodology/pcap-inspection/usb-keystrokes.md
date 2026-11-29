@@ -153,7 +153,7 @@ Ipekele mistari ya hex ya kawaida iliyotupwa awali ili upate mara moja ujenzi up
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Maelezo ya HackIT CTF 2017: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [Uchambuzi wa packet capture za Kibodi ya USB](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

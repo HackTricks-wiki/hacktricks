@@ -192,7 +192,7 @@ Tumia lugha ya confidence:
 
 Daima weka angalau hypotheses mbili: infrastructure inayoendeshwa na actor dhidi ya compromised/shared intermediary; actor mmoja dhidi ya multi-tenant service; deliberate evasion dhidi ya legitimate privacy/CDN behavior. Uwezo wa kueleza uncertainty ni sehemu ya detection sahihi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Google Cloud/Mandiant — Actors wa espionage wenye China-nexus hutumia ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

@@ -155,7 +155,7 @@ Ni nini kinachovutia hapa:
 - Mounts zinazotiliwa shaka na runtime sockets mara nyingi hutoa njia ya haraka zaidi ya kufikia athari kuliko exploit yoyote ya kernel.
 - Mchanganyiko wa mkao dhaifu wa runtime na vikomo dhaifu vya rasilimali kwa kawaida huashiria mazingira ya container yaliyoruhusu mambo mengi kwa ujumla, badala ya kosa moja lililotengwa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Viwango vya Usalama wa Pod za Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Taarifa ya Usalama ya Docker: Udhaifu Mwingi katika runc, BuildKit na Moby](https://docs.docker.com/security/security-announcements/)

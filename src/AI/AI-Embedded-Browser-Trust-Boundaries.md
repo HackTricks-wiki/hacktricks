@@ -54,7 +54,7 @@ Tumia `fetch("file:///etc/hosts")` ileile kwenye hati kuu na kwenye worker ili k
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [EMBRACE: Muhtasari wa Kiufundi wa Browser Zilizopachikwa katika Wasaidizi wa AI wa Kompyuta za Mezani](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Kudukua Wasaidizi Watano wa AI Wenye Browser Zilizopachikwa](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

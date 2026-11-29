@@ -335,7 +335,7 @@ Mawazo ya ziada ya mitigation
 - Usiruhusu `CodeType.replace(...)` kiholela kwenye input isiyoaminika, au ongeza ukaguzi mkali wa muundo kwenye code object inayotokana.
 - Fikiria kuendesha code isiyoaminika katika process tofauti yenye OS-level sandboxing (seccomp, job objects, containers) badala ya kutegemea semantics za CPython.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Maandishi ya Splitline kuhusu HITCON CTF 2022 "V O I D" (asili ya technique hii na exploit chain ya kiwango cha juu)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Documentation ya Python 3.13 `dis` (bytecode indices, packed name operands, na inline caches)](https://docs.python.org/3.13/library/dis.html)

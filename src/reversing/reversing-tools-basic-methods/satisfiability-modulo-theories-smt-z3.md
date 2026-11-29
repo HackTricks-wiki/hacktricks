@@ -293,7 +293,7 @@ else:
     print("failed to solve")
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa Z3Py wenye Mifano (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Mwongozo wa Z3 - Nadharia ya Bit-Vectors (Microsoft z3guide)](https://microsoft.github.io/z3guide/)

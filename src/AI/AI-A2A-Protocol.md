@@ -125,7 +125,7 @@ Sehemu za kadi ya agent na matokeo ya kazi pia ni ingizo lisiloaminika kwa agent
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Maelezo ya Itifaki ya A2A](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — Kutangaza Itifaki ya Agent2Agent (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

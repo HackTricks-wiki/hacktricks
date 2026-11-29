@@ -80,7 +80,7 @@ Utekelezaji mmoja wa RollJam hutumia tofauti ya bandwidth ya vipokezi: jammer hu
 
 Katika jaribio lililofanywa dhidi ya mfumo wa rolling code wa ziada uliowekwa kwenye gari, **kutuma code ileile mara mbili** kuliwasha **kengele na immobiliser** mara moja, na kutoa fursa ya kipekee ya **denial of service**. Kwa kejeli, njia ya **kuzima kengele** na immobiliser ilikuwa **kubonyeza** **kidhibiti cha mbali**, hivyo kumpa mshambuliaji uwezo wa **kuendelea kutekeleza DoS attack**. Au changanya shambulio hili na **lililotangulia ili kupata code zaidi**, kwa kuwa mwathiriwa angependa kukomesha shambulio hilo haraka iwezekanavyo.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za Flipper Zero - masafa ya Sub-GHz ya kikanda](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Kukwepa Mifumo ya Rolling Code - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

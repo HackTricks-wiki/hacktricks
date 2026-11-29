@@ -129,7 +129,7 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - Security Event ID 4670 (Sera ya ukaguzi kwa object lazima iwezeshwe) – Ruhusa kwenye object zilibadilishwa
 - AD ACL Scanner - Tengeneza na ulinganishe ripoti za ACL. [https://github.com/canix1/ADACLScanner](https://github.com/canix1/ADACLScanner)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kumbukumbu ya Mabadiliko ya Impacket](https://github.com/fortra/impacket/blob/master/ChangeLog.md)
 - [2] [DirSync: Kutumia Replication Get-Changes na Get-Changes-In-Filtered-Set](https://simondotsh.com/infosec/2022/07/11/dirsync.html)

@@ -116,7 +116,7 @@ owner = newOwner;
 - Endesha multi-pass validation ya bundler na ukaguzi wa full-bundle wenye tracing kabla ya ku-deploy.
 - Kwa ERC-7702, funga init kwenye uidhinishaji wa EOA na iruhusu mara moja pekee; katika mtiririko wa ERC-4337, zuia caller kwa `EntryPoint.senderCreator()`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [ERC1271 Replay - Timu 15+ Zimeathirika (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
 - [2] [Makosa sita katika smart accounts za ERC-4337 (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)

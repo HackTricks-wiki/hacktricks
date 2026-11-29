@@ -53,7 +53,7 @@ Kwa shabaha halisi, tambua thamani za `ZDOTDIR`/`HOME` zinazotumika, kagua faili
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Faili za Zsh za kuwasha na kuzima](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Ushauri kuhusu kuingiza mazingira wakati wa kuwasha Shell](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

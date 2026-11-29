@@ -332,7 +332,7 @@ Kwa uchanganuzi wa control flow iliyoflatteniwa, tazama [kupita control flow ili
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Sophos X-Ops – AuKill: Dereva dhaifu iliyotumika kuzima EDR (Machi 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Kurekebisha EtwEventWrite kwa kujificha: Ugunduzi na utafutaji wa vitisho (Juni 2024)](https://redcanary.com/blog/etw-patching-detection)

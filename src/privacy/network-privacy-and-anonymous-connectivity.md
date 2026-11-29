@@ -185,7 +185,7 @@ Kwa relays za maarifa yaliyogawanywa, workloads zinazolazimishwa kufuata njia, p
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [EFF — Kuchagua VPN Inayokufaa](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Mwongozo wa usalama wa kifaa: Virtual Private Networks](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

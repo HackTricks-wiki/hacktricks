@@ -16,7 +16,7 @@ Mtiririko wa kazi wa vitendo ni kubaini bendi ya masafa na upana wa chaneli, kun
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Great Scott Gadgets - Redio Inayofafanuliwa na Programu kwa HackRF](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

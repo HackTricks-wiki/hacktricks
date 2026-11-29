@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 Hili ni muhimu hasa wakati faili za ndani ni za kusoma tu, lakini Logstash tayari imesajiliwa ili ichukue pipelines kutoka kwenye seva za mbali.<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Elastic Docs: Kupakia upya faili ya usanidi](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Elastic Docs: Kusanidi usimamizi wa pipeline wa kati](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

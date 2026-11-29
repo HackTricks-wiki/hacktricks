@@ -48,7 +48,7 @@ Hii ni hatari kwa mchakato wa kimwili, si uthibitisho salama wa dhana kwenye mfu
 - [Upimaji wa OPC UA](../network-services-pentesting/4840-pentesting-opc-ua.md) unahusu huduma ya kubadilishana data za viwandani.
 - [Upimaji wa BACnet](../network-services-pentesting/47808-udp-bacnet.md) unahusu mitandao ya udhibiti wa automatisering ya majengo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [NIST SP 800-82 Rev. 3 - Mwongozo wa Usalama wa Operational Technology (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Njia ya kukwepa uthibitishaji katika Danfoss System-Managers SM800 na SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

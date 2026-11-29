@@ -101,7 +101,7 @@ Tumia michoro hii inayoweza kurudiwa ili kubuni simulations zinazoendana moja kw
   2. Ongeza kasi ya uhamishaji ili kujaribu uwezo wa ufuatiliaji (multi-hop ndani ya dakika/blocks).
 - **Upimaji**: Muda wa kuoanisha matukio katika telemetry na analytics za kibiashara za chain, ukamilifu wa njia iliyojengwa upya, uwezo wa kutambua sehemu za kusimamishia mali katika tukio halisi, na usahihi wa alerts za kasi/thamani isiyo ya kawaida ya cross-chain.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mfumo wa MITRE AADAPT wa Vitisho vya Mtandaoni kwa Mali za Kidijitali (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Mfumo wa MITRE AADAPT kama Ramani ya Njia ya Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

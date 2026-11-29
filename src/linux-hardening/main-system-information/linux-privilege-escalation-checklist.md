@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Ushauri wa usalama wa Sudo: kuhariri faili kiholela kwa sudoedit](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Nyaraka za Oracle Linux: usanidi wa systemd drop-in](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

@@ -732,7 +732,7 @@ Hii inabadilisha tatizo la "firmware iliyosimbwa kwa njia fiche" kuwa tatizo la 
 
 - [https://www.attify-store.com/products/offensive-iot-exploitation](https://www.attify-store.com/products/offensive-iot-exploitation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuvunja Usimbaji wa Firmware kwa Claude: Ujuzi wa Kiwango cha Mtaalamu, Uhuru wa Kiwango cha Mwanzilishi](https://bishopfox.com/blog/cracking-firmware-with-claude-senior-level-skill-junior-level-autonomy)
 - [2] [Mbinu ya Kupima Usalama wa Firmware](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)

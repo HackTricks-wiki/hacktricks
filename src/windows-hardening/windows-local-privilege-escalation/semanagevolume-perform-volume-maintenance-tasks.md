@@ -86,7 +86,7 @@ Ukiweza kusoma private key ya Enterprise CA kutoka kwenye machine key store, una
 - Kwa application secrets zilizo nje ya njia ya CA-key, DPAPI au DPAPI-NG zinaweza kufanya faili ya data iliyonakiliwa isitoshe kwa kuilinda kwa user, machine, group, au principal mwingine aliyeidhinishwa. Hii hailindi plaintext ambayo tayari inaweza kufikiwa na principal aliyeathiriwa.<sup>[[4]](#references)</sup>
 - Hakikisha njia za uploads, temp, na extraction haziwezi kutekeleza faili na zimetenganishwa (ulinzi wa web context ambao mara nyingi huenda pamoja na mnyororo huu wa post‑exploitation).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft – Tekeleza kazi za matengenezo ya volume (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege imetumika kusoma CA key → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

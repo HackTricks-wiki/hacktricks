@@ -748,7 +748,7 @@ Kuna tools kadhaa zinazoweza kutekeleza baadhi ya hatua zilizopendekezwa dhidi y
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Jason Haddix – Mbinu ya Bug Hunter v4.0: Recon Edition](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

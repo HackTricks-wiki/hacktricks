@@ -421,7 +421,7 @@ Kazi moja chinichini, moja iliyosimamishwa, na amri ya mwisho haikukamilika ipas
 
 ![PERL5OPT & PERL5LIB - PS1: Kazi moja chinichini, moja iliyosimamishwa, na amri ya mwisho haikukamilika ipasavyo](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa GNU Bash - Faili za Kuanzisha Bash](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)

@@ -131,7 +131,7 @@ Kwa kuwa kila silent probe lazima idecryptiwe na kuthibitishwa, kutuma reaction 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Careless Whisper: Kutumia Vibaya Silent Delivery Receipts Kufuatilia Watumiaji kwenye Mobile Instant Messengers](https://arxiv.org/html/2411.11194v4)
 - [2] [Hope of Delivery: Kutoa Maeneo ya Watumiaji kutoka kwa Mobile Instant Messengers](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Mekanizimu hii **haihitaji** issue title, alama za `hel`/`hey` au chaguo mahususi za cipher zilizoonyeshwa hapa; vitu hivyo hutambulisha implementation moja. Wazo linaloweza kutumika tena ni kutenganisha hali ya host inayobadilika na objects zilizosimbwa kwa njia fiche za mawasiliano ya pande mbili, na kuvifungamanisha vyote na host ID.<sup>[[1]](#references)</sup> Kwa usafirishaji mwingine wa GitHub issue, tazama [maelezo ya custom listener ya AdaptixC2](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Kwa njia mbadala inayotumia maoni ya issue na inayozungusha credentials za repository badala ya kubeba hali ya session, tazama [Web services and dead-drop resolvers](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kaspersky Securelist – Operesheni FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – Endpoints za REST API za issues](https://docs.github.com/en/rest/issues/issues)

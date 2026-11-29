@@ -44,7 +44,7 @@ Kwa WPA/WPA2, Wireshark huhitaji kwa kawaida EAPOL four-way handshake na passwor
 
 Kwa usimbuaji wa TLS wa application layer baada ya kurejesha traffic ya Wi-Fi, angalia [mbinu za Wireshark](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa Mtumiaji wa Wireshark: Traffic ya WLAN](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

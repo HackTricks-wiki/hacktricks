@@ -1083,7 +1083,7 @@ Ukitaka kugundua mbinu za kawaida za AD, **usitegemee tu mabaki yanayodhibitiwa 
   - **Kuiga Tiketi**: Kutumia funguo za **aes** kuunda tiketi husaidia kukwepa utambuzi kwa kutoishusha hadi NTLM.
   - **Mashambulizi ya DCSync**: Inashauriwa kutekeleza kutoka kwa mashine isiyo Domain Controller ili kukwepa utambuzi wa ATA, kwa kuwa utekelezaji wa moja kwa moja kutoka kwa Domain Controller utasababisha arifa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa Kushambulia Domain Trusts](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Kutengeneza Trusts kwa ajili ya Udanganyifu katika Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

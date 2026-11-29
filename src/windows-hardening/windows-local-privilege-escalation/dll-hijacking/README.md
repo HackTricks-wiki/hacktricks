@@ -852,7 +852,7 @@ Viashiria vya kiulinzi
 - Threads zinazoundwa na proxy DLL ambazo huita mara moja `LoadLibrary` kwa DLL ya pili yenye jina lililofunguliwa kutoka kwenye data fiche.
 - Proxy DLL zinazotoa exports zote, zilizowekwa kando ya executables za vendor ndani ya staging directories zinazoweza kuandikiwa kama `ProgramData`, `%TEMP%`, au paths za archive zilizofunguliwa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Red Canary – Maarifa ya Ujasusi: Januari 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - Kupandisha Haki kwa Kutumia TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

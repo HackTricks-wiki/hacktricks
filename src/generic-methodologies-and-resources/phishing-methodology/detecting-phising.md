@@ -145,7 +145,7 @@ Chaguo la pili ni kukusanya domains zilizosajiliwa hivi karibuni kwa TLD (kwa mf
 
 Heuristic ya ziada: chukulia baadhi ya **file-extension TLDs** (kwa mfano, `.zip`, `.mov`) kwa mashaka zaidi katika alerting. Mara nyingi huchanganywa na filenames katika lures; changanya ishara ya TLD na keywords za chapa pamoja na umri wa NRD ili kuboresha usahihi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Remy Hax – Bit-squatting ya Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Kuteka traffic ya Microsoft's windows.com kwa bitflipping](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

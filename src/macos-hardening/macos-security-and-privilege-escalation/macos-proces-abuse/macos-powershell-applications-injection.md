@@ -71,7 +71,7 @@ macos-.net-applications-injection.md
 
 Kwenye Windows, kuweka environment variable **`$Env:PSExecutionPolicyPreference`** (kwa mfano kuwa `Bypass` au `Unrestricted`) hubatilisha Execution Policy inayotumika kwa process hiyo — hiki ndicho hasa `Set-ExecutionPolicy -Scope Process` huandika. Hii si code execution yenyewe, lakini huondoa kizuizi cha "unsigned scripts are blocked", ambacho mara nyingi ndicho kiungo kinachokosekana ili mojawapo ya primitives zilizo hapo juu (profile / module iliyopandikizwa) iweze kuendeshwa. Execution Policy ni ya Windows pekee na haijawahi kuwa security boundary.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [PowerShell environment variables and XDG paths](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [PowerShell profiles](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

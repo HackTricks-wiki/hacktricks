@@ -102,7 +102,7 @@ Ikiwa kwa sababu fulani huwezi kupata full TTY, **bado unaweza kuingiliana na pr
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [ReverseSSH - Seva ya ssh iliyounganishwa statically yenye utendaji wa reverse shell kwa CTFs na kadhalika](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - Shell handler inayofanya baadhi ya mambo kiotomatiki ili kurahisisha maisha](https://github.com/brightio/penelope)

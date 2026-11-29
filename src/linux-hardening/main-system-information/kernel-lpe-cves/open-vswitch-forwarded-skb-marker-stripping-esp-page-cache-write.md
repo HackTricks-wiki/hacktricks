@@ -123,7 +123,7 @@ Unapokagua zero-copy networking, usiweke utafutaji kwenye helpers zinazokopi au 
 
 Marekebisho thabiti lazima yashughulikie njia zote ambazo skb inaweza kuendelea kuwepo—ikiwemo action continuation na recirculation—na yazingatie clones zinazoshiriki `skb_shinfo()`. Kwa upande wa consumer, kushindwa kwa uthibitishaji hakubatilishi uandishi wa plaintext ambao transform ya AEAD inayofanya kazi in-place tayari imefanya; kwa hiyo, ukaguzi wa foreign storage lazima ufanyike kabla ya decryption kuanza.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mfululizo wa marekebisho ya Doyensec netdev: net: usiondoe alama za zerocopy frag kutoka kwa skb iliyotumwa mbele](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Kuondolewa kwa Alama za Forwarded-SKB katika Open vSwitch Kunamwezesha LPE ya ESP Page-Cache Inayoweza Kurudiwa kwa Uhakika](https://blog.doyensec.com/2026/09/17/ovs.html)

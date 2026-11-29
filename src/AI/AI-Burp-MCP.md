@@ -251,7 +251,7 @@ Tahadhari za kiutendaji: backend za cloud zinaweza kuiba session cookies/PII isi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Muunganisho wa Burp MCP + Codex CLI na marekebisho ya Caddy handshake](https://pentestbook.six2dez.com/others/burp)
 - [2] [Burp MCP Server BApp](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

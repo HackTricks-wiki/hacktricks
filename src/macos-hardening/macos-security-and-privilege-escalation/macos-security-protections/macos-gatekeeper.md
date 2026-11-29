@@ -589,7 +589,7 @@ Tazama [macOS FS Tricks](macos-fs-tricks/README.md#avoid-quarantine-xattrs-trick
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Usalama wa Apple Platform: Kuhusu maudhui ya usalama ya macOS Sonoma 14.4 (inajumuisha CVE-2024-27853)](https://support.apple.com/en-us/HT214084)
 - [2] [Eclectic Light: Jinsi macOS sasa inavyofuatilia asili ya apps](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)

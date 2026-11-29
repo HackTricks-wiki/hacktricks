@@ -47,7 +47,7 @@ Katika hali hiyo, `osadecompile` hukataa kurejesha source ya kawaida, lakini byt
 
 Utafiti wa SentinelOne kuhusu run-only unaeleza jinsi ya kurejesha muundo licha ya kizuizi hicho. `applescript-disassembler` na `aevt_decompile` husaidia kukagua script iliyocompile na data ya Apple Event.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kukwepa Ulinzi wa Faragha wa Mtumiaji wa macOS TCC kwa Bahati Mbaya na kwa Makusudi](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [2] [Kufanya AppleScript Ifanye Kazi katika Zana za CLI za macOS: Sehemu Zisizoandikwa](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)

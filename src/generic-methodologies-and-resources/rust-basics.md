@@ -449,7 +449,7 @@ cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
 Ongeza fuzz target kwenye repo yako na uiendeshe kwenye pipeline yako.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Hifadhidata ya Ushauri ya RustSec](https://rustsec.org)
 - [2] [Cargo-vet: "Kukagua Dependencies zako za Rust"](https://mozilla.github.io/cargo-vet/)

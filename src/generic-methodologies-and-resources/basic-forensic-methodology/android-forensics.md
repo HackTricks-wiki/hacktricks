@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME inaweza badala yake kuandika kwenye hifadhi ya kifaa kwa kutumia `path=/sdcard/ram.lime`, lakini hilo hubadilisha hifadhi ya kifaa na linahitaji nafasi ya kutosha. Rekodi athari hiyo ya kando na uhesabu hash ya image iliyopatikana.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [NIST SP 800-101 Rev. 1 - Miongozo ya Forensics ya Vifaa vya Simu](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Smudge Attacks kwenye Skrini za Kugusa za Smartphone](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

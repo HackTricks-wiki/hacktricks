@@ -88,7 +88,7 @@ CLI inafafanua chaguo hizi na majina ya matokeo:<sup>[[2]](#references)</sup>
 - Chukulia URL za webhook zilizotolewa kama credentials. Usizitumie tu kupima kama bado zinafanya kazi; zihifadhi kwa usalama, ratibu kuzifuta au kuzibadilisha, na tumia telemetry ya mtandao inayohusiana kwa retro-hunting.<sup>[[7]](#references)</sup>
 - Kufutwa kwa upande wa seva hakuhakikishi kwamba baiti zilizohifadhiwa kwenye cache ya ndani zimeangamizwa. Ikiwezekana kupata data, kusanya saraka nzima ya `Cache` na cache jirani zinazohusiana (`Code Cache`, `GPUCache`) kabla ya kuondolewa au cache kuundwa upya.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kifurushi cha Uchunguzi wa KiForensiki cha Discord (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [CLI ya Kifurushi cha Uchunguzi wa KiForensiki cha Discord](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

@@ -248,7 +248,7 @@ Kwa vizuizi vya multi-hop baada ya kupata session ya kwanza ya WinRM, angalia:
 - Ikiwa unahitaji amri moja tu, `winrs.exe` au utekelezaji wa WinRM wa mara moja unaweza kuwa tulivu zaidi kuliko session ya remoting ya mwingiliano inayodumu kwa muda mrefu.
 - Ikiwa Kerberos inapatikana, pendelea **FQDN + Kerberos** badala ya IP + NTLM ili kupunguza matatizo ya trust na mabadiliko yasiyofaa ya `TrustedHosts` upande wa client.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft: Masuala ya Usalama ya JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)

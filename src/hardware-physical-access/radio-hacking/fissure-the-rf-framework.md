@@ -192,7 +192,7 @@ Tunawashukuru na kuwathamini watengenezaji hawa:
 
 Shukrani za pekee kwa Dkt. Samuel Mantravadi na Joseph Reith kwa michango yao katika mradi huu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [FISSURE - Mfumo wa RF (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [Makala ya FISSURE (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)

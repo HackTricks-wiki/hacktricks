@@ -119,7 +119,7 @@ Kwa enumeration ya upande wa broker na workflow ya retained-message, angalia [NA
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [ADIDNS Yachunguzwa Tena - WPAD, GQBL, na Mengineyo](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [Kughushi Rekodi za DNS kwa Kutumia Vibaya DHCP DNS Dynamic Updates](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

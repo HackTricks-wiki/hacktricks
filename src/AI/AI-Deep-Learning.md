@@ -418,7 +418,7 @@ Zaidi ya hayo, ili kuzalisha image kutoka kwenye text prompt, diffusion models k
 2. **Noise Sampling**: Random noise vector huchukuliwa kutoka kwenye Gaussian distribution.
 3. **Diffusion Steps**: Model hutumia mfululizo wa diffusion steps, ikibadilisha noise vector hatua kwa hatua kuwa image inayolingana na text prompt. Kila hatua inahusisha kutumia learned transformations ili kuondoa noise kwenye image.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [PyTorch - Mafunzo ya Neural Networks](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

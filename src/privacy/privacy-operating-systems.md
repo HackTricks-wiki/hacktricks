@@ -75,7 +75,7 @@ Rules:
 - Hifadhi backups zilizosimbwa za seeds/keys offline na ujaribu restoration katika mazingira yaliyotengwa.
 - Unda upya compartment baada ya kushukiwa kwa compromise; kubadilisha egress IP yake hakutoshi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Tails — Maonyo: Tails ni salama lakini si uchawi](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Kuingia kwenye network kwa kutumia captive portal](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

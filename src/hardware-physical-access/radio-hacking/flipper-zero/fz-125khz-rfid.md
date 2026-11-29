@@ -45,7 +45,7 @@ Vivyo hivyo, kadi ya HID iliyoonyeshwa huchapisha baiti mbili tu kati ya baiti z
 
 Baada ya kusoma tag au kuweka kitambulisho chake mwenyewe, Flipper Zero inaweza kuiga kitambulisho kilichohifadhiwa. Kwa tag zinazoweza kuandikwa na zinazotumika, inaweza pia kuandika data iliyohifadhiwa kwenye kadi inayooana.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Flipper Zero: Kuchunguza kwa Kina Itifaki za RFID](https://blog.flipperzero.one/rfid/)
 

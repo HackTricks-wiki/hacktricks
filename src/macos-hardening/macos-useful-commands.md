@@ -179,7 +179,7 @@ Bila vidokezo
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [2025, mwaka wa Infostealer](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Mwongozo wa Apple sw_vers](https://keith.github.io/xcode-man-pages/sw_vers.1.html)

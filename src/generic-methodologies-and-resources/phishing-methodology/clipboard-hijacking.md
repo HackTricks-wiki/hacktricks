@@ -296,7 +296,7 @@ Telemetry ya hivi karibuni ya Red Canary inaonyesha kuwa kiashiria thabiti **si 
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Rekebisha Click: Kuzuia Njia ya Mashambulizi ya ClickFix](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [Pastejacking PoC – GitHub](https://github.com/dxa4481/Pastejacking)

@@ -194,7 +194,7 @@ Unapozalisha PoC tena, zingatia reliability defects tatu katika source iliyochap
 - Weka upper bounds kwenye OM path depth/length kabla ya kudereference majina yanayodhibitiwa na user. Kukataa majina marefu kupita kiasi huwalazimisha attackers kurudi kwenye microsecond window.
 - Instrument object manager namespace growth (ETW `Microsoft-Windows-Kernel-Object`) ili kugundua chains zenye maelfu ya components chini ya `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Project Zero – Mbinu za Windows Exploitation: Kushinda Race Conditions kwa Path Lookups](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

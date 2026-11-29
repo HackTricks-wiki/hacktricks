@@ -255,7 +255,7 @@ Binwalk kisha hutambua signature zinazojulikana kwenye binary iliyoundwa upya. K
 
 U-Boot inaweza kuzima uwezekano wa kukatiza uanzishaji, kuhitaji mfuatano wa vitufe maalum wa vendor, au kufunga amri za memory/flash. Fuata kidokezo cha autoboot na boot log badala ya kutuma herufi bila kufikiri. Ikiwa console haiwezi kukatizwa, hifadhi boot log na utumie njia isiyoingilia ya kupata firmware.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa Marejeleo wa Familia ya Microchip PIC32 - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Nyaraka za Bus Pirate - hali ya UART na viwango vya umeme](https://docs.buspirate.com/docs/command-reference/#uart)

@@ -179,7 +179,7 @@ Mawazo ya kutafuta
 ./winrm.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [PsExec - Sysinternals | Microsoft Learn](https://learn.microsoft.com/sysinternals/downloads/psexec)
 - [2] [Kuimarisha usalama wa SMB katika Windows Server 2025 na Windows 11](https://techcommunity.microsoft.com/blog/filecab/smb-security-hardening-in-windows-server-2025--windows-11/4226591)

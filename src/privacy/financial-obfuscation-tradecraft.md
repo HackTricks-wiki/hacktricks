@@ -145,7 +145,7 @@ Timu iliyoidhinishwa inaweza kuhitaji SOC ya target isitambue malipo ya hosting 
 
 Hii huleta **blindness kwa mshiriki wa exercise**, si blindness kwa sheria, provider au governance.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [US DOJ — Mfumo wa Utekelezaji wa Cryptocurrency (mfano wa peel-chain na uchunguzi wa DPRK)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Uvunjaji wa ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

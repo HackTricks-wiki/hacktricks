@@ -75,7 +75,7 @@ Sifa muhimu za regression ni:<sup>[[1]](#references)[[2]](#references)</sup>
 - Majaribio yaliyoshindwa ya kujipa ruhusa hayaibadilishi ACL wala kuwezesha miito ya baadaye yenye upendeleo.
 - Mabadiliko ya mode hayawezi kubadilisha kimyakimya uwakilishi ambao ukaguzi wa idhini huchukulia kuwa wenye mamlaka.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Tofauti ya hali huwezesha ufikiaji usioidhinishwa (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Rekebisha ukaguzi wa ugavi uliopitwa na wakati](https://github.com/provenance-io/provenance/pull/2734)

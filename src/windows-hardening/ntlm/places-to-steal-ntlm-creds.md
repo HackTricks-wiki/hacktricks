@@ -233,7 +233,7 @@ README.md
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 - [1] [HTB: Breach – Mitego ya share inayoweza kuandikwa + capture ya Responder → crack ya NetNTLMv2 → Kerberoast svc_mssql](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [HTB Fluffy – auth leak kupitia ZIP .library‑ms (CVE‑2025‑24071/24055) → GenericWrite → AD CS ESC16 hadi DA (0xdf)](https://0xdf.gitlab.io/2025/09/20/htb-fluffy.html)
 - [3] [HTB: Media — NTLM leak ya WMP → NTFS junction hadi webroot RCE → FullPowers + GodPotato hadi SYSTEM](https://0xdf.gitlab.io/2025/09/04/htb-media.html)

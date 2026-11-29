@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Matokeo haya ni kushindwa muhimu kwa mpaka wa uaminifu katika detections zinazotegemea stack: chain inaweza kuwa na PCs za Apple framework zilizomappiwa na zinazoweza kuhusishwa na symbols pekee, lakini bado isiakisi mtiririko halisi wa udhibiti. Kwa hivyo, output ya unwind inapaswa kuthibitishwa kwa ushahidi huru kuhusu asili ya memory inayoweza kutekelezwa ya thread na mabadiliko halisi yanayozunguka API nyeti, badala ya kuchukuliwa kama execution trace.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [MDSec - Misingi ya ARM64 stack na obfuscation kwenye Apple Silicon](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Ufafanuzi wa usimbaji wa compact unwind wa Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

@@ -275,7 +275,7 @@ Kwa AppArmor, kigezo muhimu zaidi mara nyingi ni **host**, si runtime pekee. Mip
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Muktadha wa usalama wa Kubernetes: sehemu za profile za AppArmor na tabia ya usaidizi wa node](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Ukurasa wa man(5) wa Ubuntu 24.04 `apparmor.d(5)`: mabadiliko ya exec, `change_profile`, `userns`, na alama za profile](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

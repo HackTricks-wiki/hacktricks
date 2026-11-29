@@ -29,7 +29,7 @@ Kwa ufikiaji wa API na tahadhari mahususi za huduma unapotafuta data za breach a
 
 - [Leaker](https://github.com/vflame6/leaker) - CLI ya passive leak discovery inayotafuta katika vyanzo vingi vya mtandaoni kwa kutumia email, username, domain, keyword au simu.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kutumia GreyNoise Visualizer](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

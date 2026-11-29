@@ -291,7 +291,7 @@ Script ya shell ya root-sudo inayoita [`mktemp -u` / `--dry-run`](https://www.gn
 - Ikiwa kuhariri faili kunahitajika, zuia njia halisi ya faili na uzingatie `sudoedit` pamoja na matoleo ya sudo yaliyorekebishwa na ushughulikiaji mkali wa mazingira.<sup>[[1]](#references)[[2]](#references)</sup>
 - Kagua `SETENV`, `env_keep`, working directories zinazoweza kuandikwa, njia za moduli/import zinazoweza kuandikwa, `NOEXEC`, `use_pty` na logging, lakini usizichukulie kama sandbox kamili.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [sudo(8) — Linux manual page](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux manual page](https://man7.org/linux/man-pages/man5/sudoers.5.html)

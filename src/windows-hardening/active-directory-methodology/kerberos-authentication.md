@@ -71,7 +71,7 @@ Tafsiri ya kiutendaji:
 - **`KRB_AP_ERR_SKEW`** → Muda wa mfumo wako si sahihi. Synchronize na DC kabla ya kuchunguza jambo lingine.
 - **`KDC_ERR_BADOPTION`** wakati wa mtiririko wa S4U / delegation → mara nyingi humaanisha **watumiaji nyeti/wasioruhusiwa delegation**, delegation model isiyo sahihi, au kwamba unajaribu kufanya **classic KCD** ambapo ni **RBCD** pekee inayoweza kukubali ticket ya S4U2Self isiyo-forwardable.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 - [1] [Microsoft Learn - Kugundua na kurekebisha matumizi ya RC4 katika Kerberos](https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos)
 - [2] [Microsoft Support - Mwongozo wa hivi karibuni wa Windows hardening na tarehe muhimu](https://support.microsoft.com/en-us/topic/latest-windows-hardening-guidance-and-key-dates-eb1bd411-f68c-4d74-a4e1-456721a6551b)
 - [3] [Kerberos (I): Kerberos hufanyaje kazi? – Nadharia](https://www.tarlogic.com/en/blog/how-kerberos-works/)

@@ -110,7 +110,7 @@ Sasa model yako iliyokamilika inapaswa kuonekana kama hii. Hivi ndivyo unavyound
 
 Microsoft's Threat Modeling Tool ni tool ya bure inayoweza kupakuliwa kwa ajili ya uchanganuzi wa software design. Workflow yake huunda diagram, hutambua threats, na kusaidia katika mitigation na validation kwa kutumia mbinu ya STRIDE.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Threat Modeling - The Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

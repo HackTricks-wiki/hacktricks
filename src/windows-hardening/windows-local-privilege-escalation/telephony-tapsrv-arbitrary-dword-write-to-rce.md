@@ -42,7 +42,7 @@ bila kuthibitisha kuwa `pszDomainUser` ni mailslot path (`\\*\MAILSLOT\...`). Nj
 - Tekeleza uthibitishaji wa mailslot namespace (`\\*\MAILSLOT\`) kabla ya kufungua paths zinazotolewa na client.
 - Imarisha ACLs za `C:\Windows\TAPI\tsec.ini` na fuatilia mabadiliko; toa alert kuhusu calls za `GetUIDllName` zinazopakia paths zisizo za default.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Who’s on the line? Exploiting RCE in Windows Telephony Service (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)

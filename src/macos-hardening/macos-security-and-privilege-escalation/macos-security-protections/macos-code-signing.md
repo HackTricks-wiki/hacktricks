@@ -394,7 +394,7 @@ bool csb_csm_managed;
 #endif
 };
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [XNU — `osfmk/kern/cs_blobs.h` (`CodeDirectory`, `CS_*` flags, thamani za blob magic)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
 - [2] [XNU — `bsd/kern/ubc_subr.c` (ushughulikiaji wa `cs_blob` na uthibitishaji wa signature)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/ubc_subr.c)

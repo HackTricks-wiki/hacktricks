@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` **si salama**; usiwahi kufanya unpickle ya byte zinazodhibitiwa na mshambulizi.
 - Kwa mbinu za kina zaidi za mashambulizi, angalia [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) na [Python deserializations](../../pentesting-web/deserialization/README.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za Python tarfile](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – Kichujio cha tarfile.extractall()](https://peps.python.org/pep-0706/)

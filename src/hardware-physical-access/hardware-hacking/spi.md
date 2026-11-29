@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Matokeo bado ni uchunguzi wenye taarifa chache, si chip dump kamili.<sup>[[5]](#references)[[6]](#references)</sup> Ili kuchunguza writes kando, linganisha `0x06` write-enable, ukaguzi wa hali `0x05`, erase opcodes, na amri za page-program `0x02`. Data ya page-program hufuata anwani kwenye MOSI na haijajumuishwa katika ujenzi upya wa kusoma pekee.<sup>[[5]](#references)</sup> Changanua image iliyopatikana kwa kutumia [uchanganuzi wa firmware](../firmware-analysis/) huku ukihifadhi taarifa za read-coverage.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Analog Devices — Utangulizi wa Kiolesura cha SPI](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [Mwongozo wa flashrom — Kipanga programu cha SPI cha CH341A na chaguo za kusoma/kuandika](https://flashrom.org/classic_cli_manpage.html)

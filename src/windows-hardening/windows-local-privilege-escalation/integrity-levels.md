@@ -90,7 +90,7 @@ Si faili na folda zote zilizo na lebo ya wazi ya kiwango cha chini cha uadilifu,
 
 Kwa sababu ya vikwazo hivi, njia salama zaidi ni **kuendesha kila process kwa kiwango cha chini zaidi cha uadilifu kinachoiruhusu kutekeleza kazi iliyokusudiwa**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft Learn – Udhibiti wa Lazima wa Uadilifu](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – Orodha ya MANDATORY_LEVEL](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

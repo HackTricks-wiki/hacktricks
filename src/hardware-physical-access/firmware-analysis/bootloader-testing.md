@@ -201,7 +201,7 @@ Kuwa mwangalifu unaposhughulikia SPI/NAND flash wakati wa boot ya awali (kwa mfa
 - Ikiwa lengwa linatumia masasisho ya dual-slot / A/B, kagua mbinu za anti-rollback na slot-desync katika [muhtasari wa uchanganuzi wa firmware](README.md) ili usikose mapengo ya uaminifu yanayopatikana tu kwenye updater nje ya bootloader yenyewe.
 - Ikiwa userland inatoa `fw_printenv/fw_setenv`, thibitisha kuwa `/etc/fw_env.config` inalingana na hifadhi halisi ya env. Offset zilizosanidiwa vibaya zinaweza kukusababisha kusoma/kuandika eneo lisilo sahihi la MTD.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mbinu ya kupima usalama wa firmware](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [Kugundua LogoFAIL: Hatari za kuchanganua picha wakati wa kuwasha mfumo](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

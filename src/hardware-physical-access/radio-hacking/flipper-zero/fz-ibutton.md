@@ -35,7 +35,7 @@ Unaweza kuiga ufunguo uliohifadhiwa, iwe ulisomwa kutoka kwenye ufunguo halisi a
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kudhibiti Funguo za iButton kwa Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Nyaraka za Flipper Zero - Kusoma funguo za iButton](https://docs.flipper.net/zero/ibutton/read)

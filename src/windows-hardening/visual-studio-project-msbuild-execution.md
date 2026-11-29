@@ -23,7 +23,7 @@ Project iliyoripotiwa ilitangaza resource files, kisha ikatumia `MakeDir`, `Copy
 
 Hii ni sehemu ya utekelezaji wa project ya developer, si usakinishaji wa kiendelezi cha VSIX, na yenyewe haisababishi privilege escalation. Ikiwa executable iliyowekwa kwenye hatua ya maandalizi inatumia `.exe.config` au DLL hasidi iliyo karibu nayo, endelea na [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Unit 42 - Kampeni ya Blinder Tunnel Inalenga Miundombinu ya Iraq](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Ujumuishaji wa Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

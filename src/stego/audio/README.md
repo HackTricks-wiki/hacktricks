@@ -101,7 +101,7 @@ Visimbuaji vya mtandaoni:
 - Zana ya kivinjari ya `dtmf-detect`.<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, kisimbuaji cha faili za sauti kinachofanya kazi bila intaneti.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Flagvent 2025 (Medium) — pink, Orodha ya Matamanio ya Santa, Metadata za Krismasi, Kelele Zilizonaswa](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

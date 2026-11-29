@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Unaweza kuunda script ya **fuzz tag readers**: nakili data ya **valid card**, kisha andika tu **Lua script** ya kubadilisha kwa nasibu byte moja au zaidi na uangalie kama **reader** ita-crash katika iteration yoyote.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Proxmark3 wiki: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3 wiki: HF Magic cards](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

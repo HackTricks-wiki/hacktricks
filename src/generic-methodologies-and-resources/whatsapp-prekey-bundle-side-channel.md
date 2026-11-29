@@ -23,7 +23,7 @@ Kwanza, fanya calibration kwenye kifaa unachodhibiti: omba bundle yake mara kwa 
 
 Kila query hutumia one-time key, kwa hivyo oracle ya muda mrefu inahitaji custom client inayoweza kurudia upatikanaji wa prekey; artifact ya umma inaonyesha tu queries za mikono. Kuacha akiba ikiwa tupu kunaweza kusababisha watumiaji wengine kuanzisha sessions mpya bila one-time prekey. Hilo hupunguza forward secrecy ya ujumbe wa awali hadi hatua mpya ya ratchet, lakini kutumia ciphertext iliyorekodiwa kunahitaji pia ufikiaji wa ciphertext ya E2EE na baadaye kuathiriwa kwa private keys husika za muda mrefu na za muda wa kati. Sessions zilizopo na zilizoanzishwa hazishushwi kiwango moja kwa moja.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Prekey Pogo: Kuchunguza Masuala ya Usalama na Faragha katika Utaratibu wa Handshake wa WhatsApp](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [Itifaki ya Makubaliano ya Key ya X3DH](https://signal.org/docs/specifications/x3dh/)

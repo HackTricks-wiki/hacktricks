@@ -898,7 +898,7 @@ Hii ina maana kwamba **muda pekee** unaweza kutosha kufichua siri kupitia UI ya 
 - Fikiria padding / normalization ya muda na ripoti ya token, ukizingatia kwamba kinga za muda zina kelele na ni ghali.
 - Providers wanapaswa kuunganisha reasoning artifacts kwa njia ya cryptographic na akaunti, session, model, ombi, na muktadha wa transcript ili kukataa uchezaji tena kati ya miktadha tofauti.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 - [1] [Usanidi wa AI agent yako sasa ndio payload: Jinsi washambuliaji wanavyolenga developer agent harness](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Uhandisi wa prompt injection kwa washambuliaji: Kutumia GitHub Copilot vibaya](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Remote Code Execution ya GitHub Copilot kupitia Prompt Injection](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

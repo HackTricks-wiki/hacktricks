@@ -236,7 +236,7 @@ Unaweza kugundua kuwa hata baada ya kufanya hivyo, huenda **bado kuna maeneo men
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Jedwali la Sehemu za GUID - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Jinsi ya kuchanganua ingizo za NTFS $I30 (saraka) ili kupata ushahidi wa faili zilizofutwa](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

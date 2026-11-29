@@ -126,7 +126,7 @@ Faragha na audit vinaweza kuwepo pamoja:
 - [ ] Records zinazohitajika za identity, kodi, sanctions, source na shirika bado ni sahihi.
 - [ ] Jaribio dogo la end-to-end, likijumuisha recovery na audit proof, limefaulu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

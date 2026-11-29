@@ -156,7 +156,7 @@ Njia inayotumika kuwakilisha exploitation ni:<sup>[[4]](#references)</sup>
 ```
 Ikiwa Splunk inaendeshwa ikiwa na privileges nyingi kupita kiasi, au ikiwa user `splunk` anaweza kufikia scripts hatari, service units zinazoweza kuandikwa, au sheria mbaya za `sudo`, hii huwa chain safi ya **LPE**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kutumia vibaya Splunk Forwarders kwa RCE na Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Jihadhari na TraitorWare: Kutumia Splunk kwa Persistence](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

@@ -161,7 +161,7 @@ Sehemu nzuri za kuanzia:
 - Sage CTF crypto templates: https://github.com/defund/coppersmith
 - Rejea ya muhtasari: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Trail of Bits - Kufactorisha funguo za RSA za "short-sleeve" kwa kutumia polynomials](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)

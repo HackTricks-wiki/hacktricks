@@ -597,7 +597,7 @@ Inawezekana kupata taarifa kuhusu remote services kwa kutumia CLI ya `/usr/libex
 Mawasiliano kati ya bridgeOS na host hufanyika kupitia interface maalum ya IPv6. `MultiverseSupport.framework` huunda sockets ambazo file descriptors zake hutumika kwa mawasiliano.\
 Inawezekana kupata mawasiliano haya kwa kutumia `netstat`, `nettop`, au mbadala wa open-source `netbottom`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — Kuunda XPC Services](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

@@ -174,7 +174,7 @@ Unaweza kuomba custom domains na persistent tunnels kwenye Pro.<sup>[[22]](#refe
 
 Wavamizi wametumia vibaya ephemeral tunneling, ikiwemo endpoints za Cloudflare `trycloudflare.com` zisizohitaji uthibitishaji, ili kusambaza Remote Access Trojans kupitia miundombinu ya muda. Proofpoint iliripoti shughuli ilizoziona kwa mara ya kwanza Februari 2024 zilizohusisha Xworm, AsyncRAT, VenomRAT, GuLoader, na Remcos, na ikabainisha kuwa tunnels za muda hutatiza ulinzi unaotegemea static blocklists.<sup>[[23]](#references)</sup> Fikiria kubadilisha tunnels na domains mara kwa mara mapema, na ufuatilie DNS lookups za nje zinazoashiria matumizi ya tunneler unayotumia ili uweze kutambua mapema jaribio la blue team la kugundua au kuzuia miundombinu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za Serveo](https://serveo.net/docs/)
 - [2] [Nyaraka za SocketXP - Kuanza](https://docs.socketxp.com/guide/getting-started/getting-started/)

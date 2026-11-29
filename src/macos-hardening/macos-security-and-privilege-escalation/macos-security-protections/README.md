@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: Ikiwa **process iliyounda persistence itatoka mara moja baadaye**, daemon hujaribu **kupata taarifa** kuihusu, **hushindwa**, na **haiwezi kutuma event** inayoonyesha kuwa kipengee kipya kinaendelea kufanya persistence.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [OBTS v6.0: "Kufafanua (& Kupita) Usimamizi wa Background Tasks wa macOS" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Tool Mpya ya (Developer): "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

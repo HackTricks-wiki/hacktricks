@@ -259,7 +259,7 @@ Kagua majina ya module, njia, dependencies, signatures na nyakati za kupakia zis
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za /proc/sys/kernel/ — Nyaraka za Linux Kernel](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Kituo cha kusaini module za kernel — Nyaraka za Linux Kernel](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

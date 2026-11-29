@@ -116,7 +116,7 @@ Container FIM mara nyingi hukosa njia halisi ya uandishi. Kwa Docker `overlay2`,
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Ufuatiliaji wa Uadilifu wa Faili kwa osquery](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Kufuatilia Linux: Kisa cha matumizi ya ufuatiliaji wa uadilifu wa faili (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

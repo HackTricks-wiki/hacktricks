@@ -29,7 +29,7 @@ Hifadhi ya SET inaitambua SET kama framework ya open-source ya penetration-testi
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa GNU Wget](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Nyaraka za Python `http.server`](https://docs.python.org/3/library/http.server.html)

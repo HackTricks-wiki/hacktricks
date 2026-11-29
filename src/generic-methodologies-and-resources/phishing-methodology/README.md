@@ -702,7 +702,7 @@ Vidokezo vya ulinzi:
 - Endesha crawlers zenye fingerprints zinazofanana na za simu na JS ikiwa imewashwa ili kufichua maudhui yaliyofichwa kwa masharti.
 - Toa tahadhari kuhusu majibu ya 500 yanayotiliwa shaka yanayofuata `POST /detect` kwenye domain zilizosajiliwa hivi karibuni.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kutengeneza Tofauti za Majina ya Domain Zinazotumiwa katika Phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Kutafuta Phishing: Zana na Mbinu (0xPatrik)](https://0xpatrik.com/phishing-domains/)

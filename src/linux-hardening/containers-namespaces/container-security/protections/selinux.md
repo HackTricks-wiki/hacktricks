@@ -186,7 +186,7 @@ grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 Kidhibiti cha hiari cha kube-controller-manager `selinux-warning-controller` hutambua Pods zinazoshiriki volume yenye labels zisizooana na huweka wazi metric ya `selinux_warning_controller_selinux_volume_conflict`. Kiwashe na ukikague kabla ya upgrades au kabla ya kubadilisha tabia ya volume-label; husaidia kutofautisha mgongano halisi wa policy na hitilafu ya kawaida ya CSI au filesystem.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za Podman: --security-opt=option (label=disable)](https://docs.podman.io/en/v4.6.0/markdown/options/security-opt.html)
 - [2] [Kubernetes: Kusanidi Security Context kwa Pod au Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

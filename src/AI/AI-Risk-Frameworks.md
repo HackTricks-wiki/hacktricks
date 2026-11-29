@@ -247,7 +247,7 @@ Hili linahusiana na makundi kadhaa ya hatari za AI kwa wakati mmoja: **shambulio
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [OWASP: Udhaifu 10 Bora wa Machine Learning](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – Hatari](https://saif.google/secure-ai-framework/risks)

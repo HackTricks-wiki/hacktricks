@@ -214,7 +214,7 @@ Kwa mifano ya vitendo ya kutafuta njia, modeling ya input, function hooks, na ku
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [nyaraka za angr](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

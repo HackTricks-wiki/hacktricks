@@ -129,7 +129,7 @@ Kisha chagua controls chache zinazoweza kudumishwa. Mpango mgumu unaokiukwa mara
 | Bitcoin, PayJoin/CoinJoin, Lightning na Monero | [Cryptocurrency Privacy](cryptocurrency-privacy.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments, Zcash, Taler na federated e-cash | [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [EFF Surveillance Self-Defense — Mpango Wako wa Usalama](https://ssd.eff.org/module/your-security-plan)
 - [2] [US Code, 18 USC §1030 — Udanganyifu na shughuli zinazohusiana na kompyuta](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

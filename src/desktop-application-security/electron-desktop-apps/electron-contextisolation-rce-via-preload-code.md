@@ -85,7 +85,7 @@ Kwa kawaida, _execa_ hujaribu kutekeleza "_nvidia-smi.exe_", ambayo imebainishwa
 
 Hasa, argument inabadilishwa kwa kuathiri njia za utatuzi wa amri na uchakataji wa arguments katika parser ya kihistoria ya `cross-spawn`.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Electron: Kutumia vibaya ukosefu wa utenganishaji wa muktadha - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [Discord Desktop app RCE](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

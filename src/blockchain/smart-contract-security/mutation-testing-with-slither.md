@@ -168,7 +168,7 @@ Vinginevyo, unaweza kuweka kwa nguvu makosa ya bahati mbaya ya implementation kw
 - Tumia kampeni za awamu mbili au kwa kila lengo ili muda wa utekelezaji ubaki wa kudhibitiwa.
 - Rudia hadi mutants wote waondolewe au uhalalishwe kwa maoni na sababu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Upimaji wa mutation kwa enzi ya agentic](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Tumia upimaji wa mutation kupata bugs ambazo tests zako hazizigundui (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

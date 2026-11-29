@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **Zuia vipengele visivyotumika mara nyingi** – mipangilio ya “Enhanced Security” ya Reader ya matumizi ya kampuni inaruhusu kuzima JavaScript, multimedia na uonyeshaji wa 3D.
 5. **Elimu kwa watumiaji** – social engineering (ujumbe wa udanganyifu wa ankara na wasifu wa kazi) bado ndiyo njia ya awali ya mashambulizi; wafundishe wafanyakazi kutuma viambatisho vinavyotiliwa shaka kwa IR.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa Uwanjani wa Forensics CTF](https://trailofbits.github.io/ctf/forensics/)
 - [2] [MalDoc in PDF – Kukwepa ugunduzi kwa kupachika faili hasidi ya Word ndani ya faili la PDF](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

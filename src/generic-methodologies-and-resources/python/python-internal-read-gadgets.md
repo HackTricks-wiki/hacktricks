@@ -99,7 +99,7 @@ Environment variables mara nyingi ndizo secrets pekee zinazohitajika kutoka read
 
 CTF za hivi karibuni na utafiti wa pyjail unaonyesha read chains zinazotegemeka zilizojengwa kwa attribute access na subclass enumeration pekee. Orodha zinazodumishwa na community kama [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker) zinaorodhesha mamia ya gadgets ndogo unazoweza kuchanganya ili kusafiri kutoka objects hadi `__globals__`, `sys.modules` na hatimaye data nyeti.<sup>[[2]](#references)</sup> Pendelea searches zinazotegemea **attribute/name** badala ya raw subclass indexes, kwa sababu nafasi ya `os._wrap_close`, `FileLoader`, `warnings.catch_warnings`, n.k. hubadilika kati ya Python versions na kutokana na libraries za ziada zilizo-importiwa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za Django kuhusu cryptographic signing](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – wiki ya Python sandbox gadgets](https://github.com/jailctf/pyjailbreaker)

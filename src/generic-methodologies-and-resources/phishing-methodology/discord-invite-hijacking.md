@@ -57,7 +57,7 @@ Mbinu hii huepuka upakuaji wa faili moja kwa moja na hutumia vipengele vya UI vi
 - Fuatilia hali ya Discord server boost na madai ya vanity URL.<sup>[[1]](#references)[[2]](#references)</sup>
 - Waelimishe watumiaji kuthibitisha uhalali wa server na kuepuka kuendesha amri zilizobandikwa kutoka clipboard.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kutoka Imani hadi Tishio: Discord Invites Zilizotekwa Zikitumika kwa Usambazaji wa Malware wa Hatua Nyingi](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Custom Invite Link – Discord Support](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

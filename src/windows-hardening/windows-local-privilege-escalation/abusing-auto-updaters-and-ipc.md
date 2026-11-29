@@ -396,7 +396,7 @@ Kwa broker ya usakinishaji wa driver, angalia kama uthibitishaji wa catalog unah
 
 Huduma hufunga handles zake za uthibitishaji kabla `pnputil` haijafungua INF, na hivyo kuacha [pengo la TOCTOU](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) lenye hatua ya usakinishaji wa driver badala ya sasisho la executable. Oplock inaweza kutumika kupanga muda wa kubadilisha faili kati ya ukaguzi na kufunguliwa na installer. IPC hiyo hiyo hutoa [usambazaji wa ingizo la secure desktop](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring) chini ya masharti tofauti ya idhini. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 - [1] [Taarifa ya usalama – Netskope Client for Windows – Kupandisha ruhusa za ndani kupitia seva rogue (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Taarifa ya usalama ya Netskope NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – plugin ya Netskope](https://github.com/AmberWolfCyber/NachoVPN)

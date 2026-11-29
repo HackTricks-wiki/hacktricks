@@ -153,7 +153,7 @@ Ugunduzi na mitigations
 - Pendelea maeneo ya install yanayoweza kuandikiwa na admin pekee; weka baseline na ufuatilie hashes za v8_context_snapshot.bin na browser_v8_context_snapshot.bin.
 - Tambua kubadilishwa kwa builtin mapema wakati wa runtime na mabadiliko yasiyotarajiwa ya snapshot; toa tahadhari wakati snapshots zilizodeserialize hazilingani na thamani zinazotarajiwa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [JS-Tap v3: Utekelezaji wa Post-Exploitation kwenye Endpoint kwa kutumia JavaScript Implants](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Kukwepa ukaguzi wa code integrity ili kuweka backdoor ndani ya Signal, 1Password, Slack na nyinginezo](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

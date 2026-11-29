@@ -255,7 +255,7 @@ runtime-api-and-daemon-exposure.md
 sensitive-host-mounts.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [GoogleContainerTools - Image za container za Distroless](https://github.com/GoogleContainerTools/distroless)
 - [2] [Nyaraka za Chainguard Images](https://edu.chainguard.dev/chainguard/chainguard-images/)

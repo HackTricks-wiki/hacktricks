@@ -117,7 +117,7 @@ Ikiwa hakuna ulinzi wa **read-only/no-exec**, command channel inaweza kuandika b
 
 Unaweza kupata **mifano** ya kutumia udhaifu wa RCE kupata **reverse shells** za lugha za scripting na kuendesha binaries kutoka kwenye memory katika [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [DEF CON 31 - Kuchunguza Udanganyifu wa Linux Memory kwa Stealth na Evasion](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Uvamizi wa siri kwa kutumia DDexec-ng na in-memory dlopen() - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

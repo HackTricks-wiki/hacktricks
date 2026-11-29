@@ -79,7 +79,7 @@ VS Code hutumia extension host na manifest tofauti. Kwa share inayoweza kuandikw
 
 Shambulio tofauti la kupakia project linaweza kutekeleza [target hasidi ya MSBuild `GetFrameworkPaths`](visual-studio-project-msbuild-execution.md) bila kusakinisha VSIX.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [MDSec - Viendelezi vya Visual Studio Vimechunguzwa Tena](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - Kuhusu VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

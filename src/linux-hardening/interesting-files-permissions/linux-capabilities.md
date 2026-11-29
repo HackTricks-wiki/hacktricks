@@ -1689,7 +1689,7 @@ Kwenye Linux kernels za sasa zinazotumia file capabilities, **`CAP_SETPCAP`** hu
 
 System call ya `capset()` inaweza kurekebisha seti za effective, permitted, na inheritable za thread yenyewe, lakini seti mpya ya permitted haiwezi kuwa na capabilities ambazo hazipo kwenye seti ya permitted iliyopo, na marekebisho ya inheritable bado yanategemea vikwazo vya kernel.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [AttackDefense (Pentester Academy) - maabara za privilege escalation za Linux capabilities](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Linux privilege escalation](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

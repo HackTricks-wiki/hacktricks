@@ -451,7 +451,7 @@ Kipengele hiki ni muhimu hasa katika kuzuia aina fulani za udhaifu wa usalama ka
 - `guarded_close_np`: Hufunga file descriptor hiyo
 - `change_fdguard_np`: Hubadilisha alama za guard kwenye descriptor (hata kuondoa ulinzi wa guard)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [POSIX.1-2024 — Ufafanuzi wa Msingi, Sura ya 4 (Ruhusa za Ufikiaji wa Faili, Ulinzi wa Saraka, Utatuzi wa Pathname)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` ukurasa wa man](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

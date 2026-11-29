@@ -145,7 +145,7 @@ Kwa muhtasari, ACLs na ACEs husaidia kufafanua udhibiti sahihi wa ufikiaji, kuha
 | 30          | Generic Write                      | Kila kitu kinachohitajika kuandika kwenye faili   |
 | 31          | Generic Read                       | Kila kitu kinachohitajika kusoma faili       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Jinsi Mfumo Unavyotumia ACLs - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL na ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

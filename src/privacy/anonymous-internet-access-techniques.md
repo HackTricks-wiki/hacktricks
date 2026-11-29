@@ -660,7 +660,7 @@ Hakuna client-side test inayothibitisha kuwa investigator au defender anatazama.
 7. Linganisha logs katika kila component unayodhibiti.
 8. Rekodi timing, provider, endpoint na physical links zilizobaki.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

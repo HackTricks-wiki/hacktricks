@@ -113,7 +113,7 @@ Badala ya static image patches, kazi za hivi karibuni za MADRL hutumia *behavior
 - Weka seti ya *canary* triggers: episodes za hold-out zenye rare states/tokens zilizoundwa; endesha trained policy ili kuona ikiwa tabia inatofautiana.
 - Wakati wa decentralized training, thibitisha kwa kujitegemea kila shared policy kupitia rollouts katika randomized environments kabla ya aggregation.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)

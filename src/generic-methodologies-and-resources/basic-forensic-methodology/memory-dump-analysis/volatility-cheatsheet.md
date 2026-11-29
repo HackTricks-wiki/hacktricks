@@ -747,7 +747,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 ```
 Kwenye mifumo inayotumia BIOS, MBR iliyo kwenye sector 0 huwa na msimbo mkuu wa kuwasha na jedwali la partitions. Microsoft inaeleza kwamba `bootsect /mbr` husasisha msimbo huo bila kubadilisha jedwali hilo.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Volatility, cheatsheet yangu mwenyewe (Sehemu ya 1): Utambuzi wa Image](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [Kupata Kernel Debugger Block](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

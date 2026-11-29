@@ -163,7 +163,7 @@ Msaidizi wa kubadilisha binary kuwa picha:
 
 Kwa makusanyo mapana zaidi ya zana za steganografia na rasilimali mahususi za mbinu, tazama stego-toolkit iliyojumuishwa na orodha iliyochaguliwa ya 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [DominicBreuker/stego-toolkit - Picha ya Docker yenye zana maarufu zaidi za steganografia zilizounganishwa pamoja](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — Kanuni za ECMA-376 za Ufungashaji Wazi](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

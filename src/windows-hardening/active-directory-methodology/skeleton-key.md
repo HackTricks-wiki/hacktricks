@@ -45,7 +45,7 @@ Baada ya injection, authenticate kwa kutumia akaunti yoyote ya domain lakini tum
 
 Kwa mwongozo wa ziada wa credential-hardening, angalia [Windows credentials protections](../stealing-credentials/credentials-protections.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Netwrix – Skeleton Key attack katika Active Directory (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

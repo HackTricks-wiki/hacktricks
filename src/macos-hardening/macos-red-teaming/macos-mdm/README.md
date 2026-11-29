@@ -205,7 +205,7 @@ enrolling-devices-in-other-organisations.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Uchambuzi wa Kina wa macOS MDM (na Jinsi Inavyoweza Kuhatarishwa)](https://www.youtube.com/watch?v=ku8jZe-MHUU)
 - [2] [Duo Labs — "MDM Me Maybe?" (utafiti wa usalama wa uandikishaji wa DEP/MDM)](https://duo.com/labs/research/mdm-me-maybe)

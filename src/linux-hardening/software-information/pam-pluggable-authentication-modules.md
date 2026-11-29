@@ -211,7 +211,7 @@ Hili ni muhimu kwa offense na triage: ikiwa `/etc/pam.d/system-auth` ina mabango
 Ripoti za hivi karibuni za 2025 kuhusu backdoor ya Linux ya **Plague** zilionyesha wazo hilohilo la msingi likiendelezwa zaidi: sehemu hasidi ya PAM yenye **nenosiri tuli la bypass**, pamoja na kufuta vigezo vya mazingira vinavyohusiana na SSH na historia ya shell (`HISTFILE=/dev/null`) ili kupunguza athari za session baada ya kuingia.<sup>[[3]](#references)</sup> Huu ni muundo muhimu wa kutafuta kwa sababu mantiki ya backdoor inaweza kuwa kwenye PAM huku alama za kujificha zikionekana tu **baada ya** uthibitishaji kufanikiwa.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [pam.conf(5) / pam.d(5) - Mwongozo wa Linux-PAM](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [Kitabu cha Mbinu za Opereta Fiche: Kupenya Mitandao ya Mawasiliano ya Kimataifa - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

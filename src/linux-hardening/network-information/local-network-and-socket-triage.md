@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Zipe kipaumbele huduma zinazopatikana tu ndani ya mfumo, zinazoendeshwa na mtumiaji mwenye mamlaka ya juu zaidi, zinazofichua vitendaji vya admin/debug, au zinazoamini wateja wa loopback/mtandao wa kontena.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [ss(8) — ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/ip.8.html)

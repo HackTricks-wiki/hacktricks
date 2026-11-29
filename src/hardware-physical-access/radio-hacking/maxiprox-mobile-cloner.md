@@ -77,7 +77,7 @@ Mabadiliko yaliyoelezwa hapa yanategemea mfululizo wa utafiti wa TrustedSec, “
 | Masafa ya usomaji hayapo | Betri au nyaya zimekaa *juu ya* antena | Elekeza nyaya upya na uache nafasi ya sentimita 2 kuzunguka kitanzi cha ferrite |
 | Buzzer bado inalia kwa vipindi | Swichi imeunganishwa kwenye waya chanya badala ya hasi | Hamisha kill-switch ili ikate njia **hasi** ya spika |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Let’s Clone a Cloner – Part 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

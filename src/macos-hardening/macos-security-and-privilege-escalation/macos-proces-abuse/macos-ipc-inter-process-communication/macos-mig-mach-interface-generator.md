@@ -401,7 +401,7 @@ Msimbo unaozalishwa na MIG pia huita `kernel_debug` ili kuunda logi kuhusu shugh
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [bootstrap_cmds — `migcom.tproj` (compiler yenyewe ya MIG)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (mfano wa ufafanuzi wa subsystem ya MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

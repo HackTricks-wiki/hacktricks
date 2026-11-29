@@ -30,7 +30,7 @@ Ikiwa changamoto inapokea source code ya lugha ya esoteriki na kuiendesha katika
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Esolang, wiki ya lugha za programu za esoteric](https://esolangs.org/wiki/Main_Page)
 - [2] [Maandishi asilia ya suluhisho la WolvCTF 2024 Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

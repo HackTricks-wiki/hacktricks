@@ -259,7 +259,7 @@ Notes
 - Unaweza kutumia mantiki hiyo hiyo kwa vipengele vingine vya COM vinavyotumiwa mara nyingi; kwanza pata `LIBID` halisi kutoka `HKCR\CLSID\{CLSID}\TypeLib`.
 - Kwenye mifumo ya 64-bit unaweza pia kujaza subkey ya `win64` kwa watumiaji wa 64-bit.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Tekeleza utekaji wa TypeLib – Mbinu mpya ya persistence ya COM (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Utafiti wa Check Point – Kampeni ya ZipLine: Shambulio tata la phishing linalolenga kampuni za Marekani](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

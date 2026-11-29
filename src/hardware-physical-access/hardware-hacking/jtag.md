@@ -177,7 +177,7 @@ Unahitaji BSDL ya kifaa ili kujua mpangilio wa biti za rejista ya boundary. Taha
 - Epuka kuweka test pads mahali panapofikika kwa urahisi; ficha test vias, ondoa/wekea resistors ili kutenganisha TAP, na tumia connectors zenye keying au fixtures za pogo-pin.
 - Kufunga debug wakati wa kuwasha: zuia TAP isipatikane hadi ROM ya awali itekeleze secure boot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa Mtumiaji wa OpenOCD – Amri za JTAG na usanidi](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Espressif ESP32‑S3: Utatuzi wa hitilafu wa JTAG (USB‑JTAG, matumizi ya OpenOCD)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

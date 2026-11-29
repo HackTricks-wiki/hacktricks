@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath mara nyingi ni muhimu kwa hesabu za algebra, lattice, RSA na elliptic-curve.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [PyCryptodome documentation - Usakinishaji](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath documentation - Mwongozo wa usakinishaji](https://doc.sagemath.org/html/en/installation/)

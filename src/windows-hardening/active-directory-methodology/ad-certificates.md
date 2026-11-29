@@ -223,7 +223,7 @@ Tathmini ESC11 kwenye host inayoendesha CA, ambayo inaweza kuwa seva ya mwanacha
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [EKUwu: Si ESC nyingine tu ya AD CS](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: Mabadiliko ya certificate-based authentication kwenye Windows domain controllers](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

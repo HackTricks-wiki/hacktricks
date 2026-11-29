@@ -195,7 +195,7 @@ Ikiwa container tayari ina mounts za kutiliwa shaka, capabilities pana, au host 
 
 Tabia ya Kubernetes ndiyo inayowashangaza operators mara nyingi zaidi. Kwenye clusters nyingi, seccomp bado haipo isipokuwa Pod iombe au kubelet iwe imesanidiwa kutumia `RuntimeDefault` kwa default.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Linux kernel documentation: Seccomp BPF (SECure COMPuting with filters)](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 - [2] [Docker Docs: Seccomp security profiles for Docker](https://docs.docker.com/engine/security/seccomp/)

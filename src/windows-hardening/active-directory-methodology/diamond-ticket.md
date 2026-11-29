@@ -95,7 +95,7 @@ Viashiria muhimu vya OPSEC unapotumia lahaja hii:<sup>[[5]](#references)</sup>
 - Microsoft imeanza kuondoa hatua kwa hatua **utoaji wa service ticket za RC4** kwa sababu ya CVE-2026-20833; kulazimisha etypes za AES pekee kwenye KDC huimarisha domain na kuendana na zana za diamond/sapphire (/opsec tayari hulazimisha AES). Kuweka RC4 kwenye PAC zilizoghushiwa kutazidi kujitokeza.<sup>[[6]](#references)</sup>
 - Mradi wa Splunk's Security Content husambaza telemetry ya attack-range kwa diamond tickets pamoja na detections kama *Windows Domain Admin Impersonation Indicator*, inayolinganisha mfuatano usio wa kawaida wa Event ID 4768/4769/4624 na mabadiliko ya groups kwenye PAC. Kucheza tena dataset hiyo (au kutengeneza yako kwa kutumia amri zilizo hapo juu) husaidia kuthibitisha ufunikaji wa SOC kwa T1558.001 huku pia kukikupa mantiki halisi ya tahadhari ya kukwepa.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Palo Alto Unit 42 – Mawe ya Vito Yenye Thamani: Kizazi Kipya cha Mashambulizi ya Kerberos (2022)](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket: Tunapenda Kucheza na Tickets (2023)](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

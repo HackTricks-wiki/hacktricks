@@ -341,7 +341,7 @@ Unit 42 ilichapisha YARA ya msingi kwa beacons (C/C++ na Go) na constants za loa
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [AdaptixC2: Mfumo Mpya wa Open-Source Uliotumika Katika Mashambulizi Halisi (Unit 42)](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [AdaptixC2 GitHub](https://github.com/Adaptix-Framework/AdaptixC2)

@@ -33,7 +33,7 @@ Brute-force hii huchukua muda. Kadiri dictionary inavyokuwa kubwa, ndivyo itakav
 
 Flipper Zero inaweza **kunasa mawimbi ya infrared**. IkItambua protocol na amri, huhifadhi uwakilishi uliosimbuliwa; la sivyo, inaweza kuhifadhi data ghafi ya muda kwa ajili ya kurudia baadaye.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kudhibiti TV kwa kutumia Mlango wa Infrared wa Flipper Zero](https://blog.flipperzero.one/infrared/)
 

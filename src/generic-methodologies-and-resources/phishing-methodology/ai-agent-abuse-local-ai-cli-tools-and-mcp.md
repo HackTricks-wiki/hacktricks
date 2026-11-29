@@ -151,7 +151,7 @@ Kwa tukio linaloanza kwenye endpoint ya mbali ya MCP inayofikika, tumia [mtiriri
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuvutia umakini: Jinsi maadui wanavyotumia vibaya zana za AI CLI (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Itifaki ya Model Context (MCP)](https://modelcontextprotocol.io)

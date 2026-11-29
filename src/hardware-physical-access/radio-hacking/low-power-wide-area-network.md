@@ -94,7 +94,7 @@ Reactive jammer inaweza kutuma mawimbi baada ya kutambua preamble ya LoRa na kuv
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mfumo wa Ukaguzi wa LoRaWAN (LAF)](https://github.com/IOActive/laf)
 - [2] [Muhtasari wa Trend Micro LoRaPWN](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)

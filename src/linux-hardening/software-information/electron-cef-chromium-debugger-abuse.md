@@ -262,7 +262,7 @@ Kwa relaunch, extension, na CDP tradecraft ya Chromium mahususi kwa macOS, tazam
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - Zana ya ukaguzi na unyonyaji wa debugger ya CEF/Chromium](https://github.com/taviso/cefdebug)

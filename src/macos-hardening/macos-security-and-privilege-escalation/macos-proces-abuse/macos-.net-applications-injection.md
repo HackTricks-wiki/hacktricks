@@ -127,7 +127,7 @@ Debugger function `MT_GetDCB` hutoa taarifa muhimu, ikiwemo address ya helper fu
 
 Msimbo kamili wa POC wa injection ndani ya PowerShell unapatikana [hapa](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Adam Chester (xpnsec) - Injection ya macOS kupitia Third Party Frameworks](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [Muundo wa host startup hook wa .NET runtime](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)

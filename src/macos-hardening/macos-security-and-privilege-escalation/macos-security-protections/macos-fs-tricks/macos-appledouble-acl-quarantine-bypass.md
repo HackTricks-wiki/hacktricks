@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft Security Blog — Udhaifu wa Gatekeeper: Kufichua udhaifu wa macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — Kufungasha programu za Mac kwa usambazaji kwa kutumia `ditto`](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

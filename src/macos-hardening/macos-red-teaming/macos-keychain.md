@@ -165,7 +165,7 @@ Kwa usomaji unaoruhusiwa wa siri, tengeneza query **mpya** na finyu kwa kipengee
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [#OBTS v5.0: "Kuchokonoa macOS Keychain" - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

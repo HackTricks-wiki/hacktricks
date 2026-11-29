@@ -87,7 +87,7 @@ Ishara yenye nguvu zaidi ni kutokubaliana kati ya tabaka, si jina moja la faili 
 4. Object/registry/process/image callbacks, minifilter instances, na hooks ambazo anwani zake hazimilikiwi na driver iliyoorodheshwa kawaida.
 5. Tofauti kati ya orodha zinazotegemea list na scan za michakato, modules, callbacks, na inventories za mtandao.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kaspersky Securelist - HoneyMyte huboresha CoolClient kwa Windows Kernel Rootkit iliyosainiwa](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [README ya LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

@@ -14,7 +14,7 @@ CVE-2025-6019 ilikuwa njia ya kupandisha mamlaka katika `libblockdev` iliyotumiw
 
 Kwa ukaguzi usiobadilisha mfumo, kagua metadata ya huduma ya UDisks, sera ya `org.freedesktop.udisks2.modify-device`, `xfs_growfs`, na kifurushi cha `libbd_fs2` kilichosakinishwa. SUSE inaorodhesha toleo la `libbd_fs2` `2.26-150400.3.5.1` kuwa limerekebishwa kwa openSUSE Leap 15.6; toleo mahususi lililorekebishwa hutegemea bidhaa. Kuwepo kwa sera na kifurushi pekee ni vidokezo, si uthibitisho kwamba mwitaji anaweza kupachika au kubadilisha ukubwa wa kifaa. Epuka kubadilisha mounts au kuita mbinu za D-Bus wakati wa upelelezi.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Ushauri wa SUSE kuhusu CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Sasisho la usalama la SUSE pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)

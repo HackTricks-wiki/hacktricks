@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Je, unaweza kuunda Δin inayovuka mpaka kwa tofauti ndogo tu na kutoa tawi la kuzungusha lenye manufaa? Jaribu pande zote mbili na exactInput na exactOutput.
 - Je, hook hufuatilia credits au deltas kwa kila caller ambazo zinaweza kutolewa baadaye? Hakikisha mabaki yanabadilishwa kuwa sifuri.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Ripoti ya Uchunguzi wa Baada ya Tukio la Bunni (Sep 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Unyonyaji wa Bunni V2: Uchambuzi Kamili wa Udukuzi](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

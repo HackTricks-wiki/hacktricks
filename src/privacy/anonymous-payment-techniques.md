@@ -659,7 +659,7 @@ Payment denial, compliance review au wallet kwenda offline hakuthibitishi kuwa i
 6. Test backup/recovery na deliberate audit disclosure.
 7. Hifadhi source, ownership, tax, sanctions na engagement records zinazohitajika zikiwa sahihi lakini access-controlled.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Observations on data collection by large payment platforms](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

@@ -251,7 +251,7 @@ Baada ya kujua frame halali fupi zaidi na checksum, hesabu upana wote wa opcode 
 
 Ikiwa jaribio litasababisha peripheral kukwama, otomatisha kesi moja pekee kwa kila boot kutoka kwa external controller: unganisha kupitia SSH, tekeleza kesi, hifadhi request/response ghafi pamoja na muda, washa upya au zima na kuwasha kifaa, subiri ukaguzi wa afya ukamilike, kisha endelea. Baadaye, kuhamishia component kwenye fixture inayodhibitiwa na microcontroller kunaweza kuwezesha reset za uhakika, udhibiti wa moja kwa moja wa nishati na fuzzing ya haraka zaidi.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za Bus Pirate — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — Specification ya I²C-bus na mwongozo wa mtumiaji](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

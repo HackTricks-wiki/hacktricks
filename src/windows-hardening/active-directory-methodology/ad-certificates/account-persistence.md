@@ -183,7 +183,7 @@ Administrators wanapaswa kufuatilia na kutoa alerts kuhusu:
 - Mabadiliko kwenye `altSecurityIdentities` na issuance/renewals za Enrollment Agent na User certificates.
 - CA issuance logs kwa requests za on-behalf-of na renewal patterns zisizo za kawaida.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft Support – KB5014754: Certificate-based authentication changes on Windows domain controllers](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [SpecterOps – ADCS ESC14 Abuse Technique](https://specterops.io/blog/2024/02/28/adcs-esc14-abuse-technique/)

@@ -449,7 +449,7 @@ Notes:
 - Safisha kwa kurejesha maudhui/timestamps asilia baada ya matumizi.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kutumia vibaya Active Directory ACLs/ACEs](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Akaunti zenye haki za juu na token privileges](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

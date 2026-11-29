@@ -139,7 +139,7 @@ Usiongeze anti-forensics, log destruction, compromised relays au false subscribe
 - [ ] Provider abuse cases zimefungwa na mteja amepokea source indicators za mwisho.
 - [ ] Operator wa pili amethibitisha kuwa hakuna infrastructure iliyosalia ikiwa active.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [NIST CSRC — Kanuni za Rules of Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Mwongozo wa Kiufundi wa Upimaji na Tathmini ya Usalama wa Taarifa](https://csrc.nist.gov/pubs/sp/800/115/final)

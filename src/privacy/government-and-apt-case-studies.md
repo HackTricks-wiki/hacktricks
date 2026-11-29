@@ -127,7 +127,7 @@ valid accounts + native tools
 | Infrastructure inashirikiwa na hudumu muda mfupi | China-nexus ORBs | cluster behavior/topology na fuatilia mabadiliko ya role kwa muda |
 | Separations kadhaa dhaifu zinaungana | DPRK personas + VPN + crypto + OTC | unganisha identity, device, network, payment na physical evidence |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Volexity — The Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Usumbufu wa GRU-controlled Moobot router botnet](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

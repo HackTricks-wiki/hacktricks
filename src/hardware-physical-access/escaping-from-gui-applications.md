@@ -287,7 +287,7 @@ Njia hizi za mkato ni za mipangilio ya mwonekano na mipangilio ya sauti, kutegem
 | ⌘.                         | Simamisha kupakia tab ya sasa |
 | ⌘⌥F (Command-Option/Alt-F) | Search kwenye mailbox yako    |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Breaking Out of Citrix and other Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
 - [2] [Give me a browser, I'll give you a shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)

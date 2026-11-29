@@ -243,7 +243,7 @@ Endeleza mnyororo wa Kerberos S4U katika [Resource-Based Constrained Delegation]
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [SpecterOps – Hakikisha Unatumia SOAP(y) – Mwongozo wa Waendeshaji wa Ukusanyaji wa AD kwa Stealth kwa Kutumia ADWS](https://specterops.io/blog/2025/07/25/make-sure-to-use-soapy-an-operators-guide-to-stealthy-ad-collection-using-adws/)
 - [2] [SoaPy GitHub](https://github.com/logangoins/soapy)

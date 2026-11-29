@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Mshambuliaji mwenye ufikiaji wa kuandika kwenye share ya kupokelea anaweza kupakia package iliyojaribiwa na kusubiri kazi itakayoitumia. Katika mfano wa Checkpoint, ufikiaji wa share wa akaunti iliyorejeshwa ndio uliowezesha kuandika; akaunti ya mwanzo yenye mapendeleo ya chini iliweza kusoma share pekee. Tofautisha mahitaji hayo mawili. Kwa viendelezi vya **Visual Studio**, tumia sura tofauti ya [Visual Studio VSIX extension abuse](visual-studio-vsix-extension-abuse.md) badala ya mtiririko huu wa VS Code.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Matukio ya Uanzishaji](https://code.visualstudio.com/api/references/activation-events)

@@ -40,7 +40,7 @@ PoC hutegemea tabia ya ndani ya Objective-C runtime na haitumii vipengele vyote 
 
 Image iliyopakiwa kwa njia ya reflective haionekani kwenye `dyld_all_image_infos` katika majaribio ya mwandishi. Badala yake, mappings zake za executable zisizo na majina zinaweza kuonekana kama maeneo ya `dylib` yasiyo na majina kwenye `vmmap`; frames zilizochukuliwa zinaweza kuonyeshwa kama `<unknown binary>`. Hizi ni dalili za ukaguzi, si ushahidi wa kuaminika kwamba loader hii ndiyo iliyozisababisha, na ufikiaji wa taarifa za task za mchakato mwingine unadhibitiwa na entitlements. Tazama [macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md) kwa vikwazo vya ufikiaji wa michakato.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [LLVM JIT, Objective-C na Swift kwenye macOS: mkusanyiko wa maarifa](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [Kurejesha Upakiaji wa Reflective Code kwenye macOS (Sehemu ya I)](https://objective-see.org/blog/blog_0x7C.html)

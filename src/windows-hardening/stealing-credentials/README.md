@@ -562,7 +562,7 @@ Hii inamaanisha kuwa **ufungamanishaji wa maunzi huzuia uhamishaji nje ya kifaa,
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Unit 42 – Uchunguzi wa Operesheni za Miaka Mingi Zilizolenga Sekta Zenye Thamani Kubwa Bila Kugunduliwa](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
 - [2] [0xdf – HTB/VulnLab JobTwo: Ulaghai wa Word VBA macro kupitia SMTP → usimbuaji wa credential za hMailServer → Veeam CVE-2023-27532 hadi SYSTEM](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)

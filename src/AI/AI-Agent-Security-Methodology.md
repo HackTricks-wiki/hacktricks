@@ -124,7 +124,7 @@ Prompt filters na system prompt iliyo bora zaidi zinaweza kuongeza gharama kwa m
 
 Kwa agent cards za A2A, mtiririko wa tasks na eneo lake la mashambulizi, angalia [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [OWASP Top 10 kwa Agentic Applications za 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [Mwongozo wa Hacker wa Kushambulia AI Agents](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

@@ -68,7 +68,7 @@ popfq
 
 Ikiwa handler inataka hatua moja tu, futa `0x100` katika `EFlags` ya context iliyorejeshwa kabla ya kuendelea. Pia tofautisha hatua zinazoendeshwa na TF na matukio ya hardware-breakpoint kwa kukagua anwani iliyochochea tukio na hali ya debug; yote mawili yanaweza kuonekana kama `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Kwa mipangilio ya first-/second-chance ya `sxe`, `sxd`, na `sxi` katika WinDbg, angalia [Uendeshaji wa kiotomatiki wa exceptions katika WinDbg](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Check Point Research - Anti-Debug: Exceptions](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Kushughulikia Exceptions katika Debugger](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

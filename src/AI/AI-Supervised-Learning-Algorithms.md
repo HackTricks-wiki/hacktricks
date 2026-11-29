@@ -979,7 +979,7 @@ Ensemble methods kama hii huonyesha kanuni kwamba *"kuchanganya models nyingi kw
 
 Mbinu za neural-network zilizoelezwa katika [ukurasa wa deep-learning](AI-Deep-Learning.md) zinaweza kukamilisha classical models hizi kwa intrusion detection wakati dataset na bajeti ya compute vinahalalisha complexity ya ziada.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [AI and Machine Learning katika Cybersecurity - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regression, Imeelezwa - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

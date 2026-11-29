@@ -190,7 +190,7 @@ Helper inayoweza kuitwa na kurudisha `bcrypt(user_input || secret)` inaweza kufi
 
 Kutumia secret iliyopatikana dhidi ya account tofauti pia kunahitaji ushahidi kwamba hash yake iliyofichuliwa ilitengenezwa kwa secret na transform **ileile**, pamoja na credential au njia tofauti ya kuingia. Helper ya hashing inayoendeshwa na root inapaswa kuchukuliwa kama oracle tu ikiwa mtumiaji mwenye ruhusa za chini anaweza kuiita kulingana na policy inayotumika; kuorodhesha host bila kuingiliana nayo hakuhitaji kuiita au kutuma password zilizochaguliwa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [SkullSecurity - Kila kitu unachohitaji kujua kuhusu mashambulizi ya hash length-extension](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Uthibitishaji wa ujumbe wa Keyed-Hash](https://csrc.nist.gov/pubs/fips/198-1/final)

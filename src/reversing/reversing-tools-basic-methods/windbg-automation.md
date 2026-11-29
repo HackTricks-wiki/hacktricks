@@ -83,7 +83,7 @@ Kwa mantiki ambayo si rahisi kuandika katika lugha ya amri, PyKD huweka structur
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Corelan: Utatuzi - Uendeshaji wa WinDBG(X) na Uandishi wa Skripti - Sehemu ya 1](https://corelan.be/index.php/2026/04/17/debugging-windbgx-automation-scripting-part-1)
 - [2] [Microsoft: sx, sxd, sxe, sxi, sxn, sxr, sx- (Kuweka Vighairi)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)

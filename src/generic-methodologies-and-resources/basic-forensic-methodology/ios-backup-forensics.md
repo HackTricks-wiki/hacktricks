@@ -148,7 +148,7 @@ Mifumo ya ugunduzi inayoshughulikiwa na structural rules inajumuisha:<sup>[[1]](
 - False positives: structural heuristics ni za tahadhari, lakini zinaweza kuripoti media adimu zilizoharibika bila kuwa na madhara.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [ELEGANTBOUNCER: Wakati Huwezi Kupata Samples Lakini Bado Unahitaji Kubaini Threat](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [Mradi wa ElegantBouncer (GitHub)](https://github.com/msuiche/elegant-bouncer)

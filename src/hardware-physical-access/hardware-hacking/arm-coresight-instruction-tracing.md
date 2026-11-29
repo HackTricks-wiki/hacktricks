@@ -50,7 +50,7 @@ Vitendo viwili huru vya firmware vinaweza kusimamisha trace halali. Mabadiliko y
 
 Kando na hilo, firmware inaweza kuelekeza upya padi ya SWO kwenye peripheral nyingine. Katika mfano, usanidi wa alternate-function wa GPIO uliweka PB3 kuwa I2C2 SDA, kwa hiyo hakuna mpangilio wa decoder ambao ungeweza kurejesha trace kwenye waya huo. Tafuta uanzishaji husika wa GPIO katika firmware, kisha ama badilisha sehemu inapoitiwa kwa Thumb NOP zenye ukubwa unaolingana (`0xBF00` kwa kila halfword) au simamisha core na urejeshe usanidi wa pini unaooana na trace kupitia SWD. Mbinu zote mbili zinaweza kuzima peripheral iliyohamishwa; urejeshaji wa wakati wa utekelezaji pia unaweza kufutwa tena na firmware. Unaporejesha pini wakati wa utekelezaji, weka divider ya SWO kulingana na HCLK ya sasa.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kufuata Maelekezo: Ufuatiliaji wa ARM wa Moja kwa Moja kwa kutumia ETM, ITM, na TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: Usanidi wa STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

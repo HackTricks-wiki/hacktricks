@@ -183,7 +183,7 @@ Matumizi mabaya hayahusiani na hardlink kubadilisha permissions. Ni mkanganyiko 
 - Fuatilia `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/`, na SUID files zisizotarajiwa.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Kagua SUID files zilizounganishwa kwa hardlink na chunguza SUID wrappers maalum zilizo nje ya system paths za kawaida.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [ld.so(8) — ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/strace.1.html)

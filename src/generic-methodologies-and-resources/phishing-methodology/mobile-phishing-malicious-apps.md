@@ -81,7 +81,7 @@ Tazama pia mbinu na zana za WebSocket:
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Upande wa Giza wa Mapenzi: Kampeni ya Ulaghai ya SarangTrap](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)

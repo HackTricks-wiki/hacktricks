@@ -95,7 +95,7 @@ Pia tambua closures zinazoita function iliyohifadhiwa mara moja, kufuta rejeleo 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuvunja Muhuri: Uondoaji Tuli wa Ufichaji wa Bytecode ya V8 Iliyokusanywa ya JSCeal](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

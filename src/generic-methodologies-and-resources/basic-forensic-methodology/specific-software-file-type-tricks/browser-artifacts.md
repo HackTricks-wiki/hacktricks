@@ -161,7 +161,7 @@ Data ya Opera iko kwenye `/Users/$USER/Library/Application Support/com.operasoft
 
 Njia na amri hizi ni muhimu kwa kufikia na kuelewa data ya kuvinjari iliyohifadhiwa na browser mbalimbali.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Uchunguzi wa Kiforensiki wa Web Browsers: Mwongozo wa Kufanya Uchambuzi wa Kiforensiki wa Web Browsers](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Majibu ya Matukio ya macOS | Sehemu ya 3: Udanganyifu wa Mfumo](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

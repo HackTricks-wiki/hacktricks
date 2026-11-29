@@ -495,7 +495,7 @@ Tazama pia: [Upakiaji wa Mach-O kwa Reflective](../macos-proces-abuse/reflective
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Vipande vya Mach-O si rahisi kuelewa kama unavyoweza kudhani](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Ukurasa wa man wa dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

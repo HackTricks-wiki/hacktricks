@@ -175,7 +175,7 @@ Kwa ushahidi nyeti, fanya kazi kila wakati kwenye **nakala** na uhifadhi hashes 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kutumia aCropalypse: Kurejesha PNG zilizokatika](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [PHP payloads zinazoendelea ndani ya PNG: Jinsi ya kuingiza msimbo wa PHP kwenye picha — na kuuhifadhi humo](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

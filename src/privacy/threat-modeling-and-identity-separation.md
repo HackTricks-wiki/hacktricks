@@ -126,7 +126,7 @@ Usafishaji unaweza kuharibu ushahidi au uhalisi. Hifadhi nakala ya asili iliyosi
 - [ ] Metadata inayoonekana kwa provider na kipindi cha retention vinaeleweka.
 - [ ] Taratibu za teardown, kuhifadhi ushahidi na kurejesha akaunti zimeandikwa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [EFF Surveillance Self-Defense — Mpango Wako wa Usalama](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Kujilinda kwenye Mitandao ya Kijamii](https://ssd.eff.org/module/protecting-yourself-social-networks)

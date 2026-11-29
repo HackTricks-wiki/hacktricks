@@ -101,7 +101,7 @@ Majedwali mengine ndani ya hifadhidata hii yana taarifa nyingine za kuvutia zaid
 - **deleted_fields**: Faili za Dropbox zilizofutwa
 - **date_added**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Uchambuzi muhimu wa usalama wa programu ya Dropbox (hack.lu 2012)](http://archive.hack.lu/2012/Dropbox%20security.pdf)
 - [2] [Kujikumbusha kuhusu usimbuaji wa DBX za Dropbox](https://blog.digital-forensics.it/2017/04/brush-up-on-dropbox-dbx-decryption.html)

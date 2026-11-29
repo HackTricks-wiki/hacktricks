@@ -12,7 +12,7 @@ Challenges za video mara nyingi huhusisha container formats zinazounganisha audi
 
 Mkusanyiko huu wa tools unaonyesha versatility inayohitajika katika CTF challenges, ambapo washiriki lazima watumie mbinu mbalimbali za uchambuzi na manipulation ili kufichua data iliyofichwa ndani ya faili za audio na video.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Uchambuzi wa faili za Video na Audio – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

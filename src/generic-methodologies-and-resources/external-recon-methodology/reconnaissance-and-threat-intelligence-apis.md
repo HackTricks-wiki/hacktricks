@@ -125,7 +125,7 @@ Tafuta domain (msajili, tarehe za usajili na kuisha kwa muda, name server, IP ya
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) hutoa kiolesura cha mtandaoni cha kugundua subdomain.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

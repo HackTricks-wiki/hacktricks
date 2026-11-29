@@ -386,7 +386,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **Pata Autoruns zaidi kama vile rejista katika** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mbinu za kawaida za malware kujidumisha](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – Utekelezaji wa kujiendesha wakati wa kuwasha au kuingia: Vifunguo vya Registry Run / Folda ya Startup](https://attack.mitre.org/techniques/T1547/001/)

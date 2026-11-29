@@ -141,7 +141,7 @@ ad ntqsi off
 
 Operesheni hizi hubadilisha hali ya process na kernel. Crash, inline hook iliyobaki, offset isiyo sahihi ya muundo, au urejeshaji wa patch ambao haujakamilika vinaweza kufanya VM isiwe thabiti. Ndiyo sababu snapshots na mazingira ya majaribio yaliyotengwa yenye test-signing ni lazima.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Repository ya KernelFlirt na nyaraka kuu](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Marejeleo ya console ya KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Hata Sandbox ikipitwa, TCC** itamuuliza mtumiaji kama anataka kuruhusu mchakato kusoma faili kutoka kwenye desktop
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Jonathan Levin - Sandbox ya Apple: Kuchunguza Zaidi Mambo Magumu (slides za HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Kutoroka kwenye Sandbox ya Mac App Store](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

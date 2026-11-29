@@ -81,7 +81,7 @@ Thibitisha kila mara runtime na version halisi, kwa kuwa flags zinazokubalika hu
 - Chukulia uwezo wa kuweka environment ya target (config injection, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, CI variables, Lambda/container config) kuwa sawa na code execution katika Node process yoyote inayoianzisha.
 - Fuatilia process exec kwa variables hizi kwa njia ileile ambayo [Shield](https://github.com/theevilbit/Shield) hutoa alerts kuhusu `ELECTRON_RUN_AS_NODE` na dyld injection variables.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Hati za Node.js CLI — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` na `data:` URLs](https://nodejs.org/api/esm.html#data-imports)

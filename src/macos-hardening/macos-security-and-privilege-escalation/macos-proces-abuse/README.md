@@ -357,7 +357,7 @@ Kumbuka kuwa ili kuita function hiyo, unahitaji kuwa na **uid sawa** na ile inay
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Shield — ugunduzi wa process injection wa macOS wa chanzo huria (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — mfumo wa EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)

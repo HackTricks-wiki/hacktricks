@@ -10,7 +10,7 @@ Carlos anaongoza HackTricks. Mradi huu ni wiki ya cybersecurity inayosimamiwa na
 
 HackTricks pia huwapa researchers mahali pa kushiriki findings mpya, na kuwasaidia wasomaji kuendelea kufuatilia techniques za sasa za kiusalama.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [HackTricks-wiki/hacktricks — Repository ya GitHub](https://github.com/HackTricks-wiki/hacktricks)
 

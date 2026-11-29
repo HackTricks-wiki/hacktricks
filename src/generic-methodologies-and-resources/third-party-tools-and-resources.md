@@ -120,7 +120,7 @@ Uigaji wa firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) ni jukwa
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : Orodha hii inalenga kujumuisha mada zinazohusiana na usalama wa Electron.js.
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : Taarifa kuhusu programu za BB
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa OWASP wa Majaribio ya Usalama wa Wavuti](https://owasp.org/www-project-web-security-testing-guide/)
 

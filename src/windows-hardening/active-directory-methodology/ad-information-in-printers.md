@@ -138,7 +138,7 @@ Tumia matokeo haya kuthibitisha tu vifaa vilivyoidhinishwa. Ikiwa nenosiri litaf
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Ni printa tu… Nini kibaya zaidi kinachoweza kutokea?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Printa ya Kazi Nyingi Xerox Versalink C7025: Udhaifu wa Shambulio la Pass-Back (Umerekebishwa)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

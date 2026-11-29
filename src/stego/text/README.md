@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 Ikiwa ranges zina values nyingi kwa kila declaration, gawanya kwanza kwa koma na u-normalize (`tr ',+' '\n'`). Python inaweza kuchanganua na kutoa bytes wakati formatting haifanani.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Ripoti ya Kiufundi ya Unicode #36: Mambo ya Kuzingatia Kuhusu Usalama wa Unicode](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: Steganography ya Unicode kwa Kutumia Herufi za Zero-Width na Homoglyphs](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

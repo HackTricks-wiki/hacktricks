@@ -81,7 +81,7 @@ Kwa black-box fingerprinting na majaribio ya model runner zinazojipangia zenyewe
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

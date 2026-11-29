@@ -99,7 +99,7 @@ Angalia orodha rasmi ya frequency za maeneo kabla ya kutuma mawimbi.<sup>[[6]](#
 > [!TIP]
 > Pata thamani za dBm za frequency zilizohifadhiwa
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Sub-GHz - Nyaraka za Mtumiaji za Flipper Zero](https://docs.flipperzero.one/sub-ghz)
 - [2] [Karatasi ya data ya Texas Instruments CC1101](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

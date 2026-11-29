@@ -504,7 +504,7 @@ Baada ya campaign, rudia corpus ya queue iliyohifadhiwa ili kutengeneza ripoti y
 
 Endesha amri kutoka kwenye **package** hiyo hiyo na kwa target ileile ya `-fuzz` ili gosentry ipate hali sahihi ya kampeni iliyohifadhiwa kwenye cache.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Fuzzing ya sarufi ya mabadiliko](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

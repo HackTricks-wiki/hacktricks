@@ -60,7 +60,7 @@ signtool.exe sign /f C:\tmp\rick.pfx C:\tmp\Ethereal\rick.msi
 ```
 Mshambulizi kisha aliweka package iliyotiwa saini katika `D:\DEV\MSIs` na kusubiri workflow/mtumiaji mwenye privileges kuitekeleza. Dumisha sharti hilo la awali unapobadilisha technique hii: bila njia ya installation yenye privileges zilizoinuliwa, policy isiyo salama kama `AlwaysInstallElevated`, au victim mwenye privileges, package hii itatekelezwa kwa haki za mtumiaji wa sasa pekee.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Hack The Box - Ethereal: Kuunda msi yenye madhara na kupata root - Blogu ya 0xRick](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Utangulizi mfupi: Kuunda MSI installer kwa kutumia WiX - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))

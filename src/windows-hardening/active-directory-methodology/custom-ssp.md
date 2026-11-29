@@ -39,7 +39,7 @@ Fuatilia mabadiliko kwenye `...\Lsa\Security Packages` na upakiaji usiotarajiwa 
 
 Inapooana, wezesha LSA protection ya ziada na chunguza SSP DLL ambazo hazijasainiwa au zisizotarajiwa. Microsoft inaeleza LSA protection kama udhibiti mahususi dhidi ya code injection ambayo inaweza kuhatarisha credentials.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft Learn - Kusajili SSP/AP DLLs](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

@@ -56,7 +56,7 @@ Tumia mahitaji ya uchakataji wa vyeti katika RFC 5280 unapokagua validator au ua
 
 Certificate Transparency hutoa rekodi za vyeti vilivyotolewa ambazo zinaweza kukaguliwa na umma.<sup>[[6]](#references)</sup> Tafuta domain kwa kutumia crt.sh wakati wa ugunduzi wa rasilimali ulioidhinishwa.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za OpenSSL - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [Nyaraka za OpenSSL - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

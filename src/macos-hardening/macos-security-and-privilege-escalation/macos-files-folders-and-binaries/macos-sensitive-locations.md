@@ -338,7 +338,7 @@ Hizi ni arifa ambazo mtumiaji anapaswa kuona kwenye skrini:
 - **The Bulletin Board**: Hii huonyesha kwenye iOS bango ambalo hupotea na kuhifadhiwa kwenye Notification Center.
 - **`NSUserNotificationCenter`**: Huduma ya zamani ya notification-center kwenye macOS. Kwenye matoleo ya zamani, hifadhidata kwa kawaida huwa katika `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`; kwenye Sequoia na matoleo ya baadaye, ilihamishiwa kwenye `~/Library/Group Containers/group.com.apple.usernoted/db2/db`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [HelpNetSecurity – Entitlement ya macOS gcore iliruhusu uchimbaji wa master key ya Keychain (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Ulinzi wa data ya Keychain](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

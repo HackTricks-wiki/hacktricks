@@ -99,7 +99,7 @@ Primitive hii **si ya kihistoria pekee**. Mnamo **Januari 2025**, Microsoft ilip
 
 Kwa hiyo, somo la kisasa ni la jumla: wakati wowote principal mwenye privileges ndogo anapokuwa na **`CreateSubKey`** kwenye **`HKLM\SYSTEM\CurrentControlSet\Services\<service>`**, angalia ikiwa child key ya **`Performance`** inatosha kabla ya kupuuza finding hiyo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft Learn - Creating the Application's Performance Key](https://learn.microsoft.com/en-us/windows/win32/perfctrs/creating-the-applications-performance-key)
 - [2] [BirkeP - Active Directory Domain Services Elevation of Privilege Vulnerability (CVE-2025-21293)](https://birkep.github.io/posts/Windows-LPE/)

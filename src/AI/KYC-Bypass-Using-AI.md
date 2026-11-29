@@ -40,7 +40,7 @@ Wakati wa kukagua KYC au liveness integration, thibitisha kama:<sup>[[1]](#refer
 - inatumia **challenges thabiti au zinazotabirika** ambazo zinaweza kurekodiwa mapema na kuingizwa kwenye generation pipeline;
 - inatambua **`getUserMedia` monkeypatching**, virtual cameras, browser hardware telemetry isiyolingana, au device attestation inayokosekana.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Synacktiv - KYC: Kupita uthibitishaji wa umri kwa kutumia generative video models](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

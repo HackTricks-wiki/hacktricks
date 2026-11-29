@@ -186,7 +186,7 @@ Ikiwa ufunguaji wa archive utafaulu, `exfil` itaendelea kuonekana ndani ya mti w
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Trend Micro ZDI-25-949 – 7-Zip: path traversal kupitia symlink kwenye ZIP (CVE-2025-11001)](https://www.zerodayinitiative.com/advisories/ZDI-25-949/)
 - [2] [Utafiti wa JFrog – mholt/archiver Zip-Slip (CVE-2025-3445)](https://research.jfrog.com/vulnerabilities/archiver-zip-slip/)

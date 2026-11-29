@@ -108,7 +108,7 @@ Usidhani kuwa domain ya Windows Server 2025 inaweza kushambuliwa kwa sababu tu d
 - [SharpSuccessor](https://github.com/logangoins/SharpSuccessor)
 - [NetExec `badsuccessor` module](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [HTB: Eighteen - Matumizi mabaya ya dMSA ya BadSuccessor ili kupata Domain Admin (0xdf)](https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html)
 - [2] [Akamai - BadSuccessor: Kutumia vibaya dMSA ili kuongeza mamlaka katika Active Directory](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)

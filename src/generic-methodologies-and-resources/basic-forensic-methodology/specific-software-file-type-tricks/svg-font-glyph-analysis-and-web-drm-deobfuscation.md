@@ -276,7 +276,7 @@ Rekebisha parameterization (book ASIN, page window, viewport) ili ilingane na ma
 - Katika jaribio lililotajwa la kurasa 920, glyphs 361 za kipekee zililinganishwa (100%) kwa SSIM ya wastani ya 0.9527.<sup>[[1]](#references)</sup>
 - Ripoti ya chanzo inaeleza EPUB iliyojengwa upya kuwa karibu kutotofautiana na ya awali.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Jinsi Nilivyogeuza Amazon's Kindle Web Obfuscation Kwa Sababu App Yao Ilikuwa Mbaya (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – renderer ya SVG hadi PNG](https://cairosvg.org/)

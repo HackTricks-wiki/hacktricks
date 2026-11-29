@@ -419,7 +419,7 @@ mov  rax, r8
 mov  al, 0x3b
 syscall
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [daem0nc0re/macOS_ARM64_Shellcode - shell.s](https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/shell.s)
 - [2] [Packet Storm - macOS TCP 4444 Bind Shell (Null-Free) Shellcode](https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html)

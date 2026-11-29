@@ -60,7 +60,7 @@ Tofautisha tabaka unapofanya triage ya finding:<sup>[[3]](#references)</sup>
 
 `lean4checker` hutoa safu ya ziada ya ulinzi inayofaa, lakini huamini usahihi wa kimuundo wa faili za `.olean`, na kuendesha Lean meta-code isiyoaminika kunaweza kuhatarisha mazingira ya ukaguzi yenyewe. Kwa proofs zenye hatari kubwa, comparator husafirisha proof nje ya sandbox, hukagua taarifa dhidi ya challenge inayoaminika, na inaweza kuirudia kupitia checkers zilizotekelezwa kwa kujitegemea; utofauti wa utekelezaji hupunguza uwezekano kwamba hitilafu moja ya compiler, runtime, au kernel itasababisha matokeo yale yale yasiyo sahihi yakubaliwe kila mahali.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [`String.Pos.Raw.extract` kutolingana kwa modeli/runtime na use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Rekebisha kutolingana kwa modeli/runtime kwa `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

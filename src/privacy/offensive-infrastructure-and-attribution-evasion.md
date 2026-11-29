@@ -295,7 +295,7 @@ Kwa kila njia, jaza jedwali hili kabla ya kupeleka na baada ya kukusanya data:
 
 Ikiwa mtoa huduma mmoja wa kawaida anaweza kujaza safu zote, usanifu huficha shughuli dhidi ya lengwa lakini hautoi utenganisho thabiti. Ikiwa hakuna msimamizi wa ndani anayeweza kuhusisha shughuli na zoezi husika, usanifu huo haufai kwa red teaming ya kitaalamu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [MITRE ATT&CK — Acquire Infrastructure (T1583), Compromise Infrastructure (T1584), na Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Wahusika wa ujasusi wanaohusishwa na China hutumia mitandao ya ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

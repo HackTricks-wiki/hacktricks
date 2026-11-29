@@ -149,7 +149,7 @@ Kinachovutia hapa:
 
 Jambo kuu ni kwamba system paths za kusomeka tu kwa kawaida huwa sehemu ya runtime default, lakini ni rahisi kuzidhoofisha kwa privileged modes au host bind mounts.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [OCI Runtime Specification: Linux Container Configuration (maskedPaths / readonlyPaths)](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md)
 - [2] [Kubernetes API Reference: Pod v1 (SecurityContext.procMount)](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/)

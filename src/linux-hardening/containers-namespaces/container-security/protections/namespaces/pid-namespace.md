@@ -212,7 +212,7 @@ Ukigundua container inayoendesha kwa kushiriki PID za host, usichukulie hili kam
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Ushauri wa usalama wa runc: kutoroka kutoka kwa container kupitia matumizi mabaya ya "masked path" kutokana na hali za race za mount (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Toleo la zana – insject: Kichomezi cha Linux Namespace](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

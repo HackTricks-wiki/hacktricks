@@ -155,7 +155,7 @@ Kwa authorized red team, jaribio lolote la kufanya traffic isitambulike kwa urah
 | Disposable session imeisha | Instance state imetoweka; approved evidence imehifadhiwa kando | Persistence boundary imeshindwa |
 | Controller lookup imefanyiwa test | Activity inaunganishwa kwa haraka na engagement/operator | Red-team accountability imeshindwa |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Apple Platform Security — Usalama wa iCloud Private Relay](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

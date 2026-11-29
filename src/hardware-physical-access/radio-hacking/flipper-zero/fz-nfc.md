@@ -72,7 +72,7 @@ Ikiwa Flipper Zero haiwezi kutambua aina ya kadi kutokana na data ya kiwango cha
 
 Firmware za zamani za Flipper na kadi za EMV zinazooana zinaweza kuonyesha zaidi ya UID, ikiwezekana ikijumuisha PAN, tarehe ya kuisha muda, jina la mwenye kadi, au kumbukumbu ya miamala ikiwa kadi imetoa rekodi hizo. Upatikanaji hutegemea kadi, programu, na firmware. CVV ya mstari wa sumaku iliyochapishwa kwenye kadi haionekani kwa njia hii, na kusoma rekodi hizi hakunakili uwezo wa kriptografia wa miamala unaohitajika ili kufanya malipo ya kielektroniki bila kugusa.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuchunguza kwa Kina Protocol za RFID kwa kutumia Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Nyaraka za Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)

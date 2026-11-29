@@ -15,7 +15,7 @@ Flipper Zero ni kifaa cha hardware kinachobebeka na chenye zana nyingi, kinachoa
 
 Kwa firmware, programu, hifadhidata na rasilimali nyingine zinazodumishwa na jumuiya, angalia mkusanyiko wa Awesome Flipper Zero.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Flipper Zero - Muhtasari Rasmi wa Bidhaa](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

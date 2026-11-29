@@ -118,7 +118,7 @@ Mambo ya kuzingatia hapa:
 
 Kwa kawaida, paths zilizofichwa huwa zimewekwa kwa chaguomsingi. Tatizo kuu la kiutendaji si kutokuwepo kwake kwenye runtime, bali ni kuziondoa kwenye ufichaji kimakusudi au kutumia host bind mounts zinazobatilisha ulinzi huo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Open Container Initiative - Usanidi wa Linux container: Paths Zilizofichwa](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Nyaraka za Podman - options za usalama za `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

@@ -171,7 +171,7 @@ Chukulia mpangilio kama kidokezo, si uthibitisho. Operesheni za kunakili, uchang
 - Zuia access kwa `/proc/<pid>/fd`; kufuatilia links hizo kunadhibitiwa na ptrace access checks na file permissions.<sup>[[6]](#references)</sup> Zuia metadata pana zaidi za process na ukaguzi wa processes za users wengine inapowezekana.
 - Fuatilia mount points zinazoweza kuandikwa, hardlinks zisizotarajiwa zinazoelekeza kwenye files zenye privileged access, na files nyeti zilizofutwa lakini bado ziko wazi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [mount(8) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/debugfs.8.html)

@@ -62,7 +62,7 @@ Content-Type: application/json
 
 Mwongozo wa [Cloud SSRF](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws) unaeleza ubadilishanaji wa tokeni wa IMDSv2; route hii lazima iruhusu ombi lake la `PUT` na kupeleka headers zote mbili za metadata.<sup>[[5]](#references)</sup> Ushughulikiaji wa jumla wa headers za pass-through katika LiteLLM huondoa kiambishi awali cha `x-pass-` kabla ya kuzisambaza, kwa hivyo `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` na `x-pass-X-aws-ec2-metadata-token: <token>` zinaweza kutoa headers hizo.<sup>[[2]](#references)[[7]](#references)</sup> Proxy lazima iweze kufikia IMDS, jibu la tokeni lazima lipitie kikomo cha hop kilichosanidiwa, na ombi la tokeni lazima lisiwe na `X-Forwarded-For`.<sup>[[5]](#references)</sup> Tofauti maalum ya gateway ni **route endelevu inayodhibitiwa na admin pamoja na uwasilishaji wa headers za ombi**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Check Point Research — LLM Gateways Zinapokosea: Matokeo kutoka LiteLLM](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — Bila Tahadhari: Kuvunja LiteLLM kutoka Kukwepa Uthibitishaji hadi Kuhatarisha Cloud](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

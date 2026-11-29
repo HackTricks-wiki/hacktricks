@@ -357,7 +357,7 @@ Ongeza `--grep 'Invalid user' --case-sensitive` au `-k` (ujumbe wa kernel pekee)
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [eBPFmon: Zana mpya ya kuchunguza na kuingiliana na programu za eBPF](https://redcanary.com/blog/linux-security/ebpfmon/)
 - [2] [Jinsi ya kutumia amri ya journalctl kutazama logi za Linux](https://www.hostinger.com/tutorials/journalctl-command)

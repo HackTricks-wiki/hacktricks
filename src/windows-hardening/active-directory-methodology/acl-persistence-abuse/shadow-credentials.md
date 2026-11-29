@@ -61,7 +61,7 @@ ADWS inaweza kusafirisha uandishi wa key-credential wakati LDAP ya moja kwa moja
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Shadow Credentials: Kutumia vibaya ulinganishaji wa akaunti kwa Key Trust ili kutwaa akaunti](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - Zana ya kutwaa akaunti za AD kwa kuchezea msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

@@ -259,7 +259,7 @@ Pakua builds kutoka kwenye site rasmi au compile source iliyochapishwa. Security
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Maelezo ya toleo la Cheat Engine 7.5](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [Bridge ya frida-ceserver kwa targets za mbali](https://github.com/gmh5225/frida-ceserver)

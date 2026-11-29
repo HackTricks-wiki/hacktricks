@@ -406,7 +406,7 @@ Aina hii ya mitigation inafaa kukumbukwa pia kwa LPE nyingine za kernel: ikiwa e
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [HTB Bamboo – kuteka script inayoendeshwa na root katika directory ya PaperCut inayoweza kuandikiwa na mtumiaji](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

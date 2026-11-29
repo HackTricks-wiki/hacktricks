@@ -164,7 +164,7 @@ Kusambaza application yako **bila** entitlement ya `com.apple.security.get-task-
 
 > Kusoma source code ya projects hizi ni muhimu kwa kuelewa mabadiliko ya API yaliyoletwa kwenye macOS 13/14 na kudumisha compatibility kati ya Intel ↔ Apple Silicon.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Bypassing platform binary restrictions with task_threads() - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
 - [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)

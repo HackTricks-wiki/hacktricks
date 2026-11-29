@@ -150,7 +150,7 @@ return 1
 term = Terminal()
 term.cmdloop()
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kiolesura cha Msanidi cha Requests](https://requests.readthedocs.io/en/stable/api/)
 - [2] [Python `cmd` — Usaidizi wa watafsiri wa amri unaotegemea mistari](https://docs.python.org/3/library/cmd.html)

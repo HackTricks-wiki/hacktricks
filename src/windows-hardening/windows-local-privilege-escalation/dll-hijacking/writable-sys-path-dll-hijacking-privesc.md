@@ -147,7 +147,7 @@ Ondoa ruhusa dhaifu za kuandika kutoka kila directory ya Machine `PATH` na uondo
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Windows DLL Hijacking (Kwa matumaini) Imefafanuliwa](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [DLL Inayotiliwa Shaka Iliyopakiwa kwa Persistence au Privilege Escalation](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

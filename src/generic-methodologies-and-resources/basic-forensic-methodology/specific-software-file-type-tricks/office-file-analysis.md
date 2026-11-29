@@ -39,7 +39,7 @@ Kwa hati za Office zilizosimbwa kwa nenosiri, angalia [mchakato wa urejeshaji wa
 
 Kwa faili za Revit RFA zinazotumia OLE/CFBF, angalia [ukokotoaji upya wa ECC, gzip inayodhibitiwa, na utumiaji wa udhaifu wa deserializer](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md); mchakato huo wa kutumia udhaifu wa parser ni tofauti na uchunguzi wa awali wa hati za Office.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za OLE Compound File (CFBF)](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Mwongozo wa Uwanjani wa Forensics CTF](https://trailofbits.github.io/ctf/forensics/)

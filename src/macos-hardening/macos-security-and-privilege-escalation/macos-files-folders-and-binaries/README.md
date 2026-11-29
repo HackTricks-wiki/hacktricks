@@ -310,7 +310,7 @@ Haya ni maelezo ya utekelezaji, si API thabiti ya public policy; thibitisha meta
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Apple - Mwongozo wa Kuprogramu Mfumo wa Faili](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 - [2] [Apple - Mwongozo wa Kuprogramu Bundle](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AboutBundles/AboutBundles.html)

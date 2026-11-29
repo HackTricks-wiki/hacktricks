@@ -239,7 +239,7 @@ Baada ya mzunguko wa kumi, EC huweka alama inayoelekeza BIOS kufuta NVRAM wakati
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [GDDRHammer: Kutatiza Sana Safu za DRAM — Mashambulizi ya Rowhammer kati ya Vipengele kutoka GPU za Kisasa](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: Kutumia Hammering kwenye Kumbukumbu ya GDDR ili Kutengeneza Jedwali za Kurasa za GPU kwa Burudani na Faida](https://stefan1wan.github.io/files/GeForge.pdf)

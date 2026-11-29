@@ -69,7 +69,7 @@ Hii ni mbinu ya hatua ya utafiti ya **white-box**, si shambulio lililoonyeshwa d
 
 Image MLPs hufanya utungaji wa feature uwe wa moja kwa moja kuliko kawaida. Transformer ni ngumu zaidi kwa sababu attention lazima ikusanye uwasishaji wa feature zilizochaguliwa katika residual stream ileile; jarida halionyeshi jinsi ya kulazimisha hili kwa mchanganyiko wa out-of-distribution. Kwa hiyo, madai kuhusu kudhibiti maelekezo ya tabia au refusal, mifumo ya vision halisi, au modeli za frontier bado ni dhana.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Wilkinson and Anley — A Preliminary Investigation Into Interpretable Adversarial Attacks Through Feature Interference in Superposition (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpretable Adversarial Attacks in Superposition](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

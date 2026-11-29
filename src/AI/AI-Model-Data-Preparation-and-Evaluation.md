@@ -254,7 +254,7 @@ Alama iliyobadilika ni ushahidi wa **kuathirika kwa jaji**, si uthibitisho kwamb
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [scikit-learn - Kuchakata data kabla ya matumizi](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - Kujaza thamani zinazokosekana](https://scikit-learn.org/stable/modules/impute.html)

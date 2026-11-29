@@ -177,7 +177,7 @@ Privacy Pass ni feature ya application, si kitu ambacho user anaweza kuongeza kw
 - [ ] Recovery inafanya kazi bila kuunganisha identities zisizohusiana.
 - [ ] Logs, history na temporary share services zina shutdown/retention rule.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Signal — Faragha ya Nambari za Simu na Usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

@@ -108,7 +108,7 @@ Njia hii inategemea engine/version maalum na inahitaji RE. Tazama references kwa
 - Client side: endesha Lua ikiwa na _ENV ndogo, kataza bytecode loading, reintroduce bytecode verifier madhubuti au signature checks, na zuia process creation kutoka kwenye client process.
 - Telemetry: toa alert wakati gameclient → child process creation inapotokea muda mfupi baada ya script load; korelisha na matukio ya UI/chat/script.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyumba hii ina haunted: RCE ya muongo mmoja uliopita katika AION client (housing Lua VM)](https://appsec.space/posts/aion-housing-exploit/)
 - [2] [Uchanganuzi wa Bytecode: Kufichua dosari za usalama za Lua katika Factorio](https://memorycorruption.net/posts/rce-lua-factorio/)

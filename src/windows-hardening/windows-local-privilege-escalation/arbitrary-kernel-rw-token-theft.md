@@ -115,7 +115,7 @@ Notes:
 - Kernel Driver Blocklist (HVCI/CI), DeviceGuard, na Attack Surface Reduction rules zinaweza kuzuia vulnerable drivers kupakiwa.
 - EDR inaweza kufuatilia suspicious IOCTL sequences zinazotekeleza arbitrary read/write na token swaps.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [HTB Reaper: Format-string leak + stack BOF → VirtualAlloc ROP (RCE) na kernel token theft](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
 - [2] [FuzzySecurity – Windows Kernel ExploitDev (mifano ya token stealing)](https://www.fuzzysecurity.com/tutorials/expDev/17.html)

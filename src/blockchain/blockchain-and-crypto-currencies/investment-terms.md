@@ -65,7 +65,7 @@ Mnunuzi wa option hupata haki, si wajibu, wa kutekeleza mkataba kulingana na mas
 * **Futures:** Faida au hasara hutegemea tofauti kati ya bei ya soko muda wa kuisha kwa mkataba na bei iliyokubaliwa kwenye mkataba.
 * **Options:** Mnunuzi hupata faida soko linapobadilika kwa manufaa yake na kuvuka strike price kwa kiasi kinachozidi premium aliyolipa. Muuzaji hupata faida kwa kubaki na premium ikiwa option haitatekelezwa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [CFTC - Madhumuni ya kiuchumi ya masoko ya futures](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Misingi ya Masoko ya Futures](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

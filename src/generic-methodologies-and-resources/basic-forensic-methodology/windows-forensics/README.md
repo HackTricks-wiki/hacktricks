@@ -499,7 +499,7 @@ Security Event ID 1102 hurekodi kwamba kumbukumbu ya ukaguzi ya Security ilifutw
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Usafishaji wa Windows Plug and Play](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - Kuchunguza Michakato ya Kawaida ya Windows](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

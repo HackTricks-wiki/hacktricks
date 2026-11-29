@@ -227,7 +227,7 @@ Kwa object-level runtime triage zaidi mara tu unapoweza kukagua process, angalia
 - `sleepimage` bado inahusika hasa katika hali za **hibernate/safe sleep**, lakini mifumo ya kisasa kwa kawaida huilinda, hivyo inapaswa kuchukuliwa kama **chanzo cha artifact cha kukagua**, si njia ya kuaminika ya acquisition.
 - Kwenye matoleo ya hivi karibuni ya macOS, **dumping ya kiwango cha process** kwa ujumla ni rahisi zaidi kuliko **full physical memory imaging**, isipokuwa udhibiti boot policy, hali ya SIP, na upakiaji wa kext.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [To Allow or Not to get-task-allow: macOS Security Analysis](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
 - [2] [leaks(1) man page](https://keith.github.io/xcode-man-pages/leaks.1.html)

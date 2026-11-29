@@ -47,7 +47,7 @@ Wrapper yenye upendeleo inayokubali OCI bundle inayodhibitiwa na mtumiaji inawez
 
 Kando na hilo, [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) iliathiri matoleo ya upstream `runc` kuanzia `1.0.0-rc93` hadi `1.1.11`; `1.1.12` ina marekebisho ya upstream. File descriptors zilizovuja na uthibitishaji usiotosha wa working directory zingeweza kusababisha mchakato wa container kuwa nje ya root yake wakati wa baadhi ya workflows za `runc run` au `runc exec`. Nambari za file descriptor hutegemea invocation, na nambari ya toleo haithibitishi uwezekano wa kutumiwa vibaya ikiwa vendor amebandika marekebisho au mtumiaji anayeita hawezi kudhibiti invocation ya runtime yenye upendeleo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [runc: Zana ya CLI ya kuanzisha na kuendesha containers](https://github.com/opencontainers/runc#using-runc)
 - [2] [Vipimo vya OCI Runtime: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

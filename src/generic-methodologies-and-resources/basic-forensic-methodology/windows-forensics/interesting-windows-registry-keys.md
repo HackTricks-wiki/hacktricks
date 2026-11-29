@@ -86,7 +86,7 @@ Windows Registry hives ni mojawapo ya njia za haraka zaidi za kubadilisha swali 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Karatasi ya Marejeo ya Uchunguzi wa Windows Registry 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [Uchunguzi wa Vifaa vya USB kwenye Windows 10 na 11 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

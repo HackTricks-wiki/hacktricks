@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Ikiwa LDAP signing/channel binding **zimezimwa** na unaweza kuunda akaunti ya mashine, zana kama **KrbRelayUp** zinaweza ku-relay uthibitishaji wa Kerberos uliolazimishwa kwenda LDAP, kuweka `msDS-AllowedToActOnBehalfOfOtherIdentity` kwa akaunti yako ya mashine kwenye object ya kompyuta lengwa, na mara moja kuiga **Administrator** kupitia S4U kutoka nje ya host.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kumtikisa Mbwa: Kutumia Vibaya Resource-Based Constrained Delegation Kushambulia Active Directory](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Neno Lingine Kuhusu Delegation – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

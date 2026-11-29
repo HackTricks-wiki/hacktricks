@@ -209,7 +209,7 @@ Ikiwa lengo lako ni kutekeleza code bila hatua ya mtumiaji, kwa kuvinjari tu fol
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Objective-See - Kutumia custom URL schemes kufanya remote exploitation ya Mac](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Kupita Gate: Uchunguzi wa karibu wa kasoro za Gatekeeper kwenye macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

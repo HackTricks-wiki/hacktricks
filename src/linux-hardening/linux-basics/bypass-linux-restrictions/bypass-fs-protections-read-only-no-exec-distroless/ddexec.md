@@ -88,7 +88,7 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 Zuieni hili, EDRs.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [DDexec: Mbinu ya kuendesha faili za binary bila faili na kwa kujificha kwenye Linux](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — ukurasa wa mwongozo wa Linux](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)

@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - Kagua mabadiliko kwenye `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior`. Tukio la usalama 4657 hurekodi marekebisho ya thamani ya registry wakati SACL ya ufunguo imesanidiwa kukagua shughuli za **Set Value**.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft: Weka upya nenosiri la msimamizi wa Directory Services Restore Mode](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Persistence ya Kisiri kwenye Active Directory #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

@@ -19,7 +19,7 @@ Kwenye kernels zilizoathirika, kufungua faili ya udhibiti wa sera ya AppArmor ya
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Ushauri wa kiufundi wa Qualys kuhusu CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Msingi wa maarifa ya Ubuntu kuhusu udhaifu wa CrackArmor](https://ubuntu.com/security/vulnerabilities/crackarmor)

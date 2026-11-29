@@ -226,7 +226,7 @@ Tumia `display()` kwa input isiyoaminika na usipitishie strings zisizoaminika kw
 * **Kataza tags za `<py-script>` / `<script type="py">` zinazotolewa na mtumiaji** – safisha HTML kwenye server kabla ya kuirudisha kwa watumiaji wengine.
 * **Tenga workers** – ikiwa huhitaji ufikiaji wa synchronous wa DOM kutoka kwa workers, wezesha flag ya `sync_main_only` ili kuepuka `SharedArrayBuffer` na mahitaji yake yanayohusiana na headers za CORS.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [Nyaraka za Built-ins za PyScript – `display` na `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

@@ -281,7 +281,7 @@ Hili ni muhimu hata nje ya mifumo ikolojia ya package: aina hiyo hiyo ya utata i
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa Uchunguzi wa CTF (Blogu ya Mike, kategoria ya CTF)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Sehemu ya 1 – Dropper ya hatua nyingi (APK ZIP anti-reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

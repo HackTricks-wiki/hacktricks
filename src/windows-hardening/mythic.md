@@ -336,7 +336,7 @@ Inapotumika kwenye Linux au macOS, ina baadhi ya amri za kuvutia:
 - `run`: Tekeleza amri kutoka kwenye diski pamoja na arguments, ili kuruhusu utekelezaji wa binaries au scripts kwenye mfumo wa target.
 - `pty`: Fungua PTY shirikishi, ili kuruhusu mwingiliano wa moja kwa moja na shell kwenye mfumo wa target.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Matrix ya Vipengele vya Mythic Community Agent](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [README ya Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)

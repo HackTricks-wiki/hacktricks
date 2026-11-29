@@ -1545,7 +1545,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - `create_memory_based_log` hupitia jedwali la kimataifa la viashiria vya kazi `memory_generators` na kuanzisha thread moja kwa kila moduli iliyowashwa (Telegram, Discord, Steam, picha za skrini, nyaraka, viendelezi vya browser, n.k.). Kila thread huandika matokeo kwenye buffers zinazoshirikiwa na kuripoti idadi ya faili zake baada ya muda wa kusubiri wa takriban sekunde 45.
 - Baada ya kumaliza, kila kitu hubanwa kwa kutumia maktaba ya `miniz` iliyounganishwa tuli na kuhifadhiwa kama `%TEMP%\\Log.zip`. `ThreadPayload1` kisha husubiri sekunde 15 na kutuma archive hiyo kupitia HTTP POST kwa vipande vya MB 10 kwenda `http://<C2>:6767/upload`, huku ikighushi mpaka wa browser wa `multipart/form-data` (`----WebKitFormBoundary***`). Kila kipande huongeza `User-Agent: upload`, `auth: <build_id>`, `w: <campaign_tag>` ya hiari, na kipande cha mwisho huongeza `complete: true` ili C2 ijue kuwa uunganishaji upya umekamilika.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mbinu za Kina za Kukwepa: Precision Module Stomping](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)

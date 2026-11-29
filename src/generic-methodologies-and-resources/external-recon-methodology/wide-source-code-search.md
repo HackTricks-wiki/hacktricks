@@ -121,7 +121,7 @@ Hii ni muhimu hasa wakati string ya kuvutia ilikuwepo tu kwenye **release branch
 
 Kwa secret hunting maalum, GitHub dorks za org-wide, na tooling kama TruffleHog/Gitleaks, angalia [ukurasa wa GitHub leaked secrets](github-leaked-secrets.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Syntax ya GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

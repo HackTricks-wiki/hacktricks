@@ -140,7 +140,7 @@ Hii hufanya kazi tu wakati **SelectiveAuthentication imezimwa** na **SID filteri
 
 Masasisho ya uthibitishaji wa sahihi ya PAC ya **CVE-2024-26248**/**CVE-2024-29056** yanaongeza utekelezaji wa kusaini kwenye tickets za inter-forest. Katika **Compatibility mode**, njia za forged za inter-realm PAC/SIDHistory/S4U bado zinaweza kufanya kazi kwenye DC ambazo hazijapatchiwa. Katika **Enforcement mode**, data ya PAC isiyotiwa sahihi au iliyobadilishwa inayovuka forest trust hukataliwa isipokuwa pia uwe na trust key ya forest lengwa. Registry overrides (`PacSignatureValidationLevel`, `CrossDomainFilteringLevel`) zinaweza kudhoofisha hili wakati bado zinapatikana.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft KB5037754 – Mabadiliko ya uthibitishaji wa PAC kwa CVE-2024-26248 na CVE-2024-29056](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [Maelezo ya MS-PAC – Maelezo ya SID filtering na claims transformation](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

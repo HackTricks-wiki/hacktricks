@@ -318,7 +318,7 @@ Kwenye OpenBSD, S/Key inapowekwa, `/etc/skey` inamilikiwa na `root:auth` na ufik
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Uthibitishaji wa pkexec/pkttyagent bila kipindi cha GUI (suala la NixOS #18012)](https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903)
 - [2] [SystemGroups - Wiki ya Debian](https://wiki.debian.org/SystemGroups)

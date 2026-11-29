@@ -509,7 +509,7 @@ Kusimbua hutoa usanidi kamili wa JSON, ikijumuisha kila **ukaguzi wa posture ya 
 
 > TIP: artefact nyingine zilizosimbwa (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) zinalindwa kwa DPAPI **bila** entropy (baiti `16` zenye thamani sifuri). Kwa hiyo, zinaweza kusimbuliwa moja kwa moja kwa `ProtectedData.Unprotect` mara tu marupurupu ya SYSTEM yanapopatikana.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Synacktiv – Je, unapaswa kuamini zero trust yako? Kupita ukaguzi wa posture wa Zscaler](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [Siri za DPAPI. Uchambuzi wa usalama na urejeshaji wa data katika DPAPI](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

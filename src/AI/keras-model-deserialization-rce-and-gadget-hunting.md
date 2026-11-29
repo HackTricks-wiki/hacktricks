@@ -296,7 +296,7 @@ Keras ipo katika codebase/miaka tofauti, ikiwa na guardrails na fomati tofauti:<
 
 Rudia majaribio katika codebase na fomati tofauti (.keras dhidi ya HDF5 ya zamani) ili kubaini regressions au guardrails zinazokosekana.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuwinda udhaifu katika Keras Model Deserialization (blogu ya huntr)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – Iliongeza ukaguzi kwenye serialization](https://github.com/keras-team/keras/pull/20751)

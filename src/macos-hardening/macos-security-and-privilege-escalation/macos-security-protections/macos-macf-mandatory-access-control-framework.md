@@ -496,7 +496,7 @@ Kwa uchunguzi wa kina zaidi wa reversing unaohusu bidhaa mahususi, angalia kuras
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [XNU — `security/mac_policy.h` (vektori kamili ya operations za policy za MACF)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`mac_policy_register`, `__mac_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

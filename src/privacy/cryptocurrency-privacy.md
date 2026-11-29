@@ -129,7 +129,7 @@ Kabla ya material value, cross-border activity, privacy-enhancing coordination a
 
 Kwa Bitcoin Silent Payments, fully shielded Zcash, GNU Taler, federated Chaumian e-cash, na BOLT 12, endelea kwenye [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Bitcoin.org — Linda faragha yako](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Vipengele vya faragha](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

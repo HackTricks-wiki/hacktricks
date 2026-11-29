@@ -113,7 +113,7 @@ Funzo kuu si utekelezaji halisi wa exploit wa kihistoria, bali athari yake katik
 
 CVE za hivi karibuni za runtime, kama `CVE-2024-21626` katika `runc`, race conditions za mount za BuildKit na hitilafu za uchanganuzi za containerd, zinathibitisha jambo hilohilo. Toleo la runtime na kiwango chake cha viraka ni sehemu ya mpaka wa usalama, si mambo madogo tu ya matengenezo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kutoroka kutoka Docker kupitia runC – Kueleza CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

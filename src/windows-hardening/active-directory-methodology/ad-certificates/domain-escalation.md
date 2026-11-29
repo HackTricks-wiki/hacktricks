@@ -1146,7 +1146,7 @@ Mtumiaji anapothibitishwa kupitia trust, AD huongeza **Authenticated Users SID**
 Hali zote mbili husababisha **kuongezeka kwa eneo la mashambulizi** kutoka forest moja hadi nyingine. Mshambuliaji anaweza kutumia mipangilio ya certificate template kupata ruhusa za ziada katika domain ya nje.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Hazina ya PoC ya aniqfakhrul/CVE-2026-54121](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Uchambuzi wa kiufundi wa Certighost](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

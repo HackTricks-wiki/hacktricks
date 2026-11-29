@@ -35,7 +35,7 @@ Baadhi ya zana za wavuti na za command line zinaweza kuzalisha payload za bind s
 - **xc** ni reverse shell ndogo inayofanya kazi kwenye Linux na Windows.<sup>[[7]](#references)</sup>
 - **pyminifier** si jenereta ya shell, lakini inaweza kufupisha au kuficha payload za Python pale mabadiliko hayo yanapofaa.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [reverse-shell.sh - Jenereta ya reverse shell](https://reverse-shell.sh/)
 - [2] [revshells.com - Jenereta ya reverse shell](https://www.revshells.com/)

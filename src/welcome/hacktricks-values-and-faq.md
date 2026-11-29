@@ -142,7 +142,7 @@ Leseni hii haitoi haki zozote za alama ya biashara au chapa kuhusiana na maudhui
 >
 > Kwa kutumia kitabu hiki, mtumiaji anakubali kuwaondolea waandishi na wachapishaji dhima na wajibu wowote kuhusiana na uharibifu, hasara au madhara yoyote yanayoweza kutokana na matumizi ya kitabu hiki au taarifa zozote zilizomo ndani yake.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [HackTricks-wiki/hacktricks — hazina ya GitHub](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — hazina ya GitHub](https://github.com/HackTricks-wiki/hacktricks-cloud)

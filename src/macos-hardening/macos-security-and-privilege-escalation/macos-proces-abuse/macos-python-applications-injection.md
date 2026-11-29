@@ -69,7 +69,7 @@ Tofauti na `PYTHONWARNINGS`/`PYTHONPATH`, hii inahitaji target ifike kwenye mwit
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Hacking kwa kutumia Vigezo vya Mazingira - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — Hook ya usanidi mahususi kwa site](https://docs.python.org/3/library/site.html)

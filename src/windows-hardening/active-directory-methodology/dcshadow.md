@@ -96,7 +96,7 @@ Katika hali hii unahitaji kufanya **mabadiliko kadhaa**, si moja tu. Katika **mi
 
 [**Maelezo zaidi kuhusu DCShadow katika ired.team.**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [TrustedSec - Uchunguzi kuhusu tabia, utoaji wa ripoti na exploitation ya Primary Group](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [Maelezo ya DCShadow katika ired.team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)

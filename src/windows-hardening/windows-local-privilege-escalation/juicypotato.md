@@ -145,7 +145,7 @@ Kisha download [test_clsid.bat ](https://github.com/ohpe/juicy-potato/blob/maste
 
 **Kagua** CLSID zinazofanya kazi **kwa kutumia parameter -c**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [README ya Juicy Potato (ohpe/juicy-potato)](https://github.com/ohpe/juicy-potato/blob/master/README.md)
 - [2] [Kuipa JuicyPotato nafasi ya pili: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)

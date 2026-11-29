@@ -18,7 +18,7 @@ Tunnel ya IPsec au VPN ya trafiki ya mtumiaji haithibitishi uhalisi wa *signalli
 
 Kwa ukaguzi wa awali wa I/Q, tazama [uchanganuzi wa ishara za redio](../hardware-hacking/radio.md). Kwa ukaguzi wa firmware na parser upande wa board, tazama [uchanganuzi wa firmware](../firmware-analysis/). Rudi kwenye [muhtasari wa Radio Hacking](./) kwa violesura vingine.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Bisping et al. - Mashambulizi ya Kudunga Ishara Zisizotumia Waya dhidi ya Modemu za Setilaiti za VSAT (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: Kufichua Matatizo ya Kimsingi ya Usalama katika Mbinu za Sasa za Mifumo ya VSAT (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

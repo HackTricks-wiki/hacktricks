@@ -81,7 +81,7 @@ Kwenye matoleo ambayo bado yana support hiyo, hii hutumia `/usr/libexec/security
 
 <figure><img src="../../../images/image (10).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [authenticate-admin-nonshared - Muhtasari wa macOS Authorization Right](https://www.dssw.co.uk/reference/authorization-rights/authenticate-admin-nonshared/)
 - [2] [Mwongozo wa Apple wa Programming wa Authorization Services (archive)](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/)

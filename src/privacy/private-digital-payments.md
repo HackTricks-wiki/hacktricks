@@ -108,7 +108,7 @@ Kwa chaguo maalum za crypto, endelea kwenye [Cryptocurrency Privacy](cryptocurre
 - [ ] Hakuna kuepuka threshold, counterparty iliyokatazwa, mule, credential iliyoibwa au utambulisho wa mtu wa tatu unaohusika.
 - [ ] Risiti, approvals, rekodi za kodi na taarifa za recovery zinazohitajika zimesimbwa kwa encryption na kudhibitiwa kwa access-control.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [US CFPB — Ombi la Taarifa Kuhusu Ukusanyaji, Matumizi na Monetization ya Data ya Malipo ya Watumiaji na Data Nyingine ya Kifedha ya Kibinafsi](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [European Central Bank — Utafiti kuhusu mitazamo ya malipo ya watumiaji katika eneo la euro (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

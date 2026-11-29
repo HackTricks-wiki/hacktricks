@@ -138,7 +138,7 @@ Angalia kama payloads zina maandishi ya hati, vitambulisho vya watumiaji au maji
 
 Authentication kwenye seva hizi pia inaweza kufanyika ikiwa imechelewa. Kwenye seva ya Python FastAPI ya Chroma (1.0.0 hadi angalau 1.5.8, CVE-2026-45829), route ya kuunda collection iliunda embedding function iliyotolewa na client kabla ya ukaguzi wa authentication. Configuration iliyorejelea model ya Hugging Face inayodhibitiwa na mshambuliaji, ikiwa na `trust_remote_code: true`, iliendesha code ya mshambuliaji hata ombi lilipokataliwa. Rust frontend haikuathirika.<sup>[[32]](#references)</sup> Ombi linapokuwa na configuration ya model au plugin, lijaribu bila credentials na uangalie kama kuna fetch ya nje kwenda kwenye repository ya model yako.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Maswali Yanayoulizwa Mara kwa Mara kuhusu Ollama](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Nyaraka za Ollama API](https://github.com/ollama/ollama/blob/main/docs/api.md)

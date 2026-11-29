@@ -28,7 +28,7 @@ Ili kuhusisha ruhusa ya Automation na mtumaji na mpokeaji wake, angalia [TCC App
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za Wasanidi wa Apple - Meneja wa Matukio ya Apple](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Nyaraka za Wasanidi wa Apple - Ruhusa za Vighairi vya Muda vya App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

@@ -46,7 +46,7 @@ Tunaweza kusasisha Sera hii ya Vidakuzi mara kwa mara ili kuonyesha mabadiliko k
 
 Ikiwa una maswali au wasiwasi wowote kuhusu Sera hii ya Vidakuzi, tafadhali wasiliana nasi kupitia [support@hacktricks.xyz](mailto:support@hacktricks.xyz).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [GitBook — Uthibitishaji wa Wageni: vidakuzi](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

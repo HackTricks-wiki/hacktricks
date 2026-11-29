@@ -378,7 +378,7 @@ Kwa workflows zaidi za kutafuta code, angalia [Utafutaji Mpana wa Msimbo Chanzo]
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuweka siri nje ya hazina za umma (Blogu ya GitHub, 29 Feb 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – Kupata, kuthibitisha na kuchanganua credentials zilizovuja](https://github.com/trufflesecurity/trufflehog)

@@ -416,7 +416,7 @@ Helper ya secure-desktop inaweza kudhoofisha kidokezo cha UAC ikiwa mtumiaji wa 
 
 Ring ina nafasi 128 za baiti 173. Counters zake za kuandika na kusoma ziko kwenye `0x414` na `0x418`, huku nafasi `N` ikiwa kwenye `0x41c + 173*N`. Weka baiti ya kwanza ya nafasi hiyo kuwa `0` kwa plaintext, nakili `INPUT` ya Windows ya baiti 40 mara tu baada yake, kisha ongeza counter ya kuandika. Kwa msimamizi wa medium-integrity anayekabiliwa na kidokezo cha consent, kubonyeza `Y` kwenye keyboard chini kisha juu kunaweza kuwasha control ya UAC ya kukubali baada ya kuzindua executable inayoomba elevation; hakuwezi kujibu kidokezo cha credentials cha standard-user. **Kizuizi cha consent bado ni muhimu**: helper hupitisha input tu baada ya mtumiaji kuidhinisha kidokezo chake cha `InputEnabled` kwa kipindi cha sasa cha idhini cha siku 90. Mapping inayoweza kusomwa/kuandikwa peke yake haithibitishi kuwa input inafika kwenye kidokezo; linganisha counter ya kusoma kabla na baada ya jaribio lililodhibitiwa. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Jinsi User Account Control inavyofanya kazi](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

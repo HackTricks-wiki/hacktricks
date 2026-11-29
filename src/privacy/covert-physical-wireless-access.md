@@ -148,7 +148,7 @@ Chanzo kinachoonekana kuwa cha ndani kinapotia shaka, tengeneza timeline moja:
 6. hifadhi kifaa kinachoshukiwa na hali tete ya mtandao; usikizime na kukiwasha tena bila kufikiri;
 7. bainisha kama chanzo kinachoonekana ni miundombinu inayodhibitiwa na mtendaji au mwathiriwa mwingine.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Volexity — Shambulio la Nearest Neighbor: Jinsi APT ya Urusi ilivyotumia mitandao ya Wi-Fi iliyo karibu kwa ufikiaji fiche](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla: Amri na udhibiti wa APT angani](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

@@ -2370,7 +2370,7 @@ Pata maelezo zaidi na uone muundo wa jumla unaoweza kutumika kwa stacks nyingine
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [0xdf – HTB Planning (kupanda kwa upendeleo kupitia Crontab UI, kutumia tena zip -P creds)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: payload ya .text_sig iliyoghushiwa kwa monitor inayoendeshwa na cron](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

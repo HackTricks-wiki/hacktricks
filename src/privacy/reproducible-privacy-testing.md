@@ -228,7 +228,7 @@ Pass/fail:
 Remediation + retest ID:
 Evidence retention/deletion date:
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Tor Project — Ukaguzi wa muunganisho](https://check.torproject.org/)
 - [2] [WireGuard — Uelekezaji na nafasi za majina za mtandao](https://www.wireguard.com/netns/)

@@ -153,7 +153,7 @@ drwxr-x---  6 1008 1009 1024 Apr  5  2017 9.3_old
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [lnv42/libnfs](https://github.com/lnv42/libnfs)
 - [2] [Hadithi kuhusu njia isiyojulikana sana ya NFS privesc](https://www.errno.fr/nfs_privesc.html)

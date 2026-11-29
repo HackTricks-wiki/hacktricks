@@ -197,7 +197,7 @@ Mawazo ya utambuzi na uimarishaji wa usalama:
 - Weka mipaka ya kuingia kwa DA/Admin kwenye huduma mahususi
 - Weka "Akaunti ni nyeti na haiwezi kukabidhiwa" kwa akaunti zenye upendeleo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [HTB: Delegate — SYSVOL creds → Targeted Kerberoast → Unconstrained Delegation → DCSync kwa DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

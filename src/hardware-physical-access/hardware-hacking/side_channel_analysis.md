@@ -106,7 +106,7 @@ Rasimu ya awali pia ilidai kuwa: usanidi wa EM wa **500 MHz–3 GHz** ulirejesha
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za ChipWhisperer](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Makala ya Shambulio la Hertzbleed](https://www.hertzbleed.com/)

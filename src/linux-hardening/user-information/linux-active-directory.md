@@ -231,7 +231,7 @@ Hii inakupa utambulisho wa Kerberos unaoweza kutumika tena kwa SPN zilizofungama
 ../../windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kerberos (II): Jinsi ya kushambulia Kerberos?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Kufikia AD kwa kutumia managed service account – Kuunganisha mifumo ya RHEL moja kwa moja na Active Directory](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/integrating_rhel_systems_directly_with_windows_active_directory/assembly_accessing-ad-with-a-managed-service-account_integrating-rhel-systems-directly-with-active-directory)

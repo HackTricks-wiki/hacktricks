@@ -81,7 +81,7 @@ Unapokagua Linux software yenye privileges, tafuta michanganyiko hii:
 
 Unapokagua kernel, chukulia path yoyote inayofanya **ptrace-equivalent authorization** wakati wa **task teardown** kuwa high risk, hasa ikiwa mafanikio yanatoa access ya moja kwa moja kwa `task->files` au resources nyingine za process ambazo tayari zimeidhinishwa.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [CVE-2026-46333: Kuongezeka kwa Privilege ya Local Root na Kufichuliwa kwa Credentials katika Linux Kernel ptrace Path (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [TXT ya advisory ya Qualys](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

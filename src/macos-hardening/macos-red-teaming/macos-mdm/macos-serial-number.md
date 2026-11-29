@@ -32,7 +32,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 ```
 Chukulia nambari ya seriali kama kitambulishi, si authenticator: thibitisha kifaa kupitia mchakato husika wa Apple au MDM wa inventory kabla ya kufanya maamuzi kuhusu enrollment au umiliki.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [MacRumors - Apple inaanza mabadiliko kuelekea nambari za seriali zilizobahatishwa](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Tafuta jina la modeli na nambari ya seriali ya Mac yako](https://support.apple.com/en-us/102767)

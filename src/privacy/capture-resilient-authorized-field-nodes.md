@@ -237,7 +237,7 @@ Vigezo vya kupita: hakuna personal accounts/workstation keys; hakuna cross-engag
 6. Ondoa venue NAC/DHCP reservations, broker routes, DNS, cloud roles, alert rules na temporary contacts.
 7. Andika detection iliyozingatiwa, telemetry iliyokosekana, time to quarantine na kila artifact ambayo capture ilifichua.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

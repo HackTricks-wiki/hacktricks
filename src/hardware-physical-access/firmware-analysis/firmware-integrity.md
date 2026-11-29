@@ -134,7 +134,7 @@ Tumia hili ili:
 - Kujaribu payload ndogo kabla ya kuziandika kwenye flash
 - Kurejesha function pointers, strings, na descriptor tables kwa usalama
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Pwnd Blaster: Kudukua PC yako kwa kutumia spika yako bila kuigusa hata mara moja](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

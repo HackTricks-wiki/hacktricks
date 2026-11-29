@@ -58,7 +58,7 @@ Usambazaji wa payload unaweza kutumia faili zinazoonekana halali, kama picha za 
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kamusi ya NIST CSRC - Steganografia](https://csrc.nist.gov/glossary/term/steganography)
 

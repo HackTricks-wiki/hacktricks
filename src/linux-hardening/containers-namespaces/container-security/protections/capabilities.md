@@ -426,7 +426,7 @@ Kwa Kubernetes, jambo muhimu ni kwamba API haifafanui seti moja ya capabilities 
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [capabilities(7) - Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - Usanidi wa container ya Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

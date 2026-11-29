@@ -203,7 +203,7 @@ Tabia hii hutegemea toleo na mpangilio wa backup. Ijaribu kwenye build lengwa, n
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft yagundua udhaifu mpya wa macOS, Shrootless, unaoweza kukwepa System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 - [2] [Uchambuzi wa Kiufundi: CVE-2022-22583 - Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html)

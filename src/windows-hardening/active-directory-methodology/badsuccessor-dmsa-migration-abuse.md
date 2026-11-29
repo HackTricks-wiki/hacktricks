@@ -101,7 +101,7 @@ Kulinganisha `4662` (marekebisho ya attribute), `4741` (uundaji wa akaunti ya ko
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [BadSuccessor: Kutumia dMSA vibaya ili Kuongeza Haki katika Active Directory – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – Akaunti Nzuri Zinapokuwa Mbaya: Kutumia vibaya Delegated Managed Service Accounts](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

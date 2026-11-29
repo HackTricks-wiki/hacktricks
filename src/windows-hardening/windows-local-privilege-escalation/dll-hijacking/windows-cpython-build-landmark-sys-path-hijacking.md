@@ -84,7 +84,7 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 ```
 Marekebisho ya upstream yanaondoa fallback ya `VPATH\Modules\Setup.local` na kufanya `pybuilddir.txt` kuwa kiashiria pekee cha build-tree. Pendelea build iliyorekebishwa au installation ya kila mtumiaji inayosimamiwa na current Python install manager. Pale ambapo upgrading haiwezekani kwa muda, linda ancestor iliyotatuliwa na uunde `Modules` mapema kwa ACLs zenye vizuizi; faili za `._pth` zinazodhibitiwa au `PYTHONHOME` pia zinaweza kubadilisha discovery, lakini zinahitaji testing ya application compatibility.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Bishop Fox - CVE-2026-12003: Search-Path Hijacking na Local Privilege Escalation katika Windows CPython](https://bishopfox.com/blog/python-software-foundation-python-3-11-0a3-to-3-15-0b2)
 - [2] [CPython issue #151544 - In-tree search paths zinaweza kuwezeshwa bila kurekebisha install directory](https://github.com/python/cpython/issues/151544)

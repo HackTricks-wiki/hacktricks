@@ -35,7 +35,7 @@ Thibitisha kuwa lengwa pia lina sifa hizi.<sup>[[1]](#references)[[2]](#referenc
 - hutenganisha uzalishaji na mazingira yasiyo ya uzalishaji kwa kutumia keys/channels tofauti au data ya sera ya toleo iliyothibitishwa; na
 - husakinisha faili iliyo wazi ambayo tayari imethibitishwa (au handle/object isiyoweza kubadilika iliyo sawa) badala ya kutafuta tena njia ileile ya faili.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Utekelezaji rejea wa ElectronSafeUpdater wa Doyensec](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Kubuni Utaratibu Salama wa Kusasisha Electron Kiotomatiki](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

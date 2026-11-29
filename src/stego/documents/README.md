@@ -54,7 +54,7 @@ Kisha kagua:
 - `word/_rels/` kwa external relationships
 - media zilizopachikwa katika `word/media/`
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Mwongozo wa Poppler pdfdetach](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [Nyaraka za qpdf - mode ya QDF na object streams](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

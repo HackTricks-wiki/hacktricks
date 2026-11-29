@@ -58,7 +58,7 @@ Secure Desktop accessibility registry propagation LPE (RegPwn):
 secure-desktop-accessibility-registry-propagation-regpwn.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kupita Ulinzi wa Administrator kwa Kutumia Vibaya UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [Uchambuzi wa Kina wa GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)

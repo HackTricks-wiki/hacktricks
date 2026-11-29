@@ -105,7 +105,7 @@ Kwa msimbo wa driver, tumia kanuni hizi:<sup>[[3]](#references)[[4]](#references
 - Epuka madarasa ya `File*BypassAccessCheck` kwa operesheni zinazoendeshwa na mtumiaji. Ikiwa msimbo wa ndani unayahitaji kweli, zuia njia hiyo kwa uamuzi wa uidhinishaji usiotegemea flags za ufikiaji zinazodhibitiwa na mtumiaji.
 - Weka mifumo iliyoathiriwa kwenye patch. Sehemu iliyo hatarini ni muhimu wakati Virtual Machine Platform inapopakia `storvsp.sys`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

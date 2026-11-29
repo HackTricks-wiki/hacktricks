@@ -632,7 +632,7 @@ wine exe2bat.exe nc.exe nc.txt
 
 Kisha nakili-na-kubandika maandishi kwenye windows-shell, na faili inayoitwa nc.exe itaundwa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuhamisha faili hadi Windows](https://chryzsh.gitbooks.io/pentestbook/content/transfering_files_to_windows.html)
 - [2] [Google Public DNS - DNS-over-HTTPS (DoH)](https://developers.google.com/speed/public-dns/docs/doh)

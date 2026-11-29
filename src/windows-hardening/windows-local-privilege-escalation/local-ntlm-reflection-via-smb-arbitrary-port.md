@@ -94,7 +94,7 @@ Typical tooling kutoka kwenye public writeup:<sup>[[1]](#references)</sup>
 - Kagua coercion opportunities kama triggers za **EFSRPC / PetitPotam-style**<sup>[[1]](#references)</sup>
 - Tekeleza SMB signing inapowezekana; Synacktiv inabainisha kwamba hii ilizuia relay yao kwenye Windows 11 24H2<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

@@ -51,7 +51,7 @@ Ingawa Python application ya Apple ingekataa script file iliyo-quarantine, vulne
 1. Drop **`~$exploit.py`** file yenye arbitrary Python commands.
 2. Run `open --stdin='~$exploit.py' -a Python`. Python application iliyoanzishwa hupokea code iliyodropiwa kupitia standard input na, katika versions zilizo vulnerable, huendesha nje ya sandbox ya Word kwa sababu LaunchServices huiunda chini ya `launchd`.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Escaping the Sandbox – Microsoft Office kwenye macOS](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [Office Drama kwenye macOS](https://objective-see.org/blog/blog_0x4B.html)

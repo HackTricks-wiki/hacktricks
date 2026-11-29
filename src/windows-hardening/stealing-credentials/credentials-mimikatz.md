@@ -235,7 +235,7 @@ Mfuatano wa PRT pekee hautoshi kwa sababu Microsoft Entra huhitaji uthibitisho w
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Zana za The Hacker – modules za Mimikatz](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB na Entra ID: Kutana na mtiririko wako mpya wa cache](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)
