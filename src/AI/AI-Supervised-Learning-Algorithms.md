@@ -62,6 +62,8 @@ y = w1*x1 + w2*x2 + ... + wn*xn + b
 > [!TIP]
 > *サイバーセキュリティにおけるユースケース:* Linear regression 自体は、主要な security タスク（多くの場合 classification）ではあまり一般的ではありませんが、数値的な結果の予測に利用できます。例えば、過去のデータに基づいて、**ネットワークトラフィックの量を予測**したり、**一定期間内の攻撃数を推定**したりするために linear regression を使用できます。また、特定のシステムメトリクスを基に、リスクスコアや攻撃が検知されるまでの予想時間を予測することも可能です。実際には、侵入や malware の検知には classification アルゴリズム（logistic regression や trees など）がより頻繁に使用されますが、linear regression は基盤として機能し、regression 指向の分析に役立ちます。
 
+<div><span class="translation-source-anchor" id="線形回帰の主な特徴"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-linear-regression"></span>**Linear Regression の主な特徴:**
 
 -   **問題の種類:** Regression（連続値の予測）。出力に threshold を適用しない限り、直接的な classification には適していません。
@@ -165,9 +167,13 @@ Where:
 > [!TIP]
 > *サイバーセキュリティにおけるユースケース:* 多くのセキュリティ上の問題は本質的にyes/noの判断であるため、logistic regressionは広く使用されています。たとえば、侵入検知システムでは、ネットワーク接続の特徴量に基づいて、その接続が攻撃であるかどうかを判断するためにlogistic regressionを使用できます。phishing detectionでは、Webサイトの特徴（URLの長さ、「@」記号の有無など）を組み合わせて、phishingである確率を算出できます。初期世代のspam filterで使用されており、現在でも多くのclassificationタスクにおける強力なベースラインです。
 
+<div><span class="translation-source-anchor" id="二値分類以外のロジスティック回帰"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>非binary classificationのためのLogistic Regression
 
 Logistic regressionはbinary classification向けに設計されていますが、**one-vs-rest**（OvR）や**softmax regression**などの手法を使用してmulti-class問題に対応させることもできます。OvRでは、各classに対して個別のlogistic regressionモデルを学習させ、そのclassをpositive class、それ以外をすべてnegative classとして扱います。予測確率が最も高いclassが最終的なpredictionとして選択されます。Softmax regressionは、出力layerにsoftmax関数を適用することでlogistic regressionを複数classに一般化し、すべてのclassに対する確率分布を生成します。
+
+<div><span class="translation-source-anchor" id="ロジスティック回帰の主な特徴"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Logistic Regressionの主な特徴:**
 
@@ -531,6 +537,8 @@ SVM は、高次元の feature space（text data や malware opcode sequence な
 
 ただし、SVM は非常に大規模な dataset には容易に scale できません（training の計算量は sample 数に対して super-linear であり、多数の support vector を保存する必要があるため memory 使用量も大きくなる可能性があります）。実際には、数百万件の record を扱う network intrusion detection のようなタスクでは、慎重な subsampling や approximate method を使用しない限り、SVM は遅すぎる可能性があります。
 
+<div><span class="translation-source-anchor" id="svmの主な特徴"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-svm"></span>**SVM の主な特性：**
 
 -   **問題の種類：** Classification（one-vs-one/one-vs-rest による binary または multiclass）および regression variant。明確な margin separation がある binary classification でよく使用されます。
@@ -644,6 +652,8 @@ SVM modelは、同じタスクに対する logistic regression と比較でき�
 
 </details>
 
+<div><span class="translation-source-anchor" id="ロジスティック回帰とsvmの違い"></span></div>
+
 #### <span class="translation-source-anchor" id="differences-between-logistic-regression-and-svm"></span>Logistic Regression と SVM の違い
 
 | Aspect | **Logistic Regression** | **Support Vector Machines** |
@@ -685,6 +695,8 @@ Where:
 
 この例から分かるように、Naive Bayes classifier は非常に単純で高速ですが、特徴が独立していると仮定します。これは実世界のデータでは必ずしも当てはまりません。
 
+
+<div><span class="translation-source-anchor" id="naive-bayes-分類器の種類"></span></div>
 
 #### <span class="translation-source-anchor" id="types-of-naive-bayes-classifiers"></span>Naive Bayes Classifiers の種類
 
@@ -795,6 +807,8 @@ K-NN には *明示的な training が不要* です。「training」phase で�
 
 *サイバーセキュリティにおけるユースケース:* k-NN は anomaly detection に適用されています。たとえば、intrusion detection system は、ある network event の nearest neighbors（過去の event）の大半が malicious だった場合、その network event を malicious と label できます。Normal traffic が cluster を形成し、attack が outlier である場合、k-NN approach（k=1 または小さい k）は、実質的に **nearest-neighbor anomaly detection** となります。また、k-NN は binary feature vector による malware family の分類にも使用されています。新しい file は、feature space 内で既知のその malware family の instance に非常に近い場合、その malware family として分類されます。実際には、k-NN はより scalable な algorithm ほど一般的ではありませんが、conceptually straightforward であり、baseline として、または小規模な problem に使用されることがあります。
 
+<div><span class="translation-source-anchor" id="k-nnの主な特性"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-k-nn"></span>**k-NN の主な特性:**
 
 -   **Problem の種類:** Classification（regression の variant も存在します）。これは *lazy learning* method であり、明示的な model fitting は行いません。
@@ -882,6 +896,8 @@ ROC AUC:   0.837
 k-NN modelは、training setのsubset内にある最も近い5つのconnectionを調べることで、connectionを分類します。たとえば、そのneighborのうち4つがattack（anomaly）で、1つがnormalの場合、新しいconnectionはattackとして分類されます。performanceは妥当な場合もありますが、同じdataに対して十分にtuningされたRandom ForestやSVMほど高くないことがよくあります。ただし、k-NNはclass distributionが非常に不規則で複雑な場合に、memory-based lookupとして機能し、力を発揮することがあります。cybersecurityでは、k-NN（k=1または小さいk）を、既知のattack patternを例によって検出するため、またはより複雑なsystemのcomponent（例：clusteringを行い、その後cluster membershipに基づいて分類する）として利用できます。
 </details>
 
+<div><span class="translation-source-anchor" id="gradient-boosting-machines-例-xgboost"></span></div>
+
 ### <span class="translation-source-anchor" id="gradient-boosting-machines-eg-xgboost"></span>Gradient Boosting Machines（例：XGBoost）
 
 Gradient Boosting Machinesは、structured data向けの最も強力なalgorithmの一つです。**gradient boosting**とは、weak learner（多くの場合decision tree）のensembleを逐次的に構築するtechniqueを指します。各new modelは、以前のensembleのerrorsを修正します。treeをparallelに構築して平均するbagging（Random Forests）とは異なり、boostingはtreeを*one by one*で構築し、それぞれがprevious treeによって誤ってpredictionされたinstanceに、より重点を置きます。<sup>[[11]](#references)</sup>
@@ -967,6 +983,8 @@ ROC AUC:   0.990
 この gradient boosting model は、この phishing dataset で非常に高い accuracy と AUC を達成する可能性が高いです（このようなデータでは、適切な tuning により 95% を超える accuracy を達成できることが多く、文献でも確認されています。これは、GBDTs が *"the state of the art model for tabular dataset"* と見なされる理由を示しています。複雑なパターンを捉えることで、より単純なアルゴリズムを上回ることが多いためです。<sup>[[11]](#references)</sup> cybersecurity の文脈では、見逃しを減らしながら、より多くの phishing sites や attacks を検出できる可能性があります。もちろん、overfitting には注意が必要です。このような model を deployment 向けに開発する際は、通常、cross-validation などの techniques を使用し、validation set での performance を監視します。
 
 </details>
+
+<div><span class="translation-source-anchor" id="モデルの組み合わせ-アンサンブル学習とスタッキング"></span></div>
 
 ### <span class="translation-source-anchor" id="combining-models-ensemble-learning-and-stacking"></span>Models の組み合わせ: Ensemble Learning と Stacking
 
