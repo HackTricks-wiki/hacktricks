@@ -130,7 +130,7 @@ exiftool -a -u -g1 ./original/photo.jpg
 
 # Write a new JPEG while retaining color-profile/color-space information
 exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags \
--o ./clean/photo.jpg ./original/photo.jpg
+  -o ./clean/photo.jpg ./original/photo.jpg
 
 # Re-inspect the output
 exiftool -a -u -g1 ./clean/photo.jpg
@@ -148,7 +148,7 @@ exiftool -a -u -g1 ./clean/report.pdf
 pdfinfo ./clean/report.pdf
 ```
 5. 在渲染后的输出中搜索名称、路径、电子邮件地址和修订文本。栅格化可以移除活动结构，但会损害可访问性和搜索功能，并不会移除可见内容或写作风格。
-6. 对最终制品进行哈希处理，并且仅通过 publication compartment 传输该副本。
+6. 对最终制品进行哈希处理，并且**仅通过 publication compartment 传输该副本**。
 
 ## Privacy Pass：面向服务设计者的匿名授权
 
