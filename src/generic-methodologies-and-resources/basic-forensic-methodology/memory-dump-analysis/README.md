@@ -4,7 +4,7 @@
 
 ## Başlangıç
 
-pcap içinde **malware** aramaya başlayın. [**Malware Analizi**](../malware-analysis.md) bölümünde belirtilen **tools** araçlarını kullanın.
+PCAP içinde **kötü amaçlı yazılım** **aramaya** başlayın. [**Malware Analizi**](../malware-analysis.md) bölümünde belirtilen **araçları** kullanın.
 
 ## [Volatility](volatility-cheatsheet.md)
 
@@ -24,13 +24,13 @@ Visual Studio yüklüyse bu dosyayı açarak işlem adı, mimari, exception ayr�
 
 Ayrıca exception'ı inceleyebilir ve modülün disassembly görünümünü görüntüleyebilirsiniz.<sup>[[4]](#references)</sup>
 
-![Visual Studio minidump Actions panel with options to debug natively and set symbol paths](<../../../images/image (142).png>)
+![Visual Studio mini döküm Eylemler panelinde yerel hata ayıklama ve sembol yollarını ayarlama seçenekleri](<../../../images/image (142).png>)
 
-![Visual Studio disassembly of instructions from the minidump exception](<../../../images/image (610).png>)
+![Visual Studio’da mini dökümdeki özel duruma ait makine komutlarının çözümleme görünümü](<../../../images/image (610).png>)
 
 Her hâlükârda Visual Studio, dökümü derinlemesine analiz etmek için en iyi araç değildir.
 
-Dökümü derinlemesine incelemek için **IDA** veya **Radare** kullanarak **açmalısınız**.
+Dökümü **derinlemesine** incelemek için **IDA** veya **Radare** kullanarak **açmalısınız**.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
