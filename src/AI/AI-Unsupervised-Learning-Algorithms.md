@@ -8,7 +8,7 @@ Denetimsiz öğrenme, modelin etiketlenmiş yanıtlar içermeyen veriler üzerin
 Denetimsiz öğrenme genellikle clustering, boyut azaltma ve anomaly detection gibi görevlerde kullanılır. Verilerdeki gizli örüntülerin keşfedilmesine, benzer öğelerin birlikte gruplanmasına veya temel özellikleri korunurken verilerin karmaşıklığının azaltılmasına yardımcı olabilir.
 
 
-### K-Means Clustering
+### <span class="translation-source-anchor" id="k-means-clustering"></span>K-Ortalamalar kümelemesi
 
 K-Means, verileri her noktayı en yakın küme ortalamasına atayarak K kümeye ayıran, merkez tabanlı bir clustering algoritmasıdır. Algoritma şu şekilde çalışır:
 1. **Başlatma**: Genellikle rastgele olarak veya k-means++ gibi daha akıllı yöntemlerle K başlangıç küme merkezi (centroid) seçilir.
@@ -30,9 +30,17 @@ Küme sayısı (K), algoritma çalıştırılmadan önce tanımlanması gereken 
 K-Means, **kümelerin küresel ve eşit boyutlu** olduğunu varsayar; bu durum tüm veri kümeleri için geçerli olmayabilir. Centroid'lerin başlangıçtaki konumlandırılmasına duyarlıdır ve local minima'ya yakınsayabilir. Ayrıca K-Means, yoğunlukları değişen veya küresel olmayan şekillere ve farklı ölçeklere sahip feature'lar içeren veri kümeleri için uygun değildir. Tüm feature'ların mesafe hesaplamalarına eşit katkıda bulunmasını sağlamak için normalization veya standardization gibi preprocessing adımları gerekli olabilir.
 
 <details>
-<summary>Örnek -- Ağ Olaylarını Clustering ile Gruplama
+<summary>Örnek – Ağ olaylarının kümelenmesi
 </summary>
 Aşağıda ağ trafiği verilerini simüle ediyor ve bunları clustering için K-Means kullanıyoruz. Bağlantı süresi ve byte sayısı gibi feature'lara sahip olaylarımız olduğunu varsayalım. "Normal" trafiğe ait 3 küme ve bir saldırı örüntüsünü temsil eden 1 küçük küme oluşturuyoruz. Ardından bunları birbirinden ayırıp ayıramadığını görmek için K-Means'i çalıştırıyoruz.
+
+<div>
+<span class="translation-source-anchor" id="simulate-synthetic-network-traffic-data-eg-duration-bytes"></span>
+<span class="translation-source-anchor" id="three-normal-clusters-and-one-small-attack-cluster"></span>
+<span class="translation-source-anchor" id="run-k-means-clustering-into-4-clusters-we-expect-it-to-find-the-4-groups"></span>
+<span class="translation-source-anchor" id="analyze-resulting-clusters"></span>
+</div>
+
 ```python
 import numpy as np
 from sklearn.cluster import KMeans
@@ -56,12 +64,13 @@ print(f"Cluster labels: {clusters}")
 print(f"Cluster sizes: {counts}")
 print("Cluster centers (duration, bytes):")
 for idx, center in enumerate(kmeans.cluster_centers_):
-print(f"  Cluster {idx}: {center}")
+    print(f"  Cluster {idx}: {center}")
 ```
+
 Bu örnekte K-Means 4 küme bulmalıdır. Küçük saldırı kümesi (alışılmadık derecede yüksek ~200 süresine sahip) normal kümelerden uzaklığı göz önüne alındığında ideal olarak kendi kümesini oluşturacaktır. Sonuçları yorumlamak için küme boyutlarını ve merkezlerini yazdırıyoruz. Gerçek bir senaryoda, az sayıda noktaya sahip küme potansiyel anomaliler olarak etiketlenebilir veya üyeleri malicious activity açısından incelenebilir.
 </details>
 
-### Hierarchical Clustering
+### <span class="translation-source-anchor" id="hierarchical-clustering"></span>Hiyerarşik kümeleme
 
 Hierarchical clustering, aşağıdan yukarıya (agglomerative) veya yukarıdan aşağıya (divisive) bir yaklaşım kullanarak bir küme hiyerarşisi oluşturur:
 
@@ -75,15 +84,16 @@ Hierarchical clustering, farklı ayrıntı düzeylerinde kümeler arasındaki il
 > [!TIP]
 > *Siber güvenlikte kullanım alanları:* Hierarchical clustering, ilişkileri tespit etmek için event'leri veya entity'leri bir ağaç yapısında düzenleyebilir. Örneğin malware analizinde agglomerative clustering, sample'ları davranışsal benzerliklerine göre gruplandırarak malware family'leri ve variant'ları arasındaki hiyerarşiyi ortaya çıkarabilir. Network security'de IP traffic flow'ları cluster'lamak ve traffic'in alt gruplarını (ör. önce protocol'e, ardından behavior'a göre) görmek için dendrogram kullanılabilir. K'yi başlangıçta seçmeniz gerekmediğinden, attack category'lerinin sayısının bilinmediği yeni verileri keşfederken kullanışlıdır.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations"></span>Varsayımlar ve sınırlamalar
 
 Hierarchical clustering belirli bir küme şeklini varsaymaz ve iç içe kümeleri yakalayabilir. Taxonomy'yi veya gruplar arasındaki ilişkileri keşfetmek için kullanışlıdır (ör. malware'ı family alt gruplarına göre gruplandırmak). Deterministic'tir (random initialization sorunları yoktur). Önemli bir avantajı, tüm ölçeklerde verilerin kümeleme yapısı hakkında içgörü sağlayan dendrogramdır – security analyst'ler anlamlı kümeleri belirlemek için uygun cutoff seviyesine karar verebilir. Ancak hesaplama açısından maliyetlidir (naive implementation'larda genellikle $O(n^2)$ zaman veya daha kötüsü) ve çok büyük dataset'ler için uygun değildir. Ayrıca greedy bir prosedürdür – bir merge veya split işlemi yapıldıktan sonra geri alınamaz; bu da erken bir hata gerçekleşirse suboptimal kümelere yol açabilir. Outlier'lar bazı linkage stratejilerini de etkileyebilir (single-link, kümelerin outlier'lar üzerinden birbirine bağlandığı “chaining” etkisine neden olabilir).
 
 <details>
-<summary>Example -- Events'in Agglomerative Clustering'i
+<summary>Örnek – Olayların birleştirici kümelenmesi
 </summary>
 
 K-Means örneğindeki sentetik verileri (3 normal küme + 1 attack cluster) yeniden kullanacak ve agglomerative clustering uygulayacağız. Ardından dendrogram ve küme label'larının nasıl elde edileceğini göstereceğiz.
+
 ```python
 from sklearn.cluster import AgglomerativeClustering
 from scipy.cluster.hierarchy import linkage, dendrogram
@@ -103,7 +113,7 @@ print(f"Cluster sizes for 3 clusters: {np.bincount(clusters_3)}")
 ```
 </details>
 
-### DBSCAN (Density-Based Spatial Clustering of Applications with Noise)
+### <span class="translation-source-anchor" id="dbscan-density-based-spatial-clustering-of-applications-with-noise"></span>DBSCAN (Gürültü içeren verilerde yoğunluk tabanlı uzamsal kümeleme)
 
 DBSCAN, birbirine yakın noktaları birlikte gruplayan ve düşük yoğunluklu bölgelerdeki noktaları outlier olarak işaretleyen density-based bir clustering algorithm'dır. Farklı yoğunluklara ve spherical olmayan şekillere sahip dataset'ler için özellikle kullanışlıdır.
 
@@ -128,8 +138,15 @@ Clustering, ziyaret edilmemiş bir core point seçilerek ve bunun yeni bir clust
 **Sınırlamalar**: DBSCAN'in performansı uygun ε ve MinPts değerlerinin seçilmesine bağlıdır. Farklı density'lere sahip datalarda zorlanabilir; tek bir ε hem yoğun hem de seyrek cluster'lara uyum sağlayamaz. ε çok küçükse çoğu noktayı noise olarak etiketler; çok büyükse cluster'lar hatalı şekilde birleşebilir. Ayrıca DBSCAN, çok büyük dataset'lerde verimsiz olabilir (naive durumda $O(n^2)$; ancak spatial indexing yardımcı olabilir). High-dimensional feature space'lerde “ε içindeki mesafe” kavramı daha az anlamlı hale gelebilir (curse of dimensionality) ve DBSCAN'in dikkatli parameter tuning'e ihtiyacı olabilir veya sezgisel cluster'ları bulamayabilir. Bunlara rağmen HDBSCAN gibi extension'lar bazı sorunları (varying density gibi) ele alır.
 
 <details>
-<summary>Örnek -- Noise ile Clustering
+<summary>Örnek – Gürültülü verilerin kümelenmesi
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="generate-synthetic-data-2-normal-clusters-and-5-outlier-points"></span>
+<span class="translation-source-anchor" id="run-dbscan-with-chosen-eps-and-minpts"></span>
+<span class="translation-source-anchor" id="analyze-clusters-and-noise"></span>
+</div>
+
 ```python
 from sklearn.cluster import DBSCAN
 
@@ -151,11 +168,12 @@ num_noise = np.sum(labels == -1)
 print(f"DBSCAN found {num_clusters} clusters and {num_noise} noise points")
 print("Cluster labels for first 10 points:", labels[:10])
 ```
+
 Bu snippet'te `eps` ve `min_samples` değerlerini veri ölçeğimize uyacak şekilde ayarladık (feature birimlerinde 15.0 ve bir cluster oluşturmak için 5 nokta gerekecek şekilde). DBSCAN 2 cluster (normal traffic cluster'ları) bulmalı ve enjekte edilen 5 outlier'ı noise olarak işaretlemelidir. Bunu doğrulamak için cluster sayısını ve noise noktalarının sayısını output olarak veriyoruz. Gerçek bir ortamda, kararlı clustering sonuçları bulmak için ε (ε değerini seçmek üzere k-distance graph heuristic kullanılarak) ve MinPts (genellikle pratik bir kural olarak data dimensionality + 1 civarında ayarlanır) üzerinde iterasyon yapılabilir. Noise'u açıkça label'lama yeteneği, olası attack data'sını daha ileri analiz için ayırmaya yardımcı olur.
 
 </details>
 
-### Principal Component Analysis (PCA)
+### <span class="translation-source-anchor" id="principal-component-analysis-pca"></span>Temel bileşen analizi (PCA)
 
 PCA, datadaki maksimum varyansı yakalayan yeni bir orthogonal axis (principal component) kümesi bulan bir **dimensionality reduction** tekniğidir. Basitçe ifade etmek gerekirse PCA, datayı yeni bir coordinate system'e rotate eder ve project eder; böylece ilk principal component (PC1) mümkün olan en büyük varyansı, ikinci PC (PC2) PC1'e orthogonal olan en büyük varyansı açıklar ve bu şekilde devam eder. Matematiksel olarak PCA, datanın covariance matrix'inin eigenvector'larını hesaplar; bu eigenvector'lar principal component direction'larını, karşılık gelen eigenvalue'lar ise açıklanan varyans miktarını gösterir. Genellikle feature extraction, visualization ve noise reduction için kullanılır.
 
@@ -169,7 +187,7 @@ PCA, maksimum varyans yönleri olan datanın principal component'lerini tanımla
 5. **Transform Data**: Seçilen principal component'leri kullanarak original datayı yeni feature space üzerine project edin.
 PCA, data visualization, noise reduction ve diğer machine learning algorithm'leri için preprocessing step olarak yaygın şekilde kullanılır. Temel yapısını korurken datanın dimensionality'sini azaltmaya yardımcı olur.
 
-#### Eigenvalues and Eigenvectors
+#### <span class="translation-source-anchor" id="eigenvalues-and-eigenvectors"></span>Özdeğerler ve özvektörler
 
 Bir eigenvalue, karşılık gelen eigenvector tarafından yakalanan varyans miktarını gösteren bir scalar'dır. Bir eigenvector, datanın en fazla değiştiği feature space içindeki yönü temsil eder.
 
@@ -180,32 +198,33 @@ burada:
 
 Ardından `A * v = [ [1, 2], [2, 1]] * [1, 1] = [3, 3]` olur. Bu değer, eigenvalue λ ile eigenvector v'nin çarpımıdır ve eigenvalue λ = 3 olur.
 
-#### Eigenvalues and Eigenvectors in PCA
+#### <span class="translation-source-anchor" id="eigenvalues-and-eigenvectors-in-pca"></span>PCA’da özdeğerler ve özvektörler
 
 Bunu bir örnekle açıklayalım. 100x100 pixel boyutunda çok sayıda grayscale yüz görseli içeren bir dataset'iniz olduğunu düşünün. Her pixel bir feature olarak kabul edilebilir; bu nedenle image başına 10.000 feature'a (veya image başına 10000 component içeren bir vector'e) sahip olursunuz. Bu dataset'in dimensionality'sini PCA kullanarak azaltmak istiyorsanız şu adımları izlersiniz:
 
 1. **Standardization**: Her feature'ın (pixel'in) mean'ini dataset'ten çıkararak datayı center edin.
 2. **Covariance Matrix**: Feature'ların (pixel'lerin) birlikte nasıl değiştiğini yakalayan standardized datanın covariance matrix'ini hesaplayın.
-- İki variable (bu durumda pixel) arasındaki covariance'ın, birlikte ne kadar değiştiklerini gösterdiğini unutmayın; dolayısıyla buradaki fikir, hangi pixel'lerin linear bir ilişkiyle birlikte artma veya azalma eğiliminde olduğunu bulmaktır.
-- Örneğin pixel 1 ve pixel 2 birlikte artma eğilimindeyse aralarındaki covariance positive olacaktır.
-- Covariance matrix, her entry'nin iki pixel arasındaki covariance'ı temsil ettiği 10,000x10,000 boyutunda bir matrix olacaktır.
+  - İki variable (bu durumda pixel) arasındaki covariance'ın, birlikte ne kadar değiştiklerini gösterdiğini unutmayın; dolayısıyla buradaki fikir, hangi pixel'lerin linear bir ilişkiyle birlikte artma veya azalma eğiliminde olduğunu bulmaktır.
+  - Örneğin pixel 1 ve pixel 2 birlikte artma eğilimindeyse aralarındaki covariance positive olacaktır.
+  - Covariance matrix, her entry'nin iki pixel arasındaki covariance'ı temsil ettiği 10,000x10,000 boyutunda bir matrix olacaktır.
 3. **Solve the The eigenvalue equation**: Çözülecek eigenvalue equation `C * v = λ * v` şeklindedir; burada C covariance matrix, v eigenvector ve λ eigenvalue'dur. Şu method'lar kullanılarak çözülebilir:
-- **Eigenvalue Decomposition**: Eigenvalue ve eigenvector'ları elde etmek için covariance matrix üzerinde eigenvalue decomposition gerçekleştirin.
-- **Singular Value Decomposition (SVD)**: Alternatif olarak data matrix'ini singular value ve vector'lara ayırmak için SVD kullanabilirsiniz; bu işlem de principal component'leri sağlayabilir.
+  - **Eigenvalue Decomposition**: Eigenvalue ve eigenvector'ları elde etmek için covariance matrix üzerinde eigenvalue decomposition gerçekleştirin.
+  - **Singular Value Decomposition (SVD)**: Alternatif olarak data matrix'ini singular value ve vector'lara ayırmak için SVD kullanabilirsiniz; bu işlem de principal component'leri sağlayabilir.
 4. **Select Principal Components**: Eigenvalue'ları azalan sırada sıralayın ve en büyük eigenvalue'lara karşılık gelen ilk K eigenvector'ı seçin. Bu eigenvector'lar datadaki maksimum varyans yönlerini temsil eder.
 
 > [!TIP]
 > *Use cases in cybersecurity:* Security'de PCA'nın yaygın bir kullanımı anomaly detection için feature reduction'dır. Örneğin 40'tan fazla network metric'i (NSL-KDD feature'ları gibi) içeren bir intrusion detection system, visualization için datayı özetlemek veya clustering algorithm'lerine beslemek amacıyla PCA kullanarak birkaç component'e indirgenebilir. Analyst'ler attack'ların normal traffic'ten ayrılıp ayrılmadığını görmek için network traffic'i ilk iki principal component'in space'inde plot edebilir. PCA, detection algorithm'lerini daha robust ve hızlı hale getirmek için redundant feature'ları (correlated olmaları durumunda bytes sent ve bytes received gibi) ortadan kaldırmaya da yardımcı olabilir.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-1"></span>Varsayımlar ve sınırlamalar
 
 PCA, **principal axes of variance'ın anlamlı olduğunu** varsayar; bu bir linear method'dur ve dolayısıyla datadaki linear correlation'ları yakalar. Yalnızca feature covariance'ını kullandığı için unsupervised'dır. PCA'nın avantajları arasında noise reduction (small-variance component'ler çoğu zaman noise'a karşılık gelir) ve feature'ların decorrelation'ı bulunur. Orta derecede yüksek dimensionality için computationally efficient'tir ve diğer algorithm'ler için sıklıkla kullanışlı bir preprocessing step'tir (curse of dimensionality'yi azaltmak için). Bir limitation, PCA'nın linear relationship'lerle sınırlı olmasıdır; karmaşık nonlinear structure'ı yakalayamaz (autoencoder veya t-SNE ise yakalayabilir). Ayrıca PCA component'lerini original feature'lar açısından yorumlamak zor olabilir (bunlar original feature'ların combination'larıdır). Cybersecurity'de dikkatli olunmalıdır: yalnızca low-variance bir feature'da subtle bir değişikliğe neden olan bir attack, top PC'lerde görünmeyebilir (çünkü PCA varyansa öncelik verir; bunun mutlaka “interestingness” anlamına gelmesi gerekmez).
 
 <details>
-<summary>Example -- Reducing Dimensions of Network Data
+<summary>Örnek – Ağ verilerinin boyutunu azaltma
 </summary>
 
 Birden fazla feature'a (ör. duration, bytes, count) sahip network connection log'larına sahip olduğumuzu varsayalım. Sentetik bir 4-dimensional dataset (feature'lar arasında bir miktar correlation ile) oluşturacağız ve visualization veya ileri analiz için PCA kullanarak bunu 2 dimension'a indirgeyeceğiz.
+
 ```python
 from sklearn.decomposition import PCA
 
@@ -225,12 +244,13 @@ print("Original shape:", data_4d.shape, "Reduced shape:", data_2d.shape)
 # We can examine a few transformed points
 print("First 5 data points in PCA space:\n", data_2d[:5])
 ```
+
 Burada daha önceki normal traffic cluster'larını aldık ve her data point'i bytes ve duration ile korelasyon gösteren iki ek feature (packets ve errors) ile genişlettik. Ardından PCA, 4 feature'ı 2 principal component'e sıkıştırmak için kullanılır. Açıklanan variance ratio'yu yazdırırız; bu, örneğin variance'ın >%95'inin 2 component tarafından yakalandığını gösterebilir (yani bilgi kaybı azdır). Çıktı ayrıca data shape'inin (1500, 4)'ten (1500, 2)'ye düştüğünü gösterir. PCA space'teki ilk birkaç point örnek olarak verilir. Uygulamada, cluster'ların ayırt edilip edilemediğini görsel olarak kontrol etmek için data_2d plot edilebilir. Bir anomaly mevcutsa, PCA-space'te ana cluster'dan uzakta bulunan bir point olarak görülebilir. Bu nedenle PCA, karmaşık datayı insan yorumlaması veya diğer algorithm'lere input olarak kullanması için yönetilebilir bir forma indirgemeye yardımcı olur.
 
 </details>
 
 
-### Gaussian Mixture Models (GMM)
+### <span class="translation-source-anchor" id="gaussian-mixture-models-gmm"></span>Gauss karışım modelleri (GMM)
 
 Bir Gaussian Mixture Model, datanın **parametreleri bilinmeyen birkaç Gaussian (normal) distribution'ın karışımından üretildiğini** varsayar. Esasen bu, probabilistic bir clustering modelidir: her point'i K Gaussian component'ten birine soft olarak atamaya çalışır. Her Gaussian component k; bir mean vector'üne (μ_k), covariance matrix'ine (Σ_k) ve ilgili cluster'ın ne kadar yaygın olduğunu gösteren bir mixing weight'e (π_k) sahiptir. “Hard” assignment yapan K-Means'in aksine GMM, her point için her cluster'a ait olma probability'sini verir.
 
@@ -239,17 +259,17 @@ GMM fitting işlemi genellikle Expectation-Maximization (EM) algorithm'ı kullan
 - **Initialization**: Mean'ler, covariance'lar ve mixing coefficient'lar için başlangıç tahminleriyle başlanır (veya başlangıç point'i olarak K-Means sonuçları kullanılır).
 
 - **E-step (Expectation)**: Mevcut parametreler verildiğinde, her point için her cluster'ın responsibility'si hesaplanır: temel olarak `r_nk = P(z_k | x_n)`; burada z_k, x_n point'i için cluster membership'ı gösteren latent variable'dır. Bu işlem, mevcut parametrelere göre her point'in her cluster'a ait olmasının posterior probability'sini hesapladığımız Bayes' theorem kullanılarak yapılır. Responsibility'ler şu şekilde hesaplanır:
-```math
-r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
-```
-burada:
-- \( \pi_k \), k cluster'ı için mixing coefficient'tır (k cluster'ının prior probability'si),
-- \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \), mean'i \( \mu_k \) ve covariance'ı \( \Sigma_k \) olan k dağılımına göre \( x_n \) point'inin Gaussian probability density function'ıdır.
+  ```math
+  r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
+  ```
+  burada:
+  - \( \pi_k \), k cluster'ı için mixing coefficient'tır (k cluster'ının prior probability'si),
+  - \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \), mean'i \( \mu_k \) ve covariance'ı \( \Sigma_k \) olan k dağılımına göre \( x_n \) point'inin Gaussian probability density function'ıdır.
 
 - **M-step (Maximization)**: Parametreler, E-step'te hesaplanan responsibility'ler kullanılarak güncellenir:
-- Her mean μ_k, responsibility'lerin weight olarak kullanıldığı point'lerin weighted average'ı şeklinde güncellenir.
-- Her covariance Σ_k, k cluster'ına atanan point'lerin weighted covariance'ı olarak güncellenir.
-- Mixing coefficient π_k, k cluster'ı için average responsibility olarak güncellenir.
+  - Her mean μ_k, responsibility'lerin weight olarak kullanıldığı point'lerin weighted average'ı şeklinde güncellenir.
+  - Her covariance Σ_k, k cluster'ına atanan point'lerin weighted covariance'ı olarak güncellenir.
+  - Mixing coefficient π_k, k cluster'ı için average responsibility olarak güncellenir.
 
 - Convergence sağlanana kadar **E ve M step'leri tekrarlanır** (parametreler stabilize olur veya likelihood improvement belirli bir threshold'un altına iner).
 
@@ -258,7 +278,7 @@ Sonuç, genel data distribution'ını birlikte modelleyen bir Gaussian distribut
 > [!TIP]
 > *Cybersecurity'deki kullanım alanları:* GMM, normal datanın distribution'ını modelleyerek anomaly detection için kullanılabilir: öğrenilen mixture altında probability'si çok düşük olan her point anomaly olarak işaretlenir. Örneğin, legitimate network traffic feature'ları üzerinde bir GMM train edilebilir; öğrenilen cluster'ların hiçbirine benzemeyen bir attack connection düşük likelihood'a sahip olur. GMM'ler, cluster'ların farklı şekillere sahip olabileceği aktiviteleri cluster'lamak için de kullanılır – örneğin, kullanıcıları behavior profile'larına göre gruplandırmak; her profile'ın feature'ları Gaussian-like olabilir, ancak kendine ait bir variance structure'a sahip olabilir. Başka bir senaryo phishing detection'dır: legitimate email feature'ları bir Gaussian cluster, bilinen phishing'ler başka bir cluster oluşturabilir ve yeni phishing campaign'leri ayrı bir Gaussian olarak veya mevcut mixture'a göre düşük likelihood'lı point'ler şeklinde ortaya çıkabilir.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-2"></span>Varsayımlar ve sınırlamalar
 
 GMM, covariance'ı dahil eden bir K-Means generalization'ıdır; bu nedenle cluster'lar yalnızca spherical değil, ellipsoidal da olabilir. Covariance full olduğunda farklı boyut ve şekillerdeki cluster'ları handle eder. Soft clustering, cluster boundary'lerinin belirsiz olduğu durumlarda avantajlıdır – örneğin cybersecurity'de bir event birden fazla attack type'ın özelliklerine sahip olabilir; GMM bu uncertainty'yi probability'lerle yansıtabilir. GMM ayrıca datanın probabilistic density estimation'ını sağlar; bu, tüm mixture component'leri altında likelihood'ı düşük olan outlier'ları tespit etmek için faydalıdır.
 
@@ -266,8 +286,15 @@ Olumsuz tarafı, GMM'in component sayısı K'nın belirtilmesini gerektirmesidir
 
 
 <details>
-<summary>Example --  Soft Clustering & Anomaly Scores
+<summary>Örnek – Olasılıklı kümeleme ve anomali puanları
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="fit-a-gmm-with-3-components-to-the-normal-traffic-data"></span>
+<span class="translation-source-anchor" id="print-the-learned-gaussian-parameters"></span>
+<span class="translation-source-anchor" id="take-a-sample-attack-like-point-and-evaluate-it"></span>
+</div>
+
 ```python
 from sklearn.mixture import GaussianMixture
 
@@ -286,6 +313,7 @@ log_likelihood = gmm.score_samples(sample_attack)
 print("Cluster membership probabilities for sample attack:", probs)
 print("Log-likelihood of sample attack under GMM:", log_likelihood)
 ```
+
 Bu kodda, normal trafik üzerinde 3 Gaussian ile bir GMM eğitiyoruz (meşru trafiğin 3 profilini bildiğimizi varsayarak). Yazdırılan ortalamalar ve kovaryanslar bu kümeleri tanımlar (örneğin, bir ortalama [50,500] civarında olabilir ve bu da kümelerden birinin merkezine karşılık gelir). Ardından şüpheli bir bağlantıyı [duration=200, bytes=800] test ediyoruz. predict_proba, bu noktanın 3 kümenin her birine ait olma olasılığını verir – [200,800] normal kümelerden uzakta bulunduğu için bu olasılıkların çok düşük veya oldukça çarpık olmasını bekleriz. Genel score_samples (log-likelihood) yazdırılır; çok düşük bir değer, noktanın modele iyi uymadığını gösterir ve bu da bir anomali olarak işaretlenmesini sağlar. Uygulamada, bir noktanın malicious kabul edilemeyecek kadar olasılık dışı olup olmadığına karar vermek için log-likelihood (veya maksimum olasılık) üzerinde bir eşik belirlenebilir. GMM böylece anomaly detection için ilkeli bir yöntem sunar ve ayrıca belirsizliği kabul eden soft clusters üretir.
 </details>
 
@@ -298,17 +326,18 @@ Anomaly detection, bu random tree'lerde her noktanın path length'ini – noktay
 > [!TIP]
 > *Siber güvenlikte kullanım alanları:* Isolation Forest'lar intrusion detection ve fraud detection'da başarıyla kullanılmıştır. Örneğin, çoğunlukla normal davranış içeren network traffic log'ları üzerinde bir Isolation Forest eğitin; forest, sıra dışı traffic için (örneğin daha önce görülmemiş bir port kullanan veya alışılmadık bir packet size pattern'ine sahip bir IP) kısa path'ler üreterek bu trafiği inceleme için işaretler. Labeled attack'ler gerektirmediğinden, bilinmeyen attack türlerini tespit etmek için uygundur. Ayrıca account takeover'ları tespit etmek amacıyla user login data üzerinde de deploy edilebilir (anomalous login time'lar veya location'lar hızlıca izole edilir). Bir kullanım alanında Isolation Forest, system metrics'i izleyerek ve bir metrics kombinasyonu (CPU, network, file changes) historical pattern'lerden çok farklı göründüğünde (kısa isolation path'ler) alert oluşturarak bir enterprise'ı koruyabilir.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-3"></span>Varsayımlar ve sınırlamalar
 
 **Advantages**: Isolation Forest bir distribution assumption gerektirmez; doğrudan isolation'ı hedefler. High-dimensional data ve large dataset'lerde etkilidir (forest oluşturmanın linear complexity'si $O(n\log n)$'dir); çünkü her tree, yalnızca feature'ların bir subset'ini ve split'leri kullanarak noktaları izole eder. Numerical feature'ları iyi ele alma eğilimindedir ve $O(n^2)$ olabilen distance-based method'lardan daha hızlı olabilir. Ayrıca otomatik olarak bir anomaly score sağlar; böylece alert'ler için bir threshold belirleyebilir (veya beklenen anomaly fraction'a göre bir cutoff'ı otomatik olarak belirlemek için contamination parameter'ı kullanabilirsiniz).
 
 **Limitations**: Random yapısı nedeniyle sonuçlar run'lar arasında biraz değişebilir (ancak yeterli sayıda tree ile bu fark önemsizdir). Data'da çok sayıda ilgisiz feature varsa veya anomalies herhangi bir feature'da güçlü biçimde farklılaşmıyorsa isolation etkili olmayabilir (random split'ler normal noktaları şans eseri izole edebilir – ancak çok sayıda tree'nin average edilmesi bu durumu azaltır). Ayrıca Isolation Forest genellikle anomalies'in küçük bir minority olduğunu varsayar (bu, siber güvenlik senaryolarında genellikle doğrudur).
 
 <details>
-<summary>Example --  Detecting Outliers in Network Logs
+<summary>Örnek – Ağ günlüklerinde aykırı değerleri algılama
 </summary>
 
 Daha önceki test dataset'ini (normal ve bazı attack noktalarını içeren) kullanacağız ve attack'leri ayırıp ayıramadığını görmek için bir Isolation Forest çalıştıracağız. Gösterim amacıyla, data'nın yaklaşık %15'inin anomalous olmasını beklediğimizi varsayacağız.
+
 ```python
 from sklearn.ensemble import IsolationForest
 
@@ -324,13 +353,14 @@ print("Isolation Forest predicted labels (first 20):", preds[:20])
 print("Number of anomalies detected:", np.sum(preds == -1))
 print("Example anomaly scores (lower means more anomalous):", anomaly_scores[:5])
 ```
-Bu kodda, `IsolationForest` öğesini 100 ağaçla başlatıyor ve `contamination=0.15` olarak ayarlıyoruz (yani yaklaşık %15 anomaly bekliyoruz; model, noktaların yaklaşık %15'inin işaretlenmesi için skor eşiğini belirleyecek). Modeli, normal ve attack noktalarının bir karışımını içeren `X_test_if` üzerinde eğitiyoruz (not: normalde training data üzerinde eğitir ve ardından yeni veriler üzerinde `predict` kullanırdınız; ancak burada sonuçları doğrudan gözlemlemek için örnek olarak aynı veri kümesi üzerinde hem eğitim hem de tahmin yapıyoruz).
 
-Çıktı, ilk 20 nokta için tahmin edilen etiketleri gösterir (`-1` anomaly olduğunu belirtir). Ayrıca toplamda kaç anomaly tespit edildiğini ve bazı örnek anomaly skorlarını yazdırıyoruz. `contamination` %15 olarak ayarlandığından yaklaşık 120 noktanın 18'inin `-1` olarak etiketlenmesini bekleriz. 20 attack örneğimiz gerçekten en aykırı örneklerse bunların çoğu `-1` tahminleri arasında görünmelidir. Anomaly skoru (Isolation Forest'ın decision function değeri) normal noktalar için daha yüksek, anomaly noktaları içinse daha düşük (daha negatif) olur; ayrımı görmek için birkaç değeri yazdırıyoruz. Uygulamada, en aykırı noktaları görmek ve bunları incelemek için veriler skorlarına göre sıralanabilir. Isolation Forest böylece büyük ve labelsız security verilerini taramak ve en düzensiz örnekleri insan analizi veya daha ileri otomatik inceleme için seçmek üzere verimli bir yöntem sunar.
+Bu kodda, `IsolationForest` öğesini 100 ağaçla başlatıyor ve `contamination=0.15` olarak ayarlıyoruz (yani yaklaşık %15 anomaly bekliyoruz; model, noktaların yaklaşık %15'inin işaretlenmesi için skor eşiğini belirleyecek). Modeli, normal ve attack noktalarının bir karışımını içeren `X_test_if` üzerinde eğitiyoruz (not: normalde training data üzerinde eğitir ve ardından yeni veriler üzerinde predict kullanırdınız; ancak burada sonuçları doğrudan gözlemlemek için örnek olarak aynı veri kümesi üzerinde hem eğitim hem de tahmin yapıyoruz).
+
+Çıktı, ilk 20 nokta için tahmin edilen etiketleri gösterir (-1 anomaly olduğunu belirtir). Ayrıca toplamda kaç anomaly tespit edildiğini ve bazı örnek anomaly skorlarını yazdırıyoruz. contamination %15 olarak ayarlandığından yaklaşık 120 noktanın 18'inin -1 olarak etiketlenmesini bekleriz. 20 attack örneğimiz gerçekten en aykırı örneklerse bunların çoğu -1 tahminleri arasında görünmelidir. Anomaly skoru (Isolation Forest'ın decision function değeri) normal noktalar için daha yüksek, anomaly noktaları içinse daha düşük (daha negatif) olur; ayrımı görmek için birkaç değeri yazdırıyoruz. Uygulamada, en aykırı noktaları görmek ve bunları incelemek için veriler skorlarına göre sıralanabilir. Isolation Forest böylece büyük ve labelsız security verilerini taramak ve en düzensiz örnekleri insan analizi veya daha ileri otomatik inceleme için seçmek üzere verimli bir yöntem sunar.
 </details>
 
 
-### t-SNE (t-Distributed Stochastic Neighbor Embedding)
+### <span class="translation-source-anchor" id="t-sne-t-distributed-stochastic-neighbor-embedding"></span>t-SNE (t dağılımlı stokastik komşu gömme)
 
 **t-SNE**, yüksek boyutlu verileri 2 veya 3 boyutta görselleştirmek için özel olarak tasarlanmış doğrusal olmayan bir boyut indirgeme tekniğidir. Veri noktaları arasındaki benzerlikleri ortak olasılık dağılımlarına dönüştürür ve düşük boyutlu projeksiyonda yerel komşulukların yapısını korumaya çalışır. Daha basit ifadeyle t-SNE, (örneğin) 2D'de noktaları, orijinal uzayda benzer olan noktalar birbirine yakın, farklı olan noktalar ise yüksek olasılıkla birbirinden uzak olacak şekilde yerleştirir.
 
@@ -352,10 +382,11 @@ t-SNE, pattern'lerin görsel olarak keşfedilmesi için oldukça iyidir. Diğer 
 Ancak t-SNE hesaplama açısından daha ağırdır (yaklaşık $O(n^2)$); bu nedenle çok büyük veri kümelerinde sampling gerekebilir. Ayrıca çıktıyı etkileyebilen hyperparameter'lara (perplexity, learning rate, iterations) sahiptir; örneğin farklı perplexity değerleri, farklı ölçeklerdeki cluster'ları ortaya çıkarabilir. t-SNE plot'ları bazen yanlış yorumlanabilir; haritadaki mesafeler global ölçekte doğrudan anlamlı değildir (yerel komşuluğa odaklanır ve bazen cluster'lar yapay olarak birbirinden çok iyi ayrılmış görünebilir). Ayrıca t-SNE esas olarak görselleştirme içindir; yeni veri noktalarını yeniden hesaplama yapmadan project etmek için basit bir yöntem sunmaz ve predictive modeling için preprocessing olarak kullanılmak üzere tasarlanmamıştır (UMAP, daha yüksek hızla bu sorunların bazılarını ele alan bir alternatiftir).
 
 <details>
-<summary>Örnek -- Network Connections Görselleştirme
+<summary>Örnek – Ağ bağlantılarını görselleştirme
 </summary>
 
 Çok feature'lı bir veri kümesini 2D'ye indirgemek için t-SNE kullanacağız. Örnek olarak, önceki 4D verilerini (normal traffic'in 3 doğal cluster'ını içeren) alıp birkaç anomaly noktası ekleyelim. Ardından t-SNE'yi çalıştırıp sonuçları (kavramsal olarak) görselleştireceğiz.
+
 ```python
 # 1 ─────────────────────────────────────────────────────────────────────
 #    Create synthetic 4-D dataset
@@ -385,10 +416,10 @@ data_4d = np.column_stack([base_data, packets, errors])  # (1500, 4)
 
 # Outlier / attack points
 outliers_4d = np.column_stack([
-rng.normal(250, 1, size=5),     # extreme duration
-rng.normal(1000, 1, size=5),    # moderate bytes
-rng.normal(5, 1, size=5),       # very low packets
-rng.normal(25, 1, size=5)       # high errors
+    rng.normal(250, 1, size=5),     # extreme duration
+    rng.normal(1000, 1, size=5),    # moderate bytes
+    rng.normal(5, 1, size=5),       # very low packets
+    rng.normal(25, 1, size=5)       # high errors
 ])
 
 data_viz = np.vstack([data_4d, outliers_4d])             # (1505, 4)
@@ -403,11 +434,11 @@ data_scaled = scaler.fit_transform(data_viz)
 #    Run t-SNE to project 4-D → 2-D
 # ──────────────────────────────────────────────────────────────────────
 tsne = TSNE(
-n_components=2,
-perplexity=30,
-learning_rate='auto',
-init='pca',
-random_state=0
+    n_components=2,
+    perplexity=30,
+    learning_rate='auto',
+    init='pca',
+    random_state=0
 )
 data_2d = tsne.fit_transform(data_scaled)
 print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
@@ -417,18 +448,18 @@ print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
 # ──────────────────────────────────────────────────────────────────────
 plt.figure(figsize=(8, 6))
 plt.scatter(
-data_2d[:-5, 0], data_2d[:-5, 1],
-label="Normal traffic",
-alpha=0.6,
-s=10
+    data_2d[:-5, 0], data_2d[:-5, 1],
+    label="Normal traffic",
+    alpha=0.6,
+    s=10
 )
 plt.scatter(
-data_2d[-5:, 0], data_2d[-5:, 1],
-label="Outliers / attacks",
-alpha=0.9,
-s=40,
-marker="X",
-edgecolor='k'
+    data_2d[-5:, 0], data_2d[-5:, 1],
+    label="Outliers / attacks",
+    alpha=0.9,
+    s=40,
+    marker="X",
+    edgecolor='k'
 )
 
 plt.title("t-SNE Projection of Synthetic Network Traffic")
@@ -438,12 +469,13 @@ plt.legend()
 plt.tight_layout()
 plt.show()
 ```
-Burada önceki 4D normal veri setimizi, birkaç uç aykırı değerle birleştirdik (aykırı değerlerin bir özelliği (“duration”) olağandışı bir paterni simüle etmek için çok yüksek bir değere ayarlanmıştır vb.). t-SNE'yi 30 gibi tipik bir perplexity değeriyle çalıştırıyoruz. `data_2d` çıktısının şekli (1505, 2) olur. Bu metinde gerçekten bir grafik oluşturmayacağız; oluştursaydık, 3 normal kümeye karşılık gelen muhtemelen üç sıkı küme ve bu kümelerden uzakta izole noktalar olarak görünen 5 aykırı değer beklerdik. Etkileşimli bir iş akışında, bu yapıyı doğrulamak için noktaları etiketlerine göre (normal veya hangi kümede oldukları ya da anomaly) renklendirebilirdik. Etiketler olmasa bile bir analist, 2D grafikte boş bir alanda duran bu 5 noktayı fark edip işaretleyebilirdi. Bu, t-SNE'nin siber güvenlik verilerinde görsel anomaly detection ve küme incelemesine nasıl güçlü bir yardımcı olabileceğini ve yukarıdaki otomatik algoritmaları nasıl tamamladığını gösterir.
+
+Burada önceki 4D normal veri setimizi, birkaç uç aykırı değerle birleştirdik (aykırı değerlerin bir özelliği (“duration”) olağandışı bir paterni simüle etmek için çok yüksek bir değere ayarlanmıştır vb.). t-SNE'yi 30 gibi tipik bir perplexity değeriyle çalıştırıyoruz. data_2d çıktısının şekli (1505, 2) olur. Bu metinde gerçekten bir grafik oluşturmayacağız; oluştursaydık, 3 normal kümeye karşılık gelen muhtemelen üç sıkı küme ve bu kümelerden uzakta izole noktalar olarak görünen 5 aykırı değer beklerdik. Etkileşimli bir iş akışında, bu yapıyı doğrulamak için noktaları etiketlerine göre (normal veya hangi kümede oldukları ya da anomaly) renklendirebilirdik. Etiketler olmasa bile bir analist, 2D grafikte boş bir alanda duran bu 5 noktayı fark edip işaretleyebilirdi. Bu, t-SNE'nin siber güvenlik verilerinde görsel anomaly detection ve küme incelemesine nasıl güçlü bir yardımcı olabileceğini ve yukarıdaki otomatik algoritmaları nasıl tamamladığını gösterir.
 
 </details>
 
 
-### HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise)
+### <span class="translation-source-anchor" id="hdbscan-hierarchical-density-based-spatial-clustering-of-applications-with-noise"></span>HDBSCAN (Gürültü içeren verilerde hiyerarşik yoğunluk tabanlı uzamsal kümeleme)
 
 **HDBSCAN**, tek bir global `eps` değeri seçme gereksinimini ortadan kaldıran ve yoğunluğa bağlı bileşenlerden oluşan bir hiyerarşi kurup bunu yoğunlaştırarak **farklı yoğunluklara** sahip kümeleri ortaya çıkarabilen bir DBSCAN uzantısıdır. Vanilla DBSCAN ile karşılaştırıldığında genellikle
 
@@ -455,7 +487,13 @@ Burada önceki 4D normal veri setimizi, birkaç uç aykırı değerle birleştir
 > *Siber güvenlikte kullanım alanları:* HDBSCAN, modern threat-hunting pipeline'larında oldukça popülerdir; ticari XDR suite'leriyle birlikte sunulan notebook tabanlı hunting playbook'larında sıklıkla kullanıldığını görürsünüz. Pratik bir yöntem, IR sırasında HTTP beaconing trafiğini kümelendirmektir: user-agent, interval ve URI length genellikle meşru software updater'lara ait birkaç sıkı grup oluştururken C2 beacon'ları küçük, düşük yoğunluklu kümeler veya tamamen noise olarak kalır.
 
 <details>
-<summary>Örnek – Beaconing C2 kanallarını bulma</summary>
+<summary>Örnek – Düzenli sinyal gönderen C2 kanallarını algılama</summary>
+
+<div>
+<span class="translation-source-anchor" id="df-has-features-extracted-from-proxy-logs"></span>
+<span class="translation-source-anchor" id="anything-with-label---1-is-noise--inspect-as-potential-c2"></span>
+</div>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -463,15 +501,15 @@ from sklearn.preprocessing import StandardScaler
 
 # df has features extracted from proxy logs
 features = [
-"avg_interval",      # seconds between requests
-"uri_length_mean",   # average URI length
-"user_agent_entropy" # Shannon entropy of UA string
+    "avg_interval",      # seconds between requests
+    "uri_length_mean",   # average URI length
+    "user_agent_entropy" # Shannon entropy of UA string
 ]
 X = StandardScaler().fit_transform(df[features])
 
 hdb = HDBSCAN(min_cluster_size=15,  # at least 15 similar beacons to be a group
-metric="euclidean",
-prediction_data=True)
+              metric="euclidean",
+              prediction_data=True)
 labels = hdb.fit_predict(X)
 
 df["cluster"] = labels
@@ -479,6 +517,7 @@ df["cluster"] = labels
 suspects = df[df["cluster"] == -1]
 print("Suspect beacon count:", len(suspects))
 ```
+
 </details>
 
 ---
@@ -494,30 +533,35 @@ Son çalışmalar, **unsupervised learner'ların *active attacker'lara karşı b
 Giderek daha fazla benimsenen mitigation'lar:
 
 1. **Model sanitisation / TRIM.** Her retraining epoch'undan önce, poisoning'i önemli ölçüde zorlaştırmak için en yüksek loss değerine sahip %1–2 oranındaki point'leri atın (trimmed maximum likelihood).
-2. **Consensus ensembling.** Birkaç farklı detector'ı (ör. Isolation Forest + GMM + ECOD) birleştirin ve herhangi bir model bir point'i işaretlerse alert oluşturun. Araştırmalar bunun attacker'ın maliyetini 10×'dan fazla artırdığını gösteriyor.
+2. **Algılayıcıları birleştirme.** Farklı türde algılayıcıları (ör. Isolation Forest + GMM + ECOD) birleştirin ve *herhangi bir* model bir veri noktasını işaretlerse uyarı oluşturun. Araştırmalar bunun saldırganın maliyetini on kattan fazla artırdığını gösteriyor.
 3. **Clustering için Distance-based defence.** Cluster'ları `k` farklı random seed ile yeniden hesaplayın ve sürekli cluster değiştiren point'leri yok sayın.
 
 ---
 
-### Modern Open-Source Tooling (2024-2025)
+### <span class="translation-source-anchor" id="modern-open-source-tooling-2024-2025"></span>Güncel açık kaynak araçları (2024–2025)
 
 * **PyOD 2.x** (Mayıs 2024'te yayınlandı), *ECOD*, *COPOD* ve GPU-accelerated *AutoFormer* detector'larını ekledi. Artık dataset'inizde 30'dan fazla algorithm'i **tek satır kodla** karşılaştırmanıza olanak tanıyan bir `benchmark` sub-command'i içeriyor:
-```bash
-pyod benchmark --input logs.csv --label attack --n_jobs 8
-```
+  ```bash
+  pyod benchmark --input logs.csv --label attack --n_jobs 8
+  ```
 * **Anomalib v1.5** (Şubat 2025), vision'a odaklanır ancak screenshot tabanlı phishing page detection için kullanışlı olan generic bir **PatchCore** implementation'ı da içerir.
 * **scikit-learn 1.5** (Kasım 2024), yeni `cluster.HDBSCAN` wrapper'ı aracılığıyla nihayet *HDBSCAN* için `score_samples` özelliğini kullanıma sundu; böylece Python 3.12 kullanırken external contrib package'e ihtiyaç duymazsınız.
 
 <details>
 <summary>Hızlı PyOD örneği – ECOD + Isolation Forest ensemble</summary>
+
+<div>
+<span class="translation-source-anchor" id="majority-vote--flag-if-any-model-thinks-it-is-anomalous"></span>
+</div>
+
 ```python
 from pyod.models import ECOD, IForest
 from pyod.utils.data import generate_data, evaluate_print
 from pyod.utils.example import visualize
 
 X_train, y_train, X_test, y_test = generate_data(
-n_train=5000, n_test=1000, n_features=16,
-contamination=0.02, random_state=42)
+    n_train=5000, n_test=1000, n_features=16,
+    contamination=0.02, random_state=42)
 
 models = [ECOD(), IForest()]
 
@@ -526,13 +570,12 @@ anomaly_scores = sum(m.fit(X_train).decision_function(X_test) for m in models) /
 
 evaluate_print("Ensemble", y_test, anomaly_scores)
 ```
+
 </details>
 
 ## Referanslar
 
 - [1] [HDBSCAN – Hiyerarşik yoğunluk tabanlı kümeleme](https://github.com/scikit-learn-contrib/hdbscan)
 - [2] Chen, X. *ve diğerleri* “Denetimsiz Anomali Tespitinin Veri Zehirlemeye Karşı Savunmasızlığı.” *IEEE Symposium on Security and Privacy*, 2024.
-
-
 
 {{#include ../banners/hacktricks-training.md}}
