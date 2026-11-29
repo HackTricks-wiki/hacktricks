@@ -70,7 +70,7 @@ Sınıf metotları, instance metotlarıyla kullanılan kısa çizgi (-) yerine *
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Değer atama ve okuma yöntemleri
 
 **properties** değerlerini **set** etmek ve **get** etmek için bunu **dot notation** ile veya **method çağırıyormuşsunuz** gibi yapabilirsiniz:
 ```objectivec
@@ -91,7 +91,7 @@ _numberOfWheels = +10000;
 NSLog(@"Number of wheels: %i", self.numberOfLeaves);
 }
 ```
-### Protocols
+### <span class="translation-source-anchor" id="protocols"></span>Protokoller
 
 Protocols, method bildirimlerinden oluşan yapılardır (property'ler içermez). Bir protocol'ü implement eden class, bildirilen method'ları implement eder.
 
