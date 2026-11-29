@@ -75,7 +75,7 @@ Zasady:
 - Przechowuj zaszyfrowane offline kopie zapasowe seedów/kluczy i testuj ich przywracanie w izolowanym środowisku.
 - Odbuduj compartment po podejrzeniu kompromitacji; zmiana jego egress IP jest niewystarczająca.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Tails — Ostrzeżenia: Tails jest bezpieczny, ale nie jest magiczny](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Logowanie do sieci przy użyciu captive portal](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

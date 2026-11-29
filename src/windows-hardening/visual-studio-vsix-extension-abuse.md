@@ -79,7 +79,7 @@ VS Code używa innego hosta rozszerzeń i manifestu. Informacje o zapisywalnym u
 
 Osobny atak podczas ładowania projektu może uruchomić złośliwy cel [MSBuild `GetFrameworkPaths`](visual-studio-project-msbuild-execution.md) bez instalowania VSIX.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [MDSec - Ponowne omówienie rozszerzeń Visual Studio](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - Informacje o VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

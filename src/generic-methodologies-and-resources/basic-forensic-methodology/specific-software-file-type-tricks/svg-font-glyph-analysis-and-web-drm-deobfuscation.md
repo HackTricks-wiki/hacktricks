@@ -276,7 +276,7 @@ Dostosuj parametryzację (ASIN książki, zakres stron, viewport) do żądań cz
 - W przytoczonym teście obejmującym 920 stron dopasowano 361 unikalnych glifów (100%) przy średnim SSIM wynoszącym 0,9527.<sup>[[1]](#references)</sup>
 - Raport źródłowy opisuje zrekonstruowany EPUB jako niemal nieodróżnialny od oryginału.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Jak odwróciłem webowe zaciemnianie Amazon Kindle, ponieważ ich aplikacja była beznadziejna (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – renderer SVG do PNG](https://cairosvg.org/)

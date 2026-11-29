@@ -1083,7 +1083,7 @@ Jeśli chcesz wykrywać typowe techniki stosowane w AD, **nie polegaj wyłączni
   - **Podszywanie się przy użyciu biletów**: Użycie kluczy **aes** do tworzenia biletów pomaga uniknąć wykrycia, ponieważ nie następuje degradacja do NTLM.
   - **Ataki DCSync**: Zaleca się wykonywanie ich z komputera, który nie jest kontrolerem domeny, aby uniknąć wykrycia przez ATA; bezpośrednie wykonanie z kontrolera domeny wywoła alerty.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Przewodnik po atakowaniu relacji zaufania domen](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Fałszowanie relacji zaufania w celu dezinformacji w Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

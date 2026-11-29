@@ -335,7 +335,7 @@ Analizę spłaszczonego przepływu sterowania opisano w artykule [omijanie spła
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Sophos X-Ops – AuKill: uzbrojony, podatny sterownik służący do wyłączania EDR (marzec 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Patchowanie EtwEventWrite w celu zachowania skrytości: wykrywanie i analiza zagrożeń (czerwiec 2024)](https://redcanary.com/blog/etw-patching-detection)

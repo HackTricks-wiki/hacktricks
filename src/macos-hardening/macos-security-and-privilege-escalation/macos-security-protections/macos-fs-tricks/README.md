@@ -451,7 +451,7 @@ Funkcja ta jest szczególnie przydatna do zapobiegania niektórym rodzajom luk w
 - `guarded_close_np`: Zamyka go
 - `change_fdguard_np`: Zmienia flagi guarda na deskryptorze (może też usunąć ochronę guarda)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [POSIX.1-2024 — Definicje podstawowe, rozdz. 4 (Uprawnienia dostępu do plików, ochrona katalogów, rozwiązywanie ścieżek)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [strona podręcznika `chmod(1)`](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

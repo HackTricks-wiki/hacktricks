@@ -129,7 +129,7 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - Security Event ID 4670 (musi być włączona zasada inspekcji dla obiektu) – Zmieniono uprawnienia do obiektu
 - AD ACL Scanner — Twórz raporty ACL i porównuj je. [https://github.com/canix1/ADACLScanner](https://github.com/canix1/ADACLScanner)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dziennik zmian Impacket](https://github.com/fortra/impacket/blob/master/ChangeLog.md)
 - [2] [DirSync: wykorzystanie replikacji Get-Changes i Get-Changes-In-Filtered-Set](https://simondotsh.com/infosec/2022/07/11/dirsync.html)

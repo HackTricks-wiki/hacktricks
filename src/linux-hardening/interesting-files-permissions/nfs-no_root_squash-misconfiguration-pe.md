@@ -153,7 +153,7 @@ drwxr-x---  6 1008 1009 1024 Apr  5  2017 9.3_old
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [lnv42/libnfs](https://github.com/lnv42/libnfs)
 - [2] [Historia mniej znanego sposobu eskalacji uprawnień przez NFS](https://www.errno.fr/nfs_privesc.html)

@@ -99,7 +99,7 @@ Ten prymityw **nie ma wyłącznie historycznego znaczenia**. W **styczniu 2025 r
 
 Współczesny wniosek jest ogólny: za każdym razem, gdy principal z niskimi uprawnieniami ma **`CreateSubKey`** dla **`HKLM\SYSTEM\CurrentControlSet\Services\<service>`**, sprawdź, czy sam podklucz **`Performance`** wystarczy, zanim odrzucisz to znalezisko.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Microsoft Learn - Creating the Application's Performance Key](https://learn.microsoft.com/en-us/windows/win32/perfctrs/creating-the-applications-performance-key)
 - [2] [BirkeP - Active Directory Domain Services Elevation of Privilege Vulnerability (CVE-2025-21293)](https://birkep.github.io/posts/Windows-LPE/)

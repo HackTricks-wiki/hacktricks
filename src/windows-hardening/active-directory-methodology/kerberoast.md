@@ -285,7 +285,7 @@ Additional ideas:
 - Usuń niepotrzebne SPN z kont użytkowników.<sup>[[7]](#references)</sup>
 - Jeśli użycie kont zarządzanych jest niemożliwe, stosuj długie, losowe hasła do kont usług (25+ znaków); blokuj popularne hasła i regularnie przeprowadzaj audyt.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [HTB: Breach – Kerberoast LDAP przez NetExec i łamanie hashy za pomocą hashcat w praktyce](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

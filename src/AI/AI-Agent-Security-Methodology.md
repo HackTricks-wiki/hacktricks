@@ -124,7 +124,7 @@ Filtry promptów i lepszy prompt systemowy mogą podnieść koszt ataku, ale nie
 
 Informacje o kartach agentów A2A, przepływach zadań i ich powierzchni ataku znajdziesz w [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [OWASP Top 10 dla aplikacji agentowych na 2026 rok](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [Przewodnik hakera po atakowaniu agentów AI](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

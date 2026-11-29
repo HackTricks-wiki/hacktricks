@@ -39,7 +39,7 @@ Klucze iButton można atakować za pomocą Flipper Zero:
 flipper-zero/fz-ibutton.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Oswajanie iButton za pomocą Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — komunikacja 1-Wire za pomocą oprogramowania](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)

@@ -123,7 +123,7 @@ Podczas audytu sieci zero-copy nie ograniczaj wyszukiwania do helperów, które 
 
 Solidna poprawka musi uwzględniać wszystkie ścieżki, którymi skb może przetrwać — w tym kontynuację akcji i recyrkulację — oraz klony współdzielące `skb_shinfo()`. Po stronie odbiorcy błąd uwierzytelnienia nie cofa zapisów tekstu jawnego wykonanych wcześniej przez transformację AEAD działającą in-place, dlatego kontrole obcego magazynu muszą odbywać się przed rozpoczęciem deszyfrowania.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Seria poprawek netdev Doyensec: net: nie usuwaj znaczników fragmentów zerocopy z przekazywanego skb](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Usuwanie znaczników przekazywanego skb w Open vSwitch umożliwia deterministyczne LPE przez page cache ESP](https://blog.doyensec.com/2026/09/17/ovs.html)

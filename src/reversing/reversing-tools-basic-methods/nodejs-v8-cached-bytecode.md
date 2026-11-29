@@ -95,7 +95,7 @@ Rozpoznawaj też domknięcia, które jednokrotnie wywołują przechowywaną funk
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Złamać pieczęć: statyczna deobfuskacja skompilowanego bytecode V8 w JSCeal](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

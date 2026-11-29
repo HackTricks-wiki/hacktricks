@@ -509,7 +509,7 @@ Deszyfrowanie ujawnia pełną konfigurację JSON, w tym każdą **kontrolę stan
 
 > WSKAZÓWKA: pozostałe zaszyfrowane artefakty (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) są chronione za pomocą DPAPI **bez** entropii (`16` bajtów o wartości zero). Można je więc odszyfrować bezpośrednio za pomocą `ProtectedData.Unprotect` po uzyskaniu uprawnień SYSTEM.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Synacktiv – Czy należy ufać modelowi zero trust? Omijanie kontroli stanu urządzenia Zscaler](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [Sekrety DPAPI. Analiza bezpieczeństwa i odzyskiwanie danych w DPAPI](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

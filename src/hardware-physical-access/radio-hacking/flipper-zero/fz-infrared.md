@@ -33,7 +33,7 @@ Taki brute-force zajmuje czas. Im większy słownik, tym dłużej potrwa jego pr
 
 Flipper Zero może **przechwycić sygnał podczerwieni**. Jeśli rozpozna protokół i komendę, zapisze zdekodowaną reprezentację; w przeciwnym razie może zapisać surowe dane czasowe do późniejszego odtworzenia.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Przejmowanie kontroli nad telewizorami za pomocą portu podczerwieni Flipper Zero](https://blog.flipperzero.one/infrared/)
 

@@ -659,7 +659,7 @@ Odmowa płatności, compliance review lub przejście wallet offline nie dowodzi 
 6. Przetestuj backup/recovery i celowe audit disclosure.
 7. Utrzymuj wymagane source, ownership, tax, sanctions i engagement records dokładne, lecz access-controlled.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [EMVCo — Tokenizacja płatności](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Obserwacje dotyczące zbierania danych przez duże platformy płatnicze](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

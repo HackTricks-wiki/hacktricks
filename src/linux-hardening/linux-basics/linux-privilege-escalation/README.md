@@ -2378,7 +2378,7 @@ Więcej informacji i uogólniony wzorzec, który można zastosować w innych sto
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [0xdf – HTB Planning (eskalacja uprawnień przez interfejs Crontab, ponowne użycie danych uwierzytelniających zip -P)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: spreparowany payload .text_sig dla monitor uruchamianego przez cron](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

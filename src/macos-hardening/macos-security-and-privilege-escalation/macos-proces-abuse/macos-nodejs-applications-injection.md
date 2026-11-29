@@ -81,7 +81,7 @@ Zawsze potwierdzaj dokładny runtime i jego wersję, ponieważ akceptowane flagi
 - Traktuj możliwość ustawienia środowiska celu (wstrzykiwanie konfiguracji, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, zmienne CI, konfiguracja Lambda/container) jako równoważną wykonywaniu kodu w każdym uruchamianym przez niego procesie Node.
 - Monitoruj uruchamianie procesów pod kątem tych zmiennych tak samo, jak [Shield](https://github.com/theevilbit/Shield) zgłasza `ELECTRON_RUN_AS_NODE` i zmienne dy injection.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja Node.js CLI — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` i adresy URL `data:`](https://nodejs.org/api/esm.html#data-imports)

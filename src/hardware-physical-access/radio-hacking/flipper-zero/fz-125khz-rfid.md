@@ -45,7 +45,7 @@ Podobnie na przedstawionej karcie HID nadrukowane są tylko dwa z trzech bajtów
 
 Po odczytaniu tagu lub ręcznym wprowadzeniu jego ID Flipper Zero może emulować zapisane poświadczenie. W przypadku obsługiwanych tagów zapisywalnych może też zapisać dane na kompatybilnej karcie.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Flipper Zero: Zagłębianie się w protokoły RFID](https://blog.flipperzero.one/rfid/)
 

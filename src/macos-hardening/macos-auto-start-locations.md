@@ -2653,7 +2653,7 @@ Obserwacja tylko do odczytu na macOS 26: `/Library/DirectoryServices/PlugIns` i 
 - [https://github.com/cedowens/Persistent-Swift](https://github.com/cedowens/Persistent-Swift)
 - [https://github.com/D00MFist/PersistentJXA](https://github.com/D00MFist/PersistentJXA)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [2025 — rok Infostealera](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Poza dobrymi, starymi LaunchAgents — 1 — pliki startowe powłoki](https://theevilbit.github.io/beyond/beyond_0001/)

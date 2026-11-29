@@ -117,7 +117,7 @@ Co jest tutaj interesujące:
 
 Namespace cgroup powinien być traktowany jako warstwa hardeningu widoczności, a nie jako podstawowy mechanizm zapobiegania escape. Niepotrzebne ujawnianie struktury cgroup hosta zwiększa wartość reconnaissance dla atakującego.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [cgroup_namespaces(7) — Linux manual page](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
 - [2] [Control Group v2 — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)

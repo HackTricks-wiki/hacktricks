@@ -73,7 +73,7 @@ Aby uzyskać **więcej informacji** o tym bypassie i powiązanych z nim bypassac
 
 Ostatecznie naprawiono to, nadając nowe uprawnienie **`kTCCServiceEndpointSecurityClient`** aplikacji zabezpieczającej zarządzanej przez **`tccd`**, dzięki czemu `tccutil` nie będzie usuwać jej uprawnień, uniemożliwiając jej uruchomienie.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [OBTS v3.0: "Endpoint Security & Insecurity" - Scott Knight](https://www.youtube.com/watch?v=jaVkpM1UqOs)
 - [2] [Knight.sc - System Extension Internals](https://knight.sc/reverse%20engineering/2019/08/24/system-extension-internals.html)

@@ -177,7 +177,7 @@ Potrzebujesz pliku BSDL, aby poznać kolejność bitów w rejestrze boundary. Pa
 - Nie wyprowadzaj łatwo dostępnych padów testowych; ukrywaj przelotki testowe, usuwaj lub montuj rezystory, aby odizolować TAP, oraz używaj złączy z kluczowaniem lub przyrządów testowych z pinami pogo.
 - Blokada debugowania przy włączaniu zasilania: zabezpiecz TAP, tak aby dostęp do niego kontrolował wczesny ROM wymuszający bezpieczne uruchamianie.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Przewodnik użytkownika OpenOCD – polecenia JTAG i konfiguracja](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Debugowanie JTAG w Espressif ESP32‑S3 (USB‑JTAG, korzystanie z OpenOCD)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

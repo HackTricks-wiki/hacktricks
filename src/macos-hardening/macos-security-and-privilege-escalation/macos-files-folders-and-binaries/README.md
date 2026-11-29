@@ -310,7 +310,7 @@ Są to szczegóły implementacyjne, a nie stabilne publiczne API zasad; zweryfik
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Apple - Przewodnik programowania systemu plików](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 - [2] [Apple - Przewodnik programowania pakietów](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AboutBundles/AboutBundles.html)

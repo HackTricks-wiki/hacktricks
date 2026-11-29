@@ -226,7 +226,7 @@ Używaj `display()` dla niezaufanych danych wejściowych i nie przekazuj niezauf
 * **Zabroń tagów `<py-script>` / `<script type="py">` dostarczanych przez użytkownika** – sanityzuj HTML na serwerze przed odesłaniem go innym użytkownikom.
 * **Izoluj workery** – jeśli nie potrzebujesz synchronicznego dostępu workerów do DOM, włącz flagę `sync_main_only`, aby uniknąć `SharedArrayBuffer` i powiązanych z nim wymagań dotyczących nagłówków CORS.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [Dokumentacja wbudowanych funkcji PyScript – `display` i `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

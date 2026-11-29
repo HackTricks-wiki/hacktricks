@@ -80,7 +80,7 @@ Jedna z implementacji RollJam wykorzystuje szerokość pasma odbiornika: jammer 
 
 Podczas testów systemu aftermarketowego z rolling code, zainstalowanego w samochodzie, **dwukrotne natychmiastowe wysłanie tego samego kodu** uruchomiło **alarm** i immobilizer, zapewniając wyjątkową możliwość przeprowadzenia **denial of service**. Ironią jest to, że **alarm** i immobilizer można było **wyłączyć**, naciskając przycisk na **pilocie**, co dało atakującemu możliwość **ciągłego przeprowadzania ataku DoS**. Można też połączyć ten atak z **poprzednim, aby uzyskać więcej kodów**, ponieważ ofiara będzie chciała jak najszybciej przerwać atak.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja Flipper Zero — regionalne częstotliwości Sub-GHz](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Obchodzenie systemów Rolling Code — Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

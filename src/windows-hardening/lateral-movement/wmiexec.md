@@ -118,7 +118,7 @@ SharpMove.exe action=executevbs computername=remote.host.local eventname=Debug a
 - Możesz również użyć **Impacket's `wmiexec`**.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Używanie danych uwierzytelniających do przejmowania komputerów z systemem Windows — część 3 (WMI i WinRM)](https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-3-wmi-and-winrm/)
 - [2] [Fortra Impacket — dcomexec.py](https://github.com/fortra/impacket/blob/master/examples/dcomexec.py)

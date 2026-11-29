@@ -161,7 +161,7 @@ Pomocnik do konwersji binarnej na obraz:
 
 Więcej zestawów narzędzi steganograficznych i zasobów dotyczących konkretnych technik znajdziesz w dołączonym zestawie stego-toolkit oraz na wyselekcjonowanej liście 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [DominicBreuker/stego-toolkit — Obraz Docker zawierający najpopularniejsze narzędzia steganograficzne](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston i in. — Konwencje otwartego pakowania ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

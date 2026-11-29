@@ -174,7 +174,7 @@ Możesz zamawiać niestandardowe domeny i trwałe tunele w planie Pro.<sup>[[22]
 
 Adversaries nadużywali efemerycznego tunelowania, w tym nieuwierzytelnionych endpointów `trycloudflare.com` firmy Cloudflare, aby dostarczać Remote Access Trojans za pośrednictwem tymczasowej infrastruktury. Proofpoint poinformował o aktywności zaobserwowanej po raz pierwszy w lutym 2024 roku, obejmującej Xworm, AsyncRAT, VenomRAT, GuLoader i Remcos, oraz zwrócił uwagę, że tymczasowe tunele utrudniają obronę opartą na statycznych listach blokowanych elementów.<sup>[[23]](#references)</sup> Rozważ proaktywne rotowanie tuneli i domen oraz monitoruj charakterystyczne zewnętrzne zapytania DNS do używanego przez Ciebie tunelera, aby wcześnie wykryć próby wykrywania przez blue team lub blokowania infrastruktury.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja Serveo](https://serveo.net/docs/)
 - [2] [Dokumentacja SocketXP - Pierwsze kroki](https://docs.socketxp.com/guide/getting-started/getting-started/)

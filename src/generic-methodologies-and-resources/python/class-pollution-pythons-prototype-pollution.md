@@ -255,7 +255,7 @@ Sprawdź również poniższą stronę, aby znaleźć więcej gadżetów tylko do
 python-internal-read-gadgets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Prototype Pollution w Pythonie](https://blog.abdulrah33m.com/prototype-pollution-in-python/)
 - [2] [idekCTF 2022 task manager writeup (oryginalny)](https://kdxcxs.github.io/posts/wp/idekctf-2022-task-manager-wp/)

@@ -134,7 +134,7 @@ Wykorzystaj to do:
 - Testowania małych payloadów przed zapisaniem ich w flash
 - Bezpiecznego odzyskiwania wskaźników do funkcji, ciągów znaków i tabel deskryptorów
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Pwnd Blaster: Hakowanie komputera za pomocą głośnika, bez dotykania go](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [zestaw narzędzi firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

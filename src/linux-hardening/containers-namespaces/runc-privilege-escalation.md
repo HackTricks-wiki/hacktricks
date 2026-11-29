@@ -47,7 +47,7 @@ Uprzywilejowany wrapper, który przyjmuje kontrolowany przez wywołującego paki
 
 Osobno, [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) dotyczyło upstreamowych wersji `runc` od `1.0.0-rc93` do `1.1.11`; wersja `1.1.12` zawiera upstreamową poprawkę. Leaked file descriptors i niewystarczająca walidacja katalogu roboczego mogły spowodować, że proces kontenera znalazł się poza swoim rootem podczas niektórych workflow `runc run` lub `runc exec`. Numery file descriptorów zależą od sposobu wywołania, a sam numer wersji nie przesądza o podatności, jeśli dostawca backportował poprawki lub wywołujący nie może wpływać na wywołanie uprzywilejowanego runtime.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [runc: narzędzie CLI do uruchamiania i obsługi kontenerów](https://github.com/opencontainers/runc#using-runc)
 - [2] [Specyfikacja OCI Runtime: montowania](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

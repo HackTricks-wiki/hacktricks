@@ -10,7 +10,7 @@ Carlos prowadzi HackTricks. Projekt jest utrzymywaną przez społeczność wiki 
 
 HackTricks zapewnia również badaczom miejsce do dzielenia się nowymi odkryciami, pomagając czytelnikom być na bieżąco z aktualnymi technikami bezpieczeństwa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [HackTricks-wiki/hacktricks — repozytorium GitHub](https://github.com/HackTricks-wiki/hacktricks)
 

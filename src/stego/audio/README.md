@@ -101,7 +101,7 @@ Dekodery online:
 - Narzędzie przeglądarkowe `dtmf-detect`.<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, dekoder plików audio działający offline.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Flagvent 2025 (Medium) — pink, lista życzeń Świętego Mikołaja, metadane świąteczne, przechwycony szum](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

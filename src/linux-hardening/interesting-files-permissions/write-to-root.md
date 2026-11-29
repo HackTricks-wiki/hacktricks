@@ -406,7 +406,7 @@ Tego rodzaju środek zaradczy warto mieć na uwadze również w przypadku innych
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [HTB Bamboo — przejęcie skryptu uruchamianego przez root w zapisywalnym przez użytkownika katalogu PaperCut](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

@@ -70,7 +70,7 @@ stor0 = uint256(uint160(_to));
 - **Projekt kontraktu**: unikaj udostępniania arbitralnego delegatecall w portfelach multisig/treasury, chyba że jest to bezwzględnie konieczne. Traktuj każdy wskaźnik implementacji jako prymityw upgrade'u: chroń go za pomocą jawnej kontroli dostępu oraz guarduj cele/selektory delegatecall; samo przeniesienie wskaźnika do innego slota nie stanowi kompletnej obrony.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitorowanie**: generuj alerty dotyczące wykonań delegatecall z portfeli przechowujących środki treasury oraz propozycji, które zmieniają `operation` z typowych wzorców `call`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Analiza śledcza exploita Bybit Safe przeprowadzona przez AnChain.AI](https://www.anchain.ai/blog/bybit)
 - [2] [Analiza kompromitacji bundla Safe przeprowadzona przez Zero Hour Technology](https://www.panewslab.com/en/articles/7r34t0qk9a15)

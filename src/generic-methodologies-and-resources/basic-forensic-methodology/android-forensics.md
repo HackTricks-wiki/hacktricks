@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME może zamiast tego zapisać dane w pamięci urządzenia, używając `path=/sdcard/ram.lime`, ale zmienia to zawartość pamięci urządzenia i wymaga wystarczającej ilości wolnego miejsca. Zapisz ten skutek uboczny i oblicz skrót pozyskanego obrazu.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [NIST SP 800-101 Rev. 1 - Wytyczne dotyczące informatyki śledczej na urządzeniach mobilnych](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Ataki Smudge na ekrany dotykowe smartfonów](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

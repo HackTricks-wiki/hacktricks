@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 Możesz napisać skrypt do **fuzzowania czytników tagów**: skopiuj dane z **prawidłowej karty**, napisz **skrypt Lua**, który **losowo modyfikuje** jeden lub więcej losowych **bajtów**, i sprawdzaj, czy przy którejś iteracji **czytnik ulega awarii**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Wiki Proxmark3: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Wiki Proxmark3: karty HF Magic](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

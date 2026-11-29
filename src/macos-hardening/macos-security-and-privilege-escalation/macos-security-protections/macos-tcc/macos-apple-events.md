@@ -28,7 +28,7 @@ Aby przypisać uprawnienie Automation do nadawcy i odbiorcy, zobacz [uprawnienia
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja Apple dla deweloperów - Menedżer Apple Event](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Dokumentacja Apple dla deweloperów - Uprawnienia tymczasowych wyjątków App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

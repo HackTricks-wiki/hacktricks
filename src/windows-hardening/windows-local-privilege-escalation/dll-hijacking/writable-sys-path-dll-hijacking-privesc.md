@@ -147,7 +147,7 @@ Usuń słabe uprawnienia zapisu ze wszystkich katalogów Machine `PATH` i usuń 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Przejmowanie DLL w Windows — miejmy nadzieję, że wyjaśnione](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [Podejrzana DLL załadowana w celu utrzymania dostępu lub eskalacji uprawnień](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

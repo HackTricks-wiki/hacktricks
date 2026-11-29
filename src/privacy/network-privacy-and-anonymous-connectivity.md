@@ -183,7 +183,7 @@ Mixnety, takie jak Nym lub Katzenpost, dodają pakiety o stałym rozmiarze, opó
 
 Informacje o przekaźnikach rozdzielających wiedzę, obciążeniach z wymuszanym trasowaniem, transportach wtykowych, usługach onion, I2P i tymczasowych zdalnych przeglądarkach znajdziesz w [Zaawansowane architektury prywatności sieciowej](advanced-network-privacy-architectures.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [EFF — Wybór odpowiedniej sieci VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Wskazówki dotyczące bezpieczeństwa urządzeń: Virtual Private Networks](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

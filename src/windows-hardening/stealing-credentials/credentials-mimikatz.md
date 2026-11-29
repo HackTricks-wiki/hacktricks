@@ -235,7 +235,7 @@ Sam ciąg PRT nie wystarczy, ponieważ Microsoft Entra wymaga potwierdzenia posi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Narzędzia hakerskie – moduły Mimikatz](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB i Entra ID: poznaj nowy przepływ pamięci podręcznej](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

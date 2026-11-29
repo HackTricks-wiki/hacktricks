@@ -979,7 +979,7 @@ Metody ensemble, takie jak ta, demonstrują zasadę, że *„łączenie wielu mo
 
 Podejścia oparte na sieciach neuronowych opisane na [stronie deep learning](AI-Deep-Learning.md) mogą uzupełniać te klasyczne modele w wykrywaniu intrusion, gdy zbiór danych i budżet obliczeniowy uzasadniają dodatkową złożoność.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [AI i machine learning w cybersecurity - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Regresja liniowa - wyjaśnienie - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

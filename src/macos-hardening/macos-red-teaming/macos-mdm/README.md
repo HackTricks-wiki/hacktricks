@@ -205,7 +205,7 @@ enrolling-devices-in-other-organisations.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Szczegółowa analiza macOS MDM (i jak można je skompromitować)](https://www.youtube.com/watch?v=ku8jZe-MHUU)
 - [2] [Duo Labs — „MDM Me Maybe?” (badania nad bezpieczeństwem rejestracji DEP/MDM)](https://duo.com/labs/research/mdm-me-maybe)

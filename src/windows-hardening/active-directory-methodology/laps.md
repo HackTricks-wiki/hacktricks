@@ -278,7 +278,7 @@ Oryginalny kod źródłowy legacy Microsoft LAPS można znaleźć [here](https:/
 
 Następnie skompiluj nowy plik `AdmPwd.PS.dll` i upload it na maszynę do `C:\Tools\admpwd\Main\AdmPwd.PS\bin\Debug\AdmPwd.PS.dll` (oraz zmień czas modyfikacji).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Introduction to Microsoft LAPS – Local Administrator Password Solution](https://4sysops.com/archives/introduction-to-microsoft-laps-local-administrator-password-solution/)
 - [2] [Windows LAPS schema and rights extensions for Windows Server Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference)

@@ -179,7 +179,7 @@ Bez monitów
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [2025 — rok Infostealera](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Podręcznik Apple sw_vers](https://keith.github.io/xcode-man-pages/sw_vers.1.html)

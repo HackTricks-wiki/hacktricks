@@ -357,7 +357,7 @@ Pamiętaj, że aby wywołać tę funkcję, musisz mieć **ten sam uid** co proce
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Shield — wykrywanie process injection w macOS w projekcie open source (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — framework EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)

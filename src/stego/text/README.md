@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 Jeśli zakresy zawierają wiele wartości w jednej deklaracji, najpierw podziel je po przecinkach i znormalizuj (`tr ',+' '\n'`). Python może sparsować i wyemitować bajty, gdy formatowanie jest niespójne.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Raport techniczny Unicode nr 36: kwestie bezpieczeństwa Unicode](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: steganografia Unicode z użyciem znaków o zerowej szerokości i homoglifów](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

@@ -296,7 +296,7 @@ Keras występuje w wielu bazach kodu i odsłonach, z różnymi zabezpieczeniami 
 
 Powtórz testy w różnych bazach kodu i formatach (.keras oraz starszy HDF5), aby wykryć regresje lub brakujące zabezpieczenia.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Wyszukiwanie podatności w deserializacji modeli Keras (blog huntr)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [PR Keras nr 20751 – dodano kontrole serializacji](https://github.com/keras-team/keras/pull/20751)

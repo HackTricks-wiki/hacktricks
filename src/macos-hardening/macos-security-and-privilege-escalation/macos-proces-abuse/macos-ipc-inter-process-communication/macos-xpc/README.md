@@ -599,7 +599,7 @@ Informacje o usługach zdalnych można uzyskać za pomocą CLI `/usr/libexec/rem
 Komunikacja między bridgeOS a hostem odbywa się przez dedykowany interfejs IPv6. `MultiverseSupport.framework` tworzy gniazda, których deskryptory plików służą do komunikacji.\
 Komunikację tę można wykryć za pomocą `netstat`, `nettop` lub open-source’owej alternatywy — `netbottom`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — Tworzenie usług XPC](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

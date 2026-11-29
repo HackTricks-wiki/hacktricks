@@ -155,7 +155,7 @@ Co jest tutaj interesujące:
 - Podejrzane mounty i sockety runtime często zapewniają szybszą drogę do uzyskania dostępu niż jakikolwiek kernel exploit.
 - Połączenie słabych zabezpieczeń runtime ze słabymi limitami zasobów zwykle wskazuje na ogólnie zbyt liberalnie skonfigurowane środowisko kontenerowe, a nie pojedynczy odosobniony błąd.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker Security Advisory: Multiple Vulnerabilities in runc, BuildKit, and Moby](https://docs.docker.com/security/security-announcements/)

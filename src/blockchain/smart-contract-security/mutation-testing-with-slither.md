@@ -168,7 +168,7 @@ W przeciwnym razie ryzykujesz utrwalenie przypadkowych cech implementacji w zest
 - Korzystaj z kampanii dwuetapowych lub kampanii dla poszczególnych celów, aby utrzymać rozsądny czas wykonania.
 - Powtarzaj proces, aż wszystkie mutanty zostaną wyeliminowane lub uzasadnione komentarzami i wyjaśnieniem.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Testowanie mutacyjne w erze agentów](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Użyj testowania mutacyjnego, aby znaleźć błędy niewykrywane przez testy (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

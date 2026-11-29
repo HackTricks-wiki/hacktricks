@@ -69,7 +69,7 @@ Po pomyślnym patchu zgodnym z kompilacją uruchomienie Sticky Keys na ekranie l
 
 Nie ufaj menu firmware jako metodzie weryfikacji. Sprawdź **Informacje o systemie (`msinfo32.exe`) → Ochrona DMA jądra**, osobno zweryfikuj VBS, sprawdź, czy system operacyjny otrzymał prawidłową tabelę DMAR, i przetestuj rzeczywistą dostępność DMA. Windows zgłasza ochronę DMA jądra tylko wtedy, gdy platforma i firmware obsługują wymaganą konfigurację IOMMU.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [DMAReaper - Wyłączanie ochrony DMA jądra poprzez nadpisanie DMAR przed uruchomieniem](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Oprogramowanie do ataków z bezpośrednim dostępem do pamięci](https://github.com/ufrisk/pcileech)

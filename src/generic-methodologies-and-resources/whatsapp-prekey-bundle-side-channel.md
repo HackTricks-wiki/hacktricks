@@ -23,7 +23,7 @@ Najpierw przeprowadź kalibrację na urządzeniu, które kontrolujesz: wielokrot
 
 Każde zapytanie zużywa jednorazowy klucz, więc do ciągłego działania oracle potrzebny jest własny klient, który potrafi wielokrotnie pobierać prekey; publicznie dostępny artefakt pokazuje jedynie ręczne zapytania. Utrzymywanie pustej rezerwy może sprawić, że inni użytkownicy będą nawiązywać nowe sesje bez jednorazowego prekey. Ogranicza to forward secrecy dla pierwszych wiadomości do czasu kolejnego kroku ratchetu, ale wykorzystanie nagranego szyfrogramu wymaga dodatkowo dostępu do szyfrogramu E2EE oraz późniejszego przejęcia odpowiednich kluczy prywatnych długo- i średnioterminowych. Istniejące, nawiązane sesje nie są automatycznie obniżane do słabszego poziomu zabezpieczeń.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Prekey Pogo: Badanie problemów bezpieczeństwa i prywatności w mechanizmie handshake WhatsApp](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [Protokół uzgadniania kluczy X3DH](https://signal.org/docs/specifications/x3dh/)

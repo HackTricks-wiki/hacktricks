@@ -378,7 +378,7 @@ Więcej informacji o przepływach pracy związanych z wyszukiwaniem kodu znajdzi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Trzymaj sekrety z dala od publicznych repozytoriów (GitHub Blog, 29 lutego 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – wyszukuj, weryfikuj i analizuj ujawnione dane uwierzytelniające](https://github.com/trufflesecurity/trufflehog)

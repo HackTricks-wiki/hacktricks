@@ -94,7 +94,7 @@ W systemie Linux nadrzędna przestrzeń nazw PID hosta może wyświetlać proces
 
 Gdy poświadczenia hosta, capabilities oraz zasady LSM/ptrace na to pozwalają, odpowiednio uprzywilejowany investigator hosta może **zrzucić pamięć procesu** i wyszukać w niej **dane uwierzytelniające** [**tak jak w poniższym przykładzie**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Różnice kontenera Docker](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Kopiowanie plików z kontenera Docker](https://docs.docker.com/reference/cli/docker/container/cp/)

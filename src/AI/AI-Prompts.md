@@ -898,7 +898,7 @@ Oznacza to, że **sam czas odpowiedzi** może wystarczyć do wycieku sekretów p
 - Rozważ dopełnianie / normalizację opóźnień i raportowania tokenów, pamiętając, że zabezpieczenia oparte na czasie są niedokładne i kosztowne.
 - Dostawcy powinni kryptograficznie wiązać artefakty rozumowania z kontekstem konta, sesji, modelu, żądania i transkryptu, aby odrzucać odtwarzanie między różnymi kontekstami.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 - [1] [Konfiguracja agenta AI to teraz payload: jak atakujący obierają za cel harness agenta deweloperskiego](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Inżynieria prompt injection dla atakujących: wykorzystywanie GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Zdalne wykonanie kodu przez GitHub Copilot za pomocą prompt injection](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

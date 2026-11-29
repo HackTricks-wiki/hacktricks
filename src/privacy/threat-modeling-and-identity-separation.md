@@ -126,7 +126,7 @@ Sanityzacja może uszkodzić dowody lub autentyczność. Zachowaj zaszyfrowany o
 - [ ] Metadane widoczne dla dostawcy i okres retencji są zrozumiałe.
 - [ ] Procedury likwidacji środowiska, przechowywania dowodów i odzyskiwania konta są udokumentowane.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [EFF Surveillance Self-Defense — Twój plan bezpieczeństwa](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Ochrona siebie w sieciach społecznościowych](https://ssd.eff.org/module/protecting-yourself-social-networks)

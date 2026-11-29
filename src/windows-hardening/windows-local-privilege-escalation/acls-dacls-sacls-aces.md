@@ -145,7 +145,7 @@ Podsumowując, ACL i ACE umożliwiają precyzyjne definiowanie kontroli dostępu
 | 30          | Generic Write                         | Wszystko, co niezbędne do zapisu w pliku   |
 | 31          | Generic Read                          | Wszystko, co niezbędne do odczytu pliku       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Jak system używa ACL — NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL i ACE — secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

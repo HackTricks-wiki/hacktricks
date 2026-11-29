@@ -72,7 +72,7 @@ Jeśli Flipper Zero nie potrafi określić typu karty na podstawie danych niskop
 
 Starsze wersje firmware Flippera i zgodne karty EMV mogły udostępniać więcej danych niż tylko UID, w tym potencjalnie PAN, datę ważności, nazwisko posiadacza karty lub historię transakcji, jeśli karta udostępniała te rekordy. Dostępność zależy od karty, aplikacji i firmware. Wydrukowany na karcie CVV paska magnetycznego nie jest w ten sposób ujawniany, a odczyt tych rekordów nie klonuje kryptograficznej funkcji transakcyjnej wymaganej do płatności zbliżeniowych.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Poznaj protokoły RFID z Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Dokumentacja Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)

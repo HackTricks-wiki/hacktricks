@@ -51,7 +51,7 @@ Chociaż aplikacja Python firmy Apple odrzucała skrypt objęty kwarantanną, po
 1. Upuść plik **`~$exploit.py`** zawierający dowolne polecenia Python.
 2. Uruchom `open --stdin='~$exploit.py' -a Python`. Uruchomiona aplikacja Python otrzymuje przekazany kod na standardowym wejściu i w podatnych wersjach wykonuje go poza sandboxem Word, ponieważ LaunchServices tworzy ją za pośrednictwem `launchd`.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Ucieczka z sandboxa – Microsoft Office na macOS](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [Office Drama na macOS](https://objective-see.org/blog/blog_0x4B.html)

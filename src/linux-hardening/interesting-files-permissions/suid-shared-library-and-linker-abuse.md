@@ -183,7 +183,7 @@ Nadużycie nie polega na tym, że hardlink zmienia uprawnienia. Chodzi o pomylen
 - Monitoruj `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` oraz nieoczekiwane pliki SUID.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Sprawdzaj pliki SUID z wieloma hardlinkami i analizuj niestandardowe wrappery SUID poza standardowymi ścieżkami systemowymi.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [ld.so(8) — strona podręcznika Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — strona podręcznika Linux](https://man7.org/linux/man-pages/man1/strace.1.html)

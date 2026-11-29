@@ -98,7 +98,7 @@ Uzbrojony plugin może zmienić Notepad++ w **reflective DLL loader**:<sup>[[1]]
 - Utwórz bazowy wykaz legalnych pluginów i sprawdzaj każdą nową DLL, która eksportuje standardowy interfejs pluginu Notepad++, ale także uruchamia powłoki, PowerShell lub wysyła sygnały beacon przez sieć.
 - Wymuszaj instalowanie pluginów wyłącznie przez **Plugins Admin** i ograniczaj wykonywanie przenośnych kopii z niezaufanych ścieżek.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [TrustedSec - Pluginy Notepad++: Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Podręcznik użytkownika Notepad++ - Wtyczki](https://npp-user-manual.org/docs/plugins/)

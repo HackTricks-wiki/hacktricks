@@ -159,7 +159,7 @@ Scanner zapisuje plik wykonywalny wdrożenia w `C:\Windows\LSDeployment` przez `
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 - [1] [HTB: Sweep — nadużywanie skanowania Lansweeper, ACL AD i sekretów w celu przejęcia DC (0xdf)](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame (honeypot SSH)](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

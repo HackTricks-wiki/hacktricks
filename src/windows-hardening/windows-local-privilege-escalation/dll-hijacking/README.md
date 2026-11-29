@@ -854,7 +854,7 @@ Punkty przydatne w obronie
 - Wątki tworzone przez proxy DLL, które natychmiast wywołują `LoadLibrary` dla drugiej DLL o odszyfrowanej nazwie.
 - Proxy DLL z pełnym zestawem exportów umieszczane obok plików wykonywalnych dostawców w zapisywalnych katalogach stagingowych, takich jak `ProgramData`, `%TEMP%` lub ścieżki rozpakowanych archiwów.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Red Canary – Analiza informacji o zagrożeniach: styczeń 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - Podniesienie uprawnień przy użyciu TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

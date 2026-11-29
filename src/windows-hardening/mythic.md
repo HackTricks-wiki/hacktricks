@@ -319,7 +319,7 @@ W przypadku użycia w Linux lub macOS dostępnych jest kilka interesujących pol
 - `run`: Uruchamia polecenie z dysku z argumentami, umożliwiając wykonywanie binariów lub skryptów w systemie docelowym.
 - `pty`: Otwiera interaktywny PTY, umożliwiając bezpośrednią interakcję z powłoką w systemie docelowym.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Macierz funkcji agentów społeczności Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Plik README Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)

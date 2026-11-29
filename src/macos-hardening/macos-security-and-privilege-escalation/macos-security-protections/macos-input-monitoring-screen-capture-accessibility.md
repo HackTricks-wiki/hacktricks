@@ -290,7 +290,7 @@ SELECT path FROM executables
 WHERE tccPermsStr LIKE '%kTCCServiceListenEvent%'
 AND (noLibVal=1 OR allowDyldEnv=1);" 2>/dev/null
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Apple Developer — Nasłuchiwanie zdarzeń](https://developer.apple.com/documentation/coregraphics/quartz_event_services)
 - [2] [Apple Developer — API ułatwień dostępu](https://developer.apple.com/documentation/applicationservices/axuielement_h)

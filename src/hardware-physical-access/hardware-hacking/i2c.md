@@ -251,7 +251,7 @@ Gdy znana jest już najkrótsza prawidłowa ramka i suma kontrolna, wylicz pełn
 
 Jeśli test zawiesi urządzenie peryferyjne, automatyzuj jeden odizolowany przypadek na każdy rozruch, używając zewnętrznego kontrolera: połącz się przez SSH, wykonaj test, zapisz surowe żądanie i odpowiedź oraz czasy, uruchom ponownie urządzenie lub odłącz i przywróć zasilanie, zaczekaj na przywrócenie poprawnego działania testów kontrolnych, a następnie kontynuuj. Późniejsze umieszczenie komponentu w układzie testowym sterowanym przez mikrokontroler może zapewnić deterministyczne resetowanie, bezpośrednie sterowanie zasilaniem i szybszy fuzzing.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja Bus Pirate — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — Specyfikacja magistrali I²C i podręcznik użytkownika](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

@@ -396,7 +396,7 @@ W przypadku brokera instalującego sterowniki sprawdź, czy walidacja katalogu w
 
 Usługa zwalnia uchwyty używane do walidacji, zanim `pnputil` otworzy plik INF, pozostawiając [lukę TOCTOU](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk), której celem jest instalacja sterownika, a nie aktualizacja pliku wykonywalnego. Oplock może umożliwić wstawienie pliku zastępczego między sprawdzeniem a otwarciem go przez instalator. To samo IPC udostępnia [przekazywanie danych wejściowych na bezpieczny pulpit](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring), przy odrębnych warunkach dotyczących zgody. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 - [1] [Advisory – Netskope Client for Windows – lokalna eskalacja uprawnień przez złośliwy serwer (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Biuletyn bezpieczeństwa Netskope NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – plugin Netskope](https://github.com/AmberWolfCyber/NachoVPN)

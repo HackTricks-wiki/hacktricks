@@ -62,7 +62,7 @@ Content-Type: application/json
 
 [Przewodnik Cloud SSRF](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws) omawia wymianę tokenu IMDSv2; ta ścieżka musi zezwalać na żądanie `PUT` i przekazywać oba nagłówki metadanych.<sup>[[5]](#references)</sup> Ogólna obsługa nagłówków pass-through w LiteLLM usuwa prefiks `x-pass-` przed przekazaniem żądania dalej, dlatego `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` i `x-pass-X-aws-ec2-metadata-token: <token>` mogą dostarczyć te nagłówki.<sup>[[2]](#references)[[7]](#references)</sup> Proxy musi mieć dostęp do IMDS, odpowiedź z tokenem musi przejść przez skonfigurowany limit przeskoków, a żądanie tokenu nie może zawierać `X-Forwarded-For`.<sup>[[5]](#references)</sup> Specyficzna dla gatewaya odmiana polega na **trwałej trasie kontrolowanej przez administratora oraz przekazywaniu nagłówków żądania**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Check Point Research — Co może pójść nie tak z gatewayami LLM: ustalenia dotyczące LiteLLM](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — Bez osłony: od obejścia uwierzytelniania do przejęcia chmury przez LiteLLM](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

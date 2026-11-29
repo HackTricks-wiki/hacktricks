@@ -60,7 +60,7 @@ Rozróżniaj warstwy podczas triage’u ustalenia:<sup>[[3]](#references)</sup>
 
 `lean4checker` zapewnia przydatną dodatkową warstwę ochrony, ale ufa poprawności strukturalnej plików `.olean`, a uruchomienie niezaufanego meta-kodu Lean może samo w sobie narazić środowisko weryfikacji na atak. W przypadku dowodów wysokiego ryzyka comparator eksportuje dowód poza sandbox, sprawdza stwierdzenie względem zaufanego zadania i może ponownie odtworzyć go za pomocą niezależnie zaimplementowanych checkerów; różnorodność implementacji zmniejsza prawdopodobieństwo, że ten sam fałszywy wynik zostanie zaakceptowany wszędzie z powodu błędu kompilatora, środowiska uruchomieniowego lub kernela.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [`String.Pos.Raw.extract` model/runtime mismatch and use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Naprawa niezgodności modelu i środowiska uruchomieniowego `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

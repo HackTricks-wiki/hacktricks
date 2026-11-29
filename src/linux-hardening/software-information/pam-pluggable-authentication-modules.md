@@ -211,7 +211,7 @@ Ma to znaczenie zarówno dla ofensywy, jak i triage: jeśli `/etc/pam.d/system-a
 Najnowsze doniesienia z 2025 r. na temat linuksowego backdoora **Plague** pokazały dalsze rozwinięcie tej samej podstawowej koncepcji: złośliwy komponent PAM ze **statycznym hasłem obejścia**, a także czyszczenie zmiennych środowiskowych związanych z SSH i historii powłoki (`HISTFILE=/dev/null`), aby ograniczyć ślady sesji po zalogowaniu.<sup>[[3]](#references)</sup> To przydatny wzorzec do wykrywania, ponieważ logika backdoora może być w PAM, a artefakty maskujące mogą pojawiać się dopiero **po** pomyślnym uwierzytelnieniu.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [pam.conf(5) / pam.d(5) - Podręcznik Linux-PAM](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [Podręcznik tajnego operatora: infiltracja globalnych sieci telekomunikacyjnych - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

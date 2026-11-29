@@ -151,7 +151,7 @@ W przypadku testu rozpoczynającego się od dostępnego zdalnego punktu końcowe
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Przyciągając uwagę: jak przeciwnicy nadużywają narzędzi AI CLI (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Protokół Model Context Protocol (MCP)](https://modelcontextprotocol.io)

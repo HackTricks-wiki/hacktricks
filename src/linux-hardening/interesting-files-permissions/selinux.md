@@ -275,7 +275,7 @@ Ta strona zawiera tylko krótki opis kontenerów, aby uniknąć powielania treś
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja Red Hat: Korzystanie z SELinux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/using_selinux/index)
 - [2] [SETools: Narzędzia do analizy polityk SELinux](https://github.com/SELinuxProject/setools)

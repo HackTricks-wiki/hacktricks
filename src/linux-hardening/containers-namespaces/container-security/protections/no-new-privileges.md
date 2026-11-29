@@ -132,7 +132,7 @@ Co jest tutaj interesujące:
 
 Ta ochrona często nie występuje po prostu dlatego, że nikt jej nie włączył, a nie dlatego, że runtime nie obsługuje tej funkcji.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Linux kernel documentation: No New Privileges Flag](https://docs.kernel.org/userspace-api/no_new_privs.html)
 - [2] [Kubernetes: Configure a Security Context for a Pod or Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

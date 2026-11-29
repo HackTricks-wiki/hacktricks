@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Wynik ten ujawnia istotne naruszenie granicy zaufania w przypadku detekcji opartych na stosie: łańcuch może zawierać wyłącznie zmapowane adresy PC z frameworków Apple, dla których można rozpoznać symbole, a mimo to nie odzwierciedlać rzeczywistego przepływu sterowania. Dlatego wynik unwind należy weryfikować niezależnymi dowodami dotyczącymi pochodzenia pamięci wykonywalnej wątku oraz rzeczywistych przejść wokół wrażliwego API, zamiast traktować go jako ślad wykonania.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [MDSec - Wewnętrzne działanie stosu ARM64 i obfuskacja na Apple Silicon](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Definicje kodowania compact unwind Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

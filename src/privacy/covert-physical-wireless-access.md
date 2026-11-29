@@ -148,7 +148,7 @@ Gdy podejrzane jest źródło pozornie lokalne, utwórz jedną oś czasu:
 6. zabezpieczyć podejrzane urządzenie i ulotny stan sieci; nie restartować go bez zastanowienia;
 7. ustalić, czy pozorne źródło to infrastruktura kontrolowana przez aktora, czy inna ofiara.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Volexity — Atak Nearest Neighbor: jak rosyjska grupa APT wykorzystała pobliskie sieci Wi-Fi do uzyskania ukrytego dostępu](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla: dowodzenie i kontrola APT na niebie](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

@@ -101,7 +101,7 @@ Skorzystaj z tych powtarzalnych schematów, aby projektować symulacje bezpośre
   2. Przyspiesz transfery, aby obciążyć opóźnienia monitorowania (wiele przeskoków w ciągu minut/bloków).
 - **Pomiar**: Czas korelowania zdarzeń w telemetrii i komercyjnych narzędziach analityki blockchain, kompletność odtworzonej ścieżki, zdolność do wskazania punktów blokowania w prawdziwym incydencie oraz skuteczność alertów dotyczących nietypowej szybkości/wartości transferów cross-chain.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Framework cyberzagrożeń AADAPT(TM) dla aktywów cyfrowych (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Framework MITRE AADAPT jako plan działania dla Red Teamu (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

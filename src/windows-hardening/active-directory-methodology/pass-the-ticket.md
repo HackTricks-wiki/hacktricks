@@ -70,7 +70,7 @@ Metasploit najpierw wybiera pasujący service ticket z dostarczonej pamięci pod
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [MITRE ATT&CK T1550.003 - Pass the Ticket](https://attack.mitre.org/techniques/T1550/003/)
 - [2] [Zer1t0 - `ticket_converter`](https://github.com/Zer1t0/ticket_converter)

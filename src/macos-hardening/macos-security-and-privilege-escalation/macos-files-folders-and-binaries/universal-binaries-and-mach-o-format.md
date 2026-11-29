@@ -495,7 +495,7 @@ Zobacz także: [Ładowanie refleksyjne Mach-O](../macos-proces-abuse/reflective-
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Wycinanie Mach-O nie jest tak proste, jak mogłoby się wydawać](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Strona podręcznika dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

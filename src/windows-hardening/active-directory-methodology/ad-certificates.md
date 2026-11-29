@@ -223,7 +223,7 @@ Oceń ESC11 na hoście z uruchomioną CA, który może być serwerem członkowsk
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [EKUwu: Nie tylko kolejny przypadek AD CS ESC](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: Zmiany w uwierzytelnianiu opartym na certyfikatach na kontrolerach domeny Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

@@ -12,7 +12,7 @@ Wyzwania wideo często obejmują formaty kontenerów, które łączą strumienie
 
 Ten zestaw narzędzi podkreśla wszechstronność wymaganą w wyzwaniach CTF, w których uczestnicy muszą stosować szeroki zakres technik analizy i manipulowania, aby odkrywać ukryte dane w plikach audio i wideo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Analiza plików wideo i audio – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

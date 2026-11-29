@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath jest często przydatny do obliczeń algebraicznych, kratowych, związanych z RSA i krzywymi eliptycznymi.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja PyCryptodome — instalacja](https://www.pycryptodome.org/src/installation)
 - [2] [Dokumentacja SageMath — przewodnik instalacji](https://doc.sagemath.org/html/en/installation/)

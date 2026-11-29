@@ -248,7 +248,7 @@ Informacje o ograniczeniach związanych z wieloma przeskokami po uzyskaniu pierw
 - Jeśli potrzebujesz tylko jednego polecenia, `winrs.exe` lub jednorazowe wykonanie przez WinRM może być mniej widoczne niż długotrwała interaktywna sesja zdalna.
 - Jeśli dostępny jest Kerberos, preferuj **FQDN + Kerberos** zamiast IP + NTLM, aby ograniczyć zarówno problemy z zaufaniem, jak i kłopotliwe zmiany po stronie klienta w `TrustedHosts`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Microsoft: Zagadnienia bezpieczeństwa JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [README pypsrp](https://github.com/jborean93/pypsrp)

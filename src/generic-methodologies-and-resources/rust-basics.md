@@ -448,7 +448,7 @@ cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
 Dodaj fuzz target do swojego repozytorium i uruchamiaj go w swoim pipeline.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Baza danych zaleceń RustSec](https://rustsec.org)
 - [2] [Cargo-vet: „Audytowanie zależności Rust”](https://mozilla.github.io/cargo-vet/)

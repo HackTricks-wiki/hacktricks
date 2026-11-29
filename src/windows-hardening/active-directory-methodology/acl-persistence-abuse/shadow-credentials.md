@@ -61,7 +61,7 @@ ADWS może przenosić zapis poświadczeń klucza, gdy bezpośrednie połączenia
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Shadow Credentials: nadużywanie mapowania kont na podstawie Key Trust w celu przejęcia konta](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker — narzędzie do przejmowania kont AD przez manipulowanie msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

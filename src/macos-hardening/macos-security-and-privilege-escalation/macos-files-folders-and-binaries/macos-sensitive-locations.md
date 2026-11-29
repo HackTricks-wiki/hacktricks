@@ -338,7 +338,7 @@ Są to powiadomienia, które użytkownik powinien widzieć na ekranie:
 - **Bulletin Board**: W systemie iOS wyświetla baner, który znika i jest przechowywany w Centrum powiadomień.
 - **`NSUserNotificationCenter`**: Starsza usługa centrum powiadomień w macOS. W starszych wersjach baza danych zwykle znajduje się w `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`; w Sequoia i nowszych została przeniesiona do `~/Library/Group Containers/group.com.apple.usernoted/db2/db`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [HelpNetSecurity – uprawnienie macOS gcore umożliwiało wyodrębnienie klucza głównego Keychain (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – ochrona danych Keychain](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

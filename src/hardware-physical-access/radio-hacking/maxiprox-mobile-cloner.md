@@ -77,7 +77,7 @@ Opisana tu konwersja opiera się na serii badań TrustedSec „Sklonujmy klonera
 | Brak zasięgu odczytu | Akumulator lub przewody leżą *na* antenie | Poprowadź przewody inaczej i zachowaj 2 cm odstępu wokół pętli ferrytowej |
 | Brzęczyk nadal pika | Przełącznik jest podłączony do przewodu dodatniego zamiast ujemnego | Przenieś wyłącznik, aby przerywał **ujemną** ścieżkę głośnika |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Sklonujmy klonera – część 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

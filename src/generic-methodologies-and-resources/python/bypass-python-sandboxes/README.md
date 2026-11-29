@@ -1244,7 +1244,7 @@ def check_permission(super_user):
 
 zostanie ominięty
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Pyjail](https://lbarman.ch/blog/pyjail/)
 - [2] [Ucieczka z Python sandboxa - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)

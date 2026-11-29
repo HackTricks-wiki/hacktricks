@@ -90,7 +90,7 @@ Nie wszystkie pliki i foldery mają jawną minimalną etykietę integralności, 
 
 Ze względu na te ograniczenia najbezpieczniejszym rozwiązaniem jest **uruchamianie każdego procesu z najniższym poziomem integralności, który nadal pozwala mu wykonywać zamierzone zadania**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Microsoft Learn – Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – MANDATORY_LEVEL enumeration](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

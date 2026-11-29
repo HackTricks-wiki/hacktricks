@@ -190,7 +190,7 @@ Wywoływalny helper zwracający `bcrypt(user_input || secret)` może ujawniać i
 
 Użycie odzyskanego sekretu wobec innego konta wymaga również dowodów, że ujawniony hash został wygenerowany z użyciem **tego samego** sekretu i transformacji, a także osobnej ścieżki uwierzytelniania lub logowania. Helper do hashowania uruchamiany jako root należy uznać za oracle tylko wtedy, gdy użytkownik o niższych uprawnieniach może go wywołać zgodnie z obowiązującą polityką; pasywne rozpoznanie hosta nie musi go wywoływać ani przesyłać wybranych haseł.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [SkullSecurity - Wszystko, co musisz wiedzieć o atakach z rozszerzeniem długości hasha](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Kod uwierzytelniający wiadomości oparty na kluczowanym hashu](https://csrc.nist.gov/pubs/fips/198-1/final)

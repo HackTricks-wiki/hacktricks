@@ -416,7 +416,7 @@ Pomocniczy proces secure desktop może osłabić ochronę monitu UAC, jeśli uż
 
 Pierścień ma 128 slotów po 173 bajty. Liczniki zapisu i odczytu znajdują się pod adresami `0x414` i `0x418`, a slot `N` zaczyna się pod adresem `0x41c + 173*N`. Ustaw pierwszy bajt slotu na `0` dla danych w postaci jawnej, skopiuj bezpośrednio za nim 40-bajtową strukturę Windows `INPUT`, a następnie zwiększ licznik zapisu. W przypadku administratora o średnim poziomie integralności, który widzi monit zgody, naciśnięcie i zwolnienie klawisza `Y` może aktywować przycisk potwierdzający UAC po uruchomieniu pliku wykonywalnego żądającego podniesienia uprawnień; nie pozwala jednak odpowiedzieć na monit o poświadczenia dla użytkownika standardowego. **Zgoda użytkownika nadal ma znaczenie**: proces pomocniczy przekazuje dane wejściowe dopiero wtedy, gdy użytkownik zatwierdzi monit `InputEnabled` na bieżący 90-dniowy okres autoryzacji. Samo istnienie mapowania z prawami odczytu i zapisu nie dowodzi, że dane wejściowe docierają do monitu; podczas kontrolowanego testu porównaj licznik odczytu przed testem i po nim. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Jak działa Kontrola konta użytkownika](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

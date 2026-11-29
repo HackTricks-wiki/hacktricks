@@ -81,7 +81,7 @@ Podczas audytowania uprzywilejowanego oprogramowania Linux szukaj następującyc
 
 Podczas audytowania kernela traktuj każdą ścieżkę, która wykonuje **autoryzację równoważną ptrace** podczas **zwalniania zasobów taska**, jako wysokiego ryzyka, zwłaszcza jeśli powodzenie zapewnia bezpośredni dostęp do `task->files` lub innych już autoryzowanych zasobów procesu.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [CVE-2026-46333: Lokalne podniesienie uprawnień roota i ujawnienie danych uwierzytelniających w ścieżce ptrace kernela Linux (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [Poradnik Qualys w formacie TXT](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

@@ -99,7 +99,7 @@ Zmienne środowiskowe często są jedynymi sekretami potrzebnymi do przejścia o
 
 Najnowsze CTF-y i badania nad pyjail pokazują niezawodne read chains budowane wyłącznie za pomocą dostępu do atrybutów i enumeracji podklas. Utrzymywane przez społeczność listy, takie jak [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker), katalogują setki minimalnych gadgets, które można łączyć w celu przechodzenia od obiektów do `__globals__`, `sys.modules`, a ostatecznie do wrażliwych danych.<sup>[[2]](#references)</sup> Preferuj wyszukiwanie oparte na **atrybutach/nazwach** zamiast surowych indeksów podklas, ponieważ pozycja `os._wrap_close`, `FileLoader`, `warnings.catch_warnings` itp. zmienia się między wersjami Pythona oraz wraz z dodatkowymi zaimportowanymi bibliotekami.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja podpisywania kryptograficznego Django](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – wiki gadgets dla Python sandbox](https://github.com/jailctf/pyjailbreaker)

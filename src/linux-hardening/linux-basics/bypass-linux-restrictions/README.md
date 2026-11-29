@@ -384,7 +384,7 @@ Praktyczne zastosowania w ograniczonych zasobami urządzeniach wbudowanych obejm
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [PayloadsAllTheThings - Wstrzykiwanie poleceń](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection#exploits)
 - [2] [Bo0oM - ściągawka omijania WAF](https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet)

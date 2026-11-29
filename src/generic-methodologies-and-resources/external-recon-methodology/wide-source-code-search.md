@@ -121,7 +121,7 @@ Jest to szczególnie przydatne, gdy interesujący ciąg znaków istniał wyłąc
 
 W przypadku dedykowanego secret hunting, GitHub dorks obejmujących całą organizację oraz narzędzi takich jak TruffleHog/Gitleaks sprawdź [stronę GitHub dotyczącą leaked secrets](github-leaked-secrets.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Składnia GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

@@ -75,7 +75,7 @@ Właściwości regresyjne o wysokiej wartości diagnostycznej:<sup>[[1]](#refere
 - Nieudane próby nadania uprawnień samemu sobie nie zmieniają ACL ani nie umożliwiają późniejszych uprzywilejowanych wywołań.
 - Zmiany trybu nie mogą po cichu zmieniać tego, którą reprezentację kontrola autoryzacji uznaje za autorytatywną.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Rozbieżność stanu umożliwia nieautoryzowany dostęp (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Naprawa nieaktualnych kontroli podaży](https://github.com/provenance-io/provenance/pull/2734)

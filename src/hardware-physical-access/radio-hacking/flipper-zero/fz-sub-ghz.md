@@ -99,7 +99,7 @@ Przed nadawaniem sprawdź oficjalną listę częstotliwości regionalnych.<sup>[
 > [!TIP]
 > Sprawdź wartości dBm zapisanych częstotliwości
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Sub-GHz - Dokumentacja użytkownika Flipper Zero](https://docs.flipperzero.one/sub-ghz)
 - [2] [Karta katalogowa Texas Instruments CC1101](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

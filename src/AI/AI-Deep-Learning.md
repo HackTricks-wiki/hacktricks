@@ -418,7 +418,7 @@ Ponadto, aby wygenerować obraz na podstawie promptu tekstowego, modele dyfuzyjn
 2. **Próbkowanie szumu**: Losowy wektor szumu jest próbkowany z rozkładu Gaussa.
 3. **Kroki dyfuzji**: Model stosuje serię kroków dyfuzji, stopniowo przekształcając wektor szumu w obraz odpowiadający promptowi tekstowemu. Każdy krok obejmuje zastosowanie wyuczonych transformacji w celu odszumienia obrazu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [PyTorch - samouczek dotyczący sieci neuronowych](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

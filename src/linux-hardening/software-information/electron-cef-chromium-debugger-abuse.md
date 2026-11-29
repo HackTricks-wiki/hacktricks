@@ -262,7 +262,7 @@ W przypadku specyficznych dla macOS technik ponownego uruchamiania Chromium, roz
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - narzędzie do inspekcji i exploitacji debuggera CEF/Chromium](https://github.com/taviso/cefdebug)

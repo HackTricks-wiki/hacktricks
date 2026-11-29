@@ -141,7 +141,7 @@ ad ntqsi off
 
 Te operacje zmieniają stan procesu i jądra. Awaria, nieaktualny inline hook, nieprawidłowy offset struktury lub nieukończone przywracanie patcha mogą destabilizować VM, dlatego migawki i odizolowane środowisko z wymuszonym podpisywaniem sterowników są obowiązkowe.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Repozytorium KernelFlirt i główna dokumentacja](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Dokumentacja konsoli KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

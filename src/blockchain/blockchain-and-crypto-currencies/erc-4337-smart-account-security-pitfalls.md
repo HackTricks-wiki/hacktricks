@@ -117,7 +117,7 @@ owner = newOwner;
 - Przed wdrożeniem uruchom wieloprzebiegową walidację bundlera oraz sprawdzenie całego bundle z tracingiem.
 - W przypadku ERC-7702 powiąż init z autoryzacją EOA i zezwalaj na nie tylko raz; w przepływach ERC-4337 ogranicz caller do `EntryPoint.senderCreator()`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Replay ERC1271 - dotyczy ponad 15 zespołów (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
 - [2] [Sześć błędów w smart accountach ERC-4337 (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)

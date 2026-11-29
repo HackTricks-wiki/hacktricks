@@ -268,7 +268,7 @@ Nie oznacza to automatycznie wykonania dowolnego kodu. Jest to uprzywilejowany p
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [ld.so(8) - strona podręcznika Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [ldconfig(8) - strona podręcznika Linux](https://man7.org/linux/man-pages/man8/ldconfig.8.html)

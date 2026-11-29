@@ -421,7 +421,7 @@ Jedno zadanie w tle, jedno zatrzymane, a ostatnie polecenie nie zakończyło si�
 
 ![PERL5OPT & PERL5LIB - PS1: Jedno zadanie w tle, jedno zatrzymane, a ostatnie polecenie nie zakończyło się poprawnie](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Podręcznik GNU Bash - Pliki startowe Bash](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - strona podręcznika systemu Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)

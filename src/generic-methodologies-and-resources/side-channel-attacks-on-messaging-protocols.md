@@ -131,7 +131,7 @@ Ponieważ każda cicha sonda musi zostać odszyfrowana i potwierdzona, ciągłe 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Nieostrożny szept: wykorzystywanie cichych potwierdzeń dostarczenia do monitorowania użytkowników mobilnych komunikatorów internetowych](https://arxiv.org/html/2411.11194v4)
 - [2] [Nadzieja na dostarczenie: ustalanie lokalizacji użytkowników na podstawie mobilnych komunikatorów internetowych](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

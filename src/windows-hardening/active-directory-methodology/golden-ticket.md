@@ -88,7 +88,7 @@ Aby **ominąć tę detekcję**, sprawdź diamond tickets.
 
 Inne drobne działania, które mogą podjąć obrońcy, obejmują **generowanie alertów dla zdarzeń 4769 dotyczących wrażliwych użytkowników**, takich jak domyślne konto administratora domeny, oraz alertów dotyczących **użycia RC4 przez `krbtgt`** w domenach, które normalnie wystawiają bilety AES.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Kerberos (II): How to attack Kerberos?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Kerberos: Golden Tickets](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)

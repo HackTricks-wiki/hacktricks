@@ -155,7 +155,7 @@ W przypadku autoryzowanego red team każda próba zmniejszenia rozpoznawalności
 | Zakończenie jednorazowej sesji | Stan instancji zniknął; zatwierdzone dowody zachowano oddzielnie | Granica utrwalania nie zadziałała |
 | Wykonanie wyszukania u kontrolera | Działanie jest szybko mapowane do engagementu/operatora | Rozliczalność red team nie zadziałała |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Apple Platform Security — bezpieczeństwo iCloud Private Relay](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

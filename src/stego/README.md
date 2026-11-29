@@ -58,7 +58,7 @@ Do dostarczania ładunków można używać plików wyglądających na prawidłow
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Słownik NIST CSRC - Steganografia](https://csrc.nist.gov/glossary/term/steganography)
 

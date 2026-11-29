@@ -247,7 +247,7 @@ Zjawisko to wpisuje się jednocześnie w kilka kategorii ryzyka AI: **atak na ł
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [OWASP Top 10 podatności uczenia maszynowego](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – ryzyka](https://saif.google/secure-ai-framework/risks)

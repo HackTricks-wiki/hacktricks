@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Wynik pozostaje ograniczoną obserwacją, a nie kompletnym zrzutem chipa.<sup>[[5]](#references)[[6]](#references)</sup> Aby osobno przeanalizować operacje zapisu, skoreluj `0x06` (włączenie zapisu), `0x05` (odpytywanie o status), kody operacji kasowania oraz polecenia programowania stron `0x02`. Dane programowania strony następują po adresie na MOSI i nie są uwzględniane w rekonstrukcji wyłącznie do odczytu.<sup>[[5]](#references)</sup> Przeanalizuj uzyskany obraz za pomocą [analizy firmware](../firmware-analysis/), zachowując informacje o pokryciu odczytem.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Analog Devices — Wprowadzenie do interfejsu SPI](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [Podręcznik flashrom — programator SPI CH341A i opcje odczytu/zapisu](https://flashrom.org/classic_cli_manpage.html)

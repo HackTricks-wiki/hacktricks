@@ -85,7 +85,7 @@ Zazwyczaj _execa_ próbuje uruchomić „_nvidia-smi.exe_”, określony w zmien
 
 Argument zostaje zastąpiony przez wpływ na ścieżki rozwiązywania poleceń i przetwarzania argumentów w historycznym parserze `cross-spawn`.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Electron: Wykorzystanie braku izolacji kontekstu — CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [RCE w aplikacji Discord Desktop](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

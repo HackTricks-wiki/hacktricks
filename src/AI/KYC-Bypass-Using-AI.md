@@ -40,7 +40,7 @@ Podczas przeglądu integracji KYC lub liveness sprawdź, czy:<sup>[[1]](#referen
 - używa **stabilnych lub przewidywalnych challenge**, które można wcześniej nagrać i przekazać do pipeline'u generatywnego;
 - wykrywa **monkeypatching `getUserMedia`**, wirtualne kamery, niespójną telemetrię sprzętową przeglądarki lub brak device attestation.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Synacktiv - Obejście weryfikacji wieku KYC za pomocą generatywnych modeli wideo](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

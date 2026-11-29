@@ -275,7 +275,7 @@ W przypadku AppArmor najważniejszą zmienną jest często **host**, a nie tylko
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Kontekst bezpieczeństwa Kubernetes: pola profilu AppArmor i działanie zależne od obsługi przez węzeł](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Strona podręcznika `apparmor.d(5)` dla Ubuntu 24.04: przejścia przy `exec`, `change_profile`, `userns` i flagi profilu](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

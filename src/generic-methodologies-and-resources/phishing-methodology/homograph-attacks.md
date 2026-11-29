@@ -97,7 +97,7 @@ Narzędzia takie jak **dnstwist** (`--fuzzers homoglyph`) lub **urlcrazy** mogą
 
 Próbki te pochodzą z badań Unit 42 (lipiec 2025) i pokazują, jak nadużycie homografów jest łączone z przekierowaniami URL oraz obchodzeniem CAPTCHA w celu ominięcia automatycznej analizy.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Iluzja homografów: nie wszystko jest takie, jak się wydaje](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Tabele kodów znaków Unicode](https://www.unicode.org/charts/)

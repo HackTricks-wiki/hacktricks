@@ -197,7 +197,7 @@ Pomysły na wykrywanie i hardening:
 - Ogranicz logowania DA/Admin do określonych usług.
 - Ustaw opcję „Konto jest wrażliwe i nie można go delegować” dla kont uprzywilejowanych.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [HTB: Delegate — poświadczenia SYSVOL → Targeted Kerberoast → Unconstrained Delegation → DCSync w celu uzyskania DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

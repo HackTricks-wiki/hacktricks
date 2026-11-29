@@ -171,7 +171,7 @@ Traktuj kolejność jako wskazówkę, a nie dowód. Operacje kopiowania, wypakow
 - Ogranicz dostęp do `/proc/<pid>/fd`; dereferencjonowanie tych linków jest kontrolowane przez kontrole dostępu ptrace oraz uprawnienia do plików.<sup>[[6]](#references)</sup> W miarę możliwości ogranicz także szerszy dostęp do metadanych procesów i inspekcję między użytkownikami.
 - Monitoruj zapisywalne punkty montowania, nieoczekiwane hardlinki do uprzywilejowanych plików oraz usunięte, ale nadal otwarte, wrażliwe pliki.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [mount(8) — strona podręcznika Linux](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — strona podręcznika Linux](https://man7.org/linux/man-pages/man8/debugfs.8.html)

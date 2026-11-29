@@ -44,7 +44,7 @@ Połączony PoC stosuje poniższą sekwencję; APC kopiujące pamięć są wykon
 
 Brak `NtWriteVirtualMemory` **nie** oznacza, że w procesie target nie są wykonywane żadne zapisy: wykonują je tam `GetThreadDescription` i `RtlMoveMemory`.<sup>[[1]](#references)[[3]](#references)</sup> Dostarczenie zwykłego APC użytkownika zależy również od tego, czy wybrany wątek obsługuje swoją kolejkę APC; migawka `WrQueue` i alert nie gwarantują natychmiastowego wykonania w każdej sytuacji.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> Przykład unika tworzenia zdalnego wątku, zawieszania go i bezpośredniej podmiany kontekstu, ale nadal jest widoczny przez APC i zmianę ochrony pamięci.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Waiting Thread Hijacking](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

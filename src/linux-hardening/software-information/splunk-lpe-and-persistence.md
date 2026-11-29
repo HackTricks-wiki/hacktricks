@@ -156,7 +156,7 @@ Reprezentatywna ścieżka używana podczas exploitation to:<sup>[[4]](#reference
 ```
 Jeśli Splunk działa ze zbyt dużymi uprawnieniami lub użytkownik `splunk` ma dostęp do niebezpiecznych skryptów, zapisywalnych jednostek usług albo niewłaściwych reguł `sudo`, otrzymujemy czysty łańcuch **LPE**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Nadużywanie Splunk Forwarders do RCE i Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Uważaj na TraitorWare: używanie Splunk do Persistence](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

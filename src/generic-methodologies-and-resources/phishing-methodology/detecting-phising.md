@@ -145,7 +145,7 @@ Innym rozwiązaniem jest zbieranie nowo zarejestrowanych domen według TLD (na p
 
 Dodatkowa heurystyka: traktuj niektóre **TLD będące rozszerzeniami plików** (np. `.zip`, `.mov`) z większą podejrzliwością podczas generowania alertów. W przynętach phishingowych często można je pomylić z nazwami plików; połącz sygnał TLD ze słowami kluczowymi marki i wiekiem NRD, aby zwiększyć precyzję.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Remy Hax – Bitsquatting Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Przejęcie ruchu do windows.com firmy Microsoft przez odwrócenie bitów](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

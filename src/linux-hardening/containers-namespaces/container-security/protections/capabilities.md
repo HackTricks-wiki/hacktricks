@@ -426,7 +426,7 @@ W przypadku Kubernetes ważne jest to, że API nie definiuje jednego uniwersalne
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [capabilities(7) - strona podręcznika Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - konfiguracja kontenerów Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

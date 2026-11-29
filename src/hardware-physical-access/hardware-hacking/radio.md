@@ -201,7 +201,7 @@ Po znalezieniu częstotliwości przenoszących symbole możesz użyć **tej same
 
 Po **ustaleniu, że sygnał jest modulowany częstotliwościowo**, oraz określeniu **szybkości symboli**, możesz użyć **tej samej techniki co w przykładzie AM**, aby odczytać bity.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [SigDigger - Bezpłatny analizator sygnałów cyfrowych dla GNU/Linux i macOS](https://github.com/BatchDrake/SigDigger)
 

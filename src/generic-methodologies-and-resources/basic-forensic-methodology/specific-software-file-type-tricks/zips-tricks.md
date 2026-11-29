@@ -281,7 +281,7 @@ Ma to znaczenie nie tylko w ekosystemach pakietów: ta sama klasa niejednoznaczn
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Przewodnik terenowy po analizie kryminalistycznej CTF (blog Mike'a, kategoria CTF)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – część 1 – wieloetapowy dropper (APK ZIP anti-reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

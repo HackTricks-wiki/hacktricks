@@ -105,7 +105,7 @@ W kodzie sterownika stosuj następujące zasady:<sup>[[3]](#references)[[4]](#re
 - Unikaj klas `File*BypassAccessCheck` w operacjach inicjowanych przez użytkownika. Jeśli kod wewnętrzny rzeczywiście ich potrzebuje, zabezpiecz tę ścieżkę decyzją autoryzacyjną niezależną od flag dostępu kontrolowanych przez użytkownika.
 - Instaluj poprawki w podatnych systemach. Podatna powierzchnia ma znaczenie, gdy Virtual Machine Platform ładuje `storvsp.sys`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

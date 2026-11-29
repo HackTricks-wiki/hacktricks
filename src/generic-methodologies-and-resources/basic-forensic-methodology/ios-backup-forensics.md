@@ -147,7 +147,7 @@ Detekcje objęte regułami strukturalnymi obejmują:<sup>[[1]](#references)[[2]]
 - False positives: heurystyki strukturalne są zachowawcze, ale mogą wykrywać rzadkie, uszkodzone, lecz nieszkodliwe multimedia.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [ELEGANTBOUNCER: Gdy nie możesz uzyskać próbek, ale nadal musisz wykryć zagrożenie](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [Projekt ElegantBouncer (GitHub)](https://github.com/msuiche/elegant-bouncer)

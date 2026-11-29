@@ -118,7 +118,7 @@ Co jest tu istotne:
 
 Zamaskowane ścieżki są zwykle obecne domyślnie. Główny problem operacyjny nie polega na ich braku w runtime, lecz na celowym odmaskowaniu lub mountach bind hosta, które niwelują tę ochronę.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Open Container Initiative - Konfiguracja kontenerów Linux: Masked Paths](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Dokumentacja Podman - opcje bezpieczeństwa `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

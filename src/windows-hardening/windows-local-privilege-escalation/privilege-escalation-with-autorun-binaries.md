@@ -386,7 +386,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **Znajdź więcej lokalizacji Autoruns, takich jak rejestry, w** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Typowe mechanizmy utrzymywania trwałości złośliwego oprogramowania](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – Automatyczne uruchamianie podczas rozruchu lub logowania: klucze rejestru Run / folder Autostart](https://attack.mitre.org/techniques/T1547/001/)

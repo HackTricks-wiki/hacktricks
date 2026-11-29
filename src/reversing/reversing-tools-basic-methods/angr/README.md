@@ -214,7 +214,7 @@ Praktyczne przykłady wyszukiwania ścieżek, modelowania danych wejściowych, h
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [dokumentacja angr](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

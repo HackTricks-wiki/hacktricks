@@ -757,7 +757,7 @@ litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash 
 - [https://github.com/bnagy/francis/tree/master/exploitaben](https://github.com/bnagy/francis/tree/master/exploitaben)
 - [https://github.com/ant4g0nist/crashwrangler](https://github.com/ant4g0nist/crashwrangler)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Reagowanie na incydenty w OS X: skrypty i analiza](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
 - [2] [Jeremy Brown — Summer of Fuzz: MacOS — AppSec Village na DEF CON 29](https://www.youtube.com/watch?v=T5xfL9tEg44)

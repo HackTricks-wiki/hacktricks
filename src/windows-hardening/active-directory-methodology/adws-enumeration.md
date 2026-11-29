@@ -243,7 +243,7 @@ Kontynuuj łańcuch Kerberos S4U w [Resource-Based Constrained Delegation](resou
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [SpecterOps – Pamiętaj, aby używać SOAP(y) – poradnik operatora dotyczący skrytego zbierania danych AD za pomocą ADWS](https://specterops.io/blog/2025/07/25/make-sure-to-use-soapy-an-operators-guide-to-stealthy-ad-collection-using-adws/)
 - [2] [SoaPy GitHub](https://github.com/logangoins/soapy)

@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: Jeśli **proces, który utworzył persistence, natychmiast potem zakończy działanie**, daemon próbuje **uzyskać informacje** na jego temat, **nie udaje mu się to** i **nie może wysłać zdarzenia** informującego, że nowy element utrzymuje persistence.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [OBTS v6.0: „Demistyfikacja (i obchodzenie) zarządzania zadaniami w tle w macOS” - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Nowe narzędzie (dla deweloperów): „DumpBTM” - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

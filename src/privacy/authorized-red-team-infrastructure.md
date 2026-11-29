@@ -139,7 +139,7 @@ Nie dodawaj anti-forensics, niszczenia logów, compromised relays ani fałszywyc
 - [ ] Sprawy związane z provider abuse zostały zamknięte, a klient otrzymał końcowe source indicators.
 - [ ] Drugi operator potwierdza, że żadna infrastruktura nie pozostaje aktywna.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [NIST CSRC — Zasady Rules of Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final)

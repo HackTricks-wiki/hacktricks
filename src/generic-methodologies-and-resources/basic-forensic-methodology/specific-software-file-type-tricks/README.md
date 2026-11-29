@@ -64,6 +64,6 @@ zips-tricks.md
 mach-o-entitlements-and-ipsw-indexing.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 {{#include ../../../banners/hacktricks-training.md}}

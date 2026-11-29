@@ -84,7 +84,7 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 ```
 Poprawka upstream usuwa mechanizm fallbacku `VPATH\Modules\Setup.local` i sprawia, że `pybuilddir.txt` jest jedynym wskaźnikiem drzewa kompilacji. Preferuj stałą kompilację lub instalację per-user zarządzaną za pomocą aktualnego Python install manager. Gdy aktualizacja jest tymczasowo niemożliwa, zabezpiecz rozpoznanego przodka i wstępnie utwórz `Modules` z restrykcyjnymi ACL; kontrolowane pliki `._pth` lub `PYTHONHOME` mogą również zmienić mechanizm wyszukiwania, ale wymagają testów zgodności aplikacji.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Bishop Fox - CVE-2026-12003: Przejęcie ścieżki wyszukiwania Windows CPython i eskalacja lokalnych uprawnień](https://bishopfox.com/blog/python-software-foundation-python-3-11-0a3-to-3-15-0b2)
 - [2] [CPython issue #151544 - Ścieżki wyszukiwania w drzewie źródłowym mogą być włączane bez modyfikowania katalogu instalacyjnego](https://github.com/python/cpython/issues/151544)

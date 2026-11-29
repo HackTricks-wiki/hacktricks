@@ -69,7 +69,7 @@ Jest to technika na etapie badań, typu **white-box**, a nie zademonstrowany ata
 
 MLP w modelach obrazowych sprawiają, że składanie cech jest wyjątkowo bezpośrednie. W transformerze jest to trudniejsze, ponieważ attention musi zebrać wybrane aktywacje cech w tym samym strumieniu resztkowym; praca nie pokazuje, jak wymusić to dla kombinacji spoza rozkładu. Twierdzenia dotyczące manipulowania kierunkami behawioralnymi lub odmowy, fizycznych systemów wizyjnych bądź czołowych modeli pozostają zatem hipotezami.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Wilkinson i Anley — Wstępne badanie interpretowalnych ataków adwersarialnych poprzez interferencję cech w superpozycji (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpretowalne ataki adwersarialne w superpozycji](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

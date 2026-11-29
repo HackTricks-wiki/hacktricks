@@ -183,7 +183,7 @@ Administratorzy powinni monitorować i generować alerty dotyczące:
 - Zmian atrybutu `altSecurityIdentities` oraz wystawiania/odnawiania certyfikatów Enrollment Agent i User.
 - Dzienników wystawiania CA dotyczących żądań w imieniu innych użytkowników oraz nietypowych wzorców odnawiania.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Microsoft Support – KB5014754: Zmiany uwierzytelniania opartego na certyfikatach na kontrolerach domeny Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [SpecterOps – technika nadużycia ADCS ESC14](https://specterops.io/blog/2024/02/28/adcs-esc14-abuse-technique/)

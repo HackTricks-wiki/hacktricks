@@ -138,7 +138,7 @@ Sprawdź, czy payloady zawierają tekst dokumentów, identyfikatory użytkownik�
 
 Uwierzytelnianie na tych serwerach może też nastąpić zbyt późno. W serwerze FastAPI dla Pythona w Chroma (wersje od 1.0.0 co najmniej do 1.5.8, CVE-2026-45829) endpoint tworzenia kolekcji tworzył funkcję embeddingów dostarczoną przez klienta przed sprawdzeniem uwierzytelnienia. Konfiguracja wskazująca na kontrolowany przez atakującego model Hugging Face z `trust_remote_code: true` uruchamiała kod atakującego, nawet gdy żądanie było odrzucane. Frontend Rust nie był podatny.<sup>[[32]](#references)</sup> Gdy żądanie zawiera konfigurację modelu lub wtyczki, przetestuj je bez poświadczeń i sprawdź, czy następuje żądanie wychodzące do repozytorium modelu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Ollama — najczęściej zadawane pytania](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Dokumentacja API Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md)

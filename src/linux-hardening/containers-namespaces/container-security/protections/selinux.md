@@ -186,7 +186,7 @@ grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 Opcjonalny `selinux-warning-controller` kube-controller-manager wykrywa Pody, które współdzielą wolumen z niezgodnymi etykietami, i udostępnia metrykę `selinux_warning_controller_selinux_volume_conflict`. Włącz go i przeanalizuj przed aktualizacjami lub zmianą sposobu nadawania etykiet wolumenom; pomaga odróżnić rzeczywisty konflikt zasad od zwykłej awarii CSI lub systemu plików.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja Podman: --security-opt=option (label=disable)](https://docs.podman.io/en/v4.6.0/markdown/options/security-opt.html)
 - [2] [Kubernetes: Konfigurowanie kontekstu bezpieczeństwa dla Poda lub kontenera](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

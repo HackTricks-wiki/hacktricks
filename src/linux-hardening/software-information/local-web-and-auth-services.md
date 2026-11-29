@@ -142,6 +142,6 @@ Użytkownik hosta może uzyskać dostęp do zgodnego z AWS emulatora działając
 
 Zapisany sekret przydaje się do lokalnej eskalacji uprawnień tylko wtedy, gdy bieżąca tożsamość API może go pobrać, a osobne konto o wyższych uprawnieniach akceptuje odzyskane poświadczenie. Zaszyfrowany lokalny blob wymaga również uprawnień do odczytu pliku, zgodnego i dostępnego klucza KMS oraz algorytmu, a także faktycznych uprawnień do odszyfrowania. W przypadku [asymetrycznego klucza KMS](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html) żądanie odszyfrowania musi określać algorytm użyty do zaszyfrowania bloba. Podczas rutynowej enumeracji ogranicz automatyczne zbieranie informacji o hoście do danych o procesach, listenerach, ścieżkach konfiguracji i uprawnieniach do plików; nie pobieraj ani nie wyświetlaj wartości sekretów lub odszyfrowanego tekstu jawnego.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [VulnCheck — CWP2Shell: strona logowania, która nigdy nie odmawia](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

@@ -69,7 +69,7 @@ W przeciwieństwie do `PYTHONWARNINGS`/`PYTHONPATH` wymaga to, aby cel faktyczni
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Hackowanie za pomocą zmiennych środowiskowych - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — hook konfiguracji specyficznej dla witryny](https://docs.python.org/3/library/site.html)

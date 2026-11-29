@@ -113,7 +113,7 @@ Na co warto tutaj zwrócić uwagę:
 
 Te kontrole pozwalają ustalić, **które zasoby są widoczne w tej przestrzeni nazw**, **które z nich pochodzą z hosta** oraz **które są zapisywalne lub wrażliwe z punktu widzenia bezpieczeństwa**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [When Containers Lie: Escaping Root and Breaking Docker Isolation](https://www.kayssel.com/post/docker-security-2/)
 

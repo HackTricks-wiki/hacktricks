@@ -185,7 +185,7 @@ Po poprawce weryfikowane są **zarówno** ograniczenia wbudowane, jak i dostarcz
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Objective by the Sea #OBTS v6.0, dzień 2 (transmisja na żywo)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: omijanie Launch Constraints w macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

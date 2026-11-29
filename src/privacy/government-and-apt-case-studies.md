@@ -127,7 +127,7 @@ valid accounts + native tools
 | Infrastructure jest współdzielona i krótkotrwała | ORBs powiązane z Chinami | grupuj zachowania/topologię i śledź zmiany ról w czasie |
 | Wiele słabych separacji składa się w całość | persony KRLD + VPN + crypto + OTC | łącz dowody dotyczące tożsamości, urządzenia, sieci, płatności i sfery fizycznej |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Volexity — Atak Nearest Neighbor](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Zakłócenie działania botnetu routerów Moobot kontrolowanego przez GRU](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

@@ -19,7 +19,7 @@ W podatnych kernelach otwarcie pliku kontroli polityki AppArmor w securityfs prz
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Techniczne ostrzeżenie Qualys CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Baza wiedzy o podatności CrackArmor w Ubuntu](https://ubuntu.com/security/vulnerabilities/crackarmor)

@@ -201,7 +201,7 @@ Zachowaj ostrożność podczas pracy z pamięcią flash SPI/NAND we wczesnej faz
 - Jeśli urządzenie docelowe używa aktualizacji z dwoma slotami / A/B, zapoznaj się z technikami anti-rollback i slot-desync w [przeglądzie analizy firmware](README.md), aby nie przeoczyć luk w zaufaniu występujących wyłącznie w updaterze, poza samym bootloaderem.
 - Jeśli userland udostępnia `fw_printenv/fw_setenv`, sprawdź, czy `/etc/fw_env.config` odpowiada rzeczywistemu miejscu przechowywania środowiska. Nieprawidłowo skonfigurowane offsety mogą spowodować odczyt lub zapis niewłaściwego regionu MTD.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Metodyka testowania bezpieczeństwa firmware](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [Odkrycie LogoFAIL: zagrożenia związane z analizowaniem obrazów podczas rozruchu systemu](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

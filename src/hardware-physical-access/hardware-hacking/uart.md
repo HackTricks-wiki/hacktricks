@@ -255,7 +255,7 @@ Binwalk identyfikuje następnie znane sygnatury w odtworzonym pliku binarnym. Be
 
 U-Boot może wyłączyć możliwość przerwania, wymagać specyficznej dla producenta sekwencji klawiszy lub zablokować polecenia dotyczące pamięci RAM/pamięci flash. Reaguj na komunikat autoboot i log rozruchu, zamiast bezmyślnie wysyłać znaki. Jeśli nie można przerwać działania konsoli, zachowaj log rozruchu i przejdź do nieinwazyjnej metody pozyskiwania firmware’u.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Podręcznik referencyjny rodziny Microchip PIC32 — UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Dokumentacja Bus Pirate — tryb UART i limity elektryczne](https://docs.buspirate.com/docs/command-reference/#uart)

@@ -33,7 +33,7 @@ Dane weryfikacyjne haseł kont lokalnych i proces ich pozyskiwania opisano w sek
 
 macOS obsługuje również konta aplikacji pochodzące od zewnętrznych dostawców. Demon `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) pośredniczy w dostępie do danych Accounts framework, a wtyczki uwierzytelniające można znaleźć w `/System/Library/Accounts/Authentication/`. Są to konta aplikacji/usług, które niekoniecznie reprezentują tożsamości umożliwiające logowanie w oknie logowania macOS. `accountsd` odczytuje również znane typy kont z pliku `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Apple Developer — Ładunek zarządzania kontami na urządzeniu](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Uprawnienia BSD i własność: konta administracyjne i root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

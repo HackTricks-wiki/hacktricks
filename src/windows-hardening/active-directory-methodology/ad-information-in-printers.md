@@ -138,7 +138,7 @@ Używaj wyników wyłącznie do weryfikacji autoryzowanych zasobów. To, czy has
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [To tylko drukarka… Co najgorszego może się stać?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Drukarka wielofunkcyjna Xerox Versalink C7025: podatności na atak Pass-Back (naprawione)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

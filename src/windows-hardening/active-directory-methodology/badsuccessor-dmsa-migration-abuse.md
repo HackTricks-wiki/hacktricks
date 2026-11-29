@@ -101,7 +101,7 @@ Skorelowanie zdarzeń `4662` (modyfikacja atrybutu), `4741` (utworzenie konta ko
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [BadSuccessor: nadużywanie dMSA w celu eskalacji uprawnień w Active Directory – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – gdy dobre konta stają się złe: wykorzystywanie delegowanych kont usług zarządzanych](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

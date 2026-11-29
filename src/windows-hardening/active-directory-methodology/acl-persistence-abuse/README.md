@@ -449,7 +449,7 @@ Uwagi:
 - Po użyciu przywróć pierwotną zawartość i znaczniki czasu.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Nadużywanie ACL/ACE w Active Directory](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Konta uprzywilejowane i uprawnienia tokenu](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

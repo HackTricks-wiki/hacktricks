@@ -175,7 +175,7 @@ W przypadku wrażliwych dowodów zawsze pracuj na **kopii** i zachowaj hashe ory
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Wykorzystanie aCropalypse: odzyskiwanie obciętych plików PNG](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Trwałe payloady PHP w plikach PNG: jak wstrzyknąć kod PHP do obrazu i go tam zachować](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

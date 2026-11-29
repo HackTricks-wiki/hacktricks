@@ -383,7 +383,7 @@ Niepowodzenie wyświetlenia usług nie wyklucza dostępu do **znanej usługi**. 
 
 Jeśli ACL usługi przyznaje tej grupie uprawnienia do jej zmiany i uruchamiania, ustaw dowolne polecenie jako ścieżkę usługi, uruchom ją jako `LocalSystem`, a następnie przywróć pierwotne `binPath`. Jeśli kontrola usług jest zablokowana, skorzystaj z opisanych wyżej technik `Backup Operators`, aby skopiować `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [ired.team – Konta uprzywilejowane i uprawnienia tokenów](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Nadużywanie SeLoadDriverPrivilege w celu eskalacji uprawnień](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

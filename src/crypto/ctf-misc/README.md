@@ -30,7 +30,7 @@ Jeśli wyzwanie przyjmuje kod źródłowy w języku ezoterycznym i uruchamia go 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Esolang, wiki ezoterycznych języków programowania](https://esolangs.org/wiki/Main_Page)
 - [2] [Oryginalny opis rozwiązania WolvCTF 2024 Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

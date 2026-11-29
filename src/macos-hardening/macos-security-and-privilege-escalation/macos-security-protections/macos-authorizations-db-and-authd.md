@@ -81,7 +81,7 @@ W wersjach, które nadal to obsługują, używany jest `/usr/libexec/security_au
 
 <figure><img src="../../../images/image (10).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [authenticate-admin-nonshared - Omówienie uprawnienia autoryzacyjnego macOS](https://www.dssw.co.uk/reference/authorization-rights/authenticate-admin-nonshared/)
 - [2] [Przewodnik programowania Apple Authorization Services (archiwum)](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/)

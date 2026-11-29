@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Nawet po ominięciu Sandboxa TCC zapyta użytkownika, czy zezwolić procesowi na odczyt plików z pulpitu**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Jonathan Levin - Apple Sandbox: głębiej w odmętach (slajdy HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Ucieczka z Sandboxa Mac App Store](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

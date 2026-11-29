@@ -108,7 +108,7 @@ W przypadku wyborów dotyczących crypto przejdź do [Cryptocurrency Privacy](cr
 - [ ] Nie występuje unikanie progów, zabroniony kontrahent, mule, skradziony credential ani tożsamość osoby trzeciej.
 - [ ] Wymagane paragony, zatwierdzenia, dokumentacja podatkowa i informacje odzyskiwania są zaszyfrowane oraz objęte kontrolą dostępu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [US CFPB — Wniosek o informacje dotyczące gromadzenia, wykorzystywania i monetyzacji danych konsumentów dotyczących płatności i innych osobistych danych finansowych](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [European Central Bank — Badanie postaw konsumentów wobec płatności w strefie euro (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

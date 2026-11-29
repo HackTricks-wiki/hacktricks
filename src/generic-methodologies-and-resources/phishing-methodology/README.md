@@ -702,7 +702,7 @@ Wskazówki dotyczące obrony:
 - Uruchamiaj crawlery z fingerprintami przypominającymi urządzenia mobile i włączoną obsługą JS, aby ujawniać ukrytą treść.
 - Generuj alerty dotyczące podejrzanych odpowiedzi 500 po `POST /detect` w domenach zarejestrowanych niedawno.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Generowanie wariantów domen wykorzystywanych w phishingu (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Wykrywanie phishingu: narzędzia i techniki (0xPatrik)](https://0xpatrik.com/phishing-domains/)

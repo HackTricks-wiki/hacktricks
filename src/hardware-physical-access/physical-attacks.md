@@ -235,7 +235,7 @@ Po dziesiątym cyklu EC ustawia flagę, która nakazuje BIOS-owi wyczyścić NVR
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [GDDRHammer: znaczne zakłócanie wierszy DRAM — ataki Rowhammer między komponentami z użyciem współczesnych GPU](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: wykorzystanie GDDR do spreparowania tablic stron GPU dla zabawy i zysku](https://stefan1wan.github.io/files/GeForge.pdf)

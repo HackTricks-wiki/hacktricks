@@ -87,7 +87,7 @@ Najsilniejszym sygnałem jest rozbieżność między warstwami, a nie pojedyncza
 4. Callbacki obiektów/rejestru/procesów/obrazów, instancje minifiltrów i hooki, których adresy nie należą do zwykle wyliczanego drivera.
 5. Różnice między inwentaryzacjami procesów, modułów, callbacków i sieci opartymi na listach oraz na skanowaniu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Kaspersky Securelist - HoneyMyte udoskonala CoolClient za pomocą podpisanego rootkita jądra Windows](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [Plik README LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

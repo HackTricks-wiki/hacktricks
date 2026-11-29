@@ -164,7 +164,7 @@ Dystrybucja aplikacji **bez** entitlementu `com.apple.security.get-task-allow` u
 
 > Czytanie kodu źródłowego tych projektów pomaga zrozumieć zmiany API wprowadzone w macOS 13/14 oraz zachować kompatybilność między Intel a Apple Silicon.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Omijanie ograniczeń dotyczących binariów platformy za pomocą task_threads() - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
 - [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)

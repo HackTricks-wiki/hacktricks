@@ -165,7 +165,7 @@ W przypadku dozwolonego odczytu sekretu utwórz **nowe**, wąskie zapytanie doty
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [#OBTS v5.0: „Wytrych do pęku kluczy macOS” — Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

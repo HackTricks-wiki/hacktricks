@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 Jeśli kontrolery domeny działają w trybie **Full Enforcement**, dodaj `-sid <victim SID>` (lub użyj szablonu, który nadal zawiera rozszerzenie zabezpieczeń SID), aby odnowiony certyfikat końcowy nadal był silnie mapowany bez modyfikowania `altSecurityIdentities`. Atakujący z uprawnieniami administratora CA mogą też zmienić `policy\RenewalValidityPeriodUnits`, aby wydłużyć okres ważności odnawianych certyfikatów, zanim wystawią sobie certyfikat.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Microsoft KB5014754 – Zmiany dotyczące uwierzytelniania opartego na certyfikatach na kontrolerach domeny Windows (harmonogram wymuszania i silne mapowania)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – Dokumentacja poleceń oraz użycie forge/auth](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

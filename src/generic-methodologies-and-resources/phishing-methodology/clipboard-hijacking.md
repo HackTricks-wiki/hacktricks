@@ -296,7 +296,7 @@ Najnowsza telemetria Red Canary pokazuje, że trwałym wskaźnikiem **nie jest j
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Napraw kliknięcie: zapobieganie wektorowi ataku ClickFix](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [Pastejacking PoC – GitHub](https://github.com/dxa4481/Pastejacking)

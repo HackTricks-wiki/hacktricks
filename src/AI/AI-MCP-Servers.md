@@ -730,7 +730,7 @@ Kolejnym podejrzanym mechanizmem jest **preloadowanie kodu natywnego**. Skill, k
 - Zakładaj, że publiczne marketplace’y skillów oznaczają **niezaufane wykonywanie kodu** oraz **prompt injection**, a nie tylko ponowne wykorzystanie dokumentacji.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Model Context Protocol – wprowadzenie](https://modelcontextprotocol.io/introduction)
 - [2] [Powiadomienie o bezpieczeństwie MCP: ataki polegające na zatruwaniu narzędzi](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

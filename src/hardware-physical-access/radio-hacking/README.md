@@ -16,7 +16,7 @@ Praktyczny przebieg pracy obejmuje określenie pasma częstotliwości i szeroko�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Great Scott Gadgets - Radio definiowane programowo z HackRF](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

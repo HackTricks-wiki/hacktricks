@@ -145,7 +145,7 @@ Autoryzowany zespół może potrzebować, aby docelowy SOC nie rozpoznał płatn
 
 Tworzy to **ślepotę wobec uczestnika ćwiczenia**, a nie ślepotę wobec prawa, dostawcy lub governance.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [US DOJ — Ramy egzekwowania przepisów dotyczących kryptowalut (przykład peel-chain i dochodzenia DPRK)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Likwidacja ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

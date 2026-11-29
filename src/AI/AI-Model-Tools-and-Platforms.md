@@ -81,7 +81,7 @@ Aby przeprowadzić black-box fingerprinting i testowanie samodzielnie hostowanyc
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

@@ -259,7 +259,7 @@ Uwagi
 - Możesz zastosować tę samą logikę do innych często używanych komponentów COM; zawsze najpierw pobierz rzeczywisty `LIBID` z `HKCR\CLSID\{CLSID}\TypeLib`.
 - W systemach 64-bitowych możesz również utworzyć podklucz `win64` dla procesów 64-bitowych.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Przejmij TypeLib – nowa technika utrwalania COM (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – kampania ZipLine: zaawansowany atak phishingowy wymierzony w firmy w USA](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

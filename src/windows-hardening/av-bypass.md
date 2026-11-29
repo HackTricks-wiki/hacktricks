@@ -1562,7 +1562,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - `create_memory_based_log` przechodzi przez globalną tabelę wskaźników funkcji `memory_generators` i uruchamia po jednym wątku dla każdego włączonego modułu (Telegram, Discord, Steam, zrzuty ekranu, dokumenty, rozszerzenia przeglądarki itp.). Każdy wątek zapisuje wyniki do współdzielonych buforów i po około 45-sekundowym oczekiwaniu na zakończenie zgłasza liczbę plików.
 - Po zakończeniu wszystkie dane są pakowane do archiwum przy użyciu statycznie dołączonej biblioteki `miniz` jako `%TEMP%\\Log.zip`. Następnie `ThreadPayload1` czeka 15 sekund i przesyła archiwum strumieniowo w porcjach po 10 MB za pomocą HTTP POST na `http://<C2>:6767/upload`, podszywając się pod granicę `multipart/form-data` przeglądarki (`----WebKitFormBoundary***`). Do każdej porcji dodawane są nagłówki `User-Agent: upload`, `auth: <build_id>` i opcjonalnie `w: <campaign_tag>`, a w ostatniej porcji dodawane jest `complete: true`, aby C2 wiedział, że scalanie danych zostało zakończone.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Zaawansowane techniki unikania wykrycia: precyzyjne podmienianie modułów](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)

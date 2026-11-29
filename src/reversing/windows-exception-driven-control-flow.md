@@ -68,7 +68,7 @@ popfq
 
 Jeśli handler potrzebuje tylko jednego kroku, wyczyść `0x100` w polu `EFlags` wznowionego kontekstu przed kontynuowaniem. Odróżnij też kroki wywołane przez TF od zdarzeń sprzętowych punktów przerwania, sprawdzając adres wyzwalający i stan debugowania; oba mogą być zgłaszane jako `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Informacje o ustawieniach first-/second-chance w `sxe`, `sxd` i `sxi` WinDbg znajdziesz w sekcji [Automatyzacja wyjątków w WinDbg](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Check Point Research - Anti-debugowanie: wyjątki](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Obsługa wyjątków przez debugger](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

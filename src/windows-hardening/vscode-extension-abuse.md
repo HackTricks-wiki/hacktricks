@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Atakujący z dostępem do zapisu do udziału drop może przesłać przetestowany pakiet i poczekać na zadanie, które go wykorzysta. W przykładzie Checkpoint dostęp do udziału przywróconego konta umożliwiał zapis; konto o niskich uprawnieniach, używane na początku, mogło jedynie odczytywać zawartość udziału. Nie należy mylić tych dwóch warunków wstępnych. W przypadku rozszerzeń **Visual Studio** skorzystaj z osobnego rozdziału [Nadużycia rozszerzeń Visual Studio VSIX](visual-studio-vsix-extension-abuse.md), a nie z procedury dotyczącej VS Code.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Zdarzenia aktywacji](https://code.visualstudio.com/api/references/activation-events)

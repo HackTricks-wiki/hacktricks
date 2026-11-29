@@ -236,7 +236,7 @@ Można zauważyć, że nawet po wykonaniu tych czynności **istnienie pliku moż
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Tabela partycji GUID - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Jak skanować wpisy NTFS $I30 (katalogu) w poszukiwaniu śladów usuniętych plików](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

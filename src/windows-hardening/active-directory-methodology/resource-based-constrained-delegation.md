@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Jeśli podpisywanie LDAP/binding kanału są **wyłączone** i możesz utworzyć konto komputera, narzędzia takie jak **KrbRelayUp** mogą przekazać wymuszone uwierzytelnienie Kerberos do LDAP, ustawić `msDS-AllowedToActOnBehalfOfOtherIdentity` dla konta komputera na obiekcie docelowego komputera, a następnie natychmiast podszyć się pod **Administratora** przez S4U spoza hosta.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Merdający ogon: nadużywanie delegowania ograniczonego na podstawie zasobów do atakowania Active Directory](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Jeszcze słowo o delegowaniu – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

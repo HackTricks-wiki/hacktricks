@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Informacja o bezpieczeństwie Sudo: sudoedit umożliwia edycję dowolnych plików](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Dokumentacja Oracle Linux: konfiguracja drop-in systemd](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

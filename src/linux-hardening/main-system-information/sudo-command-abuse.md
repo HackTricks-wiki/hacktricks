@@ -291,7 +291,7 @@ Skrypt powłoki uruchamiany przez sudo jako root, który wywołuje [`mktemp -u` 
 - Jeśli edycja plików jest konieczna, ogranicz dokładną ścieżkę pliku i rozważ `sudoedit` z poprawionymi wersjami sudo oraz restrykcyjną obsługą środowiska.<sup>[[1]](#references)[[2]](#references)</sup>
 - Sprawdzaj `SETENV`, `env_keep`, zapisywalne katalogi robocze, zapisywalne ścieżki modułów/importu, `NOEXEC`, `use_pty` i logowanie, ale nie traktuj ich jako kompletnej piaskownicy.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [sudo(8) — strona podręcznika Linux](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — strona podręcznika Linux](https://man7.org/linux/man-pages/man5/sudoers.5.html)

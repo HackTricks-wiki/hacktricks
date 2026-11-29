@@ -1689,7 +1689,7 @@ W aktualnych jądrach Linux obsługujących capabilities plików **`CAP_SETPCAP`
 
 Wywołanie systemowe `capset()` może zmieniać własne zbiory effective, permitted i inheritable wątku, ale nowy zbiór permitted nie może zawierać capabilities spoza istniejącego zbioru permitted, a zmiany zbioru inheritable nadal podlegają ograniczeniom jądra.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [AttackDefense (Pentester Academy) - laboratoria eskalacji uprawnień z użyciem Linux capabilities](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - eskalacja uprawnień w Linux](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

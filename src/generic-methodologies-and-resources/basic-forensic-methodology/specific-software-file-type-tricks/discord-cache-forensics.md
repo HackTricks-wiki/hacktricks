@@ -88,7 +88,7 @@ CLI definiuje następujące opcje i nazwy plików wyjściowych:<sup>[[2]](#refer
 - Traktuj wyodrębnione adresy URL webhooków jak dane uwierzytelniające. Nie wywołuj ich wyłącznie po to, by sprawdzić, czy działają; przechowuj je w bezpieczny sposób, skoordynuj ich unieważnienie lub rotację, a do retro-huntingu wykorzystaj powiązaną telemetrię sieciową.<sup>[[7]](#references)</sup>
 - Usunięcie danych po stronie serwera nie gwarantuje zniszczenia lokalnych bajtów z cache. Jeśli pozyskanie danych jest możliwe, skopiuj cały katalog `Cache` oraz powiązane sąsiednie cache (`Code Cache`, `GPUCache`) przed ich usunięciem lub ponownym utworzeniem.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Discord Forensic Suite (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord Forensic Suite CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

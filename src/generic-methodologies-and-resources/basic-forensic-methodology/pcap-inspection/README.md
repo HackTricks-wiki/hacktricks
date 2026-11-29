@@ -212,7 +212,7 @@ wifi-pcap-analysis.md
 usb-keystrokes.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Przewodnik użytkownika Wireshark: otwieranie plików przechwytywania](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - internetowa usługa naprawy pcap / pcapng](https://f00l.de/hacking/pcapfix.php)

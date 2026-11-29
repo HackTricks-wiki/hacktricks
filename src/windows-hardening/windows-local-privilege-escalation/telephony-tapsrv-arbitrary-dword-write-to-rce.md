@@ -42,7 +42,7 @@ bez sprawdzania, czy `pszDomainUser` jest ścieżką mailslotu (`\\*\MAILSLOT\..
 - Wymuś walidację namespace mailslotu (`\\*\MAILSLOT\`) przed otwarciem ścieżek dostarczonych przez klienta.
 - Ogranicz uprawnienia ACL do `C:\Windows\TAPI\tsec.ini` i monitoruj zmiany; generuj alerty dotyczące wywołań `GetUIDllName`, które ładują ścieżki inne niż domyślne.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Kto jest na linii? Exploiting RCE in Windows Telephony Service (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)

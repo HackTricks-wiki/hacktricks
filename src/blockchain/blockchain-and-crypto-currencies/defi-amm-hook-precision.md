@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - Czy możesz skonstruować Δin, które ledwo przekracza granicę i powoduje korzystną gałąź zaokrąglania? Testuj oba kierunki oraz exactInput i exactOutput.
 - Czy hook śledzi środki lub delty przypisane do poszczególnych callerów, które można później wypłacić? Upewnij się, że pozostałości są neutralizowane.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Analiza powłamaniowa exploita Bunni (wrzesień 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Exploit Bunni V2: pełna analiza ataku](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

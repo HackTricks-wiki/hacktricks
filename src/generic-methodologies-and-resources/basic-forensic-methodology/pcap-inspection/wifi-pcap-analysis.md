@@ -44,7 +44,7 @@ W przypadku WPA/WPA2 Wireshark zwykle potrzebuje czterostronnego uzgadniania EAP
 
 Aby odszyfrować ruch TLS warstwy aplikacji po odzyskaniu ruchu Wi-Fi, zobacz [sztuczki Wiresharka](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Podręcznik użytkownika Wiresharka: ruch WLAN](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

@@ -47,7 +47,7 @@ W takim przypadku `osadecompile` odmawia odzyskania zwykłego kodu źródłowego
 
 Badania SentinelOne dotyczące run-only opisują, jak odzyskać strukturę pomimo tego ograniczenia. `applescript-disassembler` i `aevt_decompile` pomagają analizować skompilowany skrypt oraz dane Apple Event.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Omijanie zabezpieczeń prywatności użytkownika macOS TCC przez przypadek i z premedytacją](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [2] [Uruchamianie AppleScript w narzędziach CLI macOS: nieudokumentowane elementy](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)

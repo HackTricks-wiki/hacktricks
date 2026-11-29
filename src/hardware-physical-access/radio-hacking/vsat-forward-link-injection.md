@@ -18,7 +18,7 @@ Tunel IPsec lub VPN dla ruchu użytkowników nie uwierzytelnia wcześniejszej sy
 
 Wprowadzenie do analizy I/Q znajdziesz w sekcji [analiza sygnałów radiowych](../hardware-hacking/radio.md). Informacje o analizie firmware'u i parserów po stronie płytki znajdziesz w sekcji [analiza firmware'u](../firmware-analysis/). Wróć do [przeglądu Radio Hacking](./), aby poznać inne interfejsy.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Bisping i in. — Ataki polegające na wstrzykiwaniu sygnału bezprzewodowego na modemy satelitarne VSAT (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold i in. — VSAsTer: Ujawnienie nieodłącznych problemów bezpieczeństwa w obecnych praktykach dotyczących systemów VSAT (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

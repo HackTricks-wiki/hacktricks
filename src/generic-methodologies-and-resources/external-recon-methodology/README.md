@@ -748,7 +748,7 @@ Dostępnych jest kilka narzędzi, które wykonują część opisanych działań 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Jason Haddix – Metodologia bug hunterów v4.0: rozpoznanie](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

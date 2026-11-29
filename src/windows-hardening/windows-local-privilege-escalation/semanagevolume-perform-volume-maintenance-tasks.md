@@ -86,7 +86,7 @@ Jeśli możesz odczytać klucz prywatny Enterprise CA z magazynu kluczy komputer
 - W przypadku sekretów aplikacji poza ścieżką klucza CA, DPAPI lub DPAPI-NG mogą sprawić, że skopiowany plik danych nie wystarczy, ponieważ chronią go dla użytkownika, komputera, grupy lub innego uprawnionego podmiotu. Nie chroni to tekstu jawnego, do którego skompromitowany podmiot ma już dostęp.<sup>[[4]](#references)</sup>
 - Utrzymuj ścieżki przesyłania, plików tymczasowych i ekstrakcji jako niewykonywalne oraz odseparowane (zabezpieczenie kontekstu webowego, które często uzupełnia ten łańcuch działań post-exploitation).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Microsoft – Wykonywanie zadań konserwacji woluminu (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege użyte do odczytu klucza CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

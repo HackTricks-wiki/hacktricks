@@ -88,7 +88,7 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 Blokujcie to, EDR-y.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [DDexec: Technika uruchamiania plików binarnych bez zapisu na dysku i w ukryty sposób w systemie Linux](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — strona podręcznika systemu Linux](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)

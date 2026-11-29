@@ -53,7 +53,7 @@ W przypadku rzeczywistego celu ustal efektywne wartości `ZDOTDIR`/`HOME`, spraw
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Pliki startowe i zamykające Zsh](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Zalecenie dotyczące wstrzykiwania do środowiska startowego powłoki](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

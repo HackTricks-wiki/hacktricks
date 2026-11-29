@@ -45,7 +45,7 @@ Po injection uwierzytelnij się za pomocą dowolnego konta domenowego, ale użyj
 
 Dodatkowe wskazówki dotyczące hardeningu poświadczeń znajdziesz w sekcji [Ochrona poświadczeń systemu Windows](../stealing-credentials/credentials-protections.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Netwrix – Atak Skeleton Key w Active Directory (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

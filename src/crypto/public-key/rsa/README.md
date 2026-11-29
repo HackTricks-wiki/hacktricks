@@ -161,7 +161,7 @@ Dobre punkty wyjścia:
 - Szablony kryptograficzne Sage dla CTF: https://github.com/defund/coppersmith
 - Przeglądowy materiał źródłowy: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Trail of Bits - Rozkładanie „short-sleeve” kluczy RSA na czynniki za pomocą wielomianów](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)

@@ -39,7 +39,7 @@ Monitoruj zmiany w `...\Lsa\Security Packages` oraz nieoczekiwane ładowanie bib
 
 Jeśli jest to zgodne z danym środowiskiem, włącz dodatkową ochronę LSA i zbadaj niepodpisane lub nieoczekiwane biblioteki DLL SSP. Firma Microsoft opisuje ochronę LSA jako zabezpieczenie przed code injection, które mogłoby zagrozić poświadczeniom.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Microsoft Learn - Rejestrowanie bibliotek DLL SSP/AP](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

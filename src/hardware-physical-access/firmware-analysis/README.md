@@ -730,7 +730,7 @@ W ten sposób problem „zaszyfrowanego firmware’u” staje się bardziej ogó
 
 - [https://www.attify-store.com/products/offensive-iot-exploitation](https://www.attify-store.com/products/offensive-iot-exploitation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Cracking firmware’u z Claude: umiejętności na poziomie seniora, autonomia na poziomie juniora](https://bishopfox.com/blog/cracking-firmware-with-claude-senior-level-skill-junior-level-autonomy)
 - [2] [Metodyka testowania bezpieczeństwa firmware’u](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)

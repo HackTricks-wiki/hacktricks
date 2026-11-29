@@ -109,7 +109,7 @@ Na początek przeczytaj ten artykuł dotyczący podstawowych pojęć, które nal
 7.2.-fine-tuning-to-follow-instructions.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Budowa dużego modelu językowego (od podstaw) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 

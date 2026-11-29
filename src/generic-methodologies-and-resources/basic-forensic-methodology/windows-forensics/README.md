@@ -499,7 +499,7 @@ Security Event ID 1102 rejestruje wyczyszczenie dziennika inspekcji Security i n
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Czyszczenie funkcji Plug and Play w Windows](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - Badanie typowych procesów Windows](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

@@ -739,7 +739,7 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [https://github.com/0xZ0F/Z0FCourse_ReverseEngineering](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering)
 - [https://github.com/malrev/ABD](https://github.com/malrev/ABD) (deobfuskacja plików binarnych)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Upraszczanie obfuskacji MBA za pomocą CoBRA](https://blog.trailofbits.com/2026/04/03/simplifying-mba-obfuscation-with-cobra/)
 - [2] [Repozytorium CoBRA Trail of Bits](https://github.com/trailofbits/CoBRA)

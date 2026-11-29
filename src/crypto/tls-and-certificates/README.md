@@ -56,7 +56,7 @@ Podczas przeglądu walidatora lub decyzji o zaufaniu stosuj wymagania dotyczące
 
 Certificate Transparency udostępnia publicznie audytowalne dzienniki wystawionych certyfikatów.<sup>[[6]](#references)</sup> Podczas autoryzowanego rozpoznania zasobów wyszukaj domenę w crt.sh.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Dokumentacja OpenSSL - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [Dokumentacja OpenSSL - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

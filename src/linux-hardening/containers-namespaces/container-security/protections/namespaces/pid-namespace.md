@@ -212,7 +212,7 @@ Jeśli odkryjesz, że kontener działa z włączonym współdzieleniem PID hosta
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Komunikat bezpieczeństwa runc: ucieczka z kontenera przez nadużycie „masked path” spowodowane wyścigiem warunków podczas montowania (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Wydanie narzędzia — insject: wstrzykiwacz do Linux Namespace](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

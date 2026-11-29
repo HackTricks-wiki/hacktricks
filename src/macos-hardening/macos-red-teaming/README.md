@@ -274,7 +274,7 @@ Gdy plik zostanie pobrany w Safari, jeśli jest „bezpieczny”, zostanie **aut
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Zbieranie jabłek: Red Teaming środowisk MacOS w 2021 r. - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Przedstawiamy MacHound: rozwiązanie do ataków na macOS oparte na Active Directory](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

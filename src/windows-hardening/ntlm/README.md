@@ -350,7 +350,7 @@ Informacje o wariancie local reflection z **marca 2026 r.**, który wykorzystuje
 ../windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 - [1] [evilmog/ntlmv1-multi – narzędzie wielofunkcyjne NTLMv1](https://github.com/evilmog/ntlmv1-multi)
 - [2] [Przykładowe hashe Hashcat – NetNTLMv2 (tryb 5600)](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [3] [Kevin-Robertson/Invoke-TheHash – narzędzia PowerShell do Pass The Hash](https://github.com/Kevin-Robertson/Invoke-TheHash)

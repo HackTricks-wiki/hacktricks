@@ -192,7 +192,7 @@ Używaj języka określającego poziom pewności:
 
 Zawsze utrzymuj co najmniej dwie hipotezy: infrastruktura obsługiwana przez actora versus przejęty/współdzielony intermediary; jeden actor versus usługa multi-tenant; celowe omijanie wykrywania versus uzasadnione zachowanie privacy/CDN. Umiejętność wyjaśnienia niepewności jest częścią poprawnego wykrywania.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Google Cloud/Mandiant — Aktorzy szpiegowscy powiązani z Chinami używają sieci ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

@@ -50,7 +50,7 @@ Dwie niezależne czynności firmware mogą zatrzymać poprawny trace. Zmiana PLL
 
 Niezależnie od tego firmware może przełączyć pad SWO na inne urządzenie peryferyjne. W przykładzie konfiguracja alternate-function GPIO przełączyła PB3 na SDA interfejsu I2C2, więc żadne ustawienie dekodera nie mogło przywrócić trace na tym przewodzie. Znajdź w firmware odpowiednią inicjalizację GPIO, a następnie albo zastąp miejsca jej wywołań dopasowanymi rozmiarem instrukcjami Thumb NOP (`0xBF00` na każde półsłowo), albo zatrzymaj rdzeń i przywróć konfigurację pinu zgodną z trace przez SWD. Oba podejścia mogą wyłączyć odłączone urządzenie peryferyjne; zmianę wprowadzoną w czasie działania firmware może też ponownie nadpisać. Przywracając pin podczas działania programu, ustaw dzielnik SWO odpowiedni dla bieżącego HCLK.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Śledzenie instrukcji: śledzenie ARM na żywo za pomocą ETM, ITM i TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: konfiguracja STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

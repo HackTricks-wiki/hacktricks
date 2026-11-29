@@ -95,7 +95,7 @@ Najważniejsze wskazówki OPSEC podczas używania tego wariantu:<sup>[[5]](#refe
 - Microsoft rozpoczął wycofywanie **wystawiania biletów usługowych RC4** z powodu CVE-2026-20833; wymuszanie w KDC wyłącznie typów szyfrowania AES zarówno wzmacnia zabezpieczenia domeny, jak i jest zgodne z narzędziami diamond/sapphire (/opsec już wymusza AES). Używanie RC4 w sfałszowanych PAC będzie coraz bardziej rzucać się w oczy.<sup>[[6]](#references)</sup>
 - Projekt Splunk Security Content udostępnia telemetrię attack-range dla diamond tickets oraz wykrycia, takie jak *Windows Domain Admin Impersonation Indicator*, które koreluje nietypowe sekwencje Event ID 4768/4769/4624 i zmiany grup w PAC. Odtworzenie tego zbioru danych (lub wygenerowanie własnego za pomocą powyższych poleceń) pomaga zweryfikować pokrycie SOC dla T1558.001, a jednocześnie dostarcza konkretną logikę alertów do omijania.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Palo Alto Unit 42 – Kamienie szlachetne: nowa generacja ataków Kerberos (2022)](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket: Uwielbiamy bawić się biletami (2023)](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

@@ -227,7 +227,7 @@ Co jest tu interesujące:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [wykorzystywanie podatności socketu containerd, część 1](https://thegreycorner.com/2025/02/12/containerd-socket-exploitation-part-1.html)
 - [2] [Ryzyko związane z omijaniem Kubernetes API Server](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/)

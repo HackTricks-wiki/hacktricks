@@ -133,7 +133,7 @@ Firmware 1.0 (wrzesień 2024) rozszerzył bibliotekę uniwersalnych pilotów i d
 * Rozmieszczaj filtry odcinające IR lub detektory fali ciągłej wokół obszarów niejawnych, aby przerwać optyczne kanały ukryte.
 * Monitoruj integralność firmware kamer i urządzeń IoT, które udostępniają sterowane diody IR.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Flipper Zero: wpis na blogu o podczerwieni](https://blog.flipperzero.one/infrared/)
 - [2] [Atak EvilScreen: przejęcie smart-TV przez naśladowanie wielokanałowego sterowania pilotem (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

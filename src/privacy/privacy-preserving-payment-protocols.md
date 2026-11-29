@@ -126,7 +126,7 @@ Prywatność i audyt mogą współistnieć:
 - [ ] Wymagane zapisy dotyczące tożsamości, podatków, sankcji, źródła i organizacji pozostały zgodne z prawdą.
 - [ ] Mały test end-to-end, obejmujący recovery i proof audytowy, zakończył się powodzeniem.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

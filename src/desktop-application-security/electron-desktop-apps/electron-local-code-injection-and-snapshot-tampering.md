@@ -153,7 +153,7 @@ Wykrywanie i ograniczanie ryzyka
 - Preferuj lokalizacje instalacji z prawem zapisu wyłącznie dla administratora; ustal wartości bazowe i monitoruj skróty plików v8_context_snapshot.bin oraz browser_v8_context_snapshot.bin.
 - Wykrywaj nadpisywanie builtinów we wczesnym środowisku wykonawczym oraz nieoczekiwane zmiany snapshotów; generuj alerty, gdy deserializowane snapshoty nie odpowiadają oczekiwanym wartościom.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [JS-Tap v3: post-exploitation punktów końcowych za pomocą implantów JavaScript](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Podważanie kontroli integralności kodu w celu lokalnego umieszczenia backdoora w Signal, 1Password, Slack i innych aplikacjach](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

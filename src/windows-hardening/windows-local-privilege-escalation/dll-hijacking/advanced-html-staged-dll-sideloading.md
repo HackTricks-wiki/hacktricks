@@ -117,7 +117,7 @@ Ponieważ Rclone jest powszechnie używany do legalnych kopii zapasowych, obroń
 - Śledź **przekierowania C2**, które zwracają payloady tylko dla dokładnie określonych ciągów `User-Agent`, a w pozostałych przypadkach przekierowują do legalnych domen informacyjnych lub zdrowotnych.
 - Monitoruj pliki binarne **Rclone** pojawiające się poza lokalizacjami zarządzanymi przez dział IT, nowe pliki `rclone.conf` lub zadania synchronizacji pobierające dane z katalogów stagingowych, takich jak `C:\Users\Public`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Ashen Lepus powiązany z Hamasem atakuje podmioty dyplomatyczne na Bliskim Wschodzie nowym zestawem malware AshTag](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Ukryte między tagami: analiza technik unikania detekcji w HTML smuggling](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

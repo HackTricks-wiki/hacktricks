@@ -293,7 +293,7 @@ else:
     print("failed to solve")
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Przewodnik Z3Py z przykładami (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Przewodnik Z3 — teoria wektorów bitowych (Microsoft z3guide)](https://microsoft.github.io/z3guide/)

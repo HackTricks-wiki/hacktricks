@@ -196,7 +196,7 @@ Jeśli kontener ma już podejrzane mounty, szerokie capabilities lub współdzie
 
 Zachowanie Kubernetes jest tym, co najczęściej zaskakuje operatorów. W wielu klastrach seccomp nadal nie jest włączony, chyba że Pod go zażąda lub kubelet zostanie skonfigurowany tak, aby domyślnie używać `RuntimeDefault`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Linux kernel documentation: Seccomp BPF (SECure COMPuting with filters)](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 - [2] [Docker Docs: Seccomp security profiles for Docker](https://docs.docker.com/engine/security/seccomp/)

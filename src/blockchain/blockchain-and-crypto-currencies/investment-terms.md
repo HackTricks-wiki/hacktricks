@@ -65,7 +65,7 @@ Kupujący opcję otrzymuje prawo, a nie obowiązek, do jej wykonania zgodnie z w
 * **Kontrakty futures:** Zysk lub strata zależą od różnicy między ceną rynkową w dniu wygaśnięcia a ceną uzgodnioną w kontrakcie.
 * **Opcje:** Kupujący osiąga zysk, gdy rynek poruszy się w korzystnym kierunku o więcej niż wartość zapłaconej premii, przekraczając cenę wykonania. Sprzedający osiąga zysk, zatrzymując premię, jeśli opcja nie zostanie wykonana.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [CFTC - Cel ekonomiczny rynków futures](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Podstawy rynku futures](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

@@ -35,7 +35,7 @@ Sprawdź, czy rozwiązanie docelowe zapewnia dodatkowo następujące właściwo�
 - rozdziela produkcję od środowisk nieprodukcyjnych za pomocą odrębnych kluczy/kanałów lub uwierzytelnionych danych zasad wydania; oraz
 - instaluje już zweryfikowany otwarty plik (lub równoważny niezmienny uchwyt/obiekt), zamiast ponownie rozwiązywać tę samą ścieżkę.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Implementacja referencyjna Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: projektowanie bezpiecznego mechanizmu automatycznych aktualizacji Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

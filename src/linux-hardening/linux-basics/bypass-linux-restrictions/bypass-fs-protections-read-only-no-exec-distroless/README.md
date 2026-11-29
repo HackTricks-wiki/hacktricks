@@ -117,7 +117,7 @@ Jeśli nie ma zabezpieczeń **read-only/no-exec**, kanał komunikacji może zapi
 
 Przykłady wykorzystania podatności RCE do uzyskania **reverse shell** w języku skryptowym i uruchamiania plików binarnych z pamięci znajdziesz w projekcie [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [DEF CON 31 - Odkrywanie manipulacji pamięcią Linuxa na potrzeby skrywania działań i unikania wykrycia](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Ukryte włamania z DDexec-ng i dlopen() w pamięci - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

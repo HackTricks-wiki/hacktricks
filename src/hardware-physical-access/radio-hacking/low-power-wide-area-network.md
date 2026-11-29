@@ -94,7 +94,7 @@ Reaktywny jammer może nadawać po wykryciu preambuły LoRa i selektywnie zakł�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [LoRaWAN Auditing Framework (LAF)](https://github.com/IOActive/laf)
 - [2] [Przegląd LoRaPWN od Trend Micro](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)

@@ -555,7 +555,7 @@ Inny sposób wykorzystujący [**zdarzenia CoreGraphics**](https://objectivebythe
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [CVE-2020–9934: Obejście macOS Transparency, Consent, and Control (TCC) Framework](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8)
 - [2] [Przypadkowe i celowe obchodzenie zabezpieczeń prywatności użytkowników macOS TCC](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)

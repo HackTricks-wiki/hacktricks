@@ -504,7 +504,7 @@ Po kampanii odtwórz zapisany korpus kolejki, aby wygenerować raport pokrycia G
 
 Uruchom polecenie z **tym samym pakietem** i tym samym celem `-fuzz`, aby gosentry rozpoznał właściwy stan buforowanej kampanii.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Fuzzing z gramatyką mutacyjną](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

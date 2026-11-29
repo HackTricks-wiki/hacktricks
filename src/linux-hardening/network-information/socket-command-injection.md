@@ -71,7 +71,7 @@ Uwagi:
 - Ta klasa błędów wynika z zaufania do wartości pochodzących ze stanu nieuprzywilejowanego klienta (TIDs) i wiązania ich z uprzywilejowanymi signal handlers lub logiką.<sup>[[1]](#references)</sup>
 - Zwiększ poziom bezpieczeństwa, wymuszając uwierzytelnianie na socket, walidując formaty wiadomości i oddzielając uprzywilejowane operacje od dostarczanych z zewnątrz identyfikatorów wątków.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Jailbreak webOS dla zabawy (tylko dla zabawy)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS TV: Path Traversal, Authentication Bypass i przejęcie pełnej kontroli nad urządzeniem (SSD Disclosure)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

@@ -15,7 +15,7 @@ Flipper Zero to przenośne urządzenie wielofunkcyjne, które obsługuje następ
 
 Firmware, aplikacje, bazy danych i inne zasoby tworzone przez społeczność znajdziesz w kolekcji Awesome Flipper Zero.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Flipper Zero — oficjalny przegląd produktu](https://flipper.net/)
 - [2] [GitHub — Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

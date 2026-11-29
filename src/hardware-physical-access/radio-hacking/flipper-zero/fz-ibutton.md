@@ -35,7 +35,7 @@ Możesz emulować zapisany klucz, niezależnie od tego, czy został odczytany z 
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Oszwajanie kluczy iButton za pomocą Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Dokumentacja Flipper Zero - Odczytywanie kluczy iButton](https://docs.flipper.net/zero/ibutton/read)

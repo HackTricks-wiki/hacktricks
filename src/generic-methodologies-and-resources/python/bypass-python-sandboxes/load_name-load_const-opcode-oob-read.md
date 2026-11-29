@@ -335,7 +335,7 @@ Dodatkowe pomysły na mitigację
 - Nie zezwalaj na arbitralne użycie `CodeType.replace(...)` na niezaufanych danych lub dodaj ścisłe kontrole strukturalne wynikowego obiektu kodu.
 - Rozważ uruchamianie niezaufanego kodu w osobnym procesie z sandboxingiem na poziomie systemu operacyjnego (seccomp, job objects, containers), zamiast polegać na semantyce CPython.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Writeup Splitline z HITCON CTF 2022 „V O I D” (źródło tej techniki i ogólny łańcuch exploita)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Dokumentacja `dis` dla Python 3.13 (indeksy bytecode, spakowane operandy nazw i inline caches)](https://docs.python.org/3.13/library/dis.html)

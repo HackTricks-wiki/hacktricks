@@ -1007,7 +1007,7 @@ return 0;
 > [!TIP]
 > Nowsze wersje macOS rozdzielają również nadużycia sesji pulpitu między **Input Monitoring** (`kTCCServiceListenEvent`) a **synthetic input** (`kTCCServicePostEvent`). Jeśli potrzebujesz keyloggingu, przechwytywania ekranu lub wstrzykiwania surowych zdarzeń zamiast automatyzacji AXUIElement, sprawdź [macOS Input Monitoring, Screen Capture & Accessibility Abuse](../macos-input-monitoring-screen-capture-accessibility.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Cisco Talos - Jak wiele podatności w aplikacjach Microsoft dla macOS toruje drogę do kradzieży uprawnień](https://blog.talosintelligence.com/how-multiple-vulnerabilities-in-microsoft-apps-for-macos-pave-the-way-to-stealing-permissions/)
 - [2] [CoreLocationCLI](https://github.com/fulldecent/corelocationcli)

@@ -125,7 +125,7 @@ Pola karty agenta i wyniki zadań są również niezaufanymi danymi wejściowymi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Specyfikacja protokołu A2A](https://a2a-protocol.org/latest/specification/)
 - [2] [Blog Google Developers — Zapowiedź protokołu Agent2Agent (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

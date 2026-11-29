@@ -50,7 +50,7 @@ MediaTek spatchował Carbonara; nowsza podatność, **heapb8**, atakuje handler 
 - Urządzenia, w których adres/rozmiar DA2 nie są sprawdzane, a DA1 zachowuje zapisywalny oczekiwany hash, są podatne. Jeśli późniejszy Preloader/DA wymusza ograniczenia adresów lub utrzymuje hash jako immutable, Carbonara jest mitigowane.
 - Włączenie DAA i zapewnienie, że DA1/Preloader weryfikują parametry BOOT_TO (bounds + autentyczność DA2), zamyka primitive. Zamknięcie wyłącznie patchowania hasha bez ograniczenia ładowania nadal pozostawia ryzyko arbitrary write.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Carbonara: Exploit MediaTek, którego nikt nie obsłużył](https://shomy.is-a.dev/blog/article/serving-carbonara)
 - [2] [Dokumentacja Carbonara exploit](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)

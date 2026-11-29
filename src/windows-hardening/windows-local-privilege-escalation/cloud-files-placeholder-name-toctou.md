@@ -34,7 +34,7 @@ Ten prymityw umożliwia jedynie tworzenie chronionych plików lub katalogów. Wy
 
 Informacje o uzupełniających technikach celowo poszerzających wyścigi podczas wyszukiwania ścieżek w Windows znajdziesz w artykule [Kernel Race Condition Exploitation via Object Manager Slow Paths](kernel-race-condition-object-manager-slowdown.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Exodus Intelligence - Eskalacja uprawnień przez TOCTOU w minifiltrze Cloud Files systemu Microsoft Windows](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - Funkcja CfCreatePlaceholders](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

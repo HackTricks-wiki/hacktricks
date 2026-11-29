@@ -194,7 +194,7 @@ Podczas odtwarzania PoC uwzględnij trzy defekty niezawodności w opublikowanym 
 - Wymuszaj górne limity głębokości/długości ścieżki OM przed dereferencją nazw kontrolowanych przez użytkownika. Odrzucanie zbyt długich nazw zmusza atakujących z powrotem do okna mikrosekundowego.
 - Instrumentuj wzrost przestrzeni nazw object managera (ETW `Microsoft-Windows-Kernel-Object`), aby wykrywać podejrzane łańcuchy złożone z tysięcy komponentów pod `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Project Zero – Techniki exploitation systemu Windows: wygrywanie race conditions podczas wyszukiwania ścieżek](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

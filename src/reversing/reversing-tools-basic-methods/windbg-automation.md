@@ -83,7 +83,7 @@ W przypadku logiki trudnej do zapisania w języku poleceń PyKD udostępnia Pyth
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Corelan: Debugowanie — automatyzacja i skrypty WinDBG(X) — część 1](https://corelan.be/index.php/2026/04/17/debugging-windbgx-automation-scripting-part-1)
 - [2] [Microsoft: sx, sxd, sxe, sxi, sxn, sxr, sx- (ustawianie wyjątków)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)

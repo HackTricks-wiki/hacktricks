@@ -251,7 +251,7 @@ Ostrzeżenia operacyjne: backendy chmurowe mogą eksfiltrować pliki cookie sesj
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Integracja Burp MCP + Codex CLI i poprawka handshake w Caddy](https://pentestbook.six2dez.com/others/burp)
 - [2] [BApp Burp MCP Server](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

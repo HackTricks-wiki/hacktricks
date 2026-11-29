@@ -237,7 +237,7 @@ Kryteria zaliczenia: zero personal accounts/workstation keys; zero cross-engagem
 6. Usuń venue NAC/DHCP reservations, broker routes, DNS, cloud roles, alert rules i tymczasowe kontakty.
 7. Udokumentuj zaobserwowane detection, brakującą telemetry, time to quarantine oraz każdy artifact ujawniony przez capture.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [NIST — Katalog możliwości cyberbezpieczeństwa urządzeń IoT](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Koncepcje i krótkotrwałe tożsamości workloadów](https://spiffe.io/docs/latest/spiffe/concepts/)

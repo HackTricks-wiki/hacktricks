@@ -411,7 +411,7 @@ Praktyczne łańcuchy opisane na tej stronie sprawdzono na lokalnym węźle Linu
 
 Ten sam węzeł udostępniał `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` i `config.gz`, ale nie udostępniał `uevent_helper`, zmiennych EFI, wpisów termicznych ani `sched_debug`. Nie uruchamiano destrukcyjnych mechanizmów wyzwalających w jądrze. Potwierdza to, że łańcuchy obejmujące root hosta, `/var`, stan kubelet, sockety i procesy hosta można odtworzyć, natomiast techniki wykorzystujące mechanizmy pomocnicze procfs/sysfs należy uzależniać od konkretnego jądra, trybu montowania, ścieżki payloadu i mechanizmu wyzwalającego.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Lokalne pliki i ścieżki używane przez Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Kontener cilium-agent może uzyskać dostęp do hosta przez montowanie `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

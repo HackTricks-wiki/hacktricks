@@ -254,7 +254,7 @@ Zmiana wyniku jest dowodem na **przejęcie kontroli nad sędzią**, a nie dowode
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [scikit-learn - Wstępne przetwarzanie danych](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - Uzupełnianie brakujących wartości](https://scikit-learn.org/stable/modules/impute.html)

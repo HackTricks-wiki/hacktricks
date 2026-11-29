@@ -147,7 +147,7 @@ macos-launch-environment-constraints.md
 
 W badaniach iOS i jailbreakingu nadal można spotkać tradycyjny model **loadable trust caches**, używany do tworzenia whitelisty dla binariów podpisanych ad-hoc.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [XNU — `security/mac_policy.h` (MACF policy ops AMFI registers, incl. `mpo_policy_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `osfmk/kern/cs_blobs.h` (`CS_*` code-signing flags AMFI sets)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)

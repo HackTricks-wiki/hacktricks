@@ -295,7 +295,7 @@ Dla każdej ścieżki wypełnij tę tabelę przed wdrożeniem i po zebraniu dany
 
 Jeśli jeden typowy dostawca może wypełnić każdą kolumnę, architektura zapewnia ukrycie przed celem, ale nie solidne rozdzielenie. Jeśli żaden wewnętrzny kontroler nie może powiązać aktywności z ćwiczeniem, taka architektura nie nadaje się do profesjonalnego red teamingu.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [MITRE ATT&CK — Pozyskiwanie infrastruktury (T1583), kompromitowanie infrastruktury (T1584) i proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Aktorzy szpiegowscy powiązani z Chinami korzystają z sieci ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

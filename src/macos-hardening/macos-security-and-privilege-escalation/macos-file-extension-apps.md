@@ -209,7 +209,7 @@ Jeśli Twoim celem jest pasywne wykonanie kodu przez samo przeglądanie folderu 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Objective-See - Zdalne przejęcie Maca za pomocą niestandardowych schematów URL](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Ominięcie Gate: bliższe spojrzenie na luki w Gatekeeperze w macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

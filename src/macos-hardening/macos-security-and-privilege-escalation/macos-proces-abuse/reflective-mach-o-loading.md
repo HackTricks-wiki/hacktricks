@@ -40,7 +40,7 @@ PoC opiera się na wewnętrznym działaniu środowiska uruchomieniowego Objectiv
 
 W testach autora obraz załadowany refleksyjnie nie pojawia się w `dyld_all_image_infos`. Jego anonimowe mapowania z uprawnieniami wykonywania mogą być natomiast widoczne w `vmmap` jako nienazwane regiony `dylib`; próbkowane ramki mogą być wyświetlane jako `<unknown binary>`. Są to wskazówki przydatne podczas inspekcji, ale nie pozwalają wiarygodnie przypisać obrazu do tego loadera. Dostęp do informacji o zadaniach innego procesu wymaga odpowiednich uprawnień. Zobacz [zrzuty pamięci macOS](../macos-files-folders-and-binaries/macos-memory-dumping.md), aby poznać ograniczenia dostępu do procesów.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [LLVM JIT, Objective-C i Swift w macOS: zbiór wiedzy](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [Przywracanie refleksyjnego ładowania kodu w macOS (część I)](https://objective-see.org/blog/blog_0x7C.html)

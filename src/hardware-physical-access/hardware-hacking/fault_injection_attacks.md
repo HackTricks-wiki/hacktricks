@@ -6,7 +6,7 @@ Wstrzykiwanie błędów — w pracach nad bezpieczeństwem sprzętu często nazy
 
 Typowe techniki polegają na manipulowaniu napięciem zasilania lub sygnałem zegarowym, wprowadzaniu zakłóceń elektromagnetycznych albo stosowaniu stymulacji optycznej lub laserowej.<sup>[[1]](#references)</sup> Różnią się precyzją i inwazyjnością, ale skuteczne testy zazwyczaj wymagają powtarzalnego wyzwalania oraz systematycznego sprawdzania różnych wartości czasu, szerokości impulsu i natężenia. Zacznij od stabilnego stanu bazowego, osobno zapisuj restarty i nieprawidłowe wyniki, a następnie zmieniaj jeden parametr naraz.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Hayashi et al. - Nieinwazyjna metoda wstrzykiwania błędów bez wyzwalania, oparta na celowych zakłóceniach elektromagnetycznych](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Dokumentacja ChipWhisperer - Przegląd i porównanie sprzętu do przechwytywania](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)

@@ -227,7 +227,7 @@ For more object-level runtime triage once you can already inspect the process, c
 - `sleepimage` pozostaje istotny głównie w scenariuszach **hibernacji/safe sleep**, ale współczesne systemy zwykle go chronią, dlatego należy traktować go jako **źródło artefaktów do sprawdzenia**, a nie jako niezawodną ścieżkę pozyskiwania danych.
 - W nowszych wydaniach macOS **zrzut na poziomie procesu** jest zazwyczaj bardziej realistyczny niż **tworzenie pełnego obrazu pamięci fizycznej**, chyba że masz kontrolę nad polityką uruchamiania, stanem SIP i ładowaniem kextów.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [To Allow or Not to get-task-allow: macOS Security Analysis](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
 - [2] [leaks(1) man page](https://keith.github.io/xcode-man-pages/leaks.1.html)
