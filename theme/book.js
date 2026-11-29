@@ -789,7 +789,7 @@ function codeInterfaceMessages(language) {
     const referenceLabels = {
         af: "Verwysings", de: "Quellen", el: "Πηγές", en: "References", es: "Referencias", fr: "Références",
         hi: "संदर्भ", it: "Riferimenti", ja: "参考資料", ko: "참고 자료", pl: "Źródła", pt: "Referências",
-        sr: "Литература", sw: "Marejeleo", tr: "Kaynaklar", uk: "Джерела", vi: "Tài liệu tham khảo", zh: "参考资料",
+        sr: "Literatura", sw: "Marejeleo", tr: "Kaynaklar", uk: "Джерела", vi: "Tài liệu tham khảo", zh: "参考资料",
     };
     // Citations and external links use #references. Localize only the standard heading text.
     for (const link of document.querySelectorAll('main h2#references > a.header[href="#references"]')) {

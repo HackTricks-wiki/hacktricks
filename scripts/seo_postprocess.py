@@ -93,7 +93,7 @@ REFERENCE_LABELS = {
     "af": "Verwysings", "de": "Quellen", "el": "Πηγές", "en": "References",
     "es": "Referencias", "fr": "Références", "hi": "संदर्भ", "it": "Riferimenti",
     "ja": "参考資料", "ko": "참고 자료", "pl": "Źródła", "pt": "Referências",
-    "sr": "Литература", "sw": "Marejeleo", "tr": "Kaynaklar", "uk": "Джерела",
+    "sr": "Literatura", "sw": "Marejeleo", "tr": "Kaynaklar", "uk": "Джерела",
     "vi": "Tài liệu tham khảo", "zh": "参考资料",
 }
 REFERENCE_HEADING = '<h2 id="references"><a class="header" href="#references">References</a></h2>'
