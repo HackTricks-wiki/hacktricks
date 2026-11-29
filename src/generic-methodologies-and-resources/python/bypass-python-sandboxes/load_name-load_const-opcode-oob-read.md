@@ -10,7 +10,7 @@
 
 इसके बाद का payload उस recovered name का पुनः उपयोग करके sandbox escape बनाता है।<sup>[[1]](#references)</sup>
 
-### Overview <a href="#overview-1" id="overview-1"></a>
+### <span class="translation-source-anchor" id="overview"></span>अवलोकन <a href="#overview-1" id="overview-1"></a>
 
 Challenge wrapper छोटा है और उसे evaluate करने से पहले एक expression compile करता है:<sup>[[1]](#references)</sup>
 ```python

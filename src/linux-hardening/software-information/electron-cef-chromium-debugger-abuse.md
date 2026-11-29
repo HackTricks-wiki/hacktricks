@@ -4,7 +4,7 @@
 
 ऐतिहासिक व्यावहारिक उदाहरणों में Multimaster walkthrough और CVE-2019-1414 Visual Studio Code debugger attack शामिल हैं; इन्हें version-specific संदर्भ के रूप में इस्तेमाल करें, न कि यह मानकर कि हर मौजूदा Electron या Chromium target में समान primitives उपलब्ध हैं।<sup>[[1]](#references)[[3]](#references)</sup>
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 [दस्तावेज़ों से](https://nodejs.org/learn/getting-started/debugging): `--inspect` switch के साथ शुरू किए जाने पर, Node.js process debugging client के लिए सुनता है। **डिफ़ॉल्ट रूप से**, यह host और port **`127.0.0.1:9229`** पर सुनता है। हर process को एक **अद्वितीय** **UUID** भी दिया जाता है।<sup>[[4]](#references)</sup>
 

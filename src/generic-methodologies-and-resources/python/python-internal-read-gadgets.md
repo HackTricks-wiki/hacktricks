@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 [**Python Format Strings**](bypass-python-sandboxes/index.html#python-format-string) या [**Class Pollution**](class-pollution-pythons-prototype-pollution.md) जैसी विभिन्न vulnerabilities आपको **Python के internal data को read करने की अनुमति दे सकती हैं, लेकिन code execute करने की नहीं**। इसलिए, एक pentester को इन read permissions का अधिकतम उपयोग करके **sensitive privileges प्राप्त करने और vulnerability को escalate करने** की आवश्यकता होगी।
 

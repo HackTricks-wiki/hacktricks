@@ -767,7 +767,7 @@ laps.md
 
 Microsoft **Forest** को security boundary मानता है। इसका अर्थ है कि **एक domain compromise होने से संभावित रूप से पूरा Forest compromise हो सकता है**।<sup>[[1]](#references)</sup>
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 [**Domain trust**](<http://technet.microsoft.com/en-us/library/cc759554(v=ws.10).aspx>) एक security mechanism है, जो एक **domain** के user को दूसरे **domain** के resources तक access करने देता है। यह मूलतः दोनों domains के authentication systems के बीच एक connection बनाता है, जिससे authentication verification आसानी से हो पाता है। जब domains के बीच trust स्थापित होता है, तो वे अपने **Domain Controllers (DCs)** में कुछ विशिष्ट **keys** का आदान-प्रदान करके उन्हें सुरक्षित रखते हैं। ये keys trust की अखंडता के लिए महत्वपूर्ण हैं।
 

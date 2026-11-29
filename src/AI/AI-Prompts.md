@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 AI prompts, AI models को वांछित आउटपुट बनाने का निर्देश देने के लिए आवश्यक हैं। काम के आधार पर वे सरल या जटिल हो सकते हैं। यहाँ कुछ बुनियादी AI prompts के उदाहरण दिए गए हैं:
 - **Text Generation**: "प्यार करना सीख रहे एक रोबोट के बारे में एक छोटी कहानी लिखें।"

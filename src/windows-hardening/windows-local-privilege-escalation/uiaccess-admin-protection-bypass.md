@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 - Windows AppInfo accessibility के लिए UIAccess applications शुरू करने हेतु उपयोग किए जाने वाले internal `RAiLaunchAdminProcess` path को expose करता है। UIAccess, User Interface Privilege Isolation (UIPI) boundaries के पार selected interaction की अनुमति देता है; यह हर process-security boundary का general bypass नहीं है।<sup>[[1]](#references)[[3]](#references)</sup>
 - UIAccess को सीधे enable करने के लिए **SeTcbPrivilege** के साथ `NtSetInformationToken(TokenUIAccess)` आवश्यक है, इसलिए low-priv callers service पर निर्भर रहते हैं। UIAccess set करने से पहले service target binary पर ये तीन checks करती है:
 - Embedded manifest में `uiAccess="true"` मौजूद हो।

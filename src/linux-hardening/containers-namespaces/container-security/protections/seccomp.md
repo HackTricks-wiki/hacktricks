@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 **seccomp** वह mechanism है जो kernel को उन syscalls पर filter लागू करने देता है जिन्हें कोई process invoke कर सकता है। Containerized environments में seccomp का उपयोग सामान्यतः filter mode में किया जाता है, ताकि process को केवल अस्पष्ट अर्थ में "restricted" चिह्नित न किया जाए, बल्कि उसे एक ठोस syscall policy के अधीन रखा जाए। यह महत्वपूर्ण है क्योंकि कई container breakouts के लिए बहुत विशिष्ट kernel interfaces तक पहुंच आवश्यक होती है। यदि process संबंधित syscalls को सफलतापूर्वक invoke नहीं कर सकता, तो namespace या capability की किसी भी बारीकी के प्रासंगिक होने से पहले ही attacks की एक बड़ी श्रेणी समाप्त हो जाती है।
 

@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 अगर आपको नहीं पता कि Electron क्या है, तो आप [**यहाँ बहुत सारी जानकारी पा सकते हैं**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation)। फ़िलहाल बस इतना जान लें कि Electron **node** चलाता है।\
 और node में कुछ **parameters** और **env variables** होते हैं, जिनका इस्तेमाल बताई गई file के अलावा अन्य code को **execute कराने** के लिए किया जा सकता है।

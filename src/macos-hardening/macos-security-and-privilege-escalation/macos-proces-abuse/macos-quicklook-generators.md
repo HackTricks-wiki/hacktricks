@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 Quick Look macOS का **file preview framework** है। जब कोई user Finder में किसी file को select करता है, Space दबाता है, उस पर hover करता है, या thumbnails enabled वाली directory देखता है, तो Quick Look **automatically एक generator plugin load करता है** ताकि file को parse करके उसका visual preview render किया जा सके।<sup>[[1]](#references)</sup>
 

@@ -4,7 +4,7 @@
 
 ## Automator Actions & Workflows
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 **Automator** macOS का visual automation tool है। यह **workflows** (`.workflow` bundles) को execute करता है, जो **actions** (`.action` bundles) से बने होते हैं। Automator, **Folder Actions**, **Quick Actions**, और **Shortcuts** integration को भी power करता है। आधुनिक macOS में workflows को **Shortcuts** में **import** भी किया जा सकता है, इसलिए वही malicious logic Finder Quick Action, `~/Library/Services/` के अंतर्गत user service, या legacy Automator actions द्वारा backed shortcut के रूप में दिखाई दे सकता है।
 
@@ -105,7 +105,7 @@ end tell'
 
 ## Preference Panes
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information-1"></span>बुनियादी जानकारी
 
 Preference panes (`.prefPane` bundles), **System Settings** (पूर्व में System Preferences) द्वारा load किए जाने वाले plugins हैं। ये system या third-party features के लिए configuration UI panels प्रदान करते हैं। पुराने systems पर इन्हें सीधे `System Preferences` द्वारा load किया जाता था; नए releases पर third-party panes को आमतौर पर System Settings से शुरू की गई **legacy loader XPC service** broker करती है।
 
@@ -195,7 +195,7 @@ NSString *password = passwordField.stringValue;
 
 ## NSServices
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information-2"></span>बुनियादी जानकारी
 
 **NSServices** applications को **Services menu** (right-click → Services) के माध्यम से अन्य apps को functionality प्रदान करने की अनुमति देते हैं। जब कोई user text या data चुनकर किसी service को invoke करता है, तो चुना गया data processing के लिए **service provider को भेजा जाता है**।
 

@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 Container compromise के कई वास्तविक मामले namespace escape से शुरू नहीं होते। वे runtime control plane तक पहुँच से शुरू होते हैं। यदि कोई workload mounted Unix socket या exposed TCP listener के ज़रिए `dockerd`, `containerd`, CRI-O, Podman या kubelet से बात कर सकता है, तो attacker बेहतर privileges वाला नया container बनाने, host filesystem mount करने, host namespaces से जुड़ने या संवेदनशील node जानकारी हासिल करने का अनुरोध कर सकता है। ऐसे मामलों में runtime API ही वास्तविक security boundary है, और इसे compromise करना व्यावहारिक रूप से host को compromise करने जैसा है।
 

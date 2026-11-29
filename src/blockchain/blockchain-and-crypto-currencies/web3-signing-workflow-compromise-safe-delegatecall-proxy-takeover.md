@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 एक cold-wallet theft chain में **Safe{Wallet} web UI का supply-chain compromise** और **एक on-chain delegatecall primitive, जिसने proxy के implementation pointer (slot 0) को overwrite कर दिया**—दोनों शामिल थे। मुख्य निष्कर्ष हैं:
 

@@ -2,7 +2,7 @@
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 Mount namespace उस **mount table** को नियंत्रित करता है जिसे कोई process देखता है। यह सबसे महत्वपूर्ण container isolation features में से एक है, क्योंकि root filesystem, bind mounts, tmpfs mounts, procfs view, sysfs exposure और कई runtime-specific helper mounts, सभी उसी mount table के माध्यम से व्यक्त किए जाते हैं। दो processes दोनों `/`, `/proc`, `/sys` या `/tmp` को access कर सकते हैं, लेकिन वे paths किस स्थान पर resolve होंगे, यह इस बात पर निर्भर करता है कि वे किस mount namespace में हैं।
 

@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 Windows Accessibility features user configuration को HKCU के अंतर्गत persist करती हैं और उसे per-session HKLM locations में propagate करती हैं। **Secure Desktop** transition (lock screen या UAC prompt) के दौरान, **SYSTEM** components इन values को दोबारा copy करते हैं। यदि **per-session HKLM key user द्वारा writable** है, तो यह एक privileged write choke point बन जाती है, जिसे **registry symbolic links** से redirect किया जा सकता है और इससे **arbitrary SYSTEM registry write** प्राप्त होता है।<sup>[[1]](#references)</sup>
 

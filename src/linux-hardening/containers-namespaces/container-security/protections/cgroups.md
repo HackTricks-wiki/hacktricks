@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 Linux **control groups** kernel में processes को accounting, limiting, prioritization और policy enforcement के लिए एक साथ group करने के लिए उपयोग किया जाने वाला mechanism हैं। यदि namespaces मुख्य रूप से resources के view को isolate करने के बारे में हैं, तो cgroups मुख्य रूप से यह नियंत्रित करने के बारे में हैं कि processes का कोई set उन resources में से **कितनी मात्रा** consume कर सकता है और कुछ मामलों में, वे **किन classes of resources** के साथ interact कर सकते हैं। Containers लगातार cgroups पर निर्भर करते हैं, भले ही user उन्हें सीधे कभी न देखे, क्योंकि लगभग हर modern runtime को kernel को यह बताने का तरीका चाहिए कि "ये processes इस workload से संबंधित हैं और इन पर ये resource rules लागू होते हैं"।
 

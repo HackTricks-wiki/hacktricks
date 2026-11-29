@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 एक अच्छे container assessment को दो समानांतर सवालों के जवाब देने चाहिए। पहला, मौजूदा workload से attacker क्या कर सकता है? दूसरा, operator के किन विकल्पों के कारण यह संभव हुआ? Enumeration tools पहले सवाल में मदद करते हैं, और hardening guidance दूसरे में। दोनों को एक ही पेज पर रखने से यह section escape tricks की सूची भर न रहकर field reference के रूप में अधिक उपयोगी बनता है।
 

@@ -4,7 +4,7 @@
 
 ## Ad-Hoc Signed Binaries
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 **Ad-hoc signing** (`CS_ADHOC`) एक **code signature** बनाता है जिसमें **certificate chain** नहीं होती। यह अभी भी signed code का hash बनाता है, इसलिए validation modification का पता लगा सकता है, लेकिन यह ऐसी developer identity प्रदान नहीं करता जिसे कोई अन्य component authenticate कर सके। Executable को replace करके फिर से sign करने पर एक अलग CodeDirectory/CDHash बनता है।<sup>[[1]](#references)[[4]](#references)</sup>
 

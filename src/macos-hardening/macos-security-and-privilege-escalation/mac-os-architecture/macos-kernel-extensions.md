@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 Kernel extensions (Kexts) **`.kext`** extension वाले **packages** होते हैं, जिन्हें **सीधे macOS kernel space में load** किया जाता है और जो main operating system को अतिरिक्त functionality प्रदान करते हैं।
 

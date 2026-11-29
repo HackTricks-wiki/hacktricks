@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 SELinux एक **label-based Mandatory Access Control** system है। हर relevant process और object के पास एक security context हो सकता है, और policy तय करती है कि कौन-से domains किन types के साथ और किस तरीके से interact कर सकते हैं। Containerized environments में आमतौर पर इसका अर्थ है कि runtime container process को एक confined container domain के अंतर्गत launch करता है और container content को corresponding types के साथ label करता है। यदि policy सही तरीके से काम कर रही हो, तो process उन चीजों को read और write कर सकता है, जिन्हें उसका label access करने की अनुमति देता है, जबकि अन्य host content तक access से इनकार किया जाता है, भले ही वह content किसी mount के माध्यम से visible हो जाए।
 

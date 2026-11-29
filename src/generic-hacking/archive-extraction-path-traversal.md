@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 कई archive formats (ZIP, RAR, TAR, 7-ZIP आदि) हर entry को अपना **internal path** रखने देते हैं। जब कोई extraction utility इस path का बिना सोचे-समझे पालन करती है, तो `..` या **absolute path** (जैसे `C:\Windows\System32\`) वाला crafted filename, user द्वारा चुनी गई directory के बाहर लिखा जाएगा।  
 इस तरह की vulnerability को आम तौर पर *Zip-Slip* या **archive extraction path traversal** कहा जाता है।<sup>[[6]](#references)</sup>

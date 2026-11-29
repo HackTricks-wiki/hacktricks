@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 Delegated Managed Service Accounts (**dMSA**), Windows Server 2025 में उपलब्ध **gMSA** के next-generation successor हैं। एक वैध migration workflow में administrators, permissions को पारदर्शी रूप से बनाए रखते हुए किसी *पुराने* account (user, computer या service account) को dMSA से बदल सकते हैं। यह workflow `Start-ADServiceAccountMigration` और `Complete-ADServiceAccountMigration` जैसे PowerShell cmdlets के ज़रिए उपलब्ध है और **dMSA object** के दो LDAP attributes पर निर्भर करता है:
 
@@ -94,7 +94,7 @@ OUs पर **Object Auditing** सक्षम करें और इन Window
 * उन OUs से `Create Child` / `msDS-DelegatedManagedServiceAccount` हटाएँ जिन्हें इनकी स्पष्ट रूप से आवश्यकता नहीं है।
 * ऊपर सूचीबद्ध event IDs पर नज़र रखें और dMSA बनाने या edit करने वाली *non-Tier-0* identities पर alert करें।
 
-## See also
+## <span class="translation-source-anchor" id="see-also"></span>यह भी देखें
 
 
 {{#ref}}

@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 macOS में Launch constraints को सुरक्षा बढ़ाने के लिए पेश किया गया था। ये **नियमित करते हैं कि कोई process कैसे, किसके द्वारा और कहाँ से शुरू किया जा सकता है**। macOS Ventura में शुरू किए गए ये constraints एक ऐसा framework प्रदान करते हैं जो **हर system binary को अलग-अलग constraint categories में वर्गीकृत करता है**। ये categories **trust cache** में परिभाषित होती हैं, जो system binaries और उनके संबंधित hashes की सूची है। ये constraints system की हर executable binary पर लागू होते हैं और **किसी खास binary को launch करने की आवश्यकताएँ बताने वाले rules** का एक सेट बनाते हैं। इन rules में self constraints शामिल हैं, जिन्हें binary को पूरा करना होता है; parent constraints, जिन्हें उसकी parent process को पूरा करना होता है; और responsible constraints, जिनका पालन अन्य संबंधित entities को करना होता है।<sup>[[1]](#references)[[4]](#references)</sup>
 

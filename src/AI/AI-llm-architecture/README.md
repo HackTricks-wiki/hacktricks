@@ -4,7 +4,7 @@
 
 **ये मेरे नोट्स हैं इस अत्यंत अनुशंसित पुस्तक** [**https://www.manning.com/books/build-a-large-language-model-from-scratch**](https://www.manning.com/books/build-a-large-language-model-from-scratch) **से, साथ में कुछ अतिरिक्त जानकारी भी है।**<sup>[[1]](#references)</sup>
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 आपको कुछ बुनियादी concepts के लिए सबसे पहले यह post पढ़नी चाहिए, जिन्हें आपको जानना चाहिए:
 

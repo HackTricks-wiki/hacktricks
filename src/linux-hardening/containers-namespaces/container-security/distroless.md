@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 एक **distroless** container image में **किसी एक खास application को चलाने के लिए ज़रूरी न्यूनतम runtime components** होते हैं। इसमें जानबूझकर आम distribution tooling, जैसे package managers, shells और generic userland utilities के बड़े संग्रह, हटा दिए जाते हैं। व्यवहार में, distroless images में अक्सर सिर्फ application binary या runtime, उसकी shared libraries, certificate bundles और बहुत सीमित filesystem layout होता है। <sup>[[1]](#references)</sup>
 

@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
 यह पेज बताता है कि प्रोग्रामेटिक रूप से Mach-O binaries से entitlements कैसे extract किए जाते हैं—इसके लिए LC_CODE_SIGNATURE को traverse करके code signing SuperBlob को parse किया जाता है—और Apple IPSW firmwares पर इसे scale करने के लिए उनकी contents को mount और index करके forensic search/diff किया जाता है।
 

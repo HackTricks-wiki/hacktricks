@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
 
 किसी assessment के दौरान आपको वर्तमान में **2 LAPS flavours** मिल सकते हैं:
 
