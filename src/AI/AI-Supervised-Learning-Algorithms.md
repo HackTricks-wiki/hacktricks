@@ -41,9 +41,11 @@
 Η Linear Regression είναι ένας **regression** algorithm που χρησιμοποιείται για την πρόβλεψη συνεχών αριθμητικών values. Υποθέτει μια γραμμική σχέση μεταξύ των input features (independent variables) και του output (dependent variable). Το model προσπαθεί να προσαρμόσει μια ευθεία γραμμή (ή hyperplane σε υψηλότερες διαστάσεις) που περιγράφει καλύτερα τη σχέση μεταξύ των features και του target. Αυτό γίνεται συνήθως μέσω ελαχιστοποίησης του αθροίσματος των squared errors μεταξύ των predicted και actual values (μέθοδος Ordinary Least Squares).<sup>[[2]](#references)</sup>
 
 Ο απλούστερος τρόπος αναπαράστασης της linear regression είναι με μια γραμμή:
+
 ```plaintext
 y = mx + b
 ```
+
 Όπου:
 
 - `y` είναι η προβλεπόμενη τιμή (output)
@@ -52,9 +54,11 @@ y = mx + b
 - `b` είναι το y-intercept
 
 Ο στόχος του linear regression είναι να βρει τη γραμμή που ταιριάζει καλύτερα και ελαχιστοποιεί τη διαφορά μεταξύ των προβλεπόμενων και των πραγματικών τιμών στο dataset. Φυσικά, αυτό είναι πολύ απλό: θα ήταν μια ευθεία γραμμή που διαχωρίζει 2 κατηγορίες, αλλά αν προστεθούν περισσότερες διαστάσεις, η γραμμή γίνεται πιο σύνθετη:
+
 ```plaintext
 y = w1*x1 + w2*x2 + ... + wn*xn + b
 ```
+
 > [!TIP]
 > *Περιπτώσεις χρήσης στην κυβερνοασφάλεια:* Η γραμμική παλινδρόμηση από μόνη της είναι λιγότερο συνηθισμένη για βασικές εργασίες ασφάλειας (οι οποίες συχνά είναι classification), αλλά μπορεί να χρησιμοποιηθεί για την πρόβλεψη αριθμητικών αποτελεσμάτων. Για παράδειγμα, θα μπορούσε να χρησιμοποιηθεί για **την πρόβλεψη του όγκου της κίνησης δικτύου** ή **την εκτίμηση του αριθμού των επιθέσεων σε μια χρονική περίοδο**, με βάση ιστορικά δεδομένα. Θα μπορούσε επίσης να προβλέψει έναν βαθμό κινδύνου ή τον αναμενόμενο χρόνο μέχρι τον εντοπισμό μιας επίθεσης, δεδομένων συγκεκριμένων μετρικών του συστήματος. Στην πράξη, οι αλγόριθμοι classification (όπως η logistic regression ή τα δέντρα) χρησιμοποιούνται συχνότερα για τον εντοπισμό εισβολών ή malware, αλλά η γραμμική παλινδρόμηση αποτελεί θεμέλιο και είναι χρήσιμη για αναλύσεις που βασίζονται σε regression.
 
@@ -74,6 +78,8 @@ y = w1*x1 + w2*x2 + ... + wn*xn + b
 <summary>Παράδειγμα -- Πρόβλεψη διάρκειας σύνδεσης (Regression) σε Dataset εισβολών
 </summary>
 Παρακάτω παρουσιάζουμε τη γραμμική παλινδρόμηση χρησιμοποιώντας το dataset κυβερνοασφάλειας NSL-KDD. Θα το αντιμετωπίσουμε ως πρόβλημα regression, προβλέποντας το `duration` των συνδέσεων δικτύου με βάση άλλα features. (Στην πραγματικότητα, το `duration` είναι ένα feature του NSL-KDD· το χρησιμοποιούμε εδώ απλώς για να παρουσιάσουμε τη regression.) Φορτώνουμε το dataset, εκτελούμε preprocessing (κωδικοποιούμε τα categorical features), εκπαιδεύουμε ένα μοντέλο γραμμικής παλινδρόμησης και αξιολογούμε το Mean Squared Error (MSE) και το R² score σε ένα test set.
+
+
 ```python
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
@@ -82,17 +88,17 @@ from sklearn.metrics import mean_squared_error, r2_score
 
 # ── 1. Column names taken from the NSL‑KDD documentation ──────────────
 col_names = [
-"duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
-"wrong_fragment","urgent","hot","num_failed_logins","logged_in",
-"num_compromised","root_shell","su_attempted","num_root",
-"num_file_creations","num_shells","num_access_files","num_outbound_cmds",
-"is_host_login","is_guest_login","count","srv_count","serror_rate",
-"srv_serror_rate","rerror_rate","srv_rerror_rate","same_srv_rate",
-"diff_srv_rate","srv_diff_host_rate","dst_host_count",
-"dst_host_srv_count","dst_host_same_srv_rate","dst_host_diff_srv_rate",
-"dst_host_same_src_port_rate","dst_host_srv_diff_host_rate",
-"dst_host_serror_rate","dst_host_srv_serror_rate","dst_host_rerror_rate",
-"dst_host_srv_rerror_rate","class","difficulty_level"
+    "duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
+    "wrong_fragment","urgent","hot","num_failed_logins","logged_in",
+    "num_compromised","root_shell","su_attempted","num_root",
+    "num_file_creations","num_shells","num_access_files","num_outbound_cmds",
+    "is_host_login","is_guest_login","count","srv_count","serror_rate",
+    "srv_serror_rate","rerror_rate","srv_rerror_rate","same_srv_rate",
+    "diff_srv_rate","srv_diff_host_rate","dst_host_count",
+    "dst_host_srv_count","dst_host_same_srv_rate","dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate","dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate","dst_host_srv_serror_rate","dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate","class","difficulty_level"
 ]
 
 # ── 2. Load data *without* header row ─────────────────────────────────
@@ -104,10 +110,10 @@ df_test  = pd.read_csv(test_url,  header=None, names=col_names)
 
 # ── 3. Encode the 3 nominal features ─────────────────────────────────
 for col in ['protocol_type', 'service', 'flag']:
-le = LabelEncoder()
-le.fit(pd.concat([df_train[col], df_test[col]], axis=0))
-df_train[col] = le.transform(df_train[col])
-df_test[col]  = le.transform(df_test[col])
+    le = LabelEncoder()
+    le.fit(pd.concat([df_train[col], df_test[col]], axis=0))
+    df_train[col] = le.transform(df_train[col])
+    df_test[col]  = le.transform(df_test[col])
 
 # ── 4. Prepare features / target ─────────────────────────────────────
 X_train = df_train.drop(columns=['class', 'difficulty_level', 'duration'])
@@ -128,6 +134,7 @@ Test MSE: 3021333.56
 Test R² : -0.526
 """
 ```
+
 Σε αυτό το παράδειγμα, το μοντέλο linear regression προσπαθεί να προβλέψει το `duration` της σύνδεσης από άλλα χαρακτηριστικά του δικτύου. Μετράμε την απόδοση με τα Mean Squared Error (MSE) και R². Ένα R² κοντά στο 1.0 θα έδειχνε ότι το μοντέλο εξηγεί το μεγαλύτερο μέρος της διακύμανσης του `duration`, ενώ ένα χαμηλό ή αρνητικό R² υποδεικνύει κακή προσαρμογή. (Μην εκπλαγείτε αν το R² είναι χαμηλό εδώ -- η πρόβλεψη του `duration` μπορεί να είναι δύσκολη με βάση τα συγκεκριμένα χαρακτηριστικά και η linear regression ενδέχεται να μην αποτυπώνει τα μοτίβα, αν αυτά είναι σύνθετα.)
 </details>
 
@@ -136,9 +143,11 @@ Test R² : -0.526
 Η logistic regression είναι ένας αλγόριθμος **ταξινόμησης** που μοντελοποιεί την πιθανότητα ένα στιγμιότυπο να ανήκει σε μια συγκεκριμένη κλάση (συνήθως την «θετική» κλάση). Παρά το όνομά της, η *logistic* regression χρησιμοποιείται για διακριτά αποτελέσματα (σε αντίθεση με τη linear regression, η οποία χρησιμοποιείται για συνεχή αποτελέσματα). Χρησιμοποιείται κυρίως για **binary classification** (δύο κλάσεις, π.χ. malicious έναντι benign), αλλά μπορεί να επεκταθεί σε προβλήματα πολλών κλάσεων (με χρήση προσεγγίσεων softmax ή one-vs-rest).<sup>[[3]](#references)</sup>
 
 Η logistic regression χρησιμοποιεί τη logistic function (γνωστή και ως sigmoid function) για να αντιστοιχίσει τις προβλεπόμενες τιμές σε πιθανότητες. Σημειώστε ότι η sigmoid function είναι μια συνάρτηση με τιμές μεταξύ 0 και 1, η οποία αυξάνεται σε καμπύλη σχήματος S ανάλογα με τις ανάγκες της ταξινόμησης, κάτι που είναι χρήσιμο για εργασίες binary classification. Επομένως, κάθε feature κάθε εισόδου πολλαπλασιάζεται με το αντίστοιχο weight, και το αποτέλεσμα περνά από τη sigmoid function για να παραχθεί μια πιθανότητα:
+
 ```plaintext
 p(y=1|x) = 1 / (1 + e^(-z))
 ```
+
 Όπου:
 
 - `p(y=1|x)` είναι η πιθανότητα η έξοδος `y` να είναι 1 δεδομένης της εισόδου `x`
@@ -167,6 +176,7 @@ p(y=1|x) = 1 / (1 + e^(-z))
 <summary>Παράδειγμα -- Phishing Website Detection με Logistic Regression:</summary>
 
 Θα χρησιμοποιήσουμε ένα **Phishing Websites Dataset** (από το UCI repository), το οποίο περιέχει extracted features websites (όπως αν το URL έχει IP address, την ηλικία του domain, την παρουσία ύποπτων στοιχείων στο HTML κ.λπ.) και ένα label που υποδεικνύει αν το site είναι phishing ή legitimate.<sup>[[4]](#references)</sup> Εκπαιδεύουμε ένα μοντέλο Logistic Regression για την ταξινόμηση websites και στη συνέχεια αξιολογούμε την accuracy, το precision, το recall, το F1-score και το ROC AUC σε ένα test split.
+
 ```python
 import pandas as pd
 from sklearn.datasets import fetch_openml
@@ -178,7 +188,7 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 # 1. Load dataset
 data = fetch_openml(data_id=4534, as_frame=True)  # PhishingWebsites
 df   = data.frame
-print(df.head())
+print(df.head()) 
 
 # 2. Target mapping ─ legitimate (1) → 0, everything else → 1
 df['Result'] = df['Result'].astype(int)
@@ -190,7 +200,7 @@ X = df.drop(columns=['Result'])
 # 4. Train/test split with stratify
 ## Stratify ensures balanced classes in train/test sets
 X_train, X_test, y_train, y_test = train_test_split(
-X, y, test_size=0.20, random_state=42, stratify=y)
+    X, y, test_size=0.20, random_state=42, stratify=y)
 
 # 5. Scale
 scaler = StandardScaler()
@@ -221,6 +231,7 @@ F1-score : 0.917
 ROC AUC  : 0.979
 """
 ```
+
 Σε αυτό το παράδειγμα ανίχνευσης phishing, η logistic regression παράγει μια πιθανότητα για κάθε website να είναι phishing. Αξιολογώντας τα accuracy, precision, recall και F1, αποκτούμε μια εικόνα για την απόδοση του μοντέλου. Για παράδειγμα, υψηλό recall σημαίνει ότι εντοπίζει τα περισσότερα phishing sites (σημαντικό για την ασφάλεια, ώστε να ελαχιστοποιούνται οι επιθέσεις που δεν εντοπίζονται), ενώ υψηλό precision σημαίνει ότι έχει λίγους false alarms (σημαντικό για την αποφυγή κόπωσης των analysts). Το ROC AUC (Area Under the ROC Curve) παρέχει ένα μέτρο απόδοσης ανεξάρτητο από το threshold (το 1.0 είναι ιδανικό, ενώ το 0.5 δεν είναι καλύτερο από την τυχαιότητα). Η logistic regression συχνά αποδίδει καλά σε τέτοιες εργασίες, αλλά αν το decision boundary μεταξύ phishing και legitimate sites είναι σύνθετο, μπορεί να χρειάζονται ισχυρότερα μη γραμμικά μοντέλα.
 
 </details>
@@ -241,13 +252,15 @@ ROC AUC  : 0.979
 - **Leaf Nodes**: Nodes που αντιπροσωπεύουν το τελικό αποτέλεσμα ή την πρόβλεψη.
 
 Ένα tree μπορεί τελικά να μοιάζει κάπως έτσι:
+
 ```plaintext
-[Root Node]
-/   \
-[Node A]  [Node B]
-/   \      /   \
-[Leaf 1] [Leaf 2] [Leaf 3] [Leaf 4]
+          [Root Node]
+              /   \
+         [Node A]  [Node B]
+          /   \      /   \
+     [Leaf 1] [Leaf 2] [Leaf 3] [Leaf 4]
 ```
+
 > [!TIP]
 > *Περιπτώσεις χρήσης στην cybersecurity:* Τα Decision Trees έχουν χρησιμοποιηθεί σε intrusion detection systems για την εξαγωγή **κανόνων** που αναγνωρίζουν επιθέσεις. Για παράδειγμα, πρώιμα IDS που βασίζονταν στα ID3/C4.5 δημιουργούσαν κανόνες αναγνώσιμους από ανθρώπους, για να διακρίνουν τη φυσιολογική από την κακόβουλη κίνηση. Χρησιμοποιούνται επίσης στην ανάλυση malware, για να αποφασιστεί αν ένα αρχείο είναι κακόβουλο με βάση τα χαρακτηριστικά του (μέγεθος αρχείου, entropy τμημάτων, κλήσεις API κ.λπ.). Η σαφήνεια των Decision Trees τα καθιστά χρήσιμα όταν απαιτείται διαφάνεια -- ένας analyst μπορεί να εξετάσει το tree για να επικυρώσει τη λογική ανίχνευσης.
 
@@ -262,27 +275,27 @@ ROC AUC  : 0.979
 -   **Περιορισμοί:** Είναι επιρρεπή σε overfitting αν δεν ελεγχθούν (ένα βαθύ tree μπορεί να απομνημονεύσει το training set). Μπορεί να είναι ασταθή -- μικρές αλλαγές στα δεδομένα ενδέχεται να οδηγήσουν σε διαφορετική δομή tree. Ως μεμονωμένα models, η ακρίβειά τους μπορεί να μην ανταγωνίζεται πιο προηγμένες μεθόδους (ensembles όπως τα Random Forests συνήθως αποδίδουν καλύτερα, μειώνοντας το variance).
 
 -   **Εύρεση του καλύτερου split:**
-- **Gini Impurity**: Μετρά την impurity ενός node. Μικρότερη Gini impurity υποδεικνύει καλύτερο split. Ο τύπος είναι:
+  - **Gini Impurity**: Μετρά την impurity ενός node. Μικρότερη Gini impurity υποδεικνύει καλύτερο split. Ο τύπος είναι:
+  
+  ```plaintext
+  Gini = 1 - Σ(p_i^2)
+  ```
 
-```plaintext
-Gini = 1 - Σ(p_i^2)
-```
+  Όπου το `p_i` είναι η αναλογία των instances της κλάσης `i`.
+  
+  - **Entropy**: Μετρά την αβεβαιότητα στο dataset. Μικρότερη entropy υποδεικνύει καλύτερο split. Ο τύπος είναι:
 
-Όπου το `p_i` είναι η αναλογία των instances της κλάσης `i`.
+  ```plaintext
+  Entropy = -Σ(p_i * log2(p_i))
+  ```
 
-- **Entropy**: Μετρά την αβεβαιότητα στο dataset. Μικρότερη entropy υποδεικνύει καλύτερο split. Ο τύπος είναι:
+  Όπου το `p_i` είναι η αναλογία των instances της κλάσης `i`.
+  
+  - **Information Gain**: Η μείωση της entropy ή της Gini impurity μετά από ένα split. Όσο μεγαλύτερο είναι το information gain, τόσο καλύτερο είναι το split. Υπολογίζεται ως εξής:
 
-```plaintext
-Entropy = -Σ(p_i * log2(p_i))
-```
-
-Όπου το `p_i` είναι η αναλογία των instances της κλάσης `i`.
-
-- **Information Gain**: Η μείωση της entropy ή της Gini impurity μετά από ένα split. Όσο μεγαλύτερο είναι το information gain, τόσο καλύτερο είναι το split. Υπολογίζεται ως εξής:
-
-```plaintext
-Information Gain = Entropy(parent) - (Weighted Average of Entropy(children))
-```
+  ```plaintext
+  Information Gain = Entropy(parent) - (Weighted Average of Entropy(children))
+  ```
 
 Επιπλέον, ένα tree τερματίζεται όταν:
 - Όλα τα instances ενός node ανήκουν στην ίδια κλάση. Αυτό μπορεί να οδηγήσει σε overfitting.
@@ -293,6 +306,8 @@ Information Gain = Entropy(parent) - (Weighted Average of Entropy(children))
 <details>
 <summary>Παράδειγμα -- Decision Tree για Intrusion Detection:</summary>
 Θα εκπαιδεύσουμε ένα decision tree στο dataset NSL-KDD, για να ταξινομήσουμε τις network connections είτε ως *normal* είτε ως *attack*. Το NSL-KDD είναι μια βελτιωμένη έκδοση του κλασικού dataset KDD Cup 1999, με features όπως protocol type, service, duration, number of failed logins κ.λπ., και μια label που υποδεικνύει τον τύπο της επίθεσης ή την ένδειξη "normal". Θα αντιστοιχίσουμε όλους τους τύπους επιθέσεων στην κλάση "anomaly" (binary classification: normal έναντι anomaly). Μετά την εκπαίδευση, θα αξιολογήσουμε την απόδοση του tree στο test set.
+
+
 ```python
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
@@ -301,16 +316,16 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 
 # 1️⃣  NSL‑KDD column names (41 features + class + difficulty)
 col_names = [
-"duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
-"wrong_fragment","urgent","hot","num_failed_logins","logged_in","num_compromised",
-"root_shell","su_attempted","num_root","num_file_creations","num_shells",
-"num_access_files","num_outbound_cmds","is_host_login","is_guest_login","count",
-"srv_count","serror_rate","srv_serror_rate","rerror_rate","srv_rerror_rate",
-"same_srv_rate","diff_srv_rate","srv_diff_host_rate","dst_host_count",
-"dst_host_srv_count","dst_host_same_srv_rate","dst_host_diff_srv_rate",
-"dst_host_same_src_port_rate","dst_host_srv_diff_host_rate","dst_host_serror_rate",
-"dst_host_srv_serror_rate","dst_host_rerror_rate","dst_host_srv_rerror_rate",
-"class","difficulty_level"
+    "duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
+    "wrong_fragment","urgent","hot","num_failed_logins","logged_in","num_compromised",
+    "root_shell","su_attempted","num_root","num_file_creations","num_shells",
+    "num_access_files","num_outbound_cmds","is_host_login","is_guest_login","count",
+    "srv_count","serror_rate","srv_serror_rate","rerror_rate","srv_rerror_rate",
+    "same_srv_rate","diff_srv_rate","srv_diff_host_rate","dst_host_count",
+    "dst_host_srv_count","dst_host_same_srv_rate","dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate","dst_host_srv_diff_host_rate","dst_host_serror_rate",
+    "dst_host_srv_serror_rate","dst_host_rerror_rate","dst_host_srv_rerror_rate",
+    "class","difficulty_level"
 ]
 
 # 2️⃣  Load data ➜ *headerless* CSV
@@ -322,9 +337,9 @@ df_test  = pd.read_csv(test_url,  header=None, names=col_names)
 
 # 3️⃣  Encode the 3 nominal features
 for col in ['protocol_type', 'service', 'flag']:
-le = LabelEncoder().fit(pd.concat([df_train[col], df_test[col]]))
-df_train[col] = le.transform(df_train[col])
-df_test[col]  = le.transform(df_test[col])
+    le = LabelEncoder().fit(pd.concat([df_train[col], df_test[col]]))
+    df_train[col] = le.transform(df_train[col])
+    df_test[col]  = le.transform(df_test[col])
 
 # 4️⃣  Prepare X / y   (binary: 0 = normal, 1 = attack)
 X_train = df_train.drop(columns=['class', 'difficulty_level'])
@@ -356,6 +371,7 @@ F1‑score : 0.756
 ROC AUC  : 0.758
 """
 ```
+
 Σε αυτό το παράδειγμα decision tree, περιορίσαμε το βάθος του δέντρου στο 10 για να αποφύγουμε το ακραίο overfitting (η παράμετρος `max_depth=10`). Τα metrics δείχνουν πόσο καλά το δέντρο διακρίνει την κανονική από την attack traffic. Ένα υψηλό recall σημαίνει ότι εντοπίζει τις περισσότερες attacks (κάτι σημαντικό για ένα IDS), ενώ το υψηλό precision σημαίνει λίγους false alarms. Τα decision trees συχνά επιτυγχάνουν ικανοποιητική accuracy σε structured data, όμως ένα μεμονωμένο δέντρο μπορεί να μην πετύχει την καλύτερη δυνατή performance. Παρ' όλα αυτά, η *interpretability* του model είναι ένα σημαντικό πλεονέκτημα -- θα μπορούσαμε να εξετάσουμε τα splits του δέντρου για να δούμε, για παράδειγμα, ποια features (π.χ. `service`, `src_bytes` κ.λπ.) επηρεάζουν περισσότερο την επισήμανση μιας σύνδεσης ως malicious.
 
 </details>
@@ -383,36 +399,38 @@ ROC AUC  : 0.758
 -   **Περιορισμοί:** Το μέγεθος του model μπορεί να είναι μεγάλο (πολλά trees, καθένα από τα οποία μπορεί να είναι deep). Οι predictions είναι πιο αργές από αυτές ενός single tree (καθώς πρέπει να γίνει aggregation σε πολλά trees). Έχει μικρότερη interpretability -- ενώ γνωρίζετε τα σημαντικά features, η ακριβής λογική δεν είναι εύκολο να trace-αριστεί όπως ένας απλός κανόνας. Αν το dataset είναι εξαιρετικά high-dimensional και sparse, η εκπαίδευση ενός πολύ μεγάλου forest μπορεί να απαιτεί σημαντικούς computational resources.
 
 -   **Διαδικασία εκπαίδευσης:**
-1. **Bootstrap Sampling**: Κάντε τυχαία δειγματοληψία των training data με replacement για να δημιουργήσετε πολλά subsets (bootstrap samples).
-2. **Tree Construction**: Για κάθε bootstrap sample, δημιουργήστε ένα decision tree χρησιμοποιώντας ένα τυχαίο subset των features σε κάθε split. Αυτό εισάγει diversity μεταξύ των trees.
-3. **Aggregation**: Για classification tasks, η τελική prediction προκύπτει από majority vote μεταξύ των predictions όλων των trees. Για regression tasks, η τελική prediction είναι ο average των predictions όλων των trees.
+  1. **Bootstrap Sampling**: Κάντε τυχαία δειγματοληψία των training data με replacement για να δημιουργήσετε πολλά subsets (bootstrap samples).
+  2. **Tree Construction**: Για κάθε bootstrap sample, δημιουργήστε ένα decision tree χρησιμοποιώντας ένα τυχαίο subset των features σε κάθε split. Αυτό εισάγει diversity μεταξύ των trees.
+  3. **Aggregation**: Για classification tasks, η τελική prediction προκύπτει από majority vote μεταξύ των predictions όλων των trees. Για regression tasks, η τελική prediction είναι ο average των predictions όλων των trees.
 
 <details>
 <summary>Παράδειγμα -- Random Forest για Intrusion Detection (NSL-KDD):</summary>
 Θα χρησιμοποιήσουμε το ίδιο NSL-KDD dataset (με binary labels ως normal ή anomaly) και θα εκπαιδεύσουμε έναν Random Forest classifier. Περιμένουμε το random forest να έχει performance ίση ή καλύτερη από το μεμονωμένο decision tree, χάρη στο ensemble averaging που μειώνει το variance. Θα το αξιολογήσουμε με τα ίδια metrics.
+
+
 ```python
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (accuracy_score, precision_score,
-recall_score, f1_score, roc_auc_score)
+                             recall_score, f1_score, roc_auc_score)
 
 # ──────────────────────────────────────────────
 # 1. LOAD DATA  ➜  files have **no header row**, so we
 #                 pass `header=None` and give our own column names.
 # ──────────────────────────────────────────────
 col_names = [                       # 41 features + 2 targets
-"duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
-"wrong_fragment","urgent","hot","num_failed_logins","logged_in",
-"num_compromised","root_shell","su_attempted","num_root","num_file_creations",
-"num_shells","num_access_files","num_outbound_cmds","is_host_login",
-"is_guest_login","count","srv_count","serror_rate","srv_serror_rate",
-"rerror_rate","srv_rerror_rate","same_srv_rate","diff_srv_rate",
-"srv_diff_host_rate","dst_host_count","dst_host_srv_count",
-"dst_host_same_srv_rate","dst_host_diff_srv_rate",
-"dst_host_same_src_port_rate","dst_host_srv_diff_host_rate",
-"dst_host_serror_rate","dst_host_srv_serror_rate","dst_host_rerror_rate",
-"dst_host_srv_rerror_rate","class","difficulty_level"
+    "duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
+    "wrong_fragment","urgent","hot","num_failed_logins","logged_in",
+    "num_compromised","root_shell","su_attempted","num_root","num_file_creations",
+    "num_shells","num_access_files","num_outbound_cmds","is_host_login",
+    "is_guest_login","count","srv_count","serror_rate","srv_serror_rate",
+    "rerror_rate","srv_rerror_rate","same_srv_rate","diff_srv_rate",
+    "srv_diff_host_rate","dst_host_count","dst_host_srv_count",
+    "dst_host_same_srv_rate","dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate","dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate","dst_host_srv_serror_rate","dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate","class","difficulty_level"
 ]
 
 train_url = "https://raw.githubusercontent.com/Mamcose/NSL-KDD-Network-Intrusion-Detection/master/NSL_KDD_Train.csv"
@@ -428,9 +446,9 @@ df_test  = pd.read_csv(test_url,  header=None, names=col_names)
 #      receives integers instead of strings.
 #      LabelEncoder gives an int to each unique value in the column: {'icmp':0, 'tcp':1, 'udp':2}
 for col in ['protocol_type', 'service', 'flag']:
-le = LabelEncoder().fit(pd.concat([df_train[col], df_test[col]]))
-df_train[col] = le.transform(df_train[col])
-df_test[col]  = le.transform(df_test[col])
+    le = LabelEncoder().fit(pd.concat([df_train[col], df_test[col]]))
+    df_train[col] = le.transform(df_train[col])
+    df_test[col]  = le.transform(df_test[col])
 
 # 2‑b) Build feature matrix X  (drop target & difficulty)
 X_train = df_train.drop(columns=['class', 'difficulty_level'])
@@ -449,14 +467,14 @@ y_test  = (df_test['class'].str.lower() != 'normal').astype(int)
 #                    (or until it hits other stopping criteria).
 # • random_state=42 ➜ reproducible randomness.
 model = RandomForestClassifier(
-n_estimators=100,
-max_depth=None,
-random_state=42,
-bootstrap=True          # default: each tree is trained on a
-# bootstrap sample the same size as
-# the original training set.
-# max_samples           # ← you can set this (float or int) to
-#     use a smaller % of samples per tree.
+    n_estimators=100,
+    max_depth=None,
+    random_state=42,
+    bootstrap=True          # default: each tree is trained on a
+                             # bootstrap sample the same size as
+                             # the original training set.
+    # max_samples           # ← you can set this (float or int) to
+                             #     use a smaller % of samples per tree.
 )
 
 model.fit(X_train, y_train)
@@ -481,6 +499,7 @@ F1-score:  0.754
 ROC AUC:   0.962
 """
 ```
+
 Το random forest συνήθως επιτυγχάνει ισχυρά αποτελέσματα σε αυτή την εργασία intrusion detection. Ενδέχεται να παρατηρήσουμε βελτίωση σε metrics όπως το F1 ή το AUC σε σύγκριση με το single decision tree, ειδικά στο recall ή το precision, ανάλογα με τα δεδομένα. Αυτό συμφωνεί με την άποψη ότι *"Random Forest (RF) is an ensemble classifier and performs well compared to other traditional classifiers for effective classification of attacks."*.<sup>[[6]](#references)</sup> Σε ένα πλαίσιο security operations, ένα μοντέλο random forest μπορεί να εντοπίζει επιθέσεις με μεγαλύτερη αξιοπιστία, μειώνοντας παράλληλα τα false alarms, χάρη στον μέσο όρο πολλών decision rules. Η feature importance από το forest μπορεί να μας δείξει ποια network features είναι πιο ενδεικτικά επιθέσεων (π.χ. συγκεκριμένα network services ή ασυνήθιστες μετρήσεις πακέτων).
 
 </details>
@@ -510,6 +529,7 @@ ROC AUC:   0.962
 <details>
 <summary>Παράδειγμα -- SVM για Malware Classification:</summary>
 Θα χρησιμοποιήσουμε ξανά το phishing website dataset, αυτή τη φορά με ένα SVM. Επειδή τα SVM μπορεί να είναι αργά, θα χρησιμοποιήσουμε ένα subset των δεδομένων για training αν χρειαστεί (το dataset περιλαμβάνει περίπου 11k instances, τα οποία ένα SVM μπορεί να διαχειριστεί σχετικά εύκολα). Θα χρησιμοποιήσουμε ένα RBF kernel, το οποίο αποτελεί συνηθισμένη επιλογή για non-linear data, και θα ενεργοποιήσουμε τα probability estimates για τον υπολογισμό του ROC AUC.
+
 ```python
 import pandas as pd
 from sklearn.datasets import fetch_openml
@@ -517,7 +537,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.metrics import (accuracy_score, precision_score,
-recall_score, f1_score, roc_auc_score)
+                             recall_score, f1_score, roc_auc_score)
 
 # ─────────────────────────────────────────────────────────────
 # 1️⃣  LOAD DATASET   (OpenML id 4534: “PhishingWebsites”)
@@ -538,7 +558,7 @@ X = df.drop(columns=["Result"])
 
 # Train / test split  (stratified keeps class proportions)
 X_train, X_test, y_train, y_test = train_test_split(
-X, y, test_size=0.20, random_state=42, stratify=y)
+        X, y, test_size=0.20, random_state=42, stratify=y)
 
 # ─────────────────────────────────────────────────────────────
 # 3️⃣  PRE‑PROCESS: Standardize features (mean‑0 / std‑1)
@@ -554,7 +574,7 @@ X_test  = scaler.transform(X_test)
 #     • probability=True  → enable predict_proba for ROC‑AUC
 # ─────────────────────────────────────────────────────────────
 clf = SVC(kernel="rbf", C=1.0, gamma="scale",
-probability=True, random_state=42)
+          probability=True, random_state=42)
 clf.fit(X_train, y_train)
 
 # ─────────────────────────────────────────────────────────────
@@ -577,6 +597,7 @@ F1‑score : 0.950
 ROC AUC  : 0.989
 """
 ```
+
 Το μοντέλο SVM θα εξάγει metrics που μπορούμε να συγκρίνουμε με τη λογιστική παλινδρόμηση στην ίδια εργασία. Μπορεί να διαπιστώσουμε ότι το SVM επιτυγχάνει υψηλό accuracy και AUC, αν τα δεδομένα διαχωρίζονται καλά από τα features. Από την άλλη πλευρά, αν το dataset περιείχε πολύ θόρυβο ή επικαλυπτόμενες κλάσεις, το SVM μπορεί να μην υπερέχει σημαντικά της λογιστικής παλινδρόμησης. Στην πράξη, τα SVM μπορούν να προσφέρουν βελτίωση όταν υπάρχουν σύνθετες, μη γραμμικές σχέσεις μεταξύ των features και της κλάσης -- ο RBF kernel μπορεί να αποτυπώσει καμπύλα όρια απόφασης που θα έχανε η λογιστική παλινδρόμηση. Όπως συμβαίνει με όλα τα μοντέλα, απαιτείται προσεκτικό tuning των παραμέτρων `C` (regularization) και των παραμέτρων του kernel (όπως το `gamma` για τον RBF), ώστε να επιτευχθεί ισορροπία μεταξύ bias και variance.
 
 </details>
@@ -607,9 +628,11 @@ ROC AUC  : 0.989
 #### Bayes' Theorem
 
 Το Bayes' theorem αποτελεί τη βάση των Naive Bayes classifiers. Συνδέει τις conditional και marginal probabilities τυχαίων γεγονότων. Ο τύπος είναι:
+
 ```plaintext
 P(A|B) = (P(B|A) * P(A)) / P(B)
 ```
+
 Όπου:
 - `P(A|B)` είναι η εκ των υστέρων πιθανότητα της κλάσης `A` δεδομένου του χαρακτηριστικού `B`.
 - `P(B|A)` είναι η πιθανοφάνεια του χαρακτηριστικού `B` δεδομένης της κλάσης `A`.
@@ -646,6 +669,7 @@ P(A|B) = (P(B|A) * P(A)) / P(B)
 <details>
 <summary>Παράδειγμα -- Naive Bayes για Phishing Detection:</summary>
 Για να παρουσιάσουμε τον Naive Bayes, θα χρησιμοποιήσουμε Gaussian Naive Bayes στο NSL-KDD intrusion dataset (με binary labels). Το Gaussian NB θα θεωρήσει ότι κάθε feature ακολουθεί normal distribution ανά class. Αυτή είναι μια πρόχειρη επιλογή, καθώς πολλά network features είναι discrete ή highly skewed, αλλά δείχνει πώς θα εφαρμοζόταν το NB σε continuous feature data. Θα μπορούσαμε επίσης να επιλέξουμε Bernoulli NB σε ένα dataset από binary features (όπως ένα σύνολο από triggered alerts), αλλά εδώ θα παραμείνουμε στο NSL-KDD για λόγους συνέχειας.
+
 ```python
 import pandas as pd
 from sklearn.naive_bayes import GaussianNB
@@ -653,17 +677,17 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 
 # 1. Load NSL-KDD data
 col_names = [                       # 41 features + 2 targets
-"duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
-"wrong_fragment","urgent","hot","num_failed_logins","logged_in",
-"num_compromised","root_shell","su_attempted","num_root","num_file_creations",
-"num_shells","num_access_files","num_outbound_cmds","is_host_login",
-"is_guest_login","count","srv_count","serror_rate","srv_serror_rate",
-"rerror_rate","srv_rerror_rate","same_srv_rate","diff_srv_rate",
-"srv_diff_host_rate","dst_host_count","dst_host_srv_count",
-"dst_host_same_srv_rate","dst_host_diff_srv_rate",
-"dst_host_same_src_port_rate","dst_host_srv_diff_host_rate",
-"dst_host_serror_rate","dst_host_srv_serror_rate","dst_host_rerror_rate",
-"dst_host_srv_rerror_rate","class","difficulty_level"
+    "duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
+    "wrong_fragment","urgent","hot","num_failed_logins","logged_in",
+    "num_compromised","root_shell","su_attempted","num_root","num_file_creations",
+    "num_shells","num_access_files","num_outbound_cmds","is_host_login",
+    "is_guest_login","count","srv_count","serror_rate","srv_serror_rate",
+    "rerror_rate","srv_rerror_rate","same_srv_rate","diff_srv_rate",
+    "srv_diff_host_rate","dst_host_count","dst_host_srv_count",
+    "dst_host_same_srv_rate","dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate","dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate","dst_host_srv_serror_rate","dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate","class","difficulty_level"
 ]
 
 train_url = "https://raw.githubusercontent.com/Mamcose/NSL-KDD-Network-Intrusion-Detection/master/NSL_KDD_Train.csv"
@@ -675,10 +699,10 @@ df_test  = pd.read_csv(test_url,  header=None, names=col_names)
 # 2. Preprocess (encode categorical features, prepare binary labels)
 from sklearn.preprocessing import LabelEncoder
 for col in ['protocol_type', 'service', 'flag']:
-le = LabelEncoder()
-le.fit(pd.concat([df_train[col], df_test[col]], axis=0))
-df_train[col] = le.transform(df_train[col])
-df_test[col]  = le.transform(df_test[col])
+    le = LabelEncoder()
+    le.fit(pd.concat([df_train[col], df_test[col]], axis=0))
+    df_train[col] = le.transform(df_train[col])
+    df_test[col]  = le.transform(df_test[col])
 X_train = df_train.drop(columns=['class', 'difficulty_level'], errors='ignore')
 y_train = df_train['class'].apply(lambda x: 0 if x.strip().lower() == 'normal' else 1)
 X_test  = df_test.drop(columns=['class', 'difficulty_level'], errors='ignore')
@@ -706,6 +730,7 @@ F1-score:  0.071
 ROC AUC:   0.867
 """
 ```
+
 Αυτός ο κώδικας εκπαιδεύει έναν classifier Naive Bayes για την ανίχνευση attacks. Το Naive Bayes υπολογίζει πράγματα όπως `P(service=http | Attack)` και `P(Service=http | Normal)` με βάση τα training data, θεωρώντας ότι υπάρχει ανεξαρτησία μεταξύ των features. Στη συνέχεια χρησιμοποιεί αυτές τις πιθανότητες για να ταξινομήσει νέες συνδέσεις ως normal ή attack, με βάση τα features που παρατηρούνται. Η απόδοση του NB στο NSL-KDD μπορεί να μην είναι τόσο υψηλή όσο αυτή πιο advanced μοντέλων (καθώς παραβιάζεται η ανεξαρτησία των features), αλλά συχνά είναι ικανοποιητική και προσφέρει το πλεονέκτημα της εξαιρετικά υψηλής ταχύτητας. Σε σενάρια όπως το real-time email filtering ή το αρχικό triage URLs, ένα μοντέλο Naive Bayes μπορεί να επισημαίνει γρήγορα τις προφανώς malicious περιπτώσεις με χαμηλή χρήση πόρων.
 
 </details>
@@ -734,6 +759,7 @@ ROC AUC:   0.867
 <summary>Παράδειγμα -- k-NN για Phishing Detection:</summary>
 
 Θα χρησιμοποιήσουμε ξανά το NSL-KDD (binary classification). Επειδή το k-NN είναι computationally heavy, θα χρησιμοποιήσουμε ένα subset των training data, ώστε η διαδικασία να παραμείνει tractable σε αυτή την επίδειξη. Θα επιλέξουμε, για παράδειγμα, 20.000 training samples από τα συνολικά 125k και θα χρησιμοποιήσουμε k=5 neighbors. Μετά το training (που στην πραγματικότητα συνίσταται απλώς στην αποθήκευση των data), θα αξιολογήσουμε το μοντέλο στο test set. Θα κάνουμε επίσης scale στα features για το distance calculation, ώστε κανένα feature να μην κυριαρχεί εξαιτίας του scale.
+
 ```python
 import pandas as pd
 from sklearn.neighbors import KNeighborsClassifier
@@ -741,17 +767,17 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 
 # 1. Load NSL-KDD and preprocess similarly
 col_names = [                       # 41 features + 2 targets
-"duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
-"wrong_fragment","urgent","hot","num_failed_logins","logged_in",
-"num_compromised","root_shell","su_attempted","num_root","num_file_creations",
-"num_shells","num_access_files","num_outbound_cmds","is_host_login",
-"is_guest_login","count","srv_count","serror_rate","srv_serror_rate",
-"rerror_rate","srv_rerror_rate","same_srv_rate","diff_srv_rate",
-"srv_diff_host_rate","dst_host_count","dst_host_srv_count",
-"dst_host_same_srv_rate","dst_host_diff_srv_rate",
-"dst_host_same_src_port_rate","dst_host_srv_diff_host_rate",
-"dst_host_serror_rate","dst_host_srv_serror_rate","dst_host_rerror_rate",
-"dst_host_srv_rerror_rate","class","difficulty_level"
+    "duration","protocol_type","service","flag","src_bytes","dst_bytes","land",
+    "wrong_fragment","urgent","hot","num_failed_logins","logged_in",
+    "num_compromised","root_shell","su_attempted","num_root","num_file_creations",
+    "num_shells","num_access_files","num_outbound_cmds","is_host_login",
+    "is_guest_login","count","srv_count","serror_rate","srv_serror_rate",
+    "rerror_rate","srv_rerror_rate","same_srv_rate","diff_srv_rate",
+    "srv_diff_host_rate","dst_host_count","dst_host_srv_count",
+    "dst_host_same_srv_rate","dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate","dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate","dst_host_srv_serror_rate","dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate","class","difficulty_level"
 ]
 
 train_url = "https://raw.githubusercontent.com/Mamcose/NSL-KDD-Network-Intrusion-Detection/master/NSL_KDD_Train.csv"
@@ -762,10 +788,10 @@ df_test  = pd.read_csv(test_url,  header=None, names=col_names)
 
 from sklearn.preprocessing import LabelEncoder
 for col in ['protocol_type', 'service', 'flag']:
-le = LabelEncoder()
-le.fit(pd.concat([df_train[col], df_test[col]], axis=0))
-df_train[col] = le.transform(df_train[col])
-df_test[col]  = le.transform(df_test[col])
+    le = LabelEncoder()
+    le.fit(pd.concat([df_train[col], df_test[col]], axis=0))
+    df_train[col] = le.transform(df_train[col])
+    df_test[col]  = le.transform(df_test[col])
 X = df_train.drop(columns=['class', 'difficulty_level'], errors='ignore')
 y = df_train['class'].apply(lambda x: 0 if x.strip().lower() == 'normal' else 1)
 # Use a random subset of the training data for K-NN (to reduce computation)
@@ -802,6 +828,7 @@ F1-score:  0.766
 ROC AUC:   0.837
 """
 ```
+
 Το μοντέλο k-NN θα ταξινομήσει μια σύνδεση εξετάζοντας τις 5 πλησιέστερες συνδέσεις στο υποσύνολο του training set. Αν, για παράδειγμα, 4 από αυτούς τους γείτονες είναι επιθέσεις (anomalies) και 1 είναι φυσιολογική, η νέα σύνδεση θα ταξινομηθεί ως επίθεση. Η απόδοση μπορεί να είναι ικανοποιητική, αν και συχνά όχι τόσο υψηλή όσο μιας καλά ρυθμισμένης Random Forest ή ενός SVM στα ίδια δεδομένα. Ωστόσο, το k-NN μπορεί μερικές φορές να υπερέχει όταν οι κατανομές των κλάσεων είναι πολύ ακανόνιστες και σύνθετες -- λειτουργώντας ουσιαστικά ως αναζήτηση βασισμένη στη μνήμη. Στην cybersecurity, το k-NN (με k=1 ή μικρό k) θα μπορούσε να χρησιμοποιηθεί για την ανίχνευση γνωστών attack patterns μέσω παραδειγμάτων ή ως συστατικό πιο σύνθετων συστημάτων (π.χ., για clustering και στη συνέχεια ταξινόμηση με βάση την ένταξη σε cluster).
 </details>
 
@@ -829,6 +856,7 @@ ROC AUC:   0.837
 <details>
 <summary>Παράδειγμα -- XGBoost για ανίχνευση phishing:</summary>
 Θα χρησιμοποιήσουμε έναν gradient boosting classifier στο phishing dataset. Για να διατηρήσουμε τα πράγματα απλά και self-contained, θα χρησιμοποιήσουμε το `sklearn.ensemble.GradientBoostingClassifier` (το οποίο είναι μια πιο αργή αλλά απλή υλοποίηση). Κανονικά, θα μπορούσε να χρησιμοποιηθεί η βιβλιοθήκη `xgboost` ή `lightgbm` για καλύτερη απόδοση και πρόσθετες δυνατότητες. Θα εκπαιδεύσουμε το μοντέλο και θα αξιολογήσουμε την απόδοσή του με παρόμοιο τρόπο όπως προηγουμένως.
+
 ```python
 import pandas as pd
 from sklearn.datasets import fetch_openml
@@ -849,12 +877,12 @@ X = X.apply(pd.to_numeric, errors="coerce").fillna(0)
 
 # 3️⃣ Train/test split
 X_train, X_test, y_train, y_test = train_test_split(
-X.values, y, test_size=0.20, random_state=42
+    X.values, y, test_size=0.20, random_state=42
 )
 
 # 4️⃣ Gradient Boosting model
 model = GradientBoostingClassifier(
-n_estimators=100, learning_rate=0.1, max_depth=3, random_state=42
+    n_estimators=100, learning_rate=0.1, max_depth=3, random_state=42
 )
 model.fit(X_train, y_train)
 
@@ -876,6 +904,7 @@ F1‑score:  0.957
 ROC AUC:   0.990
 """
 ```
+
 Το μοντέλο gradient boosting πιθανότατα θα επιτύχει πολύ υψηλή ακρίβεια και AUC σε αυτό το phishing dataset (συχνά αυτά τα μοντέλα μπορούν να ξεπεράσουν το 95% ακρίβειας με σωστό tuning σε τέτοια δεδομένα, όπως φαίνεται στη βιβλιογραφία. Αυτό δείχνει γιατί τα GBDTs θεωρούνται *"the state of the art model for tabular dataset"* -- συχνά ξεπερνούν απλούστερους αλγορίθμους, εντοπίζοντας σύνθετα μοτίβα.<sup>[[11]](#references)</sup> Σε ένα πλαίσιο κυβερνοασφάλειας, αυτό θα μπορούσε να σημαίνει τον εντοπισμό περισσότερων phishing sites ή επιθέσεων με λιγότερες αστοχίες. Φυσικά, πρέπει να είμαστε προσεκτικοί με το overfitting -- συνήθως θα χρησιμοποιούσαμε τεχνικές όπως το cross-validation και θα παρακολουθούσαμε την απόδοση σε ένα validation set κατά την ανάπτυξη ενός τέτοιου μοντέλου για deployment.
 
 </details>
@@ -893,6 +922,7 @@ ROC AUC:   0.990
 <details>
 <summary>Παράδειγμα -- Voting Ensemble για Phishing Detection:</summary>
 Για να παρουσιάσουμε το model stacking, ας συνδυάσουμε μερικά από τα μοντέλα που συζητήσαμε στο phishing dataset. Θα χρησιμοποιήσουμε ένα logistic regression, ένα decision tree και ένα k-NN ως base learners, και ένα Random Forest ως meta-learner για τη συγκέντρωση των προβλέψεών τους. Το meta-learner θα εκπαιδευτεί στις εξόδους των base learners (χρησιμοποιώντας cross-validation στο training set). Αναμένουμε το stacked model να έχει εξίσου καλή ή ελαφρώς καλύτερη απόδοση από τα μεμονωμένα μοντέλα.
+
 ```python
 import pandas as pd
 from sklearn.datasets import fetch_openml
@@ -904,7 +934,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.ensemble import StackingClassifier, RandomForestClassifier
 from sklearn.metrics import (accuracy_score, precision_score,
-recall_score, f1_score, roc_auc_score)
+                             recall_score, f1_score, roc_auc_score)
 
 # ──────────────────────────────────────────────
 # 1️⃣  LOAD DATASET (OpenML id 4534)
@@ -918,7 +948,7 @@ X = df.drop(columns=["Result"])
 
 # Train / test split (stratified to keep class balance)
 X_train, X_test, y_train, y_test = train_test_split(
-X, y, test_size=0.20, random_state=42, stratify=y)
+        X, y, test_size=0.20, random_state=42, stratify=y)
 
 # ──────────────────────────────────────────────
 # 2️⃣  DEFINE BASE LEARNERS
@@ -927,23 +957,23 @@ X, y, test_size=0.20, random_state=42, stratify=y)
 #       happens inside each CV fold of StackingClassifier.
 # ──────────────────────────────────────────────
 base_learners = [
-('lr',  make_pipeline(StandardScaler(),
-LogisticRegression(max_iter=1000,
-solver='lbfgs',
-random_state=42))),
-('dt',  DecisionTreeClassifier(max_depth=5, random_state=42)),
-('knn', make_pipeline(StandardScaler(),
-KNeighborsClassifier(n_neighbors=5)))
+    ('lr',  make_pipeline(StandardScaler(),
+                          LogisticRegression(max_iter=1000,
+                                             solver='lbfgs',
+                                             random_state=42))),
+    ('dt',  DecisionTreeClassifier(max_depth=5, random_state=42)),
+    ('knn', make_pipeline(StandardScaler(),
+                          KNeighborsClassifier(n_neighbors=5)))
 ]
 
 # Meta‑learner (level‑2 model)
 meta_learner = RandomForestClassifier(n_estimators=50, random_state=42)
 
 stack_model = StackingClassifier(
-estimators      = base_learners,
-final_estimator = meta_learner,
-cv              = 5,        # 5‑fold CV to create meta‑features
-passthrough     = False     # only base learners’ predictions go to meta‑learner
+    estimators      = base_learners,
+    final_estimator = meta_learner,
+    cv              = 5,        # 5‑fold CV to create meta‑features
+    passthrough     = False     # only base learners’ predictions go to meta‑learner
 )
 
 # ──────────────────────────────────────────────
