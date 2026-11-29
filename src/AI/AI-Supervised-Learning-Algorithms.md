@@ -1,3 +1,5 @@
+<div><span class="translation-source-anchor" id="thuật-toán-học-có-giám-sát"></span></div>
+
 # <span class="translation-source-anchor" id="supervised-learning-algorithms"></span>Các thuật toán học có giám sát
 
 {{#include ../banners/hacktricks-training.md}}
@@ -157,9 +159,13 @@ Where:
 > [!TIP]
 > *Các trường hợp sử dụng trong an ninh mạng:* Vì nhiều vấn đề bảo mật về bản chất là các quyết định có/không, hồi quy logistic được sử dụng rộng rãi. Ví dụ, hệ thống phát hiện xâm nhập có thể dùng hồi quy logistic để quyết định một kết nối mạng có phải là cuộc tấn công hay không dựa trên các đặc trưng của kết nối đó. Trong phát hiện phishing, hồi quy logistic có thể kết hợp các đặc trưng của một website (độ dài URL, sự hiện diện của ký hiệu "@", v.v.) để tính xác suất website đó là phishing. Phương pháp này từng được sử dụng trong các bộ lọc spam thế hệ đầu và vẫn là một mô hình cơ sở vững chắc cho nhiều tác vụ phân loại.
 
+<div><span class="translation-source-anchor" id="logistic-regression-cho-phân-loại-không-nhị-phân"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>Hồi quy Logistic cho phân loại không nhị phân
 
 Hồi quy logistic được thiết kế cho phân loại nhị phân, nhưng có thể được mở rộng để xử lý các bài toán đa lớp bằng những kỹ thuật như **one-vs-rest** (OvR) hoặc **softmax regression**. Trong OvR, một mô hình hồi quy logistic riêng được huấn luyện cho từng lớp, xem lớp đó là lớp dương và tất cả các lớp còn lại là lớp âm. Lớp có xác suất dự đoán cao nhất được chọn làm dự đoán cuối cùng. Softmax regression khái quát hóa hồi quy logistic cho nhiều lớp bằng cách áp dụng hàm softmax vào lớp đầu ra, tạo ra phân phối xác suất trên tất cả các lớp.
+
+<div><span class="translation-source-anchor" id="các-đặc-điểm-chính-của-logistic-regression"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Đặc điểm chính của hồi quy Logistic:**
 
@@ -263,6 +269,8 @@ Cây có thể trông như sau:
 
 > [!TIP]
 > *Ứng dụng trong an ninh mạng:* Cây quyết định đã được sử dụng trong các hệ thống phát hiện xâm nhập để rút ra **các quy tắc** nhận diện tấn công. Ví dụ, các IDS đời đầu dựa trên ID3/C4.5 sẽ tạo ra các quy tắc dễ đọc để phân biệt lưu lượng bình thường với lưu lượng độc hại. Chúng cũng được dùng trong phân tích malware để xác định một tệp có độc hại hay không dựa trên các thuộc tính của nó (kích thước tệp, entropy của section, các lệnh gọi API, v.v.). Tính rõ ràng của cây quyết định khiến chúng hữu ích khi cần tính minh bạch — nhà phân tích có thể kiểm tra cây để xác thực logic phát hiện.
+
+<div><span class="translation-source-anchor" id="đặc-điểm-chính-của-cây-quyết-định"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-decision-trees"></span>**Các đặc điểm chính của Cây quyết định:**
 
@@ -387,6 +395,8 @@ Random Forest là một phương pháp **học tập tổ hợp** dựa trên c�
 Bằng cách lấy trung bình kết quả từ nhiều cây, Random Forest giảm phương sai mà một cây quyết định đơn lẻ có thể gặp phải. Nói đơn giản, từng cây riêng lẻ có thể bị overfit hoặc đưa ra kết quả nhiễu, nhưng nhiều cây đa dạng cùng bỏ phiếu sẽ giúp giảm các sai sót đó. Kết quả thường là mô hình có **độ chính xác cao hơn** và khả năng tổng quát hóa tốt hơn so với một cây quyết định đơn lẻ. Ngoài ra, Random Forest có thể ước tính độ quan trọng của đặc trưng (bằng cách tính mức giảm độ hỗn tạp trung bình do mỗi đặc trưng tạo ra khi phân tách).
 
 Random Forest đã trở thành một **công cụ chủ lực trong an ninh mạng** cho các tác vụ như phát hiện xâm nhập, phân loại malware và phát hiện spam. Chúng thường hoạt động tốt ngay khi dùng mà không cần tinh chỉnh nhiều và có thể xử lý các tập đặc trưng lớn. Ví dụ, trong phát hiện xâm nhập, Random Forest có thể hoạt động tốt hơn một cây quyết định riêng lẻ bằng cách phát hiện nhiều mẫu tấn công tinh vi hơn với ít kết quả dương tính giả hơn. Nghiên cứu cho thấy Random Forest hoạt động hiệu quả so với các thuật toán khác trong việc phân loại tấn công trên các bộ dữ liệu như NSL-KDD và UNSW-NB15.<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
+
+<div><span class="translation-source-anchor" id="đặc-điểm-chính-của-random-forests"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-random-forests"></span>**Đặc điểm chính của Random Forest:**
 
@@ -745,6 +755,8 @@ Dù đơn giản, k-NN có thể mô hình hóa các ranh giới quyết định
 
 *Trường hợp sử dụng trong an ninh mạng:* k-NN đã được áp dụng để phát hiện bất thường -- ví dụ, một hệ thống phát hiện xâm nhập có thể gắn nhãn một sự kiện mạng là độc hại nếu phần lớn các láng giềng gần nhất của nó (những sự kiện trước đó) là độc hại. Nếu lưu lượng bình thường tạo thành các cụm còn các cuộc tấn công là những điểm ngoại lệ, cách tiếp cận K-NN (với k=1 hoặc k nhỏ) về cơ bản sẽ thực hiện **phát hiện bất thường bằng láng giềng gần nhất**. K-NN cũng được dùng để phân loại các họ malware bằng vector đặc trưng nhị phân: một tệp mới có thể được phân loại vào một họ malware nhất định nếu nó rất gần (trong không gian đặc trưng) với các mẫu đã biết thuộc họ đó. Trên thực tế, k-NN không phổ biến bằng các thuật toán có khả năng mở rộng tốt hơn, nhưng về mặt khái niệm thì khá dễ hiểu và đôi khi được dùng làm mô hình cơ sở hoặc cho các bài toán quy mô nhỏ.
 
+<div><span class="translation-source-anchor" id="các-đặc-điểm-chính-của-k-nn"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-k-nn"></span>**Đặc điểm chính của k-NN:**
 
 -   **Loại bài toán:** Phân loại (cũng có các biến thể hồi quy). Đây là phương pháp *học lười* -- không cần khớp mô hình tường minh.
@@ -832,6 +844,8 @@ ROC AUC:   0.837
 Mô hình k-NN sẽ phân loại một kết nối bằng cách xem xét 5 kết nối gần nhất trong tập con của tập huấn luyện. Ví dụ, nếu 4 trong số các láng giềng đó là các cuộc tấn công (bất thường) và 1 là bình thường, kết nối mới sẽ được phân loại là một cuộc tấn công. Hiệu suất có thể khá tốt, dù thường không cao bằng Random Forest hoặc SVM được tinh chỉnh tốt trên cùng dữ liệu. Tuy nhiên, đôi khi k-NN có thể vượt trội khi phân bố lớp rất bất quy tắc và phức tạp -- về cơ bản là sử dụng phương thức tra cứu dựa trên bộ nhớ. Trong an ninh mạng, k-NN (với k=1 hoặc k nhỏ) có thể được dùng để phát hiện các mẫu tấn công đã biết dựa trên ví dụ, hoặc làm thành phần trong các hệ thống phức tạp hơn (ví dụ: phân cụm rồi phân loại dựa trên việc thuộc cụm nào).
 </details>
 
+<div><span class="translation-source-anchor" id="máy-tăng-cường-gradient-ví-dụ-xgboost"></span></div>
+
 ### <span class="translation-source-anchor" id="gradient-boosting-machines-eg-xgboost"></span>Gradient Boosting Machines (ví dụ: XGBoost)
 
 Gradient Boosting Machines là một trong những thuật toán mạnh nhất dành cho dữ liệu có cấu trúc. **Gradient boosting** là kỹ thuật xây dựng một tổ hợp các mô hình học yếu (thường là cây quyết định) theo trình tự, trong đó mỗi mô hình mới sửa các lỗi của tổ hợp trước đó. Không giống bagging (Random Forests), vốn xây dựng các cây song song rồi lấy trung bình, boosting xây dựng cây *lần lượt*, mỗi cây tập trung nhiều hơn vào các mẫu mà những cây trước đó dự đoán sai.<sup>[[11]](#references)</sup>
@@ -839,6 +853,8 @@ Gradient Boosting Machines là một trong những thuật toán mạnh nhất d
 Các thư viện phổ biến nhất trong những năm gần đây là **XGBoost**, **LightGBM** và **CatBoost**; tất cả đều là thư viện cây quyết định gradient boosting (GBDT). Chúng đã đạt được thành công lớn trong các cuộc thi và ứng dụng machine learning, thường **đạt hiệu suất tiên tiến nhất trên các tập dữ liệu dạng bảng**. Trong an ninh mạng, các nhà nghiên cứu và chuyên gia đã sử dụng cây gradient boosting cho những tác vụ như **phát hiện malware** (dùng các đặc trưng trích xuất từ tệp hoặc hành vi khi chạy) và **phát hiện xâm nhập mạng**. Ví dụ, một mô hình gradient boosting có thể kết hợp nhiều quy tắc yếu (cây) như "nếu có nhiều gói SYN và cổng bất thường -> có khả năng là quét" thành một bộ phát hiện tổng hợp mạnh, có khả năng nhận biết nhiều mẫu tinh vi.
 
 Vì sao cây boosted lại hiệu quả đến vậy? Mỗi cây trong chuỗi được huấn luyện dựa trên *sai số phần dư* (gradient) của các dự đoán từ tổ hợp hiện tại. Nhờ vậy, mô hình dần **"boost"** những khía cạnh mà nó còn yếu. Việc sử dụng cây quyết định làm mô hình cơ sở giúp mô hình cuối cùng nắm bắt được các tương tác phức tạp và quan hệ phi tuyến. Ngoài ra, boosting vốn có một dạng điều chuẩn tích hợp: bằng cách thêm nhiều cây nhỏ (và dùng learning rate để điều chỉnh mức đóng góp của chúng), mô hình thường khái quát hóa tốt mà không bị overfitting quá mức, miễn là chọn tham số phù hợp.
+
+<div><span class="translation-source-anchor" id="đặc-điểm-chính-của-tăng-cường-gradient"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-gradient-boosting"></span>**Các đặc điểm chính của Gradient Boosting:**
 
