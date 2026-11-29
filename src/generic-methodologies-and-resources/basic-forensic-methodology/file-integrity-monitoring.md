@@ -52,18 +52,18 @@ aide --check
 Exemplo de configuração do FIM do `osquery` com foco nos caminhos de persistência do atacante:<sup>[[1]](#references)</sup>
 ```json
 {
-"schedule": {
-"fim": {
-"query": "SELECT * FROM file_events;",
-"interval": 300,
-"removed": false
-}
-},
-"file_paths": {
-"etc": ["/etc/%%"],
-"systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
-"ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
-}
+  "schedule": {
+    "fim": {
+      "query": "SELECT * FROM file_events;",
+      "interval": 300,
+      "removed": false
+    }
+  },
+  "file_paths": {
+    "etc": ["/etc/%%"],
+    "systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
+    "ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
+  }
 }
 ```
 Se você precisar de **atribuição de processo**, em vez de apenas alterações no nível do caminho, prefira telemetria respaldada por auditoria, como `osquery` `process_file_events` ou o modo `whodata` do Wazuh.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
