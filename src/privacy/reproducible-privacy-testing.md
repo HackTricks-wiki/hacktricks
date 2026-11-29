@@ -9,9 +9,9 @@ Uma configuração de privacidade não está concluída quando se conecta. Ela e
 Use três funções, idealmente em provedores/redes separados:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Registre antes de cada teste:
@@ -51,7 +51,7 @@ Defina a URL do endpoint sob seu controle e, em seguida, solicite um caminho ino
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Use um domínio controlado pelo tester, TLS autenticado e um token de caminho não sensível. Inspecione o log do servidor para verificar:
 
@@ -188,7 +188,7 @@ Use o menor valor permitido ou uma rede de teste/sandbox oficial:
 
 1. Descreva a visualização esperada para pagador, recebedor/comerciante, emissor/exchange, rede/nó, ledger público e contador/controlador.
 2. Crie uma fatura/contexto de comerciante de teste exclusivo, sem identidade falsa.
-3. Pague uma vez e, em seguida, colete seu próprio recibo, extrato, dashboard do comerciante, log da wallet/do nó e a visualização da blockchain pública, quando aplicável.
+3. Pague uma vez e, em seguida, colete **seu próprio** recibo, extrato, dashboard do comerciante, log da wallet/do nó e a visualização da blockchain pública, quando aplicável.
 4. Verifique se o valor, timestamp, endereço/token, conta, IP/dispositivo, entrega e rota de reembolso correspondem à tabela de observadores.
 5. No Bitcoin, inspecione a reutilização de endereços, os inputs selecionados, o troco e a consolidação posterior na visualização de coin-control da wallet.
 6. Para protocolos shielded, verifique o pool/caminho real e o que uma viewing key revela; não infira privacidade com base no branding da wallet.
