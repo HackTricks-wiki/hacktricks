@@ -104,7 +104,7 @@ JuicyPotatoNG.exe -t * -p "C:\Windows\System32\cmd.exe" -a "/c whoami"
 ```
 Windows 10 1809 / Server 2019을 대상으로 하며 classic JuicyPotato가 patch된 경우, 상단에 링크된 alternatives(RoguePotato, PrintSpoofer, EfsPotato/GodPotato 등)를 우선 사용하세요. NG는 build와 service state에 따라 상황에 맞게 사용해야 할 수 있습니다.
 
-## Examples
+## <span class="translation-source-anchor" id="examples"></span>예제
 
 참고: 시도해 볼 CLSIDs 목록은 [이 페이지](https://ohpe.it/juicy-potato/CLSID/)를 방문하세요.
 

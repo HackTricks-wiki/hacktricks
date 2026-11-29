@@ -767,7 +767,7 @@ laps.md
 
 Microsoft는 **Forest**를 보안 경계로 간주합니다. 즉, **하나의 도메인을 침해하면 전체 Forest가 침해될 가능성이 있습니다**.<sup>[[1]](#references)</sup>
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>기본 정보
 
 [**domain trust**](<http://technet.microsoft.com/en-us/library/cc759554(v=ws.10).aspx>)는 한 **도메인**의 사용자가 다른 **도메인**의 리소스에 접근할 수 있게 하는 보안 메커니즘입니다. 이는 두 도메인의 인증 시스템을 연결해 인증 확인이 원활하게 이루어지도록 합니다. 도메인 간 trust를 설정하면, trust의 무결성을 유지하는 데 중요한 특정 **key**를 서로 교환하고 **Domain Controller (DC)**에 보관합니다.
 

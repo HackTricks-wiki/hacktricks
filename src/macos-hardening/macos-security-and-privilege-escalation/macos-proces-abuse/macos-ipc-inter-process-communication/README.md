@@ -4,7 +4,7 @@
 
 ## Mach messaging via Ports
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>기본 정보
 
 Mach는 리소스를 공유하기 위한 **가장 작은 단위**로 **tasks**를 사용하며, 각 task에는 **여러 threads**가 포함될 수 있습니다. 이러한 **tasks와 threads는 POSIX processes와 threads에 1:1로 매핑**됩니다.
 
@@ -1219,7 +1219,7 @@ return 0;
 
 ## XPC
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information-1"></span>기본 정보
 
 XPC, which stands for XNU (the kernel used by macOS) inter-Process Communication, is a framework for **communication between processes** on macOS and iOS. XPC provides a mechanism for making **safe, asynchronous method calls between different processes** on the system. It's a part of Apple's security paradigm, allowing for the **creation of privilege-separated applications** where each **component** runs with **only the permissions it needs** to do its job, thereby limiting the potential damage from a compromised process.
 

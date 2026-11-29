@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>기본 정보
 
 AD에 **새 Domain Controller**를 등록하고 이를 사용해 지정된 객체에 **attributes**(SIDHistory, SPNs...)를 **push**하며, **변경 사항**에 대한 어떠한 **로그**도 남기지 않습니다. **DA** 권한이 필요하며 **root domain** 내부에 있어야 합니다.\
 잘못된 데이터를 사용하면 매우 좋지 않은 로그가 나타난다는 점에 유의하세요.<sup>[[2]](#references)</sup>

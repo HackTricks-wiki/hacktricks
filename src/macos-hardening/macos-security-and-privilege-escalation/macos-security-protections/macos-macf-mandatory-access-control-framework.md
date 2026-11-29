@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>기본 정보
 
 **MACF**는 **Mandatory Access Control Framework**의 약자로, 컴퓨터를 보호하기 위해 운영 체제에 내장된 보안 시스템입니다. 이 시스템은 파일, 애플리케이션, 시스템 리소스 등 시스템의 특정 부분에 누가 또는 무엇이 접근할 수 있는지 **엄격한 규칙을 설정**합니다. 이러한 규칙을 자동으로 적용함으로써 MACF는 승인된 사용자와 프로세스만 특정 작업을 수행하도록 하여 무단 접근이나 악의적인 활동의 위험을 줄입니다.
 

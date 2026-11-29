@@ -4,7 +4,7 @@
 
 > "직접 복사한 것이 아니라면 절대 붙여넣지 마세요." – 오래됐지만 여전히 유효한 조언
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>개요
 
 Clipboard hijacking(또는 *pastejacking*)은 사용자가 명령어를 확인하지 않고 복사해 붙여넣는 습관을 악용합니다. 악성 웹 페이지(또는 Electron이나 Desktop 애플리케이션처럼 JavaScript를 실행할 수 있는 모든 환경)는 공격자가 제어하는 텍스트를 시스템 클립보드에 프로그램 방식으로 넣습니다. 피해자는 주로 정교하게 작성된 social engineering 지시에 따라 **Win + R**(실행 대화상자), **Win + X**(빠른 액세스 / PowerShell)를 누르거나 터미널을 열어 클립보드 내용을 *붙여넣도록* 유도되며, 이로써 임의의 명령이 즉시 실행됩니다.
 
