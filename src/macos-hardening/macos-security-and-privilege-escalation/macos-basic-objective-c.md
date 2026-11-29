@@ -70,7 +70,7 @@ Class methods are defined with the **plus sign** (+), not the hyphen (-) used wi
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>セッターとゲッター
 
 **プロパティ**を**設定**および**取得**するには、**ドット記法**を使うか、**メソッドを呼び出す**場合と同じように行います:
 ```objectivec
@@ -91,7 +91,7 @@ _numberOfWheels = +10000;
 NSLog(@"Number of wheels: %i", self.numberOfLeaves);
 }
 ```
-### Protocols
+### <span class="translation-source-anchor" id="protocols"></span>プロトコル
 
 Protocols はメソッド宣言（プロパティなし）の集合です。Protocol を実装する class は、宣言されたメソッドを実装します。
 
