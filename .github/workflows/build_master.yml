@@ -209,8 +209,11 @@ jobs:
           bash scripts/upload_immutable_images.sh hacktricks-wiki en
 
       - name: Upload root sitemap index
+        shell: bash
         run: |
-          LANGS=$(aws s3api list-objects-v2 --bucket hacktricks-wiki --delimiter / --query 'CommonPrefixes[].Prefix' --output text | tr '\t' '\n' | sed 's:/$::' | grep -E '^[a-z]{2}$' | sort | paste -sd, -)
+          set -euo pipefail
+          prefixes=$(aws s3api list-objects-v2 --bucket hacktricks-wiki --delimiter / --query 'CommonPrefixes[].Prefix' --output text)
+          LANGS=$(printf '%s\n' "$prefixes" | tr '\t' '\n' | sed 's:/$::' | awk '/^[a-z][a-z]$/' | sort -u | paste -sd, -)
           if [ -z "$LANGS" ]; then
             LANGS="en"
           fi

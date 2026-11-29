@@ -710,7 +710,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          LANGS=$(aws s3api list-objects-v2 --bucket hacktricks-wiki --delimiter / --query 'CommonPrefixes[].Prefix' --output text | tr '\t' '\n' | sed 's:/$::' | grep -E '^[a-z]{2}$' | sort | paste -sd, - || true)
+          prefixes=$(aws s3api list-objects-v2 --bucket hacktricks-wiki --delimiter / --query 'CommonPrefixes[].Prefix' --output text)
+          LANGS=$(printf '%s\n' "$prefixes" | tr '\t' '\n' | sed 's:/$::' | awk '/^[a-z][a-z]$/' | sort -u | paste -sd, -)
           if [ -z "$LANGS" ]; then
             LANGS="en"
           fi
