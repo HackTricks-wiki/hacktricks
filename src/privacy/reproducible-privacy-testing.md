@@ -9,9 +9,9 @@
 Χρησιμοποιήστε τρεις ρόλους, ιδανικά σε ξεχωριστούς providers/networks:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Καταγράψτε πριν από κάθε test:
@@ -51,7 +51,7 @@ ip -6 route get 2001:db8::10
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Χρησιμοποίησε ένα domain που ελέγχεται από τον tester, authenticated TLS και ένα μη ευαίσθητο path token. Έλεγξε το server log για:
 
@@ -188,7 +188,7 @@ exiftool -a -u -g1 ./clean/file
 
 1. Καταγράψτε την αναμενόμενη view για τον payer, τον payee/merchant, τον issuer/exchange, το network/node, το public ledger και τον accountant/controller.
 2. Δημιουργήστε ένα μοναδικό test invoice/merchant context χωρίς false identity.
-3. Κάντε μία πληρωμή και, στη συνέχεια, συλλέξτε τη δική σας receipt, statement, merchant dashboard, wallet/node log και public-chain view όπου εφαρμόζεται.
+3. Κάντε μία πληρωμή και, στη συνέχεια, συλλέξτε **τη δική σας** receipt, statement, merchant dashboard, wallet/node log και public-chain view όπου εφαρμόζεται.
 4. Ελέγξτε αν το ποσό, το timestamp, το address/token, ο λογαριασμός, το IP/device, η παράδοση και η διαδρομή refund αντιστοιχούν στον πίνακα observers.
 5. Για Bitcoin, ελέγξτε το address reuse, τα selected inputs, το change και το μεταγενέστερο consolidation στη view coin-control του wallet.
 6. Για shielded protocols, επαληθεύστε το πραγματικό pool/path και τι αποκαλύπτει ένα viewing key· μην συμπεραίνετε privacy από το wallet branding.
