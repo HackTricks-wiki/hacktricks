@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>परिचय
 
 **Low-Power Wide Area Network** (LPWAN) कम-बिटरेट पर **लंबी दूरी के संचार** के लिए बनाई गई वायरलेस, कम-ऊर्जा वाली wide-area network तकनीकों का समूह है।
 रेडियो पैरामीटर, एंटीना, नियामक क्षेत्र, भूभाग और duty cycle के आधार पर, LPWAN deployment कई किलोमीटर की coverage और कई साल की battery life के बदले throughput कम कर सकते हैं। विक्रेता द्वारा बताए गए range और battery संबंधी आंकड़ों को गारंटी के बजाय design targets मानें।<sup>[[3]](#references)</sup>

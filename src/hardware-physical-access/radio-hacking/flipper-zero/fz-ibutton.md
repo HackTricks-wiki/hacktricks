@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>परिचय
 
 iButton technology की पृष्ठभूमि के लिए देखें:
 

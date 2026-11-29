@@ -19,7 +19,7 @@ roguepotato-and-printspoofer.md
 - जब current context में SeImpersonatePrivilege या SeAssignPrimaryTokenPrivilege हो, तो Windows 10 1803 और Windows Server 2016 तक reliably काम करता है।
 - Windows 10 1809 / Windows Server 2019 और बाद के versions में Microsoft hardening के कारण broken है। इन builds के लिए ऊपर दिए गए alternatives को prefer करें।
 
-### Summary <a href="#summary" id="summary"></a>
+### सारांश <a href="#summary" id="summary"></a>
 
 [**juicy-potato Readme से**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
 

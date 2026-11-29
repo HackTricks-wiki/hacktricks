@@ -4,7 +4,7 @@
 
 **The original post is** [**https://itm4n.github.io/windows-registry-rpceptmapper-eop/**](https://itm4n.github.io/windows-registry-rpceptmapper-eop/)<sup>[[3]](#references)</sup>
 
-## Summary
+## <span class="translation-source-anchor" id="summary"></span>सारांश
 
 यदि आपके पास किसी service registry key पर केवल **`Create Subkey`** / **`AppendData/AddSubdirectory`** permissions हैं, तो भी यह privesc के लिए एक अच्छा lead है। आमतौर पर आप `ImagePath`, `ServiceDll` या अन्य मौजूदा values को सीधे **overwrite** नहीं कर सकते, लेकिन फिर भी आप इनके अंतर्गत एक **`Performance`** child key बना सकते हैं:
 

@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Summary
+## <span class="translation-source-anchor" id="summary"></span>सारांश
 
 "Carbonara", MediaTek के XFlash download path का abuse करके DA1 integrity checks के बावजूद modified Download Agent stage 2 (DA2) चलाता है। DA1, RAM में DA2 के expected SHA-256 को store करता है और branching से पहले उसकी तुलना करता है। कई loaders में host, DA2 के load address/size को पूरी तरह control करता है, जिससे एक unchecked memory write मिलता है जो उस in-memory hash को overwrite कर सकता है और execution को arbitrary payloads की ओर redirect कर सकता है (pre-OS context, जिसमें cache invalidation DA द्वारा handle किया जाता है)।<sup>[[1]](#references)[[2]](#references)</sup>
 
