@@ -185,7 +185,7 @@ Nym 或 Katzenpost 等 mixnet 会通过固定大小的数据包、延迟、重�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [EFF — 选择适合你的 VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [英国 NCSC — 设备安全指南：虚拟专用网络](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

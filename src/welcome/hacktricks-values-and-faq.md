@@ -142,7 +142,7 @@ HackTricks 原创文本可根据 [CC BY-NC 4.0](../LICENSE.md) 用于**非商业
 >
 > 使用本书即表示用户同意免除作者和出版方因使用本书或其中任何信息而可能造成的任何损害、损失或伤害所产生的一切责任。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [HackTricks-wiki/hacktricks — GitHub 仓库](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — GitHub 仓库](https://github.com/HackTricks-wiki/hacktricks-cloud)

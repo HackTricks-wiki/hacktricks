@@ -153,7 +153,7 @@ Array.isArray = function() {
 - 优先使用仅管理员可写的安装目录；建立 v8_context_snapshot.bin 和 browser_v8_context_snapshot.bin 的哈希基线并监控其变化。
 - 检测早期运行时对内置函数的覆盖以及异常的 snapshot 变更；当反序列化后的 snapshot 与预期值不符时发出警报。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [JS-Tap v3：使用 JavaScript 植入程序进行端点后利用](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [破坏代码完整性检查，在本地向 Signal、1Password、Slack 等植入后门](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

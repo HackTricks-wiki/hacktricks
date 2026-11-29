@@ -29,7 +29,7 @@ Social-Engineer Toolkit（SET）仓库将 SET 定义为一个开源的 penetrati
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [GNU Wget 手册](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Python `http.server` 文档](https://docs.python.org/3/library/http.server.html)

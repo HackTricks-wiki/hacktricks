@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 如果域控制器处于 **Full Enforcement**，添加 `-sid <victim SID>`（或使用仍包含 SID security extension 的模板），以确保续期后的叶证书仍能强映射，而无需修改 `altSecurityIdentities`。拥有 CA 管理员权限的攻击者也可以调整 `policy\RenewalValidityPeriodUnits`，在为自己签发证书前延长续期证书的有效期。<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Microsoft KB5014754 – Windows 域控制器上的基于证书的身份验证变更（强制执行时间表和强映射）](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – 命令参考及 forge/auth 用法](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

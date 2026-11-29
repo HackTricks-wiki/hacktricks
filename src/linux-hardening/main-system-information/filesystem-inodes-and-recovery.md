@@ -171,7 +171,7 @@ find /path -xdev -newermt '2026-01-01' -ls 2>/dev/null
 - 限制对 `/proc/<pid>/fd` 的访问；对这些链接进行解引用受 ptrace 访问检查和文件权限控制。<sup>[[6]](#references)</sup> 在可能的情况下，限制更广泛的进程元数据访问以及跨用户检查。
 - 监控可写挂载点、指向特权文件的异常硬链接，以及已删除但仍处于打开状态的敏感文件。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [mount(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/debugfs.8.html)

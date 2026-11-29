@@ -183,7 +183,7 @@ find / -xdev -samefile /path/to/suid-wrapper -ls 2>/dev/null
 - 监控 `/etc/ld.so.preload`、`/etc/ld.so.conf`、`/etc/ld.so.conf.d/` 以及意外出现的 SUID 文件。<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - 检查具有硬链接的 SUID 文件，并调查标准系统路径之外的自定义 SUID 包装程序。<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [ld.so(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Linux 手册页](https://man7.org/linux/man-pages/man1/strace.1.html)

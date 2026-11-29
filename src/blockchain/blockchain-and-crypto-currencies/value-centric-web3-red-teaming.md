@@ -101,7 +101,7 @@ MITRE 数字资产支付技术中的对抗性行动（AADAPT）框架对针对�
   2. 加快转账速度以对监控延迟进行压力测试（数分钟/数个区块内完成多次跳转）。
 - **测量**：关联遥测数据与商业链上分析结果所需的时间、重建路径的完整性、真实事件中识别冻结关口的能力，以及对异常跨链速度/价值的告警准确度。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [数字资产网络威胁框架 AADAPT(TM)（MITRE）](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [将 MITRE AADAPT 框架用作 Red Team 路线图（Bishop Fox）](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

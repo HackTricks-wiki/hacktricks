@@ -259,7 +259,7 @@ adb forward tcp:52736 tcp:52736
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Cheat Engine 7.5 发行说明](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [用于 remote targets 的 frida-ceserver bridge](https://github.com/gmh5225/frida-ceserver)

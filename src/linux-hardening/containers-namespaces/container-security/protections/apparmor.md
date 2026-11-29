@@ -275,7 +275,7 @@ What is interesting here:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Kubernetes security context：AppArmor profile 字段和节点支持行为](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Ubuntu 24.04 `apparmor.d(5)` manpage：exec transitions、`change_profile`、`userns` 和 profile flags](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

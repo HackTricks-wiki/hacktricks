@@ -15,7 +15,7 @@ Flipper Zero 是一款便携式硬件多功能工具，支持以下功能：<sup
 
 如需社区维护的固件、应用、数据库和其他资源，请参阅 Awesome Flipper Zero 合集。<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Flipper Zero - 官方产品概览](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

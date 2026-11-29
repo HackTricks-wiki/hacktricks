@@ -121,7 +121,7 @@ git -C "$REPO_DIR" log --all -p -G 'gh[pousr]_|github_pat_|BEGIN [A-Z ]+PRIVATE 
 
 如需进行专门的 secret hunting、组织范围的 GitHub dorks，以及使用 TruffleHog/Gitleaks 等 tooling，请查看 [GitHub leaked secrets 页面](github-leaked-secrets.md)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [GitHub Code Search syntax](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

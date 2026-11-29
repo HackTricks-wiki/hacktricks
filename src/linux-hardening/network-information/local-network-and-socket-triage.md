@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 优先关注仅限本地访问、以权限更高的用户身份运行、暴露管理/调试功能，或信任 loopback/容器网络客户端的服务。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [ss(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/ip.8.html)

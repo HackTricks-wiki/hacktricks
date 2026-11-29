@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 你可以编写脚本来对 **tag readers** 进行 **fuzz**：复制一张**有效卡片**的数据，然后只需编写一个 **Lua script**，随机修改一个或多个随机 **bytes**，并检查每次迭代时**读卡器是否会崩溃**。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Proxmark3 wiki：HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3 wiki：HF Magic cards](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

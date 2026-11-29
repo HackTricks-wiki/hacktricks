@@ -175,7 +175,7 @@ privilege-escalation-abusing-tokens.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [了解并滥用访问令牌——第二部分](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962)
 - [2] [滥用 Windows 令牌，在不接触 LSASS 的情况下攻陷 Active Directory](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)

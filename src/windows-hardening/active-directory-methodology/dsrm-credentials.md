@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - 审计对 `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior` 的更改。当该项的 SACL 配置为审计 **Set Value** 操作时，安全事件 4657 会记录注册表值修改。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Microsoft：重置 Directory Services Restore Mode 管理员密码](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity：隐蔽的 Active Directory 持久化 #11 —— Directory Service Restore Mode](https://adsecurity.org/?p=1714)

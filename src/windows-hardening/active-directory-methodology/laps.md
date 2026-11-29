@@ -278,7 +278,7 @@ legacy Microsoft LAPS 的原始源代码可以在[这里](https://github.com/Gre
 
 然后，编译新的 `AdmPwd.PS.dll`，并将其上传到机器上的 `C:\Tools\admpwd\Main\AdmPwd.PS\bin\Debug\AdmPwd.PS.dll`（并修改其 modification time）。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Introduction to Microsoft LAPS – Local Administrator Password Solution](https://4sysops.com/archives/introduction-to-microsoft-laps-local-administrator-password-solution/)
 - [2] [Windows LAPS schema and rights extensions for Windows Server Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference)

@@ -35,7 +35,7 @@
 - **xc** 是一个适用于 Linux 和 Windows 的小型跨平台 reverse shell。<sup>[[7]](#references)</sup>
 - **pyminifier** 不是 shell 生成器，但在适用时可以对 Python payload 进行缩减或混淆。<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [reverse-shell.sh - Reverse shell 生成器](https://reverse-shell.sh/)
 - [2] [revshells.com - Reverse shell 生成器](https://www.revshells.com/)

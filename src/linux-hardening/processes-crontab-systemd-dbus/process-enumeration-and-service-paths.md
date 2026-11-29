@@ -134,7 +134,7 @@ pgrep -a -x Xvfb
 ls -l /path/from/-fbdir/Xvfb_screen*
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 1. [Linux `shmget(2)` 手册](https://man7.org/linux/man-pages/man2/shmget.2.html)
 2. [Linux `ipcs(1)` 手册](https://man7.org/linux/man-pages/man1/ipcs.1.html)

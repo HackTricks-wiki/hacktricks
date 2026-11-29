@@ -700,7 +700,7 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - 使用类似 mobile 的指纹并启用 JS 来运行爬虫，以发现受限内容。
 - 对新注册域名上 `POST /detect` 之后出现的可疑 500 响应发出警报。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [生成用于 phishing 的域名变体 (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [发现 phishing：工具与技术 (0xPatrik)](https://0xpatrik.com/phishing-domains/)

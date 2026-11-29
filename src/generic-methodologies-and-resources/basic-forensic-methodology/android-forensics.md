@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME 也可以改为写入设备存储，使用 `path=/sdcard/ram.lime`，但这会更改设备存储，并且需要有足够的可用空间。记录这一副作用，并对获取的映像进行哈希。<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [NIST SP 800-101 Rev. 1 - 移动设备取证指南](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - 智能手机触摸屏上的 Smudge 攻击](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

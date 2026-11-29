@@ -211,7 +211,7 @@ wifi-pcap-analysis.md
 usb-keystrokes.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Wireshark 用户指南：打开捕获文件](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - 在线 pcap / pcapng 修复服务](https://f00l.de/hacking/pcapfix.php)

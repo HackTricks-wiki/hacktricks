@@ -75,7 +75,7 @@ disp-untrusted       links and document rendering
 - 对 seeds/keys 保留加密的离线备份，并在隔离环境中测试恢复。
 - 在怀疑遭到 compromise 后重建 compartment；仅更改其 egress IP 并不足够。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Tails — 警告：Tails 安全但并非万能](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — 使用 captive portal 登录网络](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

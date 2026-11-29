@@ -60,7 +60,7 @@ rg -n 'native_decide|decide\s+\+native|bv_decide|sorry|axiom' .
 
 `lean4checker` 提供了有用的纵深防御，但它信任 `.olean` 文件在结构上的正确性；运行不可信的 Lean 元代码本身也可能危害检查环境。对于高风险证明，comparator 会将证明导出到沙箱之外，对照受信任的挑战检查声明，并可通过独立实现的检查器重放证明；实现多样性降低了某个编译器、运行时或内核缺陷导致所有检查器都验证同一个错误结果的可能性。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [`String.Pos.Raw.extract` 模型/运行时不匹配及 use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [修复 `String.Pos.Raw.extract` 模型/运行时不匹配 - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

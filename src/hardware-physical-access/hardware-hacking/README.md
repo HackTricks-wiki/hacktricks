@@ -51,7 +51,7 @@ SWD 是 Arm 的双引脚、基于数据包的调试接口。<sup>[[4]](#referenc
 
 该接口使用双向 **SWDIO** 传输数据，并使用 **SWCLK** 作为时钟。许多设备实现了 **Serial Wire/JTAG Debug Port (SWJ-DP)**，可在共用引脚上选择 SWD 或 JTAG。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [IEEE 1149.1 工作组 — JTAG 与边界扫描](https://sagroups.ieee.org/1149/1/)
 - [2] [JTAGulator 文档](https://github.com/grandideastudio/jtagulator/wiki)

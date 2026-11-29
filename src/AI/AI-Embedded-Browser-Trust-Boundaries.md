@@ -54,7 +54,7 @@ new Worker(URL.createObjectURL(blob));
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [EMBRACE：桌面 AI 助手中嵌入式浏览器的技术概述](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE：利用嵌入式浏览器攻破五款 AI 助手](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

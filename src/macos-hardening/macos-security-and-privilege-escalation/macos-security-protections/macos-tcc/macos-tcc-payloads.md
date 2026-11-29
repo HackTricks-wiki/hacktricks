@@ -1007,7 +1007,7 @@ return 0;
 > [!TIP]
 > 较新的 macOS 版本还将桌面会话滥用拆分到 **Input Monitoring** (`kTCCServiceListenEvent`) 和 **synthetic input** (`kTCCServicePostEvent)` 中。如果你需要进行 keylogging、screen grabs 或 raw event injection，而不是使用 AXUIElement automation，请查看 [macOS Input Monitoring, Screen Capture & Accessibility Abuse](../macos-input-monitoring-screen-capture-accessibility.md)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Cisco Talos - macOS 上 Microsoft 应用中的多个漏洞如何为窃取权限铺平道路](https://blog.talosintelligence.com/how-multiple-vulnerabilities-in-microsoft-apps-for-macos-pave-the-way-to-stealing-permissions/)
 - [2] [CoreLocationCLI](https://github.com/fulldecent/corelocationcli)

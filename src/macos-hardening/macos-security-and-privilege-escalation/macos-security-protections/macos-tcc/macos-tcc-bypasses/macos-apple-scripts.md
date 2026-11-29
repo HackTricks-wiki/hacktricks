@@ -47,7 +47,7 @@ mal.scpt: AppleScript compiled
 
 SentinelOne 关于 run-only 的研究介绍了如何在此限制下恢复结构。`applescript-disassembler` 和 `aevt_decompile` 可帮助检查已编译的脚本和 Apple Event 数据。<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [意外及有意绕过 macOS TCC User Privacy Protections](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [2] [让 AppleScript 在 macOS CLI Tools 中运行：未公开的部分](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)

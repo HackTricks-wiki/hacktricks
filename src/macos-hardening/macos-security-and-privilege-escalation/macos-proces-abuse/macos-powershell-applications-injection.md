@@ -71,7 +71,7 @@ macos-.net-applications-injection.md
 
 在 Windows 上，设置环境变量 **`$Env:PSExecutionPolicyPreference`**（例如设置为 `Bypass` 或 `Unrestricted`）会覆盖该进程的有效 Execution Policy——这正是 `Set-ExecutionPolicy -Scope Process` 所写入的内容。它本身不会执行 code，但会移除“阻止 unsigned scripts”的防护措施；这通常是让上述某个 primitive（已植入的 profile / module）实际运行所缺少的关键环节。Execution Policy 仅适用于 Windows，且从未被设计为 security boundary。<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [PowerShell 环境变量和 XDG 路径](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [PowerShell profiles](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

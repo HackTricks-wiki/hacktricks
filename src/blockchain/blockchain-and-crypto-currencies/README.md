@@ -342,7 +342,7 @@ defi-amm-hook-precision.md
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [权益证明 - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [公钥与私钥详解 - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)

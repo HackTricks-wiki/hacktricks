@@ -40,7 +40,7 @@ export function deactivate() {}
 
 攻击者只要对 drop share 具有写入权限，就可以上传经过测试的 package 并等待使用该 package 的 job。在 Checkpoint 示例中，恢复后的账户凭借其 share 访问权限获得了该写入权限；低权限初始账户只能读取 share。请区分这两个前提。对于 **Visual Studio** extensions，请参阅单独的 [Visual Studio VSIX extension abuse](visual-studio-vsix-extension-abuse.md) 章节，而不要使用此 VS Code 工作流程。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [0xdf - HTB：Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - 激活事件](https://code.visualstudio.com/api/references/activation-events)

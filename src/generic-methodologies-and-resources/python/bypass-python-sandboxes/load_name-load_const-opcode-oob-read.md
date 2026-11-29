@@ -335,7 +335,7 @@ raise ValueError("Bytecode refers to name index beyond co_names length")
 - 不要允许对 untrusted input 任意调用 `CodeType.replace(...)`，或者对生成的 code object 添加严格的结构检查。
 - 考虑在单独的进程中运行 untrusted code，并使用 OS-level sandboxing（seccomp、job objects、containers），而不是依赖 CPython semantics。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Splitline 的 HITCON CTF 2022 writeup《V O I D》（该 technique 和 high-level exploit chain 的来源）](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Python 3.13 `dis` documentation（bytecode indices、packed name operands 和 inline caches）](https://docs.python.org/3.13/library/dis.html)

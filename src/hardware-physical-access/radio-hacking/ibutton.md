@@ -39,7 +39,7 @@ Flipper 在读取钥匙时可以充当控制器，也可以在向读卡器提供
 flipper-zero/fz-ibutton.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用 Flipper Zero 驯服 iButton](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — 通过软件实现 1-Wire 通信](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)

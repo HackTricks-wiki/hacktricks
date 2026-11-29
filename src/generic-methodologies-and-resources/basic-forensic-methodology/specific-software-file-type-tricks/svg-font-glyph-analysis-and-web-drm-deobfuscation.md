@@ -276,7 +276,7 @@ curl 'https://read.amazon.com/renderer/render' \
 - 在引用的 920 页测试中，匹配到 361 个唯一 glyph（100%），平均 SSIM 为 0.9527。<sup>[[1]](#references)</sup>
 - 源报告称，重建的 EPUB 与原始版本几乎无法区分。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [我如何逆向 Amazon 的 Kindle Web 混淆，因为他们的 App 太糟糕了（Pixelmelt）](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – SVG 到 PNG 渲染器](https://cairosvg.org/)

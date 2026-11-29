@@ -499,7 +499,7 @@ Security Event ID 1102 记录 Security 审核日志已清除；应将其与相�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Windows 即插即用清理](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - 调查常见 Windows 进程](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

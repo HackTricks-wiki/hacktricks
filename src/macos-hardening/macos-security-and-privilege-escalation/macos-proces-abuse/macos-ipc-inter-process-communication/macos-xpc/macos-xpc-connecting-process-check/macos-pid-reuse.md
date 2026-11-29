@@ -338,7 +338,7 @@ return YES;
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [学习 XPC exploitation - Part 2：对 PID 说不！](https://wojciechregula.blog/post/learn-xpc-exploitation-part-2-say-no-to-the-pid/)
 - [2] [不要信任 PID！一个简单 logic bug 的故事，以及在哪里可以找到它 - Samuel Groß（WarCon 2018）](https://saelo.github.io/presentations/warcon18_dont_trust_the_pid.pdf)

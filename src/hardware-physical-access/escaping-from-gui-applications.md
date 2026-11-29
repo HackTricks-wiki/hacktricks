@@ -287,7 +287,7 @@ Source: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de1981
 | ⌘.                         | 停止加载当前标签页 |
 | ⌘⌥F (Command-Option/Alt-F) | 在 mailbox 中搜索       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Breaking Out of Citrix and other Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
 - [2] [Give me a browser, I'll give you a shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)

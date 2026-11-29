@@ -410,7 +410,7 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Pentest Partners - 2025：信息窃取程序之年](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [CVE-2024-30165：AWS Client VPN for macOS 本地权限提升](https://blog.emkay64.com/macos/CVE-2024-30165-finding-and-exploiting-aws-client-vpn-on-macos-for-local-privilege-escalation/)

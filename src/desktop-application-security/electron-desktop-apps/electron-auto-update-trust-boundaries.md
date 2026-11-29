@@ -35,7 +35,7 @@ sudo fs_usage -w -f filesystem "$PID" | rg -i 'update|latest|\.ya?ml|\.zip|\.dmg
 - 通过不同的密钥/渠道或经过身份验证的发布策略数据，将生产环境与非生产环境隔离；以及
 - 安装已经验证过的打开文件（或等效的不可变句柄/对象），而不是再次解析同一路径。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Doyensec ElectronSafeUpdater 参考实现](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater：设计安全的 Electron 自动更新机制](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

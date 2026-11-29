@@ -255,7 +255,7 @@ Binwalk 随后会识别重构后的二进制文件中的已知签名。如果 co
 
 U-Boot 可能会禁用中断、要求厂商专用按键序列，或锁定内存/flash 命令。应根据 autoboot 提示和启动日志操作，不要盲目发送字符。如果无法中断 console，请保留启动日志，并改用非侵入式固件获取路径。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Microchip PIC32 系列参考手册 - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Bus Pirate 文档 - UART 模式和电气限制](https://docs.buspirate.com/docs/command-reference/#uart)

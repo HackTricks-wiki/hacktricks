@@ -730,7 +730,7 @@ EOF
 - 应将公开的 skill marketplace 视为**不可信代码执行**加上**prompt injection**，而不只是复用文档。
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Model Context Protocol – 简介](https://modelcontextprotocol.io/introduction)
 - [2] [MCP 安全通知：Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

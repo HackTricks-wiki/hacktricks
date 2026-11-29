@@ -44,7 +44,7 @@ Wireshark 将 `wlan.ta` 作为发送方地址，将 `wlan.addr` 作为硬件/MAC
 
 恢复 Wi-Fi 流量后，如需解密应用层 TLS，请参阅 [Wireshark 技巧](wireshark-tricks.md#decrypting-tls)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Wireshark 用户指南：WLAN 流量](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

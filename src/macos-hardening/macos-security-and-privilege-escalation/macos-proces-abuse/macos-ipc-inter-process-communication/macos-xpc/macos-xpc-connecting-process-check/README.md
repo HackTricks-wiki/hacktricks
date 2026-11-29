@@ -96,7 +96,7 @@ return Yes; // Accept connection
 #define CS_REQUIRE_LV               0x00002000  /* require library validation */
 #define CS_RUNTIME                  0x00010000  /* Apply hardened runtime policies */
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Apple Developer — 代码签名要求语言](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/RequirementLang/RequirementLang.html)
 - [2] [Apple Developer — `SecCodeCheckValidity`](https://developer.apple.com/documentation/security/seccodecheckvalidity(_:_:_:))

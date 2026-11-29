@@ -29,7 +29,7 @@ last = qry
 ```
 python3 dnscat_decoder.py sample.pcap bad_domain
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [dnscat2 协议文档](https://github.com/iagox86/dnscat2/blob/master/doc/protocol.md)
 - [2] [DNSCat2 pcap 取证分析 – BSidesSF 2017 CTF](https://github.com/jrmdev/ctf-writeups/tree/master/bsidessf-2017/dnscap)

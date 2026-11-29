@@ -586,7 +586,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - `X`：未知文件
 - `B`：损坏的文件
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Linux 系统 Malware Forensics Field Guide：Digital Forensics Field Guides – 第 3 章](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Linux 日志解析](https://www.plesk.com/blog/featured/linux-logs-explained/)

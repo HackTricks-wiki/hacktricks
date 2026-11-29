@@ -112,7 +112,7 @@ cat /proc/self/mountinfo | head -n 40   # Kernel-level mount details
 
 这些检查可以确定**此 namespace 中可见的资源**、**哪些资源源自 host**，以及**哪些资源可写或涉及安全敏感操作**。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [When Containers Lie: Escaping Root and Breaking Docker Isolation](https://www.kayssel.com/post/docker-security-2/)
 

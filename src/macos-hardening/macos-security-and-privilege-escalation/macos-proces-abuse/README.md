@@ -357,7 +357,7 @@ macos-vim-applications-injection.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Shield — 开源 macOS 进程注入检测（GitHub）](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — EndpointSecurity 框架](https://developer.apple.com/documentation/endpointsecurity)

@@ -32,7 +32,7 @@
 
 你应该使用 **IDA** 或 **Radare** 打开它，以便进行**深入**检查。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Volatility 框架](https://github.com/volatilityfoundation/volatility)
 - [2] [Volatility 使用方法](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

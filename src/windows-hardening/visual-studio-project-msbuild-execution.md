@@ -23,7 +23,7 @@
 
 这是开发者项目的执行入口，不是 VSIX 扩展安装，也不会单独导致权限提升。如果暂存的可执行文件使用了恶意的相邻 `.exe.config` 或 DLL，请继续阅读 [AppDomainManager 劫持和 DLL sideloading](windows-local-privilege-escalation/dll-hijacking/)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Unit 42 - Blinder Tunnel 活动针对伊拉克基础设施](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Visual Studio 集成 (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

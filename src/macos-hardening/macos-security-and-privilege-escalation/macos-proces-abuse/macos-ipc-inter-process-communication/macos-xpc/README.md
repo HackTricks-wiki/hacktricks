@@ -599,7 +599,7 @@ static void customConstructor(int argc, const char **argv)
 bridgeOS 与 host 之间通过专用 IPv6 接口进行通信。`MultiverseSupport.framework` 会创建用于通信的 socket，其文件描述符将用于通信。\
 可以使用 `netstat`、`nettop` 或开源替代工具 `netbottom` 查找这些通信。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — 创建 XPC 服务](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

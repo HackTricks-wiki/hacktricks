@@ -149,7 +149,7 @@ find /sys -maxdepth 3 -writable 2>/dev/null | head                # Writable sys
 
 关键点是，只读系统路径通常作为 runtime 默认设置存在，但 privileged 模式或 host bind mounts 很容易破坏这一保护。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [OCI Runtime Specification: Linux Container Configuration (maskedPaths / readonlyPaths)](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md)
 - [2] [Kubernetes API Reference: Pod v1 (SecurityContext.procMount)](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/)

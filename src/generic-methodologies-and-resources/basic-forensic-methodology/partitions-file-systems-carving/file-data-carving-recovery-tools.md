@@ -187,7 +187,7 @@ yr scan --recursive --threads 8 --print-meta rules/index.yar out_folder/
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Autopsy 4.21 发布说明](https://github.com/sleuthkit/autopsy/releases/tag/autopsy-4.21.0)
 - [2] [bulk_extractor v2.1.1 自述文件](https://github.com/simsong/bulk_extractor/blob/v2.1.1/README.md)

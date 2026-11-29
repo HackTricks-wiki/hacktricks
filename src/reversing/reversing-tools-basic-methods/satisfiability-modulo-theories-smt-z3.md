@@ -293,7 +293,7 @@ else:
     print("failed to solve")
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Z3Py 示例指南 (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Z3 指南 - 位向量理论 (Microsoft z3guide)](https://microsoft.github.io/z3guide/)

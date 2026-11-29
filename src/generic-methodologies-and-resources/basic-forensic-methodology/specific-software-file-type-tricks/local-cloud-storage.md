@@ -101,7 +101,7 @@ sqlite -k <Obtained Key> config.dbx ".backup config.db" #This decompress the con
 - **deleted_fields**：Dropbox 已删除的文件
 - **date_added**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Dropbox 软件安全性的批判性分析（hack.lu 2012）](http://archive.hack.lu/2012/Dropbox%20security.pdf)
 - [2] [深入了解 Dropbox DBX 解密](https://blog.digital-forensics.it/2017/04/brush-up-on-dropbox-dbx-decryption.html)

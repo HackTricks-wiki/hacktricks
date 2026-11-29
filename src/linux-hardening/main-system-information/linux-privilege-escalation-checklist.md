@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Sudo 安全公告：sudoedit 可编辑任意文件](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Oracle Linux 文档：systemd drop-in 配置](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

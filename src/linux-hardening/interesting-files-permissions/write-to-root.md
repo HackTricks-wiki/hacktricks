@@ -406,7 +406,7 @@ initcall_blacklist=algif_aead_init
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [HTB Bamboo——劫持由 root 执行的脚本，该脚本位于用户可写的 PaperCut 目录中](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB：Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

@@ -49,7 +49,7 @@ End With
 
 End Function
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [运行 Visual Basic Scripting Edition 查询 (Microsoft Learn)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/indexsrv/running-a-visual-basic-scripting-edition-query)
 - [2] [使用脚本语言 (Microsoft Learn)](https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms525153%28v%3Dvs.90%29)

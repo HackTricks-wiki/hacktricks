@@ -145,7 +145,7 @@ JuicyPotato 使用的默认 CLSID **经常无法工作**，导致 exploit 失败
 
 使用参数 -c **检查**可用的 CLSID。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Juicy Potato README（ohpe/juicy-potato）](https://github.com/ohpe/juicy-potato/blob/master/README.md)
 - [2] [再给 JuicyPotato 一次机会：JuicyPotatoNG（decoder.it）](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)

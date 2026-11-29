@@ -197,7 +197,7 @@ KRB5CCNAME=DC1$@DOMAIN.TLD_krbtgt@DOMAIN.TLD.ccache \
 - 将 DA/Admin 登录限制到特定服务
 - 为特权帐户设置“帐户敏感，不能被委派”。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [HTB：Delegate — SYSVOL 凭据 → Targeted Kerberoast → Unconstrained Delegation → DCSync 获取 DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

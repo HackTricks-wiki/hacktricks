@@ -1082,7 +1082,7 @@ ldap-signing-and-channel-binding.md
   - **票据冒充**：使用 **aes** 密钥创建票据有助于规避检测，因为无需降级到 NTLM。
   - **DCSync 攻击**：建议从非 Domain Controller 执行，以避免 ATA 检测；直接从 Domain Controller 执行会触发告警。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [攻击域信任指南](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [在 Active Directory 中伪造信任以实施欺骗](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

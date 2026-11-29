@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 如果每个声明中的范围包含多个值，请先按逗号拆分并规范化（`tr ',+' '\n'`）。如果格式不一致，可以用 Python 解析并输出字节。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Unicode 技术报告 #36：Unicode 安全注意事项](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek：使用零宽字符和同形异义字进行 Unicode 隐写](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

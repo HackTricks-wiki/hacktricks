@@ -80,7 +80,7 @@ flipper-zero/fz-sub-ghz.md
 
 在一辆安装了售后 rolling code 系统的汽车上进行测试时，**立即将同一个代码发送两次**会触发警报和防盗锁止系统，从而造成一种独特的**拒绝服务**机会。讽刺的是，**解除警报**和防盗锁止系统的方法是按下遥控器，这使攻击者能够**持续发动 DoS attack**。也可以将此攻击与**前一种攻击结合起来以获取更多代码**，因为受害者会想尽快停止攻击。<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Flipper Zero 文档 - 各地区的 Sub-GHz 频率](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [绕过 Rolling Code 系统 - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

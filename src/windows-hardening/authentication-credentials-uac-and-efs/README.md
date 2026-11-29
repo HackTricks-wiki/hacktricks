@@ -309,7 +309,7 @@ SSPI 会为两台通信中的计算机选择合适的身份验证协议；若 Ke
 uac-user-account-control.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [针对 gMSA 的 Relaying – cube0x0（Internet Archive）](https://web.archive.org/web/20200724233424/https://cube0x0.github.io/Relaying-for-gMSA/)
 - [2] [GMSAPasswordReader](https://github.com/rvazarkar/GMSAPasswordReader)

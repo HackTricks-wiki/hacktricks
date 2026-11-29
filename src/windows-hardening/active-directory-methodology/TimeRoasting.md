@@ -42,7 +42,7 @@ netexec smb <dc_fqdn> -u IT-COMPUTER3$ -p 'RecoveredPass' -k
 - 如有需要，为 AD realm 生成 krb5.conf：`netexec smb <dc_fqdn> --generate-krb5-file krb5.conf`
 - 在获得任何已认证 foothold 后，可以通过 LDAP/BloodHound 将 RIDs 映射到 principals。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [MS-SNTP：Microsoft 简单网络时间协议](https://winprotocoldoc.z19.web.core.windows.net/MS-SNTP/%5bMS-SNTP%5d.pdf)
 - [2] [Secura – Timeroasting 白皮书](https://www.secura.com/uploads/whitepapers/Secura-WP-Timeroasting-v3.pdf)

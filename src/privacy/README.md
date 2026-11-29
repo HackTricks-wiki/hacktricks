@@ -129,7 +129,7 @@
 | Bitcoin、PayJoin/CoinJoin、Lightning 和 Monero | [Cryptocurrency Privacy](cryptocurrency-privacy.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments、Zcash、Taler 和 federated e-cash | [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [EFF Surveillance Self-Defense — 你的安全计划](https://ssd.eff.org/module/your-security-plan)
 - [2] [美国法典，第 18 编第 1030 条——与计算机相关的欺诈及相关活动](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

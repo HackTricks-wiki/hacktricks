@@ -236,7 +236,7 @@ file-data-carving-recovery-tools.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [GUID 分区表 - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [如何扫描 NTFS $I30（目录）条目以查找已删除文件的证据](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

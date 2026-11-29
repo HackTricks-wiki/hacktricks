@@ -42,7 +42,7 @@ type "C:\Users\Public\msi-wrapper-context.txt"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [MSI Wrapper 文档 - 入门](https://www.exemsi.com/documentation/getting-started/)
 - [2] [Microsoft Learn - 为非管理员用户安装具有提升权限的软件包](https://learn.microsoft.com/en-us/windows/win32/msi/installing-a-package-with-elevated-privileges-for-a-non-admin)

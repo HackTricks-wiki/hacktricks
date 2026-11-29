@@ -126,7 +126,7 @@ BOLT 12 offers 可以在不发布稳定的链上地址的情况下重复使用�
 - [ ] 必需的 identity、tax、sanctions、source 和 organizational records 仍然准确。
 - [ ] 小额端到端测试（包括 recovery 和 audit proof）已成功。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

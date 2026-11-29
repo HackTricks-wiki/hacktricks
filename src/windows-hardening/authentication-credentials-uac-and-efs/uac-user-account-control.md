@@ -416,7 +416,7 @@ logman stop AdminProtectionTrace -ets
 
 此环有 128 个槽位，每个槽位 173 字节。写入和读取计数器位于 `0x414` 和 `0x418`，槽位 `N` 位于 `0x41c + 173*N`。将槽位的首字节设为 `0` 表示明文，在其后紧接着复制一个 40 字节的 Windows `INPUT`，然后递增写入计数器。对于正面对同意提示的中等完整性级别管理员，在启动请求提升权限的可执行文件后，发送键盘 `Y` 键的按下和抬起事件可以激活 UAC 的肯定选项；但无法应答标准用户凭据提示。**同意门槛仍然重要**：只有用户在当前 90 天授权期内批准了辅助程序的 `InputEnabled` 提示后，辅助程序才会转发输入。仅有可读写的映射并不能证明输入已送达提示；请在受控测试前后比较读取计数器。 <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [LOLBAS：Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – 用户帐户控制的工作原理](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

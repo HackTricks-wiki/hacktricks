@@ -738,7 +738,7 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [https://github.com/0xZ0F/Z0FCourse_ReverseEngineering](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering)
 - [https://github.com/malrev/ABD](https://github.com/malrev/ABD)（Binary 去混淆）
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用 CoBRA 简化 MBA 混淆](https://blog.trailofbits.com/2026/04/03/simplifying-mba-obfuscation-with-cobra/)
 - [2] [Trail of Bits CoBRA 仓库](https://github.com/trailofbits/CoBRA)

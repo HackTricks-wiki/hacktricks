@@ -255,7 +255,7 @@ __init__.__globals__.__loader__.__init__.__globals__.sys.modules.__main__.app.se
 python-internal-read-gadgets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Python 中的 Prototype Pollution](https://blog.abdulrah33m.com/prototype-pollution-in-python/)
 - [2] [idekCTF 2022 task manager writeup（原文）](https://kdxcxs.github.io/posts/wp/idekctf-2022-task-manager-wp/)

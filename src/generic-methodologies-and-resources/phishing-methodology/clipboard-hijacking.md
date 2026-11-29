@@ -296,7 +296,7 @@ Red Canary 最近的遥测数据显示，稳定的指标**并非某条确切命�
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [修复点击：防止 ClickFix 攻击向量](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [Pastejacking 概念验证 – GitHub](https://github.com/dxa4481/Pastejacking)

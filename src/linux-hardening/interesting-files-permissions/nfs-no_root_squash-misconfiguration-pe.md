@@ -153,7 +153,7 @@ drwxr-x---  6 1008 1009 1024 Apr  5  2017 9.3_old
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [lnv42/libnfs](https://github.com/lnv42/libnfs)
 - [2] [一个鲜为人知的 NFS 提权案例](https://www.errno.fr/nfs_privesc.html)

@@ -174,7 +174,7 @@ You can request custom domains and persistent tunnels on Pro.<sup>[[22]](#refere
 
 攻击者曾滥用临时隧道，包括 Cloudflare 无需身份验证的 `trycloudflare.com` 端点，通过临时基础设施投递 Remote Access Trojans。Proofpoint 报告称，首次于 2024 年 2 月观察到相关活动，涉及 Xworm、AsyncRAT、VenomRAT、GuLoader 和 Remcos，并指出临时隧道会使依赖静态 blocklist 的防御措施更加复杂。<sup>[[23]](#references)</sup> 考虑主动轮换隧道和域名，并监控指向所用隧道工具的明显外部 DNS 查询，以便尽早发现蓝队检测或基础设施封锁尝试。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Serveo 文档](https://serveo.net/docs/)
 - [2] [SocketXP 文档 - 入门指南](https://docs.socketxp.com/guide/getting-started/getting-started/)

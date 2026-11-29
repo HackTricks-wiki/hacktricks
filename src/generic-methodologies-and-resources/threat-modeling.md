@@ -110,7 +110,7 @@ OWASP Threat Dragon 是一款免费、开源、跨平台的 Threat Modeling 应�
 
 Microsoft 的 Threat Modeling Tool 是一款可免费下载、用于 software design analysis 的工具。它的工作流程会创建图表、识别威胁，并使用 STRIDE 方法支持 mitigation 和 validation。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Threat Modeling 速查表](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Threat Modeling - Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

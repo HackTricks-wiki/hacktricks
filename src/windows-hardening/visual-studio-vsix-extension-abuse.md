@@ -79,7 +79,7 @@ VS Code 使用不同的扩展宿主和清单。有关会触发自动安装 VS Co
 
 另一种项目加载攻击可以在不安装 VSIX 的情况下执行恶意的 [MSBuild `GetFrameworkPaths` target](visual-studio-project-msbuild-execution.md)。<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [MDSec - 重新审视 Visual Studio 扩展](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - 关于 VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

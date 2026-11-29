@@ -899,7 +899,7 @@ globs: ["**/*"]
 - 可考虑对延迟和 token 报告进行填充 / 归一化，但需注意，时间防护存在噪声且成本高昂。
 - Provider 应将推理工件通过密码学方式绑定到账户、会话、模型、请求和 transcript 上下文，以拒绝跨上下文重放。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 - [1] [你的 AI agent 配置如今就是 payload：攻击者如何瞄准开发者 agent harness](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [面向攻击者的 prompt injection 技术：利用 GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [通过 Prompt Injection 实现 GitHub Copilot 远程代码执行](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

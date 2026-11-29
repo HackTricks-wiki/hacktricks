@@ -206,7 +206,7 @@ RC4 是一种旧式流密码；加密和解密都是相同的 XOR 操作。其�
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Trail of Bits – 密码学中的粗心与精湛技艺](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - 分组密码工作模式建议](https://csrc.nist.gov/pubs/sp/800/38/a/final)

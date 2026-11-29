@@ -310,7 +310,7 @@ Poseidon 是一个用 Golang 编写的 agent，可编译为 **Linux 和 macOS** 
 - `run`：使用参数执行磁盘上的命令，以便在目标系统上运行二进制文件或脚本。
 - `pty`：打开交互式 PTY，以便直接与目标系统上的 shell 交互。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Mythic 社区 Agent 功能矩阵](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)

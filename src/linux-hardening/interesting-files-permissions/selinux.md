@@ -275,7 +275,7 @@ system_u:system_r:container_t:s0:c647,c780
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Red Hat 文档：使用 SELinux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/using_selinux/index)
 - [2] [SETools：SELinux 策略分析工具](https://github.com/SELinuxProject/setools)

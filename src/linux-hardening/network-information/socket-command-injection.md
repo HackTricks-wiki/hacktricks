@@ -71,7 +71,7 @@ Notes:
 - 这类 bug 源于信任从未授权 client 状态（TIDs）中派生的值，并将其绑定到 privileged signal handlers 或 logic。<sup>[[1]](#references)</sup>
 - 通过在 socket 上强制执行 credentials、验证 message formats，并将 privileged operations 与外部提供的 thread identifiers 解耦来进行 hardening。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [为了乐趣而 jailbreak webOS（纯粹为了乐趣）](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS TV Path Traversal、Authentication Bypass 和 Full Device Takeover（SSD Disclosure）](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

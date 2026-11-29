@@ -118,7 +118,7 @@ SharpMove.exe action=executevbs computername=remote.host.local eventname=Debug a
 - 你也可以使用 **Impacket 的 `wmiexec`**。
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用凭据控制 Windows 主机 - 第 3 部分（WMI 和 WinRM）](https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-3-wmi-and-winrm/)
 - [2] [Fortra Impacket – dcomexec.py](https://github.com/fortra/impacket/blob/master/examples/dcomexec.py)

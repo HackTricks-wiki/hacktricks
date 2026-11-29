@@ -129,7 +129,7 @@ Centralized stablecoins 增加了 issuer control。当前 USDC 和 Tether terms 
 
 关于 Bitcoin Silent Payments、fully shielded Zcash、GNU Taler、federated Chaumian e-cash 和 BOLT 12，请继续阅读 [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Bitcoin.org — 保护你的 privacy](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Privacy features](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

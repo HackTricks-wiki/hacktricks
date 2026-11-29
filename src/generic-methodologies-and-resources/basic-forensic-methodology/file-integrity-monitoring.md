@@ -116,7 +116,7 @@ Container FIM 经常无法监测到真实的写入路径。对于 Docker `overla
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用 osquery 进行 File Integrity Monitoring](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Tracing Linux：File Integrity Monitoring 使用场景（Elastic）](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

@@ -81,7 +81,7 @@ int stolen = pidfd_getfd(p, victim_fd, 0);
 
 审计 kernel 时，任何在 **task teardown** 期间执行 **ptrace-equivalent authorization** 的路径都应视为 high risk，尤其是在成功后可以直接访问 `task->files` 或其他已授权 process resources 的情况下。<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [CVE-2026-46333：Linux Kernel ptrace Path 中的 Local Root Privilege Escalation 和 Credential Disclosure（Qualys）](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [Qualys advisory TXT](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

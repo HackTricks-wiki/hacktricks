@@ -35,7 +35,7 @@
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用 Flipper Zero 驯服 iButton 钥匙](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Flipper Zero 文档 - 读取 iButton 钥匙](https://docs.flipper.net/zero/ibutton/read)

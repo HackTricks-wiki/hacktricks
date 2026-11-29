@@ -30,7 +30,7 @@ Esolang wiki 是一份实用的语言索引。<sup>[[1]](#references)</sup> 对�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Esolang，深奥编程语言百科](https://esolangs.org/wiki/Main_Page)
 - [2] [WolvCTF 2024 Befuddled1 原始 writeup](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

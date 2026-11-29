@@ -61,7 +61,7 @@ ShadowSpray 会枚举操作员拥有 `GenericWrite`/`GenericAll` 等权限的域
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Shadow Credentials：滥用 Key Trust Account Mapping 接管账户](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - 通过操纵 msDS-KeyCredentialLink 接管 AD 账户的工具](https://github.com/eladshamir/Whisker)

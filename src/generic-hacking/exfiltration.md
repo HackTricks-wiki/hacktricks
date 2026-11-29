@@ -632,7 +632,7 @@ wine exe2bat.exe nc.exe nc.txt
 
 然后将文本复制粘贴到 windows-shell 中，就会创建一个名为 nc.exe 的文件。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [将文件传输到 Windows](https://chryzsh.gitbooks.io/pentestbook/content/transfering_files_to_windows.html)
 - [2] [Google Public DNS - DNS-over-HTTPS (DoH)](https://developers.google.com/speed/public-dns/docs/doh)

@@ -521,7 +521,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **即使绕过 Sandbox，TCC** 仍会询问用户是否允许该进程读取桌面中的文件
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Jonathan Levin - The Apple Sandbox: Deeper into the Quagmire (HITB GSEC 2016 slides)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Mac App Store Sandbox Escape](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

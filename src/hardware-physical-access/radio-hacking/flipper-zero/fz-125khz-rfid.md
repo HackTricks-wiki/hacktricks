@@ -45,7 +45,7 @@
 
 读取标签或手动输入其 ID 后，Flipper Zero 可以模拟保存的凭证。对于支持写入的标签，它还可以将保存的数据写入兼容卡片。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Flipper Zero：深入了解 RFID 协议](https://blog.flipperzero.one/rfid/)
 

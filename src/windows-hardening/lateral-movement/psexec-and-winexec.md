@@ -179,7 +179,7 @@ SharpMove.exe action=scm computername=remote.host.local command="C:\windows\temp
 ./winrm.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [PsExec - Sysinternals | Microsoft Learn](https://learn.microsoft.com/sysinternals/downloads/psexec)
 - [2] [Windows Server 2025 和 Windows 11 中的 SMB 安全加固](https://techcommunity.microsoft.com/blog/filecab/smb-security-hardening-in-windows-server-2025--windows-11/4226591)

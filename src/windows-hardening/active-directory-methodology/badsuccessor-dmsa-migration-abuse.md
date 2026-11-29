@@ -101,7 +101,7 @@ dir \\DC01\C$
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [BadSuccessor：滥用 dMSA 提升 Active Directory 权限 – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – 当正常账户变得不再正常：利用 Delegated Managed Service Accounts](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

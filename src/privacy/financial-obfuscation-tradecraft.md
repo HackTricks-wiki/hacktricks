@@ -145,7 +145,7 @@ Treasury 表示，Lazarus 使用 Blender.io 处理 Axie Infinity/Ronin theft 的
 
 这会造成的是**对 exercise participant 的盲区**，而不是对法律、provider 或 governance 的盲区。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [US DOJ — Cryptocurrency Enforcement Framework（peel-chain 示例和 DPRK 调查）](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — ChipMixer 查封行动](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

@@ -72,7 +72,7 @@ Flipper Zero 可以读取 NFC 卡片，但并未实现基于 ISO 14443 的所有
 
 较旧的 Flipper 固件以及兼容的 EMV 卡片可能会暴露 UID 以外的更多信息，可能包括 PAN、到期日期、持卡人姓名或交易日志（如果卡片提供了这些记录）。具体可读取的信息因卡片、应用和固件而异。通过这种方式无法获取印在卡片上的磁条 CVV；读取这些记录也无法复制进行非接触式支付所需的加密交易能力。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用 Flipper Zero 深入了解 RFID 协议](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero 文档 - NFC](https://docs.flipper.net/zero/nfc)

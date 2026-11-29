@@ -396,7 +396,7 @@ Google 还报告了一个被篡改的 `Notifycfg.ini`，其中包含超过 35,00
 
 服务会在 `pnputil` 打开 INF 前释放其验证句柄，因此这里存在一个 [TOCTOU gap](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk)，攻击落点是驱动安装，而非可执行文件更新。可以利用 oplock 在检查与安装程序打开文件之间安排替换。相同的 IPC 还提供[安全桌面输入转发](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring)，但需要满足单独的同意前提。 <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 - [1] [安全公告——Netskope Client for Windows——通过 Rogue Server 实现本地提权（CVE-2025-0309）](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Netskope 安全公告 NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – Netskope 插件](https://github.com/AmberWolfCyber/NachoVPN)

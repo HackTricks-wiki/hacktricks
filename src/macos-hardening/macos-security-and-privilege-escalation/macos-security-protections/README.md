@@ -131,7 +131,7 @@ T
 ```
 - **Bug**：如果**创建 persistence 的进程随后立即退出**，daemon 会尝试**获取其信息**，但**失败**，因此**无法发送**指示新 item 正在 persistence 的事件。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [OBTS v6.0：“揭秘（及绕过）macOS 的 Background Task Management” - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [New (Developer) Tool：“DumpBTM” - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

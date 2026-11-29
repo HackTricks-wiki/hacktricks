@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` **不安全**；绝不要对攻击者控制的字节进行反序列化。
 - 如需了解更深入的 offensive 技巧，请查看 [绕过 Python sandbox](bypass-python-sandboxes/README.md)、[Python 内部读取 gadgets](python-internal-read-gadgets.md) 和 [Python 反序列化](../../pentesting-web/deserialization/README.md)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Python tarfile 文档](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – tarfile.extractall() 的过滤器](https://peps.python.org/pep-0706/)

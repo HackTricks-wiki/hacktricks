@@ -106,7 +106,7 @@ CPA 是标准基线。当 leak 呈非线性或 traces 对齐不佳时，模板�
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [ChipWhisperer 文档](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Hertzbleed 攻击论文](https://www.hertzbleed.com/)

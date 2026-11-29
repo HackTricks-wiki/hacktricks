@@ -120,7 +120,7 @@ Firmware 仿真：FIRMADYNE (https://github.com/firmadyne/firmadyne/) 是一个�
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : 此列表旨在涵盖 Electron.js 相关的安全主题。
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : BB 项目信息
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
 

@@ -421,7 +421,7 @@ Root：
 
 ![PERL5OPT & PERL5LIB - PS1：一个后台作业、一个已停止的作业，且上一条命令未能正确完成](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [GNU Bash 手册 - Bash 启动文件](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Linux 手册页](https://man7.org/linux/man-pages/man8/ld.so.8.html)

@@ -23,7 +23,7 @@ go run .
 
 每次查询都会消耗一个 one-time key，因此要持续运行 oracle，需要能够反复获取 prekey 的自定义客户端；公开的 artifact 仅演示了手动查询。将储备 key 保持为空，可能导致其他用户在建立新 session 时不使用 one-time prekey。这会降低初始消息的前向保密性，直到发生新的 ratchet 步骤；但要利用录制的 ciphertext，还需要获取 E2EE ciphertext，并在之后攻陷相关的长期和中期私钥。现有已建立的 session 不会自动降级。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Prekey Pogo：调查 WhatsApp 握手机制中的安全与隐私问题](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [X3DH 密钥协商协议](https://signal.org/docs/specifications/x3dh/)

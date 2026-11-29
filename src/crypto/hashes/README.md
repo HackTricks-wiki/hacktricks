@@ -186,7 +186,7 @@ Python API 以及对应的 Go 和 Rust 实现可供参考，但协议实现应�
 
 要将恢复出的 secret 用于另一个账户，还需要证据证明该账户暴露的哈希是使用**相同**的 secret 和变换生成的，并且还需要独立的凭据或登录途径。只有当低权限用户能依据有效策略调用以 root 运行的哈希辅助程序时，才应将其视为 oracle；被动枚举主机不必调用它或提交选定的密码。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [SkullSecurity - 哈希长度扩展攻击详解](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - 带密钥的哈希消息认证码](https://csrc.nist.gov/pubs/fips/198-1/final)

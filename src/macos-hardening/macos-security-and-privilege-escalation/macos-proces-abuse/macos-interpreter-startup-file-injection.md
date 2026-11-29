@@ -168,7 +168,7 @@ Elixir、Mix、Phoenix 以及许多 Elixir release 最终都会启动 Erlang VM�
 
 与大多数基于文件的技术不同，`-eval` payload 不需要攻击者控制的文件。可信的 wrapper 应在启动 runtime 前清除全部三个 Erlang flag 变量（Elixir 还应清除 `ELIXIR_ERL_OPTIONS`）；除非完全了解解析器和参数顺序，否则不要尝试将 VM flags 逐个加入 allowlist。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [PHP 配置文件](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

@@ -133,7 +133,7 @@ flipper-zero/fz-infrared.md
 * 在机密区域周围部署红外截止滤光片或连续波探测器，以阻断光学隐蔽信道。
 * 监控摄像头/IoT 设备的固件完整性，尤其是那些暴露可控红外 LED 的设备。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Flipper Zero 红外博客文章](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen 攻击：通过多频道遥控器仿冒劫持智能电视 (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

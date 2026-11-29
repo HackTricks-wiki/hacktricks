@@ -161,7 +161,7 @@ Opera 的数据存储在 `/Users/$USER/Library/Application Support/com.operasoft
 
 这些路径和命令对于访问和了解不同 Web 浏览器存储的浏览数据至关重要。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Web 浏览器取证：Web 浏览器取证分析指南](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS 事件响应 | 第 3 部分：系统操控](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

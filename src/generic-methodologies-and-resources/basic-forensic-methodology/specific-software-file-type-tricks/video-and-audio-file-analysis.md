@@ -12,7 +12,7 @@
 
 这些工具体现了 CTF challenges 所需的多样化能力：参与者必须运用广泛的分析和处理技术，才能从音频和视频文件中发现隐藏数据。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Video and Audio file analysis – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

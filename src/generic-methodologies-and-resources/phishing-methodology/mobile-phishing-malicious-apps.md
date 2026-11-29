@@ -81,7 +81,7 @@ socket.on("downloadComplete", () => {
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [浪漫的黑暗面：SarangTrap 敲诈活动](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)

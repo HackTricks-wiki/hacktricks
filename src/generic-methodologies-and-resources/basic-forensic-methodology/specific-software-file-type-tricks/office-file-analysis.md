@@ -39,7 +39,7 @@ VBA UserForms 可以将数据存储在文本框等控件中。由于窗体、框
 
 对于使用 OLE/CFBF 的 Revit RFA 文件，请参阅[ECC 重新计算、受控 gzip 和反序列化器利用](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md)；该解析器利用工作流与 Office 文档初步分析是分开的。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [OLE 复合文件 (CFBF) 文档](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [取证 CTF 实战指南](https://trailofbits.github.io/ctf/forensics/)

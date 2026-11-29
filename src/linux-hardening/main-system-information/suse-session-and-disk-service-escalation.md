@@ -14,7 +14,7 @@ CVE-2025-6019 是 `libblockdev` 中的一条提权路径，通过 `udisks2` 使�
 
 进行被动审查时，检查 UDisks 服务元数据、`org.freedesktop.udisks2.modify-device` 策略、`xfs_growfs` 以及已安装的 `libbd_fs2` 软件包。SUSE 列出的适用于 openSUSE Leap 15.6 的修复版本为 `libbd_fs2` `2.26-150400.3.5.1`；具体修复版本取决于产品。仅凭策略和软件包是否存在，只能提供排查线索，不能证明调用者能够挂载或调整设备大小。枚举期间避免更改挂载状态或调用 D-Bus 方法。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [SUSE CVE-2025-6018 安全公告](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [SUSE pam-config 安全更新](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)

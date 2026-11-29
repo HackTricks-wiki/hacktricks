@@ -58,7 +58,7 @@ Payload 投递可以使用看似有效的文件，例如 GIF 或 PNG 图像，�
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [NIST CSRC 术语表 - 隐写术](https://csrc.nist.gov/glossary/term/steganography)
 

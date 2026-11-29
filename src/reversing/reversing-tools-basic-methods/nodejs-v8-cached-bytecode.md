@@ -95,7 +95,7 @@ root_shift = intersection(candidate_sets)
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [揭开封印：对 JSCeal 编译后的 V8 字节码进行静态反混淆](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

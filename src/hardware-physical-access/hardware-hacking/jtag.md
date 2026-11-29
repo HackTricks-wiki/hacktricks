@@ -177,7 +177,7 @@ jtag> dr  <bit pattern for boundary register>
 - 不要布置容易接触的测试焊盘；将测试过孔埋入板内，移除或焊接电阻以隔离 TAP，并使用带防呆设计的连接器或 pogo-pin 测试夹具。
 - 上电时锁定 debug：通过早期 ROM 控制 TAP，并强制执行 secure boot。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [OpenOCD 用户指南 – JTAG 命令和配置](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Espressif ESP32‑S3 JTAG 调试（USB‑JTAG、OpenOCD 用法）](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

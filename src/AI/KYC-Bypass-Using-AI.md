@@ -40,7 +40,7 @@
 - 使用了**稳定或可预测的挑战**，使其能够被预先录制并输入生成管线；
 - 检测 **`getUserMedia` monkeypatch**、虚拟摄像头、不一致的浏览器硬件遥测或缺失的设备 attestation。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Synacktiv - KYC：使用生成式视频模型绕过年龄验证](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

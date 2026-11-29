@@ -318,7 +318,7 @@ lxd-privilege-escalation.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [无需 GUI 会话即可进行 pkexec/pkttyagent 身份验证（NixOS issue #18012）](https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903)
 - [2] [SystemGroups - Debian Wiki](https://wiki.debian.org/SystemGroups)

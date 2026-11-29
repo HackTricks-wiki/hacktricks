@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath 常用于代数、格、RSA 和椭圆曲线计算。<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [PyCryptodome 文档 - 安装](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath 文档 - 安装指南](https://doc.sagemath.org/html/en/installation/)

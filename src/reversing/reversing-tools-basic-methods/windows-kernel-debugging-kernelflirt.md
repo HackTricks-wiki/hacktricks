@@ -141,7 +141,7 @@ ad ntqsi off
 
 这些操作会更改进程和内核状态。崩溃、失效的 inline hook、不正确的结构偏移，或未完成的补丁还原，都可能导致 VM 不稳定，因此必须使用快照和隔离的测试签名环境。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [KernelFlirt 仓库和主要文档](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt 控制台参考](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

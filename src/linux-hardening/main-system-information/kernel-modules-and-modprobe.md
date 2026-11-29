@@ -259,7 +259,7 @@ cat /proc/sys/kernel/tainted
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [/proc/sys/kernel/ 文档 — Linux Kernel 文档](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Kernel module signing facility — Linux Kernel 文档](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

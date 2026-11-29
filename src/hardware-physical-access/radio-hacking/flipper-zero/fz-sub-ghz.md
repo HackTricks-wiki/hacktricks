@@ -99,7 +99,7 @@ Add Manually 菜单提供 Flipper Zero 文档中列出的协议预设。<sup>[[4
 > [!TIP]
 > 获取已保存频率的 dBm 值
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Sub-GHz - Flipper Zero 用户文档](https://docs.flipperzero.one/sub-ghz)
 - [2] [德州仪器 CC1101 数据手册](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

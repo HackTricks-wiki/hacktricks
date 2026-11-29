@@ -291,7 +291,7 @@ root-sudo 下载 helper 如果构造类似 `curl <caller input> -o <fixed output
 - 如果必须编辑文件，应限制确切的文件路径，并考虑使用 `sudoedit`，同时采用已修补的 sudo 版本和严格的环境处理。<sup>[[1]](#references)[[2]](#references)</sup>
 - 审查 `SETENV`、`env_keep`、可写工作目录、可写模块/导入路径、`NOEXEC`、`use_pty` 和日志记录，但不要将它们视为完整沙箱。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [sudo(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux 手册页](https://man7.org/linux/man-pages/man5/sudoers.5.html)

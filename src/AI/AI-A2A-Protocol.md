@@ -125,7 +125,7 @@ curl -s https://target/a2a -H 'Content-Type: application/json' -H 'A2A-Version: 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [A2A 协议规范](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — 宣布推出 Agent2Agent 协议（A2A）](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

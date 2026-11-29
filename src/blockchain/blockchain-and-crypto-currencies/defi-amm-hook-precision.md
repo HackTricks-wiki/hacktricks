@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - 能否构造一个 Δin，使其刚好跨过边界并触发有利的舍入分支？测试两个方向，以及 exactInput 和 exactOutput。
 - hook 是否跟踪可在之后提取的逐调用方额度或差值？确保将残余部分归零。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Bunni 漏洞利用事件事后分析（2025 年 9 月）](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Bunni V2 漏洞利用：完整攻击分析](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

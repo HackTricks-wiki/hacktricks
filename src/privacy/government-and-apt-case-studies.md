@@ -127,7 +127,7 @@ valid accounts + native tools
 | 基础设施共享且生命周期短 | 中国关联的 ORB | 对行为/拓扑进行 cluster，并持续跟踪角色变化 |
 | 多个薄弱隔离层叠加 | DPRK persona + VPN + crypto + OTC | 关联身份、设备、网络、支付和物理证据 |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Volexity — 最近邻攻击](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — 对 GRU 控制的 Moobot 路由器 botnet 进行 disruption](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

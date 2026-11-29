@@ -126,7 +126,7 @@ Sanitization 可能损害证据或真实性。当 chain of custody 或后续 ver
 - [ ] 已了解 provider-visible metadata 和 retention period。
 - [ ] Teardown、evidence retention 和 account-recovery procedures 已记录。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [EFF Surveillance Self-Defense — 你的安全计划](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — 保护你在社交网络上的安全](https://ssd.eff.org/module/protecting-yourself-social-networks)

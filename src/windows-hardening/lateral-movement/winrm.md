@@ -248,7 +248,7 @@ ntlmrelayx.py -t winrms://srv01.domain.local --no-smb-server -smb2support
 - 如果只需要执行单条命令，`winrs.exe` 或一次性 WinRM 执行可能比长时间运行的交互式远程会话更安静。
 - 如果 Kerberos 可用，优先使用 **FQDN + Kerberos**，而非 IP + NTLM，以减少信任问题和客户端侧繁琐的 `TrustedHosts` 配置变更。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Microsoft：JEA 安全注意事项](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)

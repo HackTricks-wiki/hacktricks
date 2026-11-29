@@ -227,7 +227,7 @@ find /run /var/run -maxdepth 3 \( -name 'buildkitd.sock' -o -name 'podman.sock' 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [containerd socket 利用（第 1 部分）](https://thegreycorner.com/2025/02/12/containerd-socket-exploitation-part-1.html)
 - [2] [Kubernetes API Server 绕过风险](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/)

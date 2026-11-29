@@ -123,7 +123,7 @@ install esp6 /bin/false
 
 稳健的修复必须涵盖 skb 可能存续的所有路径——包括 action continuation 和 recirculation——并考虑共享 `skb_shinfo()` 的 clones。在 consumer 侧，认证失败无法撤销原地 AEAD transform 已执行的明文写入，因此必须在开始解密前检查外部存储。<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Doyensec netdev 修复系列：net：不要从转发的 skb 中剥除 zerocopy frag 标记](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec：Open vSwitch 转发的 skb 标记剥除可实现确定性的 ESP page-cache LPE](https://blog.doyensec.com/2026/09/17/ovs.html)

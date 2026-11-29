@@ -660,7 +660,7 @@
 7. 比较所控制的每个 component 的 logs。
 8. 记录残余的 timing、provider、endpoint 和 physical links。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [EFF — 选择适合你的 VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

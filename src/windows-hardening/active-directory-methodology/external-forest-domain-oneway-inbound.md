@@ -140,7 +140,7 @@ Rubeus.exe s4u /ticket:interrealm_tgt.kirbi /impersonate:EXTERNAL\Administrator 
 
 针对 **CVE-2024-26248**/**CVE-2024-29056** 的 PAC 签名验证更新，增加了对跨 forest ticket 的签名强制要求。在 **Compatibility mode** 中，伪造的 inter-realm PAC/SIDHistory/S4U 路径在未打补丁的 DC 上仍可能有效。在 **Enforcement mode** 中，跨越 forest trust 的未签名或被篡改的 PAC 数据会被拒绝，除非你同时持有目标 forest trust key。注册表覆盖项（`PacSignatureValidationLevel`、`CrossDomainFilteringLevel`）在仍可用期间可能削弱此保护。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Microsoft KB5037754 – 针对 CVE-2024-26248 和 CVE-2024-29056 的 PAC 验证变更](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [MS-PAC 规范 – SID filtering 与 claims transformation 详细信息](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

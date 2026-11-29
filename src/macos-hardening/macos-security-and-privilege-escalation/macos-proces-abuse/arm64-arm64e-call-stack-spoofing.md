@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 结果表明，基于 stack 的检测存在重要的信任边界失效：调用链可能仅包含已映射且可符号化的 Apple framework PC，却仍不代表真实的控制流。因此，不应将 Unwind 输出视为执行跟踪，而应结合线程可执行内存来源以及敏感 API 周围真实控制流转换的独立证据进行佐证。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [MDSec - Apple Silicon 上的 ARM64 stack 内部机制与混淆](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Mach-O compact unwind 编码定义](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

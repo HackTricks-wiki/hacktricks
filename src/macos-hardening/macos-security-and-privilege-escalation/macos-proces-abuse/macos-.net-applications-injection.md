@@ -127,7 +127,7 @@ vmmap -pages 35829 | grep "rwx/rwx"
 
 用于注入 PowerShell 的完整 POC 代码可在[此处](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6)获取。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Adam Chester (xpnsec) - 通过第三方 Frameworks 进行 macOS Injection](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [.NET runtime host 启动 hook 设计](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)

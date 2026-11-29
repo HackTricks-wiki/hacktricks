@@ -138,7 +138,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 
 这些服务器的认证也可能来得太晚。在 Chroma 的 Python FastAPI 服务器中（1.0.0 至至少 1.5.8，CVE-2026-45829），集合创建路由会在认证检查前构建客户端提供的 embedding function。即使请求被拒绝，引用攻击者控制的 Hugging Face 模型且设置了 `trust_remote_code: true` 的配置仍会运行攻击者的代码。Rust frontend 不受影响。<sup>[[32]](#references)</sup> 当请求携带模型或插件配置时，在无凭证的情况下进行测试，并留意是否向你的模型仓库发起出站请求。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Ollama 常见问题](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Ollama API 文档](https://github.com/ollama/ollama/blob/main/docs/api.md)

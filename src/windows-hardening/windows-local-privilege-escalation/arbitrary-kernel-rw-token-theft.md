@@ -115,7 +115,7 @@ Notes:
 - Kernel Driver Blocklist (HVCI/CI)、DeviceGuard 和 Attack Surface Reduction rules 可以阻止 vulnerable drivers 加载。
 - EDR 可以监控实现 arbitrary read/write 的可疑 IOCTL sequences，以及 token swaps。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [HTB Reaper: Format-string leak + stack BOF → VirtualAlloc ROP (RCE) and kernel token theft](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
 - [2] [FuzzySecurity – Windows Kernel ExploitDev (token stealing examples)](https://www.fuzzysecurity.com/tutorials/expDev/17.html)

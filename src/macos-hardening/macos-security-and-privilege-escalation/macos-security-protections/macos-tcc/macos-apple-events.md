@@ -28,7 +28,7 @@ Sandbox 规则和 entitlement 限制了这种通信。Sandbox profile 通常通�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Apple 开发者文档 - Apple Event 管理器](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Apple 开发者文档 - App Sandbox 临时例外授权](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

@@ -227,7 +227,7 @@ whoami /priv
 | **`SeTakeOwnership`**      | _**管理员**_ | _**内置命令**_ | <p>1. <code>takeown.exe /f "%windir%\system32"</code><br>2. <code>icacls.exe "%windir%\system32" /grant "%username%":F</code><br>3. 将 cmd.exe 重命名为 utilman.exe<br>4. 锁定控制台并按 Win+U</p>                                                                                                                                       | <p>某些 AV 软件可能会检测到此攻击。</p><p>另一种方法是利用相同权限替换存储在 "Program Files" 中的服务二进制文件。</p>                                                                                                                                                           |
 | **`SeTcb`**                | _**管理员**_ | 第三方工具          | <p>操纵 token，使其包含本地管理员权限。可能需要 SeImpersonate。</p><p>尚待验证。</p>                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [gtworek/Priv2Admin - 从 Windows 权限到管理员权限的利用路径](https://github.com/gtworek/Priv2Admin)
 - [2] [滥用 Token Privileges 进行 LPE](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)

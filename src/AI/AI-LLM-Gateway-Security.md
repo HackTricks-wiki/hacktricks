@@ -62,7 +62,7 @@ Content-Type: application/json
 
 [Cloud SSRF 指南](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws)介绍了 IMDSv2 token 交换；此路由必须允许其 `PUT` 请求并转发两个 metadata header。<sup>[[5]](#references)</sup> LiteLLM 的通用 pass-through header 处理会在转发前剥除 `x-pass-` 前缀，因此 `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` 和 `x-pass-X-aws-ec2-metadata-token: <token>` 可用于提供这些 header。<sup>[[2]](#references)[[7]](#references)</sup> 代理必须能够访问 IMDS，token 响应必须通过配置的 hop limit，并且 token 请求不得携带 `X-Forwarded-For`。<sup>[[5]](#references)</sup> 此网关特有的变化是**由管理员控制的持久路由加上请求 header 转发**。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Check Point Research — LLM Gateway 出错时：LiteLLM 的调查发现](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — 毫无防备：从认证绕过到云环境失陷，攻破 LiteLLM](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

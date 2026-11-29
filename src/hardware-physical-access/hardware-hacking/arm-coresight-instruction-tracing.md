@@ -50,7 +50,7 @@ SWO 速率为 `HCLK / (TPIU_ACPR + 1)`。使用 16 MHz HCLK 和 `ACPR=3` 时，�
 
 此外，固件可能会将 SWO 引脚重映射到其他外设。在示例中，GPIO 复用功能设置将 PB3 切换为 I2C2 SDA，因此无论如何设置解码器，都无法恢复该线路上的 trace。请在固件中找到相关的 GPIO 初始化，然后将其调用点替换为长度相同的 Thumb NOP（每个半字为 `0xBF00`），或者暂停内核并通过 SWD 恢复兼容 trace 的引脚配置。这两种方法都可能禁用被替代的外设；运行时恢复也可能再次被固件覆盖。在运行时恢复引脚时，请根据当前 HCLK 设置 SWO 分频值。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [遵循指令：使用 ETM、ITM 和 TPIU 进行 ARM 实时跟踪](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples：STM32F4 OpenOCD ETM/TPIU 配置](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

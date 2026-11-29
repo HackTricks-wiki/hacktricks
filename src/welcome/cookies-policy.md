@@ -46,7 +46,7 @@ Cookies 是您访问网站时存储在电脑或移动设备上的小型文本文
 
 如果您对本 Cookies 政策有任何疑问或顾虑，请通过 [support@hacktricks.xyz](mailto:support@hacktricks.xyz) 联系我们。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [GitBook — 访客身份验证：cookies](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

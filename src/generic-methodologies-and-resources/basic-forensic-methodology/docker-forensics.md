@@ -94,7 +94,7 @@ for d in `find * -maxdepth 0 -type d`; do cd $d; tar -xf ./layer.tar; cd ..; don
 
 当主机的 credentials、capabilities 以及 LSM/ptrace policy 允许时，拥有适当权限的主机调查人员可以**转储进程内存**并搜索 **credentials**，具体[**如以下示例所示**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory)。<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Docker container diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

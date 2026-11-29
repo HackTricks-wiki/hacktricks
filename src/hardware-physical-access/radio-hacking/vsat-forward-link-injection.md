@@ -18,7 +18,7 @@ VSAT 终端通常会将卫星下行链路视为来自运营商枢纽的流量。
 
 有关初步 I/Q 检查，请参阅 [radio signal analysis](../hardware-hacking/radio.md)。有关板级固件和解析器检查，请参阅 [firmware analysis](../firmware-analysis/)。返回 [Radio Hacking overview](./) 查看其他接口。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Bisping et al. - VSAT 卫星调制解调器上的无线信号注入攻击 (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer：揭示当前 VSAT 系统实践中固有的安全问题 (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

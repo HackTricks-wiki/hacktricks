@@ -108,7 +108,7 @@ local foo = mylib()
 - Client side：使用最小化的 _ENV 运行 Lua，禁止加载 bytecode，重新引入严格的 bytecode verifier 或 signature checks，并阻止从 client process 创建进程。
 - Telemetry：对 script load 后不久发生的 gameclient → child process creation 发出 alert；并与 UI/chat/script events 进行关联。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [这栋房子闹鬼：AION client（使用 Lua VM）中一个有十年历史的 RCE](https://appsec.space/posts/aion-housing-exploit/)
 - [2] [Bytecode Breakdown：揭开 Factorio 的 Lua Security Flaws](https://memorycorruption.net/posts/rce-lua-factorio/)

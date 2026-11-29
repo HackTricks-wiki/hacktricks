@@ -1146,7 +1146,7 @@ dir \\HOST.DOMAIN\C$
 这两种情况都会**扩大 forests 之间的 attack surface**。攻击者可以利用 certificate template 的设置，在 foreign domain 中获得更多权限。<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [aniqfakhrul/CVE-2026-54121 PoC 仓库](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Certighost 技术分析](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

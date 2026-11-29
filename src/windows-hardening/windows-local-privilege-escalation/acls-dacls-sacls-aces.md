@@ -145,7 +145,7 @@ ACE 是 ACL 中的单条规则。它们标识用户或组，指定允许或拒�
 | 30 | 通用写入 | 写入文件所需的所有权限 |
 | 31 | 通用读取 | 读取文件所需的所有权限 |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [系统如何使用 ACL - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL、DACL、SACL 和 ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

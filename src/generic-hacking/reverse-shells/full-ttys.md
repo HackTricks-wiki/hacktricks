@@ -102,7 +102,7 @@ sftp -P 8888 127.0.0.1
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [ReverseSSH - 为 CTF 等场景提供 reverse shell 功能的静态链接 ssh server](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - 自动执行一些操作以简化使用的 Shell handler](https://github.com/brightio/penelope)

@@ -147,7 +147,7 @@ macos-launch-environment-constraints.md
 
 在 iOS 和 jailbreak research 中，你仍会看到传统的 **loadable trust caches** 模型被用于将 ad-hoc signed binaries 加入 whitelist。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [XNU — `security/mac_policy.h`（MACF policy ops AMFI registers，包括 `mpo_policy_syscall`）](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `osfmk/kern/cs_blobs.h`（AMFI 设置的 `CS_*` code-signing flags）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)

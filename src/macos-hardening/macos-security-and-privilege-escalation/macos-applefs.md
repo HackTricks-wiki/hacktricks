@@ -27,7 +27,7 @@ Firmlinks 列表可以在 **`/usr/share/firmlinks`** 文件中找到。
 ```bash
 
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [APFS Guide - Features - Apple Developer Documentation](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/Features/Features.html)
 

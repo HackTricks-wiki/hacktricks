@@ -39,7 +39,7 @@ misc::memssp
 
 在兼容的情况下，启用 added LSA protection，并调查未签名或意外的 SSP DLL。Microsoft 专门将 LSA protection 记录为一种防御 code injection 的控制措施，因为 code injection 可能危及凭据安全。<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Microsoft Learn - 注册 SSP/AP DLL](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

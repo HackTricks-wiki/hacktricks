@@ -65,7 +65,7 @@
 * **期货：** 盈亏取决于到期时的市场价格与合约约定价格之间的差额。
 * **期权：** 当市场朝有利方向变动，且变动幅度超过行权价与已付权利金之差时，买方获利。如果期权未被行权，卖方则保留权利金并获利。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [CFTC - 期货市场的经济目的](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - 期货市场基础知识](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

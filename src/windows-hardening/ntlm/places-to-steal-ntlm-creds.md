@@ -233,7 +233,7 @@ README.md
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 - [1] [HTB: Breach – 可写共享诱饵 + Responder 捕获 → NetNTLMv2 破解 → Kerberoast svc_mssql](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [HTB Fluffy – ZIP .library‑ms 身份验证泄漏 (CVE‑2025‑24071/24055) → GenericWrite → AD CS ESC16 提权至 DA (0xdf)](https://0xdf.gitlab.io/2025/09/20/htb-fluffy.html)
 - [3] [HTB: Media — WMP NTLM 泄漏 → NTFS junction 指向 webroot RCE → FullPowers + GodPotato 提权至 SYSTEM](https://0xdf.gitlab.io/2025/09/04/htb-media.html)

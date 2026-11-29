@@ -159,7 +159,7 @@ scanner 会通过 `C$` 将其 deployment executable 写入 `C:\Windows\LSDeploym
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 - [1] [HTB：Sweep — 滥用 Lansweeper scanning、AD ACLs 和 secrets 控制 DC（0xdf）](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame（SSH honeypot）](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

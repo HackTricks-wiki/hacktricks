@@ -338,7 +338,7 @@ sudo sqlite3 /Library/Application\ Support/ApplePushService/aps.db
 - **The Bulletin Board**：此功能会在 iOS 中显示横幅，横幅消失后会保存在 Notification Center 中。
 - **`NSUserNotificationCenter`**：macOS 上的旧版通知中心服务。在较早版本中，数据库通常位于 `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`；在 Sequoia 及更高版本中，数据库已移至 `~/Library/Group Containers/group.com.apple.usernoted/db2/db`。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [HelpNetSecurity – macOS gcore entitlement 允许提取 Keychain 主密钥 (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Keychain 数据保护](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

@@ -134,7 +134,7 @@ RE 过程中的危险信号：
 - 在将小型 payload 写入 flash 前进行测试
 - 安全地恢复函数指针、字符串和 descriptor tables
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Pwnd Blaster：无需触碰电脑，仅用扬声器入侵电脑](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

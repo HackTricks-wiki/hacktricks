@@ -40,7 +40,7 @@ for (uint8_t *cursor = sectionStart;
 
 在作者的测试中，通过反射加载的 image 不会出现在 `dyld_all_image_infos` 中。其匿名可执行映射可能会在 `vmmap` 中显示为未命名的 `dylib` 区域；采样到的栈帧可能会显示为 `<unknown binary>`。这些只是检查线索，不能可靠地将其归因于此 loader；访问其他进程的 task 信息受 entitlement 限制。有关进程访问限制，请参阅 [macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md)。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [LLVM JIT、macOS 上的 Objective-C 和 Swift：知识汇总](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [恢复 macOS 上的反射式代码加载（第一部分）](https://objective-see.org/blog/blog_0x7C.html)

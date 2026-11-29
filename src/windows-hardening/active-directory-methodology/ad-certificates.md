@@ -223,7 +223,7 @@ Microsoft 引入了分三个阶段的推行计划（兼容性 → 审计 → 强
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [EKUwu：不只是另一个 AD CS ESC](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754：Windows 域控制器上的证书身份验证变更](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

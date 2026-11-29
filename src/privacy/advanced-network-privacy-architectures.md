@@ -155,7 +155,7 @@ I2P 会建立独立的单向 inbound 和 outbound tunnels，并且没有 officia
 | Disposable session ended | Instance state 消失；approved evidence 被单独保留 | Persistence boundary 失败 |
 | Controller lookup exercised | Activity 能及时映射到 engagement/operator | Red-team accountability 失败 |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

@@ -42,7 +42,7 @@ Get-RemoteCachedCredential -ComputerName <remotehost> -Verbose
 ```
 查看 [**Silver Tickets**](silver-ticket.md)，了解如何使用 Domain Controller 的计算机帐户哈希。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [安全描述符定义语言 - Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-definition-language)
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)

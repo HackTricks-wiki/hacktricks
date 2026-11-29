@@ -47,7 +47,7 @@ runc run demo
 
 此外，[CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) 影响上游 `runc` 的 `1.0.0-rc93` 至 `1.1.11` 版本；`1.1.12` 包含上游修复。在某些 `runc run` 或 `runc exec` 工作流中，泄露的文件描述符和不充分的工作目录验证可能导致容器进程运行在其 root 目录之外。文件描述符编号取决于调用方式；如果供应商已回移修复，或调用者无法影响特权运行时调用，仅凭版本字符串无法判定是否可利用。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [runc：用于生成和运行容器的 CLI 工具](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI Runtime Specification：挂载](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

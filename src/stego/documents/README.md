@@ -54,7 +54,7 @@ Office Open XML 文件（`.docx`、`.xlsx` 和 `.pptx`）使用 Open Packaging C
 - `word/_rels/` 中的外部关系
 - `word/media/` 中的嵌入媒体
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Poppler pdfdetach 手册](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [qpdf 文档 - QDF 模式和对象流](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

@@ -88,7 +88,7 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 阻止这个，EDR。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [DDexec：在 Linux 上无文件、隐蔽地运行二进制文件的技术](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Linux 手册页](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)

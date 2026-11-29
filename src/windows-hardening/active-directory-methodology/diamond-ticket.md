@@ -95,7 +95,7 @@ python3 psexec.py lab.local/DAuser@dc.lab.local -k -no-pass
 - Microsoft 已开始逐步淘汰 **RC4 服务票据签发**，原因是 CVE-2026-20833；在 KDC 上强制仅使用 AES etypes，既能强化域安全，也与 diamond/sapphire 工具的做法一致（/opsec 已强制使用 AES）。在伪造的 PAC 中混入 RC4 会越来越显眼。<sup>[[6]](#references)</sup>
 - Splunk 的 Security Content 项目提供 diamond ticket 的 attack-range 遥测数据及相关检测规则，例如 *Windows Domain Admin Impersonation Indicator*；该规则会关联异常的 Event ID 4768/4769/4624 序列和 PAC 组变更。重放该数据集（或使用上述命令自行生成数据）有助于验证 SOC 对 T1558.001 的覆盖情况，同时也能为你提供可用于规避的具体告警逻辑。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Palo Alto Unit 42 – 珍贵宝石：新一代 Kerberos 攻击（2022）](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket：我们热衷于玩转票据（2023）](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

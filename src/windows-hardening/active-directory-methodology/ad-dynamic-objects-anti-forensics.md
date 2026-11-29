@@ -72,7 +72,7 @@ $request.Attributes.Add((New-Object "System.DirectoryServices.Protocols.Director
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Active Directory 中的 Dynamic Objects：隐蔽的威胁](https://www.tenable.com/blog/active-directory-dynamic-objects-stealthy-threat)
 - [2] [Primary Group 行为、报告与利用实践](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)

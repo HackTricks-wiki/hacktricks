@@ -496,7 +496,7 @@ AMFI 案例请参阅 [launch-constraints 分析](macos-launch-environment-constr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [XNU — `security/mac_policy.h`（完整的 MACF 策略操作向量）](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c`（`mac_policy_register`、`__mac_syscall`）](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

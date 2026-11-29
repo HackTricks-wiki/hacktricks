@@ -385,7 +385,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **在此查找更多类似注册表的 Autoruns** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [常见恶意软件持久化机制](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – 启动或登录自动启动执行：注册表 Run 键 / Startup 文件夹](https://attack.mitre.org/techniques/T1547/001/)

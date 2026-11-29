@@ -853,7 +853,7 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - proxy DLL 创建的线程立即对一个名称经解密的第二个 DLL 调用 `LoadLibrary`。
 - 完整导出代理 DLL 与供应商可执行文件一同放置在可写暂存目录中，例如 `ProgramData`、`%TEMP%` 或解压后的归档路径。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Red Canary – 威胁情报洞察：2026 年 1 月](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - 使用 TPQMAssistant.exe 提权](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

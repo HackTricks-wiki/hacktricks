@@ -296,7 +296,7 @@ Keras 存在于多个代码库/时代，各自的防护措施和格式也不同�
 
 在不同代码库和格式（.keras 与旧版 HDF5）中重复测试，以发现回归问题或缺失的防护措施。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [在 Keras 模型反序列化中寻找漏洞（huntr 博客）](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – 为序列化添加检查](https://github.com/keras-team/keras/pull/20751)

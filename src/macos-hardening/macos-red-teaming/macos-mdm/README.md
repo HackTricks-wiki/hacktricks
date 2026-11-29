@@ -205,7 +205,7 @@ enrolling-devices-in-other-organisations.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [深入了解 macOS MDM（以及它如何被攻破）](https://www.youtube.com/watch?v=ku8jZe-MHUU)
 - [2] [Duo Labs — “MDM Me Maybe?”（DEP/MDM 注册安全研究）](https://duo.com/labs/research/mdm-me-maybe)

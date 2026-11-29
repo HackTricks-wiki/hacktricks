@@ -156,7 +156,7 @@ lxc config show <instance> --expanded
 find / -xdev -type f -perm -4000 2>/dev/null
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [如何强化 LXD 的安全性](https://canonical.com/lxd/docs/latest/howto/security_harden/)
 - [2] [LXD 容器和虚拟机](https://ubuntu.com/server/docs/how-to/virtualisation/lxd/)

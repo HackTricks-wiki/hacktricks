@@ -2380,7 +2380,7 @@ VMware Tools/Aria Operations 中由 regex 驱动的服务发现功能，可能�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [0xdf – HTB Planning（Crontab UI privesc，复用 zip -P 凭据）](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era：伪造 .text_sig payload，供 cron 执行的 monitor 使用](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

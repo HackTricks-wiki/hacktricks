@@ -75,7 +75,7 @@ controlsAllSupply(caller, asset) == true
 - 失败的自我授权不会修改 ACL，也不会启用后续特权调用。
 - 模式变更不能悄然改变授权检查所认定的权威表示。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [状态分歧导致未授权访问（Trail of Bits）](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - 修复陈旧供应量检查](https://github.com/provenance-io/provenance/pull/2734)

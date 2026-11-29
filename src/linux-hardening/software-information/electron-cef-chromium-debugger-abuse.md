@@ -262,7 +262,7 @@ Start-Process "Chrome" "--remote-debugging-port=9222 --user-data-dir=$env:TEMP\c
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - CEF/Chromium 调试器检查与利用工具](https://github.com/taviso/cefdebug)

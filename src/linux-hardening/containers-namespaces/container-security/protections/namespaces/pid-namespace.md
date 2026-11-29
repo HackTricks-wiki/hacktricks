@@ -212,7 +212,7 @@ capsh --print 2>/dev/null | grep -E 'Current:|Bounding'
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [runc 安全公告：由于挂载竞态条件，通过滥用“masked path”实现容器逃逸（CVE-2025-31133）](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [工具发布——insject：Linux Namespace Injector](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

@@ -62,7 +62,7 @@ ML-DSA 的展开私钥将多项式向量 `s1` 和 `s2` 编码为系数位于 `[-
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [SageMath](https://www.sagemath.org/)
 - [2] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)

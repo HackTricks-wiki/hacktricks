@@ -155,7 +155,7 @@ find / -maxdepth 3 \( -name docker.sock -o -name containerd.sock -o -name crio.s
 - 可疑挂载和 runtime socket 通常比任何内核漏洞利用更快造成影响。
 - runtime 安全状况较弱且资源限制不足，通常说明容器环境整体过于宽松，而非单一孤立错误。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Kubernetes Pod 安全标准](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker 安全公告：runc、BuildKit 和 Moby 中的多个漏洞](https://docs.docker.com/security/security-announcements/)

@@ -86,7 +86,7 @@ Windows Registry hive 是从“发生了什么？”快速追查到“哪个用�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Windows Registry 取证速查表 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [Windows 10 和 11 上的 USB 设备取证 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

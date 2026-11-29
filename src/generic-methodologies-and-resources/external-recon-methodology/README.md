@@ -747,7 +747,7 @@ bug hunters 发现的**大多数漏洞**都存在于 **Web 应用程序**中，�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Jason Haddix – Bug Hunter 方法论 v4.0：Recon 版](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 结果仍然只是稀疏观测，并非完整的芯片转储。<sup>[[5]](#references)[[6]](#references)</sup> 若要单独检查写入操作，可关联 `0x06` 写使能、`0x05` 状态轮询、擦除操作码以及 `0x02` 页编程命令。页编程数据会在地址之后通过 MOSI 传输，仅读取重建不会包含这些数据。<sup>[[5]](#references)</sup> 使用 [固件分析](../firmware-analysis/) 分析生成的映像，同时保留读取覆盖信息。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Analog Devices — SPI 接口简介](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [flashrom 手册 — CH341A SPI 编程器及读写选项](https://flashrom.org/classic_cli_manpage.html)

@@ -259,7 +259,7 @@ Notes
 - 你可以将相同逻辑应用于其他高频 COM 组件；始终先从 `HKCR\CLSID\{CLSID}\TypeLib` 解析真实的 `LIBID`。
 - 在 64 位系统上，你也可以填充 `win64` 子键，供 64 位使用者使用。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [劫持 TypeLib——一种新的 COM 持久化技术 (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research——ZipLine Campaign：针对美国公司的复杂网络钓鱼攻击](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

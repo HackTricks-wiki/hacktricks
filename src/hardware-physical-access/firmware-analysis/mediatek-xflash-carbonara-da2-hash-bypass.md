@@ -50,7 +50,7 @@ MediaTek 已修补 Carbonara；一个更新的漏洞 **heapb8** 针对已修补 
 - 如果 DA2 的地址/大小未经过检查，并且 DA1 仍保留可写的预期哈希，则设备易受攻击。如果后续的 Preloader/DA 强制执行地址边界检查，或使哈希保持不可变，则 Carbonara 会得到缓解。
 - 启用 DAA，并确保 DA1/Preloader 验证 BOOT_TO 参数（边界以及 DA2 的真实性），即可关闭这一原语。仅关闭哈希修补而不限制加载范围，仍会留下任意写入风险。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Carbonara：无人提供服务的 MediaTek exploit](https://shomy.is-a.dev/blog/article/serving-carbonara)
 - [2] [Carbonara exploit 文档](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)

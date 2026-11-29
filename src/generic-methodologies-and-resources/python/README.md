@@ -14,6 +14,6 @@
 - [**Python 虚拟环境（`venv`）与 wheel 构建**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**指定输入的 MD5 后缀与数值零哈希搜索**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 {{#include ../../banners/hacktricks-training.md}}

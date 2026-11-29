@@ -341,7 +341,7 @@ Unit 42 发布了针对 beacon（C/C++ 和 Go）以及 loader API hashing 常量
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [AdaptixC2：一种在真实攻击中被利用的新型开源框架（Unit 42）](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [AdaptixC2 GitHub](https://github.com/Adaptix-Framework/AdaptixC2)

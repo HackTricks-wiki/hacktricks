@@ -69,7 +69,7 @@ ls -la /tmp/py-bp-executed
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用环境变量进行 Hacking - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — 站点特定配置钩子](https://docs.python.org/3/library/site.html)

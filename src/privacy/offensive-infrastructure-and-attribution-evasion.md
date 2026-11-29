@@ -295,7 +295,7 @@ def wordlist_domain(image: bytes, adjectives: list[str], nouns: list[str], verbs
 
 如果一个普通服务提供商就能填满每一列，那么该架构只能向目标隐藏信息，却无法实现稳健的隔离。如果没有内部控制方能够将活动对应回某次演练，则不适用于专业 red team。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [MITRE ATT&CK — Acquire Infrastructure (T1583)、Compromise Infrastructure (T1584) 和 Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — 与中国有关联的间谍活动组织使用 ORB 网络](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

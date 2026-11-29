@@ -163,7 +163,7 @@ math.isqrt(2500)  # 50
 
 如需了解更全面的 steganography 工具合集和特定技术资源，请参阅随附的 stego-toolkit 和 0xRick 精选列表。<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [DominicBreuker/stego-toolkit - 集成了最常用 steganography 工具的 Docker 镜像](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston 等 — ECMA-376 开放打包约定](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

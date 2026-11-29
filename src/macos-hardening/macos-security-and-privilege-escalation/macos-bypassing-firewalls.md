@@ -164,7 +164,7 @@ codesign -d --entitlements :- /path/to/bin 2>/dev/null \
 3. 使用 Objective-C/Swift 以编程方式注册自定义的 Network Extension content filter。
 Patrick Wardle 的 **LuLu** source code 中提供了一个将 packets 转发到本地 socket 的最小 rootless PoC。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [DEF CON 26 - Patrick Wardle - Fire & Ice: Making and Breaking macOS Firewalls](https://www.youtube.com/watch?v=UlT5KFTMn2k)
 - [2] [Apple web content filter bypass allows unrestricted access to blocked content (CVE-2024-44206) - Nosebeard Labs](https://nosebeard.co/advisories/nbl-001.html)

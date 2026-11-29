@@ -90,7 +90,7 @@ Mandatory Label\Low Mandatory Level:(NW)
 
 由于这些限制，最安全的方法是**让每个进程以仍能完成其预期工作的最低完整性级别运行**。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Microsoft Learn – 强制完整性控制](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – MANDATORY_LEVEL 枚举](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

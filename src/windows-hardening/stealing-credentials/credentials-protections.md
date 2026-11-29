@@ -189,7 +189,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLO
 | Schema Admins           | Schema Admins            | Schema Admins                                                                 | Schema Admins                |
 | Server Operators        | Server Operators        | Server Operators                                                              | Server Operators             |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [CreateProcessAsPPL – 最小 PPL 进程启动器](https://github.com/2x7EQ13/CreateProcessAsPPL)
 - [2] [STARTUPINFOEX 结构（Win32 API）](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-startupinfoexw)

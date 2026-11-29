@@ -285,7 +285,7 @@ Get-WinEvent -FilterHashtable @{Logname='Security'; ID=4769} -MaxEvents 1000 |
 - 从用户帐户中移除不必要的 SPN。<sup>[[7]](#references)</sup>
 - 如果无法使用托管帐户，则为服务帐户设置长随机密码（25 个字符以上）；禁止使用常见密码，并定期审计。<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [HTB: Breach – NetExec LDAP kerberoast + hashcat 实战破解](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

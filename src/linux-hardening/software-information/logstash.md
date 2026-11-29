@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 当本地文件为只读状态，但 Logstash 已注册为从远程获取 pipelines 时，这尤其有用。<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Elastic 文档：重新加载配置文件](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Elastic 文档：配置集中式 Pipeline 管理](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

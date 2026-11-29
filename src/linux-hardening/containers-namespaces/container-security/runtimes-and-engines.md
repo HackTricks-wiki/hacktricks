@@ -113,7 +113,7 @@ docker exec -it <container-name> /bin/sh
 
 近期的 runtime CVE（例如 `runc` 中的 `CVE-2024-21626`）、BuildKit 挂载竞态以及 containerd 解析漏洞，都进一步印证了这一点。Runtime 版本和补丁级别属于安全边界的一部分，而不只是维护方面的琐事。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [通过 runC 突破 Docker——解读 CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

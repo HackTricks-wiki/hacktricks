@@ -53,7 +53,7 @@ zsh -f -c 'zcompile -t "$1"' _ "$lab/.zshenv.zwc"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Zsh 启动与关闭文件](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Shell 启动环境注入安全公告](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

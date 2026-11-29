@@ -186,7 +186,7 @@ grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 可选的 kube-controller-manager `selinux-warning-controller` 会检测共享卷且标签不兼容的 Pods，并公开 `selinux_warning_controller_selinux_volume_conflict` metric。在升级前或更改卷标签行为前启用并检查它；它有助于区分真正的 policy 冲突与普通的 CSI 或文件系统故障。<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Podman 文档：--security-opt=option（label=disable）](https://docs.podman.io/en/v4.6.0/markdown/options/security-opt.html)
 - [2] [Kubernetes：为 Pod 或容器配置 Security Context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

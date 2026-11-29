@@ -86,7 +86,7 @@ class R {
 - 对于 CA 密钥路径之外的应用程序机密，DPAPI 或 DPAPI-NG 可以将其保护到用户、计算机、组或其他授权主体，从而使复制数据文件不足以获取机密。这无法保护已能被受攻击主体访问的明文。<sup>[[4]](#references)</sup>
 - 确保上传、临时和解压路径不可执行且彼此隔离（这是一种 Web 上下文防御措施，通常与此 post‑exploitation 攻击链配合使用）。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Microsoft – 执行卷维护任务 (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate（使用 SeManageVolumePrivilege 读取 CA 密钥 → Golden Certificate）](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

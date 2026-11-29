@@ -93,7 +93,7 @@ Virtualization 会带来 interpretation overhead，增加 toolchain 和 ABI 的�
 ../generic-hacking/reverse-shells/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [RISC-Y Business：构建用于 Payload Obfuscation 的 RISC-V Virtual Machine](https://secret.club/2023/12/24/riscy-business.html)
 - [2] [Fox-IT：EDR 时代的 Red Teaming——通过 Malware Virtualisation 实现 Evasion](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)

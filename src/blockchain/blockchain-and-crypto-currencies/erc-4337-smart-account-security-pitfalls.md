@@ -116,7 +116,7 @@ owner = newOwner;
 - 在发布前运行 bundler 的多轮验证和带 trace 的完整 bundle 检查。
 - 对于 ERC-7702，将初始化绑定到 EOA authorization，并且只允许执行一次；在 ERC-4337 流程中，将调用者限制为 `EntryPoint.senderCreator()`。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [ERC1271 重放攻击 - 15+ 个团队受影响 (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
 - [2] [ERC-4337 智能账户中的六个错误 (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)

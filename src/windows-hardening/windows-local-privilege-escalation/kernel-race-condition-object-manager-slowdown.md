@@ -194,7 +194,7 @@ CfHydratePlaceholder(placeholder_handle, {0}, CF_EOF, 0, NULL);
 - 在 dereference user-controlled names 之前，对 OM path depth/length 强制执行 upper bounds。拒绝过长的 names 会迫使攻击者回到 microsecond window。
 - 监控 object manager namespace growth（ETW `Microsoft-Windows-Kernel-Object`），以检测 `\BaseNamedObjects` 下可疑的数千组件 chains。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Project Zero – Windows Exploitation Techniques: 使用 Path Lookups 赢得 Race Conditions](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

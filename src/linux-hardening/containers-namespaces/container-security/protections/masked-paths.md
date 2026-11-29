@@ -118,7 +118,7 @@ done
 
 屏蔽路径通常默认存在。主要的运维问题并非运行时缺少这些路径，而是有人刻意取消屏蔽，或使用主机 bind mount 抵消了这项保护。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Open Container Initiative - Linux 容器配置：屏蔽路径](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Podman 文档 - `podman run` 安全选项](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

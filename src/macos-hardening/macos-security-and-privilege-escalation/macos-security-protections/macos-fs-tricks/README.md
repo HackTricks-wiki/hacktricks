@@ -451,7 +451,7 @@ int main() {
 - `guarded_close_np`：关闭它
 - `change_fdguard_np`：更改描述符上的 guard 标志（甚至移除 guard 保护）
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [POSIX.1-2024 — Base Definitions, Ch. 4 (File Access Permissions, Directory Protection, Pathname Resolution)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` man page](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

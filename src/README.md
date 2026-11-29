@@ -168,7 +168,7 @@ Last Tower Solutions 专注于为**教育**和**金融科技**行业提供网络
 
 ![HackTricks 的 GitHub 统计](https://repobeats.axiom.co/api/embed/68f8746802bcf1c8462e889e6e9302d4384f164b.svg)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [STM Cyber](https://www.stmcyber.com/)
 - [2] [Intigriti](https://www.intigriti.com/)

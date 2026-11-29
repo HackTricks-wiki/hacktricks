@@ -589,7 +589,7 @@ find ./out -type d -name '*.app' -prune -exec sh -c \
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Apple 平台安全：关于 macOS Sonoma 14.4 的安全性内容（包括 CVE-2024-27853）](https://support.apple.com/en-us/HT214084)
 - [2] [Eclectic Light：macOS 现在如何追踪应用的来源](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)

@@ -233,7 +233,7 @@ DeadPotato.exe -sharphound
 
 由于它会携带额外的二进制文件，预计会触发更多 AV/EDR 告警；注重隐蔽性时，请使用更精简的 GodPotato/SigmaPotato。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [PrintSpoofer – 在 Windows 10 和 Server 2019 上滥用 impersonation 权限](https://itm4n.github.io/printspoofer-abusing-impersonate-privileges/)
 - [2] [itm4n/PrintSpoofer](https://github.com/itm4n/PrintSpoofer)

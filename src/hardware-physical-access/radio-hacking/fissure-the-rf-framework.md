@@ -192,7 +192,7 @@ Business Development - Assured Information Security, Inc. - bd@ainfosec.com
 
 特别感谢 Samuel Mantravadi 博士和 Joseph Reith 对本项目作出的贡献。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [FISSURE - RF 框架（GitHub）](https://github.com/ainfosec/FISSURE)
 - [2] [FISSURE 论文（GRCon22）](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)

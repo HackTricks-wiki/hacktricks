@@ -105,7 +105,7 @@ window.electronSend = (event, data) => {
 ```
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用 XSS 和 RCE 攻击现代桌面应用的 Workshop](https://www.youtube.com/watch?v=xILfQGkLXQo)
 - [2] [我如何攻破 Microsoft Teams，并在 Pwn2Own 中获得 150,000 美元](https://speakerdeck.com/masatokinugawa/how-i-hacked-microsoft-teams-and-got-150000-dollars-in-pwn2own)

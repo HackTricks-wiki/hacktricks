@@ -83,7 +83,7 @@ r $t0 = 0
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Corelan：调试 - WinDBG(X) 自动化与脚本编写 - 第 1 部分](https://corelan.be/index.php/2026/04/17/debugging-windbgx-automation-scripting-part-1)
 - [2] [Microsoft：sx、sxd、sxe、sxi、sxn、sxr、sx-（设置异常）](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)

@@ -162,7 +162,7 @@ schtasks /run /S <HOST> /TN "Updater"
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [SensePost - 从扁平网络到采用分层模型锁定域](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – `mstsc` 影子会话选项](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

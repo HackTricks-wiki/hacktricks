@@ -979,7 +979,7 @@ stacked ensemble 利用了 base models 之间互补的优势。例如，logistic
 
 [deep-learning page](AI-Deep-Learning.md) 中介绍的 neural-network approaches 可以在数据集和 compute budget 足以支持额外复杂性的情况下，与这些 classical models 互补，用于 intrusion detection。<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [AI 和 machine learning 在 cybersecurity 中的应用 - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regression，详解 - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

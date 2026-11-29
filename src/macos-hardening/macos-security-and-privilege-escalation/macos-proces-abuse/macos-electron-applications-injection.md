@@ -498,7 +498,7 @@ Shell binding requested. Check `nc 127.0.0.1 12345`
 
 Loki 旨在通过将 Electron 应用的 JavaScript 文件替换为 Loki Command & Control JavaScript 文件，来为这些应用植入后门。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Electron Fuses](https://www.electronjs.org/docs/latest/tutorial/fuses)
 - [2] [通过第三方框架进行 macOS 注入 - TrustedSec](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks)

@@ -29,7 +29,7 @@
 
 - [Leaker](https://github.com/vflame6/leaker) - 被动 leak 发现 CLI，可按电子邮件、用户名、域名、关键词或电话搜索多个在线数据源。<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用 GreyNoise Visualizer](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

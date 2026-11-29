@@ -85,7 +85,7 @@ module.exports.getGPUDriverVersions = async () => {
 
 具体来说，这是通过影响历史版本 `cross-spawn` 解析器中的命令解析和参数处理路径来替换参数的。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Electron：滥用缺乏上下文隔离 - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [Discord 桌面应用 RCE](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

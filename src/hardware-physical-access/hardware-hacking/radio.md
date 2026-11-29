@@ -201,7 +201,7 @@ IQ 图中没有用于识别频率的字段（到中心的距离表示振幅，�
 
 确认信号是**频率调制**并确定**符号率**后，可以使用 **AM 示例中的相同方法**获取比特。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [SigDigger - 适用于 GNU/Linux 和 macOS 的免费数字信号分析器](https://github.com/BatchDrake/SigDigger)
 

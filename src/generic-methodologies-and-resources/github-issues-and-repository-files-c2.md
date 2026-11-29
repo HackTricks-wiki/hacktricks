@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 这种机制**不**要求使用此处展示的 issue 标题、`hel`/`hey` 标记或特定的密码算法；这些只是某一种实现的特征。可复用的思路是将可变的主机状态与双向加密对象分离，并将两者绑定到一个主机 ID。<sup>[[1]](#references)</sup> 关于另一种 GitHub issue 传输方式，请参阅 [AdaptixC2 custom listener notes](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema)。关于一种通过轮换仓库凭据而非携带会话状态实现的 issue 评论备用方案，请参阅 [Web services and dead-drop resolvers](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Kaspersky Securelist – FlashHole 行动](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – issue 的 REST API 端点](https://docs.github.com/en/rest/issues/issues)

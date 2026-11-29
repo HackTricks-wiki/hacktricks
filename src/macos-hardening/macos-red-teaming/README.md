@@ -274,7 +274,7 @@ MacOS Red Teaming 与常规 Windows Red Teaming 不同，因为 **MacOS 通常�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Gone Apple Pickin'：2021 年 MacOS 环境 Red Teaming - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [介绍 MacHound：针对基于 macOS Active Directory 攻击的解决方案](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

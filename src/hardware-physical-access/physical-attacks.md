@@ -235,7 +235,7 @@ Release                 →  wait 2 s
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [GDDRHammer：大幅扰乱 DRAM 行——来自现代 GPU 的跨组件 Rowhammer 攻击](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge：敲击 GDDR 内存以伪造 GPU 页表，乐趣与收益兼得](https://stefan1wan.github.io/files/GeForge.pdf)

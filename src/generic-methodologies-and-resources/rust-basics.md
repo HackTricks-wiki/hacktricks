@@ -449,7 +449,7 @@ cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
 将 fuzz target 添加到你的仓库，并在流水线中运行它。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [RustSec Advisory Database](https://rustsec.org)
 - [2] [Cargo-vet：“审计你的 Rust 依赖项”](https://mozilla.github.io/cargo-vet/)

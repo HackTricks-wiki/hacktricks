@@ -131,7 +131,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Careless Whisper：利用静默送达回执监控移动即时通讯应用的用户](https://arxiv.org/html/2411.11194v4)
 - [2] [送达希望：从移动即时通讯应用中提取用户位置](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

@@ -153,7 +153,7 @@ PY
 
 对于大多数 container breakout，time namespace 并不是你首先会调查的控制机制。不过，完整的 container-security 章节仍应提及它，因为它是现代 kernel model 的一部分，并且偶尔会在高级 runtime 场景中发挥作用。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Linux `time_namespaces(7)` 手册页](https://man7.org/linux/man-pages/man7/time_namespaces.7.html)
 - [2] [Time Namespaces：针对 CLOCK_MONOTONIC / CLOCK_BOOTTIME 的每容器时钟偏移 - Linux Kernel Internals](https://kernel-internals.org/time/time-namespaces/)

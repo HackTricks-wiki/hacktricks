@@ -151,7 +151,7 @@ AI CLI 经常充当 MCP 客户端，以使用额外工具：<sup>[[1]](#referenc
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [吸引注意：攻击者如何滥用 AI CLI 工具（Red Canary）](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Model Context Protocol (MCP)](https://modelcontextprotocol.io)

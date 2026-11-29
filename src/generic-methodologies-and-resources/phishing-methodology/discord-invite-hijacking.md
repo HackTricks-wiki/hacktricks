@@ -57,7 +57,7 @@ navigator.clipboard.writeText(cmd);
 - 监控 Discord server boost 状态和 vanity URL claims。<sup>[[1]](#references)[[2]](#references)</sup>
 - 教育用户验证服务器真实性，并避免执行从剪贴板粘贴的 commands。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [从信任到威胁：被劫持的 Discord 邀请链接被用于多阶段 malware 投递](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [自定义邀请链接 – Discord 支持](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

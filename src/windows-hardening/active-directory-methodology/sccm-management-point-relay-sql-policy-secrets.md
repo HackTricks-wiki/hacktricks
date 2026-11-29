@@ -160,7 +160,7 @@ AND  pe.permission_name='EXECUTE';
 abusing-ad-mssql.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 - [1] [我想和你的 Manager 谈谈：利用 Management Point Relays 窃取 Secrets](https://specterops.io/blog/2025/07/15/id-like-to-speak-to-your-manager-stealing-secrets-with-management-point-relays/)
 - [2] [PXEthief](https://github.com/MWR-CyberSec/PXEThief)
 - [3] [Misconfiguration Manager – ELEVATE-4 & ELEVATE-5](https://github.com/subat0mik/Misconfiguration-Manager)

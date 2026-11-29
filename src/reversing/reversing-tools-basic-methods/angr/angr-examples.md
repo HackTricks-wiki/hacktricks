@@ -871,7 +871,7 @@ if __name__ == '__main__':
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [jakespringer/angr_ctf - GitHub 仓库](https://github.com/jakespringer/angr_ctf)
 - [2] [angr scanf 格式解析器源码](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)

@@ -383,7 +383,7 @@ sc.exe \\dc01 qc <service>
 
 如果服务 ACL 授予此组更改和启动权限，可将服务指向任意命令，以 `LocalSystem` 身份启动，然后恢复原来的 `binPath`。如果服务控制权限受到限制，可退而使用上述 `Backup Operators` 技术复制 `NTDS.dit`。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [ired.team – 特权账户与令牌权限](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – 滥用 SeLoadDriverPrivilege 进行提权](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

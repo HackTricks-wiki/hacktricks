@@ -105,7 +105,7 @@ Microsoft 于 2025 年 12 月发布的更新修复了所演示的攻击链。逆
 - 避免在由用户驱动的操作中使用 `File*BypassAccessCheck` 类。如果内部代码确实需要使用它们，应使用独立于用户可控访问标志的授权决策来限制该路径。
 - 为受影响的系统安装补丁。加载 `storvsp.sys` 的 Virtual Machine Platform 会涉及此漏洞攻击面。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

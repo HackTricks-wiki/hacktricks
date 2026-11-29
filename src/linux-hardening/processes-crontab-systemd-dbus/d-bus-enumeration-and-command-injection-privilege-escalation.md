@@ -590,7 +590,7 @@ finish:
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Ubuntu Desktop 中的 USBCreator D-Bus 权限提升](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752：D-Bus 服务允许任何非特权用户进行配置](https://github.com/PixlOne/logiops/issues/473)

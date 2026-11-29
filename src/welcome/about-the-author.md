@@ -10,7 +10,7 @@ Carlos 负责 HackTricks。该项目是一个由社区维护的 cybersecurity wi
 
 HackTricks 也为研究人员提供了分享新发现的平台，帮助读者及时了解当前的 security techniques。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [HackTricks-wiki/hacktricks — GitHub 仓库](https://github.com/HackTricks-wiki/hacktricks)
 

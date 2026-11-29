@@ -48,7 +48,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 - [OPC UA 测试](../network-services-pentesting/4840-pentesting-opc-ua.md)涵盖工业数据交换服务。
 - [BACnet 测试](../network-services-pentesting/47808-udp-bacnet.md)涵盖楼宇自动化控制网络。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [NIST SP 800-82 Rev. 3 - Operational Technology (OT) Security 指南](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Danfoss System-Managers SM800 和 SC255 中的身份验证绕过](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

@@ -449,7 +449,7 @@ rlwrap -cAr nc -lnvp 443
 - 使用后通过还原原始内容/时间戳进行清理。
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [滥用 Active Directory ACL/ACE](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [特权帐户和令牌特权](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

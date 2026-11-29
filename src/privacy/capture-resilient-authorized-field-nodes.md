@@ -237,7 +237,7 @@ NIST 当前的 incident-response guidance 将 preparation、detection、response
 6. 移除 venue NAC/DHCP reservations、broker routes、DNS、cloud roles、alert rules 和临时 contacts。
 7. 记录已观察到的 detection、遗漏的 telemetry、quarantine 所需时间，以及 capture 暴露的每个 artifact。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [NIST — IoT 设备 Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts 和短期 workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

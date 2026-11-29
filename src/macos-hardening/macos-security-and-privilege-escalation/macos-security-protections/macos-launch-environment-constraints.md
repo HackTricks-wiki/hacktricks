@@ -185,7 +185,7 @@ Launch Constraints（官方名称为 **lightweight code requirements**，*LWCR*�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Objective by the Sea #OBTS v6.0 第 2 天（直播）](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253：绕过 macOS 上的 Launch Constraints（wts.dev）](https://wts.dev/posts/bypassing-launch-constraints/)

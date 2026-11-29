@@ -139,7 +139,7 @@ VPS 仅对目的地保持 pseudonymous。主机可能拥有联系、计费、身
 - [ ] Provider abuse cases 已关闭，且 client 已收到最终 source indicators。
 - [ ] 由第二名 operator 验证没有 infrastructure 仍处于 active 状态。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [NIST CSRC — Rules of Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final)

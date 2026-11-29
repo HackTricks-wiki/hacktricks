@@ -94,7 +94,7 @@ python3 lorapwn/bruteforce_join.py --pcap smartcity.pcap --wordlist top1m.txt
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [LoRaWAN 审计框架（LAF）](https://github.com/IOActive/laf)
 - [2] [Trend Micro LoRaPWN 概述](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)

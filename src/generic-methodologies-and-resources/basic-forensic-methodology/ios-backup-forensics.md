@@ -148,7 +148,7 @@ $ elegant-bouncer --scan --messaging /tmp/reconstructed
 - 误报：结构化启发式规则较为保守，但可能将罕见的、格式错误却无害的媒体标记为可疑。<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [ELEGANTBOUNCER：无法获取样本但仍需要检测威胁](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [ElegantBouncer 项目 (GitHub)](https://github.com/msuiche/elegant-bouncer)

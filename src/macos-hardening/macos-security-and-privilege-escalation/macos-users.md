@@ -33,7 +33,7 @@ for i in "${state[@]}"; do sysadminctl -"${i}" status; done;
 
 macOS 还支持来自外部提供商的应用程序账户。`accountsd` 守护进程（`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`）负责中介处理 Accounts-framework 数据，身份验证插件位于 `/System/Library/Accounts/Authentication/` 下。这些是应用程序/服务账户，不一定是能在 macOS 登录窗口登录的身份。`accountsd` 还会从 `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist` 读取已知账户类型。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Apple Developer — 账户设备管理负载](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD 权限与所有权：管理账户和 root 账户](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

@@ -211,7 +211,7 @@ authselect apply-changes
 2025 年近期关于 **Plague** Linux backdoor 的报告显示，同一核心思路得到了进一步发展：恶意 PAM 组件带有**静态绕过密码**，并清理与 SSH 相关的环境变量和 shell 历史记录（`HISTFILE=/dev/null`），以减少登录后的会话痕迹。<sup>[[3]](#references)</sup> 这是一个有用的 hunting 模式，因为 backdoor 逻辑可能位于 PAM 中，而隐匿痕迹只有在认证成功**之后**才会出现。
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [pam.conf(5) / pam.d(5) - Linux-PAM 手册](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [隐秘行动者手册：渗透全球电信网络 - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

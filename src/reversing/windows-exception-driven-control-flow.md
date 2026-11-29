@@ -68,7 +68,7 @@ popfq
 
 如果 handler 只需要单步执行一次，请在继续执行前清除恢复上下文 `EFlags` 中的 `0x100`。还要通过检查触发地址和调试状态，区分由 TF 触发的单步事件与硬件断点事件；两者都可能表现为 `EXCEPTION_SINGLE_STEP`。<sup>[[8]](#references)[[9]](#references)</sup> 有关 WinDbg 的 `sxe`、`sxd` 和 `sxi` 首次/第二次机会设置，请参阅 [WinDbg exception automation](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Check Point Research - 反调试：异常](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - 调试器异常处理](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

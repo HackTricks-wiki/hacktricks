@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - 如果 **LDAP signing/channel binding 已禁用**，且你可以创建 machine account，KrbRelayUp 等工具可以将被强制触发的 Kerberos auth relay 到 LDAP，为目标计算机对象上的 machine account 设置 `msDS-AllowedToActOnBehalfOfOtherIdentity`，然后通过 S4U 从非目标主机立即冒充 **Administrator**。<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [《牵狗之术：滥用基于资源的约束委派攻击 Active Directory》](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [《关于委派的另一点说明》– harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

@@ -301,7 +301,7 @@ Repo: https://github.com/dhsdshdhk/stegpy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Flagvent 2025 (Medium) — 粉色、Santa 的愿望清单、圣诞元数据、捕获的噪声](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [HackVent 2024 write-up — 扭曲的颜色](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

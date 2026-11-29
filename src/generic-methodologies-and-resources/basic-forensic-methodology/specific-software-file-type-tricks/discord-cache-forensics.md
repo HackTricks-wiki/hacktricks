@@ -88,7 +88,7 @@ CLI 定义了以下选项和输出名称：<sup>[[2]](#references)</sup>
 - 将提取出的 webhook URL 视为凭据。不要仅为测试其是否有效而调用它们；应安全地保管这些 URL，协调吊销或轮换，并利用相关网络遥测进行追溯搜寻。<sup>[[7]](#references)</sup>
 - 服务端删除并不保证本地缓存字节已被销毁。如果可以进行取证采集，应在缓存被清除或重新创建前，收集整个 `Cache` 目录及相关的同级缓存目录（`Code Cache`、`GPUCache`）。<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Discord 取证套件（CLI/GUI）](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord 取证套件 CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

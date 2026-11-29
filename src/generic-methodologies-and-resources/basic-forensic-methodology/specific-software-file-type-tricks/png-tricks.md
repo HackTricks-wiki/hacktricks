@@ -175,7 +175,7 @@ exiftool -Trailer:All= -overwrite_original suspect.png
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [利用 aCropalypse：恢复被截断的 PNG](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [PNG 中的持久 PHP payload：如何在图像中注入 PHP 代码并使其留存](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

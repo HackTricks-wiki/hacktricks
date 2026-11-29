@@ -411,7 +411,7 @@ find /sys -maxdepth 4 -writable 2>/dev/null | head -n 50
 
 同一节点暴露了 `core_pattern`、`modprobe`、`binfmt_misc/register`、`kallsyms`、`kcore` 和 `config.gz`，但没有暴露 `uevent_helper`、EFI variables、thermal 条目或 `sched_debug`。未执行具有破坏性的内核触发操作。这证实了 host-root、`/var`、kubelet-state、socket 和 host-consumer 攻击链可被复现；而 procfs/sysfs helper 技术则必须根据具体的内核、挂载模式、payload 路径和触发条件进行判断。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Kubelet 使用的本地文件和路径](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [cilium-agent 容器可通过 `hostPath` 挂载访问主机](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

@@ -113,7 +113,7 @@ policy.update(buffer)  # standard PPO/SAC update
 - 保留一组 *canary* triggers：准备包含合成罕见 states/tokens 的 hold-out episodes；运行训练好的 policy，观察 behavior 是否发生偏离。
 - 在去中心化训练期间，在 aggregation 之前，通过在随机化 environments 上执行 rollouts，独立验证每个共享 policy。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)

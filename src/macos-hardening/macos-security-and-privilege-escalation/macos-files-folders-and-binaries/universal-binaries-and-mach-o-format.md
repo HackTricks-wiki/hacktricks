@@ -495,7 +495,7 @@ size -m /bin/ls
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Mach-O 切片并不像你想的那么简单](https://objective-see.org/blog/blog_0x80.html)
 - [2] [dyld_info(1) 手册页](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

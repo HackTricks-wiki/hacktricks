@@ -51,7 +51,7 @@ Sandboxed processes 仍然可以通过 **`open`** 请求启动应用。被启动
 1. 创建一个包含任意 Python commands 的 **`~$exploit.py`** 文件。
 2. 运行 `open --stdin='~$exploit.py' -a Python`。启动的 Python application 会通过 standard input 接收该文件中的 code，并且在受影响的版本中，由于 LaunchServices 在 `launchd` 下创建该进程，它会在 Word sandbox 之外运行。<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [绕过 Sandbox – macOS 上的 Microsoft Office](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [macOS 上的 Office Drama](https://objective-see.org/blog/blog_0x4B.html)

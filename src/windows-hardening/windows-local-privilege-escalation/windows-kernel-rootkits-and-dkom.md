@@ -87,7 +87,7 @@ Rootkit 可以将有文档记录的回调框架与 DKOM 和 hooks 结合使用�
 4. 对象/注册表/进程/映像回调、minifilter 实例，以及地址不属于正常枚举驱动的 hooks。
 5. 基于链表与基于扫描的进程、模块、回调和网络清单之间的差异。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Kaspersky Securelist - HoneyMyte 使用已签名的 Windows 内核 Rootkit 增强 CoolClient](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [LocalStranger README](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

@@ -56,7 +56,7 @@ openssl pkcs12 -in file.pfx -out out.pem
 
 证书透明度提供可公开审计的已颁发证书日志。<sup>[[6]](#references)</sup> 在经授权的资产发现过程中，使用 crt.sh 搜索域名。<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [OpenSSL 文档 - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [OpenSSL 文档 - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

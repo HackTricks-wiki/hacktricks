@@ -117,7 +117,7 @@ Distroless 镜像只包含应用程序及其运行时依赖；官方镜像不包
 
 你可以在 [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE) 中找到利用 RCE 漏洞获取脚本语言 **reverse shell** 并从内存执行二进制文件的**示例**。<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [DEF CON 31 - 探索 Linux 内存操纵以实现隐蔽与规避](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [使用 DDexec-ng 和内存中的 dlopen() 实现隐蔽入侵 - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

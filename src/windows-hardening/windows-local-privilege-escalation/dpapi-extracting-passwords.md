@@ -509,7 +509,7 @@ Console.WriteLine(Encoding.UTF8.GetString(clear));
 
 > 提示：其他加密文件（`*.mtt`、`*.mtp`、`*.mtc`、`*.ztc`）使用 DPAPI 加密，**未**使用熵（`16` 个零字节）。因此，获得 SYSTEM 权限后，可以直接使用 `ProtectedData.Unprotect` 解密。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Synacktiv – 你应该信任你的零信任吗？绕过 Zscaler 状态检查](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [DPAPI Secrets：DPAPI 中的安全分析与数据恢复](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

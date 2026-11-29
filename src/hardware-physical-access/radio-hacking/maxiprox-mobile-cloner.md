@@ -77,7 +77,7 @@
 | 无读取距离 | 电池或线缆位于天线*上方* | 重新布线，并让铁氧体环周围保持 2 cm 的间隙 |
 | 蜂鸣器仍然鸣响 | 开关接在正极线上，而非负极线上 | 将断路开关移至**负极**扬声器走线上，以切断该线路 |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [克隆克隆器——第 3 部分（TrustedSec）](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

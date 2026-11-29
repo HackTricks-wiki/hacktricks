@@ -251,7 +251,7 @@ if (n < 0)
 
 如果测试导致外设卡死，请通过外部控制器自动化测试：每次启动只运行一个独立用例，通过 SSH 连接、执行用例、保存原始请求/响应及时间信息，然后重启或断电重启，等待健康检查恢复后继续。之后可将组件移至由微控制器控制的测试夹具，以实现确定性重置、直接电源控制和更快速的 fuzzing。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Bus Pirate 文档 — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — I²C 总线规范和用户手册](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

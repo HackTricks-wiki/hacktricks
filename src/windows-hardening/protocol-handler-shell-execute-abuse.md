@@ -41,7 +41,7 @@
 ```
 - ZDI 描述的供应商修复将接受的目标限制为本地文件和 HTTP(S)。由于各系统上注册的攻击面有所不同，应根据需要扩展检测范围，涵盖其他已安装的协议处理程序。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 - [1] [CVE-2026-20841：Windows Notepad 中的任意代码执行](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

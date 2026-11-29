@@ -747,7 +747,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 ```
 在基于 BIOS 的系统上，扇区 0 中的 MBR 包含主引导代码和分区表。Microsoft 文档说明，`bootsect /mbr` 会更新代码，而不会更改该表。<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Volatility，我自己的 cheatsheet（第 1 部分）：Image Identification](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [查找 Kernel Debugger Block](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

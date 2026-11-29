@@ -247,7 +247,7 @@ Phantom squatting 是 **slopsquatting 的域名/URL 等价形式**。LLM 不再�
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [OWASP 机器学习十大漏洞](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF（安全 AI 框架）——风险](https://saif.google/secure-ai-framework/risks)

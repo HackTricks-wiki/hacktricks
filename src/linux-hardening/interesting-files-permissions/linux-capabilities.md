@@ -1689,7 +1689,7 @@ debugfs -R 'cat /etc/hostname' "/proc/${container_pid}/root/dev/ht-node-root"
 
 `capset()` 系统调用可以调整线程自身的 effective、permitted 和 inheritable sets，但新的 permitted set 不能包含现有 permitted set 之外的 capabilities，而对 inheritable set 的更新仍受内核约束。<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [AttackDefense (Pentester Academy) - Linux capabilities 权限提升实验](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Linux 权限提升](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

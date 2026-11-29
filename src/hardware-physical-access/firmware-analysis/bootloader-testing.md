@@ -201,7 +201,7 @@ data-size     = distance + 3 = 0x102fee27
 - 如果目标设备使用双槽/A/B 更新，请查看[固件分析概述](README.md)中的防回滚和槽位失同步技术，避免遗漏 Bootloader 本身之外、仅存在于更新程序中的信任缺口。
 - 如果用户空间提供 `fw_printenv/fw_setenv`，请确认 `/etc/fw_env.config` 与实际的环境变量存储位置一致。偏移配置错误可能导致你读写错误的 MTD 区域。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [固件安全测试方法论](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [发现 LogoFAIL：系统启动期间图像解析的危险](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

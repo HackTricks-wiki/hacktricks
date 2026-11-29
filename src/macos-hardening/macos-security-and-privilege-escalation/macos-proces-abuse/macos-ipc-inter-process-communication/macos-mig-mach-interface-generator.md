@@ -401,7 +401,7 @@ MIG 生成的代码还会调用 `kernel_debug`，以记录操作的进入和退�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [bootstrap_cmds — `migcom.tproj`（MIG 编译器本身）](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs`（MIG 子系统定义示例）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

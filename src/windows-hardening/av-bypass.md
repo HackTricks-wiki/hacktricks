@@ -1524,7 +1524,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - `create_memory_based_log` 遍历全局 `memory_generators` 函数指针表，并为每个已启用模块（Telegram、Discord、Steam、屏幕截图、文档、浏览器扩展等）启动一个线程。每个线程将结果写入共享缓冲区，并在约 45 秒的 join 等待窗口后报告其文件数量。
 - 完成后，所有内容都会使用静态链接的 `miniz` 库压缩为 `%TEMP%\\Log.zip`。随后 `ThreadPayload1` 休眠 15 秒，再通过 HTTP POST 将压缩包按 10 MB 分块流式发送至 `http://<C2>:6767/upload`，并伪造浏览器的 `multipart/form-data` boundary（`----WebKitFormBoundary***`）。每个分块都会附带 `User-Agent: upload`、`auth: <build_id>`，以及可选的 `w: <campaign_tag>`；最后一个分块还会附加 `complete: true`，以便 C2 知道重组已完成。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [高级规避技艺：精准模块踩踏](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)

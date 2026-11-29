@@ -99,7 +99,7 @@ __loader__.__init__.__globals__['sys'].modules['os'].environ['FLAG']
 
 近期的 CTF 和 pyjail research 展示了仅通过 attribute access 和 subclass enumeration 构建可靠 read chains 的方法。社区维护的 lists（例如 [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker)）收录了数百个 minimal gadgets，可以将 objects 逐步遍历到 `__globals__`、`sys.modules`，最终访问 sensitive data。<sup>[[2]](#references)</sup> 优先使用基于 **attribute/name 的 searches**，而不是依赖 raw subclass indexes，因为 `os._wrap_close`、`FileLoader`、`warnings.catch_warnings` 等对象的位置会随 Python 版本以及额外导入的 libraries 而变化。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Django cryptographic signing 文档](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – Python sandbox gadget wiki](https://github.com/jailctf/pyjailbreaker)

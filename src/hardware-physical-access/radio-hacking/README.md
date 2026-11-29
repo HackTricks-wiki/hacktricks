@@ -16,7 +16,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Great Scott Gadgets - 使用 HackRF 的软件定义无线电](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

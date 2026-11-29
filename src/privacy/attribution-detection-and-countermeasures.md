@@ -192,7 +192,7 @@ FATF 的红旗指标明确依赖上下文：异常模式、金额/频率、地�
 
 始终至少保留两个假设：攻击者运营的基础设施与被攻陷/共享的中间层；单一攻击者与 multi-tenant service；蓄意规避与合法的隐私/CDN 行为。解释不确定性的能力，是正确检测的一部分。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Google Cloud/Mandiant — 中国关联的间谍团伙使用 ORB 网络](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — 快速通量 DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

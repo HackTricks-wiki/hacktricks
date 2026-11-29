@@ -156,7 +156,7 @@ High-level flow：<sup>[[3]](#references)[[4]](#references)</sup>
 ```
 如果 Splunk 以过高权限运行，或者 `splunk` 用户可以访问危险脚本、可写的 service units 或不安全的 `sudo` 规则，那么这就会形成一条清晰的 **LPE** 链。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [滥用 Splunk Forwarders 实现 RCE 和 Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [警惕 TraitorWare：使用 Splunk 实现 Persistence](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

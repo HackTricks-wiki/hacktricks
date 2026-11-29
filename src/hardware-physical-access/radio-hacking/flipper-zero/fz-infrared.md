@@ -33,7 +33,7 @@ Flipper Zero 的通用遥控器模式会从其红外数据库中循环发送已�
 
 Flipper Zero 可以**捕获红外信号**。如果它能识别协议和命令，就会存储解码后的表示形式；否则，它可以存储原始时序数据，以便稍后重放。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [使用 Flipper Zero 红外端口控制电视](https://blog.flipperzero.one/infrared/)
 

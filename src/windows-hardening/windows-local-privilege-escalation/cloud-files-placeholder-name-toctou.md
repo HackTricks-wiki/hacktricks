@@ -34,7 +34,7 @@
 
 有关刻意扩大 Windows 路径查找竞争窗口的补充技术，请参阅 [通过对象管理器慢速路径利用内核竞争条件](kernel-race-condition-object-manager-slowdown.md)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Exodus Intelligence - Microsoft Windows Cloud Files Minifilter TOCTOU 权限提升](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - CfCreatePlaceholders 函数](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **禁用较少使用的功能** – Reader 的企业版“增强安全性”设置允许禁用 JavaScript、多媒体和 3D 渲染。
 5. **用户教育** – 社会工程（发票和简历诱饵）仍是最初的攻击途径；应教会员工将可疑附件转发给 IR。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [取证 CTF 现场指南](https://trailofbits.github.io/ctf/forensics/)
 - [2] [PDF 中的 MalDoc——通过将恶意 Word 文件嵌入 PDF 文件来绕过检测](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

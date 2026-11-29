@@ -164,7 +164,7 @@ sudo eslogger lookup | grep vmoption # Give FDA to the Terminal
 ```
 注意，在此示例中，Android Studio 会尝试加载 **`/Applications/Android Studio.app.vmoptions`**，该位置中 **`admin` 组中的任何用户都具有写入权限**。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [OpenJDK — `arguments.cpp` 中的 `_JAVA_OPTIONS` 解析](https://cr.openjdk.org/~never/bsd_headers/src/share/vm/runtime/arguments.cpp.html)
 - [2] [Oracle Java — `java.lang.instrument` 包规范](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html)

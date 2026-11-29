@@ -1021,7 +1021,7 @@ hashcat --example-hashes | grep -B1 -A2 "NTLM"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [深入了解 GoBruteforcer：AI 生成的服务器默认设置、弱密码和以加密货币为目标的活动](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
 - [2] [John the Ripper：`office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)

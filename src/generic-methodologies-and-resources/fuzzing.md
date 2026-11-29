@@ -504,7 +504,7 @@ campaign 结束后，重新运行已保存的队列语料库，即可生成 Go �
 
 从**同一个 package**运行命令，并使用相同的 `-fuzz` 目标，以便 gosentry 解析正确的缓存 campaign 状态。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [变异语法 fuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

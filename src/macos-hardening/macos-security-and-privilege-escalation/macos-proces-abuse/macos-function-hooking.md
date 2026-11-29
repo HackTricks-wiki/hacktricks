@@ -387,7 +387,7 @@ IMP fake_IMP = (IMP)custom_setPassword;
 real_setPassword = method_setImplementation(real_Method, fake_IMP);
 }
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Method Swizzling - NSHipster](https://nshipster.com/method-swizzling/)
 - [2] [facebook/fishhook: 一个简化 Mach-O binaries 中动态重新绑定 symbols 过程的 library](https://github.com/facebook/fishhook)

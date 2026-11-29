@@ -177,7 +177,7 @@ Privacy Pass 是应用程序功能，不是用户可以附加到任意账户上�
 - [ ] 恢复流程可以在不连接无关身份的情况下运行。
 - [ ] 日志、历史记录和临时共享服务都有关闭/保留规则。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Signal — 电话号码隐私和用户名](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

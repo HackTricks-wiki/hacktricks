@@ -125,7 +125,7 @@ RiskIQ 的 PassiveTotal 功能已迁移至 Microsoft Defender Threat Intelligenc
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) 提供在线子域名发现界面。<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

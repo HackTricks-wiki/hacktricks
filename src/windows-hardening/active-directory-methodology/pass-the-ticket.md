@@ -70,7 +70,7 @@ Metasploit 会先从提供的缓存中选择匹配的 service ticket。如果只
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [MITRE ATT&CK T1550.003 - Pass the Ticket](https://attack.mitre.org/techniques/T1550/003/)
 - [2] [Zer1t0 - `ticket_converter`](https://github.com/Zer1t0/ticket_converter)

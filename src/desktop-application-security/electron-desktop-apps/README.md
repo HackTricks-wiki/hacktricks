@@ -591,7 +591,7 @@ npm start
 
 现有书签此前使用的地址：[Electron 桌面应用](https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-web/electron-desktop-apps/index.html#rce-xss--contextisolation)。整个页面的路由会重定向到此处；历史片段不再维护。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Electron 应用中的 Phishing 和 credential harvesting](https://shabarkin.medium.com/unsafe-content-loading-electron-js-76296b6ac028)
 - [2] [Facebook Messenger Desktop App 任意文件读取](https://medium.com/@renwa/facebook-messenger-desktop-app-arbitrary-file-read-db2374550f6d)

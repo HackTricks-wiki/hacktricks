@@ -95,7 +95,7 @@ net use \\192.168.56.3\share /tcpport:12345
 - 检查 **EFSRPC / PetitPotam-style** triggers 等 coercion opportunities<sup>[[1]](#references)</sup>
 - 在可能的情况下强制启用 SMB signing；Synacktiv 特别指出，这会阻止其在 Windows 11 24H2 上执行 relay<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

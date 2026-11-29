@@ -124,7 +124,7 @@ attacker-controlled source
 
 有关 A2A agent card、任务流程及其攻击面，请查看 [A2A Protocol Security](AI-A2A-Protocol.md)。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [2026 年 OWASP Agentic Applications Top 10](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [《黑客攻击 AI Agent 指南》](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

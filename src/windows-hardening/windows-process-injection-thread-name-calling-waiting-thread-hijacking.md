@@ -44,7 +44,7 @@ WhisperHijack 展示了针对现有 native x64 进程的组合工作流。其 Wr
 
 没有使用 `NtWriteVirtualMemory` **并不**意味着没有对目标进程进行写入：`GetThreadDescription` 和 `RtlMoveMemory` 会在目标进程内部执行写入。<sup>[[1]](#references)[[3]](#references)</sup> 普通 user APC 的交付还取决于所选线程是否处理其 APC 队列；一次 `WrQueue` 快照和一次 alert 并不能保证 APC 会立即执行。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> 该示例避免了创建远程线程、挂起线程和直接替换上下文，但其 APC 和内存保护属性变更仍可被观察到。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Waiting Thread Hijacking](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

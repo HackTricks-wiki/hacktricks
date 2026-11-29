@@ -117,7 +117,7 @@ AshenStager 会创建伪装成 Windows 维护任务的 scheduled tasks，并通�
 - 追踪 **C2 重定向**：它们只会为完全匹配的 `User-Agent` 字符串返回 payload，否则会跳转到合法的新闻/健康域名。
 - 监控 **Rclone** 二进制文件是否出现在 IT 管理位置之外、是否出现新的 `rclone.conf` 文件，或是否有同步任务从 `C:\Users\Public` 等 staging 目录提取数据。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [与哈马斯有关联的 Ashen Lepus 使用全新 AshTag 恶意软件套件攻击中东外交机构](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [隐藏在标签之间：HTML smuggling 规避技术解析](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

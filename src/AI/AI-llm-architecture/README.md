@@ -109,7 +109,7 @@
 7.2.-fine-tuning-to-follow-instructions.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [从头构建大型语言模型 - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 

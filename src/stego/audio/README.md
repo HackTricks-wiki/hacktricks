@@ -101,7 +101,7 @@ DTMF 使用一个低频组中的频率和一个高频组中的频率来表示每
 - `dtmf-detect` 浏览器工具。<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`，一款离线音频文件解码器。<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Flagvent 2025（Medium）— 粉色、圣诞老人的愿望清单、圣诞节元数据、捕获的噪声](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

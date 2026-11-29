@@ -378,7 +378,7 @@ AWS SECRET
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [防止机密出现在公开仓库中（GitHub Blog，2024 年 2 月 29 日）](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – 查找、验证并分析 leaked 凭证](https://github.com/trufflesecurity/trufflehog)

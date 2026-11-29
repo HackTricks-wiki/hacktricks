@@ -332,7 +332,7 @@ docker cp himitsu_core:/var/work/safeLauncher .
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Sophos X-Ops – AuKill：用于禁用 EDR 的武器化易受攻击驱动程序（2023 年 3 月）](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – 通过修补 EtwEventWrite 实现隐蔽：检测与狩猎（2024 年 6 月）](https://redcanary.com/blog/etw-patching-detection)

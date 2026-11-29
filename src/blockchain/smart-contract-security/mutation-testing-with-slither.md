@@ -168,7 +168,7 @@ INFO:Slither-Mutate:[CR] Line 33: 'cmdsToExecute.last().value = _cmd.value' ==> 
 - 使用两阶段或按目标划分的测试，以控制运行时间。
 - 持续迭代，直到所有 mutant 都被杀死，或通过注释和理由说明其合理性。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [面向 agentic 时代的 mutation testing](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [使用 mutation testing 找出测试未能捕获的 bug（Trail of Bits）](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

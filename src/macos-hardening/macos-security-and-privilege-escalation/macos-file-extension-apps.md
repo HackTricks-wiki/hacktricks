@@ -209,7 +209,7 @@ open 'applescript://com.apple.scripteditor?action=new&script=display%20dialog%20
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Objective-See - 通过自定义 URL schemes 远程利用 Mac](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - 绕过 Gate：深入了解 macOS 上的 Gatekeeper 漏洞](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

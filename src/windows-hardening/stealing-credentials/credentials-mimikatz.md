@@ -235,7 +235,7 @@ mimikatz "dpapi::cloudapkd /context:<CONTEXT> /derivedkey:<DERIVED_KEY> /prt:<PR
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [The Hacker Tools – Mimikatz 模块](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB 和 Entra ID：认识全新的缓存流程](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

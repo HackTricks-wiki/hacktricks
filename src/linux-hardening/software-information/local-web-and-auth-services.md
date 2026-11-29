@@ -142,6 +142,6 @@ done
 
 只有当当前 API identity 可以检索某个存储的 secret，且另一个独立的高权限账户接受取回的凭据时，该 secret 才能用于本地权限提升。解密本地 blob 还需要文件读取权限、匹配且可用的 KMS key 和 algorithm，以及有效的 decrypt 权限。对于 [asymmetric KMS key](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html)，decrypt request 必须指定用于加密该 blob 的 algorithm。常规枚举时，主机自动化 inventory 应仅收集进程、监听器、配置路径和文件权限相关证据；不要请求或打印 secret 值或解密后的明文。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [VulnCheck - 永远不会拒绝登录的页面：CWP2Shell](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

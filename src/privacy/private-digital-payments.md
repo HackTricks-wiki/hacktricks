@@ -108,7 +108,7 @@ Capital One 和 Google 说明，虚拟卡号仍与底层账户绑定；EMVCo/Vis
 - [ ] 不涉及规避阈值、受禁止的交易对手方、钱骡、被盗凭证或第三方身份。
 - [ ] 必需的收据、审批、税务记录和恢复信息均已加密并实施访问控制。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [美国 CFPB — 关于收集、使用和变现消费者支付及其他个人财务数据的信息征询](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [欧洲中央银行 — 2024 年欧元区消费者支付态度研究（SPACE）](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

@@ -69,7 +69,7 @@ y_super = C(h_hat)
 
 图像 MLP 使特征组合变得异常直接。Transformer 则更难处理，因为 attention 必须将选定特征的激活汇集到同一残差流中；论文并未展示如何对分布外组合实现这一点。因此，关于操纵行为或拒绝方向、物理视觉系统或前沿模型的说法仍属假设。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Wilkinson and Anley — 关于通过超位置中的特征干扰实现可解释对抗攻击的初步研究 (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — 超位置中的可解释对抗攻击](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
