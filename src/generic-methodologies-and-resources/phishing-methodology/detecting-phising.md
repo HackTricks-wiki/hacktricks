@@ -46,7 +46,7 @@ Jy kan ook **skermskote** van die verdagte HTTP- en/of HTTPS-webblad kry om te s
 
 ### Gevorderde kontroles
 
-As jy ’n stap verder wil gaan, beveel ek aan dat jy **daardie verdagte domeine monitor en van tyd tot tyd na meer soek** (elke dag? Dit neem net ’n paar sekondes/minute). Jy moet ook die oop **poorte** van die verwante IP’s **nagaan en na `gophish`-instansies of soortgelyke nutsmiddels soek** (ja, aanvallers maak ook foute) en **die HTTP- en HTTPS-webblaaie van die verdagte domeine en subdomeine monitor** om te sien of hulle enige aanmeldvorm van die slagoffer se webblaaie gekopieer het.\
+As jy ’n stap verder wil gaan, beveel ek aan dat jy **daardie verdagte domeine monitor en van tyd tot tyd na meer soek** (elke dag? Dit neem net ’n paar sekondes/minute). Jy moet ook die oop **poorte** van die verwante IP’s **nagaan** en **na `gophish`-instansies of soortgelyke nutsmiddels soek** (ja, aanvallers maak ook foute) en **die HTTP- en HTTPS-webblaaie van die verdagte domeine en subdomeine monitor** om te sien of hulle enige aanmeldvorm van die slagoffer se webblaaie gekopieer het.\
 Om dit te **outomatiseer**, beveel ek aan dat jy ’n lys van die slagoffer se domeine se aanmeldvorms maak, die verdagte webblaaie deursoek en elke aanmeldvorm wat op die verdagte domeine gevind word, met elke aanmeldvorm van die slagoffer se domein vergelyk deur iets soos `ssdeep` te gebruik.\
 As jy die aanmeldvorms van die verdagte domeine opgespoor het, kan jy probeer om **gemorsbewyse te stuur** en **kyk of dit jou na die slagoffer se domein herlei**.
 
