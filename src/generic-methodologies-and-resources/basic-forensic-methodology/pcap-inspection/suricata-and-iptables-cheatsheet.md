@@ -189,7 +189,7 @@ source -> destination
 source <> destination  (both directions)
 ```
 
-#### <span class="translation-source-anchor" id="keywords"></span>关键字
+#### <span class="translation-source-anchor" id="关键词"></span><span class="translation-source-anchor" id="keywords"></span>关键字
 
 以下示例使用 Suricata 的规则关键字，包括元数据、IP、ICMP、有效负载和应用层选项；官方规则文档对这些类别及其语法进行了分类说明。<sup>[[6]](#references)[[9]](#references)</sup>
 
