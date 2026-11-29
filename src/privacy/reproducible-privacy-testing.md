@@ -9,9 +9,9 @@ Bir privacy kurulumu bağlandığında tamamlanmış olmaz. İddia edilen sını
 İdeal olarak ayrı sağlayıcılar/ağlar üzerinde üç rol kullanın:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Her testten önce şunları kaydedin:
@@ -51,7 +51,7 @@ Sahip olduğunuz endpoint'in URL'sini ayarlayın, ardından benzersiz ve zarars�
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Gerçekten tester tarafından kontrol edilen bir domain, authenticated TLS ve hassas olmayan bir path token kullanın. Şunlar için server log'unu inceleyin:
 
