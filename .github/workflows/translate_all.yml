@@ -109,7 +109,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 0fbaba670ffa0ddce151df3d8a43c03a61af4373
+  SHARED_TRANSLATOR_REF: eda303f9c0a589c8e2ecf84a489addcf7f795633
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -430,6 +430,9 @@ jobs:
           TRANSLATION_HEAD_SHA: ${{ inputs.translation_head_sha }}
         run: |
           set -euo pipefail
+          if [[ "$RETRY_ONLY" == true && "$PUBLISH_REVIEWED" != true ]]; then
+            git rev-parse "$BRANCH^{commit}" > "$RUNNER_TEMP/chapter-translation-base"
+          fi
           git checkout --detach "$SOURCE_REF"
           if [[ "$NAVIGATION_ONLY" == true ]]; then
             if [[ "$PUBLISH_REVIEWED" == true ]]; then
@@ -476,7 +479,7 @@ jobs:
           for batch in "${batches[@]}"; do
             options=()
             if [[ "$RETRY_ONLY" == true ]]; then
-              options+=(--chapters-only)
+              options+=(--chapters-only --defer-push)
             elif [[ "$batch" != "$last_batch" ]]; then
               options+=(--keep-removed)
             fi
@@ -738,6 +741,10 @@ jobs:
           set -euo pipefail
           python /tmp/translation_backlog.py list-rendered-chapters --language "$BRANCH" \
             --source-ref "$SOURCE_REF" --extra-env INPUT_FILES --published-bucket hacktricks-wiki > /tmp/requested-html.txt
+          if [[ "$PUBLISH_REVIEWED" != true ]]; then
+            base=$(cat "$RUNNER_TEMP/chapter-translation-base")
+            bash /tmp/push_branch_with_retry.sh "$BRANCH" --validated-base "$base"
+          fi
           python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
           paths=()
           incomplete=0
