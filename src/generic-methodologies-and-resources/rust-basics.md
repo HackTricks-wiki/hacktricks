@@ -371,9 +371,9 @@ fn main() {
 
 Rust podrazumevano pruža snažne garancije bezbednosti memorije, ali i dalje možete uneti kritične ranjivosti pomoću `unsafe` koda, problema sa zavisnostima ili logičkih grešaka. Ovaj kratki podsetnik obuhvata primitive koje ćete najčešće koristiti tokom ofanzivnih ili defanzivnih bezbednosnih pregleda Rust softvera. Za alate specifične za druge jezike pogledajte [Alati za pregled koda](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
 
-#### `unsafe` kod i bezbednost memorije
+#### unsafe kod i bezbednost memorije
 
-`unsafe` dozvoljava operacije čije bezbednosne uslove kompajler ne može da dokaže; **ne** isključuje uobičajene provere pozajmljivanja niti provere granica. Do korupcije memorije može doći kada `unsafe` operacija prekrši svoje uslove, uključujući i slučajeve unutar funkcije izložene kao bezbedan API.<sup>[[3]](#references)</sup>
+`unsafe` dozvoljava operacije čije bezbednosne uslove kompajler ne može da dokaže; **ne** isključuje uobičajene provere pozajmljivanja niti provere granica. Do korupcije memorije može doći kada unsafe operacija prekrši svoje uslove, uključujući i slučajeve unutar funkcije izložene kao bezbedan API.<sup>[[3]](#references)</sup>
 
 Prilikom pregleda izvornog koda pronađite neproverene operacije i pratite pokazivače i dužine pod kontrolom napadača od njihovih javnih pozivalaca:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
