@@ -207,7 +207,8 @@ function codeInterfaceMessages(language) {
     }
 
     // Syntax highlighting Configuration
-    hljs.configure({
+    const highlighter = window.hljs;
+    highlighter?.configure({
         tabReplace: '    ', // 4 spaces
         languages: [],      // Languages used for auto-detection
     });
@@ -226,9 +227,9 @@ function codeInterfaceMessages(language) {
 
         code_nodes
             .filter(function (node) {return !node.classList.contains("editable"); })
-            .forEach(function (block) { hljs.highlightBlock(block); });
+            .forEach(function (block) { highlighter?.highlightBlock(block); });
     } else {
-        code_nodes.forEach(function (block) { hljs.highlightBlock(block); });
+        code_nodes.forEach(function (block) { highlighter?.highlightBlock(block); });
     }
 
     // Adding the hljs class gives code blocks the color css
@@ -273,7 +274,7 @@ function codeInterfaceMessages(language) {
         });
     });
 
-    if (window.playground_copyable) {
+    if (window.playground_copyable && window.ClipboardJS) {
         Array.from(document.querySelectorAll('pre code')).forEach(function (block) {
             var pre_block = block.parentNode;
             if (!pre_block.classList.contains('playground')) {
@@ -316,7 +317,7 @@ function codeInterfaceMessages(language) {
             run_rust_code(pre_block);
         });
 
-        if (window.playground_copyable) {
+        if (window.playground_copyable && window.ClipboardJS) {
             var copyCodeClipboardButton = document.createElement('button');
             copyCodeClipboardButton.className = 'clip-button';
             copyCodeClipboardButton.innerHTML = '<i class="tooltiptext"></i>';
@@ -940,6 +941,7 @@ function codeInterfaceMessages(language) {
 })();
 
 (function clipboard() {
+    if (!window.ClipboardJS) return;
     const messages = codeInterfaceMessages(document.documentElement.lang);
     var clipButtons = document.querySelectorAll('.clip-button');
 
@@ -953,7 +955,7 @@ function codeInterfaceMessages(language) {
         elem.className = 'clip-button tooltipped';
     }
 
-    var clipboardSnippets = new ClipboardJS('.clip-button', {
+    var clipboardSnippets = new window.ClipboardJS('.clip-button', {
         text: function (trigger) {
             hideTooltip(trigger);
             let playground = trigger.closest("pre");

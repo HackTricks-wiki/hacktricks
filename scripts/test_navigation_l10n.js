@@ -209,11 +209,25 @@ test("code controls and clipboard feedback use the edition language", () => {
         on(event, handler) { handlers.set(event, handler); }
     }
     vm.runInNewContext(codeLabelsSource + source.slice(clipboardStart, clipboardEnd + "\n})();".length), {
-        document, ClipboardJS,
+        document, window: { ClipboardJS },
     });
     const trigger = { firstChild: {}, className: "clip-button" };
     handlers.get("success")({ trigger, clearSelection() {} });
     assert.equal(trigger.firstChild.innerText, "Copiado!");
     handlers.get("error")({ trigger });
     assert.equal(trigger.firstChild.innerText, "Não foi possível copiar");
+});
+
+test("missing optional code libraries do not stop the book script", () => {
+    const endOf = start => source.indexOf("\n})();", start) + "\n})();".length;
+    const clipboardStart = source.indexOf("(function clipboard() {");
+    const script = codeLabelsSource + source.slice(codeEnd, endOf(codeEnd)) +
+        source.slice(clipboardStart, endOf(clipboardStart));
+    const code = { parentElement: { classList: { contains: () => false } }, classList: new Set() };
+    const document = {
+        documentElement: { lang: "pt" },
+        querySelectorAll: selector => selector === "code" ? [code] : [],
+    };
+    vm.runInNewContext(script, { document, window: { playground_copyable: true } });
+    assert(code.classList.has("hljs"));
 });
