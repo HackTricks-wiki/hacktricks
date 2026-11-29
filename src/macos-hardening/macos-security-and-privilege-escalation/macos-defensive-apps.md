@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 यदि `systemextensionsctl list` में कोई sensor **`[activated enabled]`** दिखाता है, तो यह आमतौर पर सबसे तेज़ संकेत होता है कि extension वास्तव में live है। **macOS 15 Sequoia और बाद के संस्करणों** पर MDM विशिष्ट security extensions को UI से **non-removable** भी चिह्नित कर सकता है, इसलिए "System Settings से disable करें" अब सुरक्षित धारणा नहीं है। Internals के लिए [macOS System Extensions](mac-os-architecture/macos-system-extensions.md) देखें।
