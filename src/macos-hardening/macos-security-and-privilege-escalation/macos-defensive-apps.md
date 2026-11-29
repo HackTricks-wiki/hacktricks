@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 Αν το `systemextensionsctl list` εμφανίζει έναν αισθητήρα ως **`[activated enabled]`**, είναι συνήθως η ταχύτερη ένδειξη ότι το extension είναι όντως ενεργό. Στο **macOS 15 Sequoia και νεότερα**, το MDM μπορεί επίσης να oznaρίσει συγκεκριμένα security extensions ως **μη αφαιρούμενα από το UI**, επομένως η υπόθεση «απενεργοποίησέ το από το System Settings» δεν είναι πλέον ασφαλής. Για τα internals, δείτε το [macOS System Extensions](mac-os-architecture/macos-system-extensions.md).
