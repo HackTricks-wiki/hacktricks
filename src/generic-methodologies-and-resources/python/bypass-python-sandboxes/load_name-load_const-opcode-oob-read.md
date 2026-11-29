@@ -10,7 +10,7 @@ Operand `LOAD_NAME` ili `LOAD_CONST` može da čita izvan namerno skraćene `co_
 
 Preostali payload ponovo koristi tako pronađeno ime za izgradnju sandbox escape-a.<sup>[[1]](#references)</sup>
 
-### Overview <a href="#overview-1" id="overview-1"></a>
+### <span class="translation-source-anchor" id="overview"></span>Pregled <a href="#overview-1" id="overview-1"></a>
 
 Wrapper izazova je kratak i kompajlira jedan izraz pre njegovog evaluiranja:<sup>[[1]](#references)</sup>
 ```python

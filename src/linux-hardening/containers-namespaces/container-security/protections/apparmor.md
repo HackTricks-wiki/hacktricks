@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Pregled
 
 AppArmor je sistem **obavezne kontrole pristupa** koji primenjuje ograničenja pomoću profila za svaki program. Za razliku od tradicionalnih DAC provera, koje u velikoj meri zavise od vlasništva korisnika i grupa, AppArmor omogućava kernelu da sprovodi pravila vezana za sam proces. U kontejnerskim okruženjima to je važno jer radno opterećenje može imati dovoljno tradicionalnih privilegija da pokuša neku radnju, a ipak biti odbijeno zato što njegov AppArmor profil ne dozvoljava odgovarajuću putanju, montiranje, mrežno ponašanje ili korišćenje capability-ja.
 

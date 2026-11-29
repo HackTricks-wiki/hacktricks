@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Pregled
 
 SELinux je **Mandatory Access Control zasnovan na oznakama**. Svaki relevantan proces i objekat može imati bezbednosni kontekst, a policy određuje koji domain-i mogu da komuniciraju sa kojim type-ovima i na koji način. U containerized okruženjima to obično znači da runtime pokreće container proces u okviru ograničenog container domain-a i označava sadržaj container-a odgovarajućim type-ovima. Ako policy ispravno funkcioniše, proces može da čita i upisuje ono što se očekuje da njegova oznaka dodiruje, dok mu je pristup drugom sadržaju host-a onemogućen, čak i ako taj sadržaj postane vidljiv kroz mount.
 

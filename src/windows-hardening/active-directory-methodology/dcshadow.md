@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>Osnovne informacije
 
 Registruje **novi Domain Controller** u AD-u i koristi ga za **pushovanje atributa** (SIDHistory, SPN-ovi...) na navedene objekte, a da pri tome ne ostavlja nikakve **logove** o izvršenim **izmenama**. Potrebne su vam **DA** privilegije i morate se nalaziti unutar **root domena**.\
 Imajte na umu da će se, ako koristite pogrešne podatke, pojaviti prilično ružni logovi.<sup>[[2]](#references)</sup>
