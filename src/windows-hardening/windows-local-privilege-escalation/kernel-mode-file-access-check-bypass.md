@@ -112,4 +112,5 @@ Microsoft 于 2025 年 12 月发布的更新修复了所演示的攻击链。逆
 - [3] [Exodus Intelligence - 从 Virtual Share 到 Physical Shell：利用 Windows 不一致的访问控制实现 LPE](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - 对象句柄](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - CreateProcessAsUserW 函数](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

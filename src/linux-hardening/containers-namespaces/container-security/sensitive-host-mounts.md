@@ -415,4 +415,5 @@ find /sys -maxdepth 4 -writable 2>/dev/null | head -n 50
 
 - [1] [Kubelet 使用的本地文件和路径](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [cilium-agent 容器可通过 `hostPath` 挂载访问主机](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

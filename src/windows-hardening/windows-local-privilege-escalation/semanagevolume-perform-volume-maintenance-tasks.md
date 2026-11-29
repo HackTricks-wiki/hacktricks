@@ -92,4 +92,5 @@ class R {
 - [2] [0xdf – HTB: Certificate（使用 SeManageVolumePrivilege 读取 CA 密钥 → Golden Certificate）](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` 物理磁盘和卷](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - 加密 API：下一代和 DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

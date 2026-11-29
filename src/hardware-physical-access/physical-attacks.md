@@ -261,4 +261,5 @@ Release                 →  wait 2 s
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [将已 Root 的 Android 手机变成 NFC 身份验证器和 PC 自动化工具](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

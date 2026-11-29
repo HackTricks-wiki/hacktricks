@@ -219,4 +219,5 @@ data-size     = distance + 3 = 0x102fee27
 - [14] [如何管理 Secure Boot 变更对应的 Windows Boot Manager 撤销项](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [U-Boot 补丁：读取外部数据前限制其大小](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [隐藏的 FIT 优势：绕过 U-Boot SPL 中的签名验证](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -129,4 +129,5 @@ Container FIM 经常无法监测到真实的写入路径。对于 Docker `overla
 - [9] [Wazuh FIM advanced settings](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [io_uring Rootkit Bypasses Linux Security Tools（ARMO）](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Filename access：covering synchronous, asynchronous, mapped, and truncation paths（Tetragon）](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

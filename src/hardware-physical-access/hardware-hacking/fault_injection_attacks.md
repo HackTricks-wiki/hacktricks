@@ -10,4 +10,5 @@
 
 - [1] [Hayashi 等 - 基于有意电磁干扰的非侵入式无触发故障注入方法](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [ChipWhisperer 文档 - 采集硬件概览与比较](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

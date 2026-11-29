@@ -54,4 +54,5 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 - [2] [Synacktiv - Danfoss System-Managers SM800 和 SC255 中的身份验证绕过](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
 - [3] [Claroty Team82 - 冻结控制器，解冻食品：发现 Danfoss 制冷控制器中的漏洞](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
 - [4] [Pen Test Partners - 不需要国家级攻击者也能让冰箱升温](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
+
 {{#include ../banners/hacktricks-training.md}}

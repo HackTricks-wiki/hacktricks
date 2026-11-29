@@ -37,4 +37,5 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 - [1] [MacRumors - Apple 开始过渡到随机序列号](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - 查找 Mac 机型名称和序列号](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - 解读 Apple 序列号背后的含义](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -57,4 +57,5 @@ End Function
 - [4] [在 VBScript 中读取和写入二进制文件 (Stack Overflow)](https://stackoverflow.com/questions/6060529/read-and-write-binary-file-in-vbscript/6087783)
 - [5] [CreateTextFile 方法 (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/createtextfile-method)
 - [6] [TextStream 对象 (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/textstream-object)
+
 {{#include ../../../banners/hacktricks-training.md}}

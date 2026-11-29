@@ -318,4 +318,5 @@ uac-user-account-control.md
 - [5] [NetSPI – 绕过 PowerShell Execution Policy 的 15 种方法](https://blog.netspi.com/15-ways-to-bypass-the-powershell-execution-policy/)
 - [6] [如何解密 EFS 文件](https://github.com/gentilkiwi/mimikatz/wiki/howto-~-decrypt-EFS-files)
 - [7] [Microsoft - ms-DS-GroupMSAMembership 属性](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
+
 {{#include ../../banners/hacktricks-training.md}}

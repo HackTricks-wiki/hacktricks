@@ -122,4 +122,5 @@ Microsoft 的 Threat Modeling Tool 是一款可免费下载、用于 software de
 - [8] [PASTA Threat Modeling：七个阶段详解](https://versprite.com/cybersecurity-listings/devsecops/pasta-threat-modeling/)
 - [9] [Trike v1 方法文档](https://trike.sourceforge.net/papers/Trike_v1_Methodology_Document-draft.pdf)
 - [10] [Threat Modeling：可用方法总结](https://www.sei.cmu.edu/documents/569/2018_019_001_524597.pdf)
+
 {{#include ../banners/hacktricks-training.md}}

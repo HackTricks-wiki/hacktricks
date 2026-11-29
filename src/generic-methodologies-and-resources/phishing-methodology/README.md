@@ -716,4 +716,5 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [爱情？其实是骗局：假约会应用被用作诱饵，参与针对巴基斯坦的间谍软件行动](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoC 与样本](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [揭露 AdFection：Discover-Tech 如何将定向广告变成零点击雇佣间谍软件的投放渠道](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

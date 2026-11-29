@@ -135,4 +135,5 @@ attacker-controlled source
 - [7] [让 Jev 担任评判：伪造的策略如何操控 Jev](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [零权限操控：我们能信任由大型多模态模型驱动的 GUI Agent 吗？](https://arxiv.org/html/2601.12349v1)
 - [9] [当 AI 助手成为黑客攻击链的一环 | 豆包手机安全分析](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

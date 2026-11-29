@@ -48,4 +48,5 @@ VBA UserForms 可以将数据存储在文本框等控件中。由于窗体、框
 - [5] [Document.Open 事件（Word）（Microsoft Learn）](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn - 集合、控件和对象（Microsoft Forms）](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn - `GetObject` 函数](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

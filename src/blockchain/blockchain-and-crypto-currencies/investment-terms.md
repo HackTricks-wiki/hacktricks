@@ -71,4 +71,5 @@
 - [2] [CFTC - 期货市场基础知识](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC - 了解虚拟货币交易的风险](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [CFTC 术语表 - 期权、权利金与行权](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

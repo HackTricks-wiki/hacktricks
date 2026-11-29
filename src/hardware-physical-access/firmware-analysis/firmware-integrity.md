@@ -141,4 +141,5 @@ RE 过程中的危险信号：
 - [3] [固件分析工具包](https://github.com/attify/firmware-analysis-toolkit)
 - [4] [Metasploit - 如何使用 `msfvenom`](https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html)
 - [5] [我们如何以及为何入侵 Cypherock 硬件钱包：完整经过](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

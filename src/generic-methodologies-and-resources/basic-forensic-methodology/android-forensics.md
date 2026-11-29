@@ -71,4 +71,5 @@ LiME 也可以改为写入设备存储，使用 `path=/sdcard/ram.lime`，但这
 - [4] [Android Developers - Android 12 ADB 备份限制](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions)
 - [5] [504ensicsLabs - Linux 内存提取器 (LiME)](https://github.com/504ensicsLabs/LiME)
 - [6] [Android 备份提取器](https://sourceforge.net/projects/adbextractor/)
+
 {{#include ../../banners/hacktricks-training.md}}

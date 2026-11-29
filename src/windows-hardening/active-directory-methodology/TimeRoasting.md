@@ -49,4 +49,5 @@ netexec smb <dc_fqdn> -u IT-COMPUTER3$ -p 'RecoveredPass' -k
 - [3] [SecuraBV/Timeroast](https://github.com/SecuraBV/Timeroast)
 - [4] [NetExec — `timeroast` 模块源代码](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/timeroast.py)
 - [5] [Hashcat mode 31300 – MS-SNTP](https://hashcat.net/wiki/doku.php?id=example_hashes)
+
 {{#include ../../banners/hacktricks-training.md}}

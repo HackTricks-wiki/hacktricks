@@ -160,4 +160,5 @@ AI CLI 经常充当 MCP 客户端，以使用额外工具：<sup>[[1]](#referenc
 - [5] [OpenAI Codex CLI 漏洞：命令注入](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Miasma 活动揭示了哪些新的供应链威胁模型及开发者凭证地下市场信息](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator：恶意 npm 包、LLM 与 MCP 拦截](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

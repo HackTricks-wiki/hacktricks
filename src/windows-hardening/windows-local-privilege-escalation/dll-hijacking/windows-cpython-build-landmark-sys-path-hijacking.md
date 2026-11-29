@@ -90,4 +90,5 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 - [2] [CPython issue #151544 - 无需修改 install directory 即可启用 in-tree search paths](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - 移除 `VPATH/Modules/Setup.local` fallback](https://github.com/python/cpython/pull/151545)
 - [4] [Python documentation - `site` path configuration files](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

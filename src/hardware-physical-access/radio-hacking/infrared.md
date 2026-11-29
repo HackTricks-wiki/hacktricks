@@ -140,4 +140,5 @@ flipper-zero/fz-infrared.md
 - [3] [aIR-Jumper：通过安全摄像头和红外线 (IR) 进行隐蔽的气隙数据窃取/渗入 (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Flipper Zero 博客 - 固件 1.0 发布](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - 用法和协议文档](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

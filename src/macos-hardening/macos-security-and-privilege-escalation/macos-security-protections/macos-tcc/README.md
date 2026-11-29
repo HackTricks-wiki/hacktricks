@@ -820,4 +820,5 @@ macos-tcc-bypasses/
 - [9] [Camera entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
 - [10] [Apple 设备的隐私偏好策略控制设备管理负载设置](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
 - [11] [剖析一次 macOS 入侵：从诱饵到失陷](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

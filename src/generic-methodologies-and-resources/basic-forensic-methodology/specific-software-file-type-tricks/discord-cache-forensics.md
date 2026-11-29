@@ -97,4 +97,5 @@ CLI 定义了以下选项和输出名称：<sup>[[2]](#references)</sup>
 - [5] [磁盘缓存](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [将 Discord 用作 C2 以及留下的缓存证据](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord Webhooks – 执行 Webhook](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

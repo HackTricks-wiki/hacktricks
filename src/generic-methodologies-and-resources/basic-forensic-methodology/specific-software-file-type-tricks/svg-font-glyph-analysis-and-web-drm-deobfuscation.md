@@ -284,4 +284,5 @@ curl 'https://read.amazon.com/renderer/render' \
 - [4] [scikit-image – 结构相似性指数（SSIM）](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity)
 - [5] [SVG 1.1 – Fill 属性](https://www.w3.org/TR/SVG11/painting.html#FillRuleProperty)
 - [6] [resvg – SVG 渲染库](https://github.com/linebender/resvg)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -39,4 +39,5 @@ sudo fs_usage -w -f filesystem "$PID" | rg -i 'update|latest|\.ya?ml|\.zip|\.dmg
 
 - [1] [Doyensec ElectronSafeUpdater 参考实现](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater：设计安全的 Electron 自动更新机制](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

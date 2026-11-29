@@ -209,4 +209,5 @@ KRB5CCNAME=DC1$@DOMAIN.TLD_krbtgt@DOMAIN.TLD.ccache \
 - [8] [Praetorian – Active Directory 中的 Unconstrained Delegation](https://www.praetorian.com/blog/unconstrained-delegation-active-directory/)
 - [9] [Microsoft Learn – Protected Users 安全组](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
 - [10] [ired.team – 通过 DC print server 和 Kerberos delegation 入侵域](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-dc-print-server-and-kerberos-delegation)
+
 {{#include ../../banners/hacktricks-training.md}}

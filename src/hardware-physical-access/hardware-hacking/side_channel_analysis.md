@@ -125,4 +125,5 @@ CPA 是标准基线。当 leak 呈非线性或 traces 对齐不佳时，模板�
 - [15] [USENIX Security — 针对打印机的声学侧信道攻击](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [利用 DRAM 监测温度](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [跟踪指令：使用 ETM、ITM 和 TPIU 进行 ARM 实时跟踪](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

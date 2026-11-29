@@ -253,4 +253,5 @@ ntlmrelayx.py -t winrms://srv01.domain.local --no-smb-server -smb2support
 - [1] [Microsoft：JEA 安全注意事项](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)
 - [3] [Microsoft：通过 WinRM 将 PowerShell 连接到远程服务器时出现错误 `0x80090322`](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -1718,4 +1718,5 @@ debugfs -R 'cat /etc/hostname' "/proc/${container_pid}/root/dev/ht-node-root"
 - [25] [setcap(8) - Linux 手册页](https://man7.org/linux/man-pages/man8/setcap.8.html)
 - [26] [capsh(1) - Linux 手册页](https://man7.org/linux/man-pages/man1/capsh.1.html)
 - [27] [ioctl_iflags(2) - Linux 手册页](https://man7.org/linux/man-pages/man2/ioctl_iflags.2.html)
+
 {{#include ../../banners/hacktricks-training.md}}

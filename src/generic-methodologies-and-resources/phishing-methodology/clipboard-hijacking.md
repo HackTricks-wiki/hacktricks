@@ -306,4 +306,5 @@ Red Canary 最近的遥测数据显示，稳定的指标**并非某条确切命�
 - [6] [Red Canary – 情报洞察：2026 年 2 月](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – 情报洞察：2026 年 6 月](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – 从星标到点赞：虚假声誉如何助长加密货币剪贴板劫持程序](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

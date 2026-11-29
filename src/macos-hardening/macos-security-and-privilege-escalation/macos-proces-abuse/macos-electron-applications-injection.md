@@ -510,4 +510,5 @@ Loki 旨在通过将 Electron 应用的 JavaScript 文件替换为 Loki Command 
 - [8] [HackerOne 报告 #1274695 - 滥用 Electron 调试功能下载任意文件](https://hackerone.com/reports/1274695)
 - [9] [Cookie 窃取：使用 Chromium 的远程调试端口转储 Cookie - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [使用 Chromium 的远程调试器排查 Cookie 转储失败问题 - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

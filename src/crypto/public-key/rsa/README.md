@@ -166,5 +166,6 @@ bignumLimbs[numLimbs - 1] |= 0x80000000;
 - [1] [Trail of Bits - 使用多项式分解“短袖”RSA 密钥](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [badkeys 独立工具](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

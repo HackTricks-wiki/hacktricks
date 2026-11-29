@@ -105,4 +105,5 @@ MITRE 数字资产支付技术中的对抗性行动（AADAPT）框架对针对�
 
 - [1] [数字资产网络威胁框架 AADAPT(TM)（MITRE）](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [将 MITRE AADAPT 框架用作 Red Team 路线图（Bishop Fox）](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

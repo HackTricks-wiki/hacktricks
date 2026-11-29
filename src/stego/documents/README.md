@@ -62,4 +62,5 @@ Office Open XML 文件（`.docx`、`.xlsx` 和 `.pptx`）使用 Open Packaging C
 - [4] [ECMA-376 - Office Open XML 文件格式](https://ecma-international.org/publications-and-standards/standards/ecma-376/)
 - [5] [Microsoft Open Specifications - Compound File Binary 文件格式简介](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb/50708a61-81d9-49c8-ab9c-43c98a795242)
 - [6] [Microsoft Open Specifications - RTF 规范参考](https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxrtfcp/85c0b884-a960-4d1a-874e-53eeee527ca6)
+
 {{#include ../../banners/hacktricks-training.md}}

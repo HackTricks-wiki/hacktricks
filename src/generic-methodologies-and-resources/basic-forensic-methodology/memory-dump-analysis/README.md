@@ -38,4 +38,5 @@
 - [2] [Volatility 使用方法](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Minidump 文件](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [在 Visual Studio 调试器中使用转储文件](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

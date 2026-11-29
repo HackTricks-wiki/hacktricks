@@ -125,4 +125,5 @@ owner = newOwner;
 - [5] [ERC-4337：使用 Alt Mempool 的账户抽象](https://eips.ethereum.org/EIPS/eip-4337)
 - [6] [ERC-7562：账户抽象验证范围规则](https://eips.ethereum.org/EIPS/eip-7562)
 - [7] [EIP-7702：为 EOA 设置代码](https://eips.ethereum.org/EIPS/eip-7702)
+
 {{#include ../../banners/hacktricks-training.md}}

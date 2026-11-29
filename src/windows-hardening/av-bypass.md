@@ -1583,4 +1583,5 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [tprtdll-Injection 概述与导出清单](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Trusted-twin 自注入 PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Trusted-twin 跨进程注入 PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+
 {{#include ../banners/hacktricks-training.md}}

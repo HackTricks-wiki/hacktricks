@@ -163,4 +163,5 @@ Patrik Hudak 最初的[钓鱼域名搜寻文章](https://0xpatrik.com/phishing-d
 - [14] [Ryan Sears – CertStream 介绍](https://medium.com/cali-dog-security/introducing-certstream-3fc13bb98067)
 - [15] [x0rz – Phishing Catcher](https://github.com/x0rz/phishing_catcher)
 - [16] [Devansh Batham – FavFreak](https://github.com/devanshbatham/FavFreak)
+
 {{#include ../../banners/hacktricks-training.md}}

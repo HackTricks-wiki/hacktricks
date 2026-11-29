@@ -232,4 +232,5 @@ Microsoft 引入了分三个阶段的推行计划（兼容性 → 审计 → 强
 - [5] [什么是 SSL/TLS 客户端身份验证？其工作原理是什么？](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
+
 {{#include ../../banners/hacktricks-training.md}}

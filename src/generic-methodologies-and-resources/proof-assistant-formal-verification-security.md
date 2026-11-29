@@ -66,4 +66,5 @@ rg -n 'native_decide|decide\s+\+native|bv_decide|sorry|axiom' .
 - [2] [修复 `String.Pos.Raw.extract` 模型/运行时不匹配 - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Lean 语言参考：验证 Lean 证明](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [一份“证明”费马大定理的证明，恰好能写在页边空白处](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

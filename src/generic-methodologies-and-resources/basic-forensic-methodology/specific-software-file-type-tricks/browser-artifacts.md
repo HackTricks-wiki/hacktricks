@@ -166,4 +166,5 @@ Opera 的数据存储在 `/Users/$USER/Library/Application Support/com.operasoft
 - [1] [Web 浏览器取证：Web 浏览器取证分析指南](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS 事件响应 | 第 3 部分：系统操控](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [OS X 事件响应：Jaron Bradley 著脚本编写与分析](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

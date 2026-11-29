@@ -105,4 +105,5 @@ print(puny)  # xn--ypal-9nd08d.com
 - [4] [dnstwist – 域名变体生成引擎](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – 域名拼写错误和变体生成器](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890：面向应用的国际化域名（IDNA）：定义和文档框架](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

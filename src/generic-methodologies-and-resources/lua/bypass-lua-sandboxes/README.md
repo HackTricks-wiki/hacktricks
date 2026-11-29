@@ -116,4 +116,5 @@ local foo = mylib()
 - [4] [利用 Lua 5.1 bytecode（包含 verifier bypasses/notes 的 gist）](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Lua 5.1 Reference Manual](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Lua 5.2 Reference Manual](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

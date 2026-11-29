@@ -19,4 +19,5 @@ CVE-2025-6019 是 `libblockdev` 中的一条提权路径，通过 `udisks2` 使�
 - [1] [SUSE CVE-2025-6018 安全公告](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [SUSE pam-config 安全更新](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)
 - [3] [SUSE CVE-2025-6019 安全公告](https://www.suse.com/security/cve/CVE-2025-6019.html)
+
 {{#include ../../banners/hacktricks-training.md}}

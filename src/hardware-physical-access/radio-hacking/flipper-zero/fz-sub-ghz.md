@@ -107,4 +107,5 @@ Add Manually 菜单提供 Flipper Zero 文档中列出的协议预设。<sup>[[4
 - [4] [Flipper Zero - 添加手动创建的遥控器](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - 支持的 Sub-GHz 厂商](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - 各地区 Sub-GHz 频率](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

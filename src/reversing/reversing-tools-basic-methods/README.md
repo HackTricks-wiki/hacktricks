@@ -768,4 +768,5 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [26] [gore 密钥恢复实现](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
 - [27] [gore 加密数据块格式](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [gore 命令与恢复实现](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

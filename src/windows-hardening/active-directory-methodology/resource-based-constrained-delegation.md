@@ -420,4 +420,5 @@ adws-enumeration.md
 - [20] [Impacket PR #2324 -《使用 U2U 的 S4U2Proxy》](https://github.com/fortra/impacket/pull/2324)
 - [21] [Microsoft MS-SFU -《使用 ServicesAllowedToSendForwardedTicketsTo》](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sfu/6d76bf10-3c48-4e14-9992-df1bd456455e)
 - [22] [Microsoft Learn -《启用 Kerberos 事件日志记录》](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-kerberos-event-logging)
+
 {{#include ../../banners/hacktricks-training.md}}

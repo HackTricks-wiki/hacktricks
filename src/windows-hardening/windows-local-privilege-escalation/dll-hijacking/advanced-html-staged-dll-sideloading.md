@@ -126,4 +126,5 @@ AshenStager 会创建伪装成 Windows 维护任务的 scheduled tasks，并通�
 - [5] [Hive Ransomware 部署新型 IPfuscation 技术以规避检测](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [可能从非系统位置进行 System DLL Sideloading](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [为电子邮件威胁添加隐藏文本填充](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

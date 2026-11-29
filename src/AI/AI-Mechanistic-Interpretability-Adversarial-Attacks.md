@@ -73,4 +73,5 @@ y_super = C(h_hat)
 
 - [1] [Wilkinson and Anley — 关于通过超位置中的特征干扰实现可解释对抗攻击的初步研究 (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — 超位置中的可解释对抗攻击](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

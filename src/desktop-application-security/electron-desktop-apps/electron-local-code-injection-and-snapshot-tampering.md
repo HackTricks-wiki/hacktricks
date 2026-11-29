@@ -165,4 +165,5 @@ Array.isArray = function() {
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium：禁用未签名代码的加载（CIG）](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
 - [10] [Chrome 安全常见问题：物理本地攻击不在范围内](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+
 {{#include ../../banners/hacktricks-training.md}}

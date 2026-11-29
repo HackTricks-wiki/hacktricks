@@ -109,4 +109,5 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 - [5] [VoidStar Security — 扩展 Scapy 以进行硬件逆向工程](https://voidstarsec.com/blog/scapy-spi-reconstruction)
 - [6] [spidump — SPI/QSPI 轨迹捕获与重建](https://github.com/wrongbaud/spidump)
 - [7] [适用于 Saleae Logic/KingstVIS 的 QSPI 分析器](https://github.com/AddioElectronics/QSPI-Analyzer)
+
 {{#include ../../banners/hacktricks-training.md}}

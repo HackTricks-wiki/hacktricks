@@ -332,4 +332,5 @@ debug.debug()
 - [15] [ssh_config(5) – OpenBSD 手册页](https://man.openbsd.org/ssh_config)
 - [16] [Lua 5.4 参考手册](https://www.lua.org/manual/5.4/manual.html)
 - [17] [GTFOArgs：参数注入利用向量列表](https://gtfoargs.github.io/)
+
 {{#include ../../banners/hacktricks-training.md}}

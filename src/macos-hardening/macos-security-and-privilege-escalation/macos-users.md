@@ -37,4 +37,5 @@ macOS 还支持来自外部提供商的应用程序账户。`accountsd` 守护�
 
 - [1] [Apple Developer — 账户设备管理负载](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD 权限与所有权：管理账户和 root 账户](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

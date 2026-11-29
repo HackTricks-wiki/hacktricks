@@ -358,4 +358,5 @@ krbrelayx.py -t TARGET.DOMAIN.LOCAL -smb2support
 - [5] [NTLM Reflection 已死，NTLM Reflection 万岁！](https://www.synacktiv.com/en/publications/ntlm-reflection-is-dead-long-live-ntlm-reflection-an-in-depth-analysis-of-cve-2025)
 - [6] [MSRC – CVE-2025-33073](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-33073)
 - [7] [破解 NTLMv2 哈希 – 801Labs (Internet Archive)](https://web.archive.org/web/20211206031936/http://www.801labs.org/research-portal/post/cracking-an-ntlmv2-hash/)
+
 {{#include ../../banners/hacktricks-training.md}}

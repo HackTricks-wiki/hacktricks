@@ -182,4 +182,5 @@ Elixir、Mix、Phoenix 以及许多 Elixir release 最终都会启动 Erlang VM�
 - [10] [Ruby 文档 - Ruby 命令行选项](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [`erl` 命令和环境变量](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Elixir releases 和 VM 环境选项](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

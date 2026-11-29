@@ -36,4 +36,5 @@ Flipper Zero 可以**捕获红外信号**。如果它能识别协议和命令，
 ## References
 
 - [1] [使用 Flipper Zero 红外端口控制电视](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -195,4 +195,5 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 - [16] [Elasticsearch API：创建或更新 Logstash Pipeline](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash API：获取 Pipelines 的设置](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash API：获取 Pipelines 的统计信息](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

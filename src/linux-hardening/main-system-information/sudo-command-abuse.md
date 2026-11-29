@@ -321,4 +321,5 @@ root-sudo 下载 helper 如果构造类似 `curl <caller input> -o <fixed output
 - [26] [PKGBUILD(5) 安装脚本 — Arch 手册页](https://man.archlinux.org/man/core/pacman/PKGBUILD.5.en)
 - [27] [Volexity — VerdantBamboo：防火墙中的又一个 BRICKSTORM](https://www.volexity.com/blog/2026/06/04/verdantbamboo-just-another-brickstorm-in-the-firewall/)
 - [28] [GNU Coreutils — `tee`：将输出重定向到多个文件或进程](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

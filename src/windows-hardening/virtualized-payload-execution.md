@@ -99,4 +99,5 @@ Virtualization 会带来 interpretation overhead，增加 toolchain 和 ABI 的�
 - [2] [Fox-IT：EDR 时代的 Red Teaming——通过 Malware Virtualisation 实现 Evasion](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian：Centurion——自带执行环境](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian：进入 WasmForge：将 Sliver 编译为 WebAssembly](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

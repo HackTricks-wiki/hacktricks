@@ -145,4 +145,5 @@ ad ntqsi off
 
 - [1] [KernelFlirt 仓库和主要文档](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt 控制台参考](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

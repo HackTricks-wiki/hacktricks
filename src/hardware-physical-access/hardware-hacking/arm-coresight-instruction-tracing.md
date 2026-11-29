@@ -54,4 +54,5 @@ SWO 速率为 `HCLK / (TPIU_ACPR + 1)`。使用 16 MHz HCLK 和 `ACPR=3` 时，�
 
 - [1] [遵循指令：使用 ETM、ITM 和 TPIU 进行 ARM 实时跟踪](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples：STM32F4 OpenOCD ETM/TPIU 配置](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

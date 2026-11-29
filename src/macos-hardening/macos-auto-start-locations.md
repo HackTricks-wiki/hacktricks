@@ -2715,4 +2715,5 @@ macOS 26 上的只读观察：`/Library/DirectoryServices/PlugIns` 和 `/usr/lib
 - [58] [PEP 829 — 包启动配置文件](https://peps.python.org/pep-0829/)
 - [59] [Python 3.15 `site` 文档——启动入口](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 和 `.start` 文件](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

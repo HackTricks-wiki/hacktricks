@@ -99,4 +99,5 @@ Rootkit 可以将有文档记录的回调框架与 DKOM 和 hooks 结合使用�
 - [8] [LocalStranger PE 映射](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [LocalStranger 内核和系统调用上下文](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [LocalStranger 虚拟内存 IOCTL wrapper](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

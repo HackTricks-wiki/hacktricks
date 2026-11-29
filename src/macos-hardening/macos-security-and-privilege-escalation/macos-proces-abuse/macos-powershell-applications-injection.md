@@ -78,4 +78,5 @@ macos-.net-applications-injection.md
 - [3] [about_PSModulePath 和 module auto-loading](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [4] [.NET debugging 和 profiling 配置设置（CORECLR_/DOTNET_ profiler 变量）](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [about_Execution_Policies（PSExecutionPolicyPreference）](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
 {{#include ../../../banners/hacktricks-training.md}}

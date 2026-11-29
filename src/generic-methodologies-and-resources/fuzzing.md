@@ -535,4 +535,5 @@ campaign 结束后，重新运行已保存的队列语料库，即可生成 Go �
 - [27] [通过快照捕获 CVE-2026-9539](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
 - [29] [Project Zero - Fuzzer 对决 AI：比较 Fuzzilli 和 BigSleep 在 JavaScript 引擎上的表现](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+
 {{#include ../banners/hacktricks-training.md}}

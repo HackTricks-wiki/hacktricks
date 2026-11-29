@@ -213,4 +213,5 @@ DB 可移植性说明（如果你实现自己的 indexer）：<sup>[[1]](#refere
 - [7] [XNU mach-o/loader.h](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h)
 - [8] [SQLite 数据类型](https://sqlite.org/datatype3.html)
 - [9] [SQLite 自增](https://sqlite.org/autoinc.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

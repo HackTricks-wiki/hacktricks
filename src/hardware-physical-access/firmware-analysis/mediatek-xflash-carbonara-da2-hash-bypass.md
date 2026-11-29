@@ -56,4 +56,5 @@ MediaTek 已修补 Carbonara；一个更新的漏洞 **heapb8** 针对已修补 
 - [2] [Carbonara exploit 文档](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)
 - [3] [Penumbra Carbonara 源代码](https://github.com/shomykohai/penumbra/blob/main/core/src/exploit/carbonara.rs)
 - [4] [heapb8：利用已修补的 V6 Download Agents](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/)
+
 {{#include ../../banners/hacktricks-training.md}}

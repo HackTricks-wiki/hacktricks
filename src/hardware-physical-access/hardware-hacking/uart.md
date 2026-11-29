@@ -265,4 +265,5 @@ U-Boot 可能会禁用中断、要求厂商专用按键序列，或锁定内存/
 - [6] [Rigol MSO5000 编程指南](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — 配置 backend](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — 硬件 hacking 入门复习，第 2 部分](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

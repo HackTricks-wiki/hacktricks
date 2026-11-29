@@ -76,4 +76,5 @@ Flipper Zero 可以读取 NFC 卡片，但并未实现基于 ISO 14443 的所有
 
 - [1] [使用 Flipper Zero 深入了解 RFID 协议](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero 文档 - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

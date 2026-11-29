@@ -48,4 +48,5 @@ Get-RemoteCachedCredential -ComputerName <remotehost> -Verbose
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)
 - [3] [DAMP - 自主访问控制列表修改项目](https://github.com/HarmJ0y/DAMP)
 - [4] [Microsoft Learn — 安全描述符字符串格式](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)
+
 {{#include ../../banners/hacktricks-training.md}}

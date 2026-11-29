@@ -61,4 +61,5 @@ navigator.clipboard.writeText(cmd);
 
 - [1] [从信任到威胁：被劫持的 Discord 邀请链接被用于多阶段 malware 投递](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [自定义邀请链接 – Discord 支持](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)
+
 {{#include ../../banners/hacktricks-training.md}}

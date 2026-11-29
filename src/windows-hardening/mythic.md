@@ -320,4 +320,5 @@ Poseidon 是一个用 Golang 编写的 agent，可编译为 **Linux 和 macOS** 
 - [6] [利用 Mythic 的隐藏功能变革红队行动：Browser Scripting](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts：Multi_Trojan_Mythic YARA 规则](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [从 Fork 到 Framework：修改 Apollo 教会我们的 Agent Invasion](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+
 {{#include ../banners/hacktricks-training.md}}

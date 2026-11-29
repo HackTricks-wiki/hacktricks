@@ -131,4 +131,5 @@ vmmap -pages 35829 | grep "rwx/rwx"
 
 - [1] [Adam Chester (xpnsec) - 通过第三方 Frameworks 进行 macOS Injection](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [.NET runtime host 启动 hook 设计](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

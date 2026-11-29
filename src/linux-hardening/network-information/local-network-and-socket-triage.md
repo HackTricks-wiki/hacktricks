@@ -278,4 +278,5 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 - [26] [CWE-78：未正确 neutralize 操作系统命令中使用的特殊元素](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [aiohttp 维护者安全公告：启用 follow_symlinks 时的静态路由路径遍历](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB：DevHub — 通过 systemd 和进程参数暴露 Jupyter token](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

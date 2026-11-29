@@ -112,4 +112,5 @@
 ## References
 
 - [1] [从头构建大型语言模型 - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
+
 {{#include ../../banners/hacktricks-training.md}}

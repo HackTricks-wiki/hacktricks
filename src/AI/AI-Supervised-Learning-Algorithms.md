@@ -994,4 +994,5 @@ stacked ensemble 利用了 base models 之间互补的优势。例如，logistic
 - [11] [GBDT 揭秘：LightGBM、XGBoost 和 CatBoost 的工作原理 - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning：通过结合优势提升模型性能 - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Deep Learning 如何增强 Intrusion Detection Systems](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

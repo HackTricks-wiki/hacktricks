@@ -931,4 +931,5 @@ globs: ["**/*"]
 - [29] [Unicode 码表 – Tags（U+E0000–U+E007F）](https://www.unicode.org/charts/PDF/UE0000.pdf)
 - [30] [Check Point Research — 解放模型，出售网关：隐藏在 jailbreak 套件中的 Prompt Adware](https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/)
 - [31] [使用 AGENTS.md 配置 Codex 自定义指令](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
 {{#include ../banners/hacktricks-training.md}}

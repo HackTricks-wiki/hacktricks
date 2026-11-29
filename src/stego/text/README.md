@@ -51,4 +51,5 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 - [2] [Irongeek：使用零宽字符和同形异义字进行 Unicode 隐写](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf：Flagvent 2025（Medium）— Santa 的愿望清单](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Debian 手册：`stegsnow` 空白字符隐写](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

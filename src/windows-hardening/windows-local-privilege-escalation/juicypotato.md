@@ -151,4 +151,5 @@ JuicyPotato 使用的默认 CLSID **经常无法工作**，导致 exploit 失败
 - [2] [再给 JuicyPotato 一次机会：JuicyPotatoNG（decoder.it）](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)
 - [3] [Juicy Potato 项目页面（ohpe.it）](http://ohpe.it/juicy-potato/)
 - [4] [Rotten Potato - 从 Service Accounts 到 SYSTEM 的 Privilege Escalation](https://foxglovesecurity.com/2016/09/26/rotten-potato-privilege-escalation-from-service-accounts-to-system/)
+
 {{#include ../../banners/hacktricks-training.md}}

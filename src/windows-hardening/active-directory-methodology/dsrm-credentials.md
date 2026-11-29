@@ -37,4 +37,5 @@ ls \\dc-host-name\C$
 - [2] [ADSecurity：隐蔽的 Active Directory 持久化 #11 —— Directory Service Restore Mode](https://adsecurity.org/?p=1714)
 - [3] [ADSecurity：隐蔽的 Active Directory 持久化 #13 —— DSRM 持久化 v2](https://adsecurity.org/?p=1785)
 - [4] [Microsoft：事件 4657 —— 注册表值已修改](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
+
 {{#include ../../banners/hacktricks-training.md}}
