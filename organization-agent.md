@@ -2,9 +2,9 @@
 
 ## Principles
 
-- One home per mechanism; link from entry points; split by task, not size.
-- Main owns general techniques; Cloud owns provider/IAM; link by public URL.
-- Removed chapters require content/link preservation and whole-page redirects.
+- One home per mechanism; link entry points; split by task, not size.
+- Main owns general techniques; Cloud provider/IAM; link by public URL.
+- Removed chapters need content/link preservation and whole-page redirects.
 
 ## Canonical boundaries
 
@@ -25,10 +25,10 @@
 - VM guest surfaces → `src/binary-exploitation/vm-escape-and-hypervisor-exploitation.md` (QEMU/KVM, VirtualBox, VMware); Slirp allocator stays in `libc-heap/`, listed with guest-to-host cases.
 - SOAP/REST → `src/pentesting-web/web-api-pentesting.md`; GraphQL → `src/pentesting-web/graphql.md` beneath it in SUMMARY; 80/443 links both. Cloud owns provider APIs.
 - Firebase RTDB rules/REST → `src/pentesting-web/firebase-realtime-database.md` under Web APIs; buckets stay Cloud; legacy URLs redirect.
-- Go `net/http` `ServeMux` `CONNECT` path canonicalization → `src/pentesting-web/403-and-401-bypasses.md#go-nethttp-servemux-connect-path-canonicalization`; 80/443 and TiDB link there. This is a method/path authorization mismatch, not a Go product guide.
+- Go `ServeMux` `CONNECT` path mismatch → `src/pentesting-web/403-and-401-bypasses.md#go-nethttp-servemux-connect-path-canonicalization`; 80/443 and TiDB link there, not a Go product guide.
 - RDPexec → `src/network-services-pentesting/pentesting-rdp.md#remote-command-execution-with-an-authenticated-rdp-session`; Windows Lateral Movement links directly there, avoiding a procedure-free stub.
 - Python `venv`/wheel builds → `src/generic-methodologies-and-resources/python/basic-python.md#virtual-environments-and-wheel-builds-venv`; hub links there.
-- 401/403 authorization bypasses → `src/pentesting-web/403-and-401-bypasses.md`; broader request/response behavior → `src/pentesting-web/special-http-headers.md`. The 80/443 service overview links to both and retains product discovery; old routes redirect.
+- 401/403 bypasses → `src/pentesting-web/403-and-401-bypasses.md`; other request/response behavior → `src/pentesting-web/special-http-headers.md`. The 80/443 overview links both and retains product discovery; old routes redirect.
 - PHP temp-upload LFI race/crash variant → `src/pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; phpinfo, session progress and filters stay distinct.
 - Chosen-input MD5 suffix/`0e` search → `src/crypto/hashes/README.md#chosen-input-md5-hash-searches`; PHP type-juggling/version caveats → `network-services-pentesting/pentesting-web/php-tricks-esp/README.md#loose-comparisons-and-type-juggling`. Distinct, cross-linked.
 - AI fuzzing/PoV/patching → `src/AI/AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md`; source/mobile/kernel review → `src/AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md`.
@@ -37,12 +37,13 @@
 - Python expression-evaluation probe → `src/generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web entry links directly there.
 - Remote MCP testing → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local CLI delivery → `src/generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md`.
 - eSIM/eUICC, Java Card and OTA/APDU → `src/mobile-pentesting/esim-javacard-exploitation.md`; modem/IMS stays in `android-app-pentesting/baseband-and-soc-isolation-exploitation.md`.
-- Android traffic interception: device CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; APK user-CA trust → sibling `make-apk-accept-ca-certificate.md`; app pinning/anti-instrumentation → sibling `android-anti-instrumentation-and-ssl-pinning-bypass.md`. Keep distinct; grouped in SUMMARY.
+- Android interception: device CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; APK user-CA trust → sibling `make-apk-accept-ca-certificate.md`; app pinning/anti-instrumentation → sibling `android-anti-instrumentation-and-ssl-pinning-bypass.md`. Distinct tasks, grouped in SUMMARY.
 - Android rooting-framework manager auth bypass (KernelSU/Magisk; rooted app foothold) → `src/mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux privesc links directly, kernel exploits remain Binary.
 - vManage local ConfD/REST/import → `src/network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md`; UDP/12346 separate.
-- macOS AppleDouble/ACL quarantine PoC → `src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md`; FS Tricks and Gatekeeper link there, while Gatekeeper keeps distinct CVE/application variants.
-- macOS interpreter startup (PHP, Lua, Julia, Octave, R, Ruby, Erlang/Elixir) → `src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-interpreter-startup-file-injection.md`; runtime prerequisites stay under headings, distinct from shell/Python/PowerShell.
+- macOS AppleDouble/ACL quarantine → `src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md`; FS Tricks/Gatekeeper link; Gatekeeper keeps other variants.
+- macOS interpreter startup (PHP, Lua, Julia, Octave, R, Ruby, Erlang/Elixir) → `src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-interpreter-startup-file-injection.md`; prerequisites under headings; distinct from shell/Python/PowerShell.
 - MIFARE Classic balance tampering → `src/hardware-physical-access/radio-hacking/pentesting-rfid.md#mifare-classic-offline-stored-value-tampering-broken-crypto1`; Proxmark is tool reference.
+- Flipper iButton actions → `src/hardware-physical-access/radio-hacking/flipper-zero/fz-ibutton.md`; `radio-hacking/ibutton.md` owns 1-Wire background. Hub links both directly.
 - PostgreSQL `lo_import`/`dblink_connect` exfiltration → `src/pentesting-web/sql-injection/postgresql-injection/README.md`; other dblink tasks remain separate.
 - Legacy PHP `safe_mode` Windows command-path, `fopen`, Linux `proc_open` → `src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/legacy-php-safe-mode-bypasses.md`; Perl extension stays separate.
 - PHP `pcntl_exec` → `src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/README.md#pcntl_exec-command-execution-with-disabled-functions`; Apache `mod_cgi` stays separate.
@@ -59,7 +60,7 @@
 
 ## Lookup terms
 
-- JSP `getContextPath()` resource-URL manipulation/XSS → `src/pentesting-web/xss-cross-site-scripting/README.md#jsp-context-path-resource-url-manipulation`; 80/443 and Tomcat link there. Attribute-context XSS, not a JSP platform guide.
+- JSP `getContextPath()` resource-URL/XSS → `src/pentesting-web/xss-cross-site-scripting/README.md#jsp-context-path-resource-url-manipulation`; 80/443 and Tomcat link there. Attribute-context XSS, not a JSP guide.
 
 - Cookie-bomb → Cookies; `onerror` oracle → XS-Leaks.
 - Same-site leaks (SS-Leaks) → `src/pentesting-web/dangling-markup-html-scriptless-injection/README.md#same-site-leaks-ss-leaks`, not XS-Leaks; old URL redirects.

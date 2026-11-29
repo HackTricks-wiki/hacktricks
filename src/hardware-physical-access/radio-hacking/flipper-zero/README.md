@@ -8,7 +8,7 @@ Flipper Zero is a portable hardware multitool that supports the following capabi
 - **Read, capture, and emulate supported NFC cards:** [**NFC**](fz-nfc.md)
 - **Read, capture, and emulate supported 125 kHz tags:** [**125 kHz RFID**](fz-125khz-rfid.md)
 - **Read, capture, and transmit infrared signals:** [**Infrared**](fz-infrared.md)
-- **Read, capture, and emulate supported iButtons:** [**iButton**](../ibutton.md)
+- **Read, capture, and emulate supported iButtons:** [**Flipper Zero iButton actions**](fz-ibutton.md) (Dallas, Cyfral, and Metakom). For contact-key and 1-Wire background, see [iButton](../ibutton.md).
 - **Act as a BadUSB device**
 - **Act as a U2F security key**
 - **Run applications and games such as Snake**
