@@ -157,7 +157,7 @@ Daardie studie het kopieë onder `%LOCALAPPDATA%\Temp\WPDNSE\{FolderGUID}` waarg
 
 Op Vista en nuwer weergawes, ondersoek `C:\Windows\inf\setupapi.dev.log` vir aktiwiteit met betrekking tot toestelinstallasie. Seksie-opskrifte bevat `Section start`-tydstempels; dit dokumenteer opstellingverwerking en moet met ander bewyse van ’n verbinding vergelyk word, eerder as om as die presiese fisiese invoegtyd beskou te word.<sup>[[17]](#references)</sup>
 
-![Registerinligting - setupapi: Gaan die lêer C: Windows inf setupapi.dev.log na vir tydstempels wat wys wanneer die USB-verbinding plaasgevind het (soek na Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Registerinligting - setupapi: Gaan die lêer C: Windows inf setupapi.dev.log na vir tydstempels wat wys wanneer die USB-verbinding plaasgevind het (soek na Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
