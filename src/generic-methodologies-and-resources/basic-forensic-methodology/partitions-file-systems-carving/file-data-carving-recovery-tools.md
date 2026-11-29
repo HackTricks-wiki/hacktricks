@@ -27,7 +27,7 @@ binwalk -Me -d extracted firmware.bin # Extract and recursively scan results
 binwalk -e -l results.json firmware.bin
 ```
 
-Eski v2 `--dd='.*'` kullanımı, v3'teki `-c` seçeneğinin karşılığı değildir; eski CTF/write-up komutlarını kullanırken önce `binwalk --version` değerini kontrol edin.<sup>[[11]](#references)</sup>
+Eski v2 `--dd='.*'` kullanımı, v3'teki `-c` seçeneğinin karşılığı **değildir**; eski CTF/write-up komutlarını kullanırken önce `binwalk --version` değerini kontrol edin.<sup>[[11]](#references)</sup>
 
 ⚠️  **Güvenlik notu** – **2.1.2b ile 2.3.3** arasındaki sürümler bir **Path Traversal** güvenlik açığından (CVE-2022-4510) etkilenir; güvenlik duyurusunda yamalanmış bir pip sürümü belirtilmemiştir. Etkilenen sürümlerle güvenilmeyen örnekleri çıkarmaktan kaçının veya aracı bir container/non-privileged UID ile yalıtın.<sup>[[4]](#references)</sup>
 
