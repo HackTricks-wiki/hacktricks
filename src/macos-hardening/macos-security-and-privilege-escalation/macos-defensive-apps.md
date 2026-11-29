@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 Ikiwa `systemextensionsctl list` inaonyesha sensor kama **`[activated enabled]`**, kwa kawaida hii ndiyo kiashiria cha haraka zaidi kwamba extension hiyo inafanya kazi kweli. Kwenye **macOS 15 Sequoia na matoleo ya baadaye**, MDM inaweza pia kuweka security extensions mahususi kuwa **zisizoweza kuondolewa kwenye UI**, kwa hiyo "izime kutoka System Settings" si dhana salama tena. Kwa maelezo ya ndani, angalia [macOS System Extensions](mac-os-architecture/macos-system-extensions.md).
