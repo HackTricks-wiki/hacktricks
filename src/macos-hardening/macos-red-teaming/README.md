@@ -37,7 +37,7 @@ En un **Mac supervisado con macOS 26 o posterior**, el control del servicio MDM 
 
 Crea un paquete de prueba firmado, calcula su digest y publica el paquete y un plist `ManifestURL` mediante HTTPS. El manifiesto necesita un recurso `software-package` con su URL y SHA-256, además de un `bundle-identifier` y un `bundle-version` únicos.<sup>[[11]](#references)</sup> Después, envía una declaración de paquete con la URL del manifiesto y establece `InstallBehavior.Install` en `Required`; comprueba el elemento de estado `package.list` para verificar la instalación o detectar errores.<sup>[[10]](#references)[[11]](#references)</sup>
 
-### References
+### <span class="translation-source-anchor" id="references"></span>Referencias
 
 ```bash
 pkgbuild --component ./Test.app --install-location /Applications --sign "Package Signing Certificate" ./Test.pkg
@@ -276,7 +276,7 @@ Cuando se descarga un archivo en Safari, si es un archivo «seguro», se **abre 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references-1"></span>Referencias
 
 - [1] [A recoger manzanas: Red Teaming en entornos MacOS en 2021 - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Presentamos MacHound: una solución para ataques basados en Active Directory en macOS](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)
