@@ -27,7 +27,7 @@ binwalk -Me -d extracted firmware.bin # Extract and recursively scan results
 binwalk -e -l results.json firmware.bin
 ```
 
-古い v2 の `--dd='.*'` レシピは、v3 の `-c` に相当するものではありません。古い CTF/write-up のコマンドを使う場合は、まず `binwalk --version` を確認してください。<sup>[[11]](#references)</sup>
+古い v2 の `--dd='.*'` レシピは、v3 の `-c` に相当するものでは**ありません**。古い CTF/write-up のコマンドを使う場合は、まず `binwalk --version` を確認してください。<sup>[[11]](#references)</sup>
 
 ⚠️  **セキュリティに関する注意** – **2.1.2b から 2.3.3** までのバージョンは、**Path Traversal** の脆弱性（CVE-2022-4510）の影響を受けます。この勧告には、修正済みの pip バージョンは記載されていません。影響を受けるリリースを使って信頼できないサンプルを展開することは避けるか、コンテナまたは非特権 UID でツールを隔離してください。<sup>[[4]](#references)</sup>
 
@@ -155,7 +155,7 @@ ext4magic disk.img -M -d ./recovered
 - ファイルの暗号解析に使う**パターン**を取得
 - パッカーやエンコーダーのアルゴリズムを**特定**
 - パターンからステガノグラフィを**特定**
-- 視覚的なバイナリ差分解析
+- **視覚的な**バイナリ差分解析
 
 BinVis は、black-boxing のシナリオで**未知のターゲットに慣れるための出発点**として最適です。
 

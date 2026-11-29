@@ -4,7 +4,7 @@
 
 詳しくは[https://trailofbits.github.io/ctf/forensics/](https://trailofbits.github.io/ctf/forensics/)を参照してください。ここでは概要のみ説明します:<sup>[[2]](#references)</sup>
 
-Microsoft Officeドキュメントには、RTFやOLE/CFBFベースのDOC、XLS、PPTなどのレガシー形式や、DOCX、XLSX、PPTXなどの新しい**Office Open XML (OOXML)**形式がよく使われます。Officeドキュメントにはマクロなどのアクティブコンテンツが含まれることがあり、フィッシングやマルウェアの配布によく利用されます。OOXMLファイルはZIPコンテナであり、解凍すればファイル階層やXMLの内容を調べられます。<sup>[[1]](#references)[[2]](#references)</sup>
+Microsoft Officeドキュメントには、RTFやOLE/CFBFベースのDOC、XLS、PPTなどのレガシー形式や、DOCX、XLSX、PPTXなどの新しい**Office Open XML (OOXML)** 形式がよく使われます。Officeドキュメントにはマクロなどのアクティブコンテンツが含まれることがあり、フィッシングやマルウェアの配布によく利用されます。OOXMLファイルはZIPコンテナであり、解凍すればファイル階層やXMLの内容を調べられます。<sup>[[1]](#references)[[2]](#references)</sup>
 
 OOXMLファイルの構造を調べるため、ドキュメントを解凍するコマンドと、出力される構造が示されています。これらのファイルにデータを隠す手法も文書化されており、CTFチャレンジにおけるデータ隠蔽の手法が今も進化していることが分かります。<sup>[[2]](#references)</sup>
 
