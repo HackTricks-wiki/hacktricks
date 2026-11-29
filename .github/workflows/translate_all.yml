@@ -87,6 +87,10 @@ on:
         description: "Translate and publish only the requested chapter files"
         type: boolean
         default: false
+      publish_reviewed:
+        description: "With retry_only, publish reviewed translations already committed to the language branch"
+        type: boolean
+        default: false
       batch_size:
         description: "Pages per translation batch"
         type: choice
@@ -99,7 +103,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 9b89d4fdaa792c88aa06cdc6cc3d3684f7986710
+  SHARED_TRANSLATOR_REF: 3f14bc54562d06544f09933ea8defac8f32a4303
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -114,7 +118,7 @@ jobs:
       image: ghcr.io/hacktricks-wiki/hacktricks-cloud/translator-image:latest
     steps:
       - name: Check chapter-only retry mode
-        if: ${{ inputs.retry_only && (inputs.files == '' || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.ui_assets_only || inputs.navigation_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '') }}
+        if: ${{ (inputs.publish_reviewed && !inputs.retry_only) || inputs.retry_only && (inputs.files == '' || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.ui_assets_only || inputs.navigation_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '') }}
         run: |
           echo "Chapter-only retries require chapter paths and cannot be combined with other run modes." >&2
           exit 1
@@ -323,6 +327,7 @@ jobs:
       NAVIGATION_ONLY: ${{ inputs.navigation_only }}
       INPUT_FILES: ${{ inputs.files }}
       RETRY_ONLY: ${{ inputs.retry_only }}
+      PUBLISH_REVIEWED: ${{ inputs.publish_reviewed }}
       SOURCE_REF: ${{ needs.select-languages.outputs.source_ref }}
       LANGUAGE: ${{ matrix.language }}
       BRANCH:   ${{ matrix.branch }}
@@ -437,6 +442,10 @@ jobs:
           if [[ "$RETRY_ONLY" == true ]]; then
             plan_options=(--only-requested --extra-env INPUT_FILES)
             verify_options=("${plan_options[@]}")
+            if [[ "$PUBLISH_REVIEWED" == true ]]; then
+              "${backlog[@]}" verify "${scope[@]}" "${verify_options[@]}"
+              exit 0
+            fi
           fi
           "${backlog[@]}" plan "${scope[@]}" --output /tmp/pending-pages.txt "${plan_options[@]}"
 
