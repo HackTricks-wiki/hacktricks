@@ -93,7 +93,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 0091f39d536e980b2d960280a6510adc2c48d373
+  SHARED_TRANSLATOR_REF: ed5b26c335b16c5557d07f67d14b3ee6dedf9b72
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -479,6 +479,7 @@ jobs:
           PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
         run: |
           set -euo pipefail
+          python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
 
           ASSET="book/searchindex.js"
           COMPACT_ASSET="/tmp/searchindex-v2.json"
@@ -607,6 +608,7 @@ jobs:
           DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
         run: |
           set -euo pipefail
+          python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
           test -s book/toc.html
           test -s book/toc.js
           aws s3 cp book/toc.html "s3://hacktricks-wiki/$BRANCH/toc.html"
@@ -632,7 +634,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s book/index.html
-          test "$(git rev-parse HEAD)" = "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)"
+          python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
           aws s3 cp book/index.html "s3://hacktricks-wiki/$BRANCH/index.html" --content-type "text/html; charset=utf-8" --no-progress
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" \
             --paths "/$BRANCH/" "/$BRANCH/index.html"
@@ -652,7 +654,7 @@ jobs:
           for page in "${pages[@]}"; do
             test -s "book/$page"
           done
-          test "$(git rev-parse HEAD)" = "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)"
+          python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
           paths=()
           for page in "${pages[@]}"; do
             aws s3 cp "book/$page" "s3://hacktricks-wiki/$BRANCH/$page" --content-type "text/html; charset=utf-8" --no-progress
@@ -663,7 +665,10 @@ jobs:
       # Sync the build to S3
       - name: Sync to S3
         if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
+        shell: bash
         run: |
+          set -euo pipefail
+          python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
           echo "Current branch:"
           git rev-parse --abbrev-ref HEAD
           echo "Syncing $BRANCH to S3"
@@ -680,8 +685,6 @@ jobs:
           aws s3 sync ./book "s3://hacktricks-wiki/$BRANCH" --delete
           bash /tmp/upload_immutable_images.sh hacktricks-wiki "$BRANCH"
           echo "Sync completed"
-          echo "Cat 3 files from the book"
-          find . -type f -name 'index.html' -print | head -n 3 | xargs -r cat
 
   finalize-deployment:
     name: Finalize translated deployment
