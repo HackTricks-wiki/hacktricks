@@ -4,7 +4,7 @@
 
 ## Pozyskiwanie
 
-> Zawsze pozyskuj dane w trybie tylko do odczytu i obliczaj hash podczas kopiowania. Zabezpiecz oryginalne urządzenie przed zapisem i pracuj wyłącznie na zweryfikowanych kopiach.
+> Zawsze pozyskuj dane w trybie **tylko do odczytu** i **obliczaj hash podczas kopiowania**. Zabezpiecz oryginalne urządzenie **przed zapisem** i pracuj wyłącznie na zweryfikowanych kopiach.
 
 Zapisz producenta, model, numer seryjny i pojemność źródła, narzędzie i jego wersję, znaczniki czasu, operatora, miejsce docelowe, błędy oraz hashe pozyskiwania i weryfikacji. Zachowaj obraz archiwalny i analizuj oddzielną kopię roboczą.<sup>[[5]](#references)[[6]](#references)</sup>
 
