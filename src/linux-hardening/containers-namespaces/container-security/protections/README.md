@@ -1,24 +1,24 @@
-# Container Protections Overview
+# <span class="translation-source-anchor" id="container-protections-overview"></span>コンテナ保護の概要
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-Container hardening における最も重要な考え方は、「container security」という単一の control は存在しないということです。人々が container isolation と呼ぶものは、実際には複数の Linux security および resource-management mechanisms が連携した結果です。ドキュメントがそのうち1つだけを説明すると、読者はその強度を過大評価しがちです。逆に、相互作用を説明せずにすべてを列挙すると、読者は名称の一覧を得るだけで、実際のモデルを理解できません。このセクションでは、その両方の誤りを避けることを目指します。
+コンテナのハードニングで最も重要な考え方は、「コンテナセキュリティ」と呼ばれる単一の制御機能は存在しないということです。コンテナの分離と呼ばれるものは、実際には複数の Linux セキュリティ機構およびリソース管理機構が連携して実現しています。ドキュメントがそのうちの一つだけを説明していると、読者はその強度を過大評価しがちです。すべてを列挙するだけで相互の関係を説明しないと、読者には名称の一覧だけが残り、実質的なモデルが得られません。このセクションでは、どちらの誤りも避けることを目指します。
 
-このモデルの中心にあるのは **namespaces** です。namespaces は workload から見えるものを分離します。これにより、process は filesystem mounts、PIDs、networking、IPC objects、hostnames、user/group mappings、cgroup paths、および一部の clocks について、private または部分的に private な view を持てます。しかし、namespaces だけで process に許可される操作が決まるわけではありません。そこで次の layers が登場します。
+モデルの中心にあるのは **namespaces** で、ワークロードから見えるものを分離します。これにより、プロセスはファイルシステムのマウント、PID、ネットワーク、IPC オブジェクト、ホスト名、ユーザー／グループのマッピング、cgroup パス、一部のクロックについて、プライベートまたは部分的にプライベートなビューを持つことができます。しかし、namespaces だけでは、プロセスに何が許可されているかは決まりません。そこで次のレイヤーが加わります。 <sup>[[1]](#references)</sup>
 
-**cgroups** は resource usage を管理します。mount または PID namespaces と同じ意味での isolation boundary が主目的ではありませんが、memory、CPU、PIDs、I/O、device access を制限するため、運用上きわめて重要です。また、歴史的な breakout techniques が writable な cgroup features、特に cgroup v1 environments を悪用したため、security 上の意味もあります。
+**cgroups** はリソース使用量を管理します。マウントまたは PID namespace と同じ意味での分離境界が主な役割ではありませんが、メモリ、CPU、PID、I/O、デバイスへのアクセスを制限するため、運用上は非常に重要です。また、歴史的に、特に cgroup v1 環境において、書き込み可能な cgroup 機能を悪用したブレイクアウト手法があったため、セキュリティ上も重要です。 <sup>[[2]](#references)</sup>
 
-**Capabilities** は、従来のすべての権限を持つ root model を、より小さな privilege units に分割します。多くの workloads は container 内で UID 0 として実行され続けるため、これは containers にとって基本的な仕組みです。したがって問題は単に「process は root か」ではなく、「どの capabilities が、どの namespaces 内で、どの seccomp および MAC restrictions の下で残っているか」です。そのため、ある container の root process は比較的制限されている一方で、別の container の root process は実際には host root とほとんど区別できない場合があります。
+**Capabilities** は、従来のすべての権限を持つ root モデルを、より小さな権限単位に分割します。多くのワークロードが依然としてコンテナ内で UID 0 として実行されるため、これはコンテナにとって基本的な要素です。したがって、問うべきなのは単に「そのプロセスは root か？」ではなく、「どの capabilities が、どの namespace 内で、どの seccomp および MAC 制限の下で残っているか？」です。そのため、あるコンテナ内の root プロセスは比較的制限されている一方、別のコンテナ内の root プロセスは、実際にはホストの root とほとんど見分けがつかないことがあります。 <sup>[[3]](#references)</sup>
 
-**seccomp** は syscalls を filter し、workload に公開される kernel attack surface を縮小します。これは、`unshare`、`mount`、`keyctl` など、breakout chains で使用される明らかに危険な calls を block する mechanism であることが多いです。process が本来なら operation を許可する capability を持っていたとしても、kernel がその syscall を完全に処理する前に、seccomp が syscall path を block する場合があります。
+**seccomp** はシステムコールをフィルタリングし、ワークロードにさらされるカーネルの攻撃対象領域を縮小します。これは、アクティブなプロファイルが拒否している場合に、ブレイクアウトの連鎖で使われる `unshare`、`mount`、`keyctl` などの危険な呼び出しをブロックする仕組みとしてよく使われます。プロセスが、通常ならある操作を許可する capability を持っていたとしても、カーネルがその操作を完全に処理する前に、seccomp がシステムコールの経路をブロックすることがあります。 <sup>[[4]](#references)</sup>
 
-**AppArmor** と **SELinux** は、通常の filesystem および privilege checks の上に Mandatory Access Control を追加します。container が持つべき以上の capabilities を持っている場合でも有効であり続けるため、これらは特に重要です。workload は action を試みる理論上の privilege を持っていても、その label または profile が関連する path、object、operation への access を禁止しているため、実行を阻止されることがあります。
+**AppArmor** と **SELinux** は、通常のファイルシステムおよび権限チェックに Mandatory Access Control を追加します。これらは、コンテナに本来あるべき以上の capabilities が付与されている場合でも引き続き重要であるため、特に重要です。ワークロードは、ある操作を試みる理論上の権限を持っていても、そのラベルまたはプロファイルが関連するパス、オブジェクト、あるいは操作へのアクセスを禁止しているために、実行を妨げられることがあります。
 
-最後に、あまり注目されないものの、実際の attacks で定期的に重要となる追加の hardening layers があります。`no_new_privs`、masked procfs paths、read-only system paths、read-only root filesystems、および慎重に設定された runtime defaults です。これらの mechanisms は、特に attacker が code execution をより広範な privilege gain に変えようとする場合に、compromise の「last mile」を阻止することがよくあります。
+最後に、あまり注目されないものの、実際の攻撃で定期的に重要になる追加のハードニングレイヤーがあります。`no_new_privs`、マスクされた procfs パス、読み取り専用のシステムパス、読み取り専用の root ファイルシステム、そして慎重に設定されたランタイムのデフォルト値です。これらの仕組みは、特に攻撃者がコード実行をより広範な権限獲得につなげようとする際、侵害の「最後の一歩」を阻止することがよくあります。
 
-この folder の残りでは、これらの mechanisms をそれぞれ詳しく説明します。そこでは、kernel primitive が実際に何を行うのか、local でどのように observe するのか、一般的な runtimes がどのように使用するのか、そして operators がどのように意図せず弱体化させるのかを扱います。
+このフォルダーの残りの部分では、各機構についてさらに詳しく説明します。カーネルのプリミティブが実際に何をするのか、ローカルでどのように確認するのか、一般的なランタイムがどのように利用するのか、そして運用者がどのように誤って弱体化させてしまうのかを取り上げます。
 
-## Read Next
+## <span class="translation-source-anchor" id="read-next"></span>次に読む
 
 {{#ref}}
 namespaces/
@@ -56,10 +56,17 @@ masked-paths.md
 read-only-paths.md
 {{#endref}}
 
-多くの実際の escapes は、workload に何の host content が mounted されているかにも依存します。そのため、core protections を読んだ後は、次の内容に進むと有用です。
+実際のエスケープの多くは、ホスト上のどのコンテンツがワークロードにマウントされていたかにも左右されます。そのため、基本的な保護機構を読んだ後は、次の項目に進むとよいでしょう。
 
 {{#ref}}
 ../sensitive-host-mounts.md
 {{#endref}}
+
+## <span class="translation-source-anchor" id="references"></span>参考資料
+
+- [1] [namespaces(7) - Linux マニュアルページ](https://man7.org/linux/man-pages/man7/namespaces.7.html)
+- [2] [Control Group v2 - Linux カーネルドキュメント](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+- [3] [capabilities(7) - Linux マニュアルページ](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+- [4] [Seccomp BPF - Linux カーネルドキュメント](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 
 {{#include ../../../../banners/hacktricks-training.md}}
