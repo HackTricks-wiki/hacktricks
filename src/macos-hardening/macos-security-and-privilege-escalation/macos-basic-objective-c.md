@@ -70,7 +70,7 @@ MyVehicle *newVehicle = [MyVehicle new];
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Μέθοδοι ανάγνωσης και ορισμού ιδιοτήτων
 
 Για να **ορίσετε** και να **λάβετε** properties, μπορείτε να το κάνετε με **dot notation** ή σαν να **καλούσατε μια method**:
 ```objectivec
