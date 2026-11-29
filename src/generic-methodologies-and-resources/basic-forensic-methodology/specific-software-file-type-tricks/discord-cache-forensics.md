@@ -44,7 +44,7 @@ Messages, channels या servers delete करने से पहले से
 - मोटा sequence बनाने के लिए cached entries को modified time के अनुसार sort करें; mtime filesystem signal है और अपने आप यह निर्धारित नहीं करता कि Discord object कब fetch या send किया गया था।<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
   - Windows PowerShell: Get-ChildItem "$env:AppData\discord\Cache\Cache_Data" -File -Recurse | Sort-Object LastWriteTime | Select-Object LastWriteTime, FullName
 
-## `f_*` entries को parse करना (HTTP body + headers)
+## f_* entries को parse करना (HTTP body + headers)
 
 Blockfile लेआउट में, `f_######` files अलग data streams होती हैं और इनके शुरू में पूरा HTTP response होने की गारंटी नहीं होती। यदि acquired file में serialized HTTP headers के बाद `\r\n\r\n` मौजूद हो, तो पहले delimiter पर split करें और जाँचें:<sup>[[2]](#references)[[5]](#references)</sup>
 - Content-Type: Media type का अनुमान लगाने के लिए
