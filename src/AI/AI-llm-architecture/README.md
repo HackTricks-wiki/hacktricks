@@ -1,32 +1,32 @@
-# LLM-Training - Datenvorbereitung
+# <span class="translation-source-anchor" id="llm-training---data-preparation"></span>LLM-Training – Datenaufbereitung
 
 {{#include ../../banners/hacktricks-training.md}}
 
-**Dies sind meine Notizen aus dem sehr empfehlenswerten Buch** [**https://www.manning.com/books/build-a-large-language-model-from-scratch**](https://www.manning.com/books/build-a-large-language-model-from-scratch) **mit einigen zusätzlichen Informationen.**<sup>[[1]](#references)</sup>
+**Dies sind meine Notizen zu dem sehr empfehlenswerten Buch** [**https://www.manning.com/books/build-a-large-language-model-from-scratch**](https://www.manning.com/books/build-a-large-language-model-from-scratch) **mit einigen zusätzlichen Informationen.**<sup>[[1]](#references)</sup>
 
-## Grundlegende Informationen
+## <span class="translation-source-anchor" id="basic-information"></span>Grundlegende Informationen
 
-Du solltest zunächst diesen Beitrag lesen, um einige grundlegende Konzepte kennenzulernen:
+Du solltest zunächst diesen Beitrag lesen, um einige grundlegende Konzepte kennenzulernen, die du kennen solltest:
 
 
 {{#ref}}
 0.-basic-llm-concepts.md
 {{#endref}}
 
-## 1. Tokenisierung
+## <span class="translation-source-anchor" id="1-tokenization"></span>1. Tokenisierung
 
 > [!TIP]
-> Das Ziel dieser Phase besteht darin, **die Eingabe in Tokens aufzuteilen und ihnen Token-IDs zuzuweisen**.
+> Das Ziel dieser Phase ist es, **die Eingabe in Tokens aufzuteilen und ihnen Token-IDs zuzuordnen**.
 
 
 {{#ref}}
 1.-tokenizing.md
 {{#endref}}
 
-## 2. Daten-Sampling
+## 2. Data Sampling
 
 > [!TIP]
-> Das Ziel dieser Phase besteht darin, Trainingssequenzen mit einer ausgewählten Kontextlänge zusammen mit ihren verschobenen Vorhersagezielen vorzubereiten.
+> Das Ziel dieser Phase ist es, Trainingssequenzen mit einer gewählten Kontextlänge sowie den um eine Position verschobenen Vorhersagezielen vorzubereiten.
 
 
 {{#ref}}
@@ -36,73 +36,73 @@ Du solltest zunächst diesen Beitrag lesen, um einige grundlegende Konzepte kenn
 ## 3. Token-Embeddings
 
 > [!TIP]
-> Das Ziel dieser dritten Phase ist sehr einfach: **Jedem der zuvor im Vokabular enthaltenen Tokens einen Vektor mit den gewünschten Dimensionen zuzuweisen, um das Modell zu trainieren.** Jedes Wort im Vokabular wird zu einem Punkt in einem Raum mit X Dimensionen.\
-> Beachte, dass die Position jedes Wortes im Raum zunächst einfach „zufällig“ initialisiert wird und diese Positionen trainierbare Parameter sind (sie werden während des Trainings verbessert).
+> Das Ziel dieser dritten Phase ist ganz einfach: **Jedem der vorherigen Tokens im Vokabular wird ein Vektor mit den gewünschten Dimensionen zugewiesen, damit das Modell trainiert werden kann.** Jedes Wort im Vokabular ist ein Punkt in einem Raum mit X Dimensionen.\
+> Beachte, dass die Position jedes Wortes im Raum zunächst einfach „zufällig“ initialisiert wird. Diese Positionen sind trainierbare Parameter (sie werden während des Trainings verbessert).
 >
-> Außerdem wird während des Token-Embeddings **eine weitere Embedding-Schicht erstellt**, die (in diesem Fall) die **absolute Position des Wortes im Trainingssatz** repräsentiert. Dadurch hat ein Wort an verschiedenen Positionen im Satz eine unterschiedliche Repräsentation.
+> Außerdem wird während des Token-Embeddings **eine weitere Embedding-Schicht erstellt**, die (in diesem Fall) die **absolute Position des Wortes im Trainingssatz** repräsentiert. Dadurch erhält ein Wort an verschiedenen Positionen im Satz jeweils eine andere Repräsentation.
 
 
 {{#ref}}
 3.-token-embeddings.md
 {{#endref}}
 
-## 4. Attention-Mechanismen
+## <span class="translation-source-anchor" id="4-attention-mechanisms"></span>4. Attention-Mechanismen
 
 > [!TIP]
-> Das Ziel dieser vierten Phase ist sehr einfach: **Einige Attention-Mechanismen anzuwenden**. Diese werden aus vielen **wiederholten Schichten** bestehen, die **die Beziehung eines Wortes im Vokabular zu seinen Nachbarn im aktuellen Satz erfassen, der zum Trainieren des LLM verwendet wird**.\
-> Dafür werden viele Schichten verwendet, sodass viele trainierbare Parameter diese Informationen erfassen werden.
+> Das Ziel dieser vierten Phase ist ganz einfach: **Einige Attention-Mechanismen anwenden**. Dabei handelt es sich um viele **wiederholte Schichten**, die **die Beziehung eines Wortes im Vokabular zu seinen Nachbarn im aktuellen Satz erfassen, der zum Trainieren des LLM verwendet wird**.\
+> Hierfür werden viele Schichten eingesetzt, sodass viele trainierbare Parameter diese Informationen erfassen.
 
 
 {{#ref}}
 4.-attention-mechanisms.md
 {{#endref}}
 
-## 5. LLM-Architektur
+## <span class="translation-source-anchor" id="5-llm-architecture"></span>5. LLM-Architektur
 
 > [!TIP]
-> Das Ziel dieser fünften Phase ist sehr einfach: **Die Architektur des vollständigen LLM zu entwickeln**. Alles zusammenzufügen, alle Schichten anzuwenden und alle Funktionen zu erstellen, um Text zu generieren oder Text in IDs und zurück umzuwandeln.
+> Das Ziel dieser fünften Phase ist ganz einfach: **Die Architektur des vollständigen LLM entwickeln**. Alles zusammenfügen, alle Schichten anwenden und alle Funktionen erstellen, um Text zu generieren oder Text in IDs und zurück umzuwandeln.
 >
-> Diese Architektur wird sowohl zum Trainieren als auch zum Vorhersagen von Text verwendet, nachdem das Modell trainiert wurde.
+> Diese Architektur wird sowohl zum Trainieren als auch zum Vorhersagen von Text nach dem Training verwendet.
 
 
 {{#ref}}
 5.-llm-architecture.md
 {{#endref}}
 
-## 6. Pre-Training und Laden von Modellen
+## <span class="translation-source-anchor" id="6-pre-training--loading-models"></span>6. Vortraining und Laden von Modellen
 
 > [!TIP]
-> Das Ziel dieser sechsten Phase ist sehr einfach: **Das Modell von Grund auf zu trainieren**. Dafür wird die vorherige LLM-Architektur verwendet, wobei Schleifen über die Datensätze laufen und die definierten Verlustfunktionen sowie der Optimizer verwendet werden, um alle Parameter des Modells zu trainieren.
+> Das Ziel dieser sechsten Phase ist ganz einfach: **Das Modell von Grund auf trainieren**. Dazu wird die vorherige LLM-Architektur verwendet, zusammen mit Schleifen, die die Datensätze durchlaufen und die definierten Verlustfunktionen und den Optimierer nutzen, um alle Parameter des Modells zu trainieren.
 
 
 {{#ref}}
 6.-pre-training-and-loading-models.md
 {{#endref}}
 
-## 7.0. LoRA-Verbesserungen beim Fine-Tuning
+## <span class="translation-source-anchor" id="70-lora-improvements-in-fine-tuning"></span>7.0. LoRA-Verbesserungen beim Fine-Tuning
 
 > [!TIP]
-> LoRA reduziert die Anzahl der trainierbaren Parameter und des für das Fine-Tuning eines vortrainierten Modells benötigten Optimizer-Zustands erheblich.
+> LoRA reduziert die Anzahl der trainierbaren Parameter und den für das Fine-Tuning eines vortrainierten Modells benötigten Optimiererzustand erheblich.
 
 
 {{#ref}}
 7.0.-lora-improvements-in-fine-tuning.md
 {{#endref}}
 
-## 7.1. Fine-Tuning für Klassifizierung
+## <span class="translation-source-anchor" id="71-fine-tuning-for-classification"></span>7.1. Fine-Tuning für Klassifizierung
 
 > [!TIP]
-> Das Ziel dieses Abschnitts besteht darin zu zeigen, wie ein bereits vortrainiertes Modell per Fine-Tuning angepasst werden kann, sodass das LLM nicht stattdessen neuen Text generiert, sondern die **Wahrscheinlichkeiten angibt, mit denen der gegebene Text jeder der vorgegebenen Kategorien zugeordnet wird** (beispielsweise, ob ein Text Spam ist oder nicht).
+> Ziel dieses Abschnitts ist es zu zeigen, wie ein bereits vortrainiertes Modell so feinabgestimmt werden kann, dass das LLM nicht mehr neuen Text generiert, sondern **die Wahrscheinlichkeiten dafür ausgibt, dass der angegebene Text jeder der vorgegebenen Kategorien zugeordnet wird** (zum Beispiel, ob ein Text Spam ist oder nicht).
 
 
 {{#ref}}
 7.1.-fine-tuning-for-classification.md
 {{#endref}}
 
-## 7.2. Fine-Tuning zum Befolgen von Anweisungen
+## <span class="translation-source-anchor" id="72-fine-tuning-to-follow-instructions"></span>7.2. Fine-Tuning zum Befolgen von Anweisungen
 
 > [!TIP]
-> Das Ziel dieses Abschnitts besteht darin zu zeigen, wie ein bereits vortrainiertes Modell per Fine-Tuning so angepasst werden kann, dass es **Anweisungen befolgt**, anstatt lediglich Text zu generieren, beispielsweise indem es auf Aufgaben wie ein Chatbot antwortet.
+> Ziel dieses Abschnitts ist es zu zeigen, wie ein bereits vortrainiertes Modell **zum Befolgen von Anweisungen feinabgestimmt werden kann**, anstatt lediglich Text zu generieren, zum Beispiel, indem es als Chatbot auf Aufgaben antwortet.
 
 
 {{#ref}}
