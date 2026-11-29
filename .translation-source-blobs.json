@@ -14,6 +14,7 @@
     "src/AI/AI-llm-architecture/7.1.-fine-tuning-for-classification.md": "b4a9dfac9b4b324e229952dbd0b1ea0e79c63ebb",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "5661caca3222042e3a048aba357ff55a61c08236",
     "src/AI/AI-llm-architecture/README.md": "956becdc37915db37ad83c6f640a58cb9d8c73f9",
-    "src/SUMMARY.md": "219cf0ae52c687cc4909903d6830b986d430ced5"
+    "src/SUMMARY.md": "219cf0ae52c687cc4909903d6830b986d430ced5",
+    "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a"
   }
 }

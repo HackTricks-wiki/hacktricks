@@ -54,7 +54,7 @@ pub enum Option<T> {
 }
 ```
 
-Puedes usar funciones como `is_some()` o `is_none()` para comprobar el valor de `Option`.
+Puedes usar funciones como `is_some()` o `is_none()` para comprobar el valor de Option.
 
 
 ### Result, Ok y Err
@@ -372,9 +372,9 @@ fn main() {
 
 Rust ofrece sólidas garantías de seguridad de memoria de forma predeterminada, pero aun así puedes introducir vulnerabilidades críticas mediante código `unsafe`, problemas con dependencias o errores lógicos. La siguiente hoja de referencia reúne las primitivas que más probablemente usarás al realizar revisiones de seguridad ofensivas o defensivas de software Rust. Para consultar otras herramientas específicas de cada lenguaje, visita [Herramientas de revisión de código](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
 
-#### Código `unsafe` y seguridad de memoria
+#### Código unsafe y seguridad de memoria
 
-`unsafe` permite operaciones cuyos contratos de seguridad el compilador no puede demostrar; **no** desactiva las comprobaciones habituales del borrow checker ni las de límites. La corrupción de memoria puede producirse cuando una operación `unsafe` incumple su contrato, incluso dentro de una función expuesta como API segura.<sup>[[3]](#references)</sup>
+`unsafe` permite operaciones cuyos contratos de seguridad el compilador no puede demostrar; **no** desactiva las comprobaciones habituales del borrow checker ni las de límites. La corrupción de memoria puede producirse cuando una operación unsafe incumple su contrato, incluso dentro de una función expuesta como API segura.<sup>[[3]](#references)</sup>
 
 Al revisar el código fuente, busca las operaciones sin comprobaciones y rastrea los punteros y longitudes controlados por el atacante desde sus llamadores públicos:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
