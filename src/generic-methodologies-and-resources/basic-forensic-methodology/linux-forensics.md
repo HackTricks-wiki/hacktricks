@@ -1,17 +1,20 @@
-# Linux Forensics
+# <span class="translation-source-anchor" id="linux-forensics"></span>Forensiki za Linux
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Initial Information Gathering
+## <span class="translation-source-anchor" id="initial-information-gathering"></span>Ukusanyaji wa Taarifa za Awali
 
-### <span class="translation-source-anchor" id="basic-information"></span>Taarifa za msingi
+### <span class="translation-source-anchor" id="basic-information"></span>Taarifa za Msingi
 
-Kwanza kabisa, inashauriwa kuwa na **USB** yenye **binaries na libraries zinazojulikana kuwa salama** (unaweza tu kupata ubuntu na kunakili folda _/bin_, _/sbin_, _/lib,_ na _/lib64_), kisha u-mount USB hiyo, na ubadilishe environment variables ili kutumia binaries hizo:
+Kwanza kabisa, inapendekezwa kuwa na **USB** yenye **faili za binary na maktaba zinazojulikana kuwa salama ndani yake** (unaweza kuchukua ubuntu na kunakili folda _/bin_, _/sbin_, _/lib,_ na _/lib64_), kisha uunganishe USB kwenye mfumo na ubadilishe vigeu vya mazingira ili kutumia faili hizo za binary:
+
 ```bash
 export PATH=/mnt/usb/bin:/mnt/usb/sbin
 export LD_LIBRARY_PATH=/mnt/usb/lib:/mnt/usb/lib64
 ```
-Baada ya kusanidi mfumo kutumia binaries salama na zinazojulikana, unaweza kuanza **kutoa baadhi ya taarifa za msingi**:
+
+Baada ya kusanidi mfumo utumie binaries nzuri na zinazojulikana, unaweza kuanza **kukusanya taarifa za msingi**:
+
 ```bash
 date #Date and time (Clock may be skewed, Might be at a different timezone)
 uname -a #OS info
@@ -29,46 +32,50 @@ cat /etc/passwd #Unexpected data?
 cat /etc/shadow #Unexpected data?
 find /directory -type f -mtime -1 -print #Find modified files during the last minute in the directory
 ```
-#### Taarifa za kutiliwa shaka
 
-Unapopata taarifa za msingi, unapaswa kuangalia vitu visivyo vya kawaida kama:
+#### <span class="translation-source-anchor" id="taarifa-za-kutiliwa-shaka"></span><span class="translation-source-anchor" id="suspicious-information"></span>Taarifa zinazotia shaka
 
-- **Root processes** kwa kawaida huendeshwa kwa PIDS ndogo, kwa hivyo ukipata root process yenye PID kubwa unaweza kuwa na mashaka
-- Angalia **registered logins** za users wasio na shell ndani ya `/etc/passwd`
-- Angalia **password hashes** ndani ya `/etc/shadow` za users wasio na shell
+Unapokusanya taarifa za msingi, unapaswa kuangalia mambo yasiyo ya kawaida kama:
 
-### Memory Dump
+- **Michakato ya root** kwa kawaida huendeshwa ikiwa na PID ndogo, kwa hivyo ukipata mchakato wa root wenye PID kubwa, unaweza kushuku kuwa kuna tatizo
+- Angalia **uingiaji uliosajiliwa** wa watumiaji wasio na shell ndani ya `/etc/passwd`
+- Angalia **hash za nywila** ndani ya `/etc/shadow` kwa watumiaji wasio na shell
 
-Ili kupata memory ya mfumo unaoendesha, inapendekezwa kutumia [**LiME**](https://github.com/504ensicsLabs/LiME).\
-Ili **ku-compile**, unahitaji kutumia **kernel ileile** inayotumiwa na mashine ya victim.
+### <span class="translation-source-anchor" id="memory-dump"></span>Nakala ya Kumbukumbu
+
+Ili kupata kumbukumbu ya mfumo unaoendesha kazi, inapendekezwa kutumia [**LiME**](https://github.com/504ensicsLabs/LiME).\
+Ili **kuikompaili**, unahitaji kutumia **kernel ileile** inayotumiwa na mashine ya mhanga.
 
 > [!TIP]
-> Kumbuka kwamba **huwezi kusakinisha LiME au kitu kingine chochote** kwenye mashine ya victim, kwa sababu kufanya hivyo kutasababisha mabadiliko kadhaa ndani yake
+> Kumbuka kwamba **huwezi kusakinisha LiME au kitu kingine chochote** kwenye mashine ya mhanga kwa sababu kitafanya mabadiliko kadhaa kwenye mashine hiyo
 
-Kwa hivyo, ikiwa una toleo linalofanana la Ubuntu, unaweza kutumia `apt-get install lime-forensics-dkms`\
-Katika hali nyingine, unahitaji kupakua [**LiME**](https://github.com/504ensicsLabs/LiME) kutoka github na kui-compile kwa kutumia kernel headers sahihi. Ili **kupata kernel headers kamili** za mashine ya victim, unaweza tu **kunakili directory** `/lib/modules/<kernel version>` kwenye mashine yako, kisha **u-compile** LiME kwa kuzitumia:
+Kwa hiyo, ikiwa una toleo linalofanana kabisa la Ubuntu, unaweza kutumia `apt-get install lime-forensics-dkms`\
+Katika hali nyingine, unahitaji kupakua [**LiME**](https://github.com/504ensicsLabs/LiME) kutoka GitHub na kuikompaili kwa kutumia faili sahihi za vichwa vya kernel. Ili **kupata faili za vichwa vya kernel zinazolingana kabisa** na za mashine ya mhanga, unaweza **kunakili saraka** `/lib/modules/<kernel version>` kwenye mashine yako, kisha **kuikompaili** LiME kwa kuzitumia:
+
 ```bash
 make -C /lib/modules/<kernel version>/build M=$PWD
 sudo insmod lime.ko "path=/home/sansforensics/Desktop/mem_dump.bin format=lime"
 ```
-LiME inasaidia **formats** 3:
 
-- Raw (kila segment imeunganishwa pamoja)
-- Padded (sawa na raw, lakini ikiwa na zero kwenye bits za kulia)
-- Lime (format inayopendekezwa yenye metadata
+LiME inasaidia **miundo** 3:
 
-LiME pia inaweza kutumika **kutuma dump kupitia mtandao** badala ya kuihifadhi kwenye mfumo kwa kutumia kitu kama: `path=tcp:4444`
+- Raw (kila sehemu imeunganishwa na zinazofuata)
+- Padded (sawa na raw, lakini ina sifuri kwenye biti za upande wa kulia)
+- Lime (muundo unaopendekezwa wenye metadata
 
-### Disk Imaging
+LiME pia inaweza kutumika **kutuma dump kupitia mtandao** badala ya kuihifadhi kwenye mfumo, kwa kutumia kitu kama: `path=tcp:4444`
 
-#### Kuzima
+### <span class="translation-source-anchor" id="disk-imaging"></span>Kutengeneza taswira ya diski
 
-Kwanza kabisa, utahitaji **kuzima mfumo**. Hili si chaguo kila wakati kwa sababu wakati mwingine mfumo utakuwa production server ambayo kampuni haiwezi kumudu kuizima.\
-Kuna **njia 2 za kuzima mfumo**, **kuzima kwa kawaida** na **kuzima kwa "plug the plug"**. Ya kwanza itaruhusu **processes kusitishwa kama kawaida** na **filesystem** **kusawazishwa**, lakini pia itaruhusu **malware** inayoweza kuwepo **kuharibu ushahidi**. Mbinu ya "pull the plug" inaweza kusababisha **upotevu wa taarifa fulani** (si taarifa nyingi zitapotea kwa sababu tayari tulichukua image ya memory) na **malware haitapata fursa yoyote** ya kufanya chochote kuihusu. Kwa hiyo, ikiwa **unashuku** kwamba kunaweza kuwa na **malware**, tekeleza tu **`sync`** **command** kwenye mfumo kisha pull the plug.
+#### <span class="translation-source-anchor" id="kuzima"></span><span class="translation-source-anchor" id="shutting-down"></span>Kuzima mfumo
 
-#### Kuchukua image ya disk
+Kwanza kabisa, utahitaji **kuzima mfumo**. Hili haliwezekani kila wakati, kwa sababu wakati mwingine mfumo utakuwa seva ya uzalishaji ambayo kampuni haiwezi kumudu kuizima.\
+Kuna **njia 2** za kuzima mfumo: **kuzima kwa kawaida** na **kuzima kwa "kuchomoa plagi"**. Njia ya kwanza itaruhusu **michakato kusitishwa kama kawaida** na **mfumo wa faili** **kusawazishwa**, lakini pia itaruhusu **malware** inayoweza kuwepo **kuharibu ushahidi**. Mbinu ya "kuchomoa plagi" inaweza kusababisha **upotevu fulani wa taarifa** (si taarifa nyingi zitakazopotea, kwa kuwa tayari tumechukua taswira ya kumbukumbu), na **malware haitakuwa na fursa yoyote** ya kuchukua hatua. Kwa hiyo, ikiwa **unashuku** kwamba huenda kuna **malware**, tekeleza tu **amri** **`sync`** kwenye mfumo na uchomoe plagi.
 
-Ni muhimu kutambua kwamba **kabla ya kuunganisha kompyuta yako na kitu chochote kinachohusiana na kesi**, unahitaji kuhakikisha kwamba ita**mounted as read only** ili kuepuka kubadilisha taarifa yoyote.
+#### <span class="translation-source-anchor" id="kuchukua-image-ya-disk"></span><span class="translation-source-anchor" id="taking-an-image-of-the-disk"></span>Kuchukua taswira ya diski
+
+Ni muhimu kutambua kwamba **kabla ya kuunganisha kompyuta yako na kitu chochote kinachohusiana na kesi**, unahitaji kuhakikisha kwamba kitaunganishwa **kwa hali ya kusoma pekee** ili kuepuka kubadilisha taarifa yoyote.
+
 ```bash
 #Create a raw copy of the disk
 dd if=<subject device> of=<image file> bs=512
@@ -77,9 +84,11 @@ dd if=<subject device> of=<image file> bs=512
 dcfldd if=<subject device> of=<image file> bs=512 hash=<algorithm> hashwindow=<chunk size> hashlog=<hash file>
 dcfldd if=/dev/sdc of=/media/usb/pc.image hash=sha256 hashwindow=1M hashlog=/media/usb/pc.hashes
 ```
-### Uchambuzi wa awali wa Disk Image
 
-Kutengeneza image ya diski bila data zaidi.
+### <span class="translation-source-anchor" id="uchambuzi-wa-awali-wa-disk-image"></span><span class="translation-source-anchor" id="disk-image-pre-analysis"></span>Uchambuzi wa awali wa taswira ya diski
+
+Kutengeneza taswira ya taswira ya diski bila data zaidi.
+
 ```bash
 #Find out if it's a disk image using "file" command
 file disk.img
@@ -91,12 +100,12 @@ raw
 #You can list supported types with
 img_stat -i list
 Supported image format types:
-raw (Single or split raw file (dd))
-aff (Advanced Forensic Format)
-afd (AFF Multiple File)
-afm (AFF with external metadata)
-afflib (All AFFLIB image formats (including beta ones))
-ewf (Expert Witness Format (EnCase))
+        raw (Single or split raw file (dd))
+        aff (Advanced Forensic Format)
+        afd (AFF Multiple File)
+        afm (AFF with external metadata)
+        afflib (All AFFLIB image formats (including beta ones))
+        ewf (Expert Witness Format (EnCase))
 
 #Data of the image
 fsstat -i raw -f ext4 disk.img
@@ -132,32 +141,34 @@ r/r 16: secret.txt
 icat -i raw -f ext4 disk.img 16
 ThisisTheMasterSecret
 ```
-## Tafuta Malware inayojulikana
 
-### Faili za Mfumo Zilizorekebishwa
+## <span class="translation-source-anchor" id="search-for-known-malware"></span>Tafuta Malware inayojulikana
 
-Linux hutoa tools za kuhakikisha uadilifu wa vipengele vya mfumo, jambo muhimu katika kutambua faili zinazoweza kuwa na matatizo.<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="faili-za-mfumo-zilizorekebishwa"></span><span class="translation-source-anchor" id="modified-system-files"></span>Faili za Mfumo Zilizobadilishwa
 
-- **RedHat-based systems**: Tumia `rpm -Va` kufanya ukaguzi wa kina.
-- **Debian-based systems**: Tumia `dpkg --verify` kwa uthibitishaji wa awali, kisha `debsums | grep -v "OK$"` (baada ya kusakinisha `debsums` kwa `apt-get install debsums`) ili kutambua matatizo yoyote.
+Linux ina zana za kuhakikisha uadilifu wa vipengele vya mfumo, jambo muhimu katika kugundua faili zinazoweza kuwa na matatizo.<sup>[[1]](#references)</sup>
 
-### Malware/Rootkit Detectors
+- **Mifumo inayotegemea RedHat**: Tumia `rpm -Va` kufanya ukaguzi wa kina.
+- **Mifumo inayotegemea Debian**: Tumia `dpkg --verify` kwa uthibitishaji wa awali, ikifuatiwa na `debsums | grep -v "OK$"` (baada ya kusakinisha `debsums` kwa kutumia `apt-get install debsums`) ili kubaini matatizo yoyote.
 
-Soma ukurasa ufuatao ili kujifunza kuhusu tools zinazoweza kusaidia kupata Malware:
+### <span class="translation-source-anchor" id="malwarerootkit-detectors"></span>Zana za Kugundua Malware/Rootkit
+
+Soma ukurasa ufuatao ili kujifunza kuhusu zana zinazoweza kusaidia kupata malware:
 
 
 {{#ref}}
 malware-analysis.md
 {{#endref}}
 
-## Tafuta programu zilizosakinishwa
+## <span class="translation-source-anchor" id="search-installed-programs"></span>Tafuta programu zilizosakinishwa
 
-Ili kutafuta kwa ufanisi programu zilizosakinishwa kwenye Debian na RedHat systems, zingatia kutumia system logs na databases pamoja na ukaguzi wa kawaida katika directories zinazotumika sana.<sup>[[1]](#references)</sup>
+Ili kutafuta kwa ufanisi programu zilizosakinishwa kwenye mifumo ya Debian na RedHat, tumia kumbukumbu na hifadhidata za mfumo pamoja na ukaguzi wa moja kwa moja katika saraka za kawaida.<sup>[[1]](#references)</sup>
 
-- Kwa Debian, kagua _**`/var/lib/dpkg/status`**_ na _**`/var/log/dpkg.log`**_ ili kupata maelezo kuhusu usakinishaji wa packages, ukitumia `grep` kuchuja taarifa mahususi.
-- Watumiaji wa RedHat wanaweza kuuliza RPM database kwa `rpm -qa --root=/mntpath/var/lib/rpm` ili kuorodhesha packages zilizosakinishwa.
+- Kwa Debian, kagua _**`/var/lib/dpkg/status`**_ na _**`/var/log/dpkg.log`**_ ili kupata maelezo kuhusu usakinishaji wa vifurushi, ukitumia `grep` kuchuja taarifa mahususi.
+- Watumiaji wa RedHat wanaweza kuuliza hifadhidata ya RPM kwa kutumia `rpm -qa --root=/mntpath/var/lib/rpm` ili kuorodhesha vifurushi vilivyosakinishwa.
 
-Ili kugundua software iliyosakinishwa manually au nje ya package managers hawa, chunguza directories kama _**`/usr/local`**_, _**`/opt`**_, _**`/usr/sbin`**_, _**`/usr/bin`**_, _**`/bin`**_, na _**`/sbin`**_. Unganisha orodha za directories na commands mahususi za mfumo ili kutambua executables ambazo hazihusiani na packages zinazojulikana, na hivyo kuboresha utafutaji wako wa programu zote zilizosakinishwa.
+Ili kugundua programu zilizosakinishwa kwa mikono au nje ya wasimamizi hawa wa vifurushi, chunguza saraka kama _**`/usr/local`**_, _**`/opt`**_, _**`/usr/sbin`**_, _**`/usr/bin`**_, _**`/bin`**_, na _**`/sbin`**_. Changanya orodha za yaliyomo kwenye saraka na amri mahususi za mfumo ili kutambua faili zinazotekelezeka ambazo hazihusiani na vifurushi vinavyojulikana, na hivyo kuboresha utafutaji wako wa programu zote zilizosakinishwa.
+
 ```bash
 # Debian package and log details
 cat /var/lib/dpkg/status | grep -E "Package:|Status:"
@@ -173,64 +184,74 @@ find /sbin/ –exec rpm -qf {} \; | grep "is not"
 # Find exacuable files
 find / -type f -executable | grep <something>
 ```
-## Kurejesha Binary Zinazoendeshwa Zilizofutwa
 
-Fikiria mchakato uliotekelezwa kutoka /tmp/exec kisha ukafutwa. Inawezekana kuutoa
+## <span class="translation-source-anchor" id="kurejesha-binary-zinazoendeshwa-zilizofutwa"></span><span class="translation-source-anchor" id="recover-deleted-running-binaries"></span>Kurejesha Faili Binafsi za Programu Zinazoendelea Kufanya Kazi Zilizofutwa
+
+Fikiria mchakato ulioanzishwa kutoka /tmp/exec na kisha faili lake likafutwa. Inawezekana kulitoa.
+
 ```bash
 cd /proc/3746/ #PID with the exec file deleted
 head -1 maps #Get address of the file. It was 08048000-08049000
 dd if=mem bs=1 skip=08048000 count=1000 of=/tmp/exec2 #Recorver it
 ```
-## Uchambuzi wa Syscall Trace kwa SQLite na FTS5
 
-Wakati process bado inaendelea au inaweza kutekelezwa tena kwenye lab, **`strace`** inaweza kutoa trace ya haraka ya tabia bila kuhitaji kernel modules au telemetry kamili ya EDR. Kwa trace kubwa, epuka kusoma log ghafi moja kwa moja au kuibandika kwenye LLM: ihifadhi kwenye database ya **SQLite** na uulize tu sehemu ndogo unayohitaji.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
+## <span class="translation-source-anchor" id="uchambuzi-wa-syscall-trace-kwa-sqlite-na-fts5"></span><span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>Uchambuzi wa Awali wa Ufuatiliaji wa Syscall kwa SQLite na FTS5
+
+Mchakato unapokuwa bado unaendelea au unaweza kuendeshwa tena katika mazingira ya majaribio, **`strace`** inaweza kutoa rekodi ya haraka ya tabia bila kuhitaji moduli za kernel au data kamili ya ufuatiliaji ya EDR. Kwa rekodi kubwa za ufuatiliaji, epuka kusoma logi ghafi moja kwa moja au kuiweka kwenye LLM: ihifadhi katika hifadhidata ya **SQLite** na uulize sehemu ndogo tu unayohitaji.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
 
 > [!WARNING]
-> Kuambatisha `strace` hubadilisha muda wa process na kunaweza kuathiri race conditions au bugs nyingine dhaifu. Ikiwezekana, pendelea kuzaa upya tatizo kwenye mfumo wa copy/lab.
+> Kuambatisha `strace` hubadilisha muda wa utekelezaji wa mchakato na kunaweza kuathiri hali za ushindani au hitilafu nyingine zinazotegemea sana muda. Inapowezekana, pendelea kurudia jaribio kwenye nakala ya mfumo au katika mazingira ya majaribio.
 
-### Kukusanya
+### <span class="translation-source-anchor" id="kukusanya"></span><span class="translation-source-anchor" id="capture"></span>Kunasa
 
-Kwa process mpya:
+Kwa mchakato mpya:
+
 ```bash
 strace -ff -ttt -yy -s 4096 -o /tmp/trace.log <command>
 ```
+
 Kwa mchakato unaoendelea:
+
 ```bash
 strace -ff -ttt -yy -s 4096 -o /tmp/trace.log -p <PID>
 ```
+
 Chaguo muhimu:
 
-- `-ff`: fuata forks/threads na uhifadhi matokeo ya kila mchakato
-- `-ttt`: timestamps za epoch kwa ulinganishaji rahisi wa timeline
-- `-yy`: bainisha file descriptors kuwa paths/sockets zinazoziunga mkono inapowezekana
-- `-s 4096`: zuia path na buffer arguments ndefu zisikatwe
+- `-ff`: fuatilia michakato na threads zinazotokana na fork, na weka matokeo ya kila mchakato kivyake
+- `-ttt`: tumia mihuri ya muda ya epoch ili kurahisisha ulinganishaji wa matukio kwenye ratiba ya matukio
+- `-yy`: tambua njia za faili au soketi zinazohusishwa na file descriptors inapowezekana
+- `-s 4096`: zuia hoja ndefu za njia na buffer zisikatwe
 
-### Kusawazisha
+### <span class="translation-source-anchor" id="kusawazisha"></span><span class="translation-source-anchor" id="normalize"></span>Sawazisha
 
-Schema ya vitendo ni kuwa na safu moja kwa kila syscall na safu moja kwa kila argument:
+Schema inayofaa kwa matumizi ni kuwa na mstari mmoja kwa kila syscall na mstari mmoja kwa kila hoja:
+
 ```sql
 CREATE TABLE syscalls (
-id        INTEGER PRIMARY KEY,
-pid       INTEGER NOT NULL,
-timestamp REAL    NOT NULL,
-name      TEXT    NOT NULL,
-ret_val   INTEGER,
-errno     TEXT
+    id        INTEGER PRIMARY KEY,
+    pid       INTEGER NOT NULL,
+    timestamp REAL    NOT NULL,
+    name      TEXT    NOT NULL,
+    ret_val   INTEGER,
+    errno     TEXT
 );
 
 CREATE TABLE syscall_args (
-id         INTEGER PRIMARY KEY,
-syscall_id INTEGER NOT NULL REFERENCES syscalls(id),
-position   INTEGER NOT NULL,
-raw        TEXT    NOT NULL,
-type       INTEGER NOT NULL
+    id         INTEGER PRIMARY KEY,
+    syscall_id INTEGER NOT NULL REFERENCES syscalls(id),
+    position   INTEGER NOT NULL,
+    raw        TEXT    NOT NULL,
+    type       INTEGER NOT NULL
 );
 ```
-Hii huepuka kujaribu kuweka mistari ya syscall yenye miundo tofauti katika jedwali moja pana na kufanya joins ziwe rahisi kutabirika wakati wa triage.
 
-### Index maandishi yenye hoja nyingi kwa FTS5
+Hii huepusha kujaribu kubana mistari ya syscall yenye miundo tofauti katika jedwali moja pana na hufanya miunganisho ya data iwe ya kutabirika wakati wa uchunguzi wa awali.
 
-Utafutaji wa njia kwa kutumia `LIKE "%...%"` huwa wa polepole sana kwenye traces kubwa. Unda index ya FTS5 kwa maandishi ya hoja na utafute humo badala yake:
+### <span class="translation-source-anchor" id="index-maandishi-yenye-hoja-nyingi-kwa-fts5"></span><span class="translation-source-anchor" id="index-text-heavy-arguments-with-fts5"></span>Unda faharasa ya hoja zenye maandishi mengi kwa kutumia FTS5
+
+Utafutaji wa njia za faili kwa mbinu rahisi ukitumia `LIKE "%...%"` huwa wa polepole sana kwenye rekodi kubwa za ufuatiliaji. Badala yake, unda faharasa ya FTS5 kwa maandishi ya hoja na uitumie kutafuta:
+
 ```sql
 CREATE VIRTUAL TABLE syscall_args_fts
 USING fts5(raw, content='syscall_args', content_rowid='id');
@@ -238,40 +259,44 @@ USING fts5(raw, content='syscall_args', content_rowid='id');
 INSERT INTO syscall_args_fts(rowid, raw)
 SELECT id, raw FROM syscall_args;
 ```
-Mfano: kurejesha shughuli za faili chini ya `/tmp` bila kuchanganua kila safu:
+
+Mfano: rejesha shughuli za faili chini ya `/tmp` bila kuchanganua kila safu:
+
 ```sql
 SELECT s.timestamp, s.pid, s.name, a.position, a.raw
 FROM syscall_args_fts f
 JOIN syscall_args a ON a.id = f.rowid
 JOIN syscalls s ON s.id = a.syscall_id
 WHERE syscall_args_fts MATCH 'tmp'
-AND s.name IN ('openat', 'stat', 'lstat', 'rename', 'unlink', 'execve')
+  AND s.name IN ('openat', 'stat', 'lstat', 'rename', 'unlink', 'execve')
 ORDER BY s.timestamp;
 ```
-### Uchunguzi wenye ishara muhimu
 
-- **PATH hijacking / fake sudo**: tafuta shughuli za kuandika na `chmod`/`rename` chini ya `~/.local/bin/`, kisha zilinganisha na `execve` za baadaye za majina yanayoonekana kuwa ya privileged kama vile `sudo`.
-- **TOCTOU kwenye temporary files**: fuatilia njia ileile ya `/tmp/...` kwenye `stat`, `access`, `openat`, `rename`, `unlink`, `link`, `symlink`, na `execve` ili kubaini mapengo kati ya ukaguzi na matumizi.
-- **Chanzo halisi cha crash**: linganisha `mmap` ya file na uandishi au ufupishaji wa inode/path ileile na process nyingine, kisha kagua mfuatano wa signal/exit kwa `SIGBUS`.
-- **Urejeshaji wa network destination**: chuja `connect`, `sendto`, `sendmsg`, `recvfrom`, na arguments zinazohusiana na socket ili kutoa peer IPs na ports.
+### <span class="translation-source-anchor" id="uchunguzi-wenye-ishara-muhimu"></span><span class="translation-source-anchor" id="high-signal-investigations"></span>Uchunguzi wenye viashiria muhimu
 
-### Uchambuzi wa trace kwa msaada wa LLM
+- **Utekaji wa PATH / sudo bandia**: tafuta uandishi wa faili na shughuli za `chmod`/`rename` chini ya `~/.local/bin/`, kisha linganisha na `execve` za baadaye za majina yanayoonekana kuwa ya programu zenye ruhusa maalum, kama `sudo`.
+- **TOCTOU kwenye faili za muda**: tumia njia ileile ya `/tmp/...` kama kiunganishi katika `stat`, `access`, `openat`, `rename`, `unlink`, `link`, `symlink`, na `execve` ili kutambua mianya kati ya ukaguzi na matumizi.
+- **Chanzo kikuu cha hitilafu ya programu**: linganisha `mmap` ya faili na uandishi au ufupishaji wa inode/njia hiyo hiyo unaofanywa na mchakato mwingine, kisha kagua mfuatano wa signal na exit kwa `SIGBUS`.
+- **Kubaini upya anwani za mtandao zilizolengwa**: chuja `connect`, `sendto`, `sendmsg`, `recvfrom`, na hoja zinazohusiana na socket ili kutoa IP na port za upande wa pili wa muunganisho.
 
-Ukitaka LLM ikusaidie, mpe SQLite handle ya **read-only** na schema kamili. Iruhusu itoe raw SQL badala ya kuficha database nyuma ya helper functions finyu. Hii kwa kawaida hufanya kazi vizuri zaidi kwa joins, temporal correlation, na FTS lookups.
+### <span class="translation-source-anchor" id="uchambuzi-wa-trace-kwa-msaada-wa-llm"></span><span class="translation-source-anchor" id="llm-assisted-trace-analysis"></span>Uchambuzi wa trace unaosaidiwa na LLM
+
+Ikiwa unataka LLM ikusaidie, ipatie muunganisho wa SQLite wa **kusoma pekee** na schema nzima. Iruhusu itoe SQL moja kwa moja badala ya kuweka database nyuma ya vitendakazi saidizi vyenye uwezo finyu. Kwa kawaida, njia hii hufanya kazi vizuri zaidi kwa joins, kulinganisha matukio kwa wakati, na utafutaji wa FTS.
 
 Kanuni za vitendo:
 
-- Weka database katika hali ya read-only, kwa mfano kwa `sqlite3 'file:trace.db?mode=ro'`.
-- Mpe model mifano ya queries halali za `JOIN` na `FTS5 MATCH`.
-- **Usibandike** raw multi-GB `strace` logs kwenye prompt.
+- Hakikisha database ni ya kusoma pekee, kwa mfano kwa kutumia `sqlite3 'file:trace.db?mode=ro'`.
+- Ipe modeli mifano ya hoja halali za `JOIN` na `FTS5 MATCH`.
+- **Usibandike** log ghafi za `strace` zenye ukubwa wa GB nyingi kwenye prompt.
 - Uliza maswali mahususi kama:
-- "Orodhesha files persistent zilizoandikwa na program hii."
-- "Je, iliunda au kubadilisha executables katika directories za PATH zinazodhibitiwa na user?"
-- "Eleza kwa nini trace hii inaishia kwenye SIGBUS."
+  - "Orodhesha faili zinazobaki baada ya programu hii kumaliza ambazo iliandika."
+  - "Je, iliunda au kubadilisha executable katika saraka za PATH zinazodhibitiwa na mtumiaji?"
+  - "Eleza kwa nini trace hii inaishia kwenye SIGBUS."
 
-## Kagua maeneo ya Autostart
+## <span class="translation-source-anchor" id="inspect-autostart-locations"></span>Kagua maeneo ya Autostart
 
-### Kazi zilizopangwa
+### <span class="translation-source-anchor" id="kazi-zilizopangwa"></span><span class="translation-source-anchor" id="scheduled-tasks"></span>Kazi Zilizoratibiwa
+
 ```bash
 cat /var/spool/cron/crontabs/*  \
 /var/spool/cron/atjobs \
@@ -285,8 +310,10 @@ cat /var/spool/cron/crontabs/*  \
 #MacOS
 ls -l /usr/lib/cron/tabs/ /Library/LaunchAgents/ /Library/LaunchDaemons/ ~/Library/LaunchAgents/
 ```
-#### Uwindaji: Matumizi mabaya ya Cron/Anacron kupitia 0anacron na stubs zinazotiliwa shaka
-Washambuliaji mara nyingi huhariri stub ya 0anacron iliyopo katika kila saraka ya /etc/cron.*/ ili kuhakikisha utekelezaji wa mara kwa mara.<sup>[[4]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="uwindaji-matumizi-mabaya-ya-cronanacron-kupitia-0anacron-na-stubs-zinazotiliwa-shaka"></span><span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>Uwindaji: Matumizi mabaya ya Cron/Anacron kupitia 0anacron na stub zinazotia shaka
+Washambuliaji mara nyingi huhariri stub ya 0anacron iliyopo chini ya kila saraka ya /etc/cron.*/ ili kuhakikisha inatekelezwa mara kwa mara.<sup>[[4]](#references)</sup>
+
 ```bash
 # List 0anacron files and their timestamps/sizes
 for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron"; done
@@ -294,8 +321,10 @@ for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron
 # Look for obvious execution of shells or downloaders embedded in cron stubs
 grep -R --line-number -E 'curl|wget|/bin/sh|python|bash -c' /etc/cron.*/* 2>/dev/null
 ```
-#### Utafutaji: kurejesha ugumu wa SSH na shells za backdoor
-Mabadiliko kwenye sshd_config na shells za akaunti za mfumo ni mbinu za kawaida za post-exploitation za kudumisha ufikiaji.<sup>[[4]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="utafutaji-kurejesha-ugumu-wa-ssh-na-shells-za-backdoor"></span><span class="translation-source-anchor" id="hunt-ssh-hardening-rollback-and-backdoor-shells"></span>Uwindaji: Kubatilishwa kwa uimarishaji wa SSH na shell za backdoor
+Mabadiliko kwenye sshd_config na shell za akaunti za mfumo ni ya kawaida baada ya unyonyaji wa udhaifu ili kudumisha ufikiaji.<sup>[[4]](#references)</sup>
+
 ```bash
 # Root login enablement (flag "yes" or lax values)
 grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
@@ -303,31 +332,35 @@ grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
 # System accounts with interactive shells (e.g., games → /bin/sh)
 awk -F: '($7 ~ /bin\/(sh|bash|zsh)/ && $1 ~ /^(games|lp|sync|shutdown|halt|mail|operator)$/) {print}' /etc/passwd
 ```
-#### Hunt: Alama za Cloud C2 (Dropbox/Cloudflare Tunnel)
-- Dropbox API beacons kwa kawaida hutumia api.dropboxapi.com au content.dropboxapi.com kupitia HTTPS pamoja na tokeni za Authorization: Bearer.
-- Fanya hunt katika proxy/Zeek/NetFlow kutafuta Dropbox egress isiyotarajiwa kutoka kwenye servers.
-- Cloudflare Tunnel (`cloudflared`) hutoa C2 ya akiba kupitia outbound 443.<sup>[[4]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="hunt-alama-za-cloud-c2-dropboxcloudflare-tunnel"></span><span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>Utafutaji: Viashiria vya Cloud C2 (Dropbox/Cloudflare Tunnel)
+- Beacons za Dropbox API kwa kawaida hutumia api.dropboxapi.com au content.dropboxapi.com kupitia HTTPS zikiwa na tokeni za Authorization: Bearer.
+  - Tafuta katika proxy/Zeek/NetFlow trafiki isiyotarajiwa inayotoka kwenye seva kwenda Dropbox.
+- Cloudflare Tunnel (`cloudflared`) hutoa C2 ya akiba kupitia muunganisho unaotoka kwenye port 443.<sup>[[4]](#references)</sup>
+
 ```bash
 ps aux | grep -E '[c]loudflared|trycloudflare'
 systemctl list-units | grep -i cloudflared
 ```
-### Services
 
-Njia ambapo malware inaweza kusakinishwa kama service:
+### <span class="translation-source-anchor" id="services"></span>Huduma
 
-- **/etc/inittab**: Huita initialization scripts kama rc.sysinit, ambazo huelekeza zaidi kwenye startup scripts.
-- **/etc/rc.d/** na **/etc/rc.boot/**: Zina scripts za kuanzisha service, huku ya mwisho ikipatikana katika matoleo ya zamani ya Linux.
-- **/etc/init.d/**: Hutumiwa katika baadhi ya matoleo ya Linux kama Debian kwa kuhifadhi startup scripts.
-- Services pia zinaweza kuamilishwa kupitia **/etc/inetd.conf** au **/etc/xinetd/**, kulingana na Linux variant.
-- **/etc/systemd/system**: Directory ya system na service manager scripts.
-- **/etc/systemd/system/multi-user.target.wants/**: Ina links za services zinazopaswa kuanzishwa katika multi-user runlevel.
-- **/usr/local/etc/rc.d/**: Kwa services maalum au za third-party.
-- **\~/.config/autostart/**: Kwa applications za automatic startup zinazohusiana na user, ambazo zinaweza kuwa sehemu ya kujificha kwa malware inayolenga user.
-- **/lib/systemd/system/**: System-wide default unit files zinazotolewa na packages zilizosakinishwa.
+Njia za faili ambako malware inaweza kusakinishwa kama huduma:
 
-#### Utafutaji: systemd timers na transient units
+- **/etc/inittab**: Huita hati za uanzishaji kama rc.sysinit, ambazo huelekeza zaidi kwenye hati za kuanza kwa mfumo.
+- **/etc/rc.d/** na **/etc/rc.boot/**: Zina hati za kuanzisha huduma; ya pili hupatikana katika matoleo ya zamani ya Linux.
+- **/etc/init.d/**: Hutumika katika baadhi ya matoleo ya Linux kama Debian kuhifadhi hati za kuanza kwa mfumo.
+- Huduma pia zinaweza kuwashwa kupitia **/etc/inetd.conf** au **/etc/xinetd/**, kutegemea aina ya Linux.
+- **/etc/systemd/system**: Saraka ya hati za msimamizi wa mfumo na huduma.
+- **/etc/systemd/system/multi-user.target.wants/**: Ina viungo vya huduma zinazopaswa kuanzishwa katika kiwango cha uendeshaji cha watumiaji wengi.
+- **/usr/local/etc/rc.d/**: Kwa huduma maalum au za wahusika wengine.
+- **\~/.config/autostart/**: Kwa programu za mtumiaji mahususi zinazoanza kiotomatiki, ambayo inaweza kuwa sehemu ya kujificha kwa malware inayomlenga mtumiaji.
+- **/lib/systemd/system/**: Faili chaguomsingi za unit za mfumo mzima zinazotolewa na vifurushi vilivyosakinishwa.
 
-Systemd persistence haiishii kwenye `.service` files. Chunguza `.timer` units, user-level units, na **transient units** zinazoundwa wakati wa runtime.
+#### <span class="translation-source-anchor" id="utafutaji-systemd-timers-na-transient-units"></span><span class="translation-source-anchor" id="hunt-systemd-timers-and-transient-units"></span>Uwindaji: vipima muda vya systemd na unit za muda
+
+Mbinu ya kudumisha uwepo kupitia systemd haiishii kwenye faili za `.service`. Chunguza unit za `.timer`, unit za kiwango cha mtumiaji, na **unit za muda** zinazoundwa wakati mfumo unaendelea kufanya kazi.
+
 ```bash
 # Enumerate timers and inspect referenced services
 systemctl list-timers --all
@@ -345,50 +378,52 @@ find /run/systemd/transient -maxdepth 2 -type f -ls 2>/dev/null
 journalctl -u <name>.service
 journalctl _SYSTEMD_UNIT=<name>.service
 ```
-Transient units ni rahisi kupuuzwa kwa sababu `/run/systemd/transient/` ni **non-persistent**. Ikiwa unakusanya live image, ikusanye kabla ya kuzima mfumo.
 
-### Kernel Modules
+Vitengo vya muda mfupi ni rahisi kuvipuuza kwa sababu `/run/systemd/transient/` **haidumu**. Ikiwa unakusanya picha ya mfumo ukiwa unaendelea kufanya kazi, ichukue kabla ya kuuzima.
 
-Linux kernel modules, ambazo mara nyingi hutumiwa na malware kama vipengele vya rootkit, hupakiwa wakati wa kuwasha mfumo. Saraka na faili muhimu kwa modules hizi ni pamoja na:
+### <span class="translation-source-anchor" id="kernel-modules"></span>Moduli za Kernel
 
-- **/lib/modules/$(uname -r)**: Huhifadhi modules za kernel version inayoendesha.
-- **/etc/modprobe.d**: Ina configuration files za kudhibiti upakiaji wa modules.
-- **/etc/modprobe** na **/etc/modprobe.conf**: Faili za global module settings.
+Moduli za kernel ya Linux, ambazo mara nyingi hutumiwa na programu hasidi kama sehemu za rootkit, hupakiwa mfumo unapoanza. Saraka na faili muhimu kwa moduli hizi ni pamoja na:
 
-### Other Autostart Locations
+- **/lib/modules/$(uname -r)**: Huhifadhi moduli za toleo la kernel linaloendeshwa.
+- **/etc/modprobe.d**: Ina faili za usanidi zinazodhibiti upakiaji wa moduli.
+- **/etc/modprobe** na **/etc/modprobe.conf**: Faili za mipangilio ya moduli inayotumika kwa mfumo mzima.
 
-Linux hutumia faili mbalimbali kutekeleza programu kiotomatiki mtumiaji anapoingia, ambazo zinaweza kuwa na malware:
+### <span class="translation-source-anchor" id="other-autostart-locations"></span>Maeneo Mengine ya Kuanzisha Programu Kiotomatiki
+
+Linux hutumia faili mbalimbali kutekeleza programu kiotomatiki mtumiaji anapoingia, na faili hizo zinaweza kuwa na programu hasidi:
 
 - **/etc/profile.d/**\*, **/etc/profile**, na **/etc/bash.bashrc**: Hutekelezwa mtumiaji yeyote anapoingia.
-- **\~/.bashrc**, **\~/.bash_profile**, **\~/.profile**, na **\~/.config/autostart**: Faili mahususi za mtumiaji zinazoendeshwa anapoingia.
-- **/etc/rc.local**: Huendeshwa baada ya system services zote kuanza, ikiashiria mwisho wa mpito kwenda kwenye multiuser environment.
+- **\~/.bashrc**, **\~/.bash_profile**, **\~/.profile**, na **\~/.config/autostart**: Faili maalumu kwa kila mtumiaji zinazotekelezwa anapoingia.
+- **/etc/rc.local**: Hutekelezwa baada ya huduma zote za mfumo kuanza, ikiashiria mwisho wa mpito kuelekea mazingira yenye watumiaji wengi.
 
-## Examine Logs
+## <span class="translation-source-anchor" id="examine-logs"></span>Chunguza Kumbukumbu za Matukio
 
-Linux systems hufuatilia shughuli za watumiaji na matukio ya mfumo kupitia log files mbalimbali. Logs hizi ni muhimu katika kutambua unauthorized access, malware infections, na security incidents nyingine.<sup>[[2]](#references)</sup> Log files muhimu ni pamoja na:
+Mifumo ya Linux hufuatilia shughuli za watumiaji na matukio ya mfumo kupitia faili mbalimbali za kumbukumbu. Kumbukumbu hizi ni muhimu sana katika kutambua ufikiaji usioidhinishwa, maambukizi ya programu hasidi, na matukio mengine ya usalama.<sup>[[2]](#references)</sup> Faili muhimu za kumbukumbu ni pamoja na:
 
-- **/var/log/syslog** (Debian) au **/var/log/messages** (RedHat): Hunasa system-wide messages na shughuli.
-- **/var/log/auth.log** (Debian) au **/var/log/secure** (RedHat): Hurekodi authentication attempts, successful logins na failed logins.
-- Tumia `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log` kuchuja authentication events zinazohusiana.
-- **/var/log/boot.log**: Ina system startup messages.
-- **/var/log/maillog** au **/var/log/mail.log**: Hurekodi shughuli za email server, zikiwa muhimu katika kufuatilia email-related services.
-- **/var/log/kern.log**: Huhifadhi kernel messages, ikiwemo errors na warnings.
-- **/var/log/dmesg**: Ina device driver messages.
-- **/var/log/faillog**: Hurekodi failed login attempts, na kusaidia katika uchunguzi wa security breaches.
-- **/var/log/cron**: Hurekodi utekelezaji wa cron jobs.
-- **/var/log/daemon.log**: Hufuatilia shughuli za background services.
-- **/var/log/btmp**: Hurekodi failed login attempts.
-- **/var/log/httpd/**: Ina Apache HTTPD error na access logs.
-- **/var/log/mysqld.log** au **/var/log/mysql.log**: Hurekodi shughuli za MySQL database.
-- **/var/log/xferlog**: Hurekodi FTP file transfers.
-- **/var/log/**: Kagua kila mara logs zisizotarajiwa hapa.
+- **/var/log/syslog** (Debian) au **/var/log/messages** (RedHat): Hurekodi ujumbe na shughuli za mfumo mzima.
+- **/var/log/auth.log** (Debian) au **/var/log/secure** (RedHat): Hurekodi majaribio ya uthibitishaji, pamoja na kuingia kulikofanikiwa na kulikoshindikana.
+  - Tumia `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log` kuchuja matukio husika ya uthibitishaji.
+- **/var/log/boot.log**: Ina ujumbe wa kuanza kwa mfumo.
+- **/var/log/maillog** au **/var/log/mail.log**: Hurekodi shughuli za seva ya barua pepe, na ni muhimu kwa kufuatilia huduma zinazohusiana na barua pepe.
+- **/var/log/kern.log**: Huhifadhi ujumbe wa kernel, ikiwemo hitilafu na maonyo.
+- **/var/log/dmesg**: Huhifadhi ujumbe wa viendeshaji vya vifaa.
+- **/var/log/faillog**: Hurekodi majaribio ya kuingia yaliyoshindikana, na kusaidia katika uchunguzi wa uvunjaji wa usalama.
+- **/var/log/cron**: Hurekodi utekelezaji wa kazi za cron.
+- **/var/log/daemon.log**: Hufuatilia shughuli za huduma zinazoendeshwa chinichini.
+- **/var/log/btmp**: Huhifadhi taarifa za majaribio ya kuingia yaliyoshindikana.
+- **/var/log/httpd/**: Ina kumbukumbu za hitilafu na ufikiaji za Apache HTTPD.
+- **/var/log/mysqld.log** au **/var/log/mysql.log**: Hurekodi shughuli za hifadhidata ya MySQL.
+- **/var/log/xferlog**: Hurekodi uhamishaji wa faili kupitia FTP.
+- **/var/log/**: Kagua hapa kila mara ili kubaini kumbukumbu zisizotarajiwa.
 
 > [!TIP]
-> Linux system logs na audit subsystems zinaweza kuzimwa au kufutwa wakati wa intrusion au malware incident. Kwa kuwa logs kwenye Linux systems kwa ujumla zina baadhi ya taarifa muhimu zaidi kuhusu malicious activities, intruders huzifuta mara kwa mara. Kwa hiyo, unapochunguza log files zinazopatikana, ni muhimu kutafuta gaps au entries zilizo nje ya mpangilio, ambazo zinaweza kuashiria kufutwa au tampering.
+> Kumbukumbu za mfumo wa Linux na mifumo ya ukaguzi inaweza kuzimwa au kufutwa wakati wa uvamizi au tukio linalohusisha programu hasidi. Kwa sababu kumbukumbu za mifumo ya Linux kwa kawaida huwa na baadhi ya taarifa muhimu zaidi kuhusu shughuli hasidi, wavamizi huzifuta mara kwa mara. Kwa hiyo, unapochunguza faili za kumbukumbu zilizopo, ni muhimu kutafuta mapengo au maingizo yasiyofuata mpangilio wa wakati, ambayo yanaweza kuashiria kufutwa kwa taarifa au kuchezewa kwa kumbukumbu.
 
-### Journald triage (`journalctl`)
+### <span class="translation-source-anchor" id="journald-triage-journalctl"></span>Uchunguzi wa awali wa Journald (`journalctl`)
 
-Kwenye modern Linux hosts, **systemd journal** kwa kawaida ndiyo source yenye thamani kubwa zaidi kwa **service execution**, **auth events**, **package operations**, na **kernel/user-space messages**. Wakati wa live response, jaribu kuhifadhi **persistent** journal (`/var/log/journal/`) na **runtime** journal (`/run/log/journal/`) kwa sababu attacker activity ya muda mfupi inaweza kuwepo kwenye ya mwisho pekee.<sup>[[5]](#references)</sup>
+Kwenye mifumo ya kisasa ya Linux, **journal ya systemd** kwa kawaida ndiyo chanzo chenye thamani kubwa zaidi cha taarifa kuhusu **utekelezaji wa huduma**, **matukio ya uthibitishaji**, **shughuli za vifurushi**, na **ujumbe wa kernel na programu za nafasi ya mtumiaji**. Wakati wa kushughulikia tukio kwenye mfumo unaoendelea kufanya kazi, jaribu kuhifadhi journal **ya kudumu** (`/var/log/journal/`) na journal **ya wakati wa uendeshaji** (`/run/log/journal/`), kwa sababu huenda shughuli za muda mfupi za mshambuliaji zikapatikana kwenye ya pili pekee.<sup>[[5]](#references)</sup>
+
 ```bash
 # List available boots and pivot around the suspicious one
 journalctl --list-boots
@@ -408,11 +443,13 @@ journalctl _SYSTEMD_UNIT=cron.service
 journalctl _UID=0
 journalctl _EXE=/usr/sbin/useradd
 ```
-Sehemu muhimu za journal kwa ajili ya uchunguzi wa awali zinajumuisha `_SYSTEMD_UNIT`, `_EXE`, `_COMM`, `_CMDLINE`, `_UID`, `_GID`, `_PID`, `_BOOT_ID`, na `MESSAGE`. Ikiwa journald iliwekwa bila hifadhi endelevu, tarajia data ya hivi karibuni pekee chini ya `/run/log/journal/`.
 
-### Uchunguzi wa awali wa audit framework (`auditd`)
+Sehemu muhimu za journal kwa uchunguzi wa awali ni `_SYSTEMD_UNIT`, `_EXE`, `_COMM`, `_CMDLINE`, `_UID`, `_GID`, `_PID`, `_BOOT_ID`, na `MESSAGE`. Ikiwa journald ilisanidiwa bila hifadhi ya kudumu, tarajia data za hivi karibuni pekee chini ya `/run/log/journal/`.
 
-Ikiwa `auditd` imewezeshwa, ipendelee wakati wowote unapohitaji **utambuzi wa mchakato** kwa mabadiliko ya faili, utekelezaji wa amri, shughuli za kuingia, au usakinishaji wa package.<sup>[[6]](#references)</sup>
+### <span class="translation-source-anchor" id="uchunguzi-wa-awali-wa-audit-framework-auditd"></span><span class="translation-source-anchor" id="audit-framework-triage-auditd"></span>Uchunguzi wa awali wa mfumo wa ukaguzi (`auditd`)
+
+Ikiwa `auditd` imewashwa, ipendelee kila unapohitaji **kubainisha mchakato unaohusika** na mabadiliko ya faili, utekelezaji wa amri, shughuli za kuingia, au usakinishaji wa vifurushi.<sup>[[6]](#references)</sup>
+
 ```bash
 # Fast summaries
 aureport --start today --summary -i
@@ -427,12 +464,15 @@ ausearch --start today -m SERVICE_START,SERVICE_STOP -i
 # Software installation/update events (especially useful on RHEL-like systems)
 ausearch -m SOFTWARE_UPDATE -i
 ```
-Wakati rules zilitumwa zikiwa na keys, pivot kutoka kwenye hizo badala ya kufanya grep kwenye raw logs:
+
+Sheria zilipotumika zikiwa na funguo, anza uchunguzi kutoka kwa hizo badala ya kutafuta kwenye kumbukumbu ghafi kwa grep:
+
 ```bash
 ausearch --start this-week -k <rule_key> --raw | aureport --file --summary -i
 ausearch --start this-week -k <rule_key> --raw | aureport --user --summary -i
 ```
-**Linux huhifadhi command history kwa kila user**, ikihifadhiwa katika:
+
+**Linux huhifadhi historia ya amri kwa kila mtumiaji**, iliyohifadhiwa katika:
 
 - \~/.bash_history
 - \~/.zsh_history
@@ -440,39 +480,42 @@ ausearch --start this-week -k <rule_key> --raw | aureport --user --summary -i
 - \~/.python_history
 - \~/.\*\_history
 
-Zaidi ya hayo, command `last -Faiwx` hutoa orodha ya user logins. Ichunguze kwa logins zisizojulikana au zisizotarajiwa.
+Zaidi ya hayo, amri ya `last -Faiwx` hutoa orodha ya kuingia kwa watumiaji. Ichunguze ili kubaini kuingia kusikojulikana au kusikotarajiwa.
 
-Kagua files zinazoweza kutoa privileges za ziada:
+Kagua faili zinazoweza kutoa haki za ziada:
 
-- Kagua `/etc/sudoers` kwa privileges za user zisizotarajiwa ambazo huenda zilitolewa.
-- Kagua `/etc/sudoers.d/` kwa privileges za user zisizotarajiwa ambazo huenda zilitolewa.
-- Chunguza `/etc/groups` ili kutambua group memberships au permissions zisizo za kawaida.
-- Chunguza `/etc/passwd` ili kutambua group memberships au permissions zisizo za kawaida.
+- Kagua `/etc/sudoers` ili kubaini haki za mtumiaji zisizotarajiwa ambazo huenda zilitolewa.
+- Kagua `/etc/sudoers.d/` ili kubaini haki za mtumiaji zisizotarajiwa ambazo huenda zilitolewa.
+- Chunguza `/etc/groups` ili kutambua uanachama wowote wa makundi au ruhusa zisizo za kawaida.
+- Chunguza `/etc/passwd` ili kutambua uanachama wowote wa makundi au ruhusa zisizo za kawaida.
 
-Baadhi ya apps pia hutengeneza logs zake:
+Baadhi ya programu pia hutengeneza logi zake zenyewe:
 
-- **SSH**: Chunguza _\~/.ssh/authorized_keys_ na _\~/.ssh/known_hosts_ kwa remote connections zisizoidhinishwa.
-- **Gnome Desktop**: Kagua _\~/.recently-used.xbel_ kwa files zilizofikiwa hivi karibuni kupitia Gnome applications.
-- **Firefox/Chrome**: Kagua browser history na downloads katika _\~/.mozilla/firefox_ au _\~/.config/google-chrome_ kwa shughuli zinazotiliwa shaka.
-- **VIM**: Kagua _\~/.viminfo_ kwa maelezo ya matumizi, kama vile file paths zilizofikiwa na search history.
-- **Open Office**: Kagua document access za hivi karibuni ambazo zinaweza kuashiria files zilizoathiriwa.
-- **FTP/SFTP**: Kagua logs katika _\~/.ftp_history_ au _\~/.sftp_history_ kwa file transfers ambazo huenda hazijaidhinishwa.
-- **MySQL**: Chunguza _\~/.mysql_history_ kwa MySQL queries zilizotekelezwa, ambazo zinaweza kufichua database activities zisizoidhinishwa.
-- **Less**: Changanua _\~/.lesshst_ kwa usage history, ikijumuisha files zilizotazamwa na commands zilizotekelezwa.
-- **Git**: Chunguza _\~/.gitconfig_ na project _.git/logs_ kwa mabadiliko kwenye repositories.
+- **SSH**: Chunguza _\~/.ssh/authorized_keys_ na _\~/.ssh/known_hosts_ ili kubaini miunganisho ya mbali isiyoidhinishwa.
+- **Gnome Desktop**: Angalia _\~/.recently-used.xbel_ ili kuona faili zilizofunguliwa hivi karibuni kupitia programu za Gnome.
+- **Firefox/Chrome**: Kagua historia ya kivinjari na vipakuliwa katika _\~/.mozilla/firefox_ au _\~/.config/google-chrome_ ili kubaini shughuli za kutia shaka.
+- **VIM**: Kagua _\~/.viminfo_ ili kuona maelezo ya matumizi, kama vile njia za faili zilizofunguliwa na historia ya utafutaji.
+- **Open Office**: Kagua ufunguaji wa nyaraka wa hivi karibuni ambao unaweza kuashiria faili zilizodukuliwa.
+- **FTP/SFTP**: Kagua logi katika _\~/.ftp_history_ au _\~/.sftp_history_ ili kubaini uhamishaji wa faili ambao huenda haukuidhinishwa.
+- **MySQL**: Chunguza _\~/.mysql_history_ ili kuona hoja za MySQL zilizotekelezwa, ambazo zinaweza kufichua shughuli zisizoidhinishwa kwenye hifadhidata.
+- **Less**: Changanua _\~/.lesshst_ ili kuona historia ya matumizi, ikiwemo faili zilizotazamwa na amri zilizotekelezwa.
+- **Git**: Chunguza _\~/.gitconfig_ na _.git/logs_ za mradi ili kubaini mabadiliko kwenye hazina.
 
-### USB Logs
+### <span class="translation-source-anchor" id="usb-logs"></span>Logi za USB
 
-[**usbrip**](https://github.com/snovvcrash/usbrip) ni software ndogo iliyoandikwa kwa pure Python 3 ambayo huchanganua Linux log files (`/var/log/syslog*` au `/var/log/messages*`, kulingana na distro) ili kuunda tables za USB event history.
+[**usbrip**](https://github.com/snovvcrash/usbrip) ni programu ndogo iliyoandikwa kwa Python 3 pekee, ambayo huchanganua faili za logi za Linux (`/var/log/syslog*` au `/var/log/messages*` kutegemea distro) ili kuunda majedwali ya historia ya matukio ya USB.
 
-Ni muhimu **kujua USB zote zilizotumika**, na itakuwa na manufaa zaidi ikiwa una list iliyoidhinishwa ya USBs ili kupata "violation events" (matumizi ya USB ambazo hazipo kwenye list hiyo).
+Inafaa **kujua USB zote zilizotumika**, na itakuwa na manufaa zaidi ikiwa una orodha ya USB zilizoidhinishwa ili kubaini “matukio ya ukiukaji” (matumizi ya USB ambazo hazimo kwenye orodha hiyo).
 
-### Usakinishaji
+### <span class="translation-source-anchor" id="installation"></span>Usakinishaji
+
 ```bash
 pip3 install usbrip
 usbrip ids download #Download USB ID database
 ```
-### Mifano
+
+### <span class="translation-source-anchor" id="examples"></span>Mifano
+
 ```bash
 usbrip events history #Get USB history of your curent linux machine
 usbrip events history --pid 0002 --vid 0e0f --user kali #Search by pid OR vid OR user
@@ -480,30 +523,32 @@ usbrip events history --pid 0002 --vid 0e0f --user kali #Search by pid OR vid OR
 usbrip ids download #Downlaod database
 usbrip ids search --pid 0002 --vid 0e0f #Search for pid AND vid
 ```
-Mifano na maelezo zaidi yanapatikana ndani ya github: [https://github.com/snovvcrash/usbrip](https://github.com/snovvcrash/usbrip)
 
-## Kagua Akaunti za Watumiaji na Shughuli za Logon
+Mifano zaidi na taarifa zaidi kwenye github: [https://github.com/snovvcrash/usbrip](https://github.com/snovvcrash/usbrip)
 
-Chunguza _**/etc/passwd**_, _**/etc/shadow**_ na **security logs** ili kubaini majina au akaunti zisizo za kawaida zilizoundwa na/au kutumiwa karibu na matukio yanayojulikana kuwa hayajaidhinishwa. Pia, kagua uwezekano wa mashambulizi ya sudo brute-force.\
-Zaidi ya hayo, kagua faili kama _**/etc/sudoers**_ na _**/etc/groups**_ ili kubaini privileges zisizotarajiwa zilizopewa watumiaji.\
-Hatimaye, tafuta akaunti zilizo na **no passwords** au passwords **zinazoweza kukisiwa kwa urahisi**.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="kagua-akaunti-za-watumiaji-na-shughuli-za-logon"></span><span class="translation-source-anchor" id="review-user-accounts-and-logon-activities"></span>Kagua Akaunti za Watumiaji na Shughuli za Kuingia
 
-## Chunguza File System
+Chunguza _**/etc/passwd**_, _**/etc/shadow**_ na **kumbukumbu za usalama** ili kubaini majina yasiyo ya kawaida au akaunti zilizoundwa au kutumiwa karibu na wakati wa matukio yanayojulikana ya ufikiaji usioidhinishwa. Pia, angalia uwezekano wa mashambulizi ya brute-force dhidi ya sudo.\
+Zaidi ya hayo, kagua faili kama _**/etc/sudoers**_ na _**/etc/groups**_ ili kubaini haki zisizotarajiwa walizopewa watumiaji.\
+Hatimaye, tafuta akaunti zenye **hakuna nenosiri** au zenye manenosiri **rahisi kukisiwa**.<sup>[[1]](#references)</sup>
 
-### Kuchanganua Miundo ya File System katika Uchunguzi wa Malware
+## <span class="translation-source-anchor" id="chunguza-file-system"></span><span class="translation-source-anchor" id="examine-file-system"></span>Chunguza Mfumo wa Faili
 
-Wakati wa kuchunguza matukio ya malware, muundo wa file system ni chanzo muhimu cha taarifa, ukifichua mfuatano wa matukio pamoja na maudhui ya malware. Hata hivyo, waandishi wa malware wanabuni techniques za kuzuia uchanganuzi huu, kama vile kubadilisha file timestamps au kuepuka file system kwa ajili ya kuhifadhi data.<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="kuchanganua-miundo-ya-file-system-katika-uchunguzi-wa-malware"></span><span class="translation-source-anchor" id="analyzing-file-system-structures-in-malware-investigation"></span>Kuchanganua Miundo ya Mfumo wa Faili katika Uchunguzi wa Malware
 
-Ili kukabiliana na mbinu hizi za anti-forensic, ni muhimu:
+Wakati wa kuchunguza matukio ya malware, muundo wa mfumo wa faili ni chanzo muhimu cha taarifa kinachofichua mfuatano wa matukio na maudhui ya malware. Hata hivyo, watengenezaji wa malware wanabuni mbinu za kuzuia uchanganuzi huu, kama vile kubadilisha mihuri ya muda ya faili au kuepuka kutumia mfumo wa faili kuhifadhi data.<sup>[[1]](#references)</sup>
 
-- **Kufanya uchanganuzi wa kina wa timeline** kwa kutumia tools kama **Autopsy** kwa ajili ya kuonyesha timelines za matukio au `mactime` ya **Sleuth Kit** kwa data ya kina ya timeline.
-- **Kuchunguza scripts zisizotarajiwa** katika $PATH ya mfumo, ambazo zinaweza kujumuisha shell au PHP scripts zinazotumiwa na attackers.
-- **Kuchunguza `/dev` kwa files zisizo za kawaida**, kwa kuwa kwa kawaida huwa na special files, lakini zinaweza kuwa na files zinazohusiana na malware.
-- **Kutafuta files au directories zilizofichwa** zenye majina kama ".. " (dot dot space) au "..^G" (dot dot control-G), ambazo zinaweza kuficha maudhui hasidi.
-- **Kubaini setuid root files** kwa kutumia command: `find / -user root -perm -04000 -print` Hii hutafuta files zilizo na permissions zilizoinuliwa, ambazo zinaweza kutumiwa vibaya na attackers.
-- **Kukagua deletion timestamps** katika inode tables ili kubaini kufutwa kwa files kwa wingi, jambo ambalo linaweza kuashiria uwepo wa rootkits au trojans.
-- **Kukagua consecutive inodes** ili kutafuta files hasidi zilizo karibu baada ya kubaini file moja, kwa kuwa huenda ziliwekwa pamoja.
-- **Kukagua common binary directories** (_/bin_, _/sbin_) kwa files zilizobadilishwa hivi karibuni, kwa kuwa huenda zilibadilishwa na malware.
+Ili kukabiliana na mbinu hizi za kupinga uchunguzi wa kidijitali, ni muhimu:
+
+- **Fanya uchanganuzi wa kina wa ratiba ya matukio** kwa kutumia zana kama **Autopsy** kuonyesha ratiba za matukio au `mactime` ya **Sleuth Kit** kupata data ya kina ya ratiba ya matukio.
+- **Chunguza script zisizotarajiwa** katika $PATH ya mfumo, ambazo zinaweza kujumuisha script za shell au PHP zinazotumiwa na washambuliaji.
+- **Chunguza `/dev` ili kutafuta faili zisizo za kawaida**, kwa kuwa kwa kawaida ina faili maalum, lakini inaweza kuwa na faili zinazohusiana na malware.
+- **Tafuta faili au saraka zilizofichwa** zenye majina kama ".. " (nukta nukta nafasi) au "..^G" (nukta nukta control-G), ambazo zinaweza kuficha maudhui hasidi.
+- **Tambua faili za setuid root** kwa kutumia amri: `find / -user root -perm -04000 -print` Hii hutafuta faili zenye ruhusa za juu, ambazo zinaweza kutumiwa vibaya na washambuliaji.
+- **Kagua mihuri ya muda ya kufutwa** katika jedwali za inode ili kubaini kufutwa kwa faili nyingi kwa pamoja, jambo linaloweza kuashiria uwepo wa rootkits au trojans.
+- **Chunguza inode zinazofuatana** ili kutafuta faili hasidi zilizo karibu baada ya kutambua faili moja, kwa kuwa huenda ziliwekwa pamoja.
+- **Kagua saraka za kawaida za binary** (_/bin_, _/sbin_) ili kutafuta faili zilizobadilishwa hivi karibuni, kwa kuwa huenda zilibadilishwa na malware.
+
 ````bash
 # List recent files in a directory:
 ls -laR --sort=time /bin```
@@ -511,12 +556,14 @@ ls -laR --sort=time /bin```
 # Sort files in a directory by inode:
 ls -lai /bin | sort -n```
 ````
+
 > [!TIP]
-> Kumbuka kwamba **attacker** anaweza **kubadilisha** **time** ili kufanya **files zionekane** **halali**, lakini hawezi **kubadilisha** **inode**. Ukigundua kwamba **file** inaonyesha kuwa iliundwa na kubadilishwa **saa ileile** na files nyingine zilizo kwenye folder hiyo, lakini **inode** ni **kubwa isivyotarajiwa**, basi **timestamps** za file hiyo **zilibadilishwa**.
+> Kumbuka kwamba **mshambuliaji** anaweza **kubadilisha** **muda** ili kufanya **faili zionekane** **halali**, lakini **hawezi** kubadilisha **inode**. Ukigundua kwamba **faili** linaonyesha kuwa liliundwa na kurekebishwa kwa **wakati uleule** kama faili mengine katika folda hiyo, lakini **inode** yake ni **kubwa kuliko ilivyotarajiwa**, basi **mihuri ya muda ya faili hilo ilibadilishwa**.
 
-### Ukaguzi wa haraka unaolenga inode
+### <span class="translation-source-anchor" id="ukaguzi-wa-haraka-unaolenga-inode"></span><span class="translation-source-anchor" id="inode-focused-quick-triage"></span>Uchunguzi wa haraka unaolenga inode
 
-Ikiwa unashuku anti-forensics, endesha ukaguzi huu unaolenga inode mapema:
+Ikiwa unashuku mbinu za kuficha ushahidi wa kidijitali, fanya ukaguzi huu unaolenga inode mapema:
+
 ```bash
 # Filesystem inode pressure (possible inode exhaustion DoS)
 df -i
@@ -528,18 +575,22 @@ find / -xdev -inum <inode_number> 2>/dev/null
 lsof +L1
 lsof | grep '(deleted)'
 ```
-Wakati inode yenye mashaka iko kwenye image/device ya EXT filesystem, kagua metadata ya inode moja kwa moja:
+
+Inode inayotia shaka inapokuwa kwenye taswira au kifaa cha mfumo wa faili wa EXT, kagua metadata ya inode moja kwa moja:
+
 ```bash
 sudo debugfs -R "stat <inode_number>" /dev/sdX
 ```
-Useful fields:
-- **Links**: ikiwa ni `0`, hakuna directory entry inayorejelea inode kwa sasa.
-- **dtime**: timestamp ya kufutwa inayowekwa inode inapo-unlinkiwa.
-- **ctime/mtime**: husaidia kuoanisha mabadiliko ya metadata/content na ratiba ya tukio.
 
-### Capabilities, xattrs, na preload-based userland rootkits
+Sehemu muhimu:
+- **Viungo**: ikiwa `0`, hakuna ingizo la saraka linalorejelea inode kwa sasa.
+- **dtime**: muhuri wa muda wa kufutwa unaowekwa inode inapoondolewa kiungo.
+- **ctime/mtime**: husaidia kuoanisha mabadiliko ya metadata/maudhui na mfuatano wa matukio ya tukio la usalama.
 
-Modern Linux persistence mara nyingi huepuka **setuid** binaries zilizo wazi na badala yake hutumia vibaya **file capabilities**, **extended attributes**, na dynamic loader.
+### <span class="translation-source-anchor" id="capabilities-xattrs-na-preload-based-userland-rootkits"></span><span class="translation-source-anchor" id="capabilities-xattrs-and-preload-based-userland-rootkits"></span>Uwezo, xattrs, na rootkit za nafasi ya mtumiaji zinazotegemea preload
+
+Mbinu za kisasa za kudumisha ufikiaji kwenye Linux mara nyingi huepuka faili za programu za `setuid` zilizo wazi na badala yake hutumia vibaya **uwezo wa faili**, **sifa zilizopanuliwa**, na kipakiaji chenye nguvu.
+
 ```bash
 # Enumerate file capabilities (think cap_setuid, cap_sys_admin, cap_dac_override)
 getcap -r / 2>/dev/null
@@ -555,45 +606,52 @@ stat /etc/ld.so.preload 2>/dev/null
 ls -lah /lib /lib64 /usr/lib /usr/lib64 /usr/local/lib 2>/dev/null | grep -E '\\.so(\\.|$)'
 ldd /bin/ls
 ```
-Zingatia kwa makini libraries zinazoelekezwa kutoka kwenye paths **writable** kama vile `/tmp`, `/dev/shm`, `/var/tmp`, au maeneo yasiyo ya kawaida yaliyo chini ya `/usr/local/lib`. Pia kagua binaries zenye capabilities nje ya umiliki wa kawaida wa packages na zilinganishe na matokeo ya uthibitishaji wa packages (`rpm -Va`, `dpkg --verify`, `debsums`).
 
-## Linganisha faili za matoleo tofauti ya mfumo wa faili
+Zingatia hasa maktaba zinazorejelewa kutoka njia **zinazoweza kuandikwa** kama `/tmp`, `/dev/shm`, `/var/tmp`, au maeneo yasiyo ya kawaida chini ya `/usr/local/lib`. Pia kagua faili za binary zenye capabilities ambazo hazimilikiwi na vifurushi vya kawaida, na linganisha matokeo yake na matokeo ya uthibitishaji wa vifurushi (`rpm -Va`, `dpkg --verify`, `debsums`).
 
-### Muhtasari wa Ulinganishaji wa Matoleo ya Mfumo wa Faili
+## <span class="translation-source-anchor" id="compare-files-of-different-filesystem-versions"></span>Linganisha faili za matoleo tofauti ya mfumo wa faili
 
-Ili kulinganisha matoleo ya mfumo wa faili na kubaini mabadiliko, tunatumia amri zilizorahisishwa za `git diff`:<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="filesystem-version-comparison-summary"></span>Muhtasari wa Ulinganishaji wa Matoleo ya Mfumo wa Faili
 
-- **Ili kupata faili mpya**, linganisha directories mbili:
+Ili kulinganisha matoleo ya mfumo wa faili na kubaini mabadiliko mahususi, tunatumia amri za `git diff` zilizorahisishwa:<sup>[[3]](#references)</sup>
+
+- **Ili kupata faili mpya**, linganisha saraka mbili:
+
 ```bash
 git diff --no-index --diff-filter=A path/to/old_version/ path/to/new_version/
 ```
-- **Kwa maudhui yaliyorekebishwa**, orodhesha mabadiliko huku ukipuuza mistari mahususi:
+
+- **Kwa maudhui yaliyobadilishwa**, orodhesha mabadiliko huku ukipuuza mistari mahususi:
+
 ```bash
 git diff --no-index --diff-filter=M path/to/old_version/ path/to/new_version/ | grep -E "^\+" | grep -v "Installed-Time"
 ```
+
 - **Ili kugundua faili zilizofutwa**:
+
 ```bash
 git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 ```
-- **Filter options** (`--diff-filter`) husaidia kupunguza matokeo kwa mabadiliko maalum kama faili zilizoongezwa (`A`), zilizofutwa (`D`), au zilizorekebishwa (`M`).
-- `A`: Faili zilizoongezwa
-- `C`: Faili zilizonakiliwa
-- `D`: Faili zilizofutwa
-- `M`: Faili zilizorekebishwa
-- `R`: Faili zilizopewa jina jipya
-- `T`: Mabadiliko ya aina (kwa mfano, faili kuwa symlink)
-- `U`: Faili ambazo hazijaunganishwa
-- `X`: Faili zisizojulikana
-- `B`: Faili zilizoharibika
+
+- **Chaguo za kuchuja** (`--diff-filter`) husaidia kupunguza matokeo hadi mabadiliko mahususi, kama vile faili zilizoongezwa (`A`), zilizofutwa (`D`), au zilizorekebishwa (`M`).
+  - `A`: Faili zilizoongezwa
+  - `C`: Faili zilizonakiliwa
+  - `D`: Faili zilizofutwa
+  - `M`: Faili zilizorekebishwa
+  - `R`: Faili zilizobadilishwa majina
+  - `T`: Mabadiliko ya aina (k.m., faili kuwa symlink)
+  - `U`: Faili ambazo hazijaunganishwa
+  - `X`: Faili zisizojulikana
+  - `B`: Faili zenye hitilafu
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Mwongozo wa Uchunguzi wa Malware kwa Mifumo ya Linux: Miongozo ya Uchunguzi wa Kidijitali – Sura ya 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
-- [2] [Maelezo ya Linux Logs](https://www.plesk.com/blog/featured/linux-logs-explained/)
+- [1] [Mwongozo wa Uwanjani wa Uchunguzi wa Kiforensiki wa Malware kwa Mifumo ya Linux: Miongozo ya Uwanjani ya Uchunguzi wa Kiforensiki wa Kidijitali – Sura ya 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
+- [2] [Maelezo kuhusu Logi za Linux](https://www.plesk.com/blog/featured/linux-logs-explained/)
 - [3] [Nyaraka za git diff – chaguo la --diff-filter](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
-- [4] [Red Canary – Kuweka patch kwa ajili ya persistence: Jinsi malware ya DripDropper Linux inavyosambaa kwenye cloud](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
-- [5] [Uchambuzi wa Kiforensiki wa Linux Journals](https://stuxnet999.github.io/dfir/linux-journal-forensics/)
-- [6] [Red Hat Enterprise Linux 9 - Kukagua mfumo](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/auditing-the-system_security-hardening)
+- [4] [Red Canary – Kuweka viraka kwa ajili ya kudumisha uwepo: Jinsi malware ya Linux ya DripDropper inavyoenea kwenye cloud](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
+- [5] [Uchambuzi wa Kiforensiki wa Journal za Linux](https://stuxnet999.github.io/dfir/linux-journal-forensics/)
+- [6] [Red Hat Enterprise Linux 9 - Ukaguzi wa mfumo](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/auditing-the-system_security-hardening)
 - [7] [Msalimie Pike!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
 - [8] [strace](https://strace.io/)
 - [9] [Kiendelezi cha SQLite FTS5](https://www.sqlite.org/fts5.html)
