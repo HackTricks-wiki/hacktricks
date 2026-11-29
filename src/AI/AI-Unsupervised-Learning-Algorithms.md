@@ -1,4 +1,4 @@
-# Algorithmes d'apprentissage non supervisé
+# Algorithmes d’apprentissage non supervisé
 
 {{#include ../banners/hacktricks-training.md}}
 
@@ -33,6 +33,13 @@ K-Means suppose que les **clusters sont sphériques et de taille similaire**, ce
 <summary>Exemple -- Clustering d'événements réseau
 </summary>
 Ci-dessous, nous simulons des données de trafic réseau et utilisons K-Means pour les regrouper. Supposons que nous ayons des événements avec des caractéristiques telles que la durée de connexion et le nombre d'octets. Nous créons 3 clusters de trafic « normal » et 1 petit cluster représentant un schéma d'attaque. Nous exécutons ensuite K-Means pour vérifier s'il les sépare.
+
+<div>
+<span class="translation-source-anchor" id="simulate-synthetic-network-traffic-data-eg-duration-bytes"></span>
+<span class="translation-source-anchor" id="three-normal-clusters-and-one-small-attack-cluster"></span>
+<span class="translation-source-anchor" id="run-k-means-clustering-into-4-clusters-we-expect-it-to-find-the-4-groups"></span>
+<span class="translation-source-anchor" id="analyze-resulting-clusters"></span>
+</div>
 
 ```python
 import numpy as np
@@ -133,6 +140,12 @@ Le clustering commence par sélectionner un point central non visité, à le mar
 <details>
 <summary>Exemple -- Clustering avec du bruit
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="generate-synthetic-data-2-normal-clusters-and-5-outlier-points"></span>
+<span class="translation-source-anchor" id="run-dbscan-with-chosen-eps-and-minpts"></span>
+<span class="translation-source-anchor" id="analyze-clusters-and-noise"></span>
+</div>
 
 ```python
 from sklearn.cluster import DBSCAN
@@ -275,6 +288,12 @@ En revanche, le GMM nécessite de spécifier le nombre de composantes K (bien qu
 <details>
 <summary>Exemple --  Clustering souple et scores d’anomalie
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="fit-a-gmm-with-3-components-to-the-normal-traffic-data"></span>
+<span class="translation-source-anchor" id="print-the-learned-gaussian-parameters"></span>
+<span class="translation-source-anchor" id="take-a-sample-attack-like-point-and-evaluate-it"></span>
+</div>
 
 ```python
 from sklearn.mixture import GaussianMixture
@@ -470,6 +489,11 @@ Ici, nous avons combiné notre précédent dataset normal en 4D avec quelques ou
 <details>
 <summary>Exemple – Détection des canaux C2 de beaconing</summary>
 
+<div>
+<span class="translation-source-anchor" id="df-has-features-extracted-from-proxy-logs"></span>
+<span class="translation-source-anchor" id="anything-with-label---1-is-noise--inspect-as-potential-c2"></span>
+</div>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -525,6 +549,10 @@ Les mesures d’atténuation qui gagnent du terrain :
 
 <details>
 <summary>Exemple PyOD rapide – ensemble ECOD + Isolation Forest</summary>
+
+<div>
+<span class="translation-source-anchor" id="majority-vote--flag-if-any-model-thinks-it-is-anomalous"></span>
+</div>
 
 ```python
 from pyod.models import ECOD, IForest
