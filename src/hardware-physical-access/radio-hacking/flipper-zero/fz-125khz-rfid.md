@@ -48,4 +48,5 @@ Nach dem Lesen eines Tags oder der manuellen Eingabe seiner ID kann Flipper Zero
 ## References
 
 - [1] [Flipper Zero: Ein tiefer Einblick in RFID-Protokolle](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

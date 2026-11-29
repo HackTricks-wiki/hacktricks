@@ -758,4 +758,5 @@ Auf BIOS-basierten Systemen enthält der MBR in Sektor 0 den Master-Bootcode und
 - [7] [Bootsect-Befehlszeilenoptionen](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Tutorial – Volatility-Plugins und Malware-Analyse](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [Volatility 3 README](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

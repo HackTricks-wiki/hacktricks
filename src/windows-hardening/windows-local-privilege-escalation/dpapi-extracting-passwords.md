@@ -526,4 +526,5 @@ Die Entschlüsselung liefert die vollständige JSON-Konfiguration, einschließli
 - [13] [CyberStrikeAI in freier Wildbahn: Der Einsatz von KI bei realen Angriffen auf Unternehmen](https://securelist.com/tr/cyberstrikeai-attacks/121715)
 - [14] [Microsoft Learn – Verschlüsselte Daten des Berichtsservers speichern](https://learn.microsoft.com/en-us/sql/reporting-services/install-windows/ssrs-encryption-keys-store-encrypted-report-server-data?view=sql-server-ver16)
 - [15] [Microsoft Learn – Konfigurationsdatei RSReportServer.config](https://learn.microsoft.com/en-us/sql/reporting-services/report-server/rsreportserver-config-configuration-file?view=sql-server-ver17)
+
 {{#include ../../banners/hacktricks-training.md}}

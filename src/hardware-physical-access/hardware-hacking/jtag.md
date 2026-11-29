@@ -185,4 +185,5 @@ Sie benötigen die BSDL des Geräts, um die Bitreihenfolge des Boundary-Register
 - [4] [VoidStar Security — JTAG-Hacking mit einem Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — GPIO-JTAG-Enumeration](https://github.com/gremwell/go-jtagenum)
 - [6] [OpenOCD-Benutzerhandbuch — Konfiguration des Debug-Adapters](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -306,4 +306,5 @@ Aktuelle Telemetriedaten von Red Canary zeigen, dass der beständige Indikator *
 - [6] [Red Canary – Intelligence Insights: Februar 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – Intelligence Insights: Juni 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – Von Sternen zu Upvotes: Gefälschter Ruf befeuert einen Crypto-Clipboard-Hijacker](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

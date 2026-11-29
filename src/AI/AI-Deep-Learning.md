@@ -425,4 +425,5 @@ Um ein Bild aus einem Text-Prompt zu erzeugen, führen Diffusionsmodelle typisch
 - [3] [PyTorch - LSTM](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html)
 - [4] [PyTorch - Transformer](https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html)
 - [5] [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -182,4 +182,5 @@ Im Gegensatz zu den meisten dateibasierten Techniken benötigt die `-eval`-Paylo
 - [10] [Ruby-Dokumentation – Ruby-Kommandozeilenoptionen](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [`erl`-Befehl und Umgebungsvariablen](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Elixir-Releases und VM-Umgebungsoptionen](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

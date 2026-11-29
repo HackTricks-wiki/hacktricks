@@ -72,4 +72,5 @@ Du kannst ein Skript schreiben, um **Tag-Leser zu fuzz testen**. Kopiere dazu di
 - [3] [NXP-Erklärung zu MIFARE Classic Crypto1](https://www.mifare.net/en/products/chip-card-ics/mifare-classic/security-statement-on-crypto1-implementations/)
 - [4] [Ausnutzung einer NFC-Kartenschwachstelle in KioSoft Stored Value (SEC Consult)](https://sec-consult.com/vulnerability-lab/advisory/nfc-card-vulnerability-exploitation-leading-to-free-top-up-kiosoft-payment-solution/)
 - [5] [RRG/Iceman Proxmark3 — Linux-Installation](https://github.com/RfidResearchGroup/proxmark3/blob/master/doc/md/Installation_Instructions/Linux-Installation-Instructions.md)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -1119,4 +1119,5 @@ Derselbe Bericht erläutert die unten zusammengefassten Standardwerte, Wildcard-
 - [65] [Yggdrasil-Konfiguration: Verbindung zu Peers herstellen](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil-FAQ: Anonymität und Peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: Yggdrasil-fähige MythicRatatoskr-Backdoor](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

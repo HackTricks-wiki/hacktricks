@@ -99,4 +99,5 @@ Das stärkste Signal ist eine Diskrepanz zwischen Ebenen, nicht ein einzelner Da
 - [8] [PE-Mapping durch LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Kernel- und Syscall-Kontext von LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Virtual-Memory-IOCTL-Wrapper von LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

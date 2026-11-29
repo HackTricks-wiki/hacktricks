@@ -249,4 +249,5 @@ Das gibt dir eine wiederverwendbare Kerberos-Identität für die an dieses gMSA 
 - [15] [FreeIPA 4.11.0 – Versionshinweise](https://www.freeipa.org/release-notes/4-11-0.html)
 - [16] [Yama – Linux-Kernel-Dokumentation](https://docs.kernel.org/admin-guide/LSM/Yama.html)
 - [17] [klist – MIT Kerberos-Dokumentation](https://web.mit.edu/kerberos/krb5-current/doc/user/user_commands/klist.html)
+
 {{#include ../../banners/hacktricks-training.md}}

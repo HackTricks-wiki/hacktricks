@@ -510,4 +510,5 @@ Loki wurde entwickelt, um Electron-Anwendungen zu backdooren, indem die JavaScri
 - [8] [HackerOne-Bericht #1274695 - Electron-Debugging missbraucht, um beliebige Dateien herunterzuladen](https://hackerone.com/reports/1274695)
 - [9] [Die Hand im Cookie-Glas: Cookies mit Chromiums Remote-Debugger-Port auslesen - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Fehler beim Auslesen von Cookies mit Chromiums Remote-Debugger beheben - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

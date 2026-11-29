@@ -165,4 +165,5 @@ Erkennung und Gegenmaßnahmen
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium: Laden unsignierten Codes deaktivieren (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
 - [10] [Chrome-Sicherheits-FAQ: Physisch lokale Angriffe liegen außerhalb des Geltungsbereichs](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+
 {{#include ../../banners/hacktricks-training.md}}

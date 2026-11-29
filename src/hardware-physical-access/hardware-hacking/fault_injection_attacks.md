@@ -10,4 +10,5 @@ Gängige Techniken verändern die Versorgungsspannung oder den Takt, erzeugen el
 
 - [1] [Hayashi et al. – Nicht-invasive Trigger-freie Fault-Injection-Methode auf Basis gezielter elektromagnetischer Störungen](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [ChipWhisperer-Dokumentation – Übersicht und Vergleich der Capture-Hardware](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

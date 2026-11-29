@@ -39,4 +39,5 @@ Ergänzende Techniken, die Windows-Pfadauflösungs-Races gezielt verlängern, fi
 - [1] [Exodus Intelligence – TOCTOU-Privilege-Escalation im Microsoft-Windows-Cloud-Files-Minifilter](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn – CfCreatePlaceholders-Funktion](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)
 - [3] [Microsoft Learn – MmProbeAndLockPages-Funktion](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-mmprobeandlockpages)
+
 {{#include ../../banners/hacktricks-training.md}}

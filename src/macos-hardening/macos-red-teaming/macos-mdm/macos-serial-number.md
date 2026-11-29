@@ -37,4 +37,5 @@ Behandle eine Seriennummer als Identifikator, nicht als Authentifizierungsmerkma
 - [1] [MacRumors - Apple beginnt mit der Umstellung auf randomisierte Seriennummern](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Den Modellnamen und die Seriennummer deines Mac finden](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Die Bedeutung hinter einer Apple-Seriennummer entschlüsseln](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

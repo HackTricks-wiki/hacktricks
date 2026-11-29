@@ -80,4 +80,5 @@ Der hier beschriebene Umbau basiert auf TrustedSecs Forschungsreihe „Let’s C
 ## References
 
 - [1] [Einen Cloner klonen – Teil 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
+
 {{#include ../../banners/hacktricks-training.md}}

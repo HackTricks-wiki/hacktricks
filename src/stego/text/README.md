@@ -51,4 +51,5 @@ Wenn Bereiche mehrere Werte pro Deklaration enthalten, zuerst an Kommas aufteile
 - [2] [Irongeek: Unicode-Steganografie mit Zero-Width-Zeichen und Homoglyphen](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — Santa's Wunschliste](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Debian-Handbuch: `stegsnow`-Whitespace-Steganografie](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

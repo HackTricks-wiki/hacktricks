@@ -37,4 +37,5 @@ macOS unterstützt auch Anwendungskonten externer Anbieter. Der Daemon `accounts
 
 - [1] [Apple Developer — Payload für die Geräteverwaltung von Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD-Berechtigungen und Eigentümerschaft: Administrations- und Root-Konten](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

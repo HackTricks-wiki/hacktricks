@@ -278,4 +278,5 @@ Priorisieren Sie Dienste, die nur lokal verfügbar sind, mit einem privilegierte
 - [26] [CWE-78: Unzureichende Neutralisierung spezieller Elemente in einem Betriebssystembefehl](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Sicherheitshinweis der aiohttp-Maintainer: Traversierung statischer Routen mit follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — Jupyter-Token über systemd und Prozessargumente offengelegt](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -54,4 +54,5 @@ Unabhängig davon kann die Firmware den SWO-Pad einem anderen Peripheriegerät z
 
 - [1] [Den Instruktionen folgen: Live-ARM-Tracing mit ETM, ITM und TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4-OpenOCD-Konfiguration für ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

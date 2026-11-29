@@ -618,4 +618,5 @@ Früher veröffentlichte Adresse für bestehende Lesezeichen: [Electron-Desktop-
 - [23] [REA: Alles reverse engineeren](https://github.com/morluto/rea)
 - [24] [Rekonstruktion von JavaScript-Artefakten mit REA](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [JavaScript-Anwendungsworkflows über mehrere Ebenen hinweg mit REA](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

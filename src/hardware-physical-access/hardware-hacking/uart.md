@@ -265,4 +265,5 @@ U-Boot kann das Unterbrechen des Bootvorgangs deaktivieren, eine herstellerspezi
 - [6] [Rigol MSO5000-Programmierhandbuch](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — Backend konfigurieren](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — Hardware Hacking auffrischen, Teil 2](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

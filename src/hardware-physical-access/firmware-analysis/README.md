@@ -749,4 +749,5 @@ Damit wird „verschlüsselte Firmware“ zu einem allgemeineren Problem: **die 
 - [13] [R3n5k1/dellpwn – Tool zur Wiederherstellung von Dell-BIOS-Passwörtern](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security – Hardware-Hacking auffrischen, Teil 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Wie und warum wir die Cypherock-Hardware-Wallet gehackt haben: Die ganze Geschichte](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

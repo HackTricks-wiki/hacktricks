@@ -58,4 +58,5 @@ Die Schnittstelle verwendet **SWDIO** bidirektional für Daten und **SWCLK** fü
 - [3] [JTAGenum — Arduino-JTAG-Pin-Enumeration](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Debug-Schnittstellen mit geringer Pin-Anzahl für Systeme mit mehreren Geräten](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Footprints für Debug- und Programmierkabel](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

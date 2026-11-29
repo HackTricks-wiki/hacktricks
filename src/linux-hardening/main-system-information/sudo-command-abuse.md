@@ -321,4 +321,5 @@ Ein root-sudo-Shellskript, das [`mktemp -u` / `--dry-run`](https://www.gnu.org/s
 - [26] [PKGBUILD(5)-Installationsskripte — Arch-Handbuchseiten](https://man.archlinux.org/man/core/pacman/PKGBUILD.5.en)
 - [27] [Volexity — VerdantBamboo: ein weiterer BRICKSTORM in der Firewall](https://www.volexity.com/blog/2026/06/04/verdantbamboo-just-another-brickstorm-in-the-firewall/)
 - [28] [GNU Coreutils — `tee`: Ausgabe in mehrere Dateien oder Prozesse umleiten](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

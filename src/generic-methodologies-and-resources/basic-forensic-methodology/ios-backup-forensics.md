@@ -160,4 +160,5 @@ Durch strukturelle Regeln abgedeckte Erkennungen umfassen:<sup>[[1]](#references
 - [8] [Informationen zu verschlüsselten Backups auf Ihrem iPhone, iPad oder iPod touch (Apple Support)](https://support.apple.com/en-ie/108353)
 - [9] [iOS WhatsApp Forensics mit Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [ElegantBouncer WhatsApp-Scanner und Pfadauflöser](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

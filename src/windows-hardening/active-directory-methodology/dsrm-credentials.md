@@ -37,4 +37,5 @@ ls \\dc-host-name\C$
 - [2] [ADSecurity: Heimliche Persistenz in Active Directory Nr. 11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)
 - [3] [ADSecurity: Heimliche Persistenz in Active Directory Nr. 13 — DSRM Persistence v2](https://adsecurity.org/?p=1785)
 - [4] [Microsoft: Ereignis 4657 — Ein Registrierungswert wurde geändert](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
+
 {{#include ../../banners/hacktricks-training.md}}

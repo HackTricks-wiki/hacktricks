@@ -193,4 +193,5 @@ uid=99(nobody) gid=99(nobody) euid=1000(frank)
 - [6] [man7.org - system man-Seite](https://man7.org/linux/man-pages/man3/system.3.html)
 - [7] [man7.org - bash man-Seite](https://man7.org/linux/man-pages/man1/bash.1.html)
 - [8] [man7.org - POSIX sh man-Seite](https://man7.org/linux/man-pages/man1/sh.1p.html)
+
 {{#include ../../banners/hacktricks-training.md}}

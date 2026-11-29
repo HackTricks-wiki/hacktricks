@@ -106,4 +106,5 @@ Aktuelle CTFs und Pyjail-Forschung zeigen zuverlässige Read-Chains, die ausschl
 - [3] [CTFtime.org / idekCTF 2022 / task manager / Writeup](https://ctftime.org/writeup/36082)
 - [4] [Tweedle Dum & Dee – FCSC-2023-Writeup](https://vozec.fr/writeups/tweedle-dum-dee/)
 - [5] [Django-Unicorn Class Pollution Vulnerability, Leading to RCE, XSS, DoS and Authentication Bypass (GHSA-g9wf-5777-gq43)](https://github.com/adamghill/django-unicorn/security/advisories/GHSA-g9wf-5777-gq43)
+
 {{#include ../../banners/hacktricks-training.md}}

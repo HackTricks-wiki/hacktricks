@@ -236,4 +236,5 @@ Verwende `display()` für nicht vertrauenswürdige Eingaben und übergib keine n
 - [6] [Pyodide – Pakete laden](https://pyodide.org/en/stable/usage/loading-packages.html)
 - [7] [NVD – CVE-2022-30286](https://nvd.nist.gov/vuln/detail/CVE-2022-30286)
 - [8] [PyScript-Implementierung von `pyscript.py` 2022.05.1](https://github.com/pyscript/pyscript/blob/2022.05.1/pyscriptjs/src/pyscript.py)
+
 {{#include ../../banners/hacktricks-training.md}}

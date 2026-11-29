@@ -357,4 +357,5 @@ defi-amm-virtual-balance-cache-exploitation.md
 - [11] [Statische MASM-Analyse-Engine](https://github.com/trailofbits/masm-lsp/tree/main/crates/masm-analysis)
 - [12] [MASM-to-Lean-Modell und Korrektheitsbeweise](https://github.com/trailofbits/masm-lean)
 - [13] [Auditing im Zeitalter der (gut genug) KI](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/)
+
 {{#include ../../banners/hacktricks-training.md}}

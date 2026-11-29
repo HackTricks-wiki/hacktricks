@@ -253,4 +253,5 @@ Informationen zu Einschränkungen bei mehreren Hops nach dem Aufbau einer ersten
 - [1] [Microsoft: JEA-Sicherheitsüberlegungen](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)
 - [3] [Microsoft: Fehler `0x80090322` beim Verbinden von PowerShell mit einem Remoteserver über WinRM](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 {{#include ../../banners/hacktricks-training.md}}

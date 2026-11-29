@@ -76,4 +76,5 @@ Falls Flipper Zero den Kartentyp anhand der Low-Level-Daten nicht ermitteln kann
 
 - [1] [Ein Einblick in RFID-Protokolle mit Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper-Zero-Dokumentation - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -235,4 +235,5 @@ Ein vollständiger Spickzettel zu Token-Berechtigungen findet sich unter [https:
 - [4] [Microsoft – Robocopy (`/b` im Backup-Modus umgeht ACL-Prüfungen für Dateien/Ordner)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – Aufgaben zur Volume-Wartung ausführen (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → CA-Schlüssel-Exfiltration → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -29,4 +29,5 @@ Dies ist eine Ausführungsfläche für Entwicklerprojekte, keine Installation ei
 - [2] [Microsoft Learn - Visual-Studio-Integration (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)
 - [3] [Microsoft Learn - MSBuild-Targets](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets)
 - [4] [Microsoft Learn - MSBuild-Befehlszeilenreferenz](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=visualstudio)
+
 {{#include ../banners/hacktricks-training.md}}

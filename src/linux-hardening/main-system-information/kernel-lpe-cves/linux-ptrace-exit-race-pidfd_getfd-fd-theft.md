@@ -88,4 +88,5 @@ Beim Audit des Kernels sollte jeder Pfad, der während des **Task-Teardowns** ei
 - [3] [pidfd_getfd(2)-Handbuchseite](https://man7.org/linux/man-pages/man2/pidfd_getfd.2.html)
 - [4] [Dokumentation zum Linux-Kernel-Yama](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html)
 - [5] [pidfd_open(2)-Handbuchseite](https://man7.org/linux/man-pages/man2/pidfd_open.2.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -39,5 +39,6 @@ Du kannst einen gespeicherten Schlüssel emulieren, unabhängig davon, ob er von
 
 - [1] [iButton-Schlüssel mit dem Flipper Zero zähmen](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Flipper Zero-Dokumentation – iButton-Schlüssel auslesen](https://docs.flipper.net/zero/ibutton/read)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

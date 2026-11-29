@@ -994,4 +994,5 @@ Die auf der [Deep-Learning-Seite](AI-Deep-Learning.md) beschriebenen neuronalen 
 - [11] [GBDT entschlüsselt: So funktionieren LightGBM, XGBoost und CatBoost - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: Verbesserung der Modellleistung durch die Kombination von Stärken - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Wie Deep Learning Intrusion-Detection-Systeme verbessert](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

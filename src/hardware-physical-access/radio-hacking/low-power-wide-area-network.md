@@ -105,4 +105,5 @@ Ein Reactive Jammer kann nach Erkennung eines LoRa-Präambels senden und gezielt
 - [7] [NVD - CVE-2022-45228](https://nvd.nist.gov/vuln/detail/CVE-2022-45228)
 - [8] [CTU-Thesenkatalog - Sicherheitsanalyse von LPWAN-Protokollen mithilfe von SDR-Technologie](https://fit.cvut.cz/en/faculty/people/5076-ing-jiri-dostal-ph-d/theses)
 - [9] [EPFL-`gr-lora_sdr`-GNU-Radio-Transceiver](https://github.com/tapparelj/gr-lora_sdr)
+
 {{#include ../../banners/hacktricks-training.md}}

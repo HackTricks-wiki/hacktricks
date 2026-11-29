@@ -109,4 +109,5 @@ Andere Tabellen in dieser Datenbank enthalten weitere interessante Informationen
 - [4] [NIST CFReDS-Fall zu Datenlecks: Antworten zum Leak](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Dropbox-Forensik](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Artefakte der Google-Drive-Nutzung unter Windows](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

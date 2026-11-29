@@ -213,4 +213,5 @@ Weitere Informationen zu den Interna von Code Signing (Code Directory, special s
 - [7] [XNU mach-o/loader.h](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h)
 - [8] [SQLite-Datentypen](https://sqlite.org/datatype3.html)
 - [9] [SQLite-Autoincrement](https://sqlite.org/autoinc.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

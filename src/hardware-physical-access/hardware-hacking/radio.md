@@ -204,4 +204,5 @@ Mit der **gleichen Methode wie im AM-Beispiel** kannst du die Bits ermitteln, so
 ## References
 
 - [1] [SigDigger – Kostenloser Digitalsignalanalysator für GNU/Linux und macOS](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

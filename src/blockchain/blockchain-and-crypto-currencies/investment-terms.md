@@ -71,4 +71,5 @@ Ein Optionskäufer erhält das Recht, aber nicht die Pflicht, die Option gemäß
 - [2] [CFTC – Grundlagen des Futures-Marktes](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC – Die Risiken des Handels mit virtuellen Währungen verstehen](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [CFTC-Glossar – Option, Prämie und Ausübung](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

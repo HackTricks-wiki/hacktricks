@@ -195,4 +195,5 @@ Dies ist besonders nützlich, wenn lokale Dateien schreibgeschützt sind, Logsta
 - [16] [Elasticsearch-API: Eine Logstash-Pipeline erstellen oder aktualisieren](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash-API: Einstellungen für Pipelines abrufen](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash-API: Statistiken für Pipelines abrufen](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

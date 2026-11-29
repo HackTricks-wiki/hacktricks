@@ -103,4 +103,5 @@ Wichtige OPSEC-Indikatoren bei Verwendung dieser Variante:<sup>[[5]](#references
 - [4] [Splunk Security Content – Angriffsdaten und Erkennungen zu Diamond Tickets (2023)](https://research.splunk.com/attack_data/be469518-9d2d-4ebb-b839-12683cd18a7c/)
 - [5] [Хабр – Die Schattenseite der Edelsteine: Diamond & Sapphire Ticket (2025)](https://habr.com/ru/articles/891620/)
 - [6] [Microsoft – Durchsetzung von RC4-Service-Tickets für CVE-2026-20833](https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc)
+
 {{#include ../../banners/hacktricks-training.md}}

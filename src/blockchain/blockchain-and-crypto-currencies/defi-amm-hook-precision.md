@@ -185,4 +185,5 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - [12] [Uniswap-v4-Core-SqrtPriceMath.sol](https://github.com/Uniswap/v4-core/blob/main/src/libraries/SqrtPriceMath.sol)
 - [13] [Uniswap-v4-Core-TickMath.sol](https://github.com/Uniswap/v4-core/blob/main/src/libraries/TickMath.sol)
 - [14] [Uniswap-v4-PoolKey](https://github.com/Uniswap/v4-core/blob/main/src/types/PoolKey.sol)
+
 {{#include ../../banners/hacktricks-training.md}}

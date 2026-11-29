@@ -97,4 +97,5 @@ Die CLI definiert diese Optionen und Ausgabenamen:<sup>[[2]](#references)</sup>
 - [5] [Festplatten-Cache](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Discord als C2 und die zurückgelassenen Cache-Artefakte](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord-Webhooks – Webhook ausführen](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

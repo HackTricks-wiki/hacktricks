@@ -219,4 +219,5 @@ Seien Sie beim Zugriff auf SPI/NAND-Flash während der frühen Bootphase vorsich
 - [14] [Verwalten von Sperrungen des Windows Boot Manager bei Secure-Boot-Änderungen](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [U-Boot-Patch: Größe der externen Daten vor dem Lesen begrenzen](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [Versteckte Vorteile: Signaturprüfung in U-Boot SPL umgehen](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+
 {{#include ../../banners/hacktricks-training.md}}

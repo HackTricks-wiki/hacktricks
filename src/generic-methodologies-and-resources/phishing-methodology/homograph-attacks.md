@@ -105,4 +105,5 @@ Diese Beispiele stammen aus einer Untersuchung von Unit 42 (Juli 2025) und veran
 - [4] [dnstwist – Engine für Domain-Varianten](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – Generator für Domain-Tippfehler und -Varianten](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Internationalisierte Domainnamen für Anwendungen (IDNA): Definitionen und Dokumentrahmen](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

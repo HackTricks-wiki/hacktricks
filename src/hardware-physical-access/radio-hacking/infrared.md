@@ -140,4 +140,5 @@ Firmware 1.0 (September 2024) erweiterte die Bibliothek der Universalfernbedienu
 - [3] [aIR-Jumper: Verdeckte Exfiltration/Infiltration über Air-Gaps mittels Überwachungskameras und Infrarot (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Flipper Zero Blog – Firmware 1.0 veröffentlicht](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote – Verwendung und Protokolldokumentation](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

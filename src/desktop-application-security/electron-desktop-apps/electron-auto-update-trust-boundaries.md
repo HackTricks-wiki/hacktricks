@@ -39,4 +39,5 @@ Prüfen, ob das Zielsystem zusätzlich die folgenden Eigenschaften aufweist.<sup
 
 - [1] [Doyensec ElectronSafeUpdater-Referenzimplementierung](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Entwicklung eines sicheren Electron-Auto-Update-Mechanismus](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

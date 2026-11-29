@@ -19,4 +19,5 @@ Prüfen Sie bei einer passiven Überprüfung die UDisks-Dienstmetadaten, die Ric
 - [1] [SUSE-Sicherheitshinweis zu CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Sicherheitsupdate von SUSE für pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)
 - [3] [SUSE-Sicherheitshinweis zu CVE-2025-6019](https://www.suse.com/security/cve/CVE-2025-6019.html)
+
 {{#include ../../banners/hacktricks-training.md}}

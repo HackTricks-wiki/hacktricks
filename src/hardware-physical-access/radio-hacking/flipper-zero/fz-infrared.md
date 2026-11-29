@@ -36,4 +36,5 @@ Der Flipper Zero kann ein **Infrarotsignal aufzeichnen**. Erkennt er das Protoko
 ## References
 
 - [1] [Fernseher mit dem Infrarotanschluss des Flipper Zero übernehmen](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

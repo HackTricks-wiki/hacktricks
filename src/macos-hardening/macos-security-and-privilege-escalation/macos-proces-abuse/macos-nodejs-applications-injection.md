@@ -86,4 +86,5 @@ Bestätige immer die genaue Laufzeit und Version, da sich die akzeptierten Flags
 - [1] [Node.js-CLI-Dokumentation — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` und `data:`-URLs](https://nodejs.org/api/esm.html#data-imports)
 - [3] [Node.js REPL — `NODE_REPL_EXTERNAL_MODULE`](https://nodejs.org/api/repl.html#environment-variable-options)
+
 {{#include ../../../banners/hacktricks-training.md}}

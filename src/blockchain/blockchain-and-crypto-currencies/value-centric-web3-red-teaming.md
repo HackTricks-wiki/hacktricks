@@ -105,4 +105,5 @@ Nutze diese wiederholbaren Vorlagen, um Simulationen zu entwerfen, die sich dire
 
 - [1] [AADAPT(TM): Cyber-Threat-Framework für digitale Assets (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Das MITRE-AADAPT-Framework als Roadmap für Red Teams (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

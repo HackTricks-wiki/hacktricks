@@ -1265,4 +1265,5 @@ wird umgangen
 - [17] [Die AWS-MCP-Python-Sandbox knacken](https://xplo1t-sec.github.io/posts/breaking-the-aws-mcp-python-sandbox/)
 - [18] [PEP 634 – Strukturelles Pattern Matching: Spezifikation](https://peps.python.org/pep-0634/#class-patterns)
 - [19] [Python-Dokumentation – Integrierte Funktionen: `eval()` und `str()`](https://docs.python.org/3/library/functions.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

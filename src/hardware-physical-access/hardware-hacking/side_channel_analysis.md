@@ -125,4 +125,5 @@ Der frühere Entwurf behauptete außerdem: ein **500 MHz–3 GHz**-EM-Aufbau, de
 - [15] [USENIX Security — Akustische Side-Channel-Angriffe auf Drucker](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [Temperaturüberwachung mittels DRAM](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Den Instruktionen folgen: Live-ARM-Tracing mit ETM, ITM und TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

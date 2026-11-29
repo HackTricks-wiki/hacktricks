@@ -112,4 +112,5 @@ Du solltest zunächst diesen Beitrag lesen, um einige grundlegende Konzepte kenn
 ## References
 
 - [1] [Build a Large Language Model (From Scratch) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
+
 {{#include ../../banners/hacktricks-training.md}}

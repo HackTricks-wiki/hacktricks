@@ -58,4 +58,5 @@ Obwohl Apples Python-Anwendung eine quarantänisierte Script-Datei ablehnen wür
 - [3] [Office365-MacOS-Sandbox-Escape](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [4] [Technische Analyse von CVE-2021-30864](https://perception-point.io/blog/technical-analysis-of-cve-2021-30864/)
 - [5] [Aufdeckung einer macOS-App-Sandbox-Escape-Schwachstelle: Eine ausführliche Analyse von CVE-2022-26706 – Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2022/07/13/uncovering-a-macos-app-sandbox-escape-vulnerability-a-deep-dive-into-cve-2022-26706/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

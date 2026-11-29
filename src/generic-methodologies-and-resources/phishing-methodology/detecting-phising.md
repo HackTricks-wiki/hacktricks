@@ -163,4 +163,5 @@ Zusätzliche Heuristik: Behandeln Sie bestimmte **Dateiendungs-TLDs** (z. B. `.z
 - [14] [Ryan Sears – CertStream vorgestellt](https://medium.com/cali-dog-security/introducing-certstream-3fc13bb98067)
 - [15] [x0rz – Phishing Catcher](https://github.com/x0rz/phishing_catcher)
 - [16] [Devansh Batham – FavFreak](https://github.com/devanshbatham/FavFreak)
+
 {{#include ../../banners/hacktricks-training.md}}

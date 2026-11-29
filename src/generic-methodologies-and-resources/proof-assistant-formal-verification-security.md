@@ -66,4 +66,5 @@ Unterscheiden Sie beim Triage eines Findings die Ebenen:<sup>[[3]](#references)<
 - [2] [Behebung der Abweichung zwischen Modell und Laufzeit bei `String.Pos.Raw.extract` – Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Lean-Sprachreferenz: Einen Lean-Beweis validieren](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [Ein „Beweis“ des letzten Satzes von Fermat, der an den Rand passt](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

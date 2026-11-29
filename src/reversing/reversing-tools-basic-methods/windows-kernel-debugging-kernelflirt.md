@@ -145,4 +145,5 @@ Diese Vorgänge verändern Prozess- und Kernelzustände. Ein Absturz, ein veralt
 
 - [1] [KernelFlirt-Repository und Hauptdokumentation](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt-Konsolenreferenz](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

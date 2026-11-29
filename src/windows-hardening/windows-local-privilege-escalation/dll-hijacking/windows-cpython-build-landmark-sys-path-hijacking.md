@@ -90,4 +90,5 @@ Der Upstream-Fix entfernt den Fallback `VPATH\Modules\Setup.local` und macht `py
 - [2] [CPython issue #151544 - In-tree-Suchpfade können aktiviert werden, ohne das Installationsverzeichnis zu ändern](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - Den Fallback `VPATH/Modules/Setup.local` entfernen](https://github.com/python/cpython/pull/151545)
 - [4] [Python documentation - `site`-Pfadkonfigurationsdateien](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

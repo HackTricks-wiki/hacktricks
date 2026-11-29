@@ -148,4 +148,5 @@ Wenn sich die Domain Controller im **Full Enforcement**-Modus befinden, füge `-
 - [3] [SpecterOps – Certify 2.0 (integriertes forge mit SID-Unterstützung)](https://specterops.io/blog/2025/08/11/certify-2-0/)
 - [4] [Übersicht über den Missbrauch der ESC14-Erneuerung](https://www.adcs-security.com/attacks/esc14)
 - [5] [SpecterOps – Certified Pre-Owned: Missbrauch von Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

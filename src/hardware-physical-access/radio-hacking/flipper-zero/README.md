@@ -19,4 +19,5 @@ Community-gepflegte Firmware, Anwendungen, Datenbanken und weitere Ressourcen fi
 
 - [1] [Flipper Zero – Offizielle Produktübersicht](https://flipper.net/)
 - [2] [GitHub – Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

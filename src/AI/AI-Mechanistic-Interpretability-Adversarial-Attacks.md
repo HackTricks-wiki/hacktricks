@@ -73,4 +73,5 @@ Bei Bild-MLPs ist die Zusammensetzung von Features ungewöhnlich direkt. Bei ein
 
 - [1] [Wilkinson and Anley — Eine vorläufige Untersuchung interpretierbarer adversarialer Angriffe durch Feature-Interferenz in Superposition (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpretierbare adversariale Angriffe in Superposition](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

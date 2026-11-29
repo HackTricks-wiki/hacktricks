@@ -129,4 +129,5 @@ Container-FIM übersieht häufig den tatsächlichen Schreibpfad. Bei Docker `ove
 - [9] [Erweiterte Wazuh-FIM-Einstellungen](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [io_uring Rootkit umgeht Linux-Sicherheitstools (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Dateinamenzugriff: synchrone, asynchrone, gemappte und Trunkierungs-Pfade abdecken (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

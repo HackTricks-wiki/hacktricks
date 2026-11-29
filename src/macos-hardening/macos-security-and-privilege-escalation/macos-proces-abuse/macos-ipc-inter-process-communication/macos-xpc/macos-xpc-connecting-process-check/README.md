@@ -103,4 +103,5 @@ Die oben genannten `cs_*`-Konstanten sind die in XNUs `osfmk/kern/cs_blobs.h` de
 - [3] [Apple Developer — `SecTaskCreateWithAuditToken`](https://developer.apple.com/documentation/security/sectaskcreatewithaudittoken(_:_:))
 - [4] [XNU — `osfmk/kern/cs_blobs.h` (Code-Signatur-Flags `CS_*`)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
 - [5] [Sector 7 — XPC-Audit-Token-Spoofing](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
+
 {{#include ../../../../../../banners/hacktricks-training.md}}

@@ -78,4 +78,5 @@ Unter Windows überschreibt das Setzen der Umgebungsvariable **`$Env:PSExecution
 - [3] [about_PSModulePath und automatisches Laden von Modulen](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [4] [.NET-Debugging- und Profiling-Konfigurationseinstellungen (CORECLR_/DOTNET_-Profiler-Variablen)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [about_Execution_Policies (PSExecutionPolicyPreference)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
 {{#include ../../../banners/hacktricks-training.md}}

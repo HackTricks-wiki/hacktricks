@@ -160,4 +160,5 @@ Wenn ein Engagement mit einem erreichbaren Remote-MCP-Endpunkt beginnt, verwende
 - [5] [Schwachstelle in OpenAI Codex CLI: Command Injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Was die Miasma-Kampagne über das neue Supply-Chain-Bedrohungsmodell und den Schwarzmarkt für Entwickler-Zugangsdaten verrät](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: Schädliche npm-Pakete, LLM- und MCP-Interception](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

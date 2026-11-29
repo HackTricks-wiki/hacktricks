@@ -135,4 +135,5 @@ Informationen zu A2A-Agent-Cards, Aufgabenabläufen und ihrer Angriffsfläche fi
 - [7] [Jev als Richter: Wie gefälschte Richtlinien Jev beeinflussen](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Manipulation ohne Berechtigungen: Können wir GUI-Agents vertrauen, die auf großen multimodalen Modellen basieren?](https://arxiv.org/html/2601.12349v1)
 - [9] [Wenn ein AI-Assistent Teil der Angriffskette eines Hackers wird | Sicherheitsanalyse des Doubao Phone](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

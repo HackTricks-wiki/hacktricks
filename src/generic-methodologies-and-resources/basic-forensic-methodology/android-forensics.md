@@ -71,4 +71,5 @@ LiME kann stattdessen mit `path=/sdcard/ram.lime` in den Gerätespeicher schreib
 - [4] [Android Developers - Android-12-ADB-Backup-Einschränkung](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions)
 - [5] [504ensicsLabs - Linux Memory Extractor (LiME)](https://github.com/504ensicsLabs/LiME)
 - [6] [Android Backup Extractor](https://sourceforge.net/projects/adbextractor/)
+
 {{#include ../../banners/hacktricks-training.md}}

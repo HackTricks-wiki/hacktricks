@@ -150,4 +150,5 @@ Wenn du **Authentifizierung erzwingen** willst, statt über den Spooler einen Tr
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Ein praktischer Leitfaden zu PrintNightmare im Jahr 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare ist noch nicht vorbei](https://itm4n.github.io/printnightmare-not-over/)
+
 {{#include ../../banners/hacktricks-training.md}}

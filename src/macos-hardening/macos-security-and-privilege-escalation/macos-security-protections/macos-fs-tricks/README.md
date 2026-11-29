@@ -460,4 +460,5 @@ Diese Funktion ist besonders nützlich, um bestimmte Arten von Sicherheitslücke
 - [5] [The Eclectic Light Company - Welche Dateisysteme und Cloud-Dienste Extended Attributes erhalten](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - Eine neue Ära von macOS-Sandbox-Escapes](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Apple-Sicherheitslücken aufgedeckt: Die Audit-Geschichte von diskarbitrationd und storagekitd, Teil 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

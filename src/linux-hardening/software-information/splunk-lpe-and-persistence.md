@@ -171,4 +171,5 @@ Wenn Splunk mit zu vielen Berechtigungen ausgeführt wird oder der Benutzer `spl
 - [11] [Deployment-Apps erstellen](https://help.splunk.com/splunk-enterprise/administer/update-your-deployment/9.4/configure-the-deployment-system/create-deployment-apps)
 - [12] [So erfolgen Deployment-Updates](https://help.splunk.com/en/splunk-enterprise/administer/update-your-deployment/9.2/deployment-server-and-forwarder-management/how-deployment-updates-happen)
 - [13] [Benutzer mit der CLI konfigurieren](https://help.splunk.com/en/splunk-enterprise/administer/manage-users-and-security/9.4/perform-advanced-user-and-role-management-in-splunk-enterprise/configure-users-with-the-cli)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -116,4 +116,5 @@ Dieser Pfad ist Engine-/Versions-spezifisch und erfordert RE. Siehe die Referenz
 - [4] [Ausnutzung von Lua-5.1-Bytecode (Gist mit Verifier-Bypasses/Notizen)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Lua-5.1-Referenzhandbuch](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Lua-5.2-Referenzhandbuch](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

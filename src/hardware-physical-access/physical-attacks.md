@@ -261,4 +261,5 @@ Nach dem zehnten Zyklus setzt der EC ein Flag, das das BIOS anweist, beim nächs
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Ein gerootetes Android-Smartphone in einen NFC-Authenticator und ein Automatisierungstool für den PC verwandeln](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

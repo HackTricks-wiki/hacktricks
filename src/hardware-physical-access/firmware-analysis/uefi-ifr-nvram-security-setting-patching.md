@@ -80,4 +80,5 @@ Vertraue dem Firmware-Menü nicht als Validierung. Prüfe **System Information (
 - [7] [UEFITool - UEFI-Firmware-Image-Viewer und -Parser](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - UEFI-IFR in menschenlesbaren Text extrahieren](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [flashrom-Handbuch - Programmer sowie Lese-/Schreibvorgänge](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

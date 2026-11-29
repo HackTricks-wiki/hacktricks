@@ -48,4 +48,5 @@ Informationen zu Revit-RFA-Dateien mit OLE/CFBF finden Sie unter [ECC-Neuberechn
 - [5] [Document.Open-Ereignis (Word) (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn – Sammlungen, Steuerelemente und Objekte (Microsoft Forms)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn – Funktion `GetObject`](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

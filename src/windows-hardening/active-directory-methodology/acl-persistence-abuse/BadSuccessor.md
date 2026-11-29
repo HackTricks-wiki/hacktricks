@@ -117,4 +117,5 @@ Gehe nicht davon aus, dass eine Windows-Server-2025-Domäne allein deshalb verwu
 - [5] [Akamai - BadSuccessor ist tot, lang lebe BadSuccessor(?) ](https://www.akamai.com/blog/security-research/badsuccessor-is-dead-analyzing-badsuccessor-patch)
 - [6] [Altered Security - BetterSuccessor: dMSA-Missbrauch nach dem Patch geht weiter](https://www.alteredsecurity.com/post/bettersuccessor-still-abusing-dmsa-for-privilege-escalation-badsuccessor-after-patch)
 - [7] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

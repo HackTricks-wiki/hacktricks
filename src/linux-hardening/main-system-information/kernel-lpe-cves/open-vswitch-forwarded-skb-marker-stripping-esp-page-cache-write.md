@@ -132,4 +132,5 @@ Eine robuste Behebung muss alle Wege abdecken, über die der skb weiterbestehen 
 - [5] [Linux-Prüfung gemeinsam genutzter Fragmente auf der ESP-Consumer-Seite (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: Verwendung des Galois/Counter Mode (GCM) in IPsec ESP](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Dokumentation zum Kernel-Datapath von Open vSwitch](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

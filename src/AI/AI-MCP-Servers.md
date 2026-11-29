@@ -784,5 +784,6 @@ Ein weiteres verdächtiges Primitiv ist das **Vorabladen von nativem Code**. Ein
 - [49] [LiteLLM v1.84.0 – Versionshinweise](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [Referenz zu Development-Containers-JSON — Lifecycle-Befehle](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit — Beispiele für Repository- und Umgebungs-Autorun](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 

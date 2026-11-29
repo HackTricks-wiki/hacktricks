@@ -434,4 +434,5 @@ Ein Job im Hintergrund, einer angehalten und der letzte Befehl nicht korrekt bee
 - [9] [Vim-Dokumentation - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath und automatisches Laden von PowerShell-Modulen](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [Konfigurationseinstellungen für .NET-Debugging und -Profiling (`CORECLR_`/`DOTNET_`/`COR_`-Profiler-Variablen)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

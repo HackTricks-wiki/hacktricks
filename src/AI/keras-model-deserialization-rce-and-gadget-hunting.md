@@ -317,4 +317,5 @@ Wiederhole die Tests über verschiedene Codebasen und Formate hinweg (.keras geg
 - [17] [Quellcode der Keras-Lambda-Layer (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/layers/core/lambda_layer.py)
 - [18] [Quellcode der Keras-Python-Hilfsfunktionen (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/utils/python_utils.py)
 - [19] [Keras-API `get_file`](https://keras.io/api/utils/python_utils/#get_file-function)
+
 {{#include ../banners/hacktricks-training.md}}
