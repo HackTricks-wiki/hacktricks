@@ -9,9 +9,9 @@ Usanidi wa faragha haujakamilika unapounganisha tu. Hukamilika wakati mpaka unao
 Tumia majukumu matatu, ikiwezekana kwenye providers/networks tofauti:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Rekodi kabla ya kila test:
@@ -51,7 +51,7 @@ Weka URL ya endpoint unayoimiliki, kisha omba path salama ya kipekee:
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Tumia domain halisi inayodhibitiwa na tester, TLS iliyo-authenticate na token isiyo nyeti kwenye path. Kagua server log kwa:
 
@@ -188,7 +188,7 @@ Tumia kiasi kidogo zaidi kinachoruhusiwa au test network/sandbox rasmi:
 
 1. Andika mwonekano unaotarajiwa kwa mlipaji, mpokeaji/mfanyabiashara, issuer/exchange, network/node, public ledger na accountant/controller.
 2. Tengeneza invoice/merchant context ya kipekee ya majaribio bila kutumia utambulisho wa uwongo.
-3. Lipa mara moja, kisha kusanya receipt yako mwenyewe, statement, merchant dashboard, wallet/node log na public-chain view inapohusika.
+3. Lipa mara moja, kisha kusanya receipt **yako mwenyewe**, statement, merchant dashboard, wallet/node log na public-chain view inapohusika.
 4. Kagua ikiwa kiasi, timestamp, address/token, account, IP/device, uwasilishaji na njia ya refund zinalingana na jedwali la watazamaji.
 5. Kwa Bitcoin, kagua address reuse, selected inputs, change na later consolidation katika coin-control view ya wallet.
 6. Kwa shielded protocols, thibitisha pool/path halisi na kile ambacho viewing key hufichua; usikadirie faragha kutokana na branding ya wallet.
