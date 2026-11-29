@@ -48,7 +48,7 @@ In den **Bytes 440 bis 443** des MBR befindet sich die **Windows-Datenträgersig
 
 Um eine Partition in einem MBR-Image des gesamten Datenträgers zu untersuchen, ermitteln Sie zunächst ihren Start-LBA und die logische Sektorgröße. `mount` erwartet einen **Byte-Offset**, keinen LBA; das folgende Beispiel gilt nur für ein Image mit 512-Byte-Sektoren, dessen Partition bei LBA 63 beginnt. Verwenden Sie bei nicht vertrauenswürdigen Images oder Journaling-Dateisystemen stattdessen den isolierten, schreibgeschützten Ablauf unter [Image Acquisition & Mount](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Partitionen - MBR (Master Boot Record): Um einen MBR unter Linux einzubinden, müssen Sie zuerst den Start-Offset ermitteln (verwenden Sie dazu fdisk und den Befehl p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Partitionen - MBR (Master Boot Record): Um einen MBR unter Linux einzubinden, müssen Sie zuerst den Start-Offset ermitteln (verwenden Sie dazu fdisk und den Befehl p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
