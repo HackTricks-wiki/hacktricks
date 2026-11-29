@@ -54,7 +54,7 @@ pub enum Option<T> {
 }
 ```
 
-Możesz użyć funkcji takich jak `is_some()` lub `is_none()`, aby sprawdzić wartość `Option`.
+Możesz użyć funkcji takich jak `is_some()` lub `is_none()`, aby sprawdzić wartość Option.
 
 
 ### Result, Ok & Err
@@ -373,7 +373,7 @@ Rust domyślnie zapewnia silne gwarancje bezpieczeństwa pamięci, ale nadal mo�
 
 #### Kod unsafe i bezpieczeństwo pamięci
 
-`unsafe` pozwala na operacje, których warunków bezpieczeństwa kompilator nie może udowodnić; **nie** wyłącza zwykłych kontroli pożyczania ani zakresów. Uszkodzenie pamięci staje się możliwe, gdy operacja `unsafe` narusza swoje warunki, również wewnątrz funkcji udostępnionej jako bezpieczne API.<sup>[[3]](#references)</sup>
+`unsafe` pozwala na operacje, których warunków bezpieczeństwa kompilator nie może udowodnić; **nie** wyłącza zwykłych kontroli pożyczania ani zakresów. Uszkodzenie pamięci staje się możliwe, gdy operacja unsafe narusza swoje warunki, również wewnątrz funkcji udostępnionej jako bezpieczne API.<sup>[[3]](#references)</sup>
 
 Podczas przeglądu kodu znajdź operacje bez kontroli i prześledź wskaźniki oraz długości kontrolowane przez atakującego aż do ich publicznych wywołujących:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
@@ -383,7 +383,7 @@ rg -n 'unsafe|from_raw_parts|set_len|copy_nonoverlapping|transmute|unsafe impl|e
 
 * W przypadku `slice::from_raw_parts` udowodnij, że wskaźnik nie jest pusty i jest odpowiednio wyrównany, cały **zakres** zainicjalizowanych danych znajduje się w jednej aktywnej alokacji, a zwrócony wycinek nie może istnieć dłużej niż ta alokacja. Nawet wycinek o zerowej długości nie może używać pustego wskaźnika.
 * W przypadku `Vec::set_len` udowodnij, że nowa długość mieści się w rzeczywistej pojemności, a każdy nowo udostępniony element został zainicjalizowany. Prześledź zarówno rozmiar alokacji, jak i liczbę kopiowanych elementów; `with_capacity` nie inicjalizuje elementów.
-* Sprawdź każdą implementację `unsafe impl` dla `Send` lub `Sync` oraz każdą sygnaturę FFI pod kątem niezmienników gwarantowanych bezpiecznym wywołującym. `#![forbid(unsafe_code)]` odrzuca kod `unsafe` w crate; `#![deny(unsafe_op_in_unsafe_fn)]` wymaga natomiast jawnych bloków `unsafe` **wewnątrz** funkcji `unsafe`, ale nie zakazuje kodu `unsafe`. W Rust 2024 to ostatnie lintowanie domyślnie zgłasza ostrzeżenia.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
+* Sprawdź każdą implementację `unsafe impl` dla `Send` lub `Sync` oraz każdą sygnaturę FFI pod kątem niezmienników gwarantowanych bezpiecznym wywołującym. `#![forbid(unsafe_code)]` odrzuca kod unsafe w crate; `#![deny(unsafe_op_in_unsafe_fn)]` wymaga natomiast jawnych bloków unsafe **wewnątrz** funkcji unsafe, ale nie zakazuje kodu unsafe. W Rust 2024 to ostatnie lintowanie domyślnie zgłasza ostrzeżenia.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
 
 Przykład przepełnienia utworzonego za pomocą surowych wskaźników:
 ```rust
