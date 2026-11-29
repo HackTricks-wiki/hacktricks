@@ -9,7 +9,7 @@
 >
 > - 查看[**订阅计划**](https://github.com/sponsors/carlospolop)！
 > - **加入** 💬 [**Discord 群组**](https://discord.gg/hRep4RUj7f)、[**telegram 群组**](https://t.me/peass)，在 **X/Twitter** 上**关注** [**@hacktricks_live**](https://twitter.com/hacktricks_live)，或查看 [**LinkedIn 页面**](https://www.linkedin.com/company/hacktricks/)和 [**YouTube 频道**](https://www.youtube.com/@hacktricks_LIVE)。
-> - **向** [**HackTricks**](https://github.com/carlospolop/hacktricks) 和 [**HackTricks Cloud**](https://github.com/carlospolop/hacktricks-cloud) GitHub 仓库提交 PR，**分享 hacking 技巧**。
+> - 向 [**HackTricks**](https://github.com/carlospolop/hacktricks) 和 [**HackTricks Cloud**](https://github.com/carlospolop/hacktricks-cloud) GitHub 仓库提交 PR，**分享 hacking 技巧**。
 >
 > </details>
 
