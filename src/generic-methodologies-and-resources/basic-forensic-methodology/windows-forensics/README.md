@@ -41,7 +41,7 @@ Faili inapofutwa kwenye folda hii, faili 2 maalum huundwa:
 - `$I{id}`: Taarifa za faili, ikijumuisha muda wa kufutwa na njia ya awali
 - `$R{id}`: Maudhui ya faili
 
-![File Backups - Recycle Bin: $R{id}: Content of the file](<../../../images/image (1029).png>)
+![Nakala rudufu za faili - Recycle Bin: $R{id}: Maudhui ya faili](<../../../images/image (1029).png>)
 
 Ukiwa na faili hizi, unaweza kutumia [**Rifiuti2**](https://github.com/abelcheung/rifiuti2) kutoa njia ya awali na muda wa kufutwa (tumia toleo linalofaa kwa toleo la Windows lengwa).<sup>[[7]](#references)</sup>
 
@@ -49,7 +49,7 @@ Ukiwa na faili hizi, unaweza kutumia [**Rifiuti2**](https://github.com/abelcheun
 .\rifiuti-vista.exe C:\Users\student\Desktop\Recycle
 ```
 
-![File Backups - Recycle Bin: rifiuti-vista.exe C: Users student Desktop Recycle](<../../../images/image (495) (1) (1) (1).png>)
+![Nakala rudufu za faili - Recycle Bin: rifiuti-vista.exe C: Users student Desktop Recycle](<../../../images/image (495) (1) (1) (1).png>)
 
 ### Volume Shadow Copies
 
@@ -157,7 +157,7 @@ Utafiti huo ulibaini nakala katika `%LOCALAPPDATA%\Temp\WPDNSE\{FolderGUID}`; ma
 
 Kwenye Vista na matoleo mapya zaidi, kagua `C:\Windows\inf\setupapi.dev.log` ili kuona shughuli za usakinishaji wa vifaa. Vichwa vya sehemu vina mihuri ya muda ya `Section start`; vinaandika mchakato wa usanidi, na vinapaswa kulinganishwa na ushahidi mwingine wa muunganisho badala ya kuchukuliwa kuwa muda halisi wa kifaa kuunganishwa kimwili.<sup>[[17]](#references)</sup>
 
-![Taarifa za Registry - setupapi: Kagua faili C: Windows inf setupapi.dev.log ili kupata mihuri ya muda ya muunganisho wa USB (tafuta Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Taarifa za Registry - setupapi: Kagua faili C: Windows inf setupapi.dev.log ili kupata mihuri ya muda ya muunganisho wa USB (tafuta Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
@@ -313,7 +313,7 @@ Ili kukagua faili hizi unaweza kutumia [**PECmd.exe**](https://github.com/EricZi
 .\PECmd.exe -d C:\Users\student\Desktop\Prefetch --html "C:\Users\student\Desktop\out_folder"
 ```
 
-![BAM (Background Activity Moderator) - Windows Prefetch: PECmd.exe -d C: Users student Desktop Prefetch --html "C: Users student Desktop out folder"](<../../../images/image (315).png>)
+![Windows Prefetch katika uchunguzi wa BAM (Background Activity Moderator): PECmd.exe -d C: Users student Desktop Prefetch --html "C: Users student Desktop out folder"](<../../../images/image (315).png>)
 
 ### Superprefetch
 
