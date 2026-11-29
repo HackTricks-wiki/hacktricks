@@ -52,18 +52,18 @@ aide --check
 Przykładowa konfiguracja `osquery` FIM skoncentrowana na ścieżkach persystencji atakującego:<sup>[[1]](#references)</sup>
 ```json
 {
-"schedule": {
-"fim": {
-"query": "SELECT * FROM file_events;",
-"interval": 300,
-"removed": false
-}
-},
-"file_paths": {
-"etc": ["/etc/%%"],
-"systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
-"ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
-}
+  "schedule": {
+    "fim": {
+      "query": "SELECT * FROM file_events;",
+      "interval": 300,
+      "removed": false
+    }
+  },
+  "file_paths": {
+    "etc": ["/etc/%%"],
+    "systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
+    "ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
+  }
 }
 ```
 Jeśli potrzebujesz **przypisania procesu**, a nie tylko zmian na poziomie ścieżki, preferuj telemetrykę wspieraną przez audit, taką jak `osquery` `process_file_events` lub tryb `whodata` Wazuh.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
