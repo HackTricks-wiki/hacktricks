@@ -24,6 +24,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/apparmor.md": "7a1de02457b7573331fc005464a692bebc735a2f",
     "src/linux-hardening/containers-namespaces/container-security/protections/masked-paths.md": "9d2f5ae1da55d696573c079f81c1aabb8d804da2",
     "src/linux-hardening/containers-namespaces/container-security/protections/no-new-privileges.md": "c9ffa2fafd1fa8003ea1b8b606beff783cd19857",
+    "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f",
     "src/welcome/about-the-author.md": "7bbdee775cfdf1f8c550037a9ef00619c19cc365"
   }

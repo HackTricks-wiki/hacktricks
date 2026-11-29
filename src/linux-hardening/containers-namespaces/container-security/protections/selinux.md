@@ -145,7 +145,7 @@ SELinux-capable platform पर किसी container की समीक्ष
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| रनटाइम / प्लेटफ़ॉर्म | डिफ़ॉल्ट स्थिति | डिफ़ॉल्ट व्यवहार | सुरक्षा कमज़ोर करने वाली सामान्य मैन्युअल सेटिंग्स |
 | --- | --- | --- | --- |
 | Docker Engine | Host-dependent | SELinux separation SELinux-enabled hosts पर उपलब्ध है, लेकिन exact behavior host/daemon configuration पर निर्भर करता है | `--security-opt label=disable`, bind mounts का broad relabeling, `--privileged` |
 | Podman | SELinux hosts पर सामान्यतः enabled | SELinux systems पर Podman का सामान्य हिस्सा SELinux separation है, जब तक इसे disabled न किया जाए | `--security-opt label=disable`, `containers.conf` में `label=false`, `--privileged` |
@@ -161,10 +161,10 @@ Kubernetes 1.37 ने `SELinuxMount` को stable बनाया और इ�
 एक mount में केवल एक ऐसा context हो सकता है। इसलिए, **different SELinux labels** वाले Pods जो same eligible volume को same node पर उपयोग करते हैं, अब default `MountOption` behavior के अंतर्गत coexist नहीं कर सकते: एक Pod `conflicting SELinux labels of volume` error के साथ `ContainerCreating` में रहता है। इसे availability issue और इस उपयोगी संकेत—दोनों के रूप में देखें कि workloads MCS boundaries के पार storage implicitly share कर रहे थे। यदि ऐसा sharing intentional है—उदाहरण के लिए, same volume का उपयोग करने वाला एक privileged `spc_t` Pod और एक confined Pod—तो per-Pod compatibility escape hatch `seLinuxChangePolicy: Recursive` है; runtime किन paths को relabel करेगा, यह समझे बिना इसे पूरे cluster पर लागू न करें।<sup>[[2]](#references)[[4]](#references)</sup>
 ```yaml
 spec:
-securityContext:
-seLinuxOptions:
-level: "s0:c123,c456"
-seLinuxChangePolicy: Recursive
+  securityContext:
+    seLinuxOptions:
+      level: "s0:c123,c456"
+    seLinuxChangePolicy: Recursive
 ```
 उपयोगी cluster-side checks:<sup>[[2]](#references)</sup>
 ```bash
@@ -173,16 +173,16 @@ kubectl get csidriver -o custom-columns=NAME:.metadata.name,SELINUX_MOUNT:.spec.
 
 # Explicit levels or recursive-policy exceptions
 kubectl get pods -A -o json | jq -r '
-.items[] |
-select(.spec.securityContext.seLinuxOptions or
-.spec.securityContext.seLinuxChangePolicy) |
-[.metadata.namespace,.metadata.name,
-(.spec.securityContext.seLinuxOptions.level // "-"),
-(.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
+  .items[] |
+  select(.spec.securityContext.seLinuxOptions or
+         .spec.securityContext.seLinuxChangePolicy) |
+  [.metadata.namespace,.metadata.name,
+   (.spec.securityContext.seLinuxOptions.level // "-"),
+   (.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
 
 # Start failures and warnings caused by incompatible labels
 kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'SELinux|conflicting SELinux labels'
+  grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 वैकल्पिक kube-controller-manager का `selinux-warning-controller` उन Pods का पता लगाता है जो असंगत labels वाले volume को share करते हैं और `selinux_warning_controller_selinux_volume_conflict` metric को expose करता है। Upgrades से पहले या volume-label behavior बदलने से पहले इसे enable और review करें; यह genuine policy conflict को सामान्य CSI या filesystem failure से अलग पहचानने में मदद करता है।<sup>[[2]](#references)</sup>
 
