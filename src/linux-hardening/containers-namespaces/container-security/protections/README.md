@@ -1,24 +1,24 @@
-# Muhtasari wa Ulinzi wa Container
+# <span class="translation-source-anchor" id="muhtasari-wa-ulinzi-wa-container"></span><span class="translation-source-anchor" id="container-protections-overview"></span>Muhtasari wa Ulinzi wa Kontena
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-Wazo muhimu zaidi katika hardening ya container ni kwamba hakuna control moja inayoitwa "container security". Kile ambacho watu huita container isolation kwa kweli ni matokeo ya mechanisms kadhaa za Linux za security na resource-management zinazofanya kazi pamoja. Ikiwa documentation inaeleza moja tu kati yao, wasomaji huwa wanakadiria nguvu yake kupita kiasi. Ikiwa documentation inaorodhesha zote bila kueleza jinsi zinavyoingiliana, wasomaji hupata catalog ya majina lakini hawapati model halisi. Sehemu hii inajaribu kuepuka makosa yote mawili.
+Wazo muhimu zaidi katika kuimarisha usalama wa kontena ni kwamba hakuna udhibiti mmoja unaoitwa "usalama wa kontena". Kile ambacho watu hukiita utengaji wa kontena kwa kweli ni matokeo ya mifumo kadhaa ya usalama na usimamizi wa rasilimali ya Linux inayofanya kazi pamoja. Nyaraka zikieleza mmoja tu wa mifumo hiyo, wasomaji huwa wanakadiria kupita kiasi nguvu yake. Nyaraka zikiorodhesha yote bila kueleza jinsi yanavyoingiliana, wasomaji hupata orodha ya majina lakini hawapati modeli halisi. Sehemu hii inajaribu kuepuka makosa yote mawili.
 
-Katikati ya model kuna **namespaces**, ambazo hutenga kile ambacho workload inaweza kuona. Huipa process mwonekano wa filesystem mounts, PIDs, networking, IPC objects, hostnames, user/group mappings, cgroup paths, na baadhi ya clocks ulio wa kibinafsi au wa kibinafsi kwa sehemu. Lakini namespaces pekee haziamui kile ambacho process inaruhusiwa kufanya. Hapo ndipo layers zinazofuata zinaingia.
+Kiini cha modeli hii ni **namespaces**, ambazo hutenga kile ambacho workload inaweza kuona. Huzipa michakato mwonekano wa faragha au wa faragha kwa kiasi fulani wa mount za mfumo wa faili, PID, mitandao, vitu vya IPC, majina ya host, ulinganishaji wa user/group, njia za cgroup, na baadhi ya saa. Lakini namespaces pekee haziainishi kile ambacho mchakato unaruhusiwa kufanya. Hapo ndipo tabaka zinazofuata zinapoingia. <sup>[[1]](#references)</sup>
 
-**cgroups** hudhibiti matumizi ya resources. Si boundary ya isolation hasa kwa maana ile ile ya mount au PID namespaces, lakini ni muhimu sana kiutendaji kwa sababu huzuia memory, CPU, PIDs, I/O, na device access. Pia zina umuhimu wa security kwa sababu mbinu za zamani za breakout zilitumia vibaya writable cgroup features, hasa katika mazingira ya cgroup v1.
+**cgroups** hudhibiti matumizi ya rasilimali. Kimsingi si mpaka wa utengaji kwa maana ileile ya mount au PID namespaces, lakini ni muhimu sana kiutendaji kwa sababu hudhibiti memory, CPU, PID, I/O na ufikiaji wa vifaa. Pia zina umuhimu wa kiusalama kwa sababu mbinu za kihistoria za kuvuka mipaka zilitumia vibaya vipengele vya cgroup vinavyoweza kuandikwa, hasa katika mazingira ya cgroup v1. <sup>[[2]](#references)</sup>
 
-**Capabilities** hugawanya model ya zamani ya root mwenye mamlaka yote kuwa vitengo vidogo vya privilege. Hili ni la msingi kwa containers kwa sababu workloads nyingi bado huendeshwa kama UID 0 ndani ya container. Kwa hiyo swali si tu "je, process ni root?", bali pia "ni capabilities zipi zilisalia, ndani ya namespaces zipi, chini ya restrictions zipi za seccomp na MAC?" Ndiyo sababu root process katika container moja inaweza kuwa na vikwazo kwa kiasi kikubwa, huku root process katika container nyingine ikikaribia kutofautiana kabisa na host root kwa vitendo.
+**Capabilities** hugawanya modeli ya zamani ya root mwenye mamlaka yote katika vitengo vidogo vya upendeleo. Hili ni la msingi kwa kontena kwa sababu workload nyingi bado huendeshwa kama UID 0 ndani ya kontena. Kwa hiyo, swali si tu "je, mchakato ni root?", bali "ni capabilities zipi zimebakia, ndani ya namespaces zipi, na chini ya vizuizi vipi vya seccomp na MAC?" Ndiyo maana mchakato wa root katika kontena moja unaweza kuzuiwa kwa kiasi fulani, huku mchakato wa root katika kontena jingine ukiwa, kiutendaji, karibu usiotofautiana na root wa host. <sup>[[3]](#references)</sup>
 
-**seccomp** huchuja syscalls na kupunguza kernel attack surface inayofichuliwa kwa workload. Hii mara nyingi ndiyo mechanism inayozuia calls zilizo hatari wazi kama `unshare`, `mount`, `keyctl`, au syscalls nyingine zinazotumiwa katika breakout chains. Hata kama process ina capability ambayo vinginevyo ingeruhusu operation fulani, seccomp bado inaweza kuzuia syscall path kabla kernel haijaichakata kikamilifu.
+**seccomp** huchuja syscalls na kupunguza eneo la kernel linaloweza kushambuliwa ambalo workload inafichuliwa nalo. Mara nyingi huu ndio utaratibu unaozuia miito hatari kama `unshare`, `mount`, `keyctl`, na syscalls nyingine zinazotumiwa katika minyororo ya kuvuka mipaka, pale ambapo profile inayotumika inazikataa. Hata kama mchakato una capability ambayo ingeweza kuruhusu operesheni hiyo, seccomp bado inaweza kuzuia njia ya syscall kabla kernel haijaichakata kikamilifu. <sup>[[4]](#references)</sup>
 
-**AppArmor** na **SELinux** huongeza Mandatory Access Control juu ya checks za kawaida za filesystem na privilege. Hizi ni muhimu hasa kwa sababu zinaendelea kuwa na umuhimu hata wakati container ina capabilities nyingi kuliko inavyopaswa kuwa nazo. Workload inaweza kuwa na privilege ya kinadharia ya kujaribu action fulani, lakini bado ikazuiwa kuitekeleza kwa sababu label au profile yake inakataza access kwa path, object, au operation husika.
+**AppArmor** na **SELinux** huongeza Mandatory Access Control juu ya ukaguzi wa kawaida wa mfumo wa faili na upendeleo. Hizi ni muhimu hasa kwa sababu zinaendelea kuwa na umuhimu hata pale kontena linapokuwa na capabilities nyingi kuliko inavyopaswa. Workload inaweza kuwa na upendeleo wa kinadharia wa kujaribu kitendo fulani, lakini bado ikazuiwa kukitekeleza kwa sababu lebo au profile yake inakataza ufikiaji wa njia, kitu, au operesheni husika.
 
-Mwishowe, kuna layers za ziada za hardening ambazo hupokea umakini mdogo lakini mara kwa mara huwa muhimu katika attacks halisi: `no_new_privs`, masked procfs paths, read-only system paths, read-only root filesystems, na runtime defaults zilizoandaliwa kwa uangalifu. Mechanisms hizi mara nyingi huzuia "last mile" ya compromise, hasa wakati attacker anajaribu kubadilisha code execution kuwa privilege gain pana zaidi.
+Hatimaye, kuna tabaka za ziada za uimarishaji wa usalama ambazo hazipewi kipaumbele sana lakini huwa muhimu mara kwa mara katika mashambulizi halisi: `no_new_privs`, njia za procfs zilizofichwa, njia za mfumo zilizo za kusoma tu, mifumo ya faili ya root iliyo ya kusoma tu, na mipangilio chaguomsingi ya runtime iliyowekwa kwa uangalifu. Mara nyingi mifumo hii huzuia hatua ya "mwisho kabisa" ya uvamizi, hasa mshambuliaji anapojaribu kubadilisha utekelezaji wa msimbo kuwa ongezeko pana zaidi la upendeleo.
 
-Sehemu iliyobaki ya folder hii inaeleza kila moja ya mechanisms hizi kwa undani zaidi, ikijumuisha kile ambacho kernel primitive hufanya, jinsi ya kuiona locally, jinsi runtimes za kawaida huitumia, na jinsi operators wanavyoidhoofisha bila kukusudia.
+Sehemu zilizosalia za folda hii zinaeleza kila mmoja wa mifumo hii kwa undani zaidi, ikijumuisha primitive halisi ya kernel inayotekelezwa, jinsi ya kuichunguza ndani ya mfumo, jinsi runtime zinazotumika sana zinavyoitumia, na jinsi waendeshaji wanavyoidhoofisha bila kukusudia.
 
-## Soma Ifuatayo
+## <span class="translation-source-anchor" id="soma-ifuatayo"></span><span class="translation-source-anchor" id="read-next"></span>Soma Inayofuata
 
 {{#ref}}
 namespaces/
@@ -56,10 +56,17 @@ masked-paths.md
 read-only-paths.md
 {{#endref}}
 
-Escapes nyingi halisi pia hutegemea ni host content gani ilimountiwa kwenye workload, kwa hiyo baada ya kusoma protections za msingi ni muhimu kuendelea na:
+Njia nyingi halisi za kutoroka hutegemea pia maudhui ya host yaliyowekwa ndani ya workload kama mount, kwa hivyo baada ya kusoma kuhusu ulinzi mkuu, ni vyema kuendelea na:
 
 {{#ref}}
 ../sensitive-host-mounts.md
 {{#endref}}
+
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
+
+- [1] [namespaces(7) - ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man7/namespaces.7.html)
+- [2] [Control Group v2 - nyaraka za Linux kernel](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+- [3] [capabilities(7) - ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+- [4] [Seccomp BPF - nyaraka za Linux kernel](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 
 {{#include ../../../../banners/hacktricks-training.md}}
