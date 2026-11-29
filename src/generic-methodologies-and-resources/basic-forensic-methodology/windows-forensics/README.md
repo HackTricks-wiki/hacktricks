@@ -12,7 +12,7 @@ Kullanıcı başına bildirim veritabanı `%LOCALAPPDATA%\Microsoft\Windows\Noti
 
 Windows Timeline, desteklenen uygulamalar, belgeler ve diğer kullanıcı etkinliklerine ilişkin kayıtlar içerebilen bir etkinlik geçmişi özelliğidir; kapsama alanı uygulamaya ve Windows sürümüne bağlıdır.<sup>[[4]](#references)</sup>
 
-Veritabanı `\Users\<username>\AppData\Local\ConnectedDevicesPlatform\<id>\ActivitiesCache.db` konumunda bulunur. SQLite ile açılabilir veya çıktısı [**Timeline Explorer**](https://ericzimmerman.github.io/#!index.md) ile incelenebilen [**WxTCmd**](https://github.com/EricZimmerman/WxTCmd) kullanılarak ayrıştırılabilir.<sup>[[4]](#references)[[5]](#references)</sup>
+Veritabanı `\Users\<username>\AppData\Local\ConnectedDevicesPlatform\<id>\ActivitiesCache.db` konumunda bulunur. SQLite ile açılabilir veya [**WxTCmd**](https://github.com/EricZimmerman/WxTCmd) ile ayrıştırılabilir. Ayrıştırma çıktısı [**Timeline Explorer**](https://ericzimmerman.github.io/#!index.md) ile incelenebilir.<sup>[[4]](#references)[[5]](#references)</sup>
 
 ### Windows Recall anlık görüntüleri (Copilot+ PC'ler)
 
@@ -157,7 +157,7 @@ USB ile bağlanan cihazlar hakkında ilgi çekici bilgiler içeren registry anah
 
 Vista ve sonraki sürümlerde, cihaz yükleme etkinliğini incelemek için `C:\Windows\inf\setupapi.dev.log` dosyasına bakın. Bölüm başlıklarında `Section start` zaman damgaları bulunur; bunlar kurulum işlemlerini belgeler. Kesin fiziksel takılma zamanı olarak değerlendirilmemeli, diğer bağlantı kanıtlarıyla ilişkilendirilmelidir.<sup>[[17]](#references)</sup>
 
-![Registry Bilgileri - setupapi: USB bağlantısının ne zaman gerçekleştiğine ilişkin zaman damgalarını görmek için C: Windows inf setupapi.dev.log dosyasını inceleyin (Section start ifadesini arayın)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Registry Bilgileri - setupapi: USB bağlantısının ne zaman gerçekleştiğine ilişkin zaman damgalarını görmek için C: Windows inf setupapi.dev.log dosyasını inceleyin (Section start ifadesini arayın)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
