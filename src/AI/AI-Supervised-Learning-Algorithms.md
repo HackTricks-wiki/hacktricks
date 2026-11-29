@@ -165,6 +165,8 @@ Where:
 > [!TIP]
 > *Matumizi katika cybersecurity:* Kwa sababu matatizo mengi ya usalama kimsingi ni maamuzi ya ndiyo/hapana, Logistic Regression hutumiwa kwa kiwango kikubwa. Kwa mfano, mfumo wa intrusion detection unaweza kutumia Logistic Regression kuamua ikiwa network connection ni attack kulingana na features za connection hiyo. Katika utambuzi wa phishing, Logistic Regression inaweza kuchanganya features za website (urefu wa URL, uwepo wa alama ya "@", n.k.) na kutoa uwezekano wa kuwa ni phishing. Imetumika katika spam filters za awali na bado ni baseline imara kwa kazi nyingi za classification.
 
+<div><span class="translation-source-anchor" id="logistic-regression-kwa-uainishaji-usio-wa-binary"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>Logistic Regression kwa classification isiyo ya binary
 
 Logistic Regression imeundwa kwa binary classification, lakini inaweza kupanuliwa kushughulikia matatizo ya multi-class kwa kutumia mbinu kama **one-vs-rest** (OvR) au **softmax regression**. Katika OvR, modeli tofauti ya Logistic Regression hufunzwa kwa kila class, huku class hiyo ikichukuliwa kama positive class dhidi ya nyingine zote. Class yenye uwezekano uliotabiriwa kuwa mkubwa zaidi huchaguliwa kama prediction ya mwisho. Softmax regression hujumlisha Logistic Regression kwa classes nyingi kwa kutumia softmax function kwenye output layer, na kutoa usambazaji wa uwezekano katika classes zote.
@@ -243,6 +245,8 @@ ROC AUC  : 0.979
 Katika mfano huu wa utambuzi wa phishing, logistic regression hutengeneza uwezekano kwa kila tovuti kuwa ni phishing. Kwa kutathmini accuracy, precision, recall, na F1, tunapata picha ya utendaji wa model. Kwa mfano, recall ya juu ingemaanisha inagundua tovuti nyingi za phishing (jambo muhimu kwa usalama ili kupunguza mashambulizi yaliyokosa kugunduliwa), huku precision ya juu ikimaanisha ina false alarms chache (jambo muhimu ili kuepuka uchovu wa wachanganuzi). ROC AUC (Area Under the ROC Curve) hutoa kipimo cha utendaji kisichotegemea threshold (1.0 ni bora kabisa, 0.5 si bora kuliko kubahatisha). Logistic regression mara nyingi hufanya vizuri katika kazi kama hizi, lakini ikiwa decision boundary kati ya tovuti za phishing na halali ni tata, model zenye nguvu zaidi zisizo za mstari zinaweza kuhitajika.
 
 </details>
+
+<div><span class="translation-source-anchor" id="miti-ya-uamuzi"></span></div>
 
 ### <span class="translation-source-anchor" id="decision-trees"></span>Miti ya Maamuzi
 
@@ -967,6 +971,8 @@ ROC AUC:   0.990
 Muundo wa gradient boosting huenda ukapata usahihi na AUC ya juu sana kwenye data set hii ya phishing (mara nyingi miundo hii inaweza kuzidi usahihi wa 95% ikiwa itarekebishwa vizuri kwenye data kama hizi, kama inavyoonekana kwenye tafiti. Hii inaonyesha kwa nini GBDTs huchukuliwa kuwa *"model ya kisasa zaidi kwa dataset za tabular"* -- mara nyingi hushinda algorithms rahisi kwa kunasa mifumo changamano.<sup>[[11]](#references)</sup> Katika muktadha wa cybersecurity, hii inaweza kumaanisha kugundua tovuti nyingi zaidi za phishing au mashambulizi mengi zaidi kwa makosa machache ya kukosa vitisho. Bila shaka, ni lazima kuwa waangalifu kuhusu overfitting -- kwa kawaida tutatumia mbinu kama cross-validation na kufuatilia utendaji kwenye validation set tunapotengeneza model kama hii kwa ajili ya deployment.
 
 </details>
+
+<div><span class="translation-source-anchor" id="kuchanganya-modeli-ensemble-learning-na-stacking"></span></div>
 
 ### <span class="translation-source-anchor" id="combining-models-ensemble-learning-and-stacking"></span>Kuchanganya Miundo: Ensemble Learning na Stacking
 
