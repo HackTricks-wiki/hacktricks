@@ -52,18 +52,18 @@ aide --check
 攻撃者の永続化パスに焦点を当てた `osquery` FIM 設定例:<sup>[[1]](#references)</sup>
 ```json
 {
-"schedule": {
-"fim": {
-"query": "SELECT * FROM file_events;",
-"interval": 300,
-"removed": false
-}
-},
-"file_paths": {
-"etc": ["/etc/%%"],
-"systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
-"ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
-}
+  "schedule": {
+    "fim": {
+      "query": "SELECT * FROM file_events;",
+      "interval": 300,
+      "removed": false
+    }
+  },
+  "file_paths": {
+    "etc": ["/etc/%%"],
+    "systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
+    "ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
+  }
 }
 ```
 **process attribution** が必要で、path-level changes だけでは不十分な場合は、`osquery` の `process_file_events` や Wazuh の `whodata` mode など、audit-backed telemetry を優先してください。<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
