@@ -10,7 +10,7 @@ Carlos vodi HackTricks. Projekat je viki o sajber bezbednosti koji održava zaje
 
 HackTricks takođe pruža istraživačima mesto za deljenje novih otkrića, pomažući čitaocima da budu u toku sa aktuelnim bezbednosnim tehnikama.
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span><span class="translation-source-anchor" id="литература"></span>Literatura
 
 - [1] [HackTricks-wiki/hacktricks — GitHub репозиторијум](https://github.com/HackTricks-wiki/hacktricks)
 

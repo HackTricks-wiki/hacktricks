@@ -142,7 +142,7 @@ Ova licenca ne daje nikakva prava na žigove ili brendiranje povezana sa sadrža
 >
 > Korišćenjem ove knjige korisnik pristaje da oslobodi autore i izdavače svake odgovornosti za bilo kakvu štetu, gubitke ili povrede koji mogu nastati usled korišćenja ove knjige ili bilo koje informacije sadržane u njoj.
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [HackTricks-wiki/hacktricks — GitHub repozitorijum](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — GitHub repozitorijum](https://github.com/HackTricks-wiki/hacktricks-cloud)

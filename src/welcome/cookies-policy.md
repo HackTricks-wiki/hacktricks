@@ -46,7 +46,7 @@ S vremena na vreme možemo ažurirati ovu Politiku kolačića kako bismo odrazil
 
 Ako imate pitanja ili nedoumice u vezi sa ovom Politikom kolačića, kontaktirajte nas na [support@hacktricks.xyz](mailto:support@hacktricks.xyz).
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [GitBook — Autentifikacija posetilaca: kolačići](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 
