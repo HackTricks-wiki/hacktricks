@@ -160,7 +160,7 @@ pdfinfo ./clean/report.pdf
 ```
 
 5. Tìm trong đầu ra đã render các tên, đường dẫn, địa chỉ email và nội dung revision. Rasterization có thể loại bỏ các cấu trúc chủ động nhưng làm giảm khả năng truy cập/tìm kiếm, đồng thời không xóa nội dung hiển thị hoặc văn phong.
-6. Hash artifact cuối cùng và chỉ chuyển bản sao đó qua compartment xuất bản.
+6. Hash artifact cuối cùng và **chỉ chuyển bản sao đó** qua compartment xuất bản.
 
 ## Privacy Pass: ủy quyền ẩn danh cho nhà thiết kế dịch vụ
 
