@@ -12,7 +12,7 @@ Video challenges では、audio and video streams をまとめる container form
 
 これらの tools の組み合わせは、CTF challenges に必要な versatility を示しています。参加者は、audio and video files 内の hidden data を明らかにするため、幅広い analysis and manipulation techniques を活用する必要があります。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Video and Audio file analysis – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

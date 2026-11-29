@@ -183,7 +183,7 @@ find / -xdev -samefile /path/to/suid-wrapper -ls 2>/dev/null
 - `/etc/ld.so.preload`、`/etc/ld.so.conf`、`/etc/ld.so.conf.d/`、および予期しないSUIDファイルを監視してください。<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - hardlinkされたSUIDファイルを確認し、標準的なシステムパス以外にある独自のSUIDラッパーを調査してください。<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [ld.so(8) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man1/strace.1.html)

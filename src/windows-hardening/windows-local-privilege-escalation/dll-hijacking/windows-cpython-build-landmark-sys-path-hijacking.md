@@ -84,7 +84,7 @@ Get-Acl | Where-Object Owner -notmatch 'TrustedInstaller|Administrators|SYSTEM'
 ```
 upstream fixでは`VPATH\Modules\Setup.local`のfallbackを削除し、`pybuilddir.txt`をbuild-tree indicatorとして唯一のものにします。固定されたbuild、または現行のPython install managerで管理されるper-user installationを優先してください。アップグレードが一時的に不可能な場合は、解決されたancestorを保護し、制限的なACLを設定した`Modules`を事前に作成してください。制御された`._pth`ファイルまたは`PYTHONHOME`でもdiscoveryを変更できますが、application compatibility testingが必要です。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Bishop Fox - CVE-2026-12003: Windows CPythonのSearch-Path HijackingとLocal Privilege Escalation](https://bishopfox.com/blog/python-software-foundation-python-3-11-0a3-to-3-15-0b2)
 - [2] [CPython issue #151544 - install directoryを変更せずにin-tree search pathsを有効化可能](https://github.com/python/cpython/issues/151544)

@@ -81,7 +81,7 @@ WebSocket の tradecraft とツールについては、こちらも参照して�
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [ロマンスの暗黒面: SarangTrap 恐喝キャンペーン](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)

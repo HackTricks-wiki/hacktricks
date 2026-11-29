@@ -86,7 +86,7 @@ Enterprise CA の秘密鍵をマシンキー ストアから読み取れる場�
 - CA キー以外のアプリケーション シークレットについては、DPAPI または DPAPI-NG を使うことで、ユーザー、マシン、グループ、その他の認可されたプリンシパルに保護対象を紐付け、データファイルをコピーしただけでは不十分な状態にできます。ただし、侵害されたプリンシパルがすでにアクセスできる平文は保護されません。<sup>[[4]](#references)</sup>
 - アップロード、temp、展開先のパスは実行不可にし、分離しておきます（このチェーンの post-exploitation と併用されることの多い、Web コンテキストの防御策です）。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft – ボリュームのメンテナンス タスクを実行する（SeManageVolumePrivilege）](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate（SeManageVolumePrivilege を使って CA キーを読み取り → Golden Certificate）](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

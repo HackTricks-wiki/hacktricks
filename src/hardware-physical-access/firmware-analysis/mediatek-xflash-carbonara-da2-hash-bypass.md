@@ -50,7 +50,7 @@ MediaTek は Carbonara を patch しました。より新しい vulnerability �
 - DA2 の address/size が unchecked で、DA1 が想定ハッシュを writable のまま保持している device は vulnerable です。後続の Preloader/DA が address bounds を強制するか、hash を immutable に保持する場合、Carbonara は mitigated されます。
 - DAA を有効にし、DA1/Preloader が BOOT_TO parameters（bounds + DA2 の authenticity）を validate することで、この primitive を閉じられます。hash patch だけを閉じて load を bound しない場合、arbitrary write risk は残ります。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Carbonara: 誰も提供しなかった MediaTek exploit](https://shomy.is-a.dev/blog/article/serving-carbonara)
 - [2] [Carbonara exploit のドキュメント](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)

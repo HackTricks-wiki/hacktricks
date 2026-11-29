@@ -101,7 +101,7 @@ AADAPTの行動に直接対応するシミュレーションを設計するた�
   2. 数分/数ブロック以内に複数hopを実行して送金を加速し、監視の遅延に負荷をかけます。
 - **測定項目**：テレメトリと商用のチェーン分析をまたいでイベントを相関付けるまでの時間、経路の再構成の完全性、実際のインシデント時に凍結できる要所を特定する能力、異常なクロスチェーン移動速度/金額に対するalertの精度。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [AADAPT(TM) デジタル資産向けサイバー脅威フレームワーク（MITRE）](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Red TeamロードマップとしてのMITRE AADAPTフレームワーク（Bishop Fox）](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

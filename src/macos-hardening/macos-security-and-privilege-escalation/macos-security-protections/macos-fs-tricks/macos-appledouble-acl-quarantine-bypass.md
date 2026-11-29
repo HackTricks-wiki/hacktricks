@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft Security Blog — Gatekeeperのアキレス腱：macOSの脆弱性を発見](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — `ditto`を使った配布用Macソフトウェアのパッケージ化](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

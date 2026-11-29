@@ -2643,7 +2643,7 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Windows 権限昇格の基礎](http://www.fuzzysecurity.com/tutorials/16.html)
 - [2] [弱いフォルダー権限を悪用した権限昇格](http://www.greyhathacker.net/?p=738)

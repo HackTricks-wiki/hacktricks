@@ -243,7 +243,7 @@ cat /proc/1/cgroup                                         # Compare with PID 1 
 
 重要な違いは、**cgroup の存在**は通常デフォルトである一方、**有用な resource constraint** は明示的に設定しない限り任意であることです。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Understanding Docker container escapes](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Privileged Container Escape - Control Groups release_agent](http://blog.ajxchapman.com/containers/2020/11/19/privileged-container-escape.html)

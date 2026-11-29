@@ -105,7 +105,7 @@ Microsoft の 2025 年 12 月の更新プログラムにより、実証された
 - ユーザー主導の操作では、`File*BypassAccessCheck` クラスを避けてください。内部コードで本当に必要な場合は、ユーザーが制御するアクセスフラグとは独立した認可判断で、そのパスを制限してください。
 - 影響を受けるシステムにパッチを適用してください。Virtual Machine Platform が `storvsp.sys` を読み込む場合、この脆弱な領域が関係します。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

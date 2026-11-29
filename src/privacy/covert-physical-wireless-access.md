@@ -148,7 +148,7 @@ actor uplink request -> C2 server -> Internet -> satellite gateway
 6. 疑わしいデバイスと揮発性ネットワーク状態を保全する。むやみに電源を再投入しない。
 7. 見かけ上の送信元が攻撃者の管理するインフラなのか、別の被害者なのかを判断する。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Volexity — 最近隣攻撃：ロシアのAPTが近隣のWi-Fiネットワークを武器化した手法](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla：空からのAPTコマンド＆コントロール](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

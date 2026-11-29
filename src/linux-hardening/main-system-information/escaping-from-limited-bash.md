@@ -313,7 +313,7 @@ for i in seq 1000; do echo "for k1,chr in pairs(string) do for k2,exec in pairs(
 ```bash
 debug.debug()
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Chw00t: Various chroot Solutions からの脱出方法 (Bucsay Balazs、DeepSec talk and slides)](https://www.youtube.com/watch?v=UO618TeyCWo)
 - [2] [GNU Bash Reference Manual – Restricted Shell](https://www.gnu.org/software/bash/manual/html_node/The-Restricted-Shell.html)

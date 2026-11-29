@@ -93,7 +93,7 @@ Apple は macOS **Ventura 13.4**、**Monterey 12.6.6**、**Big Sur 11.7.7** で�
 3. **vendor scripts では `-T`（taint mode）を使用する** – taint checking が有効な場合、Perl は `PERL5OPT` やその他の unsafe switches を無視します。
 4. **macOS を最新の状態に保つ** – “Migraine” は current releases で完全に patch 済みです。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft Security Blog – 新たな macOS vulnerability「Migraine」により System Integrity Protection を bypass 可能（CVE-2023-32369）](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
 - [2] [Hackyboiz – macOS: Part1 - SIP Bypass](https://hackyboiz.github.io/2025/05/11/clalxk/MacOS_SIP-Bypass_en/)

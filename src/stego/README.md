@@ -58,7 +58,7 @@ documents/README.md
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [NIST CSRC用語集 - ステガノグラフィ](https://csrc.nist.gov/glossary/term/steganography)
 

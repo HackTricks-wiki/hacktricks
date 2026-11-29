@@ -421,7 +421,7 @@ root:
 
 ![PERL5OPT & PERL5LIB - PS1: バックグラウンドジョブが1つ、一時停止中のジョブが1つあり、最後のコマンドが正常に終了しなかった場合](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [GNU Bash マニュアル - Bash の起動ファイル](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Linux man ページ](https://man7.org/linux/man-pages/man8/ld.so.8.html)

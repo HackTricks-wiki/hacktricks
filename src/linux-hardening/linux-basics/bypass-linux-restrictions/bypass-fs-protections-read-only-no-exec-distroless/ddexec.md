@@ -88,7 +88,7 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 これをブロックしろ、EDR。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [DDexec: Linux上でバイナリをファイルレスかつステルスに実行する手法](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Linux マニュアルページ](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)

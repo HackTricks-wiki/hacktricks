@@ -117,7 +117,7 @@ distroless コンテナでは、通常の shell 用の **`sh` や `bash`** が�
 
 RCE の脆弱性を悪用して scripting language の **reverse shell** を取得し、メモリからバイナリを実行する**例**は、[**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE) にあります。<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [DEF CON 31 - ステルスと回避のための Linux メモリ操作を探る](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [DDexec-ng とメモリ内 dlopen() によるステルス侵入 - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

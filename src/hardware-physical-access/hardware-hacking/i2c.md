@@ -251,7 +251,7 @@ if (n < 0)
 
 テストによって周辺機器がハングする場合は、外部コントローラーから、起動ごとに独立したケースを1つだけ自動実行します。SSH で接続し、ケースを実行して、生のリクエスト／レスポンスとタイミングを保存し、再起動または電源を入れ直します。ヘルスチェックの回復を待ってから次に進みます。後でコンポーネントをマイクロコントローラー制御の治具に移せば、決定的なリセット、直接的な電源制御、より高速な fuzzing が可能になります。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Bus Pirate ドキュメント — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — I²C-bus 仕様およびユーザーマニュアル](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

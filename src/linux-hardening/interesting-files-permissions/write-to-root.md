@@ -406,7 +406,7 @@ initcall_blacklist=algif_aead_init
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [HTB Bamboo – ユーザーが書き込み可能な PaperCut ディレクトリにある、root 権限で実行されるスクリプトの乗っ取り](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

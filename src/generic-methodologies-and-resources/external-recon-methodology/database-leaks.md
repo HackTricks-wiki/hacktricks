@@ -29,7 +29,7 @@
 
 - [Leaker](https://github.com/vflame6/leaker) - メールアドレス、ユーザー名、ドメイン、キーワード、電話番号を使って複数のオンライン情報源を検索する、パッシブなleak発見用CLIです。<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [GreyNoise Visualizerの使用方法](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

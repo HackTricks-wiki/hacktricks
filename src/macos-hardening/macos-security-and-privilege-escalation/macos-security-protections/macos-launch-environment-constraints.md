@@ -185,7 +185,7 @@ Launch constraints（正式名称は**軽量コード要件**、*LWCR*）は **A
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Objective by the Sea #OBTS v6.0 Day 2 (ライブ配信)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: macOS の Launch Constraints をバイパスする (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

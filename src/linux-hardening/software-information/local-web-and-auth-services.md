@@ -142,6 +142,6 @@ done
 
 保存されたシークレットがローカルでの権限昇格に役立つのは、現在の API ID にそのシークレットを取得する権限があり、かつ別の高権限アカウントが復元された認証情報を受け入れる場合に限られます。暗号化されたローカルデータにも、ファイルの読み取りアクセス、対応する使用可能な KMS キーとアルゴリズム、および有効な復号権限が必要です。[非対称 KMS キー](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html)の場合、復号リクエストでデータの暗号化に使用したアルゴリズムを指定する必要があります。通常の列挙では、ホストの自動インベントリをプロセス、リスナー、設定パス、ファイル権限の証拠に限定してください。シークレットの値や復号された平文を要求または表示しないでください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [VulnCheck - CWP2Shell：決して「No」と言わないログインページ](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

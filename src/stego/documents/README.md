@@ -54,7 +54,7 @@ Office Open XMLファイル（`.docx`、`.xlsx`、`.pptx`）は、パーツとXM
 - 外部リレーションシップが含まれる `word/_rels/`
 - `word/media/` 内の埋め込みメディア
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Poppler pdfdetach マニュアル](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [qpdf ドキュメント - QDF モードとオブジェクトストリーム](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

@@ -504,7 +504,7 @@ campaign後、保存済みのqueue corpusを再実行すると、別途corpusを
 
 同じ package から、同じ `-fuzz` target を指定してコマンドを実行し、gosentry が適切なキャッシュ済み campaign state を解決できるようにしてください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [ミューテーション文法 fuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

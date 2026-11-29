@@ -145,7 +145,7 @@ JuicyPotatoが使用するデフォルトのCLSIDは**動作しないことが�
 
 動作するCLSIDを**parameter -cで確認**します。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Juicy Potato README（ohpe/juicy-potato）](https://github.com/ohpe/juicy-potato/blob/master/README.md)
 - [2] [JuicyPotatoに再度チャンスを与える：JuicyPotatoNG（decoder.it）](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)

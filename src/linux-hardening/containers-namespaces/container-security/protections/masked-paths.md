@@ -118,7 +118,7 @@ done
 
 マスク済みパスは通常、デフォルトで設定されています。運用上の主な問題は runtime での設定漏れではなく、意図的な unmask や、保護を無効化するホスト bind mount です。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Open Container Initiative - Linux コンテナ設定: Masked Paths](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Podman ドキュメント - `podman run` のセキュリティオプション](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

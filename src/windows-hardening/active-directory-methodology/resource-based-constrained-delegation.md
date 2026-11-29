@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - LDAP signing/channel binding が **無効**で、machine account を作成できる場合、**KrbRelayUp** などのツールを使って、強制した Kerberos auth を LDAP に relay し、対象コンピューターオブジェクト上で自分の machine account に対する `msDS-AllowedToActOnBehalfOfOtherIdentity` を設定して、ホスト外から S4U 経由で **Administrator** を即座に偽装できます。<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Wagging the Dog: Active Directory を攻撃するための Resource-Based Constrained Delegation の悪用](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Delegation に関する補足 – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

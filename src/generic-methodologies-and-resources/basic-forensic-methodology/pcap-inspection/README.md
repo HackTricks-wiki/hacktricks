@@ -212,7 +212,7 @@ wifi-pcap-analysis.md
 usb-keystrokes.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Wireshark User's Guide: キャプチャファイルを開く](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - オンライン pcap / pcapng 修復サービス](https://f00l.de/hacking/pcapfix.php)

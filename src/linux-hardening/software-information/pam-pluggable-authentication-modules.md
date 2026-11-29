@@ -211,7 +211,7 @@ authselect apply-changes
 2025年の**Plague** Linuxバックドアに関する最近の報告では、同じ基本アイデアをさらに発展させた手法が示されました。**static bypass password**を備えた悪意のあるPAMコンポーネントに加え、SSH関連の環境変数とシェル履歴（`HISTFILE=/dev/null`）を消去し、ログイン後にセッションの痕跡を減らします。<sup>[[3]](#references)</sup> これは有用なハンティングパターンです。バックドアのロジックはPAM内に存在する一方、ステルス性を高める痕跡は認証成功**後にのみ**現れる場合があるためです。
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [pam.conf(5) / pam.d(5) - Linux-PAM マニュアル](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [秘密工作員の手引き：世界の通信ネットワークへの侵入 - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

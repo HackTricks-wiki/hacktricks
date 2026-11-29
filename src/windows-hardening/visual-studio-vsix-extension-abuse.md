@@ -79,7 +79,7 @@ VS Code は、異なる extension host とマニフェストを使用します�
 
 別の project-load 攻撃では、VSIX をインストールせずに悪意ある [MSBuild `GetFrameworkPaths` target](visual-studio-project-msbuild-execution.md) を実行できます。<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [MDSec - Visual Studio 拡張機能再考](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - VisualStudio.Extensibility について](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

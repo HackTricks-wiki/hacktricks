@@ -237,7 +237,7 @@ Pass criteria：personal account/workstation keyがゼロ；cross-engagementま�
 6. venue NAC/DHCP reservation、broker route、DNS、cloud role、alert rule、temporary contactを削除します。
 7. observed detection、missed telemetry、quarantineまでの時間、captureによって露出したすべてのartifactを記録します。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

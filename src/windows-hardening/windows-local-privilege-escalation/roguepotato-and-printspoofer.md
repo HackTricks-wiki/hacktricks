@@ -233,7 +233,7 @@ DeadPotato.exe -sharphound
 
 バイナリが追加で同梱されるため、AV/EDRによる検知が増えることが予想されます。ステルス性が重要な場合は、より軽量なGodPotato/SigmaPotatoを使用してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [PrintSpoofer – Windows 10およびServer 2019でのImpersonation Privilegesの悪用](https://itm4n.github.io/printspoofer-abusing-impersonate-privileges/)
 - [2] [itm4n/PrintSpoofer](https://github.com/itm4n/PrintSpoofer)

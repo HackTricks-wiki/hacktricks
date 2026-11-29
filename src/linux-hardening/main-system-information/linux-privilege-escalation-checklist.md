@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Sudo のセキュリティ勧告: sudoedit による任意ファイルの編集](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Oracle Linux ドキュメント: systemd drop-in の設定](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

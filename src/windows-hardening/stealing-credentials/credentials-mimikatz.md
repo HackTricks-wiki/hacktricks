@@ -235,7 +235,7 @@ PRTの文字列だけでは不十分です。Microsoft Entraでは、関連付�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [The Hacker Tools – Mimikatz modules](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFBとEntra ID: 新しいキャッシュフローの登場](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

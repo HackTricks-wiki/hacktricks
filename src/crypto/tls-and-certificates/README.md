@@ -56,7 +56,7 @@ validator または信頼判断をレビューする際は、RFC 5280 の証明�
 
 Certificate Transparency は、発行済み証明書を公開監査可能なログに記録します。<sup>[[6]](#references)</sup> 許可されたアセット調査では、crt.sh でドメインを検索してください。<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [OpenSSL ドキュメント - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [OpenSSL ドキュメント - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

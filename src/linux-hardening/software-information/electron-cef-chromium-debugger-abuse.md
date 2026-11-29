@@ -262,7 +262,7 @@ macOS固有のChromiumの再起動、拡張機能、CDPのtradecraftについて
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - CEF/Chromium debuggerの検査・悪用ツール](https://github.com/taviso/cefdebug)

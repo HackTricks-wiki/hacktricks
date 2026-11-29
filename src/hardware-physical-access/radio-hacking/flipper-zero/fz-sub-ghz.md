@@ -99,7 +99,7 @@ Flipper Zeroの対応ベンダー一覧を確認してください。<sup>[[5]](
 > [!TIP]
 > 保存された周波数のdBmを確認する
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Sub-GHz - Flipper Zeroユーザードキュメント](https://docs.flipperzero.one/sub-ghz)
 - [2] [Texas Instruments CC1101データシート](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

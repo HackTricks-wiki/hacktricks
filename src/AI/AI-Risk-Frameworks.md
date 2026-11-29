@@ -247,7 +247,7 @@ Phantom squattingは、**slopsquattingのドメイン/URL版**です。存在し
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [OWASP機械学習における脆弱性トップ10](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – リスク](https://saif.google/secure-ai-framework/risks)

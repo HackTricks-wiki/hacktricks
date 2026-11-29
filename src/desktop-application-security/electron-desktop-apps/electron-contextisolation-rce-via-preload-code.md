@@ -85,7 +85,7 @@ module.exports.getGPUDriverVersions = async () => {
 
 具体的には、過去の `cross-spawn` パーサーにおけるコマンド解決と引数処理の経路に影響を与えることで、引数が置き換えられます。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Electron: コンテキスト分離の欠如を悪用する - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [Discord Desktop app RCE](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

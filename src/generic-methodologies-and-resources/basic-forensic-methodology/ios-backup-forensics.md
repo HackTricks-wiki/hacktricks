@@ -148,7 +148,7 @@ $ elegant-bouncer --scan --messaging /tmp/reconstructed
 - False positives：structural heuristics は保守的ですが、まれに存在する、悪意のない壊れた media を検知することがあります。<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [サンプルを入手できなくても脅威を検知する必要がある場合の ELEGANTBOUNCER](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [ElegantBouncer project (GitHub)](https://github.com/msuiche/elegant-bouncer)

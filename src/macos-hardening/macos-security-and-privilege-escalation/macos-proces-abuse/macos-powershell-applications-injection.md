@@ -71,7 +71,7 @@ macos-.net-applications-injection.md
 
 Windows では、environment variable **`$Env:PSExecutionPolicyPreference`**（例: `Bypass` または `Unrestricted`）を設定すると、その process に対する有効な Execution Policy が override されます。これは `Set-ExecutionPolicy -Scope Process` が書き込む内容とまったく同じです。これ自体は code execution ではありませんが、「unsigned scripts are blocked」という guardrail を削除します。これは、上記の primitive のいずれか（planted profile / module）を実際に実行させるために欠けていることが多い要素です。Execution Policy は Windows 専用であり、セキュリティ境界として機能したことはありません。<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [PowerShell environment variables と XDG paths](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 - [2] [PowerShell profiles](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

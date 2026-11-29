@@ -153,7 +153,7 @@ Detection and mitigations
 - 管理者のみが書き込み可能なインストール先を優先する。v8_context_snapshot.bin と browser_v8_context_snapshot.bin のハッシュを記録し、監視する。
 - ランタイム初期の組み込み機能の上書きや予期しない snapshot の変更を検出する。デシリアライズされた snapshot が期待値と一致しない場合はアラートを出す。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [JS-Tap v3: JavaScript implant によるエンドポイントの Post-Exploitation](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [コード完全性チェックを回避し、Signal、1Password、Slack などにローカルでバックドアを仕込む](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

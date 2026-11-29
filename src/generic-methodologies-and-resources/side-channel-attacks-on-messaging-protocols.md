@@ -131,7 +131,7 @@ UI の制約を越えて、サポートされているパケットを作成し�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Careless Whisper: モバイルインスタントメッセンジャーのユーザーを監視するためのサイレント配信 receipts の悪用](https://arxiv.org/html/2411.11194v4)
 - [2] [Hope of Delivery: モバイルインスタントメッセンジャーからのユーザー位置情報の抽出](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

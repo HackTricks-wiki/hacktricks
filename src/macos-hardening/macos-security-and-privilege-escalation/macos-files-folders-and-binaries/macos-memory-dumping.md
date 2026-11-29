@@ -227,7 +227,7 @@ swift-inspect dump-concurrency <pid-or-name> # Darwin-only
 - `sleepimage` は主に **hibernate/safe sleep** のシナリオで依然として関連しますが、modern systems では一般的に保護されているため、信頼できる acquisition path ではなく、**確認すべき artifact source** として扱う必要があります。
 - recent macOS releases では、**full physical memory imaging** よりも **process-level dumping** の方が一般的に現実的です。ただし、boot policy、SIP state、kext loading を制御できる場合は除きます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [To Allow or Not to get-task-allow: macOS Security Analysis](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
 - [2] [leaks(1) man page](https://keith.github.io/xcode-man-pages/leaks.1.html)

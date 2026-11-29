@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior` への変更を監査します。キーの SACL が **Set Value** 操作を監査するように設定されている場合、Security event 4657 にレジストリ値の変更が記録されます。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft: Directory Services Restore Mode administrator password をリセットする](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Sneaky Active Directory Persistence #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

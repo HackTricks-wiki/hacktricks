@@ -155,7 +155,7 @@ authorized red teamでは、trafficをより認識しにくくする試みは、
 | Disposable session ended | Instance stateは消失し、approved evidenceは別途保持される | Persistence boundaryに失敗 |
 | Controller lookup exercised | Activityが迅速にengagement/operatorへ対応付けられる | Red-team accountabilityに失敗 |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

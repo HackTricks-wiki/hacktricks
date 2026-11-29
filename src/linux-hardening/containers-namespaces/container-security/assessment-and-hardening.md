@@ -155,7 +155,7 @@ find / -maxdepth 3 \( -name docker.sock -o -name containerd.sock -o -name crio.s
 - 不審なマウントや runtime socket は、多くの場合、kernel exploit よりも迅速に影響を及ぼす経路になります。
 - runtime のセキュリティ態勢が弱く、resource limit も弱い場合は、単独のミスではなく、全般的に制限の緩い container 環境であることを示す場合がよくあります。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker セキュリティアドバイザリ: runc、BuildKit、Moby における複数の脆弱性](https://docs.docker.com/security/security-announcements/)

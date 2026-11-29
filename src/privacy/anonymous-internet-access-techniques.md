@@ -660,7 +660,7 @@ Client-side test だけでは investigator や defender が監視しているこ
 7. Control する各 component の log を比較する。
 8. 残存する timing、provider、endpoint、physical link を記録する。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

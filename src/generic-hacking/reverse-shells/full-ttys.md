@@ -102,7 +102,7 @@ sftp -P 8888 127.0.0.1
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [ReverseSSH - CTFなど向けの reverse shell 機能を備えた静的リンク ssh server](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - 作業を簡単にするためのいくつかの処理を自動化する Shell handler](https://github.com/brightio/penelope)

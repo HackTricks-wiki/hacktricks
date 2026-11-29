@@ -73,7 +73,7 @@ oplockがtriggerされると、攻撃者はsessionごとのHKLM keyをregistry l
 uiaccess-admin-protection-bypass.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [RegPwn PoC](https://github.com/mdsecactivebreach/RegPwn)

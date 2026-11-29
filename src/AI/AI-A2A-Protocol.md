@@ -125,7 +125,7 @@ Agent cardのフィールドやタスクの結果も、呼び出し側agentに�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [A2A Protocol仕様](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — Agent2Agent Protocol（A2A）の発表](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMathは、代数、格子、RSA、楕円曲線の計算に役立つことがよくあります。<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [PyCryptodome ドキュメント - インストール](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath ドキュメント - インストールガイド](https://doc.sagemath.org/html/en/installation/)

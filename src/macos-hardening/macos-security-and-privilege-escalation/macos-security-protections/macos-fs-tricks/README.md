@@ -451,7 +451,7 @@ int main() {
 - `guarded_close_np`: file descriptorを閉じる
 - `change_fdguard_np`: descriptorのguardフラグを変更する（guardによる保護の解除も可能）
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [POSIX.1-2024 — Base Definitions, Ch. 4 (File Access Permissions, Directory Protection, Pathname Resolution)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` man page](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

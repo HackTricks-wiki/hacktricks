@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiMEは代わりに`path=/sdcard/ram.lime`を指定してデバイスのストレージに書き込むこともできますが、これによりデバイスのストレージが変更され、十分な空き容量が必要になります。この副作用を記録し、取得したイメージのハッシュを計算してください。<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [NIST SP 800-101 Rev. 1 - モバイルデバイスフォレンジックのガイドライン](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - スマートフォンのタッチスクリーンに対するSmudge攻撃](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

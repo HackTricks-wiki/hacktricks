@@ -109,7 +109,7 @@
 7.2.-fine-tuning-to-follow-instructions.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [大規模言語モデルを構築する（ゼロから） - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 

@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 タグリーダーを**fuzz**するスクリプトを作成できます。**有効なカード**のデータをコピーし、1つ以上のランダムな**byte**を**ランダム化**する**Lua script**を書いて、各反復で**リーダーがクラッシュするか**確認するだけです。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Proxmark3 wiki: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3 wiki: HF Magicカード](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

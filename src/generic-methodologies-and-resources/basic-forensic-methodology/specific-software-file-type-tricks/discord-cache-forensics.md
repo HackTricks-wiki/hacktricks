@@ -88,7 +88,7 @@ CLI では、次のオプションと出力名が定義されています:<sup>[
 - 抽出した webhook URL は認証情報として扱ってください。生存確認のために呼び出さず、安全に保管し、失効またはローテーションを調整して、関連するネットワークテレメトリを遡及調査に利用してください。<sup>[[7]](#references)</sup>
 - サーバー側で削除しても、ローカルにキャッシュされたバイト列が破棄されたとは限りません。取得が可能な場合は、削除やキャッシュの再作成が行われる前に、`Cache` ディレクトリ全体と隣接するキャッシュ（`Code Cache`、`GPUCache`）を収集してください。<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Discord Forensic Suite（CLI/GUI）](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord Forensic Suite CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

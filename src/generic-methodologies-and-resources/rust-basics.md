@@ -451,7 +451,7 @@ fuzz target をリポジトリに追加し、パイプラインで実行して�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [RustSec アドバイザリデータベース](https://rustsec.org)
 - [2] [Cargo-vet:「Rust の依存関係を監査する」](https://mozilla.github.io/cargo-vet/)

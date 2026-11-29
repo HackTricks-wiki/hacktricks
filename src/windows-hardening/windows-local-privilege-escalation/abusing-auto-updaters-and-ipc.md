@@ -396,7 +396,7 @@ named-pipe の列挙だけで終わらせないでください。SYSTEM broker �
 
 サービスは、`pnputil` が INF を開く前に検証用 handle を解放します。そのため、実行ファイルの更新ではなくドライバーインストールを sink とする[TOCTOU gap](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk)が生じます。oplock を使えば、チェック後からインストーラーがファイルを開くまでの間に置き換えを行えます。同じ IPC では、別個の同意条件のもとで[secure-desktop input forwarding](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring)も利用できます。 <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 - [1] [Advisory – Netskope Client for Windows – 不正なサーバーを介したローカル権限昇格（CVE-2025-0309）](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Netskope Security Advisory NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – Netskope plugin](https://github.com/AmberWolfCyber/NachoVPN)

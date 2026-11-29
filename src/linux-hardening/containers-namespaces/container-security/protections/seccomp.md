@@ -195,7 +195,7 @@ container にすでに suspicious mounts、broad capabilities、または shared
 
 Kubernetes の behavior は、operator を最も驚かせることが多い点です。多くの cluster では、Pod が seccomp を要求するか、kubelet が `RuntimeDefault` を default にするよう設定されていない限り、seccomp は依然として存在しません。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Linux kernel documentation: Seccomp BPF (SECure COMPuting with filters)](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 - [2] [Docker Docs: Seccomp security profiles for Docker](https://docs.docker.com/engine/security/seccomp/)

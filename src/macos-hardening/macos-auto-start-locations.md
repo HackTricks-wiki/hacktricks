@@ -2653,7 +2653,7 @@ macOS 26で読み取り専用の確認を行ったところ、`/Library/Director
 - [https://github.com/cedowens/Persistent-Swift](https://github.com/cedowens/Persistent-Swift)
 - [https://github.com/D00MFist/PersistentJXA](https://github.com/D00MFist/PersistentJXA)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [2025年、Infostealerの年](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [従来のLaunchAgentsを超えて - 1 - shellの起動ファイル](https://theevilbit.github.io/beyond/beyond_0001/)

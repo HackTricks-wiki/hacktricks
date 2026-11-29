@@ -44,7 +44,7 @@ WPA/WPA2 の場合、Wireshark で通常必要なのは EAPOL の4ウェイハ�
 
 Wi-Fi トラフィックの復元後にアプリケーション層の TLS を復号する方法については、[Wireshark tricks](wireshark-tricks.md#decrypting-tls) を参照してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Wireshark ユーザーガイド: WLAN トラフィック](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

@@ -49,7 +49,7 @@ End With
 
 End Function
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Visual Basic Scripting Edition クエリの実行 (Microsoft Learn)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/indexsrv/running-a-visual-basic-scripting-edition-query)
 - [2] [スクリプト言語の操作 (Microsoft Learn)](https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms525153%28v%3Dvs.90%29)

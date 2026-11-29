@@ -236,7 +236,7 @@ file-data-carving-recovery-tools.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [GUIDパーティションテーブル - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [削除されたファイルの証拠を見つけるためにNTFS $I30（ディレクトリエントリ）をスキャンする方法](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

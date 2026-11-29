@@ -426,7 +426,7 @@ Kubernetes で重要なのは、API が共通のデフォルト capability セ�
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [capabilities(7) - Linux マニュアルページ](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - Linux コンテナ設定](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

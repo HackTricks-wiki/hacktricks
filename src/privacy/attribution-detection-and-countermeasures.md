@@ -192,7 +192,7 @@ Deceptionの範囲と運用を慎重に管理する。canaryは、防御側自�
 
 常に少なくとも2つの仮説を維持する。攻撃者が運用するインフラストラクチャか、侵害された/共有された中継点か。単一の攻撃者か、マルチテナントサービスか。意図的な回避か、正当なprivacy/CDNの挙動か。不確実性を説明できることも、正しい検知の一部である。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Google Cloud/Mandiant — China-nexusの諜報アクターが ORB networks を使用](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

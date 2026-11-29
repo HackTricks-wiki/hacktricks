@@ -23,7 +23,7 @@ go run .
 
 クエリごとに one-time key が 1 つ消費されるため、oracle を継続的に使うには、prekey retrieval を繰り返せるカスタムクライアントが必要です。公開されている artifact で実証されているのは手動クエリのみです。予備キーを空の状態に保つと、他のユーザーが one-time prekey なしで新しいセッションを確立する可能性があります。これにより、新しい ratchet step が行われるまで初期メッセージの forward secrecy が低下します。ただし、記録された ciphertext を悪用するには、E2EE ciphertext へのアクセスに加え、後に該当する長期および中期の秘密鍵が侵害される必要があります。すでに確立されたセッションが自動的にダウングレードされることはありません。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Prekey Pogo: WhatsAppのHandshake Mechanismにおけるセキュリティとプライバシーの問題を調査する](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)

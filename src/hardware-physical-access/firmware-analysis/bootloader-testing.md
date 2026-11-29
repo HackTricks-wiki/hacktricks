@@ -201,7 +201,7 @@ early boot中にSPI/NAND flashを操作する場合（例: ピンを接地して
 - 対象がdual-slot / A/B updatesを使用している場合は、[firmware analysis overview](README.md)にあるanti-rollbackとslot-desyncの手法を確認し、bootloader自体の外にあるupdaterだけのtrust gapを見落とさないようにしてください。
 - userlandが`fw_printenv/fw_setenv`を提供する場合は、`/etc/fw_env.config`が実際のenv storageと一致するか確認してください。offsetの設定ミスにより、誤ったMTD regionを読み書きする可能性があります。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Firmware Security Testing Methodology](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [LogoFAILの発見: システム起動中の画像解析がもたらす危険性](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

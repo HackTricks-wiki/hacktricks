@@ -94,7 +94,7 @@ Linux では、ホストの祖先 PID namespace からコンテナの子 PID nam
 
 ホストの認証情報、capabilities、LSM/ptrace ポリシーによって許可されている場合、適切な権限を持つホストの調査担当者は、**プロセスメモリをダンプ**し、[**次の例のように**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory) **認証情報**を検索できます。<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Docker コンテナの差分](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker コンテナのコピー](https://docs.docker.com/reference/cli/docker/container/cp/)

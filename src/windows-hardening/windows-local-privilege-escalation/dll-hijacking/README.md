@@ -854,7 +854,7 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - プロキシ DLL が作成し、復号された名前を持つ 2 つ目の DLL に対して直ちに `LoadLibrary` を呼び出すスレッド。
 - `ProgramData`、`%TEMP%`、展開済みアーカイブのパスなど、書き込み可能なステージングディレクトリ内で、ベンダーの実行ファイルと同じ場所に配置された、全エクスポートをプロキシする DLL。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Red Canary – インテリジェンス分析: 2026年1月](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - TPQMAssistant.exe を使用した権限昇格](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

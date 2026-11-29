@@ -81,7 +81,7 @@ self-hosted model runner、agent builder、MLデモUI、compute cluster、vector
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

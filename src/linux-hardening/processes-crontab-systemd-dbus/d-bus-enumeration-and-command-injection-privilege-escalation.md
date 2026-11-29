@@ -590,7 +590,7 @@ finish:
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Ubuntu Desktop における USBCreator D-Bus の権限昇格](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752: D-Bus service が権限のない任意のユーザーによる設定を許可](https://github.com/PixlOne/logiops/issues/473)

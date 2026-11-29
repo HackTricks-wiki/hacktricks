@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` は**安全ではありません**。攻撃者が制御するバイト列を決して unpickle しないでください。
 - さらに高度な攻撃手法については、[Bypass Python sandboxes](bypass-python-sandboxes/README.md)、[Python internal read gadgets](python-internal-read-gadgets.md)、[Python deserializations](../../pentesting-web/deserialization/README.md)を確認してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Python tarfile ドキュメント](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – tarfile.extractall() 用フィルター](https://peps.python.org/pep-0706/)

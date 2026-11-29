@@ -75,7 +75,7 @@ Rules:
 - seeds/keys の暗号化された offline backups を保持し、隔離された環境で復元をテストする。
 - compromise の疑いがある場合は compartment を再構築する。egress IP を変更するだけでは不十分である。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Tails — Warnings: Tails は安全だが、魔法ではない](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — captive portal を使用してネットワークにサインインする](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

@@ -108,7 +108,7 @@ Capital OneとGoogleは、virtual numberが基礎となるアカウントに紐�
 - [ ] しきい値回避、禁止された取引相手、ミュール、盗難credential、第三者の身元が関与していない。
 - [ ] 必要なレシート、承認、税務記録、recovery情報が暗号化され、アクセス制御されている。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [米国CFPB — 消費者の決済その他の個人金融データの収集、利用、収益化に関する情報提供要請](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [欧州中央銀行 — ユーロ圏消費者の決済態度に関する調査（SPACE）2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

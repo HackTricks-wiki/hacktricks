@@ -41,7 +41,7 @@ Markdown や HTML をレンダリングする Windows アプリケーション�
 ```
 - ZDIが説明しているベンダー修正では、許可される対象をローカルファイルとHTTP(S)に限定しています。登録されている攻撃対象領域はシステムによって異なるため、必要に応じて他のインストール済みプロトコルハンドラーも検出対象に追加してください。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 - [1] [CVE-2026-20841：Windowsメモ帳における任意コード実行](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

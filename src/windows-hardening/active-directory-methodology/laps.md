@@ -278,7 +278,7 @@ legacy Microsoft LAPS のオリジナル source code は[こちら](https://gith
 
 その後、新しい `AdmPwd.PS.dll` を compile し、`C:\Tools\admpwd\Main\AdmPwd.PS\bin\Debug\AdmPwd.PS.dll` に upload します（併せて modification time も変更します）。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft LAPS の紹介 - Local Administrator Password Solution](https://4sysops.com/archives/introduction-to-microsoft-laps-local-administrator-password-solution/)
 - [2] [Windows Server Active Directory 向け Windows LAPS schema および rights extensions](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference)

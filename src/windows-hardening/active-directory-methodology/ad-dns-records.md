@@ -119,7 +119,7 @@ broker 側の列挙と retained-message の手順については、[NATS / JetSt
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [ADIDNS 再訪 - WPAD、GQBL など](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [DHCP DNS 動的更新の悪用による DNS レコードの spoofing](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

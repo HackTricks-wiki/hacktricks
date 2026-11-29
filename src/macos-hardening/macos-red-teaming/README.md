@@ -274,7 +274,7 @@ Safariでファイルをダウンロードすると、そのファイルが「�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Apple狩り: 2021年のMacOS環境のRed Teaming - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [MacHoundの紹介: macOS Active Directoryベースの攻撃に対するソリューション](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

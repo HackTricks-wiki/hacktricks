@@ -18,7 +18,7 @@ VSAT端末は通常、衛星ダウンリンクからのトラフィックをオ�
 
 初期のI/Q調査については、[無線信号解析](../hardware-hacking/radio.md)を参照してください。基板上でのファームウェアおよびパーサーの調査については、[ファームウェア解析](../firmware-analysis/)を参照してください。ほかのインターフェースについては、[Radio Hackingの概要](./)に戻ってください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Bisping et al. - VSAT衛星モデムに対する無線信号注入攻撃 (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: 現行VSATシステムの慣行に潜む本質的なセキュリティ問題の解明 (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

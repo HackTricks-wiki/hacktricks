@@ -383,7 +383,7 @@ sc.exe \\dc01 qc <service>
 
 サービス ACL にこのグループの変更・開始権限がある場合は、サービスに任意のコマンドを指定し、`LocalSystem` として起動した後、元の `binPath` に戻します。サービス制御が制限されている場合は、上記の `Backup Operators` の手法に切り替えて `NTDS.dit` をコピーしてください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [ired.team – 特権アカウントと Token Privileges](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – 特権昇格のための SeLoadDriverPrivilege の悪用](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

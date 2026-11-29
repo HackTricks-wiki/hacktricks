@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - 境界をわずかに超える Δin を構成し、有利な丸め分岐を発生させられるか？両方向と exactInput、exactOutput の両方をテストする。
 - hook は、後で引き出せる caller ごとのクレジットや差分を追跡しているか？残余が中立化されることを確認する。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Bunni Exploit の事後分析（2025年9月）](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Bunni V2 Exploit：完全なハック分析](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

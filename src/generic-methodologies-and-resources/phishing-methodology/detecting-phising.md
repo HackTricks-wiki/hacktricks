@@ -145,7 +145,7 @@ Matching Identitiesフィールドを使うと、実際のドメインと不審�
 
 追加のヒューリスティック：特定の**ファイル拡張子のように見えるTLD**（例：`.zip`、`.mov`）は、アラート時に特に疑わしいものとして扱います。これらは誘導メッセージ内のファイル名と誤認されやすいため、精度を高めるにはTLDのシグナルをブランドキーワードやNRDの経過期間と組み合わせてください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Remy Hax – Windows.comのBitsquatting](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [ビット反転によるMicrosoftのwindows.comへのトラフィックの乗っ取り](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

@@ -145,7 +145,7 @@ authorized teamは、engagement controllerがaccountabilityを維持する一方
 
 これにより作られるのは、**exercise participantに対するblindness**であり、law、provider、governanceに対するblindnessではない。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [US DOJ — Cryptocurrency Enforcement Framework（peel-chain exampleおよびDPRK investigations）](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — ChipMixer takedown](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

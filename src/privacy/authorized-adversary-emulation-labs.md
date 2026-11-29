@@ -300,7 +300,7 @@ rm -rf -- "$ht_signal_dir"
 
 mitigation 後に detection を再実行し、すべての lab resource を削除するまで、exercise は完了とはみなされない。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [MITRE ATT&CK — Multi-hop Proxy (T1090.003)](https://attack.mitre.org/techniques/T1090/003/)
 - [2] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)

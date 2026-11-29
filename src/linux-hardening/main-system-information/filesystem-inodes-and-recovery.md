@@ -171,7 +171,7 @@ find /path -xdev -newermt '2026-01-01' -ls 2>/dev/null
 - `/proc/<pid>/fd` へのアクセスを制限してください。これらの link の dereference は ptrace access check と file permission によって制御されます。<sup>[[6]](#references)</sup> 可能な限り、より広範な process metadata と user をまたいだ inspection も制限してください。
 - writable mount point、privileged file への予期しない hardlink、deleted-but-open の sensitive file を monitor してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [mount(8) — Linux マニュアルページ](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — Linux マニュアルページ](https://man7.org/linux/man-pages/man8/debugfs.8.html)

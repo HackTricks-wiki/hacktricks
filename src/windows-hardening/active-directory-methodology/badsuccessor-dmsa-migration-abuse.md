@@ -101,7 +101,7 @@ OU で **Object Auditing** を有効にし、以下の Windows Security Events �
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [BadSuccessor: dMSA を悪用した Active Directory の権限昇格 – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – 正当なアカウントが悪用されるとき: Delegated Managed Service Accounts の悪用](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

@@ -15,7 +15,7 @@ Flipper Zeroは、次の機能に対応したポータブルなハードウェ�
 
 コミュニティがメンテナンスするファームウェア、アプリケーション、データベース、その他のリソースについては、Awesome Flipper Zeroコレクションをご覧ください。<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Flipper Zero - 公式製品概要](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

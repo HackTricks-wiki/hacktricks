@@ -227,7 +227,7 @@ Or [**post**](https://www.leeholmes.com/adjusting-token-privileges-in-powershell
 | **`SeTakeOwnership`**      | _**Admin**_ | _**組み込みコマンド**_ | <p>1. <code>takeown.exe /f "%windir%\system32"</code><br>2. <code>icacls.exe "%windir%\system32" /grant "%username%":F</code><br>3. cmd.exe を utilman.exe にリネームします<br>4. console をロックして Win+U を押します</p>                                                                                                                                       | <p>一部の AV software に攻撃を検出される可能性があります。</p><p>別の方法では、同じ権限を使って "Program Files" 内にある service binary を置き換えます。</p>                                                                                                                                                           |
 | **`SeTcb`**                | _**Admin**_ | 3rd party tool          | <p>token を操作して、ローカル admin 権限を含めます。SeImpersonate が必要な場合があります。</p><p>要検証。</p>                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [gtworek/Priv2Admin - Windows の権限から admin へ至る exploitation path](https://github.com/gtworek/Priv2Admin)
 - [2] [Token Privileges を LPE に悪用する方法](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)

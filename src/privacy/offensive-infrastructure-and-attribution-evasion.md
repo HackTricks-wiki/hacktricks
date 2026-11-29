@@ -295,7 +295,7 @@ GitHub、クラウドストレージ、ソーシャルメディアをすべて�
 
 一般的なプロバイダー1社がすべての列を埋められるなら、そのアーキテクチャは標的からの秘匿には役立つが、堅牢な分離にはならない。内部のコントローラーが活動をエンゲージメントに結び付けられないなら、プロのred teamには不適切である。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [MITRE ATT&CK — インフラの取得 (T1583)、インフラの侵害 (T1584)、Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — 中国関連の諜報活動を行う攻撃者がORBネットワークを利用](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

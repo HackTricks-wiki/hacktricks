@@ -185,7 +185,7 @@ NymやKatzenpostなどのmixnetは、固定サイズのpacket、遅延、順序�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [EFF — 適切なVPNの選び方](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — デバイスセキュリティガイダンス：Virtual Private Networks](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

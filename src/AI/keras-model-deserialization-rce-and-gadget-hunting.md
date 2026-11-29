@@ -296,7 +296,7 @@ Kerasには、異なるガードレールやフォーマットを持つ複数の
 
 コードベースとフォーマット（.kerasとレガシーHDF5）をまたいでテストを繰り返し、リグレッションやガードの欠落を見つけましょう。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Kerasモデルのデシリアライズにおける脆弱性の調査（huntrブログ）](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – シリアライズにチェックを追加](https://github.com/keras-team/keras/pull/20751)

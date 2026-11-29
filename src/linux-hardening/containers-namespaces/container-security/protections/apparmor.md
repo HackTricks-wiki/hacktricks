@@ -275,7 +275,7 @@ AppArmor で最も重要な要因は、ランタイムだけでなく、**ホス
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Kubernetes のセキュリティコンテキスト：AppArmor プロファイルのフィールドとノードサポートの動作](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Ubuntu 24.04 `apparmor.d(5)` manpage：exec 遷移、`change_profile`、`userns`、プロファイルフラグ](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

@@ -149,7 +149,7 @@ find /sys -maxdepth 3 -writable 2>/dev/null | head                # Writable sys
 
 重要な点は、read-only の system paths は通常 runtime default として存在しますが、privileged modes や host bind mounts によって簡単に無効化できることです。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [OCI Runtime Specification: Linux Container Configuration (maskedPaths / readonlyPaths)](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md)
 - [2] [Kubernetes API Reference: Pod v1 (SecurityContext.procMount)](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/)

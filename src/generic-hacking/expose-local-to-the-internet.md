@@ -174,7 +174,7 @@ Proでは、カスタムドメインと永続的なトンネルをリクエス�
 
 攻撃者は一時的なトンネルを悪用しており、Cloudflareの認証不要な `trycloudflare.com` エンドポイントを通じて、仮設インフラからRemote Access Trojanを配信した事例もあります。Proofpointは、2024年2月に初めて確認された活動として、Xworm、AsyncRAT、VenomRAT、GuLoader、Remcosが関与していたと報告し、一時的なトンネルは静的なブロックリストに依存する防御を困難にすると指摘しました。<sup>[[23]](#references)</sup> トンネルやドメインを先回りしてローテーションすることを検討し、使用中のトンネラーへの外部DNS問い合わせなど、特徴的な兆候を監視して、blue teamによる検知やインフラのブロックを試みる動きを早期に把握しましょう。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Serveoのドキュメント](https://serveo.net/docs/)
 - [2] [SocketXPのドキュメント - はじめに](https://docs.socketxp.com/guide/getting-started/getting-started/)

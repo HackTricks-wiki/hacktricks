@@ -69,7 +69,7 @@ ls -la /tmp/py-bp-executed
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [環境変数を使ったHacking - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — サイト固有の構成フック](https://docs.python.org/3/library/site.html)

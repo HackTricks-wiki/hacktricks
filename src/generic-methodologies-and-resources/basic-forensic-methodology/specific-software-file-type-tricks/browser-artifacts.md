@@ -161,7 +161,7 @@ Operaのデータは`/Users/$USER/Library/Application Support/com.operasoftware.
 
 これらのパスとコマンドは、各種Webブラウザーに保存された閲覧データにアクセスし、内容を把握するうえで重要です。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Webブラウザーのフォレンジック: Webブラウザーのフォレンジック分析ガイド](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOSインシデント対応 | Part 3: システム操作](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

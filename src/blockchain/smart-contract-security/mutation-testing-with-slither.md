@@ -168,7 +168,7 @@ Mutation駆動のテスト生成は、現行実装が誤っている場合、逆
 - 実行時間を管理できるよう、2段階またはターゲットごとのcampaignを使う。
 - すべてのmutantが除去されるか、コメントと根拠によって正当化されるまで反復する。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Mutation testing for the agentic era](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Use mutation testing to find the bugs your tests don't catch (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

@@ -226,7 +226,7 @@ untrusted input には `display()` を使用し、untrusted strings を `HTML()`
 * **ユーザーが提供した `<py-script>` / `<script type="py">` tags を禁止する** – HTML を他のユーザーに echo する前に、server 上で sanitise してください。
 * **workers を分離する** – workers から DOM への synchronous access が不要な場合は、`sync_main_only` flag を有効にして、`SharedArrayBuffer` とそれに伴う CORS header requirements を回避してください。<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [PyScript Built-ins documentation – `display` & `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

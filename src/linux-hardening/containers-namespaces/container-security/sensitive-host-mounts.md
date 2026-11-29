@@ -411,7 +411,7 @@ find /sys -maxdepth 4 -writable 2>/dev/null | head -n 50
 
 同じノードでは `core_pattern`、`modprobe`、`binfmt_misc/register`、`kallsyms`、`kcore`、`config.gz` が公開されていましたが、`uevent_helper`、EFI 変数、thermal エントリ、`sched_debug` は公開されていませんでした。破壊的なカーネルトリガーは実行していません。この結果、ホスト root、`/var`、kubelet-state、ソケット、ホスト側 consumer を利用する攻撃チェーンは再現可能である一方、procfs/sysfs helper の手法は、正確なカーネル、マウントモード、payload のパス、トリガーに応じて条件付きで扱う必要があることが確認できました。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Kubelet が使用するローカルファイルとパス](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [cilium-agent コンテナが `hostPath` マウントを介してホストにアクセスできる](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

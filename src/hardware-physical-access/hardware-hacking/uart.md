@@ -255,7 +255,7 @@ Binwalkは、再構成されたバイナリ内の既知のシグネチャを識�
 
 U-Bootでは、割り込みが無効化されていたり、ベンダー固有のキーシーケンスが必要だったり、メモリ/flashコマンドがロックされていたりすることがあります。文字をむやみに送信せず、autobootのプロンプトとブートログを確認してください。コンソールへの割り込みができない場合は、ブートログを保存し、非侵襲的なファームウェア取得方法に切り替えてください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microchip PIC32ファミリー リファレンスマニュアル - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Bus Pirateドキュメント - UARTモードと電気的制限](https://docs.buspirate.com/docs/command-reference/#uart)

@@ -586,7 +586,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - `X`: 不明なファイル
 - `B`: 破損したファイル
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Linuxシステム向けマルウェアフォレンジック・フィールドガイド：デジタルフォレンジック・フィールドガイド – 第3章](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Linuxログの解説](https://www.plesk.com/blog/featured/linux-logs-explained/)

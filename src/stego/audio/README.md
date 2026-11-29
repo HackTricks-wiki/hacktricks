@@ -101,7 +101,7 @@ DTMFでは、低周波グループから1つ、高周波グループから1つ�
 - `dtmf-detect`ブラウザーツール。<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`、オフラインの音声ファイルデコーダー。<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Flagvent 2025 (Medium) — pink、サンタのウィッシュリスト、クリスマスメタデータ、キャプチャされたノイズ](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

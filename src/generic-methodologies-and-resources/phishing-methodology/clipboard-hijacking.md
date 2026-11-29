@@ -296,7 +296,7 @@ Red Canary の最近のテレメトリによると、安定した指標は**特�
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [クリックを修正する: ClickFix攻撃ベクトルの防止](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [Pastejacking PoC – GitHub](https://github.com/dxa4481/Pastejacking)

@@ -97,7 +97,7 @@ print(puny)  # xn--ypal-9nd08d.com
 
 これらのサンプルはUnit 42のresearch（2025年7月）に由来し、homograph abuseがURL redirectionおよびCAPTCHA evasionと組み合わせられ、自動分析を回避する方法を示しています。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Homographの錯覚: すべてが見た目どおりとは限らない](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Unicode文字コードチャート](https://www.unicode.org/charts/)

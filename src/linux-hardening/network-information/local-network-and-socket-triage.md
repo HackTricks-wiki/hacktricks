@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 ローカル限定で稼働する、より高い権限のユーザーで実行される、管理者向け・デバッグ機能を公開する、またはループバックやコンテナネットワークのクライアントを信頼するサービスを優先してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [ss(8) — Linux マニュアルページ](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — Linux マニュアルページ](https://man7.org/linux/man-pages/man8/ip.8.html)

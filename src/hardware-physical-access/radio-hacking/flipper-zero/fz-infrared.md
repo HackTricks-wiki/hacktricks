@@ -33,7 +33,7 @@ Flipper Zeroのユニバーサルリモコンモードは、対応するテレ�
 
 Flipper Zeroは**赤外線信号を取得できます**。プロトコルとコマンドを認識できた場合は、デコードされた形式で保存します。認識できない場合は、後で再生できるよう、生のタイミングデータを保存できます。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Flipper Zeroの赤外線ポートでテレビを乗っ取る](https://blog.flipperzero.one/infrared/)
 

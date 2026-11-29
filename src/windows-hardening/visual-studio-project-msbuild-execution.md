@@ -23,7 +23,7 @@ Visual Studio で C# プロジェクトを開くのは、単に内容を読む�
 
 これは開発者プロジェクトの実行経路であり、VSIX 拡張機能のインストールでも、それ自体で権限昇格につながるものでもありません。ステージングされた実行ファイルが悪意のある隣接する `.exe.config` や DLL を使用している場合は、[AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/) を参照してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Unit 42 - Blinder Tunnel キャンペーン、イラクのインフラを標的に](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Visual Studio との統合 (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

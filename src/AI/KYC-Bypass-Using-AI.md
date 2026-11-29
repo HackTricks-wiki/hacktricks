@@ -40,7 +40,7 @@ KYC または liveness integration を review する際は、次の点を確認�
 - pre-record して generation pipeline に入力できる、**stable または predictable な challenges** を使用していないか。
 - **`getUserMedia` monkeypatching**、virtual cameras、整合しない browser hardware telemetry、または device attestation の欠如を検出しているか。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Synacktiv - KYC: generative video models を使用した年齢確認の Bypass](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

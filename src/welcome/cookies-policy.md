@@ -46,7 +46,7 @@ Cookieの管理
 
 このCookieポリシーについてご質問やご懸念がある場合は、[support@hacktricks.xyz](mailto:support@hacktricks.xyz)までお問い合わせください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [GitBook — 訪問者認証: Cookie](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

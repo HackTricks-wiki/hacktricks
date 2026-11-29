@@ -51,7 +51,7 @@ Apple の Python application は quarantined script file を reject していま
 1. 任意の Python commands を含む **`~$exploit.py`** file を drop します。
 2. `open --stdin='~$exploit.py' -a Python` を実行します。launch された Python application は drop された code を standard input から受け取り、脆弱な version では、LaunchServices が `launchd` の下で作成するため、Word の sandbox 外で実行します。<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Sandbox からの脱出 – macOS 上の Microsoft Office](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [macOS 上の Office Drama](https://objective-see.org/blog/blog_0x4B.html)

@@ -145,7 +145,7 @@ ACEs は ACL 内の個々のルールです。ユーザーやグループを識�
 | 30          | Generic Write                      | ファイルへの書き込みに必要なすべての操作  |
 | 31          | Generic Read                       | ファイルの読み取りに必要なすべての操作    |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [システムによる ACL の使用方法 - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL、DACL、SACL と ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

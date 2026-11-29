@@ -509,7 +509,7 @@ Console.WriteLine(Encoding.UTF8.GetString(clear));
 
 > TIP: ほかの暗号化 artefact（`*.mtt`、`*.mtp`、`*.mtc`、`*.ztc`）は、entropy なし（`16` 個のゼロバイト）で DPAPI により保護されています。そのため、SYSTEM 権限を取得すれば、`ProtectedData.Unprotect` で直接復号できます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Synacktiv – 自社の zero trust を信頼すべきか？Zscaler の posture check を bypass する](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [DPAPI Secrets. DPAPI におけるセキュリティ分析とデータ復旧](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

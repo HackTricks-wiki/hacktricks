@@ -123,7 +123,7 @@ zero-copy networking を監査する際は、フラグメントをコピーま�
 
 堅牢な修正では、action continuation や recirculation を含め、skb が存続しうるすべての経路をカバーし、クローン間で `skb_shinfo()` が共有されることも考慮する必要があります。コンシューマー側では、認証に失敗しても、in-place AEAD transform によってすでに行われた平文の書き込みは取り消されません。そのため、復号を開始する前に、ストレージが外部所有のものかどうかを確認する必要があります。<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Doyensec netdev 修正シリーズ: net: 転送された skb から zerocopy frag マーカーを削除しない](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Open vSwitch の Forwarded-SKB マーカー削除により、決定論的な ESP page-cache LPE が可能になる](https://blog.doyensec.com/2026/09/17/ovs.html)

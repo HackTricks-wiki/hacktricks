@@ -153,7 +153,7 @@ for raw in sys.stdin:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [HackIT CTF 2017 解説: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [USB Keyboardパケットキャプチャの解析](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

@@ -39,7 +39,7 @@ misc::memssp
 
 互換性がある場合は、追加の LSA protection を有効にし、unsigned または予期しない SSP DLL を調査します。Microsoft は、credentials を侵害する可能性がある code injection に対する control として、LSA protection を明確に文書化しています。<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft Learn - SSP/AP DLL の登録](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

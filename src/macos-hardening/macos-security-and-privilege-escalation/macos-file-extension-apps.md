@@ -209,7 +209,7 @@ open 'applescript://com.apple.scripteditor?action=new&script=display%20dialog%20
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Objective-See - カスタム URL scheme を介した Mac のリモート Exploitation](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Gate を回避する：macOS の Gatekeeper の欠陥を詳しく見る](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

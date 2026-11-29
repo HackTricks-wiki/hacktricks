@@ -287,7 +287,7 @@ iPad keyboardまたはUSB keyboard adaptorが必要です。ここでは、appli
 | ⌘.                         | 現在のtabのloadingを停止       |
 | ⌘⌥F (Command-Option/Alt-F) | mailbox内を検索               |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Citrixおよびその他のRestricted Desktop Environmentsから抜け出す](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
 - [2] [browserを与えてくれれば、shellを与える](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)

@@ -98,7 +98,7 @@ weaponized plugin によって、Notepad++ を**reflective DLL loader**にでき
 - 正規の plugin をベースライン化し、通常の Notepad++ plugin interface を export しながら、shell、PowerShell、または network beacon も起動する新しい DLL を調査する。
 - plugin のインストールは **Plugins Admin** 経由に限定し、信頼できない path からの portable copy の実行を制限する。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [TrustedSec - Notepad++ Plugins: Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ User Manual - Plugins](https://npp-user-manual.org/docs/plugins/)

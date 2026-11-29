@@ -61,7 +61,7 @@ ShadowSprayは、オペレーターが`GenericWrite`/`GenericAll`などの権限
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Shadow Credentials: アカウント乗っ取りを目的としたKey Trust Account Mappingの悪用](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - msDS-KeyCredentialLinkを操作してADアカウントを乗っ取るツール](https://github.com/eladshamir/Whisker)

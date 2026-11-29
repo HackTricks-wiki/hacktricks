@@ -291,7 +291,7 @@ root sudo のダウンロードヘルパーは、`curl <caller input> -o <fixed 
 - ファイル編集が必要な場合は、正確なファイルパスに制限し、修正済みバージョンの sudo と厳格な環境処理を備えた `sudoedit` の利用を検討してください。<sup>[[1]](#references)[[2]](#references)</sup>
 - `SETENV`、`env_keep`、書き込み可能な作業ディレクトリ、書き込み可能なモジュール／import パス、`NOEXEC`、`use_pty`、ログ記録を確認してください。ただし、それらを完全なサンドボックスと見なさないでください。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [sudo(8) — Linux マニュアルページ](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux マニュアルページ](https://man7.org/linux/man-pages/man5/sudoers.5.html)

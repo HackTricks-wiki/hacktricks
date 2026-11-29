@@ -318,7 +318,7 @@ OpenBSDでS/Keyが設定されている場合、`/etc/skey` の所有者は `roo
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [GUIセッションなしでのpkexec/pkttyagent認証（NixOS issue #18012）](https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903)
 - [2] [システムグループ - Debian Wiki](https://wiki.debian.org/SystemGroups)

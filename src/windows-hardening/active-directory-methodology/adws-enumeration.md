@@ -243,7 +243,7 @@ SOAPy ludus.domain/jdoe:'P@ssw0rd'@dc.ludus.domain \
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [SpecterOps – SOAP(y) を必ず使おう – ADWS を利用したステルス性の高い AD 収集のためのオペレーター向けガイド](https://specterops.io/blog/2025/07/25/make-sure-to-use-soapy-an-operators-guide-to-stealthy-ad-collection-using-adws/)
 - [2] [SoaPy GitHub](https://github.com/logangoins/soapy)

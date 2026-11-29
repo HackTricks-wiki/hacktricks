@@ -99,7 +99,7 @@ Historically、組み込みの weak keys は次のとおりでした:<sup>[[4]](
 
 したがって、modern な lesson は generic です: low-privileged principal が **`HKLM\SYSTEM\CurrentControlSet\Services\<service>`** に対する **`CreateSubKey`** を持っている場合、finding を dismiss する前に **`Performance`** child key だけで十分かどうかを確認してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft Learn - Creating the Application's Performance Key](https://learn.microsoft.com/en-us/windows/win32/perfctrs/creating-the-applications-performance-key)
 - [2] [BirkeP - Active Directory Domain Services Elevation of Privilege Vulnerability (CVE-2025-21293)](https://birkep.github.io/posts/Windows-LPE/)

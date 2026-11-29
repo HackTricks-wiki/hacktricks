@@ -127,7 +127,7 @@ x64システムでは、signature huntingを使用して `libcorclr.dll` 内の�
 
 PowerShellへのinjection用の完全なPOC codeは[こちら](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6)から入手できます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Adam Chester (xpnsec) - Third Party Frameworks経由のmacOS Injection](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [.NET runtime host startup hookの設計](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)

@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 この仕組みでは、issue のタイトル、`hel`/`hey` マーカー、ここに示す特定の暗号方式は必須ではありません。これらは一つの実装を示すものです。再利用可能な考え方は、変更可能なホスト状態と双方向の暗号化オブジェクトを分離し、両方をホスト ID に紐付けることです。<sup>[[1]](#references)</sup> 別の GitHub issue を使った通信方式については、[AdaptixC2 カスタム listener のメモ](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema)を参照してください。セッション状態を保持する代わりにリポジトリの認証情報をローテーションする、issue コメントを使ったフォールバックについては、[Web サービスと dead-drop resolver](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers)を参照してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – issue 向け REST API エンドポイント](https://docs.github.com/en/rest/issues/issues)

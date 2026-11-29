@@ -90,7 +90,7 @@ Mandatory Label\Low Mandatory Level:(NW)
 
 このような制限があるため、最も安全な方法は、**各プロセスを、意図した処理を実行できる最低限の整合性レベルで実行することです**。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft Learn – Mandatory Integrity Control（必須整合性制御）](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – MANDATORY_LEVEL enumeration（MANDATORY_LEVEL 列挙）](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

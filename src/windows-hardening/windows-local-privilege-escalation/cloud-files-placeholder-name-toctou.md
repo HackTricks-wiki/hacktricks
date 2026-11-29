@@ -34,7 +34,7 @@ Windows kernel driverが呼び出し元のページにあるデータを検証�
 
 Windowsのパス検索におけるraceを意図的に拡大する補完的な手法については、[Object Managerの低速パスを介したKernel Race Condition Exploitation](kernel-race-condition-object-manager-slowdown.md)を参照してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Exodus Intelligence - Microsoft Windows Cloud Files MinifilterのTOCTOUによる特権昇格](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - CfCreatePlaceholders関数](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

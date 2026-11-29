@@ -125,7 +125,7 @@ IPのgeolocationと、OSINTを目的とした特定の情報を取得します�
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) は、オンラインのサブドメイン検出インターフェースを提供します。<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

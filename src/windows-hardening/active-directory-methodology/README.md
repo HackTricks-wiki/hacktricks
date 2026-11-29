@@ -1083,7 +1083,7 @@ ldap-signing-and-channel-binding.md
   - **チケットの偽装**: チケット作成に**aes**キーを使用すると、NTLMへのダウングレードを避けて検出を回避できます。
   - **DCSync攻撃**: ATAによる検出を避けるため、Domain Controller以外から実行することを推奨します。Domain Controllerから直接実行するとアラートが発生します。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [ドメイン信頼を攻撃するためのガイド](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Active DirectoryにおけるDeceptionのための信頼関係の偽造](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

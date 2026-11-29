@@ -979,7 +979,7 @@ Stacked ensembleは、base modelそれぞれの相補的な強みを活用しま
 
 [deep-learning page](AI-Deep-Learning.md)で説明したneural-network approachesは、datasetとcompute budgetが追加の複雑性を正当化できる場合、intrusion detectionにおいてこれらのclassical modelを補完できます。<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [CybersecurityにおけるAIとMachine Learning - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regressionの解説 - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

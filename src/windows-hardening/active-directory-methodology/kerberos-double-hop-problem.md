@@ -107,7 +107,7 @@ lsa.exe cacheclear --session 0x3e4
 ```
 cache seed の後、hop #1 から `Invoke-Command`/`New-PSSession` を再実行します。LSASS は注入された hash を再利用して、2 番目の hop に対する Kerberos/NTLM challenge を処理するため、double hop の制約をきれいに回避できます。代償として telemetry がより重くなります（LSASS 内での code execution）ので、CredSSP/RCG が禁止されている、制約の厳しい環境で使用してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Kerberos Double Hop の理解 - Microsoft Community Hub](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/understanding-kerberos-double-hop/ba-p/395463?lightbox-message-images-395463=102145i720503211E78AC20)
 - [2] [Kerberos Double-Hop の回避策](https://posts.slayerlabs.com/double-hop/)

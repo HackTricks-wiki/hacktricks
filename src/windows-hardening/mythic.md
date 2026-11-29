@@ -311,7 +311,7 @@ Linux または macOS で使用する場合、次のような興味深いコマ�
 - `run`: 引数を指定してディスク上の command を実行し、ターゲットシステム上で binary や script を実行します。
 - `pty`: 対話型 PTY を開き、ターゲットシステム上の shell を直接操作できるようにします。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Mythic Community Agent 機能マトリックス](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)

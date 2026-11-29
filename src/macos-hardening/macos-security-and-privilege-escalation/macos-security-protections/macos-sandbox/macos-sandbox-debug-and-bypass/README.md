@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Sandboxをバイパスしても、TCCはプロセスによるデスクトップ上のファイル読み取りを許可するかどうか、ユーザーに確認します**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Jonathan Levin - Apple Sandbox: さらに深く泥沼へ（HITB GSEC 2016 スライド）](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Mac App Store Sandboxからの脱出](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

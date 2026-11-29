@@ -449,7 +449,7 @@ rlwrap -cAr nc -lnvp 443
 - 使用後は、元の内容とタイムスタンプに戻してクリーンアップしてください。
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Active Directory ACL/ACEの悪用](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [特権アカウントとトークン特権](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

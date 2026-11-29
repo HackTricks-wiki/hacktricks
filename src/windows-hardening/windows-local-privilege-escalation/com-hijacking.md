@@ -259,7 +259,7 @@ Remove-Item -Force 'C:\\ProgramData\\Udate_Srv.sct' 2>$null
 - 同じロジックを他の高頻度で使用される COM コンポーネントにも適用できます。まず `HKCR\CLSID\{CLSID}\TypeLib` から実際の `LIBID` を必ず解決してください。
 - 64-bit システムでは、64-bit の利用者向けに `win64` サブキーも設定できます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [TypeLib のハイジャック – 新しい COM 永続化手法 (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – ZipLine Campaign: 米国企業を標的とした高度なフィッシング攻撃](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

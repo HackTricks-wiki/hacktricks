@@ -17,7 +17,7 @@ Windowsでは、リモートシステム上でコマンドを実行するため�
 - **Pass the PRT**（クラウド）<sup>[[2]](#references)</sup>
 - **Pass the Microsoft Entra ID certificate**（クラウド）<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [HackTricks Cloud - Pass the cookie](https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/az-lateral-movement-cloud-on-prem/az-pass-the-cookie.html)
 - [2] [HackTricks Cloud - Pass the PRT](https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/az-lateral-movement-cloud-on-prem/pass-the-prt.html)

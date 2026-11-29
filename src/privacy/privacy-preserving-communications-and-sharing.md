@@ -177,7 +177,7 @@ Privacy Pass は application feature であり、ユーザーが任意の accoun
 - [ ] Recovery が、無関係な identities を bridge せずに機能する。
 - [ ] Logs、history、temporary share services に shutdown/retention rule がある。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Signal — Phone Number Privacy と Usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

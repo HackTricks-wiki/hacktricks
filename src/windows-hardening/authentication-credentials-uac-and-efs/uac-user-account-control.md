@@ -416,7 +416,7 @@ logman stop AdminProtectionTrace -ets
 
 このリングには、173 バイトのスロットが 128 個あります。書き込みカウンターと読み取りカウンターはそれぞれ `0x414` と `0x418` にあり、スロット `N` は `0x41c + 173*N` にあります。スロットの先頭バイトを `0`（平文）に設定し、その直後に Windows の `INPUT`（40 バイト）をコピーしてから、書き込みカウンターを進めます。同意プロンプトが表示されている中整合性の管理者ユーザーの場合、昇格を要求する実行ファイルを起動した後にキーボードの `Y` キーのキー押下とキー解放を送ると、肯定側の UAC コントロールを有効にできます。ただし、標準ユーザー向けの資格情報プロンプトには応答できません。**同意ゲートは依然として重要です**。ヘルパーが入力を転送するのは、ユーザーが現在の 90 日間の認可期間に対して `InputEnabled` プロンプトを承認した後だけです。読み書き可能なマッピングがあるだけでは、入力がプロンプトに届く証明にはなりません。制御されたテストの前後で読み取りカウンターを比較してください。 <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – ユーザー アカウント制御の動作](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

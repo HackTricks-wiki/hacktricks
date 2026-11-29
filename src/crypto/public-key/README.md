@@ -62,7 +62,7 @@ ML-DSAの展開済み秘密鍵は、多項式ベクトル `s1` と `s2` を、�
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [SageMath](https://www.sagemath.org/)
 - [2] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)

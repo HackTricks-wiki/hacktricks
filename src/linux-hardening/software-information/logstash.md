@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 これは、ローカルファイルが読み取り専用でも、Logstashがリモートからpipelineを取得するようにすでに登録されている場合に特に有用です。<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Elasticドキュメント: 設定ファイルの再読み込み](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Elasticドキュメント: 集中管理型pipeline管理の設定](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

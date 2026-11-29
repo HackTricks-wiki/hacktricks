@@ -45,7 +45,7 @@ Flipper Zeroにタグデータを手動で入力して保存し、その後エ�
 
 タグを読み取るか、IDを手動で入力すると、Flipper Zeroは保存した認証情報をエミュレートできます。書き込みに対応したタグであれば、保存したデータを互換性のあるカードに書き込むこともできます。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Flipper Zero: RFIDプロトコルを掘り下げる](https://blog.flipperzero.one/rfid/)
 

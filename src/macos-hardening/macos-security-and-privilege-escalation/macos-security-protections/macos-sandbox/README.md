@@ -377,7 +377,7 @@ iOS では、kernel extension に **すべての profile が `__TEXT.__const` se
 
 Sandbox には、user daemon も存在します。この daemon は XPC Mach service `com.apple.sandboxd` を expose し、kernel extension が通信に使用する special port 14（`HOST_SEATBELT_PORT`）に bind します。MIG を使用していくつかの function を expose します。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [XNU — `security/mac_policy.h`（Sandbox kext が登録する MACF hooks）](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c`（`__sandbox_ms` の背後にある entry point、`__mac_syscall`）](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

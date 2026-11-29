@@ -496,7 +496,7 @@ sandbox から到達可能な root broker を監査する場合は、まず次�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [XNU — `security/mac_policy.h`（MACF policy operations vector の全体）](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c`（`mac_policy_register`、`__mac_syscall`）](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

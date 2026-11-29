@@ -30,7 +30,7 @@ challenge が難解プログラミング言語のソースを受け取り、**cu
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Esolang、難解プログラミング言語のWiki](https://esolangs.org/wiki/Main_Page)
 - [2] [WolvCTF 2024 Befuddled1 のオリジナル writeup](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

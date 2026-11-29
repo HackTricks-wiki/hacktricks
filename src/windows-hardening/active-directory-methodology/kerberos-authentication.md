@@ -71,7 +71,7 @@ $_.ProviderName -eq 'Microsoft-Windows-Kerberos-Key-Distribution-Center' -and $_
 - **`KRB_AP_ERR_SKEW`** → 時刻がずれています。他の問題を debug する前に、DC と同期してください。
 - S4U / delegation flows 中の **`KDC_ERR_BADOPTION`** → 多くの場合、**sensitive/not-delegable users**、誤った delegation model、または **RBCD** でのみ non-forwardable S4U2Self ticket が受け入れられる状況で **classic KCD** を実行しようとしていることを意味します。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 - [1] [Microsoft Learn - Kerberos における RC4 の使用を検出して修正する](https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos)
 - [2] [Microsoft Support - 最新の Windows hardening guidance と主要な日付](https://support.microsoft.com/en-us/topic/latest-windows-hardening-guidance-and-key-dates-eb1bd411-f68c-4d74-a4e1-456721a6551b)
 - [3] [Kerberos (I): Kerberos はどのように機能するのか？– 理論](https://www.tarlogic.com/en/blog/how-kerberos-works/)

@@ -44,7 +44,7 @@ WhisperHijack は、既存のネイティブ x64 プロセスを対象にした�
 
 `NtWriteVirtualMemory` がないからといって、ターゲットへの書き込みがないわけではありません。`GetThreadDescription` と `RtlMoveMemory` がターゲット内で書き込みを行います。<sup>[[1]](#references)[[3]](#references)</sup> 通常のユーザー APC の配信は、選択したスレッドが APC キューを処理するかどうかにも依存します。`WrQueue` のスナップショットと alert は、即時実行を一般的に保証するものではありません。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> この例ではリモートスレッドの作成、スレッドの suspend、コンテキストの直接置換を避けていますが、APC と保護属性の変更によって検知される可能性は残ります。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Waiting Thread Hijacking](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

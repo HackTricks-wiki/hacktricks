@@ -224,7 +224,7 @@ f.write(all_bytes)
 f.close()
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Wireshark TLS wiki](https://wiki.wireshark.org/TLS)
 - [2] [WiresharkでHTTP/3トラフィックを復号して解析する](https://blog.elmo.sg/posts/parsing-decrypted-quic-traffic-in-wireshark/)

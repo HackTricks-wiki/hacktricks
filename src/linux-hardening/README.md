@@ -19,7 +19,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Qualys CrackArmorの技術アドバイザリ](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Ubuntu CrackArmor脆弱性ナレッジベース](https://ubuntu.com/security/vulnerabilities/crackarmor)

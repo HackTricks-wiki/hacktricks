@@ -156,7 +156,7 @@ exploitation 中に使用される代表的な path は次のとおりです:<su
 ```
 Splunk が過剰な権限で実行されている場合、または `splunk` ユーザーが危険なスクリプト、書き込み可能な service units、あるいは不適切な `sudo` ルールにアクセスできる場合、これは容易な **LPE** chain になります。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Splunk Forwarders の悪用による RCE と Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [TraitorWare に注意：Persistence のための Splunk の使用](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

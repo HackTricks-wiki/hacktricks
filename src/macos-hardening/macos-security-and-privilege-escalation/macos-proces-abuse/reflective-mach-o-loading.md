@@ -40,7 +40,7 @@ PoCはObjective-Cランタイムの内部動作に依存しており、すべて
 
 リフレクティブにロードされたイメージは、著者のテストでは`dyld_all_image_infos`に現れません。代わりに、匿名の実行可能マッピングが`vmmap`で名前のない`dylib`領域として表示されることがあり、サンプリングされたフレームは`<unknown binary>`と表示される場合があります。これらは調査の手がかりであり、このローダーによるものだと確実に特定できるものではありません。また、別のプロセスのタスク情報へのアクセスは、entitlementによって制限されます。プロセスへのアクセス制約については、[macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md)を参照してください。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [macOSでのLLVM JIT、Objective-C、Swift：知識のまとめ](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [macOSでのReflective Code Loadingの復元（Part I）](https://objective-see.org/blog/blog_0x7C.html)

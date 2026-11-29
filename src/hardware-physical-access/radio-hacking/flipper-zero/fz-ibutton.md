@@ -35,7 +35,7 @@ Dallas、Cyfral、Metakomプロトコルのキー情報を手動で入力でき�
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Flipper ZeroでiButtonキーを使いこなす](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Flipper Zeroドキュメント - iButtonキーの読み取り](https://docs.flipper.net/zero/ibutton/read)

@@ -264,7 +264,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️  KDP は **read-only** インターフェースのみを提供します。dynamic instrumentation を行うには、ディスク上の binary に patch を適用するか、**kernel function hooking**（例: `mach_override`）を利用するか、完全な read/write のために driver を **hypervisor** に移行する必要があります。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [DriverKit security for macOS - Apple Platform Security Guide](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Analyzing CVE-2024-44243, a macOS System Integrity Protection bypass through kernel extensions - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)

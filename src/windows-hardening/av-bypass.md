@@ -1539,7 +1539,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - `create_memory_based_log` は、グローバルな関数ポインター table `memory_generators` を走査し、有効なモジュール（Telegram、Discord、Steam、スクリーンショット、ドキュメント、browser extension など）ごとに thread を 1 つ起動します。各 thread は結果を共有 buffer に書き込み、約 45 秒の join 待機後にファイル数を報告します。
 - 完了すると、静的リンクされた `miniz` library を使って、すべてのデータを `%TEMP%\\Log.zip` に zip します。続いて `ThreadPayload1` は 15 秒 sleep し、アーカイブを 10 MB 単位で `http://<C2>:6767/upload` に HTTP POST で送信します。この際、browser の `multipart/form-data` boundary（`----WebKitFormBoundary***`）を偽装します。各 chunk には `User-Agent: upload`、`auth: <build_id>`、任意の `w: <campaign_tag>` が追加され、最後の chunk には `complete: true` が付加されて、C2 に再構成の完了を知らせます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [高度な回避手法：精密な Module Stomping](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)

@@ -223,7 +223,7 @@ ESC11 は CA が実行されているホストで評価してください。そ�
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [EKUwu: ただの別の AD CS ESC ではない](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: Windows ドメインコントローラーにおける証明書ベース認証の変更](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

@@ -163,7 +163,7 @@ math.isqrt(2500)  # 50
 
 ステガノグラフィツールや手法別のリソースを幅広く探すには、同梱のstego-toolkitと0xRickがまとめたリストを参照してください。<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [DominicBreuker/stego-toolkit - 人気のステガノグラフィツールをまとめたDockerイメージ](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — ECMA-376 Office Open XMLパッケージ規約](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

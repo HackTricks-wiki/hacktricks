@@ -401,7 +401,7 @@ MIG が生成するコードは、操作の開始時と終了時にログを生�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [bootstrap_cmds — `migcom.tproj`（MIG コンパイラ自体）](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs`（MIG サブシステム定義の例）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

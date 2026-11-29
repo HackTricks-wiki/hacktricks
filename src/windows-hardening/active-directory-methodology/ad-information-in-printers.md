@@ -138,7 +138,7 @@ run
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [単なるプリンターなのに……最悪、何が起こるというのか？](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Xerox Versalink C7025 多機能プリンター：Pass-Back Attack の脆弱性（修正済み）](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

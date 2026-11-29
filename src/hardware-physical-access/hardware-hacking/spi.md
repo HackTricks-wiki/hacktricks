@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 結果は依然として疎な観測であり、チップ全体のダンプではありません。<sup>[[5]](#references)[[6]](#references)</sup> 書き込みを個別に調べるには、`0x06` write-enable、`0x05` status poll、erase opcode、`0x02` page-program commandを関連付けてください。page-programのデータはMOSI上でアドレスに続き、read-onlyの再構成には含まれません。<sup>[[5]](#references)</sup> 読み取り範囲の情報を保持しながら、得られたイメージを[ファームウェア解析](../firmware-analysis/)で分析してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Analog Devices — SPIインターフェース入門](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [flashrom manual — CH341A SPI programmer and read/write options](https://flashrom.org/classic_cli_manpage.html)

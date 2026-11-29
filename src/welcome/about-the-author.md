@@ -10,7 +10,7 @@ CarlosはHackTricksを率いています。このプロジェクトは、実践�
 
 HackTricksは、研究者が新しい発見を共有する場も提供し、読者が現在のセキュリティTechniqueを把握できるよう支援しています。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [HackTricks-wiki/hacktricks — GitHubリポジトリ](https://github.com/HackTricks-wiki/hacktricks)
 

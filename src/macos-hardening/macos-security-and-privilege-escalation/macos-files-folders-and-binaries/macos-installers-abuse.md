@@ -220,7 +220,7 @@ EOF
 # Build final
 productbuild --distribution dist.xml --package-path myapp.pkg final-installer.pkg
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [DEF CON 27 - Pkgsのアンパッキング：Macos Installer Packagesの内部と一般的なセキュリティ上の欠陥](https://www.youtube.com/watch?v=iASSG0_zobQ)
 - [2] [OBTS v4.0: 「macOS Installersのワイルドな世界」 - Tony Lambert](https://www.youtube.com/watch?v=Eow5uNHtmIg)

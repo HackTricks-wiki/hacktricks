@@ -301,7 +301,7 @@ Repo: https://github.com/dhsdshdhk/stegpy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Flagvent 2025 (Medium) — ピンク、サンタのウィッシュリスト、クリスマスのメタデータ、Captured Noise](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [HackVent 2024 write-up — ねじれた色](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

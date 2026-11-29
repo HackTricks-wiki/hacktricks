@@ -133,7 +133,7 @@ Firmware 1.0（2024年9月）では、ユニバーサルリモコンのライブ
 * 機密区域の周囲にIRカットフィルターまたは連続波検出器を設置し、光学的な covert channel を遮断する。
 * 制御可能なIR LEDを備えたカメラ/IoT機器のファームウェアの完全性を監視する。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Flipper Zero 赤外線ブログ記事](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen Attack: マルチチャネルリモートコントロールの模倣によるSmart TVの乗っ取り (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

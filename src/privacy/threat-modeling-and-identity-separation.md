@@ -126,7 +126,7 @@ Sanitization によって evidence や authenticity が損なわれる可能性�
 - [ ] provider-visible metadata と retention period を理解している。
 - [ ] teardown、evidence retention、account-recovery procedures が document されている。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [EFF Surveillance Self-Defense — セキュリティ計画](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Social Networks で自分を守る](https://ssd.eff.org/module/protecting-yourself-social-networks)

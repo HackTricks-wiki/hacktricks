@@ -93,7 +93,7 @@ VMProtect 3.x packing の解析については、[emulated unpacking と import 
 ../generic-hacking/reverse-shells/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [RISC-Y Business: Payload obfuscation のための RISC-V Virtual Machine の構築](https://secret.club/2023/12/24/riscy-business.html)
 - [2] [Fox-IT: EDR 時代の Red Teaming — Malware Virtualisation による evasion](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)

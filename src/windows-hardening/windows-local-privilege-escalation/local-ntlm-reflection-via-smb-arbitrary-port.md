@@ -94,7 +94,7 @@ attacker-controlled SMB service は privileged NTLM exchange を `ntlmrelayx.py`
 - **EFSRPC / PetitPotam-style** triggers などの coercion opportunities を確認する<sup>[[1]](#references)</sup>
 - 可能な場合は SMB signing を強制する。Synacktiv は、これにより Windows 11 24H2 上での relay が阻止されたと具体的に記載しています<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

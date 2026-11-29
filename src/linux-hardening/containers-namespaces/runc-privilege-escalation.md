@@ -47,7 +47,7 @@ runc run demo
 
 別件として、[CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) は upstream の `runc` バージョン `1.0.0-rc93` から `1.1.11` に影響し、`1.1.12` には upstream の修正が含まれています。特定の `runc run` または `runc exec` ワークフローでは、Leaked file descriptor と不十分な作業ディレクトリの検証により、コンテナプロセスが root の外側に置かれる可能性がありました。file descriptor 番号は呼び出し方法によって異なります。また、vendor が修正を backport している場合や、呼び出し元が特権ランタイムの呼び出しに影響を与えられない場合、バージョン文字列だけでは悪用可能性を判断できません。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [runc: コンテナを生成・実行する CLI ツール](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI Runtime Specification: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

@@ -702,7 +702,7 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - モバイルに似せたフィンガープリントと JS を有効にした状態でクローラーを実行し、ゲートされたコンテンツを明らかにする。
 - 新規登録ドメインで `POST /detect` の後に不審な 500 応答が発生した場合にアラートを出す。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [フィッシングで使われるドメインのバリエーションを生成する方法 (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [フィッシングを見つける: ツールとテクニック (0xPatrik)](https://0xpatrik.com/phishing-domains/)

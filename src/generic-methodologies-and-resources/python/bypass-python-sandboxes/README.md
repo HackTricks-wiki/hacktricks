@@ -1244,7 +1244,7 @@ def check_permission(super_user):
 
 バイパスされます
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Pyjail](https://lbarman.ch/blog/pyjail/)
 - [2] [Python Sandboxからの脱出 - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)

@@ -254,7 +254,7 @@ MAE = (1/n) * Σ|y_i - ŷ_i|
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [scikit-learn - データの前処理](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - 欠損値の補完](https://scikit-learn.org/stable/modules/impute.html)

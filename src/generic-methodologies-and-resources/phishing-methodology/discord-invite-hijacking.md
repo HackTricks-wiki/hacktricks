@@ -57,7 +57,7 @@ navigator.clipboard.writeText(cmd);
 - Discord server の boost status と vanity URL の claims を監視します。<sup>[[1]](#references)[[2]](#references)</sup>
 - server の authenticity を確認し、clipboard から paste した commands を実行しないようユーザーを教育します。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [信頼から脅威へ：Hijacked Discord Invites が Multi-Stage Malware Delivery に悪用される](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Custom Invite Link – Discord Support](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

@@ -35,7 +35,7 @@ sudo fs_usage -w -f filesystem "$PID" | rg -i 'update|latest|\.ya?ml|\.zip|\.dmg
 - 別個のキー／チャネル、または認証済みのリリースポリシーデータを使って、本番環境と非本番環境を分離する。
 - 同じパス名を再解決するのではなく、検証済みのオープン済みファイル（または同等の不変なハンドル／オブジェクト）をインストールする。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Doyensec ElectronSafeUpdaterのリファレンス実装](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater：安全なElectron自動更新メカニズムの設計](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

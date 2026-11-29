@@ -599,7 +599,7 @@ Remote XPC をサポートするサービスは、`/System/Library/LaunchDaemons
 bridgeOS とホスト間の通信は、専用の IPv6 インターフェースを介して行われます。`MultiverseSupport.framework` は通信に使用されるファイルディスクリプターを持つソケットを作成します。\
 これらの通信は、`netstat`、`nettop`、またはオープンソースの代替ツール `netbottom` を使って確認できます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — XPCサービスの作成](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

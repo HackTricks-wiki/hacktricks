@@ -29,7 +29,7 @@ Social-Engineer Toolkit (SET) の repository では、SET を authorized な soc
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [GNU Wget マニュアル](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Python `http.server` ドキュメント](https://docs.python.org/3/library/http.server.html)

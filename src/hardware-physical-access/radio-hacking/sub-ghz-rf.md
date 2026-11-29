@@ -80,7 +80,7 @@ RollJamの実装の一つでは、受信機の帯域幅を利用します。攻�
 
 車に取り付けられた社外品のrolling code方式をテストしたところ、**同じコードを2回送信すると**、直ちに**アラームとイモビライザーが作動**し、独特の**denial of service**の機会が生まれました。皮肉なことに、アラームとイモビライザーを**解除するには**リモコンを**押す**必要があり、攻撃者は**DoS attackを繰り返し実行**できます。または、この攻撃を**前述の攻撃と組み合わせて、より多くのコードを取得**することもできます。被害者は攻撃をできるだけ早く止めようとするからです。<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Flipper Zeroドキュメント - 地域別Sub-GHz周波数](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Rolling Code Systemの回避 - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **使用頻度の低い機能をブロックする** – Readerのエンタープライズ向け「Enhanced Security」設定では、JavaScript、マルチメディア、3Dレンダリングを無効にできます。
 5. **ユーザー教育** – ソーシャルエンジニアリング（請求書や履歴書を装った誘い）が依然として初期侵入経路です。不審な添付ファイルをIRに転送するよう従業員に教育しましょう。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [フォレンジックCTFフィールドガイド](https://trailofbits.github.io/ctf/forensics/)
 - [2] [PDF内のMalDoc – 悪意のあるWordファイルをPDFファイルに埋め込む検出回避手法](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

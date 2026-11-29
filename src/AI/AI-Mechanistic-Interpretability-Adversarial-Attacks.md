@@ -69,7 +69,7 @@ y_super = C(h_hat)
 
 画像MLPでは、特徴の組み合わせが特に直接的に行える。Transformerでは、選択した特徴の活性化を同じ残差ストリームに集めるためにattentionが必要となるため、より難しい。論文は、分布外の組み合わせに対してこれを強制する方法を示していない。したがって、振る舞いや拒否に関する方向、物理的な視覚システム、最先端モデルの操作についての主張は、依然として仮説にとどまる。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Wilkinson and Anley — 重ね合わせにおける特徴干渉を通じた解釈可能な敵対的攻撃に関する予備調査 (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — 重ね合わせにおける解釈可能な敵対的攻撃](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

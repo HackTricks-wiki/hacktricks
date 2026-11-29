@@ -14,6 +14,6 @@
 - [**Pythonの仮想環境（`venv`）とwheelのビルド**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**入力を選べるMD5サフィックスと数値ゼロのハッシュ検索**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -378,7 +378,7 @@ AWS SECRET
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [公開リポジトリに secrets を含めない（GitHub Blog、2024年2月29日）](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – leak された認証情報の発見、検証、分析](https://github.com/trufflesecurity/trufflehog)

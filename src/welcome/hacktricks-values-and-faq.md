@@ -142,7 +142,7 @@ HackTricksにあなたのページへのリンクがあると、次のような�
 >
 > 本書を利用することで、利用者は、本書または本書に含まれる情報の利用によって生じうるあらゆる損害、損失、危害について、著者および出版社の一切の責任を免除することに同意したものとみなされます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [HackTricks-wiki/hacktricks — GitHubリポジトリ](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — GitHubリポジトリ](https://github.com/HackTricks-wiki/hacktricks-cloud)

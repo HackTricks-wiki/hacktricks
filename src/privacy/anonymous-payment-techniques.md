@@ -659,7 +659,7 @@ Payment denial、compliance review、wallet の offline 化は investigation の
 6. backup/recovery と deliberate audit disclosure を test する。
 7. required source、ownership、tax、sanctions、engagement records は正確に保ち、access-controlled にする。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — 大規模 payment platforms による data collection に関する observations](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

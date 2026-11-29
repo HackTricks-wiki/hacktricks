@@ -54,7 +54,7 @@ new Worker(URL.createObjectURL(blob));
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [EMBRACE: デスクトップ AI アシスタントに組み込まれたブラウザーの技術概要](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: 組み込みブラウザーを使って 5 つの AI アシスタントをハッキング](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

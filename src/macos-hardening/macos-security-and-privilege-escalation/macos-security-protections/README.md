@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: **persistenceを作成したプロセスが直後に終了すると**、daemonはそのプロセスに関する**情報を取得**しようとしますが、**失敗し、新しいitemがpersistenceしていることを示すeventを送信できません**。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [OBTS v6.0: 「macOSのBackground Task Managementを解明（およびBypass）する」 - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [新しい（Developer向け）Tool: 「DumpBTM」 - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

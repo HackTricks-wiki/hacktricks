@@ -179,7 +179,7 @@ PsExec-like techniques の使用時にホストやネットワーク上に残る
 ./winrm.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [PsExec - Sysinternals | Microsoft Learn](https://learn.microsoft.com/sysinternals/downloads/psexec)
 - [2] [Windows Server 2025 と Windows 11 における SMB セキュリティの強化](https://techcommunity.microsoft.com/blog/filecab/smb-security-hardening-in-windows-server-2025--windows-11/4226591)

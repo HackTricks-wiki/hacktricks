@@ -296,7 +296,7 @@ authentication-credentials-uac-and-efs/uac-user-account-control.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [AppLockerとPowerShellの制約付き言語モードをバイパスする](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode)
 - [2] [手順 ~ EFSファイルの復号](https://github.com/gentilkiwi/mimikatz/wiki/howto-~-decrypt-EFS-files)

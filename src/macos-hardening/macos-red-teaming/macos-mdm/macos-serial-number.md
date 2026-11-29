@@ -32,7 +32,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 ```
 シリアル番号は認証情報ではなく識別子として扱い、登録または所有権に関する判断を行う前に、該当する Apple または MDM のインベントリワークフローを通じてデバイスを確認してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [MacRumors - Apple がランダム化されたシリアル番号への移行を開始](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Mac のモデル名とシリアル番号を確認する](https://support.apple.com/en-us/102767)

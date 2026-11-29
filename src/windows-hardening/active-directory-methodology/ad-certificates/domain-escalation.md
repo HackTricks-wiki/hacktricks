@@ -1146,7 +1146,7 @@ Trust を介して認証されると、AD によって **Authenticated Users SID
 どちらのケースでも、ある forest から別の forest への**攻撃対象領域が拡大**します。証明書 template の設定を攻撃者に悪用されると、外部 domain で追加の権限を取得されるおそれがあります。<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [aniqfakhrul/CVE-2026-54121 PoC リポジトリ](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Certighost の技術分析](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

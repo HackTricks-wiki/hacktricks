@@ -138,7 +138,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 
 これらのサーバーでは、認証が間に合わない場合もあります。Chroma の Python FastAPI server（1.0.0 から少なくとも 1.5.8 まで、CVE-2026-45829）では、コレクション作成ルートが認証チェックより前に、クライアントから指定された embedding function を構築していました。`trust_remote_code: true` を指定した攻撃者管理下の Hugging Face model を参照する設定では、リクエストが拒否されても攻撃者のコードが実行されました。Rust frontend は影響を受けませんでした。<sup>[[32]](#references)</sup> リクエストに model または plugin の設定が含まれる場合は、認証情報なしでテストし、model repository へのアウトバウンド fetch が発生しないか確認してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Ollama FAQ](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Ollama API ドキュメント](https://github.com/ollama/ollama/blob/main/docs/api.md)

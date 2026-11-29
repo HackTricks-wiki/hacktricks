@@ -65,7 +65,7 @@
 * **先物：** 利益または損失は、満期時の市場価格と契約で合意した価格との差に基づきます。
 * **オプション：** 買い手は、市場価格が有利な方向に動き、支払ったプレミアムを超えて権利行使価格を上回る（または下回る）と利益を得ます。オプションが行使されなければ、売り手はプレミアムを保持して利益を得ます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [CFTC - 先物市場の経済的な目的](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - 先物市場の基本](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

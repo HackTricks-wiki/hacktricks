@@ -232,7 +232,7 @@ README.md
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 - [1] [HTB: Breach – 書き込み可能な共有への誘導 + Responder による capture → NetNTLMv2 crack → svc_mssql の Kerberoast](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [HTB Fluffy – ZIP .library‑ms の認証情報 leak (CVE‑2025‑24071/24055) → GenericWrite → AD CS ESC16 による DA 取得 (0xdf)](https://0xdf.gitlab.io/2025/09/20/htb-fluffy.html)
 - [3] [HTB: Media — WMP の NTLM leak → NTFS junction で webroot に到達して RCE → FullPowers + GodPotato で SYSTEM](https://0xdf.gitlab.io/2025/09/04/htb-media.html)

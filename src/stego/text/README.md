@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 各宣言に複数の値が含まれている場合は、まずカンマで分割し、正規化します（`tr ',+' '\n'`）。形式に一貫性がない場合は、Pythonで解析してバイト列を出力できます。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Unicode Technical Report #36: Unicodeセキュリティに関する考慮事項](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: ゼロ幅文字とHomoglyphsを使ったUnicode Steganography](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

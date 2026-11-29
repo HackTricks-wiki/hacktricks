@@ -16,7 +16,7 @@ Radio security testing では、デバイスがワイヤレス信号をどのよ
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Great Scott Gadgets - HackRFによるSoftware Defined Radio](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

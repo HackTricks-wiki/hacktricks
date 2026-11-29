@@ -72,7 +72,7 @@ Flipper Zeroが低レベルデータからカードのタイプを特定でき�
 
 古いFlipperファームウェアと互換性のあるEMVカードでは、UID以外の情報も取得できる場合があり、カードから利用可能な記録によっては、PAN、有効期限、カード名義人、取引ログなどが含まれる可能性があります。取得できる情報は、カード、アプリケーション、ファームウェアによって異なります。カードに印字された磁気ストライプ用CVVはこの方法では取得できません。また、これらの記録を読み取っても、非接触決済に必要な暗号学的な取引機能を複製することはできません。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Flipper ZeroでRFIDプロトコルを詳しく見る](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero documentation - NFC](https://docs.flipper.net/zero/nfc)

@@ -499,7 +499,7 @@ Security Event ID 1102はSecurity監査ログが消去されたことを記録�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Windows Plug and Playのクリーンアップ](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - 一般的なWindowsプロセスの調査](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

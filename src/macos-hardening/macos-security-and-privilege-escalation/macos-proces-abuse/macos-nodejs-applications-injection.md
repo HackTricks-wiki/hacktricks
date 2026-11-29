@@ -81,7 +81,7 @@ accepted flags は releases ごとに変わるため、必ず正確な runtime �
 - target の environment を設定できること（config injection、`launchd`/`launchctl setenv`、plist/`EnvironmentVariables`、CI variables、Lambda/container config）は、それが起動するあらゆる Node process における code execution と同等に扱います。
 - [Shield](https://github.com/theevilbit/Shield) が `ELECTRON_RUN_AS_NODE` および dyld injection variables に対して alert を出すのと同様に、これらの variables について process exec を monitor します。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Node.js CLI documentation — `NODE_OPTIONS`、`--require`、`--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` と `data:` URLs](https://nodejs.org/api/esm.html#data-imports)

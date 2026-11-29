@@ -120,7 +120,7 @@ OWASPファームウェアテスト方法論: [https://github.com/scriptingxss/o
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : Electron.jsのセキュリティ関連トピックを網羅することを目的とした一覧
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : BBプログラムに関する情報
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [OWASP Webセキュリティテストガイド](https://owasp.org/www-project-web-security-testing-guide/)
 

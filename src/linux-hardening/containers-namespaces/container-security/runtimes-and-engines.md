@@ -113,7 +113,7 @@ docker exec -it <container-name> /bin/sh
 
 `runc`の`CVE-2024-21626`、BuildKitのmount race、containerdのparsing bugなど、近年のruntime CVEも同じ点を示しています。runtimeのバージョンとpatch levelは、単なる保守上の細事ではなく、セキュリティ境界の一部です。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [runC経由でDockerから脱出する — CVE-2019-5736の解説](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

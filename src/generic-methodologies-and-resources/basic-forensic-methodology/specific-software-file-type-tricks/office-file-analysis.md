@@ -39,7 +39,7 @@ VBA UserForms は、テキストボックスなどのコントロールにデー
 
 OLE/CFBF を使用する Revit RFA ファイルについては、[ECC の再計算、制御された gzip、デシリアライザーの悪用](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md)を参照してください。このパーサー悪用ワークフローは、Office ドキュメントのトリアージとは別のものです。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [OLE Compound File (CFBF) ドキュメント](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [フォレンジック CTF フィールドガイド](https://trailofbits.github.io/ctf/forensics/)

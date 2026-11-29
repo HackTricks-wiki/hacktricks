@@ -151,7 +151,7 @@ AI CLIは、追加のtoolにアクセスするため、MCP clientとして動作
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [注目を集める：攻撃者によるAI CLI toolの悪用方法（Red Canary）](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Model Context Protocol（MCP）](https://modelcontextprotocol.io)

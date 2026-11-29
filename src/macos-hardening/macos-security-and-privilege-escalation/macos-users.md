@@ -33,7 +33,7 @@ for i in "${state[@]}"; do sysadminctl -"${i}" status; done;
 
 macOSは外部プロバイダーのアプリケーションアカウントにも対応しています。`accountsd`デーモン（`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`）はAccounts frameworkのデータを仲介し、認証プラグインは`/System/Library/Accounts/Authentication/`にあります。これらはアプリケーション／サービスのアカウントであり、必ずしもmacOSのログインウィンドウでログインできるIDではありません。`accountsd`は、既知のアカウントタイプを`/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`からも読み取ります。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Apple Developer — Accountsデバイス管理ペイロード](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSDの権限と所有権: 管理者アカウントとrootアカウント](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

@@ -60,7 +60,7 @@ finding をトリアージする際は、各レイヤーを区別してくださ
 
 `lean4checker` は多層防御として有用ですが、`.olean` ファイルの構造的な正しさを信頼しています。また、信頼できない Lean のメタコードを実行すると、検証環境自体が侵害されるおそれがあります。リスクの高い証明では、comparator がサンドボックスの外部に証明をエクスポートし、信頼できるチャレンジに対して文を検証したうえで、独立して実装されたチェッカーを通じて再検証できます。実装の多様性により、あるコンパイラー、ランタイム、またはカーネルの欠陥が、同じ誤った結果をあらゆる環境で検証してしまう可能性を低減できます。<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [`String.Pos.Raw.extract` のモデルとランタイムの不一致、および use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [`String.Pos.Raw.extract` のモデルとランタイムの不一致を修正 - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

@@ -168,7 +168,7 @@ Elixir、Mix、Phoenix、および多くのElixirリリースは最終的にErla
 
 ほとんどのファイルベースの手法とは異なり、`-eval`ペイロードには攻撃者が制御するファイルは必要ありません。信頼できるラッパーは、ランタイムの起動前に3つのErlangフラグ変数すべて（Elixirの場合は`ELIXIR_ERL_OPTIONS`も）をクリアする必要があります。パーサーと処理順序を完全に理解していない限り、個々のVMフラグを許可リストに登録しようとしないでください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [PHP設定ファイル](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHPの`auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

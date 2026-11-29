@@ -159,7 +159,7 @@ Scanner は `C:\Windows\LSDeployment` にある Deployment executable を `C$` �
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 - [1] [HTB: Sweep — Lansweeper Scanning、AD ACL、Secret を悪用して DC を掌握する（0xdf）](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame（SSH honeypot）](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

@@ -212,7 +212,7 @@ capsh --print 2>/dev/null | grep -E 'Current:|Bounding'
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [runc のセキュリティ勧告: mount の競合状態を悪用した「masked path」によるコンテナエスケープ (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [ツールリリース – insject: Linux Namespace Injector](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

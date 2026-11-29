@@ -22,7 +22,7 @@
 | 読み取り距離が出ない | バッテリーまたは配線がアンテナの*上に*ある | ケーブルを引き直し、フェライトループの周囲に2 cmのクリアランスを確保する |
 | ブザーが鳴り続ける | スイッチがマイナス側ではなくプラス側に配線されている | キルスイッチを移動し、スピーカーの**マイナス**側の配線を遮断する |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Let’s Clone a Cloner – Part 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

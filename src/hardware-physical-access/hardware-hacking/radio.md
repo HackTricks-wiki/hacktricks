@@ -201,7 +201,7 @@ IQには周波数を示すフィールドがありません（中心からの距
 
 信号が周波数変調されていることと**シンボルレート**を特定した後のビットの取得には、**AMの例と同じ方法**を使えます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [SigDigger - GNU/LinuxおよびmacOS向け無料デジタル信号アナライザー](https://github.com/BatchDrake/SigDigger)
 

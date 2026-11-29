@@ -732,7 +732,7 @@ EOF
 - 公開 skill marketplace は、単なるドキュメントの再利用ではなく、**信頼できないコード実行**と**prompt injection**の場だと想定する。
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Model Context Protocol – はじめに](https://modelcontextprotocol.io/introduction)
 - [2] [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

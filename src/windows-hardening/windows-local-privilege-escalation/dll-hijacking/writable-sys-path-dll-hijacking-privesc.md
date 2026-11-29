@@ -147,7 +147,7 @@ serviceが再起動されると、**DLLがロードされ実行されるはず�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Windows DLL Hijacking（Hopefully）Clarified](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [PersistenceまたはPrivilege EscalationのためにロードされたSuspicious DLL](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

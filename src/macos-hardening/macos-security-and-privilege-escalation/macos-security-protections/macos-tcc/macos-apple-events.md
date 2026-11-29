@@ -28,7 +28,7 @@ Automation grantを送信元と受信先に対応付ける方法については�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Apple Developer Documentation - Apple Event Manager（Apple Eventマネージャ）](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Apple Developer Documentation - App Sandbox Temporary Exception Entitlements（App Sandbox一時例外Entitlements）](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

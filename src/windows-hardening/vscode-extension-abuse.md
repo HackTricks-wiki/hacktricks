@@ -40,7 +40,7 @@ export function deactivate() {}
 
 drop shareへの書き込みアクセス権を持つ攻撃者は、テスト済みのパッケージをアップロードし、それを使用するジョブが実行されるのを待つことができます。Checkpointの例では、復元されたアカウントが持つshareへのアクセス権によって、その書き込みが可能でした。一方、最初に使用した低権限アカウントには、shareの読み取り権限しかありませんでした。この2つの前提条件は区別してください。**Visual Studio**拡張機能については、このVS Codeの手順ではなく、別の[Visual Studio VSIX extension abuse](visual-studio-vsix-extension-abuse.md)の章を参照してください。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - アクティベーションイベント](https://code.visualstudio.com/api/references/activation-events)

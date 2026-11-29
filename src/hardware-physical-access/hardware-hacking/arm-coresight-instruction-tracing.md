@@ -50,7 +50,7 @@ SWO rate は `HCLK / (TPIU_ACPR + 1)` です。HCLK が 16 MHz で `ACPR=3` の�
 
 別のケースとして、ファームウェアが SWO パッドを別のペリフェラルに再マッピングすることがあります。この例では、GPIO の代替機能設定によって PB3 が I2C2 SDA に切り替えられていたため、decoder の設定ではその信号線のトレースを復旧できませんでした。ファームウェア内で該当する GPIO 初期化を見つけ、呼び出し箇所をサイズの合う Thumb NOP（半ワードごとに `0xBF00`）に置き換えるか、コアを halt して SWD 経由でトレースに対応したピン設定に戻します。どちらの方法でも、切り替え先のペリフェラルが無効になる場合があります。また、実行時に設定を戻しても、ファームウェアによって再度上書きされる可能性があります。実行時にピンを戻す場合は、現在の HCLK に合わせて SWO divider を設定してください。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [命令を追う: ETM、ITM、TPIU による ARM のライブトレース](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD ETM/TPIU 設定](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

@@ -129,7 +129,7 @@ Toolを選ぶ前に、次の事項を書き出します。
 | Bitcoin、PayJoin/CoinJoin、Lightning、Monero | [Cryptocurrency Privacy](cryptocurrency-privacy.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments、Zcash、Taler、federated e-cash | [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [EFF Surveillance Self-Defense — セキュリティ計画](https://ssd.eff.org/module/your-security-plan)
 - [2] [US Code, 18 USC §1030 — Computerに関連するfraudおよび関連活動](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

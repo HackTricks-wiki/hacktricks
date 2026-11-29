@@ -556,7 +556,7 @@ sudo plutil -p /var/db/locationd/clients.plist | head -40
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [CVE-2020–9934: macOS Transparency, Consent, and Control (TCC) Frameworkのbypass](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8)
 - [2] [偶発的および意図的なmacOS TCCユーザープライバシー保護のbypass](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)

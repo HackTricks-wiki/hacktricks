@@ -126,7 +126,7 @@ Privacy と audit は両立できます。
 - [ ] 必要な identity、tax、sanctions、source、organizational record が正確に維持されている。
 - [ ] recovery と audit proof を含む、end-to-end の小規模 test が成功している。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

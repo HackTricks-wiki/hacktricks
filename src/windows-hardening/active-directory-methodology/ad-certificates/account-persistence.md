@@ -184,7 +184,7 @@ Administrators は以下を監視し、alert を設定すべきです。
 - `altSecurityIdentities` の変更、および Enrollment Agent と User certificates の issuance/renewal。
 - on-behalf-of request と通常とは異なる renewal pattern に関する CA issuance log。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft Support – KB5014754: Windows domain controller における certificate-based authentication の変更](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [SpecterOps – ADCS ESC14 Abuse Technique](https://specterops.io/blog/2024/02/28/adcs-esc14-abuse-technique/)

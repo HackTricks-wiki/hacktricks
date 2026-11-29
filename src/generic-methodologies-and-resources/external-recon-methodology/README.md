@@ -748,7 +748,7 @@ bug hunterが発見する**脆弱性の大半**は**Webアプリケーション*
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Jason Haddix – Bug Hunterの手法 v4.0: Recon編](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

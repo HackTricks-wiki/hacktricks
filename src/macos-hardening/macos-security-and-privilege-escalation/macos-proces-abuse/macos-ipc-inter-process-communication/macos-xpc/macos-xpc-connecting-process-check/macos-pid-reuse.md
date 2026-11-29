@@ -338,7 +338,7 @@ macOS 26+ の modern low-level listener API では、`xpc_listener_set_peer_requ
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [XPC exploitation を学ぶ - Part 2: PID に No と言おう！](https://wojciechregula.blog/post/learn-xpc-exploitation-part-2-say-no-to-the-pid/)
 - [2] [PID を信頼するな！単純な logic bug の事例とその発見場所 - Samuel Groß (WarCon 2018)](https://saelo.github.io/presentations/warcon18_dont_trust_the_pid.pdf)

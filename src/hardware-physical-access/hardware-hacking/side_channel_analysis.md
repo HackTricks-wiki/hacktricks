@@ -106,7 +106,7 @@ CPAは標準的なベースラインです。leakが非線形である場合や�
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [ChipWhispererドキュメント](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Hertzbleed攻撃論文](https://www.hertzbleed.com/)

@@ -197,7 +197,7 @@ KRB5CCNAME=DC1$@DOMAIN.TLD_krbtgt@DOMAIN.TLD.ccache \
 - DA/Admin のログインを特定のサービスに制限する
 - 特権アカウントに「アカウントは機密性が高く、委任できない」を設定する
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [HTB: Delegate — SYSVOL の認証情報 → Targeted Kerberoast → Unconstrained Delegation → DCSync による DA 権限取得](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

@@ -206,7 +206,7 @@ RC4は旧式のストリーム暗号で、暗号化と復号は同じXOR演算�
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Trail of Bits – 暗号技術における不注意と熟練の技](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - ブロック暗号の動作モードに関する推奨事項](https://csrc.nist.gov/pubs/sp/800/38/a/final)

@@ -1050,7 +1050,7 @@ Check Point によると、ShadowPad の IIS モジュールは、`HttpAddUrl` �
 - [https://github.com/securesocketfunneling/ssf](https://github.com/securesocketfunneling/ssf)
 - [https://github.com/z3APA3A/3proxy](https://github.com/z3APA3A/3proxy)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [影に潜む：QEMU Virtualizationを介したCovert Tunnels](https://trustedsec.com/blog/hiding-in-the-shadows-covert-tunnels-via-qemu-virtualization)
 - [2] [Check Point Research – ToolShell以前：Storm-2603の過去のRansomware Operationsを探る](https://research.checkpoint.com/2025/before-toolshell-exploring-storm-2603s-previous-ransomware-operations/)

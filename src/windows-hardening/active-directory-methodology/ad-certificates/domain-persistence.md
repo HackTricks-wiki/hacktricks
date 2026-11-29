@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 ドメインコントローラーが**Full Enforcement**の場合は、`-sid <victim SID>`を追加するか、SID security extensionを含むテンプレートを使用してください。そうすれば、`altSecurityIdentities`に手を加えずに、更新されたleaf certificateが引き続き強くマッピングされます。CA admin rightsを持つ攻撃者は、自分に証明書を発行する前に`policy\RenewalValidityPeriodUnits`を変更して、更新後の有効期間を延長することもできます。<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Microsoft KB5014754 – Windowsドメインコントローラーにおける証明書ベース認証の変更（適用スケジュールと強力なマッピング）](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – コマンドリファレンスとforge/authの使用方法](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

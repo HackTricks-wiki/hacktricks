@@ -732,7 +732,7 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 
 - [https://www.attify-store.com/products/offensive-iot-exploitation](https://www.attify-store.com/products/offensive-iot-exploitation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Claude で firmware を解析する: シニアレベルのスキルとジュニアレベルの自律性](https://bishopfox.com/blog/cracking-firmware-with-claude-senior-level-skill-junior-level-autonomy)
 - [2] [Firmware セキュリティテストの方法論](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)

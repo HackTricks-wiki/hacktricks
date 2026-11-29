@@ -75,7 +75,7 @@ controlsAllSupply(caller, asset) == true
 - 自身への権限付与に失敗しても ACL は変更されず、その後の特権付き呼び出しも可能にならない。
 - モードの変更によって、認可チェックでどの表現を権威あるものとして扱うかが暗黙に変わらない。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [状態の不整合による不正アクセスの可能性 (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - 古い供給量チェックを修正](https://github.com/provenance-io/provenance/pull/2734)

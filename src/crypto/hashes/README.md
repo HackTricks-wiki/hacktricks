@@ -190,7 +190,7 @@ Python APIと同等のGoおよびRust実装は参考資料として利用でき�
 
 別のアカウントに対して復元した秘密情報を使うには、そのアカウントで露出しているハッシュが**同じ**秘密情報と変換処理で生成されたという証拠に加え、別途利用可能な認証情報またはログイン経路が必要です。root権限で実行されるハッシュ化ヘルパーをoracleとして検討するのは、権限の低いユーザーが実効ポリシーの下でそれを呼び出せる場合に限るべきです。ホストの受動的な列挙で、ヘルパーを呼び出したり、入力を指定したパスワードを送信したりする必要はありません。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [SkullSecurity - ハッシュ長拡張攻撃について知っておくべきこと](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - 鍵付きハッシュメッセージ認証コード](https://csrc.nist.gov/pubs/fips/198-1/final)

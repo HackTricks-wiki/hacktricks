@@ -255,7 +255,7 @@ read-only gadgets の詳細については、次のページも確認してく�
 python-internal-read-gadgets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Python における Prototype Pollution](https://blog.abdulrah33m.com/prototype-pollution-in-python/)
 - [2] [idekCTF 2022 task manager writeup（原文）](https://kdxcxs.github.io/posts/wp/idekctf-2022-task-manager-wp/)

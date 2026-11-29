@@ -69,7 +69,7 @@ sudo ./pcileech patch -sig stickykeys_cmd_win
 
 検証にfirmware menuを信頼しないでください。**System Information (`msinfo32.exe`) → Kernel DMA Protection**を確認し、VBSを個別に検証し、OSが有効なDMARテーブルを受け取ったかを調査し、実際のDMA到達可能性をテストしてください。WindowsがKernel DMA Protectionを報告するのは、プラットフォームとfirmwareが必要なIOMMU構成をサポートしている場合のみです。<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [DMAReaper - pre-boot DMAR overwriteによるKernel DMA Protectionの無効化](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Direct Memory Access攻撃ソフトウェア](https://github.com/ufrisk/pcileech)

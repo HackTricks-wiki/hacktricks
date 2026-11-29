@@ -194,7 +194,7 @@ PoC を再現する際は、公開 source にある次の3つの reliability def
 - user-controlled names を dereference する前に、OM path の depth/length に上限を適用します。過度に長い names を拒否すれば、攻撃者を microsecond window に戻せます。
 - object manager namespace growth（ETW `Microsoft-Windows-Kernel-Object`）を instrument し、`\BaseNamedObjects` 配下にある、数千の components からなる疑わしい chain を検出します。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Project Zero – Windows Exploitation Techniques: Path Lookups による Race Conditions の攻略](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

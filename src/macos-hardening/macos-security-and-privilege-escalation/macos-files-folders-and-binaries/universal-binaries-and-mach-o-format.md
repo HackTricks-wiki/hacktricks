@@ -495,7 +495,7 @@ size -m /bin/ls
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Mach-O のスライスは、思ったほど単純ではない](https://objective-see.org/blog/blog_0x80.html)
 - [2] [dyld_info(1) の man ページ](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

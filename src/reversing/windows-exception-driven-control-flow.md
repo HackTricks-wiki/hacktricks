@@ -68,7 +68,7 @@ popfq
 
 ハンドラーが1ステップだけを必要とする場合は、続行する前に再開コンテキストの `EFlags` で `0x100` をクリアします。また、トリガーとなったアドレスとデバッグ状態を確認して、TFによるステップとハードウェアブレークポイントイベントを区別してください。どちらも `EXCEPTION_SINGLE_STEP` として発生することがあります。<sup>[[8]](#references)[[9]](#references)</sup> WinDbg の `sxe`、`sxd`、`sxi` による first-chance／second-chance の設定については、[WinDbg の例外自動化](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception)を参照してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Check Point Research - Anti-Debug: 例外](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - デバッガーの例外処理](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

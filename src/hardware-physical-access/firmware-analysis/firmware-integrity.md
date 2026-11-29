@@ -134,7 +134,7 @@ MCUコード実行とFlash書き込みアクセスを得た攻撃では、アプ
 - Flashに書き込む前に小さなpayloadをテストする
 - 関数ポインター、文字列、descriptor tableを安全に復元する
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Pwnd Blaster: スピーカーに一切触れずにPCをハッキングする方法](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

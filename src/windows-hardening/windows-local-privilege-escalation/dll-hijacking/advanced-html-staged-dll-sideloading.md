@@ -117,7 +117,7 @@ Rclone は正規のバックアップ業務で広く使われているため、�
 - 正確に一致する `User-Agent` 文字列にのみペイロードを返し、それ以外は正規のニュースサイトや健康情報サイトにリダイレクトする **C2 のリダイレクト**を追跡します。
 - IT 管理下にない場所に出現する **Rclone** バイナリ、新しい `rclone.conf` ファイル、`C:\Users\Public` などのステージングディレクトリからデータを同期するジョブを監視します。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Hamas に関連する Ashen Lepus が、新たな AshTag マルウェアスイートで中東の外交機関を標的に](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [タグの間に隠されたもの：HTML smuggling における回避手法の知見](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

@@ -87,7 +87,7 @@ rootkit は、文書化されたコールバックフレームワークを DKOM 
 4. オブジェクト/レジストリ/プロセス/イメージのコールバック、minifilter インスタンス、および通常の列挙で見つかるドライバーに属さないアドレスを持つフック。
 5. リストベースとスキャンベースによる、プロセス、モジュール、コールバック、ネットワークの各インベントリの差異。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Kaspersky Securelist - HoneyMyte、署名済み Windows カーネル rootkit で CoolClient を強化](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [LocalStranger README](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

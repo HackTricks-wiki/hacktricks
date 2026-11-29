@@ -739,7 +739,7 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [https://github.com/0xZ0F/Z0FCourse_ReverseEngineering](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering)
 - [https://github.com/malrev/ABD](https://github.com/malrev/ABD) (Binary deobfuscation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [MBA obfuscation を CoBRA で簡略化する](https://blog.trailofbits.com/2026/04/03/simplifying-mba-obfuscation-with-cobra/)
 - [2] [Trail of Bits CoBRA リポジトリ](https://github.com/trailofbits/CoBRA)

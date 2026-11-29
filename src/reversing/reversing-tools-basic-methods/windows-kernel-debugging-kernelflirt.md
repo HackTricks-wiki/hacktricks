@@ -141,7 +141,7 @@ ad ntqsi off
 
 これらの操作はプロセスとカーネルの状態を変更します。クラッシュ、古い inline hook、構造体オフセットの誤り、またはパッチの復元が未完了の状態は VM を不安定にする可能性があるため、スナップショットと隔離された test-signing 環境が必須です。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [KernelFlirt リポジトリとメインドキュメント](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt コンソールリファレンス](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

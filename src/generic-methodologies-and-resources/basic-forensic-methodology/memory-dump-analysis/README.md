@@ -32,7 +32,7 @@ Visual Studio がインストールされている場合、このファイルを
 
 **IDA** または **Radare** を使用して **開き**、**詳細に**検査する必要があります。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Volatility Usage](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

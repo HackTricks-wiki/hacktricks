@@ -1689,7 +1689,7 @@ file capabilities を備えた現在の Linux kernel では、**`CAP_SETPCAP`** 
 
 `capset()` system call は、thread 自身の effective、permitted、inheritable set を調整できます。ただし、新しい permitted set に既存の permitted set 外の capability を含めることはできず、inheritable set の更新にも引き続き kernel の制約が適用されます。<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [AttackDefense (Pentester Academy) - Linux capabilities の権限昇格 lab](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Linux の権限昇格](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

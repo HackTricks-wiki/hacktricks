@@ -899,7 +899,7 @@ reasoning blob 自体が暗号化されていても、**metadata**から secret 
 - latency や token 報告の padding / 正規化を検討する。ただし、タイミング防御は不安定でコストもかかる点に留意する。
 - provider は reasoning artifact をアカウント、セッション、モデル、リクエスト、transcript のコンテキストに暗号学的に結び付け、異なるコンテキスト間での再生を拒否するべきです。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 - [1] [AI agent の設定が payload に: 攻撃者が developer agent harness を標的にする手口](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [攻撃者のための prompt injection エンジニアリング: GitHub Copilot の悪用](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Prompt Injection による GitHub Copilot の Remote Code Execution](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

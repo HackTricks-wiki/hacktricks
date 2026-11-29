@@ -183,7 +183,7 @@ bash-4.2$ $ ./e
 bash-4.2$ $ id
 uid=99(nobody) gid=99(nobody) euid=1000(frank)
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [SetUIDの迷宮 - 0xdf](https://0xdf.gitlab.io/2022/05/31/setuid-rabbithole.html#testing-on-jail)
 - [2] [man7.org - setuidのmanページ](https://man7.org/linux/man-pages/man2/setuid.2.html)

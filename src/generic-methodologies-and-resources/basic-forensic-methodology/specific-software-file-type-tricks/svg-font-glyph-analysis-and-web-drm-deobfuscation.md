@@ -276,7 +276,7 @@ curl 'https://read.amazon.com/renderer/render' \
 - 引用された920ページのテストでは、361個の固有 glyph が平均 SSIM 0.9527で100%マッチしました。<sup>[[1]](#references)</sup>
 - 元のレポートでは、再構築されたEPUBは元のものとほぼ見分けがつかないと説明されています。<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [AmazonのKindle Web Obfuscationを逆解析した話 ― アプリがひどかったので (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG ― SVGからPNGへのrenderer](https://cairosvg.org/)

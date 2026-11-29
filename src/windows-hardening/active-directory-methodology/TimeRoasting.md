@@ -42,7 +42,7 @@ netexec smb <dc_fqdn> -u IT-COMPUTER3$ -p 'RecoveredPass' -k
 - 必要に応じて、AD realm用のkrb5.confを生成します: `netexec smb <dc_fqdn> --generate-krb5-file krb5.conf`
 - 認証済みの足がかりを得た後、LDAP/BloodHoundを使用してRIDをprincipalsに対応付けます。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [MS-SNTP: Microsoft Simple Network Time Protocol](https://winprotocoldoc.z19.web.core.windows.net/MS-SNTP/%5bMS-SNTP%5d.pdf)
 - [2] [Secura – Timeroastingホワイトペーパー](https://www.secura.com/uploads/whitepapers/Secura-WP-Timeroasting-v3.pdf)

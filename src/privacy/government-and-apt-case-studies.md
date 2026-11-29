@@ -127,7 +127,7 @@ valid accounts + native tools
 | Infrastructure は shared で短命である | China-nexus ORB | Behavior/topology を cluster 化し、時間経過に伴う role change を追跡する |
 | 複数の弱い separation が組み合わさる | DPRK persona + VPN + crypto + OTC | Identity、device、network、payment、physical evidence を結合する |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Volexity — The Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Moobot router botnet の disruption](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

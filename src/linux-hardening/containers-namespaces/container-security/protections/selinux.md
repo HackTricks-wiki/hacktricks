@@ -186,7 +186,7 @@ grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 オプションの kube-controller-manager `selinux-warning-controller` は、互換性のないラベルを持つボリュームを共有する Pod を検出し、`selinux_warning_controller_selinux_volume_conflict` メトリクスを公開します。アップグレード前、またはボリュームのラベル動作を変更する前に有効化して確認してください。これにより、実際のポリシー競合と通常の CSI またはファイルシステムの障害を区別しやすくなります。<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Podman ドキュメント: --security-opt=option (label=disable)](https://docs.podman.io/en/v4.6.0/markdown/options/security-opt.html)
 - [2] [Kubernetes: Pod またはコンテナの Security Context の設定](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

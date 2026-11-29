@@ -51,7 +51,7 @@ SWD は、Arm の2ピン式パケットベースのデバッグインターフ�
 
 このインターフェースは、データ用の双方向 **SWDIO** とクロック用の **SWCLK** を使用します。多くのデバイスは、共有ピンで SWD と JTAG の切り替えを可能にする **Serial Wire/JTAG Debug Port (SWJ-DP)** を実装しています。<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [IEEE 1149.1 working group — JTAG とバウンダリスキャン](https://sagroups.ieee.org/1149/1/)
 - [2] [JTAGulator のドキュメント](https://github.com/grandideastudio/jtagulator/wiki)

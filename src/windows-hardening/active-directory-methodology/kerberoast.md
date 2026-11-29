@@ -285,7 +285,7 @@ Get-WinEvent -FilterHashtable @{Logname='Security'; ID=4769} -MaxEvents 1000 |
 - ユーザーアカウントから不要なSPNを削除する。<sup>[[7]](#references)</sup>
 - 管理アカウントを使用できない場合は、長くランダムなサービスアカウントパスワード（25文字以上）を使用し、一般的なパスワードを禁止して定期的に監査する。<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [HTB: Breach – NetExec LDAP Kerberoast + hashcatによる実践的なクラック](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

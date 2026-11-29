@@ -124,7 +124,7 @@ attacker-controlled source
 
 A2A agent card、タスクフロー、およびその攻撃対象領域については、[A2A Protocol Security](AI-A2A-Protocol.md)を確認してください。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [2026年版 OWASP Agentic Applications Top 10](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [AIエージェントを攻撃するためのハッカーガイド](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

@@ -259,7 +259,7 @@ build は公式サイトから download するか、公開されている source
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Cheat Engine 7.5 リリースノート](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [remote targets 用 frida-ceserver bridge](https://github.com/gmh5225/frida-ceserver)

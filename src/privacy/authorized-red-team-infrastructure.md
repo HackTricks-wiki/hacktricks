@@ -139,7 +139,7 @@ Anti-forensics、log destruction、compromised relays、false subscriber identit
 - [ ] Provider abuse casesをクローズし、clientに最終的なsource indicatorsを提供する。
 - [ ] 2人目のoperatorが、稼働中のinfrastructureが残っていないことを確認する。
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [NIST CSRC — Rules of Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — 情報セキュリティテストおよび評価のTechnical Guide](https://csrc.nist.gov/pubs/sp/800/115/final)
