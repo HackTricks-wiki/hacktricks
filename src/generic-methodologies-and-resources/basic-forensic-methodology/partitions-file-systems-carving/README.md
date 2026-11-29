@@ -48,7 +48,7 @@ W **bajtach od 440 do 443** MBR znajduje się **sygnatura dysku Windows** (jeśl
 
 Aby sprawdzić partycję w obrazie całego dysku z MBR, najpierw ustal jej początkowy LBA i rozmiar sektora logicznego. `mount` przyjmuje **przesunięcie w bajtach**, a nie LBA; poniższy przykład jest poprawny tylko dla obrazu z sektorami o rozmiarze 512 bajtów, którego partycja zaczyna się od LBA 63. W przypadku niezaufanych obrazów lub systemów plików z dziennikiem użyj zamiast tego odizolowanej procedury tylko do odczytu opisanej w [Image Acquisition & Mount](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Partycje - MBR (główny rekord rozruchowy): Aby zamontować MBR w systemie Linux, najpierw trzeba ustalić przesunięcie początkowe (można użyć fdisk i polecenia p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Partycje - MBR (główny rekord rozruchowy): Aby zamontować MBR w systemie Linux, najpierw trzeba ustalić przesunięcie początkowe (można użyć fdisk i polecenia p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -82,7 +82,7 @@ GUID Partition Table (GPT) przechowuje unikalny GUID dla każdej partycji oraz u
 
 [Z Wikipedii](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-W systemach operacyjnych obsługujących **rozruch oparty na GPT za pośrednictwem** usług **BIOS**, a nie EFI, pierwszy sektor może nadal służyć do przechowywania kodu pierwszego etapu **bootloadera**, ale **zmodyfikowanego** tak, aby rozpoznawał **partycje** **GPT**. Bootloader w MBR nie może zakładać, że rozmiar sektora wynosi 512 bajtów.
+W systemach operacyjnych obsługujących **rozruch oparty na GPT za pośrednictwem usług BIOS**, a nie EFI, pierwszy sektor może nadal służyć do przechowywania kodu pierwszego etapu **bootloadera**, ale **zmodyfikowanego** tak, aby rozpoznawał **partycje** **GPT**. Bootloader w MBR nie może zakładać, że rozmiar sektora wynosi 512 bajtów.
 
 **Nagłówek tablicy partycji (LBA 1)**
 
