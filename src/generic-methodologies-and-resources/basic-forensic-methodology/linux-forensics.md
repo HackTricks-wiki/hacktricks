@@ -1,10 +1,10 @@
-# Analiza kryminalistyczna systemu Linux
+# <span class="translation-source-anchor" id="linux-forensics"></span>Analiza kryminalistyczna systemu Linux
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Wstępne zbieranie informacji
+## <span class="translation-source-anchor" id="initial-information-gathering"></span>Wstępne zbieranie informacji
 
-### Podstawowe informacje
+### <span class="translation-source-anchor" id="basic-information"></span>Podstawowe informacje
 
 Przede wszystkim zaleca się posiadanie **USB** z **dobrze znanymi plikami binarnymi i bibliotekami** (możesz po prostu pobrać ubuntu i skopiować na nie foldery _/bin_, _/sbin_, _/lib,_ oraz _/lib64_), następnie zamontować USB i zmodyfikować zmienne środowiskowe, aby używać tych plików binarnych:
 ```bash
@@ -29,7 +29,7 @@ cat /etc/passwd #Unexpected data?
 cat /etc/shadow #Unexpected data?
 find /directory -type f -mtime -1 -print #Find modified files during the last minute in the directory
 ```
-#### Podejrzane informacje
+#### <span class="translation-source-anchor" id="suspicious-information"></span>Podejrzane informacje
 
 Podczas uzyskiwania podstawowych informacji należy sprawdzać nietypowe rzeczy, takie jak:
 
@@ -37,7 +37,7 @@ Podczas uzyskiwania podstawowych informacji należy sprawdzać nietypowe rzeczy,
 - Sprawdź **zarejestrowane logowania** użytkowników bez powłoki w `/etc/passwd`
 - Sprawdź, czy w `/etc/shadow` znajdują się **hasła w postaci hashy** użytkowników bez powłoki
 
-### Zrzut pamięci
+### <span class="translation-source-anchor" id="memory-dump"></span>Zrzut pamięci
 
 Aby uzyskać zawartość pamięci uruchomionego systemu, zaleca się użycie [**LiME**](https://github.com/504ensicsLabs/LiME).\
 Aby go **skompilować**, należy użyć **tego samego kernela**, którego używa maszyna ofiary.
@@ -59,14 +59,14 @@ LiME obsługuje 3 **formaty**:
 
 LiME może być również używany do **wysyłania dump przez sieć** zamiast przechowywania go w systemie, na przykład za pomocą: `path=tcp:4444`
 
-### Obrazowanie dysku
+### <span class="translation-source-anchor" id="disk-imaging"></span>Obrazowanie dysku
 
-#### Wyłączanie systemu
+#### <span class="translation-source-anchor" id="shutting-down"></span>Wyłączanie systemu
 
 Przede wszystkim należy **wyłączyć system**. Nie zawsze jest to możliwe, ponieważ czasami system będzie serwerem produkcyjnym, którego firma nie może sobie pozwolić wyłączyć.\
 Istnieją **2 sposoby** wyłączenia systemu: **normalne wyłączenie** oraz wyłączenie przez **„wyciągnięcie wtyczki”**. Pierwszy sposób pozwoli **procesom zakończyć działanie w zwykły sposób**, a **systemowi plików** zostać **zsynchronizowanym**, ale umożliwi również potencjalnemu **malware** **zniszczenie dowodów**. Podejście polegające na **„wyciągnięciu wtyczki”** może spowodować **pewną utratę informacji** (nie zostanie utracona znaczna część informacji, ponieważ wcześniej wykonaliśmy obraz pamięci), a **malware nie będzie mieć żadnej możliwości**, aby cokolwiek z tym zrobić. Dlatego jeśli **podejrzewasz**, że może występować **malware**, po prostu wykonaj w systemie **`sync`** **command**, a następnie wyciągnij wtyczkę.
 
-#### Wykonywanie obrazu dysku
+#### <span class="translation-source-anchor" id="taking-an-image-of-the-disk"></span>Wykonywanie obrazu dysku
 
 Należy pamiętać, że **przed podłączeniem komputera do czegokolwiek związanego ze sprawą** trzeba upewnić się, że zostanie on **zamontowany tylko do odczytu**, aby uniknąć modyfikowania jakichkolwiek informacji.
 ```bash
@@ -77,7 +77,7 @@ dd if=<subject device> of=<image file> bs=512
 dcfldd if=<subject device> of=<image file> bs=512 hash=<algorithm> hashwindow=<chunk size> hashlog=<hash file>
 dcfldd if=/dev/sdc of=/media/usb/pc.image hash=sha256 hashwindow=1M hashlog=/media/usb/pc.hashes
 ```
-### Wstępna analiza obrazu dysku
+### <span class="translation-source-anchor" id="disk-image-pre-analysis"></span>Wstępna analiza obrazu dysku
 
 Tworzenie obrazu dysku bez dodatkowych danych.
 ```bash
@@ -91,12 +91,12 @@ raw
 #You can list supported types with
 img_stat -i list
 Supported image format types:
-raw (Single or split raw file (dd))
-aff (Advanced Forensic Format)
-afd (AFF Multiple File)
-afm (AFF with external metadata)
-afflib (All AFFLIB image formats (including beta ones))
-ewf (Expert Witness Format (EnCase))
+        raw (Single or split raw file (dd))
+        aff (Advanced Forensic Format)
+        afd (AFF Multiple File)
+        afm (AFF with external metadata)
+        afflib (All AFFLIB image formats (including beta ones))
+        ewf (Expert Witness Format (EnCase))
 
 #Data of the image
 fsstat -i raw -f ext4 disk.img
@@ -132,16 +132,16 @@ r/r 16: secret.txt
 icat -i raw -f ext4 disk.img 16
 ThisisTheMasterSecret
 ```
-## Wyszukiwanie znanego Malware
+## <span class="translation-source-anchor" id="search-for-known-malware"></span>Wyszukiwanie znanego Malware
 
-### Zmodyfikowane pliki systemowe
+### <span class="translation-source-anchor" id="modified-system-files"></span>Zmodyfikowane pliki systemowe
 
 Linux oferuje narzędzia do sprawdzania integralności komponentów systemu, co ma kluczowe znaczenie przy wykrywaniu potencjalnie problematycznych plików.<sup>[[1]](#references)</sup>
 
 - **Systemy oparte na RedHat**: użyj `rpm -Va` do kompleksowego sprawdzenia.
 - **Systemy oparte na Debianie**: użyj `dpkg --verify` do wstępnej weryfikacji, a następnie `debsums | grep -v "OK$"` (po zainstalowaniu `debsums` za pomocą `apt-get install debsums`), aby zidentyfikować wszelkie problemy.
 
-### Detektory Malware/Rootkitów
+### <span class="translation-source-anchor" id="malwarerootkit-detectors"></span>Detektory Malware/Rootkitów
 
 Przeczytaj poniższą stronę, aby dowiedzieć się więcej o narzędziach, które mogą być przydatne do wykrywania Malware:
 
@@ -150,7 +150,7 @@ Przeczytaj poniższą stronę, aby dowiedzieć się więcej o narzędziach, któ
 malware-analysis.md
 {{#endref}}
 
-## Wyszukiwanie zainstalowanych programów
+## <span class="translation-source-anchor" id="search-installed-programs"></span>Wyszukiwanie zainstalowanych programów
 
 Aby skutecznie wyszukiwać zainstalowane programy zarówno w systemach Debian, jak i RedHat, rozważ wykorzystanie logów systemowych i baz danych wraz z ręcznym sprawdzaniem typowych katalogów.<sup>[[1]](#references)</sup>
 
@@ -173,22 +173,22 @@ find /sbin/ –exec rpm -qf {} \; | grep "is not"
 # Find exacuable files
 find / -type f -executable | grep <something>
 ```
-## Odzyskiwanie usuniętych uruchomionych plików binarnych
+## <span class="translation-source-anchor" id="recover-deleted-running-binaries"></span>Odzyskiwanie usuniętych uruchomionych plików binarnych
 
-Wyobraź sobie proces uruchomiony z `/tmp/exec`, a następnie usunięty. Można go wyodrębnić.
+Wyobraź sobie proces uruchomiony z /tmp/exec, a następnie usunięty. Można go wyodrębnić.
 ```bash
 cd /proc/3746/ #PID with the exec file deleted
 head -1 maps #Get address of the file. It was 08048000-08049000
 dd if=mem bs=1 skip=08048000 count=1000 of=/tmp/exec2 #Recorver it
 ```
-## Wstępna analiza śladów Syscall za pomocą SQLite i FTS5
+## <span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>Wstępna analiza śladów Syscall za pomocą SQLite i FTS5
 
 Gdy proces nadal działa lub można go ponownie uruchomić w laboratorium, **`strace`** może dostarczyć szybkiego śladu behawioralnego bez konieczności używania modułów kernela ani pełnej telemetrii EDR. W przypadku dużych śladów unikaj bezpośredniego odczytywania surowego logu lub wklejania go do LLM: przechowuj go w bazie danych **SQLite** i odpy­tuj tylko o minimalny wymagany podzbiór danych.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
 
 > [!WARNING]
 > Podłączenie `strace` zmienia czas wykonywania procesu i może wpływać na race conditions lub inne delikatne błędy. Jeśli to możliwe, preferuj odtwarzanie problemu na kopii/systemie laboratoryjnym.
 
-### Przechwytywanie
+### <span class="translation-source-anchor" id="capture"></span>Przechwytywanie
 
 Dla nowego procesu:
 ```bash
@@ -205,30 +205,30 @@ Przydatne opcje:
 - `-yy`: rozwiązywanie deskryptorów plików do powiązanych ścieżek/gniazd, gdy jest to możliwe
 - `-s 4096`: zapobieganie obcinaniu długich ścieżek i argumentów buforów
 
-### Normalizacja
+### <span class="translation-source-anchor" id="normalize"></span>Normalizacja
 
 Praktyczny schemat to jeden wiersz na każde wywołanie systemowe i jeden wiersz na każdy argument:
 ```sql
 CREATE TABLE syscalls (
-id        INTEGER PRIMARY KEY,
-pid       INTEGER NOT NULL,
-timestamp REAL    NOT NULL,
-name      TEXT    NOT NULL,
-ret_val   INTEGER,
-errno     TEXT
+    id        INTEGER PRIMARY KEY,
+    pid       INTEGER NOT NULL,
+    timestamp REAL    NOT NULL,
+    name      TEXT    NOT NULL,
+    ret_val   INTEGER,
+    errno     TEXT
 );
 
 CREATE TABLE syscall_args (
-id         INTEGER PRIMARY KEY,
-syscall_id INTEGER NOT NULL REFERENCES syscalls(id),
-position   INTEGER NOT NULL,
-raw        TEXT    NOT NULL,
-type       INTEGER NOT NULL
+    id         INTEGER PRIMARY KEY,
+    syscall_id INTEGER NOT NULL REFERENCES syscalls(id),
+    position   INTEGER NOT NULL,
+    raw        TEXT    NOT NULL,
+    type       INTEGER NOT NULL
 );
 ```
 Pozwala to uniknąć prób spłaszczania heterogenicznych wierszy syscalli do jednej szerokiej tabeli i zapewnia przewidywalne joiny podczas triage.
 
-### Indeksowanie argumentów zawierających dużo tekstu za pomocą FTS5
+### <span class="translation-source-anchor" id="index-text-heavy-arguments-with-fts5"></span>Indeksowanie argumentów zawierających dużo tekstu za pomocą FTS5
 
 Naiwne wyszukiwanie ścieżek za pomocą `LIKE "%...%"` staje się bardzo wolne w przypadku dużych śladów. Utwórz indeks FTS5 dla tekstu argumentów i wyszukuj za jego pomocą:
 ```sql
@@ -245,17 +245,17 @@ FROM syscall_args_fts f
 JOIN syscall_args a ON a.id = f.rowid
 JOIN syscalls s ON s.id = a.syscall_id
 WHERE syscall_args_fts MATCH 'tmp'
-AND s.name IN ('openat', 'stat', 'lstat', 'rename', 'unlink', 'execve')
+  AND s.name IN ('openat', 'stat', 'lstat', 'rename', 'unlink', 'execve')
 ORDER BY s.timestamp;
 ```
-### Dochodzenia o wysokiej wartości sygnału
+### <span class="translation-source-anchor" id="high-signal-investigations"></span>Dochodzenia o wysokiej wartości sygnału
 
 - **PATH hijacking / fake sudo**: wyszukuj operacje zapisu oraz `chmod`/`rename` w `~/.local/bin/`, a następnie koreluj je z późniejszymi wywołaniami `execve` dla nazw wyglądających na uprzywilejowane, takich jak `sudo`.
 - **TOCTOU na plikach tymczasowych**: śledź tę samą ścieżkę `/tmp/...` w wywołaniach `stat`, `access`, `openat`, `rename`, `unlink`, `link`, `symlink` i `execve`, aby zidentyfikować luki między sprawdzeniem a użyciem.
 - **Przyczyna awarii**: koreluj `mmap` pliku z zapisem lub obcięciem tego samego inode/tej samej ścieżki przez inny proces, a następnie przeanalizuj sekwencję sygnału/wyjścia pod kątem `SIGBUS`.
 - **Odzyskiwanie celu sieciowego**: filtruj argumenty związane z `connect`, `sendto`, `sendmsg`, `recvfrom` i socketami, aby wyodrębnić adresy IP peerów oraz porty.
 
-### Analiza śladów wspomagana przez LLM
+### <span class="translation-source-anchor" id="llm-assisted-trace-analysis"></span>Analiza śladów wspomagana przez LLM
 
 Jeśli chcesz użyć LLM do pomocy, udostępnij uchwyt SQLite **tylko do odczytu** i przekaż mu pełny schemat. Pozwól mu wykonywać surowe zapytania SQL zamiast opakowywać bazę za pomocą wąskich funkcji pomocniczych. Zwykle lepiej sprawdza się to w przypadku joinów, korelacji czasowej i wyszukiwań FTS.
 
@@ -265,13 +265,13 @@ Praktyczne zasady:
 - Przekaż modelowi przykłady poprawnych zapytań `JOIN` i `FTS5 MATCH`.
 - **Nie** wklejaj do promptu surowych logów `strace` o rozmiarze wielu GB.
 - Zadawaj konkretne pytania, takie jak:
-- „Wymień trwałe pliki zapisane przez ten program”.
-- „Czy utworzył lub zastąpił pliki wykonywalne w kontrolowanych przez użytkownika katalogach PATH?”
-- „Wyjaśnij, dlaczego ten ślad kończy się błędem SIGBUS”.
+  - „Wymień trwałe pliki zapisane przez ten program”.
+  - „Czy utworzył lub zastąpił pliki wykonywalne w kontrolowanych przez użytkownika katalogach PATH?”
+  - „Wyjaśnij, dlaczego ten ślad kończy się błędem SIGBUS”.
 
-## Sprawdzanie lokalizacji autostartu
+## <span class="translation-source-anchor" id="inspect-autostart-locations"></span>Sprawdzanie lokalizacji autostartu
 
-### Zadania zaplanowane
+### <span class="translation-source-anchor" id="scheduled-tasks"></span>Zadania zaplanowane
 ```bash
 cat /var/spool/cron/crontabs/*  \
 /var/spool/cron/atjobs \
@@ -285,7 +285,7 @@ cat /var/spool/cron/crontabs/*  \
 #MacOS
 ls -l /usr/lib/cron/tabs/ /Library/LaunchAgents/ /Library/LaunchDaemons/ ~/Library/LaunchAgents/
 ```
-#### Hunt: Nadużycie Cron/Anacron za pośrednictwem 0anacron i podejrzanych stubów
+#### <span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>Hunt: Nadużycie Cron/Anacron za pośrednictwem 0anacron i podejrzanych stubów
 Atakujący często edytują stub 0anacron obecny w każdym katalogu /etc/cron.*/, aby zapewnić okresowe wykonywanie.<sup>[[4]](#references)</sup>
 ```bash
 # List 0anacron files and their timestamps/sizes
@@ -294,7 +294,7 @@ for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron
 # Look for obvious execution of shells or downloaders embedded in cron stubs
 grep -R --line-number -E 'curl|wget|/bin/sh|python|bash -c' /etc/cron.*/* 2>/dev/null
 ```
-#### Wyszukiwanie: wycofanie hardeningu SSH i backdoorowe shelle
+#### <span class="translation-source-anchor" id="hunt-ssh-hardening-rollback-and-backdoor-shells"></span>Wyszukiwanie: wycofanie hardeningu SSH i backdoorowe shelle
 Zmiany w sshd_config i powłokach kont systemowych są częstą techniką post-exploitation służącą do utrzymania dostępu.<sup>[[4]](#references)</sup>
 ```bash
 # Root login enablement (flag "yes" or lax values)
@@ -303,15 +303,15 @@ grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
 # System accounts with interactive shells (e.g., games → /bin/sh)
 awk -F: '($7 ~ /bin\/(sh|bash|zsh)/ && $1 ~ /^(games|lp|sync|shutdown|halt|mail|operator)$/) {print}' /etc/passwd
 ```
-#### Wyszukiwanie: znaczniki Cloud C2 (Dropbox/Cloudflare Tunnel)
+#### <span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>Wyszukiwanie: znaczniki Cloud C2 (Dropbox/Cloudflare Tunnel)
 - Sygnały Dropbox API zazwyczaj używają api.dropboxapi.com lub content.dropboxapi.com przez HTTPS z tokenami Authorization: Bearer.
-- Wyszukuj w proxy/Zeek/NetFlow nieoczekiwany ruch wychodzący z serwerów do Dropbox.
+  - Wyszukuj w proxy/Zeek/NetFlow nieoczekiwany ruch wychodzący z serwerów do Dropbox.
 - Cloudflare Tunnel (`cloudflared`) zapewnia zapasowy C2 przez wychodzący port 443.<sup>[[4]](#references)</sup>
 ```bash
 ps aux | grep -E '[c]loudflared|trycloudflare'
 systemctl list-units | grep -i cloudflared
 ```
-### Usługi
+### <span class="translation-source-anchor" id="services"></span>Usługi
 
 Ścieżki, w których malware może zostać zainstalowane jako usługa:
 
@@ -325,7 +325,7 @@ systemctl list-units | grep -i cloudflared
 - **\~/.config/autostart/**: Dla automatycznie uruchamianych aplikacji użytkownika, może być miejscem ukrycia malware ukierunkowanego na użytkowników.
 - **/lib/systemd/system/**: Domyślne pliki jednostek dla całego systemu, dostarczane przez zainstalowane pakiety.
 
-#### Poszukiwanie: systemd timers i transient units
+#### <span class="translation-source-anchor" id="hunt-systemd-timers-and-transient-units"></span>Poszukiwanie: systemd timers i transient units
 
 Persistence w systemd nie ogranicza się do plików `.service`. Zbadaj jednostki `.timer`, jednostki na poziomie użytkownika oraz **transient units** tworzone w czasie działania.
 ```bash
@@ -347,7 +347,7 @@ journalctl _SYSTEMD_UNIT=<name>.service
 ```
 Jednostki tymczasowe łatwo przeoczyć, ponieważ `/run/systemd/transient/` jest **nietrwały**. Jeśli zbierasz obraz działającego systemu, skopiuj go przed zamknięciem systemu.
 
-### Moduły jądra
+### <span class="translation-source-anchor" id="kernel-modules"></span>Moduły jądra
 
 Moduły jądra Linux, często wykorzystywane przez malware jako komponenty rootkitów, są ładowane podczas uruchamiania systemu. Kluczowe katalogi i pliki związane z tymi modułami obejmują:
 
@@ -355,7 +355,7 @@ Moduły jądra Linux, często wykorzystywane przez malware jako komponenty rootk
 - **/etc/modprobe.d**: Zawiera pliki konfiguracyjne służące do kontrolowania ładowania modułów.
 - **/etc/modprobe** oraz **/etc/modprobe.conf**: Pliki zawierające globalne ustawienia modułów.
 
-### Inne lokalizacje autostartu
+### <span class="translation-source-anchor" id="other-autostart-locations"></span>Inne lokalizacje autostartu
 
 Linux korzysta z różnych plików do automatycznego uruchamiania programów po zalogowaniu użytkownika, które mogą zawierać malware:
 
@@ -363,13 +363,13 @@ Linux korzysta z różnych plików do automatycznego uruchamiania programów po 
 - **\~/.bashrc**, **\~/.bash_profile**, **\~/.profile** oraz **\~/.config/autostart**: Pliki użytkownika uruchamiane podczas jego logowania.
 - **/etc/rc.local**: Uruchamiany po starcie wszystkich usług systemowych, oznaczając koniec przejścia do środowiska wieloużytkownikowego.
 
-## Analiza logów
+## <span class="translation-source-anchor" id="examine-logs"></span>Analiza logów
 
 Systemy Linux śledzą aktywność użytkowników i zdarzenia systemowe za pomocą różnych plików logów. Logi te mają kluczowe znaczenie przy wykrywaniu nieautoryzowanego dostępu, infekcji malware i innych incydentów bezpieczeństwa.<sup>[[2]](#references)</sup> Najważniejsze pliki logów obejmują:
 
 - **/var/log/syslog** (Debian) lub **/var/log/messages** (RedHat): Rejestrują komunikaty i aktywność całego systemu.
 - **/var/log/auth.log** (Debian) lub **/var/log/secure** (RedHat): Rejestrują próby uwierzytelnienia oraz udane i nieudane logowania.
-- Użyj `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log`, aby odfiltrować istotne zdarzenia uwierzytelniania.
+  - Użyj `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log`, aby odfiltrować istotne zdarzenia uwierzytelniania.
 - **/var/log/boot.log**: Zawiera komunikaty uruchamiania systemu.
 - **/var/log/maillog** lub **/var/log/mail.log**: Rejestrują aktywność serwera pocztowego i są przydatne do śledzenia usług związanych z pocztą elektroniczną.
 - **/var/log/kern.log**: Przechowuje komunikaty jądra, w tym błędy i ostrzeżenia.
@@ -386,7 +386,7 @@ Systemy Linux śledzą aktywność użytkowników i zdarzenia systemowe za pomoc
 > [!TIP]
 > Logi systemowe Linux i podsystemy audytu mogą zostać wyłączone lub usunięte podczas włamania albo incydentu związanego z malware. Ponieważ logi systemów Linux zazwyczaj zawierają jedne z najbardziej użytecznych informacji o złośliwej aktywności, intruzi rutynowo je usuwają. Dlatego podczas analizowania dostępnych plików logów należy szukać luk lub wpisów znajdujących się poza kolejnością, co może wskazywać na ich usunięcie albo manipulację.
 
-### Wstępna analiza Journald (`journalctl`)
+### <span class="translation-source-anchor" id="journald-triage-journalctl"></span>Wstępna analiza Journald (`journalctl`)
 
 Na współczesnych hostach Linux **systemd journal** jest zwykle najcenniejszym źródłem informacji o **wykonywaniu usług**, **zdarzeniach uwierzytelniania**, **operacjach na pakietach** oraz **komunikatach jądra i przestrzeni użytkownika**. Podczas reakcji na żywo spróbuj zachować zarówno **trwały** journal (`/var/log/journal/`), jak i **uruchomieniowy** journal (`/run/log/journal/`), ponieważ krótkotrwała aktywność atakującego może istnieć wyłącznie w tym drugim.<sup>[[5]](#references)</sup>
 ```bash
@@ -410,7 +410,7 @@ journalctl _EXE=/usr/sbin/useradd
 ```
 Przydatne pola journal do wstępnej analizy obejmują `_SYSTEMD_UNIT`, `_EXE`, `_COMM`, `_CMDLINE`, `_UID`, `_GID`, `_PID`, `_BOOT_ID` oraz `MESSAGE`. Jeśli journald skonfigurowano bez trwałego przechowywania danych, należy oczekiwać, że w `/run/log/journal/` będą dostępne tylko najnowsze dane.
 
-### Wstępna analiza frameworka audytowego (`auditd`)
+### <span class="translation-source-anchor" id="audit-framework-triage-auditd"></span>Wstępna analiza frameworka audytowego (`auditd`)
 
 Jeśli `auditd` jest włączony, należy preferować go zawsze, gdy potrzebne jest **ustalenie procesu odpowiedzialnego** za zmiany plików, wykonywanie poleceń, aktywność logowania lub instalację pakietów.<sup>[[6]](#references)</sup>
 ```bash
@@ -461,18 +461,18 @@ Niektóre aplikacje również generują własne logi:
 - **Less**: Przeanalizuj _\~/.lesshst_ pod kątem historii użycia, w tym przeglądanych plików i wykonywanych poleceń.
 - **Git**: Przeanalizuj _\~/.gitconfig_ i _.git/logs_ projektu pod kątem zmian w repozytoriach.
 
-### Logi USB
+### <span class="translation-source-anchor" id="usb-logs"></span>Logi USB
 
 [**usbrip**](https://github.com/snovvcrash/usbrip) to niewielkie oprogramowanie napisane w czystym Python 3, które analizuje pliki logów Linux (`/var/log/syslog*` lub `/var/log/messages*`, zależnie od dystrybucji) w celu tworzenia tabel historii zdarzeń USB.
 
 Warto **wiedzieć, jakie urządzenia USB były używane**, a jeszcze bardziej przydatne jest posiadanie autoryzowanej listy urządzeń USB, aby wykrywać „zdarzenia naruszeń” (użycie urządzeń USB, których nie ma na tej liście).
 
-### Instalacja
+### <span class="translation-source-anchor" id="installation"></span>Instalacja
 ```bash
 pip3 install usbrip
 usbrip ids download #Download USB ID database
 ```
-### Przykłady
+### <span class="translation-source-anchor" id="examples"></span>Przykłady
 ```bash
 usbrip events history #Get USB history of your curent linux machine
 usbrip events history --pid 0002 --vid 0e0f --user kali #Search by pid OR vid OR user
@@ -482,15 +482,15 @@ usbrip ids search --pid 0002 --vid 0e0f #Search for pid AND vid
 ```
 Więcej przykładów i informacji znajdziesz na githubie: [https://github.com/snovvcrash/usbrip](https://github.com/snovvcrash/usbrip)
 
-## Przegląd kont użytkowników i aktywności logowania
+## <span class="translation-source-anchor" id="review-user-accounts-and-logon-activities"></span>Przegląd kont użytkowników i aktywności logowania
 
 Przeanalizuj pliki _**/etc/passwd**_, _**/etc/shadow**_ oraz **security logs** pod kątem nietypowych nazw lub kont utworzonych i lub używanych w niewielkim odstępie czasu od znanych nieautoryzowanych zdarzeń. Sprawdź również możliwe ataki brute-force na sudo.\
 Ponadto sprawdź pliki takie jak _**/etc/sudoers**_ i _**/etc/groups**_ pod kątem nieoczekiwanych uprawnień przyznanych użytkownikom.\
 Na koniec poszukaj kont **bez haseł** lub z hasłami **łatwymi do odgadnięcia**.<sup>[[1]](#references)</sup>
 
-## Analiza systemu plików
+## <span class="translation-source-anchor" id="examine-file-system"></span>Analiza systemu plików
 
-### Analiza struktur systemu plików podczas badania malware
+### <span class="translation-source-anchor" id="analyzing-file-system-structures-in-malware-investigation"></span>Analiza struktur systemu plików podczas badania malware
 
 Podczas badania incydentów związanych z malware struktura systemu plików jest kluczowym źródłem informacji, ujawniającym zarówno sekwencję zdarzeń, jak i zawartość malware. Autorzy malware opracowują jednak techniki utrudniające tę analizę, takie jak modyfikowanie znaczników czasu plików lub unikanie systemu plików do przechowywania danych.<sup>[[1]](#references)</sup>
 
@@ -512,9 +512,9 @@ ls -laR --sort=time /bin```
 ls -lai /bin | sort -n```
 ````
 > [!TIP]
-> Należy pamiętać, że **atakujący** może **zmienić** **czas**, aby **pliki wyglądały** na **wiarygodne**, ale nie może zmodyfikować **inode**. Jeśli zauważysz, że **plik** wskazuje, iż został utworzony i zmodyfikowany w **tym samym czasie** co pozostałe pliki w tym samym folderze, ale jego **inode** jest **niespodziewanie większy**, oznacza to, że **znaczniki czasu tego pliku zostały zmodyfikowane**.
+> Należy pamiętać, że **atakujący** może **zmienić** **czas**, aby **pliki wyglądały** na **wiarygodne**, ale **nie może** zmodyfikować **inode**. Jeśli zauważysz, że **plik** wskazuje, iż został utworzony i zmodyfikowany w **tym samym czasie** co pozostałe pliki w tym samym folderze, ale jego **inode** jest **niespodziewanie większy**, oznacza to, że **znaczniki czasu tego pliku zostały zmodyfikowane**.
 
-### Szybki triage skoncentrowany na inode
+### <span class="translation-source-anchor" id="inode-focused-quick-triage"></span>Szybki triage skoncentrowany na inode
 
 Jeśli podejrzewasz anti-forensics, na wczesnym etapie wykonaj następujące kontrole skoncentrowane na inode:
 ```bash
@@ -537,9 +537,9 @@ Przydatne pola:
 - **dtime**: znacznik czasu usunięcia ustawiany po odlinkowaniu inode.
 - **ctime/mtime**: pomagają skorelować zmiany metadanych/zawartości z osią czasu incydentu.
 
-### Capabilities, xattrs, and preload-based userland rootkits
+### <span class="translation-source-anchor" id="capabilities-xattrs-and-preload-based-userland-rootkits"></span>Capabilities, xattrs i rootkity w przestrzeni użytkownika oparte na wstępnym ładowaniu bibliotek
 
-Współczesna persystencja w systemie Linux często unika oczywistych plików binarnych **setuid**, a zamiast tego wykorzystuje **file capabilities**, **extended attributes** oraz dynamiczny loader.
+Współczesna persystencja w systemie Linux często unika oczywistych plików binarnych `setuid`, a zamiast tego wykorzystuje **file capabilities**, **extended attributes** oraz dynamiczny loader.
 ```bash
 # Enumerate file capabilities (think cap_setuid, cap_sys_admin, cap_dac_override)
 getcap -r / 2>/dev/null
@@ -557,9 +557,9 @@ ldd /bin/ls
 ```
 Zwróć szczególną uwagę na biblioteki wskazywane ze **ścieżek z prawem zapisu**, takich jak `/tmp`, `/dev/shm`, `/var/tmp` lub nietypowe lokalizacje w `/usr/local/lib`. Sprawdź również pliki binarne posiadające capabilities, które znajdują się poza zakresem własności standardowych pakietów, i zestaw je z wynikami weryfikacji pakietów (`rpm -Va`, `dpkg --verify`, `debsums`).
 
-## Porównywanie plików z różnych wersji systemu plików
+## <span class="translation-source-anchor" id="compare-files-of-different-filesystem-versions"></span>Porównywanie plików z różnych wersji systemu plików
 
-### Podsumowanie porównywania wersji systemu plików
+### <span class="translation-source-anchor" id="filesystem-version-comparison-summary"></span>Podsumowanie porównywania wersji systemu plików
 
 Aby porównać wersje systemu plików i wskazać zmiany, używamy uproszczonych poleceń `git diff`:<sup>[[3]](#references)</sup>
 
@@ -576,15 +576,15 @@ git diff --no-index --diff-filter=M path/to/old_version/ path/to/new_version/ | 
 git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 ```
 - **Opcje filtrowania** (`--diff-filter`) pomagają zawęzić wyniki do określonych zmian, takich jak dodane (`A`), usunięte (`D`) lub zmodyfikowane (`M`) pliki.
-- `A`: Dodane pliki
-- `C`: Skopiowane pliki
-- `D`: Usunięte pliki
-- `M`: Zmodyfikowane pliki
-- `R`: Zmieniono nazwy plików
-- `T`: Zmiany typu (np. plik na symlink)
-- `U`: Niezmergowane pliki
-- `X`: Nieznane pliki
-- `B`: Uszkodzone pliki
+  - `A`: Dodane pliki
+  - `C`: Skopiowane pliki
+  - `D`: Usunięte pliki
+  - `M`: Zmodyfikowane pliki
+  - `R`: Zmieniono nazwy plików
+  - `T`: Zmiany typu (np. plik na symlink)
+  - `U`: Niezmergowane pliki
+  - `X`: Nieznane pliki
+  - `B`: Uszkodzone pliki
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
