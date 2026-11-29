@@ -70,7 +70,7 @@ Class methods hufafanuliwa kwa kutumia **plus sign** (+), si hyphen (-) inayotum
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Mbinu za kuweka na kusoma thamani za sifa
 
 Ili **set** na **get** properties, unaweza kufanya hivyo kwa kutumia **dot notation** au kana kwamba **unaita method**:
 ```objectivec
@@ -91,7 +91,7 @@ _numberOfWheels = +10000;
 NSLog(@"Number of wheels: %i", self.numberOfLeaves);
 }
 ```
-### Protocols
+### <span class="translation-source-anchor" id="protocols"></span>Itifaki
 
 Protocols ni seti ya declarations za methods (bila properties). Class inayotekeleza protocol hutekeleza methods zilizotangazwa.
 
