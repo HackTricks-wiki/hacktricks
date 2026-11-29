@@ -27,9 +27,9 @@ binwalk -Me -d extracted firmware.bin # Extract and recursively scan results
 binwalk -e -l results.json firmware.bin
 ```
 
-La ricetta legacy v2 `--dd='.*'` non è l'equivalente v3 di `-c`; quando segui i vecchi comandi di CTF/write-up, controlla prima `binwalk --version`.<sup>[[11]](#references)</sup>
+La ricetta legacy v2 `--dd='.*'` **non** è l'equivalente v3 di `-c`; quando segui i vecchi comandi di CTF/write-up, controlla prima `binwalk --version`.<sup>[[11]](#references)</sup>
 
-⚠️  **Nota sulla sicurezza** – Le versioni dalla **2.1.2b** alla **2.3.3** sono affette da una vulnerabilità di **Path Traversal** (CVE-2022-4510); l'advisory non indica alcuna versione di pip corretta. Evita di estrarre campioni non attendibili con le versioni affette oppure isola lo strumento usando un container/UID non privilegiato.<sup>[[4]](#references)</sup>
+⚠️  **Nota sulla sicurezza** – Le versioni dalla **2.1.2b alla 2.3.3** sono affette da una vulnerabilità di **Path Traversal** (CVE-2022-4510); l'advisory non indica alcuna versione di pip corretta. Evita di estrarre campioni non attendibili con le versioni affette oppure isola lo strumento usando un container/UID non privilegiato.<sup>[[4]](#references)</sup>
 
 ### Foremost
 
