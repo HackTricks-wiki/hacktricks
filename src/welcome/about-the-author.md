@@ -6,7 +6,7 @@
 
 Techniki wniesione przez innych badaczy pozostają przypisane ich oryginalnym autorom. Podziękowania dla wszystkich, którzy dzielą się wiedzą, aby poprawiać bezpieczeństwo internetu.
 
-Carlos prowadzi HackTricks. Projekt jest utrzymywaną przez społeczność wiki poświęconą cybersecurity, która gromadzi praktyczne techniki i zachęca do współpracy; jeśli znajdziesz coś brakującego lub nieaktualnego, otwórz pull request w repozytorium projektu.<sup>[[1]](#references)</sup>
+Carlos prowadzi HackTricks. Projekt jest utrzymywaną przez społeczność wiki poświęconą cyberbezpieczeństwu, która gromadzi praktyczne techniki i zachęca do współpracy; jeśli znajdziesz coś brakującego lub nieaktualnego, otwórz pull request w repozytorium projektu.<sup>[[1]](#references)</sup>
 
 HackTricks zapewnia również badaczom miejsce do dzielenia się nowymi odkryciami, pomagając czytelnikom być na bieżąco z aktualnymi technikami bezpieczeństwa.
 
