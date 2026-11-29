@@ -110,6 +110,19 @@ class TranslationMetadataTests(unittest.TestCase):
             self.assertEqual(unrelated.read_text(encoding="utf-8"), markup)
             self.assertEqual(sitemap.read_text(encoding="utf-8"), "Existing sitemap")
 
+            homepage = book / "index.html"
+            homepage.write_text(markup, encoding="utf-8")
+            args.html_list = None
+            process_pages(args)
+            full_build = unrelated.read_text(encoding="utf-8")
+            for tag in (
+                '<title>Guia de referência - Book</title>',
+                '<meta property="og:title" content="Guia de referência - Book">',
+                '<meta name="twitter:title" content="Guia de referência - Book">',
+            ):
+                self.assertIn(tag, full_build)
+            self.assertIn('<title>Reference Guide - Book</title>', homepage.read_text(encoding="utf-8"))
+
     def test_sitemap_uses_the_same_locale_tags_and_urls(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

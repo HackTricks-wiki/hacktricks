@@ -429,12 +429,11 @@ def localize_reference_heading(document, lang):
     )
 
 
-def update_document(document, site_url, lang, rel_path, languages, default_lang, site_name, lastmod, *,
-                    chapter_title_from_heading=False):
+def update_document(document, site_url, lang, rel_path, languages, default_lang, site_name, lastmod):
     title_match = re.search(r"<title>(.*?)</title>", document, flags=re.I | re.S)
     page_title = clean_text(title_match.group(1)) if title_match else site_name
     title_markup = title_match.group(0) if title_match else None
-    if chapter_title_from_heading and lang != default_lang and not is_homepage(rel_path) and title_match:
+    if lang != default_lang and not is_homepage(rel_path) and title_match:
         main = re.search(r"<main\b[^>]*>(.*?)</main>", document, flags=re.I | re.S)
         heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", main[1], flags=re.I | re.S) if main else None
         heading_title = clean_text(heading[1]) if heading else ""
@@ -577,7 +576,6 @@ def process_pages(args):
             args.default_lang,
             args.site_name,
             lastmod,
-            chapter_title_from_heading=args.html_list is not None,
         )
         html_file.write_text(updated, encoding="utf-8")
 
