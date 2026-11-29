@@ -372,9 +372,9 @@ fn main() {
 
 Rust는 기본적으로 강력한 메모리 안전성 보장을 제공하지만, `unsafe` 코드, 의존성 문제 또는 로직 실수를 통해 여전히 치명적인 취약점을 만들 수 있습니다. 다음 미니 치트시트에는 Rust 소프트웨어의 공격 또는 방어 보안 검토에서 가장 자주 접하게 될 기본 요소를 모았습니다. 다른 언어별 도구는 [Code Review Tools](../network-services-pentesting/pentesting-web/code-review-tools.md#rust)를 참조하세요.
 
-#### `unsafe` 코드 및 메모리 안전성
+#### unsafe 코드 및 메모리 안전성
 
-`unsafe`는 컴파일러가 안전성 계약을 입증할 수 없는 연산을 허용합니다. 그렇다고 일반적인 borrow 검사나 범위 검사를 끄는 것은 아닙니다. `unsafe` 연산이 계약을 위반하면 메모리 손상이 발생할 수 있으며, 여기에는 안전한 API로 노출된 함수 내부에서의 위반도 포함됩니다.<sup>[[3]](#references)</sup>
+`unsafe`는 컴파일러가 안전성 계약을 입증할 수 없는 연산을 허용합니다. 그렇다고 일반적인 borrow 검사나 범위 검사를 끄는 것은 **아닙니다**. unsafe 연산이 계약을 위반하면 메모리 손상이 발생할 수 있으며, 여기에는 안전한 API로 노출된 함수 내부에서의 위반도 포함됩니다.<sup>[[3]](#references)</sup>
 
 소스 검토 시에는 검사되지 않은 연산을 찾아내고, 공격자가 제어하는 포인터와 길이가 공개 호출자에서 어떻게 전달되는지 추적하세요.<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
@@ -430,7 +430,7 @@ Linux에서 Tarpaulin의 기본 tracing 백엔드는 여전히 Ptrace이며 x86_
 
 #### cargo-vet을 사용한 공급망 검증
 
-`cargo vet`은 로컬 audit, 신뢰할 수 있는 import 또는 명시적 exemption을 사용해 설정된 audit 기준에 따라 dependencies를 확인합니다. `cargo vet init`은 `supply-chain/` 메타데이터를 생성하고 기존의 audit되지 않은 dependencies를 exemption 처리하므로, 처음에 검사를 통과했다고 해서 모든 crate가 검토된 것은 아닙니다. Exemption을 살펴보고 `cargo vet suggest`를 사용해 하나씩 검토하세요. `--locked`를 사용하면 import된 audit 집합이 새로고침되지 않습니다.<sup>[[8]](#references)</sup>
+`cargo vet`은 로컬 audit, 신뢰할 수 있는 import 또는 명시적 exemption을 사용해 설정된 audit 기준에 따라 dependencies를 확인합니다. `cargo vet init`은 `supply-chain/` 메타데이터를 생성하고 기존의 audit되지 않은 dependencies를 exemption 처리하므로, 처음에 검사를 통과했다고 해서 모든 crate가 검토된 것은 **아닙니다**. Exemption을 살펴보고 `cargo vet suggest`를 사용해 하나씩 검토하세요. `--locked`를 사용하면 import된 audit 집합이 새로고침되지 않습니다.<sup>[[8]](#references)</sup>
 
 ```bash
 cargo install cargo-vet
