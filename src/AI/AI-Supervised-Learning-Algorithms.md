@@ -62,6 +62,8 @@ y = w1*x1 + w2*x2 + ... + wn*xn + b
 > [!TIP]
 > *साइबर सुरक्षा में उपयोग के मामले:* Linear regression स्वयं core security tasks के लिए कम सामान्य है (जो अक्सर classification होते हैं), लेकिन इसका उपयोग numerical outcomes का अनुमान लगाने के लिए किया जा सकता है। उदाहरण के लिए, historical data के आधार पर **network traffic की volume का अनुमान लगाने** या **किसी समयावधि में होने वाले attacks की संख्या का अनुमान लगाने** के लिए linear regression का उपयोग किया जा सकता है। यह कुछ system metrics दिए जाने पर risk score या किसी attack का detection होने तक अपेक्षित समय का भी अनुमान लगा सकता है। व्यवहार में, intrusions या malware का पता लगाने के लिए classification algorithms (जैसे logistic regression या trees) अधिक सामान्य रूप से उपयोग किए जाते हैं, लेकिन linear regression एक foundation के रूप में काम करता है और regression-oriented analyses के लिए उपयोगी है।
 
+<div><span class="translation-source-anchor" id="linear-regression-की-मुखय-विशेषताएँ"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-linear-regression"></span>**Linear Regression की प्रमुख विशेषताएँ:**
 
 -   **समस्या का प्रकार:** Regression (continuous values का अनुमान लगाना)। Output पर threshold लागू किए बिना direct classification के लिए उपयुक्त नहीं है।
@@ -165,9 +167,13 @@ p(y=1|x) = 1 / (1 + e^(-z))
 > [!TIP]
 > *cybersecurity में उपयोग के मामले:* चूँकि कई security problems मूल रूप से yes/no decisions होती हैं, इसलिए Logistic Regression का व्यापक रूप से उपयोग किया जाता है। उदाहरण के लिए, कोई intrusion detection system किसी network connection की features के आधार पर यह तय करने के लिए Logistic Regression का उपयोग कर सकता है कि वह connection attack है या नहीं। phishing detection में, Logistic Regression किसी website की features (URL की length, "@" symbol की मौजूदगी आदि) को मिलाकर phishing होने की probability निकाल सकता है। इसका उपयोग शुरुआती पीढ़ी के spam filters में किया गया है और यह आज भी कई classification tasks के लिए एक मजबूत baseline है।
 
+<div><span class="translation-source-anchor" id="गैर-बाइनरी-classification-के-लिए-लॉजिसटिक-रिगरेशन"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>Binary के अलावा classification के लिए Logistic Regression
 
 Logistic Regression को binary classification के लिए design किया गया है, लेकिन **one-vs-rest** (OvR) या **softmax regression** जैसी techniques का उपयोग करके इसे multi-class problems के लिए भी extend किया जा सकता है। OvR में प्रत्येक class के लिए एक अलग Logistic Regression model train किया जाता है, जिसमें उस class को positive class और बाकी सभी को अन्य classes माना जाता है। जिस class की predicted probability सबसे अधिक होती है, उसे final prediction के रूप में चुना जाता है। Softmax regression output layer पर softmax function लागू करके Logistic Regression को multiple classes के लिए generalize करता है और सभी classes के लिए probability distribution उत्पन्न करता है।
+
+<div><span class="translation-source-anchor" id="लॉजिसटिक-रिगरेशन-की-मुखय-विशेषताएँ"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Logistic Regression की मुख्य विशेषताएँ:**
 
@@ -271,6 +277,8 @@ Decision tree के 3 मुख्य components होते हैं:
 
 > [!TIP]
 > *cybersecurity में उपयोग के मामले:* Intrusion Detection Systems में attacks की पहचान के लिए **rules** प्राप्त करने हेतु Decision trees का उपयोग किया गया है। उदाहरण के लिए, ID3/C4.5-based शुरुआती IDS human-readable rules generate करते थे, जो normal और malicious traffic में अंतर करते थे। इनका उपयोग malware analysis में भी किया जाता है, ताकि file के attributes (file size, section entropy, API calls, आदि) के आधार पर तय किया जा सके कि वह malicious है या नहीं। Decision trees की स्पष्टता उन्हें उन स्थितियों में उपयोगी बनाती है, जहां transparency आवश्यक होती है -- कोई analyst detection logic को validate करने के लिए tree का निरीक्षण कर सकता है।
+
+<div><span class="translation-source-anchor" id="decision-trees-की-मुखय-विशेषताएँ"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-decision-trees"></span>**Decision Trees की मुख्य विशेषताएं:**
 
@@ -531,6 +539,8 @@ SVMs high-dimensional feature spaces (जैसे text data या malware opco
 
 हालाँकि, SVMs बहुत बड़े datasets तक आसानी से scale नहीं होते (training complexity samples की संख्या के संबंध में super-linear होती है, और memory usage अधिक हो सकता है क्योंकि इन्हें कई support vectors store करने पड़ सकते हैं)। व्यवहार में, millions of records वाले network intrusion detection जैसे tasks के लिए, सावधानीपूर्वक subsampling या approximate methods के उपयोग के बिना SVM बहुत धीमा हो सकता है।
 
+<div><span class="translation-source-anchor" id="svm-की-मुखय-विशेषताएँ"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-svm"></span>**SVM की प्रमुख विशेषताएँ:**
 
 -   **समस्या का प्रकार:** Classification (one-vs-one/one-vs-rest के माध्यम से binary या multiclass) और regression variants। अक्सर स्पष्ट margin separation वाली binary classification में उपयोग किया जाता है।
@@ -695,6 +705,8 @@ Data के प्रकार और features के distribution के आध
 - **Categorical Naive Bayes**: यह मानता है कि features categorical variables हैं। यह categorical data के लिए उपयुक्त है, जैसे fruits को उनके color और shape के आधार पर classify करना।
 
 
+<div><span class="translation-source-anchor" id="naive-bayes-की-मुखय-विशेषताएँ"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-naive-bayes"></span>**Naive Bayes की मुख्य विशेषताएं:**
 
 -   **समस्या का प्रकार:** Classification (binary या multi-class)। इसका उपयोग cybersecurity में text classification tasks (spam, phishing आदि) के लिए आमतौर पर किया जाता है।
@@ -795,6 +807,8 @@ K-NN को *कोई explicit training आवश्यक नहीं हो�
 
 *cybersecurity में उपयोग के मामले:* k-NN को anomaly detection में apply किया गया है -- उदाहरण के लिए, कोई intrusion detection system किसी network event को malicious label कर सकता है, यदि उसके अधिकांश nearest neighbors (पिछले events) malicious थे। यदि normal traffic clusters बनाता है और attacks outliers होते हैं, तो k-NN approach (k=1 या छोटे k के साथ) मूल रूप से **nearest-neighbor anomaly detection** का काम करती है। Binary feature vectors का उपयोग करके malware families को classify करने के लिए भी K-NN का उपयोग किया गया है: किसी नई file को किसी विशेष malware family के रूप में classify किया जा सकता है, यदि वह feature space में उस family के known instances के बहुत निकट हो। व्यवहार में, k-NN अधिक scalable algorithms जितना common नहीं है, लेकिन यह conceptually straightforward है और कभी-कभी baseline या small-scale problems के लिए उपयोग किया जाता है।
 
+<div><span class="translation-source-anchor" id="k-nn-की-मुखय-विशेषताएँ"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-k-nn"></span>**k-NN की मुख्य विशेषताएं:**
 
 -   **समस्या का प्रकार:** Classification (और regression variants भी मौजूद हैं)। यह एक *lazy learning* method है -- इसमें कोई explicit model fitting नहीं होती।
@@ -890,6 +904,8 @@ Gradient Boosting Machines structured data के लिए सबसे शक�
 
 Boosted trees इतने प्रभावी क्यों होते हैं? Sequence में प्रत्येक tree को current ensemble की predictions की *residual errors* (gradients) पर train किया जाता है। इस तरह model धीरे-धीरे उन क्षेत्रों को **"boost"** करता है जहां वह कमजोर है। Base learners के रूप में decision trees के उपयोग से final model complex interactions और non-linear relations को capture कर सकता है। इसके अलावा, boosting में built-in regularization का एक रूप स्वाभाविक रूप से मौजूद होता है: कई छोटे trees जोड़कर (और उनके contributions को scale करने के लिए learning rate का उपयोग करके), उचित parameters चुने जाने पर यह अक्सर अत्यधिक overfitting के बिना अच्छी तरह generalize करता है।
 
+<div><span class="translation-source-anchor" id="gradient-boosting-की-मुखय-विशेषताएँ"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-gradient-boosting"></span>**Gradient Boosting की प्रमुख विशेषताएं:**
 
 -   **समस्या का प्रकार:** मुख्य रूप से classification और regression। Security में आमतौर पर classification (जैसे, किसी connection या file को binary रूप से classify करना) का उपयोग होता है। यह binary, multi-class (उपयुक्त loss के साथ), और ranking problems को भी handle करता है।
@@ -967,6 +983,8 @@ ROC AUC:   0.990
 Gradient boosting model इस phishing dataset पर संभवतः बहुत high accuracy और AUC प्राप्त करेगा (अक्सर ऐसे models उचित tuning के साथ इस तरह के data पर 95% से अधिक accuracy प्राप्त कर सकते हैं, जैसा कि literature में देखा गया है। यह दर्शाता है कि GBDTs को *"the state of the art model for tabular dataset"* क्यों माना जाता है -- वे complex patterns को पकड़कर अक्सर simpler algorithms से बेहतर प्रदर्शन करते हैं।<sup>[[11]](#references)</sup> Cybersecurity के context में, इसका अर्थ अधिक phishing sites या attacks को कम misses के साथ पकड़ना हो सकता है। बेशक, overfitting के प्रति सावधान रहना आवश्यक है -- deployment के लिए ऐसा model विकसित करते समय हम आमतौर पर cross-validation जैसी techniques का उपयोग करेंगे और validation set पर performance monitor करेंगे।
 
 </details>
+
+<div><span class="translation-source-anchor" id="models-को-मिलाना-ensemble-learning-और-stacking"></span></div>
 
 ### <span class="translation-source-anchor" id="combining-models-ensemble-learning-and-stacking"></span>Models को Combining करना: Ensemble Learning और Stacking
 
