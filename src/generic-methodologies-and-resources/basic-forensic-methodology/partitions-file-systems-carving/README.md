@@ -48,7 +48,7 @@ Trong các **byte từ 440 đến 443** của MBR, bạn có thể tìm thấy *
 
 Để kiểm tra một phân vùng trong image MBR của toàn bộ ổ đĩa, trước tiên hãy lấy LBA bắt đầu và kích thước sector logic của phân vùng đó. `mount` nhận **độ lệch tính bằng byte**, không phải LBA; ví dụ bên dưới chỉ hợp lệ với image có sector 512 byte và phân vùng bắt đầu tại LBA 63. Với image không đáng tin cậy hoặc hệ thống tệp có journal, hãy sử dụng quy trình cách ly, chỉ đọc trong [Image Acquisition & Mount](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Phân vùng - MBR (master Boot Record): Để mount MBR trong Linux, trước tiên bạn cần lấy offset bắt đầu (có thể dùng fdisk và lệnh p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Phân vùng - MBR (master Boot Record): Để mount MBR trong Linux, trước tiên bạn cần lấy offset bắt đầu (có thể dùng fdisk và lệnh p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -82,7 +82,7 @@ GUID Partition Table (GPT) lưu một GUID duy nhất cho mỗi phân vùng và 
 
 [From Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-Trong các hệ điều hành hỗ trợ **khởi động dựa trên GPT thông qua** dịch vụ **BIOS** thay vì EFI, sector đầu tiên vẫn có thể được dùng để lưu mã giai đoạn đầu của **bootloader**, nhưng được **chỉnh sửa** để nhận diện các **phân vùng** **GPT**. Bootloader trong MBR không được giả định rằng kích thước sector là 512 byte.
+Trong các hệ điều hành hỗ trợ **khởi động dựa trên GPT thông qua dịch vụ BIOS** thay vì EFI, sector đầu tiên vẫn có thể được dùng để lưu mã giai đoạn đầu của **bootloader**, nhưng được **chỉnh sửa** để nhận diện các **phân vùng** **GPT**. Bootloader trong MBR không được giả định rằng kích thước sector là 512 byte.
 
 **Header bảng phân vùng (LBA 1)**
 
