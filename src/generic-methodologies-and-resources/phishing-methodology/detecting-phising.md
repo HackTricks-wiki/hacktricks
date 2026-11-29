@@ -11,7 +11,7 @@ Bu yazı, **saldırganların bir şekilde kurbanın domain adını taklit etmeye
 ## Domain adı varyasyonları
 
 E-posta içinde **benzer bir domain adı** kullanacak **phishing** girişimlerini **ortaya çıkarmak** oldukça **kolaydır**.\
-Bir saldırganın kullanabileceği en olası phishing adlarının listesini **oluşturup** bunların **kayıtlı olup olmadığını** veya bunlardan herhangi birini kullanan bir **IP** bulunup bulunmadığını kontrol etmek yeterlidir.
+Bir saldırganın kullanabileceği en olası phishing adlarının listesini **oluşturup** bunların **kayıtlı olup olmadığını** veya bunlardan herhangi birini kullanan bir **IP** bulunup bulunmadığını **kontrol etmek** yeterlidir.
 
 ### Şüpheli domain'leri bulma
 
@@ -39,14 +39,14 @@ homograph-attacks.md
 
 ### Temel kontroller
 
-Olası şüpheli domain adlarının listesini oluşturduktan sonra, bunların HTTP ve HTTPS portlarını kontrol ederek kurbanın domain'indeki birine benzeyen bir login formu kullanıp kullanmadıklarını görmelisiniz.\
+Olası şüpheli domain adlarının listesini oluşturduktan sonra, bunların HTTP ve HTTPS portlarını **kontrol ederek** kurbanın domain'indeki birine **benzeyen bir login formu kullanıp kullanmadıklarını** görmelisiniz.\
 Ayrıca 3333 portunun açık olup olmadığını ve bir `gophish` örneğinin çalışıp çalışmadığını kontrol edebilirsiniz.\
-Bulunan şüpheli domain'lerin her birinin ne kadar eski olduğunu bilmek de yararlıdır; domain ne kadar yeniyse risk o kadar yüksektir.\
+Bulunan şüpheli domain'lerin her birinin **ne kadar eski olduğunu** bilmek de yararlıdır; domain ne kadar yeniyse risk o kadar yüksektir.\
 Şüpheli HTTP ve/veya HTTPS web sayfalarının **ekran görüntülerini** alarak şüpheli olup olmadıklarını görebilir, şüpheli olmaları durumunda **daha yakından incelemek için erişebilirsiniz**.
 
 ### Gelişmiş kontroller
 
-Bir adım daha ileri gitmek istiyorsanız bu şüpheli domain'leri izleyip ara sıra (her gün mü? bu yalnızca birkaç saniye/dakika sürer) yenilerini aramanızı öneririm. İlgili IP'lerin açık **portlarını** kontrol etmeli, `gophish` örneklerini veya benzer araçları aramalı (evet, saldırganlar da hata yapar) ve kurbanın web sayfalarındaki login form'larını kopyalayıp kopyalamadıklarını görmek için şüpheli domain ve subdomain'lerin HTTP ve HTTPS web sayfalarını izlemelisiniz.\
+Bir adım daha ileri gitmek istiyorsanız **bu şüpheli domain'leri izleyip** ara sıra (her gün mü? bu yalnızca birkaç saniye/dakika sürer) yenilerini aramanızı öneririm. İlgili IP'lerin açık **portlarını** **kontrol etmeli**, **`gophish` örneklerini veya benzer araçları aramalı** (evet, saldırganlar da hata yapar) ve kurbanın web sayfalarındaki login form'larını kopyalayıp kopyalamadıklarını görmek için şüpheli domain ve subdomain'lerin **HTTP ve HTTPS web sayfalarını izlemelisiniz**.\
 Bunu **otomatikleştirmek** için kurbanın domain'lerindeki login form'larının bir listesini oluşturmanızı, şüpheli web sayfalarını spider ile taramanızı ve şüpheli domain'lerde bulunan her login form'unu `ssdeep` gibi bir araç kullanarak kurbanın domain'indeki her login form'uyla karşılaştırmanızı öneririm.\
 Şüpheli domain'lerdeki login form'larını bulduysanız, **sahte kimlik bilgileri göndermeyi** deneyebilir ve sizi kurbanın domain'ine yönlendirip yönlendirmediğini **kontrol edebilirsiniz**.
 
