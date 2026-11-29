@@ -57,6 +57,8 @@ anon-research        Qubes-Whonix Workstation
 anon-research-net    Whonix Gateway
 disp-untrusted       links and document rendering
 ```
+Κανόνες:
+
 - Δώστε σε κάθε qube ένα επίπεδο εμπιστοσύνης και έναν σκοπό ταυτότητας.
 - Κρατήστε τα secrets σε ένα offline vault qube και χρησιμοποιείτε explicit inter-qube copy/file operations.
 - Ανοίγετε μη ζητημένα αρχεία και links σε disposables.
