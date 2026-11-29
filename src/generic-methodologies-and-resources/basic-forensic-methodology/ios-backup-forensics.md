@@ -26,6 +26,7 @@ $ elegant-bouncer --ios-extract /path/to/backup --output /tmp/reconstructed
 [+] Reading Manifest.db ...
 ✓ iOS backup extraction completed successfully!
 ```
+Uwagi:
 - Odszyfruj zaszyfrowane kopie zapasowe przed przekazaniem ich do narzędzia rekonstrukcyjnego; ElegantBouncer wymaga odszyfrowanej kopii zapasowej.<sup>[[2]](#references)[[3]](#references)</sup>
 - W miarę możliwości zachowaj oryginalne znaczniki czasu/ACL, aby zachować wartość dowodową
 
@@ -74,12 +75,12 @@ Przykładowe zapytania:
 ```sql
 -- List attachments with basic message linkage
 SELECT
-m.ROWID            AS message_rowid,
-a.ROWID            AS attachment_rowid,
-a.filename         AS attachment_path,
-m.handle_id,
-m.date,
-m.is_from_me
+  m.ROWID            AS message_rowid,
+  a.ROWID            AS attachment_rowid,
+  a.filename         AS attachment_path,
+  m.handle_id,
+  m.date,
+  m.is_from_me
 FROM message m
 JOIN message_attachment_join maj ON maj.message_id = m.ROWID
 JOIN attachment a ON a.ROWID = maj.attachment_id
@@ -87,9 +88,9 @@ ORDER BY m.date DESC;
 
 -- Include chat names via chat_message_join
 SELECT
-c.display_name,
-a.filename AS attachment_path,
-m.date
+  c.display_name,
+  a.filename AS attachment_path,
+  m.date
 FROM chat c
 JOIN chat_message_join cmj ON cmj.chat_id = c.ROWID
 JOIN message m ON m.ROWID = cmj.message_id
@@ -97,16 +98,16 @@ JOIN message_attachment_join maj ON maj.message_id = m.ROWID
 JOIN attachment a ON a.ROWID = maj.attachment_id
 ORDER BY m.date DESC;
 ```
-Ścieżki załączników mogą być absolutne lub względne względem zrekonstruowanego drzewa w `Library/SMS/Attachments`.<sup>[[2]](#references)</sup>
+Ścieżki załączników mogą być absolutne lub względne względem zrekonstruowanego drzewa w Library/SMS/Attachments.<sup>[[2]](#references)</sup>
 
 ### WhatsApp (ChatStorage.sqlite)
 Typowe powiązanie: tabela wiadomości ↔ tabela multimediów/załączników (nazewnictwo różni się w zależności od wersji). Wykonaj zapytanie dotyczące wierszy multimediów, aby uzyskać ścieżki na dysku. Belkasoft identyfikuje `ZMEDIALOCALPATH` w `ZWAMEDIAITEM` jako lokalizację pliku multimedialnego; bieżąca implementacja ElegantBouncer łączy `ZWAMEDIAITEM.ZMESSAGE` z `ZWAMESSAGE.Z_PK` i dodaje prefiks `Message/` podczas rozwiązywania ścieżki rozpoczynającej się od `Media/`.<sup>[[9]](#references)[[10]](#references)</sup>
 ```sql
 SELECT
-m.Z_PK                 AS message_pk,
-mi.ZMEDIALOCALPATH     AS media_path,
-datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
-CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
+  m.Z_PK                 AS message_pk,
+  mi.ZMEDIALOCALPATH     AS media_path,
+  datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
+  CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
 FROM ZWAMEDIAITEM mi
 JOIN ZWAMESSAGE m ON mi.ZMESSAGE = m.Z_PK
 WHERE mi.ZMEDIALOCALPATH IS NOT NULL
