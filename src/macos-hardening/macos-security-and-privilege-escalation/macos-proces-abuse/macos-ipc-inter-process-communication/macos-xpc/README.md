@@ -2,7 +2,7 @@
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>Thông tin cơ bản
 
 XPC là một framework dùng để **giao tiếp giữa các process** trên macOS và iOS. Framework này cung cấp cơ chế thực hiện **các lệnh gọi an toàn, bất đồng bộ giữa các process**. XPC hỗ trợ **các ứng dụng phân tách đặc quyền**, trong đó mỗi **thành phần** chỉ chạy với **những quyền cần thiết**, qua đó hạn chế thiệt hại tiềm ẩn nếu một process bị xâm phạm.<sup>[[1]](#references)</sup>
 

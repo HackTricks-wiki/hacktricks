@@ -208,7 +208,7 @@ True
 
 Ngoài ra, bạn có thể sử dụng `proj.hook_symbol(name, hook)`, truyền tên của một symbol làm đối số đầu tiên để hook địa chỉ nơi symbol đó nằm<sup>[[1]](#references)</sup>
 
-## Examples
+## <span class="translation-source-anchor" id="examples"></span>Ví dụ
 
 Để tìm đường đi thực tế, mô hình hóa đầu vào, hook function và kiểm tra các instruction pointer được điều khiển bởi đầu vào, xem [angr examples](angr-examples.md).
 

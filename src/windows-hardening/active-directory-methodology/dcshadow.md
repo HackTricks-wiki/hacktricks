@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>Thông tin cơ bản
 
 Kỹ thuật này đăng ký một **Domain Controller** mới trong AD và dùng nó để **đẩy các thuộc tính** (SIDHistory, SPNs...) lên những đối tượng được chỉ định **mà không để lại bất kỳ log nào** về các **thay đổi**. Bạn **cần có đặc quyền DA** và phải ở bên trong **root domain**.\
 Lưu ý rằng nếu bạn dùng dữ liệu sai, các log khá tệ sẽ xuất hiện.<sup>[[2]](#references)</sup>
