@@ -165,9 +165,13 @@ p(y=1|x) = 1 / (1 + e^(-z))
 > [!TIP]
 > *网络安全中的使用场景：* 由于许多安全问题本质上都是是/否决策，因此 Logistic Regression 得到了广泛使用。例如，入侵检测系统可以根据网络连接的特征，使用 Logistic Regression 判断该连接是否属于攻击。在 phishing 检测中，Logistic Regression 可以将网站的多个特征（URL 长度、是否存在“@”符号等）组合成该网站属于 phishing 的概率。它曾被用于早期的 spam 过滤器，并且仍然是许多分类任务的强大基线模型。
 
+<div><span class="translation-source-anchor" id="用于非二分类的逻辑回归"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>用于非二分类的 Logistic Regression
 
 Logistic Regression 是为二分类设计的，但可以使用 **one-vs-rest**（OvR）或 **softmax regression** 等技术扩展到多分类问题。在 OvR 中，会为每个类别分别训练一个 Logistic Regression 模型，将该类别视为正类、其他所有类别视为负类。最终选择预测概率最高的类别。Softmax regression 则通过对输出层应用 softmax 函数，将 Logistic Regression 扩展到多个类别，并生成所有类别上的概率分布。
+
+<div><span class="translation-source-anchor" id="逻辑回归的关键特征"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Logistic Regression 的关键特征：**
 
@@ -271,6 +275,8 @@ ROC AUC  : 0.979
 
 > [!TIP]
 > *网络安全中的应用场景：* Decision trees 已被用于入侵检测系统，以推导用于识别攻击的 **规则**。例如，早期基于 ID3/C4.5 的 IDS 会生成人类可读的规则，用于区分正常流量和恶意流量。它们也用于 malware analysis，根据文件的属性（文件大小、section entropy、API calls 等）判断文件是否为恶意文件。Decision trees 的清晰性使其适用于需要透明度的场景 -- 分析人员可以检查该树，以验证检测逻辑。
+
+<div><span class="translation-source-anchor" id="决策树的主要特征"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-decision-trees"></span>**Decision Trees 的主要特征：**
 
@@ -404,6 +410,8 @@ Random Forest 是一种基于 decision trees 构建、用于提升性能的 **en
 通过对许多树的结果取平均，random forest 降低了单棵 decision tree 可能产生的 variance。简单来说，单棵树可能会 overfit 或包含噪声，但大量具有多样性的树共同投票，可以平滑这些错误。最终得到的模型通常比单棵 decision tree 具有 **更高的 accuracy** 和更好的 generalization。此外，random forests 还可以提供 feature importance 的估计（通过观察每个 feature split 平均减少了多少 impurity）。
 
 Random forests 已成为 **网络安全中的常用工具**，可用于 intrusion detection、malware classification 和 spam detection 等任务。它们通常无需大量 tuning 就能取得良好效果，并且能够处理 large feature sets。例如，在 intrusion detection 中，random forest 可能通过捕获更细微的攻击模式并减少 false positives，胜过单棵 decision tree。研究表明，在 NSL-KDD 和 UNSW-NB15 等 datasets 中对攻击进行 classification 时，random forests 的表现优于其他 algorithms。<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
+
+<div><span class="translation-source-anchor" id="随机森林的主要特征"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-random-forests"></span>**Random Forests 的关键特征：**
 
@@ -644,6 +652,8 @@ SVM 模型将输出指标，我们可以将其与同一任务上的逻辑回归�
 
 </details>
 
+<div><span class="translation-source-anchor" id="逻辑回归与-svm-的区别"></span></div>
+
 #### <span class="translation-source-anchor" id="differences-between-logistic-regression-and-svm"></span>逻辑回归与 SVM 的差异
 
 | Aspect | **逻辑回归** | **Support Vector Machines** |
@@ -685,6 +695,8 @@ P(A|B) = (P(B|A) * P(A)) / P(B)
 
 如本例所示，Naive Bayes classifier 非常简单且快速，但它假设各个特征彼此独立，而这在现实世界的数据中并不总是成立。
 
+
+<div><span class="translation-source-anchor" id="naive-bayes-分类器的类型"></span></div>
 
 #### <span class="translation-source-anchor" id="types-of-naive-bayes-classifiers"></span>Naive Bayes Classifiers 的类型
 
@@ -882,6 +894,8 @@ ROC AUC:   0.837
 k-NN 模型会查看训练集子集中距离最近的 5 个连接，并据此对某个连接进行分类。例如，如果其中 4 个邻居属于 attacks（anomalies），而 1 个属于正常连接，则新连接会被分类为 attack。其性能可能尚可，但通常不如在相同数据上经过良好调优的 Random Forest 或 SVM。不过，当类别分布非常不规则且复杂时，k-NN 有时会表现出色——实际上相当于使用基于记忆的查找。在 cybersecurity 中，k-NN（k=1 或较小的 k）可用于通过示例检测已知的 attack patterns，也可以作为更复杂系统的组成部分（例如用于 clustering，然后根据 cluster membership 进行分类）。
 </details>
 
+<div><span class="translation-source-anchor" id="梯度提升机例如-xgboost"></span></div>
+
 ### <span class="translation-source-anchor" id="gradient-boosting-machines-eg-xgboost"></span>Gradient Boosting Machines（例如 XGBoost）
 
 Gradient Boosting Machines 是处理结构化数据时最强大的算法之一。**Gradient boosting** 指的是以顺序方式构建 weak learners（通常是 decision trees）ensemble 的技术，其中每个新模型都会纠正前一个 ensemble 的错误。不同于并行构建 tree 并对其结果取平均的 bagging（Random Forests），boosting 会*逐棵*构建 tree，每棵 tree 都更加关注前面的 tree 预测错误的实例。<sup>[[11]](#references)</sup>
@@ -889,6 +903,8 @@ Gradient Boosting Machines 是处理结构化数据时最强大的算法之一�
 近年来最流行的实现包括 **XGBoost**、**LightGBM** 和 **CatBoost**，它们都是 gradient boosting decision tree（GBDT）library。它们在 machine learning competitions 和实际应用中都取得了极大成功，通常能够在 **tabular datasets 上达到 state-of-the-art performance**。在 cybersecurity 中，研究人员和从业者使用 gradient boosted trees 执行 **malware detection**（使用从文件或运行时行为中提取的 features）和 **network intrusion detection** 等任务。例如，gradient boosting model 可以将许多 weak rules（trees）组合起来，例如“如果 SYN packets 很多且端口异常 -> 可能是 scan”，从而形成一个能够考虑许多细微模式的强大 composite detector。
 
 为什么 boosted trees 如此有效？序列中的每棵 tree 都会根据当前 ensemble 预测的 *residual errors*（gradients）进行训练。这样，模型就能逐步 **“boost”** 自身薄弱的区域。使用 decision trees 作为 base learners，意味着最终模型可以捕获复杂的交互关系和非线性关系。此外，boosting 天然具有某种内置 regularization：通过添加许多 small trees（并使用 learning rate 缩放它们的贡献），只要选择适当的 parameters，模型通常就能在不过度 overfitting 的情况下实现良好的泛化。
+
+<div><span class="translation-source-anchor" id="梯度提升的主要特点"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-gradient-boosting"></span>**Gradient Boosting 的关键特征：**
 
@@ -967,6 +983,8 @@ ROC AUC:   0.990
 梯度提升模型很可能会在这个 phishing 数据集上取得非常高的 accuracy 和 AUC（在这类数据上经过适当调优后，这些模型的 accuracy 通常可以超过 95%，文献中也有相关体现。这说明了为什么 GBDTs 被认为是 *"the state of the art model for tabular dataset"*——它们能够捕获复杂模式，因此通常优于更简单的算法。<sup>[[11]](#references)</sup> 在 cybersecurity 场景中，这意味着能够发现更多 phishing sites 或 attacks，同时减少漏报。当然，必须警惕 overfitting——在开发用于部署的模型时，我们通常会使用 cross-validation 等技术，并监控其在 validation set 上的性能。
 
 </details>
+
+<div><span class="translation-source-anchor" id="组合模型集成学习与堆叠"></span></div>
 
 ### <span class="translation-source-anchor" id="combining-models-ensemble-learning-and-stacking"></span>组合模型：Ensemble Learning 与 Stacking
 
