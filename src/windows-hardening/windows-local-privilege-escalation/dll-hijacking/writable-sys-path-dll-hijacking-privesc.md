@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>Utangulizi
 
 Ikiwa unaweza **kuandika kwenye directory iliyo katika `PATH` ya mfumo mzima** (si `PATH` ya mtumiaji wako pekee), unaweza kuweza **kuongeza privileges** kwenye mfumo.
 
