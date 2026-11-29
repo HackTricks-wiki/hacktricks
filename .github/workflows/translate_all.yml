@@ -109,7 +109,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 9c646a982842bf8a3267c00d2b705f6753d89fc8
+  SHARED_TRANSLATOR_REF: 88d848bfe159c18e85c621d5ff4ff86b3e0e1075
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -428,6 +428,8 @@ jobs:
           BATCH_SIZE: ${{ inputs.batch_size || '80' }}
           TRANSLATION_BASE_SHA: ${{ inputs.translation_base_sha }}
           TRANSLATION_HEAD_SHA: ${{ inputs.translation_head_sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
         run: |
           set -euo pipefail
           if [[ "$RETRY_ONLY" == true && "$PUBLISH_REVIEWED" != true ]]; then
@@ -458,6 +460,10 @@ jobs:
           scope=(--language "$BRANCH" --source-ref "$SOURCE_REF" --initial-source-ref "$INITIAL_SOURCE_REF")
           plan_options=(--extras /tmp/ref-mismatches.txt --extra-env INPUT_FILES)
           verify_options=()
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            verify_options=(--push-range "$PUSH_BEFORE" "$PUSH_AFTER")
+            plan_options+=("${verify_options[@]}")
+          fi
           if [[ "$RETRY_ONLY" == true ]]; then
             plan_options=(--only-requested --extra-env INPUT_FILES)
             verify_options=("${plan_options[@]}")
