@@ -1264,4 +1264,5 @@ def check_permission(super_user):
 - [17] [AWS MCP Python Sandbox को तोड़ना](https://xplo1t-sec.github.io/posts/breaking-the-aws-mcp-python-sandbox/)
 - [18] [PEP 634 - Structural Pattern Matching: विनिर्देश](https://peps.python.org/pep-0634/#class-patterns)
 - [19] [Python documentation - Built-in Functions: `eval()` और `str()`](https://docs.python.org/3/library/functions.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

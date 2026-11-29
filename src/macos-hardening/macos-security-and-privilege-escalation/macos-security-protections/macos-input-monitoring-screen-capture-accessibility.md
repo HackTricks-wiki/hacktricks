@@ -296,4 +296,5 @@ AND (noLibVal=1 OR allowDyldEnv=1);" 2>/dev/null
 - [2] [Apple Developer — Accessibility API](https://developer.apple.com/documentation/applicationservices/axuielement_h)
 - [3] [Apple Developer — ScreenCaptureKit](https://developer.apple.com/documentation/screencapturekit)
 - [4] [Objective-See — macOS पर Synthetic events और user-interface security](https://objective-see.org/blog/blog_0x36.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -159,4 +159,5 @@ find / -maxdepth 3 \( -name docker.sock -o -name containerd.sock -o -name crio.s
 
 - [1] [Kubernetes Pod सुरक्षा मानक](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker सुरक्षा सलाह: runc, BuildKit और Moby में कई कमजोरियाँ](https://docs.docker.com/security/security-announcements/)
+
 {{#include ../../../banners/hacktricks-training.md}}

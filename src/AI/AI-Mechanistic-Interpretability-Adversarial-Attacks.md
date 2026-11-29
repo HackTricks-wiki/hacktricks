@@ -73,4 +73,5 @@ Image MLPs में feature composition असामान्य रूप स�
 
 - [1] [Wilkinson and Anley — Superposition में Feature Interference के ज़रिए Interpretable Adversarial Attacks की प्रारंभिक जाँच (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Superposition में Interpretable Adversarial Attacks](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

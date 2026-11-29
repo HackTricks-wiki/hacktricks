@@ -65,4 +65,5 @@ Exploit:
 - [3] [Electron का ऐतिहासिक source - lib/common/asar.js](https://github.com/electron/electron/blob/664c184fcb98bb5b4b6b569553e7f7339d3ba4c5/lib/common/asar.js#L30-L36)
 - [4] [ElectroVolt: Electron पर नए attack surface का पता लगाते हुए लोकप्रिय desktop apps को Pwning करना](https://www.youtube.com/watch?v=Tzo8ucHA5xw&list=PLH15HpR5qRsVKcKwvIl-AzGfRqKyx--zq&index=81)
 - [5] [Node.js का ऐतिहासिक source - `lib/events.js` में listener dispatch](https://github.com/nodejs/node/blob/8a44289089a08b7b19fa3c4651b5f1f5d1edd71b/lib/events.js#L156-L231)
+
 {{#include ../../banners/hacktricks-training.md}}

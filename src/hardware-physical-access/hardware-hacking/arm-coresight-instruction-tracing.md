@@ -54,4 +54,5 @@ Firmware की दो स्वतंत्र कार्रवाइया�
 
 - [1] [निर्देशों का अनुसरण: ETM, ITM और TPIU के साथ Live ARM Tracing](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD ETM/TPIU configuration](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

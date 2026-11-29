@@ -117,4 +117,5 @@ expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PAS
 - [11] [stty(1) — Linux manual page](https://man7.org/linux/man-pages/man1/stty.1.html)
 - [12] [certutil](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil)
 - [13] [Nmap Change Log](https://nmap.org/changelog.html)
+
 {{#include ../../banners/hacktricks-training.md}}

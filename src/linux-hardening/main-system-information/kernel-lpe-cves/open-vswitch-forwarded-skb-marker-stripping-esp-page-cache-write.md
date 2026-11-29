@@ -132,4 +132,5 @@ Zero-copy networking का audit करते समय, खोज को क�
 - [5] [Linux ESP consumer-side shared-fragment check (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: IPsec ESP में Galois/Counter Mode (GCM) का उपयोग](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Open vSwitch kernel datapath documentation](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

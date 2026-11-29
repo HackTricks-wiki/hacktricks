@@ -718,4 +718,5 @@ Defence tips:
 - [12] [प्यार? दरअसल: Pakistan में Targeted Spyware Campaign के Lure के रूप में इस्तेमाल किया गया Fake Dating App](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoCs और Samples](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection का पर्दाफाश: Discover-Tech ने Targeted Ads को Zero-Click Mercenary Spyware की Pipeline में कैसे बदला](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

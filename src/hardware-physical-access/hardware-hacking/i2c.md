@@ -258,4 +258,5 @@ if (n < 0)
 - [3] [Microchip — AT24C256C I²C serial EEPROM डेटाशीट](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Black Box Probing: Xiaomi के MJA1 Secure Chip का सुरक्षा विश्लेषण](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Mijia BLE SDK MJA1 cryptography wrapper](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

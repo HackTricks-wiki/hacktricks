@@ -48,4 +48,5 @@ OLE/CFBF का उपयोग करने वाली Revit RFA files के
 - [5] [Document.Open event (Word) (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn - Collections, controls, and objects (Microsoft Forms)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn - `GetObject` function](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

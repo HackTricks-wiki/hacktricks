@@ -76,4 +76,5 @@ Flipper में 13.56 MHz tags को पढ़ने के दो हिस�
 
 - [1] [Flipper Zero के साथ RFID प्रोटोकॉल की गहराई से पड़ताल](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero दस्तावेज़ - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

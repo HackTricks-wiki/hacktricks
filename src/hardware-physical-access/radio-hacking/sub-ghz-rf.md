@@ -88,4 +88,5 @@ RollJam के एक implementation में receiver bandwidth का फ़�
 - [4] [कार को hack कैसे करें - YARD Stick One / RTL-SDR के साथ RollJam का पुनर्निर्माण](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [OpenSesame source code](https://github.com/samyk/opensesame)
 - [6] [FCC Enforcement Advisory - Jammer Enforcement](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

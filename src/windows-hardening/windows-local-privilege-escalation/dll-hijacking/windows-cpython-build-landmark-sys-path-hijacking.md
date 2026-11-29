@@ -90,4 +90,5 @@ Upstream fix `VPATH\Modules\Setup.local` fallback को हटाता है 
 - [2] [CPython issue #151544 - In-tree search paths can be enabled without modifying install directory](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - Remove the `VPATH/Modules/Setup.local` fallback](https://github.com/python/cpython/pull/151545)
 - [4] [Python documentation - `site` path configuration files](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

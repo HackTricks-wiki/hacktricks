@@ -37,4 +37,5 @@ macOS बाहरी providers के application accounts का भी सम
 
 - [1] [Apple Developer — Accounts device-management payload](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD permissions and ownership: प्रशासनिक और root accounts](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -169,4 +169,5 @@ find / -xdev -type f -perm -4000 2>/dev/null
 - [9] [प्रकार: disk](https://canonical.com/lxd/docs/latest/reference/devices_disk/)
 - [10] [STAR Labs की LXD group privilege-escalation रिपोर्ट और PoC](https://github.com/star-sg/lxd-group-privesc-report)
 - [11] [पुरानी शराब, नई बोतल में: एक दशक पुराने LXD Group Root को फिर से हथियारबंद करना](https://starlabs.sg/blog/2026/06-old-wine-in-a-new-bottle-a-decade-old-lxd-group-root-re-armed)
+
 {{#include ../../../banners/hacktricks-training.md}}

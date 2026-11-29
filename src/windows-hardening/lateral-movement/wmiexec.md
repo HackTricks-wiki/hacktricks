@@ -123,4 +123,5 @@ SharpMove.exe action=executevbs computername=remote.host.local eventname=Debug a
 - [1] [Windows Boxes का स्वामित्व प्राप्त करने के लिए Credentials का उपयोग - भाग 3 (WMI और WinRM)](https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-3-wmi-and-winrm/)
 - [2] [Fortra Impacket – dcomexec.py](https://github.com/fortra/impacket/blob/master/examples/dcomexec.py)
 - [3] [Impacket Tool Kit के लिए Beginners की Guide, भाग 1 – Hacking Articles (Internet Archive)](https://web.archive.org/web/20190822180831/https://www.hackingarticles.in/beginners-guide-to-impacket-tool-kit-part-1/)
+
 {{#include ../../banners/hacktricks-training.md}}

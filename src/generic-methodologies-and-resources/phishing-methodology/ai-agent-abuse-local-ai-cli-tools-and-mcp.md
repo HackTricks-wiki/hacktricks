@@ -160,4 +160,5 @@ AI CLI अक्सर अतिरिक्त टूल तक पहुँच
 - [5] [OpenAI Codex CLI Vulnerability: Command Injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Miasma campaign से नए supply chain threat model और developer credentials के underground market के बारे में क्या पता चलता है](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: malicious npm packages, LLM और MCP interception](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

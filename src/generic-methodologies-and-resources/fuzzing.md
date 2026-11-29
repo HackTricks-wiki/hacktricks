@@ -535,4 +535,5 @@ Campaign के बाद, अलग corpus को मैन्युअल र�
 - [27] [Snapshotting Our Way to CVE-2026-9539](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
 - [29] [Project Zero - Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -29,4 +29,5 @@ Visual Studio में C# प्रोजेक्ट खोलना केव
 - [2] [Microsoft Learn - Visual Studio एकीकरण (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)
 - [3] [Microsoft Learn - MSBuild Targets](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets)
 - [4] [Microsoft Learn - MSBuild कमांड-लाइन संदर्भ](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=visualstudio)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -140,4 +140,5 @@ Firmware 1.0 (सितंबर 2024) ने universal-remotes library का �
 - [3] [aIR-Jumper: सुरक्षा कैमरों और इन्फ्रारेड (IR) के ज़रिए covert Air-Gap Exfiltration/Infiltration (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Flipper Zero ब्लॉग - Firmware 1.0 जारी](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - उपयोग और प्रोटोकॉल दस्तावेज़](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

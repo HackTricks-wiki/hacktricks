@@ -71,4 +71,5 @@
 - [2] [CFTC - फ्यूचर्स बाज़ार की मूल बातें](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC - वर्चुअल करेंसी ट्रेडिंग के जोखिम समझें](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [CFTC Glossary - ऑप्शन, प्रीमियम और एक्सरसाइज़](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

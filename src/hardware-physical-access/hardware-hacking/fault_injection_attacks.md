@@ -10,4 +10,5 @@ Fault injection—जिसे hardware-security कार्य में अ�
 
 - [1] [Hayashi et al. - जानबूझकर किए गए Electromagnetic Interference पर आधारित Non-invasive Trigger-free Fault Injection Method](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [ChipWhisperer Documentation - Capture Hardware का अवलोकन और तुलना](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

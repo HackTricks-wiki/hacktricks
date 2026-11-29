@@ -112,4 +112,5 @@
 ## References
 
 - [1] [एक Large Language Model बनाएं (शुरू से) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
+
 {{#include ../../banners/hacktricks-training.md}}

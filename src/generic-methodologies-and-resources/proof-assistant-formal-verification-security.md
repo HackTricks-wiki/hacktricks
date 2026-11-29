@@ -66,4 +66,5 @@ Finding की triage करते समय इन layers में अंत�
 - [2] [`String.Pos.Raw.extract` के model/runtime mismatch का सुधार - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Lean Language Reference: Lean proof का सत्यापन](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [Fermat के Last Theorem का ऐसा “Proof” जो हाशिये में समा जाए](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -80,4 +80,5 @@ Validation के लिए firmware menu पर भरोसा न करे�
 - [7] [UEFITool - UEFI firmware image viewer और parser](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - UEFI IFR को human-readable text में extract करना](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [flashrom manual - programmers और read/write operations](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

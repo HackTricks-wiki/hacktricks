@@ -217,4 +217,5 @@ https://0xrick.github.io/hack-the-box/kryptos/
 - [7] [OWASP Web Security Testing Guide - Padding Oracle की जाँच](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/02-Testing_for_Padding_Oracle)
 - [8] [GCHQ CyberChef](https://gchq.github.io/CyberChef/)
 - [9] [PyCryptodome दस्तावेज़](https://www.pycryptodome.org/)
+
 {{#include ../../banners/hacktricks-training.md}}

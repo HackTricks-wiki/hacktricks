@@ -126,4 +126,5 @@ Operators एक dedicated module के ज़रिए diplomatic documents �
 - [5] [Hive Ransomware ने Detection से बचने के लिए नई IPfuscation Technique का इस्तेमाल किया](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [Non-System Locations से संभावित System DLL Sideloading](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [Hidden Text Salting के साथ Email Threats में मसाला जोड़ना](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

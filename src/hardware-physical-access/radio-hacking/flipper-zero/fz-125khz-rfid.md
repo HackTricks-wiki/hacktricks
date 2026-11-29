@@ -48,4 +48,5 @@ Tag पढ़ने या उसकी ID मैन्युअली दर्
 ## References
 
 - [1] [Flipper Zero: RFID Protocols की गहराई में](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

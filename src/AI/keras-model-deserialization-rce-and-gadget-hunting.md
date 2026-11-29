@@ -317,4 +317,5 @@ Regression या छूटे हुए सुरक्षा उपायो�
 - [17] [Keras Lambda layer source (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/layers/core/lambda_layer.py)
 - [18] [Keras Python utilities source (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/utils/python_utils.py)
 - [19] [Keras `get_file` API](https://keras.io/api/utils/python_utils/#get_file-function)
+
 {{#include ../banners/hacktricks-training.md}}

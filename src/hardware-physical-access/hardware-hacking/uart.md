@@ -265,4 +265,5 @@ U-Boot interruption को disable कर सकता है, vendor-specific k
 - [6] [Rigol MSO5000 Programming Guide प्रोग्रामिंग गाइड](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — Configuring the backend backend को configure करना](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — Brushing Up on Hardware Hacking Part 2 Hardware Hacking पर दोबारा अभ्यास, भाग 2](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

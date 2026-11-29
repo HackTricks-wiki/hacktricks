@@ -232,4 +232,5 @@ ESC11 का आकलन उस host पर करें जहाँ CA चल
 - [5] [SSL/TLS Client Authentication क्या है और यह कैसे काम करता है?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
+
 {{#include ../../banners/hacktricks-training.md}}

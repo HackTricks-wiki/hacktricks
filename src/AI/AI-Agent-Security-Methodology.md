@@ -135,4 +135,5 @@ A2A agent cards, task flows और उनसे जुड़े attack surface �
 - [7] [Jev को judge के रूप में इस्तेमाल करना: counterfeit policy, Jev को कैसे प्रभावित करती है](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Zero-Permission Manipulation: क्या हम Large Multimodal Model से संचालित GUI Agents पर भरोसा कर सकते हैं?](https://arxiv.org/html/2601.12349v1)
 - [9] [जब AI Assistant Hacker की Attack Chain का हिस्सा बन जाता है | Doubao Phone का Security Analysis](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -1119,4 +1119,5 @@ Check Point के अनुसार, ShadowPad का IIS module `HttpAddUrl` 
 - [65] [Yggdrasil configuration: peers से जुड़ना](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil FAQ: anonymity और peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: MythicRatatoskr Yggdrasil-enabled backdoor](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

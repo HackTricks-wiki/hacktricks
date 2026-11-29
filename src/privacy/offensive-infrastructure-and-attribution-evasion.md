@@ -314,4 +314,5 @@ Interactive C2 से timing का मज़बूत संबंध बनत
 - [15] [Unit 42 - Blinder Tunnel Campaign ने Iraqi Infrastructure को निशाना बनाया](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: AI ने Overlays बनाए। Victims के PIN खो गए](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — हस्ताक्षरित ChatGPT और Claude Binaries के ज़रिए पुराने Tricks का इस्तेमाल](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

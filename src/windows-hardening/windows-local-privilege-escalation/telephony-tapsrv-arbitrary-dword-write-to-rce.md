@@ -46,4 +46,5 @@ CreateFileW(pszDomainUser, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_EXISTING, 
 
 - [1] [लाइन पर कौन है? Windows Telephony Service में RCE का Exploitation (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)
+
 {{#include ../../banners/hacktricks-training.md}}

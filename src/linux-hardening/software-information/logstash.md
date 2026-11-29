@@ -195,4 +195,5 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 - [16] [Elasticsearch API: Logstash Pipeline बनाना या अपडेट करना](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash API: Pipelines की सेटिंग्स प्राप्त करना](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash API: Pipelines के आँकड़े प्राप्त करना](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

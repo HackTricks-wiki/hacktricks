@@ -129,4 +129,5 @@ Container FIM अक्सर वास्तविक write path को miss �
 - [9] [Wazuh FIM advanced settings](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [io_uring Rootkit Linux Security Tools को bypass करता है (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Filename access: synchronous, asynchronous, mapped और truncation paths को cover करना (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

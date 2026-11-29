@@ -109,4 +109,5 @@ sqlite -k <Obtained Key> config.dbx ".backup config.db" #This decompress the con
 - [4] [NIST CFReDS Data Leakage केस: Leakage के उत्तर](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Dropbox Forensics](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Windows में Google Drive के उपयोग के Artifacts](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

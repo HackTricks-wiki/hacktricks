@@ -112,4 +112,5 @@ Driver code के लिए ये नियम अपनाएँ:<sup>[[3]](#
 - [3] [Exodus Intelligence - Virtual Share से Physical Shell तक: LPE के लिए Windows के असंगत Access Control का लाभ उठाना](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - Object Handles](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - CreateProcessAsUserW function](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

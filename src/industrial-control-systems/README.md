@@ -54,4 +54,5 @@ Administrative access मिलने के बाद, system manager से ma
 - [2] [Synacktiv - Danfoss System-Managers SM800 और SC255 में Authentication bypass](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
 - [3] [Claroty Team82 - Controller को Freeze करें, Food को Defrost करें](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
 - [4] [Pen Test Partners - Fridge को गर्म करने के लिए nation state की ज़रूरत नहीं](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
+
 {{#include ../banners/hacktricks-training.md}}

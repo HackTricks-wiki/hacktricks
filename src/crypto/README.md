@@ -68,4 +68,5 @@ SageMath अक्सर algebraic, lattice, RSA और elliptic-curve की �
 
 - [1] [PyCryptodome दस्तावेज़ - इंस्टॉलेशन](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath दस्तावेज़ - इंस्टॉलेशन गाइड](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

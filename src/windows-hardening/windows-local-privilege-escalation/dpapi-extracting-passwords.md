@@ -526,4 +526,5 @@ Decryption से पूरी JSON configuration मिलती है, जि
 - [13] [CyberStrikeAI वास्तविक हमलों में: संगठनों पर वास्तविक दुनिया के हमलों में AI का उपयोग](https://securelist.com/tr/cyberstrikeai-attacks/121715)
 - [14] [Microsoft Learn - Encrypted Report Server Data संग्रहीत करना](https://learn.microsoft.com/en-us/sql/reporting-services/install-windows/ssrs-encryption-keys-store-encrypted-report-server-data?view=sql-server-ver16)
 - [15] [Microsoft Learn - RSReportServer.config configuration file](https://learn.microsoft.com/en-us/sql/reporting-services/report-server/rsreportserver-config-configuration-file?view=sql-server-ver17)
+
 {{#include ../../banners/hacktricks-training.md}}

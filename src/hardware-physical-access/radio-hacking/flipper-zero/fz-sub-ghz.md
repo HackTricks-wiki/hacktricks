@@ -107,4 +107,5 @@ Flipper Zero की समर्थित विक्रेताओं की 
 - [4] [Flipper Zero - मैन्युअल रूप से बनाया गया रिमोट जोड़ें](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - समर्थित Sub-GHz विक्रेता](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - क्षेत्रीय Sub-GHz फ़्रीक्वेंसी](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

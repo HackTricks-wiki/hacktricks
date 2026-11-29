@@ -213,4 +213,5 @@ Code signing internals (Code Directory, special slots, DER entitlements) के 
 - [7] [XNU mach-o/loader.h](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h)
 - [8] [SQLite Datatypes](https://sqlite.org/datatype3.html)
 - [9] [SQLite Autoincrement](https://sqlite.org/autoinc.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

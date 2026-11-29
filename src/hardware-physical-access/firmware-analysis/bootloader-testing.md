@@ -219,4 +219,5 @@ Android 16 के उन devices पर जो Qualcomm के ABL का उप
 - [14] [Secure Boot में बदलावों के लिए Windows Boot Manager revocations प्रबंधित करना](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [U-Boot patch: पढ़ने से पहले external data का आकार सीमित करना](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [छिपे हुए लाभ: U-Boot SPL में Signature Verification को bypass करना](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+
 {{#include ../../banners/hacktricks-training.md}}

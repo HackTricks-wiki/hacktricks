@@ -204,4 +204,5 @@ Signal के **frequency में modulate होने** और **symbol rate
 ## References
 
 - [1] [SigDigger - GNU/Linux और macOS के लिए मुफ़्त digital signal analyzer](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

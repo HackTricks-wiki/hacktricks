@@ -182,4 +182,5 @@ Elixir, Mix, Phoenix और कई Elixir releases अंततः Erlang VM श
 - [10] [Ruby documentation - Ruby command-line options](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [`erl` command and environment variables](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Elixir releases and VM environment options](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

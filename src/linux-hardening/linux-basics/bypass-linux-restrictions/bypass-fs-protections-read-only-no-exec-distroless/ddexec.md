@@ -92,4 +92,5 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 - [1] [DDexec: Linux पर binaries को बिना फ़ाइल के और चोरी-छिपे चलाने की तकनीक](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Linux मैनुअल पेज](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

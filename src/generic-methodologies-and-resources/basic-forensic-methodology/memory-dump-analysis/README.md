@@ -38,4 +38,5 @@ pcap के अंदर **malware** को **search** करना शुरू
 - [2] [Volatility Usage](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Minidump Files](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Visual Studio debugger में dump files का उपयोग](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

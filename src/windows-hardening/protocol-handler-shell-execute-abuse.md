@@ -45,4 +45,5 @@ Markdown या HTML रेंडर करने वाले Windows applicati
 - [1] [CVE-2026-20841: Windows Notepad में मनमाना कोड निष्पादन](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)
+
 {{#include ../banners/hacktricks-training.md}}

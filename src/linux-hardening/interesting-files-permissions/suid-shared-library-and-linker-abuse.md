@@ -197,4 +197,5 @@ find / -xdev -samefile /path/to/suid-wrapper -ls 2>/dev/null
 - [10] [objdump (GNU Binary Utilities)](https://www.sourceware.org/binutils/docs/binutils/objdump.html)
 - [11] [chroot(2) — Linux मैनुअल पृष्ठ](https://man7.org/linux/man-pages/man2/chroot.2.html)
 - [12] [proc_pid_fd(5) — Linux मैनुअल पृष्ठ](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html)
+
 {{#include ../../banners/hacktricks-training.md}}

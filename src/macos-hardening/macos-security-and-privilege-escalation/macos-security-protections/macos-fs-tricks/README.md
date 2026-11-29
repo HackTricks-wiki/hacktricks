@@ -460,4 +460,5 @@ int main() {
 - [5] [The Eclectic Light Company - कौन-से file systems और cloud services extended attributes को सुरक्षित रखते हैं?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - macOS Sandbox Escapes का एक नया युग](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Apple Vulnerabilities का खुलासा: diskarbitrationd और storagekitd Audit Story, भाग 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

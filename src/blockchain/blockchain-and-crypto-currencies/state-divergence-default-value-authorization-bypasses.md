@@ -80,4 +80,5 @@ High-signal regression properties हैं:<sup>[[1]](#references)[[2]](#refere
 - [1] [State divergence से unauthorized access संभव होता है (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - stale supply checks ठीक करें](https://github.com/provenance-io/provenance/pull/2734)
 - [3] [Provenance commit c81fd65 - total-supply authorization shortcut में zero supply अस्वीकार करें](https://github.com/provenance-io/provenance/commit/c81fd65f8ad48de42d5a6d68e761a0851c7e72c4)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -125,4 +125,5 @@ Modern CPUs shared resources के ज़रिए secrets leak करते �
 - [15] [USENIX Security — Printers पर Acoustic Side-Channel Attacks](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [DRAM का उपयोग करके Temperature की निगरानी](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Instructions का अनुसरण: ETM, ITM और TPIU के साथ Live ARM Tracing](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

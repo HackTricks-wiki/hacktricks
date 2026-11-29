@@ -37,4 +37,5 @@ Serial number को authenticator नहीं, बल्कि identifier म�
 - [1] [MacRumors - Apple ने randomized serial numbers पर संक्रमण शुरू किया](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - अपने Mac का model name और serial number खोजें](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Apple serial number के पीछे का अर्थ समझें](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

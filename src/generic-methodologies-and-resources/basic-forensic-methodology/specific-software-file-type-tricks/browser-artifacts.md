@@ -166,4 +166,5 @@ Opera का डेटा `/Users/$USER/Library/Application Support/com.operasof
 - [1] [वेब ब्राउज़र फॉरेंसिक्स: वेब ब्राउज़र का फॉरेंसिक विश्लेषण करने की मार्गदर्शिका](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS Incident Response | भाग 3: सिस्टम में हेरफेर](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [OS X Incident Response: Jaron Bradley द्वारा स्क्रिप्टिंग और विश्लेषण](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

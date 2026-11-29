@@ -103,4 +103,5 @@ Operational रूप से यह तब उपयोगी है, जब आ
 - [1] [TrustedSec - Notepad++ Plugins: Plug और Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ उपयोगकर्ता पुस्तिका - Plugins](https://npp-user-manual.org/docs/plugins/)
 - [3] [Notepad++ उपयोगकर्ता पुस्तिका - Plugin संचार](https://npp-user-manual.org/docs/plugin-communication/)
+
 {{#include ../../banners/hacktricks-training.md}}

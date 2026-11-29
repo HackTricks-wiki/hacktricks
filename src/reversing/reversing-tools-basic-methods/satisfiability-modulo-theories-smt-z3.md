@@ -298,4 +298,5 @@ else:
 - [1] [उदाहरणों सहित Z3Py मार्गदर्शिका (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Z3 मार्गदर्शिका - बिट-वेक्टर सिद्धांत (Microsoft z3guide)](https://microsoft.github.io/z3guide/)
 - [3] [Z3 प्रोग्रामिंग (Nikolaj Bjørner, Leonardo de Moura, Lev Nachmanson, Christoph Wintersteiger)](https://theory.stanford.edu/~nikolaj/programmingz3.html)
+
 {{#include ../../banners/hacktricks-training.md}}

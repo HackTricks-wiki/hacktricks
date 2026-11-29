@@ -166,5 +166,6 @@ Challenges में आम संकेत:
 - [1] [Trail of Bits - polynomials के ज़रिए "short-sleeve" RSA keys को factor करना](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [badkeys standalone tool](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

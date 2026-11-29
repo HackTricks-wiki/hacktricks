@@ -19,4 +19,5 @@ Community द्वारा मेंटेन किए गए firmware, appli
 
 - [1] [Flipper Zero - आधिकारिक उत्पाद परिचय](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

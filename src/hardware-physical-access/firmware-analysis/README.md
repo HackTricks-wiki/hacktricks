@@ -748,4 +748,5 @@ KMS के क्लोन पर root access के साथ:
 - [13] [R3n5k1/dellpwn - Dell BIOS password रिकवरी के लिए tooling](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Hardware Hacking पर जानकारी ताज़ा करना, भाग 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [हमने Cypherock Hardware Wallet को कैसे और क्यों hack किया: पूरी कहानी](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

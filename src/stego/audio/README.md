@@ -112,4 +112,5 @@ DTMF में प्रत्येक keypad signal को एक low group �
 - [7] [Jpinsoft/DeepSound — आधिकारिक repository और releases](https://github.com/Jpinsoft/DeepSound)
 - [8] [`dtmf-detect`](https://unframework.github.io/dtmf-detect/)
 - [9] [ribt/dtmf-decoder](https://github.com/ribt/dtmf-decoder)
+
 {{#include ../../banners/hacktricks-training.md}}

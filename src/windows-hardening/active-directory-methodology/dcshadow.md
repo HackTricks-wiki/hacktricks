@@ -100,4 +100,5 @@ Privileged groups को cross-check करने के लिए `Get-ADGroupM
 
 - [1] [TrustedSec - Primary Group के व्यवहार, reporting और exploitation में Adventures](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [ired.team में DCShadow का write-up](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)
+
 {{#include ../../banners/hacktricks-training.md}}

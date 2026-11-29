@@ -36,4 +36,5 @@ Flipper Zero **इन्फ्रारेड सिग्नल कैप्च
 ## References
 
 - [1] [Flipper Zero Infrared Port से TVs पर नियंत्रण पाना](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}
