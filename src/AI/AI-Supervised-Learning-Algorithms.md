@@ -165,9 +165,13 @@ Gde:
 > [!TIP]
 > *Primene u cybersecurity-ju:* Pošto su mnogi security problemi u suštini odluke tipa da/ne, Logistic Regression se široko koristi. Na primer, intrusion detection system može koristiti Logistic Regression da odluči da li je mrežna konekcija napad na osnovu karakteristika te konekcije. Kod detekcije phishing-a, Logistic Regression može kombinovati karakteristike veb-sajta (dužinu URL-a, prisustvo simbola "@", itd.) u verovatnoću da je u pitanju phishing. Korišćena je u ranim generacijama spam filtera i i dalje predstavlja snažnu osnovu za mnoge klasifikacione zadatke.
 
+<div><span class="translation-source-anchor" id="logistička-regresija-za-klasifikaciju-koja-nije-binarna"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>Logistic Regression za nebinarnu klasifikaciju
 
 Logistic Regression je osmišljena za binarnu klasifikaciju, ali se može proširiti za rad sa problemima sa više klasa pomoću tehnika kao što su **one-vs-rest** (OvR) ili **softmax regression**. Kod OvR-a, za svaku klasu trenira se poseban Logistic Regression model, pri čemu se ta klasa tretira kao pozitivna, a sve ostale kao negativne. Klasa sa najvećom predviđenom verovatnoćom bira se kao konačno predviđanje. Softmax regression proširuje Logistic Regression na više klasa tako što primenjuje softmax funkciju na izlazni sloj, čime proizvodi raspodelu verovatnoće po svim klasama.
+
+<div><span class="translation-source-anchor" id="ključne-karakteristike-logističke-regresije"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Ključne karakteristike Logistic Regression-a:**
 
@@ -667,6 +671,8 @@ SVM model će izneti metrike koje možemo uporediti sa logističkom regresijom n
 Naive Bayes je porodica **probabilističkih klasifikatora** zasnovana na primeni Bayesove teoreme uz snažnu pretpostavku nezavisnosti između karakteristika. Uprkos ovoj „naivnoj“ pretpostavci, Naive Bayes često radi iznenađujuće dobro u određenim primenama, naročito onima koje uključuju tekstualne ili kategoričke podatke, kao što je detekcija spama.<sup>[[9]](#references)</sup>
 
 
+<div><span class="translation-source-anchor" id="bajesova-teorema"></span></div>
+
 #### <span class="translation-source-anchor" id="bayes-theorem"></span>Bayesova teorema
 
 Bayesova teorema predstavlja osnovu Naive Bayes klasifikatora. Ona povezuje uslovne i marginalne verovatnoće slučajnih događaja. Formula je:
@@ -795,6 +801,8 @@ Uprkos jednostavnosti, k-NN može da modeluje veoma složene granice odlučivanj
 
 *Primene u cybersecurity-u:* k-NN se primenjuje za detekciju anomalija -- na primer, sistem za detekciju upada može označiti mrežni događaj kao zlonameran ako je većina njegovih najbližih suseda (prethodnih događaja) bila zlonamerna. Ako normalni saobraćaj formira klastere, a napadi predstavljaju izdvojene vrednosti, K-NN pristup (sa k=1 ili malim k) praktično predstavlja **detekciju anomalija pomoću najbližeg suseda**. K-NN se takođe koristio za klasifikaciju malware porodica pomoću binarnih vektora karakteristika: nova datoteka može biti klasifikovana kao pripadnik određene malware porodice ako je veoma bliska (u prostoru karakteristika) poznatim instancama te porodice. U praksi, k-NN nije toliko čest kao skalabilniji algoritmi, ali je konceptualno jednostavan i ponekad se koristi kao osnovni model ili za probleme manjeg obima.
 
+<div><span class="translation-source-anchor" id="ključne-karakteristike-k-nn-a"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-k-nn"></span>**Ključne karakteristike k-NN:**
 
 -   **Tip problema:** Klasifikacija (postoje i varijante za regresiju). To je metoda *lenjog učenja* -- nema eksplicitnog uklapanja modela.
@@ -889,6 +897,8 @@ Gradient Boosting Machines spadaju među najmoćnije algoritme za strukturirane 
 Najpopularnije implementacije poslednjih godina su **XGBoost**, **LightGBM** i **CatBoost**, koji su redom biblioteke za gradient boosting decision tree (GBDT). Bile su izuzetno uspešne na takmičenjima iz machine learning-a i u praktičnim primenama, često **postižući vrhunske performanse na tabelarnim skupovima podataka**. U cybersecurity oblasti, istraživači i praktičari koristili su gradient boosted tree modele za zadatke kao što su **malware detection** (korišćenjem osobina izdvojenih iz datoteka ili ponašanja tokom izvršavanja) i **network intrusion detection**. Na primer, gradient boosting model može kombinovati mnoga slaba pravila (tree modele), kao što je „ako postoji mnogo SYN paketa i neuobičajen port -> verovatno scan“, u snažan kombinovani detector koji uzima u obzir mnoge suptilne obrasce.
 
 Zašto su boosted tree modeli toliko efikasni? Svaki model u sekvenci trenira se na *preostalim greškama* (gradientima) predviđanja trenutnog ansambla. Na taj način model postepeno **„pojačava“** oblasti u kojima je slab. Korišćenje decision tree modela kao osnovnih modela omogućava konačnom modelu da obuhvati složene interakcije i nelinearne odnose. Boosting takođe u osnovi ima oblik ugrađene regularizacije: dodavanjem velikog broja malih tree modela (i korišćenjem learning rate-a za skaliranje njihovih doprinosa), često dobro generalizuje bez velikog overfitting-a, pod uslovom da su izabrani odgovarajući parametri.
+
+<div><span class="translation-source-anchor" id="ključne-karakteristike-gradijentnog-pojačavanja"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-gradient-boosting"></span>**Ključne karakteristike Gradient Boosting-a:**
 
