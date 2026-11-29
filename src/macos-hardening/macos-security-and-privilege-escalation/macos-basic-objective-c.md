@@ -70,9 +70,9 @@ MyVehicle *newVehicle = [MyVehicle new];
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Методи читання й запису властивостей
 
-Щоб **set** і **get** properties, це можна зробити за допомогою **dot notation** або так, ніби ви **викликаєте метод**:
+Щоб **задати** або **отримати** значення властивості, можна скористатися **крапковою нотацією** або **викликати метод** доступу:
 ```objectivec
 // Set
 newVehicle.numberOfWheels = 2;
@@ -91,11 +91,11 @@ _numberOfWheels = +10000;
 NSLog(@"Number of wheels: %i", self.numberOfLeaves);
 }
 ```
-### Protocols
+### <span class="translation-source-anchor" id="protocols"></span>Протоколи
 
-Protocols are a set of method declarations (without properties). A class that implements a protocol implements the declared methods.
+Протокол — це набір оголошень методів (без властивостей). Клас, який відповідає протоколу, реалізує оголошені в ньому методи.
 
-There are 2 types of methods: **mandatory** and **optional**. By **default**, a method is **mandatory** (but you can also indicate it with a **`@required`** tag). To indicate that a method is optional, use **`@optional`**.
+Є два типи методів: **обов’язкові** й **необов’язкові**. **За замовчуванням** метод є **обов’язковим**, але це також можна явно позначити директивою **`@required`**. Щоб позначити метод як необов’язковий, використовуйте **`@optional`**.
 ```objectivec
 @protocol myNewProtocol
 - (void) method1; //mandatory
