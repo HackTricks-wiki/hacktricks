@@ -56,7 +56,7 @@ seccomp와의 상호작용도 중요합니다. Unprivileged task는 일반적으
 
 가장 흔한 문제는 해당 control과 호환되는 environment에서 이를 활성화하지 않는 것입니다. Kubernetes에서는 `allowPrivilegeEscalation`을 활성화된 상태로 두는 것이 흔한 기본 운영 실수입니다. Docker와 Podman에서는 관련 security option을 생략하는 것이 동일한 효과를 냅니다. 또 다른 반복적인 failure mode는 container가 "not privileged"이므로 exec 시점의 privilege transition이 자동으로 무관하다고 가정하는 것입니다.
 
-더 미묘한 Kubernetes pitfall은 container가 `privileged`이거나 `CAP_SYS_ADMIN`을 가지고 있을 때 `allowPrivilegeEscalation: false`가 사람들이 예상하는 방식으로 적용되지 않는다는 점입니다. Kubernetes API 문서에는 이러한 경우 `allowPrivilegeEscalation`이 사실상 항상 true라고 명시되어 있습니다.<sup>[[2]](#references)</sup> 실제로 이는 해당 field를 최종 posture의 하나의 signal로 취급해야 하며, runtime이 최종적으로 `NoNewPrivs: 1`이 되었다는 보장으로 보아서는 안 된다는 의미입니다.
+더 미묘한 Kubernetes pitfall은 container가 `privileged`이거나 `CAP_SYS_ADMIN`을 가지고 있을 때 `allowPrivilegeEscalation: false`가 사람들이 예상하는 방식으로 적용되지 **않는다**는 점입니다. Kubernetes API 문서에는 이러한 경우 `allowPrivilegeEscalation`이 사실상 항상 true라고 명시되어 있습니다.<sup>[[2]](#references)</sup> 실제로 이는 해당 field를 최종 posture의 하나의 signal로 취급해야 하며, runtime이 최종적으로 `NoNewPrivs: 1`이 되었다는 보장으로 보아서는 안 된다는 의미입니다.
 
 ## Abuse
 
@@ -123,7 +123,7 @@ kubectl get pod <pod> -n <ns> -o jsonpath='{.spec.containers[*].securityContext.
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| 런타임 / 플랫폼 | 기본 상태 | 기본 동작 | 보호를 약화하는 일반적인 수동 설정 |
 | --- | --- | --- | --- |
 | Docker Engine | 기본적으로 활성화되지 않음 | `--security-opt no-new-privileges=true`로 명시적으로 활성화하며, `dockerd --no-new-privileges`를 통한 daemon-wide default도 존재함 | flag 생략, `--privileged` |
 | Podman | 기본적으로 활성화되지 않음 | `--security-opt no-new-privileges` 또는 이에 상응하는 security configuration으로 명시적으로 활성화함 | option 생략, `--privileged` |
