@@ -66,7 +66,7 @@ on:
         type: boolean
         default: false
       files:
-        description: "Optional comma-separated src/*.md paths to retry in addition to the language backlog"
+        description: "Optional comma-separated Markdown paths from the English source to retry in addition to the backlog"
         required: false
         default: ''
       translation_base_sha:
@@ -93,7 +93,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 0f043009794f791d9204242475d51d3755190612
+  SHARED_TRANSLATOR_REF: 05515e50ee45a668c9a505682d54ebec8ae8245f
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -306,6 +306,7 @@ jobs:
       LANDING_ONLY: ${{ inputs.landing_only }}
       STATIC_ONLY: ${{ inputs.landing_only || inputs.faq_only || inputs.welcome_only }}
       NAVIGATION_ONLY: ${{ inputs.navigation_only }}
+      INPUT_FILES: ${{ inputs.files }}
       LANGUAGE: ${{ matrix.language }}
       BRANCH:   ${{ matrix.branch }}
 
@@ -354,6 +355,17 @@ jobs:
           cp theme/discount.js /tmp/discount.js
           cp theme/discount.css /tmp/discount.css
 
+      - name: Validate requested retry files
+        if: ${{ inputs.files != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$NAVIGATION_ONLY" == true || "$STATIC_ONLY" == true ]]; then
+            echo "The files input requires the chapter translation workflow." >&2
+            exit 1
+          fi
+          python /tmp/translation_backlog.py check-retry-paths --language "$BRANCH" --source-ref "$SOURCE_REF" --extra-env INPUT_FILES
+
       - name: Save reference data
         if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         run: python /tmp/get_and_save_refs.py
@@ -383,7 +395,6 @@ jobs:
         shell: bash
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          INPUT_FILES: ${{ inputs.files }}
           BATCH_SIZE: ${{ inputs.batch_size || '80' }}
           TRANSLATION_BASE_SHA: ${{ inputs.translation_base_sha }}
           TRANSLATION_HEAD_SHA: ${{ inputs.translation_head_sha }}
