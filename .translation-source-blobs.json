@@ -23,6 +23,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md": "4ce27aee677825b5a10c5352a30b438800a92477",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md": "20f6aeb057b7dfc3e2e199b66208e02d5478d632",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "966260eef12bb4727f5643256e8a0f98e1106876",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md": "1ffdcab4d689f0f1d96a92a068d6cd48ffe83268",
     "src/linux-hardening/containers-namespaces/container-security/protections/README.md": "b5619c53063a7d3e44549286b0d5f7bacb4b480e",
     "src/linux-hardening/containers-namespaces/container-security/protections/apparmor.md": "7a1de02457b7573331fc005464a692bebc735a2f",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
