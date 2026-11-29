@@ -106,4 +106,5 @@ Do những hạn chế này, cách an toàn nhất là **chạy mỗi tiến tr�
 - [4] [Microsoft Learn – icacls](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls)
 - [5] [Mã nguồn Chromium – Chính sách toàn vẹn mặc định của sandbox Windows](https://github.com/chromium/chromium/blob/main/sandbox/policy/win/sandbox_win.cc#L212-L216)
 - [6] [Microsoft Learn – SID nổi tiếng](https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids)
+
 {{#include ../../banners/hacktricks-training.md}}

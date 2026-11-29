@@ -39,4 +39,5 @@ Hãy xem số sê-ri là mã định danh, không phải thông tin xác thực:
 - [1] [MacRumors - Apple bắt đầu chuyển sang số sê-ri ngẫu nhiên](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Tìm tên kiểu máy và số sê-ri của máy Mac](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Giải mã ý nghĩa của số sê-ri Apple](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

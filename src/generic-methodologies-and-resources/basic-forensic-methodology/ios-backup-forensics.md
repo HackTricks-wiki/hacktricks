@@ -175,4 +175,5 @@ Các phát hiện được bao quát bởi các quy tắc cấu trúc bao gồm:
 - [8] [Giới thiệu về bản sao lưu được mã hóa trên iPhone, iPad hoặc iPod touch (Apple Support)](https://support.apple.com/en-ie/108353)
 - [9] [Phân tích pháp chứng WhatsApp trên iOS bằng Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [Trình quét WhatsApp và trình phân giải đường dẫn ElegantBouncer](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

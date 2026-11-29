@@ -278,4 +278,5 @@ if (ObjC.available) {
 
 - [1] [Clang/LLVM: Xác thực con trỏ và các intrinsic của ptrauth.h (arm64e ABI)](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [2] [Mã nguồn mở của Apple - `objc-object.h` của Objective-C runtime](https://github.com/apple-oss-distributions/objc4/blob/main/runtime/objc-object.h)
+
 {{#include ../../../banners/hacktricks-training.md}}

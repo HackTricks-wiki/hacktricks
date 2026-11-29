@@ -342,4 +342,5 @@ protections/namespaces/network-namespace.md
 ## References
 
 - [1] [Thoát khỏi privileged container cho vui](https://pwning.systems/posts/escaping-containers-for-fun/)
+
 {{#include ../../../banners/hacktricks-training.md}}

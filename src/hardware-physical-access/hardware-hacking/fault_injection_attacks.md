@@ -10,4 +10,5 @@ Các kỹ thuật phổ biến thao túng điện áp nguồn hoặc xung nhịp
 
 - [1] [Hayashi và cộng sự - Phương pháp Fault Injection không xâm lấn, không cần tín hiệu kích hoạt, dựa trên nhiễu điện từ có chủ đích](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Tài liệu ChipWhisperer - Tổng quan và so sánh phần cứng thu thập](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

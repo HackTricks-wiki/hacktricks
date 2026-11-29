@@ -373,4 +373,5 @@ Một ví dụ gần đây tiêu biểu là **CVE-2022-48574**, trong đó cơ c
 - [2] [Moonlock — Cách thức khai thác NSServices hoạt động trên macOS](https://moonlock.com/nsservices-macos)
 - [3] [Apple — Giới thiệu về nội dung bảo mật của macOS Sonoma 14.6 (CVE-2024-40834)](https://support.apple.com/en-us/120911)
 - [4] [Apple — Giới thiệu về nội dung bảo mật của macOS Sequoia 15.4 (CVE-2025-30460)](https://support.apple.com/en-us/122373)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -185,4 +185,5 @@ Bạn cần BSDL của thiết bị để biết thứ tự bit của boundary r
 - [4] [VoidStar Security — Hacking JTAG bằng Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — Dò tìm JTAG qua GPIO](https://github.com/gremwell/go-jtagenum)
 - [6] [Hướng dẫn sử dụng OpenOCD — Cấu hình Debug Adapter](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

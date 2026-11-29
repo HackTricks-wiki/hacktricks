@@ -931,4 +931,5 @@ Cách trích xuất thường gặp:
 - [29] [Biểu đồ mã Unicode – Tags (U+E0000–U+E007F)](https://www.unicode.org/charts/PDF/UE0000.pdf)
 - [30] [Check Point Research — Giải phóng model, bán gateway: Prompt adware ẩn trong các gói jailbreak](https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/)
 - [31] [Chỉ thị tùy chỉnh Codex với AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
 {{#include ../banners/hacktricks-training.md}}

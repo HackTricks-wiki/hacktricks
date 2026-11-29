@@ -107,4 +107,5 @@ Hãy kiểm tra danh sách tần số chính thức theo khu vực trước khi 
 - [4] [Flipper Zero - Thêm điều khiển từ xa được tạo thủ công](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - Các nhà cung cấp Sub-GHz được hỗ trợ](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - Tần số Sub-GHz theo khu vực](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

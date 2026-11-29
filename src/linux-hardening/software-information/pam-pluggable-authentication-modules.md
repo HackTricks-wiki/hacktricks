@@ -232,4 +232,5 @@ Các báo cáo gần đây năm 2025 về backdoor Linux **Plague** cho thấy c
 - [17] [pam_ldap(5) - Trang hướng dẫn Debian](https://manpages.debian.org/testing/libpam-ldap/pam_ldap.5.en.html)
 - [18] [pam_sm_setcred(3) - Tài liệu Linux-PAM](https://man7.org/linux/man-pages/man3/pam_sm_setcred.3.html)
 - [19] [Thay đổi/Coi Authselect là bắt buộc - Wiki Dự án Fedora](https://fedoraproject.org/wiki/Changes/Make_Authselect_Mandatory)
+
 {{#include ../../banners/hacktricks-training.md}}

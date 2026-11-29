@@ -356,4 +356,5 @@ SELECT path FROM executables WHERE iCloudAccs = 1;" 2>/dev/null
 - [2] [Apple Developer — TCC](https://developer.apple.com/documentation/security/protecting-the-user-s-privacy)
 - [3] [OBTS v5.0 — "Điều gì xảy ra trên máy Mac của bạn sẽ ở lại trên iCloud của Apple?!" (Wojciech Regula)](https://www.youtube.com/watch?v=_6e2LhmxVc0)
 - [4] [Objective-See — Khai thác TCC](https://objective-see.org/blog/blog_0x4C.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

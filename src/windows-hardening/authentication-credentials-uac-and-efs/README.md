@@ -320,4 +320,5 @@ uac-user-account-control.md
 - [5] [NetSPI – 15 cách vượt qua PowerShell Execution Policy](https://blog.netspi.com/15-ways-to-bypass-the-powershell-execution-policy/)
 - [6] [Cách giải mã tệp EFS](https://github.com/gentilkiwi/mimikatz/wiki/howto-~-decrypt-EFS-files)
 - [7] [Microsoft - thuộc tính ms-DS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
+
 {{#include ../../banners/hacktricks-training.md}}

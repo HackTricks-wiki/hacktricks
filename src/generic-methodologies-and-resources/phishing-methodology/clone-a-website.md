@@ -41,4 +41,5 @@ Kho lưu trữ Social-Engineer Toolkit (SET) mô tả SET là một framework ki
 - [2] [Tài liệu Python `http.server`](https://docs.python.org/3/library/http.server.html)
 - [3] [Kho lưu trữ goclone](https://github.com/imthaghost/goclone)
 - [4] [Kho lưu trữ Social-Engineer Toolkit](https://github.com/trustedsec/social-engineer-toolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

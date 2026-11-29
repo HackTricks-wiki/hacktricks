@@ -63,4 +63,5 @@ Cách tiếp cận này tránh tải tệp trực tiếp và tận dụng các y
 
 - [1] [Từ niềm tin đến mối đe dọa: Invite Discord bị chiếm đoạt được dùng để phát tán malware qua nhiều giai đoạn](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Liên kết invite tùy chỉnh – Hỗ trợ Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)
+
 {{#include ../../banners/hacktricks-training.md}}

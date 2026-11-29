@@ -460,4 +460,5 @@ Tính năng này đặc biệt hữu ích để ngăn một số dạng lỗ h�
 - [5] [The Eclectic Light Company - Những hệ thống file và dịch vụ cloud nào giữ lại extended attributes?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - Kỷ nguyên mới của các vụ thoát khỏi macOS Sandbox](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Khám phá các lỗ hổng của Apple: Câu chuyện kiểm tra diskarbitrationd và storagekitd, Phần 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

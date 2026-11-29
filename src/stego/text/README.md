@@ -51,4 +51,5 @@ Nếu các khoảng chứa nhiều giá trị trong mỗi khai báo, trước ti
 - [2] [Irongeek: Steganography Unicode bằng ký tự có độ rộng bằng không và homoglyph](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — Danh sách mong muốn của Santa](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Hướng dẫn Debian: steganography khoảng trắng với `stegsnow`](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

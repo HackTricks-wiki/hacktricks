@@ -262,4 +262,5 @@ Sau chu kỳ thứ mười, EC đặt một cờ để yêu cầu BIOS xóa NVRA
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Biến điện thoại Android đã root thành thiết bị xác thực NFC và công cụ tự động hóa cho PC](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

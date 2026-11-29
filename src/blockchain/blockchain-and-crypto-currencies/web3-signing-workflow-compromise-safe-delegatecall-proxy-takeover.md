@@ -82,4 +82,5 @@ function transfer(address _to, uint256 _value) external {
 - [4] [EIP-712](https://eips.ethereum.org/EIPS/eip-712)
 - [5] [safe-client-gateway (GitHub)](https://github.com/safe-global/safe-client-gateway)
 - [6] [Nhật ký thay đổi Safe smart account v1.3.0 (GitHub)](https://github.com/safe-fndn/safe-smart-account/blob/main/CHANGELOG.md)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -132,4 +132,5 @@ Một bản sửa lỗi vững chắc phải bao quát mọi đường đi khi�
 - [5] [Kiểm tra shared-fragment phía consumer ESP trong Linux (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: Việc sử dụng Galois/Counter Mode (GCM) trong IPsec ESP](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Tài liệu kernel datapath của Open vSwitch](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -169,4 +169,5 @@ Với hầu hết các trường hợp container breakout, time namespace không
 
 - [1] [Trang hướng dẫn Linux `time_namespaces(7)`](https://man7.org/linux/man-pages/man7/time_namespaces.7.html)
 - [2] [Time Namespaces: Độ lệch đồng hồ theo từng container cho CLOCK_MONOTONIC / CLOCK_BOOTTIME - Linux Kernel Internals](https://kernel-internals.org/time/time-namespaces/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

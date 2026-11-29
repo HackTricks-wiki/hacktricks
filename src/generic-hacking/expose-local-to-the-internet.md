@@ -200,4 +200,5 @@ Các đối thủ đã lạm dụng tunnel tạm thời, bao gồm cả các end
 - [22] [Pinggy - Tunnel localhost đơn giản](https://pinggy.io/)
 - [23] [Proofpoint - Tác nhân đe dọa lạm dụng Cloudflare Tunnels để phát tán RAT](https://www.proofpoint.com/uk/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
 - [24] [Tài liệu Cloudflare - Định tuyến tunnel và các giao thức được hỗ trợ](https://developers.cloudflare.com/tunnel/concepts/routing/)
+
 {{#include ../banners/hacktricks-training.md}}

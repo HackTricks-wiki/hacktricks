@@ -92,4 +92,5 @@ Trên các phiên bản vẫn hỗ trợ tính năng này, lệnh sử dụng `/
 - [3] [Trang hướng dẫn sử dụng macOS `security(1)`](https://keith.github.io/xcode-man-pages/security.1.html)
 - [4] [Apple - Hướng dẫn lập trình Daemons and Services: Tạo các tác vụ launchd](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 - [5] [Dự án Security mã nguồn mở của Apple - `authd`](https://github.com/apple-oss-distributions/Security/tree/main/OSX/authd)
+
 {{#include ../../../banners/hacktricks-training.md}}

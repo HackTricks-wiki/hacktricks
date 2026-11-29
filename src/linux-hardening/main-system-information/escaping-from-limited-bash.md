@@ -372,4 +372,5 @@ debug.debug()
 - [15] [ssh_config(5) – Trang hướng dẫn OpenBSD](https://man.openbsd.org/ssh_config)
 - [16] [Sổ tay tham khảo Lua 5.4](https://www.lua.org/manual/5.4/manual.html)
 - [17] [GTFOArgs: Danh sách vector khai thác Argument Injection](https://gtfoargs.github.io/)
+
 {{#include ../../banners/hacktricks-training.md}}

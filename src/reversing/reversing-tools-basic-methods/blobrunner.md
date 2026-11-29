@@ -302,4 +302,5 @@ int main(int argc, char* argv[])
 
 - [1] [Debugging Shellcode bằng Time Travel với Binary Ninja](https://www.lrqa.com/en/cyber-labs/time-travel-debugging-shellcode-with-binary-ninja/)
 - [2] [Phân tích Shellcode bằng SCLauncher](https://www.thecyberyeti.com/post/analyzing-shellcode-with-sclauncher)
+
 {{#include ../../banners/hacktricks-training.md}}

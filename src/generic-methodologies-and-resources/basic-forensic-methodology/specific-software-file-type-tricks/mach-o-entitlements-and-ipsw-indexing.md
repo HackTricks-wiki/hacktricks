@@ -221,4 +221,5 @@ Ghi chú về tính khả chuyển của DB (nếu bạn tự triển khai index
 - [7] [XNU mach-o/loader.h](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h)
 - [8] [Kiểu dữ liệu SQLite](https://sqlite.org/datatype3.html)
 - [9] [Tự động tăng trong SQLite](https://sqlite.org/autoinc.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

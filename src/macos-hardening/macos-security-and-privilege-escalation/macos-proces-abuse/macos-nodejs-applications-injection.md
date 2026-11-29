@@ -94,4 +94,5 @@ Luôn xác nhận chính xác runtime và phiên bản, vì các flag được c
 - [1] [Tài liệu CLI Node.js — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` và URL `data:`](https://nodejs.org/api/esm.html#data-imports)
 - [3] [Node.js REPL — `NODE_REPL_EXTERNAL_MODULE`](https://nodejs.org/api/repl.html#environment-variable-options)
+
 {{#include ../../../banners/hacktricks-training.md}}

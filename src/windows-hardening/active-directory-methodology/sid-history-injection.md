@@ -160,5 +160,6 @@ raiseChild.py -target-exec 10.10.10.10 <child_domain>/username
 - [2] [Security Identifier (SID) là gì? - SentinelOne](https://www.sentinelone.com/blog/windows-sid-history-injection-exposure-blog/)
 - [3] [Các cân nhắc về bảo mật cho Trusts - Microsoft TechNet](https://technet.microsoft.com/library/cc835085.aspx)
 - [4] [itm8.com - SID Filter làm ranh giới bảo mật giữa các domain Phần 4](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+
 {{#include ../../banners/hacktricks-training.md}}
 

@@ -161,4 +161,5 @@ Trong nghiên cứu iOS và jailbreak, bạn vẫn sẽ thấy mô hình truyề
 - [4] [XNU — `bsd/sys/codesign.h` (các thao tác `CS_OPS_*` và `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c` (trình xử lý `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [Hướng dẫn bảo mật nền tảng Apple — Trust cache](https://support.apple.com/guide/security/trust-caches-sec7d38fbf97/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

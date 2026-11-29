@@ -15,4 +15,5 @@ Loạt công cụ này cho thấy sự đa dạng cần có trong các thử th�
 ## References
 
 - [1] [Phân tích tệp video và âm thanh – Cẩm nang CTF của Trail of Bits](https://trailofbits.github.io/ctf/forensics/)
+
 {{#include ../../../banners/hacktricks-training.md}}

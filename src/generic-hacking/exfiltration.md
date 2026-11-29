@@ -648,4 +648,5 @@ Sau đó, sao chép và dán văn bản vào windows-shell; một tệp có tên
 - [12] [RubyHack – Điều tra RubyGems và RubyDoc](https://www.rubyhack.ai/)
 - [13] [Nghiên cứu bảo mật JFrog – Phân tích GemStuffer](https://research.jfrog.com/post/gemstuffer-openai-rubygems)
 - [14] [API RubyGems.org – Các phương thức gem và webhook](https://guides.rubygems.org/rubygems-org-api/)
+
 {{#include ../banners/hacktricks-training.md}}

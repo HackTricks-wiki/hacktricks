@@ -182,4 +182,5 @@ Không giống hầu hết các kỹ thuật dựa trên tệp, payload `-eval` 
 - [10] [Tài liệu Ruby - Tùy chọn dòng lệnh Ruby](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [Lệnh `erl` và các biến môi trường](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Bản phát hành Elixir và tùy chọn môi trường VM](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -510,4 +510,5 @@ Loki được thiết kế để backdoor các ứng dụng Electron bằng các
 - [8] [Báo cáo HackerOne #1274695 - Lạm dụng tính năng debugging của Electron để tải xuống các tệp tùy ý](https://hackerone.com/reports/1274695)
 - [9] [Thò tay vào hũ cookie: Dump cookie bằng cổng Remote Debugger của Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Debug lỗi dump cookie bằng Remote Debugger của Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

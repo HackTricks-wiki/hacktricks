@@ -19,4 +19,5 @@ CVE-2025-6019 là một đường dẫn leo thang quyền trong `libblockdev` th
 - [1] [Thông báo CVE-2025-6018 của SUSE](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Bản cập nhật bảo mật pam-config của SUSE](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)
 - [3] [Thông báo CVE-2025-6019 của SUSE](https://www.suse.com/security/cve/CVE-2025-6019.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -38,4 +38,5 @@ Bạn nên **mở** tệp bằng **IDA** hoặc **Radare** để kiểm tra **ch
 - [2] [Cách sử dụng Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Tệp Minidump](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Sử dụng tệp dump trong trình debug của Visual Studio](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

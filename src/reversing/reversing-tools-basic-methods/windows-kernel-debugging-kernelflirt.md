@@ -145,4 +145,5 @@ Các thao tác này làm thay đổi trạng thái của process và kernel. S�
 
 - [1] [Kho lưu trữ KernelFlirt và tài liệu chính](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Tài liệu tham khảo console KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

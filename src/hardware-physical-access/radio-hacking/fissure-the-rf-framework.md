@@ -197,4 +197,5 @@ Chúng tôi ghi nhận và biết ơn những nhà phát triển sau:
 - [1] [FISSURE - Khung RF (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [Bài báo về FISSURE (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)
 - [3] [Tài liệu FISSURE - Cài đặt](https://fissure.readthedocs.io/en/latest/pages/installation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

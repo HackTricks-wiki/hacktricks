@@ -166,5 +166,6 @@ Các tài liệu khởi đầu hữu ích:
 - [1] [Trail of Bits - Phân tích thừa số các khóa RSA "short-sleeve" bằng đa thức](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [Công cụ badkeys độc lập](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

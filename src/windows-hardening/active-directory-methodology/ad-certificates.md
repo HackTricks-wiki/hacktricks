@@ -232,4 +232,5 @@ Microsoft triển khai theo ba giai đoạn (Compatibility → Audit → Enforce
 - [5] [Xác thực máy khách SSL/TLS là gì và hoạt động như thế nào?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -71,4 +71,5 @@ Người mua quyền chọn nhận được quyền, chứ không phải nghĩa 
 - [2] [CFTC - Những điều cơ bản về thị trường hợp đồng tương lai](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC - Hiểu các rủi ro khi giao dịch tiền tệ ảo](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [Bảng thuật ngữ CFTC - Quyền chọn, phí quyền chọn và thực hiện quyền](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

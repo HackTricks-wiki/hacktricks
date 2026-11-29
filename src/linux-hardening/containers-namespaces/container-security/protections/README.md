@@ -68,4 +68,5 @@ Nhiều vụ escape thực tế cũng phụ thuộc vào nội dung của host �
 - [2] [Control Group v2 - tài liệu kernel Linux](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 - [3] [capabilities(7) - trang hướng dẫn Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [4] [Seccomp BPF - tài liệu kernel Linux](https://docs.kernel.org/userspace-api/seccomp_filter.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

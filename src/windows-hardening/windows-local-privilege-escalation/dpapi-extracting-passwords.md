@@ -526,4 +526,5 @@ Giải mã sẽ thu được cấu hình JSON đầy đủ, bao gồm mọi **ki
 - [13] [CyberStrikeAI ngoài thực tế: việc sử dụng AI trong các cuộc tấn công thực tế nhằm vào tổ chức](https://securelist.com/tr/cyberstrikeai-attacks/121715)
 - [14] [Microsoft Learn - Lưu dữ liệu đã mã hóa của Report Server](https://learn.microsoft.com/en-us/sql/reporting-services/install-windows/ssrs-encryption-keys-store-encrypted-report-server-data?view=sql-server-ver16)
 - [15] [Microsoft Learn - Tệp cấu hình RSReportServer.config](https://learn.microsoft.com/en-us/sql/reporting-services/report-server/rsreportserver-config-configuration-file?view=sql-server-ver17)
+
 {{#include ../../banners/hacktricks-training.md}}

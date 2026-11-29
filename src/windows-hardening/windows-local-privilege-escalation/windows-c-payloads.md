@@ -333,4 +333,5 @@ Bản sửa tối thiểu cho một weaponized build: dùng `VirtualAlloc` để
 - [4] [Hàm UpdateProcThreadAttribute (ứng dụng Win32) - Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute)
 - [5] [Chuỗi khai thác mới cho phép bypass UAC trên Windows](https://www.darkreading.com/vulnerabilities-threats/exploit-chain-windows-uac-bypass)
 - [6] [Lazarus và FudModule Rootkit: Vượt ra ngoài BYOVD với Zero-Day từ Admin lên Kernel](https://www.gendigital.com/blog/insights/research/lazarus-and-the-fudmodule-rootkit-beyond-byovd-with-an-admin-to-kernel-zero-day)
+
 {{#include ../../banners/hacktricks-training.md}}

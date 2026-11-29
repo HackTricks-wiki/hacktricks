@@ -137,4 +137,5 @@ function initialize(address newOwner, bytes calldata initSig) external {
 - [5] [ERC-4337: Trừu tượng hóa tài khoản bằng Alt Mempool](https://eips.ethereum.org/EIPS/eip-4337)
 - [6] [ERC-7562: Quy tắc phạm vi validation cho trừu tượng hóa tài khoản](https://eips.ethereum.org/EIPS/eip-7562)
 - [7] [EIP-7702: Thiết lập code cho EOA](https://eips.ethereum.org/EIPS/eip-7702)
+
 {{#include ../../banners/hacktricks-training.md}}

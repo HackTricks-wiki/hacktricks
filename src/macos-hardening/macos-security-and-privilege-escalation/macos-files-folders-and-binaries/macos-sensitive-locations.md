@@ -346,4 +346,5 @@ Cũng có thể lấy thông tin về daemon và các kết nối bằng cách s
 - [4] [9to5Mac – Apple giải quyết lo ngại về quyền riêng tư xung quanh cơ sở dữ liệu Notification Center trong macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/)
 - [5] [SRA Labs – Bẻ khóa mật khẩu macOS](https://labs.sra.io/posts/macospasswordcracking)
 - [6] [Hashcat – Các hash mẫu cho macOS v10.8+ (PBKDF2-SHA512)](https://hashcat.net/wiki/doku.php?id=example_hashes)
+
 {{#include ../../../banners/hacktricks-training.md}}

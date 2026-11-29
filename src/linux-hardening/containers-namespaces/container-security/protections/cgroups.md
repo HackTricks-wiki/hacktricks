@@ -278,4 +278,5 @@ Nếu phát hiện **cgroup v1**, các mount controller có thể ghi và contai
 - [1] [Tìm hiểu về các cách thoát khỏi Docker container](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Thoát khỏi container privileged - Control Groups release_agent](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
 - [3] [Lỗ hổng Linux mới CVE-2022-0492 ảnh hưởng đến Cgroups: Container có thể thoát ra ngoài không?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

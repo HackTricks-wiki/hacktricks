@@ -64,4 +64,5 @@ Nghiên cứu về run-only của SentinelOne mô tả cách khôi phục cấu 
 - [5] [Jinmo/applescript-disassembler](https://github.com/Jinmo/applescript-disassembler)
 - [6] [SentineLabs/aevt_decompile](https://github.com/SentineLabs/aevt_decompile)
 - [7] [Các ví dụ AppleScripts của abbeycode](https://github.com/abbeycode/AppleScripts)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

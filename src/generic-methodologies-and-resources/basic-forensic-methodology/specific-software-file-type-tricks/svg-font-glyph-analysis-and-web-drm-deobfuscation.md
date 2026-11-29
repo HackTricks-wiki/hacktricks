@@ -290,4 +290,5 @@ curl 'https://read.amazon.com/renderer/render' \
 - [4] [scikit-image – Chỉ số tương đồng cấu trúc (SSIM)](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity)
 - [5] [SVG 1.1 – Thuộc tính tô màu](https://www.w3.org/TR/SVG11/painting.html#FillRuleProperty)
 - [6] [resvg – Thư viện kết xuất SVG](https://github.com/linebender/resvg)
+
 {{#include ../../../banners/hacktricks-training.md}}

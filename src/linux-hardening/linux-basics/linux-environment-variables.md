@@ -434,4 +434,5 @@ Một công việc chạy nền, một công việc bị tạm dừng và lệnh
 - [9] [Tài liệu Vim - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath và tự động tải module PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [Cài đặt cấu hình gỡ lỗi và lập hồ sơ .NET (các biến profiler `CORECLR_`/`DOTNET_`/`COR_`)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

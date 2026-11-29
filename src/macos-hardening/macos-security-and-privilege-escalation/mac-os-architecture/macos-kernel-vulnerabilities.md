@@ -130,4 +130,5 @@ spctl --status                    # Confirm Gatekeeper state
 - [4] [Tingting Yin et al. - KextFuzz: Fuzzing kernel extension của macOS trên Apple Silicon bằng cách khai thác các biện pháp giảm thiểu (USENIX Security '23)](https://www.usenix.org/conference/usenixsecurity23/presentation/yin)
 - [5] [Ivan Fratric (Project Zero) - Fuzzing kernel extension của macOS đơn giản trong userspace bằng IDA và TinyInst](https://projectzero.google/2024/11/simple-macos-kernel-extension-fuzzing.html)
 - [6] [Giới thiệu về nội dung bảo mật của macOS Sonoma 14.4 - Apple Support](https://support.apple.com/en-us/120895)
+
 {{#include ../../../banners/hacktricks-training.md}}

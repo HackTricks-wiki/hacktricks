@@ -166,4 +166,5 @@ Các đường dẫn và lệnh này rất quan trọng để truy cập và hi�
 - [1] [Pháp y trình duyệt web: Hướng dẫn thực hiện phân tích pháp y trình duyệt web](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Ứng phó sự cố macOS | Phần 3: Thao túng hệ thống](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Ứng phó sự cố OS X: Lập trình kịch bản và phân tích, của Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -109,4 +109,5 @@ Các bảng khác trong cơ sở dữ liệu này chứa những thông tin thú
 - [4] [Vụ rò rỉ dữ liệu NIST CFReDS: Đáp án về vụ rò rỉ](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Pháp chứng Dropbox](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Dấu vết sử dụng Google Drive trên Windows](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

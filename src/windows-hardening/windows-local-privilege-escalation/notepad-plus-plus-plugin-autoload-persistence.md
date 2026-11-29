@@ -103,4 +103,5 @@ Một plugin được weaponize có thể biến Notepad++ thành **reflective D
 - [1] [TrustedSec - Plugin Notepad++: Cắm và Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Sổ tay người dùng Notepad++ - Plugins](https://npp-user-manual.org/docs/plugins/)
 - [3] [Sổ tay người dùng Notepad++ - Giao tiếp Plugin](https://npp-user-manual.org/docs/plugin-communication/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -121,4 +121,5 @@ Ghi chú:
 
 - [1] [HTB Reaper: Lỗi leak format string + stack BOF → VirtualAlloc ROP (RCE) và đánh cắp kernel token](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
 - [2] [FuzzySecurity – Windows Kernel ExploitDev (ví dụ đánh cắp token)](https://www.fuzzysecurity.com/tutorials/expDev/17.html)
+
 {{#include ../../banners/hacktricks-training.md}}

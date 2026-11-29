@@ -158,4 +158,5 @@ Tìm thêm ví dụ trong các liên kết công cụ.
 - [4] [Ron Masas (@RonMasas) trên X](https://twitter.com/RonMasas/status/1758106347222995007)
 - [5] [Thay đổi các tùy chọn chuyển đổi gỡ lỗi từ xa để tăng cường bảo mật - Chrome for Developers](https://developer.chrome.com/blog/remote-debugging-port)
 - [6] [Bị một Extension chiếm quyền: Lạm dụng Chrome DevTools Protocol thông qua Debugger API (arXiv:2305.11506)](https://arxiv.org/abs/2305.11506)
+
 {{#include ../../../banners/hacktricks-training.md}}

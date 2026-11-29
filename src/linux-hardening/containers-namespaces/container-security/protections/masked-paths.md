@@ -126,4 +126,5 @@ Các đường dẫn bị che thường được thiết lập mặc định. V�
 - [4] [Thông báo bảo mật runc: race ở nguồn mount của đường dẫn bị che](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [5] [Tài liệu hướng dẫn findmnt(8)](https://man7.org/linux/man-pages/man8/findmnt.8.html)
 - [6] [Tài liệu hướng dẫn keyrings(7)](https://man7.org/linux/man-pages/man7/keyrings.7.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

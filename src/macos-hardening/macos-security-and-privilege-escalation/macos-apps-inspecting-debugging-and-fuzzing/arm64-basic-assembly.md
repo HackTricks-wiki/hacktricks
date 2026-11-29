@@ -816,4 +816,5 @@ call_execve:
 - [4] [Apple Developer - 712 Objc Msgsend](https://developer.apple.com/documentation/objectivec/1456712-objc_msgsend)
 - [5] [Arm - Sổ tay tham chiếu kiến trúc Arm dành cho kiến trúc A-profile](https://developer.arm.com/documentation/ddi0487/latest)
 - [6] [Apple Platform Security - Tính toàn vẹn của hệ điều hành](https://support.apple.com/guide/security/sec8b776536b/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

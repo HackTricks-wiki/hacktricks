@@ -415,4 +415,5 @@ Node đó cũng để lộ `core_pattern`, `modprobe`, `binfmt_misc/register`, `
 
 - [1] [Các tệp và đường dẫn cục bộ được Kubelet sử dụng](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [container cilium-agent có thể truy cập host thông qua mount `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

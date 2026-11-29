@@ -80,4 +80,5 @@ Cuối cùng, vấn đề này được khắc phục bằng cách cấp quyền
 - [1] [OBTS v3.0: "Bảo mật điểm cuối & Sự thiếu an toàn" - Scott Knight](https://www.youtube.com/watch?v=jaVkpM1UqOs)
 - [2] [Knight.sc - Các thành phần bên trong của System Extension](https://knight.sc/reverse%20engineering/2019/08/24/system-extension-internals.html)
 - [3] [#OBTS v5.0: "Gót chân Achilles của EndpointSecurity" - Fitzl Csaba](https://www.youtube.com/watch?v=lQO7tvNCoTI)
+
 {{#include ../../../banners/hacktricks-training.md}}

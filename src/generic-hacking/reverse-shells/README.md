@@ -47,4 +47,5 @@ Một số công cụ web và dòng lệnh có thể tạo payload bind shell v�
 - [8] [Reverse Shell Generator](https://weibell.github.io/reverse-shell-generator/)
 - [9] [revshellgen - Công cụ tạo reverse shell viết bằng Python 3](https://github.com/t0thkr1s/revshellgen)
 - [10] [rsg (ReverShellGenerator) - Công cụ tạo nhiều cách thực hiện reverse shell](https://github.com/mthbernardes/rsg)
+
 {{#include ../../banners/hacktricks-training.md}}

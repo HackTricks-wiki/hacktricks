@@ -290,4 +290,5 @@ mount
 - [8] [DEF CON 31 - Đau đầu - SIP Bypass độc đáo trên MacOS - Or, Pearse, Bohra](https://www.youtube.com/watch?v=zxZesAN-TEk)
 - [9] [Apple giảm thiểu lỗ hổng trong Installer Scripts - Blog Kandji](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts)
 - [10] [CVE-2022-26712: POC cho SIP-Bypass thậm chí còn vừa trong một tweet](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
+
 {{#include ../../../banners/hacktricks-training.md}}

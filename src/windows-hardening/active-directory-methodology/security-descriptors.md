@@ -54,4 +54,5 @@ Xem [**Silver Tickets**](silver-ticket.md) để tìm hiểu cách bạn có th�
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)
 - [3] [DAMP - Dự án sửa đổi ACL tùy ý](https://github.com/HarmJ0y/DAMP)
 - [4] [Microsoft Learn — Định dạng chuỗi Security descriptor](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -195,4 +195,5 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 - [16] [API Elasticsearch: Tạo hoặc cập nhật pipeline Logstash](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [API Logstash: Lấy cài đặt cho các pipeline](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [API Logstash: Lấy thống kê cho các pipeline](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

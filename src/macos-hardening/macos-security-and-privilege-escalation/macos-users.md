@@ -37,4 +37,5 @@ macOS cũng hỗ trợ các tài khoản ứng dụng từ nhà cung cấp bên 
 
 - [1] [Apple Developer — Payload quản lý thiết bị Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Quyền và quyền sở hữu BSD: tài khoản quản trị và root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

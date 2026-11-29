@@ -254,4 +254,5 @@ Sử dụng `display()` cho dữ liệu đầu vào không đáng tin cậy và 
 - [6] [Pyodide – Tải package](https://pyodide.org/en/stable/usage/loading-packages.html)
 - [7] [NVD – CVE-2022-30286](https://nvd.nist.gov/vuln/detail/CVE-2022-30286)
 - [8] [Triển khai `pyscript.py` của PyScript 2022.05.1](https://github.com/pyscript/pyscript/blob/2022.05.1/pyscriptjs/src/pyscript.py)
+
 {{#include ../../banners/hacktricks-training.md}}

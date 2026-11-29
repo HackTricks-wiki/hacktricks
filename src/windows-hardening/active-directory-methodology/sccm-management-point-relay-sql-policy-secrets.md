@@ -233,4 +233,5 @@ Trên client, thu thập `C:\Windows\CCM\Logs\AppEnforce.log` để xem chi ti�
 - [7] [Làm rõ cách thực thi ứng dụng SCCM](https://specterops.io/blog/2026/09/10/unmasking-sccm-application-execution/)
 - [8] [Phương thức IWbemServices::ExecMethodAsync](https://learn.microsoft.com/en-us/windows/win32/api/wbemcli/nf-wbemcli-iwbemservices-execmethodasync)
 - [9] [Tham khảo tệp log - Configuration Manager](https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/log-files)
+
 {{#include ../../banners/hacktricks-training.md}}

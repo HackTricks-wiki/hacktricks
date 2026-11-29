@@ -84,4 +84,5 @@ Trong hầu hết môi trường, UTS namespace nên được xem là một lớ
 
 - [1] [`uts_namespaces(7)` - Linux manual page](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
 - [2] [Open Container Initiative - Linux container namespaces](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

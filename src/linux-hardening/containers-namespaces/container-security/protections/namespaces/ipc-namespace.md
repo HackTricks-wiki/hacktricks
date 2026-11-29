@@ -106,4 +106,5 @@ IPC hiếm khi được chú ý nhiều như các loại namespace lớn hơn, n
 - [1] [`ipc_namespaces(7)` - Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
 - [2] [`shm_overview(7)` - Trang hướng dẫn Linux](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
 - [3] [Tài liệu tham khảo API Kubernetes - PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

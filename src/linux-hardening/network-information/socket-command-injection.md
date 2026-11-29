@@ -85,4 +85,5 @@ Ghi chú:
 
 - [1] [Jailbreak webOS cho vui (chỉ để giải trí)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS TV: Path Traversal, vượt qua xác thực và chiếm quyền kiểm soát hoàn toàn thiết bị (công bố của SSD)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -133,4 +133,5 @@ Quy tắc chính để đảm bảo tính di động rất đơn giản: **khái
 - [1] [namespaces(7) - trang hướng dẫn Linux](https://man7.org/linux/man-pages/man7/namespaces.7.html)
 - [2] [Open Container Initiative - namespace container Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 - [3] [Tài liệu tham khảo API Kubernetes - namespace host của PodSpec](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

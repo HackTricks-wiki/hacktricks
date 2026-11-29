@@ -599,4 +599,5 @@ Dùng `dbusmap --enable-probes` hoặc `busctl call` thủ công để xác nh�
 - [5] [taviso/dbusmap - "Nmap cho D-Bus"](https://github.com/taviso/dbusmap)
 - [6] [initstring/uptux](https://github.com/initstring/uptux)
 - [7] [dbus.freedesktop.org - tài liệu D-Bus](http://dbus.freedesktop.org/doc/dbus-specification.html)
+
 {{#include ../../banners/hacktricks-training.md}}

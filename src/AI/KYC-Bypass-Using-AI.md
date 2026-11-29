@@ -48,4 +48,5 @@ Khi rà soát một tích hợp KYC hoặc kiểm tra tính sống, hãy xác mi
 - [4] [MDN - MediaDevices.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
 - [5] [Nhà phát triển Android — Play Integrity API](https://developer.android.com/google/play/integrity)
 - [6] [Nhà phát triển Apple — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
+
 {{#include ../banners/hacktricks-training.md}}

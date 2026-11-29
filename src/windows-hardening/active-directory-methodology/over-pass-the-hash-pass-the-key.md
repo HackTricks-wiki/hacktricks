@@ -106,5 +106,6 @@ Bạn cũng có thể tạo vùng cách ly tương tự ngay trong Rubeus bằng
 - [1] [Tarlogic - Kerberos (II): Tấn công Kerberos như thế nào?](https://www.tarlogic.com/es/blog/como-atacar-kerberos/)
 - [2] [GhostPack - Rubeus (Kho lưu trữ GitHub)](https://github.com/GhostPack/Rubeus)
 - [3] [Microsoft Learn - Phát hiện và khắc phục việc sử dụng RC4 trong Kerberos](https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos)
+
 {{#include ../../banners/hacktricks-training.md}}
 

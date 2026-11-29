@@ -416,6 +416,7 @@ static void customConstructor(int argc, const char **argv) {
 - [1] [Method Swizzling - NSHipster](https://nshipster.com/method-swizzling/)
 - [2] [facebook/fishhook: Thư viện đơn giản hóa quy trình liên kết lại động các symbol trong tệp nhị phân Mach-O](https://github.com/facebook/fishhook)
 - [3] [Xác thực con trỏ — Tài liệu Clang](https://clang.llvm.org/docs/PointerAuthentication.html)
+
 {{#include ../../../banners/hacktricks-training.md}}
 
 

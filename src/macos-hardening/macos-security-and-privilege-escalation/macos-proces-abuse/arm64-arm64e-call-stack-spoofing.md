@@ -130,4 +130,5 @@ Kết quả này cho thấy một lỗi ranh giới tin cậy nghiêm trọng đ
 - [2] [LLVM - Định nghĩa mã hóa compact unwind của Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Pointer Authentication](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Chuẩn gọi thủ tục cho kiến trúc Arm 64-bit](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

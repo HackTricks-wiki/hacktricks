@@ -189,4 +189,5 @@ client.write(b"OP\x00\x01...")
 - [6] [pipetap – công cụ proxy named pipe trên Windows](https://sensepost.com/blog/2025/pipetap-a-windows-named-pipe-proxy-tool/)
 - [7] [Synacktiv: Hooking Named Pipe trên Windows](https://www.synacktiv.com/en/publications/hooking-windows-named-pipes.html)
 - [8] [Synacktiv: thats_no_pipe](https://github.com/synacktiv/thats_no_pipe)
+
 {{#include ../../banners/hacktricks-training.md}}

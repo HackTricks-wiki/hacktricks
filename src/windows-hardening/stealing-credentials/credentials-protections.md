@@ -214,4 +214,5 @@ Các biện pháp bảo vệ này được kích hoạt ngay khi người dùng 
 - [9] [Quản lý Windows Defender Credential Guard (Microsoft Learn)](https://docs.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-manage)
 - [10] [Nhóm bảo mật Protected Users (Microsoft Learn)](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
 - [11] [Phụ lục C: Tài khoản và nhóm được bảo vệ trong Active Directory (Microsoft Learn)](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory)
+
 {{#include ../../banners/hacktricks-training.md}}

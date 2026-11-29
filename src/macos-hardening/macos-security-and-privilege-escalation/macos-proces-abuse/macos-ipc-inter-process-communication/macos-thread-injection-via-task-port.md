@@ -187,4 +187,5 @@ Phân phối ứng dụng của bạn **mà không có** entitlement `com.apple.
 - [1] [Vượt qua các hạn chế đối với platform binary bằng task_threads() - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
 - [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)
 - [3] [ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE - Tài liệu dành cho nhà phát triển của Apple](https://developer.apple.com/documentation/endpointsecurity/es_event_type_notify_remote_thread_create)
+
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -177,4 +177,5 @@ PingCastle.exe --healthcheck --server corp.local --user bob --password "P@ssw0rd
 - [2] [RustHound-CE](https://github.com/g0h4n/RustHound-CE)
 - [3] [Vượt ra ngoài ACL: Lập bản đồ các đường leo thang đặc quyền Windows bằng BloodHound](https://www.synacktiv.com/en/publications/beyond-acls-mapping-windows-privilege-escalation-paths-with-bloodhound.html)
 - [4] [ADPathFinder: Lập bản đồ đường tấn công OpenGraph trong BloodHound CE](https://www.netspi.com/blog/technical-blog/network-pentesting/adpathfinder-opengraph-attack-path-mapping-in-bloodhound-ce/)
+
 {{#include ../../banners/hacktricks-training.md}}

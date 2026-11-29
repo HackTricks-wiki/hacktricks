@@ -332,4 +332,5 @@ WHERE tccPermsStr LIKE '%kTCCServiceListenEvent%'
 - [2] [Apple Developer — API trợ năng](https://developer.apple.com/documentation/applicationservices/axuielement_h)
 - [3] [Apple Developer — ScreenCaptureKit](https://developer.apple.com/documentation/screencapturekit)
 - [4] [Objective-See — Sự kiện tổng hợp và bảo mật giao diện người dùng trên macOS](https://objective-see.org/blog/blog_0x36.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

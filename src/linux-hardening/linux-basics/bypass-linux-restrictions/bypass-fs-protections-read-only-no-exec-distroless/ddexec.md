@@ -92,4 +92,5 @@ Chặn cái này đi, EDR.
 
 - [1] [DDexec: Kỹ thuật chạy file binary không cần tệp và một cách kín đáo trên Linux](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — trang hướng dẫn sử dụng Linux](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

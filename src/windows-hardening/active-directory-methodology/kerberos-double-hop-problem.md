@@ -131,4 +131,5 @@ Sau khi seed cache, chạy lại `Invoke-Command`/`New-PSSession` từ hop #1: L
 - [4] [Khắc phục vấn đề PowerShell nhiều hop mà không dùng CredSSP](https://4sysops.com/archives/solve-the-powershell-multi-hop-problem-without-using-credssp/)
 - [5] [Ngày 9 tháng 4 năm 2024—KB5036896 (OS Build 17763.5696)](https://support.microsoft.com/en-au/topic/april-9-2024-kb5036896-os-build-17763-5696-efb580f1-2ce4-4695-b76c-d2068a00fb92)
 - [6] [LSA Whisperer](https://specterops.io/blog/2024/04/17/lsa-whisperer/)
+
 {{#include ../../banners/hacktricks-training.md}}

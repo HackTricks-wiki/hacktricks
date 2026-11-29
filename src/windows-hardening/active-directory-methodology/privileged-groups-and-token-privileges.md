@@ -404,4 +404,5 @@ Nếu ACL của service cấp cho nhóm này quyền thay đổi/start, hãy tr�
 - [17] [Undocumented NT Internals – Hàm NtLoadDriver (Internet Archive)](https://web.archive.org/web/20200313000124/http://undocumented.ntinternals.net/index.html?page=UserMode%2FUndocumented%20Functions%2FExecutable%20Images%2FNtLoadDriver.html)
 - [18] [MS-ADTS - Quy tắc ủy quyền khôi phục đối tượng đã xóa](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/c7279698-8aed-4e0b-b750-97c29f11b004)
 - [19] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+
 {{#include ../../banners/hacktricks-training.md}}

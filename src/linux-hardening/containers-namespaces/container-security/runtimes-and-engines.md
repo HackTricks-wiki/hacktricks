@@ -116,4 +116,5 @@ Các CVE runtime gần đây như `CVE-2024-21626` trong `runc`, các race condi
 ## References
 
 - [1] [Thoát khỏi Docker thông qua runC – Giải thích CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
+
 {{#include ../../../banners/hacktricks-training.md}}

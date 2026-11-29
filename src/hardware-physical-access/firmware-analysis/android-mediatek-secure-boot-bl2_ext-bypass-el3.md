@@ -141,4 +141,5 @@ async fn main() -> Result<()> {
 - [3] [Bản phát hành Fenrir pacman-v2.0 (gói bypass NothingOS 4)](https://github.com/R0rt1z2/fenrir/releases/tag/pacman-v2.0)
 - [4] [The Cyber Express – PoC Fenrir phá vỡ secure boot trên Nothing Phone 2a/CMF1](https://thecyberexpress.com/fenrir-poc-for-nothing-phone-2a-cmf1/)
 - [5] [Penumbra – công cụ flash/readback DA & seccfg của MTK](https://github.com/shomykohai/penumbra)
+
 {{#include ../../banners/hacktricks-training.md}}

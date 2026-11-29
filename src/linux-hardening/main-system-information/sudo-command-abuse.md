@@ -321,4 +321,5 @@ Shell script chạy bằng root qua sudo gọi [`mktemp -u` / `--dry-run`](https
 - [26] [Script cài đặt PKGBUILD(5) — Trang hướng dẫn Arch](https://man.archlinux.org/man/core/pacman/PKGBUILD.5.en)
 - [27] [Volexity — VerdantBamboo: Lại thêm một BRICKSTORM trong Firewall](https://www.volexity.com/blog/2026/06/04/verdantbamboo-just-another-brickstorm-in-the-firewall/)
 - [28] [GNU Coreutils — `tee`: Chuyển hướng đầu ra đến nhiều tệp hoặc tiến trình](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

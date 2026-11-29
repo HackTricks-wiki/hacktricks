@@ -43,4 +43,5 @@ ls \\dc-host-name\C$
 - [2] [ADSecurity: Duy trì quyền truy cập dai dẳng trong Active Directory một cách tinh vi #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)
 - [3] [ADSecurity: Duy trì quyền truy cập dai dẳng trong Active Directory một cách tinh vi #13 — Duy trì quyền truy cập dai dẳng bằng DSRM v2](https://adsecurity.org/?p=1785)
 - [4] [Microsoft: Sự kiện 4657 — Một giá trị registry đã được sửa đổi](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
+
 {{#include ../../banners/hacktricks-training.md}}

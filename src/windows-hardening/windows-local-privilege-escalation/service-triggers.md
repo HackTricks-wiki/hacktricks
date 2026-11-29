@@ -170,4 +170,5 @@ named-pipe-client-impersonation.md
 - [4] [TrustedSec Titanis (liệt kê trigger SCM)](https://github.com/trustedsec/Titanis)
 - [5] [Reverse npsvctrig.sys - Trigger service Named Pipe (Inbits)](https://inbits-sec.com/posts/npsvctrig-notes/)
 - [6] [Khởi chạy WebClient Service bằng chương trình (Tyranid)](https://www.tiraniddo.dev/2015/03/starting-webclient-service.html)
+
 {{#include ../../banners/hacktricks-training.md}}

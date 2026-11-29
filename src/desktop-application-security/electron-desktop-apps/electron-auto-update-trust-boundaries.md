@@ -39,4 +39,5 @@ Hãy xác minh rằng mục tiêu cũng cung cấp các thuộc tính sau.<sup>[
 
 - [1] [Bản triển khai tham chiếu ElectronSafeUpdater của Doyensec](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Thiết kế cơ chế tự động cập nhật Electron an toàn](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

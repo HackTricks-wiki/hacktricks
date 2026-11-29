@@ -250,4 +250,5 @@ Vì nó đi kèm thêm các binary, hãy dự kiến AV/EDR sẽ cảnh báo nhi
 - [13] [BeichenDream/PrintNotifyPotato](https://github.com/BeichenDream/PrintNotifyPotato)
 - [14] [Check Point Research – Bên trong Ink Dragon: Hé lộ mạng relay và cách thức hoạt động bên trong của một chiến dịch tấn công lén lút](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
 - [15] [DeadPotato – Bản làm lại GodPotato tích hợp sẵn các module hậu khai thác](https://github.com/lypd0/DeadPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

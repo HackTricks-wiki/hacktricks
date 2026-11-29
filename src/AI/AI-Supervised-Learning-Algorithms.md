@@ -1024,4 +1024,5 @@ Các phương pháp tiếp cận neural network được mô tả trong [trang d
 - [11] [Giải mã GBDT: Cách LightGBM, XGBoost và CatBoost hoạt động - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: Cải thiện hiệu suất mô hình bằng cách kết hợp các điểm mạnh - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Deep Learning cải thiện hệ thống phát hiện xâm nhập như thế nào](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

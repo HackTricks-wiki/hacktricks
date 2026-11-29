@@ -618,4 +618,5 @@ npm start
 - [23] [REA: Reverse Engineer Anything](https://github.com/morluto/rea)
 - [24] [Tái dựng artifact JavaScript bằng REA](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [Quy trình ứng dụng JavaScript nhiều lớp bằng REA](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

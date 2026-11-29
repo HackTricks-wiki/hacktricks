@@ -1119,4 +1119,5 @@ Báo cáo tương tự cũng trình bày chi tiết các giá trị mặc địn
 - [65] [Cấu hình Yggdrasil: kết nối với các peer](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Câu hỏi thường gặp về Yggdrasil: tính ẩn danh và peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: Backdoor MythicRatatoskr hỗ trợ Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

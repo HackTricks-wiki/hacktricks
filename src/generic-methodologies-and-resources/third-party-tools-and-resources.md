@@ -123,4 +123,5 @@ Giả lập firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) là n�
 ## References
 
 - [1] [Hướng dẫn kiểm thử bảo mật web OWASP](https://owasp.org/www-project-web-security-testing-guide/)
+
 {{#include ../banners/hacktricks-training.md}}

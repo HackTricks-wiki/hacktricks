@@ -88,4 +88,5 @@ Khi thử nghiệm trên một hệ thống rolling code lắp thêm cho xe, **g
 - [4] [Cách hack xe hơi - tái tạo RollJam bằng YARD Stick One / RTL-SDR](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [Mã nguồn OpenSesame](https://github.com/samyk/opensesame)
 - [6] [Khuyến cáo thực thi của FCC - thực thi quy định về thiết bị gây nhiễu](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

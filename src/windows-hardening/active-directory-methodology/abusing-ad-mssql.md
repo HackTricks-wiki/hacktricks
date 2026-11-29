@@ -330,4 +330,5 @@ sccm-management-point-relay-sql-policy-secrets.md
 - [6] [lefayjey – SharpSQLPwn](https://github.com/lefayjey/SharpSQLPwn)
 - [7] [HeidiSQL](https://www.heidisql.com)
 - [8] [CCob – SweetPotato](https://github.com/CCob/SweetPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

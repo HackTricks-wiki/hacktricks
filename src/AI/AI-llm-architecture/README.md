@@ -112,4 +112,5 @@ Bạn nên bắt đầu bằng cách đọc bài viết này để nắm một s
 ## References
 
 - [1] [Build a Large Language Model (From Scratch) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
+
 {{#include ../../banners/hacktricks-training.md}}

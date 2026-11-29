@@ -91,4 +91,5 @@ Cụ thể, đối số bị thay thế bằng cách tác động đến các đ
 - [2] [RCE trong ứng dụng Discord Desktop](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Context isolation](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [Bản sửa đổi parser `node-cross-spawn` và các đường dẫn chính xác được sử dụng trong chuỗi khai thác (dòng 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

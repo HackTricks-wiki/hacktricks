@@ -149,4 +149,5 @@ Tóm lại, ACL và ACE giúp xác định quyền kiểm soát truy cập chín
 
 - [1] [Cách hệ thống sử dụng ACL - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL và ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)
+
 {{#include ../../banners/hacktricks-training.md}}

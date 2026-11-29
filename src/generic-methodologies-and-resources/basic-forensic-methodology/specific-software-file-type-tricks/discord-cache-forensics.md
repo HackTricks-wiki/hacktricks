@@ -97,4 +97,5 @@ CLI định nghĩa các tùy chọn và tên đầu ra sau:<sup>[[2]](#reference
 - [5] [Disk Cache](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Discord làm C2 và bằng chứng cache còn sót lại](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord Webhooks – Thực thi Webhook](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

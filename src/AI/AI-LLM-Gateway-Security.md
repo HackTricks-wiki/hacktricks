@@ -71,4 +71,5 @@ Content-Type: application/json
 - [5] [AWS — Cách hoạt động của Instance Metadata Service phiên bản 2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-v2-how-it-works.html)
 - [6] [Thông báo bảo mật LiteLLM — endpoint cấu hình proxy không hạn chế](https://github.com/advisories/GHSA-53mr-6c8q-9789)
 - [7] [Triển khai chuyển tiếp header pass-through của LiteLLM](https://github.com/BerriAI/litellm/blob/v1.84.0/litellm/passthrough/utils.py)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -258,4 +258,5 @@ Nếu một bài kiểm thử khiến thiết bị ngoại vi bị treo, hãy t�
 - [3] [Microchip — Datasheet EEPROM nối tiếp I²C AT24C256C](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Thăm dò hộp đen: phân tích bảo mật chip bảo mật MJA1 của Xiaomi](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Wrapper mật mã MJA1 của Mijia BLE SDK](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

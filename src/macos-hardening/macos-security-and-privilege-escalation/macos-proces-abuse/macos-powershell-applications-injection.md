@@ -84,4 +84,5 @@ Trên Windows, việc đặt biến môi trường **`$Env:PSExecutionPolicyPref
 - [3] [about_PSModulePath và tự động tải module](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [4] [Cài đặt cấu hình gỡ lỗi và profiling .NET (các biến profiler CORECLR_/DOTNET_)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [about_Execution_Policies (PSExecutionPolicyPreference)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
 {{#include ../../../banners/hacktricks-training.md}}

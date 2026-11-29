@@ -52,4 +52,5 @@ Khi tương thích, hãy bật tính năng bảo vệ LSA bổ sung và điều 
 - [3] [Kho lưu trữ Mimikatz - `mimilib`](https://github.com/gentilkiwi/mimikatz/tree/master/mimilib)
 - [4] [Microsoft Learn - Sự kiện bảo mật 4657](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
 - [5] [Microsoft Learn - Cấu hình tính năng bảo vệ LSA bổ sung](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+
 {{#include ../../banners/hacktricks-training.md}}

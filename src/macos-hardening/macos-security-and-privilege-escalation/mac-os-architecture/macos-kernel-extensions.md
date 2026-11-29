@@ -302,4 +302,5 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 - [1] [Bảo mật DriverKit cho macOS - Hướng dẫn Bảo mật Nền tảng Apple](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Phân tích CVE-2024-44243, một cách bypass System Integrity Protection trên macOS thông qua kernel extensions - Blog Bảo mật Microsoft](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
 - [3] [Microsoft phát hiện lỗ hổng macOS mới, Shrootless, có thể bypass System Integrity Protection - Blog Bảo mật Microsoft](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
+
 {{#include ../../../banners/hacktricks-training.md}}

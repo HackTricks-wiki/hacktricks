@@ -135,4 +135,5 @@ Bộ lọc prompt và system prompt tốt hơn có thể làm tăng chi phí cho
 - [7] [Jev làm giám khảo: Chính sách giả mạo điều hướng Jev như thế nào](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Thao túng không cần quyền: Chúng ta có thể tin các GUI Agent được hỗ trợ bởi mô hình đa phương thức lớn không?](https://arxiv.org/html/2601.12349v1)
 - [9] [Khi trợ lý AI trở thành một mắt xích trong chuỗi tấn công của hacker | Phân tích bảo mật Doubao Phone](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -253,4 +253,5 @@ Hai lưu ý thực tế:
 - [1] [Microsoft: Các lưu ý bảo mật về JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)
 - [3] [Microsoft: Lỗi `0x80090322` khi kết nối PowerShell với máy chủ từ xa qua WinRM](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 {{#include ../../banners/hacktricks-training.md}}

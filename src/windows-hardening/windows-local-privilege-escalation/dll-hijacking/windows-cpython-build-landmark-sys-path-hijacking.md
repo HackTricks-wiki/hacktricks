@@ -98,4 +98,5 @@ Bản sửa upstream loại bỏ fallback `VPATH\Modules\Setup.local` và dùng 
 - [2] [Sự cố CPython #151544 - Có thể bật đường dẫn tìm kiếm trong cây mã nguồn mà không cần sửa đổi thư mục cài đặt](https://github.com/python/cpython/issues/151544)
 - [3] [Yêu cầu pull CPython #151545 - Loại bỏ fallback `VPATH/Modules/Setup.local`](https://github.com/python/cpython/pull/151545)
 - [4] [Tài liệu Python - Tệp cấu hình đường dẫn `site`](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

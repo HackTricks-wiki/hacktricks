@@ -117,4 +117,5 @@ Các chi tiết triển khai quan trọng được ghi nhận trên hệ điều
 - [9] [Bảo mật nền tảng Apple - Rapid Security Response trong hệ điều hành Apple](https://support.apple.com/guide/security/sec87fc038c2/web)
 - [10] [Bảo mật nền tảng Apple - Cập nhật phần mềm an toàn](https://support.apple.com/guide/security/secure-software-updates-secf683e0b36/web)
 - [11] [Bảo mật nền tảng Apple - Tính toàn vẹn của hệ điều hành](https://support.apple.com/guide/security/sec8b776536b/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

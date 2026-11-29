@@ -471,4 +471,5 @@ int main(void) {
 - [8] [CVE-2019-8805: Leo thang đặc quyền trong framework EndpointSecurity của Apple (SecureLayer7)](https://blog.securelayer7.net/applied-endpointsecurity-framework-previlege-escalation/?utm_source=pocket_shared)
 - [9] [Mã nguồn mở Apple — AuthorizationDB.h](https://github.com/aosm/Security/blob/master/Security/libsecurity_authorization/lib/AuthorizationDB.h)
 - [10] [Tài liệu tham khảo về quyền Authorization (dssw.co.uk)](https://www.dssw.co.uk/reference/authorization-rights/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

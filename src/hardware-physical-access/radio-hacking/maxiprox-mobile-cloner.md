@@ -80,4 +80,5 @@ Quy trình chuyển đổi này dựa trên loạt nghiên cứu “Let’s Clon
 ## References
 
 - [1] [Clone một thiết bị clone – Phần 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -159,4 +159,5 @@ Tiếp theo, tải [test_clsid.bat ](https://github.com/ohpe/juicy-potato/blob/m
 - [2] [Trao cho JuicyPotato cơ hội thứ hai: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)
 - [3] [Trang dự án Juicy Potato (ohpe.it)](http://ohpe.it/juicy-potato/)
 - [4] [Rotten Potato - Leo thang đặc quyền từ tài khoản dịch vụ lên SYSTEM](https://foxglovesecurity.com/2016/09/26/rotten-potato-privilege-escalation-from-service-accounts-to-system/)
+
 {{#include ../../banners/hacktricks-training.md}}

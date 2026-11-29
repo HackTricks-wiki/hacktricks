@@ -259,4 +259,5 @@ swift-inspect dump-concurrency <pid-or-name> # Darwin-only
 
 - [1] [Cho phép hay không cho phép get-task-allow: Phân tích bảo mật macOS](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
 - [2] [Trang hướng dẫn man của leaks(1)](https://keith.github.io/xcode-man-pages/leaks.1.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

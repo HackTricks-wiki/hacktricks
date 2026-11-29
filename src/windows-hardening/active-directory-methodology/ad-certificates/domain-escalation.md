@@ -1175,4 +1175,5 @@ Cả hai tình huống đều làm **tăng bề mặt tấn công** giữa các 
 - [25] [Microsoft – Sự kiện 4768: Đã yêu cầu vé xác thực Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – Sự kiện 4769: Đã yêu cầu vé dịch vụ Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – Bộ công cụ khai thác AD CS bằng PowerShell](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

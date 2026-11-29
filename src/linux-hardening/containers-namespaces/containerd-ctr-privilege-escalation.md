@@ -57,4 +57,5 @@ container-security/
 - [4] [Tài liệu về shared-subtree của Linux kernel](https://docs.kernel.org/filesystems/sharedsubtree.html)
 - [5] [Gói OCI của containerd: `WithPrivileged`](https://pkg.go.dev/github.com/containerd/containerd%40v1.7.33/oci)
 - [6] [Các cờ lệnh `ctr` của containerd](https://github.com/containerd/containerd/blob/main/cmd/ctr/commands/commands.go)
+
 {{#include ../../banners/hacktricks-training.md}}

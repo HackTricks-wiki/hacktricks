@@ -39,4 +39,5 @@ Primitive này chỉ cho phép tạo file hoặc directory được bảo vệ. 
 - [1] [Exodus Intelligence - Lỗ hổng leo thang đặc quyền TOCTOU trong Windows Cloud Files Minifilter của Microsoft](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - Hàm CfCreatePlaceholders](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)
 - [3] [Microsoft Learn - Hàm MmProbeAndLockPages](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-mmprobeandlockpages)
+
 {{#include ../../banners/hacktricks-training.md}}

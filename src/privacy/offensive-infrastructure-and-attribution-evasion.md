@@ -314,4 +314,5 @@ Nếu một nhà cung cấp thông thường có thể điền mọi cột, ki�
 - [15] [Unit 42 - Chiến dịch Blinder Tunnel nhắm vào hạ tầng Iraq](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: AI tạo các lớp phủ. Nạn nhân mất mã PIN](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Thủ thuật cũ được triển khai thông qua binary ChatGPT và Claude có chữ ký](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

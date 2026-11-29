@@ -109,4 +109,5 @@ Kết quả vẫn chỉ là một quan sát thưa, không phải bản dump đ�
 - [5] [VoidStar Security — Mở rộng Scapy cho kỹ thuật đảo ngược phần cứng](https://voidstarsec.com/blog/scapy-spi-reconstruction)
 - [6] [spidump — Ghi lại và tái dựng trace SPI/QSPI](https://github.com/wrongbaud/spidump)
 - [7] [Bộ phân tích QSPI cho Saleae Logic/KingstVIS](https://github.com/AddioElectronics/QSPI-Analyzer)
+
 {{#include ../../banners/hacktricks-training.md}}

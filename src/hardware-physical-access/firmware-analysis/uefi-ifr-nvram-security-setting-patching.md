@@ -90,4 +90,5 @@ Sau một bản vá thành công và tương thích với bản build, gọi Sti
 - [7] [UEFITool - Trình xem và phân tích ảnh firmware UEFI](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - Trích xuất IFR UEFI thành văn bản dễ đọc](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [Tài liệu flashrom - Programmer và các thao tác đọc/ghi](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

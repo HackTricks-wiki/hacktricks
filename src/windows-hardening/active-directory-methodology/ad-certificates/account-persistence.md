@@ -212,4 +212,5 @@ Quản trị viên nên giám sát và cảnh báo về:
 - [5] [Almond Offensive Security – Xác thực bằng chứng chỉ khi PKINIT không được hỗ trợ](https://offsec.almond.consulting/authenticating-with-certificates-when-pkinit-is-not-supported.html)
 - [6] [Microsoft Community Hub – Giới thiệu Issuer/SID AltSecID mới](https://techcommunity.microsoft.com/blog/publicsectorblog/introducing-a-new-issuersid-altsecid/4454231)
 - [7] [SpecterOps – Certified Pre-Owned: Lạm dụng Active Directory Certificate Services](https://specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -358,4 +358,5 @@ Tên DNS chứa thông tin đích được tuần tự hóa cũng có thể hư�
 - [5] [NTLM Reflection đã chết, NTLM Reflection muôn năm!](https://www.synacktiv.com/en/publications/ntlm-reflection-is-dead-long-live-ntlm-reflection-an-in-depth-analysis-of-cve-2025)
 - [6] [MSRC – CVE-2025-33073](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-33073)
 - [7] [Crack NTLMv2 Hash – 801Labs (Internet Archive)](https://web.archive.org/web/20211206031936/http://www.801labs.org/research-portal/post/cracking-an-ntlmv2-hash/)
+
 {{#include ../../banners/hacktricks-training.md}}

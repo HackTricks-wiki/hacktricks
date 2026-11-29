@@ -172,4 +172,5 @@ Trợ lý chuyển đổi nhị phân sang hình ảnh:
 - [5] [dCode — Hình ảnh nhị phân](https://www.dcode.fr/binary-image)
 - [6] [Branah — Công cụ dịch Braille](https://www.branah.com/braille-translator)
 - [7] [0xRick - Tài nguyên Steganography](https://0xrick.github.io/lists/stego/)
+
 {{#include ../../banners/hacktricks-training.md}}

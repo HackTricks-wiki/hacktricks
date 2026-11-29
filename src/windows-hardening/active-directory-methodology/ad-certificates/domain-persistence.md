@@ -148,4 +148,5 @@ Nếu domain controller đang ở chế độ **Full Enforcement**, hãy thêm `
 - [3] [SpecterOps – Certify 2.0 (forge tích hợp hỗ trợ SID)](https://specterops.io/blog/2025/08/11/certify-2-0/)
 - [4] [Tổng quan về lạm dụng gia hạn ESC14](https://www.adcs-security.com/attacks/esc14)
 - [5] [SpecterOps – Certified Pre-Owned: Lạm dụng Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

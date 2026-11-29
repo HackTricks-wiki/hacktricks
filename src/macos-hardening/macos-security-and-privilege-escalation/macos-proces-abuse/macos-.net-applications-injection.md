@@ -147,4 +147,5 @@ Có thể xem toàn bộ mã POC để injection vào PowerShell [tại đây](h
 
 - [1] [Adam Chester (xpnsec) - Injection trên macOS qua framework của bên thứ ba](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [Thiết kế host startup hook của .NET runtime](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

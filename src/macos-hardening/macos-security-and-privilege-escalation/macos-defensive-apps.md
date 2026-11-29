@@ -78,4 +78,5 @@ sudo eslogger tcc_modify
 
 - [1] [Objective-See - TCCing là Tin mới được! Apple cuối cùng đã thêm các sự kiện TCC vào Endpoint Security!](https://objective-see.org/blog/blog_0x7F.html)
 - [2] [Red Canary - Giới thiệu: Mac Monitor](https://redcanary.com/blog/threat-detection/mac-monitor/)
+
 {{#include ../../banners/hacktricks-training.md}}

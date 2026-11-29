@@ -82,4 +82,5 @@ Diễn giải thực tế:
 - [6] [Microsoft - Lỗ hổng ánh xạ certificate Kerberos CVE-2025-26647](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-26647)
 - [7] [Microsoft Learn - Tổng quan về Delegated Managed Service Accounts](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-overview)
 - [8] [Microsoft Learn - Yêu cầu đối với certificate smart card và xác thực KDC](https://learn.microsoft.com/en-us/windows/security/identity-protection/smart-cards/smart-card-certificate-requirements-and-enumeration)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -177,4 +177,5 @@ Khi đánh giá một container, hãy luôn xem xét network namespace cùng v�
 - [2] [Linux `network_namespaces(7)` và tính cô lập của abstract UNIX socket](https://man7.org/linux/man-pages/man7/network_namespaces.7.html)
 - [3] [Thông báo bảo mật của containerd: abstract Unix domain socket bị lộ cho container dùng host network](https://github.com/containerd/containerd/security/advisories/GHSA-36xw-fx78-c5r4)
 - [4] [Yêu cầu về eBPF token và capability đối với các chương trình eBPF liên quan đến network](https://docs.ebpf.io/linux/concepts/token/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

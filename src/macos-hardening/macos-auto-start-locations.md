@@ -2715,4 +2715,5 @@ Quan sát chỉ đọc trên macOS 26: `/Library/DirectoryServices/PlugIns` và 
 - [58] [PEP 829 — Tệp cấu hình khởi động gói](https://peps.python.org/pep-0829/)
 - [59] [Tài liệu `site` của Python 3.15 — các điểm vào khi khởi động](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 và tệp `.start`](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

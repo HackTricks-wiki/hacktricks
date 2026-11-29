@@ -36,4 +36,5 @@ Flipper Zero có thể **thu tín hiệu hồng ngoại**. Nếu nhận diện �
 ## References
 
 - [1] [Chiếm quyền điều khiển TV bằng cổng hồng ngoại của Flipper Zero](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -535,4 +535,5 @@ Chạy lệnh từ **cùng package** và với **cùng mục tiêu `-fuzz`** đ�
 - [27] [Dùng snapshot để tìm ra CVE-2026-9539](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
 - [29] [Project Zero - Fuzzer đối đầu AI: So sánh Fuzzilli và BigSleep trên các JavaScript engine](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+
 {{#include ../banners/hacktricks-training.md}}

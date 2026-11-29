@@ -141,4 +141,5 @@ Dùng cách này để:
 - [3] [Bộ công cụ phân tích firmware](https://github.com/attify/firmware-analysis-toolkit)
 - [4] [Metasploit - Cách sử dụng `msfvenom`](https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html)
 - [5] [Chúng tôi hack ví phần cứng Cypherock như thế nào và vì sao: Toàn bộ câu chuyện](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

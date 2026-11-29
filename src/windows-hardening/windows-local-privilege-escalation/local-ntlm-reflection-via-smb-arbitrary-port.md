@@ -105,4 +105,5 @@ Các công cụ thường dùng trong bài viết công khai:<sup>[[1]](#referen
 - [2] [Microsoft Learn - Cấu hình các port SMB thay thế cho Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)
 - [3] [Microsoft Learn - WNetAddConnection4W](https://learn.microsoft.com/en-us/windows/win32/api/winnetwk/nf-winnetwk-wnetaddconnection4w)
 - [4] [MSRC - CVE-2026-24294](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-24294)
+
 {{#include ../../banners/hacktricks-training.md}}

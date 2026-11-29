@@ -115,4 +115,5 @@ Vì vậy, bài học hiện đại mang tính tổng quát là: bất cứ khi 
 - [2] [BirkeP - Lỗ hổng nâng cao đặc quyền trong Active Directory Domain Services (CVE-2025-21293)](https://birkep.github.io/posts/Windows-LPE/)
 - [3] [itm4n - EoP do quyền Registry không an toàn của dịch vụ Windows RpcEptMapper](https://itm4n.github.io/windows-registry-rpceptmapper-eop/)
 - [4] [itm4n - Perfusion (exploit cho lỗ hổng quyền của khóa Registry RpcEptMapper)](https://github.com/itm4n/Perfusion)
+
 {{#include ../../banners/hacktricks-training.md}}

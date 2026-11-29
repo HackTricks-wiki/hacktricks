@@ -146,4 +146,5 @@ T
 - [1] [OBTS v6.0: "Giải mã (& Bypass) Background Task Management của macOS" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Công cụ mới dành cho nhà phát triển: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
 - [3] [Quản lý mục đăng nhập và tác vụ nền trên Mac - Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

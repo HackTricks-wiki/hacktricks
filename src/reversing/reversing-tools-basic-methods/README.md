@@ -769,4 +769,5 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [26] [Triển khai khôi phục khóa của gore](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
 - [27] [Định dạng blob mã hóa của gore](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [Triển khai lệnh và khôi phục của gore](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

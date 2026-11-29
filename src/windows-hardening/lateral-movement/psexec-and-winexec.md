@@ -189,4 +189,5 @@ Các dấu vết thường gặp trên máy chủ/mạng khi sử dụng kỹ th
 - [6] [GitHub - SharpMove](https://github.com/0xthirteen/SharpMove)
 - [7] [Microsoft Learn - Tài khoản LocalSystem](https://learn.microsoft.com/en-us/windows/win32/services/localsystem-account)
 - [8] [Microsoft Learn - Hàm `CreateService`](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicea)
+
 {{#include ../../banners/hacktricks-training.md}}

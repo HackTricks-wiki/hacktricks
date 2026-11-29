@@ -46,4 +46,5 @@
 - [13] [Leaked.Domains - Tìm kiếm toàn diện](https://leaked.domains/)
 - [14] [WhiteIntel - Nền tảng tình báo và giám sát Dark Web](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -306,4 +306,5 @@ Telemetry gần đây của Red Canary cho thấy chỉ báo ổn định **khô
 - [6] [Red Canary – Thông tin tình báo: Tháng 2 năm 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – Thông tin tình báo: Tháng 6 năm 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – Từ sao đến lượt ủng hộ: Danh tiếng giả tiếp sức cho malware chiếm quyền clipboard tiền mã hóa](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

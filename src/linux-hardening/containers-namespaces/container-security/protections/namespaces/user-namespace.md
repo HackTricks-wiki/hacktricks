@@ -139,4 +139,5 @@ Nếu workload chạy với UID 0 và mapping cho thấy UID này tương ứng 
 - [2] [Tài liệu Docker - Cô lập container bằng user namespace](https://docs.docker.com/engine/security/userns-remap/)
 - [3] [Tài liệu Kubernetes - User namespaces](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
 - [4] [Tài liệu Incus - Bảo mật và container không đặc quyền](https://linuxcontainers.org/incus/docs/main/explanation/security/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

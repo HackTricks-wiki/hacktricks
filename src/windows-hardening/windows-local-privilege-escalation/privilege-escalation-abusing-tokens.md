@@ -235,4 +235,5 @@ Bảng cheatsheet đầy đủ về quyền token tại [https://github.com/gtwo
 - [4] [Microsoft – Robocopy (chế độ sao lưu `/b` bỏ qua kiểm tra ACL của tệp/thư mục)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – Thực hiện tác vụ bảo trì ổ đĩa (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → trích xuất khóa CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

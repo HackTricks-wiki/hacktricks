@@ -105,4 +105,5 @@ Thiết bị gây jamming phản ứng có thể phát tín hiệu sau khi phát
 - [7] [NVD - CVE-2022-45228](https://nvd.nist.gov/vuln/detail/CVE-2022-45228)
 - [8] [Danh mục luận văn CTU - Phân tích bảo mật giao thức LPWAN bằng công nghệ SDR](https://fit.cvut.cz/en/faculty/people/5076-ing-jiri-dostal-ph-d/theses)
 - [9] [Transceiver GNU Radio `gr-lora_sdr` của EPFL](https://github.com/tapparelj/gr-lora_sdr)
+
 {{#include ../../banners/hacktricks-training.md}}

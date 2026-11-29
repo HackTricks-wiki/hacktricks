@@ -112,4 +112,5 @@ Các bản cập nhật tháng 12 năm 2025 của Microsoft đã khắc phục c
 - [3] [Exodus Intelligence - Từ Virtual Share đến Physical Shell: Khai thác cơ chế kiểm soát truy cập thiếu nhất quán của Windows để nâng quyền cục bộ](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - Object Handles](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - Hàm CreateProcessAsUserW](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

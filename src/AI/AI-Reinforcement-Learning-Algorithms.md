@@ -122,4 +122,5 @@ Thay vì các mảng ảnh tĩnh, những nghiên cứu MADRL gần đây dùng 
 - [4] [RLHFPoison: Tấn công poisoning reward cho RLHF](https://aclanthology.org/2024.acl-long.140/)
 - [5] [Sutton và Barto – Học tăng cường: Giới thiệu, ấn bản thứ hai](http://incompleteideas.net/book/the-book-2nd.html)
 - [6] [Watkins và Dayan – Q-learning](https://link.springer.com/article/10.1007/BF00992698)
+
 {{#include ../banners/hacktricks-training.md}}

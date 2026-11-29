@@ -107,4 +107,5 @@ otool -L /Applications/App.app/Contents/MacOS/App
 - [1] [Đưa process injection vào tầm nhìn: khai thác ứng dụng macOS bằng nib files (2024)](https://sector7.computest.nl/post/2024-04-bringing-process-injection-into-view-exploiting-all-macos-apps-using-nib-files/)
 - [2] [Bài viết về Dirty NIB và can thiệp tài nguyên bundle (2024)](https://karol-mazurek.medium.com/snake-apple-app-bundle-ext-f5c43a3c84c4)
 - [3] [Apple Developer - Tài liệu tham khảo về khóa Apple Info.plist](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Introduction/Introduction.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

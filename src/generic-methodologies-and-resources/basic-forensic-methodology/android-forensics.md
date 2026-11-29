@@ -71,4 +71,5 @@ LiME cũng có thể ghi vào bộ nhớ thiết bị bằng `path=/sdcard/ram.l
 - [4] [Android Developers - Hạn chế sao lưu ADB trên Android 12](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions)
 - [5] [504ensicsLabs - Trình trích xuất bộ nhớ Linux (LiME)](https://github.com/504ensicsLabs/LiME)
 - [6] [Trình giải nén bản sao lưu Android](https://sourceforge.net/projects/adbextractor/)
+
 {{#include ../../banners/hacktricks-training.md}}

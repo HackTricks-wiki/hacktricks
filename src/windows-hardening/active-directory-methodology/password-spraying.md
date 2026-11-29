@@ -331,4 +331,5 @@ Kỹ thuật tác chiến gần đây cũng chuyển sang **distributed cloud sp
 - [8] [Proofpoint: Kẻ tấn công tung ra TeamFiltration: Chiến dịch chiếm quyền tài khoản](https://www.proofpoint.com/us/blog/threat-insight/attackers-unleash-teamfiltration-account-takeover-campaign)
 - [9] [HTB Sendai – 0xdf: từ spray đến gMSA rồi DA/SYSTEM](https://0xdf.gitlab.io/2025/08/28/htb-sendai.html)
 - [10] [HTB: Baby — LDAP ẩn danh → Password Spray → SeBackupPrivilege → Quản trị viên miền](https://0xdf.gitlab.io/2025/09/19/htb-baby.html)
+
 {{#include ../../banners/hacktricks-training.md}}

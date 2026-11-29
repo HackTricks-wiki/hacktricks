@@ -908,4 +908,5 @@ Trên các hệ thống dựa trên BIOS, MBR ở sector 0 chứa mã khởi đ�
 - [7] [Các tùy chọn dòng lệnh Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Hướng dẫn - Các plugin Volatility và phân tích malware](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [README của Volatility 3](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

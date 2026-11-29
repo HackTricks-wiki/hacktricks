@@ -250,4 +250,5 @@ klist
 - [15] [Ghi chú phát hành FreeIPA 4.11.0](https://www.freeipa.org/release-notes/4-11-0.html)
 - [16] [Yama – Tài liệu Linux Kernel](https://docs.kernel.org/admin-guide/LSM/Yama.html)
 - [17] [klist – Tài liệu MIT Kerberos](https://web.mit.edu/kerberos/krb5-current/doc/user/user_commands/klist.html)
+
 {{#include ../../banners/hacktricks-training.md}}

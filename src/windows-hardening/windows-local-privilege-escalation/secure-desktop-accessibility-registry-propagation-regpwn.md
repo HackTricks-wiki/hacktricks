@@ -79,4 +79,5 @@ uiaccess-admin-protection-bypass.md
 
 - [1] [Tạm biệt RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [PoC RegPwn](https://github.com/mdsecactivebreach/RegPwn)
+
 {{#include ../../banners/hacktricks-training.md}}

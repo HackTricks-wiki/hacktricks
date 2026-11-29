@@ -126,4 +126,5 @@ Hướng này phụ thuộc vào engine/phiên bản và đòi hỏi RE. Xem cá
 - [4] [Khai thác Lua 5.1 bytecode (gist về các cách bypass verifier/ghi chú)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Tài liệu tham khảo Lua 5.1](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Tài liệu tham khảo Lua 5.2](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

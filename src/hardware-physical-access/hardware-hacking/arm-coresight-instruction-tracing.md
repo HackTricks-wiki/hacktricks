@@ -54,4 +54,5 @@ Riêng biệt, firmware có thể remap pad SWO sang một peripheral khác. Tro
 
 - [1] [Theo dõi lệnh: ARM tracing trực tiếp với ETM, ITM và TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: Cấu hình STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

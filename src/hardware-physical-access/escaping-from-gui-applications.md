@@ -298,4 +298,5 @@ Các phím tắt này dùng cho cài đặt hiển thị và âm thanh, tùy the
 - [5] [Các phím tắt bàn phím iPad tốt nhất](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
 - [6] [Phím tắt bàn phím iPad](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
 - [7] [howtohaven.com - Hiển thị phần mở rộng tệp trong Windows Explorer](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+
 {{#include ../banners/hacktricks-training.md}}

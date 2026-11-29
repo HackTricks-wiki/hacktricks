@@ -58,4 +58,5 @@ Mặc dù ứng dụng Python của Apple từ chối chạy file script bị qu
 - [3] [Thoát khỏi Sandbox của Office365 trên MacOS](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [4] [Phân tích kỹ thuật CVE-2021-30864](https://perception-point.io/blog/technical-analysis-of-cve-2021-30864/)
 - [5] [Phát hiện lỗ hổng thoát khỏi App Sandbox trên macOS: Phân tích chuyên sâu về CVE-2022-26706 - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2022/07/13/uncovering-a-macos-app-sandbox-escape-vulnerability-a-deep-dive-into-cve-2022-26706/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

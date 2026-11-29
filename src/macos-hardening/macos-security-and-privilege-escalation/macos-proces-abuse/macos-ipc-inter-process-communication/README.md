@@ -1322,4 +1322,5 @@ HALS_Object + 0x68  -> controlled_object
 - [9] [Project Zero – Rào chắn âm thanh 2](https://projectzero.google/2026/01/sound-barrier-2.html)
 - [10] [Về lỗ hổng truy cập bộ nhớ kernel của processor_set_tasks() – reverse.put.as](https://reverse.put.as/2014/05/05/about-the-processor_set_tasks-access-to-kernel-memory-vulnerability/)
 - [11] [XNU — `osfmk/ipc/ipc_port.h` (các quyền và nội bộ của port)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/ipc/ipc_port.h)
+
 {{#include ../../../../banners/hacktricks-training.md}}

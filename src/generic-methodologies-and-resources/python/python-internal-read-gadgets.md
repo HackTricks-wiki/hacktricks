@@ -126,4 +126,5 @@ Các CTF gần đây và nghiên cứu pyjail cho thấy có những chuỗi đ�
 - [3] [CTFtime.org / idekCTF 2022 / task manager / bài viết lời giải](https://ctftime.org/writeup/36082)
 - [4] [Tweedle Dum & Dee – bài viết lời giải FCSC 2023](https://vozec.fr/writeups/tweedle-dum-dee/)
 - [5] [Lỗ hổng Class Pollution của Django-Unicorn, dẫn đến RCE, XSS, DoS và vượt qua xác thực (GHSA-g9wf-5777-gq43)](https://github.com/adamghill/django-unicorn/security/advisories/GHSA-g9wf-5777-gq43)
+
 {{#include ../../banners/hacktricks-training.md}}

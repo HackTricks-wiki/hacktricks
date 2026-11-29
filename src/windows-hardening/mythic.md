@@ -337,4 +337,5 @@ Khi dùng trên Linux hoặc macOS, nó có một số lệnh thú vị:
 - [6] [Thay đổi hoạt động Red Team với những tính năng ẩn của Mythic: Browser Scripting](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: Các quy tắc YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Từ fork đến framework: Những gì chúng tôi học được về Agent Invasion khi sửa đổi Apollo](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -105,4 +105,5 @@ Dùng các bản thiết kế có thể lặp lại này để xây dựng mô p
 
 - [1] [Framework MITRE AADAPT(TM) về mối đe dọa mạng đối với tài sản số](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Framework MITRE AADAPT như lộ trình Red Team](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

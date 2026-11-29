@@ -226,4 +226,5 @@ Hành vi của Kubernetes là điều thường khiến các operator bất ng�
 - [1] [Tài liệu kernel Linux: Seccomp BPF (SECure COMPuting with filters)](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 - [2] [Tài liệu Docker: Seccomp security profile cho Docker](https://docs.docker.com/engine/security/seccomp/)
 - [3] [Tài liệu Kubernetes: Hạn chế syscall của container bằng seccomp](https://kubernetes.io/docs/tutorials/security/seccomp/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -48,4 +48,5 @@ Sau khi đọc thẻ hoặc nhập ID theo cách thủ công, Flipper Zero có t
 ## References
 
 - [1] [Flipper Zero: Tìm hiểu sâu về các giao thức RFID](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -126,4 +126,5 @@ Vì Rclone được sử dụng rộng rãi trong các quy trình sao lưu hợp
 - [5] [Hive Ransomware triển khai kỹ thuật IPfuscation mới lạ để tránh detection](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [Khả năng DLL hệ thống bị sideload từ các vị trí không phải hệ thống](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [Thêm gia vị cho các mối đe dọa qua email bằng kỹ thuật hidden-text salting](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

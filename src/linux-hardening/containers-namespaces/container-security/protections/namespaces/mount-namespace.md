@@ -133,4 +133,5 @@ Các bước kiểm tra này xác định **những tài nguyên nào hiển th�
 ## References
 
 - [1] [Khi container nói dối: Thoát khỏi quyền root và phá vỡ cơ chế cô lập của Docker](https://www.kayssel.com/post/docker-security-2/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

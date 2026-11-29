@@ -58,4 +58,5 @@ Giao diện này sử dụng **SWDIO** hai chiều để truyền dữ liệu v�
 - [3] [JTAGenum — Liệt kê chân JTAG trên Arduino](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Giao diện debug ít chân cho các hệ thống đa thiết bị](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Footprint cáp debug và lập trình](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

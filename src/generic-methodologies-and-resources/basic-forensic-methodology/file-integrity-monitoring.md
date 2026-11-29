@@ -135,4 +135,5 @@ FIM trong container thường bỏ sót đường dẫn ghi thực tế. Với D
 - [9] [Cài đặt nâng cao Wazuh FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [Rootkit io_uring vượt qua các công cụ bảo mật Linux (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Truy cập filename: bao quát các đường dẫn đồng bộ, bất đồng bộ, ánh xạ và cắt ngắn (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

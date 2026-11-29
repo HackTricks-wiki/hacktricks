@@ -142,4 +142,5 @@ grep -RniE 'secret|token|apikey|password' /etc /app /srv /usr/src 2>/dev/null | 
 - [3] [Tài liệu Docker - Docker Scout](https://docs.docker.com/scout/)
 - [4] [Tài liệu Docker - Build secrets](https://docs.docker.com/build/building/secrets/)
 - [5] [Tài liệu Kubernetes - Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
+
 {{#include ../../../banners/hacktricks-training.md}}

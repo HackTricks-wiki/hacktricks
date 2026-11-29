@@ -407,4 +407,5 @@ Sandbox cũng có một user daemon đang chạy, cung cấp XPC Mach service `c
 - [6] [Thoát khỏi Mac sandbox](https://lapcatsoftware.com/articles/sandbox-escape.html)
 - [7] [Thoát khỏi MacOS Sandbox của Office365](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [8] [HITBGSEC 2016 SG - Apple Sandbox: Đi sâu hơn vào vũng lầy - Jonathan Levin](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s)
+
 {{#include ../../../../banners/hacktricks-training.md}}

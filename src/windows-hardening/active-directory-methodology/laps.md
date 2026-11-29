@@ -312,4 +312,5 @@ Sau đó, biên dịch `AdmPwd.PS.dll` mới và tải nó lên máy tại `C:\T
 - [4] [Các chế độ quản lý tài khoản Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-account-management-modes)
 - [5] [LAPS 2.0 Internals - Blog XPN Infosec](https://blog.xpnsec.com/lapsv2-internals/)
 - [6] [LAPSToolkit - leoloobeek](https://github.com/leoloobeek/LAPSToolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

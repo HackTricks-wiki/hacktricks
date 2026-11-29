@@ -119,4 +119,5 @@ Phần giải thích này tóm lược quy trình và các công cụ liên quan
 ## References
 
 - [1] [Certified Pre-Owned: Lạm dụng Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

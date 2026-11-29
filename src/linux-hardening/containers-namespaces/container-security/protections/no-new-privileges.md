@@ -152,4 +152,5 @@ Biện pháp bảo vệ này thường vắng mặt chỉ vì chưa ai bật nó
 
 - [1] [Tài liệu kernel Linux: Cờ No New Privileges](https://docs.kernel.org/userspace-api/no_new_privs.html)
 - [2] [Kubernetes: Cấu hình Security Context cho Pod hoặc Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

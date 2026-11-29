@@ -749,4 +749,5 @@ Với quyền root trên KMS đã clone:
 - [13] [R3n5k1/dellpwn - Công cụ khôi phục mật khẩu BIOS Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Ôn lại kiến thức hack phần cứng Phần 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Chúng tôi đã hack ví phần cứng Cypherock như thế nào và vì sao: Toàn bộ câu chuyện](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

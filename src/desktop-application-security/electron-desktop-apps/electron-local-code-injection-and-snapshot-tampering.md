@@ -165,4 +165,5 @@ Phát hiện và giảm thiểu
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium: Tắt tải code chưa được ký (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
 - [10] [Câu hỏi thường gặp về bảo mật Chrome: các cuộc tấn công thực hiện trực tiếp trên máy nằm ngoài phạm vi](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -357,4 +357,5 @@ defi-amm-virtual-balance-cache-exploitation.md
 - [11] [Engine phân tích tĩnh MASM](https://github.com/trailofbits/masm-lsp/tree/main/crates/masm-analysis)
 - [12] [Mô hình MASM-to-Lean và các chứng minh tính đúng đắn](https://github.com/trailofbits/masm-lean)
 - [13] [Kiểm tra bảo mật trong thời đại AI (đủ tốt)](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/)
+
 {{#include ../../banners/hacktricks-training.md}}

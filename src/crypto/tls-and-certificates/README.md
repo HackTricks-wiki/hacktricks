@@ -66,4 +66,5 @@ Certificate Transparency cung cấp các nhật ký công khai có thể kiểm 
 - [6] [RFC 9162 - Certificate Transparency phiên bản 2.0](https://www.rfc-editor.org/rfc/rfc9162)
 - [7] [crt.sh - Tìm kiếm chứng chỉ](https://crt.sh/)
 - [8] [RFC 9525 - Danh tính dịch vụ trong TLS](https://www.rfc-editor.org/rfc/rfc9525)
+
 {{#include ../../banners/hacktricks-training.md}}

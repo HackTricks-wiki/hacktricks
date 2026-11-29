@@ -125,4 +125,5 @@ Bản thảo trước cũng nêu: một thiết lập EM **500 MHz–3 GHz** kh�
 - [15] [USENIX Security — Tấn công side-channel âm học trên máy in](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [Theo dõi nhiệt độ bằng DRAM](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Theo dõi các chỉ thị: Tracing ARM trực tiếp với ETM, ITM và TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -353,4 +353,5 @@ if ([fileManager copyItemAtURL:sourceURL toURL:destinationURL error:nil]) {
 - [1] [Apple Developer - môi trường thực thi Objective-C](https://developer.apple.com/documentation/objectivec/objective-c_runtime)
 - [2] [Apple - Lập trình với Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/)
 - [3] [Apple Developer - FileManager](https://developer.apple.com/documentation/foundation/filemanager)
+
 {{#include ../../banners/hacktricks-training.md}}

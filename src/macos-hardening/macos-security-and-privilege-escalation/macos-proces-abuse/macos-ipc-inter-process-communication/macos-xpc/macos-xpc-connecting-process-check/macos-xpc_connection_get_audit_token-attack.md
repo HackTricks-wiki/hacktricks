@@ -178,5 +178,6 @@ Các cách này yêu cầu tạo message mach cấp thấp cho định dạng bo
 
 - [1] [Sector 7 – Đừng nói cùng lúc! Nâng cao đặc quyền trên macOS bằng cách giả mạo Audit Token](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
 - [2] [Apple – Giới thiệu về nội dung bảo mật của macOS Ventura 13.4 (CVE‑2023‑32405)](https://support.apple.com/en-us/106333)
+
 {{#include ../../../../../../banners/hacktricks-training.md}}
 

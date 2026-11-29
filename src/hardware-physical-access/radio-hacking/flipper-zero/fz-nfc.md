@@ -76,4 +76,5 @@ Các phiên bản firmware Flipper cũ hơn và thẻ EMV tương thích có th�
 
 - [1] [Tìm hiểu sâu về giao thức RFID với Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Tài liệu Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

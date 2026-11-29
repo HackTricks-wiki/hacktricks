@@ -103,4 +103,5 @@ Một số thủ thuật nhỏ khác mà đội phòng thủ có thể áp dụn
 - [3] [Khôi phục rừng AD - Đặt lại mật khẩu krbtgt | Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password)
 - [4] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
 - [5] [Microsoft – Cách quản lý việc Kerberos KDC sử dụng RC4 để cấp ticket cho tài khoản dịch vụ (CVE-2026-20833)](https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc)
+
 {{#include ../../banners/hacktricks-training.md}}

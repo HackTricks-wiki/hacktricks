@@ -222,4 +222,5 @@ Bộ điều khiển `selinux-warning-controller` tùy chọn của kube-control
 - [2] [Kubernetes: Cấu hình Security Context cho Pod hoặc Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [3] [Tài liệu lệnh podman run: Nhãn SELinux và gán lại nhãn volume](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 - [4] [Bản phát hành Kubernetes v1.37: SELinuxMount và SELinuxChangePolicy](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

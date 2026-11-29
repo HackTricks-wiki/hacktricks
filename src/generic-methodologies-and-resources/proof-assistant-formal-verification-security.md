@@ -66,4 +66,5 @@ Phân biệt các lớp khi phân loại một phát hiện:<sup>[[3]](#referenc
 - [2] [Sửa lỗi sai khác giữa mô hình/runtime của `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Tài liệu tham khảo ngôn ngữ Lean: Xác thực một chứng minh Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [Một “chứng minh” Định lý cuối cùng của Fermat vừa khít lề trang](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

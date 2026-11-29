@@ -194,4 +194,5 @@ log stream --predicate 'subsystem == "com.apple.networkextension"' --style syslo
 - [4] [Các sản phẩm an ninh mạng ngừng hoạt động sau bản cập nhật macOS Sequoia - SecurityWeek](https://www.securityweek.com/cybersecurity-products-conking-out-after-macos-sequoia-update/)
 - [5] [Sử dụng bảo vệ mạng để giúp ngăn macOS kết nối đến các trang web độc hại - Microsoft Defender for Endpoint | Microsoft Learn](https://learn.microsoft.com/en-us/defender-endpoint/network-protection-macos)
 - [6] [Đã sửa lỗi firewall macOS 14 Sonoma! - Mullvad VPN Blog](https://mullvad.net/en/blog/2023/9/22/macos-14-sonoma-firewall-bug-fixed)
+
 {{#include ../../banners/hacktricks-training.md}}

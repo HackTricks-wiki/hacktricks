@@ -180,4 +180,5 @@ done
 
 - [1] [Apple Developer — Hướng dẫn lập trình Quick Look](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Introduction/Introduction.html)
 - [2] [Bản cập nhật bảo mật của Apple — CVE về Quick Look](https://support.apple.com/en-us/HT201222)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -278,4 +278,5 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 - [26] [CWE-78: Không vô hiệu hóa đúng cách các ký tự đặc biệt trong lệnh hệ điều hành](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Thông báo bảo mật từ maintainer aiohttp: traversal tuyến tĩnh khi bật follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — token Jupyter bị lộ qua systemd và đối số tiến trình](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

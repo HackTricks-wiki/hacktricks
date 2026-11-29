@@ -92,4 +92,5 @@ Nếu bạn có thể đọc private key của Enterprise CA từ kho machine ke
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege được dùng để đọc CA key → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` với physical disk và volume](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - Cryptography API: Next Generation và DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

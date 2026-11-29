@@ -99,4 +99,5 @@ Dấu hiệu mạnh nhất là sự bất nhất giữa các lớp, không phả
 - [8] [PE mapping của LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Ngữ cảnh kernel và syscall của LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Virtual-memory IOCTL wrapper của LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

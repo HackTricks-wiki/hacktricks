@@ -113,4 +113,5 @@ Apple đã khắc phục vấn đề này trong macOS **Ventura 13.4**, **Monter
 
 - [1] [Microsoft Security Blog – Lỗ hổng macOS mới, Migraine, có thể vượt qua System Integrity Protection (CVE-2023-32369)](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
 - [2] [Hackyboiz – macOS: Phần 1 - SIP Bypass](https://hackyboiz.github.io/2025/05/11/clalxk/MacOS_SIP-Bypass_en/)
+
 {{#include ../../../banners/hacktricks-training.md}}

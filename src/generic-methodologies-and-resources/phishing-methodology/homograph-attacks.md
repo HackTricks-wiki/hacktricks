@@ -109,4 +109,5 @@ Các mẫu này xuất phát từ nghiên cứu của Unit 42 (tháng 7 năm 202
 - [4] [dnstwist – công cụ tạo biến thể tên miền](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – công cụ tạo lỗi chính tả và biến thể tên miền](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Tên miền quốc tế hóa cho ứng dụng (IDNA): Định nghĩa và khuôn khổ tài liệu](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

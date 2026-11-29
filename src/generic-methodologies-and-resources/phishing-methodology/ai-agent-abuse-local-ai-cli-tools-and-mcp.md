@@ -160,4 +160,5 @@ Với một hoạt động kiểm thử bắt đầu từ MCP endpoint từ xa c
 - [5] [Lỗ hổng OpenAI Codex CLI: Command Injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Chiến dịch Miasma tiết lộ điều gì về mô hình mối đe dọa chuỗi cung ứng mới và thị trường ngầm về thông tin xác thực của nhà phát triển](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: các gói npm độc hại, LLM và việc chặn MCP](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

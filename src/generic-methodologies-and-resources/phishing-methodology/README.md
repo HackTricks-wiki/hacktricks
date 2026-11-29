@@ -718,4 +718,5 @@ Mẹo phòng thủ:
 - [12] [Tình yêu? Thật ư: Ứng dụng hẹn hò giả được dùng làm mồi nhử trong chiến dịch spyware có chủ đích tại Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [IoC và mẫu của ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Vạch trần AdFection: Discover-Tech biến quảng cáo có mục tiêu thành đường dây phát tán spyware đánh thuê zero-click như thế nào](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

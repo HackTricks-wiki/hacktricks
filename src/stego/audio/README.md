@@ -112,4 +112,5 @@ Các công cụ giải mã trực tuyến:
 - [7] [Jpinsoft/DeepSound — kho lưu trữ chính thức và các bản phát hành](https://github.com/Jpinsoft/DeepSound)
 - [8] [`dtmf-detect`](https://unframework.github.io/dtmf-detect/)
 - [9] [ribt/dtmf-decoder](https://github.com/ribt/dtmf-decoder)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -224,4 +224,5 @@ Ghidra sẽ tự động viết lại mọi thứ:
 - [2] [libdispatch — `src/source.c` (dispatch sources)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/source.c)
 - [3] [libdispatch — `dispatch/queue.h` (API hàng đợi công khai)](https://github.com/apple-oss-distributions/libdispatch/blob/main/dispatch/queue.h)
 - [4] [Apple Developer — Dispatch](https://developer.apple.com/documentation/dispatch)
+
 {{#include ../../banners/hacktricks-training.md}}

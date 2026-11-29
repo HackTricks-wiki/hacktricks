@@ -19,4 +19,5 @@ Flipper Zero là một thiết bị đa năng phần cứng di động hỗ tr�
 
 - [1] [Flipper Zero - Tổng quan sản phẩm chính thức](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

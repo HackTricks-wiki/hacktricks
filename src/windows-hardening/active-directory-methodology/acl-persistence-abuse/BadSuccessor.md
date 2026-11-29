@@ -117,4 +117,5 @@ Hành vi BadSuccessor ban đầu **không chỉ là vấn đề lý thuyết tro
 - [5] [Akamai - BadSuccessor đã chết, BadSuccessor muôn năm(?)](https://www.akamai.com/blog/security-research/badsuccessor-is-dead-analyzing-badsuccessor-patch)
 - [6] [Altered Security - BetterSuccessor: Tiếp tục lạm dụng dMSA sau bản vá](https://www.alteredsecurity.com/post/bettersuccessor-still-abusing-dmsa-for-privilege-escalation-badsuccessor-after-patch)
 - [7] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

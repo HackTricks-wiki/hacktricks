@@ -178,4 +178,5 @@ $ tar xf SynologyPhotos-rtd1619b-1.7.0-0794.tar
 - [1] [Trích xuất archive Synology được mã hóa – Synacktiv (Pwn2Own IE 2024)](https://www.synacktiv.com/publications/extraction-des-archives-chiffrees-synology-pwn2own-irlande-2024.html)
 - [2] [synodecrypt trên GitHub](https://github.com/synacktiv/synodecrypt)
 - [3] [patology trên GitHub](https://github.com/sud0woodo/patology)
+
 {{#include ../../banners/hacktricks-training.md}}

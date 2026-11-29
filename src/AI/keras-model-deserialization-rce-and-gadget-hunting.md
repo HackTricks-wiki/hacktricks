@@ -317,4 +317,5 @@ Lặp lại các bài kiểm tra trên nhiều codebase và định dạng (.ker
 - [17] [Mã nguồn lớp Lambda của Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/layers/core/lambda_layer.py)
 - [18] [Mã nguồn tiện ích Python của Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/utils/python_utils.py)
 - [19] [API `get_file` của Keras](https://keras.io/api/utils/python_utils/#get_file-function)
+
 {{#include ../banners/hacktricks-training.md}}

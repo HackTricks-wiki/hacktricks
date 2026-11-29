@@ -68,4 +68,5 @@ SageMath thường hữu ích cho các phép tính đại số, lattice, RSA và
 
 - [1] [Tài liệu PyCryptodome - Cài đặt](https://www.pycryptodome.org/src/installation)
 - [2] [Tài liệu SageMath - Hướng dẫn cài đặt](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

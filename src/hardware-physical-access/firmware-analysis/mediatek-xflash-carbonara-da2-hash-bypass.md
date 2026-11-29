@@ -58,4 +58,5 @@ MediaTek đã vá Carbonara; một lỗ hổng mới hơn, **heapb8**, nhắm v�
 - [2] [Tài liệu về exploit Carbonara](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)
 - [3] [Mã nguồn Carbonara của Penumbra](https://github.com/shomykohai/penumbra/blob/main/core/src/exploit/carbonara.rs)
 - [4] [heapb8: khai thác Download Agent V6 đã được vá](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -204,4 +204,5 @@ Sau khi **xác định tín hiệu được điều chế theo tần số** và 
 ## References
 
 - [1] [SigDigger - Trình phân tích tín hiệu số miễn phí cho GNU/Linux và macOS](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

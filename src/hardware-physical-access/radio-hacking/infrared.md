@@ -140,4 +140,5 @@ Firmware 1.0 (tháng 9 năm 2024) mở rộng thư viện điều khiển từ x
 - [3] [aIR-Jumper: Trích xuất/đưa dữ liệu bí mật qua air gap bằng camera an ninh và hồng ngoại (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Blog Flipper Zero - Phát hành Firmware 1.0](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - tài liệu về cách sử dụng và giao thức](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

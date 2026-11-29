@@ -127,4 +127,5 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - Lệnh và công cụ bảo mật macOS/Linux/Windows](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - Tài nguyên bảo mật macOS](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - Bảo mật cục bộ trên macOS: thoát sandbox và bypass TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+
 {{#include ../../banners/hacktricks-training.md}}

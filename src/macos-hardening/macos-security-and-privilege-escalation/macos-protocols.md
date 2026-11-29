@@ -285,4 +285,5 @@ sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.mDNSResponder.p
 - [9] [Apple Support - Giới thiệu về nội dung bảo mật của macOS Tahoe 26.6](https://support.apple.com/en-us/128067)
 - [10] [RFC 5054 - Sử dụng giao thức Secure Remote Password (SRP) để xác thực TLS](https://www.rfc-editor.org/rfc/rfc5054)
 - [11] [Nghệ thuật phân tích malware trên Mac, Tập I: Phân tích - Patrick Wardle](https://taomm.org/)
+
 {{#include ../../banners/hacktricks-training.md}}

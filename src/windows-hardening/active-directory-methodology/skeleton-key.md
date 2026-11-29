@@ -55,4 +55,5 @@ Sau khi injection, xác thực bằng bất kỳ tài khoản miền nào nhưng
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)
 - [3] [TheHacker.Tools – Module misc::skeleton của Mimikatz](https://tools.thehacker.recipes/mimikatz/modules/misc/skeleton)
 - [4] [Microsoft Learn — Cấu hình tính năng bảo vệ LSA bổ sung](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+
 {{#include ../../banners/hacktricks-training.md}}

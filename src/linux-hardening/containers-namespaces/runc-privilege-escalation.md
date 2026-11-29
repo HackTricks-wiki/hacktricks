@@ -52,4 +52,5 @@ Riêng [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisori
 - [1] [runc: Công cụ CLI để tạo và chạy container](https://github.com/opencontainers/runc#using-runc)
 - [2] [Đặc tả OCI Runtime: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)
 - [3] [Cây con dùng chung](https://docs.kernel.org/filesystems/sharedsubtree.html)
+
 {{#include ../../banners/hacktricks-training.md}}

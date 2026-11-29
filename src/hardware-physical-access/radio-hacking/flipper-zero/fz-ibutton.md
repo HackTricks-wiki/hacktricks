@@ -39,5 +39,6 @@ Bạn có thể mô phỏng khóa đã lưu, dù khóa đó được đọc từ
 
 - [1] [Kiểm soát khóa iButton bằng Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Tài liệu Flipper Zero - Đọc khóa iButton](https://docs.flipper.net/zero/ibutton/read)
+
 {{#include ../../../banners/hacktricks-training.md}}
 
