@@ -130,7 +130,7 @@ exiftool -a -u -g1 ./original/photo.jpg
 
 # Write a new JPEG while retaining color-profile/color-space information
 exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags \
--o ./clean/photo.jpg ./original/photo.jpg
+  -o ./clean/photo.jpg ./original/photo.jpg
 
 # Re-inspect the output
 exiftool -a -u -g1 ./clean/photo.jpg
@@ -148,7 +148,7 @@ exiftool -a -u -g1 ./clean/report.pdf
 pdfinfo ./clean/report.pdf
 ```
 5. 렌더링된 출력에서 이름, 경로, 이메일 주소 및 revision 텍스트를 검색합니다. Rasterization은 활성 구조를 제거할 수 있지만 접근성/검색 기능을 저하시킬 뿐이며, 표시되는 콘텐츠나 작성 스타일을 제거하지는 않습니다.
-6. 최종 artifact를 hash하고 publication compartment를 통해 해당 사본만 전송합니다.
+6. 최종 artifact를 hash하고 publication compartment를 통해 **해당 사본만** 전송합니다.
 
 ## Privacy Pass: service designer를 위한 익명 authorization
 
