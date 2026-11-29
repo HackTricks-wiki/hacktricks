@@ -70,7 +70,7 @@ Metody klasowe definiuje się za pomocą **znaku plus** (+), a nie łącznika (-
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Metody zapisu i odczytu właściwości
 
 Aby **ustawiać** i **pobierać** właściwości, można to robić za pomocą **notacji kropkowej** lub tak, jakby **wywoływało się metodę**:
 ```objectivec
