@@ -370,7 +370,7 @@ fn main() {
 
 Rust डिफ़ॉल्ट रूप से memory safety की मजबूत गारंटी देता है, लेकिन `unsafe` code, dependencies से जुड़ी समस्याओं या logic की गलतियों के ज़रिए अब भी गंभीर vulnerabilities आ सकती हैं। इस छोटी cheatsheet में वे primitives दिए गए हैं जिनका Rust software की offensive या defensive security review के दौरान आप सबसे अधिक उपयोग करेंगे। अन्य language-specific tooling के लिए [Code Review Tools](../network-services-pentesting/pentesting-web/code-review-tools.md#rust) देखें।
 
-#### `unsafe` code और memory safety
+#### unsafe code और memory safety
 
 `unsafe` ऐसे operations की अनुमति देता है जिनके safety contracts को compiler साबित नहीं कर सकता; यह सामान्य borrow या bounds checks को **बंद नहीं** करता। जब कोई unsafe operation अपने contract का उल्लंघन करता है, तब memory corruption संभव हो जाता है—इसमें safe API के रूप में उपलब्ध function के भीतर होने वाला उल्लंघन भी शामिल है।<sup>[[3]](#references)</sup>
 
@@ -380,7 +380,7 @@ Source review के दौरान, unchecked operations खोजें औ�
 rg -n 'unsafe|from_raw_parts|set_len|copy_nonoverlapping|transmute|unsafe impl|extern "C"' src
 ```
 
-* `slice::from_raw_parts` के लिए साबित करें कि pointer non-null और aligned है, पूरी initialized range एक ही live allocation में है, और लौटाई गई slice उस allocation से अधिक समय तक जीवित नहीं रह सकती। zero-length slice के लिए भी null pointer का उपयोग नहीं किया जा सकता।
+* `slice::from_raw_parts` के लिए साबित करें कि pointer non-null और aligned है, **पूरी** initialized range एक ही live allocation में है, और लौटाई गई slice उस allocation से अधिक समय तक जीवित नहीं रह सकती। zero-length slice के लिए भी null pointer का उपयोग नहीं किया जा सकता।
 * `Vec::set_len` के लिए साबित करें कि नई length वास्तविक capacity के भीतर है और हर नया उजागर किया गया element initialized था। Allocation size और किसी भी copy count—दोनों का पता लगाएँ; `with_capacity` elements को initialize नहीं करता।
 * प्रत्येक `unsafe impl` of `Send` या `Sync` और हर FFI signature को उन invariants के विरुद्ध जाँचें जिनका safe callers से वादा किया गया है। `#![forbid(unsafe_code)]` किसी crate में unsafe code को अस्वीकार करता है; इसके बजाय `#![deny(unsafe_op_in_unsafe_fn)]` unsafe functions **के अंदर** explicit unsafe blocks अनिवार्य करता है, unsafe code पर प्रतिबंध नहीं लगाता। Rust 2024 में बाद वाला lint डिफ़ॉल्ट रूप से चेतावनी देता है।<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
 
