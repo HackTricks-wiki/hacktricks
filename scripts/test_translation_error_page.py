@@ -1,7 +1,9 @@
 """Verify that mdBook renders the localized missing-page copy."""
 
 from html.parser import HTMLParser
+import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -36,6 +38,53 @@ class ErrorPageTests(unittest.TestCase):
                 self.assertIn(f"[{label}](/{branch}/)", page)
                 if branch != "en":
                     self.assertNotIn(ERROR_TEXT["en"][0], page)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required to verify fallback localization")
+    def test_english_fallback_uses_the_locale_from_the_missing_url(self):
+        page = localize_rendered_error_page('<html lang="en"><main></main></html>', "en")
+        script = re.search(r'<script id="localized-error-fallback">(.*?)</script>', page, re.S)[1]
+        runner = """
+            const vm = require("node:vm");
+            const { script, locales } = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+            const results = {};
+            for (const locale of locales) {
+                const heading = {textContent: "Page not found"};
+                const description = {textContent: "This page may have moved or been removed."};
+                const home = {textContent: "Return to the book", href: "/en/"};
+                const languages = {hidden: false};
+                const tags = {
+                    "h1#page-not-found a.header": heading,
+                    "h1#page-not-found + p": description,
+                    'a[href="/en/"]:not([hreflang])': home,
+                };
+                const document = {
+                    title: "Page not found - Guide",
+                    documentElement: {lang: "en"},
+                    querySelector: () => ({
+                        querySelector: selector => tags[selector],
+                        querySelectorAll: () => [languages],
+                    }),
+                };
+                vm.runInNewContext(script, {document, location: {pathname: `/${locale}/missing.html`}});
+                results[locale] = [
+                    document.documentElement.lang, document.title, heading.textContent,
+                    description.textContent, home.textContent, home.href, languages.hidden,
+                ];
+            }
+            console.log(JSON.stringify(results));
+        """
+        result = subprocess.run(
+            ["node", "-e", runner], input=json.dumps({"script": script, "locales": [*ERROR_TEXT, "unknown"]}),
+            text=True, capture_output=True, check=True,
+        )
+        rendered = json.loads(result.stdout)
+        for locale, strings in ERROR_TEXT.items():
+            self.assertEqual(rendered[locale], [
+                MENU_LANGUAGE_TAGS.get(locale, locale), f"{strings[0]} - Guide", *strings,
+                f"/{locale}/", locale != "en",
+            ])
+        self.assertEqual(rendered["unknown"], rendered["en"])
+        self.assertEqual(localize_rendered_error_page(page, "en"), page)
 
     @unittest.skipUnless(shutil.which("mdbook"), "mdBook is required to verify the error-page release files")
     def test_error_only_release_contains_only_the_expected_html_files(self):

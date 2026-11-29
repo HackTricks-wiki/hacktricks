@@ -35,6 +35,27 @@ ERROR_TEXT = {
     "zh": ("找不到页面", "此页面可能已被移动或删除。", "返回手册"),
 }
 
+ERROR_FALLBACK_SCRIPT = """<script id="localized-error-fallback">
+(() => {
+    const locale = location.pathname.split("/")[1];
+    const copies = __ERROR_LOCALES__;
+    if (locale === "en" || !Object.hasOwn(copies, locale)) return;
+    const main = document.querySelector("main");
+    const heading = main?.querySelector("h1#page-not-found a.header");
+    const description = main?.querySelector("h1#page-not-found + p");
+    const home = main?.querySelector('a[href="/en/"]:not([hreflang])');
+    if (!heading || !description || !home) return;
+    const [tag, title, message, label] = copies[locale];
+    document.documentElement.lang = tag;
+    document.title = document.title.replace(copies.en[1], title);
+    heading.textContent = title;
+    description.textContent = message;
+    home.textContent = label;
+    home.href = `/${locale}/`;
+    for (const element of main.querySelectorAll("h2#languages, h2#languages + p")) element.hidden = true;
+})();
+</script>"""
+
 
 def localized_error_markdown(language):
     heading, description, return_label = ERROR_TEXT[language]
@@ -57,7 +78,16 @@ def localize_rendered_error_page(page, language):
         count=1,
     )
     tag = MENU_LANGUAGE_TAGS.get(language, language)
-    return re.sub(r'(<html\b[^>]*?\s+lang=")[^"]*(")', rf'\g<1>{tag}\2', page, count=1)
+    page = re.sub(r'(<html\b[^>]*?\s+lang=")[^"]*(")', rf'\g<1>{tag}\2', page, count=1)
+    if language == "en" and 'id="localized-error-fallback"' not in page:
+        copies = {
+            code: (MENU_LANGUAGE_TAGS.get(code, code), *copy)
+            for code, copy in ERROR_TEXT.items()
+        }
+        serialized = json.dumps(copies, ensure_ascii=False).replace("<", r"\u003c")
+        script = ERROR_FALLBACK_SCRIPT.replace("__ERROR_LOCALES__", serialized)
+        page = page.replace("</main>", script + "\n</main>", 1)
+    return page
 
 
 def render_error_assets(destination):
