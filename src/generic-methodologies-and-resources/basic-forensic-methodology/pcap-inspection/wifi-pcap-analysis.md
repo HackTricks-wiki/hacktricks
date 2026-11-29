@@ -6,9 +6,9 @@
 
 Con una captura de Wi-Fi abierta en Wireshark, selecciona _Wireless → WLAN Traffic_ para resumir las redes inalámbricas observadas en la captura; cada fila representa una red inalámbrica.<sup>[[1]](#references)</sup>
 
-![Wifi Pcap Analysis - Check BSSIDs: When you receive a capture whose principal traffic is Wifi using WireShark you can start investigating all the SSIDs of the capture with Wireless --...](<../../../images/image (106).png>)
+![Wireshark: resumen de las redes Wi-Fi observadas en la captura para comprobar sus BSSID](<../../../images/image (106).png>)
 
-![Wifi Pcap Analysis - Check BSSIDs: When you receive a capture whose principal traffic is Wifi using WireShark you can start investigating all the SSIDs of the capture with Wireless --...](<../../../images/image (492).png>)
+![Wireshark: resumen de las redes Wi-Fi observadas en la captura para comprobar sus BSSID](<../../../images/image (492).png>)
 
 ### Brute Force
 
