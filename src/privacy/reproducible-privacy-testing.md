@@ -9,9 +9,9 @@ Eine Privacy-Konfiguration ist nicht fertig, wenn sie eine Verbindung herstellt.
 Verwende drei Rollen, idealerweise bei separaten Anbietern/Netzwerken:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Vor jedem Test aufzeichnen:
@@ -51,7 +51,7 @@ Lege die URL des kontrollierten Endpunkts fest und fordere anschließend einen e
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Verwende eine von den Testern kontrollierte Domain, authentifiziertes TLS und ein nicht sensibles Pfad-Token. Prüfe das Server-Log auf:
 
