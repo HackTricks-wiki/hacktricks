@@ -9,7 +9,7 @@ Informationen zur Verwendung von Cookies auf den Websites findest du in der [Coo
 > [!TIP]
 > Dies sind die **Werte des HackTricks-Projekts**:
 >
-> - **KOSTENLOSEN** Zugang zu **EDUCATIONAL-Hacking**-Ressourcen für das **gesamte** Internet bereitstellen.
+> - **KOSTENLOSEN** Zugang zu **Lernmaterialien zum Thema Hacking** für das **gesamte** Internet bereitstellen.
 >  - Beim Hacking geht es ums Lernen, und Lernen sollte so kostenlos wie möglich sein.
 >  - Dieses Buch soll als umfassende **Bildungsressource** dienen.
 > - Großartige **Hacking**-Techniken **SPEICHERN**, die die Community veröffentlicht, und den **URSPRÜNGLICHEN AUTOREN** alle **Anerkennung** geben.

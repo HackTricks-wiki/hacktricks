@@ -4,11 +4,11 @@
 
 ### Hallo!!
 
-Von anderen Forschern beigesteuerte Techniques bleiben ihren ursprünglichen Autoren zugeschrieben. Dank an alle, die Wissen teilen, um die Internet-Sicherheit zu verbessern.
+Techniken, die andere Forschende beigesteuert haben, bleiben den ursprünglichen Urhebern zugeschrieben. Dank an alle, die Wissen teilen, um die Internet-Sicherheit zu verbessern.
 
-Carlos leitet HackTricks. Das Projekt ist ein von der Community gepflegtes Cybersecurity-Wiki, das praktische Security-Techniken sammelt und Beiträge willkommen heißt; wenn dir etwas Fehlendes oder Veraltetes auffällt, erstelle bitte einen Pull Request im Projekt-Repository.<sup>[[1]](#references)</sup>
+Carlos leitet HackTricks. Das Projekt ist ein von der Community gepflegtes Wiki zur Cybersicherheit, das praktische Sicherheitstechniken sammelt und Beiträge willkommen heißt; wenn dir etwas Fehlendes oder Veraltetes auffällt, erstelle bitte einen Pull Request im Projekt-Repository.<sup>[[1]](#references)</sup>
 
-HackTricks bietet Forschern außerdem einen Ort, an dem sie neue Findings teilen können, damit Leser mit aktuellen Security-Techniken Schritt halten können.
+HackTricks bietet Forschenden außerdem einen Ort, an dem sie neue Erkenntnisse teilen können, damit Leserinnen und Leser über aktuelle Sicherheitstechniken auf dem Laufenden bleiben.
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
