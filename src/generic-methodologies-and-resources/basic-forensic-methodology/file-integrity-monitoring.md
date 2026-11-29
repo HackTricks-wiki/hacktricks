@@ -52,18 +52,18 @@ aide --check
 Primer `osquery` FIM konfiguracije usmerene na putanje perzistencije napadača:<sup>[[1]](#references)</sup>
 ```json
 {
-"schedule": {
-"fim": {
-"query": "SELECT * FROM file_events;",
-"interval": 300,
-"removed": false
-}
-},
-"file_paths": {
-"etc": ["/etc/%%"],
-"systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
-"ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
-}
+  "schedule": {
+    "fim": {
+      "query": "SELECT * FROM file_events;",
+      "interval": 300,
+      "removed": false
+    }
+  },
+  "file_paths": {
+    "etc": ["/etc/%%"],
+    "systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
+    "ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
+  }
 }
 ```
 Ako vam je potrebna **atribucija procesa**, a ne samo promene na nivou putanje, prednost dajte telemetry zasnovanoj na audit-u, kao što su `osquery` `process_file_events` ili Wazuh `whodata` mode.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
@@ -95,7 +95,7 @@ Za detaljnije anti-forensic ideje u vezi sa **timestamp manipulation**, **ADS ab
 
 ### Kontejneri
 
-FIM kontejnera često ne registruje stvarnu putanju upisa. Kod Docker `overlay2`, filesystem kontejnera kombinuje slojeve **lowerdir** image-a samo za čitanje sa slojem za upis (**upper layer**) (`upperdir`/`diff`), a upisi u fajlove image-a kopiraju se u taj gornji sloj.<sup>[[8]](#references)</sup> Zbog toga:
+FIM kontejnera često ne registruje stvarnu putanju upisa. Kod Docker `overlay2`, filesystem kontejnera kombinuje slojeve `lowerdir` image-a samo za čitanje sa slojem za upis (**upper layer**) (`upperdir`/`diff`), a upisi u fajlove image-a kopiraju se u taj gornji sloj.<sup>[[8]](#references)</sup> Zbog toga:
 
 - Nadgledanje samo putanja **unutar** kratkotrajneih kontejnera može propustiti izmene nakon što se kontejner ponovo kreira.
 - Nadgledanje **host putanje** koja predstavlja osnovu sloja za upis ili relevantnog bind-mounted volume-a često je korisnije.
