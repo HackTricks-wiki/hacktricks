@@ -175,7 +175,7 @@ sudo mount -o loop,ro /mnt/bitlocker/dislocker-file /mnt/evidence
 
 Para LUKS ou LVM, prefira `guestmount -i --ro`; seu appliance pode inspecionar layouts comuns criptografados e de volumes lógicos sem ativar um grupo de volumes externo no host.<sup>[[17]](#references)</sup>
 
-### Auxiliares do `kpartx`
+### Auxiliares do kpartx
 
 `kpartx` cria nós de device-mapper no host e, portanto, não é apropriado para imagens hostis. Quando o mapeamento direto for justificável, adicione `-r` para que os mapeamentos das partições sejam somente leitura e remova os mapeamentos passando o mesmo caminho da imagem usado para criá-los.<sup>[[16]](#references)[[20]](#references)</sup>
 
