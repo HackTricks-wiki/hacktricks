@@ -8,7 +8,7 @@
 Η μη επιβλεπόμενη μάθηση χρησιμοποιείται συχνά για εργασίες όπως clustering, μείωση διαστατικότητας και ανίχνευση ανωμαλιών. Μπορεί να βοηθήσει στην ανακάλυψη κρυφών μοτίβων στα δεδομένα, στην ομαδοποίηση παρόμοιων στοιχείων ή στη μείωση της πολυπλοκότητας των δεδομένων, διατηρώντας παράλληλα τα βασικά χαρακτηριστικά τους.
 
 
-### K-Means Clustering
+### <span class="translation-source-anchor" id="k-means-clustering"></span>Ομαδοποίηση K-Means
 
 Το K-Means είναι ένας αλγόριθμος clustering βασισμένος σε κεντροειδή, ο οποίος διαχωρίζει τα δεδομένα σε K clusters, αντιστοιχίζοντας κάθε σημείο στον πλησιέστερο μέσο όρο cluster. Ο αλγόριθμος λειτουργεί ως εξής:
 1. **Αρχικοποίηση**: Επιλέγονται K αρχικά κέντρα cluster (κεντροειδή), συχνά τυχαία ή μέσω πιο έξυπνων μεθόδων όπως το k-means++
@@ -30,9 +30,17 @@
 Το K-Means υποθέτει ότι τα **clusters είναι σφαιρικά και ίσου μεγέθους**, κάτι που μπορεί να μην ισχύει για όλα τα datasets. Είναι ευαίσθητο στην αρχική τοποθέτηση των κεντροειδών και μπορεί να συγκλίνει σε τοπικά ελάχιστα. Επιπλέον, το K-Means δεν είναι κατάλληλο για datasets με διαφορετικές πυκνότητες ή μη σφαιρικά σχήματα και features με διαφορετικές κλίμακες. Μπορεί να είναι απαραίτητα βήματα preprocessing, όπως normalization ή standardization, ώστε όλα τα features να συνεισφέρουν εξίσου στους υπολογισμούς αποστάσεων.
 
 <details>
-<summary>Παράδειγμα -- Clustering Συμβάντων Δικτύου
+<summary>Παράδειγμα – Ομαδοποίηση συμβάντων δικτύου
 </summary>
 Παρακάτω προσομοιώνουμε δεδομένα κίνησης δικτύου και χρησιμοποιούμε το K-Means για να τα ομαδοποιήσουμε. Ας υποθέσουμε ότι έχουμε συμβάντα με features όπως η διάρκεια σύνδεσης και ο αριθμός bytes. Δημιουργούμε 3 clusters "φυσιολογικής" κίνησης και 1 μικρό cluster που αντιπροσωπεύει ένα μοτίβο επίθεσης. Στη συνέχεια εκτελούμε το K-Means για να δούμε αν τα διαχωρίζει.
+
+<div>
+<span class="translation-source-anchor" id="simulate-synthetic-network-traffic-data-eg-duration-bytes"></span>
+<span class="translation-source-anchor" id="three-normal-clusters-and-one-small-attack-cluster"></span>
+<span class="translation-source-anchor" id="run-k-means-clustering-into-4-clusters-we-expect-it-to-find-the-4-groups"></span>
+<span class="translation-source-anchor" id="analyze-resulting-clusters"></span>
+</div>
+
 ```python
 import numpy as np
 from sklearn.cluster import KMeans
@@ -56,8 +64,9 @@ print(f"Cluster labels: {clusters}")
 print(f"Cluster sizes: {counts}")
 print("Cluster centers (duration, bytes):")
 for idx, center in enumerate(kmeans.cluster_centers_):
-print(f"  Cluster {idx}: {center}")
+    print(f"  Cluster {idx}: {center}")
 ```
+
 Σε αυτό το παράδειγμα, το K-Means θα πρέπει να εντοπίσει 4 συστάδες. Η μικρή συστάδα επιθέσεων (με ασυνήθιστα μεγάλη διάρκεια ~200) ιδανικά θα σχηματίσει τη δική της συστάδα, δεδομένης της απόστασής της από τις κανονικές συστάδες. Εκτυπώνουμε τα μεγέθη και τα κέντρα των συστάδων για να ερμηνεύσουμε τα αποτελέσματα. Σε ένα πραγματικό σενάριο, θα μπορούσε κανείς να επισημάνει τη συστάδα με λίγα σημεία ως πιθανές ανωμαλίες ή να εξετάσει τα μέλη της για κακόβουλη δραστηριότητα.
 </details>
 
@@ -80,10 +89,11 @@ print(f"  Cluster {idx}: {center}")
 Η ιεραρχική συσταδοποίηση δεν προϋποθέτει συγκεκριμένο σχήμα συστάδας και μπορεί να εντοπίσει ένθετες συστάδες. Είναι χρήσιμη για την ανακάλυψη ταξινομίας ή σχέσεων μεταξύ ομάδων (π.χ. για την ομαδοποίηση malware σε υποομάδες οικογενειών). Είναι ντετερμινιστική (χωρίς προβλήματα τυχαίας αρχικοποίησης). Ένα βασικό πλεονέκτημα είναι το δενδρόγραμμα, το οποίο παρέχει εικόνα της δομής συσταδοποίησης των δεδομένων σε όλες τις κλίμακες – οι security analysts μπορούν να αποφασίσουν ένα κατάλληλο cutoff για να εντοπίσουν ουσιαστικές συστάδες. Ωστόσο, είναι υπολογιστικά δαπανηρή (συνήθως χρόνος $O(n^2)$ ή χειρότερα για naive implementations) και δεν είναι εφικτή για πολύ μεγάλα datasets. Είναι επίσης μια greedy διαδικασία – μόλις πραγματοποιηθεί μια συγχώνευση ή ένας διαχωρισμός, δεν μπορεί να αναιρεθεί, γεγονός που μπορεί να οδηγήσει σε μη βέλτιστες συστάδες αν γίνει κάποιο λάθος νωρίς. Τα outliers μπορούν επίσης να επηρεάσουν ορισμένες στρατηγικές σύνδεσης (η μονή σύνδεση μπορεί να προκαλέσει το φαινόμενο «αλυσίδας», όπου οι συστάδες συνδέονται μέσω outliers).
 
 <details>
-<summary>Παράδειγμα -- Συσσωρευτική Συσταδοποίηση Συμβάντων
+<summary>Παράδειγμα – Συσσωρευτική ομαδοποίηση συμβάντων
 </summary>
 
 Θα επαναχρησιμοποιήσουμε τα συνθετικά δεδομένα από το παράδειγμα K-Means (3 κανονικές συστάδες + 1 συστάδα επιθέσεων) και θα εφαρμόσουμε συσσωρευτική συσταδοποίηση. Στη συνέχεια, θα παρουσιάσουμε πώς λαμβάνονται ένα δενδρόγραμμα και οι ετικέτες των συστάδων.
+
 ```python
 from sklearn.cluster import AgglomerativeClustering
 from scipy.cluster.hierarchy import linkage, dendrogram
@@ -103,7 +113,7 @@ print(f"Cluster sizes for 3 clusters: {np.bincount(clusters_3)}")
 ```
 </details>
 
-### DBSCAN (Density-Based Spatial Clustering of Applications with Noise)
+### <span class="translation-source-anchor" id="dbscan-density-based-spatial-clustering-of-applications-with-noise"></span>DBSCAN (Χωρική ομαδοποίηση βάσει πυκνότητας με θόρυβο)
 
 Το DBSCAN είναι ένας αλγόριθμος clustering βασισμένος στην πυκνότητα, ο οποίος ομαδοποιεί σημεία που βρίσκονται σε κοντινή απόσταση μεταξύ τους, ενώ επισημαίνει τα σημεία σε περιοχές χαμηλής πυκνότητας ως outliers. Είναι ιδιαίτερα χρήσιμος για datasets με μεταβαλλόμενες πυκνότητες και μη σφαιρικά σχήματα.
 
@@ -121,15 +131,22 @@ print(f"Cluster sizes for 3 clusters: {np.bincount(clusters_3)}")
 > [!TIP]
 > *Use cases in cybersecurity:* Το DBSCAN είναι χρήσιμο για anomaly detection στην κίνηση δικτύου. Για παράδειγμα, η φυσιολογική δραστηριότητα των χρηστών μπορεί να σχηματίζει ένα ή περισσότερα πυκνά clusters στον χώρο χαρακτηριστικών, ενώ νέες συμπεριφορές επιθέσεων εμφανίζονται ως διάσπαρτα σημεία, τα οποία το DBSCAN θα επισημάνει ως noise (outliers). Έχει χρησιμοποιηθεί για clustering εγγραφών network flow, όπου μπορεί να ανιχνεύσει port scans ή κίνηση denial-of-service ως αραιές περιοχές σημείων. Μια άλλη εφαρμογή είναι η ομαδοποίηση παραλλαγών malware: αν τα περισσότερα δείγματα ομαδοποιούνται ανά οικογένεια, αλλά μερικά δεν ταιριάζουν πουθενά, αυτά τα λίγα θα μπορούσαν να είναι zero-day malware. Η δυνατότητα επισήμανσης του noise επιτρέπει στις ομάδες ασφάλειας να επικεντρωθούν στη διερεύνηση αυτών των outliers.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations"></span>Παραδοχές και περιορισμοί
 
 **Assumptions & Strengths:**: Το DBSCAN δεν υποθέτει σφαιρικά clusters – μπορεί να εντοπίσει clusters αυθαίρετου σχήματος (ακόμη και σε μορφή αλυσίδας ή γειτονικά clusters). Καθορίζει αυτόματα τον αριθμό των clusters με βάση την πυκνότητα των δεδομένων και μπορεί να αναγνωρίσει αποτελεσματικά τα outliers ως noise. Αυτό το καθιστά ισχυρό για δεδομένα πραγματικού κόσμου με ακανόνιστα σχήματα και noise. Είναι ανθεκτικό στα outliers (σε αντίθεση με το K-Means, το οποίο τα αναγκάζει να ενταχθούν σε clusters). Λειτουργεί καλά όταν τα clusters έχουν περίπου ομοιόμορφη πυκνότητα.
 
 **Limitations**: Η απόδοση του DBSCAN εξαρτάται από την επιλογή κατάλληλων τιμών για τα ε και MinPts. Μπορεί να δυσκολευτεί με δεδομένα που έχουν μεταβαλλόμενες πυκνότητες – ένα μόνο ε δεν μπορεί να προσαρμοστεί ταυτόχρονα σε πυκνά και αραιά clusters. Αν το ε είναι πολύ μικρό, επισημαίνει τα περισσότερα σημεία ως noise· αν είναι πολύ μεγάλο, τα clusters μπορεί να συγχωνευθούν εσφαλμένα. Επίσης, το DBSCAN μπορεί να είναι αναποτελεσματικό σε πολύ μεγάλα datasets (naively $O(n^2)$, αν και το spatial indexing μπορεί να βοηθήσει). Σε χώρους χαρακτηριστικών υψηλής διάστασης, η έννοια της «απόστασης εντός ε» μπορεί να είναι λιγότερο ουσιαστική (curse of dimensionality), και το DBSCAN μπορεί να χρειάζεται προσεκτική ρύθμιση παραμέτρων ή να αποτυγχάνει να εντοπίσει διαισθητικά clusters. Παρά τους περιορισμούς αυτούς, επεκτάσεις όπως το HDBSCAN αντιμετωπίζουν ορισμένα ζητήματα (όπως τη μεταβαλλόμενη πυκνότητα).
 
 <details>
-<summary>Example -- Clustering with Noise
+<summary>Παράδειγμα – Ομαδοποίηση με θόρυβο
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="generate-synthetic-data-2-normal-clusters-and-5-outlier-points"></span>
+<span class="translation-source-anchor" id="run-dbscan-with-chosen-eps-and-minpts"></span>
+<span class="translation-source-anchor" id="analyze-clusters-and-noise"></span>
+</div>
+
 ```python
 from sklearn.cluster import DBSCAN
 
@@ -151,11 +168,12 @@ num_noise = np.sum(labels == -1)
 print(f"DBSCAN found {num_clusters} clusters and {num_noise} noise points")
 print("Cluster labels for first 10 points:", labels[:10])
 ```
+
 Σε αυτό το snippet, προσαρμόσαμε τα `eps` και `min_samples` ώστε να ταιριάζουν στην κλίμακα των δεδομένων μας (15.0 σε μονάδες χαρακτηριστικών και απαίτηση 5 σημείων για τον σχηματισμό cluster). Το DBSCAN θα πρέπει να εντοπίσει 2 clusters (τα clusters κανονικής κίνησης) και να επισημάνει τα 5 injected outliers ως noise. Εμφανίζουμε τον αριθμό των clusters σε σχέση με τα noise points για να το επαληθεύσουμε. Σε ένα πραγματικό περιβάλλον, θα μπορούσε κανείς να επαναλάβει τη διαδικασία για διαφορετικές τιμές των ε (χρησιμοποιώντας ένα k-distance graph heuristic για την επιλογή του ε) και του MinPts (συχνά ορίζεται περίπου ίσο με τη διαστατικότητα των δεδομένων + 1, ως εμπειρικός κανόνας), ώστε να εντοπίσει σταθερά αποτελέσματα clustering. Η δυνατότητα ρητής επισήμανσης του noise βοηθά στον διαχωρισμό πιθανών attack data για περαιτέρω ανάλυση.
 
 </details>
 
-### Principal Component Analysis (PCA)
+### <span class="translation-source-anchor" id="principal-component-analysis-pca"></span>Ανάλυση κύριων συνιστωσών (PCA)
 
 Το PCA είναι μια τεχνική **μείωσης διαστατικότητας** που βρίσκει ένα νέο σύνολο ορθογώνιων αξόνων (principal components), οι οποίοι αποτυπώνουν τη μέγιστη διακύμανση των δεδομένων. Με απλά λόγια, το PCA περιστρέφει και προβάλλει τα δεδομένα σε ένα νέο σύστημα συντεταγμένων, έτσι ώστε το πρώτο principal component (PC1) να εξηγεί τη μεγαλύτερη δυνατή διακύμανση, το δεύτερο PC (PC2) να εξηγεί τη μεγαλύτερη διακύμανση που είναι ορθογώνια προς το PC1 και ούτω καθεξής. Μαθηματικά, το PCA υπολογίζει τα eigenvectors του covariance matrix των δεδομένων - αυτά τα eigenvectors είναι οι κατευθύνσεις των principal components, ενώ τα αντίστοιχα eigenvalues υποδεικνύουν το ποσοστό διακύμανσης που εξηγεί το καθένα. Χρησιμοποιείται συχνά για feature extraction, visualization και noise reduction.
 
@@ -186,12 +204,12 @@ print("Cluster labels for first 10 points:", labels[:10])
 
 1. **Standardization**: Κεντράρουμε τα δεδομένα αφαιρώντας από το dataset τον μέσο όρο κάθε feature (pixel).
 2. **Covariance Matrix**: Υπολογίζουμε το covariance matrix των standardized δεδομένων, το οποίο αποτυπώνει τον τρόπο με τον οποίο τα features (pixels) μεταβάλλονται από κοινού.
-- Σημειώστε ότι η covariance μεταξύ δύο μεταβλητών (στη συγκεκριμένη περίπτωση, pixels) υποδεικνύει σε ποιον βαθμό μεταβάλλονται μαζί. Επομένως, η ιδέα εδώ είναι να εντοπίσουμε ποια pixels τείνουν να αυξάνονται ή να μειώνονται μαζί με γραμμική σχέση.
-- Για παράδειγμα, αν το pixel 1 και το pixel 2 τείνουν να αυξάνονται μαζί, η covariance μεταξύ τους θα είναι θετική.
-- Το covariance matrix θα είναι ένας πίνακας 10,000x10,000, όπου κάθε entry αναπαριστά την covariance μεταξύ δύο pixels.
+  - Σημειώστε ότι η covariance μεταξύ δύο μεταβλητών (στη συγκεκριμένη περίπτωση, pixels) υποδεικνύει σε ποιον βαθμό μεταβάλλονται μαζί. Επομένως, η ιδέα εδώ είναι να εντοπίσουμε ποια pixels τείνουν να αυξάνονται ή να μειώνονται μαζί με γραμμική σχέση.
+  - Για παράδειγμα, αν το pixel 1 και το pixel 2 τείνουν να αυξάνονται μαζί, η covariance μεταξύ τους θα είναι θετική.
+  - Το covariance matrix θα είναι ένας πίνακας 10,000x10,000, όπου κάθε entry αναπαριστά την covariance μεταξύ δύο pixels.
 3. **Solve the The eigenvalue equation**: Η eigenvalue equation που πρέπει να επιλυθεί είναι `C * v = λ * v`, όπου το C είναι το covariance matrix, το v είναι το eigenvector και το λ είναι το eigenvalue. Μπορεί να επιλυθεί χρησιμοποιώντας μεθόδους όπως:
-- **Eigenvalue Decomposition**: Εκτελούμε eigenvalue decomposition στο covariance matrix για να λάβουμε τα eigenvalues και τα eigenvectors.
-- **Singular Value Decomposition (SVD)**: Εναλλακτικά, μπορείτε να χρησιμοποιήσετε το SVD για να αποσυνθέσετε το data matrix σε singular values και vectors, τα οποία μπορούν επίσης να αποδώσουν τα principal components.
+  - **Eigenvalue Decomposition**: Εκτελούμε eigenvalue decomposition στο covariance matrix για να λάβουμε τα eigenvalues και τα eigenvectors.
+  - **Singular Value Decomposition (SVD)**: Εναλλακτικά, μπορείτε να χρησιμοποιήσετε το SVD για να αποσυνθέσετε το data matrix σε singular values και vectors, τα οποία μπορούν επίσης να αποδώσουν τα principal components.
 4. **Select Principal Components**: Ταξινομούμε τα eigenvalues σε φθίνουσα σειρά και επιλέγουμε τα κορυφαία K eigenvectors που αντιστοιχούν στα μεγαλύτερα eigenvalues. Αυτά τα eigenvectors αναπαριστούν τις κατευθύνσεις μέγιστης διακύμανσης στα δεδομένα.
 
 > [!TIP]
@@ -202,10 +220,11 @@ print("Cluster labels for first 10 points:", labels[:10])
 Το PCA υποθέτει ότι οι **principal axes της διακύμανσης είναι meaningful** - είναι μια linear method, επομένως αποτυπώνει linear correlations στα δεδομένα. Είναι unsupervised, καθώς χρησιμοποιεί μόνο το feature covariance. Τα πλεονεκτήματα του PCA περιλαμβάνουν noise reduction (τα components μικρής διακύμανσης συχνά αντιστοιχούν σε noise) και decorrelation των features. Είναι computationally efficient για moderately high dimensions και συχνά αποτελεί χρήσιμο preprocessing step για άλλους algorithms (για τον περιορισμό του curse of dimensionality). Ένας περιορισμός είναι ότι το PCA περιορίζεται σε linear relationships - δεν αποτυπώνει complex nonlinear structure (ενώ τα autoencoders ή το t-SNE ενδέχεται να το κάνουν). Επίσης, τα PCA components μπορεί να είναι δύσκολο να ερμηνευθούν σε σχέση με τα original features (είναι συνδυασμοί των original features). Στην cybersecurity, απαιτείται προσοχή: ένα attack που προκαλεί μόνο μια subtle αλλαγή σε ένα low-variance feature μπορεί να μην εμφανιστεί στα top PCs (καθώς το PCA δίνει προτεραιότητα στη διακύμανση και όχι απαραίτητα στο “interestingness”).
 
 <details>
-<summary>Example -- Reducing Dimensions of Network Data
+<summary>Παράδειγμα – Μείωση διαστάσεων δεδομένων δικτύου
 </summary>
 
 Ας υποθέσουμε ότι έχουμε network connection logs με πολλά features (π.χ. durations, bytes, counts). Θα δημιουργήσουμε ένα synthetic 4-dimensional dataset (με κάποια συσχέτιση μεταξύ των features) και θα χρησιμοποιήσουμε PCA για να το μειώσουμε σε 2 dimensions για visualization ή περαιτέρω ανάλυση.
+
 ```python
 from sklearn.decomposition import PCA
 
@@ -225,12 +244,13 @@ print("Original shape:", data_4d.shape, "Reduced shape:", data_2d.shape)
 # We can examine a few transformed points
 print("First 5 data points in PCA space:\n", data_2d[:5])
 ```
+
 Εδώ πήραμε τα προηγούμενα clusters κανονικής κίνησης και επεκτείναμε κάθε data point με δύο επιπλέον features (packets και errors) που συσχετίζονται με τα bytes και τη duration. Στη συνέχεια χρησιμοποιείται PCA για τη συμπίεση των 4 features σε 2 principal components. Εκτυπώνουμε το explained variance ratio, το οποίο μπορεί να δείξει ότι, για παράδειγμα, >95% της διακύμανσης αποτυπώνεται από τα 2 components (άρα υπάρχει μικρή απώλεια πληροφοριών). Το output δείχνει επίσης ότι το σχήμα των δεδομένων μειώνεται από (1500, 4) σε (1500, 2). Τα πρώτα σημεία στον χώρο του PCA δίνονται ως παράδειγμα. Στην πράξη, θα μπορούσε κανείς να σχεδιάσει το data_2d για να ελέγξει οπτικά αν τα clusters διακρίνονται. Αν υπήρχε anomaly, μπορεί να εμφανιζόταν ως ένα σημείο που βρίσκεται μακριά από το κύριο cluster στον χώρο του PCA. Επομένως, το PCA βοηθά στη συμπύκνωση σύνθετων δεδομένων σε μια διαχειρίσιμη μορφή για ανθρώπινη ερμηνεία ή ως input σε άλλους αλγορίθμους.
 
 </details>
 
 
-### Gaussian Mixture Models (GMM)
+### <span class="translation-source-anchor" id="gaussian-mixture-models-gmm"></span>Μοντέλα μειγμάτων Gauss (GMM)
 
 Ένα Gaussian Mixture Model θεωρεί ότι τα δεδομένα παράγονται από ένα μείγμα **πολλών Gaussian (normal) distributions με άγνωστες παραμέτρους**. Στην ουσία, είναι ένα probabilistic clustering model: προσπαθεί να αντιστοιχίσει soft κάθε σημείο σε ένα από τα K Gaussian components. Κάθε Gaussian component k διαθέτει ένα mean vector (μ_k), ένα covariance matrix (Σ_k) και ένα mixing weight (π_k), το οποίο αντιπροσωπεύει το πόσο συχνά εμφανίζεται το συγκεκριμένο cluster. Σε αντίθεση με το K-Means, το οποίο πραγματοποιεί “hard” assignments, το GMM δίνει σε κάθε σημείο μια πιθανότητα να ανήκει σε κάθε cluster.
 
@@ -239,17 +259,17 @@ print("First 5 data points in PCA space:\n", data_2d[:5])
 - **Initialization**: Ξεκινάμε με αρχικές εκτιμήσεις για τα means, τα covariances και τους mixing coefficients (ή χρησιμοποιούμε τα αποτελέσματα του K-Means ως starting point).
 
 - **E-step (Expectation)**: Με δεδομένες τις τρέχουσες παραμέτρους, υπολογίζουμε την ευθύνη κάθε cluster για κάθε σημείο: ουσιαστικά `r_nk = P(z_k | x_n)`, όπου το z_k είναι η latent variable που υποδεικνύει τη συμμετοχή σε cluster για το σημείο x_n. Αυτό πραγματοποιείται με χρήση του Bayes' theorem, όπου υπολογίζουμε την posterior probability κάθε σημείου να ανήκει σε κάθε cluster, με βάση τις τρέχουσες παραμέτρους. Οι responsibilities υπολογίζονται ως:
-```math
-r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
-```
-όπου:
-- \( \pi_k \) είναι ο mixing coefficient για το cluster k (prior probability του cluster k),
-- \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \) είναι η Gaussian probability density function για το σημείο \( x_n \), δεδομένων του mean \( \mu_k \) και του covariance \( \Sigma_k \).
+  ```math
+  r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
+  ```
+  όπου:
+  - \( \pi_k \) είναι ο mixing coefficient για το cluster k (prior probability του cluster k),
+  - \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \) είναι η Gaussian probability density function για το σημείο \( x_n \), δεδομένων του mean \( \mu_k \) και του covariance \( \Sigma_k \).
 
 - **M-step (Maximization)**: Ενημερώνουμε τις παραμέτρους χρησιμοποιώντας τις responsibilities που υπολογίστηκαν στο E-step:
-- Ενημερώνουμε κάθε mean μ_k ως τον weighted average των σημείων, όπου τα weights είναι οι responsibilities.
-- Ενημερώνουμε κάθε covariance Σ_k ως το weighted covariance των σημείων που αντιστοιχίστηκαν στο cluster k.
-- Ενημερώνουμε τους mixing coefficients π_k ως τη μέση responsibility για το cluster k.
+  - Ενημερώνουμε κάθε mean μ_k ως τον weighted average των σημείων, όπου τα weights είναι οι responsibilities.
+  - Ενημερώνουμε κάθε covariance Σ_k ως το weighted covariance των σημείων που αντιστοιχίστηκαν στο cluster k.
+  - Ενημερώνουμε τους mixing coefficients π_k ως τη μέση responsibility για το cluster k.
 
 - **Iterate** τα E και M steps μέχρι τη σύγκλιση (οι παράμετροι σταθεροποιούνται ή η βελτίωση του likelihood βρίσκεται κάτω από ένα threshold).
 
@@ -258,7 +278,7 @@ r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \m
 > [!TIP]
 > *Use cases in cybersecurity:* Το GMM μπορεί να χρησιμοποιηθεί για anomaly detection, μοντελοποιώντας τη distribution των normal δεδομένων: οποιοδήποτε σημείο έχει πολύ χαμηλή πιθανότητα υπό το learned mixture επισημαίνεται ως anomaly. Για παράδειγμα, θα μπορούσατε να εκπαιδεύσετε ένα GMM σε legitimate network traffic features· ένα attack connection που δεν μοιάζει με κανένα learned cluster θα είχε χαμηλό likelihood. Τα GMMs χρησιμοποιούνται επίσης για το clustering activities όπου τα clusters μπορεί να έχουν διαφορετικά shapes – για παράδειγμα, για grouping χρηστών με βάση behavior profiles, όπου τα features κάθε profile μπορεί να είναι Gaussian-like αλλά με τη δική τους variance structure. Ένα ακόμη σενάριο είναι το phishing detection: τα legitimate email features μπορεί να σχηματίζουν ένα Gaussian cluster, τα γνωστά phishing emails ένα άλλο και οι νέες phishing campaigns μπορεί να εμφανίζονται είτε ως ξεχωριστό Gaussian είτε ως σημεία με χαμηλό likelihood σε σχέση με το υπάρχον mixture.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-1"></span>Παραδοχές και περιορισμοί
 
 Το GMM είναι μια generalization του K-Means που ενσωματώνει covariance, επομένως τα clusters μπορούν να είναι ellipsoidal (όχι μόνο spherical). Διαχειρίζεται clusters διαφορετικών sizes και shapes, όταν το covariance είναι full. Το soft clustering αποτελεί πλεονέκτημα όταν τα cluster boundaries είναι ασαφή – για παράδειγμα, στο cybersecurity, ένα event μπορεί να έχει traits από πολλαπλούς attack types· το GMM μπορεί να αποτυπώσει αυτή την uncertainty μέσω probabilities. Το GMM παρέχει επίσης probabilistic density estimation των δεδομένων, κάτι χρήσιμο για τον εντοπισμό outliers (σημεία με χαμηλό likelihood υπό όλα τα mixture components).
 
@@ -266,8 +286,15 @@ r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \m
 
 
 <details>
-<summary>Παράδειγμα -- Soft Clustering & Anomaly Scores
+<summary>Παράδειγμα – Πιθανοτική ομαδοποίηση και βαθμοί ανωμαλίας
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="fit-a-gmm-with-3-components-to-the-normal-traffic-data"></span>
+<span class="translation-source-anchor" id="print-the-learned-gaussian-parameters"></span>
+<span class="translation-source-anchor" id="take-a-sample-attack-like-point-and-evaluate-it"></span>
+</div>
+
 ```python
 from sklearn.mixture import GaussianMixture
 
@@ -286,7 +313,8 @@ log_likelihood = gmm.score_samples(sample_attack)
 print("Cluster membership probabilities for sample attack:", probs)
 print("Log-likelihood of sample attack under GMM:", log_likelihood)
 ```
-Σε αυτόν τον κώδικα, εκπαιδεύουμε ένα GMM με 3 Gaussian distributions στην κανονική κίνηση (υποθέτοντας ότι γνωρίζουμε 3 profiles νόμιμης κίνησης). Οι μέσες τιμές και οι συνδιακυμάνσεις που εμφανίζονται περιγράφουν αυτά τα clusters (για παράδειγμα, ένας μέσος όρος μπορεί να είναι περίπου [50,500], αντιστοιχώντας στο κέντρο ενός cluster κ.λπ.). Στη συνέχεια, ελέγχουμε μια ύποπτη σύνδεση [duration=200, bytes=800]. Η `predict_proba` δίνει την πιθανότητα αυτό το σημείο να ανήκει σε καθένα από τα 3 clusters – θα περιμέναμε αυτές οι πιθανότητες να είναι πολύ χαμηλές ή έντονα skewed, καθώς το [200,800] απέχει πολύ από τα normal clusters. Εμφανίζεται το συνολικό `score_samples` (log-likelihood). Μια πολύ χαμηλή τιμή υποδεικνύει ότι το σημείο δεν ταιριάζει καλά στο model, επισημαίνοντάς το ως anomaly. Στην πράξη, θα μπορούσε να οριστεί ένα threshold στο log-likelihood (ή στο max probability), ώστε να αποφασίζεται αν ένα σημείο είναι αρκετά απίθανο για να θεωρηθεί malicious. Επομένως, το GMM παρέχει έναν principled τρόπο για anomaly detection και παράλληλα παράγει soft clusters που λαμβάνουν υπόψη την αβεβαιότητα.
+
+Σε αυτόν τον κώδικα, εκπαιδεύουμε ένα GMM με 3 Gaussian distributions στην κανονική κίνηση (υποθέτοντας ότι γνωρίζουμε 3 profiles νόμιμης κίνησης). Οι μέσες τιμές και οι συνδιακυμάνσεις που εμφανίζονται περιγράφουν αυτά τα clusters (για παράδειγμα, ένας μέσος όρος μπορεί να είναι περίπου [50,500], αντιστοιχώντας στο κέντρο ενός cluster κ.λπ.). Στη συνέχεια, ελέγχουμε μια ύποπτη σύνδεση [duration=200, bytes=800]. Η predict_proba δίνει την πιθανότητα αυτό το σημείο να ανήκει σε καθένα από τα 3 clusters – θα περιμέναμε αυτές οι πιθανότητες να είναι πολύ χαμηλές ή έντονα skewed, καθώς το [200,800] απέχει πολύ από τα normal clusters. Εμφανίζεται το συνολικό score_samples (log-likelihood). Μια πολύ χαμηλή τιμή υποδεικνύει ότι το σημείο δεν ταιριάζει καλά στο model, επισημαίνοντάς το ως anomaly. Στην πράξη, θα μπορούσε να οριστεί ένα threshold στο log-likelihood (ή στο max probability), ώστε να αποφασίζεται αν ένα σημείο είναι αρκετά απίθανο για να θεωρηθεί malicious. Επομένως, το GMM παρέχει έναν principled τρόπο για anomaly detection και παράλληλα παράγει soft clusters που λαμβάνουν υπόψη την αβεβαιότητα.
 </details>
 
 ### Isolation Forest
@@ -298,17 +326,18 @@ print("Log-likelihood of sample attack under GMM:", log_likelihood)
 > [!TIP]
 > *Use cases in cybersecurity:* Τα Isolation Forests έχουν χρησιμοποιηθεί επιτυχώς σε intrusion detection και fraud detection. Για παράδειγμα, εκπαιδεύστε ένα Isolation Forest σε network traffic logs που περιέχουν κυρίως normal behavior· το forest θα παράγει σύντομα paths για ασυνήθιστη κίνηση (όπως ένα IP που χρησιμοποιεί ένα unheard-of port ή ένα ασυνήθιστο packet size pattern), επισημαίνοντάς την για έλεγχο. Επειδή δεν απαιτεί labeled attacks, είναι κατάλληλο για την ανίχνευση άγνωστων τύπων attacks. Μπορεί επίσης να αναπτυχθεί σε user login data για την ανίχνευση account takeovers (οι anomalous ώρες ή τοποθεσίες σύνδεσης απομονώνονται γρήγορα). Σε ένα use-case, ένα Isolation Forest θα μπορούσε να προστατεύει μια enterprise παρακολουθώντας system metrics και δημιουργώντας alert όταν ένας συνδυασμός metrics (CPU, network, file changes) φαίνεται πολύ διαφορετικός (short isolation paths) από τα historical patterns.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-2"></span>Παραδοχές και περιορισμοί
 
 **Advantages**: Το Isolation Forest δεν απαιτεί assumption σχετικά με distribution· στοχεύει άμεσα στην απομόνωση. Είναι αποδοτικό σε high-dimensional data και large datasets (linear complexity $O(n\log n)$ για τη δημιουργία του forest), καθώς κάθε tree απομονώνει points χρησιμοποιώντας μόνο ένα subset των features και των splits. Τείνει να χειρίζεται καλά τα numerical features και μπορεί να είναι ταχύτερο από distance-based methods, οι οποίες μπορεί να έχουν complexity $O(n^2)$. Παρέχει επίσης αυτόματα ένα anomaly score, επομένως μπορείτε να ορίσετε ένα threshold για alerts (ή να χρησιμοποιήσετε μια παράμετρο contamination, ώστε να αποφασίζεται αυτόματα ένα cutoff με βάση το αναμενόμενο ποσοστό anomalies).
 
 **Limitations**: Λόγω της random φύσης του, τα αποτελέσματα μπορεί να διαφέρουν ελαφρώς μεταξύ των runs (αν και, με αρκετά trees, αυτή η διαφορά είναι μικρή). Αν τα δεδομένα περιέχουν πολλά irrelevant features ή αν τα anomalies δεν διαφοροποιούνται έντονα σε κάποιο feature, η απομόνωση μπορεί να μην είναι αποτελεσματική (τα random splits μπορεί να απομονώσουν normal points κατά τύχη – ωστόσο, το averaging πολλών trees μετριάζει αυτό το πρόβλημα). Επιπλέον, το Isolation Forest γενικά υποθέτει ότι τα anomalies αποτελούν μια μικρή μειοψηφία (κάτι που συνήθως ισχύει σε cybersecurity scenarios).
 
 <details>
-<summary>Example -- Detecting Outliers in Network Logs
+<summary>Παράδειγμα – Ανίχνευση ακραίων τιμών σε αρχεία καταγραφής δικτύου
 </summary>
 
 Θα χρησιμοποιήσουμε το προηγούμενο test dataset (το οποίο περιέχει normal και ορισμένα attack points) και θα εκτελέσουμε ένα Isolation Forest, για να δούμε αν μπορεί να διαχωρίσει τα attacks. Θα υποθέσουμε ότι περιμένουμε περίπου το 15% των δεδομένων να είναι anomalous (για σκοπούς επίδειξης).
+
 ```python
 from sklearn.ensemble import IsolationForest
 
@@ -324,13 +353,14 @@ print("Isolation Forest predicted labels (first 20):", preds[:20])
 print("Number of anomalies detected:", np.sum(preds == -1))
 print("Example anomaly scores (lower means more anomalous):", anomaly_scores[:5])
 ```
+
 Σε αυτόν τον κώδικα, δημιουργούμε ένα instance του `IsolationForest` με 100 δέντρα και ορίζουμε `contamination=0.15` (δηλαδή αναμένουμε περίπου 15% anomalies· το model θα ορίσει το κατώφλι του score έτσι ώστε περίπου το 15% των σημείων να επισημαίνονται). Το εκπαιδεύουμε στο `X_test_if`, το οποίο περιέχει έναν συνδυασμό από normal και attack points (σημείωση: κανονικά θα το εκπαιδεύαμε σε training data και στη συνέχεια θα χρησιμοποιούσαμε το predict σε νέα data, αλλά εδώ, για λόγους επίδειξης, εκπαιδεύουμε και κάνουμε predict στο ίδιο set ώστε να παρατηρήσουμε άμεσα τα αποτελέσματα).
 
 Η έξοδος εμφανίζει τα predicted labels για τα πρώτα 20 points (όπου το -1 υποδεικνύει anomaly). Επίσης, εκτυπώνουμε πόσα anomalies εντοπίστηκαν συνολικά και μερικά παραδείγματα anomaly scores. Θα αναμέναμε περίπου 18 από τα 120 points να έχουν label -1 (καθώς το contamination ήταν 15%). Αν τα 20 attack samples είναι πράγματι τα πιο ακραία, τα περισσότερα από αυτά θα πρέπει να εμφανίζονται σε εκείνα τα -1 predictions. Το anomaly score (η decision function του Isolation Forest) είναι υψηλότερο για τα normal points και χαμηλότερο (πιο αρνητικό) για τα anomalies – εκτυπώνουμε μερικές τιμές για να δούμε τον διαχωρισμό. Στην πράξη, θα μπορούσε κανείς να ταξινομήσει τα data σύμφωνα με το score, ώστε να δει τα κορυφαία outliers και να τα διερευνήσει. Επομένως, το Isolation Forest παρέχει έναν αποδοτικό τρόπο για το φιλτράρισμα μεγάλων unlabeled security data και την επιλογή των πιο μη κανονικών instances για human analysis ή περαιτέρω automated scrutiny.
 </details>
 
 
-### t-SNE (t-Distributed Stochastic Neighbor Embedding)
+### <span class="translation-source-anchor" id="t-sne-t-distributed-stochastic-neighbor-embedding"></span>t-SNE (Στοχαστική ενσωμάτωση γειτόνων με κατανομή t)
 
 Το **t-SNE** είναι μια nonlinear dimensionality reduction technique, σχεδιασμένη ειδικά για την οπτικοποίηση high-dimensional data σε 2 ή 3 dimensions. Μετατρέπει τις ομοιότητες μεταξύ των data points σε joint probability distributions και προσπαθεί να διατηρήσει τη δομή των local neighborhoods στην projection χαμηλότερης διάστασης. Με απλούστερους όρους, το t-SNE τοποθετεί τα points σε (για παράδειγμα) 2D, έτσι ώστε τα παρόμοια points (στο original space) να καταλήγουν κοντά μεταξύ τους και τα διαφορετικά points να καταλήγουν μακριά το ένα από το άλλο με υψηλή πιθανότητα.
 
@@ -345,17 +375,18 @@ print("Example anomaly scores (lower means more anomalous):", anomaly_scores[:5]
 > [!TIP]
 > *Use cases in cybersecurity:* Το t-SNE χρησιμοποιείται συχνά για **την οπτικοποίηση high-dimensional security data για human analysis**. Για παράδειγμα, σε ένα security operations center, οι analysts θα μπορούσαν να πάρουν ένα event dataset με δεκάδες features (αριθμούς ports, συχνότητες, byte counts κ.λπ.) και να χρησιμοποιήσουν το t-SNE για να δημιουργήσουν ένα 2D plot. Τα attacks μπορεί να σχηματίζουν τα δικά τους clusters ή να διαχωρίζονται από τα normal data σε αυτό το plot, καθιστώντας τα ευκολότερα στον εντοπισμό. Έχει εφαρμοστεί σε malware datasets για την ανάδειξη ομαδοποιήσεων malware families ή σε network intrusion data, όπου διαφορετικοί τύποι attacks σχηματίζουν σαφώς διακριτά clusters, καθοδηγώντας την περαιτέρω investigation. Ουσιαστικά, το t-SNE παρέχει έναν τρόπο να δούμε τη δομή σε cyber data, η οποία διαφορετικά θα ήταν δυσνόητη.
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-3"></span>Παραδοχές και περιορισμοί
 
 Το t-SNE είναι εξαιρετικό για visual discovery patterns. Μπορεί να αποκαλύψει clusters, subclusters και outliers που άλλες linear methods (όπως το PCA) ενδέχεται να μην εντοπίζουν. Έχει χρησιμοποιηθεί σε cybersecurity research για την οπτικοποίηση σύνθετων data, όπως malware behavior profiles ή network traffic patterns. Επειδή διατηρεί την local structure, είναι κατάλληλο για την ανάδειξη natural groupings.
 
 Ωστόσο, το t-SNE είναι computationally heavier (περίπου $O(n^2)$), επομένως μπορεί να απαιτεί sampling για πολύ μεγάλα datasets. Διαθέτει επίσης hyperparameters (perplexity, learning rate, iterations), τα οποία μπορούν να επηρεάσουν την έξοδο – για παράδειγμα, διαφορετικές τιμές perplexity μπορεί να αποκαλύψουν clusters σε διαφορετικές scales. Τα t-SNE plots μπορεί μερικές φορές να παρερμηνευτούν – οι αποστάσεις στον χάρτη δεν έχουν άμεση globally meaningful ερμηνεία (εστιάζει στο local neighborhood, και ορισμένες φορές τα clusters μπορεί να εμφανίζονται τεχνητά καλά διαχωρισμένα). Επίσης, το t-SNE προορίζεται κυρίως για visualization· δεν παρέχει έναν straightforward τρόπο προβολής νέων data points χωρίς επανυπολογισμό και δεν προορίζεται να χρησιμοποιείται ως preprocessing για predictive modeling (το UMAP είναι μια alternative που αντιμετωπίζει ορισμένα από αυτά τα ζητήματα με μεγαλύτερη ταχύτητα).
 
 <details>
-<summary>Example -- Visualizing Network Connections
+<summary>Παράδειγμα – Οπτικοποίηση συνδέσεων δικτύου
 </summary>
 
 Θα χρησιμοποιήσουμε το t-SNE για να μειώσουμε ένα multi-feature dataset σε 2D. Για λόγους επίδειξης, ας πάρουμε τα προηγούμενα 4D data (τα οποία περιείχαν 3 natural clusters από normal traffic) και ας προσθέσουμε μερικά anomaly points. Στη συνέχεια, θα εκτελέσουμε το t-SNE και θα οπτικοποιήσουμε τα αποτελέσματα (σε εννοιολογικό επίπεδο).
+
 ```python
 # 1 ─────────────────────────────────────────────────────────────────────
 #    Create synthetic 4-D dataset
@@ -385,10 +416,10 @@ data_4d = np.column_stack([base_data, packets, errors])  # (1500, 4)
 
 # Outlier / attack points
 outliers_4d = np.column_stack([
-rng.normal(250, 1, size=5),     # extreme duration
-rng.normal(1000, 1, size=5),    # moderate bytes
-rng.normal(5, 1, size=5),       # very low packets
-rng.normal(25, 1, size=5)       # high errors
+    rng.normal(250, 1, size=5),     # extreme duration
+    rng.normal(1000, 1, size=5),    # moderate bytes
+    rng.normal(5, 1, size=5),       # very low packets
+    rng.normal(25, 1, size=5)       # high errors
 ])
 
 data_viz = np.vstack([data_4d, outliers_4d])             # (1505, 4)
@@ -403,11 +434,11 @@ data_scaled = scaler.fit_transform(data_viz)
 #    Run t-SNE to project 4-D → 2-D
 # ──────────────────────────────────────────────────────────────────────
 tsne = TSNE(
-n_components=2,
-perplexity=30,
-learning_rate='auto',
-init='pca',
-random_state=0
+    n_components=2,
+    perplexity=30,
+    learning_rate='auto',
+    init='pca',
+    random_state=0
 )
 data_2d = tsne.fit_transform(data_scaled)
 print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
@@ -417,18 +448,18 @@ print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
 # ──────────────────────────────────────────────────────────────────────
 plt.figure(figsize=(8, 6))
 plt.scatter(
-data_2d[:-5, 0], data_2d[:-5, 1],
-label="Normal traffic",
-alpha=0.6,
-s=10
+    data_2d[:-5, 0], data_2d[:-5, 1],
+    label="Normal traffic",
+    alpha=0.6,
+    s=10
 )
 plt.scatter(
-data_2d[-5:, 0], data_2d[-5:, 1],
-label="Outliers / attacks",
-alpha=0.9,
-s=40,
-marker="X",
-edgecolor='k'
+    data_2d[-5:, 0], data_2d[-5:, 1],
+    label="Outliers / attacks",
+    alpha=0.9,
+    s=40,
+    marker="X",
+    edgecolor='k'
 )
 
 plt.title("t-SNE Projection of Synthetic Network Traffic")
@@ -438,12 +469,13 @@ plt.legend()
 plt.tight_layout()
 plt.show()
 ```
+
 Εδώ συνδυάσαμε το προηγούμενο 4D normal dataset με μερικά extreme outliers (τα outliers έχουν ένα feature («duration») ορισμένο σε πολύ υψηλή τιμή κ.λπ., ώστε να προσομοιώσουμε ένα ασυνήθιστο μοτίβο). Εκτελούμε t-SNE με μια τυπική τιμή perplexity ίση με 30. Το output data_2d έχει shape (1505, 2). Δεν θα δημιουργήσουμε πραγματικά plot σε αυτό το κείμενο, αλλά αν το κάναμε, θα περιμέναμε να δούμε ίσως τρία συμπαγή clusters που αντιστοιχούν στα 3 normal clusters, ενώ τα 5 outliers θα εμφανίζονταν ως isolated points μακριά από αυτά τα clusters. Σε ένα interactive workflow, θα μπορούσαμε να χρωματίσουμε τα points σύμφωνα με το label τους (normal ή το cluster στο οποίο ανήκουν, έναντι anomaly), για να επαληθεύσουμε αυτή τη δομή. Ακόμη και χωρίς labels, ένας analyst θα μπορούσε να παρατηρήσει αυτά τα 5 points να βρίσκονται σε κενό χώρο στο 2D plot και να τα επισημάνει. Αυτό δείχνει πώς το t-SNE μπορεί να αποτελέσει ισχυρό βοήθημα για visual anomaly detection και cluster inspection σε cybersecurity data, συμπληρώνοντας τους automated algorithms παραπάνω.
 
 </details>
 
 
-### HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise)
+### <span class="translation-source-anchor" id="hdbscan-hierarchical-density-based-spatial-clustering-of-applications-with-noise"></span>HDBSCAN (Ιεραρχική χωρική ομαδοποίηση βάσει πυκνότητας με θόρυβο)
 
 Το **HDBSCAN** είναι μια επέκταση του DBSCAN που εξαλείφει την ανάγκη επιλογής μίας μοναδικής global τιμής `eps` και μπορεί να ανακτήσει clusters με **διαφορετική πυκνότητα**, δημιουργώντας μια ιεραρχία density-connected components και στη συνέχεια συμπυκνώνοντάς την. Σε σύγκριση με το vanilla DBSCAN, συνήθως
 
@@ -455,7 +487,13 @@ plt.show()
 > *Use cases στο cybersecurity:* Το HDBSCAN είναι ιδιαίτερα δημοφιλές στα σύγχρονα threat-hunting pipelines – συχνά θα το δείτε μέσα σε notebook-based hunting playbooks που παρέχονται με commercial XDR suites. Μια πρακτική συνταγή είναι το clustering HTTP beaconing traffic κατά τη διάρκεια IR: το user-agent, το interval και το URI length συχνά σχηματίζουν αρκετά συμπαγή groups νόμιμων software updaters, ενώ τα C2 beacons παραμένουν ως tiny low-density clusters ή ως pure noise.
 
 <details>
-<summary>Example – Finding beaconing C2 channels</summary>
+<summary>Παράδειγμα – Ανίχνευση καναλιών C2 με περιοδική σηματοδότηση</summary>
+
+<div>
+<span class="translation-source-anchor" id="df-has-features-extracted-from-proxy-logs"></span>
+<span class="translation-source-anchor" id="anything-with-label---1-is-noise--inspect-as-potential-c2"></span>
+</div>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -463,15 +501,15 @@ from sklearn.preprocessing import StandardScaler
 
 # df has features extracted from proxy logs
 features = [
-"avg_interval",      # seconds between requests
-"uri_length_mean",   # average URI length
-"user_agent_entropy" # Shannon entropy of UA string
+    "avg_interval",      # seconds between requests
+    "uri_length_mean",   # average URI length
+    "user_agent_entropy" # Shannon entropy of UA string
 ]
 X = StandardScaler().fit_transform(df[features])
 
 hdb = HDBSCAN(min_cluster_size=15,  # at least 15 similar beacons to be a group
-metric="euclidean",
-prediction_data=True)
+              metric="euclidean",
+              prediction_data=True)
 labels = hdb.fit_predict(X)
 
 df["cluster"] = labels
@@ -479,6 +517,7 @@ df["cluster"] = labels
 suspects = df[df["cluster"] == -1]
 print("Suspect beacon count:", len(suspects))
 ```
+
 </details>
 
 ---
@@ -494,30 +533,35 @@ print("Suspect beacon count:", len(suspects))
 Mitigations που κερδίζουν έδαφος:
 
 1. **Model sanitisation / TRIM.** Πριν από κάθε retraining epoch, απορρίπτονται τα 1–2 % των points με το υψηλότερο loss (trimmed maximum likelihood), ώστε το poisoning να γίνεται σημαντικά δυσκολότερο.
-2. **Consensus ensembling.** Συνδυάζονται αρκετοί heterogeneous detectors (π.χ. Isolation Forest + GMM + ECOD) και δημιουργείται alert αν οποιοδήποτε model επισημάνει ένα point. Η έρευνα δείχνει ότι αυτό αυξάνει το κόστος του attacker κατά >10×.
+2. **Συνδυασμός ανιχνευτών.** Συνδυάστε διαφορετικούς ανιχνευτές (π.χ. Isolation Forest + GMM + ECOD) και ενεργοποιήστε μια ειδοποίηση αν *οποιοδήποτε* μοντέλο επισημάνει ένα σημείο. Έρευνα δείχνει ότι αυτό αυξάνει το κόστος για τον επιτιθέμενο πάνω από δέκα φορές.
 3. **Distance-based defence για clustering.** Επανυπολογίζονται τα clusters με `k` διαφορετικά random seeds και αγνοούνται τα points που μετακινούνται συνεχώς μεταξύ clusters.
 
 ---
 
-### Modern Open-Source Tooling (2024-2025)
+### <span class="translation-source-anchor" id="modern-open-source-tooling-2024-2025"></span>Σύγχρονα εργαλεία ανοιχτού κώδικα (2024–2025)
 
 * Το **PyOD 2.x** (κυκλοφόρησε τον Μάιο του 2024) πρόσθεσε τους *ECOD*, *COPOD* και GPU-accelerated *AutoFormer* detectors. Πλέον περιλαμβάνει ένα `benchmark` sub-command που σας επιτρέπει να συγκρίνετε περισσότερους από 30 algorithms στο dataset σας με **μία γραμμή κώδικα**:
-```bash
-pyod benchmark --input logs.csv --label attack --n_jobs 8
-```
+  ```bash
+  pyod benchmark --input logs.csv --label attack --n_jobs 8
+  ```
 * Το **Anomalib v1.5** (Φεβρουάριος 2025) εστιάζει στο vision, αλλά περιέχει επίσης μια generic υλοποίηση του **PatchCore** – χρήσιμη για screenshot-based phishing page detection.
 * Το **scikit-learn 1.5** (Νοέμβριος 2024) εκθέτει επιτέλους το `score_samples` για το *HDBSCAN* μέσω του νέου `cluster.HDBSCAN` wrapper, επομένως δεν χρειάζεστε το external contrib package όταν χρησιμοποιείτε Python 3.12.
 
 <details>
 <summary>Γρήγορο παράδειγμα PyOD – ensemble ECOD + Isolation Forest</summary>
+
+<div>
+<span class="translation-source-anchor" id="majority-vote--flag-if-any-model-thinks-it-is-anomalous"></span>
+</div>
+
 ```python
 from pyod.models import ECOD, IForest
 from pyod.utils.data import generate_data, evaluate_print
 from pyod.utils.example import visualize
 
 X_train, y_train, X_test, y_test = generate_data(
-n_train=5000, n_test=1000, n_features=16,
-contamination=0.02, random_state=42)
+    n_train=5000, n_test=1000, n_features=16,
+    contamination=0.02, random_state=42)
 
 models = [ECOD(), IForest()]
 
@@ -526,13 +570,12 @@ anomaly_scores = sum(m.fit(X_train).decision_function(X_test) for m in models) /
 
 evaluate_print("Ensemble", y_test, anomaly_scores)
 ```
+
 </details>
 
 ## Αναφορές
 
 - [1] [HDBSCAN – Ιεραρχική ομαδοποίηση βάσει πυκνότητας](https://github.com/scikit-learn-contrib/hdbscan)
 - [2] Chen, X. *et al.* «Η ευπάθεια του Unsupervised Anomaly Detection σε Data Poisoning». *IEEE Symposium on Security and Privacy*, 2024.
-
-
 
 {{#include ../banners/hacktricks-training.md}}
