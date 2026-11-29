@@ -4,7 +4,7 @@
 
 ## Acquisition
 
-> Effectuez toujours l’acquisition en **lecture seule** et **calculez le hash pendant la copie**. Protégez l’appareil d’origine contre l’écriture et travaillez uniquement sur des copies vérifiées.
+> Effectuez toujours l’acquisition en **lecture seule** et **calculez le hash pendant la copie**. Protégez l’appareil d’origine **contre l’écriture** et travaillez uniquement sur des copies vérifiées.
 
 Consignez la marque, le modèle, le numéro de série et la taille de la source, l’outil et sa version, les horodatages, l’opérateur, la destination, les erreurs ainsi que les hash d’acquisition et de vérification. Conservez une image d’archive et examinez une copie de travail distincte.<sup>[[5]](#references)[[6]](#references)</sup>
 
@@ -87,7 +87,7 @@ sha256sum case123-os.vhd > case123-os.vhd.sha256
 
 ### Considérez les images comme des entrées malveillantes
 
-Un système de fichiers malveillant peut cibler les analyseurs de partitions et de systèmes de fichiers du noyau hôte. QEMU déconseille explicitement de connecter une image invitée non fiable au NBD de l’hôte pour la monter, et libguestfs recommande de ne jamais monter directement un système de fichiers invité non fiable avec `loop` ou `kpartx`.<sup>[[2]](#references)[[16]](#references)</sup>
+Un système de fichiers malveillant peut cibler les analyseurs de partitions et de systèmes de fichiers du noyau hôte. QEMU déconseille explicitement de connecter une image invitée non fiable au NBD de l’hôte pour la monter, et libguestfs recommande de ne jamais monter directement un système de fichiers invité non fiable avec loop ou `kpartx`.<sup>[[2]](#references)[[16]](#references)</sup>
 
 Pour une image inconnue ou contrôlée par un attaquant, préférez `guestmount`. Il analyse et monte le système de fichiers invité dans une petite appliance, puis expose les fichiers via FUSE. Forcez le format connu au lieu d’utiliser l’auto-détection et gardez le côté appliance en lecture seule.<sup>[[17]](#references)</sup>
 
@@ -175,7 +175,7 @@ sudo mount -o loop,ro /mnt/bitlocker/dislocker-file /mnt/evidence
 
 Pour LUKS ou LVM, privilégiez `guestmount -i --ro` ; son appliance peut inspecter les configurations courantes chiffrées et utilisant des volumes logiques sans activer de groupe de volumes étranger sur l’hôte.<sup>[[17]](#references)</sup>
 
-### Assistants `kpartx`
+### Assistants kpartx
 
 `kpartx` crée des nœuds device-mapper sur l’hôte et ne convient donc pas aux images malveillantes. Lorsqu’un mappage direct est justifié, ajoutez `-r` afin que les mappages de partitions soient en lecture seule, puis supprimez-les en transmettant le même chemin d’image que celui utilisé pour les créer.<sup>[[16]](#references)[[20]](#references)</sup>
 
