@@ -1,4 +1,4 @@
-# iOS Backup Forensics (Messaging‑centric triage)
+# <span class="translation-source-anchor" id="ios-backup-forensics-messagingcentric-triage"></span>iOSバックアップのフォレンジック調査（メッセージデータの一次調査）
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -64,7 +64,7 @@ $ mvt-ios check-backup -i indicators.stix2.json -o /tmp/mvt-results /tmp/dec-bac
 $ mkdir -p /tmp/ileapp-report
 $ python3 ileapp.py -t itunes -i /tmp/dec-backup -o /tmp/ileapp-report
 ```
-## Messaging app attachment enumeration
+## <span class="translation-source-anchor" id="messaging-app-attachment-enumeration"></span>メッセージアプリの添付ファイル一覧の作成
 
 再構築後、popular apps の添付ファイルを列挙します。正確な schema は app/version によって異なりますが、approach は似ています。messaging database を query し、messages と attachments を join して、disk 上の paths を解決します。<sup>[[1]](#references)[[2]](#references)</sup>
 
@@ -75,12 +75,12 @@ Example queries:
 ```sql
 -- List attachments with basic message linkage
 SELECT
-m.ROWID            AS message_rowid,
-a.ROWID            AS attachment_rowid,
-a.filename         AS attachment_path,
-m.handle_id,
-m.date,
-m.is_from_me
+  m.ROWID            AS message_rowid,
+  a.ROWID            AS attachment_rowid,
+  a.filename         AS attachment_path,
+  m.handle_id,
+  m.date,
+  m.is_from_me
 FROM message m
 JOIN message_attachment_join maj ON maj.message_id = m.ROWID
 JOIN attachment a ON a.ROWID = maj.attachment_id
@@ -88,9 +88,9 @@ ORDER BY m.date DESC;
 
 -- Include chat names via chat_message_join
 SELECT
-c.display_name,
-a.filename AS attachment_path,
-m.date
+  c.display_name,
+  a.filename AS attachment_path,
+  m.date
 FROM chat c
 JOIN chat_message_join cmj ON cmj.chat_id = c.ROWID
 JOIN message m ON m.ROWID = cmj.message_id
@@ -104,10 +104,10 @@ Attachment paths may be absolute or reconstructed tree under Library/SMS/Attachm
 一般的な関連付け: message table ↔ media/attachment table（version により命名は異なる）。media rows を query して on-disk paths を取得する。Belkasoft は `ZWAMEDIAITEM` 内の `ZMEDIALOCALPATH` を media-file location として識別する。ElegantBouncer の current implementation は、`ZWAMEDIAITEM.ZMESSAGE` と `ZWAMESSAGE.Z_PK` を join し、`Media/` で始まる path を解決する際に `Message/` を先頭に付加する。<sup>[[9]](#references)[[10]](#references)</sup>
 ```sql
 SELECT
-m.Z_PK                 AS message_pk,
-mi.ZMEDIALOCALPATH     AS media_path,
-datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
-CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
+  m.Z_PK                 AS message_pk,
+  mi.ZMEDIALOCALPATH     AS media_path,
+  datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
+  CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
 FROM ZWAMEDIAITEM mi
 JOIN ZWAMESSAGE m ON mi.ZMESSAGE = m.Z_PK
 WHERE mi.ZMEDIALOCALPATH IS NOT NULL
@@ -123,7 +123,7 @@ For that ElegantBouncer reconstruction path, `Media/` で始まる media path �
 Tip: metadata が暗号化されている場合でも、media/cache directories を scan することで malicious objects を検出できます。<sup>[[2]](#references)</sup>
 
 
-## Scanning attachments for structural exploits
+## <span class="translation-source-anchor" id="scanning-attachments-for-structural-exploits"></span>添付ファイルの構造を調べて攻撃の痕跡を検出する
 
 attachment paths を取得したら、signatures ではなく file-format invariants を検証する structural detectors に渡します。ElegantBouncer を使用した例:<sup>[[1]](#references)[[2]](#references)</sup>
 ```bash
@@ -140,7 +140,7 @@ $ elegant-bouncer --scan --messaging /tmp/reconstructed
 - DNG/TIFF CVE‑2025‑43300：metadata と stream component の不一致
 
 
-## Validation, caveats, and false positives
+## <span class="translation-source-anchor" id="validation-caveats-and-false-positives"></span>検証、注意点、誤検知
 
 - Time conversions：iMessage は一部のバージョンで Apple の epochs/units を使用して日付を保存するため、報告時に適切に変換する必要があります。<sup>[[2]](#references)</sup>
 - Schema drift：アプリの SQLite schemas は時間の経過とともに変化するため、デバイスの build ごとに table/column names を確認する
