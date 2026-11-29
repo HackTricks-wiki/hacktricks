@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Overview
+## <span class="translation-source-anchor" id="overview"></span>Descripción general
 
 SELinux es un sistema de **Mandatory Access Control basado en etiquetas**. Cada proceso y objeto relevante puede llevar un contexto de seguridad, y la policy decide qué dominios pueden interactuar con qué tipos y de qué manera. En entornos containerizados, esto normalmente significa que el runtime inicia el proceso del container bajo un dominio de container confinado y etiqueta el contenido del container con los tipos correspondientes. Si la policy funciona correctamente, el proceso puede leer y escribir los elementos que se espera que toque su etiqueta, mientras se le deniega el acceso a otro contenido del host, incluso si ese contenido se vuelve visible mediante un mount.
 

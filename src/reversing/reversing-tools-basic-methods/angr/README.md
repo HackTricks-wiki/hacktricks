@@ -208,7 +208,7 @@ True
 
 Además, puedes usar `proj.hook_symbol(name, hook)`, proporcionando el nombre de un símbolo como primer argumento, para enganchar la dirección donde reside el símbolo<sup>[[1]](#references)</sup>
 
-## Examples
+## <span class="translation-source-anchor" id="examples"></span>Ejemplos
 
 Para encontrar rutas de forma práctica, modelar entradas, enganchar funciones y comprobar punteros de instrucción controlados por la entrada, consulta [angr examples](angr-examples.md).
 

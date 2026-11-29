@@ -10,7 +10,7 @@ Un operando `LOAD_NAME` o `LOAD_CONST` puede leer fuera de una tupla `co_names` 
 
 El payload restante reutiliza ese nombre recuperado para construir un sandbox escape.<sup>[[1]](#references)</sup>
 
-### Overview <a href="#overview-1" id="overview-1"></a>
+### <span class="translation-source-anchor" id="overview"></span>Descripción general <a href="#overview-1" id="overview-1"></a>
 
 El wrapper del challenge es corto y compila una expresión antes de evaluarla:<sup>[[1]](#references)</sup>
 ```python
