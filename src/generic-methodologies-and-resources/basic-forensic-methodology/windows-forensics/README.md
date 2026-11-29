@@ -157,7 +157,7 @@ W badaniu zaobserwowano kopie w `%LOCALAPPDATA%\Temp\WPDNSE\{FolderGUID}`; w tes
 
 W systemie Vista i nowszych sprawdź `C:\Windows\inf\setupapi.dev.log` pod kątem aktywności związanej z instalacją urządzeń. Nagłówki sekcji zawierają znaczniki czasu `Section start`; dokumentują one przetwarzanie konfiguracji i należy je korelować z innymi dowodami połączenia, zamiast traktować jako dokładny czas fizycznego podłączenia urządzenia.<sup>[[17]](#references)</sup>
 
-![Informacje z rejestru - setupapi: Sprawdź plik C: Windows inf setupapi.dev.log, aby uzyskać znaczniki czasu połączenia USB (wyszukaj Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Informacje z rejestru - setupapi: Sprawdź plik C: Windows inf setupapi.dev.log, aby uzyskać znaczniki czasu połączenia USB (wyszukaj Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
