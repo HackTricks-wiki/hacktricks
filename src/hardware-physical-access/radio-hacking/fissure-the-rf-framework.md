@@ -166,7 +166,7 @@ También se agradece la creación de [Issues](https://github.com/ainfosec/FISSUR
 
 Contacta con el departamento de Desarrollo Empresarial de Assured Information Security, Inc. (AIS) para proponer y formalizar oportunidades de colaboración en FISSURE, ya sea dedicando tiempo a integrar tu software, haciendo que el talentoso equipo de AIS desarrolle soluciones para tus desafíos técnicos o integrando FISSURE en otras plataformas/aplicaciones.
 
-## License
+## <span class="translation-source-anchor" id="license"></span>Licencia
 
 GPL-3.0
 
