@@ -495,7 +495,9 @@ jobs:
             if [[ "$landing_requested" == True ]]; then
               python /tmp/translation_backlog.py localize-installation --language "$BRANCH"
             fi
-            exec env MDBOOK_BOOK__LANGUAGE="$BRANCH" mdbook build
+            # Keep the search UI and skip indexing chapters for a page-only upload.
+            exec env MDBOOK_BOOK__LANGUAGE="$BRANCH" \
+              MDBOOK_OUTPUT__HTML__SEARCH__CHAPTER='{"":{"enable":false}}' mdbook build
           fi
           navigation_options=()
           if [ "$LANDING_ONLY" = true ]; then
