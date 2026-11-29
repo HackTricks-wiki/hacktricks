@@ -9,9 +9,9 @@ Una configuración de privacidad no está terminada cuando se conecta. Está ter
 Usa tres roles, idealmente en proveedores/redes independientes:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Registra antes de cada test:
@@ -51,7 +51,7 @@ Establece la URL del endpoint controlado y, a continuación, solicita una ruta b
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Usa un dominio real controlado por el tester, TLS autenticado y un token de ruta no sensible. Inspecciona el log del servidor para comprobar:
 
@@ -188,7 +188,7 @@ Usa el importe mínimo permitido o una red de prueba/sandbox oficial:
 
 1. Escribe la vista esperada para el pagador, el beneficiario/comerciante, el emisor/exchange, la red/nodo, el ledger público y el contable/responsable del control.
 2. Crea una factura o contexto de comerciante de prueba único, sin una identidad falsa.
-3. Paga una vez y recopila tu propio recibo, extracto, panel del comerciante, registro de wallet/nodo y vista de la cadena pública cuando corresponda.
+3. Paga una vez y recopila **tu propio** recibo, extracto, panel del comerciante, registro de wallet/nodo y vista de la cadena pública cuando corresponda.
 4. Comprueba si el importe, la marca de tiempo, la dirección/token, la cuenta, la IP/dispositivo, la entrega y la ruta de reembolso coinciden con la tabla de observadores.
 5. Para Bitcoin, inspecciona la reutilización de direcciones, los inputs seleccionados, el cambio y la consolidación posterior en la vista de coin-control de la wallet.
 6. Para protocolos shielded, verifica el pool/ruta real y lo que revela una viewing key; no infieras privacidad a partir del branding de la wallet.
