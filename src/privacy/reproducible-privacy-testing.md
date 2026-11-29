@@ -9,9 +9,9 @@ Une configuration de confidentialité n'est pas terminée lorsqu'elle se connect
 Utilisez trois rôles, idéalement sur des providers/réseaux distincts :
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Consignez avant chaque test :
@@ -51,7 +51,7 @@ Définissez l’URL de l’endpoint contrôlé, puis demandez un chemin unique e
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Utilisez un domaine contrôlé par le testeur, un TLS authentifié et un token de chemin non sensible. Inspectez le journal du serveur pour vérifier :
 
@@ -188,7 +188,7 @@ Utilisez le montant autorisé le plus faible ou un réseau de test officiel/sand
 
 1. Décrivez la vue attendue pour le payeur, le bénéficiaire/marchand, l’émetteur/exchange, le réseau/nœud, le registre public et le comptable/contrôleur.
 2. Créez une facture/un contexte marchand de test unique sans fausse identité.
-3. Effectuez un seul paiement, puis collectez votre propre reçu, relevé, tableau de bord marchand, journal du wallet/nœud et vue de la blockchain publique le cas échéant.
+3. Effectuez un seul paiement, puis collectez **votre propre** reçu, relevé, tableau de bord marchand, journal du wallet/nœud et vue de la blockchain publique le cas échéant.
 4. Vérifiez si le montant, l’horodatage, l’adresse/token, le compte, l’IP/l’appareil, la livraison et le circuit de remboursement correspondent au tableau des observateurs.
 5. Pour Bitcoin, inspectez la réutilisation des adresses, les inputs sélectionnés, la monnaie rendue et la consolidation ultérieure dans la vue de coin-control du wallet.
 6. Pour les protocoles shielded, vérifiez le pool/chemin réel et ce qu’une viewing key révèle ; ne déduisez pas la privacy de la seule marque du wallet.
