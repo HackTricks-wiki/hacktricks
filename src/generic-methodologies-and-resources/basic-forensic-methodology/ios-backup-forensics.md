@@ -64,7 +64,7 @@ Mesajlaşmanın ötesindeki zaman çizelgesi/metadata için iLEAPP'i raw backup 
 $ mkdir -p /tmp/ileapp-report
 $ python3 ileapp.py -t itunes -i /tmp/dec-backup -o /tmp/ileapp-report
 ```
-## Messaging app attachment enumeration
+## <span class="translation-source-anchor" id="messaging-app-attachment-enumeration"></span>Mesajlaşma uygulamalarındaki ekleri listeleme
 
 Kurtarma işleminden sonra popüler uygulamalardaki ekleri listeleyin. Kesin şema uygulamaya/sürüme göre değişir, ancak yaklaşım benzerdir: mesajlaşma veritabanını sorgulayın, mesajları eklerle birleştirin ve disk üzerindeki yolları çözümleyin.<sup>[[1]](#references)[[2]](#references)</sup>
 
@@ -75,12 +75,12 @@ Ana tablolar: message, attachment, message_attachment_join (MAJ), chat, chat_mes
 ```sql
 -- List attachments with basic message linkage
 SELECT
-m.ROWID            AS message_rowid,
-a.ROWID            AS attachment_rowid,
-a.filename         AS attachment_path,
-m.handle_id,
-m.date,
-m.is_from_me
+  m.ROWID            AS message_rowid,
+  a.ROWID            AS attachment_rowid,
+  a.filename         AS attachment_path,
+  m.handle_id,
+  m.date,
+  m.is_from_me
 FROM message m
 JOIN message_attachment_join maj ON maj.message_id = m.ROWID
 JOIN attachment a ON a.ROWID = maj.attachment_id
@@ -88,9 +88,9 @@ ORDER BY m.date DESC;
 
 -- Include chat names via chat_message_join
 SELECT
-c.display_name,
-a.filename AS attachment_path,
-m.date
+  c.display_name,
+  a.filename AS attachment_path,
+  m.date
 FROM chat c
 JOIN chat_message_join cmj ON cmj.chat_id = c.ROWID
 JOIN message m ON m.ROWID = cmj.message_id
@@ -104,10 +104,10 @@ Ek dosya yolları, mutlak olabilir veya Library/SMS/Attachments altındaki yenid
 Yaygın ilişkilendirme: message table ↔ media/attachment table (adlandırma sürüme göre değişir). Disk üzerindeki yolları elde etmek için media satırlarını sorgulayın. Belkasoft, `ZWAMEDIAITEM` içindeki `ZMEDIALOCALPATH` alanını medya dosyasının konumu olarak tanımlar; ElegantBouncer’ın mevcut uygulaması, `ZWAMEDIAITEM.ZMESSAGE` ile `ZWAMESSAGE.Z_PK` alanlarını birleştirir ve `Media/` ile başlayan bir yolu çözümlerken başına `Message/` ekler.<sup>[[9]](#references)[[10]](#references)</sup>
 ```sql
 SELECT
-m.Z_PK                 AS message_pk,
-mi.ZMEDIALOCALPATH     AS media_path,
-datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
-CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
+  m.Z_PK                 AS message_pk,
+  mi.ZMEDIALOCALPATH     AS media_path,
+  datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
+  CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
 FROM ZWAMEDIAITEM mi
 JOIN ZWAMESSAGE m ON mi.ZMESSAGE = m.Z_PK
 WHERE mi.ZMEDIALOCALPATH IS NOT NULL
