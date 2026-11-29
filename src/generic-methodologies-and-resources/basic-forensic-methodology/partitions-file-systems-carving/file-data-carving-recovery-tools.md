@@ -27,7 +27,7 @@ binwalk -Me -d extracted firmware.bin # Extract and recursively scan results
 binwalk -e -l results.json firmware.bin
 ```
 
-Stary przepis v2 `--dd='.*'` nie jest odpowiednikiem `-c` w v3; wykonując polecenia ze starych CTF/write-upów, najpierw sprawdź `binwalk --version`.<sup>[[11]](#references)</sup>
+Stary przepis v2 `--dd='.*'` **nie** jest odpowiednikiem `-c` w v3; wykonując polecenia ze starych CTF/write-upów, najpierw sprawdź `binwalk --version`.<sup>[[11]](#references)</sup>
 
 ⚠️  **Uwaga dotycząca bezpieczeństwa** – wersje **od 2.1.2b do 2.3.3** są podatne na lukę typu **Path Traversal** (CVE-2022-4510); w poradniku nie wskazano poprawionej wersji pip. Unikaj wyodrębniania niezaufanych próbek za pomocą podatnych wersji lub uruchamiaj narzędzie w izolacji, używając kontenera/nieuprzywilejowanego UID.<sup>[[4]](#references)</sup>
 
@@ -68,7 +68,7 @@ Zastąp `4096` wybranym rozmiarem bloku. `-w` zachowuje obiecujące (**PROMISING
 
 To narzędzie jest dostępne w Kali, ale można je też znaleźć tutaj: <https://github.com/simsong/bulk_extractor>
 
-Bulk Extractor może skanować obraz dowodowy i równolegle wycinać **fragmenty pcap**, **artefakty sieciowe (URL-e, domeny, adresy IP, adresy MAC, e-maile)** oraz wiele innych obiektów, używając wielu skanerów.
+Bulk Extractor może skanować obraz dowodowy i wycinać **fragmenty pcap**, **artefakty sieciowe (URL-e, domeny, adresy IP, adresy MAC, e-maile)** oraz wiele innych obiektów **równolegle przy użyciu wielu skanerów**.
 
 W dokumentacji wydania v2.1.1 opisano kompilację z użyciem Autotools oraz ustawienie `-S jpeg_carve_mode=2` służące do wycinania wszystkich ciągłych plików JPEG.<sup>[[2]](#references)</sup>
 
