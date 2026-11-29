@@ -19,7 +19,7 @@ dMSA zazwyczaj różni się pod względem operacyjnym: jego sekret powinien pozo
 
 Po wyodrębnieniu klucza głównego KDS attacker może wyprowadzać hasła dla kont powiązanych z tym kluczem bez odczytywania `msDS-ManagedPassword`. Omija to ACL pobierania haseł poszczególnych kont i przetrwa zwykłe rotacje haseł zarządzanych, dopóki przejęty klucz główny pozostaje w użyciu. W przypadku gMSA możliwy do odczytu `msDS-ManagedPasswordId` zwykle dostarcza dokładny identyfikator klucza. W przypadku dMSA z ograniczeniami ACL Golden dMSA redukuje brakujący identyfikator do zaledwie **1,024 kandydatów**.<sup>[[1]](#references)[[2]](#references)</sup>
 
-### Prerequisites
+### <span class="translation-source-anchor" id="prerequisites"></span>Wymagania wstępne
 
 * Odpowiedni obiekt klucza głównego KDS, zwykle uzyskiwany za pomocą uprawnień Enterprise Admin / Domain Admin w lesie głównym, `SYSTEM` na DC albo z ujawnionej bazy danych DC lub backupu.<sup>[[1]](#references)[[2]](#references)</sup>
 * SID konta docelowego, domena DNS, nazwa lasu oraz `sAMAccountName`.<sup>[[1]](#references)[[2]](#references)</sup>

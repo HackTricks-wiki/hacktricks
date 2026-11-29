@@ -18,7 +18,7 @@ Baza kodu Python i interfejs graficzny pomagają początkującym poznawać narz�
 * [Nagranie wideo GRCon22](https://www.youtube.com/watch?v=1f2umEKhJvE)
 * [Transkrypcja Hack Chat](https://hackaday.io/event/187076-rf-hacking-hack-chat/log/212136-hack-chat-transcript-part-1)
 
-## Getting Started
+## <span class="translation-source-anchor" id="getting-started"></span>Pierwsze kroki
 
 **Obsługiwane**
 
