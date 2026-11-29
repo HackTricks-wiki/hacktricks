@@ -103,7 +103,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 5ed1edb134d5c9a5f3f56b92a884448377a4cce5
+  SHARED_TRANSLATOR_REF: 6e6cab0a9a388e477885640b499d735eb0a98ea2
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -723,7 +723,7 @@ jobs:
         run: |
           set -euo pipefail
           python /tmp/translation_backlog.py list-rendered-chapters --language "$BRANCH" \
-            --source-ref "$SOURCE_REF" --extra-env INPUT_FILES > /tmp/requested-html.txt
+            --source-ref "$SOURCE_REF" --extra-env INPUT_FILES --published-bucket hacktricks-wiki > /tmp/requested-html.txt
           python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
           paths=()
           incomplete=0
