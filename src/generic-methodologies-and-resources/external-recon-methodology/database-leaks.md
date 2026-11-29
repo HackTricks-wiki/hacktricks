@@ -46,4 +46,5 @@ Per informazioni sull'accesso API e sulle avvertenze specifiche dei servizi dura
 - [13] [Leaked.Domains - Ricerca universale](https://leaked.domains/)
 - [14] [WhiteIntel - Piattaforma di intelligence e monitoraggio del dark web](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

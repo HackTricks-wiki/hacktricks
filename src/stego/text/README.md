@@ -51,4 +51,5 @@ Se gli intervalli contengono più valori per dichiarazione, separali prima in co
 - [2] [Irongeek: steganografia Unicode con caratteri a larghezza zero e omoglifi](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — Lista dei desideri di Babbo Natale](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Manuale Debian: steganografia tramite spazi bianchi con `stegsnow`](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

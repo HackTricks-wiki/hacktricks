@@ -105,4 +105,5 @@ Usa questi schemi ripetibili per progettare simulazioni direttamente riconducibi
 
 - [1] [Framework di cyber threat AADAPT(TM) per gli asset digitali (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Il framework MITRE AADAPT come roadmap per il red team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

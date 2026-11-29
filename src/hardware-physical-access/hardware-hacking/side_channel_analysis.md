@@ -125,4 +125,5 @@ La bozza precedente affermava inoltre: una configurazione EM da **500 MHz–3 GH
 - [15] [USENIX Security — Attacchi side-channel acustici alle stampanti](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [Spiare la temperatura usando la DRAM](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Seguire le istruzioni: tracing ARM in tempo reale con ETM, ITM e TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -425,4 +425,5 @@ Inoltre, per generare un'immagine da un text prompt, i modelli di diffusione seg
 - [3] [PyTorch - LSTM](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html)
 - [4] [PyTorch - Transformer](https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html)
 - [5] [Modelli di diffusione probabilistica per la rimozione del rumore](https://arxiv.org/abs/2006.11239)
+
 {{#include ../banners/hacktricks-training.md}}

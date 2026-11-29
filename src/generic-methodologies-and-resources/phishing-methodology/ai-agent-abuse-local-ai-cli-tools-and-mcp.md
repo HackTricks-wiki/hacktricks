@@ -160,4 +160,5 @@ Per un incarico che parte da un endpoint MCP remoto raggiungibile, usa il [workf
 - [5] [Vulnerabilità di OpenAI Codex CLI: Command Injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Cosa rivela la campagna Miasma sul nuovo modello di minaccia per la supply chain e sul mercato sotterraneo delle credenziali degli sviluppatori](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: pacchetti npm malevoli, intercettazione di LLM e MCP](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

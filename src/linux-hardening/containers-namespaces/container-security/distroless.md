@@ -261,4 +261,5 @@ sensitive-host-mounts.md
 - [2] [Documentazione di Chainguard Images](https://edu.chainguard.dev/chainguard/chainguard-images/)
 - [3] [Docker Docs - Build multi-stage](https://docs.docker.com/build/building/multi-stage/)
 - [4] [`memfd_create(2)` - Pagina del manuale Linux](https://man7.org/linux/man-pages/man2/memfd_create.2.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

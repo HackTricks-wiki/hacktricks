@@ -250,4 +250,5 @@ Poiché include binari aggiuntivi, aspettati più rilevamenti da AV/EDR; usa God
 - [13] [BeichenDream/PrintNotifyPotato](https://github.com/BeichenDream/PrintNotifyPotato)
 - [14] [Check Point Research – Dentro Ink Dragon: svelati la rete di relay e il funzionamento interno di un'operazione offensiva furtiva](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
 - [15] [DeadPotato – Rework di GodPotato con moduli post-ex integrati](https://github.com/lypd0/DeadPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

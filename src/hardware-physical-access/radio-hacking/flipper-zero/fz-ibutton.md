@@ -39,5 +39,6 @@ Puoi emulare una chiave salvata, sia che sia stata letta da una chiave fisica si
 
 - [1] [Domare le chiavi iButton con Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Documentazione Flipper Zero - Lettura delle chiavi iButton](https://docs.flipper.net/zero/ibutton/read)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

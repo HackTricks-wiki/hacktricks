@@ -86,4 +86,5 @@ Conferma sempre il runtime e la versione esatti, poiché i flag accettati cambia
 - [1] [Documentazione CLI di Node.js — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [ESM di Node.js — `--import` e URL `data:`](https://nodejs.org/api/esm.html#data-imports)
 - [3] [REPL di Node.js — `NODE_REPL_EXTERNAL_MODULE`](https://nodejs.org/api/repl.html#environment-variable-options)
+
 {{#include ../../../banners/hacktricks-training.md}}

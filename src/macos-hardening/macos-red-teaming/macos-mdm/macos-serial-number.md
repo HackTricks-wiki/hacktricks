@@ -37,4 +37,5 @@ Considera il numero di serie come un identificatore, non come un autenticatore: 
 - [1] [MacRumors - Apple avvia la transizione ai numeri di serie randomizzati](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Trova il nome del modello e il numero di serie del tuo Mac](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Decodifica il significato di un numero di serie Apple](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

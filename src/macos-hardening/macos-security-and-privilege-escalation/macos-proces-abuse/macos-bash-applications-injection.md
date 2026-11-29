@@ -73,4 +73,5 @@ test -e /tmp/env-executed && echo 'ENV executed'
 - [3] [File di avvio/arresto di zsh](https://zsh.sourceforge.io/Doc/Release/Files.html#Startup_002fShutdown-Files)
 - [4] [File di configurazione di fish](https://fishshell.com/docs/current/language.html#configuration-files)
 - [5] [Variabili di Bash — `PS4` e il builtin Set (`xtrace`/`SHELLOPTS`)](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

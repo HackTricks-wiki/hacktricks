@@ -29,4 +29,5 @@ Questa è una superficie di esecuzione dei progetti per sviluppatori, non un’i
 - [2] [Microsoft Learn - Integrazione di Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)
 - [3] [Microsoft Learn - Target di MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets)
 - [4] [Microsoft Learn - Riferimento alla riga di comando di MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=visualstudio)
+
 {{#include ../banners/hacktricks-training.md}}

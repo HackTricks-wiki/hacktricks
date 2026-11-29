@@ -90,4 +90,5 @@ La correzione upstream rimuove il fallback `VPATH\Modules\Setup.local` e rende `
 - [2] [CPython issue #151544 - I percorsi di ricerca in-tree possono essere abilitati senza modificare la directory di installazione](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - Rimuove il fallback `VPATH/Modules/Setup.local`](https://github.com/python/cpython/pull/151545)
 - [4] [Python documentation - File di configurazione dei percorsi `site`](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -122,4 +122,5 @@ Il Threat Modeling Tool di Microsoft è un tool scaricabile gratuitamente per l'
 - [8] [Threat Modeling PASTA: spiegazione delle 7 fasi](https://versprite.com/cybersecurity-listings/devsecops/pasta-threat-modeling/)
 - [9] [Documento sulla metodologia Trike v1](https://trike.sourceforge.net/papers/Trike_v1_Methodology_Document-draft.pdf)
 - [10] [Threat Modeling: un riepilogo dei metodi disponibili](https://www.sei.cmu.edu/documents/569/2018_019_001_524597.pdf)
+
 {{#include ../banners/hacktricks-training.md}}

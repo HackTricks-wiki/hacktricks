@@ -526,4 +526,5 @@ La decrittazione restituisce la configurazione JSON completa, inclusi tutti i **
 - [13] [CyberStrikeAI nel mondo reale: l'uso dell'IA in attacchi reali contro le organizzazioni](https://securelist.com/tr/cyberstrikeai-attacks/121715)
 - [14] [Microsoft Learn - Archiviare i dati crittografati di Report Server](https://learn.microsoft.com/en-us/sql/reporting-services/install-windows/ssrs-encryption-keys-store-encrypted-report-server-data?view=sql-server-ver16)
 - [15] [Microsoft Learn - File di configurazione RSReportServer.config](https://learn.microsoft.com/en-us/sql/reporting-services/report-server/rsreportserver-config-configuration-file?view=sql-server-ver17)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -19,4 +19,5 @@ Per un'analisi passiva, verifica i metadati del servizio UDisks, la policy `org.
 - [1] [Avviso SUSE CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Aggiornamento di sicurezza SUSE pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)
 - [3] [Avviso SUSE CVE-2025-6019](https://www.suse.com/security/cve/CVE-2025-6019.html)
+
 {{#include ../../banners/hacktricks-training.md}}

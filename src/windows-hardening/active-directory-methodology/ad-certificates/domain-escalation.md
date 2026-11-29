@@ -1175,4 +1175,5 @@ Entrambi gli scenari comportano un **ampliamento della superficie di attacco** d
 - [25] [Microsoft – Evento 4768: è stato richiesto un ticket di autenticazione Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – Evento 4769: è stato richiesto un ticket di servizio Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – toolkit di sfruttamento PowerShell AD CS](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

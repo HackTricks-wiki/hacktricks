@@ -278,4 +278,5 @@ Dai priorità ai servizi accessibili solo localmente, eseguiti da un utente con 
 - [26] [CWE-78: Neutralizzazione impropria di elementi speciali usati in un comando del sistema operativo](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Avviso del maintainer di aiohttp: attraversamento delle route statiche con follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — token Jupyter esposto tramite systemd e argomenti dei processi](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

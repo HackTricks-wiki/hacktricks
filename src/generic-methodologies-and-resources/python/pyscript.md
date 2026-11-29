@@ -236,4 +236,5 @@ Usa `display()` per gli input non attendibili e non passare stringhe non attendi
 - [6] [Pyodide – Caricamento dei package](https://pyodide.org/en/stable/usage/loading-packages.html)
 - [7] [NVD – CVE-2022-30286](https://nvd.nist.gov/vuln/detail/CVE-2022-30286)
 - [8] [Implementazione di `pyscript.py` di PyScript 2022.05.1](https://github.com/pyscript/pyscript/blob/2022.05.1/pyscriptjs/src/pyscript.py)
+
 {{#include ../../banners/hacktricks-training.md}}

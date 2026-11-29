@@ -306,4 +306,5 @@ La recente telemetria di Red Canary mostra che l’indicatore stabile **non è u
 - [6] [Red Canary – Approfondimenti di intelligence: febbraio 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – Approfondimenti di intelligence: giugno 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – Dalle stelle agli upvote: la falsa reputazione alimenta un hijacker degli appunti crypto](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

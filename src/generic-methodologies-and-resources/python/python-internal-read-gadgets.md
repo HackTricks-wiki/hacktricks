@@ -106,4 +106,5 @@ CTF recenti e la ricerca sui pyjail mostrano catene di lettura affidabili costru
 - [3] [CTFtime.org / idekCTF 2022 / task manager / Writeup](https://ctftime.org/writeup/36082)
 - [4] [Tweedle Dum & Dee – writeup FCSC 2023](https://vozec.fr/writeups/tweedle-dum-dee/)
 - [5] [Vulnerabilità di Class Pollution di Django-Unicorn, che porta a RCE, XSS, DoS e bypass dell'autenticazione (GHSA-g9wf-5777-gq43)](https://github.com/adamghill/django-unicorn/security/advisories/GHSA-g9wf-5777-gq43)
+
 {{#include ../../banners/hacktricks-training.md}}

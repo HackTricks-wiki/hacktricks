@@ -39,4 +39,5 @@ Verifica che il target fornisca anche queste proprietà.<sup>[[1]](#references)[
 
 - [1] [Implementazione di riferimento Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: progettare un meccanismo sicuro di aggiornamento automatico per Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

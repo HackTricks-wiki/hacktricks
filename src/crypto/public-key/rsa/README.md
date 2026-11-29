@@ -166,5 +166,6 @@ Punti di partenza consigliati:
 - [1] [Trail of Bits - Fattorizzare chiavi RSA "short-sleeve" con i polinomi](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [Strumento standalone badkeys](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

@@ -130,4 +130,5 @@ Il risultato rappresenta una grave violazione del confine di fiducia per i rilev
 - [2] [LLVM - Definizioni della codifica compact unwind di Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Autenticazione dei puntatori](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Standard per le chiamate di procedura per l’architettura Arm a 64 bit](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

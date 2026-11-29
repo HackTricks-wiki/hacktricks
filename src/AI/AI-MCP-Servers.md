@@ -785,5 +785,6 @@ Un altro elemento sospetto è il **precaricamento di codice nativo**. Una skill 
 - [49] [Note di rilascio di LiteLLM v1.84.0](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [Riferimento JSON dei Development Containers — comandi del ciclo di vita](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit — esempi di autorun di repository e ambiente](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 

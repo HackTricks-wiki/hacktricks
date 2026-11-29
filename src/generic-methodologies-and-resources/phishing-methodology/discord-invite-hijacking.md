@@ -61,4 +61,5 @@ Questo approccio evita i download diretti dei file e sfrutta elementi dell'inter
 
 - [1] [Dalla fiducia alla minaccia: gli inviti Discord compromessi utilizzati per la distribuzione di malware in più fasi](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Link di invito personalizzato – Supporto Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)
+
 {{#include ../../banners/hacktricks-training.md}}

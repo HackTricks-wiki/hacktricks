@@ -19,4 +19,5 @@ Per firmware, applicazioni, database e altre risorse gestiti dalla community, co
 
 - [1] [Flipper Zero - Panoramica ufficiale del prodotto](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

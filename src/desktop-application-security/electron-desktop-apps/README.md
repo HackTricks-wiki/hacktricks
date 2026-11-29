@@ -618,4 +618,5 @@ Indirizzo pubblicato in precedenza per i bookmark esistenti: [app desktop Electr
 - [23] [REA: Reverse Engineer Anything](https://github.com/morluto/rea)
 - [24] [Ricostruzione di artefatti JavaScript con REA](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [Workflow applicativi JavaScript cross-layer con REA](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

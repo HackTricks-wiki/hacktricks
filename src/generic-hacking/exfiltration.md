@@ -648,4 +648,5 @@ Quindi copia e incolla il testo nella shell di Windows e verrà creato un file c
 - [12] [RubyHack – analisi di RubyGems e RubyDoc](https://www.rubyhack.ai/)
 - [13] [Ricerca sulla sicurezza di JFrog – analisi di GemStuffer](https://research.jfrog.com/post/gemstuffer-openai-rubygems)
 - [14] [API di RubyGems.org – metodi per gem e webhook](https://guides.rubygems.org/rubygems-org-api/)
+
 {{#include ../banners/hacktricks-training.md}}

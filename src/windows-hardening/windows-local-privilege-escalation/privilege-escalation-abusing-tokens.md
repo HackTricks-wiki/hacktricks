@@ -234,4 +234,5 @@ Cheatsheet completa dei token privileges su [https://github.com/gtworek/Priv2Adm
 - [4] [Microsoft – Robocopy (la modalità di backup `/b` ignora i controlli ACL di file/cartelle)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – Eseguire attività di manutenzione dei volumi (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → esfiltrazione della chiave CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

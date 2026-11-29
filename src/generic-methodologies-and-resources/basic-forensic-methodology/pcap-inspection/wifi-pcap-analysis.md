@@ -51,4 +51,5 @@ Per la decrittazione TLS a livello applicativo dopo aver recuperato il traffico 
 - [3] [Guida utente di Wireshark: creazione di espressioni per i filtri di visualizzazione](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
 - [4] [Riferimento ai filtri di visualizzazione di Wireshark: LAN wireless IEEE 802.11](https://www.wireshark.org/docs/dfref/w/wlan.html)
 - [5] [Guida utente di Wireshark: chiavi di decrittazione WLAN IEEE 802.11](https://www.wireshark.org/docs/wsug_html_chunked/Ch80211Keys.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

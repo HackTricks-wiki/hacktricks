@@ -314,4 +314,5 @@ Se un singolo provider ordinario può compilare tutte le colonne, l'architettura
 - [15] [Unit 42 - La campagna Blinder Tunnel prende di mira le infrastrutture irachene](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: l'AI ha creato gli overlay. Le vittime perdono i PIN](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Tecniche del passato distribuite tramite binari firmati di ChatGPT e Claude](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

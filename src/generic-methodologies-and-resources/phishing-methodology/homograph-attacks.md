@@ -105,4 +105,5 @@ Questi campioni provengono da una ricerca di Unit 42 (luglio 2025) e illustrano 
 - [4] [dnstwist – motore di permutazione dei domini](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – generatore di typo e variazioni dei domini](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Internationalized Domain Names for Applications (IDNA): definizioni e struttura dei documenti](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

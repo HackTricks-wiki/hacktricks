@@ -185,4 +185,5 @@ jtag> dr  <bit pattern for boundary register>
 - [4] [VoidStar Security — Hacking JTAG con un Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — Enumerazione JTAG tramite GPIO](https://github.com/gremwell/go-jtagenum)
 - [6] [Guida utente di OpenOCD — Configurazione dell’adattatore di debug](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

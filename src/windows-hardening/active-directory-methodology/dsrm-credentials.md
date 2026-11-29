@@ -37,4 +37,5 @@ ls \\dc-host-name\C$
 - [2] [ADSecurity: Persistenza furtiva in Active Directory n. 11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)
 - [3] [ADSecurity: Persistenza furtiva in Active Directory n. 13 — Persistenza DSRM v2](https://adsecurity.org/?p=1785)
 - [4] [Microsoft: Evento 4657 — Un valore del Registro di sistema è stato modificato](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
+
 {{#include ../../banners/hacktricks-training.md}}

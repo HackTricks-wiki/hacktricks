@@ -109,4 +109,5 @@ Altre tabelle di questo database contengono informazioni interessanti:
 - [4] [Caso di perdita di dati NIST CFReDS: risposte sulla perdita](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Analisi forense di Dropbox](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Artefatti dell'utilizzo di Google Drive in Windows](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

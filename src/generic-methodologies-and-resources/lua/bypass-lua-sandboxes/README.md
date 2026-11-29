@@ -116,4 +116,5 @@ Questo percorso è specifico del motore e della versione e richiede RE. Consulta
 - [4] [Sfruttare il bytecode di Lua 5.1 (gist con bypass/note sul verifier)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Manuale di riferimento di Lua 5.1](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Manuale di riferimento di Lua 5.2](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

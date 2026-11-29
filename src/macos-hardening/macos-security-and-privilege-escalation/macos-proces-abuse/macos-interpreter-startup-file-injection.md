@@ -182,4 +182,5 @@ A differenza della maggior parte delle tecniche basate su file, il payload `-eva
 - [10] [Documentazione Ruby - opzioni della riga di comando di Ruby](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [Comando `erl` e variabili d'ambiente](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Release di Elixir e opzioni d'ambiente della VM](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -129,4 +129,5 @@ Il FIM dei container spesso non rileva il reale percorso di scrittura. Con Docke
 - [9] [Impostazioni avanzate Wazuh FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [Rootkit io_uring: bypass degli strumenti di sicurezza Linux (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Accesso ai nomi file: percorsi sincroni, asincroni, mappati e di troncamento (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

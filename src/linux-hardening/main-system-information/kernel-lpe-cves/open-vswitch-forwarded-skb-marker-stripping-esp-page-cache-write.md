@@ -132,4 +132,5 @@ Una correzione robusta deve coprire tutti i percorsi tramite i quali skb può so
 - [5] [Controllo Linux dei frammenti condivisi lato consumer ESP (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: uso della modalità Galois/Counter (GCM) in IPsec ESP](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Documentazione del datapath kernel di Open vSwitch](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

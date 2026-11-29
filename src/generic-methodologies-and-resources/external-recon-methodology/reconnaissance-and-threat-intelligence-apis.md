@@ -159,4 +159,5 @@ Cerca un dominio (registrar, date di registrazione e scadenza, name server, IP d
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [Ricerca sottodomini di NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [Documentazione API di NetAPI](https://netapi.com/help/api/)
+
 {{#include ../../banners/hacktricks-training.md}}

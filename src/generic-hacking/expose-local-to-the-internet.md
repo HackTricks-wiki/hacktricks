@@ -200,4 +200,5 @@ Gli attori malevoli hanno abusato dei tunnel effimeri, inclusi gli endpoint `try
 - [22] [Pinggy - Tunnel semplici per localhost](https://pinggy.io/)
 - [23] [Proofpoint - Un threat actor abusa di Cloudflare Tunnels per distribuire RAT](https://www.proofpoint.com/uk/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
 - [24] [Documentazione di Cloudflare - Routing dei tunnel e protocolli supportati](https://developers.cloudflare.com/tunnel/concepts/routing/)
+
 {{#include ../banners/hacktricks-training.md}}

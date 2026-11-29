@@ -98,4 +98,5 @@ A causa di queste restrizioni, l'approccio più sicuro consiste nell'**eseguire 
 - [4] [Microsoft Learn – icacls](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls)
 - [5] [Codice sorgente di Chromium – policy di integrità della sandbox predefinita di Windows](https://github.com/chromium/chromium/blob/main/sandbox/policy/win/sandbox_win.cc#L212-L216)
 - [6] [Microsoft Learn – SID noti](https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids)
+
 {{#include ../../banners/hacktricks-training.md}}

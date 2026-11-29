@@ -88,4 +88,5 @@ Durante l'audit del kernel, considerare ad alto rischio qualsiasi percorso che e
 - [3] [Pagina del manuale pidfd_getfd(2)](https://man7.org/linux/man-pages/man2/pidfd_getfd.2.html)
 - [4] [Documentazione Yama del kernel Linux](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html)
 - [5] [Pagina del manuale pidfd_open(2)](https://man7.org/linux/man-pages/man2/pidfd_open.2.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

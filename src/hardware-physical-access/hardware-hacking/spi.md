@@ -109,4 +109,5 @@ Il risultato rimane un’osservazione parziale, non un dump completo del chip.<s
 - [5] [VoidStar Security — Estensione di Scapy per il reverse engineering hardware](https://voidstarsec.com/blog/scapy-spi-reconstruction)
 - [6] [spidump — acquisizione e ricostruzione di tracce SPI/QSPI](https://github.com/wrongbaud/spidump)
 - [7] [Analizzatore QSPI per Saleae Logic/KingstVIS](https://github.com/AddioElectronics/QSPI-Analyzer)
+
 {{#include ../../banners/hacktricks-training.md}}

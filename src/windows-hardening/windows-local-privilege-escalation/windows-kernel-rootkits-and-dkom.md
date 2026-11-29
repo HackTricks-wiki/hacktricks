@@ -99,4 +99,5 @@ Il segnale più forte è la discordanza tra i livelli, non un singolo nome di fi
 - [8] [Mapping PE di LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Contesto kernel e syscall di LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Wrapper IOCTL per la memoria virtuale di LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -140,4 +140,5 @@ Il firmware 1.0 (settembre 2024) ha ampliato la libreria dei telecomandi univers
 - [3] [aIR-Jumper: esfiltrazione/infiltrazione covert attraverso un air gap tramite telecamere di sicurezza e infrarossi (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Blog di Flipper Zero - Rilasciato il firmware 1.0](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - documentazione sull’uso e sui protocolli](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

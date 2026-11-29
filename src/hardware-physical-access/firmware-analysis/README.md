@@ -748,4 +748,5 @@ Questo trasforma il problema del «firmware cifrato» in una questione più gene
 - [13] [R3n5k1/dellpwn - Strumenti per il recupero delle password del BIOS Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Ripassiamo l'hardware hacking, Parte 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Come e perché abbiamo hackerato il wallet hardware Cypherock: la storia completa](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

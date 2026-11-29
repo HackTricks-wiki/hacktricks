@@ -80,4 +80,5 @@ La conversione descritta si basa sulla serie di ricerche di TrustedSec “Let’
 ## References
 
 - [1] [Cloniamo un clone – Parte 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
+
 {{#include ../../banners/hacktricks-training.md}}

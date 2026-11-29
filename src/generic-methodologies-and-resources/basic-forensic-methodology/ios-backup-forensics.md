@@ -160,4 +160,5 @@ Le rilevazioni coperte dalle regole strutturali includono:<sup>[[1]](#references
 - [8] [Informazioni sui backup crittografati su iPhone, iPad o iPod touch (Supporto Apple)](https://support.apple.com/en-ie/108353)
 - [9] [Analisi forense di WhatsApp su iOS con Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [Scanner WhatsApp e risolutore dei percorsi di ElegantBouncer](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

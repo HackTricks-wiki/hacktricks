@@ -99,4 +99,5 @@ Per l'analisi del packing VMProtect 3.x, vedere [unpacking emulato e riparazione
 - [2] [Fox-IT: Red teaming nell'era EDR — Evasione tramite virtualizzazione del malware](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian: Centurion — Porta il tuo ambiente di esecuzione](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian - Entra in WasmForge: compilare Sliver in WebAssembly](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

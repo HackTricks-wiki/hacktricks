@@ -131,4 +131,5 @@ Il codice POC completo per l'injection in PowerShell è disponibile [qui](https:
 
 - [1] [Adam Chester (xpnsec) - Injection in macOS tramite framework di terze parti](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [Design dell'host startup hook di .NET runtime](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

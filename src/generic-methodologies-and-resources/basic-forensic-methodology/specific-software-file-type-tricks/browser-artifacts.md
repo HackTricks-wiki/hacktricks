@@ -166,4 +166,5 @@ Questi percorsi e comandi sono fondamentali per accedere ai dati di navigazione 
 - [1] [Analisi forense dei browser web: guida all'analisi forense dei browser web](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Risposta agli incidenti su macOS | Parte 3: manipolazione del sistema](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Risposta agli incidenti su OS X: scripting e analisi, di Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

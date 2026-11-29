@@ -196,4 +196,5 @@ Considera l'ordine come un indizio, non come una prova. Le operazioni di copia, 
 - [21] [readlink(1) — pagina del manuale Linux](https://man7.org/linux/man-pages/man1/readlink.1.html)
 - [22] [cp(1) — pagina del manuale Linux](https://man7.org/linux/man-pages/man1/cp.1.html)
 - [23] [id(1) — pagina del manuale Linux](https://man7.org/linux/man-pages/man1/id.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

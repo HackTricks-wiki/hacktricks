@@ -253,4 +253,5 @@ Per i vincoli multi-hop dopo aver ottenuto una prima sessione WinRM, consulta:
 - [1] [Microsoft: considerazioni sulla sicurezza di JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [README di pypsrp](https://github.com/jborean93/pypsrp)
 - [3] [Microsoft: errore `0x80090322` quando si connette PowerShell a un server remoto tramite WinRM](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 {{#include ../../banners/hacktricks-training.md}}

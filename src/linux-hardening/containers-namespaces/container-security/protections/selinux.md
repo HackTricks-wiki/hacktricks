@@ -192,4 +192,5 @@ Il `selinux-warning-controller` opzionale di `kube-controller-manager` rileva i 
 - [2] [Kubernetes: Configurare un Security Context per un Pod o Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [3] [Documentazione di Podman run: label SELinux e rietichettatura dei volumi](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 - [4] [Release di Kubernetes v1.37: SELinuxMount e SELinuxChangePolicy](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -165,4 +165,5 @@ Rilevamento e mitigazioni
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium: disabilitare il caricamento di codice non firmato (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
 - [10] [FAQ sulla sicurezza di Chrome: gli attacchi fisicamente locali non rientrano nell’ambito](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+
 {{#include ../../banners/hacktricks-training.md}}

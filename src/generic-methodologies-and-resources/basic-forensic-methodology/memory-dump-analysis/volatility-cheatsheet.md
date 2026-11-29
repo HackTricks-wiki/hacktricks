@@ -758,4 +758,5 @@ Sui sistemi basati su BIOS, l’MBR al settore 0 contiene il codice di avvio pri
 - [7] [Opzioni della riga di comando di Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Tutorial - plugin Volatility e analisi del malware](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [README di Volatility 3](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

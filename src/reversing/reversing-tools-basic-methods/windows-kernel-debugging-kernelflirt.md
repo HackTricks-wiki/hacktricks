@@ -145,4 +145,5 @@ Queste operazioni modificano lo stato dei processi e del kernel. Un crash, un in
 
 - [1] [Repository di KernelFlirt e documentazione principale](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Riferimento della console di KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

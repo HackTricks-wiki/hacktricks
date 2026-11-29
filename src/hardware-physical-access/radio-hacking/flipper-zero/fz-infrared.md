@@ -36,4 +36,5 @@ Flipper Zero può **acquisire un segnale a infrarossi**. Se riconosce il protoco
 ## References
 
 - [1] [Prendere il controllo delle TV con la porta a infrarossi di Flipper Zero](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

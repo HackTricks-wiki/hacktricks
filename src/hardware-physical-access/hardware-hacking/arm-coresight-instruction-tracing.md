@@ -54,4 +54,5 @@ Separatamente, il firmware potrebbe rimappare il pad SWO su un’altra periferic
 
 - [1] [Seguire le istruzioni: tracing ARM live con ETM, ITM e TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: configurazione ETM/TPIU di STM32F4 OpenOCD](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

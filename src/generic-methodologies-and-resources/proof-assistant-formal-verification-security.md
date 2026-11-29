@@ -66,4 +66,5 @@ Distinguere i livelli quando si esamina un finding:<sup>[[3]](#references)</sup>
 - [2] [Correzione della discrepanza tra modello e runtime di `String.Pos.Raw.extract` - PR #14717 di Lean](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Riferimento del linguaggio Lean: convalidare una prova Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [Una «prova» dell’ultimo teorema di Fermat che sta a margine](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

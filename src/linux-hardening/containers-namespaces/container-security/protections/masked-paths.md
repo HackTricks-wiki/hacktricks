@@ -126,4 +126,5 @@ I percorsi mascherati sono solitamente presenti per impostazione predefinita. Il
 - [4] [Avviso runc: race nella sorgente del mount dei percorsi mascherati](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [5] [Manuale di findmnt(8)](https://man7.org/linux/man-pages/man8/findmnt.8.html)
 - [6] [Manuale di keyrings(7)](https://man7.org/linux/man-pages/man7/keyrings.7.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

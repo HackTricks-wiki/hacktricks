@@ -91,4 +91,5 @@ Nello specifico, l'argomento viene sostituito influenzando i percorsi di risoluz
 - [2] [RCE nell'app desktop di Discord](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Isolamento del contesto](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [Revisione del parser `node-cross-spawn` e percorsi esatti usati dalla catena (righe 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

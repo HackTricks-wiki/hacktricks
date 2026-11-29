@@ -58,4 +58,5 @@ L'interfaccia usa **SWDIO** bidirezionale per i dati e **SWCLK** per il clock. M
 - [3] [JTAGenum — Enumerazione dei pin JTAG con Arduino](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Interfacce di debug a basso numero di pin per sistemi multi-dispositivo](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Footprint per cavi di debug e programmazione](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

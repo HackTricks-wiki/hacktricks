@@ -204,4 +204,5 @@ Dopo aver **stabilito che il segnale è modulato in frequenza** e aver trovato i
 ## References
 
 - [1] [SigDigger - Analizzatore gratuito di segnali digitali per GNU/Linux e macOS](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

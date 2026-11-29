@@ -135,4 +135,5 @@ Per le schede agent A2A, i flussi di task e la loro superficie di attacco, consu
 - [7] [Jev come giudice: come le policy contraffatte condizionano Jev](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Manipolazione senza permessi: possiamo fidarci degli agent GUI basati su modelli multimodali di grandi dimensioni?](https://arxiv.org/html/2601.12349v1)
 - [9] [Quando un assistente AI diventa parte della catena di attacco di un hacker | Analisi della sicurezza di Doubao Phone](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

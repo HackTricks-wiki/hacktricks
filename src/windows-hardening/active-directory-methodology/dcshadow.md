@@ -100,4 +100,5 @@ In questo caso devi apportare **diverse modifiche**, non una sola. Nella **sessi
 
 - [1] [TrustedSec - Avventure nel comportamento, nel reporting e nello sfruttamento di Primary Group](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [Write-up di DCShadow su ired.team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)
+
 {{#include ../../banners/hacktricks-training.md}}

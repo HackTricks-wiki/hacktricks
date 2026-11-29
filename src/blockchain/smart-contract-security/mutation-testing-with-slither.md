@@ -177,4 +177,5 @@ Altrimenti rischi di codificare nel test suite gli effetti accidentali dell'impl
 - [5] [Documentazione di Slither Mutator](https://github.com/crytic/slither/blob/master/docs/src/tools/Mutator.md)
 - [6] [mewt](https://github.com/trailofbits/mewt)
 - [7] [MuTON](https://github.com/trailofbits/muton)
+
 {{#include ../../banners/hacktricks-training.md}}

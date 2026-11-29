@@ -994,4 +994,5 @@ Gli approcci basati sulle reti neurali descritti nella [pagina sul deep learning
 - [11] [GBDT spiegato: come funzionano LightGBM, XGBoost e CatBoost - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble learning: migliorare le prestazioni dei modelli combinando i punti di forza - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Come il deep learning migliora i sistemi di rilevamento delle intrusioni](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -48,4 +48,5 @@ Consulta [**Silver Tickets**](silver-ticket.md) per scoprire come potresti utili
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)
 - [3] [DAMP - Progetto di modifica degli ACL discrezionali](https://github.com/HarmJ0y/DAMP)
 - [4] [Microsoft Learn — Formato stringa del descrittore di sicurezza](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)
+
 {{#include ../../banners/hacktricks-training.md}}

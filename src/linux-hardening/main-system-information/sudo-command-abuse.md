@@ -321,4 +321,5 @@ Uno script shell eseguito come root tramite sudo che invoca [`mktemp -u` / `--dr
 - [26] [Script di installazione di PKGBUILD(5) — pagine del manuale Arch](https://man.archlinux.org/man/core/pacman/PKGBUILD.5.en)
 - [27] [Volexity — VerdantBamboo: Just Another BRICKSTORM in the Firewall](https://www.volexity.com/blog/2026/06/04/verdantbamboo-just-another-brickstorm-in-the-firewall/)
 - [28] [GNU Coreutils — `tee`: reindirizzare l’output a più file o processi](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

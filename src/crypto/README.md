@@ -68,4 +68,5 @@ SageMath è spesso utile per i calcoli algebrici, reticolari, RSA e sulle curve 
 
 - [1] [Documentazione PyCryptodome - Installazione](https://www.pycryptodome.org/src/installation)
 - [2] [Documentazione SageMath - Guida all'installazione](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

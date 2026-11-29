@@ -138,4 +138,5 @@ Per la ricerca dedicata di secret, i dork GitHub a livello di organizzazione e s
 - [13] [Grep.app](https://grep.app/)
 - [14] [Creazione di una Dev Container Feature](https://containers.dev/guide/author-a-feature)
 - [15] [Strumenti di investigazione per incidenti di sicurezza](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
+
 {{#include ../../banners/hacktricks-training.md}}

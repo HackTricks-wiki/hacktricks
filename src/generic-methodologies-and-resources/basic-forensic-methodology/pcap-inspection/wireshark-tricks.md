@@ -235,4 +235,5 @@ f.close()
 - [7] [Riferimento ai filtri di visualizzazione: Hypertext Transfer Protocol Version 3](https://www.wireshark.org/docs/dfref/h/http3.html)
 - [8] [RFC 9849: Client Hello TLS cifrato](https://www.rfc-editor.org/rfc/rfc9849.html)
 - [9] [Manuale di TShark](https://www.wireshark.org/docs/man-pages/tshark.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

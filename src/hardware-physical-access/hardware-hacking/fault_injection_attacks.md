@@ -10,4 +10,5 @@ Le tecniche comuni manipolano la tensione di alimentazione o il clock, iniettano
 
 - [1] [Hayashi et al. - Metodo di fault injection non invasivo e senza trigger basato su interferenza elettromagnetica intenzionale](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Documentazione ChipWhisperer - Panoramica e confronto dell’hardware di acquisizione](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

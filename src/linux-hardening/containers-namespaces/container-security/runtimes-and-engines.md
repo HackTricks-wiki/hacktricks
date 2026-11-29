@@ -116,4 +116,5 @@ Le vulnerabilità CVE recenti dei runtime, come `CVE-2024-21626` in `runc`, le r
 ## References
 
 - [1] [Evasione da Docker tramite runC – Spiegazione di CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
+
 {{#include ../../../banners/hacktricks-training.md}}

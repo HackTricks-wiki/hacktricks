@@ -317,4 +317,5 @@ Ripeti i test tra codebase e formati (.keras e HDF5 legacy) per individuare regr
 - [17] [Codice sorgente del layer Lambda di Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/layers/core/lambda_layer.py)
 - [18] [Codice sorgente delle utility Python di Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/utils/python_utils.py)
 - [19] [API `get_file` di Keras](https://keras.io/api/utils/python_utils/#get_file-function)
+
 {{#include ../banners/hacktricks-training.md}}

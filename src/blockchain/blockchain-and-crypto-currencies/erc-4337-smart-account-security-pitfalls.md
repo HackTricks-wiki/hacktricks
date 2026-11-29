@@ -125,4 +125,5 @@ owner = newOwner;
 - [5] [ERC-4337: Account Abstraction usando Alt Mempool](https://eips.ethereum.org/EIPS/eip-4337)
 - [6] [ERC-7562: Regole sull'ambito della validation per Account Abstraction](https://eips.ethereum.org/EIPS/eip-7562)
 - [7] [EIP-7702: Impostazione del codice per gli EOA](https://eips.ethereum.org/EIPS/eip-7702)
+
 {{#include ../../banners/hacktricks-training.md}}

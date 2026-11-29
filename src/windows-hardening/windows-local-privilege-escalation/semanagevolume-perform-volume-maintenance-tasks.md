@@ -92,4 +92,5 @@ Se riesci a leggere la chiave privata della Enterprise CA dal machine key store,
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege usato per leggere la chiave CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` per dischi e volumi fisici](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - API di crittografia: Next Generation e DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

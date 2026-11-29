@@ -535,4 +535,5 @@ Esegui il comando dallo **stesso package** e con lo **stesso target `-fuzz`**, c
 - [27] [Come abbiamo ottenuto CVE-2026-9539 tramite snapshot](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
 - [29] [Project Zero - Fuzzer contro IA: confronto tra Fuzzilli e BigSleep sui motori JavaScript](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+
 {{#include ../banners/hacktricks-training.md}}

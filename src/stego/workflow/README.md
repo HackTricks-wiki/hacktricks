@@ -172,4 +172,5 @@ Per raccolte più ampie di utility per la steganografia e risorse specifiche per
 - [5] [dCode — Immagine binaria](https://www.dcode.fr/binary-image)
 - [6] [Branah — Traduttore Braille](https://www.branah.com/braille-translator)
 - [7] [0xRick - Risorse sulla steganografia](https://0xrick.github.io/lists/stego/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -250,4 +250,5 @@ Questo ti fornisce un’identità Kerberos riutilizzabile per gli SPN associati 
 - [15] [Note di rilascio di FreeIPA 4.11.0](https://www.freeipa.org/release-notes/4-11-0.html)
 - [16] [Yama – Documentazione del kernel Linux](https://docs.kernel.org/admin-guide/LSM/Yama.html)
 - [17] [klist – Documentazione MIT Kerberos](https://web.mit.edu/kerberos/krb5-current/doc/user/user_commands/klist.html)
+
 {{#include ../../banners/hacktricks-training.md}}
