@@ -372,7 +372,7 @@ fn main() {
 
 Rust varsayılan olarak güçlü bellek güvenliği garantileri sağlar; ancak `unsafe` kod, bağımlılık sorunları veya mantık hataları yoluyla yine de kritik güvenlik açıkları oluşturabilirsiniz. Aşağıdaki mini başvuru, Rust yazılımlarının saldırı veya savunma amaçlı güvenlik incelemelerinde en sık karşılaşacağınız temel öğeleri bir araya getiriyor. Diğer dillere özgü araçlar için bkz. [Code Review Tools](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
 
-#### `unsafe` kod ve bellek güvenliği
+#### unsafe kod ve bellek güvenliği
 
 `unsafe`, güvenlik koşullarının derleyici tarafından kanıtlanamadığı işlemlere izin verir; normal ödünç alma veya sınır denetimlerini **devre dışı bırakmaz**. Güvenli olmayan bir işlem, güvenlik koşullarını ihlal ettiğinde bellek bozulması mümkün hâle gelir; buna güvenli bir API olarak sunulan bir işlevin içindeki ihlaller de dahildir.<sup>[[3]](#references)</sup>
 
