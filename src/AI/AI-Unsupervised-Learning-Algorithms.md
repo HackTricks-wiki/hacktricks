@@ -30,9 +30,17 @@ K-Means 是一种基于质心的聚类算法，通过将每个点分配给最近
 K-Means 假设 **聚类呈球形且大小相同**，但这一点并不适用于所有数据集。它对质心的初始位置较为敏感，并且可能收敛到局部最小值。此外，K-Means 不适用于密度不同或形状非球状的数据集，也不适用于具有不同尺度特征的数据集。可能需要执行归一化或标准化等预处理步骤，以确保所有特征对距离计算的贡献相同。
 
 <details>
-<summary>示例 -- 聚类网络事件
+<summary>示例 – 网络事件聚类
 </summary>
 下面我们模拟网络流量数据，并使用 K-Means 对其进行聚类。假设我们有一些事件，其特征包括连接持续时间和字节数。我们创建 3 个代表“正常”流量的聚类，以及 1 个代表攻击模式的小型聚类。然后运行 K-Means，观察它是否能将这些聚类分离开来。
+
+<div>
+<span class="translation-source-anchor" id="simulate-synthetic-network-traffic-data-eg-duration-bytes"></span>
+<span class="translation-source-anchor" id="three-normal-clusters-and-one-small-attack-cluster"></span>
+<span class="translation-source-anchor" id="run-k-means-clustering-into-4-clusters-we-expect-it-to-find-the-4-groups"></span>
+<span class="translation-source-anchor" id="analyze-resulting-clusters"></span>
+</div>
+
 ```python
 import numpy as np
 from sklearn.cluster import KMeans
@@ -56,12 +64,13 @@ print(f"Cluster labels: {clusters}")
 print(f"Cluster sizes: {counts}")
 print("Cluster centers (duration, bytes):")
 for idx, center in enumerate(kmeans.cluster_centers_):
-print(f"  Cluster {idx}: {center}")
+    print(f"  Cluster {idx}: {center}")
 ```
+
 在此示例中，K-Means 应找到 4 个 clusters。小型 attack cluster（duration 异常高，约为 ~200）由于与 normal clusters 的距离较远，理想情况下会形成自己的 cluster。我们打印 cluster 的大小和中心，以便解读结果。在真实场景中，可以将仅包含少量点的 cluster 标记为潜在异常，或检查其成员是否存在恶意活动。
 </details>
 
-### Hierarchical Clustering
+### <span class="translation-source-anchor" id="hierarchical-clustering"></span>层次聚类
 
 Hierarchical clustering 使用自底向上（agglomerative）或自顶向下（divisive）的方法构建 cluster 层次结构：
 
@@ -75,15 +84,16 @@ Hierarchical clustering 会生成 dendrogram，这是一种树状结构，用于
 > [!TIP]
 > *Use cases in cybersecurity:* Hierarchical clustering 可以将 events 或 entities 组织成树状结构，以发现其中的关系。例如，在 malware analysis 中，agglomerative clustering 可以根据行为相似性对 samples 进行分组，从而揭示 malware families 和 variants 的层次结构。在 network security 中，可以对 IP traffic flows 进行 clustering，并使用 dendrogram 查看 traffic 的子分组（例如先按 protocol，再按 behavior）。由于无需预先选择 K，因此在探索 attack categories 数量未知的新数据时非常有用。
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations"></span>假设与局限
 
 Hierarchical clustering 不假设特定的 cluster 形状，并且能够捕获 nested clusters。它适合发现 groups 之间的 taxonomy 或 relations（例如按 family subgroups 对 malware 进行分组）。它具有确定性（不存在 random initialization 问题）。其主要优势是 dendrogram，它可以展示数据在所有尺度下的 clustering structure，security analysts 可以据此决定合适的 cutoff，以识别有意义的 clusters。不过，它的 computational cost 较高（朴素实现通常需要 $O(n^2)$ 时间或更差），不适用于非常大的 datasets。它也是一种 greedy procedure：一旦完成 merge 或 split，就无法撤销；如果早期发生错误，可能会导致 suboptimal clusters。Outliers 也会影响某些 linkage strategies（single-link 可能导致“chaining” effect，即 clusters 通过 outliers 相互连接）。
 
 <details>
-<summary>Example -- Agglomerative Clustering of Events
+<summary>示例 – 事件的凝聚聚类
 </summary>
 
 我们将重复使用 K-Means 示例中的 synthetic data（3 个 normal clusters + 1 个 attack cluster），并应用 agglomerative clustering。随后，我们将演示如何获取 dendrogram 和 cluster labels。
+
 ```python
 from sklearn.cluster import AgglomerativeClustering
 from scipy.cluster.hierarchy import linkage, dendrogram
@@ -128,8 +138,15 @@ DBSCAN 会识别核心点、边界点和噪声点：
 **限制**：DBSCAN 的性能取决于是否选择了合适的 ε 和 MinPts 值。对于密度不同的数据，它可能难以正常工作——单个 ε 无法同时适应密集簇和稀疏簇。如果 ε 太小，它会将大多数点标记为噪声；如果 ε 太大，则簇可能会被错误地合并。此外，DBSCAN 在非常大的数据集上可能效率较低（朴素实现的复杂度为 $O(n^2)$，但空间索引可以提供帮助）。在高维特征空间中，“ε 内的距离”这一概念可能变得不再有意义（维度灾难），因此 DBSCAN 可能需要仔细调整参数，或者无法找到符合直觉的簇。尽管如此，HDBSCAN 等扩展算法解决了其中的一些问题（例如密度变化问题）。
 
 <details>
-<summary>示例 -- 带噪声的聚类
+<summary>示例 – 含噪数据聚类
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="generate-synthetic-data-2-normal-clusters-and-5-outlier-points"></span>
+<span class="translation-source-anchor" id="run-dbscan-with-chosen-eps-and-minpts"></span>
+<span class="translation-source-anchor" id="analyze-clusters-and-noise"></span>
+</div>
+
 ```python
 from sklearn.cluster import DBSCAN
 
@@ -151,11 +168,12 @@ num_noise = np.sum(labels == -1)
 print(f"DBSCAN found {num_clusters} clusters and {num_noise} noise points")
 print("Cluster labels for first 10 points:", labels[:10])
 ```
+
 在此代码片段中，我们调整了 `eps` 和 `min_samples`，使其适应数据的尺度（特征单位中的 15.0，并要求 5 个点才能形成一个 cluster）。DBSCAN 应该能够找到 2 个 cluster（正常流量 cluster），并将注入的 5 个 outlier 标记为 noise。我们输出 cluster 数量与 noise 点数量，以验证这一点。在实际环境中，可以遍历不同的 ε（使用 k-distance graph heuristic 选择 ε）和 MinPts（通常根据经验设置为接近数据维度 + 1），以找到稳定的 clustering 结果。显式标记 noise 的能力有助于将潜在的攻击数据分离出来，以便进一步分析。
 
 </details>
 
-### Principal Component Analysis (PCA)
+### <span class="translation-source-anchor" id="principal-component-analysis-pca"></span>主成分分析（PCA）
 
 PCA 是一种**降维**技术，用于寻找一组新的正交轴（principal components），以捕获数据中的最大 variance。简单来说，PCA 会将数据旋转并投影到一个新的坐标系中，使第一主成分（PC1）解释尽可能大的 variance，第二主成分（PC2）解释与 PC1 正交方向上的最大 variance，依此类推。从数学角度看，PCA 会计算数据 covariance matrix 的 eigenvectors——这些 eigenvectors 就是 principal component 的方向，而对应的 eigenvalues 表示每个 component 所解释的 variance 数量。PCA 常用于 feature extraction、可视化和 noise reduction。
 
@@ -169,7 +187,7 @@ PCA 通过识别数据的 principal components 来工作，这些 components 就
 5. **Transform Data**：使用选定的 principal components，将原始数据投影到新的 feature space 中。
 PCA 广泛用于数据可视化、noise reduction，以及作为其他 machine learning algorithms 的预处理步骤。它能够在保留数据基本结构的同时，降低数据的维度。
 
-#### Eigenvalues and Eigenvectors
+#### <span class="translation-source-anchor" id="eigenvalues-and-eigenvectors"></span>特征值与特征向量
 
 eigenvalue 是一个 scalar，用于表示其对应 eigenvector 所捕获的 variance 数量。eigenvector 表示 feature space 中数据变化最大的方向。
 
@@ -180,32 +198,33 @@ eigenvalue 是一个 scalar，用于表示其对应 eigenvector 所捕获的 var
 
 那么，`A * v = [ [1, 2], [2, 1]] * [1, 1] = [3, 3]`，其结果等于 eigenvalue λ 与 eigenvector v 的乘积，因此 eigenvalue λ = 3。
 
-#### Eigenvalues and Eigenvectors in PCA
+#### <span class="translation-source-anchor" id="eigenvalues-and-eigenvectors-in-pca"></span>PCA 中的特征值与特征向量
 
 让我们通过一个示例来解释这一点。假设你有一个包含大量 100x100 像素灰度人脸图片的数据集。每个像素都可以视为一个 feature，因此每张图片有 10,000 个 features（或者说，每张图片是一个包含 10000 个 components 的 vector）。如果你想使用 PCA 降低该数据集的维度，可以按以下步骤操作：
 
 1. **Standardization**：从数据集中减去每个 feature（像素）的均值，对数据进行中心化。
 2. **Covariance Matrix**：计算 standardized data 的 covariance matrix，该矩阵用于捕获 features（像素）如何共同变化。
-- 注意，两个变量（在此处即像素）之间的 covariance 表示它们共同变化的程度，因此这里的目标是找出哪些像素倾向于按照线性关系共同增加或减少。
-- 例如，如果 pixel 1 和 pixel 2 倾向于同时增加，那么它们之间的 covariance 将为正。
-- covariance matrix 将是一个 10,000x10,000 的 matrix，其中每个条目表示两个像素之间的 covariance。
+  - 注意，两个变量（在此处即像素）之间的 covariance 表示它们共同变化的程度，因此这里的目标是找出哪些像素倾向于按照线性关系共同增加或减少。
+  - 例如，如果 pixel 1 和 pixel 2 倾向于同时增加，那么它们之间的 covariance 将为正。
+  - covariance matrix 将是一个 10,000x10,000 的 matrix，其中每个条目表示两个像素之间的 covariance。
 3. **Solve The eigenvalue equation**：需要求解的 eigenvalue equation 是 `C * v = λ * v`，其中 C 是 covariance matrix，v 是 eigenvector，λ 是 eigenvalue。可以使用以下方法求解：
-- **Eigenvalue Decomposition**：对 covariance matrix 执行 eigenvalue decomposition，以获得 eigenvalues 和 eigenvectors。
-- **Singular Value Decomposition (SVD)**：也可以使用 SVD 将 data matrix 分解为 singular values 和 vectors，这同样能够得到 principal components。
+  - **Eigenvalue Decomposition**：对 covariance matrix 执行 eigenvalue decomposition，以获得 eigenvalues 和 eigenvectors。
+  - **Singular Value Decomposition (SVD)**：也可以使用 SVD 将 data matrix 分解为 singular values 和 vectors，这同样能够得到 principal components。
 4. **Select Principal Components**：按降序排列 eigenvalues，并选择与最大 eigenvalues 对应的前 K 个 eigenvectors。这些 eigenvectors 表示数据中 variance 最大的方向。
 
 > [!TIP]
 > *Use cases in cybersecurity:* PCA 在 security 中的一个常见用途是用于 anomaly detection 的 feature reduction。例如，一个包含 40 多个 network metrics（如 NSL-KDD features）的 intrusion detection system，可以使用 PCA 将其降至少量 components，从而对数据进行汇总，以便可视化或输入 clustering algorithms。分析人员可以在前两个 principal components 构成的空间中绘制 network traffic，以观察攻击是否与正常流量分离。PCA 还可以帮助消除冗余 features（例如，在 bytes sent 与 bytes received 相关时），从而使 detection algorithms 更加 robust 且速度更快。
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-1"></span>假设与局限
 
 PCA 假设**variance 的 principal axes 具有实际意义**——它是一种线性方法，因此能够捕获数据中的线性相关性。PCA 是 unsupervised 的，因为它只使用 feature covariance。PCA 的优势包括 noise reduction（低 variance components 通常对应 noise）以及对 features 进行 decorrelation。对于中等高维度的数据，PCA 的 computational efficiency 较高，并且通常可以作为其他 algorithms 的有用预处理步骤（用于缓解 curse of dimensionality）。PCA 的一个 limitation 是它仅限于线性关系——它无法捕获复杂的 nonlinear structure（而 autoencoders 或 t-SNE 可能可以捕获）。此外，PCA components 很难根据原始 features 进行解释（因为它们是原始 features 的组合）。在 cybersecurity 中必须谨慎：如果某个攻击只导致 low-variance feature 发生细微变化，那么它可能不会出现在 top PCs 中（因为 PCA 优先考虑 variance，而不一定是“interestingness”）。
 
 <details>
-<summary>Example -- Reducing Dimensions of Network Data
+<summary>示例 – 网络数据降维
 </summary>
 
 假设我们有包含多个 features（例如 durations、bytes、counts）的 network connection logs。我们将生成一个 synthetic 4-dimensional dataset（其中部分 features 之间存在 correlation），并使用 PCA 将其降至 2 个维度，以便进行可视化或进一步分析。
+
 ```python
 from sklearn.decomposition import PCA
 
@@ -225,12 +244,13 @@ print("Original shape:", data_4d.shape, "Reduced shape:", data_2d.shape)
 # We can examine a few transformed points
 print("First 5 data points in PCA space:\n", data_2d[:5])
 ```
+
 这里，我们对之前的正常流量聚类进行了扩展，为每个数据点增加了两个与字节数和持续时间相关的特征（数据包和错误）。随后使用 PCA 将这 4 个特征压缩为 2 个主成分。我们输出了解释方差比率，该比率可能显示，例如，超过 95% 的方差由 2 个主成分捕获（意味着信息损失很小）。输出还显示数据形状从 (1500, 4) 缩减为 (1500, 2)。其中给出了 PCA 空间中前几个点作为示例。在实际应用中，可以绘制 data_2d，以直观检查各个簇是否具有可区分性。如果存在异常，可能会看到某个点偏离 PCA 空间中的主簇。这样，PCA 就能帮助将复杂数据提炼为便于人类解释的形式，或作为其他算法的输入。
 
 </details>
 
 
-### Gaussian Mixture Models (GMM)
+### <span class="translation-source-anchor" id="gaussian-mixture-models-gmm"></span>高斯混合模型（GMM）
 
 Gaussian Mixture Model 假设数据由**多个参数未知的 Gaussian（正态）分布混合生成**。本质上，它是一种概率聚类模型：尝试将每个点以软分配的方式分配给 K 个 Gaussian component 中的一个。每个 Gaussian component k 都具有一个均值向量（μ_k）、协方差矩阵（Σ_k）和混合权重（π_k），后者表示该 cluster 的普遍程度。与执行“硬”分配的 K-Means 不同，GMM 会为每个点计算其属于每个 cluster 的概率。
 
@@ -239,17 +259,17 @@ GMM 通常通过 Expectation-Maximization (EM) algorithm 进行拟合：
 - **Initialization**：使用均值、协方差和混合系数的初始猜测值开始（也可以使用 K-Means 结果作为起点）。
 
 - **E-step (Expectation)**：给定当前参数，计算每个 cluster 对每个点的责任度：本质上是 `r_nk = P(z_k | x_n)`，其中 z_k 是表示点 x_n 所属 cluster 的 latent variable。该过程使用 Bayes' theorem，根据当前参数计算每个点属于每个 cluster 的 posterior probability。责任度计算如下：
-```math
-r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
-```
-其中：
-- \( \pi_k \) 是 cluster k 的 mixing coefficient（cluster k 的 prior probability），
-- \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \) 是给定均值 \( \mu_k \) 和协方差 \( \Sigma_k \) 时点 \( x_n \) 的 Gaussian probability density function。
+  ```math
+  r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
+  ```
+  其中：
+  - \( \pi_k \) 是 cluster k 的 mixing coefficient（cluster k 的 prior probability），
+  - \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \) 是给定均值 \( \mu_k \) 和协方差 \( \Sigma_k \) 时点 \( x_n \) 的 Gaussian probability density function。
 
 - **M-step (Maximization)**：使用 E-step 中计算出的责任度更新参数：
-- 将每个均值 μ_k 更新为各点的加权平均值，其中权重就是责任度。
-- 将每个协方差 Σ_k 更新为分配给 cluster k 的各点的加权协方差。
-- 将混合系数 π_k 更新为 cluster k 的平均责任度。
+  - 将每个均值 μ_k 更新为各点的加权平均值，其中权重就是责任度。
+  - 将每个协方差 Σ_k 更新为分配给 cluster k 的各点的加权协方差。
+  - 将混合系数 π_k 更新为 cluster k 的平均责任度。
 
 - **Iterate** E 和 M steps，直到收敛（参数稳定，或 likelihood 的改善低于某个阈值）。
 
@@ -258,7 +278,7 @@ r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \m
 > [!TIP]
 > *Use cases in cybersecurity:* GMM 可通过建模正常数据的分布来执行 anomaly detection：在学习到的 mixture 下概率极低的点会被标记为 anomaly。例如，可以在合法 network traffic features 上训练 GMM；一个与任何已学习 cluster 都不相似的攻击连接将具有较低的 likelihood。GMM 还可用于对形状可能不同的活动进行聚类——例如，根据 behavior profiles 对用户进行分组，其中每个 profile 的 features 可能类似 Gaussian，但具有各自的 variance structure。另一个场景是 phishing detection：合法 email features 可能形成一个 Gaussian cluster，已知 phishing 形成另一个 Gaussian cluster，而新的 phishing campaigns 可能表现为独立的 Gaussian，或者相对于现有 mixture 表现为低 likelihood 的点。
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-2"></span>假设与局限
 
 GMM 是 K-Means 的一种 generalization，它引入了 covariance，因此 cluster 可以呈椭圆形（而不仅是球形）。如果 covariance 使用 full 形式，它可以处理大小和形状不同的 cluster。当 cluster 边界模糊时，soft clustering 是一种优势——例如在 cybersecurity 中，某个 event 可能具有多种 attack types 的特征；GMM 可以通过 probabilities 表达这种不确定性。GMM 还提供对数据的 probabilistic density estimation，这对于检测 outliers（在所有 mixture components 下 likelihood 都较低的点）很有用。
 
@@ -266,8 +286,15 @@ GMM 是 K-Means 的一种 generalization，它引入了 covariance，因此 clus
 
 
 <details>
-<summary>Example --  Soft Clustering & Anomaly Scores
+<summary>示例 – 软聚类与异常分数
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="fit-a-gmm-with-3-components-to-the-normal-traffic-data"></span>
+<span class="translation-source-anchor" id="print-the-learned-gaussian-parameters"></span>
+<span class="translation-source-anchor" id="take-a-sample-attack-like-point-and-evaluate-it"></span>
+</div>
+
 ```python
 from sklearn.mixture import GaussianMixture
 
@@ -286,6 +313,7 @@ log_likelihood = gmm.score_samples(sample_attack)
 print("Cluster membership probabilities for sample attack:", probs)
 print("Log-likelihood of sample attack under GMM:", log_likelihood)
 ```
+
 在这段代码中，我们使用正常流量训练一个包含 3 个 Gaussian 的 GMM（假设我们已知 3 种合法流量 profile）。打印出的均值和协方差描述了这些 clusters（例如，某个均值可能接近 [50,500]，对应某个 cluster 的中心等）。随后，我们测试一个可疑连接 [duration=200, bytes=800]。predict_proba 给出该点属于 3 个 clusters 中每个 cluster 的概率——由于 [200,800] 远离正常 clusters，我们预计这些概率会非常低或高度偏斜。随后会打印整体 score_samples（log-likelihood）；非常低的值表示该点与模型的匹配程度很差，因此会被标记为 anomaly。在实践中，可以对 log-likelihood（或 max probability）设置 threshold，以判断某个点是否足够不可能，从而将其视为 malicious。GMM 因此提供了一种有理论依据的 anomaly detection 方法，同时还能生成能够体现不确定性的 soft clusters。
 </details>
 
@@ -298,17 +326,18 @@ Anomaly detection 通过观察每个 point 在这些 random trees 中的 path le
 > [!TIP]
 > *Use cases in cybersecurity:* Isolation Forest 已成功用于 intrusion detection 和 fraud detection。例如，在主要包含正常行为的 network traffic logs 上训练 Isolation Forest；对于异常流量（例如某个 IP 使用了从未出现过的 port，或具有异常的 packet size pattern），forest 会生成较短的 paths，并将其标记出来供检查。由于它不需要 labeled attacks，因此适合检测未知 attack types。它还可以部署在 user login data 上，用于检测 account takeovers（异常的 login times 或 locations 会被快速隔离）。在一个 use-case 中，Isolation Forest 可以通过监控 system metrics 来保护 enterprise，并在一组 metrics（CPU、network、file changes）与历史 patterns 显著不同时（即 isolation paths 较短）生成 alert。
 
-#### Assumptions and Limitations
+#### <span class="translation-source-anchor" id="assumptions-and-limitations-3"></span>假设与局限
 
 **Advantages**：Isolation Forest 不要求数据遵循某种 distribution assumption；它直接针对 isolation 进行建模。它对 high-dimensional data 和 large datasets 的处理效率较高（构建 forest 的线性复杂度为 $O(n\log n)$），因为每棵 tree 只使用 feature 的一个 subset 和若干 splits 来隔离 points。它通常能够很好地处理 numerical features，并且可能比 distance-based methods 更快，后者的复杂度可能达到 $O(n^2)$。它还会自动生成 anomaly score，因此可以设置 threshold 来触发 alerts（或者使用 contamination parameter，根据预期的 anomaly fraction 自动确定 cutoff）。
 
 **Limitations**：由于其 random nature，不同 runs 的结果可能略有差异（不过当 trees 数量足够多时，这种差异很小）。如果数据包含大量 irrelevant features，或者 anomalies 在任何 feature 上都没有明显差异，isolation 可能无法有效工作（random splits 可能会因偶然而隔离正常 points——不过对大量 trees 的结果取平均可以缓解这一问题）。此外，Isolation Forest 通常假设 anomalies 只占少数（这在 cybersecurity 场景中通常成立）。
 
 <details>
-<summary>Example --  Detecting Outliers in Network Logs
+<summary>示例 – 检测网络日志中的离群值
 </summary>
 
 我们将使用前面提到的 test dataset（其中包含正常 points 和一些 attack points），并运行 Isolation Forest，观察它是否能够分离这些 attacks。我们假设数据中约有 15% 的内容为 anomalous（用于演示）。
+
 ```python
 from sklearn.ensemble import IsolationForest
 
@@ -324,6 +353,7 @@ print("Isolation Forest predicted labels (first 20):", preds[:20])
 print("Number of anomalies detected:", np.sum(preds == -1))
 print("Example anomaly scores (lower means more anomalous):", anomaly_scores[:5])
 ```
+
 在这段代码中，我们使用 100 棵树实例化 `IsolationForest`，并设置 `contamination=0.15`（表示我们预计约有 15% 的异常；模型会设置其分数阈值，使约 15% 的点被标记出来）。我们在包含正常点和攻击点混合数据的 `X_test_if` 上进行拟合（注意：通常应在训练数据上拟合，然后在新数据上使用 predict；但这里为了便于说明，在同一数据集上进行拟合和预测，以便直接观察结果）。
 
 输出显示了前 20 个点的预测标签（其中 -1 表示异常）。我们还会打印检测到的异常总数以及一些示例异常分数。由于 contamination 设置为 15%，我们预计 120 个点中大约有 18 个会被标记为 -1。如果这 20 个攻击样本确实是最偏离整体分布的点，那么其中大多数应该出现在这些 -1 预测中。异常分数（Isolation Forest 的 decision function）对于正常点较高，对于异常点较低（更负）——我们打印一些数值来观察这种分离效果。在实践中，可以按照分数对数据排序，以找出排名靠前的异常点，并对其进行调查。因此，Isolation Forest 提供了一种高效的方法，可以筛查大量无标签安全数据，找出最不规则的实例，供人工分析或进一步的自动化审查。
@@ -352,10 +382,11 @@ t-SNE 非常适合用于直观地发现模式。它可以揭示其他线性方�
 不过，t-SNE 的计算开销较大（约为 $O(n^2)$），因此在处理非常大的数据集时可能需要进行采样。它还包含多个超参数（perplexity、learning rate、iterations），这些参数会影响输出——例如，不同的 perplexity 值可能会揭示不同尺度下的集群。t-SNE 图有时可能被误解——图中的距离在全局范围内并不直接具有实际意义（它关注局部邻域，因此某些集群可能会显得人为地分离得非常明显）。此外，t-SNE 主要用于可视化；如果不重新计算，它无法以直接的方式投影新的数据点，并且它不适合作为 predictive modeling 的预处理步骤（UMAP 是一种替代方案，可以通过更快的速度解决其中一些问题）。
 
 <details>
-<summary>示例 -- 可视化网络连接
+<summary>示例 – 可视化网络连接
 </summary>
 
 我们将使用 t-SNE 将包含多个特征的数据集降至二维空间。为了便于说明，我们使用前面提到的 4D 数据（其中包含 3 个自然形成的正常流量集群），并加入一些异常点。然后运行 t-SNE，并（从概念上）将结果可视化。
+
 ```python
 # 1 ─────────────────────────────────────────────────────────────────────
 #    Create synthetic 4-D dataset
@@ -385,10 +416,10 @@ data_4d = np.column_stack([base_data, packets, errors])  # (1500, 4)
 
 # Outlier / attack points
 outliers_4d = np.column_stack([
-rng.normal(250, 1, size=5),     # extreme duration
-rng.normal(1000, 1, size=5),    # moderate bytes
-rng.normal(5, 1, size=5),       # very low packets
-rng.normal(25, 1, size=5)       # high errors
+    rng.normal(250, 1, size=5),     # extreme duration
+    rng.normal(1000, 1, size=5),    # moderate bytes
+    rng.normal(5, 1, size=5),       # very low packets
+    rng.normal(25, 1, size=5)       # high errors
 ])
 
 data_viz = np.vstack([data_4d, outliers_4d])             # (1505, 4)
@@ -403,11 +434,11 @@ data_scaled = scaler.fit_transform(data_viz)
 #    Run t-SNE to project 4-D → 2-D
 # ──────────────────────────────────────────────────────────────────────
 tsne = TSNE(
-n_components=2,
-perplexity=30,
-learning_rate='auto',
-init='pca',
-random_state=0
+    n_components=2,
+    perplexity=30,
+    learning_rate='auto',
+    init='pca',
+    random_state=0
 )
 data_2d = tsne.fit_transform(data_scaled)
 print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
@@ -417,18 +448,18 @@ print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
 # ──────────────────────────────────────────────────────────────────────
 plt.figure(figsize=(8, 6))
 plt.scatter(
-data_2d[:-5, 0], data_2d[:-5, 1],
-label="Normal traffic",
-alpha=0.6,
-s=10
+    data_2d[:-5, 0], data_2d[:-5, 1],
+    label="Normal traffic",
+    alpha=0.6,
+    s=10
 )
 plt.scatter(
-data_2d[-5:, 0], data_2d[-5:, 1],
-label="Outliers / attacks",
-alpha=0.9,
-s=40,
-marker="X",
-edgecolor='k'
+    data_2d[-5:, 0], data_2d[-5:, 1],
+    label="Outliers / attacks",
+    alpha=0.9,
+    s=40,
+    marker="X",
+    edgecolor='k'
 )
 
 plt.title("t-SNE Projection of Synthetic Network Traffic")
@@ -438,12 +469,13 @@ plt.legend()
 plt.tight_layout()
 plt.show()
 ```
-这里我们将之前的 4D normal dataset 与少量 extreme outliers 结合起来（这些 outliers 的一个 feature（“duration”）被设置为很高的值等，以模拟一种异常模式）。我们使用典型的 perplexity 30 运行 t-SNE。输出数据 `data_2d` 的 shape 为 (1505, 2)。虽然本文不会实际绘图，但如果绘制出来，我们预计会看到大约三个紧密的 clusters，分别对应 3 个 normal clusters；而 5 个 outliers 则会作为远离这些 clusters 的孤立点出现。在交互式工作流中，我们可以根据其 label（normal 或所属 cluster，与 anomaly）为 points 着色，以验证这种结构。即使没有 labels，分析人员也可能注意到 2D plot 中位于空白区域的这 5 个 points，并将其标记出来。这说明 t-SNE 如何成为 cybersecurity 数据中进行 visual anomaly detection 和 cluster inspection 的强大辅助工具，并补充上述 automated algorithms。
+
+这里我们将之前的 4D normal dataset 与少量 extreme outliers 结合起来（这些 outliers 的一个 feature（“duration”）被设置为很高的值等，以模拟一种异常模式）。我们使用典型的 perplexity 30 运行 t-SNE。输出数据 data_2d 的 shape 为 (1505, 2)。虽然本文不会实际绘图，但如果绘制出来，我们预计会看到大约三个紧密的 clusters，分别对应 3 个 normal clusters；而 5 个 outliers 则会作为远离这些 clusters 的孤立点出现。在交互式工作流中，我们可以根据其 label（normal 或所属 cluster，与 anomaly）为 points 着色，以验证这种结构。即使没有 labels，分析人员也可能注意到 2D plot 中位于空白区域的这 5 个 points，并将其标记出来。这说明 t-SNE 如何成为 cybersecurity 数据中进行 visual anomaly detection 和 cluster inspection 的强大辅助工具，并补充上述 automated algorithms。
 
 </details>
 
 
-### HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise)
+### <span class="translation-source-anchor" id="hdbscan-hierarchical-density-based-spatial-clustering-of-applications-with-noise"></span>HDBSCAN (考虑噪声的基于密度的层次空间聚类)
 
 **HDBSCAN** 是 DBSCAN 的扩展，它不再需要选择单一的全局 `eps` 值，并且能够通过构建 density-connected components 的层次结构并对其进行压缩，识别出具有**不同密度**的 clusters。与 vanilla DBSCAN 相比，它通常能够
 
@@ -455,7 +487,13 @@ plt.show()
 > *cybersecurity 中的使用场景：* HDBSCAN 在现代 threat-hunting pipelines 中非常流行——你经常会在商业 XDR suites 提供的、基于 notebook 的 hunting playbooks 中看到它。一个实用方案是在 IR 期间对 HTTP beaconing traffic 进行 clustering：user-agent、interval 和 URI length 通常会形成若干个由合法 software updaters 组成的紧密 groups，而 C2 beacons 则会作为微小的 low-density clusters 或纯 noise 保留下来。
 
 <details>
-<summary>示例 – 查找 beaconing C2 channels</summary>
+<summary>示例 – 检测周期性发信的 C2 信道</summary>
+
+<div>
+<span class="translation-source-anchor" id="df-has-features-extracted-from-proxy-logs"></span>
+<span class="translation-source-anchor" id="anything-with-label---1-is-noise--inspect-as-potential-c2"></span>
+</div>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -463,15 +501,15 @@ from sklearn.preprocessing import StandardScaler
 
 # df has features extracted from proxy logs
 features = [
-"avg_interval",      # seconds between requests
-"uri_length_mean",   # average URI length
-"user_agent_entropy" # Shannon entropy of UA string
+    "avg_interval",      # seconds between requests
+    "uri_length_mean",   # average URI length
+    "user_agent_entropy" # Shannon entropy of UA string
 ]
 X = StandardScaler().fit_transform(df[features])
 
 hdb = HDBSCAN(min_cluster_size=15,  # at least 15 similar beacons to be a group
-metric="euclidean",
-prediction_data=True)
+              metric="euclidean",
+              prediction_data=True)
 labels = hdb.fit_predict(X)
 
 df["cluster"] = labels
@@ -479,6 +517,7 @@ df["cluster"] = labels
 suspects = df[df["cluster"] == -1]
 print("Suspect beacon count:", len(suspects))
 ```
+
 </details>
 
 ---
@@ -494,7 +533,7 @@ print("Suspect beacon count:", len(suspects))
 正在逐渐获得关注的 Mitigations：
 
 1. **Model sanitisation / TRIM。** 在每个 retraining epoch 之前，丢弃 loss 最高的 1–2 % points（trimmed maximum likelihood），从而大幅增加 poisoning 的难度。
-2. **Consensus ensembling。** 组合多个异构 detectors（例如 Isolation Forest + GMM + ECOD），只要任意一个 model 标记某个 point 就发出 alert。研究表明，这会使 attacker 的成本提高 >10 倍。
+2. **集成检测。** 将不同类型的检测器（如 Isolation Forest + GMM + ECOD）组合起来，只要 *任一* 模型标记了某个数据点，就发出告警。研究表明，这种做法会使攻击者的成本增加到原来的十倍以上。
 3. **针对 clustering 的 Distance-based defence。** 使用 `k` 个不同的 random seeds 重新计算 clusters，并忽略持续在不同 clusters 之间跳转的 points。
 
 ---
@@ -502,22 +541,27 @@ print("Suspect beacon count:", len(suspects))
 ### 现代 Open-Source Tooling（2024-2025）
 
 * **PyOD 2.x**（2024 年 5 月发布）新增了 *ECOD*、*COPOD* 和 GPU-accelerated *AutoFormer* detectors。现在它还提供了一个 `benchmark` sub-command，可以通过**一行代码**在你的 dataset 上比较 30+ 种 algorithms：
-```bash
-pyod benchmark --input logs.csv --label attack --n_jobs 8
-```
+  ```bash
+  pyod benchmark --input logs.csv --label attack --n_jobs 8
+  ```
 * **Anomalib v1.5**（2025 年 2 月）主要专注于 vision，但也包含一个通用的 **PatchCore** implementation，适合用于基于 screenshot 的 phishing page detection。
 * **scikit-learn 1.5**（2024 年 11 月）终于通过新的 `cluster.HDBSCAN` wrapper 暴露了 *HDBSCAN* 的 `score_samples`，因此在 Python 3.12 上不再需要 external contrib package。
 
 <details>
 <summary>Quick PyOD example – ECOD + Isolation Forest ensemble</summary>
+
+<div>
+<span class="translation-source-anchor" id="majority-vote--flag-if-any-model-thinks-it-is-anomalous"></span>
+</div>
+
 ```python
 from pyod.models import ECOD, IForest
 from pyod.utils.data import generate_data, evaluate_print
 from pyod.utils.example import visualize
 
 X_train, y_train, X_test, y_test = generate_data(
-n_train=5000, n_test=1000, n_features=16,
-contamination=0.02, random_state=42)
+    n_train=5000, n_test=1000, n_features=16,
+    contamination=0.02, random_state=42)
 
 models = [ECOD(), IForest()]
 
@@ -526,13 +570,12 @@ anomaly_scores = sum(m.fit(X_train).decision_function(X_test) for m in models) /
 
 evaluate_print("Ensemble", y_test, anomaly_scores)
 ```
+
 </details>
 
 ## 参考文献
 
 - [1] [HDBSCAN – 基于层次密度的聚类](https://github.com/scikit-learn-contrib/hdbscan)
 - [2] Chen, X. *等*。“无监督异常检测对数据投毒的脆弱性。”*IEEE Symposium on Security and Privacy*，2024 年。
-
-
 
 {{#include ../banners/hacktricks-training.md}}
