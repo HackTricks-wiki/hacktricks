@@ -1,108 +1,108 @@
-# Entraînement des LLM - Préparation des données
+# <span class="translation-source-anchor" id="llm-training---data-preparation"></span>Entraînement des LLM - Préparation des données
 
 {{#include ../../banners/hacktricks-training.md}}
 
 **Voici mes notes tirées du livre vivement recommandé** [**https://www.manning.com/books/build-a-large-language-model-from-scratch**](https://www.manning.com/books/build-a-large-language-model-from-scratch) **avec quelques informations supplémentaires.**<sup>[[1]](#references)</sup>
 
-## Informations de base
+## <span class="translation-source-anchor" id="basic-information"></span>Informations de base
 
-Vous devriez commencer par lire cet article pour découvrir certains concepts de base que vous devez connaître :
+Vous devriez commencer par lire cet article pour découvrir quelques concepts de base à connaître :
 
 
 {{#ref}}
 0.-basic-llm-concepts.md
 {{#endref}}
 
-## 1. Tokenization
+## <span class="translation-source-anchor" id="1-tokenization"></span>1. Tokenisation
 
 > [!TIP]
-> L'objectif de cette phase est de **diviser l'entrée en tokens et de les associer à des identifiants de tokens**.
+> L’objectif de cette phase est de **diviser l’entrée en jetons et de les associer à des identifiants de jeton**.
 
 
 {{#ref}}
 1.-tokenizing.md
 {{#endref}}
 
-## 2. Échantillonnage des données
+## <span class="translation-source-anchor" id="2-data-sampling"></span>2. Échantillonnage des données
 
 > [!TIP]
-> L'objectif de cette phase est de préparer des séquences d'entraînement d'une longueur de contexte choisie, ainsi que leurs cibles de prédiction décalées.
+> L’objectif de cette phase est de préparer des séquences d’entraînement d’une longueur de contexte choisie, ainsi que leurs cibles de prédiction décalées.
 
 
 {{#ref}}
 2.-data-sampling.md
 {{#endref}}
 
-## 3. Token Embeddings
+## <span class="translation-source-anchor" id="3-token-embeddings"></span>3. Embeddings de jetons
 
 > [!TIP]
-> L'objectif de cette troisième phase est très simple : **attribuer à chacun des tokens précédents du vocabulaire un vecteur des dimensions souhaitées afin d'entraîner le modèle.** Chaque mot du vocabulaire sera un point dans un espace de X dimensions.\
-> Notez qu'initialement, la position de chaque mot dans l'espace est simplement initialisée de manière « aléatoire », et que ces positions sont des paramètres entraînables (elles seront améliorées pendant l'entraînement).
+> L’objectif de cette troisième phase est très simple : **Attribuer à chacun des jetons précédents du vocabulaire un vecteur de la dimension souhaitée pour entraîner le modèle.** Chaque mot du vocabulaire sera un point dans un espace de X dimensions.\
+> Notez qu’au départ, la position de chaque mot dans l’espace est simplement initialisée « aléatoirement » et que ces positions sont des paramètres entraînables (elles seront améliorées au cours de l’entraînement).
 >
-> De plus, pendant le token embedding, **une autre couche d'embedding est créée** pour représenter (dans ce cas) la **position absolue du mot dans la phrase d'entraînement**. Ainsi, un mot placé à différentes positions dans la phrase possède une représentation différente.
+> De plus, pendant la phase d’embedding des jetons, **une autre couche d’embedding est créée** pour représenter, dans ce cas, **la position absolue du mot dans la phrase d’entraînement**. Ainsi, un mot situé à différentes positions dans la phrase possède une représentation différente.
 
 
 {{#ref}}
 3.-token-embeddings.md
 {{#endref}}
 
-## 4. Mécanismes d'attention
+## <span class="translation-source-anchor" id="4-attention-mechanisms"></span>4. Mécanismes d’attention
 
 > [!TIP]
-> L'objectif de cette quatrième phase est très simple : **appliquer certains mécanismes d'attention**. Il s'agit de nombreuses **couches répétées** qui vont **capturer la relation entre un mot du vocabulaire et ses voisins dans la phrase utilisée pour entraîner le LLM**.\
-> De nombreuses couches sont utilisées à cette fin ; un grand nombre de paramètres entraînables vont donc capturer ces informations.
+> L’objectif de cette quatrième phase est très simple : **Appliquer des mécanismes d’attention**. Ceux-ci consisteront en un grand nombre de **couches répétées** qui vont **capturer la relation entre un mot du vocabulaire et ses voisins dans la phrase courante utilisée pour entraîner le LLM**.\
+> De nombreuses couches sont utilisées à cette fin ; beaucoup de paramètres entraînables vont donc capturer ces informations.
 
 
 {{#ref}}
 4.-attention-mechanisms.md
 {{#endref}}
 
-## 5. Architecture du LLM
+## <span class="translation-source-anchor" id="5-llm-architecture"></span>5. Architecture du LLM
 
 > [!TIP]
-> L'objectif de cette cinquième phase est très simple : **développer l'architecture complète du LLM**. Tout regrouper, appliquer toutes les couches et créer toutes les fonctions permettant de générer du texte ou de transformer du texte en identifiants, et inversement.
+> L’objectif de cette cinquième phase est très simple : **Développer l’architecture complète du LLM**. Tout assembler, appliquer toutes les couches et créer toutes les fonctions nécessaires pour générer du texte, convertir du texte en identifiants et inversement.
 >
-> Cette architecture sera utilisée à la fois pour l'entraînement et pour la prédiction de texte après l'entraînement.
+> Cette architecture sera utilisée à la fois pour l’entraînement et pour la prédiction de texte après son entraînement.
 
 
 {{#ref}}
 5.-llm-architecture.md
 {{#endref}}
 
-## 6. Pré-entraînement et chargement des modèles
+## <span class="translation-source-anchor" id="6-pre-training--loading-models"></span>6. Préentraînement et chargement de modèles
 
 > [!TIP]
-> L'objectif de cette sixième phase est très simple : **entraîner le modèle à partir de zéro**. Pour cela, l'architecture précédente du LLM sera utilisée avec des boucles parcourant les jeux de données, ainsi que les fonctions de perte et l'optimiseur définis pour entraîner tous les paramètres du modèle.
+> L’objectif de cette sixième phase est très simple : **Entraîner le modèle à partir de zéro**. Pour cela, l’architecture du LLM précédente sera utilisée avec des boucles parcourant les ensembles de données, ainsi que les fonctions de perte et l’optimiseur définis, afin d’entraîner tous les paramètres du modèle.
 
 
 {{#ref}}
 6.-pre-training-and-loading-models.md
 {{#endref}}
 
-## 7.0. Améliorations de LoRA lors du fine-tuning
+## <span class="translation-source-anchor" id="70-lora-improvements-in-fine-tuning"></span>7.0. Améliorations de LoRA pour l’ajustement fin
 
 > [!TIP]
-> LoRA réduit considérablement le nombre de paramètres entraînables et l'état de l'optimiseur nécessaires pour effectuer le fine-tuning d'un modèle pré-entraîné.
+> LoRA réduit considérablement le nombre de paramètres entraînables et l’état de l’optimiseur nécessaires à l’ajustement fin d’un modèle préentraîné.
 
 
 {{#ref}}
 7.0.-lora-improvements-in-fine-tuning.md
 {{#endref}}
 
-## 7.1. Fine-Tuning pour la classification
+## <span class="translation-source-anchor" id="71-fine-tuning-for-classification"></span>7.1. Ajustement fin pour la classification
 
 > [!TIP]
-> L'objectif de cette section est de montrer comment effectuer le fine-tuning d'un modèle déjà pré-entraîné afin qu'au lieu de générer du nouveau texte, le LLM sélectionne et donne les **probabilités que le texte fourni soit classé dans chacune des catégories données** (par exemple, si un texte est un spam ou non).
+> L’objectif de cette section est de montrer comment ajuster finement un modèle déjà préentraîné afin que, plutôt que de générer du texte, le LLM fournisse les **probabilités que le texte donné appartienne à chacune des catégories proposées** (par exemple, pour déterminer si un texte est du spam ou non).
 
 
 {{#ref}}
 7.1.-fine-tuning-for-classification.md
 {{#endref}}
 
-## 7.2. Fine-Tuning pour suivre des instructions
+## <span class="translation-source-anchor" id="72-fine-tuning-to-follow-instructions"></span>7.2. Ajustement fin pour suivre des instructions
 
 > [!TIP]
-> L'objectif de cette section est de montrer comment **effectuer le fine-tuning d'un modèle déjà pré-entraîné pour suivre des instructions**, plutôt que de simplement générer du texte, par exemple en répondant à des tâches comme un chatbot.
+> L’objectif de cette section est de montrer comment **ajuster finement un modèle déjà préentraîné pour qu’il suive des instructions**, plutôt que de simplement générer du texte, par exemple en répondant à des tâches comme un chatbot.
 
 
 {{#ref}}
