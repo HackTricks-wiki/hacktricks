@@ -157,9 +157,13 @@ p(y=1|x) = 1 / (1 + e^(-z))
 > [!TIP]
 > *Περιπτώσεις χρήσης στην κυβερνοασφάλεια:* Επειδή πολλά security προβλήματα είναι ουσιαστικά αποφάσεις ναι/όχι, το Logistic Regression χρησιμοποιείται ευρέως. Για παράδειγμα, ένα σύστημα intrusion detection μπορεί να χρησιμοποιήσει Logistic Regression για να αποφασίσει αν μια network connection είναι attack, με βάση τα χαρακτηριστικά αυτής της connection. Στο phishing detection, το Logistic Regression μπορεί να συνδυάσει χαρακτηριστικά ενός website (μήκος URL, παρουσία του συμβόλου "@", κ.λπ.) σε μια πιθανότητα το website να είναι phishing. Έχει χρησιμοποιηθεί σε early-generation spam filters και παραμένει ένα ισχυρό baseline για πολλές classification tasks.
 
+<div><span class="translation-source-anchor" id="λογιστική-παλινδρόμηση-για-μη-δυαδική-ταξινόμηση"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>Logistic Regression για non-binary classification
 
 Το Logistic Regression έχει σχεδιαστεί για binary classification, αλλά μπορεί να επεκταθεί ώστε να χειρίζεται multi-class προβλήματα, χρησιμοποιώντας τεχνικές όπως **one-vs-rest** (OvR) ή **softmax regression**. Στο OvR, εκπαιδεύεται ένα ξεχωριστό μοντέλο Logistic Regression για κάθε class, αντιμετωπίζοντάς την ως positive class έναντι όλων των άλλων. Η class με την υψηλότερη predicted probability επιλέγεται ως τελική πρόβλεψη. Το Softmax regression γενικεύει το Logistic Regression σε πολλαπλές classes, εφαρμόζοντας τη συνάρτηση softmax στο output layer και παράγοντας μια probability distribution για όλες τις classes.
+
+<div><span class="translation-source-anchor" id="βασικά-χαρακτηριστικά-της-λογιστικής-παλινδρόμησης"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Βασικά χαρακτηριστικά του Logistic Regression:**
 
@@ -236,6 +240,8 @@ ROC AUC  : 0.979
 
 </details>
 
+<div><span class="translation-source-anchor" id="δέντρα-αποφάσεων"></span></div>
+
 ### <span class="translation-source-anchor" id="decision-trees"></span>Δέντρα Απόφασης
 
 Ένα decision tree είναι ένας ευέλικτος **αλγόριθμος επιβλεπόμενης μάθησης** που μπορεί να χρησιμοποιηθεί τόσο για εργασίες classification όσο και regression. Μαθαίνει ένα ιεραρχικό μοντέλο αποφάσεων σε μορφή δέντρου, βασισμένο στα features των δεδομένων. Κάθε internal node του δέντρου αντιπροσωπεύει έναν έλεγχο σε ένα συγκεκριμένο feature, κάθε branch αντιπροσωπεύει ένα αποτέλεσμα αυτού του ελέγχου και κάθε leaf node αντιπροσωπεύει μια προβλεπόμενη κλάση (για classification) ή τιμή (για regression).<sup>[[5]](#references)</sup>
@@ -263,6 +269,8 @@ ROC AUC  : 0.979
 
 > [!TIP]
 > *Περιπτώσεις χρήσης στην cybersecurity:* Τα Decision Trees έχουν χρησιμοποιηθεί σε intrusion detection systems για την εξαγωγή **κανόνων** που αναγνωρίζουν επιθέσεις. Για παράδειγμα, πρώιμα IDS που βασίζονταν στα ID3/C4.5 δημιουργούσαν κανόνες αναγνώσιμους από ανθρώπους, για να διακρίνουν τη φυσιολογική από την κακόβουλη κίνηση. Χρησιμοποιούνται επίσης στην ανάλυση malware, για να αποφασιστεί αν ένα αρχείο είναι κακόβουλο με βάση τα χαρακτηριστικά του (μέγεθος αρχείου, entropy τμημάτων, κλήσεις API κ.λπ.). Η σαφήνεια των Decision Trees τα καθιστά χρήσιμα όταν απαιτείται διαφάνεια -- ένας analyst μπορεί να εξετάσει το tree για να επικυρώσει τη λογική ανίχνευσης.
+
+<div><span class="translation-source-anchor" id="βασικά-χαρακτηριστικά-των-δέντρων-απόφασης"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-decision-trees"></span>**Βασικά χαρακτηριστικά των Decision Trees:**
 
@@ -514,6 +522,8 @@ ROC AUC:   0.962
 
 Ωστόσο, τα SVM δεν κλιμακώνονται εύκολα σε πολύ μεγάλα datasets (η πολυπλοκότητα του training είναι super-linear ως προς τον αριθμό των samples και η χρήση μνήμης μπορεί να είναι υψηλή, καθώς ενδέχεται να χρειάζεται να αποθηκεύσουν πολλά support vectors). Στην πράξη, για εργασίες όπως network intrusion detection με εκατομμύρια records, ένα SVM μπορεί να είναι πολύ αργό χωρίς προσεκτικό subsampling ή χρήση approximate methods.
 
+<div><span class="translation-source-anchor" id="βασικά-χαρακτηριστικά-των-svm"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-svm"></span>**Βασικά χαρακτηριστικά του SVM:**
 
 -   **Τύπος προβλήματος:** Classification (binary ή multiclass μέσω one-vs-one/one-vs-rest) και regression variants. Χρησιμοποιείται συχνά σε binary classification με σαφή margin separation.
@@ -643,6 +653,8 @@ P(A|B) = (P(B|A) * P(A)) / P(B)
 
 Όπως μπορείτε να δείτε σε αυτό το παράδειγμα, ο Naive Bayes classifier είναι πολύ απλός και γρήγορος, αλλά υποθέτει ότι τα χαρακτηριστικά είναι ανεξάρτητα, κάτι που δεν ισχύει πάντα σε δεδομένα του πραγματικού κόσμου.
 
+
+<div><span class="translation-source-anchor" id="τύποι-ταξινομητών-naive-bayes"></span></div>
 
 #### <span class="translation-source-anchor" id="types-of-naive-bayes-classifiers"></span>Τύποι Naive Bayes Classifiers
 
@@ -832,6 +844,8 @@ ROC AUC:   0.837
 Το μοντέλο k-NN θα ταξινομήσει μια σύνδεση εξετάζοντας τις 5 πλησιέστερες συνδέσεις στο υποσύνολο του training set. Αν, για παράδειγμα, 4 από αυτούς τους γείτονες είναι επιθέσεις (anomalies) και 1 είναι φυσιολογική, η νέα σύνδεση θα ταξινομηθεί ως επίθεση. Η απόδοση μπορεί να είναι ικανοποιητική, αν και συχνά όχι τόσο υψηλή όσο μιας καλά ρυθμισμένης Random Forest ή ενός SVM στα ίδια δεδομένα. Ωστόσο, το k-NN μπορεί μερικές φορές να υπερέχει όταν οι κατανομές των κλάσεων είναι πολύ ακανόνιστες και σύνθετες -- λειτουργώντας ουσιαστικά ως αναζήτηση βασισμένη στη μνήμη. Στην cybersecurity, το k-NN (με k=1 ή μικρό k) θα μπορούσε να χρησιμοποιηθεί για την ανίχνευση γνωστών attack patterns μέσω παραδειγμάτων ή ως συστατικό πιο σύνθετων συστημάτων (π.χ., για clustering και στη συνέχεια ταξινόμηση με βάση την ένταξη σε cluster).
 </details>
 
+<div><span class="translation-source-anchor" id="μηχανές-gradient-boosting-πχ-xgboost"></span></div>
+
 ### <span class="translation-source-anchor" id="gradient-boosting-machines-eg-xgboost"></span>Gradient Boosting Machines (π.χ., XGBoost)
 
 Οι Gradient Boosting Machines συγκαταλέγονται στους ισχυρότερους αλγόριθμους για structured data. Το **gradient boosting** αναφέρεται στην τεχνική δημιουργίας ενός ensemble από weak learners (συχνά decision trees) με διαδοχικό τρόπο, όπου κάθε νέο μοντέλο διορθώνει τα σφάλματα του προηγούμενου ensemble. Σε αντίθεση με το bagging (Random Forests), το οποίο δημιουργεί τα trees παράλληλα και υπολογίζει τον μέσο όρο τους, το boosting δημιουργεί τα trees *ένα-ένα*, εστιάζοντας περισσότερο στις περιπτώσεις που τα προηγούμενα trees ταξινόμησαν λανθασμένα.<sup>[[11]](#references)</sup>
@@ -908,6 +922,8 @@ ROC AUC:   0.990
 Το μοντέλο gradient boosting πιθανότατα θα επιτύχει πολύ υψηλή ακρίβεια και AUC σε αυτό το phishing dataset (συχνά αυτά τα μοντέλα μπορούν να ξεπεράσουν το 95% ακρίβειας με σωστό tuning σε τέτοια δεδομένα, όπως φαίνεται στη βιβλιογραφία. Αυτό δείχνει γιατί τα GBDTs θεωρούνται *"the state of the art model for tabular dataset"* -- συχνά ξεπερνούν απλούστερους αλγορίθμους, εντοπίζοντας σύνθετα μοτίβα.<sup>[[11]](#references)</sup> Σε ένα πλαίσιο κυβερνοασφάλειας, αυτό θα μπορούσε να σημαίνει τον εντοπισμό περισσότερων phishing sites ή επιθέσεων με λιγότερες αστοχίες. Φυσικά, πρέπει να είμαστε προσεκτικοί με το overfitting -- συνήθως θα χρησιμοποιούσαμε τεχνικές όπως το cross-validation και θα παρακολουθούσαμε την απόδοση σε ένα validation set κατά την ανάπτυξη ενός τέτοιου μοντέλου για deployment.
 
 </details>
+
+<div><span class="translation-source-anchor" id="συνδυασμός-μοντέλων-μάθηση-συνόλου-και-stacking"></span></div>
 
 ### <span class="translation-source-anchor" id="combining-models-ensemble-learning-and-stacking"></span>Συνδυασμός Μοντέλων: Ensemble Learning και Stacking
 
