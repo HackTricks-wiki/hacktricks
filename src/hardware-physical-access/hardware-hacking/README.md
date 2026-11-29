@@ -58,4 +58,5 @@ SWD는 Arm의 2핀 패킷 기반 디버그 인터페이스입니다.<sup>[[4]](#
 - [3] [JTAGenum — Arduino JTAG 핀 열거](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — 다중 장치 시스템을 위한 저핀 수 디버그 인터페이스](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — 디버그 및 프로그래밍 케이블 풋프린트](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

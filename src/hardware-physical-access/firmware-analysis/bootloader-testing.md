@@ -219,4 +219,5 @@ Qualcomm의 ABL을 사용해 **Generic Bootloader Library (GBL)**를 로드하�
 - [14] [Secure Boot 변경을 위한 Windows Boot Manager 취소 항목 관리 방법](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [U-Boot 패치: 외부 데이터 크기를 제한한 후 읽기](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [숨겨진 beneFIT: U-Boot SPL에서 서명 검증 우회](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+
 {{#include ../../banners/hacktricks-training.md}}

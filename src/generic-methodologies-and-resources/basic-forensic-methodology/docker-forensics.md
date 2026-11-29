@@ -111,4 +111,5 @@ Linux에서는 호스트의 상위 PID namespace가 container의 하위 PID name
 - [13] [Docker image load](https://docs.docker.com/reference/cli/docker/image/load/)
 - [14] [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)
 - [15] [ptrace(2)](https://man7.org/linux/man-pages/man2/ptrace.2.html)
+
 {{#include ../../banners/hacktricks-training.md}}

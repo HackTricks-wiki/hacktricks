@@ -357,4 +357,5 @@ defi-amm-virtual-balance-cache-exploitation.md
 - [11] [MASM 정적 분석 엔진](https://github.com/trailofbits/masm-lsp/tree/main/crates/masm-analysis)
 - [12] [MASM-to-Lean 모델 및 정확성 증명](https://github.com/trailofbits/masm-lean)
 - [13] [충분히 우수한 AI 시대의 감사](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/)
+
 {{#include ../../banners/hacktricks-training.md}}

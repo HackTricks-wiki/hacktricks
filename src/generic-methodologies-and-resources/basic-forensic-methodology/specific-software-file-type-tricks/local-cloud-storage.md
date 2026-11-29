@@ -109,4 +109,5 @@ sqlite -k <Obtained Key> config.dbx ".backup config.db" #This decompress the con
 - [4] [NIST CFReDS 데이터 Leakage 사례: Leakage 답변](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Dropbox 포렌식](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Windows에서 Google Drive 사용 흔적](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -510,4 +510,5 @@ Loki는 애플리케이션의 JavaScript 파일을 Loki Command & Control JavaSc
 - [8] [HackerOne 보고서 #1274695 - Electron 디버깅 악용으로 임의 파일 다운로드](https://hackerone.com/reports/1274695)
 - [9] [쿠키 단지에 손 넣기: Chromium의 원격 디버거 포트를 사용한 쿠키 덤프 - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Chromium 원격 디버거를 사용한 쿠키 덤프 실패 디버깅 - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

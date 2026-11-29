@@ -78,4 +78,5 @@ Windows에서 environment variable **`$Env:PSExecutionPolicyPreference`**를 설
 - [3] [about_PSModulePath & module auto-loading](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [4] [.NET debugging & profiling config settings (CORECLR_/DOTNET_ profiler variables)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [about_Execution_Policies (PSExecutionPolicyPreference)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
 {{#include ../../../banners/hacktricks-training.md}}

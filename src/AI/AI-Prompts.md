@@ -932,4 +932,5 @@ Provider가 blob을 인증하므로 비트 수준에서 직접 변조하면 대�
 - [29] [Unicode 코드 차트 – Tags (U+E0000–U+E007F)](https://www.unicode.org/charts/PDF/UE0000.pdf)
 - [30] [Check Point Research — 모델은 무료로 풀고 Gateway는 판매: jailbreak 번들에 숨겨진 Prompt Adware](https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/)
 - [31] [AGENTS.md를 사용한 Codex 사용자 지정 지침](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
 {{#include ../banners/hacktricks-training.md}}

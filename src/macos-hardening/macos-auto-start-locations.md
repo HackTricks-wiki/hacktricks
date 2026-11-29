@@ -2715,4 +2715,5 @@ macOS 26에서 읽기 전용으로 확인한 결과, `/Library/DirectoryServices
 - [58] [PEP 829 — 패키지 시작 구성 파일](https://peps.python.org/pep-0829/)
 - [59] [Python 3.15 `site` 문서 — 시작 진입점](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 및 `.start` 파일](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

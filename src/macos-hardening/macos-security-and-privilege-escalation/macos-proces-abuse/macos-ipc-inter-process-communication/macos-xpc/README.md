@@ -608,4 +608,5 @@ bridgeOS와 호스트 간 통신은 전용 IPv6 인터페이스를 통해 이루
 - [5] [hot3eed/xpcspy](https://github.com/hot3eed/xpcspy)
 - [6] [NewOSXBook — XPoCe2](https://newosxbook.com/tools/XPoCe2.html)
 - [7] [Reverse Society - macOS XPC Helper 공격하기: 프로토콜 리버스 엔지니어링](https://blog.reversesociety.co/blog/2025/how-to-attack-macos-application-xpc-helpers)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

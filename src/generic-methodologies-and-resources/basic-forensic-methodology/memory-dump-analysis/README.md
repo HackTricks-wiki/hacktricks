@@ -38,4 +38,5 @@ Visual Studio가 설치되어 있다면 이 파일을 열어 process name, archi
 - [2] [Volatility 사용법](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Minidump 파일](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Visual Studio 디버거에서 dump 파일 사용](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

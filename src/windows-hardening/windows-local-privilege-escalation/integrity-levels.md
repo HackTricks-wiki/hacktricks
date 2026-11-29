@@ -98,4 +98,5 @@ Mandatory Label\Low Mandatory Level:(NW)
 - [4] [Microsoft Learn – icacls](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls)
 - [5] [Chromium source – Windows 기본 sandbox 무결성 정책](https://github.com/chromium/chromium/blob/main/sandbox/policy/win/sandbox_win.cc#L212-L216)
 - [6] [Microsoft Learn – 잘 알려진 SID](https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids)
+
 {{#include ../../banners/hacktricks-training.md}}

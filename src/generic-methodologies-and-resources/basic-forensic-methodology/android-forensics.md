@@ -71,4 +71,5 @@ LiME은 `path=/sdcard/ram.lime`을 사용해 기기 저장소에 기록할 수�
 - [4] [Android Developers - Android 12 ADB 백업 제한](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions)
 - [5] [504ensicsLabs - Linux Memory Extractor (LiME)](https://github.com/504ensicsLabs/LiME)
 - [6] [Android 백업 추출기](https://sourceforge.net/projects/adbextractor/)
+
 {{#include ../../banners/hacktricks-training.md}}

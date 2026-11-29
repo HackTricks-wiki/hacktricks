@@ -148,4 +148,5 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 - [3] [SpecterOps – Certify 2.0(SID 지원 기능이 통합된 forge)](https://specterops.io/blog/2025/08/11/certify-2-0/)
 - [4] [ESC14 갱신 악용 개요](https://www.adcs-security.com/attacks/esc14)
 - [5] [SpecterOps – Certified Pre-Owned: Active Directory Certificate Services 악용하기](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

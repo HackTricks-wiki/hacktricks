@@ -278,4 +278,5 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 - [26] [CWE-78: OS 명령에서 특수 요소의 부적절한 중화](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [aiohttp 관리자 권고: follow_symlinks를 이용한 정적 경로 순회](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — systemd 및 프로세스 인수를 통해 Jupyter 토큰 노출](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

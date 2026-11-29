@@ -66,4 +66,5 @@ Certificate Transparency는 발급된 인증서를 공개적으로 감사할 수
 - [6] [RFC 9162 - Certificate Transparency 버전 2.0](https://www.rfc-editor.org/rfc/rfc9162)
 - [7] [crt.sh - 인증서 검색](https://crt.sh/)
 - [8] [RFC 9525 - TLS의 Service Identity](https://www.rfc-editor.org/rfc/rfc9525)
+
 {{#include ../../banners/hacktricks-training.md}}

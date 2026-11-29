@@ -51,4 +51,5 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 - [2] [Irongeek: Zero-Width 문자와 Homoglyph를 이용한 유니코드 Steganography](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — Santa의 위시리스트](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Debian 매뉴얼: `stegsnow` 공백 Steganography](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -48,4 +48,5 @@ OLE/CFBF를 사용하는 Revit RFA 파일은 [ECC recomputation, controlled gzip
 - [5] [Document.Open 이벤트 (Word) (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn - 컬렉션, 컨트롤, 객체 (Microsoft Forms)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn - `GetObject` 함수](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

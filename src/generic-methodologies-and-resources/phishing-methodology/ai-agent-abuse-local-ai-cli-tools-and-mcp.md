@@ -160,4 +160,5 @@ AI CLI는 추가 도구에 접근하기 위해 MCP 클라이언트 역할을 하
 - [5] [OpenAI Codex CLI 취약점: 명령어 인젝션](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Miasma 캠페인이 드러내는 새로운 공급망 위협 모델과 개발자 자격 증명 암시장](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: 악성 npm 패키지, LLM 및 MCP 가로채기](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

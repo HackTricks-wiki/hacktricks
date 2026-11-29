@@ -71,4 +71,5 @@ Content-Type: application/json
 - [5] [AWS — Instance Metadata Service 버전 2의 작동 방식](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-v2-how-it-works.html)
 - [6] [LiteLLM 권고문 — 제한 없는 proxy 구성 endpoint](https://github.com/advisories/GHSA-53mr-6c8q-9789)
 - [7] [LiteLLM pass-through 헤더 전달 구현](https://github.com/BerriAI/litellm/blob/v1.84.0/litellm/passthrough/utils.py)
+
 {{#include ../banners/hacktricks-training.md}}

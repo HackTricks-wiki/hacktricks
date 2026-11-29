@@ -55,4 +55,5 @@ schtasks /delete /S <VICTIM> /TN <TASK_NAME> /F
 - [3] [SharpLateral](https://github.com/mertdas/SharpLateral)
 - [4] [SharpMove](https://github.com/0xthirteen/SharpMove)
 - [5] [Microsoft Learn - `at` command](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/at)
+
 {{#include ../../banners/hacktricks-training.md}}

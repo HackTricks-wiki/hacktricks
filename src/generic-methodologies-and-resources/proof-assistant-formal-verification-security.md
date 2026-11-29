@@ -66,4 +66,5 @@ rg -n 'native_decide|decide\s+\+native|bv_decide|sorry|axiom' .
 - [2] [`String.Pos.Raw.extract` 모델/runtime 불일치 수정 - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Lean 언어 레퍼런스: Lean 증명 검증하기](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [여백 안에 들어가는 페르마의 마지막 정리 “증명”](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

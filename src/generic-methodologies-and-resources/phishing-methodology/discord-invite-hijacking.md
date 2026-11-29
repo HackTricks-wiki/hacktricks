@@ -61,4 +61,5 @@ navigator.clipboard.writeText(cmd);
 
 - [1] [신뢰에서 위협으로: 다단계 malware 배포에 악용된 Hijacked Discord Invites](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Custom Invite Link – Discord Support](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)
+
 {{#include ../../banners/hacktricks-training.md}}

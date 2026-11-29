@@ -37,4 +37,5 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 - [1] [MacRumors - Apple이 무작위 시리얼 번호로 전환을 시작하다](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Mac 모델 이름 및 시리얼 번호 찾기](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Apple 시리얼 번호에 담긴 의미 해독하기](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -29,4 +29,5 @@ Visual Studio에서 C# 프로젝트를 여는 것은 단순히 파일을 읽는 
 - [2] [Microsoft Learn - Visual Studio 통합(MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)
 - [3] [Microsoft Learn - MSBuild Targets](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets)
 - [4] [Microsoft Learn - MSBuild 명령줄 참조](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=visualstudio)
+
 {{#include ../banners/hacktricks-training.md}}

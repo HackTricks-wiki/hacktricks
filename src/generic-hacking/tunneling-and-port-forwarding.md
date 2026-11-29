@@ -1119,4 +1119,5 @@ Check Point는 ShadowPad의 IIS 모듈이 `HttpAddUrl`을 통해 URL 접두사�
 - [65] [Yggdrasil 구성: 피어 연결](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil FAQ: 익명성과 피어링](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: MythicRatatoskr Yggdrasil 지원 백도어](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

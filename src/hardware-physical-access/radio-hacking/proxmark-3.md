@@ -72,4 +72,5 @@ tag reader를 **fuzz**하는 스크립트를 만들 수 있습니다. **valid ca
 - [3] [MIFARE Classic Crypto1에 대한 NXP 입장문](https://www.mifare.net/en/products/chip-card-ics/mifare-classic/security-statement-on-crypto1-implementations/)
 - [4] [KioSoft Stored Value의 NFC 카드 취약점 악용 (SEC Consult)](https://sec-consult.com/vulnerability-lab/advisory/nfc-card-vulnerability-exploitation-leading-to-free-top-up-kiosoft-payment-solution/)
 - [5] [RRG/Iceman Proxmark3 — Linux 설치](https://github.com/RfidResearchGroup/proxmark3/blob/master/doc/md/Installation_Instructions/Linux-Installation-Instructions.md)
+
 {{#include ../../banners/hacktricks-training.md}}

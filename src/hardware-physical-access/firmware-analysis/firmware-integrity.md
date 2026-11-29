@@ -141,4 +141,5 @@ firmware 패치가 가능해지면, RE 속도를 높이는 간단한 방법은 �
 - [3] [Firmware Analysis Toolkit](https://github.com/attify/firmware-analysis-toolkit)
 - [4] [Metasploit - `msfvenom` 사용 방법](https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html)
 - [5] [Cypherock 하드웨어 wallet을 해킹한 방법과 이유: 전체 이야기](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

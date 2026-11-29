@@ -87,4 +87,5 @@ WebSocket tradecraft 및 도구도 참고하세요:
 - [2] [Socket.IO](https://socket.io)
 - [3] [Apple 기기의 Web Clips payload 설정](https://support.apple.com/guide/deployment/web-clips-payload-settings-depbc7c7808/web)
 - [4] [인도네시아 및 베트남 Android 사용자를 노리는 Banker Trojan](https://dti.domaintools.com/banker-trojan-targeting-indonesian-and-vietnamese-android-users/)
+
 {{#include ../../banners/hacktricks-training.md}}

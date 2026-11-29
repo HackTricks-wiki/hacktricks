@@ -73,4 +73,5 @@ test -e /tmp/env-executed && echo 'ENV executed'
 - [3] [zsh 시작/종료 파일](https://zsh.sourceforge.io/Doc/Release/Files.html#Startup_002fShutdown-Files)
 - [4] [fish 구성 파일](https://fishshell.com/docs/current/language.html#configuration-files)
 - [5] [Bash 변수 - `PS4` 및 Set Builtin (`xtrace`/`SHELLOPTS`)](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

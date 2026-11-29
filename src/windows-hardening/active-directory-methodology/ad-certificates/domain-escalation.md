@@ -1175,4 +1175,5 @@ Trust를 통해 인증하면 AD가 **Authenticated Users SID**를 사용자의 t
 - [25] [Microsoft – 이벤트 4768: Kerberos 인증 ticket 요청](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – 이벤트 4769: Kerberos 서비스 ticket 요청](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – AD CS PowerShell 악용 툴킷](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

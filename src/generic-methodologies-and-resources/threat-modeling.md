@@ -122,4 +122,5 @@ Microsoft's Threat Modeling Tool은 software design analysis를 위한 무료 do
 - [8] [PASTA Threat Modeling: 설명된 7단계](https://versprite.com/cybersecurity-listings/devsecops/pasta-threat-modeling/)
 - [9] [Trike v1 Methodology Document](https://trike.sourceforge.net/papers/Trike_v1_Methodology_Document-draft.pdf)
 - [10] [Threat Modeling: 사용 가능한 Methods 요약](https://www.sei.cmu.edu/documents/569/2018_019_001_524597.pdf)
+
 {{#include ../banners/hacktricks-training.md}}

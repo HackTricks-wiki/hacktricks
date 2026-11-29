@@ -56,4 +56,5 @@ SentinelOne의 run-only 연구에서는 이러한 제한에도 불구하고 구�
 - [5] [Jinmo/applescript-disassembler](https://github.com/Jinmo/applescript-disassembler)
 - [6] [SentineLabs/aevt_decompile](https://github.com/SentineLabs/aevt_decompile)
 - [7] [abbeycode/AppleScripts 예제](https://github.com/abbeycode/AppleScripts)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

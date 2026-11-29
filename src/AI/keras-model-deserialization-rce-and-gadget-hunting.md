@@ -317,4 +317,5 @@ Keras는 서로 다른 보호 장치와 포맷을 사용하는 여러 코드베�
 - [17] [Keras Lambda 레이어 소스 (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/layers/core/lambda_layer.py)
 - [18] [Keras Python 유틸리티 소스 (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/utils/python_utils.py)
 - [19] [Keras `get_file` API](https://keras.io/api/utils/python_utils/#get_file-function)
+
 {{#include ../banners/hacktricks-training.md}}

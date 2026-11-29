@@ -272,5 +272,6 @@ Remove-Item -Force 'C:\\ProgramData\\Udate_Srv.sct' 2>$null
 - [9] [Dark Elevator: Windows Install Service 로컬 권한 상승 (calif.io)](https://blog.calif.io/p/dark-elevator-windows-install-service)
 - [10] [CLSCTX 열거형 (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/wtypesbase/ne-wtypesbase-clsctx)
 - [11] [CoCreateInstance 함수 (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance)
+
 {{#include ../../banners/hacktricks-training.md}}
 

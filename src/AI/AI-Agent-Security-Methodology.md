@@ -135,4 +135,5 @@ A2A agent card, task flow 및 공격 표면은 [A2A Protocol Security](AI-A2A-Pr
 - [7] [판사로서의 Jev: 위조된 정책이 Jev를 조종하는 방식](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [권한 없는 조작: 대규모 멀티모달 모델 기반 GUI Agent를 신뢰할 수 있을까?](https://arxiv.org/html/2601.12349v1)
 - [9] [AI Assistant가 Hacker의 공격 chain에 포함될 때 | Doubao Phone 보안 분석](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

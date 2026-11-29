@@ -434,4 +434,5 @@ Root:
 - [9] [Vim 문서 - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath 및 PowerShell 모듈 자동 로드](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [.NET 디버깅 및 프로파일링 구성 설정(`CORECLR_`/`DOTNET_`/`COR_` 프로파일러 변수)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -747,4 +747,5 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [13] [R3n5k1/dellpwn - Dell BIOS 암호 복구 도구](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — 하드웨어 해킹 복습 2부](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Cypherock 하드웨어 지갑을 해킹한 방법과 이유: 전체 이야기](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

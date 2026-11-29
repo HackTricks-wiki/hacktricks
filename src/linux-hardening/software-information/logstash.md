@@ -195,4 +195,5 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 - [16] [Elasticsearch API: Logstash Pipeline 만들기 또는 업데이트하기](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash API: Pipeline 설정 가져오기](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash API: Pipeline 통계 가져오기](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

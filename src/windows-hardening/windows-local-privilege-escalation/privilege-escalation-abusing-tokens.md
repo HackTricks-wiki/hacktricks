@@ -235,4 +235,5 @@ whoami /priv
 - [4] [Microsoft – Robocopy (`/b` 백업 모드는 파일/폴더 ACL 검사를 우회)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – 볼륨 유지 관리 작업 수행 (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → CA key 유출 → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

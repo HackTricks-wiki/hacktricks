@@ -92,4 +92,5 @@ Enterprise CA의 private key를 machine key store에서 읽을 수 있다면, �
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege로 CA key 읽기 → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` 물리 디스크 및 볼륨](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - Cryptography API: Next Generation 및 DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

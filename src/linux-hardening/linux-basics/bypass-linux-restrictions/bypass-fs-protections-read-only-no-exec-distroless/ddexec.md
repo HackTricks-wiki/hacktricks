@@ -92,4 +92,5 @@ EDR에서 이를 차단하세요.
 
 - [1] [DDexec: Linux에서 바이너리 파일을 파일 없이 은밀하게 실행하는 기법](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Linux 매뉴얼 페이지](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

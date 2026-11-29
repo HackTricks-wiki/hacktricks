@@ -19,4 +19,5 @@ Flipper Zero는 다음 기능을 지원하는 휴대용 하드웨어 멀티툴�
 
 - [1] [Flipper Zero - 공식 제품 개요](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

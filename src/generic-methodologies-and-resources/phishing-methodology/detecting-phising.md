@@ -163,4 +163,5 @@ Matching Identities 필드를 사용하면 실제 도메인과 의심 도메인�
 - [14] [Ryan Sears – CertStream 소개](https://medium.com/cali-dog-security/introducing-certstream-3fc13bb98067)
 - [15] [x0rz – Phishing Catcher](https://github.com/x0rz/phishing_catcher)
 - [16] [Devansh Batham – FavFreak](https://github.com/devanshbatham/FavFreak)
+
 {{#include ../../banners/hacktricks-training.md}}

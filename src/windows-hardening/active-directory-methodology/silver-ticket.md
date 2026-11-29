@@ -228,4 +228,5 @@ dcsync.md
 - [4] [HTB Sendai – 0xdf: Silver Ticket + Potato 경로](https://0xdf.gitlab.io/2025/08/28/htb-sendai.html)
 - [5] [KB5021131 Kerberos 강화 및 RC4 지원 중단](https://support.microsoft.com/en-us/topic/kb5021131-how-to-manage-the-kerberos-protocol-changes-related-to-cve-2022-37966-fd837ac3-cdec-4e76-a6ec-86e67501407d)
 - [6] [Impacket ticketer.py의 현재 옵션(AES/keytab/기간)](https://kb.offsec.nl/tools/framework/impacket/ticketer-py/)
+
 {{#include ../../banners/hacktricks-training.md}}

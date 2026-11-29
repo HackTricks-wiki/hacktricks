@@ -80,4 +80,5 @@ controlsAllSupply(caller, asset) == true
 - [1] [상태 불일치로 무단 접근이 가능해짐 (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - 오래된 공급량 검사 수정](https://github.com/provenance-io/provenance/pull/2734)
 - [3] [Provenance commit c81fd65 - 총 공급량 권한 부여 단축 경로에서 zero 공급량 거부](https://github.com/provenance-io/provenance/commit/c81fd65f8ad48de42d5a6d68e761a0851c7e72c4)
+
 {{#include ../../banners/hacktricks-training.md}}

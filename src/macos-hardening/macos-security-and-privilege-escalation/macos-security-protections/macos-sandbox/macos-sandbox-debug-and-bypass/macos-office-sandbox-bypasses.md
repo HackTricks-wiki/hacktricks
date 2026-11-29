@@ -58,4 +58,5 @@ Apple의 Python application은 quarantined script file을 거부했지만, vulne
 - [3] [Office365 MacOS Sandbox Escape](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [4] [CVE-2021-30864의 Technical Analysis](https://perception-point.io/blog/technical-analysis-of-cve-2021-30864/)
 - [5] [macOS App Sandbox escape vulnerability 분석: CVE-2022-26706 심층 분석 - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2022/07/13/uncovering-a-macos-app-sandbox-escape-vulnerability-a-deep-dive-into-cve-2022-26706/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

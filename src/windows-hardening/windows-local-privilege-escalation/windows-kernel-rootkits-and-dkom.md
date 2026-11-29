@@ -99,4 +99,5 @@ Rootkit은 문서화된 콜백 프레임워크에 DKOM 및 hook을 결합할 수
 - [8] [LocalStranger PE 매핑](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [LocalStranger 커널 및 시스템 호출 컨텍스트](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [LocalStranger 가상 메모리 IOCTL wrapper](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

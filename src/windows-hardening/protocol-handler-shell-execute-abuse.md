@@ -45,4 +45,5 @@ Markdown 또는 HTML을 렌더링하는 Windows 애플리케이션은 클릭된 
 - [1] [CVE-2026-20841: Windows 메모장에서의 임의 코드 실행](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)
+
 {{#include ../banners/hacktricks-training.md}}

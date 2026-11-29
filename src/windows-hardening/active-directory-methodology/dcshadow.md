@@ -100,4 +100,5 @@ object의 현재 ACE를 가져오려면: `(New-Object System.DirectoryServices.D
 
 - [1] [TrustedSec - Primary Group 동작, Reporting 및 Exploitation 탐구](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [ired.team의 DCShadow write-up](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)
+
 {{#include ../../banners/hacktricks-training.md}}

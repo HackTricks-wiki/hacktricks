@@ -172,4 +172,5 @@ math.isqrt(2500)  # 50
 - [5] [dCode — 바이너리 이미지](https://www.dcode.fr/binary-image)
 - [6] [Branah — 브라유 번역기](https://www.branah.com/braille-translator)
 - [7] [0xRick - 스테가노그래피 자료](https://0xrick.github.io/lists/stego/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -37,4 +37,5 @@ macOS는 외부 제공업체의 애플리케이션 계정도 지원합니다. `a
 
 - [1] [Apple Developer — Accounts 기기 관리 페이로드](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD 권한 및 소유권: 관리자 및 root 계정](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

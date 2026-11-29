@@ -460,4 +460,5 @@ int main() {
 - [5] [The Eclectic Light Company - 어떤 파일 시스템과 클라우드 서비스가 extended attributes를 보존하는가?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - macOS Sandbox Escape의 새로운 시대](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Apple 취약점 분석: diskarbitrationd 및 storagekitd 감사 이야기 1부](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

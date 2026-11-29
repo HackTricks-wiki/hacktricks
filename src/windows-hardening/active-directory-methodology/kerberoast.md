@@ -297,4 +297,5 @@ Additional ideas:
 - [8] [SpecterOps – Rubeus kerberoast 명령 문서](https://docs.specterops.io/ghostpack-docs/Rubeus-mdx/commands/roasting/kerberoast)
 - [9] [HTB: Delegate — SYSVOL 자격 증명 → Targeted Kerberoast → Unconstrained Delegation → DCSync로 DA 획득](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [10] [Semperis – 새로운 공격 경로? 요청된 서비스 티켓(Charlie Clark, 2022년 9월)](https://www.semperis.com/blog/new-attack-paths-as-requested-sts/)
+
 {{#include ../../banners/hacktricks-training.md}}

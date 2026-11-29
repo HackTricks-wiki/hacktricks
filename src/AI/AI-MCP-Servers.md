@@ -784,5 +784,6 @@ EOF
 - [49] [LiteLLM v1.84.0 릴리스 노트](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [Development Containers JSON 참조 — lifecycle command](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit — repository 및 environment autorun 예시](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 

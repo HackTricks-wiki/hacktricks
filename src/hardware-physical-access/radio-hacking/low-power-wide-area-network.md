@@ -105,4 +105,5 @@ Reactive jammer는 LoRa preamble을 감지한 뒤 송신하여 프레임을 선�
 - [7] [NVD - CVE-2022-45228](https://nvd.nist.gov/vuln/detail/CVE-2022-45228)
 - [8] [CTU 논문 카탈로그 - SDR 기술을 활용한 LPWAN 프로토콜 보안 분석](https://fit.cvut.cz/en/faculty/people/5076-ing-jiri-dostal-ph-d/theses)
 - [9] [EPFL `gr-lora_sdr` GNU Radio transceiver](https://github.com/tapparelj/gr-lora_sdr)
+
 {{#include ../../banners/hacktricks-training.md}}

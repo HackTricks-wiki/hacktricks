@@ -91,4 +91,5 @@ module.exports.getGPUDriverVersions = async () => {
 - [2] [Discord 데스크톱 앱 RCE](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — 컨텍스트 격리](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [`node-cross-spawn` 파서 개정판 및 체인에서 사용된 정확한 경로 (36–55행)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

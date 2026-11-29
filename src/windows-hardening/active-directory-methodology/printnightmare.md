@@ -150,4 +150,5 @@ Import-Module .\SpoolFool.ps1 ; Invoke-SpoolFool -dll add_user.dll
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – 2024년 PrintNightmare 실전 가이드](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare는 아직 끝나지 않았다](https://itm4n.github.io/printnightmare-not-over/)
+
 {{#include ../../banners/hacktricks-training.md}}

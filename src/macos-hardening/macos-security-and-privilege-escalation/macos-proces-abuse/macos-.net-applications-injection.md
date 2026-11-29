@@ -131,4 +131,5 @@ PowerShell에 injection하는 전체 POC code는 [여기](https://gist.github.co
 
 - [1] [Adam Chester (xpnsec) - Third Party Frameworks를 통한 macOS Injection](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [.NET runtime host startup hook 설계](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

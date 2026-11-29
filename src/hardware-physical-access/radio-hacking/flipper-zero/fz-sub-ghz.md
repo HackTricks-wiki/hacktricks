@@ -107,4 +107,5 @@ Flipper Zero의 지원 공급업체 목록을 확인하세요.<sup>[[5]](#refere
 - [4] [Flipper Zero - 수동으로 만든 리모컨 추가](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - 지원되는 Sub-GHz 공급업체](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - 지역별 Sub-GHz 주파수](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

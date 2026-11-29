@@ -99,4 +99,5 @@ VMProtect 3.x 패킹 분석은 [에뮬레이션 언패킹 및 import 복구](../
 - [2] [Fox-IT: EDR 시대의 레드팀 활동 — Malware 가상화를 통한 회피](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian: Centurion — 자체 실행 환경 제공](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian - WasmForge 시작하기: Sliver를 WebAssembly로 컴파일하기](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

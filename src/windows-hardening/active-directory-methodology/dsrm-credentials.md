@@ -37,4 +37,5 @@ ls \\dc-host-name\C$
 - [2] [ADSecurity: 교묘한 Active Directory Persistence #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)
 - [3] [ADSecurity: 교묘한 Active Directory Persistence #13 — DSRM Persistence v2](https://adsecurity.org/?p=1785)
 - [4] [Microsoft: 이벤트 4657 — 레지스트리 값이 수정됨](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -425,4 +425,5 @@ Diffusion models는 일련의 diffusion steps를 통해 단순한 noise distribu
 - [3] [PyTorch - LSTM](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html)
 - [4] [PyTorch - Transformer](https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html)
 - [5] [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239)
+
 {{#include ../banners/hacktricks-training.md}}

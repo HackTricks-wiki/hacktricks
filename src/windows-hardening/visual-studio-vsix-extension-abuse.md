@@ -87,4 +87,5 @@ VS Code는 다른 extension host와 manifest를 사용합니다. 자동화된 VS
 - [4] [Microsoft Learn - VSIX 패키지의 구조](https://learn.microsoft.com/en-us/visualstudio/extensibility/anatomy-of-a-vsix-package?view=visualstudio)
 - [5] [ILSpy - ilspycmd .NET 도구](https://github.com/icsharpcode/ILSpy/blob/master/ICSharpCode.ILSpyCmd/README.md)
 - [6] [Unit 42 - Blinder Tunnel 캠페인, 이라크 기반 시설 표적](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
+
 {{#include ../banners/hacktricks-training.md}}

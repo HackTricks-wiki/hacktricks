@@ -182,4 +182,5 @@ Elixir, Mix, Phoenix 및 여러 Elixir 릴리스는 결국 Erlang VM을 시작�
 - [10] [Ruby 문서 - Ruby 명령줄 옵션](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [`erl` 명령 및 환경 변수](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Elixir 릴리스 및 VM 환경 옵션](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

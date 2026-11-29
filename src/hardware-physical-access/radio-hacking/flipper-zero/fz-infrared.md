@@ -36,4 +36,5 @@ Flipper Zero는 **적외선 신호를 캡처할 수 있습니다**. 프로토콜
 ## References
 
 - [1] [Flipper Zero 적외선 포트로 TV 제어하기](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

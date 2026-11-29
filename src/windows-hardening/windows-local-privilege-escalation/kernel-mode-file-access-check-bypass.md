@@ -112,4 +112,5 @@ Microsoft의 2025년 12월 업데이트로 시연된 체인이 수정되었습�
 - [3] [Exodus Intelligence - 가상 공유에서 실제 셸로: Windows의 일관성 없는 액세스 제어를 활용한 LPE](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - 객체 핸들](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - CreateProcessAsUserW 함수](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

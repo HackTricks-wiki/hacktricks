@@ -328,4 +328,5 @@ SELECT path FROM executables WHERE iCloudAccs = 1;" 2>/dev/null
 - [2] [Apple Developer — TCC](https://developer.apple.com/documentation/security/protecting-the-user-s-privacy)
 - [3] [OBTS v5.0 — "Mac에서 발생한 일은 Apple의 iCloud에 남는다?!" (Wojciech Regula)](https://www.youtube.com/watch?v=_6e2LhmxVc0)
 - [4] [Objective-See — TCC Exploitation](https://objective-see.org/blog/blog_0x4C.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

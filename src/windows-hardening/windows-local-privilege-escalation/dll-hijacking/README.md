@@ -891,4 +891,5 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - [33] [Mandiant – LIGHTSHOW 탈취 (1부)](https://cloud.google.com/blog/topics/threat-intelligence/lightshow-north-korea-unc2970/)
 - [34] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – NetamLoader XAML 기반 .NET 로딩 프레임워크](https://securelist.com/netamloader/121676)
+
 {{#include ../../../banners/hacktricks-training.md}}

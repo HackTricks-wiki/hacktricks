@@ -314,4 +314,5 @@ front는 안정적인 논리적 식별자를 유지하면서 수명이 짧은 fu
 - [15] [Unit 42 - Blinder Tunnel Campaign, 이라크 인프라를 표적으로 삼다](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: AI가 오버레이를 만들고, 피해자는 PIN을 잃다](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — 서명된 ChatGPT 및 Claude 바이너리를 통해 배포된 과거의 수법](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

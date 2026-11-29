@@ -125,4 +125,5 @@ Near-field EM analysis는 전원 경로에 shunt를 삽입하지 않고도 데�
 - [15] [USENIX Security — Printer에 대한 Acoustic Side-Channel 공격](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [DRAM을 이용한 온도 감시](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [명령어 추적: ETM, ITM, TPIU를 이용한 실시간 ARM 추적](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

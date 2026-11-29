@@ -151,4 +151,5 @@ JuicyPotato가 사용하는 기본 CLSID가 **작동하지 않아** exploit이 �
 - [2] [JuicyPotato에 두 번째 기회 주기: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)
 - [3] [Juicy Potato project page (ohpe.it)](http://ohpe.it/juicy-potato/)
 - [4] [Rotten Potato - Service Accounts에서 SYSTEM으로의 Privilege Escalation](https://foxglovesecurity.com/2016/09/26/rotten-potato-privilege-escalation-from-service-accounts-to-system/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -415,4 +415,5 @@ find /sys -maxdepth 4 -writable 2>/dev/null | head -n 50
 
 - [1] [Kubelet에서 사용하는 로컬 파일 및 경로](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [`hostPath` 마운트를 통해 호스트에 접근할 수 있는 cilium-agent 컨테이너](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

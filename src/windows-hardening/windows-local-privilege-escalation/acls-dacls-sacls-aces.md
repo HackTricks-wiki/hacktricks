@@ -149,4 +149,5 @@ ACE는 ACL을 구성하는 개별 규칙입니다. ACE는 사용자나 그룹을
 
 - [1] [시스템이 ACL을 사용하는 방식 - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL 및 ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)
+
 {{#include ../../banners/hacktricks-training.md}}

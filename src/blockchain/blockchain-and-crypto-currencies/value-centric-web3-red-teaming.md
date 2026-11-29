@@ -105,4 +105,5 @@ AADAPT 행위에 직접 매핑되는 시뮬레이션을 설계할 때 다음의 
 
 - [1] [디지털 자산을 위한 AADAPT(TM) 사이버 위협 프레임워크 (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [레드팀 로드맵으로서의 MITRE AADAPT 프레임워크 (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

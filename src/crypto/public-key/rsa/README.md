@@ -166,5 +166,6 @@ bignumLimbs[numLimbs - 1] |= 0x80000000;
 - [1] [Trail of Bits - 다항식을 이용한 "short-sleeve" RSA 키 인수분해](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [badkeys 독립 실행형 도구](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

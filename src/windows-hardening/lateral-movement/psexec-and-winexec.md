@@ -189,4 +189,5 @@ PsExec 유사 기법을 사용할 때 일반적으로 호스트/네트워크에 
 - [6] [GitHub - SharpMove](https://github.com/0xthirteen/SharpMove)
 - [7] [Microsoft Learn - LocalSystem 계정](https://learn.microsoft.com/en-us/windows/win32/services/localsystem-account)
 - [8] [Microsoft Learn - `CreateService` 함수](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicea)
+
 {{#include ../../banners/hacktricks-training.md}}

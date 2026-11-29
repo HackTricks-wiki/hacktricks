@@ -169,4 +169,5 @@ find / -xdev -type f -perm -4000 2>/dev/null
 - [9] [유형: disk](https://canonical.com/lxd/docs/latest/reference/devices_disk/)
 - [10] [STAR Labs의 LXD 그룹 권한 상승 보고서 및 PoC](https://github.com/star-sg/lxd-group-privesc-report)
 - [11] [새 병에 담긴 오래된 와인: 10년 묵은 LXD 그룹 root 권한, 다시 무장하다](https://starlabs.sg/blog/2026/06-old-wine-in-a-new-bottle-a-decade-old-lxd-group-root-re-armed)
+
 {{#include ../../../banners/hacktricks-training.md}}

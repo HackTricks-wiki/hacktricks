@@ -97,4 +97,5 @@ CLI는 다음 옵션과 출력 이름을 정의합니다:<sup>[[2]](#references)
 - [5] [디스크 Cache](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [C2로서의 Discord와 남겨진 캐시 증거](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord Webhooks – Webhook 실행](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

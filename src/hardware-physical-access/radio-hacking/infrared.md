@@ -140,4 +140,5 @@ Firmware 1.0(2024년 9월)은 범용 리모컨 라이브러리를 확장하고 m
 - [3] [aIR-Jumper: 보안 카메라 및 적외선(IR)을 통한 은밀한 에어갭 데이터 반출/유입 (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Flipper Zero 블로그 - 펌웨어 1.0 출시](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - 사용법 및 프로토콜 문서](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

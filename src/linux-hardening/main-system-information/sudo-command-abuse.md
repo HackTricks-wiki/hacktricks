@@ -321,4 +321,5 @@ root sudo 다운로드 helper는 `curl <caller input> -o <fixed output>` 같은 
 - [26] [PKGBUILD(5) 설치 스크립트 — Arch 매뉴얼 페이지](https://man.archlinux.org/man/core/pacman/PKGBUILD.5.en)
 - [27] [Volexity — VerdantBamboo: 방화벽에서 발견된 또 다른 BRICKSTORM](https://www.volexity.com/blog/2026/06/04/verdantbamboo-just-another-brickstorm-in-the-firewall/)
 - [28] [GNU Coreutils — `tee`: 여러 파일 또는 프로세스로 출력 리디렉션](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -320,4 +320,5 @@ Linux 또는 macOS에서 사용할 때 유용한 명령이 몇 가지 있습니�
 - [6] [Mythic의 숨겨진 보석으로 Red Team Ops 혁신하기: Browser Scripting](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: Multi_Trojan_Mythic YARA rules](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Fork에서 Framework까지: Apollo 수정으로 Agent Invasion에 관해 배운 것](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+
 {{#include ../banners/hacktricks-training.md}}

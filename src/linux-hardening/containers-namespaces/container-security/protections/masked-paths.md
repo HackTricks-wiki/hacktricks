@@ -126,4 +126,5 @@ Masked paths는 대개 기본적으로 설정되어 있습니다. 주요 운영 
 - [4] [runc 보안 권고: masked-path mount source 경쟁 조건](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [5] [findmnt(8) 매뉴얼](https://man7.org/linux/man-pages/man8/findmnt.8.html)
 - [6] [keyrings(7) 매뉴얼](https://man7.org/linux/man-pages/man7/keyrings.7.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

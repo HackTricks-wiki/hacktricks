@@ -994,4 +994,5 @@ ROC AUC  : 0.992
 - [11] [GBDT 해설: LightGBM, XGBoost 및 CatBoost의 작동 방식 - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: 강점을 결합하여 Model Performance 향상 - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [Deep Learning이 Intrusion Detection System을 향상시키는 방법](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

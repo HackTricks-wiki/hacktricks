@@ -535,4 +535,5 @@ proof-assistant-formal-verification-security.md
 - [27] [스냅샷으로 CVE-2026-9539에 이르기까지](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
 - [29] [Project Zero - Fuzzer 대 AI: JavaScript 엔진에서 Fuzzilli과 BigSleep 비교](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+
 {{#include ../banners/hacktricks-training.md}}

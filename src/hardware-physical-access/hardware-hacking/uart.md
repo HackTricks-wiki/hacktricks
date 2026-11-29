@@ -265,4 +265,5 @@ U-Boot는 중단을 비활성화하거나, 제조업체별 키 시퀀스를 요�
 - [6] [Rigol MSO5000 프로그래밍 가이드](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — 백엔드 구성](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — 하드웨어 해킹 기초 다지기 2부](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

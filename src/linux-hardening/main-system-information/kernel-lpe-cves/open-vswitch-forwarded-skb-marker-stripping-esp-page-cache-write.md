@@ -132,4 +132,5 @@ zero-copy 네트워킹을 감사할 때 fragment를 복사하거나 이동하는
 - [5] [Linux ESP consumer 측 shared-fragment 검사 (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: IPsec ESP에서 Galois/Counter Mode (GCM) 사용](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Open vSwitch kernel datapath 문서](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

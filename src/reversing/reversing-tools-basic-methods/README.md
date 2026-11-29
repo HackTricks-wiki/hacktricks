@@ -770,4 +770,5 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [26] [gore 키 복구 구현](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
 - [27] [gore 암호화 블롭 형식](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [gore 명령 및 복구 구현](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

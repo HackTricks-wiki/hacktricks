@@ -117,4 +117,5 @@ dMSA가 있다는 이유만으로 Windows Server 2025 도메인이 취약하다�
 - [5] [Akamai - BadSuccessor는 죽었다, BadSuccessor여 영원하라(?) ](https://www.akamai.com/blog/security-research/badsuccessor-is-dead-analyzing-badsuccessor-patch)
 - [6] [Altered Security - BetterSuccessor: 패치 이후에도 dMSA 악용하기](https://www.alteredsecurity.com/post/bettersuccessor-still-abusing-dmsa-for-privilege-escalation-badsuccessor-after-patch)
 - [7] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

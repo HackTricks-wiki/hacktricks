@@ -250,4 +250,5 @@ klist
 - [15] [FreeIPA 4.11.0 릴리스 노트](https://www.freeipa.org/release-notes/4-11-0.html)
 - [16] [Yama – Linux 커널 문서](https://docs.kernel.org/admin-guide/LSM/Yama.html)
 - [17] [klist – MIT Kerberos 문서](https://web.mit.edu/kerberos/krb5-current/doc/user/user_commands/klist.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -10,4 +10,5 @@
 
 - [1] [Hayashi 외 - 의도적 전자기 간섭 기반 비침습 트리거 없는 결함 주입 방법](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [ChipWhisperer 문서 - 캡처 하드웨어 개요 및 비교](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

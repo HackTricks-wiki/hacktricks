@@ -90,4 +90,5 @@ upstream 수정은 `VPATH\Modules\Setup.local` fallback을 제거하고 `pybuild
 - [2] [CPython issue #151544 - 설치 디렉터리를 수정하지 않고 in-tree search paths를 활성화할 수 있음](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - `VPATH/Modules/Setup.local` fallback 제거](https://github.com/python/cpython/pull/151545)
 - [4] [Python documentation - `site` path configuration files](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

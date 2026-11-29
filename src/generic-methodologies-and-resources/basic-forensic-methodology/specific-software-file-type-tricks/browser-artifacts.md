@@ -166,4 +166,5 @@ Opera의 데이터는 `/Users/$USER/Library/Application Support/com.operasoftwar
 - [1] [웹 브라우저 포렌식: 웹 브라우저 포렌식 분석을 위한 가이드](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS 인시던트 대응 | 3부: 시스템 조작](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [OS X 인시던트 대응: Jaron Bradley의 스크립팅 및 분석](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}
