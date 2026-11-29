@@ -4,11 +4,11 @@
 
 ### नमस्कार!!
 
-अन्य researchers द्वारा योगदान की गई Techniques का श्रेय उनके मूल authors को ही दिया जाता है। Internet security को बेहतर बनाने के लिए knowledge साझा करने वाले सभी लोगों को धन्यवाद।
+अन्य शोधकर्ताओं की दी हुई तकनीकों का श्रेय उनके मूल लेखकों को ही जाता है। इंटरनेट सुरक्षा बेहतर बनाने के लिए अपना ज्ञान साझा करने वाले सभी लोगों का धन्यवाद।
 
-Carlos HackTricks का नेतृत्व करते हैं। यह project community-maintained cybersecurity wiki है, जो practical security techniques एकत्र करता है और contributions का स्वागत करता है; यदि आपको कुछ missing या outdated मिले, तो कृपया project repository में pull request खोलें।<sup>[[1]](#references)</sup>
+कार्लोस HackTricks का नेतृत्व करते हैं। समुदाय इस साइबर सुरक्षा विकि का रखरखाव करता है। यह सुरक्षा की व्यावहारिक तकनीकें संकलित करती है और योगदान का स्वागत करती है। अगर कोई जानकारी गायब या पुरानी लगे, तो कृपया परियोजना के कोड भंडार में पुल रिक्वेस्ट खोलें।<sup>[[1]](#references)</sup>
 
-HackTricks researchers को new findings साझा करने के लिए भी एक स्थान देता है, जिससे readers current security techniques से updated रह सकें।
+HackTricks शोधकर्ताओं को अपनी नई खोजें साझा करने की जगह भी देता है, जिससे पाठक सुरक्षा की नई तकनीकों से परिचित रह सकें।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
