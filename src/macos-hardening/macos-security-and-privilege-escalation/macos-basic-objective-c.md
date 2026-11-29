@@ -70,7 +70,7 @@ I metodi di classe sono definiti con il **segno più** (+), non con il trattino 
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Metodi di accesso alle proprietà
 
 Per **impostare** e **ottenere** le proprietà, puoi farlo usando la **notazione a punto** oppure come se stessi **chiamando un metodo**:
 ```objectivec
