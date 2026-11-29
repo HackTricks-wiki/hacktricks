@@ -1,108 +1,108 @@
-# Mafunzo ya LLM - Maandalizi ya Data
+# <span class="translation-source-anchor" id="llm-training---data-preparation"></span>Mafunzo ya LLM - Maandalizi ya Data
 
 {{#include ../../banners/hacktricks-training.md}}
 
-**Haya ni maelezo yangu kutoka kwenye kitabu kinachopendekezwa sana** [**https://www.manning.com/books/build-a-large-language-model-from-scratch**](https://www.manning.com/books/build-a-large-language-model-from-scratch) **pamoja na maelezo ya ziada.**<sup>[[1]](#references)</sup>
+**Haya ni madokezo yangu kutoka katika kitabu kinachopendekezwa sana** [**https://www.manning.com/books/build-a-large-language-model-from-scratch**](https://www.manning.com/books/build-a-large-language-model-from-scratch) **pamoja na maelezo ya ziada.**<sup>[[1]](#references)</sup>
 
-## Maelezo ya Msingi
+## <span class="translation-source-anchor" id="basic-information"></span>Taarifa za Msingi
 
-Unapaswa kuanza kwa kusoma chapisho hili kuhusu dhana za msingi unazopaswa kuzifahamu:
+Unapaswa kuanza kwa kusoma chapisho hili ili ujifunze baadhi ya dhana za msingi unazopaswa kujua:
 
 
 {{#ref}}
 0.-basic-llm-concepts.md
 {{#endref}}
 
-## 1. Tokenization
+## <span class="translation-source-anchor" id="1-tokenization"></span>1. Uwekaji wa Tokeni
 
 > [!TIP]
-> Lengo la awamu hii ni **kugawanya ingizo kuwa tokens na kuzipangia token IDs**.
+> Lengo la awamu hii ni **kugawa ingizo katika tokeni na kuzihusisha na vitambulisho vya tokeni**.
 
 
 {{#ref}}
 1.-tokenizing.md
 {{#endref}}
 
-## 2. Usampulishaji wa Data
+## <span class="translation-source-anchor" id="2-data-sampling"></span>2. Usampulishaji wa Data
 
 > [!TIP]
-> Lengo la awamu hii ni kuandaa mfuatano wa mafunzo wenye urefu wa context uliochaguliwa, pamoja na malengo yao ya utabiri yaliyosogezwa.
+> Lengo la awamu hii ni kuandaa mfuatano wa mafunzo wenye urefu wa muktadha uliochaguliwa, pamoja na malengo yao ya utabiri yaliyosogezwa.
 
 
 {{#ref}}
 2.-data-sampling.md
 {{#endref}}
 
-## 3. Token Embeddings
+## <span class="translation-source-anchor" id="3-token-embeddings"></span>3. Embeddings za Tokeni
 
 > [!TIP]
-> Lengo la awamu hii ya tatu ni rahisi sana: **Kupa kila token ya awali katika vocabulary vector yenye vipimo vinavyohitajika ili kufunza model.** Kila neno katika vocabulary litakuwa nukta katika space yenye vipimo X.\
-> Kumbuka kuwa mwanzoni, nafasi ya kila neno katika space huanzishwa tu kwa njia ya "random", na nafasi hizi ni trainable parameters (zitaboreshwa wakati wa mafunzo).
+> Lengo la awamu hii ya tatu ni rahisi sana: **Kukabidhi kila tokeni iliyotangulia katika msamiati vekta yenye vipimo vinavyotakiwa ili kufunza modeli.** Kila neno katika msamiati litakuwa nukta katika nafasi yenye vipimo X.\
+> Kumbuka kwamba mwanzoni nafasi ya kila neno katika nafasi hiyo huanzishwa tu kwa njia ya "nasibu", na nafasi hizi ni vigezo vinavyoweza kufunzwa (vitaboreshwa wakati wa mafunzo).
 >
-> Zaidi ya hayo, wakati wa token embedding, **embedding layer nyingine huundwa** ambayo inawakilisha (katika hali hii) **nafasi kamili ya neno katika sentensi ya mafunzo**. Kwa njia hii, neno lililo katika nafasi tofauti katika sentensi huwa na representation tofauti.
+> Zaidi ya hayo, wakati wa uundaji wa embedding za tokeni, **safu nyingine ya embedding huundwa** ili kuwakilisha (katika hali hii) **nafasi kamili ya neno katika sentensi ya mafunzo**. Kwa njia hii, neno lililo katika nafasi tofauti kwenye sentensi huwa na uwakilishi tofauti.
 
 
 {{#ref}}
 3.-token-embeddings.md
 {{#endref}}
 
-## 4. Attention Mechanisms
+## <span class="translation-source-anchor" id="4-attention-mechanisms"></span>4. Mbinu za Umakini
 
 > [!TIP]
-> Lengo la awamu hii ya nne ni rahisi sana: **Kutumia baadhi ya attention mechanisms**. Hizi zitakuwa **layers zinazorudiwa mara nyingi** ambazo **zitakamata uhusiano kati ya neno katika vocabulary na majirani zake katika sentensi ya sasa inayotumika kufunza LLM**.\
-> Layers nyingi hutumika kwa ajili hii, hivyo trainable parameters nyingi zitakuwa zikikamata taarifa hii.
+> Lengo la awamu hii ya nne ni rahisi sana: **Kutumia baadhi ya mbinu za umakini**. Mbinu hizi zitakuwa **safu nyingi zinazojirudia** ambazo **zitakamata uhusiano kati ya neno katika msamiati na majirani zake katika sentensi ya sasa inayotumiwa kuifunza LLM**.\
+> Safu nyingi hutumiwa kwa hili, kwa hiyo vigezo vingi vinavyoweza kufunzwa vitakamata taarifa hii.
 
 
 {{#ref}}
 4.-attention-mechanisms.md
 {{#endref}}
 
-## 5. LLM Architecture
+## <span class="translation-source-anchor" id="5-llm-architecture"></span>5. Usanifu wa LLM
 
 > [!TIP]
-> Lengo la awamu hii ya tano ni rahisi sana: **Kutengeneza architecture kamili ya LLM**. Weka kila kitu pamoja, tumia layers zote na uunde functions zote za kuzalisha text au kubadilisha text kuwa IDs na kurudi kinyume.
+> Lengo la awamu hii ya tano ni rahisi sana: **Kuunda usanifu wa LLM nzima**. Unganisha kila kitu, tumia safu zote na uunde vitendaji vyote vya kuzalisha maandishi au kubadilisha maandishi kuwa vitambulisho na kinyume chake.
 >
-> Architecture hii itatumika kwa mafunzo na kwa kutabiri text baada ya kufunzwa.
+> Usanifu huu utatumika kwa mafunzo na kwa kutabiri maandishi baada ya kufunzwa.
 
 
 {{#ref}}
 5.-llm-architecture.md
 {{#endref}}
 
-## 6. Pre-training & Loading models
+## <span class="translation-source-anchor" id="6-pre-training--loading-models"></span>6. Mafunzo ya awali na Kupakia modeli
 
 > [!TIP]
-> Lengo la awamu hii ya sita ni rahisi sana: **Kufunza model kutoka mwanzo**. Kwa ajili hii, architecture ya awali ya LLM itatumika pamoja na loops zinazopitia data sets kwa kutumia loss functions na optimizer zilizofafanuliwa ili kufunza parameters zote za model.
+> Lengo la awamu hii ya sita ni rahisi sana: **Kufunza modeli kuanzia mwanzo**. Kwa hili, usanifu wa LLM uliotangulia utatumika pamoja na mizunguko inayopitia seti za data, kwa kutumia vitendaji vya hasara na kiboreshaji vilivyobainishwa ili kufunza vigezo vyote vya modeli.
 
 
 {{#ref}}
 6.-pre-training-and-loading-models.md
 {{#endref}}
 
-## 7.0. Maboresho ya LoRA katika fine-tuning
+## <span class="translation-source-anchor" id="70-lora-improvements-in-fine-tuning"></span>7.0. Maboresho ya LoRA katika urekebishaji mzuri
 
 > [!TIP]
-> LoRA hupunguza kwa kiasi kikubwa idadi ya trainable parameters na optimizer state inayohitajika kufanya fine-tune ya model iliyofunzwa awali.
+> LoRA hupunguza kwa kiasi kikubwa idadi ya vigezo vinavyoweza kufunzwa na hali ya kiboreshaji inayohitajika kurekebisha vizuri modeli iliyofunzwa awali.
 
 
 {{#ref}}
 7.0.-lora-improvements-in-fine-tuning.md
 {{#endref}}
 
-## 7.1. Fine-Tuning kwa Classification
+## <span class="translation-source-anchor" id="71-fine-tuning-for-classification"></span>7.1. Urekebishaji Mzuri kwa Uainishaji
 
 > [!TIP]
-> Lengo la sehemu hii ni kuonyesha jinsi ya kufanya fine-tune ya model iliyokwisha pre-trained ili badala ya kuzalisha text mpya, LLM itoe **probabilities za text iliyotolewa kuainishwa katika kila moja ya categories zilizotolewa** (kwa mfano, kama text ni spam au la).
+> Lengo la sehemu hii ni kuonyesha jinsi ya kurekebisha vizuri modeli ambayo tayari imefunzwa awali, ili badala ya kuzalisha maandishi mapya, LLM ichague na kutoa **uwezekano wa maandishi yaliyotolewa kuainishwa katika kila mojawapo ya kategoria zilizotolewa** (kwa mfano, kama maandishi ni barua taka au la).
 
 
 {{#ref}}
 7.1.-fine-tuning-for-classification.md
 {{#endref}}
 
-## 7.2. Fine-Tuning ili kufuata instructions
+## <span class="translation-source-anchor" id="72-fine-tuning-to-follow-instructions"></span>7.2. Urekebishaji Mzuri ili Kufuata Maelekezo
 
 > [!TIP]
-> Lengo la sehemu hii ni kuonyesha jinsi ya **kufanya fine-tune ya model iliyokwisha pre-trained ili ifuate instructions** badala ya kuzalisha text tu, kwa mfano, kujibu tasks kama chat bot.
+> Lengo la sehemu hii ni kuonyesha jinsi ya **kurekebisha vizuri modeli ambayo tayari imefunzwa awali ili ifuate maelekezo**, badala ya kuzalisha maandishi tu; kwa mfano, kujibu kazi kama roboti ya mazungumzo.
 
 
 {{#ref}}
@@ -111,6 +111,6 @@ Unapaswa kuanza kwa kusoma chapisho hili kuhusu dhana za msingi unazopaswa kuzif
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Build a Large Language Model (From Scratch) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
+- [1] [Jenga Modeli Kubwa ya Lugha (Kuanzia Mwanzo) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 
 {{#include ../../banners/hacktricks-training.md}}
