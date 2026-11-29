@@ -145,12 +145,12 @@ Bei der Überprüfung eines Containers auf einer SELinux-fähigen Plattform soll
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| Laufzeitumgebung / Plattform | Standardzustand | Standardverhalten | Häufige manuelle Abschwächungen |
 | --- | --- | --- | --- |
-| Docker Engine | Host-dependent | SELinux separation is available on SELinux-enabled hosts, but the exact behavior depends on host/daemon configuration | `--security-opt label=disable`, broad relabeling of bind mounts, `--privileged` |
-| Podman | Commonly enabled on SELinux hosts | SELinux separation is a normal part of Podman on SELinux systems unless disabled | `--security-opt label=disable`, `label=false` in `containers.conf`, `--privileged` |
-| Kubernetes | Runtime-assigned on SELinux nodes; explicitly configurable | The runtime can allocate a unique label when the Pod does not set one. Explicit `securityContext.seLinuxOptions` controls the Pod/volume label; on Kubernetes 1.37, eligible volumes use SELinux mount labeling by default | duplicated MCS levels, permissive/disabled nodes, broad privileged workloads, indiscriminate `seLinuxChangePolicy: Recursive` <sup>[[2]](#references)[[4]](#references)</sup> |
-| CRI-O / OpenShift style deployments | Commonly relied on heavily | SELinux is often a core part of the node isolation model in these environments | custom policies that over-broaden access, disabling labeling for compatibility |
+| Docker Engine | Vom Host abhängig | Auf Hosts mit aktiviertem SELinux steht SELinux-Isolation zur Verfügung. Das genaue Verhalten hängt von der Konfiguration des Hosts und des Daemons ab. | `--security-opt label=disable`, pauschale Neuzuweisung von Labels für Bind-Mounts, `--privileged` |
+| Podman | Auf SELinux-Hosts üblicherweise aktiviert | Auf SELinux-Systemen gehört die SELinux-Isolation standardmäßig zu Podman, sofern sie nicht deaktiviert wurde. | `--security-opt label=disable`, `label=false` in `containers.conf`, `--privileged` |
+| Kubernetes | Auf SELinux-Knoten durch die Laufzeitumgebung zugewiesen; explizit konfigurierbar | Wenn der Pod kein Label vorgibt, kann die Laufzeitumgebung ein eindeutiges Label zuweisen. `securityContext.seLinuxOptions` legt das Label für Pod und Volume fest. In Kubernetes 1.37 erhalten geeignete Volumes ihre SELinux-Labels standardmäßig beim Einhängen. | doppelt vergebene MCS-Stufen, Knoten mit SELinux im permissiven Modus oder deaktiviertem SELinux, weit gefasste privilegierte Workloads, ungezielter Einsatz von `seLinuxChangePolicy: Recursive` <sup>[[2]](#references)[[4]](#references)</sup> |
+| Bereitstellungen mit CRI-O oder OpenShift | Oft ein zentraler Bestandteil der Isolation | SELinux ist in diesen Umgebungen häufig ein Kernbestandteil der Knotenisolierung. | benutzerdefinierte Richtlinien mit zu weit gefasstem Zugriff, Deaktivieren der Label-Zuweisung aus Kompatibilitätsgründen |
 
 SELinux-Standardeinstellungen hängen stärker von der Distribution ab als seccomp-Standardeinstellungen. Auf Fedora/RHEL/OpenShift-ähnlichen Systemen ist SELinux häufig ein zentraler Bestandteil des Isolationsmodells. Auf Nicht-SELinux-Systemen ist es schlicht nicht vorhanden.
 
@@ -161,10 +161,10 @@ Kubernetes 1.37 hat `SELinuxMount` als stabil eingestuft und standardmäßig akt
 Ein Mount kann nur einen solchen Kontext tragen. Daher können Pods mit **unterschiedlichen SELinux-Labels**, die dasselbe geeignete Volume auf demselben Node verwenden, unter dem standardmäßigen `MountOption`-Verhalten nicht mehr koexistieren: Einer verbleibt mit dem Fehler `conflicting SELinux labels of volume` in `ContainerCreating`. Betrachte dies sowohl als Verfügbarkeitsproblem als auch als nützlichen Hinweis darauf, dass Workloads implizit Storage über MCS-Grenzen hinweg gemeinsam verwendet haben. Wenn diese gemeinsame Nutzung beabsichtigt ist – beispielsweise bei einem privilegierten `spc_t`-Pod und einem eingeschränkten Pod, die dasselbe Volume verwenden –, lautet der podbezogene Kompatibilitäts-Workaround `seLinuxChangePolicy: Recursive`; wende ihn nicht clusterweit an, ohne zu verstehen, welche Pfade die Runtime neu labeln wird.<sup>[[2]](#references)[[4]](#references)</sup>
 ```yaml
 spec:
-securityContext:
-seLinuxOptions:
-level: "s0:c123,c456"
-seLinuxChangePolicy: Recursive
+  securityContext:
+    seLinuxOptions:
+      level: "s0:c123,c456"
+    seLinuxChangePolicy: Recursive
 ```
 Nützliche clusterseitige Prüfungen:<sup>[[2]](#references)</sup>
 ```bash
@@ -173,18 +173,18 @@ kubectl get csidriver -o custom-columns=NAME:.metadata.name,SELINUX_MOUNT:.spec.
 
 # Explicit levels or recursive-policy exceptions
 kubectl get pods -A -o json | jq -r '
-.items[] |
-select(.spec.securityContext.seLinuxOptions or
-.spec.securityContext.seLinuxChangePolicy) |
-[.metadata.namespace,.metadata.name,
-(.spec.securityContext.seLinuxOptions.level // "-"),
-(.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
+  .items[] |
+  select(.spec.securityContext.seLinuxOptions or
+         .spec.securityContext.seLinuxChangePolicy) |
+  [.metadata.namespace,.metadata.name,
+   (.spec.securityContext.seLinuxOptions.level // "-"),
+   (.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
 
 # Start failures and warnings caused by incompatible labels
 kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'SELinux|conflicting SELinux labels'
+  grep -Ei 'SELinux|conflicting SELinux labels'
 ```
-Der optionale `selinux-warning-controller` des `kube-controller-manager` erkennt Pods, die ein Volume mit inkompatiblen Labels gemeinsam verwenden, und stellt die Metrik `selinux_warning_controller_selinux_volume_conflict` bereit. Aktiviere und überprüfe ihn vor Upgrades oder bevor du das Verhalten bei Volume-Labels änderst; er hilft dabei, einen echten Policy-Konflikt von einem gewöhnlichen CSI- oder Dateisystemfehler zu unterscheiden.<sup>[[2]](#references)</sup>
+Der optionale `selinux-warning-controller` des kube-controller-manager erkennt Pods, die ein Volume mit inkompatiblen Labels gemeinsam verwenden, und stellt die Metrik `selinux_warning_controller_selinux_volume_conflict` bereit. Aktiviere und überprüfe ihn vor Upgrades oder bevor du das Verhalten bei Volume-Labels änderst; er hilft dabei, einen echten Policy-Konflikt von einem gewöhnlichen CSI- oder Dateisystemfehler zu unterscheiden.<sup>[[2]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
