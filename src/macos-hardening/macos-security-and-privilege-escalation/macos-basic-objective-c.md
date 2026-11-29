@@ -76,7 +76,7 @@ Phương thức lớp được định nghĩa bằng **dấu cộng** (+), khôn
 + (id)stringWithString:(NSString *)aString;
 ```
 
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>Phương thức đặt và đọc giá trị thuộc tính
 
 Có thể **đặt** và **đọc** các thuộc tính bằng cú pháp dấu chấm hoặc gọi trực tiếp các phương thức truy cập của chúng:
 
@@ -101,7 +101,7 @@ Thay vì sử dụng các phương thức truy cập, mã bên trong một class
 }
 ```
 
-### Protocols
+### <span class="translation-source-anchor" id="protocols"></span>Giao thức
 
 Protocol khai báo các phương thức độc lập với một hệ thống phân cấp lớp cụ thể. Một lớp áp dụng protocol phải triển khai các phương thức bắt buộc của protocol đó. <sup>[[2]](#references)</sup>
 
