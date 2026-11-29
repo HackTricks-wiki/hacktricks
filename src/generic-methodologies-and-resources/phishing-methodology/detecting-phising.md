@@ -39,7 +39,7 @@ homograph-attacks.md
 
 ### Grundlegende Prüfungen
 
-Sobald du eine Liste potenziell verdächtiger Domainnamen hast, solltest du sie prüfen (vor allem die Ports HTTP und HTTPS), um **festzustellen, ob sie ein Login-Formular verwenden, das dem einer Domain des Opfers ähnelt**.\
+Sobald du eine Liste potenziell verdächtiger Domainnamen hast, solltest du sie **prüfen** (vor allem die Ports HTTP und HTTPS), um **festzustellen, ob sie ein Login-Formular verwenden, das dem einer Domain des Opfers ähnelt**.\
 Du könntest auch Port 3333 prüfen, um festzustellen, ob er offen ist und eine Instanz von `gophish` läuft.\
 Außerdem ist es interessant zu wissen, **wie alt jede entdeckte verdächtige Domain ist**: Je jünger sie ist, desto riskanter ist sie.\
 Du kannst auch **Screenshots** der verdächtigen HTTP- und/oder HTTPS-Webseite erstellen, um zu prüfen, ob sie verdächtig ist, und sie in diesem Fall **aufrufen, um sie genauer zu untersuchen**.
