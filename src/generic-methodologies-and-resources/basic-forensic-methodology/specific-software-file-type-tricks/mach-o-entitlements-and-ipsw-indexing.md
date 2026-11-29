@@ -19,46 +19,46 @@ Entitlements는 LC_CODE_SIGNATURE load command가 참조하는 code signature da
 ```c
 /* mach-o/loader.h */
 struct mach_header_64 {
-uint32_t magic;
-cpu_type_t cputype;
-cpu_subtype_t cpusubtype;
-uint32_t filetype;
-uint32_t ncmds;
-uint32_t sizeofcmds;
-uint32_t flags;
-uint32_t reserved;
+    uint32_t magic;
+    cpu_type_t cputype;
+    cpu_subtype_t cpusubtype;
+    uint32_t filetype;
+    uint32_t ncmds;
+    uint32_t sizeofcmds;
+    uint32_t flags;
+    uint32_t reserved;
 };
 
 struct load_command {
-uint32_t cmd;
-uint32_t cmdsize;
+    uint32_t cmd;
+    uint32_t cmdsize;
 };
 
 /* Entitlements live behind LC_CODE_SIGNATURE (cmd=0x1d) */
 struct linkedit_data_command {
-uint32_t cmd;        /* LC_CODE_SIGNATURE */
-uint32_t cmdsize;    /* sizeof(struct linkedit_data_command) */
-uint32_t dataoff;    /* file offset of data in __LINKEDIT */
-uint32_t datasize;   /* file size of data in __LINKEDIT */
+    uint32_t cmd;        /* LC_CODE_SIGNATURE */
+    uint32_t cmdsize;    /* sizeof(struct linkedit_data_command) */
+    uint32_t dataoff;    /* file offset of data in __LINKEDIT */
+    uint32_t datasize;   /* file size of data in __LINKEDIT */
 };
 
 /* osfmk/kern/cs_blobs.h */
 typedef struct __SC_SuperBlob {
-uint32_t magic;   /* CSMAGIC_EMBEDDED_SIGNATURE = 0xfade0cc0 */
-uint32_t length;
-uint32_t count;
-CS_BlobIndex index[];
+    uint32_t magic;   /* CSMAGIC_EMBEDDED_SIGNATURE = 0xfade0cc0 */
+    uint32_t length;
+    uint32_t count;
+    CS_BlobIndex index[];
 } CS_SuperBlob;
 
 typedef struct __BlobIndex {
-uint32_t type;    /* slot type, e.g. CSSLOT_ENTITLEMENTS = 5 */
-uint32_t offset;  /* offset of entry */
+    uint32_t type;    /* slot type, e.g. CSSLOT_ENTITLEMENTS = 5 */
+    uint32_t offset;  /* offset of entry */
 } CS_BlobIndex;
 
 typedef struct __SC_GenericBlob {
-uint32_t magic;   /* blob magic, e.g. CSMAGIC_EMBEDDED_ENTITLEMENTS */
-uint32_t length;
-char data[];      /* serialized plist containing entitlements */
+    uint32_t magic;   /* blob magic, e.g. CSMAGIC_EMBEDDED_ENTITLEMENTS */
+    uint32_t length;
+    char data[];      /* serialized plist containing entitlements */
 } CS_GenericBlob;
 ```
 Apple headers의 중요한 constants에는 다음이 포함됩니다:<sup>[[6]](#references)[[7]](#references)</sup>
@@ -73,7 +73,7 @@ Apple headers의 중요한 constants에는 다음이 포함됩니다:<sup>[[6]](
 ## Extraction steps (generic, lossless-enough)
 
 1) Mach-O header를 parse하고, ncmds 개수만큼 load_command record를 순회합니다.
-2) LC_CODE_SIGNATURE를 찾고, `__LINKEDIT`에 배치된 Code Signing SuperBlob을 매핑하기 위해 linkedit_data_command.dataoff/datasize를 읽습니다.
+2) LC_CODE_SIGNATURE를 찾고, __LINKEDIT에 배치된 Code Signing SuperBlob을 매핑하기 위해 linkedit_data_command.dataoff/datasize를 읽습니다.
 3) CS_SuperBlob.magic == 0xfade0cc0인지 검증하고, CS_BlobIndex의 count개 entry를 순회합니다.
 4) `index.type == CSSLOT_ENTITLEMENTS` (5)를 찾은 다음, 가리키는 `CS_GenericBlob`이 `CSMAGIC_EMBEDDED_ENTITLEMENTS` (0xfade7171) magic을 가지는지 확인합니다. 해당 data를 property list로 parse하여 key/value entitlements를 얻습니다.<sup>[[1]](#references)[[6]](#references)</sup>
 
@@ -99,47 +99,47 @@ CSMAGIC_EMBEDDED_ENTITLEMENTS = 0xfade7171
 be32 = lambda b, off: struct.unpack_from(">I", b, off)[0]
 
 def parse_entitlements(macho_bytes):
-# assume already positioned at a single-arch Mach-O slice
-magic, = struct.unpack_from("<I", macho_bytes, 0)
-is64 = magic in (0xfeedfacf,)
-if is64:
-ncmds = struct.unpack_from("<I", macho_bytes, 0x10)[0]
-sizeofcmds = struct.unpack_from("<I", macho_bytes, 0x14)[0]
-off = 0x20
-else:
-# 32-bit not shown
-return None
+    # assume already positioned at a single-arch Mach-O slice
+    magic, = struct.unpack_from("<I", macho_bytes, 0)
+    is64 = magic in (0xfeedfacf,)
+    if is64:
+        ncmds = struct.unpack_from("<I", macho_bytes, 0x10)[0]
+        sizeofcmds = struct.unpack_from("<I", macho_bytes, 0x14)[0]
+        off = 0x20
+    else:
+        # 32-bit not shown
+        return None
 
-code_sig_off = code_sig_size = None
-for _ in range(ncmds):
-cmd, cmdsize = struct.unpack_from("<II", macho_bytes, off)
-if cmd == LC_CODE_SIGNATURE:
-# struct linkedit_data_command is little-endian in file
-_, _, dataoff, datasize = struct.unpack_from("<IIII", macho_bytes, off)
-code_sig_off, code_sig_size = dataoff, datasize
-off += cmdsize
+    code_sig_off = code_sig_size = None
+    for _ in range(ncmds):
+        cmd, cmdsize = struct.unpack_from("<II", macho_bytes, off)
+        if cmd == LC_CODE_SIGNATURE:
+            # struct linkedit_data_command is little-endian in file
+            _, _, dataoff, datasize = struct.unpack_from("<IIII", macho_bytes, off)
+            code_sig_off, code_sig_size = dataoff, datasize
+        off += cmdsize
 
-if code_sig_off is None:
-return None
+    if code_sig_off is None:
+        return None
 
-blob = macho_bytes[code_sig_off: code_sig_off + code_sig_size]
-if be32(blob, 0x0) != CSMAGIC_EMBEDDED_SIGNATURE:
-return None
+    blob = macho_bytes[code_sig_off: code_sig_off + code_sig_size]
+    if be32(blob, 0x0) != CSMAGIC_EMBEDDED_SIGNATURE:
+        return None
 
-count = be32(blob, 0x8)
-# iterate BlobIndex entries (8 bytes each after 12-byte header)
-for i in range(count):
-idx_off = 12 + i*8
-btype = be32(blob, idx_off)
-boff  = be32(blob, idx_off+4)
-if btype == CSSLOT_ENTITLEMENTS:
-# GenericBlob is a big-endian header followed by a serialized plist
-glen = be32(blob, boff+4)
-if be32(blob, boff) != CSMAGIC_EMBEDDED_ENTITLEMENTS:
-return None
-data = blob[boff+8: boff+glen]
-return plistlib.loads(data)
-return None
+    count = be32(blob, 0x8)
+    # iterate BlobIndex entries (8 bytes each after 12-byte header)
+    for i in range(count):
+        idx_off = 12 + i*8
+        btype = be32(blob, idx_off)
+        boff  = be32(blob, idx_off+4)
+        if btype == CSSLOT_ENTITLEMENTS:
+            # GenericBlob is a big-endian header followed by a serialized plist
+            glen = be32(blob, boff+4)
+            if be32(blob, boff) != CSMAGIC_EMBEDDED_ENTITLEMENTS:
+                return None
+            data = blob[boff+8: boff+glen]
+            return plistlib.loads(data)
+    return None
 ```
 사용 팁:
 - fat binaries를 처리하려면 먼저 struct fat_header/fat_arch를 읽고, 원하는 architecture slice를 선택한 다음 subrange를 parse_entitlements에 전달합니다.
@@ -171,8 +171,8 @@ ipsw mount fs <IPSW_FILE>
 ```
 - 마운트된 볼륨을 순회하여 Mach-O 파일을 찾고(file/otool을 사용하거나 magic을 확인), 그 다음 entitlements와 imported frameworks를 파싱합니다.
 - 수천 개의 IPSW에 걸쳐 선형적으로 증가하는 것을 방지하기 위해 정규화된 뷰를 relational database에 저장합니다:
-- executables, operating_system_versions, entitlements, frameworks
-- many-to-many: executable↔OS version, executable↔entitlement, executable↔framework
+  - executables, operating_system_versions, entitlements, frameworks
+  - many-to-many: executable↔OS version, executable↔entitlement, executable↔framework
 
 특정 executable name을 포함하는 모든 OS version을 나열하는 Example query입니다(appledb_rs에서 적용):<sup>[[1]](#references)</sup>
 ```sql
@@ -192,12 +192,12 @@ DB portability에 대한 참고 사항 (직접 indexer를 구현하는 경우):<
 
 - Firmware mount/download: https://github.com/blacktop/ipsw.<sup>[[3]](#references)</sup>
 - Entitlement databases 및 references:
-- Jonathan Levin의 entitlement DB: https://newosxbook.com/ent.php.<sup>[[4]](#references)</sup>
-- entdb: https://github.com/ChiChou/entdb.<sup>[[5]](#references)</sup>
+  - Jonathan Levin의 entitlement DB: https://newosxbook.com/ent.php.<sup>[[4]](#references)</sup>
+  - entdb: https://github.com/ChiChou/entdb.<sup>[[5]](#references)</sup>
 - Large-scale indexer (Rust, self-hosted Web UI + OpenAPI): https://github.com/synacktiv/appledb_rs.<sup>[[2]](#references)</sup>
 - Structures 및 constants를 위한 Apple headers:
-- loader.h (Mach-O headers, load commands)
-- cs_blobs.h (SuperBlob, GenericBlob, CodeDirectory)
+  - loader.h (Mach-O headers, load commands)
+  - cs_blobs.h (SuperBlob, GenericBlob, CodeDirectory)
 
 Code signing internals(Code Directory, special slots, DER entitlements)에 대한 자세한 내용은 [macOS Code Signing](../../../macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md)을 참조하세요.
 
