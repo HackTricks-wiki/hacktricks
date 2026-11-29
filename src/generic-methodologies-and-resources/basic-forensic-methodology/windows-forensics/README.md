@@ -157,7 +157,7 @@ Jump Lists 是按应用程序划分的最近项目或特定任务项目列表，
 
 在 Vista 及更高版本中，检查 `C:\Windows\inf\setupapi.dev.log` 中的设备安装活动。节标题包含 `Section start` 时间戳；这些记录描述的是安装处理过程，应与其他连接证据关联分析，而不应视为设备实际插入时间的精确记录。<sup>[[17]](#references)</sup>
 
-![Registry 信息 - setupapi：检查文件 C: Windows inf setupapi.dev.log，获取 USB 连接发生时间的时间戳（搜索 Section start）](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Registry 信息 - setupapi：检查文件 C: Windows inf setupapi.dev.log，获取 USB 连接发生时间的时间戳（搜索 Section start）](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
@@ -347,7 +347,7 @@ Prefetch 文件以 `.pf` 文件的形式存储在 `C:\Windows\Prefetch` 中；�
 
 ### AppCompatCache (ShimCache)
 
-**AppCompatCache**（也称为 **ShimCache**）是 Windows 应用程序兼容性基础架构的一部分，会记录文件元数据以供兼容性决策使用。注册表配置单元路径、记录格式、保留容量和字段因 Windows 版本而异；在现代 Windows 系统上，仅凭 ShimCache 无法证明用户执行过某个文件。使用 [**AppCompatCacheParser** 工具](https://github.com/EricZimmerman/AppCompatCacheParser)解析相关的 `SYSTEM` 配置单元，并结合其他执行痕迹佐证其输出。<sup>[[13]](#references)[[43]](#references)</sup>
+**AppCompatCache**（也称为 **ShimCache**）是 Windows 应用程序兼容性基础架构的一部分，会记录文件元数据以供兼容性决策使用。注册表配置单元路径、记录格式、保留容量和字段因 Windows 版本而异；在现代 Windows 系统上，仅凭 ShimCache 无法证明用户执行过某个文件。相关的 `SYSTEM` 配置单元可用 [**AppCompatCacheParser** 工具](https://github.com/EricZimmerman/AppCompatCacheParser)解析，并结合其他执行痕迹佐证其输出。<sup>[[13]](#references)[[43]](#references)</sup>
 
 ![SRUM - AppCompatCache (ShimCache)：建议使用 AppCompatCacheParser 工具解析存储的信息](<../../../images/image (75).png>)
 
