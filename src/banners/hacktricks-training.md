@@ -9,7 +9,7 @@
 >
 > - Перегляньте [**плани підписки**](https://github.com/sponsors/carlospolop)!
 > - **Приєднуйтеся до** 💬 [**групи Discord**](https://discord.gg/hRep4RUj7f), [**групи telegram**](https://t.me/peass), **стежте за** [**@hacktricks_live**](https://twitter.com/hacktricks_live) у **X/Twitter** або перегляньте [**сторінку LinkedIn**](https://www.linkedin.com/company/hacktricks/) і [**канал YouTube**](https://www.youtube.com/@hacktricks_LIVE).
-> - **Діліться hacking tricks, надсилаючи PR до репозиторіїв** [**HackTricks**](https://github.com/carlospolop/hacktricks) **і** [**HackTricks Cloud**](https://github.com/carlospolop/hacktricks-cloud) **на github**.
+> - **Діліться hacking tricks, надсилаючи PR до репозиторіїв** [**HackTricks**](https://github.com/carlospolop/hacktricks) і [**HackTricks Cloud**](https://github.com/carlospolop/hacktricks-cloud) на github.
 >
 > </details>
 
