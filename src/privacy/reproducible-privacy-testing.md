@@ -9,9 +9,9 @@
 Використовуйте три ролі, бажано в окремих провайдерів/мережах:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Записуйте перед кожним тестом:
@@ -51,7 +51,7 @@ ip -6 route get 2001:db8::10
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Використовуйте домен, контрольований реальним тестувальником, автентифікований TLS і нетривіальний токен шляху, що не містить чутливих даних. Перевірте server log на наявність:
 
