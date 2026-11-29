@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 Se `systemextensionsctl list` mostra un sensore come **`[activated enabled]`**, di solito è l'indicatore più rapido che l'estensione è effettivamente attiva. Su **macOS 15 Sequoia e versioni successive**, MDM può anche contrassegnare specifiche estensioni di sicurezza come **non rimovibili dall'interfaccia**, quindi "disabilitarla da Impostazioni di Sistema" non è più un'ipotesi sicura. Per i dettagli interni, consulta [macOS System Extensions](mac-os-architecture/macos-system-extensions.md).
@@ -55,7 +55,7 @@ Se `systemextensionsctl list` mostra un sensore come **`[activated enabled]`**, 
 Le versioni recenti di macOS hanno reso molto più rumorosi per i blue team alcuni bypass avviati dall'utente che in precedenza erano difficili da rilevare:
 
 - **macOS 15+**: i client Endpoint Security possono ricevere gli eventi **`gatekeeper_user_override`**, quindi i bypass manuali di Gatekeeper possono essere registrati centralmente.
-- Gli strumenti Endpoint Security attuali per macOS possono anche acquisire gli eventi di rilevamento malware di **XProtect**, rendendo più semplice confermare ciò che Apple ha già rilevato sull'endpoint.
+- **Gli strumenti Endpoint Security attuali per macOS** possono anche acquisire gli eventi di **rilevamento di malware da parte di XProtect**, rendendo più semplice confermare ciò che Apple ha già rilevato sull'endpoint.
 - **macOS 15.4+**: Endpoint Security aggiunge **`tcc_modify`**, offrendo finalmente ai defender un metodo supportato per monitorare le **concessioni/revoche TCC** invece di estrarre i dati dai log di debug di TCC.<sup>[[1]](#references)</sup>
 ```bash
 # Gatekeeper user overrides
