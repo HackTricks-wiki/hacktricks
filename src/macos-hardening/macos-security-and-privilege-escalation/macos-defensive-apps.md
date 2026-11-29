@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 Ako `systemextensionsctl list` prikazuje senzor kao **`[activated enabled]`**, to je obično najbrži pokazatelj da je ekstenzija zaista aktivna. Na **macOS 15 Sequoia i novijim verzijama**, MDM takođe može označiti određene security ekstenzije kao **non-removable from the UI**, pa pretpostavka „onemogućite je iz System Settings“ više nije bezbedna. Za interne detalje pogledajte [macOS System Extensions](mac-os-architecture/macos-system-extensions.md).
