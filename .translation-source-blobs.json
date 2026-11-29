@@ -24,6 +24,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md": "1ba416636d8a72f4671bba744c567ed0ac830b9c",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md": "4ce27aee677825b5a10c5352a30b438800a92477",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md": "dfaa7402e1ff3d8e60452bcf9d6f164f01c1d108",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "966260eef12bb4727f5643256e8a0f98e1106876",
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
     "src/linux-hardening/containers-namespaces/container-security/protections/no-new-privileges.md": "c9ffa2fafd1fa8003ea1b8b606beff783cd19857",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
