@@ -19,7 +19,7 @@ dMSA は通常、operational な点で異なります。その secret は DC 上
 
 KDS root key を抽出した後、attacker は `msDS-ManagedPassword` を読み取らずに、その key に紐付けられた accounts の passwords を導出できます。これにより、account ごとの password-retrieval ACL を bypass でき、compromised root key が使用され続ける限り、通常の managed-password rotation 後も access が維持されます。gMSA では、通常、読み取り可能な `msDS-ManagedPasswordId` が正確な key identifier を提供します。ACL によって制限された dMSA では、Golden dMSA により不足している identifier を **1,024 個の候補**にまで絞り込めます。<sup>[[1]](#references)[[2]](#references)</sup>
 
-### Prerequisites
+### <span class="translation-source-anchor" id="prerequisites"></span>前提条件
 
 * 関連する KDS root-key object。通常は Enterprise Admin / forest-root Domain Admin rights、DC 上の `SYSTEM`、または公開された DC database や backup から取得します。<sup>[[1]](#references)[[2]](#references)</sup>
 * target account の SID、DNS domain、forest name、および `sAMAccountName`。<sup>[[1]](#references)[[2]](#references)</sup>
