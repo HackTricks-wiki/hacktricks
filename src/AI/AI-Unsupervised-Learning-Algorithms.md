@@ -8,7 +8,7 @@ Ongesuperviseerde leer is ’n tipe masjienleer waarin die model opgelei word op
 Ongesuperviseerde leer word dikwels gebruik vir take soos clustering, dimensionaliteitsvermindering en anomaly detection. Dit kan help om versteekte patrone in data te ontdek, soortgelyke items saam te groepeer of die kompleksiteit van die data te verminder terwyl die noodsaaklike kenmerke daarvan behoue bly.
 
 
-### K-Means Clustering
+### <span class="translation-source-anchor" id="k-means-clustering"></span>K-gemiddeldegroepering
 
 K-Means is ’n centroid-gebaseerde clustering-algoritme wat data in K clusters verdeel deur elke punt aan die naaste cluster-gemiddelde toe te ken. Die algoritme werk soos volg:
 1. **Initialisering**: Kies K aanvanklike cluster-sentrums (centroids), dikwels lukraak of deur slimmer metodes soos k-means++ te gebruik
@@ -30,9 +30,10 @@ Die aantal clusters (K) is ’n hyperparameter wat gedefinieer moet word voordat
 K-Means neem aan dat **clusters sferies en ewe groot is**, wat moontlik nie vir alle datasets waar is nie. Dit is sensitief vir die aanvanklike plasing van centroids en kan na plaaslike minima konvergeer. Daarbenewens is K-Means nie geskik vir datasets met wisselende digthede of nie-globulêre vorms en features met verskillende skale nie. Voorverwerkingstappe soos normalisering of standaardisering mag nodig wees om te verseker dat alle features ewe veel tot die afstandsberekeninge bydra.
 
 <details>
-<summary>Voorbeeld -- Clustering van Network Events
+<summary>Voorbeeld -- Groepering van netwerkgebeurtenisse
 </summary>
 Hieronder simuleer ons network traffic-data en gebruik ons K-Means om dit te cluster. Gestel ons het events met features soos connection duration en byte count. Ons skep 3 clusters van “normale” traffic en 1 klein cluster wat ’n attack pattern verteenwoordig. Dan voer ons K-Means uit om te sien of dit hulle skei.
+
 ```python
 import numpy as np
 from sklearn.cluster import KMeans
@@ -56,8 +57,9 @@ print(f"Cluster labels: {clusters}")
 print(f"Cluster sizes: {counts}")
 print("Cluster centers (duration, bytes):")
 for idx, center in enumerate(kmeans.cluster_centers_):
-print(f"  Cluster {idx}: {center}")
+    print(f"  Cluster {idx}: {center}")
 ```
+
 In hierdie voorbeeld behoort K-Means 4 clusters te vind. Die klein attack-cluster (met ’n buitengewoon hoë duur van ongeveer 200) sal ideaal gesproke sy eie cluster vorm, gegewe die afstand daarvan vanaf normale clusters. Ons druk die clustergroottes en -sentrums uit om die resultate te interpreteer. In ’n werklike scenario kan ’n mens die cluster met min punte as moontlike anomalieë etiketteer of die lede daarvan vir kwaadwillige aktiwiteit ondersoek.
 </details>
 
@@ -84,6 +86,7 @@ Hiërargiese clustering neem nie ’n spesifieke clusters-vorm aan nie en kan ge
 </summary>
 
 Ons sal die sintetiese data uit die K-Means-voorbeeld hergebruik (3 normale clusters + 1 attack-cluster) en agglomeratiewe clustering toepas. Ons illustreer vervolgens hoe om ’n dendrogram en cluster-etikette te verkry.
+
 ```python
 from sklearn.cluster import AgglomerativeClustering
 from scipy.cluster.hierarchy import linkage, dendrogram
@@ -103,7 +106,7 @@ print(f"Cluster sizes for 3 clusters: {np.bincount(clusters_3)}")
 ```
 </details>
 
-### DBSCAN (Density-Based Spatial Clustering of Applications with Noise)
+### <span class="translation-source-anchor" id="dbscan-density-based-spatial-clustering-of-applications-with-noise"></span>DBSCAN (Digtheidsgebaseerde ruimtelike groepering met ruis)
 
 DBSCAN is ’n digtheidsgebaseerde klusteringsalgoritme wat punte wat naby aan mekaar gepak is, saamgroepeer terwyl dit punte in laedigtheidsgebiede as uitskieters merk. Dit is besonder nuttig vir datastelle met wisselende digthede en nie-sferiese vorms.
 
@@ -130,6 +133,7 @@ Klusterverwerking begin deur ’n onbesoekte kernpunt te kies, dit as ’n nuwe 
 <details>
 <summary>Voorbeeld -- Klustering met Ruis
 </summary>
+
 ```python
 from sklearn.cluster import DBSCAN
 
@@ -151,11 +155,12 @@ num_noise = np.sum(labels == -1)
 print(f"DBSCAN found {num_clusters} clusters and {num_noise} noise points")
 print("Cluster labels for first 10 points:", labels[:10])
 ```
+
 In hierdie brokkie het ons `eps` en `min_samples` aangepas om by ons dataskaal te pas (15.0 in kenmerkeenhede, en 5 punte word vereis om ’n cluster te vorm). DBSCAN behoort 2 clusters (die normale verkeersclusters) te vind en die 5 ingevoegde uitskieters as geraas te merk. Ons voer die aantal clusters teenoor geraaspunte uit om dit te verifieer. In ’n werklike situasie kan ’n mens oor ε (met behulp van ’n k-distance-grafiekheuristiek om ε te kies) en MinPts iter eer (dikwels gestel op ongeveer die datadimensionaliteit + 1 as ’n duimreël) om stabiele clustering-resultate te vind. Die vermoë om geraas uitdruklik te benoem, help om potensiële aanvaldata vir verdere ontleding te skei.
 
 </details>
 
-### Principal Component Analysis (PCA)
+### <span class="translation-source-anchor" id="principal-component-analysis-pca"></span>Hoofkomponentontleding (PCA)
 
 PCA is ’n tegniek vir **dimensionaliteitsvermindering** wat ’n nuwe stel ortogonale asse (principal components) vind wat die maksimum variansie in die data vasvang. In eenvoudige terme roteer en projekteer PCA die data op ’n nuwe koordinatestelsel sodat die eerste principal component (PC1) die grootste moontlike variansie verklaar, die tweede PC (PC2) die grootste variansie ortogonaal tot PC1 verklaar, ensovoorts. Wiskundig bereken PCA die eigenvektore van die data se kovariansiematriks – hierdie eigenvektore is die rigtings van die principal components, en die ooreenstemmende eigenwaardes dui die hoeveelheid variansie aan wat deur elkeen verklaar word. Dit word dikwels vir kenmerkekstraksie, visualisering en geraasvermindering gebruik.
 
@@ -186,12 +191,12 @@ Kom ons verduidelik dit met ’n voorbeeld. Stel jou voor jy het ’n datastel m
 
 1. **Standaardisering**: Sentreer die data deur die gemiddelde van elke kenmerk (pixel) van die datastel af te trek.
 2. **Kovariansiematriks**: Bereken die gestandaardiseerde data se kovariansiematriks, wat vasvang hoe kenmerke (pixels) saam varieer.
-- Let daarop dat die kovariansie tussen twee veranderlikes (pixels in hierdie geval) aandui in watter mate hulle saam verander; die idee hier is dus om uit te vind watter pixels geneig is om saam met ’n lineêre verwantskap toe of af te neem.
-- Byvoorbeeld, indien pixel 1 en pixel 2 geneig is om saam toe te neem, sal die kovariansie tussen hulle positief wees.
-- Die kovariansiematriks sal ’n 10,000x10,000-matriks wees waar elke inskrywing die kovariansie tussen twee pixels verteenwoordig.
+  - Let daarop dat die kovariansie tussen twee veranderlikes (pixels in hierdie geval) aandui in watter mate hulle saam verander; die idee hier is dus om uit te vind watter pixels geneig is om saam met ’n lineêre verwantskap toe of af te neem.
+  - Byvoorbeeld, indien pixel 1 en pixel 2 geneig is om saam toe te neem, sal die kovariansie tussen hulle positief wees.
+  - Die kovariansiematriks sal ’n 10,000x10,000-matriks wees waar elke inskrywing die kovariansie tussen twee pixels verteenwoordig.
 3. **Los die eigenwaardevergelyking op**: Die eigenwaardevergelyking wat opgelos moet word, is `C * v = λ * v`, waar C die kovariansiematriks is, v die eigenvektor is en λ die eigenwaarde is. Dit kan opgelos word met metodes soos:
-- **Eigenwaarde-ontbinding**: Voer eigenwaarde-ontbinding op die kovariansiematriks uit om die eigenwaardes en eigenvektore te verkry.
-- **Singular Value Decomposition (SVD)**: Alternatiewelik kan jy SVD gebruik om die datamatriks in singuliere waardes en vektore te ontbind, wat ook die principal components kan oplewer.
+  - **Eigenwaarde-ontbinding**: Voer eigenwaarde-ontbinding op die kovariansiematriks uit om die eigenwaardes en eigenvektore te verkry.
+  - **Singular Value Decomposition (SVD)**: Alternatiewelik kan jy SVD gebruik om die datamatriks in singuliere waardes en vektore te ontbind, wat ook die principal components kan oplewer.
 4. **Kies Principal Components**: Sorteer die eigenwaardes in dalende volgorde en kies die top K-eigenvektore wat met die grootste eigenwaardes ooreenstem. Hierdie eigenvektore verteenwoordig die rigtings van maksimum variansie in die data.
 
 > [!TIP]
@@ -202,10 +207,11 @@ Kom ons verduidelik dit met ’n voorbeeld. Stel jou voor jy het ’n datastel m
 PCA neem aan dat **principal axes of variance betekenisvol is** – dit is ’n lineêre metode, dus vang dit lineêre korrelasies in data vas. Dit is unsupervised omdat dit slegs die kenmerkkovariansie gebruik. Voordele van PCA sluit geraasvermindering in (komponente met klein variansie stem dikwels met geraas ooreen) sowel as die dekorrelering van kenmerke. Dit is berekeningsdoeltreffend vir matig hoë dimensies en is dikwels ’n nuttige voorverwerkingstap vir ander algoritmes (om die curse of dimensionality te versag). Een beperking is dat PCA tot lineêre verwantskappe beperk is – dit sal nie komplekse nie-lineêre strukture vasvang nie (terwyl autoencoders of t-SNE dalk wel kan). PCA-komponente kan ook moeilik wees om in terme van die oorspronklike kenmerke te interpreteer (hulle is kombinasies van oorspronklike kenmerke). In cybersecurity moet ’n mens versigtig wees: ’n aanval wat slegs ’n subtiele verandering in ’n lae-variansie-kenmerk veroorsaak, sal dalk nie in die top PCs verskyn nie (omdat PCA variansie prioritiseer en nie noodwendig “interessantheid” nie).
 
 <details>
-<summary>Voorbeeld -- Vermindering van die Dimensionaliteit van Network Data
+<summary>Voorbeeld -- Vermindering van die dimensionaliteit van netwerkdata
 </summary>
 
 Gestel ons het network connection logs met verskeie kenmerke (bv. durations, bytes, counts). Ons sal ’n sintetiese 4-dimensionele datastel (met ’n mate van korrelasie tussen kenmerke) genereer en PCA gebruik om dit tot 2 dimensies te verminder vir visualisering of verdere ontleding.
+
 ```python
 from sklearn.decomposition import PCA
 
@@ -225,12 +231,13 @@ print("Original shape:", data_4d.shape, "Reduced shape:", data_2d.shape)
 # We can examine a few transformed points
 print("First 5 data points in PCA space:\n", data_2d[:5])
 ```
+
 Hier het ons die vroeëre normale verkeersclusters geneem en elke datapunt uitgebrei met twee bykomende kenmerke (packets en errors) wat met bytes en duration korreleer. PCA word vervolgens gebruik om die 4 kenmerke tot 2 hoofkomponente saam te pers. Ons druk die explained variance ratio, wat kan toon dat byvoorbeeld >95% van die variansie deur 2 komponente vasgevang word (wat min inligtingsverlies beteken). Die uitvoer toon ook dat die datavorm van (1500, 4) na (1500, 2) verminder. Die eerste paar punte in PCA-ruimte word as ’n voorbeeld gegee. In die praktyk kan ’n mens data_2d plot om visueel te kontroleer of die clusters onderskeibaar is. Indien ’n anomalie teenwoordig was, sou ’n mens dit moontlik sien as ’n punt wat weg van die hoofcluster in PCA-ruimte lê. PCA help dus om komplekse data tot ’n hanteerbare vorm te distilleer vir menslike interpretasie of as toevoer tot ander algoritmes.
 
 </details>
 
 
-### Gaussian Mixture Models (GMM)
+### <span class="translation-source-anchor" id="gaussian-mixture-models-gmm"></span>Gaussiese mengmodelle (GMM)
 
 ’n Gaussian Mixture Model neem aan dat data gegenereer word uit ’n mengsel van **verskeie Gaussian (normale) distribusies met onbekende parameters**. In wese is dit ’n probabilistiese clustering-model: dit probeer om elke punt sagkens aan een van K Gaussian-komponente toe te ken. Elke Gaussian-komponent k het ’n gemiddeldevektor (μ_k), kovariansiematriks (Σ_k) en ’n menggewig (π_k) wat aandui hoe algemeen daardie cluster is. Anders as K-Means, wat “harde” toewysings doen, gee GMM aan elke punt ’n waarskynlikheid om aan elke cluster te behoort.
 
@@ -239,17 +246,17 @@ GMM-fitting word tipies deur die Expectation-Maximization (EM)-algoritme gedoen:
 - **Initialisering**: Begin met aanvanklike skattings vir die gemiddeldes, kovariansies en mengkoëffisiënte (of gebruik K-Means-resultate as ’n beginpunt).
 
 - **E-stap (Expectation)**: Gegee die huidige parameters, bereken die verantwoordelikheid van elke cluster vir elke punt: in wese `r_nk = P(z_k | x_n)` waar z_k die latente veranderlike is wat clusteraardelidmaatskap vir punt x_n aandui. Dit word met Bayes se stelling gedoen, waar die posterior-waarskynlikheid bereken word dat elke punt aan elke cluster behoort, gebaseer op die huidige parameters. Die verantwoordelikhede word soos volg bereken:
-```math
-r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
-```
-waar:
-- \( \pi_k \) die mengkoëffisiënt vir cluster k is (die voorafwaarskynlikheid van cluster k),
-- \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \) die Gaussian-waarskynlikheidsdigtheidsfunksie vir punt \( x_n \) is, gegewe die gemiddelde \( \mu_k \) en kovariansie \( \Sigma_k \).
+  ```math
+  r_{nk} = \frac{\pi_k \mathcal{N}(x_n | \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n | \mu_j, \Sigma_j)}
+  ```
+  waar:
+  - \( \pi_k \) die mengkoëffisiënt vir cluster k is (die voorafwaarskynlikheid van cluster k),
+  - \( \mathcal{N}(x_n | \mu_k, \Sigma_k) \) die Gaussian-waarskynlikheidsdigtheidsfunksie vir punt \( x_n \) is, gegewe die gemiddelde \( \mu_k \) en kovariansie \( \Sigma_k \).
 
 - **M-stap (Maximization)**: Werk die parameters by deur die verantwoordelikhede te gebruik wat in die E-stap bereken is:
-- Werk elke gemiddelde μ_k by as die geweegde gemiddelde van die punte, waar die gewigte die verantwoordelikhede is.
-- Werk elke kovariansie Σ_k by as die geweegde kovariansie van punte wat aan cluster k toegewys is.
-- Werk mengkoëffisiënte π_k by as die gemiddelde verantwoordelikheid vir cluster k.
+  - Werk elke gemiddelde μ_k by as die geweegde gemiddelde van die punte, waar die gewigte die verantwoordelikhede is.
+  - Werk elke kovariansie Σ_k by as die geweegde kovariansie van punte wat aan cluster k toegewys is.
+  - Werk mengkoëffisiënte π_k by as die gemiddelde verantwoordelikheid vir cluster k.
 
 - **Herhaal** die E- en M-stappe totdat konvergensie bereik word (die parameters stabiliseer of die verbetering in waarskynlikheid onder ’n drempel val).
 
@@ -268,6 +275,7 @@ Aan die negatiewe kant vereis GMM dat die aantal komponente K gespesifiseer word
 <details>
 <summary>Voorbeeld -- Sagte Clustering en Anomalietellings
 </summary>
+
 ```python
 from sklearn.mixture import GaussianMixture
 
@@ -286,6 +294,7 @@ log_likelihood = gmm.score_samples(sample_attack)
 print("Cluster membership probabilities for sample attack:", probs)
 print("Log-likelihood of sample attack under GMM:", log_likelihood)
 ```
+
 In hierdie kode lei ons ’n GMM met 3 Gaussians op die normale verkeer op (met die aanname dat ons 3 profiele van wettige verkeer ken). Die gemiddeldes en kovariansies wat gedruk word, beskryf hierdie groepe (byvoorbeeld, een gemiddelde kan ongeveer [50,500] wees, wat met die middelpunt van een groep ooreenstem, ens.). Ons toets dan ’n verdagte verbinding [duration=200, bytes=800]. Die predict_proba gee die waarskynlikheid dat hierdie punt aan elk van die 3 groepe behoort – ons sou verwag dat hierdie waarskynlikhede baie laag of sterk skeefgetrek sal wees, aangesien [200,800] ver van die normale groepe lê. Die algehele score_samples (log-likelihood) word gedruk; ’n baie lae waarde dui aan dat die punt nie goed by die model pas nie, wat dit as ’n anomalie merk. In die praktyk kan ’n drempel op die log-likelihood (of op die maksimum waarskynlikheid) gestel word om te besluit of ’n punt onwaarskynlik genoeg is om as kwaadwillig beskou te word. GMM bied dus ’n gegronde manier om anomaly detection uit te voer en lewer ook sagte groepe wat onsekerheid erken.
 </details>
 
@@ -309,6 +318,7 @@ Anomaly detection word uitgevoer deur die padlengte van elke punt in hierdie luk
 </summary>
 
 Ons sal die vorige toetsdatastel gebruik (wat normale en sommige aanvalspunte bevat) en ’n Isolation Forest uitvoer om te sien of dit die aanvalle kan skei. Ons sal aanneem dat ons verwag dat ongeveer 15% van die data anomalieë is (vir demonstrasiedoeleindes).
+
 ```python
 from sklearn.ensemble import IsolationForest
 
@@ -324,13 +334,14 @@ print("Isolation Forest predicted labels (first 20):", preds[:20])
 print("Number of anomalies detected:", np.sum(preds == -1))
 print("Example anomaly scores (lower means more anomalous):", anomaly_scores[:5])
 ```
-In hierdie kode instansieer ons `IsolationForest` met 100 bome en stel ons `contamination=0.15` in (wat beteken dat ons ongeveer 15% anomalies verwag; die model sal sy tellingdrempel instel sodat ongeveer 15% van die punte gemerk word). Ons pas dit op `X_test_if` toe, wat 'n mengsel van normale en aanvalspunte bevat (let wel: normaalweg sou jy op opleidingsdata pas en dan `predict` op nuwe data gebruik, maar hier pas en voorspel ons ter illustrasie op dieselfde stel om die resultate direk waar te neem).
+
+In hierdie kode instansieer ons `IsolationForest` met 100 bome en stel ons `contamination=0.15` in (wat beteken dat ons ongeveer 15% anomalies verwag; die model sal sy tellingdrempel instel sodat ongeveer 15% van die punte gemerk word). Ons pas dit op `X_test_if` toe, wat 'n mengsel van normale en aanvalspunte bevat (let wel: normaalweg sou jy op opleidingsdata pas en dan predict op nuwe data gebruik, maar hier pas en voorspel ons ter illustrasie op dieselfde stel om die resultate direk waar te neem).
 
 Die afvoer wys die voorspelde etikette vir die eerste 20 punte (waar -1 'n anomaly aandui). Ons druk ook hoeveel anomalies in totaal opgespoor is en enkele voorbeeld-anomalietellings. Ons sou ongeveer 18 uit 120 punte verwag om as -1 gemerk te word (omdat contamination 15% was). As ons 20 aanvalmonsters werklik die mees uitsonderlike is, behoort die meeste van hulle in daardie -1-voorspellings te verskyn. Die anomalietelling (Isolation Forest se besluitfunksie) is hoër vir normale punte en laer (meer negatief) vir anomalies – ons druk 'n paar waardes om die skeiding te sien. In die praktyk kan 'n mens die data volgens telling sorteer om die mees uitsonderlike punte te sien en dit te ondersoek. Isolation Forest bied dus 'n doeltreffende manier om deur groot, ongemerkte sekuriteitsdata te sif en die mees onreëlmatige gevalle vir menslike ontleding of verdere geoutomatiseerde ondersoek uit te sonder.
 </details>
 
 
-### t-SNE (t-Distributed Stochastic Neighbor Embedding)
+### <span class="translation-source-anchor" id="t-sne-t-distributed-stochastic-neighbor-embedding"></span>t-SNE (Stogastiese buurinbedding met ’n t-verdeling)
 
 **t-SNE** is 'n nie-lineêre dimensionaliteitsreduksietegniek wat spesifiek ontwerp is om hoëdimensionele data in 2 of 3 dimensies te visualiseer. Dit omskep ooreenkomste tussen datapunte in gesamentlike waarskynlikheidsverdelings en probeer om die struktuur van plaaslike bure in die laerdimensionele projeksie te behou. In eenvoudiger terme plaas t-SNE punte in (byvoorbeeld) 2D sodat soortgelyke punte (in die oorspronklike ruimte) naby mekaar beland en ongelyksoortige punte met 'n hoë waarskynlikheid ver van mekaar beland.
 
@@ -356,6 +367,7 @@ t-SNE is egter rekenaarmatig swaarder (ongeveer $O(n^2)$), en daarom kan steekpr
 </summary>
 
 Ons sal t-SNE gebruik om 'n datastel met veelvuldige kenmerke na 2D te reduseer. Ter illustrasie neem ons die vroeëre 4D-data (wat 3 natuurlike clusters van normale verkeer gehad het) en voeg ons 'n paar anomaliepunte by. Ons voer dan t-SNE uit en visualiseer (konseptueel) die resultate.
+
 ```python
 # 1 ─────────────────────────────────────────────────────────────────────
 #    Create synthetic 4-D dataset
@@ -385,10 +397,10 @@ data_4d = np.column_stack([base_data, packets, errors])  # (1500, 4)
 
 # Outlier / attack points
 outliers_4d = np.column_stack([
-rng.normal(250, 1, size=5),     # extreme duration
-rng.normal(1000, 1, size=5),    # moderate bytes
-rng.normal(5, 1, size=5),       # very low packets
-rng.normal(25, 1, size=5)       # high errors
+    rng.normal(250, 1, size=5),     # extreme duration
+    rng.normal(1000, 1, size=5),    # moderate bytes
+    rng.normal(5, 1, size=5),       # very low packets
+    rng.normal(25, 1, size=5)       # high errors
 ])
 
 data_viz = np.vstack([data_4d, outliers_4d])             # (1505, 4)
@@ -403,11 +415,11 @@ data_scaled = scaler.fit_transform(data_viz)
 #    Run t-SNE to project 4-D → 2-D
 # ──────────────────────────────────────────────────────────────────────
 tsne = TSNE(
-n_components=2,
-perplexity=30,
-learning_rate='auto',
-init='pca',
-random_state=0
+    n_components=2,
+    perplexity=30,
+    learning_rate='auto',
+    init='pca',
+    random_state=0
 )
 data_2d = tsne.fit_transform(data_scaled)
 print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
@@ -417,18 +429,18 @@ print("t-SNE output shape:", data_2d.shape)  # (1505, 2)
 # ──────────────────────────────────────────────────────────────────────
 plt.figure(figsize=(8, 6))
 plt.scatter(
-data_2d[:-5, 0], data_2d[:-5, 1],
-label="Normal traffic",
-alpha=0.6,
-s=10
+    data_2d[:-5, 0], data_2d[:-5, 1],
+    label="Normal traffic",
+    alpha=0.6,
+    s=10
 )
 plt.scatter(
-data_2d[-5:, 0], data_2d[-5:, 1],
-label="Outliers / attacks",
-alpha=0.9,
-s=40,
-marker="X",
-edgecolor='k'
+    data_2d[-5:, 0], data_2d[-5:, 1],
+    label="Outliers / attacks",
+    alpha=0.9,
+    s=40,
+    marker="X",
+    edgecolor='k'
 )
 
 plt.title("t-SNE Projection of Synthetic Network Traffic")
@@ -438,12 +450,13 @@ plt.legend()
 plt.tight_layout()
 plt.show()
 ```
-Hier het ons ons vorige 4D-normale datastel gekombineer met ’n handvol ekstreme uitskieters (die uitskieters het een kenmerk (“duration”) baie hoog gestel, ens., om ’n ongewone patroon te simuleer). Ons voer t-SNE uit met ’n tipiese perplexity van 30. Die uitvoer `data_2d` het die vorm (1505, 2). Ons sal nie werklik in hierdie teks plot nie, maar indien ons dit sou doen, sou ons verwag om moontlik drie digte clusters te sien wat met die 3 normale clusters ooreenstem, terwyl die 5 uitskieters as geïsoleerde punte ver van daardie clusters verskyn. In ’n interaktiewe workflow kon ons die punte volgens hul label kleur (normaal of watter cluster, teenoor anomaly) om hierdie struktuur te verifieer. Selfs sonder labels kan ’n analyst daardie 5 punte in leë ruimte op die 2D-plot opmerk en dit vlag. Dit wys hoe t-SNE ’n kragtige hulpmiddel vir visuele anomaly detection en cluster-inspeksie in kuberveiligheidsdata kan wees, as aanvulling tot die geoutomatiseerde algorithms hierbo.
+
+Hier het ons ons vorige 4D-normale datastel gekombineer met ’n handvol ekstreme uitskieters (die uitskieters het een kenmerk (“duration”) baie hoog gestel, ens., om ’n ongewone patroon te simuleer). Ons voer t-SNE uit met ’n tipiese perplexity van 30. Die uitvoer data_2d het die vorm (1505, 2). Ons sal nie werklik in hierdie teks plot nie, maar indien ons dit sou doen, sou ons verwag om moontlik drie digte clusters te sien wat met die 3 normale clusters ooreenstem, terwyl die 5 uitskieters as geïsoleerde punte ver van daardie clusters verskyn. In ’n interaktiewe workflow kon ons die punte volgens hul label kleur (normaal of watter cluster, teenoor anomaly) om hierdie struktuur te verifieer. Selfs sonder labels kan ’n analyst daardie 5 punte in leë ruimte op die 2D-plot opmerk en dit vlag. Dit wys hoe t-SNE ’n kragtige hulpmiddel vir visuele anomaly detection en cluster-inspeksie in kuberveiligheidsdata kan wees, as aanvulling tot die geoutomatiseerde algorithms hierbo.
 
 </details>
 
 
-### HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise)
+### <span class="translation-source-anchor" id="hdbscan-hierarchical-density-based-spatial-clustering-of-applications-with-noise"></span>HDBSCAN (Hiërargiese digtheidsgebaseerde ruimtelike groepering met ruis)
 
 **HDBSCAN** is ’n uitbreiding van DBSCAN wat die behoefte uitskakel om ’n enkele globale `eps`-waarde te kies, en wat clusters met **verskillende digthede** kan herwin deur ’n hiërargie van digtheidsverbinde komponente te bou en dit dan te kondenseer. In vergelyking met vanilla DBSCAN
 
@@ -455,7 +468,8 @@ Hier het ons ons vorige 4D-normale datastel gekombineer met ’n handvol ekstrem
 > *Gebruikgevalle in kuberveiligheid:* HDBSCAN is baie gewild in moderne threat-hunting pipelines – jy sal dit dikwels sien binne notebook-gebaseerde hunting playbooks wat saam met kommersiële XDR-suites gelewer word. Een praktiese resep is om HTTP-beaconing-verkeer tydens IR te cluster: user-agent, interval en URI-lengte vorm dikwels verskeie digte groepe van wettige software updaters, terwyl C2-beacons as klein clusters met lae digtheid of as suiwer noise oorbly.
 
 <details>
-<summary>Voorbeeld – Finding beaconing C2 channels</summary>
+<summary>Voorbeeld – Opsporing van C2-kanale wat gereeld seine uitstuur</summary>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -463,15 +477,15 @@ from sklearn.preprocessing import StandardScaler
 
 # df has features extracted from proxy logs
 features = [
-"avg_interval",      # seconds between requests
-"uri_length_mean",   # average URI length
-"user_agent_entropy" # Shannon entropy of UA string
+    "avg_interval",      # seconds between requests
+    "uri_length_mean",   # average URI length
+    "user_agent_entropy" # Shannon entropy of UA string
 ]
 X = StandardScaler().fit_transform(df[features])
 
 hdb = HDBSCAN(min_cluster_size=15,  # at least 15 similar beacons to be a group
-metric="euclidean",
-prediction_data=True)
+              metric="euclidean",
+              prediction_data=True)
 labels = hdb.fit_predict(X)
 
 df["cluster"] = labels
@@ -479,6 +493,7 @@ df["cluster"] = labels
 suspects = df[df["cluster"] == -1]
 print("Suspect beacon count:", len(suspects))
 ```
+
 </details>
 
 ---
@@ -502,22 +517,23 @@ Mitigations wat toenemend gebruik word:
 ### Moderne Open-Source Tooling (2024-2025)
 
 * **PyOD 2.x** (vrygestel Mei 2024) het *ECOD*, *COPOD* en GPU-versnelde *AutoFormer*-detectors bygevoeg. Dit bevat nou ’n `benchmark`-subcommand waarmee jy 30+ algorithms op jou dataset kan vergelyk met **een reël kode**:
-```bash
-pyod benchmark --input logs.csv --label attack --n_jobs 8
-```
+  ```bash
+  pyod benchmark --input logs.csv --label attack --n_jobs 8
+  ```
 * **Anomalib v1.5** (Feb 2025) fokus op vision, maar bevat ook ’n generiese **PatchCore**-implementering – nuttig vir screenshot-gebaseerde phishing page-detection.
 * **scikit-learn 1.5** (Nov 2024) stel uiteindelik `score_samples` vir *HDBSCAN* beskikbaar via die nuwe `cluster.HDBSCAN`-wrapper, sodat jy nie die eksterne contrib-package nodig het wanneer jy Python 3.12 gebruik nie.
 
 <details>
 <summary>Vinnige PyOD-voorbeeld – ECOD + Isolation Forest-ensemble</summary>
+
 ```python
 from pyod.models import ECOD, IForest
 from pyod.utils.data import generate_data, evaluate_print
 from pyod.utils.example import visualize
 
 X_train, y_train, X_test, y_test = generate_data(
-n_train=5000, n_test=1000, n_features=16,
-contamination=0.02, random_state=42)
+    n_train=5000, n_test=1000, n_features=16,
+    contamination=0.02, random_state=42)
 
 models = [ECOD(), IForest()]
 
@@ -526,13 +542,12 @@ anomaly_scores = sum(m.fit(X_train).decision_function(X_test) for m in models) /
 
 evaluate_print("Ensemble", y_test, anomaly_scores)
 ```
+
 </details>
 
 ## Verwysings
 
 - [1] [HDBSCAN – Hiërargiese digtheidsgebaseerde groepering](https://github.com/scikit-learn-contrib/hdbscan)
 - [2] Chen, X. *et al.* “Oor die kwesbaarheid van ongesuperviseerde anomalie-opsporing vir datavergiftiging.” *IEEE Symposium on Security and Privacy*, 2024.
-
-
 
 {{#include ../banners/hacktricks-training.md}}
