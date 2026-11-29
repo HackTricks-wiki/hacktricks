@@ -62,6 +62,8 @@ y = w1*x1 + w2*x2 + ... + wn*xn + b
 > [!TIP]
 > *Siber güvenlikte kullanım alanları:* Linear regression, temel security görevlerinde (genellikle classification kullanılır) daha az yaygındır, ancak sayısal sonuçları tahmin etmek için uygulanabilir. Örneğin, geçmiş verilere dayanarak **network traffic hacmini tahmin etmek** veya **bir zaman aralığındaki attack sayısını tahmin etmek** için linear regression kullanılabilir. Ayrıca belirli system metrikleri verildiğinde bir risk skorunu ya da bir attack'ın tespit edilmesine kadar beklenen süreyi tahmin edebilir. Uygulamada, intrusion veya malware tespiti için classification algorithms (logistic regression veya trees gibi) daha sık kullanılır; ancak linear regression bir temel oluşturur ve regression odaklı analizler için kullanışlıdır.
 
+<div><span class="translation-source-anchor" id="doğrusal-regresyonun-temel-özellikleri"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-linear-regression"></span>**Linear Regression'ın temel özellikleri:**
 
 -   **Problem türü:** Regression (sürekli değerleri tahmin etme). Çıktıya bir threshold uygulanmadığı sürece doğrudan classification için uygun değildir.
@@ -165,9 +167,13 @@ Where:
 > [!TIP]
 > *Siber güvenlikte kullanım alanları:* Birçok güvenlik sorunu temel olarak evet/hayır kararları olduğundan, lojistik regresyon yaygın olarak kullanılır. Örneğin bir intrusion detection system, bir network connection'ın özelliklerine dayanarak bu bağlantının bir saldırı olup olmadığına karar vermek için lojistik regresyon kullanabilir. Phishing detection işleminde lojistik regresyon, bir web sitesinin özelliklerini (URL uzunluğu, "@" sembolünün bulunması vb.) phishing olma olasılığına dönüştürebilir. Erken nesil spam filtrelerinde kullanılmıştır ve birçok classification görevi için hâlâ güçlü bir baseline olmaya devam etmektedir.
 
+<div><span class="translation-source-anchor" id="ikili-olmayan-sınıflandırma-için-logistic-regression"></span></div>
+
 #### <span class="translation-source-anchor" id="logistic-regression-for-non-binary-classification"></span>Binary olmayan classification için Lojistik Regresyon
 
 Lojistik regresyon binary classification için tasarlanmıştır, ancak **one-vs-rest** (OvR) veya **softmax regression** gibi teknikler kullanılarak multi-class problemleriyle çalışacak şekilde genişletilebilir. OvR'de her class için ayrı bir lojistik regresyon modeli eğitilir ve ilgili class positive class, diğer tüm class'lar ise karşılaştırma grubu olarak ele alınır. En yüksek tahmin edilen olasılığa sahip class, nihai tahmin olarak seçilir. Softmax regression, çıktı katmanına softmax function uygulayarak lojistik regresyonu birden fazla class'a geneller ve tüm class'lar üzerinde bir olasılık dağılımı üretir.
+
+<div><span class="translation-source-anchor" id="logistic-regressionın-temel-özellikleri"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Lojistik Regresyonun temel özellikleri:**
 
@@ -271,6 +277,8 @@ Bir ağaç şu şekilde görünebilir:
 
 > [!TIP]
 > *Siber güvenlikte kullanım alanları:* Decision trees, saldırıları tanımlamak için **kurallar** türetmek amacıyla intrusion detection systems içinde kullanılmıştır. Örneğin ID3/C4.5 tabanlı ilk IDS'ler, normal ve kötü amaçlı trafiği ayırt etmek için insanların okuyabileceği kurallar üretirdi. Ayrıca bir dosyanın özniteliklerine (dosya boyutu, section entropy, API çağrıları vb.) göre kötü amaçlı olup olmadığına karar vermek için malware analysis alanında da kullanılırlar. Decision trees'in açıklığı, şeffaflığın gerektiği durumlarda onları kullanışlı kılar -- bir analyst, detection logic'i doğrulamak için ağacı inceleyebilir.
+
+<div><span class="translation-source-anchor" id="karar-ağaçlarının-temel-özellikleri"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-decision-trees"></span>**Decision Trees'in temel özellikleri:**
 
@@ -685,6 +693,8 @@ Where:
 
 Bu örnekte görebileceğiniz gibi Naive Bayes classifier çok basit ve hızlıdır; ancak özelliklerin birbirinden bağımsız olduğunu varsayar. Gerçek dünya verilerinde bu durum her zaman geçerli değildir.
 
+
+<div><span class="translation-source-anchor" id="naive-bayes-sınıflandırıcı-türleri"></span></div>
 
 #### <span class="translation-source-anchor" id="types-of-naive-bayes-classifiers"></span>Naive Bayes Classifier Türleri
 
