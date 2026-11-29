@@ -1,20 +1,21 @@
-# Suricata & Iptables 速查表
+# <span class="translation-source-anchor" id="suricata--iptables-cheatsheet"></span>Suricata & Iptables 速查表
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 ## Iptables
 
-### 链
+### <span class="translation-source-anchor" id="chains"></span>链
 
-在 iptables 中，每个链都是按顺序排列的数据包匹配规则列表。默认的 `filter` 表包含内置的 `INPUT`、`FORWARD` 和 `OUTPUT` 链；根据内核配置和已加载的模块，可能还会有其他表，例如 `nat`。<sup>[[1]](#references)</sup>
+在 iptables 中，每条链都是按顺序排列的、用于匹配数据包的规则列表。默认的 `filter` 表包含内置的 `INPUT`、`FORWARD` 和 `OUTPUT` 链；根据内核配置和已加载的模块，也可能提供 `nat` 等其他表。<sup>[[1]](#references)</sup>
 
-- **Input Chain**：用于管理传入连接的行为。
-- **Forward Chain**：用于处理目标不是本地系统的传入连接。这通常适用于充当路由器的设备，因为接收到的数据需要被转发到其他目标。此链主要在系统参与路由、NAT 或类似活动时发挥作用。
-- **Output Chain**：专门用于管理传出连接。
+- **输入链**：用于管理传入连接的行为。
+- **转发链**：用于处理并非发往本地系统的传入连接。这常见于充当路由器的设备，因为接收到的数据需要转发到其他目的地。此链主要与系统参与路由、NAT 转换或类似活动的情况相关。
+- **输出链**：专门用于调节传出连接。
 
-这些链确保网络流量得到有序处理，从而可以指定详细规则来控制数据流入、经过和流出系统的过程。
+这些链确保网络流量得到有序处理，并允许指定详细规则来控制数据流入、经过和流出系统的方式。
 
-字符串匹配示例使用标准的 `string` match；除非提供 `--icase`，否则匹配区分大小写；`--algo` 用于选择 BM 或 KMP 搜索策略。<sup>[[2]](#references)</sup>
+字符串匹配示例使用标准的 `string` 匹配；除非提供 `--icase`，否则匹配区分大小写；`--algo` 用于选择 BM 或 KMP 搜索策略。<sup>[[2]](#references)</sup>
+
 ```bash
 # Delete all rules
 iptables -F
@@ -51,11 +52,13 @@ iptables-save > /etc/sysconfig/iptables
 ip6tables-save > /etc/sysconfig/ip6tables
 iptables-restore < /etc/sysconfig/iptables
 ```
+
 ## Suricata
 
-### 安装与配置
+### <span class="translation-source-anchor" id="install--config"></span>安装与配置
 
-下面的包管理命令因发行版和版本而异；官方安装指南介绍了 Ubuntu PPA、Debian backports、RPM packages 以及 systemd 服务管理。<sup>[[3]](#references)</sup>
+以下软件包命令因发行版和版本而异；官方安装指南介绍了 Ubuntu PPA、Debian backports、RPM 软件包和 systemd 服务管理。<sup>[[3]](#references)</sup>
+
 ```bash
 # Package installation details vary by distribution and release; see References.
 # Ubuntu
@@ -65,7 +68,7 @@ apt-get install suricata
 
 # Debian
 echo "deb http://http.debian.net/debian buster-backports main" > \
-/etc/apt/sources.list.d/backports.list
+    /etc/apt/sources.list.d/backports.list
 apt-get update
 apt-get install suricata -t buster-backports
 
@@ -81,7 +84,7 @@ suricata-update
 ## To use the dowloaded rules update the following line in /etc/suricata/suricata.yaml
 default-rule-path: /var/lib/suricata/rules
 rule-files:
-- suricata.rules
+  - suricata.rules
 
 # Run
 ## Add rules in /etc/suricata/rules/suricata.rules
@@ -99,8 +102,8 @@ suricata -T -c /etc/suricata/suricata.yaml -v
 ## Config drop to generate alerts
 ## Search for the following lines in /etc/suricata/suricata.yaml and remove comments:
 - drop:
-alerts: yes
-flows: all
+    alerts: yes
+    flows: all
 
 ## Forward all packages to the queue where suricata can act as IPS
 iptables -I INPUT -j NFQUEUE
@@ -118,72 +121,78 @@ Type=simple
 
 systemctl daemon-reload
 ```
-`suricata-update` sequence 遵循 Suricata 记录的工作流程，用于获取、列出、启用和加载规则源。<sup>[[4]](#references)</sup> 上面的 `suricatasc` 命令是一种有文档说明的非阻塞 Unix socket 规则重新加载方法。<sup>[[8]](#references)</sup> NFQUEUE 规则将本地输入/输出流量发送到 Suricata，而 `-q 0` 选择队列 0 进行 inline 处理。<sup>[[7]](#references)</sup>
 
-### 规则定义
+`suricata-update` 序列遵循 Suricata 文档中关于获取、列出、启用和加载规则源的工作流程。<sup>[[4]](#references)</sup> 上述 `suricatasc` 命令是一种有文档说明的非阻塞 Unix 套接字规则重载方法。<sup>[[8]](#references)</sup> NFQUEUE 规则将本地输入/输出流量发送到 Suricata，而 `-q 0` 则选择队列 0 进行内联处理。<sup>[[7]](#references)</sup>
 
-Suricata 规则/签名由三部分组成。<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="rules-definitions"></span>规则定义
 
-- **action** 指定签名匹配时发生的情况。
-- **header** 选择协议、IP 地址、端口和方向。
-- **rule options** 定义与匹配相关的具体细节。
+Suricata 规则/签名由三个部分组成。<sup>[[5]](#references)</sup>
+
+- **动作**指定签名匹配时会发生什么。
+- **头部**选择协议、IP 地址、端口和方向。
+- **规则选项**定义与匹配相关的具体细节。
+
 ```bash
 alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"HTTP GET Request Containing Rule in URI"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"rule"; fast_pattern; classtype:bad-unknown; sid:123; rev:1;)
 ```
-#### **有效操作包括**
 
-- alert - 生成 alert
+#### <span class="translation-source-anchor" id="valid-actions-are"></span>**有效操作包括**
+
+- alert - 生成警报
 - pass - 停止对数据包的进一步检查
-- **drop** - 丢弃数据包并生成 alert
-- **reject** - 向匹配数据包的发送方发送 RST/ICMP unreachable 错误。
-- rejectsrc - 与 _reject_ 相同
+- **drop** - 丢弃数据包并生成警报
+- **reject** - 向匹配数据包的发送方发送 RST/ICMP 不可达错误。
+- rejectsrc - 与仅使用 _reject_ 相同
 - rejectdst - 向匹配数据包的接收方发送 RST/ICMP 错误数据包。
 - rejectboth - 向通信双方发送 RST/ICMP 错误数据包。
 
-#### **Protocols**
+#### <span class="translation-source-anchor" id="protocols"></span>**协议**
 
-- tcp（用于 tcp-traffic）
+- tcp（用于 tcp 流量）
 - udp
 - icmp
-- ip（ip 代表“all”或“any”）
-- _layer7 protocols_：http、ftp、tls、smb、dns、ssh 及其他协议。<sup>[[5]](#references)</sup>
+- ip（ip 表示“全部”或“任意”）
+- _第 7 层协议_：http、ftp、tls、smb、dns、ssh 等。<sup>[[5]](#references)</sup>
 
-#### 源地址和目标地址
+#### <span class="translation-source-anchor" id="source-and-destination-addresses"></span>源地址和目标地址
 
-Suricata 支持 IP 范围、否定和分组地址列表。<sup>[[5]](#references)</sup>
+Suricata 支持 IP 范围、取反和分组地址列表。<sup>[[5]](#references)</sup>
 
-| Example                       | Meaning                                  |
-| ----------------------------- | ---------------------------------------- |
-| ! 1.1.1.1                     | 除 1.1.1.1 之外的所有 IP 地址             |
-| !\[1.1.1.1, 1.1.1.2]          | 除 1.1.1.1 和 1.1.1.2 之外的所有 IP 地址 |
-| $HOME_NET                     | yaml 中对 HOME_NET 的设置                |
-| \[$EXTERNAL\_NET, !$HOME_NET] | EXTERNAL_NET 而非 HOME_NET               |
-| \[10.0.0.0/24, !10.0.0.5]     | 10.0.0.0/24，但不包括 10.0.0.5           |
+| 示例                          | 含义                                         |
+| ----------------------------- | -------------------------------------------- |
+| ! 1.1.1.1                     | 除 1.1.1.1 以外的所有 IP 地址                |
+| !\[1.1.1.1, 1.1.1.2]          | 除 1.1.1.1 和 1.1.1.2 以外的所有 IP 地址     |
+| $HOME_NET                     | 你在 yaml 中设置的 HOME_NET                  |
+| \[$EXTERNAL\_NET, !$HOME_NET] | EXTERNAL_NET，但不包括 HOME_NET              |
+| \[10.0.0.0/24, !10.0.0.5]     | 10.0.0.0/24，但不包括 10.0.0.5               |
 
-#### 源端口和目标端口
+#### <span class="translation-source-anchor" id="source-and-destination-ports"></span>源端口和目标端口
 
-Suricata 支持端口范围、否定和端口列表。<sup>[[5]](#references)</sup>
+Suricata 支持端口范围、取反和端口列表。<sup>[[5]](#references)</sup>
 
-| Example         | Meaning                                  |
+| 示例            | 含义                                     |
 | --------------- | ---------------------------------------- |
 | any             | 任意地址                                 |
 | \[80, 81, 82]   | 端口 80、81 和 82                        |
 | \[80: 82]       | 从 80 到 82 的范围                       |
 | \[1024: ]       | 从 1024 到最高端口号                     |
-| !80             | 除 80 之外的所有端口                    |
+| !80             | 除 80 以外的所有端口                     |
 | \[80:100,!99]   | 从 80 到 100 的范围，但不包括 99         |
 | \[1:80,!\[2,4]] | 从 1 到 80 的范围，但不包括端口 2 和 4   |
 
-#### 方向
+#### <span class="translation-source-anchor" id="direction"></span>方向
 
 Suricata 规则可以指定要评估的通信方向。<sup>[[5]](#references)</sup>
+
 ```
 source -> destination
 source <> destination  (both directions)
 ```
-#### 关键词
 
-下面的示例使用 Suricata 的规则关键字，包括 metadata、IP、ICMP、payload 和应用层选项；官方规则文档对这些类别及其语法进行了分类说明。<sup>[[6]](#references)[[9]](#references)</sup>
+#### <span class="translation-source-anchor" id="keywords"></span>关键字
+
+以下示例使用 Suricata 的规则关键字，包括元数据、IP、ICMP、有效负载和应用层选项；官方规则文档对这些类别及其语法进行了分类说明。<sup>[[6]](#references)[[9]](#references)</sup>
+
 ```bash
 # Meta Keywords
 msg: "description"; #Set a description to the rule
@@ -225,6 +234,7 @@ drop tcp any any -> any any (msg:"regex"; pcre:"/CTF\{[\w]{3}/i"; sid:10001;)
 ## Drop by port
 drop tcp any any -> any 8000 (msg:"8000 port"; sid:1000;)
 ```
+
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [iptables(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/iptables.8.html)
@@ -232,7 +242,7 @@ drop tcp any any -> any 8000 (msg:"8000 port"; sid:1000;)
 - [3] [3. 安装 — Suricata 7.0.14 文档](https://docs.suricata.io/en/suricata-7.0.14/install.html)
 - [4] [9.1. 使用 Suricata-Update 管理规则 — Suricata 8.0.1 文档](https://docs.suricata.io/en/suricata-8.0.1/rule-management/suricata-update.html)
 - [5] [8.1. 规则格式 — Suricata 8.0.3 文档](https://docs.suricata.io/en/suricata-8.0.3/rules/intro.html)
-- [6] [8.7. Payload 关键字 — Suricata 8.0.3 文档](https://docs.suricata.io/en/suricata-8.0.3/rules/payload-keywords.html)
+- [6] [8.7. 载荷关键字 — Suricata 8.0.3 文档](https://docs.suricata.io/en/suricata-8.0.3/rules/payload-keywords.html)
 - [7] [15. 为 Linux 设置 IPS/inline — Suricata 7.0.15 文档](https://docs.suricata.io/en/suricata-7.0.15/setting-up-ipsinline-for-linux.html)
 - [8] [9.3. 规则重新加载 — Suricata 7.0.14 文档](https://docs.suricata.io/en/suricata-7.0.14/rule-management/rule-reload.html)
 - [9] [8. Suricata 规则 — Suricata 8.0.3 文档](https://docs.suricata.io/en/suricata-8.0.3/rules/index.html)
