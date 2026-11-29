@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 Якщо `systemextensionsctl list` показує сенсор як **`[activated enabled]`**, це зазвичай найшвидший індикатор того, що extension справді активний. У **macOS 15 Sequoia і новіших версіях** MDM також може позначити певні security extensions як **non-removable from the UI**, тож припущення, що його можна «вимкнути в System Settings», більше не є безпечним. Детальніше про внутрішній механізм див. у [macOS System Extensions](mac-os-architecture/macos-system-extensions.md).
