@@ -70,7 +70,7 @@ MyVehicle *newVehicle = [MyVehicle new];
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
-### Setter & Getter
+### <span class="translation-source-anchor" id="setter--getter"></span>属性的设置与读取方法
 
 要**设置**和**获取**属性，可以使用 **dot notation**，也可以像**调用方法**一样：
 ```objectivec
