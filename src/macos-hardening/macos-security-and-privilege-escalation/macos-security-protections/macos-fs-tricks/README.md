@@ -460,4 +460,5 @@ Hierdie funksie is veral nuttig om sekere soorte sekuriteitskwesbaarhede, soos *
 - [5] [The Eclectic Light Company - Watter lêerstelsels en wolkdienste bewaar uitgebreide eienskappe?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - ’n Nuwe Era van macOS-sandbox-ontsnappings](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Onthulling van Apple-kwesbaarhede: Die ouditverhaal van diskarbitrationd en storagekitd, Deel 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

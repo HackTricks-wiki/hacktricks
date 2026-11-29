@@ -297,4 +297,5 @@ Additional idees:
 - [8] [SpecterOps – Dokumentasie vir die Rubeus kerberoast-opdrag](https://docs.specterops.io/ghostpack-docs/Rubeus-mdx/commands/roasting/kerberoast)
 - [9] [HTB: Delegate — SYSVOL creds → Targeted Kerberoast → Unconstrained Delegation → DCSync na DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [10] [Semperis – Nuwe aanvalspaaie? AS-versoekte dienskaartjies (Charlie Clark, Sept 2022)](https://www.semperis.com/blog/new-attack-paths-as-requested-sts/)
+
 {{#include ../../banners/hacktricks-training.md}}

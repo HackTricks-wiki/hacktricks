@@ -272,5 +272,6 @@ Notas
 - [9] [Dark Elevator: Plaaslike regte-eskalasie via die Windows Install-diens (calif.io)](https://blog.calif.io/p/dark-elevator-windows-install-service)
 - [10] [CLSCTX-opsomming (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/wtypesbase/ne-wtypesbase-clsctx)
 - [11] [CoCreateInstance-funksie (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance)
+
 {{#include ../../banners/hacktricks-training.md}}
 

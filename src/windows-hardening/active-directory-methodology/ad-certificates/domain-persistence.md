@@ -148,4 +148,5 @@ As domeinbeheerders in **Full Enforcement** is, voeg `-sid <victim SID>` by (of 
 - [3] [SpecterOps – Certify 2.0 (geïntegreerde forge met SID-ondersteuning)](https://specterops.io/blog/2025/08/11/certify-2-0/)
 - [4] [Oorsig van ESC14-hernuwingmisbruik](https://www.adcs-security.com/attacks/esc14)
 - [5] [SpecterOps – Certified Pre-Owned: Misbruik van Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+
 {{#include ../../../banners/hacktricks-training.md}}

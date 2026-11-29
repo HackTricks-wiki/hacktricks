@@ -105,4 +105,5 @@ Gebruik hierdie herhaalbare bloudrukke om simulasies te ontwerp wat direk met AA
 
 - [1] [AADAPT(TM)-kubervoorbedreigingsraamwerk vir digitale bates (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Die MITRE AADAPT-raamwerk as ’n rooi-spanpadkaart (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

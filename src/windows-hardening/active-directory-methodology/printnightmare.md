@@ -150,4 +150,5 @@ As jy **verifikasie wil afdwing** via die spooler in plaas daarvan om ’n drywe
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – ’n Praktiese gids tot PrintNightmare in 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare is nog nie verby nie](https://itm4n.github.io/printnightmare-not-over/)
+
 {{#include ../../banners/hacktricks-training.md}}

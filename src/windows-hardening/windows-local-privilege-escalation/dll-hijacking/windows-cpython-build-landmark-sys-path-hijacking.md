@@ -90,4 +90,5 @@ Die stroomopwaartse regstelling verwyder die `VPATH\Modules\Setup.local`-terugva
 - [2] [CPython issue #151544 - Soekpaaie binne die bronboom kan geaktiveer word sonder om die installasiegids te wysig](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - Verwyder die `VPATH/Modules/Setup.local`-terugval](https://github.com/python/cpython/pull/151545)
 - [4] [Python documentation - `site`-padkonfigurasielêers](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

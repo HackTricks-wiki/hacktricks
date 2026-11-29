@@ -136,4 +136,5 @@ T
 - [1] [OBTS v6.0: "Ontmystifisering (en omseiling) van macOS se agtergrondtaakbestuur" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Nuwe (Developer)-nutsding: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
 - [3] [Bestuur aanmelditems en agtergrondtake op Mac - Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

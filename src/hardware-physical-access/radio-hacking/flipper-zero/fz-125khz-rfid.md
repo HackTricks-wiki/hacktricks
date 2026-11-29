@@ -48,4 +48,5 @@ Nadat ’n tag gelees is of sy ID handmatig ingevoer is, kan Flipper Zero die ge
 ## References
 
 - [1] [Flipper Zero: ’n Diepduik in RFID-protokolle](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

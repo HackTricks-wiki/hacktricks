@@ -785,5 +785,6 @@ Nog ’n verdagte primitief is **native-code preloading**. ’n Skill wat `LD_PR
 - [49] [LiteLLM v1.84.0-vrystellingsnotas](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [JSON-verwysing vir Development Containers — lewensiklusopdragte](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit — voorbeelde van outomatiese uitvoering in bewaarplekke en omgewings](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 

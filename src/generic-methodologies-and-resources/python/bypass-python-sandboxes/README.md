@@ -1265,4 +1265,5 @@ sal omseil word
 - [17] [Breek die AWS MCP Python-sandbox](https://xplo1t-sec.github.io/posts/breaking-the-aws-mcp-python-sandbox/)
 - [18] [PEP 634 - Strukturele patroonpassing: Spesifikasie](https://peps.python.org/pep-0634/#class-patterns)
 - [19] [Python-dokumentasie - Ingeboude funksies: `eval()` en `str()`](https://docs.python.org/3/library/functions.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

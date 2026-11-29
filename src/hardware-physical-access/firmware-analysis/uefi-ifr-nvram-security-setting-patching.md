@@ -80,4 +80,5 @@ Moenie die firmware-kieslys as validering vertrou nie. Kontroleer **System Infor
 - [7] [UEFITool - UEFI-firmwarebeeldkyker en -ontleder](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - Onttrek UEFI IFR na mensleesbare teks](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [flashrom-handleiding - programmeerders en lees-/skryfbewerkings](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

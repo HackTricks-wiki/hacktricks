@@ -97,4 +97,5 @@ Die CLI definieer die volgende opsies en uitvoerlêername:<sup>[[2]](#references
 - [5] [Skyfkas](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Discord as ’n C2 en die gekaste bewyse wat agtergebly het](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Discord Webhooks – Voer webhook uit](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

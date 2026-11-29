@@ -265,4 +265,5 @@ U-Boot kan onderbreking deaktiveer, ’n verskafferspesifieke sleutelkombinasie 
 - [6] [Rigol MSO5000-programmeringsgids](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — Konfigurasie van die backend](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — Herhaling van hardewarehacking, Deel 2](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

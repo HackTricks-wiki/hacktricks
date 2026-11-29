@@ -65,4 +65,5 @@ Die aanvaller het die signed package daarna in `D:\DEV\MSIs` geplaas en gewag da
 - [1] [Hack The Box - Ethereal: Skep van ’n kwaadwillige msi en verkryging van root - 0xRick's Blog](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [’n Kort inleiding: Skep ’n MSI-installeerder met WiX - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))
 - [3] [Microsoft Learn — Custom actions met deferred execution (`Impersonate`)](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-in-script-execution-options)
+
 {{#include ../../banners/hacktricks-training.md}}

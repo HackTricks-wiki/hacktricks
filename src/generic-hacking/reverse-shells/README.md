@@ -47,4 +47,5 @@ Verskeie web- en opdragreëlhulpmiddels kan bind- en reverse-shell-payloads vir 
 - [8] [Reverse Shell Generator](https://weibell.github.io/reverse-shell-generator/)
 - [9] [revshellgen - Reverse-shell-opwekker geskryf in Python 3](https://github.com/t0thkr1s/revshellgen)
 - [10] [rsg (ReverShellGenerator) - Gereedskap om verskillende maniere te genereer om ’n reverse shell te skep](https://github.com/mthbernardes/rsg)
+
 {{#include ../../banners/hacktricks-training.md}}

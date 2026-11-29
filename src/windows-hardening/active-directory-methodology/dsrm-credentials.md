@@ -37,4 +37,5 @@ ls \\dc-host-name\C$
 - [2] [ADSecurity: Listige Active Directory-volharding #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)
 - [3] [ADSecurity: Listige Active Directory-volharding #13 — DSRM-volharding v2](https://adsecurity.org/?p=1785)
 - [4] [Microsoft: Gebeurtenis 4657 — 'n Registerwaarde is gewysig](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
+
 {{#include ../../banners/hacktricks-training.md}}

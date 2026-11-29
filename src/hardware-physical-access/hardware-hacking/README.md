@@ -58,4 +58,5 @@ Die koppelvlak gebruik die tweerigting-**SWDIO** vir data en **SWCLK** vir die k
 - [3] [JTAGenum — Arduino JTAG-penenumerasie](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Ontfoutingskoppelvlakke met min penne vir stelsels met veelvuldige toestelle](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Voetspore vir ontfoutings- en programmeringskabels](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

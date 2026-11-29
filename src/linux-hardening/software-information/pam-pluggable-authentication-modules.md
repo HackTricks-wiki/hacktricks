@@ -232,4 +232,5 @@ Onlangse beriggewing in 2025 oor die **Plague** Linux-backdoor het gewys hoe die
 - [17] [pam_ldap(5) - Debian-manblaaie](https://manpages.debian.org/testing/libpam-ldap/pam_ldap.5.en.html)
 - [18] [pam_sm_setcred(3) - Linux-PAM-handleiding](https://man7.org/linux/man-pages/man3/pam_sm_setcred.3.html)
 - [19] [Veranderinge/Maak Authselect verpligtend - Fedora Project Wiki](https://fedoraproject.org/wiki/Changes/Make_Authselect_Mandatory)
+
 {{#include ../../banners/hacktricks-training.md}}

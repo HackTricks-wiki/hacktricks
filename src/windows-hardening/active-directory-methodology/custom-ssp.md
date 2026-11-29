@@ -46,4 +46,5 @@ Waar dit versoenbaar is, aktiveer bykomende LSA-beskerming en ondersoek ongeteke
 - [3] [Mimikatz-bewaarplek - `mimilib`](https://github.com/gentilkiwi/mimikatz/tree/master/mimilib)
 - [4] [Microsoft Learn - Sekuriteitsgebeurtenis 4657](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4657)
 - [5] [Microsoft Learn - Konfigureer bykomende LSA-beskerming](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+
 {{#include ../../banners/hacktricks-training.md}}

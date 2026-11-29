@@ -38,4 +38,5 @@ Jy behoort dit met **IDA** of **Radare** oop te maak om dit **in diepte** te ins
 - [2] [Volatility-gebruik](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Minidump-lêers](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Gebruik dump-lêers in die Visual Studio-debugger](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

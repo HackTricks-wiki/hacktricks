@@ -135,4 +135,5 @@ Vir A2A-agentkaarte, taakvloeie en hul aanvalsoppervlak, raadpleeg [A2A Protocol
 - [7] [Jev as ’n beoordelaar: Hoe vervalste beleid Jev stuur](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Manipulasie sonder toestemmings: Kan ons groot multimodale model-aangedrewe GUI-agente vertrou?](https://arxiv.org/html/2601.12349v1)
 - [9] [Wanneer ’n AI-assistent deel word van die Hacker se aanvalsketting | Sekuriteitsontleding van Doubao Phone](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

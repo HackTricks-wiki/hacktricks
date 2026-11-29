@@ -145,4 +145,5 @@ Hierdie bewerkings verander proses- en kerneltoestand. ’n Omval, ’n verouder
 
 - [1] [KernelFlirt-bewaarplek en hoofdokumentasie](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt-konsoleverwysing](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

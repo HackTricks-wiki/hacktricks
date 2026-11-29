@@ -99,4 +99,5 @@ Die sterkste sein is teenstrydigheid tussen lae, nie een lêernaam of hash nie. 
 - [8] [LocalStranger-PE-mapping](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [LocalStranger-kernel- en syscall-konteks](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [LocalStranger-virtual-memory-IOCTL-wrappers](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -994,4 +994,5 @@ Die neural-network-benaderings wat op die [deep-learning-bladsy](AI-Deep-Learnin
 - [11] [GBDT Demystified: How LightGBM, XGBoost en CatBoost Work - Medium](https://medium.com/@rupalipatelkvc/gbdt-demystified-how-lightgbm-xgboost-and-catboost-work-9479b7262644)
 - [12] [Ensemble Learning: Verbetering van modelwerkverrigting deur sterkpunte te kombineer - Medium](https://medium.com/@sarahzouinina/ensemble-learning-boosting-model-performance-by-combining-strengths-02e56165b901)
 - [13] [How Deep Learning Enhances Intrusion Detection Systems](https://cybersecurity-magazine.com/how-deep-learning-enhances-intrusion-detection-systems/)
+
 {{#include ../banners/hacktricks-training.md}}

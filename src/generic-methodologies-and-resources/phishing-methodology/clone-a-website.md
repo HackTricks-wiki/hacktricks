@@ -35,4 +35,5 @@ Die Social-Engineer Toolkit (SET)-repository identifiseer SET as 'n open-source 
 - [2] [Python `http.server`-dokumentasie](https://docs.python.org/3/library/http.server.html)
 - [3] [goclone-bewaarplek](https://github.com/imthaghost/goclone)
 - [4] [Social-Engineer Toolkit-bewaarplek](https://github.com/trustedsec/social-engineer-toolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

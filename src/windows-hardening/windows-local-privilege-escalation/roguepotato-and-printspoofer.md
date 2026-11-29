@@ -250,4 +250,5 @@ Omdat dit ekstra binaries saamlewer, moet jy meer AV/EDR-waarskuwings verwag; ge
 - [13] [BeichenDream/PrintNotifyPotato](https://github.com/BeichenDream/PrintNotifyPotato)
 - [14] [Check Point Research – Binne Ink Dragon: Onthulling van die relay-netwerk en die innerlike werking van ’n geheimsinnige offensiewe operasie](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
 - [15] [DeadPotato – GodPotato-herwerking met ingeboude post-ex-modules](https://github.com/lypd0/DeadPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -140,4 +140,5 @@ Firmware 1.0 (September 2024) het die biblioteek vir universele afstandbeheerder
 - [3] [aIR-Jumper: Covert Air-Gap Exfiltration/Infiltration via Security Cameras & Infrared (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Flipper Zero-blog - Firmware 1.0 vrygestel](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - gebruik- en protokoldokumentasie](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -106,4 +106,5 @@ Onlangse CTFs en pyjail-navorsing toon betroubare read chains wat slegs met attr
 - [3] [CTFtime.org / idekCTF 2022 / task manager / Writeup](https://ctftime.org/writeup/36082)
 - [4] [Tweedle Dum & Dee – FCSC 2023 writeup](https://vozec.fr/writeups/tweedle-dum-dee/)
 - [5] [Django-Unicorn class pollution vulnerability, wat tot RCE, XSS, DoS en authentication bypass lei (GHSA-g9wf-5777-gq43)](https://github.com/adamghill/django-unicorn/security/advisories/GHSA-g9wf-5777-gq43)
+
 {{#include ../../banners/hacktricks-training.md}}

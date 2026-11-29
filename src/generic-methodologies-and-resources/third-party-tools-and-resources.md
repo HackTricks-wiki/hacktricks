@@ -123,4 +123,5 @@ Firmware-emulasie: FIRMADYNE (https://github.com/firmadyne/firmadyne/) is ’n p
 ## References
 
 - [1] [OWASP-gids vir websekuriteitstoetsing](https://owasp.org/www-project-web-security-testing-guide/)
+
 {{#include ../banners/hacktricks-training.md}}

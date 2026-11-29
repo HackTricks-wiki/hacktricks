@@ -718,4 +718,5 @@ Verdedigingswenke:
 - [12] [Liefde? Eintlik: Vals datingtoepassing gebruik as lokmiddel in geteikende spioenwareveldtog in Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoC’s en monsters](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection blootgelê: Hoe Discover-Tech geteikende advertensies in ’n kanaal vir spioenware vir huur met geen klik omgeskep het](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -66,4 +66,5 @@ Onderskei die lae wanneer jy ’n bevinding triage:<sup>[[3]](#references)</sup>
 - [2] [Herstel `String.Pos.Raw.extract`-model/looptyd-wanaanpassing - Lean-PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Lean-taalverwysing: Validering van ’n Lean-bewys](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [’n “Bewys” van Fermat se laaste stelling wat in die kantlyn pas](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

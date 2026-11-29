@@ -159,4 +159,5 @@ Wat hier interessant is:
 
 - [1] [Kubernetes Pod-sekuriteitstandaarde](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker-sekuriteitsadvies: Veelvuldige kwesbaarhede in runc, BuildKit en Moby](https://docs.docker.com/security/security-announcements/)
+
 {{#include ../../../banners/hacktricks-training.md}}

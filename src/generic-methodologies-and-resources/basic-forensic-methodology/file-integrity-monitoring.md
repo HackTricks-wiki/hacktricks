@@ -129,4 +129,5 @@ Container FIM mis dikwels die werklike skryfpad. Met Docker `overlay2` kombineer
 - [9] [Gevorderde Wazuh FIM-instellings](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [io_uring Rootkit omseil Linux-sekuriteitsnutsgoed (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Lêernaamtoegang: dekking van sinchrone, asinchrone, gekarteerde en truncasie-paaie (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

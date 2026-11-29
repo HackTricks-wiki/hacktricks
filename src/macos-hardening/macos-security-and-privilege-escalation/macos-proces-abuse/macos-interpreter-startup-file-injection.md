@@ -182,4 +182,5 @@ Anders as die meeste lêergebaseerde tegnieke, benodig die `-eval`-payload geen 
 - [10] [Ruby-dokumentasie - Ruby-opdragreëlopsies](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [`erl`-opdrag en omgewingsveranderlikes](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Elixir-releases en VM-omgewingsopsies](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

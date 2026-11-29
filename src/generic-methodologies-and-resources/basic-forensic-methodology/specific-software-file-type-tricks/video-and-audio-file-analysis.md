@@ -15,4 +15,5 @@ Hierdie verskeidenheid tools beklemtoon die veelsydigheid wat in CTF-uitdagings 
 ## References
 
 - [1] [Video- en oudiolêer-analise – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
+
 {{#include ../../../banners/hacktricks-training.md}}

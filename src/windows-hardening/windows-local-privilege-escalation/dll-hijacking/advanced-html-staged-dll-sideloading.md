@@ -126,4 +126,5 @@ Omdat Rclone wyd vir wettige rugsteunwerkvloeie gebruik word, moet verdedigers o
 - [5] [Hive Ransomware gebruik nuwe IPfuscation-tegniek om opsporing te vermy](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [Moontlike sideloading van stelsel-DLL’s vanaf nie-stelselliggings](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [Geur e-posbedreigings met versteekte tekssouting](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -253,4 +253,5 @@ Vir beperkings op meer as een hop nadat jy ’n eerste WinRM-sessie verkry het, 
 - [1] [Microsoft: JEA-sekuriteitsoorwegings](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp LEESMY](https://github.com/jborean93/pypsrp)
 - [3] [Microsoft: Fout `0x80090322` wanneer PowerShell via WinRM aan ’n afgeleë bediener koppel](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 {{#include ../../banners/hacktricks-training.md}}

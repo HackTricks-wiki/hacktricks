@@ -204,4 +204,5 @@ Jy kan **dieselfde tegniek as in die AM-voorbeeld** gebruik om die bisse te kry 
 ## References
 
 - [1] [SigDigger - Gratis digitale seinontleder vir GNU/Linux en macOS](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -160,4 +160,5 @@ Vir 'n toetsopdrag wat begin by 'n bereikbare afgeleë MCP-eindpunt, gebruik die
 - [5] [OpenAI Codex CLI-kwesbaarheid: Opdrag-inspuiting](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Wat die Miasma-veldtog onthul oor die nuwe bedreigingsmodel vir die voorsieningsketting en die ondergrondse mark vir ontwikkelaargeloofsbriewe](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: kwaadwillige npm-pakkette, LLM- en MCP-onderskepping](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

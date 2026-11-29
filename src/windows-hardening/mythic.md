@@ -335,4 +335,5 @@ Wanneer dit op Linux of macOS gebruik word, het dit ’n paar interessante opdra
 - [6] [Transformeer Red Team-bewerkings met Mythic se versteekte juwele: Blaaierskripte](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: Multi_Trojan_Mythic YARA-reëls](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Van fork tot framework: Wat die wysiging van Apollo ons oor agentinval geleer het](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+
 {{#include ../banners/hacktricks-training.md}}

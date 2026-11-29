@@ -510,4 +510,5 @@ Loki is ontwerp om Electron-toepassings te backdoor deur die toepassings se Java
 - [8] [HackerOne-verslag #1274695 - Electron-ontfouting misbruik om arbitrêre lêers af te laai](https://hackerone.com/reports/1274695)
 - [9] [Hande in die koekiepot: Koekies aflaai met Chromium se Remote Debugger-poort - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Ontfouting van foute met die aflaai van koekies met Chromium se Remote Debugger - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

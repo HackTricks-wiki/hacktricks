@@ -284,4 +284,5 @@ Pas parameterisering (boek-ASIN, bladsyvenster, viewport) aan om by die leser se
 - [4] [scikit-image – Strukturele ooreenkomsindeks (SSIM)](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity)
 - [5] [SVG 1.1 – Fill-eienskappe](https://www.w3.org/TR/SVG11/painting.html#FillRuleProperty)
 - [6] [resvg – SVG-renderingsbiblioteek](https://github.com/linebender/resvg)
+
 {{#include ../../../banners/hacktricks-training.md}}

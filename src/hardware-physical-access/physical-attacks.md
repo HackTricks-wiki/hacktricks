@@ -261,4 +261,5 @@ Na die tiende siklus stel die EC ’n vlag wat die BIOS opdrag gee om NVRAM by d
 - [22] [NFC-na-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Verander ’n Android-foon met root-toegang in ’n NFC-outentiseerder en outomatiseringsinstrument vir jou rekenaar](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

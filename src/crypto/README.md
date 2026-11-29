@@ -68,4 +68,5 @@ SageMath is dikwels nuttig vir algebraïese, rooster-, RSA- en elliptiesekromme-
 
 - [1] [PyCryptodome-dokumentasie - Installasie](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath-dokumentasie - Installasiegids](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

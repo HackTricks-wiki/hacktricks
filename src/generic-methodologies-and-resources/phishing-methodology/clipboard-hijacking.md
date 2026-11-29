@@ -306,4 +306,5 @@ Onlangse Red Canary-telemetrie toon dat die bestendige aanwyser **nie een spesif
 - [6] [Red Canary – Intelligensie-insigte: Februarie 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – Intelligensie-insigte: Junie 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – Van sterre tot opstemme: vals reputasie wat ’n kripto-knipbordkaper aandryf](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

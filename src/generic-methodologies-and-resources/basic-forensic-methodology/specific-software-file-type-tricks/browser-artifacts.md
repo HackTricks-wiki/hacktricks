@@ -166,4 +166,5 @@ Hierdie paaie en opdragte is noodsaaklik om toegang te verkry tot die blaaidata 
 - [1] [Forensiese ondersoek van webblaaiers: 'n Gids tot forensiese ontleding van webblaaiers](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS-insidentreaksie | Deel 3: Stelselmanipulasie](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [OS X-insidentreaksie: Skriptering en ontleding deur Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

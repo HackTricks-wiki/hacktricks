@@ -52,4 +52,5 @@ Afsonderlik het [CVE-2024-21626](https://github.com/opencontainers/runc/security
 - [1] [runc: CLI-nutsding om containers te skep en uit te voer](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI Runtime Specification: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)
 - [3] [Gedeelde subtrees](https://docs.kernel.org/filesystems/sharedsubtree.html)
+
 {{#include ../../banners/hacktricks-training.md}}

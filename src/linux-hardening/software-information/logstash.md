@@ -195,4 +195,5 @@ Dit is veral nuttig wanneer plaaslike lêers leesalleen is, maar Logstash reeds 
 - [16] [Elasticsearch API: Skep of werk 'n Logstash-pyplyn by](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash API: Kry instellings vir pyplyne](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash API: Kry statistieke vir pyplyne](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

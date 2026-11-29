@@ -51,4 +51,5 @@ Vir TLS-dekripsie op die toepassingslaag nadat Wi-Fi-verkeer herwin is, sien [Wi
 - [3] [Wireshark User's Guide: Bou van vertoonfilteruitdrukkings](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
 - [4] [Wireshark Display Filter Reference: IEEE 802.11-draadlose LAN](https://www.wireshark.org/docs/dfref/w/wlan.html)
 - [5] [Wireshark User's Guide: IEEE 802.11 WLAN-dekripsiesleutels](https://www.wireshark.org/docs/wsug_html_chunked/Ch80211Keys.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

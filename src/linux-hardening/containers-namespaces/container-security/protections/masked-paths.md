@@ -126,4 +126,5 @@ Gemaskerde paaie is gewoonlik by verstek teenwoordig. Die grootste operasionele 
 - [4] [runc-advies: wedlooptoestand in die mount-bron van gemaskerde paaie](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [5] [findmnt(8)-handleiding](https://man7.org/linux/man-pages/man8/findmnt.8.html)
 - [6] [keyrings(7)-handleiding](https://man7.org/linux/man-pages/man7/keyrings.7.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

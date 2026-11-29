@@ -61,4 +61,5 @@ Hierdie benadering vermy direkte lêeraflaaie en benut bekende UI-elemente om ge
 
 - [1] [Van Vertroue tot Bedreiging: Gekaapte Discord-uitnodigings wat vir meerfase-wanwareaflewering gebruik word](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Pasgemaakte uitnodigingskakel – Discord Support](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)
+
 {{#include ../../banners/hacktricks-training.md}}

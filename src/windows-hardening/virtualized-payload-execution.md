@@ -99,4 +99,5 @@ Vir ontleding van VMProtect 3.x-packing, sien [geëmuleerde uitpak en invoerhers
 - [2] [Fox-IT: Red teaming in die era van EDR — ontduiking deur malware-virtualisering](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian: Centurion — Bring jou eie uitvoeringsomgewing](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian - Betree die WasmForge: Sliver na WebAssembly saamstel](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

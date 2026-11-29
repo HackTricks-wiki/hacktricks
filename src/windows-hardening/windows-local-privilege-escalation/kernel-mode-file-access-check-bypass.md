@@ -112,4 +112,5 @@ Pas hierdie reëls toe vir driver-kode:<sup>[[3]](#references)[[4]](#references)
 - [3] [Exodus Intelligence - Van Virtual Share tot Physical Shell: Benutting van Windows se inkonsekwente toegangsbeheer vir LPE](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - Objekhandvatsels](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - CreateProcessAsUserW-funksie](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

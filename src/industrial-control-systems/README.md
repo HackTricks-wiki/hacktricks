@@ -54,4 +54,5 @@ Dit hou ’n gevaar vir die fisiese proses in en is nie ’n veilige bewys-van-k
 - [2] [Synacktiv - Omseiling van verifikasie in Danfoss System-Managers SM800 en SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
 - [3] [Claroty Team82 - Vries die beheerder, ontdooi die kos](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
 - [4] [Pen Test Partners - Jy het nie ’n nasiestaat nodig om ’n yskas warm te maak nie](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
+
 {{#include ../banners/hacktricks-training.md}}

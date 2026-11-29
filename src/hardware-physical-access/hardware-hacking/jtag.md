@@ -185,4 +185,5 @@ Jy benodig die toestel se BSDL om die bitvolgorde van die boundary register te k
 - [4] [VoidStar Security — JTAG Hacking met ’n Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — GPIO JTAG-enumerasie](https://github.com/gremwell/go-jtagenum)
 - [6] [OpenOCD-gebruikersgids — Debug-adapterkonfigurasie](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

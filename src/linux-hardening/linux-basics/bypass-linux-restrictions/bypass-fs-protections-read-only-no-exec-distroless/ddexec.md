@@ -92,4 +92,5 @@ Blokkeer dit, EDR's.
 
 - [1] [DDexec: ’n Tegniek om binêre lêers lêerloos en ongemerk op Linux uit te voer](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Linux-handleidingbladsy](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -434,4 +434,5 @@ Een taak in die agtergrond, een gestopte taak en die laaste opdrag het nie korre
 - [9] [Vim-dokumentasie - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath en outomatiese laai van PowerShell-modules](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [.NET-ontfouting- en profilering-konfigurasie-instellings (`CORECLR_`/`DOTNET_`/`COR_`-profielveranderlikes)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

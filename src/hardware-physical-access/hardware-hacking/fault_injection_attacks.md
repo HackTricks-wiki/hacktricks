@@ -10,4 +10,5 @@ Algemene tegnieke manipuleer die toevoerspanning of clock, spuit elektromagnetie
 
 - [1] [Hayashi et al. - Nie-indringende foutinspuitingsmetode sonder sneller, gebaseer op doelbewuste elektromagnetiese steuring](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [ChipWhisperer Documentation - Oorsig en vergelyking van vaslegginghardeware](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

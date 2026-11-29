@@ -100,4 +100,5 @@ In hierdie geval moet jy **verskeie veranderinge** maak, nie net een nie. Gebrui
 
 - [1] [TrustedSec - Adventures in Primary Group Behavior, Reporting, and Exploitation](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [DCShadow write-up in ired.team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)
+
 {{#include ../../banners/hacktricks-training.md}}

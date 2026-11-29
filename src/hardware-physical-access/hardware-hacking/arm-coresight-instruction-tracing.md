@@ -54,4 +54,5 @@ Afsonderlik kan firmware die SWO-pad na ’n ander randtoestel herkarteer. In di
 
 - [1] [Following the Instructions: Live ARM Tracing with the ETM, ITM, and TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD ETM/TPIU configuration](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

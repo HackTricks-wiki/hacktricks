@@ -749,4 +749,5 @@ Dit verander "geënkripteerde firmware" in ’n meer algemene probleem: **herwin
 - [13] [R3n5k1/dellpwn - Nutsgoed vir Dell BIOS-wagwoordherwinning](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — ’n Opknapping van hardeware-hacking, Deel 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Hoe en waarom ons die Cypherock-hardewarebeursie gehack het: die volledige verhaal](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

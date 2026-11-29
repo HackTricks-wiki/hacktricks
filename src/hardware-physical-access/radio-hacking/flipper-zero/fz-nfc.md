@@ -76,4 +76,5 @@ Ouer Flipper-firmware en versoenbare EMV-kaarte kon meer as die UID blootlê, mo
 
 - [1] [Verkenning van RFID-protokolle met Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero-dokumentasie - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

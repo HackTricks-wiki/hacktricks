@@ -71,4 +71,5 @@ Die [Cloud SSRF guide](../pentesting-web/ssrf-server-side-request-forgery/cloud-
 - [5] [AWS — Hoe Instansiemetadata-diens weergawe 2 werk](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-v2-how-it-works.html)
 - [6] [LiteLLM-advies — onbeperkte proxy-konfigurasie-eindpunt](https://github.com/advisories/GHSA-53mr-6c8q-9789)
 - [7] [LiteLLM-implementering van deurgang-opskrifaanstuur](https://github.com/BerriAI/litellm/blob/v1.84.0/litellm/passthrough/utils.py)
+
 {{#include ../banners/hacktricks-training.md}}

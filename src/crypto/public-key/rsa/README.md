@@ -166,5 +166,6 @@ Goeie beginpunte:
 - [1] [Trail of Bits - Faktorisering van "short-sleeve"-RSA-sleutels met polinome](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
 - [3] [badkeys selfstandige hulpmiddel](https://github.com/badkeys/badkeys)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

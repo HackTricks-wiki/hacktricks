@@ -39,4 +39,5 @@ Verifieer dat die teiken ook die volgende eienskappe bied.<sup>[[1]](#references
 
 - [1] [Doyensec ElectronSafeUpdater-verwysingsimplementering](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: Ontwerp van ’n veilige Electron-outomatiese opdateringsmeganisme](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

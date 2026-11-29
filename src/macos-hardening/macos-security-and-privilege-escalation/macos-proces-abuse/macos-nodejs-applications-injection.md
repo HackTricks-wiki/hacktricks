@@ -86,4 +86,5 @@ Bevestig altyd die presiese runtime en weergawe, aangesien die aanvaarbare flags
 - [1] [Node.js CLI-dokumentasie — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` en `data:` URLs](https://nodejs.org/api/esm.html#data-imports)
 - [3] [Node.js REPL — `NODE_REPL_EXTERNAL_MODULE`](https://nodejs.org/api/repl.html#environment-variable-options)
+
 {{#include ../../../banners/hacktricks-training.md}}

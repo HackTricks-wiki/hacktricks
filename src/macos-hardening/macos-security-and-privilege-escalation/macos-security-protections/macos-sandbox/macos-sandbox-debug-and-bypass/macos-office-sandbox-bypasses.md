@@ -58,4 +58,5 @@ Hoewel Apple se Python application 'n quarantined script file sou verwerp, kon d
 - [3] [Office365 MacOS Sandbox Escape](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [4] [Tegniese ontleding van CVE-2021-30864](https://perception-point.io/blog/technical-analysis-of-cve-2021-30864/)
 - [5] [Onthulling van 'n macOS App Sandbox escape-kwesbaarheid: 'n diepgaande ondersoek van CVE-2022-26706 - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2022/07/13/uncovering-a-macos-app-sandbox-escape-vulnerability-a-deep-dive-into-cve-2022-26706/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

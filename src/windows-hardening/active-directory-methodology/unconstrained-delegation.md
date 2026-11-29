@@ -209,4 +209,5 @@ Opsporings- en verhardingsidees:
 - [8] [Praetorian – Unconstrained Delegation in Active Directory](https://www.praetorian.com/blog/unconstrained-delegation-active-directory/)
 - [9] [Microsoft Learn – Sekuriteitsgroep Protected Users](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
 - [10] [ired.team – Domein-kompromittering via DC-printbediener en Kerberos-delegasie](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-dc-print-server-and-kerberos-delegation)
+
 {{#include ../../banners/hacktricks-training.md}}

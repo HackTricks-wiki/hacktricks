@@ -232,4 +232,5 @@ Beoordeel ESC11 op die gasheer waarop die CA loop, wat ’n domeinlidbediener ee
 - [5] [Wat is SSL/TLS-kliëntstawing en hoe werk dit?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
+
 {{#include ../../banners/hacktricks-training.md}}

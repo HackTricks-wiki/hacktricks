@@ -769,4 +769,5 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [26] [gore-implementering van sleutelherwinning](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
 - [27] [gore-formaat vir geënkripteerde blobs](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [gore-implementering van opdragte en herstel](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

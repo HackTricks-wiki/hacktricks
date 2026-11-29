@@ -46,4 +46,5 @@ Vir API-toegang en diensspesifieke waarskuwings wanneer jy na breach- of reputas
 - [13] [Leaked.Domains - Universele soektog](https://leaked.domains/)
 - [14] [WhiteIntel - Dark-web-intelligensie- en moniteringsplatform](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

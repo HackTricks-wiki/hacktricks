@@ -48,4 +48,5 @@ Kyk na [**Silver Tickets**](silver-ticket.md) om te leer hoe jy die hash van die
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)
 - [3] [DAMP - Diskresionêre ACL-wysigingsprojek](https://github.com/HarmJ0y/DAMP)
 - [4] [Microsoft Learn — Sekuriteitsbeskrywing-stringformaat](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)
+
 {{#include ../../banners/hacktricks-training.md}}

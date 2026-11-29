@@ -115,4 +115,5 @@ rule Suspicious_PDF_AutoExec {
 - [8] [PyMuPDF-tutoriaal](https://pymupdf.readthedocs.io/en/latest/tutorial.html)
 - [9] [pdfcpu](https://github.com/pdfcpu/pdfcpu)
 - [10] [qpdf-opdragreëlopsies](https://qpdf.readthedocs.io/en/stable/cli.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

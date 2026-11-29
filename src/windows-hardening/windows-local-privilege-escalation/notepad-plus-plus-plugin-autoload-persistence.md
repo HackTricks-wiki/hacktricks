@@ -103,4 +103,5 @@ Operasioneel is dit nuttig wanneer jy die volgende wil hê:
 - [1] [TrustedSec - Notepad++ Inproppe: Inprop en loonvrag](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ Gebruikershandleiding - Inproppe](https://npp-user-manual.org/docs/plugins/)
 - [3] [Notepad++ Gebruikershandleiding - Inpropkommunikasie](https://npp-user-manual.org/docs/plugin-communication/)
+
 {{#include ../../banners/hacktricks-training.md}}

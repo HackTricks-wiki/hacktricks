@@ -160,4 +160,5 @@ Deteksies wat deur strukturele reëls gedek word, sluit in:<sup>[[1]](#reference
 - [8] [Oor encrypted backups op jou iPhone, iPad of iPod touch (Apple Support)](https://support.apple.com/en-ie/108353)
 - [9] [iOS WhatsApp Forensics met Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [ElegantBouncer WhatsApp-scanner en path resolver](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

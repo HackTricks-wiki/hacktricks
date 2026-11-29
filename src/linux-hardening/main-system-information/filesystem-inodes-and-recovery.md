@@ -196,4 +196,5 @@ Behandel ordening as 'n leidraad, nie as bewys nie. Kopieerbewerkings, argief-ek
 - [21] [readlink(1) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man1/readlink.1.html)
 - [22] [cp(1) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man1/cp.1.html)
 - [23] [id(1) — Linux-handleidingbladsy](https://man7.org/linux/man-pages/man1/id.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

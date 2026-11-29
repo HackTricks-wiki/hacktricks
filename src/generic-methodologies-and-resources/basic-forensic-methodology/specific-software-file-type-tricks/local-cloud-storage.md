@@ -109,4 +109,5 @@ Ander tabelle in hierdie databasis bevat meer interessante inligting:
 - [4] [NIST CFReDS Data Leakage-saak: Antwoorde oor Leakage](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Dropbox-forensiese ondersoek](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Artefakte van Google Drive-gebruik in Windows](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

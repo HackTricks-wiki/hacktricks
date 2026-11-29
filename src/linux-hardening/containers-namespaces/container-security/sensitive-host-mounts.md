@@ -415,4 +415,5 @@ Dieselfde node het `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms
 
 - [1] [Plaaslike lêers en paaie wat deur die Kubelet gebruik word](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Die cilium-agent-container kan via ’n `hostPath`-mount toegang tot die host kry](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -526,4 +526,5 @@ Decryption lewer die volledige JSON-konfigurasie, insluitend elke **device postu
 - [13] [CyberStrikeAI in die natuur: die gebruik van AI in werklike aanvalle op organisasies](https://securelist.com/tr/cyberstrikeai-attacks/121715)
 - [14] [Microsoft Learn - Berging van geënkripteerde Report Server-data](https://learn.microsoft.com/en-us/sql/reporting-services/install-windows/ssrs-encryption-keys-store-encrypted-report-server-data?view=sql-server-ver16)
 - [15] [Microsoft Learn - RSReportServer.config-konfigurasielêer](https://learn.microsoft.com/en-us/sql/reporting-services/report-server/rsreportserver-config-configuration-file?view=sql-server-ver17)
+
 {{#include ../../banners/hacktricks-training.md}}

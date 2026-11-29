@@ -88,4 +88,5 @@ Tydens toetsing teen ’n aftermarket rolling code-stelsel wat in ’n motor ge�
 - [4] [Hoe om ’n motor te hack - RollJam-heruitvoering met YARD Stick One / RTL-SDR](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [OpenSesame-bronkode](https://github.com/samyk/opensesame)
 - [6] [FCC-handhawingsadvies - Handhawing teen Jammers](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

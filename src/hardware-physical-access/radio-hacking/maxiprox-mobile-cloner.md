@@ -80,4 +80,5 @@ Die omskakeling hier is gebaseer op TrustedSec se navorsingsreeks “Kom ons klo
 ## References
 
 - [1] [Kom ons kloon ’n kloner – Deel 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
+
 {{#include ../../banners/hacktricks-training.md}}

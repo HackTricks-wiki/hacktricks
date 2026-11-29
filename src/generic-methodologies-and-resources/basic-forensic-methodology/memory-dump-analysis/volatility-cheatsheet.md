@@ -758,4 +758,5 @@ Op BIOS-gebaseerde stelsels bevat die MBR by sektor 0 die hooflaaikode en die pa
 - [7] [Bootsect Command-Line Options](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Tutoriaal - Volatility plugins en malware-analise](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [Volatility 3 README](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

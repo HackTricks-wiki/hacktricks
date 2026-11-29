@@ -37,4 +37,5 @@ Behandel ’n reeksnommer as ’n identifiseerder, nie as ’n authentiseerder n
 - [1] [MacRumors - Apple begin met die oorgang na gerandomiseerde reeksnommers](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Vind jou Mac-modelnaam en reeksnommer](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Dekodeer die betekenis agter ’n Apple-reeksnommer](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

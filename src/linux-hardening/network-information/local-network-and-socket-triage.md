@@ -278,4 +278,5 @@ Prioritiseer dienste wat slegs plaaslik beskikbaar is, as ’n gebruiker met mee
 - [26] [CWE-78: Onbehoorlike neutralisering van spesiale elemente wat in ’n OS-opdrag gebruik word](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [aiohttp-instandhouer se sekuriteitskennisgewing: statiese roete-oorskryding met follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — Jupyter-token blootgestel deur systemd en prosesargumente](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

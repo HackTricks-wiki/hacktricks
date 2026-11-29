@@ -618,4 +618,5 @@ Vorige gepubliseerde adres vir bestaande boekmerke: [Electron-desktoptoepassings
 - [23] [REA: Reverse Engineer Anything](https://github.com/morluto/rea)
 - [24] [REA-herkonstruksie van JavaScript-artefakte](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [REA-werkvloeie vir JavaScript-toepassings oor verskillende lae heen](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

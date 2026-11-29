@@ -56,4 +56,5 @@ SentinelOne se run-only-navorsing beskryf hoe om die struktuur ondanks daardie b
 - [5] [Jinmo/applescript-disassembler](https://github.com/Jinmo/applescript-disassembler)
 - [6] [SentineLabs/aevt_decompile](https://github.com/SentineLabs/aevt_decompile)
 - [7] [abbeycode/AppleScripts-voorbeelde](https://github.com/abbeycode/AppleScripts)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

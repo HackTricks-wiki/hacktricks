@@ -236,4 +236,5 @@ Gebruik `display()` vir onvertroude invoer en moenie onvertroude stringe aan `HT
 - [6] [Pyodide – Laai pakkette](https://pyodide.org/en/stable/usage/loading-packages.html)
 - [7] [NVD – CVE-2022-30286](https://nvd.nist.gov/vuln/detail/CVE-2022-30286)
 - [8] [PyScript 2022.05.1 `pyscript.py`-implementering](https://github.com/pyscript/pyscript/blob/2022.05.1/pyscriptjs/src/pyscript.py)
+
 {{#include ../../banners/hacktricks-training.md}}

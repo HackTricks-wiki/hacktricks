@@ -2715,4 +2715,5 @@ Leesalleen-waarneming op macOS 26: `/Library/DirectoryServices/PlugIns` en `/usr
 - [58] [PEP 829 — Pakketopstartkonfigurasielêers](https://peps.python.org/pep-0829/)
 - [59] [Python 3.15 `site`-dokumentasie — opstarttoegangspunte](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 en `.start`-lêers](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

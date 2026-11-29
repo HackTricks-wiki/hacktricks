@@ -73,4 +73,5 @@ Beeld-MLP’s maak kenmerksamestelling buitengewoon direk. ’n Transformer is m
 
 - [1] [Wilkinson and Anley — ’n Voorlopige ondersoek na interpreteerbare adversariële aanvalle deur kenmerkinmenging in superposisie (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpreteerbare adversariële aanvalle in superposisie](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

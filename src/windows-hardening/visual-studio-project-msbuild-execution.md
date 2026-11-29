@@ -29,4 +29,5 @@ Dit is ’n uitvoeringsoppervlak vir ontwikkelaarprojekte, nie ’n VSIX-uitbrei
 - [2] [Microsoft Learn - Visual Studio-integrasie (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)
 - [3] [Microsoft Learn - MSBuild-targets](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets)
 - [4] [Microsoft Learn - MSBuild-opdraglynverwysing](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=visualstudio)
+
 {{#include ../banners/hacktricks-training.md}}

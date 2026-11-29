@@ -172,4 +172,5 @@ Vir breër versamelings steganografie-nutsprogramme en tegniekspesifieke bronne,
 - [5] [dCode — Binêre beeld](https://www.dcode.fr/binary-image)
 - [6] [Branah — Braille-vertaler](https://www.branah.com/braille-translator)
 - [7] [0xRick - Steganografiebronne](https://0xrick.github.io/lists/stego/)
+
 {{#include ../../banners/hacktricks-training.md}}

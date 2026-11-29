@@ -71,4 +71,5 @@ Hefboomwerking vergroot sowel winste as verliese en maak likwidasie moontlik ná
 - [2] [CFTC - Grondbeginsels van termynmarkte](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC - Verstaan die risiko’s van virtuele-valutaverhandeling](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [CFTC Glossary - Opsie, premie en uitoefening](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

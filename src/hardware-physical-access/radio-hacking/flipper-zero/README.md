@@ -19,4 +19,5 @@ Sien die Awesome Flipper Zero-versameling vir firmware, toepassings, databasisse
 
 - [1] [Flipper Zero - Amptelike produktoorsig](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

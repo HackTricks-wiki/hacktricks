@@ -192,4 +192,5 @@ Die opsionele kube-controller-manager `selinux-warning-controller` bespeur Pods 
 - [2] [Kubernetes: Stel ’n sekuriteitskonteks vir ’n Pod of houer op](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [3] [Podman run-dokumentasie: SELinux-labels en volume-heretikettering](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 - [4] [Kubernetes v1.37-vrystelling: SELinuxMount en SELinuxChangePolicy](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -48,4 +48,5 @@ Vir Revit RFA-lêers wat OLE/CFBF gebruik, sien [ECC-herberekening, beheerde gzi
 - [5] [Document.Open-gebeurtenis (Word) (Microsoft Learn)](https://learn.microsoft.com/en-us/office/vba/api/word/document.open)
 - [6] [Microsoft Learn - Versamelings, kontroles en objekte (Microsoft Forms)](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/objects-microsoft-forms)
 - [7] [Microsoft Learn - `GetObject`-funksie](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/getobject-function)
+
 {{#include ../../../banners/hacktricks-training.md}}

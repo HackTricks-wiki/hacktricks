@@ -36,4 +36,5 @@ Flipper Zero kan 'n **infrarooi sein opvang**. As dit die protokol en opdrag her
 ## References
 
 - [1] [Neem TV's oor met Flipper Zero se infrarooi poort](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

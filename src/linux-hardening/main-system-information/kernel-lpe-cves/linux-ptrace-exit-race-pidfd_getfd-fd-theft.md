@@ -88,4 +88,5 @@ Wanneer die kernel geoudit word, behandel enige pad wat **ptrace-ekwivalente mag
 - [3] [pidfd_getfd(2)-handleiding](https://man7.org/linux/man-pages/man2/pidfd_getfd.2.html)
 - [4] [Linux-kernel se YAMA-dokumentasie](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html)
 - [5] [pidfd_open(2)-handleiding](https://man7.org/linux/man-pages/man2/pidfd_open.2.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

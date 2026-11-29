@@ -107,4 +107,5 @@ Gaan die amptelike lys van streekfrekwensies na voordat jy seine uitstuur.<sup>[
 - [4] [Flipper Zero - Voeg ’n handmatig geskepte afstandbeheerder by](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - Ondersteunde Sub-GHz-verskaffers](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - Streekfrekwensies vir Sub-GHz](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

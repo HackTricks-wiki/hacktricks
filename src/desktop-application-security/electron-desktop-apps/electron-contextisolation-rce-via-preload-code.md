@@ -91,4 +91,5 @@ Spesifiek word die argument verander deur die opdragresolusie- en argumentverwer
 - [2] [RCE in die Discord-rekenaartoepassing](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Konteksisolering](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [`node-cross-spawn`-ontleder se hersiening en presiese paaie wat deur die ketting gebruik word (reëls 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

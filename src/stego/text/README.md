@@ -51,4 +51,5 @@ As reekse verskeie waardes per verklaring bevat, skei dit eers op kommas en norm
 - [2] [Irongeek: Unicode-steganografie met zero-width-karakters en homoglife](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — Kersvader se wenslys](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Debian-handleiding: `stegsnow`-whitespace-steganografie](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

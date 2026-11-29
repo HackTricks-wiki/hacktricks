@@ -105,4 +105,5 @@ Hierdie voorbeelde is afkomstig van Unit 42-navorsing (Julie 2025) en illustreer
 - [4] [dnstwist – domeinpermutasie-enjin](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – genereerder van domeintikfoute en -variasies](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Geïnternasionaliseerde domeinname vir toepassings (IDNA): Definisies en dokumentraamwerk](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

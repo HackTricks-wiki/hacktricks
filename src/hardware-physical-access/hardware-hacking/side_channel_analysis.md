@@ -125,4 +125,5 @@ Die vorige konsep het ook beweer: ’n **500 MHz–3 GHz** EM-opstelling wat ’
 - [15] [USENIX Security — Akoestiese sykanaalaanvalle op drukkers](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [Spioenasie op temperatuur met DRAM](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Volg die instruksies: Regstreekse ARM-nasporing met ETM, ITM en TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

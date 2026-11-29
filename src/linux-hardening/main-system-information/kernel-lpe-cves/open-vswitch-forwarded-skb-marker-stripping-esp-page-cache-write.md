@@ -132,4 +132,5 @@ Wanneer jy zero-copy-netwerkverkeer oudit, moet jy nie jou soektog beperk tot he
 - [5] [Linux se ESP-kant se kontrole vir gedeelde fragmente (`f4c50a4034e6`)](https://github.com/torvalds/linux/commit/f4c50a4034e6)
 - [6] [RFC 4106: Die gebruik van Galois/Counter Mode (GCM) in IPsec ESP](https://datatracker.ietf.org/doc/html/rfc4106)
 - [7] [Open vSwitch-kerneldatapad-dokumentasie](https://docs.openvswitch.org/en/latest/topics/datapath/)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -258,4 +258,5 @@ As 'n toets die randtoestel laat hang, outomatiseer een geïsoleerde geval per s
 - [3] [Microchip — AT24C256C I²C-seriële EEPROM-datablad](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Black Box Probing: 'n sekuriteitsontleding van Xiaomi se MJA1 Secure Chip](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Mijia BLE SDK MJA1-kriptografie-omhulsel](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

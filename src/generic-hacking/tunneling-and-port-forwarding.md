@@ -1119,4 +1119,5 @@ Dieselfde verslag beskryf die verstekwaardes, wildcard-luisteraars, pakkie-dekri
 - [65] [Yggdrasil-konfigurasie: koppel aan eweknieë](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil-FAQ: anonimiteit en peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: MythicRatatoskr-agterdeur met Yggdrasil-ondersteuning](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

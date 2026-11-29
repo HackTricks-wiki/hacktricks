@@ -112,4 +112,5 @@ Jy behoort hierdie plasing te lees vir 'n paar basiese konsepte waarvan jy bewus
 ## References
 
 - [1] [Bou 'n groot taalmodel (van nuuts af) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
+
 {{#include ../../banners/hacktricks-training.md}}

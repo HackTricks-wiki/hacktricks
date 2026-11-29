@@ -891,4 +891,5 @@ Verdedigende ondersoekpunte
 - [33] [Mandiant – Die LIGHTSHOW steel (Deel Een)](https://cloud.google.com/blog/topics/threat-intelligence/lightshow-north-korea-unc2970/)
 - [34] [Kaspersky Securelist – Operasie FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – NetamLoader: ’n XAML-gebaseerde .NET-laairaamwerk](https://securelist.com/netamloader/121676)
+
 {{#include ../../../banners/hacktricks-training.md}}

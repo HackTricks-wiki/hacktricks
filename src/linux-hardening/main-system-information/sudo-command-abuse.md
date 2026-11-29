@@ -321,4 +321,5 @@ Selfs ’n vaste uitvoerlêernaam kan tussen skryf en uitvoering vervang word wa
 - [26] [PKGBUILD(5)-installasieskripte — Arch-handleidingbladsye](https://man.archlinux.org/man/core/pacman/PKGBUILD.5.en)
 - [27] [Volexity — VerdantBamboo: Nog ’n BRICKSTORM in die firewall](https://www.volexity.com/blog/2026/06/04/verdantbamboo-just-another-brickstorm-in-the-firewall/)
 - [28] [GNU Coreutils — `tee`: Herlei afvoer na verskeie lêers of prosesse](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

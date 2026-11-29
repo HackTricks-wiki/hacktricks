@@ -37,4 +37,5 @@ macOS ondersteun ook toepassingrekeninge van eksterne verskaffers. Die `accounts
 
 - [1] [Apple Developer — Rekeninge se toestelbestuurlas](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD-toestemmings en eienaarskap: administratiewe en root-rekeninge](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}
