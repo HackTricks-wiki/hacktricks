@@ -4,11 +4,11 @@
 
 ## BSSID 확인
 
-Wireshark에서 Wi-Fi 캡처를 연 상태로 _Wireless → WLAN Traffic_을 선택하면 캡처에서 관찰된 무선 네트워크를 요약해서 볼 수 있습니다. 각 행은 하나의 무선 네트워크를 나타냅니다.<sup>[[1]](#references)</sup>
+Wireshark에서 Wi-Fi 캡처를 연 상태로 _Wireless → WLAN Traffic_ 을 선택하면 캡처에서 관찰된 무선 네트워크를 요약해서 볼 수 있습니다. 각 행은 하나의 무선 네트워크를 나타냅니다.<sup>[[1]](#references)</sup>
 
-![Wifi Pcap Analysis - Check BSSIDs: When you receive a capture whose principal traffic is Wifi using WireShark you can start investigating all the SSIDs of the capture with Wireless --...](<../../../images/image (106).png>)
+![캡처에서 관찰된 Wi-Fi 네트워크의 BSSID를 확인하는 Wireshark 요약 화면](<../../../images/image (106).png>)
 
-![Wifi Pcap Analysis - Check BSSIDs: When you receive a capture whose principal traffic is Wifi using WireShark you can start investigating all the SSIDs of the capture with Wireless --...](<../../../images/image (492).png>)
+![캡처에서 관찰된 Wi-Fi 네트워크의 BSSID를 확인하는 Wireshark 요약 화면](<../../../images/image (492).png>)
 
 ### Brute Force
 
@@ -36,7 +36,7 @@ Wireshark에서 `wlan.ta`는 송신자 주소로, `wlan.addr`는 하드웨어/MA
 
 ## 트래픽 복호화
 
-Wireshark에 802.11 복호화 키를 추가하려면 _Edit → Preferences → Protocols → IEEE 802.11_을 열고 _Decryption Keys_ 옆의 _Edit_을 클릭하세요.<sup>[[5]](#references)</sup>
+Wireshark에 802.11 복호화 키를 추가하려면 _Edit → Preferences → Protocols → IEEE 802.11_ 을 열고 _Decryption Keys_ 옆의 _Edit_ 을 클릭하세요.<sup>[[5]](#references)</sup>
 
 ![Wi-Fi 네트워크에서 알 수 없는 MAC 주소 찾기 - 트래픽 복호화: 네트워크 내부에서 통신하는 알 수 없는 MAC 주소를 발견했다면 다음과 같은 필터를 사용할 수 있습니다:...](<../../../images/image (499).png>)
 

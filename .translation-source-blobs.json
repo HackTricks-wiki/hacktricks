@@ -23,6 +23,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md": "86a5ecb25c7da75e314c3a7f200c58e5ce2d0628",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md": "1ba416636d8a72f4671bba744c567ed0ac830b9c",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md": "4ce27aee677825b5a10c5352a30b438800a92477",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md": "dfaa7402e1ff3d8e60452bcf9d6f164f01c1d108",
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f",
     "src/welcome/about-the-author.md": "7bbdee775cfdf1f8c550037a9ef00619c19cc365"
