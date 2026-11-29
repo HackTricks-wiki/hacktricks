@@ -27,7 +27,7 @@ binwalk -Me -d extracted firmware.bin # Extract and recursively scan results
 binwalk -e -l results.json firmware.bin
 ```
 
-legacy v2 `--dd='.*'` 레시피는 v3의 `-c`와 동일한 명령이 아닙니다. 이전 CTF/write-up 명령을 사용할 때는 먼저 `binwalk --version`을 확인하세요.<sup>[[11]](#references)</sup>
+legacy v2 `--dd='.*'` 레시피는 v3의 `-c`와 동일한 명령이 **아닙니다**. 이전 CTF/write-up 명령을 사용할 때는 먼저 `binwalk --version`을 확인하세요.<sup>[[11]](#references)</sup>
 
 ⚠️  **보안 참고** – **2.1.2b부터 2.3.3까지** 버전은 **Path Traversal** 취약점(CVE-2022-4510)의 영향을 받습니다. 권고문에는 패치된 pip 버전이 명시되어 있지 않습니다. 영향을 받는 버전으로 신뢰할 수 없는 샘플을 추출하지 말고, 컨테이너나 권한이 없는 UID로 도구를 격리하세요.<sup>[[4]](#references)</sup>
 
@@ -155,7 +155,7 @@ ext4magic disk.img -M -d ./recovered
 - 파일에서 암호 분석을 위한 **패턴** 가져오기
 - 패커 또는 인코더 알고리즘 **식별**
 - 패턴을 통해 Steganography **탐지**
-- 시각적 바이너리 diff
+- **시각적** 바이너리 diff
 
 BinVis는 블랙박스 시나리오에서 알 수 없는 대상을 파악하기 위한 훌륭한 **시작점**입니다.
 
