@@ -157,7 +157,7 @@ In dieser Studie wurden Kopien unter `%LOCALAPPDATA%\Temp\WPDNSE\{FolderGUID}` b
 
 Untersuchen Sie unter Vista und späteren Versionen `C:\Windows\inf\setupapi.dev.log` auf Aktivitäten zur Geräteinstallation. Abschnittsüberschriften enthalten Zeitstempel für `Section start`. Sie dokumentieren die Setup-Verarbeitung und sollten mit anderen Verbindungsnachweisen abgeglichen werden, statt als exakter Zeitpunkt des physischen Anschließens behandelt zu werden.<sup>[[17]](#references)</sup>
 
-![Registrierungsinformationen - setupapi: Prüfen Sie die Datei C: Windows inf setupapi.dev.log auf Zeitstempel, die angeben, wann die USB-Verbindung hergestellt wurde (suchen Sie nach Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Registrierungsinformationen - setupapi: Prüfen Sie die Datei C: Windows inf setupapi.dev.log auf Zeitstempel, die angeben, wann die USB-Verbindung hergestellt wurde (suchen Sie nach Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
@@ -475,7 +475,7 @@ Da Ereignisprotokolle häufig zyklisch geführt werden, sind vom Logger übersch
 
 ### Häufige Angriffe anhand von Windows-Ereignissen erkennen
 
-Eine praktische Referenz zu Event-IDs finden Sie über den vorhandenen Link zum [Red Team Recipe](https://redteamrecipe.com/event-codes); überprüfen Sie die dortigen Beispiele anhand der oben genannten Provider-Dokumentation.
+Eine praktische Referenz zu Event-IDs finden Sie über den vorhandenen Link zum [Red Team Recipe](https://redteamrecipe.com/event-codes/); überprüfen Sie die dortigen Beispiele anhand der oben genannten Provider-Dokumentation.
 
 #### Brute-Force-Angriffe
 
