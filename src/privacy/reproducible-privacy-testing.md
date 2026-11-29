@@ -9,9 +9,9 @@
 Gebruik drie rolle, ideaal gesproke op aparte providers/netwerke:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Teken voor elke toets aan:
@@ -51,7 +51,7 @@ Stel die URL van die beheerde endpoint in en versoek dan ’n unieke onskadelike
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Gebruik ’n domein wat deur die werklike tester beheer word, geverifieerde TLS en ’n nie-sensitiewe pad-token. Inspekteer die bedienerlog vir:
 
@@ -188,7 +188,7 @@ Gebruik die kleinste toegelate bedrag of ’n amptelike test network/sandbox:
 
 1. Skryf die verwagte sigbaarheid vir die betaler, begunstigde/handelaar, uitreiker/exchange, netwerk/node, openbare ledger en rekenmeester/beheerder.
 2. Skep ’n unieke toetsfaktuur/handelaarkonteks sonder ’n vals identiteit.
-3. Betaal een keer, en versamel daarna jou eie kwitansie, staat, handelaarsdashboard, wallet/node-log en openbare-chain-aansig waar van toepassing.
+3. Betaal een keer, en versamel daarna **jou eie** kwitansie, staat, handelaarsdashboard, wallet/node-log en openbare-chain-aansig waar van toepassing.
 4. Kontroleer of die bedrag, tydstempel, adres/token, rekening, IP/toestel, aflewering en terugbetalingsroete met die waarnemerstabel ooreenstem.
 5. Vir Bitcoin, inspekteer adreshergebruik, geselekteerde inputs, change en latere konsolidasie in die wallet se coin-control-aansig.
 6. Vir shielded protocols, verifieer die werklike pool/path en wat ’n viewing key openbaar; moenie privaatheid uit wallet-branding aflei nie.
