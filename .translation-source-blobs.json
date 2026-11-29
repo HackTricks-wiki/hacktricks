@@ -3,6 +3,7 @@
   "schema": 1,
   "sources": {
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
+    "src/AI/AI-llm-architecture/1.-tokenizing.md": "49dbc1169c27dc906add67d38d10727a5b3e93e0",
     "src/SUMMARY.md": "219cf0ae52c687cc4909903d6830b986d430ced5"
   }
 }
