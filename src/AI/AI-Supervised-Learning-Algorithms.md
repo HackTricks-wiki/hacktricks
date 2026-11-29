@@ -62,6 +62,8 @@ y = w1*x1 + w2*x2 + ... + wn*xn + b
 > [!TIP]
 > *Casos de uso en ciberseguridad:* La regresión lineal en sí es menos común para tareas de seguridad principales (que a menudo son de clasificación), pero puede aplicarse para predecir resultados numéricos. Por ejemplo, se podría usar la regresión lineal para **predecir el volumen del tráfico de red** o **estimar el número de ataques en un período de tiempo** basándose en datos históricos. También podría predecir una puntuación de riesgo o el tiempo esperado hasta la detección de un ataque, dados ciertos indicadores del sistema. En la práctica, los algoritmos de clasificación (como la regresión logística o los árboles) se usan con más frecuencia para detectar intrusiones o malware, pero la regresión lineal sirve como base y es útil para análisis orientados a la regresión.
 
+<div><span class="translation-source-anchor" id="características-clave-de-la-regresión-lineal"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-linear-regression"></span>**Características principales de la regresión lineal:**
 
 -   **Tipo de problema:** Regresión (predicción de valores continuos). No es adecuada para la clasificación directa a menos que se aplique un umbral a la salida.
@@ -531,6 +533,8 @@ Los SVM son conocidos por funcionar bien en situaciones con espacios de features
 
 Sin embargo, los SVM no escalan fácilmente a datasets muy grandes (la complejidad del entrenamiento es superlineal respecto al número de muestras y el uso de memoria puede ser elevado, ya que puede ser necesario almacenar muchos support vectors). En la práctica, para tareas como la detección de intrusiones de red con millones de registros, un SVM podría ser demasiado lento sin un subsampling cuidadoso o el uso de métodos aproximados.
 
+<div><span class="translation-source-anchor" id="características-principales-de-las-svm"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-svm"></span>**Características clave de SVM:**
 
 -   **Tipo de problema:** Clasificación (binaria o multiclass mediante one-vs-one/one-vs-rest) y variantes de regresión. Se utiliza con frecuencia en clasificación binaria con una separación clara del margen.
@@ -695,6 +699,8 @@ Existen varios tipos de clasificadores Naive Bayes, según el tipo de datos y la
 - **Categorical Naive Bayes**: Asume que las características son variables categóricas. Es adecuado para datos categóricos, como clasificar frutas según su color y forma.
 
 
+<div><span class="translation-source-anchor" id="características-clave-de-naive-bayes"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-naive-bayes"></span>**Características principales de Naive Bayes:**
 
 -   **Tipo de problema:** Clasificación (binaria o multiclase). Se utiliza habitualmente para tareas de clasificación de textos en ciberseguridad (spam, phishing, etc.).
@@ -795,6 +801,8 @@ A pesar de su simplicidad, k-NN puede modelar fronteras de decisión muy complej
 
 *Casos de uso en ciberseguridad:* k-NN se ha aplicado a la detección de anomalías; por ejemplo, un sistema de detección de intrusiones podría etiquetar un evento de red como malicioso si la mayoría de sus vecinos más cercanos (eventos anteriores) fueron maliciosos. Si el tráfico normal forma clusters y los ataques son outliers, un enfoque K-NN (con k=1 o un valor pequeño de k) constituye esencialmente una **detección de anomalías basada en el vecino más cercano**. K-NN también se ha utilizado para clasificar familias de malware mediante vectores de features binarias: un archivo nuevo podría clasificarse como perteneciente a una determinada familia de malware si está muy cerca (en el espacio de features) de instancias conocidas de esa familia. En la práctica, k-NN no es tan común como los algoritmos más escalables, pero es conceptualmente sencillo y a veces se utiliza como baseline o para problemas a pequeña escala.
 
+<div><span class="translation-source-anchor" id="características-clave-de-k-nn"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-k-nn"></span>**Características principales de k-NN:**
 
 -   **Tipo de problema:** clasificación (también existen variantes de regresión). Es un método de *lazy learning*: no realiza un ajuste explícito del modelo.
@@ -890,6 +898,8 @@ Las implementaciones más populares en los últimos años son **XGBoost**, **Lig
 
 ¿Por qué son tan eficaces los árboles con boosting? Cada árbol de la secuencia se entrena con los *errores residuales* (gradientes) de las predicciones del ensemble actual. De este modo, el modelo **"refuerza"** gradualmente las áreas en las que es débil. El uso de decision trees como base learners permite que el modelo final capture interacciones complejas y relaciones no lineales. Además, boosting incorpora inherentemente una forma de regularización integrada: al añadir muchos árboles pequeños (y utilizar una learning rate para escalar sus contribuciones), a menudo generaliza bien sin un overfitting excesivo, siempre que se elijan los parámetros adecuados.
 
+<div><span class="translation-source-anchor" id="características-clave-de-gradient-boosting"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-gradient-boosting"></span>**Características principales de Gradient Boosting:**
 
 -   **Tipo de problema:** Principalmente clasificación y regresión. En seguridad, normalmente clasificación (por ejemplo, clasificar una conexión o un archivo de forma binaria). Gestiona problemas binarios, multiclase (con la loss adecuada) e incluso problemas de ranking.
@@ -967,6 +977,8 @@ ROC AUC:   0.990
 Es probable que el modelo de gradient boosting alcance una precisión y un AUC muy altos en este dataset de phishing (a menudo, estos modelos pueden superar el 95 % de precisión con un ajuste adecuado en este tipo de datos, como se ha observado en la literatura. Esto demuestra por qué los GBDT se consideran *"el modelo de última generación para datasets tabulares"*; a menudo superan a los algoritmos más sencillos al capturar patrones complejos.<sup>[[11]](#references)</sup> En un contexto de cybersecurity, esto podría significar detectar más sitios de phishing o ataques con menos casos no detectados. Por supuesto, hay que tener cuidado con el overfitting; normalmente usaríamos técnicas como la validación cruzada y supervisaríamos el rendimiento en un conjunto de validación al desarrollar un modelo de este tipo para su implementación.
 
 </details>
+
+<div><span class="translation-source-anchor" id="combinación-de-modelos-aprendizaje-por-ensembles-y-stacking"></span></div>
 
 ### <span class="translation-source-anchor" id="combining-models-ensemble-learning-and-stacking"></span>Combinación de modelos: Ensemble Learning y Stacking
 
