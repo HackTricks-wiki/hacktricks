@@ -9,9 +9,9 @@ Privacy setup तब पूरा नहीं होता जब वह connec
 तीन roles का उपयोग करें, आदर्श रूप से अलग-अलग providers/networks पर:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 प्रत्येक test से पहले रिकॉर्ड करें:
@@ -51,7 +51,7 @@ owned endpoint का URL सेट करें, फिर एक unique benign
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 एक वास्तविक tester-controlled domain, authenticated TLS और एक non-sensitive path token का उपयोग करें। निम्नलिखित के लिए server log का निरीक्षण करें:
 
