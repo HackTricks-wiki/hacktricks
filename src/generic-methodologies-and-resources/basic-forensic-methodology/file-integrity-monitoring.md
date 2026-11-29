@@ -52,21 +52,21 @@ aide --check
 공격자의 persistence 경로에 초점을 맞춘 `osquery` FIM 구성 예시:<sup>[[1]](#references)</sup>
 ```json
 {
-"schedule": {
-"fim": {
-"query": "SELECT * FROM file_events;",
-"interval": 300,
-"removed": false
-}
-},
-"file_paths": {
-"etc": ["/etc/%%"],
-"systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
-"ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
-}
+  "schedule": {
+    "fim": {
+      "query": "SELECT * FROM file_events;",
+      "interval": 300,
+      "removed": false
+    }
+  },
+  "file_paths": {
+    "etc": ["/etc/%%"],
+    "systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
+    "ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
+  }
 }
 ```
-프로세스 attribution이 필요하고 단순히 경로 수준의 변경만으로는 충분하지 않다면, `osquery` `process_file_events` 또는 Wazuh `whodata` mode와 같이 audit 기반 telemetry를 우선 사용하세요.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
+**프로세스 귀속**이 필요하고 단순히 경로 수준의 변경만으로는 충분하지 않다면, `osquery` `process_file_events` 또는 Wazuh `whodata` mode와 같이 audit 기반 telemetry를 우선 사용하세요.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
 
 #### `io_uring`: syscall telemetry는 FIM이 아님
 
@@ -83,7 +83,7 @@ Windows에서는 **change journal**과 **high-signal process/file telemetry**를
 - **NTFS USN Journal**은 volume별 file change에 대한 영구 log를 제공합니다.
 - **Sysmon Event ID 11**은 file creation/overwrite에 유용합니다.
 - **Sysmon Event ID 2**는 **timestomping** 감지에 도움이 됩니다.
-- **Sysmon Event ID 15**는 `Zone.Identifier` 또는 hidden payload stream과 같은 **named alternate data stream (ADS)**에 유용합니다.
+- **Sysmon Event ID 15** 는 `Zone.Identifier` 또는 hidden payload stream과 같은 **named alternate data stream (ADS)** 에 유용합니다.
 
 빠른 USN triage 예시:<sup>[[7]](#references)</sup>
 ```cmd
