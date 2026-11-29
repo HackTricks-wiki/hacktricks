@@ -148,7 +148,7 @@ Structural rules द्वारा covered detections में शामिल
 - False positives: structural heuristics conservative होते हैं, लेकिन rare malformed yet benign media को flag कर सकते हैं।<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [ELEGANTBOUNCER: जब आप Samples प्राप्त नहीं कर सकते, लेकिन फिर भी Threat को Detect करना आवश्यक है](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [ElegantBouncer project (GitHub)](https://github.com/msuiche/elegant-bouncer)

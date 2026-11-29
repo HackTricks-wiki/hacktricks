@@ -282,7 +282,7 @@ systemextensionsctl list
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [XNU — `bsd/sys/codesign.h` (`CS_OPS_*` operations और `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [2] [XNU — `bsd/kern/kern_proc.c` (`csops` / `CS_OPS_CLEAR_LV` handler)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)

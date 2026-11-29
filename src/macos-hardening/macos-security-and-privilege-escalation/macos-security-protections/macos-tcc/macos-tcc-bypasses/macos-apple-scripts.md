@@ -47,7 +47,7 @@ mal.scpt: AppleScript compiled
 
 SentinelOne का run-only research बताता है कि इस restriction के बावजूद structure को कैसे recover किया जा सकता है। `applescript-disassembler` और `aevt_decompile` compiled script और Apple Event data का inspection करने में मदद करते हैं।<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [macOS TCC User Privacy Protections को Accident और Design द्वारा Bypass करना](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [2] [macOS CLI Tools में AppleScript को Work कराना: Undocumented Parts](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)

@@ -139,7 +139,7 @@ Anti-forensics, log destruction, compromised relays या false subscriber iden
 - [ ] Provider abuse cases close किए गए हैं और client को final source indicators प्राप्त हो गए हैं।
 - [ ] दूसरा operator verify करता है कि कोई infrastructure active नहीं बचा है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [NIST CSRC — Rules of Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Information Security Testing और Assessment के लिए Technical Guide](https://csrc.nist.gov/pubs/sp/800/115/final)

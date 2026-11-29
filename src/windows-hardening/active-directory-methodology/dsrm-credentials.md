@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior` में किए गए बदलावों का audit करें। Security event 4657 registry value में बदलाव को तब रिकॉर्ड करता है, जब key का SACL **Set Value** operations का audit करने के लिए configured हो।<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft: Directory Services Restore Mode administrator password रीसेट करें](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: Sneaky Active Directory Persistence #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

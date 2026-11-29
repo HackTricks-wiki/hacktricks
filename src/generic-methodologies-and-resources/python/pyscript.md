@@ -226,7 +226,7 @@ display(HTML("<b>not-escaped</b>")) # executes as HTML -> potential XSS if untru
 * **User-supplied `<py-script>` / `<script type="py">` tags को disallow करें** – अन्य users को वापस echo करने से पहले server पर HTML को sanitise करें।
 * **Workers को isolate करें** – यदि आपको workers से DOM तक synchronous access की आवश्यकता नहीं है, तो `sync_main_only` flag enable करें, ताकि `SharedArrayBuffer` और उससे जुड़ी CORS header requirements से बचा जा सके।<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [PyScript Built-ins documentation – `display` और `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

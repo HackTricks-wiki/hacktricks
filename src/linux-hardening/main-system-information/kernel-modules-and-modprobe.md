@@ -259,7 +259,7 @@ cat /proc/sys/kernel/tainted
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [/proc/sys/kernel/ के लिए दस्तावेज़ — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Kernel module signing सुविधा — The Linux Kernel documentation](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

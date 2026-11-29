@@ -979,7 +979,7 @@ Stacked ensemble base models की पूरक क्षमताओं का
 
 [deep-learning page](AI-Deep-Learning.md) में वर्णित neural-network approaches, intrusion detection के लिए इन classical models की पूरक हो सकती हैं, जब dataset और compute budget अतिरिक्त complexity को उचित ठहराते हों।<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Cybersecurity में AI और Machine Learning - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regression की व्याख्या - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

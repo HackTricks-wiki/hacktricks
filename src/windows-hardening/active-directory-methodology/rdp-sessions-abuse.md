@@ -162,7 +162,7 @@ schtasks /run /S <HOST> /TN "Updater"
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [SensePost - tiering models के साथ flat networks से locked-up domains तक](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – `mstsc` shadow-session विकल्प](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

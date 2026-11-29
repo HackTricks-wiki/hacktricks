@@ -120,7 +120,7 @@ Firmware emulation: FIRMADYNE (https://github.com/firmadyne/firmadyne/) Linux-�
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : इस सूची में Electron.js सुरक्षा से जुड़े विषय शामिल करने का लक्ष्य है।
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : BB programs की जानकारी
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
 

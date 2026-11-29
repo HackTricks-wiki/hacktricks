@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix और कई Elixir releases अंततः Erlang VM श
 
 अधिकांश file-backed तकनीकों से अलग, `-eval` payload के लिए attacker-controlled file की ज़रूरत नहीं होती। किसी trusted wrapper को runtime शुरू करने से पहले सभी तीन Erlang flag variables (और Elixir के लिए `ELIXIR_ERL_OPTIONS`) साफ़ कर देने चाहिए; जब तक parser और क्रम को पूरी तरह समझ न लिया जाए, अलग-अलग VM flags को allowlist करने की कोशिश न करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [PHP कॉन्फ़िगरेशन फ़ाइल](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

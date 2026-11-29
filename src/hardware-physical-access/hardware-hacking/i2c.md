@@ -251,7 +251,7 @@ if (n < 0)
 
 अगर किसी test से peripheral अटक जाए, तो external controller से हर boot पर एक अलग case चलाने की प्रक्रिया automate करें: SSH से connect करें, case execute करें, raw request/response और timing सहेजें, reboot या power-cycle करें, health checks के ठीक होने की प्रतीक्षा करें और फिर आगे बढ़ें। बाद में component को microcontroller-controlled fixture पर लगाने से deterministic resets, direct power control और तेज़ fuzzing संभव हो सकती है।<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Bus Pirate दस्तावेज़ — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — I²C-bus विनिर्देश और उपयोगकर्ता मैनुअल](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

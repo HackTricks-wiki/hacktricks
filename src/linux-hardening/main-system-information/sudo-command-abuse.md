@@ -291,7 +291,7 @@ Root-sudo shell script जो [`mktemp -u` / `--dry-run`](https://www.gnu.org/so
 - यदि file editing आवश्यक हो, तो exact file path सीमित करें और patched sudo versions तथा strict environment handling के साथ `sudoedit` पर विचार करें।<sup>[[1]](#references)[[2]](#references)</sup>
 - `SETENV`, `env_keep`, writable working directories, writable module/import paths, `NOEXEC`, `use_pty` और logging की समीक्षा करें, लेकिन इन्हें पूर्ण sandbox न मानें।<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [sudo(8) — Linux manual page](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux manual page](https://man7.org/linux/man-pages/man5/sudoers.5.html)

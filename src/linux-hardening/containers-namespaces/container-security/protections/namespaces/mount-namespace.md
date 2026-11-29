@@ -112,7 +112,7 @@ cat /proc/self/mountinfo | head -n 40   # Kernel-level mount details
 
 ये checks यह निर्धारित करते हैं कि **इस namespace में कौन से resources दिखाई दे रहे हैं**, **उनमें से कौन से host-derived हैं**, और **कौन से writable या security-sensitive हैं**।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [When Containers Lie: Escaping Root and Breaking Docker Isolation](https://www.kayssel.com/post/docker-security-2/)
 

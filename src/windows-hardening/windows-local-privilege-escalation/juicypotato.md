@@ -145,7 +145,7 @@ c:\Users\Public>
 
 Working CLSIDs को **-c parameter** का उपयोग करके **check** करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Juicy Potato README (ohpe/juicy-potato)](https://github.com/ohpe/juicy-potato/blob/master/README.md)
 - [2] [JuicyPotato को दूसरा मौका देना: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)

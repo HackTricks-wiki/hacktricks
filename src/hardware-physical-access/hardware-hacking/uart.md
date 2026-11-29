@@ -255,7 +255,7 @@ Binwalk फिर reconstructed binary में ज्ञात signatures क�
 
 U-Boot interruption को disable कर सकता है, vendor-specific key sequence की आवश्यकता रख सकता है, या memory/flash commands को lock कर सकता है। बिना सोचे-समझे characters भेजने के बजाय autoboot prompt और boot log का पालन करें। यदि console को interrupt नहीं किया जा सकता, तो boot log सुरक्षित रखें और firmware acquisition के non-invasive तरीके पर जाएँ।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microchip PIC32 Family Reference Manual - UART परिवार संदर्भ मैनुअल - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Bus Pirate documentation - UART mode and electrical limits दस्तावेज़ीकरण - UART mode और electrical limits](https://docs.buspirate.com/docs/command-reference/#uart)

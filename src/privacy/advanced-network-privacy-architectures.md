@@ -155,7 +155,7 @@ Authorized red team के लिए traffic को कम recognizable बन�
 | Disposable session ended | Instance state समाप्त है; approved evidence अलग से retained है | Persistence boundary fail हुई |
 | Controller lookup exercised | Activity शीघ्र engagement/operator से map होती है | Red-team accountability fail हुई |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

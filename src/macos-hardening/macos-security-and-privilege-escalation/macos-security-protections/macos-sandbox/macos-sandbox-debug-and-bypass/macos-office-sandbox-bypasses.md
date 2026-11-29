@@ -51,7 +51,7 @@ Sandboxed processes अभी भी **`open`** के माध्यम से
 1. Arbitrary Python commands वाली **`~$exploit.py`** file drop करें।
 2. `open --stdin='~$exploit.py' -a Python` चलाएं। Launched Python application dropped code को standard input पर प्राप्त करती है और vulnerable versions में Word के sandbox के बाहर चलती है, क्योंकि LaunchServices इसे `launchd` के अंतर्गत create करता है।<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Sandbox से escape – macOS पर Microsoft Office](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [macOS पर Office Drama](https://objective-see.org/blog/blog_0x4B.html)

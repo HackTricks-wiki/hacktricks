@@ -207,7 +207,7 @@ fusermount -u /mnt/ewf                # when ewfmount was used
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [AFF4 मानक विनिर्देश (Advanced Forensic Format v4)](https://github.com/aff4/Standard)
 - [2] [QEMU qemu-nbd दस्तावेज़](https://www.qemu.org/docs/master/tools/qemu-nbd.html)

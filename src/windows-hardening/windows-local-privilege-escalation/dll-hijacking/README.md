@@ -854,7 +854,7 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - Proxy DLL द्वारा बनाए गए ऐसे threads जो तुरंत decrypted name वाली दूसरी DLL पर `LoadLibrary` call करते हैं।
 - Writable staging directories, जैसे `ProgramData`, `%TEMP%` या unpacked archive paths में vendor executables के बगल में रखी गई full-export proxy DLLs।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Red Canary – Intelligence Insights: जनवरी 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - TPQMAssistant.exe का उपयोग करके Privilege Escalation](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

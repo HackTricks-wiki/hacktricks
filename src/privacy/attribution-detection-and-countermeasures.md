@@ -192,7 +192,7 @@ Confidence language का उपयोग करें:
 
 हमेशा कम से कम दो hypotheses रखें: actor-operated infrastructure बनाम compromised/shared intermediary; one actor बनाम multi-tenant service; deliberate evasion बनाम legitimate privacy/CDN behavior। Uncertainty को explain करने की क्षमता सही detection का हिस्सा है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Google Cloud/Mandiant — China-nexus espionage actors use ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

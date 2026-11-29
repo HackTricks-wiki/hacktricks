@@ -87,7 +87,7 @@ Host connection views की तुलना packet capture, WFP/ETW telemetry, 
 4. Object/registry/process/image callbacks, minifilter instances, और ऐसे hooks जिनके addresses सामान्य रूप से enumerated driver के नहीं हैं।
 5. List-based और scan-based process, module, callback, तथा network inventories के बीच अंतर।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Kaspersky Securelist - HoneyMyte, Signed Windows Kernel Rootkit के साथ CoolClient को बेहतर बनाता है](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [LocalStranger README](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

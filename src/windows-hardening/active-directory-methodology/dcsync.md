@@ -129,7 +129,7 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - Security Event ID 4670 (ऑब्जेक्ट के लिए Audit Policy सक्षम होनी चाहिए) – किसी ऑब्जेक्ट की Permissions बदली गईं
 - AD ACL Scanner - ACLs की रिपोर्ट बनाएँ और उनकी तुलना करें। [https://github.com/canix1/ADACLScanner](https://github.com/canix1/ADACLScanner)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Impacket ChangeLog](https://github.com/fortra/impacket/blob/master/ChangeLog.md)
 - [2] [DirSync: Replication Get-Changes और Get-Changes-In-Filtered-Set का लाभ उठाना](https://simondotsh.com/infosec/2022/07/11/dirsync.html)

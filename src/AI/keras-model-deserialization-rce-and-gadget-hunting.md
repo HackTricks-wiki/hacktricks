@@ -296,7 +296,7 @@ Keras कई codebase/युगों में मौजूद है, जि�
 
 Regression या छूटे हुए सुरक्षा उपायों का पता लगाने के लिए अलग-अलग codebase और फ़ॉर्मैट (.keras बनाम legacy HDF5) में परीक्षण दोहराएँ।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Keras Model Deserialization में Vulnerabilities की खोज (huntr blog)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – Serialization में जाँचें जोड़ी गईं](https://github.com/keras-team/keras/pull/20751)

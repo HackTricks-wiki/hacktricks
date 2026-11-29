@@ -161,7 +161,7 @@ Opera का डेटा `/Users/$USER/Library/Application Support/com.operasof
 
 ये पथ और कमांड विभिन्न वेब ब्राउज़र द्वारा स्टोर किए गए ब्राउज़िंग डेटा को एक्सेस और समझने के लिए महत्वपूर्ण हैं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [वेब ब्राउज़र फॉरेंसिक्स: वेब ब्राउज़र का फॉरेंसिक विश्लेषण करने की मार्गदर्शिका](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS Incident Response | भाग 3: सिस्टम में हेरफेर](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

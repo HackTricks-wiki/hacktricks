@@ -278,7 +278,7 @@ legacy Microsoft LAPS का original source code [यहाँ](https://github.
 
 फिर नए `AdmPwd.PS.dll` को compile करें और उसे `C:\Tools\admpwd\Main\AdmPwd.PS\bin\Debug\AdmPwd.PS.dll` में machine पर upload करें (और modification time बदलें)।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft LAPS का परिचय – Local Administrator Password Solution](https://4sysops.com/archives/introduction-to-microsoft-laps-local-administrator-password-solution/)
 - [2] [Windows Server Active Directory के लिए Windows LAPS schema और rights extensions](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference)

@@ -116,7 +116,7 @@ Container FIM अक्सर वास्तविक write path को miss �
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [osquery के साथ File Integrity Monitoring](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Linux को trace करना: एक file integrity monitoring use case (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

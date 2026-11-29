@@ -504,7 +504,7 @@ Campaign के बाद, अलग corpus को मैन्युअल र�
 
 उसी package से और उसी `-fuzz` target के साथ command चलाएँ, ताकि gosentry सही cached campaign state को resolve करे।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Mutational grammar fuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

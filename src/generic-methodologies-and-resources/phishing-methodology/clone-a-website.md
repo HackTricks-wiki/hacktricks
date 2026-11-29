@@ -29,7 +29,7 @@ Social-Engineer Toolkit (SET) repository SET को अधिकृत social-en
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [GNU Wget Manual](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Python `http.server` documentation](https://docs.python.org/3/library/http.server.html)

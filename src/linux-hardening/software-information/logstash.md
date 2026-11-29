@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 यह खास तौर पर तब उपयोगी होता है, जब स्थानीय फ़ाइलें read-only हों, लेकिन Logstash पहले से ही दूरस्थ रूप से pipelines फ़ेच करने के लिए पंजीकृत हो।<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Elastic Docs: कॉन्फ़िगरेशन फ़ाइल को फिर से लोड करना](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Elastic Docs: केंद्रीकृत Pipeline प्रबंधन कॉन्फ़िगर करना](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

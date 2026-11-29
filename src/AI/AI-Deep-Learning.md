@@ -418,7 +418,7 @@ Diffusion models diffusion steps की एक series के माध्यम 
 2. **Noise Sampling**: Gaussian distribution से एक random noise vector sample किया जाता है।
 3. **Diffusion Steps**: model diffusion steps की एक series apply करता है और noise vector को धीरे-धीरे ऐसी image में transform करता है जो text prompt से correspond करती है। प्रत्येक step में image को denoise करने के लिए learned transformations apply करना शामिल होता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [PyTorch - Neural Networks ट्यूटोरियल](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

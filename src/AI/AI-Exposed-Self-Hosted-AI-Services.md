@@ -138,7 +138,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 
 इन servers पर authentication जाँच भी बहुत देर से हो सकती है। Chroma के Python FastAPI server (1.0.0 से कम-से-कम 1.5.8 तक, CVE-2026-45829) में collection बनाने वाले route ने authentication जाँच से पहले client द्वारा दिया गया embedding function बनाया। `trust_remote_code: true` के साथ attacker-नियंत्रित Hugging Face model को refer करने वाले configuration ने अनुरोध अस्वीकार होने पर भी attacker का code चलाया। Rust frontend प्रभावित नहीं था।<sup>[[32]](#references)</sup> जब किसी अनुरोध में model या plugin configuration हो, तो बिना credentials के इसका परीक्षण करें और देखें कि आपके model repository पर कोई outbound fetch होता है या नहीं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Ollama FAQ](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Ollama API दस्तावेज़](https://github.com/ollama/ollama/blob/main/docs/api.md)

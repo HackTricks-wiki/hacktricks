@@ -47,7 +47,7 @@ runc run demo
 
 अलग से, [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) ने upstream `runc` के `1.0.0-rc93` से `1.1.11` तक के versions को प्रभावित किया; `1.1.12` में upstream fix मौजूद है। Leaked file descriptors और अपर्याप्त working-directory validation के कारण, कुछ `runc run` या `runc exec` workflows में container process अपने root के बाहर जा सकती थी। File-descriptor numbers invocation पर निर्भर करते हैं, और केवल version string से exploitability साबित नहीं होती—खासकर जब vendor ने fixes backport किए हों या caller privileged runtime invocation को प्रभावित न कर सकता हो।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [runc: containers को spawn और run करने का CLI tool](https://github.com/opencontainers/runc#using-runc)
 - [2] [OCI Runtime Specification: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

@@ -730,7 +730,7 @@ EOF
 - `.npmrc`, `.yarnrc`, pip indexes, Git hooks, shell rc files और इसी तरह की persistence/dependency files में किए गए edits को high-risk मानें, भले ही comments उन्हें सामान्य operational बदलाव जैसा दिखाएं।
 - मानें कि public skill marketplaces **untrusted code execution** और **prompt injection** हैं, न कि केवल documentation reuse।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Model Context Protocol – परिचय](https://modelcontextprotocol.io/introduction)
 - [2] [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

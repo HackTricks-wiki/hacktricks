@@ -109,7 +109,7 @@
 7.2.-fine-tuning-to-follow-instructions.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [एक Large Language Model बनाएं (शुरू से) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 

@@ -194,7 +194,7 @@ PoC को reproduce करते समय published source के तीन re
 - User-controlled names को dereference करने से पहले OM path depth/length पर upper bounds लागू करें। अत्यधिक लंबे names को reject करने से attackers microsecond window में वापस आने के लिए मजबूर होते हैं।
 - Object manager namespace growth को instrument करें (ETW `Microsoft-Windows-Kernel-Object`), ताकि `\BaseNamedObjects` के अंतर्गत suspicious thousands-of-components chains का पता लगाया जा सके।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Project Zero – Windows Exploitation Techniques: Path Lookups के साथ Race Conditions जीतना](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

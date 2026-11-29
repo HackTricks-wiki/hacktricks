@@ -145,7 +145,7 @@ Treasury ने बताया कि Lazarus ने Axie Infinity/Ronin theft 
 
 इससे **exercise participant के प्रति blindness** उत्पन्न होती है, law, provider या governance के प्रति blindness नहीं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [US DOJ — Cryptocurrency Enforcement Framework (peel-chain example और DPRK investigations)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — ChipMixer takedown](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

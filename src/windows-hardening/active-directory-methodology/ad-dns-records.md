@@ -119,7 +119,7 @@ Broker-side enumeration और retained-message workflow के लिए, [NATS
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [ADIDNS की फिर से समीक्षा - WPAD, GQBL और अन्य](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [DHCP DNS Dynamic Updates का दुरुपयोग करके DNS Records को Spoof करना](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

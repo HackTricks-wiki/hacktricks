@@ -201,7 +201,7 @@ Symbols ले जाने वाली frequencies मिल जाने क�
 
 Signal के **frequency में modulate होने** और **symbol rate** का पता चलने के बाद, bits पाने के लिए आप **AM example में इस्तेमाल की गई वही technique** इस्तेमाल कर सकते हैं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [SigDigger - GNU/Linux और macOS के लिए मुफ़्त digital signal analyzer](https://github.com/BatchDrake/SigDigger)
 

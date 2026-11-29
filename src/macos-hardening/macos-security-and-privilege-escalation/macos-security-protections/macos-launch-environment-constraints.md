@@ -185,7 +185,7 @@ Fix के बाद, अंतर्निहित और दिए गए **�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Objective by the Sea #OBTS v6.0 दिन 2 (लाइव-स्ट्रीम)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: macOS पर Launch Constraints को bypass करना (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

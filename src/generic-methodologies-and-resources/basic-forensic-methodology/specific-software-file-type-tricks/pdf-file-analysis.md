@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **कम इस्तेमाल होने वाली सुविधाएँ ब्लॉक करें** – Reader की enterprise “Enhanced Security” settings से JavaScript, multimedia और 3D rendering को बंद किया जा सकता है।
 5. **उपयोगकर्ताओं को जागरूक करें** – social engineering (invoice और resume के बहाने भेजे गए संदेश) अब भी शुरुआती attack vector है; कर्मचारियों को सिखाएँ कि वे संदिग्ध attachments IR टीम को भेजें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Forensics CTF की फील्ड गाइड](https://trailofbits.github.io/ctf/forensics/)
 - [2] [PDF में MalDoc – PDF फ़ाइल में malicious Word फ़ाइल embed करके detection को bypass करना](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

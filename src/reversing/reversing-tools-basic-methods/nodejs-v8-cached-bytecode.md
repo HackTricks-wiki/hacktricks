@@ -95,7 +95,7 @@ Call sites को direct calls से replace करने से पहले, 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [सील तोड़ना: JSCeal के Compiled V8 Bytecode का Static Deobfuscation](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

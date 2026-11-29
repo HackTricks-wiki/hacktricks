@@ -69,7 +69,7 @@ y_super = C(h_hat)
 
 Image MLPs में feature composition असामान्य रूप से सीधा होता है। Transformer अधिक कठिन है, क्योंकि attention को चुने गए feature activations को एक ही residual stream में इकट्ठा करना पड़ता है; पेपर यह नहीं दिखाता कि out-of-distribution combination के लिए ऐसा कैसे बाध्य किया जाए। इसलिए behavioural या refusal directions, physical vision systems या frontier models में हेरफेर करने के दावे अभी परिकल्पनाएँ ही हैं।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Wilkinson and Anley — Superposition में Feature Interference के ज़रिए Interpretable Adversarial Attacks की प्रारंभिक जाँच (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Superposition में Interpretable Adversarial Attacks](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

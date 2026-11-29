@@ -153,7 +153,7 @@ Detection and mitigations
 - केवल admin-writable install locations को प्राथमिकता दें; v8_context_snapshot.bin और browser_v8_context_snapshot.bin के hashes का baseline बनाएं और monitor करें।
 - Early-runtime builtin clobbering और अप्रत्याशित snapshot changes का पता लगाएं; जब deserialized snapshots अपेक्षित values से मेल न खाएं, तो alert करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [JS-Tap v3: JavaScript Implants के ज़रिए Endpoint Post-Exploitation](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Code integrity checks को दरकिनार करके Signal, 1Password, Slack और अन्य apps में स्थानीय रूप से backdoor डालना](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

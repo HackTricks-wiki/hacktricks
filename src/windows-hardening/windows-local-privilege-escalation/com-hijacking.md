@@ -259,7 +259,7 @@ Notes
 - आप यही logic अन्य high-frequency COM components पर भी लागू कर सकते हैं; हमेशा पहले `HKCR\CLSID\{CLSID}\TypeLib` से वास्तविक `LIBID` resolve करें।
 - 64-bit systems पर आप 64-bit consumers के लिए `win64` subkey भी populate कर सकते हैं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [TypeLib को Hijack करना – नई COM persistence technique (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – ZipLine अभियान: US कंपनियों को निशाना बनाने वाला एक परिष्कृत Phishing Attack](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

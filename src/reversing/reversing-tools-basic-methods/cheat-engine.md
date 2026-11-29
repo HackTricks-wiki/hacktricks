@@ -259,7 +259,7 @@ Builds को official site से download करें या published source
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Cheat Engine 7.5 release notes](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [remote targets के लिए frida-ceserver bridge](https://github.com/gmh5225/frida-ceserver)

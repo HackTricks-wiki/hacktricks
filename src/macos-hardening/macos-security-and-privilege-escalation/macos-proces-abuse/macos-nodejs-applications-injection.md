@@ -81,7 +81,7 @@ macos-electron-applications-injection.md
 - किसी target का environment सेट करने की ability (config injection, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, CI variables, Lambda/container config) को उसके द्वारा launch की जाने वाली किसी भी Node process में code execution के equivalent मानें।
 - इन variables के लिए process exec को उसी तरह monitor करें, जैसे [Shield](https://github.com/theevilbit/Shield) `ELECTRON_RUN_AS_NODE` और dyld injection variables पर alert करता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Node.js CLI documentation — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [Node.js ESM — `--import` और `data:` URLs](https://nodejs.org/api/esm.html#data-imports)

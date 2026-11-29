@@ -308,7 +308,7 @@ SSPI दो communicating machines के लिए एक उपयुक्त
 uac-user-account-control.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [gMSA के लिए Relaying – cube0x0 (Internet Archive)](https://web.archive.org/web/20200724233424/https://cube0x0.github.io/Relaying-for-gMSA/)
 - [2] [GMSAPasswordReader](https://github.com/rvazarkar/GMSAPasswordReader)

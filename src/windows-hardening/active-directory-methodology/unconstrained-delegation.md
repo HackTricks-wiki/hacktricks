@@ -197,7 +197,7 @@ Detection और hardening के सुझाव:
 - DA/Admin logins को विशिष्ट सेवाओं तक सीमित करें।
 - Privileged accounts के लिए "Account is sensitive and cannot be delegated" सेट करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [HTB: Delegate — SYSVOL creds → Targeted Kerberoast → Unconstrained Delegation → DCSync से DA तक](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

@@ -141,7 +141,7 @@ ad ntqsi off
 
 ये operations process और kernel state में बदलाव करते हैं। Crash, stale inline hook, गलत structure offset या patch restoration अधूरा रहने से VM अस्थिर हो सकती है। इसी कारण snapshots और isolated test-signing environment अनिवार्य हैं।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [KernelFlirt repository और मुख्य दस्तावेज़](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt console संदर्भ](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

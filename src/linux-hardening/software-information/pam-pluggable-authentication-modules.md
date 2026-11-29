@@ -211,7 +211,7 @@ authselect apply-changes
 Plague Linux backdoor पर 2025 की हालिया रिपोर्टिंग में यही मूल विचार और आगे बढ़ाया गया: एक malicious PAM component जिसमें **static bypass password** था, साथ ही login के बाद session traces कम करने के लिए SSH-संबंधित environment variables और shell history (`HISTFILE=/dev/null`) को साफ़ किया गया।<sup>[[3]](#references)</sup> यह hunting के लिए एक उपयोगी pattern है, क्योंकि backdoor का logic PAM में हो सकता है, जबकि stealth artifacts केवल authentication सफल होने के **बाद** दिखाई देते हैं।
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [pam.conf(5) / pam.d(5) - Linux-PAM मैनुअल](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [गुप्त ऑपरेटर की कार्य-पुस्तिका: वैश्विक दूरसंचार नेटवर्क में घुसपैठ - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

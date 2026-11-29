@@ -335,7 +335,7 @@ raise ValueError("Bytecode refers to name index beyond co_names length")
 - अविश्वसनीय input पर arbitrary `CodeType.replace(...)` की अनुमति न दें, या resulting code object पर strict structural checks जोड़ें।
 - CPython semantics पर निर्भर रहने के बजाय untrusted code को OS-level sandboxing (seccomp, job objects, containers) के साथ अलग process में चलाने पर विचार करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Splitline's HITCON CTF 2022 writeup "V O I D" (इस technique और high-level exploit chain का origin)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [Python 3.13 `dis` documentation (bytecode indices, packed name operands, और inline caches)](https://docs.python.org/3.13/library/dis.html)

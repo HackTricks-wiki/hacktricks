@@ -40,7 +40,7 @@ PoC आंतरिक Objective-C runtime व्यवहार पर नि�
 
 लेखक के परीक्षणों में reflectively loaded image, `dyld_all_image_infos` में दिखाई नहीं देता। इसके anonymous executable mappings, `vmmap` में unnamed `dylib` regions के रूप में दिखाई दे सकते हैं; sampled frames को `<unknown binary>` के रूप में दिखाया जा सकता है। ये निरीक्षण के संकेत हैं, इस loader से विश्वसनीय attribution नहीं; और किसी अन्य process की task जानकारी तक पहुंच entitlement-सीमित है। Process access की सीमाओं के लिए [macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md) देखें।<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [macOS पर LLVM JIT, Objective-C और Swift: ज्ञान-संग्रह](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [macOS पर Reflective Code Loading को फिर से सक्षम करना (भाग I)](https://objective-see.org/blog/blog_0x7C.html)

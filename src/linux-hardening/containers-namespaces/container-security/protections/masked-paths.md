@@ -118,7 +118,7 @@ Exact-mount जाँच का उपयोग करें, क्योंक
 
 Masked paths आमतौर पर डिफ़ॉल्ट रूप से मौजूद होते हैं। मुख्य operational समस्या runtime में इनका न होना नहीं, बल्कि जानबूझकर इन्हें unmask करना या ऐसे host bind mounts का उपयोग करना है जो सुरक्षा को निष्प्रभावी कर दें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Open Container Initiative - Linux container configuration: Masked Paths](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Podman documentation - `podman run` security options](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

@@ -119,7 +119,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Project Zero - UI Access का दुरुपयोग करके Administrator Protection को bypass करना](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [MDSec - RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)

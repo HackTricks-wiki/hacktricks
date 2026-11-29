@@ -117,7 +117,7 @@ mount | grep cgroup
 
 cgroup namespace को primary escape-prevention mechanism के बजाय visibility-hardening layer के रूप में माना जाना चाहिए। Host cgroup structure को अनावश्यक रूप से expose करने से attacker के लिए reconnaissance value बढ़ती है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [cgroup_namespaces(7) — Linux manual page](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
 - [2] [Control Group v2 — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)

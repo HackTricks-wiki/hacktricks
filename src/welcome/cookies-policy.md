@@ -46,7 +46,7 @@
 
 यदि इस कुकीज़ नीति के बारे में आपके कोई प्रश्न या चिंताएँ हैं, तो कृपया [support@hacktricks.xyz](mailto:support@hacktricks.xyz) पर हमसे संपर्क करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [GitBook — विज़िटर प्रमाणीकरण: कुकीज़](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

@@ -235,7 +235,7 @@ Release                 →  wait 2 s
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [GDDRHammer: DRAM rows को अत्यधिक बाधित करना — आधुनिक GPUs से किए गए Cross-Component Rowhammer Attacks](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: GPU Page Tables को गढ़ने के लिए GDDR Memory पर Hammering — मनोरंजन और लाभ के लिए](https://stefan1wan.github.io/files/GeForge.pdf)

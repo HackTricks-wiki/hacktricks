@@ -421,7 +421,7 @@ Regular user:
 
 ![PERL5OPT & PERL5LIB - PS1: एक background job, एक रुका हुआ job और आखिरी command सही तरीके से पूरा नहीं हुआ](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [GNU Bash Manual - Bash स्टार्टअप फ़ाइलें](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man8/ld.so.8.html)

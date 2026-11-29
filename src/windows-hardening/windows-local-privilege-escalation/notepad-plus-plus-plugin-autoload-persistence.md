@@ -98,7 +98,7 @@ Operational रूप से यह तब उपयोगी है, जब आ
 - वैध plugins का baseline बनाएँ और ऐसी किसी भी नई DLL की जाँच करें जो सामान्य Notepad++ plugin interface export करती हो, लेकिन shells, PowerShell या network beacons भी spawn करती हो।
 - Plugin installation को केवल **Plugins Admin** के ज़रिए लागू करें और untrusted paths से portable copies के execution को प्रतिबंधित करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [TrustedSec - Notepad++ Plugins: Plug और Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ उपयोगकर्ता पुस्तिका - Plugins](https://npp-user-manual.org/docs/plugins/)

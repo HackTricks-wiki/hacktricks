@@ -75,7 +75,7 @@ disp-untrusted       links and document rendering
 - seeds/keys के encrypted offline backups रखें और isolated environment में restoration का परीक्षण करें।
 - suspected compromise के बाद compartment को rebuild करें; उसका egress IP बदलना पर्याप्त नहीं है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Tails — Warnings: Tails सुरक्षित है, लेकिन जादुई नहीं](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — captive portal का उपयोग करके network में sign in करना](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

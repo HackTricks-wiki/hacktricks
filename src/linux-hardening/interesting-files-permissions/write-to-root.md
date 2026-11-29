@@ -406,7 +406,7 @@ initcall_blacklist=algif_aead_init
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [HTB Bamboo – user-writable PaperCut directory में root द्वारा चलाए जाने वाले script को hijack करना](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

@@ -131,7 +131,7 @@ WhatsApp के हालिया builds में `Settings -> Privacy -> Adva
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [लापरवाह फुसफुसाहट: Mobile Instant Messengers पर Users की निगरानी के लिए Silent Delivery Receipts का दुरुपयोग](https://arxiv.org/html/2411.11194v4)
 - [2] [Delivery की आशा: Mobile Instant Messengers से Users की Locations निकालना](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

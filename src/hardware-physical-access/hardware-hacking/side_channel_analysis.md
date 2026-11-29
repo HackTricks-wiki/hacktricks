@@ -106,7 +106,7 @@ Modern CPUs shared resources के ज़रिए secrets leak करते �
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [ChipWhisperer Documentation](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Hertzbleed Attack Paper](https://www.hertzbleed.com/)

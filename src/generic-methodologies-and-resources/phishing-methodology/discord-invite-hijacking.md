@@ -57,7 +57,7 @@ navigator.clipboard.writeText(cmd);
 - Discord server boost status और vanity URL claims को monitor करें।<sup>[[1]](#references)[[2]](#references)</sup>
 - users को server authenticity verify करने और clipboard-pasted commands execute करने से बचने के बारे में educate करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Trust से Threat तक: Multi-Stage Malware Delivery के लिए Hijacked Discord Invites का उपयोग](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Custom Invite Link – Discord Support](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

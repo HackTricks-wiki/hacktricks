@@ -85,7 +85,7 @@ module.exports.getGPUDriverVersions = async () => {
 
 विशेष रूप से, ऐतिहासिक `cross-spawn` parser में command-resolution और argument-processing paths को प्रभावित करके argument को बदला जाता है।<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Electron: context isolation की कमी का दुरुपयोग - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [Discord Desktop app में RCE](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

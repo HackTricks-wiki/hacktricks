@@ -117,7 +117,7 @@ Distroless container में सामान्य shell के लिए **`s
 
 [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE) में RCE vulnerabilities का exploit करके scripting-language **reverse shells** प्राप्त करने और memory से binaries execute करने के **उदाहरण** मिल सकते हैं।<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [DEF CON 31 - Stealth और Evasion के लिए Linux Memory Manipulation की पड़ताल](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [DDexec-ng और in-memory dlopen() के साथ Stealth intrusions - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

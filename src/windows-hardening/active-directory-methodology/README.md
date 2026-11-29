@@ -1084,7 +1084,7 @@ ldap-signing-and-channel-binding.md
   - **Ticket Impersonation**: Ticket बनाने के लिए **aes** keys का उपयोग detection से बचने में मदद करता है, क्योंकि इससे NTLM पर downgrade नहीं करना पड़ता।
   - **DCSync Attacks**: ATA detection से बचने के लिए किसी non-Domain Controller से execute करने की सलाह दी जाती है, क्योंकि Domain Controller से सीधे execute करने पर alerts trigger होंगे।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Domain Trusts पर हमला करने की मार्गदर्शिका](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Active Directory में Deception के लिए Trusts गढ़ना](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

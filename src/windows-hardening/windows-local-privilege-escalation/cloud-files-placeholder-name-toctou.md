@@ -34,7 +34,7 @@ Vulnerable `HsmpOpCreatePlaceholders()` path ने caller के payload के
 
 Windows path-lookup races को जानबूझकर बढ़ाने वाली पूरक techniques के लिए, [Object Manager Slow Paths के ज़रिए Kernel Race Condition Exploitation](kernel-race-condition-object-manager-slowdown.md) देखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Exodus Intelligence - Microsoft Windows Cloud Files Minifilter TOCTOU Privilege Escalation](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - CfCreatePlaceholders function](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

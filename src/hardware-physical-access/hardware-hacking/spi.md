@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 परिणाम एक विरल अवलोकन ही रहता है, पूरा chip dump नहीं।<sup>[[5]](#references)[[6]](#references)</sup> Writes को अलग से देखने के लिए `0x06` write-enable, `0x05` status polls, erase opcodes और `0x02` page-program commands का सहसंबंध करें। Page-program डेटा MOSI पर address के बाद आता है और केवल read से किए गए reconstruction में शामिल नहीं होता।<sup>[[5]](#references)</sup> परिणामी image का विश्लेषण [firmware analysis](../firmware-analysis/) से करें और read-coverage की जानकारी बनाए रखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Analog Devices — SPI Interface का परिचय](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [flashrom manual — CH341A SPI programmer और read/write विकल्प](https://flashrom.org/classic_cli_manpage.html)

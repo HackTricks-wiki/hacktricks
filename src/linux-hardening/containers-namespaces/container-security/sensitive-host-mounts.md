@@ -411,7 +411,7 @@ find /sys -maxdepth 4 -writable 2>/dev/null | head -n 50
 
 इसी node ने `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore`, और `config.gz` को expose किया, लेकिन `uevent_helper`, EFI variables, thermal entries, या `sched_debug` को expose नहीं किया। Destructive kernel triggers नहीं चलाए गए। इससे पुष्टि होती है कि host-root, `/var`, kubelet-state, socket, और host-consumer chains को दोहराया जा सकता है, जबकि procfs/sysfs helper techniques को सटीक kernel, mount mode, payload path, और trigger पर निर्भर मानना चाहिए।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Kubelet द्वारा इस्तेमाल की जाने वाली स्थानीय फ़ाइलें और paths](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [cilium-agent container, `hostPath` mount के ज़रिए host तक पहुँच सकता है](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

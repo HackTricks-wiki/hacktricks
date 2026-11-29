@@ -183,7 +183,7 @@ find / -xdev -samefile /path/to/suid-wrapper -ls 2>/dev/null
 - `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` और अप्रत्याशित SUID files पर निगरानी रखें।<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Hardlinked SUID files की समीक्षा करें और standard system paths के बाहर मौजूद custom SUID wrappers की जाँच करें।<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [ld.so(8) — Linux मैनुअल पृष्ठ](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Linux मैनुअल पृष्ठ](https://man7.org/linux/man-pages/man1/strace.1.html)

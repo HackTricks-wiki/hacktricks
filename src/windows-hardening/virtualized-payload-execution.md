@@ -93,7 +93,7 @@ VMProtect 3.x packing के analysis के लिए, [emulated unpacking औ�
 ../generic-hacking/reverse-shells/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [RISC-Y Business: Payload Obfuscation के लिए RISC-V Virtual Machine बनाना](https://secret.club/2023/12/24/riscy-business.html)
 - [2] [Fox-IT: EDR के दौर में Red Teaming — Malware Virtualisation के ज़रिए Evasion](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)

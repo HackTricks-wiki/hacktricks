@@ -396,7 +396,7 @@ Driver-install broker के लिए जाँचें कि उसका ca
 
 `pnputil` द्वारा INF खोलने से पहले service अपने validation handles release कर देती है, जिससे [TOCTOU gap](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) बनता है—यहाँ sink executable update के बजाय driver installation है। Oplock का इस्तेमाल check और installer द्वारा file खोलने के बीच substitution का सही समय तय करने के लिए किया जा सकता है। यही IPC अलग-अलग consent prerequisites के तहत [secure-desktop input forwarding](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring) भी expose करता है। <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 - [1] [सलाह – Windows के लिए Netskope Client – Rogue Server के ज़रिए Local Privilege Escalation (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Netskope सुरक्षा सलाह NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – Netskope plugin](https://github.com/AmberWolfCyber/NachoVPN)

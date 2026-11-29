@@ -23,7 +23,7 @@ Visual Studio में C# प्रोजेक्ट खोलना केव
 
 यह developer-project execution surface है, VSIX extension installation नहीं, और अपने आप में privilege escalation भी नहीं है। यदि staged executable किसी malicious adjacent `.exe.config` या DLL का उपयोग करता है, तो [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/) देखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Unit 42 - Blinder Tunnel अभियान ने इराकी बुनियादी ढाँचे को निशाना बनाया](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Visual Studio एकीकरण (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

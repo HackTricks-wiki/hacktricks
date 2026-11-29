@@ -105,7 +105,7 @@ Driver code के लिए ये नियम अपनाएँ:<sup>[[3]](#
 - User-driven operations के लिए `File*BypassAccessCheck` classes का उपयोग न करें। यदि internal code को वास्तव में इनकी आवश्यकता हो, तो उस path को user-controlled access flags से स्वतंत्र authorization decision के अधीन रखें।
 - प्रभावित systems को patch करें। Vulnerable surface तब प्रासंगिक होता है जब Virtual Machine Platform `storvsp.sys` load करता है।<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

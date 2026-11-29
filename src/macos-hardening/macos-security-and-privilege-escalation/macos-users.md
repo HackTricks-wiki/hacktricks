@@ -33,7 +33,7 @@ for i in "${state[@]}"; do sysadminctl -"${i}" status; done;
 
 macOS बाहरी providers के application accounts का भी समर्थन करता है। `accountsd` daemon (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) Accounts-framework डेटा को ब्रोकर करता है, और authentication plug-ins `/System/Library/Accounts/Authentication/` में मिल सकते हैं। ये application/service accounts हैं, और ज़रूरी नहीं कि macOS login window पर लॉगिन करने योग्य identities हों। `accountsd`, ज्ञात account types को `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist` से भी पढ़ता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Apple Developer — Accounts device-management payload](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — BSD permissions and ownership: प्रशासनिक और root accounts](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

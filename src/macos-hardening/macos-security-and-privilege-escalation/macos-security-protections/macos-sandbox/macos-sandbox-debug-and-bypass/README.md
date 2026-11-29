@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Sandbox bypass करने के बाद भी TCC उपयोगकर्ता से पूछेगा कि क्या वह process को desktop से फ़ाइलें पढ़ने की अनुमति देना चाहता है**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Jonathan Levin - Apple Sandbox: दलदल में और गहराई तक (HITB GSEC 2016 स्लाइड्स)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Mac App Store Sandbox से Escape](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

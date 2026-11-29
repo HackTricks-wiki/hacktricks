@@ -53,7 +53,7 @@ zsh -f -c 'zcompile -t "$1"' _ "$lab/.zshenv.zwc"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Zsh startup और shutdown files](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Shell startup environment injection पर security advisory](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

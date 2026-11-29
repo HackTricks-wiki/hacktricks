@@ -331,7 +331,7 @@ Flattened control flow के विश्लेषण के लिए, [bypass
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Sophos X-Ops – AuKill: EDR को निष्क्रिय करने वाला हथियारबंद vulnerable driver (मार्च 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Stealth के लिए EtwEventWrite को patch करना: Detection और Hunting (जून 2024)](https://redcanary.com/blog/etw-patching-detection)

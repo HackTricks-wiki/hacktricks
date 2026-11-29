@@ -32,7 +32,7 @@ pcap के अंदर **malware** को **search** करना शुरू
 
 आपको इसे **IDA** या **Radare** का उपयोग करके **in-depth inspection** के लिए **open** करना चाहिए।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Volatility Usage](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

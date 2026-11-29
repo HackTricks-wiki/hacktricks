@@ -81,7 +81,7 @@ Self-hosted model runners, agent builders, ML demo UIs, compute clusters और 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

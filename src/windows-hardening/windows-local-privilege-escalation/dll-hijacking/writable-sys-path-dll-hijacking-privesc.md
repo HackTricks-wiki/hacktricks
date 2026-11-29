@@ -147,7 +147,7 @@ Get-CimInstance Win32_Service -Filter "Name='Schedule'" | Select-Object Name, St
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Windows DLL Hijacking (उम्मीद है) स्पष्ट किया गया](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [Persistence या Privilege Escalation के लिए लोड की गई संदिग्ध DLL](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

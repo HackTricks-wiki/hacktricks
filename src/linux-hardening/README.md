@@ -19,7 +19,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Qualys CrackArmor तकनीकी सलाह](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Ubuntu CrackArmor vulnerability ज्ञान आधार](https://ubuntu.com/security/vulnerabilities/crackarmor)

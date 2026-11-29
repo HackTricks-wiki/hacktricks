@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft Security Blog — Gatekeeper की कमज़ोर कड़ी: macOS की एक vulnerability का पता लगाना](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — `ditto` के साथ Mac software को वितरण के लिए पैकेज करना](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

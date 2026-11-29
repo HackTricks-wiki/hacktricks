@@ -281,7 +281,7 @@ zipinfo -v suspect.zip | grep -E "file name|offset|comment"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [CTF Forensics Field Guide (Mike's Blog, CTF श्रेणी)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Part 1 – एक multistage dropper (APK ZIP anti-reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

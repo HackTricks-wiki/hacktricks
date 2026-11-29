@@ -313,7 +313,7 @@ Linux या macOS पर इस्तेमाल किए जाने पर
 - `run`: arguments के साथ disk से कोई command execute करें, जिससे target system पर binaries या scripts execute की जा सकें।
 - `pty`: interactive PTY खोलें, जिससे target system पर shell के साथ सीधे interaction किया जा सके।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Mythic Community Agent Feature Matrix](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)

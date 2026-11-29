@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 यह mechanism यहाँ दिखाए गए issue title, `hel`/`hey` markers या खास cipher choices पर निर्भर **नहीं** करता; ये केवल एक implementation की पहचान बताते हैं। दोबारा इस्तेमाल किया जा सकने वाला विचार है mutable host state को bidirectional encrypted objects से अलग करना और दोनों को host ID से bind करना।<sup>[[1]](#references)</sup> GitHub issue के दूसरे transport के लिए, [AdaptixC2 custom listener notes](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema) देखें। Session state ले जाने के बजाय repository credentials को rotate करने वाले issue-comment fallback के लिए, [Web services and dead-drop resolvers](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers) देखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – issues के लिए REST API endpoints](https://docs.github.com/en/rest/issues/issues)

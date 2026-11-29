@@ -499,7 +499,7 @@ Security Event ID 1102 रिकॉर्ड करता है कि Security
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Windows Plug and Play की सफ़ाई](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - सामान्य Windows Processes की जाँच](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

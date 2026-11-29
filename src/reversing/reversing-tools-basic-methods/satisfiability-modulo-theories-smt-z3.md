@@ -293,7 +293,7 @@ else:
     print("failed to solve")
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [उदाहरणों सहित Z3Py मार्गदर्शिका (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Z3 मार्गदर्शिका - बिट-वेक्टर सिद्धांत (Microsoft z3guide)](https://microsoft.github.io/z3guide/)

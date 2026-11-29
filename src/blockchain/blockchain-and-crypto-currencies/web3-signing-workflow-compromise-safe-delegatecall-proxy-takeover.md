@@ -70,7 +70,7 @@ Execution path:<sup>[[1]](#references)[[3]](#references)</sup>
 - **Contract design**: multisig/treasury wallets में arbitrary delegatecall expose करने से बचें, जब तक यह सख्ती से आवश्यक न हो। किसी भी implementation pointer को upgrade primitive मानें: इसे explicit access control से protect करें और delegatecall targets/selectors पर guard लगाएँ; pointer को केवल किसी दूसरे slot में ले जाना अपने-आप में complete defense नहीं है।<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitoring**: treasury funds रखने वाले wallets से delegatecall executions पर और उन proposals पर alert करें जो `operation` को सामान्य `call` patterns से बदलते हैं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Bybit Safe exploit का AnChain.AI forensic breakdown](https://www.anchain.ai/blog/bybit)
 - [2] [Safe bundle compromise का Zero Hour Technology analysis](https://www.panewslab.com/en/articles/7r34t0qk9a15)

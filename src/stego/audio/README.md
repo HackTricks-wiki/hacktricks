@@ -101,7 +101,7 @@ DTMF में प्रत्येक keypad signal को एक low group �
 - `dtmf-detect` browser tool।<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, audio files के लिए offline decoder।<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Flagvent 2025 (Medium) — pink, Santa की Wishlist, Christmas Metadata, Captured Noise](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

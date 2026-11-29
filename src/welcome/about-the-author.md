@@ -10,7 +10,7 @@ Carlos HackTricks का नेतृत्व करते हैं। यह 
 
 HackTricks researchers को new findings साझा करने के लिए भी एक स्थान देता है, जिससे readers current security techniques से updated रह सकें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [HackTricks-wiki/hacktricks — GitHub रिपॉजिटरी](https://github.com/HackTricks-wiki/hacktricks)
 

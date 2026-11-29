@@ -162,7 +162,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [OWASP मशीन लर्निंग सुरक्षा के शीर्ष 10](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google — सुरक्षित AI फ्रेमवर्क (SAIF)](https://saif.google/)

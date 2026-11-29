@@ -101,7 +101,7 @@ OUs पर **Object Auditing** सक्षम करें और इन Window
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [BadSuccessor: Active Directory में privileges बढ़ाने के लिए dMSA का दुरुपयोग – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – जब अच्छे accounts खराब हो जाते हैं: Delegated Managed Service Accounts का शोषण](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

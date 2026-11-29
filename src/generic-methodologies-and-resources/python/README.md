@@ -14,6 +14,6 @@
 - [**Python virtual environments (`venv`) और wheel builds**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**चुने हुए input के MD5 suffix और numeric-zero hash खोजें**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 {{#include ../../banners/hacktricks-training.md}}

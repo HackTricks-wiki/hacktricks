@@ -163,7 +163,7 @@ math.isqrt(2500)  # 50
 
 steganography यूटिलिटी और तकनीक-विशिष्ट संसाधनों के व्यापक संग्रह के लिए, साथ में दिए गए stego-toolkit और 0xRick की चुनी हुई सूची देखें।<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [DominicBreuker/stego-toolkit - लोकप्रिय steganography टूल्स को एक साथ बंडल करने वाली Docker इमेज](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — ECMA-376 ओपन पैकेजिंग कन्वेंशन्स](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

@@ -227,7 +227,7 @@ Process का निरीक्षण कर पाने के बाद obj
 - `sleepimage` मुख्य रूप से **hibernate/safe sleep** scenarios में relevant रहता है, लेकिन modern systems आमतौर पर इसे protect करते हैं। इसलिए इसे **check किए जाने वाले artifact source** के रूप में देखें, न कि reliable acquisition path के रूप में।
 - Recent macOS releases पर **full physical memory imaging** की तुलना में **process-level dumping** आम तौर पर अधिक realistic है, जब तक कि आपके पास boot policy, SIP state और kext loading का control न हो।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [To Allow or Not to get-task-allow: macOS Security Analysis](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
 - [2] [leaks(1) man page](https://keith.github.io/xcode-man-pages/leaks.1.html)

@@ -590,7 +590,7 @@ finish:
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Ubuntu Desktop में USBCreator D-Bus Privilege Escalation](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752: D-Bus service किसी भी unprivileged user को configuration की अनुमति देती है](https://github.com/PixlOne/logiops/issues/473)

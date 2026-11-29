@@ -177,7 +177,7 @@ Privacy Pass एक application feature है; इसे user किसी arbi
 - [ ] Recovery, unrelated identities को bridge किए बिना काम करता है।
 - [ ] Logs, history और temporary share services के लिए shutdown/retention rule मौजूद है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Signal — Phone Number Privacy और Usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

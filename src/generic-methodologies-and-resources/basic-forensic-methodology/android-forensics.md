@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME इसके बजाय `path=/sdcard/ram.lime` के साथ device storage में लिख सकता है, लेकिन इससे device की storage बदलती है और पर्याप्त खाली जगह की आवश्यकता होती है। इस दुष्प्रभाव को रिकॉर्ड करें और प्राप्त image का hash निकालें।<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [NIST SP 800-101 Rev. 1 - Mobile Device Forensics के लिए दिशानिर्देश](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Smartphone Touch Screens पर Smudge Attacks](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

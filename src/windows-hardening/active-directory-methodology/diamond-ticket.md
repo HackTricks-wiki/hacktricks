@@ -95,7 +95,7 @@ python3 psexec.py lab.local/DAuser@dc.lab.local -k -no-pass
 - CVE-2026-20833 के कारण Microsoft ने **RC4 service ticket issuance** को चरणबद्ध तरीके से बंद करना शुरू कर दिया है; KDC पर AES-only etypes लागू करने से domain अधिक सुरक्षित होता है और यह diamond/sapphire tooling के अनुरूप भी है (/opsec पहले से AES को अनिवार्य करता है)। Forged PACs में RC4 मिलाने पर वे समय के साथ अधिक स्पष्ट रूप से संदिग्ध दिखेंगे।<sup>[[6]](#references)</sup>
 - Splunk का Security Content project diamond tickets के लिए attack-range telemetry और *Windows Domain Admin Impersonation Indicator* जैसी detections उपलब्ध कराता है। ये unusual Event ID 4768/4769/4624 sequences और PAC group changes को correlate करती हैं। उस dataset को replay करने (या ऊपर दिए गए commands से अपना dataset बनाने) से T1558.001 के लिए SOC coverage की पुष्टि करने में मदद मिलती है, और साथ ही बच निकलने के लिए ठोस alert logic भी मिलता है।<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Palo Alto Unit 42 – कीमती रत्न: Kerberos हमलों की नई पीढ़ी (2022)](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket: हमें tickets के साथ खेलना पसंद है (2023)](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

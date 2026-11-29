@@ -495,7 +495,7 @@ size -m /bin/ls
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Mach-O slices उतने सीधे-सादे नहीं हैं, जितना आप सोचते होंगे](https://objective-see.org/blog/blog_0x80.html)
 - [2] [dyld_info(1) man page](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

@@ -659,7 +659,7 @@ Payment denial, compliance review या wallet offline होना investigati
 6. Backup/recovery और deliberate audit disclosure test करें।
 7. Required source, ownership, tax, sanctions और engagement records accurate लेकिन access-controlled रखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Observations on data collection by large payment platforms](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

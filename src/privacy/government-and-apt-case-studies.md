@@ -127,7 +127,7 @@ valid accounts + native tools
 | Infrastructure shared और short-lived है | China-nexus ORBs | behavior/topology को cluster करें और समय के साथ role changes track करें |
 | कई weak separations मिलकर प्रभावी बनते हैं | DPRK personas + VPN + crypto + OTC | identity, device, network, payment और physical evidence को join करें |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Volexity — The Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — GRU-controlled Moobot router botnet का Disruption](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

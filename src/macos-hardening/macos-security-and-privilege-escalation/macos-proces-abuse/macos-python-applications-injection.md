@@ -67,7 +67,7 @@ ls -la /tmp/py-bp-executed
 
 `PYTHONWARNINGS`/`PYTHONPATH` के विपरीत, इसके लिए target को वास्तव में `breakpoint()` call तक पहुंचना ज़रूरी है, लेकिन यह named module के केवल **import side effects** के ज़रिए भी काम करता है (इसे किसी भी importable module पर point करें—उदाहरण के लिए, ऐसा module जिसे `PYTHONPATH` में सबसे पहले रखा गया हो—जिसके top level पर code चलता हो)। `PYTHONBREAKPOINT=0` इस hook को पूरी तरह disable कर देता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Environment Variables के साथ Hacking - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — साइट-विशिष्ट configuration hook](https://docs.python.org/3/library/site.html)

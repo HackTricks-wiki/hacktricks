@@ -99,7 +99,7 @@ Historically, built-in weak keys ये थीं:<sup>[[4]](#references)</sup>
 
 इसलिए modern lesson generic है: जब भी किसी low-privileged principal के पास **`HKLM\SYSTEM\CurrentControlSet\Services\<service>`** पर **`CreateSubKey`** हो, तो finding को dismiss करने से पहले जांचें कि क्या **`Performance`** child key पर्याप्त है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft Learn - Creating the Application's Performance Key](https://learn.microsoft.com/en-us/windows/win32/perfctrs/creating-the-applications-performance-key)
 - [2] [BirkeP - Active Directory Domain Services Elevation of Privilege Vulnerability (CVE-2025-21293)](https://birkep.github.io/posts/Windows-LPE/)

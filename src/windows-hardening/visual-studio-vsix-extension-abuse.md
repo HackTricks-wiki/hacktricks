@@ -79,7 +79,7 @@ VS Code एक अलग extension host और manifest का उपयोग �
 
 एक अलग project-load attack, VSIX install किए बिना malicious [MSBuild `GetFrameworkPaths` target](visual-studio-project-msbuild-execution.md) execute कर सकता है।<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [MDSec - Visual Studio Extensions पर पुनर्विचार](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - VisualStudio.Extensibility के बारे में](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

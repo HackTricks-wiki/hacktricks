@@ -90,7 +90,7 @@ Mandatory Label\Low Mandatory Level:(NW)
 
 इन restrictions के कारण, सबसे सुरक्षित तरीका यह है कि **हर process को उस सबसे कम integrity level पर चलाया जाए, जो उसे अपना intended work करने की अनुमति देता हो**।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft Learn – Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – MANDATORY_LEVEL enumeration](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

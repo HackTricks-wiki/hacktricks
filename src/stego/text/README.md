@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 यदि ranges में हर declaration में कई मान हों, तो पहले commas पर split करें और फिर normalize करें (`tr ',+' '\n'`)। Formatting असंगत होने पर Python bytes को parse और emit कर सकता है।<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Unicode Technical Report #36: Unicode सुरक्षा संबंधी विचार](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: Zero-Width Characters और Homoglyphs के साथ Unicode Steganography](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

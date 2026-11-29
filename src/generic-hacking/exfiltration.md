@@ -632,7 +632,7 @@ wine exe2bat.exe nc.exe nc.txt
 
 फिर टेक्स्ट को windows-shell में कॉपी-पेस्ट करें और `nc.exe` नाम की एक फ़ाइल बन जाएगी।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Windows में फ़ाइलें ट्रांसफ़र करना](https://chryzsh.gitbooks.io/pentestbook/content/transfering_files_to_windows.html)
 - [2] [Google Public DNS - DNS-over-HTTPS (DoH)](https://developers.google.com/speed/public-dns/docs/doh)

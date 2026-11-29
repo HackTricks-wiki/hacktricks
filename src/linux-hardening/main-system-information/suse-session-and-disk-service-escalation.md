@@ -14,7 +14,7 @@ CVE-2025-6019, `udisks2` के माध्यम से उपयोग कि
 
 निष्क्रिय समीक्षा के लिए, UDisks service metadata, `org.freedesktop.udisks2.modify-device` policy, `xfs_growfs` और इंस्टॉल किए गए `libbd_fs2` package की जाँच करें। SUSE, openSUSE Leap 15.6 के लिए `libbd_fs2` version `2.26-150400.3.5.1` को ठीक किया गया version बताता है; सटीक fixed release उत्पाद पर निर्भर करता है। केवल policy और package की मौजूदगी इस बात का प्रमाण नहीं है कि caller किसी device को mount या resize कर सकता है। जाँच के दौरान mounts में बदलाव करने या D-Bus methods चलाने से बचें।<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [SUSE CVE-2025-6018 सलाह](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [SUSE pam-config सुरक्षा अपडेट](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)

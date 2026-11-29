@@ -86,7 +86,7 @@ Target करने के लिए आम sensitive paths:
 - CA-key path के बाहर application secrets के लिए, DPAPI या DPAPI-NG किसी copied data file को user, machine, group या किसी अन्य authorized principal से सुरक्षित करके उसे अपर्याप्त बना सकते हैं। इससे compromised principal को पहले से accessible plaintext सुरक्षित नहीं होता।<sup>[[4]](#references)</sup>
 - Uploads, temp और extraction paths को non-executable और अलग रखें (web context defense, जो अक्सर इस post-exploitation chain के साथ इस्तेमाल होती है)।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft – Perform volume maintenance tasks (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege used to read CA key → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

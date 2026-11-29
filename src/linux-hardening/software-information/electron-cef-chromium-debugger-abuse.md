@@ -262,7 +262,7 @@ macOS-विशिष्ट Chromium relaunch, extension और CDP tradecraft �
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - CEF/Chromium debugger निरीक्षण और exploitation टूल](https://github.com/taviso/cefdebug)

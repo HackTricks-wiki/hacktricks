@@ -65,7 +65,7 @@
 * **फ्यूचर्स:** लाभ या नुकसान एक्सपायरी पर बाज़ार कीमत और कॉन्ट्रैक्ट में सहमत कीमत के अंतर पर आधारित होता है।
 * **ऑप्शंस:** खरीदार को तब लाभ होता है जब बाज़ार उसके पक्ष में स्ट्राइक कीमत से आगे, चुकाए गए प्रीमियम से अधिक बढ़ता है। यदि ऑप्शन एक्सरसाइज़ नहीं किया जाता, तो प्रीमियम अपने पास रखने से विक्रेता को लाभ होता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [CFTC - फ्यूचर्स बाज़ारों का आर्थिक उद्देश्य](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - फ्यूचर्स बाज़ार की मूल बातें](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

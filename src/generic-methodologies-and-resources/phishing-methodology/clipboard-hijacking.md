@@ -297,7 +297,7 @@ Red Canary की हालिया telemetry से पता चलता ह
   discord-invite-hijacking.md
   {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [क्लिक को रोकें: ClickFix Attack Vector से बचाव](https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/)
 - [2] [Pastejacking PoC – GitHub](https://github.com/dxa4481/Pastejacking)

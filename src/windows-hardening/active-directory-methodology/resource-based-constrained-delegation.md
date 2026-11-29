@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - अगर LDAP signing/channel binding **disabled** हैं और आप machine account बना सकते हैं, तो **KrbRelayUp** जैसे tools coerced Kerberos auth को LDAP पर relay कर सकते हैं, target computer object पर आपके machine account के लिए `msDS-AllowedToActOnBehalfOfOtherIdentity` सेट कर सकते हैं और off-host से S4U के ज़रिए तुरंत **Administrator** का impersonation कर सकते हैं।<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [कुत्ते को दुम हिलाना: Active Directory पर हमला करने के लिए Resource-Based Constrained Delegation का दुरुपयोग](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Delegation पर एक और बात – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

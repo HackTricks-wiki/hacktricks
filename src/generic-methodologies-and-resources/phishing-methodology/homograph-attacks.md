@@ -97,7 +97,7 @@ print(puny)  # xn--ypal-9nd08d.com
 
 ये samples Unit 42 research (July 2025) से लिए गए हैं और दिखाते हैं कि automated analysis को bypass करने के लिए homograph abuse को URL redirection और CAPTCHA evasion के साथ कैसे जोड़ा जाता है।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [The Homograph Illusion: Everything वैसा नहीं है जैसा दिखता है](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Unicode Character Code Charts](https://www.unicode.org/charts/)

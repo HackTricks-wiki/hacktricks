@@ -206,7 +206,7 @@ Reference writeup (HTB Kryptos):
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Trail of Bits – Cryptography में लापरवाही बनाम शिल्प-कौशल](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - Block Cipher Modes of Operation के लिए अनुशंसा](https://csrc.nist.gov/pubs/sp/800/38/a/final)

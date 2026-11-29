@@ -134,7 +134,7 @@ Firmware patching संभव होने पर, RE को तेज़ क�
 - Payloads को flash में लिखने से पहले छोटे payloads test करने के लिए
 - Function pointers, strings और descriptor tables को सुरक्षित रूप से recover करने के लिए
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Pwnd Blaster: Hacking your PC using your speaker without ever touching it](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

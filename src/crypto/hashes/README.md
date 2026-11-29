@@ -188,7 +188,7 @@ Python API और इसके समकक्ष Go और Rust implementations
 
 किसी recovered secret को दूसरे account पर इस्तेमाल करने के लिए यह प्रमाण भी चाहिए कि वहाँ उजागर किया गया hash **उसी** secret और transform से बनाया गया था, साथ ही credential या login का एक अलग रास्ता भी चाहिए। root के रूप में चलने वाले hashing helper की समीक्षा oracle के रूप में तभी करनी चाहिए, जब कम privileges वाला user उसे लागू policy के तहत चला सके; passive host enumeration के लिए इसे चलाना या चुने हुए passwords देना ज़रूरी नहीं है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [SkullSecurity - Hash length-extension attacks के बारे में वह सब कुछ जो आपको जानना चाहिए](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Keyed-Hash Message Authentication Code](https://csrc.nist.gov/pubs/fips/198-1/final)

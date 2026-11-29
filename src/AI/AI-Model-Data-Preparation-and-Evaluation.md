@@ -254,7 +254,7 @@ Pairwise judge के अधिकृत परीक्षण के लिए,
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [scikit-learn - डेटा का preprocessing](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - अनुपलब्ध मानों का imputation](https://scikit-learn.org/stable/modules/impute.html)

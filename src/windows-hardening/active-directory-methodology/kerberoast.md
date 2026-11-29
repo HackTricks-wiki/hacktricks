@@ -285,7 +285,7 @@ Get-WinEvent -FilterHashtable @{Logname='Security'; ID=4769} -MaxEvents 1000 |
 - User accounts से गैर-ज़रूरी SPNs हटाएँ।<sup>[[7]](#references)</sup>
 - यदि managed accounts का उपयोग संभव न हो, तो लंबे, random service account passwords (25+ chars) का उपयोग करें; आम passwords पर रोक लगाएँ और नियमित रूप से audit करें।<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [HTB: Breach – NetExec LDAP kerberoast + व्यवहार में hashcat cracking](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 इसका परिणाम stack-based detections के लिए trust-boundary की एक गंभीर विफलता है: किसी chain में केवल mapped, symbolizable Apple-framework PCs हो सकते हैं, फिर भी वह वास्तविक control flow को दर्शाए, यह ज़रूरी नहीं। इसलिए Unwind output को execution trace मानने के बजाय, thread की executable-memory provenance और sensitive API के आसपास होने वाले वास्तविक transitions के स्वतंत्र प्रमाणों से corroborate किया जाना चाहिए।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [MDSec - Apple Silicon पर ARM64 stack internals और obfuscation](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Mach-O compact unwind encoding की परिभाषाएँ](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

@@ -151,7 +151,7 @@ AI CLI अक्सर अतिरिक्त टूल तक पहुँच
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [ध्यान आकर्षित करना: adversaries AI CLI tools का दुरुपयोग कैसे कर रहे हैं (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Model Context Protocol (MCP)](https://modelcontextprotocol.io)

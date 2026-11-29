@@ -660,7 +660,7 @@
 7. अपने नियंत्रण वाले हर component के logs compare करें।
 8. residual timing, provider, endpoint और physical links record करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [EFF — आपके लिए सही VPN चुनना](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

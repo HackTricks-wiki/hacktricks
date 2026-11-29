@@ -894,7 +894,7 @@ Application layer की एक आम गलती यह है कि untrust
 - Latency और token reporting में padding / normalization पर विचार करें; ध्यान रहे कि timing defenses शोरयुक्त और महँगे होते हैं।
 - Providers को reasoning artifacts को account, session, model, request और transcript context से cryptographically bind करना चाहिए, ताकि cross-context replay अस्वीकार किया जा सके।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 - [1] [आपके AI agent का config ही अब payload है: हमलावर developer agent harness को कैसे निशाना बना रहे हैं](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [हमलावरों के लिए prompt injection engineering: GitHub Copilot का शोषण](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Prompt Injection के ज़रिए GitHub Copilot में Remote Code Execution](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

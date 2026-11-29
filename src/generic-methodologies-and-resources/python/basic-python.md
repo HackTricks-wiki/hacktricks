@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` **secure नहीं है**; attacker-controlled bytes को कभी unpickle न करें।
 - और गहरी offensive tricks के लिए [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) और [Python deserializations](../../pentesting-web/deserialization/README.md) देखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Python tarfile दस्तावेज़](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – tarfile.extractall() के लिए Filter](https://peps.python.org/pep-0706/)

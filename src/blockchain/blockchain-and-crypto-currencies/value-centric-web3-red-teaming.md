@@ -101,7 +101,7 @@ Telemetry streams को इस तरह instrument करें कि हर 
   2. Monitoring latency पर दबाव डालने के लिए transfers तेज़ करें (कुछ मिनटों/blocks के भीतर multi-hop)।
 - **Measurement**: Telemetry और commercial chain analytics में events correlate करने में लगने वाला समय, reconstructed path की पूर्णता, वास्तविक incident में freezing के choke points पहचानने की क्षमता, और असामान्य cross-chain velocity/value के लिए alert की सटीकता।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [डिजिटल assets के लिए AADAPT(TM) Cyber Threat Framework (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Red Team Roadmap के रूप में MITRE AADAPT Framework (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

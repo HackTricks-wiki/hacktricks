@@ -50,7 +50,7 @@ Firmware की दो स्वतंत्र कार्रवाइया�
 
 अलग से, firmware SWO pad को किसी दूसरे peripheral पर remap कर सकता है। उदाहरण में, GPIO alternate-function setup ने PB3 को I2C2 SDA पर switch कर दिया, इसलिए कोई भी decoder setting उस wire पर trace वापस नहीं ला सकती थी। Firmware में संबंधित GPIO initialization खोजें, फिर या तो उसके call sites को समान आकार वाले Thumb NOPs (`0xBF00` प्रति halfword) से बदलें, या core को halt करके SWD के ज़रिए trace-compatible pin configuration बहाल करें। दोनों तरीकों से उस pin पर इस्तेमाल हो रहा peripheral बंद हो सकता है; runtime restore को firmware फिर से overwrite भी कर सकता है। Runtime पर pin बहाल करते समय, मौजूदा HCLK के लिए SWO divider सेट करें।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [निर्देशों का अनुसरण: ETM, ITM और TPIU के साथ Live ARM Tracing](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD ETM/TPIU configuration](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

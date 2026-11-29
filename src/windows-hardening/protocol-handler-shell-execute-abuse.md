@@ -41,7 +41,7 @@ Markdown या HTML रेंडर करने वाले Windows applicati
 ```
 - ZDI द्वारा बताए गए vendor fix में स्वीकार किए जाने वाले targets को local files और HTTP(S) तक सीमित किया गया है। जरूरत के अनुसार अन्य installed protocol handlers के लिए भी detections बढ़ाएँ, क्योंकि registered attack surface हर system पर अलग होता है।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 - [1] [CVE-2026-20841: Windows Notepad में मनमाना कोड निष्पादन](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

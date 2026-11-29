@@ -18,7 +18,7 @@ User traffic के लिए IPsec या VPN tunnel, पहले से म�
 
 शुरुआती I/Q निरीक्षण के लिए [radio signal analysis](../hardware-hacking/radio.md) देखें। Board-side firmware और parser की जाँच के लिए [firmware analysis](../firmware-analysis/) देखें। अन्य interfaces के लिए [Radio Hacking overview](./) पर लौटें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Bisping et al. - VSAT Satellite Modems पर Wireless Signal Injection Attacks (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - मौजूदा VSAT System Practices में अंतर्निहित सुरक्षा समस्याओं का पता लगाना: VSAsTer (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

@@ -276,7 +276,7 @@ Reader की requests के अनुसार parameterization (book ASIN, pa
 - उद्धृत 920-page test में, 361 unique glyphs का मिलान (100%) हुआ, जिसका औसत SSIM 0.9527 था।<sup>[[1]](#references)</sup>
 - Source report के अनुसार reconstructed EPUB मूल से लगभग indistinguishable था।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [मैंने Amazon के Kindle Web Obfuscation को reverse किया क्योंकि उनका App बेकार था (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – SVG से PNG renderer](https://cairosvg.org/)

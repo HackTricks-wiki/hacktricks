@@ -94,7 +94,7 @@ Public writeup में दिए गए सामान्य tools:<sup>[[1]]
 - **EFSRPC / PetitPotam-style** triggers जैसे coercion opportunities की समीक्षा करें<sup>[[1]](#references)</sup>
 - जहां संभव हो SMB signing लागू करें; Synacktiv ने विशेष रूप से बताया है कि इसने Windows 11 24H2 पर उनके relay को block किया<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

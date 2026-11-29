@@ -61,7 +61,7 @@ ShadowSpray उन domain objects को enumerate करता है जिन
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Shadow Credentials: Account Takeover के लिए Key Trust Account Mapping का दुरुपयोग](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - msDS-KeyCredentialLink में बदलाव करके AD accounts पर कब्ज़ा करने का tool](https://github.com/eladshamir/Whisker)

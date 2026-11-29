@@ -40,7 +40,7 @@ KYC या liveness integration की समीक्षा करते सम
 - **stable या predictable challenges** का उपयोग करता है जिन्हें पहले से record करके generation pipeline में feed किया जा सकता है;
 - **`getUserMedia` monkeypatching**, virtual cameras, inconsistent browser hardware telemetry या missing device attestation को detect करता है।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Synacktiv - KYC: Generative video models का उपयोग करके age verification bypass करना](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

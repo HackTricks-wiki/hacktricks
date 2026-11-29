@@ -338,7 +338,7 @@ sudo sqlite3 /Library/Application\ Support/ApplePushService/aps.db
 - **The Bulletin Board**: यह iOS में एक banner दिखाता है, जो गायब हो जाता है और Notification Center में संग्रहीत रहता है।
 - **`NSUserNotificationCenter`**: macOS की legacy notification-center service। पुराने releases में, database आमतौर पर `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db` में होता है; Sequoia और बाद के versions में, यह `~/Library/Group Containers/group.com.apple.usernoted/db2/db` में चला गया।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [HelpNetSecurity – macOS gcore entitlement ने Keychain master key extraction की अनुमति दी (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Keychain data protection](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

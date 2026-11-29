@@ -94,7 +94,7 @@ Linux पर, host का ancestor PID namespace किसी container के c
 
 जब host credentials, capabilities और LSM/ptrace policy इसकी अनुमति देते हैं, तो उचित privileges वाला host investigator **process memory dump** कर सकता है और **credentials** खोज सकता है, ठीक [**निम्न उदाहरण की तरह**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory)।<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Docker container diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

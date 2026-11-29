@@ -212,7 +212,7 @@ capsh --print 2>/dev/null | grep -E 'Current:|Bounding'
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [runc सुरक्षा सलाह: mount race conditions के कारण "masked path" के दुरुपयोग से container escape (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Tool Release – insject: Linux Namespace Injector](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

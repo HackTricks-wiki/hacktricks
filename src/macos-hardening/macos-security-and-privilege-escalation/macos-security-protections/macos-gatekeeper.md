@@ -589,7 +589,7 @@ filesystem-, flag-, ACL-, और AppleDouble-आधारित primitives क�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Apple Platform Security: macOS Sonoma 14.4 की सुरक्षा सामग्री के बारे में (इसमें CVE-2024-27853 शामिल है)](https://support.apple.com/en-us/HT214084)
 - [2] [Eclectic Light: macOS अब apps की provenance को कैसे track करता है](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)

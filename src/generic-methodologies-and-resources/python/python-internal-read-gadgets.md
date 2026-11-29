@@ -99,7 +99,7 @@ Environment variables अक्सर read से full compromise तक पह�
 
 Recent CTFs और pyjail research attribute access और subclass enumeration का उपयोग करके बनाए गए reliable read chains दिखाते हैं। [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker) जैसी community-maintained lists सैकड़ों minimal gadgets को catalog करती हैं, जिन्हें objects से `__globals__`, `sys.modules` और अंततः sensitive data तक traverse करने के लिए combine किया जा सकता है।<sup>[[2]](#references)</sup> Raw subclass indexes के बजाय **attribute/name based searches** को प्राथमिकता दें, क्योंकि `os._wrap_close`, `FileLoader`, `warnings.catch_warnings` आदि की position Python versions और अतिरिक्त imported libraries के साथ बदलती रहती है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Django cryptographic signing docs](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – Python sandbox gadget wiki](https://github.com/jailctf/pyjailbreaker)

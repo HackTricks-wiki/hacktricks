@@ -33,7 +33,7 @@ Universal Remote mode में power button दबाना काफ़ी ह
 
 Flipper Zero **इन्फ्रारेड सिग्नल कैप्चर कर सकता है**। अगर वह protocol और command पहचान लेता है, तो decoded representation सहेजता है; अन्यथा, वह बाद में फिर से चलाने के लिए raw timing data सहेज सकता है।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Flipper Zero Infrared Port से TVs पर नियंत्रण पाना](https://blog.flipperzero.one/infrared/)
 

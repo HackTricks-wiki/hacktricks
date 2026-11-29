@@ -68,7 +68,7 @@ popfq
 
 यदि handler को केवल एक step चाहिए, तो आगे बढ़ने से पहले resumed context के `EFlags` में `0x100` clear करें। साथ ही, triggering address और debug state जाँचकर TF-driven steps और hardware-breakpoint events में अंतर करें; दोनों `EXCEPTION_SINGLE_STEP` के रूप में दिखाई दे सकते हैं।<sup>[[8]](#references)[[9]](#references)</sup> WinDbg की `sxe`, `sxd` और `sxi` first-/second-chance settings के लिए, [WinDbg exception automation](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception) देखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Check Point Research - Anti-Debug: Exceptions](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Debugger Exception Handling](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

@@ -44,7 +44,7 @@ WPA/WPA2 के लिए Wireshark को आम तौर पर EAPOL four-wa
 
 Wi-Fi traffic रिकवर करने के बाद application-layer TLS decryption के लिए, [Wireshark tricks](wireshark-tricks.md#decrypting-tls) देखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Wireshark User's Guide: WLAN Traffic](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

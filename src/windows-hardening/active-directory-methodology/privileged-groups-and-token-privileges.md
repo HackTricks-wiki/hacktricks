@@ -383,7 +383,7 @@ sc.exe \\dc01 qc <service>
 
 अगर किसी service ACL में इस group को change/start rights मिले हैं, तो service को किसी मनमाने command पर सेट करें, उसे `LocalSystem` के रूप में start करें और फिर मूल `binPath` बहाल करें। अगर service control पर पाबंदी है, तो `NTDS.dit` कॉपी करने के लिए ऊपर बताई गई `Backup Operators` techniques अपनाएँ।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [ired.team – Privileged Accounts और Token Privileges](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Privilege Escalation के लिए SeLoadDriverPrivilege का दुरुपयोग](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

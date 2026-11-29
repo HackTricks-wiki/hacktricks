@@ -161,7 +161,7 @@ Challenges में आम संकेत:
 - Sage CTF crypto templates: https://github.com/defund/coppersmith
 - सर्वे-शैली का संदर्भ: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Trail of Bits - polynomials के ज़रिए "short-sleeve" RSA keys को factor करना](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)

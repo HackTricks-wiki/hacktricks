@@ -123,7 +123,7 @@ Zero-copy networking का audit करते समय, खोज को क�
 
 एक robust fix में वे सभी रास्ते शामिल होने चाहिए जिनसे skb बना रह सकता है—जिसमें action continuation और recirculation भी शामिल हैं—और `skb_shinfo()` साझा करने वाले clones का भी ध्यान रखना चाहिए। Consumer side पर, authentication failure, in-place AEAD transform द्वारा पहले ही किए जा चुके plaintext writes को undo नहीं करता। इसलिए decryption शुरू होने से पहले foreign-storage checks किए जाने चाहिए।<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Doyensec netdev fix series: forwarded skb से zerocopy frag markers न हटाएँ](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Open vSwitch के Forwarded-SKB Marker Stripping से Deterministic ESP Page-Cache LPE संभव](https://blog.doyensec.com/2026/09/17/ovs.html)

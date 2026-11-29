@@ -171,7 +171,7 @@ Ordering को प्रमाण नहीं, बल्कि एक सं�
 - `/proc/<pid>/fd` तक access को restrict करें; इन links को dereference करना ptrace access checks और file permissions द्वारा नियंत्रित होता है।<sup>[[6]](#references)</sup> जहाँ संभव हो, व्यापक process metadata और cross-user inspection को restrict करें।
 - Writable mount points, privileged files के unexpected hardlinks और deleted-but-open sensitive files को monitor करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [mount(8) — Linux manual page](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — Linux manual page](https://man7.org/linux/man-pages/man8/debugfs.8.html)

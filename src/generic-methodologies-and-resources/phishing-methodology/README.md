@@ -702,7 +702,7 @@ Defence tips:
 - gated content सामने लाने के लिए crawlers को mobile-like fingerprints और JS enabled के साथ चलाएँ।
 - नए registered domains पर `POST /detect` के बाद आने वाले संदिग्ध 500 responses पर alert करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Phishing में इस्तेमाल होने वाले Domain Variations बनाना (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Phishing ढूँढ़ना: Tools और Techniques (0xPatrik)](https://0xpatrik.com/phishing-domains/)

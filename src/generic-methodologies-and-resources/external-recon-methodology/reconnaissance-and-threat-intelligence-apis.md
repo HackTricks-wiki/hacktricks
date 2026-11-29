@@ -125,7 +125,7 @@ IP geolocation, data-center, ASN, proxy/VPN और संबंधित enrichm
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) subdomain-discovery के लिए online interface देता है।<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

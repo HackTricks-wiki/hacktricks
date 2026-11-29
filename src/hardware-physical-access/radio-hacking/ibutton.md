@@ -39,7 +39,7 @@ iButtons पर Flipper Zero से हमला किया जा सकत�
 flipper-zero/fz-ibutton.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Flipper Zero से iButton को समझना](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — Software के ज़रिए 1-Wire communication](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)

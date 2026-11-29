@@ -44,7 +44,7 @@ WhisperHijack एक मौजूदा native x64 process के विरु�
 
 `NtWriteVirtualMemory` का न होना यह **नहीं** दर्शाता कि target में कोई writes नहीं होतीं: `GetThreadDescription` और `RtlMoveMemory` उन्हें target के भीतर करते हैं।<sup>[[1]](#references)[[3]](#references)</sup> सामान्य user APC delivery भी चुने गए thread द्वारा अपनी APC queue को process करने पर निर्भर करती है; `WrQueue` snapshot और alert से तत्काल execution की सामान्य गारंटी नहीं मिलती।<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup> यह उदाहरण remote-thread creation, suspension और direct context replacement से बचता है, लेकिन इसके APCs और protection transition से इसका पता लगाया जा सकता है।<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Check Point Research – Thread Name-Calling](https://research.checkpoint.com/2024/thread-name-calling-using-thread-name-for-offense/)
 - [2] [Check Point Research – Waiting Thread Hijacking](https://research.checkpoint.com/2025/waiting-thread-hijacking/)

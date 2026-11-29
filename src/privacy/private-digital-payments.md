@@ -108,7 +108,7 @@ Crypto-specific choices के लिए [Cryptocurrency Privacy](cryptocurrency
 - [ ] Threshold avoidance, prohibited counterparty, mule, stolen credential या third-party identity शामिल नहीं है।
 - [ ] Required receipts, approvals, tax records और recovery information encrypted और access-controlled हैं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [US CFPB — Consumer Payment और अन्य Personal Financial Data के Collection, Use और Monetization के संबंध में Information का अनुरोध](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [European Central Bank — euro area में consumers के payment attitudes पर Study (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

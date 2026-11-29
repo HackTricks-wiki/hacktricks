@@ -1146,7 +1146,7 @@ Trust के पार authentication होने पर, AD द्वारा
 दोनों स्थितियों में एक forest से दूसरे forest तक **attack surface बढ़ जाता है**। Certificate template की settings का attacker द्वारा शोषण करके foreign domain में अतिरिक्त privileges प्राप्त किए जा सकते हैं।<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [aniqfakhrul/CVE-2026-54121 PoC repository](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Certighost तकनीकी विश्लेषण](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

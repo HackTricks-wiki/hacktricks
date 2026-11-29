@@ -32,7 +32,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 ```
 Serial number को authenticator नहीं, बल्कि identifier मानें: enrollment या ownership से जुड़े निर्णय लेने से पहले संबंधित Apple या MDM inventory workflow के माध्यम से device की पुष्टि करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [MacRumors - Apple ने randomized serial numbers पर संक्रमण शुरू किया](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - अपने Mac का model name और serial number खोजें](https://support.apple.com/en-us/102767)

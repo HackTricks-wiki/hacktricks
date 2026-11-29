@@ -16,7 +16,7 @@ Radio security testing में जाँचा जाता है कि क�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Great Scott Gadgets - HackRF के साथ Software Defined Radio](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

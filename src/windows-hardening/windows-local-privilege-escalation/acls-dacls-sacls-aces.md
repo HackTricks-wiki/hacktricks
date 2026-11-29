@@ -145,7 +145,7 @@ ACEs, ACL में मौजूद अलग-अलग rules होते ह�
 | 30          | Generic Write                      | File में लिखने के लिए आवश्यक सभी चीज़ें   |
 | 31          | Generic Read                       | File पढ़ने के लिए आवश्यक सभी चीज़ें       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [System ACLs का उपयोग कैसे करता है - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL और ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

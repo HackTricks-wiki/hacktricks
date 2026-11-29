@@ -126,7 +126,7 @@ Sanitization से evidence या authenticity को नुकसान प�
 - [ ] Provider-visible metadata और retention period समझे गए हैं।
 - [ ] Teardown, evidence retention और account-recovery procedures documented हैं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [EFF Surveillance Self-Defense — आपकी Security Plan](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Social Networks पर अपनी सुरक्षा करना](https://ssd.eff.org/module/protecting-yourself-social-networks)

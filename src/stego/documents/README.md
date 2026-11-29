@@ -54,7 +54,7 @@ Office Open XML फ़ाइलें (`.docx`, `.xlsx`, और `.pptx`) Open Pa
 - `word/_rels/` for external relationships
 - embedded media in `word/media/`
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Poppler pdfdetach मैनुअल](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [qpdf दस्तावेज़ - QDF mode और object streams](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

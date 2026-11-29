@@ -123,7 +123,7 @@ Push notification configs में webhook URL और वे credentials सं
 
 Agent card fields और task results भी calling agent के लिए untrusted input हैं। [AI Prompts](AI-Prompts.md#third-party-or-indirect-prompt-injection) में दी गई indirect prompt injection techniques और [AI Agent Security Methodology](AI-Agent-Security-Methodology.md) में दिए गए inter-agent trust checks से उनका परीक्षण करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [A2A Protocol Specification](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — Agent2Agent Protocol (A2A) की घोषणा](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

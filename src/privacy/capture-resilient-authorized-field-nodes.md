@@ -237,7 +237,7 @@ Pass criteria: zero personal accounts/workstation keys; zero cross-engagement �
 6. Venue NAC/DHCP reservations, broker routes, DNS, cloud roles, alert rules और temporary contacts हटाएं।
 7. Observed detection, missed telemetry, quarantine तक का समय और capture द्वारा exposed प्रत्येक artifact को document करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

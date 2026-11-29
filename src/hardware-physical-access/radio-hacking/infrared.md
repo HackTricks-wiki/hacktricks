@@ -133,7 +133,7 @@ Firmware 1.0 (सितंबर 2024) ने universal-remotes library का �
 * वर्गीकृत क्षेत्रों के आसपास IR-cut फ़िल्टर या continuous-wave डिटेक्टर लगाएँ, ताकि ऑप्टिकल covert channels बाधित हों।
 * उन कैमरों/IoT उपकरणों की फ़र्मवेयर अखंडता की निगरानी करें जिनमें नियंत्रित किए जा सकने वाले IR LEDs हों।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Flipper Zero इन्फ्रारेड ब्लॉग पोस्ट](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen Attack: बहु-चैनल रिमोट कंट्रोल की नकल के ज़रिए Smart TV पर कब्ज़ा (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

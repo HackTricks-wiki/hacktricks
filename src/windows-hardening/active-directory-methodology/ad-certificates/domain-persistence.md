@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 यदि domain controllers **Full Enforcement** में हैं, तो `-sid <victim SID>` जोड़ें (या ऐसा template इस्तेमाल करें जिसमें SID security extension अब भी शामिल हो), ताकि renewed leaf certificate, `altSecurityIdentities` को छुए बिना, मज़बूती से map होता रहे। CA admin अधिकार वाले attackers, खुद को cert जारी करने से पहले, renewed lifetimes बढ़ाने के लिए `policy\RenewalValidityPeriodUnits` में बदलाव भी कर सकते हैं।<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft KB5014754 – Windows domain controllers पर certificate-based authentication में बदलाव (enforcement समयरेखा और strong mappings)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – Command Reference और forge/auth का उपयोग](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

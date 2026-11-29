@@ -127,7 +127,7 @@ x64 systems के लिए, `libcorclr.dll` में symbol `_hlpDynamicFuncT
 
 PowerShell में injection के लिए पूरा POC code [यहाँ](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6) उपलब्ध है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Adam Chester (xpnsec) - Third Party Frameworks के माध्यम से macOS Injection](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [.NET runtime host startup hook design](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)

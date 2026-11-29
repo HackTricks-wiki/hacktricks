@@ -301,7 +301,7 @@ Repo: https://github.com/dhsdshdhk/stegpy
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Flagvent 2025 (Medium) — pink, Santa की Wishlist, Christmas Metadata, Captured Noise](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [HackVent 2024 write-up — Twisted Colors](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

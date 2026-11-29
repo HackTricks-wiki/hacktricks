@@ -39,7 +39,7 @@ misc::memssp
 
 जहाँ compatible हो, अतिरिक्त LSA protection enable करें और unsigned या unexpected SSP DLLs की जाँच करें। Microsoft LSA protection को विशेष रूप से ऐसे code injection के विरुद्ध control के रूप में document करता है, जो credentials को compromise कर सकता है।<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft Learn - SSP/AP DLLs को register करना](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

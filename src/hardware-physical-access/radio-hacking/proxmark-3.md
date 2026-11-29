@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 आप tag readers को fuzz करने के लिए एक script बना सकते हैं। किसी valid card का data copy करने के बाद, बस एक Lua script लिखें जो एक या अधिक random bytes को randomize करे और हर iteration में जांचे कि reader crash होता है या नहीं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Proxmark3 विकी: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3 विकी: HF Magic कार्ड](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

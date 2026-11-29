@@ -447,7 +447,7 @@ cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
 अपने repo में fuzz target जोड़ें और उसे अपने pipeline में चलाएँ।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [RustSec Advisory Database](https://rustsec.org)
 - [2] [Cargo-vet: "अपनी Rust Dependencies का ऑडिट करना"](https://mozilla.github.io/cargo-vet/)

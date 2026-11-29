@@ -35,7 +35,7 @@
 - **xc** Linux और Windows के लिए एक छोटा cross-platform reverse shell है।<sup>[[7]](#references)</sup>
 - **pyminifier** shell generator नहीं है, लेकिन उपयोगी होने पर Python payloads को minify या obfuscate कर सकता है।<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [reverse-shell.sh - Reverse shell जनरेटर](https://reverse-shell.sh/)
 - [2] [revshells.com - Reverse shell जनरेटर](https://www.revshells.com/)

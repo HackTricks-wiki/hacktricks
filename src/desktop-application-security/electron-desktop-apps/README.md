@@ -591,7 +591,7 @@ npm start
 
 पहले प्रकाशित पता, मौजूदा bookmarks के लिए: [Electron desktop apps](https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-web/electron-desktop-apps/index.html#rce-xss--contextisolation)। पूरे पेज का route यहाँ redirect होता है; ऐतिहासिक fragment को बनाए नहीं रखा गया है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Electron applications में Phishing और credential harvesting](https://shabarkin.medium.com/unsafe-content-loading-electron-js-76296b6ac028)
 - [2] [Facebook Messenger Desktop App में Arbitrary File Read](https://medium.com/@renwa/facebook-messenger-desktop-app-arbitrary-file-read-db2374550f6d)

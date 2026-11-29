@@ -509,7 +509,7 @@ Decryption से पूरी JSON configuration मिलती है, जि
 
 > सुझाव: अन्य encrypted artefacts (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) DPAPI से **बिना** entropy (`16` zero bytes) के सुरक्षित किए जाते हैं। इसलिए SYSTEM privileges मिलने के बाद इन्हें सीधे `ProtectedData.Unprotect` से decrypt किया जा सकता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Synacktiv – क्या आपको अपने zero trust पर भरोसा करना चाहिए? Zscaler posture checks को bypass करना](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [DPAPI Secrets. DPAPI में सुरक्षा विश्लेषण और data recovery](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

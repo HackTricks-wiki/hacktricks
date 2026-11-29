@@ -153,7 +153,7 @@ $ tar xf SynologyPhotos-rtd1619b-1.7.0-0794.tar
 * [`libsodium`](https://github.com/jedisct1/libsodium) – XChaCha20-Poly1305 secretstream का reference implementation।
 * [`msgpack`](https://msgpack.org/) – header serialisation।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Synology encrypted archives का Extraction – Synacktiv (Pwn2Own IE 2024)](https://www.synacktiv.com/publications/extraction-des-archives-chiffrees-synology-pwn2own-irlande-2024.html)
 - [2] [GitHub पर synodecrypt](https://github.com/synacktiv/synodecrypt)

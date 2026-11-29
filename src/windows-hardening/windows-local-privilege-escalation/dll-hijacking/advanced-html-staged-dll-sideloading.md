@@ -117,7 +117,7 @@ Operators एक dedicated module के ज़रिए diplomatic documents �
 - **C2 redirects** पर नज़र रखें, जो केवल सटीक `User-Agent` strings के लिए payload लौटाते हैं और अन्य requests को वैध news/health domains पर भेजते हैं।
 - IT द्वारा प्रबंधित locations के बाहर दिखने वाली **Rclone** binaries, नई `rclone.conf` files, या `C:\Users\Public` जैसी staging directories से data खींचने वाले sync jobs पर नज़र रखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Hamas से संबद्ध Ashen Lepus ने नए AshTag Malware Suite के साथ Middle Eastern Diplomatic Entities को निशाना बनाया](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [Tags के बीच छिपा हुआ: HTML smuggling में evasion techniques की जानकारी](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

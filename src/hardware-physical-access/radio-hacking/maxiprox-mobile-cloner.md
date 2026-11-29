@@ -77,7 +77,7 @@
 | Read range नहीं है | Battery या wiring antenna के *ऊपर* रखी है | Cables को दूसरी जगह से ले जाएँ और ferrite loop के चारों ओर 2 cm की दूरी रखें |
 | Beeper अब भी chirp करता है | Switch को negative के बजाय positive lead पर जोड़ा गया है | Kill-switch को इस तरह लगाएँ कि **negative** speaker trace टूटे |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [क्लोनर का क्लोन बनाएं – भाग 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

@@ -99,7 +99,7 @@ Flipper Zero की समर्थित विक्रेताओं की 
 > [!TIP]
 > सहेजी गई फ़्रीक्वेंसी के dBm देखें
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Sub-GHz - Flipper Zero उपयोगकर्ता दस्तावेज़](https://docs.flipperzero.one/sub-ghz)
 - [2] [Texas Instruments CC1101 डेटा शीट](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

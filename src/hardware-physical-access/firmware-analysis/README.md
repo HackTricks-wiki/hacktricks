@@ -731,7 +731,7 @@ KMS के क्लोन पर root access के साथ:
 
 - [https://www.attify-store.com/products/offensive-iot-exploitation](https://www.attify-store.com/products/offensive-iot-exploitation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Claude से Firmware Cracking: वरिष्ठ-स्तर का कौशल, कनिष्ठ-स्तर की स्वायत्तता](https://bishopfox.com/blog/cracking-firmware-with-claude-senior-level-skill-junior-level-autonomy)
 - [2] [Firmware Security Testing की कार्यप्रणाली](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)

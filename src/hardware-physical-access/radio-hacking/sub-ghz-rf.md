@@ -80,7 +80,7 @@ RollJam के एक implementation में receiver bandwidth का फ़�
 
 कार में install किए गए aftermarket rolling code system पर परीक्षण के दौरान, **एक ही code दो बार भेजने से** तुरंत **alarm और immobiliser सक्रिय हो गए**, जिससे एक विशिष्ट **denial of service** का अवसर मिला। विडंबना यह है कि **alarm और immobiliser को बंद करने का तरीका** remote को **दबाना** था, जिससे attacker को लगातार **DoS attack करने की क्षमता** मिल गई। या इस attack को **पिछले वाले के साथ मिलाकर और codes हासिल किए जा सकते हैं**, क्योंकि पीड़ित जल्द-से-जल्द attack रोकना चाहेगा।<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Flipper Zero documentation - क्षेत्रीय Sub-GHz आवृत्तियाँ](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Rolling Code Systems को bypass करना - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

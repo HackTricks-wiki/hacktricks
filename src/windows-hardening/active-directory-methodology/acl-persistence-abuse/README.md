@@ -449,7 +449,7 @@ rlwrap -cAr nc -lnvp 443
 - उपयोग के बाद मूल content/timestamps को restore करके साफ़ करें।
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Active Directory ACLs/ACEs का दुरुपयोग](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Privileged Accounts और Token Privileges](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

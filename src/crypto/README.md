@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath अक्सर algebraic, lattice, RSA और elliptic-curve की गणनाओं के लिए उपयोगी है।<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [PyCryptodome दस्तावेज़ - इंस्टॉलेशन](https://www.pycryptodome.org/src/installation)
 - [2] [SageMath दस्तावेज़ - इंस्टॉलेशन गाइड](https://doc.sagemath.org/html/en/installation/)

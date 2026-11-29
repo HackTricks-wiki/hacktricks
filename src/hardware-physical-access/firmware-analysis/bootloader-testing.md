@@ -201,7 +201,7 @@ Android 16 के उन devices पर जो Qualcomm के ABL का उप
 - अगर target में dual-slot / A/B updates हैं, तो [firmware analysis overview](README.md) में anti-rollback और slot-desync techniques देखें, ताकि bootloader के बाहर updater-only trust gaps छूट न जाएँ।
 - अगर userland में `fw_printenv/fw_setenv` उपलब्ध हैं, तो जाँचें कि `/etc/fw_env.config` वास्तविक env storage से मेल खाता है। गलत offsets के कारण गलत MTD region को read/write किया जा सकता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Firmware Security Testing Methodology](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [LogoFAIL की खोज: system boot के दौरान image parsing के खतरे](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

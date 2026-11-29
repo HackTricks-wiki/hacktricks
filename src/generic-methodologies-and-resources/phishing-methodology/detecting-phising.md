@@ -145,7 +145,7 @@ Patrik Hudak का मूल [phishing-domain hunting write-up](https://0xpatri
 
 अतिरिक्त heuristic: कुछ **file-extension TLDs** (जैसे, `.zip`, `.mov`) को alerting में अतिरिक्त संदेह के साथ लें। Lures में इन्हें अक्सर filenames समझ लिया जाता है; बेहतर precision के लिए TLD signal को brand keywords और NRD age के साथ मिलाएं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Remy Hax – Windows.com पर Bitsquatting](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Bitflipping के ज़रिए Microsoft के windows.com पर traffic hijack करना](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

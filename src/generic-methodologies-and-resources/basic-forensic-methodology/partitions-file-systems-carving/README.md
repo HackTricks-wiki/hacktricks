@@ -231,7 +231,7 @@ file-data-carving-recovery-tools.md
 ज़ाहिर है, files और उनसे जुड़े logs के कुछ हिस्सों को **"securely" delete** करने के तरीके मौजूद हैं। उदाहरण के लिए, किसी file के **content को कई बार junk data से overwrite** करना, फिर उस file के बारे में **$MFT** और **$LOGFILE** से **logs हटाना**, और **Volume Shadow Copies हटाना** संभव है।<sup>[[3]](#references)</sup>\
 आप देख सकते हैं कि यह कार्रवाई करने के बाद भी **अन्य जगहों पर file के अस्तित्व के logs मौजूद हो सकते हैं**। यह सही है, और उन्हें ढूँढ़ना forensics professional के काम का हिस्सा है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [GUID Partition Table - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [हटाई गई files के साक्ष्य के लिए NTFS $I30 (directory) entries को कैसे scan करें](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

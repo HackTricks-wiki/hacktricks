@@ -142,7 +142,7 @@ HackTricks के मूल पाठ का [CC BY-NC 4.0](../LICENSE.md) क�
 >
 > इस किताब का उपयोग करके, उपयोगकर्ता लेखक और प्रकाशकों को इस किताब या इसमें दी गई किसी भी जानकारी के उपयोग से होने वाली किसी भी क्षति, हानि या नुकसान के लिए सभी देयताओं और ज़िम्मेदारियों से मुक्त करने पर सहमत होता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [HackTricks-wiki/hacktricks — GitHub रिपॉज़िटरी](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — GitHub रिपॉज़िटरी](https://github.com/HackTricks-wiki/hacktricks-cloud)

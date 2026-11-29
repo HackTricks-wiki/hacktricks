@@ -159,7 +159,7 @@ Scanner अपना deployment executable `C:\Windows\LSDeployment` के अ�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 - [1] [HTB: Sweep — Lansweeper Scanning, AD ACLs और Secrets का दुरुपयोग करके DC पर अधिकार प्राप्त करना (0xdf)](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame (SSH honeypot)](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

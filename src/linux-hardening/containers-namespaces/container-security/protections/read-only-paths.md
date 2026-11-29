@@ -149,7 +149,7 @@ find /sys -maxdepth 3 -writable 2>/dev/null | head                # Writable sys
 
 मुख्य बात यह है कि read-only system paths आमतौर पर runtime default के रूप में मौजूद होते हैं, लेकिन privileged modes या host bind mounts के जरिए इन्हें आसानी से कमजोर किया जा सकता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [OCI Runtime Specification: Linux Container Configuration (maskedPaths / readonlyPaths)](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md)
 - [2] [Kubernetes API Reference: Pod v1 (SecurityContext.procMount)](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/)

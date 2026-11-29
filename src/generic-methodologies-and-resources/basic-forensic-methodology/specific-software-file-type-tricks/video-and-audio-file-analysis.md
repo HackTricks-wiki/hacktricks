@@ -12,7 +12,7 @@ Video challenges में अक्सर container formats शामिल ह
 
 Tools की यह array CTF challenges में आवश्यक versatility को दर्शाती है, जहाँ participants को audio और video files के भीतर छिपे data को uncover करने के लिए analysis और manipulation techniques की एक व्यापक range का उपयोग करना पड़ता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Video और Audio file analysis – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

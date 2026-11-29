@@ -274,7 +274,7 @@ o365spray --spray -U valid.txt -P passwords.txt --count 1 --lockout 15 --domain 
 - [https://github.com/Rhynorater/Okta-Password-Sprayer](https://github.com/Rhynorater/Okta-Password-Sprayer)
 - [https://github.com/knavesec/CredMaster](https://github.com/knavesec/CredMaster)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [SpearSpray – User Intelligence के साथ अपने Active Directory Password Spraying को बेहतर बनाएं](https://github.com/sikumy/spearspray)
 - [2] [TarlogicSecurity/kerbrute – Impacket (Python) के साथ Kerberos bruteforcing](https://github.com/TarlogicSecurity/kerbrute)

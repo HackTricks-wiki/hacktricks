@@ -72,7 +72,7 @@ Flipper में 13.56 MHz tags को पढ़ने के दो हिस�
 
 पुराने Flipper firmware और उनसे संगत EMV cards में UID के अलावा अधिक डेटा उपलब्ध हो सकता था—संभवतः PAN, expiration date, cardholder name या transaction log—अगर कार्ड ने ये records उपलब्ध कराए हों। यह डेटा कार्ड, application और firmware के अनुसार अलग-अलग होता है। कार्ड पर छपा magnetic-stripe CVV इस तरीके से उपलब्ध नहीं होता, और इन records को पढ़ने से contactless payment करने के लिए ज़रूरी cryptographic transaction क्षमता clone नहीं होती।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Flipper Zero के साथ RFID प्रोटोकॉल की गहराई से पड़ताल](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero दस्तावेज़ - NFC](https://docs.flipper.net/zero/nfc)

@@ -129,7 +129,7 @@ Tools चुनने से पहले लिखें:
 | Bitcoin, PayJoin/CoinJoin, Lightning और Monero | [Cryptocurrency Privacy](cryptocurrency-privacy.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments, Zcash, Taler और federated e-cash | [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [EFF Surveillance Self-Defense — Your Security Plan](https://ssd.eff.org/module/your-security-plan)
 - [2] [US Code, 18 USC §1030 — Computers के संबंध में fraud और संबंधित activity](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

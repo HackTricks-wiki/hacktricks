@@ -201,7 +201,7 @@ Rogue-enrollment workflow के लिए नीचे दिया गया l
 enrolling-devices-in-other-organisations.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [macOS MDM की गहन पड़ताल (और इससे कैसे समझौता किया जा सकता है)](https://www.youtube.com/watch?v=ku8jZe-MHUU)
 - [2] [Duo Labs — "MDM Me Maybe?" (DEP/MDM enrollment security research)](https://duo.com/labs/research/mdm-me-maybe)

@@ -50,7 +50,7 @@ MediaTek ने Carbonara को patch कर दिया; एक नई vulner
 - वे devices vulnerable हैं जहां DA2 address/size unchecked हैं और DA1 expected hash को writable बनाए रखता है। यदि कोई बाद का Preloader/DA address bounds लागू करता है या hash को immutable रखता है, तो Carbonara mitigated है।
 - DAA enable करना और यह सुनिश्चित करना कि DA1/Preloader BOOT_TO parameters (bounds + DA2 की authenticity) validate करें, इस primitive को बंद करता है। केवल hash patch को बंद करने से, load को bound किए बिना, arbitrary write risk बना रहता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Carbonara: वह MediaTek exploit जिसे किसी ने serve नहीं किया](https://shomy.is-a.dev/blog/article/serving-carbonara)
 - [2] [Carbonara exploit documentation](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)

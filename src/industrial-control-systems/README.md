@@ -48,7 +48,7 @@ Administrative access मिलने के बाद, system manager से ma
 - [OPC UA testing](../network-services-pentesting/4840-pentesting-opc-ua.md) में industrial data-exchange service शामिल है।
 - [BACnet testing](../network-services-pentesting/47808-udp-bacnet.md) में building-automation control networks शामिल हैं।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [NIST SP 800-82 Rev. 3 - Operational Technology (OT) Security के लिए मार्गदर्शिका](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Danfoss System-Managers SM800 और SC255 में Authentication bypass](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

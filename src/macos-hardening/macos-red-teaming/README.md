@@ -274,7 +274,7 @@ Safari में कोई file download होने पर, अगर वह "
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Gone Apple Pickin': 2021 में MacOS वातावरणों की Red Teaming - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [MacHound का परिचय: macOS Active Directory आधारित हमलों के लिए एक समाधान](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

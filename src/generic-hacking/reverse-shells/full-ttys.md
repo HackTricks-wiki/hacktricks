@@ -102,7 +102,7 @@ sftp -P 8888 127.0.0.1
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [ReverseSSH - CTFs आदि के लिए reverse shell functionality वाला statically-linked ssh server](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - जीवन आसान बनाने के लिए कुछ चीज़ों को automate करने वाला Shell handler](https://github.com/brightio/penelope)

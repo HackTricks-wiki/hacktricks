@@ -164,7 +164,7 @@ codesign -d --entitlements :- /path/to/bin 2>/dev/null \
 3. Objective-C/Swift में अपना Network Extension content filter programmatically register करें।
 एक minimal rootless PoC, जो packets को local socket पर forward करता है, Patrick Wardle के **LuLu** source code में उपलब्ध है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [DEF CON 26 - Patrick Wardle - Fire & Ice: Making and Breaking macOS Firewalls](https://www.youtube.com/watch?v=UlT5KFTMn2k)
 - [2] [Apple web content filter bypass unrestricted access to blocked content की अनुमति देता है (CVE-2024-44206) - Nosebeard Labs](https://nosebeard.co/advisories/nbl-001.html)

@@ -168,7 +168,7 @@ Mutation-driven test generation उलटा असर डाल सकता �
 - Runtime को manageable रखने के लिए two-phase या per-target campaigns का उपयोग करें।
 - तब तक iterate करें, जब तक सभी mutants kill न हो जाएँ या comments और rationale के साथ justify न किए जाएँ।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Agentic era के लिए mutation testing](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [अपने tests से छूट जाने वाले bugs खोजने के लिए mutation testing का उपयोग करें (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

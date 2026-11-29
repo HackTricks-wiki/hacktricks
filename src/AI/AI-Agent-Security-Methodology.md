@@ -124,7 +124,7 @@ Prompt filters और बेहतर system prompt attacker की लागत
 
 A2A agent cards, task flows और उनसे जुड़े attack surface के लिए [A2A Protocol Security](AI-A2A-Protocol.md) देखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [2026 के लिए OWASP Agentic Applications के शीर्ष 10 जोखिम](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [AI Agents पर हमला करने के लिए Hacker की मार्गदर्शिका](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

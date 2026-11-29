@@ -39,7 +39,7 @@ Password-encrypted Office documents के लिए, [grammar-driven offline re
 
 OLE/CFBF का उपयोग करने वाली Revit RFA files के लिए, [ECC recomputation, controlled gzip, and deserializer exploitation](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md) देखें; यह parser-exploitation workflow, Office document triage से अलग है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [OLE Compound File (CFBF) दस्तावेज़](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Forensics CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)

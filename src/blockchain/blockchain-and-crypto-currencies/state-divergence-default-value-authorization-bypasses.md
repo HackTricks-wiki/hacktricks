@@ -75,7 +75,7 @@ High-signal regression properties हैं:<sup>[[1]](#references)[[2]](#refere
 - Failed self-grants से ACL mutate नहीं होना चाहिए और न ही downstream privileged calls enable होने चाहिए।
 - Mode changes चुपचाप यह नहीं बदल सकते कि authorization check किस representation को authoritative मानता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [State divergence से unauthorized access संभव होता है (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - stale supply checks ठीक करें](https://github.com/provenance-io/provenance/pull/2734)

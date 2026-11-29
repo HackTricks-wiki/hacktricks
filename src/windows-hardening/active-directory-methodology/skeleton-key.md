@@ -45,7 +45,7 @@ Injection के बाद, किसी भी domain account से authentica
 
 Additional credential-hardening guidance के लिए [Windows credentials protections](../stealing-credentials/credentials-protections.md) देखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Netwrix – Active Directory में Skeleton Key attack (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

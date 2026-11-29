@@ -209,7 +209,7 @@ open 'applescript://com.apple.scripteditor?action=new&script=display%20dialog%20
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Objective-See - Custom URL Schemes के ज़रिए Remote Mac Exploitation](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Gate को बायपास करना: macOS पर Gatekeeper की खामियों पर एक नज़दीकी नज़र](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

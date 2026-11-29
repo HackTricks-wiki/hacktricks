@@ -142,6 +142,6 @@ Host user container में चल रहे AWS-compatible emulator तक �
 
 Stored secret तभी local escalation में उपयोगी है, जब मौजूदा API identity उसे retrieve कर सके और कोई अलग, अधिक privileged account मिले हुए credential को स्वीकार करे। Encrypted local blob के लिए भी file read access, उससे मेल खाती उपयोग योग्य KMS key और algorithm, तथा प्रभावी decrypt access आवश्यक हैं। [Asymmetric KMS key](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html) के लिए, decrypt request में blob को encrypt करने के लिए इस्तेमाल किया गया algorithm निर्दिष्ट होना चाहिए। Host की routine inventory को process, listener, configuration-path, और file-permission के साक्ष्य तक सीमित रखें; routine enumeration के दौरान secret values या decrypted plaintext की माँग या उन्हें प्रिंट न करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [VulnCheck - CWP2Shell: वह login page जो कभी “नहीं” नहीं कहता](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

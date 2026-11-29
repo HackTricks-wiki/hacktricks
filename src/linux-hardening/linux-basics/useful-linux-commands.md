@@ -357,7 +357,7 @@ journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_20
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [eBPFmon: eBPF एप्लिकेशन की खोज और उनसे इंटरैक्ट करने का नया टूल](https://redcanary.com/blog/linux-security/ebpfmon/)
 - [2] [Linux लॉग देखने के लिए journalctl कमांड का उपयोग कैसे करें](https://www.hostinger.com/tutorials/journalctl-command)

@@ -174,7 +174,7 @@ to_handler
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [msfvenom का उपयोग कैसे करें](https://github.com/rapid7/metasploit-framework/wiki/How-to-use-msfvenom/eb69bce6cf0d2ba0e876c57b87793bf31c915bb7)
 - [2] [Fetch Payloads का उपयोग कैसे करें](https://docs.metasploit.com/docs/development/developing-modules/guides/how-to-use-fetch-payloads.html)

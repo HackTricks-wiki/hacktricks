@@ -45,7 +45,7 @@ Tag data कैप्चर करने के लिए **Read** का उप
 
 Tag पढ़ने या उसकी ID मैन्युअली दर्ज करने के बाद, Flipper Zero सेव किए गए credential को emulate कर सकता है। समर्थित writable tags के लिए, यह सेव किए गए data को compatible card पर लिख भी सकता है।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Flipper Zero: RFID Protocols की गहराई में](https://blog.flipperzero.one/rfid/)
 

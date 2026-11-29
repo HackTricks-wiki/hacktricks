@@ -416,7 +416,7 @@ logman stop AdminProtectionTrace -ets
 
 Ring में 173 bytes के 128 slots हैं। इसके write और read counters `0x414` और `0x418` पर हैं, और slot `N`, `0x41c + 173*N` पर है। Slot का पहला byte plaintext के लिए `0` पर सेट करें, उसके तुरंत बाद 40-byte Windows `INPUT` कॉपी करें, फिर write counter आगे बढ़ाएं। Consent prompt देखने वाले medium-integrity administrator के लिए, elevation मांगने वाला executable शुरू करने के बाद keyboard पर `Y` key-down/key-up affirmative UAC control को activate कर सकता है; यह standard-user credential prompt का जवाब नहीं दे सकता। **Consent gate फिर भी मायने रखता है**: helper input तभी forward करता है, जब user ने मौजूदा 90-दिन की authorization अवधि के लिए उसके `InputEnabled` prompt को मंजूरी दी हो। केवल readable/writable mapping होना इस बात का प्रमाण नहीं है कि input prompt तक पहुंचता है; controlled test से पहले और बाद के read counter की तुलना करें। <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – User Account Control कैसे काम करता है](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

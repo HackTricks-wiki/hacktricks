@@ -60,7 +60,7 @@ Finding की triage करते समय इन layers में अंत�
 
 `lean4checker` defense in depth प्रदान करता है, लेकिन यह `.olean` files की structural correctness पर भरोसा करता है, और untrusted Lean meta-code चलाने से checking environment स्वयं compromise हो सकता है। High-risk proofs के लिए, comparator proof को sandbox के बाहर export करता है, कथन को trusted challenge के विरुद्ध जाँचता है, और उसे स्वतंत्र रूप से implemented checkers के ज़रिए दोबारा चला सकता है; implementation diversity से यह संभावना कम होती है कि compiler, runtime या kernel की कोई एक खामी हर जगह एक ही गलत नतीजे को validate कर दे।<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [`String.Pos.Raw.extract` के model/runtime mismatch और use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [`String.Pos.Raw.extract` के model/runtime mismatch का सुधार - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

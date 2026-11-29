@@ -56,7 +56,7 @@ openssl pkcs12 -in file.pfx -out out.pem
 
 Certificate Transparency, जारी किए गए certificates के publicly auditable logs उपलब्ध कराता है।<sup>[[6]](#references)</sup> अधिकृत asset discovery के दौरान crt.sh से किसी domain को खोजें।<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [OpenSSL documentation - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [OpenSSL documentation - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

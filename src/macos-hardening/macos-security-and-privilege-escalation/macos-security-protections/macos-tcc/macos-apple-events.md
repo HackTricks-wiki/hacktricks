@@ -26,7 +26,7 @@ Sandbox rules और entitlements इस communication को सीमित �
 
 Automation grant को उसके sender और receiver से map करने के लिए, [TCC Apple Events grants](index.html#identify-apple-events-sender-and-target-grants) देखें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Apple डेवलपर दस्तावेज़ - Apple Event Manager](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Apple डेवलपर दस्तावेज़ - App Sandbox Temporary Exception Entitlements](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

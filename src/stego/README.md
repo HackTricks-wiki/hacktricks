@@ -58,7 +58,7 @@ Payload delivery में GIF या PNG images जैसी सामान्
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [NIST CSRC शब्दावली - Steganography](https://csrc.nist.gov/glossary/term/steganography)
 

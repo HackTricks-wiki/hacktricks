@@ -40,7 +40,7 @@ export function deactivate() {}
 
 drop share पर write access रखने वाला attacker tested package अपलोड करके consuming job का इंतज़ार कर सकता है। Checkpoint के उदाहरण में, restored account के share access से यह write access मिला; कम विशेषाधिकार वाले शुरुआती account के पास share पर केवल read access था। इन दोनों prerequisites को अलग-अलग रखें। **Visual Studio** extensions के लिए, इस VS Code workflow के बजाय अलग [Visual Studio VSIX extension abuse](visual-studio-vsix-extension-abuse.md) अध्याय देखें।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - सक्रियण इवेंट्स](https://code.visualstudio.com/api/references/activation-events)

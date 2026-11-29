@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 उन services को प्राथमिकता दें जो केवल स्थानीय स्तर पर उपलब्ध हों, अधिक विशेषाधिकार प्राप्त उपयोगकर्ता के रूप में चलें, admin/debug functions उपलब्ध कराएँ, या loopback/container-network clients पर भरोसा करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [ss(8) — Linux मैनुअल पृष्ठ](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — Linux मैनुअल पृष्ठ](https://man7.org/linux/man-pages/man8/ip.8.html)

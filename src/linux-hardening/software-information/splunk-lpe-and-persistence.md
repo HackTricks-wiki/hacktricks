@@ -156,7 +156,7 @@ Exploitation के दौरान उपयोग किया जाने �
 ```
 यदि Splunk बहुत अधिक privileges के साथ चल रहा है, या `splunk` user के पास dangerous scripts, writable service units, या गलत `sudo` rules का access है, तो यह एक साफ़ **LPE** chain बन जाती है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [RCE और Persistence के लिए Splunk Forwarders का दुरुपयोग](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [TraitorWare से सावधान: Persistence के लिए Splunk का उपयोग](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

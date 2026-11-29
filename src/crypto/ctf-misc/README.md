@@ -30,7 +30,7 @@ Esolang wiki में languages की एक उपयोगी सूची �
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Esolang, गूढ़ प्रोग्रामिंग भाषाओं का विकि](https://esolangs.org/wiki/Main_Page)
 - [2] [WolvCTF 2024 Befuddled1 का मूल writeup](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

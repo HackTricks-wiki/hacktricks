@@ -341,7 +341,7 @@ Unit 42 ने beacons (C/C++ और Go) तथा loader API-hashing constants 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [AdaptixC2: वास्तविक दुनिया के हमलों में इस्तेमाल किया गया एक नया Open-Source Framework (Unit 42)](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [AdaptixC2 GitHub](https://github.com/Adaptix-Framework/AdaptixC2)

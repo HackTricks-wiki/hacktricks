@@ -88,7 +88,7 @@ Persistence की **environmental limits** भी होती हैं। `kr
 
 Defenders द्वारा किए जा सकने वाले अन्य छोटे tricks में default domain administrator account जैसे **sensitive users** के लिए 4769's पर **alert** करना और उन domains में `krbtgt` के लिए **RC4 usage** पर alert करना शामिल है, जो normally AES tickets issue करते हैं।<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Kerberos (II): How to attack Kerberos?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Kerberos: Golden Tickets](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)

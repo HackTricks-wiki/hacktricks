@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: यदि **persistence बनाने वाला process तुरंत बाद exit हो जाता है**, तो daemon उसके बारे में **information प्राप्त करने** का प्रयास करता है, **विफल रहता है**, और यह दर्शाने वाला **event भेज नहीं पाता** कि नया item persist हो रहा है।<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [OBTS v6.0: "macOS के Background Task Management को समझना (& Bypass करना)" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [नया (Developer) Tool: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

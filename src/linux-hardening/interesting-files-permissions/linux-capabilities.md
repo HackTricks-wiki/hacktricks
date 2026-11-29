@@ -1689,7 +1689,7 @@ File capabilities वाले मौजूदा Linux kernels में, **`CA
 
 `capset()` system call किसी thread के अपने effective, permitted और inheritable sets को समायोजित कर सकती है, लेकिन नए permitted set में मौजूदा permitted set से बाहर की capabilities नहीं हो सकतीं, और inheritable set में किए गए बदलाव kernel की पाबंदियों के अधीन रहते हैं।<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [AttackDefense (Pentester Academy) - Linux capabilities privilege escalation की labs](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Linux में privilege escalation](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

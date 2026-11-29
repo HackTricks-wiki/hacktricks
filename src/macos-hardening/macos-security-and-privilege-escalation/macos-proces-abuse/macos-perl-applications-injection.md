@@ -93,7 +93,7 @@ Apple ने इस issue को macOS **Ventura 13.4**, **Monterey 12.6.6** औ
 3. **Scripts को `-T` (taint mode) के साथ vendor करें**, ताकि taint checking enabled होने पर Perl `PERL5OPT` और अन्य unsafe switches को ignore करे।
 4. **macOS को up to date रखें** – current releases में “Migraine” पूरी तरह patched है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Microsoft Security Blog – New macOS vulnerability, Migraine, could bypass System Integrity Protection (CVE-2023-32369)](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
 - [2] [Hackyboiz – macOS: Part1 - SIP Bypass](https://hackyboiz.github.io/2025/05/11/clalxk/MacOS_SIP-Bypass_en/)

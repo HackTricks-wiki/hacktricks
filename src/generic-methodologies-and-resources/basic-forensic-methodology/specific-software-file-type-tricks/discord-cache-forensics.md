@@ -88,7 +88,7 @@ CLI इन options और output names को परिभाषित करत
 - निकाले गए webhook URLs को credentials मानें। केवल उनकी उपलब्धता जांचने के लिए उन्हें invoke न करें; उन्हें सुरक्षित रूप से संरक्षित करें, revocation या rotation के लिए समन्वय करें, और retro-hunting के लिए संबंधित network telemetry का उपयोग करें।<sup>[[7]](#references)</sup>
 - Server-side deletion से यह सुनिश्चित नहीं होता कि स्थानीय cached bytes नष्ट हो गए हैं। यदि acquisition संभव हो, तो eviction या cache दोबारा बनाए जाने से पहले पूरी `Cache` directory और उससे संबंधित साथ वाले caches (`Code Cache`, `GPUCache`) एकत्र करें।<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Discord Forensic Suite (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord Forensic Suite CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

@@ -338,7 +338,7 @@ Modern low-level listener API में macOS 26+ के लिए, `xpc_listene
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [XPC exploitation सीखें - Part 2: PID को ना कहें!](https://wojciechregula.blog/post/learn-xpc-exploitation-part-2-say-no-to-the-pid/)
 - [2] [PID पर भरोसा न करें! एक simple logic bug की कहानियां और इसे कहां खोजें - Samuel Groß (WarCon 2018)](https://saelo.github.io/presentations/warcon18_dont_trust_the_pid.pdf)

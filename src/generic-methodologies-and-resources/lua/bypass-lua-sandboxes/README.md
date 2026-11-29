@@ -108,7 +108,7 @@ local foo = mylib()
 - Client side: Lua को minimal _ENV के साथ चलाएं, bytecode loading को forbid करें, strict bytecode verifier या signature checks को फिर से लागू करें, और client process से process creation को block करें।
 - Telemetry: script load के तुरंत बाद gameclient → child process creation पर alert करें; इसे UI/chat/script events के साथ correlate करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [This House is Haunted: AION client में एक दशक पुराना RCE (housing Lua VM)](https://appsec.space/posts/aion-housing-exploit/)
 - [2] [Bytecode Breakdown: Factorio की Lua Security Flaws का विश्लेषण](https://memorycorruption.net/posts/rce-lua-factorio/)

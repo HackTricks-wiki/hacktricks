@@ -175,7 +175,7 @@ exiftool -Trailer:All= -overwrite_original suspect.png
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Exploiting aCropalypse: Truncated PNGs को रिकवर करना](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [PNG में Persistent PHP payloads: किसी image में PHP code कैसे inject करें – और उसे वहीं कैसे बनाए रखें](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

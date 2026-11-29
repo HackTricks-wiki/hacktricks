@@ -138,7 +138,7 @@ run
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [यह तो बस एक printer है… इससे बुरा क्या हो सकता है?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Xerox Versalink C7025 Multifunction Printer: Pass-Back Attack की vulnerabilities (ठीक की गईं)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

@@ -35,7 +35,7 @@ sudo fs_usage -w -f filesystem "$PID" | rg -i 'update|latest|\.ya?ml|\.zip|\.dmg
 - अलग keys/channels या authenticated release-policy data के ज़रिए production को non-production से अलग रखता है; और
 - उसी pathname को फिर से resolve करने के बजाय, पहले से verified open file (या उसके समकक्ष immutable handle/object) को install करता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Doyensec ElectronSafeUpdater reference implementation](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: सुरक्षित Electron Auto-Update Mechanism का design](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

@@ -23,7 +23,7 @@ go run .
 
 हर query एक one-time key इस्तेमाल करती है, इसलिए लगातार oracle चलाने के लिए ऐसा custom client चाहिए जो बार-बार prekey retrieval कर सके; public artifact में केवल manual queries दिखाई गई हैं। Reserve को खाली रखने से दूसरे users one-time prekey के बिना नई sessions स्थापित कर सकते हैं। इससे initial messages के लिए forward secrecy कम हो जाती है, जब तक कि fresh ratchet step न हो जाए; लेकिन recorded ciphertext का शोषण करने के लिए E2EE ciphertext तक पहुँच और बाद में संबंधित long- और medium-term private keys का compromise भी आवश्यक है। पहले से स्थापित sessions अपने-आप downgrade नहीं होतीं।<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Prekey Pogo: WhatsApp के Handshake Mechanism में Security और Privacy Issues की जाँच](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)

@@ -295,7 +295,7 @@ Interactive C2 से timing का मज़बूत संबंध बनत
 
 अगर कोई एक सामान्य provider हर column भर सकता है, तो architecture target से concealment देता है, लेकिन मज़बूत separation नहीं। अगर कोई भी internal controller activity को engagement से नहीं जोड़ सकता, तो यह professional red teaming के लिए अनुपयुक्त है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [MITRE ATT&CK — Infrastructure प्राप्त करना (T1583), Infrastructure Compromise करना (T1584), और Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — China-nexus espionage actors, ORB networks का उपयोग करते हैं](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

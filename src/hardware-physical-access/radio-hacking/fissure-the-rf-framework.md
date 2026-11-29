@@ -192,7 +192,7 @@ Business Development - Assured Information Security, Inc. - bd@ainfosec.com
 
 इस प्रोजेक्ट में योगदान के लिए Dr. Samuel Mantravadi और Joseph Reith का विशेष धन्यवाद।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [FISSURE - RF Framework (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [FISSURE पेपर (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)

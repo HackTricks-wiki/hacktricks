@@ -113,7 +113,7 @@ Static image patches के बजाय, हालिया MADRL work triggers
 - एक *canary* trigger set रखें: synthetic rare states/tokens वाले hold-out episodes; trained policy को चलाकर देखें कि behavior diverge करता है या नहीं।
 - Decentralized training के दौरान aggregation से पहले randomized environments पर rollouts के माध्यम से प्रत्येक shared policy को स्वतंत्र रूप से verify करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)

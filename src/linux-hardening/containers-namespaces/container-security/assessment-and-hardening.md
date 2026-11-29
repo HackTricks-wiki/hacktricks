@@ -155,7 +155,7 @@ find / -maxdepth 3 \( -name docker.sock -o -name containerd.sock -o -name crio.s
 - संदिग्ध mounts और runtime sockets अक्सर किसी भी kernel exploit से तेज़ी से असर डालने का रास्ता देते हैं।
 - कमज़ोर runtime posture और कमज़ोर resource limits का मेल आमतौर पर किसी एक अलग-थलग गलती के बजाय एक सामान्य रूप से permissive container environment का संकेत देता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Kubernetes Pod सुरक्षा मानक](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker सुरक्षा सलाह: runc, BuildKit और Moby में कई कमजोरियाँ](https://docs.docker.com/security/security-announcements/)

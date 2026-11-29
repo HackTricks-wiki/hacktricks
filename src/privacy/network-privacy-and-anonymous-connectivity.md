@@ -185,7 +185,7 @@ Split-knowledge relays, route-enforced workloads, pluggable transports, onion se
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [EFF — आपके लिए सही VPN चुनना](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Device security guidance: Virtual Private Networks](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

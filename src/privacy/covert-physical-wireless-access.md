@@ -148,7 +148,7 @@ actor uplink request -> C2 server -> Internet -> satellite gateway
 6. संदिग्ध device और volatile network state को सुरक्षित रखें; बिना सोचे-समझे power-cycle न करें;
 7. तय करें कि apparent source actor-controlled infrastructure है या कोई अन्य victim।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Volexity — निकटतम पड़ोसी हमला: एक रूसी APT ने गुप्त access के लिए पास के Wi-Fi networks को हथियार बनाया](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla: आसमान में APT command and control](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

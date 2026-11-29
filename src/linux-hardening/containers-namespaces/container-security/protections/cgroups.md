@@ -243,7 +243,7 @@ cat /proc/1/cgroup                                         # Compare with PID 1 
 
 महत्वपूर्ण अंतर यह है कि **cgroup का मौजूद होना** आमतौर पर default होता है, जबकि **उपयोगी resource constraints** अक्सर वैकल्पिक होते हैं, जब तक उन्हें स्पष्ट रूप से configure न किया जाए।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Docker container escapes को समझना](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Privileged Container Escape - Control Groups release_agent](http://blog.ajxchapman.com/containers/2020/11/19/privileged-container-escape.html)

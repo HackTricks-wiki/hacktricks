@@ -599,7 +599,7 @@ Remote XPC को support करने वाली services के plist मे
 bridgeOS और host के बीच communication एक dedicated IPv6 interface के ज़रिए होता है। `MultiverseSupport.framework` ऐसे sockets स्थापित करता है जिनके file descriptors का उपयोग communication के लिए किया जाता है।\
 इन communications को `netstat`, `nettop` या open-source विकल्प `netbottom` का उपयोग करके ढूँढ़ा जा सकता है।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — XPC Services बनाना](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

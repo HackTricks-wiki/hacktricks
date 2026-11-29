@@ -35,7 +35,7 @@ Read mode में, Flipper Zero किसी key के अपने contacts 
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Flipper Zero से iButton Keys को नियंत्रित करना](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Flipper Zero documentation - iButton keys पढ़ना](https://docs.flipper.net/zero/ibutton/read)

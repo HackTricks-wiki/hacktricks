@@ -29,7 +29,7 @@ Breach या reputation data खोजते समय API access और servic
 
 - [Leaker](https://github.com/vflame6/leaker) - Passive leak discovery CLI, जो email, username, domain, keyword या phone के आधार पर कई online sources खोजता है।<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [GreyNoise Visualizer का उपयोग](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

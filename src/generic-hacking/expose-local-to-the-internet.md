@@ -174,7 +174,7 @@ ssh -p 443 -R0:localhost:3000 qr@free.pinggy.io
 
 Adversaries ने ephemeral tunneling का दुरुपयोग किया है, जिसमें Cloudflare के unauthenticated `trycloudflare.com` endpoints का इस्तेमाल temporary infrastructure के ज़रिए Remote Access Trojans पहुंचाने के लिए किया गया। Proofpoint ने फरवरी 2024 में पहली बार देखी गई गतिविधि की रिपोर्ट दी, जिसमें Xworm, AsyncRAT, VenomRAT, GuLoader और Remcos शामिल थे। उसने यह भी बताया कि temporary tunnels, static blocklists पर निर्भर defenses के लिए मुश्किलें पैदा करते हैं।<sup>[[23]](#references)</sup> tunnels और domains को सक्रिय रूप से rotate करने पर विचार करें, और इस्तेमाल किए जा रहे tunneler के लिए बाहरी DNS lookups पर नज़र रखें, ताकि blue-team detection या infrastructure blocking की कोशिशों का जल्द पता चल सके।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Serveo दस्तावेज़ीकरण](https://serveo.net/docs/)
 - [2] [SocketXP दस्तावेज़ीकरण - शुरुआत करें](https://docs.socketxp.com/guide/getting-started/getting-started/)

@@ -187,7 +187,7 @@ PDF को टेक्स्ट में बदलकर पढ़ने क�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Autopsy 4.21 रिलीज़ नोट्स](https://github.com/sleuthkit/autopsy/releases/tag/autopsy-4.21.0)
 - [2] [bulk_extractor v2.1.1 README](https://github.com/simsong/bulk_extractor/blob/v2.1.1/README.md)

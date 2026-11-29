@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - क्या आप ऐसा Δin बना सकते हैं जो मुश्किल से किसी boundary को पार करे और rounding की अनुकूल branch दे? दोनों दिशाओं और exactInput तथा exactOutput—दोनों को टेस्ट करें।
 - क्या hook per-caller credits या deltas track करता है, जिन्हें बाद में withdraw किया जा सकता है? सुनिश्चित करें कि residue neutralize हो जाए।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Bunni Exploit की घटना के बाद का विश्लेषण (Sep 2025)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Bunni V2 Exploit: पूरी Hack का विश्लेषण](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

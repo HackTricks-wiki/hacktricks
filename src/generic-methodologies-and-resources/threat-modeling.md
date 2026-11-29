@@ -110,7 +110,7 @@ Entities के बारे में थोड़ी-सी व्याख्
 
 Microsoft's Threat Modeling Tool software design analysis के लिए एक free downloadable tool है। इसका workflow एक diagram बनाता है, threats की पहचान करता है और STRIDE approach का उपयोग करके mitigation तथा validation को support करता है।<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Threat Modeling - The Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

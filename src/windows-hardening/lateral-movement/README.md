@@ -17,7 +17,7 @@ Windows में ऐसे कई तरीके हैं जिनका इ
 - **Pass the PRT** (क्लाउड)<sup>[[2]](#references)</sup>
 - **Pass the Microsoft Entra ID certificate** (क्लाउड)<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [HackTricks Cloud - Pass the cookie](https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/az-lateral-movement-cloud-on-prem/az-pass-the-cookie.html)
 - [2] [HackTricks Cloud - Pass the PRT](https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/az-lateral-movement-cloud-on-prem/pass-the-prt.html)

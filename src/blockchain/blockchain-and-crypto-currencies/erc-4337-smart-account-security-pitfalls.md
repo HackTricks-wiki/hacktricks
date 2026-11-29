@@ -117,7 +117,7 @@ owner = newOwner;
 - shipping से पहले bundler का multi-pass validation और traced full-bundle check चलाएँ।
 - ERC-7702 के लिए init को EOA authorization से bind करें और इसे केवल एक बार allow करें; ERC-4337 flows में caller को `EntryPoint.senderCreator()` तक सीमित करें।
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [ERC1271 Replay - 15+ Teams Affected (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
 - [2] [ERC-4337 smart accounts में छह गलतियाँ (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)

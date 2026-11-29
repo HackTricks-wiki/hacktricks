@@ -54,7 +54,7 @@ Top document और worker में समान `fetch("file:///etc/hosts")` �
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [EMBRACE: डेस्कटॉप AI Assistants में Embedded Browsers का तकनीकी अवलोकन](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: Embedded Browsers वाले पाँच AI Assistants को Hack करना](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

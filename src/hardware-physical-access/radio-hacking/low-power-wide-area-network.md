@@ -94,7 +94,7 @@ Reactive jammer, LoRa preamble का पता लगाने के बाद
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [LoRaWAN Auditing Framework (LAF)](https://github.com/IOActive/laf)
 - [2] [Trend Micro LoRaPWN का अवलोकन](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)
