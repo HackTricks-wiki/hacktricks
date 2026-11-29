@@ -145,7 +145,7 @@ SELinux destekli bir platformda container incelerken labeling'i ikincil bir ayr�
 
 ## Runtime Varsayılanları
 
-| Runtime / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
+| Çalışma zamanı / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
 | --- | --- | --- | --- |
 | Docker Engine | Host'a bağlı | SELinux etkin host'larda SELinux separation kullanılabilir, ancak kesin davranış host/daemon yapılandırmasına bağlıdır | `--security-opt label=disable`, bind mount'ların geniş kapsamlı yeniden etiketlenmesi, `--privileged` |
 | Podman | SELinux host'larında genellikle etkin | Devre dışı bırakılmadığı sürece SELinux separation, SELinux sistemlerinde Podman'ın normal bir parçasıdır | `--security-opt label=disable`, `containers.conf` içinde `label=false`, `--privileged` |
@@ -161,10 +161,10 @@ Kubernetes 1.37, `SELinuxMount` özelliğini stable hâle getirdi ve varsayılan
 Bir mount yalnızca tek bir context taşıyabilir. Sonuç olarak, aynı node üzerinde aynı uygun volume'u kullanan **farklı SELinux label'larına** sahip Pod'lar, varsayılan `MountOption` davranışı altında artık birlikte çalışamaz: Pod'lardan biri `conflicting SELinux labels of volume` hatasıyla `ContainerCreating` durumunda kalır. Bunu hem bir availability sorunu hem de workload'ların MCS sınırları arasında storage'ı örtük olarak paylaştığına dair yararlı bir gösterge olarak değerlendirin. Bu paylaşım kasıtlıysa—örneğin aynı volume'u kullanan privileged bir `spc_t` Pod ile confined bir Pod söz konusuysa—Pod başına uyumluluk çıkış yolu `seLinuxChangePolicy: Recursive` kullanmaktır; runtime'ın hangi path'leri yeniden etiketleyeceğini anlamadan bunu cluster genelinde uygulamayın.<sup>[[2]](#references)[[4]](#references)</sup>
 ```yaml
 spec:
-securityContext:
-seLinuxOptions:
-level: "s0:c123,c456"
-seLinuxChangePolicy: Recursive
+  securityContext:
+    seLinuxOptions:
+      level: "s0:c123,c456"
+    seLinuxChangePolicy: Recursive
 ```
 Küme tarafında faydalı kontroller:<sup>[[2]](#references)</sup>
 ```bash
@@ -173,16 +173,16 @@ kubectl get csidriver -o custom-columns=NAME:.metadata.name,SELINUX_MOUNT:.spec.
 
 # Explicit levels or recursive-policy exceptions
 kubectl get pods -A -o json | jq -r '
-.items[] |
-select(.spec.securityContext.seLinuxOptions or
-.spec.securityContext.seLinuxChangePolicy) |
-[.metadata.namespace,.metadata.name,
-(.spec.securityContext.seLinuxOptions.level // "-"),
-(.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
+  .items[] |
+  select(.spec.securityContext.seLinuxOptions or
+         .spec.securityContext.seLinuxChangePolicy) |
+  [.metadata.namespace,.metadata.name,
+   (.spec.securityContext.seLinuxOptions.level // "-"),
+   (.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
 
 # Start failures and warnings caused by incompatible labels
 kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'SELinux|conflicting SELinux labels'
+  grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 İsteğe bağlı kube-controller-manager `selinux-warning-controller`, uyumsuz etiketleri paylaşan Pod'ları algılar ve `selinux_warning_controller_selinux_volume_conflict` metriğini kullanıma sunar. Yükseltmelerden veya volume label davranışını değiştirmeden önce bunu etkinleştirip inceleyin; gerçek bir policy çakışmasını sıradan bir CSI ya da filesystem hatasından ayırt etmeye yardımcı olur.<sup>[[2]](#references)</sup>
 
