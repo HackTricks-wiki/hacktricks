@@ -748,7 +748,7 @@ Existem várias ferramentas que executam parte das ações propostas em um deter
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Jason Haddix – Metodologia do Bug Hunter v4.0: Edição de Recon](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

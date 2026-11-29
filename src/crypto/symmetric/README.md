@@ -206,7 +206,7 @@ Writeup de referência (HTB Kryptos):
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Trail of Bits – Descuido versus rigor na criptografia](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - Recomendação para modos de operação de cifras de bloco](https://csrc.nist.gov/pubs/sp/800/38/a/final)

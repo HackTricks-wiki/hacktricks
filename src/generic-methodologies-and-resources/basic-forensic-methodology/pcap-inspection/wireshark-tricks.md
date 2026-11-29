@@ -224,7 +224,7 @@ f.write(all_bytes)
 f.close()
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Wiki TLS do Wireshark](https://wiki.wireshark.org/TLS)
 - [2] [Descriptografando e analisando tráfego HTTP/3 no Wireshark](https://blog.elmo.sg/posts/parsing-decrypted-quic-traffic-in-wireshark/)

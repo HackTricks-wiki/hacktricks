@@ -235,7 +235,7 @@ Após o décimo ciclo, o EC define uma flag que instrui o BIOS a apagar a NVRAM 
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [GDDRHammer: Perturbação Extrema de Linhas DRAM — Ataques Rowhammer entre Componentes a partir de GPUs Modernas](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge: Usando Rowhammer na Memória GDDR para Forjar Tabelas de Páginas de GPU por Diversão e Lucro](https://stefan1wan.github.io/files/GeForge.pdf)

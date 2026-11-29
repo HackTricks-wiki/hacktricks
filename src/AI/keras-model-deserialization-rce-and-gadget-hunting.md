@@ -296,7 +296,7 @@ Keras existe em várias bases de código/eras, com diferentes proteções e form
 
 Repita os testes entre bases de código e formatos (.keras vs HDF5 legado) para encontrar regressões ou proteções ausentes.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Caçando vulnerabilidades na desserialização de modelos Keras (blog da huntr)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [PR #20751 do Keras – Adicionadas verificações à serialização](https://github.com/keras-team/keras/pull/20751)

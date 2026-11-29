@@ -126,7 +126,7 @@ A sanitização pode danificar evidências ou autenticidade. Preserve um origina
 - [ ] Os metadados visíveis ao provedor e o período de retenção são compreendidos.
 - [ ] Os procedimentos de desmontagem, retenção de evidências e recuperação de contas estão documentados.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [EFF Surveillance Self-Defense — Seu plano de segurança](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Protegendo-se nas redes sociais](https://ssd.eff.org/module/protecting-yourself-social-networks)

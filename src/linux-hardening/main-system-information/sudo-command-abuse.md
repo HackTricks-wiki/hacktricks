@@ -291,7 +291,7 @@ Um script de shell executado com sudo como root que chama [`mktemp -u` / `--dry-
 - Se for necessário editar arquivos, restrinja o caminho exato e considere `sudoedit` com versões corrigidas do sudo e tratamento rigoroso do ambiente.<sup>[[1]](#references)[[2]](#references)</sup>
 - Revise `SETENV`, `env_keep`, diretórios de trabalho graváveis, caminhos de módulos/importação graváveis, `NOEXEC`, `use_pty` e logging, mas não os trate como um sandbox completo.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [sudo(8) — página do manual do Linux](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — página do manual do Linux](https://man7.org/linux/man-pages/man5/sudoers.5.html)

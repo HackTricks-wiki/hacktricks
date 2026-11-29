@@ -702,7 +702,7 @@ Dicas de defesa:
 - Execute crawlers com fingerprints semelhantes aos de dispositivos móveis e JS habilitado para revelar conteúdo oculto.
 - Gere alertas para respostas 500 suspeitas após `POST /detect` em domínios recém-registrados.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Gerando variações de domínio usadas em phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Encontrando phishing: ferramentas e técnicas (0xPatrik)](https://0xpatrik.com/phishing-domains/)

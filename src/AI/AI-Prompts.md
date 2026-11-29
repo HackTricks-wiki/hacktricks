@@ -899,7 +899,7 @@ Isso significa que **somente o tempo** pode ser suficiente para vazar segredos p
 - Considere preencher/normalizar a latência e a apresentação de tokens, levando em conta que as defesas contra temporização são ruidosas e caras.
 - Os provedores devem vincular criptograficamente os artefatos de raciocínio ao contexto da conta, sessão, modelo, solicitação e transcrição para rejeitar replays entre contextos.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 - [1] [A configuração do seu agente de IA agora é o payload: como atacantes estão mirando o harness do agente de desenvolvimento](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Engenharia de prompt injection para atacantes: explorando o GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Execução remota de código no GitHub Copilot via prompt injection](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

@@ -41,7 +41,7 @@ Aplicativos do Windows que renderizam Markdown ou HTML podem encaminhar os desti
 ```
 - A correção do fornecedor descrita pela ZDI restringe os destinos aceitos a arquivos locais e HTTP(S). Amplie as detecções para outros manipuladores de protocolo instalados, conforme necessário, pois a superfície de ataque registrada varia de acordo com o sistema.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 - [1] [CVE-2026-20841: Execução arbitrária de código no Windows Notepad](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [PoC de CVE-2026-20841](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

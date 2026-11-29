@@ -212,7 +212,7 @@ Se descobrir que um container está sendo executado com compartilhamento de PID 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Aviso de segurança do runc: escape de container por abuso de "masked path" devido a condições de corrida na montagem (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Lançamento da ferramenta – insject: um injetor de Linux Namespace](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

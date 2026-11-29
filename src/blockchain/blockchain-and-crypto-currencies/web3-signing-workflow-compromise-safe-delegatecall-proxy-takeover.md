@@ -70,7 +70,7 @@ Caminho de execução:<sup>[[1]](#references)[[3]](#references)</sup>
 - **Design de contratos**: evite expor delegatecall arbitrário em wallets multisig/treasury, a menos que seja estritamente necessário. Trate qualquer implementation pointer como um upgrade primitive: proteja-o com access control explícito e faça guard dos alvos/selectors de delegatecall; mover o pointer para outro slot, por si só, não é uma defesa completa.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitoramento**: gere alertas para execuções de delegatecall a partir de wallets que mantêm fundos de treasury e para proposals que alterem `operation` em relação aos padrões comuns de `call`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Análise forense da AnChain.AI sobre o exploit do Safe da Bybit](https://www.anchain.ai/blog/bybit)
 - [2] [Análise da Zero Hour Technology sobre o comprometimento do bundle do Safe](https://www.panewslab.com/en/articles/7r34t0qk9a15)

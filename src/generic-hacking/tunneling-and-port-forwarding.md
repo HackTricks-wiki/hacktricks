@@ -1050,7 +1050,7 @@ O mesmo relatório detalha as configurações padrão, os listeners wildcard, a 
 - [https://github.com/securesocketfunneling/ssf](https://github.com/securesocketfunneling/ssf)
 - [https://github.com/z3APA3A/3proxy](https://github.com/z3APA3A/3proxy)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Escondidos nas sombras: túneis furtivos via virtualização QEMU](https://trustedsec.com/blog/hiding-in-the-shadows-covert-tunnels-via-qemu-virtualization)
 - [2] [Check Point Research – Antes do ToolShell: explorando as operações de ransomware anteriores do Storm-2603](https://research.checkpoint.com/2025/before-toolshell-exploring-storm-2603s-previous-ransomware-operations/)

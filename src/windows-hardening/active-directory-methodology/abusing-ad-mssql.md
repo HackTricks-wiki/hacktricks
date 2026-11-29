@@ -292,7 +292,7 @@ Veja como as funções SQL padrão dos **Management Points** do SCCM podem ser a
 sccm-management-point-relay-sql-policy-secrets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [ScorpionesLabs – MSSqlPwner](https://github.com/ScorpionesLabs/MSSqlPwner)
 - [2] [NetSPI – PowerUpSQL](https://github.com/NetSPI/PowerUpSQL)

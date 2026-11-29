@@ -275,7 +275,7 @@ No caso do AppArmor, a variável mais importante costuma ser o **host**, não ap
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Contexto de segurança do Kubernetes: campos do perfil AppArmor e comportamento do suporte no nó](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Página de manual `apparmor.d(5)` do Ubuntu 24.04: transições de exec, `change_profile`, `userns` e flags de perfil](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

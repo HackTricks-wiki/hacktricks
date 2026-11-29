@@ -186,7 +186,7 @@ Se a extração for bem-sucedida, `exfil` permanece visivelmente dentro da árvo
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Trend Micro ZDI-25-949 – traversal de ZIP com symlink no 7-Zip (CVE-2025-11001)](https://www.zerodayinitiative.com/advisories/ZDI-25-949/)
 - [2] [Pesquisa da JFrog – Zip-Slip no mholt/archiver (CVE-2025-3445)](https://research.jfrog.com/vulnerabilities/archiver-zip-slip/)

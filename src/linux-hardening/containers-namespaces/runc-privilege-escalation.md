@@ -47,7 +47,7 @@ Um wrapper privilegiado que aceita um bundle OCI controlado pelo chamador pode e
 
 Separadamente, a [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv) afetou as versões upstream do `runc` de `1.0.0-rc93` até `1.1.11`; a versão `1.1.12` contém a correção upstream. File descriptors vazados e validação insuficiente do diretório de trabalho podiam fazer com que um processo de container ficasse fora do seu root durante determinados fluxos de trabalho de `runc run` ou `runc exec`. Os números dos file descriptors dependem da invocação, e uma string de versão não comprova a possibilidade de exploração quando um fornecedor fez backport das correções ou quando o chamador não pode influenciar uma invocação privilegiada do runtime.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [runc: ferramenta CLI para iniciar e executar containers](https://github.com/opencontainers/runc#using-runc)
 - [2] [Especificação OCI de Runtime: Mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)

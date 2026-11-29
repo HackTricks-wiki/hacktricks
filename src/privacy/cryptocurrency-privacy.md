@@ -129,7 +129,7 @@ Antes de movimentar valores relevantes, realizar atividades transfronteiriças, 
 
 Para Bitcoin Silent Payments, Zcash totalmente shielded, GNU Taler, e-cash Chaumian federado e BOLT 12, consulte [Protocolos de pagamento com preservação de privacidade](privacy-preserving-payment-protocols.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Bitcoin.org — Proteja sua privacidade](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Recursos de privacidade](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

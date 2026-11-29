@@ -124,7 +124,7 @@ Filtros de prompt e um system prompt melhor podem aumentar o custo para o atacan
 
 Para cartões de agente A2A, fluxos de tarefas e sua superfície de ataque, consulte [A2A Protocol Security](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [OWASP Top 10 para Aplicações Agentic de 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [O guia do hacker para atacar agentes de IA](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

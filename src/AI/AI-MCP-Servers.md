@@ -732,7 +732,7 @@ Outra primitiva suspeita é o **preloading de código nativo**. Uma skill que de
 - Considere marketplaces públicos de skills como **execução de código não confiável** e **prompt injection**, não apenas como reutilização de documentação.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Model Context Protocol – Introdução](https://modelcontextprotocol.io/introduction)
 - [2] [Notificação de segurança do MCP: ataques de envenenamento de ferramentas](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

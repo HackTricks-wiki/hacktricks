@@ -127,7 +127,7 @@ valid accounts + native tools
 | A infraestrutura é compartilhada e de curta duração | ORBs associados à China | agrupe comportamento/topologia e acompanhe alterações de função ao longo do tempo |
 | Várias separações fracas se combinam | Personas da DPRK + VPN + crypto + OTC | una evidências de identidade, dispositivo, rede, pagamento e aspectos físicos |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Volexity — O ataque Nearest Neighbor](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Interrupção da botnet de roteadores Moobot controlada pelo GRU](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

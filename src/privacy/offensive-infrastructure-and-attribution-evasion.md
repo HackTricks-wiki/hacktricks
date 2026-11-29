@@ -295,7 +295,7 @@ Para cada caminho, preencha esta tabela antes da implantação e após a coleta:
 
 Se um único provedor comum puder preencher todas as colunas, a arquitetura oferece ocultação em relação ao alvo, mas não uma separação robusta. Se nenhum controlador interno puder relacionar a atividade a um engagement, a arquitetura não é adequada para red teaming profissional.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [MITRE ATT&CK — Acquire Infrastructure (T1583), Compromise Infrastructure (T1584) e Proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Atores de espionagem ligados à China usam redes ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

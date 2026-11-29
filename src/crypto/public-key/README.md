@@ -62,7 +62,7 @@ A validação da chave privada é distinta da verificação da assinatura. Na co
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [SageMath](https://www.sagemath.org/)
 - [2] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)

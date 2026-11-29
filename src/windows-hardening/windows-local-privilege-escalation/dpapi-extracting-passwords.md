@@ -509,7 +509,7 @@ A descriptografia produz a configuração JSON completa, incluindo todas as **ve
 
 > DICA: os outros artefatos criptografados (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) são protegidos com DPAPI **sem** entropia (`16` bytes zero). Portanto, eles podem ser descriptografados diretamente com `ProtectedData.Unprotect` após obter privilégios de SYSTEM.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Synacktiv – Você deveria confiar no seu zero trust? Contornando as verificações de postura do Zscaler](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [Segredos DPAPI. Análise de segurança e recuperação de dados no DPAPI](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

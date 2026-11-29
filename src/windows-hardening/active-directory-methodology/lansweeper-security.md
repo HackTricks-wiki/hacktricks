@@ -159,7 +159,7 @@ O scanner grava seu executável de deployment em `C:\Windows\LSDeployment` por m
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 - [1] [HTB: Sweep — Abusando do scanning do Lansweeper, ACLs do AD e secrets para obter controle de um DC (0xdf)](https://0xdf.gitlab.io/2025/08/14/htb-sweep.html)
 - [2] [sshesame (SSH honeypot)](https://github.com/jaksi/sshesame)
 - [3] [SharpLansweeperDecrypt](https://github.com/Yeeb1/SharpLansweeperDecrypt)

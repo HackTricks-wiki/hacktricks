@@ -42,7 +42,7 @@ Get-RemoteCachedCredential -ComputerName <remotehost> -Verbose
 ```
 Confira [**Silver Tickets**](silver-ticket.md) para aprender como você poderia usar o hash da conta de computador de um Domain Controller.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Linguagem de Definição de Descritores de Segurança - Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-definition-language)
 - [2] [nishang - Set-RemoteWMI.ps1](https://github.com/samratashok/nishang/blob/master/Backdoors/Set-RemoteWMI.ps1)

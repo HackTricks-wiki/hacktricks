@@ -334,7 +334,7 @@ Para analisar o fluxo de controle achatado, consulte [bypassing flattened contro
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Sophos X-Ops – AuKill: Um driver vulnerável armado para desativar EDR (março de 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Patching EtwEventWrite para furtividade: detecção e hunting (junho de 2024)](https://redcanary.com/blog/etw-patching-detection)

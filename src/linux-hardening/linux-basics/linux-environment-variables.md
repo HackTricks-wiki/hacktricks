@@ -421,7 +421,7 @@ Um job em segundo plano, um parado e o último comando não terminou corretament
 
 ![PERL5OPT & PERL5LIB - PS1: Um job em segundo plano, um parado e o último comando não terminou corretamente](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Manual do GNU Bash - Arquivos de inicialização do Bash](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Página de manual do Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)

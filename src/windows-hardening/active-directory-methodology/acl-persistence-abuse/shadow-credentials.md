@@ -61,7 +61,7 @@ O ADWS pode transportar a gravação de key credentials quando o LDAP direto é 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Shadow Credentials: abusando do mapeamento de contas Key Trust para assumir o controle de contas](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - Ferramenta para assumir o controle de contas AD manipulando msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)

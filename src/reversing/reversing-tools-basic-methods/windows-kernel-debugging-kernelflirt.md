@@ -141,7 +141,7 @@ ad ntqsi off
 
 Essas operações alteram o estado do processo e do kernel. Uma falha, um inline hook obsoleto, um offset incorreto de estrutura ou a restauração incompleta de um patch podem desestabilizar a VM. Por isso, snapshots e um ambiente isolado com assinatura de teste são obrigatórios.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Repositório KernelFlirt e documentação principal](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Referência do console KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

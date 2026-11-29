@@ -69,7 +69,7 @@ Esta é uma técnica em fase de pesquisa **white-box**, não um ataque demonstra
 
 MLPs de imagem tornam a composição de features especialmente direta. Um transformer é mais difícil porque a atenção precisa reunir as ativações das features escolhidas no mesmo fluxo residual; o artigo não mostra como forçar isso para uma combinação fora da distribuição. Portanto, as alegações sobre manipular direções comportamentais ou de recusa, sistemas físicos de visão ou modelos de fronteira continuam sendo hipóteses.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Wilkinson e Anley — Uma investigação preliminar sobre ataques adversariais interpretáveis por meio da interferência de features em superposição (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Ataques adversariais interpretáveis em superposição](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

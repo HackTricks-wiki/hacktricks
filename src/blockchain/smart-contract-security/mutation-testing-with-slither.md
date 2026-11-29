@@ -168,7 +168,7 @@ Caso contrário, você corre o risco de incorporar acidentes da implementação 
 - Use campanhas em duas fases ou por alvo para manter o tempo de execução gerenciável.
 - Repita até que todos os mutantes sejam eliminados ou justificados com comentários e fundamentação.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Teste de mutação para a era agentic](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Use o teste de mutação para encontrar os bugs que seus testes não detectam (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

@@ -35,7 +35,7 @@ Verifique se o alvo também oferece estas propriedades.<sup>[[1]](#references)[[
 - separa produção de ambientes não produtivos por meio de chaves/canais distintos ou dados autenticados de política de release; e
 - instala o arquivo aberto já verificado (ou um identificador/objeto imutável equivalente), em vez de resolver o mesmo caminho novamente.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Implementação de referência Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: projetando um mecanismo seguro de atualização automática para Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

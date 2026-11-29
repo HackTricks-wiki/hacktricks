@@ -338,7 +338,7 @@ Para a API moderna de listener de baixo nível no macOS 26+, `xpc_listener_set_p
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Aprenda a explorar o XPC - Parte 2: diga não ao PID!](https://wojciechregula.blog/post/learn-xpc-exploitation-part-2-say-no-to-the-pid/)
 - [2] [Não confie no PID! Histórias de um simples bug lógico e onde encontrá-lo - Samuel Groß (WarCon 2018)](https://saelo.github.io/presentations/warcon18_dont_trust_the_pid.pdf)

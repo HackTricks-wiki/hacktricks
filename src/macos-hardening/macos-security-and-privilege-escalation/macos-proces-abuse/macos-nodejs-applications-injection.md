@@ -81,7 +81,7 @@ Sempre confirme o runtime e a versão exatos, pois as flags aceitas mudam entre 
 - Trate a capacidade de definir o ambiente de um alvo (injeção de configuração, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, variáveis de CI, configuração de Lambda/container) como equivalente à execução de código em qualquer processo Node que ele iniciar.
 - Monitore a execução de processos em busca dessas variáveis da mesma forma que o [Shield](https://github.com/theevilbit/Shield) alerta sobre `ELECTRON_RUN_AS_NODE` e variáveis de injeção do dyld.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Documentação da CLI do Node.js — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [ESM do Node.js — `--import` e URLs `data:`](https://nodejs.org/api/esm.html#data-imports)

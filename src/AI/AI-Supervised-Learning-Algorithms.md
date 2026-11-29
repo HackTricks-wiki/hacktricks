@@ -979,7 +979,7 @@ Métodos de ensemble como este demonstram o princípio de que *"combinar vários
 
 As abordagens de redes neurais descritas na [página de deep learning](AI-Deep-Learning.md) podem complementar esses modelos clássicos para detecção de intrusões quando o dataset e o orçamento computacional justificarem a complexidade adicional.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [AI e Machine Learning em Cybersecurity - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Regressão Linear, Explicada - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

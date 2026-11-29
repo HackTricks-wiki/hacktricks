@@ -251,7 +251,7 @@ Cuidados operacionais: backends na nuvem podem exfiltrar cookies de sessão/PII,
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Integração do Burp MCP + Codex CLI e correção do handshake do Caddy](https://pentestbook.six2dez.com/others/burp)
 - [2] [BApp do servidor Burp MCP](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

@@ -163,7 +163,7 @@ Auxiliar de conversão de binário para imagem:
 
 Para coleções mais amplas de utilitários de esteganografia e recursos específicos de técnicas, consulte o stego-toolkit incluído e a lista selecionada por 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [DominicBreuker/stego-toolkit - Imagem Docker com as ferramentas de esteganografia mais populares reunidas](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — Convenções de empacotamento aberto ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

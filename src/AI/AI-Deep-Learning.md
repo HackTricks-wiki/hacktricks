@@ -419,7 +419,7 @@ Além disso, para gerar uma imagem a partir de um prompt de texto, os modelos de
 2. **Amostragem de Ruído**: Um vetor de ruído aleatório é amostrado de uma distribuição Gaussiana.
 3. **Etapas de Diffusion**: O modelo aplica uma série de etapas de diffusion, transformando gradualmente o vetor de ruído em uma imagem correspondente ao prompt de texto. Cada etapa envolve a aplicação de transformações aprendidas para remover o ruído da imagem.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [PyTorch - Tutorial de Redes Neurais](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

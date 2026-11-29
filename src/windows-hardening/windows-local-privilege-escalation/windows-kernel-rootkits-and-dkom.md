@@ -87,7 +87,7 @@ O sinal mais forte é a divergência entre camadas, não um nome de arquivo ou h
 4. Callbacks de objeto/registro/processo/imagem, instâncias de minifilter e hooks cujos endereços não pertençam a um driver normalmente enumerado.
 5. Diferenças entre inventários de processos, módulos, callbacks e redes baseados em listas e em varreduras.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Kaspersky Securelist - HoneyMyte aprimora o CoolClient com um rootkit de kernel assinado para Windows](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [README do LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

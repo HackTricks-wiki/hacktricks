@@ -254,7 +254,7 @@ Uma mudança na pontuação é evidência de **comprometimento do avaliador**, n
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [scikit-learn - Pré-processamento de dados](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - Imputação de valores ausentes](https://scikit-learn.org/stable/modules/impute.html)

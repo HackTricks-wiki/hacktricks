@@ -129,7 +129,7 @@ Em seguida, selecione os controles sustentáveis mínimos. Um plano complicado q
 | Bitcoin, PayJoin/CoinJoin, Lightning e Monero | [Privacidade de cryptocurrency](cryptocurrency-privacy.md) | [Teste de privacidade de pagamentos](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments, Zcash, Taler e e-cash federado | [Protocolos de pagamento com preservação de privacidade](privacy-preserving-payment-protocols.md) | [Teste de privacidade de pagamentos](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [EFF Surveillance Self-Defense — Seu plano de segurança](https://ssd.eff.org/module/your-security-plan)
 - [2] [US Code, 18 USC §1030 — Fraude e atividades relacionadas envolvendo computadores](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

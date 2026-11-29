@@ -495,7 +495,7 @@ Veja também: [Carregamento reflexivo de Mach-O](../macos-proces-abuse/reflectiv
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Slices de Mach-O não são tão simples quanto você imagina](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Página man do dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

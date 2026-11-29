@@ -46,7 +46,7 @@ Podemos atualizar esta Política de Cookies periodicamente para refletir altera�
 
 Se tiver dúvidas ou preocupações sobre esta Política de Cookies, entre em contato conosco pelo endereço [support@hacktricks.xyz](mailto:support@hacktricks.xyz).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [GitBook — Autenticação de visitantes: cookies](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

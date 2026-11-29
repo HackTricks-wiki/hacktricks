@@ -16,7 +16,7 @@ Um fluxo de trabalho prático consiste em identificar a banda de frequência e a
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Great Scott Gadgets - Rádio definido por software com HackRF](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

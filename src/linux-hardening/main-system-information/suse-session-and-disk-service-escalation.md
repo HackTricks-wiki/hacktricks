@@ -14,7 +14,7 @@ A CVE-2025-6019 era um caminho de escalonamento na `libblockdev`, usada por meio
 
 Para uma análise passiva, verifique os metadados do serviço UDisks, a política `org.freedesktop.udisks2.modify-device`, `xfs_growfs` e o pacote `libbd_fs2` instalado. O SUSE lista a versão `2.26-150400.3.5.1` de `libbd_fs2` como corrigida para openSUSE Leap 15.6; a versão corrigida exata depende do produto. A presença da política e do pacote é apenas um indício, não prova que um usuário possa montar ou redimensionar um dispositivo. Evite alterar montagens ou invocar métodos D-Bus durante a enumeração.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Aviso do SUSE sobre a CVE-2025-6018](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [Atualização de segurança do SUSE para pam-config](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)

@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: Se o **process que criou a persistence sair imediatamente depois**, o daemon tenta **obter informações** sobre ele, **falha** e **não consegue enviar o evento** indicando que um novo item está persistindo.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [OBTS v6.0: "Desmistificando (e contornando) o gerenciamento de tarefas em segundo plano do macOS" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Nova ferramenta (para desenvolvedores): "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

@@ -99,7 +99,7 @@ Consulte a lista oficial de frequências regionais antes de transmitir.<sup>[[6]
 > [!TIP]
 > Obtenha os dBm das frequências salvas
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Sub-GHz - Documentação do usuário do Flipper Zero](https://docs.flipperzero.one/sub-ghz)
 - [2] [Folha de dados do Texas Instruments CC1101](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

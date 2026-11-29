@@ -228,7 +228,7 @@ Pass/fail:
 Remediation + retest ID:
 Evidence retention/deletion date:
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Tor Project — Verificação da conexão](https://check.torproject.org/)
 - [2] [WireGuard — Roteamento e namespaces de rede](https://www.wireguard.com/netns/)

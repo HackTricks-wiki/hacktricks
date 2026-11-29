@@ -65,7 +65,7 @@ O comprador de uma opção recebe um direito, não uma obrigação, de exercê-l
 * **Futuros:** O lucro ou a perda baseia-se na diferença entre o preço de mercado no vencimento e o preço acordado no contrato.
 * **Opções:** O comprador lucra quando o mercado se move favoravelmente para além do preço de exercício por um valor superior ao prêmio pago. O vendedor lucra mantendo o prêmio se a opção não for exercida.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [CFTC - A finalidade econômica dos mercados futuros](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Fundamentos do mercado futuro](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

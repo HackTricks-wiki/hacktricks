@@ -84,7 +84,7 @@ Reg Add HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Diagnostics /v "16 LDAP Inte
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [TrustedSec - Vinculação de canal LDAP e assinatura LDAP](https://trustedsec.com/blog/ldap-channel-binding-and-ldap-signing)
 - [2] [Microsoft KB4520412 - Requisitos de vinculação de canal LDAP e assinatura LDAP](https://support.microsoft.com/en-us/topic/2020-and-2023-ldap-channel-binding-and-ldap-signing-requirements-for-windows-kb4520412-ef185fb8-00f7-167d-744c-f299a66fc00a)

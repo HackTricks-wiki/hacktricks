@@ -185,7 +185,7 @@ Para relays com conhecimento dividido, workloads com rotas impostas, pluggable t
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [EFF — Como escolher a VPN certa para você](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Orientações de segurança de dispositivos: Virtual Private Networks](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

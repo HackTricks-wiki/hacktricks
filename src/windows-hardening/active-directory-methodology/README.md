@@ -1084,7 +1084,7 @@ Se você quiser detectar técnicas comuns de AD, **não confie apenas em artefat
   - **Impersonação de tickets**: usar chaves **aes** para criar tickets ajuda a evitar a detecção, pois não há downgrade para NTLM.
   - **Ataques DCSync**: recomenda-se executá-los em um sistema que não seja Domain Controller para evitar a detecção pelo ATA, pois a execução direta em um Domain Controller acionará alertas.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Um guia para atacar relações de confiança de domínio](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Forjando relações de confiança para deception no Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

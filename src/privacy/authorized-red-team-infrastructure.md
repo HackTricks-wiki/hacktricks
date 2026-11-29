@@ -139,7 +139,7 @@ Não adicione anti-forensics, destruição de logs, relays comprometidos ou subs
 - [ ] Os casos de provider-abuse foram encerrados e o cliente recebeu os indicadores finais de source.
 - [ ] Um segundo operator verifica que nenhuma infraestrutura permanece ativa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [NIST CSRC — Regras de Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Guia Técnico para Testes e Avaliação de Segurança da Informação](https://csrc.nist.gov/pubs/sp/800/115/final)

@@ -86,7 +86,7 @@ Se você puder ler a chave privada da Enterprise CA no armazenamento de chaves d
 - Para segredos de aplicativos fora do caminho da chave da CA, DPAPI ou DPAPI-NG podem fazer com que um arquivo de dados copiado seja insuficiente, protegendo-o para um usuário, máquina, grupo ou outro principal autorizado. Isso não protege texto simples já acessível ao principal comprometido.<sup>[[4]](#references)</sup>
 - Mantenha os caminhos de upload, temporários e de extração não executáveis e separados (uma defesa no contexto web que costuma complementar essa cadeia após a exploração).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Microsoft – Executar tarefas de manutenção de volume (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege usado para ler a chave da CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

@@ -35,7 +35,7 @@ Você pode emular uma chave salva, seja ela lida de uma chave física ou inserid
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Domando chaves iButton com o Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Documentação do Flipper Zero - Leitura de chaves iButton](https://docs.flipper.net/zero/ibutton/read)

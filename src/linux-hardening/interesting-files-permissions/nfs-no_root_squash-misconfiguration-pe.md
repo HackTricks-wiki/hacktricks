@@ -153,7 +153,7 @@ drwxr-x---  6 1008 1009 1024 Apr  5  2017 9.3_old
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [lnv42/libnfs](https://github.com/lnv42/libnfs)
 - [2] [A história de um privesc de NFS menos conhecido](https://www.errno.fr/nfs_privesc.html)

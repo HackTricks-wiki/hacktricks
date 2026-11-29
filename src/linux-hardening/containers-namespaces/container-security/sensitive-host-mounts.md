@@ -411,7 +411,7 @@ As cadeias práticas desta página foram verificadas em um nó local Linux minik
 
 O mesmo nó expôs `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` e `config.gz`, mas não expôs `uevent_helper`, variáveis EFI, entradas térmicas ou `sched_debug`. Gatilhos destrutivos do kernel não foram executados. Isso confirma que as cadeias envolvendo root do host, `/var`, estado do kubelet, sockets e consumidores do host são reproduzíveis, enquanto as técnicas de helper de procfs/sysfs devem permanecer condicionais ao kernel exato, ao modo de montagem, ao caminho do payload e ao gatilho.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Arquivos e caminhos locais usados pelo Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [O container cilium-agent pode acessar o host por meio de uma montagem `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

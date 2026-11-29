@@ -69,7 +69,7 @@ Ao contrário de `PYTHONWARNINGS`/`PYTHONPATH`, isso exige que o alvo realmente 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Hackeando com variáveis de ambiente - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — Hook de configuração específico do site](https://docs.python.org/3/library/site.html)

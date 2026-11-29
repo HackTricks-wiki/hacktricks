@@ -148,7 +148,7 @@ Quando uma fonte aparentemente local for suspeita, monte uma linha do tempo:
 6. preserve o dispositivo suspeito e o estado volátil da rede; não reinicie às cegas;
 7. determine se a fonte aparente é uma infraestrutura controlada pelo agente ou outra vítima.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Volexity — O ataque do vizinho mais próximo: como um APT russo transformou redes Wi-Fi próximas em arma para obter acesso furtivo](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla: comando e controle de APT no céu](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

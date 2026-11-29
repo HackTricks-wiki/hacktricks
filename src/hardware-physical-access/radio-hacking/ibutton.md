@@ -39,7 +39,7 @@ Para saber como essas chaves funcionam, consulte a página [https://blog.flipper
 flipper-zero/fz-ibutton.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Domando o iButton com o Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Analog Devices — Comunicação 1-Wire por software](https://www.analog.com/en/resources/technical-articles/1wire-communication-through-software.html)

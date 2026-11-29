@@ -123,7 +123,7 @@ Ao auditar redes zero-copy, não limite a busca a helpers que copiam ou movem fr
 
 Uma correção robusta precisa cobrir todas as rotas pelas quais o skb pode persistir — incluindo a continuação de ações e a recirculação — e levar em conta clones que compartilham `skb_shinfo()`. No lado do consumidor, uma falha de autenticação não desfaz as gravações em texto simples já realizadas por uma transformação AEAD in-place; portanto, as verificações de armazenamento externo precisam ocorrer antes do início da descriptografia.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Série de correções da Doyensec para netdev: net: não remova marcadores de fragmentos zerocopy de um skb encaminhado](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: a remoção de marcadores de skb encaminhado no Open vSwitch permite LPE determinístico no page cache do ESP](https://blog.doyensec.com/2026/09/17/ovs.html)

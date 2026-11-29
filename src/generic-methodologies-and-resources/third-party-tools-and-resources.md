@@ -120,7 +120,7 @@ Emulação de firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) é u
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : Esta lista busca abranger tópicos relacionados à segurança do Electron.js.
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : Informações sobre programas de BB
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
 

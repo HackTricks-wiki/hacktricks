@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Mesmo com o Sandbox contornado, o TCC perguntará ao usuário se deseja permitir que o processo leia arquivos da Área de Trabalho**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Jonathan Levin - O Sandbox da Apple: Mais fundo no atoleiro (slides da HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Escape do Sandbox da Mac App Store](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

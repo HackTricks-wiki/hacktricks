@@ -53,7 +53,7 @@ Para um alvo real, determine o `ZDOTDIR`/`HOME` efetivo, inspecione tanto os arq
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Arquivos de inicialização e encerramento do Zsh](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Aviso sobre injeção no ambiente de inicialização do shell](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

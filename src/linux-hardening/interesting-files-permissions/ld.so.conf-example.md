@@ -267,7 +267,7 @@ Isso não é automaticamente execução arbitrária de código. É uma primitiva
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [ld.so(8) - página do manual do Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [ldconfig(8) - página do manual do Linux](https://man7.org/linux/man-pages/man8/ldconfig.8.html)

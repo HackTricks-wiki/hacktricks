@@ -57,7 +57,7 @@ Esta abordagem evita downloads diretos de arquivos e utiliza elementos familiare
 - Monitore o status de boost do servidor Discord e as reivindicações de URLs personalizadas.<sup>[[1]](#references)[[2]](#references)</sup>
 - Oriente os usuários a verificar a autenticidade do servidor e evitar executar comandos colados a partir da área de transferência.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Da confiança à ameaça: convites do Discord sequestrados usados para distribuição de malware em múltiplas etapas](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Link de convite personalizado – Suporte do Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

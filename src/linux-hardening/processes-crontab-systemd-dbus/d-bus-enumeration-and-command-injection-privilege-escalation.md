@@ -590,7 +590,7 @@ Use `dbusmap --enable-probes` ou `busctl call` manualmente para confirmar se um 
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Escalonamento de privilégios no D-Bus do USBCreator no Ubuntu Desktop](https://unit42.paloaltonetworks.com/usbcreator-d-bus-privilege-escalation-in-ubuntu-desktop/)
 - [2] [CVE-2024-45752: Serviço D-Bus permite configuração por qualquer usuário sem privilégios](https://github.com/PixlOne/logiops/issues/473)

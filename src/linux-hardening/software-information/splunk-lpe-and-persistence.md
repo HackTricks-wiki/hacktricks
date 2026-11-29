@@ -156,7 +156,7 @@ Um path representativo usado durante a exploração é:<sup>[[4]](#references)</
 ```
 Se o Splunk estiver sendo executado com privilégios excessivos, ou se o usuário `splunk` tiver acesso a scripts perigosos, unidades de serviço graváveis ou regras de `sudo` inadequadas, isso se torna uma cadeia de **LPE** simples.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Abusando de Splunk Forwarders para RCE e Persistence](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [Cuidado com TraitorWare: usando Splunk para Persistence](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

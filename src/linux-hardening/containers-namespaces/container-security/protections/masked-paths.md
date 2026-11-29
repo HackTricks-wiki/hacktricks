@@ -120,7 +120,7 @@ O que é interessante aqui:
 
 Os caminhos mascarados geralmente estão presentes por padrão. O principal problema operacional não é a ausência deles no runtime, mas o desmascaramento deliberado ou as montagens bind do host que anulam a proteção.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Iniciativa Open Container - Configuração de contêineres Linux: Caminhos mascarados](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Documentação do Podman - opções de segurança de `podman run`](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

@@ -75,7 +75,7 @@ Regras:
 - Mantenha backups offline criptografados de seeds/keys e teste a restauração em um ambiente isolado.
 - Reconstrua um compartimento após suspeitar de comprometimento; alterar o IP de egress não é suficiente.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Tails — Avisos: Tails é seguro, mas não é mágico](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Como fazer login em uma rede usando um captive portal](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

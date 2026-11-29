@@ -194,7 +194,7 @@ Ao reproduzir o PoC, considere três defeitos de confiabilidade no código-fonte
 - Aplique limites superiores à profundidade/tamanho do caminho do OM antes de desreferenciar nomes controlados pelo usuário. Rejeitar nomes excessivamente longos força os atacantes a voltar à janela de microssegundos.
 - Instrumente o crescimento do namespace do Object Manager (ETW `Microsoft-Windows-Kernel-Object`) para detectar cadeias suspeitas com milhares de componentes sob `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Project Zero – Técnicas de Exploitation do Windows: vencendo Races com Consultas de Caminho](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

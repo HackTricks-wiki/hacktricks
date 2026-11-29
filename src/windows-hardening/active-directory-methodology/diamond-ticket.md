@@ -95,7 +95,7 @@ Principais sinais de OPSEC ao usar esta variante:<sup>[[5]](#references)</sup>
 - A Microsoft começou a eliminar gradualmente a **emissão de tickets de serviço RC4** devido à CVE-2026-20833; impor etypes somente AES no KDC fortalece o domínio e se alinha às ferramentas de diamond/sapphire (/opsec já força AES). Misturar RC4 em PACs forjados ficará cada vez mais evidente.<sup>[[6]](#references)</sup>
 - O projeto Security Content da Splunk distribui telemetria de attack-range para diamond tickets, além de detecções como *Indicador de falsificação de identidade de Domain Admin no Windows*, que correlaciona sequências incomuns de Event ID 4768/4769/4624 e alterações de grupos no PAC. Reproduzir esse conjunto de dados (ou gerar o seu próprio com os comandos acima) ajuda a validar a cobertura do SOC para T1558.001 e fornece lógica concreta de alertas para contornar.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Palo Alto Unit 42 – Pedras preciosas: a nova geração de ataques Kerberos (2022)](https://unit42.paloaltonetworks.com/next-gen-kerberos-attacks/)
 - [2] [Core Security – Impacket: adoramos brincar com tickets (2023)](https://www.coresecurity.com/core-labs/articles/impacket-we-love-playing-tickets)

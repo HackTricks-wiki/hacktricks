@@ -47,7 +47,7 @@ WTSEnumerateSessionsA → WTSQuerySessionInformationA → WTSQueryUserToken → 
 .\WTSImpersonator.exe -m user-hunter -uh DOMAIN/USER -ipl .\IPsList.txt -c .\ExeToExecute.exe -sp .\WTServiceBinary.exe
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [OmriBaso/WTSImpersonator](https://github.com/OmriBaso/WTSImpersonator)
 - [2] [Microsoft: função `WTSQueryUserToken`](https://learn.microsoft.com/en-us/windows/win32/api/wtsapi32/nf-wtsapi32-wtsqueryusertoken)

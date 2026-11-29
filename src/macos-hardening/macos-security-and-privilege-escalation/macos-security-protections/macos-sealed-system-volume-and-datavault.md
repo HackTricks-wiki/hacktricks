@@ -203,7 +203,7 @@ Esse comportamento depende da versão e da estrutura do backup. Valide-o na buil
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [A Microsoft encontra uma nova vulnerabilidade no macOS, Shrootless, que poderia contornar a Proteção da Integridade do Sistema](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 - [2] [Análise técnica: CVE-2022-22583 - Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html)

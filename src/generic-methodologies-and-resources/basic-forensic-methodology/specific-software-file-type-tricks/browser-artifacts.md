@@ -161,7 +161,7 @@ Os dados do Opera ficam em `/Users/$USER/Library/Application Support/com.operaso
 
 Esses caminhos e comandos são essenciais para acessar e entender os dados de navegação armazenados por diferentes navegadores.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Perícia em navegadores da Web: um guia para realizar análise forense de navegadores da Web](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Resposta a incidentes no macOS | Parte 3: Manipulação do sistema](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

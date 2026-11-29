@@ -80,7 +80,7 @@ Uma implementação de RollJam explora a largura de banda do receptor: o jammer 
 
 Em testes contra um sistema de rolling code instalado posteriormente em um carro, **enviar o mesmo código duas vezes** ativou imediatamente o alarme e o imobilizador, criando uma oportunidade específica de **denial of service**. Ironicamente, para **desativar o alarme** e o imobilizador, era preciso **pressionar** o **controle remoto**, permitindo que um atacante **realizasse continuamente um ataque de DoS**. Ou combine esse ataque com o **anterior para obter mais códigos**, pois a vítima provavelmente tentará interromper o ataque o mais rápido possível.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Documentação do Flipper Zero - frequências Sub-GHz regionais](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Como contornar sistemas de Rolling Code - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

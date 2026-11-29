@@ -350,7 +350,7 @@ Para a variante de reflexão local de **março de 2026**, que abusa de **portas 
 ../windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 - [1] [evilmog/ntlmv1-multi – Multiferramenta NTLMv1](https://github.com/evilmog/ntlmv1-multi)
 - [2] [Hashes de exemplo do Hashcat – NetNTLMv2 (modo 5600)](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [3] [Kevin-Robertson/Invoke-TheHash – Utilitários PowerShell Pass The Hash](https://github.com/Kevin-Robertson/Invoke-TheHash)

@@ -420,7 +420,7 @@ Consulte a página sobre **locais para roubar credenciais NTLM**:
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [HTB Job – Macro do LibreOffice → webshell do IIS → GodPotato](https://0xdf.gitlab.io/2026/01/26/htb-job.html)
 - [2] [Check Point Research – Campanha ZipLine: um ataque de phishing sofisticado que tem empresas dos EUA como alvo](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

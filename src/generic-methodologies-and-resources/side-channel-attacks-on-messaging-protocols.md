@@ -131,7 +131,7 @@ Como cada sondagem silenciosa precisa ser descriptografada e confirmada, o envio
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Sussurro descuidado: explorando recibos silenciosos de entrega para monitorar usuários em mensageiros instantâneos móveis](https://arxiv.org/html/2411.11194v4)
 - [2] [Esperança de entrega: extraindo localizações de usuários de mensageiros instantâneos móveis](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

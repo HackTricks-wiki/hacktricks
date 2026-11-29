@@ -183,7 +183,7 @@ O abuso não é que um hardlink altere permissões. O abuso é a confusão de ca
 - Monitore `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` e arquivos SUID inesperados.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Revise os arquivos SUID com hardlinks e investigue wrappers SUID personalizados fora dos caminhos padrão do sistema.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [ld.so(8) — página de manual do Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — página de manual do Linux](https://man7.org/linux/man-pages/man1/strace.1.html)

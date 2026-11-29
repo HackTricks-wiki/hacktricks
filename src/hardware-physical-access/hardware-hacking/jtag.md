@@ -177,7 +177,7 @@ Você precisa do BSDL do dispositivo para conhecer a ordem dos bits do registrad
 - Evite encaminhar test pads de fácil acesso; esconda vias de teste, remova/instale resistores para isolar o TAP e use conectores com chaveamento ou gabaritos com pinos pogo.
 - Bloqueio de debug na inicialização: coloque o TAP atrás de uma ROM inicial que imponha secure boot.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Guia do usuário do OpenOCD – Comandos e configuração de JTAG](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Depuração JTAG do Espressif ESP32‑S3 (USB‑JTAG, uso do OpenOCD)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

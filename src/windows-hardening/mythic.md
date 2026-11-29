@@ -324,7 +324,7 @@ Quando usado em Linux ou macOS, ele tem alguns comandos interessantes:
 - `run`: Executar um comando do disco com argumentos, permitindo executar binários ou scripts no sistema alvo.
 - `pty`: Abrir um PTY interativo, permitindo interagir diretamente com o shell no sistema alvo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Matriz de recursos de agents da comunidade Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [README do Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)

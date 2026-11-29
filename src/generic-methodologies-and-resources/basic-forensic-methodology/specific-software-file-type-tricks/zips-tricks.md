@@ -281,7 +281,7 @@ Isso é relevante além dos ecossistemas de pacotes: a mesma classe de ambiguida
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Guia de campo de CTF Forensics (blog do Mike, categoria CTF)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Parte 1 – Um dropper em várias etapas (anti-reversing de APK ZIP)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

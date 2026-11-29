@@ -29,7 +29,7 @@ Para obter acesso à API e consultar ressalvas específicas de cada serviço ao 
 
 - [Leaker](https://github.com/vflame6/leaker) - CLI passiva para descobrir leaks, que pesquisa várias fontes online por email, nome de usuário, domínio, palavra-chave ou telefone.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Como usar o GreyNoise Visualizer](https://docs.greynoise.io/docs/using-the-greynoise-visualizer)
 - [2] [DeHashed](https://www.dehashed.com/)

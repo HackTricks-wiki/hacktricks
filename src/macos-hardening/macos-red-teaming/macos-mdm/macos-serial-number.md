@@ -32,7 +32,7 @@ ioreg -rd1 -c IOPlatformExpertDevice | awk -F '"' '/IOPlatformSerialNumber/ {pri
 ```
 Trate um número de série como um identificador, não como um autenticador: confirme o dispositivo por meio do fluxo de inventário relevante da Apple ou do MDM antes de tomar decisões de inscrição ou propriedade.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [MacRumors - Apple inicia a transição para números de série aleatorizados](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Encontre o nome do modelo e o número de série do seu Mac](https://support.apple.com/en-us/102767)

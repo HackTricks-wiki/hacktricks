@@ -251,7 +251,7 @@ Depois de identificar o menor frame válido e o checksum, enumere todo o espaço
 
 Se um teste travar o periférico, automatize um caso isolado por inicialização, usando um controlador externo: conecte-se por SSH, execute o caso, salve a solicitação/resposta bruta e os tempos, reinicie ou desligue e ligue o dispositivo, aguarde a recuperação das verificações de integridade e continue. Mais tarde, mover o componente para um fixture controlado por microcontrolador pode permitir reinicializações determinísticas, controle direto da alimentação e fuzzing mais rápido.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Documentação do Bus Pirate — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — Especificação do barramento I²C e manual do usuário](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

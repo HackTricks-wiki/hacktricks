@@ -151,7 +151,7 @@ Para um teste que começa com um endpoint MCP remoto acessível, use o [fluxo de
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Chamando a atenção: como adversários estão abusando de ferramentas de CLI de IA (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Protocolo de Contexto do Modelo (MCP)](https://modelcontextprotocol.io)

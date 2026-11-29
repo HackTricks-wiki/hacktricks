@@ -499,7 +499,7 @@ O Security Event ID 1102 registra que o log de auditoria Security foi limpo e de
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Limpeza do Windows Plug and Play](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - Investigação de processos comuns do Windows](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

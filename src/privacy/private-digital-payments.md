@@ -108,7 +108,7 @@ Para escolhas específicas de crypto, continue em [Privacidade de Cryptocurrency
 - [ ] Não há envolvimento de evasão de limites, contraparte proibida, mule, credencial roubada ou identidade de terceiros.
 - [ ] Recibos, aprovações, registros fiscais e informações de recuperação exigidos estão criptografados e sob controle de acesso.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [US CFPB — Solicitação de informações sobre a coleta, uso e monetização de dados de pagamentos do consumidor e outros dados financeiros pessoais](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [Banco Central Europeu — Estudo sobre as atitudes dos consumidores em relação a pagamentos na área do euro (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

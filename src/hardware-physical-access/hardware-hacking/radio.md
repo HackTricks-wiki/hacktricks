@@ -201,7 +201,7 @@ Você pode usar **a mesma técnica usada no exemplo de AM** para obter a taxa de
 
 Você pode usar **a mesma técnica usada no exemplo de AM** para obter os bits depois de **identificar que o sinal é modulado em frequência** e determinar a **taxa de símbolos**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [SigDigger - Analisador de sinais digitais gratuito para GNU/Linux e macOS](https://github.com/BatchDrake/SigDigger)
 

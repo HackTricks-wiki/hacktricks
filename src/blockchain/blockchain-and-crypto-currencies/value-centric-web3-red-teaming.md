@@ -101,7 +101,7 @@ Use estes modelos reutilizáveis para criar simulações que correspondam direta
   2. Acelere as transferências para testar a latência do monitoramento (vários saltos em minutos/blocos).
 - **Medição**: Tempo para correlacionar eventos entre a telemetria e as ferramentas comerciais de análise de chain, completude do caminho reconstruído, capacidade de identificar pontos de estrangulamento para congelamento em um incidente real e precisão dos alertas para velocidade/valor cross-chain anormais.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [AADAPT(TM) Cyber Threat Framework for Digital Assets (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Framework AADAPT da MITRE como roteiro de Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

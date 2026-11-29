@@ -236,7 +236,7 @@ Você pode notar que, mesmo realizando essa ação, ainda pode haver **outros lo
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Tabela de Partição GUID - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Como verificar entradas $I30 (diretório) do NTFS em busca de evidências de arquivos excluídos](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

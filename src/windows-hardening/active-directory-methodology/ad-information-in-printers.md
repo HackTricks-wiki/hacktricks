@@ -138,7 +138,7 @@ Use o resultado apenas para validar ativos autorizados. Se a senha funcionar dep
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [É só uma impressora… O que de pior poderia acontecer?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Impressora multifuncional Xerox Versalink C7025: vulnerabilidades de ataque Pass-Back (corrigidas)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

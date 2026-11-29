@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()` **não é seguro**; nunca desserialize bytes controlados por um atacante.
 - Para técnicas ofensivas mais avançadas, confira [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) e [Python deserializations](../../pentesting-web/deserialization/README.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Documentação do Python para tarfile](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – Filtro para tarfile.extractall()](https://peps.python.org/pep-0706/)

@@ -276,7 +276,7 @@ Ajuste a parameterização (ASIN do livro, janela de páginas, viewport) para co
 - No teste citado de 920 páginas, 361 glyphs exclusivos foram correspondidos (100%), com um SSIM médio de 0,9527.<sup>[[1]](#references)</sup>
 - O relatório de origem descreve o EPUB reconstruído como praticamente indistinguível do original.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Como reverti a obfuscação da Web do Kindle da Amazon porque o aplicativo deles era ruim (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – renderizador de SVG para PNG](https://cairosvg.org/)

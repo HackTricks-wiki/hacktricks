@@ -134,7 +134,7 @@ Use isso para:
 - Testar pequenos payloads antes de gravá-los na flash
 - Recuperar ponteiros de função, strings e tabelas de descritores com segurança
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Pwnd Blaster: Hackeando seu PC usando seu alto-falante sem nunca tocá-lo](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

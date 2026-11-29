@@ -451,7 +451,7 @@ Esse recurso é particularmente útil para prevenir certas classes de vulnerabil
 - `guarded_close_np`: Fecha-o
 - `change_fdguard_np`: Altera as flags de guard em um descritor (inclusive removendo a proteção do guard)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [POSIX.1-2024 — Definições básicas, cap. 4 (Permissões de acesso a arquivos, proteção de diretórios, resolução de nomes de caminho)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` man page](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

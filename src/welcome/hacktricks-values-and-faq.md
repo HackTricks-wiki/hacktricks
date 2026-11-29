@@ -142,7 +142,7 @@ Esta licença não concede direitos sobre marcas registradas ou identidade visua
 >
 > Ao usar este livro, o usuário concorda em isentar os autores e editores de toda e qualquer responsabilidade por quaisquer danos, perdas ou prejuízos que possam resultar do uso deste livro ou de qualquer informação nele contida.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [HackTricks-wiki/hacktricks — Repositório do GitHub](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — Repositório do GitHub](https://github.com/HackTricks-wiki/hacktricks-cloud)

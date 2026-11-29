@@ -77,7 +77,7 @@ A conversão descrita aqui se baseia na série de pesquisas da TrustedSec “Let
 | Sem alcance de leitura | A bateria ou a fiação está *sobre* a antena | Redirecione os cabos e mantenha 2 cm de distância ao redor da espira de ferrite |
 | O sinal sonoro ainda apita | O interruptor está ligado ao condutor positivo, e não ao negativo | Mude o interruptor de corte para interromper a trilha **negativa** do alto-falante |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Let’s Clone a Cloner – Part 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

@@ -28,7 +28,7 @@ Para mapear uma concessão de Automation ao remetente e destinatário, consulte 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Documentação para Desenvolvedores da Apple - Gerenciador de Apple Events](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Documentação para Desenvolvedores da Apple - Direitos de exceção temporária do App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

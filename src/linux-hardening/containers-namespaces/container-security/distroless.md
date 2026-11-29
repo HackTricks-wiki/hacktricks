@@ -255,7 +255,7 @@ runtime-api-and-daemon-exposure.md
 sensitive-host-mounts.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [GoogleContainerTools - Imagens de contêiner distroless](https://github.com/GoogleContainerTools/distroless)
 - [2] [Documentação do Chainguard Images](https://edu.chainguard.dev/chainguard/chainguard-images/)

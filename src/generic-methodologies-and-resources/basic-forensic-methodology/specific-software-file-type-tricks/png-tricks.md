@@ -175,7 +175,7 @@ Para evidências sensíveis, trabalhe sempre em uma **cópia** e mantenha hashes
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Explorando aCropalypse: Recuperação de PNGs truncados](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Payloads persistentes de PHP em PNGs: como injetar código PHP em uma imagem — e mantê-lo lá](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

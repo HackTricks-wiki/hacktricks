@@ -197,7 +197,7 @@ Ideias de detecção e hardening:
 - Limite os logins de DA/Admin a serviços específicos.
 - Defina "Account is sensitive and cannot be delegated" para contas privilegiadas.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [HTB: Delegate — credenciais SYSVOL → Kerberoast direcionado → Delegação irrestrita → DCSync para DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

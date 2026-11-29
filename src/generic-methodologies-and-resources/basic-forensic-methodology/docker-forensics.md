@@ -94,7 +94,7 @@ No Linux, o namespace de PID ancestral do host pode visualizar processos no name
 
 Quando as credenciais, capabilities e a política de LSM/ptrace do host permitem, um investigador do host com privilégios apropriados pode **despejar a memória do processo** e procurar por **credenciais** [**como no exemplo a seguir**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Diferenças do container Docker](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Copiar um container Docker](https://docs.docker.com/reference/cli/docker/container/cp/)

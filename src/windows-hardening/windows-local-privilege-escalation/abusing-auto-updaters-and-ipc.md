@@ -396,7 +396,7 @@ Para um broker de instalação de drivers, verifique se a validação do catálo
 
 O serviço libera seus handles de validação antes de `pnputil` abrir o INF, criando uma [lacuna TOCTOU](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) com um destino de instalação de driver, em vez de uma atualização de executável. Um oplock pode sincronizar uma substituição entre a verificação e a abertura pelo instalador. O mesmo IPC expõe [encaminhamento de entrada na área de trabalho segura](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring), mediante pré-requisitos de consentimento separados. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 - [1] [Aviso – Netskope Client para Windows – Escalada de privilégios local via servidor rogue (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Aviso de segurança NSKPSA-2025-002 da Netskope](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – plugin da Netskope](https://github.com/AmberWolfCyber/NachoVPN)

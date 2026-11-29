@@ -29,7 +29,7 @@ O repositório do Social-Engineer Toolkit (SET) identifica o SET como um framewo
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Manual do GNU Wget](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Documentação do `http.server` do Python](https://docs.python.org/3/library/http.server.html)

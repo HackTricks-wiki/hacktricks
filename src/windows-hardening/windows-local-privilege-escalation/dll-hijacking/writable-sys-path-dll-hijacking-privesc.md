@@ -147,7 +147,7 @@ Remova permissões de escrita fracas de todos os diretórios do `PATH` da máqui
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Hijacking de DLL do Windows (espero que) esclarecido](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [DLL suspeita carregada para persistência ou escalada de privilégios](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

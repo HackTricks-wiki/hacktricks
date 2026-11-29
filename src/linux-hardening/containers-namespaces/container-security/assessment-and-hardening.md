@@ -155,7 +155,7 @@ O que é interessante aqui:
 - Mounts suspeitos e sockets de runtime costumam oferecer um caminho mais rápido para causar impacto do que qualquer kernel exploit.
 - A combinação de uma postura fraca do runtime e limites fracos de recursos geralmente indica um ambiente de container permissivo como um todo, em vez de um único erro isolado.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Padrões de Segurança de Pods do Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Aviso de Segurança do Docker: Múltiplas Vulnerabilidades no runc, BuildKit e Moby](https://docs.docker.com/security/security-announcements/)

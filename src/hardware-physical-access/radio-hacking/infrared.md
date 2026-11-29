@@ -133,7 +133,7 @@ O firmware 1.0 (setembro de 2024) expandiu a biblioteca de controles remotos uni
 * Instale filtros IR-cut ou detectores de onda contínua em torno de áreas classificadas para interromper canais ópticos encobertos.
 * Monitore a integridade do firmware de câmeras/dispositivos IoT com LEDs IR controláveis.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Publicação do blog do Flipper Zero sobre infravermelho](https://blog.flipperzero.one/infrared/)
 - [2] [Ataque EvilScreen: sequestro de smart TVs por imitação de controle remoto multicanal (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

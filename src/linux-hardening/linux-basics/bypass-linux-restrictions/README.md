@@ -384,7 +384,7 @@ Casos de uso práticos em alvos embarcados com restrições incluem:<sup>[[5]](#
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [PayloadsAllTheThings - Injeção de comandos](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection#exploits)
 - [2] [Bo0oM - Folha de dicas para contornar WAF](https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet)

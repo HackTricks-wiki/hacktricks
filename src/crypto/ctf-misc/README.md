@@ -30,7 +30,7 @@ Se um desafio aceitar código-fonte de uma linguagem esotérica e executá-lo em
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Esolang, wiki das linguagens de programação esotéricas](https://esolangs.org/wiki/Main_Page)
 - [2] [Writeup original de WolvCTF 2024 Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

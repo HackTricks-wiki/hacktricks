@@ -75,7 +75,7 @@ As propriedades de regressão mais reveladoras são:<sup>[[1]](#references)[[2]]
 - Tentativas malsucedidas de conceder permissões a si mesmo não alteram a ACL nem habilitam chamadas privilegiadas subsequentes.
 - Mudanças de modo não podem alterar silenciosamente qual representação uma verificação de autorização considera autoritativa.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [A divergência de estado permite acesso não autorizado (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Corrige verificações de oferta desatualizadas](https://github.com/provenance-io/provenance/pull/2734)

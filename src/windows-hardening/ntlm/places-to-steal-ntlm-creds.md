@@ -233,7 +233,7 @@ README.md
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 - [1] [HTB: Breach – Iscas em compartilhamento gravável + captura com Responder → quebra de NetNTLMv2 → Kerberoast de svc_mssql](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [HTB Fluffy – leak de autenticação via ZIP .library‑ms (CVE‑2025‑24071/24055) → GenericWrite → AD CS ESC16 para DA (0xdf)](https://0xdf.gitlab.io/2025/09/20/htb-fluffy.html)
 - [3] [HTB: Media — leak de NTLM via WMP → junction NTFS para webroot RCE → FullPowers + GodPotato para SYSTEM](https://0xdf.gitlab.io/2025/09/04/htb-media.html)

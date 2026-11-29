@@ -211,7 +211,7 @@ Isso é importante tanto para o ataque quanto para a triagem: se `/etc/pam.d/sys
 Relatos recentes de 2025 sobre o backdoor Linux **Plague** mostraram a mesma ideia central levada adiante: um componente PAM malicioso com uma **senha estática de bypass**, além da limpeza de variáveis de ambiente relacionadas ao SSH e do histórico do shell (`HISTFILE=/dev/null`) para reduzir os rastros da sessão após o login.<sup>[[3]](#references)</sup> Esse é um padrão útil para a caça a ameaças, pois a lógica do backdoor pode estar no PAM, enquanto os artefatos de stealth só aparecem **depois** que a autenticação é bem-sucedida.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [pam.conf(5) / pam.d(5) - Manual do Linux-PAM](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [O manual do operador clandestino: infiltração em redes globais de telecomunicações - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

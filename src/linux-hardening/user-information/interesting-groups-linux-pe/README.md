@@ -318,7 +318,7 @@ No OpenBSD, quando o S/Key está configurado, `/etc/skey` pertence a `root:auth`
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Autenticação de pkexec/pkttyagent sem uma sessão GUI (problema #18012 do NixOS)](https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903)
 - [2] [Grupos do sistema — Wiki do Debian](https://wiki.debian.org/SystemGroups)

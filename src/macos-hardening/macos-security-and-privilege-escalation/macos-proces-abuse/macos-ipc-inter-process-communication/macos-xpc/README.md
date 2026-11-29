@@ -599,7 +599,7 @@ Depois que `connect` retorna o descritor de arquivo de socket do serviço, é po
 A comunicação entre bridgeOS e o host ocorre por meio de uma interface IPv6 dedicada. `MultiverseSupport.framework` estabelece sockets cujos descritores de arquivo são usados para a comunicação.\
 É possível encontrar essas comunicações usando `netstat`, `nettop` ou a alternativa open source `netbottom`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Arquivo do Apple Developer — Criando serviços XPC](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

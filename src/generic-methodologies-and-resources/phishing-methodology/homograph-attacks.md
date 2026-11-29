@@ -97,7 +97,7 @@ Ferramentas como **dnstwist** (`--fuzzers homoglyph`) ou **urlcrazy** podem enum
 
 Essas amostras têm origem em uma pesquisa da Unit 42 (julho de 2025) e ilustram como o abuso de homographs é combinado com redirecionamento de URL e evasão de CAPTCHA para contornar análises automatizadas.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [A Ilusão do Homograph: nem tudo é o que parece](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Tabelas de códigos de caracteres Unicode](https://www.unicode.org/charts/)

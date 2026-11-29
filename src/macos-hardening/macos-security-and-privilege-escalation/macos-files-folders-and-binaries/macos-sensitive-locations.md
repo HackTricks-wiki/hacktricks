@@ -338,7 +338,7 @@ Estas são notificações que o usuário deve ver na tela:
 - **The Bulletin Board**: Exibe no iOS um banner que desaparece e é armazenado na Central de Notificações.
 - **`NSUserNotificationCenter`**: O serviço legado da Central de Notificações no macOS. Em versões mais antigas, o banco de dados geralmente fica em `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`; no Sequoia e versões posteriores, foi movido para `~/Library/Group Containers/group.com.apple.usernoted/db2/db`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [HelpNetSecurity – entitlement gcore do macOS permitiu a extração da chave mestra do Keychain (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Proteção de dados do Keychain](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

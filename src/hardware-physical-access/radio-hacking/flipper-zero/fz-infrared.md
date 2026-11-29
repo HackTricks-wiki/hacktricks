@@ -33,7 +33,7 @@ Esse brute-force leva tempo. Quanto maior o dicionário, mais tempo levará para
 
 O Flipper Zero pode **capturar um sinal infravermelho**. Se reconhecer o protocolo e o comando, armazena uma representação decodificada; caso contrário, pode armazenar os dados brutos de temporização para reprodução posterior.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Assumindo o controle de TVs com a porta infravermelha do Flipper Zero](https://blog.flipperzero.one/infrared/)
 

@@ -50,7 +50,7 @@ Duas ações independentes do firmware podem interromper um trace válido. Uma a
 
 Separadamente, o firmware pode remapear o pad SWO para outro periférico. No exemplo, a configuração de função alternativa do GPIO mudou PB3 para I2C2 SDA, então nenhuma configuração do decodificador poderia restaurar o trace nesse fio. Encontre a inicialização relevante do GPIO no firmware e, em seguida, substitua os pontos de chamada por NOPs Thumb do mesmo tamanho (`0xBF00` por meia palavra) ou pare o core e restaure a configuração do pino compatível com trace via SWD. Ambas as abordagens podem desativar o periférico deslocado; uma restauração em tempo de execução também pode ser sobrescrita novamente pelo firmware. Ao restaurar o pino em tempo de execução, configure o divisor do SWO para o HCLK atual.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Seguindo as instruções: tracing ARM ao vivo com ETM, ITM e TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: configuração de ETM/TPIU do STM32F4 no OpenOCD](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

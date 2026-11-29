@@ -591,7 +591,7 @@ npm start
 
 Endereço publicado anteriormente para favoritos existentes: [Electron desktop apps](https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-web/electron-desktop-apps/index.html#rce-xss--contextisolation). A rota da página inteira redireciona para cá; o fragmento histórico não é mantido.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Phishing e coleta de credenciais em aplicativos Electron](https://shabarkin.medium.com/unsafe-content-loading-electron-js-76296b6ac028)
 - [2] [Leitura arbitrária de arquivos no aplicativo Facebook Messenger Desktop](https://medium.com/@renwa/facebook-messenger-desktop-app-arbitrary-file-read-db2374550f6d)

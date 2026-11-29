@@ -255,7 +255,7 @@ O Binwalk identifica então assinaturas conhecidas no binário reconstruído. Um
 
 O U-Boot pode desabilitar a interrupção, exigir uma sequência de teclas específica do fornecedor ou bloquear comandos de memória/flash. Siga o prompt de autoboot e o log de boot em vez de transmitir caracteres às cegas. Se não for possível interromper o console, preserve o log de boot e use um método não invasivo para obter o firmware.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Manual de referência da família PIC32 da Microchip - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Documentação do Bus Pirate - modo UART e limites elétricos](https://docs.buspirate.com/docs/command-reference/#uart)

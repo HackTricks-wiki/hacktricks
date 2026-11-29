@@ -162,7 +162,7 @@ Consulte as páginas sobre AD CS para ver outros abusos:
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [SensePost - De redes planas a domínios bloqueados com modelos de tiering](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – opções de sessão shadow do `mstsc`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

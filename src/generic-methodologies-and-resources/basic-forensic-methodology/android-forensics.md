@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME pode, em vez disso, gravar no armazenamento do dispositivo com `path=/sdcard/ram.lime`, mas isso altera o armazenamento do dispositivo e exige espaço livre suficiente. Registre esse efeito colateral e calcule o hash da imagem adquirida.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [NIST SP 800-101 Rev. 1 - Diretrizes para perícia em dispositivos móveis](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Ataques Smudge em telas sensíveis ao toque de smartphones](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

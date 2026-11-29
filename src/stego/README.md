@@ -58,7 +58,7 @@ A entrega de payloads pode usar arquivos com aparência legítima, como imagens 
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Glossário NIST CSRC - Esteganografia](https://csrc.nist.gov/glossary/term/steganography)
 

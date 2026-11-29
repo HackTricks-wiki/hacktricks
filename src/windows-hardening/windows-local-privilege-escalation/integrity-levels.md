@@ -90,7 +90,7 @@ Nem todos os arquivos e pastas têm um rótulo de integridade mínimo explícito
 
 Devido a essas restrições, a abordagem mais segura é **executar cada processo no nível de integridade mais baixo que ainda permita realizar o trabalho pretendido**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Microsoft Learn – Controle de integridade obrigatório](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – Enumeração MANDATORY_LEVEL](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

@@ -165,7 +165,7 @@ Para uma leitura autorizada de segredo, crie uma consulta **nova** e restrita pa
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [#OBTS v5.0: "Arrombando o macOS Keychain" - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

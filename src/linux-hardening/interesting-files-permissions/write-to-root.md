@@ -406,7 +406,7 @@ Esse tipo de mitigação também vale a pena lembrar para outras LPEs do kernel:
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [HTB Bamboo – sequestrando um script executado como root em um diretório do PaperCut gravável pelo usuário](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB: Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

@@ -121,7 +121,7 @@ Isso é especialmente útil quando a string interessante existia apenas em uma *
 
 Para caça dedicada a secrets, dorks do GitHub em toda a organização e ferramentas como TruffleHog/Gitleaks, consulte [a página de leaked secrets do GitHub](github-leaked-secrets.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Sintaxe do GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

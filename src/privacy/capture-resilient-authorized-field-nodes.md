@@ -237,7 +237,7 @@ Critérios de aprovação: zero contas pessoais/chaves de workstation; zero auto
 6. Remova as reservas de NAC/DHCP do local, rotas do broker, DNS, roles de cloud, regras de alerta e contatos temporários.
 7. Documente a detecção observada, a telemetria perdida, o tempo até a quarantine e cada artifact que a capture expôs.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [NIST — Catálogo de Recursos de Cybersecurity para Dispositivos IoT](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Conceitos e workload identities de curta duração](https://spiffe.io/docs/latest/spiffe/concepts/)

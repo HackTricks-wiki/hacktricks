@@ -259,7 +259,7 @@ Revise nomes de módulos, caminhos, dependências, assinaturas e horários de ca
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Documentação de /proc/sys/kernel/ — documentação do Linux Kernel](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Recurso de assinatura de módulos do kernel — documentação do Linux Kernel](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

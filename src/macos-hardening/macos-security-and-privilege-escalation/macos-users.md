@@ -33,7 +33,7 @@ O material local de verificação de senhas de contas e o fluxo de trabalho para
 
 O macOS também oferece suporte a contas de aplicativos de provedores externos. O daemon `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) intermedeia os dados do Accounts framework, e plug-ins de autenticação podem ser encontrados em `/System/Library/Accounts/Authentication/`. Essas são contas de aplicativos/serviços, não necessariamente identidades que podem fazer login na janela de login do macOS. `accountsd` também lê os tipos de conta conhecidos de `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Apple Developer — Payload de gerenciamento de dispositivos Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Permissões e propriedade BSD: contas administrativas e root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

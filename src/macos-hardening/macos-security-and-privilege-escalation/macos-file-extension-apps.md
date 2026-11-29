@@ -209,7 +209,7 @@ Se seu objetivo é executar código passivamente apenas ao navegar até uma past
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Objective-See - Exploração remota de Mac por meio de esquemas de URL personalizados](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Contornando o Gate: uma análise mais detalhada das falhas do Gatekeeper no macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

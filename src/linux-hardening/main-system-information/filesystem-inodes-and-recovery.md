@@ -171,7 +171,7 @@ Trate a ordem como uma pista, não como uma prova. Operações de cópia, extra�
 - Restrinja o acesso a `/proc/<pid>/fd`; o desreferenciamento desses links é controlado pelas verificações de acesso do ptrace e pelas permissões de arquivo.<sup>[[6]](#references)</sup> Restrinja metadados de processos mais amplos e a inspeção entre usuários sempre que possível.
 - Monitore mount points graváveis, hardlinks inesperados para arquivos privilegiados e arquivos sensíveis excluídos, mas ainda abertos.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [mount(8) — página de manual do Linux](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — página de manual do Linux](https://man7.org/linux/man-pages/man8/debugfs.8.html)

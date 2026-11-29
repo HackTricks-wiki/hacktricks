@@ -153,7 +153,7 @@ Alimente-o com as linhas hexadecimais simples despejadas anteriormente para obte
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [HackIT CTF 2017 Writeup: foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [Análise de captura de pacotes de teclado USB](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

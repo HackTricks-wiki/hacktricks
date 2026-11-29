@@ -174,7 +174,7 @@ Você pode solicitar domínios personalizados e túneis persistentes no Pro.<sup
 
 Adversários têm abusado de túneis efêmeros, incluindo os endpoints não autenticados `trycloudflare.com` da Cloudflare, para entregar Remote Access Trojans por meio de infraestrutura temporária. A Proofpoint relatou atividades observadas pela primeira vez em fevereiro de 2024 envolvendo Xworm, AsyncRAT, VenomRAT, GuLoader e Remcos, e observou que túneis temporários dificultam as defesas que dependem de blocklists estáticas.<sup>[[23]](#references)</sup> Considere alternar túneis e domínios proativamente e monitore consultas DNS externas reveladoras ao tunneler que você está usando, para detectar cedo uma possível detecção pelo blue-team ou tentativas de bloquear a infraestrutura.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Documentação do Serveo](https://serveo.net/docs/)
 - [2] [Documentação do SocketXP - Primeiros passos](https://docs.socketxp.com/guide/getting-started/getting-started/)

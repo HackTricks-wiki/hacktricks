@@ -1146,7 +1146,7 @@ Quando há autenticação através de uma relação de confiança, o AD adiciona
 Ambos os cenários **aumentam a superfície de ataque** de uma floresta para outra. Um atacante pode explorar as configurações do template de certificado para obter privilégios adicionais em um domínio externo.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Repositório PoC de aniqfakhrul/CVE-2026-54121](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Análise técnica do Certighost](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

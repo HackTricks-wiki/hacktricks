@@ -142,6 +142,6 @@ Um usuário do host pode acessar um emulador compatível com AWS em execução e
 
 Um segredo armazenado só é útil para escalada local se a identidade atual da API puder recuperá-lo e uma conta separada com privilégios superiores aceitar a credencial obtida. Um blob local criptografado também exige acesso de leitura ao arquivo, a chave KMS correspondente e utilizável, o algoritmo correspondente e acesso efetivo para descriptografar. Para uma [chave KMS assimétrica](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html), a solicitação de descriptografia deve especificar o algoritmo usado para criptografar o blob. Limite o inventário automático do host a evidências sobre processos, listeners, caminhos de configuração e permissões de arquivos; não solicite nem imprima valores de segredos ou texto simples descriptografado durante a enumeração de rotina.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [VulnCheck - CWP2Shell: a página de login que nunca diz não](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

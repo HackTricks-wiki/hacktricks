@@ -262,7 +262,7 @@ Para técnicas de relançamento, extensão e CDP específicas do macOS no Chromi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - Ferramenta de inspeção e exploração do debugger do CEF/Chromium](https://github.com/taviso/cefdebug)

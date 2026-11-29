@@ -2378,7 +2378,7 @@ Saiba mais e veja aqui um padrão generalizado aplicável a outras stacks de des
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [0xdf – HTB Planning (privesc do Crontab UI, reutilização de credenciais do zip -P)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: payload .text_sig forjado para monitor executado pelo cron](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

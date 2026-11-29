@@ -48,7 +48,7 @@ Isso representa um risco ao processo físico, não uma prova de conceito segura 
 - [Testes de OPC UA](../network-services-pentesting/4840-pentesting-opc-ua.md) aborda o serviço de troca de dados industriais.
 - [Testes de BACnet](../network-services-pentesting/47808-udp-bacnet.md) aborda redes de controle de automação predial.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [NIST SP 800-82 Rev. 3 - Guia de segurança da tecnologia operacional (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Bypass de autenticação nos System-Managers SM800 e SC255 da Danfoss](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

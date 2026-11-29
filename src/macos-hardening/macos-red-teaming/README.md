@@ -273,7 +273,7 @@ Quando um arquivo é baixado no Safari, se for um arquivo "seguro", ele será **
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Colhendo maçãs: Red Teaming em ambientes MacOS em 2021 - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Apresentando o MacHound: uma solução para ataques a Active Directory no macOS](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

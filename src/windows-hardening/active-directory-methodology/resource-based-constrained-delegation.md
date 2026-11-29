@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - Se a assinatura LDAP/channel binding estiverem **desabilitadas** e você puder criar uma conta de máquina, ferramentas como **KrbRelayUp** podem fazer relay de uma autenticação Kerberos forçada para o LDAP, definir `msDS-AllowedToActOnBehalfOfOtherIdentity` para a conta da sua máquina no objeto de computador de destino e representar imediatamente **Administrator** via S4U de uma máquina externa.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Abanar o cão: Abusando da delegação restrita baseada em recursos para atacar o Active Directory](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [Outra palavra sobre delegação – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

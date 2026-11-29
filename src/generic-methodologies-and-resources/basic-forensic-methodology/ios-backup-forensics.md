@@ -148,7 +148,7 @@ Detecções abrangidas pelas regras estruturais incluem:<sup>[[1]](#references)[
 - Falsos positivos: heurísticas estruturais são conservadoras, mas podem sinalizar mídias raras, malformadas porém benignas.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [ELEGANTBOUNCER: Quando você não consegue obter as amostras, mas ainda precisa detectar a ameaça](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [Projeto ElegantBouncer (GitHub)](https://github.com/msuiche/elegant-bouncer)

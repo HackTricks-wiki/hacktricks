@@ -416,7 +416,7 @@ Um helper da área de trabalho segura pode comprometer o prompt do UAC se um usu
 
 O anel tem 128 slots de 173 bytes. Os contadores de gravação e leitura ficam em `0x414` e `0x418`, e o slot `N` fica em `0x41c + 173*N`. Defina o primeiro byte do slot como `0` para texto simples, copie um `INPUT` de 40 bytes do Windows logo depois dele e, então, avance o contador de gravação. Para um administrador de integridade média diante de um prompt de consentimento, um pressionamento e uma liberação da tecla `Y` podem ativar o controle afirmativo do UAC após iniciar um executável que solicite elevação; isso não permite responder a um prompt de credenciais de usuário padrão. A **etapa de consentimento continua sendo importante**: o helper só encaminha a entrada depois que o usuário aprova o prompt `InputEnabled`, válido pelo período de autorização atual de 90 dias. Um mapeamento legível e gravável, por si só, não prova que a entrada chega ao prompt; compare o contador de leitura antes e depois de um teste controlado. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Como funciona o Controle de Conta de Usuário](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

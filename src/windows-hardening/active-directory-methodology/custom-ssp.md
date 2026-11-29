@@ -39,7 +39,7 @@ Monitore alterações em `...\Lsa\Security Packages` e carregamentos inesperados
 
 Quando compatível, habilite a proteção adicional da LSA e investigue DLLs SSP não assinadas ou inesperadas. A Microsoft documenta especificamente a proteção da LSA como um controle contra injeção de código que poderia comprometer credenciais.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Microsoft Learn - Registrando DLLs SSP/AP](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

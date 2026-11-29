@@ -95,7 +95,7 @@ Reconheça também closures que invocam uma função armazenada uma vez, limpam 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Quebrando o selo: desofuscação estática do bytecode V8 compilado do JSCeal](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

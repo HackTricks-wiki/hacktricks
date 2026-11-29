@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 Se os controladores de domínio estiverem em **Full Enforcement**, adicione `-sid <victim SID>` (ou use um template que ainda inclua a extensão de segurança SID) para que o certificado folha renovado continue sendo mapeado de forma forte, sem alterar `altSecurityIdentities`. Atacantes com direitos de administrador da CA também podem ajustar `policy\RenewalValidityPeriodUnits` para estender a validade dos certificados renovados antes de emitir um certificado para si mesmos.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Microsoft KB5014754 – Alterações na autenticação baseada em certificados nos controladores de domínio do Windows (cronograma de aplicação e mapeamentos fortes)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – Referência de comandos e uso de forge/auth](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

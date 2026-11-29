@@ -81,7 +81,7 @@ Para fingerprinting black-box e testes de model runners auto-hospedados, constru
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

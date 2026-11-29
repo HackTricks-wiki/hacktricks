@@ -19,7 +19,7 @@ Em kernels afetados, abrir um arquivo de controle de política do AppArmor em se
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Comunicado técnico da Qualys sobre CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Base de conhecimento de vulnerabilidades do Ubuntu sobre CrackArmor](https://ubuntu.com/security/vulnerabilities/crackarmor)

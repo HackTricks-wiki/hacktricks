@@ -192,7 +192,7 @@ Use linguagem de confiança:
 
 Mantenha sempre pelo menos duas hipóteses: infraestrutura operada pelo ator versus intermediário comprometido/compartilhado; um ator versus serviço multi-tenant; evasão deliberada versus comportamento legítimo de privacy/CDN. A capacidade de explicar a incerteza faz parte de uma detecção correta.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Google Cloud/Mandiant — Atores de espionagem ligados à China usam redes ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

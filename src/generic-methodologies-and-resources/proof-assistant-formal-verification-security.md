@@ -60,7 +60,7 @@ Diferencie as camadas ao fazer a triagem de uma descoberta:<sup>[[3]](#reference
 
 `lean4checker` oferece uma defesa em profundidade útil, mas confia na correção estrutural dos arquivos `.olean`, e a execução de meta-código Lean não confiável pode, por si só, comprometer o ambiente de verificação. Para provas de alto risco, comparator exporta a prova para fora do sandbox, verifica a declaração em relação ao desafio confiável e pode reexecutá-la por meio de verificadores implementados de forma independente; a diversidade de implementações reduz a chance de que um defeito em um compilador, runtime ou kernel valide o mesmo resultado falso em todos os verificadores.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [`String.Pos.Raw.extract`: divergência entre modelo e runtime e use-after-free - Lean issue #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Corrigir a divergência entre modelo e runtime de `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

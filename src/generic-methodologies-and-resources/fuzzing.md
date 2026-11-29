@@ -504,7 +504,7 @@ Após uma campanha, reproduza o corpus da fila salvo para gerar um relatório de
 
 Execute o comando no **mesmo pacote** e com o mesmo alvo `-fuzz` para que o gosentry resolva o estado de campanha em cache correto.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Fuzzing gramatical mutacional](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

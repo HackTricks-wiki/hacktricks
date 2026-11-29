@@ -23,7 +23,7 @@ Primeiro, calibre em um dispositivo que você controla: solicite repetidamente o
 
 Cada consulta consome uma key de uso único; portanto, um oráculo contínuo exige um cliente personalizado capaz de recuperar prekeys repetidamente. O artefato público demonstra apenas consultas manuais. Manter a reserva vazia pode fazer com que outros usuários estabeleçam novas sessões sem uma prekey de uso único. Isso reduz o forward secrecy das mensagens iniciais até uma nova etapa do ratchet, mas explorar ciphertexts registrados também exige acesso ao ciphertext E2EE e o comprometimento posterior das chaves privadas de longo e médio prazo relevantes. Sessões já estabelecidas não sofrem downgrade automaticamente.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Prekey Pogo: Investigando problemas de segurança e privacidade no mecanismo de handshake do WhatsApp](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [O protocolo de acordo de chaves X3DH](https://signal.org/docs/specifications/x3dh/)

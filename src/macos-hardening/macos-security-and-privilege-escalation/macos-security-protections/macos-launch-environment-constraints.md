@@ -185,7 +185,7 @@ Após a correção, **ambas** as restrições — as integradas e as fornecidas 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Objective by the Sea #OBTS v6.0 Dia 2 (transmissão ao vivo)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: Contornando Launch Constraints no macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

@@ -109,7 +109,7 @@ Você deve começar lendo este post para conhecer alguns conceitos básicos:
 7.2.-fine-tuning-to-follow-instructions.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Build a Large Language Model (Do zero) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 

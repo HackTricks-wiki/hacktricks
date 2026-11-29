@@ -449,7 +449,7 @@ Observações:
 - Após o uso, restaure o conteúdo e os timestamps originais.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Abusando de ACLs/ACEs do Active Directory](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Contas privilegiadas e privilégios de token](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

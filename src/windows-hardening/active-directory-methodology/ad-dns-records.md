@@ -119,7 +119,7 @@ Para a enumeração do broker e o fluxo de trabalho com mensagens retidas, consu
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [ADIDNS revisitado - WPAD, GQBL e mais](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [Falsificação de registros DNS por abuso das atualizações dinâmicas de DNS do DHCP](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

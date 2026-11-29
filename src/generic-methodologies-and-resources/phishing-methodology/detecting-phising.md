@@ -145,7 +145,7 @@ Outra opção é coletar domínios recém-registrados por TLD (por exemplo, via 
 
 Heurística adicional: considere determinados **TLDs de extensão de arquivo** (por exemplo, `.zip`, `.mov`) especialmente suspeitos nos alertas. Eles são frequentemente confundidos com nomes de arquivos em iscas; combine o sinal do TLD com palavras-chave de marcas e a idade do NRD para obter maior precisão.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Remy Hax – Bitsquatting em Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Sequestro do tráfego para windows.com da Microsoft com bit flipping](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

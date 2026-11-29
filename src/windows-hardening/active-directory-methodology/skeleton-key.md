@@ -45,7 +45,7 @@ Após a injeção, autentique-se com qualquer conta do domínio, mas use a senha
 
 Para obter orientações adicionais sobre hardening de credenciais, consulte [Proteções de credenciais do Windows](../stealing-credentials/credentials-protections.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Netwrix – Ataque Skeleton Key no Active Directory (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)

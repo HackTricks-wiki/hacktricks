@@ -81,7 +81,7 @@ Veja também tradecraft e ferramentas de WebSocket:
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [O lado obscuro do romance: campanha de extorsão SarangTrap](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)

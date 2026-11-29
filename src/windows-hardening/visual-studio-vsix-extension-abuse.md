@@ -79,7 +79,7 @@ O VS Code usa um host de extensões e um manifesto diferentes. Para um compartil
 
 Um ataque separado durante o carregamento do projeto pode executar um target malicioso [MSBuild `GetFrameworkPaths`](visual-studio-project-msbuild-execution.md) sem instalar um VSIX.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [MDSec - Extensões do Visual Studio revisadas](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - Sobre VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

@@ -190,7 +190,7 @@ Um helper invocável que retorna `bcrypt(user_input || secret)` pode expor infor
 
 Usar um segredo recuperado contra outra conta também exige evidências de que o hash exposto dessa conta foi gerado com o **mesmo** segredo e transformação, além de uma credencial ou caminho de login independente. Um helper de hashing executado como root só deve ser avaliado como oráculo se o usuário com menos privilégios puder invocá-lo segundo a política efetiva; a enumeração passiva do host não precisa chamá-lo nem enviar senhas escolhidas.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [SkullSecurity - Tudo o que você precisa saber sobre ataques de extensão de comprimento de hash](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Código de autenticação de mensagens com hash e chave](https://csrc.nist.gov/pubs/fips/198-1/final)

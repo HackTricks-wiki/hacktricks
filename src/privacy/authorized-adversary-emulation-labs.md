@@ -300,7 +300,7 @@ Para cada lab, registre:
 
 Um exercício fica incompleto até que a detecção seja executada novamente após a mitigação e todos os recursos do lab sejam removidos.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [MITRE ATT&CK — Multi-hop Proxy (T1090.003)](https://attack.mitre.org/techniques/T1090/003/)
 - [2] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)

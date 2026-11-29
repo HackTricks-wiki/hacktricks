@@ -192,7 +192,7 @@ Reconhecemos e agradecemos a estes desenvolvedores:
 
 Agradecimentos especiais ao Dr. Samuel Mantravadi e a Joseph Reith por suas contribuições a este projeto.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [FISSURE - The RF Framework (GitHub)](https://github.com/ainfosec/FISSURE)
 - [2] [FISSURE Paper (GRCon22)](https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf)

@@ -56,7 +56,7 @@ Get-AccessibleFile -Win32Path $paths -Access Execute,WriteData `
 secure-desktop-accessibility-registry-propagation-regpwn.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Contornando a proteção do Administrador abusando de UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [Análise aprofundada de GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)

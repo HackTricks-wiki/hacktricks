@@ -155,7 +155,7 @@ Para um red team autorizado, qualquer tentativa de tornar o tráfego menos recon
 | Sessão descartável encerrada | O estado da instância desapareceu; as evidências aprovadas foram retidas separadamente | O limite de persistência falhou |
 | Consulta do controller exercida | A atividade é associada prontamente ao engagement/operador | A accountability do red team falhou |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Segurança de Plataforma Apple — segurança do iCloud Private Relay](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

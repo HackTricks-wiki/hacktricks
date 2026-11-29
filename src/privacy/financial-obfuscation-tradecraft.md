@@ -145,7 +145,7 @@ Uma equipe autorizada pode precisar que o SOC-alvo não reconheça o pagamento d
 
 Isso cria **cegueira em relação ao participante do exercício**, não cegueira em relação à lei, ao provedor ou à governança.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [US DOJ — Estrutura de aplicação da lei sobre cryptocurrency (exemplo de peel-chain e investigações da DPRK)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Operação de derrubada do ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

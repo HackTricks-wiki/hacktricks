@@ -383,7 +383,7 @@ A falha ao listar serviços não descarta o acesso a um **serviço conhecido**. 
 
 Se uma ACL de serviço conceder a este grupo direitos de alteração/inicialização, aponte o serviço para um comando arbitrário, inicie-o como `LocalSystem` e, em seguida, restaure o `binPath` original. Se o controle do serviço estiver bloqueado, recorra às técnicas de `Backup Operators` acima para copiar `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [ired.team – Contas privilegiadas e privilégios de token](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Explorando SeLoadDriverPrivilege para escalonamento de privilégios](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

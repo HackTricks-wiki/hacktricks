@@ -177,7 +177,7 @@ Privacy Pass é um recurso da aplicação, não algo que um usuário possa adici
 - [ ] A recuperação funciona sem conectar identidades não relacionadas.
 - [ ] Logs, histórico e serviços temporários de compartilhamento têm uma regra de encerramento/retenção.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Signal — Privacidade de número de telefone e nomes de usuário](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

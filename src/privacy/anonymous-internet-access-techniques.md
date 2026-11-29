@@ -660,7 +660,7 @@ No client-side test proves that an investigator or defender is watching. Monitor
 7. Compare logs at every component you control.
 8. Record residual timing, provider, endpoint and physical links.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
