@@ -2,6 +2,9 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "sources": {
+    "src/AI/AI-llm-architecture/0.-basic-llm-concepts.md": "80059ca22e10d8c8ee1687e00813d66245aa7eb6",
+    "src/AI/AI-llm-architecture/1.-tokenizing.md": "49dbc1169c27dc906add67d38d10727a5b3e93e0",
+    "src/AI/AI-llm-architecture/4.-attention-mechanisms.md": "36cca082861f6e33c92276c1c555849223746691",
     "src/SUMMARY.md": "219cf0ae52c687cc4909903d6830b986d430ced5"
   }
 }
