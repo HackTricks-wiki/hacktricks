@@ -52,18 +52,18 @@ aide --check
 Приклад конфігурації FIM для `osquery`, зосередженої на шляхах закріплення зловмисника:<sup>[[1]](#references)</sup>
 ```json
 {
-"schedule": {
-"fim": {
-"query": "SELECT * FROM file_events;",
-"interval": 300,
-"removed": false
-}
-},
-"file_paths": {
-"etc": ["/etc/%%"],
-"systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
-"ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
-}
+  "schedule": {
+    "fim": {
+      "query": "SELECT * FROM file_events;",
+      "interval": 300,
+      "removed": false
+    }
+  },
+  "file_paths": {
+    "etc": ["/etc/%%"],
+    "systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
+    "ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
+  }
 }
 ```
 Якщо вам потрібна **атрибуція процесу**, а не лише зміни на рівні шляхів, надавайте перевагу телеметрії на основі аудиту, наприклад `osquery` `process_file_events` або режиму Wazuh `whodata`.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
