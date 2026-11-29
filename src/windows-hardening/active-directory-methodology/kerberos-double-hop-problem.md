@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>소개
 
 Kerberos의 "Double Hop" 문제는 공격자가 **두 개의** **hop**을 거쳐 **Kerberos authentication**을 사용하려고 할 때 발생합니다. 예를 들어 **PowerShell**/**WinRM**을 사용하는 경우입니다.
 

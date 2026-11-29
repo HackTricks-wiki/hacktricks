@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Summary
+## <span class="translation-source-anchor" id="summary"></span>요약
 
 "Carbonara"는 MediaTek의 XFlash download path를 악용하여 DA1 integrity check를 우회하고, 수정된 Download Agent stage 2 (DA2)를 실행합니다. DA1은 DA2의 예상 SHA-256을 RAM에 저장한 뒤, 분기하기 전에 이를 비교합니다. 많은 loader에서 host가 DA2 load address/size를 완전히 제어할 수 있으므로, 이 메모리 write를 검사 없이 수행하여 메모리에 저장된 hash를 덮어쓰고 임의의 payload로 execution을 redirect할 수 있습니다(DA가 cache invalidation을 처리하는 pre-OS context).<sup>[[1]](#references)[[2]](#references)</sup>
 

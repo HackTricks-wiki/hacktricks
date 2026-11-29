@@ -19,7 +19,7 @@ _약간의 juice를 더한_ [_RottenPotatoNG_](https://github.com/breenmachine/R
 - 현재 context에 SeImpersonatePrivilege 또는 SeAssignPrimaryTokenPrivilege가 있는 경우 Windows 10 1803 및 Windows Server 2016까지 안정적으로 작동합니다.
 - Windows 10 1809 / Windows Server 2019 및 이후 버전에서는 Microsoft의 hardening으로 인해 작동하지 않습니다. 해당 빌드에서는 위에 링크된 대안을 우선 사용하세요.
 
-### Summary <a href="#summary" id="summary"></a>
+### 요약 <a href="#summary" id="summary"></a>
 
 [**juicy-potato Readme에서 발췌**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
 

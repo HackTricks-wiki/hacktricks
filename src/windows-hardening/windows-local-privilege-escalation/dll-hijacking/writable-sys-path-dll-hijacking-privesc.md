@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Introduction
+## <span class="translation-source-anchor" id="introduction"></span>소개
 
 시스템 전체의 `PATH`(단순히 사용자 `PATH`가 아님)에 있는 디렉터리에 **쓰기 권한**이 있다면, 시스템에서 **권한을 상승**시킬 수 있습니다.
 

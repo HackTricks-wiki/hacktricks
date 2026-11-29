@@ -4,7 +4,7 @@
 
 **The original post is** [**https://itm4n.github.io/windows-registry-rpceptmapper-eop/**](https://itm4n.github.io/windows-registry-rpceptmapper-eop/)<sup>[[3]](#references)</sup>
 
-## Summary
+## <span class="translation-source-anchor" id="summary"></span>요약
 
 서비스 registry key에 **`Create Subkey`** / **`AppendData/AddSubdirectory`** 권한만 있어도 이는 여전히 유용한 privesc 단서입니다. 일반적으로 **`ImagePath`**, **`ServiceDll`** 또는 기타 기존 값을 직접 덮어쓸 **수는 없지만**, 다음 위치에 **`Performance`** 하위 key를 생성할 수는 있습니다.
 
