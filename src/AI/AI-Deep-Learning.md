@@ -1,12 +1,14 @@
-# Deep Learning
+# <span class="translation-source-anchor" id="deep-learning"></span>Diepleer
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Deep Learning <sup>[[1]](#references)</sup>
+<div><span class="translation-source-anchor" id="deep-learning-1"></span></div>
+
+## Diepleer <sup>[[1]](#references)</sup>
 
 Deep learning is 'n subset van machine learning wat neural networks met veelvuldige lae (deep neural networks) gebruik om komplekse patrone in data te modelleer. Dit het merkwaardige sukses in verskeie domeine behaal, insluitend rekenaarvisie, natuurliketaalverwerking en spraakherkenning.
 
-### Neural Networks
+### <span class="translation-source-anchor" id="neural-networks"></span>Neurale netwerke
 
 Neural networks is die boustene van deep learning. Hulle bestaan uit onderling gekoppelde nodusse (neurone) wat in lae georganiseer is. Elke neuron ontvang insette, pas 'n geweegde som toe en stuur die resultaat deur 'n activation function om 'n uitset te produseer. Die lae kan soos volg gekategoriseer word:
 - **Input Layer**: Die eerste laag wat die insetdata ontvang.
@@ -14,7 +16,7 @@ Neural networks is die boustene van deep learning. Hulle bestaan uit onderling g
 - **Output Layer**: Die finale laag wat die uitset van die netwerk produseer, soos klaswaarskynlikhede in classification-take.
 
 
-### Activation Functions
+### <span class="translation-source-anchor" id="activation-functions"></span>Aktiveringsfunksies
 
 Wanneer 'n laag neurone insetdata verwerk, pas elke neuron 'n gewig en 'n bias op die inset toe (`z = w * x + b`), waar `w` die gewig is, `x` die inset is en `b` die bias is. Die uitset van die neuron word dan deur 'n **activation function gestuur om nie-lineariteit** in die model in te voer. Hierdie activation function dui basies aan of die volgende neuron "geaktiveer moet word en in watter mate". Dit laat die netwerk toe om komplekse patrone en verwantskappe in die data te leer, waardeur dit enige kontinue funksie kan benader.
 
@@ -24,7 +26,7 @@ Activation functions voer dus nie-lineariteit in die neural network in, wat dit 
 - **Tanh**: Koppel insetwaardes aan 'n reeks tussen -1 en 1, en word dikwels in hidden layers gebruik.
 - **Softmax**: Skakel rou tellings na waarskynlikhede om, en word dikwels in die output layer vir multi-class classification gebruik.
 
-### Backpropagation
+### <span class="translation-source-anchor" id="backpropagation"></span>Terugpropagasie
 
 Backpropagation is die algoritme wat gebruik word om neural networks te train deur die gewigte van die verbindings tussen neurone aan te pas. Dit werk deur die gradient van die loss function ten opsigte van elke gewig te bereken en die gewigte in die teenoorgestelde rigting van die gradient by te werk om die loss te minimaliseer. Die stappe betrokke by backpropagation is:
 
@@ -33,7 +35,9 @@ Backpropagation is die algoritme wat gebruik word om neural networks te train de
 3. **Backward Pass**: Bereken die gradients van die loss ten opsigte van elke gewig deur die kettingreël van calculus te gebruik.
 4. **Weight Update**: Werk die gewigte by deur 'n optimization algorithm te gebruik (bv. stochastic gradient descent, Adam) om die loss te minimaliseer.
 
-## Convolutional Neural Networks (CNNs) <sup>[[2]](#references)</sup>
+<div><span class="translation-source-anchor" id="convolutional-neural-networks-cnns-2"></span></div>
+
+## Konvolusionele neurale netwerke (CNN's) <sup>[[2]](#references)</sup>
 
 Convolutional Neural Networks (CNNs) is 'n gespesialiseerde tipe neural network wat ontwerp is vir die verwerking van roosteragtige data, soos beelde. Hulle is besonder doeltreffend in computer vision-take vanweë hul vermoë om ruimtelike hiërargieë van features outomaties aan te leer.
 
@@ -52,7 +56,7 @@ Binne 'n CNN se **`Convolutional Layers`** kan ons ook onderskei tussen:
 > Boonop werk hulle beter met data wat die feature locality-prinsipe ondersteun, waar naburige data (pixels) meer waarskynlik met mekaar verband hou as verafgeleë pixels, wat moontlik nie die geval is vir ander tipes data soos teks nie.
 > Let verder daarop dat CNNs selfs komplekse features sal kan identifiseer, maar nie enige ruimtelike konteks sal kan toepas nie; dit beteken dat dieselfde feature wat in verskillende dele van die beeld gevind word, dieselfde sal wees.
 
-### Example defining a CNN
+### <span class="translation-source-anchor" id="example-defining-a-cnn"></span>Voorbeeld van 'n CNN-definisie
 
 *Hier sal jy 'n beskrywing vind van hoe om 'n Convolutional Neural Network (CNN) in PyTorch te definieer wat met 'n batch RGB-beelde as dataset van grootte 48x48 begin en convolutional layers en maxpool gebruik om features te onttrek, gevolg deur fully connected layers vir classification.*
 
@@ -63,10 +67,10 @@ So kan jy 1 convolutional layer in PyTorch definieer: `self.conv1 = nn.Conv2d(in
 - `out_channels`: Aantal uitsetkanale (filters) wat die convolutional layer sal leer. Dit is 'n hyperparameter wat jy volgens jou modelargitektuur kan aanpas.
 
 - `kernel_size`: Grootte van die convolutional filter. 'n Algemene keuse is 3x3, wat beteken dat die filter 'n 3x3-area van die insetbeeld sal dek. Dit is soos 'n 3×3×3-kleurstempel wat gebruik word om die out_channels uit die in_channels te genereer:
-1. Plaas daardie 3×3×3-stempel op die boonste linkerhoek van die beeldkubus.
-2. Vermenigvuldig elke gewig met die pixel daaronder, tel hulle almal bymekaar, tel bias by → jy kry een getal.
-3. Skryf daardie getal by posisie (0, 0) in 'n leë kaart.
-4. Skuif die stempel een pixel na regs (stride = 1) en herhaal totdat jy 'n volledige 48×48-rooster gevul het.
+  1. Plaas daardie 3×3×3-stempel op die boonste linkerhoek van die beeldkubus.
+  2. Vermenigvuldig elke gewig met die pixel daaronder, tel hulle almal bymekaar, tel bias by → jy kry een getal.
+  3. Skryf daardie getal by posisie (0, 0) in 'n leë kaart.
+  4. Skuif die stempel een pixel na regs (stride = 1) en herhaal totdat jy 'n volledige 48×48-rooster gevul het.
 
 - `padding`: Aantal pixels wat aan elke kant van die inset gevoeg word. Padding help om die ruimtelike dimensies van die inset te behou, wat meer beheer oor die uitsetgrootte moontlik maak. Byvoorbeeld, met 'n 3x3-kernel en 'n 48x48-pixel-inset sal padding van 1 die uitsetgrootte dieselfde hou (48x48) ná die convolution-bewerking. Dit is omdat die padding 'n rand van 1 pixel rondom die insetbeeld voeg, wat die kernel toelaat om oor die rande te gly sonder om die ruimtelike dimensies te verklein.
 
@@ -74,9 +78,11 @@ Die aantal trainable parameters in hierdie laag is dus:
 - (3x3x3 (kernel size) + 1 (bias)) x 32 (out_channels) = 896 trainable parameters.
 
 Let daarop dat 'n Bias (+1) per gebruikte kernel bygevoeg word, omdat die funksie van elke convolutional layer is om 'n lineêre transformasie van die inset te leer, wat deur die volgende vergelyking voorgestel word:
+
 ```plaintext
 Y = f(W * X + b)
 ```
+
 waar die `W` die gewigmatriks is (die geleerde filters, 3x3x3 = 27 parameters), `b` die bias-vektor is wat +1 vir elke output channel is.
 
 Let daarop dat die output van `self.conv1 = nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)` ’n tensor van vorm `(batch_size, 32, 48, 48)` sal wees, omdat 32 die nuwe aantal gegenereerde channels van grootte 48x48 pixels is.
@@ -99,130 +105,139 @@ Met hierdie pooling layer sal die output-vorm ná die eerste convolutional layer
 >In die gewone volgorde: `Conv → ReLU → Pool` werk elke 2×2 pooling window nou met feature activations (“edge present / not”) eerder as met rou pixelintensiteite. Deur die sterkste activation te behou, word die mees opvallende bewyse inderdaad behou.
 
 Daarna, nadat ons soveel convolutional en pooling layers bygevoeg het as wat nodig is, kan ons die output flatten om dit aan fully connected layers te voer. Dit word gedoen deur die tensor na ’n 1D-vektor vir elke sample in die batch te reshape:
+
 ```python
 x = x.view(-1, 64*24*24)
 ```
+
 En met hierdie 1D-vektor met al die opleidingsparameters wat deur die vorige konvolusie- en pooling-lae gegenereer is, kan ons ’n volledig gekoppelde laag soos volg definieer:
+
 ```python
 self.fc1 = nn.Linear(64 * 24 * 24, 512)
 ```
+
 Wat die afgeplatte uitvoer van die vorige laag sal neem en dit na 512 hidden units sal karteer.
 
 Let daarop hoe hierdie laag `(64 * 24 * 24 + 1 (bias)) * 512 = 3,221,504` trainable parameters bygevoeg het, wat ’n beduidende toename teenoor die convolutional layers is. Dit is omdat fully connected layers elke neuron in een laag aan elke neuron in die volgende laag koppel, wat tot ’n groot aantal parameters lei.
 
 Laastens kan ons ’n output layer byvoeg om die finale class logits te produseer:
+
 ```python
 self.fc2 = nn.Linear(512, num_classes)
 ```
+
 Dit sal `(512 + 1 (bias)) * num_classes` afrigbare parameters byvoeg, waar `num_classes` die aantal klasse in die klassifikasietaak is (bv. 43 vir die GTSRB-datastel).
 
 Een laaste algemene praktyk is om ’n dropout layer voor die fully connected layers by te voeg om overfitting te voorkom. Dit kan soos volg gedoen word:
+
 ```python
 self.dropout = nn.Dropout(0.5)
 ```
 Hierdie laag stel tydens opleiding lukraak ’n fraksie van die inseteenhede op nul, wat help om oorpassing te voorkom deur die afhanklikheid van spesifieke neurone te verminder.
 
 ### CNN Kodevoorbeeld
+
 ```python
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 class MY_NET(nn.Module):
-def __init__(self, num_classes=32):
-super(MY_NET, self).__init__()
-# Initial conv layer: 3 input channels (RGB), 32 output channels, 3x3 kernel, padding 1
-# This layer will learn basic features like edges and textures
-self.conv1 = nn.Conv2d(
-in_channels=3, out_channels=32, kernel_size=3, padding=1
-)
-# Output: (Batch Size, 32, 48, 48)
+    def __init__(self, num_classes=32):
+        super(MY_NET, self).__init__()
+        # Initial conv layer: 3 input channels (RGB), 32 output channels, 3x3 kernel, padding 1
+        # This layer will learn basic features like edges and textures
+        self.conv1 = nn.Conv2d(
+          in_channels=3, out_channels=32, kernel_size=3, padding=1
+        )
+        # Output: (Batch Size, 32, 48, 48)
 
-# Conv Layer 2: 32 input channels, 64 output channels, 3x3 kernel, padding 1
-# This layer will learn more complex features based on the output of conv1
-self.conv2 = nn.Conv2d(
-in_channels=32, out_channels=64, kernel_size=3, padding=1
-)
-# Output: (Batch Size, 64, 48, 48)
+        # Conv Layer 2: 32 input channels, 64 output channels, 3x3 kernel, padding 1
+        # This layer will learn more complex features based on the output of conv1
+        self.conv2 = nn.Conv2d(
+            in_channels=32, out_channels=64, kernel_size=3, padding=1
+        )
+        # Output: (Batch Size, 64, 48, 48)
 
-# Max Pooling 1: Kernel 2x2, Stride 2. Reduces spatial dimensions by half (1/4th of the previous layer).
-self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)
-# Output: (Batch Size, 64, 24, 24)
+        # Max Pooling 1: Kernel 2x2, Stride 2. Reduces spatial dimensions by half (1/4th of the previous layer).
+        self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)
+        # Output: (Batch Size, 64, 24, 24)
 
-# Conv Layer 3: 64 input channels, 128 output channels, 3x3 kernel, padding 1
-# This layer will learn even more complex features based on the output of conv2
-# Note that the number of output channels can be adjusted based on the complexity of the task
-self.conv3 = nn.Conv2d(
-in_channels=64, out_channels=128, kernel_size=3, padding=1
-)
-# Output: (Batch Size, 128, 24, 24)
+        # Conv Layer 3: 64 input channels, 128 output channels, 3x3 kernel, padding 1
+        # This layer will learn even more complex features based on the output of conv2
+        # Note that the number of output channels can be adjusted based on the complexity of the task
+        self.conv3 = nn.Conv2d(
+            in_channels=64, out_channels=128, kernel_size=3, padding=1
+        )
+        # Output: (Batch Size, 128, 24, 24)
 
-# Max Pooling 2: Kernel 2x2, Stride 2. Reduces spatial dimensions by half again.
-# Reducing the dimensions further helps to control the number of parameters and computational complexity.
-self.pool2 = nn.MaxPool2d(kernel_size=2, stride=2)
-# Output: (Batch Size, 128, 12, 12)
+        # Max Pooling 2: Kernel 2x2, Stride 2. Reduces spatial dimensions by half again.
+        # Reducing the dimensions further helps to control the number of parameters and computational complexity.
+        self.pool2 = nn.MaxPool2d(kernel_size=2, stride=2)
+        # Output: (Batch Size, 128, 12, 12)
 
-# From the second pooling layer, we will flatten the output to feed it into fully connected layers.
-# The feature size is calculated as follows:
-# Feature size = Number of output channels * Height * Width
-self._feature_size = 128 * 12 * 12
+        # From the second pooling layer, we will flatten the output to feed it into fully connected layers.
+        # The feature size is calculated as follows:
+        # Feature size = Number of output channels * Height * Width
+        self._feature_size = 128 * 12 * 12
 
-# Fully Connected Layer 1 (Hidden): Maps flattened features to hidden units.
-# This layer will learn to combine the features extracted by the convolutional layers.
-self.fc1 = nn.Linear(self._feature_size, 512)
+        # Fully Connected Layer 1 (Hidden): Maps flattened features to hidden units.
+        # This layer will learn to combine the features extracted by the convolutional layers.
+        self.fc1 = nn.Linear(self._feature_size, 512)
 
-# Fully Connected Layer 2 (Output): Maps hidden units to class logits.
-# Output size MUST match num_classes
-self.fc2 = nn.Linear(512, num_classes)
+        # Fully Connected Layer 2 (Output): Maps hidden units to class logits.
+        # Output size MUST match num_classes
+        self.fc2 = nn.Linear(512, num_classes)
 
-# Dropout layer configuration with a dropout rate of 0.5.
-# This layer is used to prevent overfitting by randomly setting a fraction of the input units to zero during training.
-self.dropout = nn.Dropout(0.5)
+        # Dropout layer configuration with a dropout rate of 0.5.
+        # This layer is used to prevent overfitting by randomly setting a fraction of the input units to zero during training.
+        self.dropout = nn.Dropout(0.5)
 
-def forward(self, x):
-"""
-The forward method defines the forward pass of the network.
-It takes an input tensor `x` and applies the convolutional layers, pooling layers, and fully connected layers in sequence.
-The input tensor `x` is expected to have the shape (Batch Size, Channels, Height, Width), where:
-- Batch Size: Number of samples in the batch
-- Channels: Number of input channels (e.g., 3 for RGB images)
-- Height: Height of the input image (e.g., 48 for 48x48 images)
-- Width: Width of the input image (e.g., 48 for 48x48 images)
-The output of the forward method is the logits for each class, which can be used for classification tasks.
-Args:
-x (torch.Tensor): Input tensor of shape (Batch Size, Channels, Height, Width)
-Returns:
-torch.Tensor: Output tensor of shape (Batch Size, num_classes) containing the class logits.
-"""
+    def forward(self, x):
+        """
+        The forward method defines the forward pass of the network.
+        It takes an input tensor `x` and applies the convolutional layers, pooling layers, and fully connected layers in sequence.
+        The input tensor `x` is expected to have the shape (Batch Size, Channels, Height, Width), where:
+        - Batch Size: Number of samples in the batch
+        - Channels: Number of input channels (e.g., 3 for RGB images)
+        - Height: Height of the input image (e.g., 48 for 48x48 images)
+        - Width: Width of the input image (e.g., 48 for 48x48 images)
+        The output of the forward method is the logits for each class, which can be used for classification tasks.
+        Args:
+            x (torch.Tensor): Input tensor of shape (Batch Size, Channels, Height, Width)
+        Returns:
+            torch.Tensor: Output tensor of shape (Batch Size, num_classes) containing the class logits.
+        """
 
-# Conv1 -> ReLU -> Conv2 -> ReLU -> Pool1 -> Conv3 -> ReLU -> Pool2
-x = self.conv1(x)
-x = F.relu(x)
-x = self.conv2(x)
-x = F.relu(x)
-x = self.pool1(x)
-x = self.conv3(x)
-x = F.relu(x)
-x = self.pool2(x)
-# At this point, x has shape (Batch Size, 128, 12, 12)
+        # Conv1 -> ReLU -> Conv2 -> ReLU -> Pool1 -> Conv3 -> ReLU -> Pool2
+        x = self.conv1(x)
+        x = F.relu(x)
+        x = self.conv2(x)
+        x = F.relu(x)
+        x = self.pool1(x)
+        x = self.conv3(x)
+        x = F.relu(x)
+        x = self.pool2(x)
+        # At this point, x has shape (Batch Size, 128, 12, 12)
 
-# Flatten the output to feed it into fully connected layers
-x = torch.flatten(x, 1)
+        # Flatten the output to feed it into fully connected layers
+        x = torch.flatten(x, 1)
 
-# Apply dropout to prevent overfitting
-x = self.dropout(x)
-
-# First FC layer with ReLU activation
-x = F.relu(self.fc1(x))
-
-# Apply Dropout again
-x = self.dropout(x)
-# Final FC layer to get logits
-x = self.fc2(x)
-# Output shape will be (Batch Size, num_classes)
-# Note that the output is not passed through a softmax activation here, as it is typically done in the loss function (e.g., CrossEntropyLoss)
-return x
+        # Apply dropout to prevent overfitting
+        x = self.dropout(x)
+        
+        # First FC layer with ReLU activation
+        x = F.relu(self.fc1(x))
+        
+        # Apply Dropout again
+        x = self.dropout(x)
+        # Final FC layer to get logits
+        x = self.fc2(x)
+        # Output shape will be (Batch Size, num_classes)
+        # Note that the output is not passed through a softmax activation here, as it is typically done in the loss function (e.g., CrossEntropyLoss)
+        return x
 ```
+
 ### CNN Code-opleidingsvoorbeeld
 
 Die volgende code sal sommige opleidingsdata skep en die `MY_NET`-model wat hierbo gedefinieer is, oplei. Sommige interessante waardes om op te let:
@@ -233,13 +248,14 @@ Die volgende code sal sommige opleidingsdata skep en die `MY_NET`-model wat hier
 
 Wat die training loop betref, is hier interessante inligting om te ken:
 - Die `criterion = nn.CrossEntropyLoss()` is die loss function wat vir multi-class classification-take gebruik word. Dit kombineer softmax-activation en cross-entropy-loss in ’n enkele funksie, wat dit geskik maak vir die opleiding van modelle wat class logits uitvoer.
-- As daar van die model verwag word om ander soorte outputs te lewer, soos binary classification of regression, sal ons ander loss functions gebruik, soos `nn.BCEWithLogitsLoss()` vir binary classification of `nn.MSELoss()` vir regression.
+    - As daar van die model verwag word om ander soorte outputs te lewer, soos binary classification of regression, sal ons ander loss functions gebruik, soos `nn.BCEWithLogitsLoss()` vir binary classification of `nn.MSELoss()` vir regression.
 - Die `optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)` initialiseer die Adam optimizer, wat ’n gewilde keuse vir die opleiding van deep learning-modelle is. Dit pas die learning rate vir elke parameter aan gebaseer op die eerste en tweede momente van die gradients.
-- Ander optimizers, soos `optim.SGD` (Stochastic Gradient Descent) of `optim.RMSprop`, kan ook gebruik word, afhangend van die spesifieke vereistes van die opleidingstaak.
+    - Ander optimizers, soos `optim.SGD` (Stochastic Gradient Descent) of `optim.RMSprop`, kan ook gebruik word, afhangend van die spesifieke vereistes van die opleidingstaak.
 - Die `model.train()`-metode stel die model in training mode, sodat lae soos dropout en batch normalization tydens opleiding anders as tydens evaluering optree.
 - `optimizer.zero_grad()` verwyder die gradients van alle geoptimaliseerde tensors voordat die backward pass uitgevoer word. Dit is nodig omdat gradients by verstek in PyTorch ophoop. Indien dit nie verwyder word nie, sal gradients van vorige iterasies by die huidige gradients gevoeg word, wat tot verkeerde updates lei.
 - `loss.backward()` bereken die gradients van die loss ten opsigte van die modelparameters, wat vervolgens deur die optimizer gebruik word om die gewigte by te werk.
 - `optimizer.step()` werk die modelparameters by gebaseer op die berekende gradients en die learning rate.
+
 ```python
 import torch, torch.nn.functional as F
 from torch import nn, optim
@@ -268,30 +284,30 @@ MNIST_STD  = (0.3081, 0.3081, 0.3081)
 # ---------------------------------------------------------------------------
 # 1) Baseline transform: resize + tensor (no colour/aug/no normalise)
 transform_base = transforms.Compose([
-transforms.Resize((IMG_SIZE, IMG_SIZE)),      # 🔹 Resize – force all images to 48 × 48 so the CNN sees a fixed geometry
-transforms.Grayscale(num_output_channels=3),  # 🔹 Grayscale→RGB – MNIST is 1-channel; duplicate into 3 channels for convnet
-transforms.ToTensor(),                        # 🔹 ToTensor – convert PIL image [0‒255] → float tensor [0.0‒1.0]
+    transforms.Resize((IMG_SIZE, IMG_SIZE)),      # 🔹 Resize – force all images to 48 × 48 so the CNN sees a fixed geometry
+    transforms.Grayscale(num_output_channels=3),  # 🔹 Grayscale→RGB – MNIST is 1-channel; duplicate into 3 channels for convnet
+    transforms.ToTensor(),                        # 🔹 ToTensor – convert PIL image [0‒255] → float tensor [0.0‒1.0]
 ])
 
 # 2) Training transform: augment  + normalise
 transform_norm = transforms.Compose([
-transforms.Resize((IMG_SIZE, IMG_SIZE)),      # keep 48 × 48 input size
-transforms.Grayscale(num_output_channels=3),  # still need 3 channels
-transforms.RandomRotation(10),                # 🔹 RandomRotation(±10°) – small tilt ⇢ rotation-invariance, combats overfitting
-transforms.ColorJitter(brightness=0.2,
-contrast=0.2),         # 🔹 ColorJitter – pseudo-RGB brightness/contrast noise; extra variety
-transforms.ToTensor(),                        # convert to tensor before numeric ops
-transforms.Normalize(mean=MNIST_MEAN,
-std=MNIST_STD),          # 🔹 Normalize – zero-centre & scale so every channel ≈ N(0,1)
+    transforms.Resize((IMG_SIZE, IMG_SIZE)),      # keep 48 × 48 input size
+    transforms.Grayscale(num_output_channels=3),  # still need 3 channels
+    transforms.RandomRotation(10),                # 🔹 RandomRotation(±10°) – small tilt ⇢ rotation-invariance, combats overfitting
+    transforms.ColorJitter(brightness=0.2,
+                           contrast=0.2),         # 🔹 ColorJitter – pseudo-RGB brightness/contrast noise; extra variety
+    transforms.ToTensor(),                        # convert to tensor before numeric ops
+    transforms.Normalize(mean=MNIST_MEAN,
+                         std=MNIST_STD),          # 🔹 Normalize – zero-centre & scale so every channel ≈ N(0,1)
 ])
 
 # 3) Test/validation transform: only resize + normalise (no aug)
 transform_test = transforms.Compose([
-transforms.Resize((IMG_SIZE, IMG_SIZE)),      # same spatial size as train
-transforms.Grayscale(num_output_channels=3),  # match channel count
-transforms.ToTensor(),                        # tensor conversion
-transforms.Normalize(mean=MNIST_MEAN,
-std=MNIST_STD),          # 🔹 keep test data on same scale as training data
+    transforms.Resize((IMG_SIZE, IMG_SIZE)),      # same spatial size as train
+    transforms.Grayscale(num_output_channels=3),  # match channel count
+    transforms.ToTensor(),                        # tensor conversion
+    transforms.Normalize(mean=MNIST_MEAN,
+                         std=MNIST_STD),          # 🔹 keep test data on same scale as training data
 ])
 
 # ---------------------------------------------------------------------------
@@ -318,36 +334,36 @@ optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT
 # 5. Training loop
 # ---------------------------------------------------------------------------
 for epoch in range(1, EPOCHS + 1):
-model.train()                          # Set model to training mode enabling dropout and batch norm
+    model.train()                          # Set model to training mode enabling dropout and batch norm
+    
+    running_loss = 0.0                     # sums batch losses to compute epoch average
+    correct      = 0                       # number of correct predictions
+    total        = 0                       # number of samples seen
+    
+    # tqdm wraps the loader to show a live progress-bar per epoch
+    for X_batch, y_batch in tqdm(train_loader, desc=f"Epoch {epoch}", leave=False):
+        # 3-a) Move data to GPU (if available) ----------------------------------
+        X_batch, y_batch = X_batch.to(device), y_batch.to(device)
 
-running_loss = 0.0                     # sums batch losses to compute epoch average
-correct      = 0                       # number of correct predictions
-total        = 0                       # number of samples seen
+        # 3-b) Forward pass -----------------------------------------------------
+        logits = model(X_batch)            # raw class scores (shape: [B, NUM_CLASSES])
+        loss   = criterion(logits, y_batch)
 
-# tqdm wraps the loader to show a live progress-bar per epoch
-for X_batch, y_batch in tqdm(train_loader, desc=f"Epoch {epoch}", leave=False):
-# 3-a) Move data to GPU (if available) ----------------------------------
-X_batch, y_batch = X_batch.to(device), y_batch.to(device)
+        # 3-c) Backward pass & parameter update --------------------------------
+        optimizer.zero_grad()              # clear old gradients
+        loss.backward()                    # compute new gradients
+        optimizer.step()                   # gradient → weight update
 
-# 3-b) Forward pass -----------------------------------------------------
-logits = model(X_batch)            # raw class scores (shape: [B, NUM_CLASSES])
-loss   = criterion(logits, y_batch)
+        # 3-d) Statistics -------------------------------------------------------
+        running_loss += loss.item() * X_batch.size(0)     # sum of (batch loss × batch size)
+        preds   = logits.argmax(dim=1)                    # predicted class labels
+        correct += (preds == y_batch).sum().item()        # correct predictions in this batch
+        total   += y_batch.size(0)                        # samples processed so far
 
-# 3-c) Backward pass & parameter update --------------------------------
-optimizer.zero_grad()              # clear old gradients
-loss.backward()                    # compute new gradients
-optimizer.step()                   # gradient → weight update
-
-# 3-d) Statistics -------------------------------------------------------
-running_loss += loss.item() * X_batch.size(0)     # sum of (batch loss × batch size)
-preds   = logits.argmax(dim=1)                    # predicted class labels
-correct += (preds == y_batch).sum().item()        # correct predictions in this batch
-total   += y_batch.size(0)                        # samples processed so far
-
-# 3-e) Epoch-level metrics --------------------------------------------------
-epoch_loss = running_loss / total
-epoch_acc  = 100.0 * correct / total
-print(f"[Epoch {epoch}] loss = {epoch_loss:.4f} | accuracy = {epoch_acc:.2f}%")
+    # 3-e) Epoch-level metrics --------------------------------------------------
+    epoch_loss = running_loss / total
+    epoch_acc  = 100.0 * correct / total
+    print(f"[Epoch {epoch}] loss = {epoch_loss:.4f} | accuracy = {epoch_acc:.2f}%")
 
 print("\n✅ Training finished.\n")
 
@@ -356,13 +372,13 @@ print("\n✅ Training finished.\n")
 # ---------------------------------------------------------------------------
 model.eval() # Set model to evaluation mode (disables dropout and batch norm)
 with torch.no_grad():
-logits_all, labels_all = [], []
-for X, y in test_loader:
-logits_all.append(model(X.to(device)).cpu())
-labels_all.append(y)
-logits_all = torch.cat(logits_all)
-labels_all = torch.cat(labels_all)
-preds_all  = logits_all.argmax(1)
+    logits_all, labels_all = [], []
+    for X, y in test_loader:
+        logits_all.append(model(X.to(device)).cpu())
+        labels_all.append(y)
+    logits_all = torch.cat(logits_all)
+    labels_all = torch.cat(labels_all)
+    preds_all  = logits_all.argmax(1)
 
 test_loss = criterion(logits_all, labels_all).item()
 test_acc  = (preds_all == labels_all).float().mean().item() * 100
@@ -376,6 +392,7 @@ print(classification_report(labels_all, preds_all, zero_division=0))
 print("Confusion matrix (rows = true, cols = pred):")
 print(confusion_matrix(labels_all, preds_all))
 ```
+
 ## Herhalende neurale netwerke (RNN's) <sup>[[3]](#references)</sup>
 
 Herhalende neurale netwerke (RNN's) is 'n klas neurale netwerke wat ontwerp is vir die verwerking van opeenvolgende data, soos tydreekse of natuurlike taal. Anders as tradisionele feedforward-neurale netwerke, het RNN's verbindings wat na hulself teruglus, sodat hulle 'n versteekte toestand kan behou wat inligting oor vorige insette in die reeks vaslê.
