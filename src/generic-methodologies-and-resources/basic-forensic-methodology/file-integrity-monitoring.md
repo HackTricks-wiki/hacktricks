@@ -52,18 +52,18 @@ aide --check
 Ejemplo de configuración de FIM de `osquery` centrada en rutas de persistencia del atacante:<sup>[[1]](#references)</sup>
 ```json
 {
-"schedule": {
-"fim": {
-"query": "SELECT * FROM file_events;",
-"interval": 300,
-"removed": false
-}
-},
-"file_paths": {
-"etc": ["/etc/%%"],
-"systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
-"ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
-}
+  "schedule": {
+    "fim": {
+      "query": "SELECT * FROM file_events;",
+      "interval": 300,
+      "removed": false
+    }
+  },
+  "file_paths": {
+    "etc": ["/etc/%%"],
+    "systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
+    "ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
+  }
 }
 ```
 Si necesitas **atribución de procesos** en lugar de solo cambios a nivel de ruta, prefiere telemetría respaldada por auditoría, como `osquery` `process_file_events` o el modo `whodata` de Wazuh.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
@@ -91,7 +91,7 @@ fsutil usn queryjournal C:
 fsutil usn readjournal C:
 fsutil usn readdata C:\Windows\Temp\sample.bin
 ```
-Para consultar ideas más profundas de **Anti-Forensic Techniques** relacionadas con la **manipulación de timestamps**, el **abuso de ADS** y la **manipulación de USN**, revisa [Anti-Forensic Techniques](anti-forensic-techniques.md).
+Para consultar ideas más profundas de Anti-Forensic Techniques relacionadas con la **manipulación de timestamps**, el **abuso de ADS** y la **manipulación de USN**, revisa [Anti-Forensic Techniques](anti-forensic-techniques.md).
 
 ### Contenedores
 
