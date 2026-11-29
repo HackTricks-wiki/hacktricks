@@ -161,10 +161,10 @@ Kubernetes 1.37 a rendu `SELinuxMount` stable et l’a activé par défaut. Pour
 Un mount ne peut porter qu’un seul contexte de ce type. Par conséquent, les Pods avec des **labels SELinux différents** qui utilisent le même volume éligible sur le même nœud ne coexistent plus avec le comportement `MountOption` par défaut : l’un d’eux reste dans l’état `ContainerCreating` avec une erreur `conflicting SELinux labels of volume`. Considérez cela à la fois comme un problème de disponibilité et comme un indice utile indiquant que les workloads partageaient implicitement du stockage entre différentes frontières MCS. Si ce partage est intentionnel — par exemple, un Pod `spc_t` privilégié et un Pod confiné utilisant le même volume — la solution de compatibilité par Pod est `seLinuxChangePolicy: Recursive` ; ne l’appliquez pas à l’échelle du cluster sans comprendre quels chemins le runtime relabelera.<sup>[[2]](#references)[[4]](#references)</sup>
 ```yaml
 spec:
-securityContext:
-seLinuxOptions:
-level: "s0:c123,c456"
-seLinuxChangePolicy: Recursive
+  securityContext:
+    seLinuxOptions:
+      level: "s0:c123,c456"
+    seLinuxChangePolicy: Recursive
 ```
 Vérifications utiles côté cluster :<sup>[[2]](#references)</sup>
 ```bash
@@ -173,16 +173,16 @@ kubectl get csidriver -o custom-columns=NAME:.metadata.name,SELINUX_MOUNT:.spec.
 
 # Explicit levels or recursive-policy exceptions
 kubectl get pods -A -o json | jq -r '
-.items[] |
-select(.spec.securityContext.seLinuxOptions or
-.spec.securityContext.seLinuxChangePolicy) |
-[.metadata.namespace,.metadata.name,
-(.spec.securityContext.seLinuxOptions.level // "-"),
-(.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
+  .items[] |
+  select(.spec.securityContext.seLinuxOptions or
+         .spec.securityContext.seLinuxChangePolicy) |
+  [.metadata.namespace,.metadata.name,
+   (.spec.securityContext.seLinuxOptions.level // "-"),
+   (.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
 
 # Start failures and warnings caused by incompatible labels
 kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'SELinux|conflicting SELinux labels'
+  grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 Le `selinux-warning-controller` optionnel de kube-controller-manager détecte les Pods qui partagent un volume avec des labels incompatibles et expose la métrique `selinux_warning_controller_selinux_volume_conflict`. Activez-le et examinez-le avant les mises à niveau ou avant de modifier le comportement d’étiquetage des volumes ; il aide à distinguer un véritable conflit de policy d’un échec ordinaire de CSI ou du système de fichiers.<sup>[[2]](#references)</sup>
 
