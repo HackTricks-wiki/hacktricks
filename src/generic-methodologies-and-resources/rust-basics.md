@@ -54,7 +54,7 @@ pub enum Option<T> {
 }
 ```
 
-Bạn có thể dùng các hàm như `is_some()` hoặc `is_none()` để kiểm tra giá trị của `Option`.
+Bạn có thể dùng các hàm như `is_some()` hoặc `is_none()` để kiểm tra giá trị của Option.
 
 
 ### Result, Ok & Err
@@ -372,9 +372,9 @@ fn main() {
 
 Rust mặc định cung cấp các đảm bảo mạnh về an toàn bộ nhớ, nhưng bạn vẫn có thể tạo ra lỗ hổng nghiêm trọng thông qua mã `unsafe`, vấn đề về dependency hoặc sai sót logic. Bảng tóm tắt ngắn sau đây tập hợp các cấu trúc bạn thường gặp nhất khi đánh giá bảo mật phần mềm Rust theo hướng tấn công hoặc phòng thủ. Để xem các công cụ dành riêng cho từng ngôn ngữ khác, hãy tham khảo [Code Review Tools](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
 
-#### Mã `unsafe` và an toàn bộ nhớ
+#### Mã unsafe và an toàn bộ nhớ
 
-`unsafe` cho phép thực hiện những thao tác mà compiler không thể chứng minh là an toàn; nó **không** tắt các kiểm tra borrow hoặc giới hạn thông thường. Hỏng bộ nhớ có thể xảy ra khi thao tác `unsafe` vi phạm hợp đồng an toàn, kể cả bên trong một hàm được cung cấp dưới dạng API an toàn.<sup>[[3]](#references)</sup>
+`unsafe` cho phép thực hiện những thao tác mà compiler không thể chứng minh là an toàn; nó **không** tắt các kiểm tra borrow hoặc giới hạn thông thường. Hỏng bộ nhớ có thể xảy ra khi thao tác unsafe vi phạm hợp đồng an toàn, kể cả bên trong một hàm được cung cấp dưới dạng API an toàn.<sup>[[3]](#references)</sup>
 
 Khi rà soát mã nguồn, hãy tìm các thao tác không kiểm tra và lần theo con trỏ cùng độ dài do kẻ tấn công kiểm soát từ các hàm gọi công khai:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
@@ -382,7 +382,7 @@ Khi rà soát mã nguồn, hãy tìm các thao tác không kiểm tra và lần 
 rg -n 'unsafe|from_raw_parts|set_len|copy_nonoverlapping|transmute|unsafe impl|extern "C"' src
 ```
 
-* Với `slice::from_raw_parts`, hãy chứng minh con trỏ không null và được căn chỉnh, toàn bộ vùng đã khởi tạo nằm trong một allocation còn hiệu lực, và slice trả về không thể tồn tại lâu hơn vùng đó. Ngay cả slice có độ dài bằng 0 cũng không thể dùng con trỏ null.
+* Với `slice::from_raw_parts`, hãy chứng minh con trỏ không null và được căn chỉnh, **toàn bộ** vùng đã khởi tạo nằm trong một allocation còn hiệu lực, và slice trả về không thể tồn tại lâu hơn vùng đó. Ngay cả slice có độ dài bằng 0 cũng không thể dùng con trỏ null.
 * Với `Vec::set_len`, hãy chứng minh độ dài mới không vượt quá capacity thực tế và mọi phần tử mới được đưa vào phạm vi đều đã được khởi tạo. Kiểm tra cả kích thước allocation lẫn số lượng bản sao; `with_capacity` không khởi tạo phần tử.
 * Kiểm tra mọi `unsafe impl` của `Send` hoặc `Sync` và từng chữ ký FFI để bảo đảm chúng tuân thủ các bất biến được cam kết với bên gọi an toàn. `#![forbid(unsafe_code)]` từ chối unsafe code trong một crate; thay vào đó, `#![deny(unsafe_op_in_unsafe_fn)]` yêu cầu các unsafe block tường minh **bên trong** các hàm unsafe, chứ không cấm unsafe code. Lint sau được cảnh báo mặc định trong Rust 2024.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
 
