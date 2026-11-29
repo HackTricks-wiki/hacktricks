@@ -9,9 +9,9 @@ Una configurazione privacy non è completa quando si connette. È completa quand
 Usa tre ruoli, idealmente su provider/reti separati:
 ```text
 operator endpoint ---- privacy path ---- owned web/DNS endpoint
-|                                      |
+       |                                      |
 local packet/route view                 server-side logs
-|
+       |
 controller/provider dashboards and payment/account records
 ```
 Registra prima di ogni test:
@@ -51,7 +51,7 @@ Imposta l'URL dell'endpoint controllato, quindi richiedi un percorso benigno uni
 ```bash
 : "${PRIVACY_TEST_URL:?Set PRIVACY_TEST_URL to the owned HTTPS endpoint}"
 curl --fail --show-error --silent \
-"${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
+  "${PRIVACY_TEST_URL}/privacy-check/run-20260907-001"
 ```
 Usa un dominio reale controllato dal tester, TLS autenticato e un token non sensibile nel path. Controlla il log del server per:
 
@@ -188,7 +188,7 @@ Usa l'importo minimo consentito o una test network/sandbox ufficiale:
 
 1. Scrivi la visualizzazione prevista per pagatore, beneficiario/esercente, issuer/exchange, network/node, ledger pubblico e accountant/controller.
 2. Crea una fattura/un contesto merchant di test univoco senza usare un'identità falsa.
-3. Effettua un solo pagamento, quindi raccogli la tua ricevuta, il tuo estratto conto, la dashboard del merchant, il log del wallet/node e la visualizzazione della chain pubblica, ove applicabile.
+3. Effettua un solo pagamento, quindi raccogli **la tua ricevuta**, il tuo estratto conto, la dashboard del merchant, il log del wallet/node e la visualizzazione della chain pubblica, ove applicabile.
 4. Verifica se importo, timestamp, address/token, account, IP/device, consegna e percorso del rimborso corrispondono alla tabella degli osservatori.
 5. Per Bitcoin, esamina il riutilizzo degli address, gli input selezionati, il resto e i successivi consolidamenti nella vista coin-control del wallet.
 6. Per i protocolli shielded, verifica il pool/percorso effettivo e ciò che una viewing key rivela; non dedurre la privacy dal branding del wallet.
