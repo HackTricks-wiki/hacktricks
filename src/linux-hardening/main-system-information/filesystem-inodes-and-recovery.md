@@ -196,4 +196,5 @@ Trate a ordem como uma pista, não como uma prova. Operações de cópia, extra�
 - [21] [readlink(1) — página de manual do Linux](https://man7.org/linux/man-pages/man1/readlink.1.html)
 - [22] [cp(1) — página de manual do Linux](https://man7.org/linux/man-pages/man1/cp.1.html)
 - [23] [id(1) — página de manual do Linux](https://man7.org/linux/man-pages/man1/id.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -426,4 +426,5 @@ Além disso, para gerar uma imagem a partir de um prompt de texto, os modelos de
 - [3] [PyTorch - LSTM](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html)
 - [4] [PyTorch - Transformer](https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html)
 - [5] [Modelos Probabilísticos de Diffusion para Remoção de Ruído](https://arxiv.org/abs/2006.11239)
+
 {{#include ../banners/hacktricks-training.md}}

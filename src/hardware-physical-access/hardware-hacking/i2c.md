@@ -258,4 +258,5 @@ Se um teste travar o periférico, automatize um caso isolado por inicialização
 - [3] [Microchip — Folha de dados da EEPROM serial AT24C256C compatível com I²C](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Sondagem de caixa-preta: uma análise de segurança do chip seguro MJA1 da Xiaomi](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Wrapper de criptografia MJA1 do SDK BLE Mijia](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

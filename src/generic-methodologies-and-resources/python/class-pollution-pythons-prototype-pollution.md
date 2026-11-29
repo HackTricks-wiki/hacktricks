@@ -263,4 +263,5 @@ python-internal-read-gadgets.md
 - [4] [inspect — Inspecionar objetos ativos](https://docs.python.org/3/library/inspect.html)
 - [5] [subprocess — Gerenciamento de subprocessos](https://docs.python.org/3/library/subprocess.html)
 - [6] [Início rápido — Documentação do Flask](https://flask.palletsprojects.com/en/stable/quickstart/)
+
 {{#include ../../banners/hacktricks-training.md}}

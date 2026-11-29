@@ -66,4 +66,5 @@ Diferencie as camadas ao fazer a triagem de uma descoberta:<sup>[[3]](#reference
 - [2] [Corrigir a divergência entre modelo e runtime de `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Referência da linguagem Lean: validação de uma prova Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [Uma “prova” do Último Teorema de Fermat que cabe na margem](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

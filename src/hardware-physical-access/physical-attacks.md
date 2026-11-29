@@ -261,4 +261,5 @@ Após o décimo ciclo, o EC define uma flag que instrui o BIOS a apagar a NVRAM 
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Transforme um celular Android com root em um autenticador NFC e ferramenta de automação para seu PC](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

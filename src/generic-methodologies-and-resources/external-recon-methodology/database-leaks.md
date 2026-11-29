@@ -46,4 +46,5 @@ Para obter acesso à API e consultar ressalvas específicas de cada serviço ao 
 - [13] [Leaked.Domains - Busca universal](https://leaked.domains/)
 - [14] [WhiteIntel - Plataforma de inteligência e monitoramento da dark web](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -1017,4 +1017,5 @@ return 0;
 - [6] [Vicarius vsociety - CVE-2023-26818: Exploit do Bypass do TCC do macOS com Telegram (Parte 1)](https://www.vicarius.io/vsociety/posts/cve-2023-26818-exploit-macos-tcc-bypass-w-telegram-part-1-2)
 - [7] [Apple Developer - Capturando áudio do sistema com Core Audio taps](https://developer.apple.com/documentation/coreaudio/capturing-system-audio-with-core-audio-taps)
 - [8] [catap - Bindings em Python e gravador para Core Audio process taps](https://github.com/sbetko/catap)
+
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -585,4 +585,5 @@ WinPWN](https://github.com/SecureThisShit/WinPwn) Console do PS com alguns módu
 - [26] [Wiki do Empire](https://bc-security.gitbook.io/empire-wiki/)
 - [27] [multi_generate_agent | Wiki do Empire](https://bc-security.gitbook.io/empire-wiki/stagers/multi_generate_agent)
 - [28] [Unit 42 - Campanha Blinder Tunnel tem como alvo infraestrutura iraquiana](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
+
 {{#include ../../banners/hacktricks-training.md}}

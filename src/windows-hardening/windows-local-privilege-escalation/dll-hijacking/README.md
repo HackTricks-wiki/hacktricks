@@ -891,4 +891,5 @@ Pontos de investigação defensiva
 - [33] [Mandiant – Roubando o LIGHTSHOW (Parte Um)](https://cloud.google.com/blog/topics/threat-intelligence/lightshow-north-korea-unc2970/)
 - [34] [Kaspersky Securelist – Operação FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Framework de carregamento .NET baseado em XAML do NetamLoader](https://securelist.com/netamloader/121676)
+
 {{#include ../../../banners/hacktricks-training.md}}

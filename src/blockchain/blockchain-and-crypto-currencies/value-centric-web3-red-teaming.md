@@ -105,4 +105,5 @@ Use estes modelos reutilizáveis para criar simulações que correspondam direta
 
 - [1] [AADAPT(TM) Cyber Threat Framework for Digital Assets (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Framework AADAPT da MITRE como roteiro de Red Team (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

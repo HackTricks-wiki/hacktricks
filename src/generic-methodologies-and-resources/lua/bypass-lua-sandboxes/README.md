@@ -116,4 +116,5 @@ Esse caminho é específico do engine/versão e requer RE. Consulte as referênc
 - [4] [Explorando o bytecode do Lua 5.1 (gist com bypasses/anotações sobre o verificador)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Manual de referência do Lua 5.1](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Manual de referência do Lua 5.2](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

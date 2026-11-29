@@ -71,4 +71,5 @@ O [guia de SSRF na cloud](../pentesting-web/ssrf-server-side-request-forgery/clo
 - [5] [AWS — Como funciona a versão 2 do serviço de metadados de instância](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-v2-how-it-works.html)
 - [6] [Aviso do LiteLLM — endpoint irrestrito de configuração do proxy](https://github.com/advisories/GHSA-53mr-6c8q-9789)
 - [7] [Implementação do encaminhamento de cabeçalhos de pass-through do LiteLLM](https://github.com/BerriAI/litellm/blob/v1.84.0/litellm/passthrough/utils.py)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -150,4 +150,5 @@ Se quiser **forçar a autenticação** por meio do spooler em vez de carregar um
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Um guia prático do PrintNightmare em 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – O PrintNightmare ainda não acabou](https://itm4n.github.io/printnightmare-not-over/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -1718,4 +1718,5 @@ A chamada de sistema `capset()` pode ajustar os conjuntos efetivo, permitido e h
 - [25] [setcap(8) - página do manual do Linux](https://man7.org/linux/man-pages/man8/setcap.8.html)
 - [26] [capsh(1) - página do manual do Linux](https://man7.org/linux/man-pages/man1/capsh.1.html)
 - [27] [ioctl_iflags(2) - página do manual do Linux](https://man7.org/linux/man-pages/man2/ioctl_iflags.2.html)
+
 {{#include ../../banners/hacktricks-training.md}}

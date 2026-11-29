@@ -1175,4 +1175,5 @@ Ambos os cenários **aumentam a superfície de ataque** de uma floresta para out
 - [25] [Microsoft – Evento 4768: Foi solicitada uma credencial de autenticação Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – Evento 4769: Foi solicitada uma credencial de serviço Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – Kit de ferramentas de exploração do AD CS com PowerShell](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

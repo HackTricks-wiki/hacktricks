@@ -2715,4 +2715,5 @@ Observação somente de leitura no macOS 26: `/Library/DirectoryServices/PlugIns
 - [58] [PEP 829 — arquivos de configuração de inicialização de pacotes](https://peps.python.org/pep-0829/)
 - [59] [Documentação do `site` do Python 3.15 — pontos de entrada de inicialização](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 e arquivos `.start`](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

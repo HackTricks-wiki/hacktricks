@@ -135,4 +135,5 @@ Para cartões de agente A2A, fluxos de tarefas e sua superfície de ataque, cons
 - [7] [Jev como juiz: como uma política falsificada direciona Jev](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Manipulação sem permissões: podemos confiar em agentes de GUI baseados em grandes modelos multimodais?](https://arxiv.org/html/2601.12349v1)
 - [9] [Quando um assistente de IA se torna parte da cadeia de ataque de um hacker | Análise de segurança do Doubao Phone](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

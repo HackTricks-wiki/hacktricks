@@ -204,4 +204,5 @@ Você pode usar **a mesma técnica usada no exemplo de AM** para obter os bits d
 ## References
 
 - [1] [SigDigger - Analisador de sinais digitais gratuito para GNU/Linux e macOS](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

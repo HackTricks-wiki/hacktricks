@@ -90,4 +90,5 @@ A correção upstream remove o fallback `VPATH\Modules\Setup.local` e faz de `py
 - [2] [Issue #151544 do CPython - Search paths dentro da árvore podem ser habilitados sem modificar o diretório de instalação](https://github.com/python/cpython/issues/151544)
 - [3] [Pull request #151545 do CPython - Remover o fallback `VPATH/Modules/Setup.local`](https://github.com/python/cpython/pull/151545)
 - [4] [Documentação do Python - arquivos de configuração de caminho do `site`](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

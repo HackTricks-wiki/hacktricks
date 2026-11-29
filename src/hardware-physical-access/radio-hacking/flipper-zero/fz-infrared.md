@@ -36,4 +36,5 @@ O Flipper Zero pode **capturar um sinal infravermelho**. Se reconhecer o protoco
 ## References
 
 - [1] [Assumindo o controle de TVs com a porta infravermelha do Flipper Zero](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

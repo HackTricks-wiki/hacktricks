@@ -232,4 +232,5 @@ Avalie ESC11 no host que executa a CA, que pode ser um servidor membro do domín
 - [5] [O que é a autenticação de cliente SSL/TLS e como funciona?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
+
 {{#include ../../banners/hacktricks-training.md}}

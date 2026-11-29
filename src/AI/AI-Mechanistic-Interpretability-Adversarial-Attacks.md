@@ -73,4 +73,5 @@ MLPs de imagem tornam a composição de features especialmente direta. Um transf
 
 - [1] [Wilkinson e Anley — Uma investigação preliminar sobre ataques adversariais interpretáveis por meio da interferência de features em superposição (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Ataques adversariais interpretáveis em superposição](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

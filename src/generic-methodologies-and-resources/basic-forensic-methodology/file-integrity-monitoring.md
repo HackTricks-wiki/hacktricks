@@ -129,4 +129,5 @@ O FIM de containers frequentemente não identifica o caminho real de gravação.
 - [9] [Configurações avançadas do Wazuh FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [Rootkit io_uring contorna ferramentas de segurança do Linux (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Acesso a nomes de arquivos: cobrindo caminhos síncronos, assíncronos, mapeados e de truncamento (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

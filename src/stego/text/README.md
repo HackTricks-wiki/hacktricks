@@ -51,4 +51,5 @@ Se os intervalos contiverem vários valores por declaração, divida primeiro pe
 - [2] [Irongeek: Esteganografia Unicode com caracteres de largura zero e homoglifos](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — Lista de desejos do Papai Noel](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Manual do Debian: esteganografia de espaços em branco com `stegsnow`](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

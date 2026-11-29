@@ -200,4 +200,5 @@ Adversários têm abusado de túneis efêmeros, incluindo os endpoints não aute
 - [22] [Pinggy - Túneis simples para localhost](https://pinggy.io/)
 - [23] [Proofpoint - Ator de ameaças abusa dos Cloudflare Tunnels para entregar RATs](https://www.proofpoint.com/uk/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
 - [24] [Documentação da Cloudflare - Roteamento do túnel e protocolos compatíveis](https://developers.cloudflare.com/tunnel/concepts/routing/)
+
 {{#include ../banners/hacktricks-training.md}}

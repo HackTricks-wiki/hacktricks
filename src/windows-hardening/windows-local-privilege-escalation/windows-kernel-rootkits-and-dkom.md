@@ -99,4 +99,5 @@ O sinal mais forte é a divergência entre camadas, não um nome de arquivo ou h
 - [8] [Mapeamento PE do LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Contexto do kernel e de syscall do LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Wrappers de IOCTL de memória virtual do LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

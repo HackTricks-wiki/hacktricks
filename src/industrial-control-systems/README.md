@@ -54,4 +54,5 @@ Isso representa um risco ao processo físico, não uma prova de conceito segura 
 - [2] [Synacktiv - Bypass de autenticação nos System-Managers SM800 e SC255 da Danfoss](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
 - [3] [Claroty Team82 - Congele o controlador, descongele os alimentos](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
 - [4] [Pen Test Partners - Não é preciso um Estado-nação para aquecer uma geladeira](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
+
 {{#include ../banners/hacktricks-training.md}}

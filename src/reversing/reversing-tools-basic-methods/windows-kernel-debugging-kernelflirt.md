@@ -145,4 +145,5 @@ Essas operações alteram o estado do processo e do kernel. Uma falha, um inline
 
 - [1] [Repositório KernelFlirt e documentação principal](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Referência do console KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

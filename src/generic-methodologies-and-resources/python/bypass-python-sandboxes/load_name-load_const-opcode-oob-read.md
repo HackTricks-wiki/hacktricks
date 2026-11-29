@@ -342,4 +342,5 @@ Ideias adicionais de mitigação
 - [3] [Macros de acesso a tuplas do CPython 3.13.5 (`GETITEM`)](https://github.com/python/cpython/blob/v3.13.5/Python/ceval_macros.h#L133-L143)
 - [4] [Writeup do desafio `awpcode` do B01lers CTF 2024 (CygnusX)](https://github.com/b01lers/b01lers-ctf-2024-public/tree/main/misc/awpcode)
 - [5] [C API do Python: Code Objects](https://docs.python.org/3/c-api/code.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

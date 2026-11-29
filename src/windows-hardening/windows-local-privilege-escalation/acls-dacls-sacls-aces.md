@@ -149,4 +149,5 @@ Em resumo, ACLs e ACEs ajudam a definir controles de acesso precisos, garantindo
 
 - [1] [Como o sistema usa ACLs - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL e a ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)
+
 {{#include ../../banners/hacktricks-training.md}}

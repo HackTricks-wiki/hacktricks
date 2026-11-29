@@ -88,4 +88,5 @@ Em testes contra um sistema de rolling code instalado posteriormente em um carro
 - [4] [Como hackear um carro - reprodução do RollJam com YARD Stick One / RTL-SDR](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [Código-fonte do OpenSesame](https://github.com/samyk/opensesame)
 - [6] [Aviso de fiscalização da FCC - fiscalização de jammers](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

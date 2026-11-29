@@ -197,4 +197,5 @@ O abuso não é que um hardlink altere permissões. O abuso é a confusão de ca
 - [10] [objdump (Utilitários Binários GNU)](https://www.sourceware.org/binutils/docs/binutils/objdump.html)
 - [11] [chroot(2) — página de manual do Linux](https://man7.org/linux/man-pages/man2/chroot.2.html)
 - [12] [proc_pid_fd(5) — página de manual do Linux](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html)
+
 {{#include ../../banners/hacktricks-training.md}}

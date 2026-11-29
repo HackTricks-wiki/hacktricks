@@ -334,4 +334,5 @@ Quando usado em Linux ou macOS, ele tem alguns comandos interessantes:
 - [6] [Transformando operações de Red Team com os recursos ocultos do Mythic: Browser Scripting](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: regras YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [De fork a framework: o que modificar o Apollo nos ensinou sobre invasão de agents](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+
 {{#include ../banners/hacktricks-training.md}}

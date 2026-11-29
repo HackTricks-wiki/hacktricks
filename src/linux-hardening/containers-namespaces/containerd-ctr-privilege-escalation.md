@@ -49,4 +49,5 @@ container-security/
 - [4] [Documentação do shared-subtree do kernel Linux](https://docs.kernel.org/filesystems/sharedsubtree.html)
 - [5] [Pacote OCI do containerd: `WithPrivileged`](https://pkg.go.dev/github.com/containerd/containerd%40v1.7.33/oci)
 - [6] [Flags do comando `ctr` do containerd](https://github.com/containerd/containerd/blob/main/cmd/ctr/commands/commands.go)
+
 {{#include ../../banners/hacktricks-training.md}}

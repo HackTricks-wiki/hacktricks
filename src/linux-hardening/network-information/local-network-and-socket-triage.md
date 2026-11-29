@@ -278,4 +278,5 @@ Priorize serviços disponíveis apenas localmente, executados por um usuário co
 - [26] [CWE-78: Neutralização inadequada de elementos especiais usados em um comando do SO](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Aviso do mantenedor do aiohttp: traversal de rota estática com follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — token do Jupyter exposto por meio do systemd e de argumentos de processo](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -51,4 +51,5 @@ Para descriptografar TLS na camada de aplicação após recuperar o tráfego Wi-
 - [3] [Guia do usuário do Wireshark: criação de expressões de filtro de exibição](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
 - [4] [Referência de filtros de exibição do Wireshark: LAN sem fio IEEE 802.11](https://www.wireshark.org/docs/dfref/w/wlan.html)
 - [5] [Guia do usuário do Wireshark: chaves de descriptografia WLAN IEEE 802.11](https://www.wireshark.org/docs/wsug_html_chunked/Ch80211Keys.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

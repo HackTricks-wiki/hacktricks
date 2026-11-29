@@ -1265,4 +1265,5 @@ será contornado
 - [17] [Quebrando a Sandbox Python do AWS MCP](https://xplo1t-sec.github.io/posts/breaking-the-aws-mcp-python-sandbox/)
 - [18] [PEP 634 - Correspondência estrutural de padrões: especificação](https://peps.python.org/pep-0634/#class-patterns)
 - [19] [Documentação do Python - Funções integradas: `eval()` e `str()`](https://docs.python.org/3/library/functions.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

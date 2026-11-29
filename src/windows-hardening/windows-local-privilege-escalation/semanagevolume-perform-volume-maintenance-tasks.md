@@ -92,4 +92,5 @@ Se você puder ler a chave privada da Enterprise CA no armazenamento de chaves d
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege usado para ler a chave da CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` para discos físicos e volumes](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - API de criptografia: Next Generation e DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

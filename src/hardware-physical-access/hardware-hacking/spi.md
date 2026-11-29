@@ -109,4 +109,5 @@ O resultado continua sendo uma observação esparsa, não um dump completo do ch
 - [5] [VoidStar Security — Estendendo o Scapy para engenharia reversa de hardware](https://voidstarsec.com/blog/scapy-spi-reconstruction)
 - [6] [spidump — captura e reconstrução de traces SPI/QSPI](https://github.com/wrongbaud/spidump)
 - [7] [Analisador QSPI para Saleae Logic/KingstVIS](https://github.com/AddioElectronics/QSPI-Analyzer)
+
 {{#include ../../banners/hacktricks-training.md}}

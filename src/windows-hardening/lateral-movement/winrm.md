@@ -253,4 +253,5 @@ Para restrições de vários saltos após obter uma primeira sessão WinRM, cons
 - [1] [Microsoft: Considerações de segurança do JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [README do pypsrp](https://github.com/jborean93/pypsrp)
 - [3] [Microsoft: Erro `0x80090322` ao conectar o PowerShell a um servidor remoto via WinRM](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 {{#include ../../banners/hacktricks-training.md}}

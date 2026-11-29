@@ -160,4 +160,5 @@ Para um teste que começa com um endpoint MCP remoto acessível, use o [fluxo de
 - [5] [Vulnerabilidade no OpenAI Codex CLI: injeção de comandos](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [O que a campanha Miasma revela sobre o novo modelo de ameaças à cadeia de suprimentos e o mercado clandestino de credenciais de desenvolvedores](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: pacotes npm maliciosos, interceptação de LLM e MCP](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -37,4 +37,5 @@ O macOS também oferece suporte a contas de aplicativos de provedores externos. 
 
 - [1] [Apple Developer — Payload de gerenciamento de dispositivos Accounts](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Permissões e propriedade BSD: contas administrativas e root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

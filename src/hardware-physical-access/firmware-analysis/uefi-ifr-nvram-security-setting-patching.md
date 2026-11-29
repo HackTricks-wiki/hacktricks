@@ -80,4 +80,5 @@ Não confie no menu do firmware como validação. Verifique **Informações do S
 - [7] [UEFITool - Visualizador e parser de imagens de firmware UEFI](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - Extrair IFR UEFI para texto legível](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [manual do flashrom - programmers e operações de leitura/escrita](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

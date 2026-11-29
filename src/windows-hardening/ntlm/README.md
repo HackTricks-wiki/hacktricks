@@ -358,4 +358,5 @@ Para a variante de reflexão local de **março de 2026**, que abusa de **portas 
 - [5] [NTLM Reflection está morto, vida longa ao NTLM Reflection!](https://www.synacktiv.com/en/publications/ntlm-reflection-is-dead-long-live-ntlm-reflection-an-in-depth-analysis-of-cve-2025)
 - [6] [MSRC – CVE-2025-33073](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-33073)
 - [7] [Quebrando um hash NTLMv2 – 801Labs (Internet Archive)](https://web.archive.org/web/20211206031936/http://www.801labs.org/research-portal/post/cracking-an-ntlmv2-hash/)
+
 {{#include ../../banners/hacktricks-training.md}}

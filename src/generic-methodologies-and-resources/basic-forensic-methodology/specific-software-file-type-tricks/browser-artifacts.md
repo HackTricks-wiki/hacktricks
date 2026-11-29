@@ -166,4 +166,5 @@ Esses caminhos e comandos são essenciais para acessar e entender os dados de na
 - [1] [Perícia em navegadores da Web: um guia para realizar análise forense de navegadores da Web](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Resposta a incidentes no macOS | Parte 3: Manipulação do sistema](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Resposta a incidentes no OS X: scripts e análise, de Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -189,4 +189,5 @@ Ideias para hunting
 - [6] [GitHub - SharpMove](https://github.com/0xthirteen/SharpMove)
 - [7] [Microsoft Learn - Conta LocalSystem](https://learn.microsoft.com/en-us/windows/win32/services/localsystem-account)
 - [8] [Microsoft Learn - Função `CreateService`](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicea)
+
 {{#include ../../banners/hacktricks-training.md}}

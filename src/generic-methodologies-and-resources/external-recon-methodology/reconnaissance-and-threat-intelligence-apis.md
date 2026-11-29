@@ -159,4 +159,5 @@ Consulte um domínio (registrador, datas de registro e expiração, servidores d
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [Localizador de subdomínios do NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [Documentação da API do NetAPI](https://netapi.com/help/api/)
+
 {{#include ../../banners/hacktricks-training.md}}

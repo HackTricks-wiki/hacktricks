@@ -56,4 +56,5 @@ A pesquisa da SentinelOne sobre run-only descreve como recuperar a estrutura ape
 - [5] [Jinmo/applescript-disassembler](https://github.com/Jinmo/applescript-disassembler)
 - [6] [SentineLabs/aevt_decompile](https://github.com/SentineLabs/aevt_decompile)
 - [7] [Exemplos de AppleScripts de abbeycode](https://github.com/abbeycode/AppleScripts)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

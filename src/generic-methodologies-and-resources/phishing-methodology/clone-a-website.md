@@ -35,4 +35,5 @@ O repositório do Social-Engineer Toolkit (SET) identifica o SET como um framewo
 - [2] [Documentação do `http.server` do Python](https://docs.python.org/3/library/http.server.html)
 - [3] [Repositório goclone](https://github.com/imthaghost/goclone)
 - [4] [Repositório do Social-Engineer Toolkit](https://github.com/trustedsec/social-engineer-toolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

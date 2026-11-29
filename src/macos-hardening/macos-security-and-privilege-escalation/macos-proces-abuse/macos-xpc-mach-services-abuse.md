@@ -320,4 +320,5 @@ done
 - [3] [Nova vulnerabilidade do macOS, Migraine, pode ignorar a System Integrity Protection — Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/)
 - [4] [CVE-2022-26712: O POC para SIP-Bypass pode até ser publicado em um tweet](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
 - [5] [Objective-See — Validação de cliente XPC e Rootpipe](https://objective-see.org/blog/blog_0x3E.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

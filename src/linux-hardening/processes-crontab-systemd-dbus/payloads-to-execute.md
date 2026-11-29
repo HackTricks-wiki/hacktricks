@@ -149,4 +149,5 @@ echo hacker:$((mkpasswd -m SHA-512 myhackerpass || openssl passwd -1 -salt mysal
 - [16] [chpasswd(8) — página de manual do Linux](https://man7.org/linux/man-pages/man8/chpasswd.8.html)
 - [17] [mkpasswd.c — Fontes do Debian](https://sources.debian.org/src/whois/5.5.17/mkpasswd.c)
 - [18] [openssl-passwd — Documentação do OpenSSL](https://docs.openssl.org/master/man1/openssl-passwd/)
+
 {{#include ../../banners/hacktricks-training.md}}

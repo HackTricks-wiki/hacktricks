@@ -128,4 +128,5 @@ Os caminhos mascarados geralmente estão presentes por padrão. O principal prob
 - [4] [Aviso do runc: corrida na origem de montagem de caminhos mascarados](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [5] [Manual do findmnt(8)](https://man7.org/linux/man-pages/man8/findmnt.8.html)
 - [6] [Manual do keyrings(7)](https://man7.org/linux/man-pages/man7/keyrings.7.html)
+
 {{#include ../../../../banners/hacktricks-training.md}}

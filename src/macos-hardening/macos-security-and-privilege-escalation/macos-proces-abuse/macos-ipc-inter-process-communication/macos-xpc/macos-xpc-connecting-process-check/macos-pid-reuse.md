@@ -347,4 +347,5 @@ Para a API moderna de listener de baixo nível no macOS 26+, `xpc_listener_set_p
 - [5] [Rootpipe Reborn (Parte II)](https://objective-see.org/blog/blog_0x41.html)
 - [6] [Apple Developer — `NSXPCConnection.setCodeSigningRequirement`](https://developer.apple.com/documentation/foundation/nsxpcconnection/setcodesigningrequirement(_:))
 - [7] [Apple Developer — `xpc_listener_set_peer_requirement`](https://developer.apple.com/documentation/xpc/xpc_listener_set_peer_requirement)
+
 {{#include ../../../../../../banners/hacktricks-training.md}}

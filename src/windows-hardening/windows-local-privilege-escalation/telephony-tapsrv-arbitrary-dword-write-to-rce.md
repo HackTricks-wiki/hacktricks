@@ -46,4 +46,5 @@ sem validar se `pszDomainUser` é um caminho de mailslot (`\\*\MAILSLOT\...`). Q
 
 - [1] [Quem está na linha? Explorando RCE no Windows Telephony Service (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
 - [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)
+
 {{#include ../../banners/hacktricks-training.md}}

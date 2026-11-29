@@ -71,4 +71,5 @@ LiME pode, em vez disso, gravar no armazenamento do dispositivo com `path=/sdcar
 - [4] [Android Developers - Restrição do backup do ADB no Android 12](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions)
 - [5] [504ensicsLabs - Extrator de memória Linux (LiME)](https://github.com/504ensicsLabs/LiME)
 - [6] [Extrator de backup do Android](https://sourceforge.net/projects/adbextractor/)
+
 {{#include ../../banners/hacktricks-training.md}}

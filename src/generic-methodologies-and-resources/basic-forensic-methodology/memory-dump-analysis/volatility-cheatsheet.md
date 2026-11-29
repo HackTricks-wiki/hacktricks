@@ -758,4 +758,5 @@ Em sistemas baseados em BIOS, o MBR no setor 0 contém o código de inicializaç
 - [7] [Opções de linha de comando do Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Tutorial - plugins do Volatility e análise de malware](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [README do Volatility 3](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

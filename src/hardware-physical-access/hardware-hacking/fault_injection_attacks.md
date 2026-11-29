@@ -10,4 +10,5 @@ As técnicas comuns manipulam a tensão de alimentação ou o clock, injetam int
 
 - [1] [Hayashi et al. - Método não invasivo de injeção de falhas sem gatilho baseado em interferência eletromagnética intencional](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Documentação do ChipWhisperer - Visão geral e comparação do hardware de captura](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

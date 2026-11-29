@@ -151,4 +151,5 @@ Em seguida, baixe [test_clsid.bat ](https://github.com/ohpe/juicy-potato/blob/ma
 - [2] [Dando uma segunda chance ao JuicyPotato: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)
 - [3] [Página do projeto Juicy Potato (ohpe.it)](http://ohpe.it/juicy-potato/)
 - [4] [Rotten Potato - Escalação de privilégios de contas de serviço para SYSTEM](https://foxglovesecurity.com/2016/09/26/rotten-potato-privilege-escalation-from-service-accounts-to-system/)
+
 {{#include ../../banners/hacktricks-training.md}}

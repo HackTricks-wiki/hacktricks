@@ -749,4 +749,5 @@ Isso transforma o "firmware criptografado" em um problema mais geral: **recupera
 - [13] [R3n5k1/dellpwn - Ferramenta de recuperação de senhas do BIOS Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Aprofundando os conhecimentos sobre hardware hacking, Parte 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Como e por que hackeamos a carteira de hardware Cypherock: a história completa](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

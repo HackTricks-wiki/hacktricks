@@ -140,4 +140,5 @@ O firmware 1.0 (setembro de 2024) expandiu a biblioteca de controles remotos uni
 - [3] [aIR-Jumper: exfiltração/infiltração encoberta em air-gap por meio de câmeras de segurança e infravermelho (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Blog do Flipper Zero - Firmware 1.0 lançado](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote - documentação de uso e protocolo](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

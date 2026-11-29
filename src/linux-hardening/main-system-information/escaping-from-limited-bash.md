@@ -332,4 +332,5 @@ debug.debug()
 - [15] [ssh_config(5) – página do manual do OpenBSD](https://man.openbsd.org/ssh_config)
 - [16] [Manual de Referência do Lua 5.4](https://www.lua.org/manual/5.4/manual.html)
 - [17] [GTFOArgs: Lista de vetores de exploração de Argument Injection](https://gtfoargs.github.io/)
+
 {{#include ../../banners/hacktricks-training.md}}

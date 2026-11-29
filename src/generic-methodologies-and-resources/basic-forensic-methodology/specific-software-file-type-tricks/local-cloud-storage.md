@@ -109,4 +109,5 @@ Outras tabelas desse banco de dados contêm informações mais interessantes:
 - [4] [Caso de vazamento de dados do NIST CFReDS: Respostas sobre o vazamento](https://cfreds-archive.nist.gov/data_leakage_case/leakage-answers.pdf)
 - [5] [Análise forense do Dropbox](https://www.forensicfocus.com/articles/dropbox-forensics/)
 - [6] [Artefatos do uso do Google Drive no Windows](https://digitalinvestigator.blogspot.com/2021/03/artifacts-of-google-drive-usage-on.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

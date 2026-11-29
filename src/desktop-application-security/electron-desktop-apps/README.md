@@ -618,4 +618,5 @@ Endereço publicado anteriormente para favoritos existentes: [Electron desktop a
 - [23] [REA: faça engenharia reversa de qualquer coisa](https://github.com/morluto/rea)
 - [24] [Reconstrução de artefatos JavaScript do REA](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [Fluxos de trabalho de aplicativos JavaScript entre camadas do REA](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

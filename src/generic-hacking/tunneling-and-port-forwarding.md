@@ -1119,4 +1119,5 @@ O mesmo relatório detalha as configurações padrão, os listeners wildcard, a 
 - [65] [Configuração do Yggdrasil: conexão com peers](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Perguntas frequentes do Yggdrasil: anonimato e peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: backdoor MythicRatatoskr habilitado pelo Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

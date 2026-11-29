@@ -931,4 +931,5 @@ Isso significa que **somente o tempo** pode ser suficiente para vazar segredos p
 - [29] [Tabela de códigos Unicode – Tags (U+E0000–U+E007F)](https://www.unicode.org/charts/PDF/UE0000.pdf)
 - [30] [Check Point Research — Liberte o modelo, venda o gateway: adware de prompt oculto em pacotes de jailbreak](https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/)
 - [31] [Instruções personalizadas do Codex com AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
 {{#include ../banners/hacktricks-training.md}}

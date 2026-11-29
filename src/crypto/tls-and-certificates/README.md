@@ -66,4 +66,5 @@ Certificate Transparency fornece logs publicamente auditáveis de certificados e
 - [6] [RFC 9162 - Certificate Transparency versão 2.0](https://www.rfc-editor.org/rfc/rfc9162)
 - [7] [crt.sh - Pesquisa de certificados](https://crt.sh/)
 - [8] [RFC 9525 - Identidade de serviço em TLS](https://www.rfc-editor.org/rfc/rfc9525)
+
 {{#include ../../banners/hacktricks-training.md}}

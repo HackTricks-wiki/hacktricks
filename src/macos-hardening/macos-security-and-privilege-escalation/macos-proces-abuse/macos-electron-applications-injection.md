@@ -510,4 +510,5 @@ Loki foi projetado para instalar backdoors em aplicações Electron substituindo
 - [8] [Relatório HackerOne #1274695 - Depuração do Electron abusada para baixar arquivos arbitrários](https://hackerone.com/reports/1274695)
 - [9] [Mãos no pote de biscoitos: extração de cookies pela porta do depurador remoto do Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Depuração de falhas na extração de cookies com o depurador remoto do Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

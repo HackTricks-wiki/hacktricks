@@ -58,4 +58,5 @@ A interface usa **SWDIO** bidirecional para dados e **SWCLK** para o clock. Muit
 - [3] [JTAGenum — Enumeração de pinos JTAG com Arduino](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Interfaces de depuração com poucos pinos para sistemas com vários dispositivos](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Footprints para cabos de depuração e programação](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

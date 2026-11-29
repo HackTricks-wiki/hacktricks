@@ -648,4 +648,5 @@ Em seguida, copie e cole o texto no windows-shell e um arquivo chamado nc.exe se
 - [12] [RubyHack – Investigação de RubyGems e RubyDoc](https://www.rubyhack.ai/)
 - [13] [Pesquisa de segurança da JFrog – Análise do GemStuffer](https://research.jfrog.com/post/gemstuffer-openai-rubygems)
 - [14] [API do RubyGems.org – Métodos de gems e webhooks](https://guides.rubygems.org/rubygems-org-api/)
+
 {{#include ../banners/hacktricks-training.md}}

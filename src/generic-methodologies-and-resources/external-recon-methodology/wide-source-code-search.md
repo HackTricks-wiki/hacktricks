@@ -138,4 +138,5 @@ Para caça dedicada a secrets, dorks do GitHub em toda a organização e ferrame
 - [13] [Grep.app](https://grep.app/)
 - [14] [Como criar uma Dev Container Feature](https://containers.dev/guide/author-a-feature)
 - [15] [Ferramentas de investigação para incidentes de segurança](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
+
 {{#include ../../banners/hacktricks-training.md}}

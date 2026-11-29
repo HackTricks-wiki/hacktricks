@@ -182,4 +182,5 @@ Ao contrário da maioria das técnicas baseadas em arquivos, o payload `-eval` n
 - [10] [Documentação do Ruby - opções de linha de comando do Ruby](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [Comando `erl` e variáveis de ambiente](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Releases do Elixir e opções de ambiente da VM](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

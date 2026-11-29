@@ -785,5 +785,6 @@ Outra primitiva suspeita é o **preloading de código nativo**. Uma skill que de
 - [49] [Notas de lançamento do LiteLLM v1.84.0](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [Referência JSON de Development Containers — comandos de ciclo de vida](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit — exemplos de execução automática em repositórios e ambientes](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 
