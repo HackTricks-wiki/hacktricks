@@ -535,4 +535,5 @@ Exécutez la commande depuis le **même package** et avec la **même cible `-fuz
 - [27] [Le snapshotting nous mène à CVE-2026-9539](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
 - [29] [Project Zero - Fuzzers contre l’IA : comparaison de Fuzzilli et BigSleep sur des moteurs JavaScript](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+
 {{#include ../banners/hacktricks-training.md}}

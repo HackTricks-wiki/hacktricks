@@ -165,4 +165,5 @@ Détection et mesures d’atténuation
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium : désactiver le chargement de code non signé (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
 - [10] [FAQ de sécurité de Chrome : les attaques physiquement locales sont hors périmètre](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+
 {{#include ../../banners/hacktricks-training.md}}

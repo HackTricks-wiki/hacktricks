@@ -123,4 +123,5 @@ Méthodologie de test du firmware OWASP : [https://github.com/scriptingxss/owasp
 ## References
 
 - [1] [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
+
 {{#include ../banners/hacktricks-training.md}}

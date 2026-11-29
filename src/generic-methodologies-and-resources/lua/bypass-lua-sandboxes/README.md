@@ -116,4 +116,5 @@ Cette voie dépend du moteur et de la version et nécessite de la RE. Consultez 
 - [4] [Exploitation du bytecode Lua 5.1 (gist avec contournements/notes sur le vérificateur)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Manuel de référence de Lua 5.1](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Manuel de référence de Lua 5.2](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

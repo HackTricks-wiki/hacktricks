@@ -258,4 +258,5 @@ Si un test bloque le périphérique, automatisez un cas isolé par démarrage de
 - [3] [Microchip — Fiche technique de l’EEPROM série AT24C256C compatible I²C](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Analyse par sondage en boîte noire : analyse de sécurité de la puce sécurisée MJA1 de Xiaomi](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Wrapper de cryptographie MJA1 du SDK Mijia BLE](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

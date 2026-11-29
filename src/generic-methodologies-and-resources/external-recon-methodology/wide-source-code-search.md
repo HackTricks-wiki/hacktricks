@@ -138,4 +138,5 @@ Pour la recherche dédiée de secrets, les dorks GitHub à l'échelle d'une orga
 - [13] [Grep.app](https://grep.app/)
 - [14] [Création d'une Dev Container Feature](https://containers.dev/guide/author-a-feature)
 - [15] [Outils d'investigation pour les incidents de sécurité](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
+
 {{#include ../../banners/hacktricks-training.md}}

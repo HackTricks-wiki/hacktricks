@@ -149,4 +149,5 @@ En résumé, les ACLs et les ACEs permettent de définir précisément les contr
 
 - [1] [Comment le système utilise les ACLs - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL et l’ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)
+
 {{#include ../../banners/hacktricks-training.md}}

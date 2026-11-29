@@ -54,4 +54,5 @@ Par ailleurs, le firmware peut remapper la broche SWO vers un autre périphériq
 
 - [1] [Suivre les instructions : traçage ARM en direct avec ETM, ITM et TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples : configuration STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

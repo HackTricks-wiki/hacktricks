@@ -261,4 +261,5 @@ Après le dixième cycle, l’EC définit un indicateur qui demande au BIOS d’
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Transformer un téléphone Android rooté en authentificateur NFC et outil d’automatisation pour votre PC](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

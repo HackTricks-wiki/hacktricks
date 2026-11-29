@@ -130,4 +130,5 @@ Le résultat constitue une importante défaillance de la frontière de confiance
 - [2] [LLVM - Définitions de l’encodage compact unwind de Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)
 - [3] [Clang - Authentification des pointeurs](https://clang.llvm.org/docs/PointerAuthentication.html)
 - [4] [Arm - Norme d’appel de procédure pour l’architecture Arm 64 bits](https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst)
+
 {{#include ../../../banners/hacktricks-training.md}}

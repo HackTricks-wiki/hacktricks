@@ -129,4 +129,5 @@ Le FIM des conteneurs ne détecte souvent pas le véritable chemin d’écriture
 - [9] [Paramètres avancés du FIM Wazuh](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [Les rootkits io_uring contournent les outils de sécurité Linux (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Accès aux noms de fichiers : chemins synchrones, asynchrones, mappés et de troncature (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

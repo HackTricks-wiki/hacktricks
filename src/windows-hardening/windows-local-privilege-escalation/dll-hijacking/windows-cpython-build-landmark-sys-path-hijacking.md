@@ -90,4 +90,5 @@ Le correctif en amont supprime le fallback `VPATH\Modules\Setup.local` et fait d
 - [2] [Problème CPython #151544 - Les chemins de recherche dans l'arbre source peuvent être activés sans modifier le répertoire d'installation](https://github.com/python/cpython/issues/151544)
 - [3] [Pull request CPython #151545 - Supprimer le fallback `VPATH/Modules/Setup.local`](https://github.com/python/cpython/pull/151545)
 - [4] [Documentation Python - fichiers de configuration du chemin `site`](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

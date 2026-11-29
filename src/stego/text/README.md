@@ -51,4 +51,5 @@ Si les plages contiennent plusieurs valeurs par déclaration, séparez-les d’a
 - [2] [Irongeek : stéganographie Unicode avec des caractères de largeur nulle et des homoglyphes](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf : Flagvent 2025 (Medium) — La liste de souhaits du Père Noël](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Manuel Debian : stéganographie par espaces avec `stegsnow`](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

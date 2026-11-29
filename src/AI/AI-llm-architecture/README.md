@@ -112,4 +112,5 @@ Vous devriez commencer par lire cet article pour découvrir certains concepts de
 ## References
 
 - [1] [Construire un grand modèle de langage (à partir de zéro) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
+
 {{#include ../../banners/hacktricks-training.md}}

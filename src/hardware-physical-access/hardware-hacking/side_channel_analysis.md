@@ -125,4 +125,5 @@ L’ébauche précédente affirmait également qu’une configuration EM de **50
 - [15] [USENIX Security — Attaques par canal auxiliaire acoustique sur les imprimantes](https://www.usenix.org/conference/usenixsecurity10/acoustic-side-channel-attacks-printers)
 - [16] [Espionner la température à l’aide de la DRAM](https://bearhw.ece.vt.edu/content/dam/bearhw_ece_vt_edu/publications/caslab/xiong2019spying.pdf)
 - [17] [Suivre les instructions : traçage ARM en direct avec ETM, ITM et TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -395,4 +395,5 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 - [6] [Bilan Metasploit 04/03/2026](https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-04-03-2026)
 - [7] [Metasploit PR #21032 – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
 - [8] [Microsoft Learn – Contextes de sécurité des tâches](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks)
+
 {{#include ../../banners/hacktricks-training.md}}

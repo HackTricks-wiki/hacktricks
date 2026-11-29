@@ -80,4 +80,5 @@ Ne faites pas confiance au menu du firmware pour valider le résultat. Vérifiez
 - [7] [UEFITool - Visionneuse et parseur d’images de firmware UEFI](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - Extraire l’IFR UEFI dans un texte lisible](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [Manuel de flashrom - Programmeurs et opérations de lecture/écriture](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -306,4 +306,5 @@ La télémétrie récente de Red Canary montre que l’indicateur stable n’est
 - [6] [Red Canary – Analyses de renseignement : février 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – Analyses de renseignement : juin 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – Des étoiles aux votes positifs : une fausse réputation au service d’un pirate de presse-papiers crypto](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -278,4 +278,5 @@ Privilégiez les services accessibles uniquement localement, exécutés par un u
 - [26] [CWE-78 : Neutralisation incorrecte des éléments spéciaux utilisés dans une commande du système d’exploitation](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Avis du mainteneur d’aiohttp : traversée de route statique avec follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB : DevHub — jeton Jupyter exposé via systemd et les arguments de processus](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
+
 {{#include ../../banners/hacktricks-training.md}}

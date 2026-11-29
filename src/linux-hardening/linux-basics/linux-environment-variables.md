@@ -434,4 +434,5 @@ Un job en arrière-plan, un job suspendu et la dernière commande ne s’est pas
 - [9] [Documentation de Vim - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath et chargement automatique des modules PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [Paramètres de configuration de débogage et de profilage de .NET (variables de profileur `CORECLR_`/`DOTNET_`/`COR_`)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

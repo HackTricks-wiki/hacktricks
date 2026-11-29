@@ -136,4 +136,5 @@ T
 - [1] [OBTS v6.0 : « Demystifying (& Bypassing) macOS's Background Task Management » - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Nouvel outil (pour développeurs) : « DumpBTM » - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
 - [3] [Gérer les éléments de connexion et les tâches en arrière-plan sur Mac - Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

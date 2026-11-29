@@ -52,4 +52,5 @@ Par ailleurs, [CVE-2024-21626](https://github.com/opencontainers/runc/security/a
 - [1] [runc : outil CLI pour créer et exécuter des conteneurs](https://github.com/opencontainers/runc#using-runc)
 - [2] [Spécification du runtime OCI : mounts](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)
 - [3] [Sous-arbres partagés](https://docs.kernel.org/filesystems/sharedsubtree.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -65,4 +65,5 @@ Exploit :
 - [3] [Source historique d'Electron - lib/common/asar.js](https://github.com/electron/electron/blob/664c184fcb98bb5b4b6b569553e7f7339d3ba4c5/lib/common/asar.js#L30-L36)
 - [4] [ElectroVolt : prendre le contrôle d'applications desktop populaires tout en découvrant une nouvelle surface d'attaque dans Electron](https://www.youtube.com/watch?v=Tzo8ucHA5xw&list=PLH15HpR5qRsVKcKwvIl-AzGfRqKyx--zq&index=81)
 - [5] [Source historique de Node.js - distribution des écouteurs dans `lib/events.js`](https://github.com/nodejs/node/blob/8a44289089a08b7b19fa3c4651b5f1f5d1edd71b/lib/events.js#L156-L231)
+
 {{#include ../../banners/hacktricks-training.md}}

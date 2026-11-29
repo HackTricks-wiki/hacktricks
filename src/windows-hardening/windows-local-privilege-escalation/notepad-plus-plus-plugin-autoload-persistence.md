@@ -103,4 +103,5 @@ Un plugin weaponized peut transformer Notepad++ en **reflective DLL loader** :<s
 - [1] [TrustedSec - Plugins Notepad++ : Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Manuel utilisateur Notepad++ - Plugins](https://npp-user-manual.org/docs/plugins/)
 - [3] [Manuel utilisateur Notepad++ - Communication entre plugins](https://npp-user-manual.org/docs/plugin-communication/)
+
 {{#include ../../banners/hacktricks-training.md}}

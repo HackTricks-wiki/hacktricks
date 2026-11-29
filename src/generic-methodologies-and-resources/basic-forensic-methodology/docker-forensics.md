@@ -111,4 +111,5 @@ Lorsque les identifiants, capabilities et la policy LSM/ptrace de l'hôte l'auto
 - [13] [Chargement d'une image Docker](https://docs.docker.com/reference/cli/docker/image/load/)
 - [14] [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)
 - [15] [ptrace(2)](https://man7.org/linux/man-pages/man2/ptrace.2.html)
+
 {{#include ../../banners/hacktricks-training.md}}

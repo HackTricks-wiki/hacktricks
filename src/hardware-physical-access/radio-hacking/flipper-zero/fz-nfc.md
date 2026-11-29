@@ -76,4 +76,5 @@ Les anciens firmwares Flipper et les cartes EMV compatibles pouvaient exposer da
 
 - [1] [Plongée dans les protocoles RFID avec Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Documentation Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

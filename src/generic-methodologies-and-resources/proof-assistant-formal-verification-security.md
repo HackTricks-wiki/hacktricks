@@ -66,4 +66,5 @@ Distinguez les différentes couches lors du triage d’un résultat :<sup>[[3]](
 - [2] [Correction de la divergence entre le modèle et l’environnement d’exécution de `String.Pos.Raw.extract` - PR Lean #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Référence du langage Lean : validation d’une preuve Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [Une « preuve » du dernier théorème de Fermat qui tient dans la marge](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

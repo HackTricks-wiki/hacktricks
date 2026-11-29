@@ -166,4 +166,5 @@ Ces chemins et commandes sont essentiels pour accéder aux données de navigatio
 - [1] [Analyse forensique des navigateurs web : guide d’analyse forensique des navigateurs web](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Réponse aux incidents macOS | Partie 3 : manipulation du système](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Réponse aux incidents OS X : scripts et analyse, par Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

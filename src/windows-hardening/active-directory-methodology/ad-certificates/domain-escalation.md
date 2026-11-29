@@ -1175,4 +1175,5 @@ Dans les deux cas, la **surface d’attaque** s’étend d’une forêt à l’a
 - [25] [Microsoft – Événement 4768 : un ticket d’authentification Kerberos a été demandé](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft – Événement 4769 : un ticket de service Kerberos a été demandé](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai – Boîte à outils d’exploitation AD CS en PowerShell](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

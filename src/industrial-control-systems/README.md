@@ -54,4 +54,5 @@ Il s’agit d’un risque lié à un processus physique, et non d’une preuve d
 - [2] [Synacktiv - Contournement de l’authentification sur les Danfoss System-Managers SM800 et SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
 - [3] [Claroty Team82 - Bloquer le contrôleur, décongeler les aliments](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
 - [4] [Pen Test Partners - Pas besoin d’un État-nation pour réchauffer un réfrigérateur](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
+
 {{#include ../banners/hacktricks-training.md}}

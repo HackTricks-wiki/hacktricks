@@ -100,4 +100,5 @@ Dans ce cas, vous devez effectuer **plusieurs modifications**, et pas une seule.
 
 - [1] [TrustedSec - Aventures liées au comportement, aux rapports et à l’exploitation de Primary Group](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [2] [Analyse de DCShadow sur ired.team](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/t1207-creating-rogue-domain-controllers-with-dcshadow)
+
 {{#include ../../banners/hacktricks-training.md}}

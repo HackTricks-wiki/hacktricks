@@ -510,4 +510,5 @@ Loki a été conçu pour backdoor des applications Electron en remplaçant leurs
 - [8] [Rapport HackerOne n° 1274695 - Le débogage Electron exploité pour télécharger des fichiers arbitraires](https://hackerone.com/reports/1274695)
 - [9] [La main dans le pot de cookies : extraire les cookies avec le port de débogage à distance de Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Déboguer les échecs d’extraction de cookies avec le débogueur à distance de Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}

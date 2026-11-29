@@ -105,4 +105,5 @@ Un brouilleur réactif peut émettre après avoir détecté un préambule LoRa e
 - [7] [NVD - CVE-2022-45228](https://nvd.nist.gov/vuln/detail/CVE-2022-45228)
 - [8] [Catalogue des mémoires CTU - Analyse de la sécurité des protocoles LPWAN à l’aide de la technologie SDR](https://fit.cvut.cz/en/faculty/people/5076-ing-jiri-dostal-ph-d/theses)
 - [9] [Émetteur-récepteur GNU Radio `gr-lora_sdr` d’EPFL](https://github.com/tapparelj/gr-lora_sdr)
+
 {{#include ../../banners/hacktricks-training.md}}

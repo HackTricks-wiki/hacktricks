@@ -99,4 +99,5 @@ Le signal le plus fort est un désaccord entre les couches, pas un nom de fichie
 - [8] [Mapping PE de LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Contexte du kernel et des syscalls dans LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Wrappers IOCTL de mémoire virtuelle de LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

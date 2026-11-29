@@ -219,4 +219,5 @@ Soyez prudent lorsque vous intervenez sur la mémoire flash SPI/NAND pendant le 
 - [14] [Gérer les révocations de Windows Boot Manager pour les modifications de Secure Boot](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [Correctif U-Boot : limiter la taille des données externes avant de les lire](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [Les avantages cachés de FIT : contourner la vérification de signature dans U-Boot SPL](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+
 {{#include ../../banners/hacktricks-training.md}}

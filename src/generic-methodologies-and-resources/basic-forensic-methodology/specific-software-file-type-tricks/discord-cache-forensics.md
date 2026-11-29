@@ -97,4 +97,5 @@ La CLI définit les options et noms de sortie suivants :<sup>[[2]](#references)<
 - [5] [Cache disque](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Discord comme C2 et les preuves laissées dans le cache](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Webhooks Discord – Exécuter un webhook](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

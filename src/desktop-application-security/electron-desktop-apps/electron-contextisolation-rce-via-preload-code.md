@@ -91,4 +91,5 @@ Plus précisément, l’argument est remplacé en influençant les chemins de r�
 - [2] [RCE dans l’application de bureau Discord](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Isolation du contexte](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [Révision de l’analyseur `node-cross-spawn` et chemins exacts utilisés par la chaîne (lignes 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

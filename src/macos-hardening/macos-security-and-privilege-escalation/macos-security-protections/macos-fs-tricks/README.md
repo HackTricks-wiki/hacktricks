@@ -466,4 +466,5 @@ Cette fonctionnalité est particulièrement utile pour prévenir certaines caté
 - [5] [The Eclectic Light Company - Quels systèmes de fichiers et services cloud préservent les attributs étendus ?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - Une nouvelle ère pour les sandbox escapes de macOS](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Découverte de vulnérabilités Apple : enquête sur les audits de diskarbitrationd et storagekitd, partie 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

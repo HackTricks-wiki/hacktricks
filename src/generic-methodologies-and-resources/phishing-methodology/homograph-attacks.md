@@ -105,4 +105,5 @@ Ces échantillons proviennent d’une recherche de Unit 42 (juillet 2025) et ill
 - [4] [dnstwist – moteur de permutation de domaines](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – générateur de fautes de frappe et de variations de domaines](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890 : noms de domaine internationalisés pour les applications (IDNA) : définitions et structure documentaire](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

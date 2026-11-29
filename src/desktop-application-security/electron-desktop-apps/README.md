@@ -618,4 +618,5 @@ Ancienne adresse publiée pour les favoris existants : [Applications de bureau E
 - [23] [REA : rétroconcevoir n’importe quoi](https://github.com/morluto/rea)
 - [24] [Reconstruction d’artefacts JavaScript avec REA](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [Flux de travail d’applications JavaScript multicouches avec REA](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

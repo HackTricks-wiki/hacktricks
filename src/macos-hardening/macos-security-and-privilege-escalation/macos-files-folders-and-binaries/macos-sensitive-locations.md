@@ -346,4 +346,5 @@ Voici les notifications que l’utilisateur doit voir à l’écran :
 - [4] [9to5Mac – Apple répond aux préoccupations relatives à la confidentialité de la base de données de Notification Center dans macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/)
 - [5] [SRA Labs – Craquage de mots de passe macOS](https://labs.sra.io/posts/macospasswordcracking)
 - [6] [Exemples de hashes de Hashcat – macOS v10.8+ (PBKDF2-SHA512)](https://hashcat.net/wiki/doku.php?id=example_hashes)
+
 {{#include ../../../banners/hacktricks-training.md}}

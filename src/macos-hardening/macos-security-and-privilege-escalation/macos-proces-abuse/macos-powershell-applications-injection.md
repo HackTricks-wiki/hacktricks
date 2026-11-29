@@ -78,4 +78,5 @@ Sous Windows, définir la variable d'environnement **`$Env:PSExecutionPolicyPref
 - [3] [about_PSModulePath et auto-chargement des modules](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [4] [Paramètres de configuration du debugging et du profiling .NET (variables de profiler CORECLR_/DOTNET_)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [about_Execution_Policies (PSExecutionPolicyPreference)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
 {{#include ../../../banners/hacktricks-training.md}}

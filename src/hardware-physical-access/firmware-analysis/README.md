@@ -747,4 +747,5 @@ Cela transforme le problème du « firmware chiffré » en un problème plus gé
 - [13] [R3n5k1/dellpwn - Outils de récupération des mots de passe du BIOS Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Révision du hacking matériel, partie 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Comment et pourquoi nous avons hacké le portefeuille matériel Cypherock : toute l’histoire](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

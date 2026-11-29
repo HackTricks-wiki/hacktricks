@@ -2715,4 +2715,5 @@ Observation en lecture seule sur macOS 26 : `/Library/DirectoryServices/PlugIns`
 - [58] [PEP 829 — Fichiers de configuration de démarrage des packages](https://peps.python.org/pep-0829/)
 - [59] [Documentation Python 3.15 de `site` — points d’entrée au démarrage](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 et fichiers `.start`](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}

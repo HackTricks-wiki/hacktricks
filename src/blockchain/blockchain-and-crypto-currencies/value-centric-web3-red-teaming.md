@@ -105,4 +105,5 @@ Utilisez ces plans reproductibles pour concevoir des simulations directement li�
 
 - [1] [Cadre de cybermenaces AADAPT(TM) pour les actifs numériques (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Le framework MITRE AADAPT comme feuille de route pour une équipe rouge (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -321,4 +321,5 @@ Un script shell exécuté par sudo en tant que root qui appelle [`mktemp -u` / `
 - [26] [Scripts d’installation PKGBUILD(5) — pages du manuel Arch](https://man.archlinux.org/man/core/pacman/PKGBUILD.5.en)
 - [27] [Volexity — VerdantBamboo : encore un BRICKSTORM dans le pare-feu](https://www.volexity.com/blog/2026/06/04/verdantbamboo-just-another-brickstorm-in-the-firewall/)
 - [28] [GNU Coreutils — `tee` : rediriger la sortie vers plusieurs fichiers ou processus](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

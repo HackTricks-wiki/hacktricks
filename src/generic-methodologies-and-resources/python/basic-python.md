@@ -515,4 +515,5 @@ with zipfile.ZipFile("sample.zip") as zf:
 - [5] [wheel 0.24.0 — PyPI](https://pypi.org/project/wheel/0.24.0/)
 - [6] [wheel — PyPI](https://pypi.org/project/wheel/)
 - [7] [setup.py est-il obsolète ? — Guide de l’utilisateur sur le packaging Python](https://packaging.python.org/en/latest/discussions/setup-py-deprecated/)
+
 {{#include ../../banners/hacktricks-training.md}}

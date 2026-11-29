@@ -10,4 +10,5 @@ Les techniques courantes modifient la tension d’alimentation ou l’horloge, i
 
 - [1] [Hayashi et al. - Méthode non invasive d’injection de fautes sans déclencheur, fondée sur des interférences électromagnétiques intentionnelles](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Documentation ChipWhisperer - Présentation et comparaison du matériel de capture](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -103,4 +103,5 @@ Les constantes `cs_*` ci-dessus sont les indicateurs de code-signing définis da
 - [3] [Apple Developer — `SecTaskCreateWithAuditToken`](https://developer.apple.com/documentation/security/sectaskcreatewithaudittoken(_:_:))
 - [4] [XNU — `osfmk/kern/cs_blobs.h` (indicateurs de signature de code `CS_*`)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
 - [5] [Sector 7 — usurpation de l’audit token XPC](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
+
 {{#include ../../../../../../banners/hacktricks-training.md}}

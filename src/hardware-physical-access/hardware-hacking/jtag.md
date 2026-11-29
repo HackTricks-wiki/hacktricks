@@ -185,4 +185,5 @@ Vous avez besoin du BSDL du périphérique pour connaître l’ordre des bits du
 - [4] [VoidStar Security — Hacking JTAG avec un Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — Énumération JTAG via GPIO](https://github.com/gremwell/go-jtagenum)
 - [6] [Guide utilisateur OpenOCD — Configuration de l’adaptateur de debug](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

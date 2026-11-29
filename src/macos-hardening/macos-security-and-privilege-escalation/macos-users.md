@@ -37,4 +37,5 @@ macOS prend également en charge les comptes d’applications provenant de fourn
 
 - [1] [Apple Developer — Charge utile de gestion des comptes d’un appareil](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Permissions et propriété BSD : comptes administrateur et root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

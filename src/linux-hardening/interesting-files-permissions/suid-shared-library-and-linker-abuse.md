@@ -197,4 +197,5 @@ L’abus ne réside pas dans le fait qu’un hardlink modifie les permissions. I
 - [10] [objdump (utilitaires binaires GNU)](https://www.sourceware.org/binutils/docs/binutils/objdump.html)
 - [11] [chroot(2) — page de manuel Linux](https://man7.org/linux/man-pages/man2/chroot.2.html)
 - [12] [proc_pid_fd(5) — page de manuel Linux](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html)
+
 {{#include ../../banners/hacktricks-training.md}}

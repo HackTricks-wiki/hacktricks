@@ -126,4 +126,5 @@ Rclone étant largement utilisé pour des tâches de sauvegarde légitimes, les 
 - [5] [Le ransomware Hive déploie une nouvelle technique d’IPfuscation pour échapper à la détection](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [Chargement potentiel de DLL système depuis des emplacements non système](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [Assaisonner les menaces par e-mail avec du salage de texte caché](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

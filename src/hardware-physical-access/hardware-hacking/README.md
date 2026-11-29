@@ -58,4 +58,5 @@ L’interface utilise **SWDIO**, bidirectionnel, pour les données et **SWCLK** 
 - [3] [JTAGenum — Énumération des broches JTAG sur Arduino](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Interfaces de débogage à faible nombre de broches pour les systèmes multi-appareils](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Empreintes pour câbles de débogage et de programmation](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

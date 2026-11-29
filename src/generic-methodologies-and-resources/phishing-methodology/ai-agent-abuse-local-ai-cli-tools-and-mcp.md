@@ -160,4 +160,5 @@ Pour une mission commençant par un endpoint MCP distant accessible, suivez le [
 - [5] [Vulnérabilité d’OpenAI Codex CLI : injection de commandes](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Ce que la campagne Miasma révèle sur le nouveau modèle de menace de la chaîne d’approvisionnement et le marché clandestin des identifiants de développeurs](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator : packages npm malveillants, interception de LLM et de MCP](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -66,4 +66,5 @@ Certificate Transparency fournit des journaux consultables publiquement des cert
 - [6] [RFC 9162 - Certificate Transparency version 2.0](https://www.rfc-editor.org/rfc/rfc9162)
 - [7] [crt.sh - Recherche de certificats](https://crt.sh/)
 - [8] [RFC 9525 - Identité du service dans TLS](https://www.rfc-editor.org/rfc/rfc9525)
+
 {{#include ../../banners/hacktricks-training.md}}

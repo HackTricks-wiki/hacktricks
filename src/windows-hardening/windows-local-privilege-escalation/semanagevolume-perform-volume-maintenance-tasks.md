@@ -92,4 +92,5 @@ Si vous pouvez lire la clé privée de l’AC d’entreprise depuis le magasin d
 - [2] [0xdf – HTB : Certificate (SeManageVolumePrivilege utilisé pour lire la clé d’AC → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` : disques physiques et volumes](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - API de cryptographie : Next Generation et DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

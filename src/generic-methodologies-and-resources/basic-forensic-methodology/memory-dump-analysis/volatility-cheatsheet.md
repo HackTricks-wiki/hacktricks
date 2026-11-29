@@ -758,4 +758,5 @@ Sur les systèmes basés sur le BIOS, le MBR du secteur 0 contient le code de d�
 - [7] [Options de ligne de commande de Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Tutoriel - plugins Volatility et analyse de malware](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [README de Volatility 3](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

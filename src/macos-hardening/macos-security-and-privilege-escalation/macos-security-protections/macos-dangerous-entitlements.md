@@ -298,4 +298,5 @@ Pour une analyse détaillée de l’exploitation d’IOKit/DriverKit, voir :
 - [12] [Apple Developer — Entitlement pour désactiver la protection de la mémoire exécutable](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple Developer — Entitlements](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Apple Developer Archive — Guide de programmation des Authorization Services](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

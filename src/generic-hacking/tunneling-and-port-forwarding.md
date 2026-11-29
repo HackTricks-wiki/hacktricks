@@ -1119,4 +1119,5 @@ Le même rapport détaille les valeurs par défaut, les listeners génériques, 
 - [65] [Configuration de Yggdrasil : connexion aux pairs](https://yggdrasil-network.github.io/configuration.html)
 - [66] [FAQ de Yggdrasil : anonymat et peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research : backdoor MythicRatatoskr compatible avec Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

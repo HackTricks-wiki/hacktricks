@@ -39,5 +39,6 @@ Vous pouvez émuler une clé enregistrée, qu’elle ait été lue à partir d�
 
 - [1] [Maîtriser les clés iButton avec Flipper Zero](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Documentation Flipper Zero - Lecture des clés iButton](https://docs.flipper.net/zero/ibutton/read)
+
 {{#include ../../../banners/hacktricks-training.md}}
 

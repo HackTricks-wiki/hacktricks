@@ -606,4 +606,5 @@ Il est possible de trouver ces communications avec `netstat`, `nettop` ou l’al
 - [5] [hot3eed/xpcspy](https://github.com/hot3eed/xpcspy)
 - [6] [NewOSXBook — XPoCe2](https://newosxbook.com/tools/XPoCe2.html)
 - [7] [Reverse Society - Attaquer les helpers XPC de macOS : rétro-ingénierie de protocole](https://blog.reversesociety.co/blog/2025/how-to-attack-macos-application-xpc-helpers)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

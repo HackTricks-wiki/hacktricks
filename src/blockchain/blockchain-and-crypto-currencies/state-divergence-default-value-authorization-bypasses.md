@@ -80,4 +80,5 @@ Les propriétés de régression les plus révélatrices sont :<sup>[[1]](#refere
 - [1] [La divergence d’état permet un accès non autorisé (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Corriger les vérifications d’offre périmées](https://github.com/provenance-io/provenance/pull/2734)
 - [3] [Commit Provenance c81fd65 - Rejeter une offre nulle dans le raccourci d’autorisation basé sur l’offre totale](https://github.com/provenance-io/provenance/commit/c81fd65f8ad48de42d5a6d68e761a0851c7e72c4)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -213,4 +213,5 @@ Pour en savoir plus sur les mécanismes internes de la signature de code (Code D
 - [7] [XNU mach-o/loader.h](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h)
 - [8] [Types de données SQLite](https://sqlite.org/datatype3.html)
 - [9] [AUTOINCREMENT de SQLite](https://sqlite.org/autoinc.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

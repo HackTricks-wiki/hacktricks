@@ -415,4 +415,5 @@ Le même nœud exposait `core_pattern`, `modprobe`, `binfmt_misc/register`, `kal
 
 - [1] [Fichiers et chemins locaux utilisés par Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Le conteneur cilium-agent peut accéder à l’hôte via un montage `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

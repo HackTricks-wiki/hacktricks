@@ -39,4 +39,5 @@ Vérifiez que la cible fournit également les propriétés suivantes.<sup>[[1]](
 
 - [1] [Implémentation de référence Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater : concevoir un mécanisme sécurisé de mise à jour automatique pour Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -65,4 +65,5 @@ L'attaquant a ensuite placé le package signé dans `D:\DEV\MSIs` et attendu que
 - [1] [Hack The Box - Ethereal : Création d'un MSI malveillant et obtention de root - Blog de 0xRick](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [Une introduction rapide : créer un installateur MSI avec WiX - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))
 - [3] [Microsoft Learn — Custom actions à exécution différée (`Impersonate`)](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-in-script-execution-options)
+
 {{#include ../../banners/hacktricks-training.md}}

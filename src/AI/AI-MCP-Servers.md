@@ -785,5 +785,6 @@ Un autre mécanisme suspect est le **préchargement de code natif**. Une skill q
 - [49] [Notes de version de LiteLLM v1.84.0](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [Référence JSON des Development Containers — commandes du cycle de vie](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit — exemples d’exécution automatique dans les dépôts et les environnements](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 

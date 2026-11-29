@@ -235,4 +235,5 @@ Le mémo complet des privilèges de token est disponible sur [https://github.com
 - [4] [Microsoft – Robocopy (le mode de sauvegarde `/b` contourne les vérifications ACL des fichiers/dossiers)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – Effectuer des tâches de maintenance des volumes (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [6] [0xdf – HTB : Certificate (SeManageVolumePrivilege → exfiltration de la clé CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

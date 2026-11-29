@@ -135,4 +135,5 @@ Pour les fiches d’agent A2A, les flux de tâches et leur surface d’attaque, 
 - [7] [Jev en tant que juge : comment une politique contrefaite influence Jev](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Manipulation sans permission : peut-on faire confiance aux agents d’interface graphique alimentés par de grands modèles multimodaux ?](https://arxiv.org/html/2601.12349v1)
 - [9] [Quand un assistant IA entre dans la chaîne d’attaque d’un hacker | Analyse de sécurité de Doubao Phone](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -160,4 +160,5 @@ Détections couvertes par les règles structurelles :<sup>[[1]](#references)[[2]
 - [8] [À propos des backups chiffrés sur votre iPhone, iPad ou iPod touch (Apple Support)](https://support.apple.com/en-ie/108353)
 - [9] [Forensics WhatsApp iOS avec Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [Scanner WhatsApp et résolveur de chemins ElegantBouncer](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

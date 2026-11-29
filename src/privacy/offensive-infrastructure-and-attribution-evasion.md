@@ -314,4 +314,5 @@ Si un fournisseur ordinaire peut remplir toutes les colonnes, l’architecture m
 - [15] [Unit 42 - La campagne Blinder Tunnel cible des infrastructures irakiennes](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl : l’IA a créé les superpositions. Les victimes perdent leurs PIN](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Des astuces du passé déployées via des binaires signés de ChatGPT et Claude](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

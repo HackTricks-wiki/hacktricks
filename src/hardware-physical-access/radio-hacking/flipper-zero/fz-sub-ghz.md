@@ -107,4 +107,5 @@ Consultez la liste officielle des fréquences régionales avant toute transmissi
 - [4] [Flipper Zero - Ajouter une télécommande créée manuellement](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - Fabricants Sub-GHz pris en charge](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - Fréquences Sub-GHz régionales](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

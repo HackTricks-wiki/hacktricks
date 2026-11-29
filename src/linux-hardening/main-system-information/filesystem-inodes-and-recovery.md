@@ -196,4 +196,5 @@ Considérez l’ordre comme un indice, pas comme une preuve. Les opérations de 
 - [21] [readlink(1) — page de manuel Linux](https://man7.org/linux/man-pages/man1/readlink.1.html)
 - [22] [cp(1) — page de manuel Linux](https://man7.org/linux/man-pages/man1/cp.1.html)
 - [23] [id(1) — page de manuel Linux](https://man7.org/linux/man-pages/man1/id.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}
