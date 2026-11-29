@@ -62,6 +62,8 @@ y = w1*x1 + w2*x2 + ... + wn*xn + b
 > [!TIP]
 > *Cas d'utilisation en cybersécurité :* La régression linéaire est elle-même moins courante pour les tâches de sécurité fondamentales (qui sont souvent de la classification), mais elle peut être utilisée pour prédire des résultats numériques. Par exemple, on peut utiliser la régression linéaire pour **prédire le volume du trafic réseau** ou **estimer le nombre d'attaques sur une période** à partir de données historiques. Elle peut également prédire un score de risque ou le délai prévu avant la détection d'une attaque, à partir de certaines métriques du système. En pratique, les algorithmes de classification (comme la régression logistique ou les arbres) sont plus fréquemment utilisés pour détecter les intrusions ou les malwares, mais la régression linéaire sert de base et est utile pour les analyses axées sur la régression.
 
+<div><span class="translation-source-anchor" id="caractéristiques-principales-de-la-régression-linéaire-"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-linear-regression"></span>**Caractéristiques clés de la régression linéaire :**
 
 -   **Type de problème :** Régression (prédiction de valeurs continues). Ne convient pas à la classification directe, sauf si un seuil est appliqué à la sortie.
@@ -169,6 +171,8 @@ Where :
 
 La régression logistique est conçue pour la classification binaire, mais elle peut être étendue afin de gérer les problèmes multi-classes à l'aide de techniques telles que **one-vs-rest** (OvR) ou la **softmax regression**. Avec OvR, un modèle de régression logistique distinct est entraîné pour chaque classe, en la considérant comme la classe positive face à toutes les autres. La classe ayant la probabilité prédite la plus élevée est choisie comme prédiction finale. La softmax regression généralise la régression logistique à plusieurs classes en appliquant la fonction softmax à la couche de sortie, ce qui produit une distribution de probabilité sur l'ensemble des classes.
 
+<div><span class="translation-source-anchor" id="caractéristiques-principales-de-la-régression-logistique-"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-logistic-regression"></span>**Caractéristiques clés de la régression logistique :**
 
 -   **Type de problème :** Classification (généralement binaire). Elle prédit la probabilité de la classe positive.
@@ -271,6 +275,8 @@ Un arbre peut finalement ressembler à ceci :
 
 > [!TIP]
 > *Cas d’utilisation en cybersécurité :* Les arbres de décision ont été utilisés dans les systèmes de détection d’intrusion pour déduire des **règles** permettant d’identifier les attaques. Par exemple, les premiers IDS basés sur ID3/C4.5 généraient des règles lisibles par l’humain pour distinguer le trafic normal du trafic malveillant. Ils sont également utilisés dans l’analyse des malwares pour déterminer si un fichier est malveillant en fonction de ses attributs (taille du fichier, entropie des sections, appels API, etc.). La clarté des arbres de décision les rend utiles lorsqu’une certaine transparence est nécessaire -- un analyste peut examiner l’arbre afin de valider la logique de détection.
+
+<div><span class="translation-source-anchor" id="caractéristiques-clés-des-arbres-de-décision-"></span></div>
 
 #### <span class="translation-source-anchor" id="key-characteristics-of-decision-trees"></span>**Caractéristiques principales des arbres de décision :**
 
@@ -405,6 +411,8 @@ En faisant la moyenne des résultats de nombreux arbres, le random forest rédui
 
 Les random forests sont devenus un **outil de référence en cybersécurité** pour des tâches telles que la détection d’intrusion, la classification des malwares et la détection du spam. Ils offrent souvent de bonnes performances immédiatement, avec un réglage minimal, et peuvent gérer de grands ensembles de fonctionnalités. Par exemple, dans la détection d’intrusion, un random forest peut être plus performant qu’un arbre de décision individuel en détectant des schémas d’attaque plus subtils avec moins de faux positifs. Des recherches ont montré que les random forests étaient performants par rapport à d’autres algorithmes pour la classification d’attaques dans des jeux de données tels que NSL-KDD et UNSW-NB15.<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
+<div><span class="translation-source-anchor" id="caractéristiques-principales-des-forêts-aléatoires-"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-random-forests"></span>**Caractéristiques principales des Random Forests :**
 
 -   **Type de problème :** principalement la classification (également utilisé pour la régression). Très bien adapté aux données structurées de grande dimension courantes dans les logs de sécurité.
@@ -531,6 +539,8 @@ Les SVM sont réputés efficaces dans les situations impliquant des espaces de f
 
 Cependant, les SVM ne passent pas facilement à l'échelle de jeux de données très volumineux (la complexité de l'entraînement est superlinéaire par rapport au nombre d'échantillons et l'utilisation mémoire peut être élevée, car le modèle peut devoir stocker de nombreux vecteurs de support). En pratique, pour des tâches telles que la détection d'intrusion réseau avec des millions d'enregistrements, un SVM peut être trop lent sans sous-échantillonnage soigneux ou sans recours à des méthodes approximatives.
 
+<div><span class="translation-source-anchor" id="principales-caractéristiques-des-svm-"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-svm"></span>**Caractéristiques principales des SVM :**
 
 -   **Type de problème :** Classification (binaire ou multiclasse via one-vs-one/one-vs-rest) et variantes de régression. Souvent utilisés pour la classification binaire avec une séparation nette par la marge.
@@ -644,6 +654,8 @@ Le modèle SVM produira des métriques que nous pourrons comparer à celles de l
 
 </details>
 
+<div><span class="translation-source-anchor" id="différences-entre-la-régression-logistique-et-les-svm"></span></div>
+
 #### <span class="translation-source-anchor" id="differences-between-logistic-regression-and-svm"></span>Différences entre la régression logistique et le SVM
 
 | Aspect | **Régression logistique** | **Machines à vecteurs de support** |
@@ -685,6 +697,8 @@ Par exemple, si nous voulons déterminer si un texte a été écrit par un enfan
 
 Comme vous pouvez le constater dans cet exemple, le classifieur Naive Bayes est très simple et rapide, mais il suppose que les features sont indépendantes, ce qui n'est pas toujours le cas dans les données du monde réel.
 
+
+<div><span class="translation-source-anchor" id="types-de-classificateurs-naive-bayes"></span></div>
 
 #### <span class="translation-source-anchor" id="types-of-naive-bayes-classifiers"></span>Types de classifieurs Naive Bayes
 
@@ -890,6 +904,8 @@ Les implémentations les plus populaires de ces dernières années sont **XGBoos
 
 Pourquoi les boosted trees sont-ils si efficaces ? Chaque arbre de la séquence est entraîné sur les *erreurs résiduelles* (gradients) des prédictions de l'ensemble actuel. Ainsi, le modèle **« booste »** progressivement les zones dans lesquelles il est faible. L'utilisation de decision trees comme base learners permet au modèle final de capturer des interactions complexes et des relations non linéaires. De plus, le boosting intègre une forme de regularization : en ajoutant de nombreux petits arbres (et en utilisant un learning rate pour mettre à l'échelle leurs contributions), il se généralise souvent bien sans overfitting majeur, à condition de choisir les paramètres appropriés.
 
+<div><span class="translation-source-anchor" id="caractéristiques-clés-du-gradient-boosting-"></span></div>
+
 #### <span class="translation-source-anchor" id="key-characteristics-of-gradient-boosting"></span>**Caractéristiques principales du Gradient Boosting :**
 
 -   **Type de problème :** Principalement la classification et la régression. En sécurité, il s'agit généralement de classification (par exemple, classifier une connexion ou un fichier en deux catégories). Il gère les problèmes binaires, multi-classes (avec une loss appropriée) et même les problèmes de ranking.
@@ -967,6 +983,8 @@ ROC AUC:   0.990
 Le modèle de Gradient Boosting atteindra probablement une très grande précision et un AUC élevé sur ce dataset de phishing (avec un réglage approprié, ces modèles peuvent souvent dépasser 95 % de précision sur ce type de données, comme l'indique la littérature. Cela démontre pourquoi les GBDTs sont considérés comme *« le modèle state of the art pour les datasets tabulaires »* : ils surpassent souvent les algorithmes plus simples en capturant des patterns complexes.<sup>[[11]](#references)</sup> Dans un contexte de cybersécurité, cela pourrait permettre de détecter davantage de sites de phishing ou d'attaques avec moins de faux négatifs. Bien sûr, il faut se méfier de l'overfitting : lors du développement d'un tel modèle pour son déploiement, on utiliserait généralement des techniques comme la cross-validation et on surveillerait les performances sur un validation set.
 
 </details>
+
+<div><span class="translation-source-anchor" id="combinaison-de-modèles--apprentissage-en-ensemble-et-stacking"></span></div>
 
 ### <span class="translation-source-anchor" id="combining-models-ensemble-learning-and-stacking"></span>Combinaison de modèles : Ensemble Learning et Stacking
 
