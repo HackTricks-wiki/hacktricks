@@ -88,7 +88,7 @@ on:
         type: boolean
         default: false
       publish_reviewed:
-        description: "With retry_only, publish reviewed translations already committed to the language branch"
+        description: "Publish reviewed chapters or navigation already committed to the language branch"
         type: boolean
         default: false
       batch_size:
@@ -118,9 +118,16 @@ jobs:
       image: ghcr.io/hacktricks-wiki/hacktricks-cloud/translator-image:latest
     steps:
       - name: Check chapter-only retry mode
-        if: ${{ (inputs.publish_reviewed && !inputs.retry_only) || inputs.retry_only && (inputs.files == '' || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.ui_assets_only || inputs.navigation_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '') }}
+        if: ${{ inputs.retry_only && (inputs.files == '' || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '' || inputs.navigation_only) }}
         run: |
           echo "Chapter-only retries require chapter paths and cannot be combined with other run modes." >&2
+          exit 1
+      - name: Check reviewed publishing mode
+        if: >-
+          ${{ inputs.publish_reviewed && !inputs.retry_only &&
+          (!inputs.navigation_only || inputs.files != '' || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '') }}
+        run: |
+          echo "Reviewed publishing requires chapter-only retry mode or standalone navigation mode." >&2
           exit 1
       - uses: actions/checkout@v6
         with:
@@ -419,6 +426,9 @@ jobs:
           set -euo pipefail
           git checkout --detach "$SOURCE_REF"
           if [[ "$NAVIGATION_ONLY" == true ]]; then
+            if [[ "$PUBLISH_REVIEWED" == true ]]; then
+              exit 0
+            fi
             python /tmp/translator.py \
               --language "$LANGUAGE" --branch "$BRANCH" --api-key "$OPENAI_API_KEY" \
               --source-ref "$SOURCE_REF" --initial-source-ref "$INITIAL_SOURCE_REF" \
