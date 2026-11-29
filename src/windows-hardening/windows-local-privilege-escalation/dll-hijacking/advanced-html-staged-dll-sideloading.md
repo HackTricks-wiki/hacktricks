@@ -117,7 +117,7 @@ Rclone은 정상적인 backup 작업에 널리 사용되므로, 방어자는 비
 - 정확히 일치하는 `User-Agent` 문자열에만 payload를 반환하고, 그 외에는 정상적인 뉴스/건강 도메인으로 redirect하는 **C2 redirect**를 추적합니다.
 - IT에서 관리하는 위치 외부에 나타나는 **Rclone** 바이너리, 새 `rclone.conf` 파일, 또는 `C:\Users\Public` 같은 staging 디렉터리에서 파일을 가져오는 sync 작업을 모니터링합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Hamas 연계 Ashen Lepus, 새로운 AshTag malware suite로 중동 외교 기관을 표적으로 삼다](https://unit42.paloaltonetworks.com/hamas-affiliate-ashen-lepus-uses-new-malware-suite-ashtag/)
 - [2] [태그 사이에 숨겨진 것: HTML smuggling의 회피 기법에 대한 분석](https://blog.talosintelligence.com/hidden-between-the-tags-insights-into-evasion-techniques-in-html-smuggling/)

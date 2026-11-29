@@ -179,7 +179,7 @@ PsExec 유사 기법을 사용할 때 일반적으로 호스트/네트워크에 
 ./winrm.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [PsExec - Sysinternals | Microsoft Learn](https://learn.microsoft.com/sysinternals/downloads/psexec)
 - [2] [Windows Server 2025 및 Windows 11의 SMB 보안 강화](https://techcommunity.microsoft.com/blog/filecab/smb-security-hardening-in-windows-server-2025--windows-11/4226591)

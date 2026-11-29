@@ -194,7 +194,7 @@ PoC를 재현할 때는 published source의 세 가지 reliability defect를 고
 - User-controlled names를 dereference하기 전에 OM path depth/length에 upper bound를 적용합니다. 지나치게 긴 names를 거부하면 attackers를 microsecond window로 되돌릴 수 있습니다.
 - Object manager namespace growth를 계측하여(`Microsoft-Windows-Kernel-Object` ETW) `\BaseNamedObjects` 아래의 의심스러운 수천 개 component chain을 탐지합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Project Zero – Windows Exploitation Techniques: Path Lookups를 통한 Race Conditions 승리](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

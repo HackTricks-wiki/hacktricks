@@ -18,7 +18,7 @@ VSAT 단말은 일반적으로 위성 다운링크를 운영자의 허브에서 
 
 초기 I/Q 검사는 [무선 신호 분석](../hardware-hacking/radio.md)을 참고하세요. 보드에서 펌웨어와 파서를 살펴보려면 [펌웨어 분석](../firmware-analysis/)을 참고하세요. 다른 인터페이스는 [Radio Hacking 개요](./)에서 확인하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Bisping et al. - VSAT 위성 모뎀에 대한 무선 신호 주입 공격 (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer: 현재 VSAT 시스템 운영의 내재적 보안 문제 발견 (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

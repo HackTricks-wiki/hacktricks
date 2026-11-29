@@ -65,7 +65,7 @@ proxmark3> script run mfkeys
 
 tag reader를 **fuzz**하는 스크립트를 만들 수 있습니다. **valid card**의 데이터를 복사한 다음, 하나 이상의 임의 **bytes**를 무작위로 변경하는 **Lua script**를 작성하고 각 반복에서 **reader가 crash**하는지 확인하면 됩니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Proxmark3 wiki: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
 - [2] [Proxmark3 wiki: HF Magic cards](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)

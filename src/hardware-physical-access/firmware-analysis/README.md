@@ -730,7 +730,7 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 
 - [https://www.attify-store.com/products/offensive-iot-exploitation](https://www.attify-store.com/products/offensive-iot-exploitation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Claude로 펌웨어 크래킹하기: 시니어 수준의 기술, 주니어 수준의 자율성](https://bishopfox.com/blog/cracking-firmware-with-claude-senior-level-skill-junior-level-autonomy)
 - [2] [펌웨어 보안 테스트 방법론](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)

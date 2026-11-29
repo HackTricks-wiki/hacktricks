@@ -6,7 +6,7 @@
 
 일반적인 기법으로는 공급 전압이나 클럭을 조작하거나, 전자기 간섭을 주입하거나, 광학 또는 레이저 자극을 사용하는 방법이 있습니다.<sup>[[1]](#references)</sup> 각 기법의 정밀도와 침습성은 다르지만, 성공적인 테스트에는 대체로 반복 가능한 트리거와 타이밍, 펄스 폭, 강도에 대한 체계적인 조정이 필요합니다. 안정적인 기준 상태에서 시작해 재설정과 잘못된 출력을 따로 기록하고, 한 번에 하나의 매개변수만 변경하세요.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Hayashi 외 - 의도적 전자기 간섭 기반 비침습 트리거 없는 결함 주입 방법](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [ChipWhisperer 문서 - 캡처 하드웨어 개요 및 비교](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)

@@ -164,7 +164,7 @@ sudo eslogger lookup | grep vmoption # Give FDA to the Terminal
 ```
 Android Studio가 이 예시에서 **`/Applications/Android Studio.app.vmoptions`**를 로드하려고 한다는 점에 주목하세요. 이 위치에는 **`admin` 그룹의 모든 사용자가 쓰기 권한을 가지고 있습니다**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [OpenJDK — `arguments.cpp`의 `_JAVA_OPTIONS` 파싱](https://cr.openjdk.org/~never/bsd_headers/src/share/vm/runtime/arguments.cpp.html)
 - [2] [Oracle Java — `java.lang.instrument` 패키지 사양](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html)

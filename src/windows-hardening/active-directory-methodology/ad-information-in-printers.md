@@ -138,7 +138,7 @@ run
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [그냥 프린터일 뿐인데… 최악의 경우 무슨 일이 생길 수 있을까요?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Xerox Versalink C7025 복합기: Pass-Back 공격 취약점(수정됨)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

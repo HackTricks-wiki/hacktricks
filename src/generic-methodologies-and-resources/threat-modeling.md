@@ -110,7 +110,7 @@ Actor Threats와 Process Threats 사이에는 차이가 있다는 점에 유의�
 
 Microsoft's Threat Modeling Tool은 software design analysis를 위한 무료 downloadable tool입니다. 이 tool의 workflow는 diagram을 생성하고, threats를 식별하며, STRIDE approach를 사용해 mitigation과 validation을 지원합니다.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 - [2] [Threat Modeling - The Penetration Testing Execution Standard](https://www.pentest-standard.org/index.php/Threat_Modeling)

@@ -396,7 +396,7 @@ adws-enumeration.md
 
 - LDAP signing/channel binding이 **비활성화**되어 있고 machine account를 만들 수 있다면, **KrbRelayUp** 같은 도구를 사용해 강제로 유도한 Kerberos 인증을 LDAP로 릴레이하고, 대상 컴퓨터 객체에서 machine account에 `msDS-AllowedToActOnBehalfOfOtherIdentity`를 설정한 다음, 호스트 외부에서 S4U를 통해 즉시 **Administrator**를 가장할 수 있습니다.<sup>[[8]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [개를 흔들다: Resource-Based Constrained Delegation을 악용해 Active Directory 공격하기](https://eladshamir.com/2019/01/28/Wagging-the-Dog.html)
 - [2] [위임에 관한 또 다른 이야기 – harmj0y](https://blog.harmj0y.net/redteaming/another-word-on-delegation/)

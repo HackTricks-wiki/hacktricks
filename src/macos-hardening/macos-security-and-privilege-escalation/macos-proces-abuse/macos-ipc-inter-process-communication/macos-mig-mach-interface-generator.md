@@ -401,7 +401,7 @@ MIG가 생성한 코드는 진입과 종료 시 작업에 관한 로그를 생�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [bootstrap_cmds — `migcom.tproj` (MIG 컴파일러 자체)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (MIG 서브시스템 정의 예시)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

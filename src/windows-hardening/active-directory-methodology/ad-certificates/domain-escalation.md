@@ -1146,7 +1146,7 @@ Trust를 통해 인증하면 AD가 **Authenticated Users SID**를 사용자의 t
 두 시나리오 모두 한 forest에서 다른 forest로 **공격 표면을 확장**합니다. 공격자는 인증서 템플릿의 설정을 악용해 외부 도메인에서 추가 권한을 얻을 수 있습니다.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [aniqfakhrul/CVE-2026-54121 PoC 저장소](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Certighost 기술 분석](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

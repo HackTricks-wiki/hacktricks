@@ -62,7 +62,7 @@ Content-Type: application/json
 
 [Cloud SSRF 가이드](../pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md#aws)에서는 IMDSv2 토큰 교환을 다룹니다. 이 경로는 `PUT` 요청을 허용하고 두 메타데이터 헤더를 모두 전달해야 합니다.<sup>[[5]](#references)</sup> LiteLLM의 일반적인 pass-through 헤더 처리는 전달 전에 `x-pass-` 접두사를 제거하므로, `x-pass-X-aws-ec2-metadata-token-ttl-seconds: 21600` 및 `x-pass-X-aws-ec2-metadata-token: <token>`으로 해당 헤더를 설정할 수 있습니다.<sup>[[2]](#references)[[7]](#references)</sup> 프록시가 IMDS에 도달할 수 있어야 하고, 토큰 응답이 구성된 hop limit을 통과해야 하며, 토큰 요청에는 `X-Forwarded-For`가 포함되지 않아야 합니다.<sup>[[5]](#references)</sup> 이 gateway에 특화된 변형은 **관리자가 제어하는 영구 경로와 요청 헤더 전달**입니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Check Point Research — LLM Gateway의 문제: LiteLLM 조사 결과](https://research.checkpoint.com/2026/when-llm-gateways-go-wrong-findings-from-litellm/)
 - [2] [Wiz — 방심한 틈을 노리다: 인증 우회에서 cloud 침해까지 LiteLLM 공략하기](https://wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise)

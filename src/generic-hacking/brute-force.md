@@ -1021,7 +1021,7 @@ Windows 해시 크래킹
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Inside GoBruteforcer: AI가 생성한 서버 기본 설정, 취약한 비밀번호, 암호화폐 중심 캠페인](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
 - [2] [John the Ripper: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)

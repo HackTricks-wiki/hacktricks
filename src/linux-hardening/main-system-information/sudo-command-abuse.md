@@ -291,7 +291,7 @@ root sudo 다운로드 helper는 `curl <caller input> -o <fixed output>` 같은 
 - 파일 편집이 필요하다면 정확한 파일 경로를 제한하고 patch된 sudo 버전과 엄격한 환경 처리를 적용한 `sudoedit` 사용을 고려하세요.<sup>[[1]](#references)[[2]](#references)</sup>
 - `SETENV`, `env_keep`, 쓰기 가능한 working directory, 쓰기 가능한 module/import 경로, `NOEXEC`, `use_pty`, logging을 검토하되 이를 완전한 sandbox로 간주하지 마세요.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [sudo(8) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man8/sudo.8.html)
 - [2] [sudoers(5) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man5/sudoers.5.html)

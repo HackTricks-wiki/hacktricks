@@ -41,7 +41,7 @@ Markdown 또는 HTML을 렌더링하는 Windows 애플리케이션은 클릭된 
 ```
 - ZDI가 설명한 공급업체 수정 사항은 허용되는 대상을 로컬 파일과 HTTP(S)로 제한합니다. 등록된 공격 표면은 시스템마다 다르므로, 필요에 따라 다른 설치된 프로토콜 핸들러도 탐지하도록 확장하세요.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 - [1] [CVE-2026-20841: Windows 메모장에서의 임의 코드 실행](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [CVE-2026-20841 PoC](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)

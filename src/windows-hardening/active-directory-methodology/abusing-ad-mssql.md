@@ -292,7 +292,7 @@ SCCM **Management Points**의 기본 SQL roles를 악용하여 site database에�
 sccm-management-point-relay-sql-policy-secrets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [ScorpionesLabs – MSSqlPwner](https://github.com/ScorpionesLabs/MSSqlPwner)
 - [2] [NetSPI – PowerUpSQL](https://github.com/NetSPI/PowerUpSQL)

@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microsoft Security Blog — Gatekeeper의 아킬레스건: macOS 취약점 파헤치기](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — `ditto`를 사용한 배포용 Mac 소프트웨어 패키징](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

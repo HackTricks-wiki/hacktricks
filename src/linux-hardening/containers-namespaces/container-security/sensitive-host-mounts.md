@@ -411,7 +411,7 @@ find /sys -maxdepth 4 -writable 2>/dev/null | head -n 50
 
 같은 노드에서 `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore`, `config.gz`가 노출되었지만, `uevent_helper`, EFI 변수, thermal 항목, `sched_debug`는 노출되지 않았습니다. 파괴적인 커널 트리거는 실행하지 않았습니다. 이는 host-root, `/var`, kubelet 상태, socket, 호스트 소비자 공격 체인은 재현 가능하지만, procfs/sysfs helper 기법은 정확한 커널, 마운트 모드, payload 경로, 트리거에 따라 달라질 수 있음을 확인합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Kubelet에서 사용하는 로컬 파일 및 경로](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [`hostPath` 마운트를 통해 호스트에 접근할 수 있는 cilium-agent 컨테이너](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

@@ -251,7 +251,7 @@ JAVA_HOME=/path/to/jdk-21 ./gradlew clean shadowJar
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Burp MCP + Codex CLI 통합 및 Caddy handshake 수정](https://pentestbook.six2dez.com/others/burp)
 - [2] [Burp MCP Server BApp](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

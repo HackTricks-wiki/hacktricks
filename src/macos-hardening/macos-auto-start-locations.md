@@ -2653,7 +2653,7 @@ macOS 26에서 읽기 전용으로 확인한 결과, `/Library/DirectoryServices
 - [https://github.com/cedowens/Persistent-Swift](https://github.com/cedowens/Persistent-Swift)
 - [https://github.com/D00MFist/PersistentJXA](https://github.com/D00MFist/PersistentJXA)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [2025년, Infostealer의 해](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [기존 LaunchAgents를 넘어 - 1 - 셸 시작 파일](https://theevilbit.github.io/beyond/beyond_0001/)

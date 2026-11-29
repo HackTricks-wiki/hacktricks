@@ -49,7 +49,7 @@ End With
 
 End Function
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Visual Basic Scripting Edition 쿼리 실행 (Microsoft Learn)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/indexsrv/running-a-visual-basic-scripting-edition-query)
 - [2] [스크립팅 언어 사용 (Microsoft Learn)](https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms525153%28v%3Dvs.90%29)

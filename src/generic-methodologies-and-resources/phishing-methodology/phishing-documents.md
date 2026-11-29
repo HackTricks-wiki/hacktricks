@@ -420,7 +420,7 @@ zbarimg --quiet image-*.png page-*.png
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [HTB Job – LibreOffice 매크로 → IIS 웹셸 → GodPotato](https://0xdf.gitlab.io/2026/01/26/htb-job.html)
 - [2] [Check Point Research – ZipLine 캠페인: 미국 기업을 표적으로 한 정교한 피싱 공격](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

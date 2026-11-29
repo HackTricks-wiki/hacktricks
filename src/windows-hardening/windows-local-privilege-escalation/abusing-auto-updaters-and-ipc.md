@@ -396,7 +396,7 @@ driver-install broker의 경우 catalog 검증이 **installer에 전달된 정�
 
 service는 `pnputil`이 INF를 열기 전에 검증 handle을 해제하므로, executable update가 아닌 driver-installation sink에서 [TOCTOU gap](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk)이 발생합니다. oplock을 사용하면 검사와 installer가 파일을 여는 사이에 교체할 수 있습니다. 동일한 IPC는 별도의 consent 전제 조건하에 [secure-desktop input forwarding](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring)도 노출합니다. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 - [1] [권고 – Windows용 Netskope Client – 악성 서버를 통한 로컬 권한 상승 (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Netskope 보안 권고 NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – Netskope plugin](https://github.com/AmberWolfCyber/NachoVPN)

@@ -206,7 +206,7 @@ RC4는 구식 스트림 암호이며, 암호화와 복호화는 동일한 XOR �
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Trail of Bits – 암호학에서의 부주의와 장인정신](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - 블록 암호 운용 모드 권고](https://csrc.nist.gov/pubs/sp/800/38/a/final)

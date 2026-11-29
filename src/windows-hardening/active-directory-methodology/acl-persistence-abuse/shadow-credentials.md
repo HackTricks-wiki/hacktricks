@@ -61,7 +61,7 @@ ShadowSpray는 `GenericWrite`/`GenericAll` 등의 권한이 있는 도메인 객
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Shadow Credentials: 계정 탈취를 위한 Key Trust Account Mapping 악용](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
 - [2] [Whisker - msDS-KeyCredentialLink 조작을 통해 AD 계정을 탈취하는 도구](https://github.com/eladshamir/Whisker)

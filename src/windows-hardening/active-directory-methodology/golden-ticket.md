@@ -88,7 +88,7 @@ persistence에는 **environmental limits**도 있습니다. `krbtgt` account는 
 
 defenders가 사용할 수 있는 다른 간단한 방법으로는 default domain administrator account와 같은 **sensitive users**에 대한 4769 발생을 **alert**하고, 일반적으로 AES tickets를 발급하는 domains에서 `krbtgt`에 대한 **RC4 사용을 alert**하는 것이 있습니다.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Kerberos (II): Kerberos를 공격하는 방법?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [Kerberos: Golden Tickets](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)

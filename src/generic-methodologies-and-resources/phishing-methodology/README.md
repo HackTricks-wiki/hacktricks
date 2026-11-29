@@ -702,7 +702,7 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - 모바일과 유사한 fingerprint를 사용하고 JS를 활성화한 상태로 크롤러를 실행해 제한된 콘텐츠를 확인합니다.
 - 새로 등록된 도메인에서 `POST /detect` 이후 의심스러운 500 응답이 발생하면 경고를 생성합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [phishing에 사용되는 도메인 변형 생성하기 (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [phishing 찾기: 도구와 기법 (0xPatrik)](https://0xpatrik.com/phishing-domains/)

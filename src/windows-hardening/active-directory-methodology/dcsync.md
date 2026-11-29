@@ -129,7 +129,7 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - Security Event ID 4670 (개체에 대한 Audit Policy를 활성화해야 함) – 개체의 권한이 변경됨
 - AD ACL Scanner - ACL 보고서를 생성하고 비교합니다. [https://github.com/canix1/ADACLScanner](https://github.com/canix1/ADACLScanner)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Impacket 변경 기록](https://github.com/fortra/impacket/blob/master/ChangeLog.md)
 - [2] [DirSync: Replication Get-Changes 및 Get-Changes-In-Filtered-Set 활용](https://simondotsh.com/infosec/2022/07/11/dirsync.html)

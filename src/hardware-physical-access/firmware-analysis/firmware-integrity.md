@@ -134,7 +134,7 @@ firmware 패치가 가능해지면, RE 속도를 높이는 간단한 방법은 �
 - flash에 기록하기 전에 소규모 payload 테스트
 - 함수 포인터, 문자열, descriptor 테이블 안전하게 복구
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Pwnd Blaster: 스피커를 이용해 PC를 해킹하는 방법—기기에 손대지 않고](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit)

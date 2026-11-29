@@ -276,7 +276,7 @@ StartServiceCtrlDispatcher( serviceTable );
 return 0;
 }
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [CreateProcessWithTokenW function (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithtokenw)
 - [2] [추가 LSA protection 구성 (Microsoft Learn)](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)

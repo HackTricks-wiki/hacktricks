@@ -35,7 +35,7 @@ sudo fs_usage -w -f filesystem "$PID" | rg -i 'update|latest|\.ya?ml|\.zip|\.dmg
 - 별도의 키/채널 또는 인증된 릴리스 정책 데이터를 통해 production과 non-production을 분리합니다.
 - 동일한 경로명을 다시 확인하는 대신 이미 검증된 열린 파일(또는 이에 상응하는 불변 핸들/객체)을 설치합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Doyensec ElectronSafeUpdater 참조 구현](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: 안전한 Electron 자동 업데이트 메커니즘 설계](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)

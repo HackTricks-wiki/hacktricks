@@ -75,7 +75,7 @@ controlsAllSupply(caller, asset) == true
 - 실패한 self-grant는 ACL을 변경하거나 후속 privileged 호출을 가능하게 해서는 안 됩니다.
 - 모드 변경으로 인해 권한 검사에서 어느 표현을 권위 있는 것으로 취급하는지가 조용히 바뀌어서는 안 됩니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [상태 불일치로 무단 접근이 가능해짐 (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - 오래된 공급량 검사 수정](https://github.com/provenance-io/provenance/pull/2734)

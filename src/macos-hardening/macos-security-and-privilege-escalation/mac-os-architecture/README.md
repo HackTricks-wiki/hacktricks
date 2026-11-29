@@ -118,7 +118,7 @@ macos-system-extensions.md
 - RSR updates는 일반적으로 full OS updates보다 훨씬 작으며, 설치를 위해 필요한 battery state도 더 낮습니다.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [The Mac Hacker's Handbook](https://www.amazon.com/-/es/Charlie-Miller-ebook-dp-B004U7MUMU/dp/B004U7MUMU/ref=mt_other?_encoding=UTF8&me=&qid=)
 - [2] [The Art of Mac Malware, Vol. 1 — Analysis](https://taomm.org/vol1/analysis.html)

@@ -123,7 +123,7 @@ zero-copy 네트워킹을 감사할 때 fragment를 복사하거나 이동하는
 
 견고한 수정은 action continuation과 recirculation을 포함해 skb가 유지될 수 있는 모든 경로를 다뤄야 하며, clone이 `skb_shinfo()`를 공유하는 경우도 고려해야 합니다. consumer 측에서는 인증에 실패하더라도 in-place AEAD transform이 이미 수행한 plaintext 쓰기를 되돌리지 않습니다. 따라서 복호화를 시작하기 전에 외부 저장소 여부를 확인해야 합니다.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Doyensec netdev 수정 시리즈: net: forwarded skb에서 zerocopy frag marker를 제거하지 않도록 수정](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec: Open vSwitch Forwarded-SKB Marker Stripping을 통한 결정적 ESP Page-Cache LPE](https://blog.doyensec.com/2026/09/17/ovs.html)

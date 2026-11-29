@@ -342,7 +342,7 @@ defi-amm-hook-precision.md
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [지분 증명 - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [공개 키와 개인 키 설명 - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)

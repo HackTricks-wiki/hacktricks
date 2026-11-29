@@ -499,7 +499,7 @@ Security Event ID 1102는 Security 감사 로그가 지워졌음을 기록합니
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Windows Plug and Play 정리](https://blog.1234n6.com/2018/07/windows-plug-and-play-cleanup.html)
 - [2] [jonahacks.medium.com - 일반적인 Windows 프로세스 조사](https://jonahacks.medium.com/investigating-common-windows-processes-18dee5f97c1d)

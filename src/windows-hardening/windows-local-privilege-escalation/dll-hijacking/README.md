@@ -854,7 +854,7 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - proxy DLL이 생성한 스레드가 복호화된 이름의 두 번째 DLL에 `LoadLibrary`를 즉시 호출하는 경우.
 - `ProgramData`, `%TEMP%` 또는 압축 해제된 아카이브 경로와 같은 쓰기 가능한 staging 디렉터리에서 공급업체 실행 파일 옆에 전체 export를 proxy하는 DLL이 배치된 경우.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Red Canary – 2026년 1월 인텔리전스 인사이트](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - TPQMAssistant.exe를 이용한 권한 상승](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

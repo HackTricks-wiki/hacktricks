@@ -132,7 +132,7 @@ kubectl get pod <pod> -n <ns> -o jsonpath='{.spec.containers[*].securityContext.
 
 이 protection은 runtime에 지원 기능이 없어서가 아니라, 단순히 아무도 활성화하지 않았기 때문에 누락되는 경우가 많습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Linux kernel documentation: No New Privileges Flag](https://docs.kernel.org/userspace-api/no_new_privs.html)
 - [2] [Kubernetes: Configure a Security Context for a Pod or Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

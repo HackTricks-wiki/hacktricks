@@ -338,7 +338,7 @@ sudo sqlite3 /Library/Application\ Support/ApplePushService/aps.db
 - **The Bulletin Board**: iOS에서 표시되며 사라진 후 알림 센터에 저장되는 배너입니다.
 - **`NSUserNotificationCenter`**: macOS의 레거시 알림 센터 서비스입니다. 이전 릴리스에서는 데이터베이스가 일반적으로 `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db`에 있습니다. Sequoia 및 이후 버전에서는 `~/Library/Group Containers/group.com.apple.usernoted/db2/db`로 이동했습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [HelpNetSecurity – macOS gcore entitlement를 통한 Keychain 마스터 키 추출 허용 (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Keychain 데이터 보호](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

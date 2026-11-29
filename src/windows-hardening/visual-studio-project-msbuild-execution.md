@@ -23,7 +23,7 @@ Visual Studio에서 C# 프로젝트를 여는 것은 단순히 파일을 읽는 
 
 이는 개발자 프로젝트의 실행 표면이지, VSIX 확장 설치나 그 자체로 privilege escalation이 아닙니다. 스테이징된 실행 파일이 악성 인접 `.exe.config` 또는 DLL을 사용한다면 [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/)을 계속 살펴보세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Unit 42 - Blinder Tunnel 캠페인, 이라크 인프라를 표적으로 삼다](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Visual Studio 통합(MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

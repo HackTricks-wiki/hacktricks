@@ -147,7 +147,7 @@ grep -a '@' /proc/net/unix   # Quick view of abstract AF_UNIX sockets in this ne
 
 container를 검토할 때는 항상 capability set과 함께 network namespace를 평가해야 합니다. Host networking과 강력한 network capability가 결합된 경우는 bridge networking과 제한적인 default capability set을 사용하는 경우와 보안 상태가 크게 다릅니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Kubernetes NetworkPolicy 및 `hostNetwork` caveats](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 - [2] [Linux `network_namespaces(7)` 및 abstract UNIX socket isolation](https://man7.org/linux/man-pages/man7/network_namespaces.7.html)

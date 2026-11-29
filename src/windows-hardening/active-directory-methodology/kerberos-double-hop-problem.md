@@ -107,7 +107,7 @@ lsa.exe cacheclear --session 0x3e4
 ```
 캐시 시드 후 hop #1에서 `Invoke-Command`/`New-PSSession`을 다시 실행하면 LSASS가 주입된 hash를 재사용하여 두 번째 hop의 Kerberos/NTLM challenge에 응답하므로 double hop 제약을 깔끔하게 우회할 수 있습니다. 단점은 더 많은 telemetry(code execution이 LSASS에서 발생)가 남는다는 것이므로, CredSSP/RCG가 허용되지 않는 마찰이 큰 환경에서 사용하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Kerberos Double Hop 이해하기 - Microsoft Community Hub](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/understanding-kerberos-double-hop/ba-p/395463?lightbox-message-images-395463=102145i720503211E78AC20)
 - [2] [Kerberos Double-Hop Workarounds](https://posts.slayerlabs.com/double-hop/)

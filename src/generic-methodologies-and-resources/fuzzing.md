@@ -504,7 +504,7 @@ proof-assistant-formal-verification-security.md
 
 같은 package에서 동일한 `-fuzz` target으로 명령을 실행해야 gosentry가 올바른 캐시된 campaign state를 확인합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Mutational grammar fuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

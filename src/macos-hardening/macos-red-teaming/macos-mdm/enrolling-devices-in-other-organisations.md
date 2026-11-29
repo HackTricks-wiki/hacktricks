@@ -87,7 +87,7 @@ macOS 14 이상을 실행하는 Apple-silicon Mac에서는 Managed Device Attest
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Duo Labs — MDM일 수도 있고 아닐 수도: Device Enrollment Program Security](https://duo.com/labs/research/mdm-me-maybe)
 - [2] [Apple Platform Deployment — Automated Device Enrollment](https://support.apple.com/guide/deployment/automated-device-enrollment-and-mdm-dep73069dd57/web)

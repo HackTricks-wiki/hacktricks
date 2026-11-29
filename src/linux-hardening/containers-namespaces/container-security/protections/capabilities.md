@@ -426,7 +426,7 @@ Kubernetes에서 중요한 점은 API가 하나의 보편적인 기본 capabilit
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [capabilities(7) - Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [2] [Open Container Initiative - Linux 컨테이너 설정](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#process)

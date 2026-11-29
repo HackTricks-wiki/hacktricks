@@ -148,7 +148,7 @@ $ elegant-bouncer --scan --messaging /tmp/reconstructed
 - False positives: 구조적 heuristic은 보수적으로 설계되었지만, 드물게 손상된 정상 media를 탐지할 수 있습니다.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [샘플을 확보할 수 없지만 여전히 위협을 탐지해야 할 때: ELEGANTBOUNCER](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [ElegantBouncer project (GitHub)](https://github.com/msuiche/elegant-bouncer)

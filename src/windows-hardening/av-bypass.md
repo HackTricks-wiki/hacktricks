@@ -1562,7 +1562,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - `create_memory_based_log`는 전역 `memory_generators` function-pointer table을 순회하며 활성화된 모듈(Telegram, Discord, Steam, screenshots, documents, browser extensions 등)마다 thread 하나를 실행합니다. 각 thread는 결과를 공유 buffer에 기록하고, 약 45초의 join 대기 시간 후 파일 수를 보고합니다.
 - 작업이 끝나면 정적으로 링크된 `miniz` library를 사용해 모든 데이터를 `%TEMP%\\Log.zip`으로 압축합니다. 그런 다음 `ThreadPayload1`은 15초간 sleep한 뒤 archive를 10 MB 청크로 나눠 HTTP POST를 통해 `http://<C2>:6767/upload`으로 전송하며, browser `multipart/form-data` boundary (`----WebKitFormBoundary***`)를 위조합니다. 각 청크에는 `User-Agent: upload`, `auth: <build_id>`, 선택적으로 `w: <campaign_tag>`가 포함되고, 마지막 청크에는 C2가 재조립 완료를 알 수 있도록 `complete: true`가 추가됩니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [고급 회피 기법: 정밀한 Module Stomping](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)

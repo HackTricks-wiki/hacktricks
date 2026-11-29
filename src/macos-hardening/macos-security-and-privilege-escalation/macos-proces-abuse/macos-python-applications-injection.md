@@ -69,7 +69,7 @@ ls -la /tmp/py-bp-executed
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [환경 변수를 이용한 해킹 - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — 사이트별 구성 훅](https://docs.python.org/3/library/site.html)

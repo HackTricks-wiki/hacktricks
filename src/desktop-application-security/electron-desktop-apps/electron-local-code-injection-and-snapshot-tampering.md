@@ -153,7 +153,7 @@ Array.isArray = function() {
 - 관리자만 쓸 수 있는 설치 위치를 우선 사용하고, v8_context_snapshot.bin 및 browser_v8_context_snapshot.bin의 해시를 기준선으로 설정하고 모니터링합니다.
 - 초기 런타임의 builtin 덮어쓰기 및 예상치 못한 snapshot 변경을 탐지합니다. 역직렬화된 snapshot이 예상 값과 일치하지 않으면 경고를 발생시킵니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [JS-Tap v3: JavaScript 임플란트를 이용한 엔드포인트 Post-Exploitation](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [코드 무결성 검사를 우회해 Signal, 1Password, Slack 등을 로컬에서 백도어하는 방법](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

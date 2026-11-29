@@ -1244,7 +1244,7 @@ def check_permission(super_user):
 
 우회됩니다
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Pyjail](https://lbarman.ch/blog/pyjail/)
 - [2] [Python Sandbox Escape - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)

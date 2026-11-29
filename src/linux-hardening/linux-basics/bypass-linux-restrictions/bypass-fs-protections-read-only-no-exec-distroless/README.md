@@ -117,7 +117,7 @@ distroless 컨테이너에서는 일반적인 셸을 위한 `sh`나 `bash`를 **
 
 RCE 취약점을 악용해 스크립팅 언어 기반 **reverse shell**을 얻고 메모리에서 바이너리를 실행하는 **예제**는 [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE)에서 확인할 수 있습니다.<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [DEF CON 31 - 은닉 및 회피를 위한 Linux 메모리 조작 탐구](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [DDexec-ng 및 메모리 내 dlopen()을 이용한 은밀한 침입 - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

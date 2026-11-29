@@ -2644,7 +2644,7 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Windows 권한 상승 기초](http://www.fuzzysecurity.com/tutorials/16.html)
 - [2] [취약한 폴더 권한 악용을 통한 권한 상승](http://www.greyhathacker.net/?p=738)

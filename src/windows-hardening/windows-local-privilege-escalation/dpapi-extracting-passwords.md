@@ -509,7 +509,7 @@ Console.WriteLine(Encoding.UTF8.GetString(clear));
 
 > 팁: 다른 암호화된 아티팩트(`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`)는 entropy 없이 DPAPI로 보호됩니다(`16`개의 0 바이트). 따라서 SYSTEM 권한을 얻으면 `ProtectedData.Unprotect`를 사용해 바로 복호화할 수 있습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Synacktiv – zero trust를 신뢰해도 될까? Zscaler posture check 우회](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [DPAPI Secrets. DPAPI의 보안 분석 및 데이터 복구](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

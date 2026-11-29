@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 결과는 완전한 칩 덤프가 아니라 여전히 일부만 관찰한 것입니다.<sup>[[5]](#references)[[6]](#references)</sup> 쓰기 동작을 별도로 확인하려면 `0x06` 쓰기 활성화, `0x05` 상태 폴링, 지우기 opcode, `0x02` 페이지 프로그램 명령을 연관 지어 분석합니다. 페이지 프로그램 데이터는 MOSI의 주소 뒤에 이어지며, 읽기 전용 재구성에는 포함되지 않습니다.<sup>[[5]](#references)</sup> 읽기 범위 정보를 유지하면서 [firmware analysis](../firmware-analysis/)로 결과 이미지를 분석합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Analog Devices — SPI 인터페이스 소개](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [flashrom 설명서 — CH341A SPI 프로그래머 및 읽기/쓰기 옵션](https://flashrom.org/classic_cli_manpage.html)

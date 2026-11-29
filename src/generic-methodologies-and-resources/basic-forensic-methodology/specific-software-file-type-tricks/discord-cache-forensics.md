@@ -88,7 +88,7 @@ CLI는 다음 옵션과 출력 이름을 정의합니다:<sup>[[2]](#references)
 - 추출한 webhook URL을 자격 증명으로 취급하세요. 작동 여부를 확인하려고 직접 호출하지 말고 안전하게 보관하고, 폐기 또는 교체를 조율하며, 관련 네트워크 원격 측정 데이터를 사용해 과거 활동을 추적하세요.<sup>[[7]](#references)</sup>
 - 서버 측에서 삭제해도 로컬에 캐시된 바이트가 반드시 제거되는 것은 아닙니다. 수집이 가능하다면 항목이 제거되거나 cache가 재생성되기 전에 전체 `Cache` 디렉터리와 관련된 같은 디렉터리의 캐시(`Code Cache`, `GPUCache`)를 수집하세요.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Discord 포렌식 도구 모음(CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [Discord 포렌식 도구 모음 CLI](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

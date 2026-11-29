@@ -106,7 +106,7 @@ Near-field EM analysis는 전원 경로에 shunt를 삽입하지 않고도 데�
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [ChipWhisperer 문서](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Hertzbleed 공격 논문](https://www.hertzbleed.com/)

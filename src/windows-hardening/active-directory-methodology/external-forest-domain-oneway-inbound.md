@@ -140,7 +140,7 @@ Rubeus.exe s4u /ticket:interrealm_tgt.kirbi /impersonate:EXTERNAL\Administrator 
 
 **CVE-2024-26248**/**CVE-2024-29056**에 대한 PAC signature validation 업데이트는 inter-forest ticket에 signing enforcement를 추가합니다. **Compatibility mode**에서는 변조된 inter-realm PAC/SIDHistory/S4U 경로가 패치되지 않은 DC에서 여전히 작동할 수 있습니다. **Enforcement mode**에서는 forest trust를 통과하는 unsigned 또는 변조된 PAC 데이터가 거부됩니다. 단, 대상 forest trust key도 보유하고 있다면 예외입니다. Registry overrides(`PacSignatureValidationLevel`, `CrossDomainFilteringLevel`)가 사용 가능한 동안에는 이를 통해 enforcement를 약화시킬 수 있습니다.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microsoft KB5037754 – CVE-2024-26248 및 CVE-2024-29056에 대한 PAC validation 변경 사항](https://support.microsoft.com/en-au/topic/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056-6e661d4f-799a-4217-b948-be0a1943fef1)
 - [2] [MS-PAC 사양 – SID filtering 및 claims transformation 세부 정보](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/55fc19f2-55ba-4251-8a6a-103dd7c66280)

@@ -46,7 +46,7 @@
 
 이 쿠키 정책에 관해 질문이나 우려 사항이 있는 경우 [support@hacktricks.xyz](mailto:support@hacktricks.xyz)로 문의해 주세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [GitBook — 방문자 인증: 쿠키](https://gitbook.com/docs/publishing-documentation/visitor-authentication)
 

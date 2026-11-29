@@ -32,7 +32,7 @@ Visual Studio가 설치되어 있다면 이 파일을 열어 process name, archi
 
 **IDA** 또는 **Radare**를 사용해 파일을 **열고**, **심층적으로** 검사해야 합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Volatility 사용법](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)

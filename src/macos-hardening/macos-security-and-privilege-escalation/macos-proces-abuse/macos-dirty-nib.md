@@ -140,7 +140,7 @@ log stream --info --predicate 'processImagePath CONTAINS[cd] ".app/Contents/MacO
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [xpn – DirtyNIB (Pages 예제가 포함된 original write-up)](https://blog.xpnsec.com/dirtynib/)
 - [2] [Sector7 – Bringing process injection into view(s): nib files를 악용해 모든 macOS 앱 exploit하기 (2024년 4월 5일)](https://sector7.computest.nl/post/2024-04-bringing-process-injection-into-view-exploiting-all-macos-apps-using-nib-files/)

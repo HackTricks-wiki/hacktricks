@@ -599,7 +599,7 @@ Remote XPC를 지원하는 서비스는 plist에 `UsesRemoteXPC` 키가 있습�
 bridgeOS와 호스트 간 통신은 전용 IPv6 인터페이스를 통해 이루어집니다. `MultiverseSupport.framework`는 통신에 사용되는 파일 디스크립터를 가진 소켓을 생성합니다.\
 이러한 통신은 `netstat`, `nettop` 또는 오픈소스 대안인 `netbottom`을 사용해 확인할 수 있습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — XPC 서비스 생성하기](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

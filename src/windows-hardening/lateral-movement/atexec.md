@@ -48,7 +48,7 @@ SharpMove.exe action=taskscheduler computername=remote.host.local command="C:\wi
 ```bash
 schtasks /delete /S <VICTIM> /TN <TASK_NAME> /F
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microsoft Learn - schtasks create](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create)
 - [2] [Fortra Impacket - atexec.py](https://github.com/fortra/impacket/blob/master/examples/atexec.py)

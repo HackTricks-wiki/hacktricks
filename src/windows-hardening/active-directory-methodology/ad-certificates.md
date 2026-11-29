@@ -223,7 +223,7 @@ CA를 실행하는 호스트에서 ESC11을 평가하세요. 이 호스트는 �
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [EKUwu: 또 하나의 AD CS ESC만은 아니다](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754: Windows 도메인 컨트롤러의 인증서 기반 인증 변경 사항](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

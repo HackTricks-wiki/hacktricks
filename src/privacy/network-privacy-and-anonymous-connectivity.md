@@ -185,7 +185,7 @@ Nym 또는 Katzenpost 같은 Mixnet은 고정 크기 패킷, 지연, 재정렬 �
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [EFF — 나에게 적합한 VPN 선택하기](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — 기기 보안 지침: Virtual Private Networks](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

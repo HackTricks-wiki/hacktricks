@@ -69,7 +69,7 @@ y_super = C(h_hat)
 
 이미지 MLP에서는 특징 조합이 이례적으로 직접적이다. 반면 transformer에서는 attention이 선택한 특징 활성값들을 같은 residual stream으로 모아야 하므로 더 어렵다. 논문은 분포 외 조합에서 이를 강제하는 방법을 제시하지 않는다. 따라서 행동 또는 거부 방향, 물리적 비전 시스템, 최첨단 모델 조작에 관한 주장은 아직 가설에 머문다.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Wilkinson and Anley — A Preliminary Investigation Into Interpretable Adversarial Attacks Through Feature Interference in Superposition (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpretable Adversarial Attacks in Superposition](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

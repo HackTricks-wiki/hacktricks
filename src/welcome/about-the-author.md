@@ -10,7 +10,7 @@ Carlos는 HackTricks를 이끌고 있습니다. 이 프로젝트는 실용적인
 
 HackTricks는 연구자들이 새로운 findings를 공유할 수 있는 공간도 제공하여 독자들이 최신 security techniques를 계속 파악할 수 있도록 돕습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [HackTricks-wiki/hacktricks — GitHub 저장소](https://github.com/HackTricks-wiki/hacktricks)
 

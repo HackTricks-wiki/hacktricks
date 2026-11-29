@@ -394,7 +394,7 @@ bool csb_csm_managed;
 #endif
 };
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [XNU — `osfmk/kern/cs_blobs.h` (`CodeDirectory`, `CS_*` 플래그, blob 매직 값)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
 - [2] [XNU — `bsd/kern/ubc_subr.c` (`cs_blob` 처리 및 서명 검증)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/ubc_subr.c)

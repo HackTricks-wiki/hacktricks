@@ -1689,7 +1689,7 @@ file capabilities를 사용하는 현재 Linux kernel에서 **`CAP_SETPCAP`**은
 
 `capset()` system call은 thread 자체의 effective, permitted, inheritable set을 조정할 수 있지만, 새 permitted set에는 기존 permitted set에 없는 capabilities를 포함할 수 없으며 inheritable 변경에는 여전히 kernel 제약이 적용됩니다.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [AttackDefense (Pentester Academy) - Linux capabilities 권한 상승 실습](https://attackdefense.pentesteracademy.com)
 - [2] [Hacker's Grimoire - Linux 권한 상승](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

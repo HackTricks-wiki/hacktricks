@@ -161,7 +161,7 @@ Opera의 데이터는 `/Users/$USER/Library/Application Support/com.operasoftwar
 
 이러한 경로와 명령은 웹 브라우저마다 저장된 브라우징 데이터에 접근하고 이를 이해하는 데 중요합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [웹 브라우저 포렌식: 웹 브라우저 포렌식 분석을 위한 가이드](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [macOS 인시던트 대응 | 3부: 시스템 조작](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

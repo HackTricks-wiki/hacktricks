@@ -209,7 +209,7 @@ open 'applescript://com.apple.scripteditor?action=new&script=display%20dialog%20
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Objective-See - 사용자 지정 URL Scheme을 통한 원격 Mac 악용](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Gate를 우회하기: macOS Gatekeeper 결함 자세히 살펴보기](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

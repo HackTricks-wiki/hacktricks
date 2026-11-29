@@ -127,7 +127,7 @@ x64 systems에서는 signature hunting을 사용하여 `libcorclr.dll`에서 sym
 
 PowerShell에 injection하는 전체 POC code는 [여기](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6)에서 확인할 수 있습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Adam Chester (xpnsec) - Third Party Frameworks를 통한 macOS Injection](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
 - [2] [.NET runtime host startup hook 설계](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)

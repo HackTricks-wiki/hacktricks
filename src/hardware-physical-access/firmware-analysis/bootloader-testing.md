@@ -201,7 +201,7 @@ Qualcomm의 ABL을 사용해 **Generic Bootloader Library (GBL)**를 로드하�
 - 대상이 듀얼 슬롯/A/B 업데이트를 사용하는 경우, bootloader 자체 외부의 updater 전용 신뢰 공백도 놓치지 않도록 [펌웨어 분석 개요](README.md)에서 anti-rollback 및 슬롯 불일치 기법을 살펴보세요.
 - 사용자 공간에서 `fw_printenv/fw_setenv`를 제공하는 경우, `/etc/fw_env.config`가 실제 env 저장소와 일치하는지 확인하세요. 잘못된 오프셋 설정으로 인해 엉뚱한 MTD 영역을 읽거나 쓸 수 있습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [펌웨어 보안 테스트 방법론](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [LogoFAIL 발견: 시스템 부팅 중 이미지 파싱의 위험성](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

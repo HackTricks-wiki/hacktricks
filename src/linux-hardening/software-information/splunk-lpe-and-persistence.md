@@ -156,7 +156,7 @@ Exploitation 중 사용되는 대표적인 path는 다음과 같습니다:<sup>[
 ```
 Splunk이 과도한 권한으로 실행 중이거나 `splunk` 사용자가 위험한 스크립트, 쓰기 가능한 service unit 또는 잘못된 `sudo` 규칙에 액세스할 수 있다면, 이는 깔끔한 **LPE** chain이 됩니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [RCE 및 Persistence를 위한 Splunk Forwarder 악용](https://eapolsniper.github.io/2020/08/14/Abusing-Splunk-Forwarders-For-RCE-And-Persistence/)
 - [2] [TraitorWare 주의: Persistence에 Splunk 사용하기](https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence)

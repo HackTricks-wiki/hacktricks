@@ -243,7 +243,7 @@ Kerberos S4U chain은 [Resource-Based Constrained Delegation](resource-based-con
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [SpecterOps – SOAP(y)를 꼭 사용하세요 – ADWS를 사용한 은밀한 AD 수집을 위한 Operator 가이드](https://specterops.io/blog/2025/07/25/make-sure-to-use-soapy-an-operators-guide-to-stealthy-ad-collection-using-adws/)
 - [2] [SoaPy GitHub](https://github.com/logangoins/soapy)

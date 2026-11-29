@@ -275,7 +275,7 @@ AppArmor에서는 runtime뿐 아니라 **호스트**가 가장 중요한 변수�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Kubernetes 보안 컨텍스트: AppArmor 프로필 필드 및 노드 지원 동작](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [2] [Ubuntu 24.04 `apparmor.d(5)` manpage: exec 전환, `change_profile`, `userns` 및 프로필 플래그](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)

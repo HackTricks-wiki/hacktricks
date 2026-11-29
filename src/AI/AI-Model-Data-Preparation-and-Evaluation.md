@@ -254,7 +254,7 @@ pairwise judge를 승인된 방식으로 테스트할 때는 먼저, 성능이 �
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [scikit-learn - 데이터 전처리](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - 결측값 대체](https://scikit-learn.org/stable/modules/impute.html)

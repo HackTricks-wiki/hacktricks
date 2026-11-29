@@ -247,7 +247,7 @@ Phantom squatting은 **slopsquatting의 도메인/URL 버전**입니다. 존재�
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [OWASP 기계 학습 취약점 Top 10](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – 위험](https://saif.google/secure-ai-framework/risks)

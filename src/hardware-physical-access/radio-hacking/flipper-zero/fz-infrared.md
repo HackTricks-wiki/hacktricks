@@ -33,7 +33,7 @@ Flipper Zero의 범용 리모컨 모드는 적외선 데이터베이스에 포�
 
 Flipper Zero는 **적외선 신호를 캡처할 수 있습니다**. 프로토콜과 명령을 인식하면 디코딩된 표현을 저장하고, 그렇지 않으면 나중에 재생할 수 있도록 원시 타이밍 데이터를 저장할 수 있습니다.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Flipper Zero 적외선 포트로 TV 제어하기](https://blog.flipperzero.one/infrared/)
 

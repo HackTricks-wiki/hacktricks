@@ -81,7 +81,7 @@ privileged Linux software를 감사할 때 다음 조합을 찾아보세요.
 
 kernel을 감사할 때는 **task teardown** 중 **ptrace-equivalent authorization**을 수행하는 모든 경로를 high risk로 간주하세요. 특히 성공 시 `task->files` 또는 이미 authorization된 다른 process resource에 직접 access할 수 있는 경우 더욱 그렇습니다.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [CVE-2026-46333: Linux Kernel ptrace Path의 Local Root Privilege Escalation 및 Credential Disclosure (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [Qualys advisory TXT](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

@@ -88,7 +88,7 @@ SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls
 
 EDR에서 이를 차단하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [DDexec: Linux에서 바이너리 파일을 파일 없이 은밀하게 실행하는 기법](https://github.com/arget13/DDexec)
 - [2] [execveat(2) — Linux 매뉴얼 페이지](https://manpages.debian.org/trixie/manpages-dev/execveat.2.en.html)

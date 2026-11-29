@@ -276,7 +276,7 @@ curl 'https://read.amazon.com/renderer/render' \
 - 인용된 920페이지 테스트에서 361개의 고유 glyph가 평균 SSIM 0.9527로 100% 매칭되었습니다.<sup>[[1]](#references)</sup>
 - 원본 보고서에 따르면 재구성된 EPUB는 원본과 거의 구별할 수 없습니다.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Amazon Kindle Web Obfuscation을 Reverse Engineering한 이유: 앱이 형편없었기 때문 (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – SVG를 PNG로 렌더링하는 renderer](https://cairosvg.org/)

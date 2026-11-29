@@ -243,7 +243,7 @@ cat /proc/1/cgroup                                         # Compare with PID 1 
 
 중요한 구분은 **cgroup의 존재**는 일반적으로 기본값인 반면, **유용한 resource constraint**는 명시적으로 구성하지 않으면 선택 사항인 경우가 많다는 점입니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Docker container escape 이해하기](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Privileged Container Escape - Control Groups release_agent](http://blog.ajxchapman.com/containers/2020/11/19/privileged-container-escape.html)

@@ -69,7 +69,7 @@ sudo eslogger tcc_modify
 ```
 이는 defenders와 self-assessment를 수행하는 red teamers 모두에게 유용합니다. 대상에 mature한 ES 기반 stack이 있다면, **user-approved Gatekeeper / TCC bypass chains가 예전보다 훨씬 더 잘 탐지될 수 있습니다**. 이러한 보호 기능에 대한 배경 정보는 [Gatekeeper / Quarantine / XProtect](macos-security-protections/macos-gatekeeper.md) 및 [TCC](macos-security-protections/macos-tcc/README.md)를 참조하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 
 - [1] [Objective-See - TCCing is Believing! Apple finally adds TCC events to Endpoint Security!](https://objective-see.org/blog/blog_0x7F.html)

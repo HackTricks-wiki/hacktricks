@@ -75,7 +75,7 @@ disp-untrusted       links and document rendering
 - seed/key를 암호화된 offline backup으로 보관하고, 격리된 환경에서 복원을 테스트합니다.
 - compromise가 의심되면 compartment를 재구축합니다. egress IP를 변경하는 것만으로는 충분하지 않습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Tails — 경고: Tails는 안전하지만 마법은 아닙니다](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — captive portal을 사용하여 network에 로그인하기](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

@@ -129,7 +129,7 @@ Tool을 선택하기 전에 다음을 기록합니다.
 | Bitcoin, PayJoin/CoinJoin, Lightning 및 Monero | [Cryptocurrency Privacy](cryptocurrency-privacy.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments, Zcash, Taler 및 federated e-cash | [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [EFF Surveillance Self-Defense — 보안 계획](https://ssd.eff.org/module/your-security-plan)
 - [2] [미국 법전, 18 USC §1030 — Computer와 관련된 사기 및 관련 활동](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

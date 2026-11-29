@@ -747,7 +747,7 @@ volatility --profile=Win7SP1x86_23418 mbrparser -f file.dmp
 ```
 BIOS 기반 시스템에서 섹터 0의 MBR에는 master boot code와 partition table이 포함되어 있습니다. Microsoft 문서에 따르면 `bootsect /mbr`은 해당 table을 변경하지 않고 code를 업데이트합니다.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Volatility, 나만의 cheatsheet (Part 1): Image Identification](https://andreafortuna.org/2017/06/25/volatility-my-own-cheatsheet-part-1-image-identification/)
 - [2] [Kernel Debugger Block 찾기](https://scudette.blogspot.com/2012/11/finding-kernel-debugger-block.html)

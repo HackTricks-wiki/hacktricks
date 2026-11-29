@@ -101,7 +101,7 @@ OU에서 **Object Auditing**을 활성화하고 다음 Windows 보안 이벤트�
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [BadSuccessor: Active Directory에서 권한 상승을 위해 dMSA 악용 – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – 정상 계정이 악용될 때: 위임된 관리 서비스 계정 악용](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

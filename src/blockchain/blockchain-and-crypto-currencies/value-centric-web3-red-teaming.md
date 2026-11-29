@@ -101,7 +101,7 @@ AADAPT 행위에 직접 매핑되는 시뮬레이션을 설계할 때 다음의 
   2. 모니터링 지연 시간을 테스트하기 위해 이체 속도를 높입니다(몇 분/블록 안에 여러 홉을 거침).
 - **측정**: 텔레메트리 및 상용 체인 분석 데이터를 연관 짓는 데 걸리는 시간, 재구성된 경로의 완전성, 실제 사고에서 동결 지점을 식별할 수 있는 능력, 비정상적인 크로스체인 이동 속도/금액에 대한 경보의 정확도.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [디지털 자산을 위한 AADAPT(TM) 사이버 위협 프레임워크 (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [레드팀 로드맵으로서의 MITRE AADAPT 프레임워크 (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

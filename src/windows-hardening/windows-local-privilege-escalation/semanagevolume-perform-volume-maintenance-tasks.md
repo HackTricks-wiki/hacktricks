@@ -86,7 +86,7 @@ Enterprise CA의 private key를 machine key store에서 읽을 수 있다면, �
 - CA key 경로 외부의 애플리케이션 secrets에는 DPAPI 또는 DPAPI-NG를 사용할 수 있습니다. 이를 통해 데이터 파일을 복사하는 것만으로는 충분하지 않도록, 파일을 사용자, 머신, 그룹 또는 다른 권한이 부여된 principal에 연결해 보호할 수 있습니다. 이는 침해된 principal이 이미 접근할 수 있는 평문을 보호하지는 않습니다.<sup>[[4]](#references)</sup>
 - 업로드, 임시 파일 및 추출 경로는 실행 불가능한 상태로 유지하고 서로 분리합니다 (이 공격 체인 이후 단계에서 자주 함께 적용되는 웹 컨텍스트 방어).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microsoft – 볼륨 유지 관리 작업 수행 (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege로 CA key 읽기 → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

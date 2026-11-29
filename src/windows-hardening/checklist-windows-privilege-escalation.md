@@ -117,7 +117,7 @@
 
 - [ ] 이를 악용할 수 있는지 확인
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Project Zero - UI Access 악용을 통한 관리자 보호 우회](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [MDSec - RegPwn의 종말](https://www.mdsec.co.uk/2026/03/rip-regpwn/)

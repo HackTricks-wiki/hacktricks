@@ -120,7 +120,7 @@ Firmware 에뮬레이션: FIRMADYNE (https://github.com/firmadyne/firmadyne/)는
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : Electron.js 보안 관련 주제를 다루는 목록입니다.
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : BB 프로그램 정보
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
 

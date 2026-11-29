@@ -210,7 +210,7 @@ Ghidra가 모든 항목을 자동으로 다시 작성합니다:
 
 <figure><img src="../../images/image (1166).png" alt="" width="563"><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [libdispatch — `src/queue.c` (queue/thread-pool 구현)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/queue.c)
 - [2] [libdispatch — `src/source.c` (dispatch sources)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/source.c)

@@ -81,7 +81,7 @@ self-hosted model runner, agent builder, ML demo UI, compute cluster, vector dat
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

@@ -498,7 +498,7 @@ Shell binding requested. Check `nc 127.0.0.1 12345`
 
 Loki는 애플리케이션의 JavaScript 파일을 Loki Command & Control JavaScript 파일로 교체하여 Electron 애플리케이션에 백도어를 설치하도록 설계되었습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Electron 퓨즈](https://www.electronjs.org/docs/latest/tutorial/fuses)
 - [2] [서드파티 프레임워크를 통한 macOS 인젝션 - TrustedSec](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks)

@@ -93,7 +93,7 @@ VMProtect 3.x 패킹 분석은 [에뮬레이션 언패킹 및 import 복구](../
 ../generic-hacking/reverse-shells/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [RISC-Y Business: 페이로드 난독화를 위한 RISC-V 가상 머신 구축](https://secret.club/2023/12/24/riscy-business.html)
 - [2] [Fox-IT: EDR 시대의 레드팀 활동 — Malware 가상화를 통한 회피](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)

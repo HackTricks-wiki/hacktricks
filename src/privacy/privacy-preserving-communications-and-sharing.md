@@ -177,7 +177,7 @@ Privacy Pass는 application feature이며, 사용자가 임의의 account에 추
 - [ ] 관련 없는 identity를 연결하지 않고 recovery가 작동합니다.
 - [ ] Logs, history 및 temporary share service에 shutdown/retention rule이 있습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Signal — Phone Number Privacy and Usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
 - [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)

@@ -145,7 +145,7 @@ Matching Identities 필드를 사용하면 실제 도메인과 의심 도메인�
 
 추가 휴리스틱: 특정 **파일 확장자 형태의 TLD**(예: `.zip`, `.mov`)는 경고 시 더욱 의심스럽게 취급하세요. 이러한 TLD는 피싱 유도 문구에서 파일 이름으로 흔히 오인됩니다. 정확도를 높이려면 TLD 신호를 브랜드 키워드 및 NRD age와 함께 사용하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Remy Hax – Windows.com 비트스쿼팅](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [비트 플리핑으로 Microsoft의 windows.com 트래픽 하이재킹하기](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

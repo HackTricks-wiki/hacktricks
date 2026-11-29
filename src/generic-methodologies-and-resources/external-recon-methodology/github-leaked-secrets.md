@@ -378,7 +378,7 @@ AWS SECRET
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [공개 저장소에 secrets를 올리지 않는 방법 (GitHub Blog, 2024년 2월 29일)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – 유출된 자격 증명 찾기, 검증 및 분석](https://github.com/trufflesecurity/trufflehog)

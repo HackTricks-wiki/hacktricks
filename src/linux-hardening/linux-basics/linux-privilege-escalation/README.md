@@ -2378,7 +2378,7 @@ VMware Tools/Aria Operations의 정규식 기반 서비스 탐색 기능은 프�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [0xdf – HTB Planning (Crontab UI 권한 상승, zip -P 자격 증명 재사용)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era: cron에서 실행되는 monitor용 위조 .text_sig payload](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

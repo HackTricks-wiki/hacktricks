@@ -29,7 +29,7 @@ Social-Engineer Toolkit (SET) repository는 SET를 authorized social-engineering
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [GNU Wget 매뉴얼](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Python `http.server` 문서](https://docs.python.org/3/library/http.server.html)

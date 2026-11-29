@@ -900,7 +900,7 @@ Provider가 blob을 인증하므로 비트 수준에서 직접 변조하면 대�
 - 지연 시간과 token 보고를 패딩/정규화하는 방안을 고려하되, 타이밍 방어는 불안정하고 비용이 많이 든다는 점을 이해합니다.
 - Provider는 추론 아티팩트를 계정, 세션, 모델, 요청 및 transcript context에 암호학적으로 결합해 다른 context에서의 재생을 거부해야 합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 - [1] [이제 AI agent의 설정이 payload입니다: 공격자들이 개발자 agent harness를 노리는 방법](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [공격자를 위한 prompt injection 엔지니어링: GitHub Copilot 악용](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Prompt Injection을 통한 GitHub Copilot Remote Code Execution](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

@@ -161,7 +161,7 @@ bignumLimbs[numLimbs - 1] |= 0x80000000;
 - Sage CTF crypto templates: https://github.com/defund/coppersmith
 - 개요 형식의 참고 자료: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Trail of Bits - 다항식을 이용한 "short-sleeve" RSA 키 인수분해](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)

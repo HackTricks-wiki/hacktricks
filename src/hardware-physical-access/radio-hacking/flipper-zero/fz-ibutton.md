@@ -35,7 +35,7 @@ Dallas, Cyfral, Metakom 프로토콜의 키 데이터를 수동으로 입력할 
 
 <figure><img src="../../../images/image (138).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Flipper Zero로 iButton 키 다루기](https://blog.flipperzero.one/taming-ibutton/)
 - [2] [Flipper Zero 문서 - iButton 키 읽기](https://docs.flipper.net/zero/ibutton/read)

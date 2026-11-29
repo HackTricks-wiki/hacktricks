@@ -133,7 +133,7 @@ Firmware 1.0(2024년 9월)은 범용 리모컨 라이브러리를 확장하고 m
 * 기밀 구역 주변에 IR-cut 필터 또는 연속파 탐지기를 설치해 광학 은밀 채널을 차단합니다.
 * 제어 가능한 IR LED를 노출하는 카메라/IoT 기기의 펌웨어 무결성을 모니터링합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Flipper Zero 적외선 블로그 게시물](https://blog.flipperzero.one/infrared/)
 - [2] [EvilScreen 공격: 다중 채널 리모컨 모방을 통한 smart-TV 탈취 (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

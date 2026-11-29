@@ -109,7 +109,7 @@
 7.2.-fine-tuning-to-follow-instructions.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [대규모 언어 모델 구축(처음부터) - Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 

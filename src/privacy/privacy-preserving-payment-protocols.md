@@ -126,7 +126,7 @@ Privacy와 audit는 함께 존재할 수 있습니다.
 - [ ] Required identity, tax, sanctions, source 및 organizational records가 정확하게 유지됩니다.
 - [ ] Recovery와 audit proof를 포함한 소규모 end-to-end test가 성공했습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

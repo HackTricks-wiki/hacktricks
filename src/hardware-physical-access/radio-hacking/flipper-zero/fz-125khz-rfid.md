@@ -45,7 +45,7 @@ Flipper Zero에 태그 데이터를 직접 입력하고 저장한 다음 에뮬�
 
 태그를 읽거나 ID를 직접 입력한 후 Flipper Zero가 저장된 자격 증명을 에뮬레이션할 수 있습니다. 지원되는 쓰기 가능 태그의 경우 저장된 데이터를 호환되는 카드에 쓸 수도 있습니다.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Flipper Zero: RFID 프로토콜 살펴보기](https://blog.flipperzero.one/rfid/)
 

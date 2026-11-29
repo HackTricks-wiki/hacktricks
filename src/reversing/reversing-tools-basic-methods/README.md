@@ -740,7 +740,7 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [https://github.com/0xZ0F/Z0FCourse_ReverseEngineering](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering)
 - [https://github.com/malrev/ABD](https://github.com/malrev/ABD) (바이너리 난독화 해제)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [CoBRA를 사용한 MBA 난독화 간소화](https://blog.trailofbits.com/2026/04/03/simplifying-mba-obfuscation-with-cobra/)
 - [2] [Trail of Bits CoBRA 저장소](https://github.com/trailofbits/CoBRA)

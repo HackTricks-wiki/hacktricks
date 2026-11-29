@@ -48,7 +48,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 - [OPC UA 테스트](../network-services-pentesting/4840-pentesting-opc-ua.md)에서는 산업용 데이터 교환 서비스를 다룹니다.
 - [BACnet 테스트](../network-services-pentesting/47808-udp-bacnet.md)에서는 빌딩 자동화 제어 네트워크를 다룹니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [NIST SP 800-82 Rev. 3 - 운영 기술(OT) 보안 가이드](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Danfoss System-Managers SM800 및 SC255의 인증 우회](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

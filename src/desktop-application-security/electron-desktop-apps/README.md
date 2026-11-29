@@ -591,7 +591,7 @@ npm start
 
 기존 북마크에 사용되던 이전 공개 주소: [Electron 데스크톱 앱](https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-web/electron-desktop-apps/index.html#rce-xss--contextisolation). 전체 페이지 경로는 여기로 리디렉션됩니다. 이전 fragment는 유지 관리되지 않습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Electron 애플리케이션에서의 피싱 및 자격 증명 수집](https://shabarkin.medium.com/unsafe-content-loading-electron-js-76296b6ac028)
 - [2] [Facebook Messenger 데스크톱 앱 임의 파일 읽기](https://medium.com/@renwa/facebook-messenger-desktop-app-arbitrary-file-read-db2374550f6d)

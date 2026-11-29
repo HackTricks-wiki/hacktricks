@@ -255,7 +255,7 @@ Binwalk은 재구성된 바이너리에서 알려진 시그니처를 식별합�
 
 U-Boot는 중단을 비활성화하거나, 제조업체별 키 시퀀스를 요구하거나, 메모리/플래시 명령을 잠글 수 있습니다. 문자를 무작정 전송하지 말고 autoboot 프롬프트와 부팅 로그를 확인하세요. 콘솔을 중단할 수 없다면 부팅 로그를 보관하고 비침습적인 펌웨어 획득 방법을 사용하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microchip PIC32 제품군 참조 설명서 - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
 - [2] [Bus Pirate 문서 - UART 모드 및 전기적 한계](https://docs.buspirate.com/docs/command-reference/#uart)

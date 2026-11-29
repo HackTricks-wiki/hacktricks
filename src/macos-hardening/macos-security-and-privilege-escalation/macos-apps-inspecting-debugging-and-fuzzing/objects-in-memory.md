@@ -253,7 +253,7 @@ console.log('fileExistsAtPath:', this.path, '=>', retval);
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 
 - [1] [Clang/LLVM: Pointer Authentication and the ptrauth.h intrinsics (arm64e ABI)](https://clang.llvm.org/docs/PointerAuthentication.html)

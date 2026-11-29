@@ -195,7 +195,7 @@ container에 이미 의심스러운 mounts, 광범위한 capabilities 또는 sha
 
 Kubernetes의 동작은 operators를 가장 자주 놀라게 하는 부분입니다. 많은 cluster에서 Pod가 이를 요청하거나 kubelet이 `RuntimeDefault`를 기본값으로 사용하도록 구성되지 않는 한 seccomp가 여전히 적용되지 않습니다.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Linux kernel documentation: Seccomp BPF (SECure COMPuting with filters)](https://docs.kernel.org/userspace-api/seccomp_filter.html)
 - [2] [Docker Docs: Seccomp security profiles for Docker](https://docs.docker.com/engine/security/seccomp/)

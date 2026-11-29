@@ -81,7 +81,7 @@ WebSocket tradecraft 및 도구도 참고하세요:
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [로맨스의 어두운 면: SarangTrap 갈취 캠페인](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)

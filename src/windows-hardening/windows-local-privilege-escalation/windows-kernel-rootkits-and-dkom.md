@@ -87,7 +87,7 @@ Rootkit은 문서화된 콜백 프레임워크에 DKOM 및 hook을 결합할 수
 4. 주소가 일반적으로 열거된 드라이버에 속하지 않는 객체/레지스트리/프로세스/이미지 콜백, minifilter 인스턴스 및 hook.
 5. 목록 기반 및 scan 기반 프로세스, 모듈, 콜백, 네트워크 인벤토리 간의 차이.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Kaspersky Securelist - HoneyMyte, 서명된 Windows 커널 rootkit으로 CoolClient 강화](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [LocalStranger README](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

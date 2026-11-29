@@ -296,7 +296,7 @@ authentication-credentials-uac-and-efs/uac-user-account-control.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [AppLocker 및 PowerShell 제한 언어 모드 우회하기](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode)
 - [2] [방법 ~ EFS 파일 복호화](https://github.com/gentilkiwi/mimikatz/wiki/howto-~-decrypt-EFS-files)

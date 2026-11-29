@@ -748,7 +748,7 @@ bug hunter가 찾는 **취약점의 대부분은** **웹 애플리케이션**에
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Jason Haddix – Bug Hunter's Methodology v4.0: Recon 에디션](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

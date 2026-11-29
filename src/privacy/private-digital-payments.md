@@ -108,7 +108,7 @@ Crypto-specific choice는 [Cryptocurrency Privacy](cryptocurrency-privacy.md)를
 - [ ] Threshold avoidance, prohibited counterparty, mule, stolen credential 또는 third-party identity가 포함되지 않았습니다.
 - [ ] Required receipt, approval, tax record 및 recovery information을 encrypted access-controlled 방식으로 보관했습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [US CFPB — Consumer Payment 및 기타 Personal Financial Data의 수집, 사용 및 Monetization에 관한 정보 요청](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [European Central Bank — Euro area 소비자의 payment attitude에 관한 연구(SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

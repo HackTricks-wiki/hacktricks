@@ -125,7 +125,7 @@ IP 지리적 위치, 데이터 센터, ASN, proxy/VPN 및 관련 보강 정보�
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/)는 온라인 subdomain 검색 인터페이스를 제공합니다.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)

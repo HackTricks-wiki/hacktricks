@@ -318,7 +318,7 @@ OpenBSD에서 S/Key가 설정된 경우 `/etc/skey`의 소유자는 `root:auth`�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [GUI 세션 없이 pkexec/pkttyagent 인증 (NixOS issue #18012)](https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903)
 - [2] [SystemGroups - Debian Wiki](https://wiki.debian.org/SystemGroups)

@@ -106,7 +106,7 @@ load/loadstring/loadfile에 접근할 수 있지만 io/os가 제한된 경우, �
 - Client side: 최소한의 _ENV로 Lua를 실행하고, bytecode loading을 금지하며, strict bytecode verifier 또는 signature checks를 다시 도입하고, client process에서 process creation을 차단합니다.
 - Telemetry: script load 직후 gameclient → child process creation이 발생하면 alert를 생성하고, 이를 UI/chat/script event와 correlate합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [This House is Haunted: AION client(housing Lua VM)의 10년 된 RCE](https://appsec.space/posts/aion-housing-exploit/)
 - [2] [Bytecode Breakdown: Factorio의 Lua Security Flaws 분석](https://memorycorruption.net/posts/rce-lua-factorio/)

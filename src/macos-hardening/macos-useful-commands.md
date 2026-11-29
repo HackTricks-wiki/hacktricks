@@ -179,7 +179,7 @@ launchctl print gui/<user's UID>/com.company.launchagent.label
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [2025년, Infostealer의 해](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Apple sw_vers 매뉴얼](https://keith.github.io/xcode-man-pages/sw_vers.1.html)

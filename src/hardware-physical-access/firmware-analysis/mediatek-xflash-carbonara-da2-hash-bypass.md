@@ -50,7 +50,7 @@ MediaTek은 Carbonara를 patch했지만, 새로운 vulnerability인 **heapb8**�
 - DA2 address/size가 검증되지 않고 DA1이 expected hash를 writable 상태로 유지하는 device는 vulnerable합니다. 이후 Preloader/DA가 address bounds를 적용하거나 hash를 immutable 상태로 유지하면 Carbonara가 mitigation됩니다.
 - DAA를 활성화하고 DA1/Preloader가 BOOT_TO parameters(bounds + DA2 authenticity)를 검증하도록 하면 이 primitive가 차단됩니다. hash patch만 차단하고 load를 제한하지 않으면 arbitrary write risk가 여전히 남습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Carbonara: MediaTek에서 누구도 제공하지 않은 exploit](https://shomy.is-a.dev/blog/article/serving-carbonara)
 - [2] [Carbonara exploit documentation](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)

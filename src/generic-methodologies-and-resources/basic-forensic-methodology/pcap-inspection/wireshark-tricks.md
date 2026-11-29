@@ -224,7 +224,7 @@ f.write(all_bytes)
 f.close()
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Wireshark TLS 위키](https://wiki.wireshark.org/TLS)
 - [2] [Wireshark에서 HTTP/3 트래픽 복호화 및 파싱](https://blog.elmo.sg/posts/parsing-decrypted-quic-traffic-in-wireshark/)

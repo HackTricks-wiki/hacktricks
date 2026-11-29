@@ -660,7 +660,7 @@ Client-side test만으로 investigator 또는 defender가 감시 중인지 증�
 7. 통제하는 모든 component의 log를 비교한다.
 8. 남은 timing, provider, endpoint 및 physical link를 기록한다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [EFF — 자신에게 적합한 VPN 선택](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

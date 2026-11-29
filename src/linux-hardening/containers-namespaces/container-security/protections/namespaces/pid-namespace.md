@@ -212,7 +212,7 @@ host PID 공유가 활성화된 컨테이너를 발견했다면, 이를 단순�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [runc 보안 권고: 마운트 경쟁 조건으로 인한 "masked path" 악용을 통한 컨테이너 탈출 (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [도구 릴리스 – insject: Linux Namespace Injector](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

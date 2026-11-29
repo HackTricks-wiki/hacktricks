@@ -16,7 +16,7 @@ Radio 보안 테스트는 기기가 무선 신호를 송신하고 수신하며 �
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Great Scott Gadgets - HackRF를 이용한 소프트웨어 정의 라디오](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

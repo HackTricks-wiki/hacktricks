@@ -125,7 +125,7 @@ Agent card 필드와 task 결과도 호출하는 agent가 신뢰할 수 없는 �
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [A2A 프로토콜 사양](https://a2a-protocol.org/latest/specification/)
 - [2] [Google Developers Blog — Agent2Agent Protocol (A2A) 발표](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

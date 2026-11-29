@@ -168,7 +168,7 @@ Android 또는 iPhone에서 [**Beaki를 무료로 다운로드하세요**](https
 
 ![HackTricks Github 통계](https://repobeats.axiom.co/api/embed/68f8746802bcf1c8462e889e6e9302d4384f164b.svg)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [STM Cyber](https://www.stmcyber.com/)
 - [2] [Intigriti](https://www.intigriti.com/)

@@ -141,7 +141,7 @@ certipy req -ca CORP-DC-CA -on-behalf-of 'CORP/victim' -pfx agent.pfx -renew -ou
 도메인 컨트롤러가 **Full Enforcement** 상태라면, 갱신된 leaf certificate가 `altSecurityIdentities`를 건드리지 않고도 계속 강력하게 매핑되도록 `-sid <victim SID>`를 추가하거나 SID security extension이 계속 포함되는 template을 사용하세요. CA admin 권한이 있는 공격자는 자신에게 cert를 발급하기 전에 `policy\RenewalValidityPeriodUnits`를 조정해 갱신되는 cert의 유효 기간을 늘릴 수도 있습니다.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microsoft KB5014754 – Windows 도메인 컨트롤러의 인증서 기반 인증 변경 사항(적용 일정 및 강력한 매핑)](https://support.microsoft.com/en-au/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [2] [Certipy – 명령 참조 및 forge/auth 사용법](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference)

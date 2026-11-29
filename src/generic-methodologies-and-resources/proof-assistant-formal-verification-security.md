@@ -60,7 +60,7 @@ rg -n 'native_decide|decide\s+\+native|bv_decide|sorry|axiom' .
 
 `lean4checker`는 유용한 심층 방어 수단이지만, `.olean` 파일의 구조적 정확성을 신뢰하며 신뢰할 수 없는 Lean meta-code를 실행하는 행위 자체가 검증 환경을 손상할 수 있습니다. 위험도가 높은 증명의 경우 comparator는 증명을 sandbox 외부로 내보내고, 신뢰할 수 있는 challenge와 명제를 대조하며, 독립적으로 구현된 checker를 통해 증명을 재검증할 수 있습니다. 구현의 다양성은 하나의 compiler, runtime 또는 kernel 결함이 어디서나 동일한 거짓 결과를 검증할 가능성을 줄입니다.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [`String.Pos.Raw.extract` 모델/runtime 불일치와 use-after-free - Lean 이슈 #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [`String.Pos.Raw.extract` 모델/runtime 불일치 수정 - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)

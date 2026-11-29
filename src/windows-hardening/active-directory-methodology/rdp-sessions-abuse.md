@@ -162,7 +162,7 @@ schtasks /run /S <HOST> /TN "Updater"
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [SensePost - 플랫 네트워크에서 계층화 모델을 통한 잠긴 도메인까지](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – `mstsc` shadow-session 옵션](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

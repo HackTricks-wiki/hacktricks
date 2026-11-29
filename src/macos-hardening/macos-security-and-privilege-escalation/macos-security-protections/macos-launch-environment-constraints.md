@@ -185,7 +185,7 @@ Launch constraints(공식 명칭은 **lightweight code requirements**, *LWCR*)�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Objective by the Sea #OBTS v6.0 2일 차 (라이브 스트리밍)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253: macOS에서 Launch Constraints 우회하기 (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

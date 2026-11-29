@@ -94,7 +94,7 @@ Linux에서는 호스트의 상위 PID namespace가 container의 하위 PID name
 
 호스트의 credentials, capabilities 및 LSM/ptrace 정책이 허용하는 경우, 적절한 권한을 가진 호스트 조사자는 **프로세스 메모리를 덤프**하고 [**다음 예제와 같이**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory) **credentials**를 검색할 수 있습니다.<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Docker container diff](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

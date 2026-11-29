@@ -40,7 +40,7 @@ PoC는 내부 Objective-C runtime 동작에 의존하며 모든 Mach-O 형식 �
 
 reflective 방식으로 로드된 이미지는 저자의 테스트에서 `dyld_all_image_infos`에 나타나지 않습니다. 대신 이름 없는 실행 가능 매핑이 `vmmap`에서 이름 없는 `dylib` 영역으로 표시될 수 있으며, 샘플링된 프레임은 `<unknown binary>`로 표시될 수 있습니다. 이는 검사 단서일 뿐, 해당 loader에 대한 신뢰할 수 있는 귀속 근거는 아니며, 다른 프로세스의 task 정보에 접근하려면 entitlement가 필요합니다. 프로세스 접근 제한은 [macOS memory dumping](../macos-files-folders-and-binaries/macos-memory-dumping.md)을 참조하세요.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [macOS에서의 LLVM JIT, Objective-C 및 Swift: 지식 정리](https://stanislaw.github.io/2018-09-03-llvm-jit-objc-and-swift-knowledge-dump.html)
 - [2] [macOS에서 Reflective Code Loading 복원하기 (1부)](https://objective-see.org/blog/blog_0x7C.html)

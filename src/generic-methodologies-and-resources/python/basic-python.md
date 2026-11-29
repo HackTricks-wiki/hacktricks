@@ -506,7 +506,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 - `pickle.loads()`는 **안전하지 않습니다**. 공격자가 제어하는 바이트를 역직렬화하지 마세요.
 - 더 심층적인 offensive 기법은 [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md), [Python deserializations](../../pentesting-web/deserialization/README.md)를 확인하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Python tarfile 문서](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – tarfile.extractall()용 필터](https://peps.python.org/pep-0706/)

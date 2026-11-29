@@ -118,7 +118,7 @@ done
 
 Masked paths는 대개 기본적으로 설정되어 있습니다. 주요 운영 문제는 runtime에 설정이 없는 것이 아니라, 의도적으로 unmask하거나 보호를 무력화하는 host bind mounts를 사용하는 것입니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Open Container Initiative - Linux 컨테이너 설정: Masked Paths](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#masked-paths)
 - [2] [Podman 문서 - `podman run` 보안 옵션](https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option)

@@ -287,7 +287,7 @@ iPad keyboard 또는 USB keyboard adaptor가 있어야 합니다. 여기에는 �
 | ⌘.                         | 현재 탭 로딩 중지 |
 | ⌘⌥F (Command-Option/Alt-F) | mailbox에서 검색       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Breaking Out of Citrix and other Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
 - [2] [Give me a browser, I'll give you a shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)

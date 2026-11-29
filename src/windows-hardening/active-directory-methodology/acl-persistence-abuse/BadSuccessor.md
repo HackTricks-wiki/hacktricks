@@ -108,7 +108,7 @@ dMSA가 있다는 이유만으로 Windows Server 2025 도메인이 취약하다�
 - [SharpSuccessor](https://github.com/logangoins/SharpSuccessor)
 - [NetExec `badsuccessor` module](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/badsuccessor.py)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [HTB: Eighteen - BadSuccessor dMSA 악용으로 Domain Admin 권한 획득 (0xdf)](https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html)
 - [2] [Akamai - BadSuccessor: Active Directory에서 권한 상승을 위해 dMSA 악용하기](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)

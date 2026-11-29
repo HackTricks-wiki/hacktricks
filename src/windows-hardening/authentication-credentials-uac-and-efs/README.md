@@ -309,7 +309,7 @@ SSPI는 통신하는 두 컴퓨터에 적합한 인증 프로토콜을 선택하
 uac-user-account-control.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [gMSA를 위한 릴레이 – cube0x0 (Internet Archive)](https://web.archive.org/web/20200724233424/https://cube0x0.github.io/Relaying-for-gMSA/)
 - [2] [GMSAPasswordReader](https://github.com/rvazarkar/GMSAPasswordReader)

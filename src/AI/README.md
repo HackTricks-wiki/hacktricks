@@ -162,7 +162,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [OWASP 머신러닝 보안 Top 10](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google — Secure AI Framework (SAIF)](https://saif.google/)

@@ -14,7 +14,7 @@ CVE-2025-6019는 `udisks2`를 통해 사용되는 `libblockdev`의 권한 상승
 
 수동 검토 시 UDisks 서비스 메타데이터, `org.freedesktop.udisks2.modify-device` 정책, `xfs_growfs`, 설치된 `libbd_fs2` 패키지를 확인합니다. SUSE는 openSUSE Leap 15.6에서 `libbd_fs2` 버전 `2.26-150400.3.5.1`을 수정된 버전으로 명시합니다. 정확한 수정 릴리스는 제품에 따라 다릅니다. 정책과 패키지가 존재한다는 사실만으로 호출자가 장치를 마운트하거나 크기를 조정할 수 있다는 증거가 되지는 않습니다. 열거 중에는 마운트를 변경하거나 D-Bus 메서드를 호출하지 마세요.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [SUSE CVE-2025-6018 권고문](https://www.suse.com/security/cve/CVE-2025-6018.html)
 - [2] [SUSE pam-config 보안 업데이트](https://www.suse.com/support/update/announcement/2025/suse-su-202502082-1)

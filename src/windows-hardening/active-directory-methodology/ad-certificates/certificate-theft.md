@@ -107,7 +107,7 @@ tgt::pac /caname:generic-DC-CA /subject:genericUser /castore:current_user /domai
 
 이 설명은 PKINIT를 통한 NTLM credential theft에 관련된 프로세스와 도구를 정리한 것으로, PKINIT를 사용하여 획득한 TGT를 통해 NTLM hash를 가져오는 과정과 이를 지원하는 utility에 중점을 둡니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Certified Pre-Owned: Abusing Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
 

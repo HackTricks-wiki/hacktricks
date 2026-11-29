@@ -65,7 +65,7 @@
 * **선물:** 손익은 만기 시점의 시장 가격과 계약에서 합의한 가격의 차이에 따라 결정됩니다.
 * **옵션:** 시장 가격이 행사가를 넘어 유리하게 움직인 폭이 지급한 프리미엄보다 클 때 매수자는 이익을 얻습니다. 옵션이 행사되지 않으면 매도자는 프리미엄을 보유해 이익을 얻습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [CFTC - 선물 시장의 경제적 목적](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - 선물 시장 기초](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

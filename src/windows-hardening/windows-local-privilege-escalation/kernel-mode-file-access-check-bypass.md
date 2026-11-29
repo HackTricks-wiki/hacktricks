@@ -105,7 +105,7 @@ Microsoft의 2025년 12월 업데이트로 시연된 체인이 수정되었습�
 - 사용자가 구동하는 작업에는 `File*BypassAccessCheck` 클래스를 사용하지 마세요. 내부 코드에서 꼭 필요한 경우, 사용자가 제어하는 액세스 플래그와 독립적인 권한 결정으로 해당 경로를 제한하세요.
 - 영향을 받는 시스템에 패치를 적용하세요. Virtual Machine Platform이 `storvsp.sys`를 로드할 때 취약점이 발생할 수 있습니다.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

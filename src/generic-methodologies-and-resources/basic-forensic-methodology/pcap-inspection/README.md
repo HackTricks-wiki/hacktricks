@@ -212,7 +212,7 @@ wifi-pcap-analysis.md
 usb-keystrokes.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Wireshark User's Guide: 캡처 파일 열기](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - 온라인 pcap / pcapng 복구 서비스](https://f00l.de/hacking/pcapfix.php)

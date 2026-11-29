@@ -301,7 +301,7 @@ PNG/BMP/GIF/WebP/WAV를 지원합니다.
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Flagvent 2025 (중급) — 분홍색, 산타의 위시리스트, 크리스마스 메타데이터, 캡처된 노이즈](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [HackVent 2024 풀이 — 뒤틀린 색상](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)

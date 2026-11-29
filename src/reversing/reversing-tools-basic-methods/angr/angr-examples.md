@@ -871,7 +871,7 @@ if __name__ == '__main__':
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [jakespringer/angr_ctf - GitHub 저장소](https://github.com/jakespringer/angr_ctf)
 - [2] [angr scanf 형식 파서 소스](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)

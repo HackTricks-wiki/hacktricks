@@ -145,7 +145,7 @@ ACE는 ACL을 구성하는 개별 규칙입니다. ACE는 사용자나 그룹을
 | 30          | Generic Write                      | 파일에 쓰는 데 필요한 모든 권한   |
 | 31          | Generic Read                       | 파일을 읽는 데 필요한 모든 권한       |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [시스템이 ACL을 사용하는 방식 - NTFS.com](https://www.ntfs.com/ntfs-permissions-acl-use.htm)
 - [2] [ACL, DACL, SACL 및 ACE - secureidentity.se](https://secureidentity.se/acl-dacl-sacl-and-the-ace/)

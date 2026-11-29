@@ -112,7 +112,7 @@ kextstat 2>/dev/null | grep -v com.apple
 csrutil status                    # Check SIP state
 spctl --status                    # Confirm Gatekeeper state
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Joseph Ravichandran - TRAVERTINE: CVE-2025-24118](https://jprx.io/cve-2025-24118/)
 - [2] [Microsoft Security Blog - CVE-2024-44243 분석: kernel extensions를 통한 macOS System Integrity Protection 우회](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)

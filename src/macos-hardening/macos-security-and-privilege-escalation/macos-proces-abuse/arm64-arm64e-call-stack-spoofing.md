@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 그 결과는 stack 기반 탐지에서 중요한 trust-boundary 실패를 초래합니다. 체인에 매핑되어 심볼을 확인할 수 있는 Apple 프레임워크 PC만 포함되어 있어도 실제 control flow를 나타내지 않을 수 있습니다. 따라서 unwind 출력은 실행 추적으로 간주하지 말고, 스레드의 executable-memory 출처와 민감한 API 주변의 실제 전이를 보여 주는 독립적인 증거로 교차 검증해야 합니다.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [MDSec - Apple Silicon의 ARM64 stack 내부 구조와 난독화](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Mach-O compact unwind 인코딩 정의](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

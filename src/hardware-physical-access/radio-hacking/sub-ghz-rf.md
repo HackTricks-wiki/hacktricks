@@ -79,7 +79,7 @@ Rolling code 시스템에서는 리모컨과 차고문 개폐기가 **공유 알
 
 차량에 설치된 애프터마켓 rolling code 시스템을 대상으로 테스트했을 때, **같은 코드를 두 번 전송하자** 즉시 **경보와 이모빌라이저가 작동**해 독특한 **서비스 거부** 기회가 생겼습니다. 아이러니하게도 경보와 이모빌라이저를 **해제하는 방법은** 리모컨을 **누르는 것**이어서 공격자가 **DoS 공격을 지속적으로 수행**할 수 있었습니다. 또는 이 공격을 **앞선 공격과 조합해 코드를 더 많이 확보**할 수도 있습니다. 피해자는 공격을 가능한 한 빨리 멈추고 싶어 할 테니까요.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Flipper Zero 문서 - 지역별 Sub-GHz 주파수](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Rolling Code 시스템 우회 - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

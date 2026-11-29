@@ -451,7 +451,7 @@ Fuzz target을 repo에 추가하고 pipeline에서 실행하세요.
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [RustSec 보안 권고 데이터베이스](https://rustsec.org)
 - [2] [Cargo-vet: "Rust 의존성 감사하기"](https://mozilla.github.io/cargo-vet/)

@@ -145,7 +145,7 @@ Privacy technology는 정당한 안전 및 상업적 용도로 사용됩니다. 
 
 이는 **exercise participant에 대한 blindness**를 만드는 것이지, law, provider 또는 governance에 대한 blindness를 만드는 것이 아닙니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [US DOJ — Cryptocurrency Enforcement Framework (peel-chain example and DPRK investigations)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — ChipMixer takedown](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

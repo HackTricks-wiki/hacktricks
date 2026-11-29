@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 로컬 전용이거나, 더 높은 권한의 사용자로 실행되거나, 관리자/디버그 기능을 노출하거나, loopback/container-network 클라이언트를 신뢰하는 서비스를 우선적으로 살펴보세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [ss(8) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man8/ip.8.html)

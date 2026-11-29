@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior`에 대한 변경 사항을 감사하세요. 키의 SACL이 **Set Value** 작업을 감사하도록 구성된 경우 보안 이벤트 4657에 레지스트리 값 수정이 기록됩니다.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microsoft: Directory Services Restore Mode 관리자 암호 재설정](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity: 교묘한 Active Directory Persistence #11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

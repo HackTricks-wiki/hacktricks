@@ -236,7 +236,7 @@ file-data-carving-recovery-tools.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [GUID 파티션 테이블 - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [삭제된 파일의 증거를 찾기 위해 NTFS $I30(디렉터리) 항목을 검사하는 방법](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

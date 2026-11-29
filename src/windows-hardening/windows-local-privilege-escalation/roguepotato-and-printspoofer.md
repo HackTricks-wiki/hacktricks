@@ -233,7 +233,7 @@ DeadPotato.exe -sharphound
 
 추가 바이너리가 포함되어 있어 AV/EDR 탐지 경고가 더 많이 발생할 수 있습니다. 은밀성이 중요하다면 더 가벼운 GodPotato/SigmaPotato를 사용하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [PrintSpoofer – Windows 10 및 Server 2019에서 가장 권한 악용하기](https://itm4n.github.io/printspoofer-abusing-impersonate-privileges/)
 - [2] [itm4n/PrintSpoofer](https://github.com/itm4n/PrintSpoofer)

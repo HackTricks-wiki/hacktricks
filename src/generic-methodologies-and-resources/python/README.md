@@ -14,6 +14,6 @@
 - [**Python 가상 환경(`venv`) 및 wheel 빌드**](basic-python.md#virtual-environments-and-wheel-builds-venv)
 - [**선택 입력 MD5 접미사 및 숫자 0 해시 검색**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 {{#include ../../banners/hacktricks-training.md}}

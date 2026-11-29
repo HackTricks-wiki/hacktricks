@@ -186,7 +186,7 @@ exfil        => a/b/escape/<path-from-parent>  (hardlink)
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Trend Micro ZDI-25-949 – 7-Zip 심볼릭 링크 ZIP 경로 순회 (CVE-2025-11001)](https://www.zerodayinitiative.com/advisories/ZDI-25-949/)
 - [2] [JFrog Research – mholt/archiver Zip-Slip (CVE-2025-3445)](https://research.jfrog.com/vulnerabilities/archiver-zip-slip/)

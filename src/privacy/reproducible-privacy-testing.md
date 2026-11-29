@@ -228,7 +228,7 @@ Pass/fail:
 Remediation + retest ID:
 Evidence retention/deletion date:
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Tor Project — 연결 확인](https://check.torproject.org/)
 - [2] [WireGuard — 라우팅 및 네트워크 네임스페이스](https://www.wireguard.com/netns/)

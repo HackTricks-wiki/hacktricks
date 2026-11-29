@@ -99,7 +99,7 @@ Flipper Zero의 지원 공급업체 목록을 확인하세요.<sup>[[5]](#refere
 > [!TIP]
 > 저장된 주파수의 dBm 확인
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Sub-GHz - Flipper Zero 사용자 문서](https://docs.flipperzero.one/sub-ghz)
 - [2] [Texas Instruments CC1101 데이터시트](https://www.ti.com/lit/ds/symlink/cc1101.pdf)

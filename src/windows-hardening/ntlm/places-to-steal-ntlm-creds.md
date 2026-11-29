@@ -232,7 +232,7 @@ README.md
 {{#endref}}
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 - [1] [HTB: Breach – 쓰기 가능한 공유 폴더 유인 + Responder 캡처 → NetNTLMv2 crack → svc_mssql Kerberoast](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [HTB Fluffy – ZIP .library‑ms 인증 leak (CVE‑2025‑24071/24055) → GenericWrite → AD CS ESC16으로 DA 획득 (0xdf)](https://0xdf.gitlab.io/2025/09/20/htb-fluffy.html)
 - [3] [HTB: Media — WMP NTLM leak → 웹 루트에 NTFS junction 생성해 RCE → FullPowers + GodPotato로 SYSTEM 획득](https://0xdf.gitlab.io/2025/09/04/htb-media.html)

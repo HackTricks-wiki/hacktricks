@@ -103,7 +103,7 @@ rule Suspicious_PDF_AutoExec {
 4. **드물게 사용하는 기능 차단** – Reader의 엔터프라이즈 “Enhanced Security” 설정으로 JavaScript, 멀티미디어, 3D 렌더링을 비활성화할 수 있습니다.
 5. **사용자 교육** – 소셜 엔지니어링(송장 및 이력서 미끼)은 여전히 초기 침투 경로입니다. 의심스러운 첨부 파일을 IR 담당자에게 전달하도록 직원들을 교육하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [포렌식 CTF 현장 가이드](https://trailofbits.github.io/ctf/forensics/)
 - [2] [MalDoc in PDF – PDF 파일에 악성 Word 파일을 삽입해 탐지 우회](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html)

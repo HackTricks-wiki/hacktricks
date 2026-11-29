@@ -731,7 +731,7 @@ EOF
 - 공개 skill marketplace는 단순한 문서 재사용이 아니라 **신뢰할 수 없는 코드 실행**과 **prompt injection**의 원천이라고 가정합니다.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Model Context Protocol – 소개](https://modelcontextprotocol.io/introduction)
 - [2] [MCP 보안 공지: Tool Poisoning 공격](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

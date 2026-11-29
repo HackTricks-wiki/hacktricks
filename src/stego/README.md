@@ -58,7 +58,7 @@ documents/README.md
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [NIST CSRC 용어집 - Steganography](https://csrc.nist.gov/glossary/term/steganography)
 

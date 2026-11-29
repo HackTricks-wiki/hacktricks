@@ -40,7 +40,7 @@ KYC 또는 liveness integration을 검토할 때 다음 사항을 확인합니�
 - 사전에 기록하여 generation pipeline에 입력할 수 있는 **stable 또는 predictable challenge**를 사용하는지 여부
 - **`getUserMedia` monkeypatching**, virtual camera, 일관되지 않은 browser hardware telemetry 또는 누락된 device attestation을 탐지하는지 여부<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Synacktiv - 생성형 video model을 사용한 KYC: 연령 확인 우회](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

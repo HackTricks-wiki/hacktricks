@@ -142,7 +142,7 @@ Copyright © 별도로 명시하지 않는 한 모든 권리 보유.
 >
 > 이 책을 사용함으로써 사용자는 이 책 또는 여기에 포함된 정보를 사용하여 발생할 수 있는 모든 손해, 손실 또는 피해에 대해 저자와 출판사에게 어떠한 책임도 묻지 않는 데 동의합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [HackTricks-wiki/hacktricks — GitHub 저장소](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — GitHub 저장소](https://github.com/HackTricks-wiki/hacktricks-cloud)

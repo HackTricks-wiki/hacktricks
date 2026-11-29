@@ -211,7 +211,7 @@ authselect apply-changes
 2025년에 공개된 **Plague** Linux 백도어 관련 보고에서는 같은 핵심 아이디어를 한층 발전시킨 사례가 확인되었습니다. 악성 PAM 구성 요소에 **고정 우회 암호**를 포함하고, 로그인 후 세션 흔적을 줄이기 위해 SSH 관련 환경 변수와 셸 기록(`HISTFILE=/dev/null`)을 정리합니다.<sup>[[3]](#references)</sup> 백도어 로직은 PAM에 존재하는 반면, 은폐 흔적은 인증에 성공한 **후에만** 나타날 수 있으므로 유용한 헌팅 패턴입니다.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [pam.conf(5) / pam.d(5) - Linux-PAM 매뉴얼](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [은밀한 작전자의 플레이북: 글로벌 통신 네트워크 침투 - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

@@ -383,7 +383,7 @@ sc.exe \\dc01 qc <service>
 
 서비스 ACL에서 이 그룹에 변경/시작 권한이 부여된 경우, 서비스를 임의의 명령을 가리키도록 설정하고 `LocalSystem`으로 시작한 다음 원래 `binPath`를 복원하세요. 서비스 제어가 제한되어 있다면 위의 `Backup Operators` 기법으로 전환해 `NTDS.dit`를 복사하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [ired.team – 권한 있는 계정 및 토큰 권한](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – 권한 상승을 위한 SeLoadDriverPrivilege 악용](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

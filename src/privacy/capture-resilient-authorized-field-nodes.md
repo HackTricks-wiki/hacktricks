@@ -237,7 +237,7 @@ NIST의 최신 incident-response guidance는 preparation, detection, response �
 6. venue NAC/DHCP reservation, broker route, DNS, cloud role, alert rule 및 temporary contact를 제거한다.
 7. 관찰된 detection, 누락된 telemetry, quarantine까지 걸린 시간 및 capture가 노출한 모든 artifact를 문서화한다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)

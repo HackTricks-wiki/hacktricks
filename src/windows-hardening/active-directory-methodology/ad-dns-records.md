@@ -119,7 +119,7 @@ nc 10.10.11.78 4222 | head -1 | nc -lnvp 4222
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [ADIDNS 재방문 - WPAD, GQBL 및 그 외](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [DHCP DNS 동적 업데이트 악용을 통한 DNS 레코드 스푸핑](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

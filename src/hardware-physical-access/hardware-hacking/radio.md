@@ -201,7 +201,7 @@ IQ에는 주파수를 식별하는 필드가 없습니다(중심과의 거리는
 
 신호가 주파수 변조된 것을 확인하고 **심볼 레이트**를 구한 뒤에는 **AM 예제에서 사용한 것과 같은 방법**으로 비트를 구할 수 있습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [SigDigger - GNU/Linux 및 macOS용 무료 디지털 신호 분석기](https://github.com/BatchDrake/SigDigger)
 

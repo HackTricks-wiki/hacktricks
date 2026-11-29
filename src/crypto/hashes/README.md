@@ -190,7 +190,7 @@ The Python API와 이에 상응하는 Go 및 Rust 구현을 참고할 수 있지
 
 복구한 secret을 다른 계정에 사용하려면, 노출된 해시가 **동일한** secret과 변환 방식으로 생성되었다는 증거와 별도의 자격 증명 또는 로그인 경로도 필요합니다. root 권한으로 실행되는 해싱 헬퍼는 낮은 권한의 사용자가 유효 정책에 따라 이를 호출할 수 있을 때만 오라클로 검토해야 합니다. 수동적인 호스트 열거를 위해 헬퍼를 호출하거나 선택한 비밀번호를 제출할 필요는 없습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [SkullSecurity - 해시 길이 확장 공격에 대해 알아야 할 모든 것](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - 키드 해시 메시지 인증 코드](https://csrc.nist.gov/pubs/fips/198-1/final)

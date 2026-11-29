@@ -107,7 +107,7 @@ codesign --entitlements entitlements.plist -s "YourIdentity" SandboxedShellApp.a
 # Remove the signature if it is no longer needed.
 codesign --remove-signature SandboxedShellApp.app
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Apple Code Signing Guide: Sandboxing을 위한 Entitlements 수동 추가](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html#//apple_ref/doc/uid/TP40005929-CH4-SW31)
 - [2] [Apple: `com.apple.security.files.downloads.read-write` entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.files.downloads.read-write)

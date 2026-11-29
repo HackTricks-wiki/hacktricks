@@ -175,7 +175,7 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
 
 이는 로컬 파일이 읽기 전용이지만 Logstash가 이미 원격에서 pipeline을 가져오도록 등록되어 있을 때 특히 유용합니다.<sup>[[2]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Elastic Docs: Config 파일 다시 불러오기](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
 - [2] [Elastic Docs: 중앙 집중식 Pipeline 관리 구성하기](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)

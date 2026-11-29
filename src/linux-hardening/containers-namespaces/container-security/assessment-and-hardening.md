@@ -155,7 +155,7 @@ find / -maxdepth 3 \( -name docker.sock -o -name containerd.sock -o -name crio.s
 - 의심스러운 mount와 runtime socket은 흔히 커널 exploit보다 더 빠르게 영향을 줄 수 있는 경로를 제공합니다.
 - 취약한 runtime 설정과 취약한 리소스 제한이 함께 나타나면, 대개 단일한 실수라기보다 전반적으로 permissive한 컨테이너 환경임을 의미합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker Security Advisory: Multiple Vulnerabilities in runc, BuildKit, and Moby](https://docs.docker.com/security/security-announcements/)

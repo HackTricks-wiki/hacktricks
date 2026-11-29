@@ -40,7 +40,7 @@ export function deactivate() {}
 
 drop share에 쓰기 권한이 있는 공격자는 테스트한 패키지를 업로드하고 이를 사용하는 작업이 실행될 때까지 기다릴 수 있습니다. Checkpoint 예제에서는 복구된 계정의 share 접근 권한으로 쓰기 권한을 얻었습니다. 처음 사용한 낮은 권한의 계정은 share를 읽기만 할 수 있었습니다. 이 두 가지 전제 조건을 구분해야 합니다. **Visual Studio** 확장 프로그램의 경우, 이 VS Code 워크플로가 아니라 별도의 [Visual Studio VSIX extension abuse](visual-studio-vsix-extension-abuse.md) 챕터를 참고하세요.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [0xdf - HTB: 체크포인트](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - 활성화 이벤트](https://code.visualstudio.com/api/references/activation-events)

@@ -1084,7 +1084,7 @@ ldap-signing-and-channel-binding.md
   - **Ticket 가장**: ticket 생성에 **aes** 키를 사용하면 NTLM으로 다운그레이드하지 않아 탐지를 피하는 데 도움이 됩니다.
   - **DCSync 공격**: ATA 탐지를 피하려면 Domain Controller가 아닌 곳에서 실행하는 것이 좋습니다. Domain Controller에서 직접 실행하면 경보가 발생합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Domain Trust 공격 가이드](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Active Directory에서 deception을 위한 trust 위조](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

@@ -174,7 +174,7 @@ Pro에서는 custom domain과 persistent tunnel을 요청할 수 있습니다.<s
 
 공격자들은 Cloudflare의 인증이 필요 없는 `trycloudflare.com` endpoint를 포함해 ephemeral tunneling을 악용하여 임시 인프라를 통해 Remote Access Trojan을 유포해 왔습니다. Proofpoint는 2024년 2월 처음 관찰된 활동을 보고했으며, Xworm, AsyncRAT, VenomRAT, GuLoader, Remcos가 관련되어 있다고 밝혔습니다. 또한 임시 tunnel은 정적 blocklist에 의존하는 방어를 어렵게 만든다고 지적했습니다.<sup>[[23]](#references)</sup> tunnel과 domain을 선제적으로 교체하고, 사용 중인 tunneler로 향하는 외부 DNS 조회의 징후를 모니터링하여 blue-team의 탐지나 인프라 차단 시도를 조기에 포착할 수 있도록 하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Serveo 문서](https://serveo.net/docs/)
 - [2] [SocketXP 문서 - 시작하기](https://docs.socketxp.com/guide/getting-started/getting-started/)

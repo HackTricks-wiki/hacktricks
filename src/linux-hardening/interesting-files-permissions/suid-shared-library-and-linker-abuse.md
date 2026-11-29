@@ -183,7 +183,7 @@ find / -xdev -samefile /path/to/suid-wrapper -ls 2>/dev/null
 - `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` 및 예상치 못한 SUID 파일을 모니터링하세요.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - hardlink로 연결된 SUID 파일을 검토하고 표준 시스템 경로 외부의 사용자 지정 SUID 래퍼를 조사하세요.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [ld.so(8) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man1/strace.1.html)

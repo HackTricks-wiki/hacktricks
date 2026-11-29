@@ -73,7 +73,7 @@ oplock이 트리거되면 attacker는 세션별 HKLM key를 registry link로 교
 uiaccess-admin-protection-bypass.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [RegPwn PoC](https://github.com/mdsecactivebreach/RegPwn)

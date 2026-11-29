@@ -50,7 +50,7 @@ SWO rate는 `HCLK / (TPIU_ACPR + 1)`입니다. HCLK가 16 MHz이고 `ACPR=3`이�
 
 이와 별개로 펌웨어가 SWO 패드를 다른 주변 장치로 재매핑할 수 있습니다. 예제에서는 GPIO 대체 기능 설정으로 PB3이 I2C2 SDA로 전환되어, 어떤 decoder 설정으로도 해당 신호선에서 trace를 복구할 수 없었습니다. 펌웨어에서 관련 GPIO 초기화 코드를 찾아 호출 지점을 크기가 같은 Thumb NOP(`0xBF00`을 halfword마다)로 바꾸거나, 코어를 halt한 뒤 SWD를 통해 trace에 맞는 핀 설정으로 복구하세요. 두 방법 모두 해당 핀을 사용하던 주변 장치를 비활성화할 수 있습니다. 런타임에 복구해도 펌웨어가 다시 덮어쓸 수 있습니다. 런타임에 핀을 복구할 때는 현재 HCLK에 맞춰 SWO 분주값을 설정하세요.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [명령어 따라가기: ETM, ITM, TPIU를 사용한 실시간 ARM 트레이싱](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: STM32F4 OpenOCD ETM/TPIU 설정](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

@@ -60,7 +60,7 @@ signtool.exe sign /f C:\tmp\rick.pfx C:\tmp\Ethereal\rick.msi
 ```
 공격자는 이후 서명된 package를 `D:\DEV\MSIs`에 배치하고 권한이 높은 workflow/user가 이를 실행할 때까지 기다렸습니다. 이 technique을 적용할 때 해당 사전 조건을 유지해야 합니다. 권한 상승된 installation 경로, `AlwaysInstallElevated`와 같은 unsafe policy 또는 권한이 높은 victim이 없다면 이 package는 current user's rights로만 실행됩니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Hack The Box - Ethereal: 악성 msi 생성 및 root 권한 획득 - 0xRick's Blog](https://0xrick.github.io/hack-the-box/ethereal/#Creating-Malicious-msi-and-getting-root)
 - [2] [간단한 소개: WiX로 MSI installer 생성 - CodeProject](https://www.codeproject.com/Tips/105638/A-quick-introduction-Create-an-MSI-installer-with) (see also [wixtools](http://wixtoolset.org))

@@ -23,7 +23,7 @@ go run .
 
 각 쿼리는 one-time key 하나를 소비하므로, 지속적인 oracle을 사용하려면 prekey를 반복해서 가져올 수 있는 custom client가 필요합니다. 공개 artifact는 수동 쿼리만 보여 줍니다. reserve를 비워 둔 상태로 유지하면 다른 사용자가 one-time prekey 없이 새 세션을 설정할 수 있습니다. 이로 인해 새로운 ratchet 단계가 적용될 때까지 초기 메시지의 forward secrecy가 약해지지만, 기록된 ciphertext를 악용하려면 E2EE ciphertext에 접근하고 나중에 관련 장기 및 중기 private key를 탈취해야 합니다. 이미 설정된 세션은 자동으로 다운그레이드되지 않습니다.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Prekey Pogo: WhatsApp 핸드셰이크 메커니즘의 보안 및 개인정보 보호 문제 조사](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [X3DH 키 합의 프로토콜](https://signal.org/docs/specifications/x3dh/)

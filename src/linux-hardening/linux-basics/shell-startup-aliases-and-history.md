@@ -53,7 +53,7 @@ zsh -f -c 'zcompile -t "$1"' _ "$lab/.zshenv.zwc"
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Zsh 시작 및 종료 파일](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Shell 시작 환경 주입 보안 권고](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

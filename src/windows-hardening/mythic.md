@@ -310,7 +310,7 @@ Linux 또는 macOS에서 사용할 때 유용한 명령이 몇 가지 있습니�
 - `run`: 디스크에서 인수를 지정해 명령을 실행하여 타깃 시스템에서 binary 또는 script를 실행할 수 있습니다.
 - `pty`: interactive PTY를 열어 타깃 시스템의 shell과 직접 상호작용할 수 있습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Mythic Community Agent 기능 매트릭스](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)

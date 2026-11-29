@@ -274,7 +274,7 @@ Safari에서 파일을 다운로드할 때 "안전한" 파일이면 **자동으�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Apple 따기: 2021년 MacOS 환경 Red Teaming - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [MacHound 소개: macOS Active Directory 기반 공격을 위한 솔루션](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

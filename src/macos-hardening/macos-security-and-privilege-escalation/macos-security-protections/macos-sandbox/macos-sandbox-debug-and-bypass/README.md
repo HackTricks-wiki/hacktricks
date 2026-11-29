@@ -524,7 +524,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Sandbox를 bypass하더라도 TCC는 프로세스가 데스크톱의 파일을 읽도록 허용할지 사용자에게 묻습니다.**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Jonathan Levin - Apple Sandbox: 더 깊은 수렁 속으로 (HITB GSEC 2016 slides)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Mac App Store Sandbox 탈출](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

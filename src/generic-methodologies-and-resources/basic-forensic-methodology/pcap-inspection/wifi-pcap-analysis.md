@@ -44,7 +44,7 @@ WPA/WPA2의 경우 Wireshark에는 일반적으로 EAPOL 4-way handshake와 일�
 
 Wi-Fi 트래픽을 복구한 뒤 애플리케이션 계층 TLS 트래픽을 복호화하려면 [Wireshark tricks](wireshark-tricks.md#decrypting-tls)를 참조하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Wireshark 사용자 가이드: WLAN 트래픽](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

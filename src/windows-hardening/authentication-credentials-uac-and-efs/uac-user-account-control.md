@@ -416,7 +416,7 @@ logman stop AdminProtectionTrace -ets
 
 링에는 173바이트 슬롯 128개가 있습니다. 쓰기 및 읽기 카운터는 `0x414`와 `0x418`에 있으며, 슬롯 `N`은 `0x41c + 173*N`에 있습니다. 슬롯의 첫 번째 바이트를 `0`으로 설정해 평문임을 표시하고, 바로 뒤에 40바이트 Windows `INPUT`을 복사한 다음 쓰기 카운터를 증가시키세요. 동의 프롬프트를 보는 중간 무결성 관리자라면 상승을 요청하는 실행 파일을 시작한 뒤 키보드의 `Y` 키 누름 및 뗌 입력으로 UAC의 긍정 버튼을 활성화할 수 있습니다. 하지만 일반 사용자 자격 증명 프롬프트에는 응답할 수 없습니다. **동의 단계는 여전히 중요합니다**. 도우미는 사용자가 현재 90일 인증 기간에 해당하는 `InputEnabled` 프롬프트를 승인한 뒤에만 입력을 전달합니다. 매핑을 읽고 쓸 수 있다는 사실만으로 프롬프트에 입력이 전달된다고 단정할 수는 없습니다. 통제된 테스트 전후의 읽기 카운터를 비교하세요. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – 사용자 계정 컨트롤 작동 방식](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

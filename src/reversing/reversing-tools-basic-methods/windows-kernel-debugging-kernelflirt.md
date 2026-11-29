@@ -141,7 +141,7 @@ ad ntqsi off
 
 이 작업은 프로세스 및 커널 상태를 변경합니다. 크래시, 오래된 inline hook, 잘못된 구조체 오프셋 또는 완료되지 않은 패치 복원은 VM을 불안정하게 만들 수 있으므로 스냅샷과 격리된 테스트 서명 환경이 필수입니다.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [KernelFlirt 저장소 및 주요 문서](https://github.com/AkaTorich/KernelFlirt)
 - [2] [KernelFlirt 콘솔 참고 문서](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

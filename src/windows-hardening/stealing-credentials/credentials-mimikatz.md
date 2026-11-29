@@ -235,7 +235,7 @@ PRT 문자열만으로는 충분하지 않습니다. Microsoft Entra는 연결�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [The Hacker Tools – Mimikatz 모듈](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB와 Entra ID: 새로운 cache flow를 만나 보세요](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

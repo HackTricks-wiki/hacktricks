@@ -251,7 +251,7 @@ if (n < 0)
 
 테스트로 주변 장치가 응답을 멈춘다면, 외부 controller에서 부팅할 때마다 격리된 테스트 하나를 자동으로 실행하세요. SSH로 연결해 테스트를 실행하고, 원시 요청/응답과 타이밍을 저장한 다음, reboot하거나 전원을 껐다 켜세요. health check가 복구될 때까지 기다린 후 다음 테스트를 진행하세요. 이후에는 부품을 microcontroller 제어 fixture로 옮겨 결정론적 reset, 직접 전원 제어, 더 빠른 fuzzing을 구현할 수 있습니다.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Bus Pirate 문서 — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — I²C 버스 사양 및 사용자 설명서](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

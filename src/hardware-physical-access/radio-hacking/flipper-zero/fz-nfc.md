@@ -72,7 +72,7 @@ Flipper Zero가 하위 수준 데이터를 바탕으로 카드 유형을 식별�
 
 구형 Flipper 펌웨어와 호환되는 EMV 카드에서는 UID 외에 PAN, 만료일, 카드 소유자 이름 또는 거래 로그까지 노출될 수 있었습니다. 단, 해당 기록이 카드에 제공되어 있어야 합니다. 제공되는 정보는 카드, 애플리케이션, 펌웨어에 따라 다릅니다. 카드에 인쇄된 마그네틱 스트라이프 CVV는 이 방법으로 노출되지 않으며, 이러한 기록을 읽어도 비접촉 결제에 필요한 암호화된 거래 기능이 복제되는 것은 아닙니다.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Flipper Zero로 RFID 프로토콜 살펴보기](https://blog.flipperzero.one/rfid/)
 - [2] [Flipper Zero 문서 - NFC](https://docs.flipper.net/zero/nfc)

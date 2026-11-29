@@ -421,7 +421,7 @@ Root:
 
 ![PERL5OPT & PERL5LIB - PS1: 백그라운드 작업 하나, 중지된 작업 하나, 마지막 명령이 정상적으로 완료되지 않은 경우](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [GNU Bash 매뉴얼 - Bash 시작 파일](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man8/ld.so.8.html)

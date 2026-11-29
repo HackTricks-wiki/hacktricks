@@ -129,7 +129,7 @@ Centralized stablecoin에는 issuer control이 추가됩니다. 현재 USDC 및 
 
 Bitcoin Silent Payments, fully shielded Zcash, GNU Taler, federated Chaumian e-cash 및 BOLT 12에 대해서는 [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md)를 계속 참조하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Bitcoin.org — Privacy 보호하기](https://bitcoin.org/en/protect-your-privacy) and [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [2] [Bitcoin Core — Privacy 기능](https://bitcoin.org/en/bitcoin-core/features/privacy) and [Bitcoin.org — Secure your wallet](https://bitcoin.org/en/secure-your-wallet)

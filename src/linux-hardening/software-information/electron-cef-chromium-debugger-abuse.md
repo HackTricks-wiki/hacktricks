@@ -262,7 +262,7 @@ macOS 전용 Chromium 재실행, 확장 프로그램 및 CDP tradecraft는 [macO
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - CEF/Chromium debugger 검사 및 exploitation 도구](https://github.com/taviso/cefdebug)

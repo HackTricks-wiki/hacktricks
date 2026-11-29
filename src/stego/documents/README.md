@@ -54,7 +54,7 @@ Office Open XML 파일(`.docx`, `.xlsx`, `.pptx`)은 Open Packaging Conventions�
 - 외부 관계가 있는 `word/_rels/`
 - `word/media/`의 포함된 미디어
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Poppler pdfdetach 매뉴얼](https://manpages.debian.org/trixie/poppler-utils/pdfdetach.1.en.html)
 - [2] [qpdf 문서 - QDF 모드 및 객체 스트림](https://qpdf.readthedocs.io/en/stable/cli.html#qdf-mode)

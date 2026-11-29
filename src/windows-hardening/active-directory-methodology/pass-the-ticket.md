@@ -70,7 +70,7 @@ Metasploit은 제공된 캐시에서 일치하는 서비스 티켓을 먼저 선
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [MITRE ATT&CK T1550.003 - 티켓 전달](https://attack.mitre.org/techniques/T1550/003/)
 - [2] [Zer1t0 - `ticket_converter`](https://github.com/Zer1t0/ticket_converter)

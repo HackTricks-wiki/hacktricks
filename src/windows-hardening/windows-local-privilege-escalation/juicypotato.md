@@ -145,7 +145,7 @@ JuicyPotato가 사용하는 기본 CLSID가 **작동하지 않아** exploit이 �
 
 작동하는 CLSID를 **-c parameter를 사용하여 확인**합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Juicy Potato README (ohpe/juicy-potato)](https://github.com/ohpe/juicy-potato/blob/master/README.md)
 - [2] [JuicyPotato에 두 번째 기회 주기: JuicyPotatoNG (decoder.it)](https://decoder.cloud/2022/09/21/giving-juicypotato-a-second-chance-juicypotatong/)

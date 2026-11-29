@@ -295,7 +295,7 @@ front는 안정적인 논리적 식별자를 유지하면서 수명이 짧은 fu
 
 일반적인 provider 하나가 모든 열을 채울 수 있다면, 이 아키텍처는 target으로부터는 은폐할 수 있지만 견고한 분리는 제공하지 못합니다. 내부 통제 담당자가 활동을 engagement와 연결할 수 없다면 전문 red teaming에 적합하지 않습니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [MITRE ATT&CK — 인프라 획득 (T1583), 인프라 침해 (T1584), 프록시 (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — 중국 연계 첩보 행위자들이 ORB 네트워크를 사용](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

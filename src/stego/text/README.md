@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 선언에 여러 값이 포함된 범위는 먼저 쉼표로 분리한 다음 정규화하세요 (`tr ',+' '\n'`). 형식이 일관되지 않을 때는 Python으로 바이트를 파싱하고 출력할 수 있습니다.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [유니코드 기술 보고서 #36: 유니코드 보안 고려 사항](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek: Zero-Width 문자와 Homoglyph를 이용한 유니코드 Steganography](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

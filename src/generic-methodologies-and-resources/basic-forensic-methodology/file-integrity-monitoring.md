@@ -116,7 +116,7 @@ Container FIM은 실제 쓰기 경로를 자주 놓칩니다. Docker `overlay2`�
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [osquery를 사용한 File Integrity Monitoring](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Linux 추적: File Integrity Monitoring 사용 사례 (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

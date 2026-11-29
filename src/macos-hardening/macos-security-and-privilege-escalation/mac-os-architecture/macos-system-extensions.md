@@ -73,7 +73,7 @@ tccutil reset All
 
 결국 새로운 permission **`kTCCServiceEndpointSecurityClient`**을 **`tccd`**가 관리하는 security app에 부여하여 이 문제가 해결되었습니다. 따라서 `tccutil`이 해당 permission을 clear하지 못하고, security app이 실행될 수 있게 되었습니다.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [OBTS v3.0: "Endpoint Security & Insecurity" - Scott Knight](https://www.youtube.com/watch?v=jaVkpM1UqOs)
 - [2] [Knight.sc - System Extension Internals](https://knight.sc/reverse%20engineering/2019/08/24/system-extension-internals.html)

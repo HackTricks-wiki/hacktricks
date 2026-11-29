@@ -169,7 +169,7 @@ uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 - 경계를 간신히 넘으면서 유리한 반올림 분기로 이어지는 Δin을 만들 수 있나요? 양방향과 exactInput, exactOutput을 모두 테스트하세요.
 - 훅이 나중에 출금할 수 있도록 호출자별 크레딧이나 델타를 추적하나요? 잔여분이 상쇄되는지 확인하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Bunni 익스플로잇 사후 분석 (2025년 9월)](https://blog.bunni.xyz/posts/exploit-post-mortem/)
 - [2] [Bunni V2 익스플로잇: 전체 해킹 분석](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)

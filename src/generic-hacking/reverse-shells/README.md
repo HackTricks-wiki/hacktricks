@@ -35,7 +35,7 @@
 - **xc**는 Linux 및 Windows용 소형 cross-platform reverse shell입니다.<sup>[[7]](#references)</sup>
 - **pyminifier**는 shell 생성기는 아니지만, 해당 변환이 유용한 경우 Python payload를 minify하거나 난독화할 수 있습니다.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [reverse-shell.sh - Reverse shell 생성기](https://reverse-shell.sh/)
 - [2] [revshells.com - Reverse shell 생성기](https://www.revshells.com/)

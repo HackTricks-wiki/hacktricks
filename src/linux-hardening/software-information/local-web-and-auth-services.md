@@ -142,6 +142,6 @@ done
 
 저장된 비밀값이 로컬 권한 상승에 유용하려면 현재 API ID로 해당 값을 가져올 수 있어야 하며, 별도의 더 높은 권한을 가진 계정이 복구한 자격 증명을 받아들여야 합니다. 암호화된 로컬 blob을 사용하려면 파일 읽기 권한, 사용 가능한 일치하는 KMS 키와 알고리즘, 유효한 복호화 권한도 필요합니다. [비대칭 KMS 키](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html)의 경우, 복호화 요청에 blob을 암호화할 때 사용한 알고리즘을 지정해야 합니다. 호스트 자동 인벤토리에서는 프로세스, 리스너, 구성 경로 및 파일 권한에 대한 증거만 수집하세요. 일반적인 인벤토리 작업 중에는 비밀값이나 복호화된 평문을 요청하거나 출력하지 마세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [VulnCheck - CWP2Shell: 거절하지 않는 로그인 페이지](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

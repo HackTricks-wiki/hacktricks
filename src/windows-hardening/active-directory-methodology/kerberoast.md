@@ -285,7 +285,7 @@ Additional ideas:
 - 사용자 계정에서 불필요한 SPN을 제거합니다.<sup>[[7]](#references)</sup>
 - 관리 계정을 사용할 수 없는 경우 길고 무작위적인 서비스 계정 비밀번호(25자 이상)를 사용합니다. 흔히 쓰이는 비밀번호는 금지하고 정기적으로 감사를 수행합니다.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [HTB: Breach – 실제 환경에서의 NetExec LDAP kerberoast 및 hashcat cracking](https://0xdf.gitlab.io/2026/02/10/htb-breach.html)
 - [2] [ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)

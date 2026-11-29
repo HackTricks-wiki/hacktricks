@@ -586,7 +586,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - `X`: 알 수 없는 파일
 - `B`: 손상된 파일
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Linux 시스템을 위한 Malware Forensics Field Guide: Digital Forensics Field Guides – Chapter 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Linux Logs 설명](https://www.plesk.com/blog/featured/linux-logs-explained/)

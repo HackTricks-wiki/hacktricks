@@ -632,7 +632,7 @@ wine exe2bat.exe nc.exe nc.txt
 
 그런 다음 텍스트를 복사해 windows-shell에 붙여넣으면 nc.exe라는 파일이 생성됩니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Windows로 파일 전송하기](https://chryzsh.gitbooks.io/pentestbook/content/transfering_files_to_windows.html)
 - [2] [Google Public DNS - DNS-over-HTTPS (DoH)](https://developers.google.com/speed/public-dns/docs/doh)

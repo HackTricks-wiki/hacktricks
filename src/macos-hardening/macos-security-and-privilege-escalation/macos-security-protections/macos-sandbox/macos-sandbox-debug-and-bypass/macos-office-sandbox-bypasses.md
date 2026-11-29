@@ -51,7 +51,7 @@ Apple의 Python application은 quarantined script file을 거부했지만, vulne
 1. 임의의 Python commands가 포함된 **`~$exploit.py`** file을 drop합니다.
 2. `open --stdin='~$exploit.py' -a Python`을 실행합니다. 실행된 Python application은 drop된 code를 standard input으로 받고, vulnerable version에서는 LaunchServices가 이를 `launchd` 아래에서 생성하기 때문에 Word의 sandbox 외부에서 실행합니다.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Sandbox 탈출 – macOS의 Microsoft Office](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [macOS에서의 Office Drama](https://objective-see.org/blog/blog_0x4B.html)

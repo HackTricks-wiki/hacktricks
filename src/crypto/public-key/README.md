@@ -62,7 +62,7 @@ ML-DSA의 확장된 개인 키는 계수가 `[-η, η]` 범위에 있는 다항�
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [SageMath](https://www.sagemath.org/)
 - [2] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)

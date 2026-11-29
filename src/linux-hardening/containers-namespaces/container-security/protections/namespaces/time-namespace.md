@@ -153,7 +153,7 @@ PY
 
 대부분의 container breakout에서 time namespace는 가장 먼저 조사할 control은 아닙니다. 그래도 modern kernel model의 일부이며 advanced runtime 시나리오에서 가끔 중요하므로, 완전한 container-security 섹션에서는 이를 언급해야 합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Linux `time_namespaces(7)` manual page](https://man7.org/linux/man-pages/man7/time_namespaces.7.html)
 - [2] [Time Namespaces: Per-Container Clock Offsets for CLOCK_MONOTONIC / CLOCK_BOOTTIME - Linux Kernel Internals](https://kernel-internals.org/time/time-namespaces/)

@@ -139,7 +139,7 @@ Anti-forensics, log destruction, compromised relays 또는 false subscriber iden
 - [ ] Provider abuse cases를 종료하고 client에 최종 source indicators를 전달합니다.
 - [ ] 두 번째 operator가 infrastructure가 active 상태로 남아 있지 않은지 확인합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [NIST CSRC — Rules of Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Information Security Testing 및 Assessment를 위한 Technical Guide](https://csrc.nist.gov/pubs/sp/800/115/final)

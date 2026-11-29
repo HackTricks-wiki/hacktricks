@@ -296,7 +296,7 @@ Keras는 서로 다른 보호 장치와 포맷을 사용하는 여러 코드베�
 
 코드베이스와 포맷(.keras 및 레거시 HDF5)을 바꿔 가며 테스트를 반복해 회귀나 누락된 보호 장치를 찾아내세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Keras 모델 역직렬화의 취약점 탐색 (huntr 블로그)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – 직렬화 검사 추가](https://github.com/keras-team/keras/pull/20751)

@@ -357,7 +357,7 @@ journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_20
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [eBPFmon: eBPF 애플리케이션을 탐색하고 상호작용하기 위한 새로운 도구](https://redcanary.com/blog/linux-security/ebpfmon/)
 - [2] [Linux 로그를 확인하는 journalctl 명령 사용법](https://www.hostinger.com/tutorials/journalctl-command)

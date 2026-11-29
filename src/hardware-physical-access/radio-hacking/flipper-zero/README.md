@@ -15,7 +15,7 @@ Flipper Zero는 다음 기능을 지원하는 휴대용 하드웨어 멀티툴�
 
 커뮤니티에서 관리하는 펌웨어, 애플리케이션, 데이터베이스 및 기타 리소스는 Awesome Flipper Zero 컬렉션을 참조하세요.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Flipper Zero - 공식 제품 개요](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

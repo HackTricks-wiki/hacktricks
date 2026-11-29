@@ -163,7 +163,7 @@ named-pipe-client-impersonation.md
 - 권한이 높은 service UUID에 대한 의심스러운 EPM lookup과 service start 전에 발생하는 named-pipe connection attempt를 monitor합니다.
 - service trigger를 수정할 수 있는 사용자를 제한합니다. trigger 변경 후 예상치 못한 BFE failure가 발생하면 의심스러운 상황으로 간주합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 - [1] [There’s More than One Way to Trigger a Windows Service (TrustedSec)](https://trustedsec.com/blog/theres-more-than-one-way-to-trigger-a-windows-service)
 - [2] [QueryServiceConfig2 function (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2a)
 - [3] [MS-SCMR: Service Control Manager Remote Protocol – QueryServiceConfig2](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-scmr/705b624a-13de-43cc-b8a2-99573da3635f)

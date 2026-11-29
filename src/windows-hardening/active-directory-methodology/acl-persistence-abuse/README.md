@@ -449,7 +449,7 @@ Notes:
 - 사용 후에는 원래 콘텐츠와 타임스탬프를 복원하여 정리합니다.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Active Directory ACL/ACE 악용하기](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Privileged Accounts 및 Token Privileges](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

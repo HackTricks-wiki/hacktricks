@@ -248,7 +248,7 @@ Two 가지 실용적인 참고 사항:
 - 단일 명령만 필요한 경우 `winrs.exe` 또는 일회성 WinRM 실행이 오래 유지되는 대화형 remoting 세션보다 탐지 가능성이 낮을 수 있습니다.
 - Kerberos를 사용할 수 있다면 IP + NTLM보다 **FQDN + Kerberos**를 우선 사용해 신뢰 문제와 클라이언트 측 `TrustedHosts` 설정 변경을 모두 줄이세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microsoft: JEA 보안 고려 사항](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)

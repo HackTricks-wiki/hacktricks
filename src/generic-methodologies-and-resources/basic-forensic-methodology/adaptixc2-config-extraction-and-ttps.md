@@ -341,7 +341,7 @@ Unit 42는 beacon (C/C++ 및 Go) 및 loader의 API-hashing 상수에 대한 기�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [AdaptixC2: 실제 공격에서 활용된 새로운 오픈 소스 프레임워크 (Unit 42)](https://unit42.paloaltonetworks.com/adaptixc2-post-exploitation-framework/)
 - [2] [AdaptixC2 GitHub](https://github.com/Adaptix-Framework/AdaptixC2)

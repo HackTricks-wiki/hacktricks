@@ -589,7 +589,7 @@ find ./out -type d -name '*.app' -prune -exec sh -c \
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Apple Platform Security: macOS Sonoma 14.4 보안 콘텐츠에 관하여 (CVE-2024-27853 포함)](https://support.apple.com/en-us/HT214084)
 - [2] [Eclectic Light: macOS가 이제 앱의 출처를 추적하는 방법](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)

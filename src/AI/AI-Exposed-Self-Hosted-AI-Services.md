@@ -138,7 +138,7 @@ payloads에 문서 텍스트, 사용자 식별자 또는 tenant 이름이 포함
 
 이러한 서버에서는 인증이 너무 늦게 수행될 수도 있습니다. Chroma의 Python FastAPI 서버(1.0.0부터 최소 1.5.8까지, CVE-2026-45829)에서는 collection 생성 경로가 인증 확인 전에 클라이언트가 제공한 embedding function을 생성했습니다. `trust_remote_code: true`가 설정된, 공격자가 제어하는 Hugging Face 모델을 참조하는 설정은 요청이 거부되더라도 공격자의 코드를 실행했습니다. Rust frontend는 영향을 받지 않았습니다.<sup>[[32]](#references)</sup> 요청에 모델 또는 plugin 설정이 포함된 경우, 자격 증명 없이 테스트하고 모델 repository로의 outbound fetch가 발생하는지 확인하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Ollama FAQ](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)
 - [2] [Ollama API 문서](https://github.com/ollama/ollama/blob/main/docs/api.md)

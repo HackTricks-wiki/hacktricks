@@ -175,7 +175,7 @@ exiftool -Trailer:All= -overwrite_original suspect.png
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [aCropalypse 악용: 잘린 PNG 복구하기](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [PNG의 영구적인 PHP payload: 이미지에 PHP 코드를 삽입하고 유지하는 방법](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

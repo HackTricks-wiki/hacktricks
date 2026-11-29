@@ -70,7 +70,7 @@ stor0 = uint256(uint160(_to));
 - **Contract design**: 엄격히 필요한 경우가 아니라면 multisig/treasury wallets에서 임의의 delegatecall을 노출하지 않습니다. 모든 implementation pointer를 upgrade primitive로 취급하고, 명시적인 access control로 보호하며, delegatecall targets/selectors에 Guard를 적용합니다. pointer를 다른 slot으로 옮기는 것만으로는 완전한 방어가 되지 않습니다.<sup>[[3]](#references)[[6]](#references)</sup>
 - **Monitoring**: treasury funds를 보유한 wallets에서 delegatecall executions가 발생하거나, 일반적인 `call` patterns에서 `operation`을 변경하는 proposals가 생성될 때 alert를 발생시킵니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Bybit Safe exploit에 대한 AnChain.AI의 forensic 분석](https://www.anchain.ai/blog/bybit)
 - [2] [Safe bundle compromise에 대한 Zero Hour Technology의 분석](https://www.panewslab.com/en/articles/7r34t0qk9a15)

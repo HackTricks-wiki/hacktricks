@@ -293,7 +293,7 @@ else:
     print("failed to solve")
 ```
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [예제가 포함된 Z3Py 가이드 (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
 - [2] [Z3 가이드 - 비트 벡터 이론 (Microsoft z3guide)](https://microsoft.github.io/z3guide/)

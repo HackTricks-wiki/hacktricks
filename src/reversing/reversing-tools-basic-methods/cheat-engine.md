@@ -259,7 +259,7 @@ protocol이 debugger-level access를 부여한다고 가정하세요. loopback�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Cheat Engine 7.5 릴리스 노트](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
 - [2] [remote targets용 frida-ceserver bridge](https://github.com/gmh5225/frida-ceserver)

@@ -205,7 +205,7 @@ enrolling-devices-in-other-organisations.md
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [macOS MDM 심층 분석 (및 침해 방법)](https://www.youtube.com/watch?v=ku8jZe-MHUU)
 - [2] [Duo Labs — "MDM Me Maybe?" (DEP/MDM 등록 보안 연구)](https://duo.com/labs/research/mdm-me-maybe)

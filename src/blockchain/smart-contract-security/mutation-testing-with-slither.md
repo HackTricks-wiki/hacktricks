@@ -168,7 +168,7 @@ INFO:Slither-Mutate:[CR] Line 33: 'cmdsToExecute.last().value = _cmd.value' ==> 
 - 실행 시간을 관리할 수 있도록 2단계 또는 대상별 캠페인을 사용합니다.
 - 모든 mutant가 제거되거나, 근거와 설명을 주석으로 남겨 정당화될 때까지 반복합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Mutation testing for the agentic era](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Use mutation testing to find the bugs your tests don't catch (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

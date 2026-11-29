@@ -68,7 +68,7 @@ popfq
 
 핸들러가 한 단계만 실행하려는 경우, 계속하기 전에 재개된 context의 `EFlags`에서 `0x100`을 지우세요. 또한 트리거 주소와 debug 상태를 확인해 TF로 인한 단계 실행과 하드웨어 breakpoint 이벤트를 구분하세요. 둘 다 `EXCEPTION_SINGLE_STEP`으로 나타날 수 있습니다.<sup>[[8]](#references)[[9]](#references)</sup> WinDbg의 `sxe`, `sxd`, `sxi` first-/second-chance 설정은 [WinDbg 예외 자동화](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception)를 참조하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Check Point Research - Anti-Debug: 예외](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - 디버거 예외 처리](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

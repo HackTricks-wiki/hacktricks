@@ -25,7 +25,7 @@
 | 읽기 거리가 짧거나 읽히지 않음 | 배터리나 배선이 안테나 *위에* 놓여 있음 | 케이블 경로를 바꾸고 페라이트 루프 주변에 2 cm 간격을 둡니다 |
 | 비퍼가 계속 울림 | 스위치가 음극이 아닌 양극 리드에 연결됨 | 킬 스위치를 옮겨 스피커의 **음극** 회로를 차단합니다 |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Let’s Clone a Cloner – Part 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

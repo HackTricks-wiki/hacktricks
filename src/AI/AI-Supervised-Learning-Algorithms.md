@@ -979,7 +979,7 @@ ROC AUC  : 0.992
 
 [deep-learning page](AI-Deep-Learning.md)에 설명된 neural-network 접근 방식은 dataset과 compute budget이 추가 complexity를 정당화할 때 intrusion detection을 위해 이러한 classical model을 보완할 수 있습니다.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Cybersecurity에서의 AI와 Machine Learning - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [Linear Regression 설명 - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

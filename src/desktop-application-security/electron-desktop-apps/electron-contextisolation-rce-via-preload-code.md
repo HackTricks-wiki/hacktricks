@@ -85,7 +85,7 @@ module.exports.getGPUDriverVersions = async () => {
 
 구체적으로는 과거 `cross-spawn` 파서의 명령어 확인 및 인자 처리 경로에 영향을 주어 인자를 대체합니다.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Electron: 컨텍스트 격리 부재 악용 - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [Discord 데스크톱 앱 RCE](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)

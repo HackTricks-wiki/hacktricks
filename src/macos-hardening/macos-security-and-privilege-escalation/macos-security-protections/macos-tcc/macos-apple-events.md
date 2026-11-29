@@ -28,7 +28,7 @@ Automation 권한 부여를 발신자와 수신자에 연결하는 방법은 [TC
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Apple 개발자 문서 - Apple Event Manager](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Apple 개발자 문서 - App Sandbox 임시 예외 권한](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

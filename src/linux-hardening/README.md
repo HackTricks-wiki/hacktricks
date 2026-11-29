@@ -19,7 +19,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Qualys CrackArmor 기술 권고](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Ubuntu CrackArmor 취약점 지식 베이스](https://ubuntu.com/security/vulnerabilities/crackarmor)

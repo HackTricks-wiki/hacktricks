@@ -12,7 +12,7 @@
 
 이러한 도구들은 CTF challenges에서 요구되는 versatility를 보여 줍니다. 참가자는 오디오 및 비디오 파일 내부의 hidden data를 찾아내기 위해 폭넓은 analysis 및 manipulation techniques를 사용해야 합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [비디오 및 오디오 파일 분석 – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
 

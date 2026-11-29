@@ -310,7 +310,7 @@ LaunchServices, 파일 격리(quarantine), Gatekeeper는 함께 macOS가 다운�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Apple - 파일 시스템 프로그래밍 가이드](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 - [2] [Apple - Bundle 프로그래밍 가이드](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AboutBundles/AboutBundles.html)

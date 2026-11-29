@@ -86,7 +86,7 @@ Windows 레지스트리 하이브는 _무슨 일이 있었나?_라는 질문에�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Windows 레지스트리 포렌식 치트 시트 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [Windows 10 및 11의 USB 장치 포렌식 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

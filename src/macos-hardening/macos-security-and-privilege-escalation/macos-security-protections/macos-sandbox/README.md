@@ -377,7 +377,7 @@ iOS에서는 수정되지 않도록 kernel extension 내부의 `__TEXT.__const` 
 
 Sandbox에는 `com.apple.sandboxd` XPC Mach service를 노출하고 특수 port 14(`HOST_SEATBELT_PORT`)에 bind하는 user daemon도 실행됩니다. kernel extension은 이 port를 사용하여 daemon과 통신합니다. 또한 MIG를 사용하여 일부 함수를 노출합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [XNU — `security/mac_policy.h` (MACF hooks the Sandbox kext registers)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`__mac_syscall`, the entry point behind `__sandbox_ms`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)

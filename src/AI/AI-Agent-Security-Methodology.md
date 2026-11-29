@@ -124,7 +124,7 @@ Prompt 필터와 더 나은 system prompt는 공격 비용을 높일 수 있지�
 
 A2A agent card, task flow 및 공격 표면은 [A2A Protocol Security](AI-A2A-Protocol.md)를 확인하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [2026년 Agentic Applications를 위한 OWASP Top 10](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [AI Agent 공격을 위한 Hacker 가이드](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

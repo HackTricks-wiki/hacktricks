@@ -231,7 +231,7 @@ klist
 ../../windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Kerberos (II): Kerberos를 공격하는 방법은?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [관리형 서비스 계정으로 AD에 액세스하기 – RHEL 시스템을 Active Directory에 직접 통합하기](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/integrating_rhel_systems_directly_with_windows_active_directory/assembly_accessing-ad-with-a-managed-service-account_integrating-rhel-systems-directly-with-active-directory)

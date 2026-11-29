@@ -495,7 +495,7 @@ Loader는 이름이 지정된 Mach-O 섹션 대신 추가된 데이터에 설정
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Mach-O slice는 생각만큼 단순하지 않습니다](https://objective-see.org/blog/blog_0x80.html)
 - [2] [dyld_info(1) man page](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

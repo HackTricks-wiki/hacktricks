@@ -39,7 +39,7 @@ misc::memssp
 
 호환되는 경우 추가 LSA protection을 활성화하고 서명되지 않았거나 예상치 못한 SSP DLL을 조사합니다. Microsoft는 자격 증명을 손상시킬 수 있는 code injection에 대한 대응 수단으로 LSA protection을 명시적으로 문서화하고 있습니다.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Microsoft Learn - SSP/AP DLL 등록](https://learn.microsoft.com/en-us/windows/win32/secauthn/registering-ssp-ap-dlls)
 - [2] [MITRE ATT&CK T1547.005 - Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)

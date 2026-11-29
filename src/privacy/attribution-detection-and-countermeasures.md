@@ -192,7 +192,7 @@ Deception의 범위와 운영을 신중하게 관리하십시오. canary는 defe
 
 항상 최소 두 가지 가설을 유지하십시오. actor-operated infrastructure와 compromised/shared intermediary, 단일 actor와 multi-tenant service, deliberate evasion과 legitimate privacy/CDN behavior를 각각 고려해야 합니다. 불확실성을 설명할 수 있는 능력은 올바른 detection의 일부입니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Google Cloud/Mandiant — China-nexus espionage actor가 ORB network를 사용](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

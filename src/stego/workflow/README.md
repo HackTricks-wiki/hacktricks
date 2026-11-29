@@ -163,7 +163,7 @@ math.isqrt(2500)  # 50
 
 더 다양한 스테가노그래피 유틸리티 모음과 기법별 자료는 함께 제공되는 stego-toolkit과 0xRick의 엄선 목록을 참고하세요.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [DominicBreuker/stego-toolkit - 인기 있는 스테가노그래피 도구를 함께 묶은 Docker 이미지](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston 외 — ECMA-376 오픈 패키징 규약](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

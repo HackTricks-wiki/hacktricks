@@ -131,7 +131,7 @@ T
 ```
 - **Bug**: **persistence를 생성한 process가 그 직후 종료되면**, daemon은 해당 process에 대한 **정보를 가져오려고 시도하지만**, **실패하여** 새 항목이 persistence되고 있음을 나타내는 **event를 전송할 수 없습니다**.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [OBTS v6.0: "macOS의 Background Task Management를 설명하고 (& 우회하기)" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [새로운 (Developer) Tool: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)

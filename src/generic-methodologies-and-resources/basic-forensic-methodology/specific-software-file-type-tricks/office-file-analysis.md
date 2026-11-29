@@ -39,7 +39,7 @@ VBA UserForms는 텍스트 상자 등의 컨트롤에 데이터를 저장할 수
 
 OLE/CFBF를 사용하는 Revit RFA 파일은 [ECC recomputation, controlled gzip, and deserializer exploitation](../../../binary-exploitation/revit-rfa-ole-compound-file-exploitation.md)을 참고하세요. 이 parser-exploitation workflow는 Office 문서 초기 분석과 별개입니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [OLE Compound File (CFBF) 문서](https://learn.microsoft.com/en-us/windows/win32/stg/istorage-compound-file-implementation)
 - [2] [Forensics CTF 현장 가이드](https://trailofbits.github.io/ctf/forensics/)

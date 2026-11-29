@@ -227,7 +227,7 @@ whoami /priv
 | **`SeTakeOwnership`**      | _**Admin**_ | _**기본 제공 명령**_    | <p>1. <code>takeown.exe /f "%windir%\system32"</code><br>2. <code>icacls.exe "%windir%\system32" /grant "%username%":F</code><br>3. cmd.exe의 이름을 utilman.exe로 변경합니다.<br>4. 콘솔을 잠그고 Win+U를 누릅니다.</p>                                                                                                                                       | <p>일부 AV software가 공격을 탐지할 수 있습니다.</p><p>같은 privilege를 사용해 "Program Files"에 저장된 service binary를 교체하는 대체 방법도 있습니다.</p>                                                                                                                                                           |
 | **`SeTcb`**                | _**Admin**_ | 3rd party tool          | <p>token을 조작해 로컬 admin 권한을 포함시킵니다. SeImpersonate가 필요할 수 있습니다.</p><p>검증 필요.</p>                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [gtworek/Priv2Admin - Windows privilege에서 admin까지의 악용 경로](https://github.com/gtworek/Priv2Admin)
 - [2] [LPE를 위한 Token Privileges 악용](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)

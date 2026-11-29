@@ -332,7 +332,7 @@ flattened control flow 분석은 [좁은 실행 슬라이스로 flattened contro
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Sophos X-Ops – AuKill: EDR 비활성화를 위한 무기화된 취약 드라이버 (2023년 3월)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – 은밀성을 위한 EtwEventWrite 패치: 탐지 및 헌팅 (2024년 6월)](https://redcanary.com/blog/etw-patching-detection)

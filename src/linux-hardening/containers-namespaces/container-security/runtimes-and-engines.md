@@ -113,7 +113,7 @@ docker exec -it <container-name> /bin/sh
 
 `runc`의 `CVE-2024-21626`, BuildKit 마운트 경쟁 조건, containerd 파싱 버그와 같은 최근 런타임 CVE도 같은 점을 보여 줍니다. 런타임 버전과 패치 수준은 단순한 유지 관리 항목이 아니라 보안 경계의 일부입니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [runC를 통한 Docker 탈출 – CVE-2019-5736 설명](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

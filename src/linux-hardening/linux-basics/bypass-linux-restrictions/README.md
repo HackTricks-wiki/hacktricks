@@ -384,7 +384,7 @@ ROP chain(또는 다른 memory-corruption primitive)이 공백 블록 내 어디
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [PayloadsAllTheThings - Command Injection](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection#exploits)
 - [2] [Bo0oM - WAF 우회 치트 시트](https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet)

@@ -98,7 +98,7 @@ SendMessage(nppData._nppHandle, NPPM_GETPLUGINSCONFIGDIR, MAX_PATH, (LPARAM)cfg)
 - 정상 plugin의 기준선을 만들고, 일반적인 Notepad++ plugin 인터페이스를 export하면서 shell, PowerShell 또는 network beacon도 실행하는 새 DLL을 조사합니다.
 - **Plugins Admin**을 통해서만 plugin을 설치하도록 하고, 신뢰할 수 없는 경로에서 portable 사본을 실행하지 못하게 제한합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [TrustedSec - Notepad++ Plugins: Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Notepad++ User Manual - Plugins](https://npp-user-manual.org/docs/plugins/)

@@ -34,7 +34,7 @@ Windows 커널 드라이버가 호출자가 제공한 페이지의 데이터를 
 
 Windows 경로 조회 경쟁 상태를 의도적으로 확대하는 상호 보완적인 기법은 [Kernel Race Condition Exploitation via Object Manager Slow Paths](kernel-race-condition-object-manager-slowdown.md)를 참조하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Exodus Intelligence - Microsoft Windows Cloud Files Minifilter TOCTOU 권한 상승](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - CfCreatePlaceholders 함수](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

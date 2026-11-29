@@ -54,7 +54,7 @@ Top document와 worker에서 동일한 `fetch("file:///etc/hosts")`를 실행해
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [EMBRACE: 데스크톱 AI Assistant에 내장된 Browser의 기술 개요](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE: 내장 Browser를 사용하는 AI Assistant 5개 해킹하기](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

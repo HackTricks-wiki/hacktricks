@@ -94,7 +94,7 @@ Reactive jammer는 LoRa preamble을 감지한 뒤 송신하여 프레임을 선�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [LoRaWAN 감사 프레임워크 (LAF)](https://github.com/IOActive/laf)
 - [2] [Trend Micro LoRaPWN 개요](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)

@@ -58,7 +58,7 @@ Secure Desktop 접근성 레지스트리 전파 LPE (RegPwn):
 secure-desktop-accessibility-registry-propagation-regpwn.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [UI Access 악용을 통한 Administrator Protection 우회](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [GetProcessHandleFromHwnd (GPHFH) 심층 분석](https://projectzero.google/2026/02/gphfh-deep-dive.html)

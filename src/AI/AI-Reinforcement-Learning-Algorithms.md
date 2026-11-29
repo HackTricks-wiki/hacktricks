@@ -113,7 +113,7 @@ static image patch 대신, 최근 MADRL 연구에서는 *behavioral sequence*(�
 - *canary* trigger set을 유지합니다. synthetic rare state/token이 포함된 hold-out episode를 준비하고, trained policy를 실행해 behavior가 diverge하는지 확인합니다.
 - decentralized training 중에는 aggregation 전에 randomized environment에서 rollout을 수행하여 각 shared policy를 독립적으로 검증합니다.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
 - [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)

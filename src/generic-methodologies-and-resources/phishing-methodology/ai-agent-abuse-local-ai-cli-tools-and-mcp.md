@@ -151,7 +151,7 @@ AI CLI는 추가 도구에 접근하기 위해 MCP 클라이언트 역할을 하
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [주의를 끌다: 공격자들이 AI CLI 도구를 악용하는 방식 (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [모델 컨텍스트 프로토콜 (MCP)](https://modelcontextprotocol.io)

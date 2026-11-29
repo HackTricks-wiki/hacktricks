@@ -51,7 +51,7 @@ SWD는 Arm의 2핀 패킷 기반 디버그 인터페이스입니다.<sup>[[4]](#
 
 이 인터페이스는 데이터용 양방향 **SWDIO**와 클록용 **SWCLK**를 사용합니다. 많은 장치는 공유 핀에서 SWD와 JTAG 중 하나를 선택할 수 있도록 **Serial Wire/JTAG Debug Port(SWJ-DP)**를 구현합니다.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [IEEE 1149.1 작업 그룹 — JTAG 및 boundary scan](https://sagroups.ieee.org/1149/1/)
 - [2] [JTAGulator 문서](https://github.com/grandideastudio/jtagulator/wiki)

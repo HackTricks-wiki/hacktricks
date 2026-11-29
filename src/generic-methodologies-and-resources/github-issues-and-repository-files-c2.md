@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 이 메커니즘은 이슈 제목, `hel`/`hey` 마커 또는 여기에 표시된 특정 암호 선택을 필요로 하지 않습니다. 이러한 요소는 하나의 구현을 나타냅니다. 재사용 가능한 핵심 아이디어는 변경 가능한 호스트 상태를 양방향 암호화 객체와 분리하고, 둘 다 호스트 ID에 연결하는 것입니다.<sup>[[1]](#references)</sup> 다른 GitHub 이슈 전송 방식은 [AdaptixC2 custom listener notes](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema)를 참조하세요. 세션 상태를 전달하는 대신 저장소 자격 증명을 교체하는 이슈 댓글 대체 방식은 [Web services and dead-drop resolvers](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers)를 참조하세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub 문서 – 이슈 관련 REST API 엔드포인트](https://docs.github.com/en/rest/issues/issues)

@@ -79,7 +79,7 @@ VS Code는 다른 extension host와 manifest를 사용합니다. 자동화된 VS
 
 별도의 project-load 공격은 VSIX를 설치하지 않고 악성 [MSBuild `GetFrameworkPaths` target](visual-studio-project-msbuild-execution.md)을 실행할 수 있습니다.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [MDSec - Visual Studio Extensions 재검토](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - VisualStudio.Extensibility 소개](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

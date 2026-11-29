@@ -56,7 +56,7 @@ validator 또는 trust decision을 검토할 때 RFC 5280의 인증서 처리 �
 
 Certificate Transparency는 발급된 인증서를 공개적으로 감사할 수 있는 log를 제공합니다.<sup>[[6]](#references)</sup> 승인된 asset discovery 중에는 crt.sh에서 도메인을 검색하세요.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [OpenSSL 문서 - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [OpenSSL 문서 - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

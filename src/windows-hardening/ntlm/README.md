@@ -350,7 +350,7 @@ krbrelayx.py -t TARGET.DOMAIN.LOCAL -smb2support
 ../windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 - [1] [evilmog/ntlmv1-multi – NTLMv1 멀티툴](https://github.com/evilmog/ntlmv1-multi)
 - [2] [Hashcat 예시 해시 – NetNTLMv2 (모드 5600)](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [3] [Kevin-Robertson/Invoke-TheHash – PowerShell Pass The Hash 유틸리티](https://github.com/Kevin-Robertson/Invoke-TheHash)

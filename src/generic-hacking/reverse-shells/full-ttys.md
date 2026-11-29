@@ -102,7 +102,7 @@ sftp -P 8888 127.0.0.1
 ```bash
 expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PASSWORD_OF_THE_USER>";send "\r\n";interact'
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [ReverseSSH - CTF 및 기타 용도를 위한 reverse shell 기능이 포함된 정적으로 링크된 ssh server](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - 보다 편리하게 사용할 수 있도록 몇 가지 작업을 자동화하는 shell handler](https://github.com/brightio/penelope)

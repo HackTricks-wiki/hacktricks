@@ -424,7 +424,7 @@ pscp -r root@kali:/opt/cobaltstrike/artifact-kit/dist-pipe .
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Cobalt Strike Linux Beacon (커스텀 임플란트 PoC)](https://github.com/EricEsquivel/CobaltStrike-Linux-Beacon)
 - [2] [TrustedSec ELFLoader 및 Linux BOFs](https://github.com/trustedsec/ELFLoader)

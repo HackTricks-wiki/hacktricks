@@ -168,7 +168,7 @@ Elixir, Mix, Phoenix 및 여러 Elixir 릴리스는 결국 Erlang VM을 시작�
 
 대부분의 파일 기반 기법과 달리, `-eval` 페이로드에는 공격자가 제어하는 파일이 필요하지 않습니다. 신뢰할 수 있는 래퍼는 런타임을 시작하기 전에 세 가지 Erlang 플래그 변수를 모두 지워야 합니다(Elixir의 경우 `ELIXIR_ERL_OPTIONS`도 지워야 합니다). 파서와 순서를 완전히 이해하지 못했다면 개별 VM 플래그를 허용 목록에 넣으려 하지 마세요.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [PHP 설정 파일](https://www.php.net/manual/en/configuration.file.php)
 - [2] [PHP `auto_prepend_file`](https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file)

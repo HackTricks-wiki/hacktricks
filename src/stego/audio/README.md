@@ -101,7 +101,7 @@ DTMF는 저주파 그룹의 주파수 하나와 고주파 그룹의 주파수 �
 - `dtmf-detect` 브라우저 도구.<sup>[[8]](#references)</sup>
 - `ribt/dtmf-decoder`, 오프라인 오디오 파일 디코더.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Flagvent 2025 (Medium) — pink, Santa의 위시리스트, 크리스마스 메타데이터, 캡처된 노이즈](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)

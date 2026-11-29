@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME은 `path=/sdcard/ram.lime`을 사용해 기기 저장소에 기록할 수도 있지만, 이 경우 기기 저장소가 변경되며 충분한 여유 공간이 필요합니다. 이 부작용을 기록하고 획득한 이미지의 해시를 계산하세요.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [NIST SP 800-101 Rev. 1 - 모바일 기기 포렌식 지침](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - 스마트폰 터치스크린에 대한 스머지 공격](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Sudo 권고문: sudoedit 임의 파일 편집](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Oracle Linux 문서: systemd drop-in 설정](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)
