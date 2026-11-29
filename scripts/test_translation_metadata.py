@@ -1,5 +1,6 @@
 """Check generated language metadata and localized book navigation."""
 
+from argparse import Namespace
 import html
 import json
 from pathlib import Path
@@ -10,7 +11,7 @@ from xml.etree import ElementTree
 
 from seo_postprocess import (
     DEFAULT_LANGUAGES, LOCALIZED_SITE_DESCRIPTIONS, REFERENCE_HEADING, REFERENCE_LABELS,
-    SITE_DESCRIPTIONS, generate_language_sitemap, localize_reference_heading, update_document,
+    SITE_DESCRIPTIONS, generate_language_sitemap, localize_reference_heading, process_pages, update_document,
 )
 
 
@@ -73,6 +74,33 @@ class TranslationMetadataTests(unittest.TestCase):
                 localized = REFERENCE_HEADING.replace(">References<", f">{label}<")
                 self.assertEqual(updated, REFERENCE_HEADING + f'<main>{citation}{localized}<pre>{example}</pre></main>')
                 self.assertEqual(localize_reference_heading(updated, language), updated)
+
+    def test_chapter_only_metadata_keeps_other_artifacts_unchanged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            book = root / "book"
+            book.mkdir()
+            markup = '<html lang="pt"><head><title>Manual</title></head><body><main>Conteúdo</main></body></html>'
+            chapter = book / "Guia de referência.html"
+            unrelated = book / "unrelated.html"
+            sitemap = book / "sitemap.xml"
+            for file in (chapter, unrelated):
+                file.write_text(markup, encoding="utf-8")
+            sitemap.write_text("Existing sitemap", encoding="utf-8")
+            manifest = root / "chapters.txt"
+            args = Namespace(book_dir=book, html_list=manifest, languages="en,pt",
+                             site_url=self.site, lang="pt", default_lang="en", site_name="Book")
+
+            manifest.write_text(f"{chapter.name}\n../escape.html\n", encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "Invalid rendered HTML chapter"):
+                process_pages(args)
+            self.assertEqual(chapter.read_text(encoding="utf-8"), markup)
+
+            manifest.write_text(f"{chapter.name}\n", encoding="utf-8")
+            process_pages(args)
+            self.assertIn('<html lang="pt-BR"', chapter.read_text(encoding="utf-8"))
+            self.assertEqual(unrelated.read_text(encoding="utf-8"), markup)
+            self.assertEqual(sitemap.read_text(encoding="utf-8"), "Existing sitemap")
 
     def test_sitemap_uses_the_same_locale_tags_and_urls(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -121,6 +121,7 @@ def parse_args():
 
     pages = subparsers.add_parser("pages")
     pages.add_argument("--book-dir", required=True)
+    pages.add_argument("--html-list", type=Path, help="Process only the listed HTML pages without generating a sitemap")
     pages.add_argument("--site-url", required=True)
     pages.add_argument("--lang", required=True)
     pages.add_argument("--default-lang", default="en")
@@ -150,6 +151,24 @@ def iter_html_files(book_dir):
         if html_file.name in SKIP_HTML:
             continue
         yield html_file
+
+
+def selected_html_files(book_dir, manifest):
+    book_root = book_dir.resolve()
+    selected = {}
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        if not line:
+            continue
+        relative = Path(line)
+        page = book_dir / relative
+        if (relative.is_absolute() or ".." in relative.parts or relative.suffix != ".html"
+                or relative.name in SKIP_HTML or page.resolve() != book_root / relative
+                or not page.is_file()):
+            raise SystemExit(f"Invalid rendered HTML chapter in {manifest}: {line}")
+        selected[relative] = page
+    if not selected:
+        raise SystemExit(f"No rendered HTML chapters listed in {manifest}")
+    return list(selected.values())
 
 
 def canonical_url(site_url, lang, rel_path):
@@ -534,7 +553,8 @@ def process_pages(args):
     book_dir = Path(args.book_dir)
     languages = parse_languages(args.languages)
 
-    for html_file in iter_html_files(book_dir):
+    pages = selected_html_files(book_dir, args.html_list) if args.html_list else iter_html_files(book_dir)
+    for html_file in pages:
         rel_path = html_file.relative_to(book_dir)
         content = html_file.read_text(encoding="utf-8")
         lastmod = page_lastmod(book_dir, rel_path, html_file)
@@ -550,8 +570,9 @@ def process_pages(args):
         )
         html_file.write_text(updated, encoding="utf-8")
 
-    process_noindex_pages(book_dir, languages)
-    generate_language_sitemap(book_dir, args.site_url, args.lang, languages, args.default_lang)
+    if args.html_list is None:
+        process_noindex_pages(book_dir, languages)
+        generate_language_sitemap(book_dir, args.site_url, args.lang, languages, args.default_lang)
 
 
 def generate_sitemap_index(args):

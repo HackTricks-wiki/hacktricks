@@ -653,13 +653,21 @@ jobs:
 
       - name: Post-process SEO artifacts
         if: ${{ !inputs.navigation_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only }}
+        shell: bash
         run: |
+          set -euo pipefail
+          options=()
+          if [[ "$RETRY_ONLY" == true ]]; then
+            python /tmp/translation_backlog.py list-rendered-chapters --language "$BRANCH" \
+              --source-ref "$SOURCE_REF" --extra-env INPUT_FILES > /tmp/requested-html.txt
+            options+=(--html-list /tmp/requested-html.txt)
+          fi
           python3 /tmp/seo_postprocess.py pages \
             --book-dir ./book \
             --site-url https://hacktricks.wiki \
             --lang "$BRANCH" \
             --default-lang en \
-            --site-name "HackTricks"
+            --site-name "HackTricks" "${options[@]}"
       
       - name: Publish only the localized landing page
         if: ${{ inputs.landing_only }}
