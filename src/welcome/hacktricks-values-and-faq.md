@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-Per sapere come i siti web utilizzano i cookie, consulta la [Cookie Policy](cookies-policy.md).
+Per sapere come i siti web utilizzano i cookie, consulta la [Informativa sui cookie](cookies-policy.md).
 
 ## Valori di HackTricks
 
