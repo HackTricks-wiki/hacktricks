@@ -4,7 +4,7 @@
 
 ## Ad-Hoc Signed Binaries
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>基础信息
 
 **Ad-hoc signing** (`CS_ADHOC`) 创建的 code signature **没有 certificate chain**。它仍会对已签名的 code 进行哈希处理，因此 validation 可以检测到修改，但不会提供其他 component 可以进行 authentication 的 developer identity。替换并重新签名 executable 会生成不同的 CodeDirectory/CDHash。<sup>[[1]](#references)[[4]](#references)</sup>
 
