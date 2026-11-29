@@ -41,7 +41,7 @@ docker exec -it wordpress bash
 ```
 ## Modyfikacje obrazów
 
-When you are given an exported docker image (probably in `.tar` format) you can use [**container-diff**](https://github.com/GoogleContainerTools/container-diff/releases) to **extract a summary of the modifications**:<sup>[[5]](#references)[[6]](#references)</sup>
+Jeśli otrzymasz wyeksportowany obraz Dockera (prawdopodobnie w formacie `.tar`), możesz użyć narzędzia [**container-diff**](https://github.com/GoogleContainerTools/container-diff/releases), aby **uzyskać podsumowanie zmian**:<sup>[[5]](#references)[[6]](#references)</sup>
 ```bash
 docker save <image> > image.tar #Export the image to a .tar file
 container-diff analyze -t sizelayer image.tar
