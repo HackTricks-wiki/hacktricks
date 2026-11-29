@@ -124,7 +124,7 @@ systemctl daemon-reload
 
 `suricata-update` का क्रम नियम स्रोतों को प्राप्त करने, सूचीबद्ध करने, सक्षम करने और लोड करने के लिए Suricata के दस्तावेज़ीकृत वर्कफ़्लो का पालन करता है।<sup>[[4]](#references)</sup> ऊपर दिया गया `suricatasc` कमांड, नियमों को पुनः लोड करने की एक दस्तावेज़ीकृत non-blocking Unix-socket विधि है।<sup>[[8]](#references)</sup> NFQUEUE नियम स्थानीय इनपुट/आउटपुट ट्रैफ़िक को Suricata तक भेजते हैं, जबकि `-q 0` inline प्रोसेसिंग के लिए queue 0 चुनता है।<sup>[[7]](#references)</sup>
 
-### <span class="translation-source-anchor" id="rules-definitions"></span>नियमों की परिभाषाएँ
+### <span class="translation-source-anchor" id="rules-की-definitions"></span><span class="translation-source-anchor" id="rules-definitions"></span>नियमों की परिभाषाएँ
 
 Suricata नियम/सिग्नेचर के तीन भाग होते हैं।<sup>[[5]](#references)</sup>
 
@@ -136,7 +136,7 @@ Suricata नियम/सिग्नेचर के तीन भाग हो
 alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"HTTP GET Request Containing Rule in URI"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"rule"; fast_pattern; classtype:bad-unknown; sid:123; rev:1;)
 ```
 
-#### <span class="translation-source-anchor" id="valid-actions-are"></span>**मान्य कार्रवाइयाँ हैं**
+#### <span class="translation-source-anchor" id="मानय-actions-हैं"></span><span class="translation-source-anchor" id="valid-actions-are"></span>**मान्य कार्रवाइयाँ हैं**
 
 - alert - अलर्ट उत्पन्न करें
 - pass - पैकेट का आगे निरीक्षण रोकें
@@ -154,7 +154,7 @@ alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"HTTP GET Request Containing 
 - ip (ip का अर्थ ‘सभी’ या ‘कोई भी’ है)
 - _लेयर 7 प्रोटोकॉल_: http, ftp, tls, smb, dns, ssh, और अन्य।<sup>[[5]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="source-and-destination-addresses"></span>स्रोत और गंतव्य पते
+#### <span class="translation-source-anchor" id="source-और-destination-addresses"></span><span class="translation-source-anchor" id="source-and-destination-addresses"></span>स्रोत और गंतव्य पते
 
 Suricata IP रेंज, निषेध और समूहित पता सूचियों का समर्थन करता है।<sup>[[5]](#references)</sup>
 
@@ -166,7 +166,7 @@ Suricata IP रेंज, निषेध और समूहित पता �
 | \[$EXTERNAL\_NET, !$HOME_NET] | EXTERNAL_NET, लेकिन HOME_NET नहीं          |
 | \[10.0.0.0/24, !10.0.0.5]     | 10.0.0.5 को छोड़कर 10.0.0.0/24             |
 
-#### <span class="translation-source-anchor" id="source-and-destination-ports"></span>स्रोत और गंतव्य पोर्ट
+#### <span class="translation-source-anchor" id="source-और-destination-ports"></span><span class="translation-source-anchor" id="source-and-destination-ports"></span>स्रोत और गंतव्य पोर्ट
 
 Suricata पोर्ट रेंज, निषेध और पोर्ट की सूचियों का समर्थन करता है।<sup>[[5]](#references)</sup>
 
