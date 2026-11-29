@@ -60,7 +60,7 @@ Distinguez les différentes couches lors du triage d’un résultat :<sup>[[3]](
 
 `lean4checker` apporte une défense en profondeur utile, mais il fait confiance à l’intégrité structurelle des fichiers `.olean`, et l’exécution de méta-code Lean non fiable peut compromettre l’environnement de vérification. Pour les preuves à haut risque, comparator exporte la preuve hors du sandbox, vérifie l’énoncé par rapport à l’énoncé de défi fiable et peut la rejouer avec des vérificateurs implémentés indépendamment ; la diversité des implémentations réduit le risque qu’un défaut de compilateur, d’environnement d’exécution ou de kernel valide partout le même résultat erroné.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [`String.Pos.Raw.extract` : divergence entre le modèle et l’environnement d’exécution, et use-after-free - problème Lean #14684](https://github.com/leanprover/lean4/issues/14684)
 - [2] [Correction de la divergence entre le modèle et l’environnement d’exécution de `String.Pos.Raw.extract` - PR Lean #14717](https://github.com/leanprover/lean4/pull/14717)

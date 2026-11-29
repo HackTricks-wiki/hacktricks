@@ -248,7 +248,7 @@ Pour les contraintes multi-hop après avoir obtenu une première session WinRM, 
 - Si vous n’avez besoin que d’exécuter une seule commande, `winrs.exe` ou une exécution WinRM ponctuelle peut être plus discrète qu’une longue session de remoting interactive.
 - Si Kerberos est disponible, privilégiez **FQDN + Kerberos** plutôt que IP + NTLM pour réduire les problèmes de confiance et éviter les modifications gênantes de `TrustedHosts` côté client.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Microsoft : Considérations de sécurité JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [README de pypsrp](https://github.com/jborean93/pypsrp)

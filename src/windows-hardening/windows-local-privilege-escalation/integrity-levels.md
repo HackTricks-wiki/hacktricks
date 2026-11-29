@@ -90,7 +90,7 @@ Tous les fichiers et dossiers n’ont pas d’étiquette d’intégrité minimal
 
 En raison de ces restrictions, l’approche la plus sûre consiste à **exécuter chaque processus avec le niveau d’intégrité le plus faible qui lui permet encore d’effectuer le travail prévu**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Microsoft Learn – Contrôle d’intégrité obligatoire](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)
 - [2] [Microsoft Learn – Énumération MANDATORY_LEVEL](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-mandatory_level)

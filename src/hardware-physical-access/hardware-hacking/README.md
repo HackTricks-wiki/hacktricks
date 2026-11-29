@@ -51,7 +51,7 @@ SWD est l’interface de débogage d’Arm à deux broches et à paquets.<sup>[[
 
 L’interface utilise **SWDIO**, bidirectionnel, pour les données et **SWCLK** pour l’horloge. De nombreux appareils implémentent un **Serial Wire/JTAG Debug Port (SWJ-DP)** qui permet de choisir entre SWD et JTAG sur des broches partagées.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Groupe de travail IEEE 1149.1 — JTAG et boundary scan](https://sagroups.ieee.org/1149/1/)
 - [2] [Documentation du JTAGulator](https://github.com/grandideastudio/jtagulator/wiki)

@@ -235,7 +235,7 @@ Une chaîne PRT seule ne suffit pas, car Microsoft Entra exige une preuve de pos
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Les outils de The Hacker – Modules Mimikatz](https://tools.thehacker.recipes/mimikatz/modules/)
 - [2] [Synacktiv – WHFB et Entra ID : découvrez votre nouveau flux de cache](https://www.synacktiv.com/en/publications/whfb-and-entra-id-say-hello-to-your-new-cache-flow)

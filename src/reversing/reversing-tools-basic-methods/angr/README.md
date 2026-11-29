@@ -214,7 +214,7 @@ Pour des exemples pratiques de recherche de chemin, de modélisation des entrée
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [documentation angr](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

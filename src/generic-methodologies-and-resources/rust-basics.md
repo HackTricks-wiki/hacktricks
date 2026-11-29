@@ -451,7 +451,7 @@ Ajoutez la cible de fuzzing à votre dépôt et exécutez-la dans votre pipeline
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Base de données des avis de sécurité RustSec](https://rustsec.org)
 - [2] [Cargo-vet : « Auditer vos dépendances Rust »](https://mozilla.github.io/cargo-vet/)

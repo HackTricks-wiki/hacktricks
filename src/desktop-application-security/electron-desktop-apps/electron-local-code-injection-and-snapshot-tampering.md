@@ -153,7 +153,7 @@ Détection et mesures d’atténuation
 - Privilégiez les emplacements d’installation accessibles en écriture uniquement aux administrateurs ; établissez une référence et surveillez les hachages de v8_context_snapshot.bin et browser_v8_context_snapshot.bin.
 - Détectez l’écrasement précoce de builtins et les modifications inattendues des snapshots ; déclenchez une alerte lorsque les snapshots désérialisés ne correspondent pas aux valeurs attendues.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [JS-Tap v3 : post-exploitation des terminaux avec des implants JavaScript](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
 - [2] [Comment contourner les contrôles d’intégrité du code pour installer une porte dérobée locale dans Signal, 1Password, Slack et d’autres applications](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)

@@ -77,7 +77,7 @@ La conversion décrite ici s’appuie sur la série de recherches de TrustedSec 
 | Aucune portée de lecture | Batterie ou câblage placé *au-dessus* de l’antenne | Réacheminez les câbles et gardez un dégagement de 2 cm autour de la boucle en ferrite |
 | Le buzzer émet encore des bips | L’interrupteur est câblé sur le fil positif plutôt que négatif | Déplacez le kill-switch pour interrompre la piste du haut-parleur **négative** |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Let’s Clone a Cloner – Part 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 

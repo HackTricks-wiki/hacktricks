@@ -175,7 +175,7 @@ Consultez [**la liste de tous les privilèges de token possibles et quelques dé
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Comprendre et exploiter les access tokens — Partie II](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962)
 - [2] [Exploiter les tokens de Windows pour compromettre Active Directory sans toucher à LSASS](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)

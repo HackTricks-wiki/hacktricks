@@ -18,7 +18,7 @@ Un tunnel IPsec ou VPN pour le trafic utilisateur n’authentifie pas la signali
 
 Pour une première inspection I/Q, consultez [l’analyse des signaux radio](../hardware-hacking/radio.md). Pour l’examen du firmware et de l’analyseur syntaxique côté carte, consultez [l’analyse du firmware](../firmware-analysis/). Revenez à la [présentation de Radio Hacking](./) pour découvrir d’autres interfaces.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Bisping et al. - Attaques par injection de signal sans fil contre les modems satellites VSAT (USENIX Security 2024)](https://www.usenix.org/system/files/usenixsecurity24-bisping.pdf)
 - [2] [Willbold et al. - VSAsTer : révéler les failles de sécurité inhérentes aux pratiques actuelles des systèmes VSAT (WiSec 2024)](https://www.lenders.ch/publications/conferences/wisec24.pdf)

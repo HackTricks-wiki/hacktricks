@@ -23,7 +23,7 @@ Le projet présenté déclarait des fichiers de ressources, puis utilisait `Make
 
 Il s’agit d’une surface d’exécution de projet développeur, et non de l’installation d’une extension VSIX ni, à elle seule, d’une élévation de privilèges. Si l’exécutable préparé utilise un fichier `.exe.config` adjacent malveillant ou une DLL malveillante, continuez avec [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Unit 42 - La campagne Blinder Tunnel cible les infrastructures irakiennes](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [2] [Microsoft Learn - Intégration à Visual Studio (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/visual-studio-integration-msbuild?view=visualstudio)

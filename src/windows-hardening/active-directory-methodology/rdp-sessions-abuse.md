@@ -162,7 +162,7 @@ Consultez les pages AD CS pour découvrir d’autres techniques d’abus :
 ad-certificates/account-persistence.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [SensePost - Des réseaux plats aux domaines verrouillés grâce aux modèles de segmentation par niveaux](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
 - [2] [Microsoft Learn – options de session miroir de `mstsc`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)

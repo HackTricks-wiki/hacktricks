@@ -248,7 +248,7 @@ xattr -p com.apple.quarantine protected
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Microsoft Security Blog — Le talon d’Achille de Gatekeeper : découverte d’une vulnérabilité macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [2] [Apple Developer — Empaqueter des logiciels Mac pour les distribuer avec `ditto`](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)

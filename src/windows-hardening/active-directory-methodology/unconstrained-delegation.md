@@ -197,7 +197,7 @@ Idées de détection et de renforcement :
 - Limitez les connexions DA/Admin à des services spécifiques.
 - Définissez « Le compte est sensible et ne peut pas être délégué » pour les comptes privilégiés.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [HTB: Delegate — Identifiants SYSVOL → Kerberoast ciblé → Unconstrained Delegation → DCSync vers DA](https://0xdf.gitlab.io/2025/09/12/htb-delegate.html)
 - [2] [harmj0y – S4U2Pwnage](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)

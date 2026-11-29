@@ -854,7 +854,7 @@ Points de détection défensifs
 - Threads créés par une DLL proxy qui appellent immédiatement `LoadLibrary` sur une deuxième DLL dont le nom a été déchiffré.
 - DLL proxy exportant toutes les fonctions et placées à côté d’exécutables de fournisseurs dans des répertoires de staging accessibles en écriture tels que `ProgramData`, `%TEMP%` ou des chemins d’archives décompressées.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Red Canary – Analyses de renseignement : janvier 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-january-2026/)
 - [2] [CVE-2025-1729 - Élévation de privilèges via TPQMAssistant.exe](https://trustedsec.com/blog/cve-2025-1729-privilege-escalation-using-tpqmassistant-exe)

@@ -416,7 +416,7 @@ Un helper du bureau sécurisé peut compromettre l’invite UAC si un utilisateu
 
 L’anneau comporte 128 emplacements de 173 octets. Ses compteurs d’écriture et de lecture se trouvent aux adresses `0x414` et `0x418`, et l’emplacement `N` à l’adresse `0x41c + 173*N`. Définissez le premier octet de l’emplacement sur `0` pour indiquer du texte en clair, copiez un `INPUT` Windows de 40 octets juste après, puis incrémentez le compteur d’écriture. Pour un administrateur à intégrité moyenne confronté à une invite de consentement, un événement clavier `Y` d’appui puis de relâchement peut activer le contrôle UAC affirmatif après le lancement d’un exécutable qui demande une élévation ; il ne peut pas répondre à une invite d’identification destinée à un utilisateur standard. Le **contrôle de consentement reste important** : le helper ne transmet l’entrée qu’après que l’utilisateur a approuvé son invite `InputEnabled` pour la période d’autorisation en cours de 90 jours. Une correspondance accessible en lecture et en écriture ne prouve pas à elle seule que l’entrée atteint l’invite ; comparez les compteurs de lecture avant et après un test contrôlé. <sup>[[15]](#references)[[16]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [LOLBAS : Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Fonctionnement du contrôle de compte d’utilisateur](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)

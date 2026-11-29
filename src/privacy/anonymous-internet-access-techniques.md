@@ -660,7 +660,7 @@ Aucun test côté client ne prouve qu’un enquêteur ou défenseur observe. Sur
 7. Comparer les logs de chaque composant contrôlé.
 8. Documenter les liens temporels, fournisseur, endpoint et physiques résiduels.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [EFF — Choisir le VPN qui vous convient](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

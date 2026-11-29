@@ -64,7 +64,7 @@ python -m pip install pycryptodome gmpy2 sympy pwntools
 
 SageMath est souvent utile pour les calculs algébriques, sur les réseaux, RSA et les courbes elliptiques.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation de PyCryptodome - Installation](https://www.pycryptodome.org/src/installation)
 - [2] [Documentation de SageMath - Guide d’installation](https://doc.sagemath.org/html/en/installation/)

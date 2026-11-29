@@ -45,7 +45,7 @@ grep -o "U+[0-9A-Fa-f]\+" styles.css | tr -d 'U+\n' | xxd -r -p
 
 Si les plages contiennent plusieurs valeurs par déclaration, séparez-les d’abord sur les virgules, puis normalisez (`tr ',+' '\n'`). Python peut analyser et produire les octets lorsque la mise en forme est incohérente.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Rapport technique Unicode nº 36 : considérations de sécurité Unicode](https://www.unicode.org/reports/tr36/)
 - [2] [Irongeek : stéganographie Unicode avec des caractères de largeur nulle et des homoglyphes](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)

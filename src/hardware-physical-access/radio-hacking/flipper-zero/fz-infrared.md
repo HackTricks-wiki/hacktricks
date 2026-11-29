@@ -33,7 +33,7 @@ Cette méthode de brute-force prend du temps. Plus le dictionnaire est volumineu
 
 Flipper Zero peut **capturer un signal infrarouge**. S’il reconnaît le protocole et la commande, il enregistre une représentation décodée ; sinon, il peut enregistrer les données de timing brutes pour les rejouer ultérieurement.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Prendre le contrôle des téléviseurs avec le port infrarouge de Flipper Zero](https://blog.flipperzero.one/infrared/)
 

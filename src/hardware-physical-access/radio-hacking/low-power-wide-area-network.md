@@ -94,7 +94,7 @@ Un brouilleur réactif peut émettre après avoir détecté un préambule LoRa e
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Framework d’audit LoRaWAN (LAF)](https://github.com/IOActive/laf)
 - [2] [Présentation de Trend Micro LoRaPWN](https://www.hackster.io/news/trend-micro-finds-lorawan-security-lacking-develops-lorapwn-python-utility-bba60c27d57a)

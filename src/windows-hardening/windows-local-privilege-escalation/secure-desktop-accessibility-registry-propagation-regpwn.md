@@ -73,7 +73,7 @@ Pour d’autres comportements liés à Secure Desktop / UIAccess, voir :
 uiaccess-admin-protection-bypass.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [PoC RegPwn](https://github.com/mdsecactivebreach/RegPwn)

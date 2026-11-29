@@ -342,7 +342,7 @@ Pour les pools pondérés multi-actifs qui mettent en cache des soldes virtuels 
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Preuve d’enjeu - Wikipédia](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [Explication des clés publiques et privées - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)

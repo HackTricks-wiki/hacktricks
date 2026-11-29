@@ -254,7 +254,7 @@ Un score modifié indique une **compromission du juge**, mais ne prouve pas qu�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [scikit-learn - Prétraitement des données](https://scikit-learn.org/stable/modules/preprocessing.html)
 - [2] [scikit-learn - Imputation des valeurs manquantes](https://scikit-learn.org/stable/modules/impute.html)

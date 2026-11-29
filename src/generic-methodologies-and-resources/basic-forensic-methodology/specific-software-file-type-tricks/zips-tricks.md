@@ -281,7 +281,7 @@ Ce problème dépasse les écosystèmes de paquets : la même catégorie d’amb
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Guide de terrain de l’analyse forensique CTF (blog de Mike, catégorie CTF)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Partie 1 – Un dropper à plusieurs étapes (anti-rétro-ingénierie d’APK ZIP)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)

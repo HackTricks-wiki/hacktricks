@@ -86,7 +86,7 @@ Si vous pouvez lire la clé privée de l’AC d’entreprise depuis le magasin d
 - Pour les secrets d’application situés hors du chemin de la clé d’AC, DPAPI ou DPAPI-NG peuvent rendre insuffisante la copie d’un fichier de données en le protégeant pour un utilisateur, une machine, un groupe ou un autre principal autorisé. Cela ne protège pas le texte en clair déjà accessible au principal compromis.<sup>[[4]](#references)</sup>
 - Gardez les chemins de téléversement, temporaires et d’extraction non exécutables et séparés (défense du contexte web souvent associée à cette chaîne après exploitation).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Microsoft – Effectuer des tâches de maintenance des volumes (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [2] [0xdf – HTB : Certificate (SeManageVolumePrivilege utilisé pour lire la clé d’AC → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)

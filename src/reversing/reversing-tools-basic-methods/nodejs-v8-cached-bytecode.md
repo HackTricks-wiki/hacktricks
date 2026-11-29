@@ -95,7 +95,7 @@ Repérez également les fermetures qui invoquent une fois une fonction stockée,
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Briser le sceau : déobfuscation statique du bytecode V8 compilé de JSCeal](https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode)
 - [2] [hasherezade/jsc_deobfuscator](https://github.com/hasherezade/jsc_deobfuscator)

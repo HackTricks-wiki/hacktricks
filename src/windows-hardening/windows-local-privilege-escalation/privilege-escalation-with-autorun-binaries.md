@@ -385,7 +385,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 
 **Trouvez d’autres entrées Autoruns, comme les registres, dans** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Mécanismes courants de persistance des malwares](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
 - [2] [MITRE ATT&CK T1547.001 – Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/)

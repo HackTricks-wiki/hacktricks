@@ -126,7 +126,7 @@ La confidentialité et l'audit peuvent coexister :
 - [ ] Les informations obligatoires d'identité, fiscales, de sanctions, de source et d'organisation restent exactes.
 - [ ] Un petit test de bout en bout, incluant la récupération et la preuve d'audit, a réussi.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
 - [2] [Zcash — Adresses unifiées](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)

@@ -63,7 +63,7 @@ nc localhost 4444 > ram.lime
 
 LiME peut aussi écrire sur le stockage de l’appareil avec `path=/sdcard/ram.lime`, mais cela modifie le stockage de l’appareil et nécessite suffisamment d’espace libre. Consignez cet effet secondaire et calculez l’empreinte de l’image acquise.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [NIST SP 800-101 Rev. 1 - Lignes directrices sur l’investigation forensique des appareils mobiles](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
 - [2] [USENIX WOOT 2010 - Attaques par traces sur les écrans tactiles de smartphones](https://www.usenix.org/legacy/event/woot10/tech/full_papers/Aviv.pdf)

@@ -2642,7 +2642,7 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Fondamentaux de l’élévation de privilèges Windows](http://www.fuzzysecurity.com/tutorials/16.html)
 - [2] [Élévation de privilèges en exploitant des permissions de dossier faibles](http://www.greyhathacker.net/?p=738)

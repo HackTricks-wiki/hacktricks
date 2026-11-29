@@ -185,7 +185,7 @@ Depuis le correctif, **les contraintes intégrées et celles fournies** sont tou
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Objective by the Sea #OBTS v6.0, jour 2 (diffusion en direct)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
 - [2] [CVE-2025-43253 : contournement des Launch Constraints sur macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)

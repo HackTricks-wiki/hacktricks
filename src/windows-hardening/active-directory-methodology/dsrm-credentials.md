@@ -31,7 +31,7 @@ ls \\dc-host-name\C$
 
 - Auditez les modifications apportées à `HKLM:\System\CurrentControlSet\Control\Lsa\DsrmAdminLogonBehavior`. L’événement de sécurité 4657 enregistre une modification de valeur du registre lorsque le SACL de la clé est configuré pour auditer les opérations **Set Value**.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Microsoft : Réinitialiser le mot de passe de l’administrateur du Directory Services Restore Mode](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd)
 - [2] [ADSecurity : Persistance furtive dans Active Directory n° 11 — Directory Service Restore Mode](https://adsecurity.org/?p=1714)

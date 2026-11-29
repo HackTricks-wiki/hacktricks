@@ -236,7 +236,7 @@ Vous remarquerez peut-être que même après cette opération, **d’autres endr
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Table de partition GUID - Wikipédia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
 - [2] [Comment analyser les entrées NTFS $I30 (répertoire) pour rechercher des preuves de fichiers supprimés](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)

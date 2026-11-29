@@ -129,7 +129,7 @@ Get-ObjectAcl -DistinguishedName "dc=dollarcorp,dc=moneycorp,dc=local" -ResolveG
 - ID d’événement de sécurité 4670 (la stratégie d’audit de l’objet doit être activée) – Les autorisations d’un objet ont été modifiées
 - AD ACL Scanner - Créez et comparez des rapports d’ACL. [https://github.com/canix1/ADACLScanner](https://github.com/canix1/ADACLScanner)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Journal des modifications d’Impacket](https://github.com/fortra/impacket/blob/master/ChangeLog.md)
 - [2] [DirSync : exploiter les droits de réplication Get-Changes et Get-Changes-In-Filtered-Set](https://simondotsh.com/infosec/2022/07/11/dirsync.html)

@@ -145,7 +145,7 @@ Une équipe autorisée peut avoir besoin que le SOC de la cible ne reconnaisse p
 
 Cela crée une **absence de visibilité sur le participant à l’exercice**, et non une absence de visibilité pour la loi, le fournisseur ou la gouvernance.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [US DOJ — Cadre d’application de la réglementation sur les cryptomonnaies (exemple de peel-chain et enquêtes sur la DPRK)](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
 - [2] [US DOJ — Démantèlement de ChipMixer](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)

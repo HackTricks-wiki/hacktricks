@@ -69,7 +69,7 @@ Contrairement à `PYTHONWARNINGS`/`PYTHONPATH`, cette méthode exige que la cibl
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Hacking avec des variables d’environnement - elttam](https://www.elttam.com/blog/env/)
 - [2] [site — Hook de configuration spécifique au site](https://docs.python.org/3/library/site.html)

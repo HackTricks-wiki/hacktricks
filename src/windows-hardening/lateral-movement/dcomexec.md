@@ -239,7 +239,7 @@ SharpMove.exe action=dcom computername=remote.host.local command="C:\windows\tem
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Déplacement latéral à l’aide de l’objet COM MMC20.Application](https://enigma0x3.net/2017/01/05/lateral-movement-using-the-mmc20-application-com-object/)
 - [2] [Déplacement latéral via DCOM : deuxième round](https://enigma0x3.net/2017/01/23/lateral-movement-via-dcom-round-2/)

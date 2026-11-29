@@ -190,7 +190,7 @@ Une fonction auxiliaire appelable qui renvoie `bcrypt(user_input || secret)` peu
 
 L’utilisation d’un secret récupéré sur un autre compte exige également des preuves que le hachage exposé de celui-ci a été généré avec le **même** secret et la même transformation, ainsi qu’un identifiant ou un chemin de connexion distinct. Un utilitaire de hachage exécuté en tant que root ne doit être considéré comme un oracle que si l’utilisateur moins privilégié peut l’invoquer selon la politique effective ; l’énumération passive de l’hôte n’exige pas de l’appeler ni de lui soumettre des mots de passe choisis.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [SkullSecurity - Tout ce qu’il faut savoir sur les attaques par extension de longueur de hachage](https://www.skullsecurity.org/2012/everything-you-need-to-know-about-hash-length-extension-attacks)
 - [2] [NIST FIPS 198-1 - Code d’authentification de message par hachage à clé](https://csrc.nist.gov/pubs/fips/198-1/final)

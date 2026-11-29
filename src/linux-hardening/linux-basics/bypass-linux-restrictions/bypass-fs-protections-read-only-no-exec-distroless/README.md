@@ -117,7 +117,7 @@ En l’absence de protections **read-only/no-exec**, un canal de commande peut �
 
 Vous trouverez des **exemples** d’exploitation de vulnérabilités RCE pour obtenir des **reverse shells** en langage de script et exécuter des binaires depuis la mémoire dans [**DistrolessRCE**](https://github.com/carlospolop/DistrolessRCE).<sup>[[12]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [DEF CON 31 - Exploration de la manipulation de la mémoire Linux à des fins de furtivité et d’évasion](https://www.youtube.com/watch?v=poHirez8jk4)
 - [2] [Intrusions furtives avec DDexec-ng et dlopen() en mémoire - HackTricks Track 2023](https://www.youtube.com/watch?v=VM_gjjiARaU)

@@ -125,7 +125,7 @@ Recherchez un domaine (registrar, dates d’enregistrement et d’expiration, se
 
 [NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) fournit une interface en ligne de découverte de sous-domaines.<sup>[[31]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Project Honey Pot](https://www.projecthoneypot.org/)
 - [2] [API de BotScout](https://botscout.com/api.htm)

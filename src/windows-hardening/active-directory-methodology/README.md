@@ -1079,7 +1079,7 @@ Pour détecter les techniques AD courantes, **ne vous fiez pas uniquement aux ar
   - **Usurpation de tickets** : L’utilisation de clés **aes** pour créer des tickets aide à éviter la détection en évitant de rétrograder vers NTLM.
   - **Attaques DCSync** : Il est conseillé de les exécuter depuis un hôte qui n’est pas un contrôleur de domaine pour éviter la détection par ATA, car une exécution directe depuis un contrôleur de domaine déclenchera des alertes.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Guide d’attaque des relations d’approbation de domaine](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
 - [2] [Forger des relations d’approbation pour la déception dans Active Directory](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)

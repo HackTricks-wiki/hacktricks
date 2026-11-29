@@ -247,7 +247,7 @@ Cela relève simultanément de plusieurs catégories de risques liés à l’IA 
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Top 10 des vulnérabilités du machine learning selon OWASP](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google SAIF (Secure AI Framework) – Risques](https://saif.google/secure-ai-framework/risks)

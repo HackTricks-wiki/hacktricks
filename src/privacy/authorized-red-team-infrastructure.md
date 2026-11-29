@@ -139,7 +139,7 @@ N'ajoutez pas d'anti-forensics, de destruction de logs, de relais compromis ou d
 - [ ] Les dossiers abuse du fournisseur sont clôturés et le client reçoit les indicateurs finaux des sources.
 - [ ] Un second opérateur vérifie qu'aucune infrastructure ne reste active.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [NIST CSRC — Règles d'engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
 - [2] [NIST SP 800-115 — Guide technique des tests et évaluations de la sécurité de l'information](https://csrc.nist.gov/pubs/sp/800/115/final)

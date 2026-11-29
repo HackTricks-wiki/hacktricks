@@ -129,7 +129,7 @@ Sélectionnez ensuite les contrôles durables les plus limités. Un plan compliq
 | Bitcoin, PayJoin/CoinJoin, Lightning et Monero | [Confidentialité des cryptomonnaies](cryptocurrency-privacy.md) | [Test de confidentialité des paiements](reproducible-privacy-testing.md#payment-privacy-test) |
 | Silent Payments, Zcash, Taler et e-cash fédéré | [Protocoles de paiement préservant la confidentialité](privacy-preserving-payment-protocols.md) | [Test de confidentialité des paiements](reproducible-privacy-testing.md#payment-privacy-test) |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [EFF Surveillance Self-Defense — Votre plan de sécurité](https://ssd.eff.org/module/your-security-plan)
 - [2] [US Code, 18 USC §1030 — Fraude et activités connexes liées aux ordinateurs](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)

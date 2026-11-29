@@ -119,7 +119,7 @@ Pour l’énumération côté broker et le workflow de messages conservés, voir
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [ADIDNS Revisited - WPAD, GQBL, and More](https://www.netspi.com/blog/technical-blog/network-pentesting/adidns-revisited/) (2018, still the de-facto reference for wildcard/WPAD attacks)
 - [2] [Usurpation d’enregistrements DNS en abusant des mises à jour DNS dynamiques de DHCP](https://www.akamai.com/blog/security-research/spoofing-dns-by-abusing-dhcp) (Dec 2023)

@@ -310,7 +310,7 @@ Il s’agit de détails d’implémentation, et non d’une API publique de poli
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Apple - Guide de programmation du système de fichiers](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 - [2] [Apple - Guide de programmation des bundles](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AboutBundles/AboutBundles.html)

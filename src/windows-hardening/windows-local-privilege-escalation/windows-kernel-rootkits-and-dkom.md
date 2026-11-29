@@ -87,7 +87,7 @@ Le signal le plus fort est un désaccord entre les couches, pas un nom de fichie
 4. Les callbacks d’objets/registre/processus/images, les instances de minifilter et les hooks dont les adresses n’appartiennent pas à un driver normalement énuméré.
 5. Les différences entre les inventaires de processus, modules, callbacks et réseaux fondés sur des listes et ceux fondés sur des scans.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Kaspersky Securelist - HoneyMyte améliore CoolClient avec un rootkit signé du kernel Windows](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
 - [2] [README de LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/README.md)

@@ -509,7 +509,7 @@ Le déchiffrement révèle la configuration JSON complète, y compris chaque **v
 
 > CONSEIL : les autres artefacts chiffrés (`*.mtt`, `*.mtp`, `*.mtc`, `*.ztc`) sont protégés par DPAPI **sans** entropie (`16` octets nuls). Ils peuvent donc être déchiffrés directement avec `ProtectedData.Unprotect` dès que les privilèges SYSTEM sont obtenus.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Synacktiv – Peut-on faire confiance à votre zero trust ? Contournement des vérifications de posture de Zscaler](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
 - [2] [Secrets DPAPI. Analyse de sécurité et récupération de données dans DPAPI](https://www.passcape.com/index.php?section=docsys&cmd=details&id=28#13)

@@ -124,7 +124,7 @@ implant -> synthetic state -> sensitive API
 
 Le résultat constitue une importante défaillance de la frontière de confiance pour les détections fondées sur la pile : une chaîne peut ne contenir que des PC mappés et symbolisables de frameworks Apple sans pour autant représenter le flux de contrôle réel. La sortie d’unwind doit donc être corroborée par des éléments indépendants concernant la provenance de la mémoire exécutable du thread et les transitions réelles autour de l’API sensible, plutôt que d’être considérée comme une trace d’exécution.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [MDSec - Internes de la pile ARM64 et obfuscation sur Apple Silicon](https://mdsec.co.uk/2026/08/arm64-stack-internals-and-obfuscation-on-apple-silicon/)
 - [2] [LLVM - Définitions de l’encodage compact unwind de Mach-O](https://github.com/llvm/llvm-project/blob/main/libunwind/include/mach-o/compact_unwind_encoding.h)

@@ -157,7 +157,7 @@
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Avis de sécurité Sudo : modification arbitraire de fichiers avec sudoedit](https://www.sudo.ws/security/advisories/sudoedit_any/)
 - [2] [Documentation Oracle Linux : configuration drop-in de systemd](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)

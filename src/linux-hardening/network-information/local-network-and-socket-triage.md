@@ -248,7 +248,7 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Privilégiez les services accessibles uniquement localement, exécutés par un utilisateur plus privilégié, exposant des fonctions d’administration/de débogage ou faisant confiance aux clients du loopback/réseau de conteneurs.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [ss(8) — page de manuel Linux](https://man7.org/linux/man-pages/man8/ss.8.html)
 - [2] [ip(8) — page de manuel Linux](https://man7.org/linux/man-pages/man8/ip.8.html)

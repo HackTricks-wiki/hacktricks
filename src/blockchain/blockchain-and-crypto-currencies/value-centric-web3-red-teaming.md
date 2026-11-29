@@ -101,7 +101,7 @@ Utilisez ces plans reproductibles pour concevoir des simulations directement li�
   2. Accélérez les transferts pour mettre à l’épreuve le délai de surveillance (plusieurs sauts en quelques minutes/blocs).
 - **Mesure** : Temps nécessaire pour corréler les événements entre la télémétrie et les outils commerciaux d’analyse de chaîne, exhaustivité du parcours reconstitué, capacité à identifier les points d’étranglement à geler en cas d’incident réel et précision des alertes concernant la vélocité/valeur cross-chain anormale.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Cadre de cybermenaces AADAPT(TM) pour les actifs numériques (MITRE)](https://www.mitre.org/sites/default/files/2025-05/PR-25-1118-aadpt-cyber-threat-framework-for-digital-assets.pdf)
 - [2] [Le framework MITRE AADAPT comme feuille de route pour une équipe rouge (Bishop Fox)](https://bishopfox.com/blog/mitre-aadapt-framework-as-a-red-team-roadmap)

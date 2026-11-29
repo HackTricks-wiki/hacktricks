@@ -121,7 +121,7 @@ Cela est particulièrement utile lorsque la chaîne intéressante n'existait que
 
 Pour la recherche dédiée de secrets, les dorks GitHub à l'échelle d'une organisation et les outils tels que TruffleHog/Gitleaks, consultez [la page GitHub sur les secrets leaked](github-leaked-secrets.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Syntaxe de GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)

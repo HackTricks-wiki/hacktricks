@@ -274,7 +274,7 @@ Lorsqu’un fichier est téléchargé dans Safari, s’il s’agit d’un fichie
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Cueillette de pommes : Red Teaming des environnements MacOS en 2021 - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
 - [2] [Présentation de MacHound : une solution aux attaques basées sur Active Directory sur macOS](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)

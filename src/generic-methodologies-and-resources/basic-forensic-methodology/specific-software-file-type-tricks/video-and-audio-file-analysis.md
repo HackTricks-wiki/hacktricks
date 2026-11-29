@@ -12,7 +12,7 @@ Les défis vidéo impliquent souvent des formats conteneurs qui regroupent des f
 
 Cet ensemble d’outils souligne la polyvalence requise dans les CTF challenges, où les participants doivent employer un large éventail de techniques d’analyse et de manipulation pour découvrir des données cachées dans des fichiers audio et vidéo.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Analyse des fichiers vidéo et audio – Guide de terrain CTF de Trail of Bits](https://trailofbits.github.io/ctf/forensics/)
 

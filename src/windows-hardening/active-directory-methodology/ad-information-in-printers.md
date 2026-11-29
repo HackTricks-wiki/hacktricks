@@ -138,7 +138,7 @@ Utilisez le résultat uniquement pour valider des actifs autorisés. La validit�
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Ce n’est qu’une imprimante… Que pourrait-il arriver de pire ?](https://grimhacker.com/2018/03/09/just-a-printer/)
 - [2] [Imprimante multifonction Xerox Versalink C7025 : vulnérabilités de l’attaque Pass-Back (corrigées)](https://www.rapid7.com/blog/post/2025/02/14/xerox-versalink-c7025-multifunction-printer-pass-back-attack-vulnerabilities-fixed/)

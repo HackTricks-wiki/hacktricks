@@ -113,7 +113,7 @@ La leçon essentielle n’est pas l’implémentation exacte de l’exploit hist
 
 Des CVE récentes touchant les runtimes, comme `CVE-2024-21626` dans `runc`, les race conditions de montage de BuildKit et les bugs d’analyse de containerd, renforcent le même point. La version du runtime et son niveau de correctifs font partie de la frontière de sécurité, ce ne sont pas de simples détails de maintenance.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Sortir de Docker via runC – Explication de CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
 

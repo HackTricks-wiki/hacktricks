@@ -357,7 +357,7 @@ Ajoutez `--grep 'Invalid user' --case-sensitive` ou `-k` (messages du noyau uniq
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [eBPFmon : un nouvel outil pour explorer et interagir avec les applications eBPF](https://redcanary.com/blog/linux-security/ebpfmon/)
 - [2] [Comment utiliser la commande journalctl pour afficher les journaux Linux](https://www.hostinger.com/tutorials/journalctl-command)

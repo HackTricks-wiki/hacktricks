@@ -94,7 +94,7 @@ Sous Linux, le PID namespace ancêtre de l'hôte peut voir les processus du PID 
 
 Lorsque les identifiants, capabilities et la policy LSM/ptrace de l'hôte l'autorisent, un enquêteur de l'hôte disposant des privilèges appropriés peut **extraire la mémoire des processus** et rechercher des **identifiants**, [**comme dans l'exemple suivant**](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#process-memory).<sup>[[15]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Diff d'un container Docker](https://docs.docker.com/reference/cli/docker/container/diff/)
 - [2] [Copie d'un container Docker](https://docs.docker.com/reference/cli/docker/container/cp/)

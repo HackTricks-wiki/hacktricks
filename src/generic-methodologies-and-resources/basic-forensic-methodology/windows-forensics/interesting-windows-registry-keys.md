@@ -86,7 +86,7 @@ Les ruches du registre Windows sont l’un des moyens les plus rapides de passer
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Aide-mémoire sur l’analyse forensique du registre Windows 2026 - Cyber Triage](https://www.cybertriage.com/blog/windows-registry-forensics-cheat-sheet-2026/)
 - [2] [Analyse forensique des périphériques USB sous Windows 10 et 11 - ElcomSoft](https://blog.elcomsoft.com/2026/02/usb-device-forensics-on-windows-10-and-11/)

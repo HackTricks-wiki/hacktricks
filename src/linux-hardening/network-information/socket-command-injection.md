@@ -71,7 +71,7 @@ Notes :
 - Cette classe de bugs résulte du fait de faire confiance à des valeurs dérivées de l'état d'un client non privilégié (TIDs) et de les associer à des signal handlers ou à une logique privilégiés.<sup>[[1]](#references)</sup>
 - Renforcez la sécurité en imposant l'authentification sur le socket, en validant les formats des messages et en découplant les opérations privilégiées des identifiants de thread fournis de l'extérieur.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Jailbreak webOS pour le plaisir (juste pour le plaisir)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [Path Traversal, Authentication Bypass et prise de contrôle complète d'un appareil LG WebOS TV (SSD Disclosure)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)

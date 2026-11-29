@@ -28,7 +28,7 @@ Pour associer une autorisation Automation à son émetteur et à son destinatair
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation Apple pour les développeurs - Gestionnaire Apple Event](https://developer.apple.com/documentation/applicationservices/apple_event_manager)
 - [2] [Documentation Apple pour les développeurs - Droits d’exception temporaires de l’App Sandbox](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html)

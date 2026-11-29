@@ -28,7 +28,7 @@ curl -fsS -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/
 
 Le mécanisme ne nécessite **pas** le titre de l’issue, les marqueurs `hel`/`hey` ni les choix de chiffrement particuliers présentés ici ; ceux-ci identifient une implémentation. L’idée réutilisable consiste à séparer l’état mutable de l’hôte des objets chiffrés bidirectionnels, et à lier les deux à un ID d’hôte.<sup>[[1]](#references)</sup> Pour un autre transport basé sur les issues GitHub, consultez les [notes sur le listener personnalisé d’AdaptixC2](basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md#custom-listener-profiles-dont-hard-code-only-the-classic-http-schema). Pour une solution de repli utilisant des commentaires d’issue et faisant tourner les identifiants du dépôt au lieu de transporter l’état de session, consultez [Services web et résolveurs dead-drop](../privacy/offensive-infrastructure-and-attribution-evasion.md#web-services-and-dead-drop-resolvers).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [2] [GitHub Docs – Points de terminaison de l’API REST pour les issues](https://docs.github.com/en/rest/issues/issues)

@@ -192,7 +192,7 @@ Utilisez un langage exprimant le niveau de confiance :
 
 Conservez toujours au moins deux hypothèses : infrastructure opérée par l’acteur contre intermédiaire compromis/partagé ; acteur unique contre service multi-tenant ; évasion délibérée contre comportement légitime lié à la confidentialité/CDN. La capacité à expliquer l’incertitude fait partie d’une détection correcte.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Google Cloud/Mandiant — Les acteurs d’espionnage liés à la Chine utilisent des réseaux ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 - [2] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)

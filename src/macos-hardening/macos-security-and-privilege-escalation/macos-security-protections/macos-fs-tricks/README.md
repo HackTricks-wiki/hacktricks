@@ -457,7 +457,7 @@ Cette fonctionnalité est particulièrement utile pour prévenir certaines caté
 - `guarded_close_np` : Le ferme
 - `change_fdguard_np` : Modifie les indicateurs de garde d’un descripteur (et peut même supprimer la protection)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [POSIX.1-2024 — Définitions de base, chap. 4 (Autorisations d’accès aux fichiers, protection des répertoires, résolution des noms de chemin)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
 - [2] [`chmod(1)` page de manuel](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)

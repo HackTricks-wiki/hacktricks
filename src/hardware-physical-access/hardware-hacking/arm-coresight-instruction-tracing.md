@@ -50,7 +50,7 @@ Deux actions indépendantes du firmware peuvent interrompre une trace valide. Un
 
 Par ailleurs, le firmware peut remapper la broche SWO vers un autre périphérique. Dans l’exemple, la configuration de la fonction alternative GPIO a basculé PB3 vers SDA d’I2C2 ; aucun réglage du décodeur ne pouvait donc rétablir la trace sur ce fil. Repérez l’initialisation GPIO concernée dans le firmware, puis remplacez ses points d’appel par des NOP Thumb de taille correspondante (`0xBF00` par demi-mot) ou arrêtez le cœur et rétablissez via SWD une configuration de broche compatible avec la trace. Ces deux méthodes peuvent désactiver le périphérique déplacé ; une restauration à l’exécution peut également être écrasée à nouveau par le firmware. Lors de la restauration de la broche à l’exécution, réglez le diviseur SWO en fonction du HCLK actuel.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Suivre les instructions : traçage ARM en direct avec ETM, ITM et TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples : configuration STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)

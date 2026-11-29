@@ -226,7 +226,7 @@ Utilisez `display()` pour les entrées non fiables et ne transmettez pas de cha�
 * **Interdisez les balises `<py-script>` / `<script type="py">` fournies par l’utilisateur** – assainissez le HTML sur le serveur avant de le renvoyer à d’autres utilisateurs.
 * **Isolez les workers** – si vous n’avez pas besoin d’un accès synchrone au DOM depuis les workers, activez le flag `sync_main_only` afin d’éviter `SharedArrayBuffer` et les exigences associées en matière d’en-têtes CORS.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
 - [2] [Documentation des built-ins de PyScript – `display` et `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)

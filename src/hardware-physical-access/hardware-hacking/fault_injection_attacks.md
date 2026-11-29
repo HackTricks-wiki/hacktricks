@@ -6,7 +6,7 @@ La fault injection — souvent appelée **glitching** dans le domaine de la séc
 
 Les techniques courantes modifient la tension d’alimentation ou l’horloge, injectent des interférences électromagnétiques ou utilisent une stimulation optique ou laser.<sup>[[1]](#references)</sup> Leur précision et leur caractère invasif varient, mais les tests réussis nécessitent généralement un déclencheur reproductible et des balayages systématiques des paramètres de synchronisation, de largeur d’impulsion et d’intensité. Commencez par établir une référence stable, consignez séparément les réinitialisations et les sorties malformées, et ne modifiez qu’un seul paramètre à la fois.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Hayashi et al. - Méthode non invasive d’injection de fautes sans déclencheur, fondée sur des interférences électromagnétiques intentionnelles](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Documentation ChipWhisperer - Présentation et comparaison du matériel de capture](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)

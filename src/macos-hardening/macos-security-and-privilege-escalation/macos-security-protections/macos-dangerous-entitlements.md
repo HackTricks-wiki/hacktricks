@@ -282,7 +282,7 @@ Pour une analyse détaillée de l’exploitation d’IOKit/DriverKit, voir :
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [XNU — `bsd/sys/codesign.h` (opérations `CS_OPS_*` et `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [2] [XNU — `bsd/kern/kern_proc.c` (gestionnaire `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)

@@ -106,7 +106,7 @@ L’ébauche précédente affirmait également qu’une configuration EM de **50
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation ChipWhisperer](https://chipwhisperer.readthedocs.io/en/latest/)
 - [2] [Article sur l’attaque Hertzbleed](https://www.hertzbleed.com/)

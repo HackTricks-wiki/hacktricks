@@ -591,7 +591,7 @@ npm start
 
 Ancienne adresse publiée pour les favoris existants : [Applications de bureau Electron](https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-web/electron-desktop-apps/index.html#rce-xss--contextisolation). L’ancienne route de la page entière redirige ici ; l’ancre historique n’est pas maintenue.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Hameçonnage et collecte d’identifiants dans les applications Electron](https://shabarkin.medium.com/unsafe-content-loading-electron-js-76296b6ac028)
 - [2] [Lecture arbitraire de fichiers dans l’application de bureau Facebook Messenger](https://medium.com/@renwa/facebook-messenger-desktop-app-arbitrary-file-read-db2374550f6d)

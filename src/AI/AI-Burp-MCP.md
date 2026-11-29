@@ -251,7 +251,7 @@ Mises en garde opérationnelles : les backends cloud peuvent exfiltrer des cooki
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Intégration de Burp MCP et Codex CLI et correctif du handshake Caddy](https://pentestbook.six2dez.com/others/burp)
 - [2] [BApp Burp MCP Server](https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc)

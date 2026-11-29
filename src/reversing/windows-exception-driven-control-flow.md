@@ -68,7 +68,7 @@ popfq
 
 Si le gestionnaire ne veut qu'une seule étape, effacez `0x100` dans `EFlags` du contexte repris avant de continuer. Distinguez également les étapes déclenchées par TF des événements de points d'arrêt matériels en vérifiant l'adresse déclenchante et l'état du débogage ; les deux peuvent apparaître comme `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Pour les paramètres de première et seconde chance `sxe`, `sxd` et `sxi` de WinDbg, consultez [Automatisation des exceptions WinDbg](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Check Point Research - Anti-Debug : exceptions](https://anti-debug.checkpoint.com/techniques/exceptions.html)
 - [2] [Microsoft Learn - Gestion des exceptions par le débogueur](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)

@@ -48,7 +48,7 @@ Il s’agit d’un risque lié à un processus physique, et non d’une preuve d
 - [Tests OPC UA](../network-services-pentesting/4840-pentesting-opc-ua.md) couvre le service d’échange de données industrielles.
 - [Tests BACnet](../network-services-pentesting/47808-udp-bacnet.md) couvre les réseaux de contrôle de l’automatisation des bâtiments.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [NIST SP 800-82 Rev. 3 - Guide de sécurité des technologies opérationnelles (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 - [2] [Synacktiv - Contournement de l’authentification sur les Danfoss System-Managers SM800 et SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)

@@ -88,7 +88,7 @@ La CLI définit les options et noms de sortie suivants :<sup>[[2]](#references)<
 - Traitez les URL de webhook extraites comme des identifiants. Ne les invoquez pas uniquement pour vérifier si elles sont actives ; conservez-les de manière sécurisée, coordonnez leur révocation ou leur rotation, et utilisez les données de télémétrie réseau associées pour la recherche rétrospective des menaces.<sup>[[7]](#references)</sup>
 - La suppression côté serveur ne garantit pas que les octets mis en cache localement ont été détruits. Si une acquisition est possible, collectez l’intégralité du répertoire `Cache` ainsi que les caches frères associés (`Code Cache`, `GPUCache`) avant leur éviction ou la recréation du cache.<sup>[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Suite d’investigation forensique Discord (CLI/GUI)](https://github.com/jwdfir/discord_cache_parser)
 - [2] [CLI de la suite d’investigation forensique Discord](https://raw.githubusercontent.com/jwdfir/discord_cache_parser/refs/heads/main/discord_forensic_suite_cli)

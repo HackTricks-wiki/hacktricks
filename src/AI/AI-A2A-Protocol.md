@@ -125,7 +125,7 @@ Les champs de la fiche d’agent et les résultats des tâches sont également d
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Spécification du protocole A2A](https://a2a-protocol.org/latest/specification/)
 - [2] [Blog des développeurs Google — Annonce du protocole Agent2Agent (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

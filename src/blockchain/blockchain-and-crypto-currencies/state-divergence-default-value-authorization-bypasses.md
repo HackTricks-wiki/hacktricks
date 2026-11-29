@@ -75,7 +75,7 @@ Les propriétés de régression les plus révélatrices sont :<sup>[[1]](#refere
 - Les tentatives infructueuses de s’octroyer des droits ne modifient pas l’ACL et n’activent pas d’appels privilégiés en aval.
 - Les changements de mode ne peuvent pas modifier silencieusement la représentation qu’un contrôle d’autorisation considère comme faisant autorité.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [La divergence d’état permet un accès non autorisé (Trail of Bits)](https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/)
 - [2] [Provenance PR #2734 - Corriger les vérifications d’offre périmées](https://github.com/provenance-io/provenance/pull/2734)

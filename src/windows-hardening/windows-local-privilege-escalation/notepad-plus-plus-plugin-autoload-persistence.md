@@ -98,7 +98,7 @@ Un plugin weaponized peut transformer Notepad++ en **reflective DLL loader** :<s
 - Établir une base de référence des plugins légitimes et examiner toute nouvelle DLL qui exporte l’interface normale des plugins Notepad++ mais lance également des shells, PowerShell ou des balises réseau.
 - Imposer l’installation des plugins uniquement via **Plugins Admin** et restreindre l’exécution des copies portables depuis des chemins non fiables.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [TrustedSec - Plugins Notepad++ : Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Manuel utilisateur Notepad++ - Plugins](https://npp-user-manual.org/docs/plugins/)

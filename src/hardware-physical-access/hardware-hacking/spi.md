@@ -100,7 +100,7 @@ python main.py single_lane_boot.csv --merge quad_boot.txt -o recovered_flash.bin
 
 Le résultat reste une observation partielle, et non une image complète de la puce.<sup>[[5]](#references)[[6]](#references)</sup> Pour examiner séparément les écritures, corrélez `0x06` (activation de l’écriture), les interrogations d’état `0x05`, les opcodes d’effacement et les commandes de programmation de page `0x02`. Les données de programmation de page suivent l’adresse sur MOSI et ne sont pas incluses dans une reconstruction en lecture seule.<sup>[[5]](#references)</sup> Analysez l’image obtenue avec l’[analyse de firmware](../firmware-analysis/), tout en conservant les informations de couverture de lecture.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Analog Devices — Introduction à l’interface SPI](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html)
 - [2] [Manuel de flashrom — programmeur SPI CH341A et options de lecture/écriture](https://flashrom.org/classic_cli_manpage.html)

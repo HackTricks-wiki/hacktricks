@@ -562,7 +562,7 @@ Cela signifie que **la liaison matérielle empêche l’export hors de l’appar
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Unit 42 – Enquête sur des années d’opérations passées inaperçues visant des secteurs de grande valeur](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
 - [2] [0xdf – HTB/VulnLab JobTwo : hameçonnage par macro VBA Word via SMTP → déchiffrement des identifiants hMailServer → CVE-2023-27532 de Veeam pour obtenir SYSTEM](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)

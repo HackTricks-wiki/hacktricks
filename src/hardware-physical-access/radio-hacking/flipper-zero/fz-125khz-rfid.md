@@ -45,7 +45,7 @@ De même, la carte HID illustrée n’affiche que deux des trois octets de son i
 
 Après avoir lu un tag ou saisi son identifiant manuellement, Flipper Zero peut émuler l’identifiant enregistré. Pour les tags inscriptibles compatibles, il peut également écrire les données enregistrées sur une carte compatible.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Flipper Zero : exploration des protocoles RFID](https://blog.flipperzero.one/rfid/)
 

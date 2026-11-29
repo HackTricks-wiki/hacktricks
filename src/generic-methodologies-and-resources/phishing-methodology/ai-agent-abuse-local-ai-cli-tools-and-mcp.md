@@ -151,7 +151,7 @@ Pour une mission commençant par un endpoint MCP distant accessible, suivez le [
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Attirer l’attention : comment les adversaires détournent les outils CLI d’IA (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
 - [2] [Protocole Model Context (MCP)](https://modelcontextprotocol.io)

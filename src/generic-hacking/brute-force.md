@@ -1021,7 +1021,7 @@ Cracking des hashes d’applications courantes
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [À l’intérieur de GoBruteforcer : paramètres serveur par défaut générés par l’IA, mots de passe faibles et campagnes axées sur les cryptomonnaies](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
 - [2] [John the Ripper : `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)

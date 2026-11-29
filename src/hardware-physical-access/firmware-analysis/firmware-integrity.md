@@ -134,7 +134,7 @@ Utilisez cette méthode pour :
 - Tester de petits payloads avant de les graver dans la Flash
 - Récupérer en toute sécurité des pointeurs de fonction, des chaînes et des tables de descripteurs
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Pwnd Blaster : pirater votre PC à l’aide de votre haut-parleur sans jamais le toucher](https://blog.nns.ee/2026/06/03/katana-badusb/)
 - [2] [kit de modification de firmware](https://github.com/rampageX/firmware-mod-kit)

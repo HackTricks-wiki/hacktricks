@@ -211,7 +211,7 @@ C'est important aussi bien pour l'offensive que pour le triage : si `/etc/pam.d/
 Des rapports récents de 2025 sur la backdoor Linux **Plague** ont montré que cette idée fondamentale avait été poussée plus loin : un composant PAM malveillant doté d'un **mot de passe de contournement statique**, ainsi que le nettoyage des variables d'environnement liées à SSH et de l'historique du shell (`HISTFILE=/dev/null`) afin de réduire les traces de session après la connexion.<sup>[[3]](#references)</sup> C'est une piste de chasse utile, car la logique de la backdoor peut résider dans PAM, tandis que les artefacts de furtivité n'apparaissent qu'**après** la réussite de l'authentification.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [pam.conf(5) / pam.d(5) - Manuel Linux-PAM](https://man7.org/linux/man-pages/man5/pam.d.5.html)
 - [2] [Le manuel de l'opérateur clandestin : infiltration des réseaux de télécommunications mondiaux - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)

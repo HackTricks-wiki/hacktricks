@@ -183,7 +183,7 @@ L’abus ne réside pas dans le fait qu’un hardlink modifie les permissions. I
 - Surveillez `/etc/ld.so.preload`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/` et les fichiers SUID inattendus.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 - Examinez les fichiers SUID liés par hardlink et enquêtez sur les wrappers SUID personnalisés situés en dehors des chemins système standard.<sup>[[9]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [ld.so(8) — page de manuel Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)
 - [2] [strace(1) — page de manuel Linux](https://man7.org/linux/man-pages/man1/strace.1.html)

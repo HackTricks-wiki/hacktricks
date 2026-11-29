@@ -292,7 +292,7 @@ Découvrez comment les rôles SQL par défaut des **Management Points** SCCM peu
 sccm-management-point-relay-sql-policy-secrets.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [ScorpionesLabs – MSSqlPwner](https://github.com/ScorpionesLabs/MSSqlPwner)
 - [2] [NetSPI – PowerUpSQL](https://github.com/NetSPI/PowerUpSQL)

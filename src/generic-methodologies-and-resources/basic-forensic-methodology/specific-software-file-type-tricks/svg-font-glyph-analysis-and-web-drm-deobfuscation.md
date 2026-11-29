@@ -276,7 +276,7 @@ Ajustez la paramétrisation (ASIN du livre, fenêtre de pages, viewport) pour co
 - Dans le test cité de 920 pages, 361 glyphes uniques ont été identifiés (100 %) avec un SSIM moyen de 0,9527.<sup>[[1]](#references)</sup>
 - Le rapport source décrit l’EPUB reconstruit comme étant presque impossible à distinguer de l’original.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Comment j’ai inversé l’obfuscation Web de Kindle d’Amazon parce que leur application était nulle (Pixelmelt)](https://blog.pixelmelt.dev/kindle-web-drm/)
 - [2] [CairoSVG – moteur de rendu SVG vers PNG](https://cairosvg.org/)

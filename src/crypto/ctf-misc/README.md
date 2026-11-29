@@ -30,7 +30,7 @@ Si un défi accepte du code source dans un langage ésotérique et l’exécute 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Esolang, le wiki des langages de programmation ésotériques](https://esolangs.org/wiki/Main_Page)
 - [2] [WolvCTF 2024 : writeup original de Befuddled1](https://github.com/C0d3-Bre4k3rs/WolvCTF2024-Writeups/blob/main/befuddled1/README.md)

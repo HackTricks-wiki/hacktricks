@@ -296,7 +296,7 @@ Keras existe dans plusieurs bases de code et générations, avec des garde-fous 
 
 Répétez les tests sur les différentes bases de code et les différents formats (.keras et HDF5 legacy) afin de détecter les régressions ou les garde-fous manquants.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Recherche de vulnérabilités dans la désérialisation des modèles Keras (blog huntr)](https://blog.huntr.com/hunting-vulnerabilities-in-keras-model-deserialization)
 - [2] [Keras PR #20751 – Ajout de vérifications à la sérialisation](https://github.com/keras-team/keras/pull/20751)

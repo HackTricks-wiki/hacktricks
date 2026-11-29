@@ -10,7 +10,7 @@ Carlos dirige HackTricks. Le projet est un wiki communautaire consacré à la cy
 
 HackTricks offre également aux chercheurs un espace où partager leurs nouvelles découvertes, permettant aux lecteurs de rester au fait des techniques de sécurité actuelles.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [HackTricks-wiki/hacktricks — Dépôt GitHub](https://github.com/HackTricks-wiki/hacktricks)
 

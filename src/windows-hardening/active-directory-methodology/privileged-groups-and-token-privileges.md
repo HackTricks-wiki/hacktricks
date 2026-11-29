@@ -383,7 +383,7 @@ L'impossibilité d'énumérer les services n'exclut pas l'accès à un **service
 
 Si l'ACL d'un service accorde à ce groupe les droits de modification et de démarrage, configurez le service pour exécuter une commande arbitraire, démarrez-le en tant que `LocalSystem`, puis restaurez son `binPath` d'origine. Si le contrôle des services est verrouillé, repliez-vous sur les techniques `Backup Operators` ci-dessus pour copier `NTDS.dit`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [ired.team – Comptes privilégiés et privilèges de jeton](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)
 - [2] [Tarlogic – Abus de SeLoadDriverPrivilege pour l'escalade de privilèges](https://www.tarlogic.com/en/blog/abusing-seloaddriverprivilege-for-privilege-escalation/)

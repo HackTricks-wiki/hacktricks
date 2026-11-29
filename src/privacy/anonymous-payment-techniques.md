@@ -659,7 +659,7 @@ Payment denial, a compliance review or a wallet going offline does not prove tha
 6. Test backup/recovery and deliberate audit disclosure.
 7. Keep required source, ownership, tax, sanctions and engagement records accurate but access-controlled.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 - [2] [US CFPB — Observations on data collection by large payment platforms](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)

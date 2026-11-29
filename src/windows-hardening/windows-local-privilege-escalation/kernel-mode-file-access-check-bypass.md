@@ -105,7 +105,7 @@ Pour le code des drivers, appliquez ces règles :<sup>[[3]](#references)[[4]](#r
 - Évitez les classes `File*BypassAccessCheck` pour les opérations déclenchées par l’utilisateur. Si le code interne en a réellement besoin, protégez ce chemin par une décision d’autorisation indépendante des indicateurs d’accès contrôlés par l’utilisateur.
 - Appliquez les correctifs aux systèmes concernés. La surface vulnérable est pertinente lorsque Virtual Machine Platform charge `storvsp.sys`.<sup>[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Microsoft Security Response Center - CVE-2025-59517](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59517)
 - [2] [Microsoft Security Response Center - CVE-2025-64673](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64673)

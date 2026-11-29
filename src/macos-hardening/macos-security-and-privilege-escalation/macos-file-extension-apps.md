@@ -209,7 +209,7 @@ Si votre objectif est d’obtenir une exécution passive de code en vous content
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Objective-See - Exploitation à distance de Mac via des schémas d’URL personnalisés](https://objective-see.org/blog/blog_0x38.html)
 - [2] [Jamf Threat Labs - Contourner Gatekeeper : examen approfondi des failles de Gatekeeper sur macOS](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)

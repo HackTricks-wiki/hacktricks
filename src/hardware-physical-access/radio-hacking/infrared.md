@@ -133,7 +133,7 @@ Le firmware 1.0 (septembre 2024) a élargi la bibliothèque de télécommandes u
 * Déployez des filtres anti-IR ou des détecteurs d’onde continue autour des zones classifiées afin de neutraliser les canaux de communication optiques clandestins.
 * Surveillez l’intégrité du firmware des caméras et appareils IoT qui exposent des LED IR contrôlables.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Article de blog de Flipper Zero sur l’infrarouge](https://blog.flipperzero.one/infrared/)
 - [2] [Attaque EvilScreen : piratage de téléviseurs connectés par imitation de télécommande multicanal (arXiv:2210.03014)](https://arxiv.org/abs/2210.03014)

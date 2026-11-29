@@ -56,7 +56,7 @@ Appliquez les exigences de traitement des certificats de la RFC 5280 lors de l�
 
 Certificate Transparency fournit des journaux consultables publiquement des certificats émis.<sup>[[6]](#references)</sup> Recherchez un domaine avec crt.sh lors d’une découverte autorisée des actifs.<sup>[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation OpenSSL - `openssl-x509`](https://docs.openssl.org/master/man1/openssl-x509/)
 - [2] [Documentation OpenSSL - `openssl-asn1parse`](https://docs.openssl.org/master/man1/openssl-asn1parse/)

@@ -69,7 +69,7 @@ Il s’agit d’une technique au stade de la recherche en **white-box**, et non 
 
 Les MLP d’images rendent la composition de features particulièrement directe. Un transformer est plus difficile à manipuler, car l’attention doit rassembler les activations des features choisies dans le même flux résiduel ; l’article ne montre pas comment forcer cela pour une combinaison hors distribution. Les affirmations concernant la manipulation des directions comportementales ou de refus, les systèmes de vision physique ou les modèles de pointe restent donc des hypothèses.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Wilkinson and Anley — A Preliminary Investigation Into Interpretable Adversarial Attacks Through Feature Interference in Superposition (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpretable Adversarial Attacks in Superposition](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)

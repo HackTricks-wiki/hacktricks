@@ -23,7 +23,7 @@ Commencez par calibrer la procédure sur un appareil que vous contrôlez : deman
 
 Chaque requête consomme une clé à usage unique. Un oracle utilisé de manière prolongée nécessite donc un client personnalisé capable de récupérer les prekeys à répétition ; l’artefact public ne montre que des requêtes manuelles. Maintenir la réserve vide peut amener d’autres utilisateurs à établir de nouvelles sessions sans prekey à usage unique. Cela réduit la forward secrecy des premiers messages jusqu’à une nouvelle étape de ratchet, mais l’exploitation d’un ciphertext enregistré nécessite également d’accéder au ciphertext E2EE, puis de compromettre ultérieurement les clés privées à long et moyen terme concernées. Les sessions déjà établies ne sont pas automatiquement rétrogradées.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Prekey Pogo : enquête sur les problèmes de sécurité et de confidentialité du mécanisme de handshake de WhatsApp](https://www.usenix.org/system/files/woot25-gegenhuber.pdf)
 - [2] [Le protocole d’accord de clés X3DH](https://signal.org/docs/specifications/x3dh/)

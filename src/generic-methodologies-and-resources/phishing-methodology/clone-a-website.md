@@ -29,7 +29,7 @@ Le dépôt de Social-Engineer Toolkit (SET) présente SET comme un framework ope
 ```bash
 #https://github.com/trustedsec/social-engineer-toolkit
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Manuel de GNU Wget](https://www.gnu.org/software/wget/manual/wget.html)
 - [2] [Documentation Python `http.server`](https://docs.python.org/3/library/http.server.html)

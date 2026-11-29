@@ -148,7 +148,7 @@ Détections couvertes par les règles structurelles :<sup>[[1]](#references)[[2]
 - Faux positifs : les heuristiques structurelles sont prudentes, mais peuvent signaler des médias malformés rares et pourtant inoffensifs.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [ELEGANTBOUNCER : Quand vous ne pouvez pas obtenir les échantillons, mais devez tout de même détecter la menace](https://www.msuiche.com/posts/elegantbouncer-when-you-cant-get-the-samples-but-still-need-to-catch-the-threat/)
 - [2] [Projet ElegantBouncer (GitHub)](https://github.com/msuiche/elegant-bouncer)

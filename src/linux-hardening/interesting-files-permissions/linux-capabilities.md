@@ -1689,7 +1689,7 @@ Sur les noyaux Linux actuels avec les capabilities de fichiers, **`CAP_SETPCAP`*
 
 L’appel système `capset()` peut ajuster les ensembles effectif, autorisé et héritable d’un thread, mais le nouvel ensemble autorisé ne peut pas contenir de capabilities absentes de l’ensemble autorisé existant, et les mises à jour de l’ensemble héritable restent soumises aux contraintes du noyau.<sup>[[14]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [AttackDefense (Pentester Academy) - Ateliers d’escalade de privilèges avec les capabilities Linux](https://attackdefense.pentesteracademy.com)
 - [2] [Grimoire du hacker - Escalade de privilèges sous Linux](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)

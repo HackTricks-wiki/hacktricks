@@ -1546,7 +1546,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - `create_memory_based_log` parcourt une table globale de pointeurs de fonction `memory_generators` et lance un thread par module activé (Telegram, Discord, Steam, captures d’écran, documents, extensions de navigateur, etc.). Chaque thread écrit les résultats dans des buffers partagés et indique le nombre de fichiers après une période de jonction d’environ 45 secondes.
 - Une fois la collecte terminée, tout est compressé avec la bibliothèque `miniz` liée statiquement dans `%TEMP%\\Log.zip`. `ThreadPayload1` attend ensuite 15 secondes et transmet l’archive par blocs de 10 MB via une requête HTTP POST à `http://<C2>:6767/upload`, en usurpant une boundary `multipart/form-data` de navigateur (`----WebKitFormBoundary***`). Chaque bloc ajoute `User-Agent: upload`, `auth: <build_id>`, `w: <campaign_tag>` si disponible, et le dernier bloc ajoute `complete: true` pour indiquer au C2 que le réassemblage est terminé.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Techniques avancées d’évasion : Precision Module Stomping](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [injection de processus Windows de toneillcodes](https://github.com/toneillcodes/windows-process-injection)

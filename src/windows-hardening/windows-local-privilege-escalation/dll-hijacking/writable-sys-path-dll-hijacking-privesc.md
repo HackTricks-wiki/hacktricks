@@ -147,7 +147,7 @@ Supprimez les autorisations d’écriture trop permissives de chaque répertoire
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Détournement de DLL Windows (enfin) clarifié](https://itm4n.github.io/windows-dll-hijacking-clarified/)
 - [2] [DLL suspecte chargée pour la persistance ou l’élévation de privilèges](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)

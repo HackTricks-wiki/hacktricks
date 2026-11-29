@@ -142,6 +142,6 @@ Un utilisateur de l’hôte peut accéder à un émulateur compatible avec AWS e
 
 Un secret stocké n’est utile pour une élévation de privilèges locale que si l’identité API actuelle peut le récupérer et qu’un compte distinct disposant de privilèges plus élevés accepte l’identifiant obtenu. Un blob local chiffré nécessite également un accès en lecture au fichier, la clé KMS correspondante et utilisable, l’algorithme adéquat et les droits de déchiffrement effectifs. Pour une [clé KMS asymétrique](https://docs.aws.amazon.com/cli/latest/reference/kms/decrypt.html), la requête de déchiffrement doit spécifier l’algorithme utilisé pour chiffrer le blob. Limitez l’inventaire automatique de l’hôte aux preuves concernant les processus, les écouteurs, les chemins de configuration et les permissions des fichiers ; ne demandez pas et n’affichez pas de valeurs secrètes ni de texte en clair déchiffré lors d’une énumération courante.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [VulnCheck - CWP2Shell : la page de connexion qui ne dit jamais non](https://www.vulncheck.com/blog/control-web-panel-pre-auth-module-dispatch-rce)

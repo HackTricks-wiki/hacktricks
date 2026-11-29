@@ -164,7 +164,7 @@ sudo eslogger lookup | grep vmoption # Give FDA to the Terminal
 ```
 Notez que Android Studio essaie dans cet exemple de charger **`/Applications/Android Studio.app.vmoptions`**, un emplacement où tout utilisateur du groupe **`admin` dispose d’un accès en écriture**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [OpenJDK — analyse de `_JAVA_OPTIONS` dans `arguments.cpp`](https://cr.openjdk.org/~never/bsd_headers/src/share/vm/runtime/arguments.cpp.html)
 - [2] [Oracle Java — spécification du package `java.lang.instrument`](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html)

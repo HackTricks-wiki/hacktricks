@@ -251,7 +251,7 @@ Une fois la trame valide la plus courte et la somme de contrôle connues, énum�
 
 Si un test bloque le périphérique, automatisez un cas isolé par démarrage depuis un contrôleur externe : connectez-vous en SSH, exécutez le cas, enregistrez la requête et la réponse brutes ainsi que leur chronométrage, redémarrez ou coupez puis rétablissez l’alimentation, attendez que les contrôles d’état soient de nouveau opérationnels, puis continuez. Le déplacement du composant vers un banc de test contrôlé par microcontrôleur peut ensuite permettre des réinitialisations déterministes, un contrôle direct de l’alimentation et un fuzzing plus rapide.<sup>[[4]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation de Bus Pirate — I²C](https://docs.buspirate.com/docs/devices/i2c-eeprom/)
 - [2] [NXP — Spécification du bus I²C et manuel utilisateur](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)

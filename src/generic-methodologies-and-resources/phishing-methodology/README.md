@@ -702,7 +702,7 @@ Conseils de défense :
 - Exécuter les crawlers avec des empreintes similaires à celles d’un appareil mobile et JavaScript activé afin de révéler le contenu masqué.
 - Déclencher une alerte en cas de réponses 500 suspectes suivant `POST /detect` sur des domaines récemment enregistrés.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Génération de variantes de domaines utilisées dans le phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Détecter le phishing : outils et techniques (0xPatrik)](https://0xpatrik.com/phishing-domains/)

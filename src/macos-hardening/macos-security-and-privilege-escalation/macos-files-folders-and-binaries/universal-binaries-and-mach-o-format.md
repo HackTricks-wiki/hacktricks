@@ -495,7 +495,7 @@ Voir aussi : [Chargement Mach-O réflexif](../macos-proces-abuse/reflective-mach
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Les tranches Mach-O ne sont pas aussi simples que vous pourriez le penser](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Page de manuel dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)

@@ -71,7 +71,7 @@ Interprétation pratique :
 - **`KRB_AP_ERR_SKEW`** → Votre horloge n'est pas synchronisée. Synchronisez-la avec le DC avant de déboguer quoi que ce soit d'autre.
 - **`KDC_ERR_BADOPTION`** pendant les flux S4U / delegation → signifie souvent la présence d'**utilisateurs sensibles/non délégables**, l'utilisation du mauvais modèle de delegation, ou que vous essayez d'utiliser le **classic KCD** alors que seul le **RBCD** accepterait un ticket S4U2Self non forwardable.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 - [1] [Microsoft Learn - Détecter et corriger l'utilisation de RC4 dans Kerberos](https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos)
 - [2] [Microsoft Support - Dernières recommandations de hardening Windows et dates clés](https://support.microsoft.com/en-us/topic/latest-windows-hardening-guidance-and-key-dates-eb1bd411-f68c-4d74-a4e1-456721a6551b)
 - [3] [Kerberos (I) : Comment fonctionne Kerberos ? – Théorie](https://www.tarlogic.com/en/blog/how-kerberos-works/)

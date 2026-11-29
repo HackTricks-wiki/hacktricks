@@ -153,7 +153,7 @@ Fournissez-lui les lignes hexadécimales brutes précédemment extraites pour ob
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Compte rendu du CTF HackIT 2017 : foren100](https://0xd13a.github.io/ctfs/hackit2017/foren100/)
 - [2] [Analyse d’une capture de paquets d’un clavier USB](https://naykisec.github.io/USB-Keyboard-packet-capture-analysis/)

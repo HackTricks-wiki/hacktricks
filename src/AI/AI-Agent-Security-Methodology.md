@@ -124,7 +124,7 @@ Les filtres de prompt et une meilleure invite système peuvent augmenter le coû
 
 Pour les fiches d’agent A2A, les flux de tâches et leur surface d’attaque, consultez [Sécurité du protocole A2A](AI-A2A-Protocol.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Top 10 OWASP des applications agentiques pour 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [2] [Le guide du hacker pour attaquer les agents IA](https://darkmarc.substack.com/p/the-hackers-guide-to-attacking-ai)

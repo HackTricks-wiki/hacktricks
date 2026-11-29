@@ -116,7 +116,7 @@ Le FIM des conteneurs ne détecte souvent pas le véritable chemin d’écriture
 - [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Monitoring de l’intégrité des fichiers avec osquery](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
 - [2] [Tracing Linux : un cas d’utilisation du monitoring de l’intégrité des fichiers (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)

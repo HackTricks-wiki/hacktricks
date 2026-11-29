@@ -75,7 +75,7 @@ Règles :
 - Conservez des sauvegardes chiffrées hors ligne des seeds/clés et testez leur restauration dans un environnement isolé.
 - Recréez un compartiment après une compromission présumée ; changer son IP de sortie est insuffisant.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Tails — Avertissements : Tails est sûr, mais n’est pas magique](https://tails.net/doc/about/warnings/index.en.html)
 - [2] [Tails — Se connecter à un réseau à l’aide d’un captive portal](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)

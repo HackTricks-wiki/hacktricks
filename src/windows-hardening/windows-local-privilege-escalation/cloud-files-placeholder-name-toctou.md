@@ -34,7 +34,7 @@ Cette primitive permet uniquement de créer un fichier ou un répertoire protég
 
 Pour des techniques complémentaires qui élargissent délibérément les races de recherche de chemins sous Windows, voir [Kernel Race Condition Exploitation via Object Manager Slow Paths](kernel-race-condition-object-manager-slowdown.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Exodus Intelligence - Élévation de privilèges TOCTOU du minifiltre Cloud Files de Microsoft Windows](https://blog.exodusintel.com/2025/10/20/microsoft-windows-cloud-files-minifilter-toctou-privilege-escalation/)
 - [2] [Microsoft Learn - Fonction CfCreatePlaceholders](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders)

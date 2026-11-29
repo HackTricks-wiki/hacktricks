@@ -259,7 +259,7 @@ Examinez les noms de modules, chemins, dépendances, signatures et moments de ch
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation de /proc/sys/kernel/ — Documentation du noyau Linux](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 - [2] [Fonction de signature des modules du kernel — Documentation du noyau Linux](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)

@@ -81,7 +81,7 @@ Pour le fingerprinting en boîte noire et les tests de model runners auto-héber
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)

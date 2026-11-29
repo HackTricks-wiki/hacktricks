@@ -99,7 +99,7 @@ Les variables d'environnement sont fréquemment les seuls secrets nécessaires p
 
 Des CTF récents et des recherches sur les pyjails montrent des chaînes de lecture fiables, construites uniquement avec l'accès aux attributs et l'énumération des sous-classes. Des listes maintenues par la communauté, telles que [**pyjailbreaker**](https://github.com/jailctf/pyjailbreaker), répertorient des centaines de gadgets minimaux que vous pouvez combiner pour parcourir les objets jusqu'à `__globals__`, `sys.modules`, puis finalement les données sensibles.<sup>[[2]](#references)</sup> Privilégiez les recherches **basées sur les attributs/noms** plutôt que les index bruts de sous-classes, car la position de `os._wrap_close`, `FileLoader`, `warnings.catch_warnings`, etc. change selon les versions de Python et les bibliothèques supplémentaires importées.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation de Django sur la signature cryptographique](https://docs.djangoproject.com/en/6.0/topics/signing/)
 - [2] [pyjailbreaker – wiki des gadgets de sandbox Python](https://github.com/jailctf/pyjailbreaker)

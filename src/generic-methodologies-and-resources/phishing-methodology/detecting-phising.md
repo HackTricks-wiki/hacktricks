@@ -145,7 +145,7 @@ Une autre possibilité consiste à collecter les domaines récemment enregistré
 
 Heuristique supplémentaire : traitez certains **TLD d'extension de fichier** (p. ex., `.zip`, `.mov`) avec une suspicion accrue dans les alertes. Ils sont souvent confondus avec des noms de fichiers dans les leurres ; combinez le signal du TLD avec les mots-clés de marque et l'ancienneté du NRD pour améliorer la précision.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Remy Hax – Bitsquatting Windows.com](https://remyhax.xyz/posts/bitsquatting-windows/)
 - [2] [Détournement du trafic vers windows.com de Microsoft par bit flipping](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)

@@ -1007,7 +1007,7 @@ return 0;
 > [!TIP]
 > Les versions plus récentes de macOS répartissent également les abus de session desktop entre **Input Monitoring** (`kTCCServiceListenEvent`) et les **entrées synthétiques** (`kTCCServicePostEvent`). Si vous avez besoin de keylogging, de captures d'écran ou d'injection brute d'événements au lieu de l'automatisation via AXUIElement, consultez [Abus de macOS Input Monitoring, Screen Capture & Accessibility](../macos-input-monitoring-screen-capture-accessibility.md).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Cisco Talos - Comment plusieurs vulnérabilités dans les applications Microsoft pour macOS ouvrent la voie au vol de permissions](https://blog.talosintelligence.com/how-multiple-vulnerabilities-in-microsoft-apps-for-macos-pave-the-way-to-stealing-permissions/)
 - [2] [CoreLocationCLI](https://github.com/fulldecent/corelocationcli)

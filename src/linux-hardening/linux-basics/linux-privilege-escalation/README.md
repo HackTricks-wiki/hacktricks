@@ -2378,7 +2378,7 @@ Pour en savoir plus et découvrir un modèle généralisé applicable à d’aut
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [0xdf – HTB Planning (élévation de privilèges via l’interface Crontab, réutilisation des identifiants zip -P)](https://0xdf.gitlab.io/2025/09/13/htb-planning.html)
 - [2] [0xdf – HTB Era : payload .text_sig forgé pour le monitor exécuté par cron](https://0xdf.gitlab.io/2025/11/29/htb-era.html)

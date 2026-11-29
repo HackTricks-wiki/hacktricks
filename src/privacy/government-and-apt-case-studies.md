@@ -127,7 +127,7 @@ valid accounts + native tools
 | L'infrastructure est partagée et éphémère | ORBs liés à la Chine | regrouper les comportements et la topologie, et suivre les changements de rôle dans le temps |
 | Plusieurs séparations faibles se composent | Personas RPDC + VPN + crypto + OTC | relier les éléments d'identité, d'appareil, de réseau, de paiement et les preuves physiques |
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Volexity — L'attaque Nearest Neighbor](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [US DOJ — Perturbation du botnet de routeurs Moobot contrôlé par le GRU](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)

@@ -142,7 +142,7 @@ Cette licence ne confère aucun droit sur les marques ou l’image de marque ass
 >
 > En utilisant ce livre, l’utilisateur accepte de dégager les auteurs et éditeurs de toute responsabilité concernant les dommages, pertes ou préjudices pouvant résulter de l’utilisation de ce livre ou de toute information qu’il contient.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [HackTricks-wiki/hacktricks — dépôt GitHub](https://github.com/HackTricks-wiki/hacktricks)
 - [2] [HackTricks-wiki/hacktricks-cloud — dépôt GitHub](https://github.com/HackTricks-wiki/hacktricks-cloud)

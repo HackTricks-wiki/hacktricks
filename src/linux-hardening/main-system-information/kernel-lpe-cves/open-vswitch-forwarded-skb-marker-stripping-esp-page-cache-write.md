@@ -123,7 +123,7 @@ Lors de l’audit du networking zero-copy, ne limitez pas la recherche aux helpe
 
 Un correctif robuste doit couvrir toutes les voies par lesquelles le skb peut survivre, y compris la continuation d’action et la recirculation, et tenir compte des clones qui partagent `skb_shinfo()`. Côté consommateur, un échec d’authentification n’annule pas les écritures en clair déjà effectuées par une transformation AEAD sur place ; les vérifications du stockage externe doivent donc être faites avant le début du déchiffrement.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Série de correctifs netdev de Doyensec : net : ne pas supprimer les marqueurs de fragments zerocopy d’un skb transféré](https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t)
 - [2] [Doyensec : la suppression des marqueurs de skb transféré dans Open vSwitch permet une LPE déterministe via le page cache ESP](https://blog.doyensec.com/2026/09/17/ovs.html)

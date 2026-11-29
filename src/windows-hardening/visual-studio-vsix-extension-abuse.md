@@ -79,7 +79,7 @@ VS Code utilise un hôte d’extensions et un manifeste différents. Pour un par
 
 Une attaque distincte au chargement d’un projet peut exécuter une cible [MSBuild `GetFrameworkPaths`](visual-studio-project-msbuild-execution.md) malveillante sans installer de VSIX.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [MDSec - Les extensions Visual Studio revisitées](https://www.mdsec.co.uk/2026/05/visual-studio-extensions-revisited/)
 - [2] [Microsoft Learn - À propos de VisualStudio.Extensibility](https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio.extensibility/visualstudio-extensibility?view=visualstudio)

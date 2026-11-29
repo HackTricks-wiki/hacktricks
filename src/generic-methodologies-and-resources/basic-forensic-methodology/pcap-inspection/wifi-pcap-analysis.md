@@ -44,7 +44,7 @@ Pour WPA/WPA2, Wireshark a généralement besoin de la poignée de main EAPOL à
 
 Pour déchiffrer la couche TLS applicative après avoir récupéré le trafic Wi-Fi, consultez [Astuces Wireshark](wireshark-tricks.md#decrypting-tls).
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Guide de l’utilisateur de Wireshark : trafic WLAN](https://www.wireshark.org/docs/wsug_html_chunked/ChWirelessWLANTraffic.html)
 - [2] [Aircrack-ng](https://www.aircrack-ng.org/doku.php?id=aircrack-ng)

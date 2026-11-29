@@ -201,7 +201,7 @@ Soyez prudent lorsque vous intervenez sur la mémoire flash SPI/NAND pendant le 
 - Si la cible utilise des mises à jour à double emplacement / A/B, consultez les techniques anti-rollback et de désynchronisation des emplacements dans la [vue d’ensemble de l’analyse du firmware](README.md) afin de ne pas manquer les lacunes de confiance propres au mécanisme de mise à jour, en dehors du bootloader lui-même.
 - Si l’espace utilisateur fournit `fw_printenv/fw_setenv`, vérifiez que `/etc/fw_env.config` correspond bien au stockage réel de l’environnement. Des offsets mal configurés peuvent vous faire lire ou écrire dans la mauvaise région MTD.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Méthodologie de test de sécurité du firmware](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)
 - [2] [À la découverte de LogoFAIL : les dangers de l’analyse d’images pendant le démarrage du système](https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot)

@@ -148,7 +148,7 @@ Lorsqu’une source apparemment locale est suspecte, établissez une chronologie
 6. préservez l’appareil suspect et l’état volatil du réseau ; ne le redémarrez pas à l’aveugle ;
 7. déterminez si la source apparente est une infrastructure contrôlée par l’acteur ou une autre victime.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Volexity — L’attaque du voisin le plus proche : comment un APT russe a militarisé les réseaux Wi-Fi à proximité](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
 - [2] [Kaspersky Securelist — Satellite Turla : commande et contrôle APT dans le ciel](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)

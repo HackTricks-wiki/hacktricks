@@ -421,7 +421,7 @@ Un job en arrière-plan, un job suspendu et la dernière commande ne s’est pas
 
 ![PERL5OPT & PERL5LIB - PS1: Un job en arrière-plan, un job suspendu et la dernière commande ne s’est pas terminée correctement](<../images/image (715).png>)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Manuel GNU Bash - Fichiers de démarrage de Bash](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Page du manuel Linux](https://man7.org/linux/man-pages/man8/ld.so.8.html)

@@ -65,7 +65,7 @@ L’acheteur d’une option obtient un droit, et non une obligation, d’exercer
 * **Contrats à terme :** Le profit ou la perte dépend de la différence entre le prix du marché à l’expiration et le prix convenu dans le contrat.
 * **Options :** L’acheteur réalise un profit lorsque le marché évolue en sa faveur au-delà du prix d’exercice, et ce, d’un montant supérieur à la prime payée. Le vendeur réalise un profit en conservant la prime si l’option n’est pas exercée.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [CFTC - L’objectif économique des marchés à terme](https://www.cftc.gov/LearnAndProtect/EducationCenter/economicpurpose)
 - [2] [CFTC - Principes de base des marchés à terme](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)

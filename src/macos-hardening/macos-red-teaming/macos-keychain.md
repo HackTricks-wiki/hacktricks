@@ -165,7 +165,7 @@ Pour une lecture autorisée d’un secret, créez une **nouvelle** requête cibl
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [#OBTS v5.0 : « Crocheter le trousseau macOS » - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)

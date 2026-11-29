@@ -420,7 +420,7 @@ Consultez la page sur les **endroits où voler des identifiants NTLM** :
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [HTB Job – Macro LibreOffice → webshell IIS → GodPotato](https://0xdf.gitlab.io/2026/01/26/htb-job.html)
 - [2] [Check Point Research – Campagne ZipLine : une attaque de phishing sophistiquée ciblant des entreprises américaines](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

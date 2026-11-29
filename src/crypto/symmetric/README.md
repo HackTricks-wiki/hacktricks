@@ -206,7 +206,7 @@ Writeup de référence (HTB Kryptos) :
 https://0xrick.github.io/hack-the-box/kryptos/
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Trail of Bits – Négligence et savoir-faire en cryptographie](https://blog.trailofbits.com/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/)
 - [2] [NIST SP 800-38A - Recommandation sur les modes de fonctionnement des chiffrements par blocs](https://csrc.nist.gov/pubs/sp/800/38/a/final)

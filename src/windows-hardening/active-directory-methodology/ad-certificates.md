@@ -223,7 +223,7 @@ Microsoft a introduit un déploiement en trois phases (Compatibility → Audit �
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [EKUwu : pas simplement un autre ESC AD CS](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
 - [2] [KB5014754 : modifications de l’authentification par certificat sur les contrôleurs de domaine Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)

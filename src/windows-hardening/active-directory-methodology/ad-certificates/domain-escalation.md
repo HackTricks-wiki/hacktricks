@@ -1146,7 +1146,7 @@ Lors d’une authentification à travers une relation d’approbation, AD ajoute
 Dans les deux cas, la **surface d’attaque** s’étend d’une forêt à l’autre. Un attaquant pourrait exploiter les paramètres du template de certificat pour obtenir des privilèges supplémentaires dans un domaine étranger.<sup>[[6]](#references)</sup>
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [aniqfakhrul/CVE-2026-54121 dépôt PoC](https://github.com/aniqfakhrul/CVE-2026-54121)
 - [2] [H0j3n - Analyse technique de Certighost](https://gist.github.com/H0j3n/a5ef2609b5f2944ac2390a191a534c26)

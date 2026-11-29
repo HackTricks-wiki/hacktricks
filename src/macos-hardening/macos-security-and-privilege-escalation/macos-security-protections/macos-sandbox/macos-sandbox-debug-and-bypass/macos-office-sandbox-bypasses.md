@@ -51,7 +51,7 @@ Bien que l’application Python d’Apple refuse un script mis en quarantaine, l
 1. Déposer un fichier **`~$exploit.py`** contenant des commandes Python arbitraires.
 2. Exécuter `open --stdin='~$exploit.py' -a Python`. L’application Python lancée reçoit le code déposé sur l’entrée standard et, dans les versions vulnérables, s’exécute en dehors du sandbox de Word parce que LaunchServices la crée sous `launchd`.<sup>[[5]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Échapper au sandbox – Microsoft Office sur macOS](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
 - [2] [Drame d’Office sur macOS](https://objective-see.org/blog/blog_0x4B.html)

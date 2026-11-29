@@ -105,7 +105,7 @@ GoldenGMSA.exe compute --sid PARENT_GMSA_SID --domain example.local --forest chi
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Golden dMSA - contournement de l'authentification pour les Managed Service Accounts délégués](https://www.semperis.com/blog/golden-dmsa-what-is-dmsa-authentication-bypass/)
 - [2] [Attaques Active Directory contre les gMSA](https://www.semperis.com/blog/golden-gmsa-attack/)

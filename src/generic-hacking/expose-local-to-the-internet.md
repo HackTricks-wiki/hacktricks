@@ -174,7 +174,7 @@ Vous pouvez demander des domaines personnalisés et des tunnels persistants avec
 
 Des adversaires ont abusé des tunnels éphémères, notamment des points de terminaison `trycloudflare.com` de Cloudflare sans authentification, pour distribuer des chevaux de Troie d'accès à distance via une infrastructure temporaire. Proofpoint a signalé une activité observée pour la première fois en février 2024 impliquant Xworm, AsyncRAT, VenomRAT, GuLoader et Remcos, et a noté que les tunnels temporaires compliquent les défenses reposant sur des listes de blocage statiques.<sup>[[23]](#references)</sup> Envisagez de renouveler les tunnels et les domaines de façon proactive, et surveillez les requêtes DNS externes révélatrices vers le service de tunneling que vous utilisez, afin de repérer rapidement une détection par l'équipe blue team ou les tentatives de blocage de l'infrastructure.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation de Serveo](https://serveo.net/docs/)
 - [2] [Documentation de SocketXP - Premiers pas](https://docs.socketxp.com/guide/getting-started/getting-started/)

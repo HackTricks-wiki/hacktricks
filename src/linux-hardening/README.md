@@ -19,7 +19,7 @@ Sur les noyaux concernés, l’ouverture d’un fichier de contrôle de politiqu
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Avis technique de Qualys sur CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [2] [Base de connaissances sur la vulnérabilité CrackArmor d’Ubuntu](https://ubuntu.com/security/vulnerabilities/crackarmor)

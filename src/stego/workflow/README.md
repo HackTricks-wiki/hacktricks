@@ -163,7 +163,7 @@ Aide de conversion binaire-image :
 
 Pour découvrir des collections plus vastes d’utilitaires de stéganographie et de ressources dédiées à des techniques spécifiques, consultez le stego-toolkit fourni et la liste sélectionnée par 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [DominicBreuker/stego-toolkit - Image Docker regroupant les outils de stéganographie les plus populaires](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — Conventions d’empaquetage ouvert ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)

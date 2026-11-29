@@ -597,7 +597,7 @@ Il est possible d'obtenir des informations sur les services distants avec la CLI
 La communication entre bridgeOS et l’hôte passe par une interface IPv6 dédiée. `MultiverseSupport.framework` établit des sockets dont les descripteurs de fichier sont utilisés pour la communication.\
 Il est possible de trouver ces communications avec `netstat`, `nettop` ou l’alternative open source `netbottom`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
 - [2] [Apple Developer Archive — Création de services XPC](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)

@@ -175,7 +175,7 @@ Pour les preuves sensibles, travaillez toujours sur une **copie** et conservez l
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Exploiter aCropalypse : récupérer des PNG tronqués](https://www.da.vidbuchanan.co.uk/blog/exploiting-acropalypse.html)
 - [2] [Charges utiles PHP persistantes dans les PNG : comment injecter du code PHP dans une image et l’y conserver](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there)

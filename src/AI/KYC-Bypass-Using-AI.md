@@ -40,7 +40,7 @@ Lors de l'examen d'une intégration KYC ou de détection de vivacité, vérifier
 - utilise des **challenges stables ou prévisibles** qui peuvent être préenregistrés et injectés dans une pipeline de génération ;
 - détecte le **monkeypatching de `getUserMedia`**, les caméras virtuelles, une télémétrie matérielle incohérente du navigateur ou l'absence d'attestation du périphérique.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Synacktiv - KYC : contourner la vérification de l'âge avec des modèles vidéo génératifs](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
 - [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)

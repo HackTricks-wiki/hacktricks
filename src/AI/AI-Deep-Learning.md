@@ -418,7 +418,7 @@ De plus, pour générer une image à partir d'un prompt textuel, les modèles de
 2. **Échantillonnage du bruit** : Un vecteur de bruit aléatoire est échantillonné à partir d'une distribution gaussienne.
 3. **Étapes de diffusion** : Le modèle applique une série d'étapes de diffusion, transformant progressivement le vecteur de bruit en une image correspondant au prompt textuel. Chaque étape implique l'application de transformations apprises afin de débruiter l'image.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [PyTorch - Tutoriel sur les réseaux neuronaux](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)

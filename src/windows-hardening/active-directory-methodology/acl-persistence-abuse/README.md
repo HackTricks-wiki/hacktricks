@@ -448,7 +448,7 @@ Remarques :
 - L’exécution se fait avec le jeton de l’utilisateur de journalisation (pas SYSTEM). La portée correspond au lien GPO (OU, site ou domaine) qui applique ce script.
 - Après utilisation, restaurez le contenu et les horodatages d’origine.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Abus des ACL/ACE d’Active Directory](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-active-directory-acls-aces)
 - [2] [Comptes privilégiés et privilèges de jeton](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges)

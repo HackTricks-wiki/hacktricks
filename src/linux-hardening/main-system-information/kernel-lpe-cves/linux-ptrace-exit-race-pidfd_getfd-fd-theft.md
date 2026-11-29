@@ -81,7 +81,7 @@ Lors de l’audit de software Linux privilégié, recherchez ces combinaisons :
 
 Lors de l’audit du kernel, considérez comme présentant un risque élevé tout chemin qui effectue une **autorisation équivalente à ptrace** pendant le **teardown d’une task**, en particulier si sa réussite fournit un accès direct à `task->files` ou à d’autres ressources de processus déjà autorisées.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [CVE-2026-46333 : élévation locale de privilèges root et divulgation de credentials dans le chemin ptrace du kernel Linux (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
 - [2] [Advisory TXT de Qualys](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)

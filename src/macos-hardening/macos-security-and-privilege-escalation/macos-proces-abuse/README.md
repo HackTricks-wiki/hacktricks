@@ -357,7 +357,7 @@ Notez que pour appeler cette fonction, vous devez avoir le **même uid** que cel
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Shield — détection open source de l'injection de processus macOS (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — framework EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)

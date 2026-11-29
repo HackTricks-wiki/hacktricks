@@ -171,7 +171,7 @@ Considérez l’ordre comme un indice, pas comme une preuve. Les opérations de 
 - Restreignez l’accès à `/proc/<pid>/fd` ; le déréférencement de ces liens est contrôlé par les vérifications d’accès ptrace et les permissions des fichiers.<sup>[[6]](#references)</sup> Restreignez autant que possible les métadonnées plus larges des processus et l’inspection inter-utilisateurs.
 - Surveillez les points de montage accessibles en écriture, les hardlinks inattendus vers des fichiers privilégiés et les fichiers sensibles supprimés mais encore ouverts.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [mount(8) — page de manuel Linux](https://man7.org/linux/man-pages/man8/mount.8.html)
 - [2] [debugfs(8) — page de manuel Linux](https://man7.org/linux/man-pages/man8/debugfs.8.html)

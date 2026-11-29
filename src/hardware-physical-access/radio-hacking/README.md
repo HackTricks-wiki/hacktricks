@@ -16,7 +16,7 @@ Une méthode pratique consiste à identifier la bande de fréquences et la large
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Great Scott Gadgets - Radio logicielle avec HackRF](https://greatscottgadgets.com/sdr/1/)
 {{#include ../../banners/hacktricks-training.md}}

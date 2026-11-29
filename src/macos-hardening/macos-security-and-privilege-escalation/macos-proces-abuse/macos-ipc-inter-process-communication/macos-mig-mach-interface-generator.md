@@ -401,7 +401,7 @@ Le code généré par MIG appelle également `kernel_debug` pour enregistrer les
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [bootstrap_cmds — `migcom.tproj` (le compilateur MIG lui-même)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (exemple de définition de sous-système MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)

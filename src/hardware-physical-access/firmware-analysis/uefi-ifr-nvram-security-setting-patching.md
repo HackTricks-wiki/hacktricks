@@ -69,7 +69,7 @@ Après un patch compatible avec la build réussi, l’activation de Sticky Keys 
 
 Ne faites pas confiance au menu du firmware pour valider le résultat. Vérifiez **System Information (`msinfo32.exe`) → Kernel DMA Protection**, vérifiez VBS séparément, déterminez si l’OS a reçu une table DMAR valide et testez l’accessibilité DMA réelle. Windows indique Kernel DMA Protection uniquement lorsque la plateforme et le firmware prennent en charge la configuration IOMMU requise.<sup>[[6]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [DMAReaper - Désactiver Kernel DMA Protection via un écrasement DMAR au pré-démarrage](https://github.com/PN-Tester/DMAReaper)
 - [2] [PCILeech - Logiciel d’attaque Direct Memory Access](https://github.com/ufrisk/pcileech)

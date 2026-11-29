@@ -161,7 +161,7 @@ Les données d’Opera se trouvent dans `/Users/$USER/Library/Application Suppor
 
 Ces chemins et commandes sont essentiels pour accéder aux données de navigation stockées par différents navigateurs web et les comprendre.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Analyse forensique des navigateurs web : guide d’analyse forensique des navigateurs web](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Réponse aux incidents macOS | Partie 3 : manipulation du système](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)

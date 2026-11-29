@@ -80,7 +80,7 @@ Une implémentation de RollJam exploite la bande passante du récepteur : le bro
 
 Lors de tests sur un système à rolling code installé après-vente sur une voiture, **l’envoi deux fois du même code** a immédiatement **déclenché l’alarme et l’antidémarrage**, créant une occasion unique de **denial of service**. Ironiquement, pour **désactiver l’alarme** et l’antidémarrage, il suffisait d’**appuyer** sur la **télécommande**, ce qui permettait à l’attaquant de **répéter continuellement l’attaque DoS**. Il est également possible de combiner cette attaque avec la **précédente pour obtenir davantage de codes**, puisque la victime voudra mettre fin à l’attaque au plus vite.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation de Flipper Zero - fréquences Sub-GHz régionales](https://docs.flipper.net/zero/sub-ghz/frequencies)
 - [2] [Contournement des systèmes à rolling code - Andrew Mohawk](https://www.andrewmohawk.com/2016/02/05/bypassing-rolling-code-systems/)

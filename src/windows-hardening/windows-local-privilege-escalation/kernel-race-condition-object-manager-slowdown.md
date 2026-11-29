@@ -194,7 +194,7 @@ Lors de la reproduction du PoC, tenir compte de trois défauts de fiabilité du 
 - Imposer des limites supérieures à la profondeur/longueur des paths OM avant de déréférencer les noms contrôlés par l'utilisateur. Le rejet des noms excessivement longs force les attaquants à revenir à la fenêtre de quelques microsecondes.
 - Instrumenter la croissance de l'espace de noms de l'Object Manager (ETW `Microsoft-Windows-Kernel-Object`) afin de détecter les chaînes suspectes comportant des milliers de composants sous `\BaseNamedObjects`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Project Zero – Techniques d'exploitation Windows : gagner les race conditions avec les recherches de paths](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)

@@ -101,7 +101,7 @@ La corrélation des événements `4662` (modification d’attribut), `4741` (cr�
 golden-dmsa-gmsa.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [BadSuccessor : exploiter les dMSA pour élever les privilèges dans Active Directory – Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory)
 - [2] [Unit42 – Quand les bons comptes tournent mal : exploiter les comptes de service gérés délégués](https://unit42.paloaltonetworks.com/badsuccessor-attack-vector/)

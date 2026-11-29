@@ -411,7 +411,7 @@ Les chaînes pratiques de cette page ont été vérifiées sur un nœud Linux mi
 
 Le même nœud exposait `core_pattern`, `modprobe`, `binfmt_misc/register`, `kallsyms`, `kcore` et `config.gz`, mais pas `uevent_helper`, les variables EFI, les entrées thermiques ni `sched_debug`. Les déclencheurs destructifs du noyau n’ont pas été exécutés. Cela confirme que les chaînes impliquant la racine de l’hôte, `/var`, l’état de Kubelet, les sockets et les consommateurs de l’hôte sont reproductibles, tandis que les techniques utilisant des helpers procfs/sysfs doivent rester conditionnelles au noyau exact, au mode de montage, au chemin du payload et au déclencheur.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Fichiers et chemins locaux utilisés par Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Le conteneur cilium-agent peut accéder à l’hôte via un montage `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)

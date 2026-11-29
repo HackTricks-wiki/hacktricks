@@ -201,7 +201,7 @@ Vous pouvez utiliser **la même méthode que dans l’exemple AM** pour détermi
 
 Vous pouvez utiliser **la même méthode que dans l’exemple AM** pour extraire les bits une fois que vous avez **déterminé que le signal est modulé en fréquence** et trouvé le **débit symbole**.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [SigDigger - Analyseur gratuit de signaux numériques pour GNU/Linux et macOS](https://github.com/BatchDrake/SigDigger)
 

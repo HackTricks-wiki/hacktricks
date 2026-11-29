@@ -57,7 +57,7 @@ Cette approche évite les téléchargements directs de fichiers et exploite des 
 - Surveillez le statut des boosts du serveur Discord et les revendications d’URL personnalisées.<sup>[[1]](#references)[[2]](#references)</sup>
 - Sensibilisez les utilisateurs à vérifier l’authenticité du serveur et à éviter d’exécuter des commandes collées depuis le presse-papiers.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [De la confiance à la menace : des invitations Discord détournées utilisées pour diffuser des malwares en plusieurs étapes](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 - [2] [Lien d’invitation personnalisé – Assistance Discord](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link)

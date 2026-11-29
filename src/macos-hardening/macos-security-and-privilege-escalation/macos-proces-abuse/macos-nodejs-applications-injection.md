@@ -81,7 +81,7 @@ Vérifiez toujours le runtime et la version exacts, car les flags acceptés chan
 - Considérez la possibilité de définir l'environnement d'une cible (injection de configuration, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, variables CI, configuration Lambda/container) comme équivalente à une exécution de code dans tout processus Node qu'elle lance.
 - Surveillez l'exécution des processus pour détecter ces variables, de la même manière que [Shield](https://github.com/theevilbit/Shield) génère des alertes pour `ELECTRON_RUN_AS_NODE` et les variables d'injection dyld.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation CLI de Node.js — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
 - [2] [ESM de Node.js — `--import` et URL `data:`](https://nodejs.org/api/esm.html#data-imports)

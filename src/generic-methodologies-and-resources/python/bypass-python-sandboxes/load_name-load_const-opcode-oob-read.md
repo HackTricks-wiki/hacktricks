@@ -335,7 +335,7 @@ Idées supplémentaires de mitigation
 - N’autorisez pas l’utilisation arbitraire de `CodeType.replace(...)` avec des entrées non fiables, ou ajoutez des vérifications structurelles strictes sur l’objet code résultant.
 - Envisagez d’exécuter le code non fiable dans un processus séparé avec un sandboxing au niveau du système d’exploitation (seccomp, job objects, containers), plutôt que de vous fier à la sémantique de CPython.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [writeup de Splitline pour le HITCON CTF 2022 « V O I D » (origine de cette technique et chaîne d’exploitation de haut niveau)](https://blog.splitline.tw/hitcon-ctf-2022/)
 - [2] [documentation de `dis` de Python 3.13 (indices de bytecode, opérandes de noms compactés et caches inline)](https://docs.python.org/3.13/library/dis.html)

@@ -979,7 +979,7 @@ Les méthodes d'ensemble comme celle-ci illustrent le principe selon lequel *« 
 
 Les approches basées sur les réseaux neuronaux décrites dans la [page sur le deep learning](AI-Deep-Learning.md) peuvent compléter ces modèles classiques pour la détection d'intrusions lorsque le jeu de données et le budget de calcul justifient cette complexité supplémentaire.<sup>[[13]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [IA et machine learning en cybersécurité - zvelo](https://zvelo.com/ai-and-machine-learning-in-cybersecurity/)
 - [2] [La régression linéaire expliquée - Medium](https://medium.com/@chaandram/linear-regression-explained-28d5bf1934ae)

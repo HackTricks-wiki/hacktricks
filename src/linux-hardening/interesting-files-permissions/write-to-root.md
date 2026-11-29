@@ -406,7 +406,7 @@ Ce type de mesure d’atténuation mérite aussi d’être retenu pour d’autre
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [HTB Bamboo – détournement d’un script exécuté par root dans un répertoire PaperCut modifiable par un utilisateur](https://0xdf.gitlab.io/2026/02/03/htb-bamboo.html)
 - [2] [HTB : Gavel](https://0xdf.gitlab.io/2026/03/14/htb-gavel.html)

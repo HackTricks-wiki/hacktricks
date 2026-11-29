@@ -586,7 +586,7 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 - `X` : Fichiers inconnus
 - `B` : Fichiers endommagés
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Guide de terrain de la forensique des malwares pour les systèmes Linux : guides de terrain de la forensique numérique – chapitre 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
 - [2] [Les logs Linux expliqués](https://www.plesk.com/blog/featured/linux-logs-explained/)

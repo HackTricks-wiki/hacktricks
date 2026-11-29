@@ -730,7 +730,7 @@ Cela transforme le problème du « firmware chiffré » en un problème plus gé
 
 - [https://www.attify-store.com/products/offensive-iot-exploitation](https://www.attify-store.com/products/offensive-iot-exploitation)
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Craquer le firmware avec Claude : compétences de niveau senior, autonomie de niveau junior](https://bishopfox.com/blog/cracking-firmware-with-claude-senior-level-skill-junior-level-autonomy)
 - [2] [Méthodologie de test de la sécurité du firmware](https://scriptingxss.gitbook.io/firmware-security-testing-methodology/)

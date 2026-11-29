@@ -108,7 +108,7 @@ Pour les choix spécifiques aux cryptomonnaies, consultez [Confidentialité des 
 - [ ] Aucun contournement de seuil, aucune contrepartie interdite, aucun mule, identifiant volé ou identité tierce n'est impliqué.
 - [ ] Les reçus, approbations, documents fiscaux et informations de récupération requis sont chiffrés et soumis à un contrôle d'accès.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [US CFPB — Demande d'informations concernant la collecte, l'utilisation et la monétisation des données de paiement des consommateurs et autres données financières personnelles](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf) and [State Consumer Privacy Laws and the Monetization of Consumer Financial Data](https://www.consumerfinance.gov/data-research/research-reports/state-consumer-privacy-laws-and-the-monetization-of-consumer-financial-data/)
 - [2] [Banque centrale européenne — Étude sur les habitudes de paiement des consommateurs de la zone euro (SPACE) 2024](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2024~19d46f0f17.en.html)

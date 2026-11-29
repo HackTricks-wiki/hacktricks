@@ -141,7 +141,7 @@ ad ntqsi off
 
 Ces opérations modifient l’état des processus et du kernel. Un crash, un inline hook obsolète, un offset de structure incorrect ou une restauration inachevée d’un patch peut déstabiliser la VM. C’est pourquoi les snapshots et un environnement isolé avec test-signing sont obligatoires.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Dépôt KernelFlirt et documentation principale](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Référence de la console KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)

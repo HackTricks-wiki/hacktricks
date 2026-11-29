@@ -295,7 +295,7 @@ Pour chaque chemin, remplissez ce tableau avant le déploiement et après la col
 
 Si un fournisseur ordinaire peut remplir toutes les colonnes, l’architecture masque l’activité à la cible, mais ne garantit pas une séparation robuste. Si aucun responsable interne ne peut relier l’activité à une mission, l’architecture ne convient pas à une red team professionnelle.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [MITRE ATT&CK — Acquisition d’infrastructure (T1583), compromission d’infrastructure (T1584) et proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Des acteurs d’espionnage liés à la Chine utilisent des réseaux ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)

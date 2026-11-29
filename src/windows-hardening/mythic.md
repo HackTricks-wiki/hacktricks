@@ -337,7 +337,7 @@ Sous Linux ou macOS, il propose des commandes intéressantes :
 - `run` : Exécuter une commande depuis le disque avec des arguments, permettant de lancer des binaires ou des scripts sur le système cible.
 - `pty` : Ouvrir un PTY interactif, permettant d’interagir directement avec le shell sur le système cible.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Matrice des fonctionnalités des agents de la communauté Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Fichier README d’Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)

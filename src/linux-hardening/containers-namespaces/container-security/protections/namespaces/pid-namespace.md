@@ -212,7 +212,7 @@ Si vous découvrez qu'un conteneur partage les PID de l'hôte, ne considérez pa
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Avis de sécurité runc : évasion de conteneur par abus de « masked path » dû à des conditions de concurrence sur les montages (CVE-2025-31133)](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2)
 - [2] [Sortie de l'outil – insject : un injecteur de Linux Namespace](https://www.nccgroup.com/research-blog/tool-release-insject-a-linux-namespace-injector/)

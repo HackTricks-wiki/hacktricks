@@ -58,7 +58,7 @@ La livraison de payloads peut s’appuyer sur des fichiers d’apparence valide,
 malware-and-network/README.md
 {{#endref}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Glossaire NIST CSRC - Stéganographie](https://csrc.nist.gov/glossary/term/steganography)
 

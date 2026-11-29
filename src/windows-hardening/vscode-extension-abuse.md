@@ -40,7 +40,7 @@ export function deactivate() {}
 
 Un attaquant ayant un accès en écriture au partage de dépôt peut téléverser le package testé et attendre que le job consommateur s’exécute. Dans l’exemple Checkpoint, l’accès au partage du compte restauré fournissait cet accès en écriture ; le compte de départ à faibles privilèges ne pouvait que lire le partage. Ne confondez pas ces deux prérequis. Pour les extensions **Visual Studio**, consultez le chapitre distinct [Abus des extensions Visual Studio VSIX](visual-studio-vsix-extension-abuse.md) plutôt que ce workflow VS Code.<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [0xdf - HTB : Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
 - [2] [VS Code - Événements d’activation](https://code.visualstudio.com/api/references/activation-events)

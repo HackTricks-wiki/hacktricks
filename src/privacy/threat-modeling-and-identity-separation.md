@@ -126,7 +126,7 @@ La sanitization peut endommager les preuves ou l’authenticité. Conservez un o
 - [ ] Les métadonnées visibles par le fournisseur et la période de rétention sont comprises.
 - [ ] Les procédures de démontage, de conservation des preuves et de récupération des comptes sont documentées.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [EFF Surveillance Self-Defense — Votre plan de sécurité](https://ssd.eff.org/module/your-security-plan)
 - [2] [EFF Surveillance Self-Defense — Vous protéger sur les réseaux sociaux](https://ssd.eff.org/module/protecting-yourself-social-networks)

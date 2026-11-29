@@ -384,7 +384,7 @@ Les cas d’utilisation pratiques sur des cibles embarquées à ressources limit
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [PayloadsAllTheThings - Injection de commandes](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection#exploits)
 - [2] [Bo0oM - Aide-mémoire de contournement WAF](https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet)

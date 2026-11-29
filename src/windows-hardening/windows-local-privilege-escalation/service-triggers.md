@@ -163,7 +163,7 @@ named-pipe-client-impersonation.md
 - Surveiller les recherches EPM suspectes visant les UUID de services privilégiés ainsi que les tentatives de connexion à des named pipes précédant le démarrage de services.
 - Restreindre les personnes autorisées à modifier les service triggers ; considérer comme suspectes les défaillances inattendues de BFE après des modifications de triggers.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 - [1] [There’s More than One Way to Trigger a Windows Service (TrustedSec)](https://trustedsec.com/blog/theres-more-than-one-way-to-trigger-a-windows-service)
 - [2] [QueryServiceConfig2 function (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2a)
 - [3] [MS-SCMR: Service Control Manager Remote Protocol – QueryServiceConfig2](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-scmr/705b624a-13de-43cc-b8a2-99573da3635f)

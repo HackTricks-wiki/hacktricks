@@ -95,7 +95,7 @@ Outils typiques mentionnés dans la writeup publique :<sup>[[1]](#references)</s
 - Examinez les possibilités de coercion telles que les déclencheurs de type **EFSRPC / PetitPotam**<sup>[[1]](#references)</sup>
 - Activez la signature SMB lorsque cela est possible ; Synacktiv indique spécifiquement que celle-ci a bloqué leur relay sur Windows 11 24H2<sup>[[1]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
 - [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)

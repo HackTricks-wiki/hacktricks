@@ -378,7 +378,7 @@ Pour d’autres workflows de recherche de code, consultez [Wide Source Code Sear
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Garder les secrets hors des dépôts publics (GitHub Blog, Feb 29, 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
 - [2] [TruffleHog v3 – Trouver, vérifier et analyser les credentials leaked](https://github.com/trufflesecurity/trufflehog)

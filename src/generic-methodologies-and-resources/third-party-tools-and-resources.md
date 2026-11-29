@@ -120,7 +120,7 @@ Méthodologie de test du firmware OWASP : [https://github.com/scriptingxss/owasp
 - [https://github.com/doyensec/awesome-electronjs-hacking](https://github.com/doyensec/awesome-electronjs-hacking) : Cette liste vise à couvrir les sujets liés à la sécurité d’Electron.js.
 - [https://github.com/serain/bbrecon](https://github.com/serain/bbrecon) : Informations sur les programmes BB
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
 

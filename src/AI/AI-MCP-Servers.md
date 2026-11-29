@@ -732,7 +732,7 @@ Un autre mécanisme suspect est le **préchargement de code natif**. Une skill q
 - Considérez les marketplaces publiques de skills comme des sources d’**exécution de code non fiable** et d’**injection de prompt**, et pas comme de simples sources de documentation à réutiliser.
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Model Context Protocol – Introduction](https://modelcontextprotocol.io/introduction)
 - [2] [Notification de sécurité MCP : attaques par empoisonnement d’outils](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)

@@ -338,7 +338,7 @@ Voici les notifications que l’utilisateur doit voir à l’écran :
 - **The Bulletin Board** : sur iOS, cette fonctionnalité affiche une bannière qui disparaît et qui est enregistrée dans le Centre de notifications.
 - **`NSUserNotificationCenter`** : le service de centre de notifications historique de macOS. Dans les anciennes versions, la base de données se trouve généralement dans `/var/folders/<user temp>/0/com.apple.notificationcenter/db2/db` ; depuis Sequoia, elle se trouve dans `~/Library/Group Containers/group.com.apple.usernoted/db2/db`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [HelpNetSecurity – Le droit d’accès gcore de macOS a permis l’extraction de la clé maîtresse du trousseau (CVE-2025-24204)](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/)
 - [2] [Apple Platform Security – Protection des données du trousseau](https://support.apple.com/guide/security/keychain-data-protection-secb0694df1a/web)

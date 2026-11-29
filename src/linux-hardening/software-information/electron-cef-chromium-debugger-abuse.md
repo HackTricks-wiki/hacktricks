@@ -262,7 +262,7 @@ Pour le tradecraft spécifique à macOS concernant le relancement de Chromium, l
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [HackTheBox - Multimaster (IppSec)](https://www.youtube.com/watch?v=iwR746pfTEc&t=6345s)
 - [2] [taviso/cefdebug - Outil d’inspection et d’exploitation du débogueur CEF/Chromium](https://github.com/taviso/cefdebug)

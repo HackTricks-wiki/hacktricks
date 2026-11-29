@@ -185,7 +185,7 @@ Pour les relais à connaissances séparées, les charges de travail avec routage
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [EFF — Choisir le VPN qui vous convient](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [2] [UK NCSC — Guide de sécurité des appareils : réseaux privés virtuels](https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks)

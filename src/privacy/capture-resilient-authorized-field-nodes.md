@@ -237,7 +237,7 @@ Critères de réussite : zéro compte personnel/clé de workstation ; zéro auto
 6. Supprimez les réservations NAC/DHCP du site, les routes du broker, le DNS, les rôles cloud, les règles d'alerte et les contacts temporaires.
 7. Documentez la détection observée, la télémétrie manquante, le délai de mise en quarantaine et chaque artefact exposé par la capture.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [NIST — Catalogue des capacités de cybersécurité des appareils IoT](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
 - [2] [SPIFFE — Concepts et workload identities à courte durée de vie](https://spiffe.io/docs/latest/spiffe/concepts/)

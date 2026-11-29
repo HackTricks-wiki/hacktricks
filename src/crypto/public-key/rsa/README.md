@@ -161,7 +161,7 @@ Pour commencer :
 - Modèles cryptographiques CTF pour Sage : https://github.com/defund/coppersmith
 - Référence de type survey : https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Trail of Bits - Factorisation des clés RSA « short-sleeve » avec des polynômes](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)

@@ -235,7 +235,7 @@ Après le dixième cycle, l’EC définit un indicateur qui demande au BIOS d’
 
 ---
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [GDDRHammer : perturber considérablement les rangées DRAM — attaques Rowhammer inter-composants depuis des GPU modernes](https://gddr.fail/files/gddrhammer.pdf)
 - [2] [GeForge : marteler la mémoire GDDR pour forger des tables de pages GPU, pour le plaisir et le profit](https://stefan1wan.github.io/files/GeForge.pdf)

@@ -504,7 +504,7 @@ Après une campagne, rejouez le corpus de la file d’attente enregistré pour g
 
 Exécutez la commande depuis le **même package** et avec la **même cible `-fuzz`** afin que gosentry retrouve le bon état de campagne mis en cache.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Fuzzing par grammaire mutationnelle](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)

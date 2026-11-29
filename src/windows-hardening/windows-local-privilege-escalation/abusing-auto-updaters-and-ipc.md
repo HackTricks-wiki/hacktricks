@@ -396,7 +396,7 @@ Pour un broker d’installation de pilotes, vérifiez si la validation du catalo
 
 Le service libère ses handles de validation avant que `pnputil` ouvre l’INF, ce qui crée une [fenêtre TOCTOU](#1-toctou-inside-updater-copyexecute-paths-msi-center-cmd_autoupdatesdk) avec une opération d’installation de pilote comme cible, plutôt qu’une mise à jour d’exécutable. Un oplock permet de synchroniser une substitution entre la vérification et l’ouverture par l’installateur. Le même IPC expose le [transfert de saisie vers le bureau sécurisé](../authentication-credentials-uac-and-efs/uac-user-account-control.md#secure-desktop-input-forwarded-through-a-writable-shared-memory-ring), sous réserve de conditions de consentement distinctes. <sup>[[19]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 - [1] [Avis – Netskope Client pour Windows – Élévation locale de privilèges via un serveur malveillant (CVE-2025-0309)](https://blog.amberwolf.com/blog/2025/august/advisory---netskope-client-for-windows---local-privilege-escalation-via-rogue-server/)
 - [2] [Avis de sécurité Netskope NSKPSA-2025-002](https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-002)
 - [3] [NachoVPN – plugin Netskope](https://github.com/AmberWolfCyber/NachoVPN)

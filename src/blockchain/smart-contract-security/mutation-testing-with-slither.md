@@ -168,7 +168,7 @@ Sinon, vous risquez de figer des accidents d’implémentation dans la suite de 
 - Utilisez des campagnes en deux phases ou par cible pour maîtriser le temps d’exécution.
 - Répétez jusqu’à ce que tous les mutants soient éliminés ou justifiés par des commentaires et des arguments.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Tests de mutation à l’ère agentique](https://blog.trailofbits.com/2026/04/01/mutation-testing-for-the-agentic-era/)
 - [2] [Utilisez les tests de mutation pour trouver les bugs que vos tests ne détectent pas (Trail of Bits)](https://blog.trailofbits.com/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/)

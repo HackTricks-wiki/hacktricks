@@ -15,7 +15,7 @@ Flipper Zero est un multitool matériel portable qui prend en charge les fonctio
 
 Pour découvrir les firmwares, applications, bases de données et autres ressources maintenus par la communauté, consultez la collection Awesome Flipper Zero.<sup>[[2]](#references)</sup>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Flipper Zero - Présentation officielle du produit](https://flipper.net/)
 - [2] [GitHub - Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)

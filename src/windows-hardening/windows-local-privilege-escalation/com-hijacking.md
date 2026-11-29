@@ -259,7 +259,7 @@ Notes
 - Vous pouvez appliquer la même logique à d’autres composants COM fréquemment utilisés ; résolvez toujours d’abord le véritable `LIBID` à partir de `HKCR\CLSID\{CLSID}\TypeLib`.
 - Sur les systèmes 64 bits, vous pouvez également renseigner la sous-clé `win64` pour les consommateurs 64 bits.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Détourner la TypeLib – Nouvelle technique de persistance COM (CICADA8)](https://cicada-8.medium.com/hijack-the-typelib-new-com-persistence-technique-32ae1d284661)
 - [2] [Check Point Research – Campagne ZipLine : une attaque de phishing sophistiquée ciblant des entreprises américaines](https://research.checkpoint.com/2025/zipline-phishing-campaign/)

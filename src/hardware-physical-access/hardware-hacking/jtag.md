@@ -177,7 +177,7 @@ Vous avez besoin du BSDL du périphérique pour connaître l’ordre des bits du
 - Éviter les points de test faciles d’accès ; enfouir les vias de test, retirer/installer des résistances pour isoler le TAP, utiliser des connecteurs détrompés ou des montages à broches pogo.
 - Verrouillage du debug à la mise sous tension : contrôler l’accès au TAP au moyen d’une ROM précoce qui impose le démarrage sécurisé.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Guide utilisateur OpenOCD – Commandes JTAG et configuration](https://openocd.org/doc-release/html/JTAG-Commands.html)
 - [2] [Debug JTAG de l’Espressif ESP32-S3 (USB-JTAG, utilisation d’OpenOCD)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)

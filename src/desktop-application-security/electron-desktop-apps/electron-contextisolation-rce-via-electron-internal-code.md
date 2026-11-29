@@ -58,7 +58,7 @@ Exploit :
 
 <figure><img src="../../images/image (89).png" alt=""><figcaption></figcaption></figure>
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Documentation Electron - Isolation du contexte](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [2] [Electron : abuser de l'absence d'isolation du contexte - CureCon](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=41)

@@ -155,7 +155,7 @@ Ce qui est intéressant ici :
 - Les mounts suspects et les sockets du runtime offrent souvent un moyen plus rapide d’obtenir un impact qu’un exploit noyau.
 - La combinaison d’une configuration du runtime peu sécurisée et de limites de ressources faibles indique généralement un environnement de conteneurs permissif dans son ensemble, plutôt qu’une erreur isolée.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - [2] [Docker Security Advisory: Multiple Vulnerabilities in runc, BuildKit, and Moby](https://docs.docker.com/security/security-announcements/)

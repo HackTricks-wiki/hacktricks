@@ -899,7 +899,7 @@ Cela signifie que **le temps d’exécution à lui seul** peut suffire à divulg
 - Envisager le remplissage / la normalisation de la latence et du signalement des tokens, en gardant à l’esprit que les défenses temporelles sont imprécises et coûteuses.
 - Les fournisseurs devraient lier cryptographiquement les artefacts de raisonnement au compte, à la session, au modèle, à la requête et au contexte de la transcription afin de rejeter les rejeux entre contextes.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 - [1] [La configuration de votre agent IA est désormais le payload : comment les attaquants ciblent le harnais d’agent pour développeurs](https://www.tenable.com/blog/ai-coding-assistant-agent-harness-attacks)
 - [2] [Ingénierie de prompt injection pour les attaquants : exploiter GitHub Copilot](https://blog.trailofbits.com/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/)
 - [3] [Exécution de code à distance via prompt injection dans GitHub Copilot](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)

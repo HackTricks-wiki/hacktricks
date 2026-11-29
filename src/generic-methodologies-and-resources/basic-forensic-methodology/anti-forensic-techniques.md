@@ -332,7 +332,7 @@ Pour analyser un flux de contrôle aplati, consultez [contourner le control-flow
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Sophos X-Ops – AuKill : un pilote vulnérable militarisé pour désactiver les EDR (mars 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
 - [2] [Red Canary – Patcher EtwEventWrite pour la furtivité : détection et chasse aux menaces (juin 2024)](https://redcanary.com/blog/etw-patching-detection)

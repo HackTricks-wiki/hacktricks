@@ -54,7 +54,7 @@ Exécutez le même `fetch("file:///etc/hosts")` dans le document principal et da
 
 {{#include ../banners/hacktricks-training.md}}
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [EMBRACE : aperçu technique des navigateurs intégrés aux assistants IA de bureau](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers-technical)
 - [2] [EMBRACE : pirater cinq assistants IA avec des navigateurs intégrés](https://forever.security/blog/embrace-hacking-5-ai-assistants-embedded-browsers)

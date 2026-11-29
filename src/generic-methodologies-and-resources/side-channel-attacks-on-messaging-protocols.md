@@ -131,7 +131,7 @@ Comme chaque sonde silencieuse doit être déchiffrée et acquittée, l’envoi 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Murmure imprudent : exploiter les accusés de réception silencieux pour surveiller les utilisateurs sur les messageries instantanées mobiles](https://arxiv.org/html/2411.11194v4)
 - [2] [Espoir de livraison : extraire la localisation des utilisateurs à partir des messageries instantanées mobiles](https://www.ndss-symposium.org/wp-content/uploads/2023-188-paper.pdf)

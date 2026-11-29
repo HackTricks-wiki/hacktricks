@@ -523,7 +523,7 @@ Process 2517 exited with status = 0 (0x00000000)
 
 > [!WARNING] > **Même après le contournement du Sandbox, TCC demandera à l’utilisateur s’il souhaite autoriser le processus à lire les fichiers du Bureau**
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Jonathan Levin - Le Sandbox d’Apple : plus profondément dans le bourbier (diapositives HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
 - [2] [Saagar Jha - Évasion du Sandbox du Mac App Store](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)

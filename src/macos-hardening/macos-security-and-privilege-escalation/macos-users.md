@@ -33,7 +33,7 @@ Les éléments locaux de vérification des mots de passe des comptes et leur pro
 
 macOS prend également en charge les comptes d’applications provenant de fournisseurs externes. Le daemon `accountsd` (`/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`) sert d’intermédiaire pour les données du framework Accounts, et les modules d’authentification se trouvent sous `/System/Library/Accounts/Authentication/`. Il s’agit de comptes d’applications/services, qui ne correspondent pas nécessairement à des identités pouvant ouvrir une session dans la fenêtre de connexion macOS. `accountsd` lit également les types de comptes connus dans `/Library/Preferences/SystemConfiguration/com.apple.accounts.exists.plist`.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Apple Developer — Charge utile de gestion des comptes d’un appareil](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Permissions et propriété BSD : comptes administrateur et root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)

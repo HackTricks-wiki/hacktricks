@@ -53,7 +53,7 @@ Pour une cible réelle, déterminez son ZDOTDIR/HOME effectif, inspectez à la f
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Fichiers de démarrage et d'arrêt de Zsh](https://zsh.sourceforge.io/Doc/Release/Files.html)
 - [2] [Avis sur l'injection de l'environnement de démarrage du shell](https://github.com/openclaw/openclaw/security/advisories/GHSA-xgf2-vxv2-rrmg)

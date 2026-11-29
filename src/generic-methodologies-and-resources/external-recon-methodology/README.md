@@ -748,7 +748,7 @@ Il existe plusieurs outils qui exécutent une partie des actions proposées sur 
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Jason Haddix – La méthodologie du bug hunter v4.0 : édition recon](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB : Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)

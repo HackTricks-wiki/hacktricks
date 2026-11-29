@@ -35,7 +35,7 @@ Vérifiez que la cible fournit également les propriétés suivantes.<sup>[[1]](
 - sépare la production de la non-production au moyen de clés/canaux distincts ou de données de politique de publication authentifiées ; et
 - installe le fichier ouvert déjà vérifié (ou un handle/objet immuable équivalent) au lieu de résoudre à nouveau le même chemin d’accès.
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Implémentation de référence Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater : concevoir un mécanisme sécurisé de mise à jour automatique pour Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
