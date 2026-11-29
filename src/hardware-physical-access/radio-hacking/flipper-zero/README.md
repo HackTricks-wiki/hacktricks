@@ -19,4 +19,5 @@ Firmware, aplikacje, bazy danych i inne zasoby tworzone przez społeczność zna
 
 - [1] [Flipper Zero — oficjalny przegląd produktu](https://flipper.net/)
 - [2] [GitHub — Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+
 {{#include ../../../banners/hacktricks-training.md}}

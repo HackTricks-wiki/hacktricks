@@ -105,4 +105,5 @@ Reaktywny jammer może nadawać po wykryciu preambuły LoRa i selektywnie zakł�
 - [7] [NVD - CVE-2022-45228](https://nvd.nist.gov/vuln/detail/CVE-2022-45228)
 - [8] [Katalog prac CTU - Analiza bezpieczeństwa protokołów LPWAN z wykorzystaniem technologii SDR](https://fit.cvut.cz/en/faculty/people/5076-ing-jiri-dostal-ph-d/theses)
 - [9] [Transceiver GNU Radio EPFL `gr-lora_sdr`](https://github.com/tapparelj/gr-lora_sdr)
+
 {{#include ../../banners/hacktricks-training.md}}

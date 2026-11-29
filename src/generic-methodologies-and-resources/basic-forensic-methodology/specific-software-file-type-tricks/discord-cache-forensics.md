@@ -97,4 +97,5 @@ CLI definiuje następujące opcje i nazwy plików wyjściowych:<sup>[[2]](#refer
 - [5] [Pamięć podręczna dysku](https://www.chromium.org/developers/design-documents/network-stack/disk-cache/)
 - [6] [Discord jako C2 i pozostawione ślady w cache](https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/)
 - [7] [Webhooki Discord – wykonanie webhooka](https://discord.com/developers/docs/resources/webhook#execute-webhook)
+
 {{#include ../../../banners/hacktricks-training.md}}

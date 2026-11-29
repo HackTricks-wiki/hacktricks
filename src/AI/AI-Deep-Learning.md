@@ -425,4 +425,5 @@ Ponadto, aby wygenerować obraz na podstawie promptu tekstowego, modele dyfuzyjn
 - [3] [PyTorch - LSTM](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html)
 - [4] [PyTorch - Transformer](https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html)
 - [5] [Od-Noise'owane probabilistyczne modele dyfuzyjne](https://arxiv.org/abs/2006.11239)
+
 {{#include ../banners/hacktricks-training.md}}

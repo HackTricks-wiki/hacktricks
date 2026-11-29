@@ -174,4 +174,5 @@ ad-certificates/account-persistence.md
 - [8] [Microsoft - polecenie query session](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/query-session)
 - [9] [Microsoft - atrybut ms-DS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [10] [Microsoft - LDAP channel binding i ochrona przed relay](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -87,4 +87,5 @@ Osobny atak podczas ładowania projektu może uruchomić złośliwy cel [MSBuild
 - [4] [Microsoft Learn - Budowa pakietu VSIX](https://learn.microsoft.com/en-us/visualstudio/extensibility/anatomy-of-a-vsix-package?view=visualstudio)
 - [5] [ILSpy - narzędzie .NET ilspycmd](https://github.com/icsharpcode/ILSpy/blob/master/ICSharpCode.ILSpyCmd/README.md)
 - [6] [Unit 42 - Kampania Blinder Tunnel wymierzona w infrastrukturę Iraku](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
+
 {{#include ../banners/hacktricks-training.md}}

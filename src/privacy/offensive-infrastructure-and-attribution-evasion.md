@@ -314,4 +314,5 @@ Jeśli jeden typowy dostawca może wypełnić każdą kolumnę, architektura zap
 - [15] [Unit 42 - Kampania Blinder Tunnel wymierzona w iracką infrastrukturę](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: AI stworzyło nakładki. Ofiary tracą swoje PIN-y](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Sztuczki z przeszłości wykorzystane za pośrednictwem podpisanych plików binarnych ChatGPT i Claude](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+
 {{#include ../banners/hacktricks-training.md}}

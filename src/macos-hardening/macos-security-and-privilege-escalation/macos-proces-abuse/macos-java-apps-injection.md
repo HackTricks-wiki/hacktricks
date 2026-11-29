@@ -171,4 +171,5 @@ Zauważ, że Android Studio w tym przykładzie próbuje załadować **`/Applicat
 - [3] [JetBrains — konfigurowanie opcji JVM i właściwości platformy](https://intellij-support.jetbrains.com/hc/en-us/articles/206544869-Configuring-JVM-options-and-platform-properties)
 - [4] [Oracle Java — `JAVA_TOOL_OPTIONS`](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/envvars002.html)
 - [5] [Launcher `java` — `JDK_JAVA_OPTIONS`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html#using-the-jdk_java_options-launcher-environment-variable)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -10,4 +10,5 @@ Typowe techniki polegają na manipulowaniu napięciem zasilania lub sygnałem ze
 
 - [1] [Hayashi et al. - Nieinwazyjna metoda wstrzykiwania błędów bez wyzwalania, oparta na celowych zakłóceniach elektromagnetycznych](https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/04_hayashi.pdf)
 - [2] [Dokumentacja ChipWhisperer - Przegląd i porównanie sprzętu do przechwytywania](https://chipwhisperer.readthedocs.io/en/latest/Capture/overview.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -109,4 +109,5 @@ Wynik pozostaje ograniczoną obserwacją, a nie kompletnym zrzutem chipa.<sup>[[
 - [5] [VoidStar Security — Rozszerzanie Scapy na potrzeby inżynierii odwrotnej sprzętu](https://voidstarsec.com/blog/scapy-spi-reconstruction)
 - [6] [spidump — przechwytywanie i rekonstrukcja śladów SPI/QSPI](https://github.com/wrongbaud/spidump)
 - [7] [Analizator QSPI dla Saleae Logic/KingstVIS](https://github.com/AddioElectronics/QSPI-Analyzer)
+
 {{#include ../../banners/hacktricks-training.md}}

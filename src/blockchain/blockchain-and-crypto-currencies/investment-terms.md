@@ -71,4 +71,5 @@ Kupujący opcję otrzymuje prawo, a nie obowiązek, do jej wykonania zgodnie z w
 - [2] [CFTC - Podstawy rynku futures](https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index2.htm)
 - [3] [CFTC - Poznaj ryzyko związane z handlem wirtualnymi walutami](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html)
 - [4] [Słownik CFTC - Opcja, premia i wykonanie](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm)
+
 {{#include ../../banners/hacktricks-training.md}}

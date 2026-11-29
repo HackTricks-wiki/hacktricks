@@ -61,4 +61,5 @@ malware-and-network/README.md
 ## References
 
 - [1] [Słownik NIST CSRC - Steganografia](https://csrc.nist.gov/glossary/term/steganography)
+
 {{#include ../banners/hacktricks-training.md}}

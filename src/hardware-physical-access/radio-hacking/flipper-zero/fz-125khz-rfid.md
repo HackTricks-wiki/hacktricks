@@ -48,4 +48,5 @@ Po odczytaniu tagu lub ręcznym wprowadzeniu jego ID Flipper Zero może emulowa�
 ## References
 
 - [1] [Flipper Zero: Zagłębianie się w protokoły RFID](https://blog.flipperzero.one/rfid/)
+
 {{#include ../../../banners/hacktricks-training.md}}

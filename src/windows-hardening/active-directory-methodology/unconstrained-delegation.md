@@ -209,4 +209,5 @@ Pomysły na wykrywanie i hardening:
 - [8] [Praetorian – Unconstrained Delegation w Active Directory](https://www.praetorian.com/blog/unconstrained-delegation-active-directory/)
 - [9] [Microsoft Learn – Grupa zabezpieczeń Protected Users](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
 - [10] [ired.team – Przejęcie domeny przez serwer druku DC i delegację Kerberos](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-dc-print-server-and-kerberos-delegation)
+
 {{#include ../../banners/hacktricks-training.md}}

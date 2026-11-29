@@ -103,4 +103,5 @@ Uzbrojony plugin może zmienić Notepad++ w **reflective DLL loader**:<sup>[[1]]
 - [1] [TrustedSec - Pluginy Notepad++: Plug and Payload](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
 - [2] [Podręcznik użytkownika Notepad++ - Wtyczki](https://npp-user-manual.org/docs/plugins/)
 - [3] [Podręcznik użytkownika Notepad++ - Komunikacja z pluginami](https://npp-user-manual.org/docs/plugin-communication/)
+
 {{#include ../../banners/hacktricks-training.md}}

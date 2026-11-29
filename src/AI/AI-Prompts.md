@@ -930,4 +930,5 @@ Oznacza to, że **sam czas odpowiedzi** może wystarczyć do wycieku sekretów p
 - [29] [Tabela kodów Unicode – Tags (U+E0000–U+E007F)](https://www.unicode.org/charts/PDF/UE0000.pdf)
 - [30] [Check Point Research — Uwolnij model, sprzedaj gateway: adware promptów ukryte w pakietach jailbreaków](https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/)
 - [31] [Niestandardowe instrukcje Codex z AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
 {{#include ../banners/hacktricks-training.md}}

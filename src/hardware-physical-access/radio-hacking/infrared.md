@@ -140,4 +140,5 @@ Firmware 1.0 (wrzesień 2024) rozszerzył bibliotekę uniwersalnych pilotów i d
 - [3] [aIR-Jumper: ukryta eksfiltracja/infiltracja przez air gap za pośrednictwem kamer bezpieczeństwa i podczerwieni (IR) (arXiv:1709.05742)](https://arxiv.org/abs/1709.05742)
 - [4] [Blog Flipper Zero — wydano firmware 1.0](https://blog.flipper.net/released-firmware-1/)
 - [5] [Arduino-IRremote — dokumentacja użycia i protokołów](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 {{#include ../../banners/hacktricks-training.md}}

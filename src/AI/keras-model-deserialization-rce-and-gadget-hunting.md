@@ -317,4 +317,5 @@ Powtórz testy w różnych bazach kodu i formatach (.keras oraz starszy HDF5), a
 - [17] [Kod źródłowy warstwy Lambda w Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/layers/core/lambda_layer.py)
 - [18] [Kod źródłowy narzędzi Pythona w Keras (v3.10.0)](https://github.com/keras-team/keras/blob/v3.10.0/keras/src/utils/python_utils.py)
 - [19] [API Keras `get_file`](https://keras.io/api/utils/python_utils/#get_file-function)
+
 {{#include ../banners/hacktricks-training.md}}

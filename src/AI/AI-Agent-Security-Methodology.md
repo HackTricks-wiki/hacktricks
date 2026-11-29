@@ -135,4 +135,5 @@ Informacje o kartach agentów A2A, przepływach zadań i ich powierzchni ataku z
 - [7] [Jev jako sędzia: jak fałszywa polityka wpływa na Jev](https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/)
 - [8] [Manipulacja bez uprawnień: czy możemy ufać agentom GUI opartym na dużych modelach multimodalnych?](https://arxiv.org/html/2601.12349v1)
 - [9] [Gdy asystent AI staje się częścią łańcucha ataku hakera | Analiza bezpieczeństwa telefonu Doubao](https://www.darknavy.org/blog/security_analysis_of_doubao_phone/)
+
 {{#include ../banners/hacktricks-training.md}}

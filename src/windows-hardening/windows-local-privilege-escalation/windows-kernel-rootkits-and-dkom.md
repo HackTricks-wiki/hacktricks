@@ -99,4 +99,5 @@ Najsilniejszym sygnałem jest rozbieżność między warstwami, a nie pojedyncza
 - [8] [Mapowanie PE w LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/mapper/pe.cpp)
 - [9] [Kontekst jądra i syscalli w LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsmapper/core/context.cpp)
 - [10] [Wrappery IOCTL pamięci wirtualnej LocalStranger](https://github.com/nbs32k/LocalStranger/blob/master/lsapi/virtual.c)
+
 {{#include ../../banners/hacktricks-training.md}}

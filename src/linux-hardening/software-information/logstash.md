@@ -195,4 +195,5 @@ Jest to szczególnie przydatne, gdy lokalne pliki są tylko do odczytu, a Logsta
 - [16] [Elasticsearch API: Tworzenie lub aktualizowanie pipeline'u Logstash](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
 - [17] [Logstash API: Pobieranie ustawień pipeline'ów](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
 - [18] [Logstash API: Pobieranie statystyk pipeline'ów](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+
 {{#include ../../banners/hacktricks-training.md}}

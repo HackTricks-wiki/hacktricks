@@ -232,4 +232,5 @@ Oceń ESC11 na hoście z uruchomioną CA, który może być serwerem członkowsk
 - [5] [Czym jest uwierzytelnianie klienta SSL/TLS i jak działa?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -112,4 +112,5 @@ W kodzie sterownika stosuj następujące zasady:<sup>[[3]](#references)[[4]](#re
 - [3] [Exodus Intelligence - Od wirtualnego udziału do fizycznego powłoki: wykorzystanie niespójnej kontroli dostępu w Windows do LPE](https://blog.exodusintel.com/2026/07/27/from-virtual-share-to-physical-shell-leveraging-windows-inconsistent-access-control-for-lpe/)
 - [4] [Microsoft Learn - Uchwyty obiektów](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-handles)
 - [5] [Microsoft Learn - Funkcja CreateProcessAsUserW](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasuserw)
+
 {{#include ../../banners/hacktricks-training.md}}

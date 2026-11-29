@@ -80,4 +80,5 @@ Nie ufaj menu firmware jako metodzie weryfikacji. Sprawdź **Informacje o system
 - [7] [UEFITool - Przeglądarka i parser obrazów firmware UEFI](https://github.com/LongSoft/UEFITool)
 - [8] [IFRExtractor-RS - Ekstrakcja IFR UEFI do tekstu czytelnego dla człowieka](https://github.com/LongSoft/IFRExtractor-RS)
 - [9] [flashrom manual - Programatory oraz operacje odczytu/zapisu](https://flashrom.org/classic_cli_manpage.html)
+
 {{#include ../../banners/hacktricks-training.md}}

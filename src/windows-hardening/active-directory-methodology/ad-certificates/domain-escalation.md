@@ -1175,4 +1175,5 @@ Oba scenariusze prowadzą do **zwiększenia powierzchni ataku** między lasami. 
 - [25] [Microsoft — zdarzenie 4768: zażądano biletu uwierzytelniającego Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768)
 - [26] [Microsoft — zdarzenie 4769: zażądano biletu usługi Kerberos](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769)
 - [27] [incredibleindishell/Certi-Bhai — zestaw narzędzi PowerShell do wykorzystania AD CS](https://github.com/incredibleindishell/Certi-Bhai)
+
 {{#include ../../../banners/hacktricks-training.md}}

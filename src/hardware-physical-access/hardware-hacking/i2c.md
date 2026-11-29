@@ -258,4 +258,5 @@ Jeśli test zawiesi urządzenie peryferyjne, automatyzuj jeden odizolowany przyp
 - [3] [Microchip — Dokumentacja układu AT24C256C, szeregowej pamięci EEPROM I²C](https://ww1.microchip.com/downloads/en/DeviceDoc/AT24C256C-I2C-Compatible-Two-Wire-Serial-EEPROM-256-Kbit-32,768-x-8-20005915A.pdf)
 - [4] [Quarkslab — Analiza bezpieczeństwa układu zabezpieczającego MJA1 firmy Xiaomi metodą black-box probing](https://blog.quarkslab.com/black-box-probing-a-security-analysis-of-xiaomis-mja1-secure-chip.html)
 - [5] [Wrapper kryptograficzny MJA1 z Mijia BLE SDK](https://github.com/iomonad/handshow-firmware/tree/master/components/vendor/common/mijia_ble/libs/cryptography/mja1)
+
 {{#include ../../banners/hacktricks-training.md}}

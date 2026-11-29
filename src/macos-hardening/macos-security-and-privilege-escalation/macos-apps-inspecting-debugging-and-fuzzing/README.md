@@ -779,4 +779,5 @@ litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash 
 - [18] [Project Zero — harness CoreAudioFuzz](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz)
 - [19] [Project Zero — fuzzer Jackalope](https://github.com/googleprojectzero/Jackalope)
 - [20] [Kaspersky Securelist — nowa wersja złodzieja danych MacSync na macOS atakuje entuzjastów kryptowalut i deweloperów](https://securelist.com/macsync-new-version/121383/)
+
 {{#include ../../../banners/hacktricks-training.md}}

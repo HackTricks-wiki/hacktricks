@@ -284,4 +284,5 @@ Dostosuj parametryzację (ASIN książki, zakres stron, viewport) do żądań cz
 - [4] [scikit-image – Structural Similarity Index (SSIM)](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity)
 - [5] [SVG 1.1 – właściwości fill](https://www.w3.org/TR/SVG11/painting.html#FillRuleProperty)
 - [6] [resvg – biblioteka renderująca SVG](https://github.com/linebender/resvg)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -235,4 +235,5 @@ Pełna ściągawka dotycząca uprawnień tokenów znajduje się pod adresem [htt
 - [4] [Microsoft – Robocopy (`/b` tryb kopii zapasowej omija kontrole ACL plików/folderów)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – Wykonywanie zadań konserwacji woluminów (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
 - [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → eksfiltracja klucza CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+
 {{#include ../../banners/hacktricks-training.md}}

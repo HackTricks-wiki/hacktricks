@@ -1718,4 +1718,5 @@ Wywołanie systemowe `capset()` może zmieniać własne zbiory effective, permit
 - [25] [setcap(8) - strona podręcznika Linux](https://man7.org/linux/man-pages/man8/setcap.8.html)
 - [26] [capsh(1) - strona podręcznika Linux](https://man7.org/linux/man-pages/man1/capsh.1.html)
 - [27] [ioctl_iflags(2) - strona podręcznika Linux](https://man7.org/linux/man-pages/man2/ioctl_iflags.2.html)
+
 {{#include ../../banners/hacktricks-training.md}}

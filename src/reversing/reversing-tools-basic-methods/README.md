@@ -769,4 +769,5 @@ https://www.youtube.com/watch?v=VVbRe7wr3G4
 - [26] [Implementacja odzyskiwania klucza w gore](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
 - [27] [Format zaszyfrowanego bloba gore](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [Implementacja poleceń i odzyskiwania w gore](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

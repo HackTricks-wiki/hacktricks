@@ -1119,4 +1119,5 @@ Ten sam raport opisuje domyślne ustawienia, listenery z symbolami wieloznacznym
 - [65] [Konfiguracja Yggdrasil: łączenie z peerami](https://yggdrasil-network.github.io/configuration.html)
 - [66] [FAQ Yggdrasil: anonimowość i peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: backdoor MythicRatatoskr z obsługą Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+
 {{#include ../banners/hacktricks-training.md}}

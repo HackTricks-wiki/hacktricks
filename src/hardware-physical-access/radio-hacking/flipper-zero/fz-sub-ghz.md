@@ -107,4 +107,5 @@ Przed nadawaniem sprawdź oficjalną listę częstotliwości regionalnych.<sup>[
 - [4] [Flipper Zero - Dodawanie ręcznie utworzonego pilota](https://docs.flipperzero.one/sub-ghz/add-new-remote)
 - [5] [Flipper Zero - Obsługiwani dostawcy Sub-GHz](https://docs.flipperzero.one/sub-ghz/supported-vendors)
 - [6] [Flipper Zero - Regionalne częstotliwości Sub-GHz](https://docs.flipperzero.one/sub-ghz/frequencies)
+
 {{#include ../../../banners/hacktricks-training.md}}

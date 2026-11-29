@@ -182,4 +182,5 @@ W przeciwieństwie do większości technik opartych na plikach payload `-eval` n
 - [10] [Dokumentacja Ruby — opcje wiersza poleceń Ruby](https://ruby-doc.org/3.4/ruby/options_md.html)
 - [11] [Polecenie `erl` i zmienne środowiskowe](https://www.erlang.org/doc/apps/erts/erl_cmd.html)
 - [12] [Wydania Elixir i opcje środowiska VM](https://hexdocs.pm/elixir/releases.html#operating-system-scripts)
+
 {{#include ../../../banners/hacktricks-training.md}}

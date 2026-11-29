@@ -78,4 +78,5 @@ W Windows ustawienie zmiennej środowiskowej **`$Env:PSExecutionPolicyPreference
 - [3] [about_PSModulePath i automatyczne ładowanie modułów](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [4] [Ustawienia konfiguracji debugowania i profilowania .NET (zmienne profilera CORECLR_/DOTNET_)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [about_Execution_Policies (PSExecutionPolicyPreference)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
 {{#include ../../../banners/hacktricks-training.md}}

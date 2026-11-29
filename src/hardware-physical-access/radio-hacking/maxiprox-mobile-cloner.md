@@ -80,4 +80,5 @@ Opisana tu konwersja opiera się na serii badań TrustedSec „Sklonujmy klonera
 ## References
 
 - [1] [Sklonujmy klonera – część 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
+
 {{#include ../../banners/hacktricks-training.md}}

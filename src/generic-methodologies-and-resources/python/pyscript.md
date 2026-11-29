@@ -236,4 +236,5 @@ Używaj `display()` dla niezaufanych danych wejściowych i nie przekazuj niezauf
 - [6] [Pyodide – ładowanie pakietów](https://pyodide.org/en/stable/usage/loading-packages.html)
 - [7] [NVD – CVE-2022-30286](https://nvd.nist.gov/vuln/detail/CVE-2022-30286)
 - [8] [Implementacja `pyscript.py` w PyScript 2022.05.1](https://github.com/pyscript/pyscript/blob/2022.05.1/pyscriptjs/src/pyscript.py)
+
 {{#include ../../banners/hacktricks-training.md}}

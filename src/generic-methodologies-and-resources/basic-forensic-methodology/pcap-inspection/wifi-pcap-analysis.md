@@ -51,4 +51,5 @@ Aby odszyfrować ruch TLS warstwy aplikacji po odzyskaniu ruchu Wi-Fi, zobacz [s
 - [3] [Podręcznik użytkownika Wiresharka: tworzenie wyrażeń filtrów wyświetlania](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
 - [4] [Dokumentacja filtrów wyświetlania Wiresharka: bezprzewodowa sieć LAN IEEE 802.11](https://www.wireshark.org/docs/dfref/w/wlan.html)
 - [5] [Podręcznik użytkownika Wiresharka: klucze deszyfrujące WLAN IEEE 802.11](https://www.wireshark.org/docs/wsug_html_chunked/Ch80211Keys.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

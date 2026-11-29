@@ -192,4 +192,5 @@ Opcjonalny `selinux-warning-controller` kube-controller-manager wykrywa Pody, kt
 - [2] [Kubernetes: Konfigurowanie kontekstu bezpieczeństwa dla Poda lub kontenera](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 - [3] [Dokumentacja podman run: etykiety SELinux i ponowne etykietowanie wolumenów](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 - [4] [Wydanie Kubernetes v1.37: SELinuxMount i SELinuxChangePolicy](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

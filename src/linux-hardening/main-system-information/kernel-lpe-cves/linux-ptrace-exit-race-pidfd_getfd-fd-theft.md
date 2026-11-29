@@ -88,4 +88,5 @@ Podczas audytowania kernela traktuj każdą ścieżkę, która wykonuje **autory
 - [3] [strona podręcznika pidfd_getfd(2)](https://man7.org/linux/man-pages/man2/pidfd_getfd.2.html)
 - [4] [Dokumentacja kernela Linux dotycząca YAMA](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html)
 - [5] [strona podręcznika pidfd_open(2)](https://man7.org/linux/man-pages/man2/pidfd_open.2.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

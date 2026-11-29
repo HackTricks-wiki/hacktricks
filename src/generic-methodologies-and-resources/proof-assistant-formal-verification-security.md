@@ -66,4 +66,5 @@ Rozróżniaj warstwy podczas triage’u ustalenia:<sup>[[3]](#references)</sup>
 - [2] [Naprawa niezgodności modelu i środowiska uruchomieniowego `String.Pos.Raw.extract` - Lean PR #14717](https://github.com/leanprover/lean4/pull/14717)
 - [3] [Dokumentacja języka Lean: weryfikowanie dowodu Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 - [4] [„Dowód” ostatniego twierdzenia Fermata, który mieści się na marginesie](https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/)
+
 {{#include ../banners/hacktricks-training.md}}

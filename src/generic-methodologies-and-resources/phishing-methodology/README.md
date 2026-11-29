@@ -718,4 +718,5 @@ Wskazówki dotyczące obrony:
 - [12] [Miłość? A może jednak: fałszywa aplikacja randkowa jako przynęta w ukierunkowanej kampanii spyware w Pakistanie](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [IoC i próbki ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Ujawnienie AdFection: jak Discover-Tech przekształcił ukierunkowane reklamy w kanał dystrybucji spyware mercenary niewymagającego kliknięcia](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+
 {{#include ../../banners/hacktricks-training.md}}

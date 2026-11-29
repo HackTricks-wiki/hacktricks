@@ -253,4 +253,5 @@ Informacje o ograniczeniach związanych z wieloma przeskokami po uzyskaniu pierw
 - [1] [Microsoft: Zagadnienia bezpieczeństwa JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [README pypsrp](https://github.com/jborean93/pypsrp)
 - [3] [Microsoft: Błąd `0x80090322` podczas łączenia PowerShell ze zdalnym serwerem przez WinRM](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 {{#include ../../banners/hacktricks-training.md}}

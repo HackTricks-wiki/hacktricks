@@ -123,4 +123,5 @@ Emulacja firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) to platfo
 ## References
 
 - [1] [Przewodnik OWASP po testowaniu bezpieczeństwa aplikacji internetowych](https://owasp.org/www-project-web-security-testing-guide/)
+
 {{#include ../banners/hacktricks-training.md}}

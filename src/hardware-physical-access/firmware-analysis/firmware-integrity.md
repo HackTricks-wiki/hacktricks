@@ -141,4 +141,5 @@ Wykorzystaj to do:
 - [3] [Zestaw narzędzi do analizy firmware](https://github.com/attify/firmware-analysis-toolkit)
 - [4] [Metasploit — jak używać `msfvenom`](https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html)
 - [5] [Jak i dlaczego zhakowaliśmy portfel sprzętowy Cypherock: pełna historia](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

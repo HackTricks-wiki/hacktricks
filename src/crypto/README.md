@@ -68,4 +68,5 @@ SageMath jest często przydatny do obliczeń algebraicznych, kratowych, związan
 
 - [1] [Dokumentacja PyCryptodome — instalacja](https://www.pycryptodome.org/src/installation)
 - [2] [Dokumentacja SageMath — przewodnik instalacji](https://doc.sagemath.org/html/en/installation/)
+
 {{#include ../banners/hacktricks-training.md}}

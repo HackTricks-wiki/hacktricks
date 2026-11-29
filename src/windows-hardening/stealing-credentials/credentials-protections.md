@@ -201,4 +201,5 @@ Więcej szczegółowych informacji można znaleźć w oficjalnej [dokumentacji](
 - [9] [Zarządzanie Windows Defender Credential Guard (Microsoft Learn)](https://docs.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-manage)
 - [10] [Grupa zabezpieczeń Protected Users (Microsoft Learn)](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
 - [11] [Dodatek C: Chronione konta i grupy w Active Directory (Microsoft Learn)](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory)
+
 {{#include ../../banners/hacktricks-training.md}}

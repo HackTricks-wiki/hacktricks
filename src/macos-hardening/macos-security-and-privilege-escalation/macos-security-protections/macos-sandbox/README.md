@@ -387,4 +387,5 @@ Sandbox ma również user daemon działający jako usługa XPC Mach `com.apple.s
 - [6] [Ucieczka z sandboxa Mac](https://lapcatsoftware.com/articles/sandbox-escape.html)
 - [7] [Ucieczka z MacOS Sandbox w Office365](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [8] [HITBGSEC 2016 SG - Apple Sandbox: głębiej w otchłań - Jonathan Levin](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s)
+
 {{#include ../../../../banners/hacktricks-training.md}}

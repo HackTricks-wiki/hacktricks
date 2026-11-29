@@ -52,4 +52,5 @@ Osobno, [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisor
 - [1] [runc: narzędzie CLI do uruchamiania i obsługi kontenerów](https://github.com/opencontainers/runc#using-runc)
 - [2] [Specyfikacja OCI Runtime: montowania](https://github.com/opencontainers/runtime-spec/blob/main/config.md#mounts)
 - [3] [Współdzielone poddrzewa](https://docs.kernel.org/filesystems/sharedsubtree.html)
+
 {{#include ../../banners/hacktricks-training.md}}

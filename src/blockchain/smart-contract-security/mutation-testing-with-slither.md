@@ -177,4 +177,5 @@ W przeciwnym razie ryzykujesz utrwalenie przypadkowych cech implementacji w zest
 - [5] [Dokumentacja Slither Mutator](https://github.com/crytic/slither/blob/master/docs/src/tools/Mutator.md)
 - [6] [mewt](https://github.com/trailofbits/mewt)
 - [7] [MuTON](https://github.com/trailofbits/muton)
+
 {{#include ../../banners/hacktricks-training.md}}

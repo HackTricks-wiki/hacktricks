@@ -45,4 +45,5 @@ Aplikacje Windows renderujące Markdown lub HTML mogą przekazywać kliknięte c
 - [1] [CVE-2026-20841: dowolne wykonanie kodu w Notatniku systemu Windows](https://www.thezdi.com/blog/2026/2/19/cve-2026-20841-arbitrary-code-execution-in-the-windows-notepad)
 - [2] [PoC dla CVE-2026-20841](https://github.com/BTtea/CVE-2026-20841-PoC)
 - [3] [Microsoft Learn — `ShellExecuteExW`](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)
+
 {{#include ../banners/hacktricks-training.md}}

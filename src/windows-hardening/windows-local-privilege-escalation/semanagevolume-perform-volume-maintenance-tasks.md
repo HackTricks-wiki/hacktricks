@@ -92,4 +92,5 @@ Jeśli możesz odczytać klucz prywatny Enterprise CA z magazynu kluczy komputer
 - [2] [0xdf – HTB: Certificate (SeManageVolumePrivilege użyte do odczytu klucza CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 - [3] [Microsoft - `CreateFile` dla dysków fizycznych i woluminów](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea#physical-disks-and-volumes)
 - [4] [Microsoft - Interfejs Cryptography API: Next Generation i DPAPI-NG](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-portal)
+
 {{#include ../../banners/hacktricks-training.md}}

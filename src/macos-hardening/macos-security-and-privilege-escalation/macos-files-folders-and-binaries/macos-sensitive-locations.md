@@ -346,4 +346,5 @@ Są to powiadomienia, które użytkownik powinien widzieć na ekranie:
 - [4] [9to5Mac – Apple rozwiewa obawy dotyczące prywatności bazy danych Notification Center w macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/)
 - [5] [SRA Labs – łamanie haseł w macOS](https://labs.sra.io/posts/macospasswordcracking)
 - [6] [Przykładowe hashe Hashcat – macOS v10.8+ (PBKDF2-SHA512)](https://hashcat.net/wiki/doku.php?id=example_hashes)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -196,4 +196,5 @@ Traktuj kolejność jako wskazówkę, a nie dowód. Operacje kopiowania, wypakow
 - [21] [readlink(1) — strona podręcznika Linux](https://man7.org/linux/man-pages/man1/readlink.1.html)
 - [22] [cp(1) — strona podręcznika Linux](https://man7.org/linux/man-pages/man1/cp.1.html)
 - [23] [id(1) — strona podręcznika Linux](https://man7.org/linux/man-pages/man1/id.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -112,4 +112,5 @@ Dekodery online:
 - [7] [Jpinsoft/DeepSound — oficjalne repozytorium i wydania](https://github.com/Jpinsoft/DeepSound)
 - [8] [`dtmf-detect`](https://unframework.github.io/dtmf-detect/)
 - [9] [ribt/dtmf-decoder](https://github.com/ribt/dtmf-decoder)
+
 {{#include ../../banners/hacktricks-training.md}}

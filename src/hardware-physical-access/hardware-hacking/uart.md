@@ -265,4 +265,5 @@ U-Boot może wyłączyć możliwość przerwania, wymagać specyficznej dla prod
 - [6] [Przewodnik programowania Rigol MSO5000](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — konfiguracja backendu](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — odświeżenie wiedzy z hackingu sprzętowego, część 2](https://voidstarsec.com/blog/brushing-up-part-2)
+
 {{#include ../../banners/hacktricks-training.md}}

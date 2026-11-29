@@ -73,4 +73,5 @@ MLP w modelach obrazowych sprawiają, że składanie cech jest wyjątkowo bezpo�
 
 - [1] [Wilkinson i Anley — Wstępne badanie interpretowalnych ataków adwersarialnych poprzez interferencję cech w superpozycji (PDF)](https://www.nccgroup.com/media/kahclmxj/interpretable-adversarial-attacks-in-superpos_.pdf)
 - [2] [NCC Group — Interpretowalne ataki adwersarialne w superpozycji](https://www.nccgroup.com/research/interpretable-adversarial-attacks-in-superposition/)
+
 {{#include ../banners/hacktricks-training.md}}

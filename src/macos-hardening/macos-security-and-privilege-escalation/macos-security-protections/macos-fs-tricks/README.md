@@ -460,4 +460,5 @@ Funkcja ta jest szczególnie przydatna do zapobiegania niektórym rodzajom luk w
 - [5] [The Eclectic Light Company — Które systemy plików i usługi chmurowe zachowują atrybuty rozszerzone?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) — Nowa era ucieczek z macOS Sandbox](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji — Odkrywanie luk w zabezpieczeniach Apple: analiza audytu diskarbitrationd i storagekitd, część 1](https://www.kandji.io/blog/macos-audit-story-part1)
+
 {{#include ../../../../banners/hacktricks-training.md}}

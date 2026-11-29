@@ -329,4 +329,5 @@ W przypadku użycia w Linux lub macOS dostępnych jest kilka interesujących pol
 - [6] [Transformacja operacji Red Team dzięki ukrytym skarbom Mythic: skrypty przeglądarki](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: reguły YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Od forka do frameworka: czego nauczyła nas modyfikacja Apollo o inwazji agentów](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+
 {{#include ../banners/hacktricks-training.md}}

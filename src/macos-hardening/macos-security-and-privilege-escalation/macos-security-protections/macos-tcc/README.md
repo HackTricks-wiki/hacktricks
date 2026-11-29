@@ -819,4 +819,5 @@ macos-tcc-bypasses/
 - [9] [Uprawnienie do kamery](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
 - [10] [Ustawienia ładunku zarządzania urządzeniami Privacy Preferences Policy Control dla urządzeń Apple](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
 - [11] [Analiza włamania do systemu macOS — od przynęty po przejęcie](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
+
 {{#include ../../../../banners/hacktricks-training.md}}

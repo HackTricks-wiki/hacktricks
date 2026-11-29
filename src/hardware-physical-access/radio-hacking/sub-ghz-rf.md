@@ -88,4 +88,5 @@ Podczas testów systemu aftermarketowego z rolling code, zainstalowanego w samoc
 - [4] [Jak zhakować samochód — odtworzenie ataku RollJam z użyciem YARD Stick One / RTL-SDR](https://hackaday.io/project/164566-how-to-hack-a-car/details)
 - [5] [Kod źródłowy OpenSesame](https://github.com/samyk/opensesame)
 - [6] [Komunikat FCC o egzekwowaniu przepisów — egzekwowanie zakazu używania jammerów](https://www.fcc.gov/document/jammer-enforcement)
+
 {{#include ../../banners/hacktricks-training.md}}

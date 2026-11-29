@@ -758,4 +758,5 @@ W systemach opartych na BIOS MBR w sektorze 0 zawiera główny kod rozruchowy or
 - [7] [Opcje wiersza poleceń Bootsect](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bootsect-command-line-options?view=windows-11)
 - [8] [Tutorial - pluginy Volatility i analiza malware](https://tomchop.me/posts/volatility-plugin-malware-analysis/)
 - [9] [Volatility 3 README](https://github.com/volatilityfoundation/volatility3/blob/develop/README.md)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -321,4 +321,5 @@ Skrypt powłoki uruchamiany przez sudo jako root, który wywołuje [`mktemp -u` 
 - [26] [Skrypty instalacyjne PKGBUILD(5) — strony podręcznika Arch](https://man.archlinux.org/man/core/pacman/PKGBUILD.5.en)
 - [27] [Volexity — VerdantBamboo: kolejny BRICKSTORM w zaporze sieciowej](https://www.volexity.com/blog/2026/06/04/verdantbamboo-just-another-brickstorm-in-the-firewall/)
 - [28] [GNU Coreutils — `tee`: przekierowywanie wyjścia do wielu plików lub procesów](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -56,4 +56,5 @@ MediaTek spatchował Carbonara; nowsza podatność, **heapb8**, atakuje handler 
 - [2] [Dokumentacja Carbonara exploit](https://shomy.is-a.dev/penumbra/Mediatek/Exploits/Carbonara)
 - [3] [Kod źródłowy Penumbra Carbonara](https://github.com/shomykohai/penumbra/blob/main/core/src/exploit/carbonara.rs)
 - [4] [heapb8: exploitowanie patched V6 Download Agents](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/)
+
 {{#include ../../banners/hacktricks-training.md}}

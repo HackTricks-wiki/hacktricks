@@ -76,4 +76,5 @@ Starsze wersje firmware Flippera i zgodne karty EMV mogły udostępniać więcej
 
 - [1] [Poznaj protokoły RFID z Flipper Zero](https://blog.flipperzero.one/rfid/)
 - [2] [Dokumentacja Flipper Zero - NFC](https://docs.flipper.net/zero/nfc)
+
 {{#include ../../../banners/hacktricks-training.md}}

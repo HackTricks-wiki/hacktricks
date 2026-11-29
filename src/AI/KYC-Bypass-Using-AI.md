@@ -48,4 +48,5 @@ Podczas przeglądu integracji KYC lub liveness sprawdź, czy:<sup>[[1]](#referen
 - [4] [MDN - MediaDevices.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
 - [5] [Android Developers — Play Integrity API](https://developer.android.com/google/play/integrity)
 - [6] [Apple Developer — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
+
 {{#include ../banners/hacktricks-training.md}}

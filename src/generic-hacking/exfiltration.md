@@ -648,4 +648,5 @@ Następnie skopiuj i wklej tekst do windows-shell, a zostanie utworzony plik o n
 - [12] [RubyHack – analiza RubyGems i RubyDoc](https://www.rubyhack.ai/)
 - [13] [Badania nad bezpieczeństwem JFrog – analiza GemStuffer](https://research.jfrog.com/post/gemstuffer-openai-rubygems)
 - [14] [API RubyGems.org – metody gem i webhook](https://guides.rubygems.org/rubygems-org-api/)
+
 {{#include ../banners/hacktricks-training.md}}

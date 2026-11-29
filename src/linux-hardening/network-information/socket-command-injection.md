@@ -75,4 +75,5 @@ Uwagi:
 
 - [1] [Jailbreak webOS dla zabawy (tylko dla zabawy)](https://ut.buglloc.com/2025/01/webos-jailbreak/)
 - [2] [LG WebOS TV: Path Traversal, Authentication Bypass i przejęcie pełnej kontroli nad urządzeniem (SSD Disclosure)](https://ssd-disclosure.com/lg-webos-tv-path-traversal-authentication-bypass-and-full-device-takeover/)
+
 {{#include ../../banners/hacktricks-training.md}}

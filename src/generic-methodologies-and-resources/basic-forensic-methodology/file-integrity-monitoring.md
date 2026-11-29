@@ -129,4 +129,5 @@ Container FIM często pomija rzeczywistą ścieżkę zapisu. W Dockerze `overlay
 - [9] [Zaawansowane ustawienia Wazuh FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
 - [10] [Obejścia narzędzi bezpieczeństwa Linux przez rootkit io_uring (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
 - [11] [Dostęp do nazw plików: ścieżki synchroniczne, asynchroniczne, mapowane i obcinania (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+
 {{#include ../../banners/hacktricks-training.md}}

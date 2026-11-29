@@ -145,4 +145,5 @@ Te operacje zmieniają stan procesu i jądra. Awaria, nieaktualny inline hook, n
 
 - [1] [Repozytorium KernelFlirt i główna dokumentacja](https://github.com/AkaTorich/KernelFlirt)
 - [2] [Dokumentacja konsoli KernelFlirt](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+
 {{#include ../../banners/hacktricks-training.md}}

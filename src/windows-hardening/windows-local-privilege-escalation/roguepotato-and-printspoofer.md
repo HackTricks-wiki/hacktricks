@@ -250,4 +250,5 @@ Ponieważ zawiera dodatkowe pliki binarne, spodziewaj się większej liczby aler
 - [13] [BeichenDream/PrintNotifyPotato](https://github.com/BeichenDream/PrintNotifyPotato)
 - [14] [Check Point Research – Wewnątrz Ink Dragon: ujawnienie sieci relay i mechanizmów skrytej operacji ofensywnej](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
 - [15] [DeadPotato – przeróbka GodPotato z wbudowanymi modułami post-ex](https://github.com/lypd0/DeadPotato)
+
 {{#include ../../banners/hacktricks-training.md}}

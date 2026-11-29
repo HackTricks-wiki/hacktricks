@@ -783,5 +783,6 @@ Kolejnym podejrzanym mechanizmem jest **preloadowanie kodu natywnego**. Skill, k
 - [49] [Informacje o wydaniu LiteLLM v1.84.0](https://github.com/BerriAI/litellm-docs/blob/main/release_notes/v1.84.0/index.md)
 - [50] [Dokumentacja Development Containers JSON — polecenia cyklu życia](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md)
 - [51] [autorun-audit — przykłady autorun w repozytoriach i środowiskach](https://github.com/ag3ntsc4rn/autorun-audit)
+
 {{#include ../banners/hacktricks-training.md}}
 

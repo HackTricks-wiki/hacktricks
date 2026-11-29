@@ -37,4 +37,5 @@ macOS obsługuje również konta aplikacji pochodzące od zewnętrznych dostawc�
 
 - [1] [Apple Developer — Ładunek zarządzania kontami na urządzeniu](https://developer.apple.com/documentation/devicemanagement/accounts)
 - [2] [Apple — Uprawnienia BSD i własność: konta administracyjne i root](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFileSystem/Articles/BSDInfluences.html)
+
 {{#include ../../banners/hacktricks-training.md}}

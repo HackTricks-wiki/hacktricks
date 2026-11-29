@@ -136,4 +136,5 @@ T
 - [1] [OBTS v6.0: „Demistyfikacja (i obchodzenie) zarządzania zadaniami w tle w macOS” - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
 - [2] [Nowe narzędzie (dla deweloperów): „DumpBTM” - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
 - [3] [Zarządzanie elementami logowania i zadaniami w tle na Macu - wdrażanie platformy Apple](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+
 {{#include ../../../banners/hacktricks-training.md}}

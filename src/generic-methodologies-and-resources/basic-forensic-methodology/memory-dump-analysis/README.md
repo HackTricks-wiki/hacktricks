@@ -38,4 +38,5 @@ Powinieneś **otworzyć** go za pomocą **IDA** lub **Radare**, aby przeanalizow
 - [2] [Korzystanie z Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
 - [3] [Pliki minidump](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
 - [4] [Korzystanie z plików zrzutu w debugerze Visual Studio](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+
 {{#include ../../../banners/hacktricks-training.md}}

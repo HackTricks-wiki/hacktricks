@@ -138,4 +138,5 @@ W przypadku dedykowanego secret hunting, GitHub dorks obejmujących całą organ
 - [13] [Grep.app](https://grep.app/)
 - [14] [Tworzenie Dev Container Feature](https://containers.dev/guide/author-a-feature)
 - [15] [Narzędzia do badania incydentów bezpieczeństwa](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
+
 {{#include ../../banners/hacktricks-training.md}}

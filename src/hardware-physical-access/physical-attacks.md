@@ -261,4 +261,5 @@ Po dziesiątym cyklu EC ustawia flagę, która nakazuje BIOS-owi wyczyścić NVR
 - [22] [NFC-to-HID](https://github.com/androidmalware/NFC-to-HID)
 - [23] [NfcScreenOff](https://github.com/Jon8RFC/NfcScreenOff)
 - [24] [Przekształć zrootowany telefon z Androidem w uwierzytelniacz NFC i narzędzie automatyzacji dla komputera](https://mobile-hacker.com/2026/09/21/turn-a-rooted-android-phone-into-an-nfc-authenticator-and-automation-tool-for-your-pc/)
+
 {{#include ../banners/hacktricks-training.md}}

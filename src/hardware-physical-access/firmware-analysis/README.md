@@ -747,4 +747,5 @@ W ten sposób problem „zaszyfrowanego firmware’u” staje się bardziej ogó
 - [13] [R3n5k1/dellpwn — narzędzia do odzyskiwania haseł do BIOS-u firmy Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Odświeżenie wiedzy o hardware hackingu, część 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Jak i dlaczego zhakowaliśmy hardware’owy portfel Cypherock: pełna historia](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -185,4 +185,5 @@ Potrzebujesz pliku BSDL, aby poznać kolejność bitów w rejestrze boundary. Pa
 - [4] [VoidStar Security — hakowanie JTAG za pomocą Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — enumeracja GPIO JTAG](https://github.com/gremwell/go-jtagenum)
 - [6] [Przewodnik użytkownika OpenOCD — konfiguracja adaptera debugowania](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+
 {{#include ../../banners/hacktricks-training.md}}

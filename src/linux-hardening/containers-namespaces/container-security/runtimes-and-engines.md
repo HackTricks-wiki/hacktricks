@@ -116,4 +116,5 @@ Nowsze CVE dotyczące runtime’ów, takie jak `CVE-2024-21626` w `runc`, wyści
 ## References
 
 - [1] [Breaking out of Docker via runC – Explaining CVE-2019-5736](https://unit42.paloaltonetworks.com/breaking-docker-via-runc-explaining-cve-2019-5736/)
+
 {{#include ../../../banners/hacktricks-training.md}}

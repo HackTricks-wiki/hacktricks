@@ -434,4 +434,5 @@ Jedno zadanie w tle, jedno zatrzymane, a ostatnie polecenie nie zakończyło si�
 - [9] [Dokumentacja Vim - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
 - [10] [about_PSModulePath i automatyczne ładowanie modułów PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
 - [11] [Ustawienia konfiguracji debugowania i profilowania .NET (zmienne profilera `CORECLR_`/`DOTNET_`/`COR_`)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+
 {{#include ../../banners/hacktricks-training.md}}

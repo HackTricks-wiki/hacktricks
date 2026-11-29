@@ -36,4 +36,5 @@ Flipper Zero może **przechwycić sygnał podczerwieni**. Jeśli rozpozna protok
 ## References
 
 - [1] [Przejmowanie kontroli nad telewizorami za pomocą portu podczerwieni Flipper Zero](https://blog.flipperzero.one/infrared/)
+
 {{#include ../../../banners/hacktricks-training.md}}

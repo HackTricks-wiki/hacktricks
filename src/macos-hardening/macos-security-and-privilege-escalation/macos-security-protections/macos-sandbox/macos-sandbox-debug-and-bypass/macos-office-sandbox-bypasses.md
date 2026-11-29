@@ -58,4 +58,5 @@ Chociaż aplikacja Python firmy Apple odrzucała skrypt objęty kwarantanną, po
 - [3] [Ucieczka z sandboxa Office365 na MacOS](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
 - [4] [Analiza techniczna CVE-2021-30864](https://perception-point.io/blog/technical-analysis-of-cve-2021-30864/)
 - [5] [Odkrywanie podatności umożliwiającej ucieczkę z App Sandbox w macOS: szczegółowa analiza CVE-2022-26706 – Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2022/07/13/uncovering-a-macos-app-sandbox-escape-vulnerability-a-deep-dive-into-cve-2022-26706/)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

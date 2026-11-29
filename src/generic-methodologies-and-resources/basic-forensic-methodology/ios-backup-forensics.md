@@ -159,4 +159,5 @@ Detekcje objęte regułami strukturalnymi obejmują:<sup>[[1]](#references)[[2]]
 - [8] [Informacje o szyfrowanych kopiach zapasowych na iPhonie, iPadzie lub iPodzie touch (Apple Support)](https://support.apple.com/en-ie/108353)
 - [9] [Analiza śledcza WhatsApp na iOS za pomocą Belkasoft X](https://belkasoft.com/ios-whatsapp-forensics-with-belkasoft-x)
 - [10] [Skaner WhatsApp ElegantBouncer i resolver ścieżek](https://github.com/msuiche/elegant-bouncer/blob/main/src/messaging.rs)
+
 {{#include ../../banners/hacktricks-training.md}}

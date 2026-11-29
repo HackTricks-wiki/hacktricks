@@ -46,4 +46,5 @@ Informacje o dostępie do API i ograniczeniach poszczególnych usług podczas wy
 - [13] [Leaked.Domains - wyszukiwanie uniwersalne](https://leaked.domains/)
 - [14] [WhiteIntel - platforma analizy i monitorowania dark webu](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -39,4 +39,5 @@ Sprawdź, czy rozwiązanie docelowe zapewnia dodatkowo następujące właściwo�
 
 - [1] [Implementacja referencyjna Doyensec ElectronSafeUpdater](https://github.com/doyensec/ElectronSafeUpdater)
 - [2] [Electron SafeUpdater: projektowanie bezpiecznego mechanizmu automatycznych aktualizacji Electron](https://blog.doyensec.com/2026/02/16/electron-safe-updater.html)
+
 {{#include ../../banners/hacktricks-training.md}}

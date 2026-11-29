@@ -90,4 +90,5 @@ Poprawka upstream usuwa mechanizm fallbacku `VPATH\Modules\Setup.local` i sprawi
 - [2] [CPython issue #151544 - Ścieżki wyszukiwania w drzewie źródłowym mogą być włączane bez modyfikowania katalogu instalacyjnego](https://github.com/python/cpython/issues/151544)
 - [3] [CPython pull request #151545 - Usuń fallback `VPATH/Modules/Setup.local`](https://github.com/python/cpython/pull/151545)
 - [4] [Python documentation - Pliki konfiguracyjne ścieżki `site`](https://docs.python.org/3/library/site.html)
+
 {{#include ../../../banners/hacktricks-training.md}}

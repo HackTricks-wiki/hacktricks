@@ -51,4 +51,5 @@ Jeśli zakresy zawierają wiele wartości w jednej deklaracji, najpierw podziel 
 - [2] [Irongeek: steganografia Unicode z użyciem znaków o zerowej szerokości i homoglifów](https://www.irongeek.com/i.php?page=security/unicode-steganography-homoglyph-encoder)
 - [3] [0xdf: Flagvent 2025 (Medium) — lista życzeń Świętego Mikołaja](https://0xdf.gitlab.io/flagvent2025/medium)
 - [4] [Podręcznik Debiana: steganografia z użyciem białych znaków w `stegsnow`](https://manpages.debian.org/trixie/stegsnow/stegsnow.1.en.html)
+
 {{#include ../../banners/hacktricks-training.md}}

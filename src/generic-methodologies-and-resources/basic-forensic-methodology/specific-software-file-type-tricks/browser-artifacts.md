@@ -166,4 +166,5 @@ Te ścieżki i polecenia są niezbędne do uzyskiwania dostępu do danych przegl
 - [1] [Informatyka śledcza przeglądarek internetowych: przewodnik po analizie śledczej przeglądarek internetowych](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
 - [2] [Reagowanie na incydenty w macOS | Część 3: Manipulowanie systemem](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
 - [3] [Reagowanie na incydenty w OS X: skrypty i analiza, Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+
 {{#include ../../../banners/hacktricks-training.md}}

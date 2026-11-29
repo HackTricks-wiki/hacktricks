@@ -35,4 +35,5 @@ Repozytorium Social-Engineer Toolkit określa SET jako open-source framework do 
 - [2] [Dokumentacja Python `http.server`](https://docs.python.org/3/library/http.server.html)
 - [3] [Repozytorium goclone](https://github.com/imthaghost/goclone)
 - [4] [Repozytorium Social-Engineer Toolkit](https://github.com/trustedsec/social-engineer-toolkit)
+
 {{#include ../../banners/hacktricks-training.md}}

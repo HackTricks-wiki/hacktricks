@@ -250,4 +250,5 @@ To zapewnia wielokrotnego użytku tożsamość Kerberos dla SPN-ów powiązanych
 - [15] [Informacje o wydaniu FreeIPA 4.11.0](https://www.freeipa.org/release-notes/4-11-0.html)
 - [16] [Yama – dokumentacja jądra Linux](https://docs.kernel.org/admin-guide/LSM/Yama.html)
 - [17] [klist – dokumentacja MIT Kerberos](https://web.mit.edu/kerberos/krb5-current/doc/user/user_commands/klist.html)
+
 {{#include ../../banners/hacktricks-training.md}}

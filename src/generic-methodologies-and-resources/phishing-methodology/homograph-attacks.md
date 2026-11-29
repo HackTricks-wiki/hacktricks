@@ -105,4 +105,5 @@ Próbki te pochodzą z badań Unit 42 (lipiec 2025) i pokazują, jak nadużycie 
 - [4] [dnstwist – silnik permutacji domen](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – generator literówek i wariantów domen](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: umiędzynarodowione nazwy domen dla aplikacji (IDNA): definicje i struktura dokumentu](https://www.rfc-editor.org/rfc/rfc5890)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -415,4 +415,5 @@ Ten sam węzeł udostępniał `core_pattern`, `modprobe`, `binfmt_misc/register`
 
 - [1] [Lokalne pliki i ścieżki używane przez Kubelet](https://kubernetes.io/docs/reference/node/kubelet-files/)
 - [2] [Kontener cilium-agent może uzyskać dostęp do hosta przez montowanie `hostPath`](https://github.com/cilium/cilium/security/advisories/GHSA-4hc4-pgfx-3mrx)
+
 {{#include ../../../banners/hacktricks-training.md}}

@@ -91,4 +91,5 @@ Argument zostaje zastąpiony przez wpływ na ścieżki rozwiązywania poleceń i
 - [2] [RCE w aplikacji Discord Desktop](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Izolacja kontekstu](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
 - [4] [Zmiana wersji parsera `node-cross-spawn` i dokładne ścieżki użyte w łańcuchu (wiersze 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+
 {{#include ../../banners/hacktricks-training.md}}

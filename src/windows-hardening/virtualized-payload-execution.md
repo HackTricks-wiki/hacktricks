@@ -99,4 +99,5 @@ Informacje o pakowaniu VMProtect 3.x znajdziesz w artykule [emulowane rozpakowyw
 - [2] [Fox-IT: Red teaming w erze EDR — omijanie zabezpieczeń dzięki wirtualizacji malware’u](https://blog.fox-it.com/2024/09/25/red-teaming-in-the-age-of-edr-evasion-of-endpoint-detection-through-malware-virtualisation/)
 - [3] [Praetorian: Centurion — własne środowisko wykonawcze](https://praetorian.com/blog/virtualized-loader-centurion/)
 - [4] [Praetorian - Oto WasmForge: kompilowanie Sliver do WebAssembly](https://praetorian.com/blog/wasmforge-sliver-webassembly)
+
 {{#include ../banners/hacktricks-training.md}}

@@ -37,4 +37,5 @@ Traktuj numer seryjny jako identyfikator, a nie element uwierzytelniający: prze
 - [1] [MacRumors - Apple rozpoczyna przejście na losowe numery seryjne](https://www.macrumors.com/2021/05/05/purple-iphone-12-randomized-serial-number/)
 - [2] [Apple Support - Znajdowanie nazwy modelu i numeru seryjnego komputera Mac](https://support.apple.com/en-us/102767)
 - [3] [Beetstech - Odkodowywanie znaczenia numeru seryjnego Apple](https://beetstech.com/blog/decode-meaning-behind-apple-serial-number)
+
 {{#include ../../../banners/hacktricks-training.md}}

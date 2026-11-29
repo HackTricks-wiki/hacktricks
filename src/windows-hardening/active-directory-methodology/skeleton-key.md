@@ -51,4 +51,5 @@ Dodatkowe wskazówki dotyczące hardeningu poświadczeń znajdziesz w sekcji [Oc
 - [2] [TheHacker.recipes – Skeleton key (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)
 - [3] [TheHacker.Tools – Moduł misc::skeleton Mimikatz](https://tools.thehacker.recipes/mimikatz/modules/misc/skeleton)
 - [4] [Microsoft Learn — Konfigurowanie dodatkowej ochrony LSA](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+
 {{#include ../../banners/hacktricks-training.md}}

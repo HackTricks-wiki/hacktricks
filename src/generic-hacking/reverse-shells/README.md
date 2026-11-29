@@ -47,4 +47,5 @@ Kilka narzędzi webowych i wiersza poleceń może generować payloady bind shell
 - [8] [Reverse Shell Generator](https://weibell.github.io/reverse-shell-generator/)
 - [9] [revshellgen - Generator reverse shelli napisany w Python 3](https://github.com/t0thkr1s/revshellgen)
 - [10] [rsg (ReverShellGenerator) - Narzędzie do generowania różnych sposobów uzyskania reverse shell](https://github.com/mthbernardes/rsg)
+
 {{#include ../../banners/hacktricks-training.md}}

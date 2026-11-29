@@ -56,4 +56,5 @@ Badania SentinelOne dotyczące run-only opisują, jak odzyskać strukturę pomim
 - [5] [Jinmo/applescript-disassembler](https://github.com/Jinmo/applescript-disassembler)
 - [6] [SentineLabs/aevt_decompile](https://github.com/SentineLabs/aevt_decompile)
 - [7] [Przykłady AppleScripts firmy abbeycode](https://github.com/abbeycode/AppleScripts)
+
 {{#include ../../../../../banners/hacktricks-training.md}}

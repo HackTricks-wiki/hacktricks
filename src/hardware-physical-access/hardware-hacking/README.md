@@ -58,4 +58,5 @@ Interfejs wykorzystuje dwukierunkowy sygnał **SWDIO** do przesyłania danych or
 - [3] [JTAGenum — enumeracja pinów JTAG za pomocą Arduino](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — interfejsy debugowania z niewielką liczbą pinów dla systemów wielourządzeniowych](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — footprinty przewodów debugujących i programujących](https://www.tag-connect.com/info/)
+
 {{#include ../../banners/hacktricks-training.md}}

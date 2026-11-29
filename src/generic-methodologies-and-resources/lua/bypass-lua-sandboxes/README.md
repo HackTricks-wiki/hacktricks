@@ -116,4 +116,5 @@ Ta ścieżka zależy od engine/version i wymaga RE. Zobacz referencje, aby zapoz
 - [4] [Exploiting Lua 5.1 bytecode (gist z obejściami verifiera/notatkami)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Dokumentacja referencyjna Lua 5.1](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Dokumentacja referencyjna Lua 5.2](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+
 {{#include ../../../banners/hacktricks-training.md}}

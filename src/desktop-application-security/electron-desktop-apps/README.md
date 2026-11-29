@@ -618,4 +618,5 @@ Dawniej opublikowany adres dla istniejących zakładek: [Aplikacje desktopowe El
 - [23] [REA: inżynieria wsteczna czegokolwiek](https://github.com/morluto/rea)
 - [24] [REA: rekonstrukcja artefaktów JavaScript](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [REA: przepływy pracy aplikacji JavaScript obejmujące wiele warstw](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
+
 {{#include ../../banners/hacktricks-training.md}}

@@ -306,4 +306,5 @@ Najnowsza telemetria Red Canary pokazuje, że trwałym wskaźnikiem **nie jest j
 - [6] [Red Canary – analizy wywiadowcze: luty 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/)
 - [7] [Red Canary – analizy wywiadowcze: czerwiec 2026](https://redcanary.com/blog/threat-intelligence/intelligence-insights-june-2026/)
 - [8] [Check Point Research – od gwiazdek do głosów: fałszywa reputacja napędza porywacza schowka kryptowalutowego](https://research.checkpoint.com/2026/from-stars-to-upvotes-fake-reputation-fueling-a-crypto-clipboard-hijacker/)
+
 {{#include ../../banners/hacktricks-training.md}}

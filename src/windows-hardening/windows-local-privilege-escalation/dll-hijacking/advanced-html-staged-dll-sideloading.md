@@ -126,4 +126,5 @@ Ponieważ Rclone jest powszechnie używany do legalnych kopii zapasowych, obroń
 - [5] [Ransomware Hive wykorzystuje nowatorską technikę IPfuscation, aby unikać detekcji](https://www.sentinelone.com/blog/hive-ransomware-deploys-novel-ipfuscation-technique/)
 - [6] [Potencjalny sideloading systemowych DLL z lokalizacji spoza katalogów systemowych](https://detection.fyi/sigmahq/sigma/windows/image_load/image_load_side_load_from_non_system_location/)
 - [7] [Dosalanie wiadomości e-mail ukrytym tekstem w celu maskowania zagrożeń](https://blog.talosintelligence.com/seasoning-email-threats-with-hidden-text-salting/)
+
 {{#include ../../../banners/hacktricks-training.md}}

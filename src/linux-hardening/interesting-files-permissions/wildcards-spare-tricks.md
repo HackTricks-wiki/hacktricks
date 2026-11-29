@@ -309,4 +309,5 @@ sudo tcpdump -c10 -w/var/cache/captures/a/ -V /root/root.txt \
 - [16] [Dokumentacja konfiguracji Git](https://git-scm.com/docs/git-config)
 - [17] [Podręcznik `scp` dla OpenBSD](https://man.openbsd.org/scp)
 - [18] [Podręcznik tcpdump(8)](https://man7.org/linux/man-pages/man8/tcpdump.8.html)
+
 {{#include ../../banners/hacktricks-training.md}}

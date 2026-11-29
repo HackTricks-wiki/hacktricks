@@ -54,4 +54,5 @@ Niezależnie od tego firmware może przełączyć pad SWO na inne urządzenie pe
 
 - [1] [Śledzenie instrukcji: śledzenie ARM na żywo za pomocą ETM, ITM i TPIU](https://voidstarsec.com/blog/arm-tracing-etm-itm)
 - [2] [wrongbaud/etm-examples: konfiguracja STM32F4 OpenOCD ETM/TPIU](https://github.com/wrongbaud/etm-examples/blob/main/openocd-configs/prescaler.cfg)
+
 {{#include ../../banners/hacktricks-training.md}}

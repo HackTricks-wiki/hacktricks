@@ -401,4 +401,5 @@ bool csb_csm_managed;
 - [3] [Kod źródłowy frameworka Apple Security — `libsecurity_codesigning`](https://github.com/apple-oss-distributions/Security/tree/main/OSX/libsecurity_codesigning)
 - [4] [Apple Developer — Przewodnik po podpisywaniu kodu](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Introduction/Introduction.html)
 - [5] [XNU — `bsd/sys/codesign.h` (operacje `csops`/`csops_audittoken`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
+
 {{#include ../../../banners/hacktricks-training.md}}

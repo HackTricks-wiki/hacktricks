@@ -160,4 +160,5 @@ W przypadku testu rozpoczynającego się od dostępnego zdalnego punktu końcowe
 - [5] [Podatność OpenAI Codex CLI: command injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Co kampania Miasma ujawnia o nowym modelu zagrożeń w łańcuchu dostaw i podziemnym rynku danych uwierzytelniających deweloperów](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: złośliwe pakiety npm, przechwytywanie LLM i MCP](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+
 {{#include ../../banners/hacktricks-training.md}}

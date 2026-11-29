@@ -204,4 +204,5 @@ Po **ustaleniu, że sygnał jest modulowany częstotliwościowo**, oraz określe
 ## References
 
 - [1] [SigDigger - Bezpłatny analizator sygnałów cyfrowych dla GNU/Linux i macOS](https://github.com/BatchDrake/SigDigger)
+
 {{#include ../../banners/hacktricks-training.md}}

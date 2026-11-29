@@ -510,4 +510,5 @@ Loki został zaprojektowany do instalowania backdoora w aplikacjach Electron pop
 - [8] [Zgłoszenie HackerOne #1274695 - Nadużycie debugowania Electron do pobierania dowolnych plików](https://hackerone.com/reports/1274695)
 - [9] [Ręce w słoiku z cookies: Dumping cookies za pomocą portu zdalnego debuggera Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Debugowanie błędów Dumping cookies za pomocą zdalnego debuggera Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+
 {{#include ../../../banners/hacktricks-training.md}}
