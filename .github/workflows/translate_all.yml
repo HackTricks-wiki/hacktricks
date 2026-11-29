@@ -13,8 +13,10 @@ on:
       # Tool-only releases can be reviewed and dispatched without scheduling a book backfill.
       - 'scripts/translation_backlog.py'
       - 'scripts/audit_translation_editions.py'
-      - 'scripts/test_translation_editions.py'
       - 'scripts/translation_matrix.py'
+      - 'scripts/test_translat*.py'
+      - 'scripts/test_navigation_l10n.js'
+      - 'scripts/test_search.js'
   pull_request:
     branches: [master]
     paths:
