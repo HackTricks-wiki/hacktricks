@@ -30,7 +30,7 @@ Du kannst auch die Ausnahme untersuchen und die Disassembly des Moduls anzeigen.
 
 Visual Studio ist jedoch nicht das beste Tool für eine gründliche Analyse des Dumps.
 
-Du solltest ihn mit **IDA** oder **Radare** öffnen, um ihn **eingehend** zu untersuchen.
+Du solltest ihn mit **IDA** oder **Radare** **öffnen**, um ihn **eingehend** zu untersuchen.
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
