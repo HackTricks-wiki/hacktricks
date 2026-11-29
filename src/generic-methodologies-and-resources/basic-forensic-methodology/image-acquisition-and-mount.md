@@ -87,7 +87,7 @@ sha256sum case123-os.vhd > case123-os.vhd.sha256
 
 ### Αντιμετωπίζετε τα images ως μη έμπιστη είσοδο
 
-Ένα κακόβουλο filesystem μπορεί να στοχεύσει τους parsers διαμερισμάτων και filesystem του host kernel. Το QEMU προειδοποιεί ρητά να μη συνδέετε μη έμπιστο guest image στο host NBD για προσάρτηση, ενώ το libguestfs συνιστά να μην προσαρτάτε ποτέ απευθείας ένα μη έμπιστο guest filesystem με `loop` ή `kpartx`.<sup>[[2]](#references)[[16]](#references)</sup>
+Ένα κακόβουλο filesystem μπορεί να στοχεύσει τους parsers διαμερισμάτων και filesystem του host kernel. Το QEMU προειδοποιεί ρητά να μη συνδέετε μη έμπιστο guest image στο host NBD για προσάρτηση, ενώ το libguestfs συνιστά να μην προσαρτάτε ποτέ απευθείας ένα μη έμπιστο guest filesystem με loop ή `kpartx`.<sup>[[2]](#references)[[16]](#references)</sup>
 
 Για ένα άγνωστο ή ελεγχόμενο από επιτιθέμενο image, προτιμήστε το `guestmount`. Αναλύει και προσαρτά το guest μέσα σε ένα μικρό appliance και στη συνέχεια εκθέτει τα αρχεία μέσω FUSE. Καθορίστε ρητά τη γνωστή μορφή αντί να βασιστείτε στην αυτόματη ανίχνευση και διατηρήστε το appliance σε λειτουργία μόνο για ανάγνωση.<sup>[[17]](#references)</sup>
 
