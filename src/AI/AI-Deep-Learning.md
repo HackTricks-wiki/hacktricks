@@ -42,7 +42,7 @@ Các thành phần chính của CNN gồm:
 - **Lớp pooling**: Giảm kích thước không gian của các bản đồ đặc trưng trong khi vẫn giữ lại những đặc trưng quan trọng. Các phép pooling phổ biến gồm max pooling và average pooling.
 - **Lớp kết nối đầy đủ**: Kết nối mọi neuron trong một lớp với mọi neuron trong lớp tiếp theo, tương tự mạng neural truyền thống. Các lớp này thường được dùng ở cuối mạng cho các tác vụ phân loại.
 
-Trong **`Lớp tích chập`** của CNN, ta cũng có thể phân biệt:
+Trong **`Convolutional Layers`** của CNN, ta cũng có thể phân biệt:
 - **Lớp tích chập ban đầu**: Lớp tích chập đầu tiên xử lý dữ liệu đầu vào thô (ví dụ: hình ảnh) và giúp nhận diện các đặc trưng cơ bản như cạnh và kết cấu.
 - **Các lớp tích chập trung gian**: Các lớp tích chập tiếp theo xây dựng dựa trên những đặc trưng mà lớp ban đầu đã học, cho phép mạng học các mẫu và biểu diễn phức tạp hơn.
 - **Lớp tích chập cuối cùng**: Các lớp tích chập cuối trước các lớp kết nối đầy đủ, nắm bắt đặc trưng cấp cao và chuẩn bị dữ liệu cho việc phân loại.
@@ -389,7 +389,9 @@ print("Confusion matrix (rows = true, cols = pred):")
 print(confusion_matrix(labels_all, preds_all))
 ```
 
-## Recurrent Neural Networks (RNNs) <sup>[[3]](#references)</sup>
+<div><span class="translation-source-anchor" id="recurrent-neural-networks-rnns-3"></span></div>
+
+## Mạng nơ-ron hồi quy (RNN) <sup>[[3]](#references)</sup>
 
 Recurrent Neural Networks (RNNs) là một lớp mạng neural được thiết kế để xử lý dữ liệu tuần tự, chẳng hạn như chuỗi thời gian hoặc ngôn ngữ tự nhiên. Không giống các mạng neural feedforward truyền thống, RNN có các kết nối vòng lặp lại chính chúng, cho phép duy trì một trạng thái ẩn lưu giữ thông tin về các đầu vào trước đó trong chuỗi.
 
@@ -400,7 +402,9 @@ Các thành phần chính của RNN gồm:
 
 Ví dụ, trong một mô hình ngôn ngữ, RNN xử lý một chuỗi từ, chẳng hạn "The cat sat on the", rồi dự đoán từ tiếp theo dựa trên ngữ cảnh do các từ trước đó cung cấp; trong trường hợp này là "mat".
 
-### Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) <sup>[[3]](#references)</sup>
+<div><span class="translation-source-anchor" id="long-short-term-memory-lstm-and-gated-recurrent-unit-gru-3"></span></div>
+
+### Bộ nhớ dài ngắn hạn (LSTM) và đơn vị hồi quy có cổng (GRU) <sup>[[3]](#references)</sup>
 
 RNN đặc biệt hiệu quả với các tác vụ liên quan đến dữ liệu tuần tự, chẳng hạn như mô hình hóa ngôn ngữ, dịch máy và nhận dạng giọng nói. Tuy nhiên, chúng có thể gặp khó khăn với **các phụ thuộc tầm xa do những vấn đề như vanishing gradients**.
 
@@ -409,18 +413,22 @@ RNN đặc biệt hiệu quả với các tác vụ liên quan đến dữ liệ
 - **LSTM**: Các mạng LSTM dùng ba cổng (input gate, forget gate và output gate) để điều tiết luồng thông tin đi vào và đi ra khỏi trạng thái ô, giúp chúng ghi nhớ hoặc quên thông tin qua các chuỗi dài. Input gate kiểm soát lượng thông tin mới được thêm vào dựa trên đầu vào và trạng thái ẩn trước đó; forget gate kiểm soát lượng thông tin cần loại bỏ. Kết hợp input gate và forget gate, ta có trạng thái mới. Cuối cùng, kết hợp trạng thái ô mới với đầu vào và trạng thái ẩn trước đó, ta cũng có trạng thái ẩn mới.
 - **GRU**: Các mạng GRU đơn giản hóa kiến trúc LSTM bằng cách kết hợp input gate và forget gate thành một update gate duy nhất, giúp chúng hiệu quả hơn về mặt tính toán mà vẫn nắm bắt được các phụ thuộc tầm xa.
 
-## LLMs (Large Language Models)
+## <span class="translation-source-anchor" id="llms-large-language-models"></span>Mô hình ngôn ngữ lớn (LLM)
 
 Large Language Models (LLM) là một loại mô hình deep learning được thiết kế riêng cho các tác vụ xử lý ngôn ngữ tự nhiên. Chúng được huấn luyện trên lượng lớn dữ liệu văn bản và có thể tạo văn bản giống con người, trả lời câu hỏi, dịch ngôn ngữ và thực hiện nhiều tác vụ khác liên quan đến ngôn ngữ.
 LLM thường dựa trên kiến trúc transformer, sử dụng các cơ chế self-attention để nắm bắt mối quan hệ giữa các từ trong một chuỗi, giúp chúng hiểu ngữ cảnh và tạo văn bản mạch lạc.
 
-### Transformer Architecture <sup>[[4]](#references)</sup>
+<div><span class="translation-source-anchor" id="transformer-architecture-4"></span></div>
+
+### Kiến trúc Transformer <sup>[[4]](#references)</sup>
 Kiến trúc transformer là nền tảng của nhiều LLM. Kiến trúc này gồm cấu trúc encoder-decoder, trong đó encoder xử lý chuỗi đầu vào và decoder tạo chuỗi đầu ra. Các thành phần chính của kiến trúc transformer gồm:
 - **Self-Attention Mechanism**: Cơ chế này cho phép mô hình cân nhắc mức độ quan trọng của các từ khác nhau trong chuỗi khi tạo biểu diễn. Cơ chế tính điểm attention dựa trên mối quan hệ giữa các từ, giúp mô hình tập trung vào ngữ cảnh liên quan.
 - **Multi-Head Attention**: Thành phần này cho phép mô hình nắm bắt nhiều mối quan hệ giữa các từ bằng cách sử dụng nhiều attention head, mỗi head tập trung vào các khía cạnh khác nhau của đầu vào.
 - **Positional Encoding**: Vì transformer không có sẵn khái niệm về thứ tự từ, positional encoding được thêm vào các embedding đầu vào để cung cấp thông tin về vị trí của từ trong chuỗi.
 
-## Diffusion Models <sup>[[5]](#references)</sup>
+<div><span class="translation-source-anchor" id="diffusion-models-5"></span></div>
+
+## Mô hình khuếch tán <sup>[[5]](#references)</sup>
 Diffusion models là một lớp mô hình generative học cách tạo dữ liệu bằng cách mô phỏng một quá trình khuếch tán. Chúng đặc biệt hiệu quả với các tác vụ như tạo ảnh và đã trở nên phổ biến trong những năm gần đây.
 Diffusion models hoạt động bằng cách dần biến đổi một phân phối nhiễu đơn giản thành một phân phối dữ liệu phức tạp thông qua một chuỗi bước khuếch tán. Các thành phần chính của diffusion models gồm:
 - **Forward Diffusion Process**: Quá trình này dần thêm nhiễu vào dữ liệu, biến đổi dữ liệu thành một phân phối nhiễu đơn giản. Forward diffusion process thường được xác định bằng một chuỗi mức nhiễu, trong đó mỗi mức tương ứng với một lượng nhiễu cụ thể được thêm vào dữ liệu.
