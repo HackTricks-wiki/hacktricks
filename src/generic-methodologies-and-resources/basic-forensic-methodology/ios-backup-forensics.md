@@ -1,4 +1,4 @@
-# iOS Backup Forensics (Messaging‑centric triage)
+# <span class="translation-source-anchor" id="ios-backup-forensics-messagingcentric-triage"></span>iOS 백업 포렌식(메시지 데이터 초기 분석)
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -64,7 +64,7 @@ $ mvt-ios check-backup -i indicators.stix2.json -o /tmp/mvt-results /tmp/dec-bac
 $ mkdir -p /tmp/ileapp-report
 $ python3 ileapp.py -t itunes -i /tmp/dec-backup -o /tmp/ileapp-report
 ```
-## Messaging app attachment enumeration
+## <span class="translation-source-anchor" id="messaging-app-attachment-enumeration"></span>메시징 앱 첨부 파일 목록 확인
 
 복원 후, 인기 있는 앱의 첨부 파일을 열거합니다. 정확한 스키마는 앱/버전에 따라 다르지만, 접근 방식은 유사합니다. 메시징 database를 쿼리하고, 메시지를 첨부 파일과 조인한 다음, 디스크에서 경로를 확인합니다.<sup>[[1]](#references)[[2]](#references)</sup>
 
@@ -75,12 +75,12 @@ $ python3 ileapp.py -t itunes -i /tmp/dec-backup -o /tmp/ileapp-report
 ```sql
 -- List attachments with basic message linkage
 SELECT
-m.ROWID            AS message_rowid,
-a.ROWID            AS attachment_rowid,
-a.filename         AS attachment_path,
-m.handle_id,
-m.date,
-m.is_from_me
+  m.ROWID            AS message_rowid,
+  a.ROWID            AS attachment_rowid,
+  a.filename         AS attachment_path,
+  m.handle_id,
+  m.date,
+  m.is_from_me
 FROM message m
 JOIN message_attachment_join maj ON maj.message_id = m.ROWID
 JOIN attachment a ON a.ROWID = maj.attachment_id
@@ -88,9 +88,9 @@ ORDER BY m.date DESC;
 
 -- Include chat names via chat_message_join
 SELECT
-c.display_name,
-a.filename AS attachment_path,
-m.date
+  c.display_name,
+  a.filename AS attachment_path,
+  m.date
 FROM chat c
 JOIN chat_message_join cmj ON cmj.chat_id = c.ROWID
 JOIN message m ON m.ROWID = cmj.message_id
@@ -104,10 +104,10 @@ ORDER BY m.date DESC;
 일반적인 연결: message 테이블 ↔ media/attachment 테이블(버전에 따라 명칭이 다름). 디스크상의 경로를 얻으려면 media 행을 조회합니다. Belkasoft는 `ZWAMEDIAITEM`의 `ZMEDIALOCALPATH`를 미디어 파일 위치로 식별하며, ElegantBouncer의 현재 구현은 `ZWAMEDIAITEM.ZMESSAGE`를 `ZWAMESSAGE.Z_PK`에 조인하고 `Media/`로 시작하는 경로를 확인할 때 `Message/`를 앞에 추가합니다.<sup>[[9]](#references)[[10]](#references)</sup>
 ```sql
 SELECT
-m.Z_PK                 AS message_pk,
-mi.ZMEDIALOCALPATH     AS media_path,
-datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
-CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
+  m.Z_PK                 AS message_pk,
+  mi.ZMEDIALOCALPATH     AS media_path,
+  datetime(m.ZMESSAGEDATE + 978307200, 'unixepoch') AS message_date,
+  CASE m.ZISFROMME WHEN 1 THEN 'outgoing' ELSE 'incoming' END AS direction
 FROM ZWAMEDIAITEM mi
 JOIN ZWAMESSAGE m ON mi.ZMESSAGE = m.Z_PK
 WHERE mi.ZMEDIALOCALPATH IS NOT NULL
@@ -123,7 +123,7 @@ ORDER BY m.ZMESSAGEDATE DESC;
 Tip: metadata가 암호화되어 있더라도 media/cache directories를 스캔하면 malicious objects가 여전히 발견됩니다.<sup>[[2]](#references)</sup>
 
 
-## Scanning attachments for structural exploits
+## <span class="translation-source-anchor" id="scanning-attachments-for-structural-exploits"></span>첨부 파일 구조에서 공격 흔적 검사
 
 attachment paths를 확보한 후에는 signatures가 아니라 file-format invariants를 검증하는 structural detectors에 입력하세요. ElegantBouncer를 사용한 예시:<sup>[[1]](#references)[[2]](#references)</sup>
 ```bash
