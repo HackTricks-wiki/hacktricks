@@ -372,9 +372,9 @@ fn main() {
 
 Rust bied by verstek sterk geheueveiligheidswaarborge, maar jy kan steeds kritieke kwesbaarhede invoer deur `unsafe`-kode, afhanklikheidsprobleme of logikafoute. Die volgende mini-kitsgids versamel die primitiewe waarmee jy die meeste te doen sal kry tydens offensiewe of defensiewe sekuriteitshersienings van Rust-sagteware. Vir ander taalspesifieke hulpmiddels, sien [Code Review Tools](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
 
-#### `unsafe`-kode en geheueveiligheid
+#### unsafe-kode en geheueveiligheid
 
-`unsafe` laat bewerkings toe waarvan die veiligheidsvereistes die samesteller nie kan bewys nie; dit skakel nie gewone leen- of grenskontroles af nie. Geheuekorrupsie kan voorkom wanneer ’n onveilige bewerking sy vereistes oortree, insluitend binne ’n funksie wat as ’n veilige API beskikbaar gestel word.<sup>[[3]](#references)</sup>
+`unsafe` laat bewerkings toe waarvan die veiligheidsvereistes die samesteller nie kan bewys nie; dit skakel **nie** gewone leen- of grenskontroles af nie. Geheuekorrupsie kan voorkom wanneer ’n onveilige bewerking sy vereistes oortree, insluitend binne ’n funksie wat as ’n veilige API beskikbaar gestel word.<sup>[[3]](#references)</sup>
 
 Soek tydens ’n bronkodehersiening na die ongekontroleerde bewerkings en volg aanvallerbeheerde wysers en lengtes vanaf hul publieke oproepers:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
