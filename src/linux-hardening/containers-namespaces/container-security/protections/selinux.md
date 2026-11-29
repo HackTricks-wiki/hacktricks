@@ -42,7 +42,7 @@ SELinux가 platform 기본 구성의 일부인 시스템에서 Podman은 SELinux
 
 ## MCS Categories 및 Volume Relabeling
 
-Container isolation은 일반적으로 **type enforcement**와 **Multi-Category Security (MCS)**의 조합입니다. 두 process가 모두 `container_t`로 실행되더라도 `s0:c123,c456`와 `s0:c321,c654`처럼 서로 다른 level을 할당받을 수 있습니다. Private container content에는 일치하는 categories가 포함된 `container_file_t` label이 지정되므로, 단순히 다른 container의 path에 도달하는 것만으로는 해당 path에 access할 수 없습니다. Runtimes는 일반적으로 category pair를 할당하며, level을 수동으로 재사용하면 container별 separation이 의도적으로 무너집니다.<sup>[[3]](#references)</sup>
+Container isolation은 일반적으로 **type enforcement**와 **Multi-Category Security (MCS)** 의 조합입니다. 두 process가 모두 `container_t`로 실행되더라도 `s0:c123,c456`와 `s0:c321,c654`처럼 서로 다른 level을 할당받을 수 있습니다. Private container content에는 일치하는 categories가 포함된 `container_file_t` label이 지정되므로, 단순히 다른 container의 path에 도달하는 것만으로는 해당 path에 access할 수 없습니다. Runtimes는 일반적으로 category pair를 할당하며, level을 수동으로 재사용하면 container별 separation이 의도적으로 무너집니다.<sup>[[3]](#references)</sup>
 
 type만 확인하지 말고 process와 mount의 labels를 비교하세요:<sup>[[3]](#references)</sup>
 ```bash
@@ -145,7 +145,7 @@ SELinux-capable platform에서 container를 검토할 때 labeling을 부차적�
 
 ## Runtime 기본값
 
-| Runtime / platform | 기본 상태 | 기본 동작 | 일반적인 수동 약화 |
+| 런타임 / 플랫폼 | 기본 상태 | 기본 동작 | 일반적인 수동 약화 |
 | --- | --- | --- | --- |
 | Docker Engine | Host에 따라 다름 | SELinux-enabled host에서 SELinux separation을 사용할 수 있지만, 정확한 동작은 host/daemon configuration에 따라 달라짐 | `--security-opt label=disable`, bind mount의 광범위한 relabeling, `--privileged` |
 | Podman | SELinux host에서 일반적으로 enabled | disabled로 설정하지 않는 한 SELinux system에서 SELinux separation은 Podman의 일반적인 구성 요소임 | `--security-opt label=disable`, `containers.conf`의 `label=false`, `--privileged` |
@@ -161,10 +161,10 @@ Kubernetes 1.37에서는 `SELinuxMount`가 stable 상태가 되었고 기본적�
 mount에는 이러한 context를 하나만 지정할 수 있습니다. 따라서 동일한 node에서 **서로 다른 SELinux label**을 가진 Pod가 동일한 eligible volume을 사용하는 경우, 기본 `MountOption` 동작에서는 더 이상 함께 실행되지 않습니다. 한 Pod는 `conflicting SELinux labels of volume` error와 함께 `ContainerCreating` 상태로 남습니다. 이를 availability issue이자 workload가 MCS boundary를 넘어 storage를 암묵적으로 공유하고 있었다는 유용한 신호로 간주하세요. 이러한 sharing이 의도된 경우(예: privileged `spc_t` Pod와 confined Pod가 동일한 volume을 사용하는 경우), Pod별 compatibility escape hatch는 `seLinuxChangePolicy: Recursive`입니다. runtime이 어떤 path를 relabel할지 이해하지 않은 상태에서 이를 cluster-wide로 적용하지 마세요.<sup>[[2]](#references)[[4]](#references)</sup>
 ```yaml
 spec:
-securityContext:
-seLinuxOptions:
-level: "s0:c123,c456"
-seLinuxChangePolicy: Recursive
+  securityContext:
+    seLinuxOptions:
+      level: "s0:c123,c456"
+    seLinuxChangePolicy: Recursive
 ```
 유용한 클러스터 측 점검:<sup>[[2]](#references)</sup>
 ```bash
@@ -173,16 +173,16 @@ kubectl get csidriver -o custom-columns=NAME:.metadata.name,SELINUX_MOUNT:.spec.
 
 # Explicit levels or recursive-policy exceptions
 kubectl get pods -A -o json | jq -r '
-.items[] |
-select(.spec.securityContext.seLinuxOptions or
-.spec.securityContext.seLinuxChangePolicy) |
-[.metadata.namespace,.metadata.name,
-(.spec.securityContext.seLinuxOptions.level // "-"),
-(.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
+  .items[] |
+  select(.spec.securityContext.seLinuxOptions or
+         .spec.securityContext.seLinuxChangePolicy) |
+  [.metadata.namespace,.metadata.name,
+   (.spec.securityContext.seLinuxOptions.level // "-"),
+   (.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
 
 # Start failures and warnings caused by incompatible labels
 kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'SELinux|conflicting SELinux labels'
+  grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 선택적 kube-controller-manager `selinux-warning-controller`는 호환되지 않는 label이 있는 volume을 공유하는 Pod를 감지하고 `selinux_warning_controller_selinux_volume_conflict` metric을 노출합니다. 업그레이드 전 또는 volume-label 동작을 변경하기 전에 이를 활성화하고 검토하세요. 이를 통해 실제 policy 충돌과 일반적인 CSI 또는 filesystem 오류를 구분하는 데 도움이 됩니다.<sup>[[2]](#references)</sup>
 
