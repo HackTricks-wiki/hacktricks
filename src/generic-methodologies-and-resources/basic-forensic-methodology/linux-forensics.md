@@ -4,7 +4,7 @@
 
 ## Initial Information Gathering
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>Taarifa za msingi
 
 Kwanza kabisa, inashauriwa kuwa na **USB** yenye **binaries na libraries zinazojulikana kuwa salama** (unaweza tu kupata ubuntu na kunakili folda _/bin_, _/sbin_, _/lib,_ na _/lib64_), kisha u-mount USB hiyo, na ubadilishe environment variables ili kutumia binaries hizo:
 ```bash

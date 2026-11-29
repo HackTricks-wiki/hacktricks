@@ -208,7 +208,7 @@ True
 
 Zaidi ya hayo, unaweza kutumia `proj.hook_symbol(name, hook)`, ukiweka jina la symbol kama argument ya kwanza, ili kuweka hook kwenye anwani ilipo symbol<sup>[[1]](#references)</sup>
 
-## Examples
+## <span class="translation-source-anchor" id="examples"></span>Mifano
 
 Kwa mifano ya vitendo ya kutafuta njia, modeling ya input, function hooks, na kukagua instruction pointers zinazodhibitiwa na input, angalia [angr examples](angr-examples.md).
 

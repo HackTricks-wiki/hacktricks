@@ -3,7 +3,7 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>Taarifa za msingi
 
 Husajili **Domain Controller** mpya katika AD na kuitumia **kusukuma attributes** (SIDHistory, SPNs...) kwenye objects zilizobainishwa **bila kuacha logs** zozote kuhusu **modifications**. **Unahitaji** privileges za **DA** na lazima uwe ndani ya **root domain**.\
 Kumbuka kwamba ukitumia data isiyo sahihi, logs mbaya sana zitaonekana.<sup>[[2]](#references)</sup>
