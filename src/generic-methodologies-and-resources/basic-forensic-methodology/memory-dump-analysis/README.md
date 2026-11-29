@@ -24,9 +24,9 @@ Visual Studio가 설치되어 있다면 이 파일을 열어 process name, archi
 
 또한 exception을 검사하고 module의 disassembly를 확인할 수 있습니다.<sup>[[4]](#references)</sup>
 
-![Visual Studio minidump Actions panel with options to debug natively and set symbol paths](<../../../images/image (142).png>)
+![Visual Studio 미니덤프 작업 패널의 네이티브 디버깅 및 기호 경로 설정 옵션](<../../../images/image (142).png>)
 
-![Visual Studio disassembly of instructions from the minidump exception](<../../../images/image (610).png>)
+![Visual Studio에서 미니덤프 예외 지점의 명령어를 보여 주는 디스어셈블리 화면](<../../../images/image (610).png>)
 
 어쨌든 Visual Studio는 dump를 심층적으로 분석하기에 가장 좋은 tool은 아닙니다.
 
