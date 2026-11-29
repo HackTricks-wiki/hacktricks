@@ -145,7 +145,7 @@ Unapokagua container kwenye platform inayoweza kutumia SELinux, usichukulie labe
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| Mazingira ya utekelezaji / jukwaa | Hali chaguomsingi | Tabia chaguomsingi | Mipangilio ya kawaida inayodhoofisha ulinzi |
 | --- | --- | --- | --- |
 | Docker Engine | Hutegemea host | SELinux separation inapatikana kwenye hosts zilizo na SELinux, lakini tabia halisi hutegemea usanidi wa host/daemon | `--security-opt label=disable`, broad relabeling ya bind mounts, `--privileged` |
 | Podman | Kwa kawaida imewezeshwa kwenye SELinux hosts | SELinux separation ni sehemu ya kawaida ya Podman kwenye SELinux systems isipokuwa imezimwa | `--security-opt label=disable`, `label=false` katika `containers.conf`, `--privileged` |
@@ -161,10 +161,10 @@ Kubernetes 1.37 ilifanya `SELinuxMount` kuwa stable na kuiwezesha kwa default. K
 Mount inaweza kuwa na context moja tu ya aina hiyo. Kwa hiyo, Pods zenye **SELinux labels tofauti** zinazotumia volume ileile inayostahiki kwenye node ileile haziwezi tena kuwepo pamoja chini ya default `MountOption` behavior: moja hubaki katika `ContainerCreating` ikiwa na kosa la `conflicting SELinux labels of volume`. Chukulia hili kama tatizo la availability na pia ishara muhimu kwamba workloads zilikuwa zikishiriki storage kwa njia isiyo dhahiri kwenye mipaka ya MCS. Ikiwa kushirikiana huko kumekusudiwa—kwa mfano, `spc_t` Pod yenye privileged access na Pod iliyozuiwa zinazotumia volume ileile—njia ya compatibility escape hatch kwa kila Pod ni `seLinuxChangePolicy: Recursive`; usiitumie cluster-wide bila kuelewa ni paths zipi runtime itazirelabel.<sup>[[2]](#references)[[4]](#references)</sup>
 ```yaml
 spec:
-securityContext:
-seLinuxOptions:
-level: "s0:c123,c456"
-seLinuxChangePolicy: Recursive
+  securityContext:
+    seLinuxOptions:
+      level: "s0:c123,c456"
+    seLinuxChangePolicy: Recursive
 ```
 Ukaguzi muhimu wa upande wa cluster:<sup>[[2]](#references)</sup>
 ```bash
@@ -173,16 +173,16 @@ kubectl get csidriver -o custom-columns=NAME:.metadata.name,SELINUX_MOUNT:.spec.
 
 # Explicit levels or recursive-policy exceptions
 kubectl get pods -A -o json | jq -r '
-.items[] |
-select(.spec.securityContext.seLinuxOptions or
-.spec.securityContext.seLinuxChangePolicy) |
-[.metadata.namespace,.metadata.name,
-(.spec.securityContext.seLinuxOptions.level // "-"),
-(.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
+  .items[] |
+  select(.spec.securityContext.seLinuxOptions or
+         .spec.securityContext.seLinuxChangePolicy) |
+  [.metadata.namespace,.metadata.name,
+   (.spec.securityContext.seLinuxOptions.level // "-"),
+   (.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
 
 # Start failures and warnings caused by incompatible labels
 kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'SELinux|conflicting SELinux labels'
+  grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 Kidhibiti cha hiari cha kube-controller-manager `selinux-warning-controller` hutambua Pods zinazoshiriki volume yenye labels zisizooana na huweka wazi metric ya `selinux_warning_controller_selinux_volume_conflict`. Kiwashe na ukikague kabla ya upgrades au kabla ya kubadilisha tabia ya volume-label; husaidia kutofautisha mgongano halisi wa policy na hitilafu ya kawaida ya CSI au filesystem.<sup>[[2]](#references)</sup>
 
