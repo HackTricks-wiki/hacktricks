@@ -145,7 +145,7 @@ Wanneer jy ’n container op ’n SELinux-bekwame platform hersien, moenie label
 
 ## Runtime-verstekwaardes
 
-| Runtime / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
+| Looptydomgewing / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
 | --- | --- | --- | --- |
 | Docker Engine | Host-afhanklik | SELinux-skeiding is beskikbaar op SELinux-geaktiveerde hosts, maar die presiese gedrag hang van die host-/daemon-konfigurasie af | `--security-opt label=disable`, breë relabeling van bind mounts, `--privileged` |
 | Podman | Gewoonlik geaktiveer op SELinux-hosts | SELinux-skeiding is ’n normale deel van Podman op SELinux-stelsels, tensy dit gedeaktiveer is | `--security-opt label=disable`, `label=false` in `containers.conf`, `--privileged` |
@@ -161,10 +161,10 @@ Kubernetes 1.37 het `SELinuxMount` stabiel gemaak en dit by verstek geaktiveer. 
 ’n Mount kan slegs een sodanige konteks dra. Gevolglik bestaan Pods met **verskillende SELinux-labels** wat dieselfde geskikte volume op dieselfde node gebruik, nie meer saam onder die verstek-`MountOption`-gedrag nie: een bly in `ContainerCreating` met ’n `conflicting SELinux labels of volume`-fout. Beskou dit as sowel ’n beskikbaarheidskwessie as ’n nuttige aanduiding dat workloads implisiet storage oor MCS-grense heen gedeel het. As daardie deling opsetlik is—for example, ’n bevoorregte `spc_t` Pod en ’n confined Pod wat dieselfde volume gebruik—is die per-Pod-verenigbaarheidsuitsondering `seLinuxChangePolicy: Recursive`; moenie dit clusterwyd toepas sonder om te verstaan watter paaie die runtime sal relabel nie.<sup>[[2]](#references)[[4]](#references)</sup>
 ```yaml
 spec:
-securityContext:
-seLinuxOptions:
-level: "s0:c123,c456"
-seLinuxChangePolicy: Recursive
+  securityContext:
+    seLinuxOptions:
+      level: "s0:c123,c456"
+    seLinuxChangePolicy: Recursive
 ```
 Nuttige cluster-side-kontroles:<sup>[[2]](#references)</sup>
 ```bash
@@ -173,16 +173,16 @@ kubectl get csidriver -o custom-columns=NAME:.metadata.name,SELINUX_MOUNT:.spec.
 
 # Explicit levels or recursive-policy exceptions
 kubectl get pods -A -o json | jq -r '
-.items[] |
-select(.spec.securityContext.seLinuxOptions or
-.spec.securityContext.seLinuxChangePolicy) |
-[.metadata.namespace,.metadata.name,
-(.spec.securityContext.seLinuxOptions.level // "-"),
-(.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
+  .items[] |
+  select(.spec.securityContext.seLinuxOptions or
+         .spec.securityContext.seLinuxChangePolicy) |
+  [.metadata.namespace,.metadata.name,
+   (.spec.securityContext.seLinuxOptions.level // "-"),
+   (.spec.securityContext.seLinuxChangePolicy // "MountOption")] | @tsv'
 
 # Start failures and warnings caused by incompatible labels
 kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'SELinux|conflicting SELinux labels'
+  grep -Ei 'SELinux|conflicting SELinux labels'
 ```
 Die opsionele kube-controller-manager `selinux-warning-controller` bespeur Pods wat ’n volume met onversoenbare labels deel en stel die `selinux_warning_controller_selinux_volume_conflict`-metriek beskikbaar. Aktiveer en hersien dit voor opgraderings of voordat volume-etiketgedrag verander word; dit help om ’n werklike beleidskonflik van ’n gewone CSI- of lêerstelselfout te onderskei.<sup>[[2]](#references)</sup>
 
