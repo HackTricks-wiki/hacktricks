@@ -20,7 +20,7 @@
 
 - [**Santa**](https://santa.dev/): System zur Binärautorisierung und Überwachung für macOS. Es verwendet einen **Endpoint Security**-Client, um **`exec`**-Ereignisse zu autorisieren, bevor Code ausgeführt wird. Daher ist es in Unternehmensumgebungen üblich, die sich auf **allowlisting/denylisting** statt ausschließlich auf die Erkennung nach der Ausführung konzentrieren.
 - [**Mac Monitor**](https://github.com/redcanaryco/mac-monitor): Procmon-ähnliches dynamisches Analyse-Tool für macOS. Es verarbeitet **Endpoint-Security-Telemetrie** (Prozess-, Datei-, Interprozess-, Login- und XProtect-bezogene Ereignisse) und ist hilfreich, um zu verstehen, was ein ausgereifter, auf ES basierender Sensor tatsächlich beobachten kann.<sup>[[2]](#references)</sup>
-- [**ProcessMonitor / FileMonitor / DNSMonitor**](https://objective-see.org/products/utilities.html): Schlanke Objective-See-Tools für **Prozess-, Datei-** und **DNS-Telemetrie**. Unter modernen macOS-Versionen gelten zusätzliche Voraussetzungen wie **root**, **Terminal Full Disk Access** oder die Genehmigung einer **System/Network Extension**. Weitere Ideen zur Instrumentierung findest du auf [dieser anderen Seite zur Inspektion, zum Debugging und Fuzzing von macOS-Apps](macos-apps-inspecting-debugging-and-fuzzing/README.md).
+- [**ProcessMonitor / FileMonitor / DNSMonitor**](https://objective-see.org/products/utilities.html): Schlanke Objective-See-Tools für **Prozess**-, **Datei**- und **DNS**-Telemetrie. Unter modernen macOS-Versionen gelten zusätzliche Voraussetzungen wie **root**, **Terminal Full Disk Access** oder die Genehmigung einer **System/Network Extension**. Weitere Ideen zur Instrumentierung findest du auf [dieser anderen Seite zur Inspektion, zum Debugging und Fuzzing von macOS-Apps](macos-apps-inspecting-debugging-and-fuzzing/README.md).
 
 ## Schnelle Triage von defensiven Tools
 
@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 Wenn `systemextensionsctl list` einen Sensor als **`[activated enabled]`** anzeigt, ist dies normalerweise der schnellste Hinweis darauf, dass die Extension tatsächlich aktiv ist. Unter **macOS 15 Sequoia und neuer** kann MDM bestimmte Security Extensions außerdem als **nicht über die Benutzeroberfläche entfernbar** markieren. Daher ist die Annahme „in den Systemeinstellungen deaktivieren“ nicht mehr zuverlässig. Internes dazu findet sich unter [macOS System Extensions](mac-os-architecture/macos-system-extensions.md).
