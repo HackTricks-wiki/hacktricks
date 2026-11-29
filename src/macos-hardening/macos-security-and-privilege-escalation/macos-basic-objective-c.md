@@ -91,7 +91,7 @@ _numberOfWheels = +10000;
 NSLog(@"Number of wheels: %i", self.numberOfLeaves);
 }
 ```
-### Protocols
+### <span class="translation-source-anchor" id="protocols"></span>Protokoli
 
 Protocols su skup deklaracija metoda (bez properties). Klasa koja implementira protocol implementira deklarisane metode.
 
