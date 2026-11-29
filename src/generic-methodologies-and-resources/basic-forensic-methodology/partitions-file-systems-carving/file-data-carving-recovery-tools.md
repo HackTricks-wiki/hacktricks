@@ -52,7 +52,7 @@ scalpel file.img -o output
 
 ### Scalpel3 分片文件 carving
 
-当基于元数据的恢复和连续 carving 工具无法完整恢复分片文件时，**Scalpel3** 可以使用文件/块验证器重新组装受支持的格式。它的代码库与上文的旧版 `scalpel` 命令不同。首先，使用 carving 时相同的块大小创建其所需的 blockmap；如果已知，可使用 `fsstat` 获取文件系统簇大小；否则，应在扫描分区映像前确定一个合理的值。仅对已验证的副本运行，并将输出写入单独的卷。<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
+当基于元数据的恢复和连续 carving 工具无法完整恢复分片文件时，**Scalpel3** 可以使用文件/块验证器重新组装受支持的格式。它的代码库与上文的旧版 `scalpel` 命令不同。首先，使用 carving 时**相同的块大小**创建其所需的 blockmap；如果已知，可使用 `fsstat` 获取文件系统簇大小；否则，应在扫描分区映像前确定一个合理的值。仅对已验证的副本运行，并将输出写入单独的卷。<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
 
 ```bash
 git clone https://github.com/nolaforensix/scalpel3-release.git
@@ -68,7 +68,7 @@ cd scalpel3-release && ./init_scalpel3.sh && cd src
 
 此工具包含在 Kali 中，但也可以在此处获取：<https://github.com/simsong/bulk_extractor>
 
-Bulk Extractor 可以扫描取证镜像，并使用多个扫描器并行 carve **pcap 片段**、**网络 artefacts（URL、域名、IP、MAC、电子邮件）**以及许多其他对象。
+Bulk Extractor 可以扫描取证镜像，并**使用多个扫描器并行**提取 **pcap 片段**、**网络 artefacts（URL、域名、IP、MAC、电子邮件）** 以及许多其他对象。
 
 v2.1.1 版本文档介绍了 Autotools 构建方式，以及用于 carving 所有连续 JPEG 的 `-S jpeg_carve_mode=2` 设置。<sup>[[2]](#references)</sup>
 
@@ -128,7 +128,7 @@ sudo ddrescue -d -r3 /dev/sdX suspect.img suspect.log
 
 ### Extundelete / Ext4magic（EXT 3/4 undelete）
 
-如果源文件系统基于 Linux EXT，或许无需完整 carving 即可恢复最近删除的文件；这些基于日志的工具可用于未挂载的文件系统或只读镜像。<sup>[[8]](#references)[[9]](#references)</sup>
+如果源文件系统基于 Linux EXT，或许**无需完整雕刻**即可恢复最近删除的文件；这些基于日志的工具可用于未挂载的文件系统或只读镜像。<sup>[[8]](#references)[[9]](#references)</sup>
 
 ```bash
 # Attempt journal-based undelete (metadata must still be present)
