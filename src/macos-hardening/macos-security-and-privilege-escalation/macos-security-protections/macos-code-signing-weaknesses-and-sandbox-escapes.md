@@ -4,7 +4,7 @@
 
 ## Ad-Hoc Signed Binaries
 
-### Basic Information
+### <span class="translation-source-anchor" id="basic-information"></span>기초 정보
 
 **Ad-hoc signing** (`CS_ADHOC`)은 **certificate chain이 없는** code signature를 생성합니다. 여전히 signed code를 hash하므로 validation을 통해 modification을 감지할 수 있지만, 다른 component가 authenticate할 수 있는 developer identity는 제공하지 않습니다. Executable을 교체하고 다시 sign하면 다른 CodeDirectory/CDHash가 생성됩니다.<sup>[[1]](#references)[[4]](#references)</sup>
 
