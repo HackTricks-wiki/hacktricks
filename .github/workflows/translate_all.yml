@@ -93,7 +93,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: c7f96aeb04c2c19d377efffee6e5e13cd0a680f2
+  SHARED_TRANSLATOR_REF: a5ce972c24c375aa7aadd3b7ecf0d59556672c7c
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -126,7 +126,7 @@ jobs:
             wget -O "$workdir/$script.py" "$shared_url/$script.py"
           done
           wget -O "$workdir/push_branch_with_retry.sh" "$shared_url/push_branch_with_retry.sh"
-          cp scripts/translation_matrix.py "$workdir/"
+          cp scripts/translation_matrix.py scripts/seo_postprocess.py "$workdir/"
           python -m unittest discover -s "$workdir" -p 'test_translat*.py'
           python -m unittest discover -s scripts -p 'test_translation_*.py'
           python scripts/translation_matrix.py --check-menu theme/index.hbs
