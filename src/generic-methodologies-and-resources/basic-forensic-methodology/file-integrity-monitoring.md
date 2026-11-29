@@ -15,9 +15,9 @@
 
 文件完整性监控（FIM）是一项重要的安全技术，通过跟踪文件中的变化来保护 IT 环境和数据。它通常结合以下功能：<sup>[[1]](#references)[[3]](#references)</sup>
 
-1. **基线比较：**存储元数据和加密校验和（优先使用 `SHA-256` 或更强的算法），以便进行后续比较。
+1. **基线比较**：存储元数据和加密校验和（优先使用 `SHA-256` 或更强的算法），以便进行后续比较。
 2. **实时通知：**订阅操作系统原生的文件事件，以了解**哪个文件发生了变化、何时发生，以及理想情况下是哪个进程/用户对其进行了操作**。
-3. **定期重新扫描：**在重启、事件丢失、agent 中断或蓄意反取证活动之后，重新建立可信度。
+3. **定期重新扫描**：在重启、事件丢失、agent 中断或蓄意反取证活动之后，重新建立可信度。
 
 对于威胁 hunting，将 FIM 聚焦于**高价值路径**通常更有用，例如：
 
@@ -38,7 +38,7 @@
 
 一些实际使用中的注意事项：<sup>[[1]](#references)[[5]](#references)</sup>
 
-- 如果程序通过 **`write temp -> rename`** 的方式**替换**文件，监控文件本身可能不再有用。应**监控父目录**，而不只是监控文件。
+- 如果程序通过 `write temp -> rename` 的方式**替换**文件，监控文件本身可能不再有用。应**监控父目录**，而不只是监控文件。
 - 基于 `inotify` 的采集器在面对**超大型目录树**、**硬链接活动**，或**被监控文件遭删除之后**，可能会漏报或性能下降。
 - 如果 `fs.inotify.max_user_watches`、`max_user_instances` 或 `max_queued_events` 设置过低，非常大的递归 watch 集合可能会静默失效。
 - 对于基于 `inotify` 的监控，网络文件系统是一个盲点，因为远程变化不会被报告。
@@ -52,18 +52,18 @@ aide --check
 专注于攻击者持久化路径的 `osquery` FIM 配置示例：<sup>[[1]](#references)</sup>
 ```json
 {
-"schedule": {
-"fim": {
-"query": "SELECT * FROM file_events;",
-"interval": 300,
-"removed": false
-}
-},
-"file_paths": {
-"etc": ["/etc/%%"],
-"systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
-"ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
-}
+  "schedule": {
+    "fim": {
+      "query": "SELECT * FROM file_events;",
+      "interval": 300,
+      "removed": false
+    }
+  },
+  "file_paths": {
+    "etc": ["/etc/%%"],
+    "systemd": ["/etc/systemd/system/%%", "/usr/lib/systemd/system/%%"],
+    "ssh": ["/root/.ssh/%%", "/home/%/.ssh/%%"]
+  }
 }
 ```
 如果需要**进程归因**，而不仅仅是路径级变更，请优先使用由审计支持的 telemetry，例如 `osquery` `process_file_events` 或 Wazuh `whodata` mode。<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
