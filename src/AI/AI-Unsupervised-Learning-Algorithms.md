@@ -34,6 +34,13 @@ K-Means यह assume करता है कि **clusters spherical और स
 </summary>
 नीचे हम network traffic data को simulate करते हैं और उसे cluster करने के लिए K-Means का उपयोग करते हैं। मान लें कि हमारे पास connection duration और byte count जैसी features वाले events हैं। हम “normal” traffic के 3 clusters और attack pattern को दर्शाने वाला 1 छोटा cluster बनाते हैं। फिर हम K-Means चलाकर देखते हैं कि क्या यह उन्हें अलग कर पाता है।
 
+<div>
+<span class="translation-source-anchor" id="simulate-synthetic-network-traffic-data-eg-duration-bytes"></span>
+<span class="translation-source-anchor" id="three-normal-clusters-and-one-small-attack-cluster"></span>
+<span class="translation-source-anchor" id="run-k-means-clustering-into-4-clusters-we-expect-it-to-find-the-4-groups"></span>
+<span class="translation-source-anchor" id="analyze-resulting-clusters"></span>
+</div>
+
 ```python
 import numpy as np
 from sklearn.cluster import KMeans
@@ -133,6 +140,12 @@ Clustering प्रक्रिया में एक unvisited core point च
 <details>
 <summary>उदाहरण -- शोर के साथ क्लस्टरिंग
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="generate-synthetic-data-2-normal-clusters-and-5-outlier-points"></span>
+<span class="translation-source-anchor" id="run-dbscan-with-chosen-eps-and-minpts"></span>
+<span class="translation-source-anchor" id="analyze-clusters-and-noise"></span>
+</div>
 
 ```python
 from sklearn.cluster import DBSCAN
@@ -275,6 +288,12 @@ GMM K-Means का generalization है, जिसमें covariance शा�
 <details>
 <summary>उदाहरण -- संभाव्यता-आधारित क्लस्टरिंग और विसंगति स्कोर
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="fit-a-gmm-with-3-components-to-the-normal-traffic-data"></span>
+<span class="translation-source-anchor" id="print-the-learned-gaussian-parameters"></span>
+<span class="translation-source-anchor" id="take-a-sample-attack-like-point-and-evaluate-it"></span>
+</div>
 
 ```python
 from sklearn.mixture import GaussianMixture
@@ -470,6 +489,11 @@ plt.show()
 <details>
 <summary>उदाहरण – नियमित संकेत भेजने वाले C2 चैनलों का पता लगाना</summary>
 
+<div>
+<span class="translation-source-anchor" id="df-has-features-extracted-from-proxy-logs"></span>
+<span class="translation-source-anchor" id="anything-with-label---1-is-noise--inspect-as-potential-c2"></span>
+</div>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -525,6 +549,10 @@ print("Suspect beacon count:", len(suspects))
 
 <details>
 <summary>त्वरित PyOD उदाहरण – ECOD + Isolation Forest ensemble</summary>
+
+<div>
+<span class="translation-source-anchor" id="majority-vote--flag-if-any-model-thinks-it-is-anomalous"></span>
+</div>
 
 ```python
 from pyod.models import ECOD, IForest
