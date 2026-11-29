@@ -20,7 +20,7 @@ malware-analysis.md
 
 ## Ondersoek ’n Beeld
 
-As jy ’n **forensiese beeld** van ’n toestel kry, kan jy begin om die gebruikte **partisies en lêerstelsel te ontleed** en moontlik **interessante lêers te herwin** (selfs geskrapte lêers). Leer hoe op:
+As jy ’n **forensiese beeld** van ’n toestel kry, kan jy begin om die gebruikte **partisies en lêerstelsel te ontleed** en moontlik **interessante lêers** te **herwin** (selfs geskrapte lêers). Leer hoe op:
 
 
 {{#ref}}
