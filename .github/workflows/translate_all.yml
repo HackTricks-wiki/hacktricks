@@ -103,7 +103,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 6e6cab0a9a388e477885640b499d735eb0a98ea2
+  SHARED_TRANSLATOR_REF: b5ceaf4061f0f987aeb11dfac17af153f1d2251a
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -487,6 +487,10 @@ jobs:
         run: |
           git checkout "$BRANCH"
           if [[ "$RETRY_ONLY" == true ]]; then
+            landing_requested=$(PYTHONPATH=/tmp python -c 'import os; from translation_backlog import retry_paths; print("src/README.md" in retry_paths(os.environ["INPUT_FILES"]))')
+            if [[ "$landing_requested" == True ]]; then
+              python /tmp/translation_backlog.py localize-installation --language "$BRANCH"
+            fi
             exec env MDBOOK_BOOK__LANGUAGE="$BRANCH" mdbook build
           fi
           navigation_options=()
