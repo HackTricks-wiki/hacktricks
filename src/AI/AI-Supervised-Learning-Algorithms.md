@@ -1,3 +1,5 @@
+<div><span class="translation-source-anchor" id="algoritmi-di-apprendimento-supervisionato"></span></div>
+
 # <span class="translation-source-anchor" id="supervised-learning-algorithms"></span>Algoritmi di Supervised Learning
 
 {{#include ../banners/hacktricks-training.md}}
