@@ -157,7 +157,7 @@ Lo studio ha rilevato copie in `%LOCALAPPDATA%\Temp\WPDNSE\{FolderGUID}`; nei te
 
 In Vista e versioni successive, esaminate `C:\Windows\inf\setupapi.dev.log` per individuare le attività di installazione dei dispositivi. Le intestazioni di sezione includono timestamp `Section start`; documentano l'elaborazione dell'installazione e vanno correlate con altre prove di connessione, anziché essere considerate l'ora esatta dell'inserimento fisico.<sup>[[17]](#references)</sup>
 
-![Informazioni sul registro - setupapi: controlla il file C: Windows inf setupapi.dev.log per ottenere i timestamp della connessione USB (cerca Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Informazioni sul registro - setupapi: controlla il file C: Windows inf setupapi.dev.log per ottenere i timestamp della connessione USB (cerca Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
