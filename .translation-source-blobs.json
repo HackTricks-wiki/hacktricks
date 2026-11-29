@@ -21,6 +21,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md": "aa5e7ab8a21f38ed66bdae56ed32c04c1bc70f70",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md": "86a5ecb25c7da75e314c3a7f200c58e5ce2d0628",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/README.md": "e8c2496a7d76e33ee45a968c68338398a79d751f",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "966260eef12bb4727f5643256e8a0f98e1106876",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f"
   }

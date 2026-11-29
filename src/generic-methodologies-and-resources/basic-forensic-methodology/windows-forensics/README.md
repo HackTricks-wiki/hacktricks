@@ -157,7 +157,7 @@ Cette étude a observé des copies dans `%LOCALAPPDATA%\Temp\WPDNSE\{FolderGUID}
 
 Sous Vista et les versions ultérieures, examinez `C:\Windows\inf\setupapi.dev.log` pour repérer l’activité d’installation des périphériques. Les en-têtes de section comprennent des horodatages `Section start` ; ils documentent le traitement de l’installation et doivent être recoupés avec d’autres éléments attestant d’une connexion, plutôt que considérés comme l’heure exacte de branchement physique.<sup>[[17]](#references)</sup>
 
-![Informations du registre - setupapi : consultez le fichier C: Windows inf setupapi.dev.log pour obtenir les horodatages de connexion de la clé USB (recherchez Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
+![Informations du registre - setupapi : consultez le fichier C: Windows inf setupapi.dev.log pour obtenir les horodatages de connexion de la clé USB (recherchez Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
 ### USB Detective
 
