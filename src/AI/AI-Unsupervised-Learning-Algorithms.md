@@ -34,6 +34,13 @@ K-Means pretpostavlja da su **grupe sferične i jednake veličine**, što ne mor
 </summary>
 U nastavku simuliramo podatke o mrežnom saobraćaju i koristimo K-Means za njihovo grupisanje. Pretpostavimo da imamo događaje sa karakteristikama kao što su trajanje konekcije i broj bajtova. Kreiramo 3 grupe „normalnog“ saobraćaja i 1 malu grupu koja predstavlja obrazac napada. Zatim pokrećemo K-Means da proverimo da li će ih razdvojiti.
 
+<div>
+<span class="translation-source-anchor" id="simulate-synthetic-network-traffic-data-eg-duration-bytes"></span>
+<span class="translation-source-anchor" id="three-normal-clusters-and-one-small-attack-cluster"></span>
+<span class="translation-source-anchor" id="run-k-means-clustering-into-4-clusters-we-expect-it-to-find-the-4-groups"></span>
+<span class="translation-source-anchor" id="analyze-resulting-clusters"></span>
+</div>
+
 ```python
 import numpy as np
 from sklearn.cluster import KMeans
@@ -133,6 +140,12 @@ Klasterovanje počinje izborom neposjećene core point tačke, njenim označavan
 <details>
 <summary>Primer -- Klasterovanje sa šumom
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="generate-synthetic-data-2-normal-clusters-and-5-outlier-points"></span>
+<span class="translation-source-anchor" id="run-dbscan-with-chosen-eps-and-minpts"></span>
+<span class="translation-source-anchor" id="analyze-clusters-and-noise"></span>
+</div>
 
 ```python
 from sklearn.cluster import DBSCAN
@@ -275,6 +288,12 @@ Sa druge strane, GMM zahteva navođenje broja komponenti K (mada se za njegov iz
 <details>
 <summary>Primer --  Meko grupisanje i ocene anomalija
 </summary>
+
+<div>
+<span class="translation-source-anchor" id="fit-a-gmm-with-3-components-to-the-normal-traffic-data"></span>
+<span class="translation-source-anchor" id="print-the-learned-gaussian-parameters"></span>
+<span class="translation-source-anchor" id="take-a-sample-attack-like-point-and-evaluate-it"></span>
+</div>
 
 ```python
 from sklearn.mixture import GaussianMixture
@@ -470,6 +489,11 @@ Ovde smo kombinovali naš prethodni 4D normalni skup podataka sa nekolicinom eks
 <details>
 <summary>Primer – Pronalaženje beaconing C2 kanala</summary>
 
+<div>
+<span class="translation-source-anchor" id="df-has-features-extracted-from-proxy-logs"></span>
+<span class="translation-source-anchor" id="anything-with-label---1-is-noise--inspect-as-potential-c2"></span>
+</div>
+
 ```python
 import pandas as pd
 from hdbscan import HDBSCAN
@@ -525,6 +549,10 @@ Mitigacije koje dobijaju sve veću primenu:
 
 <details>
 <summary>Brz PyOD primer – ECOD + Isolation Forest ensemble</summary>
+
+<div>
+<span class="translation-source-anchor" id="majority-vote--flag-if-any-model-thinks-it-is-anomalous"></span>
+</div>
 
 ```python
 from pyod.models import ECOD, IForest
