@@ -43,9 +43,9 @@ codesign -dvv --entitlements :- /Applications/SomeAgent.app
 
 # Check common TCC grants used by sensors / telemetry tools
 for db in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
-[ -f "$db" ] || continue
-echo "== $db =="
-sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
+  [ -f "$db" ] || continue
+  echo "== $db =="
+  sqlite3 "$db" 'SELECT service,client,auth_value,last_modified FROM access WHERE service IN ("kTCCServiceSystemPolicyAllFiles","kTCCServiceEndpointSecurityClient") ORDER BY last_modified DESC;'
 done
 ```
 As `systemextensionsctl list` ’n sensor as **`[activated enabled]`** wys, is dit gewoonlik die vinnigste aanduiding dat die extension werklik aktief is. Op **macOS 15 Sequoia en later** kan MDM ook spesifieke security extensions as **nie-verwyderbaar vanaf die UI** merk, dus is “skakel dit vanaf System Settings af” nie meer ’n veilige aanname nie. Sien [macOS System Extensions](mac-os-architecture/macos-system-extensions.md) vir interne besonderhede.
