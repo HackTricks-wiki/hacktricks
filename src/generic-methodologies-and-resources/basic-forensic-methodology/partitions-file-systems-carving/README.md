@@ -82,7 +82,7 @@ GUID Partition Table (GPT) は各パーティションに一意のGUIDを格納�
 
 [From Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-EFIではなく**BIOS**サービスを介した**GPTベースのブート**に対応するオペレーティングシステムでは、最初のセクターを**bootloader**コードの第1段階の格納に引き続き使用する場合があります。ただし、**GPT** **partitions**を認識できるように**変更**されます。MBR内のbootloaderは、セクターサイズが512バイトだと仮定してはなりません。
+EFIではなく**BIOSサービスを介したGPTベースのブート**に対応するオペレーティングシステムでは、最初のセクターを**bootloader**コードの第1段階の格納に引き続き使用する場合があります。ただし、**GPT** **partitions**を認識できるように**変更**されます。MBR内のbootloaderは、セクターサイズが512バイトだと仮定してはなりません。
 
 **Partition table header (LBA 1)**
 
@@ -128,11 +128,11 @@ EFIではなく**BIOS**サービスを介した**GPTベースのブート**に�
 
 ### 確認
 
-[**ArsenalImageMounter**](https://arsenalrecon.com/downloads/)でforensics imageをマウントした後、Windowsツールの[**Active Disk Editor**](https://www.disk-editor.org/index.html)**を使って**最初のセクターを確認できます。次の画像では、**sector 0**で**MBR**が検出され、解析されています。
+[**ArsenalImageMounter**](https://arsenalrecon.com/downloads/)でforensics imageをマウントした後、Windowsツールの[**Active Disk Editor**](https://www.disk-editor.org/index.html)を使って最初のセクターを確認できます。次の画像では、**sector 0**で**MBR**が検出され、解析されています。
 
 ![GPT (GUID Partition Table) - 確認: ArsenalImageMounterでforensics imageをマウントした後、WindowsツールのActive Disk Editorを使って最初のセクターを確認できます。次の画像では...](<../../../images/image (354).png>)
 
-GPTの場合、**LBA 1**のプライマリヘッダーにある_EFI PART_シグネチャを探してください。LBA 0には引き続きprotective MBRが格納されています。<sup>[[4]](#references)</sup>
+GPTの場合、**LBA 1**のプライマリヘッダーにある _EFI PART_ シグネチャを探してください。LBA 0には引き続きprotective MBRが格納されています。<sup>[[4]](#references)</sup>
 
 ### 一覧にないパーティション外のデータを見つける
 
@@ -231,8 +231,8 @@ file-data-carving-recovery-tools.md
 
 ### 安全な削除
 
-もちろん、ファイルやそのログの一部を**「安全に」削除する**方法もあります。たとえば、ファイルの内容をジャンクデータで何度も**上書き**し、その後、ファイルに関する**$MFT**および**$LOGFILE**内の**ログ**を**削除**し、**Volume Shadow Copies**を**削除**できます。<sup>[[3]](#references)</sup>\
-この操作を行っても、ファイルの存在が記録されたままの場所がほかにあることに気づくかもしれません。そのとおりであり、それらを見つけることもフォレンジック専門家の仕事の一部です。
+もちろん、ファイルやそのログの一部を **「安全に」削除する** 方法もあります。たとえば、ファイルの内容をジャンクデータで何度も **上書き** し、その後、ファイルに関する **$MFT** および **$LOGFILE** 内の **ログ** を **削除** し、 **Volume Shadow Copiesを削除** できます。<sup>[[3]](#references)</sup>\
+この操作を行っても、**ファイルの存在が記録されたままの場所がほかにある**ことに気づくかもしれません。そのとおりであり、それらを見つけることもフォレンジック専門家の仕事の一部です。
 
 
 
