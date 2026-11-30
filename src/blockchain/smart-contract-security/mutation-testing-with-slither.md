@@ -20,7 +20,7 @@ function verifyMinimumDeposit(uint256 deposit) public returns (bool) {
 }
 ```
 
-Testes unitários que verificam apenas um valor abaixo e outro acima do limite podem alcançar 100% de cobertura de linhas/ramificações sem testar o limite de igualdade (`==`). Uma refatoração para `deposit >= 2 ether` ainda passaria nesses testes, quebrando silenciosamente a lógica do protocolo.<sup>[[2]](#references)</sup>
+Testes unitários que verificam apenas um valor abaixo e outro acima do limite podem alcançar 100% de cobertura de linhas/ramificações sem testar o limite de igualdade (==). Uma refatoração para `deposit >= 2 ether` ainda passaria nesses testes, quebrando silenciosamente a lógica do protocolo.<sup>[[2]](#references)</sup>
 
 O mutation testing expõe essa lacuna ao mutar a condição e verificar se os testes falham.
 
