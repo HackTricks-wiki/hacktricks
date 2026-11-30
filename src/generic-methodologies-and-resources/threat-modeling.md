@@ -44,11 +44,11 @@ SpiderSuiteは、security professionals向けのcross-platform web crawlerで、
 
 1. URLを選択してCrawl
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="URL 入力欄が強調表示された SpiderSuite の画面"><figcaption></figcaption></figure>
 
 2. Graphを表示
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="検出されたページ間のリンクを示す SpiderSuite のグラフ"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragonは、diagramの作成、threatsの提案、mitigationsの記
 
 1. New Projectを作成
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="New Model メニュー項目が強調表示された Threat Dragon の画面"><figcaption></figcaption></figure>
 
 次のように表示される場合もあります。
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="プロジェクトの項目と Add Diagram ボタンを備えた新規脅威モデルのフォーム"><figcaption></figcaption></figure>
 
 2. New Projectを起動
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="新しい図のプレビューを表示した Threat Dragon プロジェクト"><figcaption></figcaption></figure>
 
 3. New Projectを保存
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="脅威モデルのファイルを保存するダイアログ"><figcaption></figcaption></figure>
 
 4. modelを作成
 
 SpiderSuite Crawlerなどのtoolsを使用してinspirationを得ることができます。basic modelは次のようになります。
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="訪問者、ファイアウォール、Web サーバー、データベースを信頼境界で区切ったデータフロー図"><figcaption></figcaption></figure>
 
 entitiesについて簡単に説明します。
 
@@ -90,21 +90,21 @@ entitiesについて簡単に説明します。
 
 まず、threatを追加するlayerを選択します。
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Threat Dragon の図でプロセスが選択され、Add Threat ボタンが強調表示された画面"><figcaption></figcaption></figure>
 
 次に、threatを作成できます。
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="選択したプロセスに対する New Threat フォーム"><figcaption></figcaption></figure>
 
 Actor ThreatsとProcess Threatsには違いがあることに注意してください。Actorにthreatを追加した場合、"Spoofing"と"Repudiation"のみを選択できます。一方、この例ではProcess entityにthreatを追加するため、threat creation boxには次のように表示されます。
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Type メニューに表示された STRIDE の脅威カテゴリ"><figcaption></figcaption></figure>
 
 6. 完了
 
 完成したmodelは次のようになります。これが、OWASP Threat Dragonでsimple threat modelを作成する方法です。
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Web サーバーの一つに印を付けた完成済みのデータフロー図"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
