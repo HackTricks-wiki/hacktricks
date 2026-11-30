@@ -109,7 +109,7 @@ Burada dikkat çekenler:
 
 ## Runtime Varsayılanları
 
-| Runtime / platform | Varsayılan durum | Varsayılan davranış | Sık görülen manuel zayıflatmalar |
+| Çalışma zamanı / platform | Varsayılan durum | Varsayılan davranış | Sık görülen manuel zayıflatmalar |
 | --- | --- | --- | --- |
 | Docker Engine | Varsayılan olarak etkin | Docker, varsayılan bir maskelenmiş yol listesi tanımlar | host proc/sys mount'larını açığa çıkarma, `--privileged` |
 | Podman | Varsayılan olarak etkin | Podman, manuel olarak maskeleme kaldırılmadıkça varsayılan maskelenmiş yolları uygular | `--security-opt unmask=ALL`, belirli yolların maskesini kaldırma, `--privileged` |
