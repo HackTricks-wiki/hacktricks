@@ -62,7 +62,7 @@ docker inspect <image>
 ```bash
 docker history --no-trunc <image>
 ```
-你还可以使用以下命令从 **image** 生成 **dockerfile**：<sup>[[10]](#references)</sup>
+你还可以使用以下命令**从 image 生成 dockerfile**：<sup>[[10]](#references)</sup>
 ```bash
 alias dfimage="docker run -v /var/run/docker.sock:/var/run/docker.sock --rm alpine/dfimage"
 dfimage -sV=1.36 madhuakula/k8s-goat-hidden-in-layers
