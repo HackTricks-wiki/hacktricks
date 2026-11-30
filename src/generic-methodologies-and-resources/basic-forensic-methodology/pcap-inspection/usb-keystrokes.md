@@ -51,7 +51,7 @@ Arayüzü öğrendikten sonra, herhangi bir şeyi dışa aktarmadan önce filtre
 ### Wireshark iş akışı
 
 1. **Aygıtı yalıtın**: Klavyeden gelen interrupt IN trafiğini filtreleyin. Örneğin: `usb.transfer_type == 0x01 && usb.endpoint_address.direction == 1 && usb.device_address == 3`.
-2. **Yararlı sütunlar ekleyin**: Her çerçeveyi açmadan tuş vuruşlarını izlemek için `Leftover Capture Data` alanına (`usb.capdata) ve tercih ettiğiniz `usbhid.*` alanlarına (ör. `usbhid.boot_report.keyboard.keycode_1`) sağ tıklayın.<sup>[[11]](#references)</sup>
+2. **Yararlı sütunlar ekleyin**: Her çerçeveyi açmadan tuş vuruşlarını izlemek için `Leftover Capture Data` alanına (`usb.capdata`) ve tercih ettiğiniz `usbhid.*` alanlarına (ör. `usbhid.boot_report.keyboard.keycode_1`) sağ tıklayın.<sup>[[11]](#references)</sup>
 3. **Boş raporları gizleyin**: Boşta kalan çerçeveleri kaldırmak için `!(usb.capdata == 00:00:00:00:00:00:00:00)` uygulayın.
 4. **Sonraki işlemler için dışa aktarın**: Yeniden oluşturma işlemini daha sonra betikle gerçekleştirmek için `frame.number`, `usb.src`, `usb.capdata` ve `usbhid.boot_report.keyboard.modifier.left_shift` ile `usbhid.boot_report.keyboard.modifier.right_alt` gibi çözümlenmiş modifier alanlarını dahil ederek `File -> Export Packet Dissections -> As CSV` seçeneğini kullanın.<sup>[[10]](#references)[[11]](#references)</sup>
 
@@ -93,7 +93,7 @@ tshark -r usb.pcapng -Y 'usbhid.item.global.report_size' -T fields \
   -e frame.number -e usb.bus_id -e usb.device_address
 ```
 
-Her klavye Input raporu için `Report ID` (varsa), `Usage Page` (klavye tuşları için `0x07`), `Usage Minimum/Maximum`, `Report Size`, `Report Count` ve her `Input` öğesinin **Variable** mı yoksa **Array** mı olduğunu not edin. Tuş alanının bit ofsetini bulmak için önceki tüm Input alanlarını ve sabit dolgu bitlerini sayın; rapor alanlarının bayt hizalı olması gerekmez. Ardışık klavye usage değerlerine sahip tek bitlik bir Variable alanı, tuş durumu bitmap'idir: bu alanın 0. biti, tanımlanan ilk usage değerine; 1. biti ise sonrakine karşılık gelir. Array ise bit başına bir basılı tuş içermez; değerleri descriptor'daki usage aralığına göre çözümlenir. Bir Report ID tanımlanmışsa önce bu öneki taşıyan raporları seçin ve alan ofsetlerini hesaplarken bu baytı atlayın. Yalnızca yeni basışları belirlemek için basılı tutulan usage kümelerini aynı interface ve Report ID'ye ait ardışık raporlar arasında karşılaştırın.<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
+Her klavye Input raporu için `Report ID` (varsa), `Usage Page` (klavye tuşları için `0x07`), `Usage Minimum/Maximum`, `Report Size`, `Report Count` ve her `Input` öğesinin **Variable** mı yoksa **Array** mı olduğunu not edin. Tuş alanının bit ofsetini bulmak için önceki tüm Input alanlarını ve sabit dolgu bitlerini sayın; rapor alanlarının bayt hizalı olması gerekmez. Ardışık klavye usage değerlerine sahip tek bitlik bir Variable alanı, tuş durumu bitmap'idir: bu alanın 0. biti, tanımlanan ilk usage değerine; 1. biti ise sonrakine karşılık gelir. Array ise bit başına bir basılı tuş içermez; değerleri descriptor'daki usage aralığına göre çözümlenir. Bir Report ID tanımlanmışsa önce bu öneki taşıyan raporları seçin ve alan ofsetlerini hesaplarken bu baytı atlayın. Yalnızca yeni basışları belirlemek için basılı tutulan usage kümelerini **aynı interface ve Report ID'ye** ait ardışık raporlar arasında karşılaştırın.<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
 
 ## Çözümlemeyi otomatikleştirme
 
