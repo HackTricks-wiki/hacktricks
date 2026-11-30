@@ -79,7 +79,7 @@ ECB (Electronic Code Book) verschlüsselt jeden Block unabhängig:
 - gleiche Klartextblöcke → gleiche Chiffratblöcke
 - dadurch wird die Struktur offengelegt und werden Cut-and-Paste-Angriffe ermöglicht
 
-![ECB mode decryption block diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![ECB mode decryption block diagram](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Erkennung: Muster bei Tokens/Cookies
 
