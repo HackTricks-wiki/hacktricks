@@ -44,11 +44,11 @@ SpiderSuite is 'n cross-platform web crawler vir security professionals wat atta
 
 1. Kies 'n URL en Crawl
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="SpiderSuite-venster met die URL-veld uitgelig"><figcaption></figcaption></figure>
 
 2. Bekyk Graph
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="SpiderSuite-grafiek wat skakels tussen gevonde bladsye wys"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon is 'n gratis, open-source, cross-platform threat-modeling-to
 
 1. Skep New Project
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon met die New Model-kieslysitem uitgelig"><figcaption></figcaption></figure>
 
 Soms kan dit so lyk:
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="Nuwe bedreigingsmodelvorm met projekvelde en die Add Diagram-knoppie"><figcaption></figcaption></figure>
 
 2. Launch New Project
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Threat Dragon-projek met ’n voorskou van die nuwe diagram"><figcaption></figcaption></figure>
 
 3. Save The New Project
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="Dialoog om die bedreigingsmodellêer te stoor"><figcaption></figcaption></figure>
 
 4. Skep jou model
 
 Jy kan tools soos SpiderSuite Crawler gebruik om jou inspirasie te gee; 'n basiese model sal ongeveer soos volg lyk
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="Datavloeidiagram met ’n besoeker, firewall, webbedieners en databasis oor vertrouensgrense heen"><figcaption></figcaption></figure>
 
 Net 'n bietjie verduideliking van die entiteite:
 
@@ -90,21 +90,21 @@ Net 'n bietjie verduideliking van die entiteite:
 
 Eers moet jy die layer kies waaraan jy 'n threat wil byvoeg
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Geselekteerde proses in Threat Dragon met die Add Threat-knoppie uitgelig"><figcaption></figcaption></figure>
 
 Nou kan jy die threat skep
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="New Threat-vorm vir die geselekteerde proses"><figcaption></figcaption></figure>
 
 Hou in gedagte dat daar 'n verskil tussen Actor Threats en Process Threats is. As jy 'n threat by 'n Actor voeg, sal jy slegs "Spoofing" en "Repudiation" kan kies. In ons voorbeeld voeg ons egter 'n threat by 'n Process-entiteit, dus sal ons dit in die threat creation box sien:
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="STRIDE-bedreigingskategorieë in die Type-kieslys"><figcaption></figcaption></figure>
 
 6. Klaar
 
 Jou voltooide model behoort nou ongeveer soos volg te lyk. Só maak jy 'n eenvoudige threat model met OWASP Threat Dragon.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Voltooide datavloeidiagram met een webbediener gemerk"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
