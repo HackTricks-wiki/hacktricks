@@ -2,15 +2,15 @@
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Overview
+## अवलोकन
 
-The user namespace kernel को user और group IDs का अर्थ बदलने की अनुमति देता है, क्योंकि यह namespace के अंदर दिखाई देने वाले IDs को उसके बाहर के अलग-अलग IDs से map करता है। यह आधुनिक container protections में सबसे महत्वपूर्ण protections में से एक है, क्योंकि यह classic containers की सबसे बड़ी ऐतिहासिक समस्या को सीधे संबोधित करता है: **container के अंदर का root, host के root के असहज रूप से बहुत करीब हुआ करता था**।
+The user namespace kernel को user और group IDs का अर्थ बदलने की अनुमति देता है, क्योंकि यह namespace के अंदर दिखाई देने वाले IDs को उसके बाहर के अलग-अलग IDs से map करता है। यह आधुनिक container protections में सबसे महत्वपूर्ण protections में से एक है, क्योंकि यह classic containers की सबसे बड़ी ऐतिहासिक समस्या को सीधे संबोधित करता है: **container के अंदर का root, host के root के असहज रूप से बहुत करीब हुआ करता था**। <sup>[[1]](#references)</sup>
 
 User namespaces के साथ, कोई process container के अंदर UID 0 के रूप में चल सकता है और फिर भी host पर किसी unprivileged UID range से संबंधित हो सकता है। इसका अर्थ है कि process कई in-container tasks के लिए root की तरह व्यवहार कर सकता है, जबकि host के दृष्टिकोण से वह बहुत कम शक्तिशाली होता है। इससे container security की हर समस्या हल नहीं होती, लेकिन container compromise के परिणामों में महत्वपूर्ण बदलाव आता है।
 
 ## Operation
 
-एक user namespace में `/proc/self/uid_map` और `/proc/self/gid_map` जैसी mapping files होती हैं, जो बताती हैं कि namespace IDs parent IDs में कैसे translate होते हैं। यदि namespace के अंदर का root किसी unprivileged host UID से map होता है, तो जिन operations के लिए वास्तविक host root की आवश्यकता होती, उनका प्रभाव समान नहीं रहता। यही कारण है कि user namespaces **rootless containers** के लिए केंद्रीय हैं और पुराने rootful container defaults तथा अधिक आधुनिक least-privilege designs के बीच सबसे बड़े अंतरों में से एक हैं।
+एक user namespace में `/proc/self/uid_map` और `/proc/self/gid_map` जैसी mapping files होती हैं, जो बताती हैं कि namespace IDs parent IDs में कैसे translate होते हैं। यदि namespace के अंदर का root किसी unprivileged host UID से map होता है, तो जिन operations के लिए वास्तविक host root की आवश्यकता होती, उनका प्रभाव समान नहीं रहता। यही कारण है कि user namespaces **rootless containers** के लिए केंद्रीय हैं और पुराने rootful container defaults तथा अधिक आधुनिक least-privilege designs के बीच सबसे बड़े अंतरों में से एक हैं। <sup>[[1]](#references)</sup>
 
 बात सूक्ष्म लेकिन अत्यंत महत्वपूर्ण है: container के अंदर का root समाप्त नहीं होता, बल्कि **translate** होता है। Process स्थानीय रूप से root-जैसे environment का अनुभव करता रहता है, लेकिन host को इसे full root की तरह नहीं मानना चाहिए।
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## Runtime का उपयोग
 
-Rootless Podman user namespaces को first-class security mechanism के रूप में उपयोग किए जाने का सबसे स्पष्ट उदाहरण है। Rootless Docker भी इन पर निर्भर करता है। Docker का userns-remap support rootful daemon deployments में भी safety को बेहतर बनाता है, हालांकि ऐतिहासिक रूप से कई deployments ने compatibility कारणों से इसे disabled रखा। Kubernetes में user namespaces के लिए support बेहतर हुआ है, लेकिन adoption और defaults runtime, distro और cluster policy के अनुसार अलग-अलग होते हैं। Incus/LXC systems भी UID/GID shifting और idmapping ideas पर काफी निर्भर करते हैं।
+Rootless Podman user namespaces को first-class security mechanism के रूप में उपयोग किए जाने का सबसे स्पष्ट उदाहरण है। Rootless Docker भी इन पर निर्भर करता है। Docker का `userns-remap` support rootful daemon deployments में भी safety को बेहतर बनाता है, हालांकि ऐतिहासिक रूप से कई deployments ने compatibility कारणों से इसे disabled रखा। Kubernetes में user namespaces के लिए support बेहतर हुआ है, लेकिन adoption और defaults runtime, distro और cluster policy के अनुसार अलग-अलग होते हैं। Incus/LXC systems भी UID/GID shifting और idmapping ideas पर काफी निर्भर करते हैं। समर्थित Kubernetes क्लस्टरों में कोई Pod `hostUsers: false` सेट करके उपयोगकर्ता नेमस्पेस का उपयोग कर सकता है। <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 सामान्य trend स्पष्ट है: जो environments user namespaces का गंभीरता से उपयोग करते हैं, वे आमतौर पर इस प्रश्न का बेहतर उत्तर देते हैं कि "container root का वास्तव में क्या अर्थ है?" उन environments की तुलना में जो इनका उपयोग नहीं करते।
 
@@ -114,5 +114,12 @@ cat /proc/self/setgroups 2>/dev/null   # GID-mapping restrictions for unprivileg
 - Mapping files, केवल `id` से अधिक महत्वपूर्ण हैं, क्योंकि `id` केवल namespace-local identity दिखाता है।
 
 यदि workload UID 0 के रूप में चलता है और mapping दिखाती है कि यह host root के निकट correspond करता है, तो आपको container के बाकी privileges की व्याख्या कहीं अधिक सख्ती से करनी चाहिए।
+
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
+
+- [1] [Linux मैनुअल – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – उपयोगकर्ता नेमस्पेस से कंटेनर को अलग करना](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – उपयोगकर्ता नेमस्पेस](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – सुरक्षा और बिना विशेषाधिकार वाले कंटेनर](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
