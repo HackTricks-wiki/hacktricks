@@ -115,7 +115,7 @@ SIP bypass + SSV yazma yetkisiyle saldırgan şunları yapabilir:
 
 **DataVault**, hassas dosya ve dizinler için entitlement gerektiren bir dosya sistemi korumasıdır. BSD flag'i `UF_DATAVAULT` (`0x00000080`), bir nesnenin hem okunması hem de yazılması için entitlement gerektiğini belirtir; normal DAC'ten farklı olarak, koruma etkin durumdayken yalnızca **root** olmak veya Full Disk Access edinmek bu denetimi karşılamaz.<sup>[[4]](#references)[[13]](#references)</sup>
 
-“DataVault”ı korumalı her veritabanının eş anlamlısı olarak kullanmayın. TCC veritabanları TCC/FDA ve SIP'e özgü politikalarla yönetilir (bkz. [macOS TCC](macos-tcc/README.md)); keychain öğelerine erişim de Keychain ACL'lerine ve kriptografik korumaya bağlıdır (bkz. [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Gerçek DataVault örnekleri genellikle Screen Time deposu gibi `/private/var/folders/.../0/` altındaki servislere ait depolarda görülür; üst dizin için `stat` çalıştırılabildiğinde BSD dosya flag'lerinde bu flag `datavault` olarak görünür.
+“DataVault”ı korumalı her veritabanının eş anlamlısı olarak kullanmayın. TCC veritabanları TCC/FDA ve SIP'e özgü politikalarla yönetilir (bkz. [macOS TCC](macos-tcc/README.md)); keychain öğelerine erişim de Keychain ACL'lerine ve kriptografik korumaya bağlıdır (bkz. [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Gerçek DataVault örnekleri genellikle Screen Time deposu gibi `/private/var/folders/.../0/` altındaki servislere ait depolarda görülür; üst dizin için stat çalıştırılabildiğinde BSD dosya flag'lerinde bu flag `datavault` olarak görünür.
 
 ### DataVault Denetleyici Entitlement'ları
 
