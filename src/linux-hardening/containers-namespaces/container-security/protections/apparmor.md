@@ -114,12 +114,12 @@ Isso é especialmente útil durante a revisão no host, pois faz a ponte entre �
 Quando puder ler um profile, não se limite a linhas simples de `deny`. Vários tipos de regra alteram significativamente a eficácia do AppArmor contra uma tentativa de container escape:<sup>[[2]](#references)</sup>
 
 - `ux` / `Ux`: executa o binário de destino sem confinamento. Se um auxiliar, shell ou interpretador acessível for permitido sob `ux`, geralmente essa é a primeira coisa a testar.
-- `px` / `Px` e `cx` / `Cx`: realizam transições de profile no `exec`. Não são automaticamente ruins, mas merecem auditoria, pois uma transição pode levar a um profile muito mais permissivo que o atual.
-- `change_profile`: permite que uma tarefa mude para outro profile carregado, imediatamente ou no próximo `exec`. Se o profile de destino for mais fraco, isso pode se tornar a saída de escape prevista de um domínio restritivo.
+- `px` / `Px` e `cx` / `Cx`: realizam transições de profile no exec. Não são automaticamente ruins, mas merecem auditoria, pois uma transição pode levar a um profile muito mais permissivo que o atual.
+- `change_profile`: permite que uma tarefa mude para outro profile carregado, imediatamente ou no próximo exec. Se o profile de destino for mais fraco, isso pode se tornar a saída de escape prevista de um domínio restritivo.
 - `flags=(complain)`, `flags=(unconfined)` ou o mais recente `flags=(prompt)`: esses valores devem alterar o grau de confiança que você deposita no profile. `complain` registra as negações em vez de aplicá-las, `unconfined` remove o limite, e `prompt` depende de um fluxo de decisão no userspace em vez de uma negação aplicada exclusivamente pelo kernel.
 - `userns` ou `userns create,`: políticas mais recentes do AppArmor podem mediar a criação de user namespaces. Se um profile de container permitir isso explicitamente, user namespaces aninhados continuam possíveis mesmo quando a plataforma usa AppArmor como parte da estratégia de hardening.
 
-Comando `grep` útil no host:
+Comando grep útil no host:
 
 ```bash
 grep -REn '(^|[[:space:]])(ux|Ux|px|Px|cx|Cx|pix|Pix|cix|Cix|pux|PUx|cux|CUx|change_profile|userns)\b|flags=\(.*(complain|unconfined|prompt).*\)' /etc/apparmor.d 2>/dev/null
