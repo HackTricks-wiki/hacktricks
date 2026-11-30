@@ -29,7 +29,7 @@ Firefox przechowuje dane użytkownika w profilach znajdujących się w określon
 - **MacOS**: `/Users/$USER/Library/Application Support/Firefox/Profiles/`
 - **Windows**: `%userprofile%\AppData\Roaming\Mozilla\Firefox\Profiles\`
 
-Plik `profiles.ini` w tych katalogach zawiera listę profili użytkownika. Dane każdego profilu są przechowywane w folderze o nazwie określonej przez zmienną `Path` w pliku `profiles.ini`, który znajduje się w tym samym katalogu. Jeśli folder profilu nie istnieje, mógł zostać usunięty.
+Plik `profiles.ini` w tych katalogach zawiera listę profili użytkownika. Dane każdego profilu są przechowywane w folderze o nazwie określonej przez zmienną `Path` w pliku `profiles.ini`. Folder profilu znajduje się w tym samym katalogu co plik `profiles.ini`. Jeśli folder profilu nie istnieje, mógł zostać usunięty.
 
 W każdym folderze profilu znajduje się kilka ważnych plików:<sup>[[1]](#references)</sup>
 
