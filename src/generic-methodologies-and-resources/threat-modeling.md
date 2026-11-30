@@ -44,11 +44,11 @@ SpiderSuite — це кросплатформний web crawler для фахі�
 
 1. Виберіть URL і запустіть Crawl
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="Вікно SpiderSuite з виділеним полем URL"><figcaption></figcaption></figure>
 
 2. Перегляньте Graph
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="Граф SpiderSuite зі зв’язками між знайденими сторінками"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon — це безкоштовний кросплатформн
 
 1. Створіть New Project
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon з виділеним пунктом меню New Model"><figcaption></figcaption></figure>
 
 Іноді це може виглядати так:
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="Форма нової моделі загроз із полями проєкту та кнопкою Add Diagram"><figcaption></figcaption></figure>
 
 2. Запустіть New Project
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Проєкт Threat Dragon із попереднім переглядом нової діаграми"><figcaption></figcaption></figure>
 
 3. Збережіть New Project
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="Діалог збереження файлу моделі загроз"><figcaption></figcaption></figure>
 
 4. Створіть свою модель
 
 Ви можете використовувати такі інструменти, як SpiderSuite Crawler, щоб отримати натхнення. Базова модель може виглядати приблизно так:
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="Діаграма потоків даних із відвідувачем, брандмауером, вебсерверами й базою даних, розділеними межами довіри"><figcaption></figcaption></figure>
 
 Коротко пояснимо сутності:
 
@@ -90,21 +90,21 @@ OWASP Threat Dragon — це безкоштовний кросплатформн
 
 Спочатку потрібно вибрати layer, до якого ви хочете додати threat
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Вибраний процес на діаграмі Threat Dragon із виділеною кнопкою Add Threat"><figcaption></figcaption></figure>
 
 Тепер можна створити threat
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="Форма New Threat для вибраного процесу"><figcaption></figcaption></figure>
 
 Пам’ятайте, що між Actor Threats і Process Threats є різниця. Якщо додати threat до Actor, можна буде вибрати лише "Spoofing" і "Repudiation". Однак у нашому прикладі ми додаємо threat до сутності Process, тому у вікні створення threat побачимо таке:
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Категорії загроз STRIDE у меню Type"><figcaption></figcaption></figure>
 
 6. Готово
 
 Тепер готова модель має виглядати приблизно так. Саме так можна створити просту модель загроз за допомогою OWASP Threat Dragon.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Завершена діаграма потоків даних із позначеним вебсервером"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
