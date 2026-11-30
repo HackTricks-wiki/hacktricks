@@ -6,7 +6,7 @@ Se hai un pcap contenente la comunicazione USB di una tastiera, come quello segu
 
 ![Tasti USB: se hai un pcap contenente la comunicazione USB di una tastiera, come quello seguente](<../../../images/image (962).png>)
 
-Per una tastiera che usa il protocollo boot HID, ogni report Interrupt IN ha un layout fisso di 8 byte: un byte per i modificatori, un byte riservato e sei byte per i keycode. L'host confronta i report successivi e associa i keycode agli usage HID per ricostruire gli eventi dei tasti.<sup>[[8]](#references)</sup>
+Per una tastiera che usa il **protocollo boot** HID, ogni report Interrupt IN ha un layout fisso di 8 byte: un byte per i modificatori, un byte riservato e sei byte per i keycode. L'host confronta i report successivi e associa i keycode agli usage HID per ricostruire gli eventi dei tasti.<sup>[[8]](#references)</sup>
 
 Per un'analisi preliminare generale delle acquisizioni, consulta [Ispezione dei pcap](./).
 
