@@ -217,7 +217,7 @@ find /run /var/run -maxdepth 3 \( -name 'buildkitd.sock' -o -name 'podman.sock' 
 
 ## Runtime のデフォルト設定
 
-| Runtime / platform | デフォルト状態 | デフォルトの動作 | よくある手動でのセキュリティ低下 |
+| ランタイム / プラットフォーム | デフォルト状態 | デフォルトの動作 | よくある手動でのセキュリティ低下 |
 | --- | --- | --- | --- |
 | Docker Engine | デフォルトではローカルの Unix socket | `dockerd` はローカル socket でリッスンし、通常 daemon は rootful で動作します | `/var/run/docker.sock` のマウント、`tcp://...:2375` の公開、`2376` での TLS の不備または未設定 |
 | Podman | デフォルトでは daemonless CLI | 通常のローカル利用では、常時稼働する特権 daemon は不要です。`podman system service` が有効な場合、API socket が公開されることがあります | `podman.sock` の公開、service の広範な公開、rootful API の使用 |
