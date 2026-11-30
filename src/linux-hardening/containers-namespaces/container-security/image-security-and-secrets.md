@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Overview
+## अवलोकन
 
-Container security workload launch होने से पहले ही शुरू हो जाती है। Image यह निर्धारित करती है कि कौन से binaries, interpreters, libraries, startup scripts और embedded configuration production तक पहुंचेंगे। यदि image backdoored, stale है, या उसमें secrets baked-in हैं, तो इसके बाद होने वाली runtime hardening पहले से ही एक compromised artifact पर काम कर रही होती है।
+Container security workload launch होने से पहले ही शुरू हो जाती है। Image यह निर्धारित करती है कि कौन से binaries, interpreters, libraries, startup scripts और embedded configuration production तक पहुंचेंगे। यदि image backdoored, stale है, या उसमें secrets baked-in हैं, तो इसके बाद होने वाली runtime hardening पहले से ही एक compromised artifact पर काम कर रही होती है। <sup>[[1]](#references)</sup>
 
 इसीलिए image provenance, vulnerability scanning, signature verification और secret handling को namespaces और seccomp के साथ एक ही चर्चा में शामिल किया जाना चाहिए। ये lifecycle के अलग phase की सुरक्षा करते हैं, लेकिन यहां होने वाली failures अक्सर उस attack surface को निर्धारित करती हैं जिसे runtime को बाद में contain करना पड़ता है।
 
@@ -12,7 +12,7 @@ Container security workload launch होने से पहले ही श�
 
 Images public registries जैसे Docker Hub से या किसी organization द्वारा संचालित private registries से आ सकती हैं। Security का सवाल केवल यह नहीं है कि image कहां रहती है, बल्कि यह है कि क्या team उसकी provenance और integrity स्थापित कर सकती है। Public sources से unsigned या poorly tracked images pull करने से malicious या tampered content के production में पहुंचने का risk बढ़ जाता है। Internally hosted registries को भी स्पष्ट ownership, review और trust policy की आवश्यकता होती है।
 
-Docker Content Trust ने ऐतिहासिक रूप से signed images अनिवार्य करने के लिए Notary और TUF concepts का उपयोग किया। Exact ecosystem विकसित हो चुका है, लेकिन स्थायी lesson अभी भी उपयोगी है: image identity और integrity को assumed होने के बजाय verifiable होना चाहिए।
+Docker Content Trust ने ऐतिहासिक रूप से signed images अनिवार्य करने के लिए Notary और TUF concepts का उपयोग किया। Exact ecosystem विकसित हो चुका है, लेकिन स्थायी lesson अभी भी उपयोगी है: image identity और integrity को assumed होने के बजाय verifiable होना चाहिए। <sup>[[2]](#references)</sup>
 
 Example historical Docker Content Trust workflow:
 ```bash
@@ -24,7 +24,7 @@ tar -zcvf private_keys_backup.tar.gz ~/.docker/trust/private
 
 ## Vulnerability Scanning
 
-Image scanning दो अलग-अलग questions का उत्तर देने में मदद करती है। पहला, क्या image में known vulnerable packages या libraries हैं? दूसरा, क्या image में unnecessary software मौजूद है, जो attack surface को बढ़ाता है? Debugging tools, shells, interpreters और stale packages से भरी image को exploit करना आसान होता है और उसके बारे में सही निष्कर्ष निकालना कठिन होता है।
+Image scanning दो अलग-अलग questions का उत्तर देने में मदद करती है। पहला, क्या image में known vulnerable packages या libraries हैं? दूसरा, क्या image में unnecessary software मौजूद है, जो attack surface को बढ़ाता है? Debugging tools, shells, interpreters और stale packages से भरी image को exploit करना आसान होता है और उसके बारे में सही निष्कर्ष निकालना कठिन होता है। <sup>[[3]](#references)</sup>
 
 आम तौर पर इस्तेमाल किए जाने वाले scanners के examples में शामिल हैं:
 ```bash
@@ -37,7 +37,7 @@ clair-scanner -w example-alpine.yaml --ip YOUR_LOCAL_IP alpine:3.5
 
 ## Build-Time Secrets
 
-Container build pipelines की सबसे पुरानी गलतियों में से एक है secrets को सीधे image में embed करना या उन्हें ऐसे environment variables के माध्यम से pass करना, जो बाद में `docker inspect`, build logs या recovered layers के जरिए दिखाई दे सकते हैं। Build-time secrets को image filesystem में copy करने के बजाय build के दौरान ephemeral रूप से mount किया जाना चाहिए।
+Container build pipelines की सबसे पुरानी गलतियों में से एक है secrets को सीधे image में embed करना या उन्हें ऐसे environment variables के माध्यम से pass करना, जो बाद में `docker inspect`, build logs या recovered layers के जरिए दिखाई दे सकते हैं। Build-time secrets को image filesystem में copy करने के बजाय build के दौरान ephemeral रूप से mount किया जाना चाहिए। <sup>[[4]](#references)</sup>
 
 BuildKit ने dedicated build-time secret handling की अनुमति देकर इस model को बेहतर बनाया। किसी secret को layer में लिखने के बजाय, build step उसे transient रूप से consume कर सकता है:
 ```bash
@@ -48,20 +48,20 @@ docker build --secret id=my_key,src=path/to/my_secret_file .
 
 ## Runtime Secrets
 
-चल रहे workload के लिए आवश्यक secrets को भी, जब संभव हो, plain environment variables जैसे ad hoc patterns से बचाना चाहिए। Volumes, dedicated secret-management integrations, Docker secrets और Kubernetes Secrets सामान्य mechanisms हैं। इनमें से कोई भी सभी risks को समाप्त नहीं करता, खासकर तब जब attacker के पास workload में पहले से code execution हो, लेकिन फिर भी ये credentials को image में स्थायी रूप से store करने या inspection tooling के माध्यम से उन्हें लापरवाही से expose करने से बेहतर हैं।
+चल रहे workload के लिए आवश्यक secrets को भी, जब संभव हो, plain environment variables जैसे ad hoc patterns से बचाना चाहिए। Volumes, dedicated secret-management integrations, Docker secrets और Kubernetes Secrets सामान्य mechanisms हैं। इनमें से कोई भी सभी risks को समाप्त नहीं करता, खासकर तब जब attacker के पास workload में पहले से code execution हो, लेकिन फिर भी ये credentials को image में स्थायी रूप से store करने या inspection tooling के माध्यम से उन्हें लापरवाही से expose करने से बेहतर हैं। <sup>[[5]](#references)</sup>
 
 एक simple Docker Compose style secret declaration इस प्रकार दिखती है:
 ```yaml
 version: "3.7"
 services:
-my_service:
-image: centos:7
-entrypoint: "cat /run/secrets/my_secret"
+  my_service:
+    image: centos:7
+    entrypoint: "cat /run/secrets/my_secret"
+    secrets:
+      - my_secret
 secrets:
-- my_secret
-secrets:
-my_secret:
-file: ./my_secret_file.txt
+  my_secret:
+    file: ./my_secret_file.txt
 ```
 Kubernetes में Secret objects, projected volumes, service-account tokens और cloud workload identities एक अधिक व्यापक और शक्तिशाली मॉडल बनाते हैं, लेकिन ये host mounts, व्यापक RBAC या कमजोर Pod design के माध्यम से accidental exposure के अधिक अवसर भी पैदा करते हैं।
 
@@ -112,11 +112,19 @@ grep -RniE 'secret|token|apikey|password' /etc /app /srv /usr/src 2>/dev/null | 
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| रनटाइम / प्लैटफ़ॉर्म | डिफ़ॉल्ट स्थिति | डिफ़ॉल्ट व्यवहार | मैन्युअल सेटिंग से सुरक्षा कमज़ोर होने के आम तरीके |
 | --- | --- | --- | --- |
 | Docker / BuildKit | Secure build-time secret mounts को support करता है, लेकिन automatically नहीं | `build` के दौरान Secrets को ephemerally mount किया जा सकता है; image signing और scanning के लिए explicit workflow choices आवश्यक हैं | Secrets को image में copy करना, `ARG` या `ENV` के माध्यम से Secrets पास करना, provenance checks को disable करना |
 | Podman / Buildah | OCI-native builds और secret-aware workflows को support करता है | Strong build workflows उपलब्ध हैं, लेकिन operators को अभी भी उन्हें जानबूझकर चुनना पड़ता है | Containerfiles में Secrets embed करना, broad build contexts, builds के दौरान permissive bind mounts |
 | Kubernetes | Native Secret objects और projected volumes | Runtime secret delivery first-class है, लेकिन exposure RBAC, pod design और host mounts पर निर्भर करता है | overbroad Secret mounts, service-account token misuse, kubelet-managed volumes तक `hostPath` access |
 | Registries | जब तक enforce न किया जाए, integrity optional होती है | Public और private registries दोनों policy, signing और admission decisions पर निर्भर करते हैं | unsigned images को freely pull करना, weak admission control, poor key management |
+
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
+
+- [1] [OCI इमेज फ़ॉर्मैट की विशिष्टता](https://github.com/opencontainers/image-spec/blob/main/spec.md)
+- [2] [Docker दस्तावेज़ – Docker में सामग्री की विश्वसनीयता](https://docs.docker.com/engine/security/trust/)
+- [3] [Docker दस्तावेज़ – Docker Scout](https://docs.docker.com/scout/)
+- [4] [Docker दस्तावेज़ – बिल्ड के दौरान सीक्रेट](https://docs.docker.com/build/building/secrets/)
+- [5] [Kubernetes दस्तावेज़ – Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 {{#include ../../../banners/hacktricks-training.md}}
