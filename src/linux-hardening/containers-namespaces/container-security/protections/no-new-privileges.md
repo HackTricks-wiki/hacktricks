@@ -123,7 +123,7 @@ Wat is hier interessant:
 
 ## Runtime-verstekinstellings
 
-| Runtime / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
+| Uitvoeringsomgewing / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
 | --- | --- | --- | --- |
 | Docker Engine | Nie by verstek geaktiveer nie | Word eksplisiet geaktiveer met `--security-opt no-new-privileges=true`; ’n daemon-wye verstekinstelling bestaan ook via `dockerd --no-new-privileges` | weglating van die vlag, `--privileged` |
 | Podman | Nie by verstek geaktiveer nie | Word eksplisiet geaktiveer met `--security-opt no-new-privileges` of ’n ekwivalente security-konfigurasie | weglating van die opsie, `--privileged` |
