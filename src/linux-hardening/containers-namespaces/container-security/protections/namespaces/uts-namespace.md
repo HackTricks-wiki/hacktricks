@@ -4,7 +4,7 @@
 
 ## Visão geral
 
-O namespace UTS isola o **hostname** e o **nome de domínio NIS** vistos pelo processo. À primeira vista, isso pode parecer trivial em comparação com os namespaces mount, PID ou user, mas ele faz parte do que permite que um container pareça ser seu próprio host. Dentro do namespace, o workload pode ver e, às vezes, alterar um hostname local a esse namespace, em vez de global à máquina.
+O namespace UTS isola o **hostname** e o **nome de domínio NIS** vistos pelo processo. À primeira vista, isso pode parecer trivial em comparação com os namespaces mount, PID ou user, mas ele faz parte do que permite que um container pareça ser seu próprio host. Dentro do namespace, o workload pode ver e, às vezes, alterar um hostname local a esse namespace, em vez de global à máquina. <sup>[[1]](#references)</sup>
 
 Por si só, isso geralmente não é o elemento central de um breakout. No entanto, quando o host UTS namespace é compartilhado, um processo com privilégios suficientes pode influenciar configurações relacionadas à identidade do host, o que pode ser relevante operacionalmente e, ocasionalmente, do ponto de vista de segurança.
 
@@ -21,7 +21,7 @@ A alteração do hostname permanece local a esse namespace e não altera o hostn
 
 ## Uso em Runtime
 
-Containers normais recebem um namespace UTS isolado. Docker e Podman podem ingressar no namespace UTS do host por meio de `--uts=host`, e padrões semelhantes de compartilhamento do host podem aparecer em outros runtimes e sistemas de orquestração. Na maior parte do tempo, porém, o isolamento UTS privado faz simplesmente parte da configuração normal do container e exige pouca atenção do operador.
+Containers normais recebem um namespace UTS isolado. Docker e Podman podem ingressar no namespace UTS do host por meio de `--uts=host`, e padrões semelhantes de compartilhamento do host podem aparecer em outros runtimes e sistemas de orquestração. Na maior parte do tempo, porém, o isolamento UTS privado faz simplesmente parte da configuração normal do container e exige pouca atenção do operador. <sup>[[2]](#references)</sup>
 
 ## Impacto na Segurança
 
@@ -69,5 +69,10 @@ O que é interessante aqui:
 - Essa geralmente é uma descoberta de prioridade menor do que problemas relacionados aos namespaces de PID, mount ou user, mas ainda confirma o nível real de isolamento do processo.
 
 Na maioria dos ambientes, o namespace UTS deve ser visto principalmente como uma camada de isolamento auxiliar. Raramente ele será a primeira coisa investigada em um breakout, mas ainda faz parte da consistência e da segurança geral da visão do container.
+
+## <span class="translation-source-anchor" id="references"></span>Referências
+
+- [1] [Manual do Linux – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Namespaces de containers Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
