@@ -76,7 +76,9 @@ Die GUID Partition Table (GPT) speichert für jede Partition eine eindeutige GUI
 
 - GPT gewährleistet Abwärtskompatibilität mithilfe eines Schutz-MBR. Diese Funktion befindet sich im MBR-Bereich für ältere Systeme, soll aber verhindern, dass ältere MBR-basierte Dienstprogramme GPT-Festplatten versehentlich überschreiben, und so die Datenintegrität auf GPT-formatierten Festplatten schützen.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![GPT-Datenträgerlayout mit schützendem MBR, primärer Partitionstabelle und Sicherungstabelle am Ende des Datenträgers](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Hybrid-MBR (LBA 0 + GPT)**
 
