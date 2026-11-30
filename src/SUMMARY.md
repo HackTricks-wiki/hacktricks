@@ -524,6 +524,7 @@
 - [Kiểm thử xâm nhập iOS](mobile-pentesting/ios-pentesting/README.md)
   - [Tiêm đầu vào từ xa qua Air Keyboard](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [Tiện ích mở rộng ứng dụng iOS](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [App Intents và Phím tắt trên iOS](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [Kiến thức cơ bản về iOS](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [Các thao tác kiểm thử cơ bản trên iOS](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [Cấu hình Burp Suite trên iOS](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
