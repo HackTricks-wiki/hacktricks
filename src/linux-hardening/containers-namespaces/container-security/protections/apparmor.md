@@ -46,7 +46,7 @@ En Kubernetes, específicamente, la API moderna es `securityContext.appArmorProf
 
 Un detalle operativo sutil, pero útil, es que establecer explícitamente `appArmorProfile.type: RuntimeDefault` es más estricto que simplemente omitir el campo. Si el campo se establece explícitamente y el nodo no admite AppArmor, la admisión debería fallar. Si se omite el campo, la carga de trabajo aún puede ejecutarse en un nodo sin AppArmor, pero no recibirá esa capa adicional de confinamiento. Desde el punto de vista de un atacante, es una buena razón para comprobar tanto el manifiesto como el estado real del nodo.<sup>[[1]](#references)</sup>
 
-En los hosts compatibles con AppArmor y Docker, el perfil predeterminado más conocido es `docker-default`. Ese perfil se genera a partir de la plantilla AppArmor de Moby y es importante porque explica por qué algunos PoCs basados en capacidades siguen fallando en un contenedor predeterminado. En términos generales, `docker-default` permite las conexiones de red habituales, deniega escrituras en gran parte de `/proc`, deniega el acceso a partes sensibles de `/sys`, bloquea las operaciones de montaje y restringe `ptrace` para que no sea un mecanismo general de sondeo del host. Entender esta base ayuda a distinguir entre «el contenedor tiene `CAP_SYS_ADMIN`» y «el contenedor puede realmente usar esa capacidad contra las interfaces del kernel que me interesan».
+En los hosts compatibles con AppArmor y Docker, el perfil predeterminado más conocido es `docker-default`. Ese perfil se genera a partir de la plantilla AppArmor de Moby y es importante porque explica por qué algunos PoCs basados en capacidades siguen fallando en un contenedor predeterminado. En términos generales, `docker-default` permite las conexiones de red habituales, deniega escrituras en gran parte de `/proc`, deniega el acceso a partes sensibles de `/sys`, bloquea las operaciones de montaje y restringe ptrace para que no sea un mecanismo general de sondeo del host. Entender esta base ayuda a distinguir entre «el contenedor tiene `CAP_SYS_ADMIN`» y «el contenedor puede realmente usar esa capacidad contra las interfaces del kernel que me interesan».
 
 ## Administración de perfiles
 
@@ -119,7 +119,7 @@ Cuando puedas leer un perfil, no te limites a las líneas `deny`. Varios tipos d
 - `flags=(complain)`, `flags=(unconfined)` o el `flags=(prompt)` más reciente: estos valores deberían influir en el nivel de confianza que deposites en el perfil. `complain` registra las denegaciones en lugar de hacerlas cumplir, `unconfined` elimina el límite y `prompt` depende de una decisión de userspace, en lugar de una denegación aplicada únicamente por el kernel.
 - `userns` o `userns create,`: las políticas más recientes de AppArmor pueden controlar la creación de user namespaces. Si el perfil del contenedor lo permite explícitamente, los user namespaces anidados siguen siendo posibles, incluso cuando la plataforma usa AppArmor como parte de su estrategia de hardening.
 
-Comando `grep` útil desde el host:
+Comando grep útil desde el host:
 
 ```bash
 grep -REn '(^|[[:space:]])(ux|Ux|px|Px|cx|Cx|pix|Pix|cix|Cix|pux|PUx|cux|CUx|change_profile|userns)\b|flags=\(.*(complain|unconfined|prompt).*\)' /etc/apparmor.d 2>/dev/null
