@@ -15,7 +15,7 @@ Prilikom pristupa datoteci, sistem proverava bezbednosni deskriptor objekta u od
 
 Kada nadređeni direktorijum daje Full Control, ali podređena datoteka zabranjuje čitanje, zasebno proverite efektivni DACL, vlasnika i nasleđivanje **podređene datoteke**. Za izmenu DACL-a te datoteke potreban je `WRITE_DAC` nad datotekom ili odgovarajuće pravo vlasnika; [Microsoft definiše `WRITE_DAC`](https://learn.microsoft.com/en-us/windows/win32/secauthz/standard-access-rights) i [dokumentuje implicitni pristup vlasnika](https://learn.microsoft.com/en-us/windows/win32/secauthz/owner-of-a-new-object). Dozvole nadređenog direktorijuma same po sebi ne znače da se podređena datoteka može čitati niti da se njen DACL može izmeniti.
 
-### **Key Components**
+### <span class="translation-source-anchor" id="key-components"></span>**Ključne komponente**
 
 - **DACL:** Sadrži ACE-ove koji korisnicima i grupama odobravaju ili uskraćuju dozvole za pristup objektu. To je, u suštini, glavni ACL koji određuje prava pristupa.
 - **SACL:** Koristi se za reviziju pristupa objektima; ACE-ovi određuju koje vrste pristupa se beleže u Security Event Log. Ovo može biti veoma korisno za otkrivanje neovlašćenih pokušaja pristupa ili rešavanje problema sa pristupom.<sup>[[1]](#references)</sup>
