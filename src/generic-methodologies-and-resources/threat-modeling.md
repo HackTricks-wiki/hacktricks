@@ -44,11 +44,11 @@ SpiderSuite는 security professionals를 위한 cross-platform web crawler로, a
 
 1. URL을 선택하고 Crawl 실행
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="URL 입력란이 강조 표시된 SpiderSuite 창"><figcaption></figcaption></figure>
 
 2. Graph 보기
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="찾아낸 페이지 사이의 링크를 보여 주는 SpiderSuite 그래프"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon은 diagrams를 그리고, threats를 제안하며, mitigatio
 
 1. New Project 생성
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="New Model 메뉴 항목이 강조 표시된 Threat Dragon 화면"><figcaption></figcaption></figure>
 
 다음과 같은 형태로 표시될 수도 있습니다.
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="프로젝트 입력란과 Add Diagram 버튼이 있는 새 위협 모델 양식"><figcaption></figcaption></figure>
 
 2. New Project 실행
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="새 다이어그램 미리 보기가 표시된 Threat Dragon 프로젝트"><figcaption></figcaption></figure>
 
 3. New Project 저장
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="위협 모델 파일을 저장하는 대화 상자"><figcaption></figcaption></figure>
 
 4. model 생성
 
 SpiderSuite Crawler와 같은 tools를 사용해 영감을 얻을 수 있으며, 기본 model은 다음과 같은 형태입니다.
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="방문자, 방화벽, 웹 서버, 데이터베이스가 신뢰 경계로 구분된 데이터 흐름도"><figcaption></figcaption></figure>
 
 entities에 대한 간단한 설명은 다음과 같습니다.
 
@@ -90,21 +90,21 @@ entities에 대한 간단한 설명은 다음과 같습니다.
 
 먼저 threat를 추가할 layer를 선택해야 합니다.
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Threat Dragon 다이어그램에서 프로세스가 선택되고 Add Threat 버튼이 강조 표시된 화면"><figcaption></figcaption></figure>
 
 이제 threat를 생성할 수 있습니다.
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="선택한 프로세스의 New Threat 양식"><figcaption></figcaption></figure>
 
 Actor Threats와 Process Threats 사이에는 차이가 있다는 점에 유의하세요. Actor에 threat를 추가하면 "Spoofing"과 "Repudiation"만 선택할 수 있습니다. 그러나 이 예제에서는 Process entity에 threat를 추가하므로 threat creation box에 다음과 같이 표시됩니다.
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Type 메뉴에 표시된 STRIDE 위협 범주"><figcaption></figcaption></figure>
 
 6. 완료
 
 이제 완성된 model은 다음과 같은 형태입니다. 이것이 OWASP Threat Dragon으로 간단한 threat model을 만드는 방법입니다.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="웹 서버 하나에 표시를 한 완성된 데이터 흐름도"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
