@@ -50,7 +50,7 @@ session required /lib/security/pam_unix_session.so
 
 - `include` 和 `substack` 会从其他文件引入规则，因此编辑 `sshd` 可能只影响 SSH，而编辑 `system-auth`、`common-auth` 或其他共享堆栈则会同时影响多个服务。<sup>[[1]](#references)[[13]](#references)</sup>
 - PAM 还支持方括号控制项，例如 `[success=1 default=ignore]`。攻击者可以滥用这些控制项，在自定义检查成功后**跳过一个或多个模块**，而不必明显地替换 `pam_unix.so`。<sup>[[1]](#references)</sup>
-- `module-path` 可以是**绝对路径**（`/usr/lib/security/pam_custom.so`），也可以相对于 PAM 默认模块目录。在现代 Linux 系统上，实际目录通常是 `/lib/security`、`/lib64/security`、`/usr/lib/security`，或类似 `/usr/lib/x86_64-linux-gnu/security` 的多架构路径。<sup>[[1]](#references)[[14]](#references)</sup>
+- `module-path` 可以是**绝对路径**（`/usr/lib/security/pam_custom.so`），也可以是 **相对路径**，以 PAM 默认模块目录为基准。在现代 Linux 系统上，实际目录通常是 `/lib/security`、`/lib64/security`、`/usr/lib/security`，或类似 `/usr/lib/x86_64-linux-gnu/security` 的多架构路径。<sup>[[1]](#references)[[14]](#references)</sup>
 
 操作要点：打补丁前，务必梳理**完整的服务调用关系**。例如，某些发行版上的 `sshd -> password-auth -> system-auth`，或其他发行版上的 `sshd -> system-remote-login -> system-login -> system-auth`，意味着同一行 implant 可能产生远超预期的影响范围。<sup>[[1]](#references)[[13]](#references)</sup>
 
