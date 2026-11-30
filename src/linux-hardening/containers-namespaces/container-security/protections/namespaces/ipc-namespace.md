@@ -4,13 +4,13 @@
 
 ## Przegląd
 
-Przestrzeń nazw IPC izoluje **obiekty IPC System V** oraz **kolejki komunikatów POSIX**. Obejmuje to segmenty pamięci współdzielonej, semafory i kolejki komunikatów, które w przeciwnym razie byłyby widoczne dla niezależnych procesów na hoście. W praktyce uniemożliwia to kontenerowi swobodne dołączanie do obiektów IPC należących do innych workloadów lub hosta.
+Przestrzeń nazw IPC izoluje **obiekty IPC System V** oraz **kolejki komunikatów POSIX**. Obejmuje to segmenty pamięci współdzielonej, semafory i kolejki komunikatów, które w przeciwnym razie byłyby widoczne dla niezależnych procesów na hoście. W praktyce uniemożliwia to kontenerowi swobodne dołączanie do obiektów IPC należących do innych workloadów lub hosta. <sup>[[1]](#references)</sup>
 
 W porównaniu z przestrzeniami nazw mount, PID lub user, przestrzeń nazw IPC jest często omawiana rzadziej, ale nie należy tego mylić z brakiem znaczenia. Pamięć współdzielona i powiązane mechanizmy IPC mogą zawierać bardzo przydatny stan. Jeśli przestrzeń nazw IPC hosta jest udostępniona, workload może uzyskać wgląd w obiekty koordynacji międzyprocesowej lub dane, które nigdy nie miały przekraczać granicy kontenera.
 
 ## Działanie
 
-Gdy runtime tworzy nową przestrzeń nazw IPC, proces otrzymuje własny, odizolowany zestaw identyfikatorów IPC. Oznacza to, że polecenia takie jak `ipcs` pokazują tylko obiekty dostępne w tej przestrzeni nazw. Jeśli kontener zamiast tego dołączy do przestrzeni nazw IPC hosta, obiekty te stają się częścią współdzielonego globalnego widoku.
+Gdy runtime tworzy nową przestrzeń nazw IPC, proces otrzymuje własny, odizolowany zestaw identyfikatorów IPC. Oznacza to, że polecenia takie jak `ipcs` pokazują tylko obiekty dostępne w tej przestrzeni nazw. Jeśli kontener zamiast tego dołączy do przestrzeni nazw IPC hosta, obiekty te stają się częścią współdzielonego globalnego widoku. Obiekty pamięci współdzielonej POSIX są dostępne przez `tmpfs` montowany zwykle pod `/dev/shm`. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Ma to szczególne znaczenie w środowiskach, w których aplikacje lub usługi intensywnie korzystają z pamięci współdzielonej. Nawet jeśli kontener nie może bezpośrednio wydostać się z niego wyłącznie przez IPC, przestrzeń nazw może leakować informacje lub umożliwiać ingerencję między procesami, która znacząco pomoże w późniejszym ataku.
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## Użycie w czasie działania
 
-Docker i Podman domyślnie izolują IPC. Kubernetes zazwyczaj przydziela Pod własną przestrzeń nazw IPC, współdzieloną przez kontenery w tym samym Podzie, ale domyślnie nie przez hosta. Współdzielenie IPC z hostem jest możliwe, ale należy je traktować jako istotne zmniejszenie izolacji, a nie jako drobną opcję runtime.
+Docker i Podman domyślnie izolują IPC. Kubernetes zazwyczaj przydziela Pod własną przestrzeń nazw IPC, współdzieloną przez kontenery w tym samym Podzie, ale domyślnie nie przez hosta. Współdzielenie IPC z hostem jest możliwe, ale należy je traktować jako istotne zmniejszenie izolacji, a nie jako drobną opcję runtime. W Kubernetes za tę opcję odpowiada pole `hostIPC`. <sup>[[3]](#references)</sup>
 
 ## Błędne konfiguracje
 
@@ -86,5 +86,11 @@ Co jest tutaj interesujące:
 - Szerokie zamontowanie `/dev/shm` nie jest automatycznie błędem, ale w niektórych środowiskach leaks nazwy plików, artefakty i tymczasowe sekrety.
 
 IPC rzadko otrzymuje tyle uwagi co większe typy namespace, ale w środowiskach, które intensywnie z niego korzystają, współdzielenie go z hostem jest zdecydowanie decyzją dotyczącą bezpieczeństwa.
+
+## <span class="translation-source-anchor" id="references"></span>Źródła
+
+- [1] [Podręcznik Linuksa – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Podręcznik Linuksa – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Dokumentacja API Kubernetes – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
