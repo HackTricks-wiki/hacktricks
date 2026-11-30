@@ -4,7 +4,7 @@
 
 ## Vue d’ensemble
 
-L’espace de noms temporel virtualise certains clocks de type monotonic au lieu de l’horloge murale de l’hôte. En pratique, cela signifie des offsets privés pour **`CLOCK_MONOTONIC`** et **`CLOCK_BOOTTIME`**, ainsi que pour les vues étroitement associées **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** et **`CLOCK_BOOTTIME_ALARM`**. Il ne virtualise pas **`CLOCK_REALTIME`** ; `date` et la logique d’expiration des certificats observent donc toujours l’horloge murale de l’hôte, sauf si un autre mécanisme intervient.<sup>[[1]](#references)</sup>
+L’espace de noms temporel virtualise certains clocks de type monotonic au lieu de l’horloge murale de l’hôte. En pratique, cela signifie des offsets privés pour **`CLOCK_MONOTONIC`** et **`CLOCK_BOOTTIME`**, ainsi que pour les vues étroitement associées **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** et **`CLOCK_BOOTTIME_ALARM`**. Il ne virtualise **pas** **`CLOCK_REALTIME`** ; `date` et la logique d’expiration des certificats observent donc toujours l’horloge murale de l’hôte, sauf si un autre mécanisme intervient.<sup>[[1]](#references)</sup>
 
 L’objectif principal est de permettre à un processus d’observer des offsets contrôlés du temps écoulé sans modifier la vue temporelle globale de l’hôte. Cela est utile pour les workflows de checkpoint/restore, les tests déterministes et les comportements avancés du runtime. Il ne s’agit généralement pas d’un contrôle d’isolation majeur, au même titre que les namespaces mount ou user, mais il contribue malgré tout à rendre l’environnement du processus plus autonome.
 
@@ -67,15 +67,15 @@ Ces flags constituent principalement une amélioration de l'ergonomie, mais ils 
 Les time namespaces sont plus récents et moins largement utilisés que les mount ou PID namespaces. OCI Runtime Specification v1.1 a ajouté une prise en charge explicite du namespace `time` et du champ `linux.timeOffsets`, et les runtimes modernes peuvent intégrer ces données au flux de bootstrap du kernel. Un fragment OCI minimal ressemble à ceci :
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Cela importe, car cela transforme le time namespacing, qui était une primitive de kernel de niche, en une fonctionnalité que les runtimes peuvent demander de manière portable. Cela explique également pourquoi les composants internes des runtimes ont besoin d'une étape explicite de synchronisation : l'offset doit être écrit dans `/proc/<pid>/timens_offsets` avant que le payload du container n'entre complètement dans le nouveau namespace.
