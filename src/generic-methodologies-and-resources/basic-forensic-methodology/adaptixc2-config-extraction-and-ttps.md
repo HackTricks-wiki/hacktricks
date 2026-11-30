@@ -236,7 +236,7 @@ def parse_current_http_cfg(plain: bytes) -> dict:
 Bei einem standardmäßigen DNS beacon lesen Sie dieselben sechs gemeinsamen `u32`-Felder und anschließend die längenpräfixierten Zeichenfolgen `domain`, `resolvers`, `doh_resolvers` und `qtype`. Lesen Sie `pkt_size`, `label_size`, `ttl`, `burst_enabled`, `burst_sleep`, `burst_jitter` und `dns_mode` als `u32`, dann die längenpräfixierte DoH-User-Agent-Zeichenfolge. `dns_mode` unterscheidet UDP, DoH und die beiden Fallback-Richtungen. Dies ist ein separates Layout: Leiten Sie DNS-Plaintext nicht durch den HTTP-Parser.<sup>[[12]](#references)[[13]](#references)</sup>
 
 Tipps:
-- Verwenden Sie bei der Automatisierung einen PE-Parser, um `.rdata` auszulesen, und wenden Sie dann ein Sliding Window an: Probieren Sie für jeden Offset o `size = u32(.rdata[o:o+4])`, `ct = .rdata[o+4:o+4+size]` und den nächsten 16 Bytes als möglichen Schlüssel aus; entschlüsseln Sie mit RC4 und prüfen Sie, ob sich Zeichenfolgenfelder als UTF-8 dekodieren lassen und die Längen plausibel sind.
+- Verwenden Sie bei der Automatisierung einen PE-Parser, um .rdata auszulesen, und wenden Sie dann ein Sliding Window an: Probieren Sie für jeden Offset o size = u32(.rdata[o:o+4]), ct = .rdata[o+4:o+4+size] und den nächsten 16 Bytes als möglichen Schlüssel aus; entschlüsseln Sie mit RC4 und prüfen Sie, ob sich Zeichenfolgenfelder als UTF-8 dekodieren lassen und die Längen plausibel sind.
 - Analysieren Sie SMB/TCP-Profile anhand derselben längenpräfixierten Konventionen.
 
 ## Benutzerdefinierte Listener-Profile: Nicht ausschließlich das klassische HTTP-Schema fest codieren
