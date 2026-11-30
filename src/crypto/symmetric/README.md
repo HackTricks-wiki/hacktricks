@@ -79,7 +79,7 @@ ECB (Electronic Code Book) her bloğu bağımsız olarak şifreler:
 - eşit plaintext blokları → eşit ciphertext blokları
 - bu, yapıyı açığa çıkarır ve cut-and-paste tarzı saldırıları mümkün kılar
 
-![ECB modu decrypt işleminin blok diyagramı](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![ECB modu decrypt işleminin blok diyagramı](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Tespit fikri: token/cookie kalıbı
 
