@@ -20,7 +20,7 @@ function verifyMinimumDeposit(uint256 deposit) public returns (bool) {
 }
 ```
 
-Yalnızca eşik değerinin altındaki ve üstündeki bir değeri kontrol eden birim testleri, eşitlik sınırını (`==`) doğrulamadan %100 satır/dal kapsamına ulaşabilir. `deposit >= 2 ether` şeklinde bir refactor da bu testleri geçer ve protokol mantığını sessizce bozar.<sup>[[2]](#references)</sup>
+Yalnızca eşik değerinin altındaki ve üstündeki bir değeri kontrol eden birim testleri, eşitlik sınırını (==) doğrulamadan %100 satır/dal kapsamına ulaşabilir. `deposit >= 2 ether` şeklinde bir refactor da bu testleri geçer ve protokol mantığını sessizce bozar.<sup>[[2]](#references)</sup>
 
 Mutation testing, koşulu mutate edip testlerin başarısız olduğunu doğrulayarak bu açığı ortaya çıkarır.
 
