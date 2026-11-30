@@ -72,7 +72,7 @@ Für alle gilt dasselbe Prinzip: Eine Capability, die technisch vergeben werden 
 
 Der offensichtlichste Fehler ist **`--cap-add=ALL`** in Docker-/Podman-ähnlichen CLIs, aber nicht der einzige. In der Praxis besteht ein häufigeres Problem darin, eine oder zwei extrem mächtige Capabilities, insbesondere `CAP_SYS_ADMIN`, zu vergeben, damit „die Anwendung funktioniert“, ohne zugleich die Auswirkungen auf Namespaces, seccomp und Mounts zu verstehen. Ein weiterer häufiger Fehler ist die Kombination zusätzlicher Capabilities mit gemeinsam genutzten Host-Namespaces. In Docker oder Podman kann sich das als `--pid=host`, `--network=host` oder `--userns=host` äußern; in Kubernetes zeigt sich eine entsprechende Offenlegung üblicherweise durch Workload-Einstellungen wie `hostPID: true` oder `hostNetwork: true`. Jede dieser Kombinationen verändert, worauf sich die Capability tatsächlich auswirken kann.
 
-Administratoren gehen außerdem häufig davon aus, dass ein Workload weiterhin sinnvoll eingeschränkt ist, solange er nicht vollständig `--privileged` ausgeführt wird. Manchmal stimmt das, manchmal ist die effektive Sicherheitslage aber bereits so nah an `privileged`, dass der Unterschied im Betrieb keine Rolle mehr spielt.
+Administratoren gehen außerdem häufig davon aus, dass ein Workload weiterhin sinnvoll eingeschränkt ist, solange er nicht vollständig `--privileged` ausgeführt wird. Manchmal stimmt das, manchmal ist die effektive Sicherheitslage aber bereits so nah an privileged, dass der Unterschied im Betrieb keine Rolle mehr spielt.
 
 ## Missbrauch
 
