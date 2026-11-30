@@ -4,7 +4,7 @@
 
 ## Επισκόπηση
 
-Η ασφάλεια των Containers ξεκινά πριν από την εκκίνηση του workload. Το image καθορίζει ποια binaries, interpreters, libraries, startup scripts και ενσωματωμένες ρυθμίσεις φτάνουν στο production. Αν το image περιέχει backdoor, είναι παρωχημένο ή έχει δημιουργηθεί με secrets ενσωματωμένα σε αυτό, το runtime hardening που ακολουθεί λειτουργεί ήδη πάνω σε ένα compromised artifact.
+Η ασφάλεια των Containers ξεκινά πριν από την εκκίνηση του workload. Το image καθορίζει ποια binaries, interpreters, libraries, startup scripts και ενσωματωμένες ρυθμίσεις φτάνουν στο production. Αν το image περιέχει backdoor, είναι παρωχημένο ή έχει δημιουργηθεί με secrets ενσωματωμένα σε αυτό, το runtime hardening που ακολουθεί λειτουργεί ήδη πάνω σε ένα compromised artifact. <sup>[[1]](#references)</sup>
 
 Γι’ αυτό το image provenance, το vulnerability scanning, η signature verification και ο χειρισμός των secrets ανήκουν στην ίδια συζήτηση με τα namespaces και το seccomp. Προστατεύουν διαφορετική φάση του lifecycle, αλλά οι αποτυχίες εδώ συχνά καθορίζουν το attack surface που το runtime πρέπει αργότερα να περιορίσει.
 
@@ -12,7 +12,7 @@
 
 Τα images μπορεί να προέρχονται από public registries, όπως το Docker Hub, ή από private registries που διαχειρίζεται ένας οργανισμός. Το ζήτημα ασφάλειας δεν είναι απλώς το πού βρίσκεται το image, αλλά το αν η ομάδα μπορεί να επιβεβαιώσει το provenance και την ακεραιότητά του. Η λήψη unsigned ή ανεπαρκώς tracked images από public sources αυξάνει τον κίνδυνο εισαγωγής malicious ή tampered content στο production. Ακόμη και τα internally hosted registries χρειάζονται σαφή ownership, review και trust policy.
 
-Το Docker Content Trust χρησιμοποιούσε ιστορικά τις έννοιες των Notary και TUF για να απαιτεί signed images. Το ακριβές οικοσύστημα έχει εξελιχθεί, αλλά το διαχρονικό συμπέρασμα παραμένει χρήσιμο: η ταυτότητα και η ακεραιότητα του image θα πρέπει να μπορούν να επαληθευτούν και όχι να θεωρούνται δεδομένες.
+Το Docker Content Trust χρησιμοποιούσε ιστορικά τις έννοιες των Notary και TUF για να απαιτεί signed images. Το ακριβές οικοσύστημα έχει εξελιχθεί, αλλά το διαχρονικό συμπέρασμα παραμένει χρήσιμο: η ταυτότητα και η ακεραιότητα του image θα πρέπει να μπορούν να επαληθευτούν και όχι να θεωρούνται δεδομένες. <sup>[[2]](#references)</sup>
 
 Παράδειγμα ιστορικού Docker Content Trust workflow:
 ```bash
@@ -24,7 +24,7 @@ tar -zcvf private_keys_backup.tar.gz ~/.docker/trust/private
 
 ## Vulnerability Scanning
 
-Το image scanning βοηθά να απαντηθούν δύο διαφορετικά ερωτήματα. Πρώτον, περιέχει το image γνωστά vulnerable packages ή libraries; Δεύτερον, περιλαμβάνει το image περιττό software που διευρύνει το attack surface; Ένα image γεμάτο debugging tools, shells, interpreters και stale packages είναι τόσο ευκολότερο να γίνει exploit όσο και δυσκολότερο να αξιολογηθεί.
+Το image scanning βοηθά να απαντηθούν δύο διαφορετικά ερωτήματα. Πρώτον, περιέχει το image γνωστά vulnerable packages ή libraries; Δεύτερον, περιλαμβάνει το image περιττό software που διευρύνει το attack surface; Ένα image γεμάτο debugging tools, shells, interpreters και stale packages είναι τόσο ευκολότερο να γίνει exploit όσο και δυσκολότερο να αξιολογηθεί. <sup>[[3]](#references)</sup>
 
 Παραδείγματα commonly used scanners περιλαμβάνουν:
 ```bash
@@ -37,7 +37,7 @@ clair-scanner -w example-alpine.yaml --ip YOUR_LOCAL_IP alpine:3.5
 
 ## Build-Time Secrets
 
-Ένα από τα παλαιότερα λάθη στα container build pipelines είναι η απευθείας ενσωμάτωση secrets στο image ή η μεταβίβασή τους μέσω environment variables, τα οποία αργότερα γίνονται ορατά μέσω του `docker inspect`, των build logs ή των layers που έχουν ανακτηθεί. Τα build-time secrets πρέπει να γίνονται mount προσωρινά κατά τη διάρκεια του build, αντί να αντιγράφονται στο filesystem του image.
+Ένα από τα παλαιότερα λάθη στα container build pipelines είναι η απευθείας ενσωμάτωση secrets στο image ή η μεταβίβασή τους μέσω environment variables, τα οποία αργότερα γίνονται ορατά μέσω του `docker inspect`, των build logs ή των layers που έχουν ανακτηθεί. Τα build-time secrets πρέπει να γίνονται mount προσωρινά κατά τη διάρκεια του build, αντί να αντιγράφονται στο filesystem του image. <sup>[[4]](#references)</sup>
 
 Το BuildKit βελτίωσε αυτό το μοντέλο επιτρέποντας dedicated χειρισμό build-time secrets. Αντί να εγγράφεται ένα secret σε ένα layer, το build step μπορεί να το χρησιμοποιεί προσωρινά:
 ```bash
@@ -48,20 +48,20 @@ docker build --secret id=my_key,src=path/to/my_secret_file .
 
 ## Runtime Secrets
 
-Τα secrets που χρειάζεται ένα running workload θα πρέπει επίσης να αποφεύγουν ad hoc patterns, όπως τα plain environment variables, whenever possible. Τα volumes, τα dedicated secret-management integrations, τα Docker secrets και τα Kubernetes Secrets είναι συνήθεις μηχανισμοί. Κανένας από αυτούς δεν εξαλείφει κάθε κίνδυνο, ειδικά αν ο attacker έχει ήδη code execution στο workload, αλλά εξακολουθούν να είναι προτιμότεροι από τη μόνιμη αποθήκευση credentials στο image ή την απρόσεκτη έκθεσή τους μέσω inspection tooling.
+Τα secrets που χρειάζεται ένα running workload θα πρέπει επίσης να αποφεύγουν ad hoc patterns, όπως τα plain environment variables, whenever possible. Τα volumes, τα dedicated secret-management integrations, τα Docker secrets και τα Kubernetes Secrets είναι συνήθεις μηχανισμοί. Κανένας από αυτούς δεν εξαλείφει κάθε κίνδυνο, ειδικά αν ο attacker έχει ήδη code execution στο workload, αλλά εξακολουθούν να είναι προτιμότεροι από τη μόνιμη αποθήκευση credentials στο image ή την απρόσεκτη έκθεσή τους μέσω inspection tooling. <sup>[[5]](#references)</sup>
 
 Μια απλή δήλωση secret σε στυλ Docker Compose μοιάζει ως εξής:
 ```yaml
 version: "3.7"
 services:
-my_service:
-image: centos:7
-entrypoint: "cat /run/secrets/my_secret"
+  my_service:
+    image: centos:7
+    entrypoint: "cat /run/secrets/my_secret"
+    secrets:
+      - my_secret
 secrets:
-- my_secret
-secrets:
-my_secret:
-file: ./my_secret_file.txt
+  my_secret:
+    file: ./my_secret_file.txt
 ```
 Στο Kubernetes, τα αντικείμενα Secret, τα projected volumes, τα service-account tokens και τα cloud workload identities δημιουργούν ένα ευρύτερο και ισχυρότερο μοντέλο, αλλά παράλληλα δημιουργούν περισσότερες ευκαιρίες για accidental exposure μέσω host mounts, ευρέος RBAC ή αδύναμου σχεδιασμού Pod.
 
@@ -112,11 +112,19 @@ grep -RniE 'secret|token|apikey|password' /etc /app /srv /usr/src 2>/dev/null | 
 
 ## Προεπιλογές Runtime
 
-| Runtime / platform | Προεπιλεγμένη κατάσταση | Προεπιλεγμένη συμπεριφορά | Συνήθης χειροκίνητη αποδυνάμωση |
+| Περιβάλλον εκτέλεσης / πλατφόρμα | Προεπιλεγμένη κατάσταση | Προεπιλεγμένη συμπεριφορά | Συνήθης χειροκίνητη αποδυνάμωση |
 | --- | --- | --- | --- |
 | Docker / BuildKit | Υποστηρίζει ασφαλή secret mounts κατά το build, αλλά όχι αυτόματα | Τα secrets μπορούν να προσαρτώνται εφήμερα κατά το `build`· το image signing και το scanning απαιτούν ρητές επιλογές στη ροή εργασίας | αντιγραφή secrets στο image, μεταβίβαση secrets μέσω `ARG` ή `ENV`, απενεργοποίηση ελέγχων provenance |
 | Podman / Buildah | Υποστηρίζει OCI-native builds και workflows με επίγνωση των secrets | Διατίθενται ισχυρά workflows για build, αλλά οι operators πρέπει να τα επιλέξουν σκόπιμα | ενσωμάτωση secrets σε Containerfiles, ευρεία build contexts, permissive bind mounts κατά τα builds |
 | Kubernetes | Native αντικείμενα Secret και projected volumes | Η παράδοση secrets κατά το runtime είναι first-class, αλλά η έκθεση εξαρτάται από το RBAC, τον σχεδιασμό των pods και τα host mounts | υπερβολικά ευρεία Secret mounts, κακή χρήση service-account tokens, πρόσβαση `hostPath` σε volumes που διαχειρίζεται το kubelet |
 | Registries | Η ακεραιότητα είναι προαιρετική, εκτός αν επιβάλλεται | Τόσο τα public όσο και τα private registries εξαρτώνται από πολιτικές, signing και αποφάσεις admission | ελεύθερο pulling unsigned images, αδύναμος έλεγχος admission, κακή διαχείριση κλειδιών |
+
+## <span class="translation-source-anchor" id="references"></span>Πηγές
+
+- [1] [Προδιαγραφή μορφής εικόνας OCI](https://github.com/opencontainers/image-spec/blob/main/spec.md)
+- [2] [Τεκμηρίωση Docker – Αξιοπιστία περιεχομένου στο Docker](https://docs.docker.com/engine/security/trust/)
+- [3] [Τεκμηρίωση Docker – Docker Scout](https://docs.docker.com/scout/)
+- [4] [Τεκμηρίωση Docker – Μυστικά κατά το build](https://docs.docker.com/build/building/secrets/)
+- [5] [Τεκμηρίωση Kubernetes – Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 {{#include ../../../banners/hacktricks-training.md}}
