@@ -71,7 +71,7 @@ tccutil reset All
 ```
 Vir **meer inligting** oor hierdie bypass en verwante bypasses, kyk na die praatjie [#OBTS v5.0: "The Achilles Heel of EndpointSecurity" - Fitzl Csaba](https://www.youtube.com/watch?v=lQO7tvNCoTI)<sup>[[3]](#references)</sup>
 
-Uiteindelik is dit reggestel deur die nuwe toestemming **`kTCCServiceEndpointSecurityClient`** aan die security-app te gee wat deur **`tccd`** bestuur word, sodat **`tccutil`** nie sy toestemmings sal uitvee en verhoed dat dit loop nie.<sup>[[3]](#references)</sup>
+Uiteindelik is dit reggestel deur die nuwe toestemming **`kTCCServiceEndpointSecurityClient`** aan die security-app te gee wat deur **`tccd`** bestuur word, sodat `tccutil` nie sy toestemmings sal uitvee en verhoed dat dit loop nie.<sup>[[3]](#references)</sup>
 
 ## Verwysings
 
