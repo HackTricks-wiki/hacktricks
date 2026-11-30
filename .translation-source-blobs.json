@@ -50,6 +50,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f",
     "src/mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md": "46a59467b865f401828ddd6dcc13b80629bd0412",
+    "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
     "src/mobile-pentesting/ios-pentesting/extracting-entitlements-from-compiled-application.md": "a565e3e0425e095c4e56cf5a4e86fe1f116a84bf",
     "src/mobile-pentesting/ios-pentesting/ios-basics.md": "5474bc781a14ef878693db03f04db7fa0f8e9a56",
     "src/network-services-pentesting/pentesting-voip/basic-voip-protocols/README.md": "bc84924d463faced0ed396b667e766e2330e3583",
