@@ -51,7 +51,7 @@ Plik wyjściowy może mieć rozszerzenie `.bin`, `.rom` lub inne; samo rozszerze
 
 W niektórych datasheetach piny docelowe są oznaczone jako `DI` i `DO`: w standardowym połączeniu flash z pojedynczą linią danych kontroler **MOSI/COPI łączy się z DI**, a kontroler **MISO/CIPO łączy się z DO**. Sprawdź datasheet układu docelowego, ponieważ w innych trybach układy obsługujące dual/quad I/O wykorzystują te piny ponownie.
 
-![CH341A EEPROM Programmer and Reader - Bus Pirate + flashrom: Note that even if the PINOUT of the Pirate Bus indicates pins for MOSI and MISO to connect to SPI however some SPIs may...](<../../images/image (360).png>)
+![Adapter SPI z podłączonymi zaciskami pomiarowymi i widocznymi oznaczeniami pinów](<../../images/image (360).png>)
 
 W systemie Windows lub Linux możesz użyć programu [**`flashrom`**](https://www.flashrom.org/Flashrom), aby zrzucić zawartość pamięci flash, uruchamiając polecenie podobne do:
 
