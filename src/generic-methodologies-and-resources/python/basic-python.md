@@ -502,8 +502,8 @@ with zipfile.ZipFile("sample.zip") as zf:
 ### Opasne primitive koje treba zapamtiti
 
 - `eval()` / `exec()` nisu **sandbox okruženja**.
-- `ast.literal_eval()` ne izvršava Python kod, ali se i dalje može zloupotrebiti za uskraćivanje usluge memoriji / CPU-u pomoću ulaza koji kontroliše napadač.
-- `pickle.loads()` nije **bezbedan**; nikada nemojte koristiti `unpickle` nad bajtovima koje kontroliše napadač.
+- `ast.literal_eval()` **ne** izvršava Python kod, ali se i dalje može zloupotrebiti za uskraćivanje usluge memoriji / CPU-u pomoću ulaza koji kontroliše napadač.
+- `pickle.loads()` nije **bezbedan**; nikada nemojte deserijalizovati bajtove koje kontroliše napadač.
 - Za naprednije ofanzivne trikove pogledajte [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) i [Python deserializations](../../pentesting-web/deserialization/README.md).
 
 ## <span class="translation-source-anchor" id="references"></span>Литература
