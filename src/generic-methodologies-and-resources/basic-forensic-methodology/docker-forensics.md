@@ -10,7 +10,7 @@ docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 cc03e43a052a        lamp-wordpress      "./run.sh"          2 minutes ago       Up 2 minutes        80/tcp              wordpress
 ```
-Bu **container**'ın dosya sisteminde oluşturulmasından bu yana yapılan değişiklikleri şu komutla kolayca **bulabilirsiniz**:<sup>[[1]](#references)</sup>
+Bu **container'ın dosya sisteminde oluşturulmasından bu yana yapılan değişiklikleri** şu komutla kolayca bulabilirsiniz:<sup>[[1]](#references)</sup>
 ```bash
 docker diff wordpress
 C /var
