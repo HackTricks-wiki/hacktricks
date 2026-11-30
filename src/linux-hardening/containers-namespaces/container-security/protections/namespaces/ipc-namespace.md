@@ -4,13 +4,13 @@
 
 ## Genel Bakış
 
-IPC namespace, **System V IPC objects** ve **POSIX message queues**'u izole eder. Buna, aksi takdirde host üzerindeki ilgisiz process'ler arasında görünür olacak shared memory segment'leri, semaphore'lar ve message queue'lar dahildir. Pratikte bu, bir container'ın diğer workload'lara veya host'a ait IPC object'lerine gelişigüzel şekilde bağlanmasını engeller.
+IPC namespace, **System V IPC objects** ve **POSIX message queues**'u izole eder. Buna, aksi takdirde host üzerindeki ilgisiz process'ler arasında görünür olacak shared memory segment'leri, semaphore'lar ve message queue'lar dahildir. Pratikte bu, bir container'ın diğer workload'lara veya host'a ait IPC object'lerine gelişigüzel şekilde bağlanmasını engeller. <sup>[[1]](#references)</sup>
 
 Mount, PID veya user namespace'leriyle karşılaştırıldığında IPC namespace hakkında daha az konuşulur; ancak bu, önemsiz olduğu anlamına gelmemelidir. Shared memory ve ilgili IPC mekanizmaları oldukça faydalı state içerebilir. Host IPC namespace'i expose edilirse workload, container sınırını aşması amaçlanmayan inter-process coordination object'lerini veya verilerini görebilir.
 
 ## Operation
 
-Runtime yeni bir IPC namespace oluşturduğunda process, kendisine ait izole bir IPC identifier set'i alır. Bu, `ipcs` gibi komutların yalnızca o namespace'te kullanılabilen object'leri göstermesi anlamına gelir. Container bunun yerine host IPC namespace'ine katılırsa bu object'ler paylaşılan global görünümün parçası hâline gelir.
+Runtime yeni bir IPC namespace oluşturduğunda process, kendisine ait izole bir IPC identifier set'i alır. Bu, `ipcs` gibi komutların yalnızca o namespace'te kullanılabilen object'leri göstermesi anlamına gelir. Container bunun yerine host IPC namespace'ine katılırsa bu object'ler paylaşılan global görünümün parçası hâline gelir. POSIX paylaşımlı bellek nesnelerine genellikle `/dev/shm` konumuna bağlanan bir `tmpfs` üzerinden erişilir. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Bu durum özellikle application'ların veya service'lerin yoğun şekilde shared memory kullandığı ortamlarda önemlidir. Container yalnızca IPC üzerinden doğrudan breakout gerçekleştiremese bile namespace, bilgi leak edilmesine veya cross-process interference etkinleştirilmesine neden olabilir; bu da sonraki bir attack'e kayda değer ölçüde yardımcı olur.
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## Runtime Kullanımı
 
-Docker ve Podman varsayılan olarak IPC'yi izole eder. Kubernetes genellikle Pod'a kendi IPC namespace'ini verir; bu namespace aynı Pod içindeki container'lar tarafından paylaşılır, ancak varsayılan olarak host ile paylaşılmaz. Host IPC paylaşımı mümkündür, ancak küçük bir runtime seçeneği yerine izolasyonda anlamlı bir azalma olarak değerlendirilmelidir.
+Docker ve Podman varsayılan olarak IPC'yi izole eder. Kubernetes genellikle Pod'a kendi IPC namespace'ini verir; bu namespace aynı Pod içindeki container'lar tarafından paylaşılır, ancak varsayılan olarak host ile paylaşılmaz. Host IPC paylaşımı mümkündür, ancak küçük bir runtime seçeneği yerine izolasyonda anlamlı bir azalma olarak değerlendirilmelidir. Kubernetes’te bu ayarı `hostIPC` alanı denetler. <sup>[[3]](#references)</sup>
 
 ## Yanlış Yapılandırmalar
 
@@ -86,5 +86,11 @@ Burada ilgi çekici olanlar:
 - Geniş bir `/dev/shm` mount'u otomatik olarak bir bug değildir, ancak bazı ortamlarda dosya adlarını, artifact'leri ve geçici secret'ları leaks edebilir.
 
 IPC, daha büyük namespace türleri kadar nadiren ilgi görür, ancak yoğun şekilde kullanan ortamlarda bunu host ile paylaşmak kesinlikle bir security kararıdır.
+
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
+
+- [1] [Linux kılavuzu – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Linux kılavuzu – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Kubernetes API referansı – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
