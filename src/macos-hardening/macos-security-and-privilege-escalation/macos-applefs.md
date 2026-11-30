@@ -8,9 +8,9 @@
 
 Sommige noemenswaardige kenmerke van APFS sluit in:<sup>[[1]](#references)</sup>
 
-1. **Ruimte-deling**: APFS laat verskeie volumes toe om **dieselfde onderliggende vrye berging** op 'n enkele fisiese toestel te **deel**. Dit maak doeltreffender ruimtebenutting moontlik, aangesien die volumes dinamies kan groei en krimp sonder dat handmatige grootteverandering of herpartisionering nodig is.
-1. Dit beteken dat, vergeleke met tradisionele partisies op skywe, **verskillende partisies (volumes) in APFS al die skyfspasie deel**, terwyl 'n gewone partisie gewoonlik 'n vaste grootte gehad het.
-2. **Snapshots**: APFS ondersteun die **skep van snapshots**, wat **leesalleen-**instansies van die lêerstelsel op 'n spesifieke tydstip is. Snapshots maak doeltreffende rugsteune en maklike stelselterugstellings moontlik, aangesien hulle minimale bykomende berging gebruik en vinnig geskep of teruggestel kan word.
+1. **Ruimte-deling**: APFS laat verskeie volumes toe om **dieselfde onderliggende vrye berging** op 'n enkele fisiese toestel te deel. Dit maak doeltreffender ruimtebenutting moontlik, aangesien die volumes dinamies kan groei en krimp sonder dat handmatige grootteverandering of herpartisionering nodig is.
+   1. Dit beteken dat, vergeleke met tradisionele partisies op skywe, **verskillende partisies (volumes) in APFS al die skyfspasie deel**, terwyl 'n gewone partisie gewoonlik 'n vaste grootte gehad het.
+2. **Snapshots**: APFS ondersteun die **skep van snapshots**, wat **leesalleen**-instansies van die lêerstelsel op 'n spesifieke tydstip is. Snapshots maak doeltreffende rugsteune en maklike stelselterugstellings moontlik, aangesien hulle minimale bykomende berging gebruik en vinnig geskep of teruggestel kan word.
 3. **Clones**: APFS kan **lêer- of gids-clones skep wat dieselfde berging as die oorspronklike deel** totdat óf die clone óf die oorspronklike lêer gewysig word. Hierdie kenmerk bied 'n doeltreffende manier om kopieë van lêers of gidse te skep sonder om die bergingspasie te dupliseer.
 4. **Enkripsie**: APFS **ondersteun oorspronklik volledige skyf-enkripsie**, sowel as enkripsie per lêer en per gids, wat datasekuriteit oor verskillende gebruiksgevalle heen verbeter.
 5. **Beskerming teen ineenstortings**: APFS gebruik 'n **copy-on-write-metadataskema wat lêerstelselkonsekwentheid verseker** selfs in gevalle van skielike kragverlies of stelselongelukke, wat die risiko van datakorrupsie verminder.
