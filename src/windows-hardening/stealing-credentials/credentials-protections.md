@@ -16,7 +16,7 @@ reg query HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest /v Use
 
 **Protected Process (PP)** e **Protected Process Light (PPL)** são **proteções no nível do kernel do Windows** projetadas para impedir o acesso não autorizado a processos sensíveis, como o **LSASS**. Introduzido no **Windows Vista**, o modelo **PP** foi originalmente criado para a aplicação de **DRM** e permitia que apenas binários assinados com um **certificado de mídia especial** fossem protegidos. Um processo marcado como **PP** só pode ser acessado por outros processos que também sejam **PP** e tenham um **nível de proteção igual ou superior** e, mesmo assim, **apenas com direitos de acesso limitados**, a menos que isso seja especificamente permitido.
 
-O **PPL**, introduzido no **Windows 8.1**, é uma versão mais flexível do PP. Ele permite **casos de uso mais amplos** (por exemplo, LSASS e Defender) ao introduzir **"níveis de proteção"** baseados no campo **EKU (Enhanced Key Usage)** da **assinatura digital**. O nível de proteção é armazenado no campo `EPROCESS.Protection`, que é uma estrutura `PS_PROTECTION` com:
+O **PPL**, introduzido no **Windows 8.1**, é uma versão mais flexível do PP. Ele permite **casos de uso mais amplos** (por exemplo, LSASS e Defender) ao introduzir **"níveis de proteção"** baseados no campo **EKU (Enhanced Key Usage) da assinatura digital**. O nível de proteção é armazenado no campo `EPROCESS.Protection`, que é uma estrutura `PS_PROTECTION` com:
 - **Type** (`Protected` ou `ProtectedLight`)
 - **Signer** (por exemplo, `WinTcb`, `Lsa`, `Antimalware`, etc.)
 
@@ -45,39 +45,39 @@ Fluxo mínimo em C/C++:
 #include <windows.h>
 
 int wmain(int argc, wchar_t **argv) {
-STARTUPINFOEXW si = {0};
-PROCESS_INFORMATION pi = {0};
-si.StartupInfo.cb = sizeof(si);
+    STARTUPINFOEXW si = {0};
+    PROCESS_INFORMATION pi = {0};
+    si.StartupInfo.cb = sizeof(si);
 
-SIZE_T attrSize = 0;
-InitializeProcThreadAttributeList(NULL, 1, 0, &attrSize);
-si.lpAttributeList = (PPROC_THREAD_ATTRIBUTE_LIST)HeapAlloc(GetProcessHeap(), 0, attrSize);
-if (!si.lpAttributeList) return 1;
+    SIZE_T attrSize = 0;
+    InitializeProcThreadAttributeList(NULL, 1, 0, &attrSize);
+    si.lpAttributeList = (PPROC_THREAD_ATTRIBUTE_LIST)HeapAlloc(GetProcessHeap(), 0, attrSize);
+    if (!si.lpAttributeList) return 1;
 
-if (!InitializeProcThreadAttributeList(si.lpAttributeList, 1, 0, &attrSize)) return 1;
+    if (!InitializeProcThreadAttributeList(si.lpAttributeList, 1, 0, &attrSize)) return 1;
 
-DWORD level = PROTECTION_LEVEL_ANTIMALWARE_LIGHT; // or WINDOWS_LIGHT/LSA_LIGHT/WINTCB_LIGHT
-if (!UpdateProcThreadAttribute(
-si.lpAttributeList, 0,
-PROC_THREAD_ATTRIBUTE_PROTECTION_LEVEL,
-&level, sizeof(level), NULL, NULL)) {
-return 1;
-}
+    DWORD level = PROTECTION_LEVEL_ANTIMALWARE_LIGHT; // or WINDOWS_LIGHT/LSA_LIGHT/WINTCB_LIGHT
+    if (!UpdateProcThreadAttribute(
+            si.lpAttributeList, 0,
+            PROC_THREAD_ATTRIBUTE_PROTECTION_LEVEL,
+            &level, sizeof(level), NULL, NULL)) {
+        return 1;
+    }
 
-DWORD flags = EXTENDED_STARTUPINFO_PRESENT;
-if (!CreateProcessW(L"C\\Windows\\System32\\notepad.exe", NULL, NULL, NULL, FALSE,
-flags, NULL, NULL, &si.StartupInfo, &pi)) {
-// If the image isn't signed appropriately for the requested level,
-// CreateProcess will fail with ERROR_INVALID_IMAGE_HASH (577).
-return 1;
-}
+    DWORD flags = EXTENDED_STARTUPINFO_PRESENT;
+    if (!CreateProcessW(L"C\\Windows\\System32\\notepad.exe", NULL, NULL, NULL, FALSE,
+                        flags, NULL, NULL, &si.StartupInfo, &pi)) {
+        // If the image isn't signed appropriately for the requested level,
+        // CreateProcess will fail with ERROR_INVALID_IMAGE_HASH (577).
+        return 1;
+    }
 
-// cleanup
-DeleteProcThreadAttributeList(si.lpAttributeList);
-HeapFree(GetProcessHeap(), 0, si.lpAttributeList);
-CloseHandle(pi.hThread);
-CloseHandle(pi.hProcess);
-return 0;
+    // cleanup
+    DeleteProcThreadAttributeList(si.lpAttributeList);
+    HeapFree(GetProcessHeap(), 0, si.lpAttributeList);
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    return 0;
 }
 ```
 Notas e restrições:
