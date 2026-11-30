@@ -502,7 +502,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 ### 기억해야 할 위험한 기본 요소
 
 - `eval()` / `exec()`는 **샌드박스가 아닙니다**.
-- `ast.literal_eval()`은 Python 코드를 실행하지 않지만, 공격자가 제어하는 입력으로 메모리 / CPU 서비스 거부 공격을 유발할 수 있습니다.
+- `ast.literal_eval()`은 Python 코드를 실행하지 **않지만**, 공격자가 제어하는 입력으로 메모리 / CPU 서비스 거부 공격을 유발할 수 있습니다.
 - `pickle.loads()`는 **안전하지 않습니다**. 공격자가 제어하는 바이트를 역직렬화하지 마세요.
 - 더 심층적인 offensive 기법은 [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md), [Python deserializations](../../pentesting-web/deserialization/README.md)를 확인하세요.
 
