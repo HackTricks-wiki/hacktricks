@@ -9,7 +9,7 @@ O **Apple File System (APFS)** é um sistema de arquivos moderno desenvolvido pa
 Alguns recursos importantes do APFS incluem:<sup>[[1]](#references)</sup>
 
 1. **Compartilhamento de espaço**: o APFS permite que vários volumes **compartilhem o mesmo armazenamento livre subjacente** em um único dispositivo físico. Isso possibilita uma utilização mais eficiente do espaço, pois os volumes podem aumentar e diminuir dinamicamente sem a necessidade de redimensionamento ou reparticionamento manual.
-1. Isso significa que, em comparação com partições tradicionais em discos, **no APFS partições diferentes (volumes) compartilham todo o espaço do disco**, enquanto uma partição comum geralmente tinha um tamanho fixo.
+   1. Isso significa que, em comparação com partições tradicionais em discos, **no APFS partições diferentes (volumes) compartilham todo o espaço do disco**, enquanto uma partição comum geralmente tinha um tamanho fixo.
 2. **Snapshots**: o APFS permite **criar snapshots**, que são instâncias do sistema de arquivos **somente leitura** em um determinado momento. Os snapshots permitem backups eficientes e reversões fáceis do sistema, pois consomem pouco armazenamento adicional e podem ser criados ou revertidos rapidamente.
 3. **Clones**: o APFS pode **criar clones de arquivos ou diretórios que compartilham o mesmo armazenamento** que o original até que o clone ou o arquivo original seja modificado. Esse recurso oferece uma maneira eficiente de criar cópias de arquivos ou diretórios sem duplicar o espaço de armazenamento.
 4. **Criptografia**: o APFS **oferece suporte nativo à criptografia de disco inteiro**, bem como à criptografia por arquivo e por diretório, aumentando a segurança dos dados em diferentes casos de uso.
