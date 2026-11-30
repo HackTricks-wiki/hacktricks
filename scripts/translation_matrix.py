@@ -84,10 +84,14 @@ def check_menu(html):
 
 
 REVIEWED_EDITION_LIMIT = 20
+REVIEWED_BATCH_SIZES = (REVIEWED_EDITION_LIMIT, 30)
 
 
-def reviewed_chapter_paths(value):
+def reviewed_chapter_paths(value, *, batch_size=REVIEWED_EDITION_LIMIT):
     """Parse an exact language-to-paths mapping for a reviewed release."""
+    if batch_size not in REVIEWED_BATCH_SIZES:
+        raise ValueError(f"Unsupported reviewed batch size: {batch_size}")
+
     def unique_keys(entries):
         mapping = dict(entries)
         if len(entries) != len(mapping):
@@ -114,8 +118,8 @@ def reviewed_chapter_paths(value):
                     or any(not char.isprintable() for char in path)):
                 raise ValueError(f"{code}: reviewed editions must name Markdown chapters under src/")
         chapters[code] = sorted(set(paths))
-    if sum(map(len, chapters.values())) > REVIEWED_EDITION_LIMIT:
-        raise ValueError(f"A reviewed release can include at most {REVIEWED_EDITION_LIMIT} chapter editions")
+    if sum(map(len, chapters.values())) > batch_size:
+        raise ValueError(f"A reviewed release can include at most {batch_size} chapter editions")
     return chapters
 
 
@@ -125,6 +129,8 @@ def main():
     action.add_argument("--only", default="", help="Limit the matrix to comma-separated language branches")
     action.add_argument("--reviewed-editions", help="Map each reviewed language to its own JSON array of chapters")
     action.add_argument("--check-menu", type=Path, help="Verify the theme's native-language menu")
+    parser.add_argument("--reviewed-batch-size", type=int, choices=REVIEWED_BATCH_SIZES,
+                        default=REVIEWED_EDITION_LIMIT, help="Maximum editions in a reviewed release")
     args = parser.parse_args()
     if args.check_menu:
         try:
@@ -135,7 +141,7 @@ def main():
     chapters = {}
     if args.reviewed_editions is not None:
         try:
-            chapters = reviewed_chapter_paths(args.reviewed_editions)
+            chapters = reviewed_chapter_paths(args.reviewed_editions, batch_size=args.reviewed_batch_size)
         except ValueError as exc:
             parser.error(str(exc))
         requested = chapters.keys()
