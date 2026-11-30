@@ -155,7 +155,7 @@ volatility -f file.dmp --profile=Win7SP1x86 memdump -p 2168 -D conhost/
 
 ### Перелік процесів
 
-Спробуйте знайти **підозрілі** процеси (за назвою) або **неочікувані дочірні процеси** (наприклад, cmd.exe як дочірній процес iexplorer.exe).\
+Спробуйте знайти **підозрілі** процеси (за назвою) або **неочікувані** дочірні **процеси** (наприклад, cmd.exe як дочірній процес iexplorer.exe).\
 Може бути корисно **порівняти** результат pslist із результатом psscan, щоб виявити приховані процеси.
 
 {{#tabs}}
@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-Команди, виконані в `cmd.exe`, обробляються **`conhost.exe`** (або **`csrss.exe`** у системах до Windows 7). Це означає, що якщо **`cmd.exe`** буде завершено атакувальником до отримання memory dump, усе ще можна відновити історію команд сесії з пам’яті **`conhost.exe`**. Для цього, якщо в модулях консолі виявлено незвичну активність, слід створити memory dump пов’язаного процесу **`conhost.exe`**. Потім, виконавши пошук за **strings** у цьому dump, можна потенційно отримати командні рядки, використані в сесії.
+Команди, виконані в `cmd.exe`, обробляються **`conhost.exe`** (або `csrss.exe` у системах до Windows 7). Це означає, що якщо **`cmd.exe`** буде завершено атакувальником до отримання memory dump, усе ще можна відновити історію команд сесії з пам’яті **`conhost.exe`**. Для цього, якщо в модулях консолі виявлено незвичну активність, слід створити memory dump пов’язаного процесу **`conhost.exe`**. Потім, виконавши пошук за **strings** у цьому dump, можна потенційно отримати командні рядки, використані в сесії.
 
 ### Середовище
 
@@ -627,7 +627,7 @@ volatility --profile=Win7SP1x86_23418 yarascan -y malware_rules.yar -f ch2.dmp |
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 Завантажте його з [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns).
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### М'ютекси
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-Будь ласка, надішліть зображення або текст, який потрібно перекласти.
+### <span class="translation-source-anchor" id="screenshot"></span>Знімок екрана
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
