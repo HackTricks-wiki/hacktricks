@@ -4,13 +4,13 @@
 
 ## Visão geral
 
-O namespace IPC isola **objetos IPC do System V** e **filas de mensagens POSIX**. Isso inclui segmentos de memória compartilhada, semáforos e filas de mensagens que, de outra forma, seriam visíveis entre processos não relacionados no host. Em termos práticos, isso impede que um container se conecte casualmente a objetos IPC pertencentes a outras workloads ou ao host.
+O namespace IPC isola **objetos IPC do System V** e **filas de mensagens POSIX**. Isso inclui segmentos de memória compartilhada, semáforos e filas de mensagens que, de outra forma, seriam visíveis entre processos não relacionados no host. Em termos práticos, isso impede que um container se conecte casualmente a objetos IPC pertencentes a outras workloads ou ao host. <sup>[[1]](#references)</sup>
 
 Comparado aos namespaces de mount, PID ou user, o namespace IPC é discutido com menos frequência, mas isso não deve ser confundido com irrelevância. A memória compartilhada e os mecanismos IPC relacionados podem conter estados altamente úteis. Se o namespace IPC do host estiver exposto, a workload poderá obter visibilidade sobre objetos ou dados de coordenação entre processos que nunca deveriam ultrapassar o limite do container.
 
 ## Operação
 
-Quando o runtime cria um namespace IPC novo, o processo obtém seu próprio conjunto isolado de identificadores IPC. Isso significa que comandos como `ipcs` exibem apenas os objetos disponíveis nesse namespace. Se o container ingressar no namespace IPC do host, esses objetos passarão a fazer parte de uma visão global compartilhada.
+Quando o runtime cria um namespace IPC novo, o processo obtém seu próprio conjunto isolado de identificadores IPC. Isso significa que comandos como `ipcs` exibem apenas os objetos disponíveis nesse namespace. Se o container ingressar no namespace IPC do host, esses objetos passarão a fazer parte de uma visão global compartilhada. Os objetos de memória compartilhada POSIX ficam acessíveis por meio de um `tmpfs` normalmente montado em `/dev/shm`. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Isso é especialmente importante em ambientes nos quais aplicações ou serviços usam intensivamente a memória compartilhada. Mesmo quando o container não consegue escapar diretamente apenas por meio do IPC, o namespace pode leak informações ou permitir interferência entre processos que ajude materialmente em um ataque posterior.
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## Uso em Runtime
 
-Docker e Podman isolam o IPC por padrão. O Kubernetes normalmente fornece ao Pod seu próprio namespace de IPC, compartilhado entre os containers no mesmo Pod, mas não com o host por padrão. O compartilhamento do IPC do host é possível, mas deve ser tratado como uma redução significativa no isolamento, e não como uma opção menor do runtime.
+Docker e Podman isolam o IPC por padrão. O Kubernetes normalmente fornece ao Pod seu próprio namespace de IPC, compartilhado entre os containers no mesmo Pod, mas não com o host por padrão. O compartilhamento do IPC do host é possível, mas deve ser tratado como uma redução significativa no isolamento, e não como uma opção menor do runtime. No Kubernetes, o campo `hostIPC` controla essa configuração. <sup>[[3]](#references)</sup>
 
 ## Misconfigurações
 
@@ -86,5 +86,11 @@ O que é interessante aqui:
 - Uma montagem ampla de `/dev/shm` não é automaticamente um bug, mas, em alguns ambientes, ela pode leak nomes de arquivos, artefatos e segredos transitórios.
 
 O IPC raramente recebe tanta atenção quanto os tipos maiores de namespace, mas, em ambientes que o utilizam intensivamente, compartilhá-lo com o host é, sem dúvida, uma decisão de segurança.
+
+## <span class="translation-source-anchor" id="references"></span>Referências
+
+- [1] [Manual do Linux – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Manual do Linux – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Referência da API do Kubernetes – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
