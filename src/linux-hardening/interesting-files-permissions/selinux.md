@@ -143,7 +143,7 @@ restorecon -nvr / 2>/dev/null | head -n 50
 matchpathcon -V /etc/passwd /etc/shadow /usr/local/bin/* 2>/dev/null
 ```
 
-微妙ですが有用な点が1つあります。通常の `restorecon` では、疑わしいラベルが常に完全に元に戻るとは限りません。対象の type が `customizable_types` に含まれている場合、完全にリセットするには `-F` が必要になることがあります。攻撃者の視点では、これが、通常とは異なる `chcon` が「すでに restorecon を実行した」という簡単なクリーンアップの後も残ることがある理由です。<sup>[[8]](#references)</sup>
+微妙ですが有用な点が1つあります。通常の `restorecon` では、**疑わしいラベルが常に完全に元に戻るとは限りません**。対象の type が `customizable_types` に含まれている場合、完全にリセットするには `-F` が必要になることがあります。攻撃者の視点では、これが、通常とは異なる `chcon` が「すでに restorecon を実行した」という簡単なクリーンアップの後も残ることがある理由です。<sup>[[8]](#references)</sup>
 
 ```bash
 grep -R . /etc/selinux/*/contexts/customizable_types 2>/dev/null | head
