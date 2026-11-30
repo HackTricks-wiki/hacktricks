@@ -18,7 +18,7 @@ Düşük seviyeli runtime, kernel sınırına en yakın bileşendir. Namespace�
 
 ### `runc`
 
-`runc`, referans OCI runtime’ıdır ve en iyi bilinen uygulama olmaya devam etmektedir. Docker, containerd ve birçok Kubernetes dağıtımında yoğun şekilde kullanılır. Yaygın olduğu ve Linux container denince birçok kişinin aklına gelen temel modeli belirlediği için, kamuya açık araştırmaların ve exploit materyallerinin önemli bir kısmı `runc` tarzı ortamları hedefler. Bu nedenle `runc`’ı anlamak, klasik container isolation için güçlü bir zihinsel model sağlar.
+`runc`, referans OCI runtime’ıdır ve en iyi bilinen uygulama olmaya devam etmektedir. Docker, containerd ve birçok Kubernetes dağıtımında yoğun şekilde kullanılır. Yaygın olduğu ve Linux container denince birçok kişinin aklına gelen temel modeli `runc` belirlediği için, kamuya açık araştırmaların ve exploit materyallerinin önemli bir kısmı `runc` tarzı ortamları hedefler. Bu nedenle `runc`’ı anlamak, klasik container isolation için güçlü bir zihinsel model sağlar.
 
 ### `crun`
 
