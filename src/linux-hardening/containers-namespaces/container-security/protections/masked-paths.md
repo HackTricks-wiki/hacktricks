@@ -109,7 +109,7 @@ Sử dụng kiểm tra mount chính xác vì file bị che vẫn có thể tồn
 
 ## Runtime Defaults
 
-| Runtime / platform | Trạng thái mặc định | Hành vi mặc định | Cách làm suy yếu thường gặp |
+| Môi trường thực thi / nền tảng | Trạng thái mặc định | Hành vi mặc định | Cách làm suy yếu thường gặp |
 | --- | --- | --- | --- |
 | Docker Engine | Mặc định được bật | Docker xác định danh sách đường dẫn bị che mặc định | cho phép truy cập các mount host proc/sys, `--privileged` |
 | Podman | Mặc định được bật | Podman áp dụng các đường dẫn bị che mặc định, trừ khi được bỏ che thủ công | `--security-opt unmask=ALL`, bỏ che có chọn lọc, `--privileged` |
