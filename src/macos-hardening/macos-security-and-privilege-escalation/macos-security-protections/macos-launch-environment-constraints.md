@@ -17,7 +17,7 @@ Có 4 loại constraint:
 - **Responsible Constraints**: Constraint áp dụng cho **tiến trình gọi dịch vụ** trong giao tiếp XPC
 - **Library load constraints**: Dùng library load constraint để mô tả có chọn lọc đoạn code có thể được tải
 
-Vì vậy, khi một tiến trình cố gắng khởi chạy một tiến trình khác — bằng cách gọi `execve(_:_:_:)` hoặc `posix_spawn(_:_:_:_:_:_:)` — hệ điều hành kiểm tra xem tệp **executable** có **đáp ứng** **self constraint** của chính nó hay không. Hệ điều hành cũng kiểm tra xem executable của **tiến trình cha** có **đáp ứng parent constraint** của executable đó hay không, và executable của **tiến trình chịu trách nhiệm** có **đáp ứng responsible process constraint** của executable đó hay không. Nếu bất kỳ launch constraint nào không được đáp ứng, hệ điều hành sẽ không chạy chương trình.
+Vì vậy, khi một tiến trình cố gắng khởi chạy một tiến trình khác — bằng cách gọi `execve(_:_:_:)` hoặc `posix_spawn(_:_:_:_:_:_:)` — hệ điều hành kiểm tra xem tệp **executable** có **đáp ứng** **self constraint** của chính nó hay không. Hệ điều hành cũng kiểm tra xem executable của **tiến trình** **cha** có **đáp ứng** **parent constraint** của executable đó hay không, và executable của **tiến trình** **chịu trách nhiệm** có **đáp ứng responsible process constraint** của executable đó hay không. Nếu bất kỳ launch constraint nào không được đáp ứng, hệ điều hành sẽ không chạy chương trình.
 
 Nếu bất kỳ phần nào của **library constraint không đúng** khi tải một library, tiến trình của bạn **sẽ không tải** library đó.
 
