@@ -4,7 +4,7 @@
 
 ## अवलोकन
 
-UTS namespace process द्वारा देखे जाने वाले **hostname** और **NIS domain name** को अलग करता है। पहली नज़र में यह mount, PID या user namespaces की तुलना में मामूली लग सकता है, लेकिन यह container को अपने अलग host जैसा दिखाने में महत्वपूर्ण भूमिका निभाता है। इस namespace के अंदर workload ऐसा hostname देख सकता है और कभी-कभी बदल भी सकता है, जो मशीन के लिए global होने के बजाय उस namespace तक सीमित होता है।
+UTS namespace process द्वारा देखे जाने वाले **hostname** और **NIS domain name** को अलग करता है। पहली नज़र में यह mount, PID या user namespaces की तुलना में मामूली लग सकता है, लेकिन यह container को अपने अलग host जैसा दिखाने में महत्वपूर्ण भूमिका निभाता है। इस namespace के अंदर workload ऐसा hostname देख सकता है और कभी-कभी बदल भी सकता है, जो मशीन के लिए global होने के बजाय उस namespace तक सीमित होता है। <sup>[[1]](#references)</sup>
 
 अपने आप में, यह आमतौर पर breakout story का मुख्य केंद्र नहीं होता। हालांकि, जब host UTS namespace साझा किया जाता है, तो पर्याप्त privileges वाला process host की identity-related settings को प्रभावित कर सकता है, जो operational रूप से महत्वपूर्ण और कभी-कभी security के लिहाज़ से भी प्रभाव डाल सकता है।
 
@@ -21,7 +21,7 @@ hostname में किया गया बदलाव उसी namespace �
 
 ## Runtime उपयोग
 
-सामान्य containers को एक isolated UTS namespace मिलता है। Docker और Podman `--uts=host` के माध्यम से host UTS namespace से जुड़ सकते हैं, और इसी तरह के host-sharing patterns अन्य runtimes और orchestration systems में भी दिखाई दे सकते हैं। हालांकि, अधिकांश समय private UTS isolation सामान्य container setup का ही हिस्सा होती है और इसके लिए operator का बहुत कम ध्यान आवश्यक होता है।
+सामान्य containers को एक isolated UTS namespace मिलता है। Docker और Podman `--uts=host` के माध्यम से host UTS namespace से जुड़ सकते हैं, और इसी तरह के host-sharing patterns अन्य runtimes और orchestration systems में भी दिखाई दे सकते हैं। हालांकि, अधिकांश समय private UTS isolation सामान्य container setup का ही हिस्सा होती है और इसके लिए operator का बहुत कम ध्यान आवश्यक होता है। <sup>[[2]](#references)</sup>
 
 ## Security प्रभाव
 
@@ -69,5 +69,10 @@ cat /proc/sys/kernel/hostname   # Kernel hostname value in this namespace
 - यह आमतौर पर PID, mount या user namespace से जुड़ी समस्याओं की तुलना में कम प्राथमिकता वाली finding होती है, लेकिन फिर भी यह पुष्टि करती है कि process वास्तव में कितना isolated है।
 
 अधिकांश environments में, UTS namespace को isolation की एक सहायक layer के रूप में समझना सबसे उचित है। breakout में यह शायद ही कभी पहली चीज़ होती है जिसकी आप जाँच करते हैं, लेकिन फिर भी यह container view की overall consistency और safety का हिस्सा है।
+
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
+
+- [1] [Linux मैनुअल – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Linux कंटेनर नेमस्पेस](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
