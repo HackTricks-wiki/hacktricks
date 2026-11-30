@@ -54,7 +54,7 @@ Istnieje również ważna interakcja z seccomp. Zadania bez uprawnień zazwyczaj
 
 ## Błędne konfiguracje
 
-Najczęstszym problemem jest po prostu niewłączenie tego mechanizmu w środowiskach, w których byłby kompatybilny. W Kubernetes pozostawienie włączonego `allowPrivilegeEscalation` jest często domyślnym błędem operacyjnym. W Docker i Podman pominięcie odpowiedniej opcji bezpieczeństwa daje ten sam efekt. Innym często występującym błędem jest założenie, że skoro kontener nie jest „privileged”, przejścia uprawnień podczas `exec` automatycznie nie mają znaczenia.
+Najczęstszym problemem jest po prostu niewłączenie tego mechanizmu w środowiskach, w których byłby kompatybilny. W Kubernetes pozostawienie włączonego `allowPrivilegeEscalation` jest często domyślnym błędem operacyjnym. W Docker i Podman pominięcie odpowiedniej opcji bezpieczeństwa daje ten sam efekt. Innym często występującym błędem jest założenie, że skoro kontener nie jest „privileged”, przejścia uprawnień podczas exec automatycznie nie mają znaczenia.
 
 Bardziej subtelny problem w Kubernetes polega na tym, że `allowPrivilegeEscalation: false` **nie jest respektowane w oczekiwany sposób**, gdy kontener jest `privileged` lub ma `CAP_SYS_ADMIN`. Dokumentacja Kubernetes API wskazuje, że w takich przypadkach `allowPrivilegeEscalation` jest efektywnie zawsze ustawione na true.<sup>[[2]](#references)</sup> W praktyce oznacza to, że to pole należy traktować jako jeden z sygnałów opisujących końcowy poziom zabezpieczeń, a nie jako gwarancję, że runtime ostatecznie ustawił `NoNewPrivs: 1`.
 
