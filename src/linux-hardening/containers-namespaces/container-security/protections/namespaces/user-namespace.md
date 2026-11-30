@@ -4,13 +4,13 @@
 
 ## Muhtasari
 
-User namespace hubadilisha maana ya user na group IDs kwa kuruhusu kernel ku-map IDs zinazoonekana ndani ya namespace kwenda kwenye IDs tofauti zilizo nje yake. Hii ni mojawapo ya protections muhimu zaidi za kisasa za containers kwa sababu inashughulikia moja kwa moja tatizo kubwa la kihistoria katika classic containers: **root ndani ya container ilikuwa karibu kupita kiasi na root kwenye host**.
+User namespace hubadilisha maana ya user na group IDs kwa kuruhusu kernel ku-map IDs zinazoonekana ndani ya namespace kwenda kwenye IDs tofauti zilizo nje yake. Hii ni mojawapo ya protections muhimu zaidi za kisasa za containers kwa sababu inashughulikia moja kwa moja tatizo kubwa la kihistoria katika classic containers: **root ndani ya container ilikuwa karibu kupita kiasi na root kwenye host**. <sup>[[1]](#references)</sup>
 
 Kwa kutumia user namespaces, process inaweza kuendeshwa kama UID 0 ndani ya container na bado ihusishwe na unprivileged UID range kwenye host. Hii inamaanisha kwamba process inaweza kufanya kazi kama root kwa tasks nyingi za ndani ya container, huku ikiwa na uwezo mdogo zaidi kwa mtazamo wa host. Hii haisuluhishi kila tatizo la container security, lakini inabadilisha kwa kiasi kikubwa madhara ya container compromise.
 
 ## Uendeshaji
 
-User namespace huwa na mapping files kama `/proc/self/uid_map` na `/proc/self/gid_map` zinazoeleza jinsi namespace IDs zinavyotafsiriwa kuwa parent IDs. Ikiwa root ndani ya namespace ime-map kuwa unprivileged host UID, basi operations ambazo zingehitaji host root halisi hazibebi uzito uleule. Hii ndiyo sababu user namespaces ni msingi wa **rootless containers**, na kwa nini ni mojawapo ya tofauti kubwa kati ya default za zamani za rootful containers na miundo ya kisasa zaidi ya least-privilege.
+User namespace huwa na mapping files kama `/proc/self/uid_map` na `/proc/self/gid_map` zinazoeleza jinsi namespace IDs zinavyotafsiriwa kuwa parent IDs. Ikiwa root ndani ya namespace ime-map kuwa unprivileged host UID, basi operations ambazo zingehitaji host root halisi hazibebi uzito uleule. Hii ndiyo sababu user namespaces ni msingi wa **rootless containers**, na kwa nini ni mojawapo ya tofauti kubwa kati ya default za zamani za rootful containers na miundo ya kisasa zaidi ya least-privilege. <sup>[[1]](#references)</sup>
 
 Jambo hili ni la hila lakini muhimu sana: root ndani ya container haijaondolewa, bali **imetafsiriwa**. Process bado hupata mazingira yanayofanana na root locally, lakini host haipaswi kuichukulia kama root kamili.
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## Matumizi ya Runtime
 
-Rootless Podman ni mojawapo ya mifano iliyo wazi zaidi ya user namespaces kutumiwa kama security mechanism ya msingi. Rootless Docker pia inazitegemea. Docker's userns-remap support huboresha usalama katika rootful daemon deployments pia, ingawa kihistoria deployments nyingi ziliiacha ikiwa imezimwa kwa sababu za compatibility. Support ya Kubernetes kwa user namespaces imeboreshwa, lakini adoption na defaults hutofautiana kulingana na runtime, distro, na cluster policy. Mifumo ya Incus/LXC pia hutegemea kwa kiasi kikubwa UID/GID shifting na mawazo ya idmapping.
+Rootless Podman ni mojawapo ya mifano iliyo wazi zaidi ya user namespaces kutumiwa kama security mechanism ya msingi. Rootless Docker pia inazitegemea. Docker's `userns-remap` support huboresha usalama katika rootful daemon deployments pia, ingawa kihistoria deployments nyingi ziliiacha ikiwa imezimwa kwa sababu za compatibility. Support ya Kubernetes kwa user namespaces imeboreshwa, lakini adoption na defaults hutofautiana kulingana na runtime, distro, na cluster policy. Mifumo ya Incus/LXC pia hutegemea kwa kiasi kikubwa UID/GID shifting na mawazo ya idmapping. Katika klasta za Kubernetes zinazotumia kipengele hiki, Pod inaweza kutumia nafasi ya majina ya mtumiaji kwa kuweka `hostUsers: false`. <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 Mwelekeo wa jumla uko wazi: environments zinazotumia user namespaces kwa umakini kwa kawaida hutoa jibu bora kwa swali "container root inamaanisha nini hasa?" kuliko environments ambazo hazitumii.
 
@@ -114,5 +114,12 @@ Kinachovutia hapa:
 - Faili za mapping zina thamani zaidi kuliko `id` pekee, kwa sababu `id` huonyesha tu utambulisho wa ndani wa namespace.
 
 Ikiwa workload inaendeshwa kama UID 0 na mapping inaonyesha kwamba hii inalingana kwa karibu na host root, unapaswa kutafsiri privileges zilizobaki za container kwa ukali zaidi.
+
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
+
+- [1] [Mwongozo wa Linux – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – Kutenga kontena kwa nafasi za majina za watumiaji](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – Nafasi za majina za watumiaji](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – Usalama na kontena zisizo na haki maalum](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
