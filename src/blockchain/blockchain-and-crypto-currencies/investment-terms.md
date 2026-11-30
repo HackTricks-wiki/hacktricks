@@ -48,7 +48,7 @@ Opsiyon alıcısı, sözleşme koşullarına göre kullanma hakkı elde eder; an
 ### 1. **Yükümlülük ve Hak:**
 
 * **Vadeli İşlemler:** Bir vadeli işlem sözleşmesi alıp sattığınızda, gelecekteki belirli bir tarihte bir varlığı belirli bir fiyattan almak veya satmak için **bağlayıcı bir anlaşma** yapmış olursunuz. Sözleşme bu tarihten önce kapatılmadığı sürece hem alıcı hem de satıcı, vade sonunda sözleşmeyi yerine getirmekle **yükümlüdür**.
-* **Opsiyonlar:** Opsiyonlarda, belirli bir fiyat üzerinden ve belirli bir vade tarihinden önce veya bu tarihte bir varlığı alma (**call opsiyonu**) ya da satma (**put opsiyonu**) hakkınız vardır; ancak bunu yapmak zorunda değilsiniz. **Alıcı**, işlemi gerçekleştirme hakkına sahiptir; alıcı opsiyonu kullanmaya karar verirse **satıcı** işlemi yerine getirmekle yükümlüdür.
+* **Opsiyonlar:** Opsiyonlarda, belirli bir fiyat üzerinden ve belirli bir vade tarihinden önce veya bu tarihte bir varlığı almak (**call opsiyonu**) ya da satmak (**put opsiyonu**) için **bir hakkınız vardır ama bunu kullanmak zorunda değilsiniz**. **Alıcı**, işlemi gerçekleştirme hakkına sahiptir; alıcı opsiyonu kullanmaya karar verirse **satıcı** işlemi yerine getirmekle yükümlüdür.
 
 ### 2. **Risk:**
 
