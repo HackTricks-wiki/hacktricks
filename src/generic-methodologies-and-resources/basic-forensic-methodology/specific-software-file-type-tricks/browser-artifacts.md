@@ -29,7 +29,7 @@ Firefox organizuje korisničke podatke u profile, koji se čuvaju na posebnim lo
 - **MacOS**: `/Users/$USER/Library/Application Support/Firefox/Profiles/`
 - **Windows**: `%userprofile%\AppData\Roaming\Mozilla\Firefox\Profiles\`
 
-Datoteka `profiles.ini` u ovim direktorijumima sadrži spisak korisničkih profila. Podaci svakog profila čuvaju se u fascikli čiji je naziv naveden u promenljivoj `Path` u datoteci `profiles.ini`, koja se nalazi u istom direktorijumu. Ako fascikla profila nedostaje, možda je obrisana.
+Datoteka `profiles.ini` u ovim direktorijumima sadrži spisak korisničkih profila. Podaci svakog profila čuvaju se u fascikli čiji je naziv naveden u promenljivoj `Path` u datoteci `profiles.ini`. Fascikla profila nalazi se u istom direktorijumu kao i datoteka `profiles.ini`. Ako fascikla profila nedostaje, možda je obrisana.
 
 U svakoj fascikli profila nalazi se nekoliko važnih datoteka:<sup>[[1]](#references)</sup>
 
