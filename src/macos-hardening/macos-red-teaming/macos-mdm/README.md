@@ -75,7 +75,7 @@ DEPが提供する登録の容易さは便利である一方、セキュリテ�
 
 ## シリアル番号
 
-2010年以降に製造されたAppleデバイスのシリアル番号は、一般に **12文字の英数字**で構成されます。**先頭3桁は製造場所**、続く **2桁は製造年と週**、その次の **3桁は一意の識別子**、**末尾4桁はモデル番号**を表します。
+2010年以降に製造されたAppleデバイスのシリアル番号は、一般に **12文字の英数字**で構成されます。**先頭3桁は製造場所**、続く **2桁**は製造 **年** と **週**、その次の **3桁**は **一意の** **識別子**、**末尾** の **4桁**は **モデル番号** を表します。
 
 
 {{#ref}}
@@ -94,7 +94,7 @@ macos-serial-number.md
 
 ![シリアル番号 - 登録と管理の手順: 7. MDMコマンドの発行 (デバイス)](<../../../images/image (694).png>)
 
-`/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` ファイルは、登録プロセスの**高レベルな「手順」**とみなせる関数をエクスポートします。
+`/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` ファイルは、登録プロセスの**高レベルな「手順**」とみなせる関数をエクスポートします。
 
 ### ステップ4: DEP check-in - Activation Recordの取得
 
@@ -105,7 +105,7 @@ macos-serial-number.md
 または `sudo profiles show -type enrollment` を実行したときに発生します。
 
 - **デバイスがDEPに対応しているか**を判定する
-- Activation Recordは、DEP「プロファイル」の内部名称
+- Activation Recordは、 **DEP「プロファイル」** の内部名称
 - デバイスがインターネットに接続されるとすぐに開始する
 - **`CPFetchActivationRecord`** によって実行される
 - XPC経由で **`cloudconfigurationd`** が実装する。**Setup Assistant** (デバイスの初回起動時) または **`profiles`** コマンドが、このデーモンに**接続して**Activation Recordを取得する。
@@ -145,12 +145,12 @@ Activation Recordの取得は、**`MCTeslaConfigurationFetcher`** によって�
 - **デバイスID証明書 (APNSから取得)** を使って署名される
 - **証明書チェーン**には有効期限切れの **Apple iPhone Device CA** が含まれる
 
-![ステップ4: DEP check-in - Activation Recordの取得 - ステップ5: プロファイルの取得: デバイスID証明書 (APNSから取得) を使って署名される](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![ステップ4: DEP check-in - Activation Recordの取得 - ステップ5: プロファイルの取得: デバイスID証明書 (APNSから取得) を使って署名される](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### ステップ6: プロファイルのインストール
 
 - 取得したプロファイルは**システムに保存される**
-- この手順は (setup assistant内では) 自動的に開始する
+- この手順は (**setup assistant** 内では) 自動的に開始する
 - **`CPInstallActivationProfile`** によって実行される
 - XPC経由でmdmclientが実装する
   - コンテキストに応じてLaunchDaemon (rootとして実行) またはLaunchAgent (ユーザーとして実行)
@@ -161,7 +161,7 @@ Activation Recordの取得は、**`MCTeslaConfigurationFetcher`** によって�
 - 例:
   - Certificate PayloadsにはCertificateService.xpcを使用する
 
-通常、MDMベンダーが提供する **activation profile** には、以下のペイロードが含まれます。
+通常、MDMベンダーが提供する **activation profile** には、 **以下のペイロードが含まれます**。
 
 - `com.apple.mdm`: デバイスをMDMに**登録**する
 - `com.apple.security.scep`: デバイスに**クライアント証明書**を安全に提供する。
@@ -194,7 +194,7 @@ Activation Recordの取得は、**`MCTeslaConfigurationFetcher`** によって�
 
 ### 他の組織へのデバイス登録
 
-割り当てられたシリアル番号から組織の登録経路を特定できますが、MDM登録が保証されるわけではありません。登録プロファイルを返す前に、サーバーが `configuration_web_url` を通じてユーザー認証を要求する場合があります。割り当て済みのシリアル番号ならすべてデバイス群に登録できると考えず、別の登録経路でこのチェックが省略されていないかを確認してください。<sup>[[3]](#references)</sup>
+割り当てられたシリアル番号から組織の登録経路を特定できますが、MDM登録が保証されるわけでは **ありません**。登録プロファイルを返す前に、サーバーが `configuration_web_url` を通じてユーザー認証を要求する場合があります。割り当て済みのシリアル番号ならすべてデバイス群に登録できると考えず、別の登録経路でこのチェックが省略されていないかを確認してください。<sup>[[3]](#references)</sup>
 
 不正な登録を行う手順については、以下のリンク先を参照してください。侵害後のMDM制御とパッケージ配信については、[macOS Red Teaming](../) を参照してください。
 
