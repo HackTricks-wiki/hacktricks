@@ -85,7 +85,7 @@ Bạn có thể lấy danh sách các profile được hỗ trợ bằng cách c
 ./volatility_2.6_lin64_standalone --info | grep "Profile"
 ```
 
-Nếu muốn sử dụng một **profile mới mà bạn đã tải xuống** (ví dụ profile Linux), bạn cần tạo cấu trúc thư mục sau ở một vị trí nào đó: _plugins/overlays/linux và đặt tệp zip chứa profile vào thư mục này. Sau đó, lấy danh sách các profile bằng cách dùng:
+Nếu muốn sử dụng một **profile mới mà bạn đã tải xuống** (ví dụ profile Linux), bạn cần tạo cấu trúc thư mục sau ở một vị trí nào đó: _plugins/overlays/linux_ và đặt tệp zip chứa profile vào thư mục này. Sau đó, lấy danh sách các profile bằng cách dùng:
 
 ```bash
 ./vol --plugins=/home/kali/Desktop/ctfs/final/plugins --info
@@ -252,7 +252,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-Các lệnh được thực thi trong `cmd.exe` do **`conhost.exe`** quản lý (hoặc **`csrss.exe`** trên các hệ thống trước Windows 7). Điều này có nghĩa là nếu kẻ tấn công chấm dứt **`cmd.exe`** trước khi thu thập memory dump, vẫn có thể khôi phục lịch sử lệnh của phiên từ bộ nhớ của **`conhost.exe`**. Để thực hiện việc này, nếu phát hiện hoạt động bất thường trong các module của console, cần dump bộ nhớ của tiến trình **`conhost.exe`** tương ứng. Sau đó, bằng cách tìm kiếm **strings** trong dump này, có thể trích xuất các dòng lệnh đã sử dụng trong phiên.
+Các lệnh được thực thi trong `cmd.exe` do **`conhost.exe`** quản lý (hoặc `csrss.exe` trên các hệ thống trước Windows 7). Điều này có nghĩa là nếu kẻ tấn công chấm dứt **`cmd.exe`** trước khi thu thập memory dump, vẫn có thể khôi phục lịch sử lệnh của phiên từ bộ nhớ của **`conhost.exe`**. Để thực hiện việc này, nếu phát hiện hoạt động bất thường trong các module của console, cần dump bộ nhớ của tiến trình **`conhost.exe`** tương ứng. Sau đó, bằng cách tìm kiếm **strings** trong dump này, có thể trích xuất các dòng lệnh đã sử dụng trong phiên.
 
 ### Môi trường
 
