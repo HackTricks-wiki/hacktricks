@@ -44,11 +44,11 @@ SpiderSuite ist ein plattformübergreifender Web Crawler für Security-Professio
 
 1. Eine URL auswählen und crawlen
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="SpiderSuite-Fenster mit hervorgehobenem URL-Feld"><figcaption></figcaption></figure>
 
 2. Graph anzeigen
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="SpiderSuite-Graph mit Verbindungen zwischen gefundenen Seiten"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon ist eine kostenlose, quelloffene und plattformübergreifende
 
 1. Neues Projekt erstellen
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon mit hervorgehobenem Menüpunkt New Model"><figcaption></figcaption></figure>
 
 Manchmal kann es so aussehen:
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="Formular für ein neues Bedrohungsmodell mit Projektfeldern und der Schaltfläche Add Diagram"><figcaption></figcaption></figure>
 
 2. Neues Projekt starten
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Threat-Dragon-Projekt mit einer Vorschau des neuen Diagramms"><figcaption></figcaption></figure>
 
 3. Neues Projekt speichern
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="Dialog zum Speichern der Datei mit dem Bedrohungsmodell"><figcaption></figcaption></figure>
 
 4. Dein Model erstellen
 
 Du kannst Tools wie den SpiderSuite Crawler verwenden, um Inspiration zu erhalten. Ein grundlegendes Model könnte etwa so aussehen:
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="Datenflussdiagramm mit Besucher, Firewall, Webservern und Datenbank über Vertrauensgrenzen hinweg"><figcaption></figcaption></figure>
 
 Eine kurze Erklärung zu den Entitäten:
 
@@ -90,21 +90,21 @@ Eine kurze Erklärung zu den Entitäten:
 
 Zuerst musst du die Ebene auswählen, der du eine Bedrohung hinzufügen möchtest.
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Ausgewählter Prozess im Threat-Dragon-Diagramm mit hervorgehobener Schaltfläche Add Threat"><figcaption></figcaption></figure>
 
 Jetzt kannst du die Bedrohung erstellen.
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="Formular New Threat für den ausgewählten Prozess"><figcaption></figcaption></figure>
 
 Beachte, dass es einen Unterschied zwischen Actor Threats und Process Threats gibt. Wenn du eine Bedrohung zu einem Actor hinzufügen würdest, könntest du nur „Spoofing“ und „Repudiation“ auswählen. Da wir in unserem Beispiel jedoch eine Bedrohung zu einer Process-Entität hinzufügen, sehen wir im Fenster zur Bedrohungserstellung Folgendes:
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="STRIDE-Bedrohungskategorien im Menü Type"><figcaption></figcaption></figure>
 
 6. Fertig
 
 Dein fertiges Model sollte nun ungefähr so aussehen. So erstellst du ein einfaches Threat Model mit OWASP Threat Dragon.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Fertiges Datenflussdiagramm mit einem markierten Webserver"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
