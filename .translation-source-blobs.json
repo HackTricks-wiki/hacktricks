@@ -31,6 +31,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md": "0d8609d321dc26445419833ff9ea4f56ce72c48e",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md": "e215d01d67c76b96c100de43c06c1ebe443b4d7e",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/desofuscation-vbs-cscript.exe.md": "a8e111b5a1c10c520c899ccde3e8e6f52f0819fd",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/local-cloud-storage.md": "72d4a5162c37791821527650115e0454ec28a4d3",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/mach-o-entitlements-and-ipsw-indexing.md": "15cb3884eda98b67d23eedbbeedeb41b3ddc7a67",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "966260eef12bb4727f5643256e8a0f98e1106876",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
