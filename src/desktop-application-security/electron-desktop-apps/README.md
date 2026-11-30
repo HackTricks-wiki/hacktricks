@@ -105,6 +105,10 @@ Example Payloads (Linux & MacOS):
   onerror="alert(require('child_process').execSync('uname -a').toString());" />
 ```
 
+### Popup handling in embedded previews
+
+When an Electron app embeds scriptable HTML and patches `window.open` only in the preview, a newly created child frame may still expose an unmodified popup API. In the reported ChatGPT Classic client, that call opened a popup without a user gesture. This was client-specific, and the preview was later fixed. See the [child-frame popup technique](../../pentesting-web/xss-cross-site-scripting/iframes-in-xss-and-csp.md#child-frame-popup-api-bypasses-a-patched-wrapper) for the sandbox prerequisites and example.<sup>[[26]](#references)</sup>
+
 ### Capture traffic
 
 Modify the start-main configuration and add the use of a proxy such as:
@@ -618,5 +622,4 @@ Former published address for existing bookmarks: [Electron desktop apps](https:/
 - [23] [REA: Reverse Engineer Anything](https://github.com/morluto/rea)
 - [24] [REA JavaScript artifact reconstruction](https://github.com/morluto/rea/blob/main/docs/javascript-artifact-reconstruction.md)
 - [25] [REA cross-layer JavaScript application workflows](https://github.com/morluto/rea/blob/main/docs/javascript-application-workflows.md)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [26] [Check Point Research – ChatGPT Lockdown Mode Bypass](https://research.checkpoint.com/2026/chatgpt-lockdown-mode-bypass-phishing-malware-delivery-and-silent-data-exfiltration/)
