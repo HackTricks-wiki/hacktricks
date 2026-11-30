@@ -15,7 +15,7 @@ Beim Zugriff auf eine Datei überprüft das System den Sicherheitsdeskriptor des
 
 Wenn ein übergeordnetes Verzeichnis Full Control gewährt, eine untergeordnete Datei das Lesen jedoch verweigert, überprüfe die effektive DACL, den Besitzer und die Vererbung der **untergeordneten Datei** separat. Zum Ändern der DACL dieser Datei benötigst du `WRITE_DAC` für die Datei oder das entsprechende Besitzerrecht. [Microsoft definiert `WRITE_DAC`](https://learn.microsoft.com/en-us/windows/win32/secauthz/standard-access-rights) und [dokumentiert den impliziten Zugriff des Besitzers](https://learn.microsoft.com/en-us/windows/win32/secauthz/owner-of-a-new-object). Berechtigungen für das übergeordnete Verzeichnis allein belegen weder, dass die untergeordnete Datei gelesen werden kann, noch, dass ihre DACL geändert werden kann.
 
-### **Key Components**
+### <span class="translation-source-anchor" id="key-components"></span>**Zentrale Bestandteile**
 
 - **DACL:** Enthält ACEs, die Benutzern und Gruppen Zugriffsberechtigungen für ein Objekt gewähren oder verweigern. Sie ist im Wesentlichen die zentrale ACL, die die Zugriffsrechte festlegt.
 - **SACL:** Dient der Überwachung von Zugriffen auf Objekte. Die ACEs legen fest, welche Arten von Zugriffen im Security Event Log protokolliert werden. Das kann bei der Erkennung nicht autorisierter Zugriffsversuche oder der Behebung von Zugriffsproblemen äußerst hilfreich sein.<sup>[[1]](#references)</sup>
