@@ -76,7 +76,9 @@ sudo mount -o ro,loop,offset=$((63 * 512)),noatime /path/to/image.dd /media/part
 
 - Το GPT διατηρεί συμβατότητα με παλαιότερα συστήματα μέσω ενός protective MBR. Αυτό το χαρακτηριστικό βρίσκεται στον χώρο του παλαιού MBR, αλλά έχει σχεδιαστεί ώστε να αποτρέπει παλαιότερα βοηθητικά προγράμματα που βασίζονται σε MBR από το να αντικαταστήσουν κατά λάθος δίσκους GPT, προστατεύοντας έτσι την ακεραιότητα των δεδομένων σε δίσκους με μορφοποίηση GPT.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![Διάταξη δίσκου GPT με προστατευτικό MBR, κύριο πίνακα διαμερισμάτων και εφεδρικό πίνακα στο τέλος του δίσκου](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Hybrid MBR (LBA 0 + GPT)**
 
