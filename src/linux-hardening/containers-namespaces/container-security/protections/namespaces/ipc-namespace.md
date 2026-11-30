@@ -4,13 +4,13 @@
 
 ## Pregled
 
-IPC namespace izoluje **System V IPC objekte** i **POSIX message queues**. To obuhvata shared memory segmente, semafore i message queues koji bi inače bili vidljivi nepovezanim procesima na hostu. U praksi, ovo sprečava da se container proizvoljno poveže sa IPC objektima koji pripadaju drugim workload-ima ili hostu.
+IPC namespace izoluje **System V IPC objekte** i **POSIX message queues**. To obuhvata shared memory segmente, semafore i message queues koji bi inače bili vidljivi nepovezanim procesima na hostu. U praksi, ovo sprečava da se container proizvoljno poveže sa IPC objektima koji pripadaju drugim workload-ima ili hostu. <sup>[[1]](#references)</sup>
 
 U poređenju sa mount, PID ili user namespace-ovima, o IPC namespace-u se često manje govori, ali to ne treba mešati sa nevažnošću. Shared memory i povezani IPC mehanizmi mogu sadržati veoma korisno stanje. Ako je host IPC namespace izložen, workload može dobiti uvid u objekte za koordinaciju između procesa ili podatke koji nikada nisu bili namenjeni za prelazak granice container-a.
 
 ## Rad
 
-Kada runtime kreira novi IPC namespace, proces dobija sopstveni izolovani skup IPC identifikatora. To znači da komande kao što je `ipcs` prikazuju samo objekte dostupne u tom namespace-u. Ako se container umesto toga pridruži host IPC namespace-u, ti objekti postaju deo deljenog globalnog prikaza.
+Kada runtime kreira novi IPC namespace, proces dobija sopstveni izolovani skup IPC identifikatora. To znači da komande kao što je `ipcs` prikazuju samo objekte dostupne u tom namespace-u. Ako se container umesto toga pridruži host IPC namespace-u, ti objekti postaju deo deljenog globalnog prikaza. POSIX objekti deljene memorije dostupni su preko `tmpfs` sistema datoteka, koji je obično montiran na `/dev/shm`. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Ovo je naročito važno u okruženjima u kojima aplikacije ili servisi intenzivno koriste shared memory. Čak i kada container ne može direktno da izvrši breakout samo pomoću IPC-a, namespace može leak-ovati informacije ili omogućiti interference između procesa, što značajno pomaže u kasnijem napadu.
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## Upotreba tokom izvršavanja
 
-Docker i Podman podrazumevano izoluju IPC. Kubernetes obično dodeljuje Pod-u sopstveni IPC namespace, koji dele container-i u istom Pod-u, ali ga podrazumevano ne dele sa host-om. Deljenje host IPC-a je moguće, ali ga treba tretirati kao značajno smanjenje izolacije, a ne kao nevažnu runtime opciju.
+Docker i Podman podrazumevano izoluju IPC. Kubernetes obično dodeljuje Pod-u sopstveni IPC namespace, koji dele container-i u istom Pod-u, ali ga podrazumevano ne dele sa host-om. Deljenje host IPC-a je moguće, ali ga treba tretirati kao značajno smanjenje izolacije, a ne kao nevažnu runtime opciju. U Kubernetesu ovo podešavanje kontroliše polje `hostIPC`. <sup>[[3]](#references)</sup>
 
 ## Pogrešne konfiguracije
 
@@ -86,5 +86,11 @@ mount | grep shm             # Shared-memory mounts, especially /dev/shm
 - Širok `/dev/shm` mount nije automatski bug, ali u nekim okruženjima leak-uje nazive fajlova, artefakte i privremene secrets.
 
 IPC retko dobija toliko pažnje kao veći tipovi namespace-a, ali u okruženjima koja ga intenzivno koriste, njegovo deljenje sa hostom predstavlja veoma važnu security odluku.
+
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [Linux priručnik – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Linux priručnik – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Referenca Kubernetes API-ja – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
