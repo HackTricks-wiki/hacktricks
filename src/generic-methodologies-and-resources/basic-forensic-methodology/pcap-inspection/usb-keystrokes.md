@@ -107,7 +107,7 @@ Bàn phím USB boot gửi báo cáo theo chu kỳ idle ngay cả khi không có 
 
 - chỉ xuất ra các keycode mới được nhấn so với báo cáo trước đó
 - duy trì trạng thái modifier (`Shift`, `Ctrl`, `AltGr`) từ byte 0 hoặc các trường đã phân tích như `usbhid.boot_report.keyboard.modifier.left_shift` và `usbhid.boot_report.keyboard.modifier.right_alt`
-- theo dõi các phím bật/tắt trạng thái như `Caps Lock`, vì chỉ `Shift` không quyết định việc xuất chữ hoa
+- theo dõi các phím bật/tắt trạng thái như `Caps Lock`, vì chỉ Shift không quyết định việc xuất chữ hoa
 - nhớ rằng ID HID usage không phụ thuộc vào bố cục bàn phím: `0x1d` là vị trí phím `z`/`y` vật lý, tùy thuộc vào bố cục bàn phím của máy chủ.<sup>[[9]](#references)</sup>
 
 ## Decoder Python nhanh
