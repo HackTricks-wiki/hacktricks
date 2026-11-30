@@ -10,7 +10,7 @@ import unittest
 from xml.etree import ElementTree
 
 from seo_postprocess import (
-    DEFAULT_LANGUAGES, LOCALIZED_SITE_DESCRIPTIONS, REFERENCE_HEADING, REFERENCE_LABELS,
+    DEFAULT_LANGUAGES, LOCALIZED_SITE_DESCRIPTIONS, MACF_CHAPTER, REFERENCE_HEADING, REFERENCE_LABELS,
     SITE_DESCRIPTIONS, generate_language_sitemap, localize_reference_heading, process_pages, update_document,
 )
 
@@ -74,6 +74,21 @@ class TranslationMetadataTests(unittest.TestCase):
                 localized = REFERENCE_HEADING.replace(">References<", f">{label}<")
                 self.assertEqual(updated, REFERENCE_HEADING + f'<main>{citation}{localized}<pre>{example}</pre></main>')
                 self.assertEqual(localize_reference_heading(updated, language), updated)
+
+    def test_macf_readme_links_use_published_chapter_routes(self):
+        sandbox = '<a href="macos-sandbox/README.html">Sandbox</a>'
+        tcc = '<a href="macos-tcc/README.html#architecture">TCC</a>'
+        example = html.escape(sandbox)
+        source = f'<html><head><title>Security</title></head><main>{sandbox}{tcc}<pre>{example}</pre></main></html>'
+
+        def render(page):
+            return update_document(source, self.site, "pt", page, self.languages, "en", "Book", "2025-01-01")
+
+        corrected = render(MACF_CHAPTER)
+        self.assertIn('href="macos-sandbox/index.html"', corrected)
+        self.assertIn('href="macos-tcc/index.html#architecture"', corrected)
+        self.assertIn(example, corrected)
+        self.assertIn(sandbox, render(Path("other.html")))
 
     def test_chapter_only_metadata_keeps_other_artifacts_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:
