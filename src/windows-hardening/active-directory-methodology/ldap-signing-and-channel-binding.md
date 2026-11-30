@@ -36,7 +36,7 @@ LDAP relay/MITM saldırıları, kimliği doğrulanmış bir LDAP context elde et
 - **İstemci GPO'su**: `Network security: LDAP client signing requirements` = `Require signing` (modern Windows'ta varsayılan olan `Negotiate signing` yerine).<sup>[[1]](#references)</sup>
 - **DC GPO'su**:
   - Eski: `Domain controller: LDAP server signing requirements` = `Require signing` (varsayılan `None` değeridir).<sup>[[2]](#references)</sup>
-  - **Server 2025**: Eski politikayı `None` olarak bırakın ve `LDAP server signing requirements Enforcement` = `Enabled` olarak ayarlayın (`Not Configured` varsayılan olarak zorlamayı etkinleştirir; önlemek için `Disabled` olarak ayarlayın).<sup>[[1]](#references)</sup>
+  - **Server 2025**: Eski politikayı `None` olarak bırakın ve `LDAP server signing requirements Enforcement` = `Enabled` olarak ayarlayın (Not Configured varsayılan olarak zorlamayı etkinleştirir; önlemek için `Disabled` olarak ayarlayın).<sup>[[1]](#references)</sup>
 - **Uyumluluk**: Simple bind veya imzasız SASL bind kullanan Windows dışı cihaz ve uygulamaların envanterini çıkarın. Microsoft, desteği sürdürülen Windows sürümlerindeki desteği belgeler; eski istemcilerle uyumluluk açıklamaları, XP sürümü eşiğine indirgenmek yerine gerçek istemci yığınıyla doğrulanmalıdır.<sup>[[2]](#references)</sup>
 
 ## Relay yolları ve imzalı SASL ile yeniden kimlik doğrulama
