@@ -524,6 +524,7 @@
 - [iOS Sızma Testi](mobile-pentesting/ios-pentesting/README.md)
   - [Air Keyboard Uzaktan Girdi Enjeksiyonu](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [iOS Uygulama Eklentileri](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [iOS Uygulama Niyetleri ve Kestirmeler](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [iOS Temelleri](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [iOS Temel Test İşlemleri](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [iOS Burp Suite Yapılandırması](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
