@@ -223,7 +223,7 @@ Il comando **`diskutil apfs list`** elenca i **dettagli dei volumi APFS** e il r
 </strong>|   |   Capacity Consumed:         12819210240 B (12.8 GB)
 |   |   Sealed:                    Broken
 |   |   FileVault:                 Yes (Unlocked)
-|   |   Encrypted:                No
+|   |   Encrypted:                 No
 |   |   |
 |   |   Snapshot:                  FAA23E0C-791C-43FF-B0E7-0E1C0810AC61
 |   |   Snapshot Disk:             disk3s1s1
@@ -231,13 +231,13 @@ Il comando **`diskutil apfs list`** elenca i **dettagli dei volumi APFS** e il r
 </strong><strong>|   |   Snapshot Sealed:           Yes
 </strong>[...]
 +-> Volume disk3s5 281959B7-07A1-4940-BDDF-6419360F3327
-|   ---------------------------------------------------
-|   APFS Volume Disk (Role):   disk3s5 (Data)
-|   Name:                      Macintosh HD - Data (Case-insensitive)
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk3s5 (Data)
+    |   Name:                      Macintosh HD - Data (Case-insensitive)
 <strong>    |   Mount Point:               /System/Volumes/Data
 </strong><strong>    |   Capacity Consumed:         412071784448 B (412.1 GB)
 </strong>    |   Sealed:                    No
-|   FileVault:                 Yes (Unlocked)
+    |   FileVault:                 Yes (Unlocked)
 </code></pre>
 
 Nel precedente output è possibile vedere che le **posizioni accessibili all'utente** sono montate in `/System/Volumes/Data`.
