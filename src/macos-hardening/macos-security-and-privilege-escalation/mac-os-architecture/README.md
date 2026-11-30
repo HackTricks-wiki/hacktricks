@@ -1,126 +1,121 @@
-# macOS Kernel और System Extensions
+# <span class="translation-source-anchor" id="macos-kernel-और-system-extensions"></span><span class="translation-source-anchor" id="macos-kernel--system-extensions"></span>macOS का कर्नेल और सिस्टम एक्सटेंशन
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## XNU Kernel
+## <span class="translation-source-anchor" id="xnu-kernel"></span>XNU कर्नेल
 
-**macOS का core XNU है**, जिसका अर्थ "X is Not Unix" है। यह kernel मूल रूप से **Mach microkernel** (जिसकी चर्चा बाद में की जाएगी) और Berkeley Software Distribution (**BSD**) के elements से बना है। XNU **I/O Kit नामक system के जरिए kernel drivers** के लिए भी platform प्रदान करता है। XNU kernel Darwin open source project का हिस्सा है, जिसका अर्थ है कि **इसका source code freely accessible है**।
+**macOS का कर्नेल XNU है**। इसका नाम “X is Not Unix” से बना है। यह एक हाइब्रिड कर्नेल है, जिसमें Mach, BSD के घटक और C++ में लिखा I/O Kit ड्राइवर फ़्रेमवर्क शामिल हैं। Apple, XNU का सोर्स ट्री प्रकाशित करता है, जिसमें `osfmk`, `bsd` और `iokit` सबसिस्टम शामिल हैं। <sup>[[1]](#references)</sup><sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
 
-Security researcher या Unix developer के दृष्टिकोण से, **macOS** एक elegant GUI और कई custom applications वाले **FreeBSD** system जैसा **similar** महसूस हो सकता है। BSD के लिए विकसित अधिकांश applications macOS पर बिना modifications के compile और run हो जाएंगे, क्योंकि Unix users से परिचित सभी command-line tools macOS में मौजूद हैं। हालांकि, क्योंकि XNU kernel में Mach शामिल है, traditional Unix-like system और macOS के बीच कुछ महत्वपूर्ण differences हैं, और ये differences potential issues पैदा कर सकते हैं या unique advantages प्रदान कर सकते हैं।
+सुरक्षा शोधकर्ता या Unix डेवलपर के नज़रिए से **macOS** एक आकर्षक ग्राफ़िकल इंटरफ़ेस और कई विशिष्ट अनुप्रयोगों वाले **FreeBSD** सिस्टम से काफ़ी **मिलता-जुलता** लग सकता है। macOS में Unix उपयोगकर्ताओं के परिचित कमांड लाइन टूल मौजूद हैं, इसलिए BSD के लिए विकसित अधिकांश अनुप्रयोग बिना बदलाव के macOS पर कम्पाइल होकर चल सकते हैं। फिर भी, XNU में Mach शामिल होने से macOS और पारंपरिक Unix-जैसे सिस्टम में महत्वपूर्ण अंतर हैं। इनसे समस्याएँ भी आ सकती हैं और विशेष लाभ भी मिल सकते हैं।
 
-Open source version of XNU: [https://opensource.apple.com/source/xnu/](https://opensource.apple.com/source/xnu/)
+XNU के ओपन सोर्स रिलीज़ Apple की आधिकारिक वितरण रिपॉज़िटरी में उपलब्ध हैं। <sup>[[1]](#references)</sup>
 
 ### Mach
 
-Mach एक **microkernel** है जिसे **UNIX-compatible** बनाया गया है। इसके प्रमुख design principles में से एक था **kernel** space में चलने वाले **code** की मात्रा को **कम करना** और इसके बजाय file system, networking और I/O जैसे कई typical kernel functions को **user-level tasks के रूप में run** करने देना।
+Mach एक **माइक्रोकर्नेल** है, जिसे **UNIX के अनुकूल** बनाया गया। इसका एक मुख्य डिज़ाइन सिद्धांत **कर्नेल** स्पेस में चलने वाले **कोड** की मात्रा **कम से कम रखना** था, ताकि फ़ाइल सिस्टम, नेटवर्किंग और I/O जैसे सामान्य कर्नेल कार्य **यूज़र स्पेस के टास्क के रूप में चल सकें**।
 
-XNU में Mach, kernel द्वारा सामान्यतः संभाले जाने वाले कई critical low-level operations के लिए **responsible** है, जैसे processor scheduling, multitasking और virtual memory management।
+XNU में Mach **कई महत्वपूर्ण निम्न-स्तरीय काम संभालता है**, जिन्हें सामान्यतः कर्नेल करता है। इनमें प्रोसेसर शेड्यूलिंग, मल्टीटास्किंग और वर्चुअल मेमोरी प्रबंधन शामिल हैं।
 
 ### BSD
 
-XNU **kernel** में **FreeBSD** project से derived code की एक significant मात्रा भी **incorporate** की गई है। यह code Mach के साथ kernel के हिस्से के रूप में, उसी address space में **run** होता है। हालांकि, XNU के भीतर मौजूद FreeBSD code original FreeBSD code से काफी अलग हो सकता है, क्योंकि Mach के साथ compatibility सुनिश्चित करने के लिए modifications आवश्यक थे। FreeBSD कई kernel operations में योगदान देता है, जिनमें शामिल हैं:
+XNU **कर्नेल** में **FreeBSD** परियोजना से लिया गया काफ़ी कोड भी **शामिल है**। यह कोड उसी ऐड्रेस स्पेस में **Mach के साथ कर्नेल का हिस्सा बनकर चलता है**। Mach के साथ अनुकूलता के लिए इसमें बदलाव किए गए हैं, इसलिए XNU का FreeBSD कोड मूल कोड से काफ़ी अलग हो सकता है। FreeBSD से कर्नेल के कई काम पूरे होते हैं:
 
-- Process management
-- Signal handling
-- Basic security mechanisms, including user and group management
-- System call infrastructure
-- TCP/IP stack and sockets
-- Firewall and packet filtering
+- प्रोसेस प्रबंधन
+- सिग्नल हैंडलिंग
+- बुनियादी सुरक्षा व्यवस्थाएँ, जिनमें उपयोगकर्ता और समूह प्रबंधन शामिल हैं
+- सिस्टम कॉल की बुनियादी संरचना
+- TCP/IP स्टैक और सॉकेट
+- फ़ायरवॉल और पैकेट फ़िल्टरिंग
 
-BSD और Mach के interaction को समझना complex हो सकता है, क्योंकि उनके conceptual frameworks अलग हैं। उदाहरण के लिए, BSD processes को अपनी fundamental executing unit के रूप में use करता है, जबकि Mach threads पर आधारित होकर operate करता है। XNU में इस discrepancy को **हर BSD process को एक Mach task के साथ associate करके** reconcile किया जाता है, जिसमें exactly one Mach thread होता है। जब BSD का fork() system call use किया जाता है, तो kernel के भीतर BSD code Mach functions का use करके एक task और एक thread structure create करता है।
+BSD और Mach के मॉडल अलग हैं, इसलिए उनकी परस्पर क्रिया समझना मुश्किल हो सकता है। BSD में प्रोसेस निष्पादन की मूल इकाई है, जबकि Mach में थ्रेड को आधार बनाया जाता है। XNU इस अंतर को **हर BSD प्रोसेस को एक Mach टास्क से जोड़कर** संभालता है, जिसमें ठीक एक Mach थ्रेड होता है। BSD की fork() सिस्टम कॉल इस्तेमाल होने पर कर्नेल में मौजूद BSD कोड, Mach फ़ंक्शन से टास्क और थ्रेड की संरचना बनाता है।
 
-इसके अलावा, **Mach और BSD प्रत्येक अलग security models maintain करते हैं**: **Mach** का security model **port rights** पर आधारित है, जबकि BSD का security model **process ownership** पर operate करता है। इन दोनों models के बीच disparities के कारण कभी-कभी local privilege-escalation vulnerabilities उत्पन्न हुई हैं। Typical system calls के अलावा, **Mach traps भी होते हैं जो user-space programs को kernel के साथ interact करने देते हैं**। ये विभिन्न elements मिलकर macOS kernel की multifaceted, hybrid architecture बनाते हैं।<sup>[[1]](#references)</sup>
+इसके अलावा, **Mach और BSD के सुरक्षा मॉडल अलग हैं**। Mach का मॉडल पोर्ट अधिकारों पर आधारित है, जबकि BSD प्रोसेस क्रेडेंशियल और स्वामित्व को ध्यान में रखता है। इन मॉडलों की सीमा पर मौजूद अंतर पहले स्थानीय विशेषाधिकार बढ़ाने के अवसर पैदा कर चुके हैं। यूज़र स्पेस, Mach ट्रैप और BSD सिस्टम कॉल के ज़रिए इन परतों से संपर्क करता है। ये घटक मिलकर macOS कर्नेल की हाइब्रिड संरचना बनाते हैं।<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-### I/O Kit - Drivers
+### <span class="translation-source-anchor" id="io-kit---drivers"></span>I/O Kit और ड्राइवर
 
-I/O Kit XNU kernel में एक open-source, object-oriented **device-driver framework** है, जो **dynamically loaded device drivers** को handle करता है। यह modular code को on-the-fly kernel में add करने की अनुमति देता है और diverse hardware को support करता है।
+I/O Kit, XNU का ओपन सोर्स और ऑब्जेक्ट-ओरिएंटेड डिवाइस ड्राइवर फ़्रेमवर्क है। पहले कर्नेल एक्सटेंशन इसकी मदद से मॉड्यूलर ड्राइवर कोड को कर्नेल में डायनैमिक रूप से लोड करते थे। आधुनिक macOS में अधिक से अधिक समर्थित ड्राइवर यूज़र स्पेस में चलने वाले DriverKit एक्सटेंशन में ले जाए जा रहे हैं। I/O Kit यूज़र क्लाइंट इंटरफ़ेस भी देता है, जिनसे प्रोसेस ड्राइवरों से बात करते हैं। अलग पेज पर इसकी रजिस्ट्री, मैचिंग मॉडल, यूज़र क्लाइंट और हमले की सतह का विवरण है।<sup>[[1]](#references)</sup><sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 macos-iokit.md
 {{#endref}}
 
-### macOS Architecture में Coprocessors
+### <span class="translation-source-anchor" id="macos-architecture-में-coprocessors"></span><span class="translation-source-anchor" id="coprocessors-and-dedicated-security-hardware"></span>कोप्रोसेसर और समर्पित सुरक्षा हार्डवेयर
 
-Apple platforms latency-sensitive work को main cores से दूर रखने और security-critical functions को isolate करने के लिए कई coprocessors पर निर्भर करते हैं।
+Apple silicon या T2 चिप वाले Mac में अपना Boot ROM और AES इंजन रखने वाला **Secure Enclave** होता है। यह कुंजियों को सुरक्षित रूप से बनाने और रखने, बायोमेट्रिक प्रोसेसिंग और डेटा सुरक्षा में इस्तेमाल होने वाली कुंजी व्यवस्था का समर्थन करता है। Apple के प्लेटफ़ॉर्म अन्य कोप्रोसेसर भी इस्तेमाल करते हैं, ताकि विलंब के प्रति संवेदनशील काम मुख्य CPU कोर से हटाए जा सकें और सुरक्षा के लिए महत्वपूर्ण कार्य अलग रखे जा सकें। इनकी भूमिकाएँ और इंटरफ़ेस मॉडल और OS संस्करण के अनुसार बदलते हैं। निम्न-स्तरीय फ़र्मवेयर और मेलबॉक्स का विवरण क्रियान्वयन पर निर्भर है, इसलिए उसे संबंधित डिवाइस पर जाँचें। <sup>[[2]](#references)</sup>
 
-- **Secure Enclave Processor (SEP)**: Dedicated ARM core, जिसका अपना microkernel और secure boot chain होता है और जो सामान्यतः **EL3/secure world** पर run करता है। Interaction macOS में EL1 पर मौजूद mailbox drivers के जरिए होता है।
-- Attack surface: SEP firmware updates और user-space daemons (`seputil`, `securityd`) जो requests को proxy करते हैं।
-- Impact of compromise: Long-term keys leak करना, biometric gating bypass करना और FileVault या Apple Pay protections को तोड़ना।
-- **System Management Controller (SMC)**: ARM exception levels के बाहर एक microcontroller पर proprietary firmware run करता है। macOS (EL1) I/O Kit user clients के जरिए उस तक पहुंचता है।
-- Attack surface: USB-C power delivery messages, fan/battery management interfaces और firmware update paths।
-- Impact of compromise: Thermal limits override करना, fake sensor data inject करना, power cut करना या persistent NVRAM backdoors implant करना।
-- **T1/T2 Security Chips**: अपने ARM cores पर मुख्यतः EL1/EL3 में bridgeOS (watchOS-derived) run करते हैं। macOS IOKit द्वारा mediated PCIe/USB-like channels के जरिए communicate करता है।
-- Attack surface: DFU/restore pathways, `tccd` जैसी services द्वारा exposed IPC endpoints और T2 से bridged media pipelines।
-- Impact of compromise: Secure boot disable करना, SSD contents decrypt करना, camera/mic gating hijack करना या stealth persistence के लिए HID input emulate करना।
-- **Display Coprocessor (DCP)**: DART (Apple का IOMMU) द्वारा protected isolated address space के भीतर EL1 पर firmware execute करता है।
-- Attack surface: `DCPAVService` interfaces, shared descriptor buffers और firmware image parsing।
-- Impact of compromise: Arbitrary frames inject करना, framebuffers snoop करना या DoS के लिए display pipeline को brick करना।
-- **Apple Neural Engine (ANE)**: Dedicated ML cluster पर microcode run करता है (इसमें ARM EL levels नहीं होते)। macOS `ANECompilerService` और IOKit के जरिए work schedule करता है।
-- Attack surface: Compiled model binaries (`.ane`), custom kernels feed करने वाले Core ML APIs और firmware loaders।
-- Impact of compromise: ML models को tamper या exfiltrate करना, processed audio/vision data leak करना या on-device inference को sabotage करना।
-- **AGX GPU**: Firmware custom GPU cores पर scheduler के साथ run करता है; EL0 Metal commands submit करता है जिन्हें EL1 validate करता है।
-- Attack surface: Metal shader compiler, shared buffer mapping APIs और `com.apple.AGXFirmware` ioctl interfaces।
-- Impact of compromise: System memory तक DMA access, GPU drivers के जरिए sandbox escapes या persistent firmware implants।
-- **Apple Video Encoder (AVE)**: Firmware Media Engine पर EL1-like sandbox में execute करता है। macOS VideoToolbox और `AppleAVE2` के जरिए interact करता है।
-- Attack surface: Codec bitstreams, parameter sets, user-supplied buffers और firmware update blobs।
-- Impact of compromise: Uncompressed frames leak करना, DRM bypass करना या DMA engines तक access के साथ code execution प्राप्त करना।
-- **Image Signal Processor (ISP)**: Media Engine cluster में secure firmware run करता है; macOS camera drivers EL1 पर operate करते हैं।
-- Attack surface: Camera HALs, RAW frame descriptors, ISP configuration queues और firmware updates।
-- Impact of compromise: Raw camera feeds को silently capture करना, privacy indicators disable करना या fabricated imagery inject करना।
-- **AMX Matrix cores**: New instructions के जरिए EL0/EL1 पर exposed coprocessor units के रूप में operate करते हैं।
-- Attack surface: AMX state का kernel virtualization (`thread_set_state`, context switches) और user-space code generation।
-- Impact of compromise: अन्य processes के tile registers leak करना, workloads fingerprint करना या kernel memory corruption के जरिए escalate करना।
+सुरक्षा समीक्षा में यह ध्यान रखना चाहिए कि macOS की हमले की सतह सामान्य यूज़र प्रोसेस और XNU कर्नेल से आगे जाती है। ड्राइवर, फ़र्मवेयर पार्सर, साझा मेमोरी इंटरफ़ेस और I/O Kit या DriverKit यूज़र क्लाइंट समर्पित हार्डवेयर तक पहुँच में मध्यस्थ हो सकते हैं। किसी खामी के इस्तेमाल का प्रभाव आँकने से पहले घटक, हार्डवेयर पीढ़ी और ट्रस्ट बाउंड्री की पुष्टि करें।
 
-Modern macOS इन coprocessors को chain of trust में trusted components के रूप में treat करता है। SEP, SMC और T2 के firmware पर Apple के signatures होते हैं, और handshake protocols (जो अक्सर mailboxes या I/O Kit families पर implemented होते हैं) में challenge-response checks शामिल होते हैं, ताकि केवल authenticated firmware ही requests service कर सके।
+नीचे की तालिका जाँच के लिए निम्न-स्तरीय संकेत देती है, जिनकी उपयोगिता अलग-अलग Mac मॉडल में बदलती है। Apple ने Secure Enclave और उसकी हार्डवेयर सुरक्षा सीमा का दस्तावेज़ीकरण किया है। Asahi Linux और `m1n1` में Apple silicon डिवाइस और उनके कोप्रोसेसर से संचार की रिवर्स इंजीनियरिंग से जुड़े संदर्भ हैं। <sup>[[2]](#references)</sup><sup>[[7]](#references)</sup><sup>[[8]](#references)</sup>
 
-### IPC - Inter Process Communication
+| घटक | डिवाइस पर जाँची जाने वाली संरचना और हमले की सतह | सुरक्षा भंग होने के संभावित प्रभाव |
+| --- | --- | --- |
+| **Secure Enclave Processor (SEP)** | अपना माइक्रोकर्नेल, Boot ROM और सुरक्षित बूट चेन रखने वाला समर्पित ARM प्रोसेसर। इसे सामान्यतः एक अलग सुरक्षित परिवेश में काम करने वाला प्रोसेसर बताया जाता है। वास्तविक एक्सेप्शन लेवल SoC पर निर्भर हैं। SEP के फ़र्मवेयर अपडेट, मेलबॉक्स से बात करने वाले macOS ड्राइवर, तथा `seputil` और `securityd` जैसे यूज़र स्पेस मध्यस्थ जाँचें। | लंबे समय तक इस्तेमाल होने वाली कुंजी सामग्री का खुलासा, बायोमेट्रिक नीतियों को दरकिनार करना या FileVault और Apple Pay की सुरक्षा कमज़ोर होना। |
+| **System Management Controller (SMC)** | ऐसा मालिकाना फ़र्मवेयर जो अनुप्रयोग प्रोसेसर के सामान्य ARM एक्सेप्शन लेवल मॉडल से बाहर के कंट्रोलर पर चलता है। macOS इसकी सेवाओं तक प्लेटफ़ॉर्म और I/O Kit ड्राइवरों के ज़रिए पहुँचता है। USB-C से आने वाली बिजली, पंखे और बैटरी का प्रबंधन, सेंसर इंटरफ़ेस और फ़र्मवेयर अपडेट के तरीके जाँचें। | तापीय सीमाओं को दरकिनार करना, बिजली की आपूर्ति में हेरफेर, नकली सेंसर डेटा, सेवा बाधित करना या फ़र्मवेयर अथवा NVRAM में स्थायी पहुँच। |
+| **T1/T2 सुरक्षा चिप** | अलग Apple SoC, जो bridgeOS चलाते हैं और जिनके अपने ARM निष्पादन परिवेश और सुरक्षित बूट प्रक्रियाएँ हैं। वे I/O Kit ड्राइवरों के ज़रिए उन डिवाइस चैनलों पर macOS से बात करते हैं, जिन्हें आम तौर पर PCIe या USB जैसा बताया जाता है। DFU और रीस्टोर के रास्ते, `tccd` से जुड़ा IPC, ब्रिज से गुज़रने वाली मीडिया पाइपलाइन और इनपुट सेवाएँ जाँचें। | सुरक्षित बूट का कमज़ोर होना, SSD कुंजियों का खुलासा, कैमरा या माइक्रोफ़ोन के ऐक्सेस नियंत्रण का दुरुपयोग या नकली HID इनपुट। |
+| **Display Coprocessor (DCP)** | रिवर्स इंजीनियरिंग में डिस्प्ले फ़र्मवेयर को एक अलग परिवेश में चलता बताया गया है, जिसमें साझा डिस्क्रिप्टर बफ़र, DCP सेवा इंटरफ़ेस और DART IOMMU सुरक्षा हैं। `DCPAVService` से जुड़े इंटरफ़ेस और फ़र्मवेयर इमेज पार्सर देखें। किसी विशेष एक्सेप्शन लेवल का निष्कर्ष निकालने से पहले SoC की पुष्टि करें। | मनचाहे फ़्रेम डालना, फ़्रेमबफ़र का खुलासा या डिस्प्ले पाइपलाइन की सेवा बाधित होना। |
+| **Apple Neural Engine (ANE)** | सामान्य प्रयोजन के ARM कोर से अलग, मशीन लर्निंग के लिए समर्पित क्लस्टर। macOS इसे Core ML, `ANECompilerService` जैसी कम्पाइलर सेवाओं, कम्पाइल किए गए `.ane` मॉडल, I/O Kit इंटरफ़ेस और फ़र्मवेयर लोडर के ज़रिए इस्तेमाल करता है। | मॉडल या प्रोसेस किए गए ऑडियो और दृश्य डेटा का खुलासा, इन्फ़रेंस में हेरफेर या किसी पार्सर या ड्राइवर की खामी से विशेषाधिकार बढ़ना। |
+| **AGX GPU** | फ़र्मवेयर अपने शेड्यूलर वाले कस्टम GPU कोर पर चलता है। EL0 अनुप्रयोग, कर्नेल की ओर से सत्यापित इंटरफ़ेस के ज़रिए Metal कमांड और साझा बफ़र भेजते हैं। इनमें `com.apple.AGXFirmware` जैसे AGX ड्राइवर और फ़र्मवेयर घटक शामिल हैं। | DMA से पहुँच योग्य मेमोरी का खुलासा, GPU ड्राइवर के ज़रिए सैंडबॉक्स से बाहर निकलना या फ़र्मवेयर पर लंबे समय तक नियंत्रण। |
+| **Apple Video Encoder और मीडिया इंजन** | रिवर्स इंजीनियरिंग में मीडिया फ़र्मवेयर को EL1 जैसे अलग परिवेश में चलता बताया गया है। कोडेक बिटस्ट्रीम, पैरामीटर सेट, यूज़र-नियंत्रित बफ़र, VideoToolbox और `AppleAVE2` जैसे ड्राइवर परिवार पार्सर समीक्षा के महत्वपूर्ण हिस्से हैं। | बिना संपीड़न वाले फ़्रेम का खुलासा, DRM को दरकिनार करना या DMA इंजन तक पहुँच रखने वाले कोड का निष्पादन। |
+| **Image Signal Processor (ISP)** | सुरक्षित कैमरा प्रोसेसिंग फ़र्मवेयर मीडिया इंजन क्लस्टर से जुड़ा है, जबकि macOS के कैमरा ड्राइवर अनुप्रयोग प्रोसेसर पर चलते हैं। कैमरा HAL, रॉ फ़्रेम डिस्क्रिप्टर, ISP कॉन्फ़िगरेशन कतार, I/O Kit इंटरफ़ेस और फ़र्मवेयर अपडेट जाँच के हिस्से हैं। | चुपचाप रॉ कैमरा फ़्रेम लेना, गोपनीयता संकेतकों को दरकिनार करना, नकली चित्र बनाना या ड्राइवर या फ़र्मवेयर की सुरक्षा भंग होना। |
+| **AMX मैट्रिक्स इकाइयाँ** | कोप्रोसेसर जैसी इन इकाइयों तक विशेष आर्किटेक्चर निर्देशों के ज़रिए पहुँचा जा सकता है। बनाए गए यूज़र या कर्नेल कोड में इन निर्देशों का इस्तेमाल किया जा सकता है। कर्नेल द्वारा AMX स्टेट का वर्चुअलाइज़ेशन, कॉन्टेक्स्ट स्विच, `thread_set_state` और यूज़र स्पेस में कोड जनरेशन जाँचें। | अलग-अलग प्रोसेस के बीच मैट्रिक्स रजिस्टर का लीक होना, वर्कलोड की पहचान या कर्नेल स्टेट प्रबंधन में करप्शन से विशेषाधिकार बढ़ना। |
+
+ये कोप्रोसेसर प्लेटफ़ॉर्म की ट्रस्ट चेन का हिस्सा हैं। Apple ने T2 चिप और Secure Enclave की अलग सुरक्षित बूट प्रक्रियाएँ, Apple के हस्ताक्षर वाले सॉफ़्टवेयर अपडेट की अनुमति और कोप्रोसेसर फ़र्मवेयर की अखंडता सुरक्षा का दस्तावेज़ीकरण किया है। रिवर्स इंजीनियरिंग से जाँचे गए कुछ घटक प्रमाणीकृत मेलबॉक्स या ड्राइवर प्रोटोकॉल भी इस्तेमाल कर सकते हैं। किसी चैलेंज-रिस्पॉन्स हैंडशेक का दावा हो तो उसे संबंधित हार्डवेयर और फ़र्मवेयर पर जाँचें, क्योंकि क्रियान्वयन अलग हो सकता है। <sup>[[2]](#references)</sup><sup>[[10]](#references)</sup><sup>[[11]](#references)</sup>
+
+### <span class="translation-source-anchor" id="ipc---inter-process-communication"></span>IPC और इंटर-प्रोसेस संचार
 
 {{#ref}}
 ../macos-proces-abuse/macos-ipc-inter-process-communication/
 {{#endref}}
 
-## macOS Kernel Extensions
+## <span class="translation-source-anchor" id="macos-kernel-extensions"></span>macOS के कर्नेल एक्सटेंशन
 
-macOS को **Kernel Extensions** (.kext) load करने के लिए **बहुत restrictive** बनाया गया है, क्योंकि वह code high privileges के साथ run करेगा। वास्तव में, default रूप से यह virtually impossible है (जब तक कोई bypass न मिल जाए)।
+macOS **कर्नेल एक्सटेंशन लोड करने पर कड़ी पाबंदियाँ लगाता है** (.kext), क्योंकि यह कोड ऊँचे विशेषाधिकारों के साथ चलता है। डिफ़ॉल्ट सेटिंग में इन पाबंदियों के रहते एक्सटेंशन लोड करना लगभग असंभव है।
 
-निम्नलिखित page पर आप यह भी देख सकते हैं कि macOS अपने **kernelcache** के अंदर load किए गए `.kext` को कैसे recover करता है:
+अगले पेज पर यह भी बताया गया है कि macOS के **कर्नेल कैश** में लोड हुई `.kext` फ़ाइलें कैसे निकालें:
 
 {{#ref}}
 macos-kernel-extensions.md
 {{#endref}}
 
-### macOS System Extensions
+### <span class="translation-source-anchor" id="macos-system-extensions"></span>macOS के सिस्टम एक्सटेंशन
 
-Kernel Extensions का उपयोग करने के बजाय macOS ने System Extensions बनाए, जो kernel के साथ interact करने के लिए user level APIs प्रदान करते हैं। इस तरह developers kernel extensions का उपयोग करने से बच सकते हैं।
+macOS सिस्टम एक्सटेंशन और DriverKit देता है, ताकि कई सुरक्षा व नेटवर्किंग घटक और ड्राइवर कर्नेल की जगह यूज़र स्पेस में चल सकें। आवश्यक सुविधाएँ उपलब्ध होने पर Apple इन व्यवस्थाओं का उपयोग करने की सलाह देता है। <sup>[[3]](#references)</sup>
 
 {{#ref}}
 macos-system-extensions.md
 {{#endref}}
 
 
-### Cryptexes & RSR (Rapid Security Response)
+### <span class="translation-source-anchor" id="rapid-security-response-rsr"></span><span class="translation-source-anchor" id="cryptexes--rsr-rapid-security-response"></span><span class="translation-source-anchor" id="cryptexes-and-rapid-security-responses"></span>Cryptex और त्वरित सुरक्षा प्रतिक्रियाएँ
 
-- **Cryptex** का अर्थ **CRYPTographically-sealed EXtension** है। यह एक sealed disk image (container) है, जिसका उपयोग Apple OS के उन parts (frameworks, shared libraries, apps) को host करने के लिए करता है जिनमें major OS updates के बीच change होने की अधिक संभावना होती है।
-- macOS और iOS पर cryptexes के अंदर रखे components को पूरे system volume को re-seal किए बिना RSR के जरिए **patch या replace** किया जा सकता है।
-- Cryptexes **Preboot volume** पर boot firmware के साथ मौजूद होते हैं और runtime पर OS file system में graft किए जाते हैं।
-- Cryptex content load करने में validation शामिल होती है: system file seals, manifests और root hashes check करता है, फिर cryptex content को mount या “graft” करता है, ताकि runtime पर apps जहां उपलब्ध हों वहां cryptex versions का उपयोग करें।
-- Boot logs में cryptex loading kernel initialization के बाद, लेकिन full system services के up होने से पहले होता है।
+**Cryptex** (क्रिप्टोग्राफ़िक रूप से सील किया गया एक्सटेंशन) एक सील की हुई डिस्क इमेज है। इससे Apple चुने हुए OS घटकों को सील किए गए सिस्टम वॉल्यूम से अलग वितरित और माउंट कर सकता है। त्वरित सुरक्षा प्रतिक्रियाओं (Rapid Security Responses, RSR) ने समर्थित OS संस्करणों में दो पूरे सॉफ़्टवेयर अपडेट के बीच महत्वपूर्ण सुधार पहुँचाने के लिए इसका उपयोग किया। Cryptex का लेआउट, बूट प्रक्रिया से उसका जुड़ाव और RSR की उपलब्धता संस्करण के अनुसार बदलती है। किसी पुराने लेआउट को आधार बनाने से पहले संबंधित सिस्टम पर इन्हें जाँचें। <sup>[[4]](#references)</sup><sup>[[9]](#references)</sup>
 
+RSR का समर्थन करने वाले Apple ऑपरेटिंग सिस्टम के क्रियान्वयन में ये बातें दर्ज हैं:
 
-#### Rapid Security Response (RSR)
-
-- **RSR** regular OS updates के बीच **security patches deliver करने का Apple का mechanism** है। यह vulnerable parts (जैसे libraries और frameworks) को update करने के लिए cryptex content को target करता है, core system volume को modify किए बिना।
-- RSR update apply करते समय device Apple के signing server से एक **Cryptex1 Image4 manifest** request करता है। यह manifest device और नए cryptex content से cryptographically bound होता है।
-- Base system का मौजूदा AP boot ticket RSR द्वारा **modify नहीं किया जाता**। यह patch sealed base OS के ऊपर additive रूप से काम करता है।
-- macOS पर कुछ patched components (जैसे Safari) app के relaunch होते ही active हो जाते हैं; full system restart हमेशा आवश्यक नहीं होता।
-- RSRs **removable** होते हैं: प्रत्येक के साथ एक patch और एक “antipatch” भेजा जाता है, जो base OS version पर rollback कर सकता है। Removal के दौरान cryptex content revert हो जाता है।
-- RSR updates सामान्यतः full OS updates से काफी छोटे होते हैं और install करने के लिए कम battery state की आवश्यकता होती है।
+- त्वरित सुरक्षा प्रतिक्रिया के लिए योग्य फ़्रेमवर्क, साझा लाइब्रेरी और अनुप्रयोग, Preboot वॉल्यूम पर मौजूद अनुकूलित और क्रिप्टोग्राफ़िक रूप से सील की गई डिस्क इमेज में भेजे गए।
+- RSR पूरे सिस्टम वॉल्यूम को दोबारा सील किए बिना, cryptex की आधार इमेज को पैच कर सकती है।
+- कर्नेल के बाद cryptex की सामग्री शुरू होती है। फ़ाइल सिस्टम की सील, माप और ट्रस्ट कैश एक अलग Image4 टिकट में दर्ज होते हैं।
+- रनटाइम में सत्यापित cryptex सामग्री OS के नेमस्पेस में माउंट या शामिल की जाती है, ताकि अनुप्रयोग cryptex में उपलब्ध संस्करण ढूँढ सकें। तकनीकी बूट दस्तावेज़ बताते हैं कि सभी सिस्टम सेवाएँ उपलब्ध होने से पहले मैनिफ़ेस्ट और रूट हैश की पुष्टि की जाती है।
+- RSR इंस्टॉल करते समय डिवाइस Apple की हस्ताक्षर सेवा से डिवाइस से जुड़ा Cryptex1 Image4 मैनिफ़ेस्ट माँगता है। अनुप्रयोग प्रोसेसर का मौजूदा बूट टिकट सुरक्षित रहता है।
+- macOS पर Safari जैसे कुछ पैच किए गए अनुप्रयोग घटक पूरा सिस्टम रीस्टार्ट किए बिना, अनुप्रयोग को दोबारा खोलने पर सक्रिय हो सकते हैं।
+- Apple किसी समस्या वाली प्रतिक्रिया को वापस ले सकता है। समर्थित सिस्टम पर उपयोगकर्ता भी RSR हटाकर बाद में उसे दोबारा लागू कर सकता है।
+- शुरुआती RSR के तकनीकी दस्तावेज़ रोलबैक घटक को **antipatch** कहते हैं। यह cryptex की सामग्री को वापस आधार OS वाले रूप में ले जाता है।
+- RSR डाउनलोड आम तौर पर पूरे OS अपडेट से छोटे होते हैं। पहले इंस्टॉलेशन की शर्तें भी कम सख़्त थीं, जैसे बैटरी के लिए कम न्यूनतम चार्ज। ये शर्तें बदल सकती हैं।
 
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [The Mac Hacker's Handbook](https://www.amazon.com/-/es/Charlie-Miller-ebook-dp-B004U7MUMU/dp/B004U7MUMU/ref=mt_other?_encoding=UTF8&me=&qid=)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis](https://taomm.org/vol1/analysis.html)
+- [1] [Apple Open Source - XNU](https://github.com/apple-oss-distributions/xnu)
+- [2] [Apple Platform Security - Hardware security overview](https://support.apple.com/guide/security/hardware-security-overview-secf020d1074/web)
+- [3] [Apple Developer - System Extensions](https://developer.apple.com/documentation/systemextensions)
+- [4] [Apple Support - Rapid Security Responses](https://support.apple.com/en-us/102657)
+- [5] [The Mac Hacker's Handbook](https://www.amazon.com/-/es/Charlie-Miller-ebook-dp-B004U7MUMU/dp/B004U7MUMU/)
+- [6] [The Art of Mac Malware, Vol. 1 - Analysis](https://taomm.org/)
+- [7] [Asahi Linux - Apple-silicon platform documentation](https://asahilinux.org/docs/)
+- [8] [Asahi Linux - `m1n1` Apple-silicon experimentation tools](https://github.com/AsahiLinux/m1n1)
+- [9] [Apple Platform Security - Rapid Security Responses in Apple operating systems](https://support.apple.com/guide/security/sec87fc038c2/web)
+- [10] [Apple Platform Security - Secure software updates](https://support.apple.com/guide/security/secure-software-updates-secf683e0b36/web)
+- [11] [Apple Platform Security - Operating system integrity](https://support.apple.com/guide/security/sec8b776536b/web)
 
 {{#include ../../../banners/hacktricks-training.md}}
