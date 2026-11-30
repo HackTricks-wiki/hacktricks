@@ -6,7 +6,7 @@
 
 LDAP relay/MITM 공격은 인증을 domain controller로 전달해 인증된 LDAP context를 얻습니다. [name-resolution poisoning and relay overview](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)에서 더 광범위한 공격 흐름을 다룹니다. 다음 두 관련 제어는 이러한 공격 경로를 줄입니다.
 
-- **LDAP channel binding (CBT)**은 적용 가능한 인증을 LDAPS에서 사용하는 TLS 서버 인증서/channel에 바인딩하여, 서로 다른 channel 간 relay를 어렵게 합니다.
+- **LDAP channel binding (CBT)** 은 적용 가능한 인증을 LDAPS에서 사용하는 TLS 서버 인증서/channel에 바인딩하여, 서로 다른 channel 간 relay를 어렵게 합니다.
 - **LDAP signing**은 SASL LDAP bind에 무결성 보호를 요구합니다. 기밀성을 추가하지는 않으므로 LDAP 내용도 암호화해야 한다면 TLS를 사용하세요.<sup>[[2]](#references)</sup>
 
 **빠른 보안 상태 확인**: `netexec ldap <dc> -u user -p pass`와 같은 도구는 관찰된 signing 및 channel-binding 정책을 보고합니다. `(signing:None)` 및 `(channel binding:Never)`는 제어가 빠져 있음을 나타내지만, relay 성공 여부는 캡처된 인증 유형, EPA 동작, 계정 권한, 대상 프로토콜 및 relay 보호 기능에 따라 달라집니다. relay된 principal에 필요한 권한이 있으면 KrbRelayUp 같은 도구로 `msDS-AllowedToActOnBehalfOfOtherIdentity`를 수정하고, resource-based constrained delegation (RBCD)을 구성한 뒤, 그 delegation 경로를 이용해 권한이 높은 principal을 가장할 수 있습니다.<sup>[[4]](#references)</sup>
@@ -36,7 +36,7 @@ LDAP relay/MITM 공격은 인증을 domain controller로 전달해 인증된 LDA
 - **클라이언트 GPO**: `Network security: LDAP client signing requirements` = `Require signing` (현대 Windows의 기본값인 `Negotiate signing`과 다름).<sup>[[1]](#references)</sup>
 - **DC GPO**:
   - 레거시: `Domain controller: LDAP server signing requirements` = `Require signing` (기본값은 `None`).<sup>[[2]](#references)</sup>
-  - **Server 2025**: 레거시 정책은 `None`으로 두고 `LDAP server signing requirements Enforcement` = `Enabled`로 설정합니다 (`Not Configured`이면 기본적으로 적용되며, 적용을 피하려면 `Disabled`로 설정).<sup>[[1]](#references)</sup>
+  - **Server 2025**: 레거시 정책은 `None`으로 두고 `LDAP server signing requirements Enforcement` = `Enabled`로 설정합니다 (Not Configured이면 기본적으로 적용되며, 적용을 피하려면 `Disabled`로 설정).<sup>[[1]](#references)</sup>
 - **호환성**: simple bind 또는 signing되지 않은 SASL bind를 사용하는 비 Windows 어플라이언스와 애플리케이션을 조사하세요. Microsoft는 지원 중인 Windows 버전에서의 지원을 문서화하고 있습니다. 레거시 클라이언트 호환성에 관한 설명은 XP 버전 기준으로 단순화하지 말고 실제 클라이언트 스택을 기준으로 확인해야 합니다.<sup>[[2]](#references)</sup>
 
 ## Relay 경로 및 signed-SASL 재인증
