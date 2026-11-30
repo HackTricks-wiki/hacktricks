@@ -109,7 +109,7 @@ Met ander woorde, `MAC_CHECK(socket_check_create, ...)` loop eers deur die stati
 
 ### Etikette
 
-MACF gebruik **etikette** wat die beleide daarna gebruik om te bepaal of hulle toegang moet verleen. Die kode vir die verklaring van die etikettestruktuur kan [hier gevind word](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h). Dit word dan binne die **`struct ucred`** gebruik, [hier](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), in die **`cr_label`**-deel. Die etiket bevat vlae en ’n aantal **gleuwe** wat deur **MACF-beleide gebruik kan word om wysers toe te ken**. Sandbox sal byvoorbeeld na die container-profiel wys.
+MACF gebruik **etikette** wat die beleide daarna gebruik om te bepaal of hulle toegang moet verleen. Die kode vir die verklaring van die etikettestruktuur kan [hier gevind word](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h). Dit word dan binne die **`struct ucred`** gebruik, [**hier**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), in die **`cr_label`**-deel. Die etiket bevat vlae en ’n aantal **gleuwe** wat deur **MACF-beleide gebruik kan word om wysers toe te ken**. Sandbox sal byvoorbeeld na die container-profiel wys.
 
 ## MACF-beleide
 
@@ -256,7 +256,7 @@ mpo_mount_check_quotactl(@0x298): 0xfffffff046d725c4(PACed)
   - Nadat dit geregistreer is, kry elke module 'n handvatsel en beset dit 'n plek in `mac_policy_list`.  
   - Wanneer 'n MAC-hook later aangeroep word (byvoorbeeld vir vnode-toegang, exec, ens.), itereer MACF deur alle geregistreerde beleide om gesamentlike besluite te neem.
 
-- AMFI (Apple Mobile File Integrity) is spesifiek so 'n sekuriteitsuitbreiding. Sy Info.plist bevat `AppleSecurityExtension`, wat dit as 'n sekuriteitsbeleid merk.  
+- **AMFI** (Apple Mobile File Integrity) is spesifiek so 'n sekuriteitsuitbreiding. Sy Info.plist bevat `AppleSecurityExtension`, wat dit as 'n sekuriteitsbeleid merk.
 - As deel van die kern se selflaai verseker die kern se laailogika dat die “sekuriteitsbeleid” (AMFI, ens.) reeds aktief is voordat baie substelsels daarvan afhanklik word. Die kern “berei byvoorbeeld voor vir take wat voorlê deur … sekuriteitsbeleid te laai, insluitend AppleMobileFileIntegrity (AMFI), Sandbox, Quarantine-beleid.” 
 
 ```bash
