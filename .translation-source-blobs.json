@@ -35,6 +35,7 @@
     "src/hardware-physical-access/hardware-hacking/i2c.md": "8e98f4d91034385681ed73e1578fb77960390d3e",
     "src/linux-hardening/containers-namespaces/container-security/protections/README.md": "b5619c53063a7d3e44549286b0d5f7bacb4b480e",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
+    "src/linux-hardening/main-system-information/filesystem-links-and-file-descriptors.md": "14cb401204664eef61a5b58b9f9bd5f868ca2172",
     "src/linux-hardening/post-exploitation/README.md": "a916ce5d91cde72ac68d15a9faa01e47ab06b2e5",
     "src/linux-hardening/software-information/databases-and-secret-material.md": "0b0c5b74198c3d2db3e065fd0a74169e4a722bf1",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
