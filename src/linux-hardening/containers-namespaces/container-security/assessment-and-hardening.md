@@ -39,7 +39,7 @@ Prima di consultare le pagine specifiche sugli escape, rispondi a queste domande
 1. Il workload è **rootful**, **rootless** o **userns-remapped**?
 2. Il nodo usa **cgroup v1** o **cgroup v2**?
 3. **seccomp** e **AppArmor/SELinux** sono configurati esplicitamente o solo ereditati, se disponibili?
-4. In Kubernetes, il namespace applica effettivamente `baseline` o `restricted`, oppure si limita a generare avvisi o registrare eventi di audit?
+4. In Kubernetes, il namespace **applica** effettivamente `baseline` o `restricted`, oppure si limita a generare avvisi o registrare eventi di audit?
 
 Controlli utili:
 
