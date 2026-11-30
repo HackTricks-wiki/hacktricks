@@ -524,6 +524,7 @@
 - [Pruebas de penetración de iOS](mobile-pentesting/ios-pentesting/README.md)
   - [Inyección de entrada remota de Air Keyboard](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [Extensiones de aplicaciones de iOS](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [Intenciones de apps de iOS y Atajos](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [Conceptos básicos de iOS](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [Operaciones básicas de prueba de iOS](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [Configuración de Burp Suite en iOS](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
