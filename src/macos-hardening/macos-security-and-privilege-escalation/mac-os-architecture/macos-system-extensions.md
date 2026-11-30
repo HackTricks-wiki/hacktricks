@@ -55,7 +55,7 @@ Endpoint Security framework との **user-space communication** は、IOUserClie
 
 Endpoint Security Extensions: **`libEndpointSecurity.dylib`** は、system extensions が kernel と communication するための C library です。この library は I/O Kit（`IOKit`）を使用して Endpoint Security KEXT と communication します。<sup>[[2]](#references)</sup>
 
-**`endpointsecurityd`** は、endpoint security system extensions の management と launching、特に early boot process に関与する主要な system daemon です。**`Info.plist` file 内で `NSEndpointSecurityEarlyBoot` が付与された system extensions のみ**が、この early boot treatment を受けます。<sup>[[2]](#references)</sup>
+**`endpointsecurityd`** は、endpoint security system extensions の management と launching、特に early boot process に関与する主要な system daemon です。`Info.plist` ファイル内で **`NSEndpointSecurityEarlyBoot`** が設定された **システム拡張機能のみ**が、この early boot treatment を受けます。<sup>[[2]](#references)</sup>
 
 別の system daemon である **`sysextd`** は、**system extensions を validate** し、適切な system locations に移動します。その後、該当する daemon に extension の load を依頼します。**`SystemExtensions.framework`** は、system extensions の activating と deactivating を担当します。<sup>[[2]](#references)</sup>
 
@@ -71,7 +71,7 @@ tccutil reset All
 ```
 **詳細情報**については、この bypass および関連する bypass を扱ったトーク [#OBTS v5.0: "The Achilles Heel of EndpointSecurity" - Fitzl Csaba](https://www.youtube.com/watch?v=lQO7tvNCoTI)<sup>[[3]](#references)</sup> を確認してください。
 
-最終的にこれは、`tccd` が管理する security app に新しい permission **`kTCCServiceEndpointSecurityClient`** を付与することで修正されました。これにより、`tccutil` がその権限をクリアして実行を妨げることがなくなります。<sup>[[3]](#references)</sup>
+最終的にこれは、**`tccd`** が管理するセキュリティアプリ に新しい permission **`kTCCServiceEndpointSecurityClient`** を付与することで修正されました。これにより、`tccutil` がその権限をクリアして実行を妨げることがなくなります。<sup>[[3]](#references)</sup>
 
 ## 参考文献
 
