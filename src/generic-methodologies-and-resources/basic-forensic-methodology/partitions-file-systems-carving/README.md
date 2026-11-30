@@ -48,7 +48,7 @@ MBR पहला लॉजिकल सेक्टर (LBA 0) लेता ह�
 
 पूरी-डिस्क MBR इमेज में किसी पार्टिशन की जाँच करने के लिए, पहले उसका शुरुआती LBA और लॉजिकल सेक्टर साइज़ पता करें। `mount` में **बाइट ऑफ़सेट** दिया जाता है, LBA नहीं; नीचे दिया गया उदाहरण केवल 512-बाइट सेक्टर वाली उस इमेज के लिए सही है जिसका पार्टिशन LBA 63 से शुरू होता है। अविश्वसनीय इमेज या जर्नल वाले फ़ाइल सिस्टम के लिए, इसके बजाय [Image Acquisition & Mount](../image-acquisition-and-mount.md) में दिया गया पृथक, केवल-पढ़ने वाला वर्कफ़्लो इस्तेमाल करें।<sup>[[5]](#references)[[11]](#references)</sup>
 
-![पार्टिशन - MBR (मास्टर बूट रिकॉर्ड): Linux में MBR माउंट करने के लिए, पहले आपको शुरुआती ऑफ़सेट पता करना होगा (आप fdisk और p कमांड इस्तेमाल कर सकते हैं)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![पार्टिशन - MBR (मास्टर बूट रिकॉर्ड): Linux में MBR माउंट करने के लिए, पहले आपको शुरुआती ऑफ़सेट पता करना होगा (आप fdisk और p कमांड इस्तेमाल कर सकते हैं)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -82,7 +82,7 @@ GUID Partition Table (GPT) हर partition के लिए एक विशि
 
 [Wikipedia से](https://en.wikipedia.org/wiki/GUID_Partition_Table)।<sup>[[1]](#references)</sup>
 
-ऐसे operating systems में, जो EFI के बजाय **BIOS** services के ज़रिए **GPT-आधारित boot** का समर्थन करते हैं, पहले sector का उपयोग अब भी **bootloader** code के पहले stage को संग्रहीत करने के लिए किया जा सकता है, लेकिन इसे **GPT** **partitions** को पहचानने के लिए **बदला** जाता है। MBR में मौजूद bootloader को sector size 512 bytes मानकर नहीं चलना चाहिए।
+ऐसे operating systems में, जो EFI के बजाय **BIOS services के ज़रिए GPT-आधारित boot** का समर्थन करते हैं, पहले sector का उपयोग अब भी **bootloader** code के पहले stage को संग्रहीत करने के लिए किया जा सकता है, लेकिन इसे **GPT** **partitions** को पहचानने के लिए **बदला** जाता है। MBR में मौजूद bootloader को sector size 512 bytes मानकर नहीं चलना चाहिए।
 
 **Partition table header (LBA 1)**
 
@@ -228,7 +228,7 @@ file-data-carving-recovery-tools.md
 
 ### Secure Deletion
 
-ज़ाहिर है, files और उनसे जुड़े logs के कुछ हिस्सों को **"securely" delete** करने के तरीके मौजूद हैं। उदाहरण के लिए, किसी file के **content को कई बार junk data से overwrite** करना, फिर उस file के बारे में **$MFT** और **$LOGFILE** से **logs हटाना**, और **Volume Shadow Copies हटाना** संभव है।<sup>[[3]](#references)</sup>\
+ज़ाहिर है, files और उनसे जुड़े logs के कुछ हिस्सों को **"securely" delete** करने के तरीके मौजूद हैं। उदाहरण के लिए, किसी file के **content को कई बार junk data से overwrite** करना, फिर उस file के बारे में **$MFT** और **$LOGFILE** से **logs** **हटाना**, और **Volume Shadow Copies हटाना** संभव है।<sup>[[3]](#references)</sup>\
 आप देख सकते हैं कि यह कार्रवाई करने के बाद भी **अन्य जगहों पर file के अस्तित्व के logs मौजूद हो सकते हैं**। यह सही है, और उन्हें ढूँढ़ना forensics professional के काम का हिस्सा है।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
