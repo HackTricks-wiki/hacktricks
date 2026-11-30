@@ -4,13 +4,13 @@
 
 ## Pregled
 
-User namespace menja značenje ID-jeva korisnika i grupa tako što omogućava kernelu da mapira ID-jeve vidljive unutar namespace-a na drugačije ID-jeve izvan njega. Ovo je jedna od najvažnijih modernih zaštita container-a, jer se direktno bavi najvećim istorijskim problemom klasičnih container-a: **root unutar container-a bio je neprijatno blizu root-u na host-u**.
+User namespace menja značenje ID-jeva korisnika i grupa tako što omogućava kernelu da mapira ID-jeve vidljive unutar namespace-a na drugačije ID-jeve izvan njega. Ovo je jedna od najvažnijih modernih zaštita container-a, jer se direktno bavi najvećim istorijskim problemom klasičnih container-a: **root unutar container-a bio je neprijatno blizu root-u na host-u**. <sup>[[1]](#references)</sup>
 
 Uz user namespace, proces može da radi kao UID 0 unutar container-a, a da i dalje odgovara neprivilegovanom opsegu UID-jeva na host-u. To znači da proces može da se ponaša kao root za mnoge zadatke unutar container-a, dok je sa stanovišta host-a mnogo manje moćan. Ovo ne rešava svaki security problem container-a, ali značajno menja posledice kompromitovanja container-a.
 
 ## Rad
 
-User namespace ima mapping fajlove kao što su `/proc/self/uid_map` i `/proc/self/gid_map`, koji opisuju kako se ID-jevi namespace-a prevode u ID-jeve parent-a. Ako se root unutar namespace-a mapira na neprivilegovani UID host-a, operacije koje bi zahtevale stvarni root na host-u jednostavno nemaju istu težinu. Zbog toga su user namespace-i ključni za **rootless containers** i predstavljaju jednu od najvećih razlika između starijih rootful podrazumevanih podešavanja container-a i modernijih dizajna zasnovanih na principu najmanjih privilegija.
+User namespace ima mapping fajlove kao što su `/proc/self/uid_map` i `/proc/self/gid_map`, koji opisuju kako se ID-jevi namespace-a prevode u ID-jeve parent-a. Ako se root unutar namespace-a mapira na neprivilegovani UID host-a, operacije koje bi zahtevale stvarni root na host-u jednostavno nemaju istu težinu. Zbog toga su user namespace-i ključni za **rootless containers** i predstavljaju jednu od najvećih razlika između starijih rootful podrazumevanih podešavanja container-a i modernijih dizajna zasnovanih na principu najmanjih privilegija. <sup>[[1]](#references)</sup>
 
 Poenta je suptilna, ali ključna: root unutar container-a nije uklonjen, već je **preveden**. Proces i dalje lokalno ima okruženje slično root-u, ali host ne bi trebalo da ga tretira kao potpunog root-a.
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## Korišćenje tokom izvršavanja
 
-Rootless Podman je jedan od najjasnijih primera tretiranja user namespaces kao prvoklasnog security mehanizma. Rootless Docker takođe zavisi od njih. Docker-ova podrška za userns-remap poboljšava bezbednost i u rootful daemon deployment-ima, iako su ih mnogi deployment-i istorijski ostavljali onemogućene zbog razloga kompatibilnosti. Kubernetes podrška za user namespaces se poboljšala, ali se usvajanje i podrazumevane vrednosti razlikuju u zavisnosti od runtime-a, distro-a i cluster policy-ja. Incus/LXC sistemi se takođe u velikoj meri oslanjaju na pomeranje UID/GID vrednosti i ideje idmapping-a.
+Rootless Podman je jedan od najjasnijih primera tretiranja user namespaces kao prvoklasnog security mehanizma. Rootless Docker takođe zavisi od njih. Docker-ova podrška za `userns-remap` poboljšava bezbednost i u rootful daemon deployment-ima, iako su ih mnogi deployment-i istorijski ostavljali onemogućene zbog razloga kompatibilnosti. Kubernetes podrška za user namespaces se poboljšala, ali se usvajanje i podrazumevane vrednosti razlikuju u zavisnosti od runtime-a, distro-a i cluster policy-ja. Incus/LXC sistemi se takođe u velikoj meri oslanjaju na pomeranje UID/GID vrednosti i ideje idmapping-a. U podržanim Kubernetes klasterima Pod može da koristi korisnički prostor imena uz podešavanje `hostUsers: false`. <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 Opšti trend je jasan: okruženja koja ozbiljno koriste user namespaces obično daju bolji odgovor na pitanje „šta container root zapravo znači?“ od okruženja koja ih ne koriste.
 
@@ -65,7 +65,7 @@ User namespace-i se takođe moraju posmatrati zajedno sa ostatkom modela. Čak i
 
 Ako je container rootful bez user namespace separacije, writable host bind mount postaje mnogo opasniji jer proces zaista može pisati kao host root. Opasni capabilities takođe postaju značajniji. Napadač više ne mora toliko da se bori protiv translation boundary-ja, jer ta granica gotovo da ne postoji.
 
-Prisustvo ili odsustvo user namespace-a treba proveriti rano prilikom procene container breakout putanje. To ne daje odgovor na svako pitanje, ali odmah pokazuje da li `"root in container"` ima direktan značaj na hostu.
+Prisustvo ili odsustvo user namespace-a treba proveriti rano prilikom procene container breakout putanje. To ne daje odgovor na svako pitanje, ali odmah pokazuje da li "root in container" ima direktan značaj na hostu.
 
 Najpraktičniji obrazac zloupotrebe jeste potvrditi mapiranje i zatim odmah proveriti da li je sadržaj montiran sa hosta writable uz privilegije relevantne za host:
 ```bash
@@ -114,5 +114,12 @@ cat /proc/self/setgroups 2>/dev/null   # GID-mapping restrictions for unprivileg
 - Datoteke mapiranja su vrednije od samog `id`, jer `id` prikazuje samo identitet lokalni za namespace.
 
 Ako workload radi kao UID 0, a mapiranje pokazuje da to približno odgovara root-u na hostu, ostale privilegije container-a treba tumačiti mnogo strože.
+
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [Linux priručnik – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – Izolovanje kontejnera pomoću korisničkih prostora imena](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – Korisnički prostori imena](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – Bezbednost i neprivilegovani kontejneri](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
