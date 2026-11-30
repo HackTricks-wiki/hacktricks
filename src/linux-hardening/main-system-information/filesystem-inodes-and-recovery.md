@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Filesystem abuse is often about confusing the relationship between a visible path and the object behind it.
+ファイルシステムの悪用では、目に見えるパスと、そのパスが参照する実体との対応関係が混同されることがよくあります。
 
 ディスクイメージには別のファイルシステムが隠れている場合があります。<sup>[[1]](#references)</sup> 書き込み可能なマウントは、特権ジョブによって消費される可能性があります。
 
@@ -30,7 +30,7 @@ sudo mount -o loop,ro ./candidate /tmp/imgmnt
 find /tmp/imgmnt -maxdepth 3 -type f -ls 2>/dev/null
 sudo umount /tmp/imgmnt
 ```
-mountが利用できず、イメージがext2/ext3/ext4の場合は、<code>debugfs</code>を使用してメタデータを直接調査します。<sup>[[2]](#references)</sup>
+mountが利用できず、イメージがext2/ext3/ext4の場合は、`debugfs`を使用してメタデータを直接調査します。<sup>[[2]](#references)</sup>
 ```bash
 debugfs -R 'ls -l /' ./candidate 2>/dev/null
 debugfs -R 'stat /' ./candidate 2>/dev/null
