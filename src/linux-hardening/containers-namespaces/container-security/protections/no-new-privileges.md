@@ -48,13 +48,13 @@ El objetivo de la comparación no es afirmar que `su` sea explotable universalme
 
 ## Impacto de seguridad
 
-Si `no_new_privs` está ausente, un foothold dentro del contenedor todavía puede elevarse mediante helpers setuid o binarios con file capabilities. Si está presente, esos cambios de privilegios posteriores a `exec` quedan bloqueados. El efecto es especialmente relevante en imágenes base amplias que incluyen muchas utilidades que la aplicación nunca necesitó.
+Si `no_new_privs` está ausente, un foothold dentro del contenedor todavía puede elevarse mediante helpers setuid o binarios con file capabilities. Si está presente, esos cambios de privilegios posteriores a exec quedan bloqueados. El efecto es especialmente relevante en imágenes base amplias que incluyen muchas utilidades que la aplicación nunca necesitó.
 
 También existe una interacción importante con seccomp. En general, las tareas sin privilegios necesitan tener establecido `no_new_privs` antes de poder instalar un filtro seccomp en filter mode.<sup>[[1]](#references)</sup> Esta es una de las razones por las que los contenedores hardened suelen mostrar `Seccomp` y `NoNewPrivs` habilitados al mismo tiempo. Desde la perspectiva de un atacante, ver ambos normalmente significa que el entorno se configuró deliberadamente y no por accidente.
 
 ## Configuraciones incorrectas
 
-El problema más común es simplemente no habilitar este control en entornos donde sería compatible. En Kubernetes, dejar `allowPrivilegeEscalation` habilitado suele ser el error operativo predeterminado. En Docker y Podman, omitir la opción de seguridad correspondiente tiene el mismo efecto. Otro fallo recurrente es asumir que, porque un contenedor "no es privileged", las transiciones de privilegios en tiempo de `exec` dejan de ser relevantes automáticamente.
+El problema más común es simplemente no habilitar este control en entornos donde sería compatible. En Kubernetes, dejar `allowPrivilegeEscalation` habilitado suele ser el error operativo predeterminado. En Docker y Podman, omitir la opción de seguridad correspondiente tiene el mismo efecto. Otro fallo recurrente es asumir que, porque un contenedor "no es privileged", las transiciones de privilegios en tiempo de exec dejan de ser relevantes automáticamente.
 
 Un problema más sutil de Kubernetes es que `allowPrivilegeEscalation: false` **no** se respeta como la gente espera cuando el contenedor es `privileged` o tiene `CAP_SYS_ADMIN`. La API de Kubernetes documenta que `allowPrivilegeEscalation` es efectivamente siempre true en esos casos.<sup>[[2]](#references)</sup> En la práctica, esto significa que el campo debe tratarse como una señal más de la postura final, no como una garantía de que el runtime terminó con `NoNewPrivs: 1`.
 
@@ -128,7 +128,7 @@ Qué es interesante aquí:
 | Docker Engine | No está habilitado de forma predeterminada | Se habilita explícitamente con `--security-opt no-new-privileges=true`; también existe un valor predeterminado para todo el daemon mediante `dockerd --no-new-privileges` | omitir el flag, `--privileged` |
 | Podman | No está habilitado de forma predeterminada | Se habilita explícitamente con `--security-opt no-new-privileges` o una configuración de seguridad equivalente | omitir la opción, `--privileged` |
 | Kubernetes | Controlado por la policy del workload | `allowPrivilegeEscalation: false` solicita este efecto, pero `privileged: true` y `CAP_SYS_ADMIN` hacen que efectivamente siga siendo true | `allowPrivilegeEscalation: true`, `privileged: true`, añadir `CAP_SYS_ADMIN` |
-| containerd / CRI-O bajo Kubernetes | Sigue la configuración del workload de Kubernetes / `OCI process.noNewPrivileges` | Normalmente se hereda del security context del Pod y se traduce a la configuración del runtime OCI | igual que en la fila de Kubernetes |
+| containerd / CRI-O bajo Kubernetes | Sigue la configuración del workload de Kubernetes / OCI `process.noNewPrivileges` | Normalmente se hereda del security context del Pod y se traduce a la configuración del runtime OCI | igual que en la fila de Kubernetes |
 
 Esta protección suele estar ausente simplemente porque nadie la habilitó, no porque el runtime no la admita.
 
