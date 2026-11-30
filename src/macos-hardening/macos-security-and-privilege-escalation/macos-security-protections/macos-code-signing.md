@@ -335,7 +335,7 @@ Có thể truy cập thông tin này và tạo hoặc sửa đổi requirement b
 
 #### **Các cờ và hằng số Code Signing**
 
-- **`kSecCSDefaultFlags`**: Các cờ mặc định được nhiều hàm `Security.framework` sử dụng cho thao tác code signing.
+- **`kSecCSDefaultFlags`**: Các cờ mặc định được nhiều hàm Security.framework sử dụng cho thao tác code signing.
 - **`kSecCSSigningInformation`**: Cờ dùng để chỉ định rằng cần lấy thông tin signing.
 
 ## Thực thi Code Signature
