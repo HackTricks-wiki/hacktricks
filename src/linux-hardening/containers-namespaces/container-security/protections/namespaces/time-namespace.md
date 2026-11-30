@@ -4,7 +4,7 @@
 
 ## 개요
 
-time namespace는 호스트 wall clock 대신 선택된 monotonic-style clock을 virtualize합니다. 실제로는 **`CLOCK_MONOTONIC`** 및 **`CLOCK_BOOTTIME`**에 대한 private offset과, 이와 밀접하게 관련된 **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`**, **`CLOCK_BOOTTIME_ALARM`** view를 의미합니다. **`CLOCK_REALTIME`**은 virtualize하지 않으므로, 다른 메커니즘이 간섭하지 않는 한 `date` 및 certificate-expiry logic은 여전히 호스트 wall clock을 확인합니다.<sup>[[1]](#references)</sup>
+time namespace는 호스트 wall clock 대신 선택된 monotonic-style clock을 virtualize합니다. 실제로는 **`CLOCK_MONOTONIC`** 및 **`CLOCK_BOOTTIME`** 에 대한 private offset과, 이와 밀접하게 관련된 **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`**, **`CLOCK_BOOTTIME_ALARM`** view를 의미합니다. **`CLOCK_REALTIME`** 은 virtualize하지 **않으므로**, 다른 메커니즘이 간섭하지 않는 한 `date` 및 certificate-expiry logic은 여전히 호스트 wall clock을 확인합니다.<sup>[[1]](#references)</sup>
 
 주된 목적은 호스트의 global time view를 변경하지 않고 process가 제어된 elapsed-time offset을 확인할 수 있도록 하는 것입니다. 이는 checkpoint/restore workflow, deterministic testing 및 advanced runtime behavior에 유용합니다. 일반적으로 mount 또는 user namespace와 같은 isolation control만큼 핵심적인 control은 아니지만, process environment를 더욱 self-contained하게 만드는 데 기여합니다.
 
@@ -67,15 +67,15 @@ sudo unshare -T --fork --monotonic 86400 --boottime 604800 --mount-proc bash
 Time namespace는 mount 또는 PID namespace보다 최신이며, 보편적으로 사용되는 정도도 낮습니다. OCI Runtime Specification v1.1에서는 `time` namespace와 `linux.timeOffsets` field에 대한 명시적 지원이 추가되었으며, 최신 runtimes는 해당 데이터를 kernel bootstrap flow에 매핑할 수 있습니다. 최소한의 OCI fragment는 다음과 같습니다:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 이는 time namespacing을 틈새 kernel primitive에서 runtime이 portable하게 요청할 수 있는 기능으로 바꾸기 때문에 중요합니다. 또한 runtime 내부에 명시적인 synchronization 단계가 필요한 이유도 설명합니다. container payload가 새 namespace에 완전히 진입하기 전에 `/proc/<pid>/timens_offsets`에 offset을 기록해야 합니다.
