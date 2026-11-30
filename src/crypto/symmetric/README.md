@@ -79,7 +79,7 @@ ECB (Electronic Code Book) husimba kila block kivyake:
 - blocks za plaintext zilizo sawa → ciphertext zilizo sawa
 - hii huvuja muundo na kuwezesha mashambulizi ya mtindo wa kukata-na-kuunganisha
 
-![Mchoro wa block wa ufunguaji wa ECB](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![Mchoro wa block wa ufunguaji wa ECB](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Wazo la kugundua: muundo wa token/cookie
 
