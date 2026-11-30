@@ -76,7 +76,9 @@ GUID Partition Table (GPT) हर partition के लिए एक विशि
 
 - GPT, protective MBR के ज़रिए backward compatibility बनाए रखता है। यह सुविधा legacy MBR स्थान में होती है, लेकिन इसे इस तरह बनाया गया है कि पुराने MBR-आधारित utilities GPT डिस्क को गलती से overwrite न कर सकें। इससे GPT-formatted डिस्क पर डेटा की अखंडता सुरक्षित रहती है।
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![GPT डिस्क का लेआउट, जिसमें सुरक्षात्मक MBR, प्राथमिक विभाजन तालिका और डिस्क के अंत में बैकअप तालिका है](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Hybrid MBR (LBA 0 + GPT)**
 
