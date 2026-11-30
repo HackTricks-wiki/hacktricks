@@ -14,7 +14,7 @@ Security framework 的 Authorization Services 允许 privileged helpers 和其�
 - **name**：用于在 authorization system 中识别和引用 rule 的唯一名称。
 - **type**：指定 rule 的类型，仅限于值 1 或 2，用于定义其 authorization logic。
 - **class**：将 rule 归类到特定 class 中，并确保其为正整数。
-- 常见的 rule classes 包括 `allow`、`deny`、`user`、`rule` 和 `evaluate-mechanisms`。Mechanisms 可以是 built-ins，也可以是位于 `/System/Library/CoreServices/SecurityAgentPlugins/` 或 `/Library/Security/SecurityAgentPlugins/` 下的 Security Agent plug-ins。<sup>[[2]](#references)</sup>
+  - 常见的 rule classes 包括 `allow`、`deny`、`user`、`rule` 和 `evaluate-mechanisms`。Mechanisms 可以是 built-ins，也可以是位于 `/System/Library/CoreServices/SecurityAgentPlugins/` 或 `/Library/Security/SecurityAgentPlugins/` 下的 Security Agent plug-ins。<sup>[[2]](#references)</sup>
 - **group**：表示与 rule 关联的 user group，用于基于 group 的 authorization。
 - **kofn**：表示 “k-of-n” 参数，用于确定总数中必须满足多少个 subrules。
 - **timeout**：定义 rule 授予的 authorization 在过期前持续的秒数。
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 以下解码后的规则展示了文档所述 macOS 版本中的 `authenticate-admin-nonshared`：<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
