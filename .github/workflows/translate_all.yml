@@ -424,7 +424,7 @@ jobs:
         if: ${{ !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         shell: bash
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ !inputs.publish_reviewed && secrets.OPENAI_API_KEY || '' }}
           BATCH_SIZE: ${{ inputs.batch_size || '80' }}
           TRANSLATION_BASE_SHA: ${{ inputs.translation_base_sha }}
           TRANSLATION_HEAD_SHA: ${{ inputs.translation_head_sha }}
