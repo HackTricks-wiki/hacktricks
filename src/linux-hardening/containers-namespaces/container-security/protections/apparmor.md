@@ -264,7 +264,7 @@ grep -REn '(^|[[:space:]])(ux|Ux|px|Px|cx|Cx|pix|Pix|cix|Cix|pux|PUx|cux|CUx|cha
 
 ## Runtime 기본값
 
-| Runtime / platform | 기본 상태 | 기본 동작 | 흔히 수동으로 약화하는 방법 |
+| 런타임 / 플랫폼 | 기본 상태 | 기본 동작 | 흔히 수동으로 약화하는 방법 |
 | --- | --- | --- | --- |
 | Docker Engine | AppArmor를 지원하는 호스트에서 기본적으로 활성화됨 | 재정의하지 않는 한 `docker-default` AppArmor profile을 사용함 | `--security-opt apparmor=unconfined`, `--security-opt apparmor=<profile>`, `--privileged` |
 | Podman | 호스트에 따라 다름 | `--security-opt`을 통한 AppArmor를 지원하지만, 정확한 기본값은 호스트/runtime에 따라 다르며 Docker의 문서화된 `docker-default` profile만큼 보편적이지 않음 | `--security-opt apparmor=unconfined`, `--security-opt apparmor=<profile>`, `--privileged` |
