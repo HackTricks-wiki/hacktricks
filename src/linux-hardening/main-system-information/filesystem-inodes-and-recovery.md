@@ -115,7 +115,7 @@ find / -xdev -samefile /path/to/suspicious -ls 2>/dev/null
 ls -l /proc/*/fd/* 2>/dev/null | grep ' (deleted)' | head -n 50
 lsof 2>/dev/null | grep deleted | head -n 50
 ```
-Η ανάκτηση μέσω αυτών των συνδέσμων εξαρτάται από τα δικαιώματα, επειδή η αποαναφορά του `/proc/<pid>/fd` υπόκειται σε ελέγχους πρόσβασης `ptrace` και στα δικαιώματα αρχείων.<sup>[[6]](#references)</sup>
+Η ανάκτηση μέσω αυτών των συνδέσμων εξαρτάται από τα δικαιώματα, επειδή η αποαναφορά του `/proc/<pid>/fd` υπόκειται σε ελέγχους πρόσβασης ptrace και στα δικαιώματα αρχείων.<sup>[[6]](#references)</sup>
 
 Όταν επιτρέπεται, το `readlink` εμφανίζει το target του descriptor και το `cp` αντιγράφει τα περιεχόμενά του.<sup>[[21]](#references)[[22]](#references)</sup>
 ```bash
