@@ -36,7 +36,7 @@ Los **DC de Server 2025** incorporan una nueva GPO (**LDAP server signing requir
 - **GPO de cliente**: `Network security: LDAP client signing requirements` = `Require signing` (frente a `Negotiate signing`, el valor predeterminado en las versiones modernas de Windows).<sup>[[1]](#references)</sup>
 - **GPO del DC**:
   - Heredada: `Domain controller: LDAP server signing requirements` = `Require signing` (el valor predeterminado es `None`).<sup>[[2]](#references)</sup>
-  - **Server 2025**: deja la política heredada en `None` y establece `LDAP server signing requirements Enforcement` = `Enabled` (`Not Configured` aplica la política de forma predeterminada; establece `Disabled` para evitarlo).<sup>[[1]](#references)</sup>
+  - **Server 2025**: deja la política heredada en `None` y establece `LDAP server signing requirements Enforcement` = `Enabled` (Not Configured aplica la política de forma predeterminada; establece `Disabled` para evitarlo).<sup>[[1]](#references)</sup>
 - **Compatibilidad**: inventaría los dispositivos y aplicaciones que no usan Windows y que utilizan binds simples o binds SASL sin firma. Microsoft documenta la compatibilidad en las versiones de Windows con soporte vigente; las afirmaciones sobre compatibilidad con clientes heredados deben verificarse con la pila de cliente real, en lugar de reducirse a un límite de versión de XP.<sup>[[2]](#references)</sup>
 
 ## Vías de relay y reautenticación SASL firmada
