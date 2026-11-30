@@ -44,7 +44,7 @@ Apple का [Device Enrollment Program](https://www.apple.com/business/site/doc
 - Property lists (XML वाला प्रकार) पर आधारित।
 - “उनके स्रोत को सत्यापित करने, उनकी अखंडता सुनिश्चित करने और उनकी सामग्री सुरक्षित रखने के लिए उन्हें sign और encrypt किया जा सकता है।” Basics — Page 70, iOS Security Guide, January 2018.
 
-## Protocols
+## <span class="translation-source-anchor" id="protocols"></span>प्रोटोकॉल
 
 ### MDM
 
@@ -75,7 +75,7 @@ Apple का [Device Enrollment Program](https://www.apple.com/business/site/doc
 
 ## Serial Number
 
-2010 के बाद निर्मित Apple उपकरणों के serial numbers में आम तौर पर **12 alphanumeric characters** होते हैं। इनमें **पहले तीन अंक निर्माण स्थान**, अगले **दो** निर्माण का **वर्ष** और **सप्ताह**, अगले **तीन अंक** एक **unique identifier**, और **अंतिम** **चार अंक** **model number** दर्शाते हैं।
+2010 के बाद निर्मित Apple उपकरणों के serial numbers में आम तौर पर **12 alphanumeric characters** होते हैं। इनमें **पहले तीन अंक निर्माण स्थान**, अगले **दो** निर्माण का **वर्ष** और **सप्ताह**, अगले **तीन अंक** एक **unique** **identifier**, और **अंतिम** **चार अंक** **model number** दर्शाते हैं।
 
 {{#ref}}
 macos-serial-number.md
@@ -93,7 +93,7 @@ macos-serial-number.md
 
 ![Serial Number - Enrollment और management के चरण: 7. MDM command जारी करना (Device)](<../../../images/image (694).png>)
 
-फ़ाइल `/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` ऐसे functions export करती है जिन्हें enrollment प्रक्रिया के high-level "steps" माना जा सकता है।
+फ़ाइल `/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` ऐसे functions export करती है जिन्हें enrollment प्रक्रिया के **high-level "steps"** माना जा सकता है।
 
 ### Step 4: DEP check-in - Activation Record प्राप्त करना
 
@@ -144,7 +144,7 @@ Response एक JSON dictionary होती है, जिसमें कु�
 - **Device identity certificate (APNS से)** का उपयोग करके signed
 - **Certificate chain** में expired **Apple iPhone Device CA** शामिल है।
 
-![Step 4: DEP check-in - Activation Record प्राप्त करना - Step 5: Profile प्राप्त करना: Device identity certificate (APNS से) का उपयोग करके signed](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![Step 4: DEP check-in - Activation Record प्राप्त करना - Step 5: Profile प्राप्त करना: Device identity certificate (APNS से) का उपयोग करके signed](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### Step 6: Profile इंस्टॉल करना
 
