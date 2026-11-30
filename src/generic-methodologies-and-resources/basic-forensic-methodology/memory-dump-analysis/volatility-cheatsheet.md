@@ -49,7 +49,7 @@ python setup.py install
 
 Uzyskaj dostęp do oficjalnej dokumentacji w [referencji poleceń Volatility](https://github.com/volatilityfoundation/volatility/wiki/Command-Reference#kdbgscan)
 
-### Uwaga dotycząca pluginów `list` i `scan`
+### Uwaga dotycząca pluginów „list” i „scan”
 
 Pluginy `list` przechodzą przez struktury utrzymywane przez kernel, dlatego są szybkie, ale mogą pomijać obiekty, które malware odłącza od list. Pluginy `scan`, takie jak `psscan`, wyszukują w pamięci sygnatur obiektów; mogą odzyskać zakończone lub odłączone procesy, ale działają wolniej i mogą generować false positives, gdy pozostałe struktury są uszkodzone.<sup>[[8]](#references)</sup>
 
@@ -147,7 +147,7 @@ volatility --profile=Win7SP1x86_23418 lsadump -f file.dmp #Grab lsa secrets
 
 ## Zrzut pamięci
 
-Zrzut pamięci procesu **wyodrębni wszystkie informacje** dotyczące bieżącego stanu procesu. Moduł **procdump** wyodrębni tylko **kod**.
+Zrzut pamięci procesu **wyodrębni wszystkie informacje** dotyczące bieżącego stanu procesu. Moduł **procdump** **wyodrębni** tylko **kod**.
 ```
 volatility -f file.dmp --profile=Win7SP1x86 memdump -p 2168 -D conhost/
 ```
@@ -155,7 +155,7 @@ volatility -f file.dmp --profile=Win7SP1x86 memdump -p 2168 -D conhost/
 
 ### Lista procesów
 
-Spróbuj znaleźć **podejrzane** procesy (na podstawie nazwy) lub **nieoczekiwane** procesy potomne (na przykład cmd.exe jako proces potomny iexplorer.exe).\
+Spróbuj znaleźć **podejrzane** procesy (na podstawie nazwy) lub **nieoczekiwane** **procesy** potomne (na przykład cmd.exe jako proces potomny iexplorer.exe).\
 Interesujące może być **porównanie** wyniku pslist z wynikiem psscan w celu zidentyfikowania ukrytych procesów.
 
 {{#tabs}}
@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-Polecenia wykonywane w `cmd.exe` są zarządzane przez **`conhost.exe`** (lub **`csrss.exe`** w systemach starszych niż Windows 7). Oznacza to, że jeśli **`cmd.exe`** zostanie zakończony przez atakującego przed uzyskaniem memory dump, nadal możliwe jest odzyskanie historii poleceń sesji z pamięci **`conhost.exe`**. W tym celu, jeśli w modułach konsoli zostanie wykryta nietypowa aktywność, należy zrzucić pamięć powiązanego procesu **`conhost.exe`**. Następnie, wyszukując **strings** w tym dumpie, można potencjalnie wyodrębnić wiersze poleceń użyte w sesji.
+Polecenia wykonywane w `cmd.exe` są zarządzane przez **`conhost.exe`** (lub `csrss.exe` w systemach starszych niż Windows 7). Oznacza to, że jeśli **`cmd.exe`** zostanie zakończony przez atakującego przed uzyskaniem memory dump, nadal możliwe jest odzyskanie historii poleceń sesji z pamięci **`conhost.exe`**. W tym celu, jeśli w modułach konsoli zostanie wykryta nietypowa aktywność, należy zrzucić pamięć powiązanego procesu **`conhost.exe`**. Następnie, wyszukując **strings** w tym dumpie, można potencjalnie wyodrębnić wiersze poleceń użyte w sesji.
 
 ### Środowisko
 
@@ -627,7 +627,7 @@ Jeśli chcesz używać zewnętrznych plugins, upewnij się, że foldery związan
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 Pobierz z [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns).
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### Mutexy
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-Nie otrzymałem obrazu ani tekstu do przetłumaczenia. Prześlij screenshot lub wklej treść Markdown.
+### <span class="translation-source-anchor" id="screenshot"></span>Zrzut ekranu
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
