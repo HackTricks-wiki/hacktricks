@@ -48,7 +48,7 @@ MBR 占用第一个逻辑扇区（LBA 0）；其四个 16 字节的分区项从�
 
 要在整盘 MBR 镜像中检查某个分区，首先获取其起始 LBA 和逻辑扇区大小。`mount` 接受的是**字节偏移量**，而不是 LBA；以下示例仅适用于扇区大小为 512 字节且分区从 LBA 63 开始的镜像。对于不可信镜像或使用日志的文件系统，请改用 [Image Acquisition & Mount](../image-acquisition-and-mount.md) 中介绍的隔离、只读工作流程。<sup>[[5]](#references)[[11]](#references)</sup>
 
-![分区 - MBR（master Boot Record）：要在 Linux 中挂载 MBR，首先需要获取起始偏移量（可以使用 fdisk 并运行 p 命令）](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![分区 - MBR（master Boot Record）：要在 Linux 中挂载 MBR，首先需要获取起始偏移量（可以使用 fdisk 并运行 p 命令）](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -57,7 +57,7 @@ sudo mount -o ro,loop,offset=$((63 * 512)),noatime /path/to/image.dd /media/part
 
 **LBA（逻辑块寻址）**
 
-**逻辑块寻址**（**LBA**）是一种常见方案，用于**指定**计算机存储设备上数据块的**位置**，通常用于硬盘驱动器等辅助存储系统。LBA 是一种特别简单的线性寻址方案；**通过整数索引定位数据块**，第一个数据块为 LBA 0，第二个为 LBA 1，以此类推。
+**逻辑块寻址**（**LBA**）是一种常见方案，用于**指定计算机存储设备上数据块的位置**，通常用于硬盘驱动器等辅助存储系统。LBA 是一种特别简单的线性寻址方案；**通过整数索引定位数据块**，第一个数据块为 LBA 0，第二个为 LBA 1，以此类推。
 
 ### GPT（GUID 分区表）
 
@@ -82,7 +82,7 @@ GUID 分区表（GPT）为每个分区存储一个唯一的 GUID，并使用主�
 
 [来自维基百科](https://en.wikipedia.org/wiki/GUID_Partition_Table)。<sup>[[1]](#references)</sup>
 
-在支持通过 **BIOS** 服务而非 EFI 进行 **基于 GPT 的启动**的操作系统中，第一个扇区也仍可用于存储**引导加载程序**代码的第一阶段，但需要经过**修改**才能识别 **GPT** **分区**。MBR 中的引导加载程序不得假定扇区大小为 512 字节。
+在支持通过 **BIOS 服务而非 EFI 进行基于 GPT 的启动**的操作系统中，第一个扇区也仍可用于存储**引导加载程序**代码的第一阶段，但需要经过**修改**才能识别 **GPT** **分区**。MBR 中的引导加载程序不得假定扇区大小为 512 字节。
 
 **分区表头（LBA 1）**
 
@@ -128,7 +128,7 @@ GUID 分区表（GPT）为每个分区存储一个唯一的 GUID，并使用主�
 
 ### 检查
 
-使用 [**ArsenalImageMounter**](https://arsenalrecon.com/downloads/) 挂载取证镜像后，你可以使用 Windows 工具 [**Active Disk Editor**](https://www.disk-editor.org/index.html)** 检查第一个扇区。**下图中检测到并解析了 **扇区 0** 中的 **MBR**：
+使用 [**ArsenalImageMounter**](https://arsenalrecon.com/downloads/) 挂载取证镜像后，你可以使用 Windows 工具 [**Active Disk Editor**](https://www.disk-editor.org/index.html) 检查第一个扇区。下图中检测到并解析了 **扇区 0** 中的 **MBR**：
 
 ![GPT（GUID 分区表）- 检查：使用 ArsenalImageMounter 挂载取证镜像后，你可以使用 Windows 工具 Active Disk Editor 检查第一个扇区。下图中……](<../../../images/image (354).png>)
 
@@ -231,7 +231,7 @@ file-data-carving-recovery-tools.md
 
 ### 安全删除
 
-显然，有办法**“安全地”删除文件及其部分日志记录**。例如，可以用无用数据多次**覆盖文件内容**，然后从 **$MFT** 和 **$LOGFILE** 中**删除**该文件的**日志记录**，并**删除卷影副本**。<sup>[[3]](#references)</sup>\
+显然，有办法 **“安全地”删除文件及其部分日志记录**。例如，可以用无用数据多次**覆盖文件内容**，然后从 **$MFT** 和 **$LOGFILE** 中**删除**该文件的**日志记录**，并**删除卷影副本**。<sup>[[3]](#references)</sup>\
 你可能会注意到，即使执行了这些操作，仍可能有**其他位置记录着该文件曾经存在**；确实如此，而查找这些记录也是取证专业人员工作的一部分。
 
 
