@@ -151,7 +151,7 @@ Microsoft Edge зберігає дані користувача в `%userprofile
 - **Extensions.plist**: список розширень браузера Safari. Щоб отримати його, скористайтеся `plutil` або `pluginkit`.
 - **UserNotificationPermissions.plist**: домени, яким дозволено надсилати push-сповіщення. Для аналізу скористайтеся `plutil`.
 - **LastSession.plist**: вкладки з останнього сеансу. Для аналізу скористайтеся `plutil`.
-- **Вбудований у браузер захист від фішингу**: перевірте за допомогою `defaults read com.apple.Safari WarnAboutFraudulentWebsites`. Відповідь `1` означає, що функцію ввімкнено.<sup>[[2]](#references)</sup>
+- **Вбудований у браузер захист від фішингу**: перевірте за допомогою `defaults read com.apple.Safari WarnAboutFraudulentWebsites`. Відповідь 1 означає, що функцію ввімкнено.<sup>[[2]](#references)</sup>
 
 ## Opera
 
