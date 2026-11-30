@@ -14,7 +14,7 @@ Security framework의 Authorization Services를 사용하면 권한이 있는 he
 - **name**: authorization system 내에서 rule을 식별하고 참조하는 데 사용되는 고유한 name입니다.
 - **type**: rule의 type을 지정하며, authorization logic을 정의하기 위해 1 또는 2 값으로 제한됩니다.
 - **class**: rule을 특정 class로 분류하며, 양의 정수여야 합니다.
-- 일반적인 rule classes에는 `allow`, `deny`, `user`, `rule`, `evaluate-mechanisms`가 있습니다. Mechanisms는 built-in이거나 `/System/Library/CoreServices/SecurityAgentPlugins/` 또는 `/Library/Security/SecurityAgentPlugins/` 아래의 Security Agent plug-in일 수 있습니다.<sup>[[2]](#references)</sup>
+  - 일반적인 rule classes에는 `allow`, `deny`, `user`, `rule`, `evaluate-mechanisms`가 있습니다. Mechanisms는 built-in이거나 `/System/Library/CoreServices/SecurityAgentPlugins/` 또는 `/Library/Security/SecurityAgentPlugins/` 아래의 Security Agent plug-in일 수 있습니다.<sup>[[2]](#references)</sup>
 - **group**: group-based authorization에 사용되는 rule과 연결된 user group을 나타냅니다.
 - **kofn**: 전체 subrule 수 중 충족되어야 하는 subrule 수를 결정하는 "k-of-n" parameter를 나타냅니다.
 - **timeout**: rule에 의해 부여된 authorization이 만료되기 전까지의 시간을 초 단위로 정의합니다.
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 다음 디코딩된 규칙은 문서화된 macOS 버전에서 `authenticate-admin-nonshared`를 보여준다:<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
