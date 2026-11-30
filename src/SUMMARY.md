@@ -524,6 +524,7 @@
 - [Δοκιμές διείσδυσης iOS](mobile-pentesting/ios-pentesting/README.md)
   - [Air Keyboard - Απομακρυσμένη έγχυση εισόδου](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [Επεκτάσεις εφαρμογών iOS](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [Προθέσεις εφαρμογών και Συντομεύσεις στο iOS](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [Βασικές αρχές του iOS](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [Βασικές λειτουργίες δοκιμών iOS](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [Διαμόρφωση του Burp Suite σε iOS](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
