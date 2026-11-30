@@ -1,4 +1,4 @@
-"""Choose the Translate All job matrix for full runs or one language resume."""
+"""Choose the Translate All job matrix for translations and reviewed releases."""
 
 import argparse
 import json
@@ -83,10 +83,47 @@ def check_menu(html):
             raise ValueError(f"The language menu has a mismatched destination or language tag for {code}")
 
 
+REVIEWED_EDITION_LIMIT = 20
+
+
+def reviewed_chapter_paths(value):
+    """Parse an exact language-to-paths mapping for a reviewed release."""
+    def unique_keys(entries):
+        mapping = dict(entries)
+        if len(entries) != len(mapping):
+            raise ValueError("Duplicate languages in the reviewed editions mapping")
+        return mapping
+
+    try:
+        requested = json.loads(value, object_pairs_hook=unique_keys)
+    except json.JSONDecodeError as error:
+        raise ValueError("Reviewed editions must be a JSON object mapping languages to chapter lists") from error
+    if not isinstance(requested, dict) or not requested:
+        raise ValueError("Reviewed editions must specify at least one language and chapter")
+    if requested.keys() - {code for _, code in LANGUAGES}:
+        raise ValueError("Unknown language in the reviewed editions mapping")
+
+    chapters = {}
+    for code, paths in requested.items():
+        if not isinstance(paths, list) or not paths:
+            raise ValueError(f"{code}: supply a nonempty list of chapter paths")
+        for path in paths:
+            if (not isinstance(path, str) or not path.startswith("src/") or not path.endswith(".md")
+                    or path != path.strip() or path == "src/SUMMARY.md" or "," in path
+                    or any(part in {"", ".", ".."} for part in path.split("/"))
+                    or any(not char.isprintable() for char in path)):
+                raise ValueError(f"{code}: reviewed editions must name Markdown chapters under src/")
+        chapters[code] = sorted(set(paths))
+    if sum(map(len, chapters.values())) > REVIEWED_EDITION_LIMIT:
+        raise ValueError(f"A reviewed release can include at most {REVIEWED_EDITION_LIMIT} chapter editions")
+    return chapters
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--only", default="", help="Limit the matrix to comma-separated language branches")
+    action.add_argument("--reviewed-editions", help="Map each reviewed language to its own JSON array of chapters")
     action.add_argument("--check-menu", type=Path, help="Verify the theme's native-language menu")
     args = parser.parse_args()
     if args.check_menu:
@@ -95,13 +132,26 @@ def main():
         except ValueError as exc:
             parser.error(str(exc))
         return
-    requested = {code.strip() for code in args.only.split(",")} if args.only else set()
-    if requested - {code for _, code in LANGUAGES}:
-        parser.error(f"unknown language branch in: {args.only}")
-    matches = [(name, code) for name, code in LANGUAGES if not requested or code in requested]
-    print("matrix=" + json.dumps({"include": [
-        {"name": name, "language": TRANSLATION_LOCALES.get(code, name), "branch": code} for name, code in matches
-    ]}, separators=(",", ":")))
+    chapters = {}
+    if args.reviewed_editions is not None:
+        try:
+            chapters = reviewed_chapter_paths(args.reviewed_editions)
+        except ValueError as exc:
+            parser.error(str(exc))
+        requested = chapters.keys()
+    else:
+        requested = {code.strip() for code in args.only.split(",")} if args.only else set()
+        if requested - {code for _, code in LANGUAGES}:
+            parser.error(f"unknown language branch in: {args.only}")
+    matrix = []
+    for name, code in LANGUAGES:
+        if requested and code not in requested:
+            continue
+        job = {"name": name, "language": TRANSLATION_LOCALES.get(code, name), "branch": code}
+        if code in chapters:
+            job["files"] = ",".join(chapters[code])
+        matrix.append(job)
+    print("matrix=" + json.dumps({"include": matrix}, separators=(",", ":")))
 
 
 if __name__ == "__main__":
