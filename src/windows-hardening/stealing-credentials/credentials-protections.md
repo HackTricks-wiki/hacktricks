@@ -20,7 +20,7 @@ reg query HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest /v Use
 
 **Protected Process (PP)** và **Protected Process Light (PPL)** là **các cơ chế bảo vệ cấp kernel của Windows**, được thiết kế để ngăn truy cập trái phép vào các tiến trình nhạy cảm như **LSASS**. Được giới thiệu trong **Windows Vista**, **mô hình PP** ban đầu được tạo ra để thực thi **DRM** và chỉ cho phép bảo vệ các binary được ký bằng **chứng chỉ media đặc biệt**. Một tiến trình được đánh dấu là **PP** chỉ có thể được truy cập bởi các tiến trình khác cũng là **PP** và có **mức bảo vệ bằng hoặc cao hơn**; ngay cả khi đó, quyền truy cập vẫn **bị giới hạn**, trừ khi được cho phép cụ thể.
 
-**PPL**, được giới thiệu trong **Windows 8.1**, là phiên bản linh hoạt hơn của PP. Nó hỗ trợ **nhiều trường hợp sử dụng hơn** (ví dụ: LSASS, Defender) bằng cách đưa ra các **"mức bảo vệ"** dựa trên trường **EKU (Enhanced Key Usage)** của **chữ ký số**. Mức bảo vệ được lưu trong trường `EPROCESS.Protection`, là một cấu trúc `PS_PROTECTION` gồm:
+**PPL**, được giới thiệu trong **Windows 8.1**, là phiên bản linh hoạt hơn của PP. Nó hỗ trợ **nhiều trường hợp sử dụng hơn** (ví dụ: LSASS, Defender) bằng cách đưa ra các **"mức bảo vệ"** dựa trên trường **EKU (Enhanced Key Usage) của chữ ký số**. Mức bảo vệ được lưu trong trường `EPROCESS.Protection`, là một cấu trúc `PS_PROTECTION` gồm:
 - **Type** (`Protected` hoặc `ProtectedLight`)
 - **Signer** (ví dụ: `WinTcb`, `Lsa`, `Antimalware`, v.v.)
 
