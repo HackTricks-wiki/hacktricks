@@ -23,6 +23,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md": "86a5ecb25c7da75e314c3a7f200c58e5ce2d0628",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md": "ef73efa48828074ab88750e994c23b75ce8dff1c",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md": "1ba416636d8a72f4671bba744c567ed0ac830b9c",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/volatility-cheatsheet.md": "e0980eb53b6b039beb27c44c9abae6fe5e468db9",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/README.md": "7b92ac4340010318212f80d0cc52b2b8426df5ac",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md": "4ce27aee677825b5a10c5352a30b438800a92477",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md": "20f6aeb057b7dfc3e2e199b66208e02d5478d632",

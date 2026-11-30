@@ -121,7 +121,7 @@ PsLoadedModuleList            : 0xfffff80001197ac0 (0 modules)
 #vol3 has a plugin to give OS information (note that imageinfo from vol2 will give you OS info)
 ./vol.py -f file.dmp windows.info.Info
 ```
-插件 `banners.Banners` 可用于在转储中尝试查找 linux banners。
+插件 `banners.Banners` 可用于在**转储中尝试查找 linux banners**。
 
 ## 哈希/密码
 
@@ -156,7 +156,7 @@ volatility -f file.dmp --profile=Win7SP1x86 memdump -p 2168 -D conhost/
 ### 列出进程
 
 尝试查找**可疑**的进程（按名称）或**意外的**子**进程**（例如作为 iexplorer.exe 子进程的 cmd.exe）。\
-比较 pslist 与 psscan 的结果以识别隐藏进程可能会很有帮助。
+**比较** pslist 与 psscan 的结果以识别隐藏进程可能会很有帮助。
 
 {{#tabs}}
 {{#tab name="vol3"}}
@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-在 `cmd.exe` 中执行的命令由 **`conhost.exe`** 管理（在 Windows 7 之前的系统中由 **`csrss.exe`** 管理）。这意味着，如果攻击者在获取内存转储之前终止了 **`cmd.exe`**，仍然可以从 **`conhost.exe`** 的内存中恢复会话的命令历史记录。为此，如果在控制台的模块中检测到异常活动，则应转储关联的 **`conhost.exe`** 进程的内存。然后，通过在该转储中搜索 **strings**，可能可以提取会话中使用的命令行。
+在 `cmd.exe` 中执行的命令由 **`conhost.exe`** 管理（在 Windows 7 之前的系统中由 `csrss.exe` 管理）。这意味着，如果攻击者在获取内存转储之前终止了 **`cmd.exe`**，仍然可以从 **`conhost.exe`** 的内存中恢复会话的命令历史记录。为此，如果在控制台的模块中检测到异常活动，则应转储关联的 **`conhost.exe`** 进程的内存。然后，通过在该转储中搜索 **strings**，可能可以提取会话中使用的命令行。
 
 ### 环境
 
@@ -627,7 +627,7 @@ volatility --profile=Win7SP1x86_23418 yarascan -y malware_rules.yar -f ch2.dmp |
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 从 [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns) 下载。
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### 互斥体
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-请上传截图或粘贴需要翻译的 Markdown 内容。
+### <span class="translation-source-anchor" id="screenshot"></span>屏幕截图
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
