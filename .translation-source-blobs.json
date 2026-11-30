@@ -37,6 +37,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f",
+    "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-launch-environment-constraints.md": "8a553ba4a5556c06388b8ef1d8f80de33d3fc167",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
     "src/network-services-pentesting/pentesting-voip/basic-voip-protocols/README.md": "bc84924d463faced0ed396b667e766e2330e3583",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",

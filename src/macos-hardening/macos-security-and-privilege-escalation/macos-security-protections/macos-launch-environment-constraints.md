@@ -17,7 +17,7 @@ Esistono 4 tipi di vincoli:
 - **Responsible Constraints**: vincoli applicati al **processo che chiama il servizio** in una comunicazione XPC
 - **Library load constraints**: usate per descrivere in modo selettivo il codice che può essere caricato
 
-Quando un processo prova ad avviarne un altro — chiamando `execve(_:_:_:)` o `posix_spawn(_:_:_:_:_:_:)` — il sistema operativo verifica che il file **eseguibile** **soddisfi** il proprio **vincolo self**. Verifica inoltre che l’eseguibile del processo **padre** **soddisfi il vincolo parent** dell’eseguibile e che l’eseguibile del processo **responsible** **soddisfi il vincolo responsible dell’eseguibile**. Se uno qualsiasi di questi vincoli di avvio non viene soddisfatto, il sistema operativo non esegue il programma.
+Quando un processo prova ad avviarne un altro — chiamando `execve(_:_:_:)` o `posix_spawn(_:_:_:_:_:_:)` — il sistema operativo verifica che il file **eseguibile** **soddisfi** il proprio **vincolo self**. Verifica inoltre che l’eseguibile del **processo** **padre** **soddisfi** il **vincolo parent** dell’eseguibile e che l’eseguibile del **processo** **responsible** **soddisfi il vincolo responsible dell’eseguibile**. Se uno qualsiasi di questi vincoli di avvio non viene soddisfatto, il sistema operativo non esegue il programma.
 
 Se, durante il caricamento di una libreria, una parte qualsiasi del **vincolo della libreria non è soddisfatta**, il processo **non carica** la libreria.
 
