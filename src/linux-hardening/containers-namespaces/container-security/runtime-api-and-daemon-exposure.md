@@ -217,7 +217,7 @@ find /run /var/run -maxdepth 3 \( -name 'buildkitd.sock' -o -name 'podman.sock' 
 
 ## Runtime Defaults
 
-| Runtime / platform | डिफ़ॉल्ट स्थिति | डिफ़ॉल्ट व्यवहार | आम तौर पर मैन्युअल रूप से सुरक्षा कमज़ोर करना |
+| रनटाइम / प्लेटफ़ॉर्म | डिफ़ॉल्ट स्थिति | डिफ़ॉल्ट व्यवहार | आम तौर पर मैन्युअल रूप से सुरक्षा कमज़ोर करना |
 | --- | --- | --- | --- |
 | Docker Engine | डिफ़ॉल्ट रूप से लोकल Unix socket | `dockerd` लोकल socket पर सुनता है और daemon आमतौर पर rootful होता है | `/var/run/docker.sock` माउंट करना, `tcp://...:2375` को expose करना, `2376` पर कमज़ोर या अनुपस्थित TLS |
 | Podman | डिफ़ॉल्ट रूप से Daemonless CLI | सामान्य लोकल उपयोग के लिए लंबे समय तक चलने वाले privileged daemon की ज़रूरत नहीं होती; `podman system service` सक्षम होने पर API sockets फिर भी expose हो सकते हैं | `podman.sock` को expose करना, service को व्यापक रूप से चलाना, rootful API का उपयोग |
