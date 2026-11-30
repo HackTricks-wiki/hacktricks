@@ -76,7 +76,9 @@ GUID Partition Table(GPT)는 각 파티션에 고유한 GUID를 저장하며, �
 
 - GPT는 보호 MBR을 통해 하위 호환성을 유지합니다. 이 기능은 레거시 MBR 영역에 있지만, 이전 MBR 기반 유틸리티가 GPT 디스크를 실수로 덮어쓰지 못하도록 설계되어 GPT로 포맷된 디스크의 데이터 무결성을 보호합니다.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![보호 MBR, 기본 파티션 테이블, 디스크 끝의 백업 테이블을 보여 주는 GPT 디스크 배치도](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **하이브리드 MBR(LBA 0 + GPT)**
 
