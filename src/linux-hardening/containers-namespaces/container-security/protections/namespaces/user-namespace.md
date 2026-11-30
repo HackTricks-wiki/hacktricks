@@ -4,13 +4,13 @@
 
 ## 개요
 
-사용자 네임스페이스는 커널이 네임스페이스 내부에서 보이는 사용자 및 그룹 ID를 네임스페이스 외부의 다른 ID에 매핑하도록 하여 해당 ID의 의미를 변경합니다. 이는 classic containers의 가장 큰 역사적 문제를 직접 해결하기 때문에 가장 중요한 modern container protections 중 하나입니다. **container 내부의 root가 host의 root와 지나치게 가까운 권한을 갖고 있었다는 문제**입니다.
+사용자 네임스페이스는 커널이 네임스페이스 내부에서 보이는 사용자 및 그룹 ID를 네임스페이스 외부의 다른 ID에 매핑하도록 하여 해당 ID의 의미를 변경합니다. 이는 classic containers의 가장 큰 역사적 문제를 직접 해결하기 때문에 가장 중요한 modern container protections 중 하나입니다. **container 내부의 root가 host의 root와 지나치게 가까운 권한을 갖고 있었다는 문제**입니다. <sup>[[1]](#references)</sup>
 
 사용자 네임스페이스를 사용하면 프로세스가 container 내부에서 UID 0으로 실행되더라도 host에서는 권한이 없는 UID 범위에 해당할 수 있습니다. 즉, 프로세스는 많은 in-container 작업에서 root처럼 동작하면서도 host의 관점에서는 훨씬 적은 권한만 가질 수 있습니다. 이것이 모든 container security 문제를 해결하는 것은 아니지만, container compromise의 결과를 크게 바꿉니다.
 
 ## 동작
 
-사용자 네임스페이스에는 `/proc/self/uid_map` 및 `/proc/self/gid_map`과 같은 mapping files가 있으며, 이 파일은 네임스페이스 ID가 parent ID로 어떻게 변환되는지 설명합니다. 네임스페이스 내부의 root가 권한이 없는 host UID에 매핑되면, 실제 host root 권한이 필요한 작업도 동일한 영향력을 갖지 못합니다. 이것이 사용자 네임스페이스가 **rootless containers**의 핵심이며, 과거의 rootful container defaults와 보다 modern least-privilege designs 사이에서 가장 큰 차이 중 하나인 이유입니다.
+사용자 네임스페이스에는 `/proc/self/uid_map` 및 `/proc/self/gid_map`과 같은 mapping files가 있으며, 이 파일은 네임스페이스 ID가 parent ID로 어떻게 변환되는지 설명합니다. 네임스페이스 내부의 root가 권한이 없는 host UID에 매핑되면, 실제 host root 권한이 필요한 작업도 동일한 영향력을 갖지 못합니다. 이것이 사용자 네임스페이스가 **rootless containers**의 핵심이며, 과거의 rootful container defaults와 보다 modern least-privilege designs 사이에서 가장 큰 차이 중 하나인 이유입니다. <sup>[[1]](#references)</sup>
 
 핵심은 미묘하지만 매우 중요합니다. container 내부의 root가 제거되는 것이 아니라 **변환되는 것**입니다. 프로세스는 여전히 로컬에서 root와 유사한 환경을 경험하지만, host는 해당 프로세스를 full root로 취급해서는 안 됩니다.
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## Runtime 사용
 
-Rootless Podman은 user namespace가 first-class security mechanism으로 취급되는 가장 명확한 사례 중 하나입니다. Rootless Docker 역시 user namespace에 의존합니다. Docker의 userns-remap 지원은 rootful daemon deployment에서도 안전성을 향상시키지만, 역사적으로 많은 deployment에서는 호환성 문제로 비활성화된 상태로 두었습니다. Kubernetes의 user namespace 지원은 개선되었지만, 도입 여부와 기본값은 runtime, distro, cluster policy에 따라 다릅니다. Incus/LXC 시스템 역시 UID/GID shifting 및 idmapping 개념에 크게 의존합니다.
+Rootless Podman은 user namespace가 first-class security mechanism으로 취급되는 가장 명확한 사례 중 하나입니다. Rootless Docker 역시 user namespace에 의존합니다. Docker의 `userns-remap` 지원은 rootful daemon deployment에서도 안전성을 향상시키지만, 역사적으로 많은 deployment에서는 호환성 문제로 비활성화된 상태로 두었습니다. Kubernetes의 user namespace 지원은 개선되었지만, 도입 여부와 기본값은 runtime, distro, cluster policy에 따라 다릅니다. Incus/LXC 시스템 역시 UID/GID shifting 및 idmapping 개념에 크게 의존합니다. 이를 지원하는 Kubernetes 클러스터에서는 `hostUsers: false`를 설정해 Pod에 사용자 네임스페이스를 사용할 수 있습니다. <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 일반적인 추세는 분명합니다. user namespace를 진지하게 사용하는 환경은 그렇지 않은 환경보다 "container root가 실제로 무엇을 의미하는가?"라는 질문에 대체로 더 나은 답을 제공합니다.
 
@@ -114,5 +114,12 @@ cat /proc/self/setgroups 2>/dev/null   # GID-mapping restrictions for unprivileg
 - 매핑 파일은 `id`만 사용하는 것보다 더 유용합니다. `id`는 namespace-local identity만 표시하기 때문입니다.
 
 workload가 UID 0으로 실행되고 매핑에서 이것이 host root에 가깝게 대응하는 것으로 나타난다면, container의 나머지 privileges를 훨씬 더 엄격하게 해석해야 합니다.
+
+## <span class="translation-source-anchor" id="references"></span>참고 자료
+
+- [1] [Linux 매뉴얼 – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – 사용자 네임스페이스를 통한 컨테이너 격리](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – 사용자 네임스페이스](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – 보안과 비특권 컨테이너](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
