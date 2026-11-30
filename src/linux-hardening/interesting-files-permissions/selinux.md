@@ -105,7 +105,7 @@ newrole -V 2>/dev/null
 
 Graf przejść wskazuje jedynie potencjalną regułę polityki. Aby przekształcić go w ścieżkę ataku, zidentyfikuj typ pliku wykonywalnego, który umożliwia wejście do bardziej użytecznej domeny, a następnie sprawdź, czy możesz zmodyfikować plik wykonywalny z tą etykietą lub zastąpić go za pośrednictwem jego katalogu nadrzędnego.<sup>[[9]](#references)[[20]](#references)</sup> Automatyczne przejście `execve` wymaga odpowiedniej reguły `type_transition`, uprawnień domeny źródłowej do wykonywania, uprawnień domeny docelowej `entrypoint` oraz uprawnień do przejścia między domenami.<sup>[[20]](#references)</sup> Domena docelowa może uzyskać dostęp SELinux, ale samo wykonanie nie zmienia identyfikatora UID Linuksa; osobno sprawdź [SUID/SGID i ACL](suid-sgid-and-acl-triage.md).<sup>[[20]](#references)[[21]](#references)</sup>
 
-Użyj zgłoszonego typu `entrypoint`, aby sprawdzić bazowe reguły, a następnie sprawdź ścieżkę i jej katalog nadrzędny pod kątem uprawnień do zapisu.<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
+Użyj zgłoszonego typu entrypoint, aby sprawdzić bazowe reguły, a następnie sprawdź ścieżkę i jej katalog nadrzędny pod kątem uprawnień do zapisu.<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
 
 ```bash
 src=$(id -Z | cut -d: -f3)
