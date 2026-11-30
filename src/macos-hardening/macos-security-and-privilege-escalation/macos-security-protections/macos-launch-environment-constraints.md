@@ -17,9 +17,9 @@ Daar is 4 soorte beperkings:
 - **Verantwoordelike-beperkings**: Beperkings wat op die **proses wat die diens aanroep** in ’n XPC-kommunikasie toegepas word
 - **Biblioteeklaaibeperkings**: Gebruik biblioteeklaaibeperkings om selektief die kode te beskryf wat gelaai kan word
 
-Wanneer ’n proses dus probeer om ’n ander proses te begin — deur `execve(_:_:_:)` of `posix_spawn(_:_:_:_:_:_:)` aan te roep — kontroleer die bedryfstelsel of die **uitvoerbare** lêer aan sy **eie selfbeperking** **voldoen**. Dit kontroleer ook of die **ouerproses** se uitvoerbare lêer aan die uitvoerbare lêer se **ouerbeperking** voldoen, en of die **verantwoordelike proses** se uitvoerbare lêer aan die uitvoerbare lêer se **verantwoordelike-prosesbeperking** voldoen. As enige van hierdie launch-beperkings nie nagekom word nie, laat die bedryfstelsel die program nie loop nie.
+Wanneer ’n proses dus probeer om ’n ander proses te begin — deur `execve(_:_:_:)` of `posix_spawn(_:_:_:_:_:_:)` aan te roep — kontroleer die bedryfstelsel of die **uitvoerbare** lêer aan sy **eie selfbeperking** **voldoen**. Dit kontroleer ook of die uitvoerbare lêer van die **proses** **wat as ouer optree** aan die uitvoerbare lêer se **ouerbeperking** **voldoen**, en of die uitvoerbare lêer van die **verantwoordelike** **proses** **aan die uitvoerbare lêer se verantwoordelike-prosesbeperking voldoen**. As enige van hierdie launch-beperkings nie nagekom word nie, laat die bedryfstelsel die program nie loop nie.
 
-As enige deel van die **biblioteekbeperking** nie waar is wanneer ’n biblioteek gelaai word nie, **laai** jou proses nie die biblioteek **nie**.
+As enige deel van die **biblioteekbeperking nie nagekom word nie** wanneer ’n biblioteek gelaai word nie, **laai jou proses nie** die biblioteek nie.
 
 ## LC-kategorieë
 
