@@ -38,6 +38,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
+    "src/privacy/cryptocurrency-privacy.md": "41b0b2a187303cffbc83bf10374f0cfe2e781fe0",
     "src/privacy/privacy-preserving-communications-and-sharing.md": "23a195b33e39ba1da0cbd5e1da7333503e5c0f64",
     "src/privacy/privacy-preserving-payment-protocols.md": "e6fd5214ecb2f8c2b415c7e607eb5fe41adab89b",
     "src/privacy/reproducible-privacy-testing.md": "7ab67dc6e97874564e8eae6cd35ca1371f550eee",

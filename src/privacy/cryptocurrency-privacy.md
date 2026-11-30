@@ -28,10 +28,10 @@ Self-custody, control path'inden bir custodian'ı çıkarabilir ancak ledger'ı,
 | Method | Useful privacy property | Important limits |
 |---|---|---|
 | Bitcoin on-chain | Self-custody; fresh addresses avoid simple address reuse | Public permanent transaction graph; amount/timing and spending heuristics |
-| Bitcoin PayJoin | Receiver input can break the common-input-ownership heuristic | Both wallets need support; transaction remains public; support is uneven |
+| Bitcoin PayJoin | Alıcının eklediği girdi, ortak girdi sahipliği varsayımını geçersiz kılabilir | Both wallets need support; transaction remains public; support is uneven |
 | Bitcoin CoinJoin | Creates ambiguity among coordinated participants | Recognizable patterns, pre/post links, consolidation, policy/legal/provider risk |
-| Lightning | Onion-routed payments are not globally published as ordinary transfers | Channels open/close on-chain; endpoints, peers, probes or custodian may infer data |
-| Monero | Stronger default on-chain confidentiality for receiver, amount and sender set | Exchange, node, timing, endpoint and counterparty links remain |
+| Lightning | Soğan yönlendirmesiyle iletilen ödemeler, normal transferler gibi herkese açık biçimde yayımlanmaz | Kanallar zincir üzerinde açılıp kapanır. Uç noktalar, ağ eşleri, sondalama yapanlar veya saklama hizmeti bazı bilgileri çıkarabilir |
+| Monero | Alıcı, tutar ve olası gönderici kümesi için varsayılan olarak daha güçlü zincir içi gizlilik | Exchange, node, timing, endpoint and counterparty links remain |
 | Ethereum/stablecoins | Broad availability and smart-contract interoperability | Public state/actions; RPC metadata; centralized issuers may block/freeze/report |
 
 ## Bitcoin: privacy-preserving baseline
