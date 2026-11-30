@@ -33,13 +33,13 @@ File system में किसी object के पास **minimum integrity-l
 echo asd >asd.txt
 icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
 ```
-अब फ़ाइल को **High** का न्यूनतम integrity level असाइन करें। यह कार्य **administrator** के रूप में चल रहे **console** से ही किया जाना **अनिवार्य** है, क्योंकि सामान्य console Medium integrity पर चलता है और किसी object को High integrity असाइन करने की अनुमति **नहीं दी जाएगी**:
+अब फ़ाइल को **High** का न्यूनतम integrity level असाइन करें। यह कार्य **administrator** के रूप में चल रहे **console से ही किया जाना अनिवार्य** है, क्योंकि सामान्य console Medium integrity पर चलता है और किसी object को High integrity असाइन करने की अनुमति **नहीं दी जाएगी**:
 ```
 icacls asd.txt /setintegritylevel(oi)(ci) High
 processed file: asd.txt
@@ -47,12 +47,12 @@ Successfully processed 1 files; Failed processing 0 files
 
 C:\Users\Public>icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
-Mandatory Label\High Mandatory Level:(NW)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
+        Mandatory Label\High Mandatory Level:(NW)
 ```
 उपयोगकर्ता `DESKTOP-IDJHTKP\user` के पास फ़ाइल पर **FULL privileges** हैं, क्योंकि उस उपयोगकर्ता ने इसे बनाया है। हालांकि, mandatory label उपयोगकर्ता को फ़ाइल में बदलाव करने से रोकता है, जब तक कि process High integrity पर न चल रहा हो। उपयोगकर्ता इसे अभी भी पढ़ सकता है, क्योंकि प्रदर्शित mandatory policy `(NW)` है, यानी no-write-up:
 ```
@@ -72,11 +72,11 @@ Access is denied.
 ```
 icacls C:\Windows\System32\cmd-low.exe
 C:\Windows\System32\cmd-low.exe NT AUTHORITY\SYSTEM:(I)(F)
-BUILTIN\Administrators:(I)(F)
-BUILTIN\Users:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
-Mandatory Label\Low Mandatory Level:(NW)
+                                BUILTIN\Administrators:(I)(F)
+                                BUILTIN\Users:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
+                                Mandatory Label\Low Mandatory Level:(NW)
 ```
 अब, जब मैं `cmd-low.exe` चलाता हूँ, तो यह Medium integrity level के बजाय **Low integrity level पर चलेगा**:
 
