@@ -94,7 +94,7 @@ macos-serial-number.md
 
 ![Numéro de série - Étapes d’inscription et de gestion : 7. Émission d’une commande MDM (appareil)](<../../../images/image (694).png>)
 
-Le fichier `/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` exporte des fonctions qui peuvent être considérées comme des « étapes » de haut niveau du processus d’inscription.
+Le fichier `/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` exporte des fonctions qui peuvent être considérées comme des **« étapes » de haut niveau** du processus d’inscription.
 
 ### Étape 4 : check-in DEP — Récupération de l’Activation Record
 
@@ -108,7 +108,7 @@ ou lors de l’exécution de `sudo profiles show -type enrollment`
 - Activation Record est le nom interne du **« profil » DEP**
 - Le processus commence dès que l’appareil est connecté à Internet
 - Géré par **`CPFetchActivationRecord`**
-- Implémenté par **`cloudconfigurationd`** via XPC. Le **« Setup Assistant »** (au premier démarrage de l’appareil) ou la commande **`profiles`** contacte ce démon pour récupérer l’Activation Record.
+- Implémenté par **`cloudconfigurationd`** via XPC. Le **« Setup Assistant »** (au premier démarrage de l’appareil) ou la commande **`profiles`** **contacte ce démon** pour récupérer l’Activation Record.
   - LaunchDaemon (s’exécute toujours en tant que root)
 
 Plusieurs étapes sont effectuées par **`MCTeslaConfigurationFetcher`** pour récupérer l’Activation Record. Ce processus utilise un chiffrement appelé **Absinthe**<sup>[[1]](#references)</sup>
@@ -145,7 +145,7 @@ La réponse est un dictionnaire JSON contenant des données importantes, telles 
 - Signé à l’aide du **certificat d’identité de l’appareil (depuis APNS)**
 - La **chaîne de certificats** comprend le certificat **Apple iPhone Device CA** expiré
 
-![Étape 4 : check-in DEP - Récupération de l’Activation Record - Étape 5 : récupération du profil : signé à l’aide du certificat d’identité de l’appareil (depuis APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![Étape 4 : check-in DEP - Récupération de l’Activation Record - Étape 5 : récupération du profil : signé à l’aide du certificat d’identité de l’appareil (depuis APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### Étape 6 : installation du profil
 
