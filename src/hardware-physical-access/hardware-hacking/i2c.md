@@ -164,7 +164,7 @@ NACK
 
 W tym scenariuszu będziemy przechwytywać komunikację I2C między Arduino a poprzednim układem EPROM. Wystarczy skomunikować oba urządzenia, a następnie podłączyć Bus Pirate do pinów SCL, SDA i GND:
 
-![Read 20B from address 0x69 configured before - Sniffer: In this scenario we are going to sniff the I2C communication between the arduino and the previous EPROM, you just need to...](<../../images/image (166).png>)
+![Arduino i EPROM połączone w układzie testowym I²C](<../../images/image (166).png>)
 
 ```bash
 I2C>m
