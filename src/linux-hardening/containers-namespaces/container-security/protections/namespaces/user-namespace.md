@@ -4,13 +4,13 @@
 
 ## 概述
 
-user namespace 通过让 kernel 将 namespace 内看到的 user 和 group ID 映射到 namespace 外的不同 ID，从而改变 user 和 group ID 的含义。这是现代 container protection 中最重要的机制之一，因为它直接解决了 classic container 历史上最大的问题：**container 内的 root 曾经与 host 上的 root 过于接近**。
+user namespace 通过让 kernel 将 namespace 内看到的 user 和 group ID 映射到 namespace 外的不同 ID，从而改变 user 和 group ID 的含义。这是现代 container protection 中最重要的机制之一，因为它直接解决了 classic container 历史上最大的问题：**container 内的 root 曾经与 host 上的 root 过于接近**。 <sup>[[1]](#references)</sup>
 
 借助 user namespace，一个 process 可以在 container 内以 UID 0 运行，同时仍对应 host 上的 unprivileged UID 范围。这意味着该 process 可以像 root 一样执行许多 container 内的任务，但从 host 的角度看，其权限要小得多。这并不能解决所有 container security 问题，但会显著改变 container compromise 的后果。
 
 ## Operation
 
-user namespace 具有 `/proc/self/uid_map` 和 `/proc/self/gid_map` 等 mapping file，用于描述 namespace ID 如何转换为 parent ID。如果 namespace 内的 root 映射到 host 上的 unprivileged UID，那么需要真正 host root 权限的操作就不再具有同等的权限。这正是 user namespace 成为 **rootless containers** 核心机制的原因，也是旧式 rootful container 默认配置与更现代的 least-privilege design 之间最大的区别之一。
+user namespace 具有 `/proc/self/uid_map` 和 `/proc/self/gid_map` 等 mapping file，用于描述 namespace ID 如何转换为 parent ID。如果 namespace 内的 root 映射到 host 上的 unprivileged UID，那么需要真正 host root 权限的操作就不再具有同等的权限。这正是 user namespace 成为 **rootless containers** 核心机制的原因，也是旧式 rootful container 默认配置与更现代的 least-privilege design 之间最大的区别之一。 <sup>[[1]](#references)</sup>
 
 这里的关键点很微妙，但非常重要：container 内的 root 并没有被消除，而是被**转换**了。该 process 在本地仍然会处于类似 root 的环境中，但 host 不应将其视为完整 root。
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## 运行时使用
 
-Rootless Podman 是将 user namespaces 视为一等安全机制的最清晰示例之一。Rootless Docker 也依赖它们。Docker 的 userns-remap 支持也能提高 rootful daemon 部署的安全性，不过出于兼容性原因，历史上许多部署都将其禁用。Kubernetes 对 user namespaces 的支持已有所改善，但其采用情况和默认设置会因 runtime、distro 和 cluster policy 而异。Incus/LXC 系统也高度依赖 UID/GID shifting 和 idmapping 思路。
+Rootless Podman 是将 user namespaces 视为一等安全机制的最清晰示例之一。Rootless Docker 也依赖它们。Docker 的 `userns-remap` 支持也能提高 rootful daemon 部署的安全性，不过出于兼容性原因，历史上许多部署都将其禁用。Kubernetes 对 user namespaces 的支持已有所改善，但其采用情况和默认设置会因 runtime、distro 和 cluster policy 而异。Incus/LXC 系统也高度依赖 UID/GID shifting 和 idmapping 思路。 在支持此功能的 Kubernetes 集群中，Pod 可以通过设置 `hostUsers: false` 使用用户命名空间。 <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 总体趋势很明显：认真使用 user namespaces 的环境，通常比不使用它们的环境更能回答“container root 到底意味着什么？”这一问题。
 
@@ -114,5 +114,12 @@ cat /proc/self/setgroups 2>/dev/null   # GID-mapping restrictions for unprivileg
 - 映射文件比单独查看 `id` 更有价值，因为 `id` 只显示 namespace 内的本地身份。
 
 如果 workload 以 UID 0 运行，并且映射表明该 UID 与宿主机 root 密切对应，那么你应当更加严格地评估该容器的其他权限。
+
+## <span class="translation-source-anchor" id="references"></span>参考资料
+
+- [1] [Linux 手册 – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – 使用用户命名空间隔离容器](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – 用户命名空间](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – 安全与非特权容器](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
