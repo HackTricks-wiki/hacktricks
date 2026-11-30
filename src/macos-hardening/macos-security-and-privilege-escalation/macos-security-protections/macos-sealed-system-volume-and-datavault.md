@@ -115,7 +115,7 @@ SIP bypass + SSV write capability के साथ, attacker ये कर स�
 
 **DataVault** संवेदनशील files और directories के लिए entitlement-gated filesystem protection है। BSD flag `UF_DATAVAULT` (`0x00000080`) किसी object को इस तरह चिह्नित करता है कि उसे पढ़ने और लिखने, दोनों के लिए entitlement आवश्यक हो; सामान्य DAC के विपरीत, protection लागू होने पर केवल **root** बन जाना या Full Disk Access मिलना यह जाँच पूरी नहीं करता।<sup>[[4]](#references)[[13]](#references)</sup>
 
-“DataVault” को हर protected database का पर्याय न मानें। TCC databases, TCC/FDA और SIP-विशिष्ट policy के अधीन होते हैं (देखें [macOS TCC](macos-tcc/README.md)), जबकि keychain item access, Keychain ACLs और cryptographic protection पर भी निर्भर करता है (देखें [macOS Keychain](../../macos-red-teaming/macos-keychain.md))। DataVault के वास्तविक उदाहरण अक्सर `/private/var/folders/.../0/` के नीचे service-owned stores के रूप में मिलते हैं, जैसे Screen Time store; जब parent पर `stat` किया जा सकता है, तो BSD file flags में यह flag `datavault` के रूप में दिखता है।
+“DataVault” को हर protected database का पर्याय न मानें। TCC databases, TCC/FDA और SIP-विशिष्ट policy के अधीन होते हैं (देखें [macOS TCC](macos-tcc/README.md)), जबकि keychain item access, Keychain ACLs और cryptographic protection पर भी निर्भर करता है (देखें [macOS Keychain](../../macos-red-teaming/macos-keychain.md))। DataVault के वास्तविक उदाहरण अक्सर `/private/var/folders/.../0/` के नीचे service-owned stores के रूप में मिलते हैं, जैसे Screen Time store; जब parent पर stat किया जा सकता है, तो BSD file flags में यह flag `datavault` के रूप में दिखता है।
 
 ### DataVault Controller Entitlements
 
