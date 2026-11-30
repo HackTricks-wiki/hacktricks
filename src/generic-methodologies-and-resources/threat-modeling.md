@@ -44,11 +44,11 @@ SpiderSuite 是一款面向 security professionals 的跨平台 web crawler，�
 
 1. 选择 URL 并进行 Crawl
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="SpiderSuite 窗口，突出显示 URL 输入框"><figcaption></figcaption></figure>
 
 2. 查看 Graph
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="SpiderSuite 图中显示已发现页面之间的链接"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon 是一款免费、开源、跨平台的 Threat Modeling 应�
 
 1. 创建 New Project
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon 界面，突出显示 New Model 菜单项"><figcaption></figcaption></figure>
 
 有时它可能看起来像这样：
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="新建威胁模型的表单，包含项目字段和 Add Diagram 按钮"><figcaption></figcaption></figure>
 
 2. 启动 New Project
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Threat Dragon 项目，显示新图的预览"><figcaption></figcaption></figure>
 
 3. 保存 New Project
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="保存威胁模型文件的对话框"><figcaption></figcaption></figure>
 
 4. 创建你的 model
 
 你可以使用 SpiderSuite Crawler 等工具获取灵感，一个基本的 model 可能如下所示：
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="数据流图中，访客、防火墙、Web 服务器和数据库由信任边界隔开"><figcaption></figcaption></figure>
 
 下面对各个实体进行简单说明：
 
@@ -90,21 +90,21 @@ OWASP Threat Dragon 是一款免费、开源、跨平台的 Threat Modeling 应�
 
 首先，你需要选择要添加 threat 的 layer
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="在 Threat Dragon 图中选中了一个进程，并突出显示 Add Threat 按钮"><figcaption></figcaption></figure>
 
 现在你可以创建 threat
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="所选进程的 New Threat 表单"><figcaption></figcaption></figure>
 
 请注意 Actor Threats 和 Process Threats 之间存在差异。如果你要向 Actor 添加 threat，那么只能选择 "Spoofing" 和 "Repudiation"。但是，在本例中，我们向 Process entity 添加 threat，因此会在 threat creation box 中看到以下选项：
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Type 菜单中的 STRIDE 威胁类别"><figcaption></figcaption></figure>
 
 6. 完成
 
 现在，完成后的 model 应该类似于下图。这就是如何使用 OWASP Threat Dragon 创建一个简单的 Threat Model。
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="完成的数据流图，其中一台 Web 服务器已标记"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
