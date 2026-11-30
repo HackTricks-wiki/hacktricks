@@ -14,7 +14,7 @@ Documented build पर देखी गई `rules` table में निम्
 - **name**: rule का unique name, जिसका उपयोग authorization system के भीतर इसे identify और reference करने के लिए किया जाता है।
 - **type**: rule का type निर्दिष्ट करता है, जो 1 या 2 values तक सीमित होता है और इसकी authorization logic को define करता है।
 - **class**: rule को एक specific class में categorize करता है और यह सुनिश्चित करता है कि वह positive integer हो।
-- सामान्य rule classes में `allow`, `deny`, `user`, `rule`, और `evaluate-mechanisms` शामिल हैं। Mechanisms built-ins या `/System/Library/CoreServices/SecurityAgentPlugins/` अथवा `/Library/Security/SecurityAgentPlugins/` के अंतर्गत मौजूद Security Agent plug-ins हो सकते हैं।<sup>[[2]](#references)</sup>
+  - सामान्य rule classes में `allow`, `deny`, `user`, `rule`, और `evaluate-mechanisms` शामिल हैं। Mechanisms built-ins या `/System/Library/CoreServices/SecurityAgentPlugins/` अथवा `/Library/Security/SecurityAgentPlugins/` के अंतर्गत मौजूद Security Agent plug-ins हो सकते हैं।<sup>[[2]](#references)</sup>
 - **group**: group-based authorization के लिए rule से associated user group को दर्शाता है।
 - **kofn**: "k-of-n" parameter को दर्शाता है, जो निर्धारित करता है कि total number में से कितने subrules satisfy होने चाहिए।
 - **timeout**: rule द्वारा granted authorization expire होने से पहले की duration को seconds में define करता है।
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 निम्नलिखित decoded rule एक documented macOS version पर `authenticate-admin-nonshared` को दर्शाता है:<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
