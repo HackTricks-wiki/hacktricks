@@ -79,7 +79,7 @@ ECB（Electronic Code Book）会独立加密每个块：
 - 相同的明文块 → 相同的密文块
 - 这会 leak 结构，并允许进行剪切粘贴式攻击
 
-![ECB mode decryption block diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![ECB 模式解密框图](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
 
 ### 检测思路：token/cookie 模式
 
