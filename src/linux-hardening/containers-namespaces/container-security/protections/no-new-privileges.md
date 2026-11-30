@@ -123,7 +123,7 @@ kubectl get pod <pod> -n <ns> -o jsonpath='{.spec.containers[*].securityContext.
 
 ## Runtime 默认设置
 
-| Runtime / platform | 默认状态 | 默认行为 | 常见的手动弱化方式 |
+| 运行时 / 平台 | 默认状态 | 默认行为 | 常见的手动弱化方式 |
 | --- | --- | --- | --- |
 | Docker Engine | 默认未启用 | 使用 `--security-opt no-new-privileges=true` 显式启用；也可以通过 `dockerd --no-new-privileges` 设置 daemon-wide 默认值 | 省略该 flag，使用 `--privileged` |
 | Podman | 默认未启用 | 使用 `--security-opt no-new-privileges` 或等效的 security 配置显式启用 | 省略该 option，使用 `--privileged` |
