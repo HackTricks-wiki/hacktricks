@@ -4,7 +4,7 @@
 
 ## Descripción general
 
-El namespace de tiempo virtualiza determinados relojes de estilo monotónico en lugar del reloj de pared del host. En la práctica, esto significa offsets privados para **`CLOCK_MONOTONIC`** y **`CLOCK_BOOTTIME`**, además de las vistas estrechamente relacionadas **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** y **`CLOCK_BOOTTIME_ALARM`**. No virtualiza **`CLOCK_REALTIME`**, por lo que `date` y la lógica de expiración de certificados siguen observando el reloj de pared del host, a menos que interfiera algún otro mecanismo.<sup>[[1]](#references)</sup>
+El namespace de tiempo virtualiza determinados relojes de estilo monotónico en lugar del reloj de pared del host. En la práctica, esto significa offsets privados para **`CLOCK_MONOTONIC`** y **`CLOCK_BOOTTIME`**, además de las vistas estrechamente relacionadas **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** y **`CLOCK_BOOTTIME_ALARM`**. **No** virtualiza **`CLOCK_REALTIME`**, por lo que `date` y la lógica de expiración de certificados siguen observando el reloj de pared del host, a menos que interfiera algún otro mecanismo.<sup>[[1]](#references)</sup>
 
 El objetivo principal es permitir que un proceso observe offsets controlados del tiempo transcurrido sin cambiar la vista temporal global del host. Esto resulta útil para workflows de checkpoint/restore, testing determinista y comportamientos avanzados del runtime. Normalmente no es un control de isolation principal, como los namespaces de mount o user, pero aun así contribuye a que el entorno del proceso sea más autocontenido.
 
@@ -52,7 +52,7 @@ print("boottime :", time.clock_gettime(time.CLOCK_BOOTTIME))
 print("uptime   :", open("/proc/uptime").read().split()[0])
 PY
 ```
-El punto importante no es la sintaxis exacta del comando, sino el comportamiento: un container puede observar una vista similar a `uptime` diferente sin cambiar el reloj de pared del host.
+El punto importante no es la sintaxis exacta del comando, sino el comportamiento: un container puede observar una vista similar a uptime diferente sin cambiar el reloj de pared del host.
 
 ### Banderas auxiliares de `unshare`
 
@@ -64,18 +64,18 @@ Estas flags son principalmente una mejora de usabilidad, pero también facilitan
 
 ## Uso en runtime
 
-Los espacios de nombres de tiempo son más recientes y se utilizan menos universalmente que los espacios de nombres `mount` o `PID`. OCI Runtime Specification v1.1 añadió compatibilidad explícita con el espacio de nombres `time` y el campo `linux.timeOffsets`, y los runtimes modernos pueden asignar esos datos al flujo de arranque del kernel. Un fragmento mínimo de OCI tiene este aspecto:
+Los espacios de nombres de tiempo son más recientes y se utilizan menos universalmente que los espacios de nombres mount o PID. OCI Runtime Specification v1.1 añadió compatibilidad explícita con el espacio de nombres `time` y el campo `linux.timeOffsets`, y los runtimes modernos pueden asignar esos datos al flujo de arranque del kernel. Un fragmento mínimo de OCI tiene este aspecto:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Esto es importante porque convierte el time namespacing, antes una primitiva de kernel de uso especializado, en algo que los runtimes pueden solicitar de forma portable. También explica por qué los componentes internos del runtime necesitan un paso explícito de sincronización: el offset debe escribirse en `/proc/<pid>/timens_offsets` antes de que el payload del contenedor entre completamente en el nuevo namespace.
