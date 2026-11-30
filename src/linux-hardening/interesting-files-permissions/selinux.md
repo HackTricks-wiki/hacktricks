@@ -105,7 +105,7 @@ newrole -V 2>/dev/null
 
 Graf tranzicija samo je smernica za proveru politike. Da biste ga pretvorili u putanju za napad, utvrdite tip izvršne datoteke koji ulazi u korisniji domen, a zatim proverite da li možete da izmenite izvršnu datoteku sa tom oznakom ili da je zamenite preko njenog nadređenog direktorijuma.<sup>[[9]](#references)[[20]](#references)</sup> Za automatsku `execve` tranziciju potrebno je primenljivo pravilo `type_transition`, dozvola za izvršavanje u izvornom domenu, dozvola `entrypoint` u ciljnom domenu i dozvola za tranziciju između domena.<sup>[[20]](#references)</sup> Ciljni domen može dobiti SELinux pristup, ali samo izvršavanje ne menja Linux UID; zasebno proverite [SUID/SGID i ACL-ove](suid-sgid-and-acl-triage.md).<sup>[[20]](#references)[[21]](#references)</sup>
 
-Upotrebite prijavljeni tip `entrypoint` da proverite osnovna pravila, a zatim proverite putanju i njen nadređeni direktorijum da biste utvrdili da li imate dozvolu za upis.<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
+Upotrebite prijavljeni tip entrypoint da proverite osnovna pravila, a zatim proverite putanju i njen nadređeni direktorijum da biste utvrdili da li imate dozvolu za upis.<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
 
 ```bash
 src=$(id -Z | cut -d: -f3)

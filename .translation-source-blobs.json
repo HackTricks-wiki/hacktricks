@@ -44,6 +44,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/user-namespace.md": "8565cb1ca55a2bf1dc11f8d58fb7811a540f8686",
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/uts-namespace.md": "4297bd3ecec2c4f6450f9c6b70953815889d0d46",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
+    "src/linux-hardening/interesting-files-permissions/selinux.md": "1fc2ba165d0a220f614994919719efceed81da68",
     "src/linux-hardening/main-system-information/filesystem-inodes-and-recovery.md": "b9b05f0feec2a110c184a917143106f9f1151c78",
     "src/macos-hardening/macos-red-teaming/macos-mdm/README.md": "7c8f03c4562939c9bc73c47b190a01851e4cdb7a",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
