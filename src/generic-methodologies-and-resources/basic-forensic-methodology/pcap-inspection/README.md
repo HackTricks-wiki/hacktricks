@@ -43,14 +43,14 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 791C25CE
 sudo apt-get update
 sudo apt-get install xplico
 ```
-Endesha
+**Endesha**
 ```
 /etc/init.d/apache2 restart
 /etc/init.d/xplico start
 ```
 Ufikiaji wa _**127.0.0.1:9876**_ kwa credentials _**xplico:xplico**_
 
-Kisha create **case** mpya, create **session** mpya ndani ya case hiyo na **upload** faili la **pcap**.
+Kisha create **case** mpya, create **session** mpya ndani ya case hiyo na **upload faili la pcap**.
 
 ### NetworkMiner
 
