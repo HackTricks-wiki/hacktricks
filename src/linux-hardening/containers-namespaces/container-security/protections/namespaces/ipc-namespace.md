@@ -4,13 +4,13 @@
 
 ## Oorsig
 
-Die IPC namespace isoleer **System V IPC objects** en **POSIX message queues**. Dit sluit shared memory segments, semaphores en message queues in wat andersins sigbaar sou wees oor onverwante prosesse op die host. In praktiese terme voorkom dit dat ’n container sommer aan IPC objects kan koppel wat aan ander workloads of die host behoort.
+Die IPC namespace isoleer **System V IPC objects** en **POSIX message queues**. Dit sluit shared memory segments, semaphores en message queues in wat andersins sigbaar sou wees oor onverwante prosesse op die host. In praktiese terme voorkom dit dat ’n container sommer aan IPC objects kan koppel wat aan ander workloads of die host behoort. <sup>[[1]](#references)</sup>
 
 In vergelyking met mount-, PID- of user namespaces word die IPC namespace dikwels minder bespreek, maar dit moet nie met irrelevansie verwar word nie. Shared memory en verwante IPC-meganismes kan hoogs nuttige state bevat. As die host IPC namespace blootgestel word, kan die workload sigbaarheid verkry van inter-process coordination objects of data wat nooit bedoel was om die container-grens te oorsteek nie.
 
 ## Werking
 
-Wanneer die runtime ’n nuwe IPC namespace skep, kry die proses sy eie geïsoleerde stel IPC identifiers. Dit beteken opdragte soos `ipcs` wys slegs die objects wat in daardie namespace beskikbaar is. As die container eerder by die host IPC namespace aansluit, word daardie objects deel van ’n gedeelde globale view.
+Wanneer die runtime ’n nuwe IPC namespace skep, kry die proses sy eie geïsoleerde stel IPC identifiers. Dit beteken opdragte soos `ipcs` wys slegs die objects wat in daardie namespace beskikbaar is. As die container eerder by die host IPC namespace aansluit, word daardie objects deel van ’n gedeelde globale view. POSIX-objekte vir gedeelde geheue word via ’n `tmpfs` beskikbaar gestel wat gewoonlik op `/dev/shm` gemonteer is. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Dit is veral belangrik in omgewings waar applications of services shared memory intensief gebruik. Selfs wanneer die container nie direk deur IPC alleen kan escape nie, kan die namespace inligting lek of cross-process interference moontlik maak wat ’n latere aanval wesenlik kan help.
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## Runtimegebruik
 
-Docker en Podman isoleer IPC by verstek. Kubernetes gee die Pod gewoonlik sy eie IPC namespace, wat deur containers in dieselfde Pod gedeel word, maar nie by verstek met die host nie. Host IPC sharing is moontlik, maar dit moet as 'n betekenisvolle vermindering in isolasie beskou word, eerder as 'n geringe runtime-opsie.
+Docker en Podman isoleer IPC by verstek. Kubernetes gee die Pod gewoonlik sy eie IPC namespace, wat deur containers in dieselfde Pod gedeel word, maar nie by verstek met die host nie. Host IPC sharing is moontlik, maar dit moet as 'n betekenisvolle vermindering in isolasie beskou word, eerder as 'n geringe runtime-opsie. In Kubernetes word hierdie instelling deur die veld `hostIPC` beheer. <sup>[[3]](#references)</sup>
 
 ## Wanopstellings
 
@@ -86,5 +86,11 @@ Wat is hier interessant:
 - ’n Breë `/dev/shm`-mount is nie outomaties ’n bug nie, maar in sommige omgewings lek dit filenames, artifacts en tydelike secrets.
 
 IPC ontvang selde soveel aandag soos die groter namespace-tipes, maar in omgewings wat dit intensief gebruik, is die deel daarvan met die host beslis ’n security-besluit.
+
+## <span class="translation-source-anchor" id="references"></span>Verwysings
+
+- [1] [Linux-handleiding – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Linux-handleiding – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Kubernetes API-verwysing – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
