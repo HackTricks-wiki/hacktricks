@@ -38,6 +38,7 @@
     "src/linux-hardening/containers-namespaces/container-security/image-security-and-secrets.md": "a2089c458e308ed50f67424267d8390f521febeb",
     "src/linux-hardening/containers-namespaces/container-security/protections/README.md": "b5619c53063a7d3e44549286b0d5f7bacb4b480e",
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/README.md": "e0573232a5a4cc56719e66c15be90210ce2ab442",
+    "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/ipc-namespace.md": "cc45fb08dbf63c6b594bfe58e961a46795f13f79",
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/uts-namespace.md": "4297bd3ecec2c4f6450f9c6b70953815889d0d46",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/linux-hardening/post-exploitation/README.md": "a916ce5d91cde72ac68d15a9faa01e47ab06b2e5",

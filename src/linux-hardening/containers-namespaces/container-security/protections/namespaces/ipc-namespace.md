@@ -4,13 +4,13 @@
 
 ## Vue d'ensemble
 
-L'espace de noms IPC isole les **objets IPC System V** et les **files d'attente de messages POSIX**. Cela inclut les segments de mémoire partagée, les sémaphores et les files d'attente de messages qui seraient autrement visibles par des processus sans lien entre eux sur l'hôte. En pratique, cela empêche un container de s'attacher facilement à des objets IPC appartenant à d'autres workloads ou à l'hôte.
+L'espace de noms IPC isole les **objets IPC System V** et les **files d'attente de messages POSIX**. Cela inclut les segments de mémoire partagée, les sémaphores et les files d'attente de messages qui seraient autrement visibles par des processus sans lien entre eux sur l'hôte. En pratique, cela empêche un container de s'attacher facilement à des objets IPC appartenant à d'autres workloads ou à l'hôte. <sup>[[1]](#references)</sup>
 
 Comparé aux espaces de noms mount, PID ou user, l'espace de noms IPC est souvent moins abordé, mais cela ne signifie pas qu'il est sans importance. La mémoire partagée et les mécanismes IPC associés peuvent contenir des informations très utiles. Si l'espace de noms IPC de l'hôte est exposé, le workload peut obtenir une visibilité sur des objets ou des données de coordination inter-processus qui n'avaient jamais vocation à franchir la frontière du container.
 
 ## Fonctionnement
 
-Lorsque le runtime crée un espace de noms IPC vierge, le processus dispose de son propre ensemble d'identifiants IPC isolés. Cela signifie que des commandes telles que `ipcs` n'affichent que les objets disponibles dans cet espace de noms. Si le container rejoint à la place l'espace de noms IPC de l'hôte, ces objets font partie d'une vue globale partagée.
+Lorsque le runtime crée un espace de noms IPC vierge, le processus dispose de son propre ensemble d'identifiants IPC isolés. Cela signifie que des commandes telles que `ipcs` n'affichent que les objets disponibles dans cet espace de noms. Si le container rejoint à la place l'espace de noms IPC de l'hôte, ces objets font partie d'une vue globale partagée. Les objets de mémoire partagée POSIX sont accessibles via un `tmpfs` généralement monté sur `/dev/shm`. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Cela est particulièrement important dans les environnements où les applications ou les services utilisent beaucoup la mémoire partagée. Même si le container ne peut pas directement effectuer un breakout uniquement via IPC, l'espace de noms peut provoquer un leak d'informations ou permettre des interférences entre processus, ce qui peut contribuer de manière significative à une attaque ultérieure.
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## Utilisation à l’exécution
 
-Docker et Podman isolent l’IPC par défaut. Kubernetes attribue généralement au Pod son propre namespace IPC, partagé entre les containers du même Pod, mais pas par défaut avec l’host. Le partage de l’IPC de l’host est possible, mais doit être considéré comme une réduction importante de l’isolation, et non comme une simple option mineure du runtime.
+Docker et Podman isolent l’IPC par défaut. Kubernetes attribue généralement au Pod son propre namespace IPC, partagé entre les containers du même Pod, mais pas par défaut avec l’host. Le partage de l’IPC de l’host est possible, mais doit être considéré comme une réduction importante de l’isolation, et non comme une simple option mineure du runtime. Dans Kubernetes, le champ `hostIPC` contrôle ce réglage. <sup>[[3]](#references)</sup>
 
 ## Misconfigurations
 
@@ -67,7 +67,7 @@ Impact :
 
 - extraction de secrets ou de matériel de session laissés dans la mémoire partagée
 - informations sur les applications actuellement actives sur l'hôte
-- meilleur ciblage pour des attaques ultérieures basées sur le PID namespace ou `ptrace`
+- meilleur ciblage pour des attaques ultérieures basées sur le PID namespace ou ptrace
 
 Le partage IPC doit donc être mieux compris comme un **amplificateur d'attaque** plutôt que comme une primitive autonome d'évasion de l'hôte.
 
@@ -86,5 +86,11 @@ Ce qui est intéressant ici :
 - Un mount `/dev/shm` étendu n'est pas automatiquement un bug, mais dans certains environnements, il leaks des noms de fichiers, des artefacts et des secrets temporaires.
 
 IPC reçoit rarement autant d'attention que les types de namespaces plus importants, mais dans les environnements qui l'utilisent beaucoup, le partager avec l'hôte est clairement une décision de sécurité.
+
+## <span class="translation-source-anchor" id="references"></span>Références
+
+- [1] [Manuel Linux – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Manuel Linux – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Référence de l’API Kubernetes – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
