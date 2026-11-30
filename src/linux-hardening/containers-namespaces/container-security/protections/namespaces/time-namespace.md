@@ -4,7 +4,7 @@
 
 ## Omówienie
 
-Namespace czasu wirtualizuje wybrane zegary w stylu monotonicznym zamiast zegara ściennego hosta. W praktyce oznacza to prywatne przesunięcia dla **`CLOCK_MONOTONIC`** i **`CLOCK_BOOTTIME`**, a także powiązane widoki **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** i **`CLOCK_BOOTTIME_ALARM`**. Nie wirtualizuje **`CLOCK_REALTIME`**, dlatego `date` i logika wygasania certyfikatów nadal obserwują zegar ścienny hosta, chyba że zakłóca to inny mechanizm.<sup>[[1]](#references)</sup>
+Namespace czasu wirtualizuje wybrane zegary w stylu monotonicznym zamiast zegara ściennego hosta. W praktyce oznacza to prywatne przesunięcia dla **`CLOCK_MONOTONIC`** i **`CLOCK_BOOTTIME`**, a także powiązane widoki **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** i **`CLOCK_BOOTTIME_ALARM`**. **Nie** wirtualizuje **`CLOCK_REALTIME`**, dlatego `date` i logika wygasania certyfikatów nadal obserwują zegar ścienny hosta, chyba że zakłóca to inny mechanizm.<sup>[[1]](#references)</sup>
 
 Głównym celem jest umożliwienie procesowi obserwowania kontrolowanych przesunięć upływu czasu bez zmieniania globalnego widoku czasu hosta. Jest to przydatne w workflows checkpoint/restore, testowaniu deterministycznym i zaawansowanym działaniu runtime'u. Zwykle nie jest to najważniejszy mechanizm izolacji, tak jak mount lub user namespaces, ale nadal pomaga w zwiększeniu samodzielności środowiska procesu.
 
@@ -67,15 +67,15 @@ Flagi te są głównie usprawnieniem użyteczności, ale ułatwiają również r
 Time namespaces są nowsze i rzadziej stosowane niż mount lub PID namespaces. OCI Runtime Specification v1.1 dodała jawną obsługę namespace `time` oraz pola `linux.timeOffsets`, a nowoczesne runtime'y mogą mapować te dane do przepływu uruchamiania jądra. Minimalny fragment OCI wygląda następująco:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Ma to znaczenie, ponieważ przekształca time namespacing z niszowego kernel primitive w coś, o co runtime'y mogą prosić w sposób przenośny. Wyjaśnia to również, dlaczego wewnętrzne mechanizmy runtime'ów potrzebują jawnego kroku synchronizacji: offset musi zostać zapisany w `/proc/<pid>/timens_offsets`, zanim payload kontenera w pełni wejdzie do nowej przestrzeni nazw.
