@@ -138,7 +138,7 @@ Kinachovutia hapa:
 
 ## Chaguomsingi za Runtime
 
-| Runtime / platform | Hali chaguomsingi | Tabia chaguomsingi | Njia za kawaida za kudhoofisha mipangilio mwenyewe |
+| Mazingira ya utekelezaji / jukwaa | Hali chaguomsingi | Tabia chaguomsingi | Njia za kawaida za kudhoofisha mipangilio mwenyewe |
 | --- | --- | --- | --- |
 | Docker Engine | Haijawezeshwa kwa chaguomsingi | Ufikiaji wa daemon kwa vitendo huruhusu kila kitu au haukubali chochote, isipokuwa plugin ya authorization iwe imesanidiwa | Sera ya plugin isiyokamilika, kutumia blacklists badala ya allowlists, kuruhusu usimamizi wa plugins, mapungufu ya ukaguzi wa kiwango cha field |
 | Podman | Hakuna kitu kinacholingana nacho moja kwa moja kwa kawaida | Podman kwa kawaida hutegemea zaidi ruhusa za Unix, uendeshaji wa rootless na maamuzi ya kufichua API kuliko plugins za authz za mtindo wa Docker | Kufichua API ya Podman ya rootful kwa upana, ruhusa dhaifu za socket |
