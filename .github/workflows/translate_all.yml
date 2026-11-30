@@ -109,7 +109,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 0ec20a9b99e7e9a22bfad420ad7cafaf26c168f5
+  SHARED_TRANSLATOR_REF: b6129bc056b07e81f01840c44bae4a9d5ecb685f
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -421,12 +421,26 @@ jobs:
           fi
           python /tmp/compare_and_fix_refs.py --report-only --files-unmatched-paths /tmp/ref-mismatches.txt
 
+      - name: Restore validated translation drafts
+        id: translation-drafts
+        if: >-
+          ${{ github.ref == 'refs/heads/master' &&
+          !inputs.publish_reviewed && !inputs.navigation_only && !inputs.landing_only &&
+          !inputs.faq_only && !inputs.welcome_only }}
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/translation-drafts
+          key: translation-drafts-v1-${{ matrix.branch }}-${{ env.SOURCE_REF }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: translation-drafts-v1-${{ matrix.branch }}-${{ env.SOURCE_REF }}-${{ github.run_id }}-
+
       - name: Translate and verify pending pages
         if: ${{ !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         shell: bash
         env:
           OPENAI_API_KEY: ${{ !inputs.publish_reviewed && secrets.OPENAI_API_KEY || '' }}
           BATCH_SIZE: ${{ inputs.batch_size || '80' }}
+          CACHE_TRANSLATION_DRAFTS: ${{ steps.translation-drafts.outcome == 'success' }}
           TRANSLATION_BASE_SHA: ${{ inputs.translation_base_sha }}
           TRANSLATION_HEAD_SHA: ${{ inputs.translation_head_sha }}
           PUSH_BEFORE: ${{ github.event.before }}
@@ -485,6 +499,9 @@ jobs:
           last_batch="${batches[${#batches[@]}-1]}"
           for batch in "${batches[@]}"; do
             options=()
+            if [[ "$CACHE_TRANSLATION_DRAFTS" == true ]]; then
+              options+=(--draft-dir "$RUNNER_TEMP/translation-drafts")
+            fi
             if [[ "$RETRY_ONLY" == true ]]; then
               options+=(--chapters-only --defer-push)
             elif [[ "$batch" != "$last_batch" ]]; then
@@ -794,6 +811,14 @@ jobs:
           aws s3 sync ./book "s3://hacktricks-wiki/$BRANCH" --delete
           bash /tmp/upload_immutable_images.sh hacktricks-wiki "$BRANCH"
           echo "Sync completed"
+
+      - name: Save validated translation drafts after a failure
+        if: ${{ failure() && steps.translation-drafts.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/translation-drafts
+          key: ${{ steps.translation-drafts.outputs.cache-primary-key }}
 
   finalize-deployment:
     name: Finalize translated deployment
