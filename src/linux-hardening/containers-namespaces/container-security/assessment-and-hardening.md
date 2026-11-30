@@ -39,7 +39,7 @@ Bevor du dich mit Seiten zu spezifischen Escape-Techniken befasst, beantworte di
 1. Wird die Workload **rootful**, **rootless** oder **userns-remapped** ausgeführt?
 2. Verwendet der Node **cgroup v1** oder **cgroup v2**?
 3. Sind **seccomp** und **AppArmor/SELinux** ausdrücklich konfiguriert oder werden sie lediglich übernommen, sofern verfügbar?
-4. Erzwingt der Namespace in Kubernetes tatsächlich `baseline` oder `restricted`, oder werden lediglich Warnungen ausgegeben beziehungsweise Audits durchgeführt?
+4. **Erzwingt** der Namespace in Kubernetes tatsächlich `baseline` oder `restricted`, oder werden lediglich Warnungen ausgegeben beziehungsweise Audits durchgeführt?
 
 Nützliche Prüfungen:
 
