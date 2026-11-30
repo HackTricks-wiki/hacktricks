@@ -9,7 +9,7 @@
 Najważniejsze funkcje APFS obejmują:<sup>[[1]](#references)</sup>
 
 1. **Space Sharing**: APFS umożliwia wielu woluminom **współdzielenie tej samej bazowej wolnej przestrzeni dyskowej** na jednym urządzeniu fizycznym. Pozwala to na efektywniejsze wykorzystanie miejsca, ponieważ woluminy mogą dynamicznie zwiększać i zmniejszać swój rozmiar bez konieczności ręcznej zmiany rozmiaru lub ponownego partycjonowania.
-1. Oznacza to, że w porównaniu z tradycyjnymi partycjami na dyskach plikowych **różne partycje (woluminy) w APFS współdzielą całą przestrzeń dyskową**, podczas gdy zwykła partycja zazwyczaj miała stały rozmiar.
+   1. Oznacza to, że w porównaniu z tradycyjnymi partycjami na dyskach plikowych **różne partycje (woluminy) w APFS współdzielą całą przestrzeń dyskową**, podczas gdy zwykła partycja zazwyczaj miała stały rozmiar.
 2. **Snapshots**: APFS obsługuje **tworzenie snapshots**, czyli **tylko do odczytu** instancji systemu plików reprezentujących konkretny punkt w czasie. Snapshots umożliwiają wydajne tworzenie kopii zapasowych i łatwe przywracanie systemu, ponieważ zajmują minimalną dodatkową przestrzeń i mogą być szybko tworzone lub przywracane.
 3. **Clones**: APFS może **tworzyć clones plików lub katalogów, które współdzielą tę samą przestrzeń dyskową** co oryginał, dopóki clone lub oryginalny plik nie zostanie zmodyfikowany. Funkcja ta zapewnia wydajny sposób tworzenia kopii plików lub katalogów bez duplikowania zajmowanej przestrzeni.
 4. **Encryption**: APFS **natywnie obsługuje szyfrowanie całego dysku**, a także szyfrowanie poszczególnych plików i katalogów, zwiększając bezpieczeństwo danych w różnych zastosowaniach.
