@@ -143,7 +143,7 @@ restorecon -nvr / 2>/dev/null | head -n 50
 matchpathcon -V /etc/passwd /etc/shadow /usr/local/bin/* 2>/dev/null
 ```
 
-Ein subtiler, aber nützlicher Hinweis: Ein einfaches `restorecon` setzt ein verdächtiges Label **nicht immer vollständig zurück**. Wenn der Zieltyp in `customizable_types` enthalten ist, musst du möglicherweise `-F` verwenden, um einen vollständigen Reset zu erzwingen. Aus offensiver Sicht erklärt das, warum ein ungewöhnliches `chcon` manchmal eine beiläufige Bereinigung nach dem Motto „Wir haben `restorecon` bereits ausgeführt“ überstehen kann.<sup>[[8]](#references)</sup>
+Ein subtiler, aber nützlicher Hinweis: Ein einfaches `restorecon` setzt ein verdächtiges Label **nicht immer vollständig zurück**. Wenn der Zieltyp in `customizable_types` enthalten ist, musst du möglicherweise `-F` verwenden, um einen vollständigen Reset zu erzwingen. Aus offensiver Sicht erklärt das, warum ein ungewöhnliches `chcon` manchmal eine beiläufige Bereinigung nach dem Motto „Wir haben restorecon bereits ausgeführt“ überstehen kann.<sup>[[8]](#references)</sup>
 
 ```bash
 grep -R . /etc/selinux/*/contexts/customizable_types 2>/dev/null | head
