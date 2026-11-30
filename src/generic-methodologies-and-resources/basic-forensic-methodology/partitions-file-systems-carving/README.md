@@ -76,7 +76,9 @@ GUID Partition Table (GPT) lưu một GUID duy nhất cho mỗi phân vùng và 
 
 - GPT duy trì khả năng tương thích ngược thông qua protective MBR. Tính năng này nằm trong vùng MBR cũ, nhưng được thiết kế để ngăn các tiện ích dựa trên MBR đời cũ vô tình ghi đè lên đĩa GPT, nhờ đó bảo vệ tính toàn vẹn dữ liệu trên các đĩa được định dạng GPT.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![Sơ đồ bố cục đĩa GPT với MBR bảo vệ, bảng phân vùng chính và bảng dự phòng ở cuối đĩa](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Hybrid MBR (LBA 0 + GPT)**
 
