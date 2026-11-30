@@ -4,7 +4,7 @@
 
 ## Muhtasari
 
-UTS namespace hutenga **hostname** na **NIS domain name** zinazoonekana na process. Kwa mtazamo wa kwanza, hii inaweza kuonekana kuwa jambo dogo ikilinganishwa na mount, PID, au user namespaces, lakini ni sehemu ya kinachofanya container ionekane kama host yake yenyewe. Ndani ya namespace, workload inaweza kuona na wakati mwingine kubadilisha hostname iliyo ya ndani ya namespace hiyo badala ya kuwa ya kimataifa kwa mashine nzima.
+UTS namespace hutenga **hostname** na **NIS domain name** zinazoonekana na process. Kwa mtazamo wa kwanza, hii inaweza kuonekana kuwa jambo dogo ikilinganishwa na mount, PID, au user namespaces, lakini ni sehemu ya kinachofanya container ionekane kama host yake yenyewe. Ndani ya namespace, workload inaweza kuona na wakati mwingine kubadilisha hostname iliyo ya ndani ya namespace hiyo badala ya kuwa ya kimataifa kwa mashine nzima. <sup>[[1]](#references)</sup>
 
 Peke yake, hii kwa kawaida si kiini cha tukio la breakout. Hata hivyo, host UTS namespace inaposhirikiwa, process yenye privileges za kutosha inaweza kuathiri settings zinazohusiana na utambulisho wa host, jambo ambalo linaweza kuwa muhimu kiutendaji na mara kwa mara pia kwa upande wa security.
 
@@ -21,7 +21,7 @@ Mabadiliko ya hostname hubaki ndani ya namespace hiyo na hayabadilishi hostname 
 
 ## Matumizi ya Runtime
 
-Containers za kawaida hupata UTS namespace iliyotengwa. Docker na Podman zinaweza kujiunga na UTS namespace ya host kupitia `--uts=host`, na mifumo mingine ya runtime na orchestration inaweza pia kutumia miundo kama hiyo ya kushiriki host. Hata hivyo, mara nyingi UTS isolation ya kibinafsi huwa sehemu ya usanidi wa kawaida wa container na huhitaji uangalizi mdogo kutoka kwa operator.
+Containers za kawaida hupata UTS namespace iliyotengwa. Docker na Podman zinaweza kujiunga na UTS namespace ya host kupitia `--uts=host`, na mifumo mingine ya runtime na orchestration inaweza pia kutumia miundo kama hiyo ya kushiriki host. Hata hivyo, mara nyingi UTS isolation ya kibinafsi huwa sehemu ya usanidi wa kawaida wa container na huhitaji uangalizi mdogo kutoka kwa operator. <sup>[[2]](#references)</sup>
 
 ## Athari za Usalama
 
@@ -69,5 +69,10 @@ Kinachovutia hapa:
 - Kwa kawaida, hili ni jambo lenye kipaumbele cha chini kuliko masuala ya PID, mount, au user namespace, lakini bado linathibitisha kiwango halisi cha isolation ya mchakato.
 
 Katika mazingira mengi, UTS namespace inapaswa kuzingatiwa kama layer ya ziada ya isolation. Si mara nyingi huwa jambo la kwanza kuchunguza wakati wa breakout, lakini bado ni sehemu ya uthabiti na usalama wa jumla wa mwonekano wa container.
+
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
+
+- [1] [Mwongozo wa Linux – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Nafasi za majina za kontena za Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
