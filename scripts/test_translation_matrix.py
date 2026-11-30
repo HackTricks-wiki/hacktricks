@@ -48,3 +48,11 @@ class ReviewedEditionMatrixTests(unittest.TestCase):
         self.assertEqual(len(reviewed_chapter_paths(json.dumps({'de': paths}))['de']), REVIEWED_EDITION_LIMIT)
         with self.assertRaisesRegex(ValueError, 'at most'):
             reviewed_chapter_paths(json.dumps({'de': paths, 'fr': paths[:1]}))
+
+
+    def test_explicit_30_edition_limit(self):
+        paths = [f'src/chapter-{index}.md' for index in range(30)]
+        jobs = self.matrix('--reviewed-editions', json.dumps({'de': paths}), '--reviewed-batch-size', '30')
+        self.assertEqual(len(jobs[0]['files'].split(',')), 30)
+        with self.assertRaisesRegex(ValueError, 'at most 30'):
+            reviewed_chapter_paths(json.dumps({'de': paths, 'fr': paths[:1]}), batch_size=30)
