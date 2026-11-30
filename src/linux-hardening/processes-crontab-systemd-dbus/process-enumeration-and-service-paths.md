@@ -136,7 +136,7 @@ ls -l /path/from/-fbdir/Xvfb_screen*
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-1. [Mwongozo wa Linux `shmget(2)`](https://man7.org/linux/man-pages/man/man2/shmget.2.html)
+1. [Mwongozo wa Linux `shmget(2)`](https://man7.org/linux/man-pages/man2/shmget.2.html)
 2. [Mwongozo wa Linux `ipcs(1)`](https://man7.org/linux/man-pages/man1/ipcs.1.html)
 3. [Mwongozo wa OpenBSD `ipcs(1)`](https://man.openbsd.org/ipcs.1)
 4. [Usanidi wa Consul agent: ukaguzi wa script](https://developer.hashicorp.com/consul/docs/reference/agent/configuration-file/general)
