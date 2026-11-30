@@ -128,7 +128,7 @@ kubectl get pod <pod> -n <ns> -o jsonpath='{.spec.containers[*].securityContext.
 | Docker Engine | Δεν είναι ενεργοποιημένο από προεπιλογή | Ενεργοποιείται ρητά με `--security-opt no-new-privileges=true`· υπάρχει επίσης προεπιλογή σε επίπεδο daemon μέσω του `dockerd --no-new-privileges` | παράλειψη του flag, `--privileged` |
 | Podman | Δεν είναι ενεργοποιημένο από προεπιλογή | Ενεργοποιείται ρητά με `--security-opt no-new-privileges` ή ισοδύναμη ρύθμιση ασφαλείας | παράλειψη της επιλογής, `--privileged` |
 | Kubernetes | Ελέγχεται από την πολιτική του workload | Το `allowPrivilegeEscalation: false` ζητά το συγκεκριμένο αποτέλεσμα, αλλά τα `privileged: true` και `CAP_SYS_ADMIN` το διατηρούν ουσιαστικά ενεργό | `allowPrivilegeEscalation: true`, `privileged: true`, προσθήκη του `CAP_SYS_ADMIN` |
-| containerd / CRI-O υπό Kubernetes | Ακολουθεί τις ρυθμίσεις του Kubernetes workload / `OCI process.noNewPrivileges` | Συνήθως κληρονομείται από το security context του Pod και μεταφράζεται στη ρύθμιση του OCI runtime | ίδιο με τη γραμμή του Kubernetes |
+| containerd / CRI-O υπό Kubernetes | Ακολουθεί τις ρυθμίσεις του Kubernetes workload / OCI `process.noNewPrivileges` | Συνήθως κληρονομείται από το security context του Pod και μεταφράζεται στη ρύθμιση του OCI runtime | ίδιο με τη γραμμή του Kubernetes |
 
 Αυτή η προστασία συχνά απουσιάζει απλώς επειδή κανείς δεν την ενεργοποίησε, όχι επειδή το runtime δεν την υποστηρίζει.
 
