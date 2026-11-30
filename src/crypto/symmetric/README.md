@@ -79,7 +79,7 @@ ECB (Electronic Code Book) mã hóa từng block độc lập:
 - các block plaintext giống nhau → ciphertext giống nhau
 - điều này làm lộ cấu trúc và cho phép thực hiện các kiểu tấn công cut-and-paste
 
-![Sơ đồ khối giải mã chế độ ECB](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![Sơ đồ khối giải mã chế độ ECB](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Ý tưởng phát hiện: kiểu token/cookie
 

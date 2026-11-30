@@ -186,7 +186,7 @@
     "src/crypto/hashes/README.md": "36a87ae8fe8d4932059c8cd563f8804ea471d9bd",
     "src/crypto/public-key/README.md": "50aaa03647b2b3c59b44ad5cd587f847100addb3",
     "src/crypto/public-key/rsa/README.md": "f398db18cf88ea6309f12d771ddc18f95af747f5",
-    "src/crypto/symmetric/README.md": "aa1b0dc95a369e11f99a76b927b7c735e26772ec",
+    "src/crypto/symmetric/README.md": "c3de1b599343558dbb8b511e6f8ceb9e65e2469a",
     "src/crypto/tls-and-certificates/README.md": "01ea7c527160f5abd847c945968c678f261346dd",
     "src/desktop-application-security/electron-desktop-apps/README.md": "a9c826ba162dddc08c68edc9b01d69f47c607bd3",
     "src/desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md": "47ed03cf261485d4bbfc6c170f0f28091e8dcf5a",
