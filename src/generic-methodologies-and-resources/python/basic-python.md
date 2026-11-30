@@ -36,7 +36,7 @@ python3 -m build --wheel
 
 ### उपयोगी जानकारी
 
-नीचे दिए गए सभी उदाहरण Python 3 के लिए हैं, जब तक कि स्पष्ट रूप से कुछ और न कहा गया हो।\
+नीचे दिए गए सभी उदाहरण **Python 3** के लिए हैं, जब तक कि स्पष्ट रूप से कुछ और न कहा गया हो।\
 Python 3 में `range()` एक iterable object लौटाता है (`xrange()` Python 2 में इसी तरह काम करता था)।\
 **tuple** और **list** के बीच अंतर यह है कि tuple में किसी मान की **position** आमतौर पर उसका अर्थ बताती है, जबकि list आमतौर पर मानों का एक क्रमबद्ध अनुक्रम होती है।
 
@@ -502,7 +502,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 ### याद रखने योग्य खतरनाक primitives
 
 - `eval()` / `exec()` **sandboxes नहीं हैं**।
-- `ast.literal_eval()` Python code execute नहीं करता, लेकिन attacker-controlled input से memory / CPU denial of service के लिए इसका दुरुपयोग किया जा सकता है।
+- `ast.literal_eval()` Python code execute **नहीं** करता, लेकिन attacker-controlled input से memory / CPU denial of service के लिए इसका दुरुपयोग किया जा सकता है।
 - `pickle.loads()` **secure नहीं है**; attacker-controlled bytes को कभी unpickle न करें।
 - और गहरी offensive tricks के लिए [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) और [Python deserializations](../../pentesting-web/deserialization/README.md) देखें।
 
