@@ -59,7 +59,7 @@ tshark -r usb.pcapng -Y 'usb.setup.bRequest == 0x0b' -T fields \
 
 Το κλασικό μοτίβο εξαγωγής — εξαγωγή του `usb.capdata`, αφαίρεση των idle reports και αντιστοίχιση των usage IDs — εμφανίζεται στην αρχική ανάλυση του 2017 και στον οδηγό της.<sup>[[1]](#references)[[2]](#references)</sup>
 
-Το repository `ctf-usb-keyboard-parser` αυτοματοποιεί την κλασική ροή εργασίας `tshark` + `sed`:<sup>[[5]](#references)</sup>
+Το repository `ctf-usb-keyboard-parser` αυτοματοποιεί την κλασική ροή εργασίας tshark + sed:<sup>[[5]](#references)</sup>
 
 ```bash
 tshark -r ./usb.pcap -Y 'usb.capdata && usb.data_len == 8' -T fields -e usb.capdata | sed 's/../:&/g2' > keystrokes.txt
@@ -93,7 +93,7 @@ tshark -r usb.pcapng -Y 'usbhid.item.global.report_size' -T fields \
   -e frame.number -e usb.bus_id -e usb.device_address
 ```
 
-Για κάθε αναφορά εισόδου του πληκτρολογίου, σημειώστε το `Report ID` (αν υπάρχει), το `Usage Page` (`0x07` για τα πλήκτρα του πληκτρολογίου), τα `Usage Minimum/Maximum`, τα `Report Size`, `Report Count` και αν κάθε στοιχείο `Input` είναι **Variable** ή **Array**. Μετρήστε όλα τα προηγούμενα πεδία `Input` και τα πεδία συμπλήρωσης σταθερής τιμής για να βρείτε το offset bit του πεδίου πλήκτρων· τα πεδία αναφοράς δεν χρειάζεται να είναι ευθυγραμμισμένα σε byte. Ένα πεδίο Variable ενός bit με διαδοχικά keyboard usages είναι bitmap κατάστασης πλήκτρων: το bit 0 αυτού του πεδίου αντιστοιχεί στο πρώτο δηλωμένο usage, το bit 1 στο επόμενο και ούτω καθεξής. Ένα Array, αντίθετα, περιέχει τιμές που αντιστοιχίζονται βάσει του εύρους usage του descriptor και όχι ένα πλήκτρο πατημένο ανά bit. Αν έχει δηλωθεί `Report ID`, επιλέξτε πρώτα τις αναφορές με αυτό το πρόθεμα και παραλείψτε το byte του κατά τον υπολογισμό των offset των πεδίων. Συγκρίνετε τα σύνολα των ενεργών usages μεταξύ διαδοχικών αναφορών του **ίδιου interface και Report ID**, ώστε να καταγράφετε μόνο τα νέα πατήματα.<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
+Για κάθε αναφορά εισόδου του πληκτρολογίου, σημειώστε το `Report ID` (αν υπάρχει), το `Usage Page` (`0x07` για τα πλήκτρα του πληκτρολογίου), τα `Usage Minimum/Maximum`, τα `Report Size`, `Report Count` και αν κάθε στοιχείο `Input` είναι **Variable** ή **Array**. Μετρήστε όλα τα προηγούμενα πεδία Input και τα πεδία συμπλήρωσης σταθερής τιμής για να βρείτε το offset bit του πεδίου πλήκτρων· τα πεδία αναφοράς δεν χρειάζεται να είναι ευθυγραμμισμένα σε byte. Ένα πεδίο Variable ενός bit με διαδοχικά keyboard usages είναι bitmap κατάστασης πλήκτρων: το bit 0 αυτού του πεδίου αντιστοιχεί στο πρώτο δηλωμένο usage, το bit 1 στο επόμενο και ούτω καθεξής. Ένα Array, αντίθετα, περιέχει τιμές που αντιστοιχίζονται βάσει του εύρους usage του descriptor και όχι ένα πλήκτρο πατημένο ανά bit. Αν έχει δηλωθεί Report ID, επιλέξτε πρώτα τις αναφορές με αυτό το πρόθεμα και παραλείψτε το byte του κατά τον υπολογισμό των offset των πεδίων. Συγκρίνετε τα σύνολα των ενεργών usages μεταξύ διαδοχικών αναφορών του **ίδιου interface και Report ID**, ώστε να καταγράφετε μόνο τα νέα πατήματα.<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
 
 ## Αυτοματοποίηση της αποκωδικοποίησης
 
