@@ -229,6 +229,12 @@ with zipfile.ZipFile("slip-shell.zip", "w") as z:
 
 5. Deliver the archive to the watched inbox/share; when the scheduled task re-launches the process it loads the malicious DLL and executes your code as the service account.
 
+### Configuration-driven placement into a DLL side-load directory
+
+A remotely fetched **asset configuration**, not only an executable update manifest, can determine where a client saves downloaded files. In affected Windows Sogou Input Method releases before 16.10, `SGTool.exe --appid=scdreg -update` fetched branded-dictionary icon configuration over HTTP. The response used AES-256-CBC with a key and IV embedded in `SGTool.exe`, so encryption did not authenticate the server. An attacker controlling DNS resolution or the HTTP response could supply a replacement encrypted configuration. Its download URLs, matching `md5` values, and `icon` destination fields could be changed together; the checksum validated the attacker's chosen files rather than their vendor origin.<sup>[[36]](#references)</sup>
+
+Trace the **configuration field → saved file → execution trigger**. In this case, the forged icon entries saved a signed executable as `\SogouInput\Components\SogouComMgr.exe` and a DLL as `\SogouInput\Components\libcef.dll`. A later component install or load launched the substituted manager, which loaded the adjacent DLL. Alternatively, the legitimate manager could launch the staged helper executable from a versioned `\Components\biz_center\<version_number>\` directory when handling `-invoke BizCenterComBundle BizCenterCom`; the helper then side-loaded the neighboring DLL. These routes cannot be used simultaneously: the first replaces the manager needed by the second. Both can disrupt the application, and a new component version can bypass the staged versioned directory. Execution occurs in the component's context, not inherently with elevated privileges. For the related unauthenticated metadata/checksum boundary, see [auto-updater hijacking](../abusing-auto-updaters-and-ipc.md#2-hijacking-the-update-channel-to-run-code-as-system).<sup>[[36]](#references)</sup>
+
 ### Forcing sideloading via RTL_USER_PROCESS_PARAMETERS.DllPath
 
 An advanced way to deterministically influence the DLL search path of a newly created process is to set the DllPath field in RTL_USER_PROCESS_PARAMETERS when creating the process with ntdll’s native APIs. By supplying an attacker-controlled directory here, a target process that resolves an imported DLL by name (no absolute path and not using the safe loading flags) can be forced to load a malicious DLL from that directory.
@@ -891,5 +897,4 @@ Defensive pivots
 - [33] [Mandiant – Stealing the LIGHTSHOW (Part One)](https://cloud.google.com/blog/topics/threat-intelligence/lightshow-north-korea-unc2970/)
 - [34] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – NetamLoader XAML-based .NET loading framework](https://securelist.com/netamloader/121676)
-
-{{#include ../../../banners/hacktricks-training.md}}
+- [36] [ESET Research – SlippyNunchucks hijacks Sogou Input Method’s brand promotion mechanism](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
