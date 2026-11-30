@@ -4,13 +4,13 @@
 
 ## 개요
 
-IPC 네임스페이스는 **System V IPC objects**와 **POSIX message queues**를 격리합니다. 여기에는 호스트에서 서로 관련 없는 프로세스 간에 공유될 수 있는 shared memory segments, semaphores, message queues가 포함됩니다. 실제로 이를 통해 컨테이너가 다른 workload 또는 호스트에 속한 IPC objects에 임의로 연결하는 것을 방지합니다.
+IPC 네임스페이스는 **System V IPC objects**와 **POSIX message queues**를 격리합니다. 여기에는 호스트에서 서로 관련 없는 프로세스 간에 공유될 수 있는 shared memory segments, semaphores, message queues가 포함됩니다. 실제로 이를 통해 컨테이너가 다른 workload 또는 호스트에 속한 IPC objects에 임의로 연결하는 것을 방지합니다. <sup>[[1]](#references)</sup>
 
 mount, PID 또는 user namespaces와 비교하면 IPC 네임스페이스는 자주 논의되지 않지만, 그렇다고 중요하지 않은 것은 아닙니다. shared memory 및 관련 IPC 메커니즘에는 매우 유용한 state가 포함될 수 있습니다. 호스트 IPC 네임스페이스가 노출되면 workload가 컨테이너 경계를 넘어 공유될 의도가 없었던 inter-process coordination objects 또는 data를 확인할 수 있습니다.
 
 ## 작동 방식
 
-runtime이 새로운 IPC 네임스페이스를 생성하면 프로세스는 자체적으로 격리된 IPC identifiers 집합을 갖게 됩니다. 즉, `ipcs`와 같은 명령은 해당 네임스페이스에서 사용할 수 있는 objects만 표시합니다. 반대로 컨테이너가 호스트 IPC 네임스페이스에 join하면 해당 objects가 공유되는 global view의 일부가 됩니다.
+runtime이 새로운 IPC 네임스페이스를 생성하면 프로세스는 자체적으로 격리된 IPC identifiers 집합을 갖게 됩니다. 즉, `ipcs`와 같은 명령은 해당 네임스페이스에서 사용할 수 있는 objects만 표시합니다. 반대로 컨테이너가 호스트 IPC 네임스페이스에 join하면 해당 objects가 공유되는 global view의 일부가 됩니다. POSIX 공유 메모리 객체는 일반적으로 `/dev/shm`에 마운트되는 `tmpfs`를 통해 노출됩니다. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 이는 애플리케이션이나 services가 shared memory를 많이 사용하는 환경에서 특히 중요합니다. 컨테이너가 IPC만으로 직접 탈출할 수 없더라도 네임스페이스를 통해 information이 leak되거나 cross-process interference가 가능해져 이후 attack에 실질적인 도움이 될 수 있습니다.
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## Runtime Usage
 
-Docker와 Podman은 기본적으로 IPC를 격리합니다. Kubernetes는 일반적으로 Pod에 자체 IPC namespace를 제공하며, 같은 Pod의 컨테이너 간에는 공유되지만 기본적으로 host와는 공유되지 않습니다. Host IPC 공유도 가능하지만, 이를 사소한 runtime 옵션이 아니라 격리 수준을 크게 낮추는 설정으로 취급해야 합니다.
+Docker와 Podman은 기본적으로 IPC를 격리합니다. Kubernetes는 일반적으로 Pod에 자체 IPC namespace를 제공하며, 같은 Pod의 컨테이너 간에는 공유되지만 기본적으로 host와는 공유되지 않습니다. Host IPC 공유도 가능하지만, 이를 사소한 runtime 옵션이 아니라 격리 수준을 크게 낮추는 설정으로 취급해야 합니다. Kubernetes에서는 `hostIPC` 필드가 이 설정을 제어합니다. <sup>[[3]](#references)</sup>
 
 ## Misconfigurations
 
@@ -86,5 +86,11 @@ mount | grep shm             # Shared-memory mounts, especially /dev/shm
 - 광범위한 `/dev/shm` mount가 항상 버그인 것은 아니지만, 일부 환경에서는 파일명, artifact 및 일시적인 secret이 leak될 수 있습니다.
 
 IPC는 더 중요한 namespace 유형만큼 많은 주목을 받는 경우가 드물지만, 이를 많이 사용하는 환경에서는 host와 공유하는 것이 분명한 security decision입니다.
+
+## <span class="translation-source-anchor" id="references"></span>참고 자료
+
+- [1] [Linux 매뉴얼 – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Linux 매뉴얼 – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Kubernetes API 참조 – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
