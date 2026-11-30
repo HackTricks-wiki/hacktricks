@@ -6,7 +6,7 @@
 
 macOS'taki başlatma kısıtlamaları, **bir sürecin nasıl, kim tarafından ve nereden başlatılabileceğini düzenleyerek** güvenliği artırmak amacıyla kullanıma sunuldu. macOS Ventura ile başlayan bu kısıtlamalar, **her sistem ikilisini ayrı kısıtlama kategorilerine** ayıran bir çerçeve sağlar. Bu kategoriler, sistem ikililerini ve bunların karşılık gelen hash'lerini içeren bir liste olan **trust cache** içinde tanımlanır. Bu kısıtlamalar sistemdeki her çalıştırılabilir ikiliyi kapsar ve **belirli bir ikilinin başlatılması** için gereken koşulları tanımlayan bir dizi **kural** içerir. Kurallar, ikilinin karşılaması gereken kendi kısıtlamalarını, üst sürecinin karşılaması gereken üst süreç kısıtlamalarını ve ilgili diğer varlıkların uyması gereken sorumlu süreç kısıtlamalarını kapsar.<sup>[[1]](#references)[[4]](#references)</sup>
 
-macOS Sonoma'dan itibaren bu mekanizma, geliştiricilerin **ortam kısıtlamaları için bir anahtar ve değer kümesi** belirleyerek uygulamalarını korumasına olanak tanır ve üçüncü taraf uygulamaları da kapsar.<sup>[[5]](#references)</sup>
+macOS Sonoma'dan itibaren bu mekanizma, **Ortam Kısıtlamaları (Environment Constraints)** aracılığıyla üçüncü taraf uygulamaları da kapsar. Geliştiriciler, **ortam kısıtlamaları için bir anahtar ve değer kümesi** belirleyerek uygulamalarını koruyabilir.<sup>[[5]](#references)</sup>
 
 **Başlatma ortamı ve kütüphane kısıtlamalarını**, kısıtlama sözlüklerinde tanımlarsınız. Bu sözlükleri **`launchd` property list dosyalarına** ya da code signing'de kullandığınız **ayrı property list** dosyalarına kaydedebilirsiniz.<sup>[[5]](#references)</sup>
 
@@ -17,13 +17,13 @@ macOS Sonoma'dan itibaren bu mekanizma, geliştiricilerin **ortam kısıtlamalar
 - **Sorumlu Süreç Kısıtlamaları**: XPC iletişiminde hizmeti **çağıran sürece** uygulanan kısıtlamalar
 - **Kütüphane yükleme kısıtlamaları**: Yüklenebilecek kodu seçici olarak tanımlamak için kütüphane yükleme kısıtlamalarını kullanın
 
-Bir süreç, `execve(_:_:_:)` veya `posix_spawn(_:_:_:_:_:_:)` çağrısı yaparak başka bir süreci başlatmaya çalıştığında işletim sistemi, **çalıştırılabilir** dosyanın **kendi kısıtlamasını karşıladığını** denetler. Ayrıca **üst** **sürecin** çalıştırılabilir dosyasının, çalıştırılabilir dosyanın **üst süreç kısıtlamasını** karşıladığını ve **sorumlu** **sürecin** çalıştırılabilir dosyasının, çalıştırılabilir dosyanın **sorumlu süreç kısıtlamasını** karşıladığını denetler. Bu başlatma kısıtlamalarından herhangi biri karşılanmazsa işletim sistemi programı çalıştırmaz.
+Bir süreç, `execve(_:_:_:)` veya `posix_spawn(_:_:_:_:_:_:)` çağrısı yaparak başka bir süreci başlatmaya çalıştığında işletim sistemi, **çalıştırılabilir** dosyanın **kendi kısıtlamasını** **karşıladığını** denetler. Ayrıca **üst** **sürecin** çalıştırılabilir dosyasının, çalıştırılabilir dosyanın **üst süreç kısıtlamasını** **karşıladığını** ve **sorumlu** **sürecin** çalıştırılabilir dosyasının, **çalıştırılabilir dosyanın sorumlu süreç kısıtlamasını karşıladığını** denetler. Bu başlatma kısıtlamalarından herhangi biri karşılanmazsa işletim sistemi programı çalıştırmaz.
 
 Bir kütüphane yüklenirken **kütüphane kısıtlamasının herhangi bir bölümü karşılanmıyorsa** süreciniz kütüphaneyi **yüklemez**.
 
 ## LC Kategorileri
 
-Bir LC, olguların ve bu olguları birleştiren mantıksal işlemlerin (and, or vb.) oluşturduğu bir yapıdır.
+Bir LC, **olguların** ve bu olguları birleştiren **mantıksal işlemlerin** (and, or vb.) oluşturduğu bir yapıdır.
 
 Bir LC'nin kullanabileceği [**olgular belgelenmiştir**](https://developer.apple.com/documentation/security/defining_launch_environment_and_library_constraints). Örneğin:
 
@@ -178,7 +178,7 @@ Launch constraints (resmî adıyla **lightweight code requirements**, *LWCR*), *
 - **Constraint kategorisini `127`** olarak ayarlayın. Bu değere AMFI spawn attributes içinde izin verir ancak **uygulamaz**; yürütmeyi engellemek yerine yalnızca `Launch Constraint Violation (not enforcing)` kaydı tutar.
 - Bunu spawn attributes üzerinden iletin; process, gerçek self/parent constraints'lerinin yasaklayacağı bir bağlamda başlatılır.
 
-Düzeltmeden sonra hem yerleşik hem de sağlanan constraints doğrulanır; dolayısıyla sağlanan sözlük artık yerleşik constraints'leri zayıflatamaz.<sup>[[2]](#references)</sup>
+Düzeltmeden sonra kısıtlamaların **her iki türü** de doğrulanır: yerleşik kısıtlamalar ve sağlanan kısıtlamalar. Dolayısıyla sağlanan sözlük artık yerleşik constraints'leri zayıflatamaz.<sup>[[2]](#references)</sup>
 
 > [!TIP]
 > Constraint uygulamasını denetlerken aranması gereken genel kalıp şudur: Güvenilmeyen girdilerin bir policy *sağlamasına* izin veren bir API, policy engine bu sağlanan değeri ek bir gereklilik yerine ikame olarak ele alıyorsa ilgi çekicidir.
