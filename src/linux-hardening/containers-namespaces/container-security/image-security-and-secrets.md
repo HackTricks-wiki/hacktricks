@@ -4,7 +4,7 @@
 
 ## Oorsig
 
-Container-sekuriteit begin voordat die workload geloods word. Die image bepaal watter binaries, interpreters, libraries, startup-skripte en ingebedde konfigurasie production bereik. As die image ’n backdoor bevat, verouderd is, of met secrets daarin ingebou is, werk die runtime-hardening wat daarop volg reeds op ’n gekompromitteerde artifact.
+Container-sekuriteit begin voordat die workload geloods word. Die image bepaal watter binaries, interpreters, libraries, startup-skripte en ingebedde konfigurasie production bereik. As die image ’n backdoor bevat, verouderd is, of met secrets daarin ingebou is, werk die runtime-hardening wat daarop volg reeds op ’n gekompromitteerde artifact. <sup>[[1]](#references)</sup>
 
 Dit is waarom image-provenance, vulnerability scanning, signature verification en secret handling in dieselfde gesprek as namespaces en seccomp hoort. Hulle beskerm ’n ander fase van die lifecycle, maar failures hier definieer dikwels die attack surface wat die runtime later moet beperk.
 
@@ -12,7 +12,7 @@ Dit is waarom image-provenance, vulnerability scanning, signature verification e
 
 Images kan afkomstig wees van public registries soos Docker Hub of van private registries wat deur ’n organisasie bedryf word. Die security-vraag is nie bloot waar die image geleë is nie, maar of die span provenance en integrity kan vasstel. Die gebruik van unsigned of swak nagespoorde images vanaf public sources verhoog die risiko dat malicious of gemanipuleerde content production binnekom. Selfs intern gehuisveste registries benodig duidelike eienaarskap, review en trust policy.
 
-Docker Content Trust het histories Notary- en TUF-konsepte gebruik om signed images te vereis. Die presiese ecosystem het ontwikkel, maar die blywende les is steeds nuttig: image identity en integrity behoort verifieerbaar te wees eerder as om aanvaar te word.
+Docker Content Trust het histories Notary- en TUF-konsepte gebruik om signed images te vereis. Die presiese ecosystem het ontwikkel, maar die blywende les is steeds nuttig: image identity en integrity behoort verifieerbaar te wees eerder as om aanvaar te word. <sup>[[2]](#references)</sup>
 
 Voorbeeld van ’n historiese Docker Content Trust-workflow:
 ```bash
@@ -24,7 +24,7 @@ Die punt van die voorbeeld is nie dat elke span steeds dieselfde tooling moet ge
 
 ## Kwesbaarheidskandering
 
-Image scanning help om twee verskillende vrae te beantwoord. Eerstens, bevat die image bekende kwesbare packages of libraries? Tweedens, bevat die image onnodige software wat die attack surface vergroot? ’n Image vol debugging tools, shells, interpreters en verouderde packages is makliker om te exploit en moeiliker om te beoordeel.
+Image scanning help om twee verskillende vrae te beantwoord. Eerstens, bevat die image bekende kwesbare packages of libraries? Tweedens, bevat die image onnodige software wat die attack surface vergroot? ’n Image vol debugging tools, shells, interpreters en verouderde packages is makliker om te exploit en moeiliker om te beoordeel. <sup>[[3]](#references)</sup>
 
 Voorbeelde van algemeen gebruikte scanners sluit in:
 ```bash
@@ -37,7 +37,7 @@ Resultate van hierdie tools moet versigtig geïnterpreteer word. ’n Kwesbaarhe
 
 ## Secrets tydens bou
 
-Een van die oudste foute in container build pipelines is om secrets direk in die image in te sluit of dit deur environment variables te stuur, wat later sigbaar word deur `docker inspect`, build logs of herwonne layers. Build-time secrets moet tydelik gemount word tydens die build, eerder as om dit na die image filesystem te kopieer.
+Een van die oudste foute in container build pipelines is om secrets direk in die image in te sluit of dit deur environment variables te stuur, wat later sigbaar word deur `docker inspect`, build logs of herwonne layers. Build-time secrets moet tydelik gemount word tydens die build, eerder as om dit na die image filesystem te kopieer. <sup>[[4]](#references)</sup>
 
 BuildKit het hierdie model verbeter deur toegewyde build-time secret-hantering moontlik te maak. In plaas daarvan om ’n secret in ’n layer te skryf, kan die build step dit tydelik gebruik:
 ```bash
@@ -48,20 +48,20 @@ Dit is belangrik omdat image layers duursame artefakte is. Sodra 'n secret in 'n
 
 ## Runtime Secrets
 
-Secrets wat deur 'n workload tydens runtime benodig word, moet ook waar moontlik ad hoc-patrone soos plain environment variables vermy. Volumes, toegewyde secret-management-integrasies, Docker secrets en Kubernetes Secrets is algemene meganismes. Nie een hiervan verwyder alle risiko nie, veral as die aanvaller reeds code execution in die workload het, maar hulle is steeds verkieslik bo die permanente berging van credentials in die image of die sorgelose blootstelling daarvan deur inspection tooling.
+Secrets wat deur 'n workload tydens runtime benodig word, moet ook waar moontlik ad hoc-patrone soos plain environment variables vermy. Volumes, toegewyde secret-management-integrasies, Docker secrets en Kubernetes Secrets is algemene meganismes. Nie een hiervan verwyder alle risiko nie, veral as die aanvaller reeds code execution in die workload het, maar hulle is steeds verkieslik bo die permanente berging van credentials in die image of die sorgelose blootstelling daarvan deur inspection tooling. <sup>[[5]](#references)</sup>
 
 'n Eenvoudige Docker Compose-styl secret-deklarasie lyk soos volg:
 ```yaml
 version: "3.7"
 services:
-my_service:
-image: centos:7
-entrypoint: "cat /run/secrets/my_secret"
+  my_service:
+    image: centos:7
+    entrypoint: "cat /run/secrets/my_secret"
+    secrets:
+      - my_secret
 secrets:
-- my_secret
-secrets:
-my_secret:
-file: ./my_secret_file.txt
+  my_secret:
+    file: ./my_secret_file.txt
 ```
 In Kubernetes skep Secret objects, projected volumes, service-account tokens en cloud workload identities ’n breër en kragtiger model, maar dit skep ook meer geleenthede vir toevallige blootstelling deur host mounts, breë RBAC of swak Pod-ontwerp.
 
@@ -112,11 +112,19 @@ Wat is hier interessant:
 
 ## Runtime-verstekwaardes
 
-| Runtime / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
+| Looptydomgewing / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
 | --- | --- | --- | --- |
 | Docker / BuildKit | Ondersteun veilige build-time secret mounts, maar nie outomaties nie | Secrets kan tydelik tydens `build` gemount word; image-signing en scanning vereis eksplisiete workflow-keuses | secrets na die image kopieer, secrets deur `ARG` of `ENV` deurgee, provenance checks deaktiveer |
 | Podman / Buildah | Ondersteun OCI-native builds en secret-aware workflows | Sterk build-workflows is beskikbaar, maar operateurs moet dit steeds doelbewus kies | secrets in Containerfiles embed, breë build contexts, permissive bind mounts tydens builds |
 | Kubernetes | Native Secret-objects en projected volumes | Runtime-secret-aflewering is first-class, maar blootstelling hang af van RBAC, pod-ontwerp en host mounts | te breë Secret-mounts, service-account token-misbruik, `hostPath`-toegang tot kubelet-managed volumes |
 | Registries | Integriteit is opsioneel tensy dit afgedwing word | Public en private registries is albei afhanklik van beleid, signing en admission-besluite | unsigned images vrylik pull, swak admission control, swak key management |
+
+## <span class="translation-source-anchor" id="references"></span>Verwysings
+
+- [1] [Spesifikasie vir die OCI-beeldformaat](https://github.com/opencontainers/image-spec/blob/main/spec.md)
+- [2] [Docker-dokumentasie – Vertroue in Docker-inhoud](https://docs.docker.com/engine/security/trust/)
+- [3] [Docker-dokumentasie – Docker Scout](https://docs.docker.com/scout/)
+- [4] [Docker-dokumentasie – Bougeheime](https://docs.docker.com/build/building/secrets/)
+- [5] [Kubernetes-dokumentasie – Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 {{#include ../../../banners/hacktricks-training.md}}
