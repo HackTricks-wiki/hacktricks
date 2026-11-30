@@ -76,7 +76,9 @@ GUID Partition Table (GPT) čuva jedinstveni GUID za svaku particiju i koristi p
 
 - GPT održava kompatibilnost sa starijim sistemima putem protective MBR-a. Ova funkcija se nalazi u prostoru nasleđenog MBR-a, ali je osmišljena tako da spreči starije uslužne programe zasnovane na MBR-u da greškom prepišu GPT diskove i tako zaštiti integritet podataka na diskovima formatiranim kao GPT.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![Raspored GPT diska sa zaštitnim MBR-om, glavnom tabelom particija i rezervnom tabelom na kraju diska](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Hybrid MBR (LBA 0 + GPT)**
 
