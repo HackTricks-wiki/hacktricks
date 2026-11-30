@@ -264,7 +264,7 @@ Ikiwa container tayari ina privileges zilizoinuliwa kwa sababu za kiutendaji, ku
 
 ## Chaguomsingi za Runtime
 
-| Runtime / platform | Hali chaguomsingi | Tabia chaguomsingi | Njia za kawaida za kudhoofisha kwa mikono |
+| Mazingira ya utekelezaji / jukwaa | Hali chaguomsingi | Tabia chaguomsingi | Njia za kawaida za kudhoofisha kwa mikono |
 | --- | --- | --- | --- |
 | Docker Engine | Imewezeshwa kwa chaguomsingi kwenye hosts zinazotumia AppArmor | Hutumia profile ya AppArmor ya `docker-default` isipobatilishwa | `--security-opt apparmor=unconfined`, `--security-opt apparmor=<profile>`, `--privileged` |
 | Podman | Hutegemea host | AppArmor inatumika kupitia `--security-opt`, lakini chaguomsingi halisi hutegemea host/runtime na si la kawaida kwa wote kama profile ya `docker-default` iliyoandikwa kwenye nyaraka za Docker | `--security-opt apparmor=unconfined`, `--security-opt apparmor=<profile>`, `--privileged` |
