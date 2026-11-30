@@ -236,7 +236,7 @@ def parse_current_http_cfg(plain: bytes) -> dict:
 Standart bir DNS beacon için aynı altı yaygın `u32` alanı, ardından uzunluk önekli `domain`, `resolvers`, `doh_resolvers` ve `qtype` dizelerini okuyun. `pkt_size`, `label_size`, `ttl`, `burst_enabled`, `burst_sleep`, `burst_jitter` ve `dns_mode` alanlarını `u32` olarak, ardından uzunluk önekli DoH user-agent dizesini okuyun. `dns_mode`, UDP, DoH ve iki fallback yönünü birbirinden ayırır. Bu ayrı bir düzendir: DNS plaintext verisini HTTP parser üzerinden işlemeye zorlamayın.<sup>[[12]](#references)[[13]](#references)</sup>
 
 İpuçları:
-- Otomasyon yaparken `.rdata` verisini okumak için bir PE parser kullanın, ardından kayan pencere uygulayın: her `o` ofseti için `size = u32(.rdata[o:o+4])`, `ct = .rdata[o+4:o+4+size]`, aday anahtar = sonraki 16 bayt olacak şekilde deneyin; RC4 ile şifresini çözün ve dize alanlarının UTF-8 olarak çözüldüğünü, uzunlukların makul olduğunu kontrol edin.
+- Otomasyon yaparken .rdata verisini okumak için bir PE parser kullanın, ardından kayan pencere uygulayın: her o ofseti için size = u32(.rdata[o:o+4]), ct = .rdata[o+4:o+4+size], aday anahtar = sonraki 16 bayt olacak şekilde deneyin; RC4 ile şifresini çözün ve dize alanlarının UTF-8 olarak çözüldüğünü, uzunlukların makul olduğunu kontrol edin.
 - SMB/TCP profillerini aynı uzunluk önekli kuralları izleyerek ayrıştırın.
 
 ## Özel listener profilleri: yalnızca klasik HTTP şemasını sabit kodlamayın
@@ -265,7 +265,7 @@ HTTP:<sup>[[1]](#references)</sup>
 - Yaygın: operatörün seçtiği URI'lere POST (ör. /uri.php, /endpoint/api)
 - Beacon ID için kullanılan özel header parametresi (ör. X‑Beacon‑Id, X‑App‑Id)
 - Firefox 20'yi veya güncel Chrome sürümlerini taklit eden user-agent'lar
-- `sleep_delay`/`jitter_delay` ile görülebilen polling aralığı
+- sleep_delay/jitter_delay ile görülebilen polling aralığı
 - Daha yeni sürümler callback'ler arasında URI'leri, user-agent'ları, Host header'larını ve sunucuları değiştirebilir; bu nedenle tek bir path/UA çiftini varsaymak yerine alışılmadık header adlarına, yanıt boyutu örüntülerine, TLS yeniden kullanımına ve zamanlamaya göre kümelendirin.<sup>[[2]](#references)</sup>
 
 SMB/TCP:<sup>[[1]](#references)</sup>
@@ -304,7 +304,7 @@ Bellek içi çalıştırma ve AMSI/ETW konuları için şu sayfalara bakın:
 
 Gözlemlenen persistence mekanizmaları:<sup>[[1]](#references)</sup>
 - Oturum açıldığında loader'ı yeniden başlatmak için Startup folder kısayolu (.lnk)
-- `loader.ps1`'i başlatmak için sıklıkla "Updater" gibi zararsız görünen adlar kullanan Registry Run key'leri (HKCU/HKLM ...\CurrentVersion\Run).<sup>[[10]](#references)</sup>
+- loader.ps1'i başlatmak için sıklıkla "Updater" gibi zararsız görünen adlar kullanan Registry Run key'leri (HKCU/HKLM ...\CurrentVersion\Run).<sup>[[10]](#references)</sup>
 - Etkilenebilir süreçler için %APPDATA%\Microsoft\Windows\Templates altına msimg32.dll bırakarak DLL search-order hijack
 
 Teknik incelemeleri ve kontroller:
@@ -337,7 +337,7 @@ Bu alanlar, kümelendirme ve gözlemlenen sessiz dönemleri açıklamak için ku
 
 ## YARA ve statik ipuçları
 
-Unit 42, beacon'lar (C/C++ ve Go) ve loader API hashing sabitleri için temel YARA kuralları yayımladı.<sup>[[1]](#references)</sup> Bunları, PE `.rdata` sonuna yakın [size|ciphertext|16-byte-key] düzenini, varsayılan HTTP profile dizelerini ve `AdaptixC2 404`, `You need to enter the correct connection details.`, `Adaptix-Version`, `server.rsa.crt`, `server.rsa.key`, `api.github.com`, `/issues?state=open` ve `ipinfo.io` gibi daha yeni server/listener işaretleyicilerini arayan kurallarla tamamlamayı değerlendirin.<sup>[[4]](#references)[[5]](#references)</sup>
+Unit 42, beacon'lar (C/C++ ve Go) ve loader API hashing sabitleri için temel YARA kuralları yayımladı.<sup>[[1]](#references)</sup> Bunları, PE .rdata sonuna yakın [size|ciphertext|16-byte-key] düzenini, varsayılan HTTP profile dizelerini ve `AdaptixC2 404`, `You need to enter the correct connection details.`, `Adaptix-Version`, `server.rsa.crt`, `server.rsa.key`, `api.github.com`, `/issues?state=open` ve `ipinfo.io` gibi daha yeni server/listener işaretleyicilerini arayan kurallarla tamamlamayı değerlendirin.<sup>[[4]](#references)[[5]](#references)</sup>
 
 
 
