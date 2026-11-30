@@ -48,7 +48,7 @@ MBR'nin **440 ile 443. baytları** arasında **Windows Disk İmzası** bulunabil
 
 Tam disk MBR imajındaki bir bölümü incelemek için önce başlangıç LBA'sını ve mantıksal sektör boyutunu belirleyin. `mount`, LBA değil **bayt ofseti** alır; aşağıdaki örnek yalnızca 512 baytlık sektörler kullanan ve bölümü LBA 63'te başlayan bir imaj için geçerlidir. Güvenilmeyen imajlar veya günlükleme kullanan dosya sistemleri için bunun yerine [Image Acquisition & Mount](../image-acquisition-and-mount.md) içindeki yalıtılmış, salt okunur iş akışını kullanın.<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Bölümler - MBR (Ana Önyükleme Kaydı): Linux'ta bir MBR'yi bağlamak için önce başlangıç ofsetini bulmanız gerekir (fdisk ve p komutunu kullanabilirsiniz)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Bölümler - MBR (Ana Önyükleme Kaydı): Linux'ta bir MBR'yi bağlamak için önce başlangıç ofsetini bulmanız gerekir (fdisk ve p komutunu kullanabilirsiniz)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -82,7 +82,7 @@ GUID Bölüm Tablosu (GPT), her bölüm için benzersiz bir GUID saklar ve birin
 
 [Vikipedi'den](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-EFI yerine **BIOS** hizmetleri üzerinden **GPT tabanlı önyüklemeyi** destekleyen işletim sistemlerinde, ilk sektör **bootloader** kodunun ilk aşamasını saklamak için hâlâ kullanılabilir; ancak **GPT** **bölümlerini** tanıyacak şekilde **değiştirilmiş** olmalıdır. MBR'deki bootloader, sektör boyutunun 512 bayt olduğunu varsaymamalıdır.
+EFI yerine **BIOS hizmetleri üzerinden GPT tabanlı önyüklemeyi** destekleyen işletim sistemlerinde, ilk sektör **bootloader** kodunun ilk aşamasını saklamak için hâlâ kullanılabilir; ancak **GPT** **bölümlerini** tanıyacak şekilde **değiştirilmiş** olmalıdır. MBR'deki bootloader, sektör boyutunun 512 bayt olduğunu varsaymamalıdır.
 
 **Bölüm tablosu başlığı (LBA 1)**
 
