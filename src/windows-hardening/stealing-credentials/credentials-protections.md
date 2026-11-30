@@ -16,7 +16,7 @@ reg query HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest /v Use
 
 **Protected Process (PP)** i **Protected Process Light (PPL)** su **zaštite na nivou Windows kernela** dizajnirane da spreče neovlašćeni pristup osetljivim procesima kao što je **LSASS**. Uveden u **Windows Vista**, **PP model** je prvobitno kreiran za sprovođenje **DRM** pravila i omogućavao je zaštitu samo binarnim datotekama potpisanim **posebnim medijskim sertifikatom**. Proces označen kao **PP** mogu da otvore samo drugi procesi koji su takođe **PP** i imaju **jednak ili viši nivo zaštite**, a čak i tada, **samo sa ograničenim pravima pristupa**, osim ako nije izričito dozvoljeno.
 
-**PPL**, uveden u **Windows 8.1**, fleksibilnija je verzija sistema PP. Omogućava **širi opseg primena** (npr. LSASS, Defender) uvođenjem **„nivoa zaštite“** zasnovanih na polju **EKU (Enhanced Key Usage)** u **digitalnom potpisu**. Nivo zaštite se čuva u polju `EPROCESS.Protection`, koje je struktura `PS_PROTECTION` sa sledećim elementima:
+**PPL**, uveden u **Windows 8.1**, fleksibilnija je verzija sistema PP. Omogućava **širi opseg primena** (npr. LSASS, Defender) uvođenjem **„nivoa zaštite“** zasnovanih na polju **EKU (Enhanced Key Usage) u digitalnom potpisu**. Nivo zaštite se čuva u polju `EPROCESS.Protection`, koje je struktura `PS_PROTECTION` sa sledećim elementima:
 - **Type** (`Protected` ili `ProtectedLight`)
 - **Signer** (npr. `WinTcb`, `Lsa`, `Antimalware` itd.)
 
@@ -45,39 +45,39 @@ Minimalni tok u C/C++:
 #include <windows.h>
 
 int wmain(int argc, wchar_t **argv) {
-STARTUPINFOEXW si = {0};
-PROCESS_INFORMATION pi = {0};
-si.StartupInfo.cb = sizeof(si);
+    STARTUPINFOEXW si = {0};
+    PROCESS_INFORMATION pi = {0};
+    si.StartupInfo.cb = sizeof(si);
 
-SIZE_T attrSize = 0;
-InitializeProcThreadAttributeList(NULL, 1, 0, &attrSize);
-si.lpAttributeList = (PPROC_THREAD_ATTRIBUTE_LIST)HeapAlloc(GetProcessHeap(), 0, attrSize);
-if (!si.lpAttributeList) return 1;
+    SIZE_T attrSize = 0;
+    InitializeProcThreadAttributeList(NULL, 1, 0, &attrSize);
+    si.lpAttributeList = (PPROC_THREAD_ATTRIBUTE_LIST)HeapAlloc(GetProcessHeap(), 0, attrSize);
+    if (!si.lpAttributeList) return 1;
 
-if (!InitializeProcThreadAttributeList(si.lpAttributeList, 1, 0, &attrSize)) return 1;
+    if (!InitializeProcThreadAttributeList(si.lpAttributeList, 1, 0, &attrSize)) return 1;
 
-DWORD level = PROTECTION_LEVEL_ANTIMALWARE_LIGHT; // or WINDOWS_LIGHT/LSA_LIGHT/WINTCB_LIGHT
-if (!UpdateProcThreadAttribute(
-si.lpAttributeList, 0,
-PROC_THREAD_ATTRIBUTE_PROTECTION_LEVEL,
-&level, sizeof(level), NULL, NULL)) {
-return 1;
-}
+    DWORD level = PROTECTION_LEVEL_ANTIMALWARE_LIGHT; // or WINDOWS_LIGHT/LSA_LIGHT/WINTCB_LIGHT
+    if (!UpdateProcThreadAttribute(
+            si.lpAttributeList, 0,
+            PROC_THREAD_ATTRIBUTE_PROTECTION_LEVEL,
+            &level, sizeof(level), NULL, NULL)) {
+        return 1;
+    }
 
-DWORD flags = EXTENDED_STARTUPINFO_PRESENT;
-if (!CreateProcessW(L"C\\Windows\\System32\\notepad.exe", NULL, NULL, NULL, FALSE,
-flags, NULL, NULL, &si.StartupInfo, &pi)) {
-// If the image isn't signed appropriately for the requested level,
-// CreateProcess will fail with ERROR_INVALID_IMAGE_HASH (577).
-return 1;
-}
+    DWORD flags = EXTENDED_STARTUPINFO_PRESENT;
+    if (!CreateProcessW(L"C\\Windows\\System32\\notepad.exe", NULL, NULL, NULL, FALSE,
+                        flags, NULL, NULL, &si.StartupInfo, &pi)) {
+        // If the image isn't signed appropriately for the requested level,
+        // CreateProcess will fail with ERROR_INVALID_IMAGE_HASH (577).
+        return 1;
+    }
 
-// cleanup
-DeleteProcThreadAttributeList(si.lpAttributeList);
-HeapFree(GetProcessHeap(), 0, si.lpAttributeList);
-CloseHandle(pi.hThread);
-CloseHandle(pi.hProcess);
-return 0;
+    // cleanup
+    DeleteProcThreadAttributeList(si.lpAttributeList);
+    HeapFree(GetProcessHeap(), 0, si.lpAttributeList);
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    return 0;
 }
 ```
 Napomene i ograničenja:
