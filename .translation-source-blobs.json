@@ -44,6 +44,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/README.md": "b5619c53063a7d3e44549286b0d5f7bacb4b480e",
     "src/linux-hardening/containers-namespaces/container-security/protections/apparmor.md": "7a1de02457b7573331fc005464a692bebc735a2f",
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/README.md": "e0573232a5a4cc56719e66c15be90210ce2ab442",
+    "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/cgroup-namespace.md": "1e856d6dad41928db692869da128d087f32dffb4",
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/ipc-namespace.md": "cc45fb08dbf63c6b594bfe58e961a46795f13f79",
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/time-namespace.md": "07f0fc17d8af142b1f967eba1a54de2b0641c280",
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/user-namespace.md": "8565cb1ca55a2bf1dc11f8d58fb7811a540f8686",

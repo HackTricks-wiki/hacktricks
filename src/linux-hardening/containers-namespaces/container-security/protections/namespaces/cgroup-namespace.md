@@ -4,7 +4,7 @@
 
 ## Przegląd
 
-Namespace cgroup nie zastępuje cgroups i sam nie egzekwuje limitów zasobów. Zamiast tego zmienia sposób, w jaki hierarchia cgroup jest widoczna dla procesu. Innymi słowy, wirtualizuje widoczne informacje o ścieżkach cgroup, dzięki czemu workload widzi widok ograniczony do kontenera, a nie pełną hierarchię hosta.
+Namespace cgroup nie zastępuje cgroups i sam nie egzekwuje limitów zasobów. Zamiast tego zmienia **sposób, w jaki hierarchia cgroup jest widoczna** dla procesu. Innymi słowy, wirtualizuje widoczne informacje o ścieżkach cgroup, dzięki czemu workload widzi widok ograniczony do kontenera, a nie pełną hierarchię hosta.
 
 Jest to przede wszystkim funkcja zapewniająca widoczność i redukcję informacji. Pomaga sprawić, że środowisko wygląda na samowystarczalne, oraz ujawnia mniej informacji o układzie cgroup hosta. Może się to wydawać niewielką korzyścią, ale nadal ma znaczenie, ponieważ zbędna widoczność struktury hosta może ułatwiać rekonesans i upraszczać zależne od środowiska łańcuchy exploitów.
 
