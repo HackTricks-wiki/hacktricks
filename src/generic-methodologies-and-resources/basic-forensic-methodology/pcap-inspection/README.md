@@ -43,7 +43,7 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 791C25CE
 sudo apt-get update
 sudo apt-get install xplico
 ```
-Pokreni
+**Pokreni**
 ```
 /etc/init.d/apache2 restart
 /etc/init.d/xplico start
