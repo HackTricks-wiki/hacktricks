@@ -9,7 +9,7 @@ LDAP relay/MITM 攻撃では、認証をドメインコントローラーに転�
 - **LDAP channel binding (CBT)** は、該当する認証を LDAPS で使用される TLS サーバー証明書／チャネルに結び付け、異なるチャネル間での relay を困難にします。
 - **LDAP signing** は、SASL LDAP bind に整合性保護を要求します。機密性は追加されないため、LDAP の内容も暗号化する必要がある場合は TLS を使用してください。<sup>[[2]](#references)</sup>
 
-**簡易的な状態確認**: `netexec ldap <dc> -u user -p pass` などのツールで、観測された signing と channel-binding のポリシーを確認できます。(signing:None) と (channel binding:Never) は制御が未設定であることを示します。ただし、relay が成功するかどうかは、取得した認証の種類、EPA の動作、アカウント権限、ターゲットプロトコル、relay 対策にも依存します。relay された principal に必要な権限がある場合、KrbRelayUp などのツールで `msDS-AllowedToActOnBehalfOfOtherIdentity` に書き込み、resource-based constrained delegation (RBCD) を構成し、その委任経路を使って特権 principal を impersonate できます。<sup>[[4]](#references)</sup>
+**簡易的な状態確認**: `netexec ldap <dc> -u user -p pass` などのツールで、観測された signing と channel-binding のポリシーを確認できます。`(signing:None)` と `(channel binding:Never)` は制御が未設定であることを示します。ただし、relay が成功するかどうかは、取得した認証の種類、EPA の動作、アカウント権限、ターゲットプロトコル、relay 対策にも依存します。relay された principal に必要な権限がある場合、KrbRelayUp などのツールで `msDS-AllowedToActOnBehalfOfOtherIdentity` に書き込み、resource-based constrained delegation (RBCD) を構成し、その委任経路を使って特権 principal を impersonate できます。<sup>[[4]](#references)</sup>
 
 **Server 2025 DC** では新しい GPO (**LDAP server signing requirements Enforcement**) が導入され、**Not Configured** のままにすると、デフォルトで **Require Signing** が適用されます。適用を回避するには、このポリシーを明示的に **Disabled** に設定する必要があります。<sup>[[1]](#references)</sup>
 
