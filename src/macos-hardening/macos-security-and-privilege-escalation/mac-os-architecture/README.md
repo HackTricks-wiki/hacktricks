@@ -1,126 +1,121 @@
-# Kernel y extensiones del sistema de macOS
+# <span class="translation-source-anchor" id="macos-kernel--system-extensions"></span>Kernel y extensiones del sistema de macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Kernel XNU
+## <span class="translation-source-anchor" id="xnu-kernel"></span>Kernel XNU
 
-El **núcleo de macOS es XNU**, siglas de "X is Not Unix". Este kernel está compuesto fundamentalmente por el **microkernel Mach** (que se tratará más adelante) **y** elementos de Berkeley Software Distribution (**BSD**). XNU también proporciona una plataforma para **controladores del kernel mediante un sistema llamado I/O Kit**. El kernel XNU forma parte del proyecto de código abierto Darwin, lo que significa que **su código fuente está disponible libremente**.
+El **núcleo de macOS es XNU**, siglas de «X is Not Unix». Es un kernel híbrido que combina Mach, componentes de BSD y el framework de controladores I/O Kit, escrito en C++. Apple publica el árbol de código fuente de XNU, incluidos los subsistemas `osfmk`, `bsd` e `iokit`. <sup>[[1]](#references)</sup><sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
 
-Desde la perspectiva de un investigador de seguridad o un desarrollador de Unix, **macOS** puede parecer bastante **similar** a un sistema **FreeBSD** con una GUI elegante y numerosas aplicaciones personalizadas. La mayoría de las aplicaciones desarrolladas para BSD se compilan y ejecutan en macOS sin necesidad de modificaciones, ya que todas las herramientas de línea de comandos conocidas por los usuarios de Unix están presentes en macOS. Sin embargo, dado que el kernel XNU incorpora Mach, existen algunas diferencias importantes entre un sistema tradicional tipo Unix y macOS, y estas diferencias pueden causar posibles problemas o proporcionar ventajas únicas.
+Desde la perspectiva de un investigador de seguridad o un desarrollador de Unix, **macOS** puede parecer bastante **similar** a un sistema **FreeBSD** con una interfaz gráfica elegante y numerosas aplicaciones propias. La mayoría de las aplicaciones desarrolladas para BSD se compilan y ejecutan en macOS sin modificaciones, ya que macOS incluye las herramientas de línea de comandos habituales de Unix. Sin embargo, como el kernel XNU incorpora Mach, hay diferencias importantes entre macOS y un sistema tradicional de tipo Unix. Estas diferencias pueden plantear problemas o aportar ventajas particulares.
 
-Versión de código abierto de XNU: [https://opensource.apple.com/source/xnu/](https://opensource.apple.com/source/xnu/)
+Las versiones de código abierto de XNU están disponibles en el repositorio oficial de Apple. <sup>[[1]](#references)</sup>
 
 ### Mach
 
-Mach es un **microkernel** diseñado para ser **compatible con UNIX**. Uno de sus principios de diseño fundamentales era **minimizar** la cantidad de **código** que se ejecuta en el espacio del **kernel** y, en su lugar, permitir que muchas funciones habituales del kernel, como el sistema de archivos, las redes y la E/S, se **ejecuten como tareas a nivel de usuario**.
+Mach es un **microkernel** diseñado para ser **compatible con UNIX**. Uno de sus principios de diseño fundamentales era **minimizar** la cantidad de **código** que se ejecuta en el espacio del **kernel** y permitir que funciones habituales del kernel, como el sistema de archivos, las redes y la E/S, **se ejecutaran como tareas en el espacio de usuario**.
 
 En XNU, Mach es **responsable de muchas de las operaciones críticas de bajo nivel** que normalmente gestiona un kernel, como la planificación del procesador, la multitarea y la gestión de la memoria virtual.
 
 ### BSD
 
-El **kernel** XNU también **incorpora** una cantidad significativa de código derivado del proyecto **FreeBSD**. Este código **se ejecuta como parte del kernel junto con Mach**, en el mismo espacio de direcciones. Sin embargo, el código de FreeBSD dentro de XNU puede diferir sustancialmente del código original de FreeBSD, ya que fue necesario modificarlo para garantizar su compatibilidad con Mach. FreeBSD contribuye a muchas operaciones del kernel, entre ellas:
+El **kernel** XNU también **incorpora** una cantidad considerable de código derivado del proyecto **FreeBSD**. Este código **se ejecuta como parte del kernel junto con Mach**, en el mismo espacio de direcciones. Sin embargo, el código de FreeBSD incluido en XNU puede diferir considerablemente del original, ya que fue necesario adaptarlo para que funcionara con Mach. FreeBSD aporta varias funciones del kernel:
 
 - Gestión de procesos
 - Gestión de señales
 - Mecanismos básicos de seguridad, incluida la gestión de usuarios y grupos
 - Infraestructura de llamadas al sistema
 - Pila TCP/IP y sockets
-- Firewall y filtrado de paquetes
+- Cortafuegos y filtrado de paquetes
 
-Comprender la interacción entre BSD y Mach puede ser complejo debido a sus diferentes marcos conceptuales. Por ejemplo, BSD utiliza los procesos como su unidad fundamental de ejecución, mientras que Mach funciona basándose en threads. Esta discrepancia se reconcilia en XNU **asociando cada proceso de BSD con una tarea de Mach** que contiene exactamente un thread de Mach. Cuando se utiliza la llamada al sistema fork() de BSD, el código de BSD dentro del kernel emplea funciones de Mach para crear una tarea y una estructura de thread.
+La interacción entre BSD y Mach puede resultar difícil de entender porque ambos se basan en modelos distintos. Por ejemplo, BSD utiliza los procesos como unidad fundamental de ejecución, mientras que Mach opera con hilos. XNU concilia esta diferencia **asociando cada proceso de BSD con una tarea de Mach** que contiene exactamente un hilo de Mach. Cuando se invoca la llamada al sistema fork() de BSD, el código de BSD dentro del kernel utiliza funciones de Mach para crear una tarea y una estructura de hilo.
 
-Además, **Mach y BSD mantienen modelos de seguridad diferentes**: el modelo de seguridad de **Mach** se basa en **port rights**, mientras que el modelo de seguridad de BSD funciona basándose en la **propiedad de los procesos**. Las disparidades entre estos dos modelos han provocado ocasionalmente vulnerabilidades de escalada de privilegios local. Además de las llamadas al sistema habituales, también existen **Mach traps que permiten a los programas en el espacio de usuario interactuar con el kernel**. Estos elementos forman conjuntamente la arquitectura híbrida y multifacética del kernel de macOS.<sup>[[1]](#references)</sup>
+Además, **Mach y BSD mantienen modelos de seguridad diferentes**. El de Mach se basa en los derechos sobre puertos, mientras que el de BSD incluye las credenciales y la propiedad de los procesos. Las discrepancias en el límite entre estos modelos han dado lugar a oportunidades de escalada local de privilegios. El espacio de usuario interactúa con estas capas mediante traps de Mach y llamadas al sistema de BSD. Estos elementos conforman la arquitectura híbrida del kernel de macOS.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
 ### I/O Kit - Drivers
 
-I/O Kit es un **framework de controladores de dispositivos** de código abierto y orientado a objetos dentro del kernel XNU, que gestiona **controladores de dispositivos cargados dinámicamente**. Permite añadir código modular al kernel sobre la marcha y proporciona compatibilidad con diversos dispositivos.
+I/O Kit es el framework de código abierto y orientado a objetos que XNU utiliza para los controladores de dispositivos. Tradicionalmente, las extensiones del kernel lo usaban para cargar dinámicamente código modular en el kernel. Las versiones modernas de macOS trasladan cada vez más controladores compatibles a extensiones DriverKit en el espacio de usuario. I/O Kit también expone interfaces de cliente de usuario que permiten a los procesos comunicarse con los controladores. La página dedicada a I/O Kit describe su registro, su modelo de correspondencia, sus clientes de usuario y su superficie de ataque.<sup>[[1]](#references)</sup><sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 macos-iokit.md
 {{#endref}}
 
-### Coprocesadores en la arquitectura de macOS
+### <span class="translation-source-anchor" id="coprocessors-and-dedicated-security-hardware"></span><span class="translation-source-anchor" id="coprocesadores-en-la-arquitectura-de-macos"></span>Coprocesadores y hardware de seguridad dedicado
 
-Las plataformas de Apple dependen de varios coprocesadores para mantener el trabajo sensible a la latencia fuera de los cores principales y aislar las funciones críticas para la seguridad.
+Los Mac con Apple silicon o con chip T2 incluyen un **Secure Enclave** con su propia ROM de arranque y un motor AES. Este componente respalda la generación y el almacenamiento seguros de claves, el procesamiento biométrico y la jerarquía de claves que utilizan las funciones de protección de datos. Las plataformas de Apple también utilizan otros coprocesadores para descargar de los núcleos principales de la CPU las tareas sensibles a la latencia y aislar funciones críticas para la seguridad. Sus responsabilidades e interfaces varían según el modelo y la versión del sistema operativo. Los detalles de bajo nivel del firmware y de los buzones de comunicación dependen de la implementación y deben confirmarse en el dispositivo concreto. <sup>[[2]](#references)</sup>
 
-- **Secure Enclave Processor (SEP)**: Un core ARM dedicado con su propio microkernel y cadena de secure boot, que normalmente se ejecuta en **EL3/secure world**. La interacción se realiza mediante drivers de mailbox en macOS en EL1.
-- Superficie de ataque: actualizaciones del firmware del SEP y los daemons en el espacio de usuario (`seputil`, `securityd`) que actúan como proxy para las solicitudes.
-- Impacto de un compromiso: hacer leak de claves a largo plazo, evadir el control biométrico y vulnerar las protecciones de FileVault o Apple Pay.
-- **System Management Controller (SMC)**: Ejecuta firmware propietario en un microcontrolador fuera de los niveles de excepción ARM. macOS (EL1) accede a él mediante user clients de I/O Kit.
-- Superficie de ataque: mensajes de suministro de energía USB-C, interfaces de gestión de ventiladores y batería, y rutas de actualización del firmware.
-- Impacto de un compromiso: anular los límites térmicos, inyectar datos falsos de sensores, cortar la alimentación o implantar backdoors persistentes en NVRAM.
-- **T1/T2 Security Chips**: Ejecutan bridgeOS (derivado de watchOS), principalmente en EL1/EL3, en sus propios cores ARM. macOS se comunica mediante canales similares a PCIe/USB mediados por IOKit.
-- Superficie de ataque: rutas de DFU/restauración, endpoints de IPC expuestos por servicios como `tccd` y pipelines multimedia conectados al T2.
-- Impacto de un compromiso: desactivar secure boot, descifrar el contenido del SSD, secuestrar el control de la cámara o el micrófono, o emular entradas HID para lograr persistencia sigilosa.
-- **Display Coprocessor (DCP)**: Ejecuta firmware en EL1 dentro de un espacio de direcciones aislado protegido por DART (el IOMMU de Apple).
-- Superficie de ataque: interfaces `DCPAVService`, buffers de descriptores compartidos y análisis de imágenes de firmware.
-- Impacto de un compromiso: inyectar frames arbitrarios, espiar framebuffers o inutilizar el pipeline de pantalla para provocar un DoS.
-- **Apple Neural Engine (ANE)**: Ejecuta microcode en un cluster ML dedicado (sin niveles EL de ARM). macOS planifica el trabajo mediante `ANECompilerService` e IOKit.
-- Superficie de ataque: binarios de modelos compilados (`.ane`), APIs de Core ML que proporcionan kernels personalizados y cargadores de firmware.
-- Impacto de un compromiso: manipular o exfiltrar modelos ML, hacer leak de datos de audio o visión procesados, o sabotear la inferencia en el dispositivo.
-- **AGX GPU**: El firmware se ejecuta en cores GPU personalizados con un scheduler; EL0 envía comandos Metal que EL1 valida.
-- Superficie de ataque: compilador de shaders Metal, APIs de mapeo de buffers compartidos e interfaces ioctl de `com.apple.AGXFirmware`.
-- Impacto de un compromiso: obtener acceso DMA a la memoria del sistema, escapar del sandbox mediante los drivers de GPU o implantar firmware persistente.
-- **Apple Video Encoder (AVE)**: El firmware se ejecuta en el Media Engine dentro de un sandbox similar a EL1. macOS interactúa mediante VideoToolbox y `AppleAVE2`.
-- Superficie de ataque: bitstreams de códecs, conjuntos de parámetros, buffers proporcionados por el usuario y blobs de actualización del firmware.
-- Impacto de un compromiso: hacer leak de frames sin comprimir, evadir DRM u obtener ejecución de código con acceso a motores DMA.
-- **Image Signal Processor (ISP)**: Ejecuta firmware seguro en el cluster Media Engine; los drivers de cámara de macOS funcionan en EL1.
-- Superficie de ataque: HALs de cámara, descriptores de frames RAW, colas de configuración del ISP y actualizaciones del firmware.
-- Impacto de un compromiso: capturar en secreto las transmisiones RAW de la cámara, desactivar los indicadores de privacidad o inyectar imágenes falsificadas.
-- **AMX Matrix cores**: Funcionan como unidades coprocesadoras expuestas en EL0/EL1 mediante nuevas instrucciones.
-- Superficie de ataque: virtualización por parte del kernel del estado de AMX (`thread_set_state`, cambios de contexto) y generación de código en el espacio de usuario.
-- Impacto de un compromiso: hacer leak de los registros de tiles de otros procesos, fingerprinting de workloads o escalar privilegios mediante corrupción de memoria del kernel.
+En una revisión de seguridad, hay que tener en cuenta que la superficie de ataque de macOS va más allá de los procesos de usuario habituales y del kernel XNU. Los controladores, los analizadores de firmware, las interfaces de memoria compartida y los clientes de usuario de I/O Kit o DriverKit pueden mediar el acceso al hardware dedicado. Verifica el componente, la generación del hardware y el límite de confianza antes de sacar conclusiones sobre el impacto de una explotación.
 
-El macOS moderno trata estos coprocesadores como componentes de confianza dentro de la cadena de confianza. El firmware del SEP, SMC y T2 está firmado por Apple, y los protocolos de handshake (implementados a menudo mediante mailboxes o familias de I/O Kit) incluyen comprobaciones challenge-response para que solo el firmware autenticado pueda atender solicitudes.
+La siguiente lista reúne aspectos de bajo nivel que conviene revisar, teniendo en cuenta que su aplicación varía entre modelos de Mac. Apple documenta el Secure Enclave y su límite de seguridad de hardware. Asahi Linux y `m1n1` ofrecen referencias de ingeniería inversa sobre dispositivos Apple silicon y la comunicación con sus coprocesadores. <sup>[[2]](#references)</sup><sup>[[7]](#references)</sup><sup>[[8]](#references)</sup>
 
-### IPC - Comunicación entre procesos
+| Componente | Arquitectura y aspectos de la superficie de ataque que conviene verificar en el dispositivo | Posible impacto de un compromiso |
+| --- | --- | --- |
+| **Secure Enclave Processor (SEP)** | Procesador ARM dedicado con microkernel, ROM de arranque y cadena de arranque seguro propios. Suele describirse como un procesador que opera en un entorno seguro separado. El uso exacto de los niveles de excepción depende del SoC. Revisa las actualizaciones del firmware del SEP, los controladores que se comunican con sus buzones en macOS y los intermediarios en el espacio de usuario, como `seputil` y `securityd`. | Exposición de material criptográfico de larga duración, elusión de las políticas biométricas o debilitamiento de las protecciones de FileVault y Apple Pay. |
+| **System Management Controller (SMC)** | Firmware propietario en un controlador que se encuentra fuera del modelo habitual de niveles de excepción ARM del procesador de aplicaciones. macOS accede a sus servicios mediante controladores de plataforma y de I/O Kit. Revisa la entrada de alimentación por USB-C, la gestión de los ventiladores y la batería, las interfaces de los sensores y los mecanismos de actualización del firmware. | Anulación de límites térmicos, manipulación de la alimentación, datos de sensores falsos, denegación de servicio o persistencia en el firmware o la NVRAM. |
+| **Puente T1/T2** | Las descripciones de ingeniería inversa presentan el transporte como similar a PCIe o USB y mediado por controladores de I/O Kit. Revisa las rutas de DFU y restauración, la IPC relacionada con `tccd`, los canales multimedia que atraviesan el puente y los servicios de entrada. | Debilitamiento del arranque seguro, exposición de claves del SSD, abuso de los controles de acceso a la cámara o el micrófono, o emulación de entrada HID. |
+| **Display Coprocessor (DCP)** | Los análisis de ingeniería inversa describen un firmware de pantalla que se ejecuta en un entorno aislado, con búferes de descriptores compartidos, interfaces de servicio DCP y protección de la IOMMU DART. Localiza las interfaces relacionadas con `DCPAVService` y los analizadores de imágenes de firmware. Confirma el SoC antes de atribuirle un nivel de excepción concreto. | Inyección de fotogramas arbitrarios, exposición del búfer de pantalla o denegación de servicio en el procesamiento de imagen. |
+| **Apple Neural Engine (ANE)** | Clúster dedicado al aprendizaje automático que se distingue de un núcleo ARM de propósito general. macOS accede a él mediante Core ML, servicios de compilación como `ANECompilerService`, modelos `.ane` compilados, interfaces de I/O Kit y cargadores de firmware. | Exposición de modelos o datos de audio y vídeo procesados, manipulación de inferencias o escalada a través de un fallo en un analizador o controlador. |
+| **GPU AGX** | El firmware se ejecuta en núcleos de GPU personalizados y cuenta con su propio planificador. Las aplicaciones en EL0 envían comandos Metal y búferes compartidos mediante interfaces que el kernel valida, entre ellas componentes de controladores y firmware AGX como `com.apple.AGXFirmware`. | Exposición de memoria accesible mediante DMA, escape del sandbox a través de un controlador de GPU o compromiso persistente del firmware. |
+| **Apple Video Encoder y motores multimedia** | Las descripciones de ingeniería inversa sitúan el firmware multimedia en un entorno aislado similar a EL1. Los flujos de bits de los códecs, los conjuntos de parámetros, los búferes bajo control del usuario, VideoToolbox y familias de controladores como `AppleAVE2` son puntos de análisis relevantes. | Exposición de fotogramas sin comprimir, elusión de DRM o ejecución de código con acceso a motores DMA. |
+| **Image Signal Processor (ISP)** | El firmware seguro de procesamiento de la cámara está asociado al clúster del motor multimedia, mientras que los controladores de cámara de macOS se ejecutan en el procesador de aplicaciones. Entre los elementos que conviene revisar se encuentran las HAL de cámara, los descriptores de fotogramas sin procesar, las colas de configuración del ISP, las interfaces de I/O Kit y las actualizaciones del firmware. | Captura silenciosa de imágenes sin procesar, elusión de los indicadores de privacidad, imágenes falsas o compromiso del controlador o el firmware. |
+| **Unidades matriciales AMX** | Estas unidades de tipo coprocesador se exponen a través de instrucciones específicas de la arquitectura que pueden utilizar el código de usuario y el del kernel que se generen. Revisa la virtualización del estado AMX por parte del kernel, los cambios de contexto, `thread_set_state` y la generación de código en el espacio de usuario. | Filtración de registros matriciales entre procesos, identificación de cargas de trabajo o escalada a través de corrupción en la gestión del estado del kernel. |
+
+Estos coprocesadores forman parte de la cadena de confianza de la plataforma. Apple documenta procesos independientes de arranque seguro para el chip T2 y el Secure Enclave, la autorización de actualizaciones de software firmadas por Apple y la protección de la integridad del firmware de los coprocesadores. Algunos componentes estudiados mediante ingeniería inversa pueden usar además protocolos autenticados en los buzones o controladores. Comprueba cualquier intercambio de desafío y respuesta en el hardware y el firmware concretos, ya que su implementación puede variar. <sup>[[2]](#references)</sup><sup>[[10]](#references)</sup><sup>[[11]](#references)</sup>
+
+### <span class="translation-source-anchor" id="ipc---inter-process-communication"></span>IPC - Comunicación entre procesos
 
 {{#ref}}
 ../macos-proces-abuse/macos-ipc-inter-process-communication/
 {{#endref}}
 
-## Kernel Extensions de macOS
+## <span class="translation-source-anchor" id="macos-kernel-extensions"></span>Kernel Extensions de macOS
 
-macOS es **muy restrictivo a la hora de cargar Kernel Extensions** (.kext) debido a los elevados privilegios con los que se ejecuta ese código. De hecho, de forma predeterminada es prácticamente imposible (a menos que se encuentre un bypass).
+macOS **restringe mucho la carga de extensiones del kernel** (.kext) debido a los privilegios elevados con los que se ejecutaría el código. Con la configuración predeterminada, es prácticamente imposible sin eludir esas restricciones.
 
-En la siguiente página también puedes ver cómo recuperar el `.kext` que macOS carga dentro de su **kernelcache**:
+En la siguiente página también se explica cómo recuperar las extensiones `.kext` que macOS carga dentro de su **caché del kernel**:
 
 {{#ref}}
 macos-kernel-extensions.md
 {{#endref}}
 
-### System Extensions de macOS
+### <span class="translation-source-anchor" id="macos-system-extensions"></span>System Extensions de macOS
 
-En lugar de utilizar Kernel Extensions, macOS creó las System Extensions, que ofrecen APIs a nivel de usuario para interactuar con el kernel. De esta forma, los desarrolladores pueden evitar utilizar kernel extensions.
+macOS ofrece extensiones del sistema y DriverKit para que muchos componentes de seguridad, red y controladores se ejecuten en el espacio de usuario en vez de hacerlo en el kernel. Apple recomienda estos mecanismos siempre que cubran la funcionalidad necesaria. <sup>[[3]](#references)</sup>
 
 {{#ref}}
 macos-system-extensions.md
 {{#endref}}
 
 
-### Cryptexes y RSR (Rapid Security Response)
+### <span class="translation-source-anchor" id="cryptexes-and-rapid-security-responses"></span><span class="translation-source-anchor" id="rapid-security-response-rsr"></span>Cryptexes y RSR (Rapid Security Response)
 
-- **Cryptex** significa **CRYPTographically-sealed EXtension**. Es una imagen de disco sellada (contenedor) que Apple utiliza para alojar partes del sistema operativo (frameworks, shared libraries, apps) que tienen más probabilidades de cambiar entre actualizaciones principales del sistema operativo.
-- En macOS e iOS, los componentes colocados dentro de cryptexes pueden ser **parcheados o reemplazados** mediante RSR sin volver a sellar todo el volumen del sistema.
-- Los cryptexes residen en el volumen **Preboot**, junto al firmware de arranque, y se integran en el sistema de archivos del sistema operativo durante el runtime.
-- La carga del contenido de un cryptex implica una validación: el sistema comprueba los sellos de los archivos, los manifests y los hashes raíz, y después monta o “integra” el contenido del cryptex para que, durante el runtime, las apps utilicen las versiones del cryptex cuando estén presentes.
-- En los logs de arranque, la carga de cryptex ocurre después de la inicialización del kernel, pero antes de que todos los servicios del sistema estén activos.
+Un **cryptex** (extensión con sellado criptográfico) es una imagen de disco sellada que permite a Apple distribuir y montar determinados componentes del sistema operativo por separado del volumen sellado del sistema. Las Rapid Security Responses utilizaban este mecanismo para distribuir correcciones importantes entre actualizaciones completas en las versiones compatibles. La disposición exacta del cryptex, su integración con el arranque y la disponibilidad de las respuestas dependen de la versión. Verifícalas en el sistema correspondiente antes de asumir que coincide con una implementación histórica. <sup>[[4]](#references)</sup><sup>[[9]](#references)</sup>
 
+Estos son algunos detalles de implementación documentados en los sistemas operativos de Apple compatibles con RSR:
 
-#### Rapid Security Response (RSR)
-
-- **RSR** es el mecanismo de Apple para distribuir **security patches entre actualizaciones normales del sistema operativo**. Se dirige al contenido de los cryptexes para actualizar partes vulnerables (por ejemplo, libraries y frameworks) sin modificar el volumen central del sistema.
-- Al aplicar una actualización RSR, el dispositivo solicita al servidor de firma de Apple un **manifest Cryptex1 Image4**. Este manifest está vinculado criptográficamente al dispositivo y al nuevo contenido del cryptex.
-- El AP boot ticket existente del sistema base **no se modifica** mediante RSR. El parche funciona de forma aditiva sobre el sistema operativo base sellado.
-- En macOS, ciertos componentes parcheados (por ejemplo, Safari) se activan en cuanto se vuelve a abrir la app; no siempre es necesario reiniciar completamente el sistema.
-- Las RSR son **removibles**: cada una incluye un parche y un “antiparche” que puede volver a la versión del sistema operativo base. Al eliminarla, el contenido del cryptex se revierte.
-- Las actualizaciones RSR suelen ser mucho más pequeñas que las actualizaciones completas del sistema operativo y requieren un nivel de batería inferior para instalarse.
+- Los frameworks, las bibliotecas compartidas y las aplicaciones que podían recibir una Rapid Security Response se trasladaron a imágenes de disco optimizadas y selladas criptográficamente en el volumen Preboot.
+- Una RSR puede aplicar un parche a la imagen que respalda el cryptex sin volver a sellar todo el volumen del sistema.
+- El contenido del cryptex se inicializa después del kernel. Los sellos del sistema de archivos, las mediciones y las cachés de confianza se representan en un ticket Image4 independiente.
+- En tiempo de ejecución, el contenido validado del cryptex se monta o se incorpora al espacio de nombres del sistema operativo para que las aplicaciones encuentren las versiones que incluye. Las descripciones técnicas del arranque también documentan la validación del manifiesto y del hash raíz antes de que todos los servicios del sistema estén disponibles.
+- Durante la instalación de una RSR, el dispositivo solicita al servicio de firma de Apple un manifiesto Image4 de Cryptex1 vinculado al dispositivo. El ticket de arranque existente del procesador de aplicaciones se conserva.
+- En macOS, algunos componentes actualizados, como los de Safari, pueden activarse tras volver a abrir la aplicación, sin reiniciar por completo el equipo.
+- Apple puede retirar una respuesta problemática. Un usuario también puede quitar una RSR y volver a aplicarla más adelante en un sistema compatible.
+- Las descripciones técnicas de las primeras versiones de RSR llaman **antipatch** al componente de reversión, que restaura el contenido del cryptex a la versión base del sistema operativo.
+- Las descargas de RSR suelen ser más pequeñas que las actualizaciones completas del sistema operativo. Históricamente, sus requisitos de instalación eran menos restrictivos, por ejemplo, en cuanto a la carga mínima de la batería. Estos requisitos pueden cambiar.
 
 
-## Referencias
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
-- [1] [The Mac Hacker's Handbook](https://www.amazon.com/-/es/Charlie-Miller-ebook-dp-B004U7MUMU/dp/B004U7MUMU/ref=mt_other?_encoding=UTF8&me=&qid=)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis](https://taomm.org/vol1/analysis.html)
+- [1] [Apple Open Source - XNU](https://github.com/apple-oss-distributions/xnu)
+- [2] [Seguridad de las plataformas Apple - Descripción general de la seguridad del hardware](https://support.apple.com/guide/security/hardware-security-overview-secf020d1074/web)
+- [3] [Apple Developer - Extensiones del sistema](https://developer.apple.com/documentation/systemextensions)
+- [4] [Soporte de Apple - Rapid Security Responses](https://support.apple.com/en-us/102657)
+- [5] [The Mac Hacker's Handbook](https://www.amazon.com/-/es/Charlie-Miller-ebook-dp-B004U7MUMU/dp/B004U7MUMU/)
+- [6] [The Art of Mac Malware, Vol. 1 - Analysis](https://taomm.org/)
+- [7] [Asahi Linux - Documentación de la plataforma Apple silicon](https://asahilinux.org/docs/)
+- [8] [Asahi Linux - Herramientas de experimentación con `m1n1` para Apple silicon](https://github.com/AsahiLinux/m1n1)
+- [9] [Seguridad de las plataformas Apple - Rapid Security Responses en los sistemas operativos de Apple](https://support.apple.com/guide/security/sec87fc038c2/web)
+- [10] [Seguridad de las plataformas Apple - Actualizaciones de software seguras](https://support.apple.com/guide/security/secure-software-updates-secf683e0b36/web)
+- [11] [Seguridad de las plataformas Apple - Integridad del sistema operativo](https://support.apple.com/guide/security/sec8b776536b/web)
 
 {{#include ../../../banners/hacktricks-training.md}}
