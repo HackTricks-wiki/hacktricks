@@ -23,7 +23,7 @@ Wenn du auf _**Analyze** --> **Expert Information**_ klickst, erhältst du einen
 
 **Resolved Addresses**
 
-Unter _**Statistics --> Resolved Addresses**_ findest du verschiedene von Wireshark „aufgelöste“ **Informationen**, zum Beispiel Port/Transportprotokoll, MAC-Adresse zum Hersteller usw. Es ist interessant zu wissen, woran die Kommunikation beteiligt ist.
+Unter _**Statistics --> Resolved Addresses**_ findest du verschiedene von Wireshark „**aufgelöste**“ **Informationen**, zum Beispiel Port/Transportprotokoll, MAC-Adresse zum Hersteller usw. Es ist interessant zu wissen, woran die Kommunikation beteiligt ist.
 
 ![Tutorials - Analysierte Informationen: Unter Statistics -- Resolved Addresses findest du verschiedene von Wireshark „aufgelöste“ Informationen, zum Beispiel Port/Transportprotokoll, MAC-Adresse zum...](<../../../images/image (893).png>)
 
