@@ -17,29 +17,29 @@ Code Signature'ın magic header değeri **`0xFADE0CC0`** (embedded code signatur
 Bu bilgileri [buradaki source code](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/osfmk/kern/cs_blobs.h#L276) içinde bulmak mümkündür:<sup>[[1]](#references)</sup>
 ```c
 /*
-* Structure of an embedded-signature SuperBlob
-*/
+ * Structure of an embedded-signature SuperBlob
+ */
 
 typedef struct __BlobIndex {
-uint32_t type;                                  /* type of entry */
-uint32_t offset;                                /* offset of entry */
+	uint32_t type;                                  /* type of entry */
+	uint32_t offset;                                /* offset of entry */
 } CS_BlobIndex
 __attribute__ ((aligned(1)));
 
 typedef struct __SC_SuperBlob {
-uint32_t magic;                                 /* magic number */
-uint32_t length;                                /* total length of SuperBlob */
-uint32_t count;                                 /* number of index entries following */
-CS_BlobIndex index[];                   /* (count) entries */
-/* followed by Blobs in no particular order as indicated by offsets in index */
+	uint32_t magic;                                 /* magic number */
+	uint32_t length;                                /* total length of SuperBlob */
+	uint32_t count;                                 /* number of index entries following */
+	CS_BlobIndex index[];                   /* (count) entries */
+	/* followed by Blobs in no particular order as indicated by offsets in index */
 } CS_SuperBlob
 __attribute__ ((aligned(1)));
 
 #define KERNEL_HAVE_CS_GENERICBLOB 1
 typedef struct __SC_GenericBlob {
-uint32_t magic;                                 /* magic number */
-uint32_t length;                                /* total length of blob */
-char data[];
+	uint32_t magic;                                 /* magic number */
+	uint32_t length;                                /* total length of blob */
+	char data[];
 } CS_GenericBlob
 __attribute__ ((aligned(1)));
 ```
@@ -53,56 +53,56 @@ Ayrıca imzaların binary'lerden ayrıştırılıp `/var/db/DetachedSignatures` 
 [Code Directory Blob tanımını kod içerisinde bulmak](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/osfmk/kern/cs_blobs.h#L104) mümkündür:<sup>[[1]](#references)</sup>
 ```c
 typedef struct __CodeDirectory {
-uint32_t magic;                                 /* magic number (CSMAGIC_CODEDIRECTORY) */
-uint32_t length;                                /* total length of CodeDirectory blob */
-uint32_t version;                               /* compatibility version */
-uint32_t flags;                                 /* setup and mode flags */
-uint32_t hashOffset;                    /* offset of hash slot element at index zero */
-uint32_t identOffset;                   /* offset of identifier string */
-uint32_t nSpecialSlots;                 /* number of special hash slots */
-uint32_t nCodeSlots;                    /* number of ordinary (code) hash slots */
-uint32_t codeLimit;                             /* limit to main image signature range */
-uint8_t hashSize;                               /* size of each hash in bytes */
-uint8_t hashType;                               /* type of hash (cdHashType* constants) */
-uint8_t platform;                               /* platform identifier; zero if not platform binary */
-uint8_t pageSize;                               /* log2(page size in bytes); 0 => infinite */
-uint32_t spare2;                                /* unused (must be zero) */
+	uint32_t magic;                                 /* magic number (CSMAGIC_CODEDIRECTORY) */
+	uint32_t length;                                /* total length of CodeDirectory blob */
+	uint32_t version;                               /* compatibility version */
+	uint32_t flags;                                 /* setup and mode flags */
+	uint32_t hashOffset;                    /* offset of hash slot element at index zero */
+	uint32_t identOffset;                   /* offset of identifier string */
+	uint32_t nSpecialSlots;                 /* number of special hash slots */
+	uint32_t nCodeSlots;                    /* number of ordinary (code) hash slots */
+	uint32_t codeLimit;                             /* limit to main image signature range */
+	uint8_t hashSize;                               /* size of each hash in bytes */
+	uint8_t hashType;                               /* type of hash (cdHashType* constants) */
+	uint8_t platform;                               /* platform identifier; zero if not platform binary */
+	uint8_t pageSize;                               /* log2(page size in bytes); 0 => infinite */
+	uint32_t spare2;                                /* unused (must be zero) */
 
-char end_earliest[0];
+	char end_earliest[0];
 
-/* Version 0x20100 */
-uint32_t scatterOffset;                 /* offset of optional scatter vector */
-char end_withScatter[0];
+	/* Version 0x20100 */
+	uint32_t scatterOffset;                 /* offset of optional scatter vector */
+	char end_withScatter[0];
 
-/* Version 0x20200 */
-uint32_t teamOffset;                    /* offset of optional team identifier */
-char end_withTeam[0];
+	/* Version 0x20200 */
+	uint32_t teamOffset;                    /* offset of optional team identifier */
+	char end_withTeam[0];
 
-/* Version 0x20300 */
-uint32_t spare3;                                /* unused (must be zero) */
-uint64_t codeLimit64;                   /* limit to main image signature range, 64 bits */
-char end_withCodeLimit64[0];
+	/* Version 0x20300 */
+	uint32_t spare3;                                /* unused (must be zero) */
+	uint64_t codeLimit64;                   /* limit to main image signature range, 64 bits */
+	char end_withCodeLimit64[0];
 
-/* Version 0x20400 */
-uint64_t execSegBase;                   /* offset of executable segment */
-uint64_t execSegLimit;                  /* limit of executable segment */
-uint64_t execSegFlags;                  /* executable segment flags */
-char end_withExecSeg[0];
+	/* Version 0x20400 */
+	uint64_t execSegBase;                   /* offset of executable segment */
+	uint64_t execSegLimit;                  /* limit of executable segment */
+	uint64_t execSegFlags;                  /* executable segment flags */
+	char end_withExecSeg[0];
 
-/* Version 0x20500 */
-uint32_t runtime;
-uint32_t preEncryptOffset;
-char end_withPreEncryptOffset[0];
+	/* Version 0x20500 */
+	uint32_t runtime;
+	uint32_t preEncryptOffset;
+	char end_withPreEncryptOffset[0];
 
-/* Version 0x20600 */
-uint8_t linkageHashType;
-uint8_t linkageApplicationType;
-uint16_t linkageApplicationSubType;
-uint32_t linkageOffset;
-uint32_t linkageSize;
-char end_withLinkage[0];
+	/* Version 0x20600 */
+	uint8_t linkageHashType;
+	uint8_t linkageApplicationType;
+	uint16_t linkageApplicationSubType;
+	uint32_t linkageOffset;
+	uint32_t linkageSize;
+	char end_withLinkage[0];
 
-/* followed by dynamic content as located by offset fields above */
+	/* followed by dynamic content as located by offset fields above */
 } CS_CodeDirectory
 __attribute__ ((aligned(1)));
 ```
@@ -127,47 +127,47 @@ Executable Segment base=0
 Executable Segment limit=32768
 Executable Segment flags=0x1
 Page size=4096
--7=a542b4dcbc134fbd950c230ed9ddb99a343262a2df8e0c847caee2b6d3b41cc8
--6=0000000000000000000000000000000000000000000000000000000000000000
--5=2bb2de519f43b8e116c7eeea8adc6811a276fb134c55c9c2e9dcbd3047f80c7d
--4=0000000000000000000000000000000000000000000000000000000000000000
--3=0000000000000000000000000000000000000000000000000000000000000000
--2=4ca453dc8908dc7f6e637d6159c8761124ae56d080a4a550ad050c27ead273b3
--1=0000000000000000000000000000000000000000000000000000000000000000
-0=a5e6478f89812c0c09f123524cad560a9bf758d16014b586089ddc93f004e39c
-1=ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7
-2=93d476eeace15a5ad14c0fb56169fd080a04b99582b4c7a01e1afcbc58688f
+    -7=a542b4dcbc134fbd950c230ed9ddb99a343262a2df8e0c847caee2b6d3b41cc8
+    -6=0000000000000000000000000000000000000000000000000000000000000000
+    -5=2bb2de519f43b8e116c7eeea8adc6811a276fb134c55c9c2e9dcbd3047f80c7d
+    -4=0000000000000000000000000000000000000000000000000000000000000000
+    -3=0000000000000000000000000000000000000000000000000000000000000000
+    -2=4ca453dc8908dc7f6e637d6159c8761124ae56d080a4a550ad050c27ead273b3
+    -1=0000000000000000000000000000000000000000000000000000000000000000
+     0=a5e6478f89812c0c09f123524cad560a9bf758d16014b586089ddc93f004e39c
+     1=ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7
+     2=93d476eeace15a5ad14c0fb56169fd080a04b99582b4c7a01e1afcbc58688f
 [...]
 
 # get them with disarm
 disarm -vv --sig /bin/ps # Get all the hashes of the binary
 An embedded signature of 5824 bytes, with 5 blobs:
 Code Directory (869 bytes)
-Version:     20400
-Flags:       none
-Platform Binary
-CodeLimit:   0x10f80
-Identifier:  com.apple.ps (@0x58)
-Executable Segment: Base 0x0 Limit: 0x00008000 Flags: 0x00000001
-CDHash:	     ba668da43c001d101f02ffd9c915b8d4b88e3a7ad5333acd58499189a22a16a2 (computed)
-# of hashes: 17 code (4K pages) + 7 special
-Hashes @325 size: 32 Type: SHA-256
-Special Slot   7 Entitlements ASN1/DER:	a542b4dcbc134fbd950c230ed9ddb99a343262a2df8e0c847caee2b6d3b41cc8 (OK)
-Special Slot   6 DMG:	Not Bound
-Special Slot   5 Entitlements blob:	2bb2de519f43b8e116c7eeea8adc6811a276fb134c55c9c2e9dcbd3047f80c7d (OK)
-Special Slot   4 Application Specific:	Not Bound
-Special Slot   3 Resource Directory:	Not Bound
-Special Slot   2 Requirements blob:	4ca453dc8908dc7f6e637d6159c8761124ae56d080a4a550ad050c27ead273b3 (OK)
-Special Slot   1 Bound Info.plist:	Not Bound
-Slot   0 (File page @0x0000):	68eb381817e783faf97d5bf64ca066e6f3867a1ef16c145b32ad282cd550cabd (OK)
-Slot   1 (File page @0x1000):	4c0714307c8ffbabe003573bc45d5a5690256ecc52c39250cae211f3ecafd507 (OK)
-Slot   2 (File page @0x2000):	6e291b8260de343ef8fb984b88eac08d55f473870f5a612c71f7538a9c846beb (OK)
-Slot   3 (File page @0x3000):	7a735f6a34a3544ca716cf2ab7ddf0dbd499aba1c279268de7c86626f4d320d9 (OK)
-Slot   4 (File page @0x4000):	d01f0d2ddca0b0dc07269349add7320fbc277a7ad629c00f25fe59b926d9ca5f (OK)
-Slot   5 (File page @0x5000):	7f282101b9601946b573303e3a6adbbc855768a15784d1c25e217b4fdea4da7e (OK)
-Slot   6 (File page @0x6000):	NULL PAGE HASH (OK)
-Slot   7 (File page @0x7000):	NULL PAGE HASH (OK)
-Slot   8 (File page @0x8000):	b90a5987d6daa560ef3013c3626d23133e1dfad33499ae27ba1bd7c40b321347 (OK)
+		Version:     20400
+		Flags:       none
+		Platform Binary
+		CodeLimit:   0x10f80
+		Identifier:  com.apple.ps (@0x58)
+		Executable Segment: Base 0x0 Limit: 0x00008000 Flags: 0x00000001 
+		CDHash:	     ba668da43c001d101f02ffd9c915b8d4b88e3a7ad5333acd58499189a22a16a2 (computed)
+		# of hashes: 17 code (4K pages) + 7 special
+		Hashes @325 size: 32 Type: SHA-256
+		Special Slot   7 Entitlements ASN1/DER:	a542b4dcbc134fbd950c230ed9ddb99a343262a2df8e0c847caee2b6d3b41cc8 (OK)
+		Special Slot   6 DMG:	Not Bound
+		Special Slot   5 Entitlements blob:	2bb2de519f43b8e116c7eeea8adc6811a276fb134c55c9c2e9dcbd3047f80c7d (OK)
+		Special Slot   4 Application Specific:	Not Bound
+		Special Slot   3 Resource Directory:	Not Bound
+		Special Slot   2 Requirements blob:	4ca453dc8908dc7f6e637d6159c8761124ae56d080a4a550ad050c27ead273b3 (OK)
+		Special Slot   1 Bound Info.plist:	Not Bound
+			Slot   0 (File page @0x0000):	68eb381817e783faf97d5bf64ca066e6f3867a1ef16c145b32ad282cd550cabd (OK)
+			Slot   1 (File page @0x1000):	4c0714307c8ffbabe003573bc45d5a5690256ecc52c39250cae211f3ecafd507 (OK)
+			Slot   2 (File page @0x2000):	6e291b8260de343ef8fb984b88eac08d55f473870f5a612c71f7538a9c846beb (OK)
+			Slot   3 (File page @0x3000):	7a735f6a34a3544ca716cf2ab7ddf0dbd499aba1c279268de7c86626f4d320d9 (OK)
+			Slot   4 (File page @0x4000):	d01f0d2ddca0b0dc07269349add7320fbc277a7ad629c00f25fe59b926d9ca5f (OK)
+			Slot   5 (File page @0x5000):	7f282101b9601946b573303e3a6adbbc855768a15784d1c25e217b4fdea4da7e (OK)
+			Slot   6 (File page @0x6000):	NULL PAGE HASH (OK)
+			Slot   7 (File page @0x7000):	NULL PAGE HASH (OK)
+			Slot   8 (File page @0x8000):	b90a5987d6daa560ef3013c3626d23133e1dfad33499ae27ba1bd7c40b321347 (OK)
 [...]
 
 # Calculate the hashes of each page manually
@@ -176,7 +176,7 @@ SIZE=`stat -f "%Z" $BINARY`
 PAGESIZE=4096 # From the previous output
 PAGES=`expr $SIZE / $PAGESIZE`
 for i in `seq 0 $PAGES`; do
-dd if=$BINARY of=/tmp/`basename $BINARY`.page.$i bs=$PAGESIZE skip=$i count=1
+    dd if=$BINARY of=/tmp/`basename $BINARY`.page.$i bs=$PAGESIZE skip=$i count=1
 done
 openssl sha256 /tmp/*.page.*
 
@@ -229,7 +229,7 @@ User space, XNU tarafından tanımlanan `csops` ve `csops_audittoken` operation'
 #define CS_LINKER_SIGNED            0x00020000  /* Automatically signed by the linker */
 
 #define CS_ALLOWED_MACHO            (CS_ADHOC | CS_HARD | CS_KILL | CS_CHECK_EXPIRATION | \
-CS_RESTRICT | CS_ENFORCEMENT | CS_REQUIRE_LV | CS_RUNTIME | CS_LINKER_SIGNED)
+	                             CS_RESTRICT | CS_ENFORCEMENT | CS_REQUIRE_LV | CS_RUNTIME | CS_LINKER_SIGNED)
 
 #define CS_EXEC_SET_HARD            0x00100000  /* set CS_HARD on any exec'ed process */
 #define CS_EXEC_SET_KILL            0x00200000  /* set CS_KILL on any exec'ed process */
@@ -249,7 +249,7 @@ CS_RESTRICT | CS_ENFORCEMENT | CS_REQUIRE_LV | CS_RUNTIME | CS_LINKER_SIGNED)
 
 #define CS_ENTITLEMENT_FLAGS        (CS_GET_TASK_ALLOW | CS_INSTALLER | CS_DATAVAULT_CONTROLLER | CS_NVRAM_UNRESTRICTED)
 ```
-`[**exec_mach_imgact**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_exec.c#L1420)` işlevinin, yürütmeyi başlatırken `CS_EXEC_*` flag'lerini dinamik olarak ekleyebileceğini unutmayın.
+[**exec_mach_imgact**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_exec.c#L1420) işlevinin, yürütmeyi başlatırken `CS_EXEC_*` flag'lerini dinamik olarak ekleyebileceğini unutmayın.
 
 ## Code Signature Requirements
 
@@ -338,59 +338,59 @@ Bu bilgilere erişmek ve `Security.framework` içindeki bazı API'lerle gereksin
 > Bazı security önlemlerinin binary'nin platform binary olmasına bağlı olduğunu unutmayın; bu nedenle privilege escalation yöntemlerinden biri **binary'yi platform binary yapmaktır** (örneğin, bunu yapmaya izin veren bir sertifika ile yeniden sign ederek).
 ```c
 struct cs_blob {
-struct cs_blob  *csb_next;
-vnode_t         csb_vnode;
-void            *csb_ro_addr;
-__xnu_struct_group(cs_cpu_info, csb_cpu_info, {
-cpu_type_t      csb_cpu_type;
-cpu_subtype_t   csb_cpu_subtype;
-});
-__xnu_struct_group(cs_signer_info, csb_signer_info, {
-unsigned int    csb_flags;
-unsigned int    csb_signer_type;
-});
-off_t           csb_base_offset;        /* Offset of Mach-O binary in fat binary */
-off_t           csb_start_offset;       /* Blob coverage area start, from csb_base_offset */
-off_t           csb_end_offset;         /* Blob coverage area end, from csb_base_offset */
-vm_size_t       csb_mem_size;
-vm_offset_t     csb_mem_offset;
-void            *csb_mem_kaddr;
-unsigned char   csb_cdhash[CS_CDHASH_LEN];
-const struct cs_hash  *csb_hashtype;
+	struct cs_blob  *csb_next;
+	vnode_t         csb_vnode;
+	void            *csb_ro_addr;
+	__xnu_struct_group(cs_cpu_info, csb_cpu_info, {
+		cpu_type_t      csb_cpu_type;
+		cpu_subtype_t   csb_cpu_subtype;
+	});
+	__xnu_struct_group(cs_signer_info, csb_signer_info, {
+		unsigned int    csb_flags;
+		unsigned int    csb_signer_type;
+	});
+	off_t           csb_base_offset;        /* Offset of Mach-O binary in fat binary */
+	off_t           csb_start_offset;       /* Blob coverage area start, from csb_base_offset */
+	off_t           csb_end_offset;         /* Blob coverage area end, from csb_base_offset */
+	vm_size_t       csb_mem_size;
+	vm_offset_t     csb_mem_offset;
+	void            *csb_mem_kaddr;
+	unsigned char   csb_cdhash[CS_CDHASH_LEN];
+	const struct cs_hash  *csb_hashtype;
 #if CONFIG_SUPPLEMENTAL_SIGNATURES
-unsigned char   csb_linkage[CS_CDHASH_LEN];
-const struct cs_hash  *csb_linkage_hashtype;
+	unsigned char   csb_linkage[CS_CDHASH_LEN];
+	const struct cs_hash  *csb_linkage_hashtype;
 #endif
-int             csb_hash_pageshift;
-int             csb_hash_firstlevel_pageshift;   /* First hash this many bytes, then hash the hashes together */
-const CS_CodeDirectory *csb_cd;
-const char      *csb_teamid;
+	int             csb_hash_pageshift;
+	int             csb_hash_firstlevel_pageshift;   /* First hash this many bytes, then hash the hashes together */
+	const CS_CodeDirectory *csb_cd;
+	const char      *csb_teamid;
 #if CONFIG_SUPPLEMENTAL_SIGNATURES
-char            *csb_supplement_teamid;
+	char            *csb_supplement_teamid;
 #endif
-const CS_GenericBlob *csb_entitlements_blob;    /* raw blob, subrange of csb_mem_kaddr */
-const CS_GenericBlob *csb_der_entitlements_blob;    /* raw blob, subrange of csb_mem_kaddr */
+	const CS_GenericBlob *csb_entitlements_blob;    /* raw blob, subrange of csb_mem_kaddr */
+	const CS_GenericBlob *csb_der_entitlements_blob;    /* raw blob, subrange of csb_mem_kaddr */
 
-/*
-* OSEntitlements pointer setup by AMFI. This is PAC signed in addition to the
-* cs_blob being within RO-memory to prevent modifications on the temporary stack
-* variable used to setup the blob.
-*/
-void *XNU_PTRAUTH_SIGNED_PTR("cs_blob.csb_entitlements") csb_entitlements;
+	/*
+	 * OSEntitlements pointer setup by AMFI. This is PAC signed in addition to the
+	 * cs_blob being within RO-memory to prevent modifications on the temporary stack
+	 * variable used to setup the blob.
+	 */
+	void *XNU_PTRAUTH_SIGNED_PTR("cs_blob.csb_entitlements") csb_entitlements;
 
-unsigned int    csb_reconstituted;      /* signature has potentially been modified after validation */
-__xnu_struct_group(cs_blob_platform_flags, csb_platform_flags, {
-/* The following two will be replaced by the csb_signer_type. */
-unsigned int    csb_platform_binary:1;
-unsigned int    csb_platform_path:1;
-});
+	unsigned int    csb_reconstituted;      /* signature has potentially been modified after validation */
+	__xnu_struct_group(cs_blob_platform_flags, csb_platform_flags, {
+		/* The following two will be replaced by the csb_signer_type. */
+		unsigned int    csb_platform_binary:1;
+		unsigned int    csb_platform_path:1;
+	});
 
-/* Validation category used for TLE */
-unsigned int    csb_validation_category;
+	/* Validation category used for TLE */
+	unsigned int    csb_validation_category;
 
 #if CODE_SIGNING_MONITOR
-void *XNU_PTRAUTH_SIGNED_PTR("cs_blob.csb_csm_obj") csb_csm_obj;
-bool csb_csm_managed;
+	void *XNU_PTRAUTH_SIGNED_PTR("cs_blob.csb_csm_obj") csb_csm_obj;
+	bool csb_csm_managed;
 #endif
 };
 ```

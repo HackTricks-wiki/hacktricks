@@ -60,6 +60,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-applefs.md": "ecf334140433f1088dece9093b89b518853220d7",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-authorizations-db-and-authd.md": "b3cdee00e6f0ef2a231e2a286c313903d0d48531",
+    "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md": "811124490610a040199fadabf31a843387e32d8a",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-launch-environment-constraints.md": "8a553ba4a5556c06388b8ef1d8f80de33d3fc167",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sandbox/macos-default-sandbox-debug.md": "a71638d14950ea36eed55bec05a1fd417b05286c",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sealed-system-volume-and-datavault.md": "8634890d2c2c8e229a153938b111f181bbfe588e",
