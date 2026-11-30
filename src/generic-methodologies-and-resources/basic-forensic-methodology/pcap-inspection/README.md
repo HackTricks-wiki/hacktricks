@@ -54,7 +54,7 @@ sudo apt-get install xplico
 
 Truy cập _**127.0.0.1:9876**_ bằng thông tin đăng nhập _**xplico:xplico**_
 
-Sau đó tạo **case mới**, tạo **session mới** bên trong case và **upload** file **pcap**.
+Sau đó tạo **case mới**, tạo **session mới** bên trong case và **upload file pcap**.
 
 ### NetworkMiner
 
