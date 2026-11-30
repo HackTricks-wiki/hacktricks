@@ -44,11 +44,11 @@
 
 1. Επιλέξτε ένα URL και εκτελέστε Crawl
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="Παράθυρο του SpiderSuite με επισημασμένο το πεδίο URL"><figcaption></figcaption></figure>
 
 2. Προβάλετε το Graph
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="Γράφημα του SpiderSuite με τις συνδέσεις μεταξύ των σελίδων που βρέθηκαν"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@
 
 1. Δημιουργήστε New Project
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon με επισημασμένη την επιλογή New Model"><figcaption></figcaption></figure>
 
 Μερικές φορές μπορεί να μοιάζει κάπως έτσι:
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="Φόρμα νέου μοντέλου απειλών με πεδία έργου και κουμπί Add Diagram"><figcaption></figcaption></figure>
 
 2. Εκκινήστε το New Project
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Έργο Threat Dragon με προεπισκόπηση του νέου διαγράμματος"><figcaption></figcaption></figure>
 
 3. Αποθηκεύστε το New Project
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="Παράθυρο αποθήκευσης του αρχείου μοντέλου απειλών"><figcaption></figcaption></figure>
 
 4. Δημιουργήστε το model σας
 
 Μπορείτε να χρησιμοποιήσετε εργαλεία όπως το SpiderSuite Crawler για να πάρετε έμπνευση. Ένα βασικό model θα μπορούσε να μοιάζει κάπως έτσι:
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="Διάγραμμα ροής δεδομένων με επισκέπτη, τείχος προστασίας, διακομιστές ιστού και βάση δεδομένων σε διαφορετικά όρια εμπιστοσύνης"><figcaption></figcaption></figure>
 
 Μια σύντομη εξήγηση για τα entities:
 
@@ -90,21 +90,21 @@
 
 Αρχικά πρέπει να επιλέξετε το layer στο οποίο θέλετε να προσθέσετε μια απειλή
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Επιλεγμένη διεργασία στο διάγραμμα του Threat Dragon με επισημασμένο το κουμπί Add Threat"><figcaption></figcaption></figure>
 
 Τώρα μπορείτε να δημιουργήσετε την απειλή
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="Φόρμα New Threat για την επιλεγμένη διεργασία"><figcaption></figcaption></figure>
 
 Λάβετε υπόψη ότι υπάρχει διαφορά μεταξύ Actor Threats και Process Threats. Αν προσθέσετε μια απειλή σε έναν Actor, θα μπορείτε να επιλέξετε μόνο τα "Spoofing" και "Repudiation". Ωστόσο, στο παράδειγμά μας προσθέτουμε απειλή σε μια Process entity, επομένως στο threat creation box θα δούμε τα εξής:
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Κατηγορίες απειλών STRIDE στο μενού Type"><figcaption></figcaption></figure>
 
 6. Ολοκληρώθηκε
 
 Τώρα το ολοκληρωμένο model σας θα πρέπει να μοιάζει κάπως έτσι. Με αυτόν τον τρόπο δημιουργείτε ένα απλό threat model με το OWASP Threat Dragon.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Ολοκληρωμένο διάγραμμα ροής δεδομένων με επισημασμένο έναν διακομιστή ιστού"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
