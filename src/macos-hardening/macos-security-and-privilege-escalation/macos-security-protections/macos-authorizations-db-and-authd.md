@@ -14,7 +14,7 @@ La table `rules` observée sur le build documenté contient les colonnes suivant
 - **name** : Nom unique de la règle utilisé pour l'identifier et la référencer dans le système d'autorisation.
 - **type** : Spécifie le type de la règle, limité aux valeurs 1 ou 2 afin de définir sa logique d'autorisation.
 - **class** : Classe la règle dans une catégorie spécifique, qui doit être un entier positif.
-- Les classes de règles courantes comprennent `allow`, `deny`, `user`, `rule` et `evaluate-mechanisms`. Les mécanismes peuvent être intégrés au système ou provenir de plug-ins Security Agent situés sous `/System/Library/CoreServices/SecurityAgentPlugins/` ou `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
+  - Les classes de règles courantes comprennent `allow`, `deny`, `user`, `rule` et `evaluate-mechanisms`. Les mécanismes peuvent être intégrés au système ou provenir de plug-ins Security Agent situés sous `/System/Library/CoreServices/SecurityAgentPlugins/` ou `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
 - **group** : Indique le groupe d'utilisateurs associé à la règle pour l'autorisation basée sur les groupes.
 - **kofn** : Représente le paramètre « k-of-n », qui détermine combien de sous-règles doivent être satisfaites sur un nombre total donné.
 - **timeout** : Définit la durée en secondes avant l'expiration de l'autorisation accordée par la règle.
@@ -39,45 +39,45 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 La règle décodée suivante illustre `authenticate-admin-nonshared` sur une version documentée de macOS :<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
 
-`authd` is the XPC service that evaluates Authorization Services requests. On current macOS builds its bundle can be inspected at `/System/Library/Frameworks/Security.framework/XPCServices/authd.xpc`; the path is an implementation detail and may differ across releases. Older releases wrote `/var/log/authd.log`; current releases primarily use the unified logging system, which can be queried with `log show`/`log stream` using an `authd` process predicate.<sup>[[2]](#references)</sup><sup>[[5]](#references)</sup>
+`authd` est le service XPC qui évalue les demandes adressées aux services d’autorisation. Dans les versions actuelles de macOS, son bundle se trouve à l’emplacement `/System/Library/Frameworks/Security.framework/XPCServices/authd.xpc`. Ce chemin relève de l’implémentation et peut varier selon la version. Les anciennes versions écrivaient dans `/var/log/authd.log`. Les versions actuelles utilisent surtout le système de journalisation unifiée, que l’on peut interroger avec `log show` ou `log stream` en filtrant sur le processus `authd`.<sup>[[2]](#references)</sup><sup>[[5]](#references)</sup>
 
-The `security` tool exposes several Authorization Services operations. A historical example invokes `AuthorizationExecuteWithPrivileges` with `security execute-with-privileges /bin/ls`. Apple deprecated that API in macOS 10.7; modern privileged helpers should use a launchd-managed helper and XPC authorization instead.<sup>[[2]](#references)</sup><sup>[[4]](#references)</sup>
+L’outil `security` donne accès à plusieurs opérations des services d’autorisation. Un exemple historique appelle `AuthorizationExecuteWithPrivileges` au moyen de `security execute-with-privileges /bin/ls`. Apple a déprécié cette API dans macOS 10.7. Pour les opérations privilégiées, la pratique actuelle consiste à utiliser un programme auxiliaire géré par launchd et l’autorisation XPC.<sup>[[2]](#references)</sup><sup>[[4]](#references)</sup>
 
-On releases that still support it, this uses `/usr/libexec/security_authtrampoline` and displays an authorization prompt before running the command as root:
+Sur les versions qui prennent encore cette API en charge, le système utilise `/usr/libexec/security_authtrampoline` et affiche une demande d’autorisation avant d’exécuter la commande en tant que root :
 
 <figure><img src="../../../images/image (10).png" alt=""><figcaption></figcaption></figure>
 
