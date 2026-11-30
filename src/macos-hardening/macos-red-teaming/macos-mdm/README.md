@@ -111,7 +111,7 @@ lub po uruchomieniu polecenia `sudo profiles show -type enrollment`
 - Implementowany przez **`cloudconfigurationd`** za pośrednictwem XPC. **„Setup Assistant”** (przy pierwszym uruchomieniu urządzenia) lub polecenie **`profiles`** kontaktuje się z **tym demonem**, aby pobrać Activation Record.
   - LaunchDaemon (zawsze działa jako root)
 
-Pobranie Activation Record obejmuje kilka etapów realizowanych przez **`MCTeslaConfigurationFetcher`**. Proces wykorzystuje szyfrowanie Absinthe<sup>[[1]](#references)</sup>
+Pobranie Activation Record obejmuje kilka etapów realizowanych przez **`MCTeslaConfigurationFetcher`**. Proces wykorzystuje szyfrowanie **Absinthe**<sup>[[1]](#references)</sup>
 
 1. Pobranie **certyfikatu**
    1. GET [https://iprofiles.apple.com/resource/certificate.cer](https://iprofiles.apple.com/resource/certificate.cer)
@@ -145,7 +145,7 @@ Odpowiedź to słownik JSON zawierający ważne dane, takie jak:
 - Podpisane za pomocą **certyfikatu tożsamości urządzenia (z APNS)**
 - **Łańcuch certyfikatów** zawiera wygasły **Apple iPhone Device CA**
 
-![Krok 4: Zgłoszenie do DEP — pobranie Activation Record — krok 5: Pobranie profilu: Podpisane za pomocą certyfikatu tożsamości urządzenia (z APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![Krok 4: Zgłoszenie do DEP — pobranie Activation Record — krok 5: Pobranie profilu: Podpisane za pomocą certyfikatu tożsamości urządzenia (z APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### Krok 6: Instalacja profilu
 
