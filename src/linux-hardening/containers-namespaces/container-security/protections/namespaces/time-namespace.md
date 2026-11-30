@@ -4,7 +4,7 @@
 
 ## 概述
 
-时间 namespace 虚拟化的是选定的单调时钟，而不是主机的 wall clock。实际上，这意味着为 **`CLOCK_MONOTONIC`** 和 **`CLOCK_BOOTTIME`** 提供私有偏移量，以及与之密切相关的 **`CLOCK_MONOTONIC_COARSE`**、**`CLOCK_MONOTONIC_RAW`** 和 **`CLOCK_BOOTTIME_ALARM`** 视图。它不会虚拟化 **`CLOCK_REALTIME`**，因此除非其他机制介入，否则 `date` 和证书过期逻辑仍会观察主机的 wall clock。<sup>[[1]](#references)</sup>
+时间 namespace 虚拟化的是选定的单调时钟，而不是主机的 wall clock。实际上，这意味着为 **`CLOCK_MONOTONIC`** 和 **`CLOCK_BOOTTIME`** 提供私有偏移量，以及与之密切相关的 **`CLOCK_MONOTONIC_COARSE`**、**`CLOCK_MONOTONIC_RAW`** 和 **`CLOCK_BOOTTIME_ALARM`** 视图。它 **不会** 虚拟化 **`CLOCK_REALTIME`**，因此除非其他机制介入，否则 `date` 和证书过期逻辑仍会观察主机的 wall clock。<sup>[[1]](#references)</sup>
 
 其主要用途是在不改变主机全局时间视图的情况下，让进程观察受控的已流逝时间偏移。这对于 checkpoint/restore 工作流、确定性测试和高级 runtime 行为很有用。它通常不像 mount 或 user namespaces 那样属于主要的隔离控制，但仍有助于使进程环境更加自包含。
 
@@ -67,15 +67,15 @@ sudo unshare -T --fork --monotonic 86400 --boottime 604800 --mount-proc bash
 与 mount 或 PID namespace 相比，Time namespace 更新，也更少被普遍使用。OCI Runtime Specification v1.1 增加了对 `time` namespace 和 `linux.timeOffsets` 字段的显式支持，现代 runtime 可以将这些数据映射到 kernel bootstrap 流程中。一个最小的 OCI 片段如下：
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 这很重要，因为它将 time namespace 从一种小众的 kernel primitive 转变为 runtimes 可以以可移植方式请求的功能。这也解释了为什么 runtime internals 需要一个显式的同步步骤：在 container payload 完全进入新 namespace 之前，必须先将 offset 写入 `/proc/<pid>/timens_offsets`。
