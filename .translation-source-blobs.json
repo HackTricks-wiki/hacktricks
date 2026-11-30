@@ -38,6 +38,7 @@
     "src/hardware-physical-access/hardware-hacking/spi.md": "2537c73a8c214ee8295d478dd58303dba07997ac",
     "src/linux-hardening/containers-namespaces/container-security/protections/README.md": "b5619c53063a7d3e44549286b0d5f7bacb4b480e",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
+    "src/linux-hardening/linux-basics/shell-startup-aliases-and-history.md": "09b2ad3707fdd643b66acd1e9cde43b285c50002",
     "src/linux-hardening/post-exploitation/README.md": "a916ce5d91cde72ac68d15a9faa01e47ab06b2e5",
     "src/linux-hardening/software-information/databases-and-secret-material.md": "0b0c5b74198c3d2db3e065fd0a74169e4a722bf1",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
