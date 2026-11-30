@@ -123,7 +123,7 @@ readlink /proc/<pid>/fd/<fd>
 cp /proc/<pid>/fd/<fd> /tmp/recovered-file
 file /tmp/recovered-file
 ```
-This is a practical technique for recovering deleted logs, temporary secrets, dropped binaries, rotated files, or scripts removed after execution.
+Mit diesem Verfahren lassen sich gelöschte Logs, temporäre Geheimnisse, abgelegte Binärdateien, rotierte Dateien und nach der Ausführung entfernte Skripte wiederherstellen.
 
 ## ext Recovery mit debugfs
 
