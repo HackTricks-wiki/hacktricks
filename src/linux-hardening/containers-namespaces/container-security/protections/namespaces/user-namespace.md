@@ -4,13 +4,13 @@
 
 ## Oorsig
 
-Die user namespace verander die betekenis van user- en group-ID's deur die kernel toe te laat om ID's wat binne die namespace gesien word, na verskillende ID's daarbuite te karteer. Dit is een van die belangrikste moderne container-beskermingsmaatreëls omdat dit die grootste historiese probleem in klassieke containers direk aanspreek: **root binne die container was vroeër ongemaklik naby root op die host**.
+Die user namespace verander die betekenis van user- en group-ID's deur die kernel toe te laat om ID's wat binne die namespace gesien word, na verskillende ID's daarbuite te karteer. Dit is een van die belangrikste moderne container-beskermingsmaatreëls omdat dit die grootste historiese probleem in klassieke containers direk aanspreek: **root binne die container was vroeër ongemaklik naby root op die host**. <sup>[[1]](#references)</sup>
 
 Met user namespaces kan 'n proses as UID 0 binne die container loop en steeds met 'n onprivileged UID-reeks op die host ooreenstem. Dit beteken die proses kan vir baie take binne die container soos root optree, terwyl dit vanuit die host se oogpunt aansienlik minder magtig is. Dit los nie elke container-sekuriteitsprobleem op nie, maar dit verander die gevolge van 'n container compromise beduidend.
 
 ## Werking
 
-'n User namespace het mapping-lêers soos `/proc/self/uid_map` en `/proc/self/gid_map` wat beskryf hoe namespace-ID's na ouer-ID's vertaal word. As root binne die namespace na 'n unprivileged host-UID karteer, dra bewerkings wat werklike host-root sou vereis eenvoudig nie dieselfde gewig nie. Dit is waarom user namespaces sentraal staan tot **rootless containers** en waarom dit een van die grootste verskille is tussen ouer rootful container-verstekke en meer moderne least-privilege-ontwerpe.
+'n User namespace het mapping-lêers soos `/proc/self/uid_map` en `/proc/self/gid_map` wat beskryf hoe namespace-ID's na ouer-ID's vertaal word. As root binne die namespace na 'n unprivileged host-UID karteer, dra bewerkings wat werklike host-root sou vereis eenvoudig nie dieselfde gewig nie. Dit is waarom user namespaces sentraal staan tot **rootless containers** en waarom dit een van die grootste verskille is tussen ouer rootful container-verstekke en meer moderne least-privilege-ontwerpe. <sup>[[1]](#references)</sup>
 
 Die punt is subtiel maar noodsaaklik: root binne die container word nie uitgeskakel nie, dit word **vertaal**. Die proses ervaar steeds plaaslik 'n root-agtige omgewing, maar die host behoort dit nie as volle root te behandel nie.
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## Gebruik tydens uitvoering
 
-Rootless Podman is een van die duidelikste voorbeelde van gebruikersnaamruimtes wat as ’n eersterangsekuriteitsmeganisme behandel word. Rootless Docker is ook daarvan afhanklik. Docker se userns-remap-ondersteuning verbeter veiligheid in rootful daemon-ontplooiings ook, hoewel baie ontplooiings dit histories weens versoenbaarheidsredes gedeaktiveer gelaat het. Kubernetes-ondersteuning vir gebruikersnaamruimtes het verbeter, maar aanneming en verstekwaardes wissel volgens runtime, distro en clusterbeleid. Incus/LXC-stelsels steun ook sterk op UID/GID-verskuiwing en idmapping-idees.
+Rootless Podman is een van die duidelikste voorbeelde van gebruikersnaamruimtes wat as ’n eersterangsekuriteitsmeganisme behandel word. Rootless Docker is ook daarvan afhanklik. Docker se `userns-remap`-ondersteuning verbeter veiligheid in rootful daemon-ontplooiings ook, hoewel baie ontplooiings dit histories weens versoenbaarheidsredes gedeaktiveer gelaat het. Kubernetes-ondersteuning vir gebruikersnaamruimtes het verbeter, maar aanneming en verstekwaardes wissel volgens runtime, distro en clusterbeleid. Incus/LXC-stelsels steun ook sterk op UID/GID-verskuiwing en idmapping-idees. In ondersteunde Kubernetes-klusters kan ’n Pod ’n gebruikersnaamruimte gebruik deur `hostUsers: false` te stel. <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 Die algemene tendens is duidelik: omgewings wat gebruikersnaamruimtes ernstig gebruik, bied gewoonlik ’n beter antwoord op “wat beteken container root werklik?” as omgewings wat dit nie doen nie.
 
@@ -114,5 +114,12 @@ Wat hier interessant is:
 - Die mapping-lêers is meer waardevol as `id` alleen, omdat `id` slegs die namespace-plaaslike identiteit toon.
 
 As die werklading as UID 0 loop en die mapping toon dat dit nou ooreenstem met host root, moet jy die res van die container se voorregte baie strenger interpreteer.
+
+## <span class="translation-source-anchor" id="references"></span>Verwysings
+
+- [1] [Linux-handleiding – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – Isoleer houers met gebruikersnaamruimtes](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – Gebruikersnaamruimtes](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – Sekuriteit en ongeprivilegieerde houers](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
