@@ -4,7 +4,7 @@
 
 ## Genel Bakış
 
-UTS namespace, process tarafından görülen **hostname** ve **NIS domain name** değerlerini izole eder. İlk bakışta bu, mount, PID veya user namespace'leriyle karşılaştırıldığında önemsiz görünebilir; ancak bir container'ın kendi host'u gibi görünmesini sağlayan unsurlardan biridir. Namespace içinde workload, makine genelinde global olmak yerine bu namespace'e yerel olan bir hostname'i görebilir ve bazen değiştirebilir.
+UTS namespace, process tarafından görülen **hostname** ve **NIS domain name** değerlerini izole eder. İlk bakışta bu, mount, PID veya user namespace'leriyle karşılaştırıldığında önemsiz görünebilir; ancak bir container'ın kendi host'u gibi görünmesini sağlayan unsurlardan biridir. Namespace içinde workload, makine genelinde global olmak yerine bu namespace'e yerel olan bir hostname'i görebilir ve bazen değiştirebilir. <sup>[[1]](#references)</sup>
 
 Tek başına bu genellikle bir breakout senaryosunun merkezinde yer almaz. Ancak host UTS namespace'i paylaşıldığında, yeterli ayrıcalıklara sahip bir process host identity ile ilgili ayarları etkileyebilir; bu durum operasyonel açıdan ve zaman zaman güvenlik açısından önem taşıyabilir.
 
@@ -21,7 +21,7 @@ Hostname değişikliği yalnızca o namespace içinde yerel kalır ve host'un gl
 
 ## Runtime Kullanımı
 
-Normal container'lar izole bir UTS namespace alır. Docker ve Podman, `--uts=host` aracılığıyla host UTS namespace'ine katılabilir; benzer host paylaşım kalıpları diğer runtime'larda ve orchestration sistemlerinde de görülebilir. Ancak çoğu zaman private UTS isolation, normal container kurulumunun bir parçasıdır ve operatörün çok az ilgilenmesini gerektirir.
+Normal container'lar izole bir UTS namespace alır. Docker ve Podman, `--uts=host` aracılığıyla host UTS namespace'ine katılabilir; benzer host paylaşım kalıpları diğer runtime'larda ve orchestration sistemlerinde de görülebilir. Ancak çoğu zaman private UTS isolation, normal container kurulumunun bir parçasıdır ve operatörün çok az ilgilenmesini gerektirir. <sup>[[2]](#references)</sup>
 
 ## Güvenlik Etkisi
 
@@ -69,5 +69,10 @@ What is interesting here:
 - Bu genellikle PID, mount veya user namespace sorunlarına kıyasla daha düşük öncelikli bir bulgudur; ancak process'in gerçekte ne kadar izole olduğunu yine de doğrular.
 
 Çoğu ortamda UTS namespace, destekleyici bir isolation katmanı olarak düşünülmelidir. Bir breakout sırasında nadiren ilk incelenen şeydir; ancak container görünümünün genel tutarlılığının ve güvenliğinin yine de bir parçasıdır.
+
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
+
+- [1] [Linux kılavuzu – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Linux konteyner ad alanları](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
