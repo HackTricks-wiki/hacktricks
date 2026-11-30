@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-Opdragte wat in `cmd.exe` uitgevoer word, word deur **`conhost.exe`** (of **`csrss.exe`** op stelsels voor Windows 7) bestuur. Dit beteken dat, indien **`cmd.exe`** deur ’n aanvaller beëindig word voordat ’n memory dump verkry word, dit steeds moontlik is om die sessie se opdraggeskiedenis uit die geheue van **`conhost.exe`** te herstel. Om dit te doen, moet die geheue van die geassosieerde **`conhost.exe`**-proses gedump word indien ongewone aktiwiteit binne die console se modules bespeur word. Deur dan binne hierdie dump vir **strings** te soek, kan opdraglyne wat in die sessie gebruik is, moontlik onttrek word.
+Opdragte wat in `cmd.exe` uitgevoer word, word deur **`conhost.exe`** (of `csrss.exe` op stelsels voor Windows 7) bestuur. Dit beteken dat, indien **`cmd.exe`** deur ’n aanvaller beëindig word voordat ’n memory dump verkry word, dit steeds moontlik is om die sessie se opdraggeskiedenis uit die geheue van **`conhost.exe`** te herstel. Om dit te doen, moet die geheue van die geassosieerde **`conhost.exe`**-proses gedump word indien ongewone aktiwiteit binne die console se modules bespeur word. Deur dan binne hierdie dump vir **strings** te soek, kan opdraglyne wat in die sessie gebruik is, moontlik onttrek word.
 
 ### Omgewing
 
@@ -627,7 +627,7 @@ As jy eksterne plugins wil gebruik, maak seker dat die vouers wat met die plugin
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 Laai dit af vanaf [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns)
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### Mutexes
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-Laai asseblief die screenshot op of verskaf die teks wat vertaal moet word.
+### <span class="translation-source-anchor" id="screenshot"></span>Skermskoot
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
