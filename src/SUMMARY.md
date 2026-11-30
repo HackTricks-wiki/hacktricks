@@ -524,6 +524,7 @@
 - [Тестування на проникнення iOS](mobile-pentesting/ios-pentesting/README.md)
   - [Віддалена ін’єкція введення в Air Keyboard](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [Розширення застосунків iOS](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [iOS App Intents і Shortcuts](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [Основи iOS](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [Основні операції тестування iOS](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [Налаштування Burp Suite для iOS](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
