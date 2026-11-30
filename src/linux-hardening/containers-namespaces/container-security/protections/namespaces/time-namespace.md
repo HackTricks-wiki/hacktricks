@@ -4,7 +4,7 @@
 
 ## Επισκόπηση
 
-Το time namespace εικονικοποιεί επιλεγμένα ρολόγια μονοτονικού τύπου αντί για το wall clock του host. Στην πράξη, αυτό σημαίνει ιδιωτικά offsets για τα **`CLOCK_MONOTONIC`** και **`CLOCK_BOOTTIME`**, καθώς και για τις στενά σχετιζόμενες προβολές **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** και **`CLOCK_BOOTTIME_ALARM`**. Δεν εικονικοποιεί το **`CLOCK_REALTIME`**, επομένως τα `date` και η λογική λήξης πιστοποιητικών εξακολουθούν να παρατηρούν το wall clock του host, εκτός αν παρεμβαίνει κάποιος άλλος μηχανισμός.<sup>[[1]](#references)</sup>
+Το time namespace εικονικοποιεί επιλεγμένα ρολόγια μονοτονικού τύπου αντί για το wall clock του host. Στην πράξη, αυτό σημαίνει ιδιωτικά offsets για τα **`CLOCK_MONOTONIC`** και **`CLOCK_BOOTTIME`**, καθώς και για τις στενά σχετιζόμενες προβολές **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** και **`CLOCK_BOOTTIME_ALARM`**. **Δεν** εικονικοποιεί το **`CLOCK_REALTIME`**, επομένως τα `date` και η λογική λήξης πιστοποιητικών εξακολουθούν να παρατηρούν το wall clock του host, εκτός αν παρεμβαίνει κάποιος άλλος μηχανισμός.<sup>[[1]](#references)</sup>
 
 Ο κύριος σκοπός του είναι να επιτρέπει σε μια διεργασία να παρατηρεί ελεγχόμενα offsets του elapsed time χωρίς να αλλάζει τη συνολική προβολή χρόνου του host. Αυτό είναι χρήσιμο για workflows checkpoint/restore, deterministic testing και προηγμένες συμπεριφορές runtime. Συνήθως δεν αποτελεί βασικό μηχανισμό isolation, όπως τα mount ή user namespaces, αλλά εξακολουθεί να συμβάλλει στο να γίνεται το περιβάλλον της διεργασίας πιο self-contained.
 
@@ -67,15 +67,15 @@ sudo unshare -T --fork --monotonic 86400 --boottime 604800 --mount-proc bash
 Τα Time namespaces είναι νεότερα και χρησιμοποιούνται λιγότερο καθολικά σε σχέση με τα mount ή PID namespaces. Το OCI Runtime Specification v1.1 πρόσθεσε ρητή υποστήριξη για το `time` namespace και το πεδίο `linux.timeOffsets`, ενώ τα σύγχρονα runtimes μπορούν να αντιστοιχίσουν αυτά τα δεδομένα στη διαδικασία bootstrap του kernel. Ένα ελάχιστο OCI απόσπασμα μοιάζει ως εξής:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Αυτό έχει σημασία επειδή μετατρέπει το time namespacing από μια εξειδικευμένη primitive του kernel σε κάτι που τα runtimes μπορούν να ζητούν με portable τρόπο. Εξηγεί επίσης γιατί τα internals των runtimes χρειάζονται ένα ρητό βήμα συγχρονισμού: το offset πρέπει να γραφτεί στο `/proc/<pid>/timens_offsets` πριν το payload του container εισέλθει πλήρως στο νέο namespace.
