@@ -60,7 +60,7 @@ Prepaid valueは、身元を特定できる発行者から合法的に取得し�
 
 ## Virtual cards and wallet tokens
 
-Virtual card number (VCN)は通常、実在し、確認済みのアカウントの背後で発行されます。加盟店固有または一回限りの番号により、漏洩や加盟店間でのPAN相関を減らせますが、発行者から取引を隠すことはできません。Network tokenizationも同様に、カードcredentialを制約付きトークンに置き換えます。<sup>[[8]](#references)</sup>
+Virtual card number (VCN)は通常、実在し、確認済みのアカウントの背後で発行されます。加盟店固有または一回限りの番号により、漏洩や加盟店間でのPAN相関を減らせますが、発行会社には**取引が見えます**。ネットワークトークン化も同様に、カードの認証情報を利用範囲が限定されたトークンに置き換えます。<sup>[[8]](#references)</sup>
 
 ### Merchant-compartmentalized workflow
 
