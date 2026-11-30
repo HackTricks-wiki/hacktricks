@@ -17,10 +17,10 @@ Rail चुनने से पहले observer का नाम तय कर
 | Observer | Typical data | Useful control | What remains |
 |---|---|---|---|
 | Merchant | Name, email, address, card token, IP/device, basket | Guest checkout, minimum optional data, merchant-specific virtual card | Delivery, account and fraud telemetry |
-| Issuer/payment processor | Legal identity, funding source, merchant, amount, time, device | Choose a regulated provider with good privacy/security terms | The provider still processes and may retain/disclose records |
+| Issuer/payment processor | Legal identity, funding source, merchant, amount, time, device | Choose a regulated provider with good privacy/security terms | सेवा प्रदाता अब भी रिकॉर्ड संसाधित करता है और उन्हें रख या साझा कर सकता है |
 | Employer/engagement owner | Expense, operator and purpose | Separate engagement budget and access-controlled ledger | Legitimate governance requires internal attribution |
-| Public blockchain observer | Addresses, flows, amounts and time, depending on chain | Appropriate protocol and wallet discipline | Acquisition, endpoints and later spending can relink activity |
-| Network/RPC/node operator | IP, wallet queries, transaction broadcasts | Local node or suitable privacy network | Timing and endpoint behavior may still correlate |
+| Public blockchain observer | Addresses, flows, amounts and time, depending on chain | Appropriate protocol and wallet discipline | धन प्राप्त करने के तरीके, एंडपॉइंट और बाद के खर्च से गतिविधियों को फिर से जोड़ा जा सकता है |
+| नेटवर्क, RPC सेवा या नोड का संचालक | IP पता, वॉलेट के अनुरोध और लेन-देन का प्रसारण | स्थानीय नोड या गोपनीयता के लिए उपयुक्त नेटवर्क | समय और एंडपॉइंट की गतिविधि से फिर भी संबंध का अनुमान लगाया जा सकता है |
 | Physical observer | Face, location, vehicle, CCTV, receipt | Ordinary situational privacy | Cash does not make a person physically invisible |
 
 CFPB के अनुसार payment apps identity, device, location, contacts, transaction और behavioral data एकत्र कर सकते हैं; state privacy rules monetization या सभी secondary use को आवश्यक रूप से नहीं रोकते।<sup>[[1]](#references)</sup> किसी product name से privacy का अनुमान लगाने के बजाय actual provider notice पढ़ें।
@@ -30,11 +30,11 @@ CFPB के अनुसार payment apps identity, device, location, contacts
 | Method | Privacy benefit | Main observers/links | Appropriate use |
 |---|---|---|---|
 | Cash | No payment-network ledger | Recipient, cameras, witnesses, cash-reporting rules | Lawful local purchases where accepted |
-| Open-loop prepaid/gift card | Separates the card number from a main card | Seller, activation/registration provider, funding source, merchant | Budgeting or limited merchant compartmentalization |
-| Virtual/one-time card number | Hides reusable PAN from merchant; easy revocation | Issuer still knows identity and transaction | Online merchant compartmentalization |
+| कई विक्रेताओं पर मान्य प्रीपेड या गिफ़्ट कार्ड | भुगतान के लिए मुख्य कार्ड से अलग नंबर देता है | विक्रेता, सक्रियण या पंजीकरण सेवा, धन का स्रोत और व्यापारी | बजट तय करना या अलग-अलग व्यापारियों के भुगतान सीमित रूप से अलग रखना |
+| वर्चुअल या एक बार इस्तेमाल होने वाला कार्ड नंबर | व्यापारी को दोबारा इस्तेमाल किया जा सकने वाला मुख्य कार्ड नंबर (PAN) नहीं मिलता और वर्चुअल नंबर आसानी से रद्द किया जा सकता है | कार्ड जारीकर्ता को पहचान और लेन-देन की जानकारी रहती है | अलग-अलग ऑनलाइन व्यापारियों के लिए अलग भुगतान विवरण रखना |
 | Mobile-wallet token | Device/merchant receives a token instead of underlying PAN | Wallet provider, issuer, payment network and merchant | Credential security, not anonymity |
 | Bank transfer/app | Convenient audit trail | Bank/app, counterparty and linked identity | Accountable organizational payments |
-| Cryptocurrency | Varies by protocol; self-custody can reduce custodian exposure | Public ledger or privacy protocol, exchange, endpoint, counterparty | Lawful transfers after protocol-specific analysis |
+| क्रिप्टोकरेंसी | गोपनीयता प्रोटोकॉल पर निर्भर करती है। अपनी कुंजियाँ ख़ुद रखने पर अभिरक्षक को कम जानकारी मिल सकती है | सार्वजनिक बही या गोपनीयता प्रोटोकॉल, एक्सचेंज, एंडपॉइंट और दूसरा पक्ष | इस्तेमाल किए गए प्रोटोकॉल का आकलन करने के बाद किए गए वैध हस्तांतरण |
 
 ## Cash
 
