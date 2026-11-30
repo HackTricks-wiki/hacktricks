@@ -93,7 +93,7 @@ tshark -r usb.pcapng -Y 'usbhid.item.global.report_size' -T fields \
   -e frame.number -e usb.bus_id -e usb.device_address
 ```
 
-각 키보드 Input report에서 `Report ID`(있는 경우), `Usage Page`(키보드 키는 `0x07`), `Usage Minimum/Maximum`, `Report Size`, `Report Count`, 그리고 각 `Input` 항목이 **Variable**인지 **Array**인지 기록하세요. 앞에 오는 모든 Input 필드와 상수 패딩을 세어 키 필드의 비트 오프셋을 찾으세요. report 필드가 바이트 경계에 정렬되어 있을 필요는 없습니다. 연속된 키보드 usage를 갖는 1비트 Variable 필드는 키 상태 비트맵입니다. 이 필드의 비트 0은 처음 선언된 usage에, 비트 1은 그다음 usage에 대응하는 식입니다. 반면 Array에는 비트마다 눌린 키 하나가 들어 있는 것이 아니라, descriptor의 usage 범위에 따라 해석되는 값이 들어 있습니다. `Report ID`가 선언되어 있다면 먼저 해당 접두부가 있는 report를 선택하고, 필드 오프셋을 계산할 때 해당 바이트를 건너뛰세요. 연속된 report끼리 눌린 usage 집합을 비교할 때는 **동일한 인터페이스와 Report ID**끼리 비교해 새로 눌린 키만 출력하세요.<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
+각 키보드 Input report에서 `Report ID`(있는 경우), `Usage Page`(키보드 키는 `0x07`), `Usage Minimum/Maximum`, `Report Size`, `Report Count`, 그리고 각 `Input` 항목이 **Variable**인지 **Array**인지 기록하세요. 앞에 오는 모든 Input 필드와 상수 패딩을 세어 키 필드의 비트 오프셋을 찾으세요. report 필드가 바이트 경계에 정렬되어 있을 필요는 없습니다. 연속된 키보드 usage를 갖는 1비트 Variable 필드는 키 상태 비트맵입니다. 이 필드의 비트 0은 처음 선언된 usage에, 비트 1은 그다음 usage에 대응하는 식입니다. 반면 Array에는 비트마다 눌린 키 하나가 들어 있는 것이 아니라, descriptor의 usage 범위에 따라 해석되는 값이 들어 있습니다. Report ID가 선언되어 있다면 먼저 해당 접두부가 있는 report를 선택하고, 필드 오프셋을 계산할 때 해당 바이트를 건너뛰세요. 연속된 report끼리 눌린 usage 집합을 비교할 때는 **동일한 인터페이스와 Report ID**끼리 비교해 새로 눌린 키만 출력하세요.<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
 
 ## 디코딩 자동화
 
