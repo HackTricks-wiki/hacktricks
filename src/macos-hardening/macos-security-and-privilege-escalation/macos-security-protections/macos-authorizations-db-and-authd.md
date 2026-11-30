@@ -14,7 +14,7 @@ Belgelendirilen build'de gözlemlenen `rules` tablosu aşağıdaki sütunları i
 - **name**: Authorization system içinde rule'u tanımlamak ve referans vermek için kullanılan benzersiz ad.
 - **type**: Authorization logic'i tanımlamak üzere 1 veya 2 değerleriyle sınırlı olan rule türünü belirtir.
 - **class**: Rule'u belirli bir class içinde kategorize eder ve pozitif bir integer olmasını sağlar.
-- Yaygın rule class'ları arasında `allow`, `deny`, `user`, `rule` ve `evaluate-mechanisms` bulunur. Mechanism'ler built-in olabilir veya `/System/Library/CoreServices/SecurityAgentPlugins/` ya da `/Library/Security/SecurityAgentPlugins/` altındaki Security Agent plug-in'leri olabilir.<sup>[[2]](#references)</sup>
+  - Yaygın rule class'ları arasında `allow`, `deny`, `user`, `rule` ve `evaluate-mechanisms` bulunur. Mechanism'ler built-in olabilir veya `/System/Library/CoreServices/SecurityAgentPlugins/` ya da `/Library/Security/SecurityAgentPlugins/` altındaki Security Agent plug-in'leri olabilir.<sup>[[2]](#references)</sup>
 - **group**: Group-based authorization için rule ile ilişkili user group'u belirtir.
 - **kofn**: Toplam sayı içindeki kaç subrule'un karşılanması gerektiğini belirleyen "k-of-n" parametresini temsil eder.
 - **timeout**: Rule tarafından verilen authorization'ın sona ermesinden önce geçecek saniye cinsinden süreyi tanımlar.
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 Aşağıdaki decode edilmiş kural, belgelenmiş bir macOS sürümünde `authenticate-admin-nonshared` özelliğini gösterir:<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
