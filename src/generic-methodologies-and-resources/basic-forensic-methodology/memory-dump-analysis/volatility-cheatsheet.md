@@ -121,7 +121,7 @@ PsLoadedModuleList            : 0xfffff80001197ac0 (0 modules)
 #vol3 has a plugin to give OS information (note that imageinfo from vol2 will give you OS info)
 ./vol.py -f file.dmp windows.info.Info
 ```
-Das Plugin `banners.Banners` kann in **vol3 verwendet werden, um Linux-Banner im Dump zu suchen.
+Das Plugin `banners.Banners` kann in **vol3 verwendet werden, um Linux-Banner** im Dump zu suchen.
 
 ## Hashes/Passwörter
 
@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-In `cmd.exe` ausgeführte Befehle werden von **`conhost.exe`** verwaltet (oder von **`csrss.exe`** auf Systemen vor Windows 7). Das bedeutet, dass die Befehlshistorie der Sitzung weiterhin aus dem Speicher von **`conhost.exe`** wiederhergestellt werden kann, wenn **`cmd.exe`** von einem Angreifer beendet wird, bevor ein Memory Dump erstellt wurde. Wenn ungewöhnliche Aktivitäten innerhalb der Module der Konsole erkannt werden, sollte dazu der Speicher des zugehörigen **`conhost.exe`**-Prozesses gedumpt werden. Durch die Suche nach **strings** innerhalb dieses Dumps können anschließend möglicherweise die in der Sitzung verwendeten Befehlszeilen extrahiert werden.
+In `cmd.exe` ausgeführte Befehle werden von **`conhost.exe`** verwaltet (oder von `csrss.exe` auf Systemen vor Windows 7). Das bedeutet, dass die Befehlshistorie der Sitzung weiterhin aus dem Speicher von **`conhost.exe`** wiederhergestellt werden kann, wenn **`cmd.exe`** von einem Angreifer beendet wird, bevor ein Memory Dump erstellt wurde. Wenn ungewöhnliche Aktivitäten innerhalb der Module der Konsole erkannt werden, sollte dazu der Speicher des zugehörigen **`conhost.exe`**-Prozesses gedumpt werden. Durch die Suche nach **strings** innerhalb dieses Dumps können anschließend möglicherweise die in der Sitzung verwendeten Befehlszeilen extrahiert werden.
 
 ### Umgebung
 
@@ -627,7 +627,7 @@ Wenn du externe Plugins verwenden möchtest, stelle sicher, dass die zu den Plug
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 Laden Sie es von [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns) herunter.
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### Mutexes
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-Bitte lade den Screenshot hoch oder füge den Markdown-Inhalt hier ein, damit ich ihn übersetzen kann.
+### <span class="translation-source-anchor" id="screenshot"></span>Bildschirmfoto
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
