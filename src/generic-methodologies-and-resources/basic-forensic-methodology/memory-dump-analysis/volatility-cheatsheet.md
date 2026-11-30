@@ -121,7 +121,7 @@ PsLoadedModuleList            : 0xfffff80001197ac0 (0 modules)
 #vol3 has a plugin to give OS information (note that imageinfo from vol2 will give you OS info)
 ./vol.py -f file.dmp windows.info.Info
 ```
-The plugin `banners.Banners` can be used in **vol3 to try to find linux banners** in the dump.
+`banners.Banners` 플러그인을 사용하면 **Volatility 3에서 덤프에 있는 Linux 배너를 찾아볼 수 있습니다**.
 
 ## 해시/비밀번호
 
@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-`cmd.exe`에서 실행된 명령은 **`conhost.exe`**(Windows 7 이전 시스템에서는 **`csrss.exe`**)가 관리합니다. 즉, 메모리 덤프를 확보하기 전에 공격자가 **`cmd.exe`**를 종료하더라도 **`conhost.exe`**의 메모리에서 해당 세션의 명령 기록을 복구할 수 있습니다. 이를 위해 콘솔의 모듈에서 비정상적인 활동이 감지되면 관련 **`conhost.exe`** 프로세스의 메모리를 덤프해야 합니다. 그런 다음 이 덤프 내에서 **strings**를 검색하면 세션에서 사용된 명령줄을 추출할 수 있습니다.
+`cmd.exe`에서 실행된 명령은 **`conhost.exe`**(Windows 7 이전 시스템에서는 `csrss.exe`)가 관리합니다. 즉, 메모리 덤프를 확보하기 전에 공격자가 **`cmd.exe`** 를 종료하더라도 **`conhost.exe`** 의 메모리에서 해당 세션의 명령 기록을 복구할 수 있습니다. 이를 위해 콘솔의 모듈에서 비정상적인 활동이 감지되면 관련 **`conhost.exe`** 프로세스의 메모리를 덤프해야 합니다. 그런 다음 이 덤프 내에서 **strings**를 검색하면 세션에서 사용된 명령줄을 추출할 수 있습니다.
 
 ### 환경
 
@@ -627,7 +627,7 @@ External plugins을 사용하려면 해당 plugins와 관련된 폴더가 사용
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns)에서 다운로드합니다.
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### 뮤텍스
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-번역할 원문이 제공되지 않았습니다. Markdown 내용을 붙여 넣거나 스크린샷을 업로드해 주세요.
+### <span class="translation-source-anchor" id="screenshot"></span>스크린샷
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
