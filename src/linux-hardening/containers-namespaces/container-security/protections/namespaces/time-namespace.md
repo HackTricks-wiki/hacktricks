@@ -4,7 +4,7 @@
 
 ## अवलोकन
 
-time namespace host wall clock के बजाय चुनी गई monotonic-style clocks को virtualize करता है। व्यवहार में इसका अर्थ **`CLOCK_MONOTONIC`** और **`CLOCK_BOOTTIME`** के लिए private offsets है, साथ ही इनसे संबंधित **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`**, और **`CLOCK_BOOTTIME_ALARM`** views भी हैं। यह **`CLOCK_REALTIME`** को virtualize नहीं करता, इसलिए `date` और certificate-expiry logic अभी भी host wall clock को observe करते हैं, जब तक कि कोई अन्य mechanism हस्तक्षेप न करे।<sup>[[1]](#references)</sup>
+time namespace host wall clock के बजाय चुनी गई monotonic-style clocks को virtualize करता है। व्यवहार में इसका अर्थ **`CLOCK_MONOTONIC`** और **`CLOCK_BOOTTIME`** के लिए private offsets है, साथ ही इनसे संबंधित **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`**, और **`CLOCK_BOOTTIME_ALARM`** views भी हैं। यह **`CLOCK_REALTIME`** को virtualize **नहीं** करता, इसलिए `date` और certificate-expiry logic अभी भी host wall clock को observe करते हैं, जब तक कि कोई अन्य mechanism हस्तक्षेप न करे।<sup>[[1]](#references)</sup>
 
 इसका मुख्य उद्देश्य किसी process को host के global time view को बदले बिना नियंत्रित elapsed-time offsets observe करने देना है। यह checkpoint/restore workflows, deterministic testing और advanced runtime behavior के लिए उपयोगी है। यह आमतौर पर mount या user namespaces की तरह प्रमुख isolation control नहीं है, लेकिन फिर भी process environment को अधिक self-contained बनाने में योगदान देता है।
 
@@ -67,15 +67,15 @@ sudo unshare -T --fork --monotonic 86400 --boottime 604800 --mount-proc bash
 Time namespaces, mount या PID namespaces की तुलना में नए हैं और इनका सार्वभौमिक रूप से कम उपयोग किया गया है। OCI Runtime Specification v1.1 ने `time` namespace और `linux.timeOffsets` field के लिए स्पष्ट support जोड़ा है, और modern runtimes इस data को kernel bootstrap flow में map कर सकते हैं। एक minimal OCI fragment इस प्रकार दिखता है:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 यह महत्वपूर्ण है क्योंकि यह time namespacing को एक niche kernel primitive से बदलकर ऐसा बना देता है, जिसे runtimes portably request कर सकते हैं। यह यह भी स्पष्ट करता है कि runtime internals को explicit synchronization step की आवश्यकता क्यों होती है: container payload के पूरी तरह नए namespace में प्रवेश करने से पहले offset को `/proc/<pid>/timens_offsets` में लिखा जाना आवश्यक है।
