@@ -123,7 +123,7 @@ Kinachovutia hapa:
 
 ## Default za Runtime
 
-| Runtime / platform | Hali ya default | Tabia ya default | Udhaifu wa kawaida unaowekwa manually |
+| Mazingira ya utekelezaji / jukwaa | Hali ya default | Tabia ya default | Udhaifu wa kawaida unaowekwa manually |
 | --- | --- | --- | --- |
 | Docker Engine | Haijawezeshwa kwa default | Hujawezeshwa waziwazi kwa `--security-opt no-new-privileges=true`; default ya daemon-wide pia ipo kupitia `dockerd --no-new-privileges` | kuacha flag, `--privileged` |
 | Podman | Haijawezeshwa kwa default | Hujawezeshwa waziwazi kwa `--security-opt no-new-privileges` au security configuration inayolingana | kuacha option, `--privileged` |
