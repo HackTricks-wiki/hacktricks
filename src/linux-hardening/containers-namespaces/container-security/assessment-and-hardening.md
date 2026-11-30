@@ -39,7 +39,7 @@ Kabla ya kwenda kwenye kurasa zinazohusu escape maalum, jibu maswali haya ya har
 1. Je, workload ni **rootful**, **rootless**, au **userns-remapped**?
 2. Je, node inatumia **cgroup v1** au **cgroup v2**?
 3. Je, **seccomp** na **AppArmor/SELinux** zimesanidiwa waziwazi, au zimerithiwa tu zinapopatikana?
-4. Katika Kubernetes, je, namespace inatekeleza kweli `baseline` au `restricted`, au inaonya/kukagua tu?
+4. Katika Kubernetes, je, namespace **inatekeleza** kweli `baseline` au `restricted`, au inaonya/kukagua tu?
 
 Ukaguzi unaofaa:
 
