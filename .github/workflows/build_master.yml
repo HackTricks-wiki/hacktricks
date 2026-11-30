@@ -19,6 +19,7 @@ permissions:
 
 jobs:
   run-translation:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     environment: prod
 
@@ -47,7 +48,7 @@ jobs:
 
       # Build the mdBook
       - name: Clean build directory
-         run: rm -rf ./book 2>/dev/null
+        run: rm -rf ./book 2>/dev/null
 
       - name: Build mdBook
         run: |
