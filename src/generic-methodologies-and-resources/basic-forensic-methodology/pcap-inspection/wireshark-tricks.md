@@ -23,7 +23,7 @@ Klikom na _**Analyze** --> **Expert Information**_ dobićete **pregled** onoga �
 
 **Razrešene adrese**
 
-U odeljku _**Statistics --> Resolved Addresses**_ možete pronaći razne informacije koje je Wireshark „**razrešio**“, kao što su port/transport do protokola, MAC adresa do proizvođača itd. Korisno je znati šta učestvuje u komunikaciji.
+U odeljku _**Statistics --> Resolved Addresses**_ možete pronaći razne **informacije** koje je Wireshark „**razrešio**“, kao što su port/transport do protokola, MAC adresa do proizvođača itd. Korisno je znati šta učestvuje u komunikaciji.
 
 ![Tutorijali - Analizirane informacije: U odeljku Statistics -- Resolved Addresses možete pronaći razne informacije koje je Wireshark „razrešio“, kao što su port/transport do protokola, MAC adresa do...](<../../../images/image (893).png>)
 
