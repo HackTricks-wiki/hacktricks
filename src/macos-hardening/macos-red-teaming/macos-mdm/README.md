@@ -42,7 +42,7 @@ Die einfache Registrierung durch DEP ist zwar nützlich, kann aber auch Sicherhe
 - Apples offizielle Methode zum **Festlegen und Erzwingen von Systemkonfigurationen**.
 - Dateiformat, das mehrere Payloads enthalten kann.
 - Basiert auf Property Lists (im XML-Format).
-- „können signiert und verschlüsselt werden, um ihre Herkunft zu validieren, ihre Integrität sicherzustellen und ihren Inhalt zu schützen.“ *Basics* — Seite 70, *iOS Security Guide*, Januar 2018.
+- „können signiert und verschlüsselt werden, um ihre Herkunft zu validieren, ihre Integrität sicherzustellen und ihren Inhalt zu schützen.“ Basics — Seite 70, iOS Security Guide, Januar 2018.
 
 ## Protokolle
 
@@ -108,7 +108,7 @@ oder wenn `sudo profiles show -type enrollment` ausgeführt wird.
 - Aktivierungsdatensatz ist die interne Bezeichnung für das **DEP-„Profil“**.
 - Beginnt, sobald das Gerät mit dem Internet verbunden ist.
 - Wird durch **`CPFetchActivationRecord`** gesteuert.
-- Wird über XPC von **`cloudconfigurationd`** implementiert. Der **„Setup Assistant“** (beim ersten Start des Geräts) oder der Befehl **`profiles`** kontaktiert diesen Daemon, um den Aktivierungsdatensatz abzurufen.
+- Wird über XPC von **`cloudconfigurationd`** implementiert. Der **„Setup Assistant“** (beim ersten Start des Geräts) oder der Befehl **`profiles`** **kontaktiert diesen Daemon**, um den Aktivierungsdatensatz abzurufen.
   - LaunchDaemon (läuft immer als root)
 
 Zum Abrufen des Aktivierungsdatensatzes führt **`MCTeslaConfigurationFetcher`** mehrere Schritte aus. Dieser Prozess verwendet eine Verschlüsselung namens **Absinthe**<sup>[[1]](#references)</sup>.
@@ -145,7 +145,7 @@ Die Antwort ist ein JSON-Dictionary mit wichtigen Daten, darunter:
 - Mit dem **Geräteidentitätszertifikat (von APNS)** signiert
 - Die **Zertifikatskette** enthält ein abgelaufenes **Apple iPhone Device CA**-Zertifikat.
 
-![Schritt 4: DEP-Check-in – Aktivierungsdatensatz abrufen – Schritt 5: Profilabruf: Signiert mit dem Geräteidentitätszertifikat (von APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![Schritt 4: DEP-Check-in – Aktivierungsdatensatz abrufen – Schritt 5: Profilabruf: Signiert mit dem Geräteidentitätszertifikat (von APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### Schritt 6: Profilinstallation
 
@@ -161,11 +161,11 @@ Die Antwort ist ein JSON-Dictionary mit wichtigen Daten, darunter:
 - Beispiel:
   - Certificate-Payloads verwenden CertificateService.xpc.
 
-Ein **Aktivierungsprofil** eines MDM-Anbieters enthält typischerweise die folgenden Payloads:
+Ein **Aktivierungsprofil** eines MDM-Anbieters **enthält typischerweise die folgenden Payloads**:
 
 - `com.apple.mdm`: um das Gerät beim MDM zu **registrieren**
 - `com.apple.security.scep`: um dem Gerät sicher ein **Clientzertifikat** bereitzustellen
-- `com.apple.security.pem`: um **vertrauenswürdige CA-Zertifikate** im System-Keychain des Geräts zu **installieren**
+- `com.apple.security.pem`: um im System-Keychain des Geräts **vertrauenswürdige CA-Zertifikate zu installieren**
 - Die Installation der MDM-Payload entspricht dem **MDM-Check-in in der Dokumentation**.
 - Die Payload **enthält wichtige Eigenschaften**:
 - - MDM-Check-in-URL (**`CheckInURL`**)
