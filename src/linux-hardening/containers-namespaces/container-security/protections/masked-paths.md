@@ -109,7 +109,7 @@ Wat hier interessant is:
 
 ## Runtime-verstekke
 
-| Runtime / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
+| Uitvoeringsomgewing / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
 | --- | --- | --- | --- |
 | Docker Engine | By verstek geaktiveer | Docker definieer ’n versteklys van gemaskerde paaie | blootstelling van host proc/sys-mounts, `--privileged` |
 | Podman | By verstek geaktiveer | Podman pas verstek-gemaskerde paaie toe, tensy dit handmatig ontmasker word | `--security-opt unmask=ALL`, geteikende ontmaskering, `--privileged` |
