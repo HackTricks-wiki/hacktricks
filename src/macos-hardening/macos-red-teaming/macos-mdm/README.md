@@ -42,7 +42,7 @@ DEP가 제공하는 간편한 등록은 유용하지만, 보안 위험을 초래
 - 시스템 구성을 **설정/강제 적용**하는 Apple의 공식 방식입니다.
 - 여러 페이로드를 포함할 수 있는 파일 형식입니다.
 - property list (XML 종류)를 기반으로 합니다.
-- “출처를 검증하고, 무결성을 보장하며, 내용을 보호하기 위해 서명 및 암호화할 수 있습니다.” *Basics — Page 70, iOS Security Guide, January 2018.*
+- “출처를 검증하고, 무결성을 보장하며, 내용을 보호하기 위해 서명 및 암호화할 수 있습니다.” Basics — Page 70, iOS Security Guide, January 2018.
 
 ## 프로토콜
 
@@ -94,7 +94,7 @@ macos-serial-number.md
 
 ![일련번호 - 등록 및 관리 단계: 7. MDM 명령 발행(장치)](<../../../images/image (694).png>)
 
-파일 `/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd`는 등록 프로세스의 상위 수준 "단계"로 볼 수 있는 함수를 내보냅니다.
+파일 `/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd`는 등록 프로세스의 **상위 수준 "단계"** 로 볼 수 있는 함수를 내보냅니다.
 
 ### 4단계: DEP 체크인 - Activation Record 가져오기
 
@@ -105,13 +105,13 @@ macos-serial-number.md
 또는 `sudo profiles show -type enrollment`을 실행할 때 진행됩니다.
 
 - **장치에서 DEP가 활성화되어 있는지** 확인합니다.
-- Activation Record는 내부적으로 DEP “프로파일”을 가리키는 이름입니다.
+- Activation Record는 내부적으로 **DEP “프로파일”** 을 가리키는 이름입니다.
 - 장치가 인터넷에 연결되는 즉시 시작됩니다.
-- **`CPFetchActivationRecord`**가 실행을 주도합니다.
-- XPC를 통해 **`cloudconfigurationd`**가 구현합니다. 장치를 처음 부팅할 때의 **"Setup Assistant**" 또는 **`profiles`** 명령이 Activation Record를 가져오기 위해 **이 데몬에 연결합니다**.
+- **`CPFetchActivationRecord`** 가 실행을 주도합니다.
+- XPC를 통해 **`cloudconfigurationd`** 가 구현합니다. 장치를 처음 부팅할 때의 **"Setup Assistant**" 또는 **`profiles`** 명령이 Activation Record를 가져오기 위해 **이 데몬에 연결합니다**.
   - LaunchDaemon (항상 root로 실행)
 
-**`MCTeslaConfigurationFetcher`**가 Activation Record를 가져오기 위한 몇 가지 단계를 수행합니다. 이 프로세스는 **Absinthe**라는 암호화를 사용합니다.<sup>[[1]](#references)</sup>
+**`MCTeslaConfigurationFetcher`** 가 Activation Record를 가져오기 위한 몇 가지 단계를 수행합니다. 이 프로세스는 **Absinthe**라는 암호화를 사용합니다.<sup>[[1]](#references)</sup>
 
 1. **인증서** 가져오기
    1. GET [https://iprofiles.apple.com/resource/certificate.cer](https://iprofiles.apple.com/resource/certificate.cer)
@@ -142,16 +142,16 @@ macos-serial-number.md
 - **요청은 장치 식별 정보가 포함된 간단한 .plist**입니다.
   - 예: **UDID, OS 버전**.
 - CMS 서명 및 DER 인코딩 형식입니다.
-- **장치 ID 인증서(APNS에서 제공)**를 사용해 서명됩니다.
+- **장치 ID 인증서(APNS에서 제공)** 를 사용해 서명됩니다.
 - **인증서 체인**에는 만료된 **Apple iPhone Device CA**가 포함됩니다.
 
-![4단계: DEP 체크인 - Activation Record 가져오기 - 5단계: 프로파일 검색: 장치 ID 인증서(APNS에서 제공)를 사용해 서명됨](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![4단계: DEP 체크인 - Activation Record 가져오기 - 5단계: 프로파일 검색: 장치 ID 인증서(APNS에서 제공)를 사용해 서명됨](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### 6단계: 프로파일 설치
 
 - 가져온 프로파일은 **시스템에 저장됩니다**.
 - 이 단계는 (**Setup Assistant**에서) 자동으로 시작됩니다.
-- **`CPInstallActivationProfile`**이 실행을 주도합니다.
+- **`CPInstallActivationProfile`** 이 실행을 주도합니다.
 - XPC를 통해 mdmclient가 구현합니다.
   - LaunchDaemon (root로 실행) 또는 LaunchAgent (사용자로 실행), 상황에 따라 다릅니다.
 - Configuration Profile에는 설치할 페이로드가 여러 개 있습니다.
@@ -161,7 +161,7 @@ macos-serial-number.md
 - 예:
   - Certificate Payload는 CertificateService.xpc를 사용합니다.
 
-일반적으로 MDM 벤더가 제공하는 **Activation Profile에는 다음 페이로드가 포함됩니다**.
+일반적으로 MDM 벤더가 제공하는 **Activation Profile** 에는 **다음 페이로드가 포함됩니다**.
 
 - `com.apple.mdm`: 장치를 MDM에 **등록**합니다.
 - `com.apple.security.scep`: 장치에 **클라이언트 인증서**를 안전하게 제공합니다.
@@ -170,10 +170,10 @@ macos-serial-number.md
 - 페이로드에는 **주요 속성**이 포함됩니다.
 - - MDM Check-In URL (**`CheckInURL`**)
   - MDM 명령 폴링 URL (**`ServerURL`**) + 이를 트리거하는 APNs topic
-- MDM 페이로드를 설치하려면 **`CheckInURL`**로 요청을 보냅니다.
-- **`mdmclient`**에서 구현됩니다.
+- MDM 페이로드를 설치하려면 **`CheckInURL`** 로 요청을 보냅니다.
+- **`mdmclient`** 에서 구현됩니다.
 - MDM 페이로드는 다른 페이로드에 의존할 수 있습니다.
-- 특정 인증서에 요청을 고정할 수 있습니다.
+- **특정 인증서에 요청을 고정할 수 있습니다**.
   - 속성: **`CheckInURLPinningCertificateUUIDs`**
   - 속성: **`ServerURLPinningCertificateUUIDs`**
   - PEM 페이로드를 통해 전달됩니다.
@@ -184,7 +184,7 @@ macos-serial-number.md
 ### **7단계: MDM 명령 대기**
 
 - MDM 체크인이 완료되면 벤더가 **APNs를 사용해 푸시 알림을 전송**할 수 있습니다.
-- 알림을 받으면 **`mdmclient`**가 처리합니다.
+- 알림을 받으면 **`mdmclient`** 가 처리합니다.
 - MDM 명령을 폴링하기 위해 ServerURL로 요청을 보냅니다.
 - 이전에 설치된 MDM 페이로드를 사용합니다.
   - 요청 고정에 **`ServerURLPinningCertificateUUIDs`** 사용
