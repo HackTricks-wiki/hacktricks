@@ -6,7 +6,7 @@
 
 Die PID-naamruimte bepaal hoe prosesse genommer word en watter prosesse sigbaar is. Daarom kan ’n container sy eie PID 1 hê, al is dit nie ’n regte masjien nie. Binne die naamruimte sien die werklading wat soos ’n plaaslike prosesboom lyk. Buite die naamruimte sien die host steeds die werklike host-PID’s en die volledige proseslandskap.<sup>[[3]](#references)</sup>
 
-Vanuit ’n sekuriteitsoogpunt is die PID-naamruimte belangrik omdat proses-sigbaarheid waardevol is. Sodra ’n werklading host-prosesse kan sien, kan dit dalk diensname, opdragreëlargumente, geheime wat as prosesargumente deurgegee word, omgewingsafgeleide toestand deur `/proc` en moontlike teikens vir naamruimtebetreding waarneem. As dit meer kan doen as om net daardie prosesse te sien, byvoorbeeld deur seine te stuur of onder die regte omstandighede `ptrace` te gebruik, word die probleem baie ernstiger.
+Vanuit ’n sekuriteitsoogpunt is die PID-naamruimte belangrik omdat proses-sigbaarheid waardevol is. Sodra ’n werklading host-prosesse kan sien, kan dit dalk diensname, opdragreëlargumente, geheime wat as prosesargumente deurgegee word, omgewingsafgeleide toestand deur `/proc` en moontlike teikens vir naamruimtebetreding waarneem. As dit meer kan doen as om net daardie prosesse te sien, byvoorbeeld deur seine te stuur of onder die regte omstandighede ptrace te gebruik, word die probleem baie ernstiger.
 
 ## Werking
 
