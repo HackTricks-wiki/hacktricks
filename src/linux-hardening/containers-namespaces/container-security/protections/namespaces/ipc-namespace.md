@@ -4,13 +4,13 @@
 
 ## 概要
 
-IPC namespace は **System V IPC objects** と **POSIX message queues** を分離します。これには、ホスト上の無関係なプロセス間で本来なら可視となる shared memory segments、semaphores、message queues が含まれます。実際には、これによりコンテナが他の workload やホストに属する IPC objects に気軽に attach することを防ぎます。
+IPC namespace は **System V IPC objects** と **POSIX message queues** を分離します。これには、ホスト上の無関係なプロセス間で本来なら可視となる shared memory segments、semaphores、message queues が含まれます。実際には、これによりコンテナが他の workload やホストに属する IPC objects に気軽に attach することを防ぎます。 <sup>[[1]](#references)</sup>
 
 mount、PID、user namespaces と比較すると、IPC namespace は取り上げられる頻度が低いことが多いですが、重要でないという意味ではありません。Shared memory や関連する IPC mechanisms には、非常に有用な state が含まれている可能性があります。ホストの IPC namespace が exposed になると、workload は inter-process coordination objects や、コンテナ境界を越えることが意図されていなかった data を可視化できる可能性があります。
 
 ## Operation
 
-runtime が新しい IPC namespace を作成すると、process は独自に分離された IPC identifiers のセットを取得します。つまり、`ipcs` などの commands は、その namespace で利用可能な objects のみを表示します。一方、コンテナが host IPC namespace に join すると、それらの objects は共有された global view の一部になります。
+runtime が新しい IPC namespace を作成すると、process は独自に分離された IPC identifiers のセットを取得します。つまり、`ipcs` などの commands は、その namespace で利用可能な objects のみを表示します。一方、コンテナが host IPC namespace に join すると、それらの objects は共有された global view の一部になります。 POSIX 共有メモリオブジェクトには、通常 `/dev/shm` にマウントされる `tmpfs` を通じてアクセスできます。 <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 これは、applications や services が shared memory を多用する environments で特に重要です。コンテナが IPC だけで直接 breakout できない場合でも、namespace が information を leak したり、cross-process interference を可能にしたりすることで、その後の attack に大きく役立つ可能性があります。
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## ランタイムでの利用
 
-Docker と Podman はデフォルトで IPC を分離します。Kubernetes は通常、Pod に独自の IPC namespace を提供します。これは同じ Pod 内のコンテナ間で共有されますが、デフォルトでは host とは共有されません。Host IPC の共有は可能ですが、軽微な runtime オプションではなく、分離性を大きく低下させるものとして扱うべきです。
+Docker と Podman はデフォルトで IPC を分離します。Kubernetes は通常、Pod に独自の IPC namespace を提供します。これは同じ Pod 内のコンテナ間で共有されますが、デフォルトでは host とは共有されません。Host IPC の共有は可能ですが、軽微な runtime オプションではなく、分離性を大きく低下させるものとして扱うべきです。 Kubernetes では、この設定を `hostIPC` フィールドで制御します。 <sup>[[3]](#references)</sup>
 
 ## 設定ミス
 
@@ -86,5 +86,11 @@ mount | grep shm             # Shared-memory mounts, especially /dev/shm
 - 広範な `/dev/shm` mount は、それだけでバグとは限りませんが、一部の環境ではファイル名、artifacts、一時的な secrets が leak する可能性があります。
 
 IPC は、より大きな namespace types ほど注目されることはほとんどありませんが、IPC を多用する環境では、host と共有することは明確な security decision です。
+
+## <span class="translation-source-anchor" id="references"></span>参考資料
+
+- [1] [Linux マニュアル – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Linux マニュアル – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Kubernetes API リファレンス – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
