@@ -33,11 +33,11 @@ Ein Objekt im Dateisystem kann eine **Mindestanforderung an die Integritätsstuf
 echo asd >asd.txt
 icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
 ```
 Weisen Sie der Datei nun eine minimale Integritätsstufe von **High** zu. Dies **muss über eine Konsole** erfolgen, die als **Administrator** ausgeführt wird, da eine reguläre Konsole mit mittlerer Integrität ausgeführt wird und es **nicht erlaubt sein wird**, einem Objekt die Integritätsstufe High zuzuweisen:
 ```
@@ -47,12 +47,12 @@ Successfully processed 1 files; Failed processing 0 files
 
 C:\Users\Public>icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
-Mandatory Label\High Mandatory Level:(NW)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
+        Mandatory Label\High Mandatory Level:(NW)
 ```
 Der Benutzer `DESKTOP-IDJHTKP\user` verfügt über **FULL privileges** für die Datei, da dieser Benutzer sie erstellt hat. Das Mandatory Label verhindert jedoch, dass der Benutzer die Datei verändert, solange der Prozess nicht mit High integrity ausgeführt wird. Der Benutzer kann sie weiterhin lesen, da die angezeigte Mandatory Policy `(NW)` lautet, also no-write-up:
 ```
@@ -72,11 +72,11 @@ Das folgende Beispiel verwendet eine Kopie von `cmd.exe` unter `C:\Windows\Syste
 ```
 icacls C:\Windows\System32\cmd-low.exe
 C:\Windows\System32\cmd-low.exe NT AUTHORITY\SYSTEM:(I)(F)
-BUILTIN\Administrators:(I)(F)
-BUILTIN\Users:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
-Mandatory Label\Low Mandatory Level:(NW)
+                                BUILTIN\Administrators:(I)(F)
+                                BUILTIN\Users:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
+                                Mandatory Label\Low Mandatory Level:(NW)
 ```
 Wenn ich nun `cmd-low.exe` ausführe, wird es **unter einer niedrigen Integritätsstufe** statt unter einer mittleren ausgeführt:
 
