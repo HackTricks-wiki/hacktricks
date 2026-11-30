@@ -33,11 +33,11 @@ Object katika file system inaweza kuwa na **minimum integrity-level requirement*
 echo asd >asd.txt
 icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
 ```
 Sasa, weka kiwango cha chini cha integrity cha **High** kwenye faili. Hili **lazima lifanywe kutoka kwenye console** inayoendeshwa kama **administrator**, kwa sababu console ya kawaida huendeshwa katika integrity ya Medium na **haitaruhusiwa** kuweka integrity ya High kwenye object:
 ```
@@ -47,12 +47,12 @@ Successfully processed 1 files; Failed processing 0 files
 
 C:\Users\Public>icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
-Mandatory Label\High Mandatory Level:(NW)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
+        Mandatory Label\High Mandatory Level:(NW)
 ```
 Mtumiaji `DESKTOP-IDJHTKP\user` ana **ruhusa KAMILI** juu ya faili kwa sababu mtumiaji huyo ndiye aliyeiunda. Hata hivyo, mandatory label inamzuia mtumiaji kurekebisha faili isipokuwa mchakato unaendesha katika kiwango cha High integrity. Mtumiaji bado anaweza kuisoma kwa sababu sera ya mandatory iliyoonyeshwa ni `(NW)`, au no-write-up:
 ```
@@ -72,11 +72,11 @@ Mfano ufuatao unatumia nakala ya `cmd.exe` katika `C:\Windows\System32\cmd-low.e
 ```
 icacls C:\Windows\System32\cmd-low.exe
 C:\Windows\System32\cmd-low.exe NT AUTHORITY\SYSTEM:(I)(F)
-BUILTIN\Administrators:(I)(F)
-BUILTIN\Users:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
-Mandatory Label\Low Mandatory Level:(NW)
+                                BUILTIN\Administrators:(I)(F)
+                                BUILTIN\Users:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
+                                Mandatory Label\Low Mandatory Level:(NW)
 ```
 Sasa, ninapoendesha `cmd-low.exe`, itaendeshwa **chini ya kiwango cha uadilifu cha chini** badala ya cha wastani:
 
