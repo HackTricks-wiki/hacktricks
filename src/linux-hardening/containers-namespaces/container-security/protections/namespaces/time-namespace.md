@@ -4,7 +4,7 @@
 
 ## Überblick
 
-Der Time Namespace virtualisiert ausgewählte Uhren im Monotonic-Stil anstelle der Wall Clock des Hosts. In der Praxis bedeutet dies private Offsets für **`CLOCK_MONOTONIC`** und **`CLOCK_BOOTTIME`** sowie die eng verwandten Ansichten **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** und **`CLOCK_BOOTTIME_ALARM`**. **`CLOCK_REALTIME`** wird nicht virtualisiert, daher sehen `date` und die Logik für das Ablaufdatum von Zertifikaten weiterhin die Wall Clock des Hosts, sofern kein anderer Mechanismus eingreift.<sup>[[1]](#references)</sup>
+Der Time Namespace virtualisiert ausgewählte Uhren im Monotonic-Stil anstelle der Wall Clock des Hosts. In der Praxis bedeutet dies private Offsets für **`CLOCK_MONOTONIC`** und **`CLOCK_BOOTTIME`** sowie die eng verwandten Ansichten **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** und **`CLOCK_BOOTTIME_ALARM`**. **`CLOCK_REALTIME`** wird **nicht** virtualisiert, daher sehen `date` und die Logik für das Ablaufdatum von Zertifikaten weiterhin die Wall Clock des Hosts, sofern kein anderer Mechanismus eingreift.<sup>[[1]](#references)</sup>
 
 Der Hauptzweck besteht darin, dass ein Prozess kontrollierte Offsets für die vergangene Zeit beobachten kann, ohne die globale Zeitanzeige des Hosts zu verändern. Dies ist für Checkpoint/Restore-Workflows, deterministische Tests und fortgeschrittenes Runtime-Verhalten nützlich. Im Gegensatz zu Mount- oder User-Namespaces ist dies normalerweise keine zentrale Isolation Control, trägt aber dennoch dazu bei, die Prozessumgebung stärker in sich geschlossen zu machen.
 
@@ -67,15 +67,15 @@ Diese Flags sind hauptsächlich eine Verbesserung der Benutzerfreundlichkeit, ma
 Time-Namespaces werden weniger universell verwendet als Mount- oder PID-Namespaces und sind neuer. Die OCI Runtime Specification v1.1 fügte explizite Unterstützung für den `time`-Namespace und das Feld `linux.timeOffsets` hinzu, und moderne Runtimes können diese Daten in den Kernel-Bootstrap-Ablauf übertragen. Ein minimales OCI-Fragment sieht folgendermaßen aus:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Das ist wichtig, weil es time namespacing von einem speziellen Kernel-Primitiv zu etwas macht, das runtimes portabel anfordern können. Es erklärt außerdem, warum die Interna von runtimes einen expliziten Synchronisierungsschritt benötigen: Der Offset muss in `/proc/<pid>/timens_offsets` geschrieben werden, bevor der Container-payload vollständig in den neuen Namespace eintritt.
