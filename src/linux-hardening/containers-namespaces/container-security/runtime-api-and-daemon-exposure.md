@@ -217,7 +217,7 @@ Burada dikkat çekici olanlar:
 
 ## Runtime Varsayılanları
 
-| Runtime / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
+| Çalışma zamanı / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
 | --- | --- | --- | --- |
 | Docker Engine | Varsayılan olarak yerel Unix socket | `dockerd` yerel socket üzerinde dinler ve daemon genellikle root yetkileriyle çalışır | `/var/run/docker.sock` bağlamak, `tcp://...:2375` adresini dışarı açmak, `2376` üzerinde zayıf veya eksik TLS kullanmak |
 | Podman | Varsayılan olarak daemonless CLI | Olağan yerel kullanım için uzun süre çalışan ayrıcalıklı bir daemon gerekmez; `podman system service` etkinleştirildiğinde API socket'leri yine de dışarı açılabilir | `podman.sock` dışarı açmak, servisi geniş erişime açmak, root yetkileriyle API kullanmak |
