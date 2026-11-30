@@ -14,7 +14,7 @@
 - **name**: Το μοναδικό όνομα του κανόνα, που χρησιμοποιείται για την αναγνώριση και την αναφορά σε αυτόν μέσα στο authorization system.
 - **type**: Καθορίζει τον τύπο του κανόνα και περιορίζεται στις τιμές 1 ή 2 για τον ορισμό της authorization logic.
 - **class**: Κατηγοριοποιεί τον κανόνα σε συγκεκριμένη κλάση και πρέπει να είναι θετικός ακέραιος.
-- Οι συνήθεις rule classes περιλαμβάνουν τις `allow`, `deny`, `user`, `rule` και `evaluate-mechanisms`. Τα mechanisms μπορεί να είναι built-ins ή Security Agent plug-ins στο `/System/Library/CoreServices/SecurityAgentPlugins/` ή στο `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
+  - Οι συνήθεις rule classes περιλαμβάνουν τις `allow`, `deny`, `user`, `rule` και `evaluate-mechanisms`. Τα mechanisms μπορεί να είναι built-ins ή Security Agent plug-ins στο `/System/Library/CoreServices/SecurityAgentPlugins/` ή στο `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
 - **group**: Υποδεικνύει την ομάδα χρηστών που σχετίζεται με τον κανόνα για authorization βάσει ομάδας.
 - **kofn**: Αναπαριστά την παράμετρο "k-of-n", η οποία καθορίζει πόσοι subrules πρέπει να ικανοποιούνται από ένα συνολικό πλήθος.
 - **timeout**: Καθορίζει τη διάρκεια σε δευτερόλεπτα πριν λήξει το authorization που χορηγήθηκε από τον κανόνα.
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 Ο ακόλουθος αποκωδικοποιημένος κανόνας απεικονίζει το `authenticate-admin-nonshared` σε μια τεκμηριωμένη έκδοση του macOS:<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
