@@ -4,7 +4,7 @@
 
 ## Muhtasari
 
-Time namespace hubadilisha clocks zilizochaguliwa za aina ya monotonic badala ya kubadilisha saa ya ukutani ya host. Kwa vitendo, hii inamaanisha offsets binafsi za **`CLOCK_MONOTONIC`** na **`CLOCK_BOOTTIME`**, pamoja na views zinazohusiana kwa karibu za **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`**, na **`CLOCK_BOOTTIME_ALARM`**. Haibadilishi **`CLOCK_REALTIME`**, hivyo `date` na logic ya certificate-expiry bado huona saa ya ukutani ya host isipokuwa mechanism nyingine iingilie.<sup>[[1]](#references)</sup>
+Time namespace hubadilisha clocks zilizochaguliwa za aina ya monotonic badala ya kubadilisha saa ya ukutani ya host. Kwa vitendo, hii inamaanisha offsets binafsi za **`CLOCK_MONOTONIC`** na **`CLOCK_BOOTTIME`**, pamoja na views zinazohusiana kwa karibu za **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`**, na **`CLOCK_BOOTTIME_ALARM`**. **Haibadilishi** **`CLOCK_REALTIME`**, hivyo `date` na logic ya certificate-expiry bado huona saa ya ukutani ya host isipokuwa mechanism nyingine iingilie.<sup>[[1]](#references)</sup>
 
 Kusudi kuu ni kuipa process uwezo wa kuona offsets zinazodhibitiwa za elapsed-time bila kubadilisha mtazamo wa muda wa host kwa ujumla. Hii ni muhimu kwa workflows za checkpoint/restore, deterministic testing, na tabia za hali ya juu za runtime. Kwa kawaida si control kuu ya isolation kwa kiwango sawa na mount au user namespaces, lakini bado husaidia kufanya mazingira ya process yajitegemee zaidi.
 
@@ -67,15 +67,15 @@ Flags hizi hasa ni uboreshaji wa usability, lakini pia hurahisisha kutambua feat
 Time namespaces ni mpya zaidi na hazijatumika kwa upana sawa na mount au PID namespaces. OCI Runtime Specification v1.1 iliongeza support ya moja kwa moja kwa `time` namespace na field ya `linux.timeOffsets`, na runtimes za kisasa zinaweza kuhamisha data hiyo hadi kwenye kernel bootstrap flow. OCI fragment ya msingi inaonekana hivi:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Hili ni muhimu kwa sababu linabadilisha time namespacing kutoka kernel primitive ya matumizi maalum kuwa kitu ambacho runtimes zinaweza kuomba kwa njia inayofanya kazi kwenye mifumo mbalimbali. Pia linaeleza kwa nini runtime internals zinahitaji hatua ya wazi ya synchronization: offset lazima iandikwe kwenye `/proc/<pid>/timens_offsets` kabla payload ya container haijaingia kikamilifu kwenye namespace mpya.
