@@ -128,7 +128,7 @@ O que é interessante aqui:
 | Docker Engine | Não habilitado por padrão | Habilitado explicitamente com `--security-opt no-new-privileges=true`; também existe um padrão para todo o daemon via `dockerd --no-new-privileges` | omitir a flag, `--privileged` |
 | Podman | Não habilitado por padrão | Habilitado explicitamente com `--security-opt no-new-privileges` ou configuração de segurança equivalente | omitir a opção, `--privileged` |
 | Kubernetes | Controlado pela policy do workload | `allowPrivilegeEscalation: false` solicita o efeito, mas `privileged: true` e `CAP_SYS_ADMIN` o mantêm efetivamente habilitado | `allowPrivilegeEscalation: true`, `privileged: true`, adicionar `CAP_SYS_ADMIN` |
-| containerd / CRI-O no Kubernetes | Segue as configurações do workload do Kubernetes / `OCI process.noNewPrivileges` | Geralmente herdado do security context do Pod e convertido na configuração do runtime OCI | igual à linha do Kubernetes |
+| containerd / CRI-O no Kubernetes | Segue as configurações do workload do Kubernetes / OCI `process.noNewPrivileges` | Geralmente herdado do security context do Pod e convertido na configuração do runtime OCI | igual à linha do Kubernetes |
 
 Essa proteção geralmente está ausente simplesmente porque ninguém a habilitou, não porque o runtime não ofereça suporte a ela.
 
