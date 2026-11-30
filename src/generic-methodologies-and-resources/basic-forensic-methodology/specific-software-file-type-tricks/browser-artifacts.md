@@ -102,7 +102,7 @@ Die meeste gebruikersdata kan in die **Default/**- of **ChromeDefaultData/**-vou
 
 Soos jy in die vorige afdelings kan sien, gebruik beide Chrome en Firefox **SQLite**-databasisse om data te stoor. Dit is moontlik om **geskrapte inskrywings te herwin met die nutsmiddel** [**sqlparse**](https://github.com/padfoot999/sqlparse) **of** [**sqlparse_gui**](https://github.com/mdegrazia/SQLite-Deleted-Records-Parser/releases).
 
-## Internet Explorer 11
+## **Internet Explorer 11**
 
 Internet Explorer 11 bestuur sy data en metadata op verskeie plekke. Dit help om gestoorde inligting en die ooreenstemmende besonderhede te skei vir maklike toegang en bestuur.
 
