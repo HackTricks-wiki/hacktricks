@@ -76,7 +76,9 @@ GUID 分区表（GPT）为每个分区存储一个唯一的 GUID，并使用主�
 
 - GPT 通过保护性 MBR 保持向后兼容。该功能位于旧版 MBR 空间中，旨在防止较旧的、基于 MBR 的实用程序错误覆盖 GPT 磁盘，从而保护 GPT 格式磁盘上的数据完整性。
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![GPT 磁盘布局，包含保护性 MBR、主分区表和磁盘末尾的备份表](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **混合 MBR（LBA 0 + GPT）**
 
