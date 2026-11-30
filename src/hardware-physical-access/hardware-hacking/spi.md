@@ -51,7 +51,7 @@ Die Ausgabedatei kann die Endung `.bin`, `.rom` oder eine andere haben; anhand d
 
 In manchen Datenblättern sind die Pins des Targets mit `DI` und `DO` bezeichnet: Bei einer herkömmlichen Flash-Verbindung mit einer Datenleitung wird **MOSI/COPI des Controllers mit DI** und **MISO/CIPO des Controllers mit DO** verbunden. Prüfe das Datenblatt des Targets, da Dual-/Quad-I/O-Bausteine dieselben Pins in anderen Modi anders verwenden.
 
-![CH341A EEPROM Programmer and Reader - Bus Pirate + flashrom: Note that even if the PINOUT of the Pirate Bus indicates pins for MOSI and MISO to connect to SPI however some SPIs may...](<../../images/image (360).png>)
+![SPI-Adapter mit angeschlossenen Prüfklemmen und sichtbaren Pinbeschriftungen](<../../images/image (360).png>)
 
 Unter Windows oder Linux kannst du das Programm [**`flashrom`**](https://www.flashrom.org/Flashrom) verwenden, um den Inhalt des Flash-Speichers mit einem Befehl wie diesem auszulesen:
 
