@@ -29,7 +29,7 @@ Wenn Sie feststellen, dass eine interessante Datei wie `/etc/shadow` geändert w
 ```bash
 docker cp wordpress:/etc/shadow shadow
 ```
-Du kannst es auch mit dem Original vergleichen, indem du einen neuen Container startest und die Datei daraus extrahierst:<sup>[[2]](#references)[[3]](#references)</sup>
+Du kannst es auch **mit dem Original vergleichen**, indem du einen neuen Container startest und die Datei daraus extrahierst:<sup>[[2]](#references)[[3]](#references)</sup>
 ```bash
 docker run -d lamp-wordpress
 docker cp b5d53e8b468e:/etc/shadow original_shadow #Get the file from the newly created container
