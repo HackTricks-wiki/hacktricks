@@ -100,7 +100,7 @@ Chromium प्रोफ़ाइल की `Local Extension Settings/<extension
 
 ## **SQLite DB Data Recovery**
 
-जैसा कि पिछले अनुभागों में देखा जा सकता है, Chrome और Firefox दोनों डेटा स्टोर करने के लिए **SQLite** डेटाबेस का उपयोग करते हैं। **टूल** [**sqlparse**](https://github.com/padfoot999/sqlparse) **या** [**sqlparse_gui**](https://github.com/mdegrazia/SQLite-Deleted-Records-Parser/releases) **की मदद से हटाई गई entries को रिकवर करना संभव है**।
+जैसा कि पिछले अनुभागों में देखा जा सकता है, Chrome और Firefox दोनों डेटा स्टोर करने के लिए **SQLite** डेटाबेस का उपयोग करते हैं। टूल [**sqlparse**](https://github.com/padfoot999/sqlparse) **या** [**sqlparse_gui**](https://github.com/mdegrazia/SQLite-Deleted-Records-Parser/releases) **की मदद से हटाई गई entries को रिकवर करना संभव है**।
 
 ## **Internet Explorer 11**
 
