@@ -33,11 +33,11 @@ Windows також визначає значення цілісності зах
 echo asd >asd.txt
 icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
 ```
 Тепер призначте файлу мінімальний рівень цілісності **High**. Це **потрібно виконати з консолі**, запущеної **від імені адміністратора**, оскільки звичайна консоль працює з рівнем цілісності Medium і **не зможе призначити рівень High об’єкту**:
 ```
@@ -47,14 +47,14 @@ Successfully processed 1 files; Failed processing 0 files
 
 C:\Users\Public>icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
-Mandatory Label\High Mandatory Level:(NW)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
+        Mandatory Label\High Mandatory Level:(NW)
 ```
-Користувач `DESKTOP-IDJHTKP\user` має **повні привілеї** щодо файла, оскільки саме цей користувач його створив. Однак мандатна мітка не дозволяє користувачу змінювати файл, якщо процес не запущено з **високим рівнем цілісності**. Користувач усе ще може читати його, оскільки відображена мандатна політика має значення `(NW)`, тобто no-write-up:
+Користувач `DESKTOP-IDJHTKP\user` має **повні привілеї** щодо файла, оскільки саме цей користувач його створив. Однак мандатна мітка не дозволяє користувачу змінювати файл, якщо процес не запущено з високим рівнем цілісності. Користувач усе ще може читати його, оскільки відображена мандатна політика має значення `(NW)`, тобто no-write-up:
 ```
 echo 1234 > asd.txt
 Access is denied.
@@ -72,11 +72,11 @@ Access is denied.
 ```
 icacls C:\Windows\System32\cmd-low.exe
 C:\Windows\System32\cmd-low.exe NT AUTHORITY\SYSTEM:(I)(F)
-BUILTIN\Administrators:(I)(F)
-BUILTIN\Users:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
-Mandatory Label\Low Mandatory Level:(NW)
+                                BUILTIN\Administrators:(I)(F)
+                                BUILTIN\Users:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
+                                Mandatory Label\Low Mandatory Level:(NW)
 ```
 Тепер, коли я запускаю `cmd-low.exe`, він **працюватиме на низькому рівні цілісності** замість середнього:
 
