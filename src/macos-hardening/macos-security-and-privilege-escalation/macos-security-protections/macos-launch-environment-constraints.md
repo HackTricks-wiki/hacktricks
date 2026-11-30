@@ -17,9 +17,9 @@ Es gibt 4 Arten von Beschränkungen:
 - **Responsible Constraints**: Beschränkungen, die für den **Prozess gelten, der den Dienst aufruft**, wenn eine XPC-Kommunikation stattfindet
 - **Library load constraints**: Verwenden Sie Library-Load-Beschränkungen, um gezielt festzulegen, welcher Code geladen werden kann
 
-Wenn ein Prozess also versucht, einen anderen Prozess zu starten – indem er `execve(_:_:_:)` oder `posix_spawn(_:_:_:_:_:_:)` aufruft –, überprüft das Betriebssystem, ob die **ausführbare** Datei ihre **eigene Self Constraint** **erfüllt**. Außerdem wird geprüft, ob die ausführbare Datei des **übergeordneten Prozesses** die **Parent Constraint** der ausführbaren Datei erfüllt und ob die ausführbare Datei des **verantwortlichen Prozesses** die **Responsible Constraint des ausführbaren Prozesses** erfüllt. Wird eine dieser Launch-Beschränkungen nicht erfüllt, führt das Betriebssystem das Programm nicht aus.
+Wenn ein Prozess also versucht, einen anderen Prozess zu starten – indem er `execve(_:_:_:)` oder `posix_spawn(_:_:_:_:_:_:)` aufruft –, überprüft das Betriebssystem, ob die **ausführbare** Datei ihre **eigene Self Constraint** **erfüllt**. Außerdem wird geprüft, ob die ausführbare Datei des **übergeordneten** **Prozesses** die **Parent Constraint** der ausführbaren Datei **erfüllt** und ob die ausführbare Datei des **verantwortlichen** **Prozesses** **die Responsible Process Constraint der ausführbaren Datei erfüllt**. Wird eine dieser Launch-Beschränkungen nicht erfüllt, führt das Betriebssystem das Programm nicht aus.
 
-Wenn beim Laden einer Bibliothek ein Teil der **Library Constraint nicht erfüllt ist**, **lädt** Ihr Prozess die Bibliothek **nicht**.
+Wenn beim Laden einer Bibliothek ein Teil der **Library Constraint nicht erfüllt ist**, wird die Bibliothek von Ihrem Prozess **nicht geladen**.
 
 ## LC-Kategorien
 
@@ -36,7 +36,7 @@ Die [**Fakten, die eine LC verwenden kann, sind dokumentiert**](https://develope
   - Innerhalb von /System...
 - ...
 
-Beim Signieren einer Apple-Binärdatei **wird sie einer LC-Kategorie im Trust Cache zugeordnet**.
+Beim Signieren einer Apple-Binärdatei **wird sie einer LC-Kategorie zugeordnet**, die im **Trust Cache** steht.
 
 - Die **LC-Kategorien von iOS 16** wurden [**hier reverse-engineered und dokumentiert**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056).<sup>[[6]](#references)</sup>
 - Die aktuellen **LC-Kategorien (macOS 14 – Sonoma)** wurden reverse-engineered; ihre [**Beschreibungen finden Sie hier**](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53).<sup>[[7]](#references)</sup>
