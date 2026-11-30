@@ -14,7 +14,7 @@ System defaults は、従来 `/System/Library/Security/authorization.plist` か�
 - **name**: authorization system 内で rule を識別および参照するために使用される、一意な rule の名前。
 - **type**: rule の type を指定します。authorization logic を定義するため、値 1 または 2 に制限されています。
 - **class**: rule を特定の class に分類します。正の integer である必要があります。
-- 一般的な rule classes には `allow`、`deny`、`user`、`rule`、`evaluate-mechanisms` があります。Mechanisms には built-ins、または `/System/Library/CoreServices/SecurityAgentPlugins/` や `/Library/Security/SecurityAgentPlugins/` にある Security Agent plug-ins を使用できます。<sup>[[2]](#references)</sup>
+  - 一般的な rule classes には `allow`、`deny`、`user`、`rule`、`evaluate-mechanisms` があります。Mechanisms には built-ins、または `/System/Library/CoreServices/SecurityAgentPlugins/` や `/Library/Security/SecurityAgentPlugins/` にある Security Agent plug-ins を使用できます。<sup>[[2]](#references)</sup>
 - **group**: group-based authorization において、rule に関連付けられた user group を示します。
 - **kofn**: "k-of-n" parameter を表し、合計数のうち、満たす必要がある subrules の数を決定します。
 - **timeout**: rule によって付与された authorization が expire するまでの秒数を定義します。
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 以下のデコードされたルールは、文書化されたmacOSバージョンにおける`authenticate-admin-nonshared`を示しています。<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
