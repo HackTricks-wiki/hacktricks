@@ -502,7 +502,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 ### Gefährliche Primitives, die man sich merken sollte
 
 - `eval()` / `exec()` sind **keine** Sandboxes.
-- `ast.literal_eval()` führt keinen Python-Code aus, kann aber mit vom Angreifer kontrollierten Eingaben für einen Speicher- / CPU-DoS missbraucht werden.
+- `ast.literal_eval()` führt **keinen** Python-Code aus, kann aber mit vom Angreifer kontrollierten Eingaben für einen Speicher- / CPU-DoS missbraucht werden.
 - `pickle.loads()` ist **nicht sicher**; deserialisiere niemals vom Angreifer kontrollierte Bytes.
 - Weitere offensive Tricks findest du unter [Python-Sandboxen umgehen](bypass-python-sandboxes/README.md), [Python-interne Read-Gadgets](python-internal-read-gadgets.md) und [Python-Deserialisierung](../../pentesting-web/deserialization/README.md).
 
