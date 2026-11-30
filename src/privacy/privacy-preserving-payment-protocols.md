@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-Advanced payment systems can hide a payer from the merchant, hide a recipient or amount from a public ledger, or prevent a mint from linking withdrawal to redemption. These are different properties. None erases acquisition, device, network, delivery, accounting, sanctions or endpoint records.
+Сучасні платіжні системи можуть приховувати особу платника від продавця, одержувача чи суму від спостерігачів публічного реєстру або унеможливлювати для емітента електронних грошей зіставлення зняття коштів із їх погашенням. Це різні властивості. Жодна з них не стирає записів про отримання коштів, пристрої, мережу, доставку, бухгалтерський облік, санкції чи кінцеві пристрої.
 
 [Anonymous Payment Technique Catalog](anonymous-payment-techniques.md) надає стандартизовані записи `Pros`, `Cons`, покрокову `Procedure` і `Detection` для кожної платіжної категорії. Ця сторінка розширює інформацію про advanced protocols.
 
@@ -129,7 +129,7 @@ Privacy і audit можуть співіснувати:
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
-- [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)
+- [2] [Zcash — уніфіковані адреси](https://z.cash/learn/what-are-zcash-unified-addresses/) і [The Orchard Book — ключі й адреси](https://zcash.github.io/orchard/design/keys.html)
 - [3] [ZIP 224 — Orchard Shielded Protocol](https://zips.z.cash/zip-0224)
 - [4] [Документація GNU Taler](https://docs.taler.net/) and [Merchant Manual — About GNU Taler](https://docs.taler.net/taler-merchant-manual.html)
 - [5] [Fedimint — Як це працює](https://fedimint.org/users/how-it-works), [How federations work](https://fedimint.org/guardians/how-federations-work), and [Threshold blind signatures](https://docs.fedimint.org/crypto/index.html)
