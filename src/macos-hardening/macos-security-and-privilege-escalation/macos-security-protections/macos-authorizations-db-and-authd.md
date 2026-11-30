@@ -14,7 +14,7 @@ Jedwali la `rules` lililoonekana kwenye build iliyoandikwa lina columns zifuataz
 - **name**: Jina la kipekee la rule linalotumika kuitambua na kuirejelea ndani ya authorization system.
 - **type**: Hubainisha aina ya rule, ikiwa na kikomo cha values 1 au 2 ili kufafanua authorization logic yake.
 - **class**: Huainisha rule katika class maalum, na lazima iwe positive integer.
-- Rule classes za kawaida ni `allow`, `deny`, `user`, `rule`, na `evaluate-mechanisms`. Mechanisms zinaweza kuwa built-ins au Security Agent plug-ins zilizo chini ya `/System/Library/CoreServices/SecurityAgentPlugins/` au `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
+  - Rule classes za kawaida ni `allow`, `deny`, `user`, `rule`, na `evaluate-mechanisms`. Mechanisms zinaweza kuwa built-ins au Security Agent plug-ins zilizo chini ya `/System/Library/CoreServices/SecurityAgentPlugins/` au `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
 - **group**: Huonyesha user group inayohusishwa na rule kwa ajili ya group-based authorization.
 - **kofn**: Inawakilisha parameter ya "k-of-n", inayoamua ni subrules ngapi lazima zitimizwe kati ya jumla fulani.
 - **timeout**: Hufafanua muda kwa sekunde kabla ya authorization iliyotolewa na rule ku-expire.
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 Kanuni iliyodekodishwa ifuatayo inaonyesha `authenticate-admin-nonshared` kwenye toleo la macOS lililoandikwa:<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
