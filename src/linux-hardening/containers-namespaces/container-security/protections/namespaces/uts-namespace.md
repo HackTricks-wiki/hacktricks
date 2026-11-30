@@ -4,7 +4,7 @@
 
 ## Επισκόπηση
 
-Το UTS namespace απομονώνει το **hostname** και το **NIS domain name** που βλέπει η διεργασία. Εκ πρώτης όψεως, αυτό μπορεί να φαίνεται ασήμαντο σε σύγκριση με τα mount, PID ή user namespaces, αλλά αποτελεί μέρος αυτού που κάνει ένα container να φαίνεται σαν ξεχωριστός host. Μέσα στο namespace, το workload μπορεί να βλέπει και, σε ορισμένες περιπτώσεις, να αλλάζει ένα hostname που είναι τοπικό για το συγκεκριμένο namespace αντί να είναι global για το machine.
+Το UTS namespace απομονώνει το **hostname** και το **NIS domain name** που βλέπει η διεργασία. Εκ πρώτης όψεως, αυτό μπορεί να φαίνεται ασήμαντο σε σύγκριση με τα mount, PID ή user namespaces, αλλά αποτελεί μέρος αυτού που κάνει ένα container να φαίνεται σαν ξεχωριστός host. Μέσα στο namespace, το workload μπορεί να βλέπει και, σε ορισμένες περιπτώσεις, να αλλάζει ένα hostname που είναι τοπικό για το συγκεκριμένο namespace αντί να είναι global για το machine. <sup>[[1]](#references)</sup>
 
 Από μόνο του, αυτό συνήθως δεν αποτελεί το επίκεντρο ενός breakout. Ωστόσο, όταν το host UTS namespace είναι shared, μια επαρκώς privileged διεργασία μπορεί να επηρεάσει ρυθμίσεις που σχετίζονται με την ταυτότητα του host, κάτι που μπορεί να έχει operational και περιστασιακά security επιπτώσεις.
 
@@ -21,7 +21,7 @@ hostname
 
 ## Χρήση κατά το Runtime
 
-Τα κανονικά containers αποκτούν ένα isolated UTS namespace. Τα Docker και Podman μπορούν να συνδεθούν στο UTS namespace του host μέσω του `--uts=host`, ενώ παρόμοια μοτίβα διαμοιρασμού του host μπορεί να εμφανίζονται και σε άλλα runtimes και orchestration systems. Τις περισσότερες φορές, ωστόσο, το private UTS isolation αποτελεί απλώς μέρος της κανονικής ρύθμισης του container και απαιτεί ελάχιστη προσοχή από τον operator.
+Τα κανονικά containers αποκτούν ένα isolated UTS namespace. Τα Docker και Podman μπορούν να συνδεθούν στο UTS namespace του host μέσω του `--uts=host`, ενώ παρόμοια μοτίβα διαμοιρασμού του host μπορεί να εμφανίζονται και σε άλλα runtimes και orchestration systems. Τις περισσότερες φορές, ωστόσο, το private UTS isolation αποτελεί απλώς μέρος της κανονικής ρύθμισης του container και απαιτεί ελάχιστη προσοχή από τον operator. <sup>[[2]](#references)</sup>
 
 ## Security Impact
 
@@ -69,5 +69,10 @@ cat /proc/sys/kernel/hostname   # Kernel hostname value in this namespace
 - Συνήθως αυτό το εύρημα έχει χαμηλότερη προτεραιότητα από ζητήματα PID, mount ή user namespace, αλλά εξακολουθεί να επιβεβαιώνει πόσο απομονωμένη είναι πραγματικά η διεργασία.
 
 Στα περισσότερα περιβάλλοντα, το UTS namespace θεωρείται καλύτερα ένα υποστηρικτικό επίπεδο απομόνωσης. Σπάνια είναι το πρώτο πράγμα που εξετάζεις σε ένα breakout, αλλά εξακολουθεί να αποτελεί μέρος της συνολικής συνέπειας και ασφάλειας της προβολής του container.
+
+## <span class="translation-source-anchor" id="references"></span>Πηγές
+
+- [1] [Εγχειρίδιο Linux – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Χώροι ονομάτων για κοντέινερ Linux](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
