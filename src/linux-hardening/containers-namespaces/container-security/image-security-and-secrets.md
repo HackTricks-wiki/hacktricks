@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Overview
+## 概要
 
-Container security は workload が起動される前から始まります。image によって、どの binary、interpreter、library、startup script、embedded configuration が production に到達するかが決まります。image に backdoor が仕込まれている、古い状態である、または secret が埋め込まれた状態で build されている場合、その後に行われる runtime hardening は、すでに侵害された artifact に対して実施されることになります。
+Container security は workload が起動される前から始まります。image によって、どの binary、interpreter、library、startup script、embedded configuration が production に到達するかが決まります。image に backdoor が仕込まれている、古い状態である、または secret が埋め込まれた状態で build されている場合、その後に行われる runtime hardening は、すでに侵害された artifact に対して実施されることになります。 <sup>[[1]](#references)</sup>
 
 そのため、image provenance、vulnerability scanning、signature verification、secret handling は、namespace や seccomp と同じ文脈で扱う必要があります。これらは lifecycle の別の段階を保護しますが、ここでの問題が、後から runtime が封じ込めなければならない attack surface を決定することがよくあります。
 
@@ -12,7 +12,7 @@ Container security は workload が起動される前から始まります。ima
 
 image は Docker Hub のような public registry や、組織が運用する private registry から取得されます。security 上の問題は、単に image がどこに存在するかではなく、team が provenance と integrity を確認できるかどうかです。public source から unsigned または追跡が不十分な image を pull すると、malicious または改ざんされた content が production に入り込む risk が高まります。内部でホストされている registry であっても、明確な ownership、review、trust policy が必要です。
 
-Docker Content Trust は、歴史的に Notary と TUF の概念を使用して signed image を要求していました。正確な ecosystem は進化していますが、変わらず有用な教訓は、image の identity と integrity は仮定するのではなく、検証可能にすべきだということです。
+Docker Content Trust は、歴史的に Notary と TUF の概念を使用して signed image を要求していました。正確な ecosystem は進化していますが、変わらず有用な教訓は、image の identity と integrity は仮定するのではなく、検証可能にすべきだということです。 <sup>[[2]](#references)</sup>
 
 Example historical Docker Content Trust workflow:
 ```bash
@@ -24,7 +24,7 @@ tar -zcvf private_keys_backup.tar.gz ~/.docker/trust/private
 
 ## Vulnerability Scanning
 
-Image scanning は、2つの異なる疑問への回答に役立ちます。1つ目は、その image に既知の脆弱な package や library が含まれているかどうかです。2つ目は、その image が attack surface を拡大する不要な software を持ち込んでいないかどうかです。debugging tools、shell、interpreter、古い package でいっぱいの image は、exploit しやすいだけでなく、把握も困難です。
+Image scanning は、2つの異なる疑問への回答に役立ちます。1つ目は、その image に既知の脆弱な package や library が含まれているかどうかです。2つ目は、その image が attack surface を拡大する不要な software を持ち込んでいないかどうかです。debugging tools、shell、interpreter、古い package でいっぱいの image は、exploit しやすいだけでなく、把握も困難です。 <sup>[[3]](#references)</sup>
 
 一般的に使用される scanner の例には、次のようなものがあります：
 ```bash
@@ -37,7 +37,7 @@ clair-scanner -w example-alpine.yaml --ip YOUR_LOCAL_IP alpine:3.5
 
 ## Build-Time Secrets
 
-container の build pipeline における最も古いミスの 1 つは、secret を image に直接埋め込むこと、または後から `docker inspect`、build logs、復元された layers を通じて見えるようになる environment variables 経由で渡すことです。Build-time secrets は image の filesystem にコピーするのではなく、build 中に一時的に mount する必要があります。
+container の build pipeline における最も古いミスの 1 つは、secret を image に直接埋め込むこと、または後から `docker inspect`、build logs、復元された layers を通じて見えるようになる environment variables 経由で渡すことです。Build-time secrets は image の filesystem にコピーするのではなく、build 中に一時的に mount する必要があります。 <sup>[[4]](#references)</sup>
 
 BuildKit は、専用の build-time secret handling を可能にすることで、このモデルを改善しました。secret を layer に書き込む代わりに、build step は secret を一時的に消費できます。
 ```bash
@@ -48,20 +48,20 @@ docker build --secret id=my_key,src=path/to/my_secret_file .
 
 ## Runtime Secrets
 
-実行中のworkloadで必要なsecretについても、可能な限りplain environment variableのような場当たり的な方法は避けるべきです。一般的な仕組みとして、volume、専用のsecret-management integration、Docker secrets、Kubernetes Secretsなどがあります。workload内ですでにcode executionを取得しているattackerに対しては、これらの方法でもすべてのriskを排除できるわけではありません。それでも、credentialsをimage内に恒久的に保存したり、inspection toolingを通じて不用意に公開したりするよりは望ましい方法です。
+実行中のworkloadで必要なsecretについても、可能な限りplain environment variableのような場当たり的な方法は避けるべきです。一般的な仕組みとして、volume、専用のsecret-management integration、Docker secrets、Kubernetes Secretsなどがあります。workload内ですでにcode executionを取得しているattackerに対しては、これらの方法でもすべてのriskを排除できるわけではありません。それでも、credentialsをimage内に恒久的に保存したり、inspection toolingを通じて不用意に公開したりするよりは望ましい方法です。 <sup>[[5]](#references)</sup>
 
 シンプルなDocker Compose形式のsecret declarationは、次のようになります。
 ```yaml
 version: "3.7"
 services:
-my_service:
-image: centos:7
-entrypoint: "cat /run/secrets/my_secret"
+  my_service:
+    image: centos:7
+    entrypoint: "cat /run/secrets/my_secret"
+    secrets:
+      - my_secret
 secrets:
-- my_secret
-secrets:
-my_secret:
-file: ./my_secret_file.txt
+  my_secret:
+    file: ./my_secret_file.txt
 ```
 Kubernetes では、Secret objects、projected volumes、service-account tokens、cloud workload identities によって、より広範で強力なモデルが構築されますが、host mounts、広範な RBAC、または脆弱な Pod 設計を通じて、意図せず情報が露出する機会も増えます。
 
@@ -112,11 +112,19 @@ grep -RniE 'secret|token|apikey|password' /etc /app /srv /usr/src 2>/dev/null | 
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| ランタイム / プラットフォーム | 既定の状態 | 既定の動作 | 手動設定でよくある保護の弱体化 |
 | --- | --- | --- | --- |
 | Docker / BuildKit | secure build-time secret mounts をサポートしますが、自動ではありません | `build` 中に Secrets を一時的に mount できますが、image signing と scanning には明示的な workflow の選択が必要です | Secrets を image にコピーする、`ARG` または `ENV` で Secrets を渡す、provenance checks を無効化する |
 | Podman / Buildah | OCI-native builds と secret-aware workflows をサポートします | 強力な build workflows を利用できますが、operators は依然として意図的にそれらを選択する必要があります | Containerfiles に Secrets を埋め込む、広範な build contexts、build 中の permissive bind mounts |
 | Kubernetes | Native Secret objects と projected volumes | Runtime secret delivery は first-class ですが、exposure は RBAC、pod design、host mounts に依存します | 過度に広範な Secret mounts、service-account token misuse、kubelet-managed volumes への `hostPath` access |
 | Registries | 強制されない限り integrity は optional です | Public と private の両方の registries は、policy、signing、admission decisions に依存します | unsigned images を自由に pull する、weak admission control、poor key management |
+
+## <span class="translation-source-anchor" id="references"></span>参考資料
+
+- [1] [OCI イメージ形式仕様](https://github.com/opencontainers/image-spec/blob/main/spec.md)
+- [2] [Docker ドキュメント – Docker のコンテンツ信頼性](https://docs.docker.com/engine/security/trust/)
+- [3] [Docker ドキュメント – Docker Scout](https://docs.docker.com/scout/)
+- [4] [Docker ドキュメント – ビルド時のシークレット](https://docs.docker.com/build/building/secrets/)
+- [5] [Kubernetes ドキュメント – Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 {{#include ../../../banners/hacktricks-training.md}}
