@@ -4,13 +4,13 @@
 
 ## Genel Bakış
 
-user namespace, kernel'in namespace içinde görülen user ve group ID'lerini, namespace dışında farklı ID'lere eşlemesine izin vererek user ve group ID'lerinin anlamını değiştirir. Bu, en önemli modern container korumalarından biridir; çünkü klasik container'lardaki en büyük tarihsel sorunu doğrudan ele alır: **container içindeki root, geçmişte host üzerindeki root'a rahatsız edici derecede yakındı**.
+user namespace, kernel'in namespace içinde görülen user ve group ID'lerini, namespace dışında farklı ID'lere eşlemesine izin vererek user ve group ID'lerinin anlamını değiştirir. Bu, en önemli modern container korumalarından biridir; çünkü klasik container'lardaki en büyük tarihsel sorunu doğrudan ele alır: **container içindeki root, geçmişte host üzerindeki root'a rahatsız edici derecede yakındı**. <sup>[[1]](#references)</sup>
 
 user namespace'ler sayesinde bir process container içinde UID 0 olarak çalışabilir ve yine de host üzerinde unprivileged bir UID aralığına karşılık gelebilir. Bu, process'in container içindeki birçok görev için root gibi davranabilmesini, ancak host açısından çok daha az yetkili olmasını sağlar. Bu, her container security sorununu çözmez; ancak bir container compromise'ının sonuçlarını önemli ölçüde değiştirir.
 
 ## Çalışma Mantığı
 
-Bir user namespace, namespace ID'lerinin parent ID'lerine nasıl çevrildiğini açıklayan `/proc/self/uid_map` ve `/proc/self/gid_map` gibi mapping dosyalarına sahiptir. Namespace içindeki root, host üzerindeki unprivileged bir UID'ye map edilirse, gerçek host root'u gerektirecek işlemler aynı ağırlığı taşımaz. Bu nedenle user namespace'ler **rootless containers** için merkezî öneme sahiptir ve eski rootful container varsayımları ile daha modern least-privilege tasarımları arasındaki en büyük farklardan biridir.
+Bir user namespace, namespace ID'lerinin parent ID'lerine nasıl çevrildiğini açıklayan `/proc/self/uid_map` ve `/proc/self/gid_map` gibi mapping dosyalarına sahiptir. Namespace içindeki root, host üzerindeki unprivileged bir UID'ye map edilirse, gerçek host root'u gerektirecek işlemler aynı ağırlığı taşımaz. Bu nedenle user namespace'ler **rootless containers** için merkezî öneme sahiptir ve eski rootful container varsayımları ile daha modern least-privilege tasarımları arasındaki en büyük farklardan biridir. <sup>[[1]](#references)</sup>
 
 Buradaki nokta incelikli ama kritiktir: container içindeki root ortadan kaldırılmaz, **çevrilir**. Process yerel olarak root benzeri bir ortam deneyimlemeye devam eder; ancak host onu full root olarak değerlendirmemelidir.
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## Çalışma Zamanı Kullanımı
 
-Rootless Podman, user namespaces'in birinci sınıf bir security mechanism olarak ele alınmasının en açık örneklerinden biridir. Rootless Docker da bunlara bağlıdır. Docker'ın userns-remap desteği, rootful daemon deployment'larında da güvenliği artırır; ancak geçmişte birçok deployment, compatibility nedenleriyle bunu devre dışı bıraktı. Kubernetes'in user namespaces desteği gelişmiştir, ancak benimsenme ve varsayılanlar runtime'a, distro'ya ve cluster policy'ye göre değişir. Incus/LXC sistemleri de UID/GID shifting ve idmapping fikirlerine büyük ölçüde dayanır.
+Rootless Podman, user namespaces'in birinci sınıf bir security mechanism olarak ele alınmasının en açık örneklerinden biridir. Rootless Docker da bunlara bağlıdır. Docker'ın `userns-remap` desteği, rootful daemon deployment'larında da güvenliği artırır; ancak geçmişte birçok deployment, compatibility nedenleriyle bunu devre dışı bıraktı. Kubernetes'in user namespaces desteği gelişmiştir, ancak benimsenme ve varsayılanlar runtime'a, distro'ya ve cluster policy'ye göre değişir. Incus/LXC sistemleri de UID/GID shifting ve idmapping fikirlerine büyük ölçüde dayanır. Bunu destekleyen Kubernetes kümelerinde Pod, `hostUsers: false` ayarıyla bir kullanıcı ad alanı kullanabilir. <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 Genel eğilim açıktır: user namespaces'i ciddi şekilde kullanan ortamlar, "container root aslında ne anlama gelir?" sorusuna kullanmayan ortamlara kıyasla genellikle daha iyi bir yanıt sağlar.
 
@@ -114,5 +114,12 @@ Burada ilginç olanlar:
 - Eşleme dosyaları tek başına `id` komutundan daha değerlidir; çünkü `id` yalnızca namespace içindeki kimliği gösterir.
 
 Workload UID 0 olarak çalışıyorsa ve eşleme bunun host root'a yakın bir karşılık geldiğini gösteriyorsa container'ın geri kalan ayrıcalıklarını çok daha katı şekilde değerlendirmelisiniz.
+
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
+
+- [1] [Linux kılavuzu – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – Kullanıcı ad alanlarıyla konteynerleri yalıtma](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – Kullanıcı ad alanları](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – Güvenlik ve ayrıcalıksız konteynerler](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
