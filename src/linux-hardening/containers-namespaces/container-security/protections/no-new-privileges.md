@@ -54,7 +54,7 @@ Esiste anche un'importante interazione con seccomp. I task non privilegiati gene
 
 ## Misconfigurations
 
-Il problema più comune è semplicemente non abilitare il controllo negli ambienti in cui sarebbe compatibile. In Kubernetes, lasciare `allowPrivilegeEscalation` abilitato è spesso l'errore operativo predefinito. In Docker e Podman, omettere la security option rilevante ha lo stesso effetto. Un altro failure mode ricorrente è presumere che, poiché un container è "not privileged", le transizioni di privilegio durante `exec` siano automaticamente irrilevanti.
+Il problema più comune è semplicemente non abilitare il controllo negli ambienti in cui sarebbe compatibile. In Kubernetes, lasciare `allowPrivilegeEscalation` abilitato è spesso l'errore operativo predefinito. In Docker e Podman, omettere la security option rilevante ha lo stesso effetto. Un altro failure mode ricorrente è presumere che, poiché un container è "not privileged", le transizioni di privilegio durante exec siano automaticamente irrilevanti.
 
 Una pitfall Kubernetes più sottile è che `allowPrivilegeEscalation: false` **non** viene rispettato nel modo previsto quando il container è `privileged` o quando dispone di `CAP_SYS_ADMIN`. La documentazione dell'API Kubernetes specifica che in questi casi `allowPrivilegeEscalation` è effettivamente sempre true.<sup>[[2]](#references)</sup> In pratica, questo significa che il campo dovrebbe essere trattato come un segnale tra gli altri nella postura finale, non come una garanzia che il runtime sia terminato con `NoNewPrivs: 1`.
 
@@ -128,7 +128,7 @@ Cosa è interessante qui:
 | Docker Engine | Non abilitato per impostazione predefinita | Abilitato esplicitamente con `--security-opt no-new-privileges=true`; esiste anche un'impostazione predefinita globale del daemon tramite `dockerd --no-new-privileges` | omettere il flag, `--privileged` |
 | Podman | Non abilitato per impostazione predefinita | Abilitato esplicitamente con `--security-opt no-new-privileges` o una configurazione di sicurezza equivalente | omettere l'opzione, `--privileged` |
 | Kubernetes | Controllato dalla policy del workload | `allowPrivilegeEscalation: false` richiede questo effetto, ma `privileged: true` e `CAP_SYS_ADMIN` lo mantengono effettivamente abilitato | `allowPrivilegeEscalation: true`, `privileged: true`, aggiungere `CAP_SYS_ADMIN` |
-| containerd / CRI-O under Kubernetes | Segue le impostazioni del workload Kubernetes / `OCI process.noNewPrivileges` | Solitamente ereditato dal security context del Pod e tradotto nella configurazione del runtime OCI | come nella riga Kubernetes |
+| containerd / CRI-O under Kubernetes | Segue le impostazioni del workload Kubernetes / OCI `process.noNewPrivileges` | Solitamente ereditato dal security context del Pod e tradotto nella configurazione del runtime OCI | come nella riga Kubernetes |
 
 Questa protezione spesso è semplicemente assente perché nessuno l'ha abilitata, non perché il runtime non la supporti.
 
