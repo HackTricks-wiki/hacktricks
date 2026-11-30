@@ -14,7 +14,7 @@ Tabela `rules` u dokumentovanoj build verziji sadrži sledeće kolone. Ovo treba
 - **name**: Jedinstveno ime pravila koje se koristi za njegovu identifikaciju i referenciranje unutar authorization sistema.
 - **type**: Određuje tip pravila, ograničen na vrednosti 1 ili 2 kojima se definiše njegova authorization logika.
 - **class**: Kategorizuje pravilo u određenu klasu, pri čemu mora biti pozitivan integer.
-- Uobičajene klase pravila uključuju `allow`, `deny`, `user`, `rule` i `evaluate-mechanisms`. Mechanisms mogu biti ugrađeni ili Security Agent plug-ins u `/System/Library/CoreServices/SecurityAgentPlugins/` ili `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
+  - Uobičajene klase pravila uključuju `allow`, `deny`, `user`, `rule` i `evaluate-mechanisms`. Mechanisms mogu biti ugrađeni ili Security Agent plug-ins u `/System/Library/CoreServices/SecurityAgentPlugins/` ili `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
 - **group**: Označava user grupu povezanu sa pravilom za group-based authorization.
 - **kofn**: Predstavlja parametar "k-of-n", koji određuje koliko podpravila mora biti ispunjeno od ukupnog broja.
 - **timeout**: Definiše trajanje u sekundama pre nego što authorization odobren pravilom istekne.
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 Sledeće dekodirano pravilo ilustruje `authenticate-admin-nonshared` na dokumentovanoj verziji macOS-a:<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
