@@ -79,7 +79,7 @@ ECB (Electronic Code Book) cifra ogni blocco in modo indipendente:
 - blocchi di plaintext uguali → ciphertext uguali
 - questo rivela la struttura e permette attacchi di tipo cut-and-paste
 
-![Diagramma a blocchi della decrittazione in modalità ECB](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![Diagramma a blocchi della decrittazione in modalità ECB](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Idea per il rilevamento: schema di token/cookie
 
