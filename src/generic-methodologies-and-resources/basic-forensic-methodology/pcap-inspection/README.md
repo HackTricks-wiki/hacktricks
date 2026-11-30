@@ -50,7 +50,7 @@ sudo apt-get install xplico
 ```
 Dostęp do _**127.0.0.1:9876**_ przy użyciu danych uwierzytelniających _**xplico:xplico**_
 
-Następnie utwórz **nowy przypadek**, utwórz **nową sesję** wewnątrz tego przypadku i **prześlij** plik **pcap**.
+Następnie utwórz **nowy przypadek**, utwórz **nową sesję** wewnątrz tego przypadku i **prześlij plik pcap**.
 
 ### NetworkMiner
 
