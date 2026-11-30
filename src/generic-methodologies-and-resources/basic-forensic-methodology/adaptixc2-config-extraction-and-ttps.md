@@ -304,7 +304,7 @@ DNS/DoH listener のフィンガープリント:<sup>[[4]](#references)</sup>
 
 確認された persistence の仕組み:<sup>[[1]](#references)</sup>
 - logon 時に loader を再起動する Startup folder の shortcut（.lnk）
-- Registry Run key（HKCU/HKLM ...\CurrentVersion\Run）。多くの場合、`Updater` など無害に見える名前で loader.ps1 を起動します。<sup>[[10]](#references)</sup>
+- Registry Run key（HKCU/HKLM ...\CurrentVersion\Run）。多くの場合、「Updater」など無害に見える名前で loader.ps1 を起動します。<sup>[[10]](#references)</sup>
 - 影響を受けやすい process を狙い、%APPDATA%\Microsoft\Windows\Templates に msimg32.dll を配置する DLL search-order hijack
 
 手法の詳細と確認事項:
@@ -324,7 +324,7 @@ DNS/DoH listener のフィンガープリント:<sup>[[4]](#references)</sup>
 - 疑わしい domain 配下の短い query に対する、`AA=true` と `TXT "OK"` を含む DNS response。<sup>[[4]](#references)</sup>
 - `/repos/<owner>/<repo>/issues` への GitHub API traffic に続き、同じ loader/beacon チェーンから発生する `ipinfo.io` への lookup。<sup>[[5]](#references)</sup>
 - user または共通の Startup folder にある起動用 .lnk。<sup>[[1]](#references)</sup>
-- 疑わしい Run key（例: `Updater`）や、update.ps1/loader.ps1 のような loader 名。<sup>[[1]](#references)</sup>
+- 疑わしい Run key（例: 「Updater」）や、update.ps1/loader.ps1 のような loader 名。<sup>[[1]](#references)</sup>
 - おとりの文書を表示する前に `_security_init_cookie` を downloader code にリダイレクトする、トロイの木馬化された PE sample。<sup>[[5]](#references)</sup>
 - %APPDATA%\Microsoft\Windows\Templates 配下の user-writable な DLL path にある msimg32.dll。<sup>[[1]](#references)</sup>
 
