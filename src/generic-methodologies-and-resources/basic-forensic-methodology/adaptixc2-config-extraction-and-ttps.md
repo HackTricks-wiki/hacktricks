@@ -236,7 +236,7 @@ def parse_current_http_cfg(plain: bytes) -> dict:
 Vir ’n standaard DNS beacon, lees dieselfde ses algemene `u32`-velde, gevolg deur die lengtevoorafgegaande `domain`-, `resolvers`-, `doh_resolvers`- en `qtype`-stringe. Lees `pkt_size`, `label_size`, `ttl`, `burst_enabled`, `burst_sleep`, `burst_jitter` en `dns_mode` as `u32`, en dan die lengtevoorafgegane DoH user-agent-string. `dns_mode` onderskei UDP, DoH en die twee terugvalrigtings. Dit is ’n afsonderlike uitleg: moenie DNS-plaintext deur die HTTP-parser dwing nie.<sup>[[12]](#references)[[13]](#references)</sup>
 
 Wenke:
-- Wanneer jy outomatiseer, gebruik ’n PE-parser om `.rdata` te lees en pas dan ’n skuifvenster toe: probeer vir elke offset o `size = u32(.rdata[o:o+4])`, `ct = .rdata[o+4:o+4+size]`, en `candidate key = next 16 bytes`; dekripteer met RC4 en kyk of stringvelde as UTF-8 dekodeer en die lengtes redelik is.
+- Wanneer jy outomatiseer, gebruik ’n PE-parser om .rdata te lees en pas dan ’n skuifvenster toe: probeer vir elke offset o size = u32(.rdata[o:o+4]), ct = .rdata[o+4:o+4+size], en die volgende 16 grepe as moontlike sleutel; dekripteer met RC4 en kyk of stringvelde as UTF-8 dekodeer en die lengtes redelik is.
 - Ontleed SMB/TCP-profiele deur dieselfde lengtevoorafgegane konvensies te volg.
 
 ## Pasgemaakte listener-profiele: moenie net die klassieke HTTP-skema hardkodeer nie
