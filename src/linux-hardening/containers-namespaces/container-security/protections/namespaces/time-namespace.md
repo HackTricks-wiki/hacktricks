@@ -4,7 +4,7 @@
 
 ## Oorsig
 
-Die tyd-naamruimte virtualiseer geselekteerde monotonic-styl-klokke eerder as die gasheer se stelselklok. In die praktyk beteken dit private offsets vir **`CLOCK_MONOTONIC`** en **`CLOCK_BOOTTIME`**, plus die naverwante **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** en **`CLOCK_BOOTTIME_ALARM`**-beskouings. Dit virtualiseer nie **`CLOCK_REALTIME`** nie, dus sien `date` en sertifikaat-verval-logika steeds die gasheer se stelselklok, tensy een of ander ander meganisme inmeng.<sup>[[1]](#references)</sup>
+Die tyd-naamruimte virtualiseer geselekteerde monotonic-styl-klokke eerder as die gasheer se stelselklok. In die praktyk beteken dit private offsets vir **`CLOCK_MONOTONIC`** en **`CLOCK_BOOTTIME`**, plus die naverwante **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** en **`CLOCK_BOOTTIME_ALARM`**-beskouings. Dit virtualiseer **nie** **`CLOCK_REALTIME`** nie, dus sien `date` en sertifikaat-verval-logika steeds die gasheer se stelselklok, tensy een of ander ander meganisme inmeng.<sup>[[1]](#references)</sup>
 
 Die hoofdoel is om ’n proses beheerde offsets vir verstreke tyd te laat waarneem sonder om die gasheer se globale tydsbeskouing te verander. Dit is nuttig vir checkpoint/restore-werkvloeie, deterministiese toetsing en gevorderde runtime-gedrag. Dit is gewoonlik nie ’n prominente isolasiebeheermaatreël op dieselfde manier as mount- of user-naamruimtes nie, maar dit dra steeds daartoe by om die prosesomgewing meer selfstandig te maak.
 
@@ -67,15 +67,15 @@ Hierdie flags is hoofsaaklik ’n bruikbaarheidsverbetering, maar dit maak dit o
 Time namespaces is nuwer en word minder universeel gebruik as mount- of PID-namespaces. OCI Runtime Specification v1.1 het eksplisiete ondersteuning vir die `time` namespace en die `linux.timeOffsets`-veld bygevoeg, en moderne runtimes kan daardie data in die kernel bootstrap flow karteer. ’n Minimale OCI-fragment lyk soos volg:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Dit is belangrik omdat dit tydnamespasiëring van ’n niskern-primitive omskep in iets waarvoor runtimes draagbaar kan versoek. Dit verduidelik ook waarom runtime-internals ’n eksplisiete sinchronisasiestap benodig: die offset moet na `/proc/<pid>/timens_offsets` geskryf word voordat die container-payload volledig die nuwe namespace binnegaan.
