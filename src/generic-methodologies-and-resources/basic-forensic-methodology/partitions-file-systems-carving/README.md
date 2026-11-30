@@ -48,7 +48,7 @@ In **grepe 440 tot 443** van die MBR kan jy die **Windows-skyfhandtekening** vin
 
 Om 'n partisie in 'n MBR-beeld van 'n hele skyf te inspekteer, bepaal eers sy begin-LBA en die logiese sektorgrootte. `mount` verwag 'n **greepoffset**, nie 'n LBA nie; die voorbeeld hieronder is slegs geldig vir 'n beeld met 512-greep-sektore waarvan die partisie by LBA 63 begin. Gebruik eerder die geïsoleerde, leesalleen-werkvloei in [Beeldverkryging en -montering](../image-acquisition-and-mount.md) vir onbetroubare beelde of joernaallêerstelsels.<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Partisies - MBR (master Boot Record): Om 'n MBR in Linux te monteer, moet jy eers die begin-offset kry (jy kan fdisk en die p-opdrag gebruik)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Partisies - MBR (master Boot Record): Om 'n MBR in Linux te monteer, moet jy eers die begin-offset kry (jy kan fdisk en die p-opdrag gebruik)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -122,7 +122,7 @@ Die partisietabelopskrif definieer die bruikbare blokke op die skyf. Dit definie
 
 **Partisietipes**
 
-![MBR (master Boot Record) - GPT (GUID Partition Table): 56 (0x38) | 72 bytes | Partition name (36 UTF-16LE code units)](<../../../images/image (83).png>)
+![MBR en GPT: partisienaam by offset 56 (0x38), 72 grepe of 36 UTF-16LE-kode-eenhede](<../../../images/image (83).png>)
 
 Meer partisietipes by [https://en.wikipedia.org/wiki/GUID_Partition_Table](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
@@ -130,7 +130,7 @@ Meer partisietipes by [https://en.wikipedia.org/wiki/GUID_Partition_Table](https
 
 Nadat jy die forensiese beeld met [**ArsenalImageMounter**](https://arsenalrecon.com/downloads/) gemonteer het, kan jy die eerste sektor met die Windows-nutsprogram [**Active Disk Editor**](https://www.disk-editor.org/index.html)**.** ondersoek. In die volgende beeld is ’n **MBR** op **sektor 0** bespeur en geïnterpreteer:
 
-![GPT (GUID Partition Table) - Inspecting: After mounting the forensics image with ArsenalImageMounter , you can inspect the first sector using the Windows tool Active Disk Editor . In the...](<../../../images/image (354).png>)
+![GPT (GUID Partition Table) – Inspeksie: Active Disk Editor wys die MBR wat in sektor 0 van die forensiese skyfbeeld opgespoor is.](<../../../images/image (354).png>)
 
 Vir GPT, soek die _EFI PART_-handtekening in die primêre opskrif by **LBA 1**; LBA 0 bevat steeds die beskermende MBR.<sup>[[4]](#references)</sup>
 
@@ -231,7 +231,7 @@ file-data-carving-recovery-tools.md
 
 ### Veilige skrap
 
-Daar is natuurlik maniere om lêers en dele van die logboeke daaroor **“veilig” te skrap**. Dit is byvoorbeeld moontlik om die **inhoud** van ’n lêer verskeie kere met gemorsdata **te oorskryf**, en dan die **logboeke** oor die lêer uit die **$MFT** en **$LOGFILE** te **verwyder**, asook die **Volume Shadow Copies** te **verwyder**.<sup>[[3]](#references)</sup>\
+Daar is natuurlik maniere om lêers en dele van die logboeke daaroor **“veilig” te skrap**. Dit is byvoorbeeld moontlik om die **inhoud van ’n lêer verskeie kere met gemorsdata te oorskryf**, en dan die **logboeke** oor die lêer uit die **$MFT** en **$LOGFILE** te **verwyder**, asook die **Volume Shadow Copies te verwyder**.<sup>[[3]](#references)</sup>\
 Jy sal dalk agterkom dat die lêer se bestaan selfs ná dié handeling steeds op **ander plekke aangeteken** kan wees. Dit is inderdaad so, en ’n deel van die forensiese professionele persoon se werk is om daardie plekke te vind.
 
 
