@@ -18,7 +18,7 @@ stat -c '%A %U:%G %n' /etc/passwd /etc/shadow /etc/group
 
 如果 [NSS 将 `passwd`、`group` 或 `shadow` 查询映射到某个数据库](https://man7.org/linux/man-pages/man5/nsswitch.conf.5.html)，请先检查活动的 provider 及其配置路径，再评估数据库支持的身份。对于 PostgreSQL NSS 部署，`/etc/nss-pgsql.conf` 和 `/etc/nss-pgsql-root.conf` 只能作为路径线索，因为连接设置中可能包含凭据。只有当数据库角色能更改活动 NSS provider 实际返回的记录，并且账户能够使用这些记录进行身份验证时，该角色才有影响。主 GID 为 0 表示属于 root 组，并不等同于 UID 0；sudo 组映射需要有效的 [sudoers 组规则](https://man7.org/linux/man-pages/man5/sudoers.5.html)，以及任何必要的身份验证。UID 0 映射则属于不同的身份边界。在被动枚举期间，不要打印连接字符串或更改账户记录。
 
-还要比较本地账户名对应的数字 UID。`/etc/passwd` 中的两个名称可能对应同一个 Unix 文件身份，但它们的登录身份验证记录可能不同。因此，成功通过身份验证后，新添加的共享非零 UID 别名可能访问另一用户的文件或进程；除非该 UID 本身或其他特权路径赋予权限，否则它不会因此获得 root 权限。共享 UID 可能是有意配置的。请核实账户来源（`/etc/passwd` 与 NSS）、创建历史、shell 和主目录、实际身份验证策略，以及这些账户是否获准共享该身份。仅检查本地账户无法排除目录服务中的别名。
+还要比较本地账户名对应的数字 UID。[`/etc/passwd`](https://man7.org/linux/man-pages/man5/passwd.5.html) 中的两个名称可能对应同一个 Unix 文件身份，但它们的登录身份验证记录可能不同。因此，成功通过身份验证后，新添加的共享非零 UID 别名可能访问另一用户的文件或进程；除非该 UID 本身或其他特权路径赋予权限，否则它不会因此获得 root 权限。共享 UID 可能是有意配置的。请核实账户来源（`/etc/passwd` 与 NSS）、创建历史、shell 和主目录、实际身份验证策略，以及这些账户是否获准共享该身份。仅检查本地账户无法排除目录服务中的别名。
 
 ## 查找活动会话和近期会话
 
