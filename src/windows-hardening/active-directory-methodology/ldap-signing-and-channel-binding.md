@@ -36,7 +36,7 @@ LDAP-Relay-/MITM-Angriffe leiten die Authentifizierung an einen Domain Controlle
 - **Client-GPO**: `Network security: LDAP client signing requirements` = `Require signing` (im Gegensatz zum modernen Windows-Standardwert `Negotiate signing`).<sup>[[1]](#references)</sup>
 - **DC-GPO**:
   - Ältere Versionen: `Domain controller: LDAP server signing requirements` = `Require signing` (Standardwert ist `None`).<sup>[[2]](#references)</sup>
-  - **Server 2025**: Belassen Sie die ältere Richtlinie auf `None` und setzen Sie `LDAP server signing requirements Enforcement` auf `Enabled` (`Not Configured` bedeutet standardmäßig Erzwingung; setzen Sie die Richtlinie auf `Disabled`, um diese zu vermeiden).<sup>[[1]](#references)</sup>
+  - **Server 2025**: Belassen Sie die ältere Richtlinie auf `None` und setzen Sie `LDAP server signing requirements Enforcement` auf `Enabled` (Not Configured bedeutet standardmäßig Erzwingung; setzen Sie die Richtlinie auf `Disabled`, um diese zu vermeiden).<sup>[[1]](#references)</sup>
 - **Kompatibilität**: Erfassen Sie Appliances und Anwendungen, die nicht unter Windows laufen und Simple Binds oder nicht signierte SASL-Binds verwenden. Microsoft dokumentiert die Unterstützung für gewartete Windows-Versionen; Aussagen zur Kompatibilität mit älteren Clients sollten anhand des tatsächlichen Client-Stacks überprüft und nicht auf eine XP-Versionsgrenze reduziert werden.<sup>[[2]](#references)</sup>
 
 ## Relay-Angriffswege und erneute Authentifizierung mit signiertem SASL
