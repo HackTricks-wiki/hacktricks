@@ -4,13 +4,13 @@
 
 ## Επισκόπηση
 
-Το IPC namespace απομονώνει τα **System V IPC objects** και τα **POSIX message queues**. Αυτό περιλαμβάνει shared memory segments, semaphores και message queues που διαφορετικά θα ήταν ορατά μεταξύ άσχετων processes στο host. Πρακτικά, αυτό αποτρέπει ένα container από το να συνδέεται ανεμπόδιστα σε IPC objects που ανήκουν σε άλλα workloads ή στο host.
+Το IPC namespace απομονώνει τα **System V IPC objects** και τα **POSIX message queues**. Αυτό περιλαμβάνει shared memory segments, semaphores και message queues που διαφορετικά θα ήταν ορατά μεταξύ άσχετων processes στο host. Πρακτικά, αυτό αποτρέπει ένα container από το να συνδέεται ανεμπόδιστα σε IPC objects που ανήκουν σε άλλα workloads ή στο host. <sup>[[1]](#references)</sup>
 
 Σε σύγκριση με τα mount, PID ή user namespaces, το IPC namespace συζητείται συχνά λιγότερο, όμως αυτό δεν πρέπει να συγχέεται με την έλλειψη σημασίας του. Η shared memory και οι σχετικοί μηχανισμοί IPC μπορεί να περιέχουν ιδιαίτερα χρήσιμο state. Αν το host IPC namespace είναι εκτεθειμένο, το workload μπορεί να αποκτήσει ορατότητα σε inter-process coordination objects ή δεδομένα που δεν προορίζονταν ποτέ να περάσουν τα όρια του container.
 
 ## Λειτουργία
 
-Όταν το runtime δημιουργεί ένα νέο IPC namespace, το process αποκτά το δικό του απομονωμένο σύνολο από IPC identifiers. Αυτό σημαίνει ότι εντολές όπως η `ipcs` εμφανίζουν μόνο τα objects που είναι διαθέσιμα σε αυτό το namespace. Αν, αντίθετα, το container συνδεθεί στο host IPC namespace, αυτά τα objects γίνονται μέρος μιας κοινόχρηστης global view.
+Όταν το runtime δημιουργεί ένα νέο IPC namespace, το process αποκτά το δικό του απομονωμένο σύνολο από IPC identifiers. Αυτό σημαίνει ότι εντολές όπως η `ipcs` εμφανίζουν μόνο τα objects που είναι διαθέσιμα σε αυτό το namespace. Αν, αντίθετα, το container συνδεθεί στο host IPC namespace, αυτά τα objects γίνονται μέρος μιας κοινόχρηστης global view. Τα αντικείμενα κοινόχρηστης μνήμης POSIX είναι διαθέσιμα μέσω ενός `tmpfs` που συνήθως προσαρτάται στο `/dev/shm`. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Αυτό έχει ιδιαίτερη σημασία σε environments όπου οι εφαρμογές ή τα services χρησιμοποιούν εκτενώς shared memory. Ακόμη και όταν το container δεν μπορεί να πραγματοποιήσει άμεσο breakout μόνο μέσω IPC, το namespace μπορεί να διαρρεύσει πληροφορίες ή να επιτρέψει cross-process interference που βοηθά ουσιαστικά μια μεταγενέστερη επίθεση.
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## Χρήση στο Runtime
 
-Τα Docker και Podman απομονώνουν το IPC από προεπιλογή. Το Kubernetes συνήθως δίνει στο Pod το δικό του IPC namespace, το οποίο είναι shared από τα containers του ίδιου Pod, αλλά όχι από προεπιλογή με το host. Η κοινή χρήση του host IPC είναι δυνατή, αλλά θα πρέπει να αντιμετωπίζεται ως ουσιαστική μείωση της απομόνωσης και όχι ως μια ασήμαντη επιλογή του runtime.
+Τα Docker και Podman απομονώνουν το IPC από προεπιλογή. Το Kubernetes συνήθως δίνει στο Pod το δικό του IPC namespace, το οποίο είναι shared από τα containers του ίδιου Pod, αλλά όχι από προεπιλογή με το host. Η κοινή χρήση του host IPC είναι δυνατή, αλλά θα πρέπει να αντιμετωπίζεται ως ουσιαστική μείωση της απομόνωσης και όχι ως μια ασήμαντη επιλογή του runtime. Στο Kubernetes, η ρύθμιση ελέγχεται από το πεδίο `hostIPC`. <sup>[[3]](#references)</sup>
 
 ## Misconfigurations
 
@@ -86,5 +86,11 @@ mount | grep shm             # Shared-memory mounts, especially /dev/shm
 - Ένα ευρύ `/dev/shm` mount δεν αποτελεί αυτόματα bug, αλλά σε ορισμένα περιβάλλοντα κάνει leak filenames, artifacts και προσωρινά secrets.
 
 Το IPC σπάνια λαμβάνει τόση προσοχή όσο οι μεγαλύτεροι τύποι namespace, αλλά σε περιβάλλοντα που το χρησιμοποιούν εκτενώς, η κοινή χρήση του με το host αποτελεί ξεκάθαρα απόφαση ασφάλειας.
+
+## <span class="translation-source-anchor" id="references"></span>Πηγές
+
+- [1] [Εγχειρίδιο Linux – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Εγχειρίδιο Linux – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Αναφορά του Kubernetes API – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
