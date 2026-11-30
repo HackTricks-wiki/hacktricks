@@ -15,7 +15,7 @@ ACLs दो प्रकार के होते हैं:
 
 जब parent directory Full Control देती है, लेकिन child file पढ़ने से रोकती है, तो **child file** के effective DACL, owner और inheritance को अलग-अलग जाँचें। उस file का DACL बदलने के लिए file पर `WRITE_DAC` या लागू owner right की आवश्यकता होती है; [Microsoft `WRITE_DAC` को परिभाषित करता है](https://learn.microsoft.com/en-us/windows/win32/secauthz/standard-access-rights) और [owner के implicit access का दस्तावेज़ देता है](https://learn.microsoft.com/en-us/windows/win32/secauthz/owner-of-a-new-object)। केवल parent directory की permissions से यह साबित नहीं होता कि child file पढ़ी जा सकती है या उसका DACL बदला जा सकता है।
 
-### **Key Components**
+### <span class="translation-source-anchor" id="key-components"></span>**मुख्य घटक**
 
 - **DACL:** इसमें ACEs होते हैं, जो किसी ऑब्जेक्ट के लिए users और groups को access permissions देते या रोकते हैं। मूल रूप से, यह मुख्य ACL है जो access rights निर्धारित करता है।
 - **SACL:** इसका उपयोग ऑब्जेक्ट्स के access की auditing के लिए होता है। इसमें ACEs उन access के प्रकार तय करते हैं जिन्हें Security Event Log में दर्ज किया जाना है। अनधिकृत access attempts का पता लगाने या access की समस्याओं का निवारण करने में यह उपयोगी हो सकता है।<sup>[[1]](#references)</sup>
@@ -66,7 +66,7 @@ Access का निर्णय हर ACE को क्रम से जाँ
 इस व्यवस्था के दो बड़े फायदे हैं:
 
 - यह सुनिश्चित करती है कि कोई specific **"नहीं"** लागू हो, चाहे दूसरे **"हाँ"** वाले rules कुछ भी कहते हों।
-- इससे item का owner, parent folders या अन्य sources के rules लागू होने से पहले, यह तय कर सकता है कि किसे access मिले।
+- इससे item का owner, parent folders या अन्य sources के rules लागू होने से पहले, **यह तय कर सकता है कि किसे access मिले**।
 
 इस तरह, किसी file या folder का owner यह बारीकी से तय कर सकता है कि किसे access मिले, ताकि सही लोग अंदर आ सकें और बाकी नहीं।
 
