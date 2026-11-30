@@ -12,29 +12,29 @@ Diese Seite erstellt einen kleinen Befehlsstarter und signiert ihn mit dem macOS
 #include <string.h>
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-while (1) {
-char input[512];
+    @autoreleasepool {
+        while (1) {
+            char input[512];
 
-printf("Enter command to run (or 'exit' to quit): ");
-if (fgets(input, sizeof(input), stdin) == NULL) {
-break;
-}
+            printf("Enter command to run (or 'exit' to quit): ");
+            if (fgets(input, sizeof(input), stdin) == NULL) {
+                break;
+            }
 
-// Remove the trailing newline.
-size_t len = strlen(input);
-if (len > 0 && input[len - 1] == '\n') {
-input[len - 1] = '\0';
-}
+            // Remove the trailing newline.
+            size_t len = strlen(input);
+            if (len > 0 && input[len - 1] == '\n') {
+                input[len - 1] = '\0';
+            }
 
-if (strcmp(input, "exit") == 0) {
-break;
-}
+            if (strcmp(input, "exit") == 0) {
+                break;
+            }
 
-system(input);
-}
-}
-return 0;
+            system(input);
+        }
+    }
+    return 0;
 }
 ```
 Kompiliere es mit:
@@ -51,14 +51,14 @@ cat << EOF > SandboxedShellApp.app/Contents/Info.plist
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>CFBundleIdentifier</key>
-<string>com.example.SandboxedShellApp</string>
-<key>CFBundleName</key>
-<string>SandboxedShellApp</string>
-<key>CFBundleVersion</key>
-<string>1.0</string>
-<key>CFBundleExecutable</key>
-<string>SandboxedShellApp</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.example.SandboxedShellApp</string>
+    <key>CFBundleName</key>
+    <string>SandboxedShellApp</string>
+    <key>CFBundleVersion</key>
+    <string>1.0</string>
+    <key>CFBundleExecutable</key>
+    <string>SandboxedShellApp</string>
 </dict>
 </plist>
 EOF
@@ -73,8 +73,8 @@ cat << EOF > entitlements.plist
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>com.apple.security.app-sandbox</key>
-<true/>
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
 </dict>
 </plist>
 EOF
@@ -88,10 +88,10 @@ cat << EOF > entitlements.plist
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>com.apple.security.app-sandbox</key>
-<true/>
-<key>com.apple.security.files.downloads.read-write</key>
-<true/>
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+    <key>com.apple.security.files.downloads.read-write</key>
+    <true/>
 </dict>
 </plist>
 EOF
