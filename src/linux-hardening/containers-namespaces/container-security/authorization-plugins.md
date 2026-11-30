@@ -138,7 +138,7 @@ curl --unix-socket /var/run/docker.sock http:/v1.41/plugins 2>/dev/null
 
 ## Runtime Defaults
 
-| Runtime / platform | Default state | Default behavior | Common manual weakening |
+| 容器运行时 / 平台 | 默认状态 | 默认行为 | 常见的手动削弱方式 |
 | --- | --- | --- | --- |
 | Docker Engine | 默认未启用 | 除非配置了授权插件，否则对守护进程的访问实际上要么全开，要么全关 | 插件策略不完整、使用黑名单而非白名单、允许管理插件、字段级盲点 |
 | Podman | 没有常见的直接等价机制 | Podman 通常更依赖 Unix 权限、rootless 执行和 API 暴露决策，而非 Docker 风格的授权插件 | 广泛暴露 rootful Podman API、套接字权限薄弱 |
