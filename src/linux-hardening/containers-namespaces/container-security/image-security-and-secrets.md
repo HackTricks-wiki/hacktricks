@@ -4,7 +4,7 @@
 
 ## Реєстри образів і довіра
 
-Безпека контейнера починається ще до запуску workload. Образ визначає, які бінарні файли, інтерпретатори, бібліотеки, startup-скрипти та вбудована конфігурація потраплять у production. Якщо образ містить backdoor, застарілий або зібраний із вбудованими secrets, подальше hardening runtime вже працює зі скомпрометованим артефактом.
+Безпека контейнера починається ще до запуску workload. Образ визначає, які бінарні файли, інтерпретатори, бібліотеки, startup-скрипти та вбудована конфігурація потраплять у production. Якщо образ містить backdoor, застарілий або зібраний із вбудованими secrets, подальше hardening runtime вже працює зі скомпрометованим артефактом. <sup>[[1]](#references)</sup>
 
 Саме тому provenance образу, vulnerability scanning, перевірка підписів і робота із secrets мають розглядатися разом із namespaces та seccomp. Вони захищають іншу фазу життєвого циклу, але помилки на цьому етапі часто визначають attack surface, який runtime згодом має обмежити.
 
@@ -12,7 +12,7 @@
 
 Образи можуть надходити з public registries, таких як Docker Hub, або з private registries, якими керує організація. Питання безпеки полягає не лише в тому, де зберігається образ, а й у тому, чи може команда підтвердити його provenance та integrity. Завантаження unsigned або недостатньо відстежуваних образів із public sources підвищує ризик потрапляння malicious або tampered content у production. Навіть internally hosted registries потребують чіткого власника, перевірки та trust policy.
 
-Docker Content Trust історично використовував концепції Notary і TUF для вимоги підписаних образів. Екосистема з часом змінилася, але основний урок залишається актуальним: ідентичність та integrity образу мають бути verifiable, а не прийматися на віру.
+Docker Content Trust історично використовував концепції Notary і TUF для вимоги підписаних образів. Екосистема з часом змінилася, але основний урок залишається актуальним: ідентичність та integrity образу мають бути verifiable, а не прийматися на віру. <sup>[[2]](#references)</sup>
 
 Приклад історичного workflow Docker Content Trust:
 ```bash
@@ -24,7 +24,7 @@ tar -zcvf private_keys_backup.tar.gz ~/.docker/trust/private
 
 ## Сканування вразливостей
 
-Сканування image допомагає відповісти на два різні запитання. По-перше, чи містить image відомі вразливі пакети або бібліотеки? По-друге, чи містить image непотрібне програмне забезпечення, яке розширює attack surface? Image, переповнений інструментами для налагодження, shell-ами, інтерпретаторами та застарілими пакетами, легше експлуатувати й складніше аналізувати.
+Сканування image допомагає відповісти на два різні запитання. По-перше, чи містить image відомі вразливі пакети або бібліотеки? По-друге, чи містить image непотрібне програмне забезпечення, яке розширює attack surface? Image, переповнений інструментами для налагодження, shell-ами, інтерпретаторами та застарілими пакетами, легше експлуатувати й складніше аналізувати. <sup>[[3]](#references)</sup>
 
 Приклади поширених сканерів:
 ```bash
@@ -37,7 +37,7 @@ clair-scanner -w example-alpine.yaml --ip YOUR_LOCAL_IP alpine:3.5
 
 ## Секрети під час build
 
-Однією з найстаріших помилок у container build pipelines є безпосереднє вбудовування secrets в image або передавання їх через environment variables, які згодом стають видимими через `docker inspect`, build logs або відновлені layers. Build-time secrets слід тимчасово монтувати під час build, а не копіювати у файлову систему image.
+Однією з найстаріших помилок у container build pipelines є безпосереднє вбудовування secrets в image або передавання їх через environment variables, які згодом стають видимими через `docker inspect`, build logs або відновлені layers. Build-time secrets слід тимчасово монтувати під час build, а не копіювати у файлову систему image. <sup>[[4]](#references)</sup>
 
 BuildKit покращив цю модель, додавши спеціалізовану обробку build-time secrets. Замість запису secret у layer, build step може тимчасово його використати:
 ```bash
@@ -48,20 +48,20 @@ docker build --secret id=my_key,src=path/to/my_secret_file .
 
 ## Секрети під час виконання
 
-Секрети, необхідні для workload, що виконується, також мають по можливості не передаватися через ad hoc підходи, як-от звичайні змінні середовища. Поширеними механізмами є volumes, спеціалізовані інтеграції для керування секретами, Docker secrets і Kubernetes Secrets. Жоден із них не усуває всіх ризиків, особливо якщо attacker уже має виконання коду в workload, але вони все одно кращі за постійне зберігання облікових даних в image або їхнє недбале розкриття через інструменти інспекції.
+Секрети, необхідні для workload, що виконується, також мають по можливості не передаватися через ad hoc підходи, як-от звичайні змінні середовища. Поширеними механізмами є volumes, спеціалізовані інтеграції для керування секретами, Docker secrets і Kubernetes Secrets. Жоден із них не усуває всіх ризиків, особливо якщо attacker уже має виконання коду в workload, але вони все одно кращі за постійне зберігання облікових даних в image або їхнє недбале розкриття через інструменти інспекції. <sup>[[5]](#references)</sup>
 
 Проста декларація секрету у стилі Docker Compose має такий вигляд:
 ```yaml
 version: "3.7"
 services:
-my_service:
-image: centos:7
-entrypoint: "cat /run/secrets/my_secret"
+  my_service:
+    image: centos:7
+    entrypoint: "cat /run/secrets/my_secret"
+    secrets:
+      - my_secret
 secrets:
-- my_secret
-secrets:
-my_secret:
-file: ./my_secret_file.txt
+  my_secret:
+    file: ./my_secret_file.txt
 ```
 У Kubernetes об’єкти Secret, projected volumes, service-account tokens і cloud workload identities створюють ширшу та потужнішу модель, але також збільшують кількість можливостей для випадкового розкриття через монтування хостових ресурсів, надто широкі правила RBAC або слабкий дизайн Pod.
 
@@ -112,11 +112,19 @@ grep -RniE 'secret|token|apikey|password' /etc /app /srv /usr/src 2>/dev/null | 
 
 ## Runtime Defaults
 
-| Runtime / platform | Стан за замовчуванням | Поведінка за замовчуванням | Поширене ручне послаблення |
+| Середовище виконання / платформа | Стан за замовчуванням | Поведінка за замовчуванням | Поширене ручне послаблення |
 | --- | --- | --- | --- |
 | Docker / BuildKit | Підтримує безпечні монтування секретів під час збірки, але не вмикає їх автоматично | Secrets можна тимчасово монтувати під час `build`; підписування та сканування image потребують явного вибору workflow | копіювання secrets до image, передавання secrets через `ARG` або `ENV`, вимкнення перевірок provenance |
 | Podman / Buildah | Підтримує OCI-native builds і workflows із підтримкою secrets | Доступні безпечні workflows збірки, але оператори все одно мають свідомо їх обрати | вбудовування secrets у Containerfiles, широкі build contexts, надто permissive bind mounts під час збірки |
 | Kubernetes | Нативні Secret objects і projected volumes | Доставка secrets під час виконання є first-class, але рівень exposure залежить від RBAC, дизайну pod і монтувань хоста | надто широкі Secret mounts, неналежне використання service-account token, доступ через `hostPath` до томів, якими керує kubelet |
 | Registries | Цілісність є необов'язковою, якщо її не забезпечено примусово | Public і private registries залежать від policy, signing та admission-рішень | вільне завантаження unsigned images, слабкий admission control, неналежне керування ключами |
+
+## <span class="translation-source-anchor" id="references"></span>Джерела
+
+- [1] [Специфікація формату образів OCI](https://github.com/opencontainers/image-spec/blob/main/spec.md)
+- [2] [Документація Docker – Довіра до вмісту в Docker](https://docs.docker.com/engine/security/trust/)
+- [3] [Документація Docker – Docker Scout](https://docs.docker.com/scout/)
+- [4] [Документація Docker – Секрети під час збирання](https://docs.docker.com/build/building/secrets/)
+- [5] [Документація Kubernetes – Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 {{#include ../../../banners/hacktricks-training.md}}
