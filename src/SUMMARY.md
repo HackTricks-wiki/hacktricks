@@ -524,6 +524,7 @@
 - [iOS पेनटेस्टिंग](mobile-pentesting/ios-pentesting/README.md)
   - [Air Keyboard रिमोट इनपुट इंजेक्शन](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [iOS ऐप एक्सटेंशन](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [iOS ऐप इंटेंट और शॉर्टकट](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [iOS की मूल बातें](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [iOS के बुनियादी परीक्षण कार्य](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [iOS Burp Suite कॉन्फ़िगरेशन](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
