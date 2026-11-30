@@ -17,43 +17,43 @@
 
 **전문가 정보**
 
-_**Analyze** --> **Expert Information**_을 클릭하면 **분석한** 패킷에서 발생한 일을 **개괄적으로** 확인할 수 있습니다.
+_**Analyze** --> **Expert Information**_ 메뉴를 클릭하면 **분석한** 패킷에서 발생한 일을 **개괄적으로** 확인할 수 있습니다.
 
 ![튜토리얼 - 분석 정보: Analyze -- Expert Information을 클릭하면 분석한 패킷에서 발생한 일을 개괄적으로 확인할 수 있습니다](<../../../images/image (256).png>)
 
 **확인된 주소**
 
-_**Statistics --> Resolved Addresses**_에서 포트/전송 계층을 프로토콜에 연결하거나 MAC 주소로 제조업체를 확인하는 등 Wireshark가 "**확인한**" 여러 **정보**를 볼 수 있습니다. 통신에 어떤 요소가 포함되는지 파악하는 데 유용합니다.
+_**Statistics --> Resolved Addresses**_ 메뉴에서 포트/전송 계층을 프로토콜에 연결하거나 MAC 주소로 제조업체를 확인하는 등 Wireshark가 "**확인한**" 여러 **정보**를 볼 수 있습니다. 통신에 어떤 요소가 포함되는지 파악하는 데 유용합니다.
 
 ![튜토리얼 - 분석 정보: Statistics -- Resolved Addresses에서 포트/전송 계층을 프로토콜에 연결하거나 MAC 주소로 제조업체를 확인하는 등 Wireshark가 " 확인한 " 여러 정보를 볼 수 있습니다...](<../../../images/image (893).png>)
 
 **프로토콜 계층 구조**
 
-_**Statistics --> Protocol Hierarchy**_에서 통신에 **관여하는** **프로토콜**과 각 프로토콜에 관한 데이터를 볼 수 있습니다.
+_**Statistics --> Protocol Hierarchy**_ 메뉴에서 통신에 **관여하는** **프로토콜**과 각 프로토콜에 관한 데이터를 볼 수 있습니다.
 
 ![튜토리얼 - 분석 정보: Statistics -- Protocol Hierarchy에서 통신에 관여하는 프로토콜과 각 프로토콜에 관한 데이터를 볼 수 있습니다](<../../../images/image (586).png>)
 
 **대화**
 
-_**Statistics --> Conversations**_에서 통신의 **대화 요약**과 관련 데이터를 볼 수 있습니다.
+_**Statistics --> Conversations**_ 메뉴에서 통신의 **대화 요약**과 관련 데이터를 볼 수 있습니다.
 
 ![튜토리얼 - 분석 정보: Statistics -- Conversations에서 통신의 대화 요약과 관련 데이터를 볼 수 있습니다](<../../../images/image (453).png>)
 
 **엔드포인트**
 
-_**Statistics --> Endpoints**_에서 통신의 **엔드포인트 요약**과 각 엔드포인트에 관한 데이터를 볼 수 있습니다.
+_**Statistics --> Endpoints**_ 메뉴에서 통신의 **엔드포인트 요약**과 각 엔드포인트에 관한 데이터를 볼 수 있습니다.
 
 ![튜토리얼 - 분석 정보: Statistics -- Endpoints에서 통신의 엔드포인트 요약과 각 엔드포인트에 관한 데이터를 볼 수 있습니다](<../../../images/image (896).png>)
 
 **DNS 정보**
 
-_**Statistics --> DNS**_에서 캡처한 DNS 요청에 관한 통계를 확인할 수 있습니다.
+_**Statistics --> DNS**_ 메뉴에서 캡처한 DNS 요청에 관한 통계를 확인할 수 있습니다.
 
 ![튜토리얼 - 분석 정보: Statistics -- DNS에서 캡처한 DNS 요청에 관한 통계를 확인할 수 있습니다](<../../../images/image (1063).png>)
 
 **I/O 그래프**
 
-_**Statistics --> I/O Graph**_에서 통신 **그래프를** 확인할 수 있습니다.
+_**Statistics --> I/O Graph**_ 메뉴에서 통신 **그래프를** 확인할 수 있습니다.
 
 ![튜토리얼 - 분석 정보: Statistics -- I/O Graph에서 통신 그래프를 확인할 수 있습니다](<../../../images/image (992).png>)
 
@@ -78,7 +78,7 @@ _**Statistics --> I/O Graph**_에서 통신 **그래프를** 확인할 수 있�
 
 ### 검색
 
-세션의 **패킷** 안에서 **콘텐츠를** **검색**하려면 _CTRL+f_를 누릅니다. 마우스 오른쪽 버튼을 누른 다음 열 편집을 선택하면 기본 정보 표시줄(No., Time, Source 등)에 새 열을 추가할 수 있습니다.
+세션의 **패킷** 안에서 **콘텐츠를** **검색**하려면 _CTRL+f_ 키를 누릅니다. 마우스 오른쪽 버튼을 누른 다음 열 편집을 선택하면 기본 정보 표시줄(No., Time, Source 등)에 새 열을 추가할 수 있습니다.
 
 ### 다중화된 스트림 따라가기
 
@@ -169,7 +169,7 @@ _편집 > 기본 설정 > 프로토콜 > tls >_
 
 ![TLS 복호화 - 서버 private key로 https 트래픽 복호화: 서버 private key로 https 트래픽 복호화](<../../../images/image (1103).png>)
 
-_편집_을 누르고 서버 정보와 private key의 모든 데이터를 추가합니다(_IP, Port, Protocol, Key file 및 password_).
+_편집_ 버튼을 누르고 서버 정보와 private key의 모든 데이터를 추가합니다(_IP, Port, Protocol, Key file 및 password_).
 
 이 방법은 제한된 경우에만 작동합니다. 최신 TLS 1.3 / ECDHE 트래픽에서는 아래의 세션 키 로그 방식이 일반적으로 실용적인 선택입니다.<sup>[[1]](#references)</sup>
 
