@@ -14,7 +14,7 @@ Security framework's Authorization Services дають змогу privileged hel
 - **name**: Унікальне ім'я правила, що використовується для його ідентифікації та посилання на нього в authorization system.
 - **type**: Визначає тип правила; обмежений значеннями 1 або 2 для визначення його authorization logic.
 - **class**: Відносить правило до певного класу; має бути додатним integer.
-- До поширених класів правил належать `allow`, `deny`, `user`, `rule` та `evaluate-mechanisms`. Mechanisms можуть бути вбудованими або plug-ins Security Agent у `/System/Library/CoreServices/SecurityAgentPlugins/` чи `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
+  - До поширених класів правил належать `allow`, `deny`, `user`, `rule` та `evaluate-mechanisms`. Mechanisms можуть бути вбудованими або plug-ins Security Agent у `/System/Library/CoreServices/SecurityAgentPlugins/` чи `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
 - **group**: Вказує user group, пов'язану з правилом для group-based authorization.
 - **kofn**: Представляє параметр "k-of-n", який визначає, скільки subrules із загальної кількості мають бути виконані.
 - **timeout**: Визначає тривалість у секундах, після якої authorization, надана правилом, спливає.
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 Наведене нижче декодоване правило ілюструє `authenticate-admin-nonshared` у задокументованій версії macOS:<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
