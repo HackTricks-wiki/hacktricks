@@ -44,11 +44,11 @@ SpiderSuite je cross-platform web crawler za security profesionalce koji podrža
 
 1. Izaberite URL i pokrenite Crawl
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="Prozor SpiderSuite sa istaknutim poljem za URL"><figcaption></figcaption></figure>
 
 2. Prikažite Graph
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="Graf SpiderSuite sa vezama između pronađenih stranica"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon je besplatna, open-source, cross-platform aplikacija za mode
 
 1. Kreirajte novi projekat
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon sa istaknutom stavkom New Model"><figcaption></figcaption></figure>
 
 Ponekad može izgledati ovako:
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="Obrazac za novi model pretnji sa poljima projekta i dugmetom Add Diagram"><figcaption></figcaption></figure>
 
 2. Pokrenite novi projekat
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Projekat u Threat Dragon-u sa pregledom novog dijagrama"><figcaption></figcaption></figure>
 
 3. Sačuvajte novi projekat
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="Dijalog za čuvanje datoteke modela pretnji"><figcaption></figcaption></figure>
 
 4. Kreirajte svoj model
 
 Možete koristiti alate kao što je SpiderSuite Crawler kao inspiraciju; osnovni model bi izgledao otprilike ovako
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="Dijagram toka podataka sa posetiocem, zaštitnim zidom, veb serverima i bazom podataka razdvojenim granicama poverenja"><figcaption></figcaption></figure>
 
 Ukratko objašnjenje entiteta:
 
@@ -90,21 +90,21 @@ Ukratko objašnjenje entiteta:
 
 Najpre morate izabrati layer kome želite da dodate pretnju
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Izabran proces na dijagramu u Threat Dragon-u sa istaknutim dugmetom Add Threat"><figcaption></figcaption></figure>
 
 Sada možete kreirati pretnju
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="Obrazac New Threat za izabrani proces"><figcaption></figcaption></figure>
 
 Imajte na umu da postoji razlika između Actor Threats i Process Threats. Ako biste dodali pretnju Actor-u, mogli biste izabrati samo "Spoofing" i "Repudiation". Međutim, u našem primeru dodajemo pretnju Process entitetu, pa ćemo u polju za kreiranje pretnje videti sledeće:
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Kategorije pretnji STRIDE u meniju Type"><figcaption></figcaption></figure>
 
 6. Završeno
 
 Vaš završeni model sada bi trebalo da izgleda otprilike ovako. Ovo je način na koji možete napraviti jednostavan model pretnji pomoću OWASP Threat Dragon-a.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Završen dijagram toka podataka sa označenim jednim veb serverom"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
