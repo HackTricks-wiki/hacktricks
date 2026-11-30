@@ -20,7 +20,7 @@ function verifyMinimumDeposit(uint256 deposit) public returns (bool) {
 }
 ```
 
-Các unit test chỉ kiểm tra một giá trị thấp hơn và một giá trị cao hơn ngưỡng có thể đạt 100% độ bao phủ dòng/nhánh nhưng không xác nhận ranh giới bằng nhau (`==`). Nếu refactor thành `deposit >= 2 ether`, các test như vậy vẫn vượt qua, âm thầm làm sai logic của giao thức.<sup>[[2]](#references)</sup>
+Các unit test chỉ kiểm tra một giá trị thấp hơn và một giá trị cao hơn ngưỡng có thể đạt 100% độ bao phủ dòng/nhánh nhưng không xác nhận ranh giới bằng nhau (==). Nếu refactor thành `deposit >= 2 ether`, các test như vậy vẫn vượt qua, âm thầm làm sai logic của giao thức.<sup>[[2]](#references)</sup>
 
 Mutation testing phát hiện lỗ hổng này bằng cách thay đổi điều kiện rồi xác minh rằng các test thất bại.
 
