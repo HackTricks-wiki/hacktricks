@@ -36,7 +36,7 @@ Ataki LDAP relay/MITM przekazują uwierzytelnianie do kontrolera domeny, aby uzy
 - **GPO klienta**: `Network security: LDAP client signing requirements` = `Require signing` (zamiast domyślnego `Negotiate signing` we współczesnym systemie Windows).<sup>[[1]](#references)</sup>
 - **GPO kontrolera domeny**:
   - Starsza zasada: `Domain controller: LDAP server signing requirements` = `Require signing` (wartością domyślną jest `None`).<sup>[[2]](#references)</sup>
-  - **Server 2025**: pozostaw starszą zasadę jako `None` i ustaw `LDAP server signing requirements Enforcement` = `Enabled` (`Not Configured` oznacza domyślne wymuszanie; ustaw `Disabled`, aby go uniknąć).<sup>[[1]](#references)</sup>
+  - **Server 2025**: pozostaw starszą zasadę jako `None` i ustaw `LDAP server signing requirements Enforcement` = `Enabled` (Not Configured oznacza domyślne wymuszanie; ustaw `Disabled`, aby go uniknąć).<sup>[[1]](#references)</sup>
 - **Zgodność**: zinwentaryzuj urządzenia i aplikacje spoza systemu Windows, które używają prostych powiązań lub niepodpisanych powiązań SASL. Firma Microsoft dokumentuje obsługę w utrzymywanych wersjach systemu Windows; deklaracje zgodności ze starszymi klientami należy weryfikować względem faktycznie używanego stosu klienta, zamiast sprowadzać je do progu wersji XP.<sup>[[2]](#references)</sup>
 
 ## Ścieżki relay i ponowne uwierzytelnianie podpisanym SASL
