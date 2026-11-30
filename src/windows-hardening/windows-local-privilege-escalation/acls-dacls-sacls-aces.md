@@ -15,7 +15,7 @@ Bir dosyaya erişim sürecinde sistem, erişimin verilip verilmeyeceğini ve eri
 
 Bir üst dizin Full Control izni verirken altındaki bir dosya okuma iznini reddediyorsa, **alt dosyanın** etkin DACL'sini, sahibini ve devralma ayarlarını ayrı ayrı inceleyin. Dosyanın DACL'sini değiştirmek için dosya üzerinde `WRITE_DAC` veya geçerli sahiplik hakkı gerekir; [Microsoft `WRITE_DAC` hakkını tanımlar](https://learn.microsoft.com/en-us/windows/win32/secauthz/standard-access-rights) ve [sahibin örtük erişim haklarını belgeler](https://learn.microsoft.com/en-us/windows/win32/secauthz/owner-of-a-new-object). Yalnızca üst dizin izinlerinin olması, alt dosyanın okunabileceği veya DACL'sinin değiştirilebileceği anlamına gelmez.
 
-### **Key Components**
+### <span class="translation-source-anchor" id="key-components"></span>**Temel bileşenler**
 
 - **DACL:** Bir nesne için kullanıcı ve gruplara erişim izni veren veya erişimi reddeden ACE'leri içerir. Erişim haklarını belirleyen temel ACL'dir.
 - **SACL:** Nesnelere erişimin denetlenmesi için kullanılır; ACE'ler Security Event Log'a kaydedilecek erişim türlerini tanımlar. Yetkisiz erişim girişimlerini tespit etmek veya erişim sorunlarını gidermek için çok yararlı olabilir.<sup>[[1]](#references)</sup>
