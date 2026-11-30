@@ -502,7 +502,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 ### Gevaarlike primitiewe om te onthou
 
 - `eval()` / `exec()` is **nie** sandboxes nie.
-- `ast.literal_eval()` voer nie Python-kode uit nie, maar kan steeds misbruik word om geheue- / SVE-ontkenning van diens met aanvallerbeheerde invoer te veroorsaak.
+- `ast.literal_eval()` voer **nie** Python-kode uit nie, maar kan steeds misbruik word om geheue- / SVE-ontkenning van diens met aanvallerbeheerde invoer te veroorsaak.
 - `pickle.loads()` is **nie veilig nie**; moenie ooit aanvallerbeheerde grepe unpickle nie.
 - Vir meer gevorderde offensiewe truuks, kyk na [Omseiling van Python-sandboxes](bypass-python-sandboxes/README.md), [Python-interne leesgadgets](python-internal-read-gadgets.md) en [Python-deserialiserings](../../pentesting-web/deserialization/README.md).
 
