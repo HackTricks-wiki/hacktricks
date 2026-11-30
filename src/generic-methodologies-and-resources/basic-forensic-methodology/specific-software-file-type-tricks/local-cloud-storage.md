@@ -4,7 +4,7 @@
 
 ## Emuladores de almacenamiento local y claves de cuenta
 
-Un emulador de Blob compatible con Azure que se ejecute en un contenedor puede ser accesible desde el host o la red puente, incluso cuando el servicio de almacenamiento no está expuesto externamente. Revisa la configuración local legible y los metadatos de los archivos de copia de seguridad en busca del nombre y la clave de una cuenta, sin mostrar la clave durante la enumeración rutinaria. [Azurite supports custom local account keys](https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite); [Shared Key authorization](https://learn.microsoft.com/en-us/azure/storage/common/authorize-data-access) puede otorgar acceso amplio a los datos de la cuenta correspondiente. El hecho de tener un archivo de clave no demuestra por sí solo que haya una escalada: confirma que el endpoint es accesible, que se aceptan la cuenta y la clave, y que el blob concreto contiene una credencial utilizable para una identidad con más privilegios. Si contiene una clave privada SSH, también debe estar autorizada para esa identidad la clave pública correspondiente, y debe permitirse el acceso SSH. Protege y rota la clave una vez confirmada la exposición.
+Un emulador de Blob compatible con Azure que se ejecute en un contenedor puede ser accesible desde el host o la red puente, incluso cuando el servicio de almacenamiento no está expuesto externamente. Revisa la configuración local legible y los metadatos de los archivos de copia de seguridad en busca del nombre y la clave de una cuenta, sin mostrar la clave durante la enumeración rutinaria. [Azurite admite claves de cuenta locales personalizadas](https://learn.microsoft.com/en-us/azure/storage/common/storage-connect-azurite); [Autorización con clave compartida](https://learn.microsoft.com/en-us/azure/storage/common/authorize-data-access) puede otorgar acceso amplio a los datos de la cuenta correspondiente. El hecho de tener un archivo de clave no demuestra por sí solo que haya una escalada: confirma que el endpoint es accesible, que se aceptan la cuenta y la clave, y que el blob concreto contiene una credencial utilizable para una identidad con más privilegios. Si contiene una clave privada SSH, también debe estar autorizada para esa identidad la clave pública correspondiente, y debe permitirse el acceso SSH. Protege y rota la clave una vez confirmada la exposición.
 
 ## OneDrive
 
@@ -34,8 +34,8 @@ Los datos de la tabla de la base de datos **`Sync_config.db`** contienen la dire
 
 ## Dropbox
 
-Dropbox utiliza **bases de datos SQLite** para administrar los archivos.<sup>[[2]](#references)</sup> En este caso,
-puedes encontrar las bases de datos en las carpetas:
+Dropbox utiliza **bases de datos SQLite** para administrar los archivos.<sup>[[2]](#references)</sup>\
+Puedes encontrar las bases de datos en las carpetas:
 
 - `\Users\<username>\AppData\Local\Dropbox`
 - `\Users\<username>\AppData\Local\Dropbox\Instance1`
@@ -68,7 +68,7 @@ Además de esa información, para descifrar las bases de datos aún necesitas:<s
 
 Luego puedes utilizar la herramienta [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
 
-![Google Drive - Dropbox: Then you can use the tool DataProtectionDecryptor](<../../../images/image (443).png>)
+![Dropbox: captura de pantalla de la herramienta DataProtectionDecryptor](<../../../images/image (443).png>)
 
 Si todo sale como se espera, la herramienta indicará la **clave principal** que necesitas **usar para recuperar la original**. Para recuperar la clave original, utiliza este [cyber_chef receipt](<https://gchq.github.io/CyberChef/index.html#recipe=Derive_PBKDF2_key(%7B'option':'Hex','string':'98FD6A76ECB87DE8DAB4623123402167'%7D,128,1066,'SHA1',%7B'option':'Hex','string':'0D638C092E8B82FC452883F95F355B8E'%7D)>) e introduce la clave principal como «passphrase» en la receta.
 
