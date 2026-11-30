@@ -35,7 +35,7 @@
 - **GPO клієнта**: `Network security: LDAP client signing requirements` = `Require signing` (на відміну від `Negotiate signing`, що є значенням за замовчуванням у сучасних версіях Windows).<sup>[[1]](#references)</sup>
 - **GPO контролера домену**:
   - Застарілий параметр: `Domain controller: LDAP server signing requirements` = `Require signing` (за замовчуванням — `None`).<sup>[[2]](#references)</sup>
-  - **Server 2025**: залиште для застарілої політики значення `None` і встановіть для `LDAP server signing requirements Enforcement` значення `Enabled` (`Not Configured` означає примусове застосування за замовчуванням; щоб уникнути цього, встановіть `Disabled`).<sup>[[1]](#references)</sup>
+  - **Server 2025**: залиште для застарілої політики значення `None` і встановіть для `LDAP server signing requirements Enforcement` значення `Enabled` (Not Configured означає примусове застосування за замовчуванням; щоб уникнути цього, встановіть `Disabled`).<sup>[[1]](#references)</sup>
 - **Сумісність**: перевірте пристрої та програми не на Windows, які використовують прості прив’язки або непідписані прив’язки SASL. Microsoft документує підтримку в актуальних версіях Windows; заяви про сумісність зі старими клієнтами слід перевіряти для конкретного стека клієнта, а не зводити до порогової версії XP.<sup>[[2]](#references)</sup>
 
 ## Шляхи relay і повторна автентифікація signed-SASL
