@@ -559,7 +559,7 @@ Bir obfuscator, kurtarılan adları değiştirirken bu yapıları kullanılabili
 
 ### GoResolver ile Garble adlarını kurtarma
 
-[GoResolver](https://github.com/volexity), runtime sembolü çıkarımını, temiz referans oluşturma ve kontrol akış grafiği (CFG) eşleştirmeyle birleştirir. Şu sırayı izleyin:<sup>[[10]](#references)[[13]](#references)</sup>
+[GoResolver](https://github.com/volexity/GoResolver), runtime sembolü çıkarımını, temiz referans oluşturma ve kontrol akış grafiği (CFG) eşleştirmeyle birleştirir. Şu sırayı izleyin:<sup>[[10]](#references)[[13]](#references)</sup>
 
 1. **Compiler sürümünü belirleyin.** Önce `BuildInfo` ve gömülü sürüm string'lerini kontrol edin. Obfuscator bunları kaldırmışsa, Go runtime'ın bölümlerini sürümü bilinen referans runtime'larla karşılaştırın. Volexity'nin testlerinde runtime'ın yaklaşık `2%`'si, başlıca Go sürümlerini ayırt etmek için yeterliydi. Bunu evrensel bir eşik değil, deneysel bir optimizasyon olarak değerlendirin.<sup>[[13]](#references)</sup>
 2. **Eşleşen referanslar oluşturun.** Belirlenen Go sürümü, hedef mimari ve olası kütüphaneler için temiz binary'ler oluşturun. Toolchain'in eşleşmesi, compiler tarafından oluşturulan CFG farklılıklarını azaltır.<sup>[[10]](#references)[[13]](#references)</sup>
@@ -602,7 +602,7 @@ pip install goresolver
 goresolver resolve -x -y -o report.json sample_bin.exe
 ```
 
-The `-y`/`--types` seçeneği type parsing'i etkinleştirir. Kurtarılan type'ları tanımlamak ve referanslarını analiz veritabanına uygulamak için raporu GoResolver'ın IDA Pro veya Ghidra plugin'i ile içe aktarın. Bu özellik ile sunulan rapor formatında, `-y` seçeneği kullanılmazsa RTTI adresi ve kurtarılan type üyeleri null kalır.<sup>[[10]](#references)[[15]](#references)</sup>
+`-y`/`--types` seçeneği tür ayrıştırmayı etkinleştirir. Kurtarılan type'ları tanımlamak ve referanslarını analiz veritabanına uygulamak için raporu GoResolver'ın IDA Pro veya Ghidra plugin'i ile içe aktarın. Bu özellik ile sunulan rapor formatında, `-y` seçeneği kullanılmazsa RTTI adresi ve kurtarılan type üyeleri null kalır.<sup>[[10]](#references)[[15]](#references)</sup>
 
 GoResolver, x86, AMD64, ARM ve ARM64 mimarilerinde PE, ELF ve Mach-O örneklerini destekler; dolayısıyla aynı iş akışı Windows, Linux ve macOS için Go binary'lerinde de uygulanabilir.<sup>[[10]](#references)</sup>
 
