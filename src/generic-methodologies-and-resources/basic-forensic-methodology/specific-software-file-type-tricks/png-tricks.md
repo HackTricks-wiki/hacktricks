@@ -81,7 +81,7 @@ grep -aboa $'IEND\xAE\x42\x60\x82' screenshot.png
 Dalili zinazohalalisha uchunguzi wa kina:
 
 - `pngcheck` inaripoti **data ya ziada baada ya `IEND`**
-- Unapata zaidi ya `IEND` moja
+- Unapata **zaidi ya `IEND` moja**
 - Unapata **chunks za `IDAT` za ziada** baada ya mwisho unaoonekana wa picha
 - Picha ya skrini ilitoka kwenye kifaa/kihariri kinachojulikana kuwa kiliathiriwa
 
