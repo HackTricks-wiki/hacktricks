@@ -44,11 +44,11 @@ SpiderSuite là trình thu thập dữ liệu web đa nền tảng dành cho chu
 
 1. Chọn URL và Crawl
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="Cửa sổ SpiderSuite có ô URL được tô nổi bật"><figcaption></figcaption></figure>
 
 2. Xem biểu đồ
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="Đồ thị SpiderSuite cho thấy các liên kết giữa những trang tìm được"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon là ứng dụng mô hình hóa mối đe dọa miễn phí,
 
 1. Tạo dự án mới
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon với mục New Model được tô nổi bật"><figcaption></figcaption></figure>
 
 Đôi khi giao diện có thể trông như sau:
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="Biểu mẫu mô hình mối đe dọa mới có các trường dự án và nút Add Diagram"><figcaption></figcaption></figure>
 
 2. Mở dự án mới
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Dự án Threat Dragon có bản xem trước sơ đồ mới"><figcaption></figcaption></figure>
 
 3. Lưu dự án mới
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="Hộp thoại lưu tệp mô hình mối đe dọa"><figcaption></figcaption></figure>
 
 4. Tạo mô hình
 
 Bạn có thể tham khảo các công cụ như SpiderSuite Crawler để lấy ý tưởng. Một mô hình cơ bản có thể trông như sau:
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="Sơ đồ luồng dữ liệu gồm khách truy cập, tường lửa, các máy chủ web và cơ sở dữ liệu được phân cách bằng ranh giới tin cậy"><figcaption></figcaption></figure>
 
 Giải thích ngắn gọn về các thực thể:
 
@@ -90,21 +90,21 @@ Giải thích ngắn gọn về các thực thể:
 
 Trước tiên, bạn cần chọn lớp mà mình muốn thêm mối đe dọa vào
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Tiến trình được chọn trong sơ đồ Threat Dragon và nút Add Threat được tô nổi bật"><figcaption></figcaption></figure>
 
 Bây giờ bạn có thể tạo mối đe dọa
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="Biểu mẫu New Threat cho tiến trình đã chọn"><figcaption></figcaption></figure>
 
 Hãy lưu ý rằng Actor Threats và Process Threats có sự khác biệt. Nếu thêm mối đe dọa vào một Actor, bạn chỉ có thể chọn "Spoofing" và "Repudiation". Tuy nhiên, trong ví dụ này, chúng ta thêm mối đe dọa vào một Process entity, vì vậy hộp tạo mối đe dọa sẽ hiển thị các lựa chọn sau:
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Các nhóm mối đe dọa STRIDE trong menu Type"><figcaption></figcaption></figure>
 
 6. Hoàn tất
 
 Mô hình hoàn chỉnh của bạn sẽ trông tương tự như sau. Đây là cách tạo mô hình mối đe dọa đơn giản bằng OWASP Threat Dragon.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Sơ đồ luồng dữ liệu hoàn chỉnh với một máy chủ web được đánh dấu"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
