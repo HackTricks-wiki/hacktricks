@@ -36,7 +36,7 @@ LDAP relay/MITM napadi prosleđuju autentifikaciju kontroleru domena kako bi dob
 - **Klijentski GPO**: `Network security: LDAP client signing requirements` = `Require signing` (umesto podrazumevanog `Negotiate signing` u modernom Windows-u).<sup>[[1]](#references)</sup>
 - **DC GPO**:
   - Nasleđena postavka: `Domain controller: LDAP server signing requirements` = `Require signing` (podrazumevana vrednost je `None`).<sup>[[2]](#references)</sup>
-  - **Server 2025**: ostavite nasleđenu smernicu na `None` i podesite `LDAP server signing requirements Enforcement` = `Enabled` (`Not Configured` podrazumevano znači da se smernica sprovodi; podesite `Disabled` da biste to izbegli).<sup>[[1]](#references)</sup>
+  - **Server 2025**: ostavite nasleđenu smernicu na `None` i podesite `LDAP server signing requirements Enforcement` = `Enabled` (Not Configured podrazumevano znači da se smernica sprovodi; podesite `Disabled` da biste to izbegli).<sup>[[1]](#references)</sup>
 - **Kompatibilnost**: popišite uređaje i aplikacije koje nisu Windows, a koriste simple bind-ove ili nepotpisane SASL bind-ove. Microsoft dokumentuje podršku za održavane verzije Windows-a; tvrdnje o kompatibilnosti sa starijim klijentima treba proveriti u odnosu na stvarni klijentski stack, umesto svoditi ih na prag verzije XP-a.<sup>[[2]](#references)</sup>
 
 ## Relay putanje i ponovna autentifikacija potpisanim SASL-om
