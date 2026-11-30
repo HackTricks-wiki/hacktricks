@@ -4,7 +4,7 @@
 
 ## Muhtasari
 
-Usalama wa container huanza kabla ya workload kuzinduliwa. Image huamua ni binaries, interpreters, libraries, startup scripts, na embedded configuration zipi zitafika production. Ikiwa image ina backdoor, imepitwa na wakati, au imetengenezwa huku secrets zikiwa zimehifadhiwa ndani yake, runtime hardening inayofuata tayari inafanya kazi juu ya artifact iliyoathiriwa.
+Usalama wa container huanza kabla ya workload kuzinduliwa. Image huamua ni binaries, interpreters, libraries, startup scripts, na embedded configuration zipi zitafika production. Ikiwa image ina backdoor, imepitwa na wakati, au imetengenezwa huku secrets zikiwa zimehifadhiwa ndani yake, runtime hardening inayofuata tayari inafanya kazi juu ya artifact iliyoathiriwa. <sup>[[1]](#references)</sup>
 
 Hii ndiyo sababu image provenance, vulnerability scanning, signature verification, na secret handling zinapaswa kujadiliwa pamoja na namespaces na seccomp. Hulinda awamu tofauti ya lifecycle, lakini failures hapa mara nyingi huamua attack surface ambayo runtime inapaswa baadaye kuzuia.
 
@@ -12,7 +12,7 @@ Hii ndiyo sababu image provenance, vulnerability scanning, signature verificatio
 
 Images zinaweza kutoka kwenye public registries kama Docker Hub au private registries zinazoendeshwa na organization. Swali la security si image iko wapi tu, bali ikiwa team inaweza kuthibitisha provenance na integrity. Kupull images zisizo na signatures au zisizofuatiliwa vizuri kutoka public sources huongeza hatari ya malicious au tampered content kuingia production. Hata registries zinazo-hostiwa internally zinahitaji ownership, review, na trust policy iliyo wazi.
 
-Docker Content Trust kihistoria ilitumia concepts za Notary na TUF kuhitaji images zilizosainiwa. Ecosystem halisi imeendelea kubadilika, lakini lesson ya kudumu bado ni muhimu: image identity na integrity vinapaswa kuthibitishwa badala ya kudhaniwa.
+Docker Content Trust kihistoria ilitumia concepts za Notary na TUF kuhitaji images zilizosainiwa. Ecosystem halisi imeendelea kubadilika, lakini lesson ya kudumu bado ni muhimu: image identity na integrity vinapaswa kuthibitishwa badala ya kudhaniwa. <sup>[[2]](#references)</sup>
 
 Mfano wa historical Docker Content Trust workflow:
 ```bash
@@ -24,7 +24,7 @@ Jambo la mfano si kwamba kila timu lazima iendelee kutumia tooling ileile, bali 
 
 ## Vulnerability Scanning
 
-Image scanning husaidia kujibu maswali mawili tofauti. Kwanza, je, image ina packages au libraries zinazojulikana kuwa vulnerable? Pili, je, image ina software isiyo ya lazima inayopanua attack surface? Image iliyojaa debugging tools, shells, interpreters, na packages zilizopitwa na wakati ni rahisi zaidi ku-exploit na ni ngumu zaidi kuielewa.
+Image scanning husaidia kujibu maswali mawili tofauti. Kwanza, je, image ina packages au libraries zinazojulikana kuwa vulnerable? Pili, je, image ina software isiyo ya lazima inayopanua attack surface? Image iliyojaa debugging tools, shells, interpreters, na packages zilizopitwa na wakati ni rahisi zaidi ku-exploit na ni ngumu zaidi kuielewa. <sup>[[3]](#references)</sup>
 
 Mifano ya scanners zinazotumika kwa kawaida ni:
 ```bash
@@ -37,7 +37,7 @@ Matokeo kutoka kwa tools hizi yanapaswa kufasiriwa kwa uangalifu. Vulnerability 
 
 ## Siri za Wakati wa Build
 
-Mojawapo ya makosa ya zamani zaidi katika container build pipelines ni kuingiza secrets moja kwa moja kwenye image au kuzipitisha kupitia environment variables ambazo baadaye huonekana kupitia `docker inspect`, build logs, au layers zilizorejeshwa. Build-time secrets zinapaswa ku-mountiwa kwa muda mfupi wakati wa build badala ya kunakiliwa kwenye image filesystem.
+Mojawapo ya makosa ya zamani zaidi katika container build pipelines ni kuingiza secrets moja kwa moja kwenye image au kuzipitisha kupitia environment variables ambazo baadaye huonekana kupitia `docker inspect`, build logs, au layers zilizorejeshwa. Build-time secrets zinapaswa ku-mountiwa kwa muda mfupi wakati wa build badala ya kunakiliwa kwenye image filesystem. <sup>[[4]](#references)</sup>
 
 BuildKit iliboresha model hii kwa kuruhusu dedicated build-time secret handling. Badala ya kuandika secret kwenye layer, build step inaweza kuitumia kwa muda mfupi:
 ```bash
@@ -48,20 +48,20 @@ Hili ni muhimu kwa sababu image layers ni artifacts zinazodumu. Secret inapoingi
 
 ## Secrets za Runtime
 
-Secrets zinazohitajika na workload inayoendesha zinapaswa pia kuepuka mifumo ya ad hoc kama vile plain environment variables inapowezekana. Volumes, integrations maalum za secret-management, Docker secrets, na Kubernetes Secrets ni mechanisms zinazotumika kwa kawaida. Hakuna mojawapo ya hizi inayoondoa risk yote, hasa ikiwa attacker tayari ana code execution ndani ya workload, lakini bado ni bora kuliko kuhifadhi credentials kabisa kwenye image au kuzifichua kiholela kupitia inspection tooling.
+Secrets zinazohitajika na workload inayoendesha zinapaswa pia kuepuka mifumo ya ad hoc kama vile plain environment variables inapowezekana. Volumes, integrations maalum za secret-management, Docker secrets, na Kubernetes Secrets ni mechanisms zinazotumika kwa kawaida. Hakuna mojawapo ya hizi inayoondoa risk yote, hasa ikiwa attacker tayari ana code execution ndani ya workload, lakini bado ni bora kuliko kuhifadhi credentials kabisa kwenye image au kuzifichua kiholela kupitia inspection tooling. <sup>[[5]](#references)</sup>
 
 Tamko rahisi la secret kwa mtindo wa Docker Compose linaonekana hivi:
 ```yaml
 version: "3.7"
 services:
-my_service:
-image: centos:7
-entrypoint: "cat /run/secrets/my_secret"
+  my_service:
+    image: centos:7
+    entrypoint: "cat /run/secrets/my_secret"
+    secrets:
+      - my_secret
 secrets:
-- my_secret
-secrets:
-my_secret:
-file: ./my_secret_file.txt
+  my_secret:
+    file: ./my_secret_file.txt
 ```
 Katika Kubernetes, Secret objects, projected volumes, service-account tokens, na cloud workload identities huunda modeli pana na yenye uwezo zaidi, lakini pia huunda fursa zaidi za kufichuka kwa bahati mbaya kupitia host mounts, RBAC pana, au muundo dhaifu wa Pod.
 
@@ -112,11 +112,19 @@ Kinachovutia hapa:
 
 ## Default za Runtime
 
-| Runtime / platform | Hali ya default | Tabia ya default | Udhaifu wa kawaida unaofanywa manually |
+| Mazingira ya utekelezaji / jukwaa | Hali ya default | Tabia ya default | Udhaifu wa kawaida unaofanywa manually |
 | --- | --- | --- | --- |
 | Docker / BuildKit | Inasaidia secure build-time secret mounts, lakini si automatically | Secrets zinaweza ku-mountiwa kwa muda mfupi wakati wa `build`; image signing na scanning zinahitaji maamuzi ya workflow yaliyo wazi | kunakili secrets ndani ya image, kupitisha secrets kwa `ARG` au `ENV`, kuzima provenance checks |
 | Podman / Buildah | Inasaidia OCI-native builds na secret-aware workflows | Build workflows imara zinapatikana, lakini operators bado lazima wazichague kwa makusudi | ku-embed secrets katika Containerfiles, kutumia build contexts pana, bind mounts zenye ruhusa kubwa wakati wa builds |
 | Kubernetes | Native Secret objects na projected volumes | Runtime secret delivery ni first-class, lakini exposure hutegemea RBAC, muundo wa pod, na host mounts | Secret mounts zenye ruhusa pana kupita kiasi, matumizi mabaya ya service-account token, `hostPath` access kwa kubelet-managed volumes |
 | Registries | Integrity ni optional isipokuwa iwe enforced | Public na private registries zote hutegemea policy, signing, na admission decisions | kuvuta images ambazo hazijasainiwa bila vikwazo, admission control dhaifu, key management isiyofaa |
+
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
+
+- [1] [Vipimo vya umbizo la picha za OCI](https://github.com/opencontainers/image-spec/blob/main/spec.md)
+- [2] [Nyaraka za Docker – Uaminifu wa maudhui katika Docker](https://docs.docker.com/engine/security/trust/)
+- [3] [Nyaraka za Docker – Docker Scout](https://docs.docker.com/scout/)
+- [4] [Nyaraka za Docker – Siri wakati wa kujenga picha](https://docs.docker.com/build/building/secrets/)
+- [5] [Nyaraka za Kubernetes – Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 {{#include ../../../banners/hacktricks-training.md}}
