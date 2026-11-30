@@ -4,7 +4,7 @@
 
 ## Pregled
 
-Time namespace virtualizuje odabrane satove monotonic-style umesto sistemskog sata hosta. U praksi to znači privatne offsete za **`CLOCK_MONOTONIC`** i **`CLOCK_BOOTTIME`**, kao i povezane prikaze **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** i **`CLOCK_BOOTTIME_ALARM`**. Ne virtualizuje **`CLOCK_REALTIME`**, tako da `date` i logika isteka sertifikata i dalje očitavaju sistemski sat hosta, osim ako neki drugi mehanizam ne interveniše.<sup>[[1]](#references)</sup>
+Time namespace virtualizuje odabrane satove monotonic-style umesto sistemskog sata hosta. U praksi to znači privatne offsete za **`CLOCK_MONOTONIC`** i **`CLOCK_BOOTTIME`**, kao i povezane prikaze **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** i **`CLOCK_BOOTTIME_ALARM`**. **Ne** virtualizuje **`CLOCK_REALTIME`**, tako da `date` i logika isteka sertifikata i dalje očitavaju sistemski sat hosta, osim ako neki drugi mehanizam ne interveniše.<sup>[[1]](#references)</sup>
 
 Glavna svrha je da procesu omogući očitavanje kontrolisanih offseta proteklog vremena bez menjanja globalnog prikaza vremena na hostu. Ovo je korisno za checkpoint/restore workflows, determinističko testiranje i napredno ponašanje runtime-a. Obično nije primarna isolation kontrola na isti način kao mount ili user namespaces, ali i dalje doprinosi tome da okruženje procesa bude samostalnije.
 
@@ -67,15 +67,15 @@ Ove flags su uglavnom poboljšanje upotrebljivosti, ali takođe olakšavaju prep
 Time namespaces su noviji i ređe se univerzalno koriste od mount ili PID namespaces. OCI Runtime Specification v1.1 dodala je eksplicitnu podršku za `time` namespace i polje `linux.timeOffsets`, a moderni runtimes mogu da preslikaju te podatke u kernel bootstrap tok. Minimalni OCI fragment izgleda ovako:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Ovo je važno zato što time namespacing pretvara time namespace iz usko specijalizovanog kernel primitiva u nešto što runtime-i mogu portabilno da zahtevaju. Ovo takođe objašnjava zašto interne komponente runtime-a zahtevaju eksplicitan korak sinhronizacije: offset mora biti upisan u `/proc/<pid>/timens_offsets` pre nego što payload kontejnera u potpunosti uđe u novi namespace.
