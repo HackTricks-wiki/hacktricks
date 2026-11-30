@@ -4,7 +4,7 @@
 
 ## Pregled
 
-UTS namespace izoluje **hostname** i **NIS domain name** koje proces vidi. Na prvi pogled ovo može delovati trivijalno u poređenju sa mount, PID ili user namespaces, ali predstavlja deo onoga što omogućava da container izgleda kao zaseban host. Unutar namespace-a, workload može da vidi i ponekad promeni hostname koji je lokalni za taj namespace, a ne globalni za mašinu.
+UTS namespace izoluje **hostname** i **NIS domain name** koje proces vidi. Na prvi pogled ovo može delovati trivijalno u poređenju sa mount, PID ili user namespaces, ali predstavlja deo onoga što omogućava da container izgleda kao zaseban host. Unutar namespace-a, workload može da vidi i ponekad promeni hostname koji je lokalni za taj namespace, a ne globalni za mašinu. <sup>[[1]](#references)</sup>
 
 Sam po sebi, ovo obično nije centralni deo breakout scenarija. Međutim, kada se host UTS namespace deli, dovoljno privilegovan proces može uticati na podešavanja povezana sa identitetom hosta, što može biti operativno značajno, a povremeno i bezbednosno relevantno.
 
@@ -21,7 +21,7 @@ Promena hostname-a ostaje lokalna za taj namespace i ne menja globalni hostname 
 
 ## Upotreba tokom izvršavanja
 
-Normalni kontejneri dobijaju izolovani UTS namespace. Docker i Podman mogu da se pridruže UTS namespace-u hosta pomoću `--uts=host`, a slični obrasci deljenja hosta mogu se pojaviti u drugim runtime-ovima i orchestration sistemima. Međutim, privatna UTS izolacija je najčešće jednostavno deo uobičajenog podešavanja kontejnera i zahteva malo pažnje operatora.
+Normalni kontejneri dobijaju izolovani UTS namespace. Docker i Podman mogu da se pridruže UTS namespace-u hosta pomoću `--uts=host`, a slični obrasci deljenja hosta mogu se pojaviti u drugim runtime-ovima i orchestration sistemima. Međutim, privatna UTS izolacija je najčešće jednostavno deo uobičajenog podešavanja kontejnera i zahteva malo pažnje operatora. <sup>[[2]](#references)</sup>
 
 ## Bezbednosni uticaj
 
@@ -69,5 +69,10 @@ cat /proc/sys/kernel/hostname   # Kernel hostname value in this namespace
 - Ovo je obično nalaz nižeg prioriteta u odnosu na probleme sa PID, mount ili user namespace-ovima, ali i dalje potvrđuje koliko je proces zaista izolovan.
 
 U većini okruženja, na UTS namespace je najbolje gledati kao na pomoćni sloj izolacije. Retko je prva stvar koju istražujete tokom breakout-a, ali je i dalje deo ukupne konzistentnosti i bezbednosti prikaza kontejnera.
+
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [Linux priručnik – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Prostori imena Linux kontejnera](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
