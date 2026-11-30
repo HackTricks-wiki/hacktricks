@@ -44,11 +44,11 @@ SpiderSuite is a cross-platform web crawler for security professionals that supp
 
 1. Pick a URL and Crawl
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="SpiderSuite window with the URL field highlighted"><figcaption></figcaption></figure>
 
 2. View Graph
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="SpiderSuite graph showing links between discovered pages"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon is a free, open-source, cross-platform threat-modeling appli
 
 1. Create New Project
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon with the New Model menu item highlighted"><figcaption></figcaption></figure>
 
 Sometimes it could look like this:
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="New threat model form with project fields and the Add Diagram control"><figcaption></figcaption></figure>
 
 2. Launch New Project
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Threat Dragon project with a preview of the new diagram"><figcaption></figcaption></figure>
 
 3. Save The New Project
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="Save dialog for the threat model file"><figcaption></figcaption></figure>
 
 4. Create your model
 
 You can use tools like SpiderSuite Crawler to give you inspiration, a basic model would look something like this
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="Data-flow diagram with a visitor, firewall, web servers and database across trust boundaries"><figcaption></figcaption></figure>
 
 Just a little bit of explanation about the entities:
 
@@ -90,21 +90,21 @@ Just a little bit of explanation about the entities:
 
 First you have to pick the layer you wish to add a threat to
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="A process selected in the Threat Dragon diagram with the Add Threat button highlighted"><figcaption></figcaption></figure>
 
 Now you can create the threat
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="New Threat form for the selected process"><figcaption></figcaption></figure>
 
 Keep in mind that there is a difference between Actor Threats and Process Threats. If you would add a threat to an Actor then you will only be able to choose "Spoofing" and "Repudiation. However in our example we add threat to a Process entity so we will see this in the threat creation box:
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="STRIDE threat categories in the Type menu"><figcaption></figcaption></figure>
 
 6. Done
 
 Now your finished model should look something like this. And this is how you make a simple threat model with OWASP Threat Dragon.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Completed data-flow diagram with one web server marked"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
