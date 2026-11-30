@@ -27,6 +27,21 @@ The Duplicati backup server keeps configuration in `Duplicati-server.sqlite`. It
 
 For PostgreSQL, inspect `pg_policies` and `pg_class.relrowsecurity` to distinguish a filtered query from missing records. Changing or disabling a policy requires the appropriate table ownership or administrative privileges. A separately leaked maintenance account may have those privileges even when the application account does not. An unauthenticated Redis listener is another distinct finding: verify whether it binds only to loopback and whether protected mode or ACLs restrict the current connection before treating it as a secret source.
 
+## Read systemd credentials from a compromised service
+
+A service can receive credentials through `LoadCredential=`, `LoadCredentialEncrypted=`, `ImportCredential=`, or `SetCredentialEncrypted=`. The systemd manager reads or decrypts the source and gives the unit a separate, read-only copy. Code running as that unit's `User=` or `DynamicUser=` can read the delivered file even when it cannot read the root-owned source or decrypt the stored ciphertext. This is access to that unit's credentials, not to every service's credentials.<sup>[[1]](#references)</sup> Mount namespacing can further isolate units from each other's credential directories.<sup>[[2]](#references)</sup>
+
+From a shell **inside the affected service context**, use `$CREDENTIALS_DIRECTORY` to enumerate credential names without printing their values. For system services the directory is normally `/run/credentials/<unit>`, but the environment variable also works for user services.<sup>[[1]](#references)</sup> `systemd-creds list` reports names, sizes, and security state. After confirming scope and authorization, `systemd-creds cat <credential-name>` reads one selected value; validate the credential against its intended service rather than assuming it grants host privileges.<sup>[[3]](#references)</sup>
+
+```bash
+printf 'credential directory: %s\n' "${CREDENTIALS_DIRECTORY:-unset}"
+systemd-creds list
+# Inspect only names and permissions if the variable is set:
+[ -n "${CREDENTIALS_DIRECTORY:-}" ] && find "$CREDENTIALS_DIRECTORY" -maxdepth 1 -type f -printf '%f %m %u\n'
+```
+
+For unit-file and process-environment discovery, see [Linux post-exploitation](../post-exploitation/#systemd-stored-credentials-in-unit-files-environment).
+
 ## Review key and token stores
 
 ```bash
@@ -54,4 +69,11 @@ Container root and host root are separate identities. A private SSH key readable
 A service account inside a container may be able to read an old provisioning script in a nominally privileged home directory if the directory is traversable and the file permissions allow it. An embedded application-admin password is a credential exposure lead, not host-root access: check whether the script and credential were active, which account the value belongs to, and whether a separate host account still accepts the same password. During passive enumeration, record the file path and access rights without printing the secret or attempting host authentication.
 
 If a readable `.p12` or `.pfx` bundle has a password exposed in application configuration, inspect it with `openssl pkcs12 -info -in bundle.p12 -noout`. Where the bundle contains an exportable private key, `openssl pkcs12 -in bundle.p12 -nocerts -nodes -out extracted.key` writes that key without encryption. Protect the output file and remove it after analysis; use the recovered key only for the service or ciphertext it actually matches. A bundle alone does not imply that its private key is useful for a different application.
+
+
+## References
+
+- [1] [systemd.exec — Credentials](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec)
+- [2] [System and Service Credentials](https://systemd.io/CREDENTIALS/)
+- [3] [systemd-creds](https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html)
 {{#include ../../banners/hacktricks-training.md}}
