@@ -524,6 +524,7 @@
 - [Testiranje penetracije na iOS-u](mobile-pentesting/ios-pentesting/README.md)
   - [Air Keyboard: ubacivanje udaljenog unosa](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [Proširenja aplikacija za iOS](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [iOS App Intents i prečice](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [Osnove iOS-a](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [Osnovne operacije testiranja na iOS-u](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [Konfiguracija Burp Suite-a za iOS](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
