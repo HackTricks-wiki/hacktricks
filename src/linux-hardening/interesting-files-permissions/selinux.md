@@ -105,7 +105,7 @@ newrole -V 2>/dev/null
 
 Un graphe de transition n’est qu’une piste concernant la policy. Pour en faire un chemin d’attaque, identifiez le type d’exécutable qui permet d’entrer dans un domaine plus utile, puis vérifiez si vous pouvez modifier un exécutable portant ce label ou le remplacer via son répertoire parent.<sup>[[9]](#references)[[20]](#references)</sup> Une transition `execve` automatique nécessite une règle `type_transition` applicable, un accès d’exécution depuis le domaine source, un accès `entrypoint` dans le domaine cible et l’autorisation de transition entre les domaines.<sup>[[20]](#references)</sup> Le domaine cible peut bénéficier d’un accès SELinux, mais l’exécution ne modifie pas à elle seule l’UID Linux ; vérifiez séparément les [SUID/SGID et les ACL](suid-sgid-and-acl-triage.md).<sup>[[20]](#references)[[21]](#references)</sup>
 
-Utilisez le type `entrypoint` indiqué pour vérifier les règles sous-jacentes, puis inspectez le chemin et son répertoire parent pour détecter tout accès en écriture.<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
+Utilisez le type entrypoint indiqué pour vérifier les règles sous-jacentes, puis inspectez le chemin et son répertoire parent pour détecter tout accès en écriture.<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
 
 ```bash
 src=$(id -Z | cut -d: -f3)
