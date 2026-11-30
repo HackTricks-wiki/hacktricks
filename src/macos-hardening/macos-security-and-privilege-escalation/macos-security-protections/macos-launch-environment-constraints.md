@@ -17,7 +17,7 @@ Il existe 4 types de contraintes :
 - **Contraintes du processus responsable** : contraintes appliquées au **processus qui appelle le service** dans une communication XPC
 - **Contraintes de chargement de bibliothèque** : utilisez-les pour décrire de façon sélective le code qui peut être chargé
 
-Ainsi, lorsqu’un processus tente de lancer un autre processus — en appelant `execve(_:_:_:)` ou `posix_spawn(_:_:_:_:_:_:)` — le système d’exploitation vérifie que le fichier **exécutable** **respecte** sa **propre contrainte**. Il vérifie également que l’exécutable du **processus parent** **respecte la contrainte parent** de l’exécutable, et que l’exécutable du **processus responsable** **respecte la contrainte du processus responsable** de l’exécutable. Si l’une de ces contraintes de lancement n’est pas respectée, le système d’exploitation n’exécute pas le programme.
+Ainsi, lorsqu’un processus tente de lancer un autre processus — en appelant `execve(_:_:_:)` ou `posix_spawn(_:_:_:_:_:_:)` — le système d’exploitation vérifie que le fichier **exécutable** **respecte** sa **propre contrainte**. Il vérifie également que l’exécutable du **processus** **parent** **respecte** la **contrainte parent** de l’exécutable, et que l’exécutable du **processus** **responsable** **respecte la contrainte du processus responsable** de l’exécutable. Si l’une de ces contraintes de lancement n’est pas respectée, le système d’exploitation n’exécute pas le programme.
 
 Si une partie de la **contrainte de bibliothèque n’est pas respectée** lors du chargement d’une bibliothèque, votre processus **ne charge pas** cette bibliothèque.
 
