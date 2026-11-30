@@ -4,7 +4,7 @@
 
 ## Genel Bakış
 
-Container security, workload başlatılmadan önce başlar. Image; hangi binary'lerin, interpreter'ların, library'lerin, startup script'lerinin ve gömülü configuration'ın production ortamına ulaşacağını belirler. Image backdoor içeriyorsa, güncel değilse veya içine secret'lar gömülerek build edildiyse, sonrasında uygulanan runtime hardening zaten compromise edilmiş bir artifact üzerinde çalışıyor demektir.
+Container security, workload başlatılmadan önce başlar. Image; hangi binary'lerin, interpreter'ların, library'lerin, startup script'lerinin ve gömülü configuration'ın production ortamına ulaşacağını belirler. Image backdoor içeriyorsa, güncel değilse veya içine secret'lar gömülerek build edildiyse, sonrasında uygulanan runtime hardening zaten compromise edilmiş bir artifact üzerinde çalışıyor demektir. <sup>[[1]](#references)</sup>
 
 Bu nedenle image provenance, vulnerability scanning, signature verification ve secret handling; namespaces ve seccomp ile aynı konu kapsamında değerlendirilmelidir. Bunlar lifecycle'ın farklı bir aşamasını korur, ancak bu aşamadaki hatalar genellikle runtime'ın daha sonra kontrol altına alması gereken attack surface'i belirler.
 
@@ -12,7 +12,7 @@ Bu nedenle image provenance, vulnerability scanning, signature verification ve s
 
 Image'lar Docker Hub gibi public registry'lerden veya bir organization tarafından işletilen private registry'lerden gelebilir. Güvenlik sorusu yalnızca image'ın nerede bulunduğu değil, ekibin provenance ve integrity'yi doğrulayıp doğrulayamayacağıdır. Public kaynaklardan unsigned veya yeterince takip edilmeyen image'ları pull etmek, malicious veya değiştirilmiş içeriğin production ortamına girme riskini artırır. Internally hosted registry'lerin bile açık bir ownership, review ve trust policy'ye ihtiyacı vardır.
 
-Docker Content Trust, tarihsel olarak signed image'lar gerektirmek için Notary ve TUF kavramlarını kullanıyordu. Ekosistemin kendisi zaman içinde gelişmiş olsa da kalıcı ders hâlâ geçerlidir: image identity ve integrity varsayılmamalı, doğrulanabilir olmalıdır.
+Docker Content Trust, tarihsel olarak signed image'lar gerektirmek için Notary ve TUF kavramlarını kullanıyordu. Ekosistemin kendisi zaman içinde gelişmiş olsa da kalıcı ders hâlâ geçerlidir: image identity ve integrity varsayılmamalı, doğrulanabilir olmalıdır. <sup>[[2]](#references)</sup>
 
 Example historical Docker Content Trust workflow:
 ```bash
@@ -24,7 +24,7 @@ tar -zcvf private_keys_backup.tar.gz ~/.docker/trust/private
 
 ## Zafiyet Taraması
 
-Image scanning iki farklı soruya yanıt vermeye yardımcı olur. İlk olarak, image bilinen zafiyetlere sahip package veya library'ler içeriyor mu? İkinci olarak, image attack surface'i genişleten gereksiz software taşıyor mu? Debugging tool'ları, shell'ler, interpreter'lar ve stale package'lerle dolu bir image hem exploit edilmesi daha kolaydır hem de hakkında değerlendirme yapmak daha zordur.
+Image scanning iki farklı soruya yanıt vermeye yardımcı olur. İlk olarak, image bilinen zafiyetlere sahip package veya library'ler içeriyor mu? İkinci olarak, image attack surface'i genişleten gereksiz software taşıyor mu? Debugging tool'ları, shell'ler, interpreter'lar ve stale package'lerle dolu bir image hem exploit edilmesi daha kolaydır hem de hakkında değerlendirme yapmak daha zordur. <sup>[[3]](#references)</sup>
 
 Yaygın olarak kullanılan scanner örnekleri şunlardır:
 ```bash
@@ -37,7 +37,7 @@ Bu araçlardan elde edilen sonuçlar dikkatle yorumlanmalıdır. Kullanılmayan 
 
 ## Build-Time Secrets
 
-Container build pipeline'larındaki en eski hatalardan biri, secret'ları doğrudan image'a gömmek veya bunları daha sonra `docker inspect`, build log'ları ya da geri kazanılan layer'lar üzerinden görünür hâle gelen environment variable'lar aracılığıyla geçirmektir. Build-time secret'lar, image filesystem'ına kopyalanmak yerine build sırasında geçici olarak mount edilmelidir.
+Container build pipeline'larındaki en eski hatalardan biri, secret'ları doğrudan image'a gömmek veya bunları daha sonra `docker inspect`, build log'ları ya da geri kazanılan layer'lar üzerinden görünür hâle gelen environment variable'lar aracılığıyla geçirmektir. Build-time secret'lar, image filesystem'ına kopyalanmak yerine build sırasında geçici olarak mount edilmelidir. <sup>[[4]](#references)</sup>
 
 BuildKit, build-time secret'ların özel olarak yönetilmesine izin vererek bu modeli geliştirdi. Bir secret'ı bir layer'a yazmak yerine, build step secret'ı geçici olarak kullanabilir:
 ```bash
@@ -48,20 +48,20 @@ Bu önemlidir, çünkü image katmanları kalıcı artifact'lerdir. Bir secret c
 
 ## Runtime Secrets
 
-Çalışan bir workload'un ihtiyaç duyduğu secret'lar da mümkün olduğunda plain environment variables gibi ad hoc pattern'lerden kaçınmalıdır. Volumes, dedicated secret-management integrations, Docker secrets ve Kubernetes Secrets yaygın mekanizmalardır. Bunların hiçbiri tüm riski ortadan kaldırmaz; özellikle attacker workload içinde zaten code execution elde etmişse. Ancak yine de credential'ları kalıcı olarak image içinde depolamaya veya inspection tooling aracılığıyla gelişigüzel şekilde açığa çıkarmaya kıyasla daha iyi seçeneklerdir.
+Çalışan bir workload'un ihtiyaç duyduğu secret'lar da mümkün olduğunda plain environment variables gibi ad hoc pattern'lerden kaçınmalıdır. Volumes, dedicated secret-management integrations, Docker secrets ve Kubernetes Secrets yaygın mekanizmalardır. Bunların hiçbiri tüm riski ortadan kaldırmaz; özellikle attacker workload içinde zaten code execution elde etmişse. Ancak yine de credential'ları kalıcı olarak image içinde depolamaya veya inspection tooling aracılığıyla gelişigüzel şekilde açığa çıkarmaya kıyasla daha iyi seçeneklerdir. <sup>[[5]](#references)</sup>
 
 Basit bir Docker Compose style secret declaration şu şekilde görünür:
 ```yaml
 version: "3.7"
 services:
-my_service:
-image: centos:7
-entrypoint: "cat /run/secrets/my_secret"
+  my_service:
+    image: centos:7
+    entrypoint: "cat /run/secrets/my_secret"
+    secrets:
+      - my_secret
 secrets:
-- my_secret
-secrets:
-my_secret:
-file: ./my_secret_file.txt
+  my_secret:
+    file: ./my_secret_file.txt
 ```
 Kubernetes'te Secret nesneleri, projected volume'lar, service-account token'ları ve cloud workload identity'leri daha geniş ve güçlü bir model oluşturur; ancak host mount'ları, geniş RBAC yetkileri veya zayıf Pod tasarımı nedeniyle kazara exposure yaşanması için daha fazla fırsat da yaratırlar.
 
@@ -112,11 +112,19 @@ Burada ilginç olanlar:
 
 ## Runtime Varsayılanları
 
-| Runtime / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
+| Çalışma zamanı / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
 | --- | --- | --- | --- |
 | Docker / BuildKit | Güvenli build-time secret mount'larını destekler, ancak bunları otomatik olarak etkinleştirmez | Secret'lar `build` sırasında geçici olarak mount edilebilir; image signing ve scanning için açıkça belirlenmiş workflow seçimleri gerekir | secret'ları image içine kopyalamak, secret'ları `ARG` veya `ENV` ile geçirmek, provenance kontrollerini devre dışı bırakmak |
 | Podman / Buildah | OCI-native build'leri ve secret-aware workflow'ları destekler | Güçlü build workflow'ları kullanılabilir, ancak operatörlerin bunları yine de bilinçli olarak seçmesi gerekir | secret'ları Containerfile'lara gömmek, geniş build context'leri kullanmak, build sırasında izinleri geniş bind mount'lar kullanmak |
 | Kubernetes | Native Secret nesneleri ve projected volume'lar | Runtime secret delivery birinci sınıf bir özelliktir, ancak exposure RBAC'ye, pod tasarımına ve host mount'larına bağlıdır | aşırı geniş Secret mount'ları, service-account token'larının kötüye kullanılması, kubelet tarafından yönetilen volume'lara `hostPath` erişimi |
 | Registries | Zorunlu tutulmadığı sürece integrity isteğe bağlıdır | Public ve private registries; policy, signing ve admission kararlarına bağlıdır | unsigned image'ları serbestçe çekmek, zayıf admission control, yetersiz key management |
+
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
+
+- [1] [OCI imaj biçimi belirtimi](https://github.com/opencontainers/image-spec/blob/main/spec.md)
+- [2] [Docker belgeleri – Docker’da içerik güveni](https://docs.docker.com/engine/security/trust/)
+- [3] [Docker belgeleri – Docker Scout](https://docs.docker.com/scout/)
+- [4] [Docker belgeleri – Derleme sırları](https://docs.docker.com/build/building/secrets/)
+- [5] [Kubernetes belgeleri – Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 {{#include ../../../banners/hacktricks-training.md}}
