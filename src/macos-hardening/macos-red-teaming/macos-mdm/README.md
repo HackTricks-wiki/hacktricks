@@ -108,7 +108,7 @@ o al ejecutar `sudo profiles show -type enrollment`
 - Activation Record es el nombre interno del **«perfil» DEP**
 - Comienza en cuanto el dispositivo se conecta a Internet
 - Se ejecuta mediante **`CPFetchActivationRecord`**
-- Lo implementa **`cloudconfigurationd`** mediante XPC. **Setup Assistant** (cuando se inicia el dispositivo por primera vez) o el comando **`profiles`** se ponen en contacto con este daemon para recuperar el Activation Record.
+- Lo implementa **`cloudconfigurationd`** mediante XPC. **Setup Assistant** (cuando se inicia el dispositivo por primera vez) o el comando **`profiles`** **se ponen en contacto con este daemon** para recuperar el Activation Record.
   - LaunchDaemon (siempre se ejecuta como root)
 
 Para obtener el Activation Record, **`MCTeslaConfigurationFetcher`** realiza varios pasos. Este proceso utiliza un cifrado llamado **Absinthe**<sup>[[1]](#references)</sup>
@@ -145,7 +145,7 @@ La respuesta es un diccionario JSON con datos importantes, como:
 - Firmado con el **certificado de identidad del dispositivo (de APNS)**
 - La **cadena de certificados** incluye el certificado **Apple iPhone Device CA** caducado
 
-![Paso 4: Registro en DEP: obtención del Activation Record - Paso 5: Recuperación del perfil: firmado con el certificado de identidad del dispositivo (de APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![Paso 4: Registro en DEP: obtención del Activation Record - Paso 5: Recuperación del perfil: firmado con el certificado de identidad del dispositivo (de APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### Paso 6: Instalación del perfil
 
