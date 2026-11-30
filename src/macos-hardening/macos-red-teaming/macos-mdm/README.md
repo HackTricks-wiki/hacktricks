@@ -108,7 +108,7 @@ oppure quando si esegue `sudo profiles show -type enrollment`
 - Activation Record è il nome interno del **«profilo» DEP**
 - Inizia non appena il dispositivo si connette a Internet
 - Gestito da **`CPFetchActivationRecord`**
-- Implementato da **`cloudconfigurationd`** tramite XPC. L’**«Assistente configurazione»** (al primo avvio del dispositivo) o il comando **`profiles`** contatta questo demone per recuperare l’activation record.
+- Implementato da **`cloudconfigurationd`** tramite XPC. L’**«Assistente configurazione»** (al primo avvio del dispositivo) o il comando **`profiles`** **contatta questo demone** per recuperare l’activation record.
   - LaunchDaemon (viene sempre eseguito come root)
 
 Per recuperare l’Activation Record, **`MCTeslaConfigurationFetcher`** esegue alcuni passaggi. Questo processo usa una cifratura chiamata **Absinthe**<sup>[[1]](#references)</sup>
@@ -145,7 +145,7 @@ La risposta è un dizionario JSON che contiene dati importanti, come:
 - Firmato usando il **certificato di identità del dispositivo (da APNS)**
 - La **catena di certificati** include un **Apple iPhone Device CA** scaduto
 
-![Fase 4: check-in DEP - recupero dell’Activation Record - Fase 5: recupero del profilo: firmato usando il certificato di identità del dispositivo (da APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![Fase 4: check-in DEP - recupero dell’Activation Record - Fase 5: recupero del profilo: firmato usando il certificato di identità del dispositivo (da APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### Fase 6: installazione del profilo
 
