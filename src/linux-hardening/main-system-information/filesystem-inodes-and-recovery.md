@@ -115,7 +115,7 @@ Pronađite obrisane otvorene datoteke izlistavanjem descriptor-a u `/proc` i fil
 ls -l /proc/*/fd/* 2>/dev/null | grep ' (deleted)' | head -n 50
 lsof 2>/dev/null | grep deleted | head -n 50
 ```
-Oporavak putem ovih veza zavisi od dozvola, jer dereferenciranje `/proc/<pid>/fd` podleže `ptrace` proverama pristupa i dozvolama nad datotekama.<sup>[[6]](#references)</sup>
+Oporavak putem ovih veza zavisi od dozvola, jer dereferenciranje `/proc/<pid>/fd` podleže ptrace proverama pristupa i dozvolama nad datotekama.<sup>[[6]](#references)</sup>
 
 Kada je to dozvoljeno, `readlink` prikazuje cilj deskriptora, a `cp` kopira njegov sadržaj.<sup>[[21]](#references)[[22]](#references)</sup>
 ```bash
