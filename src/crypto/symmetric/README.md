@@ -79,7 +79,7 @@ ECB (Electronic Code Book) шифрує кожен блок окремо:
 - однакові блоки відкритого тексту → однакові блоки ciphertext
 - це розкриває структуру та дає змогу виконувати атаки cut-and-paste
 
-![Блок-схема розшифрування в режимі ECB](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![Блок-схема розшифрування в режимі ECB](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Ідея виявлення: шаблон token/cookie
 
