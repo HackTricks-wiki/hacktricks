@@ -35,6 +35,7 @@
     "src/network-services-pentesting/pentesting-web/microsoft-sharepoint.md": "41790a8ef4be22a2ec501efa330880e883a13f93",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/privacy/privacy-preserving-communications-and-sharing.md": "23a195b33e39ba1da0cbd5e1da7333503e5c0f64",
-    "src/privacy/reproducible-privacy-testing.md": "7ab67dc6e97874564e8eae6cd35ca1371f550eee"
+    "src/privacy/reproducible-privacy-testing.md": "7ab67dc6e97874564e8eae6cd35ca1371f550eee",
+    "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/README.md": "c09cc54f0e4d76f7bdc12133c299b2c81fa02ba3"
   }
 }
