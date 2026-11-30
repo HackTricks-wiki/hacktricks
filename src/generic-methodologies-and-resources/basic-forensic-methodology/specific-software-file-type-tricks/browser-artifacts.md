@@ -124,7 +124,7 @@ Lo strumento [IECacheView](https://www.nirsoft.net/utils/ie_cache_viewer.html) c
 
 ### Cronologia di navigazione
 
-Per esaminare la cronologia di navigazione, è possibile usare [BrowsingHistoryView](https://www.nirsoft.net/utils/browsing_history_view.html`; sono necessari il percorso dei file della cronologia estratti e la configurazione per Internet Explorer. I metadati includono gli orari di modifica e accesso, oltre al numero di accessi. I file della cronologia si trovano in `%userprofile%\Appdata\Local\Microsoft\Windows\History`.
+Per esaminare la cronologia di navigazione, è possibile usare [BrowsingHistoryView](https://www.nirsoft.net/utils/browsing_history_view.html); sono necessari il percorso dei file della cronologia estratti e la configurazione per Internet Explorer. I metadati includono gli orari di modifica e accesso, oltre al numero di accessi. I file della cronologia si trovano in `%userprofile%\Appdata\Local\Microsoft\Windows\History`.
 
 ### URL digitati
 
