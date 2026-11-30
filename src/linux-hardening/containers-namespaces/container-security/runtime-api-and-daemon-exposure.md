@@ -217,7 +217,7 @@ Wat hier interessant is:
 
 ## Runtime-verstekwaardes
 
-| Runtime / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
+| Uitvoeringsomgewing / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
 | --- | --- | --- | --- |
 | Docker Engine | Plaaslike Unix-sok by verstek | `dockerd` luister op die plaaslike sok en die daemon is gewoonlik rootful | montering van `/var/run/docker.sock`, blootstelling van `tcp://...:2375`, swak of ontbrekende TLS op `2376` |
 | Podman | Daemonless CLI by verstek | Geen langdurige bevoorregte daemon word vir gewone plaaslike gebruik vereis nie; API-sokke kan steeds blootgestel word wanneer `podman system service` geaktiveer is | blootstelling van `podman.sock`, die diens wyd beskikbaar stel, rootful API-gebruik |
