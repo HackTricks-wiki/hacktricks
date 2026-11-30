@@ -76,7 +76,9 @@ The GUID Partition Table (GPT) stores a unique GUID for each partition and uses 
 
 - GPT maintains backward compatibility through a protective MBR. This feature resides in the legacy MBR space but is designed to prevent older MBR-based utilities from mistakenly overwriting GPT disks, hence safeguarding the data integrity on GPT-formatted disks.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![GPT disk layout with a protective MBR, the primary partition table, and the backup table at the end of the disk](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Hybrid MBR (LBA 0 + GPT)**
 
