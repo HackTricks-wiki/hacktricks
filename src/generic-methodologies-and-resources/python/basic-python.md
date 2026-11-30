@@ -502,7 +502,7 @@ with zipfile.ZipFile("sample.zip") as zf:
 ### 覚えておくべき危険なプリミティブ
 
 - `eval()` / `exec()` は**サンドボックスではありません**。
-- `ast.literal_eval()` は Python コードを実行しませんが、攻撃者が制御する入力によって、メモリや CPU のサービス拒否を引き起こされる可能性があります。
+- `ast.literal_eval()` は Python コードを実行**しません**が、攻撃者が制御する入力によって、メモリや CPU のサービス拒否を引き起こされる可能性があります。
 - `pickle.loads()` は**安全ではありません**。攻撃者が制御するバイト列を決して unpickle しないでください。
 - さらに高度な攻撃手法については、[Bypass Python sandboxes](bypass-python-sandboxes/README.md)、[Python internal read gadgets](python-internal-read-gadgets.md)、[Python deserializations](../../pentesting-web/deserialization/README.md)を確認してください。
 
