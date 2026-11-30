@@ -48,7 +48,7 @@ Windows를 사용하는 경우 MBR의 **바이트 440~443**에서 **Windows Disk
 
 전체 디스크 MBR 이미지에서 파티션을 검사하려면 먼저 시작 LBA와 논리 섹터 크기를 확인하세요. `mount`는 LBA가 아니라 **바이트 오프셋**을 사용합니다. 아래 예시는 512바이트 섹터 이미지에서 파티션이 LBA 63에서 시작하는 경우에만 유효합니다. 신뢰할 수 없는 이미지나 저널링 파일 시스템에는 [Image Acquisition & Mount](../image-acquisition-and-mount.md)의 격리된 읽기 전용 절차를 사용하세요.<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Partitions - MBR (master Boot Record): Linux에서 MBR을 mount하려면 먼저 시작 오프셋을 확인해야 합니다(fdisk를 실행하고 p 명령을 사용할 수 있습니다)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Partitions - MBR (master Boot Record): Linux에서 MBR을 mount하려면 먼저 시작 오프셋을 확인해야 합니다(fdisk를 실행하고 p 명령을 사용할 수 있습니다)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -82,7 +82,7 @@ GUID Partition Table(GPT)는 각 파티션에 고유한 GUID를 저장하며, �
 
 [Wikipedia에서](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-EFI가 아닌 **BIOS** 서비스를 통해 **GPT 기반 부팅**을 지원하는 운영 체제에서는 첫 번째 섹터를 여전히 **bootloader** 코드의 첫 단계를 저장하는 데 사용할 수 있지만, **GPT** **파티션**을 인식하도록 **수정**해야 합니다. MBR의 bootloader는 섹터 크기가 512바이트라고 가정해서는 안 됩니다.
+EFI가 아닌 **BIOS 서비스를 통해 GPT 기반 부팅**을 지원하는 운영 체제에서는 첫 번째 섹터를 여전히 **bootloader** 코드의 첫 단계를 저장하는 데 사용할 수 있지만, **GPT** **파티션**을 인식하도록 **수정**해야 합니다. MBR의 bootloader는 섹터 크기가 512바이트라고 가정해서는 안 됩니다.
 
 **파티션 테이블 헤더(LBA 1)**
 
@@ -128,7 +128,7 @@ EFI가 아닌 **BIOS** 서비스를 통해 **GPT 기반 부팅**을 지원하는
 
 ### 검사
 
-[**ArsenalImageMounter**](https://arsenalrecon.com/downloads/)로 포렌식 이미지를 마운트한 후, Windows 도구 [**Active Disk Editor**](https://www.disk-editor.org/index.html)**를 사용해 첫 번째 섹터를 검사할 수 있습니다.** 다음 이미지에서는 **섹터 0**에서 **MBR**을 감지하고 해석했습니다:
+[**ArsenalImageMounter**](https://arsenalrecon.com/downloads/)로 포렌식 이미지를 마운트한 후, Windows 도구 [**Active Disk Editor**](https://www.disk-editor.org/index.html)를 사용해 첫 번째 섹터를 검사할 수 있습니다. 다음 이미지에서는 **섹터 0**에서 **MBR**을 감지하고 해석했습니다:
 
 ![GPT (GUID Partition Table) - 검사: ArsenalImageMounter로 포렌식 이미지를 마운트한 후 Windows 도구 Active Disk Editor를 사용해 첫 번째 섹터를 검사할 수 있습니다. 다음...](<../../../images/image (354).png>)
 
@@ -231,8 +231,8 @@ file-data-carving-recovery-tools.md
 
 ### 안전한 삭제
 
-물론 파일과 파일에 관한 로그 일부를 **"안전하게" 삭제하는** 방법도 있습니다. 예를 들어 파일의 콘텐츠를 여러 차례 쓰레기 데이터로 **덮어쓴 다음**, 파일에 관한 **$MFT** 및 **$LOGFILE**의 **로그를 제거하고**, **Volume Shadow Copies를 삭제**할 수 있습니다.<sup>[[3]](#references)</sup>\
-이런 작업을 수행하더라도 파일의 존재가 기록된 다른 부분이 남아 있을 수 있습니다. 이는 사실이며, 이를 찾아내는 것도 포렌식 전문가의 업무 중 하나입니다.
+물론 파일과 파일에 관한 로그 일부를 **"안전하게" 삭제하는** 방법도 있습니다. 예를 들어 파일의 콘텐츠를 여러 차례 쓰레기 데이터로 **덮어쓴 다음**, 파일에 관한 **$MFT** 및 **$LOGFILE**의 **로그를** **제거하고**, **Volume Shadow Copies를 삭제**할 수 있습니다.<sup>[[3]](#references)</sup>\
+이런 작업을 수행하더라도 **파일의 존재가 기록된 다른 부분이 남아 있을 수 있습니다**. 이는 사실이며, 이를 찾아내는 것도 포렌식 전문가의 업무 중 하나입니다.
 
 
 
