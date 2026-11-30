@@ -109,7 +109,7 @@ Mambo ya kuzingatia hapa:
 
 ## Chaguomsingi za Runtime
 
-| Runtime / platform | Hali chaguomsingi | Tabia chaguomsingi | Njia za kawaida za kudhoofisha kwa mikono |
+| Mazingira ya utekelezaji / jukwaa | Hali chaguomsingi | Tabia chaguomsingi | Njia za kawaida za kudhoofisha kwa mikono |
 | --- | --- | --- | --- |
 | Docker Engine | Imewashwa kwa chaguomsingi | Docker hufafanua orodha chaguomsingi ya paths zilizofichwa | kuweka wazi mounts za host proc/sys, `--privileged` |
 | Podman | Imewashwa kwa chaguomsingi | Podman hutumia paths chaguomsingi zilizofichwa isipokuwa ziondolewe kwenye ufichaji kwa mikono | `--security-opt unmask=ALL`, kuondoa ufichaji kwa paths maalum, `--privileged` |
