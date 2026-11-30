@@ -20,7 +20,7 @@ function verifyMinimumDeposit(uint256 deposit) public returns (bool) {
 }
 ```
 
-Majaribio ya unit yanayokagua tu thamani iliyo chini na thamani iliyo juu ya kizingiti yanaweza kufikia 100% ya line/branch coverage huku yakishindwa kuthibitisha mpaka wa usawa (`==`). Refactor ya `deposit >= 2 ether` bado ingefaulu majaribio hayo, na kuvunja kimyakimya mantiki ya itifaki.<sup>[[2]](#references)</sup>
+Majaribio ya unit yanayokagua tu thamani iliyo chini na thamani iliyo juu ya kizingiti yanaweza kufikia 100% ya line/branch coverage huku yakishindwa kuthibitisha mpaka wa usawa (==). Refactor ya `deposit >= 2 ether` bado ingefaulu majaribio hayo, na kuvunja kimyakimya mantiki ya itifaki.<sup>[[2]](#references)</sup>
 
 Mutation testing hufichua pengo hili kwa kubadilisha condition na kuthibitisha kuwa majaribio yanafeli.
 
