@@ -85,7 +85,7 @@ Oznaki, które mocno uzasadniają dokładniejszą analizę:
 - Znajdujesz **dodatkowe chunki `IDAT`** po widocznym końcu obrazu
 - Zrzut ekranu pochodzi z urządzenia lub edytora, o którym wiadomo, że był podatny na tę podatność
 
-W takim przypadku użyj narzędzia do odzyskiwania aCropalypse przed uznaniem, że zamazanie jest wiarygodne.
+W takim przypadku użyj narzędzia do odzyskiwania aCropalypse **przed uznaniem, że zamazanie jest wiarygodne**.
 
 ## Nadużywanie chunków, które ma znaczenie w praktyce
 
