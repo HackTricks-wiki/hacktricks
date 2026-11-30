@@ -93,7 +93,7 @@ tshark -r usb.pcapng -Y 'usbhid.item.global.report_size' -T fields \
   -e frame.number -e usb.bus_id -e usb.device_address
 ```
 
-各キーボード Input レポートについて、`Report ID`（存在する場合）、`Usage Page`（キーボードキーは `0x07`）、`Usage Minimum/Maximum`、`Report Size`、`Report Count`、および各 `Input` 項目が **Variable** か **Array** かを確認します。キー項目のビットオフセットを求めるには、それ以前のすべての Input フィールドと定数パディングを数えます。レポートフィールドはバイト境界に揃っているとは限りません。連続するキーボードの Usage を持つ1ビットの Variable フィールドは、キー状態ビットマップです。このフィールドのビット0は最初に宣言された Usage に、ビット1は次の Usage に対応します。一方、Array には、押されたキーごとに1つのビットが格納されるのではなく、ディスクリプターの Usage 範囲を使って解決する値が格納されます。Report ID が宣言されている場合は、まずそのプレフィックスを持つレポートを選び、フィールドオフセットを計算するときはそのバイトをスキップします。新しいキー押下だけを出力するには、同じインターフェースかつ同じ Report ID の連続するレポート間で、押下中の Usage の集合を比較します。<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
+各キーボード Input レポートについて、`Report ID`（存在する場合）、`Usage Page`（キーボードキーは `0x07`）、`Usage Minimum/Maximum`、`Report Size`、`Report Count`、および各 `Input` 項目が **Variable** か **Array** かを確認します。キー項目のビットオフセットを求めるには、それ以前のすべての Input フィールドと定数パディングを数えます。レポートフィールドはバイト境界に揃っているとは限りません。連続するキーボードの Usage を持つ1ビットの Variable フィールドは、キー状態ビットマップです。このフィールドのビット0は最初に宣言された Usage に、ビット1は次の Usage に対応します。一方、Array には、押されたキーごとに1つのビットが格納されるのではなく、ディスクリプターの Usage 範囲を使って解決する値が格納されます。Report ID が宣言されている場合は、まずそのプレフィックスを持つレポートを選び、フィールドオフセットを計算するときはそのバイトをスキップします。新しいキー押下だけを出力するには、 **同じインターフェースかつ同じ Report ID**  の連続するレポート間で、押下中の Usage の集合を比較します。<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
 
 ## デコードの自動化
 
@@ -107,7 +107,7 @@ USB boot keyboard は、新しいキーイベントがない場合もアイド�
 
 - 前のレポートと比較し、新しく押されたキーコードだけを出力する
 - バイト0、または `usbhid.boot_report.keyboard.modifier.left_shift` や `usbhid.boot_report.keyboard.modifier.right_alt` などの解析済みフィールドから、修飾キーの状態（`Shift`、`Ctrl`、`AltGr`）を保持する
-- 大文字の出力は `Shift` だけで決まるわけではないため、`Caps Lock` などのトグルキーの状態を追跡する
+- 大文字の出力は Shift だけで決まるわけではないため、`Caps Lock` などのトグルキーの状態を追跡する
 - HID Usage ID はキーボードレイアウトに依存しないことに留意する。`0x1d` は、ホストのキーボードレイアウトによって物理的な `z`/`y` キーの位置を示します。<sup>[[9]](#references)</sup>
 
 ## 簡易 Python デコーダー
