@@ -119,7 +119,7 @@ Kada možete da pročitate profil, nemojte se zaustaviti na jednostavnim linijam
 - `flags=(complain)`, `flags=(unconfined)` ili noviji `flags=(prompt)`: ovo treba da utiče na to koliko poverenja imate u profil. `complain` beleži odbijanja umesto da ih sprovodi, `unconfined` uklanja granicu, a `prompt` zavisi od putanje odlučivanja u userspace-u, umesto isključivo od odbijanja koje sprovodi kernel.
 - `userns` ili `userns create,`: novija AppArmor pravila mogu da kontrolišu kreiranje korisničkih imenskih prostora. Ako ih profil kontejnera izričito dozvoljava, ugnježdeni korisnički imenski prostori i dalje su mogući, čak i kada platforma koristi AppArmor kao deo svoje strategije ojačavanja bezbednosti.
 
-Korisna `grep` komanda za pokретање sa strane hosta:
+Korisna grep komanda za pokретање sa strane hosta:
 
 ```bash
 grep -REn '(^|[[:space:]])(ux|Ux|px|Px|cx|Cx|pix|Pix|cix|Cix|pux|PUx|cux|CUx|change_profile|userns)\b|flags=\(.*(complain|unconfined|prompt).*\)' /etc/apparmor.d 2>/dev/null
