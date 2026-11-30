@@ -4,7 +4,7 @@
 
 Jeśli masz plik pcap zawierający komunikację przez USB z klawiatury, takiej jak poniższa:
 
-![USB Keystrokes: If you have a pcap containing the communication via USB of a keyboard like the following one](<../../../images/image (962).png>)
+![Naciśnięcia klawiszy USB w przykładowym pliku PCAP](<../../../images/image (962).png>)
 
 W przypadku klawiatury używającej HID **boot protocol** każdy raport Interrupt IN ma stały układ 8 bajtów: jeden bajt modyfikatorów, jeden bajt zarezerwowany i sześć bajtów kodów klawiszy. Host porównuje kolejne raporty i mapuje kody klawiszy na identyfikatory HID usage, aby odtworzyć zdarzenia klawiszy.<sup>[[8]](#references)</sup>
 
@@ -93,7 +93,7 @@ tshark -r usb.pcapng -Y 'usbhid.item.global.report_size' -T fields \
   -e frame.number -e usb.bus_id -e usb.device_address
 ```
 
-Dla każdego raportu `Input` klawiatury zanotuj jego `Report ID` (jeśli występuje), `Usage Page` (`0x07` dla klawiszy klawiatury), `Usage Minimum/Maximum`, `Report Size`, `Report Count` oraz informację, czy każdy element `Input` jest typu **Variable**, czy **Array**. Zsumuj wszystkie poprzedzające pola `Input` i bity dopełnienia stałego, aby znaleźć przesunięcie bitowe pola klawiszy; pola raportu nie muszą być wyrównane do bajtów. Jednobitowe pole `Variable` z kolejnymi wartościami usage klawiatury to bitmapa stanu klawiszy: bit 0 tego pola odpowiada pierwszej zadeklarowanej wartości usage, bit 1 — następnej i tak dalej. `Array` zawiera natomiast wartości interpretowane na podstawie zakresu usage deskryptora, a nie osobny bit dla każdego wciśniętego klawisza. Jeśli zadeklarowano `Report ID`, najpierw wybierz raporty z tym prefiksem i pomiń jego bajt podczas obliczania przesunięć pól. Porównuj zbiory wciśniętych wartości usage w kolejnych raportach tego samego interfejsu i `Report ID`, aby wyemitować tylko nowe naciśnięcia.<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
+Dla każdego raportu Input klawiatury zanotuj jego `Report ID` (jeśli występuje), `Usage Page` (`0x07` dla klawiszy klawiatury), `Usage Minimum/Maximum`, `Report Size`, `Report Count` oraz informację, czy każdy element `Input` jest typu **Variable**, czy **Array**. Zsumuj wszystkie poprzedzające pola Input i bity dopełnienia stałego, aby znaleźć przesunięcie bitowe pola klawiszy; pola raportu nie muszą być wyrównane do bajtów. Jednobitowe pole Variable z kolejnymi wartościami usage klawiatury to bitmapa stanu klawiszy: bit 0 tego pola odpowiada pierwszej zadeklarowanej wartości usage, bit 1 — następnej i tak dalej. Array zawiera natomiast wartości interpretowane na podstawie zakresu usage deskryptora, a nie osobny bit dla każdego wciśniętego klawisza. Jeśli zadeklarowano Report ID, najpierw wybierz raporty z tym prefiksem i pomiń jego bajt podczas obliczania przesunięć pól. Porównuj zbiory wciśniętych wartości usage w kolejnych raportach **tego samego interfejsu i Report ID**, aby wyemitować tylko nowe naciśnięcia.<sup>[[8]](#references)[[12]](#references)[[13]](#references)</sup>
 
 ## Automatyzacja dekodowania
 
@@ -107,7 +107,7 @@ Klawiatury USB działające w trybie boot wysyłają raporty z częstotliwości�
 
 - emitować tylko nowe kody klawiszy w porównaniu z poprzednim raportem
 - zachowywać stan modyfikatorów (`Shift`, `Ctrl`, `AltGr`) odczytany z bajtu 0 lub przeanalizowanych pól, takich jak `usbhid.boot_report.keyboard.modifier.left_shift` i `usbhid.boot_report.keyboard.modifier.right_alt`
-- śledzić klawisze przełączające, takie jak `Caps Lock`, ponieważ wielkie litery nie zależą wyłącznie od `Shift`
+- śledzić klawisze przełączające, takie jak `Caps Lock`, ponieważ wielkie litery nie zależą wyłącznie od Shift
 - pamiętać, że identyfikatory usage HID nie zależą od układu: `0x1d` odpowiada fizycznemu położeniu klawisza `z` lub `y`, zależnie od układu klawiatury hosta.<sup>[[9]](#references)</sup>
 
 ## Szybki dekoder Python
