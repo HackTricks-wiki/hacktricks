@@ -76,7 +76,9 @@ Die GUID Partition Table (GPT) stoor ’n unieke GUID vir elke partisie en gebru
 
 - GPT behou terugwaartse versoenbaarheid deur ’n beskermende MBR. Hierdie funksie is in die verouderde MBR-ruimte geleë, maar is ontwerp om te voorkom dat ouer MBR-gebaseerde nutsprogramme GPT-skywe per ongeluk oorskryf, en beskerm sodoende data-integriteit op GPT-geformateerde skywe.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![GPT-skyfuitleg met ’n beskermende MBR, die primêre partisietabel en die rugsteuntabel aan die einde van die skyf](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Hibriede MBR (LBA 0 + GPT)**
 
