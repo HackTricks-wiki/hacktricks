@@ -109,7 +109,7 @@ In altre parole, `MAC_CHECK(socket_check_create, ...)` scorre prima le policy st
 
 ### Etichette
 
-MACF usa **etichette**, che le policy utilizzano per decidere se concedere o meno determinati accessi. Il codice della dichiarazione della struct delle etichette si trova [qui](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h); viene poi usata all'interno di **`struct ucred`**, [qui](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), nella parte **`cr_label`**. L'etichetta contiene flag e un certo numero di **slot** che le **policy MACF possono usare per allocare puntatori**. Ad esempio, Sanbox punterà al profilo del container.
+MACF usa **etichette**, che le policy utilizzano per decidere se concedere o meno determinati accessi. Il codice della dichiarazione della struct delle etichette si trova [qui](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h); viene poi usata all'interno di **`struct ucred`**, [**qui**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), nella parte **`cr_label`**. L'etichetta contiene flag e un certo numero di **slot** che le **policy MACF possono usare per allocare puntatori**. Ad esempio, Sanbox punterà al profilo del container.
 
 ## Policy MACF
 
@@ -176,7 +176,7 @@ struct mac_policy_ops {
 Quasi tutti gli hook vengono richiamati da MACF quando una di queste operazioni viene intercettata. Tuttavia, gli hook **`mpo_policy_*`** fanno eccezione, perché `mpo_hook_policy_init()` è una callback chiamata al momento della registrazione (quindi dopo `mac_policy_register()`), mentre `mpo_hook_policy_initbsd()` viene chiamata durante la registrazione tardiva, una volta che il sottosistema BSD è stato inizializzato correttamente.
 
 Inoltre, qualsiasi kext può registrare l'hook **`mpo_policy_syscall`** per esporre un'**interfaccia** di chiamata in stile **ioctl** privata. Un client utente potrà quindi chiamare `mac_syscall` (#381) specificando come parametri il **nome della policy**, un **codice** intero e **argomenti** facoltativi.\
-Ad esempio, `Sandbox.kext` ne fa largo uso.
+Ad esempio, **`Sandbox.kext`** ne fa largo uso.
 
 Esaminando **`__DATA.__const*`** del kext è possibile identificare la struttura `mac_policy_ops` usata al momento della registrazione della policy. È possibile trovarla perché il suo puntatore si trova a un offset all'interno di `mpo_policy_conf` e anche in base al numero di puntatori NULL presenti in quell'area.
 
