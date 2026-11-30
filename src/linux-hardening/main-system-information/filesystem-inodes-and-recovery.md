@@ -115,7 +115,7 @@ Vind verwyderde oop lêers deur `/proc`-descriptors te lys en die uitvoer van oo
 ls -l /proc/*/fd/* 2>/dev/null | grep ' (deleted)' | head -n 50
 lsof 2>/dev/null | grep deleted | head -n 50
 ```
-Herwinning via hierdie skakels is afhanklik van toestemmings, omdat die dereferensiëring van `/proc/<pid>/fd` onderhewig is aan `ptrace`-toegangscontroles en lêertoestemmings.<sup>[[6]](#references)</sup>
+Herwinning via hierdie skakels is afhanklik van toestemmings, omdat die dereferensiëring van `/proc/<pid>/fd` onderhewig is aan ptrace-toegangscontroles en lêertoestemmings.<sup>[[6]](#references)</sup>
 
 Wanneer dit toegelaat word, wys `readlink` die teiken van die descriptor, en `cp` kopieer die inhoud daarvan.<sup>[[21]](#references)[[22]](#references)</sup>
 ```bash
