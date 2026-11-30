@@ -113,7 +113,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: f1bee51e246740b57eae0eeed4f9336320f2fd1c
+  SHARED_TRANSLATOR_REF: 0ec68fb5343115cac719a244463b12d95a3e22ed
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -533,6 +533,9 @@ jobs:
 
       - name: Build mdBook
         shell: bash
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
         run: |
           git checkout "$BRANCH"
           if [[ "$RETRY_ONLY" == true ]]; then
@@ -559,7 +562,14 @@ jobs:
           fi
           python /tmp/translation_backlog.py localize-installation --language "$BRANCH"
           MDBOOK_BOOK__LANGUAGE=$BRANCH mdbook build || (echo "Error logs" && cat hacktricks-preprocessor-error.log && echo "" && echo "" && echo "Debug logs" && (cat hacktricks-preprocessor.log | tail -n 20) && exit 1)
-          python /tmp/translation_backlog.py verify-render --language "$BRANCH" --toc book/toc.html --toc-script book/toc.js
+          render_options=()
+          if [[ -f /tmp/pending-pages.txt ]]; then
+            render_options+=(--file-list /tmp/pending-pages.txt)
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            render_options+=(--push-range "$PUSH_BEFORE" "$PUSH_AFTER")
+          fi
+          python /tmp/translation_backlog.py verify-render --language "$BRANCH" --toc book/toc.html --toc-script book/toc.js "${render_options[@]}"
           if [ "$NAVIGATION_ONLY" != true ] && [ "$STATIC_ONLY" != true ]; then
             python /tmp/render_localized_error.py --language "$BRANCH" --rendered
           fi
