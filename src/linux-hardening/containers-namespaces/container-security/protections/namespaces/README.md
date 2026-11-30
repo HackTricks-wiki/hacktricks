@@ -2,19 +2,19 @@
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-Namespaces, bir container'ın aslında yalnızca host üzerindeki bir process tree olmasına rağmen "kendi makinesi" gibi hissetmesini sağlayan kernel özelliğidir. Yeni bir kernel oluşturmaz ve her şeyi virtualize etmez; ancak kernel'in seçili kaynakların farklı görünümlerini farklı process gruplarına sunmasını sağlar. Container illüzyonunun temeli budur: workload, temel sistem paylaşımlı olsa da kendisine yerel görünen bir filesystem, process table, network stack, hostname, IPC kaynakları ve user/group identity modeli görür.
+Namespaces, bir container'ın aslında yalnızca host üzerindeki bir process tree olmasına rağmen "kendi makinesi" gibi hissetmesini sağlayan kernel özelliğidir. Yeni bir kernel oluşturmaz ve her şeyi virtualize etmez; ancak kernel'in seçili kaynakların farklı görünümlerini farklı process gruplarına sunmasını sağlar. Container illüzyonunun temeli budur: workload, temel sistem paylaşımlı olsa da kendisine yerel görünen bir filesystem, process table, network stack, hostname, IPC kaynakları ve user/group identity modeli görür. <sup>[[1]](#references)</sup>
 
 Bu nedenle namespaces, çoğu kişinin container'ların nasıl çalıştığını öğrenirken karşılaştığı ilk kavramdır. Aynı zamanda en sık yanlış anlaşılan kavramlardan biridir; çünkü okuyucular genellikle "namespaces var" ifadesinin "güvenli şekilde izole edilmiştir" anlamına geldiğini varsayar. Gerçekte bir namespace yalnızca tasarlandığı belirli kaynak sınıfını izole eder. Bir process private PID namespace'e sahip olabilir ve yine de writable host bind mount nedeniyle tehlikeli olabilir. Private network namespace'e sahip olabilir ve yine de `CAP_SYS_ADMIN` yetkisini koruduğu ve seccomp olmadan çalıştığı için tehlikeli olabilir. Namespaces temel bir katmandır, ancak nihai sınırın yalnızca bir parçasıdır.
 
 ## Namespace Types
 
-Linux container'ları genellikle aynı anda birkaç namespace türüne dayanır. **mount namespace**, process'e ayrı bir mount table ve dolayısıyla kontrollü bir filesystem görünümü sağlar. **PID namespace**, process görünürlüğünü ve numaralandırmasını değiştirerek workload'un kendi process tree'sini görmesini sağlar. **network namespace**, interface'leri, route'ları, socket'leri ve firewall durumunu izole eder. **IPC namespace**, SysV IPC'yi ve POSIX message queue'larını izole eder. **UTS namespace**, hostname'i ve NIS domain name'i izole eder. **user namespace**, user ve group ID'lerini yeniden eşleyerek container içindeki root'un host üzerinde de root olmak zorunda kalmamasını sağlar. **cgroup namespace**, görünür cgroup hierarchy'yi virtualize eder; **time namespace** ise daha yeni kernel'lerde seçili clock'ları virtualize eder.
+Linux container'ları genellikle aynı anda birkaç namespace türüne dayanır. **mount namespace**, process'e ayrı bir mount table ve dolayısıyla kontrollü bir filesystem görünümü sağlar. **PID namespace**, process görünürlüğünü ve numaralandırmasını değiştirerek workload'un kendi process tree'sini görmesini sağlar. **network namespace**, interface'leri, route'ları, socket'leri ve firewall durumunu izole eder. **IPC namespace**, SysV IPC'yi ve POSIX message queue'larını izole eder. **UTS namespace**, hostname'i ve NIS domain name'i izole eder. **user namespace**, user ve group ID'lerini yeniden eşleyerek container içindeki root'un host üzerinde de root olmak zorunda kalmamasını sağlar. **cgroup namespace**, görünür cgroup hierarchy'yi virtualize eder; **time namespace** ise daha yeni kernel'lerde seçili clock'ları virtualize eder. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Bu namespace'lerin her biri farklı bir problemi çözer. Bu nedenle pratik container security analysis çoğu zaman **hangi namespace'lerin izole edildiğini** ve **hangilerinin host ile kasıtlı olarak paylaşıldığını** kontrol etmeye dayanır.
 
 ## Host Namespace Sharing
 
-Birçok container breakout'i kernel vulnerability ile başlamaz. Isolation model'ini kasıtlı olarak zayıflatan bir operator ile başlar. `--pid=host`, `--network=host` ve `--userns=host` örnekleri, burada host namespace sharing için somut örnekler olarak kullanılan **Docker/Podman-style CLI flags**'tir. Diğer runtime'lar aynı fikri farklı şekilde ifade eder. Kubernetes'te karşılıkları genellikle `hostPID: true`, `hostNetwork: true` veya `hostIPC: true` gibi Pod ayarları olarak görülür. containerd veya CRI-O gibi lower-level runtime stack'lerinde aynı davranışa çoğunlukla kullanıcıya sunulan ve aynı ada sahip bir flag yerine, oluşturulan OCI runtime configuration üzerinden ulaşılır. Tüm bu durumlarda sonuç benzerdir: workload artık varsayılan isolated namespace görünümünü almaz.
+Birçok container breakout'i kernel vulnerability ile başlamaz. Isolation model'ini kasıtlı olarak zayıflatan bir operator ile başlar. `--pid=host`, `--network=host` ve `--userns=host` örnekleri, burada host namespace sharing için somut örnekler olarak kullanılan **Docker/Podman-style CLI flags**'tir. Diğer runtime'lar aynı fikri farklı şekilde ifade eder. Kubernetes'te karşılıkları genellikle `hostPID: true`, `hostNetwork: true` veya `hostIPC: true` gibi Pod ayarları olarak görülür. containerd veya CRI-O gibi lower-level runtime stack'lerinde aynı davranışa çoğunlukla kullanıcıya sunulan ve aynı ada sahip bir flag yerine, oluşturulan OCI runtime configuration üzerinden ulaşılır. Tüm bu durumlarda sonuç benzerdir: workload artık varsayılan isolated namespace görünümünü almaz. <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup>
 
 Bu nedenle namespace review'ları "process bir namespace içinde" noktasında asla durmamalıdır. Önemli soru, namespace'in container'a özel mi olduğu, sibling container'lar ile mi paylaşıldığı veya doğrudan host'a mı join edildiğidir. Kubernetes'te aynı fikir `hostPID`, `hostNetwork` ve `hostIPC` gibi flag'lerle ifade edilir. Platformlar arasında isimler değişir, ancak risk pattern'i aynıdır: paylaşılan bir host namespace, container'ın kalan privileges'larını ve erişilebilir host state'i çok daha anlamlı hâle getirir.
 
@@ -109,7 +109,7 @@ Bunları okurken iki fikri aklınızda bulundurun. İlk olarak, her namespace ya
 
 ## Runtime Varsayılanları
 
-| Runtime / platform | Varsayılan namespace durumu | Yaygın manuel zayıflatma |
+| Çalışma zamanı / platform | Varsayılan namespace durumu | Yaygın manuel zayıflatma |
 | --- | --- | --- |
 | Docker Engine | Varsayılan olarak yeni mount, PID, network, IPC ve UTS namespace'leri oluşturulur; user namespace'leri kullanılabilir ancak standart rootful kurulumlarda varsayılan olarak etkin değildir | `--pid=host`, `--network=host`, `--ipc=host`, `--uts=host`, `--userns=host`, `--cgroupns=host`, `--privileged` |
 | Podman | Varsayılan olarak yeni namespace'ler oluşturulur; rootless Podman otomatik olarak bir user namespace kullanır; cgroup namespace varsayılanları cgroup sürümüne bağlıdır | `--pid=host`, `--network=host`, `--ipc=host`, `--uts=host`, `--userns=host`, `--cgroupns=host`, `--privileged` |
@@ -117,5 +117,11 @@ Bunları okurken iki fikri aklınızda bulundurun. İlk olarak, her namespace ya
 | Kubernetes altında containerd / CRI-O | Genellikle Kubernetes Pod varsayılanlarını izler | Kubernetes satırıyla aynı; doğrudan CRI/OCI spec'leri de host namespace'lerine katılmayı talep edebilir |
 
 Ana portability kuralı basittir: host namespace paylaşımı **kavramı** runtime'lar arasında ortaktır, ancak **syntax'ı** runtime'a özeldir.
+
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
+
+- [1] [Linux kılavuzu – namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html)
+- [2] [OCI – Linux konteyner ad alanları](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
+- [3] [Kubernetes API referansı – PodSpec içindeki ana makine ad alanları](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
