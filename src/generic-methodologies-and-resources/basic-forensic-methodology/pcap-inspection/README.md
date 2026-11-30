@@ -48,7 +48,7 @@ sudo apt-get install xplico
 /etc/init.d/apache2 restart
 /etc/init.d/xplico start
 ```
-_**127.0.0.1:9876**_에 _**xplico:xplico**_ 자격 증명으로 접속합니다.
+_**127.0.0.1:9876**_ 주소에 _**xplico:xplico**_ 자격 증명으로 접속합니다.
 
 그런 다음 **새 case**를 생성하고, case 내부에 **새 session**을 생성한 후 **pcap** 파일을 업로드합니다.
 
