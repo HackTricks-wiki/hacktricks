@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-I comandi eseguiti in `cmd.exe` sono gestiti da **`conhost.exe`** (o **`csrss.exe`** nei sistemi precedenti a Windows 7). Ciò significa che, se **`cmd.exe`** viene terminato da un attaccante prima di ottenere un memory dump, è comunque possibile recuperare la cronologia dei comandi della sessione dalla memoria di **`conhost.exe`**. A questo scopo, se viene rilevata un'attività insolita nei moduli della console, è necessario eseguire il dump della memoria del processo **`conhost.exe`** associato. Quindi, cercando **strings** all'interno di questo dump, è possibile estrarre le righe di comando utilizzate nella sessione.
+I comandi eseguiti in `cmd.exe` sono gestiti da **`conhost.exe`** (o `csrss.exe` nei sistemi precedenti a Windows 7). Ciò significa che, se **`cmd.exe`** viene terminato da un attaccante prima di ottenere un memory dump, è comunque possibile recuperare la cronologia dei comandi della sessione dalla memoria di **`conhost.exe`**. A questo scopo, se viene rilevata un'attività insolita nei moduli della console, è necessario eseguire il dump della memoria del processo **`conhost.exe`** associato. Quindi, cercando **strings** all'interno di questo dump, è possibile estrarre le righe di comando utilizzate nella sessione.
 
 ### Ambiente
 
@@ -627,7 +627,7 @@ Se vuoi utilizzare plugin esterni, assicurati che le cartelle relative ai plugin
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 Scaricalo da [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns).
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### Mutexes
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-Non è stata fornita alcuna immagine o testo da tradurre.
+### <span class="translation-source-anchor" id="screenshot"></span>Cattura dello schermo
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
