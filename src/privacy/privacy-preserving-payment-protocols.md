@@ -112,7 +112,7 @@ Kullanmadan önce:
 Privacy ve audit birlikte var olabilir:
 
 - Labels, invoices, authorization, cost basis ve ownership mapping'i public protocol dışında encrypted olarak saklayın.
-- Protocol bir view/audit key sağlıyorsa spending key'den ayırın; exact disclosure'ını önce sample wallet üzerinde test edin.
+- Protokol bir **görüntüleme veya denetim anahtarı** sağlıyorsa bu anahtarı harcama anahtarından ayrı tutun. Hangi bilgileri açığa çıkardığını önce bir örnek cüzdanda sınayın.
 - Auditor'a seed veya unrestricted spending credential yerine minimum kapsamlı proof verin.
 - Transaction sırasında software version, protocol/pool, transaction ID veya proof, counterparty purpose ve exchange-rate source'u kaydedin.
 - Kalıcı, unencrypted bir identity graph biriktirmek yerine retention ve deletion politikalarını tanımlayın.
