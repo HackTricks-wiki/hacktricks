@@ -35,7 +35,7 @@ LDAP relay/MITM attacks में authentication को domain controller तक
 - **Client GPO**: `Network security: LDAP client signing requirements` = `Require signing` (आधुनिक Windows पर डिफ़ॉल्ट `Negotiate signing` के बजाय)।<sup>[[1]](#references)</sup>
 - **DC GPO**:
   - Legacy: `Domain controller: LDAP server signing requirements` = `Require signing` (डिफ़ॉल्ट `None` है)।<sup>[[2]](#references)</sup>
-  - **Server 2025**: legacy policy को `None` पर रहने दें और `LDAP server signing requirements Enforcement` = `Enabled` सेट करें (`Not Configured` होने पर डिफ़ॉल्ट रूप से enforcement लागू होता है; इससे बचने के लिए `Disabled` सेट करें)।<sup>[[1]](#references)</sup>
+  - **Server 2025**: legacy policy को `None` पर रहने दें और `LDAP server signing requirements Enforcement` = `Enabled` सेट करें (Not Configured होने पर डिफ़ॉल्ट रूप से enforcement लागू होता है; इससे बचने के लिए `Disabled` सेट करें)।<sup>[[1]](#references)</sup>
 - **Compatibility**: simple binds या unsigned SASL binds का उपयोग करने वाले non-Windows appliances और applications की सूची बनाएँ। Microsoft maintained Windows versions पर support का दस्तावेज़ देता है; legacy-client compatibility से जुड़े बयानों को XP version threshold तक सीमित करने के बजाय वास्तविक client stack के आधार पर सत्यापित करना चाहिए।<sup>[[2]](#references)</sup>
 
 ## Relay paths और signed-SASL reauthentication
