@@ -442,7 +442,10 @@ jobs:
         with:
           path: ${{ runner.temp }}/translation-drafts
           key: translation-drafts-v1-${{ matrix.branch }}-${{ env.SOURCE_REF }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: translation-drafts-v1-${{ matrix.branch }}-${{ env.SOURCE_REF }}-${{ github.run_id }}-
+          # Prefer this run, then reuse validated drafts from the same source revision on a new regular dispatch.
+          restore-keys: |
+            translation-drafts-v1-${{ matrix.branch }}-${{ env.SOURCE_REF }}-${{ github.run_id }}-
+            ${{ !inputs.retry_only && format('translation-drafts-v1-{0}-{1}-', matrix.branch, env.SOURCE_REF) || '' }}
 
       - name: Translate and verify pending pages
         if: ${{ !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
