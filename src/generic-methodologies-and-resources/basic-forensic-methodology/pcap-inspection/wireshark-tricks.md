@@ -23,7 +23,7 @@ As jy op _**Analyze** --> **Expert Information**_ klik, kry jy ’n **oorsig** v
 
 **Opgeloste adresse**
 
-Onder _**Statistics --> Resolved Addresses**_ kan jy verskeie inligting vind wat deur Wireshark "**opgelos**" is, soos poort/vervoer na protokol, MAC na vervaardiger, ens. Dit is nuttig om te weet wat by die kommunikasie betrokke is.
+Onder _**Statistics --> Resolved Addresses**_ kan jy verskillende soorte **inligting** vind wat deur Wireshark "**opgelos**" is, soos poort/vervoer na protokol, MAC na vervaardiger, ens. Dit is nuttig om te weet wat by die kommunikasie betrokke is.
 
 ![Tutoriale - Ontleedde inligting: Onder Statistics -- Resolved Addresses kan jy verskeie inligting vind wat deur Wireshark " opgelos " is, soos poort/vervoer na protokol, MAC na die...](<../../../images/image (893).png>)
 
