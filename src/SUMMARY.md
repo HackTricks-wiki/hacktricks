@@ -524,6 +524,7 @@
 - [iOS-penetrasietoetsing](mobile-pentesting/ios-pentesting/README.md)
   - [Afgeleë invoerinspuiting via Air Keyboard](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [iOS-toepassingsuitbreidings](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [iOS App Intents en Kortpaaie](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [iOS-basiese beginsels](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [iOS-basiese toetsbewerkings](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [iOS-Burp Suite-opstelling](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
