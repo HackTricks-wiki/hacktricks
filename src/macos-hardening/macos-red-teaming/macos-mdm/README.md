@@ -94,7 +94,7 @@ macos-serial-number.md
 
 ![序列号 - 注册和管理步骤：7. 下发 MDM 命令（设备）](<../../../images/image (694).png>)
 
-文件 `/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` 导出了可视为注册流程高级“步骤”的函数。
+文件 `/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` 导出了可视为注册流程 **高级“步骤”** 的函数。
 
 ### 步骤 4：DEP check-in - 获取 Activation Record
 
@@ -105,7 +105,7 @@ macos-serial-number.md
 或执行 `sudo profiles show -type enrollment` 时
 
 - 确定设备是否已启用 **DEP**
-- Activation Record 是 **DEP“profile”**的内部名称
+- Activation Record 是 **DEP“profile”** 的内部名称
 - 设备连接到互联网后立即开始
 - 由 **`CPFetchActivationRecord`** 驱动
 - 通过 XPC 由 **`cloudconfigurationd`** 实现。**“Setup Assistant”**（设备首次启动时）或 **`profiles`** 命令会**联系此守护进程**以获取 activation record。
@@ -142,10 +142,10 @@ macos-serial-number.md
 - **请求是一个简单的 .plist**，包含设备标识信息
   - 示例：**UDID、OS 版本**。
 - 由 CMS 签名，使用 DER 编码
-- 使用**设备身份验证证书（来自 APNS）**签名
+- 使用 **设备身份验证证书（来自 APNS）** 签名
 - **证书链**包含已过期的 **Apple iPhone Device CA**
 
-![步骤 4：DEP check-in - 获取 Activation Record - 步骤 5：获取 Profile：使用设备身份验证证书（来自 APNS）签名](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![步骤 4：DEP check-in - 获取 Activation Record - 步骤 5：获取 Profile：使用设备身份验证证书（来自 APNS）签名](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### 步骤 6：安装 Profile
 
@@ -161,7 +161,7 @@ macos-serial-number.md
 - 示例：
   - Certificate payload 使用 CertificateService.xpc
 
-通常，MDM 供应商提供的 **activation profile** 会包含以下 payload：
+通常，MDM 供应商提供的 **activation profile** 会 **包含以下 payload**：
 
 - `com.apple.mdm`：用于将设备**注册**到 MDM
 - `com.apple.security.scep`：用于向设备安全地提供**客户端证书**。
