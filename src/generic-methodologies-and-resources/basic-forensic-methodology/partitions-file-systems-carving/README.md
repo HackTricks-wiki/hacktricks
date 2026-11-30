@@ -76,7 +76,9 @@ La GUID Partition Table (GPT) memorizza un GUID univoco per ogni partizione e us
 
 - GPT mantiene la compatibilità con le versioni precedenti tramite un MBR protettivo. Questa funzionalità risiede nello spazio MBR legacy, ma è progettata per impedire alle utility meno recenti basate su MBR di sovrascrivere per errore i dischi GPT, proteggendo così l'integrità dei dati sui dischi formattati con GPT.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![Struttura di un disco GPT con MBR protettivo, tabella delle partizioni primaria e tabella di riserva alla fine del disco](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **MBR ibrido (LBA 0 + GPT)**
 
