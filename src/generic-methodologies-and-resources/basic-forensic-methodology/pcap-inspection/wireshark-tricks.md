@@ -23,7 +23,7 @@ _**Analyze** --> **Expert Information**_ पर क्लिक करने स
 
 **रिज़ॉल्व किए गए पते**
 
-_**Statistics --> Resolved Addresses**_ के अंतर्गत आपको Wireshark द्वारा "**रिज़ॉल्व**" की गई कई जानकारियाँ मिलेंगी, जैसे पोर्ट/ट्रांसपोर्ट से प्रोटोकॉल, MAC से निर्माता आदि। इससे यह जानने में मदद मिलती है कि संचार में क्या-क्या शामिल है।
+_**Statistics --> Resolved Addresses**_ के अंतर्गत आपको Wireshark द्वारा "**रिज़ॉल्व**" की गई कई **जानकारियाँ** मिलेंगी, जैसे पोर्ट/ट्रांसपोर्ट से प्रोटोकॉल, MAC से निर्माता आदि। इससे यह जानने में मदद मिलती है कि संचार में क्या-क्या शामिल है।
 
 ![ट्यूटोरियल - विश्लेषित जानकारी: Statistics -- Resolved Addresses के अंतर्गत आपको Wireshark द्वारा " रिज़ॉल्व " की गई कई जानकारियाँ मिलेंगी, जैसे पोर्ट/ट्रांसपोर्ट से प्रोटोकॉल, MAC से...](<../../../images/image (893).png>)
 
@@ -169,7 +169,7 @@ _edit > preferences > protocols > tls >_
 
 ![TLS को decrypt करना - Server की private key से https traffic को decrypt करना: Server की private key से https traffic को decrypt करना](<../../../images/image (1103).png>)
 
-_**Edit**_ दबाएँ और server तथा private key का पूरा data जोड़ें (_IP, Port, Protocol, Key file और password_)
+_Edit_ दबाएँ और server तथा private key का पूरा data जोड़ें (_IP, Port, Protocol, Key file और password_)
 
 यह तरीका केवल सीमित मामलों में काम करता है। मौजूदा TLS 1.3 / ECDHE traffic के लिए, नीचे दिया गया session key log तरीका आमतौर पर व्यावहारिक विकल्प है।<sup>[[1]](#references)</sup>
 
