@@ -115,7 +115,7 @@ Met 'n SIP-omseiling + SSV-skryfvermoë kan 'n aanvaller:
 
 **DataVault** is 'n lêerstelselbeskerming vir sensitiewe lêers en gidse wat deur 'n entitlement beheer word. Die BSD-vlag `UF_DATAVAULT` (`0x00000080`) merk 'n objek as een wat 'n entitlement vir lees én skryf vereis; anders as met normale DAC, voldoen dit nie aan dié kontrole om bloot **root** te word of Full Disk Access te kry terwyl die beskerming afgedwing word nie.<sup>[[4]](#references)[[13]](#references)</sup>
 
-Moenie “DataVault” as 'n sinoniem vir elke beskermde databasis gebruik nie. Die TCC-databasisse word deur TCC/FDA en SIP-spesifieke beleid beheer (sien [macOS TCC](macos-tcc/README.md)), terwyl toegang tot sleutelhoueritems ook van Keychain-ACL's en kriptografiese beskerming afhang (sien [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Werklike DataVault-voorbeelde verskyn dikwels as diensbesitte bergings onder `/private/var/folders/.../0/`, soos die Screen Time-berging; die vlag verskyn as `datavault` in BSD-lêervlae wanneer die ouergids met `stat` ondersoek kan word.
+Moenie “DataVault” as 'n sinoniem vir elke beskermde databasis gebruik nie. Die TCC-databasisse word deur TCC/FDA en SIP-spesifieke beleid beheer (sien [macOS TCC](macos-tcc/README.md)), terwyl toegang tot sleutelhoueritems ook van Keychain-ACL's en kriptografiese beskerming afhang (sien [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Werklike DataVault-voorbeelde verskyn dikwels as diensbesitte bergings onder `/private/var/folders/.../0/`, soos die Screen Time-berging; die vlag verskyn as `datavault` in BSD-lêervlae wanneer die ouergids met stat ondersoek kan word.
 
 ### Entitlements vir DataVault-beheerders
 
