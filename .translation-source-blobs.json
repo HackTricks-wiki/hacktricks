@@ -67,6 +67,7 @@
     "src/mobile-pentesting/ios-pentesting/ios-testing-environment.md": "3b014ca58ea830c3c8b769f2eafb09c48537afc4",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
     "src/network-services-pentesting/pentesting-voip/basic-voip-protocols/README.md": "bc84924d463faced0ed396b667e766e2330e3583",
+    "src/network-services-pentesting/pentesting-web/code-review-tools.md": "19b30a1781af17bcb64383c2d6ed3e3b1ed34960",
     "src/network-services-pentesting/pentesting-web/iis-internet-information-services.md": "8e087c3a9a6dfafc22ae079af68f7772027747b4",
     "src/network-services-pentesting/pentesting-web/microsoft-sharepoint.md": "41790a8ef4be22a2ec501efa330880e883a13f93",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
