@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-Komandama izvršenim u `cmd.exe` upravlja **`conhost.exe`** (ili **`csrss.exe`** na sistemima pre Windows 7). To znači da, ako napadač prekine **`cmd.exe`** pre dobijanja memory dump-a, i dalje je moguće oporaviti istoriju komandi sesije iz memorije procesa **`conhost.exe`**. Da bi se to uradilo, ako se uoči neuobičajena aktivnost unutar modula konzole, potrebno je napraviti memory dump povezanog procesa **`conhost.exe`**. Zatim se pretragom **strings** unutar ovog dump-a potencijalno mogu izdvojiti komandne linije korišćene u sesiji.
+Komandama izvršenim u `cmd.exe` upravlja **`conhost.exe`** (ili `csrss.exe` na sistemima pre Windows 7). To znači da, ako napadač prekine **`cmd.exe`** pre dobijanja memory dump-a, i dalje je moguće oporaviti istoriju komandi sesije iz memorije procesa **`conhost.exe`**. Da bi se to uradilo, ako se uoči neuobičajena aktivnost unutar modula konzole, potrebno je napraviti memory dump povezanog procesa **`conhost.exe`**. Zatim se pretragom **strings** unutar ovog dump-a potencijalno mogu izdvojiti komandne linije korišćene u sesiji.
 
 ### Okruženje
 
@@ -627,7 +627,7 @@ Ako želite da koristite eksterne dodatke, uverite se da su fascikle povezane sa
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 Preuzmite ga sa [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns)
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### Mutexi
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-Nije dostavljen sadržaj za prevođenje. Molimo pošaljite tekst ili sliku.
+### <span class="translation-source-anchor" id="screenshot"></span>Snimak ekrana
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
