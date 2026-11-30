@@ -79,7 +79,7 @@ ECB (Electronic Code Book)는 각 블록을 독립적으로 암호화합니다.
 - 동일한 평문 블록 → 동일한 ciphertext 블록
 - 이로 인해 구조가 노출되고 cut-and-paste 방식의 공격이 가능해집니다.
 
-![ECB mode decryption block diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![ECB 모드 복호화 블록 다이어그램](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
 
 ### 탐지 아이디어: token/cookie 패턴
 
