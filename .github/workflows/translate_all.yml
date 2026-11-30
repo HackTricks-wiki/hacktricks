@@ -840,8 +840,9 @@ jobs:
           bash /tmp/upload_immutable_images.sh hacktricks-wiki "$BRANCH"
           echo "Sync completed"
 
-      - name: Save validated translation drafts after a failure
-        if: ${{ failure() && steps.translation-drafts.outcome == 'success' }}
+      # A rerun of a completed chapter retry can redeploy the draft already translated by that run.
+      - name: Save validated translation drafts for a rerun
+        if: ${{ !cancelled() && (failure() || inputs.retry_only) && steps.translation-drafts.outcome == 'success' }}
         continue-on-error: true
         uses: actions/cache/save@v6
         with:
