@@ -79,7 +79,7 @@ ECB (Electronic Code Book) chiffre chaque bloc indépendamment :
 - des blocs de texte en clair identiques → des blocs de texte chiffré identiques
 - cela révèle la structure et permet des attaques de type cut-and-paste
 
-![Schéma de déchiffrement du mode ECB](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![Schéma de déchiffrement du mode ECB](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Idée de détection : motif de token/cookie
 
