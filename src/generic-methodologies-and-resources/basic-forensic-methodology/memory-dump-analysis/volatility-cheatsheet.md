@@ -147,7 +147,7 @@ volatility --profile=Win7SP1x86_23418 lsadump -f file.dmp #Grab lsa secrets
 
 ## Memory Dump
 
-Memory dump ya process **itatoa kila kitu** kuhusu hali ya sasa ya process. Module ya **procdump** itatoa tu **code**.
+Memory dump ya process **itatoa kila kitu** kuhusu hali ya sasa ya process. Module ya **procdump** **itatoa** tu **code**.
 ```
 volatility -f file.dmp --profile=Win7SP1x86 memdump -p 2168 -D conhost/
 ```
@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-Commands executed in `cmd.exe` hudhibitiwa na **`conhost.exe`** (au **`csrss.exe`** kwenye mifumo ya kabla ya Windows 7). Hii inamaanisha kuwa ikiwa **`cmd.exe`** itasitishwa na mshambulizi kabla ya memory dump kupatikana, bado inawezekana kurejesha historia ya commands ya session kutoka kwenye memory ya **`conhost.exe`**. Ili kufanya hivyo, ikiwa shughuli zisizo za kawaida zitagunduliwa ndani ya modules za console, memory ya process husika ya **`conhost.exe`** inapaswa kudumpiwa. Kisha, kwa kutafuta **strings** ndani ya dump hii, command lines zilizotumika kwenye session zinaweza kutolewa.
+Commands executed in `cmd.exe` hudhibitiwa na **`conhost.exe`** (au `csrss.exe` kwenye mifumo ya kabla ya Windows 7). Hii inamaanisha kuwa ikiwa **`cmd.exe`** itasitishwa na mshambulizi kabla ya memory dump kupatikana, bado inawezekana kurejesha historia ya commands ya session kutoka kwenye memory ya **`conhost.exe`**. Ili kufanya hivyo, ikiwa shughuli zisizo za kawaida zitagunduliwa ndani ya modules za console, memory ya process husika ya **`conhost.exe`** inapaswa kudumpiwa. Kisha, kwa kutafuta **strings** ndani ya dump hii, command lines zilizotumika kwenye session zinaweza kutolewa.
 
 ### Mazingira
 
@@ -627,7 +627,7 @@ Ikiwa unataka kutumia external plugins, hakikisha kwamba folda zinazohusiana na 
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 Pakua kutoka [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns)
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### Mutexes
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-Please provide the screenshot or source text to translate.
+### <span class="translation-source-anchor" id="screenshot"></span>Picha ya skrini
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
