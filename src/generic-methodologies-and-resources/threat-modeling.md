@@ -44,11 +44,11 @@ SpiderSuite, security profesyonelleri için attack-surface mapping, endpoint dis
 
 1. Bir URL seçin ve Crawl işlemini başlatın
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="URL alanı vurgulanan SpiderSuite penceresi"><figcaption></figcaption></figure>
 
 2. Graph'ı görüntüleyin
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="Bulunan sayfalar arasındaki bağlantıları gösteren SpiderSuite grafiği"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon; diyagram çizmek, threat'ler önermek ve mitigation'ları k
 
 1. New Project oluşturun
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="New Model menü öğesi vurgulanan Threat Dragon ekranı"><figcaption></figcaption></figure>
 
 Bazen şu şekilde görünebilir:
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="Proje alanları ve Add Diagram düğmesi bulunan yeni tehdit modeli formu"><figcaption></figcaption></figure>
 
 2. New Project'i başlatın
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Yeni diyagramın önizlemesini gösteren Threat Dragon projesi"><figcaption></figcaption></figure>
 
 3. New Project'i kaydedin
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="Tehdit modeli dosyasını kaydetme penceresi"><figcaption></figcaption></figure>
 
 4. Model'inizi oluşturun
 
 İlham almak için SpiderSuite Crawler gibi araçları kullanabilirsiniz; temel bir model aşağıdakine benzer görünebilir.
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="Ziyaretçi, güvenlik duvarı, web sunucuları ve veritabanını güven sınırlarıyla ayıran veri akış diyagramı"><figcaption></figcaption></figure>
 
 Entity'ler hakkında kısaca açıklama:
 
@@ -90,21 +90,21 @@ Entity'ler hakkında kısaca açıklama:
 
 Öncelikle threat eklemek istediğiniz layer'ı seçmelisiniz.
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Threat Dragon diyagramında seçili süreç ve vurgulanan Add Threat düğmesi"><figcaption></figcaption></figure>
 
 Şimdi threat'ü oluşturabilirsiniz.
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="Seçili süreç için New Threat formu"><figcaption></figcaption></figure>
 
 Actor Threats ve Process Threats arasında fark olduğunu unutmayın. Bir Actor'a threat eklediğinizde yalnızca "Spoofing" ve "Repudiation" seçeneklerini seçebilirsiniz. Ancak örneğimizde bir Process entity'sine threat eklediğimiz için threat creation box'ında şunları görürüz:
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Type menüsündeki STRIDE tehdit kategorileri"><figcaption></figcaption></figure>
 
 6. Tamamlandı
 
 Artık tamamlanmış model'iniz aşağıdakine benzer görünmelidir. OWASP Threat Dragon ile basit bir threat model'i bu şekilde oluşturabilirsiniz.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Bir web sunucusunun işaretlendiği tamamlanmış veri akış diyagramı"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
