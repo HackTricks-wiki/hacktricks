@@ -23,7 +23,7 @@ _**Analyze** --> **Expert Information**_ seçeneğine tıkladığınızda, **ana
 
 **Çözümlenen adresler**
 
-_**Statistics --> Resolved Addresses**_ altında Wireshark tarafından "**çözümlenmiş**" çeşitli bilgileri (ör. port/transport bilgilerini protokole, MAC adresini üreticiye eşleme) bulabilirsiniz. İletişimde nelerin yer aldığını anlamak için bu bilgiler yararlıdır.
+_**Statistics --> Resolved Addresses**_ altında Wireshark tarafından "**çözümlenmiş**" çeşitli **bilgileri** (ör. port/transport bilgilerini protokole, MAC adresini üreticiye eşleme) bulabilirsiniz. İletişimde nelerin yer aldığını anlamak için bu bilgiler yararlıdır.
 
 ![Öğreticiler - Analiz edilen bilgiler: Statistics -- Resolved Addresses altında Wireshark tarafından " çözümlenmiş " çeşitli bilgileri (ör. port/transport bilgilerini protokole, MAC adresini...) bulabilirsiniz](<../../../images/image (893).png>)
 
@@ -78,7 +78,7 @@ Diğer kullanışlı filtreler:
 
 ### Arama
 
-Oturum paketlerinin içindeki **içerikte** **arama** yapmak için _CTRL+f_ tuşlarına basın. Sağ tıklayıp ardından sütunu düzenleme seçeneğini kullanarak ana bilgi çubuğuna (No., Time, Source vb.) yeni katmanlar ekleyebilirsiniz.
+Oturum **paketlerinin** içindeki **içerikte** **arama** yapmak için _CTRL+f_ tuşlarına basın. Sağ tıklayıp ardından sütunu düzenleme seçeneğini kullanarak ana bilgi çubuğuna (No., Time, Source vb.) yeni katmanlar ekleyebilirsiniz.
 
 ### Çoklanmış akışları izleme
 
