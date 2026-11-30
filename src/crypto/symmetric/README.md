@@ -79,7 +79,7 @@ ECB (Electronic Code Book) šifruje svaki blok nezavisno:
 - jednaki plaintext blokovi → jednaki ciphertext blokovi
 - ovo leak-uje strukturu i omogućava napade tipa cut-and-paste
 
-![ECB mode decryption block diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![Blok dijagram dešifrovanja u režimu ECB](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
 
 ### Ideja za otkrivanje: obrazac tokena/cookie-ja
 
