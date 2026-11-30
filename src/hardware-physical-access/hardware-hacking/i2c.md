@@ -164,7 +164,7 @@ NACK
 
 Neste cenário, vamos farejar a comunicação I2C entre o arduino e a EPROM anterior. Basta comunicar os dois dispositivos e, em seguida, conectar o bus pirate aos pinos SCL, SDA e GND:
 
-![Read 20B from address 0x69 configured before - Sniffer: In this scenario we are going to sniff the I2C communication between the arduino and the previous EPROM, you just need to...](<../../images/image (166).png>)
+![Arduino e EPROM conectados em uma montagem de teste I²C](<../../images/image (166).png>)
 
 ```bash
 I2C>m
