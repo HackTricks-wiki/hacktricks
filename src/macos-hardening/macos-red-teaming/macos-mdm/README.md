@@ -44,7 +44,7 @@
 - Dựa trên property list (loại XML).
 - “có thể được ký và mã hóa để xác thực nguồn gốc, đảm bảo tính toàn vẹn và bảo vệ nội dung.” Basics — Trang 70, iOS Security Guide, tháng 1 năm 2018.
 
-## Protocols
+## <span class="translation-source-anchor" id="protocols"></span>Giao thức
 
 ### MDM
 
@@ -145,7 +145,7 @@ Phản hồi là một JSON dictionary chứa một số dữ liệu quan trọn
 - Được ký bằng **device identity certificate (từ APNS)**
 - **Certificate chain** bao gồm **Apple iPhone Device CA** đã hết hạn
 
-![Bước 4: DEP check-in - Lấy Activation Record - Bước 5: Truy xuất Profile: Được ký bằng device identity certificate (từ APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![Bước 4: DEP check-in - Lấy Activation Record - Bước 5: Truy xuất Profile: Được ký bằng device identity certificate (từ APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### Bước 6: Cài đặt Profile
 
