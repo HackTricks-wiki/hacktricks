@@ -27,7 +27,7 @@ Kẻ tấn công thường lạm dụng một số đối tượng và hành đ�
 * **/RichMedia, /Flash, /3D** – các đối tượng đa phương tiện có thể che giấu payload.
 * **/EmbeddedFile /Filespec** – tệp đính kèm (EXE, DLL, OLE, v.v.).
 * **/ObjStm, /XFA, /AcroForm** – các luồng đối tượng hoặc biểu mẫu thường bị lạm dụng để che giấu shellcode.
-* **Các bản cập nhật tăng dần** – nhiều dấu `%%EOF` hoặc giá trị offset **/Prev** rất lớn có thể cho thấy dữ liệu được nối thêm sau khi ký nhằm vượt qua AV.
+* **Các bản cập nhật tăng dần** – nhiều dấu %%EOF hoặc giá trị offset **/Prev** rất lớn có thể cho thấy dữ liệu được nối thêm sau khi ký nhằm vượt qua AV.
 
 Khi bất kỳ token nào ở trên xuất hiện cùng với các chuỗi đáng ngờ (powershell, cmd.exe, calc.exe, base64, v.v.), PDF đó cần được phân tích sâu hơn.
 
