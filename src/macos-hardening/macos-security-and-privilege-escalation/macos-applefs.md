@@ -9,7 +9,7 @@
 Neke značajne funkcije APFS-a obuhvataju:<sup>[[1]](#references)</sup>
 
 1. **Deljenje prostora**: APFS omogućava da više volumena **deli isto osnovno slobodno skladište** na jednom fizičkom uređaju. To omogućava efikasnije korišćenje prostora, jer volumeni mogu dinamički da se uvećavaju i smanjuju bez potrebe za ručnim menjanjem veličine ili ponovnim particionisanjem.
-1. To znači da, u poređenju sa tradicionalnim particijama na diskovima sa sistemom datoteka, **u APFS-u različite particije (volumeni) dele sav prostor na disku**, dok je obična particija obično imala fiksnu veličinu.
+   1. To znači da, u poređenju sa tradicionalnim particijama na diskovima sa sistemom datoteka, **u APFS-u različite particije (volumeni) dele sav prostor na disku**, dok je obična particija obično imala fiksnu veličinu.
 2. **Snapshots**: APFS podržava **kreiranje snapshots**, koji su **samo za čitanje** i predstavljaju stanje sistema datoteka u određenom trenutku. Snapshots omogućavaju efikasne rezervne kopije i jednostavno vraćanje sistema na prethodno stanje, jer zauzimaju minimalan dodatni prostor i mogu se brzo kreirati ili vratiti.
 3. **Klonovi**: APFS može da **kreira klonove datoteka ili direktorijuma koji dele isto skladište** kao original sve dok se klon ili originalna datoteka ne izmeni. Ova funkcija omogućava efikasan način za kreiranje kopija datoteka ili direktorijuma bez dupliciranja prostora za skladištenje.
 4. **Enkripcija**: APFS **nativno podržava enkripciju celog diska**, kao i enkripciju pojedinačnih datoteka i direktorijuma, čime se poboljšava bezbednost podataka u različitim scenarijima.
