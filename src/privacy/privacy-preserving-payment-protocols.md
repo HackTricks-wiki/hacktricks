@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-Advanced payment systems can hide a payer from the merchant, hide a recipient or amount from a public ledger, or prevent a mint from linking withdrawal to redemption. These are different properties. None erases acquisition, device, network, delivery, accounting, sanctions or endpoint records.
+고급 결제 시스템은 판매자에게 결제자의 신원을 드러내지 않거나, 공개 원장에 수취인이나 금액을 노출하지 않거나, 전자화폐 발행 기관이 인출과 상환을 연결하지 못하게 할 수 있습니다. 이들은 서로 다른 보호 특성입니다. 어느 방식도 자금 취득, 기기, 네트워크, 배송, 회계, 제재 관련 기록이나 엔드포인트 기록을 지우지는 않습니다.
 
 [Anonymous Payment Technique Catalog](anonymous-payment-techniques.md)는 모든 payment family에 대해 표준화된 `Pros`, `Cons`, 단계별 `Procedure`, `Detection` 항목을 제공합니다. 이 페이지에서는 advanced protocols를 확장하여 설명합니다.
 
@@ -129,9 +129,9 @@ Privacy와 audit는 함께 존재할 수 있습니다.
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [BIP 352 — Silent Payments](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
-- [2] [Zcash — Unified Addresses](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)
+- [2] [Zcash — 통합 주소](https://z.cash/learn/what-are-zcash-unified-addresses/) 및 [The Orchard Book — 키와 주소](https://zcash.github.io/orchard/design/keys.html)
 - [3] [ZIP 224 — Orchard Shielded Protocol](https://zips.z.cash/zip-0224)
 - [4] [GNU Taler Documentation](https://docs.taler.net/) and [Merchant Manual — About GNU Taler](https://docs.taler.net/taler-merchant-manual.html)
-- [5] [Fedimint — How it works](https://fedimint.org/users/how-it-works), [How federations work](https://fedimint.org/guardians/how-federations-work), and [Threshold blind signatures](https://docs.fedimint.org/crypto/index.html)
+- [5] [Fedimint — 작동 방식](https://fedimint.org/users/how-it-works), [연합의 작동 방식](https://fedimint.org/guardians/how-federations-work) 및 [임계값 블라인드 서명](https://docs.fedimint.org/crypto/index.html)
 - [6] [BOLT 12 — Offers](https://github.com/lightning/bolts/blob/master/12-offer-encoding.md)
 {{#include ../banners/hacktricks-training.md}}
