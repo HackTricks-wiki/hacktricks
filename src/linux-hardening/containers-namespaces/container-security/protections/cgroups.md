@@ -264,7 +264,7 @@ Nếu phát hiện **cgroup v1**, các mount controller có thể ghi và contai
 
 ## Runtime Defaults
 
-| Runtime / platform | Trạng thái mặc định | Hành vi mặc định | Các cách làm suy yếu thường gặp |
+| Môi trường thực thi / nền tảng | Trạng thái mặc định | Hành vi mặc định | Các cách làm suy yếu thường gặp |
 | --- | --- | --- | --- |
 | Docker Engine | Được bật theo mặc định | Container tự động được đưa vào cgroups; giới hạn tài nguyên là tùy chọn, trừ khi được thiết lập bằng flags | bỏ qua `--memory`, `--pids-limit`, `--cpus`, `--blkio-weight`; `--device`; `--privileged` |
 | Podman | Được bật theo mặc định | `--cgroups=enabled` là mặc định; giá trị mặc định của cgroup namespace thay đổi tùy phiên bản cgroup (`private` trên cgroup v2, `host` trên một số cấu hình cgroup v1) | `--cgroups=disabled`, `--cgroupns=host`, nới lỏng quyền truy cập thiết bị, `--privileged` |
