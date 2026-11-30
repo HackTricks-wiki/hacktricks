@@ -4,7 +4,7 @@
 
 ## Genel Bakış
 
-Time namespace, host wall clock yerine seçili monotonic-style clock'ları virtualize eder. Pratikte bu, **`CLOCK_MONOTONIC`** ve **`CLOCK_BOOTTIME`** için private offset'ler ile bunlarla yakından ilişkili **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** ve **`CLOCK_BOOTTIME_ALARM`** görünümleri anlamına gelir. **`CLOCK_REALTIME`** virtualize edilmez; bu nedenle başka bir mekanizma müdahale etmediği sürece `date` ve certificate-expiry logic, host wall clock'u gözlemlemeye devam eder.<sup>[[1]](#references)</sup>
+Time namespace, host wall clock yerine seçili monotonic-style clock'ları virtualize eder. Pratikte bu, **`CLOCK_MONOTONIC`** ve **`CLOCK_BOOTTIME`** için private offset'ler ile bunlarla yakından ilişkili **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** ve **`CLOCK_BOOTTIME_ALARM`** görünümleri anlamına gelir. **`CLOCK_REALTIME`** virtualize **edilmez**; bu nedenle başka bir mekanizma müdahale etmediği sürece `date` ve certificate-expiry logic, host wall clock'u gözlemlemeye devam eder.<sup>[[1]](#references)</sup>
 
 Temel amaç, bir process'in host'un global time view'ını değiştirmeden kontrollü elapsed-time offset'lerini gözlemlemesini sağlamaktır. Bu özellik checkpoint/restore workflow'ları, deterministic testing ve advanced runtime behavior için kullanışlıdır. Genellikle mount veya user namespaces ile aynı düzeyde öne çıkan bir isolation control değildir, ancak process environment'ını daha self-contained hâle getirmeye yine de katkı sağlar.
 
@@ -67,15 +67,15 @@ Bu flag'ler çoğunlukla kullanılabilirlik iyileştirmesidir; ancak özelliğin
 Time namespace'ler, mount veya PID namespace'lerine kıyasla daha yenidir ve daha az kapsamlı şekilde kullanılır. OCI Runtime Specification v1.1, `time` namespace'i ve `linux.timeOffsets` alanı için açık destek ekledi; modern runtime'lar bu veriyi kernel bootstrap akışına aktarabilir. Minimal bir OCI parçası şöyledir:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Bu önemlidir çünkü time namespacing'i niş bir kernel primitive'inden runtime'ların portably isteyebileceği bir özelliğe dönüştürür. Ayrıca runtime internals'ın neden açık bir synchronization adımına ihtiyaç duyduğunu da açıklar: container payload yeni namespace'e tamamen girmeden önce offset'in `/proc/<pid>/timens_offsets` dosyasına yazılması gerekir.
