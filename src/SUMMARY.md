@@ -524,6 +524,7 @@
 - [iOS ペネトレーションテスト](mobile-pentesting/ios-pentesting/README.md)
   - [Air Keyboard によるリモート入力インジェクション](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [iOS アプリ拡張機能](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [iOSのApp Intentsとショートカット](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [iOS の基本](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [iOS の基本的なテスト操作](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [iOS の Burp Suite 設定](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
