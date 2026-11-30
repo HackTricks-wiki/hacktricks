@@ -9,7 +9,7 @@
 APFS की कुछ उल्लेखनीय विशेषताओं में शामिल हैं:<sup>[[1]](#references)</sup>
 
 1. **Space Sharing**: APFS कई volumes को एक ही physical device पर मौजूद **समान underlying free storage साझा करने** की अनुमति देता है। इससे space utilization अधिक efficient हो जाता है, क्योंकि volumes manual resizing या repartitioning की आवश्यकता के बिना dynamically बढ़ और घट सकते हैं।
-1. इसका अर्थ है कि file disks में traditional partitions की तुलना में, **APFS में अलग-अलग partitions (volumes) पूरे disk space को साझा करते हैं**, जबकि एक regular partition का आकार आमतौर पर fixed होता था।
+   1. इसका अर्थ है कि file disks में traditional partitions की तुलना में, **APFS में अलग-अलग partitions (volumes) पूरे disk space को साझा करते हैं**, जबकि एक regular partition का आकार आमतौर पर fixed होता था।
 2. **Snapshots**: APFS **snapshots बनाने** का समर्थन करता है, जो file system के **read-only**, point-in-time instances होते हैं। Snapshots efficient backups और आसान system rollbacks सक्षम करते हैं, क्योंकि वे बहुत कम additional storage का उपयोग करते हैं और उन्हें जल्दी बनाया या revert किया जा सकता है।
 3. **Clones**: APFS **ऐसे file या directory clones बना सकता है जो original के साथ समान storage साझा करते हैं**, जब तक कि clone या original file में बदलाव न किया जाए। यह सुविधा storage space को duplicate किए बिना files या directories की copies बनाने का efficient तरीका प्रदान करती है।
 4. **Encryption**: APFS **native रूप से full-disk encryption** के साथ-साथ per-file और per-directory encryption का भी समर्थन करता है, जिससे अलग-अलग use cases में data security बेहतर होती है।
