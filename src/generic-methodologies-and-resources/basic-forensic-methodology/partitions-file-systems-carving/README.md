@@ -76,7 +76,9 @@ GUID Bölüm Tablosu (GPT), her bölüm için benzersiz bir GUID saklar ve birin
 
 - GPT, koruyucu MBR aracılığıyla geriye dönük uyumluluğu korur. Bu özellik, eski MBR alanında bulunur ancak eski MBR tabanlı yardımcı programların GPT disklerinin üzerine yanlışlıkla yazmasını önlemek üzere tasarlanmıştır; böylece GPT biçimindeki disklerdeki verilerin bütünlüğünü korur.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![Koruyucu MBR, birincil bölüm tablosu ve diskin sonundaki yedek tabloyu gösteren GPT disk düzeni](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Hibrit MBR (LBA 0 + GPT)**
 
