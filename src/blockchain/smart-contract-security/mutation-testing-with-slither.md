@@ -20,7 +20,7 @@ function verifyMinimumDeposit(uint256 deposit) public returns (bool) {
 }
 ```
 
-Unit-Tests, die lediglich einen Wert unterhalb und einen Wert oberhalb des Schwellenwerts prüfen, können 100 % Line-/Branch-Coverage erreichen, ohne die Gleichheitsgrenze (`==`) zu testen. Ein Refactoring zu `deposit >= 2 ether` würde solche Tests weiterhin bestehen und die Protokolllogik unbemerkt beschädigen.<sup>[[2]](#references)</sup>
+Unit-Tests, die lediglich einen Wert unterhalb und einen Wert oberhalb des Schwellenwerts prüfen, können 100 % Line-/Branch-Coverage erreichen, ohne die Gleichheitsgrenze (==) zu testen. Ein Refactoring zu `deposit >= 2 ether` würde solche Tests weiterhin bestehen und die Protokolllogik unbemerkt beschädigen.<sup>[[2]](#references)</sup>
 
 Mutation-Testing deckt diese Lücke auf, indem die Bedingung mutiert und überprüft wird, ob die Tests fehlschlagen.
 
