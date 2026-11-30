@@ -76,7 +76,9 @@ GUID Partition Table (GPT) huhifadhi GUID ya kipekee kwa kila partition na hutum
 
 - GPT hudumisha uoanifu wa nyuma kupitia protective MBR. Kipengele hiki kiko kwenye nafasi ya MBR ya zamani, lakini kimeundwa kuzuia zana za zamani zinazotegemea MBR zisifute kimakosa disks za GPT, hivyo kulinda uadilifu wa data kwenye disks zilizofomatiwa kwa GPT.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![Mpangilio wa diski ya GPT wenye MBR ya ulinzi, jedwali kuu la sehemu za diski na jedwali la akiba mwishoni mwa diski](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Hybrid MBR (LBA 0 + GPT)**
 
