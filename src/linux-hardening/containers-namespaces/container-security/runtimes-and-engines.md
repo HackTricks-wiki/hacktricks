@@ -80,7 +80,7 @@ Die belangrike les is dat image-skepping en image-uitvoering verskillende fases 
 
 ## Orkestrering is ’n ander laag, nie die runtime nie
 
-Kubernetes moet nie verstandelik gelykgestel word aan die runtime self nie. Kubernetes is die orkestreerder. Dit skeduleer Pods, stoor die verlangde toestand en stel sekuriteitsbeleid deur werklaskonfigurasie uit. Die kubelet praat dan met ’n CRI-implementering soos containerd of CRI-O, wat op sy beurt ’n laevlak-runtime soos `runc`, `crun`, `runsc` of `kata-runtime aanroep.
+Kubernetes moet nie verstandelik gelykgestel word aan die runtime self nie. Kubernetes is die orkestreerder. Dit skeduleer Pods, stoor die verlangde toestand en stel sekuriteitsbeleid deur werklaskonfigurasie uit. Die kubelet praat dan met ’n CRI-implementering soos containerd of CRI-O, wat op sy beurt ’n laevlak-runtime soos `runc`, `crun`, `runsc` of `kata-runtime` aanroep.
 
 Hierdie onderskeid is belangrik omdat baie mense ’n beskerming verkeerdelik aan “Kubernetes” toeskryf terwyl dit eintlik deur die node-runtime afgedwing word, of “containerd-verstekwaardes” blameer vir gedrag wat uit ’n Pod-spesifikasie kom. In die praktyk is die finale sekuriteitsposisie ’n samestelling: die orkestreerder vra vir iets, die runtime-stapel vertaal dit, en die kern dwing dit uiteindelik af.
 
