@@ -4,7 +4,7 @@
 
 ## Überblick
 
-Der UTS-Namespace isoliert den **hostname** und den **NIS domain name**, die vom Prozess gesehen werden. Auf den ersten Blick mag dies im Vergleich zu Mount-, PID- oder User-Namespaces trivial erscheinen, aber er ist Teil dessen, was einen Container wie einen eigenen Host erscheinen lässt. Innerhalb des Namespace kann die Workload einen hostname sehen und manchmal ändern, der auf diesen Namespace beschränkt ist und nicht global für die Maschine gilt.
+Der UTS-Namespace isoliert den **hostname** und den **NIS domain name**, die vom Prozess gesehen werden. Auf den ersten Blick mag dies im Vergleich zu Mount-, PID- oder User-Namespaces trivial erscheinen, aber er ist Teil dessen, was einen Container wie einen eigenen Host erscheinen lässt. Innerhalb des Namespace kann die Workload einen hostname sehen und manchmal ändern, der auf diesen Namespace beschränkt ist und nicht global für die Maschine gilt. <sup>[[1]](#references)</sup>
 
 Für sich genommen ist dies normalerweise nicht der Mittelpunkt einer Breakout-Story. Wenn jedoch der UTS-Namespace des Hosts geteilt wird, kann ein ausreichend privilegierter Prozess möglicherweise Einstellungen zur Host-Identität beeinflussen, was betrieblich und gelegentlich auch sicherheitsrelevant sein kann.
 
@@ -21,7 +21,7 @@ Die Änderung des Hostnamens bleibt auf diesen Namespace beschränkt und veränd
 
 ## Verwendung zur Laufzeit
 
-Normale Container erhalten einen isolierten UTS-Namespace. Docker und Podman können über `--uts=host` dem UTS-Namespace des Hosts beitreten, und ähnliche Muster zur gemeinsamen Nutzung des Hosts können in anderen Runtimes und Orchestrierungssystemen auftreten. Meistens ist die private UTS-Isolation jedoch einfach Bestandteil der normalen Containerkonfiguration und erfordert wenig Aufmerksamkeit seitens des Operators.
+Normale Container erhalten einen isolierten UTS-Namespace. Docker und Podman können über `--uts=host` dem UTS-Namespace des Hosts beitreten, und ähnliche Muster zur gemeinsamen Nutzung des Hosts können in anderen Runtimes und Orchestrierungssystemen auftreten. Meistens ist die private UTS-Isolation jedoch einfach Bestandteil der normalen Containerkonfiguration und erfordert wenig Aufmerksamkeit seitens des Operators. <sup>[[2]](#references)</sup>
 
 ## Sicherheitsauswirkungen
 
@@ -69,5 +69,10 @@ Was ist hier interessant:
 - Dies ist normalerweise ein Befund mit niedrigerer Priorität als Probleme mit PID-, Mount- oder User-Namespaces, bestätigt aber dennoch, wie isoliert der Prozess tatsächlich ist.
 
 In den meisten Umgebungen sollte die UTS-Namespace am besten als unterstützende Isolationsschicht betrachtet werden. Sie ist bei einem Breakout nur selten das Erste, wonach man sucht, ist aber weiterhin Teil der allgemeinen Konsistenz und Sicherheit der Container-Sicht.
+
+## <span class="translation-source-anchor" id="references"></span>Quellen
+
+- [1] [Linux-Handbuch – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Linux-Container-Namespaces](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
