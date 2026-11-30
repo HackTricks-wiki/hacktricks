@@ -4,7 +4,7 @@
 
 ## 概述
 
-UTS namespace 隔离进程所看到的 **hostname** 和 **NIS domain name**。乍看之下，与 mount、PID 或 user namespaces 相比，这似乎微不足道，但它正是 container 能够表现得像独立主机的组成部分之一。在该 namespace 内，workload 可以看到一个属于该 namespace 的 hostname，并且有时可以修改它，而不是修改整台机器的全局 hostname。
+UTS namespace 隔离进程所看到的 **hostname** 和 **NIS domain name**。乍看之下，与 mount、PID 或 user namespaces 相比，这似乎微不足道，但它正是 container 能够表现得像独立主机的组成部分之一。在该 namespace 内，workload 可以看到一个属于该 namespace 的 hostname，并且有时可以修改它，而不是修改整台机器的全局 hostname。 <sup>[[1]](#references)</sup>
 
 单独来看，这通常不是 breakout 的核心。然而，一旦共享 host UTS namespace，权限足够高的进程就可能影响与主机身份相关的设置，这在运维层面可能很重要，偶尔也会带来安全影响。
 
@@ -21,7 +21,7 @@ hostname
 
 ## Runtime Usage
 
-普通 containers 会获得隔离的 UTS namespace。Docker 和 Podman 可通过 `--uts=host` 加入主机 UTS namespace，其他 runtimes 和 orchestration systems 中也可能存在类似的 host-sharing 模式。不过，大多数情况下，private UTS isolation 只是正常 container setup 的一部分，几乎不需要 operator 关注。
+普通 containers 会获得隔离的 UTS namespace。Docker 和 Podman 可通过 `--uts=host` 加入主机 UTS namespace，其他 runtimes 和 orchestration systems 中也可能存在类似的 host-sharing 模式。不过，大多数情况下，private UTS isolation 只是正常 container setup 的一部分，几乎不需要 operator 关注。 <sup>[[2]](#references)</sup>
 
 ## Security Impact
 
@@ -69,5 +69,10 @@ cat /proc/sys/kernel/hostname   # Kernel hostname value in this namespace
 - 与 PID、mount 或 user namespace 问题相比，这通常属于较低优先级的发现，但仍能确认该进程实际隔离的程度。
 
 在大多数环境中，UTS namespace 最好被视为一种辅助隔离层。它很少是 breakout 调查中首先追查的对象，但仍然是 container 视图整体一致性与安全性的一部分。
+
+## <span class="translation-source-anchor" id="references"></span>参考资料
+
+- [1] [Linux 手册 – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Linux 容器命名空间](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
