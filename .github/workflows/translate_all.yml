@@ -93,6 +93,10 @@ on:
         description: "Translate and publish only the requested chapter files"
         type: boolean
         default: false
+      repair_markup_only:
+        description: "Repair the requested chapters locally without calling the translation model"
+        type: boolean
+        default: false
       publish_reviewed:
         description: "Publish reviewed chapters or navigation already committed to the language branch"
         type: boolean
@@ -109,7 +113,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: b6129bc056b07e81f01840c44bae4a9d5ecb685f
+  SHARED_TRANSLATOR_REF: 46e7bbb08f75bd3528c71af16b31a330025f73b7
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -127,6 +131,11 @@ jobs:
         if: ${{ inputs.retry_only && (inputs.files == '' || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '' || inputs.navigation_only) }}
         run: |
           echo "Chapter-only retries require chapter paths and cannot be combined with other run modes." >&2
+          exit 1
+      - name: Check markup-only repair mode
+        if: ${{ inputs.repair_markup_only && (!inputs.retry_only || inputs.publish_reviewed) }}
+        run: |
+          echo "Markup-only repair requires chapter-only retry mode." >&2
           exit 1
       - name: Check reviewed publishing mode
         if: >-
@@ -342,6 +351,7 @@ jobs:
       INPUT_FILES: ${{ inputs.files }}
       RETRY_ONLY: ${{ inputs.retry_only }}
       PUBLISH_REVIEWED: ${{ inputs.publish_reviewed }}
+      REPAIR_MARKUP_ONLY: ${{ inputs.repair_markup_only }}
       SOURCE_REF: ${{ needs.select-languages.outputs.source_ref }}
       LANGUAGE: ${{ matrix.language }}
       BRANCH:   ${{ matrix.branch }}
@@ -425,7 +435,7 @@ jobs:
         id: translation-drafts
         if: >-
           ${{ github.ref == 'refs/heads/master' &&
-          !inputs.publish_reviewed && !inputs.navigation_only && !inputs.landing_only &&
+          !inputs.publish_reviewed && !inputs.repair_markup_only && !inputs.navigation_only && !inputs.landing_only &&
           !inputs.faq_only && !inputs.welcome_only }}
         continue-on-error: true
         uses: actions/cache/restore@v6
@@ -438,7 +448,7 @@ jobs:
         if: ${{ !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         shell: bash
         env:
-          OPENAI_API_KEY: ${{ !inputs.publish_reviewed && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ !inputs.publish_reviewed && !inputs.repair_markup_only && secrets.OPENAI_API_KEY || '' }}
           BATCH_SIZE: ${{ inputs.batch_size || '80' }}
           CACHE_TRANSLATION_DRAFTS: ${{ steps.translation-drafts.outcome == 'success' }}
           TRANSLATION_BASE_SHA: ${{ inputs.translation_base_sha }}
@@ -504,6 +514,9 @@ jobs:
             fi
             if [[ "$RETRY_ONLY" == true ]]; then
               options+=(--chapters-only --defer-push)
+              if [[ "$REPAIR_MARKUP_ONLY" == true ]]; then
+                options+=(--repair-markup-only)
+              fi
             elif [[ "$batch" != "$last_batch" ]]; then
               options+=(--keep-removed)
             fi
