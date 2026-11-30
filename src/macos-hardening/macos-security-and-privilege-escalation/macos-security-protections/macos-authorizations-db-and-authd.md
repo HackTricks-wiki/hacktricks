@@ -14,7 +14,7 @@ La tabella `rules` osservata nella build documentata contiene le colonne seguent
 - **name**: il nome univoco della regola, utilizzato per identificarla e referenziarla all'interno del sistema di autorizzazione.
 - **type**: specifica il tipo di regola, limitato ai valori 1 o 2 per definire la relativa logica di autorizzazione.
 - **class**: categorizza la regola in una classe specifica, assicurando che sia un intero positivo.
-- Le classi comuni delle regole includono `allow`, `deny`, `user`, `rule` e `evaluate-mechanisms`. I meccanismi possono essere integrati nel sistema oppure plug-in di Security Agent in `/System/Library/CoreServices/SecurityAgentPlugins/` o `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
+  - Le classi comuni delle regole includono `allow`, `deny`, `user`, `rule` e `evaluate-mechanisms`. I meccanismi possono essere integrati nel sistema oppure plug-in di Security Agent in `/System/Library/CoreServices/SecurityAgentPlugins/` o `/Library/Security/SecurityAgentPlugins/`.<sup>[[2]](#references)</sup>
 - **group**: indica il gruppo di utenti associato alla regola per l'autorizzazione basata sui gruppi.
 - **kofn**: rappresenta il parametro "k-of-n", determinando quante sottoregole devono essere soddisfatte su un numero totale.
 - **timeout**: definisce la durata in secondi prima della scadenza dell'autorizzazione concessa dalla regola.
@@ -39,36 +39,36 @@ security authorizationdb read com.apple.tcc.util.admin
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>class</key>
-<string>rule</string>
-<key>comment</key>
-<string>For modification of TCC settings.</string>
-<key>created</key>
-<real>701369782.01043606</real>
-<key>modified</key>
-<real>701369782.01043606</real>
-<key>rule</key>
-<array>
-<string>authenticate-admin-nonshared</string>
-</array>
-<key>version</key>
-<integer>0</integer>
+	<key>class</key>
+	<string>rule</string>
+	<key>comment</key>
+	<string>For modification of TCC settings.</string>
+	<key>created</key>
+	<real>701369782.01043606</real>
+	<key>modified</key>
+	<real>701369782.01043606</real>
+	<key>rule</key>
+	<array>
+		<string>authenticate-admin-nonshared</string>
+	</array>
+	<key>version</key>
+	<integer>0</integer>
 </dict>
 </plist>
 ```
 La seguente regola decodificata illustra `authenticate-admin-nonshared` su una versione documentata di macOS:<sup>[[1]](#references)</sup>
 ```json
 {
-"allow-root": "false",
-"authenticate-user": "true",
-"class": "user",
-"comment": "Authenticate as an administrator.",
-"group": "admin",
-"session-owner": "false",
-"shared": "false",
-"timeout": "30",
-"tries": "10000",
-"version": "1"
+  "allow-root": "false",
+  "authenticate-user": "true",
+  "class": "user",
+  "comment": "Authenticate as an administrator.",
+  "group": "admin",
+  "session-owner": "false",
+  "shared": "false",
+  "timeout": "30",
+  "tries": "10000",
+  "version": "1"
 }
 ```
 ## Authd
