@@ -187,7 +187,7 @@ def parse_http_cfg(plain: bytes) -> dict:
 
 La versión upstream actual empaqueta primero seis valores `u32` little-endian: watermark/tipo del agente, fecha de finalización, tiempo de actividad, intervalo de espera, jitter y watermark/tipo del listener. Los datos específicos de HTTP empiezan después con un indicador SSL de un byte. A diferencia del ejemplo heredado, incluye listas con contador de URI, user-agent y encabezados Host, seguidas del modo de rotación y la configuración del proxy. Por tanto, el parser heredado empieza a leer el indicador SSL desde el campo de fecha de finalización y devuelve resultados incorrectos en estas versiones. Las longitudes de cadena y los valores enteros de este perfil usan codificación little-endian; las cadenas empaquetadas incluyen un NUL final cuando no están vacías.<sup>[[11]](#references)[[12]](#references)[[14]](#references)</sup>
 
-Con los helpers `P` y `rc4` anteriores, usa este parser con texto plano HTTP estándar descifrado. No incluyas la clave RC4 en informes públicos: el perfil HTTP puede contener un nombre de usuario y una contraseña del proxy.<sup>[[11]](#references)[[12]](#references)</sup>
+Con los helpers `P` y `rc4` anteriores, usa este parser con texto plano **HTTP estándar** descifrado. No incluyas la clave RC4 en informes públicos: el perfil HTTP puede contener un nombre de usuario y una contraseña del proxy.<sup>[[11]](#references)[[12]](#references)</sup>
 
 <details>
 <summary>Analizar un perfil de texto plano HTTP estándar actual</summary>
