@@ -50,7 +50,7 @@ sudo apt-get install xplico
 ```
 Accesso a _**127.0.0.1:9876**_ con le credenziali _**xplico:xplico**_
 
-Quindi crea un **nuovo caso**, crea una **nuova sessione** all'interno del caso e **carica** il file **pcap**.
+Quindi crea un **nuovo caso**, crea una **nuova sessione** all'interno del caso e **carica il file pcap**.
 
 ### NetworkMiner
 
