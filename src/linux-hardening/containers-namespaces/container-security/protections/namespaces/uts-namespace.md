@@ -4,7 +4,7 @@
 
 ## Omówienie
 
-Przestrzeń nazw UTS izoluje **hostname** i **nazwę domeny NIS** widoczne dla procesu. Na pierwszy rzut oka może się to wydawać nieistotne w porównaniu z przestrzeniami nazw mount, PID lub user, ale jest to część mechanizmu, dzięki któremu kontener wygląda jak osobny host. Wewnątrz tej przestrzeni obciążenie może odczytywać, a czasami także zmieniać hostname lokalny dla tej przestrzeni, a nie globalny dla całej maszyny.
+Przestrzeń nazw UTS izoluje **hostname** i **nazwę domeny NIS** widoczne dla procesu. Na pierwszy rzut oka może się to wydawać nieistotne w porównaniu z przestrzeniami nazw mount, PID lub user, ale jest to część mechanizmu, dzięki któremu kontener wygląda jak osobny host. Wewnątrz tej przestrzeni obciążenie może odczytywać, a czasami także zmieniać hostname lokalny dla tej przestrzeni, a nie globalny dla całej maszyny. <sup>[[1]](#references)</sup>
 
 Samo to zazwyczaj nie jest najważniejszym elementem scenariusza breakout. Jednak gdy współdzielona jest przestrzeń nazw UTS hosta, odpowiednio uprzywilejowany proces może wpływać na ustawienia związane z tożsamością hosta, co może mieć znaczenie operacyjne, a sporadycznie również związane z bezpieczeństwem.
 
@@ -21,7 +21,7 @@ Zmiana hostname pozostaje lokalna dla tej przestrzeni nazw i nie zmienia globaln
 
 ## Użycie w środowisku uruchomieniowym
 
-Zwykłe kontenery otrzymują izolowaną przestrzeń nazw UTS. Docker i Podman mogą dołączać do przestrzeni nazw UTS hosta za pomocą `--uts=host`, a podobne wzorce współdzielenia hosta mogą występować w innych środowiskach uruchomieniowych i systemach orkiestracji. Jednak przez większość czasu prywatna izolacja UTS jest po prostu częścią standardowej konfiguracji kontenera i wymaga niewielkiej uwagi operatora.
+Zwykłe kontenery otrzymują izolowaną przestrzeń nazw UTS. Docker i Podman mogą dołączać do przestrzeni nazw UTS hosta za pomocą `--uts=host`, a podobne wzorce współdzielenia hosta mogą występować w innych środowiskach uruchomieniowych i systemach orkiestracji. Jednak przez większość czasu prywatna izolacja UTS jest po prostu częścią standardowej konfiguracji kontenera i wymaga niewielkiej uwagi operatora. <sup>[[2]](#references)</sup>
 
 ## Wpływ na bezpieczeństwo
 
@@ -69,5 +69,10 @@ Co jest tutaj interesujące:
 - Zwykle jest to finding o niższym priorytecie niż problemy z przestrzeniami nazw PID, mount lub user, ale nadal potwierdza, jak bardzo proces jest rzeczywiście odizolowany.
 
 W większości środowisk przestrzeń nazw UTS najlepiej traktować jako pomocniczą warstwę izolacji. Rzadko jest ona pierwszą rzeczą, którą bada się podczas breakout, ale nadal stanowi część ogólnej spójności i bezpieczeństwa widoku kontenera.
+
+## <span class="translation-source-anchor" id="references"></span>Źródła
+
+- [1] [Podręcznik Linuksa – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Przestrzenie nazw kontenerów Linuksa](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
