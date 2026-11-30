@@ -33,7 +33,7 @@ Time namespaces дещо незвичайні порівняно з mount, PID �
 
 - `unshare(CLONE_NEWTIME)` створює новий time namespace для **майбутніх дочірніх процесів**.
 - Викликане завдання залишається у своєму поточному time namespace.
-- Тому `/proc/<pid>/ns/time_for_children>` часто цікавіший за `/proc/<pid>/ns/time` під час debugging runtime setup.
+- Тому `/proc/<pid>/ns/time_for_children` часто цікавіший за `/proc/<pid>/ns/time` під час debugging runtime setup.
 
 Вікно для запису також є особливим. Offsets у `/proc/<pid>/timens_offsets` потрібно записати до того, як новий time namespace буде повністю заповнений процесами, що виконуються; на практиці runtimes роблять це протягом вузького вікна setup між створенням namespace і запуском фінального payload. Після того як там уже виконується task, подальші записи завершуються помилкою `EACCES`. Саме тому low-level runtimes обробляють setup time namespace як ранній bootstrap step, а не намагаються змінити offsets з уже запущеного container process.<sup>[[1]](#references)</sup>
 
@@ -67,15 +67,15 @@ sudo unshare -T --fork --monotonic 86400 --boottime 604800 --mount-proc bash
 Простори імен часу є новішими та використовуються не так повсюдно, як простори імен монтування або PID. OCI Runtime Specification v1.1 додала явну підтримку простору імен `time` і поля `linux.timeOffsets`, а сучасні runtime можуть передавати ці дані в потік ініціалізації ядра. Мінімальний фрагмент OCI має такий вигляд:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Це важливо, оскільки перетворює time namespacing із вузькоспеціалізованої примітивної функції ядра на те, що runtimes можуть запитувати портативним способом. Це також пояснює, чому внутрішнім механізмам runtime потрібен явний крок синхронізації: зміщення має бути записане до `/proc/<pid>/timens_offsets` перед тим, як payload контейнера повністю увійде до нового простору імен.
