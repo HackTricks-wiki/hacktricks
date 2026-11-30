@@ -48,7 +48,7 @@ U MBR-u, od **bajta 440 do 443**, možete pronaći **Windows Disk Signature** (a
 
 Da biste pregledali particiju u slici celog diska sa MBR-om, najpre pribavite njen početni LBA i veličinu logičkog sektora. `mount` prima **pomak u bajtovima**, a ne LBA; primer ispod važi samo za sliku sa sektorima od 512 bajtova čija particija počinje na LBA 63. Za nepouzdane slike ili sisteme datoteka sa journalingom, umesto toga koristite izolovani režim rada samo za čitanje iz odeljka [Image Acquisition & Mount](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Particije - MBR (glavni zapis za pokretanje): Da biste montirali MBR u Linuxu, najpre morate da pronađete početni pomak (možete koristiti fdisk i komandu p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Particije - MBR (glavni zapis za pokretanje): Da biste montirali MBR u Linuxu, najpre morate da pronađete početni pomak (možete koristiti fdisk i komandu p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
@@ -231,7 +231,7 @@ file-data-carving-recovery-tools.md
 
 ### Bezbedno brisanje
 
-Očigledno, postoje načini da se datoteke **„bezbedno“ obrišu, zajedno sa delom evidencije o njima**. Na primer, moguće je **nekoliko puta prepisati sadržaj** datoteke besmislenim podacima, a zatim **ukloniti** evidenciju o datoteci iz **$MFT** i **$LOGFILE** i **ukloniti Volume Shadow Copies**.<sup>[[3]](#references)</sup>\
+Očigledno, postoje načini da se datoteke **„bezbedno“ obrišu, zajedno sa delom evidencije o njima**. Na primer, moguće je **nekoliko puta prepisati sadržaj** datoteke besmislenim podacima, a zatim **ukloniti** **evidenciju** o datoteci iz **$MFT** i **$LOGFILE** i **ukloniti Volume Shadow Copies**.<sup>[[3]](#references)</sup>\
 Možda ćete primetiti da se i nakon toga **postojanje datoteke i dalje beleži na drugim mestima**. To je tačno, a deo posla forenzičkog stručnjaka jeste da ih pronađe.
 
 
