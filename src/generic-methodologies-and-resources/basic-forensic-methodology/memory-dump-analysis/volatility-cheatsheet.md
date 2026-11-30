@@ -121,7 +121,7 @@ PsLoadedModuleList            : 0xfffff80001197ac0 (0 modules)
 #vol3 has a plugin to give OS information (note that imageinfo from vol2 will give you OS info)
 ./vol.py -f file.dmp windows.info.Info
 ```
-Plugin `banners.Banners` का उपयोग **vol3 में dump के अंदर linux banners खोजने के लिए किया जा सकता है।
+Plugin `banners.Banners` का उपयोग **vol3 में dump के अंदर linux banners खोजने** के लिए किया जा सकता है।
 
 ## Hashes/Passwords
 
@@ -155,8 +155,8 @@ volatility -f file.dmp --profile=Win7SP1x86 memdump -p 2168 -D conhost/
 
 ### Processes की सूची
 
-**suspicious** processes (नाम के आधार पर) या अप्रत्याशित child **processes** खोजने का प्रयास करें (उदाहरण के लिए, iexplorer.exe का child process cmd.exe)।\
-छिपे हुए processes की पहचान करने के लिए pslist के परिणाम की तुलना psscan के परिणाम से करना उपयोगी हो सकता है।
+**suspicious** processes (नाम के आधार पर) या **अप्रत्याशित** child **processes** खोजने का प्रयास करें (उदाहरण के लिए, iexplorer.exe का child process cmd.exe)।\
+छिपे हुए processes की पहचान करने के लिए pslist के परिणाम की **तुलना** psscan के परिणाम से करना उपयोगी हो सकता है।
 
 {{#tabs}}
 {{#tab name="vol3"}}
@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-`cmd.exe` में execute किए गए Commands को **`conhost.exe`** (या Windows 7 से पहले के systems पर **`csrss.exe`**) द्वारा manage किया जाता है। इसका मतलब है कि यदि memory dump प्राप्त किए जाने से पहले attacker द्वारा **`cmd.exe`** को terminate कर दिया जाता है, तब भी **`conhost.exe`** की memory से session की command history recover करना संभव है। ऐसा करने के लिए, यदि console के modules में unusual activity detect होती है, तो संबंधित **`conhost.exe`** process की memory dump की जानी चाहिए। फिर, इस dump में **strings** खोजकर, session में उपयोग की गई command lines को संभावित रूप से extract किया जा सकता है।
+`cmd.exe` में execute किए गए Commands को **`conhost.exe`** (या Windows 7 से पहले के systems पर `csrss.exe`) द्वारा manage किया जाता है। इसका मतलब है कि यदि memory dump प्राप्त किए जाने से पहले attacker द्वारा **`cmd.exe`** को terminate कर दिया जाता है, तब भी **`conhost.exe`** की memory से session की command history recover करना संभव है। ऐसा करने के लिए, यदि console के modules में unusual activity detect होती है, तो संबंधित **`conhost.exe`** process की memory dump की जानी चाहिए। फिर, इस dump में **strings** खोजकर, session में उपयोग की गई command lines को संभावित रूप से extract किया जा सकता है।
 
 ### Environment
 
@@ -627,7 +627,7 @@ volatility --profile=Win7SP1x86_23418 yarascan -y malware_rules.yar -f ch2.dmp |
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 इसे [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns) से डाउनलोड करें।
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### Mutexes
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-कृपया अनुवाद के लिए screenshot अपलोड करें या उसका टेक्स्ट साझा करें।
+### <span class="translation-source-anchor" id="screenshot"></span>स्क्रीनशॉट
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
