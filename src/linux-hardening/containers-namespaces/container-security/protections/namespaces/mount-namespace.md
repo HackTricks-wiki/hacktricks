@@ -24,7 +24,7 @@ mkdir -p /tmp/ns-lab
 mount -t tmpfs tmpfs /tmp/ns-lab
 mount | grep ns-lab
 ```
-Se apri un'altra shell al di fuori di quel namespace e ispezioni la mount table, vedrai che il mount tmpfs esiste solo all'interno del mount namespace isolato. È un esercizio utile perché dimostra che l'isolamento dei mount non è una teoria astratta; il kernel presenta letteralmente una mount table diversa al processo.  
+Se apri un'altra shell al di fuori di quel namespace e ispezioni la mount table, vedrai che il mount tmpfs esiste solo all'interno del mount namespace isolato. È un esercizio utile perché dimostra che l'isolamento dei mount non è una teoria astratta; il kernel presenta letteralmente una mount table diversa al processo.
 Se apri un'altra shell al di fuori di quel namespace e ispezioni la mount table, il mount tmpfs esisterà solo all'interno del mount namespace isolato.
 
 All'interno dei container, un rapido confronto è:
