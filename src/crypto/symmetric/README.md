@@ -79,7 +79,7 @@ ECB（Electronic Code Book）は各 block を個別に暗号化します。
 - 同一の plaintext block → 同一の ciphertext block
 - これにより構造が漏えいし、cut-and-paste style attack が可能になります
 
-![ECB mode decryption block diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![ECB モードの復号処理を示すブロック図](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
 
 ### 検出の考え方: token/cookie のパターン
 
