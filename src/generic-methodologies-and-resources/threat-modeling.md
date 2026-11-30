@@ -44,11 +44,11 @@ SpiderSuite security professionals के लिए एक cross-platform web cr
 
 1. एक URL चुनें और Crawl करें
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="SpiderSuite विंडो में हाइलाइट किया गया URL फ़ील्ड"><figcaption></figcaption></figure>
 
 2. Graph देखें
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="SpiderSuite ग्राफ़ में खोजे गए पेजों के बीच लिंक"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon diagrams बनाने, threats suggest करने औ�
 
 1. New Project बनाएं
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon में हाइलाइट किया गया New Model मेनू विकल्प"><figcaption></figcaption></figure>
 
 कभी-कभी यह इस तरह दिखाई दे सकता है:
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="नए खतरा मॉडल का फ़ॉर्म, जिसमें प्रोजेक्ट फ़ील्ड और Add Diagram बटन हैं"><figcaption></figcaption></figure>
 
 2. New Project Launch करें
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Threat Dragon प्रोजेक्ट में नए आरेख का पूर्वावलोकन"><figcaption></figcaption></figure>
 
 3. New Project Save करें
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="खतरा मॉडल की फ़ाइल सहेजने का डायलॉग"><figcaption></figcaption></figure>
 
 4. अपना model बनाएं
 
 आप inspiration के लिए SpiderSuite Crawler जैसे tools का उपयोग कर सकते हैं। एक basic model कुछ इस तरह दिखाई देगा।
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="डेटा प्रवाह आरेख में भरोसे की सीमाओं के दोनों तरफ़ विज़िटर, फ़ायरवॉल, वेब सर्वर और डेटाबेस"><figcaption></figcaption></figure>
 
 Entities के बारे में थोड़ी-सी व्याख्या:
 
@@ -90,21 +90,21 @@ Entities के बारे में थोड़ी-सी व्याख्
 
 सबसे पहले आपको उस layer को चुनना होगा जिसमें आप threat जोड़ना चाहते हैं।
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Threat Dragon आरेख में चुनी गई प्रक्रिया और हाइलाइट किया गया Add Threat बटन"><figcaption></figcaption></figure>
 
 अब आप threat बना सकते हैं।
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="चुनी गई प्रक्रिया के लिए New Threat फ़ॉर्म"><figcaption></figcaption></figure>
 
 ध्यान रखें कि Actor Threats और Process Threats के बीच अंतर होता है। यदि आप किसी Actor में threat जोड़ते हैं, तो आप केवल "Spoofing" और "Repudiation" चुन पाएंगे। हालांकि हमारे example में हम किसी Process entity में threat जोड़ते हैं, इसलिए threat creation box में हमें यह दिखाई देगा:
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Type मेनू में STRIDE की खतरा श्रेणियाँ"><figcaption></figcaption></figure>
 
 6. पूर्ण
 
 अब आपका finished model कुछ इस तरह दिखाई देना चाहिए। इस प्रकार आप OWASP Threat Dragon के साथ एक simple threat model बनाते हैं।
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="पूरा डेटा प्रवाह आरेख, जिसमें एक वेब सर्वर चिह्नित है"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
