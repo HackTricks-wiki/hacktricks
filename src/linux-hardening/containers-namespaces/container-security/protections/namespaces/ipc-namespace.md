@@ -4,13 +4,13 @@
 
 ## Muhtasari
 
-The IPC namespace hutenganisha **System V IPC objects** na **POSIX message queues**. Hii inajumuisha shared memory segments, semaphores, na message queues ambazo vinginevyo zingeonekana katika processes zisizohusiana kwenye host. Kwa maneno ya kiutendaji, hii huzuia container ku-attach kwa urahisi kwenye IPC objects zinazomilikiwa na workloads nyingine au host.
+The IPC namespace hutenganisha **System V IPC objects** na **POSIX message queues**. Hii inajumuisha shared memory segments, semaphores, na message queues ambazo vinginevyo zingeonekana katika processes zisizohusiana kwenye host. Kwa maneno ya kiutendaji, hii huzuia container ku-attach kwa urahisi kwenye IPC objects zinazomilikiwa na workloads nyingine au host. <sup>[[1]](#references)</sup>
 
 Ikilinganishwa na mount, PID, au user namespaces, IPC namespace hujadiliwa mara chache, lakini hilo halipaswi kuchukuliwa kumaanisha kuwa haina umuhimu. Shared memory na IPC mechanisms zinazohusiana zinaweza kuwa na state yenye manufaa makubwa. Ikiwa host IPC namespace imefichuliwa, workload inaweza kupata mwonekano wa inter-process coordination objects au data ambayo haikukusudiwa kuvuka mipaka ya container.
 
 ## Uendeshaji
 
-Runtime inapounda IPC namespace mpya, process hupata seti yake iliyotengwa ya IPC identifiers. Hii inamaanisha kuwa commands kama `ipcs` huonyesha tu objects zinazopatikana katika namespace hiyo. Ikiwa container badala yake ita-join host IPC namespace, objects hizo huwa sehemu ya global view inayoshirikiwa.
+Runtime inapounda IPC namespace mpya, process hupata seti yake iliyotengwa ya IPC identifiers. Hii inamaanisha kuwa commands kama `ipcs` huonyesha tu objects zinazopatikana katika namespace hiyo. Ikiwa container badala yake ita-join host IPC namespace, objects hizo huwa sehemu ya global view inayoshirikiwa. Objekti za kumbukumbu inayoshirikiwa za POSIX zinapatikana kupitia `tmpfs`, ambayo kwa kawaida hupachikwa kwenye `/dev/shm`. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Hili ni muhimu hasa katika environments ambamo applications au services hutumia shared memory kwa kiwango kikubwa. Hata wakati container haiwezi kufanya breakout moja kwa moja kupitia IPC pekee, namespace inaweza ku-leak information au kuwezesha cross-process interference ambayo husaidia kwa kiasi kikubwa attack ya baadaye.
 
@@ -28,7 +28,7 @@ docker run --rm --ipc=host debian:stable-slim ipcs
 ```
 ## Matumizi ya Runtime
 
-Docker na Podman hutenga IPC kwa default. Kubernetes kwa kawaida huipa Pod IPC namespace yake, inayoshirikiwa na containers zilizo ndani ya Pod hiyo lakini si kwa default na host. Kushiriki host IPC kunawezekana, lakini kunapaswa kuchukuliwa kama kupungua kwa kiasi kikubwa kwa isolation, si kama runtime option ndogo.
+Docker na Podman hutenga IPC kwa default. Kubernetes kwa kawaida huipa Pod IPC namespace yake, inayoshirikiwa na containers zilizo ndani ya Pod hiyo lakini si kwa default na host. Kushiriki host IPC kunawezekana, lakini kunapaswa kuchukuliwa kama kupungua kwa kiasi kikubwa kwa isolation, si kama runtime option ndogo. Katika Kubernetes, uga wa `hostIPC` hudhibiti mpangilio huu. <sup>[[3]](#references)</sup>
 
 ## Makonfigurasi Yasiyo Sahihi
 
@@ -86,5 +86,11 @@ Kinachovutia hapa:
 - Mount ya `/dev/shm` iliyo wazi kwa upana si bug moja kwa moja, lakini katika baadhi ya mazingira huleak filenames, artifacts, na transient secrets.
 
 IPC mara chache hupokea umakini sawa na aina kubwa zaidi za namespace, lakini katika mazingira yanayoitumia sana, kuishiriki na host ni security decision kwa kiwango kikubwa.
+
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
+
+- [1] [Mwongozo wa Linux – `ipc_namespaces(7)`](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
+- [2] [Mwongozo wa Linux – `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)
+- [3] [Rejeleo la API ya Kubernetes – PodSpec `hostIPC`](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
