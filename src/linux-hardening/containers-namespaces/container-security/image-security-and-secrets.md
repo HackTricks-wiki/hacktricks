@@ -4,7 +4,7 @@
 
 ## Registries De Imagens E Confiança
 
-A segurança de containers começa antes de o workload ser iniciado. A imagem determina quais binários, interpretadores, bibliotecas, scripts de inicialização e configurações incorporadas chegam à produção. Se a imagem tiver um backdoor, estiver desatualizada ou for criada com secrets embutidos, o hardening do runtime realizado posteriormente já estará operando sobre um artefato comprometido.
+A segurança de containers começa antes de o workload ser iniciado. A imagem determina quais binários, interpretadores, bibliotecas, scripts de inicialização e configurações incorporadas chegam à produção. Se a imagem tiver um backdoor, estiver desatualizada ou for criada com secrets embutidos, o hardening do runtime realizado posteriormente já estará operando sobre um artefato comprometido. <sup>[[1]](#references)</sup>
 
 É por isso que a procedência da imagem, a verificação de vulnerabilidades, a verificação de assinaturas e o tratamento de secrets fazem parte da mesma conversa que namespaces e seccomp. Eles protegem uma fase diferente do ciclo de vida, mas as falhas nessa etapa frequentemente definem a attack surface que o runtime posteriormente terá de conter.
 
@@ -12,7 +12,7 @@ A segurança de containers começa antes de o workload ser iniciado. A imagem de
 
 As imagens podem vir de registries públicos, como o Docker Hub, ou de registries privados operados por uma organização. A questão de segurança não é simplesmente onde a imagem está armazenada, mas se a equipe consegue estabelecer sua procedência e integridade. Fazer pull de imagens sem assinatura ou com rastreamento inadequado a partir de fontes públicas aumenta o risco de conteúdo malicioso ou adulterado entrar na produção. Mesmo os registries hospedados internamente precisam de propriedade, revisão e uma política de confiança claramente definidos.
 
-O Docker Content Trust historicamente usava conceitos do Notary e do TUF para exigir imagens assinadas. O ecossistema exato evoluiu, mas a lição permanente continua útil: a identidade e a integridade da imagem devem ser verificáveis, em vez de presumidas.
+O Docker Content Trust historicamente usava conceitos do Notary e do TUF para exigir imagens assinadas. O ecossistema exato evoluiu, mas a lição permanente continua útil: a identidade e a integridade da imagem devem ser verificáveis, em vez de presumidas. <sup>[[2]](#references)</sup>
 
 Exemplo histórico de fluxo de trabalho do Docker Content Trust:
 ```bash
@@ -24,7 +24,7 @@ O objetivo do exemplo não é afirmar que toda equipe ainda deve usar as mesmas 
 
 ## Scanning de Vulnerabilidades
 
-O scanning de images ajuda a responder a duas perguntas diferentes. Primeiro, a image contém packages ou libraries vulneráveis conhecidos? Segundo, a image inclui software desnecessário que amplia a superfície de ataque? Uma image repleta de debugging tools, shells, interpreters e packages obsoletos é mais fácil de explorar e mais difícil de analisar.
+O scanning de images ajuda a responder a duas perguntas diferentes. Primeiro, a image contém packages ou libraries vulneráveis conhecidos? Segundo, a image inclui software desnecessário que amplia a superfície de ataque? Uma image repleta de debugging tools, shells, interpreters e packages obsoletos é mais fácil de explorar e mais difícil de analisar. <sup>[[3]](#references)</sup>
 
 Exemplos de scanners usados com frequência incluem:
 ```bash
@@ -37,7 +37,7 @@ Os resultados dessas ferramentas devem ser interpretados com cuidado. Uma vulner
 
 ## Secrets em Tempo de Build
 
-Um dos erros mais antigos em pipelines de build de containers é incorporar secrets diretamente na imagem ou passá-los por meio de variáveis de ambiente que posteriormente ficam visíveis através de `docker inspect`, logs de build ou camadas recuperadas. Os secrets de build devem ser montados de forma efêmera durante o build, em vez de serem copiados para o filesystem da imagem.
+Um dos erros mais antigos em pipelines de build de containers é incorporar secrets diretamente na imagem ou passá-los por meio de variáveis de ambiente que posteriormente ficam visíveis através de `docker inspect`, logs de build ou camadas recuperadas. Os secrets de build devem ser montados de forma efêmera durante o build, em vez de serem copiados para o filesystem da imagem. <sup>[[4]](#references)</sup>
 
 O BuildKit aprimorou esse modelo ao permitir o gerenciamento dedicado de secrets em tempo de build. Em vez de gravar um secret em uma camada, a etapa de build pode consumi-lo temporariamente:
 ```bash
@@ -48,20 +48,20 @@ Isso é importante porque as camadas da imagem são artefatos duráveis. Quando 
 
 ## Secrets em Runtime
 
-Os secrets necessários para um workload em execução também devem evitar padrões ad hoc, como variáveis de ambiente simples, sempre que possível. Volumes, integrações dedicadas de secret-management, Docker secrets e Kubernetes Secrets são mecanismos comuns. Nenhum deles elimina todos os riscos, especialmente se o atacante já tiver code execution no workload, mas eles ainda são preferíveis a armazenar credenciais permanentemente na imagem ou expô-las casualmente por meio de ferramentas de inspeção.
+Os secrets necessários para um workload em execução também devem evitar padrões ad hoc, como variáveis de ambiente simples, sempre que possível. Volumes, integrações dedicadas de secret-management, Docker secrets e Kubernetes Secrets são mecanismos comuns. Nenhum deles elimina todos os riscos, especialmente se o atacante já tiver code execution no workload, mas eles ainda são preferíveis a armazenar credenciais permanentemente na imagem ou expô-las casualmente por meio de ferramentas de inspeção. <sup>[[5]](#references)</sup>
 
 Uma declaração simples de secret no estilo Docker Compose é semelhante a:
 ```yaml
 version: "3.7"
 services:
-my_service:
-image: centos:7
-entrypoint: "cat /run/secrets/my_secret"
+  my_service:
+    image: centos:7
+    entrypoint: "cat /run/secrets/my_secret"
+    secrets:
+      - my_secret
 secrets:
-- my_secret
-secrets:
-my_secret:
-file: ./my_secret_file.txt
+  my_secret:
+    file: ./my_secret_file.txt
 ```
 No Kubernetes, objetos Secret, volumes projetados, tokens de service account e identidades de workload cloud criam um modelo mais amplo e poderoso, mas também criam mais oportunidades de exposição acidental por meio de mounts do host, RBAC abrangente ou um design fraco de Pod.
 
@@ -118,5 +118,13 @@ O que é interessante aqui:
 | Podman / Buildah | Suporta builds nativos de OCI e workflows com suporte a secrets | Workflows de build robustos estão disponíveis, mas os operadores ainda precisam escolhê-los intencionalmente | incorporar secrets em Containerfiles, contexts de build amplos, bind mounts permissivos durante os builds |
 | Kubernetes | Objetos Secret nativos e volumes projetados | A entrega de secrets em runtime é um recurso de primeira classe, mas a exposição depende de RBAC, design do pod e mounts do host | mounts de Secret excessivamente amplos, uso indevido de tokens de service account, acesso a volumes gerenciados pelo kubelet via `hostPath` |
 | Registries | A integridade é opcional, a menos que seja imposta | Registries públicos e privados dependem igualmente de políticas, signing e decisões de admission | fazer pull livremente de images sem assinatura, admission control fraco, gerenciamento inadequado de chaves |
+
+## <span class="translation-source-anchor" id="references"></span>Referências
+
+- [1] [Especificação do formato de imagens OCI](https://github.com/opencontainers/image-spec/blob/main/spec.md)
+- [2] [Documentação do Docker – Confiança no conteúdo do Docker](https://docs.docker.com/engine/security/trust/)
+- [3] [Documentação do Docker – Docker Scout](https://docs.docker.com/scout/)
+- [4] [Documentação do Docker – Segredos de build](https://docs.docker.com/build/building/secrets/)
+- [5] [Documentação do Kubernetes – Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 {{#include ../../../banners/hacktricks-training.md}}
