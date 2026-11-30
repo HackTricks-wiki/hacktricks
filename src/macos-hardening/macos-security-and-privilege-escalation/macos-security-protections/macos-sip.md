@@ -31,7 +31,7 @@ ls -lOd /usr/libexec/cups
 drwxr-xr-x  11 root  wheel  sunlnk 352 May 13 00:29 /usr/libexec/cups
 ```
 
-Trong trường hợp này, flag **`sunlnk`** có nghĩa là không thể xóa chính thư mục `/usr/libexec/cups`, dù có thể tạo, sửa đổi hoặc xóa các tệp bên trong.
+Trong trường hợp này, flag **`sunlnk`** có nghĩa là **không thể xóa** chính thư mục `/usr/libexec/cups`, dù có thể tạo, sửa đổi hoặc xóa các tệp bên trong.
 
 Mặt khác:
 
