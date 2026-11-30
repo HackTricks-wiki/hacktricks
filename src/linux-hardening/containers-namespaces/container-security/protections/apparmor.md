@@ -119,7 +119,7 @@ Wenn du ein Profil lesen kannst, solltest du dich nicht auf einfache `deny`-Zeil
 - `flags=(complain)`, `flags=(unconfined)` oder neuere `flags=(prompt)`: Diese Flags sollten beeinflussen, wie viel Vertrauen du dem Profil entgegenbringst. `complain` protokolliert Verstöße, anstatt sie durchzusetzen, `unconfined` hebt die Begrenzung auf und `prompt` hängt von einem Userspace-Entscheidungspfad statt von einer ausschließlich vom Kernel durchgesetzten Ablehnung ab.
 - `userns` oder `userns create,`: Neuere AppArmor-Policies können die Erstellung von User-Namespaces vermitteln. Wenn ein Container-Profil dies ausdrücklich erlaubt, bleiben verschachtelte User-Namespaces möglich, selbst wenn die Plattform AppArmor als Teil ihrer Härtungsstrategie einsetzt.
 
-Nützlicher `grep`-Befehl auf Host-Seite:
+Nützlicher grep-Befehl auf Host-Seite:
 
 ```bash
 grep -REn '(^|[[:space:]])(ux|Ux|px|Px|cx|Cx|pix|Pix|cix|Cix|pux|PUx|cux|CUx|change_profile|userns)\b|flags=\(.*(complain|unconfined|prompt).*\)' /etc/apparmor.d 2>/dev/null
@@ -196,7 +196,7 @@ Der genaue Pfad hängt vom Mountpoint ab, aber das Ergebnis ist dasselbe: AppArm
 
 ### Vollständiges Beispiel: pfadbasierter Bind-Mount-Bypass
 
-Da AppArmor pfadbasiert ist, wird derselbe Inhalt des Host-procfs nicht automatisch geschützt, wenn er über einen anderen Pfad erreichbar ist:
+Da AppArmor pfadbasiert ist, schützt eine Regel für `/proc/**` denselben Inhalt des Host-procfs nicht automatisch, wenn er über einen anderen Pfad erreichbar ist:
 
 ```bash
 mount | grep '/host/proc'
