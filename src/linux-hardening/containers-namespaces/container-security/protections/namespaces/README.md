@@ -2,19 +2,19 @@
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-Namespaces is die kernelfunksie wat ’n container soos "sy eie masjien" laat voel, al is dit in werklikheid net ’n host-prosesboom. Hulle skep nie ’n nuwe kernel nie en virtualiseer nie alles nie, maar stel die kernel wel in staat om verskillende aansigte van geselekteerde hulpbronne aan verskillende groepe prosesse voor te lê. Dit is die kern van die container-illusie: die workload sien ’n filesystem, prosestabel, netwerkstack, hostname, IPC-hulpbronne en user/group-identiteitsmodel wat plaaslik lyk, al word die onderliggende stelsel gedeel.
+Namespaces is die kernelfunksie wat ’n container soos "sy eie masjien" laat voel, al is dit in werklikheid net ’n host-prosesboom. Hulle skep nie ’n nuwe kernel nie en virtualiseer nie alles nie, maar stel die kernel wel in staat om verskillende aansigte van geselekteerde hulpbronne aan verskillende groepe prosesse voor te lê. Dit is die kern van die container-illusie: die workload sien ’n filesystem, prosestabel, netwerkstack, hostname, IPC-hulpbronne en user/group-identiteitsmodel wat plaaslik lyk, al word die onderliggende stelsel gedeel. <sup>[[1]](#references)</sup>
 
 Dit is waarom namespaces die eerste konsep is waarmee die meeste mense kennis maak wanneer hulle leer hoe containers werk. Terselfdertyd is dit een van die konsepte wat die meeste verkeerd verstaan word, omdat lesers dikwels aanvaar dat "het namespaces" beteken "is veilig geïsoleer". In werklikheid isoleer ’n namespace slegs die spesifieke klas hulpbronne waarvoor dit ontwerp is. ’n Proses kan ’n private PID namespace hê en steeds gevaarlik wees omdat dit ’n skryfbare host bind mount het. Dit kan ’n private network namespace hê en steeds gevaarlik wees omdat dit `CAP_SYS_ADMIN` behou en sonder seccomp loop. Namespaces is fundamenteel, maar hulle is slegs een laag in die finale grens.
 
 ## Namespace Types
 
-Linux-containers maak gewoonlik terselfdertyd op verskeie namespace-types staat. Die **mount namespace** gee die proses ’n afsonderlike mount-tabel en gevolglik ’n beheerde filesystem-aansig. Die **PID namespace** verander prosessigbaarheid en -nommering sodat die workload sy eie prosesboom sien. Die **network namespace** isoleer interfaces, roetes, sockets en firewall-status. Die **IPC namespace** isoleer SysV IPC en POSIX message queues. Die **UTS namespace** isoleer hostname en NIS-domainnaam. Die **user namespace** karteer user- en group-ID’s oor sodat root binne die container nie noodwendig root op die host beteken nie. Die **cgroup namespace** virtualiseer die sigbare cgroup-hiërargie, en die **time namespace** virtualiseer geselekteerde clocks in nuwer kernels.
+Linux-containers maak gewoonlik terselfdertyd op verskeie namespace-types staat. Die **mount namespace** gee die proses ’n afsonderlike mount-tabel en gevolglik ’n beheerde filesystem-aansig. Die **PID namespace** verander prosessigbaarheid en -nommering sodat die workload sy eie prosesboom sien. Die **network namespace** isoleer interfaces, roetes, sockets en firewall-status. Die **IPC namespace** isoleer SysV IPC en POSIX message queues. Die **UTS namespace** isoleer hostname en NIS-domainnaam. Die **user namespace** karteer user- en group-ID’s oor sodat root binne die container nie noodwendig root op die host beteken nie. Die **cgroup namespace** virtualiseer die sigbare cgroup-hiërargie, en die **time namespace** virtualiseer geselekteerde clocks in nuwer kernels. <sup>[[1]](#references)</sup> <sup>[[2]](#references)</sup>
 
 Elkeen van hierdie namespaces los ’n ander probleem op. Daarom kom praktiese container security analysis dikwels daarop neer om te kontroleer **watter namespaces geïsoleer is** en **watter doelbewus met die host gedeel word**.
 
 ## Host Namespace Sharing
 
-Baie container-breakouts begin nie met ’n kernel vulnerability nie. Hulle begin wanneer ’n operator die isolasiemodel doelbewus verswak. Die voorbeelde `--pid=host`, `--network=host` en `--userns=host` is **Docker/Podman-style CLI flags** wat hier as konkrete voorbeelde van host namespace sharing gebruik word. Ander runtimes stel dieselfde idee op verskillende maniere uit. In Kubernetes verskyn die ekwivalente gewoonlik as Pod-settings soos `hostPID: true`, `hostNetwork: true` of `hostIPC: true`. In laer-vlak runtime stacks soos containerd of CRI-O word dieselfde gedrag dikwels bereik deur die gegenereerde OCI runtime-konfigurasie, eerder as deur ’n gebruikersgerigte flag met dieselfde naam. In al hierdie gevalle is die resultaat soortgelyk: die workload ontvang nie meer die verstek-geïsoleerde namespace-aansig nie.
+Baie container-breakouts begin nie met ’n kernel vulnerability nie. Hulle begin wanneer ’n operator die isolasiemodel doelbewus verswak. Die voorbeelde `--pid=host`, `--network=host` en `--userns=host` is **Docker/Podman-style CLI flags** wat hier as konkrete voorbeelde van host namespace sharing gebruik word. Ander runtimes stel dieselfde idee op verskillende maniere uit. In Kubernetes verskyn die ekwivalente gewoonlik as Pod-settings soos `hostPID: true`, `hostNetwork: true` of `hostIPC: true`. In laer-vlak runtime stacks soos containerd of CRI-O word dieselfde gedrag dikwels bereik deur die gegenereerde OCI runtime-konfigurasie, eerder as deur ’n gebruikersgerigte flag met dieselfde naam. In al hierdie gevalle is die resultaat soortgelyk: die workload ontvang nie meer die verstek-geïsoleerde namespace-aansig nie. <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup>
 
 Daarom moet namespace-reviews nooit by "die proses is in ’n namespace" ophou nie. Die belangrike vraag is of die namespace privaat tot die container is, met sibling-containers gedeel word, of direk by die host aansluit. In Kubernetes verskyn dieselfde idee met flags soos `hostPID`, `hostNetwork` en `hostIPC`. Die name verander tussen platforms, maar die risk pattern is dieselfde: ’n gedeelde host namespace maak die container se oorblywende privileges en bereikbare host-state baie meer betekenisvol.
 
@@ -109,7 +109,7 @@ Hou twee idees in gedagte terwyl jy dit lees. Eerstens isoleer elke naamruimte s
 
 ## Looptydverstekwaardes
 
-| Runtime / platform | Verstekposisie van naamruimtes | Algemene handmatige verswakking |
+| Looptydomgewing / platform | Verstekposisie van naamruimtes | Algemene handmatige verswakking |
 | --- | --- | --- |
 | Docker Engine | Nuwe mount-, PID-, network-, IPC- en UTS-naamruimtes by verstek; user namespaces is beskikbaar, maar nie by verstek in standaard rootful-opstellings geaktiveer nie | `--pid=host`, `--network=host`, `--ipc=host`, `--uts=host`, `--userns=host`, `--cgroupns=host`, `--privileged` |
 | Podman | Nuwe naamruimtes by verstek; rootless Podman gebruik outomaties ’n user namespace; verstekwaardes vir cgroup-naamruimtes hang van die cgroup-weergawe af | `--pid=host`, `--network=host`, `--ipc=host`, `--uts=host`, `--userns=host`, `--cgroupns=host`, `--privileged` |
@@ -117,5 +117,11 @@ Hou twee idees in gedagte terwyl jy dit lees. Eerstens isoleer elke naamruimte s
 | containerd / CRI-O onder Kubernetes | Volg gewoonlik Kubernetes Pod-verstekwaardes | dieselfde as die Kubernetes-ry; direkte CRI/OCI-spesifikasies kan ook joins van host-naamruimtes versoek |
 
 Die hoofreël vir portability is eenvoudig: die **konsep** van host-naamruimte-sharing is algemeen oor runtimes heen, maar die **sintaksis** is runtime-spesifiek.
+
+## <span class="translation-source-anchor" id="references"></span>Verwysings
+
+- [1] [Linux-handleiding – namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html)
+- [2] [OCI – Linux-houernaamruimtes](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
+- [3] [Kubernetes API-verwysing – gasheernaamruimtes in PodSpec](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
