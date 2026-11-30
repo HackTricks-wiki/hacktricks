@@ -524,6 +524,7 @@
 - [Upimaji wa Kupenya wa iOS](mobile-pentesting/ios-pentesting/README.md)
   - [Udungaji wa Ingizo la Mbali wa Air Keyboard](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [Viendelezi vya Programu za iOS](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [iOS App Intents na Shortcuts](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [Misingi ya iOS](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [Shughuli za Msingi za Upimaji wa iOS](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [Usanidi wa Burp Suite kwa iOS](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
