@@ -15,7 +15,7 @@ Podczas uzyskiwania dostępu do pliku system sprawdza deskryptor zabezpieczeń o
 
 Jeśli katalog nadrzędny przyznaje Full Control, ale plik podrzędny odmawia odczytu, osobno sprawdź efektywną DACL, właściciela i dziedziczenie **pliku podrzędnego**. Zmiana DACL tego pliku wymaga uprawnienia `WRITE_DAC` do pliku lub odpowiedniego uprawnienia właściciela; [Microsoft definiuje `WRITE_DAC`](https://learn.microsoft.com/en-us/windows/win32/secauthz/standard-access-rights) i [opisuje niejawne uprawnienia właściciela](https://learn.microsoft.com/en-us/windows/win32/secauthz/owner-of-a-new-object). Same uprawnienia do katalogu nadrzędnego nie oznaczają, że można odczytać plik podrzędny ani zmienić jego DACL.
 
-### **Key Components**
+### <span class="translation-source-anchor" id="key-components"></span>**Kluczowe elementy**
 
 - **DACL:** Zawiera ACE przyznające lub odmawiające użytkownikom i grupom uprawnień dostępu do obiektu. To zasadniczo główna ACL określająca prawa dostępu.
 - **SACL:** Służy do audytowania dostępu do obiektów; zawarte w niej ACE określają, jakie rodzaje dostępu mają być rejestrowane w Security Event Log. Może to być niezwykle przydatne przy wykrywaniu nieautoryzowanych prób dostępu lub rozwiązywaniu problemów z dostępem.<sup>[[1]](#references)</sup>
