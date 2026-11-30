@@ -112,7 +112,7 @@ BOLT 12 offers 可以在不发布稳定的链上地址的情况下重复使用�
 隐私与 audit 可以共存：
 
 - 在公共 protocol 之外加密保存 labels、invoices、authorization、cost basis 和 ownership mapping。
-- 当 protocol 提供 view/audit key 时，将其与 spending key 分离；先在 sample wallet 上测试其确切披露范围。
+- 如果协议提供 **查看或审计密钥**，请将其与支出密钥分开，并先用示例钱包测试它具体会披露哪些信息。
 - 向 auditor 提供范围最小的 proof，而不是 seed 或不受限制的 spending credential。
 - 在 transaction time 记录 software version、protocol/pool、transaction ID 或 proof、counterparty purpose 和 exchange-rate source。
 - 设定 retention 和 deletion 策略，不要累积永久性的未加密 identity graph。
