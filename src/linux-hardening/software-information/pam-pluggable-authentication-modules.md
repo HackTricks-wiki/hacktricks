@@ -39,7 +39,7 @@ Các realm, hay nhóm quản lý này, gồm **auth**, **account**, **password**
 
 Các control quy định phản hồi của module khi thành công hoặc thất bại, ảnh hưởng đến toàn bộ quy trình xác thực. Các control gồm:<sup>[[1]](#references)</sup>
 
-- **Required**: Module `required` thất bại sẽ dẫn đến thất bại cuối cùng, nhưng chỉ sau khi kiểm tra tất cả module tiếp theo.
+- **Required**: Module required thất bại sẽ dẫn đến thất bại cuối cùng, nhưng chỉ sau khi kiểm tra tất cả module tiếp theo.
 - **Requisite**: Quy trình chấm dứt ngay khi xảy ra lỗi.
 - **Sufficient**: Nếu không có module `required` nào trước đó thất bại, khi thành công thì trả về ngay và bỏ qua các module còn lại trong cùng nhóm quản lý.
 - **Optional**: Chỉ gây thất bại nếu đây là module duy nhất trong stack.
