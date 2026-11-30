@@ -156,7 +156,7 @@ find /sys -maxdepth 3 -writable 2>/dev/null | head                # Writable sys
 
 ## Mặc định của runtime
 
-| Runtime / platform | Trạng thái mặc định | Hành vi mặc định | Cách nới lỏng phổ biến bằng cấu hình thủ công |
+| Môi trường thực thi / nền tảng | Trạng thái mặc định | Hành vi mặc định | Cách nới lỏng phổ biến bằng cấu hình thủ công |
 | --- | --- | --- | --- |
 | Docker Engine | Được bật theo mặc định | Docker xác định danh sách đường dẫn chỉ đọc mặc định cho các mục proc nhạy cảm | để lộ các mount proc/sys của host, `--privileged` |
 | Podman | Được bật theo mặc định | Podman áp dụng các đường dẫn chỉ đọc mặc định trừ khi được nới lỏng rõ ràng | `--security-opt unmask=ALL`, mount rộng từ host, `--privileged` |
