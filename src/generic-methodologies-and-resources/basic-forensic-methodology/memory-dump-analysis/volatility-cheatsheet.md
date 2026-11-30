@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-Les commandes exécutées dans `cmd.exe` sont gérées par **`conhost.exe`** (ou **`csrss.exe`** sur les systèmes antérieurs à Windows 7). Cela signifie que si **`cmd.exe`** est terminé par un attaquant avant l'obtention d'un memory dump, il est toujours possible de récupérer l'historique des commandes de la session depuis la mémoire de **`conhost.exe`**. Pour ce faire, si une activité inhabituelle est détectée dans les modules de la console, la mémoire du processus **`conhost.exe`** associé doit être dumpée. Ensuite, en recherchant des **strings** dans ce dump, les lignes de commande utilisées pendant la session peuvent potentiellement être extraites.
+Les commandes exécutées dans `cmd.exe` sont gérées par **`conhost.exe`** (ou `csrss.exe` sur les systèmes antérieurs à Windows 7). Cela signifie que si **`cmd.exe`** est terminé par un attaquant avant l'obtention d'un memory dump, il est toujours possible de récupérer l'historique des commandes de la session depuis la mémoire de **`conhost.exe`**. Pour ce faire, si une activité inhabituelle est détectée dans les modules de la console, la mémoire du processus **`conhost.exe`** associé doit être dumpée. Ensuite, en recherchant des **strings** dans ce dump, les lignes de commande utilisées pendant la session peuvent potentiellement être extraites.
 
 ### Environnement
 
@@ -627,7 +627,7 @@ Si vous souhaitez utiliser des plugins externes, assurez-vous que les dossiers a
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 Téléchargez-le depuis [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns).
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### Mutex
 
