@@ -4,7 +4,7 @@
 
 ## Rozszerzenia systemowe / Endpoint Security Framework
 
-W przeciwieństwie do **Kernel Extensions**, **System Extensions działają w przestrzeni użytkownika**, a nie w przestrzeni kernela, zmniejszając ryzyko awarii systemu spowodowanej nieprawidłowym działaniem rozszerzenia.
+W przeciwieństwie do Kernel Extensions, **System Extensions działają w przestrzeni użytkownika**, a nie w przestrzeni kernela, zmniejszając ryzyko awarii systemu spowodowanej nieprawidłowym działaniem rozszerzenia.
 
 <figure><img src="../../../images/image (606).png" alt="https://knight.sc/images/system-extension-internals-1.png"><figcaption></figcaption></figure>
 
