@@ -4,13 +4,13 @@
 
 ## Panoramica
 
-Il user namespace modifica il significato degli user ID e group ID consentendo al kernel di mappare gli ID visibili all'interno del namespace su ID differenti all'esterno. Questa è una delle più importanti protezioni moderne dei container perché affronta direttamente il principale problema storico dei container classici: **root all'interno del container era fin troppo vicino a root sull'host**.
+Il user namespace modifica il significato degli user ID e group ID consentendo al kernel di mappare gli ID visibili all'interno del namespace su ID differenti all'esterno. Questa è una delle più importanti protezioni moderne dei container perché affronta direttamente il principale problema storico dei container classici: **root all'interno del container era fin troppo vicino a root sull'host**. <sup>[[1]](#references)</sup>
 
 Con i user namespace, un processo può essere eseguito come UID 0 all'interno del container e corrispondere comunque a un intervallo di UID non privilegiati sull'host. Questo significa che il processo può comportarsi come root per molte attività all'interno del container, pur avendo molta meno capacità d'azione dal punto di vista dell'host. Questo non risolve tutti i problemi di sicurezza dei container, ma modifica significativamente le conseguenze di una compromissione del container.
 
 ## Funzionamento
 
-Un user namespace dispone di file di mapping come `/proc/self/uid_map` e `/proc/self/gid_map`, che descrivono come gli ID del namespace vengono tradotti negli ID del parent. Se root all'interno del namespace viene mappato su un UID non privilegiato dell'host, le operazioni che richiederebbero il vero root dell'host semplicemente non hanno lo stesso impatto. Per questo i user namespace sono fondamentali per i **rootless containers** e rappresentano una delle principali differenze tra i vecchi default dei container rootful e i design moderni basati sul least privilege.
+Un user namespace dispone di file di mapping come `/proc/self/uid_map` e `/proc/self/gid_map`, che descrivono come gli ID del namespace vengono tradotti negli ID del parent. Se root all'interno del namespace viene mappato su un UID non privilegiato dell'host, le operazioni che richiederebbero il vero root dell'host semplicemente non hanno lo stesso impatto. Per questo i user namespace sono fondamentali per i **rootless containers** e rappresentano una delle principali differenze tra i vecchi default dei container rootful e i design moderni basati sul least privilege. <sup>[[1]](#references)</sup>
 
 Il punto è sottile ma cruciale: root all'interno del container non viene eliminato, viene **tradotto**. Il processo continua a trovarsi localmente in un ambiente simile a quello di root, ma l'host non dovrebbe considerarlo come root completo.
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## Utilizzo durante l'esecuzione
 
-Rootless Podman è uno degli esempi più chiari di user namespaces trattati come un meccanismo di sicurezza di prima classe. Anche Rootless Docker dipende da essi. Il supporto di Docker per `userns-remap` migliora ulteriormente la sicurezza nelle implementazioni con daemon rootful, sebbene storicamente molte implementazioni lo abbiano lasciato disabilitato per motivi di compatibilità. Il supporto di Kubernetes per gli user namespaces è migliorato, ma l'adozione e le impostazioni predefinite variano in base al runtime, alla distro e ai criteri del cluster. Anche i sistemi Incus/LXC fanno ampio affidamento sullo shifting di UID/GID e sui concetti di idmapping.
+Rootless Podman è uno degli esempi più chiari di user namespaces trattati come un meccanismo di sicurezza di prima classe. Anche Rootless Docker dipende da essi. Il supporto di Docker per `userns-remap` migliora ulteriormente la sicurezza nelle implementazioni con daemon rootful, sebbene storicamente molte implementazioni lo abbiano lasciato disabilitato per motivi di compatibilità. Il supporto di Kubernetes per gli user namespaces è migliorato, ma l'adozione e le impostazioni predefinite variano in base al runtime, alla distro e ai criteri del cluster. Anche i sistemi Incus/LXC fanno ampio affidamento sullo shifting di UID/GID e sui concetti di idmapping. Nei cluster Kubernetes compatibili, un Pod può usare un namespace utente impostando `hostUsers: false`. <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 La tendenza generale è chiara: gli ambienti che usano seriamente gli user namespaces forniscono solitamente una risposta migliore alla domanda "che cosa significa realmente container root?" rispetto agli ambienti che non li usano.
 
@@ -65,7 +65,7 @@ I user namespace devono inoltre essere considerati insieme al resto del modello.
 
 Se il container è rootful senza separazione tramite user namespace, un bind mount scrivibile dell'host diventa molto più pericoloso, perché il processo potrebbe scrivere effettivamente come root dell'host. Anche le capability pericolose diventano più significative. L'attaccante non deve più contrastare con la stessa intensità il confine di traduzione, perché tale confine esiste a malapena.
 
-La presenza o l'assenza dei user namespace dovrebbe essere verificata nelle prime fasi della valutazione di un percorso di container breakout. Non fornisce una risposta a ogni domanda, ma mostra immediatamente se il `"root in container"` ha una rilevanza diretta sull'host.
+La presenza o l'assenza dei user namespace dovrebbe essere verificata nelle prime fasi della valutazione di un percorso di container breakout. Non fornisce una risposta a ogni domanda, ma mostra immediatamente se il "root in container" ha una rilevanza diretta sull'host.
 
 Il pattern di abuso più pratico consiste nel confermare la mappatura e verificare immediatamente se il contenuto montato dall'host è scrivibile con privilegi rilevanti per l'host:
 ```bash
@@ -114,5 +114,12 @@ Cosa è interessante qui:
 - I file di mapping sono più utili del solo comando `id`, perché `id` mostra soltanto l'identità locale al namespace.
 
 Se il workload viene eseguito come UID 0 e la mappatura mostra che ciò corrisponde strettamente alla root dell'host, dovresti interpretare in modo molto più rigoroso il resto dei privilegi del container.
+
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
+
+- [1] [Manuale Linux – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – Isolare i container con i namespace utente](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – Namespace utente](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – Sicurezza e container senza privilegi](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
