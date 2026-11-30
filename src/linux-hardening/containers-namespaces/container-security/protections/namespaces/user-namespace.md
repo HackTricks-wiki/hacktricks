@@ -4,13 +4,13 @@
 
 ## Επισκόπηση
 
-Ο χώρος ονομάτων χρήστη αλλάζει τη σημασία των user και group IDs, επιτρέποντας στον kernel να αντιστοιχίζει τα IDs που εμφανίζονται μέσα στον χώρο ονομάτων σε διαφορετικά IDs εκτός αυτού. Αυτή είναι μία από τις σημαντικότερες σύγχρονες προστασίες των containers, επειδή αντιμετωπίζει άμεσα το μεγαλύτερο ιστορικό πρόβλημα των κλασικών containers: **το root μέσα στο container βρισκόταν παλαιότερα επικίνδυνα κοντά στο root του host**.
+Ο χώρος ονομάτων χρήστη αλλάζει τη σημασία των user και group IDs, επιτρέποντας στον kernel να αντιστοιχίζει τα IDs που εμφανίζονται μέσα στον χώρο ονομάτων σε διαφορετικά IDs εκτός αυτού. Αυτή είναι μία από τις σημαντικότερες σύγχρονες προστασίες των containers, επειδή αντιμετωπίζει άμεσα το μεγαλύτερο ιστορικό πρόβλημα των κλασικών containers: **το root μέσα στο container βρισκόταν παλαιότερα επικίνδυνα κοντά στο root του host**. <sup>[[1]](#references)</sup>
 
 Με τους user namespaces, μια διεργασία μπορεί να εκτελείται ως UID 0 μέσα στο container και παράλληλα να αντιστοιχεί σε ένα εύρος μη προνομιούχων UID στον host. Αυτό σημαίνει ότι η διεργασία μπορεί να συμπεριφέρεται σαν root για πολλές εργασίες μέσα στο container, ενώ από την οπτική γωνία του host έχει πολύ λιγότερες δυνατότητες. Αυτό δεν επιλύει κάθε πρόβλημα ασφάλειας των containers, αλλά αλλάζει σημαντικά τις συνέπειες ενός compromise του container.
 
 ## Λειτουργία
 
-Ένας user namespace διαθέτει αρχεία mapping, όπως τα `/proc/self/uid_map` και `/proc/self/gid_map`, τα οποία περιγράφουν πώς τα IDs του namespace μεταφράζονται σε IDs του parent. Αν το root μέσα στον namespace αντιστοιχίζεται σε ένα μη προνομιούχο UID του host, τότε οι λειτουργίες που θα απαιτούσαν πραγματικό root στον host απλώς δεν έχουν την ίδια ισχύ. Για αυτό οι user namespaces είναι κεντρικοί στα **rootless containers** και αποτελούν μία από τις σημαντικότερες διαφορές μεταξύ των παλαιότερων rootful προεπιλεγμένων ρυθμίσεων containers και των πιο σύγχρονων σχεδιασμών least-privilege.
+Ένας user namespace διαθέτει αρχεία mapping, όπως τα `/proc/self/uid_map` και `/proc/self/gid_map`, τα οποία περιγράφουν πώς τα IDs του namespace μεταφράζονται σε IDs του parent. Αν το root μέσα στον namespace αντιστοιχίζεται σε ένα μη προνομιούχο UID του host, τότε οι λειτουργίες που θα απαιτούσαν πραγματικό root στον host απλώς δεν έχουν την ίδια ισχύ. Για αυτό οι user namespaces είναι κεντρικοί στα **rootless containers** και αποτελούν μία από τις σημαντικότερες διαφορές μεταξύ των παλαιότερων rootful προεπιλεγμένων ρυθμίσεων containers και των πιο σύγχρονων σχεδιασμών least-privilege. <sup>[[1]](#references)</sup>
 
 Το σημείο είναι λεπτό αλλά κρίσιμο: το root μέσα στο container δεν καταργείται, αλλά **μεταφράζεται**. Η διεργασία εξακολουθεί να βιώνει τοπικά ένα περιβάλλον παρόμοιο με root, όμως ο host δεν θα πρέπει να την αντιμετωπίζει ως πλήρες root.
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## Χρήση κατά το Runtime
 
-Το Rootless Podman είναι ένα από τα πιο σαφή παραδείγματα αντιμετώπισης των user namespaces ως μηχανισμού ασφάλειας πρώτης τάξης. Το Rootless Docker εξαρτάται επίσης από αυτά. Η υποστήριξη userns-remap του Docker βελτιώνει την ασφάλεια και σε deployments με rootful daemon, παρότι ιστορικά πολλά deployments την άφηναν απενεργοποιημένη για λόγους συμβατότητας. Η υποστήριξη των Kubernetes για user namespaces έχει βελτιωθεί, όμως η υιοθέτηση και οι προεπιλογές διαφέρουν ανάλογα με το runtime, το distro και την policy του cluster. Τα συστήματα Incus/LXC βασίζονται επίσης σε μεγάλο βαθμό σε ιδέες μετατόπισης UID/GID και idmapping.
+Το Rootless Podman είναι ένα από τα πιο σαφή παραδείγματα αντιμετώπισης των user namespaces ως μηχανισμού ασφάλειας πρώτης τάξης. Το Rootless Docker εξαρτάται επίσης από αυτά. Η υποστήριξη `userns-remap` του Docker βελτιώνει την ασφάλεια και σε deployments με rootful daemon, παρότι ιστορικά πολλά deployments την άφηναν απενεργοποιημένη για λόγους συμβατότητας. Η υποστήριξη των Kubernetes για user namespaces έχει βελτιωθεί, όμως η υιοθέτηση και οι προεπιλογές διαφέρουν ανάλογα με το runtime, το distro και την policy του cluster. Τα συστήματα Incus/LXC βασίζονται επίσης σε μεγάλο βαθμό σε ιδέες μετατόπισης UID/GID και idmapping. Σε συμβατά cluster του Kubernetes, ένα Pod μπορεί να χρησιμοποιήσει χώρο ονομάτων χρηστών με τη ρύθμιση `hostUsers: false`. <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 Η γενική τάση είναι σαφής: τα environments που χρησιμοποιούν σοβαρά τα user namespaces συνήθως δίνουν καλύτερη απάντηση στο ερώτημα «τι σημαίνει πραγματικά το container root;» από ό,τι τα environments που δεν τα χρησιμοποιούν.
 
@@ -114,5 +114,12 @@ cat /proc/self/setgroups 2>/dev/null   # GID-mapping restrictions for unprivileg
 - Τα αρχεία αντιστοίχισης είναι πιο χρήσιμα από το `id` από μόνο του, επειδή το `id` εμφανίζει μόνο την ταυτότητα που ισχύει τοπικά στο namespace.
 
 Αν το workload εκτελείται ως UID 0 και η αντιστοίχιση δείχνει ότι αυτό αντιστοιχεί σχεδόν στο host root, θα πρέπει να αξιολογήσεις τις υπόλοιπες δυνατότητες του container με πολύ αυστηρότερα κριτήρια.
+
+## <span class="translation-source-anchor" id="references"></span>Πηγές
+
+- [1] [Εγχειρίδιο Linux – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – Απομόνωση κοντέινερ με χώρους ονομάτων χρηστών](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – Χώροι ονομάτων χρηστών](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – Ασφάλεια και μη προνομιούχα κοντέινερ](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
