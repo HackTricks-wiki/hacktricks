@@ -44,11 +44,11 @@ SpiderSuite est un web crawler cross-platform destiné aux professionnels de la 
 
 1. Choisissez une URL et lancez le Crawl
 
-<figure><img src="../images/threatmodel_spidersuite_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_1.png" alt="Fenêtre de SpiderSuite avec le champ URL mis en évidence"><figcaption></figcaption></figure>
 
 2. Affichez le Graph
 
-<figure><img src="../images/threatmodel_spidersuite_2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threatmodel_spidersuite_2.png" alt="Graphe de SpiderSuite montrant les liens entre les pages détectées"><figcaption></figcaption></figure>
 
 ### [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon/releases)
 
@@ -58,25 +58,25 @@ OWASP Threat Dragon est une application gratuite, open source et cross-platform 
 
 1. Créez un nouveau projet
 
-<figure><img src="../images/create_new_project_1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/create_new_project_1.jpg" alt="Threat Dragon avec l’option New Model mise en évidence"><figcaption></figcaption></figure>
 
 Il peut parfois se présenter ainsi :
 
-<figure><img src="../images/1_threatmodel_create_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/1_threatmodel_create_project.jpg" alt="Formulaire de nouveau modèle de menaces avec les champs du projet et le bouton Add Diagram"><figcaption></figcaption></figure>
 
 2. Lancez le nouveau projet
 
-<figure><img src="../images/launch_new_project_2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/launch_new_project_2.jpg" alt="Projet Threat Dragon avec un aperçu du nouveau diagramme"><figcaption></figcaption></figure>
 
 3. Enregistrez le nouveau projet
 
-<figure><img src="../images/save_new_project.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/save_new_project.jpg" alt="Boîte de dialogue pour enregistrer le fichier du modèle de menaces"><figcaption></figcaption></figure>
 
 4. Créez votre modèle
 
 Vous pouvez utiliser des outils comme SpiderSuite Crawler pour vous inspirer ; un modèle de base pourrait ressembler à ceci :
 
-<figure><img src="../images/0_basic_threat_model.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/0_basic_threat_model.jpg" alt="Diagramme de flux de données avec un visiteur, un pare-feu, des serveurs web et une base de données séparés par des frontières de confiance"><figcaption></figcaption></figure>
 
 Voici une brève explication des entités :
 
@@ -90,21 +90,21 @@ Voici une brève explication des entités :
 
 Vous devez d'abord sélectionner la couche à laquelle vous souhaitez ajouter une menace
 
-<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/3_threatmodel_chose-threat-layer.jpg" alt="Processus sélectionné dans le diagramme Threat Dragon avec le bouton Add Threat mis en évidence"><figcaption></figcaption></figure>
 
 Vous pouvez maintenant créer la menace
 
-<figure><img src="../images/4_threatmodel_create-threat.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/4_threatmodel_create-threat.jpg" alt="Formulaire New Threat pour le processus sélectionné"><figcaption></figcaption></figure>
 
 Gardez à l'esprit qu'il existe une différence entre les Actor Threats et les Process Threats. Si vous ajoutez une menace à un Actor, vous pourrez uniquement choisir « Spoofing » et « Repudiation ». Cependant, dans notre exemple, nous ajoutons une menace à une entité Process ; nous verrons donc ceci dans la boîte de création de menace :
 
-<figure><img src="../images/2_threatmodel_type-option.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/2_threatmodel_type-option.jpg" alt="Catégories de menaces STRIDE dans le menu Type"><figcaption></figcaption></figure>
 
 6. Terminé
 
 Votre modèle terminé devrait maintenant ressembler à ceci. Voici comment créer un Threat Model simple avec OWASP Threat Dragon.
 
-<figure><img src="../images/threat_model_finished.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../images/threat_model_finished.jpg" alt="Diagramme de flux de données final avec un serveur web marqué"><figcaption></figcaption></figure>
 
 ### [Microsoft Threat Modeling Tool](https://aka.ms/threatmodelingtool)
 
