@@ -31,6 +31,10 @@ DEFAULT_LANGUAGES = [
 
 SKIP_HTML = {"404.html", "print.html", "toc.html"}
 NOINDEX_HTML = {"404.html", "print.html", "toc.html"}
+MACF_CHAPTER = Path(
+    "macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/"
+    "macos-macf-mandatory-access-control-framework.html"
+)
 SEO_START = "<!-- HT_SEO_START -->"
 SEO_END = "<!-- HT_SEO_END -->"
 SITE_DESCRIPTIONS = {
@@ -482,6 +486,13 @@ def update_document(document, site_url, lang, rel_path, languages, default_lang,
         document = re.sub(r'(<html\b[^>]*?\s+lang=")[^"]*(")', rf'\g<1>{tag}\2', document, count=1, flags=re.I)
     if lang in DEFAULT_LANGUAGES:
         document = COMPANION_BOOK_LINK_RE.sub(rf'\g<1>/{lang}/\2', document)
+    if rel_path == MACF_CHAPTER:
+        # mdBook publishes these chapter landing pages as index.html.
+        document = re.sub(
+            r'(<a href="macos-(?:sandbox|tcc)/)README\.html(?=["?#])',
+            r'\g<1>index.html',
+            document,
+        )
     return localize_reference_heading(document, lang)
 
 
