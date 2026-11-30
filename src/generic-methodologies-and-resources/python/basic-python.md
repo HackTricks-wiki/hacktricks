@@ -17,7 +17,7 @@ source pvenv/bin/activate #Activate the environment
 deactivate #To deactivate the virtual environment
 ```
 
-Kwa workflows za zamani za `setuptools` zinazotumia `setup.py bdist_wheel`, kusakinisha `wheel` katika mazingira yanayotumika kulitoa amri ya `bdist_wheel`.<sup>[[5]](#references)</sup> Matoleo ya sasa ya `setuptools` hayahitaji tena `wheel` kwa amri hiyo, na mwongozo wa sasa wa packaging unapendekeza `python -m build --wheel` badala ya kuendesha `setup.py` moja kwa moja.<sup>[[6]](#references)[[7]](#references)</sup>
+Kwa workflows za zamani za setuptools zinazotumia `setup.py bdist_wheel`, kusakinisha `wheel` katika mazingira yanayotumika kulitoa amri ya `bdist_wheel`.<sup>[[5]](#references)</sup> Matoleo ya sasa ya setuptools hayahitaji tena `wheel` kwa amri hiyo, na mwongozo wa sasa wa packaging unapendekeza `python -m build --wheel` badala ya kuendesha `setup.py` moja kwa moja.<sup>[[6]](#references)[[7]](#references)</sup>
 
 ```text
 error: invalid command 'bdist_wheel'
