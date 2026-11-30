@@ -276,7 +276,7 @@ find . -name Info.plist | xargs grep AppleSecurityExtension 2>/dev/null
 
 Wenn du ein Kext schreibst, das das MAC-Framework verwendet (d. h. `mac_policy_register()` usw. aufruft), musst du Abhängigkeiten von KPIs (Kernel Programming Interfaces) deklarieren, damit der Kext-Linker (kxld) diese Symbole auflösen kann. Daher musst du, damit ein `kext` von MACF abhängt, dies in der `Info.plist` mit `com.apple.kpi.dsep` angeben (`find . Info.plist | grep AppleSecurityExtension`). Anschließend verweist das Kext auf Symbole wie `mac_policy_register`, `mac_policy_unregister` und Funktionszeiger für MAC-Hooks. Damit diese aufgelöst werden können, musst du `com.apple.kpi.dsep` als Abhängigkeit aufführen.
 
-Beispiel für einen `Info.plist`-Ausschnitt (innerhalb deines .kext):
+Beispiel für einen Info.plist-Ausschnitt (innerhalb deines .kext):
 
 ```xml
 <key>OSBundleLibraries</key>
@@ -315,8 +315,8 @@ kmutil inspect --show-fileset-entries   -B /System/Library/KernelCollections/Boo
 
 Callouts zu MACF sind häufig in Code innerhalb bedingter Blöcke wie **`#if CONFIG_MAC`** definiert. Außerdem finden sich in diesen Blöcken Aufrufe von `mac_proc_check*`, die MACF aufrufen, um **Berechtigungen für bestimmte Aktionen zu prüfen**. Das Format der MACF-Callouts lautet: **`mac_<object>_<opType>_opName`**.
 
-`object` ist einer der folgenden Werte: `bpfdesc`, `cred`, `file`, `proc`, `vnode`, `mount`, `devfs`, `ifnet`, `inpcb`, `mbuf`, `ipq`, `pipe`, `sysv[msg/msq/shm/sem]`, `posix[shm/sem]`, `socket`, `kext`.\
-`opType` ist normalerweise `check` und wird verwendet, um die Aktion zuzulassen oder zu verweigern. Es kann aber auch `notify` vorkommen, wodurch der Kext auf die jeweilige Aktion reagieren kann.
+object ist einer der folgenden Werte: `bpfdesc`, `cred`, `file`, `proc`, `vnode`, `mount`, `devfs`, `ifnet`, `inpcb`, `mbuf`, `ipq`, `pipe`, `sysv[msg/msq/shm/sem]`, `posix[shm/sem]`, `socket`, `kext`.\
+`opType` ist normalerweise check und wird verwendet, um die Aktion zuzulassen oder zu verweigern. Es kann aber auch `notify` vorkommen, wodurch der Kext auf die jeweilige Aktion reagieren kann.
 
 Ein Beispiel findest du unter [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621):
 
