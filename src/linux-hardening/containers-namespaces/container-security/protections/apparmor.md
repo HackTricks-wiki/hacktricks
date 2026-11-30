@@ -28,7 +28,7 @@ docker run --rm ubuntu:24.04 cat /proc/self/attr/current
 docker run --rm --security-opt apparmor=unconfined ubuntu:24.04 cat /proc/self/attr/current
 ```
 
-Różnica jest pouczająca. W normalnym przypadku proces powinien mieć kontekst AppArmor powiązany z profilem wybranym przez runtime. W przypadku `unconfined` ta dodatkowa warstwa ograniczeń znika.
+Różnica jest pouczająca. W normalnym przypadku proces powinien mieć kontekst AppArmor powiązany z profilem wybranym przez runtime. W przypadku unconfined ta dodatkowa warstwa ograniczeń znika.
 
 Możesz też sprawdzić, co Docker uważa, że zastosował:
 
@@ -278,7 +278,7 @@ W przypadku AppArmor najważniejszą zmienną jest często **host**, a nie tylko
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Kontekst bezpieczeństwa Kubernetes: pola profilu AppArmor i działanie zależne od obsługi przez węzeł](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
-- [2] [Strona podręcznika `apparmor.d(5)` dla Ubuntu 24.04: przejścia przy `exec`, `change_profile`, `userns` i flagi profilu](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)
+- [2] [Strona podręcznika `apparmor.d(5)` dla Ubuntu 24.04: przejścia przy exec, `change_profile`, `userns` i flagi profilu](https://manpages.ubuntu.com/manpages/noble/en/man5/apparmor.d.5.html)
 - [3] [Nota techniczna Qualys dotycząca CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
 - [4] [Baza wiedzy o podatności CrackArmor w Ubuntu](https://ubuntu.com/security/vulnerabilities/crackarmor)
 {{#include ../../../../banners/hacktricks-training.md}}
