@@ -20,7 +20,7 @@ function verifyMinimumDeposit(uint256 deposit) public returns (bool) {
 }
 ```
 
-Eenheidstoetse wat net ’n waarde onder en ’n waarde bo die drempel nagaan, kan 100% lyn-/vertakkingsdekking bereik sonder om die gelykheidsgrens (`==`) te toets. ’n Herfaktorering na `deposit >= 2 ether` sou steeds hierdie toetse slaag en protokollogika ongemerk breek.<sup>[[2]](#references)</sup>
+Eenheidstoetse wat net ’n waarde onder en ’n waarde bo die drempel nagaan, kan 100% lyn-/vertakkingsdekking bereik sonder om die gelykheidsgrens (==) te toets. ’n Herfaktorering na `deposit >= 2 ether` sou steeds hierdie toetse slaag en protokollogika ongemerk breek.<sup>[[2]](#references)</sup>
 
 Mutasietoetsing lê hierdie leemte bloot deur die voorwaarde te muteer en te verifieer dat toetse misluk.
 
