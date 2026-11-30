@@ -4,7 +4,7 @@
 
 ## 概要
 
-UTS namespace は、プロセスから見える **hostname** と **NIS domain name** を分離します。一見すると、mount、PID、user namespace と比べて単純に見えるかもしれません。しかし、これはコンテナを独立したホストのように見せる要素の一つです。namespace 内では、ワークロードはマシン全体ではなく、その namespace に固有の hostname を確認でき、場合によっては変更することもできます。
+UTS namespace は、プロセスから見える **hostname** と **NIS domain name** を分離します。一見すると、mount、PID、user namespace と比べて単純に見えるかもしれません。しかし、これはコンテナを独立したホストのように見せる要素の一つです。namespace 内では、ワークロードはマシン全体ではなく、その namespace に固有の hostname を確認でき、場合によっては変更することもできます。 <sup>[[1]](#references)</sup>
 
 単独では、通常これは breakout の中心的な要素ではありません。ただし、ホストの UTS namespace が共有されている場合、十分な権限を持つプロセスがホストの identity 関連設定に影響を与えられる可能性があり、運用上の問題や、場合によっては security 上の問題につながることがあります。
 
@@ -21,7 +21,7 @@ hostname
 
 ## Runtime Usage
 
-通常のコンテナには、分離された UTS namespace が割り当てられます。Docker と Podman では `--uts=host` を使用して host の UTS namespace に参加できます。また、同様の host-sharing パターンは、他の runtime や orchestration system にも存在する場合があります。ただし、ほとんどの場合、private UTS isolation は通常のコンテナ設定の一部であり、operator による対応はほとんど必要ありません。
+通常のコンテナには、分離された UTS namespace が割り当てられます。Docker と Podman では `--uts=host` を使用して host の UTS namespace に参加できます。また、同様の host-sharing パターンは、他の runtime や orchestration system にも存在する場合があります。ただし、ほとんどの場合、private UTS isolation は通常のコンテナ設定の一部であり、operator による対応はほとんど必要ありません。 <sup>[[2]](#references)</sup>
 
 ## Security Impact
 
@@ -69,5 +69,10 @@ cat /proc/sys/kernel/hostname   # Kernel hostname value in this namespace
 - これは通常、PID、mount、または user namespace の問題より優先度の低い finding ですが、process が実際にどの程度 isolate されているかを確認する手がかりにはなります。
 
 ほとんどの環境では、UTS namespace は補助的な isolation layer と考えるのが適切です。breakout で最初に追う対象になることはまれですが、container view 全体の一貫性と安全性を構成する要素ではあります。
+
+## <span class="translation-source-anchor" id="references"></span>参考資料
+
+- [1] [Linux マニュアル – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Linux コンテナの名前空間](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
