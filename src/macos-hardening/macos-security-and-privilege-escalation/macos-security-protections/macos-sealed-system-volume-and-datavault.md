@@ -115,7 +115,7 @@ Po obejściu SIP i uzyskaniu możliwości zapisu do SSV atakujący może:
 
 **DataVault** to ochrona systemu plików oparta na entitlement, stosowana do poufnych plików i katalogów. Flaga BSD `UF_DATAVAULT` (`0x00000080`) oznacza obiekt wymagający entitlement do odczytu i zapisu; w przeciwieństwie do zwykłego DAC samo uzyskanie uprawnień **root** lub Pełnego dostępu do dysku nie spełnia tego warunku, gdy ochrona jest aktywna.<sup>[[4]](#references)[[13]](#references)</sup>
 
-Nie używaj określenia „DataVault” jako synonimu każdej chronionej bazy danych. Bazy TCC podlegają zasadom TCC/FDA i SIP (zob. [macOS TCC](macos-tcc/README.md)), natomiast dostęp do elementów pęku kluczy zależy również od ACL pęku kluczy i ochrony kryptograficznej (zob. [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Rzeczywiste przykłady DataVault często występują jako magazyny należące do usług w ścieżkach `/private/var/folders/.../0/`, na przykład magazyn Czasu przed ekranem; flaga jest widoczna jako `datavault` w flagach plików BSD, jeśli można wykonać `stat` na katalogu nadrzędnym.
+Nie używaj określenia „DataVault” jako synonimu każdej chronionej bazy danych. Bazy TCC podlegają zasadom TCC/FDA i SIP (zob. [macOS TCC](macos-tcc/README.md)), natomiast dostęp do elementów pęku kluczy zależy również od ACL pęku kluczy i ochrony kryptograficznej (zob. [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Rzeczywiste przykłady DataVault często występują jako magazyny należące do usług w ścieżkach `/private/var/folders/.../0/`, na przykład magazyn Czasu przed ekranem; flaga jest widoczna jako `datavault` w flagach plików BSD, jeśli można wykonać stat na katalogu nadrzędnym.
 
 ### Entitlements kontrolerów DataVault
 
