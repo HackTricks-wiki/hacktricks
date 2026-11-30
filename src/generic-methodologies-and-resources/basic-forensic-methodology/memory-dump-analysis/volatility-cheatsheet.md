@@ -121,7 +121,7 @@ PsLoadedModuleList            : 0xfffff80001197ac0 (0 modules)
 #vol3 has a plugin to give OS information (note that imageinfo from vol2 will give you OS info)
 ./vol.py -f file.dmp windows.info.Info
 ```
-`banners.Banners` plugin'i, dump içinde **linux banner'larını bulmayı denemek** için **vol3'te kullanılabilir**.
+`banners.Banners` plugin'i, dump içinde **linux banner'larını bulmayı denemek için vol3'te kullanılabilir**.
 
 ## Hash'ler/Parolalar
 
@@ -212,7 +212,7 @@ volatility --profile=PROFILE consoles -f file.dmp #command history by scanning f
 {{#endtab}}
 {{#endtabs}}
 
-`cmd.exe` içinde yürütülen komutlar **`conhost.exe`** (veya Windows 7 öncesi sistemlerde **`csrss.exe`**) tarafından yönetilir. Bu, bellek dump'ı alınmadan önce bir saldırgan tarafından **`cmd.exe`** sonlandırılsa bile oturumun komut geçmişinin **`conhost.exe`** belleğinden kurtarılmasının hâlâ mümkün olduğu anlamına gelir. Bunu yapmak için konsolun modülleri içinde olağandışı bir etkinlik tespit edilirse, ilişkili **`conhost.exe`** işleminin belleği dump edilmelidir. Ardından bu dump içinde **strings** aranarak oturumda kullanılan komut satırları potansiyel olarak çıkarılabilir.
+`cmd.exe` içinde yürütülen komutlar **`conhost.exe`** (veya Windows 7 öncesi sistemlerde `csrss.exe`) tarafından yönetilir. Bu, bellek dump'ı alınmadan önce bir saldırgan tarafından **`cmd.exe`** sonlandırılsa bile oturumun komut geçmişinin **`conhost.exe`** belleğinden kurtarılmasının hâlâ mümkün olduğu anlamına gelir. Bunu yapmak için konsolun modülleri içinde olağandışı bir etkinlik tespit edilirse, ilişkili **`conhost.exe`** işleminin belleği dump edilmelidir. Ardından bu dump içinde **strings** aranarak oturumda kullanılan komut satırları potansiyel olarak çıkarılabilir.
 
 ### Ortam
 
@@ -627,7 +627,7 @@ Harici eklentileri kullanmak istiyorsanız eklentilerle ilgili klasörlerin kull
 
 {{#tab name="vol2"}}
 ```bash
-volatilitye --plugins="/tmp/plugins/" [...]
+ volatilitye --plugins="/tmp/plugins/" [...]
 ```
 {{#endtab}}
 {{#endtabs}}
@@ -636,7 +636,7 @@ volatilitye --plugins="/tmp/plugins/" [...]
 
 Şuradan indirin: [https://github.com/tomchop/volatility-autoruns](https://github.com/tomchop/volatility-autoruns)
 ```
-volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
+ volatility --plugins=volatility-autoruns/ --profile=WinXPSP2x86 -f file.dmp autoruns
 ```
 ### Mutex'ler
 
@@ -736,7 +736,7 @@ volatility --profile=Win7SP1x86_23418 iehistory -f file.dmp
 #Just vol2
 volatility --profile=Win7SP1x86_23418 notepad -f file.dmp
 ```
-Lütfen çevrilecek içeriğin ekran görüntüsünü veya metnini paylaşın.
+### <span class="translation-source-anchor" id="screenshot"></span>Ekran görüntüsü
 ```bash
 #Just vol2
 volatility --profile=Win7SP1x86_23418 screenshot -f file.dmp
