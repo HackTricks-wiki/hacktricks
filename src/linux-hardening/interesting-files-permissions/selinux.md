@@ -143,7 +143,7 @@ restorecon -nvr / 2>/dev/null | head -n 50
 matchpathcon -V /etc/passwd /etc/shadow /usr/local/bin/* 2>/dev/null
 ```
 
-Een subtiele maar nuttige detail: gewone `restorecon` maak **nie altyd ’n verdagte etiket volledig ongedaan nie**. As die teikentipe in `customizable_types` is, moet jy dalk `-F` gebruik om ’n volledige terugstelling af te dwing. Vanuit ’n offensiewe perspektief verduidelik dit waarom ’n ongewone `chcon` soms ’n terloopse opruiming met “ons het reeds `restorecon` uitgevoer” kan oorleef.<sup>[[8]](#references)</sup>
+Een subtiele maar nuttige detail: gewone `restorecon` maak **nie altyd ’n verdagte etiket volledig ongedaan nie**. As die teikentipe in `customizable_types` is, moet jy dalk `-F` gebruik om ’n volledige terugstelling af te dwing. Vanuit ’n offensiewe perspektief verduidelik dit waarom ’n ongewone `chcon` soms ’n terloopse opruiming met “ons het reeds restorecon uitgevoer” kan oorleef.<sup>[[8]](#references)</sup>
 
 ```bash
 grep -R . /etc/selinux/*/contexts/customizable_types 2>/dev/null | head

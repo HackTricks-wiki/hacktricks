@@ -54,6 +54,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md": "ab51965a434ccefb5e0fcad86aa9c96cc6fd9cf8",
     "src/linux-hardening/containers-namespaces/container-security/runtimes-and-engines.md": "85de53076c4103b54fb6ba74240985f777024d81",
+    "src/linux-hardening/interesting-files-permissions/selinux.md": "1fc2ba165d0a220f614994919719efceed81da68",
     "src/linux-hardening/main-system-information/filesystem-inodes-and-recovery.md": "b9b05f0feec2a110c184a917143106f9f1151c78",
     "src/linux-hardening/network-information/local-network-and-socket-triage.md": "caf46aa28914f7e68c59fabf712a58802cfba8b3",
     "src/linux-hardening/post-exploitation/README.md": "a916ce5d91cde72ac68d15a9faa01e47ab06b2e5",
