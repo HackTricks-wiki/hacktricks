@@ -79,7 +79,7 @@ ECB (Electronic Code Book) हर block को स्वतंत्र रू�
 - समान plaintext blocks → समान ciphertext blocks
 - इससे structure leak होता है और cut-and-paste style attacks संभव होते हैं
 
-![ECB mode decryption block diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![ECB मोड में डिक्रिप्शन का ब्लॉक आरेख](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
 
 ### Detection idea: token/cookie pattern
 
