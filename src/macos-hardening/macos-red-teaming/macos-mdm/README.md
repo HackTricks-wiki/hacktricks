@@ -145,7 +145,7 @@ Jibu ni kamusi ya JSON yenye data muhimu kama:
 - Imetiwa saini kwa kutumia **cheti cha utambulisho wa kifaa (kutoka APNS)**
 - **Certificate chain** ina **Apple iPhone Device CA** iliyoisha muda wake
 
-![Hatua ya 4: DEP check-in - Kupata Activation Record - Hatua ya 5: Kupata Profile: Imetiwa saini kwa kutumia cheti cha utambulisho wa kifaa (kutoka APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![Hatua ya 4: DEP check-in - Kupata Activation Record - Hatua ya 5: Kupata Profile: Imetiwa saini kwa kutumia cheti cha utambulisho wa kifaa (kutoka APNS)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### Hatua ya 6: Kusakinisha Profile
 
