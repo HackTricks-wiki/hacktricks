@@ -28,9 +28,9 @@
 - **Функціональність**: `execve` запускає програму, визначену першим аргументом. Він приймає два масиви аргументів: `argv` для аргументів і `envp` для середовища.<sup>[[5]](#references)</sup>
 - **Поведінка**: Він зберігає адресний простір виклику, але оновлює стек, купу та сегменти даних. Код програми замінюється новою програмою.<sup>[[5]](#references)</sup>
 - **Збереження ідентифікаторів користувача**:
-- `ruid` і додаткові ідентифікатори груп залишаються незмінними.<sup>[[5]](#references)</sup>
-- `euid` зазвичай не змінюється, але може змінитися, якщо нова програма має встановлений біт SetUID.<sup>[[5]](#references)</sup>
-- `suid` після виконання оновлюється зі значення `euid`.<sup>[[5]](#references)</sup>
+  - `ruid` і додаткові ідентифікатори груп залишаються незмінними.<sup>[[5]](#references)</sup>
+  - `euid` зазвичай не змінюється, але може змінитися, якщо нова програма має встановлений біт SetUID.<sup>[[5]](#references)</sup>
+  - `suid` після виконання оновлюється зі значення `euid`.<sup>[[5]](#references)</sup>
 - **Документація**: Докладну інформацію наведено на [сторінці man [`execve`](https://man7.org/linux/man-pages/man2/execve.2.html)].<sup>[[5]](#references)</sup>
 
 #### **Функція `system`**
@@ -43,14 +43,14 @@
 #### **Поведінка `bash` і `sh` із SUID**
 
 - **`bash`**:
-- Має параметр `-p`, який впливає на обробку `euid` і `ruid`.<sup>[[7]](#references)</sup>
-- Без `-p` `bash` встановлює `euid` рівним `ruid`, якщо спочатку вони відрізнялися.<sup>[[7]](#references)</sup>
-- Із `-p` початковий `euid` зберігається.<sup>[[7]](#references)</sup>
-- Докладніші відомості наведено на [сторінці man [`bash`](https://linux.die.net/man/1/bash)].<sup>[[7]](#references)</sup>
+  - Має параметр `-p`, який впливає на обробку `euid` і `ruid`.<sup>[[7]](#references)</sup>
+  - Без `-p` `bash` встановлює `euid` рівним `ruid`, якщо спочатку вони відрізнялися.<sup>[[7]](#references)</sup>
+  - Із `-p` початковий `euid` зберігається.<sup>[[7]](#references)</sup>
+  - Докладніші відомості наведено на [сторінці man [`bash`](https://linux.die.net/man/1/bash)].<sup>[[7]](#references)</sup>
 - **`sh`**:
-- POSIX `sh` не визначає опцію збереження привілеїв у стилі Bash `-p`.<sup>[[8]](#references)</sup>
-- Його список опцій POSIX містить `-i`, яка вмикає інтерактивний режим і може бути відхилена, коли реальний та ефективний ідентифікатори відрізняються.<sup>[[8]](#references)</sup>
-- Додаткову інформацію наведено на [сторінці man [`sh`](https://man7.org/linux/man-pages/man1/sh.1p.html)].<sup>[[8]](#references)</sup>
+  - POSIX `sh` не визначає опцію збереження привілеїв у стилі Bash `-p`.<sup>[[8]](#references)</sup>
+  - Його список опцій POSIX містить `-i`, яка вмикає інтерактивний режим і може бути відхилена, коли реальний та ефективний ідентифікатори відрізняються.<sup>[[8]](#references)</sup>
+  - Додаткову інформацію наведено на [сторінці man [`sh`](https://man7.org/linux/man-pages/man1/sh.1p.html)].<sup>[[8]](#references)</sup>
 
 Ці механізми, різні за принципом роботи, надають широкий набір можливостей для виконання програм і переходу між ними з певними нюансами щодо керування ідентифікаторами користувача та їх збереження.
 
@@ -69,9 +69,9 @@
 #include <unistd.h>
 
 int main(void) {
-setuid(1000);
-system("id");
-return 0;
+    setuid(1000);
+    system("id");
+    return 0;
 }
 ```
 **Компіляція та права доступу:**
@@ -100,9 +100,9 @@ uid=99(nobody) gid=99(nobody) groups=99(nobody) context=system_u:system_r:unconf
 #include <unistd.h>
 
 int main(void) {
-setreuid(1000, 1000);
-system("id");
-return 0;
+    setreuid(1000, 1000);
+    system("id");
+    return 0;
 }
 ```
 **Компіляція та права доступу:**
@@ -128,9 +128,9 @@ uid=1000(frank) gid=99(nobody) groups=99(nobody) context=system_u:system_r:uncon
 #include <unistd.h>
 
 int main(void) {
-setuid(1000);
-execve("/usr/bin/id", NULL, NULL);
-return 0;
+    setuid(1000);
+    execve("/usr/bin/id", NULL, NULL);
+    return 0;
 }
 ```
 **Виконання та результат:**
@@ -140,7 +140,7 @@ uid=99(nobody) gid=99(nobody) euid=1000(frank) groups=99(nobody) context=system_
 ```
 **Аналіз:**
 
-- `ruid` залишається рівним 99, але `euid` встановлюється рівним 1000 відповідно до ефекту setuid.<sup>[[1]](#references)</sup>
+- `ruid` залишається рівним 99, але euid встановлюється рівним 1000 відповідно до ефекту setuid.<sup>[[1]](#references)</sup>
 
 **Приклад коду C 2 (Виклик Bash):**
 ```bash
@@ -149,9 +149,9 @@ uid=99(nobody) gid=99(nobody) euid=1000(frank) groups=99(nobody) context=system_
 #include <unistd.h>
 
 int main(void) {
-setuid(1000);
-execve("/bin/bash", NULL, NULL);
-return 0;
+    setuid(1000);
+    execve("/bin/bash", NULL, NULL);
+    return 0;
 }
 ```
 **Виконання та результат:**
@@ -162,7 +162,7 @@ uid=99(nobody) gid=99(nobody) groups=99(nobody) context=system_u:system_r:unconf
 ```
 **Аналіз:**
 
-- Although `euid` is set to 1000 by `setuid`, `bash` resets euid to `ruid` (99) due to the absence of `-p`.<sup>[[1]](#references)</sup>
+- Хоча `setuid` встановлює `euid` рівним 1000, без параметра `-p` оболонка `bash` повертає euid до значення `ruid` (99).<sup>[[1]](#references)</sup>
 
 **Приклад коду 3 (Використання bash -p):**
 ```bash
@@ -171,10 +171,10 @@ uid=99(nobody) gid=99(nobody) groups=99(nobody) context=system_u:system_r:unconf
 #include <unistd.h>
 
 int main(void) {
-char *const paramList[10] = {"/bin/bash", "-p", NULL};
-setuid(1000);
-execve(paramList[0], paramList, NULL);
-return 0;
+    char *const paramList[10] = {"/bin/bash", "-p", NULL};
+    setuid(1000);
+    execve(paramList[0], paramList, NULL);
+    return 0;
 }
 ```
 **Виконання та результат:**
