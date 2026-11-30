@@ -37,6 +37,8 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/masked-paths.md": "9d2f5ae1da55d696573c079f81c1aabb8d804da2",
     "src/linux-hardening/containers-namespaces/container-security/protections/no-new-privileges.md": "c9ffa2fafd1fa8003ea1b8b606beff783cd19857",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
+    "src/linux-hardening/post-exploitation/README.md": "a916ce5d91cde72ac68d15a9faa01e47ab06b2e5",
+    "src/linux-hardening/software-information/databases-and-secret-material.md": "0b0c5b74198c3d2db3e065fd0a74169e4a722bf1",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f",
     "src/mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md": "46a59467b865f401828ddd6dcc13b80629bd0412",
