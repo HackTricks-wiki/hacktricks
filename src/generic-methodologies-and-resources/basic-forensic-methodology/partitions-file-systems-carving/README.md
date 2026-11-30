@@ -76,7 +76,9 @@ GUID Partition Table (GPT) зберігає унікальний GUID для к�
 
 - GPT забезпечує зворотну сумісність за допомогою захисного MBR. Він розташований у просторі застарілого MBR і призначений для запобігання випадковому перезапису дисків GPT старими утилітами на основі MBR, захищаючи цілісність даних на дисках із GPT.
 
-![https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/GUID_Partition_Table_Scheme.svg/800px-GUID_Partition_Table_Scheme.svg.png](<../../../images/image (1062).png>)
+![Схема диска GPT із захисним MBR, основною таблицею розділів і резервною таблицею наприкінці диска](<../../../images/image (1062).png>)
+
+Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
 **Гібридний MBR (LBA 0 + GPT)**
 
