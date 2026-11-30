@@ -79,7 +79,7 @@ ECB (Electronic Code Book) szyfruje każdy blok niezależnie:
 - identyczne bloki plaintextu → identyczne bloki ciphertextu
 - ujawnia to strukturę i umożliwia ataki typu cut-and-paste
 
-![Schemat blokowy deszyfrowania w trybie ECB](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![Schemat blokowy deszyfrowania w trybie ECB](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Pomysł na wykrycie: wzorzec tokena/cookie
 
