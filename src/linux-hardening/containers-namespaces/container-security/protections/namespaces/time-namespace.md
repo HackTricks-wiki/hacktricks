@@ -4,7 +4,7 @@
 
 ## Panoramica
 
-Il time namespace virtualizza orologi selezionati in stile monotonic invece dell'orologio di sistema dell'host. In pratica, ciò significa offset privati per **`CLOCK_MONOTONIC`** e **`CLOCK_BOOTTIME`**, oltre alle viste strettamente correlate **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** e **`CLOCK_BOOTTIME_ALARM`**. Non virtualizza **`CLOCK_REALTIME`**, quindi `date` e la logica di scadenza dei certificati continuano a osservare l'orologio di sistema dell'host, a meno che qualche altro meccanismo non interferisca.<sup>[[1]](#references)</sup>
+Il time namespace virtualizza orologi selezionati in stile monotonic invece dell'orologio di sistema dell'host. In pratica, ciò significa offset privati per **`CLOCK_MONOTONIC`** e **`CLOCK_BOOTTIME`**, oltre alle viste strettamente correlate **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** e **`CLOCK_BOOTTIME_ALARM`**. **Non** virtualizza **`CLOCK_REALTIME`**, quindi `date` e la logica di scadenza dei certificati continuano a osservare l'orologio di sistema dell'host, a meno che qualche altro meccanismo non interferisca.<sup>[[1]](#references)</sup>
 
 Lo scopo principale è consentire a un processo di osservare offset controllati del tempo trascorso senza modificare la visualizzazione globale dell'ora sull'host. Ciò è utile per i workflow di checkpoint/restore, i test deterministici e i comportamenti avanzati del runtime. Di solito non è un controllo di isolamento principale come i mount namespace o gli user namespace, ma contribuisce comunque a rendere l'ambiente del processo più autonomo.
 
@@ -67,15 +67,15 @@ Questi flag rappresentano principalmente un miglioramento dell'usabilità, ma fa
 I time namespaces sono più recenti e vengono utilizzati meno universalmente rispetto ai mount o PID namespaces. OCI Runtime Specification v1.1 ha aggiunto il supporto esplicito per il namespace `time` e il campo `linux.timeOffsets`, e i runtime moderni possono trasferire questi dati nel flusso di bootstrap del kernel. Un frammento OCI minimale è simile al seguente:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 Questo è importante perché trasforma il time namespacing da una primitiva del kernel di nicchia in qualcosa che i runtime possono richiedere in modo portabile. Spiega inoltre perché gli internals dei runtime necessitano di un passaggio di sincronizzazione esplicito: l'offset deve essere scritto in `/proc/<pid>/timens_offsets` prima che il payload del container entri completamente nel nuovo namespace.
