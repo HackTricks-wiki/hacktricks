@@ -105,7 +105,7 @@ newrole -V 2>/dev/null
 
 Un grafo delle transizioni è solo un indizio per la policy. Per trasformarlo in un percorso di attacco, individua il tipo di eseguibile che consente di accedere a un domain più utile, poi verifica se puoi modificare un eseguibile con quell'etichetta o sostituirlo tramite la directory padre.<sup>[[9]](#references)[[20]](#references)</sup> Una transizione automatica di `execve` richiede una regola `type_transition` applicabile, l'accesso di esecuzione del domain di origine, l'accesso `entrypoint` del domain di destinazione e l'autorizzazione a effettuare la transizione tra i domain.<sup>[[20]](#references)</sup> Il domain di destinazione può ottenere accesso SELinux, ma l'esecuzione non modifica di per sé l'UID Linux; verifica separatamente [SUID/SGID e ACL](suid-sgid-and-acl-triage.md).<sup>[[20]](#references)[[21]](#references)</sup>
 
-Usa il tipo `entrypoint` indicato per verificare le regole sottostanti, poi controlla i permessi di scrittura sul percorso e sulla directory padre.<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
+Usa il tipo entrypoint indicato per verificare le regole sottostanti, poi controlla i permessi di scrittura sul percorso e sulla directory padre.<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
 
 ```bash
 src=$(id -Z | cut -d: -f3)
