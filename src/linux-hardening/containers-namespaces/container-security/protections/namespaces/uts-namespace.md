@@ -4,7 +4,7 @@
 
 ## Oorsig
 
-Die UTS-naamruimte isoleer die **hostname** en **NIS-domeinnaam** wat deur die proses gesien word. Met die eerste oogopslag mag dit gering lyk in vergelyking met mount-, PID- of user-naamruimtes, maar dit is deel van wat ’n container soos sy eie host laat voorkom. Binne die naamruimte kan die workload ’n hostname sien en soms verander wat plaaslik tot daardie naamruimte is, eerder as globaal tot die masjien.
+Die UTS-naamruimte isoleer die **hostname** en **NIS-domeinnaam** wat deur die proses gesien word. Met die eerste oogopslag mag dit gering lyk in vergelyking met mount-, PID- of user-naamruimtes, maar dit is deel van wat ’n container soos sy eie host laat voorkom. Binne die naamruimte kan die workload ’n hostname sien en soms verander wat plaaslik tot daardie naamruimte is, eerder as globaal tot die masjien. <sup>[[1]](#references)</sup>
 
 Op sy eie is dit gewoonlik nie die kern van ’n breakout-scenario nie. Wanneer die host se UTS-naamruimte egter gedeel word, kan ’n voldoende bevoorregte proses moontlik host-identiteitverwante instellings beïnvloed, wat operasioneel belangrik en soms ook sekuriteitsrelevant kan wees.
 
@@ -21,7 +21,7 @@ Die hostname-verandering bly plaaslik tot daardie namespace en verander nie die 
 
 ## Runtime-gebruik
 
-Normale containers kry ’n geïsoleerde UTS namespace. Docker en Podman kan by die host se UTS namespace aansluit deur middel van `--uts=host`, en soortgelyke host-sharing-patrone kan in ander runtimes en orchestration-stelsels voorkom. Meestal is private UTS-isolasie egter eenvoudig deel van die normale container-opstelling en vereis dit min operateur-aandag.
+Normale containers kry ’n geïsoleerde UTS namespace. Docker en Podman kan by die host se UTS namespace aansluit deur middel van `--uts=host`, en soortgelyke host-sharing-patrone kan in ander runtimes en orchestration-stelsels voorkom. Meestal is private UTS-isolasie egter eenvoudig deel van die normale container-opstelling en vereis dit min operateur-aandag. <sup>[[2]](#references)</sup>
 
 ## Sekuriteitsimpak
 
@@ -69,5 +69,10 @@ Wat hier interessant is:
 - Dit is gewoonlik ’n laer-prioriteit-bevinding as PID-, mount- of user namespace-kwessies, maar dit bevestig steeds hoe geïsoleerd die proses werklik is.
 
 In die meeste omgewings word die UTS namespace die beste as ’n ondersteunende isolasielaag beskou. Dit is selde die eerste ding wat jy in ’n breakout ondersoek, maar dit vorm steeds deel van die algehele konsekwentheid en veiligheid van die container-aansig.
+
+## <span class="translation-source-anchor" id="references"></span>Verwysings
+
+- [1] [Linux-handleiding – `uts_namespaces(7)`](https://man7.org/linux/man-pages/man7/uts_namespaces.7.html)
+- [2] [OCI – Linux-houernaamruimtes](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md#namespaces)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
