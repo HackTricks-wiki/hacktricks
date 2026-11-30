@@ -79,7 +79,7 @@ ECB (Electronic Code Book) criptografa cada bloco de forma independente:
 - blocos de plaintext iguais → blocos de ciphertext iguais
 - isso vaza a estrutura e possibilita ataques do tipo cut-and-paste
 
-![Diagrama de blocos de descriptografia do modo ECB](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![Diagrama de blocos de descriptografia do modo ECB](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Ideia de detecção: padrão de token/cookie
 
