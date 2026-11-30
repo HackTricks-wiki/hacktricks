@@ -1,126 +1,121 @@
-# macOS Kernel ve System Extensions
+# <span class="translation-source-anchor" id="macos-kernel-ve-system-extensions"></span><span class="translation-source-anchor" id="macos-kernel--system-extensions"></span>macOS çekirdeği ve sistem uzantıları
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## XNU Kernel
+## <span class="translation-source-anchor" id="xnu-kernel"></span>XNU çekirdeği
 
-**macOS'un çekirdeği XNU'dur** ve bu ad "X is Not Unix" ifadesinin kısaltmasıdır. Bu kernel temel olarak **Mach microkernel** (daha sonra ele alınacaktır) **ve** Berkeley Software Distribution (**BSD**) unsurlarından oluşur. XNU ayrıca **I/O Kit adı verilen bir sistem aracılığıyla kernel driver'ları** için bir platform sağlar. XNU kernel'i Darwin open source projesinin bir parçasıdır; bu da **kaynak koduna herkesin özgürce erişebileceği** anlamına gelir.
+**macOS'un çekirdeği XNU'dur**. Adı, “X is Not Unix” ifadesinden gelir. XNU, Mach'ı, BSD bileşenlerini ve C++ ile yazılmış I/O Kit sürücü çerçevesini birleştiren hibrit bir çekirdektir. Apple, `osfmk`, `bsd` ve `iokit` alt sistemleri dahil olmak üzere XNU kaynak ağacını yayımlar. <sup>[[1]](#references)</sup><sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
 
-Bir security researcher veya Unix developer açısından **macOS**, şık bir GUI'ye ve çeşitli özel uygulamalara sahip bir **FreeBSD** sistemi gibi **oldukça benzer** görünebilir. BSD için geliştirilen uygulamaların çoğu, değişiklik yapılmasına gerek kalmadan macOS üzerinde derlenip çalıştırılabilir; çünkü Unix kullanıcılarının aşina olduğu command-line araçlarının tamamı macOS'ta bulunur. Ancak XNU kernel'i Mach'ı içerdiğinden, geleneksel Unix-benzeri bir sistem ile macOS arasında bazı önemli farklılıklar vardır ve bu farklılıklar potansiyel sorunlara yol açabilir veya benzersiz avantajlar sağlayabilir.
+Bir güvenlik araştırmacısı veya Unix geliştiricisi açısından **macOS**, şık bir grafik arayüze ve çok sayıda özel uygulamaya sahip bir **FreeBSD** sistemine oldukça **benzer** görünebilir. Unix kullanıcılarının alıştığı komut satırı araçları macOS'ta da bulunduğu için BSD için geliştirilmiş çoğu uygulama, değiştirilmeden macOS'ta derlenip çalıştırılabilir. Ancak XNU, Mach'ı içerdiği için macOS ile geleneksel Unix benzeri sistemler arasında önemli farklar vardır. Bu farklar sorunlara yol açabilir veya kendine özgü avantajlar sağlayabilir.
 
-XNU'nun open source sürümü: [https://opensource.apple.com/source/xnu/](https://opensource.apple.com/source/xnu/)
+XNU'nun açık kaynak sürümlerine Apple'ın resmî dağıtım deposundan ulaşılabilir. <sup>[[1]](#references)</sup>
 
 ### Mach
 
-Mach, **UNIX-compatible** olacak şekilde tasarlanmış bir **microkernel**'dir. Temel tasarım ilkelerinden biri, **kernel** space'te çalışan **code** miktarını **azaltmak** ve bunun yerine file system, networking ve I/O gibi tipik kernel işlevlerinin çoğunun **user-level task'ler** olarak **çalışmasına** izin vermekti.
+Mach, **UNIX uyumlu** olacak şekilde tasarlanmış bir **mikro çekirdektir**. Temel tasarım ilkelerinden biri, **çekirdek** alanında çalışan **kod** miktarını **en aza indirmek** ve dosya sistemi, ağ ve G/Ç gibi yaygın çekirdek işlevlerinin **kullanıcı alanı görevleri olarak çalışmasını sağlamaktı**.
 
-XNU'da Mach; processor scheduling, multitasking ve virtual memory management gibi bir kernel'in normalde yönettiği **kritik düşük seviyeli işlemlerin çoğundan sorumludur**.
+XNU'da Mach, işlemci zamanlama, çoklu görev ve sanal bellek yönetimi gibi, genellikle çekirdeğin yürüttüğü **birçok kritik düşük seviyeli işlemden sorumludur**.
 
 ### BSD
 
-XNU **kernel'i**, **FreeBSD** projesinden türetilen önemli miktarda code da **içerir**. Bu code, Mach ile birlikte ve aynı address space içinde kernel'in bir parçası olarak **çalışır**. Ancak XNU içindeki FreeBSD code'u, Mach ile uyumluluğunu sağlamak için değişiklikler gerektiğinden orijinal FreeBSD code'undan önemli ölçüde farklı olabilir. FreeBSD, aşağıdakiler de dahil olmak üzere birçok kernel işlemine katkı sağlar:
+XNU **çekirdeği**, **FreeBSD** projesinden türetilmiş önemli miktarda kodu da **içerir**. Bu kod, aynı adres alanında **Mach ile birlikte çekirdeğin bir parçası olarak çalışır**. Mach ile uyumluluk için değişiklikler yapıldığından XNU'daki FreeBSD kodu özgün FreeBSD kodundan önemli ölçüde farklı olabilir. FreeBSD aşağıdakiler dahil birçok çekirdek işlevine katkıda bulunur:
 
-- Process management
-- Signal handling
-- User ve group management dahil olmak üzere temel security mekanizmaları
-- System call altyapısı
-- TCP/IP stack ve sockets
-- Firewall ve packet filtering
+- Süreç yönetimi
+- Sinyal işleme
+- Kullanıcı ve grup yönetimi dahil temel güvenlik mekanizmaları
+- Sistem çağrısı altyapısı
+- TCP/IP yığını ve soketler
+- Güvenlik duvarı ve paket filtreleme
 
-Farklı kavramsal çerçeveleri nedeniyle BSD ile Mach arasındaki etkileşimi anlamak karmaşık olabilir. Örneğin BSD, temel execution unit olarak process'leri kullanırken Mach, thread'ler temelinde çalışır. Bu uyumsuzluk XNU'da, her BSD process'inin tam olarak bir Mach thread içeren bir Mach task ile **ilişkilendirilmesiyle** giderilir. BSD'nin fork() system call'u kullanıldığında, kernel içindeki BSD code'u bir task ve thread structure oluşturmak için Mach function'larını kullanır.
+BSD ile Mach farklı modellere dayandığından aralarındaki etkileşimi anlamak zor olabilir. BSD temel yürütme birimi olarak süreçleri kullanırken Mach iş parçacıklarını esas alır. XNU bu farkı, **her BSD sürecini tam olarak bir Mach iş parçacığı içeren bir Mach göreviyle eşleştirerek** giderir. BSD'nin fork() sistem çağrısı kullanıldığında çekirdekteki BSD kodu, bir görev ve iş parçacığı yapısı oluşturmak için Mach işlevlerini çağırır.
 
-Ayrıca **Mach ve BSD farklı security modellerini korur**: **Mach'ın** security modeli **port rights**'e dayanırken BSD'nin security modeli **process ownership** temelinde çalışır. Bu iki model arasındaki farklılıklar zaman zaman local privilege-escalation vulnerability'lerine yol açmıştır. Tipik system call'ların yanı sıra, user-space programlarının kernel ile etkileşim kurmasına izin veren **Mach traps** de vardır. Bu farklı unsurlar birlikte macOS kernel'inin çok yönlü, hybrid architecture yapısını oluşturur.<sup>[[1]](#references)</sup>
+Ayrıca **Mach ile BSD farklı güvenlik modelleri kullanır**. Mach modeli port haklarına dayanır. BSD modeli ise süreç kimlik bilgilerini ve sahipliğini dikkate alır. Bu modellerin sınırındaki farklılıklar geçmişte yerel yetki yükseltmeye olanak vermiştir. Kullanıcı alanı, Mach trap'leri ve BSD sistem çağrıları üzerinden bu katmanlarla etkileşir. Bu öğeler macOS çekirdeğinin hibrit mimarisini oluşturur.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-### I/O Kit - Drivers
+### <span class="translation-source-anchor" id="io-kit---drivers"></span>I/O Kit ve sürücüler
 
-I/O Kit, XNU kernel içindeki open-source, object-oriented bir **device-driver framework**'üdür ve **dynamically loaded device driver'ları** yönetir. Modular code'un kernel'e anlık olarak eklenmesine izin vererek çeşitli donanımları destekler.
+I/O Kit, XNU'nun açık kaynaklı ve nesne yönelimli aygıt sürücüsü çerçevesidir. Geçmişte çekirdek uzantıları bunu modüler sürücü kodunu dinamik olarak çekirdeğe yüklemek için kullanıyordu. Modern macOS sürümlerinde, desteklenen sürücülerin giderek daha çoğu kullanıcı alanındaki DriverKit uzantılarına taşınıyor. I/O Kit ayrıca, süreçlerin sürücülerle iletişim kurmasını sağlayan kullanıcı istemcisi arayüzleri sunar. Ayrı sayfada I/O Kit kayıt dizini, eşleştirme modeli, kullanıcı istemcileri ve saldırı yüzeyi açıklanır.<sup>[[1]](#references)</sup><sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 macos-iokit.md
 {{#endref}}
 
-### macOS Architecture İçindeki Coprocessor'lar
+### <span class="translation-source-anchor" id="macos-architecture-içindeki-coprocessorlar"></span><span class="translation-source-anchor" id="coprocessors-and-dedicated-security-hardware"></span>Yardımcı işlemciler ve özel güvenlik donanımı
 
-Apple platformları, latency-sensitive işleri main core'ların üzerinden almak ve security-critical işlevleri izole etmek için çeşitli coprocessor'lara dayanır.
+Apple Silicon veya T2 çipli Mac'ler, kendi Boot ROM'u ve AES motoru bulunan bir **Secure Enclave** içerir. Secure Enclave güvenli anahtar üretimini ve saklamayı, biyometrik işlemeyi ve veri koruma özelliklerinin kullandığı anahtar hiyerarşisini destekler. Apple platformları, gecikmeye duyarlı işleri ana CPU çekirdeklerinden almak ve güvenlik açısından kritik işlevleri yalıtmak için başka yardımcı işlemciler de kullanır. Görevler ve arayüzler, modele ve işletim sistemi sürümüne göre değişir. Düşük seviyeli firmware ve mesaj kutusu ayrıntıları uygulamaya bağlı olduğundan bunları ilgili aygıtta doğrulayın. <sup>[[2]](#references)</sup>
 
-- **Secure Enclave Processor (SEP)**: Kendi microkernel'i ve secure boot chain'i bulunan özel bir ARM core'udur ve genellikle **EL3/secure world** üzerinde çalışır. Etkileşim, macOS'ta EL1 seviyesindeki mailbox driver'ları üzerinden gerçekleşir.
-- Attack surface: SEP firmware update'leri ve istekleri proxy'leyen user-space daemon'ları (`seputil`, `securityd`).
-- Impact of compromise: Uzun vadeli key'leri leak etmek, biometric gating'i bypass etmek ve FileVault veya Apple Pay protections'ı kırmak.
-- **System Management Controller (SMC)**: ARM exception level'larının dışında bir microcontroller üzerinde proprietary firmware çalıştırır. macOS (EL1), ona I/O Kit user client'ları üzerinden erişir.
-- Attack surface: USB-C power delivery message'ları, fan/battery management interface'leri ve firmware update path'leri.
-- Impact of compromise: Thermal limit'leri değiştirmek, sahte sensor data enjekte etmek, gücü kesmek veya kalıcı NVRAM backdoor'ları yerleştirmek.
-- **T1/T2 Security Chips**: Kendi ARM core'ları üzerinde, büyük ölçüde EL1/EL3 seviyelerinde bridgeOS (watchOS-derived) çalıştırır. macOS, IOKit tarafından yönetilen PCIe/USB-like channel'lar üzerinden iletişim kurar.
-- Attack surface: DFU/restore path'leri, `tccd` gibi servisler tarafından sunulan IPC endpoint'leri ve T2'ye bridge edilen media pipeline'ları.
-- Impact of compromise: Secure boot'u devre dışı bırakmak, SSD içeriğini decrypt etmek, camera/mic gating'i ele geçirmek veya stealth persistence için HID input'u taklit etmek.
-- **Display Coprocessor (DCP)**: DART (Apple'ın IOMMU'su) tarafından korunan izole bir address space içinde EL1 seviyesinde firmware çalıştırır.
-- Attack surface: `DCPAVService` interface'leri, paylaşılan descriptor buffer'ları ve firmware image parsing.
-- Impact of compromise: Arbitrary frame'ler enjekte etmek, framebuffer'ları snoop etmek veya DoS için display pipeline'ını çalışamaz duruma getirmek.
-- **Apple Neural Engine (ANE)**: Özel bir ML cluster üzerinde microcode çalıştırır (ARM EL level'ları yoktur). macOS, işleri `ANECompilerService` ve IOKit üzerinden schedule eder.
-- Attack surface: Compiled model binary'leri (`.ane`), custom kernel'ları besleyen Core ML API'leri ve firmware loader'ları.
-- Impact of compromise: ML model'lerini değiştirmek veya exfiltrate etmek, işlenmiş audio/vision data'sını leak etmek veya on-device inference'ı sabote etmek.
-- **AGX GPU**: Firmware, scheduler içeren custom GPU core'ları üzerinde çalışır; EL0, Metal command'larını gönderir ve EL1 bunları validate eder.
-- Attack surface: Metal shader compiler, shared buffer mapping API'leri ve `com.apple.AGXFirmware` ioctl interface'leri.
-- Impact of compromise: System memory'ye DMA erişimi, GPU driver'ları üzerinden sandbox escape veya kalıcı firmware implant'ları.
-- **Apple Video Encoder (AVE)**: Firmware, Media Engine üzerinde EL1-like bir sandbox içinde çalışır. macOS, VideoToolbox ve `AppleAVE2` üzerinden etkileşim kurar.
-- Attack surface: Codec bitstream'leri, parameter set'leri, user-supplied buffer'lar ve firmware update blob'ları.
-- Impact of compromise: Uncompressed frame'leri leak etmek, DRM'i bypass etmek veya DMA engine'lerine erişimi olan code execution elde etmek.
-- **Image Signal Processor (ISP)**: Media Engine cluster içinde secure firmware çalıştırır; macOS camera driver'ları EL1 seviyesinde çalışır.
-- Attack surface: Camera HAL'leri, RAW frame descriptor'ları, ISP configuration queue'ları ve firmware update'leri.
-- Impact of compromise: Raw camera feed'lerini sessizce capture etmek, privacy indicator'larını devre dışı bırakmak veya sahte görüntüler enjekte etmek.
-- **AMX Matrix core'ları**: Yeni instruction'lar aracılığıyla EL0/EL1 seviyelerinde sunulan coprocessor unit'leri olarak çalışır.
-- Attack surface: AMX state'in kernel virtualization'ı (`thread_set_state`, context switch'leri) ve user-space code generation.
-- Impact of compromise: Diğer process'lerin tile register'larını leak etmek, workload'ları fingerprint etmek veya kernel memory corruption üzerinden privilege escalation gerçekleştirmek.
+Bir güvenlik incelemesinde macOS'un saldırı yüzeyinin sıradan kullanıcı süreçlerinin ve XNU çekirdeğinin ötesine uzandığını göz önünde bulundurun. Sürücüler, firmware ayrıştırıcıları, paylaşımlı bellek arayüzleri ve I/O Kit ya da DriverKit kullanıcı istemcileri özel donanıma erişime aracılık edebilir. Bir açığın kullanılmasının etkisini değerlendirmeden önce bileşeni, donanım neslini ve güven sınırını doğrulayın.
 
-Modern macOS, bu coprocessor'ları chain of trust içindeki trusted component'ler olarak ele alır. SEP, SMC ve T2 firmware'leri Apple tarafından sign edilir ve handshake protocol'leri (genellikle mailbox veya I/O Kit family'leri üzerinden uygulanır), yalnızca authenticated firmware'in isteklere hizmet verebilmesini sağlamak için challenge-response check'leri içerir.
+Aşağıdaki tablo, Mac modeline göre geçerliliği değişen düşük seviyeli inceleme noktalarını bir araya getirir. Apple, Secure Enclave'i ve donanım güvenlik sınırını belgeler. Asahi Linux ve `m1n1`, Apple Silicon aygıtları ve bu aygıtların yardımcı işlemcileriyle iletişim konusunda tersine mühendislik kaynakları sunar. <sup>[[2]](#references)</sup><sup>[[7]](#references)</sup><sup>[[8]](#references)</sup>
 
-### IPC - Inter Process Communication
+| Bileşen | Aygıtta doğrulanacak mimari özellikler ve saldırı yüzeyi | Ele geçirilmenin olası etkileri |
+| --- | --- | --- |
+| **Secure Enclave Processor (SEP)** | Kendi mikro çekirdeğine, Boot ROM'una ve güvenli önyükleme zincirine sahip özel ARM işlemcisi. Genellikle ayrı, güvenli bir ortamda çalıştığı belirtilir. Kullanılan istisna seviyeleri SoC'ye göre değişir. SEP firmware güncellemelerini, macOS'ta mesaj kutularıyla iletişim kuran sürücüleri ve `seputil` ile `securityd` gibi kullanıcı alanı aracılarını inceleyin. | Uzun ömürlü anahtar malzemesinin açığa çıkması, biyometrik politikaların atlatılması veya FileVault ve Apple Pay korumalarının zayıflaması. |
+| **System Management Controller (SMC)** | Uygulama işlemcisinin olağan ARM istisna seviyesi modelinin dışında kalan bir denetleyicide çalışan kapalı kaynaklı firmware. macOS, platform ve I/O Kit sürücüleri üzerinden hizmetlerine erişir. USB-C güç girişini, fan ve pil yönetimini, sensör arayüzlerini ve firmware güncelleme yollarını inceleyin. | Isı sınırlarının atlatılması, güç beslemesinin değiştirilmesi, sahte sensör verileri, hizmet reddi veya firmware ya da NVRAM üzerinde kalıcılık. |
+| **T1/T2 güvenlik çipleri** | bridgeOS çalıştıran, kendi ARM yürütme ortamlarına ve güvenli önyükleme yollarına sahip ayrı Apple SoC'leri. macOS ile genellikle PCIe veya USB benzeri olarak tanımlanan ve I/O Kit sürücülerinin aracılık ettiği aygıt kanalları üzerinden iletişim kurarlar. DFU ve geri yükleme yollarını, `tccd` ile ilişkili IPC'yi, köprü üzerinden geçen medya işleme akışlarını ve giriş hizmetlerini inceleyin. | Güvenli önyüklemenin zayıflaması, SSD anahtarlarının açığa çıkması, kamera ya da mikrofon erişim denetimlerinin kötüye kullanılması veya HID girdisinin taklit edilmesi. |
+| **Display Coprocessor (DCP)** | Tersine mühendislik çalışmalarında görüntü firmware'inin, paylaşılan tanımlayıcı tamponları, DCP hizmet arayüzleri ve DART IOMMU koruması bulunan yalıtılmış bir ortamda çalıştığı belirtilir. `DCPAVService` ile ilişkili arayüzlere ve firmware görüntüsü ayrıştırıcılarına bakın. Belirli bir istisna seviyesi çıkarsamadan önce SoC'yi doğrulayın. | İstenen görüntü karelerinin eklenmesi, kare tamponunun açığa çıkması veya görüntü işleme akışında hizmet reddi. |
+| **Apple Neural Engine (ANE)** | Genel amaçlı ARM çekirdeğinden ayrı, makine öğrenimine ayrılmış bir küme. macOS bu kümeye Core ML, `ANECompilerService` gibi derleyici hizmetleri, derlenmiş `.ane` modelleri, I/O Kit arayüzleri ve firmware yükleyicileri üzerinden erişir. | Modellerin veya işlenmiş ses ve görüntü verilerinin açığa çıkması, çıkarım sonuçlarının değiştirilmesi veya bir ayrıştırıcı ya da sürücü hatası üzerinden yetki yükseltme. |
+| **AGX GPU** | Firmware, kendi zamanlayıcısı olan özel GPU çekirdeklerinde çalışır. EL0 uygulamaları, `com.apple.AGXFirmware` gibi AGX sürücü ve firmware bileşenlerini de içeren, çekirdeğin doğruladığı arayüzlerden Metal komutları ve paylaşımlı tamponlar gönderir. | DMA üzerinden erişilebilen belleğin açığa çıkması, GPU sürücüsü üzerinden sandbox'tan kaçış veya firmware'in kalıcı olarak ele geçirilmesi. |
+| **Apple Video Encoder ve medya motorları** | Tersine mühendislik kaynakları, medya firmware'inin EL1 benzeri yalıtılmış bir ortamda çalıştığını belirtir. Codec bit akışları, parametre kümeleri, kullanıcı denetimindeki tamponlar, VideoToolbox ve `AppleAVE2` gibi sürücü aileleri, ayrıştırıcı incelemesinde önemli noktalardır. | Sıkıştırılmamış karelerin açığa çıkması, DRM'nin atlatılması veya DMA motorlarına erişebilen kod çalıştırma. |
+| **Image Signal Processor (ISP)** | Güvenli kamera işleme firmware'i medya motoru kümesiyle ilişkilidir. macOS kamera sürücüleri ise uygulama işlemcisinde çalışır. Kamera HAL'leri, ham kare tanımlayıcıları, ISP yapılandırma kuyrukları, I/O Kit arayüzleri ve firmware güncellemeleri incelenebilecek başlıca alanlardır. | Ham görüntülerin fark edilmeden alınması, gizlilik göstergelerinin atlatılması, sahte görüntü üretimi veya sürücü ya da firmware'in ele geçirilmesi. |
+| **AMX matris birimleri** | Yardımcı işlemcilere benzeyen bu birimlere, üretilmiş kullanıcı alanı veya çekirdek kodunun kullanabildiği mimariye özgü komutlarla erişilir. Çekirdeğin AMX durumunu sanallaştırmasını, bağlam geçişlerini, `thread_set_state` işlevini ve kullanıcı alanında kod üretimini inceleyin. | Matris yazmaçlarının süreçler arasında sızması, iş yüklerinin ayırt edilmesi veya çekirdeğin durum yönetiminin bozulması üzerinden yetki yükseltme. |
+
+Bu yardımcı işlemciler, platformun güven zincirinin parçasıdır. Apple, T2 çipi ve Secure Enclave için ayrı güvenli önyükleme süreçlerini, Apple imzalı yazılım güncellemelerinin yetkilendirilmesini ve yardımcı işlemci firmware bütünlüğünün korunmasını belgeler. Tersine mühendislikle incelenen bileşenler ayrıca kimlik doğrulamalı mesaj kutusu veya sürücü protokolleri kullanabilir. Bir sorgu-yanıt el sıkışmasının varlığı öne sürülüyorsa bunu ilgili donanım ve firmware üzerinde doğrulayın. Uygulama bileşene göre değişebilir. <sup>[[2]](#references)</sup><sup>[[10]](#references)</sup><sup>[[11]](#references)</sup>
+
+### <span class="translation-source-anchor" id="ipc---inter-process-communication"></span>IPC ve süreçler arası iletişim
 
 {{#ref}}
 ../macos-proces-abuse/macos-ipc-inter-process-communication/
 {{#endref}}
 
-## macOS Kernel Extensions
+## <span class="translation-source-anchor" id="macos-kernel-extensions"></span>macOS çekirdek uzantıları
 
-macOS, code'un çalışacağı yüksek privilege'lar nedeniyle Kernel Extensions'ı (.kext) yükleme konusunda **son derece kısıtlayıcıdır**. Aslında default olarak, bir bypass bulunmadıkça, bunu yapmak neredeyse imkansızdır.
+macOS, bu kodun yüksek yetkilerle çalışması nedeniyle **çekirdek uzantılarının yüklenmesini ciddi biçimde kısıtlar** (.kext). Varsayılan ayarlarda bu kısıtlamalar aşılmadıkça yükleme neredeyse imkânsızdır.
 
-Aşağıdaki sayfada macOS'un **kernelcache** içine yüklediği `.kext` dosyasını nasıl kurtarabileceğinizi de görebilirsiniz:
+Sonraki sayfa, macOS'un **çekirdek önbelleğine** yüklediği `.kext` dosyalarının nasıl çıkarılacağını da açıklar:
 
 {{#ref}}
 macos-kernel-extensions.md
 {{#endref}}
 
-### macOS System Extensions
+### <span class="translation-source-anchor" id="macos-system-extensions"></span>macOS sistem uzantıları
 
-macOS, Kernel Extensions kullanmak yerine System Extensions'ı oluşturmuştur; bunlar kernel ile etkileşim kurmak için user level API'leri sunar. Bu sayede developer'lar kernel extension kullanmaktan kaçınabilir.
+macOS, birçok güvenlik ve ağ bileşeninin ve sürücünün çekirdek yerine kullanıcı alanında çalışabilmesi için sistem uzantıları ve DriverKit sunar. Apple, gerekli işlevleri sağladıklarında bu mekanizmaların kullanılmasını önerir. <sup>[[3]](#references)</sup>
 
 {{#ref}}
 macos-system-extensions.md
 {{#endref}}
 
 
-### Cryptexes ve RSR (Rapid Security Response)
+### <span class="translation-source-anchor" id="rapid-security-response-rsr"></span><span class="translation-source-anchor" id="cryptexes-ve-rsr-rapid-security-response"></span><span class="translation-source-anchor" id="cryptexes-and-rapid-security-responses"></span>Cryptex ve Hızlı Güvenlik Yanıtları
 
-- **Cryptex**, **CRYPTographically-sealed EXtension** ifadesinin kısaltmasıdır. Apple'ın major OS update'leri arasında değişme ihtimali daha yüksek olan OS bölümlerini (framework'ler, shared library'ler, app'ler) barındırmak için kullandığı sealed disk image'dır (container).
-- macOS ve iOS'ta cryptex'lerin içine yerleştirilen component'ler, tüm system volume yeniden seal edilmeden RSR aracılığıyla **patch edilebilir veya değiştirilebilir**.
-- Cryptex'ler, boot firmware'in yanında **Preboot volume** üzerinde bulunur ve runtime sırasında OS file system'ına graft edilir.
-- Cryptex içeriğinin yüklenmesi validation içerir: Sistem file seal'lerini, manifest'leri ve root hash'leri kontrol eder, ardından cryptex içeriğini mount eder veya "graft" eder; böylece runtime sırasında app'ler mevcut olduğunda cryptex sürümlerini kullanır.
-- Boot log'larında cryptex loading, kernel initialization'dan sonra ancak full system service'leri başlamadan önce gerçekleşir.
+**Cryptex** (kriptografik olarak mühürlenmiş uzantı), Apple'ın seçili işletim sistemi bileşenlerini mühürlü sistem biriminden ayrı olarak dağıtıp bağlamasını sağlayan mühürlü bir disk görüntüsüdür. Hızlı Güvenlik Yanıtları (Rapid Security Responses, RSR), desteklenen işletim sistemi sürümlerine tam güncellemeler arasında önemli düzeltmeler dağıtmak için bu mekanizmayı kullanıyordu. Cryptex'in düzeni, önyüklemeye nasıl bağlandığı ve yanıtların sunulup sunulmadığı sürüme bağlıdır. Eski bir düzeni temel almadan önce bu ayrıntıları ilgili sistemde doğrulayın. <sup>[[4]](#references)</sup><sup>[[9]](#references)</sup>
 
+Apple'ın RSR destekleyen işletim sistemleri için belgelenmiş uygulama ayrıntıları şunlardır:
 
-#### Rapid Security Response (RSR)
-
-- **RSR**, **normal OS update'leri arasındaki security patch'lerini** dağıtmak için Apple'ın kullandığı mekanizmadır. Vulnerable bölümleri (örneğin library'ler ve framework'ler) core system volume'a dokunmadan update etmek için cryptex içeriğini hedefler.
-- Bir RSR update uygulanırken device, Apple'ın signing server'ından bir **Cryptex1 Image4 manifest** ister. Bu manifest, device'a ve yeni cryptex içeriğine cryptographic olarak bağlanır.
-- Base system için mevcut AP boot ticket, RSR tarafından **değiştirilmez**. Patch, sealed base OS üzerinde additive olarak çalışır.
-- macOS'ta belirli patched component'ler (örneğin Safari), app yeniden başlatılır başlatılmaz aktif hale gelir; her zaman full system restart gerekmez.
-- RSR'ler **removable**'dır: Her biri hem bir patch hem de base OS version'a geri dönmeyi sağlayan bir "antipatch" ile birlikte gelir. Removal sırasında cryptex içeriği geri alınır.
-- RSR update'leri genellikle full OS update'lerinden çok daha küçüktür ve yüklenmeleri için daha düşük battery state gerekir.
+- Hızlı Güvenlik Yanıtı almaya uygun çerçeveler, paylaşımlı kitaplıklar ve uygulamalar, Preboot birimindeki optimize edilmiş ve kriptografik olarak mühürlenmiş disk görüntülerine taşındı.
+- Bir RSR, tüm sistem birimini yeniden mühürlemeden cryptex'i barındıran görüntüyü yamalayabilir.
+- Cryptex içeriği, çekirdekten sonra başlatılır. Dosya sistemi mühürleri, ölçümler ve güven önbellekleri ayrı bir Image4 biletinde temsil edilir.
+- Çalışma sırasında doğrulanmış cryptex içeriği, işletim sisteminin ad alanına bağlanır veya dahil edilir. Böylece uygulamalar cryptex'in sunduğu sürümleri bulabilir. Teknik önyükleme açıklamaları, tüm sistem hizmetleri kullanılabilir olmadan önce manifestonun ve kök hash değerinin doğrulanmasını da kaydeder.
+- Bir RSR kurulurken aygıt, Apple'ın imzalama hizmetinden aygıta bağlı bir Cryptex1 Image4 manifestosu ister. Uygulama işlemcisinin mevcut önyükleme bileti korunur.
+- macOS'ta Safari'nin bileşenleri gibi bazı yamalanmış uygulama öğeleri, sistemin tamamı yeniden başlatılmadan, yalnızca uygulama yeniden açıldığında etkin olabilir.
+- Apple sorunlu bir yanıtı geri çekebilir. Kullanıcı da desteklenen bir sistemde RSR'yi kaldırıp daha sonra yeniden uygulayabilir.
+- İlk RSR sürümlerinin teknik açıklamaları, geri alma bileşenini **antipatch** olarak adlandırır. Bu bileşen, cryptex içeriğini işletim sisteminin temel sürümündeki biçimine döndürür.
+- RSR indirmeleri genellikle tam sistem güncellemelerinden daha küçüktür. Geçmişte daha düşük asgari pil düzeyi gibi daha esnek kurulum koşulları vardı. Bu koşullar değişebilir.
 
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [The Mac Hacker's Handbook](https://www.amazon.com/-/es/Charlie-Miller-ebook-dp-B004U7MUMU/dp/B004U7MUMU/ref=mt_other?_encoding=UTF8&me=&qid=)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis](https://taomm.org/vol1/analysis.html)
+- [1] [Apple Open Source - XNU](https://github.com/apple-oss-distributions/xnu)
+- [2] [Apple Platform Security - Hardware security overview](https://support.apple.com/guide/security/hardware-security-overview-secf020d1074/web)
+- [3] [Apple Developer - System Extensions](https://developer.apple.com/documentation/systemextensions)
+- [4] [Apple Support - Rapid Security Responses](https://support.apple.com/en-us/102657)
+- [5] [The Mac Hacker's Handbook](https://www.amazon.com/-/es/Charlie-Miller-ebook-dp-B004U7MUMU/dp/B004U7MUMU/)
+- [6] [The Art of Mac Malware, Vol. 1 - Analysis](https://taomm.org/)
+- [7] [Asahi Linux - Apple-silicon platform documentation](https://asahilinux.org/docs/)
+- [8] [Asahi Linux - `m1n1` Apple-silicon experimentation tools](https://github.com/AsahiLinux/m1n1)
+- [9] [Apple Platform Security - Rapid Security Responses in Apple operating systems](https://support.apple.com/guide/security/sec87fc038c2/web)
+- [10] [Apple Platform Security - Secure software updates](https://support.apple.com/guide/security/secure-software-updates-secf683e0b36/web)
+- [11] [Apple Platform Security - Operating system integrity](https://support.apple.com/guide/security/sec8b776536b/web)
 
 {{#include ../../../banners/hacktricks-training.md}}
