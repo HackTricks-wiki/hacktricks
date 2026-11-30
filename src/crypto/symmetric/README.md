@@ -79,7 +79,7 @@
 - ίσα plaintext blocks → ίσα ciphertext blocks
 - αυτό προκαλεί leak της δομής και επιτρέπει επιθέσεις τύπου cut-and-paste
 
-![Διάγραμμα block αποκρυπτογράφησης της λειτουργίας ECB](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ECB_decryption.svg/601px-ECB_decryption.svg.png)
+![Διάγραμμα block αποκρυπτογράφησης της λειτουργίας ECB](https://upload.wikimedia.org/wikipedia/commons/e/e6/ECB_decryption.svg)
 
 ### Ιδέα εντοπισμού: μοτίβο token/cookie
 
