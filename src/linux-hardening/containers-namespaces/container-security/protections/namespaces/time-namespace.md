@@ -4,7 +4,7 @@
 
 ## Tổng quan
 
-Time namespace ảo hóa một số đồng hồ kiểu đơn điệu thay vì đồng hồ thời gian thực của host. Trên thực tế, điều này có nghĩa là các độ lệch riêng tư áp dụng cho **`CLOCK_MONOTONIC`** và **`CLOCK_BOOTTIME`**, cùng các dạng liên quan chặt chẽ là **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** và **`CLOCK_BOOTTIME_ALARM`**. Nó không ảo hóa **`CLOCK_REALTIME`**, vì vậy `date` và logic kiểm tra thời hạn chứng chỉ vẫn quan sát đồng hồ thời gian thực của host, trừ khi có cơ chế khác can thiệp.<sup>[[1]](#references)</sup>
+Time namespace ảo hóa một số đồng hồ kiểu đơn điệu thay vì đồng hồ thời gian thực của host. Trên thực tế, điều này có nghĩa là các độ lệch riêng tư áp dụng cho **`CLOCK_MONOTONIC`** và **`CLOCK_BOOTTIME`**, cùng các dạng liên quan chặt chẽ là **`CLOCK_MONOTONIC_COARSE`**, **`CLOCK_MONOTONIC_RAW`** và **`CLOCK_BOOTTIME_ALARM`**. Nó **không** ảo hóa **`CLOCK_REALTIME`**, vì vậy `date` và logic kiểm tra thời hạn chứng chỉ vẫn quan sát đồng hồ thời gian thực của host, trừ khi có cơ chế khác can thiệp.<sup>[[1]](#references)</sup>
 
 Mục đích chính là cho phép một tiến trình quan sát các độ lệch thời gian đã trôi qua được kiểm soát mà không làm thay đổi góc nhìn thời gian toàn cục của host. Cách này hữu ích cho quy trình checkpoint/restore, kiểm thử xác định và hành vi runtime nâng cao. Đây thường không phải là biện pháp cô lập nổi bật như mount hoặc user namespace, nhưng vẫn góp phần giúp môi trường tiến trình tự chứa hơn.
 
@@ -35,7 +35,7 @@ Time namespace hơi khác thường so với mount, PID hoặc network namespace
 
 - `unshare(CLONE_NEWTIME)` tạo một time namespace mới cho **các tiến trình con trong tương lai**.
 - Task gọi lệnh vẫn ở time namespace hiện tại.
-- Vì vậy, khi gỡ lỗi quá trình thiết lập runtime, `/proc/<pid>/ns/time_for_children>` thường đáng chú ý hơn `/proc/<pid>/ns/time`.
+- Vì vậy, khi gỡ lỗi quá trình thiết lập runtime, `/proc/<pid>/ns/time_for_children` thường đáng chú ý hơn `/proc/<pid>/ns/time`.
 
 Thời điểm được phép ghi cũng đặc biệt. Phải ghi offset vào `/proc/<pid>/timens_offsets` trước khi time namespace mới được điền đầy đủ các task đang chạy; trên thực tế, runtime thực hiện việc này trong khoảng thời gian thiết lập ngắn giữa lúc tạo namespace và lúc khởi chạy payload cuối cùng. Khi đã có task chạy bên trong, các lần ghi sau sẽ thất bại với `EACCES`. Đây là lý do các runtime cấp thấp xử lý việc thiết lập time namespace như một bước bootstrap sớm, thay vì cố gắng chỉnh offset từ bên trong một tiến trình container đã khởi chạy.<sup>[[1]](#references)</sup>
 
