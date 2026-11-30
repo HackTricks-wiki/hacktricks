@@ -4,7 +4,7 @@
 
 ## 概要
 
-Time namespace は、host の wall clock ではなく、選択された monotonic-style clock を仮想化します。実際には、**`CLOCK_MONOTONIC`** と **`CLOCK_BOOTTIME`** に対する private offset に加え、密接に関連する **`CLOCK_MONOTONIC_COARSE`**、**`CLOCK_MONOTONIC_RAW`**、**`CLOCK_BOOTTIME_ALARM`** の view が対象になります。**`CLOCK_REALTIME`** は仮想化されないため、他の mechanism が干渉しない限り、`date` と certificate-expiry logic は引き続き host の wall clock を参照します。<sup>[[1]](#references)</sup>
+Time namespace は、host の wall clock ではなく、選択された monotonic-style clock を仮想化します。実際には、**`CLOCK_MONOTONIC`** と **`CLOCK_BOOTTIME`** に対する private offset に加え、密接に関連する **`CLOCK_MONOTONIC_COARSE`**、**`CLOCK_MONOTONIC_RAW`**、**`CLOCK_BOOTTIME_ALARM`** の view が対象になります。**`CLOCK_REALTIME`** は仮想化 **されない** ため、他の mechanism が干渉しない限り、`date` と certificate-expiry logic は引き続き host の wall clock を参照します。<sup>[[1]](#references)</sup>
 
 主な目的は、host の global time view を変更せずに、process が制御された経過時間の offset を観測できるようにすることです。これは checkpoint/restore workflow、deterministic testing、advanced runtime behavior に役立ちます。mount namespace や user namespace と同様の主要な isolation control になることは通常ありませんが、process environment をより self-contained にすることには寄与します。
 
@@ -67,15 +67,15 @@ sudo unshare -T --fork --monotonic 86400 --boottime 604800 --mount-proc bash
 Time namespace は mount namespace や PID namespace より新しく、広く使用されているわけではありません。OCI Runtime Specification v1.1 では `time` namespace と `linux.timeOffsets` field の明示的なサポートが追加され、modern runtime ではこのデータを kernel bootstrap flow に反映できるようになっています。最小限の OCI fragment は次のようになります:
 ```json
 {
-"linux": {
-"namespaces": [
-{ "type": "time" }
-],
-"timeOffsets": {
-"monotonic": 86400,
-"boottime": 600
-}
-}
+  "linux": {
+    "namespaces": [
+      { "type": "time" }
+    ],
+    "timeOffsets": {
+      "monotonic": 86400,
+      "boottime": 600
+    }
+  }
 }
 ```
 これは、time namespacingをニッチなkernel primitiveから、runtimeがportableに要求できるものへと変えるため重要です。また、runtimeの内部で明示的な同期ステップが必要な理由も説明しています。つまり、container payloadが新しいnamespaceに完全に入る前に、offsetを`/proc/<pid>/timens_offsets`へ書き込まなければなりません。
