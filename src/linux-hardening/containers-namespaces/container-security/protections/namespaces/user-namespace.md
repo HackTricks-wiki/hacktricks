@@ -2,15 +2,15 @@
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Overview
+## 概要
 
-user namespace は、namespace 内部で認識される user ID と group ID を、namespace 外部の異なる ID に kernel が map できるようにすることで、user ID と group ID の意味を変更します。これは、classic containers における歴史的な最大の問題に直接対処するため、現代の container protection の中でも特に重要なものの 1 つです。つまり、**container 内部の root が、host 上の root に近すぎる状態だった**という問題です。
+user namespace は、namespace 内部で認識される user ID と group ID を、namespace 外部の異なる ID に kernel が map できるようにすることで、user ID と group ID の意味を変更します。これは、classic containers における歴史的な最大の問題に直接対処するため、現代の container protection の中でも特に重要なものの 1 つです。つまり、**container 内部の root が、host 上の root に近すぎる状態だった**という問題です。 <sup>[[1]](#references)</sup>
 
 user namespace を使用すると、process は container 内部で UID 0 として実行されながら、host 上では unprivileged UID range に対応させることができます。これにより、その process は container 内の多くの作業では root のように振る舞いながら、host の観点からは大幅に低い権限しか持たなくなります。これですべての container security problem が解決するわけではありませんが、container compromise の影響は大きく変わります。
 
 ## Operation
 
-user namespace には、`/proc/self/uid_map` や `/proc/self/gid_map` などの mapping file があり、namespace ID が parent ID にどのように変換されるかを記述します。namespace 内部の root が unprivileged host UID に map されている場合、実際の host root を必要とする operation は、同じ重みを持たなくなります。これが、user namespace が **rootless containers** の中心となる理由であり、以前の rootful container default と、より現代的な least-privilege design の最大の違いの 1 つとなる理由です。
+user namespace には、`/proc/self/uid_map` や `/proc/self/gid_map` などの mapping file があり、namespace ID が parent ID にどのように変換されるかを記述します。namespace 内部の root が unprivileged host UID に map されている場合、実際の host root を必要とする operation は、同じ重みを持たなくなります。これが、user namespace が **rootless containers** の中心となる理由であり、以前の rootful container default と、より現代的な least-privilege design の最大の違いの 1 つとなる理由です。 <sup>[[1]](#references)</sup>
 
 この点は subtle ですが非常に重要です。container 内部の root は排除されるのではなく、**translated** されます。process は依然としてローカルでは root に近い environment を使用しますが、host はそれを full root として扱うべきではありません。
 
@@ -38,7 +38,7 @@ cat /proc/<pid>/gid_map
 ```
 ## Runtime Usage
 
-Rootless Podman は、user namespaces が第一級の security mechanism として扱われている最も明確な例の一つです。Rootless Docker も user namespaces に依存しています。Docker の userns-remap support は rootful daemon deployment の安全性も向上させますが、歴史的には compatibility 上の理由から、多くの deployment で無効化されたままでした。Kubernetes の user namespaces support は改善されていますが、adoption と defaults は runtime、distro、cluster policy によって異なります。Incus/LXC systems も、UID/GID shifting と idmapping の考え方に大きく依存しています。
+Rootless Podman は、user namespaces が第一級の security mechanism として扱われている最も明確な例の一つです。Rootless Docker も user namespaces に依存しています。Docker の `userns-remap` support は rootful daemon deployment の安全性も向上させますが、歴史的には compatibility 上の理由から、多くの deployment で無効化されたままでした。Kubernetes の user namespaces support は改善されていますが、adoption と defaults は runtime、distro、cluster policy によって異なります。Incus/LXC systems も、UID/GID shifting と idmapping の考え方に大きく依存しています。 対応する Kubernetes クラスターでは、Pod に `hostUsers: false` を設定するとユーザー名前空間を使用できます。 <sup>[[2]](#references)</sup> <sup>[[3]](#references)</sup> <sup>[[4]](#references)</sup>
 
 一般的な傾向は明らかです。user namespaces を真剣に利用する environment は、利用しない environment よりも、「container root とは実際には何を意味するのか」という問いに対して、通常はより適切な答えを提供します。
 
@@ -109,10 +109,17 @@ cat /proc/self/setgroups 2>/dev/null   # GID-mapping restrictions for unprivileg
 ```
 ここで重要なのは次の点です。
 
-- プロセスが UID 0 で、`maps` にホストの root への直接的または非常に近いマッピングが示されている場合、そのコンテナははるかに危険です。
+- プロセスが UID 0 で、maps にホストの root への直接的または非常に近いマッピングが示されている場合、そのコンテナははるかに危険です。
 - root が非特権のホスト範囲にマッピングされている場合、これはより安全なベースラインであり、通常は実際の user namespace isolation を示します。
 - マッピングファイルは `id` 単体よりも価値があります。`id` は namespace 内部の identity しか表示しないためです。
 
 workload が UID 0 として実行され、マッピングがこれにホストの root が近く対応していることを示している場合、コンテナの残りの privileges はより厳格に解釈する必要があります。
+
+## <span class="translation-source-anchor" id="references"></span>参考資料
+
+- [1] [Linux マニュアル – `user_namespaces(7)`](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [2] [Docker – ユーザー名前空間でコンテナを分離する](https://docs.docker.com/engine/security/userns-remap/)
+- [3] [Kubernetes – ユーザー名前空間](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
+- [4] [Incus – セキュリティと非特権コンテナ](https://linuxcontainers.org/incus/docs/main/explanation/security/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
