@@ -82,7 +82,7 @@ sudo aa-easyprof /path/to/binary
 sudo apparmor_parser -a /etc/apparmor.d/path.to.binary
 ```
 
-Wanneer die binary verander en die policy opgedateer moet word, kan aa-logprof weierings in logs herspeel en die operateur help besluit of dit toegelaat of geweier moet word:
+Wanneer die binary verander en die policy opgedateer moet word, kan `aa-logprof` weierings in logs herspeel en die operateur help besluit of dit toegelaat of geweier moet word:
 
 ```bash
 sudo aa-logprof
@@ -264,7 +264,7 @@ As ’n container om operasionele redes reeds verhoogde voorregte het, maak dit 
 
 ## Runtime-verstekwaardes
 
-| Runtime / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
+| Looptydomgewing / platform | Verstektoestand | Verstekgedrag | Algemene handmatige verswakking |
 | --- | --- | --- | --- |
 | Docker Engine | By verstek geaktiveer op AppArmor-versoenbare gashere | Gebruik die `docker-default` AppArmor-profiel, tensy dit oorskryf word | `--security-opt apparmor=unconfined`, `--security-opt apparmor=<profile>`, `--privileged` |
 | Podman | Afhanklik van die gasheer | AppArmor word deur `--security-opt` ondersteun, maar die presiese verstekwaarde hang van die gasheer/runtime af en is nie so algemeen as Docker se gedokumenteerde `docker-default`-profiel nie | `--security-opt apparmor=unconfined`, `--security-opt apparmor=<profile>`, `--privileged` |
