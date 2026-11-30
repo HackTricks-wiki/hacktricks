@@ -17,7 +17,7 @@ Hay 4 tipos de restricciones:
 - **Responsible Constraints**: Restricciones aplicadas al **proceso que llama al servicio** en una comunicación XPC
 - **Library load constraints**: Se usan para describir selectivamente el código que se puede cargar
 
-Así, cuando un proceso intenta lanzar otro proceso —mediante una llamada a `execve(_:_:_:)` o `posix_spawn(_:_:_:_:_:_:)`—, el sistema operativo comprueba que el archivo **ejecutable** **satisfaga** su **propia restricción**. También comprueba que el ejecutable del **proceso padre** **satisfaga** la **restricción del padre** del ejecutable y que el ejecutable del proceso **responsable** **satisfaga la restricción del proceso responsable** del ejecutable. Si no se satisface alguna de estas restricciones de lanzamiento, el sistema operativo no ejecuta el programa.
+Así, cuando un proceso intenta lanzar otro proceso —mediante una llamada a `execve(_:_:_:)` o `posix_spawn(_:_:_:_:_:_:)`—, el sistema operativo comprueba que el archivo **ejecutable** **satisfaga** su **propia restricción**. También comprueba que el ejecutable del **proceso** **padre** **satisfaga** la **restricción del padre** del ejecutable y que el ejecutable del **proceso** **responsable** **satisfaga la restricción del proceso responsable** del ejecutable. Si no se satisface alguna de estas restricciones de lanzamiento, el sistema operativo no ejecuta el programa.
 
 Si al cargar una biblioteca no se cumple alguna parte de la **restricción de la biblioteca**, el proceso **no carga** esa biblioteca.
 
