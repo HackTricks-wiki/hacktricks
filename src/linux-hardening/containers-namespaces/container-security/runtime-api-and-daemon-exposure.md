@@ -217,7 +217,7 @@ find /run /var/run -maxdepth 3 \( -name 'buildkitd.sock' -o -name 'podman.sock' 
 
 ## Runtime 기본 설정
 
-| Runtime / platform | 기본 상태 | 기본 동작 | 일반적인 수동 약화 방법 |
+| 런타임 / 플랫폼 | 기본 상태 | 기본 동작 | 일반적인 수동 약화 방법 |
 | --- | --- | --- | --- |
 | Docker Engine | 기본적으로 로컬 Unix socket 사용 | `dockerd`는 로컬 socket에서 수신 대기하며 daemon은 대개 rootful입니다 | `/var/run/docker.sock` 마운트, `tcp://...:2375` 노출, `2376`에서 취약하거나 없는 TLS |
 | Podman | 기본적으로 Daemonless CLI 사용 | 일반적인 로컬 사용에는 장시간 실행되는 권한 있는 daemon이 필요하지 않습니다. `podman system service`가 활성화되면 API socket이 노출될 수 있습니다 | `podman.sock` 노출, service를 광범위하게 실행, rootful API 사용 |
