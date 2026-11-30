@@ -145,7 +145,7 @@ Odgovor je JSON rečnik sa važnim podacima kao što su:
 - Potpisan pomoću **sertifikata identiteta uređaja (iz APNS-a)**
 - **Lanac sertifikata** obuhvata istekli **Apple iPhone Device CA**
 
-![Korak 4: DEP check-in - Dobavljanje Activation Record-a - Korak 5: Preuzimanje profila: Potpisan pomoću sertifikata identiteta uređaja (iz APNS-a)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
+![Korak 4: DEP check-in - Dobavljanje Activation Record-a - Korak 5: Preuzimanje profila: Potpisan pomoću sertifikata identiteta uređaja (iz APNS-a)](<../../../images/image (567) (1) (2) (2) (2) (2) (2) (2) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (2) (2).png>)
 
 ### Korak 6: Instalacija profila
 
@@ -161,7 +161,7 @@ Odgovor je JSON rečnik sa važnim podacima kao što su:
 - Primer:
   - Certificate Payloads koriste CertificateService.xpc
 
-Activation profile koji obezbeđuje MDM dobavljač obično **sadrži sledeće payload-ove**:
+**Activation profile** koji obezbeđuje MDM dobavljač obično **sadrži sledeće payload-ove**:
 
 - `com.apple.mdm`: za **upis** uređaja u MDM
 - `com.apple.security.scep`: za bezbedno obezbeđivanje **klijentskog sertifikata** uređaju.
