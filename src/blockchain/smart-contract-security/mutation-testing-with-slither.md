@@ -128,7 +128,7 @@ Mutation testing が一度限りの手動レビューではなく audit pipeline
    - 例: value の保存、負にならない balance、authorization invariant、該当する場合は単調に増加する supply。
 
 5) true positive と semantic no-op を区別します。
-   - 例: 符号なしの値では `x > 0` → `x != 0` に意味がありません。
+   - 例: 符号なしの値 `x` では `x > 0` → `x != 0` に意味がありません。
 
 6) 生き残ったものが kill されるか、明示的に正当化されるまで campaign を再実行します。
 
