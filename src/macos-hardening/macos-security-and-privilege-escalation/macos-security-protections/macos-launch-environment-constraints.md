@@ -17,7 +17,7 @@ Postoje 4 vrste ograničenja:
 - **Responsible Constraints**: Ograničenja koja se primenjuju na **proces koji poziva servis** u XPC komunikaciji
 - **Library load constraints**: Ograničenja učitavanja biblioteka koriste se za selektivno opisivanje koda koji može da se učita
 
-Kada proces pokuša da pokrene drugi proces — pozivom `execve(_:_:_:)` ili `posix_spawn(_:_:_:_:_:_:)` — operativni sistem proverava da li **izvršna** datoteka **ispunjava** svoje **sopstveno Self Constraint ograničenje**. Takođe proverava da li izvršna datoteka **roditeljskog procesa** **ispunjava** **Parent Constraint ograničenje** izvršne datoteke i da li izvršna datoteka **odgovornog procesa** **ispunjava Responsible Process Constraint ograničenje izvršne datoteke**. Ako bilo koje od ovih ograničenja pokretanja nije ispunjeno, operativni sistem ne pokreće program.
+Kada proces pokuša da pokrene drugi proces — pozivom `execve(_:_:_:)` ili `posix_spawn(_:_:_:_:_:_:)` — operativni sistem proverava da li **izvršna** datoteka **ispunjava** svoje **sopstveno Self Constraint ograničenje**. Takođe proverava da li izvršna datoteka **roditeljskog** **procesa** **ispunjava** **Parent Constraint ograničenje** izvršne datoteke i da li izvršna datoteka **odgovornog** **procesa** **ispunjava Responsible Process Constraint ograničenje izvršne datoteke**. Ako bilo koje od ovih ograničenja pokretanja nije ispunjeno, operativni sistem ne pokreće program.
 
 Ako pri učitavanju biblioteke bilo koji deo **ograničenja biblioteke nije ispunjen**, vaš proces **ne učitava** biblioteku.
 
