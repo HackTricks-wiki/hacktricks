@@ -33,13 +33,13 @@ system drive의 root와 같은 위치가 항상 고정된 High 무결성 레이�
 echo asd >asd.txt
 icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
 ```
-이제 파일에 **High** 최소 무결성 수준을 할당합니다. 일반 콘솔은 Medium 무결성 수준으로 실행되며 객체에 High 무결성 수준을 할당할 수 없으므로, 이 작업은 **administrator**로 실행 중인 **콘솔**에서 수행해야 합니다:
+이제 파일에 **High** 최소 무결성 수준을 할당합니다. 일반 콘솔은 Medium 무결성 수준으로 실행되며 객체에 High 무결성 수준을 **할당할 수 없으므로**, 이 작업은 **administrator**로 실행 중인 **콘솔**에서 수행해야 합니다:
 ```
 icacls asd.txt /setintegritylevel(oi)(ci) High
 processed file: asd.txt
@@ -47,12 +47,12 @@ Successfully processed 1 files; Failed processing 0 files
 
 C:\Users\Public>icacls asd.txt
 asd.txt BUILTIN\Administrators:(I)(F)
-DESKTOP-IDJHTKP\user:(I)(F)
-NT AUTHORITY\SYSTEM:(I)(F)
-NT AUTHORITY\INTERACTIVE:(I)(M,DC)
-NT AUTHORITY\SERVICE:(I)(M,DC)
-NT AUTHORITY\BATCH:(I)(M,DC)
-Mandatory Label\High Mandatory Level:(NW)
+        DESKTOP-IDJHTKP\user:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        NT AUTHORITY\INTERACTIVE:(I)(M,DC)
+        NT AUTHORITY\SERVICE:(I)(M,DC)
+        NT AUTHORITY\BATCH:(I)(M,DC)
+        Mandatory Label\High Mandatory Level:(NW)
 ```
 사용자 `DESKTOP-IDJHTKP\user`는 해당 파일을 생성했기 때문에 파일에 대한 **FULL privileges**를 보유합니다. 그러나 mandatory label 때문에 프로세스가 High integrity에서 실행되지 않는 한 사용자는 파일을 수정할 수 없습니다. 표시된 mandatory policy가 `(NW)`, 즉 no-write-up이므로 사용자는 여전히 파일을 읽을 수 있습니다:
 ```
@@ -72,11 +72,11 @@ Access is denied.
 ```
 icacls C:\Windows\System32\cmd-low.exe
 C:\Windows\System32\cmd-low.exe NT AUTHORITY\SYSTEM:(I)(F)
-BUILTIN\Administrators:(I)(F)
-BUILTIN\Users:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
-APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
-Mandatory Label\Low Mandatory Level:(NW)
+                                BUILTIN\Administrators:(I)(F)
+                                BUILTIN\Users:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(I)(RX)
+                                APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APP PACKAGES:(I)(RX)
+                                Mandatory Label\Low Mandatory Level:(NW)
 ```
 이제 `cmd-low.exe`를 실행하면 medium이 아닌 **low-integrity level에서 실행됩니다**:
 
