@@ -115,7 +115,7 @@ diskutil apfs listSnapshots disk3s1
 
 **DataVault** — це захист файлової системи для конфіденційних файлів і каталогів, доступ до яких контролюється entitlement. Прапорець BSD `UF_DATAVAULT` (`0x00000080`) позначає об’єкт як такий, для читання й запису якого потрібен entitlement; на відміну від звичайного DAC, саме лише отримання прав **root** або Full Disk Access не задовольняє цю перевірку, доки захист активний.<sup>[[4]](#references)[[13]](#references)</sup>
 
-Не використовуйте «DataVault» як синонім будь-якої захищеної бази даних. Бази даних TCC регулюються політиками TCC/FDA та SIP (див. [macOS TCC](macos-tcc/README.md)), а доступ до елементів keychain також залежить від ACL Keychain і криптографічного захисту (див. [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Реальні приклади DataVault часто трапляються у сховищах, що належать сервісам, у каталогах `/private/var/folders/.../0/`, наприклад у сховищі Screen Time; прапорець відображається як `datavault` у прапорцях файлів BSD, якщо батьківський каталог доступний для `stat`.
+Не використовуйте «DataVault» як синонім будь-якої захищеної бази даних. Бази даних TCC регулюються політиками TCC/FDA та SIP (див. [macOS TCC](macos-tcc/README.md)), а доступ до елементів keychain також залежить від ACL Keychain і криптографічного захисту (див. [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Реальні приклади DataVault часто трапляються у сховищах, що належать сервісам, у каталогах `/private/var/folders/.../0/`, наприклад у сховищі Screen Time; прапорець відображається як `datavault` у прапорцях файлів BSD, якщо батьківський каталог доступний для stat.
 
 ### Entitlements контролера DataVault
 
