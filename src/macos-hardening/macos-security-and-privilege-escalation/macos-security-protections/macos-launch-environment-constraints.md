@@ -17,7 +17,7 @@ Há 4 tipos de restrições:
 - **Responsible Constraints**: restrições aplicadas ao **processo que chama o serviço** em uma comunicação XPC
 - **Library load constraints**: use restrições de carregamento de bibliotecas para descrever seletivamente o código que pode ser carregado
 
-Assim, quando um processo tenta iniciar outro processo — chamando `execve(_:_:_:)` ou `posix_spawn(_:_:_:_:_:_:)` — o sistema operacional verifica se o arquivo **executável** **satisfaz** sua **própria restrição**. Ele também verifica se o executável do **processo pai** **satisfaz a restrição de processo pai** do executável e se o executável do processo **responsável** **satisfaz a restrição de processo responsável** do executável. Se alguma dessas restrições de lançamento não for satisfeita, o sistema operacional não executa o programa.
+Assim, quando um processo tenta iniciar outro processo — chamando `execve(_:_:_:)` ou `posix_spawn(_:_:_:_:_:_:)` — o sistema operacional verifica se o arquivo **executável** **satisfaz** sua **própria restrição**. Ele também verifica se o executável do **processo** **pai** **satisfaz** a **restrição de processo pai** do executável e se o executável do **processo** **responsável** **satisfaz a restrição de processo responsável** do executável. Se alguma dessas restrições de lançamento não for satisfeita, o sistema operacional não executa o programa.
 
 Se qualquer parte da **restrição da biblioteca** não for verdadeira durante o carregamento de uma biblioteca, seu processo **não carregará** a biblioteca.
 
@@ -38,7 +38,7 @@ Os [**fatos que uma LC pode usar estão documentados**](https://developer.apple.
 
 Quando um binário da Apple é assinado, ele **é atribuído a uma categoria de LC** dentro do **trust cache**.
 
-- As [**categorias de LC do iOS 16 foram analisadas e documentadas aqui**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056).<sup>[[6]](#references)</sup>
+- As [**categorias de LC do iOS 16** **foram analisadas e documentadas aqui**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056).<sup>[[6]](#references)</sup>
 - As **categorias de LC atuais (macOS 14** - Somona) foram analisadas, e suas [**descrições podem ser encontradas aqui**](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53).<sup>[[7]](#references)</sup>
 
 Por exemplo, a categoria 1 é:<sup>[[7]](#references)</sup>
