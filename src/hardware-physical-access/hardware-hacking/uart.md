@@ -22,14 +22,14 @@ Narzędzia sprzętowe do komunikacji przez UART:
 
 Typowe złącze debugowania udostępnia piny **TX**, **RX** i **GND**; może też udostępniać pin **Vcc/Vref**, reset lub piny sterowania przepływem. Vcc nie jest sygnałem UART i zwykle należy go używać wyłącznie jako napięcia odniesienia — a nie źródła zasilania — chyba że znane są schemat płyty i wymagania dotyczące prądu.<sup>[[2]](#references)[[3]](#references)</sup>
 
-Zacznij od wyłączenia urządzenia i odłączenia go od zasilania:
+Zacznij od **wyłączenia urządzenia** i odłączenia go od zasilania:
 
 - Zidentyfikuj **GND** w trybie pomiaru ciągłości, sprawdzając połączenie ze znaną masą, ekranem złącza lub masą zasilania. Nigdy nie używaj trybu pomiaru ciągłości/rezystancji na zasilanej płycie.
 - Przed włączeniem zasilania urządzenia przełącz multimetr w tryb pomiaru napięcia stałego. Zmierz napięcie na potencjalnych pinach względem masy, aby ustalić poziom logiczny. Stabilne napięcie może oznaczać Vcc/Vref; nie zakładaj, że można bezpiecznie podłączyć ten pin.
 - Obserwuj potencjalne piny analizatorem logicznym lub oscyloskopem podczas uruchamiania urządzenia. **TX** zwykle pozostaje w stanie wysokim w spoczynku i pokazuje serie ramek danych. Multimetr może wskazywać zmiany wartości średniej, ale nie pozwala zweryfikować ramek ani szybkości transmisji.
 - **RX** może pozostawać w stanie spoczynku i nie da się go bezpiecznie zidentyfikować wyłącznie na podstawie sąsiedztwa z TX. Prześledź ścieżki na PCB, sprawdź dokumentację SoC lub użyj analizatora o wysokiej impedancji, zanim zaczniesz sterować tym pinem.
 
-Zamiana TX z RX zwykle uniemożliwia komunikację; pomylenie zasilania, masy lub poziomów sygnału może trwale uszkodzić urządzenie albo adapter. Najpierw podłącz masę i rozpocznij od odbioru bez nadawania (TX urządzenia do RX adaptera).
+Zamiana TX z RX zwykle uniemożliwia komunikację; pomylenie zasilania, masy lub poziomów sygnału może trwale uszkodzić urządzenie albo adapter. Najpierw podłącz masę i rozpocznij od **odbioru bez nadawania** (TX urządzenia do RX adaptera).
 
 Producenci mogą pominąć złącze, pozostawić nieobsadzone rezystory szeregowe, wyłączyć konsolę w firmware lub udostępnić tylko TX. Prześledź ścieżki pobliskich padów testowych i miejsc na rezystory do SoC, a tymczasowe połączenie o wysokiej impedancji wykonaj dopiero po potwierdzeniu poziomu elektrycznego. Gwarancja nie oznacza, że urządzenie musi mieć dostępny port UART.
 
