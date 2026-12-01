@@ -28,7 +28,7 @@ Es empfiehlt sich, in den GUI-Einstellungen einige Optionen zu aktivieren, sofer
 
 ![Grundlegende Konfiguration – Verwendung: Um einen Signalabschnitt aufzuzeichnen und zu analysieren, halte den Button „Push to capture“ so lange gedrückt wie nötig](<../../images/image (960).png>)
 
-- Der **Tuner** von SigDigger hilft dabei, **Signale besser aufzuzeichnen** (kann sie aber auch verschlechtern). Beginne idealerweise bei 0 und **erhöhe den Wert**, bis das **hinzugefügte Rauschen** größer ist als die **gewünschte Signalverbesserung**.
+- Der **Tuner** von SigDigger hilft dabei, **Signale besser aufzuzeichnen** (kann sie aber auch verschlechtern). Beginne idealerweise bei 0 und **erhöhe den Wert**, bis das **hinzugefügte Rauschen** **größer** ist als die **gewünschte Signalverbesserung**.
 
 ![SigDigger-Tuner, angepasst zur Verbesserung des aufgezeichneten Funksignals](<../../images/image (1099).png>)
 
@@ -40,7 +40,7 @@ Synchronisiere mit [**SigDigger** ](https://github.com/BatchDrake/SigDigger)den 
 
 ## Interessante Tricks
 
-- Wenn ein Gerät Informationsbursts sendet, ist der **erste Teil meist eine Präambel**. Du musst dir also **keine Sorgen** machen, wenn du dort **keine Informationen findest oder Fehler auftreten**.
+- Wenn ein Gerät Informationsbursts sendet, ist der **erste Teil meist eine Präambel**. Du musst dir also **keine** **Sorgen** machen, wenn du dort **keine Informationen findest** oder **Fehler auftreten**.
 - In Informationsframes solltest du normalerweise **verschiedene, gut zueinander ausgerichtete Frames finden**:
 
 ![Mit einem Funkkanal synchronisieren – Interessante Tricks: In Informationsframes solltest du normalerweise verschiedene, gut zueinander ausgerichtete Frames finden](<../../images/image (1076).png>)
@@ -135,7 +135,7 @@ Damit SigDigger erkennt, **welcher Pegelbereich** die Informationen enthält, kl
 
 Bei **vier verschiedenen Amplitudenpegeln** müsstest du beispielsweise **Bits per symbol auf 2** setzen und den Bereich vom niedrigsten bis zum höchsten Pegel auswählen.
 
-Wenn du schließlich den **Zoom erhöhst** und die **Zeilengröße änderst**, kannst du die Bits sehen (du kannst alle auswählen und kopieren, um alle Bits zu erhalten):
+Wenn du schließlich den **Zoom** **erhöhst** und die **Zeilengröße änderst**, kannst du die Bits sehen (du kannst alle auswählen und kopieren, um alle Bits zu erhalten):
 
 ![Mit einer Gruppe von Symbolen – Bits ermitteln: Wenn du schließlich den Zoom erhöhst und die Zeilengröße änderst, kannst du die Bits sehen (du kannst alle auswählen und kopieren, um alle Bits zu erhalten)](<../../images/image (276).png>)
 
