@@ -36,6 +36,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/mach-o-entitlements-and-ipsw-indexing.md": "15cb3884eda98b67d23eedbbeedeb41b3ddc7a67",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "966260eef12bb4727f5643256e8a0f98e1106876",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wifi-hardware-drivers-and-linux.md": "1847dbdf4b21610d5d2cf9bc493a606c4a5ac792",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-mesh-and-easymesh.md": "ee1c42da7e218099cd6f1b6d6ad5f7af30bbc307",
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
     "src/hardware-physical-access/hardware-hacking/radio.md": "1f2a7fe50a9aa700838305b27cdb03439bee37d7",
