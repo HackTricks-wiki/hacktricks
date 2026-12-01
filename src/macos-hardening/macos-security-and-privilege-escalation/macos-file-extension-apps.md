@@ -184,8 +184,8 @@ Quando testi bundle sospetti, presta particolare attenzione a:
 
 - **`LSHandlerRank=Owner`** su tipi non comuni.
 - Array **`CFBundleDocumentTypes`** estesi che dichiarano molte estensioni.
-- App helper / wrapper il cui unico comportamento interessante è accessibile tramite un document handler o URI handler.
-- File simili a shortcut (`.webloc`, `.inetloc`, `.fileloc`) che finiscono per avviare LaunchServices. Per i trucchi in stile `.fileloc` e i relativi aspetti di Gatekeeper, consulta [questa altra pagina](macos-security-protections/macos-fs-tricks/README.md).<sup>[[2]](#references)</sup>
+- **App helper / wrapper** il cui unico comportamento interessante è accessibile tramite un document handler o URI handler.
+- **File simili a shortcut** (`.webloc`, `.inetloc`, `.fileloc`) che finiscono per avviare LaunchServices. Per i trucchi in stile `.fileloc` e i relativi aspetti di Gatekeeper, consulta [questa altra pagina](macos-security-protections/macos-fs-tricks/README.md).<sup>[[2]](#references)</sup>
 
 ### Parametri URL inoltrati alle opzioni successive
 
