@@ -197,7 +197,7 @@ Có khoảng **50 loại load command khác nhau** mà hệ thống xử lý the
 ### **LC_SEGMENT/LC_SEGMENT_64**
 
 > [!TIP]
-> Về cơ bản, loại Load Command này xác định **cách tải \_\_TEXT** (mã thực thi) **và các segment \_\_DATA** (dữ liệu cho tiến trình) **theo các offset được chỉ định trong phần Data** khi binary được thực thi.
+> Về cơ bản, loại Load Command này xác định **cách tải \_\_TEXT** (mã thực thi) **và các segment** **\_\_DATA** (dữ liệu cho tiến trình) **theo các offset được chỉ định trong phần Data** khi binary được thực thi.
 
 Các lệnh này **xác định những segment** được **ánh xạ** vào **không gian bộ nhớ ảo** của một tiến trình khi tiến trình đó được thực thi.
 
