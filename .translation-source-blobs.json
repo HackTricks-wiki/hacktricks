@@ -67,6 +67,7 @@
     "src/mobile-pentesting/ios-pentesting/ios-basics.md": "5474bc781a14ef878693db03f04db7fa0f8e9a56",
     "src/mobile-pentesting/ios-pentesting/ios-serialisation-and-encoding.md": "037eb011c560588437887fdeca1a621ad50f1a76",
     "src/mobile-pentesting/ios-pentesting/ios-testing-environment.md": "3b014ca58ea830c3c8b769f2eafb09c48537afc4",
+    "src/network-services-pentesting/8086-pentesting-influxdb.md": "5427e5038923ed85b52a50ed6282a5cae3670929",
     "src/network-services-pentesting/9200-pentesting-elasticsearch.md": "2b8070783331cac9b2d73bfe05d96054b9195587",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
     "src/network-services-pentesting/pentesting-web/django.md": "16e000ef97452fdc76ce277128fbb9912666313d",
