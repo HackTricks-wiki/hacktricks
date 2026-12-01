@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Napadi bočnim kanalima otkrivaju tajne posmatranjem fizičkog ili mikroarhitekturnog „curenja“ koje je *povezano* sa internim stanjem, ali nije deo logičkog interfejsa uređaja. Primeri se kreću od merenja trenutne struje koju troši pametna kartica do zloupotrebe efekata upravljanja napajanjem CPU-a preko mreže.
+Napadi bočnim kanalima otkrivaju tajne posmatranjem fizičkog ili mikroarhitekturnog „curenja“ koje je *povezano* sa internim stanjem, ali *nije* deo logičkog interfejsa uređaja. Primeri se kreću od merenja trenutne struje koju troši pametna kartica do zloupotrebe efekata upravljanja napajanjem CPU-a preko mreže.
 
 Za metu sa dostupnim ARM hardverom za otklanjanje grešaka, [CoreSight ETM tracing over SWO](arm-coresight-instruction-tracing.md) može da pruži referencu putanje izvršavanja uz snimke potrošnje energije ili EM zračenja; to je trag za otklanjanje grešaka, a ne kanal curenja.<sup>[[17]](#references)</sup>
 
