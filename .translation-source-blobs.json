@@ -39,6 +39,7 @@
     "src/generic-methodologies-and-resources/python/basic-python.md": "f8171da4246ddba8761d62acb0ea724df804a22c",
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
     "src/hardware-physical-access/radio-hacking/ibutton.md": "06300b9d41ea324d0c63b0a3ab7a3e1b83221dfd",
+    "src/hardware-physical-access/radio-hacking/sub-ghz-rf.md": "13884df933167c8af130e6135b6db15d000ca8ed",
     "src/linux-hardening/containers-namespaces/container-security/assessment-and-hardening.md": "1a29e58c24038ea69a73ccce8df1db41351cdece",
     "src/linux-hardening/containers-namespaces/container-security/authorization-plugins.md": "87563ffa2606ef9d3137f716f3eef901fcf9efb1",
     "src/linux-hardening/containers-namespaces/container-security/image-security-and-secrets.md": "a2089c458e308ed50f67424267d8390f521febeb",

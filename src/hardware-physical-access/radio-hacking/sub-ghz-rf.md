@@ -26,7 +26,7 @@ Kutumia mfuatano wa De Bruijn kuingiliana kwa sehemu na mfuatano wa biti unaotar
 
 OpenSesame hutekeleza shambulio hili dhidi ya mifumo ya fixed-code inayooana.<sup>[[5]](#references)</sup>
 
-Kuhitaji **preamble kutazuia** uboreshaji wa **De Bruijn Sequence**, na **rolling codes zitazuia shambulio hili** (tukidhani code ni ndefu vya kutosha isiweze kuvunjwa kwa brute force).
+Kuhitaji **preamble kutazuia uboreshaji wa De Bruijn Sequence**, na **rolling codes zitazuia shambulio hili** (tukidhani code ni ndefu vya kutosha isiweze kuvunjwa kwa brute force).
 
 ## Shambulio la Sub-GHz
 
