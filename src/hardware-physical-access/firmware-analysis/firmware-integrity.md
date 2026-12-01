@@ -57,7 +57,7 @@ Dinge, die beim Reverse Engineering überprüft werden sollten:
 
 ## Firmware-Container, die nur durch eine Prüfsumme geschützt sind, enthalten weiterhin vom Angreifer kontrollierte Firmware
 
-Ein Firmware-Container, der nur durch eine **nicht geheime Prüfsumme** (CRC32, SHA-256, MD5 usw.) geschützt ist, erkennt **Beschädigungen**, gewährleistet aber **keine Authentizität**. Kann der Angreifer die Update-Routine erreichen, kann er das Image patchen, die Prüfsumme neu berechnen und beliebigen Code flashen.<sup>[[1]](#references)</sup>
+Ein Firmware-Container, der nur durch eine **nicht geheime Prüfsumme** (CRC32, SHA-256, MD5 usw.) geschützt ist, erkennt Beschädigungen, gewährleistet aber **keine Authentizität**. Kann der Angreifer die Update-Routine erreichen, kann er das Image patchen, die Prüfsumme neu berechnen und beliebigen Code flashen.<sup>[[1]](#references)</sup>
 
 Warnsignale bei der RE:
 
