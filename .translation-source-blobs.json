@@ -47,6 +47,7 @@
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
     "src/hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md": "bd9dcc433a729e31a68070792dee9ac3e724dd81",
+    "src/hardware-physical-access/hardware-hacking/jtag.md": "f7468255d3c44e293a2f4a853ddf2de44ffebf99",
     "src/hardware-physical-access/hardware-hacking/radio.md": "1f2a7fe50a9aa700838305b27cdb03439bee37d7",
     "src/hardware-physical-access/hardware-hacking/side_channel_analysis.md": "8ad6e072f6237d42cbff73c9064cb31d9cb8f36a",
     "src/hardware-physical-access/hardware-hacking/spi.md": "2537c73a8c214ee8295d478dd58303dba07997ac",
