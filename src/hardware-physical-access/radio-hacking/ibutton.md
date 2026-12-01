@@ -4,7 +4,7 @@
 
 ## Introduction
 
-iButton est un nom générique désignant une clé d’identification électronique intégrée dans un **boîtier métallique en forme de pièce**. On l’appelle aussi mémoire Dallas Touch ou mémoire de contact. Bien qu’on la désigne souvent à tort comme une clé « magnétique », elle ne contient **rien de magnétique**. En réalité, une **puce électronique** complète, fonctionnant selon un protocole numérique, est dissimulée à l’intérieur.<sup>[[1]](#references)</sup>
+iButton est un nom générique désignant une clé d’identification électronique intégrée dans un **boîtier métallique en forme de pièce**. On l’appelle aussi mémoire **Dallas Touch** ou mémoire de contact. Bien qu’on la désigne souvent à tort comme une clé « magnétique », elle ne contient **rien de magnétique**. En réalité, une **puce électronique** complète, fonctionnant selon un protocole numérique, est dissimulée à l’intérieur.<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
