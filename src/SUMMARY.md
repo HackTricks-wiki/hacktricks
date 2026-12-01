@@ -768,6 +768,7 @@
 - [Exfiltração de informações confidenciais de uma página Web](pentesting-web/sensitive-information-exfiltration.md)
 - [Vazamento do cabeçalho Referer e da política Referrer](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: testes de Intruder e de sessão](pentesting-web/burp-suite.md)
+  - [Burp MCP: revisão de tráfego assistida por LLM](pentesting-web/burp-mcp.md)
 - [Técnicas de reflexão - PoCs e folha de dicas de Polygloths](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Lista de vulnerabilidades Web](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [Contorno de 2FA/MFA/OTP](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [Metodologia de segurança de agentes de IA](AI/AI-Agent-Security-Methodology.md)
   - [Aprendizado profundo em IA (metodologia de segurança de IA) / Aprendizado profundo em IA / Metodologia de segurança de IA](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Ataques adversariais guiados por interpretabilidade mecanística](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: revisão de tráfego assistida por LLM](AI/AI-Burp-MCP.md)
   - [Segurança de MCP para IA](AI/AI-MCP-Servers.md)
   - [Segurança do protocolo A2A](AI/AI-A2A-Protocol.md)
   - [Preparação de dados para modelos de IA](AI/AI-Model-Data-Preparation-and-Evaluation.md)
