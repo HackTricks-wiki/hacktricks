@@ -87,6 +87,7 @@
     "src/network-services-pentesting/2404-pentesting-iec-60870-5-104.md": "fd941b1987cdc4f28fa962a88834a85f5185e50e",
     "src/network-services-pentesting/8086-pentesting-influxdb.md": "5427e5038923ed85b52a50ed6282a5cae3670929",
     "src/network-services-pentesting/9200-pentesting-elasticsearch.md": "2b8070783331cac9b2d73bfe05d96054b9195587",
+    "src/network-services-pentesting/ipsec-ike-vpn-pentesting.md": "013e932db51cee132b786c8d9a82f107cd912515",
     "src/network-services-pentesting/pentesting-irc.md": "752f809746b36fa0b0541e870272c7e776a2b766",
     "src/network-services-pentesting/pentesting-iso-8583-payment-sockets.md": "9cc643ab23d3a5381a3b5ded8be81e2bbf36f4c5",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
