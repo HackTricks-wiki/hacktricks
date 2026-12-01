@@ -332,7 +332,7 @@ Rà soát mọi input do người dùng kiểm soát có thể đi tới:
 - Custom deserializer (`pickle`, `msgpack`, `json` object hook, YAML constructor)
 - Các luồng khôi phục tin cậy vào những hàng dữ liệu trả về từ persistence layer
 
-Chuỗi khai thác cụ thể này ảnh hưởng đến các bản triển khai LangGraph tự host dùng SQLite hoặc Redis checkpointer khi người dùng không đáng tin cậy có thể kiểm soát `filter`. Các phiên bản đã vá được nêu trong thông báo là `langgraph-checkpoint-sqlite 3.0.1+`, `langgraph 1.0.10+`, `langgraph-checkpoint-redis 1.0.2+` và `langgraph-checkpoint 4.0.1+`.<sup>[[15]](#references)</sup>
+Chuỗi khai thác cụ thể này ảnh hưởng đến các bản triển khai LangGraph tự host dùng **SQLite** hoặc **Redis** checkpointer khi người dùng không đáng tin cậy có thể kiểm soát `filter`. Các phiên bản đã vá được nêu trong thông báo là `langgraph-checkpoint-sqlite 3.0.1+`, `langgraph 1.0.10+`, `langgraph-checkpoint-redis 1.0.2+` và `langgraph-checkpoint 4.0.1+`.<sup>[[15]](#references)</sup>
 
 ### Ghi đè artifact MLflow PyFunc dẫn đến pickle RCE
 
