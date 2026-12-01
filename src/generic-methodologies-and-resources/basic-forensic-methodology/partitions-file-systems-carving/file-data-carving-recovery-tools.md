@@ -50,7 +50,7 @@ sudo apt-get install scalpel
 scalpel file.img -o output
 ```
 
-### Gefragmenteerde carving met Scalpel3
+### <span class="translation-source-anchor" id="scalpel3-fragmented-carving"></span>Gefragmenteerde carving met Scalpel3
 
 Wanneer metadata-eerste herstel en aaneenlopende carvers gesplete lêers onvolledig laat, kan **Scalpel3** ondersteunde formate met lêer-/blokvalideerders weer saamstel. Dit is ’n ander kodebasis as die verouderde `scalpel`-opdrag hierbo. Skep eers die vereiste blockmap met **dieselfde blokgrootte** as dié wat vir carving gebruik word; gebruik die lêerstelsel se cluster-grootte uit `fsstat` indien dit bekend is, of bepaal ’n verdedigbare waarde voordat jy ’n partisieskyfbeeld skandeer. Voer dit slegs op ’n geverifieerde kopie uit en plaas die uitvoer op ’n aparte volume.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
 
