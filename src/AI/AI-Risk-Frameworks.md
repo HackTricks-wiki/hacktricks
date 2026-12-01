@@ -134,7 +134,7 @@ server {
 
 ### Rootless containers χωρίς δίκτυο και UNIX sockets
 
-Αν το inference daemon υποστηρίζει ακρόαση σε UNIX socket, προτίμησέ το αντί για TCP και εκτέλεσε το container χωρίς network stack:<sup>[[8]](#references)</sup>
+Αν το inference daemon υποστηρίζει ακρόαση σε UNIX socket, προτίμησέ το αντί για TCP και εκτέλεσε το container **χωρίς network stack**:<sup>[[8]](#references)</sup>
 
 ```bash
 podman run --rm -d \
