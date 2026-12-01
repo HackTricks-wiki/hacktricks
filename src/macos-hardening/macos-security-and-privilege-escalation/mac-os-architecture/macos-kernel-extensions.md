@@ -2,11 +2,11 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Thông tin cơ bản
+## <span class="translation-source-anchor" id="basic-information"></span>Thông tin cơ bản
 
 Kernel extensions (Kexts) là các **package** có phần mở rộng **`.kext`**, được **nạp trực tiếp vào không gian kernel của macOS** để cung cấp chức năng bổ sung cho hệ điều hành chính.
 
-### Trạng thái ngừng hỗ trợ & DriverKit / System Extensions  
+### <span class="translation-source-anchor" id="deprecation-status--driverkit--system-extensions"></span>Trạng thái ngừng hỗ trợ & DriverKit / System Extensions  
 Bắt đầu từ **macOS Catalina (10.15)**, Apple đánh dấu hầu hết KPI cũ là *deprecated* và giới thiệu các framework **System Extensions & DriverKit**, chạy trong **user-space**. Từ **macOS Big Sur (11)**, hệ điều hành sẽ *từ chối nạp* kext của bên thứ ba dựa vào KPI đã deprecated, trừ khi máy được khởi động ở chế độ **Reduced Security**. Trên Apple Silicon, để bật kext, người dùng còn phải:
 
 1. Khởi động lại vào **Recovery** → *Startup Security Utility*.
@@ -17,9 +17,9 @@ Driver ở user-land được viết bằng DriverKit/System Extensions giúp **
 
 > 📝 Từ macOS Sequoia (15), Apple đã loại bỏ hoàn toàn một số KPI mạng và USB cũ – giải pháp duy nhất tương thích với các phiên bản tương lai dành cho nhà cung cấp là chuyển sang System Extensions.
 
-### Yêu cầu
+### <span class="translation-source-anchor" id="requirements"></span>Yêu cầu
 
-Rõ ràng, khả năng này mạnh đến mức **việc nạp kernel extension** khá **phức tạp**. Sau đây là các **yêu cầu** mà kernel extension phải đáp ứng để được nạp:
+Rõ ràng, khả năng này mạnh đến mức **việc nạp kernel extension khá phức tạp**. Sau đây là các **yêu cầu** mà kernel extension phải đáp ứng để được nạp:
 
 - Khi **vào chế độ recovery**, phải cho phép nạp **kernel extensions**:
 
@@ -31,7 +31,7 @@ Rõ ràng, khả năng này mạnh đến mức **việc nạp kernel extension*
 - Trong quá trình tải lên, package phải được chuẩn bị tại một **vị trí không phải root được bảo vệ**: `/Library/StagedExtensions` (yêu cầu grant `com.apple.rootless.storage.KernelExtensionManagement`).
 - Cuối cùng, khi cố gắng nạp extension, người dùng sẽ [**nhận được yêu cầu xác nhận**](https://developer.apple.com/library/archive/technotes/tn2459/_index.html). Nếu chấp thuận, máy tính phải được **khởi động lại** để nạp extension.
 
-### Quy trình nạp
+### <span class="translation-source-anchor" id="loading-process"></span>Quy trình nạp
 
 Trên Catalina, quy trình diễn ra như sau: Đáng chú ý là quá trình **xác minh** diễn ra trong **userland**. Tuy nhiên, chỉ các ứng dụng có grant **`com.apple.private.security.kext-management`** mới có thể **yêu cầu kernel nạp một extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
@@ -45,7 +45,7 @@ Trên Catalina, quy trình diễn ra như sau: Đáng chú ý là quá trình **
 
 Nếu **`kextd`** không khả dụng, **`kextutil`** có thể thực hiện các bước kiểm tra tương tự.
 
-### Liệt kê & quản lý (kext đã nạp)
+### <span class="translation-source-anchor" id="enumeration--management-loaded-kexts"></span>Liệt kê & quản lý (kext đã nạp)
 
 `kextstat` từng là công cụ tiêu chuẩn nhưng đã **deprecated** trong các phiên bản macOS gần đây. Giao diện hiện đại là **`kmutil`**:
 
@@ -93,7 +93,7 @@ Lợi ích chính của kernelcache là **tốc độ tải** và việc tất c
 > Công cụ [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) giải mã các container AEA của Apple (Apple Encrypted Archive / AEA asset) — định dạng container được mã hóa mà Apple dùng cho các OTA asset và một số thành phần IPSW — và có thể tạo ra file .dmg/asset archive bên trong để bạn giải nén bằng các công cụ aastuff được cung cấp.
 
 
-### Kernelcache cục bộ
+### <span class="translation-source-anchor" id="local-kerlnelcache"></span>Kernelcache cục bộ
   
 Trong iOS, nó nằm tại **`/System/Library/Caches/com.apple.kernelcaches/kernelcache`**; trong macOS, bạn có thể tìm bằng: **`find / -name "kernelcache" 2>/dev/null`** \
 Trong trường hợp của tôi, trên macOS, tôi tìm thấy nó tại:
@@ -102,7 +102,7 @@ Trong trường hợp của tôi, trên macOS, tôi tìm thấy nó tại:
 
 Xem thêm [**kernelcache của phiên bản 14 có symbols**](https://x.com/tihmstar/status/1295814618242318337?lang=en).
 
-#### Nén IMG4 / BVX2 (LZFSE)
+#### <span class="translation-source-anchor" id="img4--bvx2-lzfse-compressed"></span>Nén IMG4 / BVX2 (LZFSE)
 
 Định dạng file IMG4 là định dạng container được Apple sử dụng trên các thiết bị iOS và macOS để **lưu trữ và xác minh firmware** một cách an toàn (chẳng hạn như **kernelcache**). Định dạng IMG4 gồm một header và nhiều tag chứa các phần dữ liệu khác nhau, bao gồm payload thực tế (như kernel hoặc bootloader), chữ ký và một tập hợp các thuộc tính manifest. Định dạng này hỗ trợ xác minh bằng mật mã, cho phép thiết bị xác nhận tính xác thực và toàn vẹn của thành phần firmware trước khi thực thi.
 
@@ -138,13 +138,13 @@ disarm -L kernelcache.release.v57 # From unzip ipsw
 disarm -e filesets kernelcache.release.d23 
 ```
 
-#### Disarm symbols cho kernel
+#### <span class="translation-source-anchor" id="disarm-symbols-for-the-kernel"></span>Disarm symbols cho kernel
 
 **`Disarm`** cho phép phân giải symbol của các hàm từ kernelcache bằng các matcher. Các matcher này chỉ là những quy tắc mẫu đơn giản (dòng văn bản), hướng dẫn disarm cách nhận diện và tự động phân giải symbol của các hàm, đối số và chuỗi panic/log bên trong binary.
 
 Về cơ bản, bạn chỉ cần chỉ định chuỗi mà một hàm sử dụng, rồi disarm sẽ tìm và **phân giải symbol** của hàm đó.
 
-Bạn có thể tìm một số `xnu.matchers` trong phần **`Matchers`** tại [https://newosxbook.com/tools/disarm.html](https://newosxbook.com/tools/disarm.html). Bạn cũng có thể tự tạo matcher.
+Bạn có thể tìm một số `xnu.matchers` tại [https://newosxbook.com/tools/disarm.html](https://newosxbook.com/tools/disarm.html), trong mục **`Matchers`**. Bạn cũng có thể tự tạo matcher.
 
 ```bash
 # Go to /tmp/extracted where disarm extracted the filesets
@@ -153,7 +153,7 @@ cd /tmp/extracted
 JMATCHERS=xnu.matchers disarm --analyze kernel.rebuilt  # Note that xnu.matchers is actually a file with the matchers
 ```
 
-### Tải xuống
+### <span class="translation-source-anchor" id="download"></span>Tải xuống
 
 **IPSW (iPhone/iPad Software)** là định dạng gói firmware của Apple, được dùng để khôi phục và cập nhật thiết bị, cũng như cung cấp các gói firmware đầy đủ. Trong đó có **kernelcache**.
 
@@ -214,7 +214,7 @@ pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphon
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
 
-### Kiểm tra kernelcache
+### <span class="translation-source-anchor" id="inspecting-kernelcache"></span>Kiểm tra kernelcache
 
 Kiểm tra xem kernelcache có symbol hay không bằng cách dùng
 
@@ -238,7 +238,7 @@ nm -a binaries/com.apple.security.sandbox | wc -l
 ```
 
 
-## Các lỗ hổng gần đây & kỹ thuật khai thác
+## <span class="translation-source-anchor" id="recent-vulnerabilities--exploitation-techniques"></span>Các lỗ hổng gần đây & kỹ thuật khai thác
 
 | Năm | CVE | Tóm tắt |
 |------|-----|---------|
@@ -254,11 +254,11 @@ nm -a binaries/com.apple.security.sandbox | wc -l
 
 *Bật SIP*, theo dõi các lệnh `kmutil load`/`kmutil create -n aux` được gọi từ các binary không thuộc Apple và cảnh báo khi có thao tác ghi vào `/Library/Extensions`. Các sự kiện Endpoint Security `ES_EVENT_TYPE_NOTIFY_KEXTLOAD` cung cấp khả năng quan sát gần như theo thời gian thực.
 
-## Gỡ lỗi kernel & kext trên macOS
+## <span class="translation-source-anchor" id="debugging-macos-kernel--kexts"></span>Gỡ lỗi kernel & kext trên macOS
 
 Quy trình được Apple khuyến nghị là tạo **Kernel Debug Kit (KDK)** khớp với bản build đang chạy, sau đó kết nối **LLDB** qua phiên mạng **KDP (Kernel Debugging Protocol)**.
 
-### Gỡ lỗi cục bộ một lần khi xảy ra panic
+### <span class="translation-source-anchor" id="one-shot-local-debug-of-a-panic"></span>Gỡ lỗi cục bộ một lần khi xảy ra panic
 
 ```bash
 # Create a symbolication bundle for the latest panic
@@ -266,7 +266,7 @@ sudo kdpwrit dump latest.kcdata
 kmutil analyze-panic latest.kcdata -o ~/panic_report.txt
 ```
 
-### Gỡ lỗi từ xa trực tiếp từ một máy Mac khác
+### <span class="translation-source-anchor" id="live-remote-debugging-from-another-mac"></span>Gỡ lỗi từ xa trực tiếp từ một máy Mac khác
 
 1. Tải xuống và cài đặt đúng phiên bản **KDK** dành cho máy đích.
 2. Kết nối máy Mac đích với máy Mac chủ bằng **cáp USB-C hoặc Thunderbolt**.
@@ -285,7 +285,7 @@ lldb
 (lldb) bt  # get backtrace in kernel context
 ```
 
-### Gắn LLDB vào một kext cụ thể đã được tải
+### <span class="translation-source-anchor" id="attaching-lldb-to-a-specific-loaded-kext"></span>Gắn LLDB vào một kext cụ thể đã được tải
 
 ```bash
 # Identify load address of the kext
