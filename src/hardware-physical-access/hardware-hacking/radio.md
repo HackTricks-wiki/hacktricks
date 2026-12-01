@@ -40,7 +40,7 @@ Avec [**SigDigger** ](https://github.com/BatchDrake/SigDigger), synchronisez-vou
 
 ## Astuces intéressantes
 
-- Lorsqu’un appareil transmet des rafales d’informations, **la première partie est généralement un préambule**. Vous n’avez donc **pas à vous inquiéter** si vous **n’y trouvez aucune information** ou s’il **contient des erreurs**.
+- Lorsqu’un appareil transmet des rafales d’informations, **la première partie est généralement un préambule**. Vous n’avez donc **pas** à vous **inquiéter** si vous **n’y trouvez aucune information** ou s’il **contient des erreurs**.
 - Dans les trames d’informations, vous devriez généralement **trouver différentes trames bien alignées entre elles** :
 
 ![Synchronisation avec un canal radio - Astuces intéressantes : dans les trames d’informations, vous devriez généralement trouver différentes trames bien alignées entre elles](<../../images/image (1076).png>)
