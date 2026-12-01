@@ -33,14 +33,14 @@ Oczywiście jest to na tyle potężne rozwiązanie, że **załadowanie kernel ex
 
 ### Proces ładowania
 
-W systemie Catalina wyglądało to następująco: Warto zauważyć, że proces **weryfikacji** odbywa się w userland. Jednak tylko aplikacje posiadające uprawnienie **`com.apple.private.security.kext-management`** mogą **zażądać od kernela załadowania extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
+W systemie Catalina wyglądało to następująco: Warto zauważyć, że proces **weryfikacji** odbywa się w **przestrzeni użytkownika**. Jednak tylko aplikacje posiadające uprawnienie **`com.apple.private.security.kext-management`** mogą **zażądać od kernela załadowania extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. **`kextutil`** cli **rozpoczyna** proces **weryfikacji** w celu załadowania extension
-- Komunikuje się z **`kextd`**, wysyłając żądanie za pomocą **Mach service**.
+   - Komunikuje się z **`kextd`**, wysyłając żądanie za pomocą **Mach service**.
 2. **`kextd`** sprawdza kilka elementów, takich jak **podpis**
-- Komunikuje się z **`syspolicyd`**, aby **sprawdzić**, czy extension może zostać **załadowana**.
+   - Komunikuje się z **`syspolicyd`**, aby **sprawdzić**, czy extension może zostać **załadowana**.
 3. **`syspolicyd`** wyświetli **monit** dla **użytkownika**, jeśli extension nie była wcześniej załadowana.
-- **`syspolicyd`** przekaże wynik do **`kextd`**
+   - **`syspolicyd`** przekaże wynik do **`kextd`**
 4. **`kextd`** będzie mogło ostatecznie **przekazać kernelowi polecenie załadowania** extension
 
 Jeśli **`kextd`** jest niedostępny, **`kextutil`** może wykonać te same kontrole.
@@ -84,7 +84,7 @@ kmutil libraries -p /Library/Extensions/FancyUSB.kext --undef-symbols
 Główne zalety kernelcache to **szybkość ładowania** oraz to, że wszystkie moduły są prelinked (brak opóźnienia podczas ładowania). Ponadto po prelinkowaniu wszystkich modułów KXLD może zostać usunięty z pamięci, dzięki czemu **XNU nie może ładować nowych KEXT-ów.**
 
 > [!TIP]
-> Narzędzie [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) odszyfrowuje kontenery AEA (Apple Encrypted Archive / AEA asset) firmy Apple — zaszyfrowany format kontenera używany przez Apple dla assetów OTA i niektórych elementów IPSW — oraz może wygenerować znajdujące się wewnątrz archiwum `.dmg`/asset, które następnie można wypakować za pomocą dostarczonych narzędzi aastuff.
+> Narzędzie [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) odszyfrowuje kontenery AEA (Apple Encrypted Archive / AEA asset) firmy Apple — zaszyfrowany format kontenera używany przez Apple dla assetów OTA i niektórych elementów IPSW — oraz może wygenerować znajdujące się wewnątrz archiwum .dmg/asset, które następnie można wypakować za pomocą dostarczonych narzędzi aastuff.
 
 
 ### Local Kerlnelcache
@@ -103,15 +103,15 @@ Format pliku IMG4 to format kontenera używany przez Apple na urządzeniach iOS 
 Zwykle składa się z następujących komponentów:
 
 - **Payload (IM4P)**:
-- Często skompresowany (LZFSE4, LZSS, …)
-- Opcjonalnie zaszyfrowany
+  - Często skompresowany (LZFSE4, LZSS, …)
+  - Opcjonalnie zaszyfrowany
 - **Manifest (IM4M)**:
-- Zawiera sygnaturę
-- Dodatkowy słownik Key/Value
+  - Zawiera sygnaturę
+  - Dodatkowy słownik Key/Value
 - **Restore Info (IM4R)**:
-- Znany również jako APNonce
-- Zapobiega replayowaniu niektórych aktualizacji
-- OPCJONALNE: Zwykle nie jest znajdowany
+  - Znany również jako APNonce
+  - Zapobiega replayowaniu niektórych aktualizacji
+  - OPCJONALNE: Zwykle nie jest znajdowany
 
 Dekompresja Kernelcache:
 ```bash
@@ -128,9 +128,9 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
-#### Symbole `Disarm` dla kernela
+#### Symbole Disarm dla kernela
 
 **`Disarm`** pozwala symbolicate'ować funkcje z kernelcache przy użyciu matcherów. Matchery to po prostu proste reguły wzorców (wiersze tekstu), które informują disarm, jak rozpoznawać i automatycznie symbolicate'ować funkcje, argumenty oraz stringi panic/log wewnątrz binarnego pliku.
 
@@ -264,7 +264,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️ KDP udostępnia wyłącznie interfejs **tylko do odczytu**. W przypadku dynamic instrumentation konieczne będzie spatchowanie pliku binarnego na dysku, wykorzystanie **kernel function hooking** (np. `mach_override`) lub przeniesienie sterownika do **hypervisora** w celu uzyskania pełnego odczytu/zapisu.
 
-## Referencje
+## <span class="translation-source-anchor" id="references"></span>Referencje
 
 - [1] [Bezpieczeństwo DriverKit dla macOS - przewodnik Apple Platform Security](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Analiza CVE-2024-44243, obejścia macOS System Integrity Protection przez kernel extensions - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
