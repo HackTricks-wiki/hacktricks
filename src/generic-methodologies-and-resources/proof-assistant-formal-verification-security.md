@@ -6,7 +6,7 @@ Proof Assistants können denselben Term auf verschiedenen Wegen ausführen: durc
 
 ## Differentielle logische/native Auswertung
 
-Priorisieren Sie Primitives, deren ausführbare Implementierung sich von ihrem logischen Modell unterscheidet (zum Beispiel Compiler-Intrinsics, foreign-function interfaces, Runtime-Overrides und Definitionen mit `@[implemented_by]`). Werten Sie denselben geschlossenen Term sowohl über den logischen als auch über den kompilierten Pfad aus und behandeln Sie jede Abweichung bei Wert, Ausnahme oder Terminierung als Sicherheitslücke.<sup>[[1]](#references)[[3]](#references)[[4]](#references)</sup>
+Priorisieren Sie Primitives, deren ausführbare Implementierung sich von ihrem logischen Modell unterscheidet (zum Beispiel Compiler-Intrinsics, foreign-function interfaces, Runtime-Overrides und Definitionen mit `@[implemented_by]`). Werten Sie **denselben geschlossenen Term** sowohl über den logischen als auch über den kompilierten Pfad aus und behandeln Sie jede Abweichung bei Wert, Ausnahme oder Terminierung als Sicherheitslücke.<sup>[[1]](#references)[[3]](#references)[[4]](#references)</sup>
 
 Nützliche Grenzwertklassen sind:<sup>[[1]](#references)[[4]](#references)</sup>
 
