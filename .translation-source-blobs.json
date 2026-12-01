@@ -86,6 +86,7 @@
     "src/mobile-pentesting/android-app-pentesting/android-selinux-policy-analysis.md": "bd6fffb7cb71785f3fefa8e3abc2c233a2c6598b",
     "src/mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md": "46a59467b865f401828ddd6dcc13b80629bd0412",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
+    "src/mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md": "85ffa14f8490fa070a73efd6cd9d924930d9cc8f",
     "src/mobile-pentesting/ios-pentesting/ios-serialisation-and-encoding.md": "037eb011c560588437887fdeca1a621ad50f1a76",
     "src/mobile-pentesting/ios-pentesting/ios-testing-environment.md": "3b014ca58ea830c3c8b769f2eafb09c48537afc4",
     "src/network-services-pentesting/9200-pentesting-elasticsearch.md": "2b8070783331cac9b2d73bfe05d96054b9195587",
