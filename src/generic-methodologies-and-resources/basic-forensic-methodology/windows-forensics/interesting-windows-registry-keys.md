@@ -73,7 +73,7 @@
 - Не кожен shellbag доводить успішний доступ до папки, тож перевіряйте його разом із LNK-файлами, Jump Lists, часовими позначками або зіставленнями томів.
 - Використовуйте **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** або **SBECmd** для їх аналізу.
 
-### Відомості про USB
+### <span class="translation-source-anchor" id="usb-information"></span>Відомості про USB
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: основний перелік USB-накопичувачів (виробник, продукт, ревізія, серійний номер/екземпляр пристрою).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: ширший перелік USB-пристроїв, зокрема пристроїв, що не є накопичувачами.
