@@ -4,7 +4,7 @@
 
 ## Inleiding
 
-iButton is ’n generiese naam vir ’n elektroniese identifikasiesleutel wat in ’n **muntvormige metaalhouer** verpak is. Dit word ook Dallas Touch Memory of kontakgeheue genoem. Hoewel dit dikwels verkeerdelik ’n “magnetiese” sleutel genoem word, is daar **niks magneties** daarin nie. Trouens, ’n volwaardige **mikroskyfie** wat ’n digitale protokol gebruik, is daarin versteek.<sup>[[1]](#references)</sup>
+iButton is ’n generiese naam vir ’n elektroniese identifikasiesleutel wat in ’n **muntvormige metaalhouer** verpak is. Dit word ook **Dallas Touch** Memory of kontakgeheue genoem. Hoewel dit dikwels verkeerdelik ’n “magnetiese” sleutel genoem word, is daar **niks magneties** daarin nie. Trouens, ’n volwaardige **mikroskyfie** wat ’n digitale protokol gebruik, is daarin versteek.<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
