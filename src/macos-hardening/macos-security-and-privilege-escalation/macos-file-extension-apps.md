@@ -185,7 +185,7 @@ Khi kiểm thử các bundle đáng ngờ, hãy đặc biệt chú ý đến:
 - **`LSHandlerRank=Owner`** trên các loại tệp ít phổ biến.
 - Các mảng **`CFBundleDocumentTypes`** rộng, khai báo hỗ trợ nhiều phần mở rộng.
 - **Ứng dụng helper / wrapper** mà hành vi đáng chú ý duy nhất nằm sau trình xử lý tài liệu hoặc URI.
-- Các tệp dạng shortcut (`.webloc`, `.inetloc`, `.fileloc`) cuối cùng chuyển tiếp đến LaunchServices. Để xem các thủ thuật kiểu `.fileloc` và những khía cạnh Gatekeeper liên quan, hãy xem [trang khác này](macos-security-protections/macos-fs-tricks/README.md).<sup>[[2]](#references)</sup>
+- **Các tệp dạng shortcut** (`.webloc`, `.inetloc`, `.fileloc`) cuối cùng chuyển tiếp đến LaunchServices. Để xem các thủ thuật kiểu `.fileloc` và những khía cạnh Gatekeeper liên quan, hãy xem [trang khác này](macos-security-protections/macos-fs-tricks/README.md).<sup>[[2]](#references)</sup>
 
 ### Tham số URL được chuyển tiếp vào các tùy chọn ở bước sau
 
