@@ -73,7 +73,7 @@ Las colmenas del Registro de Windows son una de las formas más rápidas de pasa
 - No todos los Shellbags demuestran que se accedió correctamente a una carpeta, así que corrobóralos con archivos LNK, Jump Lists, marcas de tiempo o asignaciones de volúmenes.
 - Usa **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** o **SBECmd** para analizarlos.
 
-### Información de USB
+### <span class="translation-source-anchor" id="usb-information"></span>Información de USB
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: inventario principal de dispositivos de almacenamiento masivo USB (proveedor, producto, revisión, número de serie/instancia del dispositivo).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: inventario más amplio de dispositivos USB, incluidos los que no son de almacenamiento.
