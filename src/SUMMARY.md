@@ -768,6 +768,7 @@
 - [Trích xuất thông tin nhạy cảm từ trang web](pentesting-web/sensitive-information-exfiltration.md)
 - [Rò rỉ qua Header Referer và Referrer Policy](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: Kiểm thử Intruder và phiên](pentesting-web/burp-suite.md)
+  - [Burp MCP: rà soát lưu lượng với sự hỗ trợ của LLM](pentesting-web/burp-mcp.md)
 - [Kỹ thuật phản xạ - CheatSheet PoCs và Polygloths](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Danh sách lỗ hổng web](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [Bypass 2FA/MFA/OTP](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [Phương pháp luận bảo mật AI Agent](AI/AI-Agent-Security-Methodology.md)
   - [Học sâu AI (Phương pháp luận bảo mật AI) / Học sâu AI / Phương pháp luận bảo mật AI](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Tấn công đối kháng được hướng dẫn bởi khả năng diễn giải cơ chế](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: rà soát lưu lượng với sự hỗ trợ của LLM](AI/AI-Burp-MCP.md)
   - [Bảo mật AI MCP](AI/AI-MCP-Servers.md)
   - [Bảo mật giao thức A2A](AI/AI-A2A-Protocol.md)
   - [Chuẩn bị dữ liệu cho mô hình AI](AI/AI-Model-Data-Preparation-and-Evaluation.md)
