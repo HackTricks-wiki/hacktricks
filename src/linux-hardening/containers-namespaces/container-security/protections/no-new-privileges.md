@@ -56,7 +56,7 @@ Ayrıca önemli bir seccomp etkileşimi vardır. Ayrıcalıksız task'ların fil
 
 En yaygın sorun, kontrolün uyumlu olacağı ortamlarda basitçe etkinleştirilmemesidir. Kubernetes'te `allowPrivilegeEscalation` özelliğini etkin bırakmak çoğu zaman varsayılan operasyonel hatadır. Docker ve Podman'de ilgili security option'ın atlanması aynı etkiyi yaratır. Tekrarlanan bir diğer hata modu ise bir container'ın "privileged" olmaması nedeniyle exec zamanındaki ayrıcalık geçişlerinin otomatik olarak önemsiz olduğunu varsaymaktır.
 
-Daha ince bir Kubernetes tuzağı, container `privileged` olduğunda veya `CAP_SYS_ADMIN` içerdiğinde `allowPrivilegeEscalation: false` değerinin insanların beklediği şekilde uygulanmamasıdır. Kubernetes API, bu durumlarda `allowPrivilegeEscalation` değerinin fiilen her zaman true olduğunu belirtir.<sup>[[2]](#references)</sup> Pratikte bu, alanın nihai posture'daki sinyallerden yalnızca biri olarak değerlendirilmesi gerektiği ve runtime'ın sonunda `NoNewPrivs: 1` değerine sahip olduğuna dair bir garanti olarak görülmemesi anlamına gelir.
+Daha ince bir Kubernetes tuzağı, container `privileged` olduğunda veya `CAP_SYS_ADMIN` içerdiğinde `allowPrivilegeEscalation: false` değerinin insanların beklediği şekilde **uygulanmamasıdır**. Kubernetes API, bu durumlarda `allowPrivilegeEscalation` değerinin fiilen her zaman true olduğunu belirtir.<sup>[[2]](#references)</sup> Pratikte bu, alanın nihai posture'daki sinyallerden yalnızca biri olarak değerlendirilmesi gerektiği ve runtime'ın sonunda `NoNewPrivs: 1` değerine sahip olduğuna dair bir garanti olarak görülmemesi anlamına gelir.
 
 ## Abuse
 
@@ -123,7 +123,7 @@ Burada ilginç olanlar:
 
 ## Runtime Varsayılanları
 
-| Runtime / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
+| Çalışma zamanı / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
 | --- | --- | --- | --- |
 | Docker Engine | Varsayılan olarak etkin değil | `--security-opt no-new-privileges=true` ile açıkça etkinleştirilir; daemon genelinde varsayılan da `dockerd --no-new-privileges` ile ayarlanabilir | flag'i atlamak, `--privileged` |
 | Podman | Varsayılan olarak etkin değil | `--security-opt no-new-privileges` veya eşdeğer security configuration ile açıkça etkinleştirilir | seçeneği atlamak, `--privileged` |
