@@ -19,19 +19,19 @@ block は **self contained な code の section**（arguments を受け取り va
 ただし、compiler level では blocks は存在せず、`os_object`s です。これらの objects はそれぞれ 2 つの structures で構成されます。
 
 - **block literal**:
-- **`isa`** field から始まり、block の class を指します:
-- `NSConcreteGlobalBlock` (`__DATA.__const` 内の blocks)
-- `NSConcreteMallocBlock` (heap 内の blocks)
-- `NSConcreateStackBlock` (stack 内の blocks)
-- block descriptor に存在する fields を示す **`flags`** と、いくつかの reserved bytes
-- 呼び出す function pointer
-- block descriptor への pointer
-- block の imported variables（存在する場合）
+  - **`isa`** field から始まり、block の class を指します:
+    - `NSConcreteGlobalBlock` (`__DATA.__const` 内の blocks)
+    - `NSConcreteMallocBlock` (heap 内の blocks)
+    - `NSConcreateStackBlock` (stack 内の blocks)
+  - block descriptor に存在する fields を示す **`flags`** と、いくつかの reserved bytes
+  - 呼び出す function pointer
+  - block descriptor への pointer
+  - block の imported variables（存在する場合）
 - **block descriptor**: サイズは、存在する data（前述の flags で示される）によって異なります
-- いくつかの reserved bytes
-- サイズ
-- params に必要な space の量を知るため、通常は Objective-C style signature への pointer を持ちます（flag `BLOCK_HAS_SIGNATURE`）
-- variables が参照されている場合、この block は copy helper（開始時に value を copying）と dispose helper（freeing 用）への pointers も持ちます。
+  - いくつかの reserved bytes
+  - サイズ
+  - params に必要な space の量を知るため、通常は Objective-C style signature への pointer を持ちます（flag `BLOCK_HAS_SIGNATURE`）
+  - ブロックが変数を参照する場合は、コピー用と解放用の補助関数へのポインタを持つこともあります。コピー時には、コピー用の関数が保持された値や、ほかの方法で寿命が管理されているキャプチャ値を引き継ぎます。コピーされたブロックが破棄されると、解放用の関数がその状態を解放します。
 
 ### Queues
 
@@ -65,7 +65,7 @@ Default queues:
 
 ### Dispatch objects
 
-libdispatch が使用する objects は複数あり、queues と blocks はそのうちの 2 つにすぎません。これらの objects は `dispatch_object_create` で作成できます:<sup>[[1]](#references)[[2]](#references)</sup>
+libdispatch はキューやブロックなど、複数の種類のオブジェクトを扱います。古いリバースエンジニアリングの資料では、汎用の生成経路を `dispatch_object_create` と呼ぶことがあります。この名前は、デコンパイラの出力や過去の資料を読み解く際に役立ちます。現在の libdispatch のヘッダーに、この名前の公開汎用コンストラクタはありません。オブジェクトの生成には、`dispatch_queue_create`、`dispatch_group_create`、`dispatch_semaphore_create`、`dispatch_source_create` など、型ごとの API を使います。ディスパッチソースは公開 API に記載され、libdispatch のソースコードで実装されています。<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`: Data blocks
@@ -90,87 +90,93 @@ Objective-C には、block を parallel に実行するために送信するさ�
 これらの functions は次の parameters を想定しています: [**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 これは Block の **struct** です:
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
 そして、これは **`dispatch_async`** で **parallelism** を使用する例です:
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
-**`libswiftDispatch`**は、もともとCで記述されたGrand Central Dispatch（GCD）frameworkに対する**Swift bindings**を提供するlibraryです。\
-**`libswiftDispatch`**libraryは、CのGCD APIをよりSwift向けのinterfaceでラップしており、Swift developersがGCDをより簡単かつ直感的に扱えるようにします。
+**`libswiftDispatch`** は、C で実装された Grand Central Dispatch（GCD）に **Swift バインディング**を提供するライブラリです。\
+**`libswiftDispatch`** ライブラリは、CのGCD APIをよりSwift向けのinterfaceでラップしており、Swift developersがGCDをより簡単かつ直感的に扱えるようにします。
 
 - **`DispatchQueue.global().sync{ ... }`**
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **コード例**：
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 以下の Frida script を使用すると、複数の `dispatch` 関数を **hook** し、queue name、backtrace、block を抽出できます: [**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js)。
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 現在、Ghidra は ObjectiveC の **`dispatch_block_t`** 構造体も **`swift_dispatch_block`** 構造体も理解できません。
