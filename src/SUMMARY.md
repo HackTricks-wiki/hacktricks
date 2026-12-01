@@ -768,6 +768,7 @@
 - [वेब पेज से संवेदनशील जानकारी का निष्कासन](pentesting-web/sensitive-information-exfiltration.md)
 - [Referer हेडर और Referrer Policy से जानकारी का रिसाव](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: Intruder और सेशन परीक्षण](pentesting-web/burp-suite.md)
+  - [Burp MCP: LLM-सहायता-प्राप्त ट्रैफ़िक समीक्षा](pentesting-web/burp-mcp.md)
 - [प्रतिबिंबित करने की तकनीकें - PoCs और Polygloths चीटशीट](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [वेब कमजोरियों की सूची](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [2FA/MFA/OTP को बायपास करना](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [AI एजेंट सुरक्षा कार्यप्रणाली](AI/AI-Agent-Security-Methodology.md)
   - [AI डीप लर्निंग (AI सुरक्षा कार्यप्रणाली) / AI डीप लर्निंग / AI सुरक्षा कार्यप्रणाली](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [यांत्रिक-व्याख्येयता-निर्देशित प्रतिकूल हमले](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: LLM-सहायता-प्राप्त ट्रैफ़िक समीक्षा](AI/AI-Burp-MCP.md)
   - [AI MCP सुरक्षा](AI/AI-MCP-Servers.md)
   - [A2A प्रोटोकॉल सुरक्षा](AI/AI-A2A-Protocol.md)
   - [AI मॉडल डेटा तैयारी](AI/AI-Model-Data-Preparation-and-Evaluation.md)
