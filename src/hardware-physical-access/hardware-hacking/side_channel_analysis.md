@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Ataki side-channel odzyskują sekrety przez obserwowanie fizycznego lub mikroarchitektonicznego „leakage”, które jest *skorelowane* ze stanem wewnętrznym, ale nie należy do logicznego interfejsu urządzenia. Przykłady obejmują pomiar chwilowego poboru prądu przez kartę inteligentną oraz wykorzystywanie przez sieć efektów zarządzania energią procesora.
+Ataki side-channel odzyskują sekrety przez obserwowanie fizycznego lub mikroarchitektonicznego „leakage”, które jest *skorelowane* ze stanem wewnętrznym, ale *nie* należy do logicznego interfejsu urządzenia. Przykłady obejmują pomiar chwilowego poboru prądu przez kartę inteligentną oraz wykorzystywanie przez sieć efektów zarządzania energią procesora.
 
 W przypadku celu z dostępnym sprzętem debugującym ARM, [CoreSight ETM tracing over SWO](arm-coresight-instruction-tracing.md) może dostarczyć odniesienie do ścieżki wykonania, które można zestawić z pomiarami poboru mocy lub emisji EM; jest to ślad debugowania, a nie kanał leakage.<sup>[[17]](#references)</sup>
 
