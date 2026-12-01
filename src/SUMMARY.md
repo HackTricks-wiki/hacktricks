@@ -524,6 +524,7 @@
 - [iOS-Pentesting](mobile-pentesting/ios-pentesting/README.md)
   - [Air Keyboard: Remote-Input-Injektion](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [iOS-App-Erweiterungen](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [iOS-App-Intents und Kurzbefehle](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [iOS-Grundlagen](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [Grundlegende iOS-Testverfahren](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [iOS-Burp-Suite-Konfiguration](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
@@ -767,6 +768,7 @@
 - [Exfiltration vertraulicher Informationen von einer Webseite](pentesting-web/sensitive-information-exfiltration.md)
 - [Datenleck durch den Referer-Header und die Referrer-Policy](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: Tests mit Intruder und Sitzungen](pentesting-web/burp-suite.md)
+  - [Burp MCP: KI-gestützte Überprüfung des Datenverkehrs](pentesting-web/burp-mcp.md)
 - [Reflektionstechniken – PoCs und Polyglot-Cheat-Sheet](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Liste von Web-Schwachstellen](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [Umgehung von 2FA/MFA/OTP](pentesting-web/2fa-bypass.md)
@@ -1152,7 +1154,6 @@
   - [Methodik zur Sicherheit von KI-Agenten](AI/AI-Agent-Security-Methodology.md)
   - [KI-Deep-Learning (KI-Sicherheitsmethodik) / KI-Deep-Learning / KI-Sicherheitsmethodik](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Durch mechanistische Interpretierbarkeit gesteuerte adversariale Angriffe](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: KI-gestützte Überprüfung des Datenverkehrs](AI/AI-Burp-MCP.md)
   - [MCP-Sicherheit für KI](AI/AI-MCP-Servers.md)
   - [A2A-Protokollsicherheit](AI/AI-A2A-Protocol.md)
   - [Datenaufbereitung für KI-Modelle](AI/AI-Model-Data-Preparation-and-Evaluation.md)
