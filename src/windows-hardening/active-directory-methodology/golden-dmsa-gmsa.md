@@ -1,36 +1,37 @@
-# Golden gMSA/dMSA Attack (Uhesabuji wa Nenosiri za Managed Service Account Nje ya Mtandao)
+# <span class="translation-source-anchor" id="golden-gmsadmsa-attack-offline-derivation-of-managed-service-account-passwords"></span>Shambulio la Golden gMSA/dMSA (Utoaji wa Nje ya Mtandao wa Nywila za Akaunti za Huduma Zinazosimamiwa)
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Muhtasari
+## <span class="translation-source-anchor" id="overview"></span>Muhtasari
 
-Windows Managed Service Accounts ni principals za domain zilizokusudiwa kuendesha services bila administrator kushughulikia password inayodumu kwa muda mrefu:
+Akaunti za Huduma Zinazosimamiwa za Windows ni principals za kikoa zilizokusudiwa kuendesha huduma bila msimamizi kushughulikia nywila inayotumika kwa muda mrefu:
 
-1. **gMSA** (group Managed Service Account) inaweza kutumiwa na computers zilizoidhinishwa kupitia `msDS-GroupMSAMembership` / `PrincipalsAllowedToRetrieveManagedPassword`.
-2. **dMSA** (delegated Managed Service Account) ilianzishwa katika **Windows Server 2025**. Hufunga authentication ya kawaida kwenye machine identities zilizoidhinishwa na inaweza kuchukua nafasi ya legacy service account kupitia migration workflow.
+1. **gMSA** (Akaunti ya Huduma Zinazosimamiwa ya kikundi) inaweza kutumiwa na kompyuta zilizoidhinishwa kupitia `msDS-GroupMSAMembership` / `PrincipalsAllowedToRetrieveManagedPassword`.
+2. **dMSA** (Akaunti ya Huduma Zinazosimamiwa Iliyokabidhiwa) ilianzishwa katika **Windows Server 2025**. Huunganisha uthibitishaji wa kawaida na utambulisho wa mashine zilizoidhinishwa na inaweza kuchukua nafasi ya akaunti ya huduma ya zamani kupitia mchakato wa uhamishaji.
 
-Usichanganye **Golden dMSA** na **BadSuccessor**. Golden dMSA inahitaji ku-compromise KDS root-key material na ku-derive managed-account keys; [BadSuccessor](badsuccessor-dmsa-migration-abuse.md) badala yake hutumia vibaya control ya dMSA object na migration attributes zake.
+Usichanganye **Golden dMSA** na **BadSuccessor**. Golden dMSA inahitaji kuathiriwa kwa nyenzo za ufunguo wa msingi wa KDS na hukokotoa funguo za akaunti zinazosimamiwa; [BadSuccessor](badsuccessor-dmsa-migration-abuse.md) badala yake hutumia vibaya udhibiti wa kitu cha dMSA na sifa zake za uhamishaji.
 
-DC haihifadhi password ya clear-text iliyotengenezwa kwa kujitegemea kwa kila gMSA. Hu-derive account password kutoka kwa **KDS root key**, Group Key Distribution Protocol (GKDI) key yenye time index, na account SID. Root-key objects ni `msKds-ProvRootKey` objects chini ya `CN=Master Root Keys,CN=Group Key Distribution Service,CN=Services,CN=Configuration,...`; value nyeti ni `msKds-RootKeyData`. `msDS-ManagedPasswordId` **si GUID**: ni binary key identifier iliyo na KDS root-key GUID, indexes za GKDI `L0`/`L1`/`L2`, na metadata ya domain/forest. DC hutumia KDF yenye label `GMSA PASSWORD` na binary SID kama context, kisha hufichua `MSDS-MANAGEDPASSWORD_BLOB` kwa principals pekee zilizoidhinishwa kuretrieve gMSA password.<sup>[[2]](#references)</sup>
+DC haihifadhi nywila ya maandishi wazi iliyozalishwa kivyake kwa kila gMSA. Hukokotoa nywila ya akaunti kutoka kwa **ufunguo wa msingi wa KDS**, ufunguo wa GKDI wa Group Key Distribution Protocol unaohusishwa na muda, na SID ya akaunti. Vitu vya ufunguo wa msingi ni vitu vya `msKds-ProvRootKey` vilivyo chini ya `CN=Master Root Keys,CN=Group Key Distribution Service,CN=Services,CN=Configuration,...`; thamani nyeti ni `msKds-RootKeyData`. `msDS-ManagedPasswordId` **si GUID**: ni kitambulisho cha ufunguo cha binary chenye GUID ya ufunguo wa msingi wa KDS, faharasa za GKDI `L0`/`L1`/`L2`, na metadata ya kikoa/msitu. DC hutumia KDF yenye lebo `GMSA PASSWORD` na SID ya binary kama muktadha, kisha hufichua `MSDS-MANAGEDPASSWORD_BLOB` kwa principals zilizoidhinishwa pekee ili kupata nywila ya gMSA.<sup>[[2]](#references)</sup>
 
-dMSA kwa kawaida hutofautiana kiutendaji: secret yake imekusudiwa kubaki kwenye DC na KDC hutoa credentials kwa machine iliyoidhinishwa. Hata hivyo, dMSA hutumia tena password derivation ya msingi ya KDS/GKDI. Golden dMSA hujenga upya secret hiyo moja kwa moja na hivyo hupita intended machine-bound flow pamoja na Credential Guard kwenye service host.<sup>[[1]](#references)</sup>
+Kwa kawaida, dMSA hutofautiana kiutendaji: siri yake inapaswa kubaki kwenye DC na KDC hutoa vitambulisho kwa mashine iliyoidhinishwa. Hata hivyo, dMSA hutumia tena utaratibu wa msingi wa ukokotoaji wa nywila wa KDS/GKDI. Golden dMSA huunda upya siri hiyo moja kwa moja, na hivyo kukwepa mtiririko uliokusudiwa wa kufungamanisha na mashine pamoja na Credential Guard kwenye seva ya huduma.<sup>[[1]](#references)</sup>
 
-## Golden gMSA / Golden dMSA Attack
+## <span class="translation-source-anchor" id="golden-gmsa--golden-dmsa-attack"></span>Shambulio la Golden gMSA / Golden dMSA
 
-Baada ya kutoa KDS root key, attacker anaweza ku-derive passwords za accounts zilizofungamanishwa na key hiyo bila kusoma `msDS-ManagedPassword`. Hii hupita per-account password-retrieval ACL na hudumu licha ya managed-password rotations za kawaida mradi root key iliyo-compromise bado inatumika. Kwa gMSAs, `msDS-ManagedPasswordId` inayoweza kusomeka kwa kawaida hutoa key identifier sahihi. Kwa dMSAs zilizo na ACL restrictions, Golden dMSA hupunguza identifier inayokosekana hadi **candidates 1,024** pekee.<sup>[[1]](#references)[[2]](#references)</sup>
+Baada ya kutoa ufunguo wa msingi wa KDS, mshambuliaji anaweza kukokotoa nywila za akaunti zilizounganishwa na ufunguo huo bila kusoma `msDS-ManagedPassword`. Hii hukwepa ACL ya urejeshaji wa nywila ya kila akaunti na hudumu hata baada ya mabadiliko ya kawaida ya nywila zinazosimamiwa, maadamu ufunguo wa msingi ulioathiriwa ungali unatumika. Kwa gMSA, `msDS-ManagedPasswordId` inayoweza kusomeka kwa kawaida hutoa kitambulisho halisi cha ufunguo. Kwa dMSA zilizowekewa vizuizi vya ACL, Golden dMSA hupunguza kitambulisho kinachokosekana hadi **wagombea 1,024** pekee.<sup>[[1]](#references)[[2]](#references)</sup>
 
-### Mahitaji ya Awali
+### <span class="translation-source-anchor" id="prerequisites"></span>Mahitaji ya Awali
 
-* KDS root-key object husika, ambayo kwa kawaida hupatikana kwa Enterprise Admin / forest-root Domain Admin rights, `SYSTEM` kwenye DC, au kutoka kwenye DC database au backup iliyo wazi.<sup>[[1]](#references)[[2]](#references)</sup>
-* SID ya target account, DNS domain, forest name, na `sAMAccountName`.<sup>[[1]](#references)[[2]](#references)</sup>
-* Kwa direct gMSA computation, `msDS-ManagedPasswordId` yake iliyosimbwa kwa base64; kwa Golden dMSA hii inaweza badala yake kukisiwa.<sup>[[1]](#references)[[2]](#references)</sup>
-* Windows host ya x64 yenye .NET Framework 4.7.2 kwa [`GoldenDMSA`](https://github.com/Semperis/GoldenDMSA).<sup>[[3]](#references)</sup>
+* Kitu husika cha ufunguo wa msingi wa KDS, ambacho kwa kawaida hupatikana kwa haki za Enterprise Admin / Domain Admin ya mzizi wa msitu, `SYSTEM` kwenye DC inayoweza kuandikwa, au kutoka kwenye hifadhidata au nakala rudufu ya DC inayoweza kuandikwa iliyofichuliwa.<sup>[[1]](#references)[[2]](#references)[[6]](#references)</sup>
+* SID ya akaunti lengwa, kikoa cha DNS, jina la msitu, na `sAMAccountName`.<sup>[[1]](#references)[[2]](#references)</sup>
+* Kwa ukokotoaji wa moja kwa moja wa gMSA, `msDS-ManagedPasswordId` yake iliyosimbwa kwa base64; kwa Golden dMSA, hii inaweza kukisiwa badala yake.<sup>[[1]](#references)[[2]](#references)</sup>
+* Mfumo-mwenyeji wa Windows wa x64 wenye .NET Framework 4.7.2 kwa [`GoldenDMSA`](https://github.com/Semperis/GoldenDMSA).<sup>[[3]](#references)</sup>
 
-### Phase 1 - Toa KDS root key
+### <span class="translation-source-anchor" id="phase-1---extract-the-kds-root-key"></span>Awamu ya 1 - Kutoa ufunguo wa msingi wa KDS
 
-`GoldenDMSA` na [`GoldenGMSA`](https://github.com/Semperis/GoldenGMSA) hu-export fields za root-key object kama base64 blob. Bila domain argument, tools hu-query forest root na huhitaji directory access yenye privileges zinazofaa. Kwa domain/forest argument, `SYSTEM` kwenye DC inaweza ku-query local Configuration naming-context replica ya DC hiyo.<sup>[[1]](#references)[[2]](#references)</sup>
+`GoldenDMSA` na [`GoldenGMSA`](https://github.com/Semperis/GoldenGMSA) husafirisha sehemu za kitu cha ufunguo wa msingi kama blob ya base64. Bila hoja ya kikoa, zana huulizia mzizi wa msitu na huhitaji ufikiaji unaofaa wenye upendeleo kwenye saraka.<sup>[[1]](#references)[[2]](#references)</sup> Kwa hoja ya kikoa/msitu, `SYSTEM` kwenye DC inayoweza kuandikwa inaweza kuulizia nakala ya muktadha wa majina wa Configuration ya ndani ya DC hiyo.<sup>[[1]](#references)[[2]](#references)[[6]](#references)</sup>
+
 ```cmd
-:: GoldenDMSA: Enterprise Admin, or SYSTEM on a DC with --domain
+:: GoldenDMSA: Enterprise Admin, or SYSTEM on a writable DC with --domain
 GoldendMSA.exe kds
 GoldendMSA.exe kds -g KDS_ROOT_KEY_GUID
 GoldendMSA.exe kds --domain child.example.local
@@ -39,25 +40,31 @@ GoldendMSA.exe kds --domain child.example.local
 GoldenGMSA.exe kdsinfo
 GoldenGMSA.exe kdsinfo --guid KDS_ROOT_KEY_GUID
 ```
-Rekodi GUID ya root-key na blob ya root-key ya base64. Export ya registry `SECURITY`/`SYSTEM` hive si root key ya KDS yenyewe: material halisi iko kwenye AD Configuration partition.<sup>[[1]](#references)[[2]](#references)</sup>
 
-### Phase 2 - Orodhesha objects za gMSA / dMSA
+Rekodi GUID ya root-key na blob ya root-key ya base64. Uhamishaji wa hive za registry `SECURITY`/`SYSTEM` peke yake si root key ya KDS: data chanzo inayotegemewa ipo katika partition ya AD Configuration.<sup>[[1]](#references)[[2]](#references)</sup>
 
-Kwa gMSA, pata `sAMAccountName`, `objectSid`, na `msDS-ManagedPasswordId` ya binary. Hii ya mwisho kwa kawaida inaweza kusomeka hata wakati caller haruhusiwi kupata `msDS-ManagedPassword`.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="phase-2---enumerate-gmsa--dmsa-objects"></span>Awamu ya 2 - Orodhesha vitu vya gMSA / dMSA
+
+Kwa gMSA, pata `sAMAccountName`, `objectSid`, na `msDS-ManagedPasswordId` ya binary. Kwa kawaida, thamani hii ya mwisho inaweza kusomwa hata kama mpigaji haruhusiwi kupata `msDS-ManagedPassword`.<sup>[[2]](#references)</sup>
+
 ```powershell
 Get-ADServiceAccount -Filter * -Properties objectSid,msDS-ManagedPasswordId |
-Select-Object sAMAccountName,objectSid,msDS-ManagedPasswordId
+    Select-Object sAMAccountName,objectSid,msDS-ManagedPasswordId
 
 GoldenGMSA.exe gmsainfo --domain example.local
 ```
-ACL chaguomsingi ya dMSA inaweza kuzuia LDAP enumeration kwa watumiaji wenye privileges ndogo. `GoldenDMSA info` inaweza ama ku-query LDAP au ku-enumerate RIDs zinazowezekana na kutatua SIDs kupitia `LsaLookupSids` kwenye `\PIPE\lsarpc`, kisha kutofautisha dMSAs na akaunti za computer pamoja na gMSAs.<sup>[[1]](#references)[[3]](#references)</sup>
+
+ACL chaguomsingi ya dMSA inaweza kuzuia uhesabuji wa LDAP kwa watumiaji wenye mapendeleo ya chini. `GoldenDMSA info` inaweza kuuliza LDAP au kuhesabu RID zinazowezekana na kutatua SID kupitia `LsaLookupSids` kwenye `\PIPE\lsarpc`, kisha kutofautisha dMSA na akaunti za kompyuta na gMSA.<sup>[[1]](#references)[[3]](#references)</sup>
+
 ```cmd
 GoldendMSA.exe info -d example.local -m ldap
 GoldendMSA.exe info -d example.local -m brute -u alice -p PASSWORD -o EXAMPLE -r 5000
 ```
-### Awamu ya 3 - Reconstruct or guess `msDS-ManagedPasswordId`
 
-Kitambulisho muhimu kinajumuisha `L0Index`, `L1Index`, na `L2Index`, si timestamp ya kuundwa kwa akaunti ikifuatiwa na bits za random. Semperis iligundua kuwa njia ya kutengeneza password haitumii candidate `L0Index`, huku `L1Index` na `L2Index` kila moja ikiwa na kikomo cha thamani `0..31`. Kwa sababu hiyo, attacker anayejua GUID ya root-key, domain, forest, na SID anaweza kuunda vitambulisho vyote `32 * 32 = 1,024` vya candidate.<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="phase-3---reconstruct-or-guess-msds-managedpasswordid"></span>Awamu ya 3 - Kujenga upya au kukisia `msDS-ManagedPasswordId`
+
+Kitambulisho cha ufunguo kinajumuisha `L0Index`, `L1Index`, na `L2Index`, si muhuri wa muda wa kuundwa kwa akaunti unaofuatwa na biti za nasibu. Semperis iligundua kuwa njia ya kuzalisha nenosiri haitumii `L0Index` inayopendekezwa, ilhali `L1Index` na `L2Index` kila moja ina kikomo cha thamani `0..31`. Kwa hivyo, mshambulizi anayejua GUID ya root-key, kikoa, msitu, na SID anaweza kuunda vitambulisho vyote `32 * 32 = 1,024` vinavyowezekana.<sup>[[1]](#references)</sup>
+
 ```cmd
 :: Write 1,024 base64 ManagedPasswordId candidates to KDS_ROOT_KEY_GUID.txt
 GoldendMSA.exe wordlist -s DMSA_SID -d example.local -f example.local -k KDS_ROOT_KEY_GUID
@@ -65,51 +72,73 @@ GoldendMSA.exe wordlist -s DMSA_SID -d example.local -f example.local -k KDS_ROO
 :: Derive and validate candidates; -t caches the successful TGT
 GoldendMSA.exe bruteforce -s DMSA_SID -i KDS_ROOT_KEY_GUID -k KDS_ROOT_KEY_BASE64 -d example.local -u svc_dmsa$ -t
 ```
-Derivations hufanyika offline, lakini kutambua candidate aliye live kwa kawaida huhitaji majaribio ya authentication. Hii inaweza kusababisha mlipuko wa failed Kerberos pre-authentication au NTLM validation kabla ya key sahihi kupatikana. Kwa AES Kerberos keys, salt ya managed-account inayotumiwa na tool ni `UPPERCASE.DNS.DOMAIN` + `host` + UPN ya account yenye herufi ndogo bila `$` ya mwisho (kwa mfano, `EXAMPLE.LOCALhostsvc_dmsa.example.local`).<sup>[[1]](#references)</sup>
 
-### Awamu ya 4 - Kokotoa na utumie password
+Derivations hufanywa nje ya mtandao, lakini kutambua mgombea aliye hai kwa kawaida huhitaji majaribio ya uthibitishaji. Hili linaweza kusababisha mfululizo wa hitilafu za Kerberos pre-authentication au uthibitishaji wa NTLM kabla ya kupatikana kwa ufunguo sahihi. Kwa funguo za AES Kerberos, salt ya akaunti inayosimamiwa inayotumiwa na zana ni `UPPERCASE.DNS.DOMAIN` + `host` + UPN ya akaunti iliyo katika herufi ndogo bila `$` ya mwisho (kwa mfano, `EXAMPLE.LOCALhostsvc_dmsa.example.local`).<sup>[[1]](#references)</sup>
 
-Ikiwa identifier kamili inajulikana, kokotoa password buffer ya baiti 256 na uibadilishe kuwa NTLM/AES material. Thamani ya base64 inayochapishwa na tools hizi ni password buffer iliyowekwa encoding, **si LDAP `MSDS-MANAGEDPASSWORD_BLOB` yenyewe**.<sup>[[2]](#references)[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="phase-4---compute-and-use-the-password"></span>Awamu ya 4 - Kokotoa na utumie nenosiri
+
+Ikiwa kitambulishi halisi kinajulikana, kokotoa bafa ya nenosiri ya baiti 256 na uibadilishe kuwa nyenzo za NTLM/AES. Thamani ya base64 inayochapishwa na zana hizi ni bafa ya nenosiri iliyosimbwa, **si** `MSDS-MANAGEDPASSWORD_BLOB` ya LDAP yenyewe.<sup>[[2]](#references)[[3]](#references)</sup>
+
 ```cmd
 GoldendMSA.exe compute -s ACCOUNT_SID -k KDS_ROOT_KEY_BASE64 -d example.local -m MANAGED_PASSWORD_ID_BASE64
 GoldendMSA.exe convert -d example.local -u svc_account$ -p BASE64_PASSWORD
 
 GoldenGMSA.exe compute --sid ACCOUNT_SID --kdskey KDS_ROOT_KEY_BASE64 --pwdid MANAGED_PASSWORD_ID_BASE64
 ```
-Matokeo ya NTLM yanaweza kutumika pale ambapo NTLM inakubaliwa; AES key inaweza kutumika kwa overpass-the-hash / TGT requests pale ambapo managed account ni AES-only. Hii inatoa privileges, SPNs, delegation configuration, na resource access za managed service account iliyoathiriwa bila kuongeza mashine ya mshambuliaji kwenye `PrincipalsAllowedToRetrieveManagedPassword`.<sup>[[1]](#references)[[2]](#references)</sup>
 
-### Unyanyasaji wa Configuration-partition wa cross-domain
+Matokeo ya NTLM yanaweza kutumika mahali ambapo NTLM inakubaliwa; ufunguo wa AES unaweza kutumika kwa maombi ya overpass-the-hash / TGT pale ambapo akaunti inayosimamiwa ni ya AES pekee. Hii hutoa ruhusa, SPN, usanidi wa delegation, na ufikiaji wa rasilimali wa akaunti ya huduma inayosimamiwa iliyoathiriwa bila kuongeza mashine ya mshambuliaji kwenye `PrincipalsAllowedToRetrieveManagedPassword`.<sup>[[1]](#references)[[2]](#references)</sup>
 
-KDS root-key objects huishi katika forest Configuration naming context, ambayo inasambazwa kwa DCs zilizo kwenye child domains. Kwa sababu hiyo, `SYSTEM` kwenye child-domain DC inaweza kusoma forest-root KDS material kutoka kwenye local replica ya child DC, ingawa child Domain Admins hawawezi kusoma object hiyo moja kwa moja kutoka forest-root DC. Ikiwa mshambuliaji anaweza pia kusoma `msDS-ManagedPasswordId` ya parent-domain gMSA, GoldenGMSA inaweza kukokotoa password ya account hiyo ya parent; SID filtering haizuii shambulio hili la cryptographic.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="offline-derivation-from-a-dc-database-backup"></span>Utoaji wa funguo nje ya mtandao kutoka kwenye nakala rudufu ya hifadhidata ya DC
+
+Kwa maelezo kuhusu upatikanaji wa hifadhidata, angalia [kuiba vitambulisho vya Windows](../stealing-credentials/).
+
+Ikiwa tayari una nakala ya `ntds.dit` kutoka kwa DC **inayoweza kuandikwa**, DSInternals `Get-ADDBServiceAccount` husoma objekti za gMSA/dMSA na funguo za mizizi ya KDS kutoka kwenye nakala hiyo, na kutoa NT hash na funguo za Kerberos za akaunti zinazosimamiwa bila maswali ya LDAP au mzunguko wa mtandaoni wa uthibitishaji wa wagombeaji wa dMSA.<sup>[[6]](#references)[[7]](#references)</sup> Haihitaji hive ya `SYSTEM` au BootKey kwa sababu data hizi za ingizo hazijasimbwa kwa njia fiche kwenye hifadhidata.<sup>[[7]](#references)</sup>
+
+```powershell
+Import-Module DSInternals
+Get-ADDBServiceAccount -DatabasePath 'C:\ADBackup\ntds.dit'
+Get-ADDBServiceAccount -DatabasePath 'C:\ADBackup\ntds.dit' -EffectiveTime (Get-Date).AddMonths(1)
+```
+
+`-EffectiveTime` huchagua mzunguko wa ufunguo wa kukokotoa, kwa hiyo hata nakala rudufu ya zamani inaweza kutoa ufunguo wa sasa au wa baadaye **ikiwa** ina akaunti na ufunguo msingi wa KDS ambao bado unatumika.<sup>[[6]](#references)[[7]](#references)</sup> Hii si njia kupitia nakala rudufu ya RODC: `msKds-RootKeyData` iko kwenye seti ya sifa zilizochujwa za RODC, na cmdlet hii haitumii hifadhidata za RODC.<sup>[[6]](#references)[[7]](#references)</sup>
+
+### <span class="translation-source-anchor" id="cross-domain-configuration-partition-abuse"></span>Matumizi mabaya ya sehemu ya Configuration katika vikoa mbalimbali
+
+Vitu vya ufunguo msingi wa KDS huhifadhiwa katika muktadha wa majina wa Configuration wa forest.<sup>[[5]](#references)</sup> Data ya ufunguo wake hufika kwenye DC zinazoweza kuandikwa katika vikoa tanzu, lakini `msKds-RootKeyData` huchujwa kutoka kwa RODC.<sup>[[5]](#references)[[6]](#references)</sup> Kwa hiyo, `SYSTEM` kwenye DC inayoweza kuandikwa ya kikoa tanzu inaweza kusoma data ya KDS ya mzizi wa forest kutoka kwenye nakala ya ndani, ingawa Wasimamizi wa Kikoa tanzu hawawezi kusoma kitu hicho moja kwa moja kutoka kwenye DC ya mzizi wa forest.<sup>[[5]](#references)</sup> Ikiwa mshambuliaji anaweza pia kusoma `msDS-ManagedPasswordId` ya gMSA ya kikoa mama, GoldenGMSA inaweza kukokotoa nenosiri la akaunti hiyo ya mzazi; uchujaji wa SID hauzuii shambulio hili la kriptografia.<sup>[[5]](#references)</sup>
+
 ```cmd
-:: Run as SYSTEM on a child.example.local DC
+:: Run as SYSTEM on a writable child.example.local DC
 GoldenGMSA.exe kdsinfo --forest child.example.local
 
 :: Query target metadata in the parent, then combine both inputs
 GoldenGMSA.exe gmsainfo --domain example.local
 GoldenGMSA.exe compute --sid PARENT_GMSA_SID --domain example.local --forest child.example.local
 ```
-## Utambuzi, Udhibiti na Urejeshaji
 
-* Sanidi SACL kwenye container ya **Master Root Keys**, ikirithiwa na objects za `msKds-ProvRootKey`, kwa ajili ya usomaji uliofanikiwa wa `msKds-RootKeyData`. Directory Service Access auditing ikiwa imewezeshwa, online extraction huzalisha Security event **4662**; chunguza subjects ambao si DCs wanaotarajiwa au waendeshaji wa Tier-0. Pia kagua mabadiliko kwenye SACL hizi na ACLs za root-key objects.<sup>[[1]](#references)[[2]](#references)[[4]](#references)</sup>
-* Shambulio la child-to-parent husoma KDS object kutoka local replica ya DC ya child iliyoathiriwa, kwa hiyo forest-root domain huenda isione usomaji huo. Kwenye parent domain, kagua usomaji uliofanikiwa wa `msDS-ManagedPasswordId` (schema GUID `0e78295a-c6d3-0a40-b491-d62251ffa0a6`) kwenye objects za `msDS-GroupManagedServiceAccount` na chunguza usomaji unaofanywa na principals kutoka domain nyingine.<sup>[[5]](#references)</sup>
-* Linganisha ufikiaji wa KDS-object na logons zisizo za kawaida za managed accounts, pamoja na mfululizo wa kushindwa kwa Kerberos/NTLM kwa service accounts zinazoishia na `$`. Offline computation baada ya database/backup theft ya awali haionekani na live DC.<sup>[[1]](#references)[[3]](#references)</sup>
-* Password rotation ya kawaida haitoshi baada ya root-key exposure. Utaratibu wa sasa wa Microsoft wa recovery huunda KDS root key mpya, huanzisha upya KDS kwenye DCs zote husika, na huhamisha accounts zilizoathiriwa kwenye key hiyo. Ikiwa scope/time ya exposure haijulikani na kusubiri safe roll hakukubaliki, badilisha kila gMSA iliyotumia key iliyoathiriwa; ikiwa scope inajulikana, Microsoft inaandika authoritative-restore workflow ya kulazimisha safe rolling. Thibitisha GUID ya key mpya kwenye `msDS-ManagedPasswordId` kabla ya kufuta key ya zamani.<sup>[[4]](#references)</sup>
-* Chukulia ufikiaji wa DC database na backups, Configuration-partition replication, na usimamizi wa KDS root-key kuwa Tier-0. Kupunguza `ManagedPasswordIntervalInDays` hupunguza baadhi ya recovery windows, lakini hakubatilishi root key ambayo tayari imecompromise.<sup>[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="detection-containment-and-recovery"></span>Ugunduzi, Udhibiti na Urejeshaji
 
-## Zana
+* Sanidi SACL kwenye kontena la **Master Root Keys**, irithishwe na vitu vya `msKds-ProvRootKey`, kwa usomaji uliofanikiwa wa `msKds-RootKeyData`. Uwekaji wa ukaguzi wa Ufikiaji wa Huduma ya Saraka ukiwa umewashwa, uchimbuzi wa mtandaoni huzalisha tukio la Usalama **4662**; chunguza watendaji ambao si DC zinazotarajiwa au waendeshaji wa Tier-0. Pia kagua mabadiliko kwenye SACL hizi na ACL za vitu vya root-key.<sup>[[1]](#references)[[2]](#references)[[4]](#references)</sup>
+* Shambulio kutoka kwa kikoa mtoto kwenda kwa kikoa mzazi husoma kitu cha KDS kutoka kwenye nakala ya ndani ya DC ya kikoa mtoto iliyodukuliwa, kwa hiyo kikoa cha mzizi wa msitu huenda kisione usomaji huo. Katika kikoa mzazi, kagua usomaji uliofanikiwa wa `msDS-ManagedPasswordId` (schema GUID `0e78295a-c6d3-0a40-b491-d62251ffa0a6`) kwenye vitu vya `msDS-GroupManagedServiceAccount` na uchunguze usomaji unaofanywa na principals kutoka kikoa kingine.<sup>[[5]](#references)</sup>
+* Linganisha ufikiaji wa kitu cha KDS na logoni zisizo za kawaida za akaunti zinazosimamiwa, pamoja na ongezeko la ghafla la hitilafu za Kerberos/NTLM kwa akaunti za huduma zinazoishia na `$`. Ukokotoaji wa nje ya mtandao baada ya kuibwa hapo awali kwa hifadhidata/chelezo hauonekani kwa DC inayotumika.<sup>[[1]](#references)[[3]](#references)</sup>
+* Kubadilisha nenosiri kwa kawaida hakutoshi baada ya root-key kufichuliwa. Utaratibu wa sasa wa urejeshaji wa Microsoft huunda root key mpya ya KDS, huwasha upya KDS kwenye DC zote husika, na kuhamishia akaunti zilizoathiriwa kwenye key hiyo. Ikiwa ukubwa/wakati wa kufichuliwa haujulikani na kusubiri mzunguko salama hakukubaliki, badilisha kila gMSA iliyotumia key iliyoathiriwa; ikiwa ukubwa unajulikana, Microsoft inaeleza mtiririko wa kazi wa urejeshaji rasmi ili kulazimisha mzunguko salama. Thibitisha GUID ya key mpya katika `msDS-ManagedPasswordId` kabla ya kufuta key ya zamani.<sup>[[4]](#references)</sup>
+* Chukulia ufikiaji wa hifadhidata na chelezo za DC, urudufishaji wa sehemu ya Configuration, na usimamizi wa KDS root-key kuwa Tier-0. Kupunguza `ManagedPasswordIntervalInDays` hupunguza baadhi ya vipindi vya urejeshaji lakini hakubatilishi root key ambayo tayari imeathiriwa.<sup>[[4]](#references)</sup>
 
-* [`Semperis/GoldenDMSA`](https://github.com/Semperis/GoldenDMSA) - dMSA/gMSA enumeration, utengenezaji wa identifiers, uthibitishaji wa candidates 1,024, password computation, na ubadilishaji wa NTLM/AES.<sup>[[3]](#references)</sup>
-* [`Semperis/GoldenGMSA`](https://github.com/Semperis/GoldenGMSA/) - gMSA/KDS enumeration na password computation ya online, offline, na cross-domain.<sup>[[2]](#references)</sup>
-* [`Rubeus`](https://github.com/GhostPack/Rubeus) na [`Impacket`](https://github.com/fortra/impacket) - tumia au thibitisha derived NTLM/AES keys katika authorised testing.
+## <span class="translation-source-anchor" id="tooling"></span>Zana
+
+* [`DSInternals`](https://github.com/MichaelGrafnetter/DSInternals) - utohozi wa key ya akaunti inayosimamiwa nje ya mtandao kutoka kwenye chelezo ya hifadhidata ya DC inayoweza kuandikwa.<sup>[[7]](#references)</sup>
+* [`Semperis/GoldenDMSA`](https://github.com/Semperis/GoldenDMSA) - uorodheshaji wa dMSA/gMSA, uzalishaji wa vitambulishi, uthibitishaji wa wagombeaji 1,024, ukokotoaji wa nenosiri, na ubadilishaji wa NTLM/AES.<sup>[[3]](#references)</sup>
+* [`Semperis/GoldenGMSA`](https://github.com/Semperis/GoldenGMSA/) - uorodheshaji wa gMSA/KDS na ukokotoaji wa nenosiri mtandaoni, nje ya mtandao, na kati ya vikoa.<sup>[[2]](#references)</sup>
+* [`Rubeus`](https://github.com/GhostPack/Rubeus) na [`Impacket`](https://github.com/fortra/impacket) - tumia au thibitisha key za NTLM/AES zilizotoholewa katika majaribio yaliyoidhinishwa.
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Golden dMSA - authentication bypass for Delegated Managed Service Accounts](https://www.semperis.com/blog/golden-dmsa-what-is-dmsa-authentication-bypass/)
-- [2] [gMSA Active Directory Attacks](https://www.semperis.com/blog/golden-gmsa-attack/)
-- [3] [Semperis/GoldenDMSA GitHub repository](https://github.com/Semperis/GoldenDMSA)
-- [4] [Microsoft - Jinsi ya kurecover kutoka kwenye Golden gMSA attack](https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/recover-from-golden-gmsa-attack)
-- [5] [SID filter as security boundary between domains? Part 5 - Golden gMSA trust attack](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-5)
+- [1] [Golden dMSA - kupitisha uthibitishaji kwa Akaunti za Huduma Zinazosimamiwa Zilizokasimiwa](https://www.semperis.com/blog/golden-dmsa-what-is-dmsa-authentication-bypass/)
+- [2] [Mashambulizi ya gMSA katika Active Directory](https://www.semperis.com/blog/golden-gmsa-attack/)
+- [3] [Hazina ya Semperis/GoldenDMSA kwenye GitHub](https://github.com/Semperis/GoldenDMSA)
+- [4] [Microsoft - Jinsi ya kurejesha mfumo baada ya shambulio la Golden gMSA](https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/recover-from-golden-gmsa-attack)
+- [5] [Kichujio cha SID kama mpaka wa usalama kati ya vikoa? Sehemu ya 5 - Shambulio la uaminifu la Golden gMSA](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-5)
+- [6] [SpecterOps - Kukamua faili za ntds.dit hadi tone la mwisho](https://specterops.io/blog/2025/08/14/juicing-ntds-dit-files-last-drop-dsinternals-powershell-active-directory-offline-attacks/)
+- [7] [DSInternals - Nyaraka za Get-ADDBServiceAccount](https://github.com/MichaelGrafnetter/DSInternals/blob/master/Documentation/PowerShell/Get-ADDBServiceAccount.md)
 {{#include ../../banners/hacktricks-training.md}}
