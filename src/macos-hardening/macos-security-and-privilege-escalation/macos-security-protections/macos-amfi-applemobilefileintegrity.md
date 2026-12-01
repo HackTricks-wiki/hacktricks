@@ -37,7 +37,7 @@ Estas son algunas de las políticas MACF que registra:<sup>[[1]](#references)</s
 - **`proc_check_mprotect`**: Deniega la operación si `mprotect` se llama con el flag `VM_PROT_TRUSTED`, que indica que la región debe tratarse como si tuviera una code signature válida.
 - **`vnode_check_exec`**: Se llama cuando se cargan archivos ejecutables en memoria y establece `cs_hard | cs_kill`, lo que finalizará el proceso si alguna de las páginas se vuelve inválida<sup>[[2]](#references)</sup>
 - **`vnode_check_getextattr`**: MacOS: Comprueba `com.apple.root.installed` y `isVnodeQuarantined()`
-- **`vnode_check_setextattr`**: Igual que get + los entitlements `com.apple.private.allow-bless` e `internal-installer-equivalent`
+- **`vnode_check_setextattr`**: Igual que get + los entitlements com.apple.private.allow-bless e internal-installer-equivalent
 - **`vnode_check_signature`**: Código que llama a XNU para comprobar la code signature utilizando entitlements, trust cache y `amfid`<sup>[[3]](#references)</sup>
 - **`proc_check_run_cs_invalid`**: Intercepta las llamadas a `ptrace()` (`PT_ATTACH` y `PT_TRACE_ME`). Comprueba cualquiera de los entitlements `get-task-allow`, `run-invalid-allow` y `run-unsigned-code` y, si no existe ninguno, comprueba si el debugging está permitido.
 - **`proc_check_map_anon`**: Si se llama a mmap con el flag **`MAP_JIT`**, AMFI comprobará el entitlement `dynamic-codesigning`.
@@ -47,23 +47,23 @@ Estas son algunas de las políticas MACF que registra:<sup>[[1]](#references)</s
 kextstat | grep " 19 " | cut -c2-5,50- | cut -d '(' -f1
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
-8   com.apple.kec.corecrypto
-19   com.apple.driver.AppleMobileFileIntegrity
-22   com.apple.security.sandbox
-24   com.apple.AppleSystemPolicy
-67   com.apple.iokit.IOUSBHostFamily
-70   com.apple.driver.AppleUSBTDM
-71   com.apple.driver.AppleSEPKeyStore
-74   com.apple.iokit.EndpointSecurity
-81   com.apple.iokit.IOUserEthernet
-101   com.apple.iokit.IO80211Family
-102   com.apple.driver.AppleBCMWLANCore
-118   com.apple.driver.AppleEmbeddedUSBHost
-134   com.apple.iokit.IOGPUFamily
-135   com.apple.AGXG13X
-137   com.apple.iokit.IOMobileGraphicsFamily
-138   com.apple.iokit.IOMobileGraphicsFamily-DCP
-162   com.apple.iokit.IONVMeFamily
+   8   com.apple.kec.corecrypto
+  19   com.apple.driver.AppleMobileFileIntegrity
+  22   com.apple.security.sandbox
+  24   com.apple.AppleSystemPolicy
+  67   com.apple.iokit.IOUSBHostFamily
+  70   com.apple.driver.AppleUSBTDM
+  71   com.apple.driver.AppleSEPKeyStore
+  74   com.apple.iokit.EndpointSecurity
+  81   com.apple.iokit.IOUserEthernet
+ 101   com.apple.iokit.IO80211Family
+ 102   com.apple.driver.AppleBCMWLANCore
+ 118   com.apple.driver.AppleEmbeddedUSBHost
+ 134   com.apple.iokit.IOGPUFamily
+ 135   com.apple.AGXG13X
+ 137   com.apple.iokit.IOMobileGraphicsFamily
+ 138   com.apple.iokit.IOMobileGraphicsFamily-DCP
+ 162   com.apple.iokit.IONVMeFamily
 ```
 ## amfid
 
@@ -86,7 +86,7 @@ BIN=/path/to/app/Contents/MacOS/binary
 
 # Interesting AMFI-related entitlements
 codesign -d --entitlements :- "$BIN" 2>&1 | \
-egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
+  egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
 
 # Runtime flags / TeamID / hardened-runtime metadata
 codesign -dvvv "$BIN" 2>&1 | egrep "TeamIdentifier=|Runtime Version|flags="
@@ -147,7 +147,7 @@ macos-launch-environment-constraints.md
 
 En la investigación de iOS y jailbreak todavía encontrarás el modelo tradicional de **loadable trust caches** utilizado para incluir en una whitelist binarios firmados ad-hoc.
 
-## Referencias
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [XNU — `security/mac_policy.h` (MACF policy ops AMFI registers, incl. `mpo_policy_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `osfmk/kern/cs_blobs.h` (`CS_*` code-signing flags AMFI sets)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
