@@ -197,7 +197,7 @@ Hay aproximadamente **50 tipos diferentes de comandos de carga** que el sistema 
 ### **LC_SEGMENT/LC_SEGMENT_64**
 
 > [!TIP]
-> Básicamente, este tipo de comando de carga define **cómo cargar los segmentos \_\_TEXT** (código ejecutable) **y \_\_DATA** (datos del proceso) **según los offsets indicados en la sección Data** cuando se ejecuta el binario.
+> Básicamente, este tipo de comando de carga define **cómo cargar los segmentos** **\_\_TEXT** (código ejecutable) **y \_\_DATA** (datos del proceso) **según los offsets indicados en la sección Data** cuando se ejecuta el binario.
 
 Estos comandos **definen segmentos** que se **mapean** en el **espacio de memoria virtual** de un proceso cuando se ejecuta.
 
