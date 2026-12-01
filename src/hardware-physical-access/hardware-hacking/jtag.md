@@ -55,7 +55,7 @@ go-jtagenum -pins "$PINS" -command scan_idcode -delay-tck 50
 go-jtagenum -pins "$PINS" -command scan_bypass -delay-tck 50
 ```
 
-해당 보드에서 BYPASS로 확인된 핀은 `TCK=10`, `TMS=14`, `TDI=9`, `TDO=15`였으며, 추가 핀은 nTRST 후보일 가능성만 있었습니다. 후보 핀에서 모두 0이 반환되거나 일관되지 않은 패턴이 나타나면 해당 핀에 신호를 할당하기 전에 접촉 상태, 대상 장치의 전원, 풀업, 클록/리셋 지연을 확인하세요.<sup>[[4]](#references)[[5]](#references)</sup> 이 도구는 `test_bypass`와 함께 `-known-pins`를 사용해 복구된 매핑을 다시 테스트할 수도 있습니다.<sup>[[5]](#references)</sup>
+해당 보드에서 BYPASS로 확인된 핀은 `TCK=10`, `TMS=14`, `TDI=9`, `TDO=15`였으며, 추가 핀은 nTRST **후보일 가능성만 있었습니다**. 후보 핀에서 모두 0이 반환되거나 일관되지 않은 패턴이 나타나면 해당 핀에 신호를 할당하기 전에 접촉 상태, 대상 장치의 전원, 풀업, 클록/리셋 지연을 확인하세요.<sup>[[4]](#references)[[5]](#references)</sup> 이 도구는 `test_bypass`와 함께 `-known-pins`를 사용해 복구된 매핑을 다시 테스트할 수도 있습니다.<sup>[[5]](#references)</sup>
 
 ## UrJTAG로 문서화되지 않은 TAP 특성 파악하기
 
