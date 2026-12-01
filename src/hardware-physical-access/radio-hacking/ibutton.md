@@ -4,7 +4,7 @@
 
 ## Giriş
 
-iButton, **madeni para şeklindeki metal bir muhafazaya** yerleştirilmiş elektronik bir kimlik anahtarı için kullanılan genel bir addır. Dallas Touch Memory veya kontak belleği olarak da adlandırılır. Sıklıkla yanlışlıkla “manyetik” bir anahtar olarak anılsa da içinde **manyetik hiçbir şey yoktur**. Aslında, dijital bir protokolle çalışan tam donanımlı bir **mikroçip** içinde gizlidir.<sup>[[1]](#references)</sup>
+iButton, **madeni para şeklindeki metal bir muhafazaya** yerleştirilmiş elektronik bir kimlik anahtarı için kullanılan genel bir addır. **Dallas Touch** Memory veya kontak belleği olarak da adlandırılır. Sıklıkla yanlışlıkla “manyetik” bir anahtar olarak anılsa da içinde **manyetik hiçbir şey yoktur**. Aslında, dijital bir protokolle çalışan tam donanımlı bir **mikroçip** içinde gizlidir.<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
