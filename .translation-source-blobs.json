@@ -76,6 +76,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-system-extensions.md": "447449a306b956dd21e6632d53dad5adcc5a8c9e",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-applefs.md": "ecf334140433f1088dece9093b89b518853220d7",
+    "src/macos-hardening/macos-security-and-privilege-escalation/macos-basic-objective-c.md": "80d11e2c3649f6fc7fd039eff93d65155539d67e",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-authorizations-db-and-authd.md": "b3cdee00e6f0ef2a231e2a286c313903d0d48531",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md": "811124490610a040199fadabf31a843387e32d8a",

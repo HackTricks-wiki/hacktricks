@@ -5,13 +5,10 @@
 ## Objective-C
 
 > [!CAUTION]
-> Let daarop dat programme wat in Objective-C geskryf is, hul klasdekl arasies **behou** wanneer hulle in [Mach-O binaries](macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md) **gekompileer** word. Sulke klasdekl arasies **sluit** die naam en tipe van die volgende in:
-
-- Die klas
-- Die klasmetodes
-- Die klasinstansieveranderlikes
+> Programme wat in Objective-C geskryf is, behou hul looptydmetadata wanneer hulle na [Mach-O-binêre lêers](macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md) gekompileer word. Dit sluit klas- en metodename, metode-tipekoderings en die name en tipes van instansieveranderlikes in. Die dinamiese looptydomgewing van Objective-C gebruik dié inligting. <sup>[[1]](#references)</sup>
 
 Jy kan hierdie inligting met [**class-dump**](https://github.com/nygard/class-dump) verkry:
+
 ```bash
 class-dump Kindle.app
 ```
@@ -20,12 +17,13 @@ Let daarop dat hierdie name geobfiskeer kan word om die reverse engineering van 
 ## Klasse, Metodes & Objekte
 
 ### Interface, Eienskappe & Metodes
+
 ```objectivec
 // Declare the interface of the class
 @interface MyVehicle : NSObject
 
 // Declare the properties
-@property NSString *vehicleType;
+@property (copy) NSString *vehicleType;
 @property int numberOfWheels;
 
 // Declare the methods
@@ -34,25 +32,29 @@ Let daarop dat hierdie name geobfiskeer kan word om die reverse engineering van 
 
 @end
 ```
+
 ### **Klas**
+
 ```objectivec
-@implementation MyVehicle : NSObject
+@implementation MyVehicle
 
 // No need to indicate the properties, only define methods
 
 - (void)startEngine {
-NSLog(@"Engine started");
+    NSLog(@"Engine started");
 }
 
 - (void)addWheels:(int)value {
-self.numberOfWheels += value;
+    self.numberOfWheels += value;
 }
 
 @end
 ```
+
 ### **Objek- en oproepmetode**
 
-Om ’n instansie van ’n klas te skep, word die **`alloc`**-metode geroep, wat **geheue allokeer** vir elke **eienskap** en daardie allokasies **nul stel**. Daarna word **`init`** geroep, wat die **eienskappe initialiseer** na die **vereiste waardes**.
+Om ’n instansie te skep, ken **`alloc`** geheue aan die objek toe en stel dit op nul. ’n **`init`**-metode stel dan die aanvanklike toestand van die objek vas. <sup>[[2]](#references)</sup>
+
 ```objectivec
 // Something like this:
 MyVehicle *newVehicle = [[MyVehicle alloc] init];
@@ -64,15 +66,19 @@ MyVehicle *newVehicle = [MyVehicle new];
 // [myClassInstance nameOfTheMethodFirstParam:param1 secondParam:param2]
 [newVehicle addWheels:4];
 ```
+
 ### **Klasmetodes**
 
 Klasmetodes word met die **plusteken** (+) gedefinieer, nie die koppelteken (-) wat met instansiemetodes gebruik word nie. Soos die **NSString**-klasmetode **`stringWithString`**:
+
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
 ```
+
 ### <span class="translation-source-anchor" id="setter--getter"></span>Lees- en skryfmetodes vir eienskappe
 
-Om eienskappe te **set** & **get**, kan jy dit met **dot notation** doen of asof jy ’n **method** **call**:
+Jy kan eienskappe met puntnotasie of deur hul toegangsmetodes direk aan te roep **stel** en **lees**:
+
 ```objectivec
 // Set
 newVehicle.numberOfWheels = 2;
@@ -82,20 +88,24 @@ newVehicle.numberOfWheels = 2;
 NSLog(@"Number of wheels: %i", newVehicle.numberOfWheels);
 NSLog(@"Number of wheels: %i", [newVehicle numberOfWheels]);
 ```
+
 ### **Instance Variables**
 
-As alternatief tot setter- en getter-metodes kan jy instance variables gebruik. Hierdie veranderlikes het dieselfde naam as die properties, maar begin met ’n "\_":
+In plaas van toegangsmetodes kan kode binne ’n klas die instansieveranderlike gebruik wat vir ’n eienskap gegenereer is. Die versteknaam is die eienskap se naam met ’n voorafgaande onderstreep:
+
 ```objectivec
 - (void)makeLongTruck {
-_numberOfWheels = +10000;
-NSLog(@"Number of wheels: %i", self.numberOfLeaves);
+    _numberOfWheels = +10000;
+    NSLog(@"Number of wheels: %i", self.numberOfWheels);
 }
 ```
+
 ### Protokolle
 
-Protokolle is stelle metode-deklarasies (sonder properties). ’n Klas wat ’n protokol implementeer, implementeer die verklaarde metodes.
+Protokolle verklaar metodes onafhanklik van ’n bepaalde klashiërargie. ’n Klas wat ’n protokol aanneem, moet die vereiste metodes daarvan implementeer. <sup>[[2]](#references)</sup>
 
-Daar is 2 tipes metodes: **verpligtend** en **opsioneel**. By **verstek** is ’n metode **verpligtend** (maar jy kan dit ook met ’n **`@required`**-tag aandui). Om aan te dui dat ’n metode opsioneel is, gebruik **`@optional`**.
+Protokolmetodes is by verstek **verpligtend**. `@required` dui dit uitdruklik aan, terwyl `@optional` die daaropvolgende verklarings as opsioneel merk.
+
 ```objectivec
 @protocol myNewProtocol
 - (void) method1; //mandatory
@@ -105,7 +115,9 @@ Daar is 2 tipes metodes: **verpligtend** en **opsioneel**. By **verstek** is ’
 - (void) method3; //optional
 @end
 ```
+
 ### Alles saam
+
 ```objectivec
 // gcc -framework Foundation test_obj.m -o test_obj
 #import <Foundation/Foundation.h>
@@ -131,44 +143,52 @@ Daar is 2 tipes metodes: **verpligtend** en **opsioneel**. By **verstek** is ’
 @implementation MyVehicle : NSObject
 
 - (void)startEngine {
-NSLog(@"Engine started");
+    NSLog(@"Engine started");
 }
 
 - (void)addWheels:(int)value {
-self.numberOfWheels += value;
+    self.numberOfWheels += value;
 }
 
 - (void)makeLongTruck {
-_numberOfWheels = +10000;
-NSLog(@"Number of wheels: %i", self.numberOfWheels);
+    _numberOfWheels = +10000;
+    NSLog(@"Number of wheels: %i", self.numberOfWheels);
 }
 
 @end
 
-int main() {
-MyVehicle* mySuperCar = [MyVehicle new];
-[mySuperCar startEngine];
-mySuperCar.numberOfWheels = 4;
-NSLog(@"Number of wheels: %i", mySuperCar.numberOfWheels);
-[mySuperCar setNumberOfWheels:3];
-NSLog(@"Number of wheels: %i", mySuperCar.numberOfWheels);
-[mySuperCar makeLongTruck];
+int main(void) {
+    @autoreleasepool {
+        MyVehicle *mySuperCar = [MyVehicle new];
+        [mySuperCar startEngine];
+        mySuperCar.numberOfWheels = 4;
+        NSLog(@"Number of wheels: %i", mySuperCar.numberOfWheels);
+        [mySuperCar setNumberOfWheels:3];
+        NSLog(@"Number of wheels: %i", mySuperCar.numberOfWheels);
+        [mySuperCar makeLongTruck];
+    }
+    return 0;
 }
 ```
+
 ### Basiese Klasse
 
 #### String
+
 ```objectivec
 // NSString
 NSString *bookTitle = @"The Catcher in the Rye";
 NSString *bookAuthor = [[NSString alloc] initWithCString:"J.D. Salinger" encoding:NSUTF8StringEncoding];
 NSString *bookPublicationYear = [NSString stringWithCString:"1951" encoding:NSUTF8StringEncoding];
 ```
-Basiese klasse is **onveranderlik**, dus moet ’n **nuwe NSString geskep word** om ’n string by ’n bestaande een te voeg.
+
+`NSString`-instansies is **onveranderlik**. As jy inhoud byvoeg, ontstaan ’n nuwe string.
+
 ```objectivec
 NSString *bookDescription = [NSString stringWithFormat:@"%@ by %@ was published in %@", bookTitle, bookAuthor, bookPublicationYear];
 ```
 Of jy kan ook 'n **mutable** string-klas gebruik:
+
 ```objectivec
 NSMutableString *mutableString = [NSMutableString stringWithString:@"The book "];
 [mutableString appendString:bookTitle];
@@ -177,7 +197,9 @@ NSMutableString *mutableString = [NSMutableString stringWithString:@"The book "]
 [mutableString appendString:@" and published in "];
 [mutableString appendString:bookPublicationYear];
 ```
+
 #### Nommer
+
 ```objectivec
 // character literals.
 NSNumber *theLetterZ = @'Z'; // equivalent to [NSNumber numberWithChar:'Z']
@@ -196,9 +218,11 @@ NSNumber *piDouble = @3.1415926535; // equivalent to [NSNumber numberWithDouble:
 NSNumber *yesNumber = @YES; // equivalent to [NSNumber numberWithBool:YES]
 NSNumber *noNumber = @NO; // equivalent to [NSNumber numberWithBool:NO]
 ```
+
 #### Skikkings, versamelings en woordeboek
+
 ```objectivec
-// Inmutable arrays
+// Immutable arrays
 NSArray *colorsArray1 = [NSArray arrayWithObjects:@"red", @"green", @"blue", nil];
 NSArray *colorsArray2 = @[@"yellow", @"cyan", @"magenta"];
 NSArray *colorsArray3 = @[firstColor, secondColor, thirdColor];
@@ -211,7 +235,7 @@ NSMutableArray *mutColorsArray = [NSMutableArray array];
 [mutColorsArray addObject:@"yellow"];
 [mutColorsArray replaceObjectAtIndex:0 withObject:@"purple"];
 
-// Inmutable Sets
+// Immutable sets
 NSSet *fruitsSet1 = [NSSet setWithObjects:@"apple", @"banana", @"orange", nil];
 NSSet *fruitsSet2 = [NSSet setWithArray:@[@"apple", @"banana", @"orange"]];
 
@@ -223,18 +247,18 @@ NSMutableSet *mutFruitsSet = [NSMutableSet setWithObjects:@"apple", @"banana", @
 
 // Dictionary
 NSDictionary *fruitColorsDictionary = @{
-@"apple" : @"red",
-@"banana" : @"yellow",
-@"orange" : @"orange",
-@"grape" : @"purple"
+    @"apple" : @"red",
+    @"banana" : @"yellow",
+    @"orange" : @"orange",
+    @"grape" : @"purple"
 };
 
 // In dictionaryWithObjectsAndKeys you specify the value and then the key:
 NSDictionary *fruitColorsDictionary2 = [NSDictionary dictionaryWithObjectsAndKeys:
-@"red", @"apple",
-@"yellow", @"banana",
-@"orange", @"orange",
-@"purple", @"grape",
+    @"red", @"apple",
+    @"yellow", @"banana",
+    @"orange", @"orange",
+    @"purple", @"grape",
 nil];
 
 // Mutable dictionary
@@ -242,71 +266,89 @@ NSMutableDictionary *mutFruitColorsDictionary = [NSMutableDictionary dictionaryW
 [mutFruitColorsDictionary setObject:@"green" forKey:@"apple"];
 [mutFruitColorsDictionary removeObjectForKey:@"grape"];
 ```
+
 ### Blokke
 
-Blokke is **funksies wat soos objekte optree** sodat hulle aan funksies deurgegee of in **skikkings** of **woordeboeke** **gestoor** kan word. Hulle kan ook **'n waarde verteenwoordig indien waardes aan hulle gegee word**, dus is dit soortgelyk aan lambdas.
+Blokke is closures wat uitvoerbare kode met die vasgelegde toestand kombineer. Jy kan hulle as argumente deurgee en in versamelings stoor, soos lambdas in ander tale. <sup>[[2]](#references)</sup>
+
 ```objectivec
 returnType (^blockName)(argumentType1, argumentType2, ...) = ^(argumentType1 param1, argumentType2 param2, ...){
-//Perform operations here
+    //Perform operations here
 };
 
 // For example
 
 int (^suma)(int, int) = ^(int a, int b){
-return a+b;
+    return a+b;
 };
 NSLog(@"3+4 = %d", suma(3,4));
 ```
 Dit is ook moontlik om **'n bloktipe te definieer wat as 'n parameter** in funksies gebruik kan word:
+
 ```objectivec
 // Define the block type
 typedef void (^callbackLogger)(void);
 
-// Create a bloack with the block type
+// Create a block with the block type
 callbackLogger myLogger = ^{
-NSLog(@"%@", @"This is my block");
+    NSLog(@"%@", @"This is my block");
 };
 
 // Use it inside a function as a param
 void genericLogger(callbackLogger blockParam) {
-NSLog(@"%@", @"This is my function");
-blockParam();
+    NSLog(@"%@", @"This is my function");
+    blockParam();
 }
 genericLogger(myLogger);
 
 // Call it inline
 genericLogger(^{
-NSLog(@"%@", @"This is my second block");
+    NSLog(@"%@", @"This is my second block");
 });
 ```
+
 ### Lêers
+
 ```objectivec
 // Manager to manage files
 NSFileManager *fileManager = [NSFileManager defaultManager];
 
 // Check if file exists:
 if ([fileManager fileExistsAtPath:@"/path/to/file.txt" ] == YES) {
-NSLog (@"File exists");
+    NSLog (@"File exists");
 }
 
 // copy files
 if ([fileManager copyItemAtPath: @"/path/to/file1.txt" toPath: @"/path/to/file2.txt" error:nil] == YES) {
-NSLog (@"Copy successful");
+    NSLog (@"Copy successful");
 }
 
 // Check if the content of 2 files match
 if ([fileManager contentsEqualAtPath:@"/path/to/file1.txt" andPath:@"/path/to/file2.txt"] == YES) {
-NSLog (@"File contents match");
+    NSLog (@"File contents match");
 }
 
 // Delete file
 if ([fileManager removeItemAtPath:@"/path/to/file1.txt" error:nil]) {
-NSLog(@"Removed successfully");
+    NSLog(@"Removed successfully");
 }
 ```
-Dit is ook moontlik om lêers te bestuur **deur `NSURL`-objekte in plaas van `NSString`-objekte te gebruik**. Die metodename is soortgelyk, maar **met `URL` in plaas van `Path`**.
+
+Jy kan lêers ook met `NSURL`-objekte in plaas van `NSString`-paaie bestuur. Baie Foundation-API’s bied ooreenstemmende metodes met `URL` in plaas van `Path` in die naam, soos `copyItemAtURL:toURL:error:`. Apple beveel URL’s vir lêerstelselliggings aan omdat hul interne voorstelling doeltreffender is. <sup>[[3]](#references)</sup>
+
 ```objectivec
+NSURL *sourceURL = [NSURL fileURLWithPath:@"/path/to/file1.txt"];
+NSURL *destinationURL = [NSURL fileURLWithPath:@"/path/to/file2.txt"];
 
-
+if ([fileManager copyItemAtURL:sourceURL toURL:destinationURL error:nil]) {
+    NSLog(@"Copy successful");
+}
 ```
+
+## <span class="translation-source-anchor" id="references"></span>Verwysings
+
+- [1] [Apple Developer - Objective-C runtime](https://developer.apple.com/documentation/objectivec/objective-c_runtime)
+- [2] [Apple - Programming with Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/)
+- [3] [Apple Developer - FileManager](https://developer.apple.com/documentation/foundation/filemanager)
+
 {{#include ../../banners/hacktricks-training.md}}
