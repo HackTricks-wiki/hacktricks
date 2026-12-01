@@ -70,6 +70,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md": "811124490610a040199fadabf31a843387e32d8a",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-gatekeeper.md": "847735f826cff9681c01794d00c8cb00edf47fc9",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sandbox/macos-default-sandbox-debug.md": "a71638d14950ea36eed55bec05a1fd417b05286c",
+    "src/mobile-pentesting/android-app-pentesting/android-application-level-virtualization.md": "edb4e3fa9cc3eb66fea475f86ac1b68cf83af990",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
     "src/mobile-pentesting/ios-pentesting-checklist.md": "95e73e01e3d2bc7e0552799345126bcb1a375e4e",
     "src/mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md": "812a382434aac63867a909d910a4c5f773333e39",
