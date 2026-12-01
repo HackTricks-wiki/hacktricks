@@ -19,19 +19,19 @@ Block ni **sehemu ya code inayojitosheleza** (kama function yenye arguments inay
 Hata hivyo, katika kiwango cha compiler blocks hazipo; ni `os_object`s. Kila moja ya objects hizi imeundwa na structures mbili:
 
 - **block literal**:
-- Huanzia kwenye field ya **`isa`**, inayoelekeza kwenye class ya block:
-- `NSConcreteGlobalBlock` (blocks kutoka `__DATA.__const`)
-- `NSConcreteMallocBlock` (blocks zilizo kwenye heap)
-- `NSConcreateStackBlock` (blocks zilizo kwenye stack)
-- Ina **`flags`** (zinazoonyesha fields zilizopo kwenye block descriptor) pamoja na bytes zilizotengwa
-- Function pointer ya kuita
-- Pointer inayoelekeza kwenye block descriptor
-- Variables zilizoingizwa kwenye Block (ikiwa zipo)
+  - Huanzia kwenye field ya **`isa`**, inayoelekeza kwenye class ya block:
+    - `NSConcreteGlobalBlock` (blocks kutoka `__DATA.__const`)
+    - `NSConcreteMallocBlock` (blocks zilizo kwenye heap)
+    - `NSConcreateStackBlock` (blocks zilizo kwenye stack)
+  - Ina **`flags`** (zinazoonyesha fields zilizopo kwenye block descriptor) pamoja na bytes zilizotengwa
+  - Function pointer ya kuita
+  - Pointer inayoelekeza kwenye block descriptor
+  - Variables zilizoingizwa kwenye Block (ikiwa zipo)
 - **block descriptor**: Ukubwa wake hutegemea data iliyopo (kama ilivyoonyeshwa na flags zilizotangulia)
-- Ina bytes zilizotengwa
-- Ukubwa wake
-- Kwa kawaida huwa na pointer inayoelekeza kwenye signature ya mtindo wa Objective-C ili kujua kiasi cha nafasi kinachohitajika kwa params (flag `BLOCK_HAS_SIGNATURE`)
-- Ikiwa variables zimereferenziwa, block hii pia itakuwa na pointers zinazoelekeza kwenye copy helper (inayocopy value mwanzoni) na dispose helper (inayoifree).
+  - Ina bytes zilizotengwa
+  - Ukubwa wake
+  - Kwa kawaida huwa na pointer inayoelekeza kwenye signature ya mtindo wa Objective-C ili kujua kiasi cha nafasi kinachohitajika kwa params (flag `BLOCK_HAS_SIGNATURE`)
+  - Bloku ikirejelea vigeu, inaweza pia kuwa na vielekezi vya chaguo za kukokotoa za kunakili na kuachilia. Bloku inaponakiliwa, chaguo la kwanza huhamisha thamani zilizonaswa ambazo muda wake wa kuishi unasimamiwa kwa kuhifadhi marejeleo au kwa njia nyingine. Chaguo la pili huachilia hali hiyo nakala inapoharibiwa.
 
 ### Queues
 
@@ -61,11 +61,11 @@ Kumbuka kuwa ni system inayoamua **ni threads zipi zitashughulikia queues zipi k
 
 #### Attributtes
 
-Wakati wa kuunda queue kwa kutumia **`dispatch_queue_create`**, argument ya tatu ni `dispatch_queue_attr_t`, ambayo kwa kawaida huwa `DISPATCH_QUEUE_SERIAL` (ambayo kwa kweli ni NULL) au `DISPATCH_QUEUE_CONCURRENT`, ambayo ni pointer ya struct ya `dispatch_queue_attr_t inayoruhusu kudhibiti baadhi ya parameters za queue.
+Wakati wa kuunda queue kwa kutumia **`dispatch_queue_create`**, argument ya tatu ni `dispatch_queue_attr_t`, ambayo kwa kawaida huwa `DISPATCH_QUEUE_SERIAL` (ambayo kwa kweli ni NULL) au `DISPATCH_QUEUE_CONCURRENT`, ambayo ni pointer ya struct ya `dispatch_queue_attr_t` inayoruhusu kudhibiti baadhi ya parameters za queue.
 
 ### Dispatch objects
 
-Kuna objects kadhaa ambazo libdispatch hutumia, na queues pamoja na blocks ni 2 tu kati yake. Inawezekana kuunda objects hizi kwa kutumia `dispatch_object_create`:<sup>[[1]](#references)[[2]](#references)</sup>
+libdispatch hutumia aina kadhaa za objekti, zikiwemo foleni na bloku. Vidokezo vya zamani vya uhandisi wa kinyume vinaweza kueleza njia ya jumla ya kuunda objekti inayoitwa `dispatch_object_create`. Jina hilo husaidia kutafsiri matokeo ya decompiler au kusoma vidokezo vya zamani. Faili za vichwa za sasa za libdispatch hazitoi constructor ya jumla ya umma yenye jina hilo. Msimbo huunda kila objekti kwa API ya aina husika, kama vile `dispatch_queue_create`, `dispatch_group_create`, `dispatch_semaphore_create` au `dispatch_source_create`. Vyanzo vya matukio vya Dispatch vimeelezwa katika API ya umma na kutekelezwa katika msimbo chanzo wa libdispatch.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`: Data blocks
@@ -90,46 +90,49 @@ Kwenye Objective-C kuna functions tofauti za kutuma block ili itekelezwe kwa par
 Functions hizi zinatarajia parameters hizi: [**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 Hii ndiyo **struct ya Block**:
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
 Na huu ni mfano wa kutumia **parallelism** pamoja na **`dispatch_async`**:
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
 **`libswiftDispatch`** ni library inayotoa **Swift bindings** kwa framework ya Grand Central Dispatch (GCD), ambayo iliandikwa awali kwa C.\
@@ -139,38 +142,41 @@ Library ya **`libswiftDispatch`** inafunga C GCD APIs katika interface inayofaa 
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **Mfano wa msimbo**:
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 Script ifuatayo ya Frida inaweza kutumika **ku-hook kwenye** functions kadhaa za `dispatch` na kutoa jina la queue, backtrace na block: [**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js).
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 Kwa sasa Ghidra haielewi **`dispatch_block_t`** structure ya ObjectiveC wala **`swift_dispatch_block`** structure.
