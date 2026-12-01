@@ -83,6 +83,7 @@
     "src/network-services-pentesting/8086-pentesting-influxdb.md": "5427e5038923ed85b52a50ed6282a5cae3670929",
     "src/network-services-pentesting/9200-pentesting-elasticsearch.md": "2b8070783331cac9b2d73bfe05d96054b9195587",
     "src/network-services-pentesting/pentesting-irc.md": "752f809746b36fa0b0541e870272c7e776a2b766",
+    "src/network-services-pentesting/pentesting-iso-8583-payment-sockets.md": "9cc643ab23d3a5381a3b5ded8be81e2bbf36f4c5",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
     "src/network-services-pentesting/pentesting-ntp.md": "bfc01fbc282478f4b9eef663a91ed65f5db607aa",
     "src/network-services-pentesting/pentesting-smtp/README.md": "505633a4ceafed97360a3de0e40416fe91d93169",
