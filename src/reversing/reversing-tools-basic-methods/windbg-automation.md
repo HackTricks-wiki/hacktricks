@@ -67,7 +67,7 @@ py -3.9-64 corelan_trigscan.py -p msedge.exe -m msedge.dll --min-density 0.15 --
 
 ## Küçük hata ayıklayıcı programları ve PyKD
 
-Bir koşul güvenilir olduğunda `.if`, boşluklarla ayrılmış çıktıda yineleme yapmak için `.foreach`, bellek veya yapılar üzerinde gezinmek için pseudo-register'larla `.for` kullanın. `.foreach` sütunları korumaz: Örneğin, değişken genişlikli `lm` çıktısı uygun bir girdi değildir; `lm 1m` ise her token için bir modül adı üretir. Tahmin edilen bir koşulun hatalı yolu gizleyebileceği durumlarda, önce filtrelenmemiş verileri günlüğe kaydedin.<sup>[[1]](#references)</sup>
+Bir koşul güvenilir olduğunda `.if`, boşluklarla ayrılmış çıktıda yineleme yapmak için `.foreach`, bellek veya yapılar üzerinde gezinmek için pseudo-register'larla `.for` kullanın. `.foreach` sütunları **korumaz**: Örneğin, değişken genişlikli `lm` çıktısı uygun bir girdi değildir; `lm 1m` ise her token için bir modül adı üretir. Tahmin edilen bir koşulun hatalı yolu gizleyebileceği durumlarda, önce filtrelenmemiş verileri günlüğe kaydedin.<sup>[[1]](#references)</sup>
 
 ```text
 .foreach (mod { lm 1m }) { .echo ${mod} }

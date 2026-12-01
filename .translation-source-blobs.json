@@ -85,6 +85,7 @@
     "src/privacy/privacy-preserving-payment-protocols.md": "e6fd5214ecb2f8c2b415c7e607eb5fe41adab89b",
     "src/privacy/reproducible-privacy-testing.md": "7ab67dc6e97874564e8eae6cd35ca1371f550eee",
     "src/reversing/reversing-tools-basic-methods/README.md": "478381be791b0e76161c966cd4c30224f9927603",
+    "src/reversing/reversing-tools-basic-methods/windbg-automation.md": "3c17b497162ae74aa67badcb6228628bd99c9d2a",
     "src/windows-hardening/active-directory-methodology/ldap-signing-and-channel-binding.md": "443786597973e9fec68b25d8d60f2e293cd4f059",
     "src/windows-hardening/windows-local-privilege-escalation/acls-dacls-sacls-aces.md": "8010775805c16f6a500fcc80566232d7676168e4",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/README.md": "c09cc54f0e4d76f7bdc12133c299b2c81fa02ba3",
