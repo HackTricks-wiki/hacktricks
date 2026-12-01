@@ -12,7 +12,7 @@
 - Rlogin/Rsh trusted-host → `src/network-services-pentesting/pentesting-rlogin.md`; Rexec separate.
 - SCMR execution (PsExec, WinExec, SMBExec, SCMExec, SharpMove) → `src/windows-hardening/lateral-movement/psexec-and-winexec.md`; scheduler/DCOM/WMI/WinRM/RDP separate.
 - POSIX CPU timer TOCTOU/ptrace → `src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`; Linux links to Binary.
-- AI model serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp tools → Web/Burp, not IDOR.
+- AI model serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp MCP traffic review → `src/pentesting-web/burp-mcp.md` under Burp Suite, not IDOR; AI/MCP links there. MCP server testing stays AI.
 - WebRTC media-server DTLS/ICE race DoS → `src/network-services-pentesting/webrtc-media-server-dtls-race-dos.md`; TURN relay distinct.
 - OT safety → `src/industrial-control-systems/README.md`; Modbus → `src/network-services-pentesting/pentesting-modbus.md`; OPC UA/BACnet in Network.
 - Android acquisition/imaging/LiME → `src/generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md`; Mobile owns app testing; malware separate.
@@ -28,7 +28,7 @@
 - Go `ServeMux` `CONNECT` path mismatch → `src/pentesting-web/403-and-401-bypasses.md#go-nethttp-servemux-connect-path-canonicalization`; 80/443 and TiDB link there, not a Go product guide.
 - RDPexec → `src/network-services-pentesting/pentesting-rdp.md#remote-command-execution-with-an-authenticated-rdp-session`; Windows Lateral Movement links directly there, avoiding a procedure-free stub.
 - Python `venv`/wheel builds → `src/generic-methodologies-and-resources/python/basic-python.md#virtual-environments-and-wheel-builds-venv`; hub links there.
-- 401/403 bypasses → `src/pentesting-web/403-and-401-bypasses.md`; other request/response behavior → `src/pentesting-web/special-http-headers.md`. The 80/443 overview links both and retains product discovery; old routes redirect.
+- 401/403 bypasses → `src/pentesting-web/403-and-401-bypasses.md`; other request/response behavior → `src/pentesting-web/special-http-headers.md`. 80/443 links both; old routes redirect.
 - PHP temp-upload LFI race/crash variant → `src/pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; phpinfo, session progress and filters stay distinct.
 - Chosen-input MD5 suffix/`0e` search → `src/crypto/hashes/README.md#chosen-input-md5-hash-searches`; PHP type-juggling/version caveats → `network-services-pentesting/pentesting-web/php-tricks-esp/README.md#loose-comparisons-and-type-juggling`. Distinct, cross-linked.
 - AI fuzzing/PoV/patching → `src/AI/AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md`; source/mobile/kernel review → `src/AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md`.
@@ -37,7 +37,7 @@
 - Python expression-evaluation probe → `src/generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web entry links directly there.
 - Remote MCP testing → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local CLI delivery → `src/generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md`.
 - eSIM/eUICC, Java Card and OTA/APDU → `src/mobile-pentesting/esim-javacard-exploitation.md`; modem/IMS stays in `android-app-pentesting/baseband-and-soc-isolation-exploitation.md`.
-- Android interception: device CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; APK user-CA trust → sibling `make-apk-accept-ca-certificate.md`; app pinning/anti-instrumentation → sibling `android-anti-instrumentation-and-ssl-pinning-bypass.md`. Distinct tasks, grouped in SUMMARY.
+- Android interception: device CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; APK user-CA trust → sibling `make-apk-accept-ca-certificate.md`; app pinning/anti-instrumentation → sibling `android-anti-instrumentation-and-ssl-pinning-bypass.md`. Distinct tasks.
 - Android rooting-framework manager auth bypass (KernelSU/Magisk; rooted app foothold) → `src/mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux privesc links directly, kernel exploits remain Binary.
 - vManage local ConfD/REST/import → `src/network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md`; UDP/12346 separate.
 - macOS AppleDouble/ACL quarantine → `src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md`; FS Tricks/Gatekeeper link; Gatekeeper keeps other variants.
