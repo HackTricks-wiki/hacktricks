@@ -183,7 +183,7 @@ plutil -p /Applications/Target.app/Contents/Info.plist | \
 Κατά τον έλεγχο ύποπτων bundles, δώστε ιδιαίτερη προσοχή στα εξής:
 
 - **`LSHandlerRank=Owner`** σε ασυνήθιστους τύπους.
-- **Ευρείες** arrays **`CFBundleDocumentTypes`** που δηλώνουν πολλές επεκτάσεις.
+- **Ευρείες arrays `CFBundleDocumentTypes`** που δηλώνουν πολλές επεκτάσεις.
 - **Helper / wrapper apps** των οποίων η μόνη ενδιαφέρουσα συμπεριφορά ενεργοποιείται μέσω ενός document ή URI handler.
 - Αρχεία τύπου **shortcut** (`.webloc`, `.inetloc`, `.fileloc`) που τελικά κάνουν dispatch στο LaunchServices. Για τεχνάσματα τύπου `.fileloc` και σχετικές πτυχές του Gatekeeper, δείτε [αυτήν τη σελίδα](macos-security-protections/macos-fs-tricks/README.md).<sup>[[2]](#references)</sup>
 
