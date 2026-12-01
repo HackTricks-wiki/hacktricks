@@ -417,7 +417,11 @@ jobs:
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          if [[ "$RETRY_ONLY" == true ]]; then
+          if [[ "$PUBLISH_REVIEWED" == true && "$ANCHORS_FROM_BRANCH" == true ]]; then
+            # This path verifies the committed chapters and bookmarks against the pinned source.
+            git fetch --no-tags --depth=1 origin "$SOURCE_REF" \
+              "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+          elif [[ "$RETRY_ONLY" == true ]]; then
             fetch_options=(--no-tags)
             if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then
               fetch_options+=(--unshallow)
@@ -486,7 +490,9 @@ jobs:
           git config --global user.name 'Translator'
           git config --global user.email 'github-actions@github.com'
           git checkout "$BRANCH"
-          git pull --ff-only origin "$BRANCH"
+          if [[ "$PUBLISH_REVIEWED" != true || "$ANCHORS_FROM_BRANCH" != true ]]; then
+            git pull --ff-only origin "$BRANCH"
+          fi
           if [[ "$NAVIGATION_ONLY" == true || "$STATIC_ONLY" == true || "$RETRY_ONLY" == true ]]; then
             exit 0
           fi
