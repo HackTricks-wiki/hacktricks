@@ -19,19 +19,19 @@
 Ωστόσο, σε επίπεδο compiler τα blocks δεν υπάρχουν· είναι `os_object`s. Κάθε ένα από αυτά τα objects αποτελείται από δύο structures:
 
 - **block literal**:
-- Ξεκινά με το πεδίο **`isa`**, το οποίο δείχνει στην class του block:
-- `NSConcreteGlobalBlock` (blocks από το `__DATA.__const`)
-- `NSConcreteMallocBlock` (blocks στο heap)
-- `NSConcreateStackBlock` (blocks στο stack)
-- Διαθέτει **`flags`** (που υποδεικνύουν τα πεδία τα οποία υπάρχουν στο block descriptor) και ορισμένα reserved bytes
-- Ο function pointer που καλείται
-- Έναν pointer στο block descriptor
-- Block imported variables (εάν υπάρχουν)
+  - Ξεκινά με το πεδίο **`isa`**, το οποίο δείχνει στην class του block:
+    - `NSConcreteGlobalBlock` (blocks από το `__DATA.__const`)
+    - `NSConcreteMallocBlock` (blocks στο heap)
+    - `NSConcreateStackBlock` (blocks στο stack)
+  - Διαθέτει **`flags`** (που υποδεικνύουν τα πεδία τα οποία υπάρχουν στο block descriptor) και ορισμένα reserved bytes
+  - Ο function pointer που καλείται
+  - Έναν pointer στο block descriptor
+  - Block imported variables (εάν υπάρχουν)
 - **block descriptor**: Το μέγεθός του εξαρτάται από τα δεδομένα που υπάρχουν (όπως υποδεικνύεται από τα προηγούμενα flags)
-- Διαθέτει ορισμένα reserved bytes
-- Το μέγεθός του
-- Συνήθως διαθέτει έναν pointer σε signature τύπου Objective-C, ώστε να γνωρίζει πόσος χώρος απαιτείται για τα params (flag `BLOCK_HAS_SIGNATURE`)
-- Εάν γίνεται αναφορά σε variables, αυτό το block θα διαθέτει επίσης pointers σε έναν copy helper (που αντιγράφει την τιμή στην αρχή) και έναν dispose helper (που την αποδεσμεύει).
+  - Διαθέτει ορισμένα reserved bytes
+  - Το μέγεθός του
+  - Συνήθως διαθέτει έναν pointer σε signature τύπου Objective-C, ώστε να γνωρίζει πόσος χώρος απαιτείται για τα params (flag `BLOCK_HAS_SIGNATURE`)
+  - Αν το μπλοκ αναφέρεται σε μεταβλητές, μπορεί επίσης να περιέχει δείκτες σε βοηθητικές συναρτήσεις αντιγραφής και αποδέσμευσης. Κατά την αντιγραφή του μπλοκ, η πρώτη συνάρτηση μεταφέρει τις δεσμευμένες τιμές των οποίων η διάρκεια ζωής διατηρείται ή διαχειρίζεται με άλλο τρόπο. Η δεύτερη συνάρτηση αποδεσμεύει αυτή την κατάσταση όταν καταστρέφεται το αντίγραφο.
 
 ### Queues
 
@@ -65,7 +65,7 @@ Default queues:
 
 ### Dispatch objects
 
-Υπάρχουν διάφορα objects που χρησιμοποιεί το libdispatch και οι queues και τα blocks είναι μόνο 2 από αυτά. Είναι δυνατή η δημιουργία αυτών των objects με το `dispatch_object_create`:<sup>[[1]](#references)[[2]](#references)</sup>
+Η libdispatch χρησιμοποιεί διάφορα είδη αντικειμένων, μεταξύ τους ουρές και μπλοκ. Παλαιότερες σημειώσεις αντίστροφης μηχανικής μπορεί να αναφέρουν μια γενική διαδρομή δημιουργίας με το όνομα `dispatch_object_create`. Το όνομα βοηθά στην αναγνώριση παλαιότερων σημειώσεων ή εξόδου απομεταγλωττιστή. Τα τρέχοντα αρχεία κεφαλίδας της libdispatch δεν παρέχουν δημόσιο γενικό κατασκευαστή με αυτό το όνομα. Ο κώδικας χρησιμοποιεί το API του αντίστοιχου τύπου, όπως `dispatch_queue_create`, `dispatch_group_create`, `dispatch_semaphore_create` ή `dispatch_source_create`. Οι πηγές dispatch τεκμηριώνονται στο δημόσιο API και υλοποιούνται στον πηγαίο κώδικα της libdispatch.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`: Data blocks
@@ -90,46 +90,49 @@ Default queues:
 Αυτές οι functions αναμένουν τις εξής παραμέτρους: [**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 Αυτό είναι το **struct ενός Block**:
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
 Και αυτό είναι ένα παράδειγμα χρήσης **parallelism** με το **`dispatch_async`**:
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
 **`libswiftDispatch`** είναι μια βιβλιοθήκη που παρέχει **Swift bindings** για το framework Grand Central Dispatch (GCD), το οποίο έχει γραφτεί αρχικά σε C.\
@@ -139,38 +142,41 @@ return 0;
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **Παράδειγμα κώδικα**:
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 Το ακόλουθο Frida script μπορεί να χρησιμοποιηθεί για να κάνει **hook σε διάφορες συναρτήσεις `dispatch`** και να εξάγει το όνομα της queue, το backtrace και το block: [**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js).
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 Επί του παρόντος, το Ghidra δεν κατανοεί ούτε τη δομή ObjectiveC **`dispatch_block_t`**, ούτε τη δομή **`swift_dispatch_block`**.
