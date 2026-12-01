@@ -142,7 +142,7 @@ Bu ayrıca kontrol edilmeye değer; çünkü **CVE-2023-46672**, belirli koşull
 
 ### Merkezi Pipeline Yönetiminin Kötüye Kullanılması
 
-Bazı ortamlarda host, yerel `.conf` dosyalarına hiç bağlı olmayabilir. **`xpack.management.enabled: true`** yapılandırılmışsa Logstash, Elasticsearch/Kibana'dan merkezi olarak yönetilen pipeline'ları çekebilir ve bu mod etkinleştirildikten sonra yerel pipeline yapılandırmaları artık gerçek kaynak olmaz.<sup>[[2]](#references)</sup>
+Bazı ortamlarda host, yerel `.conf` dosyalarına **hiç** bağlı olmayabilir. **`xpack.management.enabled: true`** yapılandırılmışsa Logstash, Elasticsearch/Kibana'dan merkezi olarak yönetilen pipeline'ları çekebilir ve bu mod etkinleştirildikten sonra yerel pipeline yapılandırmaları artık gerçek kaynak olmaz.<sup>[[2]](#references)</sup>
 
 Bu, farklı bir saldırı yolu anlamına gelir:
 
