@@ -142,7 +142,7 @@ Dit is ook die moeite werd om na te gaan, want **CVE-2023-46672** het getoon dat
 
 ### Misbruik van gesentraliseerde Pipeline-bestuur
 
-In sommige omgewings maak die gasheer glad nie op plaaslike `.conf`-lêers staat nie. As **`xpack.management.enabled: true`** opgestel is, kan Logstash pipelines wat sentraal deur Elasticsearch/Kibana bestuur word, oplaai, en nadat hierdie modus geaktiveer is, is plaaslike pipeline-konfigurasies nie meer die bron van waarheid nie.<sup>[[2]](#references)</sup>
+In sommige omgewings maak die gasheer **glad nie** op plaaslike `.conf`-lêers staat nie. As **`xpack.management.enabled: true`** opgestel is, kan Logstash pipelines wat sentraal deur Elasticsearch/Kibana bestuur word, oplaai, en nadat hierdie modus geaktiveer is, is plaaslike pipeline-konfigurasies nie meer die bron van waarheid nie.<sup>[[2]](#references)</sup>
 
 Dit beteken 'n ander aanvalspad:
 
