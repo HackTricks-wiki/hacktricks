@@ -21,6 +21,7 @@
     "src/AI/keras-model-deserialization-rce-and-gadget-hunting.md": "468b2daafbd877d8ce11f53c9ceb97205b5cc2a3",
     "src/SUMMARY.md": "c52a6b034af04cb7e04f7abab452b38e2ed394ba",
     "src/binary-exploitation/common-binary-protections-and-bypasses/memory-tagging-extension-mte.md": "860e8865a49c3d38531369d0a8c17bd1c42a52e7",
+    "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
     "src/binary-exploitation/php-request-oom-bailout-and-stale-state.md": "42928d0a128d3c77582a32ec83543ddcfaa11d29",
     "src/crypto/symmetric/README.md": "c3de1b599343558dbb8b511e6f8ceb9e65e2469a",
     "src/desktop-application-security/electron-desktop-apps/README.md": "a42006c8807ccb09b9ac6d9f5f900ba2f127b3b0",
