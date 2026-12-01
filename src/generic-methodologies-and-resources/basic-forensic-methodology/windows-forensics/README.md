@@ -508,7 +508,7 @@ Security Event ID 1102 registra que se borró el registro de auditoría Security
 - [5] [Herramientas forenses de Eric Zimmerman](https://ericzimmerman.github.io/#!index.md)
 - [6] [Zone.Identifier y flujos de datos alternativos](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/6e3f7352-d11c-4d76-8c39-2516a9df36e8)
 - [7] [Rifiuti2](https://github.com/abelcheung/rifiuti2)
-- [8] [Servicio Volume Shadow Copy](https://learn.microsoft.com/en-us/windows/server/storage/file-server/volume-shadow-copy-service)
+- [8] [Servicio Volume Shadow Copy](https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service)
 - [9] [ShadowCopyView](https://www.nirsoft.net/utils/shadow_copy_view.html)
 - [10] [Operaciones de copia de seguridad y restauración del registro con VSS](https://learn.microsoft.com/en-us/windows/win32/vss/registry-backup-and-restore-operations-under-vss)
 - [11] [Claves del registro para copias de seguridad y restauración](https://learn.microsoft.com/en-us/windows/win32/backup/registry-keys-for-backup-and-restore)
