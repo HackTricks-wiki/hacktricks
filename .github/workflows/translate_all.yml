@@ -117,7 +117,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 702ef21517d3633f9c59f968c370e8272c753e82
+  SHARED_TRANSLATOR_REF: 3476c20768d0dc8002f536cadfce5066c944adc1
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
