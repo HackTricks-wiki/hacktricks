@@ -4,7 +4,7 @@
 
 ## 简介
 
-iButton 是一种通用名称，指封装在**硬币形金属外壳**中的电子识别钥匙。它也称为 Dallas Touch Memory 或接触式存储器。尽管它常被误称为“磁性”钥匙，但其中**没有任何磁性元件**。实际上，内部隐藏着一枚通过数字协议运行的完整**微芯片**。<sup>[[1]](#references)</sup>
+iButton 是一种通用名称，指封装在**硬币形金属外壳**中的电子识别钥匙。它也称为 **Dallas Touch** Memory 或接触式存储器。尽管它常被误称为“磁性”钥匙，但其中**没有任何磁性元件**。实际上，内部隐藏着一枚通过数字协议运行的完整**微芯片**。<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
