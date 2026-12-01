@@ -371,7 +371,7 @@ ip route
 nft list ruleset 2>/dev/null || iptables-save 2>/dev/null
 ```
 
-**Reverzibilno isprobajte CAP_NET_ADMIN:** uz host networking, privremeni interfejs je interfejs čvora.
+**Reverzibilno isprobajte `CAP_NET_ADMIN`:** uz host networking, privremeni interfejs je interfejs čvora.
 
 ```bash
 ip link add ht-net-admin-proof type dummy
