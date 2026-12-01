@@ -142,7 +142,7 @@ Dies sollte ebenfalls überprüft werden, da **CVE-2023-46672** gezeigt hat, das
 
 ### Missbrauch der zentralisierten Pipeline-Verwaltung
 
-In manchen Umgebungen verwendet der Host überhaupt keine lokalen `.conf`-Dateien. Wenn **`xpack.management.enabled: true`** konfiguriert ist, kann Logstash zentral verwaltete Pipelines aus Elasticsearch/Kibana abrufen. Nach Aktivierung dieses Modus sind lokale Pipeline-Konfigurationen nicht mehr die maßgebliche Quelle.<sup>[[2]](#references)</sup>
+In manchen Umgebungen verwendet der Host überhaupt **keine** lokalen `.conf`-Dateien. Wenn **`xpack.management.enabled: true`** konfiguriert ist, kann Logstash zentral verwaltete Pipelines aus Elasticsearch/Kibana abrufen. Nach Aktivierung dieses Modus sind lokale Pipeline-Konfigurationen nicht mehr die maßgebliche Quelle.<sup>[[2]](#references)</sup>
 
 Das bedeutet einen anderen Angriffsweg:
 
