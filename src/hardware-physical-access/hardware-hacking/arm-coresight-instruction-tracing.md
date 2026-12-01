@@ -46,7 +46,7 @@ SWO 速率为 `HCLK / (TPIU_ACPR + 1)`。使用 16 MHz HCLK 和 `ACPR=3` 时，�
 
 ## 从时钟和引脚复用变更中恢复
 
-固件中的两种独立操作都可能导致有效 trace 中断。PLL 变更会提高 HCLK，因此在 `ACPR` 不变时也会提高 SWO 波特率；此时 UART 层会恢复出错误字节，ETM 重放结果也会变得毫无意义。请在 [firmware analysis](../firmware-analysis/) 中检查 RCC/PLL 设置；在 STM32F401 示例中，将 Cortex-M 镜像加载到 `0x08000000`，并在 Ghidra 中导入其 SVD，这样时钟寄存器写入操作就会显示名称。在时钟初始化之后的一条双字节 Thumb 指令上设置硬件断点。示例中，执行 `bp 0x080001fa 2 hw`，然后执行 `resume`，会在 PLL 设置完成后停止；暂停时，执行 `mww 0xe0040010 31` 设置新的分频值。计算并设置新的 UART 速率，启动捕获，然后再次执行 `resume`。这样可以捕获时钟切换后的路径，但无法恢复错过的时钟切换过程。<sup>[[1]](#references)</sup>
+固件中的两种独立操作都可能导致有效 trace 中断。PLL 变更会提高 HCLK，因此在 `ACPR` 不变时也会提高 SWO 波特率；此时 UART 层会恢复出错误字节，ETM 重放结果也会变得毫无意义。请在 [firmware analysis](../firmware-analysis/) 中检查 RCC/PLL 设置；在 STM32F401 示例中，将 Cortex-M 镜像加载到 `0x08000000`，并在 Ghidra 中导入其 SVD，这样时钟寄存器写入操作就会显示名称。在时钟初始化*之后*的一条双字节 Thumb 指令上设置硬件断点。示例中，执行 `bp 0x080001fa 2 hw`，然后执行 `resume`，会在 PLL 设置完成后停止；暂停时，执行 `mww 0xe0040010 31` 设置新的分频值。计算并设置新的 UART 速率，启动捕获，然后再次执行 `resume`。这样可以捕获时钟切换后的路径，但无法恢复错过的时钟切换过程。<sup>[[1]](#references)</sup>
 
 此外，固件可能会将 SWO 引脚重映射到其他外设。在示例中，GPIO 复用功能设置将 PB3 切换为 I2C2 SDA，因此无论如何设置解码器，都无法恢复该线路上的 trace。请在固件中找到相关的 GPIO 初始化，然后将其调用点替换为长度相同的 Thumb NOP（每个半字为 `0xBF00`），或者暂停内核并通过 SWD 恢复兼容 trace 的引脚配置。这两种方法都可能禁用被替代的外设；运行时恢复也可能再次被固件覆盖。在运行时恢复引脚时，请根据当前 HCLK 设置 SWO 分频值。<sup>[[1]](#references)</sup>
 
