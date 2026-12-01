@@ -19,19 +19,19 @@ Un block es una **sección de código autocontenida** (como una función con arg
 Sin embargo, a nivel del compilador los blocks no existen, sino que son `os_object`s. Cada uno de estos objetos está formado por dos estructuras:
 
 - **block literal**:
-- Comienza con el campo **`isa`**, que apunta a la clase del block:
-- `NSConcreteGlobalBlock` (blocks de `__DATA.__const`)
-- `NSConcreteMallocBlock` (blocks en el heap)
-- `NSConcreateStackBlock` (blocks en el stack)
-- Tiene **`flags`** (que indican los campos presentes en el block descriptor) y algunos bytes reservados
-- El puntero a la función que se debe llamar
-- Un puntero al block descriptor
-- Variables importadas por el block (si las hay)
+  - Comienza con el campo **`isa`**, que apunta a la clase del block:
+    - `NSConcreteGlobalBlock` (blocks de `__DATA.__const`)
+    - `NSConcreteMallocBlock` (blocks en el heap)
+    - `NSConcreateStackBlock` (blocks en el stack)
+  - Tiene **`flags`** (que indican los campos presentes en el block descriptor) y algunos bytes reservados
+  - El puntero a la función que se debe llamar
+  - Un puntero al block descriptor
+  - Variables importadas por el block (si las hay)
 - **block descriptor**: Su tamaño depende de los datos presentes (como indican los flags anteriores)
-- Tiene algunos bytes reservados
-- Su tamaño
-- Normalmente tendrá un puntero a una signature de estilo Objective-C para saber cuánto espacio se necesita para los parámetros (flag `BLOCK_HAS_SIGNATURE`)
-- Si se hace referencia a variables, este block también tendrá punteros a un copy helper (que copia el valor al principio) y a un dispose helper (que lo libera).
+  - Tiene algunos bytes reservados
+  - Su tamaño
+  - Normalmente tendrá un puntero a una signature de estilo Objective-C para saber cuánto espacio se necesita para los parámetros (flag `BLOCK_HAS_SIGNATURE`)
+  - Si el bloque hace referencia a variables, también puede contener punteros a funciones auxiliares de copia y liberación. Al copiar el bloque, la primera transfiere los valores capturados cuya vida útil se controla mediante retención u otro mecanismo. La segunda libera ese estado al destruir la copia.
 
 ### Queues
 
@@ -65,7 +65,7 @@ Al crear una queue con **`dispatch_queue_create`**, el tercer argumento es un `d
 
 ### Dispatch objects
 
-Hay varios objetos que libdispatch utiliza, y las queues y los blocks son solo 2 de ellos. Es posible crear estos objetos con `dispatch_object_create`:<sup>[[1]](#references)[[2]](#references)</sup>
+libdispatch usa varios tipos de objetos, entre ellos las colas y los bloques. Algunas notas antiguas de ingeniería inversa describen una ruta genérica de creación llamada `dispatch_object_create`. El nombre resulta útil para reconocer la salida de un descompilador o interpretar notas antiguas. Las cabeceras actuales de libdispatch carecen de un constructor genérico público con ese nombre. Para crear cada objeto, el código usa la API de su tipo, como `dispatch_queue_create`, `dispatch_group_create`, `dispatch_semaphore_create` o `dispatch_source_create`. Las fuentes de eventos de Dispatch están documentadas en la API pública e implementadas en el código fuente de libdispatch.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`: Data blocks
@@ -90,46 +90,49 @@ En Objective-C hay distintas funciones para enviar un block que se ejecutará en
 Estas funciones esperan estos parámetros: [**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 Este es el **struct de un Block**:
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
 Y este es un ejemplo de uso de **parallelism** con **`dispatch_async`**:
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
 **`libswiftDispatch`** es una library que proporciona **Swift bindings** para el framework Grand Central Dispatch (GCD), escrito originalmente en C.\
@@ -139,38 +142,41 @@ La library **`libswiftDispatch`** encapsula las APIs de GCD de C en una interfaz
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **Ejemplo de código**:
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 El siguiente script de Frida puede utilizarse para **interceptar varias funciones de `dispatch`** y extraer el nombre de la cola, el backtrace y el bloque: [**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js).
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 Actualmente Ghidra no entiende ni la estructura de ObjectiveC **`dispatch_block_t`**, ni la de **`swift_dispatch_block`**.
