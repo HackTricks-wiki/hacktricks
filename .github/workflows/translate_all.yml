@@ -78,7 +78,7 @@ on:
         type: boolean
         default: false
       files:
-        description: "Optional comma-separated Markdown paths from the English source to retry in addition to the backlog"
+        description: "Optional comma-separated English Markdown paths to audit or retry"
         required: false
         default: ''
       translation_base_sha:
@@ -125,7 +125,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: fb889c643485522df0dc4296ca83312eb6a34167
+  SHARED_TRANSLATOR_REF: 57f4985324dce02af5a8249f2b472713d1123733
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -210,6 +210,7 @@ jobs:
       - name: Compare published Git revisions
         env:
           AUDIT_LANGUAGES: ${{ inputs.only_language }}
+          AUDIT_FILES: ${{ inputs.files }}
         shell: bash
         run: |
           set -euo pipefail
@@ -222,7 +223,7 @@ jobs:
           done
           cp scripts/translation_matrix.py "$workdir/"
           python "$workdir/audit_translation_editions.py" \
-            --initial-source-ref "$INITIAL_SOURCE_REF" --only "$AUDIT_LANGUAGES" \
+            --initial-source-ref "$INITIAL_SOURCE_REF" --only "$AUDIT_LANGUAGES" --files "$AUDIT_FILES" \
             --output "$RUNNER_TEMP/translation-audit.json"
       - uses: actions/upload-artifact@v7
         with:
