@@ -65,7 +65,7 @@ Gli hive del registro di Windows sono uno dei modi più rapidi per passare da _c
 - `SYSTEM\CurrentControlSet\Services\bam\State\UserSettings\{SID}` e `SYSTEM\CurrentControlSet\Services\dam\State\UserSettings\{SID}`: tracce di esecuzione nelle versioni moderne di Windows 10/11, con attribuzione SID e ora dell'ultima esecuzione. Sono particolarmente utili per i binari eseguiti localmente, ma le voci meno recenti possono essere eliminate rapidamente e le esecuzioni da condivisioni di rete o supporti rimovibili sono meno affidabili.
 - Per artefatti di esecuzione più ampi, come Prefetch, Amcache, ShimCache e SRUM, consulta la [panoramica principale sull'analisi forense di Windows](./#programs-executed).
 
-### Shellbag
+### <span class="translation-source-anchor" id="shellbags"></span>Shellbag
 
 - Gli shellbag sono archiviati sia in `NTUSER.DAT\Software\Microsoft\Windows\Shell\BagMRU` / `Bags` sia in `UsrClass.dat\Local Settings\Software\Microsoft\Windows\Shell\BagMRU` / `Bags`.<sup>[[1]](#references)</sup>
 - Le voci di `NTUSER.DAT` sono particolarmente utili per la navigazione UNC/di rete, mentre in `UsrClass.dat` Windows Vista e versioni successive archiviano comunemente gli shellbag delle cartelle locali/rimovibili.
@@ -73,7 +73,7 @@ Gli hive del registro di Windows sono uno dei modi più rapidi per passare da _c
 - Non tutti gli shellbag dimostrano che una cartella sia stata aperta correttamente, quindi verifica con LNK, Jump List, timestamp o mappature dei volumi.
 - Usa **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** o **SBECmd** per analizzarli.
 
-### Informazioni sulle periferiche USB
+### <span class="translation-source-anchor" id="usb-information"></span>Informazioni sulle periferiche USB
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: inventario principale dei dispositivi USB di archiviazione di massa (produttore, prodotto, revisione, numero di serie/istanza del dispositivo).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: inventario più ampio dei dispositivi USB, compresi quelli non di archiviazione.
