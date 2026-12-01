@@ -24,8 +24,8 @@ AMFI використовує політики **MACF** і реєструє св
 - **`cred_label_associate`**: Оновлює mac label slot AMFI за допомогою label
 - **`cred_label_destroy`**: Видаляє mac label slot AMFI
 - **`cred_label_init`**: Переміщує 0 у mac label slot AMFI
-- **`cred_label_update_execve:`**: Перевіряє entitlements процесу, щоб визначити, чи дозволено йому змінювати labels.
-- **`file_check_mmap:`**: Перевіряє, чи mmap отримує пам’ять і встановлює її як executable. У такому разі перевіряє, чи потрібна library validation, і якщо так, викликає функцію library validation.
+- **`cred_label_update_execve`**:: Перевіряє entitlements процесу, щоб визначити, чи дозволено йому змінювати labels.
+- **`file_check_mmap`**:: Перевіряє, чи mmap отримує пам’ять і встановлює її як executable. У такому разі перевіряє, чи потрібна library validation, і якщо так, викликає функцію library validation.
 - **`file_check_library_validation`**: Викликає функцію library validation, яка, серед іншого, перевіряє, чи platform binary завантажує інший platform binary, або чи мають процес і новий завантажений файл однаковий TeamID. Певні entitlements також дозволяють завантажувати будь-яку library.
 - **`policy_initbsd`**: Налаштовує довірені NVRAM Keys
 - **`policy_syscall`**: Перевіряє DYLD policies, наприклад, чи має binary unrestricted segments і чи слід дозволити env vars... Також викликається, коли процес запускається через `amfi_check_dyld_policy_self()`.
@@ -37,7 +37,7 @@ AMFI використовує політики **MACF** і реєструє св
 - **`proc_check_mprotect`**: Забороняє операцію, якщо `mprotect` викликається з flag `VM_PROT_TRUSTED`, який вказує, що region слід обробляти так, ніби він має дійсний code signature.
 - **`vnode_check_exec`**: Викликається, коли executable files завантажуються в пам’ять, і встановлює `cs_hard | cs_kill`, що завершить процес, якщо будь-яка зі сторінок стане недійсною<sup>[[2]](#references)</sup>
 - **`vnode_check_getextattr`**: MacOS: Перевіряє `com.apple.root.installed` і `isVnodeQuarantined()`
-- **`vnode_check_setextattr`**: Як get + entitlements `com.apple.private.allow-bless` та `internal-installer-equivalent`
+- **`vnode_check_setextattr`**: Як get + entitlements com.apple.private.allow-bless та internal-installer-equivalent
 - **`vnode_check_signature`**: Код, який викликає XNU для перевірки code signature за допомогою entitlements, trust cache і `amfid`<sup>[[3]](#references)</sup>
 - **`proc_check_run_cs_invalid`**: Перехоплює виклики `ptrace()` (`PT_ATTACH` і `PT_TRACE_ME`). Перевіряє наявність будь-якого з entitlements `get-task-allow`, `run-invalid-allow` і `run-unsigned-code`, а якщо жодного немає, перевіряє, чи дозволено debugging.
 - **`proc_check_map_anon`**: Якщо mmap викликається з flag **`MAP_JIT`**, AMFI перевіряє entitlement `dynamic-codesigning`.
@@ -47,23 +47,23 @@ AMFI використовує політики **MACF** і реєструє св
 kextstat | grep " 19 " | cut -c2-5,50- | cut -d '(' -f1
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
-8   com.apple.kec.corecrypto
-19   com.apple.driver.AppleMobileFileIntegrity
-22   com.apple.security.sandbox
-24   com.apple.AppleSystemPolicy
-67   com.apple.iokit.IOUSBHostFamily
-70   com.apple.driver.AppleUSBTDM
-71   com.apple.driver.AppleSEPKeyStore
-74   com.apple.iokit.EndpointSecurity
-81   com.apple.iokit.IOUserEthernet
-101   com.apple.iokit.IO80211Family
-102   com.apple.driver.AppleBCMWLANCore
-118   com.apple.driver.AppleEmbeddedUSBHost
-134   com.apple.iokit.IOGPUFamily
-135   com.apple.AGXG13X
-137   com.apple.iokit.IOMobileGraphicsFamily
-138   com.apple.iokit.IOMobileGraphicsFamily-DCP
-162   com.apple.iokit.IONVMeFamily
+   8   com.apple.kec.corecrypto
+  19   com.apple.driver.AppleMobileFileIntegrity
+  22   com.apple.security.sandbox
+  24   com.apple.AppleSystemPolicy
+  67   com.apple.iokit.IOUSBHostFamily
+  70   com.apple.driver.AppleUSBTDM
+  71   com.apple.driver.AppleSEPKeyStore
+  74   com.apple.iokit.EndpointSecurity
+  81   com.apple.iokit.IOUserEthernet
+ 101   com.apple.iokit.IO80211Family
+ 102   com.apple.driver.AppleBCMWLANCore
+ 118   com.apple.driver.AppleEmbeddedUSBHost
+ 134   com.apple.iokit.IOGPUFamily
+ 135   com.apple.AGXG13X
+ 137   com.apple.iokit.IOMobileGraphicsFamily
+ 138   com.apple.iokit.IOMobileGraphicsFamily-DCP
+ 162   com.apple.iokit.IONVMeFamily
 ```
 ## amfid
 
@@ -86,7 +86,7 @@ BIN=/path/to/app/Contents/MacOS/binary
 
 # Interesting AMFI-related entitlements
 codesign -d --entitlements :- "$BIN" 2>&1 | \
-egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
+  egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
 
 # Runtime flags / TeamID / hardened-runtime metadata
 codesign -dvvv "$BIN" 2>&1 | egrep "TeamIdentifier=|Runtime Version|flags="
@@ -147,7 +147,7 @@ macos-launch-environment-constraints.md
 
 У дослідженнях iOS і jailbreak ви й надалі зустрічатимете традиційну модель **loadable trust caches**, що використовується для whitelist бінарних файлів із ad-hoc підписом.
 
-## Посилання
+## <span class="translation-source-anchor" id="references"></span>Посилання
 
 - [1] [XNU — `security/mac_policy.h` (MACF policy ops AMFI registers, incl. `mpo_policy_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `osfmk/kern/cs_blobs.h` (`CS_*` code-signing flags AMFI sets)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
