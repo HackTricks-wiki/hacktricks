@@ -73,7 +73,7 @@ Windows Registry hives ni mojawapo ya njia za haraka zaidi za kubadilisha swali 
 - Si kila shellbag inathibitisha kwamba folda ilifikiwa kwa mafanikio, kwa hiyo linganisha na LNKs, Jump Lists, mihuri ya muda au ramani za volume.
 - Tumia **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** au **SBECmd** kuzichanganua.
 
-### Taarifa za USB
+### <span class="translation-source-anchor" id="usb-information"></span>Taarifa za USB
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: orodha kuu ya vifaa vya hifadhi ya USB (mtengenezaji, bidhaa, toleo, serial/device instance).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: orodha pana zaidi ya vifaa vya USB, ikijumuisha vifaa visivyohifadhi data.
