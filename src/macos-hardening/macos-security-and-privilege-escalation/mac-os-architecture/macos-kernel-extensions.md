@@ -36,11 +36,11 @@ Kwa wazi, hili lina nguvu kubwa kiasi kwamba **kupakia kernel extension ni jambo
 Katika Catalina ilikuwa hivi: Inafurahisha kutambua kwamba mchakato wa **verification** hufanyika katika **userland**. Hata hivyo, ni applications zilizo na **`com.apple.private.security.kext-management`** grant pekee zinazoweza **kuomba kernel ipakie extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. **`kextutil`** cli **huanzisha** mchakato wa **verification** wa kupakia extension
-- Itawasiliana na **`kextd`** kwa kutuma ombi kupitia **Mach service**.
+   - Itawasiliana na **`kextd`** kwa kutuma ombi kupitia **Mach service**.
 2. **`kextd`** itaangalia mambo kadhaa, kama vile **signature**
-- Itawasiliana na **`syspolicyd`** ili **kuangalia** ikiwa extension inaweza **kupakiwa**.
-3. **`syspolicyd`** itamwomba **mtumiaji** uthibitisho ikiwa extension haikuwahi kupakiwa awali.
-- **`syspolicyd`** itaripoti matokeo kwa **`kextd`**
+   - Itawasiliana na **`syspolicyd`** ili **kuangalia** ikiwa extension inaweza **kupakiwa**.
+3. **`syspolicyd`** **itamwomba** **mtumiaji** athibitishe ikiwa extension haikuwahi kupakiwa awali.
+   - **`syspolicyd`** itaripoti matokeo kwa **`kextd`**
 4. **`kextd`** hatimaye itaweza **kuambia kernel ipakie** extension
 
 Ikiwa **`kextd`** haipatikani, **`kextutil`** inaweza kufanya checks hizo hizo.
@@ -102,15 +102,15 @@ Muundo wa file wa IMG4 ni container format inayotumiwa na Apple katika vifaa vya
 Kwa kawaida huundwa na components zifuatazo:
 
 - **Payload (IM4P)**:
-- Mara nyingi huwa compressed (LZFSE4, LZSS, …)
-- Huenda ikawa encrypted
+  - Mara nyingi huwa compressed (LZFSE4, LZSS, …)
+  - Huenda ikawa encrypted
 - **Manifest (IM4M)**:
-- Ina Signature
-- Key/Value dictionary ya ziada
+  - Ina Signature
+  - Key/Value dictionary ya ziada
 - **Restore Info (IM4R)**:
-- Pia inajulikana kama APNonce
-- Huzuia kureplay baadhi ya updates
-- OPTIONAL: Kwa kawaida hii haipatikani
+  - Pia inajulikana kama APNonce
+  - Huzuia kureplay baadhi ya updates
+  - OPTIONAL: Kwa kawaida hii haipatikani
 
 Decompress Kernelcache:
 ```bash
@@ -127,11 +127,11 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
 #### Disarm symbols za kernel
 
-**`Disarm`** huruhusu kuhusisha functions na symbols kutoka kwenye kernelcache kwa kutumia matchers. Matchers hawa ni sheria rahisi za pattern (mistari ya maandishi) zinazoeleza disarm jinsi ya kutambua na ku-**symbolicate** functions, arguments na panic/log strings ndani ya binary.
+**`Disarm`** huruhusu kuhusisha functions na symbols kutoka kwenye kernelcache kwa kutumia matchers. Matchers hawa ni sheria rahisi za pattern (mistari ya maandishi) zinazoeleza disarm jinsi ya kutambua na ku-symbolicate functions, arguments na panic/log strings ndani ya binary.
 
 Kwa kifupi, unaonyesha string ambayo function inatumia, na disarm itaipata na kui-**symbolicate**.
 
@@ -181,7 +181,7 @@ Baada ya ku-extract firmware utapata file kama: **`kernelcache.release.iphone14`
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -189,7 +189,7 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -240,8 +240,8 @@ kmutil analyze-panic latest.kcdata -o ~/panic_report.txt
 ```
 ### Live remote debugging kutoka kwenye Mac nyingine
 
-1. Pakua + sakinisha toleo kamili la **KDK** kwa mashine ya **target**.
-2. Unganisha Mac ya **target** na Mac ya **host** kwa **USB-C au Thunderbolt cable**.
+1. Pakua + sakinisha toleo kamili la **KDK** kwa mashine lengwa.
+2. Unganisha Mac lengwa na Mac mwenyeji kwa **kebo ya USB-C au Thunderbolt**.
 3. Kwenye **target**:
 ```bash
 sudo nvram boot-args="debug=0x100 kdp_match_name=macbook-target"
@@ -263,7 +263,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️ KDP hutoa interface ya **read-only** pekee. Kwa dynamic instrumentation utahitaji ku-patch binary iliyo kwenye diski, kutumia **kernel function hooking** (kwa mfano, `mach_override`) au kuhamisha driver kwenye **hypervisor** kwa read/write kamili.
 
-## Marejeo
+## <span class="translation-source-anchor" id="references"></span>Marejeo
 
 - [1] [Usalama wa DriverKit kwa macOS - Apple Platform Security Guide](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Kuchanganua CVE-2024-44243, bypass ya macOS System Integrity Protection kupitia kernel extensions - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
