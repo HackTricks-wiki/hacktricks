@@ -184,8 +184,8 @@ Unapojaribu bundles zinazotiliwa shaka, zingatia hasa:
 
 - **`LSHandlerRank=Owner`** kwenye aina zisizo za kawaida.
 - Arrays pana za **`CFBundleDocumentTypes`** zinazodai kushughulikia viendelezi vingi.
-- Apps za helper / wrapper ambazo tabia yake pekee ya kuvutia hujitokeza kupitia handler ya document au URI.
-- Faili zinazofanana na njia za mkato (`.webloc`, `.inetloc`, `.fileloc`) ambazo hatimaye hutuma ombi kwa LaunchServices. Kwa mbinu za aina ya `.fileloc` na mambo yanayohusiana na Gatekeeper, angalia [ukurasa huu mwingine](macos-security-protections/macos-fs-tricks/README.md).<sup>[[2]](#references)</sup>
+- **Apps za helper / wrapper** ambazo tabia yake pekee ya kuvutia hujitokeza kupitia handler ya document au URI.
+- **Faili zinazofanana na njia za mkato** (`.webloc`, `.inetloc`, `.fileloc`) ambazo hatimaye hutuma ombi kwa LaunchServices. Kwa mbinu za aina ya `.fileloc` na mambo yanayohusiana na Gatekeeper, angalia [ukurasa huu mwingine](macos-security-protections/macos-fs-tricks/README.md).<sup>[[2]](#references)</sup>
 
 ### URL parameters zinazopitishwa kwenye options za vipengele vya baadaye
 
