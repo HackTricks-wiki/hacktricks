@@ -75,6 +75,7 @@
     "src/mobile-pentesting/ios-pentesting/ios-testing-environment.md": "3b014ca58ea830c3c8b769f2eafb09c48537afc4",
     "src/network-services-pentesting/44818-ethernetip.md": "eb36053d712b7cce5492c43364987d895a660fb1",
     "src/network-services-pentesting/9200-pentesting-elasticsearch.md": "2b8070783331cac9b2d73bfe05d96054b9195587",
+    "src/network-services-pentesting/pentesting-iso-8583-payment-sockets.md": "9cc643ab23d3a5381a3b5ded8be81e2bbf36f4c5",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
     "src/network-services-pentesting/pentesting-ntp.md": "bfc01fbc282478f4b9eef663a91ed65f5db607aa",
     "src/network-services-pentesting/pentesting-web/code-review-tools.md": "19b30a1781af17bcb64383c2d6ed3e3b1ed34960",
