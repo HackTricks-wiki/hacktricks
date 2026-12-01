@@ -584,6 +584,11 @@ jobs:
             if [[ "$landing_requested" == True ]]; then
               python /tmp/translation_backlog.py localize-installation --language "$BRANCH"
             fi
+            if [[ "$PUBLISH_REVIEWED" == true ]]; then
+              # mdBook may need build-only files for unrelated sidebar entries.
+              # The upload step accepts only the verified chapter paths.
+              export MDBOOK_BUILD__CREATE_MISSING=true
+            fi
             # Keep the search UI and skip indexing chapters for a page-only upload.
             exec env MDBOOK_BOOK__LANGUAGE="$BRANCH" \
               MDBOOK_OUTPUT__HTML__SEARCH__CHAPTER='{"":{"enable":false}}' mdbook build
