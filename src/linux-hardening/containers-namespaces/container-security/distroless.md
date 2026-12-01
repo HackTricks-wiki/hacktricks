@@ -26,7 +26,7 @@ Bilinen distroless tarzı image ailelerine örnekler:
 
 ## Distroless Ne Anlama Gelmez?
 
-Distroless bir container:
+Bir container'ın distroless olması, **tek başına** bir güvenlik garantisi değildir:
 
 - otomatik olarak rootless değildir
 - otomatik olarak non-privileged değildir
