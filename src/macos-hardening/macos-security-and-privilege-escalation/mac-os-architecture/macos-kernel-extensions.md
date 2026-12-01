@@ -33,14 +33,14 @@ Ovviamente, si tratta di una funzionalità così potente che **caricare un'esten
 
 ### Processo di caricamento
 
-In Catalina funzionava in questo modo: è interessante notare che il processo di **verifica** avviene in userland. Tuttavia, solo le applicazioni con il grant **`com.apple.private.security.kext-management`** possono **richiedere al kernel di caricare un'estensione**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
+In Catalina funzionava in questo modo: è interessante notare che il processo di **verifica** avviene in **spazio utente**. Tuttavia, solo le applicazioni con il grant **`com.apple.private.security.kext-management`** possono **richiedere al kernel di caricare un'estensione**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. La cli **`kextutil`** **avvia** il processo di **verifica** per il caricamento di un'estensione
-- Comunicherà con **`kextd`** inviando richieste tramite un **servizio Mach**.
+   - Comunicherà con **`kextd`** inviando richieste tramite un **servizio Mach**.
 2. **`kextd`** verificherà diversi elementi, come la **firma**
-- Comunicherà con **`syspolicyd`** per **verificare** se l'estensione può essere **caricata**.
-3. **`syspolicyd`** mostrerà una richiesta all'**utente** se l'estensione non è stata caricata in precedenza.
-- **`syspolicyd`** comunicherà il risultato a **`kextd`**
+   - Comunicherà con **`syspolicyd`** per **verificare** se l'estensione può essere **caricata**.
+3. **`syspolicyd`** **mostrerà una richiesta** all'**utente** se l'estensione non è stata caricata in precedenza.
+   - **`syspolicyd`** comunicherà il risultato a **`kextd`**
 4. **`kextd`** potrà infine **comunicare al kernel di caricare** l'estensione
 
 Se **`kextd`** non è disponibile, **`kextutil`** può eseguire gli stessi controlli.
@@ -103,15 +103,15 @@ Il formato file IMG4 è un formato container utilizzato da Apple nei suoi dispos
 Di solito è composto dai seguenti componenti:
 
 - **Payload (IM4P)**:
-- Spesso compresso (LZFSE4, LZSS, …)
-- Facoltativamente cifrato
+  - Spesso compresso (LZFSE4, LZSS, …)
+  - Facoltativamente cifrato
 - **Manifest (IM4M)**:
-- Contiene la Signature
-- Dizionario Key/Value aggiuntivo
+  - Contiene la Signature
+  - Dizionario Key/Value aggiuntivo
 - **Restore Info (IM4R)**:
-- Noto anche come APNonce
-- Impedisce di riprodurre alcuni update
-- OPTIONAL: Di solito non viene trovato
+  - Noto anche come APNonce
+  - Impedisce di riprodurre alcuni update
+  - OPTIONAL: Di solito non viene trovato
 
 Decomprimi il Kernelcache:
 ```bash
@@ -128,7 +128,7 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
 #### Disarm symbols per il kernel
 
@@ -182,7 +182,7 @@ Dopo aver estratto il firmware, otterrai un file simile a: **`kernelcache.releas
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -190,7 +190,7 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
