@@ -409,13 +409,23 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          fetch-depth: ${{ inputs.retry_only && 1 || 0 }}
       
       - name: Check out pinned source and download shared translation scripts
         shell: bash
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          if [[ "$RETRY_ONLY" == true ]]; then
+            fetch_options=(--no-tags)
+            if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then
+              fetch_options+=(--unshallow)
+            fi
+            # Retain the English baseline and the selected locale's history for validation.
+            git fetch "${fetch_options[@]}" origin \
+              '+refs/heads/master:refs/remotes/origin/master' \
+              "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+          fi
           cp scripts/render_localized_error.py scripts/translation_matrix.py /tmp/
           cp scripts/seo_postprocess.py /tmp/seo_postprocess.py
           git checkout --detach "$SOURCE_REF"
