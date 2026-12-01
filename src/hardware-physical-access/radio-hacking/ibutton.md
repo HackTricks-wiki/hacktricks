@@ -4,7 +4,7 @@
 
 ## Introducción
 
-iButton es un nombre genérico para una llave de identificación electrónica alojada en un **contenedor metálico con forma de moneda**. También se conoce como memoria Dallas Touch o memoria de contacto. Aunque a menudo se la llama erróneamente llave «magnética», **no tiene nada magnético**. De hecho, en su interior se oculta un **microchip** completo que funciona mediante un protocolo digital.<sup>[[1]](#references)</sup>
+iButton es un nombre genérico para una llave de identificación electrónica alojada en un **contenedor metálico con forma de moneda**. También se conoce como memoria **Dallas Touch** o memoria de contacto. Aunque a menudo se la llama erróneamente llave «magnética», **no tiene nada magnético**. De hecho, en su interior se oculta un **microchip** completo que funciona mediante un protocolo digital.<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
