@@ -768,6 +768,7 @@
 - [Webページからの機密情報の持ち出し](pentesting-web/sensitive-information-exfiltration.md)
 - [RefererヘッダーとReferrer Policyによる情報漏えい](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite：Intruderとセッションのテスト](pentesting-web/burp-suite.md)
+  - [Burp MCP: LLM支援によるトラフィックレビュー](pentesting-web/burp-mcp.md)
 - [リフレクティング手法 - PoCとPolyglothsのチートシート](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Web脆弱性一覧](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [2FA/MFA/OTPのバイパス](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [AIエージェントのセキュリティ手法](AI/AI-Agent-Security-Methodology.md)
   - [AIディープラーニング（AIセキュリティ手法） / AIディープラーニング / AIセキュリティ手法](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [メカニスティック解釈可能性に基づく敵対的攻撃](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: LLM支援によるトラフィックレビュー](AI/AI-Burp-MCP.md)
   - [AI MCPセキュリティ](AI/AI-MCP-Servers.md)
   - [A2Aプロトコルセキュリティ](AI/AI-A2A-Protocol.md)
   - [AIモデルのデータ準備](AI/AI-Model-Data-Preparation-and-Evaluation.md)

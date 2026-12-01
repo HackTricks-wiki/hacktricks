@@ -1,10 +1,10 @@
-# サイバーセキュリティにおけるAI
+# <span class="translation-source-anchor" id="ai-in-cybersecurity"></span>サイバーセキュリティにおけるAI
 
 {{#include ../banners/hacktricks-training.md}}
 
-## 主なMachine Learningアルゴリズム
+## <span class="translation-source-anchor" id="main-machine-learning-algorithms"></span>主な機械学習アルゴリズム
 
-AIについて学ぶには、まず主なmachine learningアルゴリズムの仕組みを理解するのが最適です。これにより、AIの仕組みや使い方、攻撃方法を理解しやすくなります。
+AIについて学ぶには、まず主要な機械学習アルゴリズムの仕組みを理解するのが最適です。これにより、AIの仕組みや使い方、攻撃方法を理解する助けになります。
 
 
 {{#ref}}
@@ -26,81 +26,81 @@ AIについて学ぶには、まず主なmachine learningアルゴリズムの�
 ./AI-Deep-Learning.md
 {{#endref}}
 
-### モデルデータの準備と評価
+### <span class="translation-source-anchor" id="model-data-preparation-and-evaluation"></span>モデルデータの準備と評価
 
-データセットの分割、従来のmetrics、LLMベースの採点に対する回答側からの攻撃については、[モデルデータの準備と評価](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection)を参照してください。
+データセットの分割、従来の評価指標、LLMベースの採点に対する解答側からの攻撃については、[モデルデータの準備と評価](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection)を参照してください。
 
-### LLMのアーキテクチャ
+### <span class="translation-source-anchor" id="llms-architecture"></span>LLMのアーキテクチャ
 
-以下のページでは、transformersを使って基本的なLLMを構築するための各コンポーネントの基礎を説明します。
+次のページでは、transformersを使って基本的なLLMを構築するための各コンポーネントの基礎を解説しています。
 
 
 {{#ref}}
 AI-llm-architecture/README.md
 {{#endref}}
 
-## モデルのツールとプラットフォーム
+## <span class="translation-source-anchor" id="model-tools-and-platforms"></span>モデルのツールとプラットフォーム
 
-モデルの実行、fine-tuning、提供、試用には、[AIモデルのツールとプラットフォームのガイド](AI-Model-Tools-and-Platforms.md)を参照してください。
+モデルの実行、ファインチューニング、サービング、または試用には、[AIモデルのツールとプラットフォームのガイド](AI-Model-Tools-and-Platforms.md)を使用してください。
 
-## AI Security
+## <span class="translation-source-anchor" id="ai-security"></span>AIセキュリティ
 
-### LLM Gatewayの信頼境界
+### <span class="translation-source-anchor" id="llm-gateway-trust-boundaries"></span>LLMゲートウェイの信頼境界
 
-Gatewayのsecurityについては、以下を参照してください。
+ゲートウェイのセキュリティについては、以下を参照してください。
 
 {{#ref}}
 AI-LLM-Gateway-Security.md
 {{#endref}}
 
-### AI Agent Securityの手法
+### <span class="translation-source-anchor" id="ai-agent-security-methodology"></span>AIエージェントのセキュリティ手法
 
 {{#ref}}
 AI-Agent-Security-Methodology.md
 {{#endref}}
 
-### AIリスクフレームワーク
+### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>AIリスクフレームワーク
 
-AIシステムのリスク評価に役立つ出発点として、OWASP Machine Learning Security Top 10とGoogleのSecure AI Framework (SAIF)があります。これらは相互に補完するものであり、AIリスクフレームワークを網羅した一覧ではありません。<sup>[[1]](#references)[[2]](#references)</sup>
+AIシステムのリスク評価を始める際に役立つフレームワークとして、OWASP Machine Learning Security Top 10とGoogleのSecure AI Framework（SAIF）があります。これらは相互に補完するものであり、AIリスクフレームワークを網羅した一覧ではありません。<sup>[[1]](#references)[[2]](#references)</sup>
 
 
 {{#ref}}
 AI-Risk-Frameworks.md
 {{#endref}}
 
-### Mechanistic-Interpretabilityに基づくAdversarial Attacks
+### <span class="translation-source-anchor" id="mechanistic-interpretability-guided-adversarial-attacks"></span>メカニスティック解釈可能性に基づく敵対的攻撃
 
 {{#ref}}
 AI-Mechanistic-Interpretability-Adversarial-Attacks.md
 {{#endref}}
 
-### 埋め込みブラウザーの信頼境界
+### <span class="translation-source-anchor" id="embedded-browser-trust-boundaries"></span>埋め込みブラウザーの信頼境界
 
-デスクトップアシスタントのブラウザーブリッジ、タブアドレスのなりすまし、workerコンテキストからのローカルファイル読み取りについては、[AIアシスタントの埋め込みブラウザーの信頼境界](AI-Embedded-Browser-Trust-Boundaries.md)を参照してください。
+デスクトップアシスタントのブラウザーブリッジ、タブアドレスのなりすまし、ワーカーコンテキストからのローカルファイル読み取りについては、[AIアシスタントに埋め込まれたブラウザーの信頼境界](AI-Embedded-Browser-Trust-Boundaries.md)を参照してください。
 
-### AIプロンプトのSecurity
+### <span class="translation-source-anchor" id="ai-prompts-security"></span>AIプロンプトのセキュリティ
 
-近年、LLMによってAIの利用が急増しましたが、完璧ではなく、敵対的なプロンプトで欺かれる可能性があります。AIを安全に使い、攻撃する方法を理解するうえで、非常に重要なテーマです。
+ここ数年でLLMの登場によりAIの利用が急増しましたが、完璧ではなく、敵対的なプロンプトによってだまされる可能性があります。AIを安全に使う方法と攻撃する方法を理解するうえで、これは非常に重要なテーマです。
 
 
 {{#ref}}
 AI-Prompts.md
 {{#endref}}
 
-### AIモデルのRCE
+### <span class="translation-source-anchor" id="ai-models-rce"></span>AIモデルのRCE
 
-インターネットからダウンロードしたモデルを実行する開発者や企業は珍しくありません。しかし、モデルを読み込むだけでシステム上の任意コードが実行される可能性があります。AIを安全に使い、攻撃する方法を理解するうえで、非常に重要なテーマです。
+開発者や企業がインターネットからダウンロードしたモデルを実行することは非常によくあります。しかし、モデルを読み込むだけでシステム上の任意コードが実行される場合があります。AIを安全に使う方法と攻撃する方法を理解するうえで、これは非常に重要なテーマです。
 
 
 {{#ref}}
 AI-Models-RCE.md
 {{#endref}}
 
-Keras `.keras`/HDF5モデルの読み込みに伴うリスク、Lambda layers、修正後のgadget分析については、[Kerasモデルのデシリアライズとgadget hunting](keras-model-deserialization-rce-and-gadget-hunting.md)を参照してください。
+Kerasの`.keras`/HDF5モデル読み込みリスク、Lambdaレイヤー、修正後のガジェット分析については、[Kerasモデルのデシリアライゼーションとガジェットの探索](keras-model-deserialization-rce-and-gadget-hunting.md)を参照してください。
 
-### AIを利用したKYC Bypass
+### <span class="translation-source-anchor" id="ai-assisted-kyc-bypass"></span>AIを利用したKYCの回避
 
-生成動画をvirtual-camera injectionやcamera APIの操作と組み合わせることで、脆弱なKYC、年齢確認、生体認証のliveness確認フローを回避できます。
+生成動画は、仮想カメラのインジェクションやカメラAPIの操作と組み合わせることで、脆弱なKYC、年齢確認、生体認証によるライブネス確認のワークフローを回避できます。
 
 
 {{#ref}}
@@ -109,51 +109,53 @@ KYC-Bypass-Using-AI.md
 
 ### AI Model Context Protocol
 
-MCP (Model Context Protocol)は、AIアプリケーションをツールやデータソースに接続するためのオープンプロトコルです。MCPサーバーはデータやアクションを公開する可能性があるため、評価には認可、同意、ツール入力の検証、信頼境界のレビューを含める必要があります。<sup>[[3]](#references)</sup>
+MCP（Model Context Protocol）は、AIアプリケーションをツールやデータソースに接続するためのオープンプロトコルです。MCPサーバーはデータやアクションを公開できるため、評価では認可、同意、ツール入力の検証、信頼境界の確認を含める必要があります。<sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 AI-MCP-Servers.md
 {{#endref}}
 
-### AI Agent間 (A2A) Protocol
+MCPクライアントを使って傍受したWebトラフィックをレビューする方法については、[Burp MCP：LLMを活用したトラフィックレビュー](../pentesting-web/burp-mcp.md)を参照してください。MCPサーバー自体のテストについては、MCPセキュリティの章を参照してください。
 
-A2Aでは、agent cardを通じてagent同士が互いを検出し、HTTP経由でタスクを送信できます。agent card、タスクの認可、push-notification webhook、拡張カードをテストしてください。
+### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>AIエージェント間（A2A）プロトコル
+
+A2Aでは、エージェントカードを介してエージェント同士が相互に検出し、HTTP経由でタスクを送信できます。エージェントカード、タスクの認可、プッシュ通知Webhook、拡張カードをテストしてください。
 
 {{#ref}}
 AI-A2A-Protocol.md
 {{#endref}}
 
-### 外部公開されたセルフホストAIサービス
+### <span class="translation-source-anchor" id="exposed-self-hosted-ai-services"></span>外部公開されたセルフホスト型AIサービス
 
-認証なしで稼働するモデルランナー、agent builder、MLデモUI、計算クラスター、ベクトルデータベースをfingerprintingしてテストします。
+認証なしで稼働する、外部公開されたモデルランナー、エージェントビルダー、MLデモUI、計算クラスター、ベクトルデータベースのフィンガープリンティングとテストについて説明します。
 
 {{#ref}}
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
-### AIを利用したFuzzingと自動脆弱性検出
+### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>AIを活用したファジングと脆弱性の自動検出
 
 
 {{#ref}}
 AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md
 {{#endref}}
 
-### AIを利用したソースコードレビューと脆弱性検証
+### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>AIを活用したソースコードレビューと脆弱性の検証
 
-ソース/シンクのレビュー、モバイルのentry pointのtaskflow、kernelパターンの監査、証拠に基づく検証については、以下を参照してください。
+ソースとシンクのレビュー、モバイルのエントリーポイントのタスクフロー、カーネルパターンの監査、証拠に基づく検証については、以下を参照してください。
 
 {{#ref}}
 AI-Assisted-Source-Review-and-Vulnerability-Validation.md
 {{#endref}}
 
-### AIを利用したリバースエンジニアリング
+### <span class="translation-source-anchor" id="ai-assisted-reverse-engineering"></span>AIを活用したリバースエンジニアリング
 
-[部分的なlifting、不変条件に基づくMBAの検出、環境依存のデコード、自動抽出ツールの検証](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
+[部分的なリフティング、不変条件に基づくMBA検出、環境依存のデコード、自動抽出ツールの検証](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
 
-### Web Black-Box AI Pentester Bots
+### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>WebブラックボックスAIペンテストボット
 
-LLMを利用したagentは、観測可能性、オーケストレーション、認証済みセッションの処理、敵対的な検証によって支えられていれば、長時間にわたるblack-box Web pentestingのワークフローを自動化できます。
+LLMを利用したエージェントは、可観測性、オーケストレーション、認証済みセッションの処理、敵対的な検証によって支援される場合、長時間にわたるWebブラックボックスのペンテストワークフローを自動化できます。
 
 
 {{#ref}}
@@ -164,7 +166,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [OWASP 機械学習セキュリティ Top 10](https://owasp.org/www-project-machine-learning-security-top-10/)
-- [2] [Google — セキュアAIフレームワーク (SAIF)](https://saif.google/)
+- [1] [OWASP 機械学習セキュリティトップ10](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [2] [Google — セキュアAIフレームワーク（SAIF）](https://saif.google/)
 - [3] [Model Context Protocol — はじめに](https://modelcontextprotocol.io/docs/getting-started/intro)
 {{#include ../banners/hacktricks-training.md}}
