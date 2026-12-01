@@ -217,7 +217,7 @@ Ghidra itaandika upya kila kitu kiotomatiki:
 
 <figure><img src="../../images/image (1166).png" alt="" width="563"><figcaption></figcaption></figure>
 
-## Marejeleo
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [libdispatch — `src/queue.c` (utekelezaji wa queue/thread-pool)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/queue.c)
 - [2] [libdispatch — `src/source.c` (dispatch sources)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/source.c)
