@@ -65,6 +65,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-launch-environment-constraints.md": "8a553ba4a5556c06388b8ef1d8f80de33d3fc167",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sandbox/macos-default-sandbox-debug.md": "a71638d14950ea36eed55bec05a1fd417b05286c",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sip.md": "9d3eeb895e118cec172347c5695bf17789ffb835",
+    "src/mobile-pentesting/android-app-pentesting/android-application-level-virtualization.md": "edb4e3fa9cc3eb66fea475f86ac1b68cf83af990",
     "src/mobile-pentesting/android-app-pentesting/android-selinux-policy-analysis.md": "bd6fffb7cb71785f3fefa8e3abc2c233a2c6598b",
     "src/mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md": "46a59467b865f401828ddd6dcc13b80629bd0412",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
