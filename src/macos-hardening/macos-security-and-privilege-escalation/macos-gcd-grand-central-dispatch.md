@@ -19,19 +19,19 @@ Block — це **самодостатня ділянка коду** (на кшт
 Однак на рівні компілятора blocks не існують, вони є `os_object`. Кожен із цих об'єктів складається з двох структур:
 
 - **block literal**:
-- Починається з поля **`isa`**, яке вказує на клас block:
-- `NSConcreteGlobalBlock` (blocks із `__DATA.__const`)
-- `NSConcreteMallocBlock` (blocks у heap)
-- `NSConcreateStackBlock` (blocks у stack)
-- Містить **`flags`** (що вказують на поля, наявні в block descriptor) і кілька зарезервованих байтів
-- Вказівник на функцію, яку потрібно викликати
-- Вказівник на block descriptor
-- Імпортовані змінні block (якщо є)
+  - Починається з поля **`isa`**, яке вказує на клас block:
+    - `NSConcreteGlobalBlock` (blocks із `__DATA.__const`)
+    - `NSConcreteMallocBlock` (blocks у heap)
+    - `NSConcreateStackBlock` (blocks у stack)
+  - Містить **`flags`** (що вказують на поля, наявні в block descriptor) і кілька зарезервованих байтів
+  - Вказівник на функцію, яку потрібно викликати
+  - Вказівник на block descriptor
+  - Імпортовані змінні block (якщо є)
 - **block descriptor**: його розмір залежить від наявних даних (як зазначено в попередніх flags)
-- Містить кілька зарезервованих байтів
-- Його розмір
-- Зазвичай містить вказівник на сигнатуру в стилі Objective-C, щоб визначити, скільки місця потрібно для параметрів (flag `BLOCK_HAS_SIGNATURE`)
-- Якщо є посилання на змінні, цей block також міститиме вказівники на copy helper (копіює значення на початку) і dispose helper (звільняє його).
+  - Містить кілька зарезервованих байтів
+  - Його розмір
+  - Зазвичай містить вказівник на сигнатуру в стилі Objective-C, щоб визначити, скільки місця потрібно для параметрів (flag `BLOCK_HAS_SIGNATURE`)
+  - Якщо блок посилається на змінні, він може також містити вказівники на допоміжні функції копіювання та звільнення. Під час копіювання блока перша функція переносить захоплені значення, час життя яких контролюється утриманням посилань чи іншим механізмом. Друга функція звільняє цей стан, коли копію знищують.
 
 ### Queues
 
@@ -65,7 +65,7 @@ Queues за замовчуванням:
 
 ### Dispatch objects
 
-Існує кілька об'єктів, які використовує libdispatch; queues і blocks — лише 2 з них. Ці об'єкти можна створювати за допомогою `dispatch_object_create`:<sup>[[1]](#references)[[2]](#references)</sup>
+libdispatch використовує кілька типів об’єктів, зокрема черги й блоки. У старих нотатках зі зворотної розробки може згадуватися загальний шлях створення під назвою `dispatch_object_create`. Ця назва допомагає тлумачити вихід декомпілятора й давні матеріали. У поточних заголовках libdispatch немає публічного загального конструктора з такою назвою. Код створює кожен об’єкт через API відповідного типу, наприклад `dispatch_queue_create`, `dispatch_group_create`, `dispatch_semaphore_create` або `dispatch_source_create`. Джерела подій Dispatch задокументовані в публічному API та реалізовані у вихідному коді libdispatch.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`: блоки даних
@@ -90,46 +90,49 @@ Queues за замовчуванням:
 Ці функції очікують такі параметри: [**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 Це **структура Block**:
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
 А ось приклад використання **паралелізму** з **`dispatch_async`**:
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
 **`libswiftDispatch`** — це бібліотека, яка надає **Swift bindings** для фреймворку Grand Central Dispatch (GCD), початково написаного мовою C.\
@@ -139,38 +142,41 @@ return 0;
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **Приклад коду**:
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 Наведений нижче Frida-скрипт можна використовувати, щоб **підключитися до кількох функцій `dispatch`** і отримати назву черги, backtrace та block: [**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js).
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 Наразі Ghidra не розуміє ні структуру ObjectiveC **`dispatch_block_t`**, ні структуру **`swift_dispatch_block`**.
