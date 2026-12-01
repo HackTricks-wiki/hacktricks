@@ -73,7 +73,7 @@
 - Δεν αποδεικνύουν όλα τα shellbags ότι η πρόσβαση στον φάκελο ήταν επιτυχής· διασταυρώστε τα με LNK, Jump Lists, χρονικές σημάνσεις ή αντιστοιχίσεις τόμων.
 - Χρησιμοποιήστε το **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** ή το **SBECmd** για να τα αναλύσετε.
 
-### Πληροφορίες USB
+### <span class="translation-source-anchor" id="usb-information"></span>Πληροφορίες USB
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: κύριο ευρετήριο συσκευών μαζικής αποθήκευσης USB (κατασκευαστής, προϊόν, αναθεώρηση, σειριακός αριθμός/στιγμιότυπο συσκευής).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: ευρύτερο ευρετήριο συσκευών USB, συμπεριλαμβανομένων συσκευών που δεν είναι αποθηκευτικά μέσα.
