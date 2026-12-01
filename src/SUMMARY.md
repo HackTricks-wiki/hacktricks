@@ -768,6 +768,7 @@
 - [从网页中窃取敏感信息](pentesting-web/sensitive-information-exfiltration.md)
 - [Referer 标头与 Referrer Policy 信息泄露](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite：Intruder 与会话测试](pentesting-web/burp-suite.md)
+  - [Burp MCP：LLM 辅助流量审查](pentesting-web/burp-mcp.md)
 - [反射技术 - PoC 与 Polygloths 速查表](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Web 漏洞列表](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [2FA/MFA/OTP 绕过](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [AI 智能体安全方法论](AI/AI-Agent-Security-Methodology.md)
   - [AI 深度学习（AI 安全方法论）/ AI 深度学习 / AI 安全方法论](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [机制可解释性引导的对抗攻击](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP：LLM 辅助流量审查](AI/AI-Burp-MCP.md)
   - [AI MCP 安全](AI/AI-MCP-Servers.md)
   - [A2A 协议安全](AI/AI-A2A-Protocol.md)
   - [AI 模型数据准备](AI/AI-Model-Data-Preparation-and-Evaluation.md)
