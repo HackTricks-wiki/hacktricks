@@ -217,7 +217,7 @@ O Ghidra reescreverá tudo automaticamente:
 
 <figure><img src="../../images/image (1166).png" alt="" width="563"><figcaption></figcaption></figure>
 
-## Referências
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [libdispatch — `src/queue.c` (implementação de queue/thread-pool)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/queue.c)
 - [2] [libdispatch — `src/source.c` (dispatch sources)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/source.c)
