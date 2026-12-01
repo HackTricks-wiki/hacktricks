@@ -116,6 +116,8 @@ MCP (Model Context Protocol) is an open protocol for connecting AI applications 
 AI-MCP-Servers.md
 {{#endref}}
 
+For using an MCP client to review intercepted web traffic, see [Burp MCP: LLM-assisted traffic review](../pentesting-web/burp-mcp.md); testing the MCP server itself remains in the MCP security chapter.
+
 ### AI Agent-to-Agent (A2A) Protocol
 
 A2A lets agents discover each other through an agent card and send each other tasks over HTTP. Test agent cards, task authorization, push-notification webhooks and extended cards:
