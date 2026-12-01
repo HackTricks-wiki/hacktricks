@@ -34,6 +34,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/mach-o-entitlements-and-ipsw-indexing.md": "15cb3884eda98b67d23eedbbeedeb41b3ddc7a67",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "966260eef12bb4727f5643256e8a0f98e1106876",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
+    "src/generic-methodologies-and-resources/pentesting-network/pentesting-ipv6.md": "ee6387d67a80fc8f03c3903fcdc8bed93ab4d26d",
     "src/generic-methodologies-and-resources/pentesting-wifi/modern-wifi-roaming-6ghz-and-mlo.md": "3b9ca57f67f252ff5b9a9a4da2f47c9d2c329b63",
     "src/generic-methodologies-and-resources/python/basic-python.md": "f8171da4246ddba8761d62acb0ea724df804a22c",
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
