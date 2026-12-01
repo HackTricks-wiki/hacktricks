@@ -91,6 +91,7 @@
     "src/pentesting-web/referer-header-and-referrer-policy.md": "527b84d1ad626622e11c42284b574e2825d89c01",
     "src/pentesting-web/reverse-tab-nabbing.md": "b0bec77d5bd49833111ac2590119f89a3c4a4849",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
+    "src/pentesting-web/special-http-headers.md": "d0d2d409f1bee6d14dcb9d38b18f3d67f24b396f",
     "src/pentesting-web/xss-cross-site-scripting/iframes-in-xss-and-csp.md": "bc33fd9d197fd66fec2a3cc5653a47125ed33030",
     "src/privacy/cryptocurrency-privacy.md": "41b0b2a187303cffbc83bf10374f0cfe2e781fe0",
     "src/privacy/privacy-preserving-communications-and-sharing.md": "23a195b33e39ba1da0cbd5e1da7333503e5c0f64",
