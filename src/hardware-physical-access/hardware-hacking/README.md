@@ -43,7 +43,7 @@ Dit het **24 kanale** wat aan toetspunte op die bord gekoppel kan word. Dit toet
 
 Met **JTAGenum** definieer jy eers die penne op die verkennende mikrobeheerder wat vir die enumerasie gebruik word. Raadpleeg die penuitleg en koppel dan daardie penne aan moontlike toetspunte op die teikenbord.<sup>[[3]](#references)</sup>
 
-’n **Derde manier** om JTAG-penne te identifiseer, is om die **PCB** vir ’n bekende voetspoor te **inspekteer**. Sommige borde het ’n **Tag-Connect**-voetspoor, hoewel Tag-Connect ’n verbindingstelsel is wat JTAG, SWD, UART of ’n ander koppelvlak kan dra—dit bewys op sigself nie dat die penne JTAG is nie. Komponentdatablaaie en kontinuïteitsmetings kan dan die werklike seine identifiseer.<sup>[[5]](#references)</sup>
+’n **Derde manier** om JTAG-penne te identifiseer, is om die **PCB vir ’n bekende voetspoor te inspekteer**. Sommige borde het ’n **Tag-Connect**-voetspoor, hoewel Tag-Connect ’n verbindingstelsel is wat JTAG, SWD, UART of ’n ander koppelvlak kan dra—dit bewys op sigself nie dat die penne JTAG is nie. Komponentdatablaaie en kontinuïteitsmetings kan dan die werklike seine identifiseer.<sup>[[5]](#references)</sup>
 
 ## SDW
 
