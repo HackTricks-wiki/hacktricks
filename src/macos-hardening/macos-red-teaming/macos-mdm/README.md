@@ -165,7 +165,7 @@ Die antwoord is 'n JSON-woordeboek met belangrike data soos:
 
 - `com.apple.mdm`: om die toestel by MDM te **registreer**
 - `com.apple.security.scep`: om 'n **kliëntsertifikaat** veilig aan die toestel te verskaf.
-- `com.apple.security.pem`: om **vertroude CA-sertifikate** in die toestel se System Keychain te **installeer**.
+- `com.apple.security.pem`: om **vertroude CA-sertifikate in die toestel se System Keychain te installeer**.
 - Die installering van die MDM-payload is gelykstaande aan **MDM-aanmelding in die dokumentasie**
 - Die payload **bevat sleuteleienskappe**:
 - - MDM-aanmeldings-URL (**`CheckInURL`**)
