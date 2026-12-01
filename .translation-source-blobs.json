@@ -43,6 +43,7 @@
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
     "src/hardware-physical-access/hardware-hacking/README.md": "e5f46cb37854442273aa450692571ba31b44b967",
     "src/hardware-physical-access/hardware-hacking/i2c.md": "8e98f4d91034385681ed73e1578fb77960390d3e",
+    "src/hardware-physical-access/hardware-hacking/radio.md": "1f2a7fe50a9aa700838305b27cdb03439bee37d7",
     "src/hardware-physical-access/radio-hacking/ibutton.md": "06300b9d41ea324d0c63b0a3ab7a3e1b83221dfd",
     "src/hardware-physical-access/radio-hacking/pentesting-rfid.md": "af7b3dbc08d520dd83989ad3611fb881d8c45155",
     "src/linux-hardening/containers-namespaces/container-security/image-security-and-secrets.md": "a2089c458e308ed50f67424267d8390f521febeb",

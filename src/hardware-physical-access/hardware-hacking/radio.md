@@ -40,7 +40,7 @@ Met [**SigDigger** ](https://github.com/BatchDrake/SigDigger) sinkroniseer jy me
 
 ## Interessante truuks
 
-- Wanneer ’n toestel inligting in bursts stuur, is die **eerste deel gewoonlik ’n preamble**. Jy hoef dus **nie bekommerd te wees** as jy **nie inligting daarin vind nie**, of as daar **foute** is.
+- Wanneer ’n toestel inligting in bursts stuur, is die **eerste deel gewoonlik ’n preamble**. Jy hoef dus **nie** **bekommerd te wees** as jy **nie inligting daarin vind nie**, of as daar **foute** is.
 - In inligtingsrame behoort jy gewoonlik **verskillende rame te vind wat goed met mekaar in lyn is**:
 
 ![Sinkroniseer met radiokanaal - Interessante truuks: In inligtingsrame behoort jy gewoonlik verskillende rame te vind wat goed met mekaar in lyn is](<../../images/image (1076).png>)
@@ -135,7 +135,7 @@ Om SigDigger te laat verstaan **waar die omvang van die vlak wat die inligting d
 
 As daar byvoorbeeld **4 verskillende amplitudovlakke** was, sou jy **Bits per symbol op 2** moes stel en van die laagste tot die hoogste vlak kies.
 
-Deur die **Zoom** te **verhoog** en die **Row size** te **verander**, kan jy uiteindelik die bisse sien (en jy kan alles kies en kopieer om al die bisse te kry):
+Deur die **Zoom** te **verhoog** en die **Row size te verander**, kan jy uiteindelik die bisse sien (en jy kan alles kies en kopieer om al die bisse te kry):
 
 ![Met ’n groep simbole - Kry bisse: Deur die Zoom te verhoog en die Row size te verander, kan jy uiteindelik die bisse sien (en jy kan alles kies en kopieer om al die bisse te kry)](<../../images/image (276).png>)
 
