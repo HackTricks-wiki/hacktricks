@@ -33,14 +33,14 @@ Les drivers user-land écrits avec DriverKit/System Extensions **réduisent cons
 
 ### Processus de chargement
 
-Dans Catalina, le processus était le suivant : il est intéressant de noter que le processus de **vérification** s’effectue en userland. Cependant, seules les applications disposant du grant **`com.apple.private.security.kext-management`** peuvent **demander au kernel de charger une extension** : `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
+Dans Catalina, le processus était le suivant : il est intéressant de noter que le processus de **vérification** s’effectue en **espace utilisateur**. Cependant, seules les applications disposant du grant **`com.apple.private.security.kext-management`** peuvent **demander au kernel de charger une extension** : `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. **`kextutil`**, le cli, **démarre** le processus de **vérification** pour charger une extension
-- Il communiquera avec **`kextd`** en envoyant une requête via un **service Mach**.
+   - Il communiquera avec **`kextd`** en envoyant une requête via un **service Mach**.
 2. **`kextd`** vérifiera plusieurs éléments, notamment la **signature**
-- Il communiquera avec **`syspolicyd`** pour **vérifier** si l’extension peut être **chargée**.
-3. **`syspolicyd`** demandera confirmation à l’**utilisateur** si l’extension n’a jamais été chargée auparavant.
-- **`syspolicyd`** communiquera le résultat à **`kextd`**
+   - Il communiquera avec **`syspolicyd`** pour **vérifier** si l’extension peut être **chargée**.
+3. **`syspolicyd`** **demandera confirmation** à l’**utilisateur** si l’extension n’a jamais été chargée auparavant.
+   - **`syspolicyd`** communiquera le résultat à **`kextd`**
 4. **`kextd`** pourra finalement **indiquer au kernel de charger** l’extension
 
 Si **`kextd`** n’est pas disponible, **`kextutil`** peut effectuer les mêmes vérifications.
@@ -103,15 +103,15 @@ Le format de fichier IMG4 est un format de conteneur utilisé par Apple sur ses 
 Il est généralement composé des composants suivants :
 
 - **Payload (IM4P)** :
-- Souvent compressé (LZFSE4, LZSS, …)
-- Éventuellement chiffré
+  - Souvent compressé (LZFSE4, LZSS, …)
+  - Éventuellement chiffré
 - **Manifest (IM4M)** :
-- Contient une signature
-- Dictionnaire Key/Value supplémentaire
+  - Contient une signature
+  - Dictionnaire Key/Value supplémentaire
 - **Restore Info (IM4R)** :
-- Également connu sous le nom d'APNonce
-- Empêche la relecture de certaines updates
-- OPTIONAL : Généralement, cet élément n'est pas présent
+  - Également connu sous le nom d'APNonce
+  - Empêche la relecture de certaines updates
+  - OPTIONAL : Généralement, cet élément n'est pas présent
 
 Décompressez le Kernelcache :
 ```bash
@@ -128,7 +128,7 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
 #### Désactiver les symboles du kernel
 
@@ -264,7 +264,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️  KDP n’expose qu’une interface **en lecture seule**. Pour l’instrumentation dynamique, vous devrez patcher le binaire sur le disque, utiliser le **kernel function hooking** (par ex. `mach_override`) ou migrer le driver vers un **hypervisor** pour bénéficier d’un accès complet en lecture/écriture.
 
-## Références
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Sécurité de DriverKit pour macOS - Guide de sécurité des plateformes Apple](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Analyse de CVE-2024-44243, un contournement de System Integrity Protection de macOS via les extensions du kernel - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
