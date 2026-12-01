@@ -73,7 +73,7 @@ Hives rejestru Windows to jeden z najszybszych sposobów, by przejść od pytani
 - Nie każdy Shellbag dowodzi, że dostęp do folderu zakończył się powodzeniem, dlatego potwierdź ustalenia za pomocą plików LNK, Jump Lists, znaczników czasu lub mapowań woluminów.
 - Użyj **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** lub **SBECmd**, aby je przeanalizować.
 
-### Informacje o USB
+### <span class="translation-source-anchor" id="usb-information"></span>Informacje o USB
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: podstawowy wykaz urządzeń pamięci masowej USB (producent, produkt, wersja, numer seryjny/instancja urządzenia).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: szerszy wykaz urządzeń USB, także tych, które nie służą do przechowywania danych.
