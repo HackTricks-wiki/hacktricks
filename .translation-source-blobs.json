@@ -77,6 +77,7 @@
     "src/network-services-pentesting/9200-pentesting-elasticsearch.md": "2b8070783331cac9b2d73bfe05d96054b9195587",
     "src/network-services-pentesting/pentesting-irc.md": "752f809746b36fa0b0541e870272c7e776a2b766",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
+    "src/network-services-pentesting/pentesting-smtp/README.md": "505633a4ceafed97360a3de0e40416fe91d93169",
     "src/network-services-pentesting/pentesting-web/code-review-tools.md": "19b30a1781af17bcb64383c2d6ed3e3b1ed34960",
     "src/network-services-pentesting/pentesting-web/iis-internet-information-services.md": "8e087c3a9a6dfafc22ae079af68f7772027747b4",
     "src/network-services-pentesting/pentesting-web/microsoft-sharepoint.md": "41790a8ef4be22a2ec501efa330880e883a13f93",
