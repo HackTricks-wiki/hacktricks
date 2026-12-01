@@ -78,6 +78,7 @@
     "src/mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md": "812a382434aac63867a909d910a4c5f773333e39",
     "src/mobile-pentesting/ios-pentesting/ios-serialisation-and-encoding.md": "037eb011c560588437887fdeca1a621ad50f1a76",
     "src/mobile-pentesting/ios-pentesting/ios-testing-environment.md": "3b014ca58ea830c3c8b769f2eafb09c48537afc4",
+    "src/network-services-pentesting/2404-pentesting-iec-60870-5-104.md": "fd941b1987cdc4f28fa962a88834a85f5185e50e",
     "src/network-services-pentesting/8086-pentesting-influxdb.md": "5427e5038923ed85b52a50ed6282a5cae3670929",
     "src/network-services-pentesting/9200-pentesting-elasticsearch.md": "2b8070783331cac9b2d73bfe05d96054b9195587",
     "src/network-services-pentesting/pentesting-irc.md": "752f809746b36fa0b0541e870272c7e776a2b766",
