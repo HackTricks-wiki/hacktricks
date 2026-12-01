@@ -4,7 +4,7 @@
 
 ## Uvod
 
-iButton je opšti naziv za elektronski identifikacioni ključ smešten u **metalno kućište oblika novčića**. Naziva se i Dallas Touch Memory ili kontaktna memorija. Iako ga često pogrešno nazivaju „magnetnim“ ključem, u njemu nema **ničeg magnetnog**. Unutra je zapravo skriven potpuno funkcionalan **mikročip** koji radi po digitalnom protokolu.<sup>[[1]](#references)</sup>
+iButton je opšti naziv za elektronski identifikacioni ključ smešten u **metalno kućište oblika novčića**. Naziva se i **Dallas Touch** Memory ili kontaktna memorija. Iako ga često pogrešno nazivaju „magnetnim“ ključem, u njemu nema **ničeg magnetnog**. Unutra je zapravo skriven potpuno funkcionalan **mikročip** koji radi po digitalnom protokolu.<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
