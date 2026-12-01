@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## AppleMobileFileIntegrity.kext và amfid
+## <span class="translation-source-anchor" id="applemobilefileintegritykext-and-amfid"></span>AppleMobileFileIntegrity.kext và amfid
 
 AMFI tập trung vào việc thực thi tính toàn vẹn của code chạy trên hệ thống, cung cấp logic phía sau quá trình xác minh chữ ký code của XNU. Nó cũng có thể kiểm tra entitlements và xử lý các tác vụ nhạy cảm khác như cho phép debugging hoặc lấy task ports.
 
@@ -37,7 +37,7 @@ AMFI sử dụng các chính sách **MACF** và đăng ký các hook ngay khi kh
 - **`proc_check_mprotect`**: Từ chối nếu `mprotect` được gọi với flag `VM_PROT_TRUSTED`, cho biết vùng memory phải được xử lý như thể có chữ ký code hợp lệ.
 - **`vnode_check_exec`**: Được gọi khi các executable files được tải vào memory và đặt `cs_hard | cs_kill`, khiến process bị kill nếu bất kỳ page nào trở nên không hợp lệ<sup>[[2]](#references)</sup>
 - **`vnode_check_getextattr`**: macOS: Kiểm tra `com.apple.root.installed` và `isVnodeQuarantined()`
-- **`vnode_check_setextattr`**: Như get + entitlement `com.apple.private.allow-bless` và `internal-installer-equivalent`
+- **`vnode_check_setextattr`**: Như get + entitlement com.apple.private.allow-bless và internal-installer-equivalent
 - **`vnode_check_signature`**: Code gọi XNU để kiểm tra chữ ký code bằng entitlements, trust cache và `amfid`<sup>[[3]](#references)</sup>
 - **`proc_check_run_cs_invalid`**: Chặn các lệnh gọi `ptrace()` (`PT_ATTACH` và `PT_TRACE_ME`). Hàm kiểm tra các entitlements `get-task-allow`, `run-invalid-allow` và `run-unsigned-code`; nếu không có entitlement nào, hàm sẽ kiểm tra xem debugging có được phép hay không.
 - **`proc_check_map_anon`**: Nếu mmap được gọi với flag **`MAP_JIT`**, AMFI sẽ kiểm tra entitlement `dynamic-codesigning`.
@@ -78,7 +78,7 @@ Có thể quan sát thời điểm `amfid` được yêu cầu kiểm tra một 
 
 Sau khi nhận được message qua special port, **MIG** sẽ được dùng để gửi từng function đến function mà nó gọi. Các function chính đã được reverse và giải thích trong cuốn sách.
 
-### Chính sách DYLD và library validation
+### <span class="translation-source-anchor" id="dyld-policy-and-library-validation"></span>Chính sách DYLD và library validation
 
 Các phiên bản `dyld` gần đây gọi `amfi_check_dyld_policy_self()` rất sớm từ `configureProcessRestrictions()` để hỏi AMFI xem process có được phép sử dụng các biến đường dẫn `DYLD_*`, interposing, fallback paths, embedded variables hoặc bỏ qua lỗi chèn thư viện hay không. Vì vậy, khi phân loại một injection surface, chỉ kiểm tra Mach-O load commands là chưa đủ: bạn cũng cần kiểm tra entitlements và runtime flags mà AMFI sẽ chuyển thành chính sách `dyld`.
 
