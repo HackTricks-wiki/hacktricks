@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-侧信道攻击通过观察物理或微架构层面的“leakage”来恢复机密信息。这些“leakage”与内部状态*相关*，但并非设备逻辑接口的一部分。例子包括测量智能卡的瞬时电流，以及通过网络利用 CPU 电源管理效应。
+侧信道攻击通过观察物理或微架构层面的“leakage”来恢复机密信息。这些“leakage”与内部状态*相关*，但*并非*设备逻辑接口的一部分。例子包括测量智能卡的瞬时电流，以及通过网络利用 CPU 电源管理效应。
 
 对于可访问 ARM 调试硬件的目标，[通过 SWO 进行 CoreSight ETM 跟踪](arm-coresight-instruction-tracing.md)可以在采集功耗或 EM 数据时提供执行路径参考；它是调试跟踪，而不是泄漏通道。<sup>[[17]](#references)</sup>
 

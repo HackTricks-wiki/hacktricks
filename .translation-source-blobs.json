@@ -38,6 +38,7 @@
     "src/generic-methodologies-and-resources/phishing-methodology/detecting-phising.md": "34901bbabf94238fe2bf8963e5a42b571d698021",
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
     "src/hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md": "bd9dcc433a729e31a68070792dee9ac3e724dd81",
+    "src/hardware-physical-access/hardware-hacking/side_channel_analysis.md": "8ad6e072f6237d42cbff73c9064cb31d9cb8f36a",
     "src/hardware-physical-access/radio-hacking/ibutton.md": "06300b9d41ea324d0c63b0a3ab7a3e1b83221dfd",
     "src/linux-hardening/containers-namespaces/container-security/authorization-plugins.md": "87563ffa2606ef9d3137f716f3eef901fcf9efb1",
     "src/linux-hardening/containers-namespaces/container-security/image-security-and-secrets.md": "a2089c458e308ed50f67424267d8390f521febeb",
