@@ -60,7 +60,7 @@ Capabilities, yalnızca işlemleri **host tarafından yönetilen bir kaynağa** 
 - Host'u yeniden başlatmak için initial PID namespace ile birlikte **`CAP_SYS_BOOT`** veya kernel'i değiştirmek için kullanılabilir ve izin verilen bir kexec yolu.
 - Node ağ durumunu doğrudan kontrol etmek için host network namespace içindeki **`CAP_NET_ADMIN`**. **`CAP_NET_RAW`** protokole özgü bir escape'e katkıda bulunabilir, ancak tek başına raw socket'ler node üzerinde shell sağlamaz.
 
-`CAP_SYS_CHROOT`, bilerek tek başına bir escape capability'si olarak listelenmemiştir. Mount namespace `setns()` işlemi için gerekebilir ve zaten erişilebilir bir host ağacını kullanmayı kolaylaştırabilir; ancak tek başına `chroot()` bu ağacı açığa çıkarmaz veya yeni filesystem izinleri vermez. Benzer şekilde, **`CAP_BPF`** ve **`CAP_PERFMON`** güçlü telemetry ve kernel saldırı yüzeyini açığa çıkarır; ancak ayrı bir kernel açığı olmadığında, bu capabilities'in olağan işlemleri genel amaçlı container escape'leri sağlamaz.
+`CAP_SYS_CHROOT`, bilerek tek başına bir escape capability'si olarak listelenmemiştir. Mount namespace `setns()` işlemi için gerekebilir ve zaten erişilebilir bir host ağacını kullanmayı kolaylaştırabilir; ancak tek başına `chroot()` bu ağacı açığa çıkarmaz veya yeni filesystem izinleri vermez. Benzer şekilde, `CAP_BPF` ve `CAP_PERFMON` güçlü telemetry ve kernel saldırı yüzeyini açığa çıkarır; ancak ayrı bir kernel açığı olmadığında, bu capabilities'in olağan işlemleri genel amaçlı container escape'leri sağlamaz.
 
 ## Runtime Kullanımı
 
@@ -415,7 +415,7 @@ Ham capability bilgilerini topladıktan sonraki adım, bunları yorumlamaktır. 
 
 ## Runtime Varsayılanları
 
-| Runtime / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
+| Çalışma zamanı / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
 | --- | --- | --- | --- |
 | Docker Engine | Varsayılan olarak azaltılmış capability kümesi | Docker, varsayılan bir capability izin listesi tutar ve geri kalanları düşürür | `--cap-add=<cap>`, `--cap-drop=<cap>`, `--cap-add=ALL`, `--privileged` |
 | Podman | Varsayılan olarak azaltılmış capability kümesi | Podman container'ları varsayılan olarak ayrıcalıksızdır ve azaltılmış bir capability modeli kullanır | `--cap-add=<cap>`, `--cap-drop=<cap>`, `--privileged` |
