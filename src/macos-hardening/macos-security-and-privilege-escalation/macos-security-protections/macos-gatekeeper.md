@@ -222,7 +222,7 @@ Quando si **scarica** un'applicazione o un file, alcune **applicazioni** macOS, 
 
 **La presenza di un quarantine flag segnala la funzionalità di sicurezza Gatekeeper di macOS quando un utente tenta di eseguire il file**.
 
-Se il **quarantine flag è assente** (come nel caso dei file scaricati tramite alcuni client BitTorrent), i **controlli** di Gatekeeper **potrebbero non essere eseguiti**. Pertanto, gli utenti dovrebbero prestare attenzione quando aprono file scaricati da fonti meno sicure o sconosciute.
+Se il **quarantine flag è assente** (come nel caso dei file scaricati tramite alcuni client BitTorrent), i **controlli di Gatekeeper potrebbero non essere eseguiti**. Pertanto, gli utenti dovrebbero prestare attenzione quando aprono file scaricati da fonti meno sicure o sconosciute.
 
 > [!NOTE] > **Verificare** la **validità** delle firme del codice è un processo che richiede molte **risorse** e include la generazione di **hash** crittografici del codice e di tutte le risorse incluse nel pacchetto. Inoltre, per verificare la validità del certificato è necessario eseguire un **controllo online** sui server Apple per verificare se è stato revocato dopo l'emissione. Per questi motivi, eseguire ogni volta un controllo completo della firma del codice e della notarizzazione **non è pratico**.
 >
@@ -364,7 +364,7 @@ Le API `qtn_file_*` gestiscono le policy di quarantine dei file; le API `qtn_pro
 
 #### **Quarantine.kext**
 
-Questa estensione del kernel è disponibile solo tramite la **kernel cache del sistema**; tuttavia, è possibile scaricare il **Kernel Debug Kit da** [**https://developer.apple.com/**](https://developer.apple.com/), che contiene una versione dell’estensione con simboli.
+Questa estensione del kernel è disponibile solo tramite la **kernel cache del sistema**; tuttavia, _è possibile_ scaricare il **Kernel Debug Kit da** [**https://developer.apple.com/**](https://developer.apple.com/), che contiene una versione dell’estensione con simboli.
 
 Questa Kext usa MACF per intercettare diverse chiamate e rilevare tutti gli eventi del ciclo di vita dei file: creazione, apertura, rinomina, creazione di hard link... persino `setxattr`, per impedirgli di impostare l’attributo esteso `com.apple.quarantine`.
 
