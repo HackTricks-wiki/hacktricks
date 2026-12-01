@@ -217,7 +217,7 @@ Ghidra će automatski ponovo napisati sve:
 
 <figure><img src="../../images/image (1166).png" alt="" width="563"><figcaption></figcaption></figure>
 
-## Reference
+## <span class="translation-source-anchor" id="references"></span>Reference
 
 - [1] [libdispatch — `src/queue.c` (implementacija queue/thread-pool-a)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/queue.c)
 - [2] [libdispatch — `src/source.c` (dispatch sources)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/source.c)
