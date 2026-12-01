@@ -19,25 +19,25 @@
 हालांकि, compiler level पर blocks मौजूद नहीं होते; वे `os_object`s होते हैं। इनमें से प्रत्येक object दो structures से बना होता है:
 
 - **block literal**:
-- यह **`isa`** field से शुरू होता है, जो block की class की ओर point करता है:
-- `NSConcreteGlobalBlock` (`__DATA.__const` से blocks)
-- `NSConcreteMallocBlock` (heap में blocks)
-- `NSConcreateStackBlock` (stack में blocks)
-- इसमें **`flags`** होते हैं (जो block descriptor में मौजूद fields को indicate करते हैं) और कुछ reserved bytes
-- call करने के लिए function pointer
-- block descriptor का pointer
-- Block की imported variables (यदि कोई हों)
+  - यह **`isa`** field से शुरू होता है, जो block की class की ओर point करता है:
+    - `NSConcreteGlobalBlock` (`__DATA.__const` से blocks)
+    - `NSConcreteMallocBlock` (heap में blocks)
+    - `NSConcreateStackBlock` (stack में blocks)
+  - इसमें **`flags`** होते हैं (जो block descriptor में मौजूद fields को indicate करते हैं) और कुछ reserved bytes
+  - call करने के लिए function pointer
+  - block descriptor का pointer
+  - Block की imported variables (यदि कोई हों)
 - **block descriptor**: इसका size मौजूद data पर निर्भर करता है (जैसा कि पिछले flags में indicate किया गया है)
-- इसमें कुछ reserved bytes होते हैं
-- इसका size
-- इसमें आमतौर पर Objective-C style signature का pointer होता है, ताकि यह पता चल सके कि params के लिए कितनी space आवश्यक है (flag `BLOCK_HAS_SIGNATURE`)
-- यदि variables reference की गई हैं, तो इस block में copy helper (शुरुआत में value copy करने के लिए) और dispose helper (इसे free करने के लिए) के pointers भी होंगे।
+  - इसमें कुछ reserved bytes होते हैं
+  - इसका size
+  - इसमें आमतौर पर Objective-C style signature का pointer होता है, ताकि यह पता चल सके कि params के लिए कितनी space आवश्यक है (flag `BLOCK_HAS_SIGNATURE`)
+  - यदि ब्लॉक में वेरिएबल का संदर्भ है, तो उसमें कॉपी और रिलीज़ करने वाले सहायक फ़ंक्शन के पॉइंटर भी हो सकते हैं। ब्लॉक की कॉपी बनाते समय पहला फ़ंक्शन उन कैप्चर किए गए मानों को स्थानांतरित करता है जिनकी जीवन अवधि रिटेन्शन या किसी अन्य तरीके से संभाली जाती है। कॉपी नष्ट होने पर दूसरा फ़ंक्शन उस स्थिति को रिलीज़ करता है।
 
 ### Queues
 
 एक dispatch queue एक named object है, जो execution के लिए blocks का FIFO ordering प्रदान करता है।<sup>[[3]](#references)</sup>
 
-Blocks को execute करने के लिए queues में set किया जाता है, और ये 2 modes support करते हैं: `DISPATCH_QUEUE_SERIAL` और `DISPATCH_QUEUE_CONCURRENT`। स्वाभाविक रूप से **serial** queue में **race condition** की problems **नहीं होंगी**, क्योंकि previous block के finish होने तक कोई block execute नहीं होगा। लेकिन **दूसरे प्रकार की queue में यह समस्या हो सकती है**।
+Blocks को execute करने के लिए queues में set किया जाता है, और ये 2 modes support करते हैं: `DISPATCH_QUEUE_SERIAL` और `DISPATCH_QUEUE_CONCURRENT`। स्वाभाविक रूप से **serial** queue में **race condition की समस्या नहीं होगी**, क्योंकि previous block के finish होने तक कोई block execute नहीं होगा। लेकिन **दूसरे प्रकार की queue में यह समस्या हो सकती है**।
 
 Default queues:
 
@@ -65,7 +65,7 @@ Default queues:
 
 ### Dispatch objects
 
-libdispatch द्वारा उपयोग किए जाने वाले कई objects हैं और queues तथा blocks उनमें से केवल 2 हैं। इन objects को `dispatch_object_create` के साथ create करना संभव है:<sup>[[1]](#references)[[2]](#references)</sup>
+libdispatch कई प्रकार के ऑब्जेक्ट का उपयोग करता है, जिनमें क्यू और ब्लॉक शामिल हैं। पुराने रिवर्स इंजीनियरिंग नोट्स में `dispatch_object_create` नाम का सामान्य निर्माण मार्ग मिल सकता है। यह नाम डीकंपाइलर के आउटपुट या पुराने नोट्स को समझने में उपयोगी है। मौजूदा libdispatch हेडर में इस नाम का कोई सार्वजनिक सामान्य कंस्ट्रक्टर उपलब्ध नहीं है। कोड हर ऑब्जेक्ट को उसके प्रकार की API से बनाता है, जैसे `dispatch_queue_create`, `dispatch_group_create`, `dispatch_semaphore_create` या `dispatch_source_create`। Dispatch sources का विवरण सार्वजनिक API में है और उनका इम्प्लीमेंटेशन libdispatch के सोर्स कोड में है।<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`: Data blocks
@@ -90,46 +90,49 @@ Objective-C में block को parallel रूप से execute करन�
 इन functions को ये parameters अपेक्षित होते हैं: [**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 यह **Block का struct** है:
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
 और यह **`dispatch_async`** के साथ **parallelism** का उपयोग करने का एक उदाहरण है:
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
 **`libswiftDispatch`** एक library है जो Grand Central Dispatch (GCD) framework के लिए **Swift bindings** प्रदान करती है, जिसे मूल रूप से C में लिखा गया है।\
@@ -139,38 +142,41 @@ return 0;
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **कोड उदाहरण**:
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 निम्नलिखित Frida script का उपयोग कई `dispatch` functions में **hook करने** और queue name, backtrace तथा block को extract करने के लिए किया जा सकता है: [**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js)।
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 वर्तमान में Ghidra न तो ObjectiveC **`dispatch_block_t`** structure को समझता है, न ही **`swift_dispatch_block`** structure को।
