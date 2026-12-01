@@ -20,8 +20,8 @@ Ya da [**lsdtrip**](https://newosxbook.com/tools/lsdtrip.html) aracını kullana
 
 Operatör açısından genellikle **iki yararlı görünüm** olduğunu unutmayın:
 
-- LaunchServices / `lsd` tarafından yönetilen kayıt veritabanı (`.csstore` dosyalarıyla desteklenir).
-- `LSHandlers` dizisi içindeki `~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist` dosyasında saklanan kullanıcı başına geçerli varsayılanlar.
+- LaunchServices / `lsd` tarafından yönetilen **kayıt veritabanı** (`.csstore` dosyalarıyla desteklenir).
+- `LSHandlers` dizisi içindeki `~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist` dosyasında saklanan **kullanıcı başına geçerli varsayılanlar**.
 
 Bu ayrım önemlidir: Bir uygulama, bir türü veya scheme’i işleyebilecek şekilde **kayıtlı** olabilir; ancak **geçerli varsayılan** yine de başka bir bundle ID olabilir.
 
