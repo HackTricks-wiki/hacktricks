@@ -55,7 +55,7 @@ go-jtagenum -pins "$PINS" -command scan_idcode -delay-tck 50
 go-jtagenum -pins "$PINS" -command scan_bypass -delay-tck 50
 ```
 
-Para esa placa, BYPASS confirmó `TCK=10`, `TMS=14`, `TDI=9` y `TDO=15`; los pines adicionales eran solo posibles candidatos a nTRST. Si un candidato devuelve solo ceros o un patrón incoherente, comprueba el contacto, la alimentación del objetivo, las resistencias pull-up y los retardos del reloj/reset antes de asignarle una señal.<sup>[[4]](#references)[[5]](#references)</sup> La herramienta también acepta `-known-pins` con `test_bypass` para volver a probar una asignación recuperada.<sup>[[5]](#references)</sup>
+Para esa placa, BYPASS confirmó `TCK=10`, `TMS=14`, `TDI=9` y `TDO=15`; los pines adicionales eran solo **posibles** candidatos a nTRST. Si un candidato devuelve solo ceros o un patrón incoherente, comprueba el contacto, la alimentación del objetivo, las resistencias pull-up y los retardos del reloj/reset antes de asignarle una señal.<sup>[[4]](#references)[[5]](#references)</sup> La herramienta también acepta `-known-pins` con `test_bypass` para volver a probar una asignación recuperada.<sup>[[5]](#references)</sup>
 
 ## Caracterizar un TAP sin documentar con UrJTAG
 
