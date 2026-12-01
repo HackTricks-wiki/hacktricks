@@ -1064,7 +1064,7 @@
     "src/windows-hardening/active-directory-methodology/dsrm-credentials.md": "d1cc499fcc7979c52d0ea891f4dd1fad8dcf7c46",
     "src/windows-hardening/active-directory-methodology/external-forest-domain-one-way-outbound.md": "dd6bc41efb381042a1fb69637876894113a0003b",
     "src/windows-hardening/active-directory-methodology/external-forest-domain-oneway-inbound.md": "1b7ddee9cbdf9dc27860a57bcfded81570af56c2",
-    "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "e5292c065016cea6fe5f0829b9e89bd24aa9b6e6",
+    "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "0cb7284032b39f33c7ac9211543476c4559ff0ff",
     "src/windows-hardening/active-directory-methodology/golden-ticket.md": "2ea5b9b5386bff487f3ba6617e91da0bc438c30d",
     "src/windows-hardening/active-directory-methodology/kerberoast.md": "3cd1809ad7e9607023457fd79fd32753c8de2ada",
     "src/windows-hardening/active-directory-methodology/kerberos-authentication.md": "9c2adca501d9b5ef4a3daf426b43b758ca27c209",
