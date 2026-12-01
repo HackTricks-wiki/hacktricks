@@ -1,12 +1,12 @@
-# Giới thiệu về x64
+# <span class="translation-source-anchor" id="introduction-to-x64"></span>Giới thiệu về x64
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## **Giới thiệu về x64**
+## <span class="translation-source-anchor" id="introduction-to-x64-1"></span>**Giới thiệu về x64**
 
 x64, còn được gọi là x86-64 hoặc AMD64, là phần mở rộng 64-bit của kiến trúc tập lệnh x86. Kiến trúc này vẫn phổ biến trong máy tính để bàn và máy chủ, đồng thời được dùng trên các máy Mac chạy bộ xử lý Intel; máy Mac dùng Apple silicon sử dụng arm64. Các tài liệu hướng dẫn kiến trúc của Intel định nghĩa các thanh ghi, tập lệnh và chế độ hoạt động được tóm tắt dưới đây. <sup>[[1]](#references)</sup>
 
-### **Thanh ghi**
+### <span class="translation-source-anchor" id="registers"></span>**Thanh ghi**
 
 x64 mở rộng kiến trúc x86, có **16 thanh ghi đa dụng** với tên `rax`, `rbx`, `rcx`, `rdx`, `rbp`, `rsp`, `rsi`, `rdi` và từ `r8` đến `r15`. Mỗi thanh ghi có thể lưu giá trị **64-bit** (8 byte). Các thanh ghi này cũng có thanh ghi con 32-bit, 16-bit và 8-bit để tương thích và phục vụ các tác vụ cụ thể.
 
@@ -19,7 +19,7 @@ x64 mở rộng kiến trúc x86, có **16 thanh ghi đa dụng** với tên `ra
 7. **`rsi`** và **`rdi`** - Được dùng làm chỉ mục **nguồn** và **đích** trong các thao tác chuỗi/bộ nhớ.
 8. **`r8`** đến **`r15`** - Các thanh ghi đa dụng bổ sung được giới thiệu trong x64.
 
-### **Quy ước gọi hàm**
+### <span class="translation-source-anchor" id="calling-convention"></span>**Quy ước gọi hàm**
 
 Quy ước gọi hàm x64 khác nhau tùy hệ điều hành. Ví dụ:
 
@@ -28,11 +28,11 @@ Quy ước gọi hàm x64 khác nhau tùy hệ điều hành. Ví dụ:
 
 Nếu hàm có hơn sáu đầu vào, **các đầu vào còn lại sẽ được truyền qua ngăn xếp**. **RSP**, con trỏ ngăn xếp, phải được **căn chỉnh theo 16 byte**, nghĩa là địa chỉ mà nó trỏ tới phải chia hết cho 16 trước khi thực hiện bất kỳ lệnh gọi nào. Điều này có nghĩa là thông thường chúng ta cần đảm bảo RSP được căn chỉnh đúng trong shellcode trước khi gọi hàm. Tuy nhiên, trên thực tế, các system call thường vẫn hoạt động ngay cả khi không đáp ứng yêu cầu này.
 
-### Quy ước gọi hàm trong Swift
+### <span class="translation-source-anchor" id="calling-convention-in-swift"></span>Quy ước gọi hàm trong Swift
 
 Swift có **quy ước gọi hàm** riêng, có thể xem tại [**https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64**](https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64)
 
-### **Các lệnh phổ biến**
+### <span class="translation-source-anchor" id="common-instructions"></span>**Các lệnh phổ biến**
 
 Tập lệnh x64 rất phong phú, duy trì khả năng tương thích với các lệnh x86 trước đó và bổ sung các lệnh mới.
 
@@ -53,13 +53,13 @@ Tập lệnh x64 rất phong phú, duy trì khả năng tương thích với cá
 - **`syscall`**: Dùng cho **system call** trên một số hệ thống x64 (như các hệ thống Unix hiện đại).
 - **`sysenter`**: Lệnh **system call** được tối ưu hóa trên một số nền tảng.
 
-### **Phần mở đầu hàm**
+### <span class="translation-source-anchor" id="function-prologue"></span>**Phần mở đầu hàm**
 
 1. **Đẩy con trỏ cơ sở cũ lên ngăn xếp**: `push rbp` (lưu con trỏ cơ sở của hàm gọi)
 2. **Chuyển con trỏ ngăn xếp hiện tại sang con trỏ cơ sở**: `mov rbp, rsp` (thiết lập con trỏ cơ sở mới cho hàm hiện tại)
 3. **Cấp phát không gian trên ngăn xếp cho các biến cục bộ**: `sub rsp, <size>` (trong đó `<size>` là số byte cần thiết)
 
-### **Phần kết thúc hàm**
+### <span class="translation-source-anchor" id="function-epilogue"></span>**Phần kết thúc hàm**
 
 1. **Chuyển con trỏ cơ sở hiện tại sang con trỏ ngăn xếp**: `mov rsp, rbp` (giải phóng các biến cục bộ)
 2. **Lấy con trỏ cơ sở cũ khỏi ngăn xếp**: `pop rbp` (khôi phục con trỏ cơ sở của hàm gọi)
@@ -101,7 +101,7 @@ Sau đó, bạn có thể tìm số syscall của từng syscall [**tại URL n�
 
 Vì vậy, để gọi syscall `open` (**5**) từ **Unix/BSD class**, bạn cần cộng thêm `0x2000000`.
 
-Do đó, số syscall để gọi `open` sẽ là `0x2000005`.
+Do đó, số hiệu của lời gọi hệ thống đó là `0x2000005`.
 
 ### Shellcodes
 
@@ -223,7 +223,7 @@ _main:
 {{#endtab}}
 {{#endtabs}}
 
-#### Đọc bằng cat
+#### <span class="translation-source-anchor" id="read-with-cat"></span>Đọc bằng cat
 
 Mục tiêu là thực thi `execve("/bin/cat", ["/bin/cat", "/etc/passwd"], NULL)`, vì vậy đối số thứ hai (x1) là một mảng tham số (trong bộ nhớ, tức là một ngăn xếp chứa các địa chỉ).
 
@@ -258,7 +258,7 @@ cat_path:      db "/bin/cat", 0
 passwd_path:   db "/etc/passwd", 0
 ```
 
-#### Gọi lệnh bằng sh
+#### <span class="translation-source-anchor" id="invoke-command-with-sh"></span>Gọi lệnh bằng sh
 
 ```armasm
 bits 64
