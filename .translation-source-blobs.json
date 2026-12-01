@@ -64,6 +64,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-basic-objective-c.md": "80d11e2c3649f6fc7fd039eff93d65155539d67e",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md": "b8d43cb2a91f1670e28319b465da75f5f4e9c05f",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-file-extension-apps.md": "6df8373837b84394c4bbcba70e59948ec598a184",
+    "src/macos-hardening/macos-security-and-privilege-escalation/macos-gcd-grand-central-dispatch.md": "88b9fbfa21d1379323008608a87019a687d716e0",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-authorizations-db-and-authd.md": "b3cdee00e6f0ef2a231e2a286c313903d0d48531",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md": "811124490610a040199fadabf31a843387e32d8a",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-launch-environment-constraints.md": "8a553ba4a5556c06388b8ef1d8f80de33d3fc167",
