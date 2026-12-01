@@ -82,6 +82,7 @@
     "src/mobile-pentesting/ios-pentesting/ios-serialisation-and-encoding.md": "037eb011c560588437887fdeca1a621ad50f1a76",
     "src/mobile-pentesting/ios-pentesting/ios-testing-environment.md": "3b014ca58ea830c3c8b769f2eafb09c48537afc4",
     "src/network-services-pentesting/1883-pentesting-mqtt-mosquitto.md": "4482e0da1d7c1f3f35446801f846c58e301383d0",
+    "src/network-services-pentesting/2404-pentesting-iec-60870-5-104.md": "fd941b1987cdc4f28fa962a88834a85f5185e50e",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
     "src/network-services-pentesting/pentesting-rpcbind.md": "c27af9715098860817848777f5c341c57b3f583b",
     "src/network-services-pentesting/pentesting-web/iis-internet-information-services.md": "8e087c3a9a6dfafc22ae079af68f7772027747b4",
