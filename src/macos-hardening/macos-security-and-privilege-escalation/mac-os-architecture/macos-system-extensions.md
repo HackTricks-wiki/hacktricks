@@ -30,7 +30,7 @@ Endpoint Security는 Apple이 macOS에서 제공하는 framework로, system secu
 
 이 framework는 process executions, file system events, network 및 kernel events와 같은 **system activity를 monitor하고 control하기 위한 API collection**을 제공합니다.
 
-이 framework의 핵심은 **`/System/Library/Extensions/EndpointSecurity.kext`**에 위치한 Kernel Extension(KEXT)으로서 kernel에 구현되어 있습니다.<sup>[[2]](#references)</sup> 이 KEXT는 다음과 같은 주요 components로 구성됩니다.
+이 framework의 핵심은 **`/System/Library/Extensions/EndpointSecurity.kext`** 에 위치한 Kernel Extension(KEXT)으로서 kernel에 구현되어 있습니다.<sup>[[2]](#references)</sup> 이 KEXT는 다음과 같은 주요 components로 구성됩니다.
 
 - **EndpointSecurityDriver**: Kernel Extension의 "entry point" 역할을 합니다. OS와 Endpoint Security framework 간 상호작용의 주요 지점입니다.
 - **EndpointSecurityEventManager**: kernel hooks 구현을 담당하는 component입니다. Kernel hooks를 통해 framework는 system calls를 intercept하여 system events를 monitor할 수 있습니다.
@@ -53,11 +53,11 @@ Endpoint Security framework와의 **user-space communication**은 IOUserClient c
 - **EndpointSecurityDriverClient**: `com.apple.private.endpoint-security.manager` entitlement가 필요하며, 이 entitlement는 system process인 `endpointsecurityd`만 보유합니다.
 - **EndpointSecurityExternalClient**: `com.apple.developer.endpoint-security.client` entitlement가 필요합니다. 일반적으로 Endpoint Security framework와 상호작용해야 하는 third-party security software가 사용합니다.<sup>[[1]](#references)</sup>
 
-Endpoint Security Extensions의 **`libEndpointSecurity.dylib`**는 system extensions가 kernel과 통신하는 데 사용하는 C library입니다. 이 library는 I/O Kit(`IOKit`)를 사용하여 Endpoint Security KEXT와 통신합니다.<sup>[[2]](#references)</sup>
+Endpoint Security Extensions의 **`libEndpointSecurity.dylib`** 는 system extensions가 kernel과 통신하는 데 사용하는 C library입니다. 이 library는 I/O Kit(`IOKit`)를 사용하여 Endpoint Security KEXT와 통신합니다.<sup>[[2]](#references)</sup>
 
-**`endpointsecurityd`**는 endpoint security system extensions를 관리하고 launch하는 데 관여하는 핵심 system daemon이며, 특히 early boot process에서 중요한 역할을 합니다. `Info.plist` file에서 **`NSEndpointSecurityEarlyBoot`**로 표시된 **system extensions만** 이러한 early boot 처리를 받습니다.<sup>[[2]](#references)</sup>
+**`endpointsecurityd`** 는 endpoint security system extensions를 관리하고 launch하는 데 관여하는 핵심 system daemon이며, 특히 early boot process에서 중요한 역할을 합니다. `Info.plist` file에서 **`NSEndpointSecurityEarlyBoot`** 로 표시된 **system extensions만** 이러한 early boot 처리를 받습니다.<sup>[[2]](#references)</sup>
 
-또 다른 system daemon인 **`sysextd`**는 **system extensions를 validate**하고 적절한 system locations로 이동합니다. 그런 다음 관련 daemon에 extension을 load하도록 요청합니다. **`SystemExtensions.framework`**는 system extensions의 activation과 deactivation을 담당합니다.<sup>[[2]](#references)</sup>
+또 다른 system daemon인 **`sysextd`** 는 **system extensions를 validate**하고 적절한 system locations로 이동합니다. 그런 다음 관련 daemon에 extension을 load하도록 요청합니다. **`SystemExtensions.framework`** 는 system extensions의 activation과 deactivation을 담당합니다.<sup>[[2]](#references)</sup>
 
 ## Bypassing ESF
 
@@ -71,7 +71,7 @@ tccutil reset All
 ```
 **더 많은 정보**와 이 bypass 및 관련 bypass에 대해서는 [#OBTS v5.0: "The Achilles Heel of EndpointSecurity" - Fitzl Csaba](https://www.youtube.com/watch?v=lQO7tvNCoTI)<sup>[[3]](#references)</sup> 강연을 확인하세요.
 
-결국 새로운 permission **`kTCCServiceEndpointSecurityClient`**을 **`tccd`**가 관리하는 security app에 부여하여 이 문제가 해결되었습니다. 따라서 `tccutil`이 해당 permission을 clear하지 못하고, security app이 실행될 수 있게 되었습니다.<sup>[[3]](#references)</sup>
+결국 새로운 permission **`kTCCServiceEndpointSecurityClient`** 을 **`tccd`** 가 관리하는 security app에 부여하여 이 문제가 해결되었습니다. 따라서 `tccutil`이 해당 permission을 clear하지 못하고, security app이 실행될 수 있게 되었습니다.<sup>[[3]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
