@@ -117,7 +117,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 1b93eb4ef7a190898f2cde86d0a1e7a5bd9bc34d
+  SHARED_TRANSLATOR_REF: 702ef21517d3633f9c59f968c370e8272c753e82
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -164,7 +164,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 regex==2026.11.25
+          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 mdit-py-plugins==0.6.1 regex==2026.11.25
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           workdir=$(mktemp -d)
           for script in translator translation_backlog translation_quality compare_and_fix_refs \
@@ -199,7 +199,7 @@ jobs:
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 regex==2026.11.25
+          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 mdit-py-plugins==0.6.1 regex==2026.11.25
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           workdir=$(mktemp -d)
           for script in translation_backlog translation_quality audit_translation_editions; do
@@ -386,7 +386,7 @@ jobs:
           cp scripts/render_localized_error.py scripts/translation_matrix.py /tmp/
           cp scripts/seo_postprocess.py /tmp/seo_postprocess.py
           git checkout --detach "$SOURCE_REF"
-          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 regex==2026.11.25
+          python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 mdit-py-plugins==0.6.1 regex==2026.11.25
           cp .github/build_compact_search_index.py /tmp/build_compact_search_index.py
           cp theme/ht_searcher.js /tmp/ht_searcher.js
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
