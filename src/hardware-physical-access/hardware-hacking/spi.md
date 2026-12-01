@@ -49,7 +49,7 @@ binwalk -e <filename>
 
 ![CH341A EEPROM Programlayıcı ve Okuyucu - Bus Pirate + flashrom: Bus Pirate + flashrom](<../../images/image (910).png>)
 
-Bazı veri sayfalarında hedef pinler `DI` ve `DO` olarak etiketlenir: geleneksel tek veri hatlı bir flash bağlantısında denetleyicinin **MOSI/COPI** pini **DI**'ye, denetleyicinin **MISO/CIPO** pini ise **DO**'ya bağlanır. Çift/quad I/O bileşenleri diğer modlarda aynı pinleri farklı amaçlarla kullanabildiğinden hedefin veri sayfasını doğrulayın.
+Bazı veri sayfalarında hedef pinler `DI` ve `DO` olarak etiketlenir: geleneksel tek veri hatlı bir flash bağlantısında denetleyicinin **MOSI/COPI pini DI'ye**, denetleyicinin **MISO/CIPO pini ise DO'ya bağlanır**. Çift/quad I/O bileşenleri diğer modlarda aynı pinleri farklı amaçlarla kullanabildiğinden hedefin veri sayfasını doğrulayın.
 
 ![CH341A EEPROM Programlayıcı ve Okuyucu - Bus Pirate + flashrom: Pirate Bus'ın PINOUT'u SPI'ye bağlanmak için MOSI ve MISO pinlerini gösterse bile bazı SPI'lar...](<../../images/image (360).png>)
 
