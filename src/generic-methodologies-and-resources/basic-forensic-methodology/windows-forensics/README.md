@@ -508,7 +508,7 @@ Security Event ID 1102 hurekodi kwamba kumbukumbu ya ukaguzi ya Security ilifutw
 - [5] [Zana za uchunguzi wa kidijitali za Eric Zimmerman](https://ericzimmerman.github.io/#!index.md)
 - [6] [Zone.Identifier na Alternate Data Streams](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/6e3f7352-d11c-4d76-8c39-2516a9df36e8)
 - [7] [Rifiuti2](https://github.com/abelcheung/rifiuti2)
-- [8] [Huduma ya Volume Shadow Copy](https://learn.microsoft.com/en-us/windows/server/storage/file-server/volume-shadow-copy-service)
+- [8] [Huduma ya Volume Shadow Copy](https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service)
 - [9] [ShadowCopyView](https://www.nirsoft.net/utils/shadow_copy_view.html)
 - [10] [Operesheni za kuhifadhi nakala na kurejesha Registry kupitia VSS](https://learn.microsoft.com/en-us/windows/win32/vss/registry-backup-and-restore-operations-under-vss)
 - [11] [Registry keys za kuhifadhi nakala na kurejesha](https://learn.microsoft.com/en-us/windows/win32/backup/registry-keys-for-backup-and-restore)
