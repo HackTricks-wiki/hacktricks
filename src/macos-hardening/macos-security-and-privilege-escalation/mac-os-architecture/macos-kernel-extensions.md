@@ -36,11 +36,11 @@ User-land drivers, написані за допомогою DriverKit/System Ext
 У Catalina це працювало так: цікаво зазначити, що процес **verification** відбувається в **userland**. Однак лише applications із grant **`com.apple.private.security.kext-management`** можуть **запитувати ядро на завантаження extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. **`kextutil`** cli **запускає** процес **verification** для завантаження extension
-- Він взаємодіє з **`kextd`**, надсилаючи дані через **Mach service**.
+   - Він взаємодіє з **`kextd`**, надсилаючи дані через **Mach service**.
 2. **`kextd`** перевіряє кілька речей, зокрема **signature**
-- Він взаємодіє з **`syspolicyd`**, щоб **перевірити**, чи можна **завантажити** extension.
+   - Він взаємодіє з **`syspolicyd`**, щоб **перевірити**, чи можна **завантажити** extension.
 3. **`syspolicyd`** показує **prompt** **користувачу**, якщо extension раніше не завантажувалася.
-- **`syspolicyd`** повідомляє результат **`kextd`**
+   - **`syspolicyd`** повідомляє результат **`kextd`**
 4. **`kextd`** нарешті може **повідомити ядру про необхідність завантажити** extension
 
 Якщо **`kextd`** недоступний, **`kextutil`** може виконати ті самі перевірки.
@@ -84,7 +84,7 @@ kmutil libraries -p /Library/Extensions/FancyUSB.kext --undef-symbols
 Основні переваги kernelcache — це **швидкість завантаження**, а також те, що всі модулі попередньо пов’язані (немає затримки під час завантаження). Після попереднього компонування всіх модулів KXLD можна видалити з пам’яті, тому **XNU не може завантажувати нові KEXTs.**
 
 > [!TIP]
-> Інструмент [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) розшифровує контейнери AEA (Apple Encrypted Archive / AEA asset) — зашифрований формат контейнерів, який Apple використовує для OTA-ресурсів і деяких компонентів IPSW — і може створити базовий `.dmg`/архів ресурсу, який потім можна розпакувати за допомогою наданих інструментів aastuff.
+> Інструмент [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) розшифровує контейнери AEA (Apple Encrypted Archive / AEA asset) — зашифрований формат контейнерів, який Apple використовує для OTA-ресурсів і деяких компонентів IPSW — і може створити базовий .dmg/архів ресурсу, який потім можна розпакувати за допомогою наданих інструментів aastuff.
 
 
 ### Локальний Kerlnelcache
@@ -103,15 +103,15 @@ kmutil libraries -p /Library/Extensions/FancyUSB.kext --undef-symbols
 Зазвичай він складається з таких компонентів:
 
 - **Payload (IM4P)**:
-- Часто стиснений (LZFSE4, LZSS, …)
-- Опційно зашифрований
+  - Часто стиснений (LZFSE4, LZSS, …)
+  - Опційно зашифрований
 - **Manifest (IM4M)**:
-- Містить підпис
-- Додатковий словник Key/Value
+  - Містить підпис
+  - Додатковий словник Key/Value
 - **Restore Info (IM4R)**:
-- Також відомий як APNonce
-- Запобігає повторному застосуванню деяких оновлень
-- OPTIONAL: Зазвичай цього немає
+  - Також відомий як APNonce
+  - Запобігає повторному застосуванню деяких оновлень
+  - OPTIONAL: Зазвичай цього немає
 
 Розпакування Kernelcache:
 ```bash
@@ -128,7 +128,7 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
 #### Disarm symbols для kernel
 
@@ -182,7 +182,7 @@ ipsw img4 im4p extract out/Firmware/kernelcache*.im4p -o kcache.raw
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -190,7 +190,7 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -264,7 +264,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️  KDP надає лише **read-only** інтерфейс. Для dynamic instrumentation потрібно внести patch до бінарного файла на диску, використати **kernel function hooking** (наприклад, `mach_override`) або перенести драйвер до **hypervisor** для повного read/write.
 
-## Посилання
+## <span class="translation-source-anchor" id="references"></span>Посилання
 
 - [1] [Безпека DriverKit для macOS - Посібник з безпеки платформ Apple](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Аналіз CVE-2024-44243 — обходу System Integrity Protection у macOS через kernel extensions - Блог Microsoft Security](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
