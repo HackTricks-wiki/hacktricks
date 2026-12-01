@@ -169,7 +169,7 @@ Mô hình bảo mật cho các import “an toàn” (những nhận định đ�
 - Không import hoặc lấy tham chiếu đến các Python object khác từ pickle VM
 - Không kích hoạt bất kỳ deserializer thứ cấp nào (ví dụ: marshal, pickle lồng nhau), kể cả gián tiếp
 
-Bật các biện pháp bảo vệ của Fickling càng sớm càng tốt khi khởi động process, để mọi lệnh tải pickle do framework thực hiện (`torch.load`, `joblib.load`, v.v.) đều được kiểm tra:<sup>[[9]](#references)</sup>
+Bật các biện pháp bảo vệ của Fickling càng sớm càng tốt khi khởi động process, để mọi lệnh tải pickle do framework thực hiện (torch.load, joblib.load, v.v.) đều được kiểm tra:<sup>[[9]](#references)</sup>
 
 ```python
 import fickling
