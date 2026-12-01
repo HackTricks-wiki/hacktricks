@@ -105,6 +105,10 @@ on:
         description: "Repair the requested chapters locally without calling the translation model"
         type: boolean
         default: false
+      anchors_from_branch:
+        description: "Use the bookmarks committed to the language branch for a reviewed chapter release"
+        type: boolean
+        default: false
       publish_reviewed:
         description: "Publish reviewed chapters or navigation already committed to the language branch"
         type: boolean
@@ -139,6 +143,11 @@ jobs:
         if: ${{ inputs.retry_only && ((inputs.files == '' && inputs.reviewed_editions == '') || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.license_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '' || inputs.navigation_only) }}
         run: |
           echo "Chapter-only retries require chapter paths and cannot be combined with other run modes." >&2
+          exit 1
+      - name: Check reviewed bookmark mode
+        if: ${{ inputs.anchors_from_branch && (!inputs.retry_only || !inputs.publish_reviewed) }}
+        run: |
+          echo "Using only committed bookmarks requires chapter-only reviewed publishing." >&2
           exit 1
       - name: Check reviewed edition selection
         if: ${{ inputs.reviewed_editions != '' && (!inputs.retry_only || !inputs.publish_reviewed || inputs.files != '' || inputs.only_language != '') }}
@@ -387,6 +396,7 @@ jobs:
       INPUT_FILES: ${{ matrix.files || inputs.files }}
       RETRY_ONLY: ${{ inputs.retry_only }}
       PUBLISH_REVIEWED: ${{ inputs.publish_reviewed }}
+      ANCHORS_FROM_BRANCH: ${{ inputs.anchors_from_branch }}
       REPAIR_MARKUP_ONLY: ${{ inputs.repair_markup_only }}
       SOURCE_REF: ${{ needs.select-languages.outputs.source_ref }}
       LANGUAGE: ${{ matrix.language }}
@@ -578,8 +588,10 @@ jobs:
         run: |
           git checkout "$BRANCH"
           if [[ "$RETRY_ONLY" == true ]]; then
-            python /tmp/translation_backlog.py restore-anchors --language "$BRANCH" --source-ref "$SOURCE_REF" \
-              --extra-env INPUT_FILES --only-requested --reference-footers
+            if [[ "$ANCHORS_FROM_BRANCH" != true ]]; then
+              python /tmp/translation_backlog.py restore-anchors --language "$BRANCH" --source-ref "$SOURCE_REF" \
+                --extra-env INPUT_FILES --only-requested --reference-footers
+            fi
             landing_requested=$(PYTHONPATH=/tmp python -c 'import os; from translation_backlog import retry_paths; print("src/README.md" in retry_paths(os.environ["INPUT_FILES"]))')
             if [[ "$landing_requested" == True ]]; then
               python /tmp/translation_backlog.py localize-installation --language "$BRANCH"
