@@ -46,7 +46,7 @@ on:
         type: boolean
         default: false
       audit_only:
-        description: "Audit every published language branch and save a report without deploying"
+        description: "Audit the selected languages or all languages if no selection is provided"
         type: boolean
         default: false
       error_pages_only:
@@ -90,7 +90,7 @@ on:
         required: false
         type: string
       only_language:
-        description: "Optional language branch code to resume only that language"
+        description: "Optional comma-separated language branch codes to limit the run"
         required: false
         default: ''
       reviewed_editions:
@@ -125,7 +125,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 99dae276d014110a368bcb826d3099530c2fbfe5
+  SHARED_TRANSLATOR_REF: 07436651f131870fd929f7496e970bd7117f2ccb
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -193,7 +193,7 @@ jobs:
           node --test scripts/test_navigation_l10n.js scripts/test_search.js
 
   review-language-editions:
-    name: Audit every translation edition
+    name: Audit published translation editions
     needs: validate
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.audit_only && !inputs.validate_only }}
     runs-on: ubuntu-latest
@@ -208,6 +208,8 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Compare published Git revisions
+        env:
+          AUDIT_LANGUAGES: ${{ inputs.only_language }}
         shell: bash
         run: |
           set -euo pipefail
@@ -220,7 +222,8 @@ jobs:
           done
           cp scripts/translation_matrix.py "$workdir/"
           python "$workdir/audit_translation_editions.py" \
-            --initial-source-ref "$INITIAL_SOURCE_REF" --output "$RUNNER_TEMP/translation-audit.json"
+            --initial-source-ref "$INITIAL_SOURCE_REF" --only "$AUDIT_LANGUAGES" \
+            --output "$RUNNER_TEMP/translation-audit.json"
       - uses: actions/upload-artifact@v7
         with:
           name: translation-audit
