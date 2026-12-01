@@ -52,9 +52,9 @@ SeIncreaseWorkingSetPrivilege Increase a process working set       Disabled
 SeTimeZonePrivilege           Change the time zone                 Disabled
 ```
 
-or using _Process Explorer_ від Sysinternals (виберіть процес і відкрийте вкладку "Security"):
+або скористайтеся _Process Explorer_ від Sysinternals (виберіть процес і відкрийте вкладку "Security"):
 
-![Access Tokens - Access Tokens: or using Process Explorer from Sysinternals (select process and access"Security" tab)](<../../images/image (772).png>)
+![Вкладка Security вибраного процесу в Sysinternals Process Explorer](<../../images/image (772).png>)
 
 ### Локальний адміністратор
 
