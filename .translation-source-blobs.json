@@ -40,6 +40,7 @@
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
     "src/hardware-physical-access/hardware-hacking/i2c.md": "8e98f4d91034385681ed73e1578fb77960390d3e",
+    "src/hardware-physical-access/hardware-hacking/jtag.md": "f7468255d3c44e293a2f4a853ddf2de44ffebf99",
     "src/hardware-physical-access/radio-hacking/ibutton.md": "06300b9d41ea324d0c63b0a3ab7a3e1b83221dfd",
     "src/linux-hardening/containers-namespaces/container-security/assessment-and-hardening.md": "1a29e58c24038ea69a73ccce8df1db41351cdece",
     "src/linux-hardening/containers-namespaces/container-security/image-security-and-secrets.md": "a2089c458e308ed50f67424267d8390f521febeb",
