@@ -73,7 +73,7 @@ Les ruches du registre Windows sont l’un des moyens les plus rapides de passer
 - Tous les Shellbags ne prouvent pas qu’un dossier a été ouvert avec succès : recoupez-les avec les LNK, les Jump Lists, les horodatages ou les mappages de volumes.
 - Utilisez **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** ou **SBECmd** pour les analyser.
 
-### Informations sur les périphériques USB
+### <span class="translation-source-anchor" id="usb-information"></span>Informations sur les périphériques USB
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR` : inventaire principal des périphériques de stockage de masse USB (fabricant, produit, révision, numéro de série/instance du périphérique).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB` : inventaire plus large des périphériques USB, y compris ceux qui ne sont pas des périphériques de stockage.
