@@ -1,10 +1,10 @@
-# AI στην Κυβερνοασφάλεια
+# <span class="translation-source-anchor" id="ai-in-cybersecurity"></span>ΤΝ στην Κυβερνοασφάλεια
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Κύριοι αλγόριθμοι Machine Learning
+## <span class="translation-source-anchor" id="main-machine-learning-algorithms"></span>Κύριοι Αλγόριθμοι Μηχανικής Μάθησης
 
-Το καλύτερο σημείο για να ξεκινήσετε να μαθαίνετε για το AI είναι να κατανοήσετε πώς λειτουργούν οι κύριοι αλγόριθμοι machine learning. Αυτό θα σας βοηθήσει να κατανοήσετε πώς λειτουργεί το AI, πώς να το χρησιμοποιείτε και πώς να του επιτίθεστε:
+Το καλύτερο σημείο για να ξεκινήσετε να μαθαίνετε για την ΤΝ είναι να κατανοήσετε πώς λειτουργούν οι κύριοι αλγόριθμοι μηχανικής μάθησης. Αυτό θα σας βοηθήσει να κατανοήσετε πώς λειτουργεί η ΤΝ, πώς να τη χρησιμοποιείτε και πώς να της επιτίθεστε:
 
 
 {{#ref}}
@@ -26,134 +26,136 @@
 ./AI-Deep-Learning.md
 {{#endref}}
 
-### Προετοιμασία και αξιολόγηση δεδομένων μοντέλων
+### <span class="translation-source-anchor" id="model-data-preparation-and-evaluation"></span>Προετοιμασία και αξιολόγηση δεδομένων μοντέλων
 
-Για διαχωρισμούς συνόλων δεδομένων, κλασικές μετρικές και επιθέσεις στην πλευρά των απαντήσεων σε αξιολόγηση βασισμένη σε LLM, δείτε την [προετοιμασία και αξιολόγηση δεδομένων μοντέλων](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
+Για διαχωρισμούς συνόλων δεδομένων, κλασικές μετρικές και επιθέσεις στην πλευρά των απαντήσεων κατά της αξιολόγησης με βάση LLM, ανατρέξτε στην [προετοιμασία και αξιολόγηση δεδομένων μοντέλων](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
 
-### Αρχιτεκτονική LLM
+### <span class="translation-source-anchor" id="llms-architecture"></span>Αρχιτεκτονική LLM
 
-Στην ακόλουθη σελίδα θα βρείτε τα βασικά στοιχεία κάθε συστατικού για την κατασκευή ενός βασικού LLM με χρήση transformers:
+Στην ακόλουθη σελίδα θα βρείτε τα βασικά στοιχεία κάθε συστατικού για τη δημιουργία ενός βασικού LLM με χρήση transformers:
 
 
 {{#ref}}
 AI-llm-architecture/README.md
 {{#endref}}
 
-## Εργαλεία και πλατφόρμες μοντέλων
+## <span class="translation-source-anchor" id="model-tools-and-platforms"></span>Εργαλεία και πλατφόρμες μοντέλων
 
-Για την εκτέλεση, το fine-tuning, τη διάθεση ή τη δοκιμή μοντέλων, χρησιμοποιήστε τον [οδηγό εργαλείων και πλατφορμών μοντέλων AI](AI-Model-Tools-and-Platforms.md).
+Για την εκτέλεση, τη λεπτομερή προσαρμογή, την παροχή ή τη δοκιμή μοντέλων, χρησιμοποιήστε τον [οδηγό εργαλείων και πλατφορμών μοντέλων AI](AI-Model-Tools-and-Platforms.md).
 
-## Ασφάλεια AI
+## <span class="translation-source-anchor" id="ai-security"></span>Ασφάλεια AI
 
-### Όρια εμπιστοσύνης LLM Gateway
+### <span class="translation-source-anchor" id="llm-gateway-trust-boundaries"></span>Όρια εμπιστοσύνης των LLM Gateway
 
-Για την ασφάλεια gateway, δείτε:
+Για την ασφάλεια των gateway, ανατρέξτε στο:
 
 {{#ref}}
 AI-LLM-Gateway-Security.md
 {{#endref}}
 
-### Μεθοδολογία ασφάλειας AI Agent
+### <span class="translation-source-anchor" id="ai-agent-security-methodology"></span>Μεθοδολογία ασφάλειας AI Agent
 
 {{#ref}}
 AI-Agent-Security-Methodology.md
 {{#endref}}
 
-### Πλαίσια κινδύνων AI
+### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>Πλαίσια κινδύνων AI
 
-Δύο χρήσιμα πλαίσια για την αρχική αξιολόγηση κινδύνων συστημάτων AI είναι το OWASP Machine Learning Security Top 10 και το Secure AI Framework (SAIF) της Google. Είναι συμπληρωματικά και δεν αποτελούν εξαντλητικό κατάλογο πλαισίων κινδύνων AI.<sup>[[1]](#references)[[2]](#references)</sup>
+Δύο χρήσιμα αρχικά πλαίσια για την αξιολόγηση των κινδύνων συστημάτων AI είναι το OWASP Machine Learning Security Top 10 και το Secure AI Framework (SAIF) της Google. Αποτελούν συμπληρωματικά πλαίσια και όχι έναν εξαντλητικό κατάλογο πλαισίων κινδύνων AI.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
 {{#ref}}
 AI-Risk-Frameworks.md
 {{#endref}}
 
-### Επιθέσεις adversarial με καθοδήγηση από mechanistic interpretability
+### <span class="translation-source-anchor" id="mechanistic-interpretability-guided-adversarial-attacks"></span>Επιθέσεις αντιπαραθετικής παραπλάνησης με καθοδήγηση από τη μηχανιστική ερμηνευσιμότητα
 
 {{#ref}}
 AI-Mechanistic-Interpretability-Adversarial-Attacks.md
 {{#endref}}
 
-### Όρια εμπιστοσύνης ενσωματωμένων browser στο AI
+### <span class="translation-source-anchor" id="embedded-browser-trust-boundaries"></span>Όρια εμπιστοσύνης ενσωματωμένου browser
 
-Για γέφυρες browser σε desktop assistants, πλαστογράφηση διευθύνσεων καρτελών και αναγνώσεις τοπικών αρχείων από worker context, δείτε τα [όρια εμπιστοσύνης ενσωματωμένων browser σε AI assistants](AI-Embedded-Browser-Trust-Boundaries.md).
+Για γέφυρες browser desktop assistant, πλαστογράφηση διεύθυνσης καρτέλας και αναγνώσεις τοπικών αρχείων από context worker, ανατρέξτε στα [όρια εμπιστοσύνης ενσωματωμένου browser των AI assistant](AI-Embedded-Browser-Trust-Boundaries.md).
 
-### Ασφάλεια AI Prompts
+### <span class="translation-source-anchor" id="ai-prompts-security"></span>Ασφάλεια prompts AI
 
-Τα LLM έχουν οδηγήσει σε εκρηκτική αύξηση της χρήσης του AI τα τελευταία χρόνια, αλλά δεν είναι τέλεια και μπορούν να εξαπατηθούν με adversarial prompts. Είναι πολύ σημαντικό να κατανοήσετε αυτό το θέμα, ώστε να χρησιμοποιείτε το AI με ασφάλεια και να του επιτίθεστε:
+Τα LLM έχουν εκτοξεύσει τη χρήση της ΤΝ τα τελευταία χρόνια, αλλά δεν είναι τέλεια και μπορούν να εξαπατηθούν από αντιπαραθετικά prompts. Αυτό είναι ένα πολύ σημαντικό θέμα για να κατανοήσετε πώς να χρησιμοποιείτε την ΤΝ με ασφάλεια και πώς να της επιτίθεστε:
 
 
 {{#ref}}
 AI-Prompts.md
 {{#endref}}
 
-### RCE σε μοντέλα AI
+### <span class="translation-source-anchor" id="ai-models-rce"></span>RCE μοντέλων AI
 
-Είναι πολύ συνηθισμένο οι προγραμματιστές και οι εταιρείες να εκτελούν μοντέλα που έχουν κατεβάσει από το Internet. Ωστόσο, η απλή φόρτωση ενός μοντέλου μπορεί να αρκεί για την εκτέλεση αυθαίρετου κώδικα στο σύστημα. Είναι πολύ σημαντικό να κατανοήσετε αυτό το θέμα, ώστε να χρησιμοποιείτε το AI με ασφάλεια και να του επιτίθεστε:
+Είναι πολύ συνηθισμένο οι προγραμματιστές και οι εταιρείες να εκτελούν μοντέλα που έχουν ληφθεί από το Διαδίκτυο. Ωστόσο, η απλή φόρτωση ενός μοντέλου μπορεί να αρκεί για την εκτέλεση αυθαίρετου κώδικα στο σύστημα. Αυτό είναι ένα πολύ σημαντικό θέμα για να κατανοήσετε πώς να χρησιμοποιείτε την ΤΝ με ασφάλεια και πώς να της επιτίθεστε:
 
 
 {{#ref}}
 AI-Models-RCE.md
 {{#endref}}
 
-Για κινδύνους φόρτωσης μοντέλων Keras `.keras`/HDF5, επίπεδα Lambda και ανάλυση gadget μετά από διορθώσεις, δείτε την [αποσειριοποίηση μοντέλων Keras και αναζήτηση gadget](keras-model-deserialization-rce-and-gadget-hunting.md).
+Για τους κινδύνους φόρτωσης μοντέλων Keras `.keras`/HDF5, τα επίπεδα Lambda και την ανάλυση gadget μετά τη διόρθωση, ανατρέξτε στην [αποσειριοποίηση μοντέλων Keras και αναζήτηση gadget](keras-model-deserialization-rce-and-gadget-hunting.md).
 
-### Παράκαμψη KYC με τη βοήθεια AI
+### <span class="translation-source-anchor" id="ai-assisted-kyc-bypass"></span>Παράκαμψη KYC με τη βοήθεια AI
 
-Το generative video μπορεί να συνδυαστεί με έγχυση virtual camera και χειρισμό του camera API για την παράκαμψη ανεπαρκώς προστατευμένων διαδικασιών KYC, επαλήθευσης ηλικίας και βιομετρικού ελέγχου ζωντανής παρουσίας:
+Τα βίντεο που δημιουργούνται μπορούν να συνδυαστούν με έγχυση εικονικής κάμερας και χειρισμό API κάμερας για την παράκαμψη ανεπαρκών διαδικασιών KYC, επαλήθευσης ηλικίας και βιομετρικού ελέγχου ζωντάνιας:
 
 
 {{#ref}}
 KYC-Bypass-Using-AI.md
 {{#endref}}
 
-### Model Context Protocol του AI
+### <span class="translation-source-anchor" id="ai-model-context-protocol"></span>Πρωτόκολλο Model Context Protocol της AI
 
-Το MCP (Model Context Protocol) είναι ένα ανοιχτό πρωτόκολλο για τη σύνδεση εφαρμογών AI με εργαλεία και πηγές δεδομένων. Επειδή οι MCP servers μπορούν να εκθέτουν δεδομένα και ενέργειες, οι αξιολογήσεις πρέπει να περιλαμβάνουν έλεγχο εξουσιοδότησης, συναίνεσης, επικύρωσης εισόδων εργαλείων και ορίων εμπιστοσύνης.<sup>[[3]](#references)</sup>
+Το MCP (Model Context Protocol) είναι ένα ανοιχτό πρωτόκολλο για τη σύνδεση εφαρμογών AI με εργαλεία και πηγές δεδομένων. Επειδή οι διακομιστές MCP μπορούν να εκθέτουν δεδομένα και ενέργειες, οι αξιολογήσεις πρέπει να περιλαμβάνουν έλεγχο εξουσιοδότησης, συναίνεσης, επικύρωσης εισόδων εργαλείων και ορίων εμπιστοσύνης.<sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 AI-MCP-Servers.md
 {{#endref}}
 
-### Πρωτόκολλο AI Agent-to-Agent (A2A)
+Για τη χρήση ενός client MCP για την εξέταση υποκλαπείσας κίνησης ιστού, ανατρέξτε στο [Burp MCP: εξέταση κίνησης με τη βοήθεια LLM](../pentesting-web/burp-mcp.md)· η δοκιμή του ίδιου του διακομιστή MCP καλύπτεται στο κεφάλαιο ασφάλειας MCP.
 
-Το A2A επιτρέπει σε agents να εντοπίζουν ο ένας τον άλλον μέσω μιας agent card και να ανταλλάσσουν εργασίες μέσω HTTP. Ελέγξτε τις agent cards, την εξουσιοδότηση εργασιών, τα webhooks ειδοποιήσεων push και τις extended cards:
+### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>Πρωτόκολλο AI Agent-to-Agent (A2A)
+
+Το A2A επιτρέπει στους agents να ανακαλύπτουν ο ένας τον άλλον μέσω μιας agent card και να ανταλλάσσουν εργασίες μέσω HTTP. Δοκιμάστε τις agent cards, την εξουσιοδότηση εργασιών, τα webhook ειδοποιήσεων push και τις εκτεταμένες cards:
 
 {{#ref}}
 AI-A2A-Protocol.md
 {{#endref}}
 
-### Εκτεθειμένες self-hosted υπηρεσίες AI
+### <span class="translation-source-anchor" id="exposed-self-hosted-ai-services"></span>Εκτεθειμένες, αυτοφιλοξενούμενες υπηρεσίες AI
 
-Αποτυπώστε και ελέγξτε εκτεθειμένους model runners, agent builders, ML demo UIs, compute clusters και vector databases που λειτουργούν χωρίς έλεγχο ταυτότητας:
+Αποτυπώστε τα χαρακτηριστικά και δοκιμάστε εκτεθειμένους model runners, εργαλεία δημιουργίας agent, UI για επιδείξεις ML, συστάδες υπολογιστικών πόρων και διανυσματικές βάσεις δεδομένων που λειτουργούν χωρίς έλεγχο ταυτότητας:
 
 {{#ref}}
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
-### Fuzzing με τη βοήθεια AI και αυτοματοποιημένος εντοπισμός ευπαθειών
+### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>Fuzzing με τη βοήθεια AI και αυτοματοποιημένος εντοπισμός ευπαθειών
 
 
 {{#ref}}
 AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md
 {{#endref}}
 
-### Έλεγχος κώδικα και επικύρωση ευπαθειών με τη βοήθεια AI
+### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>Εξέταση πηγαίου κώδικα και επικύρωση ευπαθειών με τη βοήθεια AI
 
-Για έλεγχο source/sink, taskflows σημείων εισόδου σε mobile, ελέγχους μοτίβων kernel και επικύρωση βάσει τεκμηρίων:
+Για εξέταση source/sink, ροές εργασιών σημείων εισόδου για κινητές συσκευές, ελέγχους μοτίβων πυρήνα και επικύρωση που βασίζεται σε τεκμήρια:
 
 {{#ref}}
 AI-Assisted-Source-Review-and-Vulnerability-Validation.md
 {{#endref}}
 
-### Reverse Engineering με τη βοήθεια AI
+### <span class="translation-source-anchor" id="ai-assisted-reverse-engineering"></span>Αντίστροφη μηχανική με τη βοήθεια AI
 
-[Μερική ανύψωση κώδικα, ανίχνευση invariant MBA, αποκωδικοποίηση δεσμευμένη σε περιβάλλον και επικύρωση αυτοματοποιημένων extractors](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
+[Μερική ανύψωση, εντοπισμός αμετάβλητων MBA, αποκωδικοποίηση δεσμευμένη σε περιβάλλον και επικύρωση αυτοματοποιημένων εξαγωγέων](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
 
-### Bots AI Pentester για black-box δοκιμές Web
+### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>Bots pentesting ιστού black-box με AI
 
-Οι agents με LLM μπορούν να αυτοματοποιήσουν μακρόχρονες ροές εργασιών black-box web pentesting, όταν υποστηρίζονται από observability, orchestration, διαχείριση authenticated sessions και adversarial validation:
+Οι agents που βασίζονται σε LLM μπορούν να αυτοματοποιήσουν μακρόχρονες ροές εργασιών pentesting ιστού black-box, όταν υποστηρίζονται από παρατηρησιμότητα, ενορχήστρωση, διαχείριση πιστοποιημένων συνεδριών και αντιπαραθετική επικύρωση:
 
 
 {{#ref}}
@@ -164,7 +166,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [OWASP Top 10 για την ασφάλεια Machine Learning](https://owasp.org/www-project-machine-learning-security-top-10/)
-- [2] [Google — Πλαίσιο Secure AI (SAIF)](https://saif.google/)
+- [1] [OWASP Top 10 Ασφάλειας Μηχανικής Μάθησης](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [2] [Google — Πλαίσιο Ασφαλούς AI (SAIF)](https://saif.google/)
 - [3] [Model Context Protocol — Εισαγωγή](https://modelcontextprotocol.io/docs/getting-started/intro)
 {{#include ../banners/hacktricks-training.md}}

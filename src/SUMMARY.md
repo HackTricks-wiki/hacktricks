@@ -768,6 +768,7 @@
 - [Εξαγωγή ευαίσθητων πληροφοριών από ιστοσελίδα](pentesting-web/sensitive-information-exfiltration.md)
 - [Διαρροή κεφαλίδας Referer και πολιτικής Referrer](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: Δοκιμές Intruder και συνεδριών](pentesting-web/burp-suite.md)
+  - [Burp MCP: Επιθεώρηση κίνησης με τη βοήθεια LLM](pentesting-web/burp-mcp.md)
 - [Τεχνικές ανάκλασης - Συλλογή PoC και πολυγλωσσικών τεχνικών](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Κατάλογος ευπαθειών ιστού](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [Παράκαμψη 2FA/MFA/OTP](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [Μεθοδολογία ασφάλειας πρακτόρων ΤΝ](AI/AI-Agent-Security-Methodology.md)
   - [Βαθιά μάθηση ΤΝ (Μεθοδολογία ασφάλειας ΤΝ) / Βαθιά μάθηση ΤΝ / Μεθοδολογία ασφάλειας ΤΝ](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Κατευθυνόμενες από τη μηχανιστική ερμηνευσιμότητα αντιπαραθετικές επιθέσεις](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: Επιθεώρηση κίνησης με τη βοήθεια LLM](AI/AI-Burp-MCP.md)
   - [Ασφάλεια AI MCP](AI/AI-MCP-Servers.md)
   - [Ασφάλεια πρωτοκόλλου A2A](AI/AI-A2A-Protocol.md)
   - [Προετοιμασία δεδομένων μοντέλων ΤΝ](AI/AI-Model-Data-Preparation-and-Evaluation.md)
