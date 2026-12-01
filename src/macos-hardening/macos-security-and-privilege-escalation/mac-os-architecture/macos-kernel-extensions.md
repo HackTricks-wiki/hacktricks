@@ -36,11 +36,11 @@
 Στο Catalina η διαδικασία ήταν η εξής: Είναι ενδιαφέρον να σημειωθεί ότι η διαδικασία **verification** πραγματοποιείται σε **userland**. Ωστόσο, μόνο applications με το grant **`com.apple.private.security.kext-management`** μπορούν να **ζητήσουν από τον kernel να φορτώσει ένα extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. Το **`kextutil`** cli **ξεκινά** τη διαδικασία **verification** για τη φόρτωση ενός extension
-- Θα επικοινωνήσει με το **`kextd`** στέλνοντας δεδομένα μέσω μιας **Mach service**.
+   - Θα επικοινωνήσει με το **`kextd`** στέλνοντας δεδομένα μέσω μιας **Mach service**.
 2. Το **`kextd`** θα ελέγξει διάφορα στοιχεία, όπως το **signature**
-- Θα επικοινωνήσει με το **`syspolicyd`** για να **ελέγξει** αν το extension μπορεί να **φορτωθεί**.
+   - Θα επικοινωνήσει με το **`syspolicyd`** για να **ελέγξει** αν το extension μπορεί να **φορτωθεί**.
 3. Το **`syspolicyd`** θα **ζητήσει επιβεβαίωση από τον** **χρήστη** αν το extension δεν έχει φορτωθεί προηγουμένως.
-- Το **`syspolicyd`** θα αναφέρει το αποτέλεσμα στο **`kextd`**
+   - Το **`syspolicyd`** θα αναφέρει το αποτέλεσμα στο **`kextd`**
 4. Το **`kextd`** θα μπορεί τελικά να **ζητήσει από τον kernel να φορτώσει** το extension
 
 Αν το **`kextd`** δεν είναι διαθέσιμο, το **`kextutil`** μπορεί να εκτελέσει τους ίδιους ελέγχους.
@@ -84,7 +84,7 @@ kmutil libraries -p /Library/Extensions/FancyUSB.kext --undef-symbols
 Τα κύρια οφέλη του kernelcache είναι η **ταχύτητα loading** και το γεγονός ότι όλα τα modules είναι prelinked (χωρίς impediment κατά το load time). Επίσης, αφού όλα τα modules έχουν γίνει prelinked, το KXLD μπορεί να αφαιρεθεί από τη μνήμη, επομένως το **XNU δεν μπορεί να φορτώσει νέα KEXTs.**
 
 > [!TIP]
-> Το tool [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) κάνει decrypt τα AEA (Apple Encrypted Archive / AEA asset) containers της Apple — το encrypted container format που χρησιμοποιεί η Apple για OTA assets και ορισμένα IPSW pieces — και μπορεί να παράγει το underlying `.dmg`/asset archive, το οποίο μπορείτε στη συνέχεια να κάνετε extract με τα παρεχόμενα aastuff tools.
+> Το tool [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) κάνει decrypt τα AEA (Apple Encrypted Archive / AEA asset) containers της Apple — το encrypted container format που χρησιμοποιεί η Apple για OTA assets και ορισμένα IPSW pieces — και μπορεί να παράγει το underlying .dmg/asset archive, το οποίο μπορείτε στη συνέχεια να κάνετε extract με τα παρεχόμενα aastuff tools.
 
 
 ### Local Kerlnelcache
@@ -103,15 +103,15 @@ kmutil libraries -p /Library/Extensions/FancyUSB.kext --undef-symbols
 Συνήθως αποτελείται από τα ακόλουθα components:
 
 - **Payload (IM4P)**:
-- Συχνά compressed (LZFSE4, LZSS, …)
-- Προαιρετικά encrypted
+  - Συχνά compressed (LZFSE4, LZSS, …)
+  - Προαιρετικά encrypted
 - **Manifest (IM4M)**:
-- Περιέχει Signature
-- Additional Key/Value dictionary
+  - Περιέχει Signature
+  - Additional Key/Value dictionary
 - **Restore Info (IM4R)**:
-- Γνωστό και ως APNonce
-- Αποτρέπει το replay ορισμένων updates
-- OPTIONAL: Συνήθως δεν εντοπίζεται
+  - Γνωστό και ως APNonce
+  - Αποτρέπει το replay ορισμένων updates
+  - OPTIONAL: Συνήθως δεν εντοπίζεται
 
 Κάντε decompress το Kernelcache:
 ```bash
@@ -128,9 +128,9 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
-#### Σύμβολα του `Disarm` για τον kernel
+#### Σύμβολα του Disarm για τον kernel
 
 Το **`Disarm`** επιτρέπει τη συμβολοποίηση συναρτήσεων από το kernelcache χρησιμοποιώντας matchers. Αυτοί οι matchers είναι απλοί κανόνες μοτίβων (γραμμές κειμένου) που告诉 στο disarm πώς να αναγνωρίζει και να εκτελεί αυτόματα symbolicate σε συναρτήσεις, ορίσματα και συμβολοσειρές panic/log μέσα σε ένα binary.
 
@@ -264,7 +264,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️ Το KDP εκθέτει μόνο ένα **read-only** interface. Για dynamic instrumentation θα χρειαστεί να κάνετε patch στο binary που βρίσκεται στον δίσκο, να αξιοποιήσετε **kernel function hooking** (π.χ. `mach_override`) ή να μεταφέρετε τον driver σε έναν **hypervisor** για πλήρες read/write.
 
-## Αναφορές
+## <span class="translation-source-anchor" id="references"></span>Αναφορές
 
 - [1] [Ασφάλεια του DriverKit για macOS - Οδηγός Apple Platform Security](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Ανάλυση του CVE-2024-44243, ενός bypass του macOS System Integrity Protection μέσω kernel extensions - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
