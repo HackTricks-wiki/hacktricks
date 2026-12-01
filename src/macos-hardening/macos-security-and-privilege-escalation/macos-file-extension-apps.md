@@ -185,7 +185,7 @@ plutil -p /Applications/Target.app/Contents/Info.plist | \
 - 不常见类型上的 **`LSHandlerRank=Owner`**。
 - 声称处理许多扩展名的宽泛 **`CFBundleDocumentTypes`** 数组。
 - **Helper / wrapper apps**，其唯一值得关注的行为隐藏在文档或 URI handler 后面。
-- 最终会派发给 LaunchServices 的快捷方式类文件（`.webloc`、`.inetloc`、`.fileloc`）。关于 `.fileloc` 类技巧和相关 Gatekeeper 攻击面，请参阅[此页面](macos-security-protections/macos-fs-tricks/README.md)。<sup>[[2]](#references)</sup>
+- 最终会派发给 LaunchServices 的**快捷方式类文件**（`.webloc`、`.inetloc`、`.fileloc`）。关于 `.fileloc` 类技巧和相关 Gatekeeper 攻击面，请参阅[此页面](macos-security-protections/macos-fs-tricks/README.md)。<sup>[[2]](#references)</sup>
 
 ### 转发到下游选项的 URL 参数
 
