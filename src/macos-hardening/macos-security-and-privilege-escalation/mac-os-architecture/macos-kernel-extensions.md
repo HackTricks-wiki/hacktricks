@@ -36,11 +36,11 @@ Obviamente, isso é tão poderoso que **carregar uma kernel extension é complic
 No Catalina, era assim: é interessante observar que o processo de **verification** ocorre em **userland**. No entanto, apenas applications com o grant **`com.apple.private.security.kext-management`** podem **solicitar ao kernel o carregamento de uma extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. **`kextutil`** cli **inicia** o processo de **verification** para carregar uma extension
-- Ele falará com o **`kextd`** enviando dados por meio de um **Mach service**.
+   - Ele falará com o **`kextd`** enviando dados por meio de um **Mach service**.
 2. O **`kextd`** verificará várias coisas, como a **signature**
-- Ele falará com o **`syspolicyd`** para **verificar** se a extension pode ser **carregada**.
+   - Ele falará com o **`syspolicyd`** para **verificar** se a extension pode ser **carregada**.
 3. O **`syspolicyd`** irá **solicitar** uma ação ao **usuário** se a extension não tiver sido carregada anteriormente.
-- O **`syspolicyd`** informará o resultado ao **`kextd`**
+   - O **`syspolicyd`** informará o resultado ao **`kextd`**
 4. O **`kextd`** finalmente poderá **informar ao kernel para carregar** a extension
 
 Se o **`kextd`** não estiver disponível, o **`kextutil`** poderá executar as mesmas verificações.
@@ -98,20 +98,20 @@ Encontre também aqui o [**kernelcache da versão 14 com symbols**](https://x.co
 
 #### IMG4 / BVX2 (LZFSE) compressed
 
-O formato de arquivo IMG4 é um formato de container usado pela Apple em seus dispositivos iOS e macOS para **armazenar e verificar com segurança** componentes de **firmware** (como o **kernelcache**). O formato IMG4 inclui um header e várias tags que encapsulam diferentes partes dos dados, incluindo o payload real (como um kernel ou bootloader), uma assinatura e um conjunto de propriedades de manifesto. O formato oferece suporte à verificação criptográfica, permitindo que o dispositivo confirme a autenticidade e a integridade do componente de firmware antes de executá-lo.
+O formato de arquivo IMG4 é um formato de container usado pela Apple em seus dispositivos iOS e macOS para **armazenar e verificar com segurança** componentes de firmware (como o **kernelcache**). O formato IMG4 inclui um header e várias tags que encapsulam diferentes partes dos dados, incluindo o payload real (como um kernel ou bootloader), uma assinatura e um conjunto de propriedades de manifesto. O formato oferece suporte à verificação criptográfica, permitindo que o dispositivo confirme a autenticidade e a integridade do componente de firmware antes de executá-lo.
 
 Geralmente, ele é composto pelos seguintes componentes:
 
 - **Payload (IM4P)**:
-- Frequentemente comprimido (LZFSE4, LZSS, …)
-- Opcionalmente criptografado
+  - Frequentemente comprimido (LZFSE4, LZSS, …)
+  - Opcionalmente criptografado
 - **Manifest (IM4M)**:
-- Contém a assinatura
-- Dicionário adicional de chave/valor
+  - Contém a assinatura
+  - Dicionário adicional de chave/valor
 - **Restore Info (IM4R)**:
-- Também conhecido como APNonce
-- Impede o replay de algumas atualizações
-- OPTIONAL: Geralmente, isso não é encontrado
+  - Também conhecido como APNonce
+  - Impede o replay de algumas atualizações
+  - OPTIONAL: Geralmente, isso não é encontrado
 
 Descomprima o Kernelcache:
 ```bash
@@ -128,7 +128,7 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
 #### Símbolos do kernel com Disarm
 
@@ -182,7 +182,7 @@ Após extrair o firmware, você obterá um arquivo como: **`kernelcache.release.
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -190,7 +190,7 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -264,7 +264,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️ O KDP expõe apenas uma interface **somente leitura**. Para instrumentação dinâmica, será necessário aplicar um patch no binário em disco, utilizar **kernel function hooking** (por exemplo, `mach_override`) ou migrar o driver para um **hypervisor** para obter acesso completo de leitura/escrita.
 
-## Referências
+## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Segurança do DriverKit para macOS - Guia de Segurança das Plataformas Apple](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Analisando a CVE-2024-44243, um bypass do System Integrity Protection do macOS por meio de extensões do kernel - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
