@@ -222,7 +222,7 @@ Wakati wa **kupakua** programu au faili, **programu** fulani za macOS kama vile 
 
 **Kuwepo kwa alama ya quarantine hujulisha kipengele cha usalama cha macOS, Gatekeeper, mtumiaji anapojaribu kutekeleza faili**.
 
-Ikiwa **alama ya quarantine haipo** (kama ilivyo kwa faili zilizopakuliwa kupitia baadhi ya programu za mteja wa BitTorrent), **ukaguzi wa** Gatekeeper huenda **usifanyike**. Kwa hivyo, watumiaji wanapaswa kuwa waangalifu wanapofungua faili zilizopakuliwa kutoka kwenye vyanzo visivyo salama au visivyojulikana.
+Ikiwa **alama ya quarantine haipo** (kama ilivyo kwa faili zilizopakuliwa kupitia baadhi ya programu za mteja wa BitTorrent), **ukaguzi wa Gatekeeper huenda usifanyike**. Kwa hivyo, watumiaji wanapaswa kuwa waangalifu wanapofungua faili zilizopakuliwa kutoka kwenye vyanzo visivyo salama au visivyojulikana.
 
 > [!NOTE] > **Kukagua** **uhalali** wa sahihi za msimbo ni mchakato unaotumia **rasilimali nyingi**, unaojumuisha kutengeneza **hashes** za kriptografia za msimbo na rasilimali zote zilizounganishwa nao. Zaidi ya hayo, kukagua uhalali wa cheti kunahusisha kufanya **ukaguzi mtandaoni** kwenye seva za Apple ili kuona kama cheti kimebatilishwa baada ya kutolewa. Kwa sababu hizi, kufanya ukaguzi kamili wa sahihi ya msimbo na notarization **kila mara programu inapozinduliwa si jambo linalowezekana**.
 >
