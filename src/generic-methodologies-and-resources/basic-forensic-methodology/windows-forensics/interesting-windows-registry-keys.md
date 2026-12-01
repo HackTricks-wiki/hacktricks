@@ -73,7 +73,7 @@ Windows Registry hive-ovi jedan su od najbržih načina da pređete sa pitanja _
 - Ne dokazuje svaki shellbag da je pristup fascikli bio uspešan, zato proverite i LNK datoteke, Jump Lists, vremenske oznake ili mapiranja volumena.
 - Za njihovu obradu koristite **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** ili **SBECmd**.
 
-### Informacije o USB uređajima
+### <span class="translation-source-anchor" id="usb-information"></span>Informacije o USB uređajima
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: primarni inventar USB uređaja za masovno skladištenje podataka (proizvođač, proizvod, revizija, serijski broj/instanca uređaja).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: širi inventar USB uređaja, uključujući uređaje koji nisu za skladištenje podataka.
