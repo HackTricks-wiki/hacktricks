@@ -74,6 +74,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md": "811124490610a040199fadabf31a843387e32d8a",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sandbox/macos-default-sandbox-debug.md": "a71638d14950ea36eed55bec05a1fd417b05286c",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sealed-system-volume-and-datavault.md": "8634890d2c2c8e229a153938b111f181bbfe588e",
+    "src/mobile-pentesting/android-app-pentesting/android-selinux-policy-analysis.md": "bd6fffb7cb71785f3fefa8e3abc2c233a2c6598b",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
     "src/mobile-pentesting/android-app-pentesting/shizuku-privileged-api.md": "6a2b108864eeb526bcf71a6f337c074d305aad6e",
     "src/mobile-pentesting/ios-pentesting-checklist.md": "95e73e01e3d2bc7e0552799345126bcb1a375e4e",
