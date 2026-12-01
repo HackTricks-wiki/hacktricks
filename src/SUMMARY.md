@@ -768,6 +768,7 @@
 - [Uittrekking van sensitiewe inligting vanaf ’n webblad](pentesting-web/sensitive-information-exfiltration.md)
 - [Uitlekking van die Referer Header en Referrer Policy](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: Intruder- en sessietoetsing](pentesting-web/burp-suite.md)
+  - [Burp MCP: LLM-ondersteunde verkeershersiening](pentesting-web/burp-mcp.md)
 - [Weerkaatsingstegnieke - PoCs en Polygloths-kitsverwysingsblad](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Lys van webkwesbaarhede](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [Omseiling van 2FA/MFA/OTP](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [Sekuriteitsmetodologie vir KI-agente](AI/AI-Agent-Security-Methodology.md)
   - [KI-diep leer (KI-sekuriteitsmetodologie) / KI-diep leer / KI-sekuriteitsmetodologie](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Meganistiese-interpreteerbaarheid-geleide adversariële aanvalle](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: LLM-ondersteunde verkeershersiening](AI/AI-Burp-MCP.md)
   - [KI-MCP-sekuriteit](AI/AI-MCP-Servers.md)
   - [A2A-protokolsekuriteit](AI/AI-A2A-Protocol.md)
   - [KI-modeldatavoorbereiding](AI/AI-Model-Data-Preparation-and-Evaluation.md)
