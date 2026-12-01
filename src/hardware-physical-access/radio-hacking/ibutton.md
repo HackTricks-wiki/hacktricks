@@ -4,11 +4,11 @@
 
 ## Introduzione
 
-iButton è un nome generico per una chiave di identificazione elettronica racchiusa in un **contenitore metallico a forma di moneta**. È chiamata anche memoria Dallas Touch o memoria a contatto. Anche se spesso viene erroneamente definita una chiave “magnetica”, al suo interno **non c’è nulla di magnetico**. È invece nascosto un **microchip** a tutti gli effetti, che opera tramite un protocollo digitale.<sup>[[1]](#references)</sup>
+iButton è un nome generico per una chiave di identificazione elettronica racchiusa in un **contenitore metallico a forma di moneta**. È chiamata anche memoria **Dallas Touch** o memoria a contatto. Anche se spesso viene erroneamente definita una chiave “magnetica”, al suo interno **non c’è nulla di magnetico**. È invece nascosto un **microchip** a tutti gli effetti, che opera tramite un protocollo digitale.<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
-### **Che cos’è iButton?** <a href="#what-is-ibutton" id="what-is-ibutton"></a>
+### Che cos’è iButton? <a href="#what-is-ibutton" id="what-is-ibutton"></a>
 
 Il nome iButton descrive la robusta confezione a forma di moneta e la disposizione dei contatti. I supporti includono portachiavi in plastica, anelli e ciondoli.
 
