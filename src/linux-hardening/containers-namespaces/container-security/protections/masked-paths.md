@@ -84,7 +84,7 @@ head -n 50 /proc/sched_debug 2>/dev/null  # Scheduler and process metadata; may 
 
 [以下のチェック](#checks)を使って、要求したマスクと新しいコンテナ内の正確なマウントを照合してください。
 
-ファイルマスクがスキップされると、通常の権限と LSM ポリシーが許可する範囲で procfs のデータが露出する可能性があります。これだけで `/proc/sys` が書き込み可能になるわけではありません。これは別個の[read-only-path](read-only-paths.md)制御です。bind mount を書き込み可能な procfs の対象にリダイレクトできる、別個の `/dev/null` symlink substitution については、[PID-namespace runtime race](namespaces/pid-namespace.md#maskedpaths-race-to-host-procfs)で説明しています。 <sup>[[4]](#references)</sup>
+ファイルマスクがスキップされると、通常の権限と LSM ポリシーが許可する範囲で procfs のデータが露出する可能性があります。これだけで `/proc/sys` が書き込み可能になる**わけではありません**。これは別個の[read-only-path](read-only-paths.md)制御です。bind mount を書き込み可能な procfs の対象にリダイレクトできる、別個の `/dev/null` symlink substitution については、[PID-namespace runtime race](namespaces/pid-namespace.md#maskedpaths-race-to-host-procfs)で説明しています。 <sup>[[4]](#references)</sup>
 
 ## チェック
 
@@ -109,7 +109,7 @@ done
 
 ## Runtime Defaults
 
-| Runtime / platform | デフォルト状態 | デフォルトの動作 | よくある手動での弱体化 |
+| ランタイム / プラットフォーム | デフォルト状態 | デフォルトの動作 | よくある手動での弱体化 |
 | --- | --- | --- | --- |
 | Docker Engine | デフォルトで有効 | Docker がデフォルトのマスク済みパスリストを定義 | ホストの proc/sys mount の公開、`--privileged` |
 | Podman | デフォルトで有効 | 手動で unmask しない限り、Podman はデフォルトのマスク済みパスを適用 | `--security-opt unmask=ALL`、特定パスの unmask、`--privileged` |
