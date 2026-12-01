@@ -142,7 +142,7 @@ ls -lah /var/log/logstash 2>/dev/null
 
 ### 滥用集中式 Pipeline 管理
 
-在某些环境中，主机完全不依赖本地 `.conf` 文件。如果配置了 **`xpack.management.enabled: true`**，Logstash 就可以从 Elasticsearch/Kibana 拉取集中管理的 pipelines；启用此模式后，本地 pipeline 配置便不再是事实来源。<sup>[[2]](#references)</sup>
+在某些环境中，主机完全**不**依赖本地 `.conf` 文件。如果配置了 **`xpack.management.enabled: true`**，Logstash 就可以从 Elasticsearch/Kibana 拉取集中管理的 pipelines；启用此模式后，本地 pipeline 配置便不再是事实来源。<sup>[[2]](#references)</sup>
 
 这意味着存在另一种攻击路径：
 
