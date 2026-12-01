@@ -169,7 +169,7 @@ Modelo de segurança para imports “seguros” (intuições sintetizadas a part
 - Não importar nem obter referências a outros objetos Python a partir da VM do pickle
 - Não acionar desserializadores secundários (por exemplo, marshal, pickle aninhado), nem mesmo indiretamente
 
-Ative as proteções do Fickling o mais cedo possível na inicialização do processo, para que qualquer carregamento de pickle feito por frameworks (`torch.load`, `joblib.load` etc.) seja verificado:<sup>[[9]](#references)</sup>
+Ative as proteções do Fickling o mais cedo possível na inicialização do processo, para que qualquer carregamento de pickle feito por frameworks (torch.load, joblib.load etc.) seja verificado:<sup>[[9]](#references)</sup>
 
 ```python
 import fickling
