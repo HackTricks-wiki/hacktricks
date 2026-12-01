@@ -169,7 +169,7 @@ Important περιορισμός:
 - Να μην εισάγουν ή αποκτούν αναφορές σε άλλα αντικείμενα της Python από το pickle VM
 - Να μην ενεργοποιούν δευτερεύοντες deserializers (π.χ. marshal, nested pickle), ούτε έμμεσα
 
-Ενεργοποιήστε τις προστασίες του Fickling όσο το δυνατόν νωρίτερα κατά την εκκίνηση της διεργασίας, ώστε να ελέγχονται τυχόν φορτώσεις pickle από frameworks (`torch.load`, `joblib.load` κ.λπ.):<sup>[[9]](#references)</sup>
+Ενεργοποιήστε τις προστασίες του Fickling όσο το δυνατόν νωρίτερα κατά την εκκίνηση της διεργασίας, ώστε να ελέγχονται τυχόν φορτώσεις pickle από frameworks (torch.load, joblib.load κ.λπ.):<sup>[[9]](#references)</sup>
 
 ```python
 import fickling
