@@ -68,6 +68,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sealed-system-volume-and-datavault.md": "8634890d2c2c8e229a153938b111f181bbfe588e",
     "src/mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md": "46a59467b865f401828ddd6dcc13b80629bd0412",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
+    "src/mobile-pentesting/android-app-pentesting/shizuku-privileged-api.md": "6a2b108864eeb526bcf71a6f337c074d305aad6e",
     "src/mobile-pentesting/ios-pentesting-checklist.md": "95e73e01e3d2bc7e0552799345126bcb1a375e4e",
     "src/mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md": "812a382434aac63867a909d910a4c5f773333e39",
     "src/mobile-pentesting/ios-pentesting/ios-basics.md": "5474bc781a14ef878693db03f04db7fa0f8e9a56",
