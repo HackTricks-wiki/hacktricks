@@ -508,7 +508,7 @@ Security Event ID 1102 记录 Security 审核日志已清除；应将其与相�
 - [5] [Eric Zimmerman 取证工具](https://ericzimmerman.github.io/#!index.md)
 - [6] [Zone.Identifier 和备用数据流](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/6e3f7352-d11c-4d76-8c39-2516a9df36e8)
 - [7] [Rifiuti2](https://github.com/abelcheung/rifiuti2)
-- [8] [卷影复制服务](https://learn.microsoft.com/en-us/windows/server/storage/file-server/volume-shadow-copy-service)
+- [8] [卷影复制服务](https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service)
 - [9] [ShadowCopyView](https://www.nirsoft.net/utils/shadow_copy_view.html)
 - [10] [VSS 下的注册表备份和还原操作](https://learn.microsoft.com/en-us/windows/win32/vss/registry-backup-and-restore-operations-under-vss)
 - [11] [用于备份和还原的注册表项](https://learn.microsoft.com/en-us/windows/win32/backup/registry-keys-for-backup-and-restore)
