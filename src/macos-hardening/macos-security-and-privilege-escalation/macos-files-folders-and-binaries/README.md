@@ -164,8 +164,8 @@ Wszystkie flagi można znaleźć w pliku `sys/stat.h` (wyszukaj go poleceniem `m
 
 **ACL** plików zawierają **ACE** (Access Control Entries), które umożliwiają przypisywanie **bardziej szczegółowych uprawnień** różnym użytkownikom.
 
-Katalogowi można przyznać następujące uprawnienia: `list`, `search`, `add_file`, `add_subdirectory`, `delete_child`, `delete_child`.\
-Plikowi można przyznać: `read`, `write`, `append` i `execute`.
+**Katalogowi** można przyznać następujące uprawnienia: `list`, `search`, `add_file`, `add_subdirectory`, `delete_child`, `delete_child`.\
+**Plikowi** można przyznać: `read`, `write`, `append` i `execute`.
 
 Jeśli plik zawiera ACL, podczas wyświetlania uprawnień zobaczysz **znak „+”, jak w przykładzie**:
 
