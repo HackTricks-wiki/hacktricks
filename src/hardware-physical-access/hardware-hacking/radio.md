@@ -40,7 +40,7 @@ Kwa kutumia [**SigDigger** ](https://github.com/BatchDrake/SigDigger), sawazisha
 
 ## Mbinu za kuvutia
 
-- Kifaa kinapotuma mipasuko ya taarifa, kwa kawaida **sehemu ya kwanza huwa preamble**, kwa hiyo **usijali** ikiwa **hupati taarifa** humo **au ikiwa kuna hitilafu**.
+- Kifaa kinapotuma mipasuko ya taarifa, **kwa kawaida** **sehemu ya kwanza huwa preamble**, kwa hiyo **usijali** ikiwa **hupati taarifa** humo **au ikiwa kuna hitilafu**.
 - Katika fremu za taarifa, kwa kawaida unapaswa **kupata fremu tofauti zilizopangiliwa vizuri baina yake**:
 
 ![Kusawazisha na chaneli ya redio - Mbinu za kuvutia: Katika fremu za taarifa, kwa kawaida unapaswa kupata fremu tofauti zilizopangiliwa vizuri baina yake](<../../images/image (1076).png>)
@@ -129,7 +129,7 @@ Ukibonyeza sample, hiki ndicho kinachoonekana:
 
 ![Kwa kundi la symbols - Kupata Bits: Ukibonyeza sample, hiki ndicho kinachoonekana](<../../images/image (644).png>)
 
-Sasa, ili SigDigger itambue **eneo la kiwango** linalobeba taarifa, unahitaji kubofya **kiwango cha chini** na kuendelea kushikilia hadi **kiwango cha juu zaidi**:
+Sasa, ili SigDigger itambue **eneo la kiwango** linalobeba taarifa, unahitaji kubofya **kiwango cha chini** na kuendelea kushikilia hadi kiwango cha juu zaidi:
 
 ![Uteuzi wa masafa ya viwango katika SigDigger kutoka kiwango cha chini cha amplitude hadi kiwango cha juu](<../../images/image (439).png>)
 
