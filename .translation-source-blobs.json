@@ -42,6 +42,7 @@
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
     "src/hardware-physical-access/hardware-hacking/i2c.md": "8e98f4d91034385681ed73e1578fb77960390d3e",
+    "src/hardware-physical-access/hardware-hacking/radio.md": "1f2a7fe50a9aa700838305b27cdb03439bee37d7",
     "src/hardware-physical-access/hardware-hacking/side_channel_analysis.md": "8ad6e072f6237d42cbff73c9064cb31d9cb8f36a",
     "src/hardware-physical-access/hardware-hacking/spi.md": "2537c73a8c214ee8295d478dd58303dba07997ac",
     "src/hardware-physical-access/hardware-hacking/uart.md": "2f382e381a8cee165d21350c531a569ef0aa1359",

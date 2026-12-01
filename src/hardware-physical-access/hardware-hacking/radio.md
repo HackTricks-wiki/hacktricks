@@ -40,7 +40,7 @@ W [**SigDigger**](https://github.com/BatchDrake/SigDigger) zsynchronizuj się z 
 
 ## Przydatne wskazówki
 
-- Gdy urządzenie wysyła serie informacji, **pierwsza część zwykle jest preambułą**, więc **nie musisz się martwić**, jeśli **nie znajdziesz tam informacji** lub **wystąpią tam błędy**.
+- Gdy urządzenie wysyła serie informacji, **pierwsza część zwykle jest preambułą**, więc **nie** musisz się **martwić**, jeśli **nie znajdziesz tam informacji** lub **wystąpią tam błędy**.
 - W ramkach informacji zazwyczaj powinny być widoczne **różne, dobrze wyrównane względem siebie ramki**:
 
 ![Synchronizacja z kanałem radiowym - Przydatne wskazówki: ramki informacji powinny być różne i dobrze wyrównane względem siebie](<../../images/image (1076).png>)
@@ -74,7 +74,7 @@ sigdigger_20220308_165547Z_2560000_433500000_float32_iq.raw
 
 #### Sprawdzanie obwiedni
 
-Podczas analizy danych AM w [**SigDigger**](https://github.com/BatchDrake/SigDigger) obwiednia sygnału może ujawnić różne poziomy amplitudy. Przykładowy sygnał przesyła informacje za pomocą impulsów modulowanych amplitudowo; pojedynczy impuls wygląda tak:<sup>[[1]](#references)</sup>
+Podczas analizy danych AM w [**SigDigger**](https://github.com/BatchDrake/SigDigger) **obwiednia** sygnału może ujawnić różne poziomy amplitudy. Przykładowy sygnał przesyła informacje za pomocą impulsów modulowanych amplitudowo; pojedynczy impuls wygląda tak:<sup>[[1]](#references)</sup>
 
 ![Obwiednia sygnału AM w SigDigger z wyraźnymi poziomami amplitudy impulsu](<../../images/image (590).png>)
 
