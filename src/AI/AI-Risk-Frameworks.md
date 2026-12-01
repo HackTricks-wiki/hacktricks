@@ -23,7 +23,7 @@ Aktualną i szczegółową listę 10 najważniejszych podatności uczenia maszyn
 - **Model Theft**: Wielokrotne wysyłanie zapytań pozwala atakującemu poznać granice decyzyjne i **sklonować zachowanie modelu** (oraz własność intelektualną).\
 *Przykład*: Zebranie wystarczającej liczby par pytań i odpowiedzi z API ML-as-a-Service, by zbudować lokalny model o niemal równoważnych możliwościach.
 
-- **AI Supply‑Chain Attack**: Przejęcie dowolnego komponentu (**danych, bibliotek, wstępnie wytrenowanych wag, CI/CD**) w **potoku ML** w celu uszkodzenia modeli na dalszych etapach.\
+- **AI Supply‑Chain Attack**: Przejęcie dowolnego komponentu (danych, bibliotek, wstępnie wytrenowanych wag, CI/CD) w **potoku ML** w celu uszkodzenia modeli na dalszych etapach.\
 *Przykład*: Zainfekowana zależność z repozytorium modeli instaluje model analizy sentymentu z backdoorem w wielu aplikacjach.
 
 - **Transfer Learning Attack**: Złośliwa logika zostaje zaszyta w **wstępnie wytrenowanym modelu** i przetrwa fine-tuning na zadaniu ofiary.\
