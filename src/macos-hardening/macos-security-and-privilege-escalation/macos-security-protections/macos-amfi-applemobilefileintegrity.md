@@ -24,8 +24,8 @@ Voici quelques-unes des politiques MACF qu’il enregistre :<sup>[[1]](#referenc
 - **`cred_label_associate`** : Met à jour le slot de label mac d’AMFI avec le label
 - **`cred_label_destroy`** : Supprime le slot de label mac d’AMFI
 - **`cred_label_init`** : Place 0 dans le slot de label mac d’AMFI
-- **`cred_label_update_execve:`** : Vérifie les entitlements du processus afin de déterminer s’il doit être autorisé à modifier les labels.
-- **`file_check_mmap:`** : Vérifie si mmap acquiert de la mémoire et la définit comme exécutable. Dans ce cas, il vérifie si la library validation est nécessaire et, si c’est le cas, appelle la fonction de library validation.
+- **`cred_label_update_execve`**: : Vérifie les entitlements du processus afin de déterminer s’il doit être autorisé à modifier les labels.
+- **`file_check_mmap`**: : Vérifie si mmap acquiert de la mémoire et la définit comme exécutable. Dans ce cas, il vérifie si la library validation est nécessaire et, si c’est le cas, appelle la fonction de library validation.
 - **`file_check_library_validation`** : Appelle la fonction de library validation, qui vérifie notamment si une platform binary charge une autre platform binary ou si le processus et le nouveau fichier chargé possèdent le même TeamID. Certains entitlements permettent également de charger n’importe quelle library.
 - **`policy_initbsd`** : Configure les trusted NVRAM Keys
 - **`policy_syscall`** : Vérifie les politiques DYLD, par exemple si le binaire possède des segments unrestricted et si les variables d’environnement doivent être autorisées. Cette fonction est également appelée lorsqu’un processus est démarré via `amfi_check_dyld_policy_self()`.
@@ -37,7 +37,7 @@ Voici quelques-unes des politiques MACF qu’il enregistre :<sup>[[1]](#referenc
 - **`proc_check_mprotect`** : Refuse l’opération si `mprotect` est appelé avec le flag `VM_PROT_TRUSTED`, qui indique que la région doit être traitée comme si elle possédait une signature de code valide.
 - **`vnode_check_exec`** : Est appelé lorsque des fichiers exécutables sont chargés en mémoire et définit `cs_hard | cs_kill`, ce qui tuera le processus si l’une des pages devient invalide<sup>[[2]](#references)</sup>
 - **`vnode_check_getextattr`** : macOS : Vérifie `com.apple.root.installed` et `isVnodeQuarantined()`
-- **`vnode_check_setextattr`** : Comme get + entitlement `com.apple.private.allow-bless` et `internal-installer-equivalent`
+- **`vnode_check_setextattr`** : Comme get + entitlement com.apple.private.allow-bless et internal-installer-equivalent
 - **`vnode_check_signature`** : Code qui appelle XNU pour vérifier la signature de code à l’aide des entitlements, du trust cache et d’`amfid`<sup>[[3]](#references)</sup>
 - **`proc_check_run_cs_invalid`** : Intercepte les appels `ptrace()` (`PT_ATTACH` et `PT_TRACE_ME`). Vérifie la présence de l’un des entitlements `get-task-allow`, `run-invalid-allow` et `run-unsigned-code`. Si aucun n’est présent, il vérifie si le debugging est autorisé.
 - **`proc_check_map_anon`** : Si mmap est appelé avec le flag **`MAP_JIT`**, AMFI vérifie la présence de l’entitlement `dynamic-codesigning`.
@@ -47,23 +47,23 @@ Voici quelques-unes des politiques MACF qu’il enregistre :<sup>[[1]](#referenc
 kextstat | grep " 19 " | cut -c2-5,50- | cut -d '(' -f1
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
-8   com.apple.kec.corecrypto
-19   com.apple.driver.AppleMobileFileIntegrity
-22   com.apple.security.sandbox
-24   com.apple.AppleSystemPolicy
-67   com.apple.iokit.IOUSBHostFamily
-70   com.apple.driver.AppleUSBTDM
-71   com.apple.driver.AppleSEPKeyStore
-74   com.apple.iokit.EndpointSecurity
-81   com.apple.iokit.IOUserEthernet
-101   com.apple.iokit.IO80211Family
-102   com.apple.driver.AppleBCMWLANCore
-118   com.apple.driver.AppleEmbeddedUSBHost
-134   com.apple.iokit.IOGPUFamily
-135   com.apple.AGXG13X
-137   com.apple.iokit.IOMobileGraphicsFamily
-138   com.apple.iokit.IOMobileGraphicsFamily-DCP
-162   com.apple.iokit.IONVMeFamily
+   8   com.apple.kec.corecrypto
+  19   com.apple.driver.AppleMobileFileIntegrity
+  22   com.apple.security.sandbox
+  24   com.apple.AppleSystemPolicy
+  67   com.apple.iokit.IOUSBHostFamily
+  70   com.apple.driver.AppleUSBTDM
+  71   com.apple.driver.AppleSEPKeyStore
+  74   com.apple.iokit.EndpointSecurity
+  81   com.apple.iokit.IOUserEthernet
+ 101   com.apple.iokit.IO80211Family
+ 102   com.apple.driver.AppleBCMWLANCore
+ 118   com.apple.driver.AppleEmbeddedUSBHost
+ 134   com.apple.iokit.IOGPUFamily
+ 135   com.apple.AGXG13X
+ 137   com.apple.iokit.IOMobileGraphicsFamily
+ 138   com.apple.iokit.IOMobileGraphicsFamily-DCP
+ 162   com.apple.iokit.IONVMeFamily
 ```
 ## amfid
 
@@ -86,7 +86,7 @@ BIN=/path/to/app/Contents/MacOS/binary
 
 # Interesting AMFI-related entitlements
 codesign -d --entitlements :- "$BIN" 2>&1 | \
-egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
+  egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
 
 # Runtime flags / TeamID / hardened-runtime metadata
 codesign -dvvv "$BIN" 2>&1 | egrep "TeamIdentifier=|Runtime Version|flags="
@@ -147,7 +147,7 @@ macos-launch-environment-constraints.md
 
 Dans les recherches sur iOS et le jailbreak, vous trouverez toujours le modèle traditionnel des **loadable trust caches**, utilisés pour autoriser les binaires signés ad hoc.
 
-## Références
+## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [XNU — `security/mac_policy.h` (opérations de policy MACF enregistrées par AMFI, notamment `mpo_policy_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `osfmk/kern/cs_blobs.h` (flags de code-signing `CS_*` définis par AMFI)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
