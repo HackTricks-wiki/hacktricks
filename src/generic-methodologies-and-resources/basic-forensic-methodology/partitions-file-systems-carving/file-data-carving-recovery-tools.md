@@ -50,7 +50,7 @@ sudo apt-get install scalpel
 scalpel file.img -o output
 ```
 
-### Scalpel3 fragmentisano izdvajanje
+### <span class="translation-source-anchor" id="scalpel3-fragmented-carving"></span>Scalpel3 fragmentisano izdvajanje
 
 Kada oporavak koji prvo koristi metapodatke i alati za izdvajanje uzastopnih podataka ne uspeju da oporave kompletne podeljene fajlove, **Scalpel3** može ponovo da sastavi podržane formate pomoću validatora fajlova/blokova. Reč je o drugačijoj bazi koda od prethodno pomenute zastarele komande `scalpel`. Najpre napravite potreban blockmap, koristeći **istu veličinu bloka** kao i za izdvajanje; kada je poznata, koristite veličinu klastera sistema datoteka iz `fsstat`, ili utvrdite opravdanu vrednost pre skeniranja slike particije. Pokrećite alat samo nad verifikovanom kopijom, a izlaz smestite na zaseban volumen.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
 
