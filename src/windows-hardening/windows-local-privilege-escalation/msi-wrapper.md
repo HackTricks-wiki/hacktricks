@@ -4,15 +4,15 @@
 
 MSI Wrapper kan ’n uitvoerbare lêer of script as ’n Windows Installer (`.msi`)-lêer verpak. Laai die gratis uitgawe af en begin dit, en kies dan die uitvoerbare lêer om te verpak.<sup>[[3]](#references)</sup> Om ’n reeks opdragte uit te voer, kies ’n `.bat`-lêer as die invoer eerder as om `cmd.exe` te verpak.<sup>[[1]](#references)</sup>
 
-![Selecting the source executable or batch script in MSI Wrapper](<../../images/image (417).png>)
+![Keuse van die uitvoerbare bronlêer of bondelskrip in MSI Wrapper](<../../images/image (417).png>)
 
 Stel die uitvoeringskonteks en ander installeerder-eienskappe sorgvuldig op:
 
-![Configuring the application ID and security context in MSI Wrapper](<../../images/image (312).png>)
+![Opstelling van die toepassing-ID en sekuriteitskonteks in MSI Wrapper](<../../images/image (312).png>)
 
-![Configuring installer properties in MSI Wrapper](<../../images/image (346).png>)
+![Opstelling van die installeerder se eienskappe in MSI Wrapper](<../../images/image (346).png>)
 
-![Reviewing the MSI Wrapper build settings](<../../images/image (1072).png>)
+![Oorsig van MSI Wrapper se bou-instellings](<../../images/image (1072).png>)
 
 Hierdie waardes kan verander word wanneer ’n pasgemaakte binêre lêer verpak word.
 

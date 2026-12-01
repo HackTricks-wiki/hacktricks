@@ -105,6 +105,7 @@
     "src/welcome/about-the-author.md": "7bbdee775cfdf1f8c550037a9ef00619c19cc365",
     "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "0cb7284032b39f33c7ac9211543476c4559ff0ff",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/README.md": "c09cc54f0e4d76f7bdc12133c299b2c81fa02ba3",
-    "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787"
+    "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787",
+    "src/windows-hardening/windows-local-privilege-escalation/msi-wrapper.md": "58eec4083d90da5bfd20c3015ae68149fdf6c710"
   }
 }
