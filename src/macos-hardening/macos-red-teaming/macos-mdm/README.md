@@ -108,7 +108,7 @@ macos-serial-number.md
 - Activation Record — внутрішня назва **профілю DEP**
 - Процес починається, щойно пристрій підключається до Інтернету
 - Керується через **`CPFetchActivationRecord`**
-- Реалізований `cloudconfigurationd` через XPC. **Setup Assistant** (під час першого запуску пристрою) або команда **`profiles`** звертається до цього демона, щоб отримати Activation Record.
+- Реалізований **`cloudconfigurationd`** через XPC. **Setup Assistant** (під час першого запуску пристрою) або команда **`profiles`** **звертається до цього демона**, щоб отримати Activation Record.
   - LaunchDaemon (завжди працює від імені root)
 
 Щоб отримати Activation Record, **`MCTeslaConfigurationFetcher`** виконує кілька кроків. Цей процес використовує шифрування **Absinthe**<sup>[[1]](#references)</sup>
