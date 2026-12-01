@@ -50,7 +50,7 @@ sudo apt-get install scalpel
 scalpel file.img -o output
 ```
 
-### Uchongaji wa vipande vilivyotawanyika kwa Scalpel3
+### <span class="translation-source-anchor" id="scalpel3-fragmented-carving"></span>Uchongaji wa vipande vilivyotawanyika kwa Scalpel3
 
 Wakati urejeshaji unaotanguliza metadata na zana za kuchonga faili zilizo mfululizo zinapoacha faili zilizogawanyika zikiwa hazijakamilika, **Scalpel3** inaweza kuunganisha tena miundo ya faili inayotumika kwa kutumia vihalalishi vya faili/vizuizi. Ni codebase tofauti na amri ya zamani ya `scalpel` iliyo hapo juu. Kwanza, tengeneza blockmap inayohitajika kwa kutumia **block size ileile** iliyotumika kuchonga; tumia ukubwa wa cluster wa filesystem kutoka `fsstat` unapojulikana, au bainisha thamani inayoweza kutetewa kabla ya kuchanganua picha ya partition. Iendeshe kwenye nakala iliyothibitishwa pekee, na uweke matokeo kwenye volume tofauti.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
 
