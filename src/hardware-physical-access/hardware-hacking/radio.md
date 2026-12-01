@@ -40,7 +40,7 @@ GUI behaviour में, अगर आपका PC support करता है, 
 
 ## Interesting tricks
 
-- जब कोई device जानकारी के bursts भेजता है, तो आम तौर पर **पहला हिस्सा preamble होता है**। इसलिए, अगर आपको वहाँ **जानकारी न मिले** या वहाँ **कुछ errors हों**, तो इसकी **चिंता करने की ज़रूरत नहीं** है।
+- जब कोई device जानकारी के bursts भेजता है, तो आम तौर पर **पहला हिस्सा preamble होता है**। इसलिए, अगर आपको वहाँ **जानकारी न मिले** या वहाँ **कुछ errors हों**, तो इसकी **चिंता** करने की **ज़रूरत नहीं** है।
 - Information frames में आम तौर पर आपको **अलग-अलग frames एक-दूसरे के साथ अच्छी तरह aligned** दिखने चाहिए:
 
 ![Synchronize with radio channel - Interesting tricks: Information frames में आम तौर पर अलग-अलग frames एक-दूसरे के साथ अच्छी तरह aligned दिखने चाहिए](<../../images/image (1076).png>)
@@ -135,7 +135,7 @@ Sample दबाने पर यह दिखाई देगा:
 
 उदाहरण के लिए, अगर amplitude के **4 अलग-अलग levels** होते, तो आपको **Bits per symbol को 2** पर configure करके सबसे छोटे से सबसे बड़े level तक select करना होता।
 
-आखिर में, **Zoom बढ़ाकर** और **Row size बदलकर**, आप bits देख सकते हैं (और सभी bits पाने के लिए उन्हें select करके copy कर सकते हैं):
+आखिर में, **Zoom** **बढ़ाकर** और **Row size बदलकर**, आप bits देख सकते हैं (और सभी bits पाने के लिए उन्हें select करके copy कर सकते हैं):
 
 ![With a group of symbols - Get Bits: आखिर में Zoom बढ़ाकर और Row size बदलकर bits देखें; सभी bits पाने के लिए उन्हें select करके copy करें](<../../images/image (276).png>)
 
