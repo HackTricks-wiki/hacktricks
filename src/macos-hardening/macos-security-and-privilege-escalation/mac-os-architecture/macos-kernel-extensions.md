@@ -33,14 +33,14 @@ Obviamente, esto es tan potente que **cargar una kernel extension es complicado*
 
 ### Proceso de carga
 
-En Catalina era así: es interesante observar que el proceso de **verificación** ocurre en userland. Sin embargo, solo las aplicaciones con el grant **`com.apple.private.security.kext-management`** pueden **solicitar al kernel que cargue una extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
+En Catalina era así: es interesante observar que el proceso de **verificación** ocurre en **espacio de usuario**. Sin embargo, solo las aplicaciones con el grant **`com.apple.private.security.kext-management`** pueden **solicitar al kernel que cargue una extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. **`kextutil`**, la cli, **inicia** el proceso de **verificación** para cargar una extension
-- Se comunicará con **`kextd`** enviando una solicitud mediante un **Mach service**.
+   - Se comunicará con **`kextd`** enviando una solicitud mediante un **Mach service**.
 2. **`kextd`** comprobará varias cosas, como la **firma**
-- Se comunicará con **`syspolicyd`** para **comprobar** si la extension puede **cargarse**.
-3. **`syspolicyd`** solicitará confirmación al **usuario** si la extension no se ha cargado anteriormente.
-- **`syspolicyd`** comunicará el resultado a **`kextd`**
+   - Se comunicará con **`syspolicyd`** para **comprobar** si la extension puede **cargarse**.
+3. **`syspolicyd`** **solicitará confirmación** al **usuario** si la extension no se ha cargado anteriormente.
+   - **`syspolicyd`** comunicará el resultado a **`kextd`**
 4. **`kextd`** finalmente podrá **indicar al kernel que cargue** la extension
 
 Si **`kextd`** no está disponible, **`kextutil`** puede realizar las mismas comprobaciones.
@@ -84,7 +84,7 @@ El **kernelcache** es una **versión precompilada y preenlazada del kernel XNU**
 Las principales ventajas del kernelcache son la **velocidad de carga** y que todos los módulos están preenlazados (sin impedimentos durante la carga). Además, una vez que todos los módulos han sido preenlazados, KXLD puede eliminarse de la memoria, por lo que **XNU no puede cargar nuevas KEXTs.**
 
 > [!TIP]
-> La herramienta [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) descifra los contenedores AEA (Apple Encrypted Archive / AEA asset) de Apple —el formato de contenedor cifrado que Apple utiliza para los assets OTA y algunas partes de IPSW— y puede generar el archivo `.dmg`/asset subyacente, que después puedes extraer con las herramientas aastuff proporcionadas.
+> La herramienta [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) descifra los contenedores AEA (Apple Encrypted Archive / AEA asset) de Apple —el formato de contenedor cifrado que Apple utiliza para los assets OTA y algunas partes de IPSW— y puede generar el archivo .dmg/asset subyacente, que después puedes extraer con las herramientas aastuff proporcionadas.
 
 
 ### Kerlnelcache local
@@ -103,15 +103,15 @@ El formato de archivo IMG4 es un formato de contenedor utilizado por Apple en su
 Normalmente está compuesto por los siguientes componentes:
 
 - **Payload (IM4P)**:
-- A menudo comprimido (LZFSE4, LZSS, …)
-- Opcionalmente cifrado
+  - A menudo comprimido (LZFSE4, LZSS, …)
+  - Opcionalmente cifrado
 - **Manifest (IM4M)**:
-- Contiene la firma
-- Diccionario adicional de clave/valor
+  - Contiene la firma
+  - Diccionario adicional de clave/valor
 - **Restore Info (IM4R)**:
-- También conocido como APNonce
-- Impide reproducir algunas actualizaciones
-- OPCIONAL: Normalmente no se encuentra
+  - También conocido como APNonce
+  - Impide reproducir algunas actualizaciones
+  - OPCIONAL: Normalmente no se encuentra
 
 Descomprime el Kernelcache:
 ```bash
@@ -128,7 +128,7 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
 #### Desarmar símbolos para el kernel
 
@@ -182,7 +182,7 @@ Después de extraer el firmware, obtendrás un archivo como: **`kernelcache.rele
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -264,7 +264,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️  KDP solo expone una interfaz de **solo lectura**. Para realizar instrumentación dinámica, deberás parchear el binario en disco, utilizar **kernel function hooking** (por ejemplo, `mach_override`) o migrar el driver a un **hypervisor** para obtener acceso completo de lectura/escritura.
 
-## Referencias
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Seguridad de DriverKit para macOS - Apple Platform Security Guide](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Análisis de CVE-2024-44243, un bypass de macOS System Integrity Protection mediante kernel extensions - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
