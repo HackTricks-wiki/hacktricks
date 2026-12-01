@@ -74,7 +74,7 @@ Certificates के लिए इन तरीकों से request किय
 
 1. **Windows Client Certificate Enrollment Protocol** (MS-WCCE), DCOM interfaces का उपयोग करके।
 2. **ICertPassage Remote Protocol** (MS-ICPR), named pipes या TCP/IP के ज़रिए।
-3. **Certificate Authority Web Enrollment** role install होने पर, **certificate enrollment web interface** के ज़रिए।
+3. Certificate Authority Web Enrollment role install होने पर, **certificate enrollment web interface** के ज़रिए।
 4. **Certificate Enrollment Service** (CES), Certificate Enrollment Policy (CEP) service के साथ।
 5. Network devices के लिए **Network Device Enrollment Service** (NDES), Simple Certificate Enrollment Protocol (SCEP) का उपयोग करके।
 
