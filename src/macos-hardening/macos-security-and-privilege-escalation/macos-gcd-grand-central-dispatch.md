@@ -19,19 +19,19 @@ block 是一个**自包含的代码段**（类似于带参数并返回值的函�
 然而，在编译器层面 block 并不存在，它们是 `os_object`。每个对象由两个结构组成：
 
 - **block literal**：
-- 它以 **`isa`** 字段开始，该字段指向 block 的类：
-- `NSConcreteGlobalBlock`（来自 `__DATA.__const` 的 block）
-- `NSConcreteMallocBlock`（位于堆中的 block）
-- `NSConcreateStackBlock`（位于栈中的 block）
-- 它包含 **`flags`**（用于指示 block descriptor 中存在的字段）以及一些保留字节
-- 要调用的函数指针
-- 指向 block descriptor 的指针
-- Block 导入的变量（如果有）
+  - 它以 **`isa`** 字段开始，该字段指向 block 的类：
+    - `NSConcreteGlobalBlock`（来自 `__DATA.__const` 的 block）
+    - `NSConcreteMallocBlock`（位于堆中的 block）
+    - `NSConcreateStackBlock`（位于栈中的 block）
+  - 它包含 **`flags`**（用于指示 block descriptor 中存在的字段）以及一些保留字节
+  - 要调用的函数指针
+  - 指向 block descriptor 的指针
+  - Block 导入的变量（如果有）
 - **block descriptor**：其大小取决于存在的数据（如前面的 flags 所示）
-- 它包含一些保留字节
-- 其大小
-- 通常会包含一个指向 Objective-C 风格签名的指针，用于确定参数所需的空间大小（flag `BLOCK_HAS_SIGNATURE`）
-- 如果引用了变量，此 block 还会包含指向 copy helper（在开始时复制值）和 dispose helper（释放值）的指针。
+  - 它包含一些保留字节
+  - 其大小
+  - 通常会包含一个指向 Objective-C 风格签名的指针，用于确定参数所需的空间大小（flag `BLOCK_HAS_SIGNATURE`）
+  - 如果块引用了变量，也可能包含指向复制和释放辅助函数的指针。复制块时，复制辅助函数会转移通过引用保留或其他方式管理生命周期的捕获值。销毁块的副本时，释放辅助函数会释放这些状态。
 
 ### Queues
 
@@ -65,7 +65,7 @@ Block 会被放入队列中执行，而队列支持两种模式：`DISPATCH_QUEU
 
 ### Dispatch objects
 
-libdispatch 使用多种对象，队列和 block 只是其中的两种。可以使用 `dispatch_object_create` 创建这些对象：<sup>[[1]](#references)[[2]](#references)</sup>
+libdispatch 使用多种对象，其中包括队列和块。早期逆向工程笔记可能把一种通用的创建路径称为 `dispatch_object_create`。这个名称有助于理解反编译器输出或旧笔记。当前的 libdispatch 头文件没有提供同名的公共通用构造函数。代码应使用各对象类型对应的 API 来创建对象，例如 `dispatch_queue_create`、`dispatch_group_create`、`dispatch_semaphore_create`、`dispatch_source_create`。Dispatch 事件源记录在公共 API 文档中，并在 libdispatch 源码中实现。<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`：Data blocks
@@ -90,46 +90,49 @@ libdispatch 使用多种对象，队列和 block 只是其中的两种。可以�
 这些函数需要以下参数：[**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 这是 **Block 的结构体**：
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
 以下是使用 **并行** 和 **`dispatch_async`** 的示例：
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
 **`libswiftDispatch`** 是一个为最初使用 C 编写的 Grand Central Dispatch (GCD) framework 提供 **Swift bindings** 的 library。\
@@ -139,38 +142,41 @@ return 0;
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **代码示例**：
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 以下 Frida 脚本可用于 **hook 多个 `dispatch`** 函数，并提取队列名称、backtrace 和 block：[**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js)。
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 目前 Ghidra 既无法理解 ObjectiveC **`dispatch_block_t`** 结构，也无法理解 **`swift_dispatch_block`** 结构。
