@@ -4,7 +4,7 @@
 
 ## Utangulizi
 
-iButton ni jina la jumla la ufunguo wa utambulisho wa kielektroniki uliofungashwa ndani ya **chombo cha metali chenye umbo la sarafu**. Pia huitwa Dallas Touch Memory au contact memory. Ingawa mara nyingi huitwa kimakosa ufunguo wa “sumaku”, **hakuna chochote cha sumaku** ndani yake. Kwa hakika, **microchip** kamili inayotumia itifaki ya kidijitali imefichwa ndani.<sup>[[1]](#references)</sup>
+iButton ni jina la jumla la ufunguo wa utambulisho wa kielektroniki uliofungashwa ndani ya **chombo cha metali chenye umbo la sarafu**. Pia huitwa **Dallas Touch** Memory au contact memory. Ingawa mara nyingi huitwa kimakosa ufunguo wa “sumaku”, **hakuna chochote cha sumaku** ndani yake. Kwa hakika, **microchip** kamili inayotumia itifaki ya kidijitali imefichwa ndani.<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
