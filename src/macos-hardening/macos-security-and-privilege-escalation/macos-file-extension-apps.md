@@ -184,8 +184,8 @@ Al probar bundles sospechosos, presta especial atención a:
 
 - **`LSHandlerRank=Owner`** en tipos poco comunes.
 - Arrays **`CFBundleDocumentTypes`** amplios que reclamen muchas extensiones.
-- Apps auxiliares o wrapper cuyo único comportamiento interesante se active mediante un handler de documentos o URI.
-- Archivos similares a accesos directos (`.webloc`, `.inetloc`, `.fileloc`) que terminan delegando en LaunchServices. Para trucos de tipo `.fileloc` y aspectos relacionados con Gatekeeper, consulta [esta otra página](macos-security-protections/macos-fs-tricks/README.md).<sup>[[2]](#references)</sup>
+- **Apps auxiliares o wrapper** cuyo único comportamiento interesante se active mediante un handler de documentos o URI.
+- **Archivos similares a accesos directos** (`.webloc`, `.inetloc`, `.fileloc`) que terminan delegando en LaunchServices. Para trucos de tipo `.fileloc` y aspectos relacionados con Gatekeeper, consulta [esta otra página](macos-security-protections/macos-fs-tricks/README.md).<sup>[[2]](#references)</sup>
 
 ### Parámetros URL reenviados a opciones posteriores
 
