@@ -508,7 +508,7 @@ Security Event ID 1102는 Security 감사 로그가 지워졌음을 기록합니
 - [5] [Eric Zimmerman 포렌식 도구](https://ericzimmerman.github.io/#!index.md)
 - [6] [Zone.Identifier 및 Alternate Data Streams](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/6e3f7352-d11c-4d76-8c39-2516a9df36e8)
 - [7] [Rifiuti2](https://github.com/abelcheung/rifiuti2)
-- [8] [Volume Shadow Copy Service](https://learn.microsoft.com/en-us/windows/server/storage/file-server/volume-shadow-copy-service)
+- [8] [Volume Shadow Copy Service](https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service)
 - [9] [ShadowCopyView](https://www.nirsoft.net/utils/shadow_copy_view.html)
 - [10] [VSS에서 레지스트리 백업 및 복원 작업](https://learn.microsoft.com/en-us/windows/win32/vss/registry-backup-and-restore-operations-under-vss)
 - [11] [백업 및 복원을 위한 레지스트리 키](https://learn.microsoft.com/en-us/windows/win32/backup/registry-keys-for-backup-and-restore)
