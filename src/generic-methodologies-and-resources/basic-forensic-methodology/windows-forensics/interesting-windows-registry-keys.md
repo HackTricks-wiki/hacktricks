@@ -73,7 +73,7 @@ Windows-registerkorwe is een van die vinnigste maniere om van _wat het gebeur?_ 
 - Nie elke shellbag bewys dat 'n vouer suksesvol besoek is nie; bevestig dit dus met LNK's, Jump Lists, tydstempels of volumekarterings.
 - Gebruik **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** of **SBECmd** om hulle te ontleed.
 
-### USB-inligting
+### <span class="translation-source-anchor" id="usb-information"></span>USB-inligting
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: primêre inventaris van USB-massabergingstoestelle (vervaardiger, produk, hersiening, reeksnommer/toestelinstansie).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: breër inventaris van USB-toestelle, insluitend toestelle wat nie bergingstoestelle is nie.
