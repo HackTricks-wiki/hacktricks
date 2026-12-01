@@ -24,8 +24,8 @@
 - **`cred_label_associate`**: Ενημερώνει το mac label slot του AMFI με το label
 - **`cred_label_destroy`**: Αφαιρεί το mac label slot του AMFI
 - **`cred_label_init`**: Μετακινεί το 0 στο mac label slot του AMFI
-- **`cred_label_update_execve:`** Ελέγχει τα entitlements της διεργασίας για να δει αν πρέπει να της επιτραπεί να τροποποιήσει τα labels.
-- **`file_check_mmap:`** Ελέγχει αν το mmap αποκτά μνήμη και τη ρυθμίζει ως executable. Σε αυτή την περίπτωση ελέγχει αν απαιτείται library validation και, αν απαιτείται, καλεί τη library validation function.
+- **`cred_label_update_execve`**: Ελέγχει τα entitlements της διεργασίας για να δει αν πρέπει να της επιτραπεί να τροποποιήσει τα labels.
+- **`file_check_mmap`**: Ελέγχει αν το mmap αποκτά μνήμη και τη ρυθμίζει ως executable. Σε αυτή την περίπτωση ελέγχει αν απαιτείται library validation και, αν απαιτείται, καλεί τη library validation function.
 - **`file_check_library_validation`**: Καλεί τη library validation function, η οποία ελέγχει, μεταξύ άλλων, αν ένα platform binary φορτώνει άλλο platform binary ή αν η διεργασία και το νέο φορτωμένο αρχείο έχουν το ίδιο TeamID. Ορισμένα entitlements επιτρέπουν επίσης τη φόρτωση οποιασδήποτε library.
 - **`policy_initbsd`**: Ρυθμίζει τα trusted NVRAM Keys
 - **`policy_syscall`**: Ελέγχει policies του DYLD, όπως αν το binary έχει unrestricted segments και αν πρέπει να επιτρέπονται env vars. Καλείται επίσης όταν μια διεργασία ξεκινά μέσω της `amfi_check_dyld_policy_self()`.
@@ -37,7 +37,7 @@
 - **`proc_check_mprotect`**: Απορρίπτει την κλήση αν το `mprotect` χρησιμοποιείται με το flag `VM_PROT_TRUSTED`, το οποίο υποδεικνύει ότι η περιοχή πρέπει να αντιμετωπίζεται σαν να διαθέτει έγκυρη code signature.
 - **`vnode_check_exec`**: Καλείται όταν executable files φορτώνονται στη μνήμη και ορίζει τα `cs_hard | cs_kill`, τα οποία θα τερματίσουν τη διεργασία αν οποιαδήποτε από τις σελίδες καταστεί invalid<sup>[[2]](#references)</sup>
 - **`vnode_check_getextattr`**: macOS: Ελέγχει το `com.apple.root.installed` και το `isVnodeQuarantined()`
-- **`vnode_check_setextattr`**: Όπως το get + τα entitlements `com.apple.private.allow-bless` και `internal-installer-equivalent`
+- **`vnode_check_setextattr`**: Όπως το get + τα entitlements com.apple.private.allow-bless και internal-installer-equivalent
 - **`vnode_check_signature`**: Κώδικας που καλεί το XNU για να ελέγξει την code signature χρησιμοποιώντας entitlements, trust cache και `amfid`<sup>[[3]](#references)</sup>
 - **`proc_check_run_cs_invalid`**: Intercepts κλήσεις `ptrace()` (`PT_ATTACH` και `PT_TRACE_ME`). Ελέγχει για οποιοδήποτε από τα entitlements `get-task-allow`, `run-invalid-allow` και `run-unsigned-code` και, αν δεν υπάρχει κανένα, ελέγχει αν επιτρέπεται το debugging.
 - **`proc_check_map_anon`**: Αν κληθεί το mmap με το flag **`MAP_JIT`**, το AMFI θα ελέγξει το entitlement `dynamic-codesigning`.
@@ -47,23 +47,23 @@
 kextstat | grep " 19 " | cut -c2-5,50- | cut -d '(' -f1
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
-8   com.apple.kec.corecrypto
-19   com.apple.driver.AppleMobileFileIntegrity
-22   com.apple.security.sandbox
-24   com.apple.AppleSystemPolicy
-67   com.apple.iokit.IOUSBHostFamily
-70   com.apple.driver.AppleUSBTDM
-71   com.apple.driver.AppleSEPKeyStore
-74   com.apple.iokit.EndpointSecurity
-81   com.apple.iokit.IOUserEthernet
-101   com.apple.iokit.IO80211Family
-102   com.apple.driver.AppleBCMWLANCore
-118   com.apple.driver.AppleEmbeddedUSBHost
-134   com.apple.iokit.IOGPUFamily
-135   com.apple.AGXG13X
-137   com.apple.iokit.IOMobileGraphicsFamily
-138   com.apple.iokit.IOMobileGraphicsFamily-DCP
-162   com.apple.iokit.IONVMeFamily
+   8   com.apple.kec.corecrypto
+  19   com.apple.driver.AppleMobileFileIntegrity
+  22   com.apple.security.sandbox
+  24   com.apple.AppleSystemPolicy
+  67   com.apple.iokit.IOUSBHostFamily
+  70   com.apple.driver.AppleUSBTDM
+  71   com.apple.driver.AppleSEPKeyStore
+  74   com.apple.iokit.EndpointSecurity
+  81   com.apple.iokit.IOUserEthernet
+ 101   com.apple.iokit.IO80211Family
+ 102   com.apple.driver.AppleBCMWLANCore
+ 118   com.apple.driver.AppleEmbeddedUSBHost
+ 134   com.apple.iokit.IOGPUFamily
+ 135   com.apple.AGXG13X
+ 137   com.apple.iokit.IOMobileGraphicsFamily
+ 138   com.apple.iokit.IOMobileGraphicsFamily-DCP
+ 162   com.apple.iokit.IONVMeFamily
 ```
 ## amfid
 
@@ -86,7 +86,7 @@ BIN=/path/to/app/Contents/MacOS/binary
 
 # Interesting AMFI-related entitlements
 codesign -d --entitlements :- "$BIN" 2>&1 | \
-egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
+  egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
 
 # Runtime flags / TeamID / hardened-runtime metadata
 codesign -dvvv "$BIN" 2>&1 | egrep "TeamIdentifier=|Runtime Version|flags="
