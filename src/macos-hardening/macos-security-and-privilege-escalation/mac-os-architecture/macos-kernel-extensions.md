@@ -36,12 +36,12 @@ Dit is vanselfsprekend so kragtig dat dit **ingewikkeld is om ’n kernel extens
 In Catalina was dit soos volg: Dit is interessant om daarop te let dat die **verifikasie**-proses in **userland** plaasvind. Slegs toepassings met die **`com.apple.private.security.kext-management`** grant kan egter **die kernel versoek om ’n extension te laai**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. **`kextutil`** cli **begin** die **verifikasie**-proses om ’n extension te laai
-- Dit sal met **`kextd`** kommunikeer deur ’n **Mach service** te gebruik.
+   - Dit sal met **`kextd`** kommunikeer deur ’n **Mach service** te gebruik.
 2. **`kextd`** sal verskeie dinge nagaan, soos die **signature**
-- Dit sal met **`syspolicyd`** kommunikeer om te **kontroleer** of die extension **gelaai kan word**.
-3. **`syspolicyd`** sal die **gebruiker vra** indien die extension nie voorheen gelaai is nie.
-- **`syspolicyd`** sal die resultaat aan **`kextd`** rapporteer
-4. **`kextd`** sal uiteindelik vir die **kernel kan sê om** die extension te **laai**
+   - Dit sal met **`syspolicyd`** kommunikeer om te **kontroleer** of die extension **gelaai kan word**.
+3. **`syspolicyd`** sal die **gebruiker** **vra** indien die extension nie voorheen gelaai is nie.
+   - **`syspolicyd`** sal die resultaat aan **`kextd`** rapporteer
+4. **`kextd`** sal uiteindelik **vir die kernel kan sê om die uitbreiding te laai**
 
 Indien **`kextd`** nie beskikbaar is nie, kan **`kextutil`** dieselfde kontroles uitvoer.
 
@@ -103,15 +103,15 @@ Die IMG4-lêerformaat is ’n houerformaat wat Apple in sy iOS- en macOS-toestel
 Dit bestaan gewoonlik uit die volgende komponente:
 
 - **Payload (IM4P)**:
-- Dikwels compressed (LZFSE4, LZSS, …)
-- Opsioneel encrypted
+  - Dikwels compressed (LZFSE4, LZSS, …)
+  - Opsioneel encrypted
 - **Manifest (IM4M)**:
-- Bevat Signature
-- Addisionele Key/Value-dictionary
+  - Bevat Signature
+  - Addisionele Key/Value-dictionary
 - **Restore Info (IM4R)**:
-- Ook bekend as APNonce
-- Voorkom die replay van sommige updates
-- OPTIONAL: Dit word gewoonlik nie gevind nie
+  - Ook bekend as APNonce
+  - Voorkom die replay van sommige updates
+  - OPTIONAL: Dit word gewoonlik nie gevind nie
 
 Decomprimeer die Kernelcache:
 ```bash
@@ -128,7 +128,7 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
 #### Disarm-simbole vir die kernel
 
@@ -178,11 +178,11 @@ Nog ’n opsie om die lêers te **extract**, is om eers die uitbreiding van `.ip
 
 Nadat die firmware geëxtract is, sal jy ’n lêer soos: **`kernelcache.release.iphone14`** kry. Dit is in **IMG4**-formaat; jy kan die interessante inligting met die volgende extract:
 
-[**pyimg4**](https://github.com/m1stadev/PyIMG4)**: begaan?
+[**pyimg4**](https://github.com/m1stadev/PyIMG4):
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+[**img4tool**](https://github.com/tihmstar/img4tool):
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -264,7 +264,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️  KDP stel slegs ’n **read-only**-koppelvlak bloot. Vir dynamic instrumentation sal jy die binary op skyf moet patch, **kernel function hooking** moet gebruik (bv. `mach_override`), of die driver na ’n **hypervisor** moet migreer vir volledige read/write.
 
-## Verwysings
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [DriverKit security for macOS - Apple Platform Security Guide](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Ontleding van CVE-2024-44243, ’n macOS System Integrity Protection-bypass deur kernel extensions - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
