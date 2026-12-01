@@ -33,7 +33,7 @@ Programu za Windows zinazo-render Markdown au HTML zinaweza kupeleka malengo yal
 
 ## Mawazo ya ugunduzi
 - Fuatilia uhamishaji wa faili za `.md` kupitia port/protocol zinazotumika sana kuwasilisha nyaraka: `20/21 (FTP)`, `80 (HTTP)`, `443 (HTTPS)`, `110 (POP3)`, `143 (IMAP)`, `25/587 (SMTP)`, `139/445 (SMB/CIFS)`, `2049 (NFS)`, `111 (portmap)`.
-- Changanua viungo vya Markdown (vya kawaida na autolink) na utafute `file:` au `ms-appinstaller:` bila kujali ukubwa wa herufi.
+- Changanua viungo vya Markdown (vya kawaida na autolink) na utafute `file:` au `ms-appinstaller:` **bila kujali ukubwa wa herufi**.
 - Regex zinazoelekezwa na vendor ili kugundua ufikiaji wa rasilimali za mbali:
 ```
 (\x3C|\[[^\x5d]+\]\()file:(\x2f|\x5c\x5c){4}
