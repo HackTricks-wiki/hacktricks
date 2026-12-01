@@ -108,7 +108,7 @@ Rclone は正規のバックアップ業務で広く使われているため、�
 
 ## 検知の手がかり
 
-- 署名済みプロセスが、ユーザーが書き込み可能なパスから予期せず DLL を読み込んでいないか検知します（Procmon のフィルター + `Get-ProcessMitigation -Module`）。特に DLL 名が `netutils`、`srvcli`、`dwampi`、`wtsapi32`、`propsys` と重なる場合に注目します。<sup>[[6]](#references)</sup>
+- **署名済みプロセス**が、ユーザーが書き込み可能なパスから予期せず DLL を読み込んでいないか検知します（Procmon のフィルター + `Get-ProcessMitigation -Module`）。特に DLL 名が `netutils`、`srvcli`、`dwampi`、`wtsapi32`、`propsys` と重なる場合に注目します。<sup>[[6]](#references)</sup>
 - 不審な HTTPS 応答に、**見慣れないタグ内に埋め込まれた大きな Base64 blob** や、`<!-- TAG: <xyz> -->` コメントで保護されたデータがないか調べます。
 - まず HTML を正規化します。**Base64 抽出の前にコメントを除去し、空白を圧縮してください**。hidden-text-salting 型の回避手法では、コメントの境界をまたいでペイロードが分割されることがあります。
 - HTML の調査対象を、HTML smuggling 型のステージングとして `<script>` ブロック内に埋め込まれ、AES/XOR 処理の前に JavaScript でデコードされる **Base64 文字列**にも広げます。
