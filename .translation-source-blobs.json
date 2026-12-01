@@ -18,6 +18,7 @@
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "5661caca3222042e3a048aba357ff55a61c08236",
     "src/AI/AI-llm-architecture/README.md": "956becdc37915db37ad83c6f640a58cb9d8c73f9",
     "src/SUMMARY.md": "6fb13176943c16812c31a4d166bd1e21fb069a92",
+    "src/binary-exploitation/common-binary-protections-and-bypasses/memory-tagging-extension-mte.md": "860e8865a49c3d38531369d0a8c17bd1c42a52e7",
     "src/crypto/symmetric/README.md": "c3de1b599343558dbb8b511e6f8ceb9e65e2469a",
     "src/desktop-application-security/electron-desktop-apps/README.md": "a42006c8807ccb09b9ac6d9f5f900ba2f127b3b0",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md": "5016b25197389ac6461edca2e4738697ce5755fd",
