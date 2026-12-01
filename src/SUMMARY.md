@@ -768,6 +768,7 @@
 - [Izvlačenje osetljivih informacija sa veb-stranice](pentesting-web/sensitive-information-exfiltration.md)
 - [Curenje informacija preko Referer zaglavlja i Referrer Policy-ja](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: testiranje Intruder-a i sesija](pentesting-web/burp-suite.md)
+  - [Burp MCP: pregled saobraćaja uz pomoć LLM-a](pentesting-web/burp-mcp.md)
 - [Tehnike reflektovanja - PoC-ovi i podsetnik za poliglote](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Spisak ranjivosti veba](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [Zaobilaženje 2FA/MFA/OTP-a](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [Metodologija bezbednosti AI agenata](AI/AI-Agent-Security-Methodology.md)
   - [Duboko učenje AI-ja (metodologija bezbednosti AI-ja) / duboko učenje AI-ja / metodologija bezbednosti AI-ja](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Adverzarijalni napadi vođeni mehanističkom interpretabilnošću](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: pregled saobraćaja uz pomoć LLM-a](AI/AI-Burp-MCP.md)
   - [Bezbednost AI-ja i MCP-a](AI/AI-MCP-Servers.md)
   - [Bezbednost A2A protokola](AI/AI-A2A-Protocol.md)
   - [Priprema podataka za AI modele](AI/AI-Model-Data-Preparation-and-Evaluation.md)
