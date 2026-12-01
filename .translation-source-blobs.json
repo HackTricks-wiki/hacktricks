@@ -67,6 +67,7 @@
     "src/linux-hardening/main-system-information/filesystem-inodes-and-recovery.md": "b9b05f0feec2a110c184a917143106f9f1151c78",
     "src/linux-hardening/network-information/local-network-and-socket-triage.md": "caf46aa28914f7e68c59fabf712a58802cfba8b3",
     "src/linux-hardening/post-exploitation/README.md": "a916ce5d91cde72ac68d15a9faa01e47ab06b2e5",
+    "src/linux-hardening/processes-crontab-systemd-dbus/cron-and-systemd-timers.md": "0a02533ba1ab456217aba6cd0db62dc699887bad",
     "src/linux-hardening/software-information/databases-and-secret-material.md": "0b0c5b74198c3d2db3e065fd0a74169e4a722bf1",
     "src/linux-hardening/software-information/logstash.md": "1b30b43d934971ed895423e787e3738ad954ebe5",
     "src/macos-hardening/macos-red-teaming/macos-mdm/README.md": "7c8f03c4562939c9bc73c47b190a01851e4cdb7a",
