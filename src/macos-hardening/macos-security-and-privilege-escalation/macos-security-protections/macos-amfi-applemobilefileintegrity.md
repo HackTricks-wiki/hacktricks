@@ -24,8 +24,8 @@ AMFI **MACF** policies का उपयोग करता है और start �
 - **`cred_label_associate`**: AMFI के mac label slot को label के साथ update करता है
 - **`cred_label_destroy`**: AMFI का mac label slot remove करता है
 - **`cred_label_init`**: AMFI के mac label slot में 0 move करता है
-- **`cred_label_update_execve:`**: यह process के entitlements check करता है ताकि पता लगाया जा सके कि उसे labels modify करने की अनुमति होनी चाहिए या नहीं।
-- **`file_check_mmap:`**: यह check करता है कि mmap memory acquire करके उसे executable के रूप में set कर रहा है या नहीं। ऐसी स्थिति में यह check करता है कि library validation आवश्यक है या नहीं और यदि आवश्यक हो, तो library validation function call करता है।
+- **`cred_label_update_execve`**:: यह process के entitlements check करता है ताकि पता लगाया जा सके कि उसे labels modify करने की अनुमति होनी चाहिए या नहीं।
+- **`file_check_mmap`**:: यह check करता है कि mmap memory acquire करके उसे executable के रूप में set कर रहा है या नहीं। ऐसी स्थिति में यह check करता है कि library validation आवश्यक है या नहीं और यदि आवश्यक हो, तो library validation function call करता है।
 - **`file_check_library_validation`**: यह library validation function call करता है, जो अन्य बातों के साथ यह check करता है कि कोई platform binary किसी अन्य platform binary को load कर रही है या नहीं, अथवा process और नई loaded file का TeamID समान है या नहीं। कुछ entitlements किसी भी library को load करने की अनुमति भी देंगे।
 - **`policy_initbsd`**: Trusted NVRAM Keys set up करता है
 - **`policy_syscall`**: यह DYLD policies check करता है, जैसे कि binary में unrestricted segments हैं या नहीं, env vars को allow करना चाहिए या नहीं... इसे तब भी call किया जाता है जब कोई process `amfi_check_dyld_policy_self()` के माध्यम से start होता है।
@@ -37,7 +37,7 @@ AMFI **MACF** policies का उपयोग करता है और start �
 - **`proc_check_mprotect`**: यदि `mprotect` को `VM_PROT_TRUSTED` flag के साथ call किया जाता है, तो deny करता है; यह flag दर्शाता है कि region को valid code signature वाले region की तरह treat किया जाना चाहिए।
 - **`vnode_check_exec`**: Executable files को memory में load किए जाने पर call किया जाता है और `cs_hard | cs_kill` set करता है, जो किसी भी page के invalid होने पर process को kill कर देगा<sup>[[2]](#references)</sup>
 - **`vnode_check_getextattr`**: MacOS: `com.apple.root.installed` और `isVnodeQuarantined()` check करता है
-- **`vnode_check_setextattr`**: `get` के समान + `com.apple.private.allow-bless` और internal-installer-equivalent entitlement
+- **`vnode_check_setextattr`**: get के समान + com.apple.private.allow-bless और internal-installer-equivalent entitlement
 - **`vnode_check_signature`**: वह code जो entitlements, trust cache और `amfid` का उपयोग करके code signature check करने के लिए XNU को call करता है<sup>[[3]](#references)</sup>
 - **`proc_check_run_cs_invalid`**: यह `ptrace()` calls (`PT_ATTACH` और `PT_TRACE_ME`) को intercept करता है। यह `get-task-allow`, `run-invalid-allow` और `run-unsigned-code` में से किसी भी entitlement को check करता है और यदि कोई भी नहीं है, तो check करता है कि debugging permitted है या नहीं।
 - **`proc_check_map_anon`**: यदि mmap को **`MAP_JIT`** flag के साथ call किया जाता है, तो AMFI `dynamic-codesigning` entitlement check करेगा।
@@ -47,23 +47,23 @@ AMFI **MACF** policies का उपयोग करता है और start �
 kextstat | grep " 19 " | cut -c2-5,50- | cut -d '(' -f1
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
-8   com.apple.kec.corecrypto
-19   com.apple.driver.AppleMobileFileIntegrity
-22   com.apple.security.sandbox
-24   com.apple.AppleSystemPolicy
-67   com.apple.iokit.IOUSBHostFamily
-70   com.apple.driver.AppleUSBTDM
-71   com.apple.driver.AppleSEPKeyStore
-74   com.apple.iokit.EndpointSecurity
-81   com.apple.iokit.IOUserEthernet
-101   com.apple.iokit.IO80211Family
-102   com.apple.driver.AppleBCMWLANCore
-118   com.apple.driver.AppleEmbeddedUSBHost
-134   com.apple.iokit.IOGPUFamily
-135   com.apple.AGXG13X
-137   com.apple.iokit.IOMobileGraphicsFamily
-138   com.apple.iokit.IOMobileGraphicsFamily-DCP
-162   com.apple.iokit.IONVMeFamily
+   8   com.apple.kec.corecrypto
+  19   com.apple.driver.AppleMobileFileIntegrity
+  22   com.apple.security.sandbox
+  24   com.apple.AppleSystemPolicy
+  67   com.apple.iokit.IOUSBHostFamily
+  70   com.apple.driver.AppleUSBTDM
+  71   com.apple.driver.AppleSEPKeyStore
+  74   com.apple.iokit.EndpointSecurity
+  81   com.apple.iokit.IOUserEthernet
+ 101   com.apple.iokit.IO80211Family
+ 102   com.apple.driver.AppleBCMWLANCore
+ 118   com.apple.driver.AppleEmbeddedUSBHost
+ 134   com.apple.iokit.IOGPUFamily
+ 135   com.apple.AGXG13X
+ 137   com.apple.iokit.IOMobileGraphicsFamily
+ 138   com.apple.iokit.IOMobileGraphicsFamily-DCP
+ 162   com.apple.iokit.IONVMeFamily
 ```
 ## amfid
 
@@ -74,7 +74,7 @@ No variant specified, falling back to release
 
 `amfid` से किसी binary की जाँच करने का request किए जाने और उसके response को debugging करके तथा `mach_msg` में breakpoint सेट करके देखना संभव है।
 
-जब special port के माध्यम से कोई message प्राप्त होता है, तो प्रत्येक function को उस function तक भेजने के लिए MIG का उपयोग किया जाता है जिसे वह call कर रहा है। मुख्य functions को reverse किया गया और book में समझाया गया है।
+जब special port के माध्यम से कोई message प्राप्त होता है, तो प्रत्येक function को उस function तक भेजने के लिए **MIG** का उपयोग किया जाता है जिसे वह call कर रहा है। मुख्य functions को reverse किया गया और book में समझाया गया है।
 
 ### DYLD policy और library validation
 
@@ -86,7 +86,7 @@ BIN=/path/to/app/Contents/MacOS/binary
 
 # Interesting AMFI-related entitlements
 codesign -d --entitlements :- "$BIN" 2>&1 | \
-egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
+  egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
 
 # Runtime flags / TeamID / hardened-runtime metadata
 codesign -dvvv "$BIN" 2>&1 | egrep "TeamIdentifier=|Runtime Version|flags="
