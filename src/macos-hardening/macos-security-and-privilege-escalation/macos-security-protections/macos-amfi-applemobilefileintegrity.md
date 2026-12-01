@@ -37,7 +37,7 @@ AMFI は **MACF** policies を使用し、起動した時点で hooks を登録�
 - **`proc_check_mprotect`**: `mprotect` が、region を valid code signature があるものとして扱う必要があることを示す flag `VM_PROT_TRUSTED` とともに呼び出された場合は deny
 - **`vnode_check_exec`**: executable files が memory に load された際に呼び出され、`cs_hard | cs_kill` を設定します。これにより、いずれかの pages が invalid になると process が kill されます<sup>[[2]](#references)</sup>
 - **`vnode_check_getextattr`**: MacOS: `com.apple.root.installed` と `isVnodeQuarantined()` を確認
-- **`vnode_check_setextattr`**: get に加えて、`com.apple.private.allow-bless` および internal-installer-equivalent entitlement を確認
+- **`vnode_check_setextattr`**: get に加えて、com.apple.private.allow-bless および internal-installer-equivalent entitlement を確認
 - **`vnode_check_signature`**: entitlements、trust cache、`amfid` を使用して code signature を確認するために XNU を呼び出す code<sup>[[3]](#references)</sup>
 - **`proc_check_run_cs_invalid`**: `ptrace()` calls（`PT_ATTACH` および `PT_TRACE_ME`）を intercept します。`get-task-allow`、`run-invalid-allow`、`run-unsigned-code` のいずれかの entitlements を確認し、どれもない場合は debugging が許可されているかを確認します。
 - **`proc_check_map_anon`**: mmap が **`MAP_JIT`** flag とともに呼び出された場合、AMFI は `dynamic-codesigning` entitlement を確認します。
@@ -47,23 +47,23 @@ AMFI は **MACF** policies を使用し、起動した時点で hooks を登録�
 kextstat | grep " 19 " | cut -c2-5,50- | cut -d '(' -f1
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
-8   com.apple.kec.corecrypto
-19   com.apple.driver.AppleMobileFileIntegrity
-22   com.apple.security.sandbox
-24   com.apple.AppleSystemPolicy
-67   com.apple.iokit.IOUSBHostFamily
-70   com.apple.driver.AppleUSBTDM
-71   com.apple.driver.AppleSEPKeyStore
-74   com.apple.iokit.EndpointSecurity
-81   com.apple.iokit.IOUserEthernet
-101   com.apple.iokit.IO80211Family
-102   com.apple.driver.AppleBCMWLANCore
-118   com.apple.driver.AppleEmbeddedUSBHost
-134   com.apple.iokit.IOGPUFamily
-135   com.apple.AGXG13X
-137   com.apple.iokit.IOMobileGraphicsFamily
-138   com.apple.iokit.IOMobileGraphicsFamily-DCP
-162   com.apple.iokit.IONVMeFamily
+   8   com.apple.kec.corecrypto
+  19   com.apple.driver.AppleMobileFileIntegrity
+  22   com.apple.security.sandbox
+  24   com.apple.AppleSystemPolicy
+  67   com.apple.iokit.IOUSBHostFamily
+  70   com.apple.driver.AppleUSBTDM
+  71   com.apple.driver.AppleSEPKeyStore
+  74   com.apple.iokit.EndpointSecurity
+  81   com.apple.iokit.IOUserEthernet
+ 101   com.apple.iokit.IO80211Family
+ 102   com.apple.driver.AppleBCMWLANCore
+ 118   com.apple.driver.AppleEmbeddedUSBHost
+ 134   com.apple.iokit.IOGPUFamily
+ 135   com.apple.AGXG13X
+ 137   com.apple.iokit.IOMobileGraphicsFamily
+ 138   com.apple.iokit.IOMobileGraphicsFamily-DCP
+ 162   com.apple.iokit.IONVMeFamily
 ```
 ## amfid
 
@@ -86,7 +86,7 @@ BIN=/path/to/app/Contents/MacOS/binary
 
 # Interesting AMFI-related entitlements
 codesign -d --entitlements :- "$BIN" 2>&1 | \
-egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
+  egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
 
 # Runtime flags / TeamID / hardened-runtime metadata
 codesign -dvvv "$BIN" 2>&1 | egrep "TeamIdentifier=|Runtime Version|flags="
@@ -107,7 +107,7 @@ openssl asn1parse -inform der -in /path/to/profile
 
 security cms -D -i /path/to/profile
 ```
-Although sometimes referred as certificated, these provisioning profiles have more than a certificate:
+プロビジョニングプロファイルを「証明書」と呼ぶこともありますが、プロファイルには証明書以外の情報も含まれます。
 
 - **AppIDName:** Application Identifier
 - **AppleInternalProfile**: これが Apple Internal profile であることを示す
