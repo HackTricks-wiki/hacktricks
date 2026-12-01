@@ -4,7 +4,7 @@
 
 ## 기본 정보
 
-**Grand Central Dispatch (GCD)**는 **libdispatch** (`libdispatch.dyld`)라고도 하며, macOS와 iOS 모두에서 사용할 수 있습니다. 이는 멀티코어 하드웨어에서 동시성(멀티스레드) 실행을 위한 애플리케이션 지원을 최적화하기 위해 Apple이 개발한 기술입니다.<sup>[[4]](#references)</sup>
+**Grand Central Dispatch (GCD)** 는 **libdispatch** (`libdispatch.dyld`)라고도 하며, macOS와 iOS 모두에서 사용할 수 있습니다. 이는 멀티코어 하드웨어에서 동시성(멀티스레드) 실행을 위한 애플리케이션 지원을 최적화하기 위해 Apple이 개발한 기술입니다.<sup>[[4]](#references)</sup>
 
 **GCD**는 애플리케이션이 **block objects** 형태로 **task를 제출**할 수 있는 **FIFO queue**를 제공하고 관리합니다. dispatch queue에 제출된 block은 시스템이 전적으로 관리하는 **thread pool에서 실행**됩니다. GCD는 dispatch queue의 task를 실행하기 위한 thread를 자동으로 생성하고, 해당 task가 사용 가능한 코어에서 실행되도록 스케줄링합니다.<sup>[[1]](#references)</sup>
 
@@ -19,19 +19,19 @@ block은 **self-contained code section**(인자를 받고 값을 반환하는 fu
 하지만 compiler level에서 block은 존재하지 않고 `os_object`입니다. 이러한 object는 각각 두 개의 structure로 구성됩니다.
 
 - **block literal**:
-- **`isa`** field로 시작하며, 이는 block의 class를 가리킵니다.
-- `NSConcreteGlobalBlock` (`__DATA.__const`의 block)
-- `NSConcreteMallocBlock` (heap의 block)
-- `NSConcreateStackBlock` (stack의 block)
-- block descriptor에 존재하는 field를 나타내는 **`flags`**와 일부 reserved byte가 있습니다.
-- 호출할 function pointer
-- block descriptor에 대한 pointer
-- block이 import한 variable(있는 경우)
+  - **`isa`** field로 시작하며, 이는 block의 class를 가리킵니다.
+    - `NSConcreteGlobalBlock` (`__DATA.__const`의 block)
+    - `NSConcreteMallocBlock` (heap의 block)
+    - `NSConcreateStackBlock` (stack의 block)
+  - block descriptor에 존재하는 field를 나타내는 **`flags`** 와 일부 reserved byte가 있습니다.
+  - 호출할 function pointer
+  - block descriptor에 대한 pointer
+  - block이 import한 variable(있는 경우)
 - **block descriptor**: 크기는 이전의 flags에 표시된 현재 data에 따라 달라집니다.
-- 일부 reserved byte가 있습니다.
-- block의 size
-- parameter에 필요한 공간의 크기를 확인하기 위한 Objective-C style signature에 대한 pointer가 일반적으로 있습니다(`BLOCK_HAS_SIGNATURE` flag).
-- variable이 참조되는 경우, 이 block은 copy helper(시작 시 값을 복사)와 dispose helper(해제)에 대한 pointer도 가집니다.
+  - 일부 reserved byte가 있습니다.
+  - block의 size
+  - parameter에 필요한 공간의 크기를 확인하기 위한 Objective-C style signature에 대한 pointer가 일반적으로 있습니다(`BLOCK_HAS_SIGNATURE` flag).
+  - 블록이 변수를 참조하면 복사와 해제를 담당하는 보조 함수의 포인터를 포함할 수 있습니다. 블록을 복사할 때 복사 함수는 참조를 유지하거나 다른 방식으로 수명을 관리하는 캡처 값을 옮깁니다. 복사본이 소멸하면 해제 함수가 해당 상태를 해제합니다.
 
 ### Queues
 
@@ -61,11 +61,11 @@ Default queue:
 
 #### Attributes
 
-**`dispatch_queue_create`**로 queue를 생성할 때 세 번째 인자는 `dispatch_queue_attr_t`이며, 일반적으로 `DISPATCH_QUEUE_SERIAL`(실제로는 NULL)이거나 queue의 일부 parameter를 제어할 수 있는 `dispatch_queue_attr_t` structure에 대한 pointer인 `DISPATCH_QUEUE_CONCURRENT`입니다.
+**`dispatch_queue_create`** 로 queue를 생성할 때 세 번째 인자는 `dispatch_queue_attr_t`이며, 일반적으로 `DISPATCH_QUEUE_SERIAL`(실제로는 NULL)이거나 queue의 일부 parameter를 제어할 수 있는 `dispatch_queue_attr_t` structure에 대한 pointer인 `DISPATCH_QUEUE_CONCURRENT`입니다.
 
 ### Dispatch objects
 
-libdispatch가 사용하는 object는 여러 가지가 있으며, queue와 block은 그중 두 가지일 뿐입니다. `dispatch_object_create`를 사용해 이러한 object를 생성할 수 있습니다.<sup>[[1]](#references)[[2]](#references)</sup>
+libdispatch는 큐와 블록을 비롯한 여러 종류의 객체를 사용합니다. 예전 리버스 엔지니어링 기록에는 `dispatch_object_create` 라는 범용 생성 경로가 나올 수 있습니다. 이 이름은 디컴파일러 출력이나 오래된 기록을 이해하는 데 도움이 됩니다. 현재 libdispatch 헤더에는 이 이름의 공개 범용 생성자가 없습니다. 코드는 `dispatch_queue_create`, `dispatch_group_create`, `dispatch_semaphore_create` 또는 `dispatch_source_create` 등 각 객체 유형에 맞는 API로 객체를 만듭니다. 디스패치 소스는 공개 API에 문서화되어 있으며 libdispatch 소스 코드에 구현되어 있습니다.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`: Data block
@@ -90,87 +90,93 @@ Objective-C에는 block을 parallel하게 실행하도록 보내는 여러 funct
 이 function들은 다음 parameter를 받습니다: [**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 다음은 **Block의 struct**입니다:
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
-그리고 다음은 **`dispatch_async`**와 함께 **병렬 처리**를 사용하는 예시입니다:
+그리고 다음은 **`dispatch_async`** 와 함께 **병렬 처리**를 사용하는 예시입니다:
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
-**`libswiftDispatch`**는 원래 C로 작성된 Grand Central Dispatch (GCD) framework에 **Swift bindings**를 제공하는 library입니다.\
+**`libswiftDispatch`** 는 원래 C로 작성된 Grand Central Dispatch (GCD) framework에 **Swift bindings**를 제공하는 library입니다.\
 **`libswiftDispatch`** library는 C GCD APIs를 더욱 Swift 친화적인 interface로 wrapping하여, Swift developers가 GCD를 더 쉽고 직관적으로 사용할 수 있도록 합니다.
 
 - **`DispatchQueue.global().sync{ ... }`**
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **Code example**:
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 다음 Frida script를 사용하면 여러 `dispatch` 함수에 **hook**하여 queue name, backtrace 및 block을 추출할 수 있습니다: [**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js).
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 현재 Ghidra는 ObjectiveC **`dispatch_block_t`** 구조체와 **`swift_dispatch_block`** 구조체를 모두 이해하지 못합니다.
@@ -202,7 +209,7 @@ Backtrace:
 
 <figure><img src="../../images/image (1164).png" alt="" width="563"><figcaption></figcaption></figure>
 
-변수를 마우스 오른쪽 버튼으로 클릭 -> Retype Variable을 선택한 다음, 이 경우에는 **`swift_dispatch_block`**을 선택합니다:
+변수를 마우스 오른쪽 버튼으로 클릭 -> Retype Variable을 선택한 다음, 이 경우에는 **`swift_dispatch_block`** 을 선택합니다:
 
 <figure><img src="../../images/image (1165).png" alt="" width="563"><figcaption></figcaption></figure>
 
