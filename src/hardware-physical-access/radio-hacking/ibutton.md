@@ -4,7 +4,7 @@
 
 ## Giới thiệu
 
-iButton là tên gọi chung cho một khóa nhận dạng điện tử được đóng gói trong **vỏ kim loại hình đồng xu**. Thiết bị này còn được gọi là bộ nhớ Dallas Touch hoặc bộ nhớ tiếp xúc. Dù thường bị gọi nhầm là khóa “từ tính”, nhưng bên trong **không có gì mang tính từ tính**. Thực tế, bên trong có một **vi mạch** hoàn chỉnh hoạt động theo giao thức kỹ thuật số.<sup>[[1]](#references)</sup>
+iButton là tên gọi chung cho một khóa nhận dạng điện tử được đóng gói trong **vỏ kim loại hình đồng xu**. Thiết bị này còn được gọi là bộ nhớ **Dallas Touch** hoặc bộ nhớ tiếp xúc. Dù thường bị gọi nhầm là khóa “từ tính”, nhưng bên trong **không có gì mang tính từ tính**. Thực tế, bên trong có một **vi mạch** hoàn chỉnh hoạt động theo giao thức kỹ thuật số.<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
