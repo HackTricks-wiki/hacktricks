@@ -40,7 +40,7 @@ Với [**SigDigger** ](https://github.com/BatchDrake/SigDigger), hãy đồng b�
 
 ## Một số thủ thuật hữu ích
 
-- Khi thiết bị gửi các burst thông tin, **phần đầu tiên thường là preamble**, vì vậy bạn **không cần lo lắng** nếu **không tìm thấy thông tin** ở đó **hoặc nếu có một vài lỗi**.
+- Khi thiết bị gửi các burst thông tin, **phần đầu tiên thường là preamble**, vì vậy bạn **không** cần **lo lắng** nếu **không tìm thấy thông tin** ở đó **hoặc nếu có một vài lỗi**.
 - Trong các frame thông tin, bạn thường sẽ **thấy các frame khác nhau được căn chỉnh với nhau**:
 
 ![Đồng bộ hóa với kênh vô tuyến - Một số thủ thuật hữu ích: Trong các frame thông tin, bạn thường sẽ thấy các frame khác nhau được căn chỉnh với nhau](<../../images/image (1076).png>)
