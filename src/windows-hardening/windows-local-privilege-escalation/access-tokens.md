@@ -52,9 +52,9 @@ SeIncreaseWorkingSetPrivilege Increase a process working set       Disabled
 SeTimeZonePrivilege           Change the time zone                 Disabled
 ```
 
-or using _Process Explorer_ from Sysinternals（选择进程并访问“Security”选项卡）：
+也可以使用 Sysinternals 的 _Process Explorer_（选择进程并访问“Security”选项卡）：
 
-![Access Tokens - Access Tokens: or using Process Explorer from Sysinternals (select process and access"Security" tab)](<../../images/image (772).png>)
+![Sysinternals Process Explorer 中所选进程的 Security 选项卡](<../../images/image (772).png>)
 
 ### 本地管理员
 
