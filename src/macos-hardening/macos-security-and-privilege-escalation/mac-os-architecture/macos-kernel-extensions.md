@@ -36,11 +36,11 @@ Očigledno, ovo je toliko moćno da je **učitavanje kernel extension-a kompliko
 U Catalina verziji proces je izgledao ovako: Zanimljivo je primetiti da se proces **verifikacije** odvija u **userland-u**. Međutim, samo aplikacije sa **`com.apple.private.security.kext-management`** grant-om mogu **zahtevati od kernela da učita extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
 1. **`kextutil`** cli **pokreće** proces **verifikacije** za učitavanje extension-a
-- Komunicira sa **`kextd`** slanjem zahteva putem **Mach service-a**.
+   - Komunicira sa **`kextd`** slanjem zahteva putem **Mach service-a**.
 2. **`kextd`** proverava nekoliko stvari, kao što je **signature**
-- Komunicira sa **`syspolicyd`** da bi **proverio** da li extension može biti **učitan**.
+   - Komunicira sa **`syspolicyd`** da bi **proverio** da li extension može biti **učitan**.
 3. **`syspolicyd`** će **prikazati upit** **korisniku** ako extension prethodno nije bio učitan.
-- **`syspolicyd`** će prijaviti rezultat procesu **`kextd`**
+   - **`syspolicyd`** će prijaviti rezultat procesu **`kextd`**
 4. **`kextd`** će konačno moći da **naloži kernelu da učita** extension
 
 Ako **`kextd`** nije dostupan, **`kextutil`** može da izvrši iste provere.
@@ -103,15 +103,15 @@ IMG4 file format je container format koji Apple koristi na svojim iOS i macOS ur
 Obično se sastoji od sledećih komponenti:
 
 - **Payload (IM4P)**:
-- Često compressed (LZFSE4, LZSS, …)
-- Opciono encrypted
+  - Često compressed (LZFSE4, LZSS, …)
+  - Opciono encrypted
 - **Manifest (IM4M)**:
-- Sadrži Signature
-- Dodatni Key/Value dictionary
+  - Sadrži Signature
+  - Dodatni Key/Value dictionary
 - **Restore Info (IM4R)**:
-- Poznat i kao APNonce
-- Sprečava replay nekih update-a
-- OPTIONAL: Obično se ne nalazi
+  - Poznat i kao APNonce
+  - Sprečava replay nekih update-a
+  - OPTIONAL: Obično se ne nalazi
 
 Dekompresujte Kernelcache:
 ```bash
@@ -128,7 +128,7 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
 #### Disarm simboli za kernel
 
@@ -176,7 +176,7 @@ ipsw img4 im4p extract out/Firmware/kernelcache*.im4p -o kcache.raw
 ```
 Druga opcija za **extract** fajlova počinje promenom ekstenzije sa `.ipsw` na `.zip` i **unzip**ovanjem.
 
-Nakon **extract**ovanja firmware-a dobićete fajl poput: **`kernelcache.release.iphone14`**. On je u **IMG4** formatu, a zanimljive informacije možete **extract**ovati pomoću:
+Nakon raspakivanja firmvera dobićete fajl poput: **`kernelcache.release.iphone14`**. On je u **IMG4** formatu, a zanimljive informacije možete izdvojiti pomoću:
 
 [**pyimg4**](https://github.com/m1stadev/PyIMG4)**:**
 ```bash
@@ -264,7 +264,7 @@ sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Exam
 ```
 > ℹ️  KDP izlaže samo **read-only** interfejs. Za dinamičku instrumentaciju moraćete da zakrpite binarni fajl na disku, iskoristite **kernel function hooking** (npr. `mach_override`) ili migrirate driver u **hypervisor** radi potpunog read/write pristupa.
 
-## Reference
+## <span class="translation-source-anchor" id="references"></span>Reference
 
 - [1] [DriverKit security for macOS - Apple Platform Security Guide](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
 - [2] [Analyzing CVE-2024-44243, a macOS System Integrity Protection bypass through kernel extensions - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
