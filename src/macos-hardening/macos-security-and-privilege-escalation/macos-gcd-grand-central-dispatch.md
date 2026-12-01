@@ -217,7 +217,7 @@ Ghidra schreibt automatisch alles neu:
 
 <figure><img src="../../images/image (1166).png" alt="" width="563"><figcaption></figcaption></figure>
 
-## Referenzen
+## <span class="translation-source-anchor" id="references"></span>Referenzen
 
 - [1] [libdispatch — `src/queue.c` (Implementierung von Queue und Thread-Pool)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/queue.c)
 - [2] [libdispatch — `src/source.c` (dispatch sources)](https://github.com/apple-oss-distributions/libdispatch/blob/main/src/source.c)
