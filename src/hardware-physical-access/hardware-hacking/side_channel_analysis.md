@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Mashambulizi ya side-channel hufichua siri kwa kuchunguza "leakage" ya kimwili au ya usanifu mdogo inayohusiana na hali ya ndani, lakini ambayo si sehemu ya kiolesura cha kimantiki cha kifaa. Mifano inaanzia kupima mkondo wa umeme unaotumiwa papo hapo na smart-card hadi kutumia vibaya athari za usimamizi wa nishati ya CPU kupitia mtandao.
+Mashambulizi ya side-channel hufichua siri kwa kuchunguza "leakage" ya kimwili au ya usanifu mdogo *inayohusiana* na hali ya ndani, lakini ambayo *si* sehemu ya kiolesura cha kimantiki cha kifaa. Mifano inaanzia kupima mkondo wa umeme unaotumiwa papo hapo na smart-card hadi kutumia vibaya athari za usimamizi wa nishati ya CPU kupitia mtandao.
 
 Kwa kifaa lengwa chenye hardware ya ARM debug inayofikika, [CoreSight ETM tracing over SWO](arm-coresight-instruction-tracing.md) inaweza kutoa marejeo ya njia ya utekelezaji pamoja na vipimo vya power au EM; hii ni debug trace, si njia ya leakage.<sup>[[17]](#references)</sup>
 
