@@ -21,17 +21,17 @@ After extracting a KDS root key, an attacker can derive passwords for accounts t
 
 ### Prerequisites
 
-* The relevant KDS root-key object, usually obtained with Enterprise Admin / forest-root Domain Admin rights, `SYSTEM` on a DC, or from an exposed DC database or backup.<sup>[[1]](#references)[[2]](#references)</sup>
+* The relevant KDS root-key object, usually obtained with Enterprise Admin / forest-root Domain Admin rights, `SYSTEM` on a writable DC, or from an exposed writable-DC database or backup.<sup>[[1]](#references)[[2]](#references)[[6]](#references)</sup>
 * The target account's SID, DNS domain, forest name, and `sAMAccountName`.<sup>[[1]](#references)[[2]](#references)</sup>
 * For direct gMSA computation, its base64-encoded `msDS-ManagedPasswordId`; for Golden dMSA this can instead be guessed.<sup>[[1]](#references)[[2]](#references)</sup>
 * An x64 Windows host with .NET Framework 4.7.2 for [`GoldenDMSA`](https://github.com/Semperis/GoldenDMSA).<sup>[[3]](#references)</sup>
 
 ### Phase 1 - Extract the KDS root key
 
-`GoldenDMSA` and [`GoldenGMSA`](https://github.com/Semperis/GoldenGMSA) export the root-key object fields as a base64 blob. Without a domain argument, the tools query the forest root and require suitable privileged directory access. With the domain/forest argument, `SYSTEM` on a DC can query that DC's local Configuration naming-context replica.<sup>[[1]](#references)[[2]](#references)</sup>
+`GoldenDMSA` and [`GoldenGMSA`](https://github.com/Semperis/GoldenGMSA) export the root-key object fields as a base64 blob. Without a domain argument, the tools query the forest root and require suitable privileged directory access.<sup>[[1]](#references)[[2]](#references)</sup> With the domain/forest argument, `SYSTEM` on a writable DC can query that DC's local Configuration naming-context replica.<sup>[[1]](#references)[[2]](#references)[[6]](#references)</sup>
 
 ```cmd
-:: GoldenDMSA: Enterprise Admin, or SYSTEM on a DC with --domain
+:: GoldenDMSA: Enterprise Admin, or SYSTEM on a writable DC with --domain
 GoldendMSA.exe kds
 GoldendMSA.exe kds -g KDS_ROOT_KEY_GUID
 GoldendMSA.exe kds --domain child.example.local
@@ -88,12 +88,26 @@ GoldenGMSA.exe compute --sid ACCOUNT_SID --kdskey KDS_ROOT_KEY_BASE64 --pwdid MA
 
 The NTLM result can be used where NTLM is accepted; the AES key can be used for overpass-the-hash / TGT requests where the managed account is AES-only. This gives the privileges, SPNs, delegation configuration, and resource access of the compromised managed service account without adding the attacker's machine to `PrincipalsAllowedToRetrieveManagedPassword`.<sup>[[1]](#references)[[2]](#references)</sup>
 
+### Offline derivation from a DC database backup
+
+For database acquisition, see [stealing Windows credentials](../stealing-credentials/).
+
+If you already have an `ntds.dit` copy from a **writable** DC, DSInternals `Get-ADDBServiceAccount` reads the gMSA/dMSA objects and KDS root keys from that copy and derives the managed accounts' NT hash and Kerberos keys without LDAP queries or the online dMSA candidate-validation loop.<sup>[[6]](#references)[[7]](#references)</sup> It does not need a `SYSTEM` hive or BootKey because these inputs are not encrypted in the database.<sup>[[7]](#references)</sup>
+
+```powershell
+Import-Module DSInternals
+Get-ADDBServiceAccount -DatabasePath 'C:\ADBackup\ntds.dit'
+Get-ADDBServiceAccount -DatabasePath 'C:\ADBackup\ntds.dit' -EffectiveTime (Get-Date).AddMonths(1)
+```
+
+`-EffectiveTime` selects the key cycle to derive, so even an older backup can yield a current or future key **if** it contains the account and the KDS root key that remain in use.<sup>[[6]](#references)[[7]](#references)</sup> This is not a route through an RODC backup: `msKds-RootKeyData` is in the RODC filtered attribute set, and the cmdlet does not support RODC databases.<sup>[[6]](#references)[[7]](#references)</sup>
+
 ### Cross-domain Configuration-partition abuse
 
-KDS root-key objects live in the forest Configuration naming context, which is replicated to DCs in child domains. Consequently, `SYSTEM` on a child-domain DC can read the forest-root KDS material from the child DC's local replica, even though child Domain Admins cannot read the object from a forest-root DC directly. If the attacker can also read a parent-domain gMSA's `msDS-ManagedPasswordId`, GoldenGMSA can calculate that parent account's password; SID filtering does not prevent this cryptographic attack.<sup>[[5]](#references)</sup>
+KDS root-key objects live in the forest Configuration naming context.<sup>[[5]](#references)</sup> Their key material reaches writable DCs in child domains, but `msKds-RootKeyData` is filtered from RODCs.<sup>[[5]](#references)[[6]](#references)</sup> Consequently, `SYSTEM` on a writable child-domain DC can read the forest-root KDS material from the local replica, even though child Domain Admins cannot read the object from a forest-root DC directly.<sup>[[5]](#references)</sup> If the attacker can also read a parent-domain gMSA's `msDS-ManagedPasswordId`, GoldenGMSA can calculate that parent account's password; SID filtering does not prevent this cryptographic attack.<sup>[[5]](#references)</sup>
 
 ```cmd
-:: Run as SYSTEM on a child.example.local DC
+:: Run as SYSTEM on a writable child.example.local DC
 GoldenGMSA.exe kdsinfo --forest child.example.local
 
 :: Query target metadata in the parent, then combine both inputs
@@ -111,6 +125,7 @@ GoldenGMSA.exe compute --sid PARENT_GMSA_SID --domain example.local --forest chi
 
 ## Tooling
 
+* [`DSInternals`](https://github.com/MichaelGrafnetter/DSInternals) - offline managed-account key derivation from a writable DC database backup.<sup>[[7]](#references)</sup>
 * [`Semperis/GoldenDMSA`](https://github.com/Semperis/GoldenDMSA) - dMSA/gMSA enumeration, identifier generation, 1,024-candidate validation, password computation, and NTLM/AES conversion.<sup>[[3]](#references)</sup>
 * [`Semperis/GoldenGMSA`](https://github.com/Semperis/GoldenGMSA/) - gMSA/KDS enumeration and online, offline, and cross-domain password computation.<sup>[[2]](#references)</sup>
 * [`Rubeus`](https://github.com/GhostPack/Rubeus) and [`Impacket`](https://github.com/fortra/impacket) - use or validate the derived NTLM/AES keys in authorised testing.
@@ -124,4 +139,6 @@ GoldenGMSA.exe compute --sid PARENT_GMSA_SID --domain example.local --forest chi
 - [3] [Semperis/GoldenDMSA GitHub repository](https://github.com/Semperis/GoldenDMSA)
 - [4] [Microsoft - How to recover from a Golden gMSA attack](https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/recover-from-golden-gmsa-attack)
 - [5] [SID filter as security boundary between domains? Part 5 - Golden gMSA trust attack](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-5)
+- [6] [SpecterOps - Juicing ntds.dit Files to the Last Drop](https://specterops.io/blog/2025/08/14/juicing-ntds-dit-files-last-drop-dsinternals-powershell-active-directory-offline-attacks/)
+- [7] [DSInternals - Get-ADDBServiceAccount documentation](https://github.com/MichaelGrafnetter/DSInternals/blob/master/Documentation/PowerShell/Get-ADDBServiceAccount.md)
 {{#include ../../banners/hacktricks-training.md}}
