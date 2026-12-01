@@ -67,6 +67,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sip.md": "9d3eeb895e118cec172347c5695bf17789ffb835",
     "src/mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md": "46a59467b865f401828ddd6dcc13b80629bd0412",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
+    "src/mobile-pentesting/android-app-pentesting/smali-changes.md": "f212730fefb5cbf328e9ff9d72d90f420bf61598",
     "src/mobile-pentesting/ios-pentesting-checklist.md": "95e73e01e3d2bc7e0552799345126bcb1a375e4e",
     "src/mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md": "812a382434aac63867a909d910a4c5f773333e39",
     "src/mobile-pentesting/ios-pentesting/ios-serialisation-and-encoding.md": "037eb011c560588437887fdeca1a621ad50f1a76",
