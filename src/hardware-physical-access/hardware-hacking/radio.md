@@ -28,7 +28,7 @@ GUI davranışı ayarlarında, bilgisayarınız destekliyorsa birkaç seçeneği
 
 ![Temel Yapılandırma - Kullanım: Bir sinyali bir süre yakalayıp analiz etmek için "Push to capture" düğmesini gerektiği kadar basılı tutun](<../../images/image (960).png>)
 
-- SigDigger’ın **Tuner** özelliği **sinyalleri daha iyi yakalamanıza** yardımcı olur (ancak sinyalleri bozabilir de). İdeal olarak 0’dan başlayın ve eklenen **gürültü**, istediğiniz **sinyal iyileşmesinden** daha **fazla** olana kadar değeri artırın.
+- SigDigger’ın **Tuner** özelliği **sinyalleri daha iyi yakalamanıza** yardımcı olur (ancak sinyalleri bozabilir de). İdeal olarak 0’dan başlayın ve eklenen **gürültü**, istediğiniz **sinyal iyileşmesinden** daha **fazla** olana kadar **değeri artırın**.
 
 ![Yakalanan radyo sinyalini iyileştirmek için ayarlanmış SigDigger tuner denetimi](<../../images/image (1099).png>)
 
@@ -40,7 +40,7 @@ GUI davranışı ayarlarında, bilgisayarınız destekliyorsa birkaç seçeneği
 
 ## İlginç ipuçları
 
-- Bir cihaz bilgi patlamaları gönderirken genellikle **ilk kısım bir preamble olur**; bu nedenle orada **bilgi bulamazsanız** veya **bazı hatalar görürseniz** endişelenmeniz **gerekmez**.
+- Bir cihaz bilgi patlamaları gönderirken genellikle **ilk kısım bir preamble olur**; bu nedenle orada **bilgi bulamazsanız** veya **bazı hatalar görürseniz** **endişelenmeniz** **gerekmez**.
 - Bilgi çerçevelerinde genellikle **birbirleriyle hizalanmış farklı çerçeveler bulmanız gerekir**:
 
 ![Radyo kanalıyla senkronizasyon - İlginç ipuçları: Bilgi çerçevelerinde genellikle birbirleriyle hizalanmış farklı çerçeveler bulmanız gerekir](<../../images/image (1076).png>)
@@ -135,11 +135,11 @@ Sample düğmesine bastığınızda şu görünür:
 
 Örneğin **4 farklı genlik seviyesi** olsaydı, **Bits per symbol** değerini 2 olarak ayarlamanız ve en düşük seviyeden en yükseğe kadar seçim yapmanız gerekirdi.
 
-Son olarak **Zoom** değerini artırıp **Row size** değerini değiştirerek bitleri görebilirsiniz (tüm bitleri almak için hepsini seçip kopyalayabilirsiniz):
+Son olarak **Zoom** **değerini artırıp** **Row size** değerini değiştirerek bitleri görebilirsiniz (tüm bitleri almak için hepsini seçip kopyalayabilirsiniz):
 
 ![Bir sembol grubuyla - Bitleri alma: Son olarak Zoom değerini artırıp Row size değerini değiştirerek bitleri görebilirsiniz (tüm bitleri almak için hepsini seçip kopyalayabilirsiniz)](<../../images/image (276).png>)
 
-Sinyal sembol başına 1’den fazla bit içeriyorsa (örneğin 2), SigDigger hangi sembolün 00, 01, 10 veya 11 olduğunu bilemez; her birini farklı **gri tonlarıyla** gösterir (bitleri kopyalarsanız **0 ile 3 arasındaki sayıları** kullanır; bunları işlemeniz gerekir).
+Sinyal sembol başına 1’den fazla bit içeriyorsa (örneğin 2), SigDigger **hangi sembolün 00, 01, 10 veya 11 olduğunu bilemez**; her birini farklı **gri tonlarıyla** gösterir (bitleri kopyalarsanız **0 ile 3 arasındaki sayıları** kullanır; bunları işlemeniz gerekir).
 
 **Manchester** gibi line encoding yöntemlerinde, protokolde kullanılan kurala göre her geçerli geçiş çiftini (`01` veya `10`) bir veri bitine dönüştürün.
 

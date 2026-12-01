@@ -46,6 +46,7 @@
     "src/generic-methodologies-and-resources/python/basic-python.md": "f8171da4246ddba8761d62acb0ea724df804a22c",
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
+    "src/hardware-physical-access/hardware-hacking/radio.md": "1f2a7fe50a9aa700838305b27cdb03439bee37d7",
     "src/hardware-physical-access/hardware-hacking/spi.md": "2537c73a8c214ee8295d478dd58303dba07997ac",
     "src/hardware-physical-access/radio-hacking/ibutton.md": "06300b9d41ea324d0c63b0a3ab7a3e1b83221dfd",
     "src/linux-hardening/containers-namespaces/container-security/distroless.md": "2f343f880c13eefd9c8ad0df7c02da5c9e4ea6e1",
