@@ -91,7 +91,7 @@ anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists an
 [...]
 ```
 
-**`syspolicyd`** también expone un servidor XPC con distintas operaciones, como `assess`, `update`, `record` y `cancel`, a las que también se puede acceder mediante las API **`SecAssessment*`** de **`Security.framework`**. De hecho, **`spctl`** se comunica con **`syspolicyd`** mediante XPC.
+**`syspolicyd`** también expone un servidor XPC con distintas operaciones, como `assess`, `update`, `record` y `cancel`, a las que también se puede acceder mediante las API **`SecAssessment*` de `Security.framework`**. De hecho, **`spctl`** se comunica con **`syspolicyd`** mediante XPC.
 
 Observa que la primera regla terminaba en «**App Store**» y la segunda en «**Developer ID**», y que en la imagen anterior estaba **habilitada la ejecución de apps de App Store y de desarrolladores identificados**.\
 Si **modificas** esa configuración a App Store, las reglas «**Notarized Developer ID**» desaparecerán.
@@ -364,7 +364,7 @@ Las API `qtn_file_*` gestionan las políticas de cuarentena de archivos; las API
 
 #### **Quarantine.kext**
 
-La extensión del kernel solo está disponible en la **caché del kernel del sistema**; sin embargo, puedes descargar el **Kernel Debug Kit desde** [**https://developer.apple.com/**](https://developer.apple.com/), que incluye una versión de la extensión con símbolos.
+La extensión del kernel solo está disponible en la **caché del kernel del sistema**; sin embargo, _puedes_ descargar el **Kernel Debug Kit desde** [**https://developer.apple.com/**](https://developer.apple.com/), que incluye una versión de la extensión con símbolos.
 
 Esta Kext usa MACF para interceptar varias llamadas y así detectar todos los eventos del ciclo de vida de los archivos: creación, apertura, cambio de nombre, creación de enlaces duros... incluso `setxattr`, para impedir que establezca el atributo extendido `com.apple.quarantine`.
 
