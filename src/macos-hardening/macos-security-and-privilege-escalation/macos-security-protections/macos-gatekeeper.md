@@ -91,7 +91,7 @@ anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists an
 [...]
 ```
 
-**`syspolicyd`** também expõe um servidor XPC com diferentes operações, como `assess`, `update`, `record` e `cancel`, que também podem ser acessadas usando as APIs **`SecAssessment*`** do **`Security.framework`**. Na verdade, **`spctl`** se comunica com **`syspolicyd`** via XPC.
+**`syspolicyd`** também expõe um servidor XPC com diferentes operações, como `assess`, `update`, `record` e `cancel`, que também podem ser acessadas usando as APIs **`SecAssessment*` do `Security.framework`**. Na verdade, **`spctl`** se comunica com **`syspolicyd`** via XPC.
 
 Observe que a primeira regra terminava em "**App Store**" e a segunda em "**Developer ID**" e que, na imagem anterior, estava **habilitada a execução de apps da App Store e de desenvolvedores identificados**.\
 Se você **modificar** essa configuração para App Store, as "**regras de Developer ID notarizado" desaparecerão**.
