@@ -25,7 +25,7 @@ IOUserClient2022::dispatchExternalMethod(unsigned int, IOExternalMethodArguments
 ```
 
 > [!CAUTION]
-> Các **hàm được cung cấp** của IOKit có thể thực hiện **các bước kiểm tra bảo mật bổ sung** khi client cố gọi một hàm, nhưng lưu ý rằng các ứng dụng thường bị **sandbox** giới hạn về những hàm IOKit mà chúng có thể tương tác.
+> Các **hàm được cung cấp** của IOKit có thể thực hiện **các bước kiểm tra bảo mật bổ sung** khi client cố gọi một hàm, nhưng lưu ý rằng các ứng dụng thường bị **sandbox** **giới hạn** về những hàm IOKit mà chúng có thể tương tác.
 
 ## Trình điều khiển
 
