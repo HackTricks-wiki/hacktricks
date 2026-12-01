@@ -73,7 +73,7 @@ Windows-Registry-Hives sind eine der schnellsten Möglichkeiten, von _Was ist pa
 - Nicht jede Shellbag belegt einen erfolgreichen Ordnerzugriff. Gleiche sie daher mit LNKs, Jump Lists, Zeitstempeln oder Volume-Zuordnungen ab.
 - Verwende **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** oder **SBECmd**, um sie auszuwerten.
 
-### USB-Informationen
+### <span class="translation-source-anchor" id="usb-information"></span>USB-Informationen
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: primäres Inventar von USB-Massenspeichergeräten (Hersteller, Produkt, Revision, Seriennummer/Geräteinstanz).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: umfangreicheres USB-Geräteinventar, auch mit Geräten ohne Speicherfunktion.
