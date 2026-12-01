@@ -197,6 +197,7 @@ jobs:
       # genuinely changed/new output while retaining normal --delete behavior.
       - name: Sync to S3
         run: |
+          cp .github/license-redirect.html ./book/LICENSE.html
           aws s3api list-objects-v2 \
             --bucket hacktricks-wiki \
             --prefix en/ \

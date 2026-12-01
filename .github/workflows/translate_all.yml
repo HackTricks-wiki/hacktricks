@@ -53,6 +53,10 @@ on:
         description: "Build and publish localized 404 pages only"
         type: boolean
         default: false
+      license_only:
+        description: "Publish the license redirect in every language edition"
+        type: boolean
+        default: false
       ui_assets_only:
         description: "Publish localized navigation and search JavaScript only"
         type: boolean
@@ -132,7 +136,7 @@ jobs:
       image: ghcr.io/hacktricks-wiki/hacktricks-cloud/translator-image:latest
     steps:
       - name: Check chapter-only retry mode
-        if: ${{ inputs.retry_only && ((inputs.files == '' && inputs.reviewed_editions == '') || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '' || inputs.navigation_only) }}
+        if: ${{ inputs.retry_only && ((inputs.files == '' && inputs.reviewed_editions == '') || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.license_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '' || inputs.navigation_only) }}
         run: |
           echo "Chapter-only retries require chapter paths and cannot be combined with other run modes." >&2
           exit 1
@@ -149,7 +153,7 @@ jobs:
       - name: Check reviewed publishing mode
         if: >-
           ${{ inputs.publish_reviewed && !inputs.retry_only &&
-          (!inputs.navigation_only || inputs.files != '' || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '') }}
+          (!inputs.navigation_only || inputs.files != '' || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.license_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '') }}
         run: |
           echo "Reviewed publishing requires chapter-only retry mode or standalone navigation mode." >&2
           exit 1
@@ -217,7 +221,7 @@ jobs:
   publish-error-pages:
     name: Publish localized site files
     needs: validate
-    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.error_pages_only || inputs.ui_assets_only) && !inputs.validate_only && !inputs.audit_only }}
+    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.error_pages_only || inputs.license_only || inputs.ui_assets_only) && !inputs.validate_only && !inputs.audit_only }}
     runs-on: ubuntu-latest
     environment: prod
     permissions:
@@ -257,6 +261,22 @@ jobs:
             aws s3 cp "$file" "s3://hacktricks-wiki/$path" --content-type "text/html; charset=utf-8" --no-progress
             paths+=("/$path")
           done
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}"
+
+      - name: Publish the license redirect
+        if: ${{ inputs.license_only }}
+        shell: bash
+        env:
+          DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts python3 -c 'from translation_matrix import MENU_LABELS; print(*sorted(MENU_LABELS), sep=chr(10))' > "$RUNNER_TEMP/license-locales"
+          paths=()
+          while IFS= read -r locale; do
+            path="/$locale/LICENSE.html"
+            aws s3 cp .github/license-redirect.html "s3://hacktricks-wiki$path" --content-type "text/html; charset=utf-8" --no-progress
+            paths+=("$path")
+          done < "$RUNNER_TEMP/license-locales"
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}"
 
       - name: Publish only localized navigation and search scripts
@@ -307,7 +327,7 @@ jobs:
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}" /book.js /theme/ht_searcher.js
 
   select-languages:
-    if: ${{ github.event_name != 'pull_request' && !inputs.validate_only && !inputs.audit_only && !inputs.error_pages_only && !inputs.ui_assets_only }}
+    if: ${{ github.event_name != 'pull_request' && !inputs.validate_only && !inputs.audit_only && !inputs.error_pages_only && !inputs.license_only && !inputs.ui_assets_only }}
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
@@ -386,6 +406,7 @@ jobs:
           cp scripts/render_localized_error.py scripts/translation_matrix.py /tmp/
           cp scripts/seo_postprocess.py /tmp/seo_postprocess.py
           git checkout --detach "$SOURCE_REF"
+          cp .github/license-redirect.html /tmp/license-redirect.html
           python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 mdit-py-plugins==0.6.1 regex==2026.11.25
           cp .github/build_compact_search_index.py /tmp/build_compact_search_index.py
           cp theme/ht_searcher.js /tmp/ht_searcher.js
@@ -842,6 +863,7 @@ jobs:
           echo "Current branch:"
           git rev-parse --abbrev-ref HEAD
           echo "Syncing $BRANCH to S3"
+          cp /tmp/license-redirect.html ./book/LICENSE.html
           # mdBook refreshes mtimes on every build. Age byte-identical files
           # based on single-part S3 ETags so `s3 sync` skips redundant PUTs.
           aws s3api list-objects-v2 \
@@ -868,7 +890,7 @@ jobs:
   finalize-deployment:
     name: Finalize translated deployment
     needs: translate
-    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && !inputs.validate_only && !inputs.audit_only && !inputs.retry_only && !inputs.error_pages_only && !inputs.ui_assets_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && needs.translate.result != 'skipped' }}
+    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && !inputs.validate_only && !inputs.audit_only && !inputs.retry_only && !inputs.error_pages_only && !inputs.license_only && !inputs.ui_assets_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && needs.translate.result != 'skipped' }}
     permissions:
       packages: write
       id-token: write
