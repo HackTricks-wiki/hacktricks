@@ -58,7 +58,7 @@ Moguće vrednosti:
 5. **Server šalje** **kontroleru domena** **naziv domena, korisničko ime, izazov i odgovor**. Ako **nije** konfigurisan Active Directory ili je naziv domena isti kao naziv servera, kredencijali se **proveravaju lokalno**.
 6. **Kontroler domena proverava da li je sve ispravno** i šalje informacije serveru
 
-**Server** i **Domain Controller** mogu da uspostave **Secure Channel** preko Netlogon servera, pošto Domain Controller zna lozinku servera (nalazi se u bazi **NTDS.DIT**).
+**Server** i **Domain Controller** mogu da uspostave **Secure Channel** preko **Netlogon** servera, pošto Domain Controller zna lozinku servera (nalazi se u bazi **NTDS.DIT**).
 
 ### Šema lokalne NTLM autentifikacije
 
