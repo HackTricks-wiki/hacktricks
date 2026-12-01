@@ -1,9 +1,9 @@
-# Giới thiệu về ARM64v8
+# <span class="translation-source-anchor" id="introduction-to-arm64v8"></span>Giới thiệu về ARM64v8
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 
-## **Các mức ngoại lệ - EL (ARM64v8)**
+## <span class="translation-source-anchor" id="exception-levels---el-arm64v8"></span>**Các mức ngoại lệ - EL (ARM64v8)**
 
 Trong kiến trúc Armv8, các mức ngoại lệ (EL) xác định đặc quyền và môi trường thực thi. Kiến trúc định nghĩa bốn mức, từ EL0 đến EL3, mặc dù một hệ thống cụ thể không nhất thiết phải sử dụng mọi mức theo cách được mô tả trong ví dụ chung. <sup>[[5]](#references)</sup>
 
@@ -42,7 +42,7 @@ ARM64 có **31 register đa dụng**, được đặt tên từ `x0` đến `x30
    - Register này cũng có thể dùng làm **register đa dụng**, dù thường được dùng làm tham chiếu đến **biến cục bộ**.
 8. **`x30`** hoặc **`lr`** - **Link register**. Register này giữ **địa chỉ trả về** khi thực thi lệnh `BL` (Branch with Link) hoặc `BLR` (Branch with Link to Register), bằng cách lưu giá trị **`pc`** vào register.
    - Nó cũng có thể được dùng như mọi register khác.
-   - Nếu hàm hiện tại sắp gọi một hàm mới và do đó ghi đè `lr`, nó sẽ lưu `lr` lên stack ở đầu hàm. Đây là epilogue (`stp x29, x30 , [sp, #-48]; mov x29, sp` -> Lưu `fp` và `lr`, cấp phát vùng nhớ và lấy `fp` mới), rồi khôi phục `lr` ở cuối hàm. Đây là prologue (`ldp x29, x30, [sp], #48; ret` -> Khôi phục `fp` và `lr`, rồi quay về).
+   - Nếu hàm hiện tại sắp gọi một hàm mới và do đó ghi đè `lr`, nó sẽ lưu giá trị đó lên stack ở đầu hàm. Đây là epilogue (`stp x29, x30 , [sp, #-48]; mov x29, sp` -> Lưu `fp` và `lr`, cấp phát vùng nhớ và lấy `fp` mới), rồi khôi phục giá trị đó ở cuối hàm. Đây là prologue (`ldp x29, x30, [sp], #48; ret` -> Khôi phục `fp` và `lr`, rồi quay về).
 9. **`sp`** - **Stack pointer**, dùng để theo dõi đỉnh stack.
    - Giá trị **`sp`** luôn phải được giữ căn chỉnh tối thiểu theo **quadword**, nếu không có thể xảy ra lỗi căn chỉnh.
 10. **`pc`** - **Program counter**, trỏ đến lệnh tiếp theo. Chỉ có thể cập nhật register này thông qua việc tạo ngoại lệ, trả về từ ngoại lệ và các lệnh branch. Các lệnh thông thường duy nhất có thể đọc register này là các lệnh branch with link (BL, BLR), dùng để lưu địa chỉ **`pc`** vào **`lr`** (Link Register).
@@ -53,7 +53,7 @@ Các register **`Wn`** là phiên bản **32-bit** của register **`Xn`**.
 > [!TIP]
 > Các register từ X0 đến X18 là volatile, nghĩa là lời gọi hàm và interrupt có thể thay đổi giá trị của chúng. Ngược lại, các register từ X19 đến X28 là non-volatile, nghĩa là giá trị của chúng phải được giữ nguyên qua các lời gọi hàm ("callee saved").
 
-### Registers SIMD và dấu phẩy động
+### <span class="translation-source-anchor" id="simd-and-floating-point-registers"></span>Registers SIMD và dấu phẩy động
 
 Ngoài ra còn có **32 register dài 128-bit**, có thể được dùng trong các thao tác single instruction multiple data (SIMD) được tối ưu hóa và để thực hiện phép toán dấu phẩy động. Chúng được gọi là các register Vn, nhưng cũng có thể hoạt động ở các độ rộng **64**-bit, **32**-bit, **16**-bit và **8**-bit; khi đó chúng được gọi là **`Qn`**, **`Dn`**, **`Sn`**, **`Hn`** và **`Bn`**.
 
@@ -65,8 +65,8 @@ Chỉ có thể đọc hoặc thiết lập chúng bằng các lệnh đặc bi�
 Các register đặc biệt **`TPIDR_EL0`** và **`TPIDDR_EL0`** thường xuất hiện khi reverse engineering. Hậu tố `EL0` cho biết **mức ngoại lệ thấp nhất** có thể truy cập register (trong trường hợp này, EL0 là mức ngoại lệ (đặc quyền) thông thường mà các chương trình bình thường chạy ở đó).\
 Chúng thường được dùng để lưu **địa chỉ cơ sở của vùng bộ nhớ thread-local storage**. Thông thường, chương trình chạy ở EL0 có thể đọc và ghi register đầu tiên, nhưng chỉ có thể đọc register thứ hai từ EL0; việc ghi cần thực hiện từ EL1 (chẳng hạn như kernel).
 
-- `mrs x0, TPIDR_EL0 ; Đọc TPIDR_EL0 vào x0`
-- `msr TPIDR_EL0, X0 ; Ghi x0 vào TPIDR_EL0`
+- `mrs x0, TPIDR_EL0 ; Read TPIDR_EL0 into x0`
+- `msr TPIDR_EL0, X0 ; Write x0 into TPIDR_EL0`
 
 ### **PSTATE**
 
@@ -93,20 +93,20 @@ Các trường có thể truy cập gồm:
 - Cờ **single stepping** (**`SS`**): Debugger dùng cờ này để thực hiện từng bước bằng cách đặt SS thành 1 trong **`SPSR_ELx`** thông qua một ngoại lệ. Chương trình sẽ chạy một bước rồi phát sinh ngoại lệ single step.
 - Cờ trạng thái **ngoại lệ không hợp lệ** (**`IL`**): Cờ này dùng để đánh dấu khi phần mềm có đặc quyền thực hiện một lần chuyển mức ngoại lệ không hợp lệ; cờ được đặt thành 1 và processor kích hoạt ngoại lệ trạng thái không hợp lệ.
 - Các cờ **`DAIF`**: Các cờ này cho phép chương trình có đặc quyền chọn lọc việc mask một số ngoại lệ bên ngoài.
-  - Nếu **`A`** bằng 1, các **asynchronous abort** sẽ được kích hoạt. **`I`** cấu hình phản hồi với **Interrupt Request** (IRQ) từ phần cứng bên ngoài. **`F`** liên quan đến **Fast Interrupt Request** (FIR).
+  - Nếu **`A`** bằng 1, các **asynchronous abort** sẽ được kích hoạt. **`I`** cấu hình phản hồi với **Interrupt Request** (IRQ) từ phần cứng bên ngoài. F liên quan đến **Fast Interrupt Request** (FIR).
 - Các cờ **chọn stack pointer** (**`SPS`**): Phần mềm có đặc quyền chạy ở EL1 trở lên có thể chuyển đổi giữa stack pointer riêng và stack pointer của user model (ví dụ giữa `SP_EL1` và `EL0`). Việc chuyển đổi này được thực hiện bằng cách ghi vào system register **`SPSel`**. EL0 không thể thực hiện thao tác này.
 
 ## **Calling Convention (ARM64v8)**
 
-Calling convention của ARM64 quy định **tám tham số đầu tiên** của một hàm được truyền qua các register **`x0` đến `x7`**. Các tham số **còn lại** được truyền qua **stack**. Giá trị **trả về** được truyền trong register **`x0`**, hoặc cả **`x1`** nếu giá trị dài 128 bit. Các register **`x19`** đến **`x30`** và **`sp`** phải được **giữ nguyên** qua các lời gọi hàm.
+Calling convention của ARM64 quy định **tám tham số đầu tiên** của một hàm được truyền qua các register **`x0` đến `x7`**. Các tham số **còn lại** được truyền qua **stack**. Giá trị **trả về** được truyền trong register **`x0`**, hoặc cả **`x1`** **nếu giá trị dài 128 bit**. Các register **`x19`** đến **`x30`** và **`sp`** phải được **giữ nguyên** qua các lời gọi hàm.
 
 Khi đọc một hàm trong assembly, hãy tìm **function prologue và epilogue**. **Prologue** thường bao gồm việc **lưu frame pointer (`x29`)**, **thiết lập** frame pointer **mới** và **cấp phát vùng nhớ trên stack**. **Epilogue** thường bao gồm việc **khôi phục frame pointer đã lưu** và **quay về** từ hàm.
 
-### Calling Convention trong Swift
+### <span class="translation-source-anchor" id="calling-convention-in-swift"></span>Calling Convention trong Swift
 
 Swift có **calling convention** riêng, có thể tìm thấy tại [**https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#arm64**](https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#arm64)
 
-## **Các lệnh thường dùng (ARM64v8)**
+## <span class="translation-source-anchor" id="common-instructions-arm64v8"></span>**Các lệnh thường dùng (ARM64v8)**
 
 Các lệnh ARM64 thường có **định dạng `opcode dst, src1, src2`**, trong đó **`opcode`** là **thao tác** cần thực hiện (chẳng hạn `add`, `sub`, `mov`, v.v.), **`dst`** là register **đích** dùng để lưu kết quả, còn **`src1`** và **`src2`** là các register **nguồn**. Có thể dùng giá trị tức thời thay cho register nguồn.
 
@@ -151,7 +151,7 @@ Các lệnh ARM64 thường có **định dạng `opcode dst, src1, src2`**, tro
 - **`lsl`**, **`lsr`**, **`asr`**, **`ror`, `rrx`**:
   - **Dịch logic trái**: Thêm các bit 0 vào cuối, dịch các bit còn lại về phía trước (nhân với 2 lũy thừa n).
   - **Dịch logic phải**: Thêm các bit 1 ở đầu, dịch các bit còn lại về phía sau (chia cho 2 lũy thừa n với số unsigned).
-  - **Dịch số học phải**: Tương tự **`lsr`**, nhưng thay vì thêm các bit 0, nếu bit có trọng số cao nhất là 1 thì sẽ thêm các bit **1** (chia cho 2 lũy thừa n với số signed).
+  - **Dịch số học phải**: Tương tự **`lsr`**, nhưng thay vì thêm các bit 0, nếu bit có trọng số cao nhất là 1 thì sẽ thêm các bit 1 (chia cho 2 lũy thừa n với số signed).
   - **Xoay phải**: Tương tự **`lsr`**, nhưng các bit bị đẩy ra bên phải được nối vào bên trái.
   - **Xoay phải có mở rộng**: Tương tự **`ror`**, nhưng dùng cờ carry làm "bit có trọng số cao nhất". Cờ carry được chuyển đến bit 31 và bit bị đẩy ra được chuyển vào cờ carry.
 - **`bfm`**: **Bit Field Move**, các thao tác này **sao chép các bit `0...n`** từ một giá trị và đặt chúng vào các vị trí **`m..m+n`**. **`#s`** chỉ vị trí **bit ngoài cùng bên trái**, còn **`#r`** chỉ lượng **xoay phải**.
@@ -232,7 +232,7 @@ Các lệnh ARM64 thường có **định dạng `opcode dst, src1, src2`**, tro
     svc 0       ; Make the system call.
     ```
 
-### **Phần mở đầu hàm**
+### <span class="translation-source-anchor" id="function-prologue"></span>**Phần mở đầu hàm**
 
 1. **Lưu thanh ghi liên kết và con trỏ khung vào ngăn xếp**:
 
@@ -243,7 +243,7 @@ stp x29, x30, [sp, #-16]!  ; store pair x29 and x30 to the stack and decrement t
 2. **Thiết lập con trỏ khung mới**: `mov x29, sp` (thiết lập con trỏ khung mới cho hàm hiện tại)
 3. **Cấp phát chỗ trên stack cho các biến cục bộ** (nếu cần): `sub sp, sp, <size>` (trong đó `<size>` là số byte cần thiết)
 
-### **Phần kết thúc hàm**
+### <span class="translation-source-anchor" id="function-epilogue"></span>**Phần kết thúc hàm**
 
 1. **Giải phóng chỗ dành cho các biến cục bộ** (nếu đã cấp phát): `add sp, sp, <size>`
 2. **Khôi phục thanh ghi liên kết và con trỏ khung**:
@@ -254,13 +254,13 @@ ldp x29, x30, [sp], #16  ; load pair x29 and x30 from the stack and increment th
 
 3. **Return**: `ret` (trả quyền điều khiển về caller bằng địa chỉ trong thanh ghi liên kết)
 
-## Các cơ chế bảo vệ bộ nhớ phổ biến của ARM
+## <span class="translation-source-anchor" id="arm-common-memory-protections"></span>Các cơ chế bảo vệ bộ nhớ phổ biến của ARM
 
 {{#ref}}
 ../../../binary-exploitation/ios-exploiting/README.md
 {{#endref}}
 
-## Trạng thái thực thi AARCH32
+## <span class="translation-source-anchor" id="aarch32-execution-state"></span>Trạng thái thực thi AARCH32
 
 Armv8-A hỗ trợ thực thi các chương trình 32-bit. **AArch32** có thể chạy với một trong **hai tập lệnh**: **`A32`** và **`T32`**, đồng thời có thể chuyển đổi giữa chúng thông qua **`interworking`**.\
 Các chương trình 64-bit **có đặc quyền** có thể lên lịch **thực thi các chương trình 32-bit** bằng cách thực hiện chuyển mức ngoại lệ xuống chương trình 32-bit có đặc quyền thấp hơn.\
@@ -292,7 +292,7 @@ Có 16 thanh ghi 32-bit (r0-r15). **Từ r0 đến r14**, chúng có thể đư�
 - **`r13`**: Stack Pointer (Lưu ý stack luôn được căn chỉnh 16-byte)
 - **`r14`**: Link Register
 
-Ngoài ra, các thanh ghi được sao lưu trong **`banked registers`**. Đây là những nơi lưu trữ giá trị thanh ghi, cho phép **chuyển đổi ngữ cảnh nhanh** khi xử lý ngoại lệ và thực hiện các thao tác đặc quyền, tránh phải lưu và khôi phục thanh ghi thủ công mỗi lần.\
+Ngoài ra, các thanh ghi được sao lưu trong **`banked registries`**. Đây là những nơi lưu trữ giá trị thanh ghi, cho phép **chuyển đổi ngữ cảnh nhanh** khi xử lý ngoại lệ và thực hiện các thao tác đặc quyền, tránh phải lưu và khôi phục thanh ghi thủ công mỗi lần.\
 Việc này được thực hiện bằng cách **lưu trạng thái bộ xử lý từ `CPSR` vào `SPSR`** của chế độ bộ xử lý nhận ngoại lệ. Khi thoát khỏi ngoại lệ, **`CPSR`** được khôi phục từ **`SPSR`**.
 
 ### CPSR - Current Program Status Register
@@ -319,13 +319,13 @@ Các trường được chia thành một số nhóm:
 #### Execution State Registers
 
 - Các bit **`J`** và **`T`**: **`J`** phải là 0; nếu **`T`** là 0 thì dùng tập lệnh A32, còn nếu là 1 thì dùng T32.
-- IT Block State Register (`ITSTATE`): Đây là các bit từ 10-15 và 25-26. Chúng lưu điều kiện cho các lệnh bên trong một nhóm có tiền tố **`IT`**.
+- **IT Block State Register** (`ITSTATE`): Đây là các bit từ 10-15 và 25-26. Chúng lưu điều kiện cho các lệnh bên trong một nhóm có tiền tố **`IT`**.
 - Bit **`E`**: Cho biết **endianness**.
 - **Các bit Mode và Exception Mask** (0-4): Chúng xác định trạng thái thực thi hiện tại. Bit thứ **5** cho biết chương trình chạy ở chế độ 32-bit (giá trị 1) hay 64-bit (giá trị 0). Bốn bit còn lại biểu thị **chế độ ngoại lệ hiện đang được sử dụng** (khi ngoại lệ xảy ra và đang được xử lý). Giá trị được đặt **cho biết mức ưu tiên hiện tại** trong trường hợp một ngoại lệ khác được kích hoạt trong khi ngoại lệ này đang được xử lý.
 
 <figure><img src="../../../images/image (1200).png" alt=""><figcaption></figcaption></figure>
 
-- **`AIF`**: Có thể vô hiệu hóa một số ngoại lệ bằng các bit **`A`**, `I`, `F`. Nếu **`A`** là 1, điều đó có nghĩa là các **lỗi hủy bất đồng bộ** sẽ được kích hoạt. **`I`** cấu hình phản hồi với các **yêu cầu ngắt** (IRQ) từ phần cứng bên ngoài. `F` liên quan đến **các yêu cầu ngắt nhanh** (FIR).
+- **`AIF`**: Có thể vô hiệu hóa một số ngoại lệ bằng các bit **`A`**, `I`, `F`. Nếu **`A`** là 1, điều đó có nghĩa là các **lỗi hủy bất đồng bộ** sẽ được kích hoạt. **`I`** cấu hình phản hồi với các **yêu cầu ngắt** (IRQ) từ phần cứng bên ngoài. F liên quan đến **các yêu cầu ngắt nhanh** (FIR).
 
 ## macOS
 
@@ -335,7 +335,7 @@ Tham khảo [**syscalls.master**](https://opensource.apple.com/source/xnu/xnu-15
 
 ### Mach Traps
 
-Tham khảo `mach_trap_table` trong [**syscall_sw.c**](https://opensource.apple.com/source/xnu/xnu-3789.1.32/osfmk/kern/syscall_sw.c.auto.html) và các prototype trong [**mach_traps.h**](https://opensource.apple.com/source/xnu/xnu-3789.1.32/osfmk/mach/mach_traps.h). Số lượng Mach trap tối đa là `MACH_TRAP_TABLE_COUNT` = 128. Mach traps sẽ có **x16 < 0**, vì vậy bạn cần gọi các số trong danh sách trước đó với dấu **trừ**: **`_kernelrpc_mach_vm_allocate_trap`** là **`-10`**.
+Trong [**syscall_sw.c**](https://opensource.apple.com/source/xnu/xnu-3789.1.32/osfmk/kern/syscall_sw.c.auto.html), xem `mach_trap_table`, và xem các prototype trong [**mach_traps.h**](https://opensource.apple.com/source/xnu/xnu-3789.1.32/osfmk/mach/mach_traps.h). Số lượng Mach trap tối đa là `MACH_TRAP_TABLE_COUNT` = 128. Mach traps sẽ có **x16 < 0**, vì vậy bạn cần gọi các số trong danh sách trước đó với dấu **trừ**: **`_kernelrpc_mach_vm_allocate_trap`** là **`-10`**.
 
 Bạn cũng có thể kiểm tra **`libsystem_kernel.dylib`** bằng disassembler để tìm cách gọi các syscall này (và BSD):
 
@@ -575,7 +575,7 @@ sh_path: .asciz "/bin/sh"
 {{#endtab}}
 {{#endtabs}}
 
-#### Đọc bằng cat
+#### <span class="translation-source-anchor" id="read-with-cat"></span>Đọc bằng cat
 
 Ví dụ này gọi `execve("/bin/cat", ["/bin/cat", "/etc/passwd"], NULL)`. Thanh ghi `x1` trỏ đến vector đối số kết thúc bằng null, chứa các con trỏ đến hai chuỗi.
 
@@ -605,7 +605,7 @@ cat_path: .asciz "/bin/cat"
 passwd_path: .asciz "/etc/passwd"
 ```
 
-#### Gọi lệnh bằng sh từ một fork để tiến trình chính không bị kill
+#### <span class="translation-source-anchor" id="invoke-command-with-sh-from-a-fork-so-the-main-process-is-not-killed"></span>Gọi lệnh bằng sh từ một fork để tiến trình chính không bị kill
 
 ```armasm
 .section __TEXT,__text     ; Begin a new section of type __TEXT and name __text
