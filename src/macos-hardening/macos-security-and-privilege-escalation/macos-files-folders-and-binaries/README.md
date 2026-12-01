@@ -164,8 +164,8 @@ Sve zastavice možete pronaći u datoteci `sys/stat.h` (pronađite je pomoću `m
 
 **ACL-ovi** datoteka sadrže **ACE** (stavke za kontrolu pristupa) kojima se različitim korisnicima mogu dodeliti **preciznije dozvole**.
 
-Direktorijumu je moguće dodeliti sledeće dozvole: `list`, `search`, `add_file`, `add_subdirectory`, `delete_child`, `delete_child`.\
-Datoteci se mogu dodeliti: `read`, `write`, `append` i `execute`.
+**Direktorijumu** je moguće dodeliti sledeće dozvole: `list`, `search`, `add_file`, `add_subdirectory`, `delete_child`, `delete_child`.\
+**Datoteci** se mogu dodeliti: `read`, `write`, `append` i `execute`.
 
 Kada datoteka sadrži ACL-ove, prilikom prikazivanja dozvola videćete **znak „+“, kao u primeru**:
 
@@ -182,7 +182,7 @@ drwx------+ 7 username  staff  224 15 Apr 19:42 Movies
  0: group:everyone deny delete
 ```
 
-Sve datoteke sa ACL-ovima možete pronaći pomoću sledeće komande (ovo je veoma sporo):
+**Sve datoteke sa ACL-ovima** možete pronaći pomoću sledeće komande (ovo je veoma sporo):
 
 ```bash
 ls -RAle / 2>/dev/null | grep -E -B1 "\d: "
