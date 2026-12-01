@@ -174,7 +174,7 @@ ls -ld Movies
 drwx------+   7 username  staff     224 15 Apr 19:42 Movies
 ```
 
-Du kannst die **ACLs** der Datei mit folgendem Befehl **auslesen**:
+Du kannst die **ACLs der Datei mit folgendem Befehl auslesen**:
 
 ```bash
 ls -lde Movies
@@ -221,7 +221,7 @@ ls -l a.txt # The data-fork length is still 6 bytes
 -rw-r--r--@ 1 username  wheel  6 17 Jul 01:15 a.txt
 ```
 
-Mit folgendem Befehl kannst du alle Dateien finden, die dieses erweiterte Attribut enthalten:
+Mit folgendem Befehl kannst du **alle Dateien finden, die dieses erweiterte Attribut enthalten**:
 
 ```bash
 find / -type f -exec ls -ld {} \; 2>/dev/null | grep -E "[x\-]@ " | awk '{printf $9; printf "\n"}' | xargs -I {} xattr -lv {} | grep "com.apple.ResourceFork"
