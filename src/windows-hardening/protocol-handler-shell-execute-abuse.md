@@ -33,7 +33,7 @@ Aplikacje Windows renderujące Markdown lub HTML mogą przekazywać kliknięte c
 
 ## Pomysły na wykrywanie
 - Monitoruj transfery plików `.md` przez porty/protokoły, którymi często dostarczane są dokumenty: `20/21 (FTP)`, `80 (HTTP)`, `443 (HTTPS)`, `110 (POP3)`, `143 (IMAP)`, `25/587 (SMTP)`, `139/445 (SMB/CIFS)`, `2049 (NFS)`, `111 (portmap)`.
-- Analizuj linki Markdown (standardowe i autolinki) i szukaj `file:` lub `ms-appinstaller:` bez rozróżniania wielkości liter.
+- Analizuj linki Markdown (standardowe i autolinki) i szukaj `file:` lub `ms-appinstaller:` **bez rozróżniania wielkości liter**.
 - Wyrażenia regularne zalecane przez dostawców do wykrywania dostępu do zasobów zdalnych:
 ```
 (\x3C|\[[^\x5d]+\]\()file:(\x2f|\x5c\x5c){4}
