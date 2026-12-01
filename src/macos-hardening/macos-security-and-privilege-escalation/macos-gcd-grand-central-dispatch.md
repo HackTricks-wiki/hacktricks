@@ -19,19 +19,19 @@ Block je **samostalna sekcija koda** (poput funkcije sa argumentima koja vraća 
 Međutim, na nivou kompajlera blocks ne postoje; oni su `os_object`s. Svaki od ovih objekata sastoji se od dve strukture:
 
 - **block literal**:
-- Počinje poljem **`isa`**, koje pokazuje na klasu block-a:
-- `NSConcreteGlobalBlock` (blocks iz `__DATA.__const`)
-- `NSConcreteMallocBlock` (blocks na heap-u)
-- `NSConcreateStackBlock` (blocks na stack-u)
-- Sadrži **`flags`** (koji označava polja prisutna u descriptor-u block-a) i nekoliko rezervisanih bajtova
-- Pokazivač na funkciju koju treba pozvati
-- Pokazivač na descriptor block-a
-- Uvezene promenljive block-a (ako postoje)
+  - Počinje poljem **`isa`**, koje pokazuje na klasu block-a:
+    - `NSConcreteGlobalBlock` (blocks iz `__DATA.__const`)
+    - `NSConcreteMallocBlock` (blocks na heap-u)
+    - `NSConcreateStackBlock` (blocks na stack-u)
+  - Sadrži **`flags`** (koji označava polja prisutna u descriptor-u block-a) i nekoliko rezervisanih bajtova
+  - Pokazivač na funkciju koju treba pozvati
+  - Pokazivač na descriptor block-a
+  - Uvezene promenljive block-a (ako postoje)
 - **block descriptor**: Njegova veličina zavisi od prisutnih podataka (kao što je navedeno u prethodnim flags)
-- Sadrži nekoliko rezervisanih bajtova
-- Njegova veličina
-- Obično će sadržati pokazivač na potpis u Objective-C stilu, kako bi se utvrdilo koliko prostora je potrebno za parametre (flag `BLOCK_HAS_SIGNATURE`)
-- Ako se promenljive referenciraju, ovaj block će takođe sadržati pokazivače na copy helper (kopiranje vrednosti na početku) i dispose helper (oslobađanje).
+  - Sadrži nekoliko rezervisanih bajtova
+  - Njegova veličina
+  - Obično će sadržati pokazivač na potpis u Objective-C stilu, kako bi se utvrdilo koliko prostora je potrebno za parametre (flag `BLOCK_HAS_SIGNATURE`)
+  - Ako blok upućuje na promenljive, može sadržati i pokazivače na pomoćne funkcije za kopiranje i oslobađanje. Pri kopiranju bloka prva funkcija prenosi zahvaćene vrednosti čijim se trajanjem upravlja zadržavanjem referenci ili drugim mehanizmom. Druga oslobađa to stanje kada se kopija uništi.
 
 ### Redovi
 
@@ -65,7 +65,7 @@ Prilikom kreiranja reda pomoću **`dispatch_queue_create`**, treći argument je 
 
 ### Dispatch objekti
 
-Postoji nekoliko objekata koje libdispatch koristi, a redovi i blocks su samo 2 od njih. Ove objekte je moguće kreirati pomoću `dispatch_object_create`:<sup>[[1]](#references)[[2]](#references)</sup>
+libdispatch koristi više vrsta objekata, među kojima su redovi i blokovi. Starije beleške o reverznom inženjerstvu mogu opisati opšti put za kreiranje pod nazivom `dispatch_object_create`. To ime pomaže pri tumačenju izlaza dekompajlera ili starih beleški. Aktuelna zaglavlja libdispatch-a nemaju javni opšti konstruktor pod tim imenom. Kôd kreira svaki objekat pomoću API-ja za odgovarajući tip, kao što su `dispatch_queue_create`, `dispatch_group_create`, `dispatch_semaphore_create` ili `dispatch_source_create`. Dispatch izvori dokumentovani su u javnom API-ju i implementirani u izvornom kodu libdispatch-a.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`: Data blocks
@@ -90,46 +90,49 @@ U Objective-C-u postoji više funkcija za slanje block-a koji treba da se izvrš
 Ove funkcije očekuju sledeće parametre: [**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 Ovo je **struct Block-a**:
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
 A ovo je primer korišćenja **paralelizma** sa **`dispatch_async`**:
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
 **`libswiftDispatch`** je biblioteka koja pruža **Swift bindings** za framework Grand Central Dispatch (GCD), koji je prvobitno napisan u jeziku C.\
@@ -139,38 +142,41 @@ Biblioteka **`libswiftDispatch`** obavija C GCD API-je interfejsom prilagođenij
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **Primer koda**:
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 Sledeći Frida script može da se koristi za **hookovanje nekoliko `dispatch`** funkcija i izdvajanje imena queue-a, backtrace-a i block-a: [**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js).
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 Trenutno Ghidra ne razume ni ObjectiveC **`dispatch_block_t`** strukturu, ni **`swift_dispatch_block`** strukturu.
