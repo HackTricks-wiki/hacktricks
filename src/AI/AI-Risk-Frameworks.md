@@ -176,7 +176,7 @@ options nvidia NVreg_DeviceFileGID=0
 options nvidia NVreg_DeviceFileMode=0660
 ```
 
-중요한 검토 항목 중 하나는 **`/dev/nvidia-uvm`**입니다. 워크로드에서 `cudaMallocManaged()`를 명시적으로 사용하지 않더라도 최신 CUDA 런타임에는 `nvidia-uvm`이 필요할 수 있습니다. 이 장치는 공유되며 GPU 가상 메모리 관리를 처리하므로 테넌트 간 데이터 노출 표면으로 간주하세요. 추론 백엔드가 지원한다면 Vulkan 백엔드를 사용하는 것도 고려할 만한 절충안입니다. 컨테이너에 `nvidia-uvm`을 전혀 노출하지 않을 수 있기 때문입니다.<sup>[[8]](#references)</sup>
+중요한 검토 항목 중 하나는 **`/dev/nvidia-uvm`** 입니다. 워크로드에서 `cudaMallocManaged()`를 명시적으로 사용하지 않더라도 최신 CUDA 런타임에는 `nvidia-uvm`이 필요할 수 있습니다. 이 장치는 공유되며 GPU 가상 메모리 관리를 처리하므로 테넌트 간 데이터 노출 표면으로 간주하세요. 추론 백엔드가 지원한다면 Vulkan 백엔드를 사용하는 것도 고려할 만한 절충안입니다. 컨테이너에 `nvidia-uvm`을 전혀 노출하지 않을 수 있기 때문입니다.<sup>[[8]](#references)</sup>
 
 ### 추론 워커를 위한 LSM 격리
 
@@ -238,7 +238,7 @@ Phantom squatting은 **slopsquatting의 도메인/URL 버전**입니다. 존재�
 이를 프롬프트 인젝션 문제로만 보지 말고, 선제적인 도메인 모니터링 문제로 다루세요.<sup>[[12]](#references)</sup>
 - **브랜드 프롬프트 말뭉치**를 만들고 사용자/에이전트가 의존하는 LLM을 주기적으로 탐색합니다.
 - 환각으로 생성된 URL을 저장하고, 온도 설정 및 모델이 달라져도 안정적으로 나타나는 URL을 추적합니다.
-- **Adversarial Exploitation Window(AEW)**를 추적합니다. 이는 최초 환각 발생부터 공격자의 도메인 등록까지의 시간입니다. AEW가 양수이면 방어자가 무기화 전에 선제 등록, sinkhole 또는 사전 차단을 할 수 있습니다.
+- **Adversarial Exploitation Window(AEW)** 를 추적합니다. 이는 최초 환각 발생부터 공격자의 도메인 등록까지의 시간입니다. AEW가 양수이면 방어자가 무기화 전에 선제 등록, sinkhole 또는 사전 차단을 할 수 있습니다.
 - 상위 도메인의 **NXDOMAIN → 등록 완료** 전환을 모니터링합니다.
 - 도메인 등록 시 등록기관, 생성 날짜, 네임서버, 개인정보 보호, 페이지 콘텐츠, 스크린샷, 파킹 페이지 여부 및 브랜드 자산과의 유사도를 조사합니다.
 - 에이전트/개발자가 **LLM이 생성한 도메인을 기본적으로 신뢰하지 않도록** 정책 게이트를 추가합니다. 최초 사용 전에 allowlist, 소유권 검증, CT/RDAP 확인 또는 사람의 승인을 요구합니다.
