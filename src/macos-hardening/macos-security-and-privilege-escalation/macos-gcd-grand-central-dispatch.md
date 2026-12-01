@@ -19,25 +19,25 @@ Bir block, **kendi içinde bütünlük taşıyan bir kod bölümüdür** (değer
 Ancak compiler seviyesinde block'lar mevcut değildir; bunlar `os_object`'lerdir. Bu nesnelerin her biri iki yapıdan oluşur:
 
 - **block literal**:
-- Block'ın sınıfını gösteren **`isa`** alanıyla başlar:
-- `NSConcreteGlobalBlock` (`__DATA.__const` içindeki block'lar)
-- `NSConcreteMallocBlock` (heap'teki block'lar)
-- `NSConcreateStackBlock` (stack'teki block'lar)
-- Block descriptor'ında mevcut alanları belirten **`flags`** ve bazı ayrılmış byte'lar
-- Çağrılacak function pointer
-- Block descriptor'ına bir pointer
-- Block tarafından içe aktarılan değişkenler (varsa)
+  - Block'ın sınıfını gösteren **`isa`** alanıyla başlar:
+    - `NSConcreteGlobalBlock` (`__DATA.__const` içindeki block'lar)
+    - `NSConcreteMallocBlock` (heap'teki block'lar)
+    - `NSConcreateStackBlock` (stack'teki block'lar)
+  - Block descriptor'ında mevcut alanları belirten **`flags`** ve bazı ayrılmış byte'lar
+  - Çağrılacak function pointer
+  - Block descriptor'ına bir pointer
+  - Block tarafından içe aktarılan değişkenler (varsa)
 - **block descriptor**: Boyutu, mevcut verilere bağlıdır (önceki flags tarafından belirtildiği üzere)
-- Bazı ayrılmış byte'lara sahiptir
-- Boyutu
-- Parametreler için ne kadar alana ihtiyaç olduğunu belirlemek üzere genellikle Objective-C tarzı bir signature'a pointer içerir (`BLOCK_HAS_SIGNATURE` flag'i)
-- Değişkenlere başvuruluyorsa bu block ayrıca bir copy helper'a (değeri başlangıçta kopyalayan) ve dispose helper'a (değeri serbest bırakan) pointer'lar içerir.
+  - Bazı ayrılmış byte'lara sahiptir
+  - Boyutu
+  - Parametreler için ne kadar alana ihtiyaç olduğunu belirlemek üzere genellikle Objective-C tarzı bir signature'a pointer içerir (`BLOCK_HAS_SIGNATURE` flag'i)
+  - Blok değişkenlere başvuruyorsa kopyalama ve serbest bırakma yardımcı işlevlerinin işaretçilerini de içerebilir. Blok kopyalanırken kopyalama işlevi, tutulan veya ömrü başka bir yolla yönetilen yakalanmış değerleri aktarır. Kopya yok edildiğinde serbest bırakma işlevi bu durumu serbest bırakır.
 
 ### Kuyruklar
 
 Bir dispatch kuyruğu, yürütülecek block'ların FIFO sıralamasını sağlayan adlandırılmış bir nesnedir.<sup>[[3]](#references)</sup>
 
-Block'lar yürütülmek üzere kuyruklara yerleştirilir ve bu kuyruklar 2 modu destekler: `DISPATCH_QUEUE_SERIAL` ve `DISPATCH_QUEUE_CONCURRENT`. Elbette **serial** olan türde **race condition** sorunları **olmaz**, çünkü önceki block tamamlanmadan bir block yürütülmez. Ancak **diğer kuyruk türünde bu sorun yaşanabilir**.
+Block'lar yürütülmek üzere kuyruklara yerleştirilir ve bu kuyruklar 2 modu destekler: `DISPATCH_QUEUE_SERIAL` ve `DISPATCH_QUEUE_CONCURRENT`. Elbette **serial** olan türde **race condition sorunları olmaz**, çünkü önceki block tamamlanmadan bir block yürütülmez. Ancak **diğer kuyruk türünde bu sorun yaşanabilir**.
 
 Varsayılan kuyruklar:
 
@@ -61,11 +61,11 @@ Varsayılan kuyruklar:
 
 #### Öznitelikler
 
-**`dispatch_queue_create`** ile bir kuyruk oluşturulurken üçüncü argüman, genellikle `DISPATCH_QUEUE_SERIAL` (aslında NULL'dur) veya kuyruğun bazı parametrelerini kontrol etmeyi sağlayan bir `dispatch_queue_attr_t` struct'ına pointer olan `DISPATCH_QUEUE_CONCURRENT` değerlerinden biridir.
+**`dispatch_queue_create`** ile kuyruk oluştururken üçüncü argüman `dispatch_queue_attr_t` türündedir. Bu argüman genellikle `DISPATCH_QUEUE_SERIAL` (NULL) veya `DISPATCH_QUEUE_CONCURRENT` değerini alır. İkinci değer, kuyruğun bazı parametrelerini ayarlayan bir `dispatch_queue_attr_t` yapısına işaret eder.
 
 ### Dispatch nesneleri
 
-libdispatch'in kullandığı çeşitli nesneler vardır ve kuyruklar ile block'lar bunlardan yalnızca 2'sidir. Bu nesneleri `dispatch_object_create` ile oluşturmak mümkündür:<sup>[[1]](#references)[[2]](#references)</sup>
+libdispatch kuyruklar ve bloklar dahil çeşitli nesne türleri kullanır. Eski tersine mühendislik notları `dispatch_object_create` adında genel bir oluşturma yolundan söz edebilir. Bu ad, decompiler çıktısını veya eski notları anlamaya yardımcı olur. Güncel libdispatch başlıklarında bu ada sahip genel bir açık kurucu yoktur. Kod, her nesneyi kendi türüne özgü API ile oluşturur. Örnekleri arasında `dispatch_queue_create`, `dispatch_group_create`, `dispatch_semaphore_create` veya `dispatch_source_create` bulunur. Dispatch kaynakları açık API’de belgelenmiştir ve libdispatch kaynak kodunda uygulanır.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 - `block`
 - `data`: Veri block'ları
@@ -90,46 +90,49 @@ Objective-C'de bir block'ı paralel olarak yürütülmek üzere göndermek için
 Bu function'lar şu parametreleri bekler: [**`dispatch_queue_t`**](https://developer.apple.com/documentation/dispatch/dispatch_queue_t) **`queue,`** [**`dispatch_block_t`**](https://developer.apple.com/documentation/dispatch/dispatch_block_t) **`block`**
 
 Bu, bir Block'ın **struct**'ıdır:
+
 ```c
 struct Block {
-void *isa; // NSConcreteStackBlock,...
-int flags;
-int reserved;
-void *invoke;
-struct BlockDescriptor *descriptor;
-// captured variables go here
+   void *isa; // NSConcreteStackBlock,...
+   int flags;
+   int reserved;
+   void *invoke;
+   struct BlockDescriptor *descriptor;
+   // captured variables go here
 };
 ```
 Ve işte **`dispatch_async`** ile **paralellik** kullanmaya bir örnek:
+
 ```objectivec
 #import <Foundation/Foundation.h>
 
 // Define a block
 void (^backgroundTask)(void) = ^{
-// Code to be executed in the background
-for (int i = 0; i < 10; i++) {
-NSLog(@"Background task %d", i);
-sleep(1);  // Simulate a long-running task
-}
+    // Code to be executed in the background
+    for (int i = 0; i < 10; i++) {
+        NSLog(@"Background task %d", i);
+        sleep(1);  // Simulate a long-running task
+    }
 };
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Create a dispatch queue
-dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
+    @autoreleasepool {
+        // Create a dispatch queue
+        dispatch_queue_t backgroundQueue = dispatch_queue_create("com.example.backgroundQueue", NULL);
 
-// Submit the block to the queue for asynchronous execution
-dispatch_async(backgroundQueue, backgroundTask);
+        // Submit the block to the queue for asynchronous execution
+        dispatch_async(backgroundQueue, backgroundTask);
 
-// Continue with other work on the main queue or thread
-for (int i = 0; i < 10; i++) {
-NSLog(@"Main task %d", i);
-sleep(1);  // Simulate a long-running task
-}
-}
-return 0;
+        // Continue with other work on the main queue or thread
+        for (int i = 0; i < 10; i++) {
+            NSLog(@"Main task %d", i);
+            sleep(1);  // Simulate a long-running task
+        }
+    }
+    return 0;
 }
 ```
+
 ## Swift
 
 **`libswiftDispatch`**, başlangıçta C ile yazılmış Grand Central Dispatch (GCD) framework'ü için **Swift binding'leri** sağlayan bir library'dir.\
@@ -139,38 +142,41 @@ return 0;
 - **`DispatchQueue.global().async{ ... }`**
 - **`let onceToken = DispatchOnce(); onceToken.perform { ... }`**
 - **`async await`**
-- **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
+  - **`var (data, response) = await URLSession.shared.data(from: URL(string: "https://api.example.com/getData"))`**
 
 **Code example**:
+
 ```swift
 import Foundation
 
 // Define a closure (the Swift equivalent of a block)
 let backgroundTask: () -> Void = {
-for i in 0..<10 {
-print("Background task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    for i in 0..<10 {
+        print("Background task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 
 // Entry point
 autoreleasepool {
-// Create a dispatch queue
-let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
+    // Create a dispatch queue
+    let backgroundQueue = DispatchQueue(label: "com.example.backgroundQueue")
 
-// Submit the closure to the queue for asynchronous execution
-backgroundQueue.async(execute: backgroundTask)
+    // Submit the closure to the queue for asynchronous execution
+    backgroundQueue.async(execute: backgroundTask)
 
-// Continue with other work on the main queue
-for i in 0..<10 {
-print("Main task \(i)")
-sleep(1)  // Simulate a long-running task
-}
+    // Continue with other work on the main queue
+    for i in 0..<10 {
+        print("Main task \(i)")
+        sleep(1)  // Simulate a long-running task
+    }
 }
 ```
+
 ## Frida
 
 Aşağıdaki Frida script'i, birkaç `dispatch` fonksiyonuna **hook** olmak ve queue adını, backtrace'i ve block'u çıkarmak için kullanılabilir: [**https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js**](https://github.com/seemoo-lab/frida-scripts/blob/main/scripts/libdispatch.js).
+
 ```bash
 frida -U <prog_name> -l libdispatch.js
 
@@ -183,6 +189,7 @@ Backtrace:
 0x19e3a57fc UIKitCore!+[UIGraphicsRenderer _destroyCGContext:withRenderer:]
 [...]
 ```
+
 ## Ghidra
 
 Şu anda Ghidra ne ObjectiveC **`dispatch_block_t`** yapısını ne de **`swift_dispatch_block`** yapısını anlıyor.
