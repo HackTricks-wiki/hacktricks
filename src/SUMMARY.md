@@ -768,6 +768,7 @@
 - [Uvujaji wa Taarifa Nyeti kutoka kwenye Ukurasa wa Wavuti](pentesting-web/sensitive-information-exfiltration.md)
 - [Uvujaji wa Kichwa cha Referer na Sera ya Referrer](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: Upimaji wa Intruder na Vipindi](pentesting-web/burp-suite.md)
+  - [Burp MCP: Mapitio ya trafiki yanayosaidiwa na LLM](pentesting-web/burp-mcp.md)
 - [Mbinu za Kuakisi - PoCs na Karatasi ya Marejeo ya Polygloths](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Orodha ya Udhaifu wa Wavuti](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [Kukwepa 2FA/MFA/OTP](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [Mbinu ya usalama wa wakala wa AI](AI/AI-Agent-Security-Methodology.md)
   - [Kujifunza kwa kina kwa AI (Mbinu ya Usalama wa AI) / Kujifunza kwa Kina kwa AI / Mbinu ya Usalama wa AI](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Mashambulizi pinzani yanayoongozwa na ufasiri wa kimekanika](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: Mapitio ya trafiki yanayosaidiwa na LLM](AI/AI-Burp-MCP.md)
   - [Usalama wa AI MCP](AI/AI-MCP-Servers.md)
   - [Usalama wa Itifaki ya A2A](AI/AI-A2A-Protocol.md)
   - [Utayarishaji wa data ya modeli ya AI](AI/AI-Model-Data-Preparation-and-Evaluation.md)
