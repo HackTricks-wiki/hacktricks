@@ -37,7 +37,7 @@ Hizi ni baadhi ya policies za MACF inazojisajili:<sup>[[1]](#references)</sup>
 - **`proc_check_mprotect`**: Hukataa ikiwa `mprotect` inaitwa na flag `VM_PROT_TRUSTED`, ambayo inaashiria kuwa region inapaswa kushughulikiwa kana kwamba ina code signature halali.
 - **`vnode_check_exec`**: Huitwa executable files zinapopakiwa kwenye memory na kuweka `cs_hard | cs_kill`, ambayo itaua process ikiwa ukurasa wowote utakuwa invalid<sup>[[2]](#references)</sup>
 - **`vnode_check_getextattr`**: MacOS: Hukagua `com.apple.root.installed` na `isVnodeQuarantined()`
-- **`vnode_check_setextattr`**: Kama get + entitlement ya `com.apple.private.allow-bless` na `internal-installer-equivalent`
+- **`vnode_check_setextattr`**: Kama get + entitlement ya com.apple.private.allow-bless na internal-installer-equivalent
 - **`vnode_check_signature`**: Code inayoiita XNU kukagua code signature kwa kutumia entitlements, trust cache na `amfid`<sup>[[3]](#references)</sup>
 - **`proc_check_run_cs_invalid`**: Huingilia calls za `ptrace()` (`PT_ATTACH` na `PT_TRACE_ME`). Hukagua kama kuna entitlements yoyote kati ya `get-task-allow`, `run-invalid-allow` na `run-unsigned-code`; ikiwa hakuna, hukagua kama debugging inaruhusiwa.
 - **`proc_check_map_anon`**: Ikiwa mmap inaitwa na flag **`MAP_JIT`**, AMFI itakagua entitlement ya `dynamic-codesigning`.
@@ -47,23 +47,23 @@ Hizi ni baadhi ya policies za MACF inazojisajili:<sup>[[1]](#references)</sup>
 kextstat | grep " 19 " | cut -c2-5,50- | cut -d '(' -f1
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
-8   com.apple.kec.corecrypto
-19   com.apple.driver.AppleMobileFileIntegrity
-22   com.apple.security.sandbox
-24   com.apple.AppleSystemPolicy
-67   com.apple.iokit.IOUSBHostFamily
-70   com.apple.driver.AppleUSBTDM
-71   com.apple.driver.AppleSEPKeyStore
-74   com.apple.iokit.EndpointSecurity
-81   com.apple.iokit.IOUserEthernet
-101   com.apple.iokit.IO80211Family
-102   com.apple.driver.AppleBCMWLANCore
-118   com.apple.driver.AppleEmbeddedUSBHost
-134   com.apple.iokit.IOGPUFamily
-135   com.apple.AGXG13X
-137   com.apple.iokit.IOMobileGraphicsFamily
-138   com.apple.iokit.IOMobileGraphicsFamily-DCP
-162   com.apple.iokit.IONVMeFamily
+   8   com.apple.kec.corecrypto
+  19   com.apple.driver.AppleMobileFileIntegrity
+  22   com.apple.security.sandbox
+  24   com.apple.AppleSystemPolicy
+  67   com.apple.iokit.IOUSBHostFamily
+  70   com.apple.driver.AppleUSBTDM
+  71   com.apple.driver.AppleSEPKeyStore
+  74   com.apple.iokit.EndpointSecurity
+  81   com.apple.iokit.IOUserEthernet
+ 101   com.apple.iokit.IO80211Family
+ 102   com.apple.driver.AppleBCMWLANCore
+ 118   com.apple.driver.AppleEmbeddedUSBHost
+ 134   com.apple.iokit.IOGPUFamily
+ 135   com.apple.AGXG13X
+ 137   com.apple.iokit.IOMobileGraphicsFamily
+ 138   com.apple.iokit.IOMobileGraphicsFamily-DCP
+ 162   com.apple.iokit.IONVMeFamily
 ```
 ## amfid
 
@@ -86,7 +86,7 @@ BIN=/path/to/app/Contents/MacOS/binary
 
 # Interesting AMFI-related entitlements
 codesign -d --entitlements :- "$BIN" 2>&1 | \
-egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
+  egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
 
 # Runtime flags / TeamID / hardened-runtime metadata
 codesign -dvvv "$BIN" 2>&1 | egrep "TeamIdentifier=|Runtime Version|flags="
