@@ -1,10 +1,10 @@
-# ШІ в кібербезпеці
+# <span class="translation-source-anchor" id="ai-in-cybersecurity"></span>ШІ в кібербезпеці
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Основні алгоритми машинного навчання
+## <span class="translation-source-anchor" id="main-machine-learning-algorithms"></span>Основні алгоритми машинного навчання
 
-Найкраще почати вивчення ШІ з розуміння принципів роботи основних алгоритмів машинного навчання. Це допоможе вам зрозуміти, як працює ШІ, як ним користуватися та як його атакувати:
+Найкраще почати вивчення ШІ з розуміння того, як працюють основні алгоритми машинного навчання. Це допоможе зрозуміти, як працює ШІ, як його використовувати та як його атакувати:
 
 
 {{#ref}}
@@ -26,134 +26,136 @@
 ./AI-Deep-Learning.md
 {{#endref}}
 
-### Підготовка даних моделі та оцінювання
+### <span class="translation-source-anchor" id="model-data-preparation-and-evaluation"></span>Підготовка даних моделі та оцінювання
 
-Про поділ датасетів, класичні метрики та атаки на основі відповідей проти оцінювання на базі LLM див. у матеріалі [підготовка даних моделі та оцінювання](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
+Про розбиття наборів даних, класичні метрики та атаки на основі відповідей проти оцінювання на основі LLM див. [підготовка даних моделі та оцінювання](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
 
-### Архітектура LLM
+### <span class="translation-source-anchor" id="llms-architecture"></span>Архітектура LLM
 
-На наступній сторінці ви знайдете основи кожного компонента, необхідного для створення базової LLM на основі transformers:
+На наступній сторінці ви знайдете основи кожного компонента, потрібного для створення базової LLM на основі transformers:
 
 
 {{#ref}}
 AI-llm-architecture/README.md
 {{#endref}}
 
-## Інструменти та платформи для моделей
+## <span class="translation-source-anchor" id="model-tools-and-platforms"></span>Інструменти та платформи для моделей
 
-Щоб запускати моделі, виконувати fine-tuning, надавати до них доступ або випробовувати їх, скористайтеся [посібником з інструментів і платформ для моделей ШІ](AI-Model-Tools-and-Platforms.md).
+Щоб запускати, донавчати, розгортати або випробовувати моделі, скористайтеся [посібником з інструментів і платформ для моделей ШІ](AI-Model-Tools-and-Platforms.md).
 
-## Безпека ШІ
+## <span class="translation-source-anchor" id="ai-security"></span>Безпека ШІ
 
-### Межі довіри LLM Gateway
+### <span class="translation-source-anchor" id="llm-gateway-trust-boundaries"></span>Межі довіри шлюзів LLM
 
-Про безпеку gateway див. тут:
+Про безпеку шлюзів див. тут:
 
 {{#ref}}
 AI-LLM-Gateway-Security.md
 {{#endref}}
 
-### Методологія безпеки AI Agent
+### <span class="translation-source-anchor" id="ai-agent-security-methodology"></span>Методологія безпеки агентів ШІ
 
 {{#ref}}
 AI-Agent-Security-Methodology.md
 {{#endref}}
 
-### Фреймворки ризиків ШІ
+### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>Системи оцінювання ризиків ШІ
 
-Два корисні фреймворки для початку оцінювання ризиків систем ШІ — OWASP Machine Learning Security Top 10 і Google Secure AI Framework (SAIF). Вони доповнюють один одного, а не становлять вичерпний перелік фреймворків ризиків ШІ.<sup>[[1]](#references)[[2]](#references)</sup>
+Дві корисні відправні точки для оцінювання ризиків систем ШІ — OWASP Machine Learning Security Top 10 і Secure AI Framework (SAIF) від Google. Вони доповнюють одна одну, а не становлять вичерпний перелік систем оцінювання ризиків ШІ.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
 {{#ref}}
 AI-Risk-Frameworks.md
 {{#endref}}
 
-### Атакі на основі механістичної інтерпретованості
+### <span class="translation-source-anchor" id="mechanistic-interpretability-guided-adversarial-attacks"></span>Атаки зловмисного впливу під керівництвом механістичної інтерпретованості
 
 {{#ref}}
 AI-Mechanistic-Interpretability-Adversarial-Attacks.md
 {{#endref}}
 
-### Межі довіри вбудованого браузера
+### <span class="translation-source-anchor" id="embedded-browser-trust-boundaries"></span>Межі довіри вбудованих браузерів
 
-Про мости браузера desktop-assistant, підміну адреси вкладки та читання локальних файлів у контексті worker див. у матеріалі [межі довіри вбудованого браузера AI assistant](AI-Embedded-Browser-Trust-Boundaries.md).
+Про мости браузера в асистентах для настільних систем, підміну адреси вкладки та читання локальних файлів із контексту воркера див. [межі довіри вбудованих браузерів асистентів ШІ](AI-Embedded-Browser-Trust-Boundaries.md).
 
-### Безпека промптів ШІ
+### <span class="translation-source-anchor" id="ai-prompts-security"></span>Безпека промптів ШІ
 
-За останні роки використання ШІ стрімко зросло завдяки LLM, але вони не ідеальні, і їх можна обманути за допомогою adversarial prompts. Це дуже важлива тема, щоб зрозуміти, як безпечно використовувати ШІ та як його атакувати:
+За останні роки LLM значно поширили використання ШІ, але вони не ідеальні, і їх можна обманути зловмисними промптами. Це дуже важлива тема, щоб зрозуміти, як безпечно використовувати ШІ та як його атакувати:
 
 
 {{#ref}}
 AI-Prompts.md
 {{#endref}}
 
-### RCE у моделях ШІ
+### <span class="translation-source-anchor" id="ai-models-rce"></span>RCE моделей ШІ
 
-Розробники та компанії часто запускають моделі, завантажені з Інтернету, однак одного лише завантаження моделі може бути достатньо для виконання довільного коду в системі. Це дуже важлива тема, щоб зрозуміти, як безпечно використовувати ШІ та як його атакувати:
+Розробники й компанії дуже часто запускають моделі, завантажені з Інтернету, але самого завантаження моделі може бути достатньо для виконання довільного коду в системі. Це дуже важлива тема, щоб зрозуміти, як безпечно використовувати ШІ та як його атакувати:
 
 
 {{#ref}}
 AI-Models-RCE.md
 {{#endref}}
 
-Про ризики завантаження моделей Keras `.keras`/HDF5, Lambda layers і аналіз gadget після виправлення див. у матеріалі [десеріалізація моделей Keras і пошук gadget](keras-model-deserialization-rce-and-gadget-hunting.md).
+Про ризики завантаження моделей Keras `.keras`/HDF5, Lambda-шари та аналіз гаджетів після виправлення див. [десеріалізація моделей Keras і пошук гаджетів](keras-model-deserialization-rce-and-gadget-hunting.md).
 
-### Обхід KYC за допомогою ШІ
+### <span class="translation-source-anchor" id="ai-assisted-kyc-bypass"></span>Обхід KYC за допомогою ШІ
 
-Генеративне відео можна поєднати з підміною virtual-camera та маніпуляціями з camera API, щоб обходити ненадійні процедури KYC, перевірки віку та біометричної перевірки присутності:
+Генеративне відео можна поєднати з ін’єкцією віртуальної камери та маніпуляціями API камери, щоб обходити слабкі процедури KYC, перевірки віку та біометричної перевірки «живості»:
 
 
 {{#ref}}
 KYC-Bypass-Using-AI.md
 {{#endref}}
 
-### Model Context Protocol для ШІ
+### <span class="translation-source-anchor" id="ai-model-context-protocol"></span>Протокол контексту моделі ШІ
 
-MCP (Model Context Protocol) — це відкритий протокол для підключення застосунків ШІ до інструментів і джерел даних. Оскільки MCP-сервери можуть надавати доступ до даних і дій, оцінювання має включати перевірку авторизації, згоди, валідації вхідних даних інструментів і меж довіри.<sup>[[3]](#references)</sup>
+MCP (Model Context Protocol) — це відкритий протокол для підключення застосунків ШІ до інструментів і джерел даних. Оскільки сервери MCP можуть надавати доступ до даних і дій, під час оцінювання необхідно враховувати авторизацію, згоду, перевірку вхідних даних інструментів і аналіз меж довіри.<sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 AI-MCP-Servers.md
 {{#endref}}
 
-### Протокол взаємодії AI Agent-to-Agent (A2A)
+Про використання клієнта MCP для перегляду перехопленого вебтрафіку див. [Burp MCP: аналіз трафіку за допомогою LLM](../pentesting-web/burp-mcp.md); тестування самого сервера MCP розглядається в розділі про безпеку MCP.
 
-A2A дає агентам змогу знаходити один одного за допомогою agent card і надсилати одне одному завдання через HTTP. Перевіряйте agent cards, авторизацію завдань, push-notification webhooks і розширені cards:
+### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>Протокол взаємодії агентів ШІ (A2A)
+
+A2A дає змогу агентам знаходити одне одного через картку агента та надсилати одне одному завдання через HTTP. Перевіряйте картки агентів, авторизацію завдань, вебхуки push-сповіщень і розширені картки:
 
 {{#ref}}
 AI-A2A-Protocol.md
 {{#endref}}
 
-### Відкриті self-hosted сервіси ШІ
+### <span class="translation-source-anchor" id="exposed-self-hosted-ai-services"></span>Відкриті самостійно розміщені сервіси ШІ
 
-Визначення типу та тестування відкритих без автентифікації model runners, конструкторів агентів, демонстраційних інтерфейсів ML, обчислювальних кластерів і векторних баз даних:
+Ідентифікація та тестування відкритих засобів запуску моделей, конструкторів агентів, демонстраційних інтерфейсів ML, обчислювальних кластерів і векторних баз даних, що працюють без автентифікації:
 
 {{#ref}}
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
-### Fuzzing за допомогою ШІ та автоматизоване виявлення вразливостей
+### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>Фаззинг за допомогою ШІ та автоматизоване виявлення вразливостей
 
 
 {{#ref}}
 AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md
 {{#endref}}
 
-### Перевірка вихідного коду та валідація вразливостей за допомогою ШІ
+### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>Аналіз вихідного коду та перевірка вразливостей за допомогою ШІ
 
-Про аналіз source/sink, taskflows мобільних точок входу, аудит шаблонів ядра та валідацію з обов’язковим підтвердженням доказами:
+Про аналіз джерел даних і точок їх використання, сценарії завдань для мобільних точок входу, аудит шаблонів ядра та перевірку з вимогою доказів див. тут:
 
 {{#ref}}
 AI-Assisted-Source-Review-and-Vulnerability-Validation.md
 {{#endref}}
 
-### Реверс-інжиніринг за допомогою ШІ
+### <span class="translation-source-anchor" id="ai-assisted-reverse-engineering"></span>Реверс-інжиніринг за допомогою ШІ
 
-[Часткове відновлення коду, виявлення інваріантів MBA, декодування, прив’язане до середовища, та валідація автоматизованих екстракторів](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
+[Часткове відновлення коду, виявлення інваріантів MBA, декодування, залежне від середовища, і перевірка автоматизованих екстракторів](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
 
-### Боти для black-box pentesting вебзастосунків на базі ШІ
+### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>Боти для пентестингу вебзастосунків методом чорної скриньки на основі ШІ
 
-Агенти на базі LLM можуть автоматизувати тривалі робочі процеси black-box pentesting вебзастосунків, якщо їх підтримують спостережуваність, оркестрація, обробка автентифікованих сесій і adversarial validation:
+Агенти на основі LLM можуть автоматизувати тривалі робочі процеси пентестингу вебзастосунків методом чорної скриньки, якщо їм доступні спостережуваність, оркестрація, обробка автентифікованих сеансів і зловмисна перевірка:
 
 
 {{#ref}}
@@ -164,7 +166,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [OWASP — Топ-10 загроз безпеці машинного навчання](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [1] [OWASP: десятка найважливіших загроз безпеці машинного навчання](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google — Secure AI Framework (SAIF)](https://saif.google/)
-- [3] [Model Context Protocol — Вступ](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [3] [Model Context Protocol — вступ](https://modelcontextprotocol.io/docs/getting-started/intro)
 {{#include ../banners/hacktricks-training.md}}

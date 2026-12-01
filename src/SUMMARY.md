@@ -768,6 +768,7 @@
 - [Викрадення конфіденційної інформації з вебсторінки](pentesting-web/sensitive-information-exfiltration.md)
 - [Витік через заголовок Referer і політику Referrer](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: тестування Intruder і сеансів](pentesting-web/burp-suite.md)
+  - [Burp MCP: аналіз трафіку за допомогою LLM](pentesting-web/burp-mcp.md)
 - [Техніки відображення — PoC і шпаргалка з поліглотів](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Список вразливостей вебсистем](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [Обхід 2FA/MFA/OTP](pentesting-web/2fa-bypass.md)
@@ -1153,7 +1154,6 @@
   - [Методологія безпеки агентів ШІ](AI/AI-Agent-Security-Methodology.md)
   - [Глибоке навчання ШІ (методологія безпеки ШІ) / глибоке навчання ШІ / методологія безпеки ШІ](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Атаки змагального типу, керовані механістичною інтерпретацією](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: аналіз трафіку за допомогою LLM](AI/AI-Burp-MCP.md)
   - [Безпека ШІ та MCP](AI/AI-MCP-Servers.md)
   - [Безпека протоколу A2A](AI/AI-A2A-Protocol.md)
   - [Підготовка даних для моделей ШІ](AI/AI-Model-Data-Preparation-and-Evaluation.md)
