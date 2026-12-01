@@ -24,8 +24,8 @@ AMFI는 **MACF** policies를 사용하며 시작되는 순간 hooks를 등록합
 - **`cred_label_associate`**: AMFI의 mac label slot을 label로 업데이트
 - **`cred_label_destroy`**: AMFI의 mac label slot 제거
 - **`cred_label_init`**: AMFI의 mac label slot에 0 이동
-- **`cred_label_update_execve:`**: process의 entitlements를 확인하여 labels를 수정할 수 있는지 확인
-- **`file_check_mmap:`**: mmap이 memory를 획득하고 이를 executable로 설정하는지 확인합니다. 이 경우 library validation이 필요한지 확인하고, 필요하면 library validation function을 호출합니다.
+- **`cred_label_update_execve`**:: process의 entitlements를 확인하여 labels를 수정할 수 있는지 확인
+- **`file_check_mmap`**:: mmap이 memory를 획득하고 이를 executable로 설정하는지 확인합니다. 이 경우 library validation이 필요한지 확인하고, 필요하면 library validation function을 호출합니다.
 - **`file_check_library_validation`**: library validation function을 호출합니다. 이 function은 platform binary가 다른 platform binary를 로드하는지, 또는 process와 새로 로드된 file이 동일한 TeamID를 가지는지 등을 확인합니다. 특정 entitlements가 있으면 모든 library를 로드할 수도 있습니다.
 - **`policy_initbsd`**: trusted NVRAM Keys를 설정
 - **`policy_syscall`**: binary에 unrestricted segments가 있는지, env vars를 허용해야 하는지와 같은 DYLD policies를 확인합니다. process가 `amfi_check_dyld_policy_self()`를 통해 시작될 때도 호출됩니다.
@@ -37,7 +37,7 @@ AMFI는 **MACF** policies를 사용하며 시작되는 순간 hooks를 등록합
 - **`proc_check_mprotect`**: 해당 region을 유효한 code signature가 있는 것처럼 처리해야 함을 나타내는 `VM_PROT_TRUSTED` flag와 함께 `mprotect`가 호출되면 거부
 - **`vnode_check_exec`**: executable files가 memory에 로드될 때 호출되며, pages 중 하나라도 유효하지 않게 되면 process를 종료하는 `cs_hard | cs_kill`을 설정합니다<sup>[[2]](#references)</sup>
 - **`vnode_check_getextattr`**: MacOS: `com.apple.root.installed` 및 `isVnodeQuarantined()`를 확인
-- **`vnode_check_setextattr`**: get과 동일하며 `com.apple.private.allow-bless` 및 internal-installer-equivalent entitlement가 필요
+- **`vnode_check_setextattr`**: get과 동일하며 com.apple.private.allow-bless 및 internal-installer-equivalent entitlement가 필요
 - **`vnode_check_signature`**: entitlements, trust cache 및 `amfid`를 사용하여 code signature를 확인하도록 XNU를 호출하는 code<sup>[[3]](#references)</sup>
 - **`proc_check_run_cs_invalid`**: `ptrace()` calls(`PT_ATTACH` 및 `PT_TRACE_ME`)를 intercept합니다. `get-task-allow`, `run-invalid-allow`, `run-unsigned-code` entitlements 중 하나라도 있는지 확인하며, 없으면 debugging이 허용되는지 확인합니다.
 - **`proc_check_map_anon`**: **`MAP_JIT`** flag와 함께 mmap이 호출되면 AMFI는 `dynamic-codesigning` entitlement를 확인합니다.
@@ -47,23 +47,23 @@ AMFI는 **MACF** policies를 사용하며 시작되는 순간 hooks를 등록합
 kextstat | grep " 19 " | cut -c2-5,50- | cut -d '(' -f1
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
-8   com.apple.kec.corecrypto
-19   com.apple.driver.AppleMobileFileIntegrity
-22   com.apple.security.sandbox
-24   com.apple.AppleSystemPolicy
-67   com.apple.iokit.IOUSBHostFamily
-70   com.apple.driver.AppleUSBTDM
-71   com.apple.driver.AppleSEPKeyStore
-74   com.apple.iokit.EndpointSecurity
-81   com.apple.iokit.IOUserEthernet
-101   com.apple.iokit.IO80211Family
-102   com.apple.driver.AppleBCMWLANCore
-118   com.apple.driver.AppleEmbeddedUSBHost
-134   com.apple.iokit.IOGPUFamily
-135   com.apple.AGXG13X
-137   com.apple.iokit.IOMobileGraphicsFamily
-138   com.apple.iokit.IOMobileGraphicsFamily-DCP
-162   com.apple.iokit.IONVMeFamily
+   8   com.apple.kec.corecrypto
+  19   com.apple.driver.AppleMobileFileIntegrity
+  22   com.apple.security.sandbox
+  24   com.apple.AppleSystemPolicy
+  67   com.apple.iokit.IOUSBHostFamily
+  70   com.apple.driver.AppleUSBTDM
+  71   com.apple.driver.AppleSEPKeyStore
+  74   com.apple.iokit.EndpointSecurity
+  81   com.apple.iokit.IOUserEthernet
+ 101   com.apple.iokit.IO80211Family
+ 102   com.apple.driver.AppleBCMWLANCore
+ 118   com.apple.driver.AppleEmbeddedUSBHost
+ 134   com.apple.iokit.IOGPUFamily
+ 135   com.apple.AGXG13X
+ 137   com.apple.iokit.IOMobileGraphicsFamily
+ 138   com.apple.iokit.IOMobileGraphicsFamily-DCP
+ 162   com.apple.iokit.IONVMeFamily
 ```
 ## amfid
 
@@ -86,7 +86,7 @@ BIN=/path/to/app/Contents/MacOS/binary
 
 # Interesting AMFI-related entitlements
 codesign -d --entitlements :- "$BIN" 2>&1 | \
-egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
+  egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
 
 # Runtime flags / TeamID / hardened-runtime metadata
 codesign -dvvv "$BIN" 2>&1 | egrep "TeamIdentifier=|Runtime Version|flags="
