@@ -492,10 +492,12 @@ jobs:
         with:
           path: ${{ runner.temp }}/translation-drafts
           key: translation-drafts-v1-${{ matrix.branch }}-${{ env.SOURCE_REF }}-${{ github.run_id }}-${{ github.run_attempt }}
-          # Prefer this run, then the same revision, then the latest archive for this language.
-          # The translator revalidates cached pages against the exact source blob.
+          # Prefer this run. Chapter retries can also recover from a failed run of the same revision.
+          # Every draft is revalidated against its exact English chapter blob.
           restore-keys: |
             translation-drafts-v1-${{ matrix.branch }}-${{ env.SOURCE_REF }}-${{ github.run_id }}-
+            ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-{1}-{2}-', matrix.branch, env.SOURCE_REF, github.run_id) || '' }}
+            ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-{1}-', matrix.branch, env.SOURCE_REF) || '' }}
             ${{ !inputs.retry_only && format('translation-drafts-v1-{0}-{1}-', matrix.branch, env.SOURCE_REF) || '' }}
             ${{ !inputs.retry_only && format('translation-drafts-v1-{0}-', matrix.branch) || '' }}
 
@@ -898,14 +900,22 @@ jobs:
           bash /tmp/upload_immutable_images.sh hacktricks-wiki "$BRANCH"
           echo "Sync completed"
 
-      # A rerun of a completed chapter retry can redeploy the draft already translated by that run.
+      # A completed chapter retry can redeploy its draft when that run is rerun.
       - name: Save validated translation drafts for a rerun
-        if: ${{ !cancelled() && (failure() || inputs.retry_only) && steps.translation-drafts.outcome == 'success' }}
+        if: ${{ success() && inputs.retry_only && steps.translation-drafts.outcome == 'success' }}
         continue-on-error: true
         uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/translation-drafts
           key: ${{ steps.translation-drafts.outputs.cache-primary-key }}
+
+      - name: Save validated drafts from a failed translation
+        if: ${{ failure() && !cancelled() && steps.translation-drafts.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/translation-drafts
+          key: ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-{1}-{2}-{3}', matrix.branch, env.SOURCE_REF, github.run_id, github.run_attempt) || steps.translation-drafts.outputs.cache-primary-key }}
 
   finalize-deployment:
     name: Finalize translated deployment
