@@ -73,7 +73,7 @@ As hives do Registro do Windows são uma das formas mais rápidas de passar de _
 - Nem toda shellbag comprova acesso bem-sucedido à pasta; por isso, corrobore com LNKs, Jump Lists, timestamps ou mapeamentos de volume.
 - Use **[Shellbag Explorer](https://ericzimmerman.github.io/#!index.md)** ou **SBECmd** para analisá-las.
 
-### Informações de USB
+### <span class="translation-source-anchor" id="usb-information"></span>Informações de USB
 
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR`: inventário principal de dispositivos de armazenamento em massa USB (fabricante, produto, revisão, número de série/instância do dispositivo).
 - `HKLM\SYSTEM\CurrentControlSet\Enum\USB`: inventário mais amplo de dispositivos USB, incluindo dispositivos que não são de armazenamento.
