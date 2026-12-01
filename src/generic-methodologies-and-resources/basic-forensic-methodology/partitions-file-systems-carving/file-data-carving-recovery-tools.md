@@ -50,7 +50,7 @@ sudo apt-get install scalpel
 scalpel file.img -o output
 ```
 
-### Carving fragmenté avec Scalpel3
+### <span class="translation-source-anchor" id="scalpel3-fragmented-carving"></span>Carving fragmenté avec Scalpel3
 
 Lorsque la récupération priorisant les métadonnées et les outils de carving contigu laissent des fichiers fragmentés incomplets, **Scalpel3** peut réassembler les formats pris en charge à l’aide de validateurs de fichiers/blocs. Son code est différent de celui de l’ancienne commande `scalpel` ci-dessus. Créez d’abord le blockmap requis avec la **même taille de bloc** que celle utilisée pour le carving ; utilisez la taille des clusters du système de fichiers indiquée par `fsstat` si elle est connue, ou déterminez une valeur défendable avant d’analyser une image de partition. Exécutez l’outil uniquement sur une copie vérifiée et placez les résultats sur un volume distinct.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
 
