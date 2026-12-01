@@ -508,7 +508,7 @@ Security Event ID 1102 रिकॉर्ड करता है कि Security
 - [5] [Eric Zimmerman के forensic tools](https://ericzimmerman.github.io/#!index.md)
 - [6] [Zone.Identifier और Alternate Data Streams](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/6e3f7352-d11c-4d76-8c39-2516a9df36e8)
 - [7] [Rifiuti2](https://github.com/abelcheung/rifiuti2)
-- [8] [Volume Shadow Copy Service](https://learn.microsoft.com/en-us/windows/server/storage/file-server/volume-shadow-copy-service)
+- [8] [Volume Shadow Copy Service](https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service)
 - [9] [ShadowCopyView](https://www.nirsoft.net/utils/shadow_copy_view.html)
 - [10] [VSS के अंतर्गत Registry backup और restore operations](https://learn.microsoft.com/en-us/windows/win32/vss/registry-backup-and-restore-operations-under-vss)
 - [11] [Backup और restore के लिए Registry keys](https://learn.microsoft.com/en-us/windows/win32/backup/registry-keys-for-backup-and-restore)
