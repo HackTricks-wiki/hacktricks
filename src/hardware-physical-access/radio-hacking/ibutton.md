@@ -4,7 +4,7 @@
 
 ## Einführung
 
-iButton ist ein allgemeiner Name für einen elektronischen Identifikationsschlüssel in einem **münzförmigen Metallgehäuse**. Er wird auch als Dallas Touch Memory oder Kontakt-Speicher bezeichnet. Obwohl er oft fälschlicherweise als „magnetischer“ Schlüssel bezeichnet wird, ist **nichts daran magnetisch**. Tatsächlich verbirgt sich darin ein vollwertiger **Mikrochip**, der über ein digitales Protokoll kommuniziert.<sup>[[1]](#references)</sup>
+iButton ist ein allgemeiner Name für einen elektronischen Identifikationsschlüssel in einem **münzförmigen Metallgehäuse**. Er wird auch als **Dallas Touch** Memory oder Kontakt-Speicher bezeichnet. Obwohl er oft fälschlicherweise als „magnetischer“ Schlüssel bezeichnet wird, ist **nichts daran magnetisch**. Tatsächlich verbirgt sich darin ein vollwertiger **Mikrochip**, der über ein digitales Protokoll kommuniziert.<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (915).png" alt=""><figcaption></figcaption></figure>
 
