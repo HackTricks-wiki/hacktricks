@@ -94,7 +94,7 @@ macos-serial-number.md
 
 ![Seri Numarası - Kayıt ve yönetim adımları: 7. MDM komutlarının gönderilmesi (Cihaz)](<../../../images/image (694).png>)
 
-`/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` dosyası, kayıt sürecinin üst düzey “adımları” olarak değerlendirilebilecek işlevleri dışa aktarır.
+`/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/ConfigurationProfiles.tbd` dosyası, kayıt sürecinin **üst düzey “adımları”** olarak değerlendirilebilecek işlevleri dışa aktarır.
 
 ### Adım 4: DEP check-in - Activation Record'un alınması
 
@@ -165,7 +165,7 @@ Genellikle bir MDM satıcısı tarafından sağlanan **Activation Profile** şu 
 
 - `com.apple.mdm`: Cihazı MDM'ye **kaydetmek** için
 - `com.apple.security.scep`: Cihaza güvenli biçimde bir **istemci sertifikası** sağlamak için
-- `com.apple.security.pem`: **Güvenilir CA sertifikalarını** cihazın System Keychain'ine **yüklemek** için
+- `com.apple.security.pem`: **Güvenilir CA sertifikalarını cihazın System Keychain'ine yüklemek** için
 - MDM payload'unun yüklenmesi, belgelerdeki **MDM check-in** adımına karşılık gelir.
 - Payload **önemli özellikler içerir**:
 - - MDM Check-In URL'si (**`CheckInURL`**)
