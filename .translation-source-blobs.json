@@ -36,6 +36,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "966260eef12bb4727f5643256e8a0f98e1106876",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-defense-monitoring-and-wids.md": "b8f00aac3532a40ce341727dacbe90205b4188d7",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wifi-mesh-and-easymesh.md": "ee1c42da7e218099cd6f1b6d6ad5f7af30bbc307",
     "src/generic-methodologies-and-resources/phishing-methodology/detecting-phising.md": "34901bbabf94238fe2bf8963e5a42b571d698021",
     "src/generic-methodologies-and-resources/python/basic-python.md": "f8171da4246ddba8761d62acb0ea724df804a22c",
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
