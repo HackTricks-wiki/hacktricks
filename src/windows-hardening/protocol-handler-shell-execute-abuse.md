@@ -33,7 +33,7 @@ Windows-Anwendungen, die Markdown oder HTML rendern, können angeklickte Ziele a
 
 ## Erkennungsideen
 - Überwachen Sie die Übertragung von `.md`-Dateien über Ports/Protokolle, über die häufig Dokumente bereitgestellt werden: `20/21 (FTP)`, `80 (HTTP)`, `443 (HTTPS)`, `110 (POP3)`, `143 (IMAP)`, `25/587 (SMTP)`, `139/445 (SMB/CIFS)`, `2049 (NFS)`, `111 (portmap)`.
-- Analysieren Sie Markdown-Links (Standardlinks und Autolinks) und suchen Sie nach `file:` oder `ms-appinstaller:` ohne Beachtung der Groß-/Kleinschreibung.
+- Analysieren Sie Markdown-Links (Standardlinks und Autolinks) und suchen Sie nach `file:` oder `ms-appinstaller:` **ohne Beachtung der Groß-/Kleinschreibung**.
 - Vom Hersteller empfohlene Regexes zur Erkennung des Zugriffs auf Remote-Ressourcen:
 ```
 (\x3C|\[[^\x5d]+\]\()file:(\x2f|\x5c\x5c){4}
