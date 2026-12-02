@@ -17,10 +17,10 @@ L’astuce est que Windows prend toujours en charge l’ancien modèle d’enreg
 Selon la documentation Microsoft, l’enregistrement minimal est le suivant :<sup>[[1]](#references)</sup>
 ```text
 HKLM\SYSTEM\CurrentControlSet\Services\<service>\Performance
-Library = C:\Path\payload.dll
-Open    = OpenPerfData
-Collect = CollectPerfData
-Close   = ClosePerfData
+  Library = C:\Path\payload.dll
+  Open    = OpenPerfData
+  Collect = CollectPerfData
+  Close   = ClosePerfData
 ```
 Donc, la conclusion offensive est la suivante : **ne rejetez pas une découverte concernant le registre d’un service simplement parce que vous n’avez obtenu que `CreateSubKey` au lieu de `SetValue`**.<sup>[[3]](#references)</sup>
 
@@ -47,14 +47,14 @@ accesschk.exe -k -w hklm\system\currentcontrolset\services\dnscache
 Exemple PowerShell pour rechercher les principals à faibles privilèges disposant de **`CreateSubKey`** sur les clés de service :
 ```powershell
 Get-ChildItem HKLM:\SYSTEM\CurrentControlSet\Services | ForEach-Object {
-$weak = (Get-Acl $_.PSPath).Access | Where-Object {
-$_.AccessControlType -eq 'Allow' -and
-($_.RegistryRights -band [System.Security.AccessControl.RegistryRights]::CreateSubKey) -eq [System.Security.AccessControl.RegistryRights]::CreateSubKey -and
-$_.IdentityReference -match 'Users|Authenticated Users|INTERACTIVE|Network Configuration Operators'
-}
-if ($weak) {
-[pscustomobject]@{Service=$_.PSChildName; Principals=($weak.IdentityReference -join ', '); Rights=($weak.RegistryRights -join '; ')}
-}
+  $weak = (Get-Acl $_.PSPath).Access | Where-Object {
+    $_.AccessControlType -eq 'Allow' -and
+    ($_.RegistryRights -band [System.Security.AccessControl.RegistryRights]::CreateSubKey) -eq [System.Security.AccessControl.RegistryRights]::CreateSubKey -and
+    $_.IdentityReference -match 'Users|Authenticated Users|INTERACTIVE|Network Configuration Operators'
+  }
+  if ($weak) {
+    [pscustomobject]@{Service=$_.PSChildName; Principals=($weak.IdentityReference -join ', '); Rights=($weak.RegistryRights -join '; ')}
+  }
 }
 ```
 Outils utiles :

@@ -36,14 +36,14 @@ La base IoT de NIST regroupe l'identification des appareils, la configuration, l
 ## Architecture de référence
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 La passerelle doit savoir quel opérateur nommé a atteint quel appareil nommé. Le field node n'a besoin que d'un device credential pour le rendezvous. Il n'apprend jamais l'adresse source ni le secret d'authentification de l'opérateur, et l'opérateur n'y copie jamais de clé de gestion privée. Cela réduit le lien personnel récupérable **à partir du stockage terrain** sans détruire la traçabilité de l'exercice.
 

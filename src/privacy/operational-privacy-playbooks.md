@@ -83,9 +83,9 @@ Objectif : minimiser les informations communiquées au commerçant ou au public 
 1. Listez qui ne doit pas apprendre quoi : public, commerçant, intermédiaire de paiement, employeur/délégataire d'un compte familial, service de livraison ou observateur de blockchain.
 2. Vérifiez les règles locales, le bénéficiaire/l'interlocuteur, les conditions du fournisseur, les limites d'espèces et les besoins de conservation des documents.
 3. Choisissez le moyen de paiement :
-- espèces pour les paiements locaux légaux acceptés sans trace dans le réseau de paiement ;
-- carte virtuelle réglementée/spécifique au commerçant pour séparer les identifiants en ligne ;
-- cryptocurrency uniquement après analyse de l'acquisition, du ledger, du backend du wallet, du réseau, de l'interlocuteur et des liens avec les dépenses ultérieures.
+   - espèces pour les paiements locaux légaux acceptés sans trace dans le réseau de paiement ;
+   - carte virtuelle réglementée/spécifique au commerçant pour séparer les identifiants en ligne ;
+   - cryptocurrency uniquement après analyse de l'acquisition, du ledger, du backend du wallet, du réseau, de l'interlocuteur et des liens avec les dépenses ultérieures.
 4. Utilisez les informations requises véridiques et omettez uniquement les informations facultatives de fidélité/marketing. N'utilisez pas l'identité/l'adresse d'une autre personne et ne fractionnez pas une transaction autour d'un seuil.
 5. Séparez le contexte du navigateur/compte du commerçant et évitez les connexions sociales, programmes de fidélité ou canaux personnels de récupération sans rapport.
 6. Confirmez ce qui apparaît sur les relevés, reçus, notifications, expéditions et listes publiques de donateurs.

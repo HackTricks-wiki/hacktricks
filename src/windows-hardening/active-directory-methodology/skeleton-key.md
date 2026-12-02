@@ -32,16 +32,16 @@ Après l’injection, authentifiez-vous avec n’importe quel compte du domaine,
 ## Mitigations
 
 - **Surveillance des logs**
-- **Event ID 7045** du système (installation d’un service/driver) pour les drivers non signés tels que `mimidrv.sys`.
-- **Sysmon** : Event ID 7 (chargement d’un driver) pour `mimidrv.sys` ; Event ID 10 pour les accès suspects à `lsass.exe` depuis des processus non système.
-- **Event ID 4673/4611** de sécurité pour l’utilisation de privilèges sensibles ou les anomalies d’enregistrement de packages d’authentification LSA ; corrélez-les avec les ouvertures de session 4624 inattendues utilisant RC4 (etype 0x17) depuis les DC.
+  - **Event ID 7045** du système (installation d’un service/driver) pour les drivers non signés tels que `mimidrv.sys`.
+  - **Sysmon** : Event ID 7 (chargement d’un driver) pour `mimidrv.sys` ; Event ID 10 pour les accès suspects à `lsass.exe` depuis des processus non système.
+  - **Event ID 4673/4611** de sécurité pour l’utilisation de privilèges sensibles ou les anomalies d’enregistrement de packages d’authentification LSA ; corrélez-les avec les ouvertures de session 4624 inattendues utilisant RC4 (etype 0x17) depuis les DC.
 - **Renforcement de LSASS**
-- Maintenez **RunAsPPL** et **Credential Guard** activés lorsqu’ils sont pris en charge. Ils fournissent des protections différentes et, ensemble, augmentent le coût et la télémétrie des tentatives de modification ou d’extraction des secrets de LSASS.<sup>[[4]](#references)</sup>
-- Désactivez **RC4** legacy lorsque cela est possible ; les tickets Kerberos limités à AES empêchent le chemin de hook RC4 utilisé par le skeleton key.<sup>[[2]](#references)</sup>
+  - Maintenez **RunAsPPL** et **Credential Guard** activés lorsqu’ils sont pris en charge. Ils fournissent des protections différentes et, ensemble, augmentent le coût et la télémétrie des tentatives de modification ou d’extraction des secrets de LSASS.<sup>[[4]](#references)</sup>
+  - Désactivez **RC4** legacy lorsque cela est possible ; les tickets Kerberos limités à AES empêchent le chemin de hook RC4 utilisé par le skeleton key.<sup>[[2]](#references)</sup>
 - Recherches PowerShell rapides :
-- Détecter les installations de kernel drivers non signés : `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
-- Rechercher le driver de Mimikatz : `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
-- Vérifier que PPL est appliqué après le redémarrage : `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+  - Détecter les installations de kernel drivers non signés : `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
+  - Rechercher le driver de Mimikatz : `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
+  - Vérifier que PPL est appliqué après le redémarrage : `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
 
 Pour obtenir des recommandations supplémentaires sur le renforcement des credentials, consultez [Windows credentials protections](../stealing-credentials/credentials-protections.md).
 

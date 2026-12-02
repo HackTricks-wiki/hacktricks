@@ -29,8 +29,8 @@ Ces cas publics montrent comment différentes techniques de protection de la vie
 **Constat public.** Le DOJ et un avis conjoint de la CISA ont décrit Volt Typhoon, soutenu par l'État chinois, utilisant le KV Botnet — principalement composé de routeurs SOHO Cisco et NETGEAR en fin de vie compromis — afin de dissimuler l'origine chinoise des activités visant des infrastructures critiques. Chez les victimes, l'acteur privilégiait les comptes valides et les outils d'administration intégrés ; les agences ont signalé que l'accès avait persisté dans certains environnements pendant au moins cinq ans.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Effet sur la confidentialité.** Le chemin de type ORB masquait l'origine, tandis que le living-off-the-land réduisait le nombre de binaires nouveaux et les possibilités de détection par signature après l'accès. La dissimulation au niveau du réseau et des endpoints se renforçait mutuellement.
 

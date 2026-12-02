@@ -39,7 +39,7 @@ sc.exe \\TARGET delete HTSvc
 
 Notes :
 - Attendez-vous à une erreur de timeout lors du démarrage d’un EXE qui n’est pas un service ; l’exécution a tout de même lieu.
-- Pour rester plus OPSEC-friendly, privilégiez les commandes fileless (`cmd /c`, `powershell -enc`) ou supprimez les artefacts déposés.
+- Pour rester plus OPSEC-friendly, privilégiez les commandes fileless (cmd /c, powershell -enc) ou supprimez les artefacts déposés.
 
 Vous trouverez des étapes plus détaillées ici : https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-2-psexec-and-services/<sup>[[3]](#references)</sup>
 
@@ -68,7 +68,7 @@ PsExec64.exe -accepteula \\HOST -r WinSvc$ -s cmd.exe /c ipconfig
 ```
 
 OPSEC
-- Laisse des événements d’installation/désinstallation de service (le nom du service est souvent PSEXESVC, sauf si `-r` est utilisé) et crée `C:\Windows\PSEXESVC.exe` pendant l’exécution.
+- Laisse des événements d’installation/désinstallation de service (le nom du service est souvent PSEXESVC, sauf si -r est utilisé) et crée C:\Windows\PSEXESVC.exe pendant l’exécution.
 
 ### Impacket psexec.py (PsExec-like)
 
@@ -157,7 +157,7 @@ Idées de recherche
 ## Résolution des problèmes courants
 - Accès refusé (5) lors de la création de services : l’utilisateur n’est pas réellement admin local, les restrictions UAC à distance s’appliquent aux comptes locaux ou la protection contre les altérations de l’EDR bloque le chemin du binaire de service.
 - Le chemin réseau est introuvable (53) ou la connexion à ADMIN$ a échoué : le pare-feu bloque SMB/RPC ou les partages administratifs sont désactivés.
-- Kerberos échoue, mais NTLM est bloqué : connectez-vous avec le nom d’hôte/FQDN (pas l’adresse IP), vérifiez que les SPN sont corrects ou fournissez `-k`/`-no-pass` avec des tickets lors de l’utilisation d’Impacket.
+- Kerberos échoue, mais NTLM est bloqué : connectez-vous avec le nom d’hôte/FQDN (pas l’adresse IP), vérifiez que les SPN sont corrects ou fournissez -k/-no-pass avec des tickets lors de l’utilisation d’Impacket.
 - Le délai d’attente du démarrage du service est dépassé, mais la charge utile s’est exécutée : c’est attendu si ce n’est pas un véritable binaire de service ; capturez la sortie dans un fichier ou utilisez smbexec pour obtenir des E/S en direct.
 
 ## Remarques sur le renforcement de la sécurité

