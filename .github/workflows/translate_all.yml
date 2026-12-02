@@ -12,6 +12,7 @@ on:
       - 'scripts/test_merge_approved_prs.py'
       # Tool-only releases can be reviewed and dispatched without scheduling a book backfill.
       - 'scripts/translation_backlog.py'
+      - 'scripts/upload_immutable_images.sh'
       - 'scripts/audit_translation_editions.py'
       - 'scripts/translation_matrix.py'
       - 'scripts/seo_postprocess.py'
