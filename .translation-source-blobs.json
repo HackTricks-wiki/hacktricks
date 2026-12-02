@@ -135,6 +135,7 @@
     "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "4c2f45ebf562f85d875a79af7b31cf4df488dfe8",
     "src/mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md": "46a59467b865f401828ddd6dcc13b80629bd0412",
     "src/mobile-pentesting/android-app-pentesting/bypass-biometric-authentication-android.md": "4efc074319a247e9310738ba88cfd6dc3183ead4",
+    "src/mobile-pentesting/android-app-pentesting/firmware-level-zygote-backdoor-libandroid_runtime.md": "f64d107bb8b98eb0d96dcb3d35854d6bca8f8059",
     "src/mobile-pentesting/android-app-pentesting/flutter.md": "edd38fd2436b2e5ddca156530bc5e568920a8de8",
     "src/mobile-pentesting/android-app-pentesting/frida-tutorial/README.md": "47dbfc2c08bb261d0995e53f67c63974eb48c9ac",
     "src/mobile-pentesting/android-app-pentesting/frida-tutorial/frida-tutorial-2.md": "a7621fd56fc2e86228857aed639a72aef09c5538",
