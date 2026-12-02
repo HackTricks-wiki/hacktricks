@@ -230,6 +230,7 @@
     "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "0cb7284032b39f33c7ac9211543476c4559ff0ff",
     "src/windows-hardening/active-directory-methodology/kerberoast.md": "3cd1809ad7e9607023457fd79fd32753c8de2ada",
     "src/windows-hardening/active-directory-methodology/ldap-signing-and-channel-binding.md": "443786597973e9fec68b25d8d60f2e293cd4f059",
+    "src/windows-hardening/active-directory-methodology/password-spraying.md": "2fbd22192477f0c0da224c62e77217ef9e7abcf3",
     "src/windows-hardening/active-directory-methodology/skeleton-key.md": "9b849fac23b12b2c1961d203384f6a8a12d6c3ae",
     "src/windows-hardening/basic-powershell-for-pentesters/README.md": "d0dd691428f85d41c0716090d371fe0948ea79ae",
     "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
