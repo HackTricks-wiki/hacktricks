@@ -92,6 +92,7 @@
     "src/mobile-pentesting/ios-pentesting/ios-uiactivity-sharing.md": "441afda4d22b94d052879f49251b61401e400b5b",
     "src/network-services-pentesting/4000-10080-pentesting-tidb.md": "4e9e892448a1de6a45d1717e5df0931a061d9b20",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
+    "src/network-services-pentesting/pentesting-smb/rpcclient-enumeration.md": "5a55391eb419365618ac2e5cb324212a116848da",
     "src/network-services-pentesting/pentesting-voip/basic-voip-protocols/README.md": "bc84924d463faced0ed396b667e766e2330e3583",
     "src/network-services-pentesting/pentesting-web/code-review-tools.md": "19b30a1781af17bcb64383c2d6ed3e3b1ed34960",
     "src/network-services-pentesting/pentesting-web/django.md": "16e000ef97452fdc76ce277128fbb9912666313d",
