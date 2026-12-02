@@ -131,7 +131,7 @@ elseif ($Method -Match "ExcelDDE") {
 }
 ```
 
-Onlangse navorsing het hierdie area uitgebrei met Excel.Application se `ActivateMicrosoftApp()`-metode. Die kernidee is dat Excel kan probeer om verouderde Microsoft-toepassings soos FoxPro, Schedule Plus of Project te begin deur die stelsel se `PATH` te deursoek. As ’n operateur ’n payload met een van daardie verwagte name op ’n skryfbare plek kan plaas wat deel is van die teiken se `PATH`, sal Excel dit uitvoer.<sup>[[4]](#references)</sup>
+Onlangse navorsing het hierdie area uitgebrei met `Excel.Application` se `ActivateMicrosoftApp()`-metode. Die kernidee is dat Excel kan probeer om verouderde Microsoft-toepassings soos FoxPro, Schedule Plus of Project te begin deur die stelsel se `PATH` te deursoek. As ’n operateur ’n payload met een van daardie verwagte name op ’n skryfbare plek kan plaas wat deel is van die teiken se `PATH`, sal Excel dit uitvoer.<sup>[[4]](#references)</sup>
 
 Vereistes vir hierdie variasie:
 
@@ -171,7 +171,7 @@ copy payload.dll \\target\C$\Windows\Temp\panel.dll
 reg.exe add "\\target\HKLM\Software\Microsoft\Windows\CurrentVersion\Control Panel\Cpls" /v Updater /t REG_EXPAND_SZ /d "C:\Windows\Temp\panel.dll" /f
 ```
 
-Die openbare [CPLDCOMTrigger](https://github.com/klsecservices/CPLDCOMTrigger)-kliënt implementeer die ongedokumenteerde DCOM-oproep met Impacket. Dit is voldoende om ’n arbitrêre Control Panel-itemnaam te verskaf; die kliënt kan ’n RPC-fout rapporteer selfs al het dllhost.exe die DLL gelaai.<sup>[[8]](#references)</sup>
+Die openbare [CPLDCOMTrigger](https://github.com/klsecservices/CPLDCOMTrigger)-kliënt implementeer die ongedokumenteerde DCOM-oproep met Impacket. Dit is voldoende om ’n arbitrêre Control Panel-itemnaam te verskaf; die kliënt kan ’n RPC-fout rapporteer selfs al het `dllhost.exe` die DLL gelaai.<sup>[[8]](#references)</sup>
 
 ```bash
 git clone https://github.com/klsecservices/CPLDCOMTrigger

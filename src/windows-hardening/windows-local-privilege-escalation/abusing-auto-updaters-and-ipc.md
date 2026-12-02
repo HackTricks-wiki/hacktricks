@@ -240,7 +240,7 @@ Die gekopieerde lêer word nie tussen verifikasie en `ExecuteTask()` gesluit nie
 - Raam A stuur wat na ’n wettige MSI-ondertekende binary wys (wat verseker dat die handtekeningkontrole slaag en die taak in die ry geplaas word).
 - Dit laat jaag met herhaalde Raam B-boodskappe wat na ’n kwaadwillige payload wys en `MSI Center SDK.exe` net ná die verifikasie oorskryf.
 
-Wanneer die skeduleerder die taak uitvoer, laat dit die oorskryfde payload as SYSTEM loop, hoewel die oorspronklike lêer gevalideer is. Betroubare uitbuiting gebruik twee goroutines/threads wat `CMD_AutoUpdateSDK` aanhoudend stuur totdat die TOCTOU-venster gewen word.<sup>[[6]](#references)</sup>
+Wanneer die skeduleerder die taak uitvoer, laat dit die oorskryfde payload as SYSTEM loop, hoewel die oorspronklike lêer gevalideer is. Betroubare uitbuiting gebruik twee goroutines/threads wat CMD_AutoUpdateSDK aanhoudend stuur totdat die TOCTOU-venster gewen word.<sup>[[6]](#references)</sup>
 
 ---
 ## 2) Misbruik van pasgemaakte IPC op SYSTEM-vlak en impersonasie (MSI Center + Acer Control Centre)
