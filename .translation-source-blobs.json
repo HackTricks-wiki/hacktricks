@@ -150,7 +150,7 @@
     "src/binary-exploitation/stack-overflow/pointer-redirecting.md": "21efbdd9f5d47a128b90c19d3bfe2893ccbd077e",
     "src/binary-exploitation/stack-overflow/ret2win/README.md": "a308274b9f5e9e8ffa20e28e37289a1d5c199af6",
     "src/binary-exploitation/stack-overflow/ret2win/ret2win-arm64.md": "739ac3eb12e043c92399e4aa79aa5ca14e1ae0e9",
-    "src/binary-exploitation/stack-overflow/stack-pivoting.md": "ebdb9bad7dc401fbf9f06a047d29d10746f056a1",
+    "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/binary-exploitation/stack-overflow/stack-shellcode/README.md": "633687c9a80572479bd51e3bcf0ac6f37081de9c",
     "src/binary-exploitation/stack-overflow/stack-shellcode/stack-shellcode-arm64.md": "3540d51467a5b01b83ec84c2f48420fa3e70f26f",
     "src/binary-exploitation/stack-overflow/uninitialized-variables.md": "304807cc82fd794d2f4138357179d662e7b3ce93",
