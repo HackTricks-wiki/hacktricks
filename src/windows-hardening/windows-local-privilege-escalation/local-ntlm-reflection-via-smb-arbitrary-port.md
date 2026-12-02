@@ -29,14 +29,14 @@ Esto significa que un usuario con pocos privilegios puede crear primero una cone
 ## Prerrequisitos
 
 - El objetivo admite puertos SMB alternativos:<sup>[[2]](#references)</sup>
-- **Windows 11 24H2** o posterior
-- **Windows Server 2025** o posterior
+  - **Windows 11 24H2** o posterior
+  - **Windows Server 2025** o posterior
 - El atacante puede ejecutar un servidor SMB local o remoto en un puerto alto elegido
 - El atacante puede forzar a un servicio privilegiado a acceder a una ruta UNC
 - La autenticación privilegiada debe ser **autenticación NTLM local**
 - El objetivo debe permitir relay:<sup>[[1]](#references)</sup>
-- Synacktiv informó que funcionaba de forma predeterminada en **Windows Server 2025**
-- Su chain **no** funcionó en **Windows 11 24H2** porque el SMB saliente signing está aplicado de forma predeterminada
+  - Synacktiv informó que funcionaba de forma predeterminada en **Windows Server 2025**
+  - Su chain **no** funcionó en **Windows 11 24H2** porque el SMB saliente signing está aplicado de forma predeterminada
 
 ## Userland e internals
 

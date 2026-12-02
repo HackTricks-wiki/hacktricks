@@ -264,7 +264,12 @@
     "src/windows-hardening/basic-cmd-for-pentesters.md": "4729e7d3682c7716ebc1fcfc843566f21674cb3e",
     "src/windows-hardening/cobalt-strike.md": "3e49ac03d43589aacedbfedf26e366f7c3e5637e",
     "src/windows-hardening/stealing-credentials/credentials-protections.md": "921e63a5754c5583c444b6ff90d428722c89e1c1",
+    "src/windows-hardening/windows-local-privilege-escalation/create-msi-with-wix.md": "f3eea43e46534944ac460a566339fb99d5cd0307",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/README.md": "c09cc54f0e4d76f7bdc12133c299b2c81fa02ba3",
-    "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787"
+    "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/windows-cpython-build-landmark-sys-path-hijacking.md": "756ee1d45dc74f9422140de8af79cb480e0f3e4e",
+    "src/windows-hardening/windows-local-privilege-escalation/from-high-integrity-to-system-with-name-pipes.md": "572e7b6c9a4d3247e2e989dfb3656e97f2e0fc2b",
+    "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787",
+    "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24",
+    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088"
   }
 }
