@@ -242,7 +242,10 @@
     "src/windows-hardening/protocol-handler-shell-execute-abuse.md": "84362691d59cdf9f2a8385a13f32c3083543f427",
     "src/windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md": "04a65a320388f0d5221a79a25fe79409dab44750",
     "src/windows-hardening/windows-local-privilege-escalation/acls-dacls-sacls-aces.md": "8010775805c16f6a500fcc80566232d7676168e4",
+    "src/windows-hardening/windows-local-privilege-escalation/create-msi-with-wix.md": "f3eea43e46534944ac460a566339fb99d5cd0307",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/README.md": "c09cc54f0e4d76f7bdc12133c299b2c81fa02ba3",
-    "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787"
+    "src/windows-hardening/windows-local-privilege-escalation/from-high-integrity-to-system-with-name-pipes.md": "572e7b6c9a4d3247e2e989dfb3656e97f2e0fc2b",
+    "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787",
+    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088"
   }
 }
