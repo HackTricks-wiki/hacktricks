@@ -25,17 +25,17 @@ O listener foi despachado pelo mecanismo de eventos do Node.js. A página origin
 
 ![Caminho de código de events.js do Node alcançado pela cadeia de RCE via contextIsolation do Electron](<../../images/image (793).png>)
 
-Neste caminho, `self` é o objeto `process` do Node.js:
+Neste caminho, `self` é o objeto process do Node.js:
 
 ![RCE via contextIsolation do Electron por meio de código interno do Electron - Exemplo 1: Onde "self" é o objeto process do Node](<../../images/image (700).png>)
 
-O objeto `process` histórico expunha um caminho para `require`:
+O objeto process histórico expunha um caminho para `require`:
 
 ```
 process.mainModule.require
 ```
 
-Como o dispatcher do listener invocou o handler com o objeto process, sobrescrever call poderia recuperar esse objeto e executar um comando nativo:
+Como o dispatcher do listener invocou o handler com o objeto process, sobrescrever `call` poderia recuperar esse objeto e executar um comando nativo:
 
 ```html
 <script>

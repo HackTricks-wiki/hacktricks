@@ -120,10 +120,10 @@ function executeOperation(
 
 ## Causas comuns de problemas na matemática dos hooks
 
-- Semânticas de arredondamento mistas: `mulDiv` arredonda para baixo, enquanto caminhos posteriores efetivamente arredondam para cima; ou as conversões entre tokens/liquidez aplicam arredondamentos diferentes.
+- Semânticas de arredondamento mistas: mulDiv arredonda para baixo, enquanto caminhos posteriores efetivamente arredondam para cima; ou as conversões entre tokens/liquidez aplicam arredondamentos diferentes.
 - Erros de alinhamento de ticks: uso de ticks não arredondados em um caminho e de arredondamento alinhado ao espaçamento de ticks em outro.
 - Problemas de sinal/overflow de BalanceDelta ao converter entre int256 e uint256 durante a liquidação.
-- Perda de precisão nas conversões Q64.96 (`sqrtPriceX96`) não reproduzida no mapeamento inverso.
+- Perda de precisão nas conversões Q64.96 (sqrtPriceX96) não reproduzida no mapeamento inverso.
 - Caminhos de acumulação: restos por swap são registrados como créditos que o chamador pode sacar, em vez de serem eliminados ou compensados.
 
 ## Contabilidade personalizada e amplificação de deltas

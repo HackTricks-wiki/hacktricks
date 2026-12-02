@@ -16,15 +16,15 @@ Um bundle do Safe adulterado (`_app-*.js`) atacava seletivamente endereços espe
 // Pseudocode of the malicious flow
 orig = structuredClone(tx.data);
 if (isVictimSafe && isVictimSigner && tx.data.operation === 0) {
-tx.data.to = attackerContract;
-tx.data.data = "0xa9059cbb...";      // ERC-20 transfer selector
-tx.data.operation = 1;                 // delegatecall
-tx.data.value = 0;
-tx.data.safeTxGas = 45746;
-const sig = await sdk.signTransaction(tx, safeVersion);
-sig.data = orig;                       // restore original before submission
-tx.data = orig;
-return sig;
+  tx.data.to = attackerContract;
+  tx.data.data = "0xa9059cbb...";      // ERC-20 transfer selector
+  tx.data.operation = 1;                 // delegatecall
+  tx.data.value = 0;
+  tx.data.safeTxGas = 45746;
+  const sig = await sdk.signTransaction(tx, safeVersion);
+  sig.data = orig;                       // restore original before submission
+  tx.data = orig;
+  return sig;
 }
 ```
 ### Propriedades do ataque
@@ -49,7 +49,7 @@ Um contrato do atacante imitava um `transfer(address,uint256)` de ERC-20, mas, e
 // Decompiler view (storage slot 0 write)
 uint256 stor0; // slot 0
 function transfer(address _to, uint256 _value) external {
-stor0 = uint256(uint160(_to));
+    stor0 = uint256(uint160(_to));
 }
 ```
 Caminho de execução:<sup>[[1]](#references)[[3]](#references)</sup>
