@@ -119,6 +119,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-gcd-grand-central-dispatch.md": "88b9fbfa21d1379323008608a87019a687d716e0",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-.net-applications-injection.md": "bf76b34bfd26041c24bec840b2c7e473fe0db628",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-chromium-injection.md": "f1023fc0649f044b14394904d32a896ca6ae0737",
+    "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-ipc-inter-process-communication/README.md": "976fd69cb91b60f6008103bc78c056069c5c4eb8",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-library-injection/README.md": "fd9780f153f406f593775b7ae73be2bb4688772f",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-quicklook-generators.md": "257044fbcb46dd52d1c541f898d213fe36733a70",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-xpc-mach-services-abuse.md": "73ed365dec3879d8d59d04a107a85490b006ff4f",
