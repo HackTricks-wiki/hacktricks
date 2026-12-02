@@ -34,6 +34,7 @@
     "src/binary-exploitation/php-request-oom-bailout-and-stale-state.md": "42928d0a128d3c77582a32ec83543ddcfaa11d29",
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/README.md": "c35f9623c817f19ebaa5447a529a721616befbe7",
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/ret2syscall-arm64.md": "59df6a627fa6c1b242ca9d8ab32564d2c48b5774",
+    "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/binary-exploitation/stack-overflow/stack-shellcode/stack-shellcode-arm64.md": "3540d51467a5b01b83ec84c2f48420fa3e70f26f",
     "src/binary-exploitation/windows-exploiting-basic-guide-oscp-lvl.md": "b0303fc5243abfd10ad33d2e13fdccf83da0b2fd",
     "src/blockchain/blockchain-and-crypto-currencies/defi-amm-virtual-balance-cache-exploitation.md": "0d6a3d2480605da00f426948cad1603516894796",
