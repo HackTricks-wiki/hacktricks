@@ -232,6 +232,7 @@
     "src/windows-hardening/active-directory-methodology/ad-certificates/account-persistence.md": "8cb5136b8ea1380cda6451688365aa2b1c2f9430",
     "src/windows-hardening/active-directory-methodology/custom-ssp.md": "8c0204bc2eea009a10f85e29a8603d12d62017a2",
     "src/windows-hardening/active-directory-methodology/dsrm-credentials.md": "d1cc499fcc7979c52d0ea891f4dd1fad8dcf7c46",
+    "src/windows-hardening/active-directory-methodology/external-forest-domain-oneway-inbound.md": "1b7ddee9cbdf9dc27860a57bcfded81570af56c2",
     "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "0cb7284032b39f33c7ac9211543476c4559ff0ff",
     "src/windows-hardening/active-directory-methodology/kerberos-double-hop-problem.md": "c890a779aa1a8d7ade0fbb42afb5e713d2eac7f2",
     "src/windows-hardening/active-directory-methodology/security-descriptors.md": "929dc388df50fdcc983a15bcd82581f1f85d0984",
