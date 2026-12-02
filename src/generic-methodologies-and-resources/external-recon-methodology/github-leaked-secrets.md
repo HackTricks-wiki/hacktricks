@@ -46,7 +46,7 @@ export GITHUB_TOKEN=<token>
 trufflehog github --org Target --results=verified \
   --include-wikis --issue-comments --pr-comments --gist-comments
 ```
-- Tumia Gitleaks kwenye repos zote za org (clone shallow na uchanganue kwa gitleaks dir).<sup>[[6]](#references)</sup>
+- Tumia Gitleaks kwenye repos zote za org (clone shallow na uchanganue kwa `gitleaks dir`).<sup>[[6]](#references)</sup>
 ```bash
 gh repo list Target --limit 1000 --json nameWithOwner,url \
 | jq -r '.[].url' | while read -r r; do
