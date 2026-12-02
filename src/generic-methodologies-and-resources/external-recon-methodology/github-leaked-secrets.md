@@ -46,7 +46,7 @@ export GITHUB_TOKEN=<token>
 trufflehog github --org Target --results=verified \
   --include-wikis --issue-comments --pr-comments --gist-comments
 ```
-- Gitleaks nad svim repozitorijumima organizacije (plitko ih klonirajte i skenirajte pomoću gitleaks dir).<sup>[[6]](#references)</sup>
+- Gitleaks nad svim repozitorijumima organizacije (plitko ih klonirajte i skenirajte pomoću `gitleaks dir`).<sup>[[6]](#references)</sup>
 ```bash
 gh repo list Target --limit 1000 --json nameWithOwner,url \
 | jq -r '.[].url' | while read -r r; do

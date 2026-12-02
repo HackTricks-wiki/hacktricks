@@ -76,10 +76,10 @@ Na modernim kernelima, host networking zajedno sa `CAP_NET_ADMIN` može takođe 
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ Ovo je važno zato što napadač može da presreće, preusmerava, oblikuje ili o
 U cluster ili cloud okruženjima, host networking takođe opravdava brzi lokalni recon metadata i servisa bliskih control plane-u:
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 U Kubernetesu, imajte na umu da kompromitovanje **bilo kog** containera u Podu sa više containera takođe omogućava pristup localhost listenerima koje su otvorili susedni containeri i sidecar-i, jer ceo Pod deli jedan network namespace. Ovo je naročito relevantno za service-mesh, observability i pomoćne containere čiji su admin ili debug interfejsi namerno dostupni samo unutar Poda, a ne na nivou celog clustera:

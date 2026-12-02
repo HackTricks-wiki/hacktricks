@@ -99,7 +99,7 @@ Ispravka iz upstream-a ograničava i sirovu vrednost `data-size` i veličinu pre
 ## Površina za mrežno pokretanje (DHCP/PXE) i lažni serveri
 
 9. Fuzzing PXE/DHCP parametara
-   - U-Boot-ova zastarela BOOTP/DHCP obrada imala je probleme sa bezbednošću memorije. Na primer, CVE‑2024‑42040 opisuje otkrivanje memorije preko posebno napravljenih DHCP odgovora, koji mogu da pošalju bajtove iz U-Boot memorije nazad preko mreže.<sup>[[4]](#references)</sup> Testirajte putanje koda za DHCP/PXE pomoću predugačkih vrednosti i graničnih slučajeva (opcija 67 `bootfile-name`, vendor opcije, polja `file`/`servername`) i pratite da li dolazi do zastoja ili curenja.
+   - U-Boot-ova zastarela BOOTP/DHCP obrada imala je probleme sa bezbednošću memorije. Na primer, CVE‑2024‑42040 opisuje otkrivanje memorije preko posebno napravljenih DHCP odgovora, koji mogu da pošalju bajtove iz U-Boot memorije nazad preko mreže.<sup>[[4]](#references)</sup> Testirajte putanje koda za DHCP/PXE pomoću predugačkih vrednosti i graničnih slučajeva (opcija 67 bootfile-name, vendor opcije, polja file/servername) i pratite da li dolazi do zastoja ili curenja.
    - Minimalni Scapy isečak za testiranje parametara pokretanja tokom mrežnog pokretanja:
      ```python
      from scapy.all import *

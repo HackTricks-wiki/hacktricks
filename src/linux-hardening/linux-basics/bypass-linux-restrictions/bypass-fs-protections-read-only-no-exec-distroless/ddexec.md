@@ -30,7 +30,7 @@ base64
 
 ## Tehnika
 
-Ako možete proizvoljno da menjate memoriju procesa, možete da ga preuzmete. Ovo se može iskoristiti za preuzimanje kontrole nad već pokrenutim procesom i njegovu zamenu drugim programom. To možemo postići ili korišćenjem `ptrace()` syscall-a (za šta je potrebno da možete da izvršavate syscall-ove ili da je `gdb` dostupan na sistemu) ili, što je zanimljivije, pisanjem u `/proc/$pid/mem`.<sup>[[1]](#references)</sup>
+Ako možete proizvoljno da menjate memoriju procesa, možete da ga preuzmete. Ovo se može iskoristiti za preuzimanje kontrole nad već pokrenutim procesom i njegovu zamenu drugim programom. To možemo postići ili korišćenjem `ptrace()` syscall-a (za šta je potrebno da možete da izvršavate syscall-ove ili da je gdb dostupan na sistemu) ili, što je zanimljivije, pisanjem u `/proc/$pid/mem`.<sup>[[1]](#references)</sup>
 
 Datoteka `/proc/$pid/mem` predstavlja preslikavanje celokupnog adresnog prostora procesa jedan-na-jedan (_npr._ od `0x0000000000000000` do `0x7ffffffffffff000` na x86-64). To znači da je čitanje iz ove datoteke ili pisanje u nju na pomeraju `x` isto što i čitanje sadržaja na virtuelnoj adresi `x` ili njegovo menjanje.
 
