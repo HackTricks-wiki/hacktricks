@@ -176,6 +176,7 @@
     "src/pentesting-web/browser-extension-pentesting-methodology/browext-xss-example.md": "ad1e3386037175544513c3f7d5449eb4d1e351a1",
     "src/pentesting-web/cache-deception/cache-poisoning-via-url-discrepancies.md": "28202e8bc8a41bfde0c806b3c36a2373de420e42",
     "src/pentesting-web/captcha-bypass.md": "e071a12f4790eb25ad70af86de86dd05997eaee4",
+    "src/pentesting-web/client-side-template-injection-csti.md": "b7cbe291d4ff6be851f789f751addfd57fb568f2",
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
     "src/pentesting-web/deserialization/nodejs-proto-prototype-pollution/express-prototype-pollution-gadgets.md": "a714f1b01478dc6cca3e8f1e802cd11d5fc89511",
     "src/pentesting-web/file-inclusion/lfi2rce-via-compress.zlib-+-php_stream_prefer_studio-+-path-disclosure.md": "290febecc19baf9669b46d50825cc3aaec0da7b0",
