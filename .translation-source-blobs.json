@@ -219,6 +219,7 @@
     "src/pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md": "bc9990869090ad462059ac6b6c4202ff0f296357",
     "src/pentesting-web/postmessage-vulnerabilities/steal-postmessage-modifying-iframe-location.md": "5899425e97c73e95718a5830a6a065388904033e",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
+    "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
     "src/pentesting-web/sql-injection/oracle-injection.md": "b9be83cb60d233de7b8addb8fa4545850b665199",
     "src/pentesting-web/sql-injection/postgresql-injection/big-binary-files-upload-postgresql.md": "3e311432d6722ff317f5847c92054fa67424d0ab",
     "src/pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-languages.md": "386989b7aba16cf8c4608a8ce070e381b4f96a58",
