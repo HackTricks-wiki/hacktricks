@@ -8,6 +8,17 @@ Processes can be opened on hosts where the username and either password or hash 
 
 **dcomexec.py:** Using different DCOM endpoints, this script offers a semi-interactive shell similar to `wmiexec.py`. The selected `-object` value chooses the endpoint; supported objects include `MMC20.Application`, `ShellWindows`, and `ShellBrowserWindow`, with the latter providing the Shell Browser Window technique highlighted in the original walkthrough.<sup>[[2]](#references)[[3]](#references)</sup>
 
+### Impacket WMI output retrieval
+
+`wmiexec.py` calls `Win32_Process.Create` over DCOM/WMI under the supplied administrator account. By default, it redirects stdout and stderr to a temporary file whose name begins with `__` followed by a timestamp in the target's `ADMIN$` share, reads it over SMB, then deletes it. Output retrieval therefore needs DCOM access plus a share writable by the remote process and readable over SMB. The `-share` option selects another output share; `-nooutput` executes without creating an SMB connection or retrieving output.<sup>[[4]](#references)</sup>
+
+An observed `__` file in `ADMIN$` may therefore be a transient command-result artifact rather than a staged executable.<sup>[[4]](#references)[[5]](#references)</sup> The reported case separately used [Windows Registry values for staging and return](../../generic-hacking/exfiltration.md#windows-registry-values-for-staging-and-return) for commands run through DCOM/CIM; that is not `wmiexec.py`'s default SMB output path.<sup>[[5]](#references)</sup>
+
+```bash
+wmiexec.py 'DOMAIN/USER:PASSWORD@target' 'whoami'
+wmiexec.py -nooutput 'DOMAIN/USER:PASSWORD@target' 'whoami'
+```
+
 ## WMI Fundamentals
 
 ### Namespace
@@ -147,6 +158,8 @@ SharpMove.exe action=executevbs computername=remote.host.local eventname=Debug a
 - [1] [Using Credentials to Own Windows Boxes - Part 3 (WMI and WinRM)](https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-3-wmi-and-winrm/)
 - [2] [Fortra Impacket – dcomexec.py](https://github.com/fortra/impacket/blob/master/examples/dcomexec.py)
 - [3] [Beginner's Guide to Impacket Tool Kit, Part 1 – Hacking Articles (Internet Archive)](https://web.archive.org/web/20190822180831/https://www.hackingarticles.in/beginners-guide-to-impacket-tool-kit-part-1/)
+- [4] [Fortra Impacket – wmiexec.py](https://github.com/fortra/impacket/blob/master/examples/wmiexec.py)
+- [5] [Bitdefender – 3AM Hits European Schools](https://www.bitdefender.com/en-us/blog/businessinsights/3am-ransomware-hybrid-ai-attack)
 
 
 {{#include ../../banners/hacktricks-training.md}}
