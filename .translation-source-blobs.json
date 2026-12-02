@@ -68,6 +68,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md": "1ffdcab4d689f0f1d96a92a068d6cd48ffe83268",
     "src/generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md": "243a441b206f41ec9d0f54c21bdb52a87064f381",
     "src/generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md": "c306e9868fed94665fdd5adeeabf42486570deec",
+    "src/generic-methodologies-and-resources/pentesting-network/README.md": "a32989e1f47e4170014b131799f79417390d3035",
     "src/generic-methodologies-and-resources/pentesting-network/lateral-vlan-segmentation-bypass.md": "c1fd2b3960de0c159c8be21bbffd6ddb925f97c7",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
     "src/generic-methodologies-and-resources/pentesting-wifi/open-wifi-opn.md": "0960f44145eb8fc11c698d413c62870573863903",
