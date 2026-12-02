@@ -29,8 +29,8 @@ Esses casos públicos mostram como técnicas de privacidade distintas são combi
 **Descoberta pública.** O DOJ e um comunicado conjunto da CISA descreveram o Volt Typhoon, patrocinado pelo Estado da RPC, usando a KV Botnet, composta principalmente por roteadores Cisco e NETGEAR SOHO comprometidos e em fim de vida útil, para ocultar a origem da RPC em atividades direcionadas à infraestrutura crítica. Dentro das vítimas, o ator favorecia contas válidas e ferramentas de administração integradas; as agências relataram que o acesso em alguns ambientes durou pelo menos cinco anos.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Efeito sobre a privacidade.** O caminho semelhante ao ORB ocultou a origem, enquanto o living-off-the-land reduziu binários novos e oportunidades de detecção por assinatura após o acesso. O ocultamento da rede e do endpoint reforçaram-se mutuamente.
 

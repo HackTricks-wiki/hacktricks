@@ -9,8 +9,8 @@ Esta página explica padrões de ofuscação financeira usados em cybercrime e o
 ## O grafo de valor de ponta a ponta
 ```text
 funding source -> acquisition -> transfer/layering -> conversion -> merchant/host -> delivery/use
-|              |                |                 |             |
-bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
+      |              |                |                 |             |
+ bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
 ```
 Um agente tenta impedir que qualquer observador veja ambas as pontas. Os investigadores fazem o oposto: preservam registros em cada fronteira, normalizam tempo/valor/taxas e identificam o **ponto de reconvergência** onde personas separadas reutilizam um facilitador, dispositivo, conta, merchant ou destino.
 
@@ -57,8 +57,8 @@ Criar um novo endereço para cada recebimento impede a reutilização trivial de
 Uma peel chain gasta repetidamente um saldo grande, enviando um valor menor para fora e devolvendo o restante para um novo endereço:
 ```text
 100 -> payment 3 + change 97
-97 -> payment 4 + change 93
-93 -> payment 2 + change 91 -> ...
+ 97 -> payment 4 + change 93
+ 93 -> payment 2 + change 91 -> ...
 ```
 O endereço muda a cada etapa, mas a continuidade do valor, a cadência e a estrutura das transações frequentemente formam uma cadeia reconhecível. Hot wallets legítimas de exchanges podem se comportar de forma semelhante, portanto a atribuição exige evidências do serviço/contexto. O DOJ usou a análise de peel-chain em casos de confisco ligados à DPRK.<sup>[[1]](#references)</sup>
 
@@ -88,7 +88,7 @@ A exposição legal é substancial e específica de cada jurisdição. Os casos 
 Chain hopping converte um ativo ou o move por uma bridge, interrompendo uma consulta em um único ledger, mas não a continuidade econômica:
 ```text
 chain A deposit -> bridge/swap event -> chain B issuance/withdrawal
-t0, amount A                    t1, amount B - fees
+        t0, amount A                    t1, amount B - fees
 ```
 Analistas correlacionam contratos de bridge/endereços de depósito de serviços, ordem das transações, janela de tempo, taxa de câmbio, taxas, liquidez e valores exclusivos. Swaps repetidos podem ampliar a ambiguidade, ao mesmo tempo que adicionam telemetria de provedores/API/wallet. A FATF identifica especificamente chain hopping, mixers, serviços peer-to-peer e moedas com maior anonimato como indicadores de risco quando combinados com contexto suspeito.<sup>[[3]](#references)</sup>
 
