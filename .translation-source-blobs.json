@@ -107,6 +107,7 @@
     "src/pentesting-web/deserialization/java-signedobject-gated-deserialization.md": "ed813321a75f26a90a641d2ad34f8d56575e5cc6",
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
+    "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
     "src/privacy/anonymous-payment-techniques.md": "76e84e4e2d29040b5cb7f724286af6852f029f9d",
     "src/privacy/privacy-preserving-communications-and-sharing.md": "23a195b33e39ba1da0cbd5e1da7333503e5c0f64",
     "src/privacy/privacy-preserving-payment-protocols.md": "e6fd5214ecb2f8c2b415c7e607eb5fe41adab89b",
