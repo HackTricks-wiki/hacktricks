@@ -165,6 +165,7 @@
     "src/mobile-pentesting/android-app-pentesting/flutter.md": "edd38fd2436b2e5ddca156530bc5e568920a8de8",
     "src/mobile-pentesting/android-app-pentesting/frida-tutorial/frida-tutorial-1.md": "56fb5f5f443aca3979ebb6e66c7d623c773ebfc9",
     "src/mobile-pentesting/android-app-pentesting/frida-tutorial/frida-tutorial-2.md": "a7621fd56fc2e86228857aed639a72aef09c5538",
+    "src/mobile-pentesting/android-app-pentesting/frida-tutorial/objection-tutorial.md": "bb46536d48668a608dbfa2695ad4aa102b97bf64",
     "src/mobile-pentesting/android-app-pentesting/in-memory-jni-shellcode-execution.md": "d15a3429a6108ca7dda21e84a52070f4d9058c3f",
     "src/mobile-pentesting/android-app-pentesting/inputmethodservice-ime-abuse.md": "ce923b8f056e74df26f5a9cad8a510958c340ce4",
     "src/mobile-pentesting/android-app-pentesting/intent-injection.md": "d3225e29240079590b2f9d1b85d76eed776838df",
