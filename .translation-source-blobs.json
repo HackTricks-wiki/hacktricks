@@ -186,6 +186,7 @@
     "src/network-services-pentesting/2404-pentesting-iec-60870-5-104.md": "fd941b1987cdc4f28fa962a88834a85f5185e50e",
     "src/network-services-pentesting/27017-27018-mongodb.md": "1aa403201363364d86be059094f6da8084654e0d",
     "src/network-services-pentesting/3632-pentesting-distcc.md": "6d765c994caea3e833ea73a7b1b794059a66baa4",
+    "src/network-services-pentesting/5985-5986-pentesting-winrm.md": "40b3f4298c2a07c30c3462c109f42cbab546e7ce",
     "src/network-services-pentesting/69-udp-tftp.md": "e23b3d06ca4ed77bf025fec821880f63b30ac78f",
     "src/network-services-pentesting/8086-pentesting-influxdb.md": "5427e5038923ed85b52a50ed6282a5cae3670929",
     "src/network-services-pentesting/873-pentesting-rsync.md": "de1eed921825383d5a92406f8534a10f0aab0f8f",
