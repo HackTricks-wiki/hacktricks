@@ -1,84 +1,84 @@
-# macOS Library Injection
+# <span class="translation-source-anchor" id="macos-library-injection"></span>macOS-biblioteekinspuiting
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
 > [!CAUTION]
-> Die kode van **dyld is open source** en kan gevind word by [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/) en as ’n tar-lêer afgelaai word vanaf ’n **URL soos** [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+> Die kode van **dyld is oopbron** en kan gevind word by [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/). Dit kan as ’n tar-lêer afgelaai word met ’n **URL soos** [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
-## **Dyld Process**
+## <span class="translation-source-anchor" id="dyld-process"></span>**Dyld-proses**
 
-Kyk hoe Dyld libraries binne binaries laai by:
+Kyk hoe Dyld biblioteke binne binaries laai in:
 
 
 {{#ref}}
 macos-dyld-process.md
 {{#endref}}
 
-Sien ook: [Reflective Mach-O Loading](../reflective-mach-o-loading.md).
+Sien ook: [Reflektiewe Mach-O-laai](../reflective-mach-o-loading.md).
 
 ## **DYLD_INSERT_LIBRARIES**
 
-Dit werk soos [**LD_PRELOAD op Linux**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload). Dit laat jou toe om aan te dui dat ’n proses wat gaan loop ’n spesifieke library vanaf ’n pad moet laai (as die env-var geaktiveer is)<sup>[[4]](#references)</sup>
+Dit is soos [**LD_PRELOAD op Linux**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload). Dit maak dit moontlik om aan ’n proses wat uitgevoer gaan word, op te gee dat dit ’n spesifieke biblioteek vanaf ’n pad moet laai (as die omgewingsveranderlike geaktiveer is)<sup>[[4]](#references)</sup>
 
-Hierdie tegniek kan ook **as ’n ASEP-tegniek gebruik word**, aangesien elke geïnstalleerde toepassing ’n plist genaamd "Info.plist" het wat toelaat dat **environment variables toegewys word** met ’n sleutel genaamd `LSEnvironmental`.
+Hierdie tegniek kan ook **as ’n ASEP-tegniek gebruik word**, aangesien elke geïnstalleerde toepassing ’n plist genaamd "Info.plist" het wat die **toewysing van omgewingsveranderlikes** met ’n sleutel genaamd `LSEnvironmental` moontlik maak.
 
 > [!TIP]
-> Sedert 2012 het **Apple die werking van** **`DYLD_INSERT_LIBRARIES`** drasties beperk. ’n Proses word as **restricted** beskou — waarna `dyld` elke `DYLD_*`-veranderlike uit sy omgewing verwyder — wanneer enige van die volgende geld:
+> Sedert 2012 **het Apple die krag drasties verminder** van **`DYLD_INSERT_LIBRARIES`**. ’n Proses word as **beperk** beskou — en dan verwyder `dyld` elke `DYLD_*`-veranderlike uit sy omgewing — wanneer enige van die volgende geld:
 >
 > - Die binary is `setuid/setgid`
-> - Die Mach-O het ’n **`__RESTRICT/__restrict`**-afdeling
-> - Die binary is met die hardened runtime onderteken en AMFI verleen nie die "path/print variables"-toestemmings daaraan nie; dit wil sê, dit het nie [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)<sup>[[3]](#references)</sup> nie
->   - Gaan ’n binary se **entitlements** na met: `codesign -dv --entitlements :- </path/to/bin>`
+> - Die Mach-O het ’n **`__RESTRICT/__restrict`**-seksie
+> - Die binary is met die hardened runtime onderteken en AMFI verleen nie die "path/print variables"-toestemmings daaraan nie; dit het met ander woorde nie [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables) nie<sup>[[3]](#references)</sup>
+>   - Gaan die **entitlements** van ’n binary na met: `codesign -dv --entitlements :- </path/to/bin>`
 >
-> In huidige `dyld` word dit nie meer deur `dyld` alleen bepaal nie: `ProcessConfig::Security::Security()` vra **AMFI** via `amfi_check_dyld_policy_self()` en roep dan `pruneEnvVars()` aan. Die presiese kode word hieronder deurgegaan in [Prune `DYLD_*` env variables](#prune-dyld_-env-variables).
+> In die huidige `dyld` word dit nie meer deur `dyld` alleen bepaal nie: `ProcessConfig::Security::Security()` raadpleeg **AMFI** via `amfi_check_dyld_policy_self()` en roep dan `pruneEnvVars()` aan. Die presiese kode word hieronder in [Verwyder `DYLD_*`-omgewingsveranderlikes](#prune-dyld_-env-variables) stap vir stap bespreek.
 
-### Library Validation
+### <span class="translation-source-anchor" id="library-validation"></span>Biblioteekvalidering
 
-Selfs al laat die binary die **`DYLD_INSERT_LIBRARIES`**-environment variable toe, sal dit nie ’n custom library laai as dit die library se handtekening valideer nie.
+Selfs al laat die binary die **`DYLD_INSERT_LIBRARIES`**-omgewingsveranderlike toe, sal dit nie ’n pasgemaakte biblioteek laai as dit die biblioteek se handtekening valideer nie.
 
-Om ’n custom library te laai, moet die binary **een van die volgende entitlements** hê:
+Om ’n pasgemaakte biblioteek te laai, moet die binary **een van die volgende entitlements** hê:
 
 - [`com.apple.security.cs.disable-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.security.cs.disable-library-validation)
 - [`com.apple.private.security.clear-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.private.security.clear-library-validation)
 
-of die binary **mag nie** die **hardened runtime-flag** of die **library validation-flag** hê nie.
+of die binêre lêer **moenie** die **hardened runtime-vlag** of die **library validation-vlag** hê nie.
 
-Jy kan nagaan of ’n binary **hardened runtime** het met `codesign --display --verbose <bin>` deur die runtime-flag in **`CodeDirectory`** na te gaan, soos: **`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
+Jy kan met `codesign --display --verbose <bin>` nagaan of ’n binêre lêer **hardened runtime** het deur te kyk vir die runtime-vlag in **`CodeDirectory`**, soos: **`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
 
-Jy kan ook ’n library laai as dit **met dieselfde sertifikaat as die binary onderteken is**.
+Jy kan ook ’n biblioteek laai as dit **met dieselfde sertifikaat as die binêre lêer onderteken is**.
 
-Vind ’n voorbeeld van hoe om dit te (mis)bruik en gaan die beperkings na by:
+Kry ’n voorbeeld van hoe om dit te (mis)bruik en kyk na die beperkings in:
 
 
 {{#ref}}
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-## Dylib Hijacking
+## <span class="translation-source-anchor" id="dylib-hijacking"></span>Dylib-kaping
 
 > [!CAUTION]
-> Onthou dat die **vorige Library Validation-beperkings ook geld** vir Dylib hijacking-aanvalle.
+> Onthou dat **die vorige Library Validation-beperkings ook van toepassing is** wanneer Dylib-kapingsaanvalle uitgevoer word.
 
-Soos op Windows, kan jy op macOS **dylibs hijack** om **toepassings arbitrêre kode te laat uitvoer**. Dit is moontlik nie vanaf ’n gewone gebruikersrekening nie, omdat die skryf van ’n library binne ’n `.app`-bundel om dit te hijack ’n TCC-toestemming kan vereis.\
-Die manier waarop **macOS**-toepassings egter libraries **laai**, is **meer beperk** as op Windows. Malware-ontwikkelaars kan steeds hierdie tegniek vir **stealth** gebruik, maar dit is baie minder waarskynlik dat hulle dit kan misbruik om voorregte te eskaleer.
+Soos op Windows kan jy op macOS **dylibs kaap** om **toepassings arbitrêre kode te laat uitvoer**. Vanuit ’n gewone gebruikersrekening is dit dalk nie moontlik nie, omdat die skryf van data binne ’n `.app`-bundel om ’n biblioteek te kaap ’n TCC-toestemming kan vereis.\
+Die manier waarop **macOS**-toepassings biblioteke **laai**, is egter **meer beperk** as op Windows. Wanware-ontwikkelaars kan hierdie tegniek steeds vir **onopvallendheid** gebruik, maar dit is baie minder waarskynlik dat hulle dit kan misbruik om voorregte te verhoog.
 
-Eerstens is dit **meer algemeen** dat **MacOS-binaries die volledige pad** na die libraries wat gelaai moet word, aandui. Tweedens soek **MacOS nooit** na libraries in die vouers van **$PATH** nie.
+Eerstens is dit **meer algemeen** dat **MacOS-binêre lêers die volledige pad aandui** na die biblioteke wat gelaai moet word. Tweedens **soek MacOS nooit** in die vouers van die **$PATH** na biblioteke nie.
 
-Die **hoofgedeelte** van die **kode** wat met hierdie funksionaliteit verband hou, is in **`ImageLoader::recursiveLoadLibraries`** in `ImageLoader.cpp`.
+Die **hoofdeel** van die **kode** wat met hierdie funksionaliteit verband hou, is in **`ImageLoader::recursiveLoadLibraries`** in `ImageLoader.cpp`.
 
-Daar is **4 verskillende header Commands** wat ’n macho-binary kan gebruik om libraries te laai:
+Daar is **4 verskillende header-opdragte** wat ’n macho-binêre lêer kan gebruik om biblioteke te laai:
 
-- Die **`LC_LOAD_DYLIB`**-command is die gewone command om ’n dylib te laai.
-- Die **`LC_LOAD_WEAK_DYLIB`**-command werk soos die vorige een, maar as die dylib nie gevind word nie, gaan uitvoering voort sonder enige fout.
-- Die **`LC_REEXPORT_DYLIB`**-command stuur die simbole van ’n ander library deur (of voer hulle weer uit).
-- Die **`LC_LOAD_UPWARD_DYLIB`**-command word gebruik wanneer twee libraries van mekaar afhanklik is (dit word ’n _upward dependency_ genoem).
+- Die **`LC_LOAD_DYLIB`**-opdrag is die gewone opdrag om ’n dylib te laai.
+- Die **`LC_LOAD_WEAK_DYLIB`**-opdrag werk soos die vorige een, maar as die dylib nie gevind word nie, gaan uitvoering sonder enige fout voort.
+- Die **`LC_REEXPORT_DYLIB`**-opdrag dien as tussenganger vir die simbole uit ’n ander biblioteek (of heruitvoer dit).
+- Die **`LC_LOAD_UPWARD_DYLIB`**-opdrag word gebruik wanneer twee biblioteke van mekaar afhanklik is (dit word ’n _opwaartse afhanklikheid_ genoem).
 
-Daar is egter **2 tipes dylib hijacking**:
+Daar is egter **2 tipes dylib-kaping**:
 
-- **Ontbrekende weak-linked libraries**: Dit beteken dat die toepassing ’n library sal probeer laai wat nie bestaan nie, maar met **LC_LOAD_WEAK_DYLIB** opgestel is. Dan, **as ’n aanvaller ’n dylib plaas waar dit verwag word, sal dit gelaai word**.
-  - Die feit dat die skakel "weak" is, beteken dat die toepassing sal aanhou loop selfs as die library nie gevind word nie.
-  - Die **verwante kode** is in die funksie `ImageLoaderMachO::doGetDependentLibraries` van `ImageLoaderMachO.cpp`, waar `lib->required` slegs `false` is wanneer `LC_LOAD_WEAK_DYLIB` waar is.
-  - **Vind weak-linked libraries** in binaries met (’n voorbeeld van hoe om hijacking-libraries te skep, volg verderaan):
+- **Ontbrekende swak gekoppelde biblioteke**: Dit beteken dat die toepassing sal probeer om ’n biblioteek te laai wat nie bestaan nie en met **LC_LOAD_WEAK_DYLIB** gekonfigureer is. Dan sal dit gelaai word **as ’n aanvaller ’n dylib plaas waar dit verwag word**.
+  - Die feit dat die koppeling “swak” is, beteken dat die toepassing sal aanhou loop selfs al word die biblioteek nie gevind nie.
+  - Die **verwante kode** hiervoor is in die funksie `ImageLoaderMachO::doGetDependentLibraries` van `ImageLoaderMachO.cpp`, waar `lib->required` slegs `false` is wanneer `LC_LOAD_WEAK_DYLIB` waar is.
+  - **Vind swak gekoppelde biblioteke** in binaries met (later is daar ’n voorbeeld van hoe om biblioteke vir hijacking te skep):
     - ```bash
       otool -l </path/to/bin> | grep LC_LOAD_WEAK_DYLIB -A 5 cmd LC_LOAD_WEAK_DYLIB
       cmdsize 56
@@ -87,89 +87,89 @@ Daar is egter **2 tipes dylib hijacking**:
       current version 1.0.0
       compatibility version 1.0.0
       ```
-- **Configured with @rpath**: Mach-O binaries can have the commands **`LC_RPATH`** and **`LC_LOAD_DYLIB`**. Base on the **values** of those commands, **libraries** are going to be **loaded** from **different directories**.
-  - **`LC_RPATH`** contains the paths of some folders used to load libraries by the binary.
-  - **`LC_LOAD_DYLIB`** contains the path to specific libraries to load. These paths can contain **`@rpath`**, which will be **replaced** by the values in **`LC_RPATH`**. If there are several paths in **`LC_RPATH`** everyone will be used to search the library to load. Example:
-    - If **`LC_LOAD_DYLIB`** contains `@rpath/library.dylib` and **`LC_RPATH`** contains `/application/app.app/Contents/Framework/v1/` and `/application/app.app/Contents/Framework/v2/`. Both folders are going to be used to load `library.dylib`**.** If the library doesn't exist in `[...]/v1/` and attacker could place it there to hijack the load of the library in `[...]/v2/` as the order of paths in **`LC_LOAD_DYLIB`** is followed.
-  - **Find rpath paths and libraries** in binaries with: `otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
+- **Gekonfigureer met @rpath**: Mach-O-binaries kan die opdragte **`LC_RPATH`** en **`LC_LOAD_DYLIB`** bevat. Op grond van die **waardes** van daardie opdragte sal **biblioteke** uit **verskillende gidse** **gelaai** word.
+  - **`LC_RPATH`** bevat die paaie van sommige vouers wat die binary gebruik om biblioteke te laai.
+  - **`LC_LOAD_DYLIB`** bevat die pad na spesifieke biblioteke wat gelaai moet word. Hierdie paaie kan **`@rpath`** bevat, wat deur die waardes in **`LC_RPATH`** **vervang** sal word. As daar verskeie paaie in **`LC_RPATH`** is, sal elkeen gebruik word om na die biblioteek te soek wat gelaai moet word. Voorbeeld:
+    - As **`LC_LOAD_DYLIB`** `@rpath/library.dylib` bevat en **`LC_RPATH`** `/application/app.app/Contents/Framework/v1/` en `/application/app.app/Contents/Framework/v2/` bevat, sal albei vouers gebruik word om `library.dylib` te laai. As die biblioteek nie in `[...]/v1/` bestaan nie, kan ’n aanvaller dit daar plaas om die laai van die biblioteek in `[...]/v2/` te kaap, aangesien die volgorde van paaie in **`LC_LOAD_DYLIB`** gevolg word.
+  - **Vind rpath-paaie en biblioteke** in binaries met: `otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
 
-> [!NOTE] > **`@executable_path`**: Is the **path** to the directory containing the **main executable file**.
+> [!NOTE] > **`@executable_path`**: Is die **pad** na die gids wat die **hoofuitvoerbare lêer** bevat.
 >
-> **`@loader_path`**: Is the **path** to the **directory** containing the **Mach-O binary** which contains the load command.
+> **`@loader_path`**: Is die **pad** na die **gids** wat die **Mach-O-binary** bevat waarin die laaiopdrag voorkom.
 >
-> - When used in an executable, **`@loader_path`** is effectively the **same** as **`@executable_path`**.
-> - When used in a **dylib**, **`@loader_path`** gives the **path** to the **dylib**.
+> - Wanneer dit in ’n uitvoerbare lêer gebruik word, is **`@loader_path`** in werklikheid **dieselfde** as **`@executable_path`**.
+> - Wanneer dit in ’n **dylib** gebruik word, gee **`@loader_path`** die **pad** na die **dylib**.
 
-The way to **escalate privileges** abusing this functionality would be in the rare case that an **application** being executed **by** **root** is **looking** for some **library in some folder where the attacker has write permissions.**
+Die manier om hierdie funksionaliteit te misbruik om **voorregte te verhoog**, sou die seldsame geval wees waar ’n **toepassing** wat **deur** **root** uitgevoer word, **soek** na ’n **biblioteek in ’n vouer waarin die aanvaller skryftoestemmings het.**
 
 > [!TIP]
-> A nice **scanner** to find **missing libraries** in applications is [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html) or a [**CLI version**](https://github.com/pandazheng/DylibHijack).\
-> A nice **report with technical details** about this technique can be found [**here**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x).
+> ’n Goeie **skandeerder** om **ontbrekende biblioteke** in toepassings te vind, is [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html) of ’n [**CLI-weergawe**](https://github.com/pandazheng/DylibHijack).\
+> ’n Goeie **verslag met tegniese besonderhede** oor hierdie tegniek kan [**hier**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x) gevind word.
 
-**Example**
+**Voorbeeld**
 
 
 {{#ref}}
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-## Dlopen Hijacking
+## <span class="translation-source-anchor" id="dlopen-hijacking"></span>Dlopen-kaping
 
 > [!CAUTION]
-> Remember that **previous Library Validation restrictions also apply** to perform Dlopen hijacking attacks.
+> Onthou dat die **vorige Library Validation-beperkings ook van toepassing is** wanneer Dlopen-kapingsaanvalle uitgevoer word.
 
-From **`man dlopen`**:
+Uit **`man dlopen`**:
 
-- When path **does not contain a slash character** (i.e. it is just a leaf name), **dlopen() will do searching**. If **`$DYLD_LIBRARY_PATH`** was set at launch, dyld will first **look in that director**y. Next, if the calling mach-o file or the main executable specify an **`LC_RPATH`**, then dyld will **look in those** directories. Next, if the process is **unrestricted**, dyld will search in the **current working directory**. Lastly, for old binaries, dyld will try some fallbacks. If **`$DYLD_FALLBACK_LIBRARY_PATH`** was set at launch, dyld will search in **those directories**, otherwise, dyld will look in **`/usr/local/lib/`** (if the process is unrestricted), and then in **`/usr/lib/`** (this info was taken from **`man dlopen`**).
+- Wanneer die pad **nie ’n skuinsstreep bevat nie** (d.w.s. dit is net ’n lêernaam), sal **dlopen() ’n soektog uitvoer**. As **`$DYLD_LIBRARY_PATH`** tydens die begin gestel is, sal dyld eers **in daardie gids soek**. Daarna, as die aanroepende mach-o-lêer of die hoofuitvoerbare lêer ’n **`LC_RPATH`** spesifiseer, sal dyld **in daardie gidse soek**. Vervolgens, as die proses **onbeperk** is, sal dyld in die **huidige werkgids** soek. Laastens sal dyld vir ou uitvoerbare lêers ’n paar terugvalopsies probeer. As **`$DYLD_FALLBACK_LIBRARY_PATH`** tydens die begin gestel is, sal dyld in **daardie gidse** soek; andersins sal dyld in **`/usr/local/lib/`** soek (as die proses onbeperk is), en daarna in **`/usr/lib/`** (hierdie inligting kom uit **`man dlopen`**).
   1. `$DYLD_LIBRARY_PATH`
   2. `LC_RPATH`
-  3. `CWD`(if unrestricted)
+  3. `CWD`(as dit onbeperk is)
   4. `$DYLD_FALLBACK_LIBRARY_PATH`
-  5. `/usr/local/lib/` (if unrestricted)
+  5. `/usr/local/lib/` (as dit onbeperk is)
   6. `/usr/lib/`
 
 > [!CAUTION]
-> If no slashes in the name, there would be 2 ways to do an hijacking:
+> As daar geen skuinsstrepe in die naam is nie, is daar 2 maniere om dit te kaap:
 >
-> - If any **`LC_RPATH`** is **writable** (but signature is checked, so for this you also need the binary to be unrestricted)
-> - If the binary is **unrestricted** and then it's possible to load something from the CWD (or abusing one of the mentioned env variables)
+> - As enige **`LC_RPATH`** **skryfbaar** is (maar die handtekening word nagegaan, dus moet die uitvoerbare lêer hiervoor ook onbeperk wees)
+> - As die uitvoerbare lêer **onbeperk** is en dit dus moontlik is om iets uit die CWD te laai (of om een van die genoemde omgewingsveranderlikes te misbruik)
 
-- When path **looks like a framework** path (e.g. `/stuff/foo.framework/foo`), if **`$DYLD_FRAMEWORK_PATH`** was set at launch, dyld will first look in that directory for the **framework partial path** (e.g. `foo.framework/foo`). Next, dyld will try the **supplied path as-is** (using current working directory for relative paths). Lastly, for old binaries, dyld will try some fallbacks. If **`$DYLD_FALLBACK_FRAMEWORK_PATH`** was set at launch, dyld will search those directories. Otherwise, it will search **`/Library/Frameworks`** (on macOS if process is unrestricted), then **`/System/Library/Frameworks`**.
+- Wanneer die pad **soos ’n framework-pad lyk** (bv. `/stuff/foo.framework/foo`), sal dyld, as **`$DYLD_FRAMEWORK_PATH`** tydens die begin gestel is, eers in daardie gids na die **gedeeltelike framework-pad** soek (bv. `foo.framework/foo`). Daarna sal dyld die **verskafde pad net soos dit is** probeer (met die huidige werkgids vir relatiewe paaie). Laastens sal dyld vir ou uitvoerbare lêers ’n paar terugvalopsies probeer. As **`$DYLD_FALLBACK_FRAMEWORK_PATH`** tydens die begin gestel is, sal dyld in daardie gidse soek. Andersins sal dit in **`/Library/Frameworks`** soek (op macOS as die proses onbeperk is), en daarna in **`/System/Library/Frameworks`**.
   1. `$DYLD_FRAMEWORK_PATH`
-  2. supplied path (using current working directory for relative paths if unrestricted)
+  2. verskafde pad (met die huidige werkgids vir relatiewe paaie as die proses onbeperk is)
   3. `$DYLD_FALLBACK_FRAMEWORK_PATH`
-  4. `/Library/Frameworks` (if unrestricted)
+  4. `/Library/Frameworks` (as die proses onbeperk is)
   5. `/System/Library/Frameworks`
 
 > [!CAUTION]
-> If a framework path, the way to hijack it would be:
+> As dit ’n framework-pad is, kan dit só gekaap word:
 >
-> - If the process is **unrestricted**, abusing the **relative path from CWD** the mentioned env variables (even if it's not said in the docs if the process is restricted DYLD\_\* env vars are removed)
+> - As die proses **onbeperk** is, deur die **relatiewe pad vanaf CWD** of die genoemde omgewingsveranderlikes te misbruik (selfs al sê die dokumentasie dit nie, word DYLD\_\*-omgewingsveranderlikes verwyder as die proses beperk is)
 
-- When path **contains a slash but is not a framework path** (i.e. a full path or a partial path to a dylib), dlopen() first looks in (if set) in **`$DYLD_LIBRARY_PATH`** (with leaf part from path ). Next, dyld **tries the supplied path** (using current working directory for relative paths (but only for unrestricted processes)). Lastly, for older binaries, dyld will try fallbacks. If **`$DYLD_FALLBACK_LIBRARY_PATH`** was set at launch, dyld will search in those directories, otherwise, dyld will look in **`/usr/local/lib/`** (if the process is unrestricted), and then in **`/usr/lib/`**.
+- Wanneer ’n pad **’n skuinsstreep bevat maar nie ’n framework-pad is nie** (d.w.s. ’n volledige pad of ’n gedeeltelike pad na ’n dylib), soek dlopen() eers in **`$DYLD_LIBRARY_PATH`** (indien dit gestel is, met die laaste komponent van die pad). Daarna **probeer dyld die verskafde pad** (en gebruik die huidige werkgids vir relatiewe paaie, maar slegs vir onbeperkte prosesse). Laastens sal dyld vir ouer binaries terugvalpaaie probeer. As **`$DYLD_FALLBACK_LIBRARY_PATH`** by die aanvang gestel is, sal dyld in daardie gidse soek; anders sal dyld in **`/usr/local/lib/`** soek (as die proses onbeperk is), en daarna in **`/usr/lib/`**.
   1. `$DYLD_LIBRARY_PATH`
-  2. supplied path (using current working directory for relative paths if unrestricted)
+  2. verskafde pad (met die huidige werkgids vir relatiewe paaie as die proses onbeperk is)
   3. `$DYLD_FALLBACK_LIBRARY_PATH`
-  4. `/usr/local/lib/` (if unrestricted)
+  4. `/usr/local/lib/` (as die proses onbeperk is)
   5. `/usr/lib/`
 
 > [!CAUTION]
-> If slashes in the name and not a framework, the way to hijack it would be:
+> As die naam skuinsstrepe bevat en dit nie ’n framework is nie, kan dit só gekaap word:
 >
-> - If the binary is **unrestricted** and then it's possible to load something from the CWD or `/usr/local/lib` (or abusing one of the mentioned env variables)
+> - As die binary **onbeperk** is, is dit moontlik om iets uit die CWD of `/usr/local/lib` te laai (of om een van die genoemde omgewingsveranderlikes te misbruik)
 
 > [!TIP]
-> Note: There are **no** configuration files to **control dlopen searching**.
+> Let wel: Daar is **geen** konfigurasielêers om **dlopen se soekproses te beheer** nie.
 >
-> Note: If the main executable is a **set\[ug]id binary or codesigned with entitlements**, then **all environment variables are ignored**, and only a full path can be used ([check DYLD_INSERT_LIBRARIES restrictions](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions) for more detailed info)
+> Let wel: As die hoof-uitvoerbare lêer ’n **set\[ug]id-binary is of met entitlements gekodeonderteken is**, word **alle omgewingsveranderlikes geïgnoreer**, en kan slegs ’n volledige pad gebruik word ([kyk na DYLD_INSERT_LIBRARIES-beperkings](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions) vir meer besonderhede)
 >
-> Note: Apple platforms use "universal" files to combine 32-bit and 64-bit libraries. This means there are **no separate 32-bit and 64-bit search paths**.
+> Let wel: Apple-platforms gebruik “universal”-lêers om 32-bis- en 64-bis-biblioteke te kombineer. Dit beteken daar is **geen afsonderlike 32-bis- en 64-bis-soekpaaie** nie.
 >
-> Note: On Apple platforms most OS dylibs are **combined into the dyld cache** and do not exist on disk. Therefore, calling **`stat()`** to preflight if an OS dylib exists **won't work**. However, **`dlopen_preflight()`** uses the same steps as **`dlopen()`** to find a compatible mach-o file.
+> Let wel: Op Apple-platforms word die meeste OS-dylibs **in die dyld-kas saamgevoeg** en bestaan hulle nie op skyf nie. Daarom **sal dit nie werk** om **`stat()`** aan te roep om vooraf te toets of ’n OS-dylib bestaan nie. **`dlopen_preflight()`** gebruik egter dieselfde stappe as **`dlopen()`** om ’n versoenbare mach-o-lêer te vind.
 
-**Check paths**
+**Kontroleer paaie**
 
-Lets check all the options with the following code:
+Kom ons toets al die opsies met die volgende kode:
 
 ```c
 // gcc dlopentest.c -o dlopentest -Wl,-rpath,/tmp/test
@@ -214,19 +214,19 @@ int main(void)
 }
 ```
 
-If you compile and execute it you can see **where each library was unsuccessfully searched for**. Also, you could **filter the FS logs**:
+As jy dit kompileer en uitvoer, kan jy sien **waar daar onsuksesvol na elke biblioteek gesoek is**. Jy kan ook **die FS-logboeke filter**:
 
 ```bash
 sudo fs_usage | grep "dlopentest"
 ```
 
-## Relative Path Hijacking
+## <span class="translation-source-anchor" id="relative-path-hijacking"></span>Kaping van relatiewe paaie
 
-If a **privileged binary/app** (like a SUID or some binary with powerful entitlements) is **loading a relative path** library (for example using `@executable_path` or `@loader_path`) and has **Library Validation disabled**, it could be possible to move the binary to a location where the attacker could **modify the relative path loaded library**, and abuse it to inject code on the process.
+As ’n **bevoorregte binêre lêer/toepassing** (soos ’n SUID-lêer of ’n binêre lêer met kragtige entitlements) ’n biblioteek **vanaf ’n relatiewe pad laai** (byvoorbeeld deur `@executable_path` of `@loader_path` te gebruik) en **Biblioteekvalidering gedeaktiveer is**, kan dit moontlik wees om die binêre lêer na ’n plek te skuif waar die aanvaller die **biblioteek wat vanaf die relatiewe pad gelaai word, kan wysig**, en dit te misbruik om kode in die proses in te spuit.
 
-## Prune `DYLD_*` env variables
+## <span class="translation-source-anchor" id="prune-dyld_-env-variables"></span>Verwyder `DYLD_*`-omgewingsveranderlikes
 
-Older `dyld` releases (`dyld2.cpp`) decided this in-process with `issetugid()`, `hasRestrictedSegment()` and `csops(CS_OPS_STATUS)`. In **current `dyld` the decision is delegated to AMFI**, and the code lives in `ProcessConfig::Security::Security()` in `dyld/DyldProcessConfig.cpp`:<sup>[[1]](#references)</sup>
+Ouer `dyld`-weergawes (`dyld2.cpp`) het dit binne die proses bepaal met `issetugid()`, `hasRestrictedSegment()` en `csops(CS_OPS_STATUS)`. In **die huidige `dyld` word die besluit aan AMFI gedelegeer**, en die kode is in `ProcessConfig::Security::Security()` in `dyld/DyldProcessConfig.cpp`:<sup>[[1]](#references)</sup>
 
 ```cpp
     const uint64_t amfiFlags = getAMFI(process, syscall);
@@ -258,17 +258,17 @@ Older `dyld` releases (`dyld2.cpp`) decided this in-process with `issetugid()`, 
     this->pruneEnvVars(process);
 ```
 
-Two things are worth extracting from this:
+Twee dinge is die moeite werd om hieruit af te lei:
 
-- Pruning only happens on **macOS / Mac Catalyst / DriverKit** — and only when AMFI granted **none** of `allowEnvVarsPrint`, `allowEnvVarsPath`, `allowEnvVarsSharedCache`.
-- The AMFI query is fed the executable's own properties:
+- Snoeiing vind slegs op **macOS / Mac Catalyst / DriverKit** plaas — en slegs wanneer AMFI **nie een** van `allowEnvVarsPrint`, `allowEnvVarsPath` of `allowEnvVarsSharedCache` toegestaan het nie.
+- Die AMFI-navraag word van die uitvoerbare lêer se eie eienskappe voorsien:
 
 ```cpp
 uint64_t amfiFlags = sys.amfiFlags(proc.mainExecutableHdr->isRestricted(),
                                    proc.mainExecutableHdr->isFairPlayEncrypted(fpTextOffset, fpSize));
 ```
 
-where `isRestricted()` is literally the `__RESTRICT` segment check (`mach_o/UnsafeHeader.cpp`):<sup>[[2]](#references)</sup>
+waar `isRestricted()` letterlik die kontrole vir die `__RESTRICT`-segment is (`mach_o/UnsafeHeader.cpp`):<sup>[[2]](#references)</sup>
 
 ```cpp
 bool UnsafeHeader::isRestricted() const
@@ -277,7 +277,7 @@ bool UnsafeHeader::isRestricted() const
 }
 ```
 
-`pruneEnvVars()` then strips **every** variable whose name begins with `DYLD_` and slides the `apple[]` parameters down, so the children of a restricted process don't inherit them either:
+`pruneEnvVars()` verwyder dan **elke** veranderlike waarvan die naam met `DYLD_` begin en skuif die `apple[]`-parameters af, sodat die kinderprosesse van ’n beperkte proses dit ook nie erf nie:
 
 ```cpp
     // For security, setuid programs ignore DYLD_* environment variables.
@@ -291,9 +291,9 @@ bool UnsafeHeader::isRestricted() const
 ```
 
 > [!TIP]
-> Practical consequence: **`DYLD_*` is pruned when the process is restricted** — setuid/setgid, a `__RESTRICT/__restrict` section, or hardened-runtime/entitled binaries that AMFI refuses to grant the path/print flags to. If instead the process only has **library validation** (`CS_REQUIRE_LV`), the variables survive but the inserted dylib must be signed by the **same Team ID** (or by Apple), so you need one of the library-validation-disabling entitlements to actually land code.
+> Praktiese gevolg: **`DYLD_*` word verwyder wanneer die proses beperk is** — deur setuid/setgid, ’n `__RESTRICT/__restrict`-afdeling, of binaries met ’n verharde looptyd of entitlements waarvoor AMFI weier om die path/print-vlae toe te ken. As die proses daarenteen slegs **biblioteekvalidering** (`CS_REQUIRE_LV`) het, bly die veranderlikes behoue, maar die ingevoegde dylib moet deur dieselfde **Team ID** (of deur Apple) onderteken wees. Jy het dus een van die entitlements nodig wat biblioteekvalidering deaktiveer om werklik kode in te spuit.
 
-Because the decision is now AMFI's, the fastest way to know what a given binary will get is to look at what AMFI keys off — entitlements and signing flags — rather than at `dyld` itself:
+Omdat die besluit nou by AMFI berus, is die vinnigste manier om vas te stel wat ’n gegewe binary sal kry, om te kyk waarop AMFI sy besluit grond — entitlements en ondertekeningsvlae — eerder as na `dyld` self:
 
 ```bash
 BIN=/path/to/bin
@@ -303,7 +303,7 @@ codesign -dvvv "$BIN" 2>&1 | egrep "flags=|TeamIdentifier="
 otool -l "$BIN" | grep -A2 __RESTRICT
 ```
 
-## Check Restrictions
+## <span class="translation-source-anchor" id="check-restrictions"></span>Kontroleer beperkings
 
 ### SUID & SGID
 
@@ -318,16 +318,16 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello
 sudo chmod -s hello
 ```
 
-### Section `__RESTRICT` with segment `__restrict`
+### <span class="translation-source-anchor" id="section-__restrict-with-segment-__restrict"></span>Afdeling `__RESTRICT` met segment `__restrict`
 
 ```bash
 gcc -sectcreate __RESTRICT __restrict /dev/null hello.c -o hello-restrict
 DYLD_INSERT_LIBRARIES=inject.dylib ./hello-restrict
 ```
 
-### Hardened runtime
+### <span class="translation-source-anchor" id="hardened-runtime"></span>Versterkte looptydomgewing
 
-Create a new certificate in the Keychain and use it to sign the binary:
+Skep ’n nuwe sertifikaat in Keychain en gebruik dit om die binêre lêer te onderteken:
 
 ```bash
 # Apply runtime protection
@@ -350,21 +350,21 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello-signed # Won't work
 ```
 
 > [!CAUTION]
-> Note that even if there are binaries signed with flags **`0x0(none)`**, they can get the **`CS_RESTRICT`** flag dynamically when executed and therefore this technique won't work in them.
+> Let daarop dat selfs as daar binaries is wat met die vlae **`0x0(none)`** onderteken is, hulle die **`CS_RESTRICT`**-vlag dinamies kan kry wanneer hulle uitgevoer word, en hierdie tegniek dus nie op hulle sal werk nie.
 >
-> You can check if a proc has this flag with (get [**csops here**](https://github.com/axelexic/CSOps)):
+> Jy kan met die volgende nagaan of ’n proses hierdie vlag het (kry [**csops hier**](https://github.com/axelexic/CSOps)):
 >
 > ```bash
 > csops -status <pid>
 > ```
 >
-> and then check if the flag 0x800 is enabled.
+> en kontroleer dan of die vlag 0x800 geaktiveer is.
 
-## <span class="translation-source-anchor" id="references"></span>Verwysings
+## <span class="translation-source-anchor" id="verwysings"></span>References
 
 - [1] [dyld — `dyld/DyldProcessConfig.cpp` (`ProcessConfig::Security`, `getAMFI`, `pruneEnvVars`)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
-- [2] [dyld — `mach_o/UnsafeHeader.cpp` (`isRestricted()` / `__RESTRICT` check)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
+- [2] [dyld — `mach_o/UnsafeHeader.cpp` (`isRestricted()` / `__RESTRICT`-kontrole)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
 - [3] [Apple Developer — `com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
-- [4] [dyld — `dyld/dyldMain.cpp` (process startup and library insertion)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [4] [dyld — `dyld/dyldMain.cpp` (prosesaanvang en biblioteekinvoeging)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
 
 {{#include ../../../../banners/hacktricks-training.md}}
