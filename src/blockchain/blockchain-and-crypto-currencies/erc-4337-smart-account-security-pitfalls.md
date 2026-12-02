@@ -8,8 +8,8 @@
 Будь-яку externally callable функцію `execute` (або функцію переміщення коштів), яка не обмежена `EntryPoint` (або перевіреним executor module), можна викликати напряму, щоб спустошити акаунт.<sup>[[2]](#references)</sup>
 ```solidity
 function execute(address target, uint256 value, bytes calldata data) external {
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 Безпечний шаблон: обмежте доступ до `EntryPoint` і використовуйте `msg.sender == address(this)` для адміністративних операцій і операцій самокерування (встановлення модулів, зміни валідаторів, оновлення).<sup>[[2]](#references)[[5]](#references)</sup>
@@ -17,9 +17,9 @@ require(ok, "exec failed");
 address public immutable entryPoint;
 
 function execute(address target, uint256 value, bytes calldata data) external {
-require(msg.sender == entryPoint, "not entryPoint");
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    require(msg.sender == entryPoint, "not entryPoint");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 ## 2) Непідписані або неперевірені поля gas -> drain комісій
@@ -34,11 +34,11 @@ require(ok, "exec failed");
 Захисний підхід: використовуйте наданий `EntryPoint` `userOpHash` (який містить поля gas) та/або суворо обмежуйте кожне поле.<sup>[[2]](#references)[[5]](#references)</sup>
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(_isApprovedCall(userOpHash, op.signature), "bad sig");
-return 0;
+    require(_isApprovedCall(userOpHash, op.signature), "bad sig");
+    return 0;
 }
 ```
 ## 3) Перезапис stateful validation (семантика bundle)
@@ -84,13 +84,13 @@ require(predicted == sender, "bad sender");
 Поганий приклад:
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(block.timestamp < expiry, "expired");
-seen[userOpHash] = true; // stateful validation can be clobbered by another op
-require(oracle.isAllowed(op.sender), "oracle changed");
-return 0;
+    require(block.timestamp < expiry, "expired");
+    seen[userOpHash] = true; // stateful validation can be clobbered by another op
+    require(oracle.isAllowed(op.sender), "oracle changed");
+    return 0;
 }
 ```
 Розглядайте валідацію як детерміновану, обмежену функцію попередньої перевірки. Якщо необхідні спільний стан або зовнішні запити, дотримуйтеся правил для staked-entity і тестуйте той самий шлях багатоетапної симуляції bundler, а не лише модульні тести.<sup>[[6]](#references)</sup>
@@ -101,10 +101,10 @@ ERC-7702 надає EOA постійну делегацію коду smart-accou
 Пом’якшення: вимагайте, щоб calldata ініціалізації була авторизована EOA, і дозволяйте ініціалізацію лише один раз. У потоці ERC-4337 EIP-7702 також обмежте caller значенням `EntryPoint.senderCreator()`.<sup>[[5]](#references)[[7]](#references)</sup>
 ```solidity
 function initialize(address newOwner, bytes calldata initSig) external {
-require(owner == address(0), "already inited");
-// Verify the EOA's signature over the complete initialization calldata.
-require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
-owner = newOwner;
+    require(owner == address(0), "already inited");
+    // Verify the EOA's signature over the complete initialization calldata.
+    require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
+    owner = newOwner;
 }
 ```
 ## Швидкі перевірки перед злиттям
