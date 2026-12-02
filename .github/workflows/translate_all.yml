@@ -126,7 +126,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 86084037fb474e15f4b938015a9e7d5cd81be562
+  SHARED_TRANSLATOR_REF: cd9179010ece900824e460f6c0b9ccffcc8dd5bf
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -884,6 +884,9 @@ jobs:
           DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
         run: |
           set -euo pipefail
+          # New chapters can reference shared banner images that are absent from
+          # an older localized deployment. Publish them before image validation.
+          bash /tmp/upload_immutable_images.sh hacktricks-wiki "$BRANCH"
           python /tmp/translation_backlog.py list-rendered-chapters --language "$BRANCH" \
             --source-ref "$SOURCE_REF" --extra-env INPUT_FILES --published-bucket hacktricks-wiki > /tmp/requested-html.txt
           if [[ "$PUBLISH_REVIEWED" != true ]]; then
