@@ -1,53 +1,53 @@
-# macOS Library Injection
+# <span class="translation-source-anchor" id="macos-library-injection"></span>Έγχυση βιβλιοθηκών στο macOS
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
 > [!CAUTION]
-> Ο κώδικας του **dyld είναι open source** και βρίσκεται στη διεύθυνση [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/), ενώ μπορείτε να κατεβάσετε ένα tar από μια **URL όπως** [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+> Ο κώδικας του **dyld είναι ανοιχτού κώδικα** και βρίσκεται στη διεύθυνση [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/). Μπορεί επίσης να ληφθεί ως αρχείο tar χρησιμοποιώντας ένα **URL όπως** το [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
-## **Dyld Process**
+## <span class="translation-source-anchor" id="dyld-process"></span>**Η διαδικασία Dyld**
 
-Δείτε πώς το Dyld φορτώνει libraries μέσα σε binaries:
+Δείτε πώς το Dyld φορτώνει βιβλιοθήκες μέσα σε εκτελέσιμα αρχεία:
 
 
 {{#ref}}
 macos-dyld-process.md
 {{#endref}}
 
-Δείτε επίσης: [Reflective Mach-O Loading](../reflective-mach-o-loading.md).
+Δείτε επίσης: [Ανακλαστική φόρτωση Mach-O](../reflective-mach-o-loading.md).
 
 ## **DYLD_INSERT_LIBRARIES**
 
-Αυτό είναι αντίστοιχο με το [**LD_PRELOAD στο Linux**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload). Επιτρέπει να υποδειχθεί σε μια διεργασία που πρόκειται να εκτελεστεί να φορτώσει ένα συγκεκριμένο library από μια διαδρομή (αν είναι ενεργοποιημένη η env var)<sup>[[4]](#references)</sup>
+Αυτό είναι αντίστοιχο με το [**LD_PRELOAD στο Linux**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload). Επιτρέπει να οριστεί μια βιβλιοθήκη από συγκεκριμένη διαδρομή την οποία θα φορτώσει μια διεργασία που πρόκειται να εκτελεστεί (αν είναι ενεργοποιημένη η μεταβλητή περιβάλλοντος)<sup>[[4]](#references)</sup>
 
-Αυτή η τεχνική μπορεί επίσης να **χρησιμοποιηθεί ως τεχνική ASEP**, καθώς κάθε εγκατεστημένη εφαρμογή έχει ένα plist με όνομα "Info.plist", το οποίο επιτρέπει την **ανάθεση environmental variables** μέσω ενός key με όνομα `LSEnvironmental`.
+Αυτή η τεχνική μπορεί επίσης να **χρησιμοποιηθεί ως τεχνική ASEP**, καθώς κάθε εγκατεστημένη εφαρμογή έχει ένα plist με όνομα «Info.plist», το οποίο επιτρέπει τον **ορισμό μεταβλητών περιβάλλοντος** μέσω ενός κλειδιού με όνομα `LSEnvironmental`.
 
 > [!TIP]
-> Από το 2012, η **Apple έχει περιορίσει δραστικά τη δύναμη** του **`DYLD_INSERT_LIBRARIES`**. Μια διεργασία θεωρείται **restricted** — και τότε το `dyld` διαγράφει κάθε μεταβλητή `DYLD_*` από το περιβάλλον της — όταν ισχύει οποιοδήποτε από τα παρακάτω:
+> Από το 2012, η **Apple έχει περιορίσει δραστικά την ισχύ** του **`DYLD_INSERT_LIBRARIES`**. Μια διεργασία θεωρείται **περιορισμένη** —και τότε το `dyld` διαγράφει κάθε μεταβλητή `DYLD_*` από το περιβάλλον της— όταν ισχύει οποιοδήποτε από τα παρακάτω:
 >
-> - Το binary είναι `setuid/setgid`
-> - Το Mach-O έχει ένα section **`__RESTRICT/__restrict`**
-> - Το binary είναι signed με hardened runtime και το AMFI δεν του χορηγεί τα permissions "path/print variables", δηλαδή δεν διαθέτει το [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)<sup>[[3]](#references)</sup>
->   - Ελέγξτε τα **entitlements** ενός binary με: `codesign -dv --entitlements :- </path/to/bin>`
+> - Το εκτελέσιμο αρχείο είναι `setuid/setgid`
+> - Το Mach-O έχει μια ενότητα **`__RESTRICT/__restrict`**
+> - Το εκτελέσιμο αρχείο είναι υπογεγραμμένο με ενεργοποιημένο το hardened runtime και το AMFI δεν του χορηγεί τις άδειες «path/print variables», δηλαδή δεν διαθέτει το [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)<sup>[[3]](#references)</sup>
+>   - Ελέγξτε τα **entitlements** ενός εκτελέσιμου αρχείου με: `codesign -dv --entitlements :- </path/to/bin>`
 >
-> Στο τρέχον `dyld`, αυτό δεν αποφασίζεται πλέον αποκλειστικά από το `dyld`: η `ProcessConfig::Security::Security()` ελέγχει το **AMFI** μέσω της `amfi_check_dyld_policy_self()` και έπειτα καλεί την `pruneEnvVars()`. Η ακριβής ροή κώδικα αναλύεται παρακάτω στην ενότητα [Prune `DYLD_*` env variables](#prune-dyld_-env-variables).
+> Στο τρέχον `dyld`, αυτό δεν αποφασίζεται πλέον μόνο από το `dyld`: το `ProcessConfig::Security::Security()` ρωτά το **AMFI** μέσω του `amfi_check_dyld_policy_self()` και στη συνέχεια καλεί το `pruneEnvVars()`. Ο ακριβής κώδικας αναλύεται παρακάτω, στην ενότητα [Αφαίρεση μεταβλητών περιβάλλοντος `DYLD_*`](#prune-dyld_-env-variables).
 
-### Library Validation
+### <span class="translation-source-anchor" id="library-validation"></span>Επικύρωση βιβλιοθηκών
 
-Ακόμα κι αν το binary επιτρέπει τη μεταβλητή περιβάλλοντος **`DYLD_INSERT_LIBRARIES`**, δεν θα φορτώσει ένα custom library αν επικυρώνει την υπογραφή του library.
+Ακόμη κι αν το εκτελέσιμο αρχείο επιτρέπει τη μεταβλητή περιβάλλοντος **`DYLD_INSERT_LIBRARIES`**, δεν θα φορτώσει μια προσαρμοσμένη βιβλιοθήκη αν επικυρώνει την υπογραφή της βιβλιοθήκης.
 
-Για να φορτωθεί ένα custom library, το binary πρέπει να έχει **ένα από τα ακόλουθα entitlements**:
+Για να φορτωθεί μια προσαρμοσμένη βιβλιοθήκη, το εκτελέσιμο αρχείο πρέπει να διαθέτει **ένα από τα ακόλουθα entitlements**:
 
 - [`com.apple.security.cs.disable-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.security.cs.disable-library-validation)
 - [`com.apple.private.security.clear-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.private.security.clear-library-validation)
 
-ή το binary **δεν πρέπει** να έχει το **hardened runtime flag** ή το **library validation flag**.
+ή το εκτελέσιμο αρχείο **δεν πρέπει** να έχει τη **σημαία hardened runtime** ή τη **σημαία επικύρωσης βιβλιοθηκών**.
 
-Μπορείτε να ελέγξετε αν ένα binary έχει **hardened runtime** με `codesign --display --verbose <bin>`, ελέγχοντας το runtime flag στο **`CodeDirectory`**, όπως: **`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
+Μπορείτε να ελέγξετε αν ένα εκτελέσιμο αρχείο έχει **hardened runtime** με την εντολή `codesign --display --verbose <bin>`, αναζητώντας τη σημαία runtime στο **`CodeDirectory`**, όπως εδώ: **`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
 
-Μπορείτε επίσης να φορτώσετε ένα library αν είναι **signed με το ίδιο certificate με το binary**.
+Μπορείτε επίσης να φορτώσετε μια βιβλιοθήκη αν είναι **υπογεγραμμένη με το ίδιο πιστοποιητικό με το εκτελέσιμο αρχείο**.
 
-Δείτε ένα παράδειγμα για το πώς να το (κατα)χρησιμοποιήσετε και ελέγξτε τους περιορισμούς εδώ:
+Βρείτε ένα παράδειγμα του πώς μπορείτε να (κατα)χρησιμοποιήσετε αυτή τη δυνατότητα και να ελέγξετε τους περιορισμούς εδώ:
 
 
 {{#ref}}
@@ -57,28 +57,28 @@ macos-dyld-hijacking-and-dyld_insert_libraries.md
 ## Dylib Hijacking
 
 > [!CAUTION]
-> Να θυμάστε ότι οι **προηγούμενοι περιορισμοί του Library Validation ισχύουν επίσης** για την εκτέλεση επιθέσεων Dylib hijacking.
+> Θυμηθείτε ότι **οι προηγούμενοι περιορισμοί επικύρωσης βιβλιοθηκών ισχύουν επίσης** για την πραγματοποίηση επιθέσεων Dylib hijacking.
 
-Όπως στα Windows, στο macOS μπορείτε να **κάνετε hijack dylibs**, ώστε οι **εφαρμογές να εκτελέσουν αυθαίρετο κώδικα**. Από έναν κανονικό λογαριασμό χρήστη αυτό μπορεί να μην είναι δυνατό, επειδή η εγγραφή μέσα σε ένα `.app` bundle για να γίνει hijack ενός library μπορεί να απαιτεί άδεια TCC.\
-Ωστόσο, ο τρόπος με τον οποίο οι εφαρμογές **macOS** **φορτώνουν** libraries είναι **πιο περιορισμένος** από ό,τι στα Windows. Οι developers malware μπορούν ακόμα να χρησιμοποιήσουν αυτή την τεχνική για **stealth**, αλλά η κατάχρησή της για privilege escalation είναι πολύ λιγότερο πιθανή.
+Όπως στα Windows, έτσι και στο macOS μπορείτε να **εκμεταλλευτείτε dylibs μέσω hijacking** ώστε **οι εφαρμογές να εκτελέσουν αυθαίρετο κώδικα**. Από έναν συνηθισμένο λογαριασμό χρήστη αυτό μπορεί να μην είναι εφικτό, επειδή η εγγραφή μέσα σε ένα πακέτο `.app` για το hijacking μιας βιβλιοθήκης μπορεί να απαιτεί άδεια TCC.\
+Ωστόσο, ο τρόπος με τον οποίο οι εφαρμογές **macOS** **φορτώνουν** βιβλιοθήκες είναι **πιο περιορισμένος** από ό,τι στα Windows. Οι δημιουργοί κακόβουλου λογισμικού μπορούν ακόμη να χρησιμοποιήσουν αυτή την τεχνική για **απόκρυψη**, αλλά είναι πολύ λιγότερο πιθανό να την αξιοποιήσουν για κλιμάκωση προνομίων.
 
-Καταρχάς, είναι **συνηθέστερο** τα **MacOS binaries να υποδεικνύουν την πλήρη διαδρομή** των libraries που θα φορτωθούν. Επίσης, το **MacOS δεν αναζητά ποτέ** libraries στους φακέλους του **$PATH**.
+Πρώτον, είναι **πιο συνηθισμένο** τα **εκτελέσιμα αρχεία MacOS να προσδιορίζουν την πλήρη διαδρομή** των βιβλιοθηκών που θα φορτώσουν. Δεύτερον, το **MacOS δεν αναζητά ποτέ** βιβλιοθήκες στους φακέλους του **$PATH**.
 
-Το **κύριο** μέρος του **κώδικα** που σχετίζεται με αυτή τη λειτουργία βρίσκεται στην `ImageLoader::recursiveLoadLibraries` του `ImageLoader.cpp`.
+Το **κύριο** μέρος του **κώδικα** που σχετίζεται με αυτή τη λειτουργία βρίσκεται στο **`ImageLoader::recursiveLoadLibraries`** του `ImageLoader.cpp`.
 
-Υπάρχουν **4 διαφορετικά header Commands** που μπορεί να χρησιμοποιήσει ένα macho binary για τη φόρτωση libraries:
+Υπάρχουν **4 διαφορετικές εντολές κεφαλίδας** που μπορεί να χρησιμοποιήσει ένα εκτελέσιμο αρχείο Mach-O για να φορτώσει βιβλιοθήκες:
 
-- Η εντολή **`LC_LOAD_DYLIB`** είναι η συνηθισμένη εντολή για τη φόρτωση ενός dylib.
-- Η εντολή **`LC_LOAD_WEAK_DYLIB`** λειτουργεί όπως η προηγούμενη, αλλά αν δεν βρεθεί το dylib, η εκτέλεση συνεχίζεται χωρίς σφάλμα.
-- Η εντολή **`LC_REEXPORT_DYLIB`** προωθεί (ή επανεξάγει) τα symbols ενός διαφορετικού library.
-- Η εντολή **`LC_LOAD_UPWARD_DYLIB`** χρησιμοποιείται όταν δύο libraries εξαρτώνται το ένα από το άλλο (αυτό ονομάζεται _upward dependency_).
+- Η εντολή **`LC_LOAD_DYLIB`** είναι η συνήθης εντολή για τη φόρτωση ενός dylib.
+- Η εντολή **`LC_LOAD_WEAK_DYLIB`** λειτουργεί όπως η προηγούμενη, αλλά, αν το dylib δεν βρεθεί, η εκτέλεση συνεχίζεται χωρίς σφάλμα.
+- Η εντολή **`LC_REEXPORT_DYLIB`** λειτουργεί ως ενδιάμεσος (ή επανεξάγει) για τα σύμβολα μιας διαφορετικής βιβλιοθήκης.
+- Η εντολή **`LC_LOAD_UPWARD_DYLIB`** χρησιμοποιείται όταν δύο βιβλιοθήκες εξαρτώνται η μία από την άλλη (αυτό ονομάζεται _ανοδική εξάρτηση_).
 
 Ωστόσο, υπάρχουν **2 τύποι dylib hijacking**:
 
-- **Missing weak linked libraries**: Αυτό σημαίνει ότι η εφαρμογή θα προσπαθήσει να φορτώσει ένα ανύπαρκτο library, το οποίο έχει οριστεί με **LC_LOAD_WEAK_DYLIB**. Έπειτα, **αν ένας attacker τοποθετήσει ένα dylib στην αναμενόμενη θέση, αυτό θα φορτωθεί**.
-  - Το γεγονός ότι το link είναι "weak" σημαίνει ότι η εφαρμογή θα συνεχίσει να εκτελείται ακόμα κι αν δεν βρεθεί το library.
+- **Βιβλιοθήκες με weak linking που λείπουν**: Αυτό σημαίνει ότι η εφαρμογή θα προσπαθήσει να φορτώσει μια βιβλιοθήκη που δεν υπάρχει και έχει δηλωθεί με **LC_LOAD_WEAK_DYLIB**. Τότε, **αν ένας επιτιθέμενος τοποθετήσει ένα dylib εκεί όπου αναμένεται να βρίσκεται, αυτό θα φορτωθεί**.
+  - Το ότι η σύνδεση είναι «weak» σημαίνει ότι η εφαρμογή θα συνεχίσει να εκτελείται ακόμη κι αν η βιβλιοθήκη δεν βρεθεί.
   - Ο **σχετικός κώδικας** βρίσκεται στη συνάρτηση `ImageLoaderMachO::doGetDependentLibraries` του `ImageLoaderMachO.cpp`, όπου το `lib->required` είναι `false` μόνο όταν το `LC_LOAD_WEAK_DYLIB` είναι true.
-  - **Εντοπίστε weak linked libraries** σε binaries με την παρακάτω εντολή (παρακάτω θα δείτε ένα παράδειγμα για τη δημιουργία libraries hijacking):
+  - **Βρείτε βιβλιοθήκες με weak linking** σε εκτελέσιμα αρχεία με τον ακόλουθο τρόπο (παρακάτω υπάρχει παράδειγμα για το πώς να δημιουργήσετε βιβλιοθήκες για hijacking):
     - ```bash
       otool -l </path/to/bin> | grep LC_LOAD_WEAK_DYLIB -A 5 cmd LC_LOAD_WEAK_DYLIB
       cmdsize 56
@@ -87,89 +87,89 @@ macos-dyld-hijacking-and-dyld_insert_libraries.md
       current version 1.0.0
       compatibility version 1.0.0
       ```
-- **Configured with @rpath**: Mach-O binaries can have the commands **`LC_RPATH`** and **`LC_LOAD_DYLIB`**. Base on the **values** of those commands, **libraries** are going to be **loaded** from **different directories**.
-  - **`LC_RPATH`** contains the paths of some folders used to load libraries by the binary.
-  - **`LC_LOAD_DYLIB`** contains the path to specific libraries to load. These paths can contain **`@rpath`**, which will be **replaced** by the values in **`LC_RPATH`**. If there are several paths in **`LC_RPATH`** everyone will be used to search the library to load. Example:
-    - If **`LC_LOAD_DYLIB`** contains `@rpath/library.dylib` and **`LC_RPATH`** contains `/application/app.app/Contents/Framework/v1/` and `/application/app.app/Contents/Framework/v2/`. Both folders are going to be used to load `library.dylib`**.** If the library doesn't exist in `[...]/v1/` and attacker could place it there to hijack the load of the library in `[...]/v2/` as the order of paths in **`LC_LOAD_DYLIB`** is followed.
-  - **Find rpath paths and libraries** in binaries with: `otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
+- **Διαμορφωμένα με @rpath**: Τα δυαδικά αρχεία Mach-O μπορούν να έχουν τις εντολές **`LC_RPATH`** και **`LC_LOAD_DYLIB`**. Με βάση τις **τιμές** αυτών των εντολών, οι **βιβλιοθήκες** θα **φορτώνονται** από **διαφορετικούς καταλόγους**.
+  - Η **`LC_RPATH`** περιέχει τις διαδρομές ορισμένων φακέλων που χρησιμοποιεί το δυαδικό αρχείο για τη φόρτωση βιβλιοθηκών.
+  - Η **`LC_LOAD_DYLIB`** περιέχει τη διαδρομή συγκεκριμένων βιβλιοθηκών προς φόρτωση. Αυτές οι διαδρομές μπορεί να περιέχουν το **`@rpath`**, το οποίο θα **αντικατασταθεί** από τις τιμές της **`LC_RPATH`**. Αν υπάρχουν πολλές διαδρομές στην **`LC_RPATH`**, θα χρησιμοποιηθούν όλες για την αναζήτηση της βιβλιοθήκης προς φόρτωση. Παράδειγμα:
+    - Αν η **`LC_LOAD_DYLIB`** περιέχει `@rpath/library.dylib` και η **`LC_RPATH`** περιέχει `/application/app.app/Contents/Framework/v1/` και `/application/app.app/Contents/Framework/v2/`, και οι δύο φάκελοι θα χρησιμοποιηθούν για τη φόρτωση του `library.dylib`**.** Αν η βιβλιοθήκη δεν υπάρχει στο `[...]/v1/`, ένας επιτιθέμενος θα μπορούσε να την τοποθετήσει εκεί για να υποκλέψει τη φόρτωση της βιβλιοθήκης από το `[...]/v2/`, καθώς ακολουθείται η σειρά των διαδρομών στην **`LC_LOAD_DYLIB`**.
+  - **Βρείτε διαδρομές rpath και βιβλιοθήκες** σε δυαδικά αρχεία με: `otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
 
-> [!NOTE] > **`@executable_path`**: Is the **path** to the directory containing the **main executable file**.
+> [!NOTE] > **`@executable_path`**: Είναι η **διαδρομή** προς τον κατάλογο που περιέχει το **κύριο εκτελέσιμο αρχείο**.
 >
-> **`@loader_path`**: Is the **path** to the **directory** containing the **Mach-O binary** which contains the load command.
+> **`@loader_path`**: Είναι η **διαδρομή** προς τον **κατάλογο** που περιέχει το **δυαδικό αρχείο Mach-O** στο οποίο βρίσκεται η εντολή φόρτωσης.
 >
-> - When used in an executable, **`@loader_path`** is effectively the **same** as **`@executable_path`**.
-> - When used in a **dylib**, **`@loader_path`** gives the **path** to the **dylib**.
+> - Όταν χρησιμοποιείται σε ένα εκτελέσιμο αρχείο, το **`@loader_path`** είναι ουσιαστικά **το ίδιο** με το **`@executable_path`**.
+> - Όταν χρησιμοποιείται σε μια **dylib**, το **`@loader_path`** δίνει τη **διαδρομή** προς τη **dylib**.
 
-The way to **escalate privileges** abusing this functionality would be in the rare case that an **application** being executed **by** **root** is **looking** for some **library in some folder where the attacker has write permissions.**
+Ο τρόπος για **κλιμάκωση προνομίων** μέσω κατάχρησης αυτής της λειτουργίας θα ήταν η σπάνια περίπτωση όπου μια **εφαρμογή** που εκτελείται **από** τον **root** **αναζητά** κάποια **βιβλιοθήκη σε έναν φάκελο όπου ο επιτιθέμενος έχει δικαιώματα εγγραφής.**
 
 > [!TIP]
-> A nice **scanner** to find **missing libraries** in applications is [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html) or a [**CLI version**](https://github.com/pandazheng/DylibHijack).\
-> A nice **report with technical details** about this technique can be found [**here**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x).
+> Ένα χρήσιμο **εργαλείο σάρωσης** για τον εντοπισμό **βιβλιοθηκών που λείπουν** από εφαρμογές είναι το [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html) ή μια [**έκδοση CLI**](https://github.com/pandazheng/DylibHijack).\
+> Μια χρήσιμη **αναφορά με τεχνικές λεπτομέρειες** για αυτή την τεχνική βρίσκεται [**εδώ**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x).
 
-**Example**
+**Παράδειγμα**
 
 
 {{#ref}}
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-## Dlopen Hijacking
+## <span class="translation-source-anchor" id="dlopen-hijacking"></span>Υποκλοπή Dlopen
 
 > [!CAUTION]
-> Remember that **previous Library Validation restrictions also apply** to perform Dlopen hijacking attacks.
+> Θυμηθείτε ότι **οι προηγούμενοι περιορισμοί Library Validation ισχύουν επίσης** για την πραγματοποίηση επιθέσεων υποκλοπής Dlopen.
 
-From **`man dlopen`**:
+Από το **`man dlopen`**:
 
-- When path **does not contain a slash character** (i.e. it is just a leaf name), **dlopen() will do searching**. If **`$DYLD_LIBRARY_PATH`** was set at launch, dyld will first **look in that director**y. Next, if the calling mach-o file or the main executable specify an **`LC_RPATH`**, then dyld will **look in those** directories. Next, if the process is **unrestricted**, dyld will search in the **current working directory**. Lastly, for old binaries, dyld will try some fallbacks. If **`$DYLD_FALLBACK_LIBRARY_PATH`** was set at launch, dyld will search in **those directories**, otherwise, dyld will look in **`/usr/local/lib/`** (if the process is unrestricted), and then in **`/usr/lib/`** (this info was taken from **`man dlopen`**).
+- Όταν η διαδρομή **δεν περιέχει χαρακτήρα κάθετης γραμμής** (δηλαδή είναι μόνο ένα όνομα αρχείου), η **dlopen() θα πραγματοποιήσει αναζήτηση**. Αν η **`$DYLD_LIBRARY_PATH`** είχε οριστεί κατά την εκκίνηση, η dyld θα **αναζητήσει πρώτα σε αυτόν τον κατάλογο**. Στη συνέχεια, αν το καλούν αρχείο mach-o ή το κύριο εκτελέσιμο αρχείο καθορίζει μια **`LC_RPATH`**, η dyld θα **αναζητήσει σε αυτούς** τους καταλόγους. Έπειτα, αν η διεργασία είναι **χωρίς περιορισμούς**, η dyld θα αναζητήσει στον **τρέχοντα κατάλογο εργασίας**. Τέλος, για παλιά δυαδικά αρχεία, η dyld θα δοκιμάσει εναλλακτικές διαδρομές. Αν η **`$DYLD_FALLBACK_LIBRARY_PATH`** είχε οριστεί κατά την εκκίνηση, η dyld θα αναζητήσει σε **αυτούς τους καταλόγους**· διαφορετικά, θα αναζητήσει στο **`/usr/local/lib/`** (αν η διεργασία είναι χωρίς περιορισμούς) και κατόπιν στο **`/usr/lib/`** (αυτές οι πληροφορίες προέρχονται από το **`man dlopen`**).
   1. `$DYLD_LIBRARY_PATH`
   2. `LC_RPATH`
-  3. `CWD`(if unrestricted)
+  3. `CWD`(αν δεν υπάρχουν περιορισμοί)
   4. `$DYLD_FALLBACK_LIBRARY_PATH`
-  5. `/usr/local/lib/` (if unrestricted)
+  5. `/usr/local/lib/` (αν δεν υπάρχουν περιορισμοί)
   6. `/usr/lib/`
 
 > [!CAUTION]
-> If no slashes in the name, there would be 2 ways to do an hijacking:
+> Αν δεν υπάρχουν κάθετες γραμμές στο όνομα, υπάρχουν 2 τρόποι υποκλοπής:
 >
-> - If any **`LC_RPATH`** is **writable** (but signature is checked, so for this you also need the binary to be unrestricted)
-> - If the binary is **unrestricted** and then it's possible to load something from the CWD (or abusing one of the mentioned env variables)
+> - Αν οποιαδήποτε **`LC_RPATH`** είναι **εγγράψιμη** (αλλά ελέγχεται η υπογραφή, οπότε για αυτό χρειάζεται επίσης το δυαδικό αρχείο να είναι χωρίς περιορισμούς)
+> - Αν το δυαδικό αρχείο είναι **χωρίς περιορισμούς**, οπότε είναι δυνατή η φόρτωση κάποιου στοιχείου από τον CWD (ή η κατάχρηση μιας από τις μεταβλητές περιβάλλοντος που αναφέρθηκαν)
 
-- When path **looks like a framework** path (e.g. `/stuff/foo.framework/foo`), if **`$DYLD_FRAMEWORK_PATH`** was set at launch, dyld will first look in that directory for the **framework partial path** (e.g. `foo.framework/foo`). Next, dyld will try the **supplied path as-is** (using current working directory for relative paths). Lastly, for old binaries, dyld will try some fallbacks. If **`$DYLD_FALLBACK_FRAMEWORK_PATH`** was set at launch, dyld will search those directories. Otherwise, it will search **`/Library/Frameworks`** (on macOS if process is unrestricted), then **`/System/Library/Frameworks`**.
+- Όταν η διαδρομή **μοιάζει με διαδρομή framework** (π.χ. `/stuff/foo.framework/foo`), αν η **`$DYLD_FRAMEWORK_PATH`** είχε οριστεί κατά την εκκίνηση, η dyld θα αναζητήσει πρώτα σε αυτόν τον κατάλογο τη **μερική διαδρομή του framework** (π.χ. `foo.framework/foo`). Στη συνέχεια, η dyld θα δοκιμάσει τη **διαδρομή που δόθηκε ως έχει** (χρησιμοποιώντας τον τρέχοντα κατάλογο εργασίας για σχετικές διαδρομές). Τέλος, για παλιά δυαδικά αρχεία, η dyld θα δοκιμάσει εναλλακτικές διαδρομές. Αν η **`$DYLD_FALLBACK_FRAMEWORK_PATH`** είχε οριστεί κατά την εκκίνηση, η dyld θα αναζητήσει σε αυτούς τους καταλόγους. Διαφορετικά, θα αναζητήσει στο **`/Library/Frameworks`** (στο macOS, αν η διεργασία είναι χωρίς περιορισμούς) και έπειτα στο **`/System/Library/Frameworks`**.
   1. `$DYLD_FRAMEWORK_PATH`
-  2. supplied path (using current working directory for relative paths if unrestricted)
+  2. η διαδρομή που δόθηκε (χρησιμοποιώντας τον τρέχοντα κατάλογο εργασίας για σχετικές διαδρομές, αν δεν υπάρχουν περιορισμοί)
   3. `$DYLD_FALLBACK_FRAMEWORK_PATH`
-  4. `/Library/Frameworks` (if unrestricted)
+  4. `/Library/Frameworks` (αν δεν υπάρχουν περιορισμοί)
   5. `/System/Library/Frameworks`
 
 > [!CAUTION]
-> If a framework path, the way to hijack it would be:
+> Αν πρόκειται για διαδρομή framework, ο τρόπος υποκλοπής θα ήταν:
 >
-> - If the process is **unrestricted**, abusing the **relative path from CWD** the mentioned env variables (even if it's not said in the docs if the process is restricted DYLD\_\* env vars are removed)
+> - Αν η διεργασία είναι **χωρίς περιορισμούς**, η κατάχρηση της **σχετικής διαδρομής από τον CWD** ή των μεταβλητών περιβάλλοντος που αναφέρθηκαν (παρότι δεν αναφέρεται στην τεκμηρίωση, αν η διεργασία έχει περιορισμούς, οι μεταβλητές περιβάλλοντος DYLD\_\* αφαιρούνται)
 
-- When path **contains a slash but is not a framework path** (i.e. a full path or a partial path to a dylib), dlopen() first looks in (if set) in **`$DYLD_LIBRARY_PATH`** (with leaf part from path ). Next, dyld **tries the supplied path** (using current working directory for relative paths (but only for unrestricted processes)). Lastly, for older binaries, dyld will try fallbacks. If **`$DYLD_FALLBACK_LIBRARY_PATH`** was set at launch, dyld will search in those directories, otherwise, dyld will look in **`/usr/local/lib/`** (if the process is unrestricted), and then in **`/usr/lib/`**.
+- Όταν η διαδρομή **περιέχει κάθετη γραμμή αλλά δεν είναι διαδρομή framework** (δηλαδή είναι πλήρης ή μερική διαδρομή προς μια dylib), η dlopen() αναζητά πρώτα, αν έχει οριστεί, στην **`$DYLD_LIBRARY_PATH`** (χρησιμοποιώντας το τελευταίο τμήμα της διαδρομής). Στη συνέχεια, η dyld **δοκιμάζει τη διαδρομή που δόθηκε** (χρησιμοποιώντας τον τρέχοντα κατάλογο εργασίας για σχετικές διαδρομές, αλλά μόνο για διεργασίες χωρίς περιορισμούς). Τέλος, για παλαιότερα δυαδικά αρχεία, η dyld θα δοκιμάσει εναλλακτικές διαδρομές. Αν η **`$DYLD_FALLBACK_LIBRARY_PATH`** είχε οριστεί κατά την εκκίνηση, η dyld θα αναζητήσει σε αυτούς τους καταλόγους· διαφορετικά, θα αναζητήσει στο **`/usr/local/lib/`** (αν η διεργασία είναι χωρίς περιορισμούς) και έπειτα στο **`/usr/lib/`**.
   1. `$DYLD_LIBRARY_PATH`
-  2. supplied path (using current working directory for relative paths if unrestricted)
+  2. η διαδρομή που δόθηκε (χρησιμοποιώντας τον τρέχοντα κατάλογο εργασίας για σχετικές διαδρομές, αν δεν υπάρχουν περιορισμοί)
   3. `$DYLD_FALLBACK_LIBRARY_PATH`
-  4. `/usr/local/lib/` (if unrestricted)
+  4. `/usr/local/lib/` (αν δεν υπάρχουν περιορισμοί)
   5. `/usr/lib/`
 
 > [!CAUTION]
-> If slashes in the name and not a framework, the way to hijack it would be:
+> Αν υπάρχουν κάθετες γραμμές στο όνομα και δεν πρόκειται για framework, ο τρόπος υποκλοπής θα ήταν:
 >
-> - If the binary is **unrestricted** and then it's possible to load something from the CWD or `/usr/local/lib` (or abusing one of the mentioned env variables)
+> - Αν το δυαδικό αρχείο είναι **χωρίς περιορισμούς**, οπότε είναι δυνατή η φόρτωση κάποιου στοιχείου από τον CWD ή το `/usr/local/lib` (ή η κατάχρηση μιας από τις μεταβλητές περιβάλλοντος που αναφέρθηκαν)
 
 > [!TIP]
-> Note: There are **no** configuration files to **control dlopen searching**.
+> Σημείωση: **Δεν υπάρχουν** αρχεία διαμόρφωσης για τον **έλεγχο της αναζήτησης της dlopen**.
 >
-> Note: If the main executable is a **set\[ug]id binary or codesigned with entitlements**, then **all environment variables are ignored**, and only a full path can be used ([check DYLD_INSERT_LIBRARIES restrictions](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions) for more detailed info)
+> Σημείωση: Αν το κύριο εκτελέσιμο αρχείο είναι ένα **δυαδικό αρχείο set\[ug]id ή έχει υπογραφεί με entitlements**, τότε **όλες οι μεταβλητές περιβάλλοντος αγνοούνται** και μπορεί να χρησιμοποιηθεί μόνο πλήρης διαδρομή ([δείτε τους περιορισμούς της DYLD_INSERT_LIBRARIES](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions) για περισσότερες λεπτομέρειες)
 >
-> Note: Apple platforms use "universal" files to combine 32-bit and 64-bit libraries. This means there are **no separate 32-bit and 64-bit search paths**.
+> Σημείωση: Οι πλατφόρμες Apple χρησιμοποιούν «universal» αρχεία για να συνδυάζουν βιβλιοθήκες 32-bit και 64-bit. Αυτό σημαίνει ότι **δεν υπάρχουν ξεχωριστές διαδρομές αναζήτησης για 32-bit και 64-bit**.
 >
-> Note: On Apple platforms most OS dylibs are **combined into the dyld cache** and do not exist on disk. Therefore, calling **`stat()`** to preflight if an OS dylib exists **won't work**. However, **`dlopen_preflight()`** uses the same steps as **`dlopen()`** to find a compatible mach-o file.
+> Σημείωση: Στις πλατφόρμες Apple, οι περισσότερες dylib του λειτουργικού συστήματος είναι **συγκεντρωμένες στην cache της dyld** και δεν υπάρχουν στον δίσκο. Επομένως, η κλήση της **`stat()`** για προκαταρκτικό έλεγχο της ύπαρξης μιας dylib του λειτουργικού συστήματος **δεν θα λειτουργήσει**. Ωστόσο, η **`dlopen_preflight()`** χρησιμοποιεί τα ίδια βήματα με την **`dlopen()`** για να βρει ένα συμβατό αρχείο mach-o.
 
-**Check paths**
+**Έλεγχος διαδρομών**
 
-Lets check all the options with the following code:
+Ας ελέγξουμε όλες τις επιλογές με τον ακόλουθο κώδικα:
 
 ```c
 // gcc dlopentest.c -o dlopentest -Wl,-rpath,/tmp/test
@@ -214,19 +214,19 @@ int main(void)
 }
 ```
 
-If you compile and execute it you can see **where each library was unsuccessfully searched for**. Also, you could **filter the FS logs**:
+Αν το μεταγλωττίσετε και το εκτελέσετε, μπορείτε να δείτε **σε ποιες τοποθεσίες αναζητήθηκε ανεπιτυχώς κάθε βιβλιοθήκη**. Επίσης, μπορείτε να **φιλτράρετε τα αρχεία καταγραφής FS**:
 
 ```bash
 sudo fs_usage | grep "dlopentest"
 ```
 
-## Relative Path Hijacking
+## <span class="translation-source-anchor" id="relative-path-hijacking"></span>Υφαρπαγή σχετικής διαδρομής
 
-If a **privileged binary/app** (like a SUID or some binary with powerful entitlements) is **loading a relative path** library (for example using `@executable_path` or `@loader_path`) and has **Library Validation disabled**, it could be possible to move the binary to a location where the attacker could **modify the relative path loaded library**, and abuse it to inject code on the process.
+Αν ένα **δυαδικό αρχείο/μια εφαρμογή με αυξημένα προνόμια** (όπως ένα SUID ή κάποιο δυαδικό αρχείο με ισχυρά entitlements) **φορτώνει μια βιβλιοθήκη μέσω σχετικής διαδρομής** (για παράδειγμα, χρησιμοποιώντας `@executable_path` ή `@loader_path`) και έχει **απενεργοποιημένο το Library Validation**, μπορεί να είναι δυνατό να μετακινηθεί το δυαδικό αρχείο σε μια θέση όπου ο επιτιθέμενος θα μπορούσε να **τροποποιήσει τη βιβλιοθήκη που φορτώνεται μέσω της σχετικής διαδρομής** και να το εκμεταλλευτεί για να εγχύσει κώδικα στη διεργασία.
 
-## Prune `DYLD_*` env variables
+## <span class="translation-source-anchor" id="prune-dyld_-env-variables"></span>Αφαίρεση των μεταβλητών περιβάλλοντος `DYLD_*`
 
-Older `dyld` releases (`dyld2.cpp`) decided this in-process with `issetugid()`, `hasRestrictedSegment()` and `csops(CS_OPS_STATUS)`. In **current `dyld` the decision is delegated to AMFI**, and the code lives in `ProcessConfig::Security::Security()` in `dyld/DyldProcessConfig.cpp`:<sup>[[1]](#references)</sup>
+Οι παλαιότερες εκδόσεις του `dyld` (`dyld2.cpp`) έπαιρναν αυτή την απόφαση μέσα στη διεργασία, χρησιμοποιώντας τα `issetugid()`, `hasRestrictedSegment()` και `csops(CS_OPS_STATUS)`. Στο **τρέχον `dyld`, η απόφαση ανατίθεται στο AMFI**, και ο σχετικός κώδικας βρίσκεται στο `ProcessConfig::Security::Security()` μέσα στο `dyld/DyldProcessConfig.cpp`:<sup>[[1]](#references)</sup>
 
 ```cpp
     const uint64_t amfiFlags = getAMFI(process, syscall);
@@ -258,17 +258,17 @@ Older `dyld` releases (`dyld2.cpp`) decided this in-process with `issetugid()`, 
     this->pruneEnvVars(process);
 ```
 
-Two things are worth extracting from this:
+Από αυτό αξίζει να κρατήσουμε δύο σημεία:
 
-- Pruning only happens on **macOS / Mac Catalyst / DriverKit** — and only when AMFI granted **none** of `allowEnvVarsPrint`, `allowEnvVarsPath`, `allowEnvVarsSharedCache`.
-- The AMFI query is fed the executable's own properties:
+- Η αφαίρεση γίνεται μόνο σε **macOS / Mac Catalyst / DriverKit** — και μόνο όταν το AMFI δεν έχει χορηγήσει **κανένα** από τα `allowEnvVarsPrint`, `allowEnvVarsPath`, `allowEnvVarsSharedCache`.
+- Στο ερώτημα προς το AMFI παρέχονται οι ιδιότητες του ίδιου του εκτελέσιμου:
 
 ```cpp
 uint64_t amfiFlags = sys.amfiFlags(proc.mainExecutableHdr->isRestricted(),
                                    proc.mainExecutableHdr->isFairPlayEncrypted(fpTextOffset, fpSize));
 ```
 
-where `isRestricted()` is literally the `__RESTRICT` segment check (`mach_o/UnsafeHeader.cpp`):<sup>[[2]](#references)</sup>
+όπου η `isRestricted()` είναι κυριολεκτικά ο έλεγχος για το τμήμα `__RESTRICT` (`mach_o/UnsafeHeader.cpp`):<sup>[[2]](#references)</sup>
 
 ```cpp
 bool UnsafeHeader::isRestricted() const
@@ -277,7 +277,7 @@ bool UnsafeHeader::isRestricted() const
 }
 ```
 
-`pruneEnvVars()` then strips **every** variable whose name begins with `DYLD_` and slides the `apple[]` parameters down, so the children of a restricted process don't inherit them either:
+Στη συνέχεια, η `pruneEnvVars()` αφαιρεί **κάθε** μεταβλητή της οποίας το όνομα αρχίζει με `DYLD_` και μετατοπίζει προς τα κάτω τις παραμέτρους `apple[]`, ώστε ούτε οι θυγατρικές διεργασίες μιας περιορισμένης διεργασίας να τις κληρονομούν:
 
 ```cpp
     // For security, setuid programs ignore DYLD_* environment variables.
@@ -291,9 +291,9 @@ bool UnsafeHeader::isRestricted() const
 ```
 
 > [!TIP]
-> Practical consequence: **`DYLD_*` is pruned when the process is restricted** — setuid/setgid, a `__RESTRICT/__restrict` section, or hardened-runtime/entitled binaries that AMFI refuses to grant the path/print flags to. If instead the process only has **library validation** (`CS_REQUIRE_LV`), the variables survive but the inserted dylib must be signed by the **same Team ID** (or by Apple), so you need one of the library-validation-disabling entitlements to actually land code.
+> Πρακτική συνέπεια: **οι μεταβλητές `DYLD_*` αφαιρούνται όταν η διεργασία υπόκειται σε περιορισμούς** — setuid/setgid, μια ενότητα `__RESTRICT/__restrict` ή binaries με hardened runtime ή entitlements, στα οποία το AMFI αρνείται να παραχωρήσει τα flags διαδρομής/εκτύπωσης. Αν, αντίθετα, η διεργασία έχει μόνο **library validation** (`CS_REQUIRE_LV`), οι μεταβλητές διατηρούνται, αλλά το dylib που εισάγεται πρέπει να είναι υπογεγραμμένο με το **ίδιο Team ID** (ή από την Apple), οπότε χρειάζεστε ένα από τα entitlements που απενεργοποιούν το library validation για να μπορέσετε πράγματι να εκτελέσετε κώδικα.
 
-Because the decision is now AMFI's, the fastest way to know what a given binary will get is to look at what AMFI keys off — entitlements and signing flags — rather than at `dyld` itself:
+Επειδή η απόφαση λαμβάνεται πλέον από το AMFI, ο γρηγορότερος τρόπος να μάθετε τι θα επιτραπεί σε ένα συγκεκριμένο binary είναι να εξετάσετε τα στοιχεία στα οποία βασίζεται το AMFI — τα entitlements και τα flags υπογραφής — αντί για το ίδιο το `dyld`:
 
 ```bash
 BIN=/path/to/bin
@@ -303,7 +303,7 @@ codesign -dvvv "$BIN" 2>&1 | egrep "flags=|TeamIdentifier="
 otool -l "$BIN" | grep -A2 __RESTRICT
 ```
 
-## Check Restrictions
+## <span class="translation-source-anchor" id="check-restrictions"></span>Έλεγχος περιορισμών
 
 ### SUID & SGID
 
@@ -318,16 +318,16 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello
 sudo chmod -s hello
 ```
 
-### Section `__RESTRICT` with segment `__restrict`
+### <span class="translation-source-anchor" id="section-__restrict-with-segment-__restrict"></span>Ενότητα `__RESTRICT` με τμήμα `__restrict`
 
 ```bash
 gcc -sectcreate __RESTRICT __restrict /dev/null hello.c -o hello-restrict
 DYLD_INSERT_LIBRARIES=inject.dylib ./hello-restrict
 ```
 
-### Hardened runtime
+### <span class="translation-source-anchor" id="hardened-runtime"></span>Ενισχυμένο περιβάλλον εκτέλεσης
 
-Create a new certificate in the Keychain and use it to sign the binary:
+Δημιουργήστε ένα νέο πιστοποιητικό στο Keychain και χρησιμοποιήστε το για να υπογράψετε το εκτελέσιμο αρχείο:
 
 ```bash
 # Apply runtime protection
@@ -350,21 +350,21 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello-signed # Won't work
 ```
 
 > [!CAUTION]
-> Note that even if there are binaries signed with flags **`0x0(none)`**, they can get the **`CS_RESTRICT`** flag dynamically when executed and therefore this technique won't work in them.
+> Σημειώστε ότι, ακόμη κι αν υπάρχουν εκτελέσιμα αρχεία υπογεγραμμένα με τις σημαίες **`0x0(none)`**, μπορεί να αποκτήσουν δυναμικά τη σημαία **`CS_RESTRICT`** κατά την εκτέλεσή τους και, επομένως, αυτή η τεχνική δεν θα λειτουργήσει σε αυτά.
 >
-> You can check if a proc has this flag with (get [**csops here**](https://github.com/axelexic/CSOps)):
+> Μπορείτε να ελέγξετε αν μια διεργασία έχει αυτή τη σημαία με το ακόλουθο εργαλείο (κατεβάστε το [**csops από εδώ**](https://github.com/axelexic/CSOps)):
 >
 > ```bash
 > csops -status <pid>
 > ```
 >
-> and then check if the flag 0x800 is enabled.
+> και στη συνέχεια ελέγξτε αν είναι ενεργοποιημένη η σημαία 0x800.
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [dyld — `dyld/DyldProcessConfig.cpp` (`ProcessConfig::Security`, `getAMFI`, `pruneEnvVars`)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
-- [2] [dyld — `mach_o/UnsafeHeader.cpp` (`isRestricted()` / `__RESTRICT` check)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
+- [2] [dyld — `mach_o/UnsafeHeader.cpp` (`isRestricted()` / έλεγχος `__RESTRICT`)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
 - [3] [Apple Developer — `com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
-- [4] [dyld — `dyld/dyldMain.cpp` (process startup and library insertion)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [4] [dyld — `dyld/dyldMain.cpp` (εκκίνηση της διεργασίας και εισαγωγή βιβλιοθήκης)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
 
 {{#include ../../../../banners/hacktricks-training.md}}
