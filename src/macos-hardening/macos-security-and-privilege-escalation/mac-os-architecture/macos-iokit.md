@@ -2,17 +2,18 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## 基本情報
+## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-I/O KitはXNU kernelにおけるオープンソースのオブジェクト指向 **device-driver framework** であり、**動的にロードされるdevice drivers** を処理します。これにより、モジュール化されたcodeをkernelにオンザフライで追加でき、多様なhardwareをサポートします。
+I/O Kit は、XNU カーネル内のオープンソースでオブジェクト指向の **デバイスドライバフレームワーク** であり、**動的にロードされるデバイスドライバ** を扱います。多様なハードウェアに対応するため、モジュール化されたコードを実行中のカーネルに追加できます。
 
-IOKit driversは基本的に、**kernelからfunctionをexport** します。これらのfunction parameterの **types** は **事前定義** され、検証されます。さらに、XPCと同様に、IOKitも **Mach messagesの上位にある** 別のlayerにすぎません。
+IOKit ドライバは基本的に **カーネルから関数を公開します**。これらの関数のパラメータの **型** は **事前に定義** されており、検証されます。また、XPC と同様に、IOKit も **Mach メッセージの上に構築された** もう一つのレイヤーにすぎません。
 
-**IOKit XNU kernel code** はAppleによって[https://github.com/apple-oss-distributions/xnu/tree/main/iokit](https://github.com/apple-oss-distributions/xnu/tree/main/iokit)でopensource化されています。また、user spaceのIOKit componentsもopensource化されています [https://github.com/opensource-apple/IOKitUser](https://github.com/opensource-apple/IOKitUser)。
+**IOKit の XNU カーネルコード** は Apple によって [https://github.com/apple-oss-distributions/xnu/tree/main/iokit](https://github.com/apple-oss-distributions/xnu/tree/main/iokit) でオープンソースとして公開されています。また、ユーザー空間の IOKit コンポーネントも [https://github.com/opensource-apple/IOKitUser](https://github.com/opensource-apple/IOKitUser) でオープンソースとして公開されています。
 
-しかし、**IOKit driversはopensource化されていません**。とはいえ、時々、driverのreleaseにsymbolsが含まれていることがあり、debugが容易になります。[**こちらでfirmwareからdriver extensionsを取得する方法を確認してください**](#ipsw)**。**
+ただし、**IOKit ドライバは一つも** オープンソースとして公開されていません。それでも、ドライバのリリースにシンボルが含まれている場合があり、デバッグが容易になります。[**ファームウェアからドライバ拡張を取得する方法はこちら**](macos-kernel-extensions.md#download)**。**
 
-これは **C++** で記述されています。次のコマンドでdemangled C++ symbolsを取得できます：
+これは **C++** で書かれています。デマングルされた C++ シンボルは、次の方法で取得できます:
+
 ```bash
 # Get demangled symbols
 nm -C com.apple.driver.AppleJPEGDriver
@@ -22,178 +23,195 @@ c++filt
 __ZN16IOUserClient202222dispatchExternalMethodEjP31IOExternalMethodArgumentsOpaquePK28IOExternalMethodDispatch2022mP8OSObjectPv
 IOUserClient2022::dispatchExternalMethod(unsigned int, IOExternalMethodArgumentsOpaque*, IOExternalMethodDispatch2022 const*, unsigned long, OSObject*, void*)
 ```
+
 > [!CAUTION]
-> IOKit の **exposed functions** は、client が function の呼び出しを試みる際に **additional security checks** を実行する可能性があります。ただし、通常、アプリが interact できる IOKit functions は **sandbox** によって **limited** されている点に注意してください。
+> IOKit の **公開された関数** は、クライアントが関数を呼び出そうとしたときに **追加のセキュリティチェック** を行う場合があります。ただし、通常、アプリが操作できる IOKit の関数は **sandbox** によって **制限** されていることに注意してください。
 
-## Drivers
+## <span class="translation-source-anchor" id="drivers"></span>ドライバ
 
-macOS では、以下に配置されています。
+macOS では、次の場所にあります。
 
 - **`/System/Library/Extensions`**
-- OS X operating system に組み込まれた KEXT files
+  - OS X オペレーティングシステムに組み込まれている KEXT ファイル。
 - **`/Library/Extensions`**
-- 3rd party software によってインストールされた KEXT files
+  - サードパーティ製ソフトウェアによってインストールされた KEXT ファイル。
 
-iOS では、以下に配置されています。
+iOS では、次の場所にあります。
 
 - **`/System/Library/Extensions`**
+
 ```bash
 #Use kextstat to print the loaded drivers
 kextstat
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
 Index Refs Address            Size       Wired      Name (Version) UUID <Linked Against>
-1  142 0                  0          0          com.apple.kpi.bsd (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
-2   11 0                  0          0          com.apple.kpi.dsep (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
-3  170 0                  0          0          com.apple.kpi.iokit (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
-4    0 0                  0          0          com.apple.kpi.kasan (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
-5  175 0                  0          0          com.apple.kpi.libkern (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
-6  154 0                  0          0          com.apple.kpi.mach (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
-7   88 0                  0          0          com.apple.kpi.private (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
-8  106 0                  0          0          com.apple.kpi.unsupported (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
-9    2 0xffffff8003317000 0xe000     0xe000     com.apple.kec.Libm (1) 6C1342CC-1D74-3D0F-BC43-97D5AD38200A <5>
-10   12 0xffffff8003544000 0x92000    0x92000    com.apple.kec.corecrypto (11.1) F5F1255F-6552-3CF4-A9DB-D60EFDEB4A9A <8 7 6 5 3 1>
+    1  142 0                  0          0          com.apple.kpi.bsd (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
+    2   11 0                  0          0          com.apple.kpi.dsep (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
+    3  170 0                  0          0          com.apple.kpi.iokit (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
+    4    0 0                  0          0          com.apple.kpi.kasan (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
+    5  175 0                  0          0          com.apple.kpi.libkern (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
+    6  154 0                  0          0          com.apple.kpi.mach (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
+    7   88 0                  0          0          com.apple.kpi.private (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
+    8  106 0                  0          0          com.apple.kpi.unsupported (20.5.0) 52A1E876-863E-38E3-AC80-09BBAB13B752 <>
+    9    2 0xffffff8003317000 0xe000     0xe000     com.apple.kec.Libm (1) 6C1342CC-1D74-3D0F-BC43-97D5AD38200A <5>
+   10   12 0xffffff8003544000 0x92000    0x92000    com.apple.kec.corecrypto (11.1) F5F1255F-6552-3CF4-A9DB-D60EFDEB4A9A <8 7 6 5 3 1>
 ```
-9番までは、一覧表示されているドライバは**アドレス0にロード**されています。つまり、これらは実際のドライバではなく、**kernelの一部であり、アンロードできません**。
 
-特定のextensionを見つけるには、次を使用できます:
+リストの9番までのドライバは **アドレス0にロードされています**。これは、それらが実際のドライバではなく、**カーネルの一部であり、アンロードできない**ことを意味します。
+
+特定の拡張機能を探すには、次を使用できます。
+
 ```bash
 kextfind -bundle-id com.apple.iokit.IOReportFamily #Search by full bundle-id
 kextfind -bundle-id -substring IOR #Search by substring in bundle-id
 ```
-kernel extensions をロードおよびアンロードするには、次を実行します。
+
+カーネル拡張をロードおよびアンロードするには、次を実行します。
+
 ```bash
 kextload com.apple.iokit.IOReportFamily
 kextunload com.apple.iokit.IOReportFamily
 ```
+
 ## IORegistry
 
-**IORegistry** は macOS と iOS の IOKit framework における重要な部分であり、システムの hardware configuration と state を表す database として機能します。これは、システム上でロードされているすべての hardware と driver、およびそれら相互の関係を表す **object の hierarchical collection** です。
+**IORegistry** は、macOS と iOS の IOKit フレームワークの重要な構成要素であり、システムのハードウェア構成と状態を表すデータベースとして機能します。システムに読み込まれた **すべてのハードウェアとドライバーを表すオブジェクトの階層的な集合** であり、それらの相互関係も表します。
 
-CLI の **`ioreg`** を使用すると、console から IORegistry を取得して調査できます（特に iOS で便利です）。
+コンソールから調べるには、CLI の **`ioreg`** を使って IORegistry を取得できます（特に iOS で便利です）。
+
 ```bash
 ioreg -l #List all
 ioreg -w 0 #Not cut lines
 ioreg -p <plane> #Check other plane
 ```
-**`IORegistryExplorer`** は、[**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) の **Xcode Additional Tools** から download して、**graphical** interface を通じて **macOS IORegistry** を調査できます。
+
+**`IORegistryExplorer`** は **Xcode Additional Tools** から [**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) を通じてダウンロードでき、**macOS IORegistry** を **グラフィカル** インターフェースで調べられます。
 
 <figure><img src="../../../images/image (1167).png" alt="" width="563"><figcaption></figcaption></figure>
 
-IORegistryExplorer では、「planes」を使用して、IORegistry 内の異なる object 間の関係を整理および表示します。各 plane は、特定の種類の関係、またはシステムの hardware と driver configuration に関する特定の view を表します。IORegistryExplorer でよく見かける plane には、次のようなものがあります。
+IORegistryExplorer では、「プレーン」を使って IORegistry 内のさまざまなオブジェクト間の関係を整理し、表示します。各プレーンは、特定の種類の関係、またはシステムのハードウェアとドライバー構成に関する特定のビューを表します。IORegistryExplorer で見られる一般的なプレーンには、次のようなものがあります。
 
-1. **IOService Plane**: 最も一般的な plane で、driver と nub（driver 間の communication channel）を表す service object を表示します。これらの object 間の provider-client relationship を示します。
-2. **IODeviceTree Plane**: device がシステムに接続される際の物理的な接続を表す plane です。USB や PCI などの bus 経由で接続された device の hierarchy を可視化するためによく使用されます。
-3. **IOPower Plane**: power management の観点から object とその関係を表示します。どの object が他の object の power state に影響を与えているかを確認でき、power 関連の問題の debugging に役立ちます。
-4. **IOUSB Plane**: USB device とその関係に特化した plane で、USB hub と接続された device の hierarchy を表示します。
-5. **IOAudio Plane**: システム内の audio device とその関係を表すための plane です。
+1. **IOService プレーン**: 最も汎用的なプレーンで、ドライバーと nub（ドライバー間の通信チャネル）を表すサービスオブジェクトを表示します。これらのオブジェクト間のプロバイダーとクライアントの関係を示します。
+2. **IODeviceTree プレーン**: デバイスがシステムに接続される際の物理的な接続を表します。USB や PCI などのバスを介して接続されたデバイスの階層を可視化するためによく使われます。
+3. **IOPower プレーン**: 電源管理の観点からオブジェクトとその関係を表示します。どのオブジェクトがほかのオブジェクトの電源状態に影響しているかを示すことができ、電源関連の問題のデバッグに役立ちます。
+4. **IOUSB プレーン**: USB デバイスとその関係に特化し、USB ハブと接続されたデバイスの階層を示します。
+5. **IOAudio プレーン**: システム内のオーディオデバイスとその関係を表すためのプレーンです。
 6. ...
 
-## Driver Comm Code Example
+## <span class="translation-source-anchor" id="driver-comm-code-example"></span>ドライバーとの通信コードの例
 
-次の code は、IOKit service `YourServiceNameHere` に接続し、selector 0 を call します。
+次のコードは IOKit サービス `YourServiceNameHere` に接続し、セレクター 0 を呼び出します。
 
-- まず **`IOServiceMatching`** と **`IOServiceGetMatchingServices`** を call して service を取得します。
-- 次に、**`IOServiceOpen`** を call して connection を確立します。
-- 最後に、**`IOConnectCallScalarMethod`** を使用して function を call し、selector 0 を指定します（selector は、call する function に割り当てられた number です）。
+- まず **`IOServiceMatching`** と **`IOServiceGetMatchingServices`** を呼び出して、サービスを取得します。
+- 次に **`IOServiceOpen`** を呼び出して、接続を確立します。
+- 最後に **`IOConnectCallScalarMethod`** を使って関数を呼び出し、セレクター 0 を指定します（セレクターは、呼び出したい関数に割り当てられた番号です）。
 
 <details>
-<summary>driver selector に対する user-space call の例</summary>
+<summary>ユーザー空間からドライバーのセレクターを呼び出す例</summary>
+
 ```objectivec
 #import <Foundation/Foundation.h>
 #import <IOKit/IOKitLib.h>
 
 int main(int argc, const char * argv[]) {
-@autoreleasepool {
-// Get a reference to the service using its name
-CFMutableDictionaryRef matchingDict = IOServiceMatching("YourServiceNameHere");
-if (matchingDict == NULL) {
-NSLog(@"Failed to create matching dictionary");
-return -1;
-}
+    @autoreleasepool {
+        // Get a reference to the service using its name
+        CFMutableDictionaryRef matchingDict = IOServiceMatching("YourServiceNameHere");
+        if (matchingDict == NULL) {
+            NSLog(@"Failed to create matching dictionary");
+            return -1;
+        }
 
-// Obtain an iterator over all matching services
-io_iterator_t iter;
-kern_return_t kr = IOServiceGetMatchingServices(kIOMasterPortDefault, matchingDict, &iter);
-if (kr != KERN_SUCCESS) {
-NSLog(@"Failed to get matching services");
-return -1;
-}
+        // Obtain an iterator over all matching services
+        io_iterator_t iter;
+        kern_return_t kr = IOServiceGetMatchingServices(kIOMasterPortDefault, matchingDict, &iter);
+        if (kr != KERN_SUCCESS) {
+            NSLog(@"Failed to get matching services");
+            return -1;
+        }
 
-// Get a reference to the first service (assuming it exists)
-io_service_t service = IOIteratorNext(iter);
-if (!service) {
-NSLog(@"No matching service found");
-IOObjectRelease(iter);
-return -1;
-}
+        // Get a reference to the first service (assuming it exists)
+        io_service_t service = IOIteratorNext(iter);
+        if (!service) {
+            NSLog(@"No matching service found");
+            IOObjectRelease(iter);
+            return -1;
+        }
 
-// Open a connection to the service
-io_connect_t connect;
-kr = IOServiceOpen(service, mach_task_self(), 0, &connect);
-if (kr != KERN_SUCCESS) {
-NSLog(@"Failed to open service");
-IOObjectRelease(service);
-IOObjectRelease(iter);
-return -1;
-}
+        // Open a connection to the service
+        io_connect_t connect;
+        kr = IOServiceOpen(service, mach_task_self(), 0, &connect);
+        if (kr != KERN_SUCCESS) {
+            NSLog(@"Failed to open service");
+            IOObjectRelease(service);
+            IOObjectRelease(iter);
+            return -1;
+        }
 
-// Call a method on the service
-// Assume the method has a selector of 0, and takes no arguments
-kr = IOConnectCallScalarMethod(connect, 0, NULL, 0, NULL, NULL);
-if (kr != KERN_SUCCESS) {
-NSLog(@"Failed to call method");
-}
+        // Call a method on the service
+        // Assume the method has a selector of 0, and takes no arguments
+        kr = IOConnectCallScalarMethod(connect, 0, NULL, 0, NULL, NULL);
+        if (kr != KERN_SUCCESS) {
+            NSLog(@"Failed to call method");
+        }
 
-// Cleanup
-IOServiceClose(connect);
-IOObjectRelease(service);
-IOObjectRelease(iter);
-}
-return 0;
+        // Cleanup
+        IOServiceClose(connect);
+        IOObjectRelease(service);
+        IOObjectRelease(iter);
+    }
+    return 0;
 }
 ```
+
 </details>
 
-**`IOConnectScalarMethod`** 以外にも、IOKit functions を呼び出すために使用できる **`IOConnectCallMethod`**、**`IOConnectCallStructMethod`** などの function があります。
+**`IOConnectCallScalarMethod`** 以外にも、**`IOConnectCallMethod`** や **`IOConnectCallStructMethod`** など、IOKit 関数を呼び出すために使える **ほかの** 関数があります。
 
-## driver entrypoint の reversing
+## <span class="translation-source-anchor" id="reversing-driver-entrypoint"></span>ドライバーのエントリーポイントをリバースエンジニアリングする
 
-たとえば、これらは [**firmware image (ipsw)**](#ipsw) から取得できます。その後、お気に入りの decompiler に読み込んでください。
+たとえば、[**ファームウェアイメージ（ipsw）**](macos-kernel-extensions.md#download) からこれらを取得できます。その後、使い慣れたデコンパイラーに読み込ませます。
 
-**`externalMethod`** function の decompiling から始めるとよいでしょう。これは call を受け取り、正しい function を呼び出す driver function です。
+**`externalMethod`** 関数からデコンパイルを始めるとよいでしょう。これは呼び出しを受け取り、適切な関数を呼び出すドライバーの関数です。
 
 <figure><img src="../../../images/image (1168).png" alt="" width="315"><figcaption></figcaption></figure>
 
 <figure><img src="../../../images/image (1169).png" alt=""><figcaption></figcaption></figure>
 
-このひどい demangled call は次のことを意味します。
+このひどく読みにくい呼び出しをデマングルすると、次の意味になります。
+
 ```cpp
 IOUserClient2022::dispatchExternalMethod(unsigned int, IOExternalMethodArgumentsOpaque*, IOExternalMethodDispatch2022 const*, unsigned long, OSObject*, void*)
 ```
-前の定義では **`self`** パラメータが抜けていることに注意してください。正しい定義は次のとおりです。
+
+前述の定義では **`self`** パラメータが抜けている点に注意してください。正しい定義は次のとおりです：
+
 ```cpp
 IOUserClient2022::dispatchExternalMethod(self, unsigned int, IOExternalMethodArgumentsOpaque*, IOExternalMethodDispatch2022 const*, unsigned long, OSObject*, void*)
 ```
-実際の定義は、[https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388) にあります：
+
+実際の定義は、[https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388)で確認できます：
+
 ```cpp
 IOUserClient2022::dispatchExternalMethod(uint32_t selector, IOExternalMethodArgumentsOpaque *arguments,
-const IOExternalMethodDispatch2022 dispatchArray[], size_t dispatchArrayCount,
-OSObject * target, void * reference)
+    const IOExternalMethodDispatch2022 dispatchArray[], size_t dispatchArrayCount,
+    OSObject * target, void * reference)
 ```
-この情報を使って、Ctrl+Right → `Edit function signature` を書き換え、既知の型を設定できます。
+
+この情報を使って、Ctrl+Right -> `Edit function signature` で書き換え、既知の型を設定できます。
 
 <figure><img src="../../../images/image (1174).png" alt=""><figcaption></figcaption></figure>
 
-新しい decompiled code は次のようになります。
+新しく逆コンパイルされたコードは次のようになります。
 
 <figure><img src="../../../images/image (1175).png" alt=""><figcaption></figcaption></figure>
 
-次のステップでは、**`IOExternalMethodDispatch2022`** struct を定義する必要があります。これは [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176) で opensource として公開されているため、次のように定義できます。
+次のステップでは、**`IOExternalMethodDispatch2022`** 構造体を定義しておく必要があります。これは [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176) でオープンソースとして公開されており、次のように定義できます。
 
 <figure><img src="../../../images/image (1170).png" alt=""><figcaption></figcaption></figure>
 
-ここで、`(IOExternalMethodDispatch2022 *)&sIOExternalMethodArray` に続く部分を見ると、多くのデータがあります。
+ここで `(IOExternalMethodDispatch2022 *)&sIOExternalMethodArray` をたどると、多くのデータが見えます。
 
 <figure><img src="../../../images/image (1176).png" alt="" width="563"><figcaption></figcaption></figure>
 
@@ -201,30 +219,31 @@ Data Type を **`IOExternalMethodDispatch2022:`** に変更します。
 
 <figure><img src="../../../images/image (1177).png" alt="" width="375"><figcaption></figcaption></figure>
 
-変更後:
+変更後は次のようになります。
 
 <figure><img src="../../../images/image (1179).png" alt="" width="563"><figcaption></figcaption></figure>
 
-また、ここには **7 elements の array** があることが分かるため（最終的な decompiled code を確認してください）、7 elements の array を作成します。
+また、ここには **7つの要素からなる配列** があることが分かっているので（最終的な逆コンパイル結果を確認してください）、クリックして7つの要素からなる配列を作成します。
 
 <figure><img src="../../../images/image (1180).png" alt="" width="563"><figcaption></figcaption></figure>
 
-array の作成後、すべての exported functions を確認できます。
+配列を作成すると、エクスポートされたすべての関数を確認できます。
 
 <figure><img src="../../../images/image (1181).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> 覚えているかもしれませんが、user space から **exported** function を**呼び出す**には、function の名前を呼び出す必要はなく、**selector number** を使います。ここでは、selector **0** が **`initializeDecoder`** function、selector **1** が **`startDecoder`**、selector **2** が **`initializeEncoder`** であることが分かります...
+> 覚えているかもしれませんが、ユーザー空間から **エクスポートされた** 関数を **呼び出す** には、関数名ではなく **セレクター番号** を使います。ここでは、セレクター **0** に対応する関数が **`initializeDecoder`**、セレクター **1** が **`startDecoder`**、セレクター **2** が **`initializeEncoder`** であることが分かります...
 
-## Recent IOKit attack surface (2023–2025)
+## <span class="translation-source-anchor" id="recent-iokit-attack-surface-20232025"></span>最近のIOKit攻撃対象領域（2023～2025年）
 
-- **IOHIDFamily 経由の keystroke capture** – CVE-2024-27799 (14.5) により、permissive な `IOHIDSystem` client は secure input が有効な場合でも HID events を取得できることが示されました。`externalMethod` handlers が user-client type だけでなく entitlements も強制するようにしてください。<sup>[[2]](#references)</sup>
-- **IOGPUFamily の memory corruption** – CVE-2024-44197 および CVE-2025-24257 により、sandboxed apps から到達可能で、malformed な variable-length data を GPU user clients に渡すことで発生する OOB writes が修正されました。通常の bug は、`IOConnectCallStructMethod` arguments 周辺の bounds 不備です。<sup>[[1]](#references)</sup>
-- **Legacy keystroke monitoring** – CVE-2023-42891 (14.2) により、HID user clients が引き続き sandbox-escape vector となることが確認されました。keyboard/event queues を公開する driver は fuzz してください。<sup>[[3]](#references)</sup>
+- **IOHIDFamily 経由のキーストローク取得** – CVE-2024-27799 (14.5) では、許可が緩い `IOHIDSystem` クライアントが、セキュア入力が有効でも HID イベントを取得できることが示された。`externalMethod` ハンドラーでは、ユーザークライアントの種類だけでなく、エンタイトルメントを確認するようにする。<sup>[[2]](#references)</sup>
+- **IOGPUFamily のメモリ破損** – CVE-2024-44197 と CVE-2025-24257 では、不正な形式の可変長データを GPU ユーザークライアントに渡すサンドボックス化されたアプリから到達可能な OOB 書き込みが修正された。典型的なバグは、`IOConnectCallStructMethod` 引数の境界チェックが不十分なことにある。<sup>[[1]](#references)</sup>
+- **従来のキーストローク監視** – CVE-2023-42891 (14.2) により、HID ユーザークライアントが依然としてサンドボックス脱出の経路となることが確認された。キーボードやイベントのキューを公開するドライバーはすべてファジングする。<sup>[[3]](#references)</sup>
 
-### Quick triage & fuzzing tips
+### <span class="translation-source-anchor" id="quick-triage--fuzzing-tips"></span>迅速なトリアージとファジングのヒント
 
-- userland から user client のすべての external methods を列挙し、fuzzer の seed にします。
+- ファザーの初期入力を得るため、ユーザーランドからユーザークライアントのすべての外部メソッドを列挙する:
+
 ```bash
 # list selectors for a service
 python3 - <<'PY'
@@ -233,38 +252,46 @@ svc = 'IOHIDSystem'
 reg = IORegistry()
 obj = reg.get_service(svc)
 for sel, name in obj.external_methods():
-print(f"{sel:02d} {name}")
+    print(f"{sel:02d} {name}")
 PY
 ```
-- リバース時は、`IOExternalMethodDispatch2022` の件数に注意してください。最近の CVE でよく見られるバグパターンは、`structureInputSize`/`structureOutputSize` と実際の `copyin` 長が一致していないことです。これにより、`IOConnectCallStructMethod` で heap OOB が発生します。
-- Sandbox からの到達可能性は、依然として entitlements に左右されます。対象に時間をかける前に、third-party app からクライアントの利用が許可されているか確認してください：
+
+- リバースエンジニアリング時には、`IOExternalMethodDispatch2022` のカウントに注意してください。最近の CVE でよく見られるバグのパターンは、`structureInputSize`/`structureOutputSize` と実際の `copyin` の長さが一致せず、`IOConnectCallStructMethod` でヒープの範囲外アクセスが発生するというものです。
+- サンドボックスからアクセスできるかどうかは、依然としてエンタイトルメントに左右されます。対象の調査に時間を費やす前に、サードパーティ製アプリからそのクライアントの使用が許可されているか確認してください。
+
 ```bash
 strings /System/Library/Extensions/IOHIDFamily.kext/Contents/MacOS/IOHIDFamily | \
-grep -E "^com\.apple\.(driver|private)"
+  grep -E "^com\.apple\.(driver|private)"
 ```
-- GPU/iomfb bugsでは、`IOConnectCallMethod`を介してoversized arraysを渡すだけで、bad boundsをtriggerできることが多いです。size confusionをtriggerするMinimal harness（selector X）：
+
+- GPU/iomfb のバグでは、`IOConnectCallMethod` を通じてサイズが過大な配列を渡すだけで、不適切な境界チェックを引き起こせることがよくあります。サイズの取り違えを引き起こすための最小限のハーネス（selector X）:
+
 ```c
 uint8_t buf[0x1000];
 size_t outSz = sizeof(buf);
 IOConnectCallStructMethod(conn, X, buf, sizeof(buf), buf, &outSz);
 ```
-## DriverKit — User-Space Drivers
 
-### 基本情報
 
-**DriverKit** は、macOS 10.15 で導入された、kernel extensions（kexts）に代わる Apple の user-space 実装です。DriverKit バイナリ（`.dext` bundles）は user-space processes として実行されますが、特権 IOKit interface を介して kernel と直接通信します。<sup>[[4]](#references)</sup>
 
-DriverKit extensions は hardware を管理します:
-- **USB** controllers and devices
-- **Thunderbolt** / PCIe devices
-- **HID** (keyboards, mice, game controllers)
-- **Audio** hardware
-- **Networking** interfaces
-- **Serial** and **Block Storage** devices
+## <span class="translation-source-anchor" id="driverkit--user-space-drivers"></span>DriverKit — ユーザー空間ドライバ
 
-SIP-disabled boot または notarization が必要だった kexts とは異なり、DriverKit extensions は `SystemExtensions.framework` 経由でインストールされ、必要なのは **one-time user approval** のみです。<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="driverkit-basics"></span>DriverKit の基本
 
-### Discovery & Enumeration
+**DriverKit** は、macOS 10.15 で導入された、カーネル拡張（kext）に代わる Apple のユーザー空間向けの仕組みです。DriverKit のバイナリ（`.dext` バンドル）はユーザー空間のプロセスとして実行されますが、特権を持つ IOKit インターフェースを通じてカーネルと直接通信します。<sup>[[4]](#references)</sup>
+
+DriverKit 拡張は、次のハードウェアを管理します。
+- **USB** コントローラとデバイス
+- **Thunderbolt** / PCIe デバイス
+- **HID** （キーボード、マウス、ゲームコントローラ）
+- **オーディオ** ハードウェア
+- **ネットワーク** インターフェース
+- **シリアル** デバイスと **ブロックストレージ** デバイス
+
+kext（SIP を無効にした状態での起動、または公証が必要だったもの）とは異なり、DriverKit 拡張は `SystemExtensions.framework` を介してインストールされ、**一度だけのユーザー承認** が必要です。<sup>[[5]](#references)</sup>
+
+### <span class="translation-source-anchor" id="discovery--enumeration"></span>検出と列挙
+
 ```bash
 # List all installed system extensions (includes DriverKit)
 systemextensionsctl list
@@ -284,22 +311,24 @@ codesign -d --entitlements - /path/to/binary.dext/binary 2>&1 | grep driverkit
 # com.apple.developer.driverkit.family.networking  — Network interface
 # com.apple.developer.driverkit.family.audio       — Audio device
 ```
-### セキュリティ上の影響
+
+### <span class="translation-source-anchor" id="security-implications"></span>セキュリティ上の影響
 
 > [!WARNING]
-> DriverKit binaries have **kernel との直接通信 channel** を持ちます。この channel を通じて malformed messages を送信すると、kernel vulnerabilities を trigger できる可能性があります。各 driver は特定の user-client classes を登録し、malformed `IOConnectCallMethod` calls によって kernel memory corruption が発生する可能性があります。
+> DriverKit のバイナリには、**カーネルとの直接的な通信チャネル** があります。このチャネルを通じて不正な形式のメッセージを送信すると、カーネルの脆弱性が引き起こされる可能性があります。各ドライバは特定のユーザークライアントクラスを登録しており、不正な形式の `IOConnectCallMethod` 呼び出しはカーネルメモリの破損を引き起こす可能性があります。
 
-**攻撃対象領域:**
-1. **Kernel IOKit message fuzzing** — 各 DriverKit user-client は user space から call 可能な selectors を expose します。Malformed arguments により kernel bugs が trigger されます。
-2. **USB device spoofing** — Compromised USB DriverKit binary は malicious USB device profile を提示できます（例：HID injection 用の keyboard を emulate）。
-3. **DMA attacks** — PCIe/Thunderbolt DriverKit extensions は physical memory への DMA access を持つ可能性があります。
-4. **Persistence** — system extension として一度 install されると、DriverKit binaries は reboots や app updates 後も persist します。
+**攻撃対象領域：**
+1. **カーネルの IOKit メッセージのファジング** — 各 DriverKit ユーザークライアントは、ユーザー空間から呼び出せるセレクタを公開します。不正な形式の引数はカーネルのバグを引き起こします。
+2. **USB デバイスのなりすまし** — 侵害された USB DriverKit バイナリは、悪意のある USB デバイスプロファイルを提示できます（例：HID インジェクションのためにキーボードをエミュレートする）。
+3. **DMA 攻撃** — PCIe/Thunderbolt の DriverKit 拡張機能は、物理メモリに DMA でアクセスできる可能性があります。
+4. **永続化** — DriverKit バイナリはシステム拡張機能としてインストールされると、再起動やアプリの更新を経ても残存します。
 
-### DriverKit IOKit User-Client Fuzzing
+### <span class="translation-source-anchor" id="driverkit-iokit-user-client-fuzzing"></span>DriverKit の IOKit ユーザークライアントのファジング
+
 ```bash
 # Enumerate DriverKit user-client classes from entitlements
 codesign -d --entitlements - /path/to/binary.dext/binary 2>&1 \
-| grep -A5 "com.apple.developer.driverkit.transport"
+  | grep -A5 "com.apple.developer.driverkit.transport"
 
 # List IOService matching for DriverKit drivers
 ioreg -l | grep -i "UserClientClass" | sort -u
@@ -323,20 +352,21 @@ size_t outSz = sizeof(buf);
 kern_return_t kr = IOConnectCallStructMethod(conn, X, buf, sizeof(buf), buf, &outSz);
 // If the driver doesn't validate structureInputSize, this causes kernel OOB
 ```
-### DriverKit CVEs
+
+### <span class="translation-source-anchor" id="driverkit-cves"></span>DriverKit の CVE
 
 | CVE | 説明 |
 |---|---|
-| CVE-2022-26766 | DriverKit USB stack の脆弱性 — kernel code execution |
-| CVE-2021-30838 | graphic drivers における IOKit user-client type confusion |
-| CVE-2024-44197 | 不正な DriverKit arguments を介した IOGPUFamily OOB write |
+| CVE-2022-26766 | DriverKit の USB スタックの脆弱性 — カーネルコードの実行 |
+| CVE-2021-30838 | グラフィックドライバーにおける IOKit user-client の型の混同 |
+| CVE-2024-44197 | 不正な形式の DriverKit 引数による IOGPUFamily の範囲外書き込み |
 
-## 参考資料
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Apple Security Updates – macOS Sequoia 15.1 / Sonoma 14.7.1 (IOGPUFamily)](https://support.apple.com/en-us/121564)
+- [1] [Apple のセキュリティアップデート – macOS Sequoia 15.1 / Sonoma 14.7.1 (IOGPUFamily)](https://support.apple.com/en-us/121564)
 - [2] [Rapid7 – IOHIDFamily CVE-2024-27799 の概要](https://www.rapid7.com/db/vulnerabilities/apple-osx-iohidfamily-cve-2024-27799/)
-- [3] [Apple Security Updates – macOS 13.6.1 (CVE-2023-42891 IOHIDFamily)](https://support.apple.com/en-us/121551)
+- [3] [Apple のセキュリティアップデート - macOS Sonoma 14.2 (CVE-2023-42891 IOKit)](https://support.apple.com/en-us/120879)
 - [4] [Apple Developer — DriverKit](https://developer.apple.com/documentation/driverkit)
-- [5] [Apple Developer — System Extensions](https://developer.apple.com/documentation/systemextensions)
+- [5] [Apple Developer — システム拡張](https://developer.apple.com/documentation/systemextensions)
 
 {{#include ../../../banners/hacktricks-training.md}}
