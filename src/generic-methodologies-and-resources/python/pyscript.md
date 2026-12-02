@@ -2,15 +2,15 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Hướng dẫn Pentesting PyScript
+## <span class="translation-source-anchor" id="hướng-dẫn-pentesting-pyscript"></span><span class="translation-source-anchor" id="pyscript-pentesting-guide"></span>Hướng dẫn kiểm thử xâm nhập với PyScript
 
-PyScript là một framework mới được phát triển để tích hợp Python vào HTML, nhờ đó Python có thể được sử dụng cùng với HTML. Trong cheat sheet này, bạn sẽ tìm hiểu cách sử dụng PyScript cho mục đích penetration testing.
+PyScript là một framework mới được phát triển để tích hợp Python vào HTML, nhờ đó Python có thể được sử dụng cùng với HTML. Trong bảng tra cứu nhanh này, bạn sẽ tìm hiểu cách sử dụng PyScript cho mục đích kiểm thử xâm nhập.
 
-### Trích xuất / Lấy tệp từ hệ thống tệp bộ nhớ ảo Emscripten:
+### <span class="translation-source-anchor" id="trích-xuất--lấy-tệp-từ-hệ-thống-tệp-bộ-nhớ-ảo-emscripten"></span><span class="translation-source-anchor" id="dumping--retrieving-files-from-the-emscripten-virtual-memory-filesystem"></span>Trích xuất / Truy xuất tệp từ hệ thống tệp bộ nhớ ảo của Emscripten:
 
 `CVE ID: CVE-2022-30286`.<sup>[[3]](#references)[[7]](#references)</sup>\
 \
-Code:
+Mã:
 
 ```html
 <py-script>
@@ -21,13 +21,13 @@ Code:
 
 Kết quả:
 
-![Hướng dẫn pentesting PyScript - Dumping / truy xuất tệp từ hệ thống tệp bộ nhớ ảo Emscripten: = fin.read() print(out)](https://user-images.githubusercontent.com/66295316/166847974-978c4e23-05fa-402f-884a-38d91329bac3.png)
+![Hướng dẫn pentest PyScript - Kết xuất / Truy xuất tệp từ hệ thống tệp bộ nhớ ảo Emscripten: = fin.read() print(out)](https://user-images.githubusercontent.com/66295316/166847974-978c4e23-05fa-402f-884a-38d91329bac3.png)
 
-### [Exfiltration dữ liệu OOB từ hệ thống tệp bộ nhớ ảo Emscripten (giám sát console)](https://github.com/s/jcd3T19P0M8QRnU1KRDk/~/changes/Wn2j4r8jnHsV8mBiqPk5/blogs/the-art-of-vulnerability-chaining-pyscript)
+### <span class="translation-source-anchor" id="exfiltration-dữ-liệu-oob-từ-hệ-thống-tệp-bộ-nhớ-ảo-emscripten-giám-sát-console"></span><span class="translation-source-anchor" id="oob-data-exfiltration-of-the-emscripten-virtual-memory-filesystem-console-monitoring"></span>[Đưa dữ liệu từ hệ thống tệp bộ nhớ ảo Emscripten ra ngoài qua kênh OOB (theo dõi console)](https://github.com/s/jcd3T19P0M8QRnU1KRDk/~/changes/Wn2j4r8jnHsV8mBiqPk5/blogs/the-art-of-vulnerability-chaining-pyscript)
 
-`Mã CVE: CVE-2022-30286`.<sup>[[3]](#references)[[7]](#references)</sup>\
+`CVE ID: CVE-2022-30286`.<sup>[[3]](#references)[[7]](#references)</sup>\
 \
-Code:
+Mã:
 
 ```html
 <py-script>
@@ -53,9 +53,9 @@ Code:
 
 Kết quả:
 
-![Dumping / Retrieving files from the Emscripten virtual memory filesystem - OOB Data Exfiltration of the Emscripten virtual memory filesystem (console monitoring): Cross Site Scripting...](https://user-images.githubusercontent.com/66295316/166848198-49f71ccb-73cf-476b-b8f3-139e6371c432.png)
+![Trích xuất / Truy xuất tệp từ hệ thống tệp bộ nhớ ảo Emscripten - Rò rỉ dữ liệu OOB từ hệ thống tệp bộ nhớ ảo Emscripten (giám sát console): Cross Site Scripting...](https://user-images.githubusercontent.com/66295316/166848198-49f71ccb-73cf-476b-b8f3-139e6371c432.png)
 
-### Cross Site Scripting (Thông thường)
+### <span class="translation-source-anchor" id="cross-site-scripting-ordinary"></span>Cross Site Scripting (thông thường)
 
 Mã:
 
@@ -67,9 +67,9 @@ Mã:
 
 Kết quả:
 
-![OOB Data Exfiltration của hệ thống tệp bộ nhớ ảo Emscripten (theo dõi console) - Cross Site Scripting (Thông thường): Cross Site Scripting (Python Obfuscated)](https://user-images.githubusercontent.com/66295316/166848393-e835cf6b-992e-4429-ad66-bc54b98de5cf.png)
+![Trích xuất dữ liệu OOB từ hệ thống tệp bộ nhớ ảo Emscripten (giám sát console) - Cross Site Scripting (Thông thường): Cross Site Scripting (Python được làm rối mã)](https://user-images.githubusercontent.com/66295316/166848393-e835cf6b-992e-4429-ad66-bc54b98de5cf.png)
 
-### Cross Site Scripting (Python Obfuscated)
+### <span class="translation-source-anchor" id="cross-site-scripting-python-obfuscated"></span>Cross Site Scripting (Python được làm rối mã)
 
 Mã:
 
@@ -87,9 +87,9 @@ print(pic+pa+" "+so+e+q+" "+y+m+z+sur+fur+rt+s+p)
 
 Kết quả:
 
-![Cross Site Scripting (Thông thường) - Cross Site Scripting (Python được làm rối): print(pic+pa+" "+so+e+q+" "+y+m+z+sur+fur+rt+s+p)](https://user-images.githubusercontent.com/66295316/166848370-d981c94a-ee05-42a8-afb8-ccc4fc9f97a0.png)
+![Tấn công tập lệnh chéo trang (Thông thường) - Tấn công tập lệnh chéo trang (Được làm rối bằng Python): print(pic+pa+" "+so+e+q+" "+y+m+z+sur+fur+rt+s+p)](https://user-images.githubusercontent.com/66295316/166848370-d981c94a-ee05-42a8-afb8-ccc4fc9f97a0.png)
 
-### Cross Site Scripting (Làm rối JavaScript)
+### <span class="translation-source-anchor" id="cross-site-scripting-làm-rối-javascript"></span><span class="translation-source-anchor" id="cross-site-scripting-javascript-obfuscation"></span>Tấn công tập lệnh chéo trang (Làm rối JavaScript)
 
 Mã:
 
@@ -161,13 +161,13 @@ Mã:
 </py-script>
 ```
 
-Kết quả:
+Result:
 
-![Cross Site Scripting (Python Obfuscated) - Cross Site Scripting (JavaScript Obfuscation): DoS attack (Vòng lặp vô hạn)](https://user-images.githubusercontent.com/66295316/166848442-2aece7aa-47b5-4ee7-8d1d-0bf981ba57b8.png)
+![Cross Site Scripting (Python được làm rối) - Cross Site Scripting (Làm rối JavaScript): Tấn công DoS (vòng lặp vô hạn)](https://user-images.githubusercontent.com/66295316/166848442-2aece7aa-47b5-4ee7-8d1d-0bf981ba57b8.png)
 
-### DoS attack (Vòng lặp vô hạn)
+### <span class="translation-source-anchor" id="dos-attack-vòng-lặp-vô-hạn"></span><span class="translation-source-anchor" id="dos-attack-infinity-loop"></span>Tấn công DoS (vòng lặp vô hạn)
 
-Code:
+Mã:
 
 ```html
 <py-script>
@@ -178,15 +178,15 @@ Code:
 
 Kết quả:
 
-![Cross Site Scripting (JavaScript Obfuscation) - Tấn công DoS (vòng lặp vô hạn):...](https://user-images.githubusercontent.com/66295316/166848534-3e76b233-a95d-4cab-bb2c-42dbd764fefa.png)
+![Cross Site Scripting (Làm rối mã JavaScript) - Tấn công DoS (Vòng lặp vô hạn):...](https://user-images.githubusercontent.com/66295316/166848534-3e76b233-a95d-4cab-bb2c-42dbd764fefa.png)
 
 ---
 
-## Lỗ hổng và kỹ thuật mới (2023-2025)
+## <span class="translation-source-anchor" id="lỗ-hổng-và-kỹ-thuật-mới-2023-2025"></span><span class="translation-source-anchor" id="new-vulnerabilities--techniques-2023-2025"></span>Các lỗ hổng và kỹ thuật mới (2023-2025)
 
-### Server-Side Request Forgery thông qua redirect không được kiểm soát (CVE-2025-50182)
+### <span class="translation-source-anchor" id="server-side-request-forgery-thông-qua-redirect-không-được-kiểm-soát-cve-2025-50182"></span><span class="translation-source-anchor" id="server-side-request-forgery-via-uncontrolled-redirects-cve-2025-50182"></span>Server-Side Request Forgery thông qua các chuyển hướng không được kiểm soát (CVE-2025-50182)
 
-`urllib3 >= 2.2.0, < 2.5.0` bỏ qua các tham số request `redirect` và `retries` khi sử dụng với browser transport của Pyodide. Nếu kẻ tấn công có thể kiểm soát URL đích, code có thể đi theo redirect sang domain khác ngay cả khi yêu cầu urllib3 vô hiệu hóa chúng, làm suy yếu các biện pháp phòng vệ SSRF.<sup>[[1]](#references)[[4]](#references)</sup>
+`urllib3 >= 2.2.0, < 2.5.0` bỏ qua các tham số yêu cầu `redirect` và `retries` khi được dùng với phương thức truyền tải qua trình duyệt của Pyodide. Nếu kẻ tấn công có thể tác động đến các URL đích, mã có thể đi theo các chuyển hướng sang miền khác ngay cả khi mã yêu cầu urllib3 vô hiệu hóa chúng, làm suy yếu các biện pháp phòng vệ SSRF.<sup>[[1]](#references)[[4]](#references)</sup>
 
 ```html
 <script type="py">
@@ -202,11 +202,11 @@ print(r.status, r.url)
 </script>
 ```
 
-Nâng cấp lên `urllib3 >= 2.5.0` cho Node.js, nhưng không dựa vào urllib3 để tắt chuyển hướng trong trình duyệt; thay vào đó, hãy xác thực hoặc đưa các đích đến vào danh sách cho phép trước khi gửi yêu cầu.<sup>[[4]](#references)</sup>
+Nâng cấp lên `urllib3 >= 2.5.0` cho Node.js, nhưng đừng dựa vào urllib3 để vô hiệu hóa chuyển hướng trong trình duyệt; thay vào đó, hãy xác thực hoặc lập danh sách cho phép các địa chỉ đích trước khi gửi yêu cầu.<sup>[[4]](#references)</sup>
 
-### Tải gói tùy ý & tấn công chuỗi cung ứng
+### <span class="translation-source-anchor" id="arbitrary-package-loading--supply-chain-attacks"></span>Tải gói tùy ý & tấn công chuỗi cung ứng
 
-Cấu hình Pyodide của PyScript chấp nhận URL wheel tùy ý trong `packages`; nếu kẻ tấn công có thể sửa đổi hoặc chèn cấu hình đó, một lần import sau đó có thể thực thi Python do kẻ tấn công kiểm soát trong trình duyệt của nạn nhân.<sup>[[5]](#references)[[6]](#references)</sup>
+Cấu hình Pyodide của PyScript chấp nhận các URL wheel tùy ý trong `packages`; nếu kẻ tấn công có thể sửa đổi hoặc chèn cấu hình đó, một lệnh import sau đó có thể thực thi mã Python do kẻ tấn công kiểm soát trong trình duyệt của nạn nhân.<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```html
 <py-config>
@@ -217,12 +217,12 @@ import payload  # executes attacker-controlled code at import
 </script>
 ```
 
-Pyodide có thể cài đặt các wheel Python thuần từ URL bất kỳ mà không cần bản dựng WebAssembly của package.<sup>[[6]](#references)</sup> Hãy để nhà phát triển kiểm soát cấu hình này, chỉ cho phép chính xác các tên package hoặc URL nằm trong allow-list, và xác minh digest của wheel từ xa trong quá trình build hoặc triển khai.
+Pyodide có thể cài đặt các wheel thuần Python từ URL bất kỳ mà không cần bản dựng WebAssembly của gói.<sup>[[6]](#references)</sup> Hãy để cấu hình này do nhà phát triển kiểm soát, chỉ cho phép các tên gói hoặc URL chính xác nằm trong danh sách cho phép, và xác minh giá trị băm của các wheel từ xa trong quá trình dựng hoặc triển khai.
 
-### Các thay đổi về làm sạch đầu ra (2023+)
+### <span class="translation-source-anchor" id="các-thay-đổi-về-làm-sạch-đầu-ra-2023"></span><span class="translation-source-anchor" id="output-sanitisation-changes-2023"></span>Những thay đổi về làm sạch đầu ra (2023+)
 
-* Trong bản triển khai 2022.05.1 được dùng trong các ví dụ cũ, `print()` ghi đầu ra `text/plain` mà không escape HTML, nên dễ bị XSS.<sup>[[8]](#references)</sup>
-* Helper `display()` hiện tại **escape HTML theo mặc định** đối với chuỗi thuần; markup thô phải được bọc trong `pyscript.HTML()`.<sup>[[2]](#references)</sup>
+* Trong bản triển khai 2022.05.1 được dùng trong các ví dụ cũ, `print()` ghi đầu ra `text/plain` mà không thoát ký tự HTML, vì vậy dễ bị tấn công XSS.<sup>[[8]](#references)</sup>
+* Hàm hỗ trợ `display()` hiện tại **mặc định thoát ký tự HTML** đối với chuỗi thông thường; mã đánh dấu thô phải được bao trong `pyscript.HTML()`.<sup>[[2]](#references)</sup>
 
 ```python
 from pyscript import display, HTML
@@ -232,26 +232,26 @@ display("<b>escaped</b>")          # renders literally
 display(HTML("<b>not-escaped</b>")) # executes as HTML -> potential XSS if untrusted
 ```
 
-Sử dụng `display()` cho dữ liệu đầu vào không đáng tin cậy và không truyền chuỗi không đáng tin cậy vào `HTML()`.<sup>[[2]](#references)</sup>
+Sử dụng `display()` cho đầu vào không đáng tin cậy và không truyền các chuỗi không đáng tin cậy cho `HTML()`.<sup>[[2]](#references)</sup>
 
 ---
 
-## Các phương pháp bảo mật tốt nhất
+## <span class="translation-source-anchor" id="các-phương-pháp-bảo-mật-tốt-nhất"></span><span class="translation-source-anchor" id="defensive-best-practices"></span>Các biện pháp phòng vệ tốt nhất
 
-* **Luôn cập nhật các package** – sử dụng `urllib3 >= 2.5.0` trong Node.js và xem xét riêng các giả định về chuyển hướng của trình duyệt.<sup>[[4]](#references)</sup>
-* **Giới hạn nguồn package** – chỉ cho phép các tên trên PyPI hoặc URL đáng tin cậy cụ thể, đồng thời xác minh digest của wheel từ xa trong quá trình build hoặc triển khai.<sup>[[5]](#references)[[6]](#references)</sup>
-* **Tăng cường Content Security Policy** – không cho phép JavaScript nội tuyến (`script-src 'self' 'sha256-…'`) để các khối `<script>` bị chèn không thể thực thi.
-* **Không cho phép các thẻ `<py-script>` / `<script type="py">` do người dùng cung cấp** – làm sạch HTML trên máy chủ trước khi gửi lại cho người dùng khác.
-* **Cô lập worker** – nếu không cần truy cập DOM đồng bộ từ worker, hãy bật cờ `sync_main_only` để tránh `SharedArrayBuffer` và các yêu cầu về header CORS liên quan.<sup>[[5]](#references)</sup>
+* **Luôn cập nhật các package** – sử dụng `urllib3 >= 2.5.0` trong Node.js và xem xét riêng các giả định về chuyển hướng trình duyệt.<sup>[[4]](#references)</sup>
+* **Hạn chế nguồn package** – chỉ cho phép các tên PyPI trong danh sách cho phép hoặc các URL đáng tin cậy chính xác, đồng thời xác minh digest của các wheel từ xa trong quá trình build hoặc triển khai.<sup>[[5]](#references)[[6]](#references)</sup>
+* **Tăng cường Content Security Policy** – cấm JavaScript nội tuyến (`script-src 'self' 'sha256-…'`) để các khối `<script>` bị chèn vào không thể thực thi.
+* **Không cho phép các thẻ `<py-script>` / `<script type="py">` do người dùng cung cấp** – lọc HTML trên máy chủ trước khi trả nội dung đó về cho những người dùng khác.
+* **Cô lập worker** – nếu không cần worker truy cập DOM một cách đồng bộ, hãy bật cờ `sync_main_only` để tránh `SharedArrayBuffer` và các yêu cầu liên quan đối với header CORS.<sup>[[5]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [NVD – CVE-2025-50182](https://nvd.nist.gov/vuln/detail/CVE-2025-50182)
-- [2] [Tài liệu Built-ins của PyScript – `display` & `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)
-- [3] [Cyber Guy - Nghệ thuật xâu chuỗi lỗ hổng (PyScript)](https://cyber-guy.gitbook.io/cyber-guy/blogs/the-art-of-vulnerability-chaining-pyscript)
-- [4] [Thông báo bảo mật urllib3 – CVE-2025-50182](https://github.com/urllib3/urllib3/security/advisories/GHSA-48p4-8xcf-vxj5)
-- [5] [Tài liệu cấu hình PyScript – packages và `sync_main_only`](https://docs.pyscript.net/2026.7.3/user-guide/configuration/)
-- [6] [Pyodide – Tải package](https://pyodide.org/en/stable/usage/loading-packages.html)
+- [2] [Tài liệu về các hàm tích hợp của PyScript – `display` & `HTML`](https://docs.pyscript.net/2024.6.1/user-guide/builtins/)
+- [3] [Cyber Guy - Nghệ thuật kết hợp các lỗ hổng (PyScript)](https://cyber-guy.gitbook.io/cyber-guy/blogs/the-art-of-vulnerability-chaining-pyscript)
+- [4] [Thông báo bảo mật của urllib3 – CVE-2025-50182](https://github.com/urllib3/urllib3/security/advisories/GHSA-48p4-8xcf-vxj5)
+- [5] [Tài liệu cấu hình PyScript – các package và `sync_main_only`](https://docs.pyscript.net/2026.7.3/user-guide/configuration/)
+- [6] [Pyodide – Tải các package](https://pyodide.org/en/stable/usage/loading-packages.html)
 - [7] [NVD – CVE-2022-30286](https://nvd.nist.gov/vuln/detail/CVE-2022-30286)
 - [8] [Triển khai `pyscript.py` của PyScript 2022.05.1](https://github.com/pyscript/pyscript/blob/2022.05.1/pyscriptjs/src/pyscript.py)
 
