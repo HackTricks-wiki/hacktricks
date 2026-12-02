@@ -48,6 +48,7 @@
     "src/desktop-application-security/visual-studio-project-msbuild-execution.md": "3d63961f79312950a53fe8481325dc4310ca53a1",
     "src/desktop-application-security/visual-studio-vsix-extension-abuse.md": "46166faa0b3598fbbbc1dcd961fcb6b9145a3258",
     "src/desktop-application-security/vscode-extension-abuse.md": "879879ac59e86fda1f4cc98ec0ae66ddcc2c86f4",
+    "src/generic-hacking/brute-force.md": "ca647221e9617a333aa59dd85685e232f8affaec",
     "src/generic-hacking/exfiltration.md": "03f27bc8064368e37368f24f9fe59c9fde7280ef",
     "src/generic-hacking/reverse-shells/windows.md": "8a4303715eebcf96eb1f70e073d4ddbaac8a4ee2",
     "src/generic-hacking/search-exploits.md": "bad1e68882d2a5c69e4d0dfaeb6d85191b3fdffb",
