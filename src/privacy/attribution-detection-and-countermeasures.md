@@ -38,9 +38,9 @@ Synchronizuj zegary, zachowuj oryginalne strefy czasowe, dokumentuj granice NAT/
 Reprezentuj obserwacje jako typowane węzły i krawędzie:
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 Przydatne węzły obejmują IP, prefiks, ASN, domenę, konto DNS, certyfikat/klucz, fingerprint podobny do JA3/JA4, gramatykę HTTP, hash pliku/konfiguracji, tenant cloud, token API, adres e-mail, personę, instrument płatniczy i urządzenie fizyczne. Każda krawędź musi zawierać `first_seen`, `last_seen`, sensor/źródło, poziom pewności oraz informację, czy jest zaobserwowana, czy wywnioskowana.
@@ -74,13 +74,13 @@ Mandiant zaleca śledzenie infrastruktury ORB jako ewoluującego podmiotu, ponie
 Agreguj dane według zarejestrowanej domeny i przesuwnego okna czasowego. Praktyczny wynik może łączyć:
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 Zbadaj domeny pod kątem kilku niezależnych cech, a nie jednego progu. Porównaj je z modelem dozwolonych zachowań CDN/anti-DDoS i sprawdź rotację autorytatywnych name serverów, aby odróżnić single flux od double flux. W przypadku DGA uwzględnij serie żądań NXDOMAIN per-client, rozkład długości i znaków, zsynchronizowane zapytania z wielu hostów oraz proces, który je generuje. Aktualne wytyczne MITRE również podkreślają znaczenie częstych zmian, niskiego TTL oraz korelacji procesów i sieci.<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ Zwiększ poziom pewności, gdy SNI i authority należą do niepowiązanych tenan
 Zachowanie o wysokiej wartości sygnału stanowi sekwencję, a nie zablokowaną domenę:
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 Przeszukuj całą flotę pod kątem identycznych ścieżek obiektów, hashy odpowiedzi, identyfikatorów API i docelowych adresów dalszych etapów. Zachowaj pobraną zawartość, ponieważ actor może ją edytować lub usunąć. Ogranicz niepotrzebne service APIs i wymagaj, aby zatwierdzone aplikacje korzystały z enterprise proxies, uwzględniając jednak narzędzia deweloperskie i automatyzację. MITRE wymienia GitHub, fora, dokumenty oraz usługi social/web w rzeczywistych procedurach.<sup>[[4]](#references)</sup>
 

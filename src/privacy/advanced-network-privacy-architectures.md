@@ -27,14 +27,14 @@ Zaawansowanym celem jest zatem **rozdzielenie wiedzy**: żaden zwykły komponent
 Wzorzec relayów obsługiwanych przez dwóch operatorów może przewyższać pojedynczy VPN w przypadku wąskiej aplikacji:
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
 Apple Private Relay jest wdrożonym przykładem: Apple obsługuje ingress, a inny dostawca treści obsługuje egress, dlatego żaden z nich zwykle nie widzi jednocześnie adresu IP klienta i celu przeglądania.<sup>[[1]](#references)</sup> Jest to usługa prywatności Safari/DNS specyficzna dla produktu, a nie działająca na wszystkich urządzeniach sieć anonimowa; celowo zachowuje przybliżony region.
 
