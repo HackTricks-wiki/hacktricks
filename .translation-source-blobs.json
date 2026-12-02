@@ -122,6 +122,7 @@
     "src/linux-hardening/software-information/logstash.md": "1b30b43d934971ed895423e787e3738ad954ebe5",
     "src/macos-hardening/macos-red-teaming/macos-mdm/README.md": "7c8f03c4562939c9bc73c47b190a01851e4cdb7a",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
+    "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-iokit.md": "967665dc49b145e602e2a47597e3a8daf906c613",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-kernel-extensions.md": "97fd74982eb1548ba0a6a2c4393864adde6305be",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-kernel-vulnerabilities.md": "1c27d3052c4a03bc0b3632b1553575b7f23a5395",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-applefs.md": "ecf334140433f1088dece9093b89b518853220d7",
