@@ -178,6 +178,7 @@
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
     "src/network-services-pentesting/pentesting-ntp.md": "bfc01fbc282478f4b9eef663a91ed65f5db607aa",
     "src/network-services-pentesting/pentesting-pop.md": "f7960a50d916f3cb623c9f1dca31c8828f245edb",
+    "src/network-services-pentesting/pentesting-rpcbind.md": "c27af9715098860817848777f5c341c57b3f583b",
     "src/network-services-pentesting/pentesting-smb/ksmbd-attack-surface-and-fuzzing-syzkaller.md": "7535d00c5d042a910775c5ab9b1209b939c7add1",
     "src/network-services-pentesting/pentesting-web/apache-tapestry.md": "a00c34be7682bec20315e3e627fff0d8fab5fb9e",
     "src/network-services-pentesting/pentesting-web/artifactory-hacking-guide.md": "4fd1b013a7b55861d38453cfe84247081965f843",
