@@ -355,9 +355,6 @@
 
 - [Vitambulisho vya Uthibitishaji, UAC na EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Orodha Hakiki - Kupandisha Marupurupu ya Ndani kwenye Windows](windows-hardening/checklist-windows-privilege-escalation.md)
-- [Utekelezaji wa Drop-Share ya Kiendelezi cha VS Code](windows-hardening/vscode-extension-abuse.md)
-- [Matumizi Mabaya ya Kiendelezi cha Visual Studio VSIX](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Utekelezaji wa MSBuild wa Wakati wa Usanifu wa Mradi wa Visual Studio](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Kupandisha Marupurupu ya Ndani kwenye Windows](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Kutumia Vibaya Visasishaji Otomatiki na IPC](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Wizi wa Tokeni ya Kernel RW wa Kiholela](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [Uelekezaji upya wazi](pentesting-web/open-redirect.md)
 - [Uingizaji wa ORM](pentesting-web/orm-injection.md)
 - [Uchafuzi wa vigezo | Uingizaji wa JSON](pentesting-web/parameter-pollution.md)
-- [Uingizaji kupitia nambari za simu](pentesting-web/phone-number-injections.md)
+- [Uingizaji wa Kigezo cha URI ya Nambari ya Simu na Usanifishaji wa OTP](pentesting-web/phone-number-injections.md)
 - [Udhaifu wa PostMessage](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Kuzuia ukurasa mkuu ili kuiba postmessage](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Kukwepa SOP kwa kutumia Iframes - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ Usalama wa Programu za Kompyuta ya Mezani
 
+- [Utekelezaji wa Drop-Share ya Kiendelezi cha VS Code](desktop-application-security/vscode-extension-abuse.md)
+- [Matumizi Mabaya ya Kiendelezi cha Visual Studio VSIX](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Utekelezaji wa MSBuild wa Wakati wa Usanifu wa Mradi wa Visual Studio](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Programu za Kompyuta ya Mezani za Electron](desktop-application-security/electron-desktop-apps/README.md)
   - [Mipaka ya Uaminifu ya Usasishaji Otomatiki wa Electron](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Uingizaji wa Msimbo wa Ndani na Uchezewaji wa Picha ya Hali katika Electron](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
