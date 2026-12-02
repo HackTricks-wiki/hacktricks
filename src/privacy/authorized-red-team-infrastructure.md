@@ -58,14 +58,14 @@ NIST визначає правила взаємодії (ROE) як заздал�
 ### Architecture
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 VPS є псевдонімним лише для пункту призначення. Хост може зберігати контактні, платіжні дані, дані про особу, вихідну IP-адресу, API, пристрій, місцезнаходження та використання; сама історія AWS CloudTrail, видима клієнту, може розкрити адміністративну активність.<sup>[[4]](#references)</sup> Оплата hosting за допомогою cryptocurrency не стирає ці записи.
 

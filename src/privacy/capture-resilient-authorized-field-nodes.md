@@ -36,14 +36,14 @@ Raspberry Pi, mini-PC, travel router або cellular appliance, розміщен
 ## Довідкова архітектура
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 Шлюз має знати, який саме іменований оператор отримав доступ до якого саме іменованого пристрою. Польовому вузлу для rendezvous потрібні лише облікові дані пристрою. Він ніколи не дізнається адресу джерела або секрет автентифікації оператора, а оператор ніколи не копіює на нього приватний ключ керування. Це зменшує обсяг персонального зв'язку, який можна відновити **з польового сховища**, не знищуючи підзвітність вправи.
 

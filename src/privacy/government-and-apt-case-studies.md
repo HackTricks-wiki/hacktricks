@@ -29,8 +29,8 @@
 **Публічний висновок.** DOJ і спільний advisory CISA описали використання PRC-sponsored actor Volt Typhoon KV Botnet, що складався переважно зі скомпрометованих Cisco і NETGEAR SOHO routers із завершеним життєвим циклом, для приховування PRC origin активності, спрямованої проти critical infrastructure. Усередині victims actor надавав перевагу valid accounts і вбудованим administration tools; agencies повідомили, що в деяких середовищах доступ тривав щонайменше п'ять років.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Вплив на приватність.** Схожий на ORB шлях приховував походження, а living-off-the-land зменшував кількість нових бінарних файлів і можливостей для сигнатурного виявлення після отримання доступу. Приховування на мережевому рівні та на кінцевих точках посилювали одне одного.
 

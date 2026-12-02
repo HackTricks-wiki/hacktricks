@@ -27,14 +27,14 @@
 Схема relay із двома операторами може перевершити один VPN для вузькоспеціалізованого застосунку:
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
 Apple Private Relay є розгорнутим прикладом: Apple керує ingress, тоді як інший постачальник контенту керує egress, тому зазвичай жодна зі сторін не бачить одночасно IP-адресу клієнта та призначення browsing.<sup>[[1]](#references)</sup> Це специфічна для продукту служба приватності Safari/DNS, а не загальномережева мережа анонімності для всіх пристроїв, і вона навмисно зберігає приблизний регіон.
 

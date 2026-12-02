@@ -9,8 +9,8 @@
 ## Наскрізний граф переміщення коштів
 ```text
 funding source -> acquisition -> transfer/layering -> conversion -> merchant/host -> delivery/use
-|              |                |                 |             |
-bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
+      |              |                |                 |             |
+ bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
 ```
 Зловмисник намагається не допустити, щоб будь-який спостерігач побачив обидва кінці. Слідчі роблять протилежне: зберігають записи на кожній межі, нормалізують час/значення/комісії та визначають **точку повторного збігу**, де окремі персони повторно використовують одного посередника, пристрій, обліковий запис, продавця або пункт призначення.
 
@@ -57,8 +57,8 @@ bank/account     KYC/P2P          blockchain         VASP/OTC    service + devic
 Peel chain неодноразово витрачає великий баланс, надсилаючи меншу суму назовні та повертаючи решту на нову адресу:
 ```text
 100 -> payment 3 + change 97
-97 -> payment 4 + change 93
-93 -> payment 2 + change 91 -> ...
+ 97 -> payment 4 + change 93
+ 93 -> payment 2 + change 91 -> ...
 ```
 Адреса змінюється на кожному кроці, але безперервність вартості, ритм і структура транзакцій часто утворюють впізнаваний ланцюжок. Легітимні exchange hot wallets можуть поводитися подібним чином, тому для атрибуції потрібні докази, пов’язані із сервісом і контекстом. DOJ використовував аналіз peel-chain у справах про конфіскацію активів, пов’язаних із DPRK.<sup>[[1]](#references)</sup>
 
@@ -88,7 +88,7 @@ Centralized mixer приймає депозити, а згодом виплач�
 Chain hopping конвертує asset або переміщує його через bridge, порушуючи запит в одному ledger, але не економічну безперервність:
 ```text
 chain A deposit -> bridge/swap event -> chain B issuance/withdrawal
-t0, amount A                    t1, amount B - fees
+        t0, amount A                    t1, amount B - fees
 ```
 Аналітики зіставляють контракти мостів/адреси депозитів сервісів, порядок транзакцій, часовий проміжок, обмінний курс, комісії, ліквідність і унікальну суму. Повторні swaps можуть збільшувати неоднозначність, водночас додаючи телеметрію провайдера/API/гаманця. FATF прямо визначає chain hopping, mixers, peer-to-peer services і anonymity-enhanced currencies як індикатори ризику, коли вони поєднуються з підозрілим контекстом.<sup>[[3]](#references)</sup>
 

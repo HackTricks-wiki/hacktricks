@@ -38,9 +38,9 @@
 Представляйте спостереження як типізовані вузли та ребра:
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 Корисні вузли включають IP, prefix, ASN, domain, DNS account, certificate/key, fingerprint на кшталт JA3/JA4, HTTP grammar, hash файлу/конфігурації, cloud tenant, API token, email, persona, платіжний інструмент і фізичний пристрій. Кожне ребро має містити `first_seen`, `last_seen`, sensor/source, confidence і зазначення, чи є воно спостережуваним або виведеним.
@@ -74,13 +74,13 @@ Mandiant рекомендує відстежувати ORB infrastructure як �
 Агрегуйте за зареєстрованим domain і sliding window. Практичний score може поєднувати:
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 Досліджуйте домени за кількома незалежними ознаками, а не за одним пороговим значенням. Порівнюйте їх із allow-моделлю CDN/anti-DDoS і перевіряйте ротацію авторитетних name-серверів, щоб відрізнити single flux від double flux. Для DGA додавайте сплески NXDOMAIN для кожного клієнта, розподіл довжини/символів, синхронізовані запити між хостами та процес, який їх генерує. Поточні рекомендації MITRE також наголошують на частих змінах, низькому TTL і кореляції процесів та мережі.<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ initiating process and expected service
 Поведінка з високою сигнальністю — це послідовність, а не заблокований домен:
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 Полюйте по всьому флоту на ідентичні шляхи об'єктів, хеші відповідей, API-ідентифікатори та наступні destinations. Зберігайте отриманий контент, оскільки actor може його відредагувати або видалити. Обмежуйте непотрібні service APIs і вимагайте, щоб схвалені застосунки використовували enterprise proxies, але враховуйте developer tools та автоматизацію. MITRE наводить GitHub, форуми, документи та social/web services у реальних процедурах.<sup>[[4]](#references)</sup>
 
