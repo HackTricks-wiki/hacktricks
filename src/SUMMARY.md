@@ -355,9 +355,6 @@
 
 - [प्रमाणीकरण क्रेडेंशियल, Uac और Efs](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [जाँच-सूची - स्थानीय Windows विशेषाधिकार वृद्धि](windows-hardening/checklist-windows-privilege-escalation.md)
-- [VS Code एक्सटेंशन Drop-Share निष्पादन](windows-hardening/vscode-extension-abuse.md)
-- [Visual Studio VSIX एक्सटेंशन का दुरुपयोग](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Visual Studio प्रोजेक्ट डिज़ाइन-समय MSBuild निष्पादन](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Windows स्थानीय विशेषाधिकार वृद्धि](windows-hardening/windows-local-privilege-escalation/README.md)
   - [स्वचालित अपडेटर और Ipc का दुरुपयोग](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [मनमाना कर्नेल RW टोकन चोरी](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [खुला रीडायरेक्ट](pentesting-web/open-redirect.md)
 - [ORM इंजेक्शन](pentesting-web/orm-injection.md)
 - [पैरामीटर प्रदूषण | JSON इंजेक्शन](pentesting-web/parameter-pollution.md)
-- [फ़ोन नंबर इंजेक्शन](pentesting-web/phone-number-injections.md)
+- [फ़ोन-नंबर URI पैरामीटर इंजेक्शन और OTP सामान्यीकरण](pentesting-web/phone-number-injections.md)
 - [PostMessage कमजोरियाँ](pentesting-web/postmessage-vulnerabilities/README.md)
   - [PostMessage चुराने के लिए मुख्य पृष्ठ को अवरुद्ध करना](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Iframes के साथ SOP को बायपास करना - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ डेस्कटॉप एप्लिकेशन सुरक्षा
 
+- [VS Code एक्सटेंशन Drop-Share निष्पादन](desktop-application-security/vscode-extension-abuse.md)
+- [Visual Studio VSIX एक्सटेंशन का दुरुपयोग](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Visual Studio प्रोजेक्ट डिज़ाइन-समय MSBuild निष्पादन](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Electron डेस्कटॉप ऐप्स](desktop-application-security/electron-desktop-apps/README.md)
   - [Electron ऑटो-अपडेट विश्वास सीमाएँ](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Electron स्थानीय कोड इंजेक्शन और स्नैपशॉट से छेड़छाड़](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
