@@ -25,17 +25,17 @@ Der Listener wurde über den Event-Mechanismus von Node.js ausgelöst. Die urspr
 
 ![Node-events.js-Codepfad, der von der Electron-contextIsolation-RCE-Kette erreicht wird](<../../images/image (793).png>)
 
-In diesem Pfad ist `self` das `process`-Objekt von Node.js:
+In diesem Pfad ist `self` das process-Objekt von Node.js:
 
 ![Electron contextIsolation RCE über internen Electron-Code – Beispiel 1: Hier ist „self“ das process-Objekt von Node.js](<../../images/image (700).png>)
 
-Das historische `process`-Objekt bot einen Pfad zu `require`:
+Das historische process-Objekt bot einen Pfad zu `require`:
 
 ```
 process.mainModule.require
 ```
 
-Da der Listener-Dispatcher den Handler mit dem process-Objekt aufrief, konnte das Überschreiben von call dieses Objekt wiederherstellen und einen nativen Befehl ausführen:
+Da der Listener-Dispatcher den Handler mit dem process-Objekt aufrief, konnte das Überschreiben von `call` dieses Objekt wiederherstellen und einen nativen Befehl ausführen:
 
 ```html
 <script>
