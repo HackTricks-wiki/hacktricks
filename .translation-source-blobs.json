@@ -23,6 +23,7 @@
     "src/blockchain/smart-contract-security/mutation-testing-with-slither.md": "3878e43d95625f0503efb07a46003b5638fd7e3a",
     "src/crypto/symmetric/README.md": "c3de1b599343558dbb8b511e6f8ceb9e65e2469a",
     "src/desktop-application-security/electron-desktop-apps/README.md": "a42006c8807ccb09b9ac6d9f5f900ba2f127b3b0",
+    "src/generic-hacking/exfiltration.md": "03f27bc8064368e37368f24f9fe59c9fde7280ef",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/README.md": "0c9d721383d89b9e9b64e3d31f2911147c8cb13d",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md": "d5b1782d6d3e39f5a2f568f719f59aa7df867b51",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md": "5016b25197389ac6461edca2e4738697ce5755fd",
@@ -92,6 +93,7 @@
     "src/mobile-pentesting/ios-pentesting/ios-serialisation-and-encoding.md": "037eb011c560588437887fdeca1a621ad50f1a76",
     "src/network-services-pentesting/pentesting-631-internet-printing-protocol-ipp.md": "ff0e8ad801de04d0cdf0d152d677e0458cdfe059",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
+    "src/network-services-pentesting/pentesting-smb/README.md": "489cd600879dac4d92d5733d52c746c4ad3401a5",
     "src/network-services-pentesting/pentesting-voip/basic-voip-protocols/README.md": "bc84924d463faced0ed396b667e766e2330e3583",
     "src/network-services-pentesting/pentesting-web/h2-java-sql-database.md": "8976dd155d70efec126654efa0e7bbbbfabd4986",
     "src/pentesting-web/burp-mcp.md": "e293a9121c2d298dce2ba54e68519cca40d2b86e",
@@ -105,6 +107,7 @@
     "src/privacy/reproducible-privacy-testing.md": "7ab67dc6e97874564e8eae6cd35ca1371f550eee",
     "src/welcome/about-the-author.md": "7bbdee775cfdf1f8c550037a9ef00619c19cc365",
     "src/windows-hardening/active-directory-methodology/ldap-signing-and-channel-binding.md": "443786597973e9fec68b25d8d60f2e293cd4f059",
+    "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/advanced-html-staged-dll-sideloading.md": "ff8beaccb81fb1059529acad522abc0ed8113fd1",
     "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787"
   }
