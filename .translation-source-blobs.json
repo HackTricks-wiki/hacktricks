@@ -88,6 +88,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-credential-and-data-theft.md": "a58644d23ad11d1a1dbc3624197665f476fbecbe",
     "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "4c2f45ebf562f85d875a79af7b31cf4df488dfe8",
     "src/mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md": "46a59467b865f401828ddd6dcc13b80629bd0412",
+    "src/mobile-pentesting/android-app-pentesting/drozer-tutorial/exploiting-content-providers.md": "30306192fef1f57c4fc55fb579d154bf7e357af6",
     "src/mobile-pentesting/ios-pentesting/extracting-entitlements-from-compiled-application.md": "a565e3e0425e095c4e56cf5a4e86fe1f116a84bf",
     "src/mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md": "812a382434aac63867a909d910a4c5f773333e39",
     "src/mobile-pentesting/ios-pentesting/ios-basics.md": "5474bc781a14ef878693db03f04db7fa0f8e9a56",
@@ -108,6 +109,7 @@
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
+    "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "4669b26533ead121d3d823f83d01b2e31f05bcab",
     "src/privacy/anonymous-payment-techniques.md": "76e84e4e2d29040b5cb7f724286af6852f029f9d",
     "src/privacy/financial-obfuscation-tradecraft.md": "4ac638c4da9b27a94326158361d37795f4feb595",
     "src/privacy/privacy-preserving-communications-and-sharing.md": "23a195b33e39ba1da0cbd5e1da7333503e5c0f64",
@@ -118,6 +120,7 @@
     "src/windows-hardening/active-directory-methodology/ldap-signing-and-channel-binding.md": "443786597973e9fec68b25d8d60f2e293cd4f059",
     "src/windows-hardening/windows-local-privilege-escalation/access-tokens.md": "f3ea9284e85e60d2d1e132dc799009a674d56b29",
     "src/windows-hardening/windows-local-privilege-escalation/acls-dacls-sacls-aces.md": "8010775805c16f6a500fcc80566232d7676168e4",
+    "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/writable-sys-path-dll-hijacking-privesc.md": "648cedf6453d9cb6a478454f467a33bf23521ae4",
     "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787"
   }
 }
