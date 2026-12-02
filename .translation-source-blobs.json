@@ -22,6 +22,7 @@
     "src/binary-exploitation/php-request-oom-bailout-and-stale-state.md": "42928d0a128d3c77582a32ec83543ddcfaa11d29",
     "src/crypto/symmetric/README.md": "c3de1b599343558dbb8b511e6f8ceb9e65e2469a",
     "src/desktop-application-security/electron-desktop-apps/README.md": "a42006c8807ccb09b9ac6d9f5f900ba2f127b3b0",
+    "src/generic-hacking/exfiltration.md": "03f27bc8064368e37368f24f9fe59c9fde7280ef",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md": "5016b25197389ac6461edca2e4738697ce5755fd",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md": "86a5ecb25c7da75e314c3a7f200c58e5ce2d0628",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md": "ef73efa48828074ab88750e994c23b75ce8dff1c",
@@ -80,6 +81,7 @@
     "src/network-services-pentesting/47808-udp-bacnet.md": "4889520ae0a0aee53a64c1af107f4c64a32679a5",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
     "src/network-services-pentesting/pentesting-ntp.md": "bfc01fbc282478f4b9eef663a91ed65f5db607aa",
+    "src/network-services-pentesting/pentesting-smb/README.md": "489cd600879dac4d92d5733d52c746c4ad3401a5",
     "src/pentesting-web/burp-mcp.md": "e293a9121c2d298dce2ba54e68519cca40d2b86e",
     "src/pentesting-web/burp-suite.md": "53d78bbb2570f686fa9bdf0c2ee9d31c938c787d",
     "src/pentesting-web/reverse-tab-nabbing.md": "b0bec77d5bd49833111ac2590119f89a3c4a4849",
@@ -93,6 +95,7 @@
     "src/windows-hardening/active-directory-methodology/ad-certificates.md": "d71bbc14609b2b4e3e8d49f1a984bd598ad634eb",
     "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "0cb7284032b39f33c7ac9211543476c4559ff0ff",
     "src/windows-hardening/active-directory-methodology/ldap-signing-and-channel-binding.md": "443786597973e9fec68b25d8d60f2e293cd4f059",
+    "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
     "src/windows-hardening/windows-local-privilege-escalation/acls-dacls-sacls-aces.md": "8010775805c16f6a500fcc80566232d7676168e4",
     "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787"
   }
