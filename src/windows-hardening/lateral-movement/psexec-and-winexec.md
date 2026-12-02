@@ -68,7 +68,7 @@ PsExec64.exe -accepteula \\HOST -r WinSvc$ -s cmd.exe /c ipconfig
 ```
 
 OPSEC
-- Hizmet yükleme/kaldırma olayları bırakır (hizmet adı, `-r` kullanılmadığı sürece genellikle PSEXESVC olur) ve çalıştırma sırasında `C:\Windows\PSEXESVC.exe` dosyasını oluşturur.
+- Hizmet yükleme/kaldırma olayları bırakır (hizmet adı, -r kullanılmadığı sürece genellikle PSEXESVC olur) ve çalıştırma sırasında C:\Windows\PSEXESVC.exe dosyasını oluşturur.
 
 ### Impacket psexec.py (PsExec benzeri)
 

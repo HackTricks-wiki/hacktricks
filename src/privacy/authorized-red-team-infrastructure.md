@@ -58,14 +58,14 @@ Public IP'lerin ve domain'lerin gerçekten authorizing party tarafından kontrol
 ### Architecture
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 Bir VPS yalnızca hedef açısından pseudonymous'dur. Host; iletişim, faturalandırma, kimlik, kaynak IP, API, cihaz, konum ve kullanım kayıtlarına sahip olabilir; yalnızca müşteri tarafından görülebilen AWS CloudTrail geçmişi bile yönetim faaliyetlerini açığa çıkarabilir.<sup>[[4]](#references)</sup> Hosting için cryptocurrency ile ödeme yapmak bu kayıtları silmez.
 

@@ -29,8 +29,8 @@ Bu kamuya açık vakalar, ayrı privacy tekniklerinin gerçek operasyonlarda nas
 **Kamuya açık bulgu.** DOJ ve ortak bir CISA advisory'si, PRC state-sponsored Volt Typhoon'un, critical infrastructure'ı hedefleyen activity'nin PRC origin'ini gizlemek için öncelikle compromise edilmiş, kullanım ömrünün sonuna gelmiş Cisco ve NETGEAR SOHO router'larından oluşan KV Botnet'i kullandığını açıkladı. Victim'ların içinde actor, valid account'ları ve built-in administration tool'larını tercih etti; kurumlar bazı environment'larda access'in en az beş yıl sürdüğünü bildirdi.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Gizlilik etkisi.** ORB benzeri yol, erişim sonrasında origin'i gizlerken living-off-the-land yaklaşımı yeni binary'leri ve signature fırsatlarını azalttı. Network ve endpoint gizliliği birbirini güçlendirdi.
 

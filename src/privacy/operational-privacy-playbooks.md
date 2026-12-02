@@ -83,9 +83,9 @@ Amaç: issuer, accounting, tax ve sanctions yükümlülüklerini yerine getirirk
 1. Kimin neyi öğrenmemesi gerektiğini listeleyin: public audience, merchant, payment intermediary, employer/family account delegate, delivery service veya blockchain observer.
 2. Local rules'u, recipient/counterparty'yi, provider terms'ü, cash limit'lerini ve recordkeeping ihtiyaçlarını kontrol edin.
 3. Rail'i seçin:
-- payment-network record olmadan kabul edilen lawful local payment'lar için cash;
-- online credential separation için regulated virtual/merchant-specific card;
-- acquisition, ledger, wallet backend, network, counterparty ve later-spend link'lerini analiz ettikten sonra cryptocurrency.
+   - payment-network record olmadan kabul edilen lawful local payment'lar için cash;
+   - online credential separation için regulated virtual/merchant-specific card;
+   - acquisition, ledger, wallet backend, network, counterparty ve later-spend link'lerini analiz ettikten sonra cryptocurrency.
 4. Gerekli truthful detail'ları kullanın ve yalnızca optional loyalty/marketing information'ı vermeyin. Başka bir kişinin identity/address bilgisini kullanmayın veya bir transaction'ı threshold etrafında bölmeyin.
 5. Merchant browser/account context'ini ayırın ve ilgisiz social login, loyalty veya personal recovery channel'larından kaçının.
 6. Statement'larda, receipt'lerde, notification'larda, shipping'de ve public donor list'lerinde ne göründüğünü doğrulayın.

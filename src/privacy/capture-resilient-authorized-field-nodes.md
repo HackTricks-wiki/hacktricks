@@ -36,14 +36,14 @@ NIST'in IoT baseline'ı device identification, configuration, data protection, l
 ## Reference architecture
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 Gateway, hangi adlandırılmış operatörün hangi adlandırılmış cihaza ulaştığını bilmelidir. Saha düğümünün rendezvous için yalnızca bir cihaz kimlik bilgisine ihtiyacı vardır. Operatörün kaynak adresini veya kimlik doğrulama sırrını hiçbir zaman öğrenmez ve operatör de özel bir yönetim anahtarını cihaza kopyalamaz. Bu, tatbikat hesap verebilirliğini yok etmeden **saha depolamasından** kurtarılabilir kişisel bağlantıyı azaltır.
 

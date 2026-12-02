@@ -13,13 +13,13 @@ RegPwn technique, bu propagation chain'i `osk.exe` tarafından kullanılan bir d
 Örnek feature: **On-Screen Keyboard** (`osk`). İlgili konumlar şunlardır:
 
 - **System-wide feature list**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
 - **Per-user configuration (user-writable)**:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **Per-session HKLM config (created by `winlogon.exe`, user-writable)**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - **Secure desktop/default user hive (SYSTEM context)**:
-- `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
 Bir secure desktop transition sırasında propagation (basitleştirilmiş):
 
@@ -36,7 +36,7 @@ User-writable per-session key'i attacker tarafından seçilen bir destination'a 
 Temel fikir:
 
 - Victim write target (user-writable):
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - Attacker bu key'i başka herhangi bir key'e yönlendiren bir **registry link** ile değiştirir.
 - SYSTEM copy işlemini gerçekleştirir ve attacker tarafından seçilen key'e SYSTEM permissions ile yazar.
 
@@ -55,7 +55,7 @@ Oplock tetiklendiğinde saldırgan, oturum başına HKLM anahtarını bir regist
 1. Access token'dan mevcut **session ID** değerini alın.
 2. Gizli bir `osk.exe` örneği başlatın ve kısa süre bekleyin (oplock'un tetiklenmesini sağlayın).
 3. Saldırgan tarafından kontrol edilen değerleri şuraya yazın:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 4. `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml` üzerinde bir **oplock** ayarlayın.
 5. **Secure Desktop**'u (`LockWorkstation()`) tetikleyin; bu işlem SYSTEM yetkileriyle `atbroker.exe` / `osk.exe` başlatır.
 6. Oplock tetiklendiğinde `HKLM\...\Session<session id>\ATConfig\osk` anahtarını, rastgele bir hedefe işaret eden bir **registry link** ile değiştirin.

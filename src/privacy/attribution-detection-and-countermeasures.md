@@ -38,9 +38,9 @@ Saatleri senkronize edin, orijinal time zone'ları koruyun, NAT/proxy sınırlar
 Gözlemleri türü belirtilmiş node'lar ve edge'ler olarak temsil edin:
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 Yararlı düğümler arasında IP, prefix, ASN, domain, DNS account, certificate/key, JA3/JA4-like fingerprint, HTTP grammar, file/config hash, cloud tenant, API token, email, persona, payment instrument ve physical device bulunur. Her bağlantı `first_seen`, `last_seen`, sensor/source, confidence ve gözlemlenmiş mi yoksa çıkarımsal mı olduğunu içermelidir.
@@ -74,13 +74,13 @@ Mandiant, kısa ömürlü IP blocking işlemleri topology ve lifecycle'ı kapsam
 Registered domain ve sliding window temelinde aggregate edin. Uygulanabilir bir score şunları birleştirebilir:
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 Alan adlarını tek bir eşik yerine birden fazla bağımsız özellikle inceleyin. Bir CDN/anti-DDoS izin modeliyle karşılaştırın ve single flux ile double flux'ı ayırt etmek için authoritative name-server rotation'ı kontrol edin. DGA'lar için istemci başına NXDOMAIN burst'lerini, uzunluk/karakter dağılımını, host'lar arasındaki senkronize sorguları ve bunları oluşturan process'i ekleyin. MITRE'nin güncel guidance'ı da benzer şekilde yüksek frekanslı değişiklikleri, düşük TTL'i ve process/network correlation'ı vurgular.<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ SNI ve authority ilgisiz tenant'lara ait olduğunda, process onaylı bir client 
 Yüksek sinyalli davranış, blocked domain yerine bir sequence'dir:
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 Filonun tamamında aynı object path'leri, response hash'lerini, API identifier'larını ve takip eden destination'ları araştırın. Actor bunları düzenleyebileceği veya silebileceği için alınan içeriği koruyun. Gereksiz service API'lerini kısıtlayın ve onaylı application'ların enterprise proxy'leri kullanmasını zorunlu tutun; ancak developer tool'larını ve automation'ı hesaba katın. MITRE, gerçek prosedürlerde GitHub, forumlar, document'lar ve social/web service'leri listeler.<sup>[[4]](#references)</sup>
 

