@@ -221,6 +221,7 @@
     "src/pentesting-web/cache-deception/cache-poisoning-via-url-discrepancies.md": "28202e8bc8a41bfde0c806b3c36a2373de420e42",
     "src/pentesting-web/captcha-bypass.md": "e071a12f4790eb25ad70af86de86dd05997eaee4",
     "src/pentesting-web/dapps-DecentralizedApplications.md": "a90b40f85283129206885bfad3e725fb3dfa99a1",
+    "src/pentesting-web/deserialization/README.md": "208c04b9697de09084fb76f521b9e196b04f93af",
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
     "src/pentesting-web/deserialization/livewire-hydration-synthesizer-abuse.md": "784bd0333949515f6261f8e214f6ad15c7c91af5",
     "src/pentesting-web/grpc-web-pentest.md": "12e9cb7e830008df7658426c8a94bf761efe900a",
