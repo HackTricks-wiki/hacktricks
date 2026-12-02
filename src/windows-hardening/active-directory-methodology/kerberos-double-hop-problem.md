@@ -30,7 +30,7 @@ Njia nyingine ya kuepuka tatizo hili ambayo ni [**notably insecure**](https://do
 Inapendekezwa sana kwamba **CredSSP** izimwe kwenye production systems, networks nyeti, na mazingira yanayofanana kutokana na security concerns. Ili kubaini ikiwa **CredSSP** imewezeshwa, command ya `Get-WSManCredSSP` inaweza kuendeshwa. Command hii huruhusu **kukagua hali ya CredSSP** na inaweza hata kutekelezwa remotely, mradi **WinRM** imewezeshwa.
 ```bash
 Invoke-Command -ComputerName bizintel -Credential ta\redsuit -ScriptBlock {
-Get-WSManCredSSP
+    Get-WSManCredSSP
 }
 ```
 ### Remote Credential Guard (RCG)
@@ -40,7 +40,7 @@ Get-WSManCredSSP
 Microsoft ilivuruga RCG kwa multi-hop access kwenye Windows 11 22H2+ hadi **April 2024 cumulative updates** (KB5036896/KB5036899/KB5036894). Fanya patch client na intermediary server, vinginevyo second hop bado itashindikana.<sup>[[5]](#references)</sup> Ukaguzi wa haraka wa hotfix:
 ```powershell
 ("KB5036896","KB5036899","KB5036894") | ForEach-Object {
-Get-HotFix -Id $_ -ErrorAction SilentlyContinue
+    Get-HotFix -Id $_ -ErrorAction SilentlyContinue
 }
 ```
 Kwa builds hizo zikiwa zimesakinishwa, RDP hop inaweza kukidhi Kerberos challenges za downstream bila kufichua secrets zinazoweza kutumika tena kwenye server ya kwanza.
@@ -53,7 +53,7 @@ Ili kushughulikia tatizo la double hop, method inayohusisha `Invoke-Command` ili
 ```bash
 $cred = Get-Credential ta\redsuit
 Invoke-Command -ComputerName bizintel -Credential $cred -ScriptBlock {
-Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
+    Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
 }
 ```
 Vinginevyo, inapendekezwa kuanzisha PS-Session na server ya kwanza na kuendesha `Invoke-Command` kwa kutumia `$cred` ili kuweka tasks katika sehemu moja.

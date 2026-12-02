@@ -32,16 +32,16 @@ Baada ya injection, authenticate kwa kutumia akaunti yoyote ya domain lakini tum
 ## Mitigations
 
 - **Ufuatiliaji wa log**
-- **Event ID 7045** ya System (usakinishaji wa service/driver) kwa drivers zisizosainiwa kama `mimidrv.sys`.
-- **Sysmon**: Event ID 7 (upakiaji wa driver) kwa `mimidrv.sys`; Event ID 10 kwa access yenye mashaka kwa `lsass.exe` kutoka kwa processes zisizo za system.
-- **Event ID 4673/4611** ya Security kwa matumizi ya privilege nyeti au anomalies za usajili wa LSA authentication package; correlate na logons za 4624 zisizotarajiwa zinazotumia RC4 (etype 0x17) kutoka kwa DCs.
+  - **Event ID 7045** ya System (usakinishaji wa service/driver) kwa drivers zisizosainiwa kama `mimidrv.sys`.
+  - **Sysmon**: Event ID 7 (upakiaji wa driver) kwa `mimidrv.sys`; Event ID 10 kwa access yenye mashaka kwa `lsass.exe` kutoka kwa processes zisizo za system.
+  - **Event ID 4673/4611** ya Security kwa matumizi ya privilege nyeti au anomalies za usajili wa LSA authentication package; correlate na logons za 4624 zisizotarajiwa zinazotumia RC4 (etype 0x17) kutoka kwa DCs.
 - **Kufanya LSASS iwe hardened**
-- Weka **RunAsPPL** na **Credential Guard** zikiwa enabled pale zinapoungwa mkono. Zinatoa protections tofauti, na kwa pamoja huongeza gharama na telemetry ya majaribio ya kurekebisha au kutoa secrets za LSASS.<sup>[[4]](#references)</sup>
-- Disable **RC4** ya zamani inapowezekana; Kerberos tickets zinazotumia AES pekee huzuia RC4 hook path inayotumiwa na skeleton key.<sup>[[2]](#references)</sup>
+  - Weka **RunAsPPL** na **Credential Guard** zikiwa enabled pale zinapoungwa mkono. Zinatoa protections tofauti, na kwa pamoja huongeza gharama na telemetry ya majaribio ya kurekebisha au kutoa secrets za LSASS.<sup>[[4]](#references)</sup>
+  - Disable **RC4** ya zamani inapowezekana; Kerberos tickets zinazotumia AES pekee huzuia RC4 hook path inayotumiwa na skeleton key.<sup>[[2]](#references)</sup>
 - PowerShell hunts za haraka:
-- Detect usakinishaji wa unsigned kernel driver: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
-- Hunt kwa Mimikatz driver: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
-- Thibitisha kuwa PPL inatekelezwa baada ya reboot: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+  - Detect usakinishaji wa unsigned kernel driver: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
+  - Hunt kwa Mimikatz driver: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
+  - Thibitisha kuwa PPL inatekelezwa baada ya reboot: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
 
 Kwa mwongozo wa ziada wa credential-hardening, angalia [Windows credentials protections](../stealing-credentials/credentials-protections.md).
 

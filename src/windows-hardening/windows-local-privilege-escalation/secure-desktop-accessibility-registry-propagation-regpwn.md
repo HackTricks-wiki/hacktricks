@@ -13,13 +13,13 @@ Mbinu ya RegPwn hutumia vibaya mnyororo huo wa propagation kwa kutumia race wind
 Mfano wa feature: **On-Screen Keyboard** (`osk`). Maeneo husika ni:
 
 - **System-wide feature list**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
 - **Per-user configuration (user-writable)**:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **Per-session HKLM config (created by `winlogon.exe`, user-writable)**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - **Secure desktop/default user hive (SYSTEM context)**:
-- `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
 Propagation wakati wa mabadiliko ya secure desktop (kwa muhtasari):
 
@@ -36,7 +36,7 @@ Badilisha per-session key inayoweza kuandikwa na mtumiaji iwe **registry symboli
 Wazo kuu:
 
 - Victim write target (user-writable):
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - Attacker hubadilisha key hiyo kuwa **registry link** inayoelekeza kwenye key nyingine yoyote.
 - SYSTEM hutekeleza copy na kuandika kwenye key iliyochaguliwa na attacker kwa SYSTEM permissions.
 
@@ -55,7 +55,7 @@ Wakati oplock inapo-trigger, mshambuliaji hubadilisha key ya HKLM ya kila sessio
 1. Pata **session ID** ya sasa kutoka kwenye access token.
 2. Anzisha instance iliyofichwa ya `osk.exe` na usubiri kwa muda mfupi (ili kuhakikisha oplock itatokea).
 3. Andika values zinazodhibitiwa na mshambuliaji kwenye:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 4. Weka **oplock** kwenye `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`.
 5. Trigger **Secure Desktop** (`LockWorkstation()`), na kusababisha SYSTEM `atbroker.exe` / `osk.exe` kuanza.
 6. Oplock inapo-trigger, badilisha `HKLM\...\Session<session id>\ATConfig\osk` iwe **registry link** inayoelekeza kwenye target yoyote.
