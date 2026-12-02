@@ -355,9 +355,6 @@
 
 - [Verifikasiebewyse, UAC en EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Kontrolelys - plaaslike Windows-regte-eskalasie](windows-hardening/checklist-windows-privilege-escalation.md)
-- [VS Code-uitbreiding se Drop-Share-uitvoering](windows-hardening/vscode-extension-abuse.md)
-- [Misbruik van Visual Studio VSIX-uitbreidings](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Visual Studio-projek se MSBuild-uitvoering tydens ontwerptyd](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Plaaslike Windows-regte-eskalasie](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Misbruik van outomatiese opdateerders en IPC](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Diefstal van arbitrêre kern-RW-tokens](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [Oop herleiding](pentesting-web/open-redirect.md)
 - [ORM-inspuiting](pentesting-web/orm-injection.md)
 - [Parameterbesoedeling | JSON-inspuiting](pentesting-web/parameter-pollution.md)
-- [Telefoonnommerinspuitings](pentesting-web/phone-number-injections.md)
+- [Inspuiting van URI-parameter vir telefoonnommer en normalisering van OTP](pentesting-web/phone-number-injections.md)
 - [PostMessage-kwesbaarhede](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Blokkering van die hoofbladsy om postmessage te steel](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Omseiling van SOP met Iframes - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ Sekuriteit van rekenaartoepassings
 
+- [VS Code-uitbreiding se Drop-Share-uitvoering](desktop-application-security/vscode-extension-abuse.md)
+- [Misbruik van Visual Studio VSIX-uitbreidings](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Visual Studio-projek se MSBuild-uitvoering tydens ontwerptyd](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Electron-rekenaartoepassings](desktop-application-security/electron-desktop-apps/README.md)
   - [Electron-outomatiese-opdatering-vertrouensgrense](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Electron-plaaslike kode-inspuiting en peutering met momentopnames](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
