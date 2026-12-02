@@ -139,6 +139,7 @@
     "src/mobile-pentesting/android-app-pentesting/flutter.md": "edd38fd2436b2e5ddca156530bc5e568920a8de8",
     "src/mobile-pentesting/android-app-pentesting/frida-tutorial/README.md": "47dbfc2c08bb261d0995e53f67c63974eb48c9ac",
     "src/mobile-pentesting/android-app-pentesting/frida-tutorial/frida-tutorial-2.md": "a7621fd56fc2e86228857aed639a72aef09c5538",
+    "src/mobile-pentesting/android-app-pentesting/frida-tutorial/objection-tutorial.md": "bb46536d48668a608dbfa2695ad4aa102b97bf64",
     "src/mobile-pentesting/android-app-pentesting/frida-tutorial/owaspuncrackable-1.md": "f774d95ae38fc646f6f17949960fec4e618bec63",
     "src/mobile-pentesting/android-app-pentesting/inputmethodservice-ime-abuse.md": "ce923b8f056e74df26f5a9cad8a510958c340ce4",
     "src/mobile-pentesting/android-app-pentesting/insecure-in-app-update-rce.md": "1e08c032a43acf3307cf18f4ab469a8d1df3a13f",
