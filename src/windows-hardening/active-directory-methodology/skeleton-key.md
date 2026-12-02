@@ -32,16 +32,16 @@ mimikatz # misc::skeleton                               # inject master password
 ## Mitigations
 
 - **Παρακολούθηση logs**
-- System **Event ID 7045** (εγκατάσταση service/driver) για unsigned drivers όπως το `mimidrv.sys`.
-- **Sysmon**: Event ID 7 (φόρτωση driver) για το `mimidrv.sys`; Event ID 10 για ύποπτη πρόσβαση στο `lsass.exe` από non-system processes.
-- Security **Event ID 4673/4611** για χρήση ευαίσθητων privileges ή anomalies κατά την εγγραφή LSA authentication packages· συσχετίστε τα με μη αναμενόμενα 4624 logons που χρησιμοποιούν RC4 (etype 0x17) από DCs.
+  - System **Event ID 7045** (εγκατάσταση service/driver) για unsigned drivers όπως το `mimidrv.sys`.
+  - **Sysmon**: Event ID 7 (φόρτωση driver) για το `mimidrv.sys`; Event ID 10 για ύποπτη πρόσβαση στο `lsass.exe` από non-system processes.
+  - Security **Event ID 4673/4611** για χρήση ευαίσθητων privileges ή anomalies κατά την εγγραφή LSA authentication packages· συσχετίστε τα με μη αναμενόμενα 4624 logons που χρησιμοποιούν RC4 (etype 0x17) από DCs.
 - **Hardening του LSASS**
-- Διατηρήστε ενεργοποιημένα τα **RunAsPPL** και **Credential Guard** όπου υποστηρίζονται. Παρέχουν διαφορετικές protections και, σε συνδυασμό, αυξάνουν το κόστος και τα telemetry signals των προσπαθειών τροποποίησης ή εξαγωγής secrets από το LSASS.<sup>[[4]](#references)</sup>
-- Απενεργοποιήστε το legacy **RC4** όπου είναι δυνατό· τα Kerberos tickets που περιορίζονται σε AES αποτρέπουν το RC4 hook path που χρησιμοποιεί το skeleton key.<sup>[[2]](#references)</sup>
+  - Διατηρήστε ενεργοποιημένα τα **RunAsPPL** και **Credential Guard** όπου υποστηρίζονται. Παρέχουν διαφορετικές protections και, σε συνδυασμό, αυξάνουν το κόστος και τα telemetry signals των προσπαθειών τροποποίησης ή εξαγωγής secrets από το LSASS.<sup>[[4]](#references)</sup>
+  - Απενεργοποιήστε το legacy **RC4** όπου είναι δυνατό· τα Kerberos tickets που περιορίζονται σε AES αποτρέπουν το RC4 hook path που χρησιμοποιεί το skeleton key.<sup>[[2]](#references)</sup>
 - Γρήγορα PowerShell hunts:
-- Εντοπισμός unsigned kernel driver installs: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
-- Hunt για τον Mimikatz driver: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
-- Επαλήθευση ότι το PPL επιβάλλεται μετά το reboot: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+  - Εντοπισμός unsigned kernel driver installs: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
+  - Hunt για τον Mimikatz driver: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
+  - Επαλήθευση ότι το PPL επιβάλλεται μετά το reboot: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
 
 Για πρόσθετες οδηγίες σχετικά με το credential hardening, ελέγξτε το [Windows credentials protections](../stealing-credentials/credentials-protections.md).
 

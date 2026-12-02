@@ -29,14 +29,14 @@
 ## Προαπαιτούμενα
 
 - Το target υποστηρίζει SMB alternative ports:<sup>[[2]](#references)</sup>
-- **Windows 11 24H2** ή νεότερο
-- **Windows Server 2025** ή νεότερο
+  - **Windows 11 24H2** ή νεότερο
+  - **Windows Server 2025** ή νεότερο
 - Ο attacker μπορεί να εκτελέσει έναν local ή remote SMB server σε επιλεγμένο high port
 - Ο attacker μπορεί να εξαναγκάσει μια privileged service να προσπελάσει ένα UNC path
 - Η privileged authentication πρέπει να είναι **NTLM local authentication**
 - Το target πρέπει να είναι relayable:<sup>[[1]](#references)</sup>
-- Η Synacktiv ανέφερε ότι λειτουργούσε by default σε **Windows Server 2025**
-- Το chain τους **δεν** λειτουργούσε σε **Windows 11 24H2**, επειδή το outbound SMB signing επιβάλλεται εκεί by default
+  - Η Synacktiv ανέφερε ότι λειτουργούσε by default σε **Windows Server 2025**
+  - Το chain τους **δεν** λειτουργούσε σε **Windows 11 24H2**, επειδή το outbound SMB signing επιβάλλεται εκεί by default
 
 ## Userland και internals
 

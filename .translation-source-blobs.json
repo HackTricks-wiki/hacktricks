@@ -262,9 +262,16 @@
     "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "0cb7284032b39f33c7ac9211543476c4559ff0ff",
     "src/windows-hardening/active-directory-methodology/golden-ticket.md": "2ea5b9b5386bff487f3ba6617e91da0bc438c30d",
     "src/windows-hardening/active-directory-methodology/kerberos-double-hop-problem.md": "c890a779aa1a8d7ade0fbb42afb5e713d2eac7f2",
+    "src/windows-hardening/active-directory-methodology/laps.md": "c5d8d1d3143088e39d45b2dbb25a9c4d7a2e561a",
     "src/windows-hardening/active-directory-methodology/privileged-groups-and-token-privileges.md": "c3c0e7c54dd6b707f944e77c05f54fb6c5d26af3",
+    "src/windows-hardening/active-directory-methodology/skeleton-key.md": "9b849fac23b12b2c1961d203384f6a8a12d6c3ae",
+    "src/windows-hardening/basic-cmd-for-pentesters.md": "4729e7d3682c7716ebc1fcfc843566f21674cb3e",
     "src/windows-hardening/cobalt-strike.md": "3e49ac03d43589aacedbfedf26e366f7c3e5637e",
     "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
-    "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787"
+    "src/windows-hardening/windows-local-privilege-escalation/appenddata-addsubdirectory-permission-over-service-registry.md": "15344683445af23d6aab240a23b764f2c056a1bc",
+    "src/windows-hardening/windows-local-privilege-escalation/create-msi-with-wix.md": "f3eea43e46534944ac460a566339fb99d5cd0307",
+    "src/windows-hardening/windows-local-privilege-escalation/from-high-integrity-to-system-with-name-pipes.md": "572e7b6c9a4d3247e2e989dfb3656e97f2e0fc2b",
+    "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787",
+    "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24"
   }
 }
