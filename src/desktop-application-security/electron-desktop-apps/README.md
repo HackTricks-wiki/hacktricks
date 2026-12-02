@@ -500,6 +500,8 @@ Related reading on postMessage trust issues:
 
 ## VS Code / github.dev: synthetic webview shortcuts + declarative extension command bridges
 
+For VS Code extension installation and `activate()` execution rather than a webview trust-boundary escape, see [VS Code extension drop-share execution](../vscode-extension-abuse.md).
+
 A different VS Code webview escape class appeared in June 2026: **untrusted JavaScript inside a notebook/preview webview could synthesize privileged global shortcuts** because the webview preload forwarded `keydown` data to the host workbench and the host handled it as real user input.<sup>[[14]](#references)</sup>
 
 This is part of a broader history of IDE trust-boundary attacks in which project-controlled content reaches privileged editor features.<sup>[[19]](#references)</sup>
