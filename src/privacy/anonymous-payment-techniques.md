@@ -1,690 +1,690 @@
-# Anonymous Payment Technique Catalog
+# <span class="translation-source-anchor" id="anonymous-payment-technique-catalog"></span>익명 결제 기법 카탈로그
 
 {{#include ../banners/hacktricks-training.md}}
 
-This catalog covers payment **families** from ordinary cash through blind-signature e-cash and public-chain obfuscation. “Anonymous” always means anonymous from a named observer. A merchant, issuer, mint, exchange, blockchain analyst, network provider, employer and physical observer see different facts.
+이 카탈로그에서는 일반 현금부터 블라인드 서명 전자현금과 공개 체인 난독화까지 결제 **계열**을 다룹니다. “익명”은 언제나 특정 관찰자에게 익명이라는 뜻입니다. 가맹점, 발행사, 민트, 거래소, 블록체인 분석가, 네트워크 제공자, 고용주, 물리적 관찰자는 서로 다른 사실을 봅니다.
 
-The procedures below are for lawful funds, truthful accounts and authorized procurement. Techniques whose purpose in the cited cases was laundering, sanctions evasion or identity fraud are explained and detected, but their procedure is a synthetic forensic exercise—not instructions for performing the crime.
+아래 절차는 합법적인 자금, 사실에 부합하는 계정 정보, 승인된 조달을 위한 것입니다. 인용된 사례에서 자금 세탁, 제재 회피 또는 신원 사기가 목적이었던 기법은 설명하고 탐지하지만, 그 절차는 범죄 실행 지침이 아니라 합성 포렌식 연습입니다.
 
-## Coverage matrix
+## <span class="translation-source-anchor" id="coverage-matrix"></span>적용 범위 매트릭스
 
-| Family | Main privacy property | Main observer/trust | Treatment |
+| 계열 | 주요 개인정보 보호 특성 | 주요 관찰자/신뢰 주체 | 취급 방식 |
 |---|---|---|---|
-| Cash and cash equivalents | no remote payment-network record | recipient and physical environment | lawful workflow |
-| Prepaid/gift/voucher value | separates redemption from primary card | seller, issuer and redemption service | lawful workflow, jurisdiction varies |
-| Virtual/tokenized card | hides reusable PAN or separates merchants | issuer/network/wallet still identifies payer | lawful workflow |
-| Payment app/intermediary | merchant may see alias/intermediary | app collects identity/device/transaction | comparison baseline |
-| Bitcoin hygiene/Silent Payments | pseudonyms and recipient unlinkability | public graph and wallet/network boundary | deployable |
-| PayJoin/CoinJoin | weakens common ownership/linkage heuristics | participants/coordinator/network/public graph | deployable where supported; legal review |
-| Lightning/BOLT 12 | off-chain routing and receiver-path reduction | endpoints, hops, services and channel graph | deployable where supported |
-| Monero/Zcash/MWEB | protocol-level on-chain confidentiality | acquisition, endpoint, network and boundary remain | deployable where lawful/supported |
-| Ethereum ZK application | hides a specified statement/action link | public inputs, RPC, relayer and app | application-specific |
-| Cashu/Fedimint/Taler | blind-signature payer privacy | mint/federation/exchange custody and boundaries | emerging/deployment-specific |
-| Stablecoins | convenient digital settlement | transparent chain plus issuer freeze/control | not anonymous baseline |
-| Swaps/bridges/DEX | moves value across asset/chain | both graphs, contracts and providers | forensic mechanics; ordinary lawful swaps only |
-| Mixers/peel/structuring | increases graph ambiguity/work | entry/exit graph and service records | synthetic detection exercise only |
-| Nominees/mules/OTC/fronts | inserts human/business intermediaries | facilitators, banks, communications | criminal-abuse analysis only |
-| Reusable/stealth payment addresses | fresh recipient address per payment | public announcement/notification and wallet boundaries | deployable where supported |
-| Confidential sidechain/state channel | hides amount/asset or intermediate updates | peers, bridge/federation and lifecycle settlement | protocol-specific |
-| Carrier/open-banking/platform billing | hides primary card from merchant | carrier, bank/PISP or platform identifies customer | ordinary identified payment |
-| Mutual credit/net settlement | fewer external settlement records | private ledger operator has full mapping | identified participants only |
+| 현금 및 현금 등가물 | 원격 결제 네트워크 기록 없음 | 수취인 및 물리적 환경 | 합법적 워크플로 |
+| 선불/기프트/바우처 가치 | 상환을 기본 카드와 분리 | 판매자, 발행사, 상환 서비스 | 합법적 워크플로, 관할권에 따라 다름 |
+| 가상/토큰화 카드 | 재사용 가능한 PAN을 숨기거나 가맹점 간 분리 | 발행사/네트워크/지갑은 여전히 결제자를 식별함 | 합법적 워크플로 |
+| 결제 앱/중개자 | 가맹점에는 별칭/중개자가 보일 수 있음 | 앱은 신원/기기/거래 정보를 수집함 | 비교 기준 |
+| Bitcoin 위생 관리/Silent Payments | 가명 및 수취인 연결 불가능성 | 공개 그래프 및 지갑/네트워크 경계 | 배포 가능 |
+| PayJoin/CoinJoin | 공동 소유/연결성 휴리스틱을 약화 | 참여자/코디네이터/네트워크/공개 그래프 | 지원되는 경우 배포 가능, 법률 검토 필요 |
+| Lightning/BOLT 12 | 오프체인 라우팅 및 수신자 경로 축소 | 엔드포인트, 홉, 서비스, 채널 그래프 | 지원되는 경우 배포 가능 |
+| Monero/Zcash/MWEB | 프로토콜 수준의 온체인 기밀성 | 자금 획득, 엔드포인트, 네트워크, 경계는 여전히 노출됨 | 합법적이고 지원되는 경우 배포 가능 |
+| Ethereum ZK 애플리케이션 | 지정된 진술/행위 연결을 숨김 | 공개 입력, RPC, 릴레이어, 앱 | 애플리케이션별 |
+| Cashu/Fedimint/Taler | 블라인드 서명을 통한 결제자 개인정보 보호 | 민트/연합/거래소의 보관 및 경계 | 초기 단계/배포별 |
+| 스테이블코인 | 편리한 디지털 결제 | 투명한 체인과 발행사의 동결/통제 권한 | 익명성의 기준선은 아님 |
+| 스왑/브리지/DEX | 자산/체인 간 가치 이동 | 두 그래프, 컨트랙트, 제공자 | 포렌식 메커니즘, 일반적인 합법적 스왑만 |
+| 믹서/필링/분할 거래 | 그래프 모호성/분석 부담 증가 | 입금/출금 그래프 및 서비스 기록 | 합성 탐지 연습만 |
+| 명의 대여자/자금 운반책/OTC/위장 업체 | 사람/사업체 중개자를 개입시킴 | 조력자, 은행, 통신 | 범죄 악용 분석만 |
+| 재사용/스텔스 결제 주소 | 결제마다 새로운 수취인 주소 사용 | 공개 공지/알림 및 지갑 경계 | 지원되는 경우 배포 가능 |
+| 기밀 사이드체인/상태 채널 | 금액/자산 또는 중간 업데이트를 숨김 | 피어, 브리지/연합, 수명 주기 정산 | 프로토콜별 |
+| 통신사/오픈 뱅킹/플랫폼 청구 | 가맹점으로부터 기본 카드 정보를 숨김 | 통신사, 은행/PISP 또는 플랫폼은 고객을 식별함 | 일반적인 신원 확인 결제 |
+| 상호 신용/순액 결제 | 외부 결제 기록 감소 | 비공개 원장 운영자는 전체 매핑 정보를 보유함 | 신원이 확인된 참여자만 |
 
-## Cash
+## <span class="translation-source-anchor" id="cash"></span>현금
 
-**Mechanics:** physical bearer value changes hands without an online issuer authorization or public ledger.
+**작동 방식:** 온라인 발행사 승인이나 공개 원장 없이 물리적 무기명 가치가 전달됩니다.
 
-**Pros:** merchant need not learn bank/card identity; no remote transaction graph; broadly understandable and final.
+**장점:** 가맹점은 은행/카드 신원을 알 필요가 없습니다. 원격 거래 그래프가 없으며, 널리 이해되고 결제가 완료됩니다.
 
-**Cons:** face-to-face only; theft/loss; change/receipt/serial or reporting controls; withdrawal, cameras, witnesses and location still link the payer.
+**단점:** 대면 거래만 가능합니다. 도난/분실 위험이 있습니다. 거스름돈/영수증/일련번호 또는 신고 관련 통제가 있을 수 있습니다. 인출, 카메라, 목격자, 위치 정보로 여전히 결제자를 연결할 수 있습니다.
 
-**Procedure:** (1) confirm cash is legal/accepted and any amount/reporting rule; (2) withdraw or receive it lawfully and keep private accounting records; (3) pay an ordinary merchant without unnecessary loyalty/account identifiers; (4) request only the receipt required; (5) avoid shipping/account data if the purchase does not need it; (6) record legitimate business purpose internally.
+**절차:** (1) 현금 사용이 합법적이고 허용되는지, 금액/신고 규정이 있는지 확인합니다. (2) 합법적으로 현금을 인출하거나 수령하고 비공개 회계 기록을 보관합니다. (3) 불필요한 로열티/계정 식별 정보를 제공하지 않고 일반 가맹점에 결제합니다. (4) 필요한 영수증만 요청합니다. (5) 구매에 필요하지 않다면 배송/계정 정보를 제공하지 않습니다. (6) 정당한 사업 목적을 내부적으로 기록합니다.
 
-**Detection:** reconcile till/receipt/inventory, cameras and access logs under applicable policy; investigate unusual cash refunding or repeated just-below-control amounts without treating ordinary cash use as suspicious by itself.
+**탐지:** 적용 정책에 따라 금전등록기/영수증/재고, 카메라, 출입 기록을 대조합니다. 일반적인 현금 사용 자체를 의심 대상으로 취급하지 않으면서, 이례적인 현금 환불이나 통제 기준에 조금 못 미치는 금액을 반복적으로 사용하는 행위를 조사합니다.
 
-## Money order, postal order, cashier instrument and cash on delivery
+## <span class="translation-source-anchor" id="money-order-postal-order-cashier-instrument-and-cash-on-delivery"></span>머니오더, 우편환, 자기앞수표 및 착불
 
-**Mechanics:** a regulated issuer converts cash/account funds into a numbered instrument payable to a named recipient; COD defers collection to delivery.
+**작동 방식:** 규제 대상 발행사가 현금/계정 자금을 수취인이 지정된 번호 있는 지급 증서로 전환하며, 착불은 배송 시점까지 수금을 미룹니다.
 
-**Pros:** recipient may not receive the payer's primary bank/card number; usable where cash cannot travel remotely; clear receipt.
+**장점:** 수취인이 결제자의 기본 은행/카드 번호를 받지 않을 수 있습니다. 현금을 원격으로 보낼 수 없는 경우 사용할 수 있습니다. 명확한 영수증이 남습니다.
 
-**Cons:** issuer/retailer retains purchase/identity data as required; serial tracking; recipient/delivery address; loss/fraud and regional restrictions; not generally anonymous.
+**단점:** 발행사/소매업체는 규정에 따라 구매/신원 정보를 보관합니다. 일련번호를 추적할 수 있습니다. 수취인/배송 주소가 남습니다. 분실/사기 및 지역 제한이 있습니다. 일반적으로 익명성이 보장되지 않습니다.
 
-**Procedure:** (1) check issuer rules, limits, identification and recipient acceptance; (2) buy with truthful information and lawful funds; (3) complete payee/amount immediately; (4) preserve serial/receipt; (5) use tracked delivery appropriate to value; (6) reconcile redemption/refund.
+**절차:** (1) 발행사 규정, 한도, 신분 확인 요건, 수취인의 수락 여부를 확인합니다. (2) 사실에 부합하는 정보와 합법적인 자금으로 구매합니다. (3) 수취인/금액을 즉시 기입합니다. (4) 일련번호/영수증을 보관합니다. (5) 금액에 적절한 추적 배송을 이용합니다. (6) 상환/환불을 대조합니다.
 
-**Detection:** issuer purchase/redemption record, instrument serial, retailer/camera, shipping and recipient account; flag alteration, duplicate serials and rapid geographically inconsistent redemption.
+**탐지:** 발행사의 구매/상환 기록, 지급 증서 일련번호, 소매업체/카메라, 배송, 수취인 계정이 단서가 됩니다. 변조, 중복 일련번호, 지리적으로 일관되지 않은 빠른 상환을 표시합니다.
 
-## Open-loop prepaid card
+## <span class="translation-source-anchor" id="open-loop-prepaid-card"></span>오픈 루프 선불카드
 
-**Mechanics:** a network-branded stored-value credential authorizes against a prepaid balance rather than a primary credit account.
+**작동 방식:** 네트워크 브랜드가 표시된 저장 가치 결제 수단이 기본 신용 계정이 아니라 선불 잔액을 기준으로 승인됩니다.
 
-**Pros:** limits merchant exposure and loss; separates merchant from main PAN; usable online where accepted.
+**장점:** 가맹점에 노출되는 정보와 손실을 제한합니다. 기본 PAN과 가맹점을 분리합니다. 허용되는 곳에서는 온라인으로 사용할 수 있습니다.
 
-**Cons:** purchase/activation/reload/registration and device records; KYC and limits vary; billing-address failures; cash-out/refund restrictions; “no name” does not mean no issuer record.
+**단점:** 구매/활성화/충전/등록 및 기기 기록이 남습니다. KYC와 한도는 제각각입니다. 청구 주소가 거부될 수 있습니다. 현금 인출/환불이 제한됩니다. “이름 없음”이 발행사 기록도 없다는 뜻은 아닙니다.
 
-**Procedure:** (1) verify current issuer identity, fees, KYC, geography and online/recurring support; (2) acquire through an authorized seller with lawful funds; (3) register truthful required data; (4) use for one compartment/purpose; (5) do not structure loads or fabricate residency; (6) retain purchase/expense evidence and close/dispose per issuer terms.
+**절차:** (1) 현재 발행사의 신원, 수수료, KYC, 사용 가능 지역, 온라인/정기 결제 지원 여부를 확인합니다. (2) 합법적인 자금으로 승인된 판매처를 통해 취득합니다. (3) 요구되는 정보를 사실대로 등록합니다. (4) 하나의 구분된 맥락/용도로 사용합니다. (5) 충전 한도를 회피하기 위해 거래를 분할하거나 거주지를 허위로 꾸미지 않습니다. (6) 구매/비용 증빙을 보관하고 발행사 약관에 따라 종료/폐기합니다.
 
-**Detection:** join seller/activation, funding, device/IP, merchant authorization, balance checks and redemption/refund. Patterns matter more than the prepaid label.
+**탐지:** 판매처/활성화, 자금 조달, 기기/IP, 가맹점 승인, 잔액 확인, 상환/환불을 연계합니다. 선불이라는 표기보다 사용 패턴이 더 중요합니다.
 
-## Closed-loop gift card, voucher and transferable service credit
+## <span class="translation-source-anchor" id="closed-loop-gift-card-voucher-and-transferable-service-credit"></span>폐쇄 루프 기프트카드, 바우처 및 양도 가능한 서비스 크레딧
 
-**Mechanics:** numbered value is redeemable only with one merchant/service or ecosystem. Airtime/game/store credits are variants.
+**작동 방식:** 번호가 부여된 가치가 단일 가맹점/서비스 또는 생태계에서만 상환됩니다. 통신 시간/게임/매장 크레딧은 변형된 형태입니다.
 
-**Pros:** recipient merchant may see only code/balance; limited blast radius; easy gifting and budget separation.
+**장점:** 수취인 가맹점에는 코드/잔액만 보일 수 있습니다. 영향 범위가 제한됩니다. 선물하거나 예산을 분리하기 쉽습니다.
 
-**Cons:** seller and service log purchase/activation/redemption; account/device/delivery still link; scams, resale discounts and expiry/region limits; weak refund rights.
+**단점:** 판매자와 서비스는 구매/활성화/상환을 기록합니다. 계정/기기/배송 정보로 여전히 연결될 수 있습니다. 사기, 재판매 할인, 만료/지역 제한이 있습니다. 환불 권리가 약합니다.
 
-**Procedure:** (1) buy only from authorized channels; (2) record code value without exposing the secret; (3) avoid attaching an identifying loyalty account if unnecessary; (4) redeem through a separate legitimate merchant account/context; (5) keep receipt until accepted; (6) never buy codes for an unsolicited “tax/support/ransom” demand.
+**절차:** (1) 승인된 경로를 통해서만 구매합니다. (2) 비밀 정보가 노출되지 않도록 하면서 코드와 가치를 기록합니다. (3) 불필요하다면 식별 가능한 로열티 계정을 연결하지 않습니다. (4) 별도의 정당한 가맹점 계정/맥락에서 상환합니다. (5) 사용이 승인될 때까지 영수증을 보관합니다. (6) 원치 않는 “세금/지원/몸값” 요구에 따라 코드를 구매하지 않습니다.
 
-**Detection:** code issuance/redemption time, device/account convergence, bulk/threshold-pattern purchase, one device checking many balances, and distant rapid redemption.
+**탐지:** 코드 발급/상환 시각, 기기/계정의 연결, 대량 구매/한도 기준 패턴, 한 기기에서 여러 잔액을 확인하는 행위, 원거리에서의 빠른 상환을 살핍니다.
 
-## Cryptocurrency-funded card or gift-code broker
+## <span class="translation-source-anchor" id="cryptocurrency-funded-card-or-gift-code-broker"></span>암호화폐로 자금을 조달하는 카드 또는 기프트 코드 중개업체
 
-**Mechanics:** an intermediary accepts cryptocurrency and issues a card, voucher or merchant code. This is a cross-rail conversion: the merchant sees ordinary card/gift value, while the broker links the on-chain deposit to issuance and delivery.
+**작동 방식:** 중개업체가 암호화폐를 받고 카드, 바우처 또는 가맹점 코드를 발급합니다. 이는 결제 수단 간 전환입니다. 가맹점은 일반 카드/기프트 가치를 보지만, 중개업체는 온체인 입금과 발급 및 배송 정보를 연결합니다.
 
-**Pros:** merchant does not receive the funding wallet; useful for legitimate merchants that do not accept crypto; bounded stored value.
+**장점:** 가맹점에 자금 조달 지갑이 노출되지 않습니다. 암호화폐를 받지 않는 합법적인 가맹점에서 유용합니다. 저장 가치를 제한할 수 있습니다.
 
-**Cons:** not anonymous from broker/issuer; KYC, sanctions, exchange and card-program rules; public deposit graph; account/device/email and code redemption reconnect both sides; scam/insolvency risk.
+**단점:** 중개업체/발행사를 상대로 익명성이 보장되지 않습니다. KYC, 제재, 거래소 및 카드 프로그램 규정이 적용됩니다. 공개 입금 그래프가 남습니다. 계정/기기/이메일 및 코드 상환으로 양쪽을 다시 연결할 수 있습니다. 사기/파산 위험이 있습니다.
 
-**Procedure:** (1) verify the legal entity, card issuer, supported jurisdiction, KYC, fees and refund policy; (2) use only lawful documented funds; (3) test the smallest denomination; (4) verify network/merchant restrictions before purchase; (5) preserve both blockchain transaction and broker receipt for accounting; (6) never use a broker promising identity fraud, sanctions bypass or “untraceable” cash-out.
+**절차:** (1) 법인, 카드 발행사, 지원 관할권, KYC, 수수료, 환불 정책을 확인합니다. (2) 문서로 증빙할 수 있는 합법적인 자금만 사용합니다. (3) 가장 낮은 액면가로 시험합니다. (4) 구매 전에 네트워크/가맹점 제한을 확인합니다. (5) 회계 처리를 위해 블록체인 거래 내역과 중개업체 영수증을 모두 보관합니다. (6) 신원 사기, 제재 우회 또는 “추적 불가능한” 현금화를 약속하는 중개업체를 이용하지 않습니다.
 
-**Detection:** correlate broker deposit addresses, unique amount/time, account/device and issued-card authorization or gift-code redemption; issuer and broker records bridge the public chain to the merchant.
+**탐지:** 중개업체 입금 주소, 고유한 금액/시각, 계정/기기와 발급된 카드 승인 또는 기프트 코드 상환을 상호 연관시킵니다. 발행사 및 중개업체 기록을 통해 공개 체인과 가맹점을 연결할 수 있습니다.
 
-## Virtual or merchant-locked card
+## <span class="translation-source-anchor" id="virtual-or-merchant-locked-card"></span>가상 카드 또는 가맹점 잠금 카드
 
-**Mechanics:** the issuer maps a generated PAN/token to the real account, often restricting merchant, amount or expiration.
+**작동 방식:** 발행사는 생성된 PAN을 실제 계정에 매핑하며, 흔히 가맹점, 금액 또는 만료일을 제한합니다.
 
-**Pros:** prevents reusable PAN disclosure; merchant compartmentation; spend limits and easy revocation; mature fraud control.
+**장점:** 재사용 가능한 PAN의 공개를 방지합니다. 가맹점별로 정보를 분리합니다. 지출 한도를 설정하고 쉽게 폐기할 수 있습니다. 성숙한 사기 방지 기능이 있습니다.
 
-**Cons:** issuer still knows payer, funding, merchant, device/IP and time; merchant sees account/delivery; some refunds/recurring charges fail; not anonymous.
+**단점:** 발행사는 여전히 결제자, 자금 조달, 가맹점, 기기/IP, 시각을 알고 있습니다. 가맹점은 계정/배송 정보를 확인할 수 있습니다. 일부 환불/정기 결제는 실패할 수 있습니다. 익명성이 보장되지 않습니다.
 
-**Procedure:** (1) use the regulated issuer's official feature; (2) create a card for one merchant/engagement; (3) set the smallest useful limit and expiry; (4) use accurate billing where required; (5) verify statement descriptor/refund behavior; (6) freeze/delete after final settlement while retaining audit evidence.
+**절차:** (1) 규제 대상 발행사의 공식 기능을 사용합니다. (2) 한 가맹점/거래를 위한 카드를 생성합니다. (3) 필요한 최소한의 한도와 만료일을 설정합니다. (4) 요구되는 경우 정확한 청구 정보를 사용합니다. (5) 명세서 표시명/환불 동작을 확인합니다. (6) 최종 정산 후 감사 증거를 보관하고 동결/삭제합니다.
 
-**Detection:** issuer token-to-account mapping, merchant authorization, device and delivery. Defenders use merchant-specific reuse, velocity and account takeover signals.
+**탐지:** 발행사의 토큰-계정 매핑, 가맹점 승인, 기기 및 배송 정보가 단서가 됩니다. 방어자는 가맹점별 재사용, 거래 빈도, 계정 탈취 신호를 활용합니다.
 
-## Mobile-wallet network token
+## <span class="translation-source-anchor" id="mobile-wallet-network-token"></span>모바일 지갑 네트워크 토큰
 
-**Mechanics:** EMV payment tokenization substitutes a constrained credential for the PAN, often bound to a device, merchant or payment scenario.<sup>[[1]](#references)</sup>
+**작동 방식:** EMV 결제 토큰화는 PAN을 제한된 결제 자격 증명으로 대체하며, 흔히 기기, 가맹점 또는 결제 시나리오에 결속합니다.<sup>[[1]](#references)</sup>
 
-**Pros:** merchant does not receive the reusable PAN; device cryptography/dynamic data reduce cloning; revocable without replacing card.
+**장점:** 가맹점은 재사용 가능한 PAN을 받지 않습니다. 기기 암호화/동적 데이터로 복제를 줄입니다. 카드를 교체하지 않고도 폐기할 수 있습니다.
 
-**Cons:** issuer, token service, wallet platform and network retain mappings/transactions; device/platform account and location may identify payer.
+**단점:** 발행사, 토큰 서비스, 지갑 플랫폼, 네트워크는 매핑/거래 기록을 보관합니다. 기기/플랫폼 계정과 위치 정보로 결제자를 식별할 수 있습니다.
 
-**Procedure:** (1) enroll a legitimate card in the official wallet; (2) protect platform account/device with strong authentication; (3) verify device token/last digits at purchase; (4) disable unnecessary location/analytics where supported; (5) remove lost devices/token immediately; (6) review issuer and wallet records.
+**절차:** (1) 공식 지갑에 합법적인 카드를 등록합니다. (2) 강력한 인증으로 플랫폼 계정/기기를 보호합니다. (3) 구매 시 기기 토큰/마지막 몇 자리를 확인합니다. (4) 지원되는 경우 불필요한 위치/분석 기능을 비활성화합니다. (5) 분실한 기기/토큰은 즉시 제거합니다. (6) 발행사 및 지갑 기록을 확인합니다.
 
-**Detection:** token requestor/device cryptogram and issuer mapping, wallet/account telemetry, merchant terminal and physical evidence.
+**탐지:** 토큰 요청자/기기 암호문 및 발행사 매핑, 지갑/계정 텔레메트리, 가맹점 단말기, 물리적 증거가 단서가 됩니다.
 
-## Payment app, marketplace wallet and centralized intermediary
+## <span class="translation-source-anchor" id="payment-app-marketplace-wallet-and-centralized-intermediary"></span>결제 앱, 마켓플레이스 지갑 및 중앙집중형 중개자
 
-**Mechanics:** the service maintains accounts and transfers internally or over bank/card rails; the merchant may see an alias while the service sees both parties.
+**작동 방식:** 서비스는 계정을 유지하고 내부적으로 또는 은행/카드 결제 레일을 통해 자금을 이체합니다. 가맹점에는 별칭이 보일 수 있지만 서비스는 양쪽을 모두 파악합니다.
 
-**Pros:** convenience, dispute/refund mechanisms, recipient does not necessarily see bank/card details.
+**장점:** 편리합니다. 분쟁/환불 절차가 있습니다. 수취인에게 은행/카드 정보가 반드시 노출되는 것은 아닙니다.
 
-**Cons:** centralized identity/social/transaction/device graph; freezes and legal process; counterparties can expose profile; data use may exceed payment necessity.<sup>[[2]](#references)</sup>
+**단점:** 신원/소셜/거래/기기의 중앙집중형 그래프가 형성됩니다. 동결 및 법적 절차가 가능합니다. 거래 상대방이 프로필을 노출할 수 있습니다. 데이터 사용이 결제에 필요한 범위를 넘어설 수 있습니다.<sup>[[2]](#references)</sup>
 
-**Procedure:** (1) read identity, privacy, retention and buyer-protection terms; (2) minimize optional profile/contact synchronization; (3) use a separate truthful account only when terms allow; (4) enable MFA/alerts; (5) verify recipient and privacy of memo/profile; (6) export records and close unused links.
+**절차:** (1) 신원, 개인정보 보호, 보존, 구매자 보호 약관을 읽습니다. (2) 선택적인 프로필/연락처 동기화를 최소화합니다. (3) 약관이 허용하는 경우에만 별도의 사실에 부합하는 계정을 사용합니다. (4) MFA/알림을 활성화합니다. (5) 수취인과 메모/프로필의 공개 범위를 확인합니다. (6) 기록을 내보내고 사용하지 않는 연결을 종료합니다.
 
-**Detection:** provider account, device/IP, contact graph, funding/withdrawal, memo and merchant records. An alias is pseudonymity from a counterparty, not anonymity from the platform.
+**탐지:** 서비스 제공자 계정, 기기/IP, 연락처 그래프, 자금 조달/인출, 메모, 가맹점 기록이 단서가 됩니다. 별칭은 거래 상대방으로부터의 가명성이지, 플랫폼으로부터의 익명성이 아닙니다.
 
-## Bank transfer, ACH, wire and instant-account payment
+## <span class="translation-source-anchor" id="bank-transfer-ach-wire-and-instant-account-payment"></span>은행 송금, ACH, 전신 송금 및 즉시 계좌 결제
 
-**Mechanics:** regulated institutions move value between identified accounts and exchange required payment data.
+**작동 방식:** 규제 대상 금융기관이 식별된 계좌 간에 자금을 이동하고 필수 결제 정보를 교환합니다.
 
-**Pros:** fast, accountable, reversible in limited cases, strong records; virtual account numbers may reduce merchant disclosure.
+**장점:** 빠르고 책임 소재가 분명하며, 제한된 경우 취소할 수 있고 기록이 명확합니다. 가상 계좌 번호로 가맹점에 공개되는 정보를 줄일 수 있습니다.
 
-**Cons:** banks/processors know both sides; statements and references; not anonymous; cross-border and Travel Rule/AML data.
+**단점:** 은행/결제 처리업체는 양쪽을 모두 파악합니다. 명세서와 참조 정보가 남습니다. 익명성이 보장되지 않습니다. 국경 간 결제와 Travel Rule/AML 데이터가 적용됩니다.
 
-**Procedure:** use only when accountability is acceptable: verify beneficiary independently, minimize optional memo data, use a bank-provided virtual account/reference where available, enable alerts, retain invoice and reconcile.
+**절차:** 책임 소재가 분명한 결제가 허용되는 경우에만 이용합니다. 수취인을 별도로 확인하고, 선택적인 메모 정보를 최소화하며, 가능한 경우 은행이 제공하는 가상 계좌/참조 번호를 사용하고, 알림을 활성화하며, 청구서를 보관하고 대조합니다.
 
-**Detection:** deterministic bank/payment records, beneficiary/account ownership, device/session and fraud controls. This is a baseline, not an anonymity technique.
+**탐지:** 결정적인 은행/결제 기록, 수취인/계좌 소유권, 기기/세션, 사기 방지 통제가 단서가 됩니다. 이는 기준선이지 익명성 기법이 아닙니다.
 
-## Account and merchant compartmentation
+## <span class="translation-source-anchor" id="account-and-merchant-compartmentation"></span>계정 및 가맹점별 정보 분리
 
-**Mechanics:** separate lawful identities/accounts, email aliases, cards and delivery contexts prevent unrelated merchants from trivially joining activity while an issuer/controller keeps the mapping.
+**작동 방식:** 합법적인 신원/계정, 이메일 별칭, 카드, 배송 맥락을 분리하면 발행사/관리자가 매핑 정보를 보유한 상태에서도 서로 무관한 가맹점이 활동을 쉽게 연결하지 못하게 할 수 있습니다.
 
-**Pros:** reduces breach and cross-merchant linkage; easy to audit; compatible with regulated payments.
+**장점:** 정보 유출과 가맹점 간 연결성을 줄입니다. 감사하기 쉽습니다. 규제 대상 결제와 함께 사용할 수 있습니다.
 
-**Cons:** provider still maps compartments; recovery phone/device/IP and shipping can reconnect them; policy may forbid multiple accounts.
+**단점:** 제공자는 여전히 분리된 정보 간의 매핑을 보유합니다. 복구 전화번호/기기/IP, 배송 정보로 다시 연결될 수 있습니다. 정책상 여러 계정이 금지될 수 있습니다.
 
-**Procedure:** (1) define one purpose; (2) create only terms-compliant aliases/subaccounts; (3) use a merchant-specific token/card; (4) disable cross-account contact/ad personalization; (5) keep an encrypted controller ledger; (6) retire identifiers after refunds/retention needs end.
+**절차:** (1) 하나의 목적을 정의합니다. (2) 약관을 준수하는 별칭/하위 계정만 생성합니다. (3) 가맹점별 토큰/카드를 사용합니다. (4) 계정 간 연락처 공유/광고 개인화를 비활성화합니다. (5) 암호화된 관리 원장을 보관합니다. (6) 환불/보존 요구가 끝난 후 식별자를 폐기합니다.
 
-**Detection:** providers join recovery, device, funding and IP; merchants join delivery, browser and account behavior. Defenders should distinguish legitimate compartmentation from synthetic identity fraud.
+**탐지:** 제공자는 복구 정보, 기기, 자금 조달, IP를 연결합니다. 가맹점은 배송, 브라우저, 계정 행동을 연결합니다. 방어자는 합법적인 정보 분리와 합성 신원 사기를 구별해야 합니다.
 
-## Controlled red-team procurement
+## <span class="translation-source-anchor" id="controlled-red-team-procurement"></span>통제된 레드팀 조달
 
-**Mechanics:** the SOC is blind to a purchase while an exercise controller retains legal entity, operator and infrastructure mapping.
+**작동 방식:** SOC는 구매 사실을 알지 못하지만, 훈련 관리자는 법인, 담당자, 인프라 간 매핑을 보유합니다.
 
-**Pros:** realistic detection exercise; no personal exposure; immediate deconfliction and audit.
+**장점:** 현실적인 탐지 연습입니다. 개인 정보를 노출하지 않습니다. 즉시 조정 및 감사가 가능합니다.
 
-**Cons:** not anonymous to organization/provider; governance overhead; leaks if the controller ledger is mishandled.
+**단점:** 조직/제공자에게 익명성이 보장되지 않습니다. 거버넌스에 추가 부담이 생깁니다. 관리 원장을 부실하게 처리하면 정보가 유출될 수 있습니다.
 
-**Procedure:** (1) allocate an engagement-specific organization card/wallet/budget; (2) separate purchaser/operator roles; (3) record asset, amount, service, purpose and kill date; (4) store attribution mapping with limited controller access; (5) never use false identity/mule/stolen funds; (6) reveal/reconcile indicators and refunds at closeout.
+**절차:** (1) 참여 건별 조직 카드/지갑/예산을 배정합니다. (2) 구매자와 운영자 역할을 분리합니다. (3) 자산, 금액, 서비스, 목적, 종료일을 기록합니다. (4) 귀속 매핑 정보에 대한 접근을 제한하고 보관합니다. (5) 허위 신원/자금 운반책/도난 자금을 절대 사용하지 않습니다. (6) 종료 시 지표와 환불을 공개하고 대조합니다.
 
-**Detection:** controller maps provider invoice and asset; SOC tests independent discovery through domain, certificate, hosting and traffic rather than cardholder data.
+**탐지:** 관리자는 제공자 청구서와 자산을 매핑합니다. SOC는 카드 소유자 데이터가 아니라 도메인, 인증서, 호스팅, 트래픽을 통해 독립적으로 찾아내는 능력을 시험합니다.
 
-## Bitcoin address hygiene and coin control
+## <span class="translation-source-anchor" id="bitcoin-address-hygiene-and-coin-control"></span>Bitcoin 주소 위생 관리 및 코인 제어
 
-**Mechanics:** fresh receive addresses, local labeling and selective UTXO spending reduce address reuse and accidental compartment merging on a public ledger.
+**작동 방식:** 새로운 수신 주소, 로컬 라벨링, 선택적 UTXO 지출을 이용하면 공개 원장에서 주소 재사용과 의도치 않은 구분 맥락의 병합을 줄일 수 있습니다.
 
-**Pros:** broadly supported; self-custodial; avoids the simplest public linkage.
+**장점:** 폭넓게 지원됩니다. 자기 수탁이 가능합니다. 가장 단순한 공개 연결을 피할 수 있습니다.
 
-**Cons:** all transactions/amounts remain public; common-input/change/timing and later consolidation link activity; acquisition/RPC/network records remain.
+**단점:** 모든 거래/금액이 공개됩니다. 공통 입력/거스름돈/시점 및 이후 통합으로 활동을 연결할 수 있습니다. 자금 획득/RPC/네트워크 기록도 남습니다.
 
-**Procedure:** (1) install/verify a maintained wallet; (2) back up and test seed recovery; (3) use a new address per invoice; (4) label source/purpose locally; (5) use coin control to avoid merging contexts; (6) prefer a local node or privacy-aware connection; (7) preview change/fees and retain lawful accounting.<sup>[[3]](#references)</sup>
+**절차:** (1) 유지 관리되는 지갑을 설치하고 검증합니다. (2) 시드 복구를 백업하고 시험합니다. (3) 청구서마다 새 주소를 사용합니다. (4) 출처/목적을 로컬에 표시합니다. (5) 맥락이 합쳐지지 않도록 코인 제어를 사용합니다. (6) 로컬 노드 또는 개인정보 보호를 고려한 연결을 선호합니다. (7) 거스름돈/수수료를 미리 확인하고 합법적인 회계 기록을 보관합니다.<sup>[[3]](#references)</sup>
 
-**Detection:** address graph, common-input/change heuristics with uncertainty, exact amount/time, consolidation, service deposits, node/RPC broadcast timing and off-chain records.
+**탐지:** 주소 그래프, 불확실성을 고려한 공통 입력/거스름돈 휴리스틱, 정확한 금액/시각, 통합, 서비스 입금, 노드/RPC 브로드캐스트 시점, 오프체인 기록을 살핍니다.
 
 ## Bitcoin Silent Payments
 
-**Mechanics:** BIP 352 lets a receiver publish a static code while senders derive unique Taproot outputs via ECDH; outside observers cannot directly link outputs to the code.<sup>[[4]](#references)</sup>
+**작동 방식:** BIP 352를 통해 수신자는 정적 코드를 공개하고 발신자는 ECDH를 사용해 고유한 Taproot 출력을 도출합니다. 외부 관찰자는 출력을 코드에 직접 연결할 수 없습니다.<sup>[[4]](#references)</sup>
 
-**Pros:** reusable public identifier without address reuse; no interactive address request or notification output; blends into Taproot outputs.
+**장점:** 주소를 재사용하지 않고 공개 식별자를 재사용할 수 있습니다. 주소를 대화형으로 요청하거나 알림 출력을 만들 필요가 없습니다. Taproot 출력에 섞입니다.
 
-**Cons:** receiver scanning cost; wallet support varies; amount/sender graph and spending remain public; index server can observe scans.
+**단점:** 수신자의 스캔 비용이 발생합니다. 지갑 지원은 제각각입니다. 금액/발신자 그래프와 지출 내역은 공개됩니다. 인덱스 서버는 스캔을 관찰할 수 있습니다.
 
-**Procedure:** (1) select a current BIP 352 wallet; (2) back up/test descriptor and scanning recovery; (3) generate labeled code where supported; (4) authenticate the published code; (5) sender reviews inputs and sends a small test; (6) receiver scans preferably through own node; (7) keep received UTXOs separated.
+**절차:** (1) 최신 BIP 352 지갑을 선택합니다. (2) 디스크립터와 스캔 복구를 백업하고 시험합니다. (3) 지원되는 경우 라벨이 지정된 코드를 생성합니다. (4) 공개된 코드가 진짜인지 확인합니다. (5) 발신자는 입력을 검토하고 소액 시험 송금을 합니다. (6) 수신자는 가능하면 자체 노드를 통해 스캔합니다. (7) 수신한 UTXO를 분리해 보관합니다.
 
-**Detection:** not reliably identifiable from output alone by design; analysts use sender inputs, amount/time, later spending, wallet/network/index and counterparty records.
+**탐지:** 설계상 출력만으로 신뢰성 있게 식별할 수 없습니다. 분석가는 발신자 입력, 금액/시각, 이후 지출, 지갑/네트워크/인덱스, 거래 상대방 기록을 활용합니다.
 
 ## PayJoin
 
-**Mechanics:** payer and payee contribute inputs to one payment transaction, breaking the assumption that all inputs share one owner.<sup>[[5]](#references)</sup>
+**작동 방식:** 결제자와 수취인이 하나의 결제 트랜잭션에 입력을 보태어 모든 입력이 동일한 소유자라고 가정하는 것을 깨뜨립니다.<sup>[[5]](#references)</sup>
 
-**Pros:** ordinary payment with improved privacy; benefits the wider graph by weakening a common heuristic; no equal-output crowd required.
+**장점:** 개인정보 보호를 강화한 일반 결제입니다. 공통 휴리스틱을 약화해 더 넓은 그래프에도 이점을 줍니다. 동일 금액 출력의 군집을 요구하지 않습니다.
 
-**Cons:** interactive/support requirement; receiver endpoint availability; amount and final transaction public; implementation and fallback metadata.
+**단점:** 상호 작용 및 지원이 필요합니다. 수신자 엔드포인트가 이용 가능해야 합니다. 금액과 최종 트랜잭션은 공개됩니다. 구현 및 대체 방식의 메타데이터가 남습니다.
 
-**Procedure:** (1) confirm both maintained wallets support the same PayJoin version; (2) authenticate invoice/endpoint; (3) start from the wallet's PayJoin-enabled payment URI; (4) inspect final amount/fee and sign only expected inputs; (5) avoid manual transaction surgery; (6) verify broadcast and receipt; (7) record fallback if negotiation fails.
+**절차:** (1) 유지 관리되는 두 지갑이 동일한 PayJoin 버전을 지원하는지 확인합니다. (2) 청구서/엔드포인트를 인증합니다. (3) PayJoin이 활성화된 지갑 결제 URI에서 시작합니다. (4) 최종 금액/수수료를 확인하고 예상한 입력에만 서명합니다. (5) 트랜잭션을 수동으로 조작하지 않습니다. (6) 브로드캐스트와 수신을 확인합니다. (7) 협상이 실패하면 대체 방식을 기록합니다.
 
-**Detection:** blockchain analysts must not force common-input clustering; endpoint/provider may log negotiation; use wallet/network and later-spend evidence rather than transaction shape alone.
+**탐지:** 블록체인 분석가는 공통 입력 클러스터링을 강제해서는 안 됩니다. 엔드포인트/제공자가 협상 기록을 남길 수 있습니다. 트랜잭션 형태만 보지 말고 지갑/네트워크 및 이후 지출 증거를 활용합니다.
 
 ## CoinJoin
 
-**Mechanics:** multiple participants collaboratively create a transaction with many inputs/outputs, commonly equal denominations, increasing ambiguity about input-output correspondence.
+**작동 방식:** 여러 참여자가 많은 입력/출력을 포함하는 트랜잭션을 공동으로 생성합니다. 일반적으로 동일 액면가를 사용해 입력과 출력의 대응 관계를 더 모호하게 만듭니다.
 
-**Pros:** larger on-chain ambiguity set; self-custodial designs exist; measurable round structure.
+**장점:** 온체인 모호성 집합이 더 커집니다. 자기 수탁 방식이 존재합니다. 라운드 구조를 측정할 수 있습니다.
 
-**Cons:** coordinator/peer/network metadata; fees/liquidity; identifiable transaction shape; toxic change and later consolidation destroy gains; legal/provider availability varies.
+**단점:** 코디네이터/피어/네트워크 메타데이터가 남습니다. 수수료/유동성 문제가 있습니다. 식별 가능한 트랜잭션 형태를 띱니다. 불리한 잔돈과 이후 통합으로 개인정보 보호 효과가 사라집니다. 법률 및 제공업체 이용 가능 여부는 제각각입니다.
 
-**Procedure:** (1) verify current wallet/coordinator availability and legality; (2) install official wallet and back up; (3) use only lawful UTXOs; (4) understand denomination, fee and coordinator model; (5) keep change and mixed outputs labeled/separate; (6) never consolidate them together; (7) route network traffic as officially supported and preserve accounting.
+**절차:** (1) 현재 지갑/코디네이터의 이용 가능 여부와 합법성을 확인한다. (2) 공식 지갑을 설치하고 백업한다. (3) 합법적인 UTXO만 사용한다. (4) 액면 단위, 수수료, 코디네이터 모델을 이해한다. (5) 거스름 출력과 혼합된 출력을 라벨링하고 분리해 둔다. (6) 절대 이들을 함께 통합하지 않는다. (7) 공식적으로 지원되는 방식으로 네트워크 트래픽을 라우팅하고 회계 기록을 보존한다.
 
-**Detection:** identify collaborative structure without assuming crime; calculate possible mappings/anonymity set, then watch change/consolidation, service boundaries and network/coordinator records.
+**탐지:** 범죄라고 단정하지 말고 협업 구조를 식별한다. 가능한 매핑/익명성 집합을 계산한 다음 거스름 출력/통합, 서비스 경계, 네트워크/코디네이터 기록을 살핀다.
 
 ## Lightning Network
 
-**Mechanics:** HTLC payments traverse onion-routed channels; most payment details are not published on chain, while funding/closing and public channel information are.
+**작동 방식:** HTLC 결제는 onion 라우팅 채널을 통과한다. 대부분의 결제 세부 정보는 온체인에 공개되지 않지만, 펀딩/종료 및 공개 채널 정보는 공개된다.
 
-**Pros:** fast, low fee; intermediaries normally see adjacent hops; routine payment details stay off chain.
+**장점:** 빠르고 수수료가 낮다. 중개자는 보통 인접한 홉만 볼 수 있다. 일반적인 결제 세부 정보는 오프체인에 남는다.
 
-**Cons:** sender/receiver and first/last hop know more; probing, timing, channel graph, liquidity/wallet/LSP records; custodial wallets identify users.
+**단점:** 송신자/수신자와 첫 번째/마지막 홉은 더 많은 정보를 안다. 프로빙, 타이밍, 채널 그래프, 유동성/지갑/LSP 기록이 남을 수 있다. 수탁형 지갑은 사용자를 식별한다.
 
-**Procedure:** (1) choose self-custodial versus custodial knowingly; (2) verify wallet/seed/channel recovery; (3) use an invoice for the exact payment; (4) prefer private channels/LSP features only after reading tradeoffs; (5) protect node IP with supported Tor where needed; (6) avoid reusing identifying invoices; (7) keep channel and payment accounting.<sup>[[6]](#references)</sup>
+**절차:** (1) 자기 수탁형과 수탁형 중 하나를 충분히 이해한 뒤 선택한다. (2) 지갑/시드/채널 복구를 확인한다. (3) 정확한 결제 금액에 대한 인보이스를 사용한다. (4) 장단점을 읽은 뒤에만 비공개 채널/LSP 기능을 선호한다. (5) 필요한 경우 지원되는 Tor를 사용해 노드 IP를 보호한다. (6) 식별 가능한 인보이스를 재사용하지 않는다. (7) 채널 및 결제 회계 기록을 보관한다.<sup>[[6]](#references)</sup>
 
-**Detection:** node/LSP/custodian logs, channel graph/probes, payment failure/timing and on-chain funding/closure; no public transaction does not mean no records.
+**탐지:** 노드/LSP/수탁자 로그, 채널 그래프/프로빙, 결제 실패/타이밍, 온체인 펀딩/종료를 살핀다. 공개 트랜잭션이 없다고 해서 기록도 없는 것은 아니다.
 
 ## BOLT 12 offers and route blinding
 
-**Mechanics:** a reusable offer produces fresh invoices and may advertise blinded paths so the payer need not learn the receiver's clear node/path.
+**작동 방식:** 재사용 가능한 오퍼는 매번 새로운 인보이스를 생성하고, 결제자가 수신자의 공개 노드/경로를 알 필요가 없도록 블라인드 경로를 광고할 수 있다.
 
-**Pros:** receiver privacy; reusable donation/payment endpoint without static invoice; integrates with Lightning onion routing.
+**장점:** 수신자 프라이버시를 제공한다. 정적 인보이스 없이 재사용 가능한 기부/결제 엔드포인트를 제공한다. Lightning onion routing과 통합된다.
 
-**Cons:** wallet support varies; endpoints, selected hops and funding remain; public contact or network endpoint can reidentify receiver.
+**단점:** 지갑 지원은 제각각이다. 엔드포인트, 선택된 홉, 펀딩 정보는 여전히 남는다. 공개 연락처나 네트워크 엔드포인트를 통해 수신자를 다시 식별할 수 있다.
 
-**Procedure:** (1) confirm matching BOLT 12 support; (2) authenticate offer; (3) request a fresh invoice; (4) review amount/issuer/recurrence; (5) pay through the wallet; (6) verify receipt/refund behavior; (7) minimize node alias/contact and preserve accounting.<sup>[[7]](#references)</sup>
+**절차:** (1) BOLT 12 지원이 서로 호환되는지 확인한다. (2) 오퍼를 인증한다. (3) 새 인보이스를 요청한다. (4) 금액/발행자/반복 여부를 검토한다. (5) 지갑을 통해 결제한다. (6) 수령/환불 동작을 확인한다. (7) 노드 별칭/연락처 노출을 최소화하고 회계 기록을 보존한다.<sup>[[7]](#references)</sup>
 
-**Detection:** wallet/LSP and first/last-hop telemetry, offer distribution account, timing/value and funding graph; route blinding intentionally limits payer visibility.
+**탐지:** 지갑/LSP 및 첫 번째/마지막 홉 텔레메트리, 오퍼 배포 계정, 타이밍/금액 및 펀딩 그래프를 살핀다. 경로 블라인딩은 의도적으로 결제자의 가시성을 제한한다.
 
 ## Monero
 
-**Mechanics:** one-time stealth addresses hide recipient linkage, RingCT hides amounts and ring signatures provide sender ambiguity.
+**작동 방식:** 일회용 스텔스 주소는 수신자 연결 정보를 숨기고, RingCT는 금액을 숨기며, 링 서명은 송신자 모호성을 제공한다.
 
-**Pros:** privacy is default on chain; sender/receiver/amount confidentiality; mature dedicated wallet/node ecosystem.
+**장점:** 온체인 프라이버시가 기본으로 제공된다. 송신자/수신자/금액을 기밀로 유지한다. 성숙한 전용 지갑/노드 생태계를 갖추고 있다.
 
-**Cons:** acquisition/off-ramp and endpoint/network/counterparty records; remote node sees queries/IP; exchange support/legal treatment varies; small operational mistakes still link contexts.
+**단점:** 취득/현금화 및 엔드포인트/네트워크/거래 상대 기록이 남는다. 원격 노드는 쿼리/IP를 볼 수 있다. 거래소 지원/법적 취급은 제각각이다. 사소한 운영 실수도 맥락을 연결할 수 있다.
 
-**Procedure:** (1) acquire lawfully and retain basis/source; (2) install/verify official maintained wallet; (3) back up/test seed; (4) use a local node or documented Tor/I2P remote-node path; (5) use new subaddress per payer/invoice; (6) label contexts locally; (7) disclose transaction proof/view access only deliberately.<sup>[[8]](#references)</sup>
+**절차:** (1) 합법적으로 취득하고 근거/출처를 보관한다. (2) 공식적으로 유지 관리되는 지갑을 설치/검증한다. (3) 시드를 백업하고 복구를 테스트한다. (4) 로컬 노드 또는 문서화된 Tor/I2P 원격 노드 경로를 사용한다. (5) 지급자/인보이스마다 새 하위 주소를 사용한다. (6) 맥락을 로컬에 라벨링한다. (7) 트랜잭션 증명/보기 권한은 의도적으로만 공개한다.<sup>[[8]](#references)</sup>
 
-**Detection:** focus on exchange/merchant/device/network and seized-wallet evidence; protocol use alone is not suspicious and the public chain deliberately exposes less.
+**탐지:** 거래소/가맹점/기기/네트워크 및 압수된 지갑의 증거에 초점을 맞춘다. 프로토콜 사용 자체는 의심스러운 행위가 아니며, 공개 체인은 의도적으로 더 적은 정보를 노출한다.
 
 ## Zcash fully shielded Orchard
 
-**Mechanics:** zero-knowledge proofs validate shielded transfers while sender, receiver and amount are encrypted; transparent pools and pool transitions remain public.
+**작동 방식:** 영지식 증명은 발신자, 수신자, 금액을 암호화한 상태로 실드 전송을 검증한다. 투명 풀과 풀 간 전환은 공개로 남는다.
 
-**Pros:** strong shielded on-chain confidentiality; viewing keys can support scoped audit; protocol-enforced validity.
+**장점:** 온체인 기밀성을 강력하게 보호한다. 뷰잉 키를 통해 범위를 제한한 감사를 지원할 수 있다. 프로토콜 수준에서 유효성을 강제한다.
 
-**Cons:** wallet/exchange support and actual pool choice vary; transparent boundary timing/value correlation; network/RPC and endpoint remain.
+**단점:** 지갑/거래소 지원 및 실제 풀 선택은 제각각이다. 투명 경계의 타이밍/금액이 상관관계 분석에 이용될 수 있다. 네트워크/RPC 및 엔드포인트 정보는 여전히 남는다.
 
-**Procedure:** (1) select a maintained Orchard shielded-by-default wallet; (2) verify/back up; (3) obtain ZEC lawfully; (4) receive to supported Unified Address and confirm pool; (5) prefer shielded-to-shielded; (6) use supported network privacy; (7) test viewing-key disclosure on a small wallet before audit.<sup>[[9]](#references)</sup>
+**절차:** (1) 유지 관리되는 Orchard 기본 실드 지갑을 선택한다. (2) 검증/백업한다. (3) ZEC를 합법적으로 취득한다. (4) 지원되는 Unified Address로 수신하고 풀을 확인한다. (5) 실드 간 전송을 우선한다. (6) 지원되는 네트워크 프라이버시 기능을 사용한다. (7) 감사 전에 소액 지갑으로 뷰잉 키 공개를 시험한다.<sup>[[9]](#references)</sup>
 
-**Detection:** transparent boundary and service records, wallet/network metadata and viewing keys where lawfully provided; do not assume all Unified Address payments were shielded.
+**탐지:** 법적으로 제공된 경우 투명 경계 및 서비스 기록, 지갑/네트워크 메타데이터, 뷰잉 키를 살핀다. Unified Address 결제가 모두 실드되었다고 가정하지 않는다.
 
 ## Mimblewimble and Litecoin MWEB
 
-**Mechanics:** confidential transactions hide amounts and Mimblewimble-style aggregation removes conventional address-rich history; Litecoin implements an optional extension block alongside its transparent chain.
+**작동 방식:** 기밀 트랜잭션은 금액을 숨기고, Mimblewimble 방식의 통합은 주소가 풍부한 기존 형식의 기록을 제거한다. Litecoin은 투명 체인과 함께 선택적 확장 블록을 구현한다.
 
-**Pros:** confidential amounts and improved fungibility in the private domain; efficient pruning/aggregation.
+**장점:** 프라이빗 영역에서 금액을 기밀로 유지하고 대체 가능성을 높인다. 프루닝/통합이 효율적이다.
 
-**Cons:** opt-in boundary peg-in/out is public and correlatable; wallet/exchange support; interactive/address model differences; network and acquisition records.
+**단점:** 옵트인 경계의 페그인/페그아웃은 공개되어 상관관계 분석이 가능하다. 지갑/거래소 지원이 필요하다. 상호작용/주소 모델이 다르다. 네트워크 및 취득 기록이 남는다.
 
-**Procedure:** (1) choose a maintained wallet with explicit MWEB support; (2) verify/back up and test small amount; (3) acquire lawfully; (4) peg into MWEB and verify balance domain; (5) transact only with a compatible receiver; (6) avoid immediate distinctive peg-out; (7) retain private audit records.<sup>[[10]](#references)</sup>
+**절차:** (1) 명시적으로 MWEB를 지원하는 유지 관리 지갑을 선택한다. (2) 검증/백업하고 소액으로 시험한다. (3) 합법적으로 취득한다. (4) MWEB로 페그인하고 잔액이 속한 영역을 확인한다. (5) 호환되는 수신자에게만 거래한다. (6) 즉각적이고 눈에 띄는 페그아웃을 피한다. (7) 비공개 감사 기록을 보관한다.<sup>[[10]](#references)</sup>
 
-**Detection:** public peg-in/out timing/value, exchange/wallet/node data and later transparent spends; internal confidential transfer details are intentionally reduced.
+**탐지:** 공개 페그인/페그아웃 타이밍/금액, 거래소/지갑/노드 데이터, 이후의 투명 체인 지출을 살핀다. 내부의 기밀 전송 세부 정보는 의도적으로 줄어든다.
 
 ## Ethereum zero-knowledge privacy applications
 
-**Mechanics:** a circuit proves a statement—membership, valid note ownership or authorization—without revealing the secret; a verifier contract checks it. Deposits, withdrawals, public inputs, events and gas can still expose links.
+**작동 방식:** 회로는 멤버십, 유효한 노트 소유권, 권한 부여와 같은 명제를 비밀을 공개하지 않은 채 증명한다. 검증자 컨트랙트가 이를 확인한다. 입금, 출금, 공개 입력값, 이벤트, 가스는 여전히 연결 정보를 노출할 수 있다.
 
-**Pros:** programmable selective disclosure; anonymous-set applications; verifiable rules without revealing all data.
+**장점:** 선택적 공개를 프로그래밍할 수 있다. 익명성 집합을 활용하는 애플리케이션이 있다. 모든 데이터를 공개하지 않고도 규칙을 검증할 수 있다.
 
-**Cons:** contract/circuit bugs; small anonymity set; public boundaries; RPC/IP/session/analytics/gas funding; application and sanctions/legal risk.
+**단점:** 컨트랙트/회로 버그, 작은 익명성 집합, 공개 경계, RPC/IP/세션/분석 데이터/가스 펀딩, 애플리케이션 및 제재/법률 위험이 있다.
 
-**Procedure:** (1) define exactly what the proof hides; (2) use an audited maintained application where lawful; (3) inspect public inputs/events and deposit/withdraw rules; (4) separate action wallet and gas sponsorship as the protocol intends; (5) use a privacy-aware RPC/network path; (6) test with small value; (7) preserve compliance records.<sup>[[11]](#references)</sup>
+**절차:** (1) 증명이 정확히 무엇을 숨기는지 정의한다. (2) 합법적인 경우 감사받고 유지 관리되는 애플리케이션을 사용한다. (3) 공개 입력값/이벤트 및 입금/출금 규칙을 살핀다. (4) 프로토콜이 의도한 대로 작업용 지갑과 가스 후원을 분리한다. (5) 프라이버시를 고려한 RPC/네트워크 경로를 사용한다. (6) 소액으로 시험한다. (7) 규정 준수 기록을 보존한다.<sup>[[11]](#references)</sup>
 
-**Detection:** contract events, deposit/withdraw timing/value, relayer/paymaster, RPC/session, frontend storage/analytics and eventual exchange/merchant boundary. Do not claim the ZK proof hides fields declared public.
+**탐지:** 컨트랙트 이벤트, 입금/출금 타이밍/금액, 릴레이어/페이마스터, RPC/세션, 프런트엔드 저장소/분석 데이터 및 최종적인 거래소/가맹점 경계를 살핀다. ZK 증명이 공개로 선언된 필드를 숨긴다고 주장하지 않는다.
 
 ## Stablecoins
 
-**Mechanics:** tokens transfer on a public chain; centralized issuers may freeze/blacklist or redeem against identified accounts.
+**작동 방식:** 토큰은 공개 체인에서 전송된다. 중앙화된 발행자는 식별된 계정에 대해 자산을 동결/블랙리스트에 등록하거나 상환을 처리할 수 있다.
 
-**Pros:** price stability, liquidity and merchant support; fast settlement; easy accounting.
+**장점:** 가격 안정성, 유동성, 가맹점 지원을 제공한다. 결제가 빠르다. 회계 처리가 쉽다.
 
-**Cons:** transparent address/amount/contract graph; gas funding; issuer and exchange identity/control; sanctions screening; generally poor anonymity.
+**단점:** 주소/금액/컨트랙트 그래프가 투명하다. 가스 펀딩이 필요하다. 발행자와 거래소는 신원/통제 정보를 가진다. 제재 심사가 적용된다. 일반적으로 익명성이 낮다.
 
-**Procedure:** treat as identified payment: use a fresh business address only for compartmentation, verify token contract/network, test small amount, protect wallet, use trusted RPC/local node, retain basis/source and screen required parties.
+**절차:** 식별 가능한 결제로 취급한다. 구획 분리를 위해서만 새 사업용 주소를 사용하고, 토큰 컨트랙트/네트워크를 확인하고, 소액으로 시험하고, 지갑을 보호하고, 신뢰할 수 있는 RPC/로컬 노드를 사용하고, 근거/출처를 보관하며, 필요한 당사자를 심사한다.
 
-**Detection:** complete token event graph, issuer freeze list/actions, exchange/RPC/device and gas-funding relationships.
+**탐지:** 전체 토큰 이벤트 그래프, 발행자의 동결 목록/조치, 거래소/RPC/기기 및 가스 펀딩 관계를 살핀다.
 
 ## Cashu Chaumian e-cash
 
-**Mechanics:** a mint blindly signs client-generated bearer secrets backed by the mint's Bitcoin/Lightning reserves; it can prevent double-spend without directly linking issuance to later redemption.
+**작동 방식:** 민트는 클라이언트가 생성한 무기명 비밀에 블라인드 서명을 한다. 이는 민트의 Bitcoin/Lightning 준비금으로 뒷받침된다. 민트는 발행과 이후의 상환을 직접 연결하지 않고도 이중 지불을 방지할 수 있다.
 
-**Pros:** accountless bearer tokens; instant peer transfer; mint cannot directly link blinded withdrawal to spend; tokens can move as data/QR.
+**장점:** 계정 없는 무기명 토큰이다. 즉각적인 P2P 전송이 가능하다. 민트는 블라인드된 인출을 사용과 직접 연결할 수 없다. 토큰을 데이터/QR로 이동할 수 있다.
 
-**Cons:** mint custody/solvency/censorship; bearer data loss/theft; denomination/timing and Lightning boundaries; network metadata; early software ecosystem.<sup>[[12]](#references)</sup>
+**단점:** 민트의 수탁/지급 능력/검열 위험, 무기명 데이터의 분실/도난, 액면 단위/타이밍과 Lightning 경계, 네트워크 메타데이터, 초기 단계의 소프트웨어 생태계가 문제다.<sup>[[12]](#references)</sup>
 
-**Procedure:** (1) use an official test mint or tiny disposable value first; (2) install a maintained wallet and test backup/restore limitations; (3) authenticate mint and review custody/fees; (4) mint a small amount; (5) send token over an authenticated private channel/QR; (6) receiver swaps token before treating it final; (7) redeem and reconcile. Never store meaningful value in an untrusted mint.
+**절차:** (1) 먼저 공식 테스트 민트나 처분 가능한 극소액을 사용한다. (2) 유지 관리되는 지갑을 설치하고 백업/복구 제한을 시험한다. (3) 민트를 인증하고 수탁/수수료를 검토한다. (4) 소액을 민팅한다. (5) 인증된 비공개 채널/QR을 통해 토큰을 보낸다. (6) 수신자는 토큰을 최종적인 것으로 취급하기 전에 스왑한다. (7) 상환하고 대조한다. 신뢰할 수 없는 민트에 의미 있는 금액을 보관하지 않는다.
 
-**Detection:** mint sees network, issue/redeem/Lightning boundaries and spent-token set but blinding removes direct token linkage; endpoints/messages and distinctive amount/timing can restore links.
+**탐지:** 민트는 네트워크, 발행/상환/Lightning 경계, 사용된 토큰 집합을 보지만 블라인딩으로 직접적인 토큰 연결은 제거된다. 엔드포인트/메시지 및 눈에 띄는 금액/타이밍은 연결을 다시 드러낼 수 있다.
 
 ## Fedimint federated e-cash
 
-**Mechanics:** a threshold of guardians holds reserves and blind-signs e-cash; internal bearer transfers are private from guardians, while Lightning gateways bridge external payments.
+**작동 방식:** 가디언의 임계값 정족수가 준비금을 보유하고 e-cash에 블라인드 서명한다. 내부 무기명 전송은 가디언에게 비공개지만, Lightning 게이트웨이는 외부 결제의 다리 역할을 한다.
 
-**Pros:** distributes custody; private internal transfer; community governance; no single guardian controls reserve below threshold.
+**장점:** 수탁이 분산된다. 내부 전송이 비공개다. 커뮤니티 거버넌스를 제공한다. 임계값 미만에서는 단일 가디언이 준비금을 통제할 수 없다.
 
-**Cons:** guardian quorum/custody/software risk; gateway observes invoices/timing; deposit/withdraw boundaries; client-state recovery complexity.
+**단점:** 가디언 정족수/수탁/소프트웨어 위험, 게이트웨이가 인보이스/타이밍을 관찰할 수 있는 점, 입금/출금 경계, 클라이언트 상태 복구의 복잡성이 문제다.
 
-**Procedure:** (1) verify federation invite/guardians/quorum/jurisdiction; (2) install maintained client and test recovery; (3) deposit a small lawful amount; (4) use fresh internal payment requests; (5) treat gateway as observer for Lightning; (6) test redemption; (7) retain source/tax records outside public payment data.<sup>[[13]](#references)</sup>
+**절차:** (1) 연합 초대/가디언/정족수/관할권을 확인한다. (2) 유지 관리되는 클라이언트를 설치하고 복구를 시험한다. (3) 소액을 합법적으로 입금한다. (4) 새로운 내부 결제 요청을 사용한다. (5) Lightning 이용 시 게이트웨이가 관찰자라고 간주한다. (6) 상환을 시험한다. (7) 공개 결제 데이터와 별도로 출처/세금 기록을 보관한다.<sup>[[13]](#references)</sup>
 
-**Detection:** federation sees aggregate issuance/redemption, gateways see external invoices, Bitcoin/Lightning show boundaries, and endpoint/communication evidence can link internal transfers.
+**탐지:** 연합은 총 발행/상환 내역을 보고, 게이트웨이는 외부 인보이스를 보며, Bitcoin/Lightning은 경계를 드러낸다. 엔드포인트/통신 증거는 내부 전송을 연결할 수 있다.
 
 ## GNU Taler
 
-**Mechanics:** bank-integrated blind-signature e-cash aims to keep the payer anonymous to merchants while merchants and income remain accountable.
+**작동 방식:** 은행과 통합된 블라인드 서명 e-cash는 가맹점에 대한 지급자의 익명성을 유지하면서 가맹점과 소득은 책임 추적이 가능하도록 하는 것을 목표로 한다.
 
-**Pros:** payer privacy by design; ordinary currency; merchant accountability/refunds; no speculative token required.
+**장점:** 설계 단계부터 지급자 프라이버시를 고려한다. 일반 통화를 사용한다. 가맹점 책임 추적/환불이 가능하다. 투기성 토큰이 필요하지 않다.
 
-**Cons:** limited deployments; exchange/bank sees funding; merchant sees order/delivery; wallet bearer/recovery risk; regulated operators.
+**단점:** 배포 범위가 제한적이다. 거래소/은행은 자금 조달 내역을 본다. 가맹점은 주문/배송을 확인한다. 지갑 무기명 데이터/복구에 위험이 있다. 운영자는 규제 대상이다.
 
-**Procedure:** (1) locate a current exchange/merchant for the jurisdiction/currency; (2) read KYC/fees/privacy; (3) install official wallet; (4) withdraw lawfully from supported bank/exchange; (5) review merchant contract; (6) pay and preserve receipt/refund data; (7) avoid unnecessary merchant session identifiers.<sup>[[14]](#references)</sup>
+**절차:** (1) 관할권/통화에 맞는 현재 이용 가능한 거래소/가맹점을 찾는다. (2) KYC/수수료/프라이버시를 읽는다. (3) 공식 지갑을 설치한다. (4) 지원되는 은행/거래소에서 합법적으로 인출한다. (5) 가맹점 계약을 검토한다. (6) 결제하고 영수증/환불 데이터를 보관한다. (7) 불필요한 가맹점 세션 식별자를 피한다.<sup>[[14]](#references)</sup>
 
-**Detection:** bank/exchange withdrawal and merchant deposit are accountable boundaries; merchant order/device/delivery and timing may correlate even when coins are blinded.
+**탐지:** 은행/거래소 인출 및 가맹점 입금은 책임 추적이 가능한 경계다. 코인이 블라인드되어 있어도 가맹점 주문/기기/배송과 타이밍은 상관관계를 드러낼 수 있다.
 
 ## Cross-chain bridge, atomic swap and decentralized exchange
 
-**Mechanics:** a contract/service locks/burns one asset and releases/mints another, or counterparties atomically exchange. It breaks a single-ledger view, not economic continuity.
+**작동 방식:** 컨트랙트/서비스가 한 자산을 잠그거나 소각하고 다른 자산을 해제하거나 민팅한다. 또는 거래 상대방끼리 원자적으로 교환한다. 이는 단일 원장 관점만 끊을 뿐 경제적 연속성을 끊지는 않는다.
 
-**Pros:** asset/network interoperability; can avoid one centralized custodian; ordinary portfolio/liquidity use.
+**장점:** 자산/네트워크 상호 운용성을 제공한다. 단일 중앙 수탁자를 피할 수 있다. 일반적인 포트폴리오/유동성 용도로 사용할 수 있다.
 
-**Cons:** both chains are public; time/value/fees/liquidity and contracts correlate; bridge/relayer/frontend/RPC records; smart-contract/counterparty and regulatory risk.
+**단점:** 두 체인 모두 공개되어 있다. 시간/금액/수수료/유동성 및 컨트랙트는 상관관계 분석에 이용될 수 있다. 브리지/릴레이어/프런트엔드/RPC 기록이 남는다. 스마트 컨트랙트/거래 상대방 및 규제 위험이 있다.
 
-**Procedure for lawful swaps:** (1) verify official contract/service and legal availability; (2) inspect custody/audit/fees/slippage; (3) use a small test; (4) record both transaction IDs and rate; (5) protect approvals; (6) reconcile destination asset and revoke unnecessary approval. Do not use swaps to disguise source of funds.
+**합법적인 스왑 절차:** (1) 공식 컨트랙트/서비스 및 합법적인 이용 가능 여부를 확인한다. (2) 수탁/감사/수수료/슬리피지를 살핀다. (3) 소액으로 시험한다. (4) 양쪽 트랜잭션 ID와 환율을 기록한다. (5) 승인을 보호한다. (6) 목적지 자산을 대조하고 불필요한 승인을 취소한다. 스왑을 자금 출처를 위장하는 데 사용하지 않는다.
 
-**Detection:** bridge deposit/withdraw events, unique amount minus fees, time order, liquidity, relayer/RPC/frontend and later service deposits.
+**탐지:** 브리지 입금/출금 이벤트, 수수료를 뺀 고유 금액, 시간 순서, 유동성, 릴레이어/RPC/프런트엔드 및 이후의 서비스 입금을 살핀다.
 
 ## Centralized mixer or tumbler
 
-**Mechanics:** a service receives deposits into a pool and returns different units later, attempting to obscure direct input-output mapping.
+**작동 방식:** 서비스는 풀에 입금을 받고 나중에 다른 단위로 반환하여 직접적인 입력-출력 매핑을 흐리려 한다.
 
-**Pros:** can enlarge transaction ambiguity in theory.
+**장점:** 이론상 거래의 모호성을 높일 수 있다.
 
-**Cons:** operator can steal/log; entry/exit timing/value analysis; sanctions/money-transmission and criminal exposure; seizures expose mappings; taint/rejection risk.
+**단점:** 운영자가 자금을 훔치거나 기록할 수 있다. 진입/이탈 타이밍/금액 분석이 가능하다. 제재/자금 송금 및 형사상 책임에 노출된다. 압수 시 매핑이 드러난다. 오염/거부 위험이 있다.
 
-**Procedure:** no operational mixing guide is provided. Reproduce the graph safely by extending [Lab 6](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph): create synthetic deposits, pooled outputs, fees and delays; give analysts incomplete mappings; measure which heuristics work; then reveal ground truth.
+**절차:** 운영상 믹싱 가이드는 제공하지 않는다. [Lab 6](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph)을 확장해 그래프를 안전하게 재현한다. 합성 입금, 풀링된 출력, 수수료, 지연을 생성하고 분석가에게 불완전한 매핑을 제공한다. 어떤 휴리스틱이 작동하는지 측정한 다음 실제 정답을 공개한다.
 
-**Detection:** service wallet/contract identification, entry/exit candidate sets, amount/fee/timing, deposit address reuse, seized/provider logs and downstream consolidation. Label probabilistic attribution.
+**탐지:** 서비스 지갑/컨트랙트 식별, 진입/이탈 후보 집합, 금액/수수료/타이밍, 입금 주소 재사용, 압수된/제공자 로그, 이후의 통합을 살핀다. 확률적 귀속임을 표시한다.
 
 ## Peel chains, fan-out/fan-in and structuring
 
-**Mechanics:** repeated transactions peel small payments from change, split value across many addresses, reconverge collectors, or divide amounts to avoid review.
+**작동 방식:** 반복적인 트랜잭션으로 거스름돈에서 소액 결제를 떼어 내거나, 여러 주소로 금액을 분할하거나, 수금 주소로 다시 모으거나, 심사를 피하려고 금액을 나눈다.
 
-**Pros:** increases naive analyst workload and address count.
+**장점:** 분석가의 단순 작업량과 주소 수를 늘린다.
 
-**Cons:** recognizable value/cadence/transaction continuity; consolidation and service endpoints; structuring can itself be illegal; fees and operational errors.
+**단점:** 알아볼 수 있는 금액/주기/트랜잭션 연속성, 통합 및 서비스 엔드포인트가 남는다. 구조화 자체가 불법일 수 있다. 수수료 및 운영상 실수가 발생할 수 있다.
 
-**Procedure:** use only synthetic CSV/testnet data: generate a large source, repeated payment/change edges, parallel branches and one collector; add benign exchange-like examples; tune detection and document false positives.
+**절차:** 합성 CSV/테스트넷 데이터만 사용한다. 대규모 원본, 반복되는 결제/거스름돈 엣지, 병렬 분기, 단일 수금 주소를 생성한다. 무해한 거래소 유사 사례를 추가하고 탐지를 조정해 오탐을 기록한다.
 
-**Detection:** graph continuity, repeated change pattern, cadence, just-below-control amounts, common service endpoint and off-chain records. Exchange hot wallets can resemble these patterns, so context is mandatory.<sup>[[15]](#references)</sup>
+**탐지:** 그래프 연속성, 반복되는 거스름돈 패턴, 주기성, 통제 기준 바로 아래의 금액, 공통 서비스 엔드포인트, 오프체인 기록을 살핀다. 거래소 핫 월렛도 이런 패턴과 비슷할 수 있으므로 맥락이 필수다.<sup>[[15]](#references)</sup>
 
 ## Nominee, money mule, OTC broker and front company
 
-**Mechanics:** another person/account/company receives, converts or spends funds, inserting legal and operational layers between controller and transaction.
+**작동 방식:** 다른 사람/계정/회사가 자금을 수령, 환전, 지출하여 통제자와 트랜잭션 사이에 법적/운영상 계층을 삽입한다.
 
-**Pros to an adversary:** named account does not immediately identify controller; can bridge cash, crypto, goods and jurisdictions.
+**공격자에게 유리한 점:** 명의가 등록된 계정만으로는 통제자를 바로 식별할 수 없다. 현금, 암호화폐, 상품, 관할권을 연결할 수 있다.
 
-**Cons:** identity fraud/money-laundering exposure; every participant adds communications, bank/company/tax/shipping records, fees, inconsistency and witnesses; facilitator reuse creates hubs.
+**단점:** 신원 사기/자금 세탁에 따른 책임에 노출된다. 참여자가 추가될 때마다 통신, 은행/회사/세금/배송 기록, 수수료, 불일치, 증인이 늘어난다. 조력자를 재사용하면 허브가 생긴다.
 
-**Procedure:** do not emulate with real people/accounts. Build a synthetic graph with controller, recruiter, mule, OTC, shell merchant and beneficiary; seed device/IP/message/bank edges; ask investigators to distinguish account holder from controller and record evidence confidence.
+**절차:** 실제 사람/계정을 이용해 모방하지 않는다. 통제자, 모집책, 머니 뮬, OTC 업체, 페이퍼 컴퍼니 가맹점, 수익자를 포함한 합성 그래프를 만든다. 기기/IP/메시지/은행 엣지를 심고, 조사관에게 계정 보유자와 통제자를 구분하고 증거 신뢰도를 기록하도록 요청한다.
 
-**Detection:** shared device/IP/recovery, unusual beneficiary/velocity, many unrelated senders, immediate onward movement, company/director/invoice inconsistency, communications and cash/commodity delivery.
+**탐지:** 공유 기기/IP/복구 정보, 비정상적인 수익자/거래 속도, 다수의 무관한 송신자, 즉각적인 후속 이동, 회사/이사/인보이스 불일치, 통신, 현금/상품 전달을 살핀다.
 
 ## NFTs, gambling, merchant goods and refund loops
 
-**Mechanics:** value is converted into a self-priced asset, wagering balance, resalable goods or refunds to create a different transaction narrative.
+**작동 방식:** 가치를 자체 가격 책정이 가능한 자산, 베팅 잔액, 재판매 가능한 상품 또는 환불로 바꾸어 다른 거래 서사를 만든다.
 
-**Pros to an adversary:** changes asset form and introduces marketplace/merchant intermediaries.
+**공격자에게 유리한 점:** 자산 형태를 바꾸고 마켓플레이스/가맹점 중개자를 개입시킨다.
 
-**Cons:** marketplace/account/device and wash-trade graph; odds/play and refund records; delivery/resale evidence; fees/losses; fraud/laundering liability.
+**단점:** 마켓플레이스/계정/기기 및 자전 거래 그래프, 배당률/플레이 및 환불 기록, 배송/재판매 증거가 남는다. 수수료/손실이 발생하며 사기/자금 세탁 책임에 노출된다.
 
-**Procedure:** no concealment workflow. Use synthetic marketplace data with related-wallet self-trades, implausible pricing, minimal play, mismatched refund instrument and common shipping; validate detection against legitimate collectors/customers.
+**절차:** 은폐 워크플로는 제공하지 않는다. 연관된 지갑 간 자전 거래, 비현실적인 가격, 최소한의 플레이, 일치하지 않는 환불 수단, 공통 배송 정보를 포함한 합성 마켓플레이스 데이터를 사용한다. 정당한 수집가/고객에 대한 탐지를 검증한다.
 
-**Detection:** circular/self-funded trades, common ownership/funding, price outliers, immediate resale/refund, minimal economic activity, shared device/delivery and proceeds reconvergence.
+**탐지:** 순환/자기 자금 조달 거래, 공통 소유권/자금 조달, 가격 이상치, 즉각적인 재판매/환불, 최소한의 경제 활동, 공유 기기/배송, 수익의 재통합을 살핀다.
 
 ## Physical bearer wallet or offline token transfer
 
-**Mechanics:** a device, paper/QR, hardware bearer instrument or e-cash token transfers control of a secret rather than broadcasting a payment at handover.
+**작동 방식:** 기기, 종이/QR, 하드웨어 무기명 수단 또는 e-cash 토큰을 통해 인계 시점에 결제를 브로드캐스트하지 않고 비밀에 대한 통제권을 이전한다.
 
-**Pros:** no live network event during exchange; useful offline; physical cash-like custody.
+**장점:** 교환 중 실시간 네트워크 이벤트가 없다. 오프라인에서 유용하다. 물리적 현금과 비슷한 수탁이 가능하다.
 
-**Cons:** copy/theft/loss and uncertain exclusivity; later redemption/broadcast links; physical meeting/shipping; counterfeit/tamper risk.
+**단점:** 복사/도난/분실 가능성이 있고 배타적 소유 여부가 불확실하다. 이후 상환/브로드캐스트가 연결 정보를 드러낼 수 있다. 대면/배송 기록이 남는다. 위조/변조 위험이 있다.
 
-**Procedure:** (1) use only a reviewed instrument/protocol; (2) initialize/verify authenticity privately; (3) load only small lawful value; (4) transfer in a documented authorized context; (5) receiver verifies or sweeps promptly as protocol requires; (6) never assume the sender retained no copy; (7) record ownership/tax evidence privately.
+**절차:** (1) 검토된 수단/프로토콜만 사용한다. (2) 비공개로 초기화/진위를 확인한다. (3) 합법적인 소액만 충전한다. (4) 문서화되고 승인된 맥락에서 이전한다. (5) 프로토콜이 요구하는 대로 수신자가 즉시 확인하거나 스윕한다. (6) 송신자가 사본을 보유하지 않았다고 절대 가정하지 않는다. (7) 소유권/세금 증거를 비공개로 기록한다.
 
-**Detection:** purchase/funding and eventual sweep/redemption, device serial/tamper evidence, delivery/meeting and endpoint records.
+**탐지:** 구매/펀딩 및 최종 스윕/상환, 기기 일련번호/변조 증거, 배송/대면 및 엔드포인트 기록을 살핀다.
 
 ## Merchant-scoped invoice or one-time payment request
 
-**Mechanics:** the merchant creates a single-use request containing amount, expiry and order reference. The payer settles it through a supported rail without exposing a reusable credential directly to the merchant; the issuer or payment processor may still identify both parties.
+**작동 방식:** 가맹점은 금액, 만료 시간, 주문 참조 정보를 포함한 일회용 요청을 만든다. 지급자는 가맹점에 재사용 가능한 자격 증명을 직접 노출하지 않고 지원되는 결제 수단으로 이를 결제한다. 발행자나 결제 처리자는 여전히 양쪽 당사자를 식별할 수 있다.
 
-**Pros:** limits credential reuse and accidental cross-merchant identifiers; exact amount/expiry reduce errors; compatible with ordinary accounting and refunds.
+**장점:** 자격 증명 재사용 및 가맹점 간 식별자 혼용을 줄인다. 정확한 금액/만료 시간으로 오류를 줄인다. 일반적인 회계 및 환불과 호환된다.
 
-**Cons:** invoice, delivery, browser, processor and issuer still link the order; a unique amount/time can strengthen correlation; malicious payment links are common.
+**단점:** 인보이스, 배송, 브라우저, 처리자, 발행자는 여전히 주문을 연결한다. 고유한 금액/시간은 상관관계를 강화할 수 있다. 악성 결제 링크가 흔하다.
 
-**Procedure:** (1) authenticate the merchant independently; (2) request a fresh invoice with exact amount, asset/network and expiry; (3) inspect the destination and refund rules; (4) pay from the approved engagement compartment; (5) verify the merchant acknowledges the same invoice; (6) preserve receipt and transaction reference; (7) expire rather than reuse the request.
+**절차:** (1) 가맹점을 별도의 경로로 인증한다. (2) 정확한 금액, 자산/네트워크, 만료 시간이 지정된 새 인보이스를 요청한다. (3) 목적지와 환불 규칙을 확인한다. (4) 승인된 작업 구획에서 결제한다. (5) 가맹점이 동일한 인보이스를 확인하는지 검증한다. (6) 영수증과 트랜잭션 참조 정보를 보존한다. (7) 요청을 재사용하지 말고 만료시킨다.
 
-**Detection:** merchant and processor join invoice, session and settlement; unique amounts/timing and delivery identify the payer. **Captured wallet/device:** invoice history exposes counterparties and purpose; minimize unnecessary memo data, encrypt the device and keep authoritative accounting in the controlled finance system.
+**탐지:** 가맹점과 결제 처리업체는 인보이스, 세션, 정산 정보를 결합한다. 고유한 금액과 시점, 배송 정보를 통해 결제자를 식별할 수 있다. **지갑/기기가 캡처된 경우:** 인보이스 기록에 거래 상대방과 결제 목적이 드러난다. 불필요한 메모 데이터는 최소화하고, 기기를 암호화하며, 권위 있는 회계 기록은 통제된 재무 시스템에 보관한다.
 
-## Prepaid service credit and capability token
+## <span class="translation-source-anchor" id="prepaid-service-credit-and-capability-token"></span>선불 서비스 크레딧 및 capability 토큰
 
-**Mechanics:** a service converts a conventional payment into bounded internal credits or a bearer capability. Subsequent API/resource use can avoid presenting the original card on every request, but the service can often map issuance to redemption.
+**작동 방식:** 서비스가 기존 결제를 한도가 정해진 내부 크레딧이나 소지인에게 권한을 부여하는 capability로 전환한다. 이후 API/리소스를 사용할 때마다 원래 카드를 제시하지 않아도 되지만, 서비스는 발급과 사용을 연결할 수 있는 경우가 많다.
 
-**Pros:** caps spend and compromise loss; separates day-to-day workers from the funding credential; supports per-project budgets and revocation.
+**장점:** 지출과 침해로 인한 손실을 제한한다. 일상적인 업무 담당자를 결제 수단 자격 증명에서 분리하고, 프로젝트별 예산과 권한 취소를 지원한다.
 
-**Cons:** usually pseudonymous, not anonymous; service database, redemption IP and unique usage pattern link activity; bearer tokens can be stolen; refunds may require the original payer.
+**단점:** 대개 익명이라기보다 가명성을 제공한다. 서비스 데이터베이스, 사용 시점의 IP, 고유한 사용 패턴을 통해 활동이 연결될 수 있다. 소지인 토큰은 도난당할 수 있으며, 환불 시 원래 결제자가 필요할 수 있다.
 
-**Procedure:** (1) purchase credits through an organization account; (2) create one project and budget; (3) issue a narrow token with service, amount and expiry constraints; (4) store it only in the approved secret manager or workload identity path; (5) test rejection outside scope and after expiry; (6) monitor consumption; (7) revoke and reconcile unused value.
+**절차:** (1) 조직 계정을 통해 크레딧을 구매한다. (2) 프로젝트와 예산을 하나씩 만든다. (3) 서비스, 금액, 만료 조건으로 범위를 제한한 토큰을 발급한다. (4) 승인된 시크릿 관리자나 워크로드 ID 경로에만 저장한다. (5) 범위를 벗어난 사용과 만료 후 사용이 거부되는지 테스트한다. (6) 소비량을 모니터링한다. (7) 미사용 잔액을 회수하고 정산한다.
 
-**Detection:** provider joins funding account, project, token issuance and usage; defenders alert on geographic/process changes and anomalous consumption. **Captured node:** assume its remaining capability can be spent; use short expiry, low balance, audience binding and immediate server-side revocation.
+**탐지:** 제공업체는 결제 계정, 프로젝트, 토큰 발급, 사용 내역을 연결한다. 방어 담당자는 지역/프로세스 변경과 비정상적인 소비량에 경보를 설정한다. **노드가 캡처된 경우:** 남은 권한으로 지출할 수 있다고 가정한다. 짧은 만료 시간, 낮은 잔액, 대상 제한을 적용하고 서버 측에서 즉시 권한을 취소한다.
 
-## Privacy Pass or blinded authorization token
+## <span class="translation-source-anchor" id="privacy-pass-or-blinded-authorization-token"></span>Privacy Pass 또는 블라인드 인증 토큰
 
-**Mechanics:** an issuer produces a privacy-preserving authorization token that an origin can validate without linking redemption to issuance. It can represent paid entitlement or rate-limited access, but is not itself a general currency. The architecture separates client, attester, issuer and origin roles and warns that IP/timing or collusion can undo unlinkability.<sup>[[18]](#references)</sup>
+**작동 방식:** 발급자는 프라이버시를 보호하는 인증 토큰을 생성하고, 오리진은 발급과 사용을 연결하지 않고도 이를 검증할 수 있다. 유료 이용 권한이나 속도 제한이 있는 접근 권한을 나타낼 수 있지만, 그 자체가 범용 통화는 아니다. 아키텍처는 클라이언트, 증명자(attester), 발급자, 오리진 역할을 분리하며, IP/시점 정보나 공모가 비연결성을 무너뜨릴 수 있음을 경고한다.<sup>[[18]](#references)</sup>
 
-**Pros:** unlinkable redemption for supported services; no reusable account cookie at the origin; cached tokens can separate issuance and use in time.
+**장점:** 지원되는 서비스에서 연결되지 않는 방식으로 토큰을 사용할 수 있다. 오리진에 재사용 가능한 계정 쿠키를 남기지 않는다. 토큰을 캐시하면 발급 시점과 사용 시점을 분리할 수 있다.
 
-**Cons:** application-specific; issuer/attester trust and anonymity-set partitioning; IP and browser metadata remain; token theft or distinctive issuance timing can correlate use.
+**단점:** 애플리케이션별로 적용된다. 발급자/증명자에 대한 신뢰와 익명성 집합의 분할 문제가 있다. IP와 브라우저 메타데이터는 여전히 남는다. 토큰 도난이나 특이한 발급 시점으로 사용을 연계할 수 있다.
 
-**Procedure:** (1) use an implementation conforming to the relevant Privacy Pass token type; (2) define exactly what entitlement the token proves; (3) separate issuer and origin administration where the threat model requires it; (4) minimize challenge metadata; (5) issue several test tokens and redeem each once at owned origins; (6) compare logs for forbidden stable identifiers; (7) test replay, expiry and revocation/abuse controls.
+**절차:** (1) 관련 Privacy Pass 토큰 유형에 부합하는 구현을 사용한다. (2) 토큰이 증명하는 이용 권한을 정확히 정의한다. (3) 위협 모델상 필요한 경우 발급자와 오리진의 관리를 분리한다. (4) 챌린지 메타데이터를 최소화한다. (5) 테스트 토큰을 여러 개 발급하고 각각 소유한 오리진에서 한 번씩 사용한다. (6) 로그를 비교해 금지된 안정적 식별자가 있는지 확인한다. (7) 재전송, 만료, 권한 취소/악용 방지 제어를 테스트한다.
 
-**Detection:** origins see redemption IP/time and token validity; issuers/attesters see issuance context; analysts test timing and metadata partitions without assuming a cryptographic break. **Captured client:** unspent bearer tokens may be usable; bound their value, lifetime and audience, and never cache the funding credential with them.
+**탐지:** 오리진은 사용 시점의 IP/시간과 토큰 유효성을 확인할 수 있고, 발급자/증명자는 발급 맥락을 확인할 수 있다. 분석가는 암호가 깨졌다고 가정하지 않고 시점과 메타데이터 분할을 테스트한다. **클라이언트가 캡처된 경우:** 사용되지 않은 소지인 토큰을 사용할 수 있다. 토큰의 가치, 유효기간, 대상을 제한하고 결제 자격 증명을 토큰과 함께 캐시하지 않는다.
 
-## Delegated organization procurement or fiscal sponsor
+## <span class="translation-source-anchor" id="delegated-organization-procurement-or-fiscal-sponsor"></span>위임된 조직 구매 또는 재정 후원자
 
-**Mechanics:** an authorized procurement team, reseller or fiscal sponsor contracts and pays while the operational team receives a bounded service. This is role separation with truthful records, not a nominee or false identity.
+**작동 방식:** 권한을 부여받은 구매팀, 리셀러 또는 재정 후원자가 계약하고 결제하며, 운영팀은 범위가 제한된 서비스를 제공받는다. 이는 진실한 기록에 기반한 역할 분리이지, 명의 대여자나 허위 신원이 아니다.
 
-**Pros:** vendors need not receive every operator's identity or personal payment details; central compliance, tax and refund handling; clear budget and offboarding.
+**장점:** 공급업체가 모든 운영자의 신원이나 개인 결제 정보를 받을 필요가 없다. 규정 준수, 세금, 환불 처리를 중앙에서 관리한다. 예산과 접근 권한 종료가 명확하다.
 
-**Cons:** sponsor knows the beneficiary and purpose; contracts, approvals, delivery and accounts remain; added delay/fees; weak separation if the same individual administers every layer.
+**단점:** 후원자는 수혜자와 목적을 알고 있다. 계약, 승인, 배송, 계정 기록은 계속 남는다. 지연과 수수료가 추가된다. 같은 사람이 모든 계층을 관리하면 분리 효과가 약하다.
 
-**Procedure:** (1) document business purpose, beneficiary and approving authority; (2) select an organization-approved intermediary; (3) contract under truthful details; (4) provision a project-scoped subaccount with no personal billing credential; (5) separate finance administrators from operators; (6) reconcile invoices and access; (7) terminate both service and delegated access at closeout.
+**절차:** (1) 업무 목적, 수혜자, 승인 권한자를 문서화한다. (2) 조직에서 승인한 중개자를 선정한다. (3) 정확한 정보로 계약한다. (4) 개인 결제 자격 증명이 없는 프로젝트 범위의 하위 계정을 제공한다. (5) 재무 관리자와 운영자를 분리한다. (6) 인보이스와 접근 권한을 정산한다. (7) 업무 종료 시 서비스와 위임된 접근 권한을 모두 종료한다.
 
-**Detection:** procurement, identity-provider, vendor and delivery records join the chain. **Captured operational device:** it should reveal the service project but not finance credentials; keep invoices and payer identities in the finance system, not on field nodes.
+**탐지:** 구매, ID 공급자, 공급업체, 배송 기록을 연결하면 전체 경로가 드러난다. **운영 기기가 캡처된 경우:** 서비스 프로젝트는 드러나더라도 재무 자격 증명은 노출되지 않아야 한다. 인보이스와 결제자 신원은 현장 노드가 아니라 재무 시스템에 보관한다.
 
-## Escrow or conditional settlement
+## <span class="translation-source-anchor" id="escrow-or-conditional-settlement"></span>에스크로 또는 조건부 정산
 
-**Mechanics:** a trusted escrow agent or smart contract holds value until documented conditions are met. It can reduce direct disclosure between payer and payee, while escrow and underlying payment rails retain the relationship.
+**작동 방식:** 신뢰할 수 있는 에스크로 대리인이나 스마트 계약이 문서화된 조건이 충족될 때까지 가치를 보관한다. 결제자와 수취자 사이의 직접적인 정보 공개를 줄일 수 있지만, 에스크로와 기반 결제망에는 관계 정보가 남는다.
 
-**Pros:** dispute and delivery protection; payer and merchant can expose fewer reusable credentials to each other; auditable release conditions.
+**장점:** 분쟁 및 배송 보호 기능을 제공한다. 결제자와 가맹점이 서로에게 재사용 가능한 자격 증명을 덜 공개할 수 있다. 지급 조건을 감사할 수 있다.
 
-**Cons:** escrow custody/contract risk, fees and identity obligations; on-chain contracts are public; order, shipping and dispute data remain; not anonymous to the intermediary.
+**단점:** 에스크로 보관/계약 위험, 수수료, 신원 확인 의무가 있다. 온체인 계약은 공개된다. 주문, 배송, 분쟁 데이터는 남으며, 중개자에게는 익명성이 보장되지 않는다.
 
-**Procedure:** (1) verify legal entity, custody, fees, dispute forum and supported assets; (2) create an exact written milestone and refund path; (3) fund from an approved organization account; (4) verify receipt and release authorization independently; (5) release only after evidence; (6) preserve the complete audit record; (7) close unused permissions or contract approvals.
+**절차:** (1) 법인, 자산 보관, 수수료, 분쟁 관할, 지원 자산을 확인한다. (2) 정확한 서면 마일스톤과 환불 절차를 만든다. (3) 승인된 조직 계정에서 자금을 예치한다. (4) 수령 사실과 지급 승인을 각각 독립적으로 확인한다. (5) 증거가 확보된 후에만 지급한다. (6) 전체 감사 기록을 보존한다. (7) 사용하지 않는 권한이나 계약 승인을 종료한다.
 
-**Detection:** escrow account/contract events, funding and release time, beneficiary and dispute records reveal the transaction. **Captured device:** session tokens or contract approvals may permit release; require separate approver/MFA and revoke active sessions on loss.
+**탐지:** 에스크로 계정/계약 이벤트, 자금 조달 및 지급 시점, 수혜자, 분쟁 기록을 통해 거래가 드러난다. **기기가 캡처된 경우:** 세션 토큰이나 계약 승인을 이용해 지급할 수 있다. 별도 승인자/MFA를 요구하고 기기 분실 시 활성 세션을 취소한다.
 
-## Batched or pooled organization settlement
+## <span class="translation-source-anchor" id="batched-or-pooled-organization-settlement"></span>조직 결제의 일괄 처리 또는 공동 정산
 
-**Mechanics:** many approved obligations are aggregated and settled in fewer bank or blockchain transactions, with a private internal ledger assigning each share. Batching can reduce public per-purchase detail but the coordinator retains complete attribution.
+**작동 방식:** 승인된 여러 건의 의무를 합산하여 은행이나 블록체인 거래 횟수를 줄이고, 각 몫은 비공개 내부 원장으로 할당한다. 일괄 처리는 공개된 건별 구매 정보를 줄일 수 있지만, 조정자는 전체 귀속 정보를 보유한다.
 
-**Pros:** lower fees; fewer public graph edges; hides individual line items from a public observer when amounts are aggregated; straightforward internal accounting.
+**장점:** 수수료가 낮다. 공개 그래프의 연결이 줄어든다. 금액을 합산하면 공개 관찰자가 개별 항목을 알아내기 어렵다. 내부 회계 처리가 간단하다.
 
-**Cons:** coordinator is a complete observer and high-value target; distinctive totals/timing can correlate; custody and reconciliation risk; can resemble structuring if abused.
+**단점:** 조정자는 모든 내역을 볼 수 있어 가치가 높은 표적이 된다. 특이한 합계나 시점으로 거래를 연계할 수 있다. 보관과 정산 위험이 있다. 악용하면 거래 쪼개기로 보일 수 있다.
 
-**Procedure:** (1) define participants and lawful obligations in the accounting system; (2) set a regular, business-justified batch window rather than thresholds designed to avoid controls; (3) require dual approval of the aggregate; (4) settle to authenticated recipients; (5) reconcile every internal line to the batch; (6) handle refunds as linked corrections; (7) protect ledger access and retain it per policy.
+**절차:** (1) 회계 시스템에 참여자와 합법적인 의무를 정의한다. (2) 통제를 피하려고 설계된 기준액이 아니라, 정기적이고 업무상 정당한 일괄 처리 시간을 정한다. (3) 합산 금액에 대한 이중 승인을 요구한다. (4) 인증된 수취인에게 정산한다. (5) 모든 내부 항목을 일괄 결제 내역과 대조한다. (6) 환불은 연결된 정정 항목으로 처리한다. (7) 원장 접근을 보호하고 정책에 따라 보존한다.
 
-**Detection:** coordinator ledger, approval and beneficiary records provide ground truth; public analysts use input/output/value/time clustering cautiously. **Captured payer device:** it should contain only its requisition, not the pool's signing key or participant ledger.
+**탐지:** 조정자의 원장, 승인, 수혜자 기록이 정확한 근거를 제공한다. 공개 분석가는 입출금/금액/시간 클러스터링을 신중히 활용한다. **결제자 기기가 캡처된 경우:** 해당 기기에는 자신의 구매 요청만 있어야 하며, 공동 자금의 서명 키나 참여자 원장은 없어야 한다.
 
-## Account-abstraction paymaster or sponsored gas
+## <span class="translation-source-anchor" id="account-abstraction-paymaster-or-sponsored-gas"></span>계정 추상화 paymaster 또는 가스 대납
 
-**Mechanics:** a relayer/bundler submits a smart-account operation and a paymaster pays transaction fees, avoiding a direct native-gas funding edge from the user wallet. It improves one graph property; the operation, contract and service telemetry remain public or observable.<sup>[[19]](#references)</sup>
+**작동 방식:** 릴레이어/bundler가 스마트 계정 작업을 제출하고 paymaster가 거래 수수료를 지불하므로, 사용자 지갑에서 네이티브 가스 자금을 직접 조달하는 연결을 피할 수 있다. 그래프의 한 가지 특성은 개선하지만, 작업, 계약, 서비스 텔레메트리는 공개되거나 관찰 가능한 상태로 남는다.<sup>[[19]](#references)</sup>
 
-**Pros:** removes a common gas-funding link; supports scoped sponsorship and rate limits; better onboarding for legitimate privacy applications.
+**장점:** 일반적인 가스 자금 조달 연결을 제거한다. 범위가 제한된 대납과 속도 제한을 지원한다. 정당한 프라이버시 애플리케이션의 온보딩을 개선한다.
 
-**Cons:** paymaster/bundler/RPC/front end can correlate requests; contract events and public inputs remain; sponsorship policy fingerprints a cohort; malicious contracts or approvals can steal assets.
+**단점:** paymaster/bundler/RPC/프런트엔드가 요청을 연계할 수 있다. 계약 이벤트와 공개 입력은 계속 남는다. 대납 정책으로 집단을 식별할 수 있다. 악성 계약이나 승인이 자산을 탈취할 수 있다.
 
-**Procedure:** (1) use an audited maintained smart account and paymaster on the correct network; (2) inspect which fields are public and what the sponsor logs; (3) limit sponsorship by contract, function, amount, nonce and expiry; (4) test with low value; (5) submit through the application's intended privacy-aware path; (6) verify the operation and fee payer on chain; (7) revoke allowances/session keys and retain compliance records.
+**절차:** (1) 올바른 네트워크에서 감사되었고 유지 관리되는 스마트 계정과 paymaster를 사용한다. (2) 어떤 필드가 공개되는지, 후원자가 무엇을 기록하는지 확인한다. (3) 계약, 함수, 금액, 논스, 만료 조건으로 대납을 제한한다. (4) 소액으로 테스트한다. (5) 애플리케이션에서 의도한 프라이버시 인식 경로를 통해 제출한다. (6) 온체인에서 작업과 수수료 결제자를 확인한다. (7) 승인/세션 키를 취소하고 규정 준수 기록을 보존한다.
 
-**Detection:** join UserOperation, EntryPoint, paymaster, bundler/RPC and application logs; cluster identical sponsorship policy cautiously. **Captured wallet:** session keys and pending approvals may be usable even without gas; scope them tightly and revoke through the account's recovery policy.
+**탐지:** UserOperation, EntryPoint, paymaster, bundler/RPC, 애플리케이션 로그를 결합한다. 동일한 대납 정책을 신중하게 클러스터링한다. **지갑이 캡처된 경우:** 가스가 없어도 세션 키와 대기 중인 승인을 사용할 수 있다. 범위를 엄격히 제한하고 계정의 복구 정책을 통해 취소한다.
 
-## Threshold or multisignature payment authorization
+## <span class="translation-source-anchor" id="threshold-or-multisignature-payment-authorization"></span>임계값 또는 다중 서명 결제 승인
 
-**Mechanics:** spending requires a threshold of independent signers. It does not hide the transaction, but lets payment authority be separated from any captured laptop, field node or single operator.
+**작동 방식:** 지출에 독립된 서명자들의 임계값 승인이 필요하다. 거래를 숨기지는 않지만, 결제 권한을 캡처된 노트북, 현장 노드 또는 단일 운영자에게서 분리할 수 있다.
 
-**Pros:** strong compromise and insider resistance; accountable approval; no single field device holds complete signing authority; supports recovery.
+**장점:** 침해와 내부자 위험에 강하다. 책임 있는 승인이 가능하다. 어떤 단일 현장 기기도 완전한 서명 권한을 보유하지 않는다. 복구를 지원한다.
 
-**Cons:** coordination and availability; signer/device/account metadata can correlate participants; bad backup design causes loss; public multisig patterns can be identifiable.
+**단점:** 조정과 가용성 문제가 있다. 서명자/기기/계정 메타데이터로 참여자를 연결할 수 있다. 잘못된 백업 설계로 자산을 잃을 수 있다. 공개 다중 서명 패턴은 식별될 수 있다.
 
-**Procedure:** (1) define signers, threshold, limits and recovery before funding; (2) initialize on separate supported hardware/accounts; (3) verify addresses and backups independently; (4) give field workloads only unsigned requisition capability; (5) require out-of-band review of recipient, amount and purpose; (6) test recovery and one-signer loss with small value; (7) rotate a signer after compromise.
+**절차:** (1) 자금을 넣기 전에 서명자, 임계값, 한도, 복구 절차를 정의한다. (2) 별도의 지원 하드웨어/계정에서 초기화한다. (3) 주소와 백업을 각각 독립적으로 확인한다. (4) 현장 워크로드에는 서명되지 않은 요청을 생성하는 권한만 부여한다. (5) 수취인, 금액, 목적을 대역 외에서 검토하도록 요구한다. (6) 소액으로 복구와 서명자 한 명 손실을 테스트한다. (7) 침해 후 서명자를 교체한다.
 
-**Detection:** approval system, signer device and public script/contract provide evidence; defenders alert on policy or signer-set changes. **Captured node:** it should expose at most one low-authority session key or unsigned request; never cache quorum material together.
+**탐지:** 승인 시스템, 서명자 기기, 공개 스크립트/계약이 증거를 제공한다. 방어 담당자는 정책이나 서명자 집합 변경에 경보를 설정한다. **노드가 캡처된 경우:** 권한이 낮은 세션 키 하나나 서명되지 않은 요청만 노출되어야 한다. 정족수 자료를 한곳에 함께 캐시하지 않는다.
 
-## Closed-loop community or event currency
+## <span class="translation-source-anchor" id="closed-loop-community-or-event-currency"></span>폐쇄형 커뮤니티 또는 이벤트 통화
 
-**Mechanics:** a cooperative, conference or private test environment issues credits redeemable only among enrolled participants. Internal transfer may expose less to global payment networks, while the operator controls issuance and redemption.
+**작동 방식:** 협동조합, 콘퍼런스 또는 비공개 테스트 환경에서 등록된 참여자만 사용할 수 있는 크레딧을 발행한다. 내부 이체는 전 세계 결제망에 덜 노출될 수 있지만, 운영자가 발행과 사용을 통제한다.
 
-**Pros:** bounded economic domain; can test offline or privacy-preserving payment UX; limits external card exposure; clear experimental controls.
+**장점:** 경제 활동의 범위가 제한된다. 오프라인 또는 프라이버시 보호 결제 UX를 테스트할 수 있다. 외부 카드 노출을 제한한다. 실험을 명확하게 통제할 수 있다.
 
-**Cons:** small anonymity set; operator and merchants observe activity; limited acceptance and redemption; licensing, consumer-protection and tax rules may apply even to local value.
+**단점:** 익명성 집합이 작다. 운영자와 가맹점이 활동을 관찰한다. 사용처와 환금성이 제한된다. 현지 가치에 대해서도 라이선스, 소비자 보호, 세금 규정이 적용될 수 있다.
 
-**Procedure:** (1) obtain legal/compliance review and publish issuer terms; (2) enroll consenting test participants; (3) cap issuance and prohibit cash-like misuse; (4) use fresh payment requests and minimize public participant identifiers; (5) record aggregate reserves and private individual receipts; (6) test loss/refund/redemption; (7) close the ledger and return residual value as promised.
+**절차:** (1) 법률/규정 준수 검토를 받고 발행자 약관을 공개한다. (2) 동의한 테스트 참여자를 등록한다. (3) 발행 한도를 설정하고 현금 유사 악용을 금지한다. (4) 새로운 결제 요청을 사용하고 공개 참여자 식별자를 최소화한다. (5) 총 준비금과 개별 비공개 영수증을 기록한다. (6) 분실/환불/환금 절차를 테스트한다. (7) 원장을 마감하고 잔여 가치를 약속한 대로 반환한다.
 
-**Detection:** issuer ledger, enrollment, merchant and redemption records reconstruct flows; unusual circular transfers or rapid cash-out warrant review. **Captured wallet:** local balance and counterparties may be exposed; cap value, encrypt state and support issuer-side freeze/reissue with an auditable record.
+**탐지:** 발행자 원장, 등록, 가맹점, 환금 기록으로 자금 흐름을 재구성할 수 있다. 비정상적인 순환 이체나 빠른 현금화는 검토가 필요하다. **지갑이 캡처된 경우:** 로컬 잔액과 거래 상대방이 노출될 수 있다. 가치를 제한하고 상태를 암호화하며, 감사 가능한 기록과 함께 발행자 측 동결/재발급을 지원한다.
 
-## Bitcoin reusable payment codes and private payment instructions
+## <span class="translation-source-anchor" id="bitcoin-reusable-payment-codes-and-private-payment-instructions"></span>Bitcoin 재사용 결제 코드 및 비공개 결제 지침
 
-**Mechanics:** BIP 47 payment codes use a reusable public identifier plus ECDH-derived one-time deposit addresses; BIP 351 specifies a newer private-payment instruction design. They reduce public address reuse while allowing a recipient to publish stable payment instructions. Notification, wallet support, funding and subsequent coin selection still affect privacy.<sup>[[20]](#references)</sup>
+**작동 방식:** BIP 47 결제 코드는 재사용 가능한 공개 식별자와 ECDH에서 파생된 일회용 입금 주소를 사용한다. BIP 351은 더 새로운 비공개 결제 지침 설계를 명시한다. 수취인이 안정적인 결제 지침을 게시할 수 있게 하면서 공개 주소 재사용을 줄인다. 알림, 지갑 지원, 자금 조달, 이후 코인 선택은 여전히 프라이버시에 영향을 준다.<sup>[[20]](#references)</sup>
 
-**Pros:** one public instruction can yield distinct addresses; recipient need not publish every invoice address; compatible wallets can monitor derived payments; useful for repeated lawful donors/customers.
+**장점:** 공개 지침 하나로 서로 다른 주소를 생성할 수 있다. 수취인은 모든 인보이스 주소를 게시할 필요가 없다. 호환되는 지갑은 파생된 결제 내역을 모니터링할 수 있다. 반복적으로 후원하거나 거래하는 합법적인 사용자에게 유용하다.
 
-**Cons:** wallet interoperability varies; notification transactions or published payment code link a relationship context; sender, recipient and public graph still see transactions; careless consolidation or change handling defeats the benefit.
+**단점:** 지갑 간 상호 운용성은 제각각이다. 알림 거래나 게시된 결제 코드가 관계 맥락을 연결한다. 송신자, 수취자, 공개 그래프에는 여전히 거래가 보인다. 부주의한 통합이나 잔돈 처리는 이점을 무효화한다.
 
-**Procedure:** (1) confirm that both maintained wallets support the exact same specification/version; (2) back up and test recovery on a low-value wallet; (3) authenticate the recipient payment code out of band; (4) send a small lawful test; (5) verify that a fresh derived address was used; (6) label the relationship locally and apply coin control; (7) test recovery and refund behavior before relying on it.
+**절차:** (1) 유지 관리되는 두 지갑이 정확히 같은 사양/버전을 지원하는지 확인한다. (2) 소액 지갑에서 백업 및 복구를 테스트한다. (3) 대역 외에서 수취인 결제 코드를 인증한다. (4) 소액의 합법적인 테스트 결제를 보낸다. (5) 새로운 파생 주소가 사용되었는지 확인한다. (6) 관계를 로컬에 표시하고 코인 제어를 적용한다. (7) 의존하기 전에 복구 및 환불 동작을 테스트한다.
 
-**Detection:** analysts examine notification patterns, funding/change, later consolidation and service boundaries; public-code publication identifies the recipient context even when deposit addresses differ. **Capture-resilient OPSEC:** keep spend keys off field devices and expose at most a watch-only relationship view. **Monitoring:** alert on unexpected notification transactions, reused derived addresses, wallet gap-limit/recovery errors and unplanned consolidation.
+**탐지:** 분석가는 알림 패턴, 자금 조달/잔돈, 이후 통합, 서비스 경계를 조사한다. 공개 코드 게시로 입금 주소가 달라도 수취인 맥락이 식별된다. **캡처 복원력 있는 OPSEC:** 현장 기기에는 지출 키를 두지 않고, 많아야 감시 전용 관계 정보만 노출한다. **모니터링:** 예상치 못한 알림 거래, 파생 주소 재사용, 지갑의 gap-limit/복구 오류, 계획되지 않은 통합에 경보를 설정한다.
 
-## EVM stealth addresses (ERC-5564)
+## <span class="translation-source-anchor" id="evm-stealth-addresses-erc-5564"></span>EVM 스텔스 주소 (ERC-5564)
 
-**Mechanics:** a sender derives a one-time stealth account from a recipient's stealth meta-address and publishes an announcement containing an ephemeral public key and view tag. The recipient scans announcements with a viewing key and derives the corresponding spend key. Recipient linkage improves, but sender, amount/token, gas, announcement and later spending remain visible.<sup>[[21]](#references)</sup>
+**작동 방식:** 송신자는 수취인의 스텔스 메타 주소에서 일회용 스텔스 계정을 파생하고, 임시 공개 키와 뷰 태그가 포함된 알림을 게시한다. 수취인은 보기 키로 알림을 검색하고 해당 지출 키를 파생한다. 수취인 연결 가능성은 개선되지만 송신자, 금액/토큰, 가스, 알림, 이후 지출은 계속 공개된다.<sup>[[21]](#references)</sup>
 
-**Pros:** non-interactive fresh receiver address; reusable meta-address; separate viewing and spending roles; works across supported EVM assets/applications.
+**장점:** 상호작용 없이 새로운 수신 주소를 생성한다. 메타 주소를 재사용할 수 있다. 보기와 지출 역할을 분리한다. 지원되는 EVM 자산/애플리케이션에서 작동한다.
 
-**Cons:** announcement scanning and spam; funding gas for the new address can relink it; sender knows recipient; public token/amount and eventual consolidation remain; implementation and wallet support vary.
+**단점:** 알림 검색과 스팸 문제가 있다. 새 주소의 가스 자금을 조달하면 다시 연결될 수 있다. 송신자는 수취인을 안다. 공개 토큰/금액과 이후 통합이 계속 드러난다. 구현과 지갑 지원은 제각각이다.
 
-**Procedure:** (1) use an audited maintained implementation on a test network first; (2) generate separate viewing and spending material and back it up; (3) authenticate the meta-address; (4) send a low-value test and announcement; (5) scan and derive the stealth account; (6) test supported gas sponsorship without a personal funding edge; (7) record public fields and preserve lawful accounting.
+**절차:** (1) 테스트 네트워크에서 먼저 감사되었고 유지 관리되는 구현을 사용한다. (2) 별도의 보기 자료와 지출 자료를 생성하고 백업한다. (3) 메타 주소를 인증한다. (4) 소액 테스트와 알림을 보낸다. (5) 스텔스 계정을 검색하고 파생한다. (6) 개인 자금 조달 연결 없이 지원되는 가스 대납을 테스트한다. (7) 공개 필드를 기록하고 합법적인 회계 기록을 보존한다.
 
-**Detection:** follow announcement caller, token/amount, timing, gas sponsor, spending and consolidation; a view key can prove receipt without granting spend. **Capture-resilient OPSEC:** a networked scanner should have only the viewing role where supported; keep spend and recovery keys elsewhere. **Monitoring:** alert on malformed/spam announcements, view-key access, unexpected spend derivation and stealth outputs moved without approval.
+**탐지:** 알림 호출자, 토큰/금액, 시점, 가스 후원자, 지출, 통합을 추적한다. 보기 키로 지출 권한을 부여하지 않고도 수신 사실을 증명할 수 있다. **캡처 복원력 있는 OPSEC:** 지원되는 경우 네트워크 연결 스캐너에는 보기 역할만 부여한다. 지출 키와 복구 키는 다른 곳에 보관한다. **모니터링:** 형식이 잘못되었거나 스팸인 알림, 보기 키 접근, 예상치 못한 지출 키 파생, 승인 없이 이동된 스텔스 출력에 경보를 설정한다.
 
 ## Liquid Confidential Transactions
 
-**Mechanics:** Liquid blinds output amounts and asset types by default using commitments and proofs while leaving the transaction graph, input/output count, fee and block time visible. Peg-in/peg-out and service boundaries remain linkable, and users can selectively disclose blinding data.<sup>[[22]](#references)</sup>
+**작동 방식:** Liquid는 기본적으로 커밋먼트와 증명을 사용해 출력 금액과 자산 유형을 블라인드 처리하는 한편, 거래 그래프, 입출력 수, 수수료, 블록 시점은 공개한다. 페그인/페그아웃과 서비스 경계는 계속 연결될 수 있으며, 사용자는 블라인딩 데이터를 선택적으로 공개할 수 있다.<sup>[[22]](#references)</sup>
 
-**Pros:** confidential amount and asset type by default; fast sidechain settlement; selective audit through blinding keys/descriptors; hides commercially sensitive values from public observers.
+**장점:** 기본적으로 금액과 자산 유형을 기밀 처리한다. 사이드체인에서 빠르게 정산한다. 블라인딩 키/디스크립터를 통해 선택적으로 감사할 수 있다. 공개 관찰자에게 상업적으로 민감한 가치를 숨긴다.
 
-**Cons:** graph structure and timing remain; federation/bridge and exchange trust; peg boundaries and unconfidential outputs; wallet/node/network records; receiver and sender know their transaction.
+**단점:** 그래프 구조와 시점은 계속 드러난다. 연합체/브리지 및 거래소에 대한 신뢰가 필요하다. 페그 경계와 비기밀 출력이 남는다. 지갑/노드/네트워크 기록도 남고 송신자와 수취자는 자신의 거래를 안다.
 
-**Procedure:** (1) select a maintained Liquid wallet and verify its backup model; (2) use testnet or a small lawful amount; (3) receive to a confidential address and verify the wallet marks the output blinded; (4) send a test confidential transaction; (5) inspect which explorer fields remain public; (6) export only the scoped blinding proof needed for audit; (7) document peg/exchange boundaries and reconcile funds.
+**절차:** (1) 유지 관리되는 Liquid 지갑을 선택하고 백업 모델을 확인한다. (2) 테스트넷이나 소액의 합법적인 금액을 사용한다. (3) 기밀 주소로 수신하고 지갑에서 출력이 블라인드 처리된 것으로 표시되는지 확인한다. (4) 테스트 기밀 거래를 보낸다. (5) 탐색기에서 어떤 필드가 공개 상태로 남는지 확인한다. (6) 감사에 필요한 범위로 제한된 블라인딩 증명만 내보낸다. (7) 페그/거래소 경계를 문서화하고 자금을 정산한다.
 
-**Detection:** analyze visible graph/fee/time, peg and exchange records, network metadata and later unblinding evidence; do not infer hidden amount or asset. **Capture-resilient OPSEC:** separate spend seed, blinding/view data and watch-only operations. **Monitoring:** alert on accidental unconfidential addresses, unknown peg requests, descriptor changes and unapproved unblinding-key export.
+**탐지:** 공개 그래프/수수료/시점, 페그 및 거래소 기록, 네트워크 메타데이터, 이후의 언블라인딩 증거를 분석한다. 숨겨진 금액이나 자산을 추론하지 않는다. **캡처 복원력 있는 OPSEC:** 지출 시드, 블라인딩/보기 데이터, 감시 전용 작업을 분리한다. **모니터링:** 실수로 사용된 비기밀 주소, 알 수 없는 페그 요청, 디스크립터 변경, 승인되지 않은 언블라인딩 키 내보내기에 경보를 설정한다.
 
-## General payment or state channel
+## <span class="translation-source-anchor" id="general-payment-or-state-channel"></span>일반 결제 또는 상태 채널
 
-**Mechanics:** participants lock funds, exchange signed off-chain state updates and publish only opening, closing or disputed state on chain. Intermediate payments are not globally broadcast, but peers and routing/intermediary services observe their portion and endpoints must retain the latest enforceable state.<sup>[[23]](#references)</sup>
+**작동 방식:** 참여자들은 자금을 예치하고, 서명된 오프체인 상태 업데이트를 주고받으며, 온체인에는 개설, 종료, 분쟁 상태만 게시한다. 중간 결제는 전역에 공개되지 않지만, 피어와 라우팅/중개 서비스는 자신이 관여한 부분을 관찰하고, 종단은 가장 최신의 강제 가능한 상태를 보존해야 한다.<sup>[[23]](#references)</sup>
 
-**Pros:** many fast low-fee private-to-public-ledger interactions; less global transaction detail; bounded channel balance; useful for metered services and repeated counterparties.
+**장점:** 공개 원장에 여러 차례 빠르고 수수료가 낮은 비공개 상호작용을 기록할 수 있다. 전역에 공개되는 거래 세부 정보가 줄어든다. 채널 잔액이 제한된다. 사용량 기반 서비스와 반복 거래 상대방에 유용하다.
 
-**Cons:** channel peers know one another and can retain updates; opening/closing/value/timing correlate; online monitoring may be required during challenge windows; implementation and liquidity risk; not a large anonymity set by itself.
+**단점:** 채널 피어는 서로를 알고 업데이트를 보존할 수 있다. 개설/종료/금액/시점이 서로 연계될 수 있다. 챌린지 기간 중 온라인 모니터링이 필요할 수 있다. 구현과 유동성 위험이 있으며, 그 자체로는 익명성 집합이 크지 않다.
 
-**Procedure:** (1) choose a maintained audited implementation and understand its dispute window; (2) open a low-value test channel between owned parties; (3) exchange signed state updates with unique nonces; (4) back up the latest enforceable state; (5) close cooperatively; (6) rehearse stale-state rejection on testnet; (7) preserve accounting and channel-peer records.
+**절차:** (1) 유지 관리되고 감사된 구현을 선택하고 분쟁 기간을 이해한다. (2) 소유한 당사자 간에 소액 테스트 채널을 연다. (3) 고유한 논스로 서명된 상태 업데이트를 교환한다. (4) 가장 최신의 강제 가능한 상태를 백업한다. (5) 협력적으로 종료한다. (6) 테스트넷에서 오래된 상태가 거부되는지 연습한다. (7) 회계 기록과 채널 피어 기록을 보존한다.
 
-**Detection:** public chain exposes lifecycle/disputes; peers, watch services and application transport expose off-chain timing and parties. **Capture-resilient OPSEC:** cap hot balance and keep the latest signed state in an encrypted recoverable store separate from field nodes. **Monitoring:** watch continuously for stale-state publication, missed backup, peer-key change and an approaching challenge deadline.
+**탐지:** 공개 체인에는 수명 주기/분쟁이 드러난다. 피어, 감시 서비스, 애플리케이션 전송 계층에는 오프체인 시점과 당사자가 드러난다. **캡처 복원력 있는 OPSEC:** 핫 잔액을 제한하고, 최신 서명 상태를 현장 노드와 분리된 암호화된 복구 가능 저장소에 보관한다. **모니터링:** 오래된 상태의 게시, 백업 누락, 피어 키 변경, 임박한 챌린지 마감 시간을 지속적으로 감시한다.
 
-## Mobile carrier billing
+## <span class="translation-source-anchor" id="mobile-carrier-billing"></span>모바일 통신사 결제
 
-**Mechanics:** an online service charges a purchase to a mobile subscription or prepaid balance through the carrier billing system. The merchant may receive a carrier authorization instead of card/bank details, while the carrier knows the subscriber/line, device/network context, merchant, amount and time.<sup>[[24]](#references)</sup>
+**작동 방식:** 온라인 서비스가 통신사 결제 시스템을 통해 구매 금액을 모바일 구독 요금이나 선불 잔액에 청구한다. 가맹점은 카드/은행 정보 대신 통신사 승인을 받을 수 있지만, 통신사는 가입자/회선, 기기/네트워크 맥락, 가맹점, 금액, 시점을 안다.<sup>[[24]](#references)</sup>
 
-**Pros:** no card number at the merchant; broad phone availability; usable for low-value digital goods; carrier can cap and reverse charges.
+**장점:** 가맹점에 카드 번호를 제공하지 않는다. 휴대전화에서 폭넓게 사용할 수 있다. 저가 디지털 상품에 사용할 수 있다. 통신사가 청구 한도를 설정하고 취소할 수 있다.
 
-**Cons:** strongly identified by SIM/account and often device; small limits and high fees; merchant category restrictions; account takeover/SIM-swap risk; carrier and aggregator create a complete transaction trail.
+**단점:** SIM/계정, 그리고 대개 기기를 통해 신원이 강하게 식별된다. 한도가 낮고 수수료가 높다. 가맹점 업종 제한이 있다. 계정 탈취/SIM 스와핑 위험이 있다. 통신사와 집계업체가 전체 거래 내역을 보유한다.
 
-**Procedure:** (1) confirm service availability, limit, fee and refund terms with the organization carrier account; (2) enable it only on a dedicated organization line if justified; (3) set the lowest useful spend cap; (4) purchase a benign test item; (5) verify merchant and carrier receipts; (6) disable recurring authorization; (7) reconcile and turn off the feature after the assessment.
+**절차:** (1) 조직 통신사 계정으로 서비스 이용 가능 여부, 한도, 수수료 및 환불 조건을 확인한다. (2) 타당한 경우에만 전용 조직 회선에서 활성화한다. (3) 필요한 최소 지출 한도를 설정한다. (4) 무해한 테스트 항목을 구매한다. (5) 판매자 및 통신사 영수증을 확인한다. (6) 반복 결제를 비활성화한다. (7) 평가가 끝나면 정산하고 기능을 끈다.
 
-**Detection:** carrier, aggregator and merchant records join line, subscriber, IP/device and charge; enterprise telecom invoices expose it. **Capture-resilient OPSEC:** do not use a personal number and require carrier-account MFA outside the field device. **Monitoring:** enable instant charge/SIM-change alerts and stop on unexpected premium-service enrollment, forwarding or account recovery.
+**탐지:** 통신사, 애그리게이터 및 판매자 기록을 통해 회선, 가입자, IP/기기 및 요금이 연결되며, 기업 통신 요금 청구서에도 기록이 드러난다. **캡처에 견디는 OPSEC:** 개인 번호를 사용하지 말고, 현장 기기 외부에서 통신사 계정 MFA를 요구한다. **모니터링:** 요금 부과 및 SIM 변경 즉시 알림을 활성화하고, 예상하지 못한 프리미엄 서비스 가입, 착신 전환 또는 계정 복구가 발생하면 중단한다.
 
-## Open-banking payment initiation
+## <span class="translation-source-anchor" id="open-banking-payment-initiation"></span>오픈 뱅킹 결제 개시
 
-**Mechanics:** with explicit user consent, a regulated payment-initiation service provider (PISP) asks the account-servicing bank to initiate a transfer. The merchant may not receive card credentials, but the PISP and banks retain regulated payer, payee, consent, device and transaction records.<sup>[[25]](#references)</sup>
+**작동 방식:** 사용자가 명시적으로 동의하면 규제 대상 결제 개시 서비스 제공자(PISP)가 계좌 서비스 은행에 이체 개시를 요청한다. 판매자는 카드 자격 증명을 받지 않을 수 있지만, PISP와 은행은 규제에 따라 지급인, 수취인, 동의, 기기 및 거래 기록을 보관한다.<sup>[[25]](#references)</sup>
 
-**Pros:** no reusable card number at checkout; strong bank authentication; exact account-to-account settlement; consent and status APIs; clear reconciliation.
+**장점:** 결제 시 재사용 가능한 카드 번호가 노출되지 않는다. 강력한 은행 인증, 정확한 계좌 간 결제, 동의 및 상태 API, 명확한 대사가 가능하다.
 
-**Cons:** not anonymous to banks/PISP; payee often sees legal account details or reference; phishing/redirect risk; jurisdiction and refund protections vary; consent metadata adds another observer.
+**단점:** 은행/PISP에는 익명성이 없다. 수취인은 법적 계좌 정보나 참조 정보를 확인하는 경우가 많다. 피싱/리디렉션 위험이 있다. 관할권과 환불 보호는 다를 수 있다. 동의 메타데이터로 관찰자가 하나 더 추가된다.
 
-**Procedure:** (1) verify that the PISP is currently regulated and the merchant callback domain is authentic; (2) start from the merchant request; (3) review payee, amount, reference and requested consent at the bank; (4) authorize only the single payment; (5) verify final status independently; (6) revoke residual consent if any; (7) retain receipt and reconcile.
+**절차:** (1) PISP가 현재 규제 대상인지, 판매자 콜백 도메인이 진짜인지 확인한다. (2) 판매자 요청에서 시작한다. (3) 은행에서 수취인, 금액, 참조 정보 및 요청된 동의를 검토한다. (4) 단일 결제만 승인한다. (5) 최종 상태를 별도로 확인한다. (6) 남아 있는 동의가 있다면 철회한다. (7) 영수증을 보관하고 대사한다.
 
-**Detection:** bank/PISP/merchant logs and transfer references provide strong attribution. **Capture-resilient OPSEC:** keep banking authentication and recovery off operational/field devices; the device should hold only a paid-service entitlement. **Monitoring:** use bank transaction/consent alerts and investigate new PISP grants, changed payee or status callbacks outside the expected session.
+**탐지:** 은행/PISP/판매자 로그와 이체 참조 정보는 강력한 귀속 근거를 제공한다. **캡처에 견디는 OPSEC:** 은행 인증 및 계정 복구 기능을 운영/현장 기기에서 분리한다. 기기에는 유료 서비스 이용 권한만 보유해야 한다. **모니터링:** 은행 거래/동의 알림을 사용하고, 예상된 세션 외부에서 새로운 PISP 권한 부여, 수취인 변경 또는 상태 콜백이 발생하면 조사한다.
 
-## Platform wallet, app-store balance or in-app credit
+## <span class="translation-source-anchor" id="platform-wallet-app-store-balance-or-in-app-credit"></span>플랫폼 지갑, 앱 스토어 잔액 또는 인앱 크레딧
 
-**Mechanics:** a platform bills the user or redeems account credit, then issues a signed receipt or entitlement to an application. The app developer may not receive the original funding instrument, while the platform maps account, device, funding, product and redemption.<sup>[[26]](#references)</sup>
+**작동 방식:** 플랫폼이 사용자에게 요금을 청구하거나 계정 크레딧을 사용한 뒤, 애플리케이션에 서명된 영수증 또는 이용 권한을 발급한다. 앱 개발자는 원래의 자금 조달 수단을 받지 않을 수 있지만, 플랫폼은 계정, 기기, 자금 조달, 상품 및 사용 내역을 연결한다.<sup>[[26]](#references)</sup>
 
-**Pros:** merchant/developer gets no primary PAN; fraud/refund and family/business controls; small prepaid balance can cap exposure; signed receipts simplify entitlement verification.
+**장점:** 판매자/개발자가 기본 PAN을 받지 않는다. 사기/환불 및 가족/기업용 관리 기능이 있다. 소액 선불 잔액으로 노출을 제한할 수 있다. 서명된 영수증으로 이용 권한 확인이 간편해진다.
 
-**Cons:** platform account is a strong identity and behavior hub; device and storefront geography; gift-balance purchase/redemption trail; limited cash-out; fraud controls can freeze funds; not cross-platform money.
+**단점:** 플랫폼 계정은 강력한 신원 및 행동 정보 허브다. 기기 및 스토어프런트 지역 정보가 드러난다. 기프트 잔액의 구매/사용 내역이 남는다. 현금 인출이 제한적이다. 사기 방지 조치로 자금이 동결될 수 있다. 플랫폼 간에 통용되는 화폐가 아니다.
 
-**Procedure:** (1) use an organization-managed platform account where policy permits; (2) review funding, region, refund and transferable-value rules; (3) add only the approved budget; (4) purchase a benign product through the official store; (5) verify the application receives only expected receipt fields; (6) disable recurring purchase; (7) reconcile and remove the account from operational hardware.
+**절차:** (1) 정책이 허용하는 경우 조직 관리 플랫폼 계정을 사용한다. (2) 자금 조달, 지역, 환불 및 양도 가능한 가치 관련 규칙을 검토한다. (3) 승인된 예산만 추가한다. (4) 공식 스토어에서 무해한 제품을 구매한다. (5) 애플리케이션이 예상된 영수증 필드만 받는지 확인한다. (6) 반복 구매를 비활성화한다. (7) 정산하고 운영 하드웨어에서 계정을 제거한다.
 
-**Detection:** platform receipts/server notifications, account/device login and funding records reconstruct the purchase. **Capture-resilient OPSEC:** never sign a field node into a personal store account; provide only a scoped app entitlement where possible. **Monitoring:** enable new-device/purchase alerts and investigate receipt replay, family/account changes or unexpected restore events.
+**탐지:** 플랫폼 영수증/서버 알림, 계정/기기 로그인 및 자금 조달 기록을 통해 구매 내역을 재구성할 수 있다. **캡처에 견디는 OPSEC:** 현장 노드에서 개인 스토어 계정에 로그인하지 않는다. 가능하면 범위가 제한된 앱 이용 권한만 제공한다. **모니터링:** 새 기기/구매 알림을 활성화하고, 영수증 재사용, 가족/계정 변경 또는 예상하지 못한 복원 이벤트가 발생하면 조사한다.
 
-## Mutual credit, clearing or periodic net settlement
+## <span class="translation-source-anchor" id="mutual-credit-clearing-or-periodic-net-settlement"></span>상호 신용, 청산 또는 정기 순액 결제
 
-**Mechanics:** participants record obligations in a private ledger and periodically settle only each net position. Individual service events need not create separate public payments, but the ledger operator and counterparties retain detailed attribution.
+**작동 방식:** 참여자들은 비공개 원장에 채무를 기록하고 정기적으로 각자의 순잔액만 결제한다. 개별 서비스 이벤트마다 공개 결제가 발생할 필요는 없지만, 원장 운영자와 거래 상대방은 상세한 귀속 정보를 보유한다.
 
-**Pros:** fewer external transactions and fees; public observers see only net settlement; works for repeated organizations; explicit credit limits contain exposure.
+**장점:** 외부 거래와 수수료가 줄어든다. 공개 관찰자는 순액 결제만 확인한다. 반복 거래를 하는 조직에 적합하다. 명시적인 신용 한도로 노출을 제한할 수 있다.
 
-**Cons:** centralized ledger is complete evidence and a fraud target; counterparty/default risk; legal/accounting/tax duties; small membership set; unusual net transfers can still reveal relationships.
+**단점:** 중앙화된 원장은 모든 증거를 담고 있어 사기 표적이 된다. 거래 상대방/채무불이행 위험이 있다. 법률/회계/세무상 의무가 따른다. 참여자가 소수로 제한된다. 이례적인 순이체로도 관계가 드러날 수 있다.
 
-**Procedure:** (1) use only identified consenting organizations with legal/accounting approval; (2) define unit, credit limit, settlement interval and dispute rules; (3) record every obligation with immutable approval; (4) let separate finance roles calculate and approve net positions; (5) settle through an ordinary lawful rail; (6) reconcile individual lines to the settlement; (7) close access and retain records under policy.
+**절차:** (1) 법률/회계 승인을 받은, 신원이 확인되고 동의한 조직만 이용한다. (2) 단위, 신용 한도, 결제 주기 및 분쟁 규칙을 정의한다. (3) 모든 채무를 변경 불가능한 승인 기록과 함께 기록한다. (4) 별도의 재무 담당자가 순잔액을 계산하고 승인하도록 한다. (5) 일반적이고 합법적인 결제 수단으로 결제한다. (6) 개별 항목을 결제 내역과 대사한다. (7) 정책에 따라 접근 권한을 종료하고 기록을 보관한다.
 
-**Detection:** ledger, invoices, approvals and final bank/chain settlement provide ground truth; analysts should not infer missing gross activity solely from the net transfer. **Capture-resilient OPSEC:** operational devices can submit bounded requisitions but cannot edit balances or authorize settlement. **Monitoring:** alert on credit-limit breach, backdated entries, administrator changes, reconciliation mismatch and settlement to a new beneficiary.
+**탐지:** 원장, 청구서, 승인 기록 및 최종 은행/체인 결제는 사실에 대한 근거를 제공한다. 분석가는 순이체만으로 누락된 총액 거래를 추론해서는 안 된다. **캡처에 견디는 OPSEC:** 운영 기기는 범위가 제한된 지출 요청을 제출할 수 있지만, 잔액을 수정하거나 결제를 승인할 수는 없다. **모니터링:** 신용 한도 초과, 소급 입력, 관리자 변경, 대사 불일치 및 새 수취인에게 결제하는 경우 알림을 설정한다.
 
-## Capture/compromise exposure matrix
+## <span class="translation-source-anchor" id="capturecompromise-exposure-matrix"></span>캡처/침해 노출 매트릭스
 
-This applies a seizure/loss test to every family. The objective is to limit spend authority and unrelated identity disclosure while retaining lawful accounting—not to erase transactions or defeat an investigation.
+이 매트릭스는 각 계열에 압수/분실 테스트를 적용한다. 목적은 합법적인 회계 처리를 유지하면서 지출 권한과 무관한 신원 정보의 노출을 제한하는 것이며, 거래 기록을 지우거나 수사를 방해하는 것이 아니다.
 
-| Technique family | A captured wallet/device/account can reveal | Minimum authorized control |
+| 기술 계열 | 압수된 지갑/기기/계정에서 드러날 수 있는 정보 | 최소 승인 통제 |
 |---|---|---|
-| Cash, money order, COD, physical bearer value | receipts, serials, notes, remaining bearer value and physical contacts | carry only approved amount; separate private accounting; prompt loss report; no false records |
-| Prepaid, gift, voucher, service credits | balance, issuer, activation, redemption and account/session tokens | low balance; one purpose; truthful registration; issuer freeze/revocation where available |
-| Virtual/tokenized card, wallet token, payment app | issuer account, device token, transactions, recovery and merchant history | device lock; transaction alerts; merchant scope; remote issuer suspension; no shared recovery account |
-| Bank compartment, delegated procurement, red-team procurement | organization, approvers, vendor, invoices and project | role separation; least-privilege subaccount; finance credentials never on operational/field nodes |
-| Invoice, escrow, batch settlement | counterparty, purpose, pending approval, coordinator or dispute trail | single-use request; separate approver; limited session; central authoritative ledger |
-| Bitcoin, Silent Payments, PayJoin/CoinJoin | seed/keys, labels, addresses, transaction graph and network configuration | hardware/offline signing; encrypted wallet; passphrase limits; watch-only field view; documented recovery |
-| Lightning/BOLT 12 | seed, channels, invoices, peers/LSP and payment database | minimal hot balance; encrypted backup; separate node identity; close/recover per documented plan |
-| Monero, Zcash, MWEB, ZK applications | spend/view keys, local wallet history, RPC and boundary transactions | separate spend/view roles; hardware support where available; no exchange session on field node |
-| Stablecoins, swaps, bridges and DEX | transparent graph, approvals, RPC/front-end state and destination assets | revoke allowances; verified contracts; low-value test; complete reconciliation |
-| Cashu, Fedimint, Taler, Privacy Pass | bearer tokens, mint/federation/exchange, issuance/redemption cache | small balance; encrypted backup as protocol supports; redeem/reissue; never colocate funding credential |
-| Paymaster, multisig/threshold | session key, one signer, pending operations and sponsor policy | narrow session key; independent quorum; signer rotation; field device cannot reach threshold |
-| Mixer/peel/structuring, nominees/fronts, refund/gambling abuse | incriminating provider, communications, graph and participant records | no operational use; emulate with synthetic/testnet evidence only |
-| Community/event currency | enrollment, local balance, counterparties and redemption | capped value; issuer freeze/reissue; consent and private auditable ledger |
-| Reusable Bitcoin/EVM stealth address | payment/view/spend keys, relationship metadata, announcements and derived outputs | watch/view-only network role; offline/hardware spend role; no personal funding session |
-| Liquid confidential/state channels | seed, blinding data/latest state, peers, boundaries and disputes | separate spend/view/state backup; low hot balance; independent dispute monitor |
-| Carrier/open-banking/platform billing | phone/bank/store account, consent, receipt, device and funding source | organization account; external MFA; low limit; no personal account on field hardware |
-| Mutual-credit clearing | members, obligations, limits, approvals and settlement ledger | operational requisition only; separate immutable ledger and dual finance approval |
+| 현금, 머니오더, COD, 실물 무기명 가치 | 영수증, 일련번호, 메모, 남은 무기명 가치 및 오프라인 접점 | 승인된 금액만 휴대한다. 별도의 비공개 회계를 유지한다. 분실을 신속히 신고한다. 허위 기록을 만들지 않는다. |
+| 선불, 기프트, 바우처, 서비스 크레딧 | 잔액, 발행자, 활성화, 사용 및 계정/세션 토큰 | 잔액을 낮게 유지한다. 용도를 하나로 제한한다. 사실대로 등록한다. 가능한 경우 발행자를 통한 동결/취소를 한다. |
+| 가상/토큰화 카드, 지갑 토큰, 결제 앱 | 발급사 계정, 기기 토큰, 거래, 복구 및 판매자 내역 | 기기 잠금을 설정한다. 거래 알림을 활성화한다. 판매자 범위를 제한한다. 발급사를 통한 원격 정지를 설정한다. 복구 계정을 공유하지 않는다. |
+| 은행 분리 계정, 위임 조달, 레드팀 조달 | 조직, 승인자, 공급업체, 청구서 및 프로젝트 | 역할을 분리한다. 최소 권한 하위 계정을 사용한다. 재무 자격 증명을 운영/현장 노드에 두지 않는다. |
+| 청구서, 에스크로, 일괄 결제 | 거래 상대방, 목적, 대기 중인 승인, 조정자 또는 분쟁 내역 | 일회성 요청을 사용한다. 승인자를 분리한다. 세션을 제한한다. 중앙의 권위 있는 원장을 유지한다. |
+| Bitcoin, Silent Payments, PayJoin/CoinJoin | 시드/키, 라벨, 주소, 거래 그래프 및 네트워크 구성 | 하드웨어/오프라인 서명을 사용한다. 지갑을 암호화한다. 패스프레이즈 사용을 제한한다. 현장에는 감시 전용 보기만 둔다. 복구 절차를 문서화한다. |
+| Lightning/BOLT 12 | 시드, 채널, 인보이스, 피어/LSP 및 결제 데이터베이스 | 핫 잔액을 최소화한다. 암호화된 백업을 유지한다. 노드 신원을 분리한다. 문서화된 계획에 따라 채널을 닫고 복구한다. |
+| Monero, Zcash, MWEB, ZK 애플리케이션 | 지출/보기 키, 로컬 지갑 내역, RPC 및 경계 거래 | 지출/보기 역할을 분리한다. 가능한 경우 하드웨어를 지원한다. 현장 노드에서 거래소 세션을 사용하지 않는다. |
+| 스테이블코인, 스왑, 브리지 및 DEX | 투명한 그래프, 승인, RPC/프런트엔드 상태 및 목적지 자산 | 허용 한도를 취소한다. 검증된 컨트랙트를 사용한다. 소액 테스트를 한다. 완전한 대사를 수행한다. |
+| Cashu, Fedimint, Taler, Privacy Pass | 무기명 토큰, 민트/연합/거래소, 발행/사용 캐시 | 잔액을 작게 유지한다. 프로토콜이 지원하는 대로 암호화된 백업을 한다. 상환/재발행한다. 자금 조달 자격 증명을 같은 위치에 두지 않는다. |
+| Paymaster, 멀티시그/임계값 | 세션 키, 서명자 하나, 대기 중인 작업 및 스폰서 정책 | 세션 키의 범위를 좁힌다. 독립적인 정족수를 요구한다. 서명자를 교체한다. 현장 기기가 임계값에 도달하지 못하게 한다. |
+| 믹서/필링/구조화, 명의 대여자/위장 조직, 환불/도박 악용 | 유죄를 입증할 제공자, 통신 내역, 그래프 및 참여자 기록 | 운영에 사용하지 않는다. 합성/테스트넷 증거만으로 모의한다. |
+| 커뮤니티/이벤트 화폐 | 가입 정보, 현지 잔액, 거래 상대방 및 상환 내역 | 가치를 한도로 제한한다. 발행자 동결/재발행 기능을 둔다. 동의 및 비공개 감사 가능 원장을 사용한다. |
+| 재사용 가능한 Bitcoin/EVM 스텔스 주소 | 결제/보기/지출 키, 관계 메타데이터, 공지 및 파생 출력 | 네트워크 역할은 감시/보기 전용으로 둔다. 지출 역할은 오프라인/하드웨어로 분리한다. 개인 자금 조달 세션을 사용하지 않는다. |
+| Liquid 기밀 거래/상태 채널 | 시드, 블라인딩 데이터/최신 상태, 피어, 경계 및 분쟁 | 지출/보기/상태 백업을 분리한다. 핫 잔액을 낮게 유지한다. 독립적인 분쟁 모니터를 둔다. |
+| 통신사/오픈 뱅킹/플랫폼 청구 | 전화/은행/스토어 계정, 동의, 영수증, 기기 및 자금 출처 | 조직 계정을 사용한다. 외부 MFA를 사용한다. 한도를 낮게 설정한다. 현장 하드웨어에서 개인 계정을 사용하지 않는다. |
+| 상호 신용 청산 | 회원, 채무, 한도, 승인 및 결제 원장 | 운영에서는 지출 요청만 허용한다. 별도의 변경 불가능한 원장과 재무 담당자 2인의 승인을 사용한다. |
 
-## Monitoring possible discovery or payment compromise
+## <span class="translation-source-anchor" id="monitoring-possible-discovery-or-payment-compromise"></span>발견 또는 결제 침해 가능성 모니터링
 
-Payment denial, a compliance review or a wallet going offline does not prove that an investigation exists. Monitor only accounts, ledgers and infrastructure the organization is entitled to observe; never probe providers or counterparties to test whether they are cooperating with investigators.
+결제가 거부되거나, 컴플라이언스 검토가 이루어지거나, 지갑이 오프라인이 되었다고 해서 수사가 진행 중이라는 뜻은 아니다. 조직이 관찰할 권한이 있는 계정, 원장 및 인프라만 모니터링한다. 수사기관에 협조하는지 확인하려고 제공자나 거래 상대방을 조사하지 않는다.
 
-| Covered techniques | Safe monitoring signals | Freeze/stop condition |
+| 대상 기술 | 안전한 모니터링 신호 | 동결/중단 조건 |
 |---|---|---|
-| Cash, money order/COD, prepaid/gift/voucher, physical bearer value | inventory/receipt mismatch, duplicate serial, unexpected redemption/refund or loss report | missing instrument, redemption outside approved order, altered receipt or custody break |
-| Virtual/tokenized card, payment app, bank/ACH/wire, open banking, carrier/platform billing | issuer/bank/platform alerts, new device/consent/payee, token reuse, SIM/account recovery | unknown authorization, payee change, new recovery factor, SIM swap or recurring charge |
-| Account/merchant compartment, controlled/delegated procurement, service credits | IdP/vendor project, role/token/budget change, invoice and consumption | cross-project token, unknown admin, limit breach, invoice mismatch or unsupported destination |
-| Invoice, escrow, pooled settlement, mutual credit | request expiry, approval/release, ledger integrity, reconciliation and beneficiary change | altered amount/payee, backdated ledger, unilateral release or unreconciled batch |
-| Bitcoin address/coin control, Silent Payments, BIP47/BIP351 | watch-only transactions, notification/scan state, address reuse, UTXO labels and consolidation | unknown spend, reused recipient output, wallet gap/recovery failure or unapproved merge |
-| PayJoin/CoinJoin | proposal inputs/outputs/fees, coordinator availability, final transaction equality | substituted output, excessive fee, unexpected input disclosure or coordinator policy change |
-| Lightning/BOLT12/general channels | channel backup, invoice/offer use, liquidity, peer/LSP and chain dispute | unknown invoice payment, peer-key change, stale close or approaching dispute deadline |
-| Monero/Zcash/MWEB/Liquid CT | view/watch events, pool/domain/address type, descriptor and boundary transaction | spend without approval, transparent/unconfidential downgrade, key export or unknown boundary |
-| Ethereum ZK, stealth addresses, paymaster, stablecoin | contract/announcement, RPC/bundler, gas sponsor, allowance/session key and issuer action | wrong contract/public field, unknown approval/spend, paymaster change or issuer freeze |
-| Cashu/Fedimint/Taler/Privacy Pass | mint/federation/exchange health, token double-spend/replay, gateway and bearer balance | unknown redemption, mint key/terms change, restore failure or balance inconsistency |
-| Swaps/bridges/DEX | verified contract, allowance, both-chain confirmations, rate and destination | contract/route mismatch, unlimited approval, missing destination or bridge incident |
-| Multisig/threshold | signer-set/policy change, pending proposal, quorum and recovery audit | unknown proposal/signer, threshold reduction, recovery activation or policy bypass |
-| Mixer/peel/structuring, nominees/fronts, NFT/gambling/refund abuse | synthetic lab ground truth and detection output only | any real account, person or value entering the emulation: stop immediately |
+| 현금, 머니오더/COD, 선불/기프트/바우처, 실물 무기명 가치 | 재고/영수증 불일치, 중복 일련번호, 예상하지 못한 사용/환불 또는 분실 신고 | 수단 누락, 승인된 주문 외 사용, 변경된 영수증 또는 보관 이력 단절 |
+| 가상/토큰화 카드, 결제 앱, 은행/ACH/전신 송금, 오픈 뱅킹, 통신사/플랫폼 청구 | 발급사/은행/플랫폼 알림, 새 기기/동의/수취인, 토큰 재사용, SIM/계정 복구 | 알 수 없는 승인, 수취인 변경, 새로운 복구 요소, SIM 스왑 또는 반복 청구 |
+| 계정/판매자 분리 계정, 통제/위임 조달, 서비스 크레딧 | IdP/공급업체 프로젝트, 역할/토큰/예산 변경, 청구서 및 사용량 | 프로젝트 간 토큰 사용, 알 수 없는 관리자, 한도 초과, 청구서 불일치 또는 근거 없는 목적지 |
+| 청구서, 에스크로, 공동 결제, 상호 신용 | 요청 만료, 승인/해제, 원장 무결성, 대사 및 수취인 변경 | 금액/수취인 변경, 소급 원장 입력, 단독 해제 또는 대사되지 않은 일괄 결제 |
+| Bitcoin 주소/코인 컨트롤, Silent Payments, BIP47/BIP351 | 감시 전용 거래, 알림/스캔 상태, 주소 재사용, UTXO 라벨 및 통합 | 알 수 없는 지출, 재사용된 수취 출력, 지갑 간격/복구 실패 또는 승인되지 않은 병합 |
+| PayJoin/CoinJoin | 제안된 입력/출력/수수료, 코디네이터 가용성, 최종 거래 일치 여부 | 출력 대체, 과도한 수수료, 예상하지 못한 입력 정보 노출 또는 코디네이터 정책 변경 |
+| Lightning/BOLT12/일반 채널 | 채널 백업, 인보이스/오퍼 사용, 유동성, 피어/LSP 및 체인 분쟁 | 알 수 없는 인보이스 결제, 피어 키 변경, 오래된 클로즈 또는 분쟁 기한 임박 |
+| Monero/Zcash/MWEB/Liquid CT | 보기/감시 이벤트, 풀/도메인/주소 유형, 디스크립터 및 경계 거래 | 승인 없는 지출, 투명/비기밀 방식으로의 저하, 키 내보내기 또는 알 수 없는 경계 |
+| Ethereum ZK, 스텔스 주소, 페이마스터, 스테이블코인 | 컨트랙트/공지, RPC/번들러, 가스 스폰서, 허용 한도/세션 키 및 발행자 조치 | 잘못된 컨트랙트/공개 필드, 알 수 없는 승인/지출, 페이마스터 변경 또는 발행자 동결 |
+| Cashu/Fedimint/Taler/Privacy Pass | 민트/연합/거래소 상태, 토큰 이중 지출/재생, 게이트웨이 및 무기명 잔액 | 알 수 없는 상환, 민트 키/약관 변경, 복원 실패 또는 잔액 불일치 |
+| 스왑/브리지/DEX | 검증된 컨트랙트, 허용 한도, 양쪽 체인 확인, 환율 및 목적지 | 컨트랙트/경로 불일치, 무제한 승인, 목적지 누락 또는 브리지 사고 |
+| 멀티시그/임계값 | 서명자 세트/정책 변경, 대기 중 제안, 정족수 및 복구 감사 | 알 수 없는 제안/서명자, 임계값 감소, 복구 활성화 또는 정책 우회 |
+| 믹서/필링/구조화, 명의 대여자/위장 조직, NFT/도박/환불 악용 | 합성 랩의 기준 정답 및 탐지 결과만 모니터링 | 실제 계정, 사람 또는 가치가 시뮬레이션에 들어오는 경우 즉시 중단 |
 
-## Selection and verification workflow
+## <span class="translation-source-anchor" id="selection-and-verification-workflow"></span>선택 및 검증 워크플로
 
-1. Name which party must not learn which field.
-2. Identify issuer/mint/custodian, public ledger, network/RPC, merchant and physical observers.
-3. Verify current support, legality, limits, custody, recovery and refund behavior.
-4. Use a small lawful end-to-end test.
-5. Inspect the merchant receipt, provider statement, public chain and wallet/node logs.
-6. Test backup/recovery and deliberate audit disclosure.
-7. Keep required source, ownership, tax, sanctions and engagement records accurate but access-controlled.
+1. 어떤 당사자가 어떤 정보를 알지 못해야 하는지 명시한다.
+2. 발행자/민트/수탁자, 공개 원장, 네트워크/RPC, 판매자 및 오프라인 관찰자를 식별한다.
+3. 현재 지원 여부, 적법성, 한도, 수탁, 복구 및 환불 동작을 확인한다.
+4. 합법적인 소액 엔드투엔드 테스트를 수행한다.
+5. 판매자 영수증, 제공자 명세서, 공개 체인 및 지갑/노드 로그를 살펴본다.
+6. 백업/복구와 의도적인 감사 정보 공개를 테스트한다.
+7. 필요한 출처, 소유권, 세금, 제재 및 계약 기록을 정확히 유지하되 접근을 통제한다.
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
-- [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
-- [2] [US CFPB — Observations on data collection by large payment platforms](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)
-- [3] [Bitcoin.org — Protect your privacy](https://bitcoin.org/en/protect-your-privacy)
+- [1] [EMVCo — 결제 토큰화](https://www.emvco.com/emv-technologies/payment-tokenisation/)
+- [2] [미국 CFPB — 대형 결제 플랫폼의 데이터 수집에 관한 관찰](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)
+- [3] [Bitcoin.org — 개인정보 보호](https://bitcoin.org/en/protect-your-privacy)
 - [4] [BIP 352 — Silent Payments](https://bips.dev/352/)
-- [5] [BIP 78 — A Simple Payjoin Proposal](https://bips.dev/78/)
-- [6] [Lightning BOLT 4 — Onion Routing Protocol](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
+- [5] [BIP 78 — 간단한 Payjoin 제안](https://bips.dev/78/)
+- [6] [Lightning BOLT 4 — 어니언 라우팅 프로토콜](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
 - [7] [Lightning BOLT 12 — Offers](https://github.com/lightning/bolts/blob/master/12-offer-encoding.md)
-- [8] [Monero Documentation — Technical specifications and network privacy](https://docs.getmonero.org/technical-specs/)
-- [9] [ZIP 224 — Orchard Shielded Protocol](https://zips.z.cash/zip-0224)
-- [10] [Litecoin — Mimblewimble Extension Blocks](https://litecoin.com/projects/mweb)
-- [11] [Ethereum.org — Building privacy applications with zero-knowledge proofs](https://ethereum.org/latest/privacy-apps-on-ethereum/)
-- [12] [Cashu — Protocol and privacy limitations](https://docs.cashu.space/faq)
-- [13] [Fedimint — How it works](https://fedimint.org/users/how-it-works)
-- [14] [GNU Taler documentation](https://docs.taler.net/)
-- [15] [FATF — Virtual Assets Red Flag Indicators](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
-- [16] [US FinCEN — Administrators, exchangers and users of virtual currency](https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering)
-- [17] [EU Regulation 2023/1113 — transfer information and crypto-assets](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1113)
-- [18] [RFC 9576 — The Privacy Pass Architecture](https://www.rfc-editor.org/rfc/rfc9576.html) and [RFC 9577 — Privacy Pass HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html)
-- [19] [ERC-4337 — Account Abstraction Using an Alternative Mempool](https://eips.ethereum.org/EIPS/eip-4337) and [Ethereum.org — Privacy application architecture](https://ethereum.org/latest/privacy-apps-on-ethereum/)
-- [20] [BIP 47 — Reusable Payment Codes](https://bips.dev/47/) and [BIP 351 — Private Payments](https://bips.dev/351/)
-- [21] [ERC-5564 — Stealth Addresses](https://eips.ethereum.org/EIPS/eip-5564)
-- [22] [Liquid — Confidential Transactions](https://docs.liquid.net/docs/confidential-transactions)
-- [23] [Ethereum.org — State and payment channels](https://ethereum.org/developers/docs/scaling/state-channels/)
-- [24] [GSMA Open Gateway — Carrier Billing API](https://open-gateway.gsma.com/docs/carrier-billing/api-reference)
-- [25] [Open Banking Standards — Payment Initiation Services](https://standards.openbanking.org.uk/customer-experience-guidelines/payment-initiation-services/v4-0/)
+- [8] [Monero 문서 — 기술 사양 및 네트워크 개인정보 보호](https://docs.getmonero.org/technical-specs/)
+- [9] [ZIP 224 — Orchard 보호 프로토콜](https://zips.z.cash/zip-0224)
+- [10] [Litecoin — Mimblewimble 확장 블록](https://litecoin.com/projects/mweb)
+- [11] [Ethereum.org — 영지식 증명을 이용한 개인정보 보호 애플리케이션 구축](https://ethereum.org/latest/privacy-apps-on-ethereum/)
+- [12] [Cashu — 프로토콜 및 개인정보 보호 한계](https://docs.cashu.space/faq)
+- [13] [Fedimint — 작동 방식](https://fedimint.org/users/how-it-works)
+- [14] [GNU Taler 문서](https://docs.taler.net/)
+- [15] [FATF — 가상 자산 레드 플래그 지표](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
+- [16] [미국 FinCEN — 가상 화폐 관리자, 교환업자 및 사용자](https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering)
+- [17] [EU 규정 2023/1113 — 이체 정보 및 암호자산](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1113)
+- [18] [RFC 9576 — Privacy Pass 아키텍처](https://www.rfc-editor.org/rfc/rfc9576.html) and [RFC 9577 — Privacy Pass HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html)
+- [19] [ERC-4337 — 대체 멤풀을 이용한 계정 추상화](https://eips.ethereum.org/EIPS/eip-4337) and [Ethereum.org — Privacy application architecture](https://ethereum.org/latest/privacy-apps-on-ethereum/)
+- [20] [BIP 47 — 재사용 가능한 결제 코드](https://bips.dev/47/) and [BIP 351 — Private Payments](https://bips.dev/351/)
+- [21] [ERC-5564 — 스텔스 주소](https://eips.ethereum.org/EIPS/eip-5564)
+- [22] [Liquid — 기밀 거래](https://docs.liquid.net/docs/confidential-transactions)
+- [23] [Ethereum.org — 상태 채널 및 결제 채널](https://ethereum.org/developers/docs/scaling/state-channels/)
+- [24] [GSMA Open Gateway — 통신사 청구 API](https://open-gateway.gsma.com/docs/carrier-billing/api-reference)
+- [25] [Open Banking Standards — 결제 개시 서비스](https://standards.openbanking.org.uk/customer-experience-guidelines/payment-initiation-services/v4-0/)
 - [26] [Apple Developer — StoreKit](https://developer.apple.com/documentation/storekit/)
 {{#include ../banners/hacktricks-training.md}}
