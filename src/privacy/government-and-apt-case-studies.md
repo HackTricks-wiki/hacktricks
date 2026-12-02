@@ -29,8 +29,8 @@ Te publicznie opisane przypadki pokazują, jak odrębne techniki ochrony prywatn
 **Ustalenia publiczne.** DOJ i wspólny komunikat CISA opisały sponsorowaną przez państwo ChRL grupę Volt Typhoon wykorzystującą KV Botnet, składający się głównie z przejętych routerów SOHO Cisco i NETGEAR, które osiągnęły koniec okresu wsparcia, aby ukryć pochodzenie aktywności w ChRL wymierzonej w infrastrukturę krytyczną. W środowiskach ofiar aktor preferował prawidłowe konta i wbudowane narzędzia administracyjne; agencje poinformowały, że w niektórych środowiskach dostęp utrzymywał się przez co najmniej pięć lat.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Wpływ na prywatność.** Ścieżka podobna do ORB ukrywała źródło, a wykorzystanie natywnych narzędzi systemowych (living-off-the-land) ograniczało liczbę nowych binariów i możliwości wykrycia na podstawie sygnatur po uzyskaniu dostępu. Ukrywanie w sieci i na endpointach wzajemnie się wzmacniało.
 

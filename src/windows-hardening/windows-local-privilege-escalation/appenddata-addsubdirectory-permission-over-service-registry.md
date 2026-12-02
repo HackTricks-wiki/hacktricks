@@ -17,10 +17,10 @@ Sztuczka polega na tym, że Windows nadal obsługuje starszy model rejestracji *
 Zgodnie z dokumentacją firmy Microsoft minimalna rejestracja wygląda następująco:<sup>[[1]](#references)</sup>
 ```text
 HKLM\SYSTEM\CurrentControlSet\Services\<service>\Performance
-Library = C:\Path\payload.dll
-Open    = OpenPerfData
-Collect = CollectPerfData
-Close   = ClosePerfData
+  Library = C:\Path\payload.dll
+  Open    = OpenPerfData
+  Collect = CollectPerfData
+  Close   = ClosePerfData
 ```
 Z punktu widzenia atakującego wniosek jest następujący: **nie odrzucaj findingu dotyczącego rejestru usługi tylko dlatego, że uzyskano wyłącznie `CreateSubKey`, a nie `SetValue`**.<sup>[[3]](#references)</sup>
 
@@ -47,14 +47,14 @@ accesschk.exe -k -w hklm\system\currentcontrolset\services\dnscache
 Przykład PowerShell do wyszukiwania principalów o niskich uprawnieniach z uprawnieniem **`CreateSubKey`** do kluczy usług:
 ```powershell
 Get-ChildItem HKLM:\SYSTEM\CurrentControlSet\Services | ForEach-Object {
-$weak = (Get-Acl $_.PSPath).Access | Where-Object {
-$_.AccessControlType -eq 'Allow' -and
-($_.RegistryRights -band [System.Security.AccessControl.RegistryRights]::CreateSubKey) -eq [System.Security.AccessControl.RegistryRights]::CreateSubKey -and
-$_.IdentityReference -match 'Users|Authenticated Users|INTERACTIVE|Network Configuration Operators'
-}
-if ($weak) {
-[pscustomobject]@{Service=$_.PSChildName; Principals=($weak.IdentityReference -join ', '); Rights=($weak.RegistryRights -join '; ')}
-}
+  $weak = (Get-Acl $_.PSPath).Access | Where-Object {
+    $_.AccessControlType -eq 'Allow' -and
+    ($_.RegistryRights -band [System.Security.AccessControl.RegistryRights]::CreateSubKey) -eq [System.Security.AccessControl.RegistryRights]::CreateSubKey -and
+    $_.IdentityReference -match 'Users|Authenticated Users|INTERACTIVE|Network Configuration Operators'
+  }
+  if ($weak) {
+    [pscustomobject]@{Service=$_.PSChildName; Principals=($weak.IdentityReference -join ', '); Rights=($weak.RegistryRights -join '; ')}
+  }
 }
 ```
 Przydatne narzędzia:

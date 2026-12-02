@@ -58,14 +58,14 @@ Zweryfikuj, czy publiczne adresy IP i domeny są faktycznie kontrolowane przez s
 ### Architektura
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 VPS jest pseudonimowy wyłącznie dla miejsca docelowego. Host może posiadać dane kontaktowe, rozliczeniowe, dotyczące tożsamości, źródłowych adresów IP, API, urządzeń, lokalizacji i użytkowania; sama historia AWS CloudTrail widoczna dla klienta może ujawnić aktywność zarządzania.<sup>[[4]](#references)</sup> Płacenie za hosting kryptowalutą nie usuwa tych danych.
 

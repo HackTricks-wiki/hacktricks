@@ -36,14 +36,14 @@ Baseline IoT firmy NIST grupuje identyfikację urządzenia, konfigurację, ochro
 ## Architektura referencyjna
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 Brama musi wiedzieć, który nazwany operator dotarł do którego nazwanego urządzenia. Węzeł terenowy potrzebuje jedynie poświadczenia urządzenia na potrzeby rendezvous. Nigdy nie poznaje źródłowego adresu ani sekretu uwierzytelniającego operatora, a operator nigdy nie kopiuje do niego prywatnego klucza zarządzania. Ogranicza to możliwe do odzyskania powiązanie osobowe **z pamięci masowej urządzenia terenowego**, bez niszczenia rozliczalności ćwiczenia.
 

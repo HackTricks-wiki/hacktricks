@@ -32,16 +32,16 @@ Po injection uwierzytelnij się za pomocą dowolnego konta domenowego, ale użyj
 ## Mitigations
 
 - **Monitorowanie logów**
-- Systemowy **Event ID 7045** (instalacja usługi/sterownika) dla niepodpisanych sterowników, takich jak `mimidrv.sys`.
-- **Sysmon**: Event ID 7 (ładowanie sterownika) dla `mimidrv.sys`; Event ID 10 dla podejrzanego dostępu do `lsass.exe` z procesów innych niż systemowe.
-- Security **Event ID 4673/4611** dotyczące użycia wrażliwych uprawnień lub anomalii rejestracji pakietu uwierzytelniania LSA; skoreluj je z nieoczekiwanymi logowaniami 4624 z użyciem RC4 (etype 0x17) z DC.
+  - Systemowy **Event ID 7045** (instalacja usługi/sterownika) dla niepodpisanych sterowników, takich jak `mimidrv.sys`.
+  - **Sysmon**: Event ID 7 (ładowanie sterownika) dla `mimidrv.sys`; Event ID 10 dla podejrzanego dostępu do `lsass.exe` z procesów innych niż systemowe.
+  - Security **Event ID 4673/4611** dotyczące użycia wrażliwych uprawnień lub anomalii rejestracji pakietu uwierzytelniania LSA; skoreluj je z nieoczekiwanymi logowaniami 4624 z użyciem RC4 (etype 0x17) z DC.
 - **Hardening LSASS**
-- Pozostaw **RunAsPPL** i **Credential Guard** włączone, jeśli są obsługiwane. Zapewniają różne zabezpieczenia, a razem zwiększają koszt i ilość telemetrii związanej z próbami modyfikacji lub wydobycia sekretów LSASS.<sup>[[4]](#references)</sup>
-- Wyłącz starszy **RC4**, jeśli to możliwe; bilety Kerberos ograniczone do AES uniemożliwiają użycie ścieżki hookowania RC4 wykorzystywanej przez skeleton key.<sup>[[2]](#references)</sup>
+  - Pozostaw **RunAsPPL** i **Credential Guard** włączone, jeśli są obsługiwane. Zapewniają różne zabezpieczenia, a razem zwiększają koszt i ilość telemetrii związanej z próbami modyfikacji lub wydobycia sekretów LSASS.<sup>[[4]](#references)</sup>
+  - Wyłącz starszy **RC4**, jeśli to możliwe; bilety Kerberos ograniczone do AES uniemożliwiają użycie ścieżki hookowania RC4 wykorzystywanej przez skeleton key.<sup>[[2]](#references)</sup>
 - Szybkie wyszukiwanie w PowerShell:
-- Wykrywanie instalacji niepodpisanych sterowników kernelowych: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
-- Wyszukiwanie sterownika Mimikatz: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
-- Weryfikacja, czy PPL jest wymuszane po restarcie: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+  - Wykrywanie instalacji niepodpisanych sterowników kernelowych: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
+  - Wyszukiwanie sterownika Mimikatz: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
+  - Weryfikacja, czy PPL jest wymuszane po restarcie: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
 
 Dodatkowe wskazówki dotyczące hardeningu poświadczeń znajdziesz w sekcji [Ochrona poświadczeń systemu Windows](../stealing-credentials/credentials-protections.md).
 

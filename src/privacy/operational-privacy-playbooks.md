@@ -83,9 +83,9 @@ Cel: zminimalizować ujawnienie danych sprzedawcy lub opinii publicznej, jednocz
 1. Wymień, kto nie może dowiedzieć się czego: opinia publiczna, sprzedawca, pośrednik płatniczy, pracodawca/pełnomocnik konta rodzinnego, usługa dostawy lub obserwator blockchaina.
 2. Sprawdź lokalne przepisy, odbiorcę/kontrahenta, warunki dostawcy, limity gotówkowe i wymagania dotyczące dokumentacji.
 3. Wybierz kanał:
-- gotówka dla akceptowanych, zgodnych z prawem lokalnych płatności bez zapisu w sieci płatniczej;
-- regulowana karta wirtualna lub karta przeznaczona dla konkretnego sprzedawcy do separacji danych uwierzytelniających online;
-- kryptowaluta dopiero po przeanalizowaniu pozyskania, ledger, backendu portfela, sieci, kontrahenta i późniejszych powiązań z wydatkami.
+   - gotówka dla akceptowanych, zgodnych z prawem lokalnych płatności bez zapisu w sieci płatniczej;
+   - regulowana karta wirtualna lub karta przeznaczona dla konkretnego sprzedawcy do separacji danych uwierzytelniających online;
+   - kryptowaluta dopiero po przeanalizowaniu pozyskania, ledger, backendu portfela, sieci, kontrahenta i późniejszych powiązań z wydatkami.
 4. Podawaj wymagane prawdziwe dane i pomijaj wyłącznie opcjonalne informacje lojalnościowe/marketingowe. Nie używaj tożsamości ani adresu innej osoby i nie dziel transakcji w celu obejścia progu.
 5. Oddziel kontekst przeglądarki/konta sprzedawcy i unikaj niezwiązanych logowań społecznościowych, programów lojalnościowych lub osobistych kanałów odzyskiwania.
 6. Potwierdź, co pojawia się na wyciągach, paragonach, powiadomieniach, przesyłkach i publicznych listach darczyńców.
