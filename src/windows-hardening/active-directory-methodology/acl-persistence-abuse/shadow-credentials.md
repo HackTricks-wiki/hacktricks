@@ -1,38 +1,38 @@
-# Shadow Credentials
+# <span class="translation-source-anchor" id="shadow-credentials"></span>Тіньові облікові дані
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Вступ <a href="#3f17" id="3f17"></a>
+## <span class="translation-source-anchor" id="intro"></span>Вступ <a href="#3f17" id="3f17"></a>
 
-**Перегляньте оригінальну публікацію, щоб дізнатися [всю інформацію про цю техніку](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab).**<sup>[[1]](#references)</sup>
+**Перегляньте оригінальну публікацію, щоб дізнатися [всю інформацію про цей метод](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab).**<sup>[[1]](#references)</sup>
 
-Коротко: контроль над **`msDS-KeyCredentialLink`** користувача або комп’ютера може дозволити атакувальнику додати облікові дані ключа, автентифікуватися як цей об’єкт за допомогою PKINIT і — якщо KDC та обліковий запис підтримують необхідні потоки — використати отриманий квиток із `S4U2Self`/user-to-user, щоб отримати NT-хеш об’єкта.<sup>[[1]](#references)</sup>
+Якщо коротко, контроль над **`msDS-KeyCredentialLink`** користувача або комп’ютера може дозволити зловмиснику додати облікові дані ключа, автентифікуватися як цей об’єкт за допомогою PKINIT і — якщо KDC та обліковий запис підтримують необхідні потоки автентифікації — використати отриманий квиток разом із `S4U2Self`/автентифікацією «користувач-користувач», щоб отримати NT-хеш об’єкта.<sup>[[1]](#references)</sup>
 
-У публікації описано метод налаштування **облікових даних автентифікації на основі відкритого та закритого ключів** для отримання унікального **Service Ticket**, що містить NTLM-хеш цілі. Цей процес використовує зашифрований NTLM_SUPPLEMENTAL_CREDENTIAL у Privilege Attribute Certificate (PAC), який можна розшифрувати.<sup>[[1]](#references)</sup>
+У публікації описано спосіб налаштування **облікових даних автентифікації з відкритим і закритим ключами**, щоб отримати унікальний **квиток служби** з NTLM-хешем цільового об’єкта. Цей процес передбачає зашифрований NTLM_SUPPLEMENTAL_CREDENTIAL у сертифікаті атрибутів привілеїв (PAC), який можна розшифрувати.<sup>[[1]](#references)</sup>
 
-### Вимоги
+### <span class="translation-source-anchor" id="requirements"></span>Вимоги
 
-Для застосування цієї техніки мають бути виконані певні умови:<sup>[[1]](#references)</sup>
+Для застосування цього методу мають бути виконані певні умови:<sup>[[1]](#references)</sup>
 
-- Потрібен принаймні один контролер домену Windows Server 2016.
+- Потрібен щонайменше один контролер домену Windows Server 2016.
 - На контролері домену має бути встановлений цифровий сертифікат автентифікації сервера.
-- Схема каталогу має містити `msDS-KeyCredentialLink`; практичними вимогами до платформи, описаними в дослідженні, є контролер домену Windows Server 2016 або новішої версії та сертифікат із підтримкою PKINIT на KDC. Перевірте схему домену та версії його контролерів, а не припускайте, що можливість експлуатації визначається лише рівнем функціональності домену.
+- Схема каталогу має містити `msDS-KeyCredentialLink`; практичні вимоги до платформи, описані в дослідженні, — це контролер домену Windows Server 2016 або новішої версії та сертифікат із підтримкою PKINIT на KDC. Перевірте схему домену та склад контролерів домену, а не виходьте з припущення, що лише позначка функціонального рівня домену визначає можливість експлуатації.
 - Потрібен обліковий запис із делегованими правами на зміну атрибута msDS-KeyCredentialLink цільового об’єкта.
 
-## Зловживання
+## <span class="translation-source-anchor" id="abuse"></span>Зловживання
 
-Зловживання Key Trust для комп’ютерних об’єктів охоплює кроки, що виходять за межі отримання Ticket Granting Ticket (TGT) і NTLM-хешу. Серед можливих дій:<sup>[[1]](#references)</sup>
+Зловживання Key Trust для об’єктів комп’ютерів охоплює не лише отримання квитка на надання квитків (TGT) і NTLM-хешу. Доступні такі варіанти:<sup>[[1]](#references)</sup>
 
-1. Створити **RC4 silver ticket**, щоб діяти як привілейовані користувачі на потрібному хості.
-2. Використати TGT із **S4U2Self** для імперсонації **привілейованих користувачів**; для цього потрібно змінити Service Ticket, додавши клас служби до імені служби.
+1. Створення **silver ticket на основі RC4**, щоб діяти як привілейовані користувачі на потрібному вузлі.
+2. Використання TGT із **S4U2Self** для імперсонації **привілейованих користувачів**, що вимагає змінити квиток служби, додавши клас служби до імені служби.
 
-Важлива перевага зловживання Key Trust полягає в тому, що воно обмежується згенерованим атакувальником закритим ключем, не вимагає делегування потенційно вразливим обліковим записам і створення облікового запису комп’ютера, який може бути складно видалити.<sup>[[1]](#references)</sup>
+Важлива перевага зловживання Key Trust полягає в тому, що воно обмежується закритим ключем, згенерованим зловмисником, не потребує делегування потенційно вразливим обліковим записам і не вимагає створення облікового запису комп’ютера, який може бути складно видалити.<sup>[[1]](#references)</sup>
 
-## Інструменти
+## <span class="translation-source-anchor" id="tools"></span>Інструменти
 
-### [**Whisker**](https://github.com/eladshamir/Whisker)
+### [**Whisker**](https://github.com/eladshamir/Whisker)
 
-Whisker використовує DSInternals для роботи з `msDS-KeyCredentialLink` із C#. Whisker і його аналог для Python **pyWhisker** підтримують додавання, перегляд, видалення та очищення облікових даних ключів.<sup>[[2]](#references)[[4]](#references)</sup>
+Whisker використовує DSInternals для маніпуляцій із `msDS-KeyCredentialLink` мовою C#. Whisker і його аналог мовою Python **pyWhisker** підтримують додавання, перегляд, видалення та очищення облікових даних ключів.<sup>[[2]](#references)[[4]](#references)</sup>
 
 Функції **Whisker**:
 
@@ -47,7 +47,7 @@ Whisker.exe add /target:computername$ /domain:constoso.local /dc:dc1.contoso.loc
 
 ### [pyWhisker](https://github.com/ShutdownRepo/pywhisker)
 
-pyWhisker переносить workflow на **UNIX-подібні системи** за допомогою Impacket і PyDSInternals, зокрема підтримує операції зі списками, додаванням і видаленням, а також імпортом/експортом JSON.<sup>[[4]](#references)</sup>
+pyWhisker переносить цей робочий процес на **UNIX-подібні системи** за допомогою Impacket і PyDSInternals, зокрема підтримує операції перегляду списку, додавання й видалення, а також імпорту й експорту JSON.<sup>[[4]](#references)</sup>
 
 ```shell
 python3 pywhisker.py -d "domain.local" -u "user1" -p "complexpassword" --target "user2" --action "list"
@@ -55,17 +55,17 @@ python3 pywhisker.py -d "domain.local" -u "user1" -p "complexpassword" --target 
 
 ### [ShadowSpray](https://github.com/Dec0ne/ShadowSpray/)
 
-ShadowSpray перераховує об’єкти домену, над якими оператор має права, як-от `GenericWrite`/`GenericAll`, намагається масово додати облікові дані ключів і підтримує режими очищення/рекурсії. Масове розпилення є деструктивним і помітним; використовуйте конкретні цілі та зберігайте кожен доданий DeviceID, щоб точно його видалити.<sup>[[3]](#references)</sup>
+ShadowSpray перераховує об’єкти домену, щодо яких оператор має права на кшталт `GenericWrite`/`GenericAll`, намагається масово додавати облікові дані ключа та має режими очищення й рекурсивної обробки. Масове розпилення є помітним і може порушити роботу; використовуйте конкретні цілі та зберігайте ідентифікатор кожного доданого DeviceID для точного видалення.<sup>[[3]](#references)</sup>
 
-ADWS може передавати запис облікових даних ключа, якщо прямий LDAP фільтрується. Див. [робочий процес SOAPy ADWS](../adws-enumeration.md#shadow-credentials-over-adws).<sup>[[5]](#references)</sup>
+ADWS може передавати запит на запис облікових даних ключа, якщо прямий LDAP-трафік фільтрується. Див. [робочий процес SOAPy ADWS](../adws-enumeration.md#shadow-credentials-over-adws).<sup>[[5]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [Shadow Credentials: зловживання зіставленням облікових записів на основі довіри до ключа для захоплення облікового запису](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
-- [2] [Whisker — інструмент для захоплення облікових записів AD через маніпуляції з msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)
-- [3] [ShadowSpray — інструмент для розпилення Shadow Credentials у домені](https://github.com/Dec0ne/ShadowSpray/)
+- [1] [Тіньові облікові дані: зловживання зіставленням облікових записів із довірою до ключа для захоплення облікового запису](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab)
+- [2] [Whisker — інструмент для захоплення облікових записів AD шляхом маніпулювання msDS-KeyCredentialLink](https://github.com/eladshamir/Whisker)
+- [3] [ShadowSpray — інструмент для масового розповсюдження тіньових облікових даних у домені](https://github.com/Dec0ne/ShadowSpray/)
 - [4] [pywhisker — версія інструмента Shadow Credentials для Python](https://github.com/ShutdownRepo/pywhisker)
-- [5] [Вікі SOAPy — Post-Exploitation](https://github.com/logangoins/SOAPy/wiki/Post%E2%80%90Exploitation)
+- [5] [Вікі SOAPy — постексплуатація](https://github.com/logangoins/SOAPy/wiki/Post%E2%80%90Exploitation)
 {{#include ../../../banners/hacktricks-training.md}}
