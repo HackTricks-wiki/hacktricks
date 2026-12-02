@@ -32,16 +32,16 @@ Después de la inyección, autentícate con cualquier cuenta del dominio, pero u
 ## Mitigaciones
 
 - **Monitorización de logs**
-- **Event ID 7045** del sistema (instalación de servicio/controlador) para controladores sin firmar como `mimidrv.sys`.
-- **Sysmon**: Event ID 7 (carga de controladores) para `mimidrv.sys`; Event ID 10 para accesos sospechosos a `lsass.exe` desde procesos que no sean del sistema.
-- **Event ID 4673/4611** de Security para uso de privilegios confidenciales o anomalías en el registro de paquetes de autenticación de LSA; correlaciona con logons 4624 inesperados que utilicen RC4 (etype 0x17) desde DCs.
+  - **Event ID 7045** del sistema (instalación de servicio/controlador) para controladores sin firmar como `mimidrv.sys`.
+  - **Sysmon**: Event ID 7 (carga de controladores) para `mimidrv.sys`; Event ID 10 para accesos sospechosos a `lsass.exe` desde procesos que no sean del sistema.
+  - **Event ID 4673/4611** de Security para uso de privilegios confidenciales o anomalías en el registro de paquetes de autenticación de LSA; correlaciona con logons 4624 inesperados que utilicen RC4 (etype 0x17) desde DCs.
 - **Hardening de LSASS**
-- Mantén **RunAsPPL** y **Credential Guard** habilitados cuando sean compatibles. Proporcionan protecciones diferentes y, juntos, aumentan el coste y la telemetría de los intentos de modificar o extraer secretos de LSASS.<sup>[[4]](#references)</sup>
-- Deshabilita **RC4** cuando sea posible; los tickets de Kerberos limitados a AES impiden el hook path de RC4 utilizado por skeleton key.<sup>[[2]](#references)</sup>
+  - Mantén **RunAsPPL** y **Credential Guard** habilitados cuando sean compatibles. Proporcionan protecciones diferentes y, juntos, aumentan el coste y la telemetría de los intentos de modificar o extraer secretos de LSASS.<sup>[[4]](#references)</sup>
+  - Deshabilita **RC4** cuando sea posible; los tickets de Kerberos limitados a AES impiden el hook path de RC4 utilizado por skeleton key.<sup>[[2]](#references)</sup>
 - Búsquedas rápidas con PowerShell:
-- Detectar instalaciones de controladores kernel sin firmar: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
-- Buscar el controlador de Mimikatz: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
-- Validar que PPL se aplica después del reinicio: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+  - Detectar instalaciones de controladores kernel sin firmar: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
+  - Buscar el controlador de Mimikatz: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
+  - Validar que PPL se aplica después del reinicio: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
 
 Para obtener orientación adicional sobre el hardening de credenciales, consulta [Windows credentials protections](../stealing-credentials/credentials-protections.md).
 

@@ -31,7 +31,7 @@ Algunos blogs introductorios sobre el tema:
 sudo nc -k -v -l -p 389     # Plain LDAP only
 ```
 
-Un `BindRequest` simple puede exponer el DN de enlace y la contraseña en el flujo BER, incluso si el servidor rechaza el inicio de sesión posteriormente. Una búsqueda anónima o una negociación SASL por sí solas no exponen esa contraseña almacenada.<sup>[[8]](#references)</sup>
+Un BindRequest simple puede exponer el DN de enlace y la contraseña en el flujo BER, incluso si el servidor rechaza el inicio de sesión posteriormente. Una búsqueda anónima o una negociación SASL por sí solas no exponen esa contraseña almacenada.<sup>[[8]](#references)</sup>
 
 Un listener `nc` sin cifrar en 636/3269 ve un handshake TLS, no un enlace LDAP. LDAPS requiere un endpoint compatible con TLS. La validación de certificados por sí sola no evita el pass-back si la impresora acepta un cambio de hostname y el nuevo endpoint tiene un certificado válido para ese hostname; el cliente también debe restringir qué servidor está autorizado a recibir la credencial almacenada.<sup>[[8]](#references)</sup>
 

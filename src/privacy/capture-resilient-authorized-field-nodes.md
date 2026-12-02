@@ -36,14 +36,14 @@ La línea base de IoT de NIST agrupa la identificación del dispositivo, la conf
 ## Arquitectura de referencia
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 El gateway debe saber qué operador identificado accedió a qué dispositivo identificado. El nodo de campo solo necesita una credencial de dispositivo para el rendezvous. Nunca obtiene la dirección de origen ni el secreto de autenticación del operador, y el operador nunca copia una clave privada de administración en él. Esto reduce el vínculo personal recuperable **del almacenamiento de campo** sin destruir la trazabilidad del ejercicio.
 

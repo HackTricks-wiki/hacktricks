@@ -58,14 +58,14 @@ Verifica que las IPs públicas y los dominios estén realmente controlados por l
 ### Arquitectura
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 Un VPS es pseudónimo únicamente para el destino. El host puede tener registros de contacto, facturación, identidad, IP de origen, API, dispositivo, ubicación y uso; el historial de AWS CloudTrail visible para el cliente por sí solo puede exponer la actividad de administración.<sup>[[4]](#references)</sup> Pagar el hosting con cryptocurrency no elimina esos registros.
 

@@ -83,9 +83,9 @@ Objetivo: minimizar la información divulgada al comerciante o al público cumpl
 1. Enumera quién no debe saber qué: público, comerciante, intermediario de pagos, empleador/delegado de una cuenta familiar, servicio de entrega u observador de blockchain.
 2. Comprueba las normas locales, el destinatario/la contraparte, los términos del proveedor, los límites de efectivo y las necesidades de conservación de registros.
 3. Elige el medio:
-- efectivo para pagos locales legales aceptados sin registro en la red de pagos;
-- una tarjeta virtual regulada o específica del comerciante para separar las credenciales online;
-- cryptocurrency solo después de analizar la adquisición, el ledger, el backend de la wallet, la red, la contraparte y los vínculos con gastos posteriores.
+   - efectivo para pagos locales legales aceptados sin registro en la red de pagos;
+   - una tarjeta virtual regulada o específica del comerciante para separar las credenciales online;
+   - cryptocurrency solo después de analizar la adquisición, el ledger, el backend de la wallet, la red, la contraparte y los vínculos con gastos posteriores.
 4. Usa los datos verídicos obligatorios y omite únicamente la información opcional de fidelización/marketing. No uses la identidad/dirección de otra persona ni dividas una transacción para esquivar un umbral.
 5. Separa el contexto del navegador/cuenta del comerciante y evita inicios de sesión sociales, programas de fidelización o canales personales de recuperación que no estén relacionados.
 6. Confirma qué aparece en los extractos, recibos, notificaciones, envíos y listas públicas de donantes.
