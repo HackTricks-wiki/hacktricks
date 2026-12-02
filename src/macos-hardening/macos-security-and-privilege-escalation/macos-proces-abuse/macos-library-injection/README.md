@@ -1,84 +1,84 @@
-# macOS Library Injection
+# <span class="translation-source-anchor" id="macos-library-injection"></span>Kuingiza Maktaba kwenye macOS
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
 > [!CAUTION]
-> Code ya **dyld ni open source** na inaweza kupatikana kwenye [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/) na kupakuliwa kama tar kwa kutumia **URL kama** [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+> Msimbo wa **dyld ni chanzo huria** na unaweza kupatikana katika [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/), na unaweza kupakuliwa kama faili la tar kwa kutumia **URL kama** [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
-## **Dyld Process**
+## <span class="translation-source-anchor" id="dyld-process"></span>**Mchakato wa Dyld**
 
-Angalia jinsi Dyld inavyopakia libraries ndani ya binaries kwenye:
+Angalia jinsi Dyld inavyopakia maktaba ndani ya faili za binary katika:
 
 
 {{#ref}}
 macos-dyld-process.md
 {{#endref}}
 
-Tazama pia: [Reflective Mach-O Loading](../reflective-mach-o-loading.md).
+Tazama pia: [Upakiaji wa Mach-O kwa Njia ya Reflective](../reflective-mach-o-loading.md).
 
 ## **DYLD_INSERT_LIBRARIES**
 
-Hii ni kama [**LD_PRELOAD kwenye Linux**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload). Inaruhusu kuashiria kuwa process itakayoendeshwa ipakie library mahususi kutoka kwenye path (ikiwa env var imewashwa)<sup>[[4]](#references)</sup>
+Hii ni kama [**LD_PRELOAD kwenye Linux**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload). Inaruhusu kubainisha maktaba iliyo kwenye njia fulani ambayo mchakato utakaotekelezwa utaipakia (ikiwa env var imewezeshwa)<sup>[[4]](#references)</sup>
 
-Mbinu hii pia inaweza **kutumika kama mbinu ya ASEP**, kwa kuwa kila application iliyosakinishwa ina plist inayoitwa "Info.plist" inayoruhusu **kuweka environmental variables** kwa kutumia key inayoitwa `LSEnvironmental`.
+Mbinu hii pia inaweza **kutumika kama mbinu ya ASEP** kwa kuwa kila programu iliyosakinishwa ina plist inayoitwa "Info.plist" inayoruhusu **kuweka vigeu vya mazingira** kwa kutumia ufunguo unaoitwa `LSEnvironmental`.
 
 > [!TIP]
-> Tangu 2012 **Apple imepunguza kwa kiasi kikubwa uwezo** wa **`DYLD_INSERT_LIBRARIES`**. Process huchukuliwa kuwa **restricted** — na kisha `dyld` hufuta kila variable ya `DYLD_*` kutoka kwenye environment yake — ikiwa mojawapo ya hali hizi ni kweli:
+> Tangu 2012 **Apple imepunguza kwa kiasi kikubwa uwezo** wa **`DYLD_INSERT_LIBRARIES`**. Mchakato huchukuliwa kuwa **umewekewa vizuizi** — na kisha `dyld` huondoa kila kigeu cha `DYLD_*` kwenye mazingira yake — ikiwa mojawapo ya masharti haya yanatimia:
 >
-> - Binary ni `setuid/setgid`
-> - Mach-O ina section ya **`__RESTRICT/__restrict`**
-> - Binary imesainiwa kwa hardened runtime na AMFI haijaipa ruhusa za "path/print variables", yaani haina [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)<sup>[[3]](#references)</sup>
->   - Angalia **entitlements** za binary kwa: `codesign -dv --entitlements :- </path/to/bin>`
+> - Faili ya binary ni `setuid/setgid`
+> - Mach-O ina sehemu ya **`__RESTRICT/__restrict`**
+> - Faili ya binary imesainiwa kwa hardened runtime na AMFI haiipi ruhusa za "path/print variables", yaani, haina [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)<sup>[[3]](#references)</sup>
+>   - Kagua **entitlements** za faili ya binary kwa kutumia: `codesign -dv --entitlements :- </path/to/bin>`
 >
-> Katika `dyld` ya sasa, hili haliamuliwi tena na `dyld` pekee: `ProcessConfig::Security::Security()` huuliza **AMFI** kupitia `amfi_check_dyld_policy_self()` kisha huita `pruneEnvVars()`. Mchakato halisi wa code umeelezwa kwenye [Prune `DYLD_*` env variables](#prune-dyld_-env-variables) hapa chini.
+> Katika `dyld` ya sasa, uamuzi huu haufanywi tena na `dyld` pekee: `ProcessConfig::Security::Security()` huiuliza **AMFI** kupitia `amfi_check_dyld_policy_self()` na kisha huita `pruneEnvVars()`. Msimbo husika umeelezwa hatua kwa hatua katika [Kuondoa vigeu vya mazingira vya `DYLD_*`](#prune-dyld_-env-variables) hapa chini.
 
-### Library Validation
+### <span class="translation-source-anchor" id="library-validation"></span>Uthibitishaji wa Maktaba
 
-Hata kama binary inaruhusu environment variable ya **`DYLD_INSERT_LIBRARIES`**, haitapakia library maalum ikiwa inathibitisha signature ya library hiyo.
+Hata kama faili ya binary inaruhusu kigeu cha mazingira cha **`DYLD_INSERT_LIBRARIES`**, haitapakia maktaba maalum ikiwa inathibitisha saini ya maktaba hiyo.
 
-Ili kupakia library maalum, binary inahitaji kuwa na **mojawapo ya entitlements zifuatazo**:
+Ili kupakia maktaba maalum, faili ya binary inahitaji kuwa na **mojawapo ya entitlements zifuatazo**:
 
 - [`com.apple.security.cs.disable-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.security.cs.disable-library-validation)
 - [`com.apple.private.security.clear-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.private.security.clear-library-validation)
 
-au binary **isiwe** na **hardened runtime flag** au **library validation flag**.
+au faili ya binary **haipaswi** kuwa na **alama ya hardened runtime** au **alama ya library validation**.
 
-Unaweza kuangalia kama binary ina **hardened runtime** kwa kutumia `codesign --display --verbose <bin>` na kuangalia runtime flag ndani ya **`CodeDirectory`**, kama vile: **`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
+Unaweza kuangalia kama faili ya binary ina **hardened runtime** kwa kutumia `codesign --display --verbose <bin>` na kukagua alama ya runtime katika **`CodeDirectory`**, kama hivi: **`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
 
-Unaweza pia kupakia library ikiwa **imesainiwa kwa certificate ileile na binary**.
+Unaweza pia kupakia maktaba ikiwa **imesainiwa kwa cheti kilekile kilichotumika kusaini faili ya binary**.
 
-Tazama mfano wa jinsi ya kutumia vibaya mbinu hii na uangalie vizuizi kwenye:
+Pata mfano wa jinsi ya kutumia vibaya mbinu hii na uangalie vizuizi katika:
 
 
 {{#ref}}
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-## Dylib Hijacking
+## <span class="translation-source-anchor" id="dylib-hijacking"></span>Utekaji wa Dylib
 
 > [!CAUTION]
-> Kumbuka kuwa **vizuizi vya awali vya Library Validation pia hutumika** unapofanya mashambulizi ya Dylib hijacking.
+> Kumbuka kwamba **vizuizi vya Library Validation vilivyotajwa awali vinatumika pia** wakati wa kufanya mashambulizi ya utekaji wa Dylib.
 
-Kama ilivyo kwenye Windows, kwenye macOS unaweza **kuteka nyara dylibs** ili kufanya **applications zitekeleze arbitrary code**. Huenda hili lisiwezekane kutoka kwenye akaunti ya kawaida ya mtumiaji, kwa sababu kuandika ndani ya `.app` bundle ili kuteka nyara library kunaweza kuhitaji ruhusa ya TCC.\
-Hata hivyo, jinsi applications za **macOS** **zinavyopakia** libraries **ina vizuizi zaidi** kuliko kwenye Windows. Watengenezaji wa malware bado wanaweza kutumia mbinu hii kwa **stealth**, lakini kuitumia vibaya ili kupandisha privileges kuna uwezekano mdogo zaidi.
+Kama ilivyo kwenye Windows, kwenye macOS unaweza **kuteka dylib** ili kufanya **programu zitekeleze msimbo wowote**. Ukiwa na akaunti ya mtumiaji wa kawaida, huenda hili lisiwezekane, kwa sababu kuandika ndani ya kifurushi cha `.app` ili kuteka maktaba kunaweza kuhitaji ruhusa ya TCC.\
+Hata hivyo, namna programu za **macOS** **zinavyopakia** maktaba ina **vizuizi vingi zaidi** kuliko ilivyo kwenye Windows. Watengenezaji wa programu hasidi bado wanaweza kutumia mbinu hii kwa **kujificha**, lakini uwezekano wa kuitumia vibaya kuongeza haki za ufikiaji ni mdogo zaidi.
 
-Kwanza, ni **jambo la kawaida zaidi** kukuta kwamba **binaries za MacOS zinaonyesha path kamili** ya libraries zitakazopakiwa. Pili, **MacOS haitafuti kamwe** libraries kwenye folders za **$PATH**.
+Kwanza, ni **jambo la kawaida zaidi** kukuta kwamba **faili za binary za MacOS zinaonyesha njia kamili** za maktaba za kupakiwa. Pili, **MacOS haitafuti kamwe** maktaba katika folda zilizo kwenye **$PATH**.
 
-Sehemu **kuu** ya **code** inayohusiana na utendaji huu iko kwenye **`ImageLoader::recursiveLoadLibraries`** katika `ImageLoader.cpp`.
+Sehemu **kuu** ya **msimbo** inayohusiana na utendaji huu iko katika **`ImageLoader::recursiveLoadLibraries`** ndani ya `ImageLoader.cpp`.
 
-Kuna **header Commands 4 tofauti** ambazo binary ya macho inaweza kutumia kupakia libraries:
+Kuna **aina 4 tofauti za amri za header** ambazo faili ya binary ya macho inaweza kutumia kupakia maktaba:
 
-- Command ya **`LC_LOAD_DYLIB`** ndiyo command ya kawaida ya kupakia dylib.
-- Command ya **`LC_LOAD_WEAK_DYLIB`** hufanya kazi kama iliyotangulia, lakini ikiwa dylib haipatikani, utekelezaji huendelea bila hitilafu yoyote.
-- Command ya **`LC_REEXPORT_DYLIB`** hutumika kupitisha (au ku-export tena) symbols kutoka library nyingine.
-- Command ya **`LC_LOAD_UPWARD_DYLIB`** hutumika wakati libraries mbili zinategemeana (hili huitwa _upward dependency_).
+- Amri ya **`LC_LOAD_DYLIB`** ndiyo amri ya kawaida ya kupakia dylib.
+- Amri ya **`LC_LOAD_WEAK_DYLIB`** hufanya kazi kama ile iliyotangulia, lakini ikiwa dylib haipatikani, utekelezaji huendelea bila hitilafu yoyote.
+- Amri ya **`LC_REEXPORT_DYLIB`** hupitisha (au kusafirisha tena) alama kutoka maktaba nyingine.
+- Amri ya **`LC_LOAD_UPWARD_DYLIB`** hutumika wakati maktaba mbili zinategemeana (hii huitwa _upward dependency_).
 
-Hata hivyo, kuna **aina 2 za dylib hijacking**:
+Hata hivyo, kuna **aina 2 za utekaji wa dylib**:
 
-- **Missing weak linked libraries**: Hii inamaanisha kuwa application itajaribu kupakia library ambayo haipo, iliyosanidiwa kwa kutumia **LC_LOAD_WEAK_DYLIB**. Kisha, **mshambuliaji akiweka dylib mahali inapotarajiwa, itapakiwa**.
-  - Kwa kuwa link ni "weak", application itaendelea kufanya kazi hata kama library haipatikani.
-  - **Code inayohusiana** iko kwenye function `ImageLoaderMachO::doGetDependentLibraries` ya `ImageLoaderMachO.cpp`, ambapo `lib->required` huwa `false` tu ikiwa `LC_LOAD_WEAK_DYLIB` ni true.
-  - **Tafuta weak linked libraries** kwenye binaries kwa kutumia (baadaye kuna mfano wa jinsi ya kutengeneza libraries za hijacking):
+- **Maktaba zilizounganishwa kwa udhaifu ambazo hazipo**: Hii inamaanisha kuwa programu itajaribu kupakia maktaba ambayo haipo, iliyosanidiwa kwa **LC_LOAD_WEAK_DYLIB**. Kisha, **mshambuliaji akiweka dylib mahali inapotarajiwa kuwa, itapakiwa**.
+  - Ukweli kwamba kiungo ni cha “udhaifu” unamaanisha kuwa programu itaendelea kufanya kazi hata kama maktaba haipatikani.
+  - **Msimbo unaohusiana** na hili upo katika fungsi ya `ImageLoaderMachO::doGetDependentLibraries` ndani ya `ImageLoaderMachO.cpp`, ambapo `lib->required` huwa `false` tu wakati `LC_LOAD_WEAK_DYLIB` ni true.
+  - **Tafuta maktaba zilizounganishwa kwa udhaifu** katika faili za binary kwa kutumia (baadaye kuna mfano wa jinsi ya kuunda maktaba za hijacking):
     - ```bash
       otool -l </path/to/bin> | grep LC_LOAD_WEAK_DYLIB -A 5 cmd LC_LOAD_WEAK_DYLIB
       cmdsize 56
@@ -87,89 +87,89 @@ Hata hivyo, kuna **aina 2 za dylib hijacking**:
       current version 1.0.0
       compatibility version 1.0.0
       ```
-- **Configured with @rpath**: Mach-O binaries can have the commands **`LC_RPATH`** and **`LC_LOAD_DYLIB`**. Base on the **values** of those commands, **libraries** are going to be **loaded** from **different directories**.
-  - **`LC_RPATH`** contains the paths of some folders used to load libraries by the binary.
-  - **`LC_LOAD_DYLIB`** contains the path to specific libraries to load. These paths can contain **`@rpath`**, which will be **replaced** by the values in **`LC_RPATH`**. If there are several paths in **`LC_RPATH`** everyone will be used to search the library to load. Example:
-    - If **`LC_LOAD_DYLIB`** contains `@rpath/library.dylib` and **`LC_RPATH`** contains `/application/app.app/Contents/Framework/v1/` and `/application/app.app/Contents/Framework/v2/`. Both folders are going to be used to load `library.dylib`**.** If the library doesn't exist in `[...]/v1/` and attacker could place it there to hijack the load of the library in `[...]/v2/` as the order of paths in **`LC_LOAD_DYLIB`** is followed.
-  - **Find rpath paths and libraries** in binaries with: `otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
+- **Imesanidiwa kwa @rpath**: Faili za binary za Mach-O zinaweza kuwa na amri **`LC_RPATH`** na **`LC_LOAD_DYLIB`**. Kulingana na **thamani** za amri hizo, **maktaba** **zitapakiwa** kutoka **saraka tofauti**.
+  - **`LC_RPATH`** ina njia za baadhi ya folda zinazotumiwa na faili ya binary kupakia maktaba.
+  - **`LC_LOAD_DYLIB`** ina njia za maktaba maalumu za kupakia. Njia hizi zinaweza kuwa na **`@rpath`**, ambayo **itabadilishwa** na thamani zilizo katika **`LC_RPATH`**. Ikiwa kuna njia kadhaa katika **`LC_RPATH`**, kila moja itatumika kutafuta maktaba ya kupakia. Mfano:
+    - Ikiwa **`LC_LOAD_DYLIB`** ina `@rpath/library.dylib` na **`LC_RPATH`** ina `/application/app.app/Contents/Framework/v1/` na `/application/app.app/Contents/Framework/v2/`, folda zote mbili zitatumika kupakia `library.dylib`**.** Ikiwa maktaba haipo katika `[...]/v1/`, mshambuliaji anaweza kuiweka hapo ili kuteka nyara upakiaji wa maktaba iliyo katika `[...]/v2/`, kwa kuwa mpangilio wa njia katika **`LC_LOAD_DYLIB`** unafuatwa.
+  - **Tafuta njia za rpath na maktaba** katika faili za binary kwa kutumia: `otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
 
-> [!NOTE] > **`@executable_path`**: Is the **path** to the directory containing the **main executable file**.
+> [!NOTE] > **`@executable_path`**: Ni **njia** ya saraka iliyo na **faili kuu inayotekelezeka**.
 >
-> **`@loader_path`**: Is the **path** to the **directory** containing the **Mach-O binary** which contains the load command.
+> **`@loader_path`**: Ni **njia** ya **saraka** iliyo na **faili ya binary ya Mach-O** yenye amri ya kupakia.
 >
-> - When used in an executable, **`@loader_path`** is effectively the **same** as **`@executable_path`**.
-> - When used in a **dylib**, **`@loader_path`** gives the **path** to the **dylib**.
+> - Inapotumiwa katika faili inayotekelezeka, **`@loader_path`** kwa vitendo ni **sawa** na **`@executable_path`**.
+> - Inapotumiwa katika **dylib**, **`@loader_path`** hutoa **njia** ya **dylib** hiyo.
 
-The way to **escalate privileges** abusing this functionality would be in the rare case that an **application** being executed **by** **root** is **looking** for some **library in some folder where the attacker has write permissions.**
+Njia ya **kupandisha marupurupu** kwa kutumia vibaya utendaji huu ingekuwa katika hali adimu ambapo **programu** inayotekelezwa **na** **root** **inatafuta** **maktaba fulani katika folda ambayo mshambuliaji ana ruhusa ya kuandika.**
 
 > [!TIP]
-> A nice **scanner** to find **missing libraries** in applications is [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html) or a [**CLI version**](https://github.com/pandazheng/DylibHijack).\
-> A nice **report with technical details** about this technique can be found [**here**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x).
+> **Kichanganuzi** kizuri cha kutafuta **maktaba zinazokosekana** katika programu ni [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html) au [**toleo la CLI**](https://github.com/pandazheng/DylibHijack).\
+> **Ripoti yenye maelezo ya kiufundi** nzuri kuhusu mbinu hii inaweza kupatikana [**hapa**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x).
 
-**Example**
+**Mfano**
 
 
 {{#ref}}
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-## Dlopen Hijacking
+## <span class="translation-source-anchor" id="dlopen-hijacking"></span>Kuteka Nyara Dlopen
 
 > [!CAUTION]
-> Remember that **previous Library Validation restrictions also apply** to perform Dlopen hijacking attacks.
+> Kumbuka kwamba **vizuizi vya awali vya Library Validation vinatumika pia** katika kutekeleza mashambulizi ya kuteka nyara Dlopen.
 
-From **`man dlopen`**:
+Kutoka **`man dlopen`**:
 
-- When path **does not contain a slash character** (i.e. it is just a leaf name), **dlopen() will do searching**. If **`$DYLD_LIBRARY_PATH`** was set at launch, dyld will first **look in that director**y. Next, if the calling mach-o file or the main executable specify an **`LC_RPATH`**, then dyld will **look in those** directories. Next, if the process is **unrestricted**, dyld will search in the **current working directory**. Lastly, for old binaries, dyld will try some fallbacks. If **`$DYLD_FALLBACK_LIBRARY_PATH`** was set at launch, dyld will search in **those directories**, otherwise, dyld will look in **`/usr/local/lib/`** (if the process is unrestricted), and then in **`/usr/lib/`** (this info was taken from **`man dlopen`**).
+- Wakati njia **haina herufi ya mkato** (yaani, ni jina la mwisho la faili pekee), **dlopen() itafanya utafutaji**. Ikiwa **`$DYLD_LIBRARY_PATH`** iliwekwa wakati wa kuanzisha programu, dyld kwanza **itatafuta katika saraka hiyo**. Kisha, ikiwa faili ya mach-o inayofanya mwito au faili kuu inayotekelezeka imebainisha **`LC_RPATH`**, dyld **itatafuta katika** saraka hizo. Baadaye, ikiwa mchakato **haujawekewa vizuizi**, dyld itatafuta katika **saraka ya sasa ya kazi**. Mwishowe, kwa faili za zamani zinazotekelezeka, dyld itajaribu njia mbadala. Ikiwa **`$DYLD_FALLBACK_LIBRARY_PATH`** iliwekwa wakati wa kuanzisha programu, dyld itatafuta katika **saraka hizo**; vinginevyo, dyld itatafuta katika **`/usr/local/lib/`** (ikiwa mchakato haujawekewa vizuizi), kisha katika **`/usr/lib/`** (taarifa hii ilichukuliwa kutoka **`man dlopen`**).
   1. `$DYLD_LIBRARY_PATH`
   2. `LC_RPATH`
-  3. `CWD`(if unrestricted)
+  3. `CWD`(ikiwa haijawekewa vizuizi)
   4. `$DYLD_FALLBACK_LIBRARY_PATH`
-  5. `/usr/local/lib/` (if unrestricted)
+  5. `/usr/local/lib/` (ikiwa haijawekewa vizuizi)
   6. `/usr/lib/`
 
 > [!CAUTION]
-> If no slashes in the name, there would be 2 ways to do an hijacking:
+> Ikiwa jina halina mikato, kungekuwa na njia 2 za kufanya hijacking:
 >
-> - If any **`LC_RPATH`** is **writable** (but signature is checked, so for this you also need the binary to be unrestricted)
-> - If the binary is **unrestricted** and then it's possible to load something from the CWD (or abusing one of the mentioned env variables)
+> - Ikiwa **`LC_RPATH`** yoyote **inaruhusu kuandikwa** (lakini sahihi hukaguliwa, kwa hiyo ili hili lifanikiwe, faili inayotekelezeka pia lazima isiwe imewekewa vizuizi)
+> - Ikiwa faili inayotekelezeka **haijawekewa vizuizi**, basi inawezekana kupakia kitu kutoka CWD (au kutumia vibaya mojawapo ya env variables zilizotajwa)
 
-- When path **looks like a framework** path (e.g. `/stuff/foo.framework/foo`), if **`$DYLD_FRAMEWORK_PATH`** was set at launch, dyld will first look in that directory for the **framework partial path** (e.g. `foo.framework/foo`). Next, dyld will try the **supplied path as-is** (using current working directory for relative paths). Lastly, for old binaries, dyld will try some fallbacks. If **`$DYLD_FALLBACK_FRAMEWORK_PATH`** was set at launch, dyld will search those directories. Otherwise, it will search **`/Library/Frameworks`** (on macOS if process is unrestricted), then **`/System/Library/Frameworks`**.
+- Wakati njia **inaonekana kama njia ya framework** (k.m. `/stuff/foo.framework/foo`), ikiwa **`$DYLD_FRAMEWORK_PATH`** iliwekwa wakati wa kuanzisha programu, dyld kwanza itatafuta katika saraka hiyo **sehemu ya njia ya framework** (k.m. `foo.framework/foo`). Kisha, dyld itajaribu **njia iliyotolewa kama ilivyo** (ikitumia saraka ya sasa ya kazi kwa njia za relative). Mwishowe, kwa faili za zamani zinazotekelezeka, dyld itajaribu njia mbadala. Ikiwa **`$DYLD_FALLBACK_FRAMEWORK_PATH`** iliwekwa wakati wa kuanzisha programu, dyld itatafuta katika saraka hizo. Vinginevyo, itatafuta katika **`/Library/Frameworks`** (kwenye macOS ikiwa mchakato haujawekewa vizuizi), kisha **`/System/Library/Frameworks`**.
   1. `$DYLD_FRAMEWORK_PATH`
-  2. supplied path (using current working directory for relative paths if unrestricted)
+  2. njia iliyotolewa (ikitumia saraka ya sasa ya kazi kwa njia za relative ikiwa haijawekewa vizuizi)
   3. `$DYLD_FALLBACK_FRAMEWORK_PATH`
-  4. `/Library/Frameworks` (if unrestricted)
+  4. `/Library/Frameworks` (ikiwa haijawekewa vizuizi)
   5. `/System/Library/Frameworks`
 
 > [!CAUTION]
-> If a framework path, the way to hijack it would be:
+> Ikiwa ni njia ya framework, njia ya kufanya hijacking ingekuwa:
 >
-> - If the process is **unrestricted**, abusing the **relative path from CWD** the mentioned env variables (even if it's not said in the docs if the process is restricted DYLD\_\* env vars are removed)
+> - Ikiwa mchakato **haujawekewa vizuizi**, kutumia vibaya **njia ya relative kutoka CWD** au env variables zilizotajwa (ingawa haijasemwa kwenye nyaraka, ikiwa mchakato umewekewa vizuizi, env vars za DYLD\_\* huondolewa)
 
-- When path **contains a slash but is not a framework path** (i.e. a full path or a partial path to a dylib), dlopen() first looks in (if set) in **`$DYLD_LIBRARY_PATH`** (with leaf part from path ). Next, dyld **tries the supplied path** (using current working directory for relative paths (but only for unrestricted processes)). Lastly, for older binaries, dyld will try fallbacks. If **`$DYLD_FALLBACK_LIBRARY_PATH`** was set at launch, dyld will search in those directories, otherwise, dyld will look in **`/usr/local/lib/`** (if the process is unrestricted), and then in **`/usr/lib/`**.
+- Wakati njia **ina alama ya mkato lakini si njia ya framework** (yaani, njia kamili au njia isiyokamilika kuelekea dylib), dlopen() kwanza hutafuta katika **`$DYLD_LIBRARY_PATH`** (ikiwa imewekwa), kwa kutumia sehemu ya mwisho ya njia. Kisha, dyld **hujaribu njia iliyotolewa** (ikitumia saraka ya sasa ya kazi kwa njia za jamaa, lakini kwa michakato isiyo na vizuizi pekee). Mwishowe, kwa faili za utekelezaji za zamani, dyld hujaribu maeneo mbadala. Ikiwa **`$DYLD_FALLBACK_LIBRARY_PATH`** iliwekwa wakati wa kuanzisha, dyld hutafuta katika saraka hizo; vinginevyo, dyld hutafuta katika **`/usr/local/lib/`** (ikiwa mchakato hauna vizuizi), kisha katika **`/usr/lib/`**.
   1. `$DYLD_LIBRARY_PATH`
-  2. supplied path (using current working directory for relative paths if unrestricted)
+  2. njia iliyotolewa (ikitumia saraka ya sasa ya kazi kwa njia za jamaa ikiwa hakuna vizuizi)
   3. `$DYLD_FALLBACK_LIBRARY_PATH`
-  4. `/usr/local/lib/` (if unrestricted)
+  4. `/usr/local/lib/` (ikiwa hakuna vizuizi)
   5. `/usr/lib/`
 
 > [!CAUTION]
-> If slashes in the name and not a framework, the way to hijack it would be:
+> Ikiwa jina lina alama za mkato na si framework, njia ya kuliteka ingekuwa:
 >
-> - If the binary is **unrestricted** and then it's possible to load something from the CWD or `/usr/local/lib` (or abusing one of the mentioned env variables)
+> - Ikiwa faili ya utekelezaji **haina vizuizi**, inawezekana kupakia kitu kutoka CWD au `/usr/local/lib` (au kwa kutumia vibaya mojawapo ya environment variables zilizotajwa)
 
 > [!TIP]
-> Note: There are **no** configuration files to **control dlopen searching**.
+> Kumbuka: Hakuna faili **zozote** za usanidi za **kudhibiti utafutaji wa dlopen**.
 >
-> Note: If the main executable is a **set\[ug]id binary or codesigned with entitlements**, then **all environment variables are ignored**, and only a full path can be used ([check DYLD_INSERT_LIBRARIES restrictions](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions) for more detailed info)
+> Kumbuka: Ikiwa faili kuu ya utekelezaji ni **faili ya utekelezaji ya set\[ug]id au imesainiwa kwa codesign ikiwa na entitlements**, basi **environment variables zote hupuuzwa**, na ni njia kamili pekee inayoweza kutumika ([angalia vizuizi vya DYLD_INSERT_LIBRARIES](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions) kwa maelezo zaidi)
 >
-> Note: Apple platforms use "universal" files to combine 32-bit and 64-bit libraries. This means there are **no separate 32-bit and 64-bit search paths**.
+> Kumbuka: Apple platforms hutumia faili za "universal" kuunganisha maktaba za 32-bit na 64-bit. Hii inamaanisha kuwa **hakuna njia tofauti za utafutaji za 32-bit na 64-bit**.
 >
-> Note: On Apple platforms most OS dylibs are **combined into the dyld cache** and do not exist on disk. Therefore, calling **`stat()`** to preflight if an OS dylib exists **won't work**. However, **`dlopen_preflight()`** uses the same steps as **`dlopen()`** to find a compatible mach-o file.
+> Kumbuka: Kwenye Apple platforms, dylib nyingi za OS **zimeunganishwa kwenye dyld cache** na hazipo kwenye diski. Kwa hiyo, kuita **`stat()`** ili kuangalia mapema kama dylib ya OS ipo **hakutafanya kazi**. Hata hivyo, **`dlopen_preflight()`** hutumia hatua zilezile zinazotumiwa na **`dlopen()`** kupata faili ya mach-o inayoendana.
 
-**Check paths**
+**Kagua njia**
 
-Lets check all the options with the following code:
+Hebu tukague chaguo zote kwa kutumia code ifuatayo:
 
 ```c
 // gcc dlopentest.c -o dlopentest -Wl,-rpath,/tmp/test
@@ -214,19 +214,19 @@ int main(void)
 }
 ```
 
-If you compile and execute it you can see **where each library was unsuccessfully searched for**. Also, you could **filter the FS logs**:
+Ukiikusanya na kuiendesha, unaweza kuona **mahali ambapo kila maktaba ilitafutwa bila mafanikio**. Pia, unaweza **kuchuja kumbukumbu za FS**:
 
 ```bash
 sudo fs_usage | grep "dlopentest"
 ```
 
-## Relative Path Hijacking
+## <span class="translation-source-anchor" id="relative-path-hijacking"></span>Utekaji wa Njia Linganishi
 
-If a **privileged binary/app** (like a SUID or some binary with powerful entitlements) is **loading a relative path** library (for example using `@executable_path` or `@loader_path`) and has **Library Validation disabled**, it could be possible to move the binary to a location where the attacker could **modify the relative path loaded library**, and abuse it to inject code on the process.
+Ikiwa **programu inayotekelezeka yenye haki za juu** (kama programu ya SUID au programu inayotekelezeka yenye entitlements zenye nguvu) **inapakia maktaba kwa kutumia njia linganishi** (kwa mfano, kwa kutumia `@executable_path` au `@loader_path`) na **Library Validation imezimwa**, huenda ikawezekana kuhamisha programu hiyo inayotekelezeka hadi mahali ambapo mshambuliaji anaweza **kurekebisha maktaba inayopakiwa kupitia njia linganishi**, na kutumia hali hiyo kuingiza msimbo kwenye mchakato.
 
-## Prune `DYLD_*` env variables
+## <span class="translation-source-anchor" id="prune-dyld_-env-variables"></span>Ondoa vigeu vya mazingira vya `DYLD_*`
 
-Older `dyld` releases (`dyld2.cpp`) decided this in-process with `issetugid()`, `hasRestrictedSegment()` and `csops(CS_OPS_STATUS)`. In **current `dyld` the decision is delegated to AMFI**, and the code lives in `ProcessConfig::Security::Security()` in `dyld/DyldProcessConfig.cpp`:<sup>[[1]](#references)</sup>
+Matoleo ya zamani ya `dyld` (`dyld2.cpp`) yalifanya uamuzi huu ndani ya mchakato kwa kutumia `issetugid()`, `hasRestrictedSegment()` na `csops(CS_OPS_STATUS)`. Katika **`dyld` ya sasa, uamuzi huo umekabidhiwa kwa AMFI**, na msimbo wake uko katika `ProcessConfig::Security::Security()` ndani ya `dyld/DyldProcessConfig.cpp`:<sup>[[1]](#references)</sup>
 
 ```cpp
     const uint64_t amfiFlags = getAMFI(process, syscall);
@@ -258,17 +258,17 @@ Older `dyld` releases (`dyld2.cpp`) decided this in-process with `issetugid()`, 
     this->pruneEnvVars(process);
 ```
 
-Two things are worth extracting from this:
+Mambo mawili yanayofaa kubainishwa kutokana na hili:
 
-- Pruning only happens on **macOS / Mac Catalyst / DriverKit** — and only when AMFI granted **none** of `allowEnvVarsPrint`, `allowEnvVarsPath`, `allowEnvVarsSharedCache`.
-- The AMFI query is fed the executable's own properties:
+- Uondoaji hutokea tu kwenye **macOS / Mac Catalyst / DriverKit** — na tu ikiwa AMFI haikuidhinisha **hata moja** kati ya `allowEnvVarsPrint`, `allowEnvVarsPath`, `allowEnvVarsSharedCache`.
+- Swali kwa AMFI hupewa sifa za faili tekelezi yenyewe:
 
 ```cpp
 uint64_t amfiFlags = sys.amfiFlags(proc.mainExecutableHdr->isRestricted(),
                                    proc.mainExecutableHdr->isFairPlayEncrypted(fpTextOffset, fpSize));
 ```
 
-where `isRestricted()` is literally the `__RESTRICT` segment check (`mach_o/UnsafeHeader.cpp`):<sup>[[2]](#references)</sup>
+ambapo `isRestricted()` ni ukaguzi wa segment ya `__RESTRICT` kihalisi (`mach_o/UnsafeHeader.cpp`):<sup>[[2]](#references)</sup>
 
 ```cpp
 bool UnsafeHeader::isRestricted() const
@@ -277,7 +277,7 @@ bool UnsafeHeader::isRestricted() const
 }
 ```
 
-`pruneEnvVars()` then strips **every** variable whose name begins with `DYLD_` and slides the `apple[]` parameters down, so the children of a restricted process don't inherit them either:
+Kisha `pruneEnvVars()` huondoa **kila** kigeu ambacho jina lake huanza na `DYLD_` na kusogeza chini vigezo vya `apple[]`, ili michakato inayozalishwa na mchakato wenye vizuizi isiweze kuvirithi pia:
 
 ```cpp
     // For security, setuid programs ignore DYLD_* environment variables.
@@ -291,9 +291,9 @@ bool UnsafeHeader::isRestricted() const
 ```
 
 > [!TIP]
-> Practical consequence: **`DYLD_*` is pruned when the process is restricted** — setuid/setgid, a `__RESTRICT/__restrict` section, or hardened-runtime/entitled binaries that AMFI refuses to grant the path/print flags to. If instead the process only has **library validation** (`CS_REQUIRE_LV`), the variables survive but the inserted dylib must be signed by the **same Team ID** (or by Apple), so you need one of the library-validation-disabling entitlements to actually land code.
+> Matokeo ya kiutendaji: **`DYLD_*` huondolewa mchakato unapokuwa umewekewa vizuizi** — kwa sababu ya setuid/setgid, sehemu ya `__RESTRICT/__restrict`, au binaries zenye hardened runtime au entitlements ambazo AMFI inakataa kuzipa alama za path/print. Ikiwa badala yake mchakato una **library validation** (`CS_REQUIRE_LV`) pekee, vigeu hivyo hubaki, lakini dylib iliyoingizwa lazima iwe imesainiwa kwa **Team ID ileile** (au na Apple), kwa hivyo unahitaji mojawapo ya entitlements zinazozima library validation ili uweze kuingiza msimbo.
 
-Because the decision is now AMFI's, the fastest way to know what a given binary will get is to look at what AMFI keys off — entitlements and signing flags — rather than at `dyld` itself:
+Kwa kuwa uamuzi sasa unafanywa na AMFI, njia ya haraka zaidi ya kujua binary fulani itaruhusiwa kufanya nini ni kuangalia mambo ambayo AMFI hutegemea — entitlements na alama za usaini — badala ya kuangalia `dyld` yenyewe:
 
 ```bash
 BIN=/path/to/bin
@@ -303,7 +303,7 @@ codesign -dvvv "$BIN" 2>&1 | egrep "flags=|TeamIdentifier="
 otool -l "$BIN" | grep -A2 __RESTRICT
 ```
 
-## Check Restrictions
+## <span class="translation-source-anchor" id="check-restrictions"></span>Angalia Vizuizi
 
 ### SUID & SGID
 
@@ -318,16 +318,16 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello
 sudo chmod -s hello
 ```
 
-### Section `__RESTRICT` with segment `__restrict`
+### <span class="translation-source-anchor" id="section-__restrict-with-segment-__restrict"></span>Sehemu ya `__RESTRICT` yenye segment `__restrict`
 
 ```bash
 gcc -sectcreate __RESTRICT __restrict /dev/null hello.c -o hello-restrict
 DYLD_INSERT_LIBRARIES=inject.dylib ./hello-restrict
 ```
 
-### Hardened runtime
+### <span class="translation-source-anchor" id="hardened-runtime"></span>Mazingira ya utekelezaji yaliyoimarishwa
 
-Create a new certificate in the Keychain and use it to sign the binary:
+Unda cheti kipya katika Keychain na ukitumie kusaini faili la binary:
 
 ```bash
 # Apply runtime protection
@@ -350,21 +350,21 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello-signed # Won't work
 ```
 
 > [!CAUTION]
-> Note that even if there are binaries signed with flags **`0x0(none)`**, they can get the **`CS_RESTRICT`** flag dynamically when executed and therefore this technique won't work in them.
+> Kumbuka kwamba hata kama kuna binaries zilizosainiwa zenye flags **`0x0(none)`**, zinaweza kupata flag ya **`CS_RESTRICT`** wakati wa utekelezaji, na kwa hiyo mbinu hii haitafanya kazi kwa binaries hizo.
 >
-> You can check if a proc has this flag with (get [**csops here**](https://github.com/axelexic/CSOps)):
+> Unaweza kuangalia kama proc ina flag hii kwa kutumia (pata [**csops hapa**](https://github.com/axelexic/CSOps)):
 >
 > ```bash
 > csops -status <pid>
 > ```
 >
-> and then check if the flag 0x800 is enabled.
+> na kisha angalia ikiwa flag ya 0x800 imewashwa.
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [dyld — `dyld/DyldProcessConfig.cpp` (`ProcessConfig::Security`, `getAMFI`, `pruneEnvVars`)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
-- [2] [dyld — `mach_o/UnsafeHeader.cpp` (`isRestricted()` / `__RESTRICT` check)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
+- [2] [dyld — `mach_o/UnsafeHeader.cpp` (ukaguzi wa `isRestricted()` / `__RESTRICT`)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
 - [3] [Apple Developer — `com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
-- [4] [dyld — `dyld/dyldMain.cpp` (process startup and library insertion)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [4] [dyld — `dyld/dyldMain.cpp` (uanzishaji wa mchakato na uingizaji wa maktaba)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
 
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -1,109 +1,113 @@
-# Homograph / Homoglyph Attacks in Phishing
+# <span class="translation-source-anchor" id="homograph--homoglyph-attacks-in-phishing"></span>Mashambulizi ya Homografia / Homoglifu katika Ulaghai wa Hadaa
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Muhtasari
+## <span class="translation-source-anchor" id="overview"></span>Muhtasari
 
-Shambulio la homograph (pia huitwa homoglyph) hutumia ukweli kwamba **Unicode code points nyingi kutoka kwenye scripts zisizo za Kilatini zinafanana kwa mwonekano au zinafanana sana na ASCII characters**. Kwa kubadilisha character moja au zaidi za Kilatini na counterparts zinazoonekana sawa, mshambuliaji anaweza kuunda:
+Shambulio la homografia (pia huitwa shambulio la homoglifu) hutumia ukweli kwamba **alama nyingi za msimbo za Unicode kutoka hati zisizo za Kilatini zinafanana kabisa au zinafanana sana kwa mwonekano na herufi za ASCII**. Kwa kubadilisha herufi moja au zaidi za Kilatini na herufi zinazofanana nazo kutoka hati nyingine, mshambuliaji anaweza kuunda:
 
-* Display names, subjects au message bodies zinazoonekana halali kwa macho ya binadamu lakini zinapita detections zinazotegemea keywords.
-* Domains, sub-domains au URL paths zinazowadanganya waathiriwa waamini kuwa wanatembelea site inayoaminika.<sup>[[1]](#references)</sup>
+* Majina ya kuonyesha, mada au maudhui ya ujumbe yanayoonekana kuwa halali kwa jicho la binadamu lakini yanakwepa mifumo ya utambuzi inayotegemea maneno muhimu.
+* Vikoa, vikoa vidogo au njia za URL zinazowadanganya waathiriwa waamini kwamba wanatembelea tovuti inayoaminika.<sup>[[1]](#references)</sup>
 
-Kwa kuwa kila glyph hutambuliwa ndani ya mfumo kwa **Unicode code point** yake, character moja iliyobadilishwa inatosha kushinda string comparisons zisizo na uangalifu (kwa mfano, `"Παypal.com"` dhidi ya `"Paypal.com"`).<sup>[[1]](#references)[[3]](#references)</sup>
+Kwa kuwa kila glyph hutambuliwa ndani ya mfumo kwa **alama yake ya msimbo ya Unicode**, kubadilisha herufi moja tu kunatosha kushinda ulinganishaji wa mfuatano wa herufi usio wa kisasa (kwa mfano, `"Παypal.com"` dhidi ya `"Paypal.com"`).<sup>[[1]](#references)[[3]](#references)</sup>
 
-## Mtiririko wa Kawaida wa Phishing
+## <span class="translation-source-anchor" id="mtiririko-wa-kawaida-wa-phishing"></span><span class="translation-source-anchor" id="typical-phishing-workflow"></span>Mtiririko wa Kawaida wa Ulaghai wa Hadaa
 
-1. **Craft message content** – Badilisha herufi maalum za Kilatini katika brand / keyword inayodanganywa na characters zinazoonekana kutofautika kutoka script nyingine (Greek, Cyrillic, Armenian, Cherokee, n.k.).
-2. **Register supporting infrastructure** – Kwa hiari register homoglyph domain na upate TLS certificate (CAs nyingi hazifanyi visual similarity checks).
-3. **Send email / SMS** – Ujumbe huwa na homoglyphs katika mojawapo au zaidi ya sehemu zifuatazo:
-* Sender display name (kwa mfano, `Ηеlрdеѕk`)
-* Subject line (`Urgеnt Аctіon Rеquіrеd`)
-* Hyperlink text au fully qualified domain name
-4. **Redirect chain** – Mwathiriwa hupitishwa kupitia websites zinazoonekana kuwa zisizo na madhara au URL shorteners kabla ya kufika kwenye malicious host inayovuna credentials / kuwasilisha malware.<sup>[[1]](#references)</sup>
+1. **Tunga maudhui ya ujumbe** – Badilisha herufi maalum za Kilatini katika chapa / neno muhimu linaloigizwa kwa kutumia herufi zinazofanana kabisa kwa mwonekano kutoka hati nyingine (Kigiriki, Kisirilia, Kiarmenia, Kicherokee, n.k.).
+2. **Sajili miundombinu saidizi** – Kwa hiari, sajili kikoa cha homoglifu na upate cheti cha TLS (CA nyingi hazikagui kufanana kwa mwonekano).
+3. **Tuma barua pepe / SMS** – Ujumbe una homoglifu katika sehemu moja au zaidi kati ya zifuatazo:
+   * Jina la kuonyesha la mtumaji (kwa mfano, `Ηеlрdеѕk`)
+   * Mstari wa mada (`Urgеnt Аctіon Rеquіrеd`)
+   * Maandishi ya kiungo au jina la kikoa lililohitimu kikamilifu
+4. **Mlolongo wa uelekezaji upya** – Mwathiriwa hupelekwa kupitia tovuti zinazoonekana zisizo na madhara au vifupishaji vya URL kabla ya kufika kwenye seva pangishi hasidi inayokusanya vitambulisho / kusambaza programu hasidi.<sup>[[1]](#references)</sup>
 
-## Unicode Ranges Zinazotumiwa Vibaya Mara Nyingi
+## <span class="translation-source-anchor" id="unicode-ranges-zinazotumiwa-vibaya-mara-nyingi"></span><span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>Masafa ya Unicode Yanayotumiwa Vibaya Mara kwa Mara
 
-Mifano ifuatayo ni Unicode blocks zilizo na characters zinazotumiwa mara nyingi kuunda cross-script look-alikes.<sup>[[2]](#references)[[3]](#references)</sup>
+Mifano ifuatayo ni vizuizi vya Unicode vyenye herufi zinazotumiwa mara kwa mara kuunda herufi zinazofanana kwa mwonekano kutoka hati tofauti.<sup>[[2]](#references)[[3]](#references)</sup>
 
-| Script | Range | Example glyph | Looks like |
+| Hati | Masafa | Mfano wa glyph | Inafanana na |
 |--------|-------|---------------|------------|
-| Greek  | U+0370-03FF | `Η` (U+0397) | Latin `H` |
-| Greek  | U+0370-03FF | `ρ` (U+03C1) | Latin `p` |
-| Cyrillic | U+0400-04FF | `а` (U+0430) | Latin `a` |
-| Cyrillic | U+0400-04FF | `е` (U+0435) | Latin `e` |
-| Armenian | U+0530-058F | `օ` (U+0585) | Latin `o` |
-| Cherokee | U+13A0-13FF | `Ꭲ` (U+13A2) | Latin `T` |
+| Kigiriki  | U+0370-03FF | `Η` (U+0397) | Kilatini `H` |
+| Kigiriki  | U+0370-03FF | `ρ` (U+03C1) | Kilatini `p` |
+| Kisirilia | U+0400-04FF | `а` (U+0430) | Kilatini `a` |
+| Kisirilia | U+0400-04FF | `е` (U+0435) | Kilatini `e` |
+| Kiarmenia | U+0530-058F | `օ` (U+0585) | Kilatini `o` |
+| Kicherokee | U+13A0-13FF | `Ꭲ` (U+13A2) | Kilatini `T` |
 
-> Kidokezo: Tumia Unicode code charts kutafuta blocks na code points.
+> Kidokezo: Tumia chati za misimbo za Unicode kutafuta vizuizi na alama za misimbo.
 
-## Mbinu za Detection
+## <span class="translation-source-anchor" id="mbinu-za-detection"></span><span class="translation-source-anchor" id="detection-techniques"></span>Mbinu za Utambuzi
 
-### 1. Mixed-Script Inspection
+### <span class="translation-source-anchor" id="1-mixed-script-inspection"></span>1. Ukaguzi wa Hati Mchanganyiko
 
-Phishing emails zinazolenga organisation inayozungumza Kiingereza kwa kawaida hazipaswi kuchanganya characters kutoka scripts nyingi. Heuristic rahisi lakini yenye ufanisi ni:
+Barua pepe za ulaghai wa hadaa zinazolenga shirika linalozungumza Kiingereza hazipaswi mara nyingi kuchanganya herufi kutoka hati nyingi.  Mbinu rahisi lakini yenye ufanisi ni:
 
-1. Pitia kila character ya string inayokaguliwa.
-2. Map code point kwenye jina la script yake au Unicode block.
-3. Toa alert ikiwa script zaidi ya moja ipo **au** ikiwa scripts zisizo za Kilatini zinaonekana mahali ambapo hazitarajiwi (display name, domain, subject, URL, n.k.).<sup>[[3]](#references)</sup>
+1. Pitia kila herufi katika mfuatano unaokaguliwa.
+2. Bainisha jina la hati au kizuizi cha Unicode kinachohusiana na alama hiyo ya msimbo.
+3. Toa tahadhari ikiwa kuna zaidi ya hati moja **au** ikiwa hati zisizo za Kilatini zinatumiwa mahali ambapo hazitarajiwi (jina la kuonyesha, kikoa, mada, URL, n.k.).<sup>[[3]](#references)</sup>
 
-Python proof-of-concept:
+Uthibitisho wa dhana wa Python:
+
 ```python
 import unicodedata as ud
 from collections import defaultdict
 
 SUSPECT_FIELDS = {
-"display_name": "Ηоmоgraph Illusion",     # example data
-"subject": "Finаnꮯiаl Տtatеmеnt",
-"url": "https://xn--messageconnecton-2kb.blob.core.windows.net"  # punycode
+    "display_name": "Ηоmоgraph Illusion",     # example data
+    "subject": "Finаnꮯiаl Տtatеmеnt",
+    "url": "https://xn--messageconnecton-2kb.blob.core.windows.net"  # punycode
 }
 
 for field, value in SUSPECT_FIELDS.items():
-blocks = defaultdict(int)
-for ch in value:
-if ch.isascii():
-blocks['Latin'] += 1
-else:
-name = ud.name(ch, 'UNKNOWN')
-block = name.split(' ')[0]     # e.g., 'CYRILLIC'
-blocks[block] += 1
-if len(blocks) > 1:
-print(f"[!] Mixed scripts in {field}: {dict(blocks)} -> {value}")
+    blocks = defaultdict(int)
+    for ch in value:
+        if ch.isascii():
+            blocks['Latin'] += 1
+        else:
+            name = ud.name(ch, 'UNKNOWN')
+            block = name.split(' ')[0]     # e.g., 'CYRILLIC'
+            blocks[block] += 1
+    if len(blocks) > 1:
+        print(f"[!] Mixed scripts in {field}: {dict(blocks)} -> {value}")
 ```
-### 2. Urekebishaji wa Punycode (Vikoa)
 
-Internationalised Domain Names (IDNs) zina umbo la Unicode na umbo la **Punycode** linalooana na ASCII, lenye kiambishi `xn--`. Badilisha hostnames ziwe umbo la IDNA/Punycode kabla ya kuziweka kwenye allow-list au kuzilinganisha, huku ukihifadhi umbo la Unicode kwa ajili ya kuonyesha.<sup>[[6]](#references)</sup>
+### <span class="translation-source-anchor" id="2-punycode-normalisation-domains"></span>2. Urekebishaji wa Punycode (Vikoa)
+
+Majina ya Vikoa ya Kimataifa (IDN) yana umbo la Unicode na umbo la **Punycode** linalooana na ASCII, ambalo huanza na `xn--`. Badilisha majina ya wapangishi kuwa umbo la IDNA/Punycode kabla ya kuyaweka kwenye orodha ya kuruhusiwa au kuyalinganisha, huku ukihifadhi umbo la Unicode kwa ajili ya kuonyeshwa.<sup>[[6]](#references)</sup>
+
 ```python
 import idna
 hostname = "ρаypal.com"   # Greek small rho + Cyrillic small a
 puny = idna.encode(hostname).decode()
 print(puny)  # xn--ypal-9nd08d.com
 ```
-### 3. Homoglyph Dictionaries / Algorithms
 
-Tools such as **dnstwist** (`--fuzzers homoglyph`) au **urlcrazy** can enumerate visually-similar domain permutations and are useful for proactive takedown / monitoring.<sup>[[4]](#references)[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="3-homoglyph-dictionaries--algorithms"></span>3. Kamusi za Homoglifu / Algoriti
 
-## Prevention & Mitigation
+Zana kama **dnstwist** (`--fuzzers homoglyph`) au **urlcrazy** zinaweza kuorodhesha vibadala vya vikoa vinavyofanana kwa mwonekano, na zinafaa kwa ufuatiliaji au kuondoa tovuti hasidi kabla hazijaleta madhara.<sup>[[4]](#references)[[5]](#references)</sup>
 
-* Enforce strict DMARC/DKIM/SPF policies – prevent spoofing from unauthorised domains.
-* Implement the detection logic above in **Secure Email Gateways** and **SIEM/XSOAR** playbooks.
-* Flag or quarantine messages where display name domain ≠ sender domain.
-* Educate users: copy-paste suspicious text into a Unicode inspector, hover links, never trust URL shorteners.
+## <span class="translation-source-anchor" id="prevention--mitigation"></span>Kinga na Upunguzaji wa Madhara
 
-## Real-World Examples
+* Tekeleza sera kali za DMARC/DKIM/SPF – zuia ughushi kutoka kwa vikoa visivyoidhinishwa.
+* Tekeleza mantiki ya ugunduzi iliyo hapo juu katika **Secure Email Gateways** na playbook za **SIEM/XSOAR**.
+* Weka alama au weka karantini ujumbe ambao kikoa cha jina linaloonyeshwa ≠ kikoa cha mtumaji.
+* Waelimishe watumiaji: nakili na ubandike maandishi yanayotiliwa shaka kwenye kichanganuzi cha Unicode, elekeza kishale juu ya viungo, na usiamini kamwe vifupisho vya URL.
 
-* Display name: `Сonfidеntiаl Ꭲiꮯkеt` (Cyrillic `С`, `е`, `а`; Cherokee `Ꭲ`; Latin small capital `ꮯ`).
-* Domain chain: `bestseoservices.com` ➜ municipal `/templates` directory ➜ `kig.skyvaulyt.ru` ➜ fake Microsoft login at `mlcorsftpsswddprotcct.approaches.it.com` protected by custom OTP CAPTCHA.
-* Spotify impersonation: `Sρօtifս` sender with link hidden behind `redirects.ca`.
+## <span class="translation-source-anchor" id="real-world-examples"></span>Mifano ya Ulimwengu Halisi
 
-These samples originate from Unit 42 research (July 2025) and illustrate how homograph abuse is combined with URL redirection and CAPTCHA evasion to bypass automated analysis.<sup>[[1]](#references)</sup>
+* Jina linaloonyeshwa: `Сonfidеntiаl Ꭲiꮯkеt` (`С`, `е`, `а` za Kicyrillic; `Ꭲ` ya Kicherokee; `ꮯ` herufi ndogo kubwa ya Kilatini).
+* Mnyororo wa vikoa: `bestseoservices.com` ➜ saraka ya manispaa ya `/templates` ➜ `kig.skyvaulyt.ru` ➜ ukurasa bandia wa kuingia wa Microsoft katika `mlcorsftpsswddprotcct.approaches.it.com` unaolindwa na CAPTCHA maalum ya OTP.
+* Kujifanya Spotify: mtumaji wa `Sρօtifս` aliye na kiungo kilichofichwa nyuma ya `redirects.ca`.
+
+Sampuli hizi zimetokana na utafiti wa Unit 42 (Julai 2025) na zinaonyesha jinsi matumizi mabaya ya homoglifu yanavyounganishwa na uelekezaji upya wa URL na ukwepaji wa CAPTCHA ili kupita uchanganuzi wa kiotomatiki.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [The Homograph Illusion: Not Everything Is As It Seems](https://unit42.paloaltonetworks.com/homograph-attacks/)
-- [2] [Unicode Character Code Charts](https://www.unicode.org/charts/)
-- [3] [Unicode Technical Standard #39: Unicode Security Mechanisms](https://unicode.org/reports/tr39/)
-- [4] [dnstwist – domain permutation engine](https://github.com/elceef/dnstwist)
-- [5] [URLCrazy – domain typo and variation generator](https://github.com/urbanadventurer/urlcrazy)
-- [6] [RFC 5890: Internationalized Domain Names for Applications (IDNA): Definitions and Document Framework](https://www.rfc-editor.org/rfc/rfc5890)
+- [1] [Udanganyifu wa Homoglifu: Si Kila Kitu Kilivyo Kama Kinavyoonekana](https://unit42.paloaltonetworks.com/homograph-attacks/)
+- [2] [Chati za Misimbo ya Herufi za Unicode](https://www.unicode.org/charts/)
+- [3] [Kiwango cha Kiufundi cha Unicode #39: Mbinu za Usalama za Unicode](https://unicode.org/reports/tr39/)
+- [4] [dnstwist – injini ya vibadala vya vikoa](https://github.com/elceef/dnstwist)
+- [5] [URLCrazy – jenereta ya makosa ya uandishi na vibadala vya vikoa](https://github.com/urbanadventurer/urlcrazy)
+- [6] [RFC 5890: Majina ya Vikoa vya Kimataifa kwa Programu (IDNA): Ufafanuzi na Mfumo wa Hati](https://www.rfc-editor.org/rfc/rfc5890)
 
 {{#include ../../banners/hacktricks-training.md}}
