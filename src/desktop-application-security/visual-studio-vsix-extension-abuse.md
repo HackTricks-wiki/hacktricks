@@ -53,7 +53,7 @@ internal class JsonListener : ExtensionPart, ITextViewOpenClosedListener
 native plugin 자동 로드를 기반으로 하는 관련 편집기 전용 실행 표면은 다음을 참조하세요.
 
 {{#ref}}
-windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md
+../windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md
 {{#endref}}
 
 ### Marketplace 및 배포 신뢰 악용

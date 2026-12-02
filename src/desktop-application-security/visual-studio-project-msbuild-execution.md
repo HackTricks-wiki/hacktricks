@@ -21,7 +21,7 @@ Visual Studio에서 C# 프로젝트를 여는 것은 단순히 파일을 읽는 
 
 **Import 순서가 중요합니다:** MSBuild는 *마지막* target 정의를 사용합니다. 프로젝트 파일에 작성한 target이 나중에 가져온 파일에서 다시 정의되면 Microsoft target을 대체한다고 보장할 수 없습니다. `<Project Sdk="...">`를 사용하는 SDK 스타일 프로젝트는 프로젝트 본문 뒤에 SDK target을 암시적으로 가져오므로, 모든 프로젝트에서 이 정확한 재정의가 작동한다고 가정하지 말고 평가된 import 순서를 확인하세요. `MSBuild.exe -preprocess:expanded.xml project.csproj` 명령은 프로젝트를 빌드하지 않고 import를 확장하므로 유효한 target 정의를 찾는 데 도움이 됩니다.<sup>[[3]](#references)[[4]](#references)</sup>
 
-이는 개발자 프로젝트의 실행 표면이지, VSIX 확장 설치나 그 자체로 privilege escalation이 아닙니다. 스테이징된 실행 파일이 악성 인접 `.exe.config` 또는 DLL을 사용한다면 [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/)을 계속 살펴보세요.
+이는 개발자 프로젝트의 실행 표면이지, VSIX 확장 설치나 그 자체로 privilege escalation이 아닙니다. 스테이징된 실행 파일이 악성 인접 `.exe.config` 또는 DLL을 사용한다면 [AppDomainManager hijacking and DLL sideloading](../windows-hardening/windows-local-privilege-escalation/dll-hijacking/)을 계속 살펴보세요.
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
