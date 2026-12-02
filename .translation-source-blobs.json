@@ -29,6 +29,7 @@
     "src/binary-exploitation/libc-heap/house-of-rabbit.md": "ae9c5a810cb74295d897fe7d22cd8403196aaacf",
     "src/binary-exploitation/linux-kernel-exploitation/arm64-static-linear-map-kaslr-bypass.md": "8e4f1e38c3f030103b08c0dad3ad477a0365afb2",
     "src/binary-exploitation/linux-kernel-exploitation/futex-pi-uaf-pipe-buffer-workqueue-usermodehelper.md": "08e18a354c9a42eb3de0643386d4c548e58041d4",
+    "src/binary-exploitation/rop-return-oriented-programing/ret2lib/ret2lib-printf-leak-arm64.md": "c24ebd61f009b47a8ad98c3b4bc5226d068701e6",
     "src/binary-exploitation/rop-return-oriented-programing/ret2lib/rop-leaking-libc-address/README.md": "19d65fdcee3838932ad162c36f5d9f27212dfd52",
     "src/binary-exploitation/stack-overflow/ret2win/README.md": "a308274b9f5e9e8ffa20e28e37289a1d5c199af6",
     "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
