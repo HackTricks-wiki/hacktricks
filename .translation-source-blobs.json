@@ -46,6 +46,7 @@
     "src/desktop-application-security/visual-studio-vsix-extension-abuse.md": "46166faa0b3598fbbbc1dcd961fcb6b9145a3258",
     "src/desktop-application-security/vscode-extension-abuse.md": "879879ac59e86fda1f4cc98ec0ae66ddcc2c86f4",
     "src/generic-hacking/exfiltration.md": "03f27bc8064368e37368f24f9fe59c9fde7280ef",
+    "src/generic-hacking/reverse-shells/msfvenom.md": "26596315dcbcba02438004d69acf9678b5be0d5a",
     "src/generic-hacking/reverse-shells/windows.md": "8a4303715eebcf96eb1f70e073d4ddbaac8a4ee2",
     "src/generic-hacking/search-exploits.md": "bad1e68882d2a5c69e4d0dfaeb6d85191b3fdffb",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md": "69f76accce0c21727e11ae442362ad2a9502e63d",
