@@ -1,118 +1,134 @@
-# Проблема Kerberos "Double Hop"
+# <span class="translation-source-anchor" id="проблема-kerberos-double-hop"></span><span class="translation-source-anchor" id="kerberos-double-hop-problem"></span>Проблема подвійного переходу Kerberos
 
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Вступ
+## <span class="translation-source-anchor" id="introduction"></span>Вступ
 
-Проблема Kerberos "Double Hop" виникає, коли зловмисник намагається використовувати **Kerberos authentication через два** **hops**, наприклад за допомогою **PowerShell**/**WinRM**.
+Проблема «подвійного переходу» Kerberos виникає, коли зловмисник намагається використовувати **автентифікацію Kerberos через два** **переходи**, наприклад, за допомогою **PowerShell**/**WinRM**.
 
-Коли через **Kerberos** відбувається **authentication**, **credentials** **не** кешуються в **memory.** Тому, якщо ви запустите mimikatz, ви **не знайдете credentials** користувача на машині, навіть якщо він запускає процеси.
+Коли відбувається **автентифікація** через **Kerberos**, **облікові дані** **не** кешуються в **пам’яті.** Тому, якщо запустити mimikatz, ви **не знайдете облікових даних** користувача на комп’ютері, навіть якщо він запустив процеси.
 
-Це відбувається тому, що під час підключення через Kerberos виконуються такі кроки:<sup>[[1]](#references)</sup>
+Це пояснюється тим, що під час підключення через Kerberos відбуваються такі кроки:<sup>[[1]](#references)</sup>
 
-1. User1 надає credentials, а **domain controller** повертає User1 Kerberos **TGT**.
-2. User1 використовує **TGT**, щоб запросити **service ticket** для **підключення** до Server1.
-3. User1 **підключається** до **Server1** і надає **service ticket**.
-4. **Server1** **не має** кешованих **credentials** User1 або його **TGT**. Тому, коли User1 із Server1 намагається увійти на другий сервер, він **не може пройти authentication**.
+1. Користувач1 надає облікові дані, і **контролер домену** повертає користувачеві1 Kerberos **TGT**.
+2. Користувач1 використовує **TGT**, щоб запросити **квиток служби** для **підключення** до сервера1.
+3. Користувач1 **підключається** до **сервера1** і надає **квиток служби**.
+4. **Сервер1** **не** має кешованих **облікових даних** користувача1 або **TGT** користувача1. Тому, коли користувач1 із сервера1 намагається увійти на другий сервер, він **не може пройти автентифікацію**.
 
-### Unconstrained Delegation
+### <span class="translation-source-anchor" id="unconstrained-delegation"></span>Необмежене делегування
 
-Якщо на PC увімкнено **unconstrained delegation**, цього не станеться, оскільки **Server** **отримає** **TGT** кожного користувача, який до нього підключається. Крім того, якщо використовується unconstrained delegation, ви, ймовірно, зможете **скомпрометувати Domain Controller** із нього.\
-[**Більше інформації на сторінці unconstrained delegation**](unconstrained-delegation.md).
+Якщо на ПК увімкнено **необмежене делегування**, цього не станеться, оскільки **сервер** **отримає** **TGT** кожного користувача, який підключається до нього. Крім того, якщо використовується необмежене делегування, імовірно, звідти можна **скомпрометувати контролер домену**.\
+[**Більше інформації на сторінці про необмежене делегування**](unconstrained-delegation.md).
 
 ### CredSSP
 
-Ще одним способом уникнути цієї проблеми, який є [**notably insecure**](https://docs.microsoft.com/en-us/powershell/module/microsoft.wsman.management/enable-wsmancredssp?view=powershell-7), є **Credential Security Support Provider**. Від Microsoft:
+Ще один спосіб уникнути цієї проблеми, який є [**особливо небезпечним**](https://docs.microsoft.com/en-us/powershell/module/microsoft.wsman.management/enable-wsmancredssp?view=powershell-7), — це **Credential Security Support Provider**. Від Microsoft:
 
-> Автентифікація CredSSP делегує credentials користувача з локального комп'ютера на віддалений комп'ютер. Така практика підвищує ризик для безпеки віддаленої операції. Якщо віддалений комп'ютер скомпрометовано після передавання йому credentials, ці credentials можна використати для керування мережевим сеансом.
+> Автентифікація CredSSP передає облікові дані користувача з локального комп’ютера на віддалений комп’ютер. Така практика підвищує ризик безпеки під час віддаленої операції. Якщо віддалений комп’ютер скомпрометовано, передані йому облікові дані можна використати для контролю мережевого сеансу.
 
-Настійно рекомендується вимикати **CredSSP** у production-системах, чутливих мережах і подібних середовищах через проблеми з безпекою. Щоб визначити, чи увімкнено **CredSSP**, можна виконати команду `Get-WSManCredSSP`. Ця команда дає змогу **перевірити статус CredSSP** і навіть може виконуватися віддалено за умови, що **WinRM** увімкнено.
+Наполегливо рекомендується вимикати **CredSSP** у виробничих системах, чутливих мережах та подібних середовищах через проблеми безпеки. Щоб визначити, чи ввімкнено **CredSSP**, можна виконати команду `Get-WSManCredSSP`. Ця команда дає змогу **перевірити стан CredSSP** і навіть може виконуватися віддалено, якщо **WinRM** увімкнено.
+
 ```bash
 Invoke-Command -ComputerName bizintel -Credential ta\redsuit -ScriptBlock {
-Get-WSManCredSSP
+    Get-WSManCredSSP
 }
 ```
+
 ### Remote Credential Guard (RCG)
 
-**Remote Credential Guard** зберігає TGT користувача на вихідній робочій станції, водночас дозволяючи RDP-сеансу запитувати нові service tickets Kerberos на наступному hop. Увімкніть **Computer Configuration > Administrative Templates > System > Credentials Delegation > Restrict delegation of credentials to remote servers** і виберіть **Require Remote Credential Guard**, після чого підключайтеся за допомогою `mstsc.exe /remoteGuard /v:server1`, а не переходьте на CredSSP.
+**Remote Credential Guard** зберігає TGT користувача на робочій станції, з якої ініційовано підключення, водночас дозволяючи сеансу RDP запитувати нові службові квитки Kerberos на наступному переході. Увімкніть **Конфігурація комп’ютера > Адміністративні шаблони > Система > Делегування облікових даних > Обмежити делегування облікових даних віддаленим серверам** і виберіть **Вимагати Remote Credential Guard**, а потім підключіться за допомогою `mstsc.exe /remoteGuard /v:server1`, не переходячи натомість на CredSSP.
 
-Microsoft порушила роботу RCG для multi-hop access у Windows 11 22H2+ до встановлення **April 2024 cumulative updates** (KB5036896/KB5036899/KB5036894). Встановіть оновлення на client і intermediary server, інакше другий hop усе одно завершиться помилкою.<sup>[[5]](#references)</sup> Швидка перевірка hotfix:
+Microsoft порушила роботу RCG для доступу через кілька переходів у Windows 11 22H2 і новіших версіях аж до **сукупних оновлень за квітень 2024 року** (KB5036896/KB5036899/KB5036894). Встановіть оновлення на клієнт і проміжний сервер, інакше другий перехід усе одно не працюватиме.<sup>[[5]](#references)</sup> Швидка перевірка виправлення:
+
 ```powershell
 ("KB5036896","KB5036899","KB5036894") | ForEach-Object {
-Get-HotFix -Id $_ -ErrorAction SilentlyContinue
+    Get-HotFix -Id $_ -ErrorAction SilentlyContinue
 }
 ```
-With those builds installed, the RDP hop can satisfy downstream Kerberos challenges without exposing reusable secrets on the first server.
 
-## Обхідні шляхи
+З установленими цими збірками RDP-хоп може відповідати на запити Kerberos до наступних вузлів, не розкриваючи багаторазово використовувані секрети на першому сервері.
+
+## <span class="translation-source-anchor" id="обхідні-шляхи"></span><span class="translation-source-anchor" id="workarounds"></span>Обхідні рішення
 
 ### Invoke Command
 
-Щоб вирішити проблему double hop, пропонується метод із використанням вкладеного `Invoke-Command`. Він не вирішує проблему безпосередньо, але забезпечує обхідний шлях без потреби у спеціальних налаштуваннях. Цей підхід дає змогу виконати команду (`hostname`) на вторинному сервері через команду PowerShell, виконану з початкової атакувальної машини, або через раніше встановлений PS-Session із першим сервером. Ось як це робиться:<sup>[[2]](#references)</sup>
+Щоб усунути проблему подвійного хопу, пропонується метод із вкладеним `Invoke-Command`. Він не розв’язує проблему безпосередньо, але дає змогу обійти її без спеціальних налаштувань. Цей підхід дає змогу виконати команду (`hostname`) на другому сервері за допомогою команди PowerShell, виконаної з початкової атакувальної машини, або через попередньо встановлену PS-Session із першим сервером. Ось як це робиться:<sup>[[2]](#references)</sup>
+
 ```bash
 $cred = Get-Credential ta\redsuit
 Invoke-Command -ComputerName bizintel -Credential $cred -ScriptBlock {
-Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
+    Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
 }
 ```
-Альтернативно, для централізації завдань рекомендується встановити PS-Session із першим сервером і виконати `Invoke-Command` за допомогою `$cred`.
 
-### Реєстрація конфігурації PSSession
+Альтернативно, для централізації завдань рекомендується встановити PS-Session із першим сервером і виконувати `Invoke-Command`, використовуючи `$cred`.
 
-Одне з рішень для обходу проблеми double hop полягає у використанні `Register-PSSessionConfiguration` разом із `Enter-PSSession`. Цей метод потребує іншого підходу, ніж `evil-winrm`, і дає змогу створити сесію, на яку не поширюється обмеження double hop.<sup>[[3]](#references)[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="register-pssession-configuration"></span>Реєстрація конфігурації PSSession
+
+Одне з рішень для обходу проблеми подвійного переходу — використати `Register-PSSessionConfiguration` разом із `Enter-PSSession`. Цей метод відрізняється від `evil-winrm` і дає змогу створити сеанс, на який не поширюється обмеження подвійного переходу.<sup>[[3]](#references)[[4]](#references)</sup>
+
 ```bash
 Register-PSSessionConfiguration -Name doublehopsess -RunAsCredential domain_name\username
 Restart-Service WinRM
 Enter-PSSession -ConfigurationName doublehopsess -ComputerName TARGET_PC -Credential domain_name\username
 klist
 ```
-### PortForwarding
 
-Для локальних адміністраторів на проміжній цілі port forwarding дає змогу надсилати запити до кінцевого сервера. За допомогою `netsh` можна додати правило для port forwarding, а також правило брандмауера Windows, щоб дозволити порт, через який пересилаються запити.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="portforwarding"></span>Перенаправлення портів
+
+Для локальних адміністраторів на проміжній цільовій системі перенаправлення портів дає змогу надсилати запити на кінцевий сервер. За допомогою `netsh` можна додати правило перенаправлення портів, а також правило брандмауера Windows, щоб дозволити перенаправлений порт.<sup>[[2]](#references)</sup>
+
 ```bash
 netsh interface portproxy add v4tov4 listenport=5446 listenaddress=10.35.8.17 connectport=5985 connectaddress=10.35.8.23
 netsh advfirewall firewall add rule name=fwd dir=in action=allow protocol=TCP localport=5446
 ```
+
 #### winrs.exe
 
-`winrs.exe` можна використовувати для пересилання запитів WinRM, потенційно як менш помітний варіант, якщо моніторинг PowerShell викликає занепокоєння.<sup>[[2]](#references)</sup> Наведена нижче команда демонструє його використання:
+`winrs.exe` можна використовувати для пересилання запитів WinRM, потенційно як менш помітний варіант, якщо є занепокоєння щодо моніторингу PowerShell.<sup>[[2]](#references)</sup> Команда нижче демонструє його використання:
+
 ```bash
 winrs -r:http://bizintel:5446 -u:ta\redsuit -p:2600leet hostname
 ```
+
 ### OpenSSH
 
-Встановлення OpenSSH на першому сервері забезпечує обхідне рішення для проблеми double-hop, особливо корисне у сценаріях із jump box. Цей метод потребує встановлення та налаштування OpenSSH для Windows через CLI. Якщо налаштувати Password Authentication, проміжний сервер зможе отримати TGT від імені користувача.<sup>[[2]](#references)</sup>
+Встановлення OpenSSH на першому сервері дає змогу обійти проблему подвійного переходу (double-hop), що особливо корисно в сценаріях із jump-сервером. Цей метод вимагає встановлення та налаштування OpenSSH для Windows через CLI. Якщо налаштовано автентифікацію за паролем, проміжний сервер зможе отримати TGT від імені користувача.<sup>[[2]](#references)</sup>
 
-#### Кроки встановлення OpenSSH
+#### <span class="translation-source-anchor" id="кроки-встановлення-openssh"></span><span class="translation-source-anchor" id="openssh-installation-steps"></span>Етапи встановлення OpenSSH
 
-1. Завантажте zip-архів з останнім релізом OpenSSH і перемістіть його на цільовий сервер.
+1. Завантажте на цільовий сервер zip-архів останньої версії OpenSSH.
 2. Розпакуйте архів і запустіть скрипт `Install-sshd.ps1`.
-3. Додайте правило брандмауера, щоб відкрити порт 22, і перевірте, чи запущені SSH-сервіси.
+3. Додайте правило брандмауера, щоб відкрити порт 22, і перевірте, чи запущені служби SSH.
 
-Щоб усунути помилки `Connection reset`, можливо, потрібно оновити дозволи, надавши всім користувачам доступ на читання та виконання для каталогу OpenSSH.
+Щоб усунути помилки `Connection reset`, може знадобитися оновити дозволи, надавши всім користувачам права на читання та виконання в каталозі OpenSSH.
+
 ```bash
 icacls.exe "C:\Users\redsuit\Documents\ssh\OpenSSH-Win64" /grant Everyone:RX /T
 ```
-### LSA Whisperer CacheLogon (Розширений)
 
-**LSA Whisperer** (2024) відкриває виклик пакета `msv1_0!CacheLogon`, щоб додати відомий NT hash до наявного *network logon* замість створення нової сесії за допомогою `LogonUser`. Впровадивши hash у сесію logon, яку WinRM/PowerShell уже відкрив на hop #1, цей хост може автентифікуватися до hop #2 без зберігання явних облікових даних або генерації додаткових подій 4624.<sup>[[6]](#references)</sup>
+### <span class="translation-source-anchor" id="lsa-whisperer-cachelogon-розширений"></span>LSA Whisperer CacheLogon (Advanced)
 
-1. Отримайте виконання коду всередині LSASS (вимкнувши/зловживаючи PPL або запустивши це на контрольованій вами lab VM).
-2. Перелічіть сесії logon (наприклад, `lsa.exe sessions`) і отримайте LUID, що відповідає вашому remoting context.
-3. Заздалегідь обчисліть NT hash і передайте його до `CacheLogon`, а після завершення очистьте його.
+**LSA Whisperer** (2024) надає доступ до виклику пакета `msv1_0!CacheLogon`, щоб можна було заповнити наявний *мережевий сеанс входу* відомим NT-хешем замість створення нового сеансу за допомогою `LogonUser`. Впровадивши хеш у сеанс входу, який WinRM/PowerShell уже відкрив на вузлі переходу №1, цей хост зможе автентифікуватися на вузлі переходу №2 без збереження явних облікових даних або створення додаткових подій 4624.<sup>[[6]](#references)</sup>
+
+1. Отримайте виконання коду всередині LSASS (або вимкніть/обійдіть PPL, або запустіть це на лабораторній ВМ, яку ви контролюєте).
+2. Перелічіть сеанси входу (наприклад, `lsa.exe sessions`) і зафіксуйте LUID, що відповідає вашому контексту віддаленого підключення.
+3. Заздалегідь обчисліть NT-хеш і передайте його до `CacheLogon`, а потім очистьте його, коли завершите.
+
 ```powershell
 lsa.exe cachelogon --session 0x3e4 --domain ta --username redsuit --nthash a7c5480e8c1ef0ffec54e99275e6e0f7
 lsa.exe cacheclear --session 0x3e4
 ```
-Після заповнення кешу повторно запустіть `Invoke-Command`/`New-PSSession` із переходу #1: LSASS повторно використає впроваджений хеш для проходження викликів Kerberos/NTLM під час другого переходу, акуратно обходячи обмеження double hop. Компроміс полягає у більшій кількості телеметрії (виконання коду в LSASS), тому використовуйте цей підхід у середовищах із жорсткими обмеженнями, де CredSSP/RCG заборонені.
 
-## Посилання
+Після заповнення кешу повторно запустіть `Invoke-Command`/`New-PSSession` з переходу №1: LSASS повторно використає інжектований хеш, щоб відповідати на виклики автентифікації Kerberos/NTLM для другого переходу, ефективно обходячи обмеження подвійного переходу. Компромісом є більший обсяг телеметрії (виконання коду в LSASS), тож залиште цей спосіб для середовищ із жорсткими обмеженнями, де CredSSP/RCG заборонені.
 
-- [1] [Розуміння Kerberos Double Hop - Microsoft Community Hub](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/understanding-kerberos-double-hop/ba-p/395463?lightbox-message-images-395463=102145i720503211E78AC20)
-- [2] [Обхідні шляхи для Kerberos Double-Hop](https://posts.slayerlabs.com/double-hop/)
+## <span class="translation-source-anchor" id="посилання"></span><span class="translation-source-anchor" id="references"></span>Джерела
+
+- [1] [Розуміння подвійного переходу Kerberos — Microsoft Community Hub](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/understanding-kerberos-double-hop/ba-p/395463?lightbox-message-images-395463=102145i720503211E78AC20)
+- [2] [Обхідні способи для подвійного переходу Kerberos](https://posts.slayerlabs.com/double-hop/)
 - [3] [Ще одне рішення для багатопереходового віддаленого керування PowerShell](https://learn.microsoft.com/en-gb/archive/blogs/sergey_babkins_blog/another-solution-to-multi-hop-powershell-remoting)
-- [4] [Як вирішити проблему багатопереходового керування PowerShell без використання CredSSP](https://4sysops.com/archives/solve-the-powershell-multi-hop-problem-without-using-credssp/)
+- [4] [Розв’язання проблеми багатопереходового керування PowerShell без використання CredSSP](https://4sysops.com/archives/solve-the-powershell-multi-hop-problem-without-using-credssp/)
 - [5] [9 квітня 2024 року — KB5036896 (збірка ОС 17763.5696)](https://support.microsoft.com/en-au/topic/april-9-2024-kb5036896-os-build-17763-5696-efb580f1-2ce4-4695-b76c-d2068a00fb92)
 - [6] [LSA Whisperer](https://specterops.io/blog/2024/04/17/lsa-whisperer/)
 
