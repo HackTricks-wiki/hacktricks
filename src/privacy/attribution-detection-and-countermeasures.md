@@ -38,9 +38,9 @@ Clockを同期し、original time zonesを保持し、NAT/proxy boundariesを文
 観測結果を、typed nodesとedgesとして表現します。
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 有用なノードには、IP、prefix、ASN、domain、DNS account、certificate/key、JA3/JA4-like fingerprint、HTTP grammar、file/config hash、cloud tenant、API token、email、persona、payment instrument、physical deviceなどがあります。すべてのエッジには、`first_seen`、`last_seen`、sensor/source、confidence、および observed か inferred かを示す情報が必要です。
@@ -74,13 +74,13 @@ Mandiantは、短期間のIP blockingではtopologyとlifecycleを把握でき�
 registered domainとsliding windowごとに集約します。実用的なscoreには、次の要素を組み合わせることができます。
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 複数の独立した特徴を持つドメインを調査し、単一のしきい値だけに依存しないでください。CDN/anti-DDoS の許可モデルと比較し、権威ネームサーバーのローテーションを確認して、single flux と double flux を区別します。DGA については、クライアントごとの NXDOMAIN バースト、長さ/文字分布、ホスト間で同期したクエリ、およびそれらを生成しているプロセスを追加します。MITRE の最新のガイダンスでも、高頻度の変更、短い TTL、プロセスとネットワークの相関が重視されています。<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ SNI と authority が無関係なテナントに属している、プロセス�
 高シグナルな挙動は、ブロックされたドメインではなく、次のようなシーケンスです：
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 フリート全体を対象に、同一のオブジェクトパス、レスポンスハッシュ、API識別子、後続の接続先をハントする。取得したコンテンツは、攻撃者が編集または削除できるため保存する。不要なサービスAPIを制限し、承認済みアプリケーションにはエンタープライズプロキシの使用を義務付ける。ただし、開発者ツールや自動化は考慮する。MITREは、実際の手順において GitHub、フォーラム、ドキュメント、ソーシャル/Webサービスを挙げている。<sup>[[4]](#references)</sup>
 

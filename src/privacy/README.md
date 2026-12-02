@@ -32,7 +32,7 @@ Techniqueを理解することは、それを実行するauthorizationではあ�
 | 人間とoperationを分離する | persona、account/device compartmentation、cover communication、procurement separation | どのrecovery field、browser、schedule、language、payment、admin eventがpersona同士を結び付けるか？ |
 | Fundingとcash-outを不明瞭にする | mule/nominee、prepaid value、mixer、CoinJoin、peel chain、chain hopping、OTC broker | on-chainとoff-chainのidentity recordはどこで再接続するか？ |
 
-最も関連性の高いATT&CKのresource-developmentおよびC2 conceptは、**Acquire Infrastructure (T1583)**、**Compromise Infrastructure (T1584)**、**Establish/Compromise Accounts (T1585/T1586)**、**Proxy (T1090)**、**Dynamic Resolution (T1568)**、**Web Service (T1102)**です。<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
+最も関連性の高いATT&CKのresource-developmentおよびC2 conceptは、**Acquire Infrastructure (T1583)**、**Compromise Infrastructure (T1584)**、**Establish/Compromise Accounts (T1585/T1586)**、**Proxy (T1090)**、**Dynamic Resolution (T1568)**、**Web Service (T1102)** です。<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
 ## Privacy、pseudonymity、anonymity、security
 
