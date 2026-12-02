@@ -127,6 +127,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-gcd-grand-central-dispatch.md": "88b9fbfa21d1379323008608a87019a687d716e0",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-.net-applications-injection.md": "bf76b34bfd26041c24bec840b2c7e473fe0db628",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-automator-preference-panes-nsservices.md": "50d7a5f5abd498adbc08d94501e90c23fd276208",
+    "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-function-hooking.md": "f2d862dcd7d7de88b5dbd9693918e5733d08bf37",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-connecting-process-check/macos-pid-reuse.md": "75678ffc38de9f02cf88e493a1e6f0e7b43b008f",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-java-apps-injection.md": "2c60538f638f6c605099e5c3e0d8f2427b38c4aa",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-powershell-applications-injection.md": "97bcdf771262e726f9fe6f3cec1963058f588d5f",
