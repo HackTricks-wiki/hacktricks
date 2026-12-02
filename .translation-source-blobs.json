@@ -164,6 +164,7 @@
     "src/network-services-pentesting/pentesting-snmp/snmp-rce.md": "098c27237a00ca391eab37efe19b233f3b4294a7",
     "src/network-services-pentesting/pentesting-veeam-backup-and-replication.md": "2b1d5745f4e9a4abc47e3ed5edad98944c57ae77",
     "src/network-services-pentesting/pentesting-voip/basic-voip-protocols/README.md": "bc84924d463faced0ed396b667e766e2330e3583",
+    "src/network-services-pentesting/pentesting-web/aem-adobe-experience-cloud.md": "4660b8948e55bf1d9ae65524c471d7f509d28e1a",
     "src/network-services-pentesting/pentesting-web/geonetwork.md": "15204bfa02508e42c08e8e789b7dbdd3e8477ce5",
     "src/network-services-pentesting/pentesting-web/h2-java-sql-database.md": "8976dd155d70efec126654efa0e7bbbbfabd4986",
     "src/network-services-pentesting/pentesting-web/moodle.md": "22e6633a9cd9e3ce7caacbb599c71563689d62ed",
