@@ -82,6 +82,7 @@
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
     "src/network-services-pentesting/pentesting-ntp.md": "bfc01fbc282478f4b9eef663a91ed65f5db607aa",
     "src/network-services-pentesting/pentesting-smb/README.md": "489cd600879dac4d92d5733d52c746c4ad3401a5",
+    "src/network-services-pentesting/pentesting-web/moodle.md": "22e6633a9cd9e3ce7caacbb599c71563689d62ed",
     "src/pentesting-web/burp-mcp.md": "e293a9121c2d298dce2ba54e68519cca40d2b86e",
     "src/pentesting-web/burp-suite.md": "53d78bbb2570f686fa9bdf0c2ee9d31c938c787d",
     "src/pentesting-web/command-injection.md": "16f7161053b673b0d09bdead9c99a302a867b163",
