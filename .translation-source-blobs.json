@@ -35,6 +35,7 @@
     "src/binary-exploitation/php-request-oom-bailout-and-stale-state.md": "42928d0a128d3c77582a32ec83543ddcfaa11d29",
     "src/binary-exploitation/revit-rfa-ole-compound-file-exploitation.md": "30d853de73c086904b0f6aa123783d10ae3cc60d",
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/README.md": "c35f9623c817f19ebaa5447a529a721616befbe7",
+    "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/blockchain/blockchain-and-crypto-currencies/web3-signing-workflow-compromise-safe-delegatecall-proxy-takeover.md": "41007dfcb8a9f102cbac9a42e83b63d1a514d63b",
     "src/blockchain/smart-contract-security/mutation-testing-with-slither.md": "3878e43d95625f0503efb07a46003b5638fd7e3a",
     "src/crypto/symmetric/README.md": "c3de1b599343558dbb8b511e6f8ceb9e65e2469a",
