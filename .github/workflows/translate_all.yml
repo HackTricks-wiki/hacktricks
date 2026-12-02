@@ -951,8 +951,8 @@ jobs:
           path: ${{ runner.temp }}/translation-drafts
           key: ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-{1}-{2}-{3}', matrix.branch, env.SOURCE_REF, github.run_id, github.run_attempt) || steps.translation-drafts.outputs.cache-primary-key }}
 
-      - name: Save chapters rejected by rendered bookmark validation
-        if: ${{ failure() && !cancelled() && steps.build.outcome == 'failure' && inputs.retry_only }}
+      - name: Save chapters rejected after rendering
+        if: ${{ failure() && !cancelled() && inputs.retry_only }}
         shell: bash
         run: |
           PYTHONPATH=/tmp python - <<'PY'
