@@ -35,7 +35,7 @@ El objeto process histórico exponía una ruta a `require`:
 process.mainModule.require
 ```
 
-Como el dispatcher del listener invocaba el handler con el objeto `process`, sobrescribir `call` permitía recuperar ese objeto y ejecutar un comando nativo:
+Como el dispatcher del listener invocaba el handler con el objeto process, sobrescribir `call` permitía recuperar ese objeto y ejecutar un comando nativo:
 
 ```html
 <script>

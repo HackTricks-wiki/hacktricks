@@ -147,7 +147,7 @@ password[i] = stored[i] XOR key[(i - 1) mod 20] # populated positions
 
 #### Extraer claves de registros históricos
 
-No analices cada registro de forma independiente. La clave DVAR se deriva aproximadamente como `modified_md5(device_seed || variable_GUID || password[0])`: el valor `device_seed` y el GUID son fijos, y la única entrada que depende de la contraseña es el primer byte en claro. Esto da como máximo 256 claves por dispositivo y hace que los registros que empiezan con el mismo byte compartan una clave. Agrupa los registros activos y eliminados por ese byte; un registro histórico corto puede filtrar la clave completa mediante el padding y permitir descifrar un registro actual más largo cuyo propio padding sea insuficiente. Por lo tanto, la rotación de contraseñas puede aumentar la exposición cuando el ciphertext antiguo se marca como eliminado en lugar de borrarse.<sup>[[12]](#references)</sup>
+No analices cada registro de forma independiente. La clave DVAR se deriva aproximadamente como `modified_md5(device_seed || variable_GUID || password[0])`: el valor device_seed y el GUID son fijos, y la única entrada que depende de la contraseña es el primer byte en claro. Esto da como máximo 256 claves por dispositivo y hace que los registros que empiezan con el mismo byte compartan una clave. Agrupa los registros activos y eliminados por ese byte; un registro histórico corto puede filtrar la clave completa mediante el padding y permitir descifrar un registro actual más largo cuyo propio padding sea insuficiente. Por lo tanto, la rotación de contraseñas puede aumentar la exposición cuando el ciphertext antiguo se marca como eliminado en lugar de borrarse.<sup>[[12]](#references)</sup>
 
 La herramienta [`dellpwn`](https://github.com/R3n5k1/dellpwn) localiza DVAR, valida registros candidatos, recupera contraseñas y puede mostrar bytes sin procesar almacenados y de claves. Compílala desde un checkout y analiza una imagen flash verificada de la siguiente manera:<sup>[[13]](#references)</sup>
 
@@ -243,7 +243,7 @@ Prefiere una VM desechable cuando la lógica de init original o una pila LVM nec
 
 Extrae el initramfs del kernel y realiza ingeniería inversa de su `/init` y de las bibliotecas de almacenamiento que utilice. En [Reversing Tools & Basic Methods](../../reversing/reversing-tools-basic-methods/), sigue las referencias de cadenas para `/proc/cmdline`, `/dev/mapper/`, `dmsetup`, `BLKGETSIZE64` y las rutas de partición; luego rastrea el código que selecciona el slot A/B activo y construye la tabla. Algunos puntos de partida útiles en radare2 son `r2 -A init`, `afl`, `pdf @ main` y `pdf @ fcn.xxxxx`.<sup>[[9]](#references)</sup>
 
-El target `linear` asigna rangos consecutivos de un dispositivo virtual a rangos de uno o más dispositivos subyacentes. Una tabla recuperada de dos segmentos suele tener este aspecto (todas las posiciones y longitudes están expresadas en sectores de 512 bytes):<sup>[[9]](#references)[[10]](#references)</sup>
+El target linear asigna rangos consecutivos de un dispositivo virtual a rangos de uno o más dispositivos subyacentes. Una tabla recuperada de dos segmentos suele tener este aspecto (todas las posiciones y longitudes están expresadas en sectores de 512 bytes):<sup>[[9]](#references)[[10]](#references)</sup>
 
 ```text
 0              <seg1_sectors> linear /dev/mmcblk0p2 0

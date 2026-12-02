@@ -99,7 +99,7 @@ La corrección upstream limita tanto el `data-size` sin procesar como el tamaño
 ## Superficie de arranque de red (DHCP/PXE) y servidores rogue
 
 9. Fuzzing de parámetros PXE/DHCP
-   - El manejo heredado de BOOTP/DHCP de U-Boot ha tenido problemas de seguridad de memoria. Por ejemplo, CVE‑2024‑42040 describe una divulgación de memoria mediante respuestas DHCP manipuladas que pueden filtrar bytes de la memoria de U-Boot a través de la red.<sup>[[4]](#references)</sup> Prueba las rutas de código DHCP/PXE con valores demasiado largos o casos límite (`option 67 bootfile-name`, opciones del proveedor, campos `file`/`servername`) y observa si se producen bloqueos o leaks.
+   - El manejo heredado de BOOTP/DHCP de U-Boot ha tenido problemas de seguridad de memoria. Por ejemplo, CVE‑2024‑42040 describe una divulgación de memoria mediante respuestas DHCP manipuladas que pueden filtrar bytes de la memoria de U-Boot a través de la red.<sup>[[4]](#references)</sup> Prueba las rutas de código DHCP/PXE con valores demasiado largos o casos límite (option 67 bootfile-name, opciones del proveedor, campos file/servername) y observa si se producen bloqueos o leaks.
    - Fragmento mínimo de Scapy para poner a prueba los parámetros de arranque durante el netboot:
      ```python
      from scapy.all import *
