@@ -171,6 +171,7 @@
     "src/network-services-pentesting/512-pentesting-rexec.md": "f3a5b18d615ac224a98215ec9fd05cd7744dbd6d",
     "src/network-services-pentesting/5555-android-debug-bridge.md": "0dff9d5dddfa3123f5cbbc431152cea1d18acbae",
     "src/network-services-pentesting/5984-pentesting-couchdb.md": "b28c0925388f54e122d6a2d362b122428a45d237",
+    "src/network-services-pentesting/5985-5986-pentesting-winrm.md": "40b3f4298c2a07c30c3462c109f42cbab546e7ce",
     "src/network-services-pentesting/69-udp-tftp.md": "e23b3d06ca4ed77bf025fec821880f63b30ac78f",
     "src/network-services-pentesting/8009-pentesting-apache-jserv-protocol-ajp.md": "175f4f031604e81b1af600681ff4362d84b7dbd6",
     "src/network-services-pentesting/9100-pjl.md": "7220504474f0e7aa18d91f9123278653eaffca01",
