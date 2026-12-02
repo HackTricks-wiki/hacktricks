@@ -99,7 +99,7 @@ Der Upstream-Fix begrenzt sowohl den rohen Wert `data-size` als auch die **block
 ## Angriffsfläche für Netzwerk-Boot (DHCP/PXE) und Rogue-Server
 
 9. Fuzzing von PXE-/DHCP-Parametern
-   - U-Boots veraltete BOOTP-/DHCP-Verarbeitung hatte Probleme mit der Speichersicherheit. CVE‑2024‑42040 beschreibt beispielsweise die Offenlegung von Speicherinhalten durch präparierte DHCP-Antworten, die Bytes aus dem U-Boot-Speicher über das Netzwerk preisgeben können.<sup>[[4]](#references)</sup> Teste die DHCP-/PXE-Codepfade mit überlangen Werten und Randfällen (Option 67 `bootfile-name`, Vendor-Optionen sowie `file`-/`servername`-Felder) und achte auf Hänger oder Leaks.
+   - U-Boots veraltete BOOTP-/DHCP-Verarbeitung hatte Probleme mit der Speichersicherheit. CVE‑2024‑42040 beschreibt beispielsweise die Offenlegung von Speicherinhalten durch präparierte DHCP-Antworten, die Bytes aus dem U-Boot-Speicher über das Netzwerk preisgeben können.<sup>[[4]](#references)</sup> Teste die DHCP-/PXE-Codepfade mit überlangen Werten und Randfällen (Option 67 bootfile-name, Vendor-Optionen sowie file-/servername-Felder) und achte auf Hänger oder Leaks.
    - Minimales Scapy-Snippet zum Testen von Boot-Parametern während des Netzwerk-Boots:
      ```python
      from scapy.all import *

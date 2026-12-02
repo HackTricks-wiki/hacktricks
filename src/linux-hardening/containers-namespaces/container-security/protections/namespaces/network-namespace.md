@@ -76,10 +76,10 @@ Auf modernen Kernels kann Host networking zusammen mit `CAP_NET_ADMIN` auch den 
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ Dies ist relevant, weil ein Angreifer möglicherweise Traffic auf Ebene des Host
 In Cluster- oder Cloud-Umgebungen rechtfertigt Host-Networking außerdem eine schnelle lokale Recon von Metadaten und control-plane-nahen Diensten:
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 In Kubernetes gilt: Denke daran, dass die Kompromittierung **jedes** Containers in einem Pod mit mehreren Containern ebenfalls Zugriff auf die von benachbarten Containern und Sidecars geöffneten localhost-Listener ermöglicht, da der gesamte Pod einen gemeinsamen network namespace verwendet. Dies ist besonders relevant bei service-mesh-, Observability- und Helper-Containern, deren Admin- oder Debug-Schnittstellen absichtlich nur innerhalb des Pods und nicht clusterweit erreichbar sind:
