@@ -275,6 +275,7 @@
     "src/privacy/reproducible-privacy-testing.md": "7ab67dc6e97874564e8eae6cd35ca1371f550eee",
     "src/welcome/about-the-author.md": "7bbdee775cfdf1f8c550037a9ef00619c19cc365",
     "src/windows-hardening/active-directory-methodology/acl-persistence-abuse/shadow-credentials.md": "e1f94043344527d73bfa3c0f563291c778524bcb",
+    "src/windows-hardening/active-directory-methodology/bloodhound.md": "ceed5e163bc32b73ea3911bff2191c11e40a31c6",
     "src/windows-hardening/active-directory-methodology/custom-ssp.md": "8c0204bc2eea009a10f85e29a8603d12d62017a2",
     "src/windows-hardening/active-directory-methodology/dsrm-credentials.md": "d1cc499fcc7979c52d0ea891f4dd1fad8dcf7c46",
     "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "0cb7284032b39f33c7ac9211543476c4559ff0ff",
