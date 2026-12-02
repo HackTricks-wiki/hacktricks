@@ -35,6 +35,7 @@
     "src/binary-exploitation/linux-kernel-exploitation/futex-pi-uaf-pipe-buffer-workqueue-usermodehelper.md": "08e18a354c9a42eb3de0643386d4c548e58041d4",
     "src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md": "73cae674af19608fc180024b6572e7d5e7662cac",
     "src/binary-exploitation/revit-rfa-ole-compound-file-exploitation.md": "30d853de73c086904b0f6aa123783d10ae3cc60d",
+    "src/binary-exploitation/rop-return-oriented-programing/ret2lib/rop-leaking-libc-address/README.md": "19d65fdcee3838932ad162c36f5d9f27212dfd52",
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/README.md": "c35f9623c817f19ebaa5447a529a721616befbe7",
     "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/blockchain/smart-contract-security/mutation-testing-with-slither.md": "3878e43d95625f0503efb07a46003b5638fd7e3a",
