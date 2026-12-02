@@ -33,7 +33,7 @@ ctr run --mount type=bind,src=/,dst=/,options=rbind -t registry:5000/ubuntu:late
 Uruchom kontener w trybie uprzywilejowanym i sprawdź możliwość escape.\
 Możesz uruchomić uprzywilejowany kontener z użyciem sieci hosta jako:<sup>[[5]](#references)[[6]](#references)</sup>
 ```bash
-ctr run --privileged --net-host -t registry:5000/modified-ubuntu:latest ubuntu bash
+ ctr run --privileged --net-host -t registry:5000/modified-ubuntu:latest ubuntu bash
 ```
 `--privileged` nadaje procesowi efektywne capabilities Linuxa wywołującego i usuwa kilka mechanizmów kontroli izolacji, ale escape nadal zależy od środowiska; użyj technik wymienionych na poniższej stronie, aby to sprawdzić:<sup>[[5]](#references)</sup>
 

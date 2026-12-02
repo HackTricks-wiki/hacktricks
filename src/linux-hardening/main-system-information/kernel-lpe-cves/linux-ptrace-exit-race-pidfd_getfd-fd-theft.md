@@ -33,8 +33,8 @@ Po zduplikowaniu do procesu attackera duplikat odnosi się do tego samego open f
 3. Wykonaj race z procesem, gdy **kończy działanie**, **porzuca uprawnienia** lub w inny sposób przechodzi do stanu, w którym dostęp ptrace powinien stać się niedostępny.<sup>[[2]](#references)</sup>
 4. Użyj `pidfd_open()` + `pidfd_getfd()`, aby zduplikować FD procesu docelowego podczas krótkiego okna autoryzacji.<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
 5. Ponownie użyj skradzionego FD z nieuprzywilejowanego kontekstu.<sup>[[2]](#references)</sup>
-- `read()` sekretów z uprzywilejowanego deskryptora pliku
-- wysyłanie żądań przez skradziony uwierzytelniony kanał IPC w celu uzyskania **działań po stronie root**
+   - `read()` sekretów z uprzywilejowanego deskryptora pliku
+   - wysyłanie żądań przez skradziony uwierzytelniony kanał IPC w celu uzyskania **działań po stronie root**
 
 Minimalny kształt prymitywu.<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
 ```c

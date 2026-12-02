@@ -94,7 +94,7 @@ Dlatego jednym z pierwszych kroków oceny bezpieczeństwa kontenerów zawsze pow
 
 Nie każda ucieczka z kontenera wynika z błędnej konfiguracji operatora. Czasami podatny jest sam runtime. Ma to znaczenie, ponieważ obciążenie może działać przy konfiguracji, która wygląda na staranną, a mimo to być narażone na błąd w niskopoziomowym runtime’ie.
 
-Klasycznym przykładem jest **CVE-2019-5736** w `runc`, która umożliwiała złośliwemu kontenerowi nadpisanie pliku binarnego `runc` na hoście, a następnie oczekiwanie na późniejsze wywołanie `docker exec` lub podobną operację runtime’u, aby uruchomić kod kontrolowany przez atakującego. Ścieżka wykorzystania tej podatności znacząco różni się od prostego błędu bind mounta lub capabilities, ponieważ nadużywa sposobu, w jaki runtime ponownie wchodzi do przestrzeni procesów kontenera podczas obsługi `exec`.<sup>[[1]](#references)</sup>
+Klasycznym przykładem jest **CVE-2019-5736** w `runc`, która umożliwiała złośliwemu kontenerowi nadpisanie pliku binarnego `runc` na hoście, a następnie oczekiwanie na późniejsze wywołanie `docker exec` lub podobną operację runtime’u, aby uruchomić kod kontrolowany przez atakującego. Ścieżka wykorzystania tej podatności znacząco różni się od prostego błędu bind mounta lub capabilities, ponieważ nadużywa sposobu, w jaki runtime ponownie wchodzi do przestrzeni procesów kontenera podczas obsługi exec.<sup>[[1]](#references)</sup>
 
 Minimalny przepływ reprodukcji z perspektywy red teamu wygląda następująco:
 
