@@ -148,7 +148,7 @@ Set-DomainObjectOwner -Identity Herman -OwnerIdentity nico
 Set-ADObject -SamAccountName delegate -PropertyName scriptpath -PropertyValue "\\10.0.0.5\totallyLegitScript.ps1"
 ```
 
-Вужчого ACE `WriteProperty`, обмеженого атрибутом [`scriptPath`](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-ada3/c640630e-23ff-44e7-886f-16df9574039e) користувача, може бути достатньо; `GenericWrite` не потрібен. Поєднайте це право на атрибут із доступним для запису скриптом у дереві `SYSVOL\<domain>\scripts` або `NETLOGON` домену, а потім оцініть, чи ймовірно, що цільовий користувач увійде в систему та запустить скрипт. Під час входу скрипт виконується в контексті цього користувача. Перевіряйте ефективні ACL AD і файлових ресурсів окремо; відповідний ACE `Allow` або сама лише доступна для запису директорія не підтверджують, що весь ланцюжок працюватиме.
+Вужчого ACE `WriteProperty`, обмеженого атрибутом [`scriptPath`](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-ada3/c640630e-23ff-44e7-886f-16df9574039e) користувача, може бути достатньо; `GenericWrite` не потрібен. Поєднайте це право на атрибут із доступним для запису скриптом у дереві `SYSVOL\<domain>\scripts` або `NETLOGON` домену, а потім оцініть, чи ймовірно, що цільовий користувач увійде в систему та запустить скрипт. Під час входу скрипт виконується в контексті цього користувача. Перевіряйте ефективні ACL AD і файлових ресурсів окремо; відповідний ACE Allow або сама лише доступна для запису директорія не підтверджують, що весь ланцюжок працюватиме.
 
 ## **GenericWrite on Group**
 

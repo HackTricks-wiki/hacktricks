@@ -116,7 +116,7 @@ binwalk file
 tail -c 200 file | xxd
 ```
 
-Якщо відомий зсув, виріжте дані за допомогою dd:
+Якщо відомий зсув, виріжте дані за допомогою `dd`:
 
 ```bash
 dd if=file of=carved.bin bs=1 skip=<offset>

@@ -13,13 +13,13 @@
 Приклад функції: **On-Screen Keyboard** (`osk`). Відповідні розташування:
 
 - **Список функцій для всієї системи**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
 - **Конфігурація користувача (доступна для запису користувачу)**:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **Конфігурація HKLM для окремої сесії (створюється `winlogon.exe`, доступна для запису користувачу)**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - **Secure desktop/default user hive (контекст SYSTEM)**:
-- `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
 Поширення під час переходу до Secure Desktop (спрощено):
 
@@ -36,7 +36,7 @@
 Ключова ідея:
 
 - Ціль запису victim-а (доступна для запису користувачу):
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - Attacker замінює цей ключ на **registry link** до будь-якого іншого ключа.
 - SYSTEM виконує копіювання та записує дані в обраний attacker-ом ключ із дозволами SYSTEM.
 
@@ -55,7 +55,7 @@ C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml
 1. Отримати поточний **session ID** з access token.
 2. Запустити прихований екземпляр `osk.exe` і ненадовго призупинити виконання (щоб забезпечити спрацьовування oplock).
 3. Записати контрольовані attacker-ом значення до:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 4. Встановити **oplock** на `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`.
 5. Запустити **Secure Desktop** (`LockWorkstation()`), що спричинить запуск `atbroker.exe` / `osk.exe` від імені SYSTEM.
 6. Після спрацьовування oplock замінити `HKLM\...\Session<session id>\ATConfig\osk` на **registry link**, що вказує на довільну ціль.

