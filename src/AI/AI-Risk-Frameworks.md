@@ -86,7 +86,7 @@ TTPs：
 - 搭建反向代理，将请求转发给真正的服务提供商，隐藏上游密钥，并为多个客户复用该密钥。<sup>[[5]](#references)</sup><sup>[[7]](#references)</sup>
 - 滥用直接的基础模型端点，以绕过企业防护措施和速率限制。<sup>[[4]](#references)</sup>
 
-**在主机内复用 API key：**主机遭入侵后，植入程序可以直接从受害者主机发送模型 API 请求，并通过 C2 转发响应，而无需导出云 API key 或启动本地 AI CLI。在观察到的处理程序中，C2 提供的 key 优先级更高；只有在不存在该 key 时，植入程序才会从其自身进程环境中读取 `OPENAI_API_KEY`。因此，要使用受害者账户，必须有该进程可见的有效 key，并且能够访问模型 API。操作员的提示词会发送到 Chat Completions API，而模型输出和 Token 用量则通过 C2 返回。这样，即使不运行开发人员的 AI 工具，也可能消耗受害者付费的模型访问额度；这不同于 [本地 AI CLI 或 MCP 配置滥用](../generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md)。<sup>[[14]](#references)</sup>
+**在主机内复用 API key**：主机遭入侵后，植入程序可以直接从受害者主机发送模型 API 请求，并通过 C2 转发响应，而无需导出云 API key 或启动本地 AI CLI。在观察到的处理程序中，C2 提供的 key 优先级更高；只有在不存在该 key 时，植入程序才会从其自身进程环境中读取 `OPENAI_API_KEY`。因此，要使用受害者账户，必须有该进程可见的有效 key，并且能够访问模型 API。操作员的提示词会发送到 Chat Completions API，而模型输出和 Token 用量则通过 C2 返回。这样，即使不运行开发人员的 AI 工具，也可能消耗受害者付费的模型访问额度；这不同于 [本地 AI CLI 或 MCP 配置滥用](../generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md)。<sup>[[14]](#references)</sup>
 
 缓解措施：
 - 将 Token 绑定到设备指纹、IP 范围和客户端证明；设置较短的有效期，并通过 MFA 刷新。

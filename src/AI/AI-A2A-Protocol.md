@@ -10,8 +10,8 @@ A2A (Agent2Agent) 是一种开放协议，可让一个 AI agent 发现另一个 
 
 - **Agent Card:** 描述 agent 的 JSON 文档：名称、描述、技能、服务 URL、支持的传输方式、能力（streaming、推送通知、扩展卡片），以及客户端必须使用的 `securitySchemes`。它发布在 `https://<host>/.well-known/agent-card.json`。遵循 spec 0.2.x 的旧版部署使用 `/.well-known/agent.json`。<sup>[[1]](#references)[[3]](#references)</sup>
 - **Task:** 工作单元。一条消息会创建一个 task（包含 server 生成的 `id` 和 `contextId`），之后客户端可以读取、取消或订阅该 task。<sup>[[1]](#references)</sup>
-- **传输方式：**通过 HTTP 使用 JSON-RPC 2.0（streaming 使用 SSE）、gRPC，以及 HTTP+JSON REST 绑定。<sup>[[1]](#references)</sup>
-- **身份验证：**凭据放在 HTTP headers 中（例如 `Authorization: Bearer ...`），绝不能放在 JSON-RPC payload 中。agent card 会说明所需的 scheme。<sup>[[1]](#references)</sup>
+- **传输方式**：通过 HTTP 使用 JSON-RPC 2.0（streaming 使用 SSE）、gRPC，以及 HTTP+JSON REST 绑定。<sup>[[1]](#references)</sup>
+- **身份验证**：凭据放在 HTTP headers 中（例如 `Authorization: Bearer ...`），绝不能放在 JSON-RPC payload 中。agent card 会说明所需的 scheme。<sup>[[1]](#references)</sup>
 
 不同版本的方法名称有所变化，因此请尝试两组名称：<sup>[[1]](#references)[[3]](#references)[[4]](#references)</sup>
 

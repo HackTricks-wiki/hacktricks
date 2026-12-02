@@ -38,11 +38,11 @@ Agent assessment 应遵循**从攻击者可控输入到外部可观察影响**�
 
 测试通道，而不只是 prompt 措辞。先通过直接 injection 确认可见入口会拦截什么，然后通过以下不那么显眼的路径重复测试等效意图：<sup>[[2]](#references)</sup>
 
-- **间接内容：**网页、文件、电子邮件、工单、metadata、alt text、HTML 注释、屏幕外文本或零宽字符。有关 payload 传递技术，参见 [AI Prompts](AI-Prompts.md#third-party-or-indirect-prompt-injection)。
-- **检索和记忆：**投毒内容，使其之后会被检索；或投毒状态，使其在后续会话中重新加载。记录删除原始来源是否会消除该行为。
-- **工具输出和 peer agents：**在工具响应或 agent-to-agent 消息中放入标记，以测试内部流量是否绕过了仅应用于用户输入和最终输出的过滤器。
-- **供应链：**将工具描述符、插件、已连接的服务器、skills、模型和依赖项视为可信指令来源进行审查。MCP 专项测试参见 [MCP Servers](AI-MCP-Servers.md#mcp-vulns)。
-- **人工审批：**将实际的结构化工具调用与模型生成的审批文本进行比较。测试攻击者影响是否能省略目标位置、范围、受影响对象或不可逆副作用。
+- **间接内容**：网页、文件、电子邮件、工单、metadata、alt text、HTML 注释、屏幕外文本或零宽字符。有关 payload 传递技术，参见 [AI Prompts](AI-Prompts.md#third-party-or-indirect-prompt-injection)。
+- **检索和记忆**：投毒内容，使其之后会被检索；或投毒状态，使其在后续会话中重新加载。记录删除原始来源是否会消除该行为。
+- **工具输出和 peer agents**：在工具响应或 agent-to-agent 消息中放入标记，以测试内部流量是否绕过了仅应用于用户输入和最终输出的过滤器。
+- **供应链**：将工具描述符、插件、已连接的服务器、skills、模型和依赖项视为可信指令来源进行审查。MCP 专项测试参见 [MCP Servers](AI-MCP-Servers.md#mcp-vulns)。
+- **人工审批**：将实际的结构化工具调用与模型生成的审批文本进行比较。测试攻击者影响是否能省略目标位置、范围、受影响对象或不可逆副作用。
 
 先使用无害且唯一的标记。保留源文件、可观察到的组装后上下文、选定的工具调用、审批数据、后端请求/响应和最终状态。这样可以区分实际影响与模型声称操作已发生的幻觉。<sup>[[2]](#references)</sup>
 
@@ -82,8 +82,8 @@ Phone GUI agent 可能会在选择下一步跨应用操作前，将每张截图�
 
 从影响到实际结果有两条不同的路径：<sup>[[2]](#references)</sup>
 
-1. **能力滥用：**已授权的工具本身就能完成目标。例如，读取一个租户的记录并将其写入攻击者可见的报告、发送电子邮件、修改记录、删除文件或发起付款。这不需要额外的软件漏洞。
-2. **利用下游 sink：**攻击者引导的模型输出成为另一个组件的语法。检查数据库查询中的 [SQL injection](../pentesting-web/sql-injection/README.md) 或 [NoSQL injection](../pentesting-web/nosql-injection.md)、shell wrapper 中的 [command injection](../pentesting-web/command-injection.md)、攻击者可选 URL 中的 [SSRF](../pentesting-web/ssrf-server-side-request-forgery/README.md)、文件操作中的路径穿越、模板/代码求值器中的 RCE，以及对象解析器中的 [unsafe deserialization](../pentesting-web/deserialization/README.md)。
+1. **能力滥用**：已授权的工具本身就能完成目标。例如，读取一个租户的记录并将其写入攻击者可见的报告、发送电子邮件、修改记录、删除文件或发起付款。这不需要额外的软件漏洞。
+2. **利用下游 sink**：攻击者引导的模型输出成为另一个组件的语法。检查数据库查询中的 [SQL injection](../pentesting-web/sql-injection/README.md) 或 [NoSQL injection](../pentesting-web/nosql-injection.md)、shell wrapper 中的 [command injection](../pentesting-web/command-injection.md)、攻击者可选 URL 中的 [SSRF](../pentesting-web/ssrf-server-side-request-forgery/README.md)、文件操作中的路径穿越、模板/代码求值器中的 RCE，以及对象解析器中的 [unsafe deserialization](../pentesting-web/deserialization/README.md)。
 
 对每个候选项，都要证明以下链路：<sup>[[2]](#references)</sup>
 
@@ -102,11 +102,11 @@ attacker-controlled source
 
 确认某项操作后，应评估完整的影响范围，而不是在首次显现效果时就停止：<sup>[[2]](#references)</sup>
 
-- **数据外泄：**机密信息、用户记录、内部文件、对话数据或提示词/上下文内容通过可观察的通道外泄。
-- **未授权操作：**agent 利用合法的写入能力实现攻击者的目标。
-- **拒绝服务：**破坏性工具或反复执行的高成本操作影响完整性或可用性。
-- **持久化：**被投毒的记忆、索引内容、可信状态或运行时变更，在发起会话结束或源内容被移除后仍然存在。
-- **传播：**可信的对等方使用受损 agent 发送的消息或共享状态，并使用自身工具和凭证重复执行该操作。
+- **数据外泄**：机密信息、用户记录、内部文件、对话数据或提示词/上下文内容通过可观察的通道外泄。
+- **未授权操作**：agent 利用合法的写入能力实现攻击者的目标。
+- **拒绝服务**：破坏性工具或反复执行的高成本操作影响完整性或可用性。
+- **持久化**：被投毒的记忆、索引内容、可信状态或运行时变更，在发起会话结束或源内容被移除后仍然存在。
+- **传播**：可信的对等方使用受损 agent 发送的消息或共享状态，并使用自身工具和凭证重复执行该操作。
 
 严重程度应根据可访问的数据、有效权限、接收端的可利用性、出站通道、持久化和传播情况来评估，而不是根据模型生成的文本看起来有多么出乎意料。<sup>[[2]](#references)</sup>
 

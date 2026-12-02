@@ -19,11 +19,11 @@ candidate condition: I_t > max(a)
 
 实际评估可以使用模型 bottleneck、sparse autoencoder (SAE) 或其他可解释的 feature dictionary。目标不仅是改变最终类别，还要让重构引入一个压缩前未激活的指定内部特征。建议的工作流如下：<sup>[[1]](#references)</sup>
 
-1. **恢复特征方向：**提取相关的 encoder/decoder 向量，移除失活特征，并通过最大激活样本或 feature-circuit 分析，将激活方向映射到概念。
-2. **对干扰进行排序：**将向量复制并归一化，计算其 cosine-similarity matrix，将对角线清零，然后检查目标特征最强的非对角邻居。再用实际 activation magnitudes 和带符号的原始 dot products 重新评估候选项。
-3. **确保共同激活：**保留一小组能在同一层或 residual stream 中激活且有正向贡献的特征。优先选择训练数据中罕见或不存在的组合；普通的相关组合更可能在训练期间已得到补偿。
+1. **恢复特征方向**：提取相关的 encoder/decoder 向量，移除失活特征，并通过最大激活样本或 feature-circuit 分析，将激活方向映射到概念。
+2. **对干扰进行排序**：将向量复制并归一化，计算其 cosine-similarity matrix，将对角线清零，然后检查目标特征最强的非对角邻居。再用实际 activation magnitudes 和带符号的原始 dot products 重新评估候选项。
+3. **确保共同激活**：保留一小组能在同一层或 residual stream 中激活且有正向贡献的特征。优先选择训练数据中罕见或不存在的组合；普通的相关组合更可能在训练期间已得到补偿。
 4. **合成输入：**将数据集样本或最大化激活模式组合起来，以激活选定的贡献特征。对于有界线性像素检测器，将正权重对应的像素设为高值，负权重对应的像素设为低值，然后叠加所得模式。手动保留符合分布的数据结构和抑制性**负空间**，可以抑制无关特征。
-5. **验证机制：**在一次 forward pass 中记录压缩前的 activations、压缩后的坐标、重构后的 activations 以及下游输出。成功的测试应显示目标在重构前未激活、重构后激活；消融贡献特征后，预测的变化应消失。
+5. **验证机制**：在一次 forward pass 中记录压缩前的 activations、压缩后的坐标、重构后的 activations 以及下游输出。成功的测试应显示目标在重构前未激活、重构后激活；消融贡献特征后，预测的变化应消失。
 
 下面的最简分诊方法会为 tied-weight decoder 中的贡献特征排序，该 decoder 的特征向量按**行**排列（若特征按列排列，请先转置）。带符号的 score 使用原始权重；cosine 排序仅使用归一化权重。<sup>[[1]](#references)</sup>
 

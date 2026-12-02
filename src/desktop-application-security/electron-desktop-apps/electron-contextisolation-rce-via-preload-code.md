@@ -81,7 +81,7 @@ module.exports.getGPUDriverVersions = async () => {
 }
 ```
 
-通常，_execa_ 会尝试执行由 `nvidiaSmiPath` 变量指定的 "_nvidia-smi.exe_"，然而，由于重写了 `RegExp.prototype.test` 和 `Array.prototype.join`，**参数被替换为 "**_**calc**_**"（在 _execa**_** 的内部处理过程中**。
+通常，_execa_ 会尝试执行由 `nvidiaSmiPath` 变量指定的 "_nvidia-smi.exe_"，然而，由于重写了 `RegExp.prototype.test` 和 `Array.prototype.join`，**参数被替换为 "**_**calc**_**"（在 _execa**_**的内部处理过程中**。
 
 具体来说，这是通过影响历史版本 `cross-spawn` 解析器中的命令解析和参数处理路径来替换参数的。<sup>[[4]](#references)</sup>
 
