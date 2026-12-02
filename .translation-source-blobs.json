@@ -229,6 +229,7 @@
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
     "src/pentesting-web/deserialization/livewire-hydration-synthesizer-abuse.md": "784bd0333949515f6261f8e214f6ad15c7c91af5",
     "src/pentesting-web/deserialization/nodejs-proto-prototype-pollution/express-prototype-pollution-gadgets.md": "a714f1b01478dc6cca3e8f1e802cd11d5fc89511",
+    "src/pentesting-web/deserialization/nodejs-proto-prototype-pollution/prototype-pollution-to-rce.md": "f5b117d6c5557175ebe1511e171d94e6d1b0f565",
     "src/pentesting-web/file-upload/README.md": "ab51b58fe69d26ab58333dc01fe23d01cc07b038",
     "src/pentesting-web/grpc-web-pentest.md": "12e9cb7e830008df7658426c8a94bf761efe900a",
     "src/pentesting-web/hacking-with-cookies/cookie-jar-overflow.md": "03a87a20301d74cbcc3b0b7e67b32b4318d2a083",
