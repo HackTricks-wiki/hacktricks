@@ -175,7 +175,7 @@ NSLog(@"=====Inject successfully into %d(%@), csflags=0x%x", pid, exePath, statu
 
 Τα bundles περιέχουν το αρχείο **`_CodeSignature/CodeResources`**, το οποίο περιέχει το **hash** κάθε **file** του **bundle**. Σημειώστε ότι το hash του CodeResources είναι επίσης **ενσωματωμένο στο executable**, οπότε δεν μπορούμε να το πειράξουμε ούτε αυτό.
 
-Ωστόσο, υπάρχουν ορισμένα αρχεία των οποίων η signature δεν θα ελεγχθεί. Αυτά έχουν το key `omit` στο plist, όπως:
+Ωστόσο, υπάρχουν ορισμένα αρχεία των οποίων η signature δεν θα ελεγχθεί. Αυτά έχουν το key omit στο plist, όπως:
 
 ```xml
 <dict>

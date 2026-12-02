@@ -33,7 +33,7 @@ ctr run --mount type=bind,src=/,dst=/,options=rbind -t registry:5000/ubuntu:late
 Εκτέλεσε ένα container σε privileged mode και έλεγξε για escape.\
 Μπορείς να εκτελέσεις ένα privileged container χρησιμοποιώντας host networking ως εξής:<sup>[[5]](#references)[[6]](#references)</sup>
 ```bash
-ctr run --privileged --net-host -t registry:5000/modified-ubuntu:latest ubuntu bash
+ ctr run --privileged --net-host -t registry:5000/modified-ubuntu:latest ubuntu bash
 ```
 `--privileged` εκχωρεί στη διεργασία τα effective Linux capabilities του caller και καταργεί αρκετούς ελέγχους απομόνωσης, όμως ένα escape παραμένει εξαρτώμενο από το περιβάλλον· χρησιμοποιήστε τις τεχνικές που αναφέρονται στην ακόλουθη σελίδα για να το ελέγξετε:<sup>[[5]](#references)</sup>
 
