@@ -19,6 +19,7 @@
     "src/AI/AI-llm-architecture/README.md": "956becdc37915db37ad83c6f640a58cb9d8c73f9",
     "src/SUMMARY.md": "219cf0ae52c687cc4909903d6830b986d430ced5",
     "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
+    "src/binary-exploitation/stack-overflow/ret2win/README.md": "a308274b9f5e9e8ffa20e28e37289a1d5c199af6",
     "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/blockchain/smart-contract-security/mutation-testing-with-slither.md": "3878e43d95625f0503efb07a46003b5638fd7e3a",
     "src/crypto/symmetric/README.md": "c3de1b599343558dbb8b511e6f8ceb9e65e2469a",
