@@ -355,9 +355,6 @@
 
 - [인증 자격 증명, UAC 및 EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [체크리스트 - Windows 로컬 권한 상승](windows-hardening/checklist-windows-privilege-escalation.md)
-- [VS Code 확장 프로그램 Drop-Share 실행](windows-hardening/vscode-extension-abuse.md)
-- [Visual Studio VSIX 확장 프로그램 악용](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Visual Studio 프로젝트 디자인 타임 MSBuild 실행](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Windows 로컬 권한 상승](windows-hardening/windows-local-privilege-escalation/README.md)
   - [자동 업데이터 및 IPC 악용](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [임의 커널 읽기/쓰기 토큰 탈취](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -524,6 +521,7 @@
 - [iOS 침투 테스트](mobile-pentesting/ios-pentesting/README.md)
   - [Air Keyboard 원격 입력 인젝션](mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md)
   - [iOS 앱 확장](mobile-pentesting/ios-pentesting/ios-app-extensions.md)
+  - [iOS 앱 인텐트와 단축어](mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md)
   - [iOS 기초](mobile-pentesting/ios-pentesting/ios-basics.md)
   - [iOS 기본 테스트 작업](mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md)
   - [iOS Burp Suite 구성](mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md)
@@ -767,6 +765,7 @@
 - [웹 페이지에서 민감 정보 유출](pentesting-web/sensitive-information-exfiltration.md)
 - [Referer 헤더 및 Referrer Policy 정보 노출](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: Intruder 및 세션 테스트](pentesting-web/burp-suite.md)
+  - [Burp MCP: LLM 지원 트래픽 검토](pentesting-web/burp-mcp.md)
 - [반사 기법 - PoC 및 폴리글롯 치트 시트](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [웹 취약점 목록](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [2FA/MFA/OTP 우회](pentesting-web/2fa-bypass.md)
@@ -946,6 +945,9 @@
 
 # 🖥️ 데스크톱 애플리케이션 보안
 
+- [VS Code 확장 프로그램 Drop-Share 실행](desktop-application-security/vscode-extension-abuse.md)
+- [Visual Studio VSIX 확장 프로그램 악용](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Visual Studio 프로젝트 디자인 타임 MSBuild 실행](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Electron 데스크톱 앱](desktop-application-security/electron-desktop-apps/README.md)
   - [Electron 자동 업데이트 신뢰 경계](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Electron 로컬 코드 인젝션 및 스냅샷 변조](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
@@ -1152,7 +1154,6 @@
   - [AI 에이전트 보안 방법론](AI/AI-Agent-Security-Methodology.md)
   - [AI 딥러닝 (AI 보안 방법론) / AI 딥러닝 / AI 보안 방법론](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [메커니즘 해석 가능성 기반 적대적 공격](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: LLM 지원 트래픽 검토](AI/AI-Burp-MCP.md)
   - [AI MCP 보안](AI/AI-MCP-Servers.md)
   - [A2A 프로토콜 보안](AI/AI-A2A-Protocol.md)
   - [AI 모델 데이터 준비](AI/AI-Model-Data-Preparation-and-Evaluation.md)
