@@ -355,9 +355,6 @@
 
 - [Akreditivi za autentifikaciju, UAC i EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Kontrolna lista – lokalna eskalacija privilegija u sistemu Windows](windows-hardening/checklist-windows-privilege-escalation.md)
-- [Izvršavanje ekstenzije Drop-Share za VS Code](windows-hardening/vscode-extension-abuse.md)
-- [Zloupotreba VSIX ekstenzija za Visual Studio](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Izvršavanje MSBuild-a tokom projektovanja u Visual Studio-u](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Lokalna eskalacija privilegija u sistemu Windows](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Zloupotreba automatskih programa za ažuriranje i IPC-a](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Krađa tokena proizvoljnim čitanjem i pisanjem u kernelu](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [Otvoreno preusmeravanje](pentesting-web/open-redirect.md)
 - [ORM injekcija](pentesting-web/orm-injection.md)
 - [Zagađivanje parametara | JSON injekcija](pentesting-web/parameter-pollution.md)
-- [Injekcije brojeva telefona](pentesting-web/phone-number-injections.md)
+- [Ubrizgavanje parametra URI-ja telefonskog broja i normalizacija OTP-a](pentesting-web/phone-number-injections.md)
 - [Ranjivosti postMessage-a](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Blokiranje glavne stranice radi krađe poruka postMessage](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Zaobilaženje SOP-a pomoću iframe-ova - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ Bezbednost desktop aplikacija
 
+- [Izvršavanje ekstenzije Drop-Share za VS Code](desktop-application-security/vscode-extension-abuse.md)
+- [Zloupotreba VSIX ekstenzija za Visual Studio](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Izvršavanje MSBuild-a tokom projektovanja u Visual Studio-u](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Electron desktop aplikacije](desktop-application-security/electron-desktop-apps/README.md)
   - [Electron granice poverenja pri automatskom ažuriranju](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Electron lokalna injekcija koda i neovlašćeno menjanje snimka](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
