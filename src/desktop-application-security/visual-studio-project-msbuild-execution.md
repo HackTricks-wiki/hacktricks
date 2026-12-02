@@ -21,7 +21,7 @@ The reported project declared resource files, then used `MakeDir`, `Copy` and `E
 
 **Import order matters:** MSBuild uses the *last* definition of a target. A target written in a project file is not guaranteed to replace the Microsoft target if a later import redefines it. SDK-style projects using `<Project Sdk="...">` implicitly import SDK targets after the project body, so inspect the evaluated import order rather than assuming this exact override works in every project. `MSBuild.exe -preprocess:expanded.xml project.csproj` expands imports without building the project and can help locate the effective target definition.<sup>[[3]](#references)[[4]](#references)</sup>
 
-This is a developer-project execution surface, not a VSIX extension installation and not a privilege escalation by itself. If the staged executable uses a malicious adjacent `.exe.config` or DLL, continue with [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/).
+This is a developer-project execution surface, not a VSIX extension installation and not a privilege escalation by itself. If the staged executable uses a malicious adjacent `.exe.config` or DLL, continue with [AppDomainManager hijacking and DLL sideloading](../windows-hardening/windows-local-privilege-escalation/dll-hijacking/).
 
 ## References
 

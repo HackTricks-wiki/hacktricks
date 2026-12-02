@@ -355,9 +355,6 @@
 
 - [Authentication Credentials Uac And Efs](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Checklist - Local Windows Privilege Escalation](windows-hardening/checklist-windows-privilege-escalation.md)
-- [VS Code Extension Drop-Share Execution](windows-hardening/vscode-extension-abuse.md)
-- [Visual Studio VSIX Extension Abuse](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Visual Studio Project Design-Time MSBuild Execution](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Windows Local Privilege Escalation](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Abusing Auto Updaters And Ipc](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Arbitrary Kernel Rw Token Theft](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [Open Redirect](pentesting-web/open-redirect.md)
 - [ORM Injection](pentesting-web/orm-injection.md)
 - [Parameter Pollution | JSON Injection](pentesting-web/parameter-pollution.md)
-- [Phone Number Injections](pentesting-web/phone-number-injections.md)
+- [Phone-Number URI Parameter Injection and OTP Normalization](pentesting-web/phone-number-injections.md)
 - [PostMessage Vulnerabilities](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Blocking main page to steal postmessage](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Bypassing SOP with Iframes - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ Desktop Application Security
 
+- [VS Code Extension Drop-Share Execution](desktop-application-security/vscode-extension-abuse.md)
+- [Visual Studio VSIX Extension Abuse](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Visual Studio Project Design-Time MSBuild Execution](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Electron Desktop Apps](desktop-application-security/electron-desktop-apps/README.md)
   - [Electron Auto-Update Trust Boundaries](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Electron Local Code Injection and Snapshot Tampering](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)

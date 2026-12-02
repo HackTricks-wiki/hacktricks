@@ -53,7 +53,7 @@ Operational variations include suppressing all exceptions so the advertised feat
 For a related editor-specific execution surface based on native plugin autoloading, see:
 
 {{#ref}}
-windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md
+../windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md
 {{#endref}}
 
 ### Marketplace and delivery trust abuse
