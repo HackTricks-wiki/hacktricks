@@ -8,8 +8,8 @@
 Οποιαδήποτε externally callable συνάρτηση `execute` (ή συνάρτηση που μεταφέρει κεφάλαια) δεν περιορίζεται στο `EntryPoint` (ή σε vetted executor module) μπορεί να κληθεί απευθείας για να γίνει drain του account.<sup>[[2]](#references)</sup>
 ```solidity
 function execute(address target, uint256 value, bytes calldata data) external {
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 Ασφαλές μοτίβο: περιορίστε το σε `EntryPoint` και χρησιμοποιήστε `msg.sender == address(this)` για ροές διαχείρισης/αυτοδιαχείρισης (εγκατάσταση module, αλλαγές validator, upgrades).<sup>[[2]](#references)[[5]](#references)</sup>
@@ -17,9 +17,9 @@ require(ok, "exec failed");
 address public immutable entryPoint;
 
 function execute(address target, uint256 value, bytes calldata data) external {
-require(msg.sender == entryPoint, "not entryPoint");
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    require(msg.sender == entryPoint, "not entryPoint");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 ## 2) Unsigned or unchecked gas fields -> fee drain
@@ -34,11 +34,11 @@ require(ok, "exec failed");
 Αμυντικό pattern: χρησιμοποιήστε το `userOpHash` που παρέχεται από το `EntryPoint` (το οποίο περιλαμβάνει τα gas fields) ή/και θέστε αυστηρό ανώτατο όριο σε κάθε field.<sup>[[2]](#references)[[5]](#references)</sup>
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(_isApprovedCall(userOpHash, op.signature), "bad sig");
-return 0;
+    require(_isApprovedCall(userOpHash, op.signature), "bad sig");
+    return 0;
 }
 ```
 ## 3) Αλλοίωση stateful validation (σημασιολογία bundle)
@@ -84,13 +84,13 @@ require(predicted == sender, "bad sender");
 Κακό παράδειγμα:
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(block.timestamp < expiry, "expired");
-seen[userOpHash] = true; // stateful validation can be clobbered by another op
-require(oracle.isAllowed(op.sender), "oracle changed");
-return 0;
+    require(block.timestamp < expiry, "expired");
+    seen[userOpHash] = true; // stateful validation can be clobbered by another op
+    require(oracle.isAllowed(op.sender), "oracle changed");
+    return 0;
 }
 ```
 Αν η validation απαιτεί shared state ή external lookups, ακολουθήστε τους κανόνες για staked entities και δοκιμάστε την ίδια multi-pass bundler simulation path, όχι μόνο unit tests.<sup>[[6]](#references)</sup>
@@ -101,10 +101,10 @@ return 0;
 Mitigation: απαιτήστε το initialization calldata να είναι authorized από το EOA και επιτρέψτε το initialization μόνο μία φορά. Σε ένα ERC-4337 EIP-7702 flow, περιορίστε επίσης τον caller στο `EntryPoint.senderCreator()`.<sup>[[5]](#references)[[7]](#references)</sup>
 ```solidity
 function initialize(address newOwner, bytes calldata initSig) external {
-require(owner == address(0), "already inited");
-// Verify the EOA's signature over the complete initialization calldata.
-require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
-owner = newOwner;
+    require(owner == address(0), "already inited");
+    // Verify the EOA's signature over the complete initialization calldata.
+    require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
+    owner = newOwner;
 }
 ```
 ## Γρήγοροι έλεγχοι πριν από το merge

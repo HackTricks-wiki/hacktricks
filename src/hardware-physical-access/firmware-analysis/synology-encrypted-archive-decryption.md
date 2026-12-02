@@ -51,14 +51,14 @@ usr/lib/libsynocodesign.so: ELF 64-bit LSB shared object, ARM aarch64, …
 case 0:            // PAT (system)
 case 10:
 case 11:
-signature_key = qword_23A40;
-master_key    = qword_23A68;
-break;
+  signature_key = qword_23A40;
+  master_key    = qword_23A68;
+  break;
 
 case 3:            // SPK (applications)
-signature_key = qword_23AE0;
-master_key    = qword_23B08;
-break;
+  signature_key = qword_23AE0;
+  master_key    = qword_23B08;
+  break;
 ```
 * **signature_key** → Ed25519 δημόσιο κλειδί που χρησιμοποιείται για την επαλήθευση της κεφαλίδας του archive.
 * **master_key**    → Root key που χρησιμοποιείται για την παραγωγή του encryption key ανά archive.
@@ -76,11 +76,11 @@ break;
 5. Αποκωδικοποίηση της κεφαλίδας με **MessagePack**, με αποτέλεσμα:
 ```python
 [
-data: bytes,
-entries: [ [size: int, sha256: bytes], … ],
-archive_description: bytes,
-serial_number: [bytes],
-not_valid_before: int
+  data: bytes,
+  entries: [ [size: int, sha256: bytes], … ],
+  archive_description: bytes,
+  serial_number: [bytes],
+  not_valid_before: int
 ]
 ```
 Το `entries` επιτρέπει αργότερα στο libarchive να ελέγχει την ακεραιότητα κάθε αρχείου καθώς αυτό αποκρυπτογραφείται.
@@ -101,9 +101,9 @@ crypto_kdf_derive_from_key(kdf_subkey, 32, subkey_id, ctx, master_key);
 Η Synology περιλαμβάνει ένα patched libarchive που καταχωρεί ένα πλαστό format "tar" όταν το magic είναι `0xADBEEF`:<sup>[[1]](#references)</sup>
 ```c
 register_format(
-"tar", spk_bid, spk_options,
-spk_read_header, spk_read_data, spk_read_data_skip,
-NULL, spk_cleanup, NULL, NULL);
+   "tar", spk_bid, spk_options,
+   spk_read_header, spk_read_data, spk_read_data_skip,
+   NULL, spk_cleanup, NULL, NULL);
 ```
 ### spk_read_header()
 ```
@@ -118,10 +118,10 @@ NULL, spk_cleanup, NULL, NULL);
 ### spk_read_data()
 ```
 while (remaining > 0):
-chunk_len = min(0x400000, remaining) + 0x11   # +tag
-buf   = archive_read_ahead(chunk_len)
-crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
-remaining -= chunk_len - 0x11
+    chunk_len = min(0x400000, remaining) + 0x11   # +tag
+    buf   = archive_read_ahead(chunk_len)
+    crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
+    remaining -= chunk_len - 0x11
 ```
 Κάθε **nonce μεγέθους 0x18 byte** τοποθετείται πριν από το κρυπτογραφημένο chunk.
 

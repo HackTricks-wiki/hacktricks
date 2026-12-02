@@ -76,10 +76,10 @@ ip link show
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ bpftool net 2>/dev/null
 Σε περιβάλλοντα cluster ή cloud, το host networking δικαιολογεί επίσης ένα γρήγορο local recon για metadata και υπηρεσίες που βρίσκονται κοντά στο control plane:
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 Στο Kubernetes, θυμηθείτε ότι η παραβίαση **οποιουδήποτε** container σε ένα Pod με πολλά containers παρέχει επίσης πρόσβαση στους listeners του localhost που έχουν ανοίξει τα sibling containers και τα sidecars, επειδή ολόκληρο το Pod μοιράζεται ένα network namespace. Αυτό αποκτά ιδιαίτερη σημασία με service-mesh, observability και helper containers, των οποίων τα admin ή debug interfaces είναι σκόπιμα εσωτερικά στο Pod και όχι διαθέσιμα σε ολόκληρο το cluster:

