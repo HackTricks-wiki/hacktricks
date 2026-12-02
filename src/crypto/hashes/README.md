@@ -4,7 +4,7 @@
 
 ## Mifumo ya kawaida ya CTF
 
-- `"Signature"` kwa kweli ni `hash(secret || message)` → length extension.
+- "Signature" kwa kweli ni `hash(secret || message)` → length extension.
 - Hashes za password zisizo na salt → cracking ya mara kwa mara kwa kasi zaidi na attacks za lookup zilizokokotolewa mapema.
 - Kuchanganya hash na MAC (hash != authentication).
 

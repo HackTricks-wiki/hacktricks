@@ -8,8 +8,8 @@ ERC-4337 account abstraction hubadilisha wallets kuwa mifumo inayoweza kupangwa.
 Function yoyote ya `execute` inayoweza kuitwa externally (au function inayohamisha fedha) ambayo haijazuiwa kwa `EntryPoint` (au vetted executor module) inaweza kuitwa moja kwa moja ili kuiba fedha za account.<sup>[[2]](#references)</sup>
 ```solidity
 function execute(address target, uint256 value, bytes calldata data) external {
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 Muundo salama: zuia kwa `EntryPoint`, na tumia `msg.sender == address(this)` kwa mtiririko wa admin/self-management (usakinishaji wa module, mabadiliko ya validator, upgrades).<sup>[[2]](#references)[[5]](#references)</sup>
@@ -17,9 +17,9 @@ Muundo salama: zuia kwa `EntryPoint`, na tumia `msg.sender == address(this)` kwa
 address public immutable entryPoint;
 
 function execute(address target, uint256 value, bytes calldata data) external {
-require(msg.sender == entryPoint, "not entryPoint");
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    require(msg.sender == entryPoint, "not entryPoint");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 ## 2) Sehemu za gas zisizosainiwa au kuthibitishwa -> kuvuja kwa ada
@@ -34,11 +34,11 @@ Ikiwa signature validation inashughulikia intent (`callData`) pekee lakini si se
 Muundo wa kujilinda: tumia `userOpHash` iliyotolewa na `EntryPoint` (inayojumuisha sehemu za gas) na/au weka kikomo madhubuti kwa kila sehemu.<sup>[[2]](#references)[[5]](#references)</sup>
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(_isApprovedCall(userOpHash, op.signature), "bad sig");
-return 0;
+    require(_isApprovedCall(userOpHash, op.signature), "bad sig");
+    return 0;
 }
 ```
 ## 3) Kuharibiwa kwa state wakati wa validation (bundle semantics)
@@ -83,13 +83,13 @@ Chini ya kanuni hizo za scope ya validation, mifumo hii ni hatari:<sup>[[6]](#re
 Mfano mbaya:
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(block.timestamp < expiry, "expired");
-seen[userOpHash] = true; // stateful validation can be clobbered by another op
-require(oracle.isAllowed(op.sender), "oracle changed");
-return 0;
+    require(block.timestamp < expiry, "expired");
+    seen[userOpHash] = true; // stateful validation can be clobbered by another op
+    require(oracle.isAllowed(op.sender), "oracle changed");
+    return 0;
 }
 ```
 Chukulia validation kama preflight function ya deterministic yenye kikomo. Ikiwa shared state au external lookups ni muhimu, fuata staked-entity rules na test multi-pass bundler simulation path hiyo hiyo, si unit tests pekee.<sup>[[6]](#references)</sup>
@@ -100,10 +100,10 @@ ERC-7702 huipa EOA delegation endelevu kwa smart-account code; delegation hiyo h
 Mitigation: hitaji initialization calldata iidhinishwe na EOA na uruhusu initialization mara moja pekee. Katika ERC-4337 EIP-7702 flow, pia zuia caller kwa `EntryPoint.senderCreator()` pekee.<sup>[[5]](#references)[[7]](#references)</sup>
 ```solidity
 function initialize(address newOwner, bytes calldata initSig) external {
-require(owner == address(0), "already inited");
-// Verify the EOA's signature over the complete initialization calldata.
-require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
-owner = newOwner;
+    require(owner == address(0), "already inited");
+    // Verify the EOA's signature over the complete initialization calldata.
+    require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
+    owner = newOwner;
 }
 ```
 ## Ukaguzi wa haraka kabla ya kuunganisha
