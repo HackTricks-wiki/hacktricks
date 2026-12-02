@@ -36,14 +36,14 @@ Die IoT-Baseline des NIST gruppiert Geräteidentifikation, Konfiguration, Datens
 ## Referenzarchitektur
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 Das Gateway muss wissen, welcher benannte Operator welches benannte Gerät erreicht hat. Der Feldknoten benötigt für das Rendezvous lediglich eine Geräteanmeldedaten. Er erfährt niemals die Quelladresse oder das Authentifizierungsgeheimnis des Operators, und der Operator kopiert niemals einen privaten Managementschlüssel auf den Knoten. Dadurch wird die aus dem **Feldspeicher** wiederherstellbare persönliche Verknüpfung reduziert, ohne die Nachvollziehbarkeit der Übung zu zerstören.
 

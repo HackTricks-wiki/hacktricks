@@ -83,9 +83,9 @@ Ziel: Die Offenlegung gegenüber Händler oder Öffentlichkeit minimieren und gl
 1. Führen Sie auf, wer was nicht erfahren darf: die Öffentlichkeit, der Händler, der Zahlungsintermediär, der Arbeitgeber/Familien-Account-Delegierte, der Lieferdienst oder ein Blockchain-Beobachter.
 2. Prüfen Sie lokale Vorschriften, den Empfänger/die Gegenpartei, Providerbedingungen, Bargeldlimits und Anforderungen an die Aufbewahrung von Aufzeichnungen.
 3. Wählen Sie den Zahlungsweg:
-- Bargeld für akzeptierte rechtmäßige lokale Zahlungen ohne Aufzeichnung im Zahlungsnetzwerk;
-- eine regulierte Virtual Card oder händlerspezifische Karte zur Trennung von Online-Zahlungsdaten;
-- Cryptocurrency erst nach Analyse von Erwerb, Ledger, Wallet-Backend, Netzwerk, Gegenpartei und späteren Ausgabenverknüpfungen.
+   - Bargeld für akzeptierte rechtmäßige lokale Zahlungen ohne Aufzeichnung im Zahlungsnetzwerk;
+   - eine regulierte Virtual Card oder händlerspezifische Karte zur Trennung von Online-Zahlungsdaten;
+   - Cryptocurrency erst nach Analyse von Erwerb, Ledger, Wallet-Backend, Netzwerk, Gegenpartei und späteren Ausgabenverknüpfungen.
 4. Verwenden Sie wahrheitsgemäße erforderliche Angaben und lassen Sie nur optionale Loyalty-/Marketing-Informationen weg. Verwenden Sie nicht die Identität oder Adresse einer anderen Person und teilen Sie eine Transaktion nicht auf, um einen Schwellenwert zu umgehen.
 5. Trennen Sie den Browser-/Account-Kontext des Händlers und vermeiden Sie nicht zugehörige Social-Logins, Loyalty- oder persönlichen Recovery-Kanäle.
 6. Bestätigen Sie, was auf Abrechnungen, Belegen, Notifications, Versandunterlagen und öffentlichen Spenderlisten erscheint.

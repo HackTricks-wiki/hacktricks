@@ -30,7 +30,7 @@ Eine weitere Möglichkeit, dieses Problem zu vermeiden, ist der [**besonders uns
 Es wird dringend empfohlen, **CredSSP** auf Produktionssystemen, in sensiblen Netzwerken und in ähnlichen Umgebungen aufgrund von Sicherheitsbedenken zu deaktivieren. Um festzustellen, ob **CredSSP** aktiviert ist, kann der Befehl `Get-WSManCredSSP` ausgeführt werden. Dieser Befehl ermöglicht die **Überprüfung des CredSSP-Status** und kann sogar remote ausgeführt werden, sofern **WinRM** aktiviert ist.
 ```bash
 Invoke-Command -ComputerName bizintel -Credential ta\redsuit -ScriptBlock {
-Get-WSManCredSSP
+    Get-WSManCredSSP
 }
 ```
 ### Remote Credential Guard (RCG)
@@ -40,7 +40,7 @@ Get-WSManCredSSP
 Microsoft hat RCG für den Multi-Hop-Zugriff unter Windows 11 22H2+ bis zu den **kumulativen Updates vom April 2024** (KB5036896/KB5036899/KB5036894) funktionsunfähig gemacht. Installieren Sie die Patches auf dem Client und dem zwischengeschalteten Server, andernfalls schlägt der zweite Hop weiterhin fehl.<sup>[[5]](#references)</sup> Schneller Hotfix-Check:
 ```powershell
 ("KB5036896","KB5036899","KB5036894") | ForEach-Object {
-Get-HotFix -Id $_ -ErrorAction SilentlyContinue
+    Get-HotFix -Id $_ -ErrorAction SilentlyContinue
 }
 ```
 Mit diesen Builds kann der RDP hop nachgelagerte Kerberos-Herausforderungen erfüllen, ohne wiederverwendbare Secrets auf dem ersten Server offenzulegen.
@@ -53,7 +53,7 @@ Um das Double-Hop-Problem zu beheben, wird eine Methode mit einem verschachtelte
 ```bash
 $cred = Get-Credential ta\redsuit
 Invoke-Command -ComputerName bizintel -Credential $cred -ScriptBlock {
-Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
+    Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
 }
 ```
 Alternativ wird empfohlen, eine PS-Session mit dem ersten Server aufzubauen und `Invoke-Command` mit `$cred` auszuführen, um Aufgaben zu zentralisieren.

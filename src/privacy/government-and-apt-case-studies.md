@@ -29,8 +29,8 @@ Diese öffentlichen Fälle zeigen, wie verschiedene Privacy-Techniken in realen 
 **Öffentlicher Befund.** Das DOJ und ein gemeinsamer CISA-Hinweis beschrieben, wie der staatlich unterstützte chinesische Akteur Volt Typhoon das KV Botnet nutzte, das hauptsächlich kompromittierte Cisco- und NETGEAR-SOHO-Router am Ende ihres Lebenszyklus umfasste, um den Ursprung der Aktivitäten aus der VR China bei Angriffen auf kritische Infrastruktur zu verschleiern. Innerhalb der Opferumgebungen bevorzugte der Akteur gültige Accounts und integrierte Administrationstools; Behörden meldeten, dass der Zugriff in einigen Umgebungen mindestens fünf Jahre andauerte.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Datenschutzauswirkung.** Der ORB-ähnliche Pfad verbarg den Ursprung, während die Nutzung vorhandener Systemmittel nach dem Zugriff neue Binärdateien und Signaturmöglichkeiten reduzierte. Netzwerk- und Endpoint-Verschleierung verstärkten sich gegenseitig.
 

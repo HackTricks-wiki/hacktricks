@@ -240,7 +240,7 @@ Die kopierte Datei wird zwischen Überprüfung und `ExecuteTask()` nicht gesperr
 - Frame A senden, der auf eine legitime, von MSI signierte Binärdatei verweist (dadurch besteht die Signaturprüfung und die Aufgabe wird eingereiht).
 - Gleichzeitig wiederholt Frame-B-Nachrichten senden, die auf ein schädliches Payload verweisen und `MSI Center SDK.exe` direkt nach Abschluss der Überprüfung überschreiben.
 
-Wenn der Scheduler die Aufgabe startet, führt er das überschriebene Payload als SYSTEM aus, obwohl die ursprüngliche Datei geprüft wurde. Für eine zuverlässige Ausnutzung werden zwei Goroutines/Threads verwendet, die `CMD_AutoUpdateSDK` so lange wiederholt senden, bis das TOCTOU-Zeitfenster gewonnen wird.<sup>[[6]](#references)</sup>
+Wenn der Scheduler die Aufgabe startet, führt er das überschriebene Payload als SYSTEM aus, obwohl die ursprüngliche Datei geprüft wurde. Für eine zuverlässige Ausnutzung werden zwei Goroutines/Threads verwendet, die CMD_AutoUpdateSDK so lange wiederholt senden, bis das TOCTOU-Zeitfenster gewonnen wird.<sup>[[6]](#references)</sup>
 
 ---
 ## 2) Missbrauch benutzerdefinierter IPC auf SYSTEM-Ebene und Impersonation (MSI Center + Acer Control Centre)

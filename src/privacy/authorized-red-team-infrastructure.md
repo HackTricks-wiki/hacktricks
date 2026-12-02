@@ -58,14 +58,14 @@ Stelle sicher, dass öffentliche IPs und Domains tatsächlich von der autorisier
 ### Architektur
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 Ein VPS ist nur gegenüber dem Ziel pseudonym. Der Host kann Kontakt-, Abrechnungs-, Identitäts-, Quell-IP-, API-, Geräte-, Standort- und Nutzungsdaten aufzeichnen; allein die für Kunden sichtbare AWS CloudTrail-Historie kann Verwaltungsaktivitäten offenlegen.<sup>[[4]](#references)</sup> Das Bezahlen des Hostings mit Kryptowährung löscht diese Aufzeichnungen nicht.
 

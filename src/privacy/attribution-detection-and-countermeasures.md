@@ -38,9 +38,9 @@ Synchronisiere die Uhren, bewahre die ursprünglichen Zeitzonen auf, dokumentier
 Stelle Beobachtungen als typisierte Knoten und Kanten dar:
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 Nützliche Knoten umfassen IP, Präfix, ASN, Domain, DNS-Konto, Zertifikat/Schlüssel, JA3/JA4-ähnlichen Fingerabdruck, HTTP-Grammatik, Datei-/Konfigurations-Hash, Cloud-Tenant, API-Token, E-Mail, Persona, Zahlungsmittel und physisches Gerät. Jede Kante benötigt `first_seen`, `last_seen`, Sensor/Quelle, Konfidenz sowie die Angabe, ob sie beobachtet oder abgeleitet wurde.
@@ -74,13 +74,13 @@ Mandiant empfiehlt, ORB-Infrastruktur als sich entwickelnde Entität zu verfolge
 Aggregieren Sie nach registrierter Domain und einem gleitenden Zeitfenster. Ein praktischer Score kann Folgendes kombinieren:
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 Untersuchen Sie Domains anhand mehrerer unabhängiger Merkmale statt anhand eines einzelnen Schwellenwerts. Vergleichen Sie sie mit einem Allow-Modell für CDN/Anti-DDoS und prüfen Sie die Rotation autoritativer Name-Server, um Single Flux von Double Flux zu unterscheiden. Fügen Sie bei DGAs NXDOMAIN-Ausbrüche pro Client, die Längen-/Zeichenverteilung, synchronisierte Abfragen über mehrere Hosts hinweg sowie den Prozess hinzu, der sie erzeugt. Auch die aktuelle Anleitung von MITRE betont häufige Änderungen, eine niedrige TTL sowie die Korrelation von Prozess und Netzwerk.<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ Erhöhen Sie die Konfidenz, wenn SNI und authority zu nicht miteinander verbunde
 Das Verhalten mit hoher Aussagekraft ist eine Sequenz und nicht eine blockierte Domain:
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 Suche im gesamten Bestand nach identischen Objektpfaden, Response-Hashes, API-Identifiern und nachgelagerten Zielen. Bewahre abgerufene Inhalte auf, da der Akteur sie bearbeiten oder löschen kann. Schränke nicht benötigte Service-APIs ein und verlange, dass genehmigte Anwendungen Enterprise-Proxies verwenden, berücksichtige dabei jedoch Developer-Tools und Automation. MITRE führt GitHub, Foren, Dokumente und Social-/Web-Services in realen Verfahren auf.<sup>[[4]](#references)</sup>
 

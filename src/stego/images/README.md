@@ -66,7 +66,7 @@ mask = bytes(255 if i == target else 0 for i in im.getdata())
 Image.frombytes("L", im.size, mask).save("index-mask.png")
 ```
 
-Bei animierten GIFs solltest du die Frames einzeln untersuchen. Pillow wandelt spätere Frames beim Compositing normalerweise in RGB/RGBA um; `GifImagePlugin.LOADING_STRATEGY = GifImagePlugin.LoadingStrategy.RGB_AFTER_DIFFERENT_PALETTE_ONLY` behält den P-Modus nur bei, solange sich die Palette nicht ändert. Wenn ein Frame eine lokale Palette hat oder bereits composited wurde, untersuche stattdessen seine ursprünglichen indizierten Frame-Daten, anstatt RGB-konvertierte Pixel als Indizes zu behandeln.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Bei animierten GIFs solltest du die Frames einzeln untersuchen. Pillow wandelt spätere Frames beim Compositing normalerweise in RGB/RGBA um; `GifImagePlugin.LOADING_STRATEGY = GifImagePlugin.LoadingStrategy.RGB_AFTER_DIFFERENT_PALETTE_ONLY` behält den `P`-Modus nur bei, solange sich die Palette nicht ändert. Wenn ein Frame eine lokale Palette hat oder bereits composited wurde, untersuche stattdessen seine ursprünglichen indizierten Frame-Daten, anstatt RGB-konvertierte Pixel als Indizes zu behandeln.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
 ### Tools
 

@@ -9,8 +9,8 @@ Diese Seite erläutert Muster zur finanziellen Verschleierung, die bei Cyberkrim
 ## Der durchgängige Wertgraph
 ```text
 funding source -> acquisition -> transfer/layering -> conversion -> merchant/host -> delivery/use
-|              |                |                 |             |
-bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
+      |              |                |                 |             |
+ bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
 ```
 Ein Akteur versucht zu verhindern, dass ein Beobachter beide Enden sehen kann. Ermittler gehen umgekehrt vor: Sie bewahren Aufzeichnungen an jeder Grenze auf, normalisieren Zeit, Wert und Gebühren und identifizieren den **Wiederzusammenführungspunkt**, an dem separate Personas denselben Vermittler, dasselbe Gerät, Konto, denselben Händler oder dasselbe Ziel wiederverwenden.
 
@@ -57,8 +57,8 @@ Das Erstellen einer neuen Adresse für jeden Zahlungseingang verhindert eine tri
 Eine Peel Chain gibt wiederholt einen großen Saldo aus, sendet einen kleineren Betrag nach außen und führt den Restbetrag an eine neue Adresse zurück:
 ```text
 100 -> payment 3 + change 97
-97 -> payment 4 + change 93
-93 -> payment 2 + change 91 -> ...
+ 97 -> payment 4 + change 93
+ 93 -> payment 2 + change 91 -> ...
 ```
 Die Adresse ändert sich bei jedem Schritt, aber Wertkontinuität, zeitliche Taktung und Transaktionsstruktur bilden häufig eine erkennbare Kette. Legitimate Exchange-Hot-Wallets können sich ähnlich verhalten, daher erfordert die Zuordnung Belege zum Dienst bzw. Kontext. Das DOJ hat die Analyse von Peel-Chains in mit der DVRK verbundenen Verfallsfällen eingesetzt.<sup>[[1]](#references)</sup>
 
@@ -88,7 +88,7 @@ Die rechtliche Gefährdung ist erheblich und hängt von der jeweiligen Jurisdikt
 Cross-chain hopping konvertiert einen Vermögenswert oder bewegt ihn über eine Bridge und unterbricht damit eine Abfrage über ein einzelnes Ledger, nicht jedoch die wirtschaftliche Kontinuität:
 ```text
 chain A deposit -> bridge/swap event -> chain B issuance/withdrawal
-t0, amount A                    t1, amount B - fees
+        t0, amount A                    t1, amount B - fees
 ```
 Analysten korrelieren Bridge-Contracts/Service-Einzahlungsadressen, Transaktionsreihenfolge, Zeitfenster, Wechselkurs, Gebühren, Liquidität und einzigartige Beträge. Wiederholte Swaps können die Mehrdeutigkeit erhöhen und zugleich Telemetriedaten von Providern/APIs/Wallets hinzufügen. FATF identifiziert Chain Hopping, Mixer, Peer-to-Peer-Dienste und anonymitätssteigernde Währungen ausdrücklich als Risikoindikatoren, wenn sie mit einem verdächtigen Kontext kombiniert werden.<sup>[[3]](#references)</sup>
 

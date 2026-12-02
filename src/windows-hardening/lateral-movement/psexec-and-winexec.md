@@ -157,7 +157,7 @@ Ideen für die Suche
 ## Fehlerbehebung bei häufigen Problemen
 - Access is denied (5) beim Erstellen von Diensten: tatsächlich kein lokaler Administrator, UAC-Remoteeinschränkungen für lokale Konten oder EDR-Manipulationsschutz für den Dienst-Binärdateipfad.
 - The network path was not found (53) oder keine Verbindung zu ADMIN$: Firewall blockiert SMB/RPC oder Admin-Freigaben sind deaktiviert.
-- Kerberos schlägt fehl, aber NTLM ist blockiert: Stelle eine Verbindung über den Hostnamen/FQDN (nicht die IP) her, stelle sicher, dass die SPNs korrekt sind, oder verwende bei Impacket `-k`/`-no-pass` mit Tickets.
+- Kerberos schlägt fehl, aber NTLM ist blockiert: Stelle eine Verbindung über den Hostnamen/FQDN (nicht die IP) her, stelle sicher, dass die SPNs korrekt sind, oder verwende bei Impacket -k/-no-pass mit Tickets.
 - Der Dienststart läuft in einen Timeout, aber die Payload wurde ausgeführt: Das ist zu erwarten, wenn es sich nicht um eine echte Dienst-Binärdatei handelt; leite die Ausgabe in eine Datei um oder verwende smbexec für Live-I/O.
 
 ## Hinweise zur Härtung

@@ -27,14 +27,14 @@ Das fortgeschrittene Ziel ist daher die **Trennung von Wissen**: Keine gewöhnli
 Ein Relay-Muster mit zwei Betreibern kann ein einzelnes VPN für eine eng begrenzte Anwendung übertreffen:
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
 Apple Private Relay ist ein eingesetztes Beispiel: Apple betreibt den Ingress, während ein anderer Content Provider den Egress betreibt, sodass normalerweise keine der beiden Seiten sowohl die Client-IP als auch das Browsing-Ziel sieht.<sup>[[1]](#references)</sup> Dies ist ein produktspezifischer Safari/DNS-Privacy-Service und kein geräteübergreifendes Anonymitätsnetzwerk; außerdem bewahrt er absichtlich eine grobe Region.
 
