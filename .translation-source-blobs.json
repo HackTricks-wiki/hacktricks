@@ -207,6 +207,7 @@
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/special-http-headers.md": "d0d2d409f1bee6d14dcb9d38b18f3d67f24b396f",
     "src/pentesting-web/sql-injection/postgresql-injection/big-binary-files-upload-postgresql.md": "3e311432d6722ff317f5847c92054fa67424d0ab",
+    "src/pentesting-web/sql-injection/postgresql-injection/network-privesc-port-scanner-and-ntlm-chanllenge-response-disclosure.md": "1ce7602e9d9459c3a650d38ef598aaa0e2e515cc",
     "src/pentesting-web/sql-injection/postgresql-injection/pl-pgsql-password-bruteforce.md": "98ed99a27e03f91c067b288a6a5ec1941773e1dc",
     "src/pentesting-web/web-vulnerabilities-methodology.md": "3ed2e5eec4aa89c5657d784244608070b10ab2f2",
     "src/pentesting-web/websocket-attacks.md": "ced3b2c5878db083283095d54ebdb6d4ebc74e0f",
