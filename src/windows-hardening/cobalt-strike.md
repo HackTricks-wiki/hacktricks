@@ -205,7 +205,7 @@ beacon> ssh 10.10.17.12:22 username password
 
 ## Opsec
 
-### Execute-Assembly
+### Execute-Assembly
 
 The **`execute-assembly`** uses a **sacrificial process** using remote process injection to execute the indicated program. This is very noisy as to inject inside a process certain Win APIs are used that every EDR is checking. However, there are some custom tools that can be used to load something in the same process:
 

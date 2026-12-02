@@ -30,7 +30,7 @@ A significant advantage of Key Trust abuse is its limitation to the attacker-gen
 
 ## Tools
 
-### [**Whisker**](https://github.com/eladshamir/Whisker)
+### [**Whisker**](https://github.com/eladshamir/Whisker)
 
 Whisker uses DSInternals to manipulate `msDS-KeyCredentialLink` from C#. Whisker and its Python counterpart **pyWhisker** support adding, listing, removing, and clearing key credentials.<sup>[[2]](#references)[[4]](#references)</sup>
 
