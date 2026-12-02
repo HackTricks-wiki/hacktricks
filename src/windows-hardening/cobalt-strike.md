@@ -2,41 +2,41 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-### Listeners
+### <span class="translation-source-anchor" id="listeners"></span>Wasikilizaji
 
-### C2 Listeners
+### <span class="translation-source-anchor" id="c2-listeners"></span>Wasikilizaji wa C2
 
-`Cobalt Strike -> Listeners -> Add/Edit` kisha unaweza kuchagua mahali pa kusikiliza, aina ya beacon ya kutumia (http, dns, smb...) na mengineyo.
+`Cobalt Strike -> Listeners -> Add/Edit` kisha unaweza kuchagua mahali pa kusikiliza, aina ya beacon ya kutumia (http, dns, smb...) na zaidi.
 
-### Peer2Peer Listeners
+### <span class="translation-source-anchor" id="peer2peer-listeners"></span>Wasikilizaji wa Peer2Peer
 
-Beacons za listeners hizi hazihitaji kuwasiliana moja kwa moja na C2; zinaweza kuwasiliana nayo kupitia beacons nyingine.
+Beacon za wasikilizaji hawa hazihitaji kuwasiliana moja kwa moja na C2; zinaweza kuwasiliana nayo kupitia beacon nyingine.
 
-`Cobalt Strike -> Listeners -> Add/Edit` kisha unahitaji kuchagua beacons za TCP au SMB
+`Cobalt Strike -> Listeners -> Add/Edit` kisha unahitaji kuchagua beacon za TCP au SMB
 
 * **Beacon ya TCP itaweka listener kwenye port iliyochaguliwa**. Ili kuunganisha kwenye beacon ya TCP, tumia amri `connect <ip> <port>` kutoka kwenye beacon nyingine
-* **Beacon ya smb itasikiliza kwenye pipename yenye jina lililochaguliwa**. Ili kuunganisha kwenye beacon ya SMB, tumia amri `link [target] [pipe]`.
+* **Beacon ya smb itasikiliza kwenye pipename yenye jina lililochaguliwa**. Ili kuunganisha kwenye beacon ya SMB, unahitaji kutumia amri `link [target] [pipe]`.
 
-### Tengeneza na Host payloads
+### <span class="translation-source-anchor" id="generate--host-payloads"></span>Tengeneza na Mwenyeji payloads
 
-#### Tengeneza payloads kwenye faili
+#### <span class="translation-source-anchor" id="generate-payloads-in-files"></span>Tengeneza payloads kwenye faili
 
 `Attacks -> Packages ->`
 
 * **`HTMLApplication`** kwa faili za HTA
-* **`MS Office Macro`** kwa hati ya Office yenye macro
+* **`MS Office Macro`** kwa hati ya Office iliyo na macro
 * **`Windows Executable`** kwa .exe, .dll au service .exe
-* **`Windows Executable (S)`** kwa .exe, .dll au service .exe ya **stageless** (stageless ni bora kuliko staged, IoCs ni chache)
+* **`Windows Executable (S)`** kwa .exe, .dll au service .exe isiyo na hatua (**stageless**) (stageless ni bora kuliko staged, IoC chache)
 
-#### Tengeneza na Host payloads
+#### <span class="translation-source-anchor" id="generate--host-payloads-1"></span>Tengeneza na Mwenyeji payloads
 
-`Attacks -> Web Drive-by -> Scripted Web Delivery (S)` Hii itatengeneza script/executable ya kupakua beacon kutoka Cobalt Strike katika miundo kama vile: bitsadmin, exe, powershell na python
+`Attacks -> Web Drive-by -> Scripted Web Delivery (S)` Hii itatengeneza script/executable ya kupakua beacon kutoka cobalt strike katika miundo kama vile: bitsadmin, exe, powershell na python
 
-#### Host payloads
+#### <span class="translation-source-anchor" id="host-payloads"></span>Weka Payloads kwenye Seva
 
-Ikiwa tayari una faili unayotaka ku-host kwenye web server, nenda tu kwenye `Attacks -> Web Drive-by -> Host File` kisha uchague faili ya ku-host na usanidi wa web server.
+Ikiwa tayari una faili unayotaka kuweka kwenye seva ya wavuti, nenda tu kwenye `Attacks -> Web Drive-by -> Host File` na uchague faili ya kuweka kwenye seva pamoja na usanidi wa seva ya wavuti.
 
-### Chaguo za Beacon
+### <span class="translation-source-anchor" id="beacon-options"></span>Chaguo za Beacon
 
 <details>
 <summary>Chaguo na amri za Beacon</summary>
@@ -194,33 +194,33 @@ beacon> ssh 10.10.17.12:22 username password
 
 </details>
 
-### Custom implants / Linux Beacons
+### <span class="translation-source-anchor" id="custom-implants--linux-beacons"></span>Implant za kawaida / Linux Beacons
 
-- Agent maalum inahitaji tu kuwasiliana kwa kutumia itifaki ya HTTP/S ya Cobalt Strike Team Server (default malleable C2 profile) ili kujisajili/kuwasiliana na kupokea kazi. Tekeleza URIs/headers/metadata crypto sawa na zile zilizofafanuliwa kwenye profile ili kutumia tena Cobalt Strike UI kwa kutuma kazi na kupata matokeo.<sup>[[1]](#references)[[4]](#references)[[5]](#references)[[6]](#references)[[7]](#references)</sup>
-- Aggressor Script (kwa mfano, `CustomBeacon.cna`) inaweza kufunika utengenezaji wa payload kwa beacon isiyo ya Windows, ili waendeshaji waweze kuchagua listener na kutengeneza payload za ELF moja kwa moja kupitia GUI.
-- Mifano ya Linux task handlers zinazopatikana kwenye Team Server: `sleep`, `cd`, `pwd`, `shell` (kutekeleza amri zozote), `ls`, `upload`, `download`, na `exit`. Hizi huunganishwa na task IDs zinazotarajiwa na Team Server, na lazima zitekelezwe upande wa server ili kurudisha matokeo katika muundo unaofaa.
-- Usaidizi wa BOF kwenye Linux unaweza kuongezwa kwa kupakia Beacon Object Files ndani ya mchakato kwa kutumia [ELFLoader ya TrustedSec](https://github.com/trustedsec/ELFLoader) (inasaidia pia BOFs za mtindo wa Outflank), hivyo kuruhusu post-exploitation ya moduli kufanya kazi ndani ya muktadha/ruhusa za implant bila kuanzisha michakato mipya.<sup>[[2]](#references)[[3]](#references)</sup>
-  Kwa tahadhari kuhusu muundo wa loader wa Linux na mipaka ya michakato, pamoja na mfano tofauti wa BOF tasking, tazama [Miundo ya Linux BOF loader na mipaka ya michakato](../linux-hardening/post-exploitation/linux-fileless-execution.md#linux-bof-loader-formats-and-process-boundaries).
-- Weka SOCKS handler ndani ya beacon maalum ili kudumisha uwezo sawa wa pivoting na Windows Beacons: operator anapoendesha `socks <port>`, implant inapaswa kufungua proxy ya ndani ili kuelekeza zana za operator kupitia host ya Linux iliyoathiriwa hadi kwenye mitandao ya ndani.
+- Agent maalum inahitaji tu kuwasiliana kwa kutumia itifaki ya HTTP/S ya Cobalt Strike Team Server (wasifu chaguomsingi wa malleable C2) ili kujisajili/kuwasiliana na kupokea kazi. Tekeleza URI/vichwa/usimbaji fiche wa metadata vilevile vilivyofafanuliwa kwenye wasifu ili kutumia tena UI ya Cobalt Strike kwa ajili ya kutuma kazi na kuonyesha matokeo.<sup>[[1]](#references)[[4]](#references)[[5]](#references)[[6]](#references)[[7]](#references)</sup>
+- Aggressor Script (kwa mfano, `CustomBeacon.cna`) inaweza kufunika utengenezaji wa payload ya beacon isiyo ya Windows ili waendeshaji waweze kuchagua listener na kutengeneza payload za ELF moja kwa moja kutoka kwenye GUI.
+- Mifano ya vidhibiti vya kazi za Linux vinavyoonyeshwa kwa Team Server: `sleep`, `cd`, `pwd`, `shell` (kutekeleza amri zozote), `ls`, `upload`, `download`, na `exit`. Hivi huunganishwa na vitambulisho vya kazi vinavyotarajiwa na Team Server, na lazima vitekelezwe upande wa seva ili kurudisha matokeo katika umbizo sahihi.
+- Usaidizi wa BOF kwenye Linux unaweza kuongezwa kwa kupakia Beacon Object Files ndani ya mchakato kwa kutumia [ELFLoader ya TrustedSec](https://github.com/trustedsec/ELFLoader) (inasaidia pia BOF za mtindo wa Outflank), na kuruhusu post-exploitation ya moduli kutekelezwa ndani ya muktadha/haki za implant bila kuanzisha michakato mipya.<sup>[[2]](#references)[[3]](#references)</sup>
+  Kwa maelezo kuhusu umbizo la loader ya Linux na tahadhari za mipaka ya michakato, pamoja na mfano tofauti wa kutuma kazi za BOF, tazama [Miundo ya loader ya Linux BOF na mipaka ya michakato](../linux-hardening/post-exploitation/linux-fileless-execution.md#linux-bof-loader-formats-and-process-boundaries).
+- Pachika kidhibiti cha SOCKS kwenye beacon maalum ili kudumisha uwezo sawa wa kufanya pivot kama Windows Beacons: mwendeshaji anapoendesha `socks <port>`, implant inapaswa kufungua proksi ya ndani ili kuelekeza zana za mwendeshaji kupitia seva pangishi ya Linux iliyoathiriwa kwenda kwenye mitandao ya ndani.
 
 ## Opsec
 
-### Execute-Assembly
+### Execute-Assembly
 
-**`execute-assembly`** hutumia **sacrificial process** kutekeleza programu iliyoainishwa kwa kutumia remote process injection. Hii huacha athari nyingi, kwa kuwa kuingiza ndani ya mchakato hutumia Win APIs fulani ambazo kila EDR hukagua. Hata hivyo, kuna zana maalum zinazoweza kutumika kupakia kitu ndani ya mchakato huohuo:
+**`execute-assembly`** hutumia **mchakato wa kujitolea** kwa kutumia udungaji wa mchakato wa mbali ili kutekeleza programu iliyobainishwa. Hii huacha dalili nyingi sana, kwa kuwa ili kudunga ndani ya mchakato hutumika Win APIs fulani ambazo kila EDR hukagua. Hata hivyo, kuna zana maalum zinazoweza kutumika kupakia kitu ndani ya mchakato huohuo:
 
 - [https://github.com/anthemtotheego/InlineExecute-Assembly](https://github.com/anthemtotheego/InlineExecute-Assembly)
 - [https://github.com/kyleavery/inject-assembly](https://github.com/kyleavery/inject-assembly)
 - Katika Cobalt Strike unaweza pia kutumia BOF (Beacon Object Files): [https://github.com/CCob/BOF.NET](https://github.com/CCob/BOF.NET)
 
-Aggressor script `https://github.com/outflanknl/HelpColor` huunda amri ya `helpx` katika Cobalt Strike, ambayo huweka rangi kwenye amri kuonyesha kama ni BOFs (kijani), Frok&Run (njano) au aina nyingine zinazofanana, au kama ni ProcessExecution, injection au aina nyingine zinazofanana (nyekundu). Hii husaidia kujua amri zipi zina uwezekano mkubwa wa kufanya kazi kwa siri.
+Aggressor Script `https://github.com/outflanknl/HelpColor` itaunda amri ya `helpx` katika Cobalt Strike, ambayo itaweka rangi kwenye amri kuonyesha kama ni BOF (kijani), kama ni Frok&Run (njano) na kadhalika, au kama ni ProcessExecution, injection au kadhalika (nyekundu). Hii husaidia kujua ni amri zipi zinafichika zaidi.
 
-### Post-execution ya kisasa ndani ya mchakato
+### <span class="translation-source-anchor" id="modern-in-process-post-execution"></span>Utekelezaji wa kisasa wa post-execution ndani ya mchakato
 
-Matoleo ya hivi karibuni yanaongeza mbinu mbili mbadala pale ambapo classic COFF BOF ina vikwazo vingi:
+Matoleo ya hivi karibuni yanaongeza njia mbili mbadala pale ambapo COFF BOF ya kawaida ina vizuizi vingi mno:
 
-- **Beacon Interpreter** hukompaili C kwenye Team Server kuwa bytecode ya kati na kuitekeleza kwenye VM iliyopachikwa ndani ya Beacon. Bytecode hubaki kuwa data badala ya native executable code, hivyo huepusha allocation ya ziada ya executable na mabadiliko ya ruhusa kutoka RW hadi RX ambayo kwa kawaida huhitajika kupakia BOF. Scripts zinaweza kuingiza Beacon API na kutangaza prototypes za Dynamic Function Resolution (DFR) za mtindo wa BOF.
-- **BOF-PE** hupakia EXE au DLL kamili ndani ya Beacon ya sasa. Muundo huu unaunga mkono PE imports za kawaida, exception handling, C++ yenye uwezo zaidi na external libraries huku ukihifadhi Beacon API. Ni mzito zaidi kuliko COFF BOF ndogo, kwa hiyo uchague tu pale ambapo runtime ya ziada ina manufaa.
+- **Beacon Interpreter** hukompaili C kwenye Team Server kuwa bytecode ya kati na kuitekeleza kwenye VM iliyopachikwa ndani ya Beacon. Bytecode hubaki kuwa data badala ya msimbo wa utekelezaji asilia, hivyo huepusha mgao wa ziada wa kumbukumbu inayotekelezeka na mabadiliko ya ruhusa kutoka RW kwenda RX ambayo kwa kawaida huhitajika ili kupakia BOF. Script zinaweza kuingiza Beacon API na kutangaza prototypes za Dynamic Function Resolution (DFR) za mtindo wa BOF.
+- **BOF-PE** hupakia EXE au DLL kamili ndani ya Beacon ya sasa. Umbizo hili linaunga mkono imports za kawaida za PE, ushughulikiaji wa makosa ya kipekee, C++ pana zaidi na maktaba za nje huku likihifadhi Beacon API. Hili ni zito zaidi kuliko COFF BOF ndogo, kwa hiyo lichague tu pale ambapo runtime ya ziada ina manufaa.
 
 ```bash
 # Compile a C script on the Team Server and execute its bytecode
@@ -230,32 +230,32 @@ beacon-interpreter /path/to/script.c
 inline-execute-pe /path/to/tool.x64.exe
 ```
 
-Mbinu hizi hupunguza ishara zinazohusiana na loader, lakini si telemetry inayotokana na vitendo vya script au miito ya Windows API.<sup>[[8]](#references)</sup>
+Mbinu hizi hupunguza ishara zinazohusiana na loader, si telemetry inayotokana na vitendo vya script au miito ya Windows API.<sup>[[8]](#references)</sup>
 
-### Tenda kama mtumiaji
+### <span class="translation-source-anchor" id="act-as-the-user"></span>Tenda kama mtumiaji
 
 Unaweza kuangalia matukio kama `Seatbelt.exe LogonEvents ExplicitLogonEvents PoweredOnEvents`: 
 
-- Security EID 4624 - Kagua logoni zote za mwingiliano ili kujua saa za kawaida za kazi.
-- System EID 12,13 - Kagua mara ambazo mfumo huzima, huwasha au huingia usingizini.
-- Security EID 4624/4625 - Kagua majaribio ya NTLM yanayoingia, halali au batili.
-- Security EID 4648 - Tukio hili hutengenezwa wakati credentials zilizo wazi zinapotumiwa kuingia. Ikiwa mchakato ulilitoa, huenda binary ina credentials hizo katika maandishi wazi ndani ya faili ya usanidi au kwenye code.
+- Security EID 4624 - Kagua logon zote shirikishi ili kujua saa za kawaida za kazi.
+- System EID 12,13 - Kagua mara ngapi mfumo hufungwa/huanzishwa/huwekwa katika hali ya usingizi.
+- Security EID 4624/4625 - Kagua majaribio ya NTLM yanayoingia, halali na yasiyo halali.
+- Security EID 4648 - Tukio hili huundwa wakati vitambulisho vya kuingia vilivyo katika maandishi wazi vinapotumika kuingia. Ikiwa mchakato ulilisababisha, huenda binary ina vitambulisho hivyo katika maandishi wazi ndani ya faili ya usanidi au ndani ya msimbo.
 
-Unapotumia `jump` kutoka cobalt strike, ni bora kutumia mbinu ya `wmi_msbuild` ili kufanya mchakato mpya uonekane halali zaidi.
+Unapotumia `jump` kutoka Cobalt Strike, ni bora kutumia mbinu ya `wmi_msbuild` ili kufanya mchakato mpya uonekane halali zaidi.
 
-### Tumia akaunti za kompyuta
+### <span class="translation-source-anchor" id="use-computer-accounts"></span>Tumia akaunti za kompyuta
 
-Ni kawaida kwa watetezi kukagua tabia zisizo za kawaida zinazotokana na watumiaji na **kuondoa akaunti za huduma na akaunti za kompyuta kama `*$` kwenye ufuatiliaji wao**. Unaweza kutumia akaunti hizi kutekeleza lateral movement au privilege escalation.
+Ni kawaida kwa watetezi kuangalia tabia zisizo za kawaida zinazotokana na watumiaji na **kuwatenga akaunti za huduma na akaunti za kompyuta kama `*$` katika ufuatiliaji wao**. Unaweza kutumia akaunti hizi kutekeleza harakati za upande hadi upande au kupandisha kiwango cha haki.
 
-### Tumia payloads zisizo na hatua
+### <span class="translation-source-anchor" id="use-stageless-payloads"></span>Tumia payload zisizo na hatua
 
-Payloads zisizo na hatua hazina kelele nyingi kama zile zenye hatua kwa sababu hazihitaji kupakua hatua ya pili kutoka kwa seva ya C2. Hii inamaanisha kuwa hazizalishi trafiki ya mtandao baada ya muunganisho wa awali, hivyo zina uwezekano mdogo wa kutambuliwa na ulinzi unaotegemea mtandao.
+Payload zisizo na hatua hazina kelele nyingi kama zile zenye hatua kwa sababu hazihitaji kupakua hatua ya pili kutoka kwa seva ya C2. Hii ina maana kwamba hazizalishi trafiki yoyote ya mtandao baada ya muunganisho wa awali, hivyo uwezekano wa kutambuliwa na ulinzi unaotegemea mtandao huwa mdogo.
 
-### Tokens na Token Store
+### <span class="translation-source-anchor" id="tokens--token-store"></span>Tokeni na Hifadhi ya Tokeni
 
-Kuwa mwangalifu unapoiba au kutengeneza tokens kwa sababu EDR inaweza kuorodhesha thread tokens na kugundua **token ya mtumiaji tofauti** au hata SYSTEM ndani ya mchakato.
+Kuwa mwangalifu unapoiba au kuzalisha tokeni kwa sababu EDR inaweza kuorodhesha tokeni za thread na kugundua **tokeni ya mtumiaji mwingine** au hata SYSTEM ndani ya mchakato.
 
-Hii hukuwezesha kuhifadhi tokens **kwa kila beacon**, hivyo hakuna haja ya kuiba token ileile mara kwa mara. Hii ni muhimu kwa lateral movement au unapohitaji kutumia token iliyoibwa mara nyingi:
+Hii inaruhusu kuhifadhi tokeni **kwa kila beacon**, hivyo hakuna haja ya kuiba tokeni ileile tena na tena. Hii ni muhimu kwa harakati za upande hadi upande au unapohitaji kutumia tokeni iliyoibwa mara nyingi:
 
 - `token-store steal <pid>`
 - `token-store steal-and-use <pid>`
@@ -264,41 +264,41 @@ Hii hukuwezesha kuhifadhi tokens **kwa kila beacon**, hivyo hakuna haja ya kuiba
 - `token-store remove <id>`
 - token-store remove-all
 
-Unapohamia kwenye mifumo mingine, kwa kawaida ni bora **kuiba token badala ya kutengeneza mpya** au kutekeleza shambulio la pass the hash.
+Unapohamia upande mwingine, kwa kawaida ni bora **kuiba tokeni badala ya kuzalisha mpya** au kutekeleza shambulio la pass-the-hash.
 
-### Guardrails
+### <span class="translation-source-anchor" id="guardrails"></span>Vizuizi vya usalama
 
-Cobalt Strike ina kipengele kinachoitwa **Guardrails** kinachosaidia kuzuia matumizi ya amri au vitendo fulani ambavyo vinaweza kutambuliwa na watetezi. Guardrails zinaweza kusanidiwa kuzuia amri mahususi kama `make_token`, `jump`, `remote-exec` na nyingine zinazotumiwa mara nyingi kwa lateral movement au privilege escalation.
+Cobalt Strike ina kipengele kinachoitwa **Guardrails** kinachosaidia kuzuia matumizi ya amri au vitendo fulani ambavyo watetezi wanaweza kugundua. Guardrails zinaweza kusanidiwa kuzuia amri mahususi, kama vile `make_token`, `jump`, `remote-exec`, na nyinginezo ambazo hutumiwa sana kwa harakati za upande hadi upande au kupandisha kiwango cha haki.
 
-Zaidi ya hayo, repo [https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks](https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks) pia ina baadhi ya ukaguzi na mawazo unayoweza kuzingatia kabla ya kutekeleza payload.
+Aidha, repo [https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks](https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks) pia ina baadhi ya ukaguzi na mawazo unayoweza kuzingatia kabla ya kutekeleza payload.
 
-### Usimbaji fiche wa tiketi
+### <span class="translation-source-anchor" id="tickets-encryption"></span>Usimbaji fiche wa tiketi
 
-Katika AD, kuwa mwangalifu kuhusu usimbaji fiche wa tiketi. Kwa chaguo-msingi, baadhi ya zana hutumia usimbaji fiche wa RC4 kwa tiketi za Kerberos, ambao si salama kama usimbaji fiche wa AES; mazingira yaliyosasishwa hutumia AES kwa chaguo-msingi. Watetezi wanaofuatilia algoriti dhaifu za usimbaji fiche wanaweza kugundua hili.
+Katika AD, kuwa mwangalifu na usimbaji fiche wa tiketi. Kwa chaguomsingi, baadhi ya zana zitatumia usimbaji fiche wa RC4 kwa tiketi za Kerberos, ambao si salama kama usimbaji fiche wa AES, na kwa chaguomsingi mazingira yaliyosasishwa yatatumia AES. Hili linaweza kugunduliwa na watetezi wanaofuatilia algoriti dhaifu za usimbaji fiche.
 
-### Epuka mipangilio chaguomsingi
+### <span class="translation-source-anchor" id="avoid-defaults"></span>Epuka Mipangilio Chaguomsingi
 
-Unapotumia Cobalt Stricke, kwa chaguo-msingi SMB pipes huwa na majina `msagent_####` na `"status_####`. Badilisha majina hayo. Unaweza kuangalia majina ya pipes zilizopo kutoka Cobal Strike kwa amri: `ls \\.\pipe\`
+Unapotumia Cobalt Stricke, kwa chaguomsingi mabomba ya SMB yatakuwa na majina `msagent_####` na `"status_####`. Badilisha majina hayo. Inawezekana kuangalia majina ya mabomba yaliyopo kutoka Cobal Strike kwa amri: `ls \\.\pipe\`
 
-Zaidi ya hayo, kwenye vipindi vya SSH hutengenezwa pipe inayoitwa `\\.\pipe\postex_ssh_####`. Ibadilishe kwa kutumia `set ssh_pipename "<new_name>";`.
+Aidha, katika vipindi vya SSH bomba linaloitwa `\\.\pipe\postex_ssh_####` huundwa. Libadilishe kwa `set ssh_pipename "<new_name>";`.
 
-Pia, katika shambulio la poext exploitation, pipes `\\.\pipe\postex_####` zinaweza kubadilishwa kwa kutumia `set pipename "<new_name>"`.
+Pia katika shambulio la unyonyaji wa poext, mabomba ya `\\.\pipe\postex_####` yanaweza kubadilishwa kwa `set pipename "<new_name>"`.
 
-Katika profiles za Cobalt Strike unaweza pia kubadilisha mambo kama:
+Katika profaili za Cobalt Strike unaweza pia kubadilisha vitu kama vile:
 
 - Kuepuka kutumia `rwx`
-- Jinsi tabia ya process injection inavyofanya kazi (ni APIs zipi zitatumika) katika block ya `process-inject {...}`
-- Jinsi "fork and run" inavyofanya kazi katika block ya `post-ex {…}`
-- Muda wa sleep
-- Ukubwa wa juu wa binaries zitakazopakiwa kwenye memory
-- Memory footprint na maudhui ya DLL kwa block ya `stage {...}`
+- Jinsi tabia ya uingizaji wa mchakato inavyofanya kazi (ni API zipi zitatumika) katika bloku ya `process-inject {...}`
+- Jinsi "fork and run" inavyofanya kazi katika bloku ya `post-ex {…}`
+- Muda wa kusubiri
+- Ukubwa wa juu wa binary zitakazopakiwa kwenye kumbukumbu
+- Alama ya kumbukumbu na maudhui ya DLL kwa bloku ya `stage {...}`
 - Trafiki ya mtandao
 
-### Sleepmask na BeaconGate
+### <span class="translation-source-anchor" id="sleepmask-and-beacongate"></span>Sleepmask na BeaconGate
 
-Sleepmask hubadilisha Beacon na heap allocations zake zinazofuatiliwa wakati haifanyi kazi, kisha huzirejesha ili kutekeleza kazi. Matoleo ya sasa yana mipangilio chaguomsingi inayokwepa kutambuliwa, lakini Sleepmask BOFs maalum bado zina manufaa pale ambapo mahitaji ya memory layout, allocation au call stack ni tofauti. Kuanzia toleo la 4.13, Sleepmask chaguomsingi pia hudanganya anwani ya kurudi kwa APIs zinazopitishwa kupitia BeaconGate.<sup>[[8]](#references)</sup>
+Sleepmask hubadilisha Beacon na mgao wake wa heap unaofuatiliwa inapokuwa katika hali ya kutofanya kazi, kisha huzirejesha kwa ajili ya utekelezaji wa kazi. Matoleo ya sasa yana chaguomsingi la kukwepa utambuzi, lakini Sleepmask BOF maalum bado zina manufaa wakati mpangilio wa kumbukumbu, mgao au mahitaji ya call stack yanapotofautiana. Kuanzia toleo la 4.13, Sleepmask chaguomsingi pia huhadaa anwani ya kurudi kwa API zinazotumwa kupitia BeaconGate.<sup>[[8]](#references)</sup>
 
-**BeaconGate** hupanua muundo huu zaidi ya `Sleep`: miito teule ya WinAPI huwakilishwa kama miundo ya `FUNCTION_CALL` na kuelekezwa kwa Sleepmask BOF, inayoweza kuficha Beacon wakati wa kutekeleza miito hiyo. Profile inaweza kuelekeza kundi zima (`Comms`, `Core`, `Cleanup` au `All`) au APIs mahususi pekee:<sup>[[9]](#references)</sup>
+**BeaconGate** hupanua muundo huu zaidi ya `Sleep`: miito teule ya WinAPI huwakilishwa kama miundo ya `FUNCTION_CALL` na kutumwa kwa Sleepmask BOF, ambayo inaweza kuficha Beacon wakati wa kutekeleza mwito huo. Profaili inaweza kuweka lango kwa kundi (`Comms`, `Core`, `Cleanup` au `All`) au kwa API mahususi pekee:<sup>[[9]](#references)</sup>
 
 ```text
 stage {
@@ -313,19 +313,19 @@ stage {
 }
 ```
 
-For API iliyoorodheshwa chini ya `beacon_gate`, gate ina kipaumbele kuliko `syscall_method`; API ambazo hazijaorodheshwa bado zinaweza kutumia syscall method iliyosanidiwa. `beacon_gate disable` na `beacon_gate enable` huwasha au kuzima kipengele wakati programu inaendelea. Epuka kuwasha `All` bila kufikiria: amri kama `ps` huita `OpenProcess`/`CloseHandle` mara kwa mara, na zinaweza kusababisha ongezeko kubwa la matumizi ya CPU wakati kila mwito unaficha na kufichua Beacon. Sleepmask-VS hutoa hali ya Beacon/Sleepmask iliyoundwa kwa ajili ya debugging ya gates maalum bila kuzifanyia majaribio kupitia implant inayotumika mara kwa mara.<sup>[[9]](#references)</sup>
+Kwa API iliyoorodheshwa chini ya `beacon_gate`, gate hutangulizwa kuliko `syscall_method`; API ambazo hazijaorodheshwa bado zinaweza kutumia mbinu ya syscall iliyosanidiwa. `beacon_gate disable` na `beacon_gate enable` huwasha na kuzima kipengele wakati wa utekelezaji. Epuka kuwasha `All` bila kufikiri: amri kama `ps` huita `OpenProcess`/`CloseHandle` mara kwa mara na zinaweza kusababisha ongezeko kubwa la CPU kila mwito unapoficha na kufichua Beacon. Sleepmask-VS hutoa hali za Beacon/Sleepmask zilizoigwa kwa ajili ya kutatua hitilafu za gates maalum bila kuzijaribu mara kwa mara kupitia implant inayotumika.<sup>[[9]](#references)</sup>
 
-### Noisy proc injections
+### <span class="translation-source-anchor" id="noisy-proc-injections"></span>Injections za proc zenye kelele nyingi
 
-Kuingiza code kwenye mchakato kwa kawaida husababisha kelele nyingi, kwa sababu **kwa kawaida hakuna mchakato wa kawaida unaotekeleza kitendo hiki, na njia za kufanya hivyo ni chache sana**. Kwa hiyo, huenda kugunduliwa na mifumo ya utambuzi inayotegemea tabia. Zaidi ya hayo, EDR zinaweza kugundua hili kwa kuchanganua mtandao kutafuta **threads zenye code ambayo haipo kwenye diski** (ingawa hili hutokea mara nyingi katika michakato kama browsers zinazotumia JIT). Mfano: [https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2](https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2)
+Kuingiza code kwenye mchakato kwa kawaida huwa na kelele nyingi sana, kwa sababu **kwa kawaida hakuna mchakato wa kawaida unaofanya kitendo hiki na kwa sababu njia za kufanya hivi ni chache sana**. Kwa hiyo, mifumo ya ugunduzi inayotegemea tabia inaweza kugundua kitendo hiki. Zaidi ya hayo, EDR zinaweza pia kugundua hili kwa kuchanganua mtandao kutafuta **threads zilizo na code ambayo haipo kwenye diski** (ingawa michakato kama vile vivinjari vinavyotumia JIT huwa na hili mara nyingi). Mfano: [https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2](https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2)
 
-### Spawnas | uhusiano wa PID na PPID
+### <span class="translation-source-anchor" id="spawnas--pid-and-ppid-relationships"></span>Spawnas | Mahusiano ya PID na PPID
 
-Unapozindua mchakato mpya, ni muhimu **kudumisha uhusiano wa kawaida wa mzazi na mtoto** kati ya michakato ili kuepuka kugunduliwa. Ikiwa svchost.exe itaendesha iexplorer.exe, hilo litaonekana kuwa la kutiliwa shaka, kwa kuwa svchost.exe si mzazi wa iexplorer.exe katika mazingira ya kawaida ya Windows.
+Unapozalisha mchakato mpya, ni muhimu **kudumisha uhusiano wa kawaida wa mzazi na mtoto** kati ya michakato ili kuepuka kugunduliwa. Ikiwa svchost.exec inaendesha iexplorer.exe, itaonekana kuwa na shaka, kwa kuwa svchost.exe si mzazi wa iexplorer.exe katika mazingira ya kawaida ya Windows.
 
-Beacon mpya inapozinduliwa katika Cobalt Strike, kwa chaguomsingi mchakato unaotumia **`rundll32.exe`** huundwa ili kuendesha listener mpya. Hii si fiche sana na EDR zinaweza kuigundua kwa urahisi. Zaidi ya hayo, `rundll32.exe` huendeshwa bila args zozote, jambo linaloifanya ionekane ya kutiliwa shaka zaidi.
+Beacon mpya inapozalishwa katika Cobalt Strike, kwa chaguomsingi mchakato unaotumia **`rundll32.exe`** huundwa ili kuendesha listener mpya. Hili si jambo la kujificha sana na EDR zinaweza kuligundua kwa urahisi. Zaidi ya hayo, `rundll32.exe` huendeshwa bila args zozote, jambo linaloufanya uwe na shaka zaidi.
 
-Kwa amri ifuatayo ya Cobalt Strike, unaweza kubainisha mchakato tofauti wa kuzindua beacon mpya, na kuifanya iwe vigumu zaidi kugunduliwa:
+Kwa amri ifuatayo ya Cobalt Strike, unaweza kubainisha mchakato tofauti wa kuzalisha beacon mpya, na hivyo kufanya iwe vigumu zaidi kugunduliwa:
 
 ```bash
 spawnto x86 svchost.exe
@@ -333,18 +333,18 @@ spawnto x86 svchost.exe
 
 Unaweza pia kubadilisha mipangilio hii **`spawnto_x86` na `spawnto_x64`** kwenye profile.
 
-### Kupitisha traffic ya washambuliaji kupitia proxy
+### <span class="translation-source-anchor" id="proxying-attackers-traffic"></span>Kupitisha trafiki ya washambuliaji kupitia proksi
 
-Wakati mwingine washambuliaji huhitaji kuweza kutumia tools ndani ya mashine zao, hata kwenye mashine za Linux, na kuelekeza traffic ya victims kwenye tool hiyo (kwa mfano, NTLM relay).
+Wakati mwingine washambuliaji watahitaji kuweza kuendesha zana kwenye mashine za karibu, hata kwenye mashine za Linux, na kuelekeza trafiki ya waathiriwa kwenye zana hiyo (kwa mfano, NTLM relay).
 
-Zaidi ya hayo, wakati mwingine, ili kufanya shambulio la pass-the.hash au pass-the-ticket, ni siri zaidi kwa mshambuliaji **kuongeza hash au ticket hiyo kwenye mchakato wake wa LSASS wa ndani** kisha kufanya pivot kutoka hapo, badala ya kurekebisha mchakato wa LSASS kwenye mashine ya victim.
+Zaidi ya hayo, wakati mwingine kwa shambulio la pass-the.hash au pass-the-ticket, ni vigumu zaidi kugundulika kwa mshambuliaji **kuongeza hash au ticket hii kwenye mchakato wake wa LSASS wa ndani** kisha kuendelea na shambulio kutoka hapo badala ya kurekebisha mchakato wa LSASS wa mashine ya mwathiriwa.
 
-Hata hivyo, unahitaji kuwa **mwangalifu na traffic inayozalishwa**, kwani huenda ukatuma traffic isiyo ya kawaida (Kerberos?) kutoka kwenye mchakato wa backdoor. Kwa hili, unaweza kufanya pivot kwenda kwenye mchakato wa browser (ingawa unaweza kugundulika unapojidunga kwenye mchakato, kwa hivyo fikiria njia ya kufanya hivyo kwa siri).
+Hata hivyo, unahitaji kuwa **mwangalifu na trafiki inayozalishwa**, kwani unaweza kuwa unatuma trafiki isiyo ya kawaida (kerberos?) kutoka kwenye mchakato wa backdoor yako. Kwa hili, unaweza kuhamia kwenye mchakato wa kivinjari (ingawa unaweza kugundulika ukijidunga kwenye mchakato, kwa hiyo fikiria njia ya kufanya hivyo kwa siri).
 
 
-### Kuepuka AVs
+### <span class="translation-source-anchor" id="avoiding-avs"></span>Kuepuka AV
 
-#### AV/AMSI/ETW Bypass
+#### <span class="translation-source-anchor" id="avamsietw-bypass"></span>Kukwepa AV/AMSI/ETW
 
 Angalia ukurasa:
 
@@ -356,43 +356,43 @@ av-bypass.md
 
 #### Artifact Kit
 
-Kwa kawaida, kwenye `/opt/cobaltstrike/artifact-kit` unaweza kupata code na templates zilizokompailiwa mapema (kwenye `/src-common`) za payloads ambazo Cobalt Strike itatumia kutengeneza binary beacons.
+Kwa kawaida, katika `/opt/cobaltstrike/artifact-kit` unaweza kupata msimbo na violezo vilivyokompailiwa awali (katika `/src-common`) vya payloads ambazo cobalt strike itatumia kutengeneza beacon za binary.
 
-Ukitumia [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) na backdoor iliyotengenezwa (au template iliyokompailiwa tu), unaweza kubaini ni nini kinachosababisha Defender kutoa tahadhari. Kwa kawaida huwa ni string. Kwa hiyo, unaweza kurekebisha code inayotengeneza backdoor ili string hiyo isionekane kwenye binary ya mwisho.
+Kwa kutumia [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) pamoja na backdoor iliyozalishwa (au tu kiolezo kilichokompailiwa), unaweza kubaini kinachosababisha defender kutoa tahadhari. Kwa kawaida huwa ni mfuatano wa herufi. Kwa hiyo, unaweza tu kurekebisha msimbo unaozalisha backdoor ili mfuatano huo usionekane kwenye binary ya mwisho.
 
-Baada ya kurekebisha code, endesha tu `./build.sh` kutoka kwenye directory hiyo hiyo, kisha nakili folda ya `dist-pipe/` kwenye Windows client katika `C:\Tools\cobaltstrike\ArtifactKit`.
+Baada ya kurekebisha msimbo, endesha tu `./build.sh` kutoka kwenye saraka hiyo hiyo na unakili folda ya `dist-pipe/` kwenye mteja wa Windows katika `C:\Tools\cobaltstrike\ArtifactKit`.
 
 ```
 pscp -r root@kali:/opt/cobaltstrike/artifact-kit/dist-pipe .
 ```
 
-Usisahau kupakia script kali `dist-pipe\artifact.cna` ili kuiambia Cobalt Strike itumie resources kutoka kwenye disk tunazotaka, badala ya zile zilizopakiwa.
+Usisahau kupakia script kali `dist-pipe\artifact.cna` ili kuashiria kwa Cobalt Strike itumie rasilimali kutoka kwenye diski tunazotaka badala ya zile zilizopakiwa.
 
-#### Resource Kit
+#### <span class="translation-source-anchor" id="resource-kit"></span>Seti ya Rasilimali
 
-Folda ya ResourceKit ina templates za payloads za Cobalt Strike zinazotegemea scripts, zikiwemo PowerShell, VBA na HTA.
+Folda ya ResourceKit ina violezo vya payload za Cobalt Strike zinazotegemea script, ikijumuisha PowerShell, VBA na HTA.
 
-Kwa kutumia [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) pamoja na templates, unaweza kubaini ni nini ambacho Defender (AMSI katika hali hii) haipendi na kukirekebisha:
+Kwa kutumia [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) pamoja na violezo hivyo, unaweza kubaini ni nini ambacho defender (AMSI katika hali hii) hapendi na kukirekebisha:
 
 ```
 .\ThreatCheck.exe -e AMSI -f .\cobaltstrike\ResourceKit\template.x64.ps1
 ```
 
-Kubadilisha mistari iliyotambuliwa kunaweza kutengeneza template ambayo haitagunduliwa.
+Kwa kurekebisha mistari iliyotambuliwa, mtu anaweza kutengeneza template ambayo haitagunduliwa.
 
-Usisahau kupakia script kali `ResourceKit\resources.cna` ili kuielekeza Cobalt Strike kutumia resources kutoka kwenye diski tunazotaka, badala ya zile zilizopakiwa.
+Usisahau kupakia script kali `ResourceKit\resources.cna` ili kuiambia Cobalt Strike itumie rasilimali zilizo kwenye diski tunazotaka, badala ya zile zilizopakiwa.
 
-#### Function hooks | Syscall
+#### <span class="translation-source-anchor" id="function-hooks--syscall"></span>Uwekaji wa hooks kwenye function | Syscall
 
-Function hooking ni njia ya kawaida sana inayotumiwa na ERDs kugundua shughuli hasidi. Cobalt Strike hukuruhusu kukwepa hooks hizi kwa kutumia **syscalls** badala ya miito ya kawaida ya Windows API kwa kutumia usanidi wa **`None`**, au kutumia toleo la `Nt*` la function kwa mpangilio wa **`Direct`**, au kuruka tu function ya `Nt*` kwa kutumia chaguo la **`Indirect`** kwenye malleable profile. Kulingana na mfumo, chaguo moja linaweza kuwa fiche zaidi kuliko jingine.
+Kuweka hooks kwenye function ni njia ya kawaida sana inayotumiwa na ERDs kutambua shughuli hasidi. Cobalt Strike hukuruhusu kukwepa hooks hizi kwa kutumia **syscalls** badala ya miito ya kawaida ya Windows API kwa kutumia usanidi wa **`None`**, au kutumia toleo la `Nt*` la function kwa mpangilio wa **`Direct`**, au kuruka tu function ya `Nt*` kwa kutumia chaguo la **`Indirect`** katika wasifu wa malleable. Kulingana na mfumo, chaguo moja linaweza kuwa fiche zaidi kuliko jingine.
 
-Hili linaweza kuwekwa kwenye profile au kwa kutumia amri ya **`syscall-method`**.
+Hili linaweza kuwekwa kwenye wasifu au kwa kutumia amri ya **`syscall-method`**
 
-Hata hivyo, hili pia linaweza kuwa na kelele nyingi.
+ Hata hivyo, hili pia linaweza kuwa na kelele.
 
-Chaguo mojawapo linalotolewa na Cobalt Strike la kukwepa function hooks ni kuondoa hooks hizo kwa kutumia: [**unhook-bof**](https://github.com/Cobalt-Strike/unhook-bof).
+Mojawapo ya chaguo zinazotolewa na Cobalt Strike za kukwepa hooks za function ni kuondoa hooks hizo kwa kutumia: [**unhook-bof**](https://github.com/Cobalt-Strike/unhook-bof).
 
-Unaweza pia kuangalia ni functions zipi zilizo na hooks kwa kutumia [**https://github.com/Mr-Un1k0d3r/EDRs**](https://github.com/Mr-Un1k0d3r/EDRs) au [**https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector**](https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector)
+Unaweza pia kuangalia ni function zipi zimewekewa hooks kwa kutumia [**https://github.com/Mr-Un1k0d3r/EDRs**](https://github.com/Mr-Un1k0d3r/EDRs) au [**https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector**](https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector)
 
 
 
@@ -428,8 +428,8 @@ pscp -r root@kali:/opt/cobaltstrike/artifact-kit/dist-pipe .
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Beacon ya Linux ya Cobalt Strike (PoC ya implant maalum)](https://github.com/EricEsquivel/CobaltStrike-Linux-Beacon)
-- [2] [TrustedSec ELFLoader & Linux BOFs](https://github.com/trustedsec/ELFLoader)
+- [1] [Cobalt Strike Linux Beacon (PoC ya implant maalum)](https://github.com/EricEsquivel/CobaltStrike-Linux-Beacon)
+- [2] [TrustedSec ELFLoader na Linux BOFs](https://github.com/trustedsec/ELFLoader)
 - [3] [Kiolezo cha Outflank nix BOF](https://github.com/outflanknl/nix_bof_template)
 - [4] [Uchambuzi wa Unit42 kuhusu usimbaji fiche wa metadata ya Cobalt Strike](https://unit42.paloaltonetworks.com/cobalt-strike-metadata-encryption-decryption/)
 - [5] [Shajara ya SANS ISC kuhusu trafiki ya Cobalt Strike](https://isc.sans.edu/diary/27968)
