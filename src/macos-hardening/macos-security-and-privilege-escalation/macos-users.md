@@ -24,7 +24,7 @@ for i in "${state[@]}"; do sysadminctl -"${i}" status; done;
 
 ## 用户权限
 
-- **标准用户：**普通的非管理员账户类型。进行管理性更改需要获得管理员授权。
+- **标准用户**：普通的非管理员账户类型。进行管理性更改需要获得管理员授权。
 - **管理员用户**：本地 `admin` 组的成员。管理员用户仍以自己的用户身份运行普通进程，但可以授权特权操作。不要认为仅凭组成员身份就能让每条命令都以 root 身份运行；`sudo`、Authorization Services、策略和应用程序特定检查仍然适用。<sup>[[2]](#references)</sup>
 - **Root**：Root 是可以执行几乎任何操作的用户（但 System Integrity Protection 等保护机制会施加限制）。
   - 例如，在正常运行期间，System Integrity Protection 和签名系统卷会阻止 root 持久修改受保护的 `/System` 内容。
