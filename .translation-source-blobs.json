@@ -87,6 +87,7 @@
     "src/network-services-pentesting/pentesting-smb/README.md": "489cd600879dac4d92d5733d52c746c4ad3401a5",
     "src/network-services-pentesting/pentesting-web/iis-internet-information-services.md": "8e087c3a9a6dfafc22ae079af68f7772027747b4",
     "src/network-services-pentesting/pentesting-web/microsoft-sharepoint.md": "41790a8ef4be22a2ec501efa330880e883a13f93",
+    "src/network-services-pentesting/pentesting-web/moodle.md": "22e6633a9cd9e3ce7caacbb599c71563689d62ed",
     "src/pentesting-web/burp-mcp.md": "e293a9121c2d298dce2ba54e68519cca40d2b86e",
     "src/pentesting-web/burp-suite.md": "53d78bbb2570f686fa9bdf0c2ee9d31c938c787d",
     "src/pentesting-web/command-injection.md": "16f7161053b673b0d09bdead9c99a302a867b163",
