@@ -160,6 +160,7 @@
     "src/network-services-pentesting/pentesting-ldap.md": "863b0ebb1621ae124f6858a6111fad4164fc2b5d",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
     "src/network-services-pentesting/pentesting-ntp.md": "bfc01fbc282478f4b9eef663a91ed65f5db607aa",
+    "src/network-services-pentesting/pentesting-veeam-backup-and-replication.md": "2b1d5745f4e9a4abc47e3ed5edad98944c57ae77",
     "src/network-services-pentesting/pentesting-web/code-review-tools.md": "19b30a1781af17bcb64383c2d6ed3e3b1ed34960",
     "src/network-services-pentesting/pentesting-web/flask.md": "32cc9a02541571e2e4f0c41e812f1ddc33b6c01b",
     "src/network-services-pentesting/pentesting-web/geonetwork.md": "15204bfa02508e42c08e8e789b7dbdd3e8477ce5",
