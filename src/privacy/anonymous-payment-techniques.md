@@ -1,690 +1,690 @@
-# Anonymous Payment Technique Catalog
+# <span class="translation-source-anchor" id="anonymous-payment-technique-catalog"></span>匿名支付技术目录
 
 {{#include ../banners/hacktricks-training.md}}
 
-This catalog covers payment **families** from ordinary cash through blind-signature e-cash and public-chain obfuscation. “Anonymous” always means anonymous from a named observer. A merchant, issuer, mint, exchange, blockchain analyst, network provider, employer and physical observer see different facts.
+本目录涵盖从普通现金到盲签名电子现金及公共链混淆技术的各种支付**类别**。“匿名”始终是指相对于某个特定观察者而言的匿名。商户、发行方、铸币方、交易所、区块链分析人员、网络提供商、雇主和现场观察者看到的情况各不相同。
 
-The procedures below are for lawful funds, truthful accounts and authorized procurement. Techniques whose purpose in the cited cases was laundering, sanctions evasion or identity fraud are explained and detected, but their procedure is a synthetic forensic exercise—not instructions for performing the crime.
+以下流程适用于合法资金、真实账户和经授权的采购。对于引用案例中以洗钱、逃避制裁或身份欺诈为目的的技术，本文会解释其原理和侦测方式，但相关流程是合成的取证练习，而非实施犯罪的指导。
 
-## Coverage matrix
+## <span class="translation-source-anchor" id="coverage-matrix"></span>覆盖矩阵
 
-| Family | Main privacy property | Main observer/trust | Treatment |
+| 类别 | 主要隐私属性 | 主要观察者/信任方 | 处理方式 |
 |---|---|---|---|
-| Cash and cash equivalents | no remote payment-network record | recipient and physical environment | lawful workflow |
-| Prepaid/gift/voucher value | separates redemption from primary card | seller, issuer and redemption service | lawful workflow, jurisdiction varies |
-| Virtual/tokenized card | hides reusable PAN or separates merchants | issuer/network/wallet still identifies payer | lawful workflow |
-| Payment app/intermediary | merchant may see alias/intermediary | app collects identity/device/transaction | comparison baseline |
-| Bitcoin hygiene/Silent Payments | pseudonyms and recipient unlinkability | public graph and wallet/network boundary | deployable |
-| PayJoin/CoinJoin | weakens common ownership/linkage heuristics | participants/coordinator/network/public graph | deployable where supported; legal review |
-| Lightning/BOLT 12 | off-chain routing and receiver-path reduction | endpoints, hops, services and channel graph | deployable where supported |
-| Monero/Zcash/MWEB | protocol-level on-chain confidentiality | acquisition, endpoint, network and boundary remain | deployable where lawful/supported |
-| Ethereum ZK application | hides a specified statement/action link | public inputs, RPC, relayer and app | application-specific |
-| Cashu/Fedimint/Taler | blind-signature payer privacy | mint/federation/exchange custody and boundaries | emerging/deployment-specific |
-| Stablecoins | convenient digital settlement | transparent chain plus issuer freeze/control | not anonymous baseline |
-| Swaps/bridges/DEX | moves value across asset/chain | both graphs, contracts and providers | forensic mechanics; ordinary lawful swaps only |
-| Mixers/peel/structuring | increases graph ambiguity/work | entry/exit graph and service records | synthetic detection exercise only |
-| Nominees/mules/OTC/fronts | inserts human/business intermediaries | facilitators, banks, communications | criminal-abuse analysis only |
-| Reusable/stealth payment addresses | fresh recipient address per payment | public announcement/notification and wallet boundaries | deployable where supported |
-| Confidential sidechain/state channel | hides amount/asset or intermediate updates | peers, bridge/federation and lifecycle settlement | protocol-specific |
-| Carrier/open-banking/platform billing | hides primary card from merchant | carrier, bank/PISP or platform identifies customer | ordinary identified payment |
-| Mutual credit/net settlement | fewer external settlement records | private ledger operator has full mapping | identified participants only |
+| 现金及现金等价物 | 无远程支付网络记录 | 收款方和物理环境 | 合法工作流程 |
+| 预付卡/礼品卡/代金券 | 将兑换与主卡分离 | 卖方、发行方和兑换服务 | 合法工作流程，因司法辖区而异 |
+| 虚拟卡/令牌化卡 | 隐藏可重复使用的 PAN 或将商户彼此隔离 | 发行方/网络/钱包仍可识别付款人 | 合法工作流程 |
+| 支付应用/中介机构 | 商户可能看到别名/中介机构 | 应用会收集身份/设备/交易信息 | 对比基准 |
+| Bitcoin 使用卫生/Silent Payments | 假名和收款方不可关联性 | 公共图谱及钱包/网络边界 | 可部署 |
+| PayJoin/CoinJoin | 削弱共同所有权/关联启发式 | 参与者/协调方/网络/公共图谱 | 在支持的情况下可部署；需进行法律审查 |
+| Lightning/BOLT 12 | 链下路由并减少收款路径暴露 | 端点、中继、服务和通道图谱 | 在支持的情况下可部署 |
+| Monero/Zcash/MWEB | 协议层面的链上机密性 | 获取、端点、网络和边界信息仍然存在 | 在合法/支持的情况下可部署 |
+| Ethereum ZK 应用 | 隐藏特定陈述/操作之间的关联 | 公共输入、RPC、中继方和应用 | 视具体应用而定 |
+| Cashu/Fedimint/Taler | 盲签名付款人隐私 | 铸币方/联盟/交易所的托管及边界 | 新兴/视部署情况而定 |
+| 稳定币 | 便捷的数字结算 | 透明链加上发行方的冻结/控制权 | 不属于匿名基准 |
+| 兑换/跨链桥/DEX | 在资产/链之间转移价值 | 两边的图谱、合约和服务提供商 | 取证机制；仅限普通合法兑换 |
+| 混币器/分拆转账/拆分交易 | 增加图谱分析的模糊性/工作量 | 进出金图谱和服务记录 | 仅限合成侦测练习 |
+| 名义持有人/资金骡/场外交易/空壳公司 | 插入人类/商业中介 | 协助者、银行、通信记录 | 仅用于犯罪滥用分析 |
+| 可重复使用/隐匿式支付地址 | 每笔支付使用新的收款地址 | 公共公告/通知及钱包边界 | 在支持的情况下可部署 |
+| 保密侧链/状态通道 | 隐藏金额/资产或中间更新 | 参与方、跨链桥/联盟及生命周期结算 | 视具体协议而定 |
+| 运营商/开放银行/平台计费 | 向商户隐藏主卡 | 运营商、银行/PISP 或平台可识别客户 | 普通的实名支付 |
+| 互惠信用/净额结算 | 减少外部结算记录 | 私有账本运营方掌握完整映射 | 仅限已识别的参与者 |
 
-## Cash
+## <span class="translation-source-anchor" id="cash"></span>现金
 
-**Mechanics:** physical bearer value changes hands without an online issuer authorization or public ledger.
+**机制**：实物不记名价值在双方之间转移，无需在线发行方授权或公共账本。
 
-**Pros:** merchant need not learn bank/card identity; no remote transaction graph; broadly understandable and final.
+**优点**：商户无需获知银行/银行卡身份；没有远程交易图谱；易于理解且通常具有最终性。
 
-**Cons:** face-to-face only; theft/loss; change/receipt/serial or reporting controls; withdrawal, cameras, witnesses and location still link the payer.
+**缺点**：仅限面对面交易；存在被盗/丢失风险；找零/收据/序列号或申报管控；取款、摄像头、证人和地点仍可能关联付款人。
 
-**Procedure:** (1) confirm cash is legal/accepted and any amount/reporting rule; (2) withdraw or receive it lawfully and keep private accounting records; (3) pay an ordinary merchant without unnecessary loyalty/account identifiers; (4) request only the receipt required; (5) avoid shipping/account data if the purchase does not need it; (6) record legitimate business purpose internally.
+**流程：**(1) 确认现金合法且可被接受，并核实任何金额/申报规定；(2) 合法取款或收取现金，并妥善保留私人会计记录；(3) 在普通商户处付款，不提供不必要的会员/账户标识；(4) 仅索取所需的收据；(5) 如果购买无需配送/账户信息，则不要提供；(6) 在内部记录正当的业务目的。
 
-**Detection:** reconcile till/receipt/inventory, cameras and access logs under applicable policy; investigate unusual cash refunding or repeated just-below-control amounts without treating ordinary cash use as suspicious by itself.
+**侦测**：根据适用政策核对收银台/收据/库存、摄像头和出入记录；调查异常的现金退款或多次略低于管控金额的交易，但不要仅因正常使用现金就将其视为可疑。
 
-## Money order, postal order, cashier instrument and cash on delivery
+## <span class="translation-source-anchor" id="money-order-postal-order-cashier-instrument-and-cash-on-delivery"></span>汇票、邮政汇票、银行本票和货到付款
 
-**Mechanics:** a regulated issuer converts cash/account funds into a numbered instrument payable to a named recipient; COD defers collection to delivery.
+**机制**：受监管的发行方将现金/账户资金兑换为带编号、支付给指定收款人的票据；货到付款则将收款推迟到送货时。
 
-**Pros:** recipient may not receive the payer's primary bank/card number; usable where cash cannot travel remotely; clear receipt.
+**优点**：收款方可能不会收到付款人的主银行/银行卡号码；适用于现金无法远程携带的场景；有清晰的收据。
 
-**Cons:** issuer/retailer retains purchase/identity data as required; serial tracking; recipient/delivery address; loss/fraud and regional restrictions; not generally anonymous.
+**缺点**：发行方/零售商会按要求保留购买/身份数据；可通过序列号追踪；收款方/送货地址可关联身份；存在丢失/欺诈风险及地区限制；通常并非匿名。
 
-**Procedure:** (1) check issuer rules, limits, identification and recipient acceptance; (2) buy with truthful information and lawful funds; (3) complete payee/amount immediately; (4) preserve serial/receipt; (5) use tracked delivery appropriate to value; (6) reconcile redemption/refund.
+**流程：**(1) 核实发行方规则、限额、身份识别要求和收款方是否接受；(2) 使用合法资金并提供真实信息进行购买；(3) 立即填写收款人/金额；(4) 保存序列号/收据；(5) 根据价值选择适当的可追踪寄送方式；(6) 核对兑付/退款情况。
 
-**Detection:** issuer purchase/redemption record, instrument serial, retailer/camera, shipping and recipient account; flag alteration, duplicate serials and rapid geographically inconsistent redemption.
+**侦测**：发行方的购买/兑付记录、票据序列号、零售商/摄像头、寄送记录和收款方账户；标记票据篡改、重复序列号，以及短时间内在地理位置不一致的地点兑付。
 
-## Open-loop prepaid card
+## <span class="translation-source-anchor" id="open-loop-prepaid-card"></span>开放式预付卡
 
-**Mechanics:** a network-branded stored-value credential authorizes against a prepaid balance rather than a primary credit account.
+**机制**：带有支付网络标识的储值凭证以预付余额而非主信用账户进行授权。
 
-**Pros:** limits merchant exposure and loss; separates merchant from main PAN; usable online where accepted.
+**优点**：限制商户可见的信息和潜在损失；将商户与主 PAN 分离；在受理的线上场景中可用。
 
-**Cons:** purchase/activation/reload/registration and device records; KYC and limits vary; billing-address failures; cash-out/refund restrictions; “no name” does not mean no issuer record.
+**缺点**：购买/激活/充值/注册以及设备记录；KYC 和限额因情况而异；账单地址验证可能失败；提现/退款受限；“无姓名”不代表发行方没有记录。
 
-**Procedure:** (1) verify current issuer identity, fees, KYC, geography and online/recurring support; (2) acquire through an authorized seller with lawful funds; (3) register truthful required data; (4) use for one compartment/purpose; (5) do not structure loads or fabricate residency; (6) retain purchase/expense evidence and close/dispose per issuer terms.
+**流程：**(1) 核实发行方当前的身份要求、费用、KYC、适用地区和线上/定期支付支持情况；(2) 使用合法资金通过授权卖方获取；(3) 注册所需的真实信息；(4) 将其用于单一用途/隔离区；(5) 不得拆分充值或伪造居住地；(6) 保留购买/支出凭证，并按发行方条款停用/处置。
 
-**Detection:** join seller/activation, funding, device/IP, merchant authorization, balance checks and redemption/refund. Patterns matter more than the prepaid label.
+**侦测**：关联卖方/激活、资金来源、设备/IP、商户授权、余额查询和兑付/退款记录。模式比预付卡这个标签本身更重要。
 
-## Closed-loop gift card, voucher and transferable service credit
+## <span class="translation-source-anchor" id="closed-loop-gift-card-voucher-and-transferable-service-credit"></span>闭环礼品卡、代金券和可转让服务额度
 
-**Mechanics:** numbered value is redeemable only with one merchant/service or ecosystem. Airtime/game/store credits are variants.
+**机制**：带编号的价值只能在一个商户/服务或生态系统中兑换。话费/游戏/商店额度都是其变体。
 
-**Pros:** recipient merchant may see only code/balance; limited blast radius; easy gifting and budget separation.
+**优点**：收款商户可能只看到代码/余额；影响范围有限；便于赠送和预算隔离。
 
-**Cons:** seller and service log purchase/activation/redemption; account/device/delivery still link; scams, resale discounts and expiry/region limits; weak refund rights.
+**缺点**：卖方和服务会记录购买/激活/兑换情况；账户/设备/配送信息仍可能关联身份；存在诈骗、折价转售和有效期/地区限制；退款权利有限。
 
-**Procedure:** (1) buy only from authorized channels; (2) record code value without exposing the secret; (3) avoid attaching an identifying loyalty account if unnecessary; (4) redeem through a separate legitimate merchant account/context; (5) keep receipt until accepted; (6) never buy codes for an unsolicited “tax/support/ransom” demand.
+**流程：**(1) 仅通过授权渠道购买；(2) 记录代码的价值，但不要暴露密钥；(3) 如无必要，不要将其关联到可识别身份的会员账户；(4) 通过单独的合法商户账户/场景进行兑换；(5) 在接受前保留收据；(6) 绝不要为未经请求的“税务/支持/赎金”要求购买代码。
 
-**Detection:** code issuance/redemption time, device/account convergence, bulk/threshold-pattern purchase, one device checking many balances, and distant rapid redemption.
+**侦测**：代码发放/兑换时间、设备/账户关联、批量/阈值模式购买、一台设备查询多个余额，以及短时间内异地兑换。
 
-## Cryptocurrency-funded card or gift-code broker
+## <span class="translation-source-anchor" id="cryptocurrency-funded-card-or-gift-code-broker"></span>使用加密货币购买的银行卡或礼品代码经纪服务
 
-**Mechanics:** an intermediary accepts cryptocurrency and issues a card, voucher or merchant code. This is a cross-rail conversion: the merchant sees ordinary card/gift value, while the broker links the on-chain deposit to issuance and delivery.
+**机制**：中介机构接受加密货币，并发放银行卡、代金券或商户代码。这属于跨支付渠道兑换：商户看到普通银行卡/礼品卡价值，而经纪服务会将链上存款与发放及配送信息关联起来。
 
-**Pros:** merchant does not receive the funding wallet; useful for legitimate merchants that do not accept crypto; bounded stored value.
+**优点**：商户不会收到用于注资的钱包信息；可用于不接受加密货币的合法商户；储值金额有限。
 
-**Cons:** not anonymous from broker/issuer; KYC, sanctions, exchange and card-program rules; public deposit graph; account/device/email and code redemption reconnect both sides; scam/insolvency risk.
+**缺点**：无法对经纪服务匿名；受 KYC、制裁、交易所和银行卡项目规则约束；存款图谱公开；账户/设备/电子邮件和代码兑换会重新关联两端；存在诈骗/破产风险。
 
-**Procedure:** (1) verify the legal entity, card issuer, supported jurisdiction, KYC, fees and refund policy; (2) use only lawful documented funds; (3) test the smallest denomination; (4) verify network/merchant restrictions before purchase; (5) preserve both blockchain transaction and broker receipt for accounting; (6) never use a broker promising identity fraud, sanctions bypass or “untraceable” cash-out.
+**流程：**(1) 核实法律实体、发卡方、支持的司法辖区、KYC、费用和退款政策；(2) 仅使用合法且有文件记录的资金；(3) 先测试最小面额；(4) 购买前核实网络/商户限制；(5) 为会计目的保留区块链交易和经纪服务收据；(6) 绝不要使用承诺身份欺诈、绕过制裁或“无法追踪”提现的经纪服务。
 
-**Detection:** correlate broker deposit addresses, unique amount/time, account/device and issued-card authorization or gift-code redemption; issuer and broker records bridge the public chain to the merchant.
+**侦测**：关联经纪服务的存款地址、独特金额/时间、账户/设备，以及所发银行卡的授权记录或礼品代码的兑换记录；发行方和经纪服务的记录可将公共链与商户关联起来。
 
-## Virtual or merchant-locked card
+## <span class="translation-source-anchor" id="virtual-or-merchant-locked-card"></span>虚拟卡或商户锁定卡
 
-**Mechanics:** the issuer maps a generated PAN/token to the real account, often restricting merchant, amount or expiration.
+**机制**：发行方将生成的 PAN 映射到真实账户，通常会限制商户、金额或有效期。
 
-**Pros:** prevents reusable PAN disclosure; merchant compartmentation; spend limits and easy revocation; mature fraud control.
+**优点**：防止披露可重复使用的 PAN；实现商户隔离；可设置消费限额并轻松撤销；欺诈控制成熟。
 
-**Cons:** issuer still knows payer, funding, merchant, device/IP and time; merchant sees account/delivery; some refunds/recurring charges fail; not anonymous.
+**缺点**：发行方仍知道付款人、资金来源、商户、设备/IP 和时间；商户会看到账户/配送信息；部分退款/定期扣款可能失败；并非匿名。
 
-**Procedure:** (1) use the regulated issuer's official feature; (2) create a card for one merchant/engagement; (3) set the smallest useful limit and expiry; (4) use accurate billing where required; (5) verify statement descriptor/refund behavior; (6) freeze/delete after final settlement while retaining audit evidence.
+**流程：**(1) 使用受监管发行方的官方功能；(2) 为单一商户/交易创建一张卡；(3) 设置满足需求的最低限额和有效期；(4) 按要求使用准确的账单信息；(5) 核实账单描述符/退款行为；(6) 最终结算后冻结/删除该卡，同时保留审计证据。
 
-**Detection:** issuer token-to-account mapping, merchant authorization, device and delivery. Defenders use merchant-specific reuse, velocity and account takeover signals.
+**侦测**：发行方将令牌映射到账户，并保留商户授权、设备和配送信息。防御方使用商户专属的重复使用、频率和账户接管信号。
 
-## Mobile-wallet network token
+## <span class="translation-source-anchor" id="mobile-wallet-network-token"></span>移动钱包网络令牌
 
-**Mechanics:** EMV payment tokenization substitutes a constrained credential for the PAN, often bound to a device, merchant or payment scenario.<sup>[[1]](#references)</sup>
+**机制**：EMV 支付令牌化使用受限凭证替代 PAN，通常绑定到设备、商户或支付场景。<sup>[[1]](#references)</sup>
 
-**Pros:** merchant does not receive the reusable PAN; device cryptography/dynamic data reduce cloning; revocable without replacing card.
+**优点**：商户不会收到可重复使用的 PAN；设备加密技术/动态数据可减少克隆风险；无需更换银行卡即可撤销令牌。
 
-**Cons:** issuer, token service, wallet platform and network retain mappings/transactions; device/platform account and location may identify payer.
+**缺点**：发行方、令牌服务、钱包平台和网络会保留映射/交易记录；设备/平台账户和位置可能识别付款人。
 
-**Procedure:** (1) enroll a legitimate card in the official wallet; (2) protect platform account/device with strong authentication; (3) verify device token/last digits at purchase; (4) disable unnecessary location/analytics where supported; (5) remove lost devices/token immediately; (6) review issuer and wallet records.
+**流程：**(1) 在官方钱包中登记合法银行卡；(2) 使用强身份验证保护平台账户/设备；(3) 购买时核实设备令牌/末几位数字；(4) 在支持的情况下关闭不必要的位置/分析功能；(5) 立即移除丢失设备上的令牌；(6) 查看发行方和钱包记录。
 
-**Detection:** token requestor/device cryptogram and issuer mapping, wallet/account telemetry, merchant terminal and physical evidence.
+**侦测**：令牌请求方/设备加密报文和发行方映射、钱包/账户遥测、商户终端及实物证据。
 
-## Payment app, marketplace wallet and centralized intermediary
+## <span class="translation-source-anchor" id="payment-app-marketplace-wallet-and-centralized-intermediary"></span>支付应用、市场钱包和集中式中介
 
-**Mechanics:** the service maintains accounts and transfers internally or over bank/card rails; the merchant may see an alias while the service sees both parties.
+**机制**：服务维护账户，并在内部或通过银行/银行卡渠道转账；商户可能看到别名，而服务会看到双方信息。
 
-**Pros:** convenience, dispute/refund mechanisms, recipient does not necessarily see bank/card details.
+**优点**：便捷，提供争议/退款机制，收款方不一定能看到银行/银行卡详情。
 
-**Cons:** centralized identity/social/transaction/device graph; freezes and legal process; counterparties can expose profile; data use may exceed payment necessity.<sup>[[2]](#references)</sup>
+**缺点**：集中式身份/社交/交易/设备图谱；冻结及法律程序；交易对手可能暴露个人资料；数据使用范围可能超出支付所需。<sup>[[2]](#references)</sup>
 
-**Procedure:** (1) read identity, privacy, retention and buyer-protection terms; (2) minimize optional profile/contact synchronization; (3) use a separate truthful account only when terms allow; (4) enable MFA/alerts; (5) verify recipient and privacy of memo/profile; (6) export records and close unused links.
+**流程：**(1) 阅读身份、隐私、保留和买家保护条款；(2) 尽量减少可选的个人资料/联系人同步；(3) 仅在条款允许时使用单独的真实账户；(4) 启用 MFA/提醒；(5) 核实收款方以及备注/个人资料的隐私性；(6) 导出记录并关闭未使用的关联。
 
-**Detection:** provider account, device/IP, contact graph, funding/withdrawal, memo and merchant records. An alias is pseudonymity from a counterparty, not anonymity from the platform.
+**侦测**：服务提供商的账户、设备/IP、联系人图谱、资金注入/提现、备注和商户记录。相对于交易对手而言，别名提供的是假名性，而非相对于平台的匿名性。
 
-## Bank transfer, ACH, wire and instant-account payment
+## <span class="translation-source-anchor" id="bank-transfer-ach-wire-and-instant-account-payment"></span>银行转账、ACH、电汇和即时账户支付
 
-**Mechanics:** regulated institutions move value between identified accounts and exchange required payment data.
+**机制**：受监管机构在已识别账户之间转移价值，并交换要求的支付数据。
 
-**Pros:** fast, accountable, reversible in limited cases, strong records; virtual account numbers may reduce merchant disclosure.
+**优点**：快速、可追责，在有限情况下可撤销，记录完善；虚拟账号可能减少向商户披露的信息。
 
-**Cons:** banks/processors know both sides; statements and references; not anonymous; cross-border and Travel Rule/AML data.
+**缺点**：银行/处理方知道双方信息；有对账单和附言；并非匿名；跨境交易及旅行规则/反洗钱数据。
 
-**Procedure:** use only when accountability is acceptable: verify beneficiary independently, minimize optional memo data, use a bank-provided virtual account/reference where available, enable alerts, retain invoice and reconcile.
+**流程**：仅在可以接受问责的情况下使用：独立核实受益人，尽量减少可选的附言数据，在可用时使用银行提供的虚拟账号/参考编号，启用提醒，保留发票并进行核对。
 
-**Detection:** deterministic bank/payment records, beneficiary/account ownership, device/session and fraud controls. This is a baseline, not an anonymity technique.
+**侦测**：确定性的银行/支付记录、受益人/账户所有权、设备/会话和欺诈控制。这是基准方式，不是匿名技术。
 
-## Account and merchant compartmentation
+## <span class="translation-source-anchor" id="account-and-merchant-compartmentation"></span>账户和商户隔离
 
-**Mechanics:** separate lawful identities/accounts, email aliases, cards and delivery contexts prevent unrelated merchants from trivially joining activity while an issuer/controller keeps the mapping.
+**机制**：将合法身份/账户、电子邮件别名、银行卡和配送场景分开，可避免无关商户轻易关联活动，同时由发行方/控制方保留映射关系。
 
-**Pros:** reduces breach and cross-merchant linkage; easy to audit; compatible with regulated payments.
+**优点**：减少数据泄露和跨商户关联；易于审计；兼容受监管支付。
 
-**Cons:** provider still maps compartments; recovery phone/device/IP and shipping can reconnect them; policy may forbid multiple accounts.
+**缺点**：服务提供商仍能映射各个隔离区；恢复用电话号码/设备/IP 和配送信息可能重新关联这些隔离区；政策可能禁止使用多个账户。
 
-**Procedure:** (1) define one purpose; (2) create only terms-compliant aliases/subaccounts; (3) use a merchant-specific token/card; (4) disable cross-account contact/ad personalization; (5) keep an encrypted controller ledger; (6) retire identifiers after refunds/retention needs end.
+**流程：**(1) 定义单一用途；(2) 仅创建符合条款的别名/子账户；(3) 使用商户专属令牌/银行卡；(4) 关闭跨账户联系人同步/广告个性化；(5) 保存加密的控制方台账；(6) 在退款/保留需求结束后停用标识符。
 
-**Detection:** providers join recovery, device, funding and IP; merchants join delivery, browser and account behavior. Defenders should distinguish legitimate compartmentation from synthetic identity fraud.
+**侦测**：服务提供商通过恢复信息、设备、资金来源和 IP 进行关联；商户通过配送、浏览器和账户行为进行关联。防御方应区分合法隔离与合成身份欺诈。
 
-## Controlled red-team procurement
+## <span class="translation-source-anchor" id="controlled-red-team-procurement"></span>受控红队采购
 
-**Mechanics:** the SOC is blind to a purchase while an exercise controller retains legal entity, operator and infrastructure mapping.
+**机制**：SOC 不知道某项购买活动，而演练控制方保留法律实体、操作人员和基础设施的映射信息。
 
-**Pros:** realistic detection exercise; no personal exposure; immediate deconfliction and audit.
+**优点**：真实的侦测练习；避免个人暴露；可立即进行冲突消解和审计。
 
-**Cons:** not anonymous to organization/provider; governance overhead; leaks if the controller ledger is mishandled.
+**缺点**：对组织/服务提供商而言并非匿名；治理开销；控制方台账处理不当可能导致泄露。
 
-**Procedure:** (1) allocate an engagement-specific organization card/wallet/budget; (2) separate purchaser/operator roles; (3) record asset, amount, service, purpose and kill date; (4) store attribution mapping with limited controller access; (5) never use false identity/mule/stolen funds; (6) reveal/reconcile indicators and refunds at closeout.
+**流程：**(1) 分配专用于某次演练的组织银行卡/钱包/预算；(2) 分离采购人员和操作人员的角色；(3) 记录资产、金额、服务、目的和终止日期；(4) 限制控制方对归属映射信息的访问；(5) 绝不使用虚假身份/资金骡/赃款；(6) 在结束时披露/核对指标和退款。
 
-**Detection:** controller maps provider invoice and asset; SOC tests independent discovery through domain, certificate, hosting and traffic rather than cardholder data.
+**侦测**：控制方将服务提供商发票与资产关联；SOC 通过域名、证书、托管和流量进行独立发现测试，而非依赖持卡人数据。
 
-## Bitcoin address hygiene and coin control
+## <span class="translation-source-anchor" id="bitcoin-address-hygiene-and-coin-control"></span>Bitcoin 地址使用卫生和币控
 
-**Mechanics:** fresh receive addresses, local labeling and selective UTXO spending reduce address reuse and accidental compartment merging on a public ledger.
+**机制**：使用新的收款地址、本地标签和选择性 UTXO 支出，可减少公共账本上的地址重复使用和意外的隔离区合并。
 
-**Pros:** broadly supported; self-custodial; avoids the simplest public linkage.
+**优点**：支持广泛；可自我托管；避免最简单的公共关联。
 
-**Cons:** all transactions/amounts remain public; common-input/change/timing and later consolidation link activity; acquisition/RPC/network records remain.
+**缺点**：所有交易/金额仍然公开；共同输入/找零/时间以及之后的归集可能关联活动；获取/RPC/网络记录仍然存在。
 
-**Procedure:** (1) install/verify a maintained wallet; (2) back up and test seed recovery; (3) use a new address per invoice; (4) label source/purpose locally; (5) use coin control to avoid merging contexts; (6) prefer a local node or privacy-aware connection; (7) preview change/fees and retain lawful accounting.<sup>[[3]](#references)</sup>
+**流程：**(1) 安装/验证维护良好的钱包；(2) 备份并测试种子恢复；(3) 每张发票使用新地址；(4) 在本地标记来源/用途；(5) 使用币控以避免合并不同场景；(6) 优先使用本地节点或注重隐私的连接；(7) 检查找零/费用，并保留合法会计记录。<sup>[[3]](#references)</sup>
 
-**Detection:** address graph, common-input/change heuristics with uncertainty, exact amount/time, consolidation, service deposits, node/RPC broadcast timing and off-chain records.
+**侦测**：地址图谱、带有不确定性的共同输入/找零启发式、精确金额/时间、归集、服务存款、节点/RPC 广播时间及链下记录。
 
 ## Bitcoin Silent Payments
 
-**Mechanics:** BIP 352 lets a receiver publish a static code while senders derive unique Taproot outputs via ECDH; outside observers cannot directly link outputs to the code.<sup>[[4]](#references)</sup>
+**机制**：BIP 352 允许收款方发布静态代码，而付款方通过 ECDH 派生唯一的 Taproot 输出；外部观察者无法直接将输出与该代码关联。<sup>[[4]](#references)</sup>
 
-**Pros:** reusable public identifier without address reuse; no interactive address request or notification output; blends into Taproot outputs.
+**优点**：无需重复使用地址即可使用可重复使用的公共标识符；无需交互式请求地址或通知输出；可融入 Taproot 输出。
 
-**Cons:** receiver scanning cost; wallet support varies; amount/sender graph and spending remain public; index server can observe scans.
+**缺点**：收款方需要承担扫描开销；钱包支持情况各异；金额/付款方图谱和支出仍然公开；索引服务器可观察扫描活动。
 
-**Procedure:** (1) select a current BIP 352 wallet; (2) back up/test descriptor and scanning recovery; (3) generate labeled code where supported; (4) authenticate the published code; (5) sender reviews inputs and sends a small test; (6) receiver scans preferably through own node; (7) keep received UTXOs separated.
+**流程：**(1) 选择当前支持 BIP 352 的钱包；(2) 备份/测试描述符和扫描恢复；(3) 在支持的情况下生成带标签的代码；(4) 验证已发布代码的真实性；(5) 付款方检查输入并发送一笔小额测试；(6) 收款方尽可能通过自己的节点扫描；(7) 将收到的 UTXO 分开保管。
 
-**Detection:** not reliably identifiable from output alone by design; analysts use sender inputs, amount/time, later spending, wallet/network/index and counterparty records.
+**侦测**：按设计，仅凭输出无法可靠识别；分析人员会利用付款方输入、金额/时间、后续支出、钱包/网络/索引信息和交易对手记录。
 
 ## PayJoin
 
-**Mechanics:** payer and payee contribute inputs to one payment transaction, breaking the assumption that all inputs share one owner.<sup>[[5]](#references)</sup>
+**机制**：付款方和收款方共同为一笔支付交易提供输入，打破所有输入均归同一所有者所有这一假设。<sup>[[5]](#references)</sup>
 
-**Pros:** ordinary payment with improved privacy; benefits the wider graph by weakening a common heuristic; no equal-output crowd required.
+**优点**：通过普通支付改善隐私；通过削弱一种常见启发式来惠及更广泛的图谱；无需多个等额输出。
 
-**Cons:** interactive/support requirement; receiver endpoint availability; amount and final transaction public; implementation and fallback metadata.
+**缺点**：需要交互/双方支持；收款方端点必须可用；金额和最终交易公开；存在实现和回退元数据。
 
-**Procedure:** (1) confirm both maintained wallets support the same PayJoin version; (2) authenticate invoice/endpoint; (3) start from the wallet's PayJoin-enabled payment URI; (4) inspect final amount/fee and sign only expected inputs; (5) avoid manual transaction surgery; (6) verify broadcast and receipt; (7) record fallback if negotiation fails.
+**流程：**(1) 确认双方使用的维护良好的钱包支持同一 PayJoin 版本；(2) 验证发票/端点；(3) 从钱包中启用 PayJoin 的支付 URI 开始；(4) 检查最终金额/费用，并仅对预期输入签名；(5) 避免手动修改交易；(6) 验证广播和收款；(7) 如果协商失败，记录回退情况。
 
-**Detection:** blockchain analysts must not force common-input clustering; endpoint/provider may log negotiation; use wallet/network and later-spend evidence rather than transaction shape alone.
+**侦测**：区块链分析人员不得强行按共同输入进行聚类；端点/服务提供商可能会记录协商过程；应使用钱包/网络和后续支出证据，而不是仅凭交易形态作判断。
 
 ## CoinJoin
 
-**Mechanics:** multiple participants collaboratively create a transaction with many inputs/outputs, commonly equal denominations, increasing ambiguity about input-output correspondence.
+**机制**：多个参与者协作创建包含多个输入/输出的交易，通常具有相同面额，从而增加输入与输出之间对应关系的不确定性。
 
-**Pros:** larger on-chain ambiguity set; self-custodial designs exist; measurable round structure.
+**优点**：链上不确定性集合更大；存在自我托管设计；轮次结构可衡量。
 
-**Cons:** coordinator/peer/network metadata; fees/liquidity; identifiable transaction shape; toxic change and later consolidation destroy gains; legal/provider availability varies.
+**缺点**：协调方/对等方/网络元数据；费用/流动性；交易形态可被识别；有害找零和后续归集会抵消隐私收益；法律/服务提供商的支持情况各异。
 
-**Procedure:** (1) verify current wallet/coordinator availability and legality; (2) install official wallet and back up; (3) use only lawful UTXOs; (4) understand denomination, fee and coordinator model; (5) keep change and mixed outputs labeled/separate; (6) never consolidate them together; (7) route network traffic as officially supported and preserve accounting.
+**流程：** (1) 核实当前钱包/协调方的可用性及合法性；(2) 安装官方钱包并备份；(3) 仅使用合法的 UTXO；(4) 了解面额、费用和协调方模型；(5) 为找零和混合后的输出添加标签并分开管理；(6) 绝不将它们合并在一起；(7) 按官方支持的方式路由网络流量，并保留账目记录。
 
-**Detection:** identify collaborative structure without assuming crime; calculate possible mappings/anonymity set, then watch change/consolidation, service boundaries and network/coordinator records.
+**检测：** 在不预设存在犯罪的情况下识别协作结构；计算可能的映射关系/匿名集，随后监测找零/合并、服务边界以及网络/协调方记录。
 
 ## Lightning Network
 
-**Mechanics:** HTLC payments traverse onion-routed channels; most payment details are not published on chain, while funding/closing and public channel information are.
+**机制：** HTLC 支付通过洋葱路由通道传输；大多数支付细节不会公布在链上，但资金注入/关闭以及公开的通道信息会公开。
 
-**Pros:** fast, low fee; intermediaries normally see adjacent hops; routine payment details stay off chain.
+**优点：** 快速、费用低；中间节点通常只能看到相邻跳；常规支付细节保留在链下。
 
-**Cons:** sender/receiver and first/last hop know more; probing, timing, channel graph, liquidity/wallet/LSP records; custodial wallets identify users.
+**缺点：** 发送方/接收方和第一/最后一跳了解更多；探测、时间信息、通道图、流动性/钱包/LSP 记录；托管钱包会识别用户。
 
-**Procedure:** (1) choose self-custodial versus custodial knowingly; (2) verify wallet/seed/channel recovery; (3) use an invoice for the exact payment; (4) prefer private channels/LSP features only after reading tradeoffs; (5) protect node IP with supported Tor where needed; (6) avoid reusing identifying invoices; (7) keep channel and payment accounting.<sup>[[6]](#references)</sup>
+**流程：** (1) 明确选择自托管还是托管；(2) 验证钱包/种子的恢复能力；(3) 使用与确切支付金额对应的发票；(4) 只有在了解权衡后才优先使用私有通道/LSP 功能；(5) 必要时使用受支持的 Tor 保护节点 IP；(6) 避免重复使用可识别身份的发票；(7) 保留通道和支付账目。<sup>[[6]](#references)</sup>
 
-**Detection:** node/LSP/custodian logs, channel graph/probes, payment failure/timing and on-chain funding/closure; no public transaction does not mean no records.
+**检测：** 节点/LSP/托管方日志、通道图/探测、支付失败/时间信息以及链上资金注入/关闭记录；没有公开交易并不意味着没有记录。
 
 ## BOLT 12 offers and route blinding
 
-**Mechanics:** a reusable offer produces fresh invoices and may advertise blinded paths so the payer need not learn the receiver's clear node/path.
+**机制：** 可重复使用的 offer 会生成新的发票，并且可能公布盲化路径，使付款方无需了解接收方的明文节点/路径。
 
-**Pros:** receiver privacy; reusable donation/payment endpoint without static invoice; integrates with Lightning onion routing.
+**优点：** 接收方隐私；可重复使用的捐赠/支付端点，无需静态发票；与 Lightning 洋葱路由集成。
 
-**Cons:** wallet support varies; endpoints, selected hops and funding remain; public contact or network endpoint can reidentify receiver.
+**缺点：** 钱包支持情况各不相同；端点、选定的跳和资金注入仍然可见；公开联系方式或网络端点可能重新识别接收方。
 
-**Procedure:** (1) confirm matching BOLT 12 support; (2) authenticate offer; (3) request a fresh invoice; (4) review amount/issuer/recurrence; (5) pay through the wallet; (6) verify receipt/refund behavior; (7) minimize node alias/contact and preserve accounting.<sup>[[7]](#references)</sup>
+**流程：** (1) 确认双方都支持 BOLT 12；(2) 验证 offer；(3) 请求一张新发票；(4) 检查金额/发行方/定期付款信息；(5) 通过钱包付款；(6) 验证收款/退款行为；(7) 尽量减少节点别名/联系方式，并保留账目记录。<sup>[[7]](#references)</sup>
 
-**Detection:** wallet/LSP and first/last-hop telemetry, offer distribution account, timing/value and funding graph; route blinding intentionally limits payer visibility.
+**检测：** 钱包/LSP 和第一/最后一跳的遥测数据、offer 分发账户、时间/金额以及资金图；路由盲化有意限制付款方可见的信息。
 
 ## Monero
 
-**Mechanics:** one-time stealth addresses hide recipient linkage, RingCT hides amounts and ring signatures provide sender ambiguity.
+**机制：** 一次性隐身地址隐藏接收方关联，RingCT 隐藏金额，环签名提供发送方模糊性。
 
-**Pros:** privacy is default on chain; sender/receiver/amount confidentiality; mature dedicated wallet/node ecosystem.
+**优点：** 链上默认具备隐私保护；发送方/接收方/金额具有保密性；成熟的专用钱包/节点生态系统。
 
-**Cons:** acquisition/off-ramp and endpoint/network/counterparty records; remote node sees queries/IP; exchange support/legal treatment varies; small operational mistakes still link contexts.
+**缺点：** 获取/兑换渠道以及端点/网络/交易对手记录；远程节点可看到查询/IP；交易所支持和法律待遇各不相同；微小的操作失误仍可能关联不同情境。
 
-**Procedure:** (1) acquire lawfully and retain basis/source; (2) install/verify official maintained wallet; (3) back up/test seed; (4) use a local node or documented Tor/I2P remote-node path; (5) use new subaddress per payer/invoice; (6) label contexts locally; (7) disclose transaction proof/view access only deliberately.<sup>[[8]](#references)</sup>
+**流程：** (1) 合法获取并保留依据/来源记录；(2) 安装并验证官方维护的钱包；(3) 备份/测试种子；(4) 使用本地节点，或使用有文档记录的 Tor/I2P 远程节点路径；(5) 为每个付款方/发票使用新的子地址；(6) 在本地标记不同情境；(7) 仅在有意为之时披露交易证明/查看权限。<sup>[[8]](#references)</sup>
 
-**Detection:** focus on exchange/merchant/device/network and seized-wallet evidence; protocol use alone is not suspicious and the public chain deliberately exposes less.
+**检测：** 重点关注交易所/商户/设备/网络和被查扣的钱包证据；仅使用该协议本身并不可疑，而且公共链会有意公开较少信息。
 
 ## Zcash fully shielded Orchard
 
-**Mechanics:** zero-knowledge proofs validate shielded transfers while sender, receiver and amount are encrypted; transparent pools and pool transitions remain public.
+**机制：** 零知识证明可验证屏蔽转账，同时对发送方、接收方和金额加密；透明池和池之间的转移仍然公开。
 
-**Pros:** strong shielded on-chain confidentiality; viewing keys can support scoped audit; protocol-enforced validity.
+**优点：** 屏蔽状态下具有强大的链上保密性；查看密钥可支持范围受限的审计；协议强制保证有效性。
 
-**Cons:** wallet/exchange support and actual pool choice vary; transparent boundary timing/value correlation; network/RPC and endpoint remain.
+**缺点：** 钱包/交易所支持情况以及实际选择的池各不相同；透明边界上的时间/金额关联；网络/RPC 和端点仍然可见。
 
-**Procedure:** (1) select a maintained Orchard shielded-by-default wallet; (2) verify/back up; (3) obtain ZEC lawfully; (4) receive to supported Unified Address and confirm pool; (5) prefer shielded-to-shielded; (6) use supported network privacy; (7) test viewing-key disclosure on a small wallet before audit.<sup>[[9]](#references)</sup>
+**流程：** (1) 选择一款维护中的、默认使用 Orchard 屏蔽功能的钱包；(2) 验证/备份；(3) 合法获取 ZEC；(4) 接收至受支持的 Unified Address 并确认资金池；(5) 优先采用屏蔽到屏蔽的转账；(6) 使用受支持的网络隐私功能；(7) 在审计前用小额钱包测试查看密钥披露。<sup>[[9]](#references)</sup>
 
-**Detection:** transparent boundary and service records, wallet/network metadata and viewing keys where lawfully provided; do not assume all Unified Address payments were shielded.
+**检测：** 透明边界和服务记录、钱包/网络元数据，以及依法提供的查看密钥；不要假设所有 Unified Address 支付都经过了屏蔽。
 
 ## Mimblewimble and Litecoin MWEB
 
-**Mechanics:** confidential transactions hide amounts and Mimblewimble-style aggregation removes conventional address-rich history; Litecoin implements an optional extension block alongside its transparent chain.
+**机制：** 保密交易隐藏金额，Mimblewimble 风格的聚合会移除传统的、包含大量地址信息的历史记录；Litecoin 在其透明链旁实现了一个可选扩展区块。
 
-**Pros:** confidential amounts and improved fungibility in the private domain; efficient pruning/aggregation.
+**优点：** 在隐私域中隐藏保密金额并改善可互换性；支持高效裁剪/聚合。
 
-**Cons:** opt-in boundary peg-in/out is public and correlatable; wallet/exchange support; interactive/address model differences; network and acquisition records.
+**缺点：** 选择加入的跨链锚定转入/转出是公开且可关联的；钱包/交易所支持情况；交互方式/地址模型差异；网络和获取记录。
 
-**Procedure:** (1) choose a maintained wallet with explicit MWEB support; (2) verify/back up and test small amount; (3) acquire lawfully; (4) peg into MWEB and verify balance domain; (5) transact only with a compatible receiver; (6) avoid immediate distinctive peg-out; (7) retain private audit records.<sup>[[10]](#references)</sup>
+**流程：** (1) 选择明确支持 MWEB 的维护中钱包；(2) 验证/备份并测试小额；(3) 合法获取；(4) 跨链锚定转入 MWEB 并验证余额所在域；(5) 仅与兼容的接收方交易；(6) 避免立即进行特征明显的跨链锚定转出；(7) 保留私下审计记录。<sup>[[10]](#references)</sup>
 
-**Detection:** public peg-in/out timing/value, exchange/wallet/node data and later transparent spends; internal confidential transfer details are intentionally reduced.
+**检测：** 公开的跨链锚定转入/转出时间/金额、交易所/钱包/节点数据以及之后的透明链上支出；内部保密转账细节有意减少。
 
 ## Ethereum zero-knowledge privacy applications
 
-**Mechanics:** a circuit proves a statement—membership, valid note ownership or authorization—without revealing the secret; a verifier contract checks it. Deposits, withdrawals, public inputs, events and gas can still expose links.
+**机制：** 电路在不泄露秘密的情况下证明某个命题——成员资格、有效的票据所有权或授权；验证器合约会检查证明。存款、取款、公开输入、事件和 gas 仍可能暴露关联关系。
 
-**Pros:** programmable selective disclosure; anonymous-set applications; verifiable rules without revealing all data.
+**优点：** 可编程的选择性披露；匿名集应用；无需披露所有数据即可验证规则。
 
-**Cons:** contract/circuit bugs; small anonymity set; public boundaries; RPC/IP/session/analytics/gas funding; application and sanctions/legal risk.
+**缺点：** 合约/电路漏洞；匿名集较小；公开边界；RPC/IP/会话/分析数据/gas 资金来源；应用和制裁/法律风险。
 
-**Procedure:** (1) define exactly what the proof hides; (2) use an audited maintained application where lawful; (3) inspect public inputs/events and deposit/withdraw rules; (4) separate action wallet and gas sponsorship as the protocol intends; (5) use a privacy-aware RPC/network path; (6) test with small value; (7) preserve compliance records.<sup>[[11]](#references)</sup>
+**流程：** (1) 明确界定证明隐藏的内容；(2) 在合法情况下使用经过审计且维护中的应用；(3) 检查公开输入/事件以及存款/取款规则；(4) 按照协议预期分离操作钱包和 gas 赞助；(5) 使用注重隐私的 RPC/网络路径；(6) 用小额进行测试；(7) 保留合规记录。<sup>[[11]](#references)</sup>
 
-**Detection:** contract events, deposit/withdraw timing/value, relayer/paymaster, RPC/session, frontend storage/analytics and eventual exchange/merchant boundary. Do not claim the ZK proof hides fields declared public.
+**检测：** 合约事件、存款/取款时间/金额、中继器/paymaster、RPC/会话、前端存储/分析数据，以及最终的交易所/商户边界。不要声称 ZK 证明隐藏了被声明为公开的字段。
 
 ## Stablecoins
 
-**Mechanics:** tokens transfer on a public chain; centralized issuers may freeze/blacklist or redeem against identified accounts.
+**机制：** 代币在公共链上转移；中心化发行方可能会冻结/列入黑名单，或向经过身份识别的账户赎回。
 
-**Pros:** price stability, liquidity and merchant support; fast settlement; easy accounting.
+**优点：** 价格稳定、流动性强且商户支持广泛；结算快速；便于记账。
 
-**Cons:** transparent address/amount/contract graph; gas funding; issuer and exchange identity/control; sanctions screening; generally poor anonymity.
+**缺点：** 透明的地址/金额/合约图；gas 资金来源；发行方和交易所的身份识别/控制；制裁筛查；通常匿名性较差。
 
-**Procedure:** treat as identified payment: use a fresh business address only for compartmentation, verify token contract/network, test small amount, protect wallet, use trusted RPC/local node, retain basis/source and screen required parties.
+**流程：** 将其视为可识别身份的支付：仅为隔离管理而使用新的业务地址，验证代币合约/网络，先用小额测试，保护钱包，使用可信 RPC/本地节点，保留依据/来源记录，并筛查所需的交易方。
 
-**Detection:** complete token event graph, issuer freeze list/actions, exchange/RPC/device and gas-funding relationships.
+**检测：** 完整的代币事件图、发行方冻结名单/操作、交易所/RPC/设备以及 gas 资金来源关系。
 
 ## Cashu Chaumian e-cash
 
-**Mechanics:** a mint blindly signs client-generated bearer secrets backed by the mint's Bitcoin/Lightning reserves; it can prevent double-spend without directly linking issuance to later redemption.
+**机制：** mint 对客户端生成的承载秘密进行盲签名，并以 mint 的 Bitcoin/Lightning 储备为支撑；它可以防止双重支付，而无需直接将发行与之后的赎回关联起来。
 
-**Pros:** accountless bearer tokens; instant peer transfer; mint cannot directly link blinded withdrawal to spend; tokens can move as data/QR.
+**优点：** 无账户的持有者代币；即时点对点转账；mint 无法直接关联盲化提现与支出；代币可作为数据/QR 码传递。
 
-**Cons:** mint custody/solvency/censorship; bearer data loss/theft; denomination/timing and Lightning boundaries; network metadata; early software ecosystem.<sup>[[12]](#references)</sup>
+**缺点：** mint 托管/偿付能力/审查风险；持有者数据丢失/被盗；面额/时间信息和 Lightning 边界；网络元数据；软件生态系统尚处早期。<sup>[[12]](#references)</sup>
 
-**Procedure:** (1) use an official test mint or tiny disposable value first; (2) install a maintained wallet and test backup/restore limitations; (3) authenticate mint and review custody/fees; (4) mint a small amount; (5) send token over an authenticated private channel/QR; (6) receiver swaps token before treating it final; (7) redeem and reconcile. Never store meaningful value in an untrusted mint.
+**流程：** (1) 首先使用官方测试 mint，或极小的可牺牲金额；(2) 安装维护中的钱包，并测试备份/恢复限制；(3) 验证 mint 并了解托管/费用情况；(4) 铸造小额；(5) 通过经过身份验证的私密频道/QR 码发送代币；(6) 接收方在将代币视为最终到账前先进行兑换；(7) 赎回并核对。切勿在不可信的 mint 中存放有意义的金额。
 
-**Detection:** mint sees network, issue/redeem/Lightning boundaries and spent-token set but blinding removes direct token linkage; endpoints/messages and distinctive amount/timing can restore links.
+**检测：** mint 可看到网络、发行/赎回/Lightning 边界以及已花费代币集合，但盲化会移除直接的代币关联；端点/消息以及特征明显的金额/时间信息可能重新建立关联。
 
 ## Fedimint federated e-cash
 
-**Mechanics:** a threshold of guardians holds reserves and blind-signs e-cash; internal bearer transfers are private from guardians, while Lightning gateways bridge external payments.
+**机制：** 达到门限数量的守护者持有储备并对电子现金进行盲签名；守护者无法获知内部持有者转账的详情，而 Lightning 网关则连接外部支付。
 
-**Pros:** distributes custody; private internal transfer; community governance; no single guardian controls reserve below threshold.
+**优点：** 分散托管；内部转账私密；社区治理；门限内没有单个守护者能控制储备。
 
-**Cons:** guardian quorum/custody/software risk; gateway observes invoices/timing; deposit/withdraw boundaries; client-state recovery complexity.
+**缺点：** 守护者法定人数/托管/软件风险；网关可观察发票/时间信息；存款/取款边界；客户端状态恢复复杂。
 
-**Procedure:** (1) verify federation invite/guardians/quorum/jurisdiction; (2) install maintained client and test recovery; (3) deposit a small lawful amount; (4) use fresh internal payment requests; (5) treat gateway as observer for Lightning; (6) test redemption; (7) retain source/tax records outside public payment data.<sup>[[13]](#references)</sup>
+**流程：** (1) 验证联合体邀请/守护者/法定人数/司法管辖区；(2) 安装维护中的客户端并测试恢复；(3) 存入小额合法资金；(4) 使用新的内部支付请求；(5) 对于 Lightning，将网关视为观察者；(6) 测试赎回；(7) 在公共支付数据之外保留来源/税务记录。<sup>[[13]](#references)</sup>
 
-**Detection:** federation sees aggregate issuance/redemption, gateways see external invoices, Bitcoin/Lightning show boundaries, and endpoint/communication evidence can link internal transfers.
+**检测：** 联合体可看到汇总的发行/赎回数据，网关可看到外部发票，Bitcoin/Lightning 会显示边界，而端点/通信证据可能关联内部转账。
 
 ## GNU Taler
 
-**Mechanics:** bank-integrated blind-signature e-cash aims to keep the payer anonymous to merchants while merchants and income remain accountable.
+**机制：** 与银行集成的盲签名电子现金旨在让付款方对商户匿名，同时确保商户和收入可追责。
 
-**Pros:** payer privacy by design; ordinary currency; merchant accountability/refunds; no speculative token required.
+**优点：** 设计上保护付款方隐私；使用普通货币；商户可追责并支持退款；无需投机性代币。
 
-**Cons:** limited deployments; exchange/bank sees funding; merchant sees order/delivery; wallet bearer/recovery risk; regulated operators.
+**缺点：** 部署范围有限；交易所/银行可看到资金来源；商户可看到订单/交付信息；钱包持有者数据存在恢复风险；运营方受到监管。
 
-**Procedure:** (1) locate a current exchange/merchant for the jurisdiction/currency; (2) read KYC/fees/privacy; (3) install official wallet; (4) withdraw lawfully from supported bank/exchange; (5) review merchant contract; (6) pay and preserve receipt/refund data; (7) avoid unnecessary merchant session identifiers.<sup>[[14]](#references)</sup>
+**流程：** (1) 查找当前支持该司法管辖区/货币的交易所/商户；(2) 阅读 KYC/费用/隐私条款；(3) 安装官方钱包；(4) 从受支持的银行/交易所合法提现；(5) 检查商户合同；(6) 付款并保留收据/退款数据；(7) 避免不必要的商户会话标识符。<sup>[[14]](#references)</sup>
 
-**Detection:** bank/exchange withdrawal and merchant deposit are accountable boundaries; merchant order/device/delivery and timing may correlate even when coins are blinded.
+**检测：** 银行/交易所提现和商户存款是可追责的边界；即使硬币经过盲化，商户订单/设备/交付信息和时间信息仍可能形成关联。
 
 ## Cross-chain bridge, atomic swap and decentralized exchange
 
-**Mechanics:** a contract/service locks/burns one asset and releases/mints another, or counterparties atomically exchange. It breaks a single-ledger view, not economic continuity.
+**机制：** 合约/服务锁定/销毁一种资产并释放/铸造另一种资产，或者交易双方以原子方式交换。这会打破单一账本视角，但不会中断经济上的连续性。
 
-**Pros:** asset/network interoperability; can avoid one centralized custodian; ordinary portfolio/liquidity use.
+**优点：** 资产/网络互操作性；可避免单一中心化托管方；可用于常规投资组合/流动性管理。
 
-**Cons:** both chains are public; time/value/fees/liquidity and contracts correlate; bridge/relayer/frontend/RPC records; smart-contract/counterparty and regulatory risk.
+**缺点：** 两条链都是公开的；时间/金额/费用/流动性和合约可形成关联；桥/中继器/前端/RPC 记录；智能合约/交易对手和监管风险。
 
-**Procedure for lawful swaps:** (1) verify official contract/service and legal availability; (2) inspect custody/audit/fees/slippage; (3) use a small test; (4) record both transaction IDs and rate; (5) protect approvals; (6) reconcile destination asset and revoke unnecessary approval. Do not use swaps to disguise source of funds.
+**合法兑换流程：** (1) 验证官方合约/服务及其是否合法可用；(2) 检查托管/审计/费用/滑点；(3) 先进行小额测试；(4) 记录两笔交易的 ID 和汇率；(5) 保护授权；(6) 核对目标资产并撤销不必要的授权。不要使用兑换来掩饰资金来源。
 
-**Detection:** bridge deposit/withdraw events, unique amount minus fees, time order, liquidity, relayer/RPC/frontend and later service deposits.
+**检测：** 桥的存款/取款事件、扣除费用后的独特金额、时间顺序、流动性、中继器/RPC/前端以及之后存入服务的记录。
 
 ## Centralized mixer or tumbler
 
-**Mechanics:** a service receives deposits into a pool and returns different units later, attempting to obscure direct input-output mapping.
+**机制：** 服务接收存款并将其放入资金池，之后再返还不同的单位，试图掩盖输入和输出之间的直接映射关系。
 
-**Pros:** can enlarge transaction ambiguity in theory.
+**优点：** 理论上可以扩大交易的模糊性。
 
-**Cons:** operator can steal/log; entry/exit timing/value analysis; sanctions/money-transmission and criminal exposure; seizures expose mappings; taint/rejection risk.
+**缺点：** 运营方可能窃取/记录数据；入口/出口时间和金额分析；制裁/资金传输和刑事责任；查封可能暴露映射关系；污点/拒收风险。
 
-**Procedure:** no operational mixing guide is provided. Reproduce the graph safely by extending [Lab 6](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph): create synthetic deposits, pooled outputs, fees and delays; give analysts incomplete mappings; measure which heuristics work; then reveal ground truth.
+**流程：** 不提供实际混币指南。通过扩展 [Lab 6](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) 安全地重现该图：创建合成存款、资金池输出、费用和延迟；向分析人员提供不完整的映射；衡量哪些启发式方法有效；然后揭示真实情况。
 
-**Detection:** service wallet/contract identification, entry/exit candidate sets, amount/fee/timing, deposit address reuse, seized/provider logs and downstream consolidation. Label probabilistic attribution.
+**检测：** 服务钱包/合约识别、入口/出口候选集、金额/费用/时间信息、存款地址重复使用、查获的数据/服务商日志以及下游合并。应将概率性归因标注清楚。
 
 ## Peel chains, fan-out/fan-in and structuring
 
-**Mechanics:** repeated transactions peel small payments from change, split value across many addresses, reconverge collectors, or divide amounts to avoid review.
+**机制：** 通过重复交易从找零中剥离小额支付，将价值拆分到许多地址，再汇集到收集地址，或拆分金额以避免审查。
 
-**Pros:** increases naive analyst workload and address count.
+**优点：** 增加分析人员的工作量和地址数量，使简单分析更难奏效。
 
-**Cons:** recognizable value/cadence/transaction continuity; consolidation and service endpoints; structuring can itself be illegal; fees and operational errors.
+**缺点：** 容易识别的金额/频率/交易连续性；合并和服务端点；结构化交易本身可能违法；费用和操作失误。
 
-**Procedure:** use only synthetic CSV/testnet data: generate a large source, repeated payment/change edges, parallel branches and one collector; add benign exchange-like examples; tune detection and document false positives.
+**流程：** 仅使用合成 CSV/测试网数据：生成一个大额来源、重复的支付/找零边、并行分支和一个收集方；添加类似合法交易所的示例；调整检测方法并记录误报。
 
-**Detection:** graph continuity, repeated change pattern, cadence, just-below-control amounts, common service endpoint and off-chain records. Exchange hot wallets can resemble these patterns, so context is mandatory.<sup>[[15]](#references)</sup>
+**检测：** 图的连续性、重复的找零模式、频率、略低于控制阈值的金额、共同服务端点和链下记录。交易所热钱包可能呈现类似模式，因此必须结合上下文判断。<sup>[[15]](#references)</sup>
 
 ## Nominee, money mule, OTC broker and front company
 
-**Mechanics:** another person/account/company receives, converts or spends funds, inserting legal and operational layers between controller and transaction.
+**机制：** 由另一个人/账户/公司接收、兑换或支出资金，在实际控制者与交易之间插入法律和操作层。
 
-**Pros to an adversary:** named account does not immediately identify controller; can bridge cash, crypto, goods and jurisdictions.
+**对攻击者的优点：** 具名账户不会立即识别出实际控制者；可以连接现金、加密货币、商品和不同司法管辖区。
 
-**Cons:** identity fraud/money-laundering exposure; every participant adds communications, bank/company/tax/shipping records, fees, inconsistency and witnesses; facilitator reuse creates hubs.
+**缺点：** 身份欺诈/洗钱风险；每个参与者都会增加通信、银行/公司/税务/运输记录、费用、矛盾之处和证人；重复使用的协助者会形成枢纽。
 
-**Procedure:** do not emulate with real people/accounts. Build a synthetic graph with controller, recruiter, mule, OTC, shell merchant and beneficiary; seed device/IP/message/bank edges; ask investigators to distinguish account holder from controller and record evidence confidence.
+**流程：** 不要使用真实人员/账户进行模拟。构建一个包含控制者、招募者、资金骡子、OTC、空壳商户和受益人的合成图；加入设备/IP/消息/银行边；要求调查人员区分账户持有人和控制者，并记录证据置信度。
 
-**Detection:** shared device/IP/recovery, unusual beneficiary/velocity, many unrelated senders, immediate onward movement, company/director/invoice inconsistency, communications and cash/commodity delivery.
+**检测：** 共享设备/IP/恢复信息、异常的受益人/交易频率、许多互不相关的发送方、立即向外转移、公司/董事/发票不一致、通信记录以及现金/商品交付。
 
 ## NFTs, gambling, merchant goods and refund loops
 
-**Mechanics:** value is converted into a self-priced asset, wagering balance, resalable goods or refunds to create a different transaction narrative.
+**机制：** 将价值转换为可自行定价的资产、博彩余额、可转售商品或退款，以创造不同的交易叙事。
 
-**Pros to an adversary:** changes asset form and introduces marketplace/merchant intermediaries.
+**对攻击者的优点：** 改变资产形式并引入市场/商户中介。
 
-**Cons:** marketplace/account/device and wash-trade graph; odds/play and refund records; delivery/resale evidence; fees/losses; fraud/laundering liability.
+**缺点：** 市场/账户/设备和刷单交易图；赔率/游戏和退款记录；交付/转售证据；费用/损失；欺诈/洗钱责任。
 
-**Procedure:** no concealment workflow. Use synthetic marketplace data with related-wallet self-trades, implausible pricing, minimal play, mismatched refund instrument and common shipping; validate detection against legitimate collectors/customers.
+**流程：** 不提供隐匿流程。使用合成市场数据，其中包含关联钱包之间的自我交易、不合理定价、极少的游戏活动、退款工具不匹配和共同运输信息；针对合法的收藏者/顾客验证检测效果。
 
-**Detection:** circular/self-funded trades, common ownership/funding, price outliers, immediate resale/refund, minimal economic activity, shared device/delivery and proceeds reconvergence.
+**检测：** 循环/自我出资交易、共同所有权/资金来源、价格异常、立即转售/退款、极少的经济活动、共享设备/交付信息以及收益重新汇集。
 
 ## Physical bearer wallet or offline token transfer
 
-**Mechanics:** a device, paper/QR, hardware bearer instrument or e-cash token transfers control of a secret rather than broadcasting a payment at handover.
+**机制：** 设备、纸张/QR 码、硬件持有者工具或电子现金代币在交付时转移秘密的控制权，而非广播支付。
 
-**Pros:** no live network event during exchange; useful offline; physical cash-like custody.
+**优点：** 交付时不产生实时网络事件；离线时有用；托管方式类似实物现金。
 
-**Cons:** copy/theft/loss and uncertain exclusivity; later redemption/broadcast links; physical meeting/shipping; counterfeit/tamper risk.
+**缺点：** 复制/被盗/丢失以及独占性不确定；之后的赎回/广播会建立关联；线下会面/运输；伪造/篡改风险。
 
-**Procedure:** (1) use only a reviewed instrument/protocol; (2) initialize/verify authenticity privately; (3) load only small lawful value; (4) transfer in a documented authorized context; (5) receiver verifies or sweeps promptly as protocol requires; (6) never assume the sender retained no copy; (7) record ownership/tax evidence privately.
+**流程：** (1) 仅使用经过审查的工具/协议；(2) 私下初始化/验证真实性；(3) 只装入少量合法价值；(4) 在有记录且获得授权的情境下转移；(5) 接收方按协议要求及时验证或转移走资金；(6) 绝不要假设发送方没有保留副本；(7) 私下记录所有权/税务证据。
 
-**Detection:** purchase/funding and eventual sweep/redemption, device serial/tamper evidence, delivery/meeting and endpoint records.
+**检测：** 购买/资金来源以及最终的转移走资金/赎回、设备序列号/篡改证据、交付/会面和端点记录。
 
 ## Merchant-scoped invoice or one-time payment request
 
-**Mechanics:** the merchant creates a single-use request containing amount, expiry and order reference. The payer settles it through a supported rail without exposing a reusable credential directly to the merchant; the issuer or payment processor may still identify both parties.
+**机制：** 商户创建一条单次使用的请求，其中包含金额、到期时间和订单参考信息。付款方通过受支持的支付渠道完成结算，而无需直接向商户透露可重复使用的凭证；发行方或支付处理商仍可能识别双方。
 
-**Pros:** limits credential reuse and accidental cross-merchant identifiers; exact amount/expiry reduce errors; compatible with ordinary accounting and refunds.
+**优点：** 限制凭证重复使用和意外的跨商户标识符；确切金额/到期时间可减少错误；兼容常规记账和退款。
 
-**Cons:** invoice, delivery, browser, processor and issuer still link the order; a unique amount/time can strengthen correlation; malicious payment links are common.
+**缺点：** 发票、交付、浏览器、处理商和发行方仍然可以关联该订单；独特的金额/时间可能加强关联；恶意支付链接很常见。
 
-**Procedure:** (1) authenticate the merchant independently; (2) request a fresh invoice with exact amount, asset/network and expiry; (3) inspect the destination and refund rules; (4) pay from the approved engagement compartment; (5) verify the merchant acknowledges the same invoice; (6) preserve receipt and transaction reference; (7) expire rather than reuse the request.
+**流程：** (1) 独立验证商户身份；(2) 请求一张包含确切金额、资产/网络和到期时间的新发票；(3) 检查目标地址和退款规则；(4) 从已批准的业务隔离区付款；(5) 确认商户确认的是同一张发票；(6) 保留收据和交易参考信息；(7) 让请求过期，而不要重复使用。
 
-**Detection:** merchant and processor join invoice, session and settlement; unique amounts/timing and delivery identify the payer. **Captured wallet/device:** invoice history exposes counterparties and purpose; minimize unnecessary memo data, encrypt the device and keep authoritative accounting in the controlled finance system.
+**检测**：商户和支付处理商会关联发票、会话与结算；独特的金额/时间以及交付信息可识别付款人。**被捕获的钱包/设备**：发票历史记录会暴露交易对手和用途；尽量减少不必要的备注数据，对设备加密，并将权威会计记录保存在受控的财务系统中。
 
-## Prepaid service credit and capability token
+## <span class="translation-source-anchor" id="prepaid-service-credit-and-capability-token"></span>预付服务额度与能力令牌
 
-**Mechanics:** a service converts a conventional payment into bounded internal credits or a bearer capability. Subsequent API/resource use can avoid presenting the original card on every request, but the service can often map issuance to redemption.
+**机制**：服务将常规付款转换为有额度限制的内部积分或持有者能力令牌。后续 API/资源使用时可以不必在每次请求中都出示原始银行卡，但服务通常可以将额度发放与兑换关联起来。
 
-**Pros:** caps spend and compromise loss; separates day-to-day workers from the funding credential; supports per-project budgets and revocation.
+**优点**：限制支出和失陷损失；将日常工作人员与资金凭证分开；支持按项目设置预算并撤销额度。
 
-**Cons:** usually pseudonymous, not anonymous; service database, redemption IP and unique usage pattern link activity; bearer tokens can be stolen; refunds may require the original payer.
+**缺点**：通常是化名的，而非匿名的；服务数据库、兑换 IP 和独特的使用模式会关联活动；持有者令牌可能被盗；退款可能需要原始付款人。
 
-**Procedure:** (1) purchase credits through an organization account; (2) create one project and budget; (3) issue a narrow token with service, amount and expiry constraints; (4) store it only in the approved secret manager or workload identity path; (5) test rejection outside scope and after expiry; (6) monitor consumption; (7) revoke and reconcile unused value.
+**流程：**(1) 通过组织账户购买积分；(2) 创建一个项目和预算；(3) 签发受服务、金额和有效期约束的有限令牌；(4) 仅将其存储在获批的密钥管理器或工作负载身份路径中；(5) 测试超出范围及过期后的拒绝行为；(6) 监控消耗情况；(7) 撤销并核对未使用的价值。
 
-**Detection:** provider joins funding account, project, token issuance and usage; defenders alert on geographic/process changes and anomalous consumption. **Captured node:** assume its remaining capability can be spent; use short expiry, low balance, audience binding and immediate server-side revocation.
+**检测**：提供商会关联资金账户、项目、令牌签发和使用情况；防御人员会针对地理位置/进程变化和异常消耗发出警报。**被捕获的节点**：假设其剩余能力可能被用于支出；使用较短的有效期、较低的余额、受众绑定，并立即在服务器端撤销。
 
-## Privacy Pass or blinded authorization token
+## <span class="translation-source-anchor" id="privacy-pass-or-blinded-authorization-token"></span>Privacy Pass 或盲化授权令牌
 
-**Mechanics:** an issuer produces a privacy-preserving authorization token that an origin can validate without linking redemption to issuance. It can represent paid entitlement or rate-limited access, but is not itself a general currency. The architecture separates client, attester, issuer and origin roles and warns that IP/timing or collusion can undo unlinkability.<sup>[[18]](#references)</sup>
+**机制**：签发方生成一种保护隐私的授权令牌，来源站点可以验证该令牌，但无法将兑换与签发关联起来。它可以代表付费权益或受速率限制的访问权限，但本身并非通用货币。该架构将客户端、证明方、签发方和来源站点角色分开，并提醒 IP/时间信息或串通可能破坏不可关联性。<sup>[[18]](#references)</sup>
 
-**Pros:** unlinkable redemption for supported services; no reusable account cookie at the origin; cached tokens can separate issuance and use in time.
+**优点**：在受支持的服务中可实现不可关联的兑换；来源站点不需要可重复使用的账户 Cookie；缓存令牌可以将签发和使用在时间上分开。
 
-**Cons:** application-specific; issuer/attester trust and anonymity-set partitioning; IP and browser metadata remain; token theft or distinctive issuance timing can correlate use.
+**缺点**：针对特定应用；对签发方/证明方的信任，以及匿名集划分问题；IP 和浏览器元数据仍然存在；令牌失窃或独特的签发时间可能使使用行为可被关联。
 
-**Procedure:** (1) use an implementation conforming to the relevant Privacy Pass token type; (2) define exactly what entitlement the token proves; (3) separate issuer and origin administration where the threat model requires it; (4) minimize challenge metadata; (5) issue several test tokens and redeem each once at owned origins; (6) compare logs for forbidden stable identifiers; (7) test replay, expiry and revocation/abuse controls.
+**流程：**(1) 使用符合相关 Privacy Pass 令牌类型的实现；(2) 明确令牌所证明的权益；(3) 在威胁模型要求时，将签发方和来源站点的管理职责分开；(4) 尽量减少质询元数据；(5) 签发几个测试令牌，并在自有来源站点各兑换一次；(6) 比较日志，检查是否存在不允许的稳定标识符；(7) 测试重放、过期以及撤销/滥用控制。
 
-**Detection:** origins see redemption IP/time and token validity; issuers/attesters see issuance context; analysts test timing and metadata partitions without assuming a cryptographic break. **Captured client:** unspent bearer tokens may be usable; bound their value, lifetime and audience, and never cache the funding credential with them.
+**检测**：来源站点可看到兑换 IP/时间和令牌有效性；签发方/证明方可看到签发上下文；分析人员会测试时间和元数据划分情况，但不会假设存在密码学破解。**被捕获的客户端**：未使用的持有者令牌可能仍可使用；应限制其价值、有效期和受众，且绝不要将资金凭证与这些令牌一起缓存。
 
-## Delegated organization procurement or fiscal sponsor
+## <span class="translation-source-anchor" id="delegated-organization-procurement-or-fiscal-sponsor"></span>委托组织采购或财政赞助方
 
-**Mechanics:** an authorized procurement team, reseller or fiscal sponsor contracts and pays while the operational team receives a bounded service. This is role separation with truthful records, not a nominee or false identity.
+**机制**：经授权的采购团队、转售商或财政赞助方负责签约和付款，运营团队则获得受限的服务权限。这是职责分离并保留真实记录，而非使用代名人或虚假身份。
 
-**Pros:** vendors need not receive every operator's identity or personal payment details; central compliance, tax and refund handling; clear budget and offboarding.
+**优点**：供应商无需获取每位操作人员的身份或个人付款详情；可集中处理合规、税务和退款；预算和离职流程清晰。
 
-**Cons:** sponsor knows the beneficiary and purpose; contracts, approvals, delivery and accounts remain; added delay/fees; weak separation if the same individual administers every layer.
+**缺点**：赞助方知道受益人和用途；合同、审批、交付和账户记录依然存在；会增加延迟/费用；如果同一人管理每一层，职责分离效果就很弱。
 
-**Procedure:** (1) document business purpose, beneficiary and approving authority; (2) select an organization-approved intermediary; (3) contract under truthful details; (4) provision a project-scoped subaccount with no personal billing credential; (5) separate finance administrators from operators; (6) reconcile invoices and access; (7) terminate both service and delegated access at closeout.
+**流程：**(1) 记录业务目的、受益人和审批权限；(2) 选择组织批准的中介机构；(3) 使用真实信息签订合同；(4) 配置仅限于项目范围的子账户，不含个人计费凭证；(5) 将财务管理员与操作人员分开；(6) 核对发票和访问权限；(7) 在项目结束时终止服务和委托访问权限。
 
-**Detection:** procurement, identity-provider, vendor and delivery records join the chain. **Captured operational device:** it should reveal the service project but not finance credentials; keep invoices and payer identities in the finance system, not on field nodes.
+**检测**：采购、身份提供商、供应商和交付记录会将整个链条关联起来。**被捕获的运营设备**：它应暴露服务项目，但不应暴露财务凭证；将发票和付款人身份保存在财务系统中，而不是现场节点上。
 
-## Escrow or conditional settlement
+## <span class="translation-source-anchor" id="escrow-or-conditional-settlement"></span>托管或有条件结算
 
-**Mechanics:** a trusted escrow agent or smart contract holds value until documented conditions are met. It can reduce direct disclosure between payer and payee, while escrow and underlying payment rails retain the relationship.
+**机制**：可信的托管代理或智能合约会持有资金，直到满足已记录的条件。它可以减少付款人和收款人之间的直接信息披露，但托管方和底层支付渠道仍保留双方关系。
 
-**Pros:** dispute and delivery protection; payer and merchant can expose fewer reusable credentials to each other; auditable release conditions.
+**优点**：提供争议和交付保护；付款人和商户可以减少彼此暴露的可重复使用凭证；释放条件可审计。
 
-**Cons:** escrow custody/contract risk, fees and identity obligations; on-chain contracts are public; order, shipping and dispute data remain; not anonymous to the intermediary.
+**缺点**：托管/合约风险、费用和身份义务；链上合约是公开的；订单、运输和争议数据仍然存在；对中介机构而言并不匿名。
 
-**Procedure:** (1) verify legal entity, custody, fees, dispute forum and supported assets; (2) create an exact written milestone and refund path; (3) fund from an approved organization account; (4) verify receipt and release authorization independently; (5) release only after evidence; (6) preserve the complete audit record; (7) close unused permissions or contract approvals.
+**流程：**(1) 核实法律实体、托管方式、费用、争议管辖地和支持的资产；(2) 制定准确的书面里程碑和退款流程；(3) 从获批的组织账户注资；(4) 独立核实收款和释放授权；(5) 仅在取得证据后释放资金；(6) 保存完整的审计记录；(7) 关闭未使用的权限或合约审批。
 
-**Detection:** escrow account/contract events, funding and release time, beneficiary and dispute records reveal the transaction. **Captured device:** session tokens or contract approvals may permit release; require separate approver/MFA and revoke active sessions on loss.
+**检测**：托管账户/合约事件、注资和释放时间、受益人及争议记录会暴露交易。**被捕获的设备**：会话令牌或合约审批可能允许释放资金；要求由另一名审批人批准/MFA 验证，并在设备丢失时撤销活动会话。
 
-## Batched or pooled organization settlement
+## <span class="translation-source-anchor" id="batched-or-pooled-organization-settlement"></span>批量或集中组织结算
 
-**Mechanics:** many approved obligations are aggregated and settled in fewer bank or blockchain transactions, with a private internal ledger assigning each share. Batching can reduce public per-purchase detail but the coordinator retains complete attribution.
+**机制**：将多笔已批准的款项汇总，通过更少的银行或区块链交易结算，并使用私有内部账本分配各方份额。批量处理可以减少公开的逐笔购买详情，但协调方仍保留完整的归属信息。
 
-**Pros:** lower fees; fewer public graph edges; hides individual line items from a public observer when amounts are aggregated; straightforward internal accounting.
+**优点**：降低费用；减少公开图谱中的边；汇总金额后，可对公共观察者隐藏单项明细；内部会计简单明了。
 
-**Cons:** coordinator is a complete observer and high-value target; distinctive totals/timing can correlate; custody and reconciliation risk; can resemble structuring if abused.
+**缺点**：协调方是完整的观察者，也是高价值目标；独特的总金额/时间可能被关联；存在托管和对账风险；滥用时可能类似于拆分交易以规避监管。
 
-**Procedure:** (1) define participants and lawful obligations in the accounting system; (2) set a regular, business-justified batch window rather than thresholds designed to avoid controls; (3) require dual approval of the aggregate; (4) settle to authenticated recipients; (5) reconcile every internal line to the batch; (6) handle refunds as linked corrections; (7) protect ledger access and retain it per policy.
+**流程：**(1) 在会计系统中定义参与者和合法款项；(2) 设置有规律且有业务依据的批处理时间窗口，而不是为规避控制而设置门槛；(3) 要求由两人共同审批汇总金额；(4) 向经过身份验证的收款人结算；(5) 将每一笔内部明细与批次逐一核对；(6) 将退款作为关联更正处理；(7) 按政策保护账本访问权限并予以留存。
 
-**Detection:** coordinator ledger, approval and beneficiary records provide ground truth; public analysts use input/output/value/time clustering cautiously. **Captured payer device:** it should contain only its requisition, not the pool's signing key or participant ledger.
+**检测**：协调方的账本、审批和受益人记录可提供真实情况；公共分析人员会谨慎地依据输入/输出/金额/时间进行聚类。**被捕获的付款人设备**：它应只包含自身的付款申请，而不是资金池的签名密钥或参与者账本。
 
-## Account-abstraction paymaster or sponsored gas
+## <span class="translation-source-anchor" id="account-abstraction-paymaster-or-sponsored-gas"></span>账户抽象 Paymaster 或代付 Gas
 
-**Mechanics:** a relayer/bundler submits a smart-account operation and a paymaster pays transaction fees, avoiding a direct native-gas funding edge from the user wallet. It improves one graph property; the operation, contract and service telemetry remain public or observable.<sup>[[19]](#references)</sup>
+**机制**：中继器/打包器提交智能账户操作，由 Paymaster 支付交易费，从而避免用户钱包直接产生原生 Gas 资金来源关联。这改善了一种图谱属性；操作、合约和服务遥测仍然是公开的或可观测的。<sup>[[19]](#references)</sup>
 
-**Pros:** removes a common gas-funding link; supports scoped sponsorship and rate limits; better onboarding for legitimate privacy applications.
+**优点**：消除常见的 Gas 资金来源关联；支持范围受限的代付和速率限制；让合法的隐私应用更易于上手。
 
-**Cons:** paymaster/bundler/RPC/front end can correlate requests; contract events and public inputs remain; sponsorship policy fingerprints a cohort; malicious contracts or approvals can steal assets.
+**缺点**：Paymaster/打包器/RPC/前端可能会关联请求；合约事件和公开输入仍然存在；代付策略会暴露特定群组特征；恶意合约或授权可能窃取资产。
 
-**Procedure:** (1) use an audited maintained smart account and paymaster on the correct network; (2) inspect which fields are public and what the sponsor logs; (3) limit sponsorship by contract, function, amount, nonce and expiry; (4) test with low value; (5) submit through the application's intended privacy-aware path; (6) verify the operation and fee payer on chain; (7) revoke allowances/session keys and retain compliance records.
+**流程：**(1) 在正确的网络上使用经过审计且维护良好的智能账户和 Paymaster；(2) 检查哪些字段是公开的，以及赞助方会记录什么；(3) 按合约、函数、金额、nonce 和有效期限制代付范围；(4) 使用小额进行测试；(5) 通过应用预期的隐私保护路径提交；(6) 在链上验证操作和费用付款方；(7) 撤销授权/会话密钥并保留合规记录。
 
-**Detection:** join UserOperation, EntryPoint, paymaster, bundler/RPC and application logs; cluster identical sponsorship policy cautiously. **Captured wallet:** session keys and pending approvals may be usable even without gas; scope them tightly and revoke through the account's recovery policy.
+**检测**：关联 UserOperation、EntryPoint、Paymaster、打包器/RPC 和应用日志；谨慎地对相同代付策略进行聚类。**被捕获的钱包**：即使没有 Gas，会话密钥和待处理的授权也可能被使用；应严格限制其范围，并按照账户恢复策略进行撤销。
 
-## Threshold or multisignature payment authorization
+## <span class="translation-source-anchor" id="threshold-or-multisignature-payment-authorization"></span>门限或多重签名支付授权
 
-**Mechanics:** spending requires a threshold of independent signers. It does not hide the transaction, but lets payment authority be separated from any captured laptop, field node or single operator.
+**机制**：支出需要达到一定门限的独立签名者共同授权。它不会隐藏交易，但能让支付权限与任何被捕获的笔记本电脑、现场节点或单个操作人员分开。
 
-**Pros:** strong compromise and insider resistance; accountable approval; no single field device holds complete signing authority; supports recovery.
+**优点**：增强抵御失陷和内部人员威胁的能力；审批过程可追责；任何单一现场设备都不掌握完整的签名权限；支持恢复。
 
-**Cons:** coordination and availability; signer/device/account metadata can correlate participants; bad backup design causes loss; public multisig patterns can be identifiable.
+**缺点**：需要协调且依赖可用性；签名者/设备/账户元数据可能会关联参与者；糟糕的备份设计会导致资产丢失；公开的多重签名模式可能容易被识别。
 
-**Procedure:** (1) define signers, threshold, limits and recovery before funding; (2) initialize on separate supported hardware/accounts; (3) verify addresses and backups independently; (4) give field workloads only unsigned requisition capability; (5) require out-of-band review of recipient, amount and purpose; (6) test recovery and one-signer loss with small value; (7) rotate a signer after compromise.
+**流程：**(1) 在注资前定义签名者、门限、限额和恢复流程；(2) 在独立的受支持硬件/账户上初始化；(3) 独立验证地址和备份；(4) 仅向现场工作负载提供未签名的付款申请能力；(5) 对收款人、金额和用途进行带外审核；(6) 使用小额测试恢复流程和单个签名者丢失的情况；(7) 在签名者失陷后进行轮换。
 
-**Detection:** approval system, signer device and public script/contract provide evidence; defenders alert on policy or signer-set changes. **Captured node:** it should expose at most one low-authority session key or unsigned request; never cache quorum material together.
+**检测**：审批系统、签名者设备以及公开脚本/合约都会提供证据；防御人员会针对策略或签名者集合的变化发出警报。**被捕获的节点**：它最多只能暴露一个权限较低的会话密钥或未签名请求；绝不要将法定人数所需的材料一同缓存。
 
-## Closed-loop community or event currency
+## <span class="translation-source-anchor" id="closed-loop-community-or-event-currency"></span>闭环社区或活动货币
 
-**Mechanics:** a cooperative, conference or private test environment issues credits redeemable only among enrolled participants. Internal transfer may expose less to global payment networks, while the operator controls issuance and redemption.
+**机制**：合作社、会议或私人测试环境发行仅可在已注册参与者之间兑换的积分。内部转账可能较少暴露给全球支付网络，但发行和兑换由运营方控制。
 
-**Pros:** bounded economic domain; can test offline or privacy-preserving payment UX; limits external card exposure; clear experimental controls.
+**优点**：经济活动范围有限；可用于测试离线支付或隐私保护支付体验；减少外部银行卡暴露；实验控制措施明确。
 
-**Cons:** small anonymity set; operator and merchants observe activity; limited acceptance and redemption; licensing, consumer-protection and tax rules may apply even to local value.
+**缺点**：匿名集很小；运营方和商户可以观察活动；接受范围和兑换途径有限；即使是本地价值，也可能适用许可、消费者保护和税务规定。
 
-**Procedure:** (1) obtain legal/compliance review and publish issuer terms; (2) enroll consenting test participants; (3) cap issuance and prohibit cash-like misuse; (4) use fresh payment requests and minimize public participant identifiers; (5) record aggregate reserves and private individual receipts; (6) test loss/refund/redemption; (7) close the ledger and return residual value as promised.
+**流程：**(1) 进行法律/合规审查并公布发行方条款；(2) 注册并征得测试参与者同意；(3) 限制发行量并禁止类似现金的滥用；(4) 使用新的付款请求并尽量减少公开的参与者标识符；(5) 记录汇总储备和私有个人收据；(6) 测试丢失/退款/兑换流程；(7) 关闭账本，并按承诺返还剩余价值。
 
-**Detection:** issuer ledger, enrollment, merchant and redemption records reconstruct flows; unusual circular transfers or rapid cash-out warrant review. **Captured wallet:** local balance and counterparties may be exposed; cap value, encrypt state and support issuer-side freeze/reissue with an auditable record.
+**检测**：发行方账本、注册信息、商户和兑换记录可以还原资金流；异常的循环转账或快速套现值得审查。**被捕获的钱包**：本地余额和交易对手可能会暴露；限制价值、加密状态，并支持发行方冻结/重新签发，同时保留可审计记录。
 
-## Bitcoin reusable payment codes and private payment instructions
+## <span class="translation-source-anchor" id="bitcoin-reusable-payment-codes-and-private-payment-instructions"></span>Bitcoin 可重复使用支付码和私密支付指令
 
-**Mechanics:** BIP 47 payment codes use a reusable public identifier plus ECDH-derived one-time deposit addresses; BIP 351 specifies a newer private-payment instruction design. They reduce public address reuse while allowing a recipient to publish stable payment instructions. Notification, wallet support, funding and subsequent coin selection still affect privacy.<sup>[[20]](#references)</sup>
+**机制**：BIP 47 支付码使用可重复使用的公共标识符和通过 ECDH 派生的一次性存款地址；BIP 351 规定了一种较新的私密支付指令设计。它们在允许收款人发布稳定支付指令的同时，减少了公开地址的重复使用。通知、钱包支持、资金来源和后续币种选择仍会影响隐私。<sup>[[20]](#references)</sup>
 
-**Pros:** one public instruction can yield distinct addresses; recipient need not publish every invoice address; compatible wallets can monitor derived payments; useful for repeated lawful donors/customers.
+**优点**：一个公开指令可以生成不同的地址；收款人无需公布每张发票对应的地址；兼容的钱包可以监控派生的付款；适用于重复捐赠者/客户等合法场景。
 
-**Cons:** wallet interoperability varies; notification transactions or published payment code link a relationship context; sender, recipient and public graph still see transactions; careless consolidation or change handling defeats the benefit.
+**缺点**：钱包互操作性不一；通知交易或公开的支付码会关联关系上下文；发送方、接收方和公共图谱仍能看到交易；不慎合并资金或处理找零会抵消其优势。
 
-**Procedure:** (1) confirm that both maintained wallets support the exact same specification/version; (2) back up and test recovery on a low-value wallet; (3) authenticate the recipient payment code out of band; (4) send a small lawful test; (5) verify that a fresh derived address was used; (6) label the relationship locally and apply coin control; (7) test recovery and refund behavior before relying on it.
+**流程：**(1) 确认双方使用的维护中钱包支持完全相同的规范/版本；(2) 在小额钱包上备份并测试恢复；(3) 通过带外方式验证收款人的支付码；(4) 发送一笔合法的小额测试款；(5) 验证是否使用了新派生的地址；(6) 在本地标记该关系并使用币控；(7) 在依赖该方案之前，测试恢复和退款行为。
 
-**Detection:** analysts examine notification patterns, funding/change, later consolidation and service boundaries; public-code publication identifies the recipient context even when deposit addresses differ. **Capture-resilient OPSEC:** keep spend keys off field devices and expose at most a watch-only relationship view. **Monitoring:** alert on unexpected notification transactions, reused derived addresses, wallet gap-limit/recovery errors and unplanned consolidation.
+**检测**：分析人员会检查通知模式、资金来源/找零、后续合并以及服务边界；即使存款地址不同，公开支付码仍会标识收款人上下文。**抗捕获 OPSEC**：将支出密钥留在现场设备之外，最多只暴露只读观察关系视图。**监控**：针对意外通知交易、重复使用的派生地址、钱包间隔限制/恢复错误和非计划合并发出警报。
 
-## EVM stealth addresses (ERC-5564)
+## <span class="translation-source-anchor" id="evm-stealth-addresses-erc-5564"></span>EVM 隐身地址 (ERC-5564)
 
-**Mechanics:** a sender derives a one-time stealth account from a recipient's stealth meta-address and publishes an announcement containing an ephemeral public key and view tag. The recipient scans announcements with a viewing key and derives the corresponding spend key. Recipient linkage improves, but sender, amount/token, gas, announcement and later spending remain visible.<sup>[[21]](#references)</sup>
+**机制**：发送方根据收款人的隐身元地址派生一次性隐身账户，并发布一条包含临时公钥和视图标签的公告。收款人使用查看密钥扫描公告并派生相应的支出密钥。收款人关联性有所改善，但发送方、金额/代币、Gas、公告以及后续支出仍然可见。<sup>[[21]](#references)</sup>
 
-**Pros:** non-interactive fresh receiver address; reusable meta-address; separate viewing and spending roles; works across supported EVM assets/applications.
+**优点**：无需交互即可生成新的收款地址；可重复使用元地址；查看和支出角色分离；可用于受支持的 EVM 资产/应用。
 
-**Cons:** announcement scanning and spam; funding gas for the new address can relink it; sender knows recipient; public token/amount and eventual consolidation remain; implementation and wallet support vary.
+**缺点**：公告扫描和垃圾信息；为新地址提供 Gas 资金可能重新建立关联；发送方知道收款人；公开的代币/金额和最终合并仍然存在；实现和钱包支持各不相同。
 
-**Procedure:** (1) use an audited maintained implementation on a test network first; (2) generate separate viewing and spending material and back it up; (3) authenticate the meta-address; (4) send a low-value test and announcement; (5) scan and derive the stealth account; (6) test supported gas sponsorship without a personal funding edge; (7) record public fields and preserve lawful accounting.
+**流程：**(1) 先在测试网络上使用经过审计且维护良好的实现；(2) 生成独立的查看和支出材料并进行备份；(3) 验证元地址；(4) 发送小额测试款和公告；(5) 扫描并派生隐身账户；(6) 在不产生个人资金来源关联的情况下测试受支持的 Gas 代付；(7) 记录公开字段并保留合法会计记录。
 
-**Detection:** follow announcement caller, token/amount, timing, gas sponsor, spending and consolidation; a view key can prove receipt without granting spend. **Capture-resilient OPSEC:** a networked scanner should have only the viewing role where supported; keep spend and recovery keys elsewhere. **Monitoring:** alert on malformed/spam announcements, view-key access, unexpected spend derivation and stealth outputs moved without approval.
+**检测**：跟踪公告调用方、代币/金额、时间、Gas 赞助方、支出和合并情况；查看密钥可以证明收款，但不授予支出权限。**抗捕获 OPSEC**：在支持的情况下，联网扫描器应仅拥有查看权限；将支出密钥和恢复密钥保存在其他位置。**监控**：针对格式错误/垃圾公告、查看密钥访问、意外派生支出权限以及未经批准转移的隐身输出发出警报。
 
-## Liquid Confidential Transactions
+## <span class="translation-source-anchor" id="liquid-confidential-transactions"></span>Liquid 保密交易
 
-**Mechanics:** Liquid blinds output amounts and asset types by default using commitments and proofs while leaving the transaction graph, input/output count, fee and block time visible. Peg-in/peg-out and service boundaries remain linkable, and users can selectively disclose blinding data.<sup>[[22]](#references)</sup>
+**机制**：Liquid 默认使用承诺和证明隐藏输出金额和资产类型，同时保留可见的交易图谱、输入/输出数量、费用和区块时间。入金/出金锚定和服务边界仍可被关联，用户也可以选择性披露盲化数据。<sup>[[22]](#references)</sup>
 
-**Pros:** confidential amount and asset type by default; fast sidechain settlement; selective audit through blinding keys/descriptors; hides commercially sensitive values from public observers.
+**优点**：默认隐藏金额和资产类型；侧链结算速度快；可通过盲化密钥/描述符进行选择性审计；向公共观察者隐藏商业敏感金额。
 
-**Cons:** graph structure and timing remain; federation/bridge and exchange trust; peg boundaries and unconfidential outputs; wallet/node/network records; receiver and sender know their transaction.
+**缺点**：图谱结构和时间仍然可见；联盟/桥接和交易所信任问题；锚定边界和未保密输出；钱包/节点/网络记录；收发双方知道自己的交易。
 
-**Procedure:** (1) select a maintained Liquid wallet and verify its backup model; (2) use testnet or a small lawful amount; (3) receive to a confidential address and verify the wallet marks the output blinded; (4) send a test confidential transaction; (5) inspect which explorer fields remain public; (6) export only the scoped blinding proof needed for audit; (7) document peg/exchange boundaries and reconcile funds.
+**流程：**(1) 选择维护中的 Liquid 钱包并验证其备份模型；(2) 使用测试网或少量合法资金；(3) 向保密地址收款，并验证钱包将输出标记为已盲化；(4) 发送一笔测试保密交易；(5) 检查浏览器中哪些字段仍然公开；(6) 仅导出审计所需范围内的盲化证明；(7) 记录锚定/交易所边界并核对资金。
 
-**Detection:** analyze visible graph/fee/time, peg and exchange records, network metadata and later unblinding evidence; do not infer hidden amount or asset. **Capture-resilient OPSEC:** separate spend seed, blinding/view data and watch-only operations. **Monitoring:** alert on accidental unconfidential addresses, unknown peg requests, descriptor changes and unapproved unblinding-key export.
+**检测**：分析可见的图谱/费用/时间、锚定和交易所记录、网络元数据以及后续解盲证据；不要推断隐藏的金额或资产。**抗捕获 OPSEC**：分开存放支出种子、盲化/查看数据和只读观察操作。**监控**：针对意外使用未保密地址、未知锚定请求、描述符更改和未经批准导出解盲密钥发出警报。
 
-## General payment or state channel
+## <span class="translation-source-anchor" id="general-payment-or-state-channel"></span>通用支付或状态通道
 
-**Mechanics:** participants lock funds, exchange signed off-chain state updates and publish only opening, closing or disputed state on chain. Intermediate payments are not globally broadcast, but peers and routing/intermediary services observe their portion and endpoints must retain the latest enforceable state.<sup>[[23]](#references)</sup>
+**机制**：参与方锁定资金、交换签名的链下状态更新，并仅将开启、关闭或争议状态发布到链上。中间支付不会在全网广播，但对等方和路由/中介服务可以观察到它们各自负责的部分，而端点必须保留最新的、可强制执行的状态。<sup>[[23]](#references)</sup>
 
-**Pros:** many fast low-fee private-to-public-ledger interactions; less global transaction detail; bounded channel balance; useful for metered services and repeated counterparties.
+**优点**：可以进行多次快速、低费用且不公开到公共账本的交互；减少全网可见的交易详情；通道余额有上限；适用于计量服务和重复交易对手。
 
-**Cons:** channel peers know one another and can retain updates; opening/closing/value/timing correlate; online monitoring may be required during challenge windows; implementation and liquidity risk; not a large anonymity set by itself.
+**缺点**：通道对等方彼此知晓，并可以保留更新；开启/关闭/金额/时间可被关联；在挑战窗口期间可能需要在线监控；存在实现和流动性风险；本身并不构成大的匿名集。
 
-**Procedure:** (1) choose a maintained audited implementation and understand its dispute window; (2) open a low-value test channel between owned parties; (3) exchange signed state updates with unique nonces; (4) back up the latest enforceable state; (5) close cooperatively; (6) rehearse stale-state rejection on testnet; (7) preserve accounting and channel-peer records.
+**流程：**(1) 选择维护中且经过审计的实现，并了解其争议窗口；(2) 在自有参与方之间开启一个小额测试通道；(3) 使用唯一 nonce 交换签名状态更新；(4) 备份最新的可强制执行状态；(5) 协作关闭通道；(6) 在测试网上演练对过期状态的拒绝；(7) 保留会计记录和通道对等方记录。
 
-**Detection:** public chain exposes lifecycle/disputes; peers, watch services and application transport expose off-chain timing and parties. **Capture-resilient OPSEC:** cap hot balance and keep the latest signed state in an encrypted recoverable store separate from field nodes. **Monitoring:** watch continuously for stale-state publication, missed backup, peer-key change and an approaching challenge deadline.
+**检测**：公共链会暴露通道生命周期/争议；对等方、监控服务和应用传输会暴露链下时间和参与方。**抗捕获 OPSEC**：限制热钱包余额，并将最新签名状态保存在与现场节点分离的加密可恢复存储中。**监控**：持续监控过期状态发布、备份遗漏、对等方密钥更改以及挑战截止时间临近情况。
 
-## Mobile carrier billing
+## <span class="translation-source-anchor" id="mobile-carrier-billing"></span>移动运营商计费
 
-**Mechanics:** an online service charges a purchase to a mobile subscription or prepaid balance through the carrier billing system. The merchant may receive a carrier authorization instead of card/bank details, while the carrier knows the subscriber/line, device/network context, merchant, amount and time.<sup>[[24]](#references)</sup>
+**机制**：在线服务通过运营商计费系统，将购买费用记入移动订阅账户或预付费余额。商户可能收到运营商授权，而非银行卡/银行详情；但运营商知道订阅者/线路、设备/网络上下文、商户、金额和时间。<sup>[[24]](#references)</sup>
 
-**Pros:** no card number at the merchant; broad phone availability; usable for low-value digital goods; carrier can cap and reverse charges.
+**优点**：商户不需要银行卡号；手机普及率高；可用于低价值数字商品；运营商可以限制费用并撤销收费。
 
-**Cons:** strongly identified by SIM/account and often device; small limits and high fees; merchant category restrictions; account takeover/SIM-swap risk; carrier and aggregator create a complete transaction trail.
+**缺点**：通过 SIM 卡/账户强关联到身份，且通常也关联设备；限额较低且费用高；商户类别受限；存在账户接管/SIM 换卡风险；运营商和聚合商会留下完整的交易轨迹。
 
-**Procedure:** (1) confirm service availability, limit, fee and refund terms with the organization carrier account; (2) enable it only on a dedicated organization line if justified; (3) set the lowest useful spend cap; (4) purchase a benign test item; (5) verify merchant and carrier receipts; (6) disable recurring authorization; (7) reconcile and turn off the feature after the assessment.
+**流程：** (1) 与组织承运商账户确认服务可用性、限额、费用和退款条款；(2) 仅在理由充分时在专用组织线路上启用；(3) 设置最低限度的实用支出上限；(4) 购买一件无害的测试商品；(5) 核对商户和承运商收据；(6) 禁用循环授权；(7) 评估结束后完成对账并关闭该功能。
 
-**Detection:** carrier, aggregator and merchant records join line, subscriber, IP/device and charge; enterprise telecom invoices expose it. **Capture-resilient OPSEC:** do not use a personal number and require carrier-account MFA outside the field device. **Monitoring:** enable instant charge/SIM-change alerts and stop on unexpected premium-service enrollment, forwarding or account recovery.
+**检测：** 承运商、聚合商和商户记录会关联线路、订户、IP/设备和扣费信息；企业电信账单会暴露相关信息。**抗截获 OPSEC：** 不要使用个人号码，并要求在现场设备之外启用承运商账户 MFA。**监控：** 启用即时扣费/SIM 变更提醒；如果出现意外的增值服务注册、呼叫转接或账户恢复，立即停止。
 
-## Open-banking payment initiation
+## <span class="translation-source-anchor" id="open-banking-payment-initiation"></span>开放银行支付发起
 
-**Mechanics:** with explicit user consent, a regulated payment-initiation service provider (PISP) asks the account-servicing bank to initiate a transfer. The merchant may not receive card credentials, but the PISP and banks retain regulated payer, payee, consent, device and transaction records.<sup>[[25]](#references)</sup>
+**机制：** 经用户明确同意后，受监管的支付发起服务提供商（PISP）会请求账户服务银行发起转账。商户可能不会收到银行卡凭据，但 PISP 和银行会保留受监管的付款人、收款人、同意、设备和交易记录。<sup>[[25]](#references)</sup>
 
-**Pros:** no reusable card number at checkout; strong bank authentication; exact account-to-account settlement; consent and status APIs; clear reconciliation.
+**优点：** 结账时无需提供可重复使用的卡号；银行强身份验证；精确的账户间结算；同意和状态 API；易于对账。
 
-**Cons:** not anonymous to banks/PISP; payee often sees legal account details or reference; phishing/redirect risk; jurisdiction and refund protections vary; consent metadata adds another observer.
+**缺点：** 对银行/PISP 并非匿名；收款人通常会看到法定账户信息或付款备注；存在钓鱼/重定向风险；不同司法管辖区的退款保护各异；同意元数据又增加了一个观察者。
 
-**Procedure:** (1) verify that the PISP is currently regulated and the merchant callback domain is authentic; (2) start from the merchant request; (3) review payee, amount, reference and requested consent at the bank; (4) authorize only the single payment; (5) verify final status independently; (6) revoke residual consent if any; (7) retain receipt and reconcile.
+**流程：** (1) 确认 PISP 当前受到监管，且商户回调域名真实可信；(2) 从商户请求开始；(3) 在银行端核对收款人、金额、备注和请求的授权范围；(4) 仅授权单笔付款；(5) 独立核验最终状态；(6) 如有残留授权，则撤销；(7) 保存收据并完成对账。
 
-**Detection:** bank/PISP/merchant logs and transfer references provide strong attribution. **Capture-resilient OPSEC:** keep banking authentication and recovery off operational/field devices; the device should hold only a paid-service entitlement. **Monitoring:** use bank transaction/consent alerts and investigate new PISP grants, changed payee or status callbacks outside the expected session.
+**检测：** 银行/PISP/商户日志和转账备注可提供强有力的归因依据。**抗截获 OPSEC：** 将银行身份验证和账户恢复流程置于操作/现场设备之外；设备上只应保留已付费服务的使用权。**监控：** 使用银行交易/授权提醒，并调查超出预期会话范围的新 PISP 授权、收款人变更或状态回调。
 
-## Platform wallet, app-store balance or in-app credit
+## <span class="translation-source-anchor" id="platform-wallet-app-store-balance-or-in-app-credit"></span>平台钱包、应用商店余额或应用内额度
 
-**Mechanics:** a platform bills the user or redeems account credit, then issues a signed receipt or entitlement to an application. The app developer may not receive the original funding instrument, while the platform maps account, device, funding, product and redemption.<sup>[[26]](#references)</sup>
+**机制：** 平台向用户收费或兑换账户额度，然后向应用签发签名收据或使用权。应用开发者可能不会收到原始资金来源工具，但平台会将账户、设备、资金来源、商品和兑换记录关联起来。<sup>[[26]](#references)</sup>
 
-**Pros:** merchant/developer gets no primary PAN; fraud/refund and family/business controls; small prepaid balance can cap exposure; signed receipts simplify entitlement verification.
+**优点：** 商户/开发者不会收到主要 PAN；提供欺诈/退款和家庭/企业控制；小额预付余额可以限制风险敞口；签名收据便于验证使用权。
 
-**Cons:** platform account is a strong identity and behavior hub; device and storefront geography; gift-balance purchase/redemption trail; limited cash-out; fraud controls can freeze funds; not cross-platform money.
+**缺点：** 平台账户是强大的身份和行为信息枢纽；设备和应用商店的地理信息；礼品余额购买/兑换记录；无法或难以提现；欺诈控制可能冻结资金；无法跨平台流通。
 
-**Procedure:** (1) use an organization-managed platform account where policy permits; (2) review funding, region, refund and transferable-value rules; (3) add only the approved budget; (4) purchase a benign product through the official store; (5) verify the application receives only expected receipt fields; (6) disable recurring purchase; (7) reconcile and remove the account from operational hardware.
+**流程：** (1) 在政策允许的情况下使用由组织管理的平台账户；(2) 查看资金来源、地区、退款和价值转让规则；(3) 仅添加获批预算；(4) 通过官方商店购买无害商品；(5) 确认应用只收到预期的收据字段；(6) 禁用循环购买；(7) 完成对账，并从操作硬件中移除该账户。
 
-**Detection:** platform receipts/server notifications, account/device login and funding records reconstruct the purchase. **Capture-resilient OPSEC:** never sign a field node into a personal store account; provide only a scoped app entitlement where possible. **Monitoring:** enable new-device/purchase alerts and investigate receipt replay, family/account changes or unexpected restore events.
+**检测：** 平台收据/服务器通知、账户/设备登录记录和资金来源记录可重建购买过程。**抗截获 OPSEC：** 绝不要在现场节点上登录个人商店账户；尽可能只提供范围受限的应用使用权。**监控：** 启用新设备/购买提醒，并调查收据重放、家庭/账户变更或意外的恢复事件。
 
-## Mutual credit, clearing or periodic net settlement
+## <span class="translation-source-anchor" id="mutual-credit-clearing-or-periodic-net-settlement"></span>互助信用、清算或定期净额结算
 
-**Mechanics:** participants record obligations in a private ledger and periodically settle only each net position. Individual service events need not create separate public payments, but the ledger operator and counterparties retain detailed attribution.
+**机制：** 参与方在私人账本中记录债务，并定期仅结算各自的净头寸。单项服务事件无需单独产生公开付款，但账本运营方和交易对手会保留详细的归因信息。
 
-**Pros:** fewer external transactions and fees; public observers see only net settlement; works for repeated organizations; explicit credit limits contain exposure.
+**优点：** 减少外部交易和费用；公开观察者只能看到净额结算；适用于反复交易的组织；明确的信用额度可控制风险敞口。
 
-**Cons:** centralized ledger is complete evidence and a fraud target; counterparty/default risk; legal/accounting/tax duties; small membership set; unusual net transfers can still reveal relationships.
+**缺点：** 集中式账本是完整证据，也是欺诈攻击目标；存在交易对手/违约风险；有法律/会计/税务义务；成员范围较小；异常净额转账仍可能暴露关系。
 
-**Procedure:** (1) use only identified consenting organizations with legal/accounting approval; (2) define unit, credit limit, settlement interval and dispute rules; (3) record every obligation with immutable approval; (4) let separate finance roles calculate and approve net positions; (5) settle through an ordinary lawful rail; (6) reconcile individual lines to the settlement; (7) close access and retain records under policy.
+**流程：** (1) 仅与已识别且同意参与的组织合作，并取得法律/会计批准；(2) 定义计量单位、信用额度、结算间隔和争议规则；(3) 以不可篡改的审批记录记录每项债务；(4) 由不同的财务角色计算并批准净头寸；(5) 通过普通合法渠道结算；(6) 将各明细行与结算进行对账；(7) 根据政策关闭访问权限并保留记录。
 
-**Detection:** ledger, invoices, approvals and final bank/chain settlement provide ground truth; analysts should not infer missing gross activity solely from the net transfer. **Capture-resilient OPSEC:** operational devices can submit bounded requisitions but cannot edit balances or authorize settlement. **Monitoring:** alert on credit-limit breach, backdated entries, administrator changes, reconciliation mismatch and settlement to a new beneficiary.
+**检测：** 账本、发票、审批记录以及最终银行/链上结算可提供事实依据；分析人员不应仅根据净额转账推断缺失的总额活动。**抗截获 OPSEC：** 操作设备可以提交有额度限制的请款，但不能修改余额或授权结算。**监控：** 对信用额度超限、回填日期的条目、管理员变更、对账差异以及向新受益人结算发出警报。
 
-## Capture/compromise exposure matrix
+## <span class="translation-source-anchor" id="capturecompromise-exposure-matrix"></span>被扣押/遭入侵风险矩阵
 
-This applies a seizure/loss test to every family. The objective is to limit spend authority and unrelated identity disclosure while retaining lawful accounting—not to erase transactions or defeat an investigation.
+此矩阵对每一类方案进行扣押/丢失测试。目标是在保留合法会计记录的同时，限制支出权限和无关身份信息的披露，而不是抹除交易或逃避调查。
 
-| Technique family | A captured wallet/device/account can reveal | Minimum authorized control |
+| 技术类别 | 被扣押的钱包/设备/账户可能暴露的信息 | 最低授权控制措施 |
 |---|---|---|
-| Cash, money order, COD, physical bearer value | receipts, serials, notes, remaining bearer value and physical contacts | carry only approved amount; separate private accounting; prompt loss report; no false records |
-| Prepaid, gift, voucher, service credits | balance, issuer, activation, redemption and account/session tokens | low balance; one purpose; truthful registration; issuer freeze/revocation where available |
-| Virtual/tokenized card, wallet token, payment app | issuer account, device token, transactions, recovery and merchant history | device lock; transaction alerts; merchant scope; remote issuer suspension; no shared recovery account |
-| Bank compartment, delegated procurement, red-team procurement | organization, approvers, vendor, invoices and project | role separation; least-privilege subaccount; finance credentials never on operational/field nodes |
-| Invoice, escrow, batch settlement | counterparty, purpose, pending approval, coordinator or dispute trail | single-use request; separate approver; limited session; central authoritative ledger |
-| Bitcoin, Silent Payments, PayJoin/CoinJoin | seed/keys, labels, addresses, transaction graph and network configuration | hardware/offline signing; encrypted wallet; passphrase limits; watch-only field view; documented recovery |
-| Lightning/BOLT 12 | seed, channels, invoices, peers/LSP and payment database | minimal hot balance; encrypted backup; separate node identity; close/recover per documented plan |
-| Monero, Zcash, MWEB, ZK applications | spend/view keys, local wallet history, RPC and boundary transactions | separate spend/view roles; hardware support where available; no exchange session on field node |
-| Stablecoins, swaps, bridges and DEX | transparent graph, approvals, RPC/front-end state and destination assets | revoke allowances; verified contracts; low-value test; complete reconciliation |
-| Cashu, Fedimint, Taler, Privacy Pass | bearer tokens, mint/federation/exchange, issuance/redemption cache | small balance; encrypted backup as protocol supports; redeem/reissue; never colocate funding credential |
-| Paymaster, multisig/threshold | session key, one signer, pending operations and sponsor policy | narrow session key; independent quorum; signer rotation; field device cannot reach threshold |
-| Mixer/peel/structuring, nominees/fronts, refund/gambling abuse | incriminating provider, communications, graph and participant records | no operational use; emulate with synthetic/testnet evidence only |
-| Community/event currency | enrollment, local balance, counterparties and redemption | capped value; issuer freeze/reissue; consent and private auditable ledger |
-| Reusable Bitcoin/EVM stealth address | payment/view/spend keys, relationship metadata, announcements and derived outputs | watch/view-only network role; offline/hardware spend role; no personal funding session |
-| Liquid confidential/state channels | seed, blinding data/latest state, peers, boundaries and disputes | separate spend/view/state backup; low hot balance; independent dispute monitor |
-| Carrier/open-banking/platform billing | phone/bank/store account, consent, receipt, device and funding source | organization account; external MFA; low limit; no personal account on field hardware |
-| Mutual-credit clearing | members, obligations, limits, approvals and settlement ledger | operational requisition only; separate immutable ledger and dual finance approval |
+| 现金、汇票、货到付款（COD）、实体不记名价值 | 收据、序列号、备注、剩余的不记名价值和实体接触对象 | 仅携带获批金额；单独保存内部账目；及时报告丢失；不制作虚假记录 |
+| 预付卡、礼品卡、代金券、服务额度 | 余额、发行方、激活、兑换以及账户/会话令牌 | 低余额；单一用途；如实注册；在可用时要求发行方冻结/撤销 |
+| 虚拟/令牌化卡、钱包令牌、支付应用 | 发行方账户、设备令牌、交易、恢复信息和商户历史 | 设备锁定；交易提醒；商户范围限制；要求发行方远程暂停；不共用恢复账户 |
+| 银行账户隔离、委托采购、红队采购 | 组织、审批人、供应商、发票和项目 | 职责分离；最小权限子账户；财务凭据绝不存放在操作/现场节点上 |
+| 发票、托管、批量结算 | 交易对手、用途、待审批事项、协调人或争议记录 | 一次性请求；单独审批人；限制会话；集中式权威账本 |
+| Bitcoin、Silent Payments、PayJoin/CoinJoin | 助记词/密钥、标签、地址、交易图谱和网络配置 | 硬件/离线签名；加密钱包；限制口令短语；现场使用仅观察钱包视图；记录恢复流程 |
+| Lightning/BOLT 12 | 助记词、通道、发票、对等节点/LSP 和支付数据库 | 最低热钱包余额；加密备份；独立节点身份；按照记录的计划关闭/恢复 |
+| Monero、Zcash、MWEB、ZK 应用 | 支出/查看密钥、本地钱包历史记录、RPC 和边界交易 | 分离支出/查看角色；在可用时使用硬件支持；现场节点上不保留交易所会话 |
+| 稳定币、兑换、桥和 DEX | 透明交易图谱、授权、RPC/前端状态和目标资产 | 撤销授权；验证合约；进行低金额测试；完成完整对账 |
+| Cashu、Fedimint、Taler、Privacy Pass | 不记名令牌、铸币方/联邦/交易所信息、签发/兑换缓存 | 小额余额；按协议支持的方式加密备份；兑换/重新签发；绝不与资金凭据放在同一位置 |
+| Paymaster、多签/阈值签名 | 会话密钥、一个签名者、待处理操作和赞助方策略 | 限定范围的会话密钥；独立法定人数；轮换签名者；现场设备无法接触阈值 |
+| 混币器/分层转账/结构化交易、名义持有人/空壳机构、退款/赌博滥用 | 具有定罪作用的服务提供商、通信记录、交易图谱和参与者记录 | 不用于实际操作；仅使用合成/测试网证据进行模拟 |
+| 社区/活动货币 | 注册信息、本地余额、交易对手和兑换记录 | 限定价值；发行方冻结/重新签发；保留同意记录和私有可审计账本 |
+| 可重复使用的 Bitcoin/EVM 隐身地址 | 支付/查看/支出密钥、关系元数据、公告和派生输出 | 网络角色仅限观察/查看；支出角色离线/使用硬件；不保留个人资金来源会话 |
+| Liquid 机密交易/状态通道 | 助记词、盲化数据/最新状态、对等节点、边界和争议 | 分别备份支出/查看/状态数据；低热钱包余额；独立争议监控器 |
+| 承运商/开放银行/平台计费 | 电话/银行/商店账户、授权、收据、设备和资金来源 | 组织账户；外部 MFA；低限额；现场硬件上不使用个人账户 |
+| 互助信用清算 | 成员、债务、额度、审批和结算账本 | 操作端仅提交请款；账本独立且不可篡改，并由财务双重审批 |
 
-## Monitoring possible discovery or payment compromise
+## <span class="translation-source-anchor" id="monitoring-possible-discovery-or-payment-compromise"></span>监控可能的发现或支付受损情况
 
-Payment denial, a compliance review or a wallet going offline does not prove that an investigation exists. Monitor only accounts, ledgers and infrastructure the organization is entitled to observe; never probe providers or counterparties to test whether they are cooperating with investigators.
+支付被拒、合规审查或钱包离线都不能证明存在调查。仅监控组织有权观察的账户、账本和基础设施；绝不要探查服务提供商或交易对手，以测试其是否正在配合调查人员。
 
-| Covered techniques | Safe monitoring signals | Freeze/stop condition |
+| 涉及的技术 | 安全的监控信号 | 冻结/停止条件 |
 |---|---|---|
-| Cash, money order/COD, prepaid/gift/voucher, physical bearer value | inventory/receipt mismatch, duplicate serial, unexpected redemption/refund or loss report | missing instrument, redemption outside approved order, altered receipt or custody break |
-| Virtual/tokenized card, payment app, bank/ACH/wire, open banking, carrier/platform billing | issuer/bank/platform alerts, new device/consent/payee, token reuse, SIM/account recovery | unknown authorization, payee change, new recovery factor, SIM swap or recurring charge |
-| Account/merchant compartment, controlled/delegated procurement, service credits | IdP/vendor project, role/token/budget change, invoice and consumption | cross-project token, unknown admin, limit breach, invoice mismatch or unsupported destination |
-| Invoice, escrow, pooled settlement, mutual credit | request expiry, approval/release, ledger integrity, reconciliation and beneficiary change | altered amount/payee, backdated ledger, unilateral release or unreconciled batch |
-| Bitcoin address/coin control, Silent Payments, BIP47/BIP351 | watch-only transactions, notification/scan state, address reuse, UTXO labels and consolidation | unknown spend, reused recipient output, wallet gap/recovery failure or unapproved merge |
-| PayJoin/CoinJoin | proposal inputs/outputs/fees, coordinator availability, final transaction equality | substituted output, excessive fee, unexpected input disclosure or coordinator policy change |
-| Lightning/BOLT12/general channels | channel backup, invoice/offer use, liquidity, peer/LSP and chain dispute | unknown invoice payment, peer-key change, stale close or approaching dispute deadline |
-| Monero/Zcash/MWEB/Liquid CT | view/watch events, pool/domain/address type, descriptor and boundary transaction | spend without approval, transparent/unconfidential downgrade, key export or unknown boundary |
-| Ethereum ZK, stealth addresses, paymaster, stablecoin | contract/announcement, RPC/bundler, gas sponsor, allowance/session key and issuer action | wrong contract/public field, unknown approval/spend, paymaster change or issuer freeze |
-| Cashu/Fedimint/Taler/Privacy Pass | mint/federation/exchange health, token double-spend/replay, gateway and bearer balance | unknown redemption, mint key/terms change, restore failure or balance inconsistency |
-| Swaps/bridges/DEX | verified contract, allowance, both-chain confirmations, rate and destination | contract/route mismatch, unlimited approval, missing destination or bridge incident |
-| Multisig/threshold | signer-set/policy change, pending proposal, quorum and recovery audit | unknown proposal/signer, threshold reduction, recovery activation or policy bypass |
-| Mixer/peel/structuring, nominees/fronts, NFT/gambling/refund abuse | synthetic lab ground truth and detection output only | any real account, person or value entering the emulation: stop immediately |
+| 现金、汇票/COD、预付卡/礼品卡/代金券、实体不记名价值 | 库存/收据不一致、序列号重复、意外兑换/退款或丢失报告 | 支付工具丢失、在获批订单之外发生兑换、收据被篡改或保管链中断 |
+| 虚拟/令牌化卡、支付应用、银行/ACH/电汇、开放银行、承运商/平台计费 | 发行方/银行/平台提醒、新设备/授权/收款人、令牌重复使用、SIM/账户恢复 | 未知授权、收款人变更、新恢复因素、SIM 卡换卡或循环扣费 |
+| 账户/商户隔离、受控/委托采购、服务额度 | 身份提供方/供应商项目、角色/令牌/预算变更、发票与使用量 | 跨项目令牌、未知管理员、超出限额、发票不匹配或目的地未经支持 |
+| 发票、托管、资金池结算、互助信用 | 请求到期、审批/放款、账本完整性、对账和受益人变更 | 金额/收款人被更改、回填日期的账本、单方放款或批次未对账 |
+| Bitcoin 地址/币控制、Silent Payments、BIP47/BIP351 | 仅观察交易、通知/扫描状态、地址重复使用、UTXO 标签和归集 | 未知支出、收款人输出重复使用、钱包扫描缺口/恢复失败或未经批准的合并 |
+| PayJoin/CoinJoin | 提案输入/输出/费用、协调器可用性、最终交易一致性 | 输出被替换、费用过高、意外泄露输入信息或协调器策略变更 |
+| Lightning/BOLT12/通用通道 | 通道备份、发票/报价使用情况、流动性、对等节点/LSP 和链上争议 | 未知发票付款、对等节点密钥变更、过时的关闭操作或争议期限临近 |
+| Monero/Zcash/MWEB/Liquid CT | 查看/观察事件、资金池/域/地址类型、描述符和边界交易 | 未经批准的支出、降级为透明/非机密交易、密钥导出或未知边界 |
+| Ethereum ZK、隐身地址、Paymaster、稳定币 | 合约/公告、RPC/打包器、Gas 赞助方、授权/会话密钥和发行方操作 | 合约/公开字段错误、未知授权/支出、Paymaster 变更或发行方冻结 |
+| Cashu/Fedimint/Taler/Privacy Pass | 铸币方/联邦/交易所运行状况、令牌双花/重放、网关和不记名余额 | 未知兑换、铸币方密钥/条款变更、恢复失败或余额不一致 |
+| 兑换/桥/DEX | 已验证合约、授权、两条链的确认、汇率和目的地 | 合约/路由不匹配、无限额授权、目的地缺失或桥发生安全事件 |
+| 多签/阈值签名 | 签名者集合/策略变更、待处理提案、法定人数和恢复审计 | 未知提案/签名者、阈值降低、恢复机制启用或策略绕过 |
+| 混币器/分层转账/结构化交易、名义持有人/空壳机构、NFT/赌博/退款滥用 | 仅使用合成实验室事实数据和检测输出 | 任何真实账户、人员或资金进入模拟：立即停止 |
 
-## Selection and verification workflow
+## <span class="translation-source-anchor" id="selection-and-verification-workflow"></span>选择和验证工作流程
 
-1. Name which party must not learn which field.
-2. Identify issuer/mint/custodian, public ledger, network/RPC, merchant and physical observers.
-3. Verify current support, legality, limits, custody, recovery and refund behavior.
-4. Use a small lawful end-to-end test.
-5. Inspect the merchant receipt, provider statement, public chain and wallet/node logs.
-6. Test backup/recovery and deliberate audit disclosure.
-7. Keep required source, ownership, tax, sanctions and engagement records accurate but access-controlled.
+1. 明确哪一方不得获知哪些字段。
+2. 识别发行方/铸币方/托管方、公开账本、网络/RPC、商户和实体观察者。
+3. 核实当前支持情况、合法性、限额、托管、恢复和退款行为。
+4. 进行小额、合法的端到端测试。
+5. 检查商户收据、服务提供商对账单、公开链以及钱包/节点日志。
+6. 测试备份/恢复和有意披露审计信息的流程。
+7. 准确保留所需的来源、所有权、税务、制裁和授权记录，并控制访问权限。
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
-- [2] [US CFPB — Observations on data collection by large payment platforms](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)
-- [3] [Bitcoin.org — Protect your privacy](https://bitcoin.org/en/protect-your-privacy)
+- [1] [EMVCo — 支付令牌化](https://www.emvco.com/emv-technologies/payment-tokenisation/)
+- [2] [美国 CFPB — 关于大型支付平台数据收集的观察](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)
+- [3] [Bitcoin.org — 保护你的隐私](https://bitcoin.org/en/protect-your-privacy)
 - [4] [BIP 352 — Silent Payments](https://bips.dev/352/)
-- [5] [BIP 78 — A Simple Payjoin Proposal](https://bips.dev/78/)
-- [6] [Lightning BOLT 4 — Onion Routing Protocol](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
+- [5] [BIP 78 — 一项简单的 Payjoin 提案](https://bips.dev/78/)
+- [6] [Lightning BOLT 4 — 洋葱路由协议](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
 - [7] [Lightning BOLT 12 — Offers](https://github.com/lightning/bolts/blob/master/12-offer-encoding.md)
-- [8] [Monero Documentation — Technical specifications and network privacy](https://docs.getmonero.org/technical-specs/)
-- [9] [ZIP 224 — Orchard Shielded Protocol](https://zips.z.cash/zip-0224)
-- [10] [Litecoin — Mimblewimble Extension Blocks](https://litecoin.com/projects/mweb)
-- [11] [Ethereum.org — Building privacy applications with zero-knowledge proofs](https://ethereum.org/latest/privacy-apps-on-ethereum/)
-- [12] [Cashu — Protocol and privacy limitations](https://docs.cashu.space/faq)
-- [13] [Fedimint — How it works](https://fedimint.org/users/how-it-works)
-- [14] [GNU Taler documentation](https://docs.taler.net/)
-- [15] [FATF — Virtual Assets Red Flag Indicators](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
-- [16] [US FinCEN — Administrators, exchangers and users of virtual currency](https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering)
-- [17] [EU Regulation 2023/1113 — transfer information and crypto-assets](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1113)
-- [18] [RFC 9576 — The Privacy Pass Architecture](https://www.rfc-editor.org/rfc/rfc9576.html) and [RFC 9577 — Privacy Pass HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html)
-- [19] [ERC-4337 — Account Abstraction Using an Alternative Mempool](https://eips.ethereum.org/EIPS/eip-4337) and [Ethereum.org — Privacy application architecture](https://ethereum.org/latest/privacy-apps-on-ethereum/)
-- [20] [BIP 47 — Reusable Payment Codes](https://bips.dev/47/) and [BIP 351 — Private Payments](https://bips.dev/351/)
-- [21] [ERC-5564 — Stealth Addresses](https://eips.ethereum.org/EIPS/eip-5564)
-- [22] [Liquid — Confidential Transactions](https://docs.liquid.net/docs/confidential-transactions)
-- [23] [Ethereum.org — State and payment channels](https://ethereum.org/developers/docs/scaling/state-channels/)
-- [24] [GSMA Open Gateway — Carrier Billing API](https://open-gateway.gsma.com/docs/carrier-billing/api-reference)
-- [25] [Open Banking Standards — Payment Initiation Services](https://standards.openbanking.org.uk/customer-experience-guidelines/payment-initiation-services/v4-0/)
+- [8] [Monero 文档 — 技术规范和网络隐私](https://docs.getmonero.org/technical-specs/)
+- [9] [ZIP 224 — Orchard 屏蔽协议](https://zips.z.cash/zip-0224)
+- [10] [Litecoin — Mimblewimble 扩展区块](https://litecoin.com/projects/mweb)
+- [11] [Ethereum.org — 使用零知识证明构建隐私应用](https://ethereum.org/latest/privacy-apps-on-ethereum/)
+- [12] [Cashu — 协议和隐私限制](https://docs.cashu.space/faq)
+- [13] [Fedimint — 工作原理](https://fedimint.org/users/how-it-works)
+- [14] [GNU Taler 文档](https://docs.taler.net/)
+- [15] [FATF — 虚拟资产红旗指标](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
+- [16] [美国 FinCEN — 虚拟货币的管理者、兑换商和用户](https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering)
+- [17] [欧盟法规 2023/1113 — 转账信息和加密资产](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1113)
+- [18] [RFC 9576 — Privacy Pass 架构](https://www.rfc-editor.org/rfc/rfc9576.html) and [RFC 9577 — Privacy Pass HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html)
+- [19] [ERC-4337 — 使用替代内存池进行账户抽象](https://eips.ethereum.org/EIPS/eip-4337) and [Ethereum.org — Privacy application architecture](https://ethereum.org/latest/privacy-apps-on-ethereum/)
+- [20] [BIP 47 — 可重复使用的支付代码](https://bips.dev/47/) and [BIP 351 — Private Payments](https://bips.dev/351/)
+- [21] [ERC-5564 — 隐身地址](https://eips.ethereum.org/EIPS/eip-5564)
+- [22] [Liquid — 机密交易](https://docs.liquid.net/docs/confidential-transactions)
+- [23] [Ethereum.org — 状态通道和支付通道](https://ethereum.org/developers/docs/scaling/state-channels/)
+- [24] [GSMA Open Gateway — 承运商计费 API](https://open-gateway.gsma.com/docs/carrier-billing/api-reference)
+- [25] [开放银行标准 — 支付发起服务](https://standards.openbanking.org.uk/customer-experience-guidelines/payment-initiation-services/v4-0/)
 - [26] [Apple Developer — StoreKit](https://developer.apple.com/documentation/storekit/)
 {{#include ../banners/hacktricks-training.md}}
