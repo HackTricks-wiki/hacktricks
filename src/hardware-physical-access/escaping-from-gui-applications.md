@@ -33,7 +33,7 @@ You should check if you can:
 
 ### Command Execution
 
-Maybe **using a `Open with`** option\*\* you can open/execute some kind of shell.
+Maybe **using an `Open with` option** you can open/execute some kind of shell.
 
 #### Windows
 

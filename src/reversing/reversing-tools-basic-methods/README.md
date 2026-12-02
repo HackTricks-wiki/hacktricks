@@ -624,7 +624,7 @@ If you get the **binary** of a GBA game you can use different tools to **emulate
 - [**gba-ghidra-loader**](https://github.com/pudii/gba-ghidra-loader) - Ghidra plugin
 - [**GhidraGBA**](https://github.com/SiD3W4y/GhidraGBA) - Ghidra plugin
 
-In [**no$gba**](https://problemkaputt.de/gba.htm), in _**Options --> Emulation Setup --> Controls**_** ** you can see how to press the Game Boy Advance **buttons**
+In [**no$gba**](https://problemkaputt.de/gba.htm), in _**Options --> Emulation Setup --> Controls**_ you can see how to press the Game Boy Advance **buttons**
 
 ![no$gba controls configuration showing Game Boy Advance button mappings](<../../images/image (581).png>)
 

