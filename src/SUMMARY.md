@@ -355,9 +355,6 @@
 
 - [Thông tin xác thực UAC và EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Checklist - Leo thang đặc quyền cục bộ Windows](windows-hardening/checklist-windows-privilege-escalation.md)
-- [Thực thi qua share thả VS Code Extension](windows-hardening/vscode-extension-abuse.md)
-- [Lạm dụng extension VSIX của Visual Studio](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Thực thi MSBuild trong thời gian thiết kế của dự án Visual Studio](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Leo thang đặc quyền cục bộ Windows](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Lạm dụng trình cập nhật tự động và IPC](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Đánh cắp token đọc/ghi kernel tùy ý](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [Chuyển hướng mở](pentesting-web/open-redirect.md)
 - [Tiêm ORM](pentesting-web/orm-injection.md)
 - [Ô nhiễm tham số | Tiêm JSON](pentesting-web/parameter-pollution.md)
-- [Injection qua số điện thoại](pentesting-web/phone-number-injections.md)
+- [Chèn tham số URI số điện thoại và chuẩn hóa OTP](pentesting-web/phone-number-injections.md)
 - [Lỗ hổng PostMessage](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Chặn trang chính để đánh cắp postmessage](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Vượt qua SOP bằng Iframes - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ Bảo mật ứng dụng máy tính để bàn
 
+- [Thực thi qua share thả VS Code Extension](desktop-application-security/vscode-extension-abuse.md)
+- [Lạm dụng extension VSIX của Visual Studio](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Thực thi MSBuild trong thời gian thiết kế của dự án Visual Studio](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Ứng dụng Electron trên máy tính](desktop-application-security/electron-desktop-apps/README.md)
   - [Ranh giới tin cậy của tính năng tự động cập nhật Electron](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Chèn mã cục bộ và giả mạo snapshot trong Electron](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
