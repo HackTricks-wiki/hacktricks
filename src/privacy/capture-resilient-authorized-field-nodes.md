@@ -36,14 +36,14 @@
 ## Reference architecture
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 Το gateway πρέπει να γνωρίζει ποιος ονομαστικός operator έφτασε σε ποια ονομαστική συσκευή. Το field node χρειάζεται μόνο ένα device credential για το rendezvous. Δεν μαθαίνει ποτέ τη source address ή το authentication secret του operator, και ο operator δεν αντιγράφει ποτέ private management key σε αυτό. Αυτό μειώνει το προσωπικό link που μπορεί να ανακτηθεί **από το field storage** χωρίς να καταστρέφει τη λογοδοσία της άσκησης.
 

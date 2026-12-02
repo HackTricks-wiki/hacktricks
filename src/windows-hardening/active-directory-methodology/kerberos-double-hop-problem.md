@@ -30,7 +30,7 @@
 Συνιστάται ιδιαίτερα να είναι απενεργοποιημένο το **CredSSP** σε production systems, ευαίσθητα networks και παρόμοια environments λόγω ανησυχιών ασφαλείας. Για να προσδιορίσετε αν το **CredSSP** είναι ενεργοποιημένο, μπορείτε να εκτελέσετε την εντολή `Get-WSManCredSSP`. Αυτή η εντολή επιτρέπει τον **έλεγχο της κατάστασης του CredSSP** και μπορεί ακόμη και να εκτελεστεί remotely, υπό την προϋπόθεση ότι το **WinRM** είναι ενεργοποιημένο.
 ```bash
 Invoke-Command -ComputerName bizintel -Credential ta\redsuit -ScriptBlock {
-Get-WSManCredSSP
+    Get-WSManCredSSP
 }
 ```
 ### Remote Credential Guard (RCG)
@@ -40,7 +40,7 @@ Get-WSManCredSSP
 Η Microsoft προκάλεσε πρόβλημα στο RCG για multi-hop access στα Windows 11 22H2+ μέχρι τα **April 2024 cumulative updates** (KB5036896/KB5036899/KB5036894). Εγκαταστήστε τα updates στον client και στον intermediary server, διαφορετικά το second hop θα εξακολουθήσει να αποτυγχάνει.<sup>[[5]](#references)</sup> Γρήγορος έλεγχος για το hotfix:
 ```powershell
 ("KB5036896","KB5036899","KB5036894") | ForEach-Object {
-Get-HotFix -Id $_ -ErrorAction SilentlyContinue
+    Get-HotFix -Id $_ -ErrorAction SilentlyContinue
 }
 ```
 Με αυτά τα builds εγκατεστημένα, το RDP hop μπορεί να ικανοποιεί τα downstream Kerberos challenges χωρίς να εκθέτει reusable secrets στον πρώτο server.
@@ -53,7 +53,7 @@ Get-HotFix -Id $_ -ErrorAction SilentlyContinue
 ```bash
 $cred = Get-Credential ta\redsuit
 Invoke-Command -ComputerName bizintel -Credential $cred -ScriptBlock {
-Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
+    Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
 }
 ```
 Εναλλακτικά, προτείνεται η δημιουργία ενός PS-Session με τον πρώτο server και η εκτέλεση του `Invoke-Command` χρησιμοποιώντας το `$cred` για τη συγκεντροποίηση των tasks.

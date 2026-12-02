@@ -38,9 +38,9 @@
 Αναπαραστήστε τις παρατηρήσεις ως typed nodes και edges:
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 Χρήσιμοι κόμβοι περιλαμβάνουν IP, prefix, ASN, domain, DNS account, certificate/key, fingerprint τύπου JA3/JA4, HTTP grammar, hash αρχείου/config, cloud tenant, API token, email, persona, payment instrument και physical device. Κάθε ακμή χρειάζεται `first_seen`, `last_seen`, sensor/source, confidence και ένδειξη για το αν είναι observed ή inferred.
@@ -74,13 +74,13 @@ recovery               login-from             TLS fingerprint
 Κάντε aggregate ανά registered domain και sliding window. Ένα πρακτικό score μπορεί να συνδυάζει:
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 Διερευνήστε domains με αρκετά ανεξάρτητα χαρακτηριστικά, όχι με βάση ένα μόνο threshold. Συγκρίνετε με ένα allow-model CDN/anti-DDoS και ελέγξτε την εναλλαγή των authoritative name servers για να διακρίνετε το single από το double flux. Για τα DGA, προσθέστε bursts από NXDOMAIN ανά client, κατανομή μήκους/χαρακτήρων, συγχρονισμένα queries μεταξύ hosts και τη διεργασία που τα δημιουργεί. Η τρέχουσα καθοδήγηση του MITRE δίνει επίσης έμφαση σε αλλαγές υψηλής συχνότητας, χαμηλό TTL και συσχέτιση διεργασίας/δικτύου.<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ initiating process and expected service
 Η συμπεριφορά υψηλού σήματος είναι μια ακολουθία και όχι ένα blocked domain:
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 Αναζητήστε σε ολόκληρο τον στόλο identical object paths, response hashes, API identifiers και follow-on destinations. Διατηρήστε το περιεχόμενο που ανακτήθηκε, επειδή ο actor μπορεί να το επεξεργαστεί ή να το διαγράψει. Περιορίστε τα μη απαραίτητα service APIs και απαιτήστε από τις εγκεκριμένες εφαρμογές να χρησιμοποιούν enterprise proxies, λαμβάνοντας όμως υπόψη τα developer tools και το automation. Το MITRE αναφέρει GitHub, forums, documents και social/web services σε πραγματικές διαδικασίες.<sup>[[4]](#references)</sup>
 

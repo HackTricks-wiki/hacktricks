@@ -58,14 +58,14 @@
 ### Architecture
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 Ένα VPS είναι ψευδωνυμικό μόνο ως προς τον προορισμό. Ο host μπορεί να διαθέτει αρχεία επικοινωνίας, χρέωσης, ταυτότητας, source-IP, API, συσκευής, τοποθεσίας και χρήσης· ακόμη και το ιστορικό AWS CloudTrail που είναι ορατό στον πελάτη μπορεί από μόνο του να αποκαλύψει δραστηριότητα διαχείρισης.<sup>[[4]](#references)</sup> Η πληρωμή hosting με cryptocurrency δεν διαγράφει αυτά τα αρχεία.
 

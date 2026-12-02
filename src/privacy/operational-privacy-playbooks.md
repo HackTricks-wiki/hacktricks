@@ -83,9 +83,9 @@
 1. Καταγράψτε ποιος δεν πρέπει να μάθει τι: public audience, merchant, payment intermediary, employer/family account delegate, delivery service ή blockchain observer.
 2. Ελέγξτε τους local rules, τον recipient/counterparty, τους provider terms, τα cash limits και τις recordkeeping needs.
 3. Επιλέξτε το rail:
-- cash για accepted lawful local payments χωρίς payment-network record·
-- regulated virtual/merchant-specific card για online credential separation·
-- cryptocurrency μόνο αφού αναλύσετε τα acquisition, ledger, wallet backend, network, counterparty και later-spend links.
+   - cash για accepted lawful local payments χωρίς payment-network record·
+   - regulated virtual/merchant-specific card για online credential separation·
+   - cryptocurrency μόνο αφού αναλύσετε τα acquisition, ledger, wallet backend, network, counterparty και later-spend links.
 4. Χρησιμοποιείτε truthful required details και παραλείπετε μόνο optional loyalty/marketing information. Μην χρησιμοποιείτε την identity/address άλλου ατόμου και μην διαχωρίζετε μια συναλλαγή γύρω από threshold.
 5. Διαχωρίστε το merchant browser/account context και αποφύγετε unrelated social login, loyalty ή personal recovery channels.
 6. Επιβεβαιώστε τι εμφανίζεται σε statements, receipts, notifications, shipping και public donor lists.

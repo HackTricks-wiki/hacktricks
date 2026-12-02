@@ -27,14 +27,14 @@
 Ένα relay pattern με δύο operators μπορεί να αποδώσει καλύτερα από ένα single VPN για μια συγκεκριμένη εφαρμογή:
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
 Το Apple Private Relay αποτελεί υλοποιημένο παράδειγμα: η Apple διαχειρίζεται το ingress, ενώ ένας διαφορετικός πάροχος περιεχομένου διαχειρίζεται το egress, επομένως κανένα από τα δύο μέρη δεν βλέπει συνήθως τόσο την IP του client όσο και τον προορισμό περιήγησης.<sup>[[1]](#references)</sup> Πρόκειται για product-specific υπηρεσία privacy του Safari/DNS, όχι για anonymity network όλων των συσκευών, και διατηρεί σκόπιμα μια coarse region.
 

@@ -9,8 +9,8 @@
 ## Το γράφημα αξίας από άκρο σε άκρο
 ```text
 funding source -> acquisition -> transfer/layering -> conversion -> merchant/host -> delivery/use
-|              |                |                 |             |
-bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
+      |              |                |                 |             |
+ bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
 ```
 Ένας actor προσπαθεί να εμποδίσει οποιονδήποτε observer να δει και τα δύο άκρα. Οι investigators κάνουν το αντίστροφο: διατηρούν records σε κάθε boundary, κανονικοποιούν τον χρόνο/την αξία/τα fees και εντοπίζουν το **σημείο επανασύγκλισης** όπου διαφορετικές personas επαναχρησιμοποιούν έναν facilitator, device, account, merchant ή destination.
 
@@ -57,8 +57,8 @@ bank/account     KYC/P2P          blockchain         VASP/OTC    service + devic
 Μια peel chain δαπανά επανειλημμένα ένα μεγάλο balance, στέλνοντας ένα μικρότερο amount προς τα έξω και επιστρέφοντας το remainder σε ένα νέο address:
 ```text
 100 -> payment 3 + change 97
-97 -> payment 4 + change 93
-93 -> payment 2 + change 91 -> ...
+ 97 -> payment 4 + change 93
+ 93 -> payment 2 + change 91 -> ...
 ```
 Η διεύθυνση αλλάζει σε κάθε βήμα, όμως η συνέχεια της αξίας, ο ρυθμός και η δομή των συναλλαγών συχνά σχηματίζουν μια αναγνωρίσιμη αλυσίδα. Τα hot wallets νόμιμων ανταλλακτηρίων μπορούν να συμπεριφέρονται με παρόμοιο τρόπο, επομένως η απόδοση απαιτεί στοιχεία σχετικά με την υπηρεσία/το πλαίσιο. Το DOJ έχει χρησιμοποιήσει ανάλυση peel-chain σε υποθέσεις κατάσχεσης περιουσιακών στοιχείων που συνδέονται με τη DPRK.<sup>[[1]](#references)</sup>
 
@@ -88,7 +88,7 @@ bank/account     KYC/P2P          blockchain         VASP/OTC    service + devic
 Το chain hopping μετατρέπει ένα asset ή το μεταφέρει μέσω bridge, διακόπτοντας ένα query σε ένα ledger, αλλά όχι την οικονομική συνέχεια:
 ```text
 chain A deposit -> bridge/swap event -> chain B issuance/withdrawal
-t0, amount A                    t1, amount B - fees
+        t0, amount A                    t1, amount B - fees
 ```
 Οι αναλυτές συσχετίζουν τα bridge contracts/service deposit addresses, τη σειρά των συναλλαγών, το χρονικό παράθυρο, την ισοτιμία, τις προμήθειες, τη ρευστότητα και το μοναδικό ποσό. Οι επαναλαμβανόμενες swaps μπορεί να αυξήσουν την αμφισημία, ενώ παράλληλα προσθέτουν telemetry από provider/API/wallet. Το FATF αναγνωρίζει ειδικά το chain hopping, τα mixers, τις peer-to-peer υπηρεσίες και τα anonymity-enhanced currencies ως δείκτες κινδύνου όταν συνδυάζονται με ύποπτο πλαίσιο.<sup>[[3]](#references)</sup>
 

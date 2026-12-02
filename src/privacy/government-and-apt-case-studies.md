@@ -29,8 +29,8 @@
 **Δημόσιο εύρημα.** Το DOJ και μια κοινή advisory της CISA περιέγραψαν την κρατικά υποστηριζόμενη από τη ΛΔΚ ομάδα Volt Typhoon να χρησιμοποιεί το KV Botnet, αποτελούμενο κυρίως από παραβιασμένα Cisco και NETGEAR SOHO routers που είχαν φτάσει στο τέλος του κύκλου ζωής τους, για να αποκρύψει την προέλευση της δραστηριότητας από τη ΛΔΚ που στόχευε critical infrastructure. Στο εσωτερικό των θυμάτων, ο actor προτιμούσε valid accounts και ενσωματωμένα administration tools· οι υπηρεσίες ανέφεραν πρόσβαση σε ορισμένα περιβάλλοντα που διαρκούσε τουλάχιστον πέντε χρόνια.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Επίδραση στην ιδιωτικότητα.** Η διαδρομή τύπου ORB έκρυβε την προέλευση, ενώ το living-off-the-land μείωνε τα νέα binaries και τις ευκαιρίες ανίχνευσης μέσω signatures μετά την απόκτηση πρόσβασης. Η απόκρυψη σε επίπεδο δικτύου και endpoint ενίσχυε η μία την άλλη.
 
