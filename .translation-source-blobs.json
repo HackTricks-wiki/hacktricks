@@ -88,6 +88,7 @@
     "src/mobile-pentesting/ios-pentesting/ios-serialisation-and-encoding.md": "037eb011c560588437887fdeca1a621ad50f1a76",
     "src/mobile-pentesting/ios-pentesting/ios-testing-environment.md": "3b014ca58ea830c3c8b769f2eafb09c48537afc4",
     "src/mobile-pentesting/ios-pentesting/ios-uiactivity-sharing.md": "441afda4d22b94d052879f49251b61401e400b5b",
+    "src/network-services-pentesting/27017-27018-mongodb.md": "1aa403201363364d86be059094f6da8084654e0d",
     "src/network-services-pentesting/4000-10080-pentesting-tidb.md": "4e9e892448a1de6a45d1717e5df0931a061d9b20",
     "src/network-services-pentesting/4840-pentesting-opc-ua.md": "d36f069239ac3e2cdcec9373c76d24128282dac6",
     "src/network-services-pentesting/pentesting-ftp/README.md": "bb2a1fa779519196ff297d2684aff5b5f4e1e74e",
