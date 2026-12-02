@@ -289,6 +289,7 @@
     "src/windows-hardening/basic-cmd-for-pentesters.md": "4729e7d3682c7716ebc1fcfc843566f21674cb3e",
     "src/windows-hardening/cobalt-strike.md": "3e49ac03d43589aacedbfedf26e366f7c3e5637e",
     "src/windows-hardening/protocol-handler-shell-execute-abuse.md": "84362691d59cdf9f2a8385a13f32c3083543f427",
+    "src/windows-hardening/windows-local-privilege-escalation/README.md": "cfb51a83fb2fd6bda79815f10bf66b66b093f428",
     "src/windows-hardening/windows-local-privilege-escalation/acls-dacls-sacls-aces.md": "8010775805c16f6a500fcc80566232d7676168e4",
     "src/windows-hardening/windows-local-privilege-escalation/appenddata-addsubdirectory-permission-over-service-registry.md": "15344683445af23d6aab240a23b764f2c056a1bc",
     "src/windows-hardening/windows-local-privilege-escalation/create-msi-with-wix.md": "f3eea43e46534944ac460a566339fb99d5cd0307",
