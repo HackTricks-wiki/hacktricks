@@ -49,13 +49,13 @@ Minimal tetikleme deseni:
 ```c
 // writer thread: force frequent credential swaps
 while (1) {
-setgid(real_gid);
-setgid(saved_or_effective_gid);
+    setgid(real_gid);
+    setgid(saved_or_effective_gid);
 }
 
 // reader thread: repeatedly dereference current credentials
 while (1) {
-(void)getgid();
+    (void)getgid();
 }
 ```
 Yararlı audit heuristic: bir kernel path'i **SMR readers**, **read-only zone mutation** ve **credential or task metadata** bileşenlerini birlikte kullandığında, güncellemelerin copy-based helper'lar yerine atomic `zalloc_ro_mut_*` varyantlarını kullandığını doğrulayın.

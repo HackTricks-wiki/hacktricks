@@ -76,10 +76,10 @@ Modern kernel’lerde, host networking ve `CAP_NET_ADMIN`, basit `iptables` / `n
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ Bu önemlidir; çünkü bir attacker trafiği yalnızca firewall kurallarını y
 Cluster veya cloud ortamlarında host networking, metadata ve control-plane'e komşu servisler için hızlı bir local recon yapılmasını da haklı çıkarır:
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 Kubernetes'te, multi-container bir Pod'daki **herhangi** bir container'ın ele geçirilmesinin, kardeş container'lar ve sidecar'lar tarafından açılan localhost listener'larına da erişim sağladığını unutmayın; bunun nedeni tüm Pod'un tek bir network namespace paylaşmasıdır. Bu durum, admin veya debug arayüzleri cluster genelinde değil, kasıtlı olarak Pod içi olacak şekilde yapılandırılan service-mesh, observability ve yardımcı container'lar için özellikle önemlidir:

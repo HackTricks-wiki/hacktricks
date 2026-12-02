@@ -103,7 +103,7 @@ package.cpath = drop_cwd(package.cpath)
 - **Neovim**, hem `VIMINIT` değişkenini hem de `EXINIT` geri dönüşünü dikkate alır; ancak normal kullanıcı yapılandırma dosyası `init.vim` veya `init.lua`'dır.<sup>[[2]](#references)</sup>
 - Ortam değişkeni yolu, yazılabilir bir dosya gerektirmez. Yerel rc dosyası ve geçerli dizinden modül ele geçirme, dosya tabanlı ayrı yöntemlerdir.<sup>[[1]](#references)[[3]](#references)</sup>
 - Projeye özel rc dosyaları, modeline'lerden ve yukarıdaki `require()` geçerli dizin geri dönüşünden farklıdır. Vim ve Neovim bunlar için farklı denetimler uygular; yukarıdaki projeye özel `exrc` iş akışına bakın.<sup>[[1]](#references)[[4]](#references)</sup>
-- Editör seçimi değişkenleri yalnızca hangi programın başlatılacağını belirler; `VIMINIT` değişkeninin son sürece ulaşacağını garanti etmez. Vim/Neovim `exec` sınırındaki ortamı ve argümanları inceleyin.<sup>[[1]](#references)[[2]](#references)</sup>
+- Editör seçimi değişkenleri yalnızca hangi programın başlatılacağını belirler; `VIMINIT` değişkeninin son sürece ulaşacağını garanti etmez. Vim/Neovim exec sınırındaki ortamı ve argümanları inceleyin.<sup>[[1]](#references)[[2]](#references)</sup>
 
 ## Güvenliği sağlamlaştırma
 
