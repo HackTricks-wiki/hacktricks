@@ -104,7 +104,7 @@ expect -c 'spawn sudo -S cat "/root/root.txt";expect "*password*";send "<THE_PAS
 ```
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [ReverseSSH - Server `ssh` collegato staticamente con funzionalità di reverse shell per CTF e simili](https://github.com/Fahrj/reverse-ssh)
+- [1] [ReverseSSH - Server ssh collegato staticamente con funzionalità di reverse shell per CTF e simili](https://github.com/Fahrj/reverse-ssh)
 - [2] [Penelope - Gestore di shell che automatizza alcune operazioni per semplificare il lavoro](https://github.com/brightio/penelope)
 - [3] [shells(5) — pagina del manuale di Linux](https://man7.org/linux/man-pages/man5/shells.5.html)
 - [4] [Python `pty` — documentazione di Python](https://docs.python.org/3/library/pty.html)

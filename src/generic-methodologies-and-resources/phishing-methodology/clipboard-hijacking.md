@@ -233,7 +233,7 @@ Idee di rilevamento e threat hunting specifiche per i lure in stile IUAM
 - Web: pagine che associano la Clipboard API a widget di verifica; testo visualizzato diverso dal payload degli appunti; branching di `navigator.userAgent`; Tailwind + sostituzione di una singola pagina in contesti sospetti.
 - Endpoint Windows: `explorer.exe` → `powershell.exe`/`cmd.exe` poco dopo un'interazione con il browser; installer batch/MSI eseguiti da `%TEMP%`.
 - Endpoint macOS: Terminal/iTerm che avviano `bash`/`curl`/`base64 -d` con `nohup` in prossimità di eventi del browser; processi in background che restano attivi dopo la chiusura del terminale.
-- Correlare la cronologia RunMRU di Win+R e le scritture negli appunti con la successiva creazione di processi console.
+- Correlare la cronologia `RunMRU` di Win+R e le scritture negli appunti con la successiva creazione di processi console.
 
 Vedi anche per tecniche di supporto
 
