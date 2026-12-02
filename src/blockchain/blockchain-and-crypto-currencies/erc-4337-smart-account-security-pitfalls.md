@@ -8,8 +8,8 @@ L’account abstraction d’ERC-4337 transforme les wallets en systèmes program
 Toute fonction `execute` (ou fonction déplaçant des fonds) accessible de manière externe et qui n’est pas limitée à l’`EntryPoint` (ou à un module d’exécution vérifié) peut être appelée directement pour drainer le compte.<sup>[[2]](#references)</sup>
 ```solidity
 function execute(address target, uint256 value, bytes calldata data) external {
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 Pattern sûr : restreindre à `EntryPoint` et utiliser `msg.sender == address(this)` pour les flux d’administration et d’auto-gestion (installation de modules, modifications des validateurs, mises à niveau).<sup>[[2]](#references)[[5]](#references)</sup>
@@ -17,9 +17,9 @@ Pattern sûr : restreindre à `EntryPoint` et utiliser `msg.sender == address(th
 address public immutable entryPoint;
 
 function execute(address target, uint256 value, bytes calldata data) external {
-require(msg.sender == entryPoint, "not entryPoint");
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    require(msg.sender == entryPoint, "not entryPoint");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 ## 2) Champs de gas non signés ou non vérifiés -> drain de frais
@@ -34,11 +34,11 @@ Si la validation de la signature ne couvre que l’intention (`callData`), mais 
 Pattern défensif : utiliser le `userOpHash` fourni par l’`EntryPoint` (qui inclut les champs de gas) et/ou plafonner strictement chaque champ.<sup>[[2]](#references)[[5]](#references)</sup>
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(_isApprovedCall(userOpHash, op.signature), "bad sig");
-return 0;
+    require(_isApprovedCall(userOpHash, op.signature), "bad sig");
+    return 0;
 }
 ```
 ## 3) Écrasement de la validation stateful (sémantique du bundle)
@@ -83,13 +83,13 @@ Selon ces règles de portée de validation, les patterns suivants sont dangereux
 Mauvais exemple :
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(block.timestamp < expiry, "expired");
-seen[userOpHash] = true; // stateful validation can be clobbered by another op
-require(oracle.isAllowed(op.sender), "oracle changed");
-return 0;
+    require(block.timestamp < expiry, "expired");
+    seen[userOpHash] = true; // stateful validation can be clobbered by another op
+    require(oracle.isAllowed(op.sender), "oracle changed");
+    return 0;
 }
 ```
 Traitez la validation comme une fonction de preflight déterministe et limitée. Si un état partagé ou des recherches externes sont nécessaires, suivez les règles relatives aux entités stakées et testez le même chemin de simulation multi-passes du bundler, et pas uniquement les tests unitaires.<sup>[[6]](#references)</sup>
@@ -100,10 +100,10 @@ ERC-7702 attribue à un EOA une délégation persistante vers du code de smart-a
 Mitigation : exigez que les calldata d’initialisation soient autorisées par l’EOA et n’autorisez l’initialisation qu’une seule fois. Dans un flux ERC-4337 EIP-7702, limitez également l’appelant à `EntryPoint.senderCreator()`.<sup>[[5]](#references)[[7]](#references)</sup>
 ```solidity
 function initialize(address newOwner, bytes calldata initSig) external {
-require(owner == address(0), "already inited");
-// Verify the EOA's signature over the complete initialization calldata.
-require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
-owner = newOwner;
+    require(owner == address(0), "already inited");
+    // Verify the EOA's signature over the complete initialization calldata.
+    require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
+    owner = newOwner;
 }
 ```
 ## Vérifications rapides avant la fusion

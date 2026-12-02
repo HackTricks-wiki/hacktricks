@@ -25,17 +25,17 @@ L'écouteur a été déclenché par le mécanisme d'événements de Node.js. La 
 
 ![Chemin de code de Node events.js atteint par la chaîne de RCE via contextIsolation d'Electron](<../../images/image (793).png>)
 
-Dans ce chemin, `self` est l'objet `process` de Node.js :
+Dans ce chemin, `self` est l'objet process de Node.js :
 
 ![RCE via contextIsolation d'Electron via du code interne d'Electron - Exemple 1 : où "self" est l'objet process de Node](<../../images/image (700).png>)
 
-L'objet `process` historique exposait un chemin vers `require` :
+L'objet process historique exposait un chemin vers `require` :
 
 ```
 process.mainModule.require
 ```
 
-Comme le répartiteur d’écouteurs appelait le gestionnaire avec l’objet `process`, redéfinir `call` permettait de récupérer cet objet et d’exécuter une commande native :
+Comme le répartiteur d’écouteurs appelait le gestionnaire avec l’objet process, redéfinir `call` permettait de récupérer cet objet et d’exécuter une commande native :
 
 ```html
 <script>
