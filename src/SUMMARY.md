@@ -355,9 +355,6 @@
 
 - [Διαπιστευτήρια αυθεντικοποίησης, Uac και Efs](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Λίστα ελέγχου - Κλιμάκωση τοπικών προνομίων στα Windows](windows-hardening/checklist-windows-privilege-escalation.md)
-- [Εκτέλεση μέσω διαμοιρασμού επέκτασης VS Code](windows-hardening/vscode-extension-abuse.md)
-- [Κατάχρηση επεκτάσεων Visual Studio VSIX](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Εκτέλεση MSBuild κατά τον σχεδιασμό έργων Visual Studio](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Κλιμάκωση τοπικών προνομίων στα Windows](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Κατάχρηση αυτόματων ενημερωτών και IPC](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Κλοπή διακριτικού μέσω αυθαίρετης ανάγνωσης/εγγραφής πυρήνα](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [Ανοικτή ανακατεύθυνση](pentesting-web/open-redirect.md)
 - [Έγχυση ORM](pentesting-web/orm-injection.md)
 - [Παραμόλυνση παραμέτρων | Έγχυση JSON](pentesting-web/parameter-pollution.md)
-- [Εγχύσεις αριθμών τηλεφώνου](pentesting-web/phone-number-injections.md)
+- [Έγχυση παραμέτρου URI αριθμού τηλεφώνου και κανονικοποίηση OTP](pentesting-web/phone-number-injections.md)
 - [Ευπάθειες PostMessage](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Αποκλεισμός κύριας σελίδας για υποκλοπή postmessage](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Παράκαμψη του SOP με iframe - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ Ασφάλεια εφαρμογών επιφάνειας εργασίας
 
+- [Εκτέλεση μέσω διαμοιρασμού επέκτασης VS Code](desktop-application-security/vscode-extension-abuse.md)
+- [Κατάχρηση επεκτάσεων Visual Studio VSIX](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Εκτέλεση MSBuild κατά τον σχεδιασμό έργων Visual Studio](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Εφαρμογές επιφάνειας εργασίας Electron](desktop-application-security/electron-desktop-apps/README.md)
   - [Όρια εμπιστοσύνης αυτόματης ενημέρωσης του Electron](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Τοπική έγχυση κώδικα και παραποίηση στιγμιότυπου στο Electron](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
