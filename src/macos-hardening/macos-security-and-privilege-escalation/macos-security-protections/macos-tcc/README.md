@@ -680,9 +680,9 @@ touch "$HOME/Desktop/file"
 rm "$HOME/Desktop/file"
 ```
 
-### Automation (SE) + Accessibility (**`kTCCServicePostEvent`|**`kTCCServiceAccessibility`**)** to FDA\*
+### Automation (SE) + Accessibility to FDA
 
-Automation on **`System Events`** + Accessibility (**`kTCCServicePostEvent`**) allows to send **keystrokes to processes**. This way you could abuse Finder to change the users TCC.db or to give FDA to an arbitrary app (although password might be prompted for this).
+Automation on **`System Events`** + Accessibility (using `kTCCServicePostEvent` and `kTCCServiceAccessibility`) allows to send **keystrokes to processes**. This way you could abuse Finder to change the users TCC.db or to give FDA to an arbitrary app (although password might be prompted for this).
 
 Finder overwriting users TCC.db example:
 
