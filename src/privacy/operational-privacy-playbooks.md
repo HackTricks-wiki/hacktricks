@@ -83,9 +83,9 @@ Obiettivo: minimizzare la divulgazione al merchant o al pubblico rispettando gli
 1. Elenca chi non deve sapere cosa: pubblico, merchant, intermediario di pagamento, datore di lavoro/delegato dell'account familiare, servizio di consegna o osservatore della blockchain.
 2. Verifica le norme locali, il destinatario/la controparte, i termini del provider, i limiti sul contante e le esigenze di conservazione dei registri.
 3. Scegli il metodo:
-- contanti per pagamenti locali legittimi accettati senza una registrazione della rete di pagamento;
-- una carta virtuale regolamentata/specifica per il merchant per separare le credenziali online;
-- cryptocurrency solo dopo aver analizzato acquisizione, ledger, wallet backend, rete, controparte e collegamenti alle spese successive.
+   - contanti per pagamenti locali legittimi accettati senza una registrazione della rete di pagamento;
+   - una carta virtuale regolamentata/specifica per il merchant per separare le credenziali online;
+   - cryptocurrency solo dopo aver analizzato acquisizione, ledger, wallet backend, rete, controparte e collegamenti alle spese successive.
 4. Usa i dati obbligatori veritieri e ometti solo le informazioni opzionali su loyalty/marketing. Non usare l'identità/indirizzo di un'altra persona e non suddividere una transazione per aggirare una soglia.
 5. Separa il contesto del browser/account del merchant ed evita login social, loyalty o canali personali di recupero non correlati.
 6. Verifica cosa compare negli estratti, nelle ricevute, nelle notifiche, nelle spedizioni e negli elenchi pubblici dei donatori.

@@ -29,14 +29,14 @@ Questo significa che un utente con pochi privilegi puo prima creare una connessi
 ## Prerequisiti
 
 - Il target supporta le porte alternative SMB:<sup>[[2]](#references)</sup>
-- **Windows 11 24H2** o versioni successive
-- **Windows Server 2025** o versioni successive
+  - **Windows 11 24H2** o versioni successive
+  - **Windows Server 2025** o versioni successive
 - L'attaccante puo eseguire un server SMB locale o remoto su una porta alta scelta
 - L'attaccante puo indurre un servizio privilegiato ad accedere a un percorso UNC
 - L'autenticazione privilegiata deve essere una **autenticazione NTLM locale**
 - Il target deve essere relayable:<sup>[[1]](#references)</sup>
-- Synacktiv ha riportato che la tecnica funzionava per impostazione predefinita su **Windows Server 2025**
-- La loro chain **non** funzionava su **Windows 11 24H2** perche la firma SMB in uscita e applicata li per impostazione predefinita
+  - Synacktiv ha riportato che la tecnica funzionava per impostazione predefinita su **Windows Server 2025**
+  - La loro chain **non** funzionava su **Windows 11 24H2** perche la firma SMB in uscita e applicata li per impostazione predefinita
 
 ## Userland e internals
 

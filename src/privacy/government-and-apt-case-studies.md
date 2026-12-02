@@ -29,8 +29,8 @@ Questi casi pubblici mostrano come tecniche di privacy separate vengano combinat
 **Risultato pubblico.** Il DOJ e un advisory congiunto della CISA hanno descritto Volt Typhoon, sponsorizzato dallo Stato della RPC, mentre utilizzava la KV Botnet, composta principalmente da router SOHO Cisco e NETGEAR compromessi e a fine vita, per nascondere l'origine cinese dell'attività mirata alle infrastrutture critiche. All'interno delle vittime, l'attore privilegiava account validi e strumenti di amministrazione integrati; le agenzie hanno segnalato che in alcuni ambienti l'accesso è durato almeno cinque anni.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Effetto sulla privacy.** Il percorso simile a ORB ha nascosto l'origine, mentre il living-off-the-land ha ridotto i binari nuovi e le opportunità basate sulle signature dopo l'accesso. Il concealment della rete e degli endpoint si è rafforzato reciprocamente.
 

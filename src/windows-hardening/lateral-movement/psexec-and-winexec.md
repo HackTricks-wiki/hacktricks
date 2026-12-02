@@ -39,7 +39,7 @@ sc.exe \\TARGET delete HTSvc
 
 Note:
 - Aspettati un errore di timeout quando avvii un EXE non di servizio; l'esecuzione avviene comunque.
-- Per essere più rispettosi dell'OPSEC, preferisci comandi fileless (`cmd /c`, `powershell -enc`) oppure elimina gli artefatti scaricati.
+- Per essere più rispettosi dell'OPSEC, preferisci comandi fileless (cmd /c, powershell -enc) oppure elimina gli artefatti scaricati.
 
 Trovi passaggi più dettagliati qui: https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-2-psexec-and-services/<sup>[[3]](#references)</sup>
 
@@ -157,7 +157,7 @@ Idee per la ricerca
 ## Risoluzione dei problemi più comuni
 - Accesso negato (5) durante la creazione di servizi: l'utente non è effettivamente admin locale, sono attive le restrizioni UAC remote per gli account locali oppure la protezione antimanomissione dell'EDR interviene sul percorso del binario del servizio.
 - Percorso di rete non trovato (53) o impossibile connettersi ad ADMIN$: SMB/RPC bloccato dal firewall o condivisioni amministrative disabilitate.
-- Kerberos non funziona ma NTLM è bloccato: connettersi usando il nome host/FQDN (non l'IP), verificare gli SPN oppure, con Impacket, fornire `-k`/`-no-pass` insieme ai ticket.
+- Kerberos non funziona ma NTLM è bloccato: connettersi usando il nome host/FQDN (non l'IP), verificare gli SPN oppure, con Impacket, fornire -k/-no-pass insieme ai ticket.
 - L'avvio del servizio va in timeout ma il payload è stato eseguito: è previsto se non si tratta di un vero binario di servizio; acquisire l'output in un file oppure usare smbexec per l'I/O in tempo reale.
 
 ## Note di hardening
