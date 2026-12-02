@@ -193,6 +193,7 @@
     "src/pentesting-web/sql-injection/postgresql-injection/pl-pgsql-password-bruteforce.md": "98ed99a27e03f91c067b288a6a5ec1941773e1dc",
     "src/pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-languages.md": "386989b7aba16cf8c4608a8ce070e381b4f96a58",
     "src/pentesting-web/web-tool-wfuzz.md": "dc63aae6bb17136a1790976f5776f7ca64f3e3c3",
+    "src/pentesting-web/xs-search/cookie-bomb-+-onerror-xs-leak.md": "9c6e7e33d5287c3f09c6ec4d4676234466ae8baa",
     "src/pentesting-web/xs-search/url-max-length-client-side.md": "445ced9cf7d9679a8192761f3ab1973318f3141c",
     "src/pentesting-web/xss-cross-site-scripting/iframes-in-xss-and-csp.md": "bc33fd9d197fd66fec2a3cc5653a47125ed33030",
     "src/pentesting-web/xss-cross-site-scripting/js-hoisting.md": "4fa4479e715e6c331b7c324f083105e248b10f1d",
