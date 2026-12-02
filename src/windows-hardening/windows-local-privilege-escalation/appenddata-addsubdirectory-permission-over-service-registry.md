@@ -17,10 +17,10 @@
 Microsoft の documentation によると、最低限必要な registration は次のとおりです。<sup>[[1]](#references)</sup>
 ```text
 HKLM\SYSTEM\CurrentControlSet\Services\<service>\Performance
-Library = C:\Path\payload.dll
-Open    = OpenPerfData
-Collect = CollectPerfData
-Close   = ClosePerfData
+  Library = C:\Path\payload.dll
+  Open    = OpenPerfData
+  Collect = CollectPerfData
+  Close   = ClosePerfData
 ```
 つまり、攻撃側からの要点は次のとおりです。**`SetValue` ではなく `CreateSubKey` しか取得できなかったという理由だけで、service registry の finding を破棄してはいけません**。<sup>[[3]](#references)</sup>
 
@@ -47,14 +47,14 @@ accesschk.exe -k -w hklm\system\currentcontrolset\services\dnscache
 サービスキーに対して **`CreateSubKey`** を持つ低権限プリンシパルを探す PowerShell の例:
 ```powershell
 Get-ChildItem HKLM:\SYSTEM\CurrentControlSet\Services | ForEach-Object {
-$weak = (Get-Acl $_.PSPath).Access | Where-Object {
-$_.AccessControlType -eq 'Allow' -and
-($_.RegistryRights -band [System.Security.AccessControl.RegistryRights]::CreateSubKey) -eq [System.Security.AccessControl.RegistryRights]::CreateSubKey -and
-$_.IdentityReference -match 'Users|Authenticated Users|INTERACTIVE|Network Configuration Operators'
-}
-if ($weak) {
-[pscustomobject]@{Service=$_.PSChildName; Principals=($weak.IdentityReference -join ', '); Rights=($weak.RegistryRights -join '; ')}
-}
+  $weak = (Get-Acl $_.PSPath).Access | Where-Object {
+    $_.AccessControlType -eq 'Allow' -and
+    ($_.RegistryRights -band [System.Security.AccessControl.RegistryRights]::CreateSubKey) -eq [System.Security.AccessControl.RegistryRights]::CreateSubKey -and
+    $_.IdentityReference -match 'Users|Authenticated Users|INTERACTIVE|Network Configuration Operators'
+  }
+  if ($weak) {
+    [pscustomobject]@{Service=$_.PSChildName; Principals=($weak.IdentityReference -join ', '); Rights=($weak.RegistryRights -join '; ')}
+  }
 }
 ```
 有用な tool:

@@ -32,16 +32,16 @@ mimikatz # misc::skeleton                               # inject master password
 ## Mitigations
 
 - **ログ監視**
-- unsigned driver などの `mimidrv.sys` のインストールに対する System **Event ID 7045**（service/driver install）。
-- **Sysmon**: `mimidrv.sys` の driver load に対する Event ID 7、および non-system process からの `lsass.exe` への不審なアクセスに対する Event ID 10。
-- sensitive privilege の使用または LSA authentication package の登録異常に対する Security **Event ID 4673/4611**。DC から RC4（etype 0x17）を使用した、予期しない 4624 logon と相関分析します。
+  - unsigned driver などの `mimidrv.sys` のインストールに対する System **Event ID 7045**（service/driver install）。
+  - **Sysmon**: `mimidrv.sys` の driver load に対する Event ID 7、および non-system process からの `lsass.exe` への不審なアクセスに対する Event ID 10。
+  - sensitive privilege の使用または LSA authentication package の登録異常に対する Security **Event ID 4673/4611**。DC から RC4（etype 0x17）を使用した、予期しない 4624 logon と相関分析します。
 - **LSASS の hardening**
-- サポートされている環境では、**RunAsPPL** と **Credential Guard** を有効に保ちます。これらは異なる保護を提供し、組み合わせることで LSASS の secret を変更または抽出する試みに必要なコストと telemetry を高めます。<sup>[[4]](#references)</sup>
-- 可能な場合は legacy **RC4** を無効化します。AES に限定された Kerberos ticket により、skeleton key が使用する RC4 hook path を防止できます。<sup>[[2]](#references)</sup>
+  - サポートされている環境では、**RunAsPPL** と **Credential Guard** を有効に保ちます。これらは異なる保護を提供し、組み合わせることで LSASS の secret を変更または抽出する試みに必要なコストと telemetry を高めます。<sup>[[4]](#references)</sup>
+  - 可能な場合は legacy **RC4** を無効化します。AES に限定された Kerberos ticket により、skeleton key が使用する RC4 hook path を防止できます。<sup>[[2]](#references)</sup>
 - 簡易 PowerShell hunt:
-- unsigned kernel driver のインストールを検出: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
-- Mimikatz driver を hunt: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
-- reboot 後に PPL が enforced されていることを検証: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+  - unsigned kernel driver のインストールを検出: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
+  - Mimikatz driver を hunt: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
+  - reboot 後に PPL が enforced されていることを検証: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
 
 credential hardening に関する追加の guidance については、[Windows credentials protections](../stealing-credentials/credentials-protections.md) を確認してください。
 

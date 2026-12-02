@@ -141,7 +141,7 @@ Cellularは便利ですが、匿名ではありません。通信事業者は加
 
 - **DoH/DoT/DoQ**はクライアントとresolver間のDNSを暗号化し、ローカル環境での単純な読み取りや改ざんを防ぎます。ただし、resolverにはクエリと通信識別情報が見えます。信頼先を移すだけであり、匿名性を提供するものではありません。<sup>[[14]](#references)</sup>
 - **ODoH**はproxyを追加することで、proxyとtargetが共謀しない限り、resolverにクライアントのIPが知られないようにします。トラフィック分析は明示的に対象外です。<sup>[[15]](#references)</sup>
-- **TLS Encrypted Client Hello (ECH)**は、クライアント、DNS、サーバーが対応している場合、TLS handshake内の内部サーバー名を保護できます。宛先IP、タイミング、通信量、endpointは引き続き見えます。<sup>[[16]](#references)</sup>
+- **TLS Encrypted Client Hello (ECH)** は、クライアント、DNS、サーバーが対応している場合、TLS handshake内の内部サーバー名を保護できます。宛先IP、タイミング、通信量、endpointは引き続き見えます。<sup>[[16]](#references)</sup>
 - VPNまたはTor環境が正しく設定されている場合、DNSはその環境でサポートされている経路を通るべきです。別のresolverを追加すると、新たな監視者が生まれたり、fingerprintが変化したりする可能性があります。
 
 ### 暗号化DNS／ECHの検証手順

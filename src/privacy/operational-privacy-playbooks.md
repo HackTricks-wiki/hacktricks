@@ -83,9 +83,9 @@ Goal: issuer、accounting、tax、sanctions obligationsを満たしながら、m
 1. 誰に何を知られてはならないかを列挙する。public audience、merchant、payment intermediary、employer/family account delegate、delivery service、blockchain observerなど。
 2. local rules、recipient/counterparty、provider terms、cash limits、recordkeeping needsを確認する。
 3. railを選択する。
-- payment-network recordを残さない、受け入れられるlawful local paymentsにはcash。
-- online credential separationにはregulated virtual/merchant-specific card。
-- cryptocurrencyは、acquisition、ledger、wallet backend、network、counterparty、later-spend linksを分析した後に限る。
+   - payment-network recordを残さない、受け入れられるlawful local paymentsにはcash。
+   - online credential separationにはregulated virtual/merchant-specific card。
+   - cryptocurrencyは、acquisition、ledger、wallet backend、network、counterparty、later-spend linksを分析した後に限る。
 4. 必須のdetailsはtruthfulに使用し、optionalなloyalty/marketing informationのみ省略する。他人のidentity/addressを使用したり、thresholdを回避するためにtransactionを分割したりしない。
 5. merchant browser/account contextを分離し、無関係なsocial login、loyalty、personal recovery channelsを避ける。
 6. statements、receipts、notifications、shipping、public donor listsに何が表示されるか確認する。

@@ -36,14 +36,14 @@ NIST の IoT baseline は、device identification、configuration、data protect
 ## Reference architecture
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 Gatewayは、どの名前付きoperatorがどの名前付きdeviceに到達したかを把握する必要がある。field nodeに必要なのは、rendezvous用のdevice credentialだけである。field nodeがoperatorの送信元アドレスやauthentication secretを知ることはなく、operatorがprivate management keyをfield nodeにコピーすることもない。これにより、exerciseのaccountabilityを損なうことなく、**field storageから**復元可能な個人との紐付きを減らせる。
 

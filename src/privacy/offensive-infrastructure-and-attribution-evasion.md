@@ -83,7 +83,7 @@ enrolled node -> Tier Two proxy port   <-> customer bytes -> destination
 
 ## Multi-hop proxy chains
 
-MITREは、外部プロキシと**multi-hop proxies (T1090.003)**を区別しています。重要なのはホップ数ではなく、知識と管理が分離されていることです。<sup>[[3]](#references)</sup>
+MITREは、外部プロキシと**multi-hop proxies (T1090.003)** を区別しています。重要なのはホップ数ではなく、知識と管理が分離されていることです。<sup>[[3]](#references)</sup>
 
 ```text
 operator --encrypted--> entry A --encrypted/relayed--> exit B --> target
@@ -129,7 +129,7 @@ implant/browser -> CDN or redirector -> relay -> team server
 
 ## Domain fronting and domainless fronting
 
-従来の**domain fronting (T1090.004)**では、TLS接続で許可されたフロントドメインをSNIに指定する一方、暗号化されたHTTP `Host`またはHTTP/2 `:authority`で別のバックエンドドメインを要求します。協力するCDNは内側の値に基づいてルーティングします。TLSを復号できないネットワーク監視者にはフロントが見えますが、CDNには両方の値とオリジンが見えます。domainlessの亜種では、SNIが空で、別のルーティングフィールドが宛先を選択する場合があります。<sup>[[4]](#references)</sup>
+従来の**domain fronting (T1090.004)** では、TLS接続で許可されたフロントドメインをSNIに指定する一方、暗号化されたHTTP `Host`またはHTTP/2 `:authority`で別のバックエンドドメインを要求します。協力するCDNは内側の値に基づいてルーティングします。TLSを復号できないネットワーク監視者にはフロントが見えますが、CDNには両方の値とオリジンが見えます。domainlessの亜種では、SNIが空で、別のルーティングフィールドが宛先を選択する場合があります。<sup>[[4]](#references)</sup>
 
 これは魔法のようななりすましではありません。仲介者がこの不一致を意図的または偶発的に許可し、内側の名前に基づくルーティング方法を知っている場合にのみ機能します。大手プロバイダーは、アカウントをまたぐfrontingを制限しています。Encrypted ClientHello (ECH)によって経路上の監視者に見える情報は変わりますが、CDN、エンドポイント、アプリケーションの記録が消えるわけではありません。
 
@@ -196,7 +196,7 @@ def wordlist_domain(image: bytes, adjectives: list[str], nouns: list[str], verbs
 
 ## Web servicesとdead-drop resolvers
 
-**dead-drop resolver (T1102.001)**は、正規の投稿、プロフィール、ドキュメント、リポジトリ、cloud object、またはブロックチェーンのフィールドに、現在のC2へのエンコードされたポインターを保存する。マルウェアは公開オブジェクトを取得し、ドメイン/IPをデコードして次のステージに接続する。双方向型では、サービスAPIを通じてコマンドやファイルをやり取りする。<sup>[[7]](#references)</sup>
+**dead-drop resolver (T1102.001)** は、正規の投稿、プロフィール、ドキュメント、リポジトリ、cloud object、またはブロックチェーンのフィールドに、現在のC2へのエンコードされたポインターを保存する。マルウェアは公開オブジェクトを取得し、ドメイン/IPをデコードして次のステージに接続する。双方向型では、サービスAPIを通じてコマンドやファイルをやり取りする。<sup>[[7]](#references)</sup>
 
 GitHub固有のresolverの亜種では、認証済みリポジトリチャネルが失敗した場合に限り、Issues Search APIを使う。クライアントは現在の日付、リポジトリ、issue typeに一致するissueを検索し、各issueのコメントURLをたどって、`<!--`と`-->`の間にある暗号文を抽出する。ホストごとに日付から導出した値で復号した後、`Owner`、`LicRepo`、`LicToken`などのフィールドで、プライマリリポジトリの所有者、パス、トークンを置き換える。これにより、クライアントを置き換えずにオペレーターが認証情報やエンドポイントをローテーションできる。issueコメントはresolverであり、リポジトリのファイルは引き続きタスキングチャネルとなる。<sup>[[15]](#references)</sup>
 
