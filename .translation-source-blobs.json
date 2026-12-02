@@ -81,6 +81,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-authorizations-db-and-authd.md": "b3cdee00e6f0ef2a231e2a286c313903d0d48531",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md": "811124490610a040199fadabf31a843387e32d8a",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sandbox/macos-default-sandbox-debug.md": "a71638d14950ea36eed55bec05a1fd417b05286c",
+    "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-credential-and-data-theft.md": "a58644d23ad11d1a1dbc3624197665f476fbecbe",
     "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "4c2f45ebf562f85d875a79af7b31cf4df488dfe8",
     "src/mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md": "46a59467b865f401828ddd6dcc13b80629bd0412",
     "src/mobile-pentesting/ios-pentesting/extracting-entitlements-from-compiled-application.md": "a565e3e0425e095c4e56cf5a4e86fe1f116a84bf",
