@@ -72,6 +72,7 @@
     "src/generic-methodologies-and-resources/pentesting-network/lateral-vlan-segmentation-bypass.md": "c1fd2b3960de0c159c8be21bbffd6ddb925f97c7",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
     "src/generic-methodologies-and-resources/pentesting-wifi/open-wifi-opn.md": "0960f44145eb8fc11c698d413c62870573863903",
+    "src/generic-methodologies-and-resources/pentesting-wifi/passpoint-hotspot-2.0-and-openroaming.md": "5b75b201e24e6a91e34b747f5f588d195a280c0d",
     "src/generic-methodologies-and-resources/pentesting-wifi/protected-management-frames-pmf.md": "eb22b8a902c85937296790c9e3aded9d81c1dbbf",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-direct-and-iot-provisioning.md": "f11f9e44bc0666417e3f73b01f8dc20c25c5ce37",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-easy-connect-dpp.md": "dfc306bbde3c83c33008952dfc238b0b1ff0b34e",
