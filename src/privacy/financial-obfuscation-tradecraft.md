@@ -9,8 +9,8 @@
 ## 端到端价值图
 ```text
 funding source -> acquisition -> transfer/layering -> conversion -> merchant/host -> delivery/use
-|              |                |                 |             |
-bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
+      |              |                |                 |             |
+ bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
 ```
 某个行为者试图阻止任何观察者同时看到两端。调查人员则反其道而行之：保留每个边界处的记录，统一时间/价值/费用，并识别出**重新汇合点**，即不同身份重新使用同一中介、设备、账户、商户或目的地的位置。
 
@@ -57,8 +57,8 @@ bank/account     KYC/P2P          blockchain         VASP/OTC    service + devic
 Peel chains 会反复支出一笔较大余额，将较小金额发送到外部地址，并把剩余金额退回到新地址：
 ```text
 100 -> payment 3 + change 97
-97 -> payment 4 + change 93
-93 -> payment 2 + change 91 -> ...
+ 97 -> payment 4 + change 93
+ 93 -> payment 2 + change 91 -> ...
 ```
 地址在每一步都会发生变化，但价值连续性、交易节奏和交易结构通常会形成可识别的链条。合法的交易所 hot wallet 也可能表现出类似特征，因此归因需要服务商/上下文证据。DOJ 曾在与 DPRK 相关的没收案件中使用 peel-chain 分析。<sup>[[1]](#references)</sup>
 
@@ -88,7 +88,7 @@ Centralized mixer 接收存款，之后从 pooled reserve 中支付不同的 coi
 Chain hopping 会转换资产，或通过 bridge 转移资产，从而打断单一账本查询，但不会打破经济连续性：
 ```text
 chain A deposit -> bridge/swap event -> chain B issuance/withdrawal
-t0, amount A                    t1, amount B - fees
+        t0, amount A                    t1, amount B - fees
 ```
 分析人员会关联 bridge contracts/service deposit addresses、交易顺序、时间窗口、汇率、费用、流动性和独特金额。重复 swaps 可能扩大歧义，同时增加 provider/API/wallet telemetry。FATF 特别指出，当与可疑背景结合时，chain hopping、mixers、peer-to-peer services 和 anonymity-enhanced currencies 属于风险指标。<sup>[[3]](#references)</sup>
 

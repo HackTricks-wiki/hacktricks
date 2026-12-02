@@ -29,8 +29,8 @@
 **公开发现。** DOJ 和 CISA 联合公告描述了由中国国家支持的 Volt Typhoon 使用 KV Botnet（主要由已被入侵的停产 Cisco 和 NETGEAR SOHO 路由器组成），以隐藏针对关键基础设施活动的中国来源。在受害者环境内部，该攻击者偏好使用有效账户和内置管理工具；相关机构报告称，在某些环境中，访问持续了至少五年。<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **隐私影响。** 类 ORB 路径隐藏了源头，而 living-off-the-land 在获得访问权限后减少了新型二进制文件和签名暴露机会。网络层与端点层的隐匿相互强化。
 

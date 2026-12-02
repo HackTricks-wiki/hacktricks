@@ -38,9 +38,9 @@
 将观察结果表示为带类型的节点和边：
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 有用的节点包括 IP、prefix、ASN、domain、DNS account、certificate/key、类似 JA3/JA4 的 fingerprint、HTTP grammar、file/config hash、cloud tenant、API token、email、persona、payment instrument 和 physical device。每条边都需要包含 `first_seen`、`last_seen`、sensor/source、confidence，以及其属于 observed 还是 inferred。
@@ -74,13 +74,13 @@ Mandiant 建议将 ORB infrastructure 作为不断演变的实体进行跟踪，
 按 registered domain 和 sliding window 进行聚合。一个实用的 score 可以结合：
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 Investigate domains with several independent features, not one threshold. 将其与 CDN/anti-DDoS allow-model 进行比较，并检查权威名称服务器轮换，以区分 single flux 与 double flux。对于 DGA，加入每个客户端的 NXDOMAIN bursts、长度/字符分布、跨主机的 synchronized queries，以及生成这些查询的进程。MITRE 当前的 guidance 同样强调高频变更、低 TTL，以及进程/网络关联。<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ initiating process and expected service
 高信号行为表现为一个序列，而不是单个被阻止的域名：
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 在整个 fleet 范围内搜寻相同的对象路径、响应哈希、API 标识符和后续目的地。保留已获取的内容，因为攻击者可能会编辑或删除它。限制不必要的 service API，并要求已批准的应用通过 enterprise proxy 使用服务，但要考虑 developer tools 和自动化。MITRE 在真实操作中列出了 GitHub、论坛、文档和社交/网页服务。<sup>[[4]](#references)</sup>
 

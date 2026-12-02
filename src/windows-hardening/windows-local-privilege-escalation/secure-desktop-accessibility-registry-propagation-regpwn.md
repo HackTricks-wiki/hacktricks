@@ -13,13 +13,13 @@ RegPwn technique 利用这条传播链，并通过在 `osk.exe` 使用的文件�
 示例功能：**On-Screen Keyboard** (`osk`)。相关位置如下：
 
 - **System-wide feature list**：
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
 - **Per-user configuration (user-writable)**：
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **Per-session HKLM config (created by `winlogon.exe`, user-writable)**：
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - **Secure desktop/default user hive (SYSTEM context)**：
-- `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
 Secure desktop 切换期间的传播过程（简化）：
 
@@ -36,7 +36,7 @@ Secure desktop 切换期间的传播过程（简化）：
 核心思路：
 
 - Victim write target（user-writable）：
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - Attacker 将该 key 替换为指向任意其他 key 的 **registry link**。
 - SYSTEM 执行 copy，并以 SYSTEM permissions 将内容写入攻击者指定的 key。
 
@@ -55,7 +55,7 @@ C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml
 1. 从 access token 获取当前 **session ID**。
 2. 启动一个隐藏的 `osk.exe` 实例并短暂休眠（确保 oplock 会触发）。
 3. 将攻击者控制的值写入：
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 4. 在 `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml` 上设置一个 **oplock**。
 5. 触发 **Secure Desktop**（`LockWorkstation()`），使 SYSTEM 启动 `atbroker.exe` / `osk.exe`。
 6. 在 oplock 触发时，将 `HKLM\...\Session<session id>\ATConfig\osk` 替换为指向任意目标的 **registry link**。

@@ -58,14 +58,14 @@ NIST 将 rules of engagement (ROE) 定义为预先设定的约束，用于授予
 ### Architecture
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 VPS 仅对目的地保持 pseudonymous。主机可能拥有联系、计费、身份、源 IP、API、设备、位置和使用记录；仅客户可见的 AWS CloudTrail 历史记录也可能暴露管理活动。<sup>[[4]](#references)</sup> 使用 cryptocurrency 支付 hosting 费用并不会抹除这些记录。
 

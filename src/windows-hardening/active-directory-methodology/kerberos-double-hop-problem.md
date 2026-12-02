@@ -30,7 +30,7 @@
 由于安全问题，强烈建议在 production systems、sensitive networks 及类似环境中禁用 **CredSSP**。要确定是否启用了 **CredSSP**，可以运行 `Get-WSManCredSSP` 命令。该命令可用于**checking of CredSSP status**，并且在启用 **WinRM** 的情况下，甚至可以 remotely 执行。
 ```bash
 Invoke-Command -ComputerName bizintel -Credential ta\redsuit -ScriptBlock {
-Get-WSManCredSSP
+    Get-WSManCredSSP
 }
 ```
 ### Remote Credential Guard（RCG）
@@ -40,7 +40,7 @@ Get-WSManCredSSP
 在 Windows 11 22H2+ 上，Microsoft 曾导致 RCG 的 multi-hop 访问失效，直到安装 **April 2024 cumulative updates**（KB5036896/KB5036899/KB5036894）后才修复。请为客户端和中间服务器安装补丁，否则第二跳仍会失败。<sup>[[5]](#references)</sup> 快速检查 hotfix：
 ```powershell
 ("KB5036896","KB5036899","KB5036894") | ForEach-Object {
-Get-HotFix -Id $_ -ErrorAction SilentlyContinue
+    Get-HotFix -Id $_ -ErrorAction SilentlyContinue
 }
 ```
 安装这些 build 后，RDP hop 可以满足下游 Kerberos challenges，而无需在第一台 server 上暴露可复用的 secrets。
@@ -53,7 +53,7 @@ Get-HotFix -Id $_ -ErrorAction SilentlyContinue
 ```bash
 $cred = Get-Credential ta\redsuit
 Invoke-Command -ComputerName bizintel -Credential $cred -ScriptBlock {
-Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
+    Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
 }
 ```
 或者，建议先与第一台服务器建立 PS-Session，然后使用 `$cred` 运行 `Invoke-Command`，以集中执行任务。

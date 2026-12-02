@@ -83,9 +83,9 @@
 1. 列出谁不应获知哪些信息：公众、merchant、payment intermediary、employer/family account delegate、delivery service 或 blockchain observer。
 2. 检查当地规则、recipient/counterparty、provider 条款、现金限额和记录保存需求。
 3. 选择支付渠道：
-- 对于接受的合法本地支付，使用不会产生 payment-network 记录的现金；
-- 对于在线凭据隔离，使用受监管的 virtual/merchant-specific card；
-- 只有在分析 acquisition、ledger、wallet backend、network、counterparty 和后续支出的关联之后，才使用 cryptocurrency。
+   - 对于接受的合法本地支付，使用不会产生 payment-network 记录的现金；
+   - 对于在线凭据隔离，使用受监管的 virtual/merchant-specific card；
+   - 只有在分析 acquisition、ledger、wallet backend、network、counterparty 和后续支出的关联之后，才使用 cryptocurrency。
 4. 提供真实且必需的信息，只省略可选的 loyalty/marketing 信息。不要使用他人的身份/地址，也不要为了绕过阈值而拆分交易。
 5. 分离 merchant browser/account context，并避免无关的 social login、loyalty 或个人恢复渠道。
 6. 确认 statements、receipts、notifications、shipping 和公开 donor lists 中会显示哪些信息。
