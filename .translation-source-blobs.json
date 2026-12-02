@@ -43,7 +43,7 @@
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/README.md": "c35f9623c817f19ebaa5447a529a721616befbe7",
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/ret2syscall-arm64.md": "59df6a627fa6c1b242ca9d8ab32564d2c48b5774",
     "src/binary-exploitation/stack-overflow/ret2win/README.md": "a308274b9f5e9e8ffa20e28e37289a1d5c199af6",
-    "src/binary-exploitation/stack-overflow/stack-pivoting.md": "ebdb9bad7dc401fbf9f06a047d29d10746f056a1",
+    "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/binary-exploitation/stack-overflow/stack-shellcode/stack-shellcode-arm64.md": "3540d51467a5b01b83ec84c2f48420fa3e70f26f",
     "src/blockchain/blockchain-and-crypto-currencies/erc-4337-smart-account-security-pitfalls.md": "feb98a330d8b956095ac76b9a1870cb643d3328f",
     "src/blockchain/blockchain-and-crypto-currencies/web3-signing-workflow-compromise-safe-delegatecall-proxy-takeover.md": "41007dfcb8a9f102cbac9a42e83b63d1a514d63b",
