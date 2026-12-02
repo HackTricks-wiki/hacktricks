@@ -27,6 +27,7 @@
     "src/binary-exploitation/ios-exploiting/webkit-dfg-store-barrier-uaf-angle-oob.md": "84f2dc4847337e4836b29bf1a8d447152cc6e182",
     "src/binary-exploitation/ios-exploiting/webkit-jsc-dfg-slow-path-register-spill.md": "00368546621689f6b385bb3087b5d77397648d9c",
     "src/binary-exploitation/ios-exploiting/xnu-vm-map-cow-vnode-toctou.md": "1196ede79b4d28c9f8cff2d19b0e2648d6b0b64f",
+    "src/binary-exploitation/libc-heap/heap-memory-functions/malloc-and-sysmalloc.md": "736e6f59178788538cd12f969288e067baea0796",
     "src/binary-exploitation/libc-heap/house-of-lore.md": "a4b0abc23dcb59b165fd3a15ce8b7f373c3f3911",
     "src/binary-exploitation/libc-heap/house-of-rabbit.md": "ae9c5a810cb74295d897fe7d22cd8403196aaacf",
     "src/binary-exploitation/libc-heap/use-after-free/first-fit.md": "b738ad4eb9fcdfe1c5fda57b9d03d1b349454e2f",
