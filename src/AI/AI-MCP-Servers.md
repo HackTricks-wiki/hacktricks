@@ -457,7 +457,7 @@ In Microsoft se **AutoJack**-navorsing teen ’n ontwikkelingsbou van **AutoGen 
 
 Tipiese ouditkontroles vir hierdie patroon:
 
-- **WebSocket-beskerming wat net op `Origin` staatmaak** (`Origin: http://localhost` / `http://127.0.0.1`) sonder werklike kliëntverifikasie. ’n Plaaslike agent kan aan daardie aanname voldoen omdat dit op dieselfde gasheer loop.
+- **WebSocket-beskerming wat net op Origin staatmaak** (`Origin: http://localhost` / `http://127.0.0.1`) sonder werklike kliëntverifikasie. ’n Plaaslike agent kan aan daardie aanname voldoen omdat dit op dieselfde gasheer loop.
 - **Uitsonderings vir middleware-verifikasie** vir `/api/ws`, `/api/mcp` of soortgelyke upgrade-paaie, met die aanname dat die WebSocket-handler later sal verifieer. Bevestig dat die handler dit werklik tydens die handshake/aanvaarding doen.
 - **Bedienerlanseringsparameters wat deur die kliënt beheer word**, soos `command`, `args`, omgewingsveranderlikes, plugin-paaie of geserialiseerde `StdioServerParams`-blobs.
 - **Die agent en blaaier wat op dieselfde masjien as die ontwikkelaar se beheerplatform loop.** Prompt injection of URL's/opmerkings wat deur ’n aanvaller beheer word, kan die afleweringsvektor word.
