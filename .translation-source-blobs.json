@@ -195,6 +195,7 @@
     "src/pentesting-web/registration-vulnerabilities.md": "cf0d0f79f49e5255b3d01f08b87cf4c95fae9a91",
     "src/pentesting-web/reverse-tab-nabbing.md": "b0bec77d5bd49833111ac2590119f89a3c4a4849",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
+    "src/pentesting-web/server-side-inclusion-edge-side-inclusion-injection.md": "10ff766835e1b6e51b53a3b5fc712d32995e702a",
     "src/pentesting-web/sql-injection/postgresql-injection/pl-pgsql-password-bruteforce.md": "98ed99a27e03f91c067b288a6a5ec1941773e1dc",
     "src/pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-languages.md": "386989b7aba16cf8c4608a8ce070e381b4f96a58",
     "src/pentesting-web/web-vulnerabilities-methodology.md": "3ed2e5eec4aa89c5657d784244608070b10ab2f2",
