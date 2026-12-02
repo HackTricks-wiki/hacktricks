@@ -355,9 +355,6 @@
 
 - [Credenciales de autenticación, UAC y EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Lista de verificación: escalada local de privilegios en Windows](windows-hardening/checklist-windows-privilege-escalation.md)
-- [Ejecución mediante Drop-Share de extensiones de VS Code](windows-hardening/vscode-extension-abuse.md)
-- [Abuso de extensiones VSIX de Visual Studio](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Ejecución de MSBuild en tiempo de diseño de proyectos de Visual Studio](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Escalada local de privilegios en Windows](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Abuso de actualizadores automáticos e IPC](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Robo arbitrario de tokens mediante RW del kernel](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [Redirección abierta](pentesting-web/open-redirect.md)
 - [Inyección ORM](pentesting-web/orm-injection.md)
 - [Contaminación de parámetros | Inyección JSON](pentesting-web/parameter-pollution.md)
-- [Inyecciones de números de teléfono](pentesting-web/phone-number-injections.md)
+- [Inyección de parámetros URI de número telefónico y normalización de OTP](pentesting-web/phone-number-injections.md)
 - [Vulnerabilidades de postMessage](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Bloquear la página principal para robar postMessage](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Evadir SOP con iframes - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ Seguridad de aplicaciones de escritorio
 
+- [Ejecución mediante Drop-Share de extensiones de VS Code](desktop-application-security/vscode-extension-abuse.md)
+- [Abuso de extensiones VSIX de Visual Studio](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Ejecución de MSBuild en tiempo de diseño de proyectos de Visual Studio](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Aplicaciones de escritorio Electron](desktop-application-security/electron-desktop-apps/README.md)
   - [Límites de confianza de la actualización automática de Electron](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Inyección de código local y manipulación de instantáneas en Electron](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
