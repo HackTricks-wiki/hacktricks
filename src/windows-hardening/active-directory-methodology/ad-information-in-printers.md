@@ -31,7 +31,7 @@ Một số blog nhập môn về chủ đề này:
 sudo nc -k -v -l -p 389     # Plain LDAP only
 ```
 
-Một `BindRequest` đơn giản có thể làm lộ bind DN và mật khẩu trong luồng BER, ngay cả khi máy chủ sau đó từ chối đăng nhập. Chỉ tra cứu ẩn danh hoặc đàm phán SASL thì không làm lộ mật khẩu được lưu.<sup>[[8]](#references)</sup>
+Một BindRequest đơn giản có thể làm lộ bind DN và mật khẩu trong luồng BER, ngay cả khi máy chủ sau đó từ chối đăng nhập. Chỉ tra cứu ẩn danh hoặc đàm phán SASL thì không làm lộ mật khẩu được lưu.<sup>[[8]](#references)</sup>
 
 Một trình nghe `nc` thông thường trên cổng 636/3269 sẽ nhận được TLS handshake, chứ không phải LDAP bind. LDAPS cần một endpoint hỗ trợ TLS. Chỉ xác thực certificate thì không ngăn được pass-back nếu máy in chấp nhận hostname đã thay đổi và endpoint mới có certificate hợp lệ cho hostname đó; client cũng phải giới hạn máy chủ nào được phép nhận thông tin xác thực đã lưu.<sup>[[8]](#references)</sup>
 

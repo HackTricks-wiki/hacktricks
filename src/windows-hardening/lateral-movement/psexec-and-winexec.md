@@ -39,7 +39,7 @@ sc.exe \\TARGET delete HTSvc
 
 Ghi chú:
 - Dự kiến gặp lỗi timeout khi khởi chạy EXE không phải service; quá trình thực thi vẫn diễn ra.
-- Để thân thiện hơn với OPSEC, ưu tiên các lệnh fileless (`cmd /c`, `powershell -enc`) hoặc xóa các artifact đã thả xuống.
+- Để thân thiện hơn với OPSEC, ưu tiên các lệnh fileless (cmd /c, powershell -enc) hoặc xóa các artifact đã thả xuống.
 
 Tìm các bước chi tiết hơn tại: https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-2-psexec-and-services/<sup>[[3]](#references)</sup>
 
