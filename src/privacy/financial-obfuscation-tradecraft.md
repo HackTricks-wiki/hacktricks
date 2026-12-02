@@ -1,158 +1,164 @@
-# Financial Obfuscation Tradecraft
+# <span class="translation-source-anchor" id="financial-obfuscation-tradecraft"></span>金融難読化の手口
 
 {{#include ../banners/hacktricks-training.md}}
 
-Payment privacy is an attribution problem, not a payment-brand problem. An operation leaves evidence when value is acquired, moved, converted, spent and delivered. A public-chain address can be pseudonymous while an exchange, card issuer, merchant, mobile device or shipping camera identifies the person behind it.
+決済のプライバシーは、決済ブランドの問題ではなく、帰属特定の問題です。価値が取得され、移動され、換金され、使用され、引き渡される過程で、作戦の痕跡が残ります。パブリックチェーンのアドレスは仮名性を保てても、取引所、カード発行会社、加盟店、モバイルデバイス、配送カメラによって、その背後にいる人物が特定されることがあります。
 
-このページでは、防御側が認識できるよう、サイバー犯罪や国家関連の作戦で使われる financial-obfuscation パターンを説明します。これは、マネーロンダリング、sanctions-evasion、false-identity、KYC-bypass の手順を提供するものでは**ありません**。
+このページでは、防御側が認識できるよう、サイバー犯罪や国家関連の作戦で使われる金融難読化のパターンを説明します。**マネーロンダリング、制裁回避、偽の身元の使用、KYC の回避手順は提供しません。**
 
-## The end-to-end value graph
+## <span class="translation-source-anchor" id="the-end-to-end-value-graph"></span>エンドツーエンドの価値フロー図
+
 ```text
 funding source -> acquisition -> transfer/layering -> conversion -> merchant/host -> delivery/use
-|              |                |                 |             |
-bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
+      |              |                |                 |             |
+ bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
 ```
-行為者は、観察者が両端を同時に確認できないようにしようとする。捜査側は逆に、各境界で記録を保存し、時刻・価値・手数料を正規化し、別々のペルソナが同じ仲介者、デバイス、アカウント、merchant、または送金先を再利用する**再収束点**を特定する。
 
-## Instruments and their real observers
+行為者は、観察者に両端を見られないようにしようとします。調査者は逆のことを行います。各境界で記録を保全し、時刻／価値／手数料を正規化して、別々のペルソナが同じ仲介者、デバイス、アカウント、加盟店、または送金先を再利用する**再収束点**を特定します。
 
-| Instrument | Hidden from merchant/public | Still visible to |
+## <span class="translation-source-anchor" id="instruments-and-their-real-observers"></span>金融手段と実際に観察できる者
+
+| 金融手段 | 加盟店／一般の人々から隠されるもの | それでも確認できる者 |
 |---|---|---|
-| Issuer virtual card/token | underlying card number | issuer, network/token provider, wallet, merchant account and delivery systems |
-| Prepaid/gift value | sometimes legal name at ordinary purchase | retailer/payment rail, activation/redemption service, cameras, device and delivery |
-| Cash | public ledger and remote issuer | counterparties, cameras, withdrawal/serial controls where applicable, physical search |
-| Bitcoin/new address | direct legal name | every blockchain observer; wallet/network peers; acquisition/off-ramp services |
-| CoinJoin/PayJoin | simple common-input/payment heuristics | public transaction, coordinator/peer/network metadata and later spending behavior |
-| Privacy coin | public sender/receiver/amount, depending on protocol | acquisition/off-ramp, wallet endpoint, network observer and counterparty |
-| Centralized mixer | direct deposit-to-withdraw link | mixer operator/logs, blockchain entry/exit sets and counterparties |
-| Cross-chain bridge/swap | continuity on one chain | both chains, bridge/swap service, timing/value and liquidity constraints |
-| OTC/P2P broker | direct exchange account in some cases | broker, communications, bank/cash movement, counterparties and devices |
+| 発行会社のバーチャルカード／トークン | 元のカード番号 | 発行会社、ネットワーク／トークンプロバイダー、ウォレット、加盟店アカウント、配送システム |
+| プリペイド／ギフト残高 | 通常の購入時には法的氏名が隠される場合がある | 小売店／決済レール、アクティベーション／引き換えサービス、監視カメラ、デバイス、配送 |
+| 現金 | 公開台帳と遠隔地の発行者 | 取引相手、監視カメラ、該当する場合は出金／シリアル番号の管理記録、物理的捜索 |
+| Bitcoin／新しいアドレス | 直接的な法的氏名 | すべてのブロックチェーン観察者、ウォレット／ネットワークのピア、取得／オフランプサービス |
+| CoinJoin／PayJoin | 単純な共通入力／支払いのヒューリスティック | 公開トランザクション、コーディネーター／ピア／ネットワークのメタデータ、その後の支払い行動 |
+| プライバシーコイン | プロトコルに応じて、公開送信者／受信者／金額 | 取得／オフランプ、ウォレットのエンドポイント、ネットワーク観察者、取引相手 |
+| 集中型ミキサー | 直接的な入金から出金へのリンク | ミキサー運営者／ログ、ブロックチェーンの入出金集合、取引相手 |
+| クロスチェーンブリッジ／スワップ | 1つのチェーン上での連続性 | 両方のチェーン、ブリッジ／スワップサービス、タイミング／価値、流動性の制約 |
+| OTC／P2Pブローカー | 場合によっては直接的な取引所アカウント | ブローカー、通信、銀行／現金の移動、取引相手、デバイス |
 
-## Cards, prepaid value, nominees and mules
+## <span class="translation-source-anchor" id="cards-prepaid-value-nominees-and-mules"></span>カード、プリペイド残高、名義人、マネーミュール
 
-### Virtual and masked cards
+### <span class="translation-source-anchor" id="virtual-and-masked-cards"></span>バーチャルカードとマスクされたカード
 
-発行者は、merchant に固定された、または使い捨てのカード番号を作成できる。これにより、merchant 側への露出と、merchant 間でのカード番号の再利用を減らせる。発行者は依然として、それを顧客、funding account、デバイス、IP、取引に紐付けられる。請求先表示、merchant account、配送先住所、ブラウザデータもリンク可能なままである。
+発行会社は、加盟店限定または使い捨てのカード番号を作成できます。これにより、加盟店に露出する情報や、複数の加盟店間で番号が再利用される可能性が減ります。発行会社は引き続き、その番号を顧客、資金源のアカウント、デバイス、IP、取引にひも付けます。請求明細の表示名、加盟店アカウント、配送先住所、ブラウザーデータは、引き続き関連付け可能です。
 
-「No-name」カードの宣伝は、匿名で決済できることを意味しない。規制対象の発行者や販売業者は、本人確認を行い、記録を保持し、地域・金額制限を設け、法的手続きに応じる場合がある。盗用された身元情報で取得したカードは identity theft を追加するだけであり、発行者・デバイス・merchant の telemetry を消し去るものではない。
+「氏名不要」のカードの宣伝は、匿名で決済できることを意味しません。規制対象の発行会社や販売業者は、本人確認を行い、記録を保持し、地域／金額の上限を設け、法的手続きに応じる場合があります。盗用した身元情報でカードを入手すると、身元情報の窃盗が加わるだけです。発行会社／デバイス／加盟店のテレメトリーがなくなるわけではありません。
 
-### Prepaid and gift value
+### <span class="translation-source-anchor" id="prepaid-and-gift-value"></span>プリペイド残高とギフト残高
 
-Prepaid card と gift code は、後の redemption を元の決済手段から分離する一方で、購入、activation、残高照会、redemption のイベントを伴う番号付きのオブジェクトを作り出す。重要なパターンには、大量購入、controls の直下に設定された額面の反復、遠隔地での迅速な redemption、1台のデバイスによる多数の残高照会、または多数のカードが1つの merchant/account に収束することなどがある。
+プリペイドカードやギフトコードは、その後の残高引き換えを元の支払い手段から切り離しますが、購入、アクティベーション、残高照会、引き換えのイベントが記録された番号付きの媒体を生み出します。注目すべきパターンには、まとめ買い、管理上限をわずかに下回る金額での繰り返し購入、離れた場所での迅速な引き換え、1台のデバイスによる多数の残高照会、または多数のカードが1つの加盟店／アカウントに収束することなどがあります。
 
-### Nominees, money mules and merchant fronts
+### <span class="translation-source-anchor" id="nominees-money-mules-and-merchant-fronts"></span>名義人、マネーミュール、加盟店を装う表向きの事業者
 
-Nominee または mule は、operator とサービスの間に位置するアカウントと法的身元を提供する。ネットワークでは、recruiter、account holder、payment processor、shell merchant、cash-out broker が階層化されることがある。これにより距離は生じるが、参加者が増えるたびに通信記録、手数料、行動上の不整合、協力する可能性のある証人が追加される。Front company は、設立、税務、銀行、役員、invoice、hosting、shipment の記録を生み出す。
+名義人またはマネーミュールは、行為者とサービスの間に位置するアカウントと法的身元を提供します。ネットワークには、勧誘者、アカウント保有者、決済処理業者、ペーパーカンパニーの加盟店、現金化ブローカーが階層的に関与することがあります。これにより距離は生まれますが、参加者が増えるたびに通信記録、手数料、行動の不整合、協力する可能性のある証人が増えます。表向きの会社は、設立、税務、銀行取引、役員、請求書、ホスティング、配送の記録も生み出します。
 
-Defender は、共有デバイス/IP、受取人の再利用、地理情報の矛盾、アカウント履歴と一致しない取引速度、循環送金、複数の無関係な送信者の収束、直後の onward movement を調査すべきである。名義上の account holder が支配的な行為者だと決めつけてはならない。役割の特定が必要な node として扱う。
+防御側は、共有デバイス／IP、受益者の再利用、地理的位置の矛盾、アカウント履歴にそぐわない取引頻度、循環送金、複数の無関係な送信者からの集約、直後の資金移動を調査すべきです。口座名義人が支配的な行為者だと決めつけず、役割の判定が必要なノードとして扱ってください。
 
-## Public-chain transaction-obfuscation patterns
+## <span class="translation-source-anchor" id="public-chain-transaction-obfuscation-patterns"></span>公開チェーンにおけるトランザクション難読化のパターン
 
-### Address rotation and coin control
+### <span class="translation-source-anchor" id="address-rotation-and-coin-control"></span>アドレスのローテーションとコインコントロール
 
-受取のたびに新しいアドレスを作成すれば、単純なアドレス再利用は防げるが、取引は common inputs、change detection、正確な価値・時刻、後の consolidation によって所有関係を結び付けられる可能性がある。**Coin control** により、wallet はどの output を使用するか選び、compartment 同士の結合を避けられる。これは hygiene を改善するが、すでに公開されたリンクを消すことはできない。
+入金ごとに新しいアドレスを作成すれば、単純なアドレス再利用は防げますが、共通入力、釣り銭の特定、正確な金額／時刻、その後の集約によって、トランザクション間で所有者のつながりが判明する可能性はあります。**コインコントロール**を使うと、ウォレットで支出するアウトプットを選択し、区分間の結合を避けることができます。これは運用上の衛生状態を改善しますが、すでに公開されたリンクを取り除くことはできません。
 
-### Peel chains
+### <span class="translation-source-anchor" id="peel-chains"></span>ピールチェーン
 
-Peel chain は、大きな残高を繰り返し使用し、少額を外部へ送る一方で、残りを新しいアドレスへ戻す。
+ピールチェーンでは、大きな残高を繰り返し支出し、少額を外部に送り、残りを新しいアドレスに戻します。
+
 ```text
 100 -> payment 3 + change 97
-97 -> payment 4 + change 93
-93 -> payment 2 + change 91 -> ...
+ 97 -> payment 4 + change 93
+ 93 -> payment 2 + change 91 -> ...
 ```
-アドレスは各ステップで変化しますが、価値の連続性、送金間隔、トランザクション構造から、認識可能なチェーンを形成することがよくあります。正規の exchange hot wallet も同様の挙動を示すことがあるため、帰属には service/context の証拠が必要です。DOJ は、DPRK に関連する没収案件で peel-chain analysis を使用しています。<sup>[[1]](#references)</sup>
 
-### Structuring and fan-out/fan-in
+アドレスは各ステップで変わりますが、価値の連続性、送金の間隔、取引構造から、認識可能なチェーンが形成されることがよくあります。正規の取引所のホットウォレットも同様の挙動を示すことがあるため、帰属の判断にはサービスや文脈に関する証拠が必要です。DOJは、北朝鮮関連の没収事件でピールチェーン分析を用いています。<sup>[[1]](#references)</sup>
 
-- **Fan-out:** 1つの送金元が多数のアドレスに分散し、調査の負担を増やしたり、並行した換金に備えたりします。
-- **Fan-in:** 多数の送金元が1つの collector に集約され、共通の管理主体または service が明らかになります。
-- **Structuring:** 繰り返し少額送金を行い、監視 threshold を避けたり、通常の取引量に紛れ込ませたりします。
-- **Commingling:** 不正資金と無関係な資金が wallet、pool、または service を共有するため、単純な比例配分による主張は危険です。
+### <span class="translation-source-anchor" id="structuring-and-fan-outfan-in"></span>ストラクチャリングとファンアウト／ファンイン
 
-Graph の形状は手掛かりであり、証明ではありません。Analyst は、手数料、UTXO/account model、service の挙動、change の慣行を考慮すべきです。
+- **ファンアウト：** 1つの送信元から多数のアドレスに分割し、捜査の負担を増やしたり、並行した換金に備えたりする。
+- **ファンイン：** 多数の送信元から1つの集約先に資金を集め、共通の管理主体やサービスを明らかにする。
+- **ストラクチャリング：** 審査のしきい値を回避したり、通常の取引量に紛れ込ませたりするため、少額の送金を繰り返す。
+- **混在化：** 不正資金と無関係な資金をウォレット、プール、またはサービスで混在させることで、単純な比例配分に基づく主張を危うくする。
 
-### CoinJoin and PayJoin
+グラフの形状は手掛かりであり、証明ではありません。分析者は、手数料、UTXO／アカウントモデル、サービスの挙動、釣り銭の慣行を考慮する必要があります。
 
-一般的な CoinJoin では、複数の参加者が inputs を提供し、1つの協調的な transaction 内で outputs を受け取ります。多くの場合、output の額面は等しくなります。これにより、transaction 内の各 input と output にそれぞれ1人の所有者がいるという前提が崩れます。匿名性集合は参加者数とその後の挙動によって制限されます。不均等な change、toxic change、consolidation、または既知の service を経由することで、リンクが再び確立される可能性があります。
+### <span class="translation-source-anchor" id="coinjoin-and-payjoin"></span>CoinJoinとPayJoin
 
-PayJoin は、支払者と受取人の双方が inputs を提供するよう通常の payment を変更し、その transaction に対する common-input ownership heuristic を直接無効化します。これは主に payment privacy protocol であり、大規模な laundering service ではありません。Detection では、すべての inputs が共同所有されていると断定することを避け、誤った cluster を強制的に作るのではなく、不確実性を示すべきです。
+一般的なCoinJoinでは、複数の参加者が1つの共同トランザクションに入力を提供し、多くの場合、同額面の出力を受け取ります。これにより、1つのトランザクション内のすべての入力と出力が1人の所有者に属するという前提が崩れます。匿名性集合は、参加者数やその後の行動によって制限されます。不均等な釣り銭、汚染された釣り銭、資金の集約、既知のサービスを経由することによって、再び関連性が明らかになる場合があります。
 
-### Centralized mixers and tumblers
+PayJoinは通常の支払いを変更し、支払人と受取人の双方が入力を提供するようにすることで、そのトランザクションにおける共通入力所有のヒューリスティックを直接無効化します。これは主に支払いのプライバシープロトコルであり、大量の資金洗浄サービスではありません。検出にあたっては、すべての入力が共同所有であると断定することを避け、誤ったクラスターを強制的に作るのではなく、不確実性を示す必要があります。
 
-Centralized mixer は deposits を受け入れ、通常は手数料と遅延を差し引いた後、pooled reserve から異なる coins を支払います。その privacy は、pool の規模、withdrawal policy、logs、operator の誠実性、差し押さえへの耐性に依存します。Entry と exit のタイミングおよび価値の分析、deposit addresses、service wallet の clustering、records によって対象範囲を絞り込める可能性があります。Operator が資金を盗んだり、完全な対応表を保持したりすることもあります。
+### <span class="translation-source-anchor" id="centralized-mixers-and-tumblers"></span>中央集権型ミキサーとタンブラー
 
-法的リスクは重大であり、jurisdiction ごとに異なります。ChipMixer、Samourai Wallet、Tornado Cash の developers/operators に対する DOJ の事案、および変化する sanctions litigation は、protocol、custody、control、money-transmission に関する事実が重要であることを示しています。「decentralized」という label は、法的な結論ではありません。<sup>[[2]](#references)</sup>
+中央集権型ミキサーは預け入れを受け付け、手数料や遅延を挟んだ後、プールされた準備金から別のコインを支払います。そのプライバシーは、プールの規模、出金ポリシー、ログ、運営者の誠実さ、差し押さえへの耐性に左右されます。入出金の時刻や金額の分析、預け入れアドレス、サービスのウォレットクラスタリング、記録によって、候補を絞り込めることがあります。運営者は資金を盗んだり、完全な対応表を保持したりする可能性があります。
 
-### Cross-chain hopping, swaps and bridges
+法的リスクは重大で、法域によって異なります。ChipMixer、Samourai Wallet、Tornado Cashの開発者や運営者に対するDOJの訴訟、および変化する制裁関連訴訟は、プロトコル、カストディ、管理権、資金移動に関する事実が重要であることを示しています。「分散型」といった呼称は、法的な結論ではありません。<sup>[[2]](#references)</sup>
 
-Chain hopping は asset を交換したり bridge 経由で移動させたりすることで、1つの ledger に対する query を分断しますが、economic continuity までは分断しません。
+### <span class="translation-source-anchor" id="cross-chain-hopping-swaps-and-bridges"></span>クロスチェーン移動、スワップ、ブリッジ
+
+チェーン間移動では、資産を交換するか、ブリッジを通じて移動させます。これにより、単一台帳上での追跡は途切れますが、経済的な連続性は失われません。
+
 ```text
 chain A deposit -> bridge/swap event -> chain B issuance/withdrawal
-t0, amount A                    t1, amount B - fees
+        t0, amount A                    t1, amount B - fees
 ```
-アナリストは、bridge contracts/service deposit addresses、transaction order、time window、exchange rate、fees、liquidity、unique amountを相関分析する。Repeated swapsは曖昧性を高める一方、provider/API/wallet telemetryを追加する可能性がある。FATFは、suspicious contextと組み合わさった場合、chain hopping、mixers、peer-to-peer services、anonymity-enhanced currenciesをrisk indicatorsとして明確に挙げている。<sup>[[3]](#references)</sup>
 
-### NFTs、gambling、merchant purchases
+アナリストは、ブリッジのコントラクト／サービスの入金アドレス、取引の順序、時間枠、為替レート、手数料、流動性、固有の金額を照合します。スワップを繰り返すと曖昧さが増すことがありますが、同時にプロバイダー／API／ウォレットのテレメトリも増加します。FATFは、疑わしい状況と組み合わさった場合、チェーンホッピング、ミキサー、ピアツーピアサービス、匿名性を強化した通貨をリスク指標として明確に挙げています。<sup>[[3]](#references)</sup>
 
-Self-dealingまたはcollusive NFT tradesは、資金に見かけ上のsale narrativeを与える可能性がある。gamblingではdepositをwithdrawalと交換でき、goodsはdigital valueを再販売可能なinventoryへ変換できる。これらの経路には、marketplace accounts、creator/royalty links、wash-trading graphs、odds/play history、device logs、delivery、resale evidenceが残る。lossまたはfeeが発生したことは、provenanceが消失した証拠ではない。
+### <span class="translation-source-anchor" id="nftsgamblingmerchant-purchases"></span><span class="translation-source-anchor" id="nfts-gambling-and-merchant-purchases"></span>NFT、ギャンブル、加盟店での購入
 
-## Privacy-preserving cryptocurrencies
+自己取引や共謀によるNFT取引は、資金に見かけ上の売却経緯を与えることがあります。ギャンブルでは入金を出金に交換でき、商品の購入ではデジタル価値を転売可能な在庫に変えることができます。こうした経路には、マーケットプレイスのアカウント、クリエイター／ロイヤリティの関連付け、ウォッシュトレードのグラフ、賭けのオッズ／プレイ履歴、デバイスログ、配送および転売の証拠が残ります。損失や手数料は、資金の出所を示す情報が消えた証拠にはなりません。
 
-Privacy protocolsは技術的に異なる。
+## <span class="translation-source-anchor" id="privacy-preserving-cryptocurrencies"></span>プライバシー保護型暗号資産
 
-- **Monero**はone-time addresses、ring signatures、confidential amountsを使用し、公開されたsender/receiver/amountの可視性を低下させる。network observation、wallet compromise、acquisition/off-ramp、counterparty recordsは、これらのon-chain protectionsの対象外として残る。
-- **Zcash shielded pools**は、shielded transactionsが使用された場合、sender、receiver、amountを隠せる。transparent addressesとpool間の移行は公開されたままであり、利用パターンは実効的なanonymity setに影響する。
-- **Bitcoin**はデフォルトでは透明である。New addresses、CoinJoin、PayJoin、Lightningは個別のlinkage assumptionsを変えるが、すべてのlayerをprivateにするわけではない。
+プライバシープロトコルには、技術的な違いがあります。
 
-Privacy technologyには、正当な安全上および商業上の用途がある。investigative perspectiveでは、ledgerが提供する情報が少ないほど、endpoint、service、network、human evidenceが重要になる。privacy-preserving protocolを選択したことだけから、犯罪性を推測してはならない。
+- **Monero**はワンタイムアドレス、リング署名、秘匿額を使用し、公開された送信者／受信者／金額の可視性を低減します。ネットワークの観測、ウォレットの侵害、取得／換金経路、取引相手の記録は、こうしたオンチェーン保護の対象外として残ります。
+- **Zcashのシールドプール**では、シールド取引を利用すると送信者、受信者、金額を隠せます。透明アドレスとプール間の移動は引き続き公開され、利用パターンは実効的な匿名性集合に影響します。
+- **Bitcoin**はデフォルトで透明です。新しいアドレス、CoinJoin、PayJoin、Lightningは特定の関連付けに関する前提を変えますが、すべてのレイヤーをプライベートにするわけではありません。
 
-## DPRK multi-layer case model
+プライバシー技術には、正当な安全上および商業上の用途があります。捜査の観点からは、台帳から得られる情報が少ないほど、エンドポイント、サービス、ネットワーク、人に関する証拠がより重要になります。プライバシー保護型プロトコルを選んだことだけから、犯罪性を推定してはなりません。
 
-公開されたDOJのallegationsおよびforfeiture actionsは、1つのtrickではなく、複合的なprocessを説明している。<sup>[[4]](#references)</sup><sup>[[5]](#references)</sup>
+## <span class="translation-source-anchor" id="dprk-multi-layer-case-model"></span>DPRKの多層ケースモデル
 
-1. workersは、fictitious/stolen identity materialとVPNを使用してremote employmentを得た。
-2. employersは、stablecoinsを含むcryptocurrencyで支払った。
-3. fundsは小額に分散され、chainsまたはtokensを跨ぎ、NFTsを購入し、またはcommingledされた。
-4. その他のstolen fundsはmixersに流入した。
-5. OTC tradersとfront companiesは、valueをfiat paymentsまたはgoodsへ変換した。
-6. 繰り返し利用されたfacilitators、accounts、blockchain pathsにより、investigatorsは各layerを再接続できた。
+公表されたDOJの申し立てと没収措置は、単一の手口ではなく、複合的なプロセスを説明しています。<sup>[[4]](#references)</sup><sup>[[5]](#references)</sup>
 
-Treasuryは、LazarusがAxie Infinity/Ronin theftの一部を処理するためにBlender.ioを使用したと述べている。一方、FBIはaddressesを公開し、bridges、exchanges、RPC operators、analytics firmsに対して、後続のTraderTraitor theftsに関連するfundsをblockするよう要請した。<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
+1. 労働者は、架空または盗難された身分証明資料とVPNを使って、リモート雇用を得ていた。
+2. 雇用主は、ステーブルコインを含む暗号資産で報酬を支払っていた。
+3. 資金は少額に分割して移動され、チェーンやトークンをまたぎ、NFTの購入に使われるか、混合されていた。
+4. 盗まれた別の資金がミキサーに流入していた。
+5. OTCトレーダーやフロント企業が、価値を法定通貨の支払いや商品に換えていた。
+6. 共通の仲介者、アカウント、ブロックチェーン上の経路によって、捜査当局は各レイヤーを再び結び付けることができた。
 
-教訓は双方向である。state actorsは通常のcommercial/criminal servicesを利用し、public blockchainsは、当初namesが不明であってもdefendersがvalueを追跡することを可能にする。
+財務省は、LazarusがAxie Infinity/Roninの窃盗資金の一部を処理するためにBlender.ioを利用したと述べています。一方、FBIはアドレスを公表し、後に発生したTraderTraitorの窃盗に関連する資金をブロックするよう、ブリッジ、取引所、RPCオペレーター、分析企業に呼びかけています。<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
-## Detection workflow
+ここから得られる教訓は双方向です。国家主体は一般的な商業サービス／犯罪サービスを利用し、公開ブロックチェーンによって、防御側は当初名前が分からなくても価値の流れを追跡できます。
 
-1. **raw transaction identifiersとrecordsを保存する。** Screenshotsと丸められたfiat valuesでは不十分である。
-2. **assetsとtimeをnormalizeする。** chain、token contract、units、block time、service time zone、fees、exchange-rate sourceを記録する。
-3. **evidence confidenceをlabel付けする。** service-published address、deterministic contract event、clustering heuristic、external intelligenceを区別する。
-4. **両方向をtraceする。** funding origin、immediate dispersal、reconvergence、bridge exits、service deposits、spend/deliveryを見つける。
-5. **off-chain evidenceを結合する。** Account KYC、device、IP、support tickets、API keys、bank/payment、shipping、communication recordsによって、曖昧性が解消されることが多い。
-6. **alternative explanationsを検証する。** Exchanges、custodians、payroll、privacy protocolsは、common beneficial ownershipがなくてもfan-in/outまたはco-spendsを生じさせる可能性がある。
-7. **早期に終了せずmonitorする。** dormant outputは、後にserviceへ到達した時点でattributableになる可能性がある。
-8. **counselとともに現行のsanctions/AML obligationsを適用する。** Rulesとdesignationsは変更される。historical associationは、current legal analysisの代替ではない。
+## <span class="translation-source-anchor" id="detection-workflow"></span>検知ワークフロー
 
-## Safe red-team procurement model
+1. **生の取引識別子と記録を保全する。** スクリーンショットや丸めた法定通貨換算額では不十分です。
+2. **資産と時刻を正規化する。** チェーン、トークンコントラクト、単位、ブロック時刻、サービスのタイムゾーン、手数料、為替レートの情報源を記録します。
+3. **証拠の確度をラベル付けする。** サービスが公表したアドレス、決定論的なコントラクトイベント、クラスタリングのヒューリスティック、外部インテリジェンスを区別します。
+4. **両方向を追跡する。** 資金の出所、直後の分散、再集約、ブリッジの出金先、サービスへの入金、支出／配送を特定します。
+5. **オフチェーンの証拠を結び付ける。** アカウントのKYC、デバイス、IP、サポートチケット、APIキー、銀行／決済、配送、通信の記録によって、曖昧さが解消されることはよくあります。
+6. **別の説明を検証する。** 取引所、カストディアン、給与支払い、プライバシープロトコルにより、実質的所有者が共通でなくても、資金の合流／分散や共同支出が発生する場合があります。
+7. **早まって調査を終了せず、監視を続ける。** 休眠中のアウトプットも、後にサービスへ送られれば帰属先を特定できることがあります。
+8. **弁護士とともに、現行の制裁／AML上の義務を適用する。** 規則や指定は変化します。過去の関連性は、現時点の法的分析の代わりにはなりません。
 
-authorized teamは、engagement controllerがaccountabilityを維持する一方で、target SOCに自身のhosting paymentを認識させない必要がある場合がある。
+## <span class="translation-source-anchor" id="safe-red-team-procurement-model"></span>安全なレッドチーム調達モデル
 
-- engagement-specific organization cardまたはdocumented corporate walletを使用する。
-- billing、tax、provider recordsを正確に保つ。
-- operatorをprocurement dutiesから分離し、attribution mapへのaccessを制限する。
-- mule、false identity、stolen card、sanctions workaround、unlicensed exchangerを決して使用しない。
-- asset、amount、owner、service、date、refund path、teardown evidenceを記録する。
-- exercise後、関連するpayment/provider indicatorsをcontrollerに開示する。
+許可を得たチームでは、エンゲージメント管理者が説明責任を保持しつつ、標的のSOCにホスティングの支払いを認識させない必要がある場合があります。
 
-これにより作られるのは、**exercise participantに対するblindness**であり、law、provider、governanceに対するblindnessではない。
+- エンゲージメント専用の組織カードまたは記録のある法人ウォレットを使用する。
+- 請求、税務、プロバイダーの記録を正確に保つ。
+- オペレーターを調達業務から分離し、帰属関係マップへのアクセスを制限する。
+- 名義貸し、偽の身元、盗難カード、制裁回避策、無許可の交換業者を決して利用しない。
+- 資産、金額、所有者、サービス、日付、返金経路、撤去の証拠を記録する。
+- 演習後、関連する支払い／プロバイダー指標を管理者に開示する。
+
+これは、**演習参加者を特定できない状態**を作るのであって、法律、プロバイダー、ガバナンスから見えなくするものではありません。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [US DOJ — Cryptocurrency Enforcement Framework（peel-chain exampleおよびDPRK investigations）](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
-- [2] [US DOJ — ChipMixer takedown](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)
-- [3] [FATF — Virtual Assets Red Flag Indicators](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
-- [4] [US DOJ — DPRK Foreign Trade Bank representative charged in crypto-laundering conspiracies](https://www.justice.gov/archives/opa/pr/north-korean-foreign-trade-bank-representative-charged-crypto-laundering-conspiracies)
-- [5] [US DOJ — Forfeiture complaint concerning $7.74 million allegedly laundered for DPRK](https://www.justice.gov/usao-dc/pr/department-files-civil-forfeiture-complaint-against-more-774-million-laundered-behalf-0)
-- [6] [US Treasury — Blender.io sanctions and Lazarus funds](https://home.treasury.gov/news/press-releases/jy0768)
-- [7] [FBI — North Korea responsible for the 2025 Bybit theft](https://www.fbi.gov/investigate/cyber/alerts/2025/north-korea-responsible-for-1-5-billion-bybit-hack)
-- [8] [FinCEN — Application of regulations to virtual-currency users, administrators and exchangers](https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering)
+- [1] [米国司法省 — 暗号資産の執行フレームワーク（ピールチェーンの例とDPRKの捜査）](https://www.justice.gov/archives/ag/page/file/1326061/dl?inline=)
+- [2] [米国司法省 — ChipMixerの摘発](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3)
+- [3] [FATF — 仮想資産のレッドフラッグ指標](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
+- [4] [米国司法省 — DPRK外国貿易銀行の代表者、暗号資産を利用したマネーロンダリングの共謀で起訴](https://www.justice.gov/archives/opa/pr/north-korean-foreign-trade-bank-representative-charged-crypto-laundering-conspiracies)
+- [5] [米国司法省 — DPRKのためにマネーロンダリングされたとされる774万ドルの民事没収訴状](https://www.justice.gov/usao-dc/pr/department-files-civil-forfeiture-complaint-against-more-774-million-laundered-behalf-0)
+- [6] [米国財務省 — Blender.ioへの制裁とLazarusの資金](https://home.treasury.gov/news/press-releases/jy0768)
+- [7] [FBI — 北朝鮮が2025年のBybit窃盗に関与](https://www.fbi.gov/investigate/cyber/alerts/2025/north-korea-responsible-for-1-5-billion-bybit-hack)
+- [8] [FinCEN — 仮想通貨の利用者、管理者、交換業者への規制の適用](https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering)
 {{#include ../banners/hacktricks-training.md}}
