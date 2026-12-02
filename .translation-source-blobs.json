@@ -48,6 +48,7 @@
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-defense-monitoring-and-wids.md": "b8f00aac3532a40ce341727dacbe90205b4188d7",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-fundamentals.md": "ba9a945d1ad10aa4cfa44b1436722d8ed8d3fe5c",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wifi-reconnaissance-and-wardriving.md": "7519e0f1209f0fef38ead9062c65ff5131636eae",
     "src/generic-methodologies-and-resources/phishing-methodology/detecting-phising.md": "34901bbabf94238fe2bf8963e5a42b571d698021",
     "src/generic-methodologies-and-resources/python/basic-python.md": "f8171da4246ddba8761d62acb0ea724df804a22c",
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
