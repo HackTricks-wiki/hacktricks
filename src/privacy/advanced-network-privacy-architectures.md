@@ -27,14 +27,14 @@ Bu nedenle ileri düzey hedef **bilginin ayrıştırılmasıdır**: hiçbir ordi
 İki operator'lü relay pattern'i, dar kapsamlı bir application için tek bir VPN'den daha iyi performans gösterebilir:
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
 Apple Private Relay dağıtılmış bir örnektir: Apple ingress işlemini yürütürken farklı bir content provider egress işlemini yürütür; bu nedenle normalde hiçbiri hem istemci IP adresini hem de browsing hedefini görmez.<sup>[[1]](#references)</sup> Bu, tüm cihazlar için bir anonymity network değil, ürüne özgü bir Safari/DNS privacy service'tir ve coarse region bilgisini kasıtlı olarak korur.
 
