@@ -36,14 +36,14 @@ NIST-ov IoT baseline objedinjuje identifikaciju uređaja, konfiguraciju, zaštit
 ## Referentna arhitektura
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 Gateway mora znati koji je imenovani operator pristupio kom imenovanom uređaju. Terenskom čvoru je za rendezvous potrebna samo credential za uređaj. On nikada ne saznaje izvornu adresu operatora niti authentication secret, a operator na njega nikada ne kopira privatni management key. Time se smanjuje lična veza koja se može rekonstruisati **iz terenskog skladišta**, bez uništavanja odgovornosti u okviru vežbe.
 

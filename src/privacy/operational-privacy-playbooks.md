@@ -83,9 +83,9 @@ Cilj: smanjiti otkrivanje podataka trgovcu ili javnosti uz ispunjavanje obaveza 
 1. Navedite ko ne sme saznati šta: javnost, trgovac, payment intermediary, poslodavac/familijarni delegate naloga, dostavna služba ili blockchain posmatrač.
 2. Proverite lokalna pravila, primaoca/drugu stranu, uslove provajdera, cash limits i potrebe vođenja evidencije.
 3. Izaberite rail:
-- gotovinu za prihvaćena zakonita lokalna plaćanja bez zapisa payment network-a;
-- regulisanu virtuelnu karticu ili karticu specifičnu za trgovca za online credential separation;
-- cryptocurrency tek nakon analize acquisition, ledger, wallet backend, network, counterparty i veza sa kasnijom potrošnjom.
+   - gotovinu za prihvaćena zakonita lokalna plaćanja bez zapisa payment network-a;
+   - regulisanu virtuelnu karticu ili karticu specifičnu za trgovca za online credential separation;
+   - cryptocurrency tek nakon analize acquisition, ledger, wallet backend, network, counterparty i veza sa kasnijom potrošnjom.
 4. Koristite tačne obavezne podatke i izostavite samo opcione loyalty/marketing podatke. Nemojte koristiti identitet/adresu druge osobe niti deliti transakciju oko praga.
 5. Odvojite merchant browser/account context i izbegavajte nepovezani social login, loyalty ili lične recovery channels.
 6. Potvrdite šta se pojavljuje na izvodima, računima, obaveštenjima, dostavi i javnim listama donatora.

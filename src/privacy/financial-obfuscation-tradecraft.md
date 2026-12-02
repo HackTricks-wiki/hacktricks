@@ -9,8 +9,8 @@ Ova stranica objašnjava obrasce finansijskog prikrivanja koji se koriste u cybe
 ## Graf vrednosti od početka do kraja
 ```text
 funding source -> acquisition -> transfer/layering -> conversion -> merchant/host -> delivery/use
-|              |                |                 |             |
-bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
+      |              |                |                 |             |
+ bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
 ```
 Akter pokušava da spreči bilo kog posmatrača da vidi oba kraja. Istražitelji rade suprotno: čuvaju zapise na svakoj granici, normalizuju vreme/vrednost/naknade i identifikuju **tačku ponovnog spajanja** gde različite persone ponovo koriste istog posrednika, uređaj, nalog, trgovca ili odredište.
 
@@ -57,8 +57,8 @@ Kreiranje novog addressa za svaki prijem sprečava trivijalnu ponovnu upotrebu a
 Peel chain neprekidno troši veliki saldo, šaljući manji iznos ka spolja i vraćajući ostatak na novi address:
 ```text
 100 -> payment 3 + change 97
-97 -> payment 4 + change 93
-93 -> payment 2 + change 91 -> ...
+ 97 -> payment 4 + change 93
+ 93 -> payment 2 + change 91 -> ...
 ```
 Adresa se menja u svakom koraku, ali kontinuitet vrednosti, ritam i struktura transakcija često formiraju prepoznatljiv lanac. Legitimni hot wallets menjačnica mogu se ponašati slično, pa atribucija zahteva dokaze o servisu/kontekstu. DOJ je koristio analizu peel-chain obrazaca u slučajevima zaplene imovine povezanim sa DPRK.<sup>[[1]](#references)</sup>
 
@@ -88,7 +88,7 @@ Pravna izloženost je značajna i zavisi od jurisdikcije. Slučajevi DOJ protiv 
 Chain hopping konvertuje imovinu ili je prebacuje kroz bridge, čime prekida upit nad jednom ledger evidencijom, ali ne i ekonomsku kontinuitet:
 ```text
 chain A deposit -> bridge/swap event -> chain B issuance/withdrawal
-t0, amount A                    t1, amount B - fees
+        t0, amount A                    t1, amount B - fees
 ```
 Analitičari povezuju bridge contracts/service deposit addresses, redosled transakcija, vremenski prozor, kurs, naknade, likvidnost i jedinstveni iznos. Ponovljeni swaps mogu povećati nejasnoću, uz dodavanje telemetrije provajdera/API-ja/wallet-a. FATF posebno navodi chain hopping, mixers, peer-to-peer services i anonymity-enhanced currencies kao indikatore rizika kada se kombinuju sa sumnjivim kontekstom.<sup>[[3]](#references)</sup>
 

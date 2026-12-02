@@ -23,15 +23,15 @@ docker network create ht-orb-target
 docker run -d --name ht-orb-target --network ht-orb-target nginx:alpine
 
 docker run -d --name ht-orb-r2 --network ht-orb-transit \
-alpine/socat -d -d TCP-LISTEN:8080,fork,reuseaddr TCP:ht-orb-target:80
+  alpine/socat -d -d TCP-LISTEN:8080,fork,reuseaddr TCP:ht-orb-target:80
 docker network connect ht-orb-target ht-orb-r2
 
 docker run -d --name ht-orb-r1 --network ht-orb-entry \
-alpine/socat -d -d TCP-LISTEN:8080,fork,reuseaddr TCP:ht-orb-r2:8080
+  alpine/socat -d -d TCP-LISTEN:8080,fork,reuseaddr TCP:ht-orb-r2:8080
 docker network connect ht-orb-transit ht-orb-r1
 
 docker run --rm --network ht-orb-entry curlimages/curl:latest \
--sS http://ht-orb-r1:8080/ >/dev/null
+  -sS http://ht-orb-r1:8080/ >/dev/null
 ```
 ### Proverite granice vidljivosti
 ```bash
@@ -39,7 +39,7 @@ docker logs ht-orb-target
 docker logs ht-orb-r1
 docker logs ht-orb-r2
 docker inspect -f '{{range .NetworkSettings.Networks}}{{.NetworkID}} {{.IPAddress}}{{println}}{{end}}' \
-ht-orb-r1 ht-orb-r2 ht-orb-target
+  ht-orb-r1 ht-orb-r2 ht-orb-target
 ```
 Očekivani rezultat: Nginx beleži adresu `ht-orb-r2` na `ht-orb-target`, a ne adresu jednokratnog klijenta. Relay dnevnici prikazuju veze samo iz njihove susedne mreže. Inspekcija Docker kontrolne ravni i dalje rekonstruiše čitavu putanju — analogno dokazima provajdera/kontrolera.
 
@@ -63,34 +63,34 @@ docker network rm ht-orb-entry ht-orb-transit ht-orb-target
 ```bash
 ht_front_dir="$(mktemp -d)"
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
--subj '/CN=front.lab' \
--keyout "$ht_front_dir/key.pem" -out "$ht_front_dir/cert.pem"
+  -subj '/CN=front.lab' \
+  -keyout "$ht_front_dir/key.pem" -out "$ht_front_dir/cert.pem"
 
 cat >"$ht_front_dir/default.conf" <<'EOF'
 log_format routing '$remote_addr sni=$ssl_server_name host=$host request="$request"';
 server {
-listen 443 ssl;
-server_name front.lab;
-ssl_certificate /etc/nginx/tls/cert.pem;
-ssl_certificate_key /etc/nginx/tls/key.pem;
-access_log /var/log/nginx/access.log routing;
-location / {
-if ($host != origin.lab) { return 404; }
-proxy_pass http://ht-front-target:80;
-}
+    listen 443 ssl;
+    server_name front.lab;
+    ssl_certificate /etc/nginx/tls/cert.pem;
+    ssl_certificate_key /etc/nginx/tls/key.pem;
+    access_log /var/log/nginx/access.log routing;
+    location / {
+        if ($host != origin.lab) { return 404; }
+        proxy_pass http://ht-front-target:80;
+    }
 }
 EOF
 
 docker network create ht-front-net
 docker run -d --name ht-front-target --network ht-front-net nginx:alpine
 docker run -d --name ht-front-edge --network ht-front-net -p 127.0.0.1:8443:443 \
--v "$ht_front_dir/default.conf:/etc/nginx/conf.d/default.conf:ro" \
--v "$ht_front_dir:/etc/nginx/tls:ro" nginx:alpine
+  -v "$ht_front_dir/default.conf:/etc/nginx/conf.d/default.conf:ro" \
+  -v "$ht_front_dir:/etc/nginx/tls:ro" nginx:alpine
 ```
 ### Pošalji i posmatraj neslaganje
 ```bash
 curl -k --resolve front.lab:8443:127.0.0.1 \
--H 'Host: origin.lab' https://front.lab:8443/
+  -H 'Host: origin.lab' https://front.lab:8443/
 docker logs ht-front-edge
 ```
 Očekivana polja dnevnika uključuju `sni=front.lab host=origin.lab`. Snimak paketa između klijenta i edge-a otkriva SNI osim ako se koristi ECH; HTTP Host je šifrovan na toj vezi. Edge koji terminira vezu vidi oba.
@@ -118,9 +118,9 @@ rm -rf -- "$ht_front_dir"
 ht_dns_dir="$(mktemp -d)"
 cat >"$ht_dns_dir/Corefile" <<'EOF'
 .:53 {
-log
-errors
-file /zones/db.lab lab
+    log
+    errors
+    file /zones/db.lab lab
 }
 EOF
 
@@ -136,11 +136,11 @@ flux 5 IN A 203.0.113.30
 EOF
 
 docker run -d --name ht-flux-dns -p 127.0.0.1:1053:53/udp \
--v "$ht_dns_dir/Corefile:/Corefile:ro" \
--v "$ht_dns_dir/zones:/zones:ro" coredns/coredns:latest -conf /Corefile
+  -v "$ht_dns_dir/Corefile:/Corefile:ro" \
+  -v "$ht_dns_dir/zones:/zones:ro" coredns/coredns:latest -conf /Corefile
 
 for query_number in 1 2 3 4 5; do
-dig @127.0.0.1 -p 1053 flux.lab A +noall +answer
+  dig @127.0.0.1 -p 1053 flux.lab A +noall +answer
 done
 docker logs ht-flux-dns
 ```
@@ -195,10 +195,10 @@ docker network create ht-ddr-net
 docker run -d --name ht-ddr-c2 --network ht-ddr-net nginx:alpine
 
 docker run -d --name ht-ddr-web --network ht-ddr-net python:3-alpine \
-sh -c 'mkdir -p /srv && printf aHR0cDovL2h0LWRkci1jMjo4MC8= > /srv/profile.txt && python -m http.server 8000 -d /srv'
+  sh -c 'mkdir -p /srv && printf aHR0cDovL2h0LWRkci1jMjo4MC8= > /srv/profile.txt && python -m http.server 8000 -d /srv'
 
 docker run --rm --name ht-ddr-client --network ht-ddr-net python:3-alpine \
-python -c 'import base64,urllib.request; p=urllib.request.urlopen("http://ht-ddr-web:8000/profile.txt").read(); u=base64.b64decode(p).decode(); print(urllib.request.urlopen(u).status)'
+  python -c 'import base64,urllib.request; p=urllib.request.urlopen("http://ht-ddr-web:8000/profile.txt").read(); u=base64.b64decode(p).decode(); print(urllib.request.urlopen(u).status)'
 
 docker logs ht-ddr-web
 docker logs ht-ddr-c2
@@ -235,12 +235,12 @@ import csv, sys
 edges = list(csv.DictReader(open(sys.argv[1], newline="")))
 frontier, seen = {"theft"}, set()
 while frontier:
-src = frontier.pop()
-for e in edges:
-if e["source"] == src and (src, e["destination"]) not in seen:
-seen.add((src, e["destination"]))
-print(f'{e["time"]} {e["chain"]}: {src} -> {e["destination"]} {e["amount"]} [{e["label"]}]')
-frontier.add(e["destination"])
+    src = frontier.pop()
+    for e in edges:
+        if e["source"] == src and (src, e["destination"]) not in seen:
+            seen.add((src, e["destination"]))
+            print(f'{e["time"]} {e["chain"]}: {src} -> {e["destination"]} {e["amount"]} [{e["label"]}]')
+            frontier.add(e["destination"])
 PY
 ```
 Analitičari treba da identifikuju obrazac peel/change, da vezu mosta tretiraju kao zasebno potkrepljen zaključak, izračunaju razliku u naknadi/vrednosti i označe razmenu kao zahtev za off-chain dokazima. Promenite jednu vrednost/vreme i dokumentujte kako se menja nivo pouzdanosti.
@@ -261,9 +261,9 @@ token = b"HT-LAB-ACTIVATE"
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 sock.bind(("127.0.0.1", 45679))
 for _ in range(2):
-data, peer = sock.recvfrom(1024)
-if hmac.compare_digest(data, token):
-print(f"authorized lab activation from {peer[0]}", flush=True)
+    data, peer = sock.recvfrom(1024)
+    if hmac.compare_digest(data, token):
+        print(f"authorized lab activation from {peer[0]}", flush=True)
 PY
 
 python3 "$ht_signal_dir/listener.py" >"$ht_signal_dir/events.log" &

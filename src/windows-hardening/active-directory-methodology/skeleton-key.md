@@ -32,16 +32,16 @@ Nakon injection-a, autentifikujte se pomoću bilo kog domain naloga, ali koristi
 ## Mere zaštite
 
 - **Nadgledanje logova**
-- System **Event ID 7045** (instalacija servisa/driver-a) za nepotpisane driver-e kao što je `mimidrv.sys`.
-- **Sysmon**: Event ID 7 (učitavanje driver-a) za `mimidrv.sys`; Event ID 10 za sumnjiv pristup procesu `lsass.exe` iz procesa koji nisu system procesi.
-- Security **Event ID 4673/4611** za korišćenje osetljivih privilegija ili anomalije pri registraciji LSA authentication package-a; korelirati sa neočekivanim 4624 logon-ima koji koriste RC4 (etype 0x17) sa DC-ova.
+  - System **Event ID 7045** (instalacija servisa/driver-a) za nepotpisane driver-e kao što je `mimidrv.sys`.
+  - **Sysmon**: Event ID 7 (učitavanje driver-a) za `mimidrv.sys`; Event ID 10 za sumnjiv pristup procesu `lsass.exe` iz procesa koji nisu system procesi.
+  - Security **Event ID 4673/4611** za korišćenje osetljivih privilegija ili anomalije pri registraciji LSA authentication package-a; korelirati sa neočekivanim 4624 logon-ima koji koriste RC4 (etype 0x17) sa DC-ova.
 - **Ojačavanje LSASS-a**
-- Održavajte **RunAsPPL** i **Credential Guard** omogućenim gde su podržani. Oni pružaju različite nivoe zaštite i zajedno povećavaju cenu i količinu telemetrije pokušaja izmene ili izvlačenja LSASS secrets.<sup>[[4]](#references)</sup>
-- Onemogućite legacy **RC4** gde je moguće; Kerberos ticket-i ograničeni na AES sprečavaju RC4 hook putanju koju koristi skeleton key.<sup>[[2]](#references)</sup>
+  - Održavajte **RunAsPPL** i **Credential Guard** omogućenim gde su podržani. Oni pružaju različite nivoe zaštite i zajedno povećavaju cenu i količinu telemetrije pokušaja izmene ili izvlačenja LSASS secrets.<sup>[[4]](#references)</sup>
+  - Onemogućite legacy **RC4** gde je moguće; Kerberos ticket-i ograničeni na AES sprečavaju RC4 hook putanju koju koristi skeleton key.<sup>[[2]](#references)</sup>
 - Brzi PowerShell hunt-ovi:
-- Detektujte instalacije nepotpisanih kernel driver-a: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
-- Potražite Mimikatz driver: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
-- Proverite da li je PPL enforced nakon reboot-a: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+  - Detektujte instalacije nepotpisanih kernel driver-a: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
+  - Potražite Mimikatz driver: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
+  - Proverite da li je PPL enforced nakon reboot-a: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
 
 Za dodatne smernice o credential-hardening-u pogledajte [Windows zaštite credentials-a](../stealing-credentials/credentials-protections.md).
 

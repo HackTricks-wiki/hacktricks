@@ -13,13 +13,13 @@ RegPwn tehnika zloupotrebljava ovaj lanac propagacije pomoću malog race prozora
 Primer funkcije: **On-Screen Keyboard** (`osk`). Relevantne lokacije su:
 
 - **Lista funkcija na nivou sistema**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
 - **Konfiguracija po korisniku (user-writable)**:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **HKLM konfiguracija po sesiji (kreira je `winlogon.exe`, user-writable)**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - **Secure desktop/default user hive (SYSTEM context)**:
-- `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
 Propagacija tokom prelaska na secure desktop (pojednostavljeno):
 
@@ -36,7 +36,7 @@ Zamenite per-session ključ u koji korisnik može da upisuje pomoću **registry 
 Ključna ideja:
 
 - Cilj upisa žrtve (user-writable):
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - Attacker zamenjuje taj ključ pomoću **registry link**-a koji pokazuje na bilo koji drugi ključ.
 - SYSTEM izvršava kopiranje i upisuje u ključ koji je odabrao attacker, sa SYSTEM permissions.
 
@@ -55,7 +55,7 @@ Kada se oplock aktivira, napadač zamenjuje HKLM ključ po sesiji registry linko
 1. Preuzmite trenutni **ID sesije** iz access tokena.
 2. Pokrenite skrivenu instancu `osk.exe` i kratko sačekajte (kako biste osigurali da se oplock aktivira).
 3. Upišite vrednosti pod kontrolom napadača u:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 4. Postavite **oplock** na `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`.
 5. Aktivirajte **Secure Desktop** (`LockWorkstation()`), čime se pokreću SYSTEM `atbroker.exe` / `osk.exe`.
 6. Kada se oplock aktivira, zamenite `HKLM\...\Session<session id>\ATConfig\osk` **registry linkom** ka proizvoljnoj meti.

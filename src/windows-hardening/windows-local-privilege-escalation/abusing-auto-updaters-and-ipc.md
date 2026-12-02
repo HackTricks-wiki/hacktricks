@@ -240,7 +240,7 @@ Kopirana datoteka nije zaključana između provere i poziva `ExecuteTask()`. Nap
 - Pošalje okvir A koji upućuje na legitimnu MSI-potpisanu binarnu datoteku (čime se obezbeđuje prolazak provere potpisa i zakazivanje zadatka).
 - U trci pošalje ponavljane poruke okvira B koje upućuju na zlonamerni payload, prepisujući `MSI Center SDK.exe` odmah nakon završetka provere.
 
-Kada se planer aktivira, izvršava prepisani payload pod SYSTEM nalogom, iako je prvobitna datoteka bila validirana. Pouzdana eksploatacija koristi dve goroutine/niti koje neprekidno šalju `CMD_AutoUpdateSDK` dok se ne dobije TOCTOU trka.<sup>[[6]](#references)</sup>
+Kada se planer aktivira, izvršava prepisani payload pod SYSTEM nalogom, iako je prvobitna datoteka bila validirana. Pouzdana eksploatacija koristi dve goroutine/niti koje neprekidno šalju CMD_AutoUpdateSDK dok se ne dobije TOCTOU trka.<sup>[[6]](#references)</sup>
 
 ---
 ## 2) Zloupotreba prilagođenog IPC-a na nivou SYSTEM i impersonation-a (MSI Center + Acer Control Centre)

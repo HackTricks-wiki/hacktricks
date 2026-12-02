@@ -58,14 +58,14 @@ Proverite da li su javne IP adrese i domeni zaista pod kontrolom strane koja daj
 ### Architecture
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 VPS je pseudoniman samo prema odredištu. Host može imati evidenciju kontakata, naplate, identiteta, izvornih IP adresa, API-ja, uređaja, lokacije i korišćenja; sama istorija AWS CloudTrail aktivnosti vidljiva korisniku može otkriti aktivnosti upravljanja.<sup>[[4]](#references)</sup> Plaćanje hostinga kriptovalutom ne briše tu evidenciju.
 

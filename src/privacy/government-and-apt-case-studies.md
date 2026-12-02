@@ -29,8 +29,8 @@ Ovi javno poznati slučajevi pokazuju kako se različite privacy tehnike kombinu
 **Javni nalaz.** DOJ i zajednički CISA advisory opisali su PRC-sponsored Volt Typhoon koji koristi KV Botnet, prvenstveno kompromitovane Cisco i NETGEAR SOHO rutere kojima je istekao životni vek, kako bi prikrio PRC poreklo aktivnosti usmerenih na kritičnu infrastrukturu. Unutar žrtava, akter je preferirao validne naloge i ugrađene administration alate; agencije su prijavile da je pristup u nekim okruženjima trajao najmanje pet godina.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Efekat na privatnost.** Putanja nalik ORB-u sakrila je poreklo, dok je living-off-the-land smanjio broj novih binarnih datoteka i mogućnosti za detekciju potpisima nakon pristupa. Mrežno i endpoint prikrivanje međusobno su se pojačavali.
 
