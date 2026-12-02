@@ -102,6 +102,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/no-new-privileges.md": "c9ffa2fafd1fa8003ea1b8b606beff783cd19857",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/linux-hardening/main-system-information/kernel-lpe-cves/linux-ptrace-exit-race-pidfd_getfd-fd-theft.md": "cdc4a082721eef9f0567534a6848df81b03596a4",
+    "src/linux-hardening/network-information/socket-command-injection.md": "5e4c6f0404602b7598cac28be303056bdf28dd37",
     "src/linux-hardening/processes-crontab-systemd-dbus/payloads-to-execute.md": "b3008ffa37f7c5e876f627d6827ce221bb017019",
     "src/linux-hardening/software-information/logstash.md": "1b30b43d934971ed895423e787e3738ad954ebe5",
     "src/linux-hardening/software-information/pam-pluggable-authentication-modules.md": "106a0a51e20415587a9b96a9730a4c429176b9c4",
