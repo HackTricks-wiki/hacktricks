@@ -33,8 +33,8 @@ Depois de duplicada no processo do atacante, a cópia aponta para a mesma descri
 3. Explore uma condição de corrida no processo enquanto ele está **encerrando**, **removendo credenciais** ou entrando de outra forma em um estado no qual o acesso via ptrace deveria ter sido revogado.<sup>[[2]](#references)</sup>
 4. Use `pidfd_open()` + `pidfd_getfd()` para duplicar o FD do alvo durante a estreita janela de autorização.<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
 5. Reutilize o FD roubado a partir do contexto sem privilégios.<sup>[[2]](#references)</sup>
-- use `read()` para ler segredos de um descritor de arquivo privilegiado
-- envie solicitações por um canal IPC autenticado roubado para obter **ações do lado do root**
+   - use `read()` para ler segredos de um descritor de arquivo privilegiado
+   - envie solicitações por um canal IPC autenticado roubado para obter **ações do lado do root**
 
 Formato mínimo da primitiva.<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
 ```c

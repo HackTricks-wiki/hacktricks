@@ -9,7 +9,7 @@ Para Dirty Pipe (CVE-2022-0847), a [pesquisa original](https://dirtypipe.cm4all.
 - [Descoberta de serviços do VMware Tools, CVE-2025-41244](vmware-tools-service-discovery-untrusted-search-path-cve-2025-41244.md): execução privilegiada por meio da descoberta de caminhos de processos não confiáveis.
 - [Sobrescrita do page-cache por splice com AF_ALG, CVE-2026-31431](copy-fail-af_alg-splice-page-cache-overwrite-cve-2026-31431.md): uma via de sobrescrita do page-cache do kernel.
 - [Race TOCTOU em timers de CPU POSIX e exploração, CVE-2025-38352](../../../binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md#root-cause-toctou-between-irq-time-expiry-and-concurrent-deletion-under-task-exit): expiração/exclusão de timers durante a saída de uma task, incluindo pré-requisitos do caminho IRQ e pesquisa sobre exploração.
-- [Race na saída de `ptrace` do Linux e roubo de descritores de arquivo com `pidfd_getfd`](linux-ptrace-exit-race-pidfd_getfd-fd-theft.md): acesso a descritores durante uma race de saída de processo.
+- [Race na saída de ptrace do Linux e roubo de descritores de arquivo com `pidfd_getfd`](linux-ptrace-exit-race-pidfd_getfd-fd-theft.md): acesso a descritores durante uma race de saída de processo.
 
 ## Estudos de caso relacionados de exploração binária
 

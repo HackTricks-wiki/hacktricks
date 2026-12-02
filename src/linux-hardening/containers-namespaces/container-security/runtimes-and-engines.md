@@ -94,7 +94,7 @@ Por isso, uma das primeiras etapas de uma avaliação de containers deve ser sem
 
 Nem todo escape de container é causado por uma configuração incorreta do operador. Às vezes, o próprio runtime é o componente vulnerável. Isso importa porque uma workload pode estar sendo executada com uma configuração aparentemente cuidadosa e ainda assim estar exposta a uma falha de runtime de baixo nível.
 
-O exemplo clássico é a **CVE-2019-5736** no `runc`, em que um container malicioso podia sobrescrever o binário `runc` do host e então aguardar uma chamada posterior a `docker exec` ou uma invocação semelhante do runtime para executar código controlado pelo atacante. O caminho de exploração é bem diferente de um simples erro de bind mount ou de capabilities porque abusa da forma como o runtime volta a entrar no espaço de processos do container durante o tratamento de `exec`.<sup>[[1]](#references)</sup>
+O exemplo clássico é a **CVE-2019-5736** no `runc`, em que um container malicioso podia sobrescrever o binário `runc` do host e então aguardar uma chamada posterior a `docker exec` ou uma invocação semelhante do runtime para executar código controlado pelo atacante. O caminho de exploração é bem diferente de um simples erro de bind mount ou de capabilities porque abusa da forma como o runtime volta a entrar no espaço de processos do container durante o tratamento de exec.<sup>[[1]](#references)</sup>
 
 Um fluxo mínimo de reprodução do ponto de vista de uma equipe red team é:
 

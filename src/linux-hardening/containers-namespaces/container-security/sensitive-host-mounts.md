@@ -305,7 +305,7 @@ mv "${plugin}.orig" "$plugin"
 rm -f "$(dirname "$plugin")/.cni-triggered"
 ```
 
-Isso não é tão imediato quanto um `docker.sock` montado, mas costuma ser mais realista em pods de infraestrutura Kubernetes comprometidos. O marcador é gravado ao lado do plugin montado para que o container possa recuperá-lo mesmo sem uma montagem de host-root ou de `host`-`/tmp`. O wrapper preserva os argumentos originais e a entrada padrão; em seguida, o exemplo restaura o binário original. O ponto importante é que o binário modificado é executado posteriormente pelo fluxo de configuração de rede do host, não pelo container atual. Use apenas um node descartável, pois um wrapper inválido pode impedir que novos sandboxes de Pod recebam conectividade de rede.
+Isso não é tão imediato quanto um `docker.sock` montado, mas costuma ser mais realista em pods de infraestrutura Kubernetes comprometidos. O marcador é gravado ao lado do plugin montado para que o container possa recuperá-lo mesmo sem uma montagem de host-root ou de host-`/tmp`. O wrapper preserva os argumentos originais e a entrada padrão; em seguida, o exemplo restaura o binário original. O ponto importante é que o binário modificado é executado posteriormente pelo fluxo de configuração de rede do host, não pelo container atual. Use apenas um node descartável, pois um wrapper inválido pode impedir que novos sandboxes de Pod recebam conectividade de rede.
 
 ## Sockets de runtime
 

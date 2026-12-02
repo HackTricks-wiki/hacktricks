@@ -85,7 +85,7 @@ pkttyagent --process <PID of session1> #Step 2, attach pkttyagent to session1
 %wheel	ALL=(ALL:ALL) ALL
 ```
 
-Isso significa que qualquer usuário correspondido pela entrada pode executar qualquer comando como qualquer usuário de destino por meio de sudo (sujeito ao restante da política).<sup>[[3]](#references)</sup>
+Isso significa que qualquer usuário correspondido pela entrada pode executar qualquer comando como qualquer usuário de destino por meio de `sudo` (sujeito ao restante da política).<sup>[[3]](#references)</sup>
 
 Se esse for o caso, para **se tornar root, basta executar**:
 
