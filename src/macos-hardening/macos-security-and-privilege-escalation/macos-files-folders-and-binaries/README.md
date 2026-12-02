@@ -20,7 +20,7 @@ Apple mô tả hệ thống tệp macOS dưới dạng phân cấp gồm các mi
 - **/usr**: Các tệp cấu hình và binary hệ thống
 - **/var**: Các tệp log
 - **/Volumes**: Các volume được mount sẽ xuất hiện ở đây.
-- **/.vol**: Khi chạy `stat a.txt`, bạn sẽ nhận được kết quả tương tự `16777223 7545753 -rw-r--r-- 1 username wheel ...`; số đầu tiên là ID của volume chứa tệp, còn số thứ hai là số inode. Bạn có thể truy cập nội dung của tệp này qua `/.vol/` bằng thông tin đó, với lệnh `cat /.vol/16777223/7545753`
+- **/.vol**: Khi chạy `stat a.txt`, bạn sẽ nhận được kết quả tương tự `16777223 7545753 -rw-r--r-- 1 username wheel ...`; số đầu tiên là ID của volume chứa tệp, còn số thứ hai là số inode. Bạn có thể truy cập nội dung của tệp này qua /.vol/ bằng thông tin đó, với lệnh `cat /.vol/16777223/7545753`
 
 ### Thư mục Applications
 

@@ -239,7 +239,7 @@ Báo cáo nguồn sử dụng hình học của run, các trường kiểu dáng
 
 - Sử dụng các path có tô kín với `fill-rule: nonzero` và renderer phù hợp (CairoSVG, resvg). Không dựa vào chuẩn hóa token của path.<sup>[[1]](#references)[[2]](#references)[[5]](#references)[[6]](#references)</sup>
 - Tránh render nét viền; tập trung vào các hình khối tô kín để tránh lỗi nét mảnh do các dịch chuyển tương đối nhỏ gây ra.
-- Giữ `viewBox` ổn định cho mỗi lần render để các hình dạng giống hệt nhau được rasterize nhất quán giữa các batch.
+- Giữ viewBox ổn định cho mỗi lần render để các hình dạng giống hệt nhau được rasterize nhất quán giữa các batch.
 
 ## Ghi chú về hiệu năng
 

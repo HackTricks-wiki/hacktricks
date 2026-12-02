@@ -157,7 +157,7 @@ And **thực thi** binary và kiểm tra **library đã được tải**:
 
 ## Quy mô lớn hơn
 
-Nếu bạn định inject library vào các binary không ngờ tới, bạn có thể kiểm tra các thông báo sự kiện để biết khi nào library được tải vào một process (trong trường hợp này, hãy xóa `printf` và lệnh thực thi `/bin/bash`).
+Nếu bạn định inject library vào các binary không ngờ tới, bạn có thể kiểm tra các thông báo sự kiện để biết khi nào library được tải vào một process (trong trường hợp này, hãy xóa printf và lệnh thực thi `/bin/bash`).
 
 ```bash
 sudo log stream --style syslog --predicate 'eventMessage CONTAINS[c] "[+] dylib"'

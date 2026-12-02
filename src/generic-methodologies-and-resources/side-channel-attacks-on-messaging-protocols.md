@@ -98,7 +98,7 @@ Các bản WhatsApp gần đây cũng có tùy chọn `Settings -> Privacy -> Ad
 
 * **Khả năng chịu burst của WhatsApp:** Các phép đo đã công bố cho biết WhatsApp chấp nhận các burst silent-reaction nhanh tới mức một probe mỗi `50 ms` mà không có dấu hiệu xếp hàng rõ ràng ở phía máy chủ. Điều này hữu ích cho các burst hiệu chỉnh ngắn, đếm thiết bị nhanh hoặc tăng tốc một cuộc tấn công drain.
 * **Xếp hàng dài hạn trên Signal:** Signal chịu được các burst ngắn nhưng bắt đầu xếp hàng khi lưu lượng nhiều probe mỗi giây được duy trì. Để giám sát dài hạn, hãy giữ nhịp khoảng `1 Hz` (hoặc thấp hơn) để mỗi receipt vẫn phản ánh trạng thái thiết bị hiện tại thay vì lượng tin đang chờ được gửi.
-* **Hiện tượng khi kết nối lại:** Khi một thiết bị online trở lại, một số client sẽ gộp nhiều receipts bị trì hoãn thành lô hoặc gửi chúng đi nhanh liên tiếp. Hãy xem các burst receipt đó là dấu mốc chuyển trạng thái thay vì các mẫu RTT độc lập, nếu không bộ phân loại `/` của bạn cho `active` và `idle` sẽ khớp quá mức với nhiễu khi kết nối lại.<sup>[[1]](#references)</sup>
+* **Hiện tượng khi kết nối lại:** Khi một thiết bị online trở lại, một số client sẽ gộp nhiều receipts bị trì hoãn thành lô hoặc gửi chúng đi nhanh liên tiếp. Hãy xem các burst receipt đó là dấu mốc chuyển trạng thái thay vì các mẫu RTT độc lập, nếu không bộ phân loại / của bạn cho `active` và `idle` sẽ khớp quá mức với nhiễu khi kết nối lại.<sup>[[1]](#references)</sup>
 
 ## Suy luận hành vi từ các dấu vết RTT
 
