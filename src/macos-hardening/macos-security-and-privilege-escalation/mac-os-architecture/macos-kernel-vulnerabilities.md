@@ -49,13 +49,13 @@ Minimal trigger pattern:
 ```c
 // writer thread: force frequent credential swaps
 while (1) {
-setgid(real_gid);
-setgid(saved_or_effective_gid);
+    setgid(real_gid);
+    setgid(saved_or_effective_gid);
 }
 
 // reader thread: repeatedly dereference current credentials
 while (1) {
-(void)getgid();
+    (void)getgid();
 }
 ```
 Nuttige ouditheuristiek: wanneer ’n kernel-pad **SMR readers**, **read-only zone mutation** en **credential or task metadata** kombineer, verifieer dat updates die atomiese `zalloc_ro_mut_*`-variante gebruik eerder as copy-based helpers.

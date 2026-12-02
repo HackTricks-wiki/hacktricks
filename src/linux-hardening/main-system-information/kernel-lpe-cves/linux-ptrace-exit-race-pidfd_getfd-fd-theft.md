@@ -33,8 +33,8 @@ Sodra dit na die aanvallerproses gedupliseer is, verwys die duplikaat na dieself
 3. Jaag die proses terwyl dit besig is om **te beëindig**, **credentials prys te gee**, of andersins ’n toestand binnegaan waarin ptrace-toegang nie meer beskikbaar behoort te wees nie.<sup>[[2]](#references)</sup>
 4. Gebruik `pidfd_open()` + `pidfd_getfd()` om die teiken-FD gedurende die noue autorisasievenster te dupliseer.<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
 5. Hergebruik die gesteelde FD vanuit die onbevoorregte konteks.<sup>[[2]](#references)</sup>
-- `read()` geheime vanaf ’n bevoorregte file descriptor
-- stuur versoeke oor ’n gesteelde geauthentiseerde IPC-kanaal om **root-side aksies** te verkry
+   - `read()` geheime vanaf ’n bevoorregte file descriptor
+   - stuur versoeke oor ’n gesteelde geauthentiseerde IPC-kanaal om **root-side aksies** te verkry
 
 Minimale primitiefvorm.<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
 ```c

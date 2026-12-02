@@ -30,7 +30,7 @@ base64
 
 ## Die tegniek
 
-As jy die geheue van ’n proses na willekeur kan wysig, kan jy dit oorneem. Dit kan gebruik word om ’n bestaande proses te kaap en met ’n ander program te vervang. Ons kan dit bereik deur óf die `ptrace()`-syscall te gebruik (waarvoor jy die vermoë moet hê om syscalls uit te voer, of `gdb` moet op die stelsel beskikbaar wees), óf, meer interessant, deur na `/proc/$pid/mem` te skryf.<sup>[[1]](#references)</sup>
+As jy die geheue van ’n proses na willekeur kan wysig, kan jy dit oorneem. Dit kan gebruik word om ’n bestaande proses te kaap en met ’n ander program te vervang. Ons kan dit bereik deur óf die `ptrace()`-syscall te gebruik (waarvoor jy die vermoë moet hê om syscalls uit te voer, of gdb moet op die stelsel beskikbaar wees), óf, meer interessant, deur na `/proc/$pid/mem` te skryf.<sup>[[1]](#references)</sup>
 
 Die lêer `/proc/$pid/mem` is ’n een-tot-een-kartering van die hele adresruimte van ’n proses (_bv._ van `0x0000000000000000` tot `0x7ffffffffffff000` in x86-64). Dit beteken dat lees vanaf of skryf na hierdie lêer by ’n offset `x` dieselfde is as lees vanaf of wysiging van die inhoud by die virtuele adres `x`.
 

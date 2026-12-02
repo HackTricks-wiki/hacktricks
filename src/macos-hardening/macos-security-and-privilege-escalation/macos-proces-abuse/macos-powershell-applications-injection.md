@@ -52,7 +52,7 @@ Op **Windows** geld dieselfde (`;`-geskeide paths); `PSModulePath` word ook gevo
 CORECLR_ENABLE_PROFILING=1 \
 CORECLR_PROFILER='{cf0d821e-299b-5307-a3d8-b283c03916db}' \
 CORECLR_PROFILER_PATH=/tmp/evil_profiler.so \
-pwsh -Command '$true'
+  pwsh -Command '$true'
 ```
 - Op **.NET 8+** kan die veranderlikes ook die nuwer `DOTNET_`-voorvoegsel gebruik (`DOTNET_EnableDiagnostics=1`, `DOTNET_ENABLE_PROFILING=1`, `DOTNET_PROFILER`, `DOTNET_PROFILER_PATH`); `CORECLR_*` word vir terugwaartse verenigbaarheid behou.
 - Op **Windows PowerShell 5.1** (`powershell.exe`, .NET Framework) is die ekwivalente trio **`COR_ENABLE_PROFILING=1`**, **`COR_PROFILER={CLSID}`** en **`COR_PROFILER_PATH=C:\evil.dll`**.

@@ -76,10 +76,10 @@ Op moderne kernels kan host-netwerking plus `CAP_NET_ADMIN` ook die pakketroete 
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ Dit is belangrik omdat ’n aanvaller verkeer op die host-koppelvlakvlak kan mir
 In cluster- of cloud-omgewings regverdig host networking ook vinnige plaaslike recon van metadata en control-plane-adjacent dienste:
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 In Kubernetes, onthou dat die kompromittering van **enige** container in ’n multi-container Pod ook toegang gee tot localhost-listeners wat deur sibling containers en sidecars oopgemaak is, omdat die hele Pod een network namespace deel. Dit word veral relevant met service-mesh-, observability- en helper-containers waarvan die admin- of debug-interfaces doelbewus Pod-internal eerder as cluster-wyd is:

