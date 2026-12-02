@@ -29,8 +29,8 @@
 **Public finding.** DOJ और एक joint CISA advisory ने बताया कि PRC state-sponsored Volt Typhoon ने KV Botnet का उपयोग किया। इसमें मुख्य रूप से end-of-life Cisco और NETGEAR SOHO routers compromise किए गए थे, ताकि critical infrastructure को target करने वाली activity के PRC origin को छिपाया जा सके। Victims के अंदर actor ने valid accounts और built-in administration tools को प्राथमिकता दी; agencies ने बताया कि कुछ environments में access कम से कम पांच वर्षों तक बना रहा।<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Privacy effect.** ORB-जैसे path ने origin को छिपाया, जबकि access मिलने के बाद living-off-the-land ने नए binaries और signature opportunities को कम कर दिया। Network और endpoint concealment ने एक-दूसरे को मजबूत किया।
 

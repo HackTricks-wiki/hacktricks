@@ -17,10 +17,10 @@
 Microsoft documentation के अनुसार, minimum registration यह है:<sup>[[1]](#references)</sup>
 ```text
 HKLM\SYSTEM\CurrentControlSet\Services\<service>\Performance
-Library = C:\Path\payload.dll
-Open    = OpenPerfData
-Collect = CollectPerfData
-Close   = ClosePerfData
+  Library = C:\Path\payload.dll
+  Open    = OpenPerfData
+  Collect = CollectPerfData
+  Close   = ClosePerfData
 ```
 इसलिए offensive takeaway है: **किसी service registry finding को केवल इसलिए discard न करें क्योंकि आपको `SetValue` के बजाय सिर्फ `CreateSubKey` मिला है**।<sup>[[3]](#references)</sup>
 
@@ -47,14 +47,14 @@ accesschk.exe -k -w hklm\system\currentcontrolset\services\dnscache
 service keys पर **`CreateSubKey`** वाले low-privileged principals को खोजने का PowerShell example:
 ```powershell
 Get-ChildItem HKLM:\SYSTEM\CurrentControlSet\Services | ForEach-Object {
-$weak = (Get-Acl $_.PSPath).Access | Where-Object {
-$_.AccessControlType -eq 'Allow' -and
-($_.RegistryRights -band [System.Security.AccessControl.RegistryRights]::CreateSubKey) -eq [System.Security.AccessControl.RegistryRights]::CreateSubKey -and
-$_.IdentityReference -match 'Users|Authenticated Users|INTERACTIVE|Network Configuration Operators'
-}
-if ($weak) {
-[pscustomobject]@{Service=$_.PSChildName; Principals=($weak.IdentityReference -join ', '); Rights=($weak.RegistryRights -join '; ')}
-}
+  $weak = (Get-Acl $_.PSPath).Access | Where-Object {
+    $_.AccessControlType -eq 'Allow' -and
+    ($_.RegistryRights -band [System.Security.AccessControl.RegistryRights]::CreateSubKey) -eq [System.Security.AccessControl.RegistryRights]::CreateSubKey -and
+    $_.IdentityReference -match 'Users|Authenticated Users|INTERACTIVE|Network Configuration Operators'
+  }
+  if ($weak) {
+    [pscustomobject]@{Service=$_.PSChildName; Principals=($weak.IdentityReference -join ', '); Rights=($weak.RegistryRights -join '; ')}
+  }
 }
 ```
 उपयोगी tooling:

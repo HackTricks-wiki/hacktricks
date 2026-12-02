@@ -255,7 +255,7 @@ Kerberoasting stealthy हो सकता है। DCs से Event ID 4769 �
 
 - Service name `krbtgt` और `$` पर खत्म होने वाले service names (computer accounts) को छोड़ दें।
 - Machine accounts (`*$$@*`) से आने वाले requests को छोड़ दें।
-- केवल successful requests (`Failure Code` `0x0`)।
+- केवल successful requests (Failure Code `0x0`)।
 - Encryption types पर नज़र रखें: RC4 (`0x17`), AES128 (`0x11`), AES256 (`0x12`)। केवल `0x17` पर alert न करें।
 
 PowerShell triage का उदाहरण:

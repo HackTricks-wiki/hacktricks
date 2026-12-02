@@ -32,16 +32,16 @@ Injection के बाद, किसी भी domain account से authentica
 ## Mitigations
 
 - **Log monitoring**
-- Unsigned drivers जैसे `mimidrv.sys` के लिए System **Event ID 7045** (service/driver install)।
-- **Sysmon**: `mimidrv.sys` के लिए Event ID 7 (driver load); non-system processes से `lsass.exe` तक suspicious access के लिए Event ID 10।
-- Sensitive privilege use या LSA authentication package registration anomalies के लिए Security **Event ID 4673/4611**; इन्हें DCs से RC4 (etype 0x17) का उपयोग करने वाले unexpected 4624 logons के साथ correlate करें।
+  - Unsigned drivers जैसे `mimidrv.sys` के लिए System **Event ID 7045** (service/driver install)।
+  - **Sysmon**: `mimidrv.sys` के लिए Event ID 7 (driver load); non-system processes से `lsass.exe` तक suspicious access के लिए Event ID 10।
+  - Sensitive privilege use या LSA authentication package registration anomalies के लिए Security **Event ID 4673/4611**; इन्हें DCs से RC4 (etype 0x17) का उपयोग करने वाले unexpected 4624 logons के साथ correlate करें।
 - **LSASS को harden करना**
-- जहाँ supported हो, **RunAsPPL** और **Credential Guard** enabled रखें। ये अलग-अलग protections प्रदान करते हैं और साथ मिलकर LSASS secrets को modify या extract करने के attempts की cost और telemetry बढ़ाते हैं।<sup>[[4]](#references)</sup>
-- जहाँ संभव हो, legacy **RC4** को disable करें; केवल AES तक सीमित Kerberos tickets skeleton key द्वारा उपयोग किए जाने वाले RC4 hook path को रोकते हैं।<sup>[[2]](#references)</sup>
+  - जहाँ supported हो, **RunAsPPL** और **Credential Guard** enabled रखें। ये अलग-अलग protections प्रदान करते हैं और साथ मिलकर LSASS secrets को modify या extract करने के attempts की cost और telemetry बढ़ाते हैं।<sup>[[4]](#references)</sup>
+  - जहाँ संभव हो, legacy **RC4** को disable करें; केवल AES तक सीमित Kerberos tickets skeleton key द्वारा उपयोग किए जाने वाले RC4 hook path को रोकते हैं।<sup>[[2]](#references)</sup>
 - Quick PowerShell hunts:
-- Unsigned kernel driver installs detect करें: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
-- Mimikatz driver के लिए hunt करें: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
-- Reboot के बाद PPL enforced है या नहीं validate करें: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+  - Unsigned kernel driver installs detect करें: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
+  - Mimikatz driver के लिए hunt करें: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
+  - Reboot के बाद PPL enforced है या नहीं validate करें: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
 
 Additional credential-hardening guidance के लिए [Windows credentials protections](../stealing-credentials/credentials-protections.md) देखें।
 

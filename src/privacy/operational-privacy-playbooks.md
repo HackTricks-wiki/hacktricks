@@ -83,9 +83,9 @@ Goal: issuer, accounting, tax और sanctions obligations पूरी कर�
 1. सूची बनाएँ कि किसे क्या नहीं जानना चाहिए: public audience, merchant, payment intermediary, employer/family account delegate, delivery service या blockchain observer।
 2. Local rules, recipient/counterparty, provider terms, cash limits और recordkeeping needs जाँचें।
 3. Rail चुनें:
-- accepted lawful local payments के लिए cash, जिसमें payment-network record न हो;
-- online credential separation के लिए regulated virtual/merchant-specific card;
-- cryptocurrency केवल acquisition, ledger, wallet backend, network, counterparty और later-spend links का analysis करने के बाद।
+   - accepted lawful local payments के लिए cash, जिसमें payment-network record न हो;
+   - online credential separation के लिए regulated virtual/merchant-specific card;
+   - cryptocurrency केवल acquisition, ledger, wallet backend, network, counterparty और later-spend links का analysis करने के बाद।
 4. आवश्यक truthful details का उपयोग करें और केवल optional loyalty/marketing information छोड़ें। किसी अन्य व्यक्ति की identity/address का उपयोग न करें और threshold के आसपास transaction split न करें।
 5. Merchant browser/account context अलग रखें और unrelated social login, loyalty या personal recovery channels से बचें।
 6. Confirm करें कि statements, receipts, notifications, shipping और public donor lists में क्या दिखाई देता है।
