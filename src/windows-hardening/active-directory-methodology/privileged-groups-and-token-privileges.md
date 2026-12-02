@@ -254,7 +254,7 @@ It's also feasible to use mimilib.dll for command execution, modifying it to exe
 
 DnsAdmins can manipulate DNS records to perform Man-in-the-Middle (MitM) attacks by creating a WPAD record after disabling the global query block list. Tools like Responder or Inveigh can be used for spoofing and capturing network traffic.
 
-### Event Log Readers
+### Event Log Readers
 Members can access event logs, potentially finding sensitive information such as plaintext passwords or command execution details:
 
 ```bash
