@@ -1,690 +1,690 @@
-# Anonymous Payment Technique Catalog
+# <span class="translation-source-anchor" id="anonymous-payment-technique-catalog"></span>Catalogue des techniques de paiement anonyme
 
 {{#include ../banners/hacktricks-training.md}}
 
-This catalog covers payment **families** from ordinary cash through blind-signature e-cash and public-chain obfuscation. “Anonymous” always means anonymous from a named observer. A merchant, issuer, mint, exchange, blockchain analyst, network provider, employer and physical observer see different facts.
+Ce catalogue couvre les **familles** de paiement, des espèces ordinaires à l’e-cash à signature aveugle et à l’obfuscation sur les chaînes publiques. « Anonyme » signifie toujours anonyme vis-à-vis d’un observateur désigné. Un commerçant, un émetteur, une monnaie, une plateforme d’échange, un analyste de blockchain, un fournisseur réseau, un employeur et un observateur physique voient des informations différentes.
 
-The procedures below are for lawful funds, truthful accounts and authorized procurement. Techniques whose purpose in the cited cases was laundering, sanctions evasion or identity fraud are explained and detected, but their procedure is a synthetic forensic exercise—not instructions for performing the crime.
+Les procédures ci-dessous concernent des fonds légaux, des comptes sincères et des achats autorisés. Les techniques dont le but, dans les cas cités, était le blanchiment, le contournement des sanctions ou la fraude à l’identité sont expliquées et détectées, mais leur procédure constitue un exercice d’analyse forensique synthétique — et non des instructions permettant de commettre ces crimes.
 
-## Coverage matrix
+## <span class="translation-source-anchor" id="coverage-matrix"></span>Matrice de couverture
 
-| Family | Main privacy property | Main observer/trust | Treatment |
+| Famille | Principale propriété de confidentialité | Principal observateur/niveau de confiance | Traitement |
 |---|---|---|---|
-| Cash and cash equivalents | no remote payment-network record | recipient and physical environment | lawful workflow |
-| Prepaid/gift/voucher value | separates redemption from primary card | seller, issuer and redemption service | lawful workflow, jurisdiction varies |
-| Virtual/tokenized card | hides reusable PAN or separates merchants | issuer/network/wallet still identifies payer | lawful workflow |
-| Payment app/intermediary | merchant may see alias/intermediary | app collects identity/device/transaction | comparison baseline |
-| Bitcoin hygiene/Silent Payments | pseudonyms and recipient unlinkability | public graph and wallet/network boundary | deployable |
-| PayJoin/CoinJoin | weakens common ownership/linkage heuristics | participants/coordinator/network/public graph | deployable where supported; legal review |
-| Lightning/BOLT 12 | off-chain routing and receiver-path reduction | endpoints, hops, services and channel graph | deployable where supported |
-| Monero/Zcash/MWEB | protocol-level on-chain confidentiality | acquisition, endpoint, network and boundary remain | deployable where lawful/supported |
-| Ethereum ZK application | hides a specified statement/action link | public inputs, RPC, relayer and app | application-specific |
-| Cashu/Fedimint/Taler | blind-signature payer privacy | mint/federation/exchange custody and boundaries | emerging/deployment-specific |
-| Stablecoins | convenient digital settlement | transparent chain plus issuer freeze/control | not anonymous baseline |
-| Swaps/bridges/DEX | moves value across asset/chain | both graphs, contracts and providers | forensic mechanics; ordinary lawful swaps only |
-| Mixers/peel/structuring | increases graph ambiguity/work | entry/exit graph and service records | synthetic detection exercise only |
-| Nominees/mules/OTC/fronts | inserts human/business intermediaries | facilitators, banks, communications | criminal-abuse analysis only |
-| Reusable/stealth payment addresses | fresh recipient address per payment | public announcement/notification and wallet boundaries | deployable where supported |
-| Confidential sidechain/state channel | hides amount/asset or intermediate updates | peers, bridge/federation and lifecycle settlement | protocol-specific |
-| Carrier/open-banking/platform billing | hides primary card from merchant | carrier, bank/PISP or platform identifies customer | ordinary identified payment |
-| Mutual credit/net settlement | fewer external settlement records | private ledger operator has full mapping | identified participants only |
+| Espèces et équivalents | aucun enregistrement à distance dans un réseau de paiement | destinataire et environnement physique | procédure légale |
+| Valeur prépayée/carte-cadeau/bon | sépare l’échange du moyen de paiement principal | vendeur, émetteur et service d’échange | procédure légale, varie selon la juridiction |
+| Carte virtuelle/tokenisée | masque le PAN réutilisable ou sépare les commerçants | l’émetteur/le réseau/le portefeuille identifie toujours le payeur | procédure légale |
+| Application de paiement/intermédiaire | le commerçant peut ne voir qu’un alias/un intermédiaire | l’application collecte l’identité, l’appareil et les transactions | base de comparaison |
+| Hygiène Bitcoin/Silent Payments | pseudonymes et absence de lien avec le destinataire | graphe public et frontière entre portefeuille et réseau | déployable |
+| PayJoin/CoinJoin | affaiblit les heuristiques de propriété commune/de mise en relation | participants/coordinateur/réseau/graphe public | déployable si pris en charge ; examen juridique |
+| Lightning/BOLT 12 | routage hors chaîne et réduction des chemins vers le destinataire | points de terminaison, sauts, services et graphe des canaux | déployable si pris en charge |
+| Monero/Zcash/MWEB | confidentialité sur chaîne au niveau protocolaire | l’acquisition, le point de terminaison, le réseau et la frontière demeurent visibles | déployable si légal/pris en charge |
+| Application Ethereum ZK | masque un lien entre une déclaration/action spécifiée | entrées publiques, RPC, relais et application | spécifique à l’application |
+| Cashu/Fedimint/Taler | confidentialité du payeur grâce aux signatures aveugles | garde des fonds par la monnaie/la fédération/la plateforme d’échange et frontières | émergent/spécifique au déploiement |
+| Stablecoins | règlement numérique pratique | chaîne transparente et gel/contrôle par l’émetteur | ne constitue pas une base anonyme |
+| Échanges/ponts/DEX | déplace la valeur entre actifs/chaînes | les deux graphes, contrats et fournisseurs | mécanismes d’analyse forensique ; échanges ordinaires légaux uniquement |
+| Mixeurs/peel/structuration | accroît l’ambiguïté du graphe/le travail d’analyse | graphe d’entrée/de sortie et dossiers du service | exercice synthétique de détection uniquement |
+| Prête-noms/mules/OTC/façades | insère des intermédiaires humains/commerciaux | facilitateurs, banques, communications | analyse des usages criminels uniquement |
+| Adresses de paiement réutilisables/stealth | nouvelle adresse de destinataire pour chaque paiement | annonce/notification publique et frontières du portefeuille | déployable si pris en charge |
+| Sidechain confidentielle/canal d’état | masque le montant/l’actif ou les mises à jour intermédiaires | pairs, pont/fédération et règlement au cours du cycle de vie | spécifique au protocole |
+| Facturation par opérateur bancaire ouvert/plateforme | masque la carte principale au commerçant | l’opérateur, la banque/le PISP ou la plateforme identifie le client | paiement ordinaire identifié |
+| Crédit mutuel/règlement net | moins d’enregistrements de règlement externes | l’opérateur du registre privé dispose de la correspondance complète | participants identifiés uniquement |
 
-## Cash
+## <span class="translation-source-anchor" id="cash"></span>Espèces
 
-**Mechanics:** physical bearer value changes hands without an online issuer authorization or public ledger.
+**Mécanisme :** une valeur physique au porteur change de mains sans autorisation en ligne de l’émetteur ni registre public.
 
-**Pros:** merchant need not learn bank/card identity; no remote transaction graph; broadly understandable and final.
+**Avantages :** le commerçant n’a pas besoin de connaître l’identité bancaire/de carte ; aucun graphe de transactions à distance ; moyen largement compris et définitif.
 
-**Cons:** face-to-face only; theft/loss; change/receipt/serial or reporting controls; withdrawal, cameras, witnesses and location still link the payer.
+**Inconvénients :** uniquement en face à face ; vol/perte ; contrôles liés à la monnaie rendue/au reçu/aux numéros de série ou à la déclaration ; retrait, caméras, témoins et lieu permettent toujours d’établir un lien avec le payeur.
 
-**Procedure:** (1) confirm cash is legal/accepted and any amount/reporting rule; (2) withdraw or receive it lawfully and keep private accounting records; (3) pay an ordinary merchant without unnecessary loyalty/account identifiers; (4) request only the receipt required; (5) avoid shipping/account data if the purchase does not need it; (6) record legitimate business purpose internally.
+**Procédure :** (1) confirmer que les espèces sont légales/acceptées et vérifier toute règle relative aux montants et à leur déclaration ; (2) les retirer ou les recevoir légalement et tenir des justificatifs comptables privés ; (3) payer un commerçant ordinaire sans identifiants de fidélité/de compte inutiles ; (4) ne demander que le reçu requis ; (5) éviter les données de livraison/de compte si l’achat n’en a pas besoin ; (6) consigner en interne le motif commercial légitime.
 
-**Detection:** reconcile till/receipt/inventory, cameras and access logs under applicable policy; investigate unusual cash refunding or repeated just-below-control amounts without treating ordinary cash use as suspicious by itself.
+**Détection :** rapprocher le fond de caisse, les reçus et les stocks, les images des caméras et les journaux d’accès conformément à la politique applicable ; enquêter sur les remboursements inhabituels en espèces ou les montants répétés juste en dessous des seuils de contrôle, sans considérer en soi l’usage ordinaire des espèces comme suspect.
 
-## Money order, postal order, cashier instrument and cash on delivery
+## <span class="translation-source-anchor" id="money-order-postal-order-cashier-instrument-and-cash-on-delivery"></span>Mandat, mandat postal, chèque de banque et paiement contre remboursement
 
-**Mechanics:** a regulated issuer converts cash/account funds into a numbered instrument payable to a named recipient; COD defers collection to delivery.
+**Mécanisme :** un émetteur réglementé convertit des fonds en espèces ou provenant d’un compte en un instrument numéroté payable à un destinataire nommé ; le paiement contre remboursement reporte l’encaissement à la livraison.
 
-**Pros:** recipient may not receive the payer's primary bank/card number; usable where cash cannot travel remotely; clear receipt.
+**Avantages :** le destinataire peut ne pas recevoir le numéro de compte bancaire/de carte principal du payeur ; utilisable lorsque les espèces ne peuvent pas être envoyées à distance ; reçu clair.
 
-**Cons:** issuer/retailer retains purchase/identity data as required; serial tracking; recipient/delivery address; loss/fraud and regional restrictions; not generally anonymous.
+**Inconvénients :** l’émetteur/le détaillant conserve les données d’achat/d’identité comme requis ; suivi par numéro de série ; adresse du destinataire/de livraison ; risques de perte/fraude et restrictions régionales ; généralement pas anonyme.
 
-**Procedure:** (1) check issuer rules, limits, identification and recipient acceptance; (2) buy with truthful information and lawful funds; (3) complete payee/amount immediately; (4) preserve serial/receipt; (5) use tracked delivery appropriate to value; (6) reconcile redemption/refund.
+**Procédure :** (1) vérifier les règles de l’émetteur, les limites, les exigences d’identification et l’acceptation par le destinataire ; (2) acheter avec des informations exactes et des fonds légaux ; (3) indiquer immédiatement le bénéficiaire et le montant ; (4) conserver le numéro de série/le reçu ; (5) utiliser un mode d’envoi suivi adapté à la valeur ; (6) rapprocher l’encaissement/le remboursement.
 
-**Detection:** issuer purchase/redemption record, instrument serial, retailer/camera, shipping and recipient account; flag alteration, duplicate serials and rapid geographically inconsistent redemption.
+**Détection :** dossier d’achat/d’encaissement de l’émetteur, numéro de série de l’instrument, détaillant/caméra, expédition et compte du destinataire ; signaler les altérations, les numéros de série en double et les encaissements rapides dans des zones géographiques incohérentes.
 
-## Open-loop prepaid card
+## <span class="translation-source-anchor" id="open-loop-prepaid-card"></span>Carte prépayée en boucle ouverte
 
-**Mechanics:** a network-branded stored-value credential authorizes against a prepaid balance rather than a primary credit account.
+**Mécanisme :** un moyen de paiement portant la marque d’un réseau autorise les transactions à partir d’un solde prépayé plutôt que d’un compte de crédit principal.
 
-**Pros:** limits merchant exposure and loss; separates merchant from main PAN; usable online where accepted.
+**Avantages :** limite l’exposition du commerçant et les pertes ; sépare le commerçant du PAN principal ; utilisable en ligne là où elle est acceptée.
 
-**Cons:** purchase/activation/reload/registration and device records; KYC and limits vary; billing-address failures; cash-out/refund restrictions; “no name” does not mean no issuer record.
+**Inconvénients :** dossiers d’achat/d’activation/rechargement/inscription et données de l’appareil ; exigences KYC et limites variables ; échecs liés à l’adresse de facturation ; restrictions sur les retraits d’espèces/les remboursements ; « sans nom » ne signifie pas absence de dossier chez l’émetteur.
 
-**Procedure:** (1) verify current issuer identity, fees, KYC, geography and online/recurring support; (2) acquire through an authorized seller with lawful funds; (3) register truthful required data; (4) use for one compartment/purpose; (5) do not structure loads or fabricate residency; (6) retain purchase/expense evidence and close/dispose per issuer terms.
+**Procédure :** (1) vérifier les exigences actuelles de l’émetteur concernant l’identité, les frais, le KYC, la zone géographique et la prise en charge des achats en ligne/récurrents ; (2) se la procurer auprès d’un vendeur autorisé avec des fonds légaux ; (3) fournir les informations exactes requises lors de l’inscription ; (4) l’utiliser pour un compartiment/une finalité ; (5) ne pas structurer les chargements ni fabriquer une résidence ; (6) conserver les preuves d’achat/de dépenses et clôturer/s’en défaire conformément aux conditions de l’émetteur.
 
-**Detection:** join seller/activation, funding, device/IP, merchant authorization, balance checks and redemption/refund. Patterns matter more than the prepaid label.
+**Détection :** relier le vendeur/l’activation, le financement, l’appareil/IP, l’autorisation du commerçant, les vérifications de solde et l’encaissement/le remboursement. Les schémas comptent davantage que l’étiquette « prépayée ».
 
-## Closed-loop gift card, voucher and transferable service credit
+## <span class="translation-source-anchor" id="closed-loop-gift-card-voucher-and-transferable-service-credit"></span>Carte-cadeau, bon et crédit de service transférable en boucle fermée
 
-**Mechanics:** numbered value is redeemable only with one merchant/service or ecosystem. Airtime/game/store credits are variants.
+**Mécanisme :** une valeur numérotée n’est échangeable qu’auprès d’un seul commerçant/service ou au sein d’un seul écosystème. Les crédits de téléphonie, de jeux et de magasins en sont des variantes.
 
-**Pros:** recipient merchant may see only code/balance; limited blast radius; easy gifting and budget separation.
+**Avantages :** le commerçant destinataire ne voit parfois que le code/le solde ; périmètre d’exposition limité ; facile à offrir et à affecter à un budget distinct.
 
-**Cons:** seller and service log purchase/activation/redemption; account/device/delivery still link; scams, resale discounts and expiry/region limits; weak refund rights.
+**Inconvénients :** le vendeur et le service enregistrent l’achat/l’activation/l’échange ; le compte/l’appareil/la livraison permettent toujours d’établir un lien ; arnaques, rabais à la revente et limites de validité/de région ; droits au remboursement limités.
 
-**Procedure:** (1) buy only from authorized channels; (2) record code value without exposing the secret; (3) avoid attaching an identifying loyalty account if unnecessary; (4) redeem through a separate legitimate merchant account/context; (5) keep receipt until accepted; (6) never buy codes for an unsolicited “tax/support/ransom” demand.
+**Procédure :** (1) acheter uniquement par des canaux autorisés ; (2) noter la valeur du code sans exposer le secret ; (3) éviter de l’associer à un compte de fidélité identifiant si ce n’est pas nécessaire ; (4) l’échanger par l’intermédiaire d’un compte/contexte légitime distinct chez le commerçant ; (5) conserver le reçu jusqu’à acceptation ; (6) ne jamais acheter de codes en réponse à une demande non sollicitée de « taxes/support/rançon ».
 
-**Detection:** code issuance/redemption time, device/account convergence, bulk/threshold-pattern purchase, one device checking many balances, and distant rapid redemption.
+**Détection :** heure d’émission/d’échange du code, convergence des appareils/comptes, achats en masse/par seuils, appareil vérifiant de nombreux soldes et échange rapide à grande distance.
 
-## Cryptocurrency-funded card or gift-code broker
+## <span class="translation-source-anchor" id="cryptocurrency-funded-card-or-gift-code-broker"></span>Courtier en cartes ou codes-cadeaux financés par cryptomonnaie
 
-**Mechanics:** an intermediary accepts cryptocurrency and issues a card, voucher or merchant code. This is a cross-rail conversion: the merchant sees ordinary card/gift value, while the broker links the on-chain deposit to issuance and delivery.
+**Mécanisme :** un intermédiaire accepte de la cryptomonnaie et émet une carte, un bon ou un code de commerçant. Il s’agit d’une conversion entre voies de paiement : le commerçant voit une valeur ordinaire de carte/cadeau, tandis que le courtier relie le dépôt sur chaîne à l’émission et à la livraison.
 
-**Pros:** merchant does not receive the funding wallet; useful for legitimate merchants that do not accept crypto; bounded stored value.
+**Avantages :** le commerçant ne reçoit pas le portefeuille de financement ; utile pour les commerçants légitimes qui n’acceptent pas les cryptomonnaies ; valeur stockée délimitée.
 
-**Cons:** not anonymous from broker/issuer; KYC, sanctions, exchange and card-program rules; public deposit graph; account/device/email and code redemption reconnect both sides; scam/insolvency risk.
+**Inconvénients :** absence d’anonymat vis-à-vis du courtier/de l’émetteur ; règles KYC, de sanctions, de plateforme d’échange et de programme de cartes ; graphe public des dépôts ; compte/appareil/e-mail et échange du code relient à nouveau les deux côtés ; risque d’arnaque/d’insolvabilité.
 
-**Procedure:** (1) verify the legal entity, card issuer, supported jurisdiction, KYC, fees and refund policy; (2) use only lawful documented funds; (3) test the smallest denomination; (4) verify network/merchant restrictions before purchase; (5) preserve both blockchain transaction and broker receipt for accounting; (6) never use a broker promising identity fraud, sanctions bypass or “untraceable” cash-out.
+**Procédure :** (1) vérifier l’entité juridique, l’émetteur de la carte, la juridiction prise en charge, le KYC, les frais et la politique de remboursement ; (2) utiliser uniquement des fonds légaux et documentés ; (3) tester la plus petite valeur faciale ; (4) vérifier les restrictions liées au réseau/au commerçant avant l’achat ; (5) conserver la transaction blockchain et le reçu du courtier à des fins comptables ; (6) ne jamais utiliser un courtier promettant une fraude à l’identité, le contournement des sanctions ou un retrait « intraçable ».
 
-**Detection:** correlate broker deposit addresses, unique amount/time, account/device and issued-card authorization or gift-code redemption; issuer and broker records bridge the public chain to the merchant.
+**Détection :** corréler les adresses de dépôt du courtier, le montant/l’heure uniques, le compte/l’appareil et l’autorisation de la carte émise ou l’échange du code-cadeau ; les dossiers de l’émetteur et du courtier relient la chaîne publique au commerçant.
 
-## Virtual or merchant-locked card
+## <span class="translation-source-anchor" id="virtual-or-merchant-locked-card"></span>Carte virtuelle ou verrouillée à un commerçant
 
-**Mechanics:** the issuer maps a generated PAN/token to the real account, often restricting merchant, amount or expiration.
+**Mécanisme :** l’émetteur associe un PAN/jeton généré au compte réel, souvent en limitant le commerçant, le montant ou la date d’expiration.
 
-**Pros:** prevents reusable PAN disclosure; merchant compartmentation; spend limits and easy revocation; mature fraud control.
+**Avantages :** empêche la divulgation d’un PAN réutilisable ; compartimentation entre commerçants ; limites de dépenses et révocation facile ; contrôle antifraude éprouvé.
 
-**Cons:** issuer still knows payer, funding, merchant, device/IP and time; merchant sees account/delivery; some refunds/recurring charges fail; not anonymous.
+**Inconvénients :** l’émetteur connaît toujours le payeur, le financement, le commerçant, l’appareil/IP et l’heure ; le commerçant voit le compte/la livraison ; certains remboursements/paiements récurrents échouent ; ce n’est pas anonyme.
 
-**Procedure:** (1) use the regulated issuer's official feature; (2) create a card for one merchant/engagement; (3) set the smallest useful limit and expiry; (4) use accurate billing where required; (5) verify statement descriptor/refund behavior; (6) freeze/delete after final settlement while retaining audit evidence.
+**Procédure :** (1) utiliser la fonctionnalité officielle de l’émetteur réglementé ; (2) créer une carte pour un seul commerçant/engagement ; (3) définir la limite et la date d’expiration les plus basses qui conviennent ; (4) fournir des informations de facturation exactes si nécessaire ; (5) vérifier le libellé du relevé/le fonctionnement des remboursements ; (6) geler/supprimer la carte après le règlement final tout en conservant les preuves d’audit.
 
-**Detection:** issuer token-to-account mapping, merchant authorization, device and delivery. Defenders use merchant-specific reuse, velocity and account takeover signals.
+**Détection :** correspondance entre jeton et compte chez l’émetteur, autorisation du commerçant, appareil et livraison. Les défenseurs utilisent les signaux de réutilisation propre à un commerçant, de vélocité et de prise de contrôle de compte.
 
-## Mobile-wallet network token
+## <span class="translation-source-anchor" id="mobile-wallet-network-token"></span>Jeton réseau de portefeuille mobile
 
-**Mechanics:** EMV payment tokenization substitutes a constrained credential for the PAN, often bound to a device, merchant or payment scenario.<sup>[[1]](#references)</sup>
+**Mécanisme :** la tokenisation des paiements EMV remplace le PAN par un justificatif contraint, souvent lié à un appareil, un commerçant ou un scénario de paiement.<sup>[[1]](#references)</sup>
 
-**Pros:** merchant does not receive the reusable PAN; device cryptography/dynamic data reduce cloning; revocable without replacing card.
+**Avantages :** le commerçant ne reçoit pas le PAN réutilisable ; la cryptographie de l’appareil/les données dynamiques réduisent le clonage ; révocable sans remplacer la carte.
 
-**Cons:** issuer, token service, wallet platform and network retain mappings/transactions; device/platform account and location may identify payer.
+**Inconvénients :** l’émetteur, le service de jetons, la plateforme de portefeuille et le réseau conservent les correspondances/transactions ; le compte de la plateforme/de l’appareil et la localisation peuvent identifier le payeur.
 
-**Procedure:** (1) enroll a legitimate card in the official wallet; (2) protect platform account/device with strong authentication; (3) verify device token/last digits at purchase; (4) disable unnecessary location/analytics where supported; (5) remove lost devices/token immediately; (6) review issuer and wallet records.
+**Procédure :** (1) inscrire une carte légitime dans le portefeuille officiel ; (2) protéger le compte de plateforme/l’appareil avec une authentification forte ; (3) vérifier le jeton de l’appareil/les derniers chiffres lors de l’achat ; (4) désactiver la localisation/l’analyse superflues lorsque cette option est disponible ; (5) supprimer immédiatement les jetons des appareils perdus ; (6) examiner les dossiers de l’émetteur et du portefeuille.
 
-**Detection:** token requestor/device cryptogram and issuer mapping, wallet/account telemetry, merchant terminal and physical evidence.
+**Détection :** demandeur de jeton/cryptogramme de l’appareil et correspondance chez l’émetteur, télémétrie du portefeuille/du compte, terminal du commerçant et preuves physiques.
 
-## Payment app, marketplace wallet and centralized intermediary
+## <span class="translation-source-anchor" id="payment-app-marketplace-wallet-and-centralized-intermediary"></span>Application de paiement, portefeuille de place de marché et intermédiaire centralisé
 
-**Mechanics:** the service maintains accounts and transfers internally or over bank/card rails; the merchant may see an alias while the service sees both parties.
+**Mécanisme :** le service gère des comptes et transfère les fonds en interne ou par des circuits bancaires/de cartes ; le commerçant peut voir un alias tandis que le service voit les deux parties.
 
-**Pros:** convenience, dispute/refund mechanisms, recipient does not necessarily see bank/card details.
+**Avantages :** commodité, mécanismes de contestation/remboursement, le destinataire ne voit pas nécessairement les informations bancaires/de carte.
 
-**Cons:** centralized identity/social/transaction/device graph; freezes and legal process; counterparties can expose profile; data use may exceed payment necessity.<sup>[[2]](#references)</sup>
+**Inconvénients :** graphe centralisé des identités/liens sociaux/transactions/appareils ; gels et procédures judiciaires ; les contreparties peuvent exposer le profil ; l’utilisation des données peut dépasser ce qui est nécessaire au paiement.<sup>[[2]](#references)</sup>
 
-**Procedure:** (1) read identity, privacy, retention and buyer-protection terms; (2) minimize optional profile/contact synchronization; (3) use a separate truthful account only when terms allow; (4) enable MFA/alerts; (5) verify recipient and privacy of memo/profile; (6) export records and close unused links.
+**Procédure :** (1) lire les conditions d’identité, de confidentialité, de conservation et de protection de l’acheteur ; (2) limiter la synchronisation facultative du profil/des contacts ; (3) utiliser un compte distinct et sincère uniquement si les conditions l’autorisent ; (4) activer l’authentification multifacteur/les alertes ; (5) vérifier le destinataire et la confidentialité du mémo/du profil ; (6) exporter les dossiers et supprimer les liens inutilisés.
 
-**Detection:** provider account, device/IP, contact graph, funding/withdrawal, memo and merchant records. An alias is pseudonymity from a counterparty, not anonymity from the platform.
+**Détection :** compte du fournisseur, appareil/IP, graphe de contacts, financement/retrait, mémo et dossiers du commerçant. Un alias est un pseudonyme vis-à-vis d’une contrepartie, pas un anonymat vis-à-vis de la plateforme.
 
-## Bank transfer, ACH, wire and instant-account payment
+## <span class="translation-source-anchor" id="bank-transfer-ach-wire-and-instant-account-payment"></span>Virement bancaire, ACH, virement télégraphique et paiement instantané par compte
 
-**Mechanics:** regulated institutions move value between identified accounts and exchange required payment data.
+**Mécanisme :** des institutions réglementées transfèrent de la valeur entre des comptes identifiés et échangent les données de paiement requises.
 
-**Pros:** fast, accountable, reversible in limited cases, strong records; virtual account numbers may reduce merchant disclosure.
+**Avantages :** rapide, responsable, révocable dans certains cas, dossiers solides ; les numéros de compte virtuels peuvent réduire les informations divulguées au commerçant.
 
-**Cons:** banks/processors know both sides; statements and references; not anonymous; cross-border and Travel Rule/AML data.
+**Inconvénients :** les banques/les processeurs connaissent les deux parties ; relevés et références ; non anonyme ; données transfrontalières et relatives à la Travel Rule/à la lutte contre le blanchiment.
 
-**Procedure:** use only when accountability is acceptable: verify beneficiary independently, minimize optional memo data, use a bank-provided virtual account/reference where available, enable alerts, retain invoice and reconcile.
+**Procédure :** à utiliser uniquement lorsque le niveau de traçabilité est acceptable : vérifier le bénéficiaire de manière indépendante, limiter les données facultatives dans le mémo, utiliser un compte/une référence virtuelle fourni par la banque lorsqu’il y en a, activer les alertes, conserver la facture et effectuer le rapprochement.
 
-**Detection:** deterministic bank/payment records, beneficiary/account ownership, device/session and fraud controls. This is a baseline, not an anonymity technique.
+**Détection :** dossiers bancaires/de paiement déterministes, bénéficiaire/propriété du compte, appareil/session et contrôles antifraude. Il s’agit d’une base de référence, pas d’une technique d’anonymat.
 
-## Account and merchant compartmentation
+## <span class="translation-source-anchor" id="account-and-merchant-compartmentation"></span>Compartimentation des comptes et des commerçants
 
-**Mechanics:** separate lawful identities/accounts, email aliases, cards and delivery contexts prevent unrelated merchants from trivially joining activity while an issuer/controller keeps the mapping.
+**Mécanisme :** des identités/comptes, alias e-mail, cartes et contextes de livraison distincts empêchent les commerçants sans lien entre eux de regrouper facilement les activités, tandis qu’un émetteur/contrôleur conserve la correspondance.
 
-**Pros:** reduces breach and cross-merchant linkage; easy to audit; compatible with regulated payments.
+**Avantages :** réduit les fuites de données et les liens entre commerçants ; facile à auditer ; compatible avec les paiements réglementés.
 
-**Cons:** provider still maps compartments; recovery phone/device/IP and shipping can reconnect them; policy may forbid multiple accounts.
+**Inconvénients :** le fournisseur établit toujours la correspondance entre les compartiments ; le téléphone de récupération/l’appareil/l’IP et l’expédition peuvent les relier à nouveau ; les politiques peuvent interdire les comptes multiples.
 
-**Procedure:** (1) define one purpose; (2) create only terms-compliant aliases/subaccounts; (3) use a merchant-specific token/card; (4) disable cross-account contact/ad personalization; (5) keep an encrypted controller ledger; (6) retire identifiers after refunds/retention needs end.
+**Procédure :** (1) définir une finalité ; (2) ne créer que des alias/sous-comptes conformes aux conditions ; (3) utiliser un jeton/une carte spécifique au commerçant ; (4) désactiver la personnalisation publicitaire/la mise en relation entre comptes ; (5) tenir un registre chiffré pour le contrôleur ; (6) retirer les identifiants lorsque les besoins de remboursement/de conservation prennent fin.
 
-**Detection:** providers join recovery, device, funding and IP; merchants join delivery, browser and account behavior. Defenders should distinguish legitimate compartmentation from synthetic identity fraud.
+**Détection :** les fournisseurs relient les données de récupération, d’appareil, de financement et d’IP ; les commerçants relient la livraison, le navigateur et le comportement du compte. Les défenseurs doivent distinguer la compartimentation légitime de la fraude à l’identité synthétique.
 
-## Controlled red-team procurement
+## <span class="translation-source-anchor" id="controlled-red-team-procurement"></span>Achat contrôlé de l’équipe rouge
 
-**Mechanics:** the SOC is blind to a purchase while an exercise controller retains legal entity, operator and infrastructure mapping.
+**Mécanisme :** le SOC ignore un achat tandis qu’un contrôleur d’exercice conserve la correspondance entre l’entité juridique, l’opérateur et l’infrastructure.
 
-**Pros:** realistic detection exercise; no personal exposure; immediate deconfliction and audit.
+**Avantages :** exercice de détection réaliste ; aucune exposition personnelle ; déconfliction et audit immédiats.
 
-**Cons:** not anonymous to organization/provider; governance overhead; leaks if the controller ledger is mishandled.
+**Inconvénients :** absence d’anonymat vis-à-vis de l’organisation/du fournisseur ; charge de gouvernance ; fuites si le registre du contrôleur est mal géré.
 
-**Procedure:** (1) allocate an engagement-specific organization card/wallet/budget; (2) separate purchaser/operator roles; (3) record asset, amount, service, purpose and kill date; (4) store attribution mapping with limited controller access; (5) never use false identity/mule/stolen funds; (6) reveal/reconcile indicators and refunds at closeout.
+**Procédure :** (1) affecter une carte/un portefeuille/un budget organisationnel propre à l’engagement ; (2) séparer les rôles d’acheteur et d’opérateur ; (3) consigner l’actif, le montant, le service, la finalité et la date de fin ; (4) stocker la correspondance d’attribution avec un accès limité au contrôleur ; (5) ne jamais utiliser de fausse identité, de mule ou de fonds volés ; (6) révéler/rapprocher les indicateurs et les remboursements à la clôture.
 
-**Detection:** controller maps provider invoice and asset; SOC tests independent discovery through domain, certificate, hosting and traffic rather than cardholder data.
+**Détection :** le contrôleur relie la facture du fournisseur et l’actif ; le SOC teste la découverte indépendante à partir du domaine, du certificat, de l’hébergement et du trafic plutôt qu’à partir des données du titulaire de la carte.
 
-## Bitcoin address hygiene and coin control
+## <span class="translation-source-anchor" id="bitcoin-address-hygiene-and-coin-control"></span>Hygiène d’adresse Bitcoin et contrôle des coins
 
-**Mechanics:** fresh receive addresses, local labeling and selective UTXO spending reduce address reuse and accidental compartment merging on a public ledger.
+**Mécanisme :** des adresses de réception fraîches, un étiquetage local et une dépense sélective des UTXO réduisent la réutilisation des adresses et la fusion accidentelle de compartiments sur un registre public.
 
-**Pros:** broadly supported; self-custodial; avoids the simplest public linkage.
+**Avantages :** largement pris en charge ; garde autonome ; évite les liens publics les plus simples.
 
-**Cons:** all transactions/amounts remain public; common-input/change/timing and later consolidation link activity; acquisition/RPC/network records remain.
+**Inconvénients :** toutes les transactions/tous les montants restent publics ; les heuristiques d’entrées communes/de monnaie rendue/de temporalité et les consolidations ultérieures établissent des liens entre les activités ; les dossiers d’acquisition/RPC/réseau restent disponibles.
 
-**Procedure:** (1) install/verify a maintained wallet; (2) back up and test seed recovery; (3) use a new address per invoice; (4) label source/purpose locally; (5) use coin control to avoid merging contexts; (6) prefer a local node or privacy-aware connection; (7) preview change/fees and retain lawful accounting.<sup>[[3]](#references)</sup>
+**Procédure :** (1) installer/vérifier un portefeuille maintenu ; (2) sauvegarder et tester la récupération de la seed ; (3) utiliser une nouvelle adresse par facture ; (4) étiqueter localement la source/la finalité ; (5) utiliser le contrôle des coins pour éviter de fusionner des contextes ; (6) privilégier un nœud local ou une connexion respectueuse de la confidentialité ; (7) prévisualiser la monnaie rendue/les frais et conserver les justificatifs comptables légaux.<sup>[[3]](#references)</sup>
 
-**Detection:** address graph, common-input/change heuristics with uncertainty, exact amount/time, consolidation, service deposits, node/RPC broadcast timing and off-chain records.
+**Détection :** graphe d’adresses, heuristiques d’entrées communes/de monnaie rendue avec incertitude, montant/heure exacts, consolidation, dépôts auprès de services, temporalité de diffusion par nœud/RPC et dossiers hors chaîne.
 
 ## Bitcoin Silent Payments
 
-**Mechanics:** BIP 352 lets a receiver publish a static code while senders derive unique Taproot outputs via ECDH; outside observers cannot directly link outputs to the code.<sup>[[4]](#references)</sup>
+**Mécanisme :** BIP 352 permet à un destinataire de publier un code statique tandis que les expéditeurs dérivent des sorties Taproot uniques par ECDH ; les observateurs externes ne peuvent pas relier directement les sorties au code.<sup>[[4]](#references)</sup>
 
-**Pros:** reusable public identifier without address reuse; no interactive address request or notification output; blends into Taproot outputs.
+**Avantages :** identifiant public réutilisable sans réutilisation d’adresse ; aucune demande interactive d’adresse ni sortie de notification ; se fond dans les sorties Taproot.
 
-**Cons:** receiver scanning cost; wallet support varies; amount/sender graph and spending remain public; index server can observe scans.
+**Inconvénients :** coût d’analyse pour le destinataire ; prise en charge variable selon les portefeuilles ; montant/graphe des expéditeurs et dépenses restent publics ; le serveur d’indexation peut observer les analyses.
 
-**Procedure:** (1) select a current BIP 352 wallet; (2) back up/test descriptor and scanning recovery; (3) generate labeled code where supported; (4) authenticate the published code; (5) sender reviews inputs and sends a small test; (6) receiver scans preferably through own node; (7) keep received UTXOs separated.
+**Procédure :** (1) choisir un portefeuille BIP 352 à jour ; (2) sauvegarder/tester le descripteur et la récupération de l’analyse ; (3) générer un code étiqueté si la fonctionnalité est prise en charge ; (4) authentifier le code publié ; (5) l’expéditeur examine les entrées et envoie une petite somme de test ; (6) le destinataire effectue l’analyse, de préférence par son propre nœud ; (7) conserver séparément les UTXO reçus.
 
-**Detection:** not reliably identifiable from output alone by design; analysts use sender inputs, amount/time, later spending, wallet/network/index and counterparty records.
+**Détection :** par conception, ces paiements ne sont pas identifiables de manière fiable à partir de la seule sortie ; les analystes utilisent les entrées de l’expéditeur, le montant/l’heure, les dépenses ultérieures, les dossiers du portefeuille/du réseau/de l’index et ceux des contreparties.
 
 ## PayJoin
 
-**Mechanics:** payer and payee contribute inputs to one payment transaction, breaking the assumption that all inputs share one owner.<sup>[[5]](#references)</sup>
+**Mécanisme :** le payeur et le bénéficiaire contribuent des entrées à une même transaction de paiement, rompant ainsi l’hypothèse selon laquelle toutes les entrées appartiennent au même propriétaire.<sup>[[5]](#references)</sup>
 
-**Pros:** ordinary payment with improved privacy; benefits the wider graph by weakening a common heuristic; no equal-output crowd required.
+**Avantages :** paiement ordinaire avec une meilleure confidentialité ; bénéficie à l’ensemble du graphe en affaiblissant une heuristique courante ; aucun besoin de groupe de sorties égales.
 
-**Cons:** interactive/support requirement; receiver endpoint availability; amount and final transaction public; implementation and fallback metadata.
+**Inconvénients :** interaction/prise en charge requise ; disponibilité du point de terminaison du destinataire ; montant et transaction finale publics ; métadonnées de mise en œuvre et de repli.
 
-**Procedure:** (1) confirm both maintained wallets support the same PayJoin version; (2) authenticate invoice/endpoint; (3) start from the wallet's PayJoin-enabled payment URI; (4) inspect final amount/fee and sign only expected inputs; (5) avoid manual transaction surgery; (6) verify broadcast and receipt; (7) record fallback if negotiation fails.
+**Procédure :** (1) confirmer que les deux portefeuilles à jour prennent en charge la même version de PayJoin ; (2) authentifier la facture/le point de terminaison ; (3) démarrer à partir de l’URI de paiement du portefeuille avec PayJoin activé ; (4) inspecter le montant/les frais finaux et ne signer que les entrées attendues ; (5) éviter toute modification manuelle de la transaction ; (6) vérifier la diffusion et la réception ; (7) consigner la solution de repli si la négociation échoue.
 
-**Detection:** blockchain analysts must not force common-input clustering; endpoint/provider may log negotiation; use wallet/network and later-spend evidence rather than transaction shape alone.
+**Détection :** les analystes de blockchain ne doivent pas imposer de regroupement par entrées communes ; le point de terminaison/le fournisseur peut consigner la négociation ; utiliser les données du portefeuille/du réseau et les preuves de dépenses ultérieures plutôt que la seule forme de la transaction.
 
 ## CoinJoin
 
-**Mechanics:** multiple participants collaboratively create a transaction with many inputs/outputs, commonly equal denominations, increasing ambiguity about input-output correspondence.
+**Mécanisme :** plusieurs participants créent collaborativement une transaction comportant de nombreuses entrées/sorties, souvent de dénominations égales, ce qui accroît l’ambiguïté quant aux correspondances entre entrées et sorties.
 
-**Pros:** larger on-chain ambiguity set; self-custodial designs exist; measurable round structure.
+**Avantages :** ensemble d’ambiguïté sur chaîne plus vaste ; des conceptions à garde autonome existent ; structure des cycles mesurable.
 
-**Cons:** coordinator/peer/network metadata; fees/liquidity; identifiable transaction shape; toxic change and later consolidation destroy gains; legal/provider availability varies.
+**Inconvénients :** métadonnées du coordinateur/des pairs/du réseau ; frais/liquidité ; forme de transaction identifiable ; la monnaie rendue toxique et les consolidations ultérieures anéantissent les gains ; disponibilité légale/chez les fournisseurs variable.
 
-**Procedure:** (1) verify current wallet/coordinator availability and legality; (2) install official wallet and back up; (3) use only lawful UTXOs; (4) understand denomination, fee and coordinator model; (5) keep change and mixed outputs labeled/separate; (6) never consolidate them together; (7) route network traffic as officially supported and preserve accounting.
+**Procédure :** (1) vérifier la disponibilité actuelle du portefeuille/coordinateur et la légalité ; (2) installer le portefeuille officiel et en faire une sauvegarde ; (3) utiliser uniquement des UTXO licites ; (4) comprendre le modèle de dénomination, de frais et de coordinateur ; (5) étiqueter/séparer les rendus de monnaie et les sorties mixtes ; (6) ne jamais les consolider ensemble ; (7) acheminer le trafic réseau selon les modalités officiellement prises en charge et conserver la comptabilité.
 
-**Detection:** identify collaborative structure without assuming crime; calculate possible mappings/anonymity set, then watch change/consolidation, service boundaries and network/coordinator records.
+**Détection :** identifier la structure collaborative sans présumer qu’il s’agit d’un crime ; calculer les associations possibles et l’ensemble d’anonymat, puis surveiller les rendus de monnaie/consolidations, les frontières de service et les données des coordinateurs et du réseau.
 
 ## Lightning Network
 
-**Mechanics:** HTLC payments traverse onion-routed channels; most payment details are not published on chain, while funding/closing and public channel information are.
+**Mécanismes :** les paiements HTLC transitent par des canaux acheminés en oignon ; la plupart des détails des paiements ne sont pas publiés sur la chaîne, contrairement aux ouvertures/fermetures de canaux et aux informations publiques sur les canaux.
 
-**Pros:** fast, low fee; intermediaries normally see adjacent hops; routine payment details stay off chain.
+**Avantages :** rapide, frais réduits ; les intermédiaires ne voient normalement que les sauts adjacents ; les détails des paiements courants restent hors chaîne.
 
-**Cons:** sender/receiver and first/last hop know more; probing, timing, channel graph, liquidity/wallet/LSP records; custodial wallets identify users.
+**Inconvénients :** l’expéditeur/le destinataire et les premier/dernier sauts en savent davantage ; sondage, minutage, graphe des canaux, liquidité, données des portefeuilles/LSP ; les portefeuilles dépositaires identifient les utilisateurs.
 
-**Procedure:** (1) choose self-custodial versus custodial knowingly; (2) verify wallet/seed/channel recovery; (3) use an invoice for the exact payment; (4) prefer private channels/LSP features only after reading tradeoffs; (5) protect node IP with supported Tor where needed; (6) avoid reusing identifying invoices; (7) keep channel and payment accounting.<sup>[[6]](#references)</sup>
+**Procédure :** (1) choisir en connaissance de cause entre un portefeuille auto-dépositaire et un portefeuille dépositaire ; (2) vérifier la récupération du portefeuille/de la seed/du canal ; (3) utiliser une facture correspondant au montant exact du paiement ; (4) privilégier les canaux privés/les fonctionnalités LSP uniquement après avoir pris connaissance des compromis ; (5) protéger l’IP du nœud avec Tor pris en charge, si nécessaire ; (6) éviter de réutiliser des factures identifiantes ; (7) conserver la comptabilité des canaux et des paiements.<sup>[[6]](#references)</sup>
 
-**Detection:** node/LSP/custodian logs, channel graph/probes, payment failure/timing and on-chain funding/closure; no public transaction does not mean no records.
+**Détection :** journaux des nœuds/LSP/dépositaires, graphe des canaux/sondages, échecs de paiement/minutage et ouvertures/fermetures sur chaîne ; l’absence de transaction publique ne signifie pas l’absence de données.
 
-## BOLT 12 offers and route blinding
+## <span class="translation-source-anchor" id="bolt-12-offers-and-route-blinding"></span>Offres BOLT 12 et masquage des itinéraires
 
-**Mechanics:** a reusable offer produces fresh invoices and may advertise blinded paths so the payer need not learn the receiver's clear node/path.
+**Mécanismes :** une offre réutilisable génère de nouvelles factures et peut annoncer des itinéraires masqués afin que le payeur n’ait pas besoin de connaître le nœud/l’itinéraire clair du destinataire.
 
-**Pros:** receiver privacy; reusable donation/payment endpoint without static invoice; integrates with Lightning onion routing.
+**Avantages :** confidentialité du destinataire ; point de terminaison réutilisable pour les dons/paiements, sans facture statique ; intégration au routage en oignon de Lightning.
 
-**Cons:** wallet support varies; endpoints, selected hops and funding remain; public contact or network endpoint can reidentify receiver.
+**Inconvénients :** la prise en charge varie selon les portefeuilles ; les points de terminaison, les sauts sélectionnés et le financement restent visibles ; un contact public ou un point de terminaison réseau peut permettre de réidentifier le destinataire.
 
-**Procedure:** (1) confirm matching BOLT 12 support; (2) authenticate offer; (3) request a fresh invoice; (4) review amount/issuer/recurrence; (5) pay through the wallet; (6) verify receipt/refund behavior; (7) minimize node alias/contact and preserve accounting.<sup>[[7]](#references)</sup>
+**Procédure :** (1) confirmer la prise en charge correspondante de BOLT 12 ; (2) authentifier l’offre ; (3) demander une nouvelle facture ; (4) vérifier le montant/l’émetteur/la récurrence ; (5) payer via le portefeuille ; (6) vérifier le comportement de réception/remboursement ; (7) réduire au minimum l’alias/les coordonnées du nœud et conserver la comptabilité.<sup>[[7]](#references)</sup>
 
-**Detection:** wallet/LSP and first/last-hop telemetry, offer distribution account, timing/value and funding graph; route blinding intentionally limits payer visibility.
+**Détection :** télémétrie du portefeuille/LSP et des premier/dernier sauts, compte de diffusion de l’offre, valeur/minutage et graphe de financement ; le masquage des itinéraires limite intentionnellement la visibilité du payeur.
 
 ## Monero
 
-**Mechanics:** one-time stealth addresses hide recipient linkage, RingCT hides amounts and ring signatures provide sender ambiguity.
+**Mécanismes :** les adresses furtives à usage unique masquent les liens avec les destinataires, RingCT masque les montants et les signatures en anneau créent une ambiguïté quant à l’expéditeur.
 
-**Pros:** privacy is default on chain; sender/receiver/amount confidentiality; mature dedicated wallet/node ecosystem.
+**Avantages :** la confidentialité est activée par défaut sur la chaîne ; confidentialité de l’expéditeur/du destinataire/du montant ; écosystème mature de portefeuilles/nœuds dédiés.
 
-**Cons:** acquisition/off-ramp and endpoint/network/counterparty records; remote node sees queries/IP; exchange support/legal treatment varies; small operational mistakes still link contexts.
+**Inconvénients :** données des plateformes d’acquisition/de conversion et des points de terminaison/réseaux/contreparties ; un nœud distant voit les requêtes/l’IP ; la prise en charge par les plateformes d’échange et le traitement juridique varient ; de petites erreurs opérationnelles peuvent tout de même relier des contextes.
 
-**Procedure:** (1) acquire lawfully and retain basis/source; (2) install/verify official maintained wallet; (3) back up/test seed; (4) use a local node or documented Tor/I2P remote-node path; (5) use new subaddress per payer/invoice; (6) label contexts locally; (7) disclose transaction proof/view access only deliberately.<sup>[[8]](#references)</sup>
+**Procédure :** (1) acquérir le moyen de paiement légalement et conserver les justificatifs de base/de provenance ; (2) installer/vérifier un portefeuille officiel maintenu ; (3) sauvegarder/tester la seed ; (4) utiliser un nœud local ou un chemin documenté vers un nœud distant via Tor/I2P ; (5) utiliser une nouvelle sous-adresse par payeur/facture ; (6) étiqueter les contextes localement ; (7) ne divulguer une preuve de transaction/un accès de visualisation que délibérément.<sup>[[8]](#references)</sup>
 
-**Detection:** focus on exchange/merchant/device/network and seized-wallet evidence; protocol use alone is not suspicious and the public chain deliberately exposes less.
+**Détection :** se concentrer sur les données des plateformes d’échange/commerçants/appareils/réseaux et les preuves issues de portefeuilles saisis ; l’utilisation du protocole n’est pas suspecte en soi, et la chaîne publique expose délibérément moins d’informations.
 
-## Zcash fully shielded Orchard
+## <span class="translation-source-anchor" id="zcash-fully-shielded-orchard"></span>Zcash Orchard entièrement protégé
 
-**Mechanics:** zero-knowledge proofs validate shielded transfers while sender, receiver and amount are encrypted; transparent pools and pool transitions remain public.
+**Mécanismes :** les preuves à divulgation nulle de connaissance valident les transferts protégés tandis que l’expéditeur, le destinataire et le montant sont chiffrés ; les pools transparents et les transitions entre pools restent publics.
 
-**Pros:** strong shielded on-chain confidentiality; viewing keys can support scoped audit; protocol-enforced validity.
+**Avantages :** forte confidentialité sur chaîne pour les transactions protégées ; les clés de visualisation peuvent permettre un audit ciblé ; validité garantie par le protocole.
 
-**Cons:** wallet/exchange support and actual pool choice vary; transparent boundary timing/value correlation; network/RPC and endpoint remain.
+**Inconvénients :** la prise en charge par les portefeuilles/plateformes d’échange et le choix effectif du pool varient ; corrélation du minutage/de la valeur aux frontières transparentes ; le réseau/RPC et le point de terminaison restent visibles.
 
-**Procedure:** (1) select a maintained Orchard shielded-by-default wallet; (2) verify/back up; (3) obtain ZEC lawfully; (4) receive to supported Unified Address and confirm pool; (5) prefer shielded-to-shielded; (6) use supported network privacy; (7) test viewing-key disclosure on a small wallet before audit.<sup>[[9]](#references)</sup>
+**Procédure :** (1) sélectionner un portefeuille Orchard maintenu et protégé par défaut ; (2) le vérifier/sauvegarder ; (3) obtenir des ZEC légalement ; (4) recevoir sur une Unified Address prise en charge et confirmer le pool ; (5) privilégier les transferts protégés à protégés ; (6) utiliser les fonctions de confidentialité réseau prises en charge ; (7) tester la divulgation de la clé de visualisation sur un petit portefeuille avant l’audit.<sup>[[9]](#references)</sup>
 
-**Detection:** transparent boundary and service records, wallet/network metadata and viewing keys where lawfully provided; do not assume all Unified Address payments were shielded.
+**Détection :** frontières transparentes et données des services, métadonnées du portefeuille/réseau et clés de visualisation lorsqu’elles sont fournies légalement ; ne pas supposer que tous les paiements vers une Unified Address étaient protégés.
 
-## Mimblewimble and Litecoin MWEB
+## <span class="translation-source-anchor" id="mimblewimble-and-litecoin-mweb"></span>Mimblewimble et Litecoin MWEB
 
-**Mechanics:** confidential transactions hide amounts and Mimblewimble-style aggregation removes conventional address-rich history; Litecoin implements an optional extension block alongside its transparent chain.
+**Mécanismes :** les transactions confidentielles masquent les montants et l’agrégation de type Mimblewimble élimine l’historique conventionnel riche en adresses ; Litecoin implémente un bloc d’extension facultatif parallèlement à sa chaîne transparente.
 
-**Pros:** confidential amounts and improved fungibility in the private domain; efficient pruning/aggregation.
+**Avantages :** montants confidentiels et fongibilité améliorée dans le domaine privé ; élagage/agrégation efficaces.
 
-**Cons:** opt-in boundary peg-in/out is public and correlatable; wallet/exchange support; interactive/address model differences; network and acquisition records.
+**Inconvénients :** les entrées/sorties du peg à la frontière d’activation sont publiques et corrélables ; prise en charge par les portefeuilles/plateformes d’échange ; différences interactives/de modèle d’adresses ; données réseau et d’acquisition.
 
-**Procedure:** (1) choose a maintained wallet with explicit MWEB support; (2) verify/back up and test small amount; (3) acquire lawfully; (4) peg into MWEB and verify balance domain; (5) transact only with a compatible receiver; (6) avoid immediate distinctive peg-out; (7) retain private audit records.<sup>[[10]](#references)</sup>
+**Procédure :** (1) choisir un portefeuille maintenu avec prise en charge explicite de MWEB ; (2) vérifier/sauvegarder et tester avec un petit montant ; (3) acquérir légalement ; (4) transférer vers MWEB et vérifier le domaine du solde ; (5) n’effectuer des transactions qu’avec un destinataire compatible ; (6) éviter une sortie du peg immédiatement identifiable ; (7) conserver des justificatifs d’audit privés.<sup>[[10]](#references)</sup>
 
-**Detection:** public peg-in/out timing/value, exchange/wallet/node data and later transparent spends; internal confidential transfer details are intentionally reduced.
+**Détection :** minutage/valeur publics des entrées/sorties du peg, données des plateformes d’échange/portefeuilles/nœuds et dépenses transparentes ultérieures ; les détails des transferts confidentiels internes sont délibérément réduits.
 
-## Ethereum zero-knowledge privacy applications
+## <span class="translation-source-anchor" id="ethereum-zero-knowledge-privacy-applications"></span>Applications de confidentialité à divulgation nulle de connaissance sur Ethereum
 
-**Mechanics:** a circuit proves a statement—membership, valid note ownership or authorization—without revealing the secret; a verifier contract checks it. Deposits, withdrawals, public inputs, events and gas can still expose links.
+**Mécanismes :** un circuit prouve une assertion — appartenance, propriété d’une note valide ou autorisation — sans révéler le secret ; un contrat vérificateur la contrôle. Les dépôts, retraits, entrées publiques, événements et frais de gaz peuvent tout de même révéler des liens.
 
-**Pros:** programmable selective disclosure; anonymous-set applications; verifiable rules without revealing all data.
+**Avantages :** divulgation sélective programmable ; applications à ensembles d’anonymat ; règles vérifiables sans révéler toutes les données.
 
-**Cons:** contract/circuit bugs; small anonymity set; public boundaries; RPC/IP/session/analytics/gas funding; application and sanctions/legal risk.
+**Inconvénients :** bogues de contrat/circuit ; petit ensemble d’anonymat ; frontières publiques ; financement du gaz, RPC/IP/session/analyse ; risques liés à l’application et aux sanctions/à la législation.
 
-**Procedure:** (1) define exactly what the proof hides; (2) use an audited maintained application where lawful; (3) inspect public inputs/events and deposit/withdraw rules; (4) separate action wallet and gas sponsorship as the protocol intends; (5) use a privacy-aware RPC/network path; (6) test with small value; (7) preserve compliance records.<sup>[[11]](#references)</sup>
+**Procédure :** (1) définir précisément ce que la preuve masque ; (2) utiliser une application maintenue et auditée lorsque la loi le permet ; (3) examiner les entrées/événements publics et les règles de dépôt/retrait ; (4) séparer le portefeuille utilisé pour l’action et le parrainage du gaz comme le prévoit le protocole ; (5) utiliser un chemin RPC/réseau respectueux de la vie privée ; (6) tester avec une petite valeur ; (7) conserver les justificatifs de conformité.<sup>[[11]](#references)</sup>
 
-**Detection:** contract events, deposit/withdraw timing/value, relayer/paymaster, RPC/session, frontend storage/analytics and eventual exchange/merchant boundary. Do not claim the ZK proof hides fields declared public.
+**Détection :** événements de contrat, minutage/valeur des dépôts/retraits, relais/paymaster, RPC/session, stockage/analyse du frontend et frontière ultérieure avec une plateforme d’échange/un commerçant. Ne pas prétendre que la preuve ZK masque les champs déclarés publics.
 
 ## Stablecoins
 
-**Mechanics:** tokens transfer on a public chain; centralized issuers may freeze/blacklist or redeem against identified accounts.
+**Mécanismes :** les jetons sont transférés sur une chaîne publique ; les émetteurs centralisés peuvent geler/inscrire sur liste noire des comptes ou effectuer des remboursements associés à des comptes identifiés.
 
-**Pros:** price stability, liquidity and merchant support; fast settlement; easy accounting.
+**Avantages :** stabilité des prix, liquidité et prise en charge par les commerçants ; règlement rapide ; comptabilité facile.
 
-**Cons:** transparent address/amount/contract graph; gas funding; issuer and exchange identity/control; sanctions screening; generally poor anonymity.
+**Inconvénients :** graphe transparent des adresses/montants/contrats ; financement du gaz ; identité/contrôle par l’émetteur et les plateformes d’échange ; filtrage des sanctions ; anonymat généralement faible.
 
-**Procedure:** treat as identified payment: use a fresh business address only for compartmentation, verify token contract/network, test small amount, protect wallet, use trusted RPC/local node, retain basis/source and screen required parties.
+**Procédure :** les traiter comme des paiements identifiés : utiliser une nouvelle adresse commerciale uniquement pour compartimenter, vérifier le contrat du jeton/le réseau, tester avec un petit montant, protéger le portefeuille, utiliser un RPC/nœud local de confiance, conserver les justificatifs de base/de provenance et contrôler les parties requises.
 
-**Detection:** complete token event graph, issuer freeze list/actions, exchange/RPC/device and gas-funding relationships.
+**Détection :** graphe complet des événements de jetons, liste/actions de gel de l’émetteur, relations entre plateformes d’échange/RPC/appareils et financement du gaz.
 
-## Cashu Chaumian e-cash
+## <span class="translation-source-anchor" id="cashu-chaumian-e-cash"></span>Argent électronique Chaumien Cashu
 
-**Mechanics:** a mint blindly signs client-generated bearer secrets backed by the mint's Bitcoin/Lightning reserves; it can prevent double-spend without directly linking issuance to later redemption.
+**Mécanismes :** un mint signe à l’aveugle des secrets porteurs générés par le client, adossés aux réserves Bitcoin/Lightning du mint ; il peut empêcher la double dépense sans relier directement l’émission à un remboursement ultérieur.
 
-**Pros:** accountless bearer tokens; instant peer transfer; mint cannot directly link blinded withdrawal to spend; tokens can move as data/QR.
+**Avantages :** jetons porteurs sans compte ; transfert instantané entre pairs ; le mint ne peut pas relier directement un retrait aveuglé à une dépense ; les jetons peuvent circuler sous forme de données/QR.
 
-**Cons:** mint custody/solvency/censorship; bearer data loss/theft; denomination/timing and Lightning boundaries; network metadata; early software ecosystem.<sup>[[12]](#references)</sup>
+**Inconvénients :** garde/solvabilité/censure par le mint ; perte/vol des données porteuses ; frontières de dénomination/minutage et Lightning ; métadonnées réseau ; écosystème logiciel naissant.<sup>[[12]](#references)</sup>
 
-**Procedure:** (1) use an official test mint or tiny disposable value first; (2) install a maintained wallet and test backup/restore limitations; (3) authenticate mint and review custody/fees; (4) mint a small amount; (5) send token over an authenticated private channel/QR; (6) receiver swaps token before treating it final; (7) redeem and reconcile. Never store meaningful value in an untrusted mint.
+**Procédure :** (1) utiliser d’abord un mint de test officiel ou une valeur dérisoire et jetable ; (2) installer un portefeuille maintenu et tester les limites de sauvegarde/restauration ; (3) authentifier le mint et examiner la garde/les frais ; (4) créer une petite somme ; (5) envoyer le jeton par un canal/QR privé authentifié ; (6) le destinataire échange le jeton avant de le considérer comme définitif ; (7) le rembourser et rapprocher les comptes. Ne jamais conserver de valeur importante dans un mint non fiable.
 
-**Detection:** mint sees network, issue/redeem/Lightning boundaries and spent-token set but blinding removes direct token linkage; endpoints/messages and distinctive amount/timing can restore links.
+**Détection :** le mint voit le réseau, les frontières d’émission/remboursement/Lightning et l’ensemble des jetons dépensés, mais l’aveuglement supprime le lien direct entre les jetons ; les points de terminaison/messages et les montants/minutages distinctifs peuvent rétablir les liens.
 
-## Fedimint federated e-cash
+## <span class="translation-source-anchor" id="fedimint-federated-e-cash"></span>Argent électronique fédéré Fedimint
 
-**Mechanics:** a threshold of guardians holds reserves and blind-signs e-cash; internal bearer transfers are private from guardians, while Lightning gateways bridge external payments.
+**Mécanismes :** un quorum de gardiens détient les réserves et signe à l’aveugle de l’argent électronique ; les transferts internes au porteur sont privés vis-à-vis des gardiens, tandis que les passerelles Lightning relient les paiements externes.
 
-**Pros:** distributes custody; private internal transfer; community governance; no single guardian controls reserve below threshold.
+**Avantages :** garde répartie ; transfert interne privé ; gouvernance communautaire ; aucun gardien ne contrôle seul les réserves en dessous du seuil.
 
-**Cons:** guardian quorum/custody/software risk; gateway observes invoices/timing; deposit/withdraw boundaries; client-state recovery complexity.
+**Inconvénients :** risques liés au quorum des gardiens/à la garde/aux logiciels ; la passerelle voit les factures/le minutage ; frontières des dépôts/retraits ; complexité de récupération de l’état du client.
 
-**Procedure:** (1) verify federation invite/guardians/quorum/jurisdiction; (2) install maintained client and test recovery; (3) deposit a small lawful amount; (4) use fresh internal payment requests; (5) treat gateway as observer for Lightning; (6) test redemption; (7) retain source/tax records outside public payment data.<sup>[[13]](#references)</sup>
+**Procédure :** (1) vérifier l’invitation à la fédération/les gardiens/le quorum/la juridiction ; (2) installer un client maintenu et tester la récupération ; (3) déposer une petite somme licite ; (4) utiliser de nouvelles demandes de paiement internes ; (5) considérer la passerelle comme un observateur pour Lightning ; (6) tester le remboursement ; (7) conserver les justificatifs de provenance/fiscaux en dehors des données de paiement publiques.<sup>[[13]](#references)</sup>
 
-**Detection:** federation sees aggregate issuance/redemption, gateways see external invoices, Bitcoin/Lightning show boundaries, and endpoint/communication evidence can link internal transfers.
+**Détection :** la fédération voit les émissions/remboursements agrégés, les passerelles voient les factures externes, Bitcoin/Lightning montrent les frontières, et les preuves liées aux points de terminaison/communications peuvent relier les transferts internes.
 
 ## GNU Taler
 
-**Mechanics:** bank-integrated blind-signature e-cash aims to keep the payer anonymous to merchants while merchants and income remain accountable.
+**Mécanismes :** l’argent électronique à signatures aveugles intégré au système bancaire vise à préserver l’anonymat du payeur vis-à-vis des commerçants, tandis que les commerçants et les revenus restent soumis à l’obligation de rendre des comptes.
 
-**Pros:** payer privacy by design; ordinary currency; merchant accountability/refunds; no speculative token required.
+**Avantages :** confidentialité du payeur dès la conception ; monnaie ordinaire ; responsabilité/remboursements du commerçant ; aucun jeton spéculatif requis.
 
-**Cons:** limited deployments; exchange/bank sees funding; merchant sees order/delivery; wallet bearer/recovery risk; regulated operators.
+**Inconvénients :** déploiements limités ; la plateforme d’échange/la banque voit le financement ; le commerçant voit la commande/la livraison ; risques liés aux jetons porteurs du portefeuille/à la récupération ; opérateurs réglementés.
 
-**Procedure:** (1) locate a current exchange/merchant for the jurisdiction/currency; (2) read KYC/fees/privacy; (3) install official wallet; (4) withdraw lawfully from supported bank/exchange; (5) review merchant contract; (6) pay and preserve receipt/refund data; (7) avoid unnecessary merchant session identifiers.<sup>[[14]](#references)</sup>
+**Procédure :** (1) trouver une plateforme d’échange/un commerçant actuel pour la juridiction/la devise ; (2) lire les informations sur la vérification d’identité, les frais et la confidentialité ; (3) installer le portefeuille officiel ; (4) retirer légalement des fonds depuis une banque/plateforme d’échange prise en charge ; (5) examiner le contrat du commerçant ; (6) payer et conserver le reçu/les données de remboursement ; (7) éviter les identifiants de session du commerçant qui ne sont pas nécessaires.<sup>[[14]](#references)</sup>
 
-**Detection:** bank/exchange withdrawal and merchant deposit are accountable boundaries; merchant order/device/delivery and timing may correlate even when coins are blinded.
+**Détection :** le retrait de la banque/plateforme d’échange et le dépôt chez le commerçant sont des frontières traçables ; la commande/l’appareil/la livraison et le minutage du commerçant peuvent être corrélés même lorsque les pièces sont aveuglées.
 
-## Cross-chain bridge, atomic swap and decentralized exchange
+## <span class="translation-source-anchor" id="cross-chain-bridge-atomic-swap-and-decentralized-exchange"></span>Pont inter-chaînes, échange atomique et plateforme d’échange décentralisée
 
-**Mechanics:** a contract/service locks/burns one asset and releases/mints another, or counterparties atomically exchange. It breaks a single-ledger view, not economic continuity.
+**Mécanismes :** un contrat/service verrouille/brûle un actif et en libère/crée un autre, ou des contreparties procèdent à un échange atomique. Cela rompt la vision d’un registre unique, mais pas la continuité économique.
 
-**Pros:** asset/network interoperability; can avoid one centralized custodian; ordinary portfolio/liquidity use.
+**Avantages :** interopérabilité des actifs/réseaux ; possibilité d’éviter un dépositaire centralisé unique ; utilisation ordinaire pour la gestion de portefeuille/de liquidité.
 
-**Cons:** both chains are public; time/value/fees/liquidity and contracts correlate; bridge/relayer/frontend/RPC records; smart-contract/counterparty and regulatory risk.
+**Inconvénients :** les deux chaînes sont publiques ; le temps/la valeur/les frais/la liquidité et les contrats sont corrélables ; données du pont/relayer/frontend/RPC ; risques liés aux contrats intelligents/contreparties et risques réglementaires.
 
-**Procedure for lawful swaps:** (1) verify official contract/service and legal availability; (2) inspect custody/audit/fees/slippage; (3) use a small test; (4) record both transaction IDs and rate; (5) protect approvals; (6) reconcile destination asset and revoke unnecessary approval. Do not use swaps to disguise source of funds.
+**Procédure pour les échanges licites :** (1) vérifier le contrat/service officiel et sa disponibilité légale ; (2) examiner la garde/l’audit/les frais/le slippage ; (3) effectuer un petit test ; (4) consigner les deux identifiants de transaction et le taux ; (5) protéger les autorisations ; (6) rapprocher l’actif de destination et révoquer les autorisations inutiles. Ne pas utiliser les échanges pour dissimuler la provenance des fonds.
 
-**Detection:** bridge deposit/withdraw events, unique amount minus fees, time order, liquidity, relayer/RPC/frontend and later service deposits.
+**Détection :** événements de dépôt/retrait du pont, montant distinctif moins les frais, ordre temporel, liquidité, relayer/RPC/frontend et dépôts ultérieurs auprès de services.
 
-## Centralized mixer or tumbler
+## <span class="translation-source-anchor" id="centralized-mixer-or-tumbler"></span>Mixeur ou tumbler centralisé
 
-**Mechanics:** a service receives deposits into a pool and returns different units later, attempting to obscure direct input-output mapping.
+**Mécanismes :** un service reçoit des dépôts dans un pool et restitue ultérieurement d’autres unités, en tentant de masquer la correspondance directe entre les entrées et les sorties.
 
-**Pros:** can enlarge transaction ambiguity in theory.
+**Avantages :** peut, en théorie, accroître l’ambiguïté des transactions.
 
-**Cons:** operator can steal/log; entry/exit timing/value analysis; sanctions/money-transmission and criminal exposure; seizures expose mappings; taint/rejection risk.
+**Inconvénients :** l’opérateur peut voler les fonds/enregistrer les données ; analyse du minutage/de la valeur des entrées/sorties ; exposition liée aux sanctions/au transfert de fonds et à la criminalité ; les saisies révèlent les correspondances ; risque de marquage/rejet.
 
-**Procedure:** no operational mixing guide is provided. Reproduce the graph safely by extending [Lab 6](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph): create synthetic deposits, pooled outputs, fees and delays; give analysts incomplete mappings; measure which heuristics work; then reveal ground truth.
+**Procédure :** aucun guide opérationnel de mixage n’est fourni. Reproduire le graphe sans risque en étendant [Lab 6](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) : créer des dépôts synthétiques, des sorties mutualisées, des frais et des délais ; fournir aux analystes des correspondances incomplètes ; mesurer les heuristiques efficaces ; puis révéler la vérité terrain.
 
-**Detection:** service wallet/contract identification, entry/exit candidate sets, amount/fee/timing, deposit address reuse, seized/provider logs and downstream consolidation. Label probabilistic attribution.
+**Détection :** identification du portefeuille/contrat du service, ensembles de candidats à l’entrée/la sortie, montant/frais/minutage, réutilisation des adresses de dépôt, journaux saisis/du fournisseur et consolidations ultérieures. Indiquer le caractère probabiliste des attributions.
 
-## Peel chains, fan-out/fan-in and structuring
+## <span class="translation-source-anchor" id="peel-chains-fan-outfan-in-and-structuring"></span>Chaînes de décorticage, éclatement/regroupement et structuration
 
-**Mechanics:** repeated transactions peel small payments from change, split value across many addresses, reconverge collectors, or divide amounts to avoid review.
+**Mécanismes :** des transactions répétées prélèvent de petits paiements sur le rendu de monnaie, répartissent la valeur entre de nombreuses adresses, regroupent les fonds vers des collecteurs ou divisent les montants pour éviter un examen.
 
-**Pros:** increases naive analyst workload and address count.
+**Avantages :** accroît la charge de travail des analystes peu expérimentés et le nombre d’adresses.
 
-**Cons:** recognizable value/cadence/transaction continuity; consolidation and service endpoints; structuring can itself be illegal; fees and operational errors.
+**Inconvénients :** continuité reconnaissable de la valeur/du rythme/des transactions ; consolidations et points de terminaison des services ; la structuration peut elle-même être illégale ; frais et erreurs opérationnelles.
 
-**Procedure:** use only synthetic CSV/testnet data: generate a large source, repeated payment/change edges, parallel branches and one collector; add benign exchange-like examples; tune detection and document false positives.
+**Procédure :** utiliser uniquement des données synthétiques CSV/de testnet : générer une source importante, des relations répétées entre paiements/rendus de monnaie, des branches parallèles et un collecteur ; ajouter des exemples bénins de type plateforme d’échange ; ajuster la détection et documenter les faux positifs.
 
-**Detection:** graph continuity, repeated change pattern, cadence, just-below-control amounts, common service endpoint and off-chain records. Exchange hot wallets can resemble these patterns, so context is mandatory.<sup>[[15]](#references)</sup>
+**Détection :** continuité du graphe, motif répété de rendu de monnaie, rythme, montants juste en dessous des seuils de contrôle, point de terminaison de service commun et données hors chaîne. Les portefeuilles à chaud de plateformes d’échange peuvent ressembler à ces motifs ; le contexte est donc indispensable.<sup>[[15]](#references)</sup>
 
-## Nominee, money mule, OTC broker and front company
+## <span class="translation-source-anchor" id="nominee-money-mule-otc-broker-and-front-company"></span>Prête-nom, mule financière, courtier OTC et société-écran
 
-**Mechanics:** another person/account/company receives, converts or spends funds, inserting legal and operational layers between controller and transaction.
+**Mécanismes :** une autre personne/un autre compte/une autre entreprise reçoit, convertit ou dépense les fonds, interposant des couches juridiques et opérationnelles entre le contrôleur et la transaction.
 
-**Pros to an adversary:** named account does not immediately identify controller; can bridge cash, crypto, goods and jurisdictions.
+**Avantages pour un adversaire :** le titulaire du compte nommé ne permet pas d’identifier immédiatement le contrôleur ; peut faire le lien entre espèces, crypto, biens et juridictions.
 
-**Cons:** identity fraud/money-laundering exposure; every participant adds communications, bank/company/tax/shipping records, fees, inconsistency and witnesses; facilitator reuse creates hubs.
+**Inconvénients :** exposition liée à la fraude à l’identité/au blanchiment d’argent ; chaque participant ajoute des communications, des données bancaires/de société/fiscales/d’expédition, des frais, des incohérences et des témoins ; la réutilisation d’un intermédiaire crée des nœuds centraux.
 
-**Procedure:** do not emulate with real people/accounts. Build a synthetic graph with controller, recruiter, mule, OTC, shell merchant and beneficiary; seed device/IP/message/bank edges; ask investigators to distinguish account holder from controller and record evidence confidence.
+**Procédure :** ne pas reproduire ce scénario avec de vraies personnes/de vrais comptes. Construire un graphe synthétique comprenant un contrôleur, un recruteur, une mule, un courtier OTC, un commerçant écran et un bénéficiaire ; ajouter des relations liées aux appareils/IP/messages/banques ; demander aux enquêteurs de distinguer le titulaire du compte du contrôleur et de consigner leur degré de confiance dans les preuves.
 
-**Detection:** shared device/IP/recovery, unusual beneficiary/velocity, many unrelated senders, immediate onward movement, company/director/invoice inconsistency, communications and cash/commodity delivery.
+**Détection :** appareil/IP/récupération partagés, bénéficiaires/vélocité inhabituels, nombreux expéditeurs sans lien apparent, transfert immédiat des fonds, incohérences entre société/dirigeant/facture, communications et livraison d’espèces/de marchandises.
 
-## NFTs, gambling, merchant goods and refund loops
+## <span class="translation-source-anchor" id="nfts-gambling-merchant-goods-and-refund-loops"></span>NFT, jeux d’argent, biens de commerçants et boucles de remboursement
 
-**Mechanics:** value is converted into a self-priced asset, wagering balance, resalable goods or refunds to create a different transaction narrative.
+**Mécanismes :** la valeur est convertie en actif dont le prix est fixé par soi-même, en solde de jeu, en biens revendables ou en remboursements afin de créer un récit transactionnel différent.
 
-**Pros to an adversary:** changes asset form and introduces marketplace/merchant intermediaries.
+**Avantages pour un adversaire :** change la forme de l’actif et introduit des intermédiaires de place de marché/de commerçant.
 
-**Cons:** marketplace/account/device and wash-trade graph; odds/play and refund records; delivery/resale evidence; fees/losses; fraud/laundering liability.
+**Inconvénients :** graphe de transactions fictives de la place de marché/du compte/de l’appareil ; données sur les cotes/le jeu et les remboursements ; preuves de livraison/revente ; frais/pertes ; responsabilité en matière de fraude/blanchiment.
 
-**Procedure:** no concealment workflow. Use synthetic marketplace data with related-wallet self-trades, implausible pricing, minimal play, mismatched refund instrument and common shipping; validate detection against legitimate collectors/customers.
+**Procédure :** aucun processus de dissimulation. Utiliser des données synthétiques de place de marché avec des transactions fictives entre portefeuilles liés, des prix invraisemblables, un jeu minimal, un instrument de remboursement différent et une adresse de livraison commune ; valider la détection à l’aide de données de collectionneurs/clients légitimes.
 
-**Detection:** circular/self-funded trades, common ownership/funding, price outliers, immediate resale/refund, minimal economic activity, shared device/delivery and proceeds reconvergence.
+**Détection :** transactions circulaires/auto-financées, propriété/financement communs, valeurs aberrantes, revente/remboursement immédiats, activité économique minimale, appareil/livraison partagés et reconvergence des produits.
 
-## Physical bearer wallet or offline token transfer
+## <span class="translation-source-anchor" id="physical-bearer-wallet-or-offline-token-transfer"></span>Portefeuille physique au porteur ou transfert de jeton hors ligne
 
-**Mechanics:** a device, paper/QR, hardware bearer instrument or e-cash token transfers control of a secret rather than broadcasting a payment at handover.
+**Mécanismes :** un appareil, du papier/QR, un instrument matériel au porteur ou un jeton d’argent électronique transfère le contrôle d’un secret plutôt que de diffuser un paiement au moment de la remise.
 
-**Pros:** no live network event during exchange; useful offline; physical cash-like custody.
+**Avantages :** aucun événement réseau en direct pendant l’échange ; utile hors ligne ; garde analogue à celle d’espèces physiques.
 
-**Cons:** copy/theft/loss and uncertain exclusivity; later redemption/broadcast links; physical meeting/shipping; counterfeit/tamper risk.
+**Inconvénients :** copie/vol/perte et exclusivité incertaine ; le remboursement/la diffusion ultérieurs créent des liens ; rencontre/expédition physique ; risque de contrefaçon/altération.
 
-**Procedure:** (1) use only a reviewed instrument/protocol; (2) initialize/verify authenticity privately; (3) load only small lawful value; (4) transfer in a documented authorized context; (5) receiver verifies or sweeps promptly as protocol requires; (6) never assume the sender retained no copy; (7) record ownership/tax evidence privately.
+**Procédure :** (1) utiliser uniquement un instrument/protocole vérifié ; (2) initialiser/vérifier l’authenticité en privé ; (3) ne charger qu’une petite valeur licite ; (4) transférer dans un contexte autorisé documenté ; (5) le destinataire vérifie ou balaie rapidement les fonds comme l’exige le protocole ; (6) ne jamais supposer que l’expéditeur n’a conservé aucune copie ; (7) conserver en privé les preuves de propriété/fiscales.
 
-**Detection:** purchase/funding and eventual sweep/redemption, device serial/tamper evidence, delivery/meeting and endpoint records.
+**Détection :** achat/financement et balayage/remboursement ultérieur, numéro de série de l’appareil/preuves d’altération, livraison/rencontre et données des points de terminaison.
 
-## Merchant-scoped invoice or one-time payment request
+## <span class="translation-source-anchor" id="merchant-scoped-invoice-or-one-time-payment-request"></span>Facture associée à un commerçant ou demande de paiement à usage unique
 
-**Mechanics:** the merchant creates a single-use request containing amount, expiry and order reference. The payer settles it through a supported rail without exposing a reusable credential directly to the merchant; the issuer or payment processor may still identify both parties.
+**Mécanismes :** le commerçant crée une demande à usage unique contenant le montant, la date d’expiration et la référence de commande. Le payeur la règle via un moyen de paiement pris en charge sans exposer directement au commerçant un identifiant réutilisable ; l’émetteur ou le processeur de paiement peut néanmoins identifier les deux parties.
 
-**Pros:** limits credential reuse and accidental cross-merchant identifiers; exact amount/expiry reduce errors; compatible with ordinary accounting and refunds.
+**Avantages :** limite la réutilisation des identifiants et les identifiants accidentellement partagés entre commerçants ; le montant exact/la date d’expiration réduisent les erreurs ; compatible avec la comptabilité et les remboursements ordinaires.
 
-**Cons:** invoice, delivery, browser, processor and issuer still link the order; a unique amount/time can strengthen correlation; malicious payment links are common.
+**Inconvénients :** la facture, la livraison, le navigateur, le processeur et l’émetteur peuvent toujours relier la commande ; un montant/une heure unique peut renforcer la corrélation ; les liens de paiement malveillants sont courants.
 
-**Procedure:** (1) authenticate the merchant independently; (2) request a fresh invoice with exact amount, asset/network and expiry; (3) inspect the destination and refund rules; (4) pay from the approved engagement compartment; (5) verify the merchant acknowledges the same invoice; (6) preserve receipt and transaction reference; (7) expire rather than reuse the request.
+**Procédure :** (1) authentifier le commerçant de manière indépendante ; (2) demander une nouvelle facture indiquant le montant exact, l’actif/le réseau et la date d’expiration ; (3) vérifier la destination et les règles de remboursement ; (4) payer depuis le compartiment prévu pour la mission ; (5) vérifier que le commerçant reconnaît la même facture ; (6) conserver le reçu et la référence de transaction ; (7) laisser la demande expirer plutôt que de la réutiliser.
 
-**Detection:** merchant and processor join invoice, session and settlement; unique amounts/timing and delivery identify the payer. **Captured wallet/device:** invoice history exposes counterparties and purpose; minimize unnecessary memo data, encrypt the device and keep authoritative accounting in the controlled finance system.
+**Détection :** le marchand et le processeur rapprochent facture, session et règlement ; les montants et horaires uniques ainsi que la livraison identifient le payeur. **Portefeuille/appareil capturé :** l’historique des factures révèle les contreparties et la finalité ; réduisez au minimum les données de mémo superflues, chiffrez l’appareil et conservez la comptabilité faisant autorité dans le système financier contrôlé.
 
-## Prepaid service credit and capability token
+## <span class="translation-source-anchor" id="prepaid-service-credit-and-capability-token"></span>Crédit prépayé de service et jeton de capacité
 
-**Mechanics:** a service converts a conventional payment into bounded internal credits or a bearer capability. Subsequent API/resource use can avoid presenting the original card on every request, but the service can often map issuance to redemption.
+**Mécanisme :** un service convertit un paiement classique en crédits internes limités ou en une capacité au porteur. Les utilisations ultérieures de l’API/ressource peuvent éviter de présenter la carte d’origine à chaque requête, mais le service peut souvent faire le lien entre l’émission et l’utilisation.
 
-**Pros:** caps spend and compromise loss; separates day-to-day workers from the funding credential; supports per-project budgets and revocation.
+**Avantages :** plafonne les dépenses et les pertes en cas de compromission ; sépare les employés qui travaillent au quotidien des identifiants de financement ; permet des budgets par projet et la révocation.
 
-**Cons:** usually pseudonymous, not anonymous; service database, redemption IP and unique usage pattern link activity; bearer tokens can be stolen; refunds may require the original payer.
+**Inconvénients :** généralement pseudonyme, et non anonyme ; la base de données du service, l’adresse IP de l’utilisation et les habitudes d’utilisation uniques relient les activités ; les jetons au porteur peuvent être volés ; les remboursements peuvent nécessiter le payeur d’origine.
 
-**Procedure:** (1) purchase credits through an organization account; (2) create one project and budget; (3) issue a narrow token with service, amount and expiry constraints; (4) store it only in the approved secret manager or workload identity path; (5) test rejection outside scope and after expiry; (6) monitor consumption; (7) revoke and reconcile unused value.
+**Procédure :** (1) achetez des crédits au moyen d’un compte d’organisation ; (2) créez un projet et un budget ; (3) émettez un jeton à portée limitée, avec des contraintes de service, de montant et d’expiration ; (4) stockez-le uniquement dans le gestionnaire de secrets approuvé ou selon le mécanisme d’identité de charge de travail ; (5) testez son rejet hors de sa portée et après son expiration ; (6) surveillez la consommation ; (7) révoquez-le et rapprochez les fonds inutilisés.
 
-**Detection:** provider joins funding account, project, token issuance and usage; defenders alert on geographic/process changes and anomalous consumption. **Captured node:** assume its remaining capability can be spent; use short expiry, low balance, audience binding and immediate server-side revocation.
+**Détection :** le fournisseur relie le compte de financement, le projet, l’émission du jeton et son utilisation ; les défenseurs déclenchent des alertes en cas de changement géographique/de processus ou de consommation anormale. **Nœud capturé :** partez du principe que sa capacité restante peut être dépensée ; utilisez une courte durée de validité, un faible solde, une liaison à l’audience et une révocation immédiate côté serveur.
 
-## Privacy Pass or blinded authorization token
+## <span class="translation-source-anchor" id="privacy-pass-or-blinded-authorization-token"></span>Privacy Pass ou jeton d’autorisation aveugle
 
-**Mechanics:** an issuer produces a privacy-preserving authorization token that an origin can validate without linking redemption to issuance. It can represent paid entitlement or rate-limited access, but is not itself a general currency. The architecture separates client, attester, issuer and origin roles and warns that IP/timing or collusion can undo unlinkability.<sup>[[18]](#references)</sup>
+**Mécanisme :** un émetteur produit un jeton d’autorisation préservant la confidentialité, que l’origine peut valider sans relier son utilisation à son émission. Il peut représenter un droit payé ou un accès soumis à une limitation de débit, mais ne constitue pas en soi une monnaie générale. L’architecture sépare les rôles de client, d’attesteur, d’émetteur et d’origine, et avertit que la corrélation des adresses IP et des horaires, ou la collusion, peuvent annuler l’absence de lien.<sup>[[18]](#references)</sup>
 
-**Pros:** unlinkable redemption for supported services; no reusable account cookie at the origin; cached tokens can separate issuance and use in time.
+**Avantages :** utilisation non corrélable pour les services pris en charge ; aucun cookie de compte réutilisable à l’origine ; les jetons mis en cache peuvent séparer l’émission et l’utilisation dans le temps.
 
-**Cons:** application-specific; issuer/attester trust and anonymity-set partitioning; IP and browser metadata remain; token theft or distinctive issuance timing can correlate use.
+**Inconvénients :** propre à chaque application ; confiance accordée à l’émetteur/à l’attesteur et partitionnement de l’ensemble d’anonymat ; les adresses IP et les métadonnées du navigateur restent visibles ; le vol de jetons ou un horaire d’émission distinctif peuvent permettre de corréler leur utilisation.
 
-**Procedure:** (1) use an implementation conforming to the relevant Privacy Pass token type; (2) define exactly what entitlement the token proves; (3) separate issuer and origin administration where the threat model requires it; (4) minimize challenge metadata; (5) issue several test tokens and redeem each once at owned origins; (6) compare logs for forbidden stable identifiers; (7) test replay, expiry and revocation/abuse controls.
+**Procédure :** (1) utilisez une implémentation conforme au type de jeton Privacy Pass pertinent ; (2) définissez précisément le droit que prouve le jeton ; (3) séparez l’administration de l’émetteur et de l’origine lorsque le modèle de menace l’exige ; (4) réduisez au minimum les métadonnées de défi ; (5) émettez plusieurs jetons de test et utilisez-les chacun une seule fois sur des origines que vous contrôlez ; (6) comparez les journaux pour repérer les identifiants stables interdits ; (7) testez les protections contre la réutilisation, l’expiration et la révocation/les abus.
 
-**Detection:** origins see redemption IP/time and token validity; issuers/attesters see issuance context; analysts test timing and metadata partitions without assuming a cryptographic break. **Captured client:** unspent bearer tokens may be usable; bound their value, lifetime and audience, and never cache the funding credential with them.
+**Détection :** les origines voient l’adresse IP et l’heure d’utilisation, ainsi que la validité du jeton ; les émetteurs/attesteurs voient le contexte d’émission ; les analystes testent les partitions d’horaires et de métadonnées sans supposer qu’une faille cryptographique existe. **Client capturé :** les jetons au porteur non dépensés peuvent être utilisables ; limitez leur valeur, leur durée de vie et leur audience, et ne mettez jamais en cache les identifiants de financement avec eux.
 
-## Delegated organization procurement or fiscal sponsor
+## <span class="translation-source-anchor" id="delegated-organization-procurement-or-fiscal-sponsor"></span>Approvisionnement délégué de l’organisation ou parrainage financier
 
-**Mechanics:** an authorized procurement team, reseller or fiscal sponsor contracts and pays while the operational team receives a bounded service. This is role separation with truthful records, not a nominee or false identity.
+**Mécanisme :** une équipe d’approvisionnement autorisée, un revendeur ou un parrain financier passe le contrat et effectue le paiement, tandis que l’équipe opérationnelle reçoit un service dont la portée est limitée. Il s’agit d’une séparation des rôles avec des dossiers véridiques, et non d’un prête-nom ou d’une fausse identité.
 
-**Pros:** vendors need not receive every operator's identity or personal payment details; central compliance, tax and refund handling; clear budget and offboarding.
+**Avantages :** les fournisseurs n’ont pas besoin de recevoir l’identité de chaque opérateur ni ses informations de paiement personnelles ; centralisation de la conformité, de la fiscalité et du traitement des remboursements ; budget clair et procédure de départ.
 
-**Cons:** sponsor knows the beneficiary and purpose; contracts, approvals, delivery and accounts remain; added delay/fees; weak separation if the same individual administers every layer.
+**Inconvénients :** le parrain connaît le bénéficiaire et la finalité ; les contrats, autorisations, livraisons et comptes subsistent ; délais/frais supplémentaires ; séparation insuffisante si la même personne administre toutes les couches.
 
-**Procedure:** (1) document business purpose, beneficiary and approving authority; (2) select an organization-approved intermediary; (3) contract under truthful details; (4) provision a project-scoped subaccount with no personal billing credential; (5) separate finance administrators from operators; (6) reconcile invoices and access; (7) terminate both service and delegated access at closeout.
+**Procédure :** (1) consignez la finalité commerciale, le bénéficiaire et l’autorité d’approbation ; (2) choisissez un intermédiaire approuvé par l’organisation ; (3) établissez le contrat avec des informations exactes ; (4) fournissez un sous-compte limité au projet, sans identifiants de facturation personnels ; (5) séparez les administrateurs financiers des opérateurs ; (6) rapprochez les factures et les accès ; (7) résiliez le service et l’accès délégué à la clôture.
 
-**Detection:** procurement, identity-provider, vendor and delivery records join the chain. **Captured operational device:** it should reveal the service project but not finance credentials; keep invoices and payer identities in the finance system, not on field nodes.
+**Détection :** les dossiers d’approvisionnement, du fournisseur d’identité, du fournisseur et de livraison permettent de reconstituer la chaîne. **Appareil opérationnel capturé :** il devrait révéler le projet de service, mais pas les identifiants financiers ; conservez les factures et les identités des payeurs dans le système financier, et non sur les nœuds de terrain.
 
-## Escrow or conditional settlement
+## <span class="translation-source-anchor" id="escrow-or-conditional-settlement"></span>Séquestre ou règlement conditionnel
 
-**Mechanics:** a trusted escrow agent or smart contract holds value until documented conditions are met. It can reduce direct disclosure between payer and payee, while escrow and underlying payment rails retain the relationship.
+**Mécanisme :** un agent de séquestre de confiance ou un contrat intelligent conserve les fonds jusqu’à ce que les conditions documentées soient remplies. Cela peut réduire les informations divulguées directement entre le payeur et le bénéficiaire, tandis que le séquestre et les rails de paiement sous-jacents conservent le lien.
 
-**Pros:** dispute and delivery protection; payer and merchant can expose fewer reusable credentials to each other; auditable release conditions.
+**Avantages :** protection contre les litiges et les problèmes de livraison ; le payeur et le marchand peuvent se divulguer mutuellement moins d’identifiants réutilisables ; conditions de libération vérifiables.
 
-**Cons:** escrow custody/contract risk, fees and identity obligations; on-chain contracts are public; order, shipping and dispute data remain; not anonymous to the intermediary.
+**Inconvénients :** risques liés à la garde et au contrat de séquestre, frais et obligations d’identification ; les contrats sur chaîne sont publics ; les données de commande, d’expédition et de litige subsistent ; anonymat non garanti vis-à-vis de l’intermédiaire.
 
-**Procedure:** (1) verify legal entity, custody, fees, dispute forum and supported assets; (2) create an exact written milestone and refund path; (3) fund from an approved organization account; (4) verify receipt and release authorization independently; (5) release only after evidence; (6) preserve the complete audit record; (7) close unused permissions or contract approvals.
+**Procédure :** (1) vérifiez l’entité juridique, la garde des fonds, les frais, le forum de règlement des litiges et les actifs pris en charge ; (2) établissez par écrit une étape précise et une procédure de remboursement ; (3) approvisionnez le compte à partir d’un compte d’organisation approuvé ; (4) vérifiez indépendamment la réception et l’autorisation de libération ; (5) ne libérez les fonds qu’après obtention de preuves ; (6) conservez le dossier d’audit complet ; (7) clôturez les autorisations inutilisées ou les approbations de contrat.
 
-**Detection:** escrow account/contract events, funding and release time, beneficiary and dispute records reveal the transaction. **Captured device:** session tokens or contract approvals may permit release; require separate approver/MFA and revoke active sessions on loss.
+**Détection :** les événements du compte/contrat de séquestre, l’approvisionnement et l’heure de libération, ainsi que les dossiers du bénéficiaire et des litiges révèlent la transaction. **Appareil capturé :** des jetons de session ou des approbations de contrat peuvent permettre la libération ; exigez un approbateur distinct/MFA et révoquez les sessions actives en cas de perte.
 
-## Batched or pooled organization settlement
+## <span class="translation-source-anchor" id="batched-or-pooled-organization-settlement"></span>Règlement groupé ou mutualisé d’organisation
 
-**Mechanics:** many approved obligations are aggregated and settled in fewer bank or blockchain transactions, with a private internal ledger assigning each share. Batching can reduce public per-purchase detail but the coordinator retains complete attribution.
+**Mécanisme :** de nombreuses obligations approuvées sont regroupées et réglées en un nombre réduit de transactions bancaires ou sur chaîne, un registre interne privé attribuant chaque part. Le regroupement peut réduire le détail public par achat, mais le coordinateur conserve une attribution complète.
 
-**Pros:** lower fees; fewer public graph edges; hides individual line items from a public observer when amounts are aggregated; straightforward internal accounting.
+**Avantages :** frais réduits ; moins de liens dans le graphe public ; dissimulation des postes individuels à un observateur public lorsque les montants sont agrégés ; comptabilité interne simple.
 
-**Cons:** coordinator is a complete observer and high-value target; distinctive totals/timing can correlate; custody and reconciliation risk; can resemble structuring if abused.
+**Inconvénients :** le coordinateur dispose d’une vue complète et constitue une cible de grande valeur ; des totaux et horaires distinctifs peuvent permettre des corrélations ; risques liés à la garde et au rapprochement ; risque de ressembler à une opération de fractionnement si le mécanisme est utilisé abusivement.
 
-**Procedure:** (1) define participants and lawful obligations in the accounting system; (2) set a regular, business-justified batch window rather than thresholds designed to avoid controls; (3) require dual approval of the aggregate; (4) settle to authenticated recipients; (5) reconcile every internal line to the batch; (6) handle refunds as linked corrections; (7) protect ledger access and retain it per policy.
+**Procédure :** (1) définissez les participants et les obligations légitimes dans le système comptable ; (2) fixez une période régulière de regroupement justifiée par les besoins de l’entreprise, plutôt que des seuils conçus pour éviter les contrôles ; (3) exigez une double approbation du total ; (4) réglez les paiements à des bénéficiaires authentifiés ; (5) rapprochez chaque poste interne avec le paiement groupé ; (6) traitez les remboursements comme des corrections liées ; (7) protégez l’accès au registre et conservez-le conformément à la politique.
 
-**Detection:** coordinator ledger, approval and beneficiary records provide ground truth; public analysts use input/output/value/time clustering cautiously. **Captured payer device:** it should contain only its requisition, not the pool's signing key or participant ledger.
+**Détection :** le registre, les approbations et les dossiers des bénéficiaires du coordinateur fournissent les données de référence ; les analystes du domaine public utilisent avec prudence le regroupement des entrées/sorties/valeurs/horaires. **Appareil du payeur capturé :** il ne devrait contenir que sa demande de paiement, et non la clé de signature du fonds commun ni le registre des participants.
 
-## Account-abstraction paymaster or sponsored gas
+## <span class="translation-source-anchor" id="account-abstraction-paymaster-or-sponsored-gas"></span>Paymaster d’abstraction de compte ou gas sponsorisé
 
-**Mechanics:** a relayer/bundler submits a smart-account operation and a paymaster pays transaction fees, avoiding a direct native-gas funding edge from the user wallet. It improves one graph property; the operation, contract and service telemetry remain public or observable.<sup>[[19]](#references)</sup>
+**Mécanisme :** un relais/bundler soumet une opération de smart account et un paymaster paie les frais de transaction, évitant ainsi un lien direct entre le portefeuille de l’utilisateur et le financement en gas natif. Cela améliore une propriété du graphe ; l’opération, le contrat et la télémétrie du service restent publics ou observables.<sup>[[19]](#references)</sup>
 
-**Pros:** removes a common gas-funding link; supports scoped sponsorship and rate limits; better onboarding for legitimate privacy applications.
+**Avantages :** supprime un lien courant avec le financement en gas ; prend en charge le sponsoring à portée limitée et les limites de débit ; facilite l’intégration d’applications légitimes de protection de la vie privée.
 
-**Cons:** paymaster/bundler/RPC/front end can correlate requests; contract events and public inputs remain; sponsorship policy fingerprints a cohort; malicious contracts or approvals can steal assets.
+**Inconvénients :** le paymaster/bundler/RPC/l’interface frontale peut corréler les requêtes ; les événements de contrat et les entrées publiques subsistent ; la politique de sponsoring peut révéler une cohorte ; des contrats ou des approbations malveillants peuvent dérober des actifs.
 
-**Procedure:** (1) use an audited maintained smart account and paymaster on the correct network; (2) inspect which fields are public and what the sponsor logs; (3) limit sponsorship by contract, function, amount, nonce and expiry; (4) test with low value; (5) submit through the application's intended privacy-aware path; (6) verify the operation and fee payer on chain; (7) revoke allowances/session keys and retain compliance records.
+**Procédure :** (1) utilisez un smart account et un paymaster audités et maintenus sur le bon réseau ; (2) examinez quels champs sont publics et ce que le sponsor consigne dans ses journaux ; (3) limitez le sponsoring par contrat, fonction, montant, nonce et expiration ; (4) testez avec une faible valeur ; (5) soumettez par le chemin prévu par l’application et respectueux de la vie privée ; (6) vérifiez sur chaîne l’opération et le payeur des frais ; (7) révoquez les autorisations/les clés de session et conservez les dossiers de conformité.
 
-**Detection:** join UserOperation, EntryPoint, paymaster, bundler/RPC and application logs; cluster identical sponsorship policy cautiously. **Captured wallet:** session keys and pending approvals may be usable even without gas; scope them tightly and revoke through the account's recovery policy.
+**Détection :** rapprochez les journaux UserOperation, EntryPoint, paymaster, bundler/RPC et application ; regroupez avec prudence les politiques de sponsoring identiques. **Portefeuille capturé :** les clés de session et les approbations en attente peuvent être utilisées même sans gas ; limitez-en strictement la portée et révoquez-les selon la procédure de récupération du compte.
 
-## Threshold or multisignature payment authorization
+## <span class="translation-source-anchor" id="threshold-or-multisignature-payment-authorization"></span>Autorisation de paiement par seuil ou multisignature
 
-**Mechanics:** spending requires a threshold of independent signers. It does not hide the transaction, but lets payment authority be separated from any captured laptop, field node or single operator.
+**Mécanisme :** une dépense nécessite un seuil de signatures indépendantes. Cela ne masque pas la transaction, mais permet de séparer l’autorité de paiement de tout ordinateur portable, nœud de terrain ou opérateur capturé pris isolément.
 
-**Pros:** strong compromise and insider resistance; accountable approval; no single field device holds complete signing authority; supports recovery.
+**Avantages :** forte résistance aux compromissions et aux menaces internes ; approbation traçable ; aucun appareil de terrain ne détient seul l’autorité complète de signature ; prise en charge de la récupération.
 
-**Cons:** coordination and availability; signer/device/account metadata can correlate participants; bad backup design causes loss; public multisig patterns can be identifiable.
+**Inconvénients :** coordination et disponibilité ; les métadonnées des appareils, comptes et signataires peuvent permettre de corréler les participants ; une mauvaise conception des sauvegardes entraîne des pertes ; les schémas publics multisignatures peuvent être identifiables.
 
-**Procedure:** (1) define signers, threshold, limits and recovery before funding; (2) initialize on separate supported hardware/accounts; (3) verify addresses and backups independently; (4) give field workloads only unsigned requisition capability; (5) require out-of-band review of recipient, amount and purpose; (6) test recovery and one-signer loss with small value; (7) rotate a signer after compromise.
+**Procédure :** (1) définissez les signataires, le seuil, les limites et la récupération avant l’approvisionnement ; (2) initialisez le système sur des appareils/comptes pris en charge distincts ; (3) vérifiez indépendamment les adresses et les sauvegardes ; (4) ne donnez aux charges de travail de terrain que la capacité d’émettre des demandes non signées ; (5) exigez un examen hors bande du destinataire, du montant et de la finalité ; (6) testez la récupération et la perte d’un signataire avec une faible valeur ; (7) remplacez un signataire après une compromission.
 
-**Detection:** approval system, signer device and public script/contract provide evidence; defenders alert on policy or signer-set changes. **Captured node:** it should expose at most one low-authority session key or unsigned request; never cache quorum material together.
+**Détection :** le système d’approbation, les appareils des signataires et le script/contrat public fournissent des éléments de preuve ; les défenseurs déclenchent des alertes en cas de changement de politique ou d’ensemble de signataires. **Nœud capturé :** il ne devrait révéler, au maximum, qu’une clé de session de faible autorité ou une demande non signée ; ne stockez jamais ensemble les éléments nécessaires au quorum.
 
-## Closed-loop community or event currency
+## <span class="translation-source-anchor" id="closed-loop-community-or-event-currency"></span>Monnaie communautaire ou d’événement en circuit fermé
 
-**Mechanics:** a cooperative, conference or private test environment issues credits redeemable only among enrolled participants. Internal transfer may expose less to global payment networks, while the operator controls issuance and redemption.
+**Mécanisme :** une coopérative, une conférence ou un environnement de test privé émet des crédits échangeables uniquement entre participants inscrits. Les transferts internes peuvent être moins visibles pour les réseaux de paiement mondiaux, tandis que l’opérateur contrôle l’émission et le remboursement.
 
-**Pros:** bounded economic domain; can test offline or privacy-preserving payment UX; limits external card exposure; clear experimental controls.
+**Avantages :** domaine économique délimité ; permet de tester des interfaces de paiement hors ligne ou préservant la vie privée ; limite l’exposition des cartes externes ; contrôles expérimentaux clairs.
 
-**Cons:** small anonymity set; operator and merchants observe activity; limited acceptance and redemption; licensing, consumer-protection and tax rules may apply even to local value.
+**Inconvénients :** ensemble d’anonymat restreint ; l’opérateur et les marchands observent l’activité ; acceptation et remboursement limités ; des règles en matière de licences, de protection des consommateurs et de fiscalité peuvent s’appliquer même à une valeur locale.
 
-**Procedure:** (1) obtain legal/compliance review and publish issuer terms; (2) enroll consenting test participants; (3) cap issuance and prohibit cash-like misuse; (4) use fresh payment requests and minimize public participant identifiers; (5) record aggregate reserves and private individual receipts; (6) test loss/refund/redemption; (7) close the ledger and return residual value as promised.
+**Procédure :** (1) obtenez un examen juridique/de conformité et publiez les conditions de l’émetteur ; (2) inscrivez les participants au test avec leur consentement ; (3) plafonnez l’émission et interdisez les usages abusifs assimilables à des espèces ; (4) utilisez de nouvelles demandes de paiement et réduisez au minimum les identifiants publics des participants ; (5) consignez les réserves agrégées et les reçus individuels privés ; (6) testez les procédures de perte/remboursement/rachat ; (7) clôturez le registre et restituez la valeur résiduelle comme promis.
 
-**Detection:** issuer ledger, enrollment, merchant and redemption records reconstruct flows; unusual circular transfers or rapid cash-out warrant review. **Captured wallet:** local balance and counterparties may be exposed; cap value, encrypt state and support issuer-side freeze/reissue with an auditable record.
+**Détection :** le registre de l’émetteur, les données d’inscription, de marchand et de remboursement permettent de reconstituer les flux ; les transferts circulaires inhabituels ou les conversions rapides en espèces justifient un examen. **Portefeuille capturé :** le solde local et les contreparties peuvent être exposés ; plafonnez la valeur, chiffrez l’état et prévoyez le gel/la réémission côté émetteur avec un dossier vérifiable.
 
-## Bitcoin reusable payment codes and private payment instructions
+## <span class="translation-source-anchor" id="bitcoin-reusable-payment-codes-and-private-payment-instructions"></span>Codes de paiement réutilisables Bitcoin et instructions de paiement privées
 
-**Mechanics:** BIP 47 payment codes use a reusable public identifier plus ECDH-derived one-time deposit addresses; BIP 351 specifies a newer private-payment instruction design. They reduce public address reuse while allowing a recipient to publish stable payment instructions. Notification, wallet support, funding and subsequent coin selection still affect privacy.<sup>[[20]](#references)</sup>
+**Mécanisme :** les codes de paiement BIP 47 utilisent un identifiant public réutilisable ainsi que des adresses de dépôt à usage unique dérivées par ECDH ; BIP 351 spécifie une conception plus récente d’instructions de paiement privées. Ils réduisent la réutilisation des adresses publiques tout en permettant à un destinataire de publier des instructions de paiement stables. La notification, la prise en charge par les portefeuilles, le financement et la sélection ultérieure des coins influent toujours sur la confidentialité.<sup>[[20]](#references)</sup>
 
-**Pros:** one public instruction can yield distinct addresses; recipient need not publish every invoice address; compatible wallets can monitor derived payments; useful for repeated lawful donors/customers.
+**Avantages :** une instruction publique peut produire des adresses distinctes ; le destinataire n’a pas besoin de publier chaque adresse de facture ; les portefeuilles compatibles peuvent surveiller les paiements dérivés ; utile pour les donateurs/clients réguliers et légitimes.
 
-**Cons:** wallet interoperability varies; notification transactions or published payment code link a relationship context; sender, recipient and public graph still see transactions; careless consolidation or change handling defeats the benefit.
+**Inconvénients :** l’interopérabilité des portefeuilles varie ; les transactions de notification ou la publication du code de paiement relient un contexte relationnel ; l’expéditeur, le destinataire et le graphe public voient toujours les transactions ; une consolidation ou une gestion de la monnaie rendue imprudente annule l’avantage.
 
-**Procedure:** (1) confirm that both maintained wallets support the exact same specification/version; (2) back up and test recovery on a low-value wallet; (3) authenticate the recipient payment code out of band; (4) send a small lawful test; (5) verify that a fresh derived address was used; (6) label the relationship locally and apply coin control; (7) test recovery and refund behavior before relying on it.
+**Procédure :** (1) vérifiez que les deux portefeuilles maintenus prennent en charge exactement la même spécification/version ; (2) sauvegardez et testez la récupération sur un portefeuille de faible valeur ; (3) authentifiez hors bande le code de paiement du destinataire ; (4) envoyez un petit montant de test légitime ; (5) vérifiez qu’une nouvelle adresse dérivée a été utilisée ; (6) étiquetez localement la relation et appliquez le contrôle des coins ; (7) testez la récupération et le comportement de remboursement avant de vous y fier.
 
-**Detection:** analysts examine notification patterns, funding/change, later consolidation and service boundaries; public-code publication identifies the recipient context even when deposit addresses differ. **Capture-resilient OPSEC:** keep spend keys off field devices and expose at most a watch-only relationship view. **Monitoring:** alert on unexpected notification transactions, reused derived addresses, wallet gap-limit/recovery errors and unplanned consolidation.
+**Détection :** les analystes examinent les schémas de notification, le financement/la monnaie rendue, les consolidations ultérieures et les frontières des services ; la publication du code public identifie le contexte du destinataire, même lorsque les adresses de dépôt diffèrent. **OPSEC résiliente aux captures :** gardez les clés de dépense hors des appareils de terrain et n’exposez au maximum qu’une vue en lecture seule de la relation. **Surveillance :** déclenchez des alertes en cas de transactions de notification inattendues, d’adresses dérivées réutilisées, d’erreurs de limite d’écart/récupération du portefeuille et de consolidation non planifiée.
 
-## EVM stealth addresses (ERC-5564)
+## <span class="translation-source-anchor" id="evm-stealth-addresses-erc-5564"></span>Adresses furtives EVM (ERC-5564)
 
-**Mechanics:** a sender derives a one-time stealth account from a recipient's stealth meta-address and publishes an announcement containing an ephemeral public key and view tag. The recipient scans announcements with a viewing key and derives the corresponding spend key. Recipient linkage improves, but sender, amount/token, gas, announcement and later spending remain visible.<sup>[[21]](#references)</sup>
+**Mécanisme :** un expéditeur dérive un compte furtif à usage unique à partir de la méta-adresse furtive d’un destinataire et publie une annonce contenant une clé publique éphémère et un indicateur de vue. Le destinataire analyse les annonces à l’aide d’une clé de visualisation et dérive la clé de dépense correspondante. Le lien avec le destinataire est amélioré, mais l’expéditeur, le montant/jeton, le gas, l’annonce et les dépenses ultérieures restent visibles.<sup>[[21]](#references)</sup>
 
-**Pros:** non-interactive fresh receiver address; reusable meta-address; separate viewing and spending roles; works across supported EVM assets/applications.
+**Avantages :** nouvelle adresse de réception non interactive ; méta-adresse réutilisable ; rôles de visualisation et de dépense séparés ; fonctionne avec les actifs/applications EVM pris en charge.
 
-**Cons:** announcement scanning and spam; funding gas for the new address can relink it; sender knows recipient; public token/amount and eventual consolidation remain; implementation and wallet support vary.
+**Inconvénients :** analyse des annonces et spam ; le financement en gas de la nouvelle adresse peut la relier à d’autres ; l’expéditeur connaît le destinataire ; le jeton/montant public et toute consolidation ultérieure restent visibles ; prise en charge variable selon les implémentations et portefeuilles.
 
-**Procedure:** (1) use an audited maintained implementation on a test network first; (2) generate separate viewing and spending material and back it up; (3) authenticate the meta-address; (4) send a low-value test and announcement; (5) scan and derive the stealth account; (6) test supported gas sponsorship without a personal funding edge; (7) record public fields and preserve lawful accounting.
+**Procédure :** (1) utilisez d’abord une implémentation auditée et maintenue sur un réseau de test ; (2) générez du matériel distinct pour la visualisation et la dépense et sauvegardez-le ; (3) authentifiez la méta-adresse ; (4) envoyez un test de faible valeur et une annonce ; (5) analysez et dérivez le compte furtif ; (6) testez un sponsoring de gas pris en charge, sans lien avec un financement personnel ; (7) consignez les champs publics et conservez une comptabilité légitime.
 
-**Detection:** follow announcement caller, token/amount, timing, gas sponsor, spending and consolidation; a view key can prove receipt without granting spend. **Capture-resilient OPSEC:** a networked scanner should have only the viewing role where supported; keep spend and recovery keys elsewhere. **Monitoring:** alert on malformed/spam announcements, view-key access, unexpected spend derivation and stealth outputs moved without approval.
+**Détection :** suivez l’appelant de l’annonce, le jeton/montant, l’horaire, le sponsor du gas, les dépenses et la consolidation ; une clé de visualisation peut prouver la réception sans autoriser la dépense. **OPSEC résiliente aux captures :** un analyseur connecté au réseau ne devrait disposer que du rôle de visualisation lorsque cela est pris en charge ; conservez ailleurs les clés de dépense et de récupération. **Surveillance :** déclenchez des alertes en cas d’annonces malformées/de spam, d’accès à la clé de visualisation, de dérivation inattendue de dépense et de transfert non approuvé de sorties furtives.
 
-## Liquid Confidential Transactions
+## <span class="translation-source-anchor" id="liquid-confidential-transactions"></span>Transactions confidentielles Liquid
 
-**Mechanics:** Liquid blinds output amounts and asset types by default using commitments and proofs while leaving the transaction graph, input/output count, fee and block time visible. Peg-in/peg-out and service boundaries remain linkable, and users can selectively disclose blinding data.<sup>[[22]](#references)</sup>
+**Mécanisme :** Liquid masque par défaut les montants des sorties et les types d’actifs à l’aide d’engagements et de preuves, tout en laissant visibles le graphe des transactions, le nombre d’entrées/sorties, les frais et l’heure du bloc. Les frontières d’entrée/sortie de peg et de service restent corrélables, et les utilisateurs peuvent divulguer sélectivement les données de masquage.<sup>[[22]](#references)</sup>
 
-**Pros:** confidential amount and asset type by default; fast sidechain settlement; selective audit through blinding keys/descriptors; hides commercially sensitive values from public observers.
+**Avantages :** montant confidentiel et type d’actif masqués par défaut ; règlement rapide sur une sidechain ; audit sélectif au moyen de clés/descripteurs de masquage ; dissimulation des valeurs commercialement sensibles aux observateurs publics.
 
-**Cons:** graph structure and timing remain; federation/bridge and exchange trust; peg boundaries and unconfidential outputs; wallet/node/network records; receiver and sender know their transaction.
+**Inconvénients :** le graphe et les horaires restent visibles ; confiance envers la fédération/le pont et la plateforme d’échange ; frontières de peg et sorties non confidentielles ; dossiers de portefeuille/nœud/réseau ; l’expéditeur et le destinataire connaissent leur transaction.
 
-**Procedure:** (1) select a maintained Liquid wallet and verify its backup model; (2) use testnet or a small lawful amount; (3) receive to a confidential address and verify the wallet marks the output blinded; (4) send a test confidential transaction; (5) inspect which explorer fields remain public; (6) export only the scoped blinding proof needed for audit; (7) document peg/exchange boundaries and reconcile funds.
+**Procédure :** (1) choisissez un portefeuille Liquid maintenu et vérifiez son modèle de sauvegarde ; (2) utilisez le testnet ou un petit montant légitime ; (3) recevez sur une adresse confidentielle et vérifiez que le portefeuille indique que la sortie est masquée ; (4) envoyez une transaction confidentielle de test ; (5) examinez les champs d’explorateur qui restent publics ; (6) exportez uniquement la preuve de masquage nécessaire à l’audit et limitée à sa portée ; (7) documentez les frontières des pegs/plateformes d’échange et rapprochez les fonds.
 
-**Detection:** analyze visible graph/fee/time, peg and exchange records, network metadata and later unblinding evidence; do not infer hidden amount or asset. **Capture-resilient OPSEC:** separate spend seed, blinding/view data and watch-only operations. **Monitoring:** alert on accidental unconfidential addresses, unknown peg requests, descriptor changes and unapproved unblinding-key export.
+**Détection :** analysez le graphe/les frais/les horaires visibles, les dossiers de peg et de plateforme d’échange, les métadonnées réseau et les éléments de preuve ultérieurs de démasquage ; ne déduisez pas le montant ou l’actif masqué. **OPSEC résiliente aux captures :** séparez la seed de dépense, les données de masquage/de visualisation et les opérations en lecture seule. **Surveillance :** déclenchez des alertes en cas d’adresse non confidentielle accidentelle, de demande de peg inconnue, de modification de descripteur et d’exportation non approuvée d’une clé de démasquage.
 
-## General payment or state channel
+## <span class="translation-source-anchor" id="general-payment-or-state-channel"></span>Canal général de paiement ou d’état
 
-**Mechanics:** participants lock funds, exchange signed off-chain state updates and publish only opening, closing or disputed state on chain. Intermediate payments are not globally broadcast, but peers and routing/intermediary services observe their portion and endpoints must retain the latest enforceable state.<sup>[[23]](#references)</sup>
+**Mécanisme :** les participants verrouillent des fonds, échangent des mises à jour d’état signées hors chaîne et ne publient sur chaîne que l’ouverture, la fermeture ou l’état contesté. Les paiements intermédiaires ne sont pas diffusés à l’échelle mondiale, mais les pairs et les services d’acheminement/d’intermédiation observent leur portion, et les points de terminaison doivent conserver le dernier état applicable.<sup>[[23]](#references)</sup>
 
-**Pros:** many fast low-fee private-to-public-ledger interactions; less global transaction detail; bounded channel balance; useful for metered services and repeated counterparties.
+**Avantages :** nombreux paiements rapides et à faibles frais entre registres privés et publics ; moins de détails de transaction à l’échelle mondiale ; solde de canal limité ; utile pour les services facturés à l’usage et les contreparties récurrentes.
 
-**Cons:** channel peers know one another and can retain updates; opening/closing/value/timing correlate; online monitoring may be required during challenge windows; implementation and liquidity risk; not a large anonymity set by itself.
+**Inconvénients :** les pairs du canal se connaissent et peuvent conserver les mises à jour ; l’ouverture/la fermeture/la valeur/les horaires sont corrélables ; une surveillance en ligne peut être nécessaire pendant les périodes de contestation ; risques liés à l’implémentation et à la liquidité ; ne constitue pas à lui seul un grand ensemble d’anonymat.
 
-**Procedure:** (1) choose a maintained audited implementation and understand its dispute window; (2) open a low-value test channel between owned parties; (3) exchange signed state updates with unique nonces; (4) back up the latest enforceable state; (5) close cooperatively; (6) rehearse stale-state rejection on testnet; (7) preserve accounting and channel-peer records.
+**Procédure :** (1) choisissez une implémentation maintenue et auditée et comprenez sa période de contestation ; (2) ouvrez un canal de test de faible valeur entre des parties que vous contrôlez ; (3) échangez des mises à jour d’état signées avec des nonces uniques ; (4) sauvegardez le dernier état applicable ; (5) fermez le canal d’un commun accord ; (6) répétez sur testnet le rejet d’un état périmé ; (7) conservez la comptabilité et les dossiers des pairs du canal.
 
-**Detection:** public chain exposes lifecycle/disputes; peers, watch services and application transport expose off-chain timing and parties. **Capture-resilient OPSEC:** cap hot balance and keep the latest signed state in an encrypted recoverable store separate from field nodes. **Monitoring:** watch continuously for stale-state publication, missed backup, peer-key change and an approaching challenge deadline.
+**Détection :** la chaîne publique révèle le cycle de vie/les contestations ; les pairs, services de surveillance et transports d’application révèlent les parties et les horaires hors chaîne. **OPSEC résiliente aux captures :** plafonnez le solde à chaud et conservez le dernier état signé dans un espace de stockage chiffré et récupérable, séparé des nœuds de terrain. **Surveillance :** surveillez en continu la publication d’un état périmé, les sauvegardes manquantes, le changement de clé d’un pair et l’approche d’une échéance de contestation.
 
-## Mobile carrier billing
+## <span class="translation-source-anchor" id="mobile-carrier-billing"></span>Facturation par opérateur mobile
 
-**Mechanics:** an online service charges a purchase to a mobile subscription or prepaid balance through the carrier billing system. The merchant may receive a carrier authorization instead of card/bank details, while the carrier knows the subscriber/line, device/network context, merchant, amount and time.<sup>[[24]](#references)</sup>
+**Mécanisme :** un service en ligne facture un achat à un abonnement mobile ou à un solde prépayé par l’intermédiaire du système de facturation de l’opérateur. Le marchand peut recevoir une autorisation de l’opérateur plutôt que les coordonnées de carte/banque, tandis que l’opérateur connaît l’abonné/la ligne, le contexte de l’appareil/du réseau, le marchand, le montant et l’heure.<sup>[[24]](#references)</sup>
 
-**Pros:** no card number at the merchant; broad phone availability; usable for low-value digital goods; carrier can cap and reverse charges.
+**Avantages :** aucun numéro de carte communiqué au marchand ; largement accessible sur téléphone ; utilisable pour des biens numériques de faible valeur ; l’opérateur peut plafonner et annuler les frais.
 
-**Cons:** strongly identified by SIM/account and often device; small limits and high fees; merchant category restrictions; account takeover/SIM-swap risk; carrier and aggregator create a complete transaction trail.
+**Inconvénients :** fortement associé à l’identité via la SIM/le compte et souvent l’appareil ; limites faibles et frais élevés ; restrictions sur les catégories de marchands ; risques de prise de contrôle de compte/d’échange de SIM ; l’opérateur et l’agrégateur constituent une piste complète des transactions.
 
-**Procedure:** (1) confirm service availability, limit, fee and refund terms with the organization carrier account; (2) enable it only on a dedicated organization line if justified; (3) set the lowest useful spend cap; (4) purchase a benign test item; (5) verify merchant and carrier receipts; (6) disable recurring authorization; (7) reconcile and turn off the feature after the assessment.
+**Procédure :** (1) confirmer la disponibilité du service, la limite, les frais et les conditions de remboursement auprès de l’opérateur du compte de l’organisation ; (2) ne l’activer que sur une ligne dédiée de l’organisation si cela est justifié ; (3) fixer le plafond de dépenses utile le plus bas ; (4) acheter un article de test sans risque ; (5) vérifier les reçus du commerçant et de l’opérateur ; (6) désactiver toute autorisation récurrente ; (7) rapprocher les comptes et désactiver la fonctionnalité après l’évaluation.
 
-**Detection:** carrier, aggregator and merchant records join line, subscriber, IP/device and charge; enterprise telecom invoices expose it. **Capture-resilient OPSEC:** do not use a personal number and require carrier-account MFA outside the field device. **Monitoring:** enable instant charge/SIM-change alerts and stop on unexpected premium-service enrollment, forwarding or account recovery.
+**Détection :** les enregistrements de l’opérateur, de l’agrégateur et du commerçant permettent de relier la ligne, l’abonné, l’adresse IP/l’appareil et les frais ; les factures de télécommunications de l’entreprise en révèlent l’utilisation. **OPSEC résiliente à la saisie :** ne pas utiliser de numéro personnel et exiger une MFA sur le compte de l’opérateur, en dehors de l’appareil de terrain. **Surveillance :** activer les alertes instantanées de frais et de changement de SIM, et interrompre les opérations en cas d’inscription inattendue à un service surtaxé, de renvoi d’appel ou de récupération de compte.
 
-## Open-banking payment initiation
+## <span class="translation-source-anchor" id="open-banking-payment-initiation"></span>Initiation de paiement par banque ouverte
 
-**Mechanics:** with explicit user consent, a regulated payment-initiation service provider (PISP) asks the account-servicing bank to initiate a transfer. The merchant may not receive card credentials, but the PISP and banks retain regulated payer, payee, consent, device and transaction records.<sup>[[25]](#references)</sup>
+**Mécanismes :** avec le consentement explicite de l’utilisateur, un prestataire de services d’initiation de paiement (PISP) réglementé demande à la banque gestionnaire du compte d’initier un virement. Le commerçant peut ne pas recevoir les identifiants de carte, mais le PISP et les banques conservent les données réglementées relatives au payeur, au bénéficiaire, au consentement, à l’appareil et à la transaction.<sup>[[25]](#references)</sup>
 
-**Pros:** no reusable card number at checkout; strong bank authentication; exact account-to-account settlement; consent and status APIs; clear reconciliation.
+**Avantages :** aucun numéro de carte réutilisable lors du paiement ; authentification bancaire forte ; règlement exact de compte à compte ; API de consentement et de statut ; rapprochement clair.
 
-**Cons:** not anonymous to banks/PISP; payee often sees legal account details or reference; phishing/redirect risk; jurisdiction and refund protections vary; consent metadata adds another observer.
+**Inconvénients :** les banques/le PISP savent qui vous êtes ; le bénéficiaire voit souvent les coordonnées légales du compte ou la référence ; risque d’hameçonnage/de redirection ; les protections juridictionnelles et de remboursement varient ; les métadonnées de consentement ajoutent un autre observateur.
 
-**Procedure:** (1) verify that the PISP is currently regulated and the merchant callback domain is authentic; (2) start from the merchant request; (3) review payee, amount, reference and requested consent at the bank; (4) authorize only the single payment; (5) verify final status independently; (6) revoke residual consent if any; (7) retain receipt and reconcile.
+**Procédure :** (1) vérifier que le PISP est actuellement réglementé et que le domaine de rappel du commerçant est authentique ; (2) commencer à partir de la demande du commerçant ; (3) vérifier le bénéficiaire, le montant, la référence et le consentement demandé auprès de la banque ; (4) autoriser uniquement le paiement ponctuel ; (5) vérifier le statut final de façon indépendante ; (6) révoquer tout consentement résiduel, le cas échéant ; (7) conserver le reçu et effectuer le rapprochement.
 
-**Detection:** bank/PISP/merchant logs and transfer references provide strong attribution. **Capture-resilient OPSEC:** keep banking authentication and recovery off operational/field devices; the device should hold only a paid-service entitlement. **Monitoring:** use bank transaction/consent alerts and investigate new PISP grants, changed payee or status callbacks outside the expected session.
+**Détection :** les journaux de la banque, du PISP et du commerçant, ainsi que les références de virement, permettent une attribution solide. **OPSEC résiliente à la saisie :** garder l’authentification et la récupération bancaires à l’écart des appareils opérationnels/de terrain ; l’appareil ne doit contenir qu’un droit d’accès à un service payé. **Surveillance :** utiliser les alertes de transaction/de consentement de la banque et examiner toute nouvelle autorisation accordée à un PISP, tout changement de bénéficiaire ou tout rappel de statut en dehors de la session attendue.
 
-## Platform wallet, app-store balance or in-app credit
+## <span class="translation-source-anchor" id="platform-wallet-app-store-balance-or-in-app-credit"></span>Portefeuille de plateforme, solde de boutique d’applications ou crédit intégré à l’application
 
-**Mechanics:** a platform bills the user or redeems account credit, then issues a signed receipt or entitlement to an application. The app developer may not receive the original funding instrument, while the platform maps account, device, funding, product and redemption.<sup>[[26]](#references)</sup>
+**Mécanismes :** une plateforme facture l’utilisateur ou utilise le crédit du compte, puis délivre à une application un reçu signé ou un droit d’accès. Le développeur de l’application peut ne pas recevoir l’instrument de financement d’origine, tandis que la plateforme associe le compte, l’appareil, le financement, le produit et l’utilisation.<sup>[[26]](#references)</sup>
 
-**Pros:** merchant/developer gets no primary PAN; fraud/refund and family/business controls; small prepaid balance can cap exposure; signed receipts simplify entitlement verification.
+**Avantages :** le commerçant/le développeur ne reçoit pas le PAN principal ; contrôles contre la fraude et les remboursements, ainsi que contrôles familiaux/commerciaux ; un petit solde prépayé peut plafonner l’exposition ; les reçus signés simplifient la vérification des droits d’accès.
 
-**Cons:** platform account is a strong identity and behavior hub; device and storefront geography; gift-balance purchase/redemption trail; limited cash-out; fraud controls can freeze funds; not cross-platform money.
+**Inconvénients :** le compte de la plateforme constitue un puissant centre d’identité et de comportement ; géolocalisation de l’appareil et de la boutique ; historique d’achat/d’utilisation des cartes-cadeaux ; retrait en espèces limité ; les contrôles antifraude peuvent bloquer les fonds ; argent non transférable entre plateformes.
 
-**Procedure:** (1) use an organization-managed platform account where policy permits; (2) review funding, region, refund and transferable-value rules; (3) add only the approved budget; (4) purchase a benign product through the official store; (5) verify the application receives only expected receipt fields; (6) disable recurring purchase; (7) reconcile and remove the account from operational hardware.
+**Procédure :** (1) utiliser un compte de plateforme géré par l’organisation lorsque les règles le permettent ; (2) examiner les règles de financement, de région, de remboursement et de transfert de valeur ; (3) ajouter uniquement le budget approuvé ; (4) acheter un produit sans risque dans la boutique officielle ; (5) vérifier que l’application ne reçoit que les champs de reçu prévus ; (6) désactiver les achats récurrents ; (7) effectuer le rapprochement et supprimer le compte du matériel opérationnel.
 
-**Detection:** platform receipts/server notifications, account/device login and funding records reconstruct the purchase. **Capture-resilient OPSEC:** never sign a field node into a personal store account; provide only a scoped app entitlement where possible. **Monitoring:** enable new-device/purchase alerts and investigate receipt replay, family/account changes or unexpected restore events.
+**Détection :** les reçus/notifications serveur de la plateforme, ainsi que les données de connexion et de financement du compte/de l’appareil permettent de reconstituer l’achat. **OPSEC résiliente à la saisie :** ne jamais connecter un appareil de terrain à un compte de boutique personnel ; si possible, ne fournir qu’un droit d’accès limité à l’application. **Surveillance :** activer les alertes de nouvel appareil/d’achat et examiner tout rejeu de reçu, changement de compte familial/de compte ou événement de restauration inattendu.
 
-## Mutual credit, clearing or periodic net settlement
+## <span class="translation-source-anchor" id="mutual-credit-clearing-or-periodic-net-settlement"></span>Crédit mutuel, compensation ou règlement net périodique
 
-**Mechanics:** participants record obligations in a private ledger and periodically settle only each net position. Individual service events need not create separate public payments, but the ledger operator and counterparties retain detailed attribution.
+**Mécanismes :** les participants consignent leurs obligations dans un registre privé et ne règlent périodiquement que leur solde net. Chaque événement de service n’entraîne pas nécessairement un paiement public distinct, mais l’opérateur du registre et les contreparties conservent des données détaillées permettant l’attribution.
 
-**Pros:** fewer external transactions and fees; public observers see only net settlement; works for repeated organizations; explicit credit limits contain exposure.
+**Avantages :** moins de transactions externes et de frais ; les observateurs publics ne voient que le règlement net ; convient aux organisations qui effectuent des opérations répétées ; des limites de crédit explicites permettent de contenir l’exposition.
 
-**Cons:** centralized ledger is complete evidence and a fraud target; counterparty/default risk; legal/accounting/tax duties; small membership set; unusual net transfers can still reveal relationships.
+**Inconvénients :** le registre centralisé constitue une preuve complète et une cible pour la fraude ; risque de contrepartie/de défaut ; obligations juridiques, comptables et fiscales ; nombre restreint de membres ; des transferts nets inhabituels peuvent malgré tout révéler des relations.
 
-**Procedure:** (1) use only identified consenting organizations with legal/accounting approval; (2) define unit, credit limit, settlement interval and dispute rules; (3) record every obligation with immutable approval; (4) let separate finance roles calculate and approve net positions; (5) settle through an ordinary lawful rail; (6) reconcile individual lines to the settlement; (7) close access and retain records under policy.
+**Procédure :** (1) n’utiliser le système qu’avec des organisations identifiées et consentantes, avec l’approbation des services juridiques et comptables ; (2) définir l’unité, la limite de crédit, la fréquence de règlement et les règles de contestation ; (3) consigner chaque obligation avec une approbation immuable ; (4) confier à des rôles financiers distincts le calcul et l’approbation des positions nettes ; (5) effectuer le règlement par un moyen ordinaire et légal ; (6) rapprocher les lignes individuelles du règlement ; (7) clôturer l’accès et conserver les registres conformément aux règles en vigueur.
 
-**Detection:** ledger, invoices, approvals and final bank/chain settlement provide ground truth; analysts should not infer missing gross activity solely from the net transfer. **Capture-resilient OPSEC:** operational devices can submit bounded requisitions but cannot edit balances or authorize settlement. **Monitoring:** alert on credit-limit breach, backdated entries, administrator changes, reconciliation mismatch and settlement to a new beneficiary.
+**Détection :** le registre, les factures, les approbations et le règlement final par banque/blockchain établissent la réalité des opérations ; les analystes ne doivent pas déduire l’activité brute manquante à partir du seul transfert net. **OPSEC résiliente à la saisie :** les appareils opérationnels peuvent soumettre des demandes d’achat plafonnées, mais ne peuvent ni modifier les soldes ni autoriser le règlement. **Surveillance :** alerter en cas de dépassement de limite de crédit, d’écritures antidatées, de changements d’administrateur, d’écart de rapprochement ou de règlement au profit d’un nouveau bénéficiaire.
 
-## Capture/compromise exposure matrix
+## <span class="translation-source-anchor" id="capturecompromise-exposure-matrix"></span>Matrice d’exposition à la saisie/compromission
 
-This applies a seizure/loss test to every family. The objective is to limit spend authority and unrelated identity disclosure while retaining lawful accounting—not to erase transactions or defeat an investigation.
+Cette matrice applique un test de saisie/perte à chaque famille. L’objectif est de limiter l’autorité de dépense et la divulgation d’identités sans lien avec l’opération, tout en conservant une comptabilité légale — et non d’effacer des transactions ou de faire obstacle à une enquête.
 
-| Technique family | A captured wallet/device/account can reveal | Minimum authorized control |
+| Famille de techniques | Ce qu’un portefeuille/appareil/compte saisi peut révéler | Contrôle minimal autorisé |
 |---|---|---|
-| Cash, money order, COD, physical bearer value | receipts, serials, notes, remaining bearer value and physical contacts | carry only approved amount; separate private accounting; prompt loss report; no false records |
-| Prepaid, gift, voucher, service credits | balance, issuer, activation, redemption and account/session tokens | low balance; one purpose; truthful registration; issuer freeze/revocation where available |
-| Virtual/tokenized card, wallet token, payment app | issuer account, device token, transactions, recovery and merchant history | device lock; transaction alerts; merchant scope; remote issuer suspension; no shared recovery account |
-| Bank compartment, delegated procurement, red-team procurement | organization, approvers, vendor, invoices and project | role separation; least-privilege subaccount; finance credentials never on operational/field nodes |
-| Invoice, escrow, batch settlement | counterparty, purpose, pending approval, coordinator or dispute trail | single-use request; separate approver; limited session; central authoritative ledger |
-| Bitcoin, Silent Payments, PayJoin/CoinJoin | seed/keys, labels, addresses, transaction graph and network configuration | hardware/offline signing; encrypted wallet; passphrase limits; watch-only field view; documented recovery |
-| Lightning/BOLT 12 | seed, channels, invoices, peers/LSP and payment database | minimal hot balance; encrypted backup; separate node identity; close/recover per documented plan |
-| Monero, Zcash, MWEB, ZK applications | spend/view keys, local wallet history, RPC and boundary transactions | separate spend/view roles; hardware support where available; no exchange session on field node |
-| Stablecoins, swaps, bridges and DEX | transparent graph, approvals, RPC/front-end state and destination assets | revoke allowances; verified contracts; low-value test; complete reconciliation |
-| Cashu, Fedimint, Taler, Privacy Pass | bearer tokens, mint/federation/exchange, issuance/redemption cache | small balance; encrypted backup as protocol supports; redeem/reissue; never colocate funding credential |
-| Paymaster, multisig/threshold | session key, one signer, pending operations and sponsor policy | narrow session key; independent quorum; signer rotation; field device cannot reach threshold |
-| Mixer/peel/structuring, nominees/fronts, refund/gambling abuse | incriminating provider, communications, graph and participant records | no operational use; emulate with synthetic/testnet evidence only |
-| Community/event currency | enrollment, local balance, counterparties and redemption | capped value; issuer freeze/reissue; consent and private auditable ledger |
-| Reusable Bitcoin/EVM stealth address | payment/view/spend keys, relationship metadata, announcements and derived outputs | watch/view-only network role; offline/hardware spend role; no personal funding session |
-| Liquid confidential/state channels | seed, blinding data/latest state, peers, boundaries and disputes | separate spend/view/state backup; low hot balance; independent dispute monitor |
-| Carrier/open-banking/platform billing | phone/bank/store account, consent, receipt, device and funding source | organization account; external MFA; low limit; no personal account on field hardware |
-| Mutual-credit clearing | members, obligations, limits, approvals and settlement ledger | operational requisition only; separate immutable ledger and dual finance approval |
+| Espèces, mandat, paiement à la livraison, valeur physique au porteur | reçus, numéros de série, notes, valeur au porteur restante et contacts physiques | ne transporter que le montant approuvé ; comptabilité privée séparée ; signaler rapidement toute perte ; aucun faux document |
+| Prépayé, carte-cadeau, bon, crédits de service | solde, émetteur, activation, utilisation et jetons de compte/session | solde faible ; usage unique ; inscription véridique ; blocage/révocation par l’émetteur si disponible |
+| Carte virtuelle/à jeton, jeton de portefeuille, application de paiement | compte émetteur, jeton d’appareil, transactions, récupération et historique des commerçants | verrouillage de l’appareil ; alertes de transaction ; périmètre limité aux commerçants ; suspension à distance par l’émetteur ; aucun compte de récupération partagé |
+| Sous-compartiment bancaire, approvisionnement délégué, approvisionnement red team | organisation, approbateurs, fournisseur, factures et projet | séparation des rôles ; sous-compte à privilèges minimaux ; identifiants financiers jamais présents sur les nœuds opérationnels/de terrain |
+| Facture, séquestre, règlement groupé | contrepartie, objet, approbation en attente, coordinateur ou historique de litige | demande à usage unique ; approbateur distinct ; session limitée ; registre central faisant autorité |
+| Bitcoin, Silent Payments, PayJoin/CoinJoin | phrase de récupération/clefs, étiquettes, adresses, graphe de transactions et configuration réseau | signature matérielle/hors ligne ; portefeuille chiffré ; phrase de passe soumise à des limites ; vue de terrain en lecture seule ; récupération documentée |
+| Lightning/BOLT 12 | phrase de récupération, canaux, factures, pairs/LSP et base de données des paiements | solde actif minimal ; sauvegarde chiffrée ; identité de nœud distincte ; fermeture/récupération selon un plan documenté |
+| Monero, Zcash, MWEB, applications ZK | clefs de dépense/de consultation, historique local du portefeuille, RPC et transactions aux frontières | rôles de dépense/de consultation distincts ; prise en charge matérielle si disponible ; aucune session sur une plateforme d’échange sur un nœud de terrain |
+| Stablecoins, swaps, bridges et DEX | graphe transparent, autorisations, état RPC/interface et actifs de destination | révoquer les autorisations ; contrats vérifiés ; test de faible valeur ; rapprochement complet |
+| Cashu, Fedimint, Taler, Privacy Pass | jetons au porteur, cache du mint/de la fédération/de la plateforme d’échange, d’émission et d’utilisation | petit solde ; sauvegarde chiffrée dans la mesure permise par le protocole ; échanger/réémettre ; ne jamais placer les identifiants de financement au même endroit |
+| Paymaster, multisig/à seuil | clef de session, un signataire, opérations en attente et politique du sponsor | clef de session à portée limitée ; quorum indépendant ; rotation des signataires ; l’appareil de terrain ne peut pas accéder au seuil |
+| Mixer/peel/structuration, prête-noms/façades, abus de remboursements/de jeux d’argent | fournisseur compromettant, communications, graphe et dossiers des participants | aucune utilisation opérationnelle ; simuler uniquement avec des éléments synthétiques/de testnet |
+| Monnaie communautaire/d’événement | inscription, solde local, contreparties et utilisation | valeur plafonnée ; blocage/réémission par l’émetteur ; consentement et registre privé vérifiable |
+| Adresse furtive Bitcoin/EVM réutilisable | clefs de paiement/de consultation/de dépense, métadonnées de relation, annonces et sorties dérivées | rôle réseau en lecture seule/en consultation ; rôle de dépense hors ligne/sur matériel ; aucune session de financement personnel |
+| Liquid confidentiel/canaux d’état | phrase de récupération, données de masquage/dernier état, pairs, limites et litiges | sauvegardes distinctes des données de dépense/de consultation/d’état ; solde actif faible ; surveillant indépendant des litiges |
+| Facturation opérateur/banque ouverte/plateforme | compte téléphonique/bancaire/de boutique, consentement, reçu, appareil et source de financement | compte de l’organisation ; MFA externe ; limite faible ; aucun compte personnel sur le matériel de terrain |
+| Compensation par crédit mutuel | membres, obligations, limites, approbations et registre des règlements | demandes d’achat opérationnelles uniquement ; registre immuable distinct et double approbation financière |
 
-## Monitoring possible discovery or payment compromise
+## <span class="translation-source-anchor" id="monitoring-possible-discovery-or-payment-compromise"></span>Surveillance des signes de découverte ou de compromission des paiements
 
-Payment denial, a compliance review or a wallet going offline does not prove that an investigation exists. Monitor only accounts, ledgers and infrastructure the organization is entitled to observe; never probe providers or counterparties to test whether they are cooperating with investigators.
+Un refus de paiement, un examen de conformité ou la mise hors ligne d’un portefeuille ne prouve pas qu’une enquête est en cours. Ne surveillez que les comptes, registres et infrastructures que l’organisation est autorisée à observer ; ne sondez jamais les fournisseurs ni les contreparties pour vérifier s’ils coopèrent avec des enquêteurs.
 
-| Covered techniques | Safe monitoring signals | Freeze/stop condition |
+| Techniques couvertes | Signaux de surveillance sûrs | Condition de gel/d’arrêt |
 |---|---|---|
-| Cash, money order/COD, prepaid/gift/voucher, physical bearer value | inventory/receipt mismatch, duplicate serial, unexpected redemption/refund or loss report | missing instrument, redemption outside approved order, altered receipt or custody break |
-| Virtual/tokenized card, payment app, bank/ACH/wire, open banking, carrier/platform billing | issuer/bank/platform alerts, new device/consent/payee, token reuse, SIM/account recovery | unknown authorization, payee change, new recovery factor, SIM swap or recurring charge |
-| Account/merchant compartment, controlled/delegated procurement, service credits | IdP/vendor project, role/token/budget change, invoice and consumption | cross-project token, unknown admin, limit breach, invoice mismatch or unsupported destination |
-| Invoice, escrow, pooled settlement, mutual credit | request expiry, approval/release, ledger integrity, reconciliation and beneficiary change | altered amount/payee, backdated ledger, unilateral release or unreconciled batch |
-| Bitcoin address/coin control, Silent Payments, BIP47/BIP351 | watch-only transactions, notification/scan state, address reuse, UTXO labels and consolidation | unknown spend, reused recipient output, wallet gap/recovery failure or unapproved merge |
-| PayJoin/CoinJoin | proposal inputs/outputs/fees, coordinator availability, final transaction equality | substituted output, excessive fee, unexpected input disclosure or coordinator policy change |
-| Lightning/BOLT12/general channels | channel backup, invoice/offer use, liquidity, peer/LSP and chain dispute | unknown invoice payment, peer-key change, stale close or approaching dispute deadline |
-| Monero/Zcash/MWEB/Liquid CT | view/watch events, pool/domain/address type, descriptor and boundary transaction | spend without approval, transparent/unconfidential downgrade, key export or unknown boundary |
-| Ethereum ZK, stealth addresses, paymaster, stablecoin | contract/announcement, RPC/bundler, gas sponsor, allowance/session key and issuer action | wrong contract/public field, unknown approval/spend, paymaster change or issuer freeze |
-| Cashu/Fedimint/Taler/Privacy Pass | mint/federation/exchange health, token double-spend/replay, gateway and bearer balance | unknown redemption, mint key/terms change, restore failure or balance inconsistency |
-| Swaps/bridges/DEX | verified contract, allowance, both-chain confirmations, rate and destination | contract/route mismatch, unlimited approval, missing destination or bridge incident |
-| Multisig/threshold | signer-set/policy change, pending proposal, quorum and recovery audit | unknown proposal/signer, threshold reduction, recovery activation or policy bypass |
-| Mixer/peel/structuring, nominees/fronts, NFT/gambling/refund abuse | synthetic lab ground truth and detection output only | any real account, person or value entering the emulation: stop immediately |
+| Espèces, mandat/paiement à la livraison, prépayé/carte-cadeau/bon, valeur physique au porteur | écart d’inventaire/de reçus, numéro de série en double, utilisation/remboursement inattendu ou déclaration de perte | instrument manquant, utilisation en dehors de la commande approuvée, reçu modifié ou rupture de la chaîne de garde |
+| Carte virtuelle/à jeton, application de paiement, banque/ACH/virement, banque ouverte, facturation opérateur/plateforme | alertes de l’émetteur/de la banque/de la plateforme, nouvel appareil/consentement/bénéficiaire, réutilisation de jeton, récupération de SIM/de compte | autorisation inconnue, changement de bénéficiaire, nouveau facteur de récupération, échange de SIM ou frais récurrents |
+| Compartiment de compte/commerçant, approvisionnement contrôlé/délégué, crédits de service | modifications de l’IdP/du fournisseur, du projet, des rôles/jetons/du budget, des factures et de la consommation | jeton utilisé sur plusieurs projets, administrateur inconnu, dépassement de limite, incohérence de facture ou destination non autorisée |
+| Facture, séquestre, règlement groupé, crédit mutuel | expiration de la demande, approbation/libération, intégrité du registre, rapprochement et changement de bénéficiaire | montant/bénéficiaire modifié, registre antidaté, libération unilatérale ou lot non rapproché |
+| Adresse Bitcoin/contrôle des pièces, Silent Payments, BIP47/BIP351 | transactions en lecture seule, état de notification/d’analyse, réutilisation d’adresse, étiquettes UTXO et consolidation | dépense inconnue, sortie destinataire réutilisée, lacune du portefeuille/échec de récupération ou fusion non approuvée |
+| PayJoin/CoinJoin | entrées/sorties/frais proposés, disponibilité du coordinateur, égalité de la transaction finale | sortie substituée, frais excessifs, divulgation inattendue d’entrée ou changement de politique du coordinateur |
+| Lightning/BOLT12/canaux généraux | sauvegarde de canal, utilisation de facture/d’offre, liquidité, pair/LSP et litige sur la chaîne | paiement de facture inconnu, changement de clef de pair, fermeture obsolète ou date limite de litige proche |
+| Monero/Zcash/MWEB/Liquid CT | événements de consultation/de surveillance, pool/domaine/type d’adresse, descripteur et transaction à la frontière | dépense sans approbation, rétrogradation vers un mode transparent/non confidentiel, export de clef ou frontière inconnue |
+| Ethereum ZK, adresses furtives, paymaster, stablecoin | contrat/annonce, RPC/bundler, sponsor du gas, autorisation/clef de session et action de l’émetteur | mauvais contrat/champ public, approbation/dépense inconnue, changement de paymaster ou gel par l’émetteur |
+| Cashu/Fedimint/Taler/Privacy Pass | état du mint/de la fédération/de la plateforme d’échange, double dépense/rejeu de jeton, passerelle et solde au porteur | utilisation inconnue, changement de clef/conditions du mint, échec de restauration ou incohérence de solde |
+| Swaps/bridges/DEX | contrat vérifié, autorisation, confirmations des deux chaînes, taux et destination | incohérence de contrat/de route, autorisation illimitée, destination manquante ou incident de bridge |
+| Multisig/à seuil | changement de l’ensemble des signataires/de la politique, proposition en attente, quorum et audit de récupération | proposition/signataire inconnu, seuil abaissé, activation de la récupération ou contournement de la politique |
+| Mixer/peel/structuration, prête-noms/façades, abus de NFT/de jeux d’argent/de remboursements | uniquement la réalité de référence synthétique du laboratoire et les résultats de détection | toute entrée d’un compte, d’une personne ou d’une valeur réelle dans la simulation : arrêt immédiat |
 
-## Selection and verification workflow
+## <span class="translation-source-anchor" id="selection-and-verification-workflow"></span>Processus de sélection et de vérification
 
-1. Name which party must not learn which field.
-2. Identify issuer/mint/custodian, public ledger, network/RPC, merchant and physical observers.
-3. Verify current support, legality, limits, custody, recovery and refund behavior.
-4. Use a small lawful end-to-end test.
-5. Inspect the merchant receipt, provider statement, public chain and wallet/node logs.
-6. Test backup/recovery and deliberate audit disclosure.
-7. Keep required source, ownership, tax, sanctions and engagement records accurate but access-controlled.
+1. Indiquer quelle partie ne doit pas connaître quel élément.
+2. Identifier l’émetteur/le mint/le dépositaire, le registre public, le réseau/RPC, le commerçant et les observateurs physiques.
+3. Vérifier la prise en charge actuelle, la légalité, les limites, la garde, la récupération et les modalités de remboursement.
+4. Effectuer un test légal de bout en bout avec un petit montant.
+5. Examiner le reçu du commerçant, le relevé du fournisseur, la blockchain publique et les journaux du portefeuille/nœud.
+6. Tester la sauvegarde/la récupération ainsi que la divulgation délibérée lors d’un audit.
+7. Tenir à jour les documents requis concernant la source, la propriété, la fiscalité, les sanctions et la mission, tout en contrôlant leur accès.
 
 ## <span class="translation-source-anchor" id="references"></span>Références
 
-- [1] [EMVCo — Payment Tokenisation](https://www.emvco.com/emv-technologies/payment-tokenisation/)
-- [2] [US CFPB — Observations on data collection by large payment platforms](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)
-- [3] [Bitcoin.org — Protect your privacy](https://bitcoin.org/en/protect-your-privacy)
+- [1] [EMVCo — Tokenisation des paiements](https://www.emvco.com/emv-technologies/payment-tokenisation/)
+- [2] [CFPB des États-Unis — Observations sur la collecte de données par les grandes plateformes de paiement](https://files.consumerfinance.gov/f/documents/cfpb_privacy-rfi-2025-01.pdf)
+- [3] [Bitcoin.org — Protégez votre vie privée](https://bitcoin.org/en/protect-your-privacy)
 - [4] [BIP 352 — Silent Payments](https://bips.dev/352/)
-- [5] [BIP 78 — A Simple Payjoin Proposal](https://bips.dev/78/)
-- [6] [Lightning BOLT 4 — Onion Routing Protocol](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
-- [7] [Lightning BOLT 12 — Offers](https://github.com/lightning/bolts/blob/master/12-offer-encoding.md)
-- [8] [Monero Documentation — Technical specifications and network privacy](https://docs.getmonero.org/technical-specs/)
-- [9] [ZIP 224 — Orchard Shielded Protocol](https://zips.z.cash/zip-0224)
-- [10] [Litecoin — Mimblewimble Extension Blocks](https://litecoin.com/projects/mweb)
-- [11] [Ethereum.org — Building privacy applications with zero-knowledge proofs](https://ethereum.org/latest/privacy-apps-on-ethereum/)
-- [12] [Cashu — Protocol and privacy limitations](https://docs.cashu.space/faq)
-- [13] [Fedimint — How it works](https://fedimint.org/users/how-it-works)
-- [14] [GNU Taler documentation](https://docs.taler.net/)
-- [15] [FATF — Virtual Assets Red Flag Indicators](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
-- [16] [US FinCEN — Administrators, exchangers and users of virtual currency](https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering)
-- [17] [EU Regulation 2023/1113 — transfer information and crypto-assets](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1113)
-- [18] [RFC 9576 — The Privacy Pass Architecture](https://www.rfc-editor.org/rfc/rfc9576.html) and [RFC 9577 — Privacy Pass HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html)
-- [19] [ERC-4337 — Account Abstraction Using an Alternative Mempool](https://eips.ethereum.org/EIPS/eip-4337) and [Ethereum.org — Privacy application architecture](https://ethereum.org/latest/privacy-apps-on-ethereum/)
-- [20] [BIP 47 — Reusable Payment Codes](https://bips.dev/47/) and [BIP 351 — Private Payments](https://bips.dev/351/)
-- [21] [ERC-5564 — Stealth Addresses](https://eips.ethereum.org/EIPS/eip-5564)
-- [22] [Liquid — Confidential Transactions](https://docs.liquid.net/docs/confidential-transactions)
-- [23] [Ethereum.org — State and payment channels](https://ethereum.org/developers/docs/scaling/state-channels/)
-- [24] [GSMA Open Gateway — Carrier Billing API](https://open-gateway.gsma.com/docs/carrier-billing/api-reference)
-- [25] [Open Banking Standards — Payment Initiation Services](https://standards.openbanking.org.uk/customer-experience-guidelines/payment-initiation-services/v4-0/)
+- [5] [BIP 78 — Une proposition Payjoin simple](https://bips.dev/78/)
+- [6] [Lightning BOLT 4 — Protocole de routage en oignon](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
+- [7] [Lightning BOLT 12 — Offres](https://github.com/lightning/bolts/blob/master/12-offer-encoding.md)
+- [8] [Documentation Monero — Spécifications techniques et confidentialité du réseau](https://docs.getmonero.org/technical-specs/)
+- [9] [ZIP 224 — Protocole Orchard protégé](https://zips.z.cash/zip-0224)
+- [10] [Litecoin — Blocs d’extension Mimblewimble](https://litecoin.com/projects/mweb)
+- [11] [Ethereum.org — Création d’applications de protection de la vie privée avec des preuves à divulgation nulle de connaissance](https://ethereum.org/latest/privacy-apps-on-ethereum/)
+- [12] [Cashu — Protocole et limites de confidentialité](https://docs.cashu.space/faq)
+- [13] [Fedimint — Fonctionnement](https://fedimint.org/users/how-it-works)
+- [14] [Documentation GNU Taler](https://docs.taler.net/)
+- [15] [FATF — Indicateurs d’alerte concernant les actifs virtuels](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
+- [16] [FinCEN des États-Unis — Administrateurs, échangeurs et utilisateurs de monnaie virtuelle](https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering)
+- [17] [Règlement européen 2023/1113 — informations sur les transferts et les crypto-actifs](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1113)
+- [18] [RFC 9576 — Architecture Privacy Pass](https://www.rfc-editor.org/rfc/rfc9576.html) and [RFC 9577 — Privacy Pass HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html)
+- [19] [ERC-4337 — Abstraction de compte utilisant un mempool alternatif](https://eips.ethereum.org/EIPS/eip-4337) and [Ethereum.org — Privacy application architecture](https://ethereum.org/latest/privacy-apps-on-ethereum/)
+- [20] [BIP 47 — Codes de paiement réutilisables](https://bips.dev/47/) and [BIP 351 — Private Payments](https://bips.dev/351/)
+- [21] [ERC-5564 — Adresses furtives](https://eips.ethereum.org/EIPS/eip-5564)
+- [22] [Liquid — Transactions confidentielles](https://docs.liquid.net/docs/confidential-transactions)
+- [23] [Ethereum.org — Canaux d’état et de paiement](https://ethereum.org/developers/docs/scaling/state-channels/)
+- [24] [GSMA Open Gateway — API de facturation par l’opérateur](https://open-gateway.gsma.com/docs/carrier-billing/api-reference)
+- [25] [Open Banking Standards — Services d’initiation de paiement](https://standards.openbanking.org.uk/customer-experience-guidelines/payment-initiation-services/v4-0/)
 - [26] [Apple Developer — StoreKit](https://developer.apple.com/documentation/storekit/)
 {{#include ../banners/hacktricks-training.md}}
