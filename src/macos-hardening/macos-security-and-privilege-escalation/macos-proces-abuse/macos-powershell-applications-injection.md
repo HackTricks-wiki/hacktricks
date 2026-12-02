@@ -52,7 +52,7 @@ test -e /tmp/psmodulepath-executed && echo 'PSModulePath auto-load executed'
 CORECLR_ENABLE_PROFILING=1 \
 CORECLR_PROFILER='{cf0d821e-299b-5307-a3d8-b283c03916db}' \
 CORECLR_PROFILER_PATH=/tmp/evil_profiler.so \
-pwsh -Command '$true'
+  pwsh -Command '$true'
 ```
 - На **.NET 8+** змінні також можуть використовувати новіший префікс `DOTNET_` (`DOTNET_EnableDiagnostics=1`, `DOTNET_ENABLE_PROFILING=1`, `DOTNET_PROFILER`, `DOTNET_PROFILER_PATH`); `CORECLR_*` зберігається для зворотної сумісності.
 - У **Windows PowerShell 5.1** (`powershell.exe`, .NET Framework) еквівалентна трійка: **`COR_ENABLE_PROFILING=1`**, **`COR_PROFILER={CLSID}`** і **`COR_PROFILER_PATH=C:\evil.dll`**.
