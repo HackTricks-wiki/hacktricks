@@ -355,9 +355,6 @@
 
 - [Kimlik Doğrulama Kimlik Bilgileri, UAC ve EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Kontrol Listesi - Yerel Windows Ayrıcalık Yükseltme](windows-hardening/checklist-windows-privilege-escalation.md)
-- [VS Code Uzantısı Drop-Share Üzerinden Yürütme](desktop-application-security/vscode-extension-abuse.md)
-- [Visual Studio VSIX Uzantısının Kötüye Kullanılması](desktop-application-security/visual-studio-vsix-extension-abuse.md)
-- [Visual Studio Projesinde Tasarım Zamanı MSBuild Yürütmesi](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Windows Yerel Ayrıcalık Yükseltme](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Otomatik Güncelleyicilerin ve IPC'nin Kötüye Kullanılması](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Keyfî Çekirdek RW Belirteci Hırsızlığı](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -768,6 +765,7 @@
 - [Bir Web Sayfasından Hassas Bilgi Sızdırma](pentesting-web/sensitive-information-exfiltration.md)
 - [Referer Başlığı ve Referrer Politikası Sızıntısı](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite: Intruder ve Oturum Testi](pentesting-web/burp-suite.md)
+  - [Burp MCP: LLM Destekli Trafik İncelemesi](pentesting-web/burp-mcp.md)
 - [Yansıtma Teknikleri - PoC'ler ve Poliglotlar Hızlı Başvuru Kılavuzu](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Web Güvenlik Açıkları Listesi](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [2FA/MFA/OTP Atlatma](pentesting-web/2fa-bypass.md)
@@ -947,6 +945,9 @@
 
 # 🖥️ Masaüstü Uygulama Güvenliği
 
+- [VS Code Uzantısı Drop-Share Üzerinden Yürütme](desktop-application-security/vscode-extension-abuse.md)
+- [Visual Studio VSIX Uzantısının Kötüye Kullanılması](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Visual Studio Projesinde Tasarım Zamanı MSBuild Yürütmesi](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Electron Masaüstü Uygulamaları](desktop-application-security/electron-desktop-apps/README.md)
   - [Electron Otomatik Güncelleme Güven Sınırları](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Electron Yerel Kod Enjeksiyonu ve Anlık Görüntü Kurcalama](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
@@ -1153,7 +1154,6 @@
   - [Yapay Zekâ Ajanı Güvenlik Metodolojisi](AI/AI-Agent-Security-Methodology.md)
   - [Yapay Zekâ Derin Öğrenme (Yapay Zekâ Güvenlik Metodolojisi) / Yapay Zekâ Derin Öğrenme / Yapay Zekâ Güvenlik Metodolojisi](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Mekanistik Yorumlanabilirlik Rehberliğinde Hasmane Saldırılar](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP: LLM Destekli Trafik İncelemesi](pentesting-web/burp-mcp.md)
   - [Yapay Zekâ MCP Güvenliği](AI/AI-MCP-Servers.md)
   - [A2A Protokolü Güvenliği](AI/AI-A2A-Protocol.md)
   - [Yapay Zekâ Modeli Veri Hazırlama](AI/AI-Model-Data-Preparation-and-Evaluation.md)
