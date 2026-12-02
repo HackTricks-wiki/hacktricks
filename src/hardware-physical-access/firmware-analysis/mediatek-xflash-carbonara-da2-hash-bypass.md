@@ -23,13 +23,13 @@
 ## Minimal PoC pattern (mtkclient-style)
 ```python
 if self.xsend(self.Cmd.BOOT_TO):
-payload = bytes.fromhex("a4de2200000000002000000000000000")
-if self.xsend(payload) and self.status() == 0:
-import hashlib
-da_hash = hashlib.sha256(self.daconfig.da2).digest()
-if self.xsend(da_hash):
-self.status()
-self.info("All good!")
+    payload = bytes.fromhex("a4de2200000000002000000000000000")
+    if self.xsend(payload) and self.status() == 0:
+        import hashlib
+        da_hash = hashlib.sha256(self.daconfig.da2).digest()
+        if self.xsend(da_hash):
+            self.status()
+            self.info("All good!")
 ```
 - 16 字节的 `payload` 复现了在付费工具工作流中观察到的 blob，并被已发布的实现用于修补预期哈希缓冲区。它是 loader 特定的，并非适用于每个 SoC 或 DA 的通用哈希槽修补方案。<sup>[[1]](#references)[[2]](#references)</sup>
 - `sha256(...).digest()` 发送的是原始字节（而不是十六进制），这样 DA1 才会与修补后的缓冲区进行比较。

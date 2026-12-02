@@ -33,8 +33,8 @@
 3. 在 process **exiting**、**dropping credentials** 或以其他方式进入 ptrace access 本应变为不可用的状态时，对其进行 race。<sup>[[2]](#references)</sup>
 4. 使用 `pidfd_open()` + `pidfd_getfd()`，在狭窄的 authorization window 期间 duplicate target FD。<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
 5. 在 unprivileged context 中复用 stolen FD。<sup>[[2]](#references)</sup>
-- 从 privileged file descriptor `read()` secrets
-- 通过 stolen authenticated IPC channel 发送 requests，以获取 **root-side actions**
+   - 从 privileged file descriptor `read()` secrets
+   - 通过 stolen authenticated IPC channel 发送 requests，以获取 **root-side actions**
 
 Minimal primitive shape。<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
 ```c

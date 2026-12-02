@@ -8,7 +8,7 @@
 2. 应识别目标固件的架构和字节序。
 3. 可以使用 Buildroot 或其他适合该环境的方法构建交叉编译器。
 4. 可以使用交叉编译器构建 backdoor。
-5. 可以将 backdoor 复制到提取出的固件 `/usr/bin` 目录中。
+5. 可以将 backdoor 复制到提取出的固件 /usr/bin 目录中。
 6. 可以将相应的 QEMU 二进制文件复制到提取出的固件 rootfs 中。
 7. 可以使用 chroot 和 QEMU 仿真 backdoor。
 8. 可以通过 netcat 访问 backdoor。

@@ -76,10 +76,10 @@ ip link show
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ bpftool net 2>/dev/null
 在 cluster 或 cloud 环境中，host networking 也使得对 metadata 和 control-plane-adjacent services 进行快速 local recon 变得合理：
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 在 Kubernetes 中，请记住：在多容器 Pod 中攻陷**任意**容器，也能访问同级容器和 sidecar 打开的 localhost listeners，因为整个 Pod 共享同一个 network namespace。这一点对于 service-mesh、observability 和 helper 容器尤其重要，因为它们的 admin 或 debug interfaces 通常会被有意设置为仅限 Pod 内部访问，而不是面向整个集群：
