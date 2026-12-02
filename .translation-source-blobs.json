@@ -182,6 +182,7 @@
     "src/network-services-pentesting/137-138-139-pentesting-netbios.md": "56f85424b72b13ac3520feacf6e26d88a0ca677f",
     "src/network-services-pentesting/15672-pentesting-rabbitmq-management.md": "fa88f638ac7122d0fe4756b58d8fee264bac8636",
     "src/network-services-pentesting/1723-pentesting-pptp.md": "af9fc4b47d4ef05fbc56ce2cedd176e3218d538e",
+    "src/network-services-pentesting/24007-24008-24009-49152-pentesting-glusterfs.md": "a2d638c390643802eca38f0fdf17dca63d3cf86e",
     "src/network-services-pentesting/2404-pentesting-iec-60870-5-104.md": "fd941b1987cdc4f28fa962a88834a85f5185e50e",
     "src/network-services-pentesting/27017-27018-mongodb.md": "1aa403201363364d86be059094f6da8084654e0d",
     "src/network-services-pentesting/3632-pentesting-distcc.md": "6d765c994caea3e833ea73a7b1b794059a66baa4",
