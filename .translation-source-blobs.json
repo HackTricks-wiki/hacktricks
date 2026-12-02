@@ -174,6 +174,7 @@
     "src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-php-5.2.4-ioncube-extension-exploit.md": "32c7bbef2ed8fdd22e6c1f77c572b973c06364fe",
     "src/network-services-pentesting/pentesting-web/roundcube.md": "bea444c590492907108dbd5b271d97fb8d4faa39",
     "src/network-services-pentesting/pentesting-web/wordpress.md": "90290d800e9a099338f27c87a12237bfe0748c3c",
+    "src/network-services-pentesting/pentesting-web/wsgi.md": "55253a2b4d18abb5c5831347ac5460cee5325319",
     "src/network-services-pentesting/pentesting-web/zabbix.md": "26a152765826afe898ce4dfbd31f24c64e564212",
     "src/pentesting-web/2fa-bypass.md": "e0f992ce1f8060a23cc43a2a2d009a86365e63a9",
     "src/pentesting-web/browser-extension-pentesting-methodology/browext-xss-example.md": "ad1e3386037175544513c3f7d5449eb4d1e351a1",
