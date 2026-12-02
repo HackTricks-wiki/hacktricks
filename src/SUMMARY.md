@@ -355,9 +355,6 @@
 
 - [Identifiants d’authentification, UAC et EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Liste de contrôle — Élévation de privilèges locale sous Windows](windows-hardening/checklist-windows-privilege-escalation.md)
-- [Exécution par dépôt et partage d’une extension VS Code](windows-hardening/vscode-extension-abuse.md)
-- [Abus des extensions VSIX de Visual Studio](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Exécution MSBuild au moment de la conception des projets Visual Studio](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Élévation de privilèges locale sous Windows](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Abus des programmes de mise à jour automatique et d’IPC](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Vol de jeton par accès Rw arbitraire au noyau](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -768,6 +765,7 @@
 - [Exfiltration d’informations sensibles depuis une page Web](pentesting-web/sensitive-information-exfiltration.md)
 - [Fuite via l’en-tête Referer et la politique Referrer](pentesting-web/referer-header-and-referrer-policy.md)
 - [Burp Suite : tests d’Intruder et de session](pentesting-web/burp-suite.md)
+  - [Burp MCP : examen du trafic assisté par LLM](pentesting-web/burp-mcp.md)
 - [Techniques de réflexion - aide-mémoire de PoC et Polygloths](pentesting-web/pocs-and-polygloths-cheatsheet/README.md)
   - [Liste des vulnérabilités Web](pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md)
 - [Contournement de 2FA/MFA/OTP](pentesting-web/2fa-bypass.md)
@@ -857,7 +855,7 @@
 - [Redirection ouverte](pentesting-web/open-redirect.md)
 - [Injection ORM](pentesting-web/orm-injection.md)
 - [Pollution de paramètres | injection JSON](pentesting-web/parameter-pollution.md)
-- [Injections de numéros de téléphone](pentesting-web/phone-number-injections.md)
+- [Injection de paramètre dans l’URI de numéro de téléphone et normalisation des OTP.](pentesting-web/phone-number-injections.md)
 - [Vulnérabilités de postMessage](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Blocage de la page principale pour voler des messages postMessage](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Contournement de SOP avec des iFrames - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -947,6 +945,9 @@
 
 # 🖥️ Sécurité des applications de bureau
 
+- [Exécution par dépôt et partage d’une extension VS Code](desktop-application-security/vscode-extension-abuse.md)
+- [Abus des extensions VSIX de Visual Studio](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Exécution MSBuild au moment de la conception des projets Visual Studio](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Applications de bureau Electron](desktop-application-security/electron-desktop-apps/README.md)
   - [Limites de confiance de la mise à jour automatique d’Electron](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Injection de code local et falsification d’instantané dans Electron](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
@@ -1153,7 +1154,6 @@
   - [Méthodologie de sécurité des agents IA](AI/AI-Agent-Security-Methodology.md)
   - [Apprentissage profond par IA (méthodologie de sécurité de l’IA) / apprentissage profond par IA / méthodologie de sécurité de l’IA](AI/AI-Deep-Learning.md) <!-- Original navigation label: [AI Security Methodology]() --> <!-- PR-side label provenance: AI Deep Learning / AI Security Methodology / AI Security Methodology / AI Deep Learning <!-- Preserved base navigation text: AI Deep Learning / AI Security Methodology <!-- Original navigation label: [AI Security Methodology]() -->
   - [Attaques adversariales guidées par l’interprétabilité mécanistique](AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md)
-  - [Burp MCP : examen du trafic assisté par LLM](AI/AI-Burp-MCP.md)
   - [Sécurité de l’IA MCP](AI/AI-MCP-Servers.md)
   - [Sécurité du protocole A2A](AI/AI-A2A-Protocol.md)
   - [Préparation des données des modèles d’IA](AI/AI-Model-Data-Preparation-and-Evaluation.md)

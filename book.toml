@@ -31,6 +31,10 @@ default-theme = "hacktricks-light"
 hash-files = false
 
 [output.html.redirect]
+"/windows-hardening/vscode-extension-abuse.html" = "../desktop-application-security/vscode-extension-abuse.html"
+"/windows-hardening/visual-studio-vsix-extension-abuse.html" = "../desktop-application-security/visual-studio-vsix-extension-abuse.html"
+"/windows-hardening/visual-studio-project-msbuild-execution.html" = "../desktop-application-security/visual-studio-project-msbuild-execution.html"
+"/AI/AI-Burp-MCP.html" = "../pentesting-web/burp-mcp.html"
 "/generic-methodologies-and-resources/python/keras-model-deserialization-rce-and-gadget-hunting.html" = "../../AI/keras-model-deserialization-rce-and-gadget-hunting.html"
 "/network-services-pentesting/pentesting-web/jsp.html" = "../../pentesting-web/xss-cross-site-scripting/index.html"
 "/pentesting-web/file-inclusion/phar-deserialization.html" = "../deserialization/phar-deserialization.html"
