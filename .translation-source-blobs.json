@@ -53,6 +53,7 @@
     "src/hardware-physical-access/hardware-hacking/i2c.md": "8e98f4d91034385681ed73e1578fb77960390d3e",
     "src/hardware-physical-access/hardware-hacking/jtag.md": "f7468255d3c44e293a2f4a853ddf2de44ffebf99",
     "src/hardware-physical-access/hardware-hacking/spi.md": "2537c73a8c214ee8295d478dd58303dba07997ac",
+    "src/hardware-physical-access/radio-hacking/low-power-wide-area-network.md": "4ee8baec8e69e456951b0ea934f7d6cb103578fb",
     "src/linux-hardening/containers-namespaces/container-security/image-security-and-secrets.md": "a2089c458e308ed50f67424267d8390f521febeb",
     "src/linux-hardening/containers-namespaces/container-security/protections/README.md": "b5619c53063a7d3e44549286b0d5f7bacb4b480e",
     "src/linux-hardening/containers-namespaces/container-security/protections/apparmor.md": "7a1de02457b7573331fc005464a692bebc735a2f",
