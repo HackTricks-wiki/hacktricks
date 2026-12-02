@@ -250,6 +250,7 @@
     "src/privacy/privacy-preserving-communications-and-sharing.md": "23a195b33e39ba1da0cbd5e1da7333503e5c0f64",
     "src/privacy/reproducible-privacy-testing.md": "7ab67dc6e97874564e8eae6cd35ca1371f550eee",
     "src/reversing/reversing-tools-basic-methods/blobrunner.md": "3bb864d2fe3f5728c50757947b54b726386ce819",
+    "src/windows-hardening/active-directory-methodology/abusing-ad-mssql.md": "94e040e176f91be48657b6f17fd158265d11e978",
     "src/windows-hardening/active-directory-methodology/acl-persistence-abuse/shadow-credentials.md": "e1f94043344527d73bfa3c0f563291c778524bcb",
     "src/windows-hardening/active-directory-methodology/ad-certificates/account-persistence.md": "8cb5136b8ea1380cda6451688365aa2b1c2f9430",
     "src/windows-hardening/active-directory-methodology/custom-ssp.md": "8c0204bc2eea009a10f85e29a8603d12d62017a2",
