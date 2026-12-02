@@ -458,7 +458,7 @@
     "src/macos-hardening/macos-red-teaming/macos-mdm/macos-serial-number.md": "bd8caf3a8c774548c7320cab868e1b373e004211",
     "src/macos-hardening/macos-security-and-privilege-escalation/README.md": "068061a3a41e4890aa531780aba10e355811a109",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
-    "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-iokit.md": "ac1090ff204d3e25ee37b7e172bd6f3bc01fd31e",
+    "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-iokit.md": "967665dc49b145e602e2a47597e3a8daf906c613",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-kernel-extensions.md": "97fd74982eb1548ba0a6a2c4393864adde6305be",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-kernel-vulnerabilities.md": "1c27d3052c4a03bc0b3632b1553575b7f23a5395",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-nvram.md": "7361f11fab8abba79440a0bcdeb06cf4f9fac227",
