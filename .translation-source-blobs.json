@@ -69,6 +69,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "9db78c3e21e85d455a0ace815a28183a34445ad5",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md": "1ffdcab4d689f0f1d96a92a068d6cd48ffe83268",
     "src/generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md": "c306e9868fed94665fdd5adeeabf42486570deec",
+    "src/generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md": "26be3bfbc663f53eda89425597333164ec2cd0bd",
     "src/generic-methodologies-and-resources/pentesting-network/lateral-vlan-segmentation-bypass.md": "c1fd2b3960de0c159c8be21bbffd6ddb925f97c7",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "29dbbc3931fad0d30ca4d609ffb6d99e0264f9b5",
