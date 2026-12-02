@@ -103,7 +103,7 @@ package.cpath = drop_cwd(package.cpath)
 - **Neovim** respeta tanto `VIMINIT` como la alternativa `EXINIT`, pero su configuración de usuario habitual es `init.vim` o `init.lua`.<sup>[[2]](#references)</sup>
 - La ruta mediante variables de entorno no requiere un archivo modificable. El rc local y el secuestro de módulos del directorio actual son primitivas distintas que requieren archivos.<sup>[[1]](#references)[[3]](#references)</sup>
 - Los archivos rc locales del proyecto son distintos de los modelines y de la alternativa de `require()` basada en el directorio actual descrita arriba. Vim y Neovim tienen comprobaciones diferentes para ellos; consulta el flujo de trabajo `exrc` local del proyecto descrito arriba.<sup>[[1]](#references)[[4]](#references)</sup>
-- Las variables de selección del editor solo determinan qué programa se inicia; no garantizan que `VIMINIT` llegue al proceso final. Inspecciona el entorno y los argumentos exactos en el límite de `exec` de Vim/Neovim.<sup>[[1]](#references)[[2]](#references)</sup>
+- Las variables de selección del editor solo determinan qué programa se inicia; no garantizan que `VIMINIT` llegue al proceso final. Inspecciona el entorno y los argumentos exactos en el límite de exec de Vim/Neovim.<sup>[[1]](#references)[[2]](#references)</sup>
 
 ## Mitigación
 
