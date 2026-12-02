@@ -36,6 +36,7 @@
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/ret2syscall-arm64.md": "59df6a627fa6c1b242ca9d8ab32564d2c48b5774",
     "src/binary-exploitation/stack-overflow/README.md": "2f65e20f62d5a734c010a375094b9f349d73d3ea",
     "src/binary-exploitation/stack-overflow/ret2win/ret2win-arm64.md": "739ac3eb12e043c92399e4aa79aa5ca14e1ae0e9",
+    "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/binary-exploitation/stack-overflow/stack-shellcode/stack-shellcode-arm64.md": "3540d51467a5b01b83ec84c2f48420fa3e70f26f",
     "src/binary-exploitation/windows-kernel-exploitation/afd-rio-buffer-uaf.md": "f140a62249a1b2ee41e63fb1d175aa54aed9d1a2",
     "src/binary-exploitation/windows-kernel-exploitation/file-handle-table-object-redirection.md": "604ceb2ef197739e1de69c1536865af1e0276c21",
