@@ -47,7 +47,7 @@ printf '%s' "$entropy_b64" | base64 -d | xxd -p -c 2000
 
 ### Keychain Dump
 
-ध्यान दें कि decrypted passwords को **dump** करने के लिए `security` binary का इस्तेमाल करने पर, user से इस operation की अनुमति देने के लिए कई prompts दिखेंगे।
+ध्यान दें कि decrypted passwords को **dump** करने के लिए security binary का इस्तेमाल करने पर, user से इस operation की अनुमति देने के लिए कई prompts दिखेंगे।
 
 ```bash
 #security
@@ -289,7 +289,7 @@ macOS में **`defaults`** cli टूल का उपयोग **Preference
 
 नोटिफ़िकेशन के लिए इस्तेमाल किए जाने वाले नाम reverse DNS के अनन्य नाम होते हैं। इनमें से किसी नाम पर नोटिफ़िकेशन भेजे जाने पर, उसे संभालने में सक्षम होने का संकेत देने वाले client(s) को वह प्राप्त होगा।
 
-`notifyd` process को SIGUSR2 signal भेजकर और बनाई गई फ़ाइल `/var/run/notifyd_<pid>.status` पढ़कर मौजूदा स्थिति (और सभी नाम) देखी जा सकती है:
+notifyd process को SIGUSR2 signal भेजकर और बनाई गई फ़ाइल `/var/run/notifyd_<pid>.status` पढ़कर मौजूदा स्थिति (और सभी नाम) देखी जा सकती है:
 
 ```bash
 ps -ef | grep -i notifyd
