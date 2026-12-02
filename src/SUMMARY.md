@@ -355,9 +355,6 @@
 
 - [Облікові дані автентифікації, UAC і EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Контрольний список — локальне підвищення привілеїв у Windows](windows-hardening/checklist-windows-privilege-escalation.md)
-- [Виконання через Drop-Share розширення VS Code](windows-hardening/vscode-extension-abuse.md)
-- [Зловживання розширеннями Visual Studio VSIX](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Виконання MSBuild під час проєктування проєкту у Visual Studio](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Локальне підвищення привілеїв у Windows](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Зловживання засобами автоматичного оновлення та IPC](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Викрадення токена через довільне читання й запис у ядрі](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [Відкрите перенаправлення](pentesting-web/open-redirect.md)
 - [Ін’єкція ORM](pentesting-web/orm-injection.md)
 - [Забруднення параметрів | ін’єкція JSON](pentesting-web/parameter-pollution.md)
-- [Ін’єкції номера телефону](pentesting-web/phone-number-injections.md)
+- [Ін’єкція параметра URI номера телефону та нормалізація OTP](pentesting-web/phone-number-injections.md)
 - [Вразливості PostMessage](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Блокування головної сторінки для викрадення повідомлень postMessage](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [Обхід SOP за допомогою iframe — 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ Безпека настільних застосунків
 
+- [Виконання через Drop-Share розширення VS Code](desktop-application-security/vscode-extension-abuse.md)
+- [Зловживання розширеннями Visual Studio VSIX](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Виконання MSBuild під час проєктування проєкту у Visual Studio](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Настільні застосунки Electron](desktop-application-security/electron-desktop-apps/README.md)
   - [Межі довіри автооновлення Electron](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Локальна ін'єкція коду та підміна знімка Electron](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
