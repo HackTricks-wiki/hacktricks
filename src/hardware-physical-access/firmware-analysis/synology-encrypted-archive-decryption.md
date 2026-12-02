@@ -51,14 +51,14 @@ usr/lib/libsynocodesign.so: ELF 64-bit LSB shared object, ARM aarch64, …
 case 0:            // PAT (system)
 case 10:
 case 11:
-signature_key = qword_23A40;
-master_key    = qword_23A68;
-break;
+  signature_key = qword_23A40;
+  master_key    = qword_23A68;
+  break;
 
 case 3:            // SPK (applications)
-signature_key = qword_23AE0;
-master_key    = qword_23B08;
-break;
+  signature_key = qword_23AE0;
+  master_key    = qword_23B08;
+  break;
 ```
 * **signature_key** → archive header को verify करने के लिए उपयोग की जाने वाली Ed25519 public key।
 * **master_key**    → प्रति-archive encryption key derive करने के लिए उपयोग की जाने वाली root key।
@@ -76,11 +76,11 @@ break;
 5. Header को **MessagePack** के साथ decode करता है, जिससे प्राप्त होता है:
 ```python
 [
-data: bytes,
-entries: [ [size: int, sha256: bytes], … ],
-archive_description: bytes,
-serial_number: [bytes],
-not_valid_before: int
+  data: bytes,
+  entries: [ [size: int, sha256: bytes], … ],
+  archive_description: bytes,
+  serial_number: [bytes],
+  not_valid_before: int
 ]
 ```
 `entries` बाद में libarchive को decrypted होने पर प्रत्येक file की integrity-check करने की अनुमति देता है।
@@ -101,9 +101,9 @@ crypto_kdf_derive_from_key(kdf_subkey, 32, subkey_id, ctx, master_key);
 Synology एक patched libarchive को bundle करता है, जो magic के `0xADBEEF` होने पर एक fake "tar" format register करता है:<sup>[[1]](#references)</sup>
 ```c
 register_format(
-"tar", spk_bid, spk_options,
-spk_read_header, spk_read_data, spk_read_data_skip,
-NULL, spk_cleanup, NULL, NULL);
+   "tar", spk_bid, spk_options,
+   spk_read_header, spk_read_data, spk_read_data_skip,
+   NULL, spk_cleanup, NULL, NULL);
 ```
 ### spk_read_header()
 ```
@@ -118,10 +118,10 @@ NULL, spk_cleanup, NULL, NULL);
 ### spk_read_data()
 ```
 while (remaining > 0):
-chunk_len = min(0x400000, remaining) + 0x11   # +tag
-buf   = archive_read_ahead(chunk_len)
-crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
-remaining -= chunk_len - 0x11
+    chunk_len = min(0x400000, remaining) + 0x11   # +tag
+    buf   = archive_read_ahead(chunk_len)
+    crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
+    remaining -= chunk_len - 0x11
 ```
 प्रत्येक **0x18-byte nonce** को encrypted chunk के आगे जोड़ा जाता है।
 

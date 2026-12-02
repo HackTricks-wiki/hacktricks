@@ -96,7 +96,7 @@ LLDB/Frida पर समय लगाने से पहले, तुरंत
 ```bash
 # Check entitlements that commonly decide whether an attach will work
 codesign -d --entitlements - /Applications/Target.app 2>/dev/null | \
-egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
+  egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
 
 # Quick view of hardened runtime / code-signing flags
 codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
@@ -115,7 +115,7 @@ vmmap <pid>
 Notarized macOS apps पर हालिया research में main GUI binary के बजाय nested helpers में **`get-task-allow`** मिलता रहता है। जब कोई top-level app hardened दिखाई दे, तो हार मानने से पहले उसके **XPC services**, **login items**, **helper tools**, और bundled CLIs को enumerate करें:
 ```bash
 find /Applications/Target.app -type f -perm -111 -print0 | while IFS= read -r -d '' bin; do
-codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
+  codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
 done
 ```
 `get-task-allow` वाले nested executable से `lldb` के साथ attach करना, core dump करना, या custom `task_for_pid` client से memory खींचना अक्सर सबसे आसान होता है, भले ही main app को बेहतर तरीके से harden किया गया हो।
@@ -133,13 +133,13 @@ done
 सभी readable anonymous ranges dump करने का Minimal Frida example:
 ```javascript
 Process.enumerateRanges({ protection: 'rw-', coalesce: true }).forEach(function (range) {
-try {
-if (range.file) return;
-var dump = range.base.readByteArray(range.size);
-var f = new File('/tmp/' + range.base + '.bin', 'wb');
-f.write(dump);
-f.close();
-} catch (e) {}
+  try {
+    if (range.file) return;
+    var dump = range.base.readByteArray(range.size);
+    var f = new File('/tmp/' + range.base + '.bin', 'wb');
+    f.write(dump);
+    f.close();
+  } catch (e) {}
 });
 ```
 यह तब उपयोगी होता है जब आप giant core files से बचना चाहते हैं और केवल ये collect करना चाहते हैं:

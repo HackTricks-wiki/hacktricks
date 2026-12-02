@@ -76,10 +76,10 @@ ip link show
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ bpftool net 2>/dev/null
 Cluster या cloud environments में, host networking metadata और control-plane-adjacent services की quick local recon को भी उचित ठहराती है:
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 Kubernetes में याद रखें कि multi-container Pod में **किसी भी** container का compromise sibling containers और sidecars द्वारा खोले गए localhost listeners तक भी access देता है, क्योंकि पूरा Pod एक ही network namespace share करता है। यह service-mesh, observability और helper containers के संदर्भ में विशेष रूप से महत्वपूर्ण हो जाता है, जिनके admin या debug interfaces जानबूझकर cluster-wide के बजाय केवल Pod-internal होते हैं:

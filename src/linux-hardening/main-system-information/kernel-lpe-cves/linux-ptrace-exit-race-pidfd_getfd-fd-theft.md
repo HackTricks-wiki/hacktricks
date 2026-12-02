@@ -33,8 +33,8 @@ Qualys के `__ptrace_may_access()` case study (CVE-2026-46333) में atta
 3. Process के **exiting**, **dropping credentials**, या ऐसी स्थिति में प्रवेश करते समय race करें, जहाँ ptrace access उपलब्ध नहीं रहना चाहिए था।<sup>[[2]](#references)</sup>
 4. संकीर्ण authorization window के दौरान target FD को duplicate करने के लिए `pidfd_open()` + `pidfd_getfd()` का उपयोग करें।<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
 5. Unprivileged context से stolen FD का पुनः उपयोग करें।<sup>[[2]](#references)</sup>
-- privileged file descriptor से secrets `read()` करें
-- stolen authenticated IPC channel पर requests भेजकर **root-side actions** प्राप्त करें
+   - privileged file descriptor से secrets `read()` करें
+   - stolen authenticated IPC channel पर requests भेजकर **root-side actions** प्राप्त करें
 
 Minimal primitive shape।<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
 ```c
