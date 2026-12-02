@@ -355,9 +355,6 @@
 
 - [Authentifizierungsdaten, UAC und EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [Checkliste – Lokale Rechteausweitung unter Windows](windows-hardening/checklist-windows-privilege-escalation.md)
-- [Ausführung über eine VS-Code-Erweiterung per Drop-Share](windows-hardening/vscode-extension-abuse.md)
-- [Missbrauch von Visual-Studio-VSIX-Erweiterungen](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [MSBuild-Ausführung zur Entwurfszeit in Visual-Studio-Projekten](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Lokale Rechteausweitung unter Windows](windows-hardening/windows-local-privilege-escalation/README.md)
   - [Missbrauch von Auto-Updatern und IPC](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [Diebstahl von Tokens durch beliebigen Kernel-Lese-/Schreibzugriff](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [Offene Weiterleitung](pentesting-web/open-redirect.md)
 - [ORM-Injection](pentesting-web/orm-injection.md)
 - [Parameter-Pollution | JSON-Injection](pentesting-web/parameter-pollution.md)
-- [Telefonnummern-Injections](pentesting-web/phone-number-injections.md)
+- [Injektion von Telefonnummern-URI-Parametern und OTP-Normalisierung](pentesting-web/phone-number-injections.md)
 - [PostMessage-Schwachstellen](pentesting-web/postmessage-vulnerabilities/README.md)
   - [Hauptseite blockieren, um PostMessage zu stehlen](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [SOP mit Iframes umgehen – 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ Sicherheit von Desktop-Anwendungen
 
+- [Ausführung über eine VS-Code-Erweiterung per Drop-Share](desktop-application-security/vscode-extension-abuse.md)
+- [Missbrauch von Visual-Studio-VSIX-Erweiterungen](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [MSBuild-Ausführung zur Entwurfszeit in Visual-Studio-Projekten](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Electron-Desktopanwendungen](desktop-application-security/electron-desktop-apps/README.md)
   - [Vertrauensgrenzen bei Electron-Aktualisierungen](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Lokale Code-Injektion und Manipulation von Electron-Snapshots](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
