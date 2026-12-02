@@ -150,6 +150,7 @@
     "src/network-services-pentesting/3632-pentesting-distcc.md": "6d765c994caea3e833ea73a7b1b794059a66baa4",
     "src/network-services-pentesting/4000-10080-pentesting-tidb.md": "4e9e892448a1de6a45d1717e5df0931a061d9b20",
     "src/network-services-pentesting/4840-pentesting-opc-ua.md": "d36f069239ac3e2cdcec9373c76d24128282dac6",
+    "src/network-services-pentesting/5985-5986-pentesting-winrm.md": "40b3f4298c2a07c30c3462c109f42cbab546e7ce",
     "src/network-services-pentesting/6000-pentesting-x11.md": "f8c251ad9ed17bc183695b0b1ea1b64923174b70",
     "src/network-services-pentesting/9100-pjl.md": "7220504474f0e7aa18d91f9123278653eaffca01",
     "src/network-services-pentesting/pentesting-ftp/README.md": "bb2a1fa779519196ff297d2684aff5b5f4e1e74e",
