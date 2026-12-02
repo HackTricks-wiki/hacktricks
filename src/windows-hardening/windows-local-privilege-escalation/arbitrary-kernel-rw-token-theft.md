@@ -1,4 +1,4 @@
-# <span class="translation-source-anchor" id="windows-kernel-eop-token-stealing-with-arbitrary-kernel-rw"></span>Windows kernel EoP: викрадення токена за допомогою довільного читання/запису в ядрі
+# <span class="translation-source-anchor" id="windows-kernel-eop-token-stealing-з-довільним-kernel-rw"></span><span class="translation-source-anchor" id="windows-kernel-eop-token-stealing-with-arbitrary-kernel-rw"></span>Windows kernel EoP: викрадення токена за допомогою довільного читання/запису в ядрі
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -13,7 +13,7 @@
 
 > Зміщення в EPROCESS різняться залежно від версії Windows. Визначайте їх динамічно (за символами) або використовуйте константи, що відповідають конкретній версії. Також пам’ятайте, що EPROCESS.Token — це EX_FAST_REF (молодші 3 біти є прапорцями лічильника посилань).
 
-## <span class="translation-source-anchor" id="high-level-steps"></span>Етапи високого рівня
+## <span class="translation-source-anchor" id="загальні-етапи"></span><span class="translation-source-anchor" id="high-level-steps"></span>Етапи високого рівня
 
 1) Знайдіть базову адресу ntoskrnl.exe та визначте адресу PsInitialSystemProcess.
    - У режимі користувача скористайтеся NtQuerySystemInformation(SystemModuleInformation) або EnumDeviceDrivers, щоб отримати базові адреси завантажених драйверів.
@@ -112,7 +112,7 @@ int main(void) {
 - Маска: На x64 токен є EX_FAST_REF; молодші 3 біти — це біти лічильника посилань. Збереження початкових молодших бітів вашого токена допоможе уникнути негайних невідповідностей лічильника посилань.
 - Стабільність: Надавайте перевагу підвищенню привілеїв поточного процесу; якщо підвищити привілеї короткоживучого допоміжного процесу, після його завершення ви можете втратити SYSTEM.<sup>[[1]](#references)</sup>
 
-## <span class="translation-source-anchor" id="detection--mitigation"></span>Виявлення та пом’якшення наслідків
+## <span class="translation-source-anchor" id="виявлення-та-помякшення"></span><span class="translation-source-anchor" id="detection--mitigation"></span>Виявлення та пом’якшення наслідків
 - Першопричиною є завантаження непідписаних або ненадійних сторонніх драйверів, які надають доступ до потужних IOCTL.
 - Блок-лист драйверів ядра (HVCI/CI), DeviceGuard і правила Attack Surface Reduction можуть запобігти завантаженню вразливих драйверів.
 - EDR може відстежувати підозрілі послідовності IOCTL, що реалізують довільне читання/запис, а також підміну токенів.
