@@ -27,7 +27,7 @@ Pour le fuzzing de compilateurs et d’interpréteurs, une entrée peut devoir d
 
 ## Mutation tenant compte des comparaisons pour les valeurs magiques
 
-Une raison fréquente pour laquelle les fuzzers plafonnent n’est pas la syntaxe, mais les **comparaisons strictes** : octets magiques, vérifications de longueur, chaînes d’énumération, sommes de contrôle ou valeurs de dispatch du parseur, protégés par `memcmp`, des tables `switch` ou des comparaisons en cascade. Les mutations purement aléatoires gaspillent des cycles à essayer de deviner ces valeurs octet par octet.
+Une raison fréquente pour laquelle les fuzzers plafonnent n’est pas la syntaxe, mais les **comparaisons strictes** : octets magiques, vérifications de longueur, chaînes d’énumération, sommes de contrôle ou valeurs de dispatch du parseur, protégés par `memcmp`, des tables switch ou des comparaisons en cascade. Les mutations purement aléatoires gaspillent des cycles à essayer de deviner ces valeurs octet par octet.
 
 Pour ces cibles, utilisez le **traçage des comparaisons** (par exemple, les workflows de type AFL++ `CMPLOG` / Redqueen) afin que le fuzzer puisse observer les opérandes des comparaisons échouées et orienter les mutations vers des valeurs qui les satisfont.<sup>[[3]](#references)</sup>
 
