@@ -512,12 +512,14 @@ jobs:
         with:
           path: ${{ runner.temp }}/translation-drafts
           key: translation-drafts-v1-${{ matrix.branch }}-${{ env.SOURCE_REF }}-${{ github.run_id }}-${{ github.run_attempt }}
-          # Prefer this run. Chapter retries can also recover from a failed run of the same revision.
-          # Every draft is revalidated against its exact English chapter blob.
+          # Prefer this run, then recover drafts across source revisions.
+          # Every draft is keyed by its English chapter blob and revalidated before reuse.
           restore-keys: |
             translation-drafts-v1-${{ matrix.branch }}-${{ env.SOURCE_REF }}-${{ github.run_id }}-
             ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-{1}-{2}-', matrix.branch, env.SOURCE_REF, github.run_id) || '' }}
             ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-{1}-', matrix.branch, env.SOURCE_REF) || '' }}
+            ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-', matrix.branch) || '' }}
+            ${{ inputs.retry_only && format('translation-drafts-v1-{0}-', matrix.branch) || '' }}
             ${{ !inputs.retry_only && format('translation-drafts-v1-{0}-{1}-', matrix.branch, env.SOURCE_REF) || '' }}
             ${{ !inputs.retry_only && format('translation-drafts-v1-{0}-', matrix.branch) || '' }}
 
