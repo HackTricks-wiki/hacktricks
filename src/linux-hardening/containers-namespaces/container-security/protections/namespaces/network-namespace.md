@@ -76,10 +76,10 @@ Nei kernel moderni, la rete dell'host insieme a `CAP_NET_ADMIN` può inoltre esp
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ Questo è importante perché un attaccante potrebbe essere in grado di eseguire 
 Negli ambienti cluster o cloud, il networking dell’host giustifica anche un rapido recon locale dei metadata e dei servizi adiacenti al control plane:
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 In Kubernetes, ricorda che compromettere **qualsiasi** container in un Pod con più container dà anche accesso ai listener localhost aperti dai container sibling e dai sidecar, perché l'intero Pod condivide un unico network namespace. Questo è particolarmente rilevante per i container di service mesh, observability e helper, le cui interfacce di amministrazione o debug sono intenzionalmente interne al Pod anziché disponibili a livello di cluster:

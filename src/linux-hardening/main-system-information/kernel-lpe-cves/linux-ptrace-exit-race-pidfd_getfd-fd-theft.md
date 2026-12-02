@@ -33,8 +33,8 @@ Una volta duplicato nel processo dell'attaccante, il duplicato fa riferimento al
 3. Eseguire una race contro il processo mentre è **in fase di terminazione**, **abbandona le credenziali** o entra altrimenti in uno stato in cui l'accesso ptrace dovrebbe essere diventato non disponibile.<sup>[[2]](#references)</sup>
 4. Usare `pidfd_open()` + `pidfd_getfd()` per duplicare l'FD del target durante la stretta finestra di autorizzazione.<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
 5. Riutilizzare l'FD rubato dal contesto non privilegiato.<sup>[[2]](#references)</sup>
-- `read()` dei secret da un file descriptor privilegiato
-- inviare richieste attraverso un canale IPC autenticato rubato per ottenere **azioni lato root**
+   - `read()` dei secret da un file descriptor privilegiato
+   - inviare richieste attraverso un canale IPC autenticato rubato per ottenere **azioni lato root**
 
 Forma minima della primitiva.<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
 ```c

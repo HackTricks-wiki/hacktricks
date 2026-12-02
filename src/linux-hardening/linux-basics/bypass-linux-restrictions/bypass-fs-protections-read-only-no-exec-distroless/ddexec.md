@@ -30,7 +30,7 @@ base64
 
 ## La tecnica
 
-Se sei in grado di modificare arbitrariamente la memoria di un processo, puoi prenderne il controllo. Questo può essere usato per dirottare un processo già esistente e sostituirlo con un altro programma. Possiamo riuscirci usando la syscall `ptrace()` (che richiede la possibilità di eseguire syscall o che `gdb` sia disponibile sul sistema) oppure, cosa più interessante, scrivendo in `/proc/$pid/mem`.<sup>[[1]](#references)</sup>
+Se sei in grado di modificare arbitrariamente la memoria di un processo, puoi prenderne il controllo. Questo può essere usato per dirottare un processo già esistente e sostituirlo con un altro programma. Possiamo riuscirci usando la syscall `ptrace()` (che richiede la possibilità di eseguire syscall o che gdb sia disponibile sul sistema) oppure, cosa più interessante, scrivendo in `/proc/$pid/mem`.<sup>[[1]](#references)</sup>
 
 Il file `/proc/$pid/mem` è una mappatura uno a uno dell'intero spazio degli indirizzi di un processo (_ad es._ da `0x0000000000000000` a `0x7ffffffffffff000` in x86-64). Questo significa che leggere o scrivere in questo file all'offset `x` equivale a leggere o modificare i contenuti all'indirizzo virtuale `x`.
 

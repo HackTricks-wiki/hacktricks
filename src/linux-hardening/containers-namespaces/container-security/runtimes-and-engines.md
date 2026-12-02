@@ -94,7 +94,7 @@ Per questo, uno dei primi passaggi nella valutazione dei container dovrebbe cons
 
 Non tutte le evasioni dai container derivano da errori di configurazione degli operatori. A volte è vulnerabile il runtime stesso. Questo è importante perché un workload può essere eseguito con una configurazione apparentemente prudente e risultare comunque esposto a causa di un difetto del runtime di basso livello.
 
-L’esempio classico è **CVE-2019-5736** in `runc`, che consentiva a un container malevolo di sovrascrivere il binario `runc` dell’host e poi attendere che una successiva invocazione di `docker exec` o di un’operazione analoga attivasse codice controllato dall’attaccante. Il percorso di exploit è molto diverso da un semplice errore di bind mount o di capability, perché sfrutta il modo in cui il runtime rientra nello spazio dei processi del container durante la gestione di `exec`.<sup>[[1]](#references)</sup>
+L’esempio classico è **CVE-2019-5736** in `runc`, che consentiva a un container malevolo di sovrascrivere il binario `runc` dell’host e poi attendere che una successiva invocazione di `docker exec` o di un’operazione analoga attivasse codice controllato dall’attaccante. Il percorso di exploit è molto diverso da un semplice errore di bind mount o di capability, perché sfrutta il modo in cui il runtime rientra nello spazio dei processi del container durante la gestione di exec.<sup>[[1]](#references)</sup>
 
 Un workflow minimo di riproduzione dal punto di vista di un red team è:
 

@@ -41,7 +41,7 @@ Trova i tentativi falliti di caricamento delle librerie con il filtro delle sysc
 strace -f -e trace=openat,access /path/to/suid-binary 2>&1 | grep -Ei 'ENOENT|\\.so'
 ```
 
-Se il binario cerca libexample.so in un percorso scrivibile, una libreria proof minimale può usare un constructor. Mantieni innocuo il proof-of-impact durante la convalida:<sup>[[6]](#references)</sup>
+Se il binario cerca `libexample.so` in un percorso scrivibile, una libreria proof minimale può usare un constructor. Mantieni innocuo il proof-of-impact durante la convalida:<sup>[[6]](#references)</sup>
 
 ```c
 #include <stdlib.h>

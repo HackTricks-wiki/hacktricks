@@ -20,7 +20,7 @@ Apple documenta il filesystem di macOS come una gerarchia di domini di sistema, 
 - **/usr**: File di configurazione e binari di sistema
 - **/var**: File di log
 - **/Volumes**: Qui appaiono i volumi montati.
-- **/.vol**: Eseguendo `stat a.txt` si ottiene qualcosa del genere: `16777223 7545753 -rw-r--r-- 1 username wheel ...`; il primo numero è l’ID del volume in cui si trova il file, il secondo è il numero dell’inode. È possibile accedere al contenuto del file tramite `/.vol/` usando queste informazioni ed eseguendo `cat /.vol/16777223/7545753`
+- **/.vol**: Eseguendo `stat a.txt` si ottiene qualcosa del genere: `16777223 7545753 -rw-r--r-- 1 username wheel ...`; il primo numero è l’ID del volume in cui si trova il file, il secondo è il numero dell’inode. È possibile accedere al contenuto del file tramite /.vol/ usando queste informazioni ed eseguendo `cat /.vol/16777223/7545753`
 
 ### Cartelle delle applicazioni
 

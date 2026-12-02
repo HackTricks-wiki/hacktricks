@@ -81,7 +81,7 @@ codesign -f -s - --deep --timestamp=none /tmp/Victim.app
 open /tmp/Victim.app
 ```
 Note:
-- Il `Hardened runtime` con `com.apple.security.cs.disable-library-validation` assente blocca i dylib di terze parti; controlla prima gli entitlements.
+- Il Hardened runtime con `com.apple.security.cs.disable-library-validation` assente blocca i dylib di terze parti; controlla prima gli entitlements.
 - I servizi XPC in `Contents/XPCServices/` caricano spesso framework adiacenti: applica patch ai loro binary nello stesso modo per ottenere persistence o percorsi di privilege escalation.
 
 ## Cheat sheet per l'ispezione rapida
