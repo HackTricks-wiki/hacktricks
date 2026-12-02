@@ -35,7 +35,7 @@ Istorijski process objekat izlagao je putanju do `require`:
 process.mainModule.require
 ```
 
-Pošto je listener dispatcher pozvao handler prosleđujući mu process objekat, redefinisanje metode call moglo je da omogući pristup tom objektu i izvršavanje native komande:
+Pošto je listener dispatcher pozvao handler prosleđujući mu process objekat, redefinisanje metode `call` moglo je da omogući pristup tom objektu i izvršavanje native komande:
 
 ```html
 <script>

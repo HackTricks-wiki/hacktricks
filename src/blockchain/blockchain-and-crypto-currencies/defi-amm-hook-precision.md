@@ -82,7 +82,7 @@ function test_precision_rounding_abuse() public {
 }
 ```
 
-Kalibracija `exactInput`
+Kalibracija exactInput
 - Izračunaj cilj pomoću core TickMath: sqrtP_next = sqrtP_current × 1.0001^(Δtick) u vrednostima realnih brojeva; rezultat Q64.96 zaokružuje TickMath.<sup>[[13]](#references)</sup>
 - Aproksimiraj ulaz token0 (zero-for-one) pomoću formule koja uzima Q64.96 u obzir: Δx ≈ L × |ΔsqrtP| × 2^96 / (sqrtP_next × sqrtP_current). Uskladi smer zaokruživanja sa core rutinom.<sup>[[12]](#references)</sup>
 - Podesi Δin za ±1 wei oko granice da pronađeš granu u kojoj hook zaokružuje u tvoju korist.

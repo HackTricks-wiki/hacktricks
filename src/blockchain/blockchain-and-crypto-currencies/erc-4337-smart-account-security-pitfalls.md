@@ -8,8 +8,8 @@ ERC-4337 apstrakcija naloga pretvara novčanike u programabilne sisteme. Osnovni
 Svaka eksterno pozivaiva funkcija `execute` (ili funkcija koja premešta sredstva) koja nije ograničena na `EntryPoint` (ili provereni executor module) može biti direktno pozvana radi pražnjenja naloga.<sup>[[2]](#references)</sup>
 ```solidity
 function execute(address target, uint256 value, bytes calldata data) external {
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 Bezbedan obrazac: ograničite na `EntryPoint` i koristite `msg.sender == address(this)` za tokove administracije/samoupravljanja (instalacija modula, promene validatora, nadogradnje).<sup>[[2]](#references)[[5]](#references)</sup>
@@ -17,9 +17,9 @@ Bezbedan obrazac: ograničite na `EntryPoint` i koristite `msg.sender == address
 address public immutable entryPoint;
 
 function execute(address target, uint256 value, bytes calldata data) external {
-require(msg.sender == entryPoint, "not entryPoint");
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    require(msg.sender == entryPoint, "not entryPoint");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 ## 2) Nepotpisana ili neproverena gas polja -> pražnjenje naknada
@@ -34,11 +34,11 @@ Ako validacija potpisa pokriva samo nameru (`callData`), ali ne i polja povezana
 Defensive pattern: koristite `userOpHash` koji obezbeđuje `EntryPoint` (a koji uključuje gas polja) i/ili strogo ograničite svako polje.<sup>[[2]](#references)[[5]](#references)</sup>
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(_isApprovedCall(userOpHash, op.signature), "bad sig");
-return 0;
+    require(_isApprovedCall(userOpHash, op.signature), "bad sig");
+    return 0;
 }
 ```
 ## 3) Prepisivanje stateful validacije (semantika bundle-a)
@@ -83,13 +83,13 @@ Prema tim pravilima opsega validacije, sledeći obrasci su opasni:<sup>[[6]](#re
 Loš primer:
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(block.timestamp < expiry, "expired");
-seen[userOpHash] = true; // stateful validation can be clobbered by another op
-require(oracle.isAllowed(op.sender), "oracle changed");
-return 0;
+    require(block.timestamp < expiry, "expired");
+    seen[userOpHash] = true; // stateful validation can be clobbered by another op
+    require(oracle.isAllowed(op.sender), "oracle changed");
+    return 0;
 }
 ```
 Tretirajte validaciju kao determinističku, ograničenu preflight funkciju. Ako su neophodni deljeno stanje ili eksterni upiti, pratite pravila za staked entitete i testirajte isti multi-pass bundler simulation path, a ne samo unit testove.<sup>[[6]](#references)</sup>
@@ -100,10 +100,10 @@ ERC-7702 daje EOA trajnu delegaciju na smart-account code; delegacija ne pokreć
 Mitigacija: zahtevajte da initialization calldata bude autorizovan od strane EOA i dozvolite initialization samo jednom. U ERC-4337 EIP-7702 toku takođe ograničite pozivaoca na `EntryPoint.senderCreator()`.<sup>[[5]](#references)[[7]](#references)</sup>
 ```solidity
 function initialize(address newOwner, bytes calldata initSig) external {
-require(owner == address(0), "already inited");
-// Verify the EOA's signature over the complete initialization calldata.
-require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
-owner = newOwner;
+    require(owner == address(0), "already inited");
+    // Verify the EOA's signature over the complete initialization calldata.
+    require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
+    owner = newOwner;
 }
 ```
 ## Brze provere pre spajanja
