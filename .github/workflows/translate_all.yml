@@ -580,8 +580,13 @@ jobs:
           fi
           "${backlog[@]}" plan "${scope[@]}" --output /tmp/pending-pages.txt "${plan_options[@]}"
 
+          batch_size="$BATCH_SIZE"
+          if [[ "$RETRY_ONLY" == true ]]; then
+            # A bad chapter must not prevent other requested chapters from publishing.
+            batch_size=1
+          fi
           if [ -s /tmp/pending-pages.txt ]; then
-            split -l "$BATCH_SIZE" -d -a 3 /tmp/pending-pages.txt /tmp/translation-batch-
+            split -l "$batch_size" -d -a 3 /tmp/pending-pages.txt /tmp/translation-batch-
           else
             # Keep shared book configuration and assets in sync without translating any pages.
             cp /tmp/pending-pages.txt /tmp/translation-batch-000
@@ -602,11 +607,31 @@ jobs:
               options+=(--keep-removed)
             fi
             git checkout --detach "$SOURCE_REF"
-            python /tmp/translator.py \
+            if python /tmp/translator.py \
               --language "$LANGUAGE" --branch "$BRANCH" --api-key "$OPENAI_API_KEY" \
               --source-ref "$SOURCE_REF" --initial-source-ref "$INITIAL_SOURCE_REF" \
-              --record-source --file-list "$batch" --threads 3 "${options[@]}"
+              --record-source --file-list "$batch" --threads 3 "${options[@]}"; then
+              if [[ "$RETRY_ONLY" == true ]]; then
+                cat "$batch" >> "$RUNNER_TEMP/successful-translation-pages.txt"
+              fi
+            elif [[ "$RETRY_ONLY" == true ]]; then
+              cat "$batch" >> "$RUNNER_TEMP/failed-translation-pages.txt"
+            else
+              exit 1
+            fi
           done
+          if [[ "$RETRY_ONLY" == true ]]; then
+            if [[ ! -s "$RUNNER_TEMP/successful-translation-pages.txt" ]]; then
+              echo "No requested chapter passed translation validation" >&2
+              exit 1
+            fi
+            export INPUT_FILES="$(paste -sd, "$RUNNER_TEMP/successful-translation-pages.txt")"
+            echo "INPUT_FILES=$INPUT_FILES" >> "$GITHUB_ENV"
+            if [[ -s "$RUNNER_TEMP/failed-translation-pages.txt" ]]; then
+              echo "::warning::Publishing validated chapters; rejected chapters are listed in the diagnostic artifact"
+              cat "$RUNNER_TEMP/failed-translation-pages.txt"
+            fi
+          fi
           "${backlog[@]}" verify "${scope[@]}" "${verify_options[@]}"
 
       - name: Build mdBook
@@ -954,6 +979,26 @@ jobs:
           path: ${{ runner.temp }}/translation-drafts
           key: ${{ steps.translation-drafts.outputs.cache-primary-key }}
 
+      - name: Report rejected chapters after publishing validated chapters
+        if: ${{ inputs.retry_only && !inputs.publish_reviewed }}
+        shell: bash
+        run: |
+          if [[ ! -s "$RUNNER_TEMP/failed-translation-pages.txt" ]]; then
+            exit 0
+          fi
+          echo "Rejected chapters remain after publishing the validated chapters:" >&2
+          cat "$RUNNER_TEMP/failed-translation-pages.txt" >&2
+          exit 1
+
+      - name: Upload rejected chapter list
+        if: ${{ always() && inputs.retry_only && !inputs.publish_reviewed }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: rejected-chapters-${{ matrix.branch }}
+          path: ${{ runner.temp }}/failed-translation-pages.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Save validated drafts from a failed translation
         if: ${{ failure() && !cancelled() && steps.translation-drafts.outcome == 'success' }}
         continue-on-error: true
@@ -966,6 +1011,9 @@ jobs:
         if: ${{ failure() && !cancelled() && inputs.retry_only }}
         shell: bash
         run: |
+          if [[ -s "$RUNNER_TEMP/failed-translation-pages.txt" ]]; then
+            exit 0
+          fi
           PYTHONPATH=/tmp python - <<'PY'
           import os
           import shutil
