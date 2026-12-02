@@ -53,7 +53,7 @@ Operasyonel varyasyonlar arasında, staging başarısız olduğunda duyurulan ö
 Native plugin autoloading tabanlı, editöre özgü ilgili bir execution surface için bkz.:
 
 {{#ref}}
-windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md
+../windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md
 {{#endref}}
 
 ### Marketplace ve dağıtım güveninin kötüye kullanılması
