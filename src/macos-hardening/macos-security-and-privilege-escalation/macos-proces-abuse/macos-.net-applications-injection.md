@@ -13,10 +13,10 @@ using System.IO;
 
 internal class StartupHook
 {
-public static void Initialize()
-{
-File.WriteAllText("/tmp/dotnet-startup-hook-executed", "executed\n");
-}
+    public static void Initialize()
+    {
+        File.WriteAllText("/tmp/dotnet-startup-hook-executed", "executed\n");
+    }
 }
 ```
 
@@ -26,7 +26,7 @@ cp StartupHook.cs StartupHookPayload/Class1.cs
 dotnet build StartupHookPayload -c Release
 
 DOTNET_STARTUP_HOOKS="$PWD/StartupHookPayload/bin/Release/net8.0/StartupHookPayload.dll" \
-dotnet /path/to/TargetApplication.dll
+  dotnet /path/to/TargetApplication.dll
 ```
 Hook assembly lazima iendane na runtime na dependencies za application. Relative paths zenye directory separators hukataliwa; tumia absolute path au assembly name inayoweza kutatuliwa kutoka default load context. Startup hooks zimezimwa kwa default katika trimmed applications, na custom native hosts wanaweza kutoa runtime properties moja kwa moja badala ya kurithi environment.<sup>[[2]](#references)</sup>
 
@@ -43,20 +43,20 @@ Kwa kutembelea **`$TMPDIR`** ya mtumiaji, mtu anaweza kupata debugging FIFOs zin
 [**DbgTransportSession::TransportWorker**](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/shared/dbgtransportsession.cpp#L1259) inawajibika kusimamia mawasiliano kutoka kwa debugger. Ili kuanzisha debugging session mpya, debugger lazima itume ujumbe kupitia `out` pipe unaoanza na struct ya `MessageHeader`, iliyoelezwa katika source code ya .NET:
 ```c
 struct MessageHeader {
-MessageType   m_eType;        // Message type
-DWORD         m_cbDataBlock;  // Size of following data block (can be zero)
-DWORD         m_dwId;         // Message ID from sender
-DWORD         m_dwReplyId;    // Reply-to Message ID
-DWORD         m_dwLastSeenId; // Last seen Message ID by sender
-DWORD         m_dwReserved;   // Reserved for future (initialize to zero)
-union {
-struct {
-DWORD         m_dwMajorVersion;   // Requested/accepted protocol version
-DWORD         m_dwMinorVersion;
-} VersionInfo;
-...
-} TypeSpecificData;
-BYTE          m_sMustBeZero[8];
+    MessageType   m_eType;        // Message type
+    DWORD         m_cbDataBlock;  // Size of following data block (can be zero)
+    DWORD         m_dwId;         // Message ID from sender
+    DWORD         m_dwReplyId;    // Reply-to Message ID
+    DWORD         m_dwLastSeenId; // Last seen Message ID by sender
+    DWORD         m_dwReserved;   // Reserved for future (initialize to zero)
+        union {
+            struct {
+                DWORD         m_dwMajorVersion;   // Requested/accepted protocol version
+                DWORD         m_dwMinorVersion;
+            } VersionInfo;
+          ...
+        } TypeSpecificData;
+    BYTE          m_sMustBeZero[8];
 }
 ```
 Ili kuomba session mpya, struct hii hujazwa kama ifuatavyo, kwa kuweka aina ya ujumbe kuwa `MT_SessionRequest` na toleo la protocol kuwa toleo la sasa:
