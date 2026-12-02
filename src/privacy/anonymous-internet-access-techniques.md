@@ -1,693 +1,693 @@
-# Katalogi ya Mbinu za Ufikiaji wa Intaneti Bila Kutambulika
+# <span class="translation-source-anchor" id="katalogi-ya-mbinu-za-ufikiaji-wa-intaneti-bila-kutambulika"></span><span class="translation-source-anchor" id="anonymous-internet-access-technique-catalog"></span>Katalogi ya Mbinu za Ufikiaji wa Intaneti Bila Kujulikana
 
 {{#include ../banners/hacktricks-training.md}}
 
-Hii ni orodha kuu ya njia za ufikiaji. Inahusu **familia** za itifaki na uendeshaji, si kila jina la vendor. Hakuna njia ya Intaneti inayohakikisha kutotambulika: ushahidi wa akaunti, browser, endpoint, muda, malipo, cloud-control-plane na eneo halisi unaweza kushinda njia inayoonekana kuwa kamilifu.
+Hii ndiyo orodha rasmi ya njia za ufikiaji. Inajumuisha **familia** za itifaki na utendakazi, wala si kila jina la muuzaji. Hakuna njia ya Intaneti inayohakikisha kutokujulikana: ushahidi wa akaunti, kivinjari, kifaa cha mwisho, muda, malipo, safu ya udhibiti wa wingu na ushahidi wa kimwili unaweza kufichua njia hata ikiwa inaonekana kamilifu.
 
-Kila ingizo hutumia sehemu zilezile. “Procedure” inamaanisha deployment halali au emulation katika lab inayomilikiwa. Pale mbinu halisi inategemea ku-compromise router, kuiba access au kutumia intermediary asiye tayari, reproduction hutumia mifumo inayomilikiwa na zoezi.
+Kila ingizo linatumia sehemu zilezile. “Utaratibu” unamaanisha uwekaji unaokubalika kisheria au uigaji katika maabara unayomiliki. Pale ambapo mbinu halisi inategemea kuhujumu kipanga njia, kuiba ufikiaji au kutumia vibaya mpatanishi asiyekubali, uigaji hutumia mifumo inayomilikiwa na zoezi hilo.
 
-## Coverage matrix
+## <span class="translation-source-anchor" id="coverage-matrix"></span>Jedwali la ufunikaji
 
-| Family | Destination sees | Strongest property | Speed | Treatment |
+| Familia | Anakopelekewa huona | Sifa yenye nguvu zaidi | Kasi | Matibabu |
 |---|---|---|---|---|
-| Shared NAT/CGNAT | anwani ya public inayoshirikiwa | utata kati ya subscribers | high | deployable |
-| VPN, VPS, SOCKS/HTTP/SSH proxy | anwani ya relay | kutenganisha source-address haraka | high | deployable |
-| Multi-hop/split relay, MASQUE | proxy ya mwisho | kugawanya maarifa au tunnel kamili ya IP | high/moderate | deployable with trusted relays |
-| Tor, bridge, onion service | exit au utambulisho wa onion | njia ya wahusika wengi na browser ya kawaida | moderate | deployable |
-| I2P, GNUnet, mixnet | peer/gateway ya overlay | upinzani wa overlay au timing | low/variable | application-specific |
-| OHTTP/ODoH, Private Relay | gateway/egress | kugawanya source na request | high | supported applications only |
-| Public Wi-Fi, travel router | anwani ya venue/tunnel | kubadilisha location/access-path | high | permission required |
-| Cellular/eSIM, satellite | anwani ya carrier/provider | uplink huru ya kimwili | high/variable | subscription/provider observes |
-| Remote browser/jump host | workspace ya mbali | kutenganisha endpoint na egress | high | deployable |
-| Residential/mobile proxy | anwani ya consumer/carrier | kuonekana kama consumer network | high | consent/provenance critical |
-| ORB/compromised relay | anwani ya victim mwingine | kuficha origin na kutumia reputation iliyokopwa | high | owned-lab reproduction only |
-| CDN/fronting/redirector | anwani ya CDN/front | kulinda back-end infrastructure | high | provider/owner approval required |
-| Fast flux/DGA/dead drop | node/service inayozunguka | upinzani dhidi ya kugunduliwa kwa infrastructure | variable | owned-lab reproduction only |
-| Drop/nearest-neighbor | anwani iliyo karibu na target | kuvuka mpaka wa kijiografia/network | high | owned-site lab only |
-| Store-and-forward/offline | gateway au receiver wa kimwili | kupunguza uhusiano wa interactive timing | low | application-specific |
-| Pluggable/refraction transport | Tor entry au diversion proxy inayoshirikiana | reachability inayostahimili censorship | variable | supported client or research lab |
-| IPFS gateway/PIR/remote fetcher | gateway au application service | kugawanya publisher/query/request | variable | bounded application only |
-| Anycast/QUIC/MPTCP | broker thabiti au subflows nyingi | rendezvous na kuendelea kwa session | high | availability, not anonymity |
-| CI/CD automation runner | anwani ya hosted runner | egress inayoweza kutupwa na inayowajibika | high | owned workflow only |
-| Non-IP local first hop | gateway ya organization | kuondoa Internet stack kwenye sensor | low | owner-approved deployment |
+| NAT/CGNAT ya pamoja | anwani ya umma ya pamoja | utata kati ya wateja | ya juu | inaweza kutekelezwa |
+| VPN, VPS, proksi ya SOCKS/HTTP/SSH | anwani ya relay | utenganishaji wa haraka wa anwani ya chanzo | ya juu | inaweza kutekelezwa |
+| Relay za njia nyingi/zilizogawanywa, MASQUE | proksi ya mwisho | mgawanyo wa maarifa au handaki la IP kamili | ya juu/wastani | inaweza kutekelezwa kwa kutumia relay zinazoaminika |
+| Tor, bridge, huduma ya onion | utambulisho wa exit au onion | njia ya wahusika wengi na kivinjari cha pamoja | wastani | inaweza kutekelezwa |
+| I2P, GNUnet, mixnet | peer/gateway ya overlay | overlay au ukinzani dhidi ya uchanganuzi wa muda | ya chini/inayobadilika | mahususi kwa programu |
+| OHTTP/ODoH, Private Relay | gateway/egress | mgawanyo wa chanzo/ombi | ya juu | programu zinazoiunga mkono pekee |
+| Wi-Fi ya umma, kipanga njia cha usafiri | anwani ya eneo/handaki | mabadiliko ya eneo/njia ya ufikiaji | ya juu | ruhusa inahitajika |
+| Simu ya mkononi/eSIM, setilaiti | anwani ya mtoa huduma/mtoa huduma wa mtandao | uplink huru ya kimwili | ya juu/inayobadilika | mtoa huduma/usajili huonekana |
+| Kivinjari cha mbali/hosti ya kurukia | nafasi ya kazi ya mbali | utenganishaji wa kifaa cha mwisho na egress | ya juu | inaweza kutekelezwa |
+| Proksi ya makazi/simu ya mkononi | anwani ya mtandao wa watumiaji/mtoa huduma | mwonekano wa mtandao wa watumiaji | ya juu | idhini/chanzo cha proksi ni muhimu sana |
+| ORB/relay iliyohujumiwa | anwani ya mwathiriwa mwingine | kuficha chanzo na kutumia sifa ya mwingine | ya juu | uigaji katika maabara unayomiliki pekee |
+| CDN/fronting/redirector | anwani ya CDN/front | hulinda miundombinu ya back-end | ya juu | idhini ya mtoa huduma/mmiliki inahitajika |
+| Fast flux/DGA/dead drop | nodi/huduma inayobadilika | ukinzani dhidi ya ugunduzi wa miundombinu | inayobadilika | uigaji katika maabara unayomiliki pekee |
+| Drop/nearest-neighbor | anwani ya karibu na lengwa la eneo | huvuka mpaka wa kijiografia/mtandao | ya juu | maabara ya tovuti inayomilikiwa pekee |
+| Store-and-forward/nje ya mtandao | gateway au mpokeaji wa kimwili | hupunguza uhusishaji wa muda wa mawasiliano ya moja kwa moja | ya chini | mahususi kwa programu |
+| Usafirishaji unaoweza kuchomekwa/refraction | ingizo la Tor au proksi ya diversion inayoshirikiana | ufikiaji unaostahimili udhibiti wa mawasiliano | inayobadilika | mteja anayeiunga mkono au maabara ya utafiti |
+| Gateway ya IPFS/PIR/mtoa data wa mbali | gateway au huduma ya programu | mgawanyo wa mchapishaji/ulizo/ombi | inayobadilika | programu yenye mipaka pekee |
+| Anycast/QUIC/MPTCP | broker thabiti au subflow nyingi | rendezvous na mwendelezo wa kipindi | ya juu | upatikanaji, si kutokujulikana |
+| Kifanyakazi cha CI/CD cha uendeshaji kiotomatiki | anwani ya runner mwenyeji | egress inayoweza kutupwa na inayowajibika | ya juu | workflow inayomilikiwa pekee |
+| Hop ya kwanza ya ndani isiyo ya IP | gateway ya shirika | huondoa stack ya Intaneti kwenye kihisi | ya chini | uwekaji ulioidhinishwa na mmiliki |
 
-## Direct shared NAT and carrier-grade NAT
+## <span class="translation-source-anchor" id="direct-shared-nat-and-carrier-grade-nat"></span>NAT ya moja kwa moja ya pamoja na NAT ya kiwango cha mtoa huduma
 
-**Mechanics:** watumiaji kadhaa hushiriki public address moja; access provider huchora anwani na ports za upande wa subscriber kwenda kwenye public tuple.
+**Utaratibu:** watumiaji kadhaa hushiriki anwani moja ya umma; mtoa huduma wa ufikiaji hupanga anwani na port za upande wa mteja na tuple ya umma.
 
-**Pros:** haraka; client maalum haihitajiki; IP ya upande wa destination pekee inaweza kutambua household, venue au carrier pool tu.
+**Faida:** haraka; hakuna mteja maalumu; IP ya upande wa lengwa pekee inaweza kutambua tu kaya, eneo au kundi la mtoa huduma.
 
-**Cons:** provider anaweza kuhifadhi mapping za subscriber/port/time; accounts na fingerprints hubaki; watumiaji wengine wanaweza kuharibu reputation ya address.
+**Hasara:** mtoa huduma anaweza kuhifadhi ulinganifu wa mteja/port/muda; akaunti na alama tambulishi hubaki; watumiaji wengine wanaweza kuharibu sifa ya anwani.
 
-**Procedure:** (1) thibitisha kama access iliyoidhinishwa hutumia NAT/CGNAT; (2) rekodi public IP na source port kamili kwenye endpoint inayomilikiwa; (3) tenga application identities; (4) usichukulie shared addressing kama privacy control; (5) tumia njia imara zaidi ikiwa ISP haipaswi kujua destinations.
+**Utaratibu:** (1) thibitisha kama ufikiaji ulioidhinishwa unatumia NAT/CGNAT; (2) rekodi IP halisi ya umma na port ya chanzo kwenye kifaa cha mwisho unachomiliki; (3) tenga utambulisho wa programu; (4) usichukulie anwani ya pamoja kama udhibiti wa faragha; (5) tumia njia imara zaidi ikiwa ISP haipaswi kujua maeneo unayotembelea.
 
-**Detection:** destinations zinapaswa kuhifadhi source port na muda sahihi, si IP pekee. Providers huunganisha NAT allocation logs; investigators huunganisha ushahidi wa account/device/browser.
+**Ugunduzi:** maeneo lengwa yahifadhi port ya chanzo na muda sahihi, wala si IP pekee. Watoa huduma hulinganisha kumbukumbu za ugawaji wa NAT; wachunguzi huunganisha ushahidi wa akaunti/kifaa/kivinjari.
 
-## Commercial VPN
+## <span class="translation-source-anchor" id="commercial-vpn"></span>VPN ya kibiashara
 
-**Mechanics:** connection iliyosimbwa ya full-tunnel huishia kwenye VPN; destinations huona egress yake. VPN kwa kawaida inaweza kuhusisha source, timing na destinations.
+**Utaratibu:** muunganisho uliosimbwa wa handaki kamili huishia kwenye VPN; maeneo lengwa huona egress yake. Kwa kawaida VPN inaweza kuhusisha chanzo, muda na maeneo lengwa.
 
-**Pros:** haraka; rahisi; hulinda dhidi ya local passive observation; exits thabiti au zinazoshirikiwa; inafaa kwa controlled red-team egress.
+**Faida:** ya haraka; rahisi; hulinda dhidi ya ufuatiliaji fiche wa ndani; exit thabiti au za pamoja; nzuri kwa egress inayodhibitiwa ya timu nyekundu.
 
-**Cons:** trust iliyokolezwa; billing/login telemetry; hitilafu za kill-switch/DNS/IPv6; shared exits mara nyingi huzuiwa kwa sababu ya reputation.
+**Hasara:** uaminifu uliojikita sehemu moja; telemetry ya malipo/kuingia; hitilafu za kill-switch/DNS/IPv6; exit za pamoja mara nyingi huzuiwa kwa sababu ya sifa.
 
-**Procedure:** (1) tambua provider, owner, jurisdiction, retention na assessment policy; (2) sakinisha official client iliyosainiwa; (3) wezesha full tunnel, always-on na fail-closed behavior; (4) elekeza DNS na IPv6 kwa makusudi; (5) thibitisha IPv4/IPv6/DNS inayoonekana kwenye endpoint inayomilikiwa; (6) simamisha/unganisha tena tunnel na thibitisha hakuna fallback ya wazi.<sup>[[1]](#references)</sup>
+**Utaratibu:** (1) tambua mtoa huduma, mmiliki, mamlaka ya kisheria, muda wa kuhifadhi data na sera ya tathmini; (2) sakinisha mteja rasmi uliotiwa saini; (3) washa handaki kamili, hali ya kuwashwa kila wakati na tabia ya kusitisha ikiwa salama; (4) elekeza DNS na IPv6 kwa makusudi; (5) thibitisha IPv4/IPv6/DNS zinazoonekana kwenye kifaa cha mwisho unachomiliki; (6) simamisha/unganisha tena handaki na uthibitishe kuwa hakuna njia mbadala iliyo wazi.<sup>[[1]](#references)</sup>
 
-**Detection:** local networks huona encrypted flow ndefu kwenda VPN infrastructure; providers wana authentication/connection records; destinations hutumia ASN/reputation pamoja na account, TLS/browser na behavior correlation.
+**Ugunduzi:** mitandao ya ndani huona mtiririko mrefu uliosimbwa kwenda kwenye miundombinu ya VPN; watoa huduma wana kumbukumbu za uthibitishaji/miunganisho; maeneo lengwa hutumia ASN/sifa pamoja na ulinganifu wa akaunti, TLS/kivinjari na tabia.
 
-## Self-hosted VPN or rented VPS egress
+## <span class="translation-source-anchor" id="self-hosted-vpn-or-rented-vps-egress"></span>VPN inayojipangia mwenyewe au egress ya VPS iliyokodishwa
 
-**Mechanics:** operator anadhibiti WireGuard/OpenVPN gateway au hupitisha traffic kupitia server iliyokodiwa.
+**Utaratibu:** mwendeshaji hudhibiti gateway ya WireGuard/OpenVPN au husafirisha trafiki kupitia seva iliyokodishwa.
 
-**Pros:** speed ya kutabirika; address isiyobadilika inayoweza kuwekwa kwenye allowlist; logging/firewall maalum; incident control nzuri.
+**Faida:** kasi ya juu inayotabirika; anwani isiyobadilika inayoweza kuwekwa kwenye orodha ya kuruhusiwa; kumbukumbu/firewall maalumu; udhibiti mzuri wa matukio.
 
-**Cons:** anonymity set ndogo; cloud tenant, payment, source login, API na image history humhusisha operator; server mpya yenye sifa maalum ni rahisi ku-cluster.
+**Hasara:** kundi dogo la kutokujulikana; mpangaji wa wingu, malipo, kuingia kwa chanzo, API na historia ya image humhusisha mwendeshaji; seva mpya yenye sifa bainifu ni rahisi kuunganisha na nyingine.
 
-**Procedure:** (1) tengeneza organization project maalum kwa engagement; (2) provision image inayoungwa mkono na fixed address; (3) zuia management kwa MFA/key-based administration; (4) sanidi full-tunnel egress na DNS; (5) ruhusu destinations zilizo na scope pekee inapowezekana; (6) test leak/failure behavior; (7) hifadhi controller audit records; (8) futa credentials na resources wakati wa teardown.
+**Utaratibu:** (1) tengeneza mradi wa shirika maalumu kwa kazi husika; (2) weka image inayoungwa mkono na anwani isiyobadilika; (3) zuia usimamizi kwa uthibitishaji wa MFA/ufunguo; (4) sanidi egress ya handaki kamili na DNS; (5) ruhusu maeneo lengwa yaliyoainishwa pekee pale inapowezekana; (6) jaribu uvujaji/tabia ya hitilafu; (7) hifadhi kumbukumbu za ukaguzi za kidhibiti; (8) futa vitambulisho na rasilimali wakati wa kufunga kazi.
 
-**Detection:** unganisha hosting ASN, address iliyoonekana mara ya kwanza, certificate/service fingerprint na scanning behavior; cloud owners hutumia control-plane, console, billing na flow logs.
+**Ugunduzi:** linganisha ASN ya mwenyeji, anwani iliyoonekana kwa mara ya kwanza, alama ya kidole ya cheti/huduma na tabia ya kuchanganua; wamiliki wa wingu hutumia kumbukumbu za control-plane, console, malipo na mtiririko.
 
-## HTTP CONNECT, SOCKS and SSH forwarding
+## <span class="translation-source-anchor" id="http-connect-socks-and-ssh-forwarding"></span>HTTP CONNECT, SOCKS na usambazaji wa SSH
 
-**Mechanics:** application huomba proxy ifungue TCP stream; SOCKS inaweza pia kuwasilisha name resolution na UDP kulingana na version; SSH hupitisha streams ndani ya encrypted session moja.
+**Utaratibu:** programu huomba proksi ifungue mtiririko wa TCP; SOCKS inaweza pia kuwasilisha utatuzi wa majina na UDP kutegemea toleo; SSH husambaza mitiririko ndani ya kipindi kimoja kilichosimbwa.
 
-**Pros:** nyepesi; kwa kila application; haraka; inafaa kwa chaining na kufikia networks zilizogawanywa.
+**Faida:** nyepesi; kwa kila programu; ya haraka; muhimu kwa kuunganisha proksi na kufikia mitandao iliyogawanywa.
 
-**Cons:** applications zinaweza kuipita; DNS inaweza ku-leak; proxy huona endpoints zilizo karibu; browser state hubaki; open proxies zinaweza kuwa traps au systems zilizo-compromise.
+**Hasara:** programu zinaweza kuipita; DNS inaweza kuvuja; proksi huona maeneo ya karibu; hali ya kivinjari hubaki; proksi zilizo wazi zinaweza kuwa mitego au mifumo iliyohujumiwa.
 
-**Procedure:** (1) deploy proxy kwenye host inayomilikiwa; (2) hitaji authentication na zuia source/destination; (3) sanidi disposable application profile moja; (4) hakikisha remote DNS resolution pale inapohitajika; (5) thibitisha kwa owned DNS/HTTP endpoint; (6) zuia direct egress ya workload; (7) kagua na rotate proxy credentials.
+**Utaratibu:** (1) weka proksi kwenye hosti unayomiliki; (2) hitaji uthibitishaji na uzuie chanzo/lengwa; (3) sanidi wasifu mmoja wa programu unaoweza kutupwa; (4) hakikisha utatuzi wa DNS wa mbali pale unapohitajika; (5) thibitisha kwa kutumia kifaa cha mwisho cha DNS/HTTP unachomiliki; (6) zuia egress ya moja kwa moja kwa mzigo wa kazi; (7) kagua na badilisha vitambulisho vya proksi.
 
-**Detection:** tambua processes zinazoweza kuunda tunnels, CONNECT/SOCKS negotiation, SSH sessions ndefu na destinations zisizoendana na application; proxy logs hujenga upya streams.
+**Ugunduzi:** tambua michakato inayoweza kuunda handaki, mazungumzo ya CONNECT/SOCKS, vipindi virefu vya SSH na maeneo lengwa yasiyolingana na programu; kumbukumbu za proksi huunda upya mitiririko.
 
-## URL-rewriting web proxy and browser proxy extension
+## <span class="translation-source-anchor" id="url-rewriting-web-proxy-and-browser-proxy-extension"></span>Proksi ya wavuti inayobadilisha URL na kiendelezi cha proksi cha kivinjari
 
-**Mechanics:** website hufetch destination na kubadilisha links/forms zipitie origin yake, au extension huelekeza browser requests kwenye proxy. Destination huona service, huku service ikiona plaintext baada ya TLS termination na inaweza kuingiza au kuhifadhi content.
+**Utaratibu:** tovuti huchukua maudhui ya eneo lengwa na kubadilisha viungo/fomu zipitie origin yake, au kiendelezi huelekeza maombi ya kivinjari kwenye proksi. Eneo lengwa huona huduma, huku huduma ikiweza kuona maandishi wazi baada ya kusitisha TLS na kuingiza au kuhifadhi maudhui.
 
-**Pros:** system-wide client haihitajiki; haraka kwa browsing rahisi; hufanya kazi VPN installation inaposhindikana.
+**Faida:** hakuna mteja wa mfumo mzima; haraka kwa kuvinjari rahisi; hufanya kazi mahali ambapo haiwezekani kusakinisha VPN.
 
-**Cons:** proxy inaweza kusoma credentials/content, kubadilisha downloads na fingerprint users; scripts/WebSockets/downloads zinaweza kuipita; browser extension ina privileges pana; anonymity set ndogo na blocking ya mara kwa mara.
+**Hasara:** proksi inaweza kusoma vitambulisho/maudhui, kubadilisha vipakuliwa na kutengeneza alama tambulishi za watumiaji; hati/WebSocket/vipakuliwa vinaweza kukwepa; kiendelezi cha kivinjari kina ruhusa pana; kundi dogo la kutokujulikana na vizuizi vya mara kwa mara.
 
-**Procedure:** (1) tumia tu proxy inayoendeshwa na organization kwa authorized testing; (2) itenge kwenye disposable browser isiyo na personal accounts; (3) kataza password entry na sensitive downloads; (4) thibitisha kila subresource kwenye owned page inapitia proxy; (5) test WebSocket, download na form behavior; (6) ondoa extension/profile baada ya matumizi.
+**Utaratibu:** (1) tumia proksi inayoendeshwa na shirika pekee kwa majaribio yaliyoidhinishwa; (2) itenge kwenye kivinjari kinachoweza kutupwa kisicho na akaunti binafsi; (3) kataza kuingiza nywila na kupakua faili nyeti; (4) thibitisha kila rasilimali ndogo kwenye ukurasa unaomiliki inapitia proksi; (5) jaribu tabia ya WebSocket, upakuaji na fomu; (6) ondoa kiendelezi/wasifu baada ya matumizi.
 
-**Detection:** destination hu-log proxy; enterprise proxy/DNS na extension inventory hutambua service; content-security/reporting au owned canary subresources hufichua direct bypass; proxy logs huunganisha user session na targets.
+**Ugunduzi:** lengwa huhifadhi kumbukumbu ya proksi; orodha ya proksi/DNS za biashara na viendelezi hutambua huduma; usalama/utoaji taarifa wa maudhui au rasilimali ndogo za canary unazomiliki hufichua njia za moja kwa moja zinazokwepa; kumbukumbu za proksi huunganisha kipindi cha mtumiaji na malengo.
 
-## Multi-hop proxy or provider multi-hop VPN
+## <span class="translation-source-anchor" id="multi-hop-proxy-or-provider-multi-hop-vpn"></span>Proksi za njia nyingi au VPN ya mtoa huduma yenye njia nyingi
 
-**Mechanics:** entry huona source, huku traversal relays moja au zaidi zikitenganisha source na exit inayoona destination.
+**Utaratibu:** ingizo huona chanzo, huku relay moja au zaidi za kati zikikitenganisha na exit inayoona lengwa.
 
-**Pros:** relay ya kawaida haihitaji kuona ncha zote; failure/seizure ya node moja hufichua machache; geography inayoweza kubadilishwa.
+**Faida:** hakuna relay ya kawaida inayohitaji kujua ncha zote mbili; kushindwa/kukamatwa kwa nodi moja hufichua machache; jiografia inayoweza kubadilika.
 
-**Cons:** shared administration/logs huvunja separation; latency; timing correlation; failure na DNS routes zaidi; account/payment ileile inaweza kuunganisha kila hop.
+**Hasara:** usimamizi/kumbukumbu za pamoja huvunja mgawanyo; muda wa kusubiri; ulinganifu wa muda; njia nyingi zaidi za hitilafu na DNS; akaunti/malipo yaleyale yanaweza kuunganisha kila hop.
 
-**Procedure:** (1) fafanua observer anayeondolewa na kila hop; (2) tumia relays zinazomilikiwa/kuidhinishwa na administrators huru pale separation inapohitajika; (3) enforce entry-only access kutoka workload; (4) hakikisha kila relay inaweza kufikia hop inayofuata pekee; (5) thibitisha logs katika kila layer; (6) simamisha kila hop na thibitisha fail-closed behavior. Reproduce kwa [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain).
+**Utaratibu:** (1) fafanua ni mwangalizi gani anayeondolewa na kila hop; (2) tumia relay zinazomilikiwa/kuidhinishwa na zinazosimamiwa kwa kujitegemea pale utenganishaji ni muhimu; (3) tekeleza ufikiaji wa ingizo pekee kutoka kwa mzigo wa kazi; (4) hakikisha kila relay inaweza kufikia hop inayofuata pekee; (5) thibitisha kumbukumbu katika kila safu; (6) simamisha kila hop na uthibitishe tabia ya kusitisha ikiwa salama. Iga kwa kutumia [Maabara 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain).
 
-**Detection:** unganisha adjacent NetFlow timing/volume, repeated proxy handshakes na common controller infrastructure; usikisie geography ya operator kutoka exit.
+**Ugunduzi:** linganisha muda/kiasi cha NetFlow iliyo karibu, miamala ya mara kwa mara ya proksi na miundombinu ya kawaida ya vidhibiti; usihitimishe jiografia ya mwendeshaji kutokana na exit.
 
-## Split-knowledge application relay and OHTTP
+## <span class="translation-source-anchor" id="split-knowledge-application-relay-and-ohttp"></span>Relay ya programu yenye maarifa yaliyogawanywa na OHTTP
 
-**Mechanics:** client husimba stateless HTTP message kwenda gateway na kuituma kupitia relay. Relay huona client IP lakini si request; gateway huona request lakini kwa kawaida huona relay IP pekee.
+**Utaratibu:** mteja husimba ujumbe wa HTTP usio na hali kwa gateway na kuutuma kupitia relay. Relay huona IP ya mteja lakini si ombi; gateway huona ombi lakini kwa kawaida huona IP ya relay pekee.
 
-**Pros:** privacy partition imara na inayoweza kukaguliwa kwa requests zinazoungwa mkono; overhead ndogo kuliko general anonymity networks.
+**Faida:** mgawanyo imara wa faragha unaoweza kukaguliwa kwa maombi yanayoungwa mkono; gharama ndogo kuliko mitandao ya jumla ya kutokujulikana.
 
-**Cons:** si browsing ya kiholela; cookies/authentication zinaweza kuunganisha tena; relay/gateway collusion na traffic analysis hubaki; application lazima iiunge mkono.
+**Hasara:** si kuvinjari kwa madhumuni yote; vidakuzi/uthibitishaji vinaweza kuunganisha tena; ushirikiano wa relay/gateway na uchanganuzi wa trafiki bado vipo; programu lazima itekeleze.
 
-**Procedure:** (1) chagua application inayounga mkono RFC 9458 waziwazi; (2) thibitisha gateway keys kupitia official configuration path; (3) epuka stable per-user fields; (4) tuma supported stateless request pekee; (5) linganisha relay, gateway na target logs; (6) test key rotation/failure bila direct fallback.<sup>[[2]](#references)</sup>
+**Utaratibu:** (1) chagua programu inayounga mkono RFC 9458 waziwazi; (2) thibitisha funguo za gateway kupitia njia rasmi ya usanidi; (3) epuka sehemu thabiti za kila mtumiaji; (4) tuma ombi lisilo na hali linaloungwa mkono pekee; (5) linganisha kumbukumbu za relay, gateway na lengwa; (6) jaribu ubadilishaji wa funguo/hitilafu bila njia mbadala ya moja kwa moja.<sup>[[2]](#references)</sup>
 
-**Detection:** enterprise endpoints hufichua initiating process na OHTTP relay; gateways hugundua traffic iliyoharibika/iliyoreplayed; timing na stable payload/account fields zinaweza kuunganisha requests.
+**Ugunduzi:** vifaa vya mwisho vya biashara hufichua mchakato ulioanzisha na relay ya OHTTP; gateway hutambua trafiki isiyo sahihi/iliyochezwa tena; muda na sehemu thabiti za mzigo/akaunti zinaweza kuunganisha maombi.
 
-## MASQUE CONNECT-UDP/CONNECT-IP and HTTP privacy proxies
+## <span class="translation-source-anchor" id="masque-connect-udpconnect-ip-and-http-privacy-proxies"></span>MASQUE CONNECT-UDP/CONNECT-IP na proksi za faragha za HTTP
 
-**Mechanics:** HTTP Extended CONNECT kupitia TLS/QUIC hubeba UDP au IP packets kupitia proxy. Inaweza kutekeleza tunnel ya kisasa kama VPN na kuchanganya transport na HTTP/3, lakini proxy hubaki observer.<sup>[[3]](#references)</sup>
+**Utaratibu:** HTTP Extended CONNECT kupitia TLS/QUIC hubeba pakiti za UDP au IP kupitia proksi. Inaweza kutekeleza handaki la kisasa linalofanana na VPN na kuchanganya usafirishaji na HTTP/3, lakini proksi hubaki mwangalizi.<sup>[[3]](#references)</sup>
 
-**Pros:** multiplexing/roaming yenye ufanisi; inasaidia UDP au full IP; hu-deploy kupitia modern HTTP infrastructure.
+**Faida:** ufanisi wa kuchanganya miunganisho na kuhama; huunga mkono UDP au IP kamili; huwekwa kupitia miundombinu ya kisasa ya HTTP.
 
-**Cons:** si anonymity network; proxy/account huona source na destinations; QUIC/HTTP fingerprints na well-known paths huonekana kwa endpoints/providers.
+**Hasara:** si mtandao wa kutokujulikana; proksi/akaunti huona chanzo na maeneo lengwa; alama za kidole za QUIC/HTTP na njia zinazojulikana huonekana kwa vifaa vya mwisho/watoa huduma.
 
-**Procedure:** (1) tumia client/service inayodocument RFC 9298/9484 support; (2) authenticate proxy certificate/configuration; (3) fafanua allowed target routes; (4) enable encrypted DNS ndani ya path; (5) verify UDP, TCP, IPv6 na failover dhidi ya owned endpoints; (6) inspect proxy request na flow logs.
+**Utaratibu:** (1) tumia mteja/huduma inayoeleza uungwaji mkono wa RFC 9298/9484; (2) thibitisha cheti/usimamizi wa proksi; (3) fafanua njia za lengwa zinazoruhusiwa; (4) washa DNS iliyosimbwa ndani ya njia; (5) thibitisha UDP, TCP, IPv6 na ubadilishaji wa njia za hitilafu dhidi ya vifaa vya mwisho unavyomiliki; (6) kagua kumbukumbu za maombi na mitiririko za proksi.
 
-**Detection:** endpoints huona client process na virtual interface; networks zinaweza kuainisha sustained QUIC/TLS kwenda proxy; proxy logs hufichua CONNECT target/path na assigned routes.
+**Ugunduzi:** vifaa vya mwisho huona mchakato wa mteja na kiolesura pepe; mitandao inaweza kuainisha TLS/QUIC endelevu kwenda kwenye proksi; kumbukumbu za proksi hufichua lengwa/njia za CONNECT na njia zilizokabidhiwa.
 
 ## Tor Browser
 
-**Mechanics:** Tor huchagua guard, middle na exit relays; layered encryption hupunguza kile kila relay inaweza kuona. Tor Browser huongeza browser iliyosanifiwa ili kupinga fingerprinting.
+**Utaratibu:** Tor huchagua relay ya guard, middle na exit; usimbaji wa tabaka hupunguza taarifa anayoiona kila relay. Tor Browser huongeza kivinjari sanifu kilichokusudiwa kupinga utengenezaji wa alama tambulishi.
 
-**Pros:** public anonymity set kubwa; relay moja ya kawaida haijui ncha zote; destination unlinkability bila kuendesha servers.
+**Faida:** kundi kubwa la umma la kutokujulikana; hakuna relay moja ya kawaida inayojua ncha zote mbili; kutoweza kuunganisha lengwa na chanzo bila kuendesha seva.
 
-**Cons:** polepole; inalenga TCP; exit reputation/blocks; logins na disclosures humtambua user; low-latency timing correlation hubaki.
+**Hasara:** polepole zaidi; hulenga TCP; sifa/vizuizi vya exit; kuingia katika akaunti na kufichua taarifa humtambua mtumiaji; ulinganifu wa muda wa kasi ndogo bado upo.
 
-**Procedure:** (1) download na verify Tor Browser kutoka project; (2) acha defaults na epuka extensions; (3) chagua security level inayofaa; (4) tengeneza identity/session tofauti; (5) epuka identifying accounts na external active documents; (6) tumia HTTPS au authenticated onion services; (7) thibitisha exit kupitia owned endpoint pekee.<sup>[[4]](#references)</sup>
+**Utaratibu:** (1) pakua na uthibitishe Tor Browser kutoka kwa mradi; (2) hifadhi mipangilio ya msingi na epuka viendelezi; (3) chagua kiwango cha usalama kinachofaa; (4) tengeneza utambulisho/kipindi tofauti; (5) epuka akaunti zinazotambulisha na hati za nje zinazotumika; (6) tumia HTTPS au huduma za onion zilizothibitishwa; (7) thibitisha exit kwa kifaa cha mwisho unachomiliki pekee.<sup>[[4]](#references)</sup>
 
-**Detection:** local networks zinaweza kutambua known guard traffic isipokuwa bridge/transport itumike; destinations huona exits na Tor Browser behavior; end-to-end observers huunganisha timing/volume.
+**Ugunduzi:** mitandao ya ndani inaweza kutambua trafiki ya guard inayojulikana isipokuwa bridge/usafirishaji utumike; maeneo lengwa huona exit na tabia ya Tor Browser; waangalizi wa ncha hadi ncha huunganisha muda/kiasi.
 
-## Tor bridges and pluggable transports
+## <span class="translation-source-anchor" id="tor-bridges-and-pluggable-transports"></span>Tor bridges na usafirishaji unaoweza kuchomekwa
 
-**Mechanics:** bridge isiyo ya public huchukua nafasi ya public guard; obfs4, Snowflake au WebTunnel hubadilisha first-hop transport ili kupinga blocking/probing rahisi.
+**Utaratibu:** bridge isiyo ya umma huchukua nafasi ya guard ya umma; obfs4, Snowflake au WebTunnel hubadilisha usafirishaji wa hop ya kwanza ili kupinga vizuizi/uchunguzi rahisi.
 
-**Pros:** huzunguka censorship na kuficha destinations za public relays zilizo wazi; huhifadhi Tor circuit baada ya entry.
+**Faida:** hukwepa udhibiti wa mawasiliano na kuficha maeneo ya relay ya umma yaliyo wazi; huhifadhi mzunguko wa Tor baada ya kuingia.
 
-**Cons:** transport patterns/bridge discovery bado vinawezekana; performance hubadilika; hailindi dhidi ya accounts au global timing.
+**Hasara:** mifumo ya usafirishaji/ugunduzi wa bridge bado inawezekana; utendaji hubadilika; haiongezi ulinzi dhidi ya akaunti au ulinganifu wa kimataifa wa muda.
 
-**Procedure:** (1) jaribu direct Tor kwanza; (2) katika Tor Browser Connection settings chagua supported transport iliyojengwa ndani au omba official bridge; (3) usitumie binaries/lists zisizoaminika; (4) connect na fanya benign test; (5) test reconnect na clock; (6) weka browser settings nyingine zote kuwa standard.<sup>[[5]](#references)</sup>
+**Utaratibu:** (1) jaribu Tor ya moja kwa moja kwanza; (2) kwenye mipangilio ya Muunganisho ya Tor Browser chagua usafirishaji uliojengewa ndani unaoungwa mkono au omba bridge rasmi; (3) usitumie binary/orodha za kubahatisha; (4) unganisha na uendeshe jaribio lisilo hatari; (5) jaribu kuunganisha tena na saa; (6) hifadhi mipangilio mingine yote ya kivinjari kuwa ya kawaida.<sup>[[5]](#references)</sup>
 
-**Detection:** censors hutumia destination discovery, protocol/flow classification na active probing; defenders wanapaswa kutenganisha matumizi ya circumvention na compromise na kutegemea endpoint process/context.
+**Ugunduzi:** vidhibiti vya mawasiliano hutumia ugunduzi wa maeneo lengwa, uainishaji wa itifaki/mtiririko na uchunguzi wa moja kwa moja; watetezi wanapaswa kutofautisha matumizi ya kukwepa vizuizi na udukuzi, na kutegemea mchakato/muktadha wa kifaa cha mwisho.
 
-## VPN before Tor and Tor before VPN
+## <span class="translation-source-anchor" id="vpn-before-tor-and-tor-before-vpn"></span>VPN kabla ya Tor na Tor kabla ya VPN
 
-**Mechanics:** VPN-before-Tor huficha matumizi ya Tor moja kwa moja kutoka access ISP lakini huonyesha source kwa VPN. Tor-before-VPN huipa VPN traffic ya baada ya Tor na mara nyingi stable customer/tunnel identity.
+**Utaratibu:** VPN-kabla-ya-Tor huficha matumizi ya moja kwa moja ya Tor kutoka kwa ISP ya ufikiaji lakini huonyesha chanzo kwa VPN. Tor-kabla-ya-VPN huipa VPN trafiki ya baada ya Tor na mara nyingi utambulisho thabiti wa mteja/handaki.
 
-**Pros:** huondoa observer maalum inapoundwa vizuri; inaweza kufikia networks zinazozuia layer moja.
+**Faida:** huondoa mwangalizi mahususi inapoundwa kwa usahihi; inaweza kufikia mitandao inayozuia safu moja.
 
-**Cons:** complexity, fingerprint isiyo ya kawaida, leaks, anonymity set iliyopunguzwa na false confidence; Tor Project huchukulia combinations hizi kuwa advanced.<sup>[[6]](#references)</sup>
+**Hasara:** utata, alama ya kidole isiyo ya kawaida, uvujaji, kundi dogo la kutokujulikana na kujiamini kwa uongo; Tor Project huzichukulia mchanganyiko huu kuwa wa kiwango cha juu.<sup>[[6]](#references)</sup>
 
-**Procedure:** (1) andika observer anayeondolewa na observer mpya anayeletwa; (2) tumia disposable environment; (3) anzisha outer path iliyokusudiwa pekee; (4) enforce firewall routes; (5) verify DNS/IPv4/IPv6 na kila failure order; (6) linganisha visibility ya providers wote; (7) acha stack ikiwa haina faida inayopimika.
+**Utaratibu:** (1) andika mwangalizi anayeondolewa na mwangalizi mpya anayeletwa; (2) tumia mazingira yanayoweza kutupwa; (3) anzisha njia ya nje iliyokusudiwa pekee; (4) tekeleza njia za firewall; (5) thibitisha DNS/IPv4/IPv6 na mpangilio wa kila hitilafu; (6) linganisha taarifa zinazoonekana kwa watoa huduma wote wawili; (7) acha kutumia mnyororo huo ikiwa hauna faida inayoweza kupimika.
 
-**Detection:** local/VPN/Tor observers huona layers zilizo karibu tofauti; timing hubaki end-to-end; nested tunnel fingerprints zisizo za kawaida na provider accounts zinaweza kuunganisha sessions.
+**Ugunduzi:** waangalizi wa ndani/VPN/Tor huona tabaka tofauti zilizo karibu; muda hubaki wa ncha hadi ncha; alama za kidole za handaki zilizofuatana zisizo za kawaida na akaunti za watoa huduma zinaweza kuunganisha vipindi.
 
-## Onion service
+## <span class="translation-source-anchor" id="onion-service"></span>Huduma ya onion
 
-**Mechanics:** client na service huunda Tor circuits kwenda rendezvous, zikificha service IP na kuepuka exit.
+**Utaratibu:** mteja na huduma hujenga mizunguko ya Tor hadi kwenye rendezvous, na kuficha IP ya huduma na kuepuka exit.
 
-**Pros:** ulinzi wa source na service location; end-to-end onion authentication; hakuna public inbound port; client authorization ya hiari.
+**Faida:** ulinzi wa chanzo na eneo la huduma; uthibitishaji wa onion wa ncha hadi ncha; hakuna port ya umma inayoingia; uidhinishaji wa hiari wa mteja.
 
-**Cons:** origin inaweza kuvuja kupitia updates/analytics/errors; onion key ni muhimu; application identity/timing na host compromise hubaki.
+**Hasara:** masasisho/uchanganuzi/makosa yanaweza kufichua chanzo; ufunguo wa onion ni muhimu sana; utambulisho/muda wa programu na kuingiliwa kwa hosti bado ni hatari.
 
-**Procedure:** (1) tenga application na uifunge kwenye loopback/socket pekee; (2) install supported Tor; (3) configure v3 onion service kwa official instructions; (4) linda/back up key yake ikiwa stable identity inahitajika; (5) ongeza client authorization kwa matumizi yaliyofungwa; (6) ondoa third-party fetches; (7) thibitisha externally kuwa origin haifikiwi.<sup>[[7]](#references)</sup>
+**Utaratibu:** (1) tenga programu na uifunge kwenye loopback/socket pekee; (2) sakinisha Tor inayoungwa mkono; (3) sanidi huduma ya onion ya v3 kwa kutumia maelekezo rasmi; (4) linda/hifadhi nakala ya ufunguo wake ikiwa utambulisho thabiti unahitajika; (5) ongeza uidhinishaji wa mteja kwa matumizi yaliyofungwa; (6) ondoa upakuaji wa wahusika wengine; (7) thibitisha kutoka nje kwamba chanzo hakiwezi kufikiwa.<sup>[[7]](#references)</sup>
 
-**Detection:** host/network defenders hupata Tor process/configuration na outbound circuits; application errors, DNS, certificates au third-party resources zinaweza kufichua origin.
+**Ugunduzi:** watetezi wa hosti/mtandao hupata mchakato/usanidi wa Tor na mizunguko ya kutoka; hitilafu za programu, DNS, vyeti au rasilimali za wahusika wengine zinaweza kufichua chanzo.
 
-## I2P internal services
+## <span class="translation-source-anchor" id="i2p-internal-services"></span>Huduma za ndani za I2P
 
-**Mechanics:** I2P hutumia inbound/outbound tunnels tofauti zisizo za mwelekeo mmoja kwa destinations ndani ya overlay; outproxies za public Internet huongeza trust point.
+**Utaratibu:** I2P hutumia handaki tofauti za kuingia/kutoka za mwelekeo mmoja kwa maeneo lengwa yaliyo ndani ya overlay; outproxy za Intaneti ya umma huongeza sehemu ya uaminifu.
 
-**Pros:** publishing ya ndani iliyogatuliwa; hakuna official exit dependency; inbound/outbound paths tofauti.
+**Faida:** uchapishaji wa ndani uliogatuliwa; hakuna utegemezi wa exit rasmi; njia tofauti za kuingia/kutoka.
 
-**Cons:** si replacement ya general web; ecosystem ndogo; peer behavior ya muda mrefu; outproxy inaweza kuona public browsing.
+**Hasara:** si mbadala wa jumla wa wavuti; mfumo ikolojia mdogo; tabia ya peer ya muda mrefu; outproxy inaweza kuona kuvinjari kwa umma.
 
-**Procedure:** (1) install kutoka official source; (2) tumia dedicated context; (3) ruhusu integration/bandwidth stabilization; (4) fikia owned I2P-native service; (5) epuka outproxies isipokuwa zinahitajika wazi; (6) thibitisha shutdown haitoi direct fallback; (7) inspect local peer na service logs.<sup>[[8]](#references)</sup>
+**Utaratibu:** (1) sakinisha kutoka kwenye chanzo rasmi; (2) tumia muktadha maalumu; (3) ruhusu muunganisho/utulivu wa kipimo data; (4) fikia huduma ya asili ya I2P unayomiliki; (5) epuka outproxy isipokuwa inahitajika waziwazi; (6) thibitisha kuwa kuzima hakusababishi njia mbadala ya moja kwa moja; (7) kagua kumbukumbu za peer na huduma za ndani.<sup>[[8]](#references)</sup>
 
-**Detection:** local networks huona peer traffic ya muda mrefu na bootstrap behavior; endpoints hufichua router/application processes; outproxies hu-log exits.
+**Ugunduzi:** mitandao ya ndani huona trafiki ya peer ya muda mrefu na tabia ya kuanzisha muunganisho; vifaa vya mwisho hufichua michakato ya kipanga njia/programu; outproxy huhifadhi kumbukumbu za egress.
 
-## Mixnets
+## <span class="translation-source-anchor" id="mixnets"></span>Mixnet
 
-**Mechanics:** fixed-size packets, batching, delay, reordering na cover traffic hupunguza timing correlation; gateways huunganisha applications.
+**Utaratibu:** pakiti za ukubwa usiobadilika, kupanga mafungu, ucheleweshaji, kupanga upya na trafiki ya kufunika hupunguza ulinganifu wa muda; gateway huunganisha programu.
 
-**Pros:** upinzani bora dhidi ya timing analysis kuliko low-latency proxies; inafaa kwa asynchronous messages/transactions.
+**Faida:** ukinzani bora dhidi ya uchanganuzi wa muda kuliko proksi za kasi ndogo; muhimu kwa ujumbe/muamala usio wa papo hapo.
 
-**Cons:** latency, bandwidth overhead, deployment ndogo na application limits; gateway/account metadata inaweza kudumu.
+**Hasara:** ucheleweshaji, gharama ya ziada ya kipimo data, uwekaji mdogo na mipaka ya programu; metadata ya gateway/akaunti inaweza kubaki.
 
-**Procedure:** (1) chagua client iliyotunzwa na supported application; (2) soma threat model halisi; (3) install kwenye compartment tofauti; (4) tuma benign data kwenye owned endpoint; (5) pima latency/reliability na reply path; (6) test gateway failure; (7) usiwahi kuzima delays/cover traffic kwa ajili ya speed.<sup>[[9]](#references)</sup>
+**Utaratibu:** (1) chagua mteja anayodumishwa na programu inayotumika; (2) soma modeli halisi ya vitisho; (3) sakinisha katika sehemu tofauti; (4) tuma data isiyo na madhara kwenye endpoint unayomiliki; (5) pima muda wa kusubiri/utegemewaji na njia ya majibu; (6) jaribu hitilafu ya lango; (7) usiwahi kuzima ucheleweshaji/traffic ya kuficha kwa ajili ya kasi tu.<sup>[[9]](#references)</sup>
 
-**Detection:** endpoints hutambua client; access networks zinaweza kuainisha gateways/packet cadence; gateways na exits huona roles zilizo karibu, huku correlation pana ikihitaji statistical windows ndefu.
+**Ugunduzi:** endpoint hutambua mteja; mitandao ya ufikiaji inaweza kuainisha mageti/nakati za pakiti; mageti na nodi za kutoka huona majukumu yaliyo karibu, ilhali ulinganishaji mpana zaidi unahitaji vipindi virefu vya takwimu.
 
-## GNUnet anonymous file sharing
+## <span class="translation-source-anchor" id="gnunet-anonymous-file-sharing"></span>GNUnet kushiriki faili bila kujulikana
 
-**Mechanics:** GNUnet inaweza kupitisha publish/search/download requests kupitia peers na kuongeza cover traffic kulingana na anonymity level. Documentation yake inaonya kuwa default level 1 haihitaji cover traffic na powerful traffic analysis inaweza kutambua origin.<sup>[[10]](#references)</sup>
+**Mbinu:** GNUnet inaweza kuelekeza maombi ya kuchapisha/kutafuta/kupakua kupitia wenzao na kuongeza traffic ya kuficha kulingana na kiwango cha kutokujulikana. Nyaraka zake zenyewe zinaonya kwamba kiwango chaguomsingi cha 1 hakihitaji traffic ya kuficha na kwamba uchanganuzi wenye nguvu wa traffic unaweza kutambua chanzo.<sup>[[10]](#references)</sup>
 
-**Pros:** sharing iliyogatuliwa na ya application-native bila kutambulika; cover-traffic requirement inayoweza kurekebishwa.
+**Faida:** kushiriki bila kujulikana kwa njia iliyogatuliwa na iliyojengewa ndani ya programu; hitaji la traffic ya kuficha linaloweza kurekebishwa.
 
-**Cons:** si anonymous web access ya kawaida; gharama ya performance/storage; limitations za peers na traffic analysis; GNUnet VPN documentation inasema IP overlay yake haitoi anonymity nzuri.
+**Hasara:** si ufikiaji wa kawaida wa wavuti bila kujulikana; gharama ya utendaji/uhifadhi; vikwazo vya wenzao na uchanganuzi wa traffic; nyaraka za GNUnet VPN zinasema kwamba mfuniko wake wa IP hautoi kiwango kizuri cha kutokujulikana.
 
-**Procedure:** (1) install maintained official build; (2) isolate test peer; (3) punguza bandwidth/storage; (4) publish harmless unique test file kwa anonymity level iliyochaguliwa; (5) retrieve kutoka owned peer nyingine; (6) rekodi cover-traffic na latency; (7) usidai IP VPN component inatoa anonymity sawa.
+**Utaratibu:** (1) sakinisha build rasmi inayodumishwa; (2) tenga peer ya majaribio; (3) weka kikomo cha kipimo data/uhifadhi; (4) chapisha faili ya kipekee ya majaribio isiyo na madhara kwa kutumia kiwango ulichochagua cha kutokujulikana; (5) ipakue kutoka peer nyingine unayomiliki; (6) rekodi traffic ya kuficha na muda wa kusubiri; (7) epuka kudai kwamba kipengele cha IP VPN kinatoa kiwango sawa cha kutokujulikana.
 
-**Detection:** peer bootstrap, overlay traffic, local datastore/process na file identifiers; broad observer anaweza kuchambua traffic volume ikilinganishwa na cover traffic.
+**Ugunduzi:** bootstrap ya peer, traffic ya overlay, hifadhi ya data/mchakato na vitambulishi vya faili vya ndani; mwangalizi mpana anaweza kuchanganua ujazo wa traffic ikilinganishwa na traffic ya kuficha.
 
-## Encrypted DNS, ODoH and ECH
+## <span class="translation-source-anchor" id="encrypted-dns-odoh-and-ech"></span>DNS iliyosimbwa kwa njia fiche, ODoH na ECH
 
-**Mechanics:** DoH/DoT/DoQ husimba kwenda resolver; ODoH hugawanya client address na query kati ya proxy na resolver; ECH husimba inner TLS ClientHello/server name.
+**Mbinu:** DoH/DoT/DoQ husimba kwa njia fiche mawasiliano kwenda kwa resolver; ODoH hutenganisha anwani ya mteja na swali kati ya proksi na resolver; ECH husimba kwa njia fiche ClientHello/jina la seva la TLS la ndani.
 
-**Pros:** huondoa plaintext DNS/SNI kutoka kwa baadhi ya local observers; ODoH hugawanya maarifa ya source/query.
+**Faida:** huondoa DNS/SNI iliyo wazi kwa baadhi ya waangalizi wa ndani; ODoH hugawa maarifa ya chanzo/swali.
 
-**Cons:** si IP-anonymity path; resolver/proxy/server huhifadhi roles; destination IP/timing/volume na endpoint hubaki; fallback inaweza ku-leak.
+**Hasara:** si njia ya kutokujulikana kwa IP; resolver/proksi/seva bado zina majukumu; anwani ya lengwa/muda/ujazo na endpoint bado hubaki wazi; njia mbadala inaweza kufichua taarifa.
 
-**Procedure:** (1) chagua kama OS, application au tunnel itamiliki DNS; (2) enable strict encrypted mode au supported ODoH; (3) test unique owned domain; (4) capture locally kuthibitisha hakuna clear query; (5) fail resolver na verify intended behavior; (6) kwa ECH, thibitisha server diagnostics zinaonyesha inner ClientHello acceptance.<sup>[[11]](#references)</sup>
+**Utaratibu:** (1) chagua ikiwa OS, programu au tunnel itasimamia DNS; (2) wezesha hali fiche kali au ODoH inayotumika; (3) jaribu domain ya kipekee unayomiliki; (4) rekodi traffic ya ndani ili kuthibitisha kwamba hakuna swali lililo wazi; (5) hitilafisha resolver na uthibitishe tabia inayokusudiwa; (6) kwa ECH, thibitisha kwamba uchunguzi wa seva unaonyesha kukubaliwa kwa ClientHello ya ndani.<sup>[[11]](#references)</sup>
 
-**Detection:** endpoint/resolver logs hufichua queries; networks hutambua encrypted-resolver endpoints na destination flows; ECH state huonekana kwenye endpoints/CDN hata ikiwa imefichwa kwenye path.
+**Ugunduzi:** kumbukumbu za endpoint/resolver hufichua maswali; mitandao hutambua endpoint za resolver iliyosimbwa kwa njia fiche na mtiririko wa kwenda kwenye malengo; hali ya ECH huonekana kwenye endpoint/CDN hata inapofichwa njiani.
 
-## Split-provider privacy relay
+## <span class="translation-source-anchor" id="split-provider-privacy-relay"></span>Relay ya faragha ya watoa huduma tofauti
 
-**Mechanics:** bidhaa kama iCloud Private Relay hutumia ingress inayojua client na egress inayoendeshwa kwa kujitegemea inayojua destination, ikiwa na coarse region handling.
+**Mbinu:** bidhaa kama iCloud Private Relay hutumia ingizo linalojua mteja na towe linaloendeshwa kwa kujitegemea linalojua lengwa, pamoja na kushughulikia eneo kwa ukadiriaji mpana.
 
-**Pros:** split knowledge yenye friction ndogo; haraka; integrated DNS/web protection kwa traffic inayoungwa mkono.
+**Faida:** mgawanyo wa maarifa unaohitaji juhudi ndogo; kasi; ulinzi jumuishi wa DNS/wavuti kwa traffic inayotumika.
 
-**Cons:** product/application scope ni ndogo; account/platform provider bado humtambua customer; si system anonymity ya kiholela; collusion/legal na timing risks.
+**Hasara:** wigo wa bidhaa/programu ni mdogo; mtoa huduma wa akaunti/jukwaa bado humtambua mteja; si kutokujulikana kwa mfumo mzima kiholela; hatari za kula njama/kisheria na za muda.
 
-**Procedure:** (1) thibitisha applications na traffic types zinazoungwa mkono; (2) enable feature chini ya dedicated platform context inapofaa; (3) chagua region behavior; (4) test Safari/DNS na unsupported applications kando; (5) inspect destination address; (6) test network switching/failure.<sup>[[12]](#references)</sup>
+**Utaratibu:** (1) thibitisha programu na aina halisi za traffic zinazotumika; (2) wezesha kipengele chini ya muktadha maalum wa jukwaa inapofaa; (3) chagua tabia ya eneo; (4) jaribu Safari/DNS na programu zisizotumika kando; (5) kagua anwani ya lengwa; (6) jaribu kubadilisha mtandao/hitilafu.<sup>[[12]](#references)</sup>
 
-**Detection:** access huona ingress; destination huona egress; platform/relay logs na account records huenea kwenye layer zao; unsupported applications hufichua normal paths.
+**Ugunduzi:** mtandao wa ufikiaji huona ingizo; lengwa huona towe; kumbukumbu za jukwaa/relay na rekodi za akaunti huhusisha tabaka zao husika; programu zisizotumika hufichua njia za kawaida.
 
-## Remote browser, VDI, RDP or organization jump host
+## <span class="translation-source-anchor" id="remote-browser-vdi-rdp-or-organization-jump-host"></span>Kivinjari cha mbali, VDI, RDP au seva pangishi ya kurukia ya shirika
 
-**Mechanics:** browsing/tool execution hufanyika kwenye remote system; destination huona egress yake huku workspace provider akiona operator connection na control plane.
+**Mbinu:** shughuli za kuvinjari/kuendesha zana hufanyika kwenye mfumo wa mbali; lengwa huona towe lake ilhali mtoa huduma wa nafasi ya kazi huona muunganisho wa mwendeshaji na control plane.
 
-**Pros:** haraka; hutenga risky content; controlled egress thabiti; disposable state na organizational audit imara.
+**Faida:** kasi; hutenga maudhui hatari; towe thabiti linalodhibitiwa; hali inayoweza kutupwa na ukaguzi madhubuti wa shirika.
 
-**Cons:** provider/admin anaweza kuona session/account; screen/clipboard/file channels huvuja; remote browser fingerprint inaweza kuwa ya kipekee; si anonymous kwa workspace owner.
+**Hasara:** mtoa huduma/msimamizi anaweza kuona kipindi/akaunti; njia za skrini/clipboard/faili huvuja; alama za kipekee za kivinjari cha mbali zinaweza kutambulika; si kutokujulikana kwa mmiliki wa nafasi ya kazi.
 
-**Procedure:** (1) tengeneza workspace moja inayomilikiwa na organization kwa kila engagement; (2) hitaji MFA na zuia administration; (3) disable au constrain clipboard/upload/download; (4) route kupitia approved fixed egress; (5) usitumie personal IdP/sync; (6) export reviewed evidence pekee; (7) destroy workspace na credentials kwa ratiba.
+**Utaratibu:** (1) unda nafasi moja ya kazi inayomilikiwa na shirika kwa kila ushiriki; (2) hitaji MFA na uweke vizuizi kwa usimamizi; (3) zima au punguza matumizi ya clipboard/upakiaji/upakuaji; (4) elekeza kupitia towe lisilobadilika lililoidhinishwa; (5) usitumie IdP/sawazishaji ya kibinafsi; (6) hamisha tu ushahidi uliokaguliwa; (7) haribu nafasi ya kazi na vitambulisho kwa ratiba iliyowekwa.
 
-**Detection:** provider na IdP logs huunganisha user na session; destinations hu-cluster workspace egress/browser; enterprise defenders hutambua remote-control protocols na anomalous cloud sessions.
+**Ugunduzi:** kumbukumbu za mtoa huduma na IdP huunganisha mtumiaji na kipindi; malengo huweka pamoja trafiki ya towe/kiųvinjari ya nafasi ya kazi; watetezi wa biashara hutambua itifaki za udhibiti wa mbali na vipindi vya wingu visivyo vya kawaida.
 
-## Public or guest Wi-Fi
+## <span class="translation-source-anchor" id="public-or-guest-wi-fi"></span>Wi-Fi ya umma au ya wageni
 
-**Mechanics:** traffic hutoka kupitia venue NAT au tunnel iliyoanzishwa hapo.
+**Mbinu:** traffic hutoka kupitia NAT ya eneo au tunnel iliyoanzishwa hapo.
 
-**Pros:** speed kubwa na shared non-home address; infrastructure maalum haihitajiki.
+**Faida:** kasi ya juu na anwani inayoshirikiwa ambayo si ya nyumbani; hakuna miundombinu maalum.
 
-**Cons:** venue association/DHCP/portal, camera, purchase na location evidence; hostile peers/APs; terms; physical risk.
+**Hasara:** ushahidi wa uhusiano na eneo/ugawaji wa DHCP/portal, kamera, ununuzi na eneo; peers/AP hasimu; masharti; hatari za kimwili.
 
-**Procedure:** (1) pata access inayotolewa kwa guests na thibitisha SSID na staff; (2) tumia patched low-trust device; (3) disable sharing/auto-join na enable private MAC; (4) maliza portal bila reused identity; (5) anzisha fail-closed VPN/Tor path; (6) thibitisha tethered traffic; (7) forget network.
+**Utaratibu:** (1) pata ufikiaji unaotolewa kwa wageni na uthibitishe SSID kwa wafanyakazi; (2) tumia kifaa chenye viraka na kiwango kidogo cha uaminifu; (3) zima kushiriki/kujiunga kiotomatiki na washa MAC ya faragha; (4) kamilisha portal bila kutumia utambulisho uliotumika tena; (5) anzisha njia ya VPN/Tor inayozuia trafiki inaposhindwa; (6) thibitisha traffic iliyounganishwa kwa tethering; (7) sahau mtandao.
 
-**Detection:** venue huunganisha AP, MAC, DHCP, portal na time; destination huona venue/tunnel; investigators huunganisha physical na device evidence. Never bypass access control.
+**Ugunduzi:** eneo huunganisha AP, MAC, DHCP, portal na muda; lengwa huona eneo/tunnel; wachunguzi huunganisha ushahidi wa kimwili na wa kifaa. Usipite kamwe vizuizi vya udhibiti wa ufikiaji.
 
-## Travel router
+## <span class="translation-source-anchor" id="travel-router"></span>Ruta ya kusafiri
 
-**Mechanics:** router inayomilikiwa na operator hujiunga na venue Wi-Fi/Ethernet na kutoa internal network iliyotengwa yenye tunnel policy inayotekelezwa.
+**Mbinu:** ruta inayomilikiwa na mwendeshaji hujiunga na Wi-Fi/Ethernet ya eneo na kutoa mtandao wa ndani uliotengwa wenye sera ya tunnel inayotekelezwa.
 
-**Pros:** hutenga workstations; central kill switch/DNS; client network thabiti; hulinda privileged endpoints dhidi ya local broadcasts.
+**Faida:** hutenga vituo vya kazi; swichi ya kukata muunganisho/DNS ya kati; mtandao thabiti wa mteja; hulinda endpoint zenye mamlaka dhidi ya matangazo ya ndani.
 
-**Cons:** router huwa stable radio/DHCP fingerprint; huongeza attack surface; captive portals na tethering zinaweza kupita tunnel.
+**Hasara:** ruta huwa alama thabiti ya redio/DHCP; huongeza eneo la kushambuliwa; portal za kuingia na tethering vinaweza kukwepa tunnel.
 
-**Procedure:** (1) update supported firmware; (2) weka unique management credentials na disable WAN admin/WPS/UPnP; (3) configure private upstream MAC inapokubalika; (4) tengeneza separate internal SSID; (5) enforce full-tunnel DNS/IPv6 firewall policy; (6) test portal, reconnect na tunnel failure.
+**Utaratibu:** (1) sasisha firmware inayotumika; (2) weka vitambulisho vya kipekee vya usimamizi na uzime usimamizi wa WAN/WPS/UPnP; (3) sanidi MAC ya faragha ya mtandao wa juu pale inaporuhusiwa; (4) unda SSID tofauti ya ndani; (5) tekeleza sera ya firewall ya full-tunnel DNS/IPv6; (6) jaribu portal, kuunganisha upya na hitilafu ya tunnel.
 
-**Detection:** venue huona router association na traffic shape; local RF/DHCP fingerprinting huitambua; VPN provider huona venue source.
+**Ugunduzi:** eneo huona muunganisho wa ruta na muundo wa traffic; utambuzi wa alama za RF/DHCP za ndani huitambua; mtoa huduma wa VPN huona chanzo cha eneo.
 
-## Cellular, prepaid SIM and eSIM
+## <span class="translation-source-anchor" id="cellular-prepaid-sim-and-esim"></span>Simu za mkononi, SIM ya kulipia kabla na eSIM
 
-**Mechanics:** modem hutumia carrier radio access na kwa kawaida carrier NAT; VPN/Tor layer inaweza kubadilisha exit inayoonekana kwa destination.
+**Mbinu:** modemu hutumia ufikiaji wa redio ya mtoa huduma na kwa kawaida NAT ya mtoa huduma; tabaka la VPN/Tor linaweza kubadilisha nodi ya kutoka inayoonekana kwa lengwa.
 
-**Pros:** huru kutoka local wired/Wi-Fi network; mobile; speed kubwa; backhaul muhimu kwa authorized drops.
+**Faida:** huru na mtandao wa ndani wa waya/Wi-Fi; ya kubebeka; kasi ya juu; hufaa kama muunganisho wa nyuma kwa shughuli zilizoidhinishwa za uwekaji wa vifaa.
 
-**Cons:** carrier anajua subscriber/eSIM, IMSI, IMEI, cells, time na assigned ports; registration laws hutofautiana; co-location na personal phone huunganisha devices.
+**Hasara:** mtoa huduma anajua mteja/eSIM, IMSI, IMEI, minara ya simu, muda na milango iliyogawiwa; sheria za usajili hutofautiana; kuwa pamoja na simu ya kibinafsi huunganisha vifaa.
 
-**Procedure:** (1) pata service kihalali kwa details sahihi zinazohitajika; (2) tumia modem/device tofauti inayomilikiwa na organization; (3) irekodi kwa exercise controller; (4) disable unrelated radios/accounts; (5) establish approved tunnel; (6) test kama tethered clients wanaifuata kweli; (7) thibitisha assumptions za provider na retention kabla ya safari.<sup>[[13]](#references)</sup>
+**Utaratibu:** (1) pata huduma kihalali kwa kutoa maelezo sahihi yanayohitajika; (2) tumia modemu/kifaa tofauti kinachomilikiwa na shirika; (3) isajili kwa msimamizi wa zoezi; (4) zima redio/akaunti zisizohusiana; (5) anzisha tunnel iliyoidhinishwa; (6) jaribu ikiwa wateja waliounganishwa kwa tethering wanaifuata kweli; (7) thibitisha dhana kuhusu mtoa huduma na muda wa kuhifadhi data kabla ya safari.<sup>[[13]](#references)</sup>
 
-**Detection:** carrier records na RF location; enterprise USB/PCI/MDM inventory na rogue-hotspot surveys; destination/tunnel timing.
+**Ugunduzi:** rekodi za mtoa huduma na eneo la RF; orodha za USB/PCI/MDM za biashara na ukaguzi wa hotspot zisizoidhinishwa; muda wa lengwa/tunnel.
 
-## Satellite Internet and satellite downlink abuse
+## <span class="translation-source-anchor" id="satellite-internet-and-satellite-downlink-abuse"></span>Intaneti ya satelaiti na matumizi mabaya ya kiungo cha chini cha satelaiti
 
-**Mechanics:** service ya kawaida hutumia terminal/provider iliyosajiliwa. Zamani, one-way DVB-S abuse iliruhusu receiver ndani ya beam kuona unencrypted downlink traffic iliyolengwa kwa subscriber halali huku ikitumia njia nyingine kwa outbound requests.
+**Mbinu:** huduma ya kawaida hutumia terminal/mtoa huduma iliyosajiliwa. Matumizi mabaya ya zamani ya DVB-S ya njia moja yaliwezesha kipokezi ndani ya eneo la mawimbi kuona traffic ya kiungo cha chini isiyosimbwa kwa njia fiche iliyolengwa kwa mteja halali, huku kikitumia njia nyingine kwa maombi ya kutoka.
 
-**Pros:** footprint pana; last mile huru; historical one-way abuse ingeweza kuhusisha C2 na subscriber geography kimakosa.
+**Faida:** eneo pana la huduma; kiungo cha mwisho huru; matumizi mabaya ya kihistoria ya njia moja yangeweza kuelekeza kimakosa C2 kwenye jiografia ya mteja.
 
-**Cons:** equipment/RF/provider records; latency na coverage; modern bidirectional systems hutofautiana; outbound path na asymmetric routing hubaki ushahidi.
+**Hasara:** rekodi za vifaa/RF/mtoa huduma; muda wa kusubiri na eneo la huduma; mifumo ya kisasa ya njia mbili hutofautiana; njia ya kutoka na uelekezaji usiolingana bado huacha ushahidi.
 
-**Procedure:** kwa lawful access, sajili owned terminal na tunnel traffic inavyohitajika. Ku-emulate historical Turla behavior, replay synthetic one-way packet captures ndani ya RF-free lab na test kama analysts hugundua reply kwa host ambayo haikufanya request; usi-intercept live satellite traffic.<sup>[[14]](#references)</sup>
+**Utaratibu:** kwa ufikiaji halali, sajili terminal unayomiliki na elekeza traffic kupitia tunnel kama inavyohitajika. Ili kuiga tabia ya kihistoria ya Turla, rudia rekodi za pakiti za njia moja za sintetiki ndani ya maabara isiyo na RF na ujaribu ikiwa wachanganuzi hutambua jibu kwa seva pangishi ambayo haikutuma ombi; usinase traffic ya moja kwa moja ya satelaiti.<sup>[[14]](#references)</sup>
 
-**Detection:** provider/terminal telemetry, RF direction finding, impossible/asymmetric flow, RTT/routing inconsistency na malware configuration.
+**Ugunduzi:** telemetry ya mtoa huduma/terminal, kutafuta mwelekeo wa RF, mtiririko usiowezekana/usio linganifu, kutolingana kwa RTT/upelekezaji na usanidi wa programu hasidi.
 
-## Residential/mobile proxy or consented proxyware
+## <span class="translation-source-anchor" id="residentialmobile-proxy-or-consented-proxyware"></span>Proksi ya makazi/simu au proxyware ya ridhaa
 
-**Mechanics:** backconnect gateway hutoa consumer broadband/mobile exits, ziwe sticky au zinazozunguka. Supply inaweza kuwa ya ridhaa, iliyofungwa kwa udanganyifu au malicious.
+**Mbinu:** lango la backconnect hugawa nodi za kutoka za broadband/simu za watumiaji, ama za kudumu ama zinazobadilika. Upatikanaji unaweza kuwa wa ridhaa, kuunganishwa kwa njia ya udanganyifu au wa nia hasidi.
 
-**Pros:** speed kubwa; geographic choice; consumer ASN huepuka baadhi ya hosting blocks; pools kubwa.
+**Faida:** kasi ya juu; chaguo la eneo; ASN ya watumiaji huepuka baadhi ya vizuizi vya hosting; mabwawa makubwa.
 
-**Cons:** provenance/consent na legal risk; broker humwona customer; infected exits huumiza victims; rotation huunda anomalies; gharama na reliability duni.
+**Hasara:** hatari za asili/ridhaa na kisheria; dalali humjua mteja; nodi za kutoka zilizoambukizwa huwadhuru waathiriwa; mabadiliko huleta hitilafu zisizo za kawaida; gharama kubwa na kutotegemewa.
 
-**Procedure:** tumia tu documented, informed-consent organization-owned agents kwa emulation: (1) enroll test endpoints; (2) inventory owners/IPs; (3) configure gateway; (4) rotate sticky/per-request modes; (5) tuma kwa owned target pekee; (6) linganisha gateway/exit/target logs; (7) ondoa kila agent.
+**Utaratibu:** tumia tu mawakala wanaomilikiwa na shirika walio na ridhaa iliyoandikwa na iliyofahamishwa kwa ajili ya uigaji: (1) sajili endpoint za majaribio; (2) orodhesha wamiliki/anwani za IP; (3) sanidi lango; (4) badilisha kati ya hali za kudumu/kwa kila ombi; (5) tuma tu kwa lengwa unalomiliki; (6) linganisha kumbukumbu za lango/nodi ya kutoka/lengwa; (7) ondoa kila wakala.
 
-**Detection:** impossible travel, stable browser/account kwenye rapid IP/ASN changes, backconnect protocols, proxyware process/network artifacts na broker/controller relations.
+**Ugunduzi:** kusafiri kusikowezekana, kivinjari/akaunti thabiti licha ya mabadiliko ya haraka ya IP/ASN, itifaki za backconnect, vitu vya ushahidi vya mchakato/mtandao wa proxyware na uhusiano wa dalali/mkidhibiti.
 
-## ORB, botnet and compromised edge-device relays
+## <span class="translation-source-anchor" id="orb-botnet-and-compromised-edge-device-relays"></span>ORB, botnet na relay za vifaa vya pembeni vilivyoingiliwa
 
-**Mechanics:** leased au compromised routers/IoT/servers huunda access, traversal na exit roles zinazosimamiwa kama fleet. APT customers wengi wanaweza kuishiriki.
+**Mbinu:** ruta/IoT/seva zilizokodishwa au zilizoingiliwa huunda majukumu ya ufikiaji, upitishaji na kutoka yanayosimamiwa kama kundi. Wateja wengi wa APT wanaweza kushiriki kundi hilo.
 
-**Pros:** reputation/geography iliyokopwa; exits za muda mfupi; resilient multi-hop mesh; direct actor-to-IP link dhaifu.
+**Faida:** sifa/jiografia iliyokopwa; nodi za kutoka za muda mfupi; mesh ya njia nyingi inayostahimili hitilafu; uhusiano dhaifu wa moja kwa moja kati ya mhusika na IP.
 
-**Cons:** criminal victimization; implant/controller na fleet patterns; intermediary seizure; performance isiyotabirika; operator/customer service records.
+**Hasara:** kuwadhuru waathiriwa kwa njia ya uhalifu; mifumo ya implant/mkidhibiti na kundi; kunyang’anywa kwa mpatanishi; utendaji usiolingana; rekodi za huduma za mwendeshaji/mteja.
 
-**Procedure:** usiwahi ku-compromise devices halisi. Tumia [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain): (1) tengeneza isolated entry/transit/target networks; (2) ambatanisha owned dual-homed relay containers; (3) forward test port moja pekee; (4) tuma benign request; (5) thibitisha target huona exit pekee; (6) rotate exit; (7) tear down assets zote zilizotajwa.<sup>[[15]](#references)</sup>
+**Utaratibu:** usiingilie kamwe vifaa halisi. Tumia [Maabara 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain): (1) unda mitandao iliyotengwa ya ingizo/usafirishaji/lengwa; (2) unganisha kontena za relay za pande mbili zinazomilikiwa; (3) elekeza tu mlango mmoja wa majaribio; (4) tuma ombi lisilo na madhara; (5) thibitisha kwamba lengwa linaona nodi ya kutoka pekee; (6) badilisha nodi ya kutoka; (7) zima mali zote zilizotajwa.<sup>[[15]](#references)</sup>
 
-**Detection:** fuatilia topology, ports/services, controller relations, implant fingerprints na node lifecycle; centralize edge configuration/flow/integrity telemetry; usilinganishe exit IP na actor.
+**Ugunduzi:** fuatilia topolojia, milango/huduma, uhusiano wa vidhibiti, alama za implant na mzunguko wa maisha wa nodi; weka telemetry ya usanidi/mtiririko/uadilifu wa vifaa vya pembeni mahali pamoja; usilinganishe anwani ya nodi ya kutoka na mhusika.
 
-## CDN redirector, domain fronting and domainless fronting
+## <span class="translation-source-anchor" id="cdn-redirector-domain-fronting-and-domainless-fronting"></span>Kielekezaji upya cha CDN, domain fronting na domainless fronting
 
-**Mechanics:** public edge hupitisha traffic inayolingana na grammar pekee; fronting huweka benign outer SNI na inner HTTP authority tofauti, au blank SNI, intermediary inapoiruhusu.
+**Mbinu:** edge ya umma huelekeza mbele traffic inayolingana tu na sarufi; fronting hutumia SNI ya nje isiyo na madhara na mamlaka tofauti ya HTTP ya ndani, au SNI tupu, pale mpatanishi anaporuhusu.
 
-**Pros:** huficha/linda back-end; global edge yenye speed; huchanganya destination na shared service; cutover ya haraka.
+**Faida:** huficha/kulinda back-end; edge ya kimataifa yenye kasi; huchanganya lengwa na huduma inayoshirikiwa; uhamishaji wa haraka.
 
-**Cons:** CDN huona routing na tenant zote; providers wengi hukataza cross-tenant fronting; SNI/Host/process/flow na account artifacts; configuration reuse hu-cluster campaigns.
+**Hasara:** CDN huona uelekezaji wote na tenant; watoa huduma wengi hukataza fronting ya kuvuka tenant; SNI/Host/mchakato/mtiririko na vitu vya ushahidi vya akaunti; matumizi tena ya usanidi huunganisha kampeni.
 
-**Procedure:** reproduce kwenye owned reverse proxy pekee kwa [Lab 2](authorized-adversary-emulation-labs.md#lab-2-snihost-mismatch-and-redirector-logging): tengeneza local certificate/edge, route Host moja isiyolingana kwenda owned target, log SNI na Host, tuma normal/mismatched requests, kisha ondoa containers.<sup>[[16]](#references)</sup>
+**Utaratibu:** iga tu kwenye proksi ya reverse unayomiliki kwa kutumia [Maabara 2](authorized-adversary-emulation-labs.md#lab-2-snihost-mismatch-and-redirector-logging): unda cheti/edge ya ndani, elekeza Host moja isiyolingana kwenye lengwa unalomiliki, rekodi SNI na Host, tuma maombi ya kawaida/yasiyolingana, kisha ondoa kontena.<sup>[[16]](#references)</sup>
 
-**Detection:** linganisha SNI/ECH/Host/`:authority` kwenye endpoint au terminating edge; unganisha initiating process, tenant/origin, request grammar na flow cadence.
+**Ugunduzi:** linganisha SNI/ECH/Host/`:authority` kwenye endpoint au edge inayositisha muunganisho; unganisha mchakato ulioanzisha muunganisho, tenant/origin, sarufi ya ombi na marudio ya mtiririko.
 
-## Dynamic DNS, DGA, fast flux and double flux
+## <span class="translation-source-anchor" id="dynamic-dns-dga-fast-flux-and-double-flux"></span>DNS inayobadilika, DGA, fast flux na double flux
 
-**Mechanics:** DDNS husasisha stable name; DGA hutengeneza changing candidate names; fast flux huzungusha service addresses kwa low TTL; double flux pia huzungusha name servers.
+**Mbinu:** DDNS husasisha jina thabiti; DGA huzalisha majina ya mgombea yanayobadilika; fast flux huzungusha anwani za huduma kwa TTL fupi; double flux huzungusha pia seva za majina.
 
-**Pros:** discovery yenye resilience; infrastructure replacement ya haraka; huficha controller nyuma ya nodes nyingi.
+**Faida:** ugunduzi unaostahimili hitilafu; uingizwaji wa haraka wa miundombinu; huficha kidhibiti nyuma ya nodi nyingi.
 
-**Cons:** DNS huunda centralized telemetry; entropy/NXDOMAIN/churn; low TTL na broad ASN patterns; registration na authoritative infrastructure hubaki.
+**Hasara:** DNS huunda telemetry ya kati; entropy/NXDOMAIN/mabadiliko ya mara kwa mara; TTL fupi na mifumo mipana ya ASN; usajili na miundombinu ya mamlaka bado hubaki.
 
-**Procedure:** tumia [Lab 3](authorized-adversary-emulation-labs.md#lab-3-fast-flux-dns-telemetry): serve owned zone inayorudisha RFC 5737 addresses zenye TTL ya sekunde tano, i-query mara kwa mara, badilisha synthetic epoch, na validate analytics. Usiwahi kuelekeza test records kwa third parties.<sup>[[17]](#references)</sup>
+**Utaratibu:** tumia [Maabara 3](authorized-adversary-emulation-labs.md#lab-3-fast-flux-dns-telemetry): toa zone unayomiliki inayorejesha anwani za RFC 5737 zenye TTL ya sekunde tano, iulize mara kwa mara, badilisha epoch ya sintetiki, na uthibitishe uchanganuzi. Usielekeze rekodi za majaribio kwa wahusika wengine kamwe.<sup>[[17]](#references)</sup>
 
-**Detection:** unique answers/ASNs za sliding window, median TTL, geography, authoritative churn, DGA NXDOMAIN/lexical/temporal clusters na process follow-on; tenga legitimate CDNs kwa context.
+**Ugunduzi:** majibu ya kipekee ya dirisha linalosogea/ASN, TTL ya wastani, jiografia, mabadiliko ya mamlaka, makundi ya DGA ya NXDOMAIN/msamiati/muda na mfuatano wa shughuli ya mchakato; tenganisha CDN halali kwa kutumia muktadha.
 
-## Legitimate web service, dead-drop resolver and one-way tasking
+## <span class="translation-source-anchor" id="legitimate-web-service-dead-drop-resolver-and-one-way-tasking"></span>Huduma halali ya wavuti, resolver ya dead-drop na tasking ya njia moja
 
-**Mechanics:** public post, repository, document, object au feed huwa na encoded current endpoint au task. Client inaweza kurudisha results kupitia channel nyingine.
+**Mbinu:** chapisho, hazina, hati, kitu au feed ya umma huwa na endpoint au task ya sasa iliyosimbwa. Mteja anaweza kurejesha matokeo kupitia chaneli nyingine.
 
-**Pros:** allowed high-reputation service; TLS; endpoint rotation bila kubadilisha binary; asymmetric tasking huzuia simple flow correlation.
+**Faida:** huduma inayoruhusiwa yenye sifa nzuri; TLS; kubadilisha endpoint bila kubadilisha binary; tasking isiyolingana hutatiza ulinganishaji rahisi wa mtiririko.
 
-**Cons:** stable object/account/API identifiers; provider records; endpoint decode/follow-on sequence; content inaweza kushikwa au kubadilishwa.
+**Hasara:** vitambulishi thabiti vya kitu/akaunti/API; rekodi za mtoa huduma; mlolongo wa kufasiri endpoint/kufuatilia kinachofuata; maudhui yanaweza kunaswa au kubadilishwa.
 
-**Procedure:** tumia [Lab 5](authorized-adversary-emulation-labs.md#lab-5-dead-drop-resolver-sequence): host encoded pointer kwenye owned container moja, fetch/decode kutoka short-lived client, contact owned service ya pili, hifadhi logs zote mbili, kisha tear down.
+**Utaratibu:** tumia [Maabara 5](authorized-adversary-emulation-labs.md#lab-5-dead-drop-resolver-sequence): pangisha kielekezi kilichosimbwa kwenye kontena moja unalomiliki, kipakue/kifasiri kutoka kwa mteja wa muda mfupi, wasiliana na huduma ya pili unayomiliki, hifadhi kumbukumbu zote mbili, kisha zima.
 
-**Detection:** unganisha unusual process → stable object read → decode → new destination; hash/preserve content na hifadhi full object paths, si domain pekee.
+**Ugunduzi:** unganisha mchakato usio wa kawaida → usomaji thabiti wa kitu → ufafanuzi → lengwa jipya; hash/hifadhi maudhui na tunza njia kamili za vitu, si domain pekee.
 
-## Serverless, ephemeral container and cloud-NAT egress
+## <span class="translation-source-anchor" id="serverless-ephemeral-container-and-cloud-nat-egress"></span>Towe la serverless, kontena la muda mfupi na cloud-NAT
 
-**Mechanics:** functions/short-lived jobs huendesha nyuma ya provider NAT au front; logical service hubaki stable huku instances na addresses zikizunguka.
+**Mbinu:** functions/jobs za muda mfupi huendeshwa nyuma ya NAT ya mtoa huduma au front; huduma ya kimantiki hubaki thabiti ilhali instansi na anwani huzunguka.
 
-**Pros:** deployment/destruction ya haraka; shared egress ya kiwango cha provider; local disk kidogo; elastic regional routing.
+**Faida:** uanzishaji/uharibifu wa haraka; towe la pamoja la kiwango cha mtoa huduma; diski ndogo ya ndani; uelekezaji wa kikanda unaobadilika kulingana na mahitaji.
 
-**Cons:** tenant, role, API, image, secret, invocation, billing na front-to-origin logs hudumu; cold-start na platform fingerprints; provider policy.
+**Hasara:** tenant, jukumu, API, image, siri, mwito, bili na kumbukumbu za front-to-origin ni za kudumu; alama za cold-start na jukwaa; sera ya mtoa huduma.
 
-**Procedure:** (1) tumia organization-owned exercise tenant; (2) deploy benign function inayotuma requests kwa owned endpoint pekee; (3) rekodi project/role/image/config; (4) invoke kwenye instances kadhaa; (5) linganisha target IPs na audit/request IDs; (6) test log retention; (7) remove function, roles na secrets.
+**Utaratibu:** (1) tumia tenant ya zoezi inayomilikiwa na shirika; (2) peleka function isiyo na madhara inayoomba tu endpoint unayomiliki; (3) rekodi project/role/image/config; (4) iite kwenye instansi kadhaa; (5) linganisha IP za lengwa na vitambulishi vya ukaguzi/ombi; (6) jaribu muda wa kuhifadhi kumbukumbu; (7) ondoa function, roles na secrets.
 
-**Detection:** cloud audit/invocation logs, unusual role creation, shared egress pamoja na stable request grammar, image/layer na secret reuse, na front-origin correlation.
+**Ugunduzi:** kumbukumbu za ukaguzi/mwito za wingu, uundaji usio wa kawaida wa jukumu, towe la pamoja pamoja na sarufi thabiti ya ombi, matumizi tena ya image/layer na secret, na ulinganishaji wa front-origin.
 
-## Authorized on-site drop
+## <span class="translation-source-anchor" id="authorized-on-site-drop"></span>Uwekaji kifaa halali kwenye eneo
 
-**Mechanics:** small computer iliyoorodheshwa hutumia local wired/Wi-Fi na outbound VPN/cellular rendezvous, ikionyesha local source.
+**Mbinu:** kompyuta ndogo iliyoorodheshwa hutumia mtandao wa ndani wa waya/Wi-Fi na muunganisho wa rendezvous wa VPN/simu unaotoka, ikiwasilisha chanzo cha ndani.
 
-**Pros:** realistic internal-origin testing; speed kubwa; inaweza kupima NAC, physical inventory na egress controls.
+**Faida:** majaribio halisi ya chanzo cha ndani; kasi ya juu; inaweza kujaribu NAC, orodha za vifaa vya kimwili na vidhibiti vya towe.
 
-**Cons:** physical discovery/theft; serial/MAC/USB/DHCP/PoE/RF na camera evidence; kupotea kunaweza kufichua credentials.
+**Hasara:** kugunduliwa/kuibiwa kimwili; ushahidi wa serial/MAC/USB/DHCP/PoE/RF na kamera; kupotea kunaweza kufichua vitambulisho.
 
-**Procedure:** fuata [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md): (1) pata written placement authority kamili; (2) rekodi serial, MAC, photo, location na retrieval time; (3) tumia signed minimal image na short-lived mutual credentials; (4) zuia outbound-only destinations/capabilities; (5) ongeza server-side quarantine na bandwidth limits; (6) test SOC visibility na loss response; (7) retrieve, preserve required evidence, kisha sanitize kulingana na lifecycle policy iliyokubaliwa. Usifiche moja kwenye venue isiyokubali.
+**Utaratibu:** fuata [Nodi za Eneo Zilizoidhinishwa Zinazostahimili Kunasa](capture-resilient-authorized-field-nodes.md): (1) pata idhini sahihi iliyoandikwa ya uwekaji; (2) rekodi serial, MAC, picha, eneo na muda wa kurejesha; (3) tumia picha ndogo iliyotiwa saini na vitambulisho vya muda mfupi vya pande zote; (4) zuia maeneo lengwa/uwezo wa trafiki inayotoka pekee; (5) ongeza karantini ya upande wa seva na vikomo vya kipimo data; (6) jaribu mwonekano wa SOC na mwitikio wa upotevu; (7) rejesha kifaa, hifadhi ushahidi unaohitajika, kisha kifute salama kulingana na sera ya mzunguko wa maisha iliyokubaliwa. Usifiche kamwe kifaa katika eneo lisilotoa ridhaa.
 
-**Detection:** NAC/802.1X, switchport/PoE/DHCP, USB inventory, RF survey, recurring tunnel, receiving/camera na physical inspection.
+**Ugunduzi:** NAC/802.1X, switchport/PoE/DHCP, orodha ya USB, ukaguzi wa RF, tunnel inayojirudia, ukaguzi wa eneo la kupokea/kamera na ukaguzi wa kimwili.
 
-## Nearest-neighbor wireless pivot
+## <span class="translation-source-anchor" id="nearest-neighbor-wireless-pivot"></span>Kuhamia kwa redio isiyotumia waya kupitia jirani wa karibu
 
-**Mechanics:** actor hudhibiti host iliyo kwenye radio range ya target, kisha hutumia target Wi-Fi credentials kuvuka boundary remotely. APT28 ilitumia compromised organizations za karibu kwa njia hii.<sup>[[18]](#references)</sup>
+**Mbinu:** mhusika hudhibiti seva pangishi iliyo ndani ya masafa ya redio ya lengwa, kisha hutumia vitambulisho vya Wi-Fi vya lengwa kuvuka mpaka kwa mbali. APT28 ilitumia mashirika jirani yaliyokuwa yameingiliwa kwa njia hii.<sup>[[18]](#references)</sup>
 
-**Pros:** operator hahitaji kusafiri; target huona local radio source; hupita controls zinazotumika kwenye Internet entry pekee.
+**Faida:** mwendeshaji hahitaji kusafiri; lengwa huona chanzo cha redio cha eneo husika; hukwepa vidhibiti vinavyotumika tu kwa ingizo la Intaneti.
 
-**Cons:** inahitaji nearby compromised/owned dual-radio host na valid access; RADIUS/NAC/AP na neighbor endpoint evidence; signal/device anomalies.
+**Hasara:** huhitaji seva pangishi iliyo karibu iliyoingiliwa/inayomilikiwa yenye redio mbili na ufikiaji halali; ushahidi wa RADIUS/NAC/AP na endpoint ya jirani; hitilafu za mawimbi/kifaa.
 
-**Procedure:** reproduce kwa owned systems pekee kwa [two-owned-AP Lab 4](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot): join owned pivot kwenye neighbor na target lab SSIDs, forward service moja pekee, collect AP/pivot logs zote mbili, kisha enable EAP-TLS/device posture na thibitisha attempt ya pili inashindikana.
+**Utaratibu:** iga tu kwa [Maabara 4 ya AP mbili zinazomilikiwa](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot): unganisha pivot inayomilikiwa kwenye SSID za maabara za jirani na lengwa, elekeza huduma moja pekee, kusanya kumbukumbu za AP/pivot zote mbili, kisha wezesha EAP-TLS/kiwango cha usalama wa kifaa na uthibitishe kwamba jaribio la pili linashindwa.
 
-**Detection:** unganisha RADIUS identity, managed certificate/posture, first-seen device, AP edge/signal, concurrent login na physical presence; hunt nearby endpoints kwa simultaneous radios, forwarding na tunnels.
+**Ugunduzi:** unganisha utambulisho wa RADIUS, cheti/kiwango cha usalama cha kifaa kinachodhibitiwa, kifaa kilichoonekana kwa mara ya kwanza, ukingo/nguvu ya mawimbi ya AP, kuingia kwa wakati mmoja na uwepo wa kimwili; tafuta endpoint zilizo karibu zenye redio zinazofanya kazi kwa wakati mmoja, uelekezaji na tunnel.
 
-## Community mesh, delay-tolerant and offline store-and-forward
+## <span class="translation-source-anchor" id="community-mesh-delay-tolerant-and-offline-store-and-forward"></span>Mesh ya jamii, inayovumilia ucheleweshaji na hifadhi-na-usambazaji nje ya mtandao
 
-**Mechanics:** traffic hupitia local peers, asynchronous gateways, removable media au scheduled queues badala ya interactive Internet session moja.
+**Mbinu:** traffic hupitia peers za ndani, mageti yasiyosawazishwa, midia inayoweza kutolewa au foleni zilizopangwa badala ya kipindi kimoja cha Intaneti cha mawasiliano ya papo hapo.
 
-**Pros:** hufanya kazi wakati wa disruption/censorship; delivery iliyocheleweshwa/batched hudhoofisha simple timing; hakuna central last mile kwa local communication.
+**Faida:** hufanya kazi wakati wa kukatika kwa huduma/kudhibitiwa kwa maudhui; uwasilishaji wa kuchelewa/uliopangwa kwa mafungu hudhoofisha ulinganishaji rahisi wa muda; hakuna kiungo cha mwisho cha kati kwa mawasiliano ya ndani.
 
-**Cons:** latency kubwa; anonymity set ndogo; custody/physical metadata; malicious peers; data hatimaye hufika gateway inayoiona.
+**Hasara:** ucheleweshaji mkubwa; seti ndogo ya kutokujulikana; metadata ya umiliki/mahali halisi; peers hasidi; data hatimaye hufika kwenye gateway inayoiona.
 
-**Procedure:** (1) jenga isolated owned three-node mesh au file queue; (2) encrypt/authenticate content end to end; (3) ondoa direct Internet routes kutoka origin; (4) relay benign file baada ya controlled delay; (5) thibitisha gateway pekee huwasiliana na owned destination; (6) linganisha custody/timestamps; (7) hifadhi evidence inayohitajika, kisha sanitize temporary media/queues wakati wa approved closeout.
+**Utaratibu:** (1) jenga mesh ya nodi tatu inayomilikiwa na kutengwa, au foleni ya faili; (2) simba maudhui kwa njia fiche na uyathibitishe kutoka mwisho hadi mwisho; (3) ondoa njia za moja kwa moja za Internet kutoka kwenye chanzo; (4) pitisha faili isiyo na madhara baada ya ucheleweshaji unaodhibitiwa; (5) thibitisha kuwa gateway pekee ndiyo inayowasiliana na lengwa linalomilikiwa; (6) linganisha kumbukumbu za umiliki na mihuri ya muda; (7) hifadhi ushahidi unaohitajika, kisha safisha midia/foleni za muda wakati wa kufunga kazi kulikokubaliwa.
 
-**Detection:** endpoint file/process activity, peer-radio links, removable-media audit, queue/gateway periodicity na content identifiers. Windows ndefu za correlation huchukua nafasi ya interactive-flow analysis.
+**Utambuzi:** shughuli za faili/mchakato kwenye endpoint, viungo vya redio vya peer, ukaguzi wa midia inayoweza kutolewa, marudio ya foleni/gateway na vitambulishi vya maudhui. Madirisha marefu zaidi ya ulinganishaji huchukua nafasi ya uchanganuzi wa mtiririko shirikishi.
 
-## TURN relay and forced-relay WebRTC
+## <span class="translation-source-anchor" id="turn-relay-and-forced-relay-webrtc"></span>Relay ya TURN na WebRTC inayolazimisha relay
 
-**Mechanics:** Traversal Using Relays around NAT (TURN) hugawa public relay address na hubeba UDP, TCP au TLS traffic kati ya client na peers. ICE policy inaweza kulazimisha relay badala ya kuonyesha direct candidate. TURN hutatua reachability, si general anonymity: server hum-authenticate client na huona allocations, peers, time na volume.<sup>[[19]](#references)</sup>
+**Mifumo ya utendaji:** Traversal Using Relays around NAT (TURN) hutenga anwani ya relay ya umma na kubeba trafiki ya UDP, TCP au TLS kati ya mteja na peers. Sera ya ICE inaweza kulazimisha matumizi ya relay badala ya kufichua candidate ya moja kwa moja. TURN hutatua ufikikaji, si kutokujulikana kwa jumla: seva humthibitisha mteja na huona allocations, peers, muda na kiasi cha trafiki.<sup>[[19]](#references)</sup>
 
-**Pros:** inatekelezwa kwa upana; hushughulikia restrictive NAT; inasaidia mobile WebRTC; peer haipokei direct transport address ya client wakati relay-only policy imelazimishwa vizuri.
+**Faida:** imetekelezwa kwa upana; hushughulikia NAT zenye vizuizi; husaidia WebRTC ya simu; peer haipokei anwani ya usafirishaji ya moja kwa moja ya mteja wakati sera ya relay-only imetekelezwa ipasavyo.
 
-**Cons:** TURN operator huona pande zote zilizo karibu; application identity, media fingerprint na signaling hubaki; relay-only hutumia bandwidth na latency; misconfiguration bado inaweza kukusanya host au server-reflexive candidates.
+**Hasara:** mwendeshaji wa TURN huona pande zote mbili zilizo jirani; utambulisho wa programu, fingerprint ya media na signaling hubaki; relay-only hugharimu bandwidth na kuongeza ucheleweshaji; usanidi usio sahihi bado unaweza kukusanya candidates za host au server-reflexive.
 
-**Procedure:** (1) deploy organization-owned TURN service yenye TLS na short-lived credentials; (2) zuia realms, peers, ports, quotas na expiration; (3) weka test application kutumia relay-only ICE; (4) call owned peer; (5) inspect `getStats()` na packet capture kuthibitisha relay candidates pekee ndizo zilibeba media; (6) fail relay na thibitisha hakuna direct fallback; (7) hifadhi allocation logs kwa engagement.
+**Utaratibu:** (1) peleka huduma ya TURN inayomilikiwa na shirika kwa TLS na sifa za muda mfupi; (2) weka vizuizi kwa realms, peers, ports, quotas na muda wa kuisha; (3) weka programu ya majaribio itumie ICE ya relay-only; (4) piga simu kwa peer inayomilikiwa; (5) kagua `getStats()` na kunasa pakiti ili kuthibitisha kuwa candidates za relay pekee ndizo zilizobeba media; (6) zima relay na uthibitishe kuwa hakuna njia mbadala ya moja kwa moja; (7) hifadhi kumbukumbu za allocations kwa ajili ya zoezi.
 
-**Detection:** signaling, browser process na TURN allocations huunganisha session na relay; networks huona sustained flows kwenda TURN ports au TLS endpoints; peer huona allocated relay. **Captured node:** application state na ephemeral TURN credentials zinaweza kufichua realm na rendezvous service. Punguza exposure kwa per-device, short-lived credentials na weka operator authentication kwenye controller pekee.
+**Utambuzi:** signaling, mchakato wa kivinjari na allocations za TURN huunganisha kipindi na relay; mitandao huona mtiririko endelevu kwenda kwenye ports za TURN au endpoints za TLS; peer huona relay iliyotengwa. **Nodi iliyotekwa:** hali ya programu na sifa za muda za TURN zinaweza kufichua realm na huduma ya rendezvous. Punguza ufichuaji kwa kutumia sifa za kila kifaa za muda mfupi na uhifadhi uthibitishaji wa mwendeshaji kwenye controller pekee.
 
-## Outbound-only rendezvous or reverse overlay
+## <span class="translation-source-anchor" id="outbound-only-rendezvous-or-reverse-overlay"></span>Rendezvous ya kutoka tu au overlay ya kurudi nyuma
 
-**Mechanics:** node iliyo nyuma ya NAT huanzisha authenticated connection kwenda broker inayodhibitiwa na organization. Operator hujithibitisha kwa broker kando, ambayo huidhinisha narrow management channel; inbound port forwarding wala direct operator-to-node route haihitajiki.
+**Mifumo ya utendaji:** nodi iliyo nyuma ya NAT huanzisha muunganisho uliothibitishwa kwa broker inayodhibitiwa na shirika. Mwendeshaji hujithibitisha kivyake kwa broker, ambayo huidhinisha njia finyu ya usimamizi; hakuna haja ya usambazaji wa port zinazoingia wala njia ya moja kwa moja kutoka kwa mwendeshaji hadi kwenye nodi.
 
-**Pros:** thabiti nyuma ya NAT na captive last miles; central revocation na audit; kubadilika kwa field-node address hakuhitaji operator discovery; hutenganisha operator identity na node credential.
+**Faida:** thabiti nyuma ya NAT na viunganishi vya mwisho vinavyodhibitiwa; kufuta idhini na ukaguzi wa kati; mabadiliko ya anwani ya nodi ya eneo hayaathiri ugunduzi wa mwendeshaji; hutenganisha vizuri utambulisho wa mwendeshaji na sifa ya nodi.
 
-**Cons:** broker huwa high-value correlation point; periodic keepalives hutambulika; broad tunnel inaweza kuwa unsafe pivot; broker ikipotea management huisha.
+**Hasara:** broker huwa kituo muhimu sana cha ulinganishaji; keepalive za mara kwa mara hutambulika; tunnel pana inaweza kuwa njia hatari ya kuingia kwenye mitandao mingine; broker ikipotea, usimamizi hukoma.
 
-**Procedure:** fuata [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md#step-4-stable-outbound-rendezvous): toa device identity moja yenye scope, ruhusu owned broker na approved management service pekee, tumia authenticated keepalive, enforce fail-closed routing, test address changes na reboot recovery, na revoke identity wakati wa loss drill. WireGuard hudocument 25-second persistent keepalive kama NAT interval inayotumika kwa upana inapohitajika kweli.<sup>[[20]](#references)</sup>
+**Utaratibu:** fuata [Nodi za Eneo Zilizoidhinishwa Zinazostahimili Kutekwa](capture-resilient-authorized-field-nodes.md#step-4-stable-outbound-rendezvous): toa utambulisho mmoja wa kifaa wenye wigo mdogo, ruhusu broker inayomilikiwa pekee na huduma ya usimamizi iliyoidhinishwa, tumia keepalive iliyothibitishwa, tekeleza uelekezaji unaozuia trafiki inaposhindikana, jaribu mabadiliko ya anwani na urejeshaji baada ya kuwasha upya, na futa utambulisho wakati wa jaribio la kupotea. WireGuard inaeleza keepalive endelevu ya sekunde 25 kama muda wa NAT unaofaa kwa matumizi mengi inapohitajika kweli.<sup>[[20]](#references)</sup>
 
-**Detection:** broker na identity-provider logs huunganisha pande zote; access network huona repeated encrypted destination/cadence; endpoint inventory huonyesha overlay agent. **Captured node:** chukulia device key, broker name, tunnel addresses na cached task data kuwa vimefichuka. Haipaswi kuwa na operator private key, personal account au reusable controller token.
+**Utambuzi:** kumbukumbu za broker na mtoa huduma wa utambulisho huonyesha pande zote mbili; mtandao wa ufikiaji huona lengwa fiche linalorudiwa kwa mpangilio maalum; orodha ya vifaa vya endpoint huonyesha wakala wa overlay. **Nodi iliyotekwa:** chukulia kuwa ufunguo wa kifaa, jina la broker, anwani za tunnel na data ya kazi iliyohifadhiwa kwenye akiba vimefichuliwa. Haipaswi kuwa na ufunguo binafsi wa mwendeshaji, akaunti binafsi au tokeni ya controller inayoweza kutumika tena.
 
-## Pull mailbox, message queue or object-store rendezvous
+## <span class="translation-source-anchor" id="pull-mailbox-message-queue-or-object-store-rendezvous"></span>Rendezvous ya kisanduku cha barua cha kuvuta, foleni ya ujumbe au hifadhi ya vitu
 
-**Mechanics:** field workload hu-poll authenticated mailbox kwa signed, pre-approved jobs na hu-post bounded results. Operator huandika queue kupitia control plane tofauti; hakuna interactive socket kati yao.
+**Mifumo ya utendaji:** mzigo wa kazi wa eneo hukagua kisanduku cha barua kilichothibitishwa kwa kazi zilizosainiwa na kuidhinishwa awali, kisha hutuma matokeo yenye ukomo. Mwendeshaji huandika kwenye foleni kupitia control plane tofauti; hakuna soketi shirikishi kati yao.
 
-**Pros:** huvumilia intermittent links; hutenganisha timing na addressing; quotas na schemas zinaweza kupunguza capability; centralized audit na revocation ni rahisi.
+**Faida:** huvumilia viungo visivyo vya kudumu; hutenganisha muda na anwani; quotas na schemas zinaweza kuweka mipaka ya uwezo; ukaguzi na kufuta idhini kwa urahisi kutoka sehemu moja.
 
-**Cons:** polling cadence na stable object/queue names hu-fingerprint system; provider logs huunganisha producer na consumer; control iliyochelewa; queued data iliyonaswa inaweza kufichua zoezi.
+**Hasara:** marudio ya ukaguzi na majina thabiti ya vitu/foleni hutambulisha mfumo; kumbukumbu za mtoa huduma huunganisha mtayarishaji na mtumiaji; udhibiti huchelewa; data ya foleni iliyotekwa inaweza kufichua zoezi.
 
-**Procedure:** (1) tengeneza engagement queue moja na device identity moja; (2) fafanua signed schema ya benign, explicitly scoped jobs; (3) weka message TTL, maximum result size na rate; (4) ruhusu node ipull queue yake pekee na iandike result prefix yake pekee; (5) test offline accumulation, duplicate delivery na revocation; (6) centralize immutable access logs; (7) delete queue baada ya retention requirements kutimizwa.
+**Utaratibu:** (1) tengeneza foleni moja ya zoezi na utambulisho mmoja wa kifaa; (2) fafanua schema iliyosainiwa ya kazi zisizo na madhara na zilizo na wigo ulioainishwa wazi; (3) weka TTL ya ujumbe, ukubwa wa juu zaidi wa matokeo na kiwango cha utumaji; (4) ruhusu nodi kuvuta kutoka kwenye foleni yake pekee na kuandika kwenye kiambishi awali cha matokeo yake pekee; (5) jaribu mkusanyiko wakati kifaa hakiko mtandaoni, uwasilishaji unaojirudia na kufuta idhini; (6) weka kumbukumbu zisizobadilika za ufikiaji sehemu moja; (7) futa foleni baada ya kutimiza mahitaji ya muda wa kuhifadhi.
 
-**Detection:** tafuta periodic API calls za unusual process, stable bucket/object/queue paths, user-agent au TLS behavior inayofanana, na fetch-then-new-connection sequence. **Captured node:** local cache inaweza kufichua pending jobs na object names; weka cache ikiwa encrypted, bounded na disposable, huku ukihifadhi authoritative controller logs.
+**Utambuzi:** tafuta miito ya API ya mara kwa mara kutoka kwa mchakato usio wa kawaida, njia thabiti za bucket/object/queue, tabia inayofanana ya user-agent au TLS, na mfuatano wa kuleta data kisha kuanzisha muunganisho mpya. **Nodi iliyotekwa:** akiba ya ndani inaweza kufichua kazi zinazosubiri na majina ya vitu; weka akiba ikiwa imesimbwa, ina mipaka na inaweza kutupwa, huku ukihifadhi kumbukumbu rasmi za controller.
 
-## Dual-uplink failover and connection migration
+## <span class="translation-source-anchor" id="dual-uplink-failover-and-connection-migration"></span>Uhamishaji wa kushindwa kati ya viunganishi viwili na uhamishaji wa muunganisho
 
-**Mechanics:** approved field node ina uplinks mbili huru—kama venue Ethernet/Wi-Fi na organization cellular—na huweka control session kupitia overlay au message broker routes zinapobadilika. Hii ni availability engineering, si anonymity.
+**Mifumo ya utendaji:** nodi ya eneo iliyoidhinishwa ina viunganishi viwili huru—kama vile Ethernet/Wi-Fi ya eneo na simu za mkononi za shirika—na hudumisha kipindi chake cha udhibiti kupitia overlay au broker ya ujumbe wakati njia zinabadilika. Huu ni usanifu wa upatikanaji, si kutokujulikana.
 
-**Pros:** hustahimili failure ya provider, AP au captive portal moja; husaidia planned maintenance; huruhusu kutenga path yenye shaka haraka.
+**Faida:** hustahimili kushindwa kwa mtoa huduma mmoja, AP moja au portal moja ya ufikiaji inayodhibitiwa; husaidia matengenezo yaliyopangwa; huruhusu kutenga haraka njia inayoshukiwa.
 
-**Cons:** providers wawili huunda location/account records mbili; matumizi ya pamoja hurahisisha correlation; route na DNS leaks wakati wa failover; cellular co-location evidence hubaki.
+**Hasara:** watoa huduma wawili huunda rekodi mbili za mahali/akaunti; matumizi ya wakati mmoja hurahisisha ulinganishaji; uvujaji wa njia na DNS wakati wa uhamishaji wa kushindwa; ushahidi wa kuwa pamoja na simu za mkononi hubaki.
 
-**Procedure:** (1) register interfaces na providers wote wanaomilikiwa na organization; (2) assign deterministic route priorities na health checks kwa owned endpoints; (3) bind DNS na management kwenye overlay; (4) zuia secondary path isipokee inbound traffic; (5) unplug kila path na verify session recovery, source policy na hakuna direct destination access; (6) alert on unplanned path change; (7) document data use na roaming limits.
+**Utaratibu:** (1) sajili violesura na watoa huduma wote wawili wanaomilikiwa na shirika; (2) weka vipaumbele vya njia vinavyotabirika na ukaguzi wa hali kwa endpoints zinazomilikiwa; (3) elekeza DNS na usimamizi kupitia overlay; (4) zuia njia ya pili kukubali trafiki inayoingia; (5) chomoa kila njia na uthibitishe urejeshaji wa kipindi, sera ya chanzo na kutokuwepo kwa ufikiaji wa moja kwa moja wa lengwa; (6) toa tahadhari kuhusu mabadiliko ya njia yasiyopangwa; (7) andika matumizi ya data na mipaka ya roaming.
 
-**Detection:** unganisha device certificate ileile, request grammar na timing across ASNs; local inventory huona radios zote mbili; carriers/venues huhifadhi records zao. **Captured node:** SIM/device identifiers zote mbili na known SSIDs zinaweza kuonekana; tumia organization assets na usiwahi kuisogeza au kui-pair na personal devices.
+**Utambuzi:** linganisha cheti kilekile cha kifaa, muundo wa maombi na muda katika ASNs; orodha ya ndani huona redio zote mbili; watoa huduma na maeneo huhifadhi kumbukumbu zao wenyewe. **Nodi iliyotekwa:** vitambulishi vya SIM/vifaa vyote viwili na SSIDs zinazojulikana vinaweza kuonekana; tumia vifaa vya shirika na usiweke nodi pamoja wala kuiunganisha na vifaa binafsi.
 
-## Organization private APN or managed cellular tunnel
+## <span class="translation-source-anchor" id="organization-private-apn-or-managed-cellular-tunnel"></span>APN binafsi ya shirika au tunnel ya simu za mkononi inayosimamiwa
 
-**Mechanics:** carrier private APN huweka enrolled SIMs kwenye private routed domain au hutunnel traffic kwenda enterprise gateway. Hutenganisha device na public mobile Internet lakini haifichi kwa carrier au contracting organization.
+**Mifumo ya utendaji:** APN binafsi ya mtoa huduma huweka SIM zilizosajiliwa kwenye kikoa cha uelekezaji binafsi au kuelekeza trafiki kupitia tunnel hadi kwenye gateway ya biashara. Hutenganisha kifaa na Internet ya simu za mkononi ya umma lakini hakikifiche kwa mtoa huduma au shirika linaloingia mkataba.
 
-**Pros:** private addressing thabiti; carrier-level enrollment na traffic policy; huepuka public inbound exposure; inafaa kwa authorized remote appliances.
+**Faida:** anwani binafsi thabiti; usajili na sera ya trafiki katika kiwango cha mtoa huduma; huepuka kufichua ufikiaji wa umma unaoingia; hufaa kwa vifaa vya mbali vilivyoidhinishwa.
 
-**Cons:** subscriber, IMSI/IMEI, cell na billing attribution ni imara; procurement lead time na gharama; carrier/gateway outage; si anonymous kwa operator.
+**Hasara:** uhusishaji wa mteja, IMSI/IMEI, minara ya simu na bili ni thabiti; muda mrefu wa ununuzi na gharama; hitilafu ya mtoa huduma/gateway; hakitoi kutokujulikana kwa mwendeshaji.
 
-**Procedure:** (1) contract APN kwa jina la assessment organization; (2) whitelist registered SIMs na gateway prefixes pekee; (3) ongeza application-layer mutual authentication; (4) restrict APN route kwa rendezvous na update services; (5) test SIM removal, roaming, public-Internet breakout na revocation; (6) monitor carrier na gateway records; (7) cancel au quarantine kila SIM wakati wa closeout.
+**Utaratibu:** (1) fanya mkataba wa APN kwa jina la shirika linalofanya tathmini; (2) ruhusu SIM zilizosajiliwa na viambishi awali vya gateway pekee; (3) ongeza uthibitishaji wa pande zote katika safu ya programu; (4) punguza njia za APN ziishie kwenye rendezvous na huduma za masasisho pekee; (5) jaribu kuondoa SIM, roaming, kutoka kwenye Internet ya umma na kufuta idhini; (6) fuatilia kumbukumbu za mtoa huduma na gateway; (7) ghairi au weka karantini kila SIM wakati wa kufunga kazi.
 
-**Detection:** carrier inventory na cell telemetry, APN gateway flows, SIM/IMEI mismatch na enterprise asset records. **Captured node:** SIM na modem hutambua contract hata storage ikiwa encrypted; capture resilience hapa inamaanisha suspension ya haraka na authorization finyu, si deniability.
+**Utambuzi:** orodha ya vifaa vya mtoa huduma na telemetry ya minara ya simu, mtiririko wa gateway ya APN, kutolingana kwa SIM/IMEI na rekodi za mali za biashara. **Nodi iliyotekwa:** SIM na modem hutambulisha mkataba hata hifadhi ikiwa imesimbwa; kwa hiyo ustahimilivu wa kutekwa humaanisha kusimamisha haraka na kutoa idhini finyu, si kukanusha.
 
-## Long-range point-to-point wireless bridge
+## <span class="translation-source-anchor" id="long-range-point-to-point-wireless-bridge"></span>Kiungo cha redio cha masafa marefu cha point-to-point
 
-**Mechanics:** directional Wi-Fi au licensed/unlicensed point-to-point radio huunganisha sites mbili zilizoidhinishwa na owners, ikiwa na Internet egress kwenye remote site. Inaweza kuhamisha apparent IP location bila commercial proxy.
+**Mifumo ya utendaji:** Wi-Fi ya mwelekeo maalum au redio nyingine ya point-to-point yenye leseni/isiyo na leseni huunganisha maeneo mawili yaliyoidhinishwa na wamiliki, huku ufikiaji wa Internet ukiwa kwenye eneo la mbali. Inaweza kubadilisha mahali panapoonekana kwenye IP bila kutumia proxy ya kibiashara.
 
-**Pros:** throughput kubwa; huru kutoka intermediate wired carriers; RF na routing zinazodhibitika; inafaa kupima segmentation na remote-site monitoring.
+**Faida:** uwezo mkubwa wa upitishaji; haitegemei watoa huduma wa waya wa kati; RF na uelekezaji vinavyoweza kudhibitiwa; hufaa kwa kupima utenganishaji wa mitandao na ufuatiliaji wa maeneo ya mbali.
 
-**Cons:** line-of-sight, spectrum, landlord na regulatory constraints; RF emissions na hardware za kipekee; endpoints zote mbili ni physical evidence; weather/power/alignment huathiri stability.
+**Hasara:** mahitaji ya mwonekano wa moja kwa moja, masafa ya redio, mwenye jengo na kanuni; utoaji wa RF na vifaa vinavyotambulika kwa upekee; endpoints zote mbili ni ushahidi halisi; hali ya hewa/nguvu/mwelekeo huathiri uthabiti.
 
-**Procedure:** (1) pata written permission ya sites zote mbili na thibitisha spectrum/power rules; (2) survey path bila transmitting nje ya parameters zilizoidhinishwa; (3) tumia authenticated encryption na management VLAN; (4) restrict bridge kwa owned rendezvous au test subnet; (5) test failover, alignment, power recovery na RF containment; (6) label/inventory radios zote mbili; (7) remove na verify configuration reset baada ya zoezi.
+**Utaratibu:** (1) pata ruhusa iliyoandikwa kwa maeneo yote mawili na uthibitishe kanuni za masafa/nguvu; (2) kagua njia bila kusambaza nje ya vigezo vilivyoidhinishwa; (3) tumia usimbaji fiche uliothibitishwa na VLAN ya usimamizi; (4) zuia kiungo kwenye rendezvous inayomilikiwa au subnet ya majaribio; (5) jaribu uhamishaji wa kushindwa, mwelekeo, urejeshaji wa nguvu na udhibiti wa RF; (6) weka lebo na orodhesha redio zote mbili; (7) ziondoe na uthibitishe uwekaji upya wa usanidi baada ya zoezi.
 
-**Detection:** RF surveys, spectrum analysis, rooftop/site inspection, bridge MAC/OUI, management traffic na remote-site egress logs. **Captured node:** configuration hufichua peer na management domain; tumia unique exercise credentials, bila personal management accounts, na revocation ya haraka ya peer-key.
+**Utambuzi:** ukaguzi wa RF, uchanganuzi wa masafa, ukaguzi wa paa/eneo, MAC/OUI ya kiungo, trafiki ya usimamizi na kumbukumbu za kutoka Internet za eneo la mbali. **Nodi iliyotekwa:** usanidi hufichua peer yake na kikoa cha usimamizi; tumia sifa za kipekee za zoezi, usitumie akaunti binafsi za usimamizi na futa haraka ufunguo wa peer.
 
-## Consented cooperative or community exit
+## <span class="translation-source-anchor" id="consented-cooperative-or-community-exit"></span>Relay ya hiari ya ushirikiano au jumuiya
 
-**Mechanics:** volunteers au partner organizations huendesha relays kwa ujuzi na consent chini ya published policy. Traffic hutoka shared community pool huku coordination layer ikifuatilia abuse na revocation.
+**Mifumo ya utendaji:** watu wa kujitolea au mashirika washirika huendesha relay kwa kujua na chini ya sera iliyochapishwa. Trafiki hutoka kupitia kundi la pamoja la jumuiya, huku safu ya uratibu ikisimamia matumizi mabaya na kufuta idhini.
 
-**Pros:** diverse non-cloud networks; explicit consent ni salama kuliko proxyware; shared governance inaweza kugawanya trust; inafaa kwa research na censorship-resilience studies.
+**Faida:** mitandao isiyo ya cloud iliyo tofauti; ridhaa iliyo wazi ni salama zaidi kuliko proxyware; utawala wa pamoja unaweza kusambaza uaminifu; hufaa kwa tafiti na uchunguzi wa ustahimilivu dhidi ya udhibiti wa maudhui.
 
-**Cons:** pools ndogo na membership records hupunguza anonymity; exit operators hupokea complaints na huona traffic metadata; malicious participants, uptime inayobadilika na jurisdiction tofauti.
+**Hasara:** makundi madogo na rekodi za wanachama hupunguza kutokujulikana; waendeshaji wa exit hupokea malalamiko na huona metadata ya trafiki; washiriki hasidi, upatikanaji unaobadilika na tofauti za mamlaka.
 
-**Procedure:** (1) publish acceptable-use na logging policy; (2) pata informed opt-in kutoka kwa kila operator; (3) toa unique relay identity na restrict destinations/rates; (4) toa abuse handling na one-action revocation; (5) tuma authorized traffic kwa owned endpoints pekee wakati wa testing; (6) pima churn na correlation exposure; (7) ondoa relay kwa usafi consent inapoisha.
+**Utaratibu:** (1) chapisha sera ya matumizi yanayokubalika na uwekaji wa kumbukumbu; (2) pata ridhaa ya hiari iliyoeleweka kutoka kwa kila mwendeshaji; (3) toa utambulisho wa kipekee wa relay na weka mipaka ya lengwa/viwango; (4) toa utaratibu wa kushughulikia matumizi mabaya na kufuta idhini kwa hatua moja; (5) tuma trafiki iliyoidhinishwa pekee kwenye endpoints zinazomilikiwa wakati wa majaribio; (6) pima mabadiliko ya washiriki na uwezekano wa ulinganishaji; (7) ondoa relay kwa usafi ridhaa inapoisha.
 
-**Detection:** membership/control-plane records, relay certificates, common software fingerprint na exit behavior hutambua pool. **Captured node:** relay configuration inaweza kutambua cooperative lakini haipaswi kuwa na client identities; hifadhi client-to-session accountability kwenye authorized controller chini ya access control.
+**Utambuzi:** kumbukumbu za wanachama/control plane, vyeti vya relay, fingerprint ya programu inayofanana na tabia ya exit hutambulisha kundi. **Nodi iliyotekwa:** usanidi wa relay unaweza kutambulisha ushirikiano lakini haupaswi kuwa na utambulisho wa wateja; hifadhi uwajibikaji wa mteja-kwa-kipindi kwenye controller iliyoidhinishwa chini ya udhibiti wa ufikiaji.
 
-## IPv6 temporary addresses and prefix rotation
+## <span class="translation-source-anchor" id="ipv6-temporary-addresses-and-prefix-rotation"></span>Anwani za muda za IPv6 na mzunguko wa prefix
 
-**Mechanics:** IPv6 privacy extensions huunda temporary interface identifiers ili stable address isitumiwe tena kwa kila outbound connection. Provider prefix changes zinaweza kuongeza rotation, lakini delegated prefix, subscriber record na upper-layer fingerprint hubaki.<sup>[[21]](#references)</sup>
+**Mifumo ya utendaji:** viendelezi vya faragha vya IPv6 huunda vitambulishi vya muda vya kiolesura ili anwani thabiti isitumike tena kwa kila muunganisho unaotoka. Mabadiliko ya prefix ya mtoa huduma yanaweza kuongeza mzunguko, lakini prefix iliyokabidhiwa, rekodi ya mteja na fingerprint ya safu za juu hubaki.<sup>[[21]](#references)</sup>
 
-**Pros:** hupunguza passive long-term tracking kwa stable interface identifier; imejengwa kwenye common operating systems; hakuna relay overhead.
+**Faida:** hupunguza ufuatiliaji wa muda mrefu wa kimyakimya kupitia kitambulishi thabiti cha kiolesura; imejengewa ndani kwenye mifumo mingi ya uendeshaji; haina gharama ya relay.
 
-**Cons:** si source anonymity; ISP na local network bado zinajua prefix/device; DNS, accounts na browser state huunganisha sessions; address churn huchanganya allowlists na logging.
+**Hasara:** haitoi kutokujulikana kwa chanzo; ISP na mtandao wa ndani bado wanajua prefix/kifaa; DNS, akaunti na hali ya kivinjari huunganisha vipindi; kubadilika kwa anwani hutatiza allowlists na uwekaji wa kumbukumbu.
 
-**Procedure:** (1) inspect stable na temporary addresses za current owned client; (2) enable OS-supported privacy-address default badala ya third-party spoofing; (3) request owned IPv6 endpoint mara kwa mara katika address lifetimes; (4) confirm inbound services zina-bind intended stable addresses pekee; (5) retain DHCPv6/RA/neighbor na precise endpoint logs; (6) test VPN/firewall behavior kwa kila IPv6 address.
+**Utaratibu:** (1) kagua anwani za sasa thabiti na za muda kwenye mteja anayomilikiwa; (2) washa chaguo-msingi la anwani za faragha linaloungwa mkono na OS badala ya udanganyifu wa anwani wa wahusika wengine; (3) tuma maombi mara kwa mara kutoka kwa endpoint ya IPv6 inayomilikiwa katika vipindi tofauti vya uhai wa anwani; (4) thibitisha kuwa huduma zinazoingia zimefungwa kwenye anwani thabiti zilizokusudiwa pekee; (5) hifadhi kumbukumbu sahihi za DHCPv6/RA/neighbor na za endpoint; (6) jaribu tabia ya VPN/firewall kwa kila anwani ya IPv6.
 
-**Detection:** unganisha delegated prefix, layer-2 identity, neighbor discovery, account na endpoint telemetry badala ya kuchukulia address moja kama device moja. **Captured node:** network profiles na interface identifiers hubaki; temporary addressing huzuia passive identifier moja, si forensic attribution.
+**Utambuzi:** linganisha prefix iliyokabidhiwa, utambulisho wa safu ya 2, ugunduzi wa neighbor, akaunti na telemetry ya endpoint badala ya kuchukulia anwani moja kuwa kifaa kimoja. **Nodi iliyotekwa:** profaili za mtandao na vitambulishi vya kiolesura hubaki; anwani za muda huzuia kitambulishi kimoja cha kimyakimya, si uhusishaji wa kiuchunguzi.
 
-## Tor pluggable transports: Snowflake, WebTunnel, obfs4 and meek
+## <span class="translation-source-anchor" id="tor-pluggable-transports-snowflake-webtunnel-obfs4-and-meek"></span>Usafirishaji unaoweza kubadilishwa wa Tor: Snowflake, WebTunnel, obfs4 na meek
 
-**Mechanics:** pluggable transport hubadilisha jinsi first Tor connection inavyoonekana au jinsi inavyofika bridge. Snowflake hutumia short-lived volunteer WebRTC proxies, WebTunnel hufanana na ordinary HTTPS, obfs4 hupinga simple protocol identification na active probing, na meek hupitisha kupitia supported web infrastructure. Hizi ni censorship-circumvention transports zinazoingia Tor, si additional end-to-end anonymity layers.<sup>[[22]](#references)</sup>
+**Mifumo ya utendaji:** usafirishaji unaoweza kubadilishwa hubadilisha jinsi muunganisho wa kwanza wa Tor unavyoonekana au jinsi unavyofikia bridge. Snowflake hutumia proxy za WebRTC za watu wa kujitolea za muda mfupi, WebTunnel hufanana na HTTPS ya kawaida, obfs4 hustahimili utambuzi rahisi wa itifaki na uchunguzi wa moja kwa moja, na meek huelekeza kupitia miundombinu ya wavuti inayoungwa mkono. Hizi ni njia za kuingia Tor za kukwepa udhibiti wa maudhui, si safu za ziada za kutokujulikana kutoka mwisho hadi mwisho.<sup>[[22]](#references)</sup>
 
-**Pros:** muhimu direct Tor au known relays zinapozuiwa; Snowflake huepuka stable public bridge address; imeunganishwa kwenye maintained Tor clients; destination bado hupokea Tor properties za kawaida.
+**Faida:** hufaa wakati Tor ya moja kwa moja au relay zinazojulikana zimezuiwa; Snowflake huepuka anwani thabiti ya umma ya bridge; zimejumuishwa kwenye wateja wa Tor wanaodumishwa; lengwa bado hupokea sifa za kawaida za Tor.
 
-**Cons:** performance ya chini au inayobadilika; broker/front/bridge na local network huona metadata tofauti; transport fingerprints na blocking bado vinawezekana; volunteer proxy haibadilishi Tor na haipaswi kuaminiwa na application plaintext.
+**Hasara:** utendaji wa chini au unaobadilika; broker/front/bridge na mtandao wa ndani huona metadata tofauti; fingerprint za usafirishaji na vizuizi bado vinawezekana; proxy ya mtu wa kujitolea haichukui nafasi ya Tor na haipaswi kuaminiwa kwa plaintext ya programu.
 
-**Procedure:** (1) install na verify official Tor Browser au supported Tor client; (2) select built-in transport kwenye Connection/Bridges; (3) connect kwenye owned diagnostic page pekee; (4) thibitisha page huona Tor exit, si Snowflake/WebTunnel peer; (5) linganisha bootstrap na performance; (6) fail transport na verify client hai-connect direct kimya kimya; (7) rudi kwenye standard supported configuration baada ya test.
+**Utaratibu:** (1) sakinisha na uthibitishe Tor Browser rasmi au mteja wa Tor anayeungwa mkono; (2) chagua usafirishaji uliojengewa ndani kwenye Connection/Bridges; (3) unganisha tu kwenye ukurasa wa uchunguzi unaomilikiwa; (4) thibitisha kuwa ukurasa unaona Tor exit, si peer ya Snowflake/WebTunnel; (5) linganisha uanzishaji na utendaji; (6) shindwa kwa usafirishaji na uthibitishe kuwa mteja haujiunganishi kimyakimya moja kwa moja; (7) rudi kwenye usanidi wa kawaida unaoungwa mkono baada ya jaribio.
 
-**Detection:** censor anaweza kuchanganya destination allowlists, TLS/WebRTC behavior, broker discovery na flow analysis; endpoints hufichua Tor na transport configuration. **Capture-resilient OPSEC:** tumia standard client, usiwahi kunakili personal browser state ndani yake, na chukulia bridge/broker history inaweza kupatikana. **Monitoring:** fuatilia Tor bootstrap logs, unexpected direct DNS/connection attempts na owned-page observations za controller; transport failure si uthibitisho wa discovery.
+**Utambuzi:** mdhibiti wa maudhui anaweza kuchanganya orodha zinazoruhusu destinations, tabia ya TLS/WebRTC, ugunduzi wa broker na uchanganuzi wa mtiririko; endpoints hufichua usanidi wa Tor na usafirishaji. **OPSEC inayostahimili kutekwa:** tumia mteja wa kawaida, usinakili kamwe hali ya kivinjari binafsi ndani yake, na chukulia kuwa historia ya bridge/broker inaweza kurejeshwa. **Ufuatiliaji:** fuatilia kumbukumbu za uanzishaji wa Tor, majaribio yasiyotarajiwa ya DNS/miunganisho ya moja kwa moja na uchunguzi wa ukurasa unaomilikiwa upande wa controller; kushindwa kwa usafirishaji si uthibitisho wa kugunduliwa.
 
-## Refraction networking or decoy routing
+## <span class="translation-source-anchor" id="refraction-networking-or-decoy-routing"></span>Mitandao ya refraction au uelekezaji wa decoy
 
-**Mechanics:** cooperating network operator hugundua covert signal kwenye traffic inayoonekana kuelekezwa kwa allowed decoy na ku-divert flow kwenda circumvention proxy. Deployment inahitaji infrastructure kwenye network path; client haiwezi kuunda hii kwa kuchagua innocent website tu.<sup>[[23]](#references)</sup>
+**Mifumo ya utendaji:** mwendeshaji wa mtandao mshirika hutambua ishara fiche katika trafiki inayoonekana kuelekezwa kwa decoy inayoruhusiwa na kuelekeza mtiririko kwenye proxy ya kukwepa vizuizi. Utekelezaji unahitaji miundombinu iliyo kwenye njia ya mtandao; si jambo ambalo mteja anaweza kuunda kwa kuchagua tu tovuti isiyo na madhara.<sup>[[23]](#references)</sup>
 
-**Pros:** apparent destination inaweza kuwa ngumu kwa censor kuzuia bila collateral damage; hakuna public bridge address ya kusambaza; useful research model kwa on-path-assisted circumvention.
+**Faida:** lengwa linaloonekana linaweza kuwa gumu kwa mdhibiti kulizuia bila madhara ya pembeni; hakuna haja ya kusambaza anwani ya umma ya bridge; hufaa kama modeli ya utafiti ya kukwepa vizuizi kwa usaidizi wa mtandao wa njia.
 
-**Cons:** specialized ISP/transit participation; deployability na performance hutegemea routing; client-to-decoy flow na proxy-side activity hubaki; global au cooperating observer anaweza kuunganisha timing.
+**Hasara:** ushiriki maalum wa ISP/usafirishaji; uwezekano wa utekelezaji na utendaji hutegemea uelekezaji; mtiririko kutoka kwa mteja hadi decoy na shughuli za upande wa proxy hubaki; mwangalizi wa kimataifa au mshirika anaweza kulinganisha muda.
 
-**Procedure:** usisignal kupitia networks zisizohusika. Reproduce architecture kwenye isolated lab: (1) tengeneza owned client, router, decoy na proxy namespaces; (2) tumia benign tagged test request; (3) acha owned router i-redirect tag hiyo pekee kwenda proxy; (4) log pre/post-routing tuples na request IDs; (5) linganisha ordinary na signaled flows; (6) test false positives na removal; (7) destroy lab routes.
+**Utaratibu:** usitume ishara kupitia mitandao isiyohusika. Zalisha upya usanifu huo kwenye maabara iliyotengwa: (1) tengeneza maeneo ya majina ya mteja, router, decoy na proxy zinazomilikiwa; (2) tumia ombi la majaribio lenye tag isiyo na madhara; (3) ruhusu router inayomilikiwa kuelekeza tag hiyo pekee kwenye proxy; (4) weka kumbukumbu za tuples za kabla/baada ya uelekezaji na vitambulishi vya maombi; (5) linganisha mitiririko ya kawaida na iliyoashiriwa; (6) jaribu matokeo chanya ya uongo na uondoaji; (7) futa njia za maabara.
 
-**Detection:** authorized network operators wanaweza kukagua routing divergence, unusual client hello/tag behavior na tofauti za decoy-versus-back-end flow. **Capture-resilient OPSEC:** research client inapaswa kuwa na test keys na documentation addresses pekee. **Monitoring:** linganisha signed lab-router decisions na proxy arrivals; usiprobe production transit providers ili kujua kama waligundua signaling.
+**Utambuzi:** waendeshaji wa mtandao walioidhinishwa wanaweza kukagua tofauti za uelekezaji, tabia isiyo ya kawaida ya client hello/tag na tofauti kati ya mitiririko ya decoy na back-end. **OPSEC inayostahimili kutekwa:** mteja wa utafiti anapaswa kuwa na funguo za majaribio na anwani za nyaraka pekee. **Ufuatiliaji:** linganisha maamuzi yaliyosainiwa ya router ya maabara na miwasilio ya proxy; usichunguze watoa huduma wa usafirishaji wa uzalishaji ili kubaini kama wamegundua uashiriaji.
 
-## Content-addressed gateway or cached peer retrieval
+## <span class="translation-source-anchor" id="content-addressed-gateway-or-cached-peer-retrieval"></span>Gateway ya maudhui yenye anwani ya maudhui au urejeshaji kutoka kwa peer iliyoakibishwa
 
-**Mechanics:** HTTP gateway huretrieve IPFS content identifier (CID), pengine kutoka cache au peers, na kumrudishia client content inayoweza kuthibitishwa. Original publisher anaweza kuona gateway au peers wengine badala ya final reader; gateway huona reader IP na requested CID. Native peer-to-peer retrieval humweka client wazi kwa peers na DHT/routing participants.<sup>[[24]](#references)</sup>
+**Mifumo ya utendaji:** gateway ya HTTP hurejesha kitambulishi cha maudhui cha IPFS (CID), ikiwezekana kutoka kwenye akiba yake au kwa peers, kisha hurudisha maudhui yanayoweza kuthibitishwa kwa mteja. Mchapishaji wa awali anaweza kuona gateway au peers wengine badala ya msomaji wa mwisho; gateway huona IP ya msomaji na CID iliyoombwa. Urejeshaji wa asili wa peer-to-peer humfichua mteja kwa peers na washiriki wa DHT/uelekezaji.<sup>[[24]](#references)</sup>
 
-**Pros:** publisher na reader wanaweza kutenganishwa na caches; immutable content inaweza kuthibitishwa kwa hash; replicated data hudumu host moja inapopotea; HTTP clients hazihitaji native peer stack.
+**Faida:** wachapishaji na wasomaji wanaweza kutenganishwa na akiba; maudhui yasiyobadilika yanaweza kuthibitishwa kwa hash; data iliyorudiwa hudumu hata host moja ikipotea; wateja wa HTTP hawahitaji stack ya asili ya peer.
 
-**Cons:** public CIDs na gateway logs hufichua interests; timing ya first retrieval inaweza kuunganisha publisher na reader; malicious web content na path-style same-origin hazards; public gateways ni best-effort na hukataza abuse.
+**Hasara:** CID za umma na kumbukumbu za gateway hufichua mambo yanayovutia watumiaji; muda wa urejeshaji wa kwanza unaweza kuunganisha mchapishaji na msomaji; maudhui hasidi ya wavuti na hatari za same-origin za mtindo wa path; gateway za umma hutolewa kwa kadiri inavyowezekana na huzuia matumizi mabaya.
 
-**Procedure:** (1) publish harmless test file kwenye owned private IPFS swarm au owned gateway; (2) rekodi CID yake; (3) retrieve kupitia separate owned HTTP gateway yenye subdomain isolation; (4) verify bytes dhidi ya CID; (5) repeat baada ya caching; (6) linganisha publisher, peer na gateway logs; (7) unpin na remove test content retention inapoisha.
+**Utaratibu:** (1) chapisha faili ya majaribio isiyo na madhara kwenye IPFS swarm binafsi inayomilikiwa au gateway inayomilikiwa; (2) rekodi CID yake; (3) irejeshe kupitia gateway tofauti ya HTTP inayomilikiwa kwa kutumia utenganishaji wa subdomain; (4) thibitisha baiti dhidi ya CID; (5) rudia baada ya kuweka kwenye akiba; (6) linganisha kumbukumbu za mchapishaji, peer na gateway; (7) ondoa pin na ufute maudhui ya majaribio muda wa kuhifadhi unapoisha.
 
-**Detection:** gateways hu-log source/CID; DHT na peer connections hufichua retrieval; endpoint history na file hashes hutambua content. **Capture-resilient OPSEC:** usihifadhi private publishing key kwenye read-only field client na encrypt sensitive content kabla ya content addressing. **Monitoring:** alert on unexpected pinning, peer-set change, CID requests nje ya allowlist au gateway account notices.
+**Utambuzi:** gateway huweka kumbukumbu ya chanzo/CID; miunganisho ya DHT na peer hufichua urejeshaji; historia ya endpoint na hash za faili hutambulisha maudhui. **OPSEC inayostahimili kutekwa:** usihifadhi ufunguo binafsi wa uchapishaji kwenye mteja wa eneo wa kusoma pekee na simba maudhui nyeti kwa njia fiche kabla ya kuyapa anwani ya maudhui. **Ufuatiliaji:** toa tahadhari kuhusu kuweka pin kusikotarajiwa, mabadiliko ya seti ya peers, maombi ya CID nje ya allowlist au arifa za akaunti ya gateway.
 
-## Private information retrieval service
+## <span class="translation-source-anchor" id="private-information-retrieval-service"></span>Huduma ya urejeshaji wa taarifa binafsi
 
-**Mechanics:** Private Information Retrieval (PIR) humruhusu client kuretrieve record moja kutoka database huku ikificha kwa cryptography index iliyochaguliwa kutoka kwa server chini ya stated single- au multi-server threat model. Hulinda query selection kwa bounded dataset; si general web access au IP anonymity.<sup>[[25]](#references)</sup>
+**Mifumo ya utendaji:** Private Information Retrieval (PIR) humwezesha mteja kurejesha rekodi moja kutoka kwenye hifadhidata huku akificha kwa njia ya kriptografia faharasa iliyochaguliwa dhidi ya seva, chini ya modeli maalum ya tishio ya seva moja au seva nyingi. Hulinda uteuzi wa hoja kwa hifadhidata yenye mipaka; si ufikiaji wa jumla wa wavuti wala kutokujulikana kwa IP.<sup>[[25]](#references)</sup>
 
-**Pros:** query privacy imara ya application-specific; leakage model inayopimika; inafaa kwa key directories, blocklists au small public databases; inaweza kupunguza hitaji la kufichua search terms halisi.
+**Faida:** faragha imara ya maswali mahususi kwa programu; modeli ya uvujaji inayoweza kupimwa; inafaa kwa saraka za funguo, orodha za vizuizi au hifadhidata ndogo za umma; inaweza kupunguza haja ya kufichua maneno halisi ya utafutaji.
 
-**Cons:** computation/bandwidth overhead; server hujua connection time/IP isipokuwa relay iongezwe; dataset version, response size na application state zinaweza kugawanya users; implementation maturity hutofautiana.
+**Hasara:** gharama ya ziada ya ukokotoaji/upitishaji data; seva hujifunza muda wa muunganisho/IP isipounganishwa na relay; toleo la seti ya data, ukubwa wa jibu na hali ya programu vinaweza kutenganisha watumiaji katika makundi; ukomavu wa utekelezaji hutofautiana.
 
-**Procedure:** (1) deploy audited PIR implementation dhidi ya synthetic owned database; (2) publish dataset version na parameters; (3) retrieve indices kadhaa kwa identical request sizes; (4) verify correctness locally; (5) linganisha server logs na thibitisha index haipo; (6) test malicious/truncated responses na version mismatch; (7) document exact privacy assumption badala ya kuiita anonymous browsing.
+**Utaratibu:** (1) tekeleza utekelezaji wa PIR uliokaguliwa dhidi ya hifadhidata sintetiki inayomilikiwa; (2) chapisha toleo la seti ya data na vigezo; (3) pata faharasa kadhaa kupitia maombi yenye ukubwa unaofanana; (4) thibitisha usahihi ndani ya kifaa; (5) linganisha kumbukumbu za seva na uthibitishe kuwa faharasa haipo; (6) jaribu majibu hasidi/yaliyokatizwa na kutolingana kwa matoleo; (7) andika dhana halisi ya faragha badala ya kuiita kuvinjari bila kujulikana.
 
-**Detection:** networks huona service use na volume; endpoint telemetry hufichua client na final record use; compromised server inaweza kubadilisha datasets au timing. **Capture-resilient OPSEC:** hifadhi public database parameters na bounded cache pekee kwenye client. **Monitoring:** validate signed dataset roots, fixed request shapes, error-rate changes na server-key rotations.
+**Ugunduzi:** mitandao huona matumizi ya huduma na kiasi cha data; telemetry ya endpoint hufichua mteja na matumizi ya rekodi ya mwisho; seva iliyodukuliwa inaweza kubadilisha seti za data au muda. **OPSEC inayostahimili kunaswa:** hifadhi tu vigezo vya hifadhidata ya umma na kache yenye kikomo kwenye mteja. **Ufuatiliaji:** thibitisha mizizi ya seti ya data iliyotiwa sahihi, maumbo ya maombi yasiyobadilika, mabadiliko ya kiwango cha hitilafu na mabadiliko ya funguo za seva.
 
-## Constrained server-side fetcher, preview or rendering service
+## <span class="translation-source-anchor" id="constrained-server-side-fetcher-preview-or-rendering-service"></span>Kichota data cha upande wa seva chenye vizuizi, huduma ya onyesho la awali au uwasilishaji
 
-**Mechanics:** remote service hufetch au hu-render URL na kurudisha screenshot, metadata au sanitized content. Destination huona fetcher address; service huona requester, URL na result. Kutumia vibaya link-preview bots, security scanners au third-party URL fetchers si authorized proxy use.
+**Mbinu:** huduma ya mbali huchota au kutoa URL na kurudisha picha ya skrini, metadata au maudhui yaliyosafishwa. Lengwa huona anwani ya kichota data; huduma huona mwombaji, URL na matokeo. Kutumia vibaya roboti za onyesho la awali la viungo, vichanganuzi vya usalama au vichota URL vya wahusika wengine si matumizi ya proksi yaliyoidhinishwa.
 
-**Pros:** hutenga active content kutoka workstation; destination hupokea controlled fetcher fingerprint; inaweza kutekeleza file type, size, destination na rendering limits; disposable execution environment.
+**Faida:** hutenga maudhui tendaji na kituo cha kazi; lengwa hupokea alama ya kichota data inayodhibitiwa; inaweza kuweka vikomo vya aina ya faili, ukubwa, lengwa na uwasilishaji; mazingira ya utekelezaji yanayoweza kutupwa.
 
-**Cons:** service ina request knowledge kamili; account/API/billing records; SSRF na data-exfiltration risk; scripts, authentication na interactive sites zinaweza kutofanya kazi; unique URLs huunganisha requester na fetch.
+**Hasara:** huduma ina ufahamu kamili wa ombi; rekodi za akaunti/API/malipo; hatari ya SSRF na utoaji wa data nje; hati, uthibitishaji na tovuti shirikishi huenda zisifanye kazi; URL za kipekee huhusisha mwombaji na uchotaji.
 
-**Procedure:** (1) deploy organization-owned fetcher yenye strict allowlist ya owned test domains; (2) block private, link-local, metadata na redirect-to-unapproved addresses; (3) cap methods, redirects, bytes na render time; (4) strip credentials/cookies; (5) submit owned URL; (6) linganisha requester, fetcher na target logs; (7) destroy render instance na retain central audit kulingana na policy.
+**Utaratibu:** (1) tekeleza kichota data kinachomilikiwa na shirika chenye orodha kali ya ruhusa ya vikoa vya majaribio vinavyomilikiwa; (2) zuia anwani za faragha, za kiungo cha ndani, za metadata na zinazoelekezwa upya kwenda kwenye anwani zisizoidhinishwa; (3) weka vikomo vya mbinu, uelekezaji upya, baiti na muda wa uwasilishaji; (4) ondoa vitambulisho vya kuingia/vikuki; (5) wasilisha URL inayomilikiwa; (6) linganisha kumbukumbu za mwombaji, kichota data na lengwa; (7) haribu mfano wa uwasilishaji na hifadhi ukaguzi mkuu kulingana na sera.
 
-**Detection:** target huona service ASN/fingerprint; provider na controller logs huunganisha requester na URL; endpoint process/API calls huonyesha submission. **Capture-resilient OPSEC:** tumia short-lived project token moja isiyo na arbitrary destination authority. **Monitoring:** alert on allowlist denials, redirect violations, fetches bila controller job ID na provider abuse notices.
+**Ugunduzi:** lengwa huona ASN/alama ya huduma; kumbukumbu za mtoa huduma na kidhibiti huunganisha mwombaji na URL; michakato ya endpoint/wito wa API huonyesha uwasilishaji. **OPSEC inayostahimili kunaswa:** tumia tokeni moja ya mradi ya muda mfupi isiyo na mamlaka ya kwenda kwenye lengwa lolote kiholela. **Ufuatiliaji:** toa tahadhari kwa kukataliwa kwa orodha ya ruhusa, ukiukaji wa uelekezaji upya, uchotaji usio na kitambulisho cha kazi ya kidhibiti na notisi za matumizi mabaya ya mtoa huduma.
 
-## Anycast rendezvous pool
+## <span class="translation-source-anchor" id="anycast-rendezvous-pool"></span>Bwawa la rendezvous la Anycast
 
-**Mechanics:** nodes nyingi zinazodhibitiwa na organization hutangaza au kufront stable service address moja, na routing huchagua instance iliyo karibu. Anycast huboresha availability na kuficha back-end binafsi kutoka client, lakini operator bado hudhibiti instances zote na service address ni stable.<sup>[[26]](#references)</sup>
+**Mbinu:** nodi nyingi zinazodhibitiwa na shirika hutangaza au kuweka mbele anwani moja thabiti ya huduma, na uelekezaji huchagua mfano ulio karibu. Anycast huboresha upatikanaji na kumficha mteja seva-tanzu mahususi, lakini mwendeshaji bado hudhibiti mifano yote na anwani ya huduma ni thabiti.<sup>[[26]](#references)</sup>
 
-**Pros:** regional ingress yenye resilience; hakuna field reconfiguration instance moja inaposhindwa; DDoS/load distribution; central policy inaweza kuhamisha sessions kati ya nodes zinazojulikana.
+**Faida:** njia ya kuingilia ya kikanda inayostahimili hitilafu; hakuna haja ya kusanidi upya eneo wakati mfano mmoja unaposhindwa; usambazaji wa DDoS/mzigo; sera kuu inaweza kuhamisha vipindi kati ya nodi zinazojulikana.
 
-**Cons:** BGP/CDN na provider records hutambua organization; path changes zinaweza kuvunja stateful sessions; monitoring hutofautiana kwa client location; stable address moja ni rahisi ku-block au ku-cluster kwa reputation.
+**Hasara:** rekodi za BGP/CDN na mtoa huduma hutambua shirika; mabadiliko ya njia yanaweza kuvunja vipindi vinavyohifadhi hali; ufuatiliaji hutofautiana kulingana na eneo la mteja; anwani moja thabiti huzuiwa au kuunganishwa kwa urahisi kwenye makundi ya sifa.
 
-**Procedure:** tumia organization project inayoungwa mkono na provider au isolated routing lab: (1) deploy authenticated health endpoints mbili zinazofanana; (2) expose documented service address moja; (3) weka session state kwa broker badala ya edge; (4) withdraw node moja na verify reconnection; (5) test certificate, policy na log consistency; (6) alert on unauthorized origin/region; (7) remove advertisements na credentials wakati wa closeout.
+**Utaratibu:** tumia mradi wa shirika unaoungwa mkono na mtoa huduma au maabara ya uelekezaji iliyotengwa: (1) tekeleza endpoint mbili zinazofanana za afya zilizothibitishwa; (2) weka wazi anwani moja ya huduma iliyorekodiwa; (3) hifadhi hali ya kipindi kwenye broker badala ya ukingo; (4) ondoa tangazo la nodi moja na uthibitishe muunganisho upya; (5) jaribu uthabiti wa cheti, sera na kumbukumbu; (6) toa tahadhari kuhusu asili/eneo lisiloidhinishwa; (7) ondoa matangazo na vitambulisho wakati wa kufunga kazi.
 
-**Detection:** BGP/RPKI/history, provider tenancy, certificates na identical service behavior hutambua pool. **Capture-resilient OPSEC:** edge ishikilie regional service identity pekee, bila operator au fleet-enrollment key. **Monitoring:** probe kila region kutoka authorized monitors, linganisha route origin na configuration digest, na chukulia unexpected origin kuwa incident.
+**Ugunduzi:** BGP/RPKI/historia, upangaji wa mtoa huduma, vyeti na tabia ya huduma inayofanana hutambua bwawa. **OPSEC inayostahimili kunaswa:** ukingo huhifadhi utambulisho wa huduma ya kikanda pekee na hauna ufunguo wa mwendeshaji au wa kusajili kundi zima la vifaa. **Ufuatiliaji:** kagua kila eneo kutoka kwa vichunguzi vilivyoidhinishwa, linganisha asili ya njia na digest ya usanidi, na chukulia asili isiyotarajiwa kama tukio.
 
-## QUIC migration and Multipath TCP continuity
+## <span class="translation-source-anchor" id="quic-migration-and-multipath-tcp-continuity"></span>Uendelezaji wa QUIC na mwendelezo wa Multipath TCP
 
-**Mechanics:** QUIC connection IDs zinaweza kuweka client session hai wakati wa NAT rebinding au address changes; Multipath TCP inaweza kubeba reliable byte stream moja kwenye subflows nyingi. Huboresha continuity wakati wa Wi-Fi/cellular transitions lakini huonyesha paths za zamani na mpya kwa peer yuleyule na inaweza kurahisisha cross-path correlation.<sup>[[27]](#references)</sup>
+**Mbinu:** vitambulisho vya muunganisho vya QUIC vinaweza kudumisha kipindi cha mteja wakati wa kubadilika kwa NAT au mabadiliko ya anwani; Multipath TCP inaweza kusafirisha mtiririko mmoja wa baiti unaotegemewa kupitia vijitiririko vidogo vingi. Huboresha mwendelezo wakati wa kuhama kati ya Wi-Fi/mtandao wa simu, lakini huonyesha njia za zamani na mpya kwa rika lilelile na zinaweza kurahisisha zaidi uhusishaji kati ya njia.<sup>[[27]](#references)</sup>
 
-**Pros:** recovery ya haraka wakati uplink inabadilika; application session haihitaji kuanza upya; MPTCP inaweza kuchanganya resilience na throughput; muhimu kwa approved field nodes.
+**Faida:** urejeshaji wa haraka wakati wa mabadiliko ya uplink; kipindi cha programu hakihitaji kuanza upya; MPTCP inaweza kuchanganya ustahimilivu na upitishaji data; ni muhimu kwa nodi za uwandani zilizoidhinishwa.
 
-**Cons:** si anonymity; peer huona migration/subflows; connection identifiers na simultaneous traffic huunganisha paths; middlebox/carrier support hutofautiana; provider records mbili huongeza exposure.
+**Hasara:** si kutokujulikana; rika huona uhamaji/vijitiririko vidogo; vitambulisho vya muunganisho na trafiki ya wakati mmoja huunganisha njia; usaidizi wa middlebox/mtoa huduma hutofautiana; rekodi nyingi za watoa huduma huongeza ufichuzi.
 
-**Procedure:** (1) enable supported transport kati ya owned field client na rendezvous pekee; (2) authenticate application bila kutegemea IP; (3) anza bounded transfer kwenye approved Wi-Fi; (4) switch kwenda organization cellular; (5) confirm path validation, data integrity na hakuna clear/direct fallback; (6) test idle timeout na return; (7) retain broker records za kila path transition.
+**Utaratibu:** (1) washa usafirishaji unaotumika kati ya mteja wa uwandani unaomilikiwa na rendezvous pekee; (2) thibitisha programu bila kutegemea IP; (3) anza uhamishaji wenye kikomo kupitia Wi-Fi iliyoidhinishwa; (4) hamia kwenye mtandao wa simu wa shirika; (5) thibitisha uthibitishaji wa njia, uadilifu wa data na kutokuwepo kwa njia mbadala ya moja kwa moja/isiyo wazi; (6) jaribu muda wa kutotumika na kurejea; (7) hifadhi kumbukumbu za broker za kila mabadiliko ya njia.
 
-**Detection:** peer huona moja kwa moja address migration au MPTCP subflows; access providers huona sehemu zao; connection IDs, TLS identity na timing huunganisha zote mbili. **Capture-resilient OPSEC:** hifadhi device-scoped session material pekee na expire resumable state haraka. **Monitoring:** alert on impossible path changes, simultaneous unapproved networks, migration storms na resumption baada ya quarantine.
+**Ugunduzi:** rika huona moja kwa moja uhamaji wa anwani au vijitiririko vidogo vya MPTCP; watoa huduma wa ufikiaji huona sehemu zao; vitambulisho vya muunganisho, utambulisho wa TLS na muda huunganisha vyote. **OPSEC inayostahimili kunaswa:** hifadhi nyenzo za kipindi zilizofungamanishwa na kifaa pekee na muda wa hali inayoweza kurejeshwa uwe mfupi. **Ufuatiliaji:** toa tahadhari kwa mabadiliko ya njia yasiyowezekana, mitandao isiyoidhinishwa ya wakati mmoja, dhoruba za uhamaji na urejeshaji wa kipindi baada ya kuwekwa karantini.
 
-## Managed CI/CD or ephemeral automation runner egress
+## <span class="translation-source-anchor" id="managed-cicd-or-ephemeral-automation-runner-egress"></span>Egress ya CI/CD inayosimamiwa au runner ya otomatiki ya muda mfupi
 
-**Mechanics:** organization-owned workflow hutekeleza bounded network check kwenye hosted runner. Destination huona cloud runner address huku platform ikihifadhi repository, actor, workflow, token, log na billing attribution. Hii ni remote execution yenye accountable egress, si anonymity dhidi ya provider.<sup>[[28]](#references)</sup>
+**Mbinu:** mtiririko wa kazi unaomilikiwa na shirika hutekeleza ukaguzi wa mtandao wenye kikomo kwenye runner iliyopangishwa. Lengwa huona anwani ya runner ya wingu huku mfumo ukihifadhi utambulisho wa hazina, mhusika, mtiririko wa kazi, tokeni, kumbukumbu na malipo. Huku ni utekelezaji wa mbali wenye egress inayoweza kuhusishwa na mhusika, si kutokujulikana kwa mtoa huduma.<sup>[[28]](#references)</sup>
 
-**Pros:** disposable clean environment; job definition inayoweza kurudiwa; hakuna inbound connection; inafaa kwa geographically distributed availability checks; controller audit imara.
+**Faida:** mazingira safi yanayoweza kutupwa; ufafanuzi wa kazi unaoweza kurudiwa; hakuna muunganisho unaoingia; inafaa kwa ukaguzi wa upatikanaji uliosambazwa kijiografia; ukaguzi thabiti wa kidhibiti.
 
-**Cons:** platform na organization humtambua initiator; broad workflow tokens na untrusted pull requests ni hatari; shared IP reputation; logs/artifacts zinaweza kuhifadhi secrets au target data.
+**Hasara:** jukwaa na shirika hutambua mwanzilishi; tokeni pana za mtiririko wa kazi na maombi ya kuvuta yasiyoaminika ni hatari; sifa ya IP ya pamoja; kumbukumbu/vitu vya matokeo vinaweza kuhifadhi siri au data ya lengwa.
 
-**Procedure:** (1) tengeneza private organization repository na environment kwa assessment; (2) ruhusu manually approved, fixed benign jobs pekee dhidi ya owned endpoints; (3) tumia minimal read-only workflow permissions na production secrets zisizokuwepo; (4) run check; (5) linganisha workflow, provider na target records; (6) verify artifacts hazina credentials; (7) delete environment token na retain required audit.
+**Utaratibu:** (1) tengeneza hazina ya shirika ya faragha na mazingira ya tathmini; (2) ruhusu kazi zisizo na madhara tu, zisizobadilika na zilizoidhinishwa kwa mikono, dhidi ya endpoint zinazomilikiwa; (3) tumia ruhusa za mtiririko wa kazi zilizo za chini kabisa na za kusoma tu, bila siri za uzalishaji; (4) endesha ukaguzi; (5) linganisha kumbukumbu za mtiririko wa kazi, mtoa huduma na lengwa; (6) thibitisha kuwa vitu vya matokeo havina vitambulisho vya kuingia; (7) futa tokeni ya mazingira na hifadhi ukaguzi unaohitajika.
 
-**Detection:** provider audit na workflow logs hutoa attribution ya moja kwa moja; targets hutambua runner ASNs/ranges na stable request grammar. **Capture-resilient OPSEC:** usiweke field-device, signing, wallet au cloud-administrator secrets kwenye runner variables. **Monitoring:** hitaji branch/environment approval na alert on workflow edits, fork execution, secret reads na unexpected destinations.
+**Ugunduzi:** ukaguzi wa mtoa huduma na kumbukumbu za mtiririko wa kazi hutoa uhusishaji wa moja kwa moja; malengo hutambua ASN/masafa ya runner na muundo thabiti wa maombi. **OPSEC inayostahimili kunaswa:** usiweke kamwe siri za kifaa cha uwandani, utiaji sahihi, pochi au msimamizi wa wingu kwenye vigezo vya runner. **Ufuatiliaji:** hitaji idhini ya tawi/mazingira na toa tahadhari kuhusu mabadiliko ya mtiririko wa kazi, utekelezaji wa fork, usomaji wa siri na malengo yasiyotarajiwa.
 
-## Non-IP local first hop to an owned gateway
+## <span class="translation-source-anchor" id="non-ip-local-first-hop-to-an-owned-gateway"></span>Njia ya kwanza ya ndani isiyotumia IP kwenda kwenye lango linalomilikiwa
 
-**Mechanics:** Bluetooth mesh, Wi-Fi Aware/Direct, low-power radio au serial/optical link hubeba bounded messages kutoka nearby sensor kwenda owner-approved Internet gateway. Field device yenyewe haina Internet route; gateway ndiyo egress pekee. Radio range na protocol limits hufanya huu kuwa telemetry/store-and-forward design, si interactive anonymous Internet.
+**Mbinu:** Bluetooth mesh, Wi-Fi Aware/Direct, redio yenye matumizi madogo ya nishati au kiungo cha serial/optical husafirisha ujumbe wenye kikomo kutoka kwenye kihisi kilicho karibu hadi kwenye lango la Intaneti lililoidhinishwa na mmiliki. Kifaa cha uwandani chenyewe hakina njia ya Intaneti; lango pekee ndilo linalotoa egress. Masafa ya redio na vikomo vya itifaki hufanya huu kuwa usanifu wa telemetry/kuhifadhi na kusambaza, si Intaneti shirikishi isiyojulikana.
 
-**Pros:** huondoa Internet stack na credentials kutoka field device ndogo; low power; gateway huweka policy katikati; inaweza kuvuka temporary dead zones.
+**Faida:** huondoa mpororo wa itifaki ya Intaneti na vitambulisho vya kuingia kwenye kifaa kidogo zaidi cha uwandani; matumizi madogo ya nishati; lango huweka sera kuu; linaweza kuvuka maeneo ya muda yasiyo na huduma.
 
-**Cons:** RF/physical discovery, pairing na device identifiers; bandwidth na range ndogo; gateway bado huunganisha messages zote; spectrum na encryption restrictions hutofautiana; capture inaweza kufichua queued data.
+**Hasara:** ugunduzi wa RF/kimwili, uoanisha na vitambulisho vya vifaa; kipimo data na masafa madogo; lango bado huunganisha ujumbe wote; vizuizi vya masafa na usimbaji fiche hutofautiana; kunaswa kunaweza kufichua data iliyo kwenye foleni.
 
-**Procedure:** (1) pata site na spectrum approval; (2) pair owned sensor moja na owned gateway moja kwa unique keys; (3) fafanua signed fixed-size message types, TTL na rate; (4) usipe sensor default IP route; (5) acha gateway i-forward kwenda owned collector pekee; (6) test replay, range loss na gateway outage; (7) inventory na retrieve devices zote mbili.
+**Utaratibu:** (1) pata idhini ya eneo na matumizi ya masafa; (2) oanisha kihisi kimoja kinachomilikiwa na lango moja linalomilikiwa kwa kutumia funguo za kipekee; (3) fafanua aina za ujumbe zenye ukubwa usiobadilika zilizotiwa sahihi, TTL na kiwango; (4) usipe kihisi njia chaguomsingi ya IP; (5) ruhusu lango kusambaza tu kwa mkusanyaji data anayemilikiwa; (6) jaribu uchezaji upya, kupotea kwa masafa na hitilafu ya lango; (7) orodhesha na kurejesha vifaa vyote viwili.
 
-**Detection:** RF survey, pairing database, physical inspection na gateway process/flow logs hufichua path. **Capture-resilient OPSEC:** sensor ishikilie pairwise key na bounded encrypted queue pekee, kamwe operator, Wi-Fi, cellular au controller credentials. **Monitoring:** alert on new peers, sequence rollback, key failure, unusual RF rate na messages zinazofika kupitia unregistered gateway.
+**Ugunduzi:** uchunguzi wa RF, hifadhidata ya uoanishaji, ukaguzi wa kimwili na kumbukumbu za mchakato/mtiririko wa lango hufichua njia. **OPSEC inayostahimili kunaswa:** kihisi huhifadhi ufunguo wake wa jozi pekee na foleni fiche yenye kikomo, wala kamwe vitambulisho vya mwendeshaji, Wi-Fi, mtandao wa simu au kidhibiti. **Ufuatiliaji:** toa tahadhari kuhusu rika jipya, kurudi nyuma kwa mfuatano, hitilafu ya ufunguo, kiwango kisicho cha kawaida cha RF na ujumbe unaofika kupitia lango lisilosajiliwa.
 
-## Capture/compromise exposure matrix
+## <span class="translation-source-anchor" id="capturecompromise-exposure-matrix"></span>Matriki ya ufichuzi wa kunaswa/kuingiliwa
 
-Jedwali hili hutumia capture-resilience check kwa kila family hapo juu. “Minimize” inamaanisha kupunguza secrets na blast radius kwenye assets zilizoidhinishwa; kamwe haimaanishi kufuta ushahidi au kujificha dhidi ya investigation.
+Jedwali hili hutumia ukaguzi wa ustahimilivu wa kunaswa kwa kila kundi lililo hapo juu. “Punguza” humaanisha kupunguza siri na eneo la athari kwenye rasilimali zilizoidhinishwa; kamwe haimaanishi kufuta ushahidi au kujificha dhidi ya uchunguzi.
 
-| Technique family | A captured endpoint/relay can reveal | Minimum authorized control |
+| Familia ya mbinu | Endpoint/relay iliyokamatwa inaweza kufichua | Udhibiti wa chini kabisa ulioidhinishwa |
 |---|---|---|
-| NAT/CGNAT, public Wi-Fi, travel router | known networks, DHCP/portal history, MACs, tunnel peer | separate organization device; private MAC where supported; no personal accounts; controller inventory |
-| VPN, VPS, HTTP/SOCKS/SSH, multi-hop | provider/hostnames, keys, routes, logs and adjacent hop | one identity per engagement; short TTL; narrow routes; broker-side revocation; no master keys |
-| OHTTP/ODoH, MASQUE, split-provider relay | relay/gateway configuration, application identifiers and cached requests | minimize payload identifiers; pin approved config; bounded cache; strict no-direct fallback |
-| Tor, bridge, onion service, I2P, mixnet, GNUnet | installed software, bridge/onion material, local state and peer history | standard client; separate service keys; encrypted minimal state; rotate compromised service identity |
-| Remote browser/VDI/jump host | workspace token, clipboard/files and remote tenant | phishing-resistant MFA at gateway; disabled transfer channels; rapid session revocation |
-| Cellular, satellite, private APN | SIM/eSIM, IMEI/terminal identity, provider and approximate location | organization contract; no personal co-location; narrow APN/overlay policy; provider suspension runbook |
-| Residential/cooperative proxy, ORB lab | agent identity, controller/next hop, cached traffic | only consented/owned nodes; signed agent; per-node credential; controller-held participant mapping |
-| CDN/fronting, fast flux, serverless | tenant/origin/config, API tokens, deployment and billing references | dedicated project; least-privilege role; short-lived deploy token; provider audit retained centrally |
-| Dead drop, pull mailbox, store-and-forward | object names, queue, cached jobs/results and custody data | signed bounded jobs; TTL; encrypted cache; separate producer identity; immutable server logs |
-| Drop, nearest-neighbor, long-range bridge | serial/radio/SSID/peer, device key, physical placement artifacts | written placement; unique device identity; no operator secret; tamper/state telemetry; revoke and recover |
-| TURN, reverse overlay, dual-uplink | realm/broker, device credential, peer/route and uplink profiles | outbound-only narrow service; short-lived device credential; independent operator login; fail-closed paths |
-| IPv6 temporary addressing | profiles, prefix history and endpoint/application state | treat as anti-tracking only; preserve network logs; pair with endpoint compartmentation |
-| Pluggable transport/refraction lab | bridge/broker/decoy settings, Tor state and research keys | standard client or isolated lab; no personal browser state; no production signaling |
-| IPFS/PIR/fetcher | requested CID/query client, cached content, gateway or service token | encrypted bounded cache; public-only parameters; short-lived allowlisted service token |
-| Anycast/QUIC/MPTCP | service nodes, connection IDs, resumable state and every known path | regional identity only; short resumption lifetime; central route/session revocation |
-| Managed CI/CD runner | repository, workflow, provider token, logs and artifacts | least-privilege workflow; no production/field/wallet secrets; environment approval |
-| Non-IP local hop | radio peer, pairwise key, queued messages and gateway identity | unique pairwise key; fixed message schema; no Wi-Fi/cellular/operator credential |
+| NAT/CGNAT, Wi-Fi ya umma, rauta ya usafiri | mitandao inayojulikana, historia ya DHCP/portal, MAC, rika la handaki | kifaa tofauti cha shirika; MAC ya faragha inapoungwa mkono; hakuna akaunti binafsi; orodha ya vifaa ya kidhibiti |
+| VPN, VPS, HTTP/SOCKS/SSH, njia nyingi | mtoa huduma/majina ya host, funguo, njia, kumbukumbu na hop jirani | utambulisho mmoja kwa kila kazi; TTL fupi; njia finyu; kubatilisha kupitia broker; hakuna funguo kuu |
+| OHTTP/ODoH, MASQUE, relay ya watoa huduma tofauti | usanidi wa relay/lango, vitambulisho vya programu na maombi yaliyowekwa kwenye kache | punguza vitambulisho vya malipo; funga kwenye usanidi ulioidhinishwa; kache yenye kikomo; njia mbadala ya moja kwa moja izuiwe kabisa |
+| Tor, daraja, huduma ya onion, I2P, mixnet, GNUnet | programu iliyosakinishwa, nyenzo za daraja/onion, hali ya ndani na historia ya rika | mteja sanifu; funguo tofauti za huduma; hali fiche na ndogo; zungusha utambulisho wa huduma ulioathiriwa |
+| Kivinjari cha mbali/VDI/host ya kurukia | tokeni ya eneo la kazi, ubao wa kunakili/faili na mpangaji wa mbali | MFA inayostahimili wizi wa hadaa kwenye lango; njia za uhamishaji zimezimwa; kubatilisha kipindi haraka |
+| Mtandao wa simu, setilaiti, APN binafsi | SIM/eSIM, utambulisho wa IMEI/terminal, mtoa huduma na eneo la takriban | mkataba wa shirika; hakuna kuwepo pamoja na matumizi binafsi; sera finyu ya APN/overlay; utaratibu wa kusimamisha huduma kwa mtoa huduma |
+| Proksi ya makazi/ushirika, maabara ya ORB | utambulisho wa wakala, kidhibiti/hop inayofuata, trafiki iliyowekwa kwenye kache | nodi zilizoidhinishwa/zinazomilikiwa tu; wakala aliyetiwa sahihi; kitambulisho kwa kila nodi; ramani ya washiriki ihifadhiwe na kidhibiti |
+| CDN/fronting, fast flux, serverless | mpangaji/asili/usanidi, tokeni za API, marejeo ya utekelezaji na malipo | mradi maalum; jukumu lenye ruhusa ndogo kabisa; tokeni ya utekelezaji ya muda mfupi; ukaguzi wa mtoa huduma uhifadhiwe katikati |
+| Dead drop, kisanduku cha barua cha pull, uhifadhi-na-usambazaji | majina ya vitu, foleni, kazi/matokeo yaliyowekwa kwenye kache na data ya utunzaji | kazi zilizotiwa sahihi zenye mipaka; TTL; kache fiche; utambulisho tofauti wa mtayarishaji; kumbukumbu za seva zisizobadilika |
+| Drop, jirani wa karibu, daraja la masafa marefu | serial/redio/SSID/rika, ufunguo wa kifaa, mabaki ya uwekaji halisi | uwekaji wa maandishi; utambulisho wa kifaa wa kipekee; hakuna siri ya mwendeshaji; telemetry ya kuingiliwa/hali; batilisha na kurejesha |
+| TURN, overlay ya kurudi nyuma, uplink mbili | realm/broker, kitambulisho cha kifaa, rika/njia na wasifu wa uplink | huduma finyu ya trafiki inayotoka pekee; kitambulisho cha kifaa cha muda mfupi; kuingia kwa mwendeshaji kwa kujitegemea; njia zifeli kwa usalama |
+| Anwani za muda za IPv6 | wasifu, historia ya kiambishi awali na hali ya endpoint/programu | zichukulie kama hatua ya kuzuia ufuatiliaji pekee; hifadhi kumbukumbu za mtandao; ziunganishe na utenganishaji wa endpoint |
+| Usafirishaji unaoweza kubadilishwa/maabara ya refraction | mipangilio ya daraja/broker/decoy, hali ya Tor na funguo za utafiti | mteja sanifu au maabara iliyotengwa; hakuna hali ya kivinjari binafsi; hakuna ishara za uzalishaji |
+| IPFS/PIR/kichota data | CID/hoja iliyoombwa na mteja, maudhui yaliyowekwa kwenye kache, lango au tokeni ya huduma | kache fiche yenye kikomo; vigezo vya umma pekee; tokeni ya huduma iliyoruhusiwa kwa muda mfupi |
+| Anycast/QUIC/MPTCP | nodi za huduma, vitambulisho vya muunganisho, hali inayoweza kurejeshwa na kila njia inayojulikana | utambulisho wa kikanda pekee; muda mfupi wa kurejesha kipindi; kubatilisha njia/vipindi kupitia kituo kikuu |
+| Runner ya CI/CD inayosimamiwa | hazina, mtiririko wa kazi, tokeni ya mtoa huduma, kumbukumbu na vitu vya matokeo | mtiririko wa kazi wenye ruhusa ndogo kabisa; hakuna siri za uzalishaji/uwandani/pochi; idhini ya mazingira |
+| Njia ya ndani isiyotumia IP | rika la redio, ufunguo wa jozi, ujumbe ulio kwenye foleni na utambulisho wa lango | ufunguo wa jozi wa kipekee; muundo thabiti wa ujumbe; hakuna kitambulisho cha Wi-Fi/mtandao wa simu/mwendeshaji |
 
-## Monitoring possible discovery for every access family
+## <span class="translation-source-anchor" id="monitoring-possible-discovery-for-every-access-family"></span>Ufuatiliaji wa uwezekano wa kugunduliwa kwa kila familia ya ufikiaji
 
-Hakuna client-side test inayothibitisha kuwa investigator au defender anatazama. Monitor changes kwenye systems zinazo-owned na engagement, zithibitishe na controller/client, na simamisha badala ya kuwaprobe observers. Rows zifuatazo zinahusisha techniques zote hapo juu; zichanganye na [field-node alert states and response runbook](capture-resilient-authorized-field-nodes.md#monitoring-for-discovery-loss-or-compromise).
+Hakuna jaribio la upande wa mteja linalothibitisha kuwa mchunguzi au mlinzi anafuatilia. Fuatilia mabadiliko katika mifumo inayomilikiwa na kazi, yathibitishe kwa kidhibiti/mteja, na usimame badala ya kuchunguza wanaokuchunguza. Safu zilizo hapa chini zinajumuisha kila mbinu iliyo hapo juu; zichanganye na [hali za tahadhari za nodi za uwandani na utaratibu wa kukabiliana](capture-resilient-authorized-field-nodes.md#monitoring-for-discovery-loss-or-compromise).
 
-| Covered techniques | Safe controller-side signals | Quarantine/stop condition |
+| Mbinu zilizojumuishwa | Ishara salama za upande wa kidhibiti | Sharti la kuweka karantini/kusimamisha |
 |---|---|---|
-| NAT/CGNAT, public/guest Wi-Fi, travel router, cellular/eSIM, satellite, private APN | lease/portal/carrier session, public tuple, BSSID/cell/path change, provider notice | unapproved network/SIM/device, unexplained relocation or provider/SOC escalation |
-| VPN/VPS, HTTP/SOCKS/SSH, multi-hop, residential/cooperative proxy | peer authentication, tunnel state, route/DNS leaks, new admin/API event, complaint | duplicate/stolen credential, unknown administrator, direct fallback or out-of-scope egress |
-| OHTTP/ODoH/ECH, MASQUE, split-provider relay, TURN | relay/gateway allocation, key/config version, unsupported direct connection, error/replay rate | key mismatch, direct fallback, unknown realm/peer or provider abuse notice |
-| Tor Browser, bridges, Snowflake/WebTunnel/obfs4/meek, VPN±Tor, onion service | bootstrap state, circuit failure, onion descriptor/service health and owned canary page | personal-account crossover, unexpected non-Tor connection or compromised service key |
-| I2P, mixnet, GNUnet, mesh/store-forward, non-IP local hop | peer set, queue age/sequence, gateway arrival, radio association and content hash | unknown peer/gateway, sequence rollback, unauthorized content or missing custody record |
-| Remote browser/VDI/jump host, CI/CD runner, serverless | IdP session, workflow/image/config change, new token use, artifact/export and cloud audit | unknown login/workflow edit, secret read, unexpected destination or project-role escalation |
-| ORB lab, fast flux/DGA, CDN/fronting, dead drop/pull mailbox | owned node inventory, DNS/edge/object access, controller graph, job signature and TTL | unknown node/origin/object writer, unsigned/replayed job, topology escape from lab |
-| Drop/nearest-neighbor/long-range bridge/outbound overlay/dual uplink | signed heartbeat, boot/config hash, enclosure state, AP/switch context, duplicate identity | moved/opened node, unexpected boot/hash/path, sentinel use or site report |
-| IPv6 temporary addresses, QUIC migration, MPTCP | delegated prefix, connection ID/subflows, path-validation and broker session | impossible migration, simultaneous unapproved paths or session resumption after revoke |
-| IPFS/cache, PIR, constrained fetcher | CID/query-shape/root version, peer/gateway change, redirect/allowlist denial | unexpected pin/query/destination, unsigned dataset root or provider abuse notice |
-| Refraction/decoy-routing lab, anycast rendezvous | owned diversion decision, proxy arrival, BGP/RPKI origin, regional config digest | production-path signal, unknown route origin, region/config inconsistency |
+| NAT/CGNAT, Wi-Fi ya umma/ya wageni, rauta ya usafiri, mtandao wa simu/eSIM, setilaiti, APN binafsi | ukodishaji/sesheni ya portal/mtoa huduma, tuple ya umma, mabadiliko ya BSSID/seli/njia, notisi ya mtoa huduma | mtandao/SIM/kifaa kisichoidhinishwa, kuhamishwa kusikoelezeka au ongezeko la hatua za mtoa huduma/SOC |
+| VPN/VPS, HTTP/SOCKS/SSH, njia nyingi, proksi ya makazi/ushirika | uthibitishaji wa rika, hali ya handaki, uvujaji wa njia/DNS, tukio jipya la msimamizi/API, malalamiko | kitambulisho kilichorudiwa/kuibiwa, msimamizi asiyejulikana, njia mbadala ya moja kwa moja au egress iliyo nje ya wigo |
+| OHTTP/ODoH/ECH, MASQUE, relay ya watoa huduma tofauti, TURN | mgao wa relay/lango, toleo la ufunguo/usanidi, muunganisho wa moja kwa moja usiotumika, kiwango cha hitilafu/uchezaji upya | kutolingana kwa ufunguo, njia mbadala ya moja kwa moja, realm/rika isiyojulikana au notisi ya matumizi mabaya ya mtoa huduma |
+| Tor Browser, madaraja, Snowflake/WebTunnel/obfs4/meek, VPN±Tor, huduma ya onion | hali ya kuanzisha, hitilafu ya saketi, afya ya maelezo ya onion/huduma na ukurasa wa canary unaomilikiwa | matumizi ya akaunti binafsi kuvuka mipaka, muunganisho usiotarajiwa usiotumia Tor au ufunguo wa huduma ulioathiriwa |
+| I2P, mixnet, GNUnet, mesh/kuhifadhi-na-kusambaza, njia ya ndani isiyotumia IP | seti ya rika, umri/mfuatano wa foleni, kuwasili kwenye lango, uhusiano wa redio na hash ya maudhui | rika/lango lisilojulikana, kurudi nyuma kwa mfuatano, maudhui yasiyoidhinishwa au rekodi ya utunzaji iliyokosekana |
+| Kivinjari cha mbali/VDI/host ya kurukia, runner ya CI/CD, serverless | kipindi cha IdP, mabadiliko ya mtiririko wa kazi/picha/usanidi, matumizi mapya ya tokeni, ukaguzi wa vitu vya matokeo/uhamishaji na wingu | kuingia/uhariri wa mtiririko wa kazi usiojulikana, usomaji wa siri, lengwa lisilotarajiwa au kupandishwa kwa jukumu la mradi |
+| Maabara ya ORB, fast flux/DGA, CDN/fronting, dead drop/kisanduku cha barua cha pull | orodha ya nodi zinazomilikiwa, ufikiaji wa DNS/ukingo/kitu, grafu ya kidhibiti, sahihi ya kazi na TTL | nodi/asili/mwandikaji wa kitu asiyejulikana, kazi isiyotiwa sahihi/iliyochezwa upya, topolojia kutoka nje ya maabara |
+| Drop/daraja la jirani wa karibu/masafa marefu/overlay ya trafiki inayotoka/uplink mbili | heartbeat iliyotiwa sahihi, hash ya kuwasha/usanidi, hali ya kifuniko, muktadha wa AP/swichi, utambulisho ulionakiliwa | nodi iliyohamishwa/kufunguliwa, kuwasha/hash/njia isiyotarajiwa, matumizi ya sentinel au ripoti ya eneo |
+| Anwani za muda za IPv6, uhamaji wa QUIC, MPTCP | kiambishi awali kilichokabidhiwa, kitambulisho cha muunganisho/vijitiririko vidogo, uthibitishaji wa njia na kipindi cha broker | uhamaji usiowezekana, njia zisizoidhinishwa za wakati mmoja au urejeshaji wa kipindi baada ya kubatilishwa |
+| IPFS/kache, PIR, kichota data chenye vizuizi | CID/umbo la hoja/toleo la mzizi, mabadiliko ya rika/lango, uelekezaji upya/kukataliwa kwa orodha ya ruhusa | pin/hoja/lengwa lisilotarajiwa, mzizi wa seti ya data usiotiiwa sahihi au notisi ya matumizi mabaya ya mtoa huduma |
+| Maabara ya uelekezaji wa refraction/decoy, rendezvous ya Anycast | uamuzi wa uelekezaji kando unaomilikiwa, kuwasili kwa proksi, asili ya BGP/RPKI, digest ya usanidi wa kikanda | ishara ya njia ya uzalishaji, asili ya njia isiyojulikana, kutolingana kwa eneo/usanidi |
 
-## Choosing and testing a path
+## <span class="translation-source-anchor" id="choosing-and-testing-a-path"></span>Kuchagua na kujaribu njia
 
-1. Taja observer wa kuondoa na data ya kuficha.
-2. Chagua family yenye complexity ndogo zaidi inayemwondoa.
-3. Chora observers wa source, entry, traversal, exit, DNS, account na payment.
-4. Tumia endpoint/application identity tofauti.
-5. Thibitisha IPv4, IPv6, DNS, WebRTC/application bypass na destination view.
-6. Vunja kila hop na thibitisha failure imefungwa.
-7. Linganisha logs katika kila component unayodhibiti.
-8. Rekodi timing, provider, endpoint na physical links zilizobaki.
+1. Taja mchunguzi unayetaka kumwondoa na data unayotaka kuficha.
+2. Chagua familia isiyo changamani zaidi inayomwondoa.
+3. Chora wachunguzi wa chanzo, kiingilio, njia ya kupita, njia ya kutoka, DNS, akaunti na malipo.
+4. Tumia utambulisho tofauti wa endpoint/programu.
+5. Thibitisha IPv4, IPv6, DNS, WebRTC/kukwepa kwa programu na mwonekano wa lengwa.
+6. Vunja kila hop na uthibitishe kuwa hitilafu inafungwa kwa usalama.
+7. Linganisha kumbukumbu za kila kipengele unachodhibiti.
+8. Rekodi mabaki ya miunganiko ya muda, mtoa huduma, endpoint na kimwili.
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
-- [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
-- [3] [RFC 9298 — Proxying UDP in HTTP](https://www.rfc-editor.org/rfc/rfc9298.html) and [RFC 9484 — Proxying IP in HTTP](https://www.rfc-editor.org/rfc/rfc9484.html)
-- [4] [Tor Project — Tor protections](https://support.torproject.org/about-tor/introduction/protections/) and [Tor specification introduction](https://spec.torproject.org/intro/)
-- [5] [Tor Project — Unblocking Tor](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/)
-- [6] [Tor Project — Using Tor Browser with a VPN](https://support.torproject.org/tor-browser/general/vpn-with-tor/)
-- [7] [Tor Project — Onion services overview](https://community.torproject.org/onion-services/overview/)
-- [8] [I2P — Threat model](https://www.i2p.net/en/docs/overview/threat-model/)
-- [9] [Katzenpost — Threat model](https://katzenpost.network/docs/threat_model/)
-- [10] [GNUnet — Anonymous file sharing](https://docs.gnunet.org/master/users/fs.html) and [GNUnet VPN limitations](https://docs.gnunet.org/latest/users/vpn.html)
-- [11] [RFC 9230 — Oblivious DoH](https://www.rfc-editor.org/rfc/rfc9230.html) and [RFC 9849 — Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849.html)
-- [12] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/guide/security/secad8ce3233/web)
-- [13] [GSMA — Mandatory SIM registration](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/programme/digital-identity/mandatory-sim-registration-policy-and-regulatory-perspectives-in-the-absence-of-data-protection-laws/)
+- [1] [EFF — Kuchagua VPN inayokufaa](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
+- [2] [RFC 9458 — HTTP Isiyojulikana](https://www.rfc-editor.org/rfc/rfc9458.html)
+- [3] [RFC 9298 — Kuelekeza UDP kupitia HTTP](https://www.rfc-editor.org/rfc/rfc9298.html) and [RFC 9484 — Proxying IP in HTTP](https://www.rfc-editor.org/rfc/rfc9484.html)
+- [4] [Tor Project — Ulinzi wa Tor](https://support.torproject.org/about-tor/introduction/protections/) and [Tor specification introduction](https://spec.torproject.org/intro/)
+- [5] [Tor Project — Kuondoa vizuizi vya Tor](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/)
+- [6] [Tor Project — Kutumia Tor Browser pamoja na VPN](https://support.torproject.org/tor-browser/general/vpn-with-tor/)
+- [7] [Tor Project — Muhtasari wa huduma za Onion](https://community.torproject.org/onion-services/overview/)
+- [8] [I2P — Muundo wa tishio](https://www.i2p.net/en/docs/overview/threat-model/)
+- [9] [Katzenpost — Muundo wa tishio](https://katzenpost.network/docs/threat_model/)
+- [10] [GNUnet — Kushiriki faili bila kujulikana](https://docs.gnunet.org/master/users/fs.html) and [GNUnet VPN limitations](https://docs.gnunet.org/latest/users/vpn.html)
+- [11] [RFC 9230 — DoH Isiyojulikana](https://www.rfc-editor.org/rfc/rfc9230.html) and [RFC 9849 — Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849.html)
+- [12] [Usalama wa Majukwaa ya Apple — Usalama wa iCloud Private Relay](https://support.apple.com/guide/security/secad8ce3233/web)
+- [13] [GSMA — Usajili wa lazima wa SIM](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/programme/digital-identity/mandatory-sim-registration-policy-and-regulatory-perspectives-in-the-absence-of-data-protection-laws/)
 - [14] [Kaspersky Securelist — Satellite Turla](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
-- [15] [Google Cloud/Mandiant — China-nexus espionage actors use ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
-- [16] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
+- [15] [Google Cloud/Mandiant — Wahusika wa ujasusi wanaohusishwa na China wanatumia mitandao ya ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
+- [16] [MITRE ATT&CK — Kuficha kikoa cha mbele (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
 - [17] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)
-- [18] [Volexity — The Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
-- [19] [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [20] [WireGuard — Quick Start: NAT and Firewall Traversal Persistence](https://www.wireguard.com/quickstart/)
-- [21] [RFC 8981 — Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6](https://www.rfc-editor.org/rfc/rfc8981.html)
-- [22] [Tor Project — Pluggable transports and bridges](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/) and [Using Snowflake](https://support.torproject.org/anti-censorship/how-can-i-use-snowflake/)
-- [23] [Refraction Networking — project and deployment research](https://refraction.network/) and [Running Refraction Networking for Real](https://refraction.network/papers/deployment-pets20.pdf)
-- [24] [IPFS — HTTP Gateway concepts and request lifecycle](https://docs.ipfs.tech/concepts/ipfs-gateway/)
-- [25] [IETF PEARG — Private Information Retrieval overview](https://datatracker.ietf.org/meeting/121/materials/slides-121-pearg-call-me-by-my-name-simple-practical-private-information-retrieval-for-keyword-queries-00)
-- [26] [RFC 4786 — Operation of Anycast Services](https://www.rfc-editor.org/rfc/rfc4786.html)
-- [27] [RFC 9000 — QUIC connection migration](https://www.rfc-editor.org/rfc/rfc9000.html) and [RFC 8684 — Multipath TCP](https://www.rfc-editor.org/rfc/rfc8684.html)
-- [28] [GitHub — GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+- [18] [Volexity — Shambulio la Jirani wa Karibu](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
+- [19] [RFC 8656 — Uvukaji kwa Kutumia Relay kuzunguka NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [20] [WireGuard — Mwanzo wa Haraka: Kudumisha Uvukaji wa NAT na Firewall](https://www.wireguard.com/quickstart/)
+- [21] [RFC 8981 — Viendelezi vya Anwani za Muda kwa Usanidi Otomatiki wa Anwani Isiyo na Hali katika IPv6](https://www.rfc-editor.org/rfc/rfc8981.html)
+- [22] [Tor Project — Usafirishaji unaoweza kubadilishwa na madaraja](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/) and [Using Snowflake](https://support.torproject.org/anti-censorship/how-can-i-use-snowflake/)
+- [23] [Refraction Networking — Utafiti wa mradi na utekelezaji](https://refraction.network/) and [Running Refraction Networking for Real](https://refraction.network/papers/deployment-pets20.pdf)
+- [24] [IPFS — Dhana za HTTP Gateway na mzunguko wa ombi](https://docs.ipfs.tech/concepts/ipfs-gateway/)
+- [25] [IETF PEARG — Muhtasari wa Urejeshaji wa Taarifa Binafsi](https://datatracker.ietf.org/meeting/121/materials/slides-121-pearg-call-me-by-my-name-simple-practical-private-information-retrieval-for-keyword-queries-00)
+- [26] [RFC 4786 — Uendeshaji wa Huduma za Anycast](https://www.rfc-editor.org/rfc/rfc4786.html)
+- [27] [RFC 9000 — Uhamishaji wa muunganisho wa QUIC](https://www.rfc-editor.org/rfc/rfc9000.html) and [RFC 8684 — Multipath TCP](https://www.rfc-editor.org/rfc/rfc8684.html)
+- [28] [GitHub — Marejeleo ya runners zinazopangishwa na GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 {{#include ../banners/hacktricks-training.md}}

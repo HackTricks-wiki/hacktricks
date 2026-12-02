@@ -2,7 +2,7 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## **Maelezo ya Msingi**
+## <span class="translation-source-anchor" id="maelezo-ya-msingi"></span><span class="translation-source-anchor" id="basic-information"></span>**Taarifa za Msingi**
 
 **System Integrity Protection (SIP)** katika macOS ni utaratibu ulioundwa kuzuia hata watumiaji wenye mamlaka ya juu zaidi kufanya mabadiliko yasiyoidhinishwa kwenye folda muhimu za mfumo. Kipengele hiki kina jukumu muhimu katika kudumisha uadilifu wa mfumo kwa kuzuia vitendo kama vile kuongeza, kurekebisha au kufuta faili katika maeneo yaliyolindwa. Folda kuu zinazolindwa na SIP ni pamoja na:
 
@@ -11,197 +11,217 @@
 - **/sbin**
 - **/usr**
 
-Sheria zinazoongoza tabia ya SIP zimefafanuliwa katika faili ya usanidi iliyoko kwenye **`/System/Library/Sandbox/rootless.conf`**. Ndani ya faili hii, paths zilizo na kiambishi cha nyota (\*) hutambuliwa kama exceptions kwa vizuizi vingine vikali vya SIP.
+Sheria zinazoongoza tabia ya SIP zimefafanuliwa katika faili ya usanidi iliyoko kwenye **`/System/Library/Sandbox/rootless.conf`**. Ndani ya faili hii, njia zinazoanza na kinyota (\*) zimeainishwa kuwa vighairi vya vizuizi vikali vya SIP vinavyotumika kwa ujumla.
 
 Fikiria mfano ulio hapa chini:
+
 ```javascript
 /usr
 * /usr/libexec/cups
 * /usr/local
 * /usr/share/man
 ```
-Kipande hiki kinaonyesha kwamba ingawa SIP kwa ujumla hulinda directory ya **`/usr`**, kuna subdirectories maalum (`/usr/libexec/cups`, `/usr/local`, na `/usr/share/man`) ambako marekebisho yanaruhusiwa, kama inavyoonyeshwa na asterisk (\*) iliyo kabla ya paths zao.
 
-Ili kuthibitisha kama directory au file inalindwa na SIP, unaweza kutumia command ya **`ls -lOd`** kuangalia uwepo wa flag ya **`restricted`** au **`sunlnk`**. Kwa mfano:
+Kipande hiki kinaashiria kwamba ingawa SIP kwa ujumla hulinda saraka ya **`/usr`**, kuna saraka ndogo mahususi (`/usr/libexec/cups`, `/usr/local`, na `/usr/share/man`) ambamo marekebisho yanaruhusiwa, kama inavyoonyeshwa na kinyota (\*) kilicho kabla ya njia hizo.
+
+Ili kuthibitisha kama saraka au faili inalindwa na SIP, unaweza kutumia amri ya **`ls -lOd`** kuangalia kama kuna alama ya **`restricted`** au **`sunlnk`**. Kwa mfano:
+
 ```bash
 ls -lOd /usr/libexec/cups
 drwxr-xr-x  11 root  wheel  sunlnk 352 May 13 00:29 /usr/libexec/cups
 ```
-Katika hali hii, flag ya **`sunlnk`** inaashiria kwamba directory ya `/usr/libexec/cups` yenyewe **haiwezi kufutwa**, ingawa faili zilizo ndani yake zinaweza kuundwa, kurekebishwa au kufutwa.
+
+Katika hali hii, bendera ya **`sunlnk`** inaashiria kuwa saraka ya `/usr/libexec/cups` yenyewe **haiwezi kufutwa**, ingawa faili ndani yake zinaweza kuundwa, kurekebishwa au kufutwa.
 
 Kwa upande mwingine:
+
 ```bash
 ls -lOd /usr/libexec
 drwxr-xr-x  338 root  wheel  restricted 10816 May 13 00:29 /usr/libexec
 ```
-Hapa, flag ya **`restricted`** inaonyesha kwamba directory ya `/usr/libexec` inalindwa na SIP. Katika directory inayolindwa na SIP, faili haziwezi kuundwa, kurekebishwa, au kufutwa.
 
-Zaidi ya hayo, ikiwa faili ina **attribute** ya extended **attribute** **`com.apple.rootless`**, faili hiyo pia **italindwa na SIP**.
+Hapa, alama ya **`restricted`** inaonyesha kuwa saraka ya `/usr/libexec` inalindwa na SIP. Katika saraka inayolindwa na SIP, faili haziwezi kuundwa, kurekebishwa au kufutwa.
+
+Zaidi ya hayo, ikiwa faili ina **attribute** iliyopanuliwa ya **`com.apple.rootless`**, faili hiyo pia **italindwa na SIP**.
 
 > [!TIP]
-> Kumbuka kwamba **Sandbox** hook **`hook_vnode_check_setextattr`** huzuia jaribio lolote la kurekebisha extended attribute **`com.apple.rootless`.**
+> Kumbuka kuwa hook ya **Sandbox** **`hook_vnode_check_setextattr`** huzuia jaribio lolote la kurekebisha attribute iliyopanuliwa **`com.apple.rootless`.**
 
-**SIP pia hupunguza actions nyingine za root** kama vile:
+**SIP pia huzuia vitendo vingine vya root** kama vile:
 
 - Kupakia kernel extensions zisizoaminika
-- Kupata task-ports za processes zilizosainiwa na Apple
-- Kurekebisha variables za NVRAM
-- Kuruhusu kernel debugging
+- Kupata task-ports za michakato iliyosainiwa na Apple
+- Kurekebisha vigezo vya NVRAM
+- Kuruhusu utatuzi wa kernel
 
-Options huhifadhiwa katika nvram variable kama bitflag (`csr-active-config` kwenye Intel na `lp-sip0` husomwa kutoka kwenye Device Tree iliyo-bootiwa kwa ARM). Unaweza kupata flags katika XNU source code kwenye `csr.sh`:
+Chaguo huhifadhiwa katika kigezo cha nvram kama bitflag (`csr-active-config` kwenye Intel na `lp-sip0` husomwa kutoka kwenye Device Tree iliyowashwa kwa ARM). Unaweza kupata flag hizo kwenye msimbo wa chanzo wa XNU katika `csr.sh`:
 
 <figure><img src="../../../images/image (1192).png" alt=""><figcaption></figcaption></figure>
 
-### Hali ya SIP
+### <span class="translation-source-anchor" id="sip-status"></span>Hali ya SIP
 
-Unaweza kuangalia ikiwa SIP imewezeshwa kwenye mfumo wako kwa command ifuatayo:
+Unaweza kuangalia kama SIP imewashwa kwenye mfumo wako kwa kutumia amri ifuatayo:
+
 ```bash
 csrutil status
 ```
-Ikiwa unahitaji kuzima SIP, lazima uwashe upya kompyuta yako katika recovery mode (kwa kubonyeza Command+R wakati wa kuwasha), kisha utekeleze amri ifuatayo:
+
+Ikiwa unahitaji kuzima SIP, lazima uwashe upya kompyuta yako katika hali ya urejeshaji (kwa kubonyeza Command+R wakati wa kuwasha), kisha utekeleze amri ifuatayo:
+
 ```bash
 csrutil disable
 ```
-Ikiwa ungependa kuweka SIP ikiwa imewezeshwa lakini uondoe ulinzi wa debugging, unaweza kufanya hivyo kwa:
+
+Ikiwa ungependa SIP iendelee kuwezeshwa lakini uondoe ulinzi wa utatuzi, unaweza kufanya hivyo kwa:
+
 ```bash
 csrutil enable --without debug
 ```
-### Other Restrictions
 
-- **Huzuia upakiaji wa kernel extensions (kexts) ambazo hazijasainiwa**, na kuhakikisha kuwa extensions zilizothibitishwa pekee ndizo zinazoingiliana na system kernel.
-- **Huzuia debugging** ya macOS system processes, na kulinda core system components dhidi ya access na modification zisizoidhinishwa.
-- **Huzuia tools** kama dtrace kukagua system processes, na hivyo kulinda zaidi integrity ya utendaji wa system.
+### <span class="translation-source-anchor" id="other-restrictions"></span>Vizuizi Vingine
 
-[**Jifunze zaidi kuhusu SIP info katika mazungumzo haya**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)**.**<sup>[[1]](#references)</sup>
+- **Huzuia kupakia viendelezi vya kernel visivyosainiwa** (kexts), na kuhakikisha kuwa ni viendelezi vilivyothibitishwa pekee vinavyoingiliana na kernel ya mfumo.
+- **Huzuia utatuzi wa hitilafu** katika michakato ya mfumo wa macOS, na kulinda vipengele vya msingi vya mfumo dhidi ya ufikiaji na marekebisho yasiyoidhinishwa.
+- **Huzuia zana** kama vile dtrace kukagua michakato ya mfumo, na kulinda zaidi uadilifu wa utendakazi wa mfumo.
 
-### **SIP related Entitlements**
+[**Pata maelezo zaidi kuhusu SIP katika hotuba hii**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)**.**<sup>[[1]](#references)</sup>
 
-- `com.apple.rootless.xpc.bootstrap`: Control launchd
-- `com.apple.rootless.install[.heritable]`: Access file system
+### <span class="translation-source-anchor" id="sip-related-entitlements"></span>**Entitlements zinazohusiana na SIP**
+
+- `com.apple.rootless.xpc.bootstrap`: Kudhibiti launchd
+- `com.apple.rootless.install[.heritable]`: Kufikia mfumo wa faili
 - `com.apple.rootless.kext-management`: `kext_request`
-- `com.apple.rootless.datavault.controller`: Manage UF_DATAVAULT
-- `com.apple.rootless.xpc.bootstrap`: XPC setup capabilities
-- `com.apple.rootless.xpc.effective-root`: Root via launchd XPC
-- `com.apple.rootless.restricted-block-devices`: Access to raw block devices
-- `com.apple.rootless.internal.installer-equivalent`: Unfettered filesystem access
-- `com.apple.rootless.restricted-nvram-variables[.heritable]`: Full access to NVRAM
-- `com.apple.rootless.storage.label`: Modify files restricted by com.apple.rootless xattr with the corresponding label
-- `com.apple.rootless.volume.VM.label`: Maintain VM swap on volume
+- `com.apple.rootless.datavault.controller`: Kusimamia UF_DATAVAULT
+- `com.apple.rootless.xpc.bootstrap`: Uwezo wa kusanidi XPC
+- `com.apple.rootless.xpc.effective-root`: Root kupitia launchd XPC
+- `com.apple.rootless.restricted-block-devices`: Kufikia vifaa vya block ghafi
+- `com.apple.rootless.internal.installer-equivalent`: Ufikiaji usio na vizuizi wa mfumo wa faili
+- `com.apple.rootless.restricted-nvram-variables[.heritable]`: Ufikiaji kamili wa NVRAM
+- `com.apple.rootless.storage.label`: Kurekebisha faili zilizozuiwa na xattr ya com.apple.rootless yenye lebo husika
+- `com.apple.rootless.volume.VM.label`: Kudumisha ubadilishaji wa VM kwenye volume
 
-## SIP Bypasses
+## <span class="translation-source-anchor" id="sip-bypasses"></span>Mbinu za Kukwepa SIP
 
-Kukwepa SIP humwezesha attacker:
+Kukwepa SIP humwezesha mshambulizi:
 
-- **Kufikia User Data**: Kusoma user data nyeti kama mail, messages, na Safari history kutoka user accounts zote.
-- **TCC Bypass**: Kudhibiti moja kwa moja TCC (Transparency, Consent, and Control) database ili kutoa access isiyoidhinishwa kwa webcam, microphone, na resources nyingine.
-- **Kuanzisha Persistence**: Kuweka malware katika SIP-protected locations, na kuifanya iwe sugu dhidi ya kuondolewa, hata kwa root privileges. Hii pia inajumuisha uwezekano wa kuharibu Malware Removal Tool (MRT).
-- **Kupakia Kernel Extensions**: Ingawa kuna safeguards za ziada, kukwepa SIP hurahisisha mchakato wa kupakia unsigned kernel extensions.
+- **Kufikia Data ya Mtumiaji**: Kusoma data nyeti ya mtumiaji kama vile barua pepe, ujumbe na historia ya Safari kutoka akaunti zote za watumiaji.
+- **Kukwepa TCC**: Kudhibiti moja kwa moja hifadhidata ya TCC (Transparency, Consent, and Control) ili kutoa ufikiaji usioidhinishwa kwa kamera ya wavuti, maikrofoni na rasilimali nyingine.
+- **Kuweka Uendelevu**: Kuweka programu hasidi katika maeneo yanayolindwa na SIP, na kuifanya iwe sugu dhidi ya kuondolewa, hata kwa kutumia haki za root. Hii pia inajumuisha uwezekano wa kuchezea Malware Removal Tool (MRT).
+- **Kupakia Viendelezi vya Kernel**: Ingawa kuna ulinzi wa ziada, kukwepa SIP hurahisisha mchakato wa kupakia viendelezi vya kernel visivyosainiwa.
 
-### Installer Packages
+### <span class="translation-source-anchor" id="installer-packages"></span>Vifurushi vya Kisakinishi
 
-**Installer packages zilizosainiwa kwa certificate ya Apple** zinaweza kukwepa protections zake. Hii inamaanisha kuwa hata packages zilizosainiwa na standard developers zitazuiwa ikiwa zitajaribu kurekebisha SIP-protected directories.
+**Vifurushi vya kisakinishi vilivyosainiwa kwa cheti cha Apple** vinaweza kukwepa ulinzi wake. Hii inamaanisha kuwa hata vifurushi vilivyosainiwa na wasanidi programu wa kawaida vitazuiwa iwapo vitajaribu kurekebisha saraka zinazolindwa na SIP.
 
-### Inexistent SIP file
+### <span class="translation-source-anchor" id="inexistent-sip-file"></span>Faili ya SIP isiyokuwepo
 
-Loophole moja inayowezekana ni kwamba ikiwa file limeainishwa katika **`rootless.conf` lakini halipo kwa sasa**, linaweza kuundwa. Malware inaweza kutumia hili **kuanzisha persistence** kwenye system. Kwa mfano, malicious program inaweza kuunda .plist file katika `/System/Library/LaunchDaemons` ikiwa limeorodheshwa katika `rootless.conf` lakini halipo.
+Mwanya mmoja unaowezekana ni kwamba ikiwa faili imeainishwa katika **`rootless.conf` lakini haipo kwa sasa**, inaweza kuundwa. Programu hasidi inaweza kutumia fursa hii **kuweka uendelevu** kwenye mfumo. Kwa mfano, programu hasidi inaweza kuunda faili ya .plist katika `/System/Library/LaunchDaemons` ikiwa imeorodheshwa katika `rootless.conf` lakini haipo.
 
 ### com.apple.rootless.install.heritable
 
 > [!CAUTION]
-> Entitlement **`com.apple.rootless.install.heritable`** inaruhusu kukwepa SIP
+> Entitlement **`com.apple.rootless.install.heritable`** huruhusu kukwepa SIP
 
 #### [CVE-2019-8561](https://objective-see.org/blog/blog_0x42.html) <a href="#cve" id="cve"></a>
 
-Iligunduliwa kwamba iliwezekana **kubadilisha installer package baada ya system kuthibitisha** code yake **signature**, kisha system inge-install malicious package badala ya original. Kwa kuwa vitendo hivi vilitekelezwa na **`system_installd`**, vingeruhusu kukwepa SIP.<sup>[[2]](#references)</sup>
+Iligunduliwa kuwa iliwezekana **kubadilisha kifurushi cha kisakinishi baada ya mfumo kuthibitisha sahihi yake ya msimbo**, kisha mfumo ungesakinisha kifurushi hasidi badala ya kile cha awali. Kwa kuwa vitendo hivi vilitekelezwa na **`system_installd`**, vingeruhusu kukwepa SIP.<sup>[[2]](#references)</sup>
 
 #### [CVE-2020–9854](https://objective-see.org/blog/blog_0x4D.html) <a href="#cve-unauthd-chain" id="cve-unauthd-chain"></a>
 
-Ikiwa package ili-installiwa kutoka mounted image au external drive, **installer** inge-**execute** binary kutoka **hiyo file system** (badala ya SIP protected location), na hivyo kufanya **`system_installd`** i-execute arbitrary binary.<sup>[[3]](#references)</sup>
+Ikiwa kifurushi kilisakinishwa kutoka kwenye picha iliyowekwa (mounted image) au hifadhi ya nje, **kisakinishi** kinge**endesha** programu ya binary kutoka kwenye **mfumo huo wa faili** (badala ya eneo linalolindwa na SIP), na hivyo kufanya **`system_installd`** iendeshe programu ya binary yoyote.<sup>[[3]](#references)</sup>
 
 #### CVE-2021-30892 - Shrootless
 
-[**Researchers kutoka blog post hii**](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) waligundua vulnerability katika macOS System Integrity Protection (SIP) mechanism, iliyopewa jina la 'Shrootless' vulnerability. Vulnerability hii inahusu **`system_installd`** daemon, ambayo ina entitlement, **`com.apple.rootless.install.heritable`**, inayoruhusu child processes zake zote kukwepa SIP's file system restrictions.<sup>[[4]](#references)</sup>
+[**Watafiti wa chapisho hili la blogu**](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) waligundua udhaifu katika utaratibu wa macOS wa System Integrity Protection (SIP), uliopewa jina la udhaifu wa ‘Shrootless’. Udhaifu huu unahusu daemon ya **`system_installd`**, ambayo ina entitlement, **`com.apple.rootless.install.heritable`**, inayoruhusu michakato yake yote ya watoto kukwepa vizuizi vya mfumo wa faili vya SIP.<sup>[[4]](#references)</sup>
 
-**`system_installd`** daemon ita-install packages zilizosainiwa na **Apple**.
+Daemon ya **`system_installd`** husakinisha vifurushi vilivyosainiwa na **Apple**.
 
-Researchers waligundua kwamba wakati wa ku-install Apple-signed package (.pkg file), **`system_installd`** **hu-run** scripts zozote za **post-install** zilizojumuishwa kwenye package. Scripts hizi hu-execute na default shell, **`zsh`**, ambayo hu-**run** automatically commands kutoka kwenye **`/etc/zshenv`** file, ikiwa lipo, hata katika non-interactive mode. Tabia hii inaweza kutumiwa na attackers: kwa kuunda malicious `/etc/zshenv` file na kusubiri **`system_installd` i-invoke `zsh`**, wangeweza kufanya arbitrary operations kwenye device.<sup>[[4]](#references)</sup>
+Watafiti waligundua kuwa wakati wa kusakinisha kifurushi kilichosainiwa na Apple (faili ya .pkg), **`system_installd`** **huendesha** hati zozote za **baada ya usakinishaji** zilizojumuishwa kwenye kifurushi. Hati hizi huendeshwa na shell chaguomsingi, **`zsh`**, ambayo **huendesha** kiotomatiki amri kutoka kwenye faili ya **`/etc/zshenv`**, ikiwa ipo, hata katika hali isiyoingiliana. Washambuliaji wangeweza kutumia tabia hii vibaya: kwa kuunda faili hasidi ya `/etc/zshenv` na kusubiri **`system_installd` iitishe `zsh`**, wangeweza kutekeleza shughuli zozote kwenye kifaa.<sup>[[4]](#references)</sup>
 
-Zaidi ya hayo, iligunduliwa kwamba **`/etc/zshenv` inaweza kutumiwa kama general attack technique**, si kwa SIP bypass pekee. Kila user profile ina `~/.zshenv` file, ambalo hufanya kazi kwa njia sawa na `/etc/zshenv` lakini halihitaji root permissions. File hili linaweza kutumiwa kama persistence mechanism, liki-trigger kila `zsh` inapoanza, au kama privilege elevation mechanism. Ikiwa admin user anaelevate hadi root kwa kutumia `sudo -s` au `sudo <command>`, `~/.zshenv` file lita-trigger, na hivyo ku-elevate hadi root.<sup>[[4]](#references)</sup>
+Zaidi ya hayo, iligunduliwa kuwa **`/etc/zshenv` inaweza kutumiwa kama mbinu ya jumla ya kushambulia**, si kwa kukwepa SIP pekee. Wasifu wa kila mtumiaji una faili ya `~/.zshenv`, ambayo hufanya kazi kwa njia sawa na `/etc/zshenv` lakini haihitaji ruhusa za root. Faili hii inaweza kutumiwa kama njia ya kudumisha uwepo, ikianzishwa kila mara `zsh` inapoanza, au kama njia ya kuongeza marupurupu. Ikiwa mtumiaji msimamizi ataongeza marupurupu hadi root kwa kutumia `sudo -s` au `sudo <command>`, faili ya `~/.zshenv` itaanzishwa, na hivyo kuongeza marupurupu hadi root.<sup>[[4]](#references)</sup>
 
 #### [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
 
-Katika [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/) iligunduliwa kwamba mchakato huo huo wa **`system_installd`** bado ungeweza kutumiwa vibaya kwa sababu ulikuwa ukiweka **post-install script ndani ya random named folder iliyolindwa na SIP ndani ya `/tmp`**. Jambo ni kwamba **`/tmp` yenyewe hailindwi na SIP**, kwa hiyo iliwezekana **ku-mount** **virtual image juu yake**, kisha **installer** ingeweka humo **post-install script**, **ku-unmount** virtual image, **kuunda upya** **folders** zote na **kuongeza** **post installation** script yenye **payload** ya ku-execute.<sup>[[5]](#references)</sup>
+Katika [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/) iligunduliwa kuwa mchakato huo huo wa **`system_installd`** bado ungeweza kutumiwa vibaya kwa sababu ulikuwa ukiweka **hati ya baada ya usakinishaji ndani ya folda yenye jina nasibu, iliyolindwa na SIP, ndani ya `/tmp`**. Jambo ni kwamba **`/tmp` yenyewe hailindwi na SIP**, kwa hiyo iliwezekana **kuweka** **picha pepe** juu yake; kisha **kisakinishi** kingeweka humo **hati ya baada ya usakinishaji**, kinge**ondoa** picha pepe, kinge**unda upya** **folda** zote, na **kuongeza** hati ya **baada ya usakinishaji** iliyo na **payload** ya kutekelezwa.<sup>[[5]](#references)</sup>
 
-#### [fsck_cs utility](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
+#### <span class="translation-source-anchor" id="fsck_cs-utility"></span>[Zana ya fsck_cs](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
 
-Vulnerability ilitambuliwa ambapo **`fsck_cs`** ilidanganywa na kusababisha corruption ya file muhimu, kutokana na uwezo wake wa kufuata **symbolic links**. Specifically, attackers walitengeneza link kutoka _`/dev/diskX`_ kwenda kwenye file `/System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist`. Ku-execute **`fsck_cs`** kwenye _`/dev/diskX`_ kulisababisha corruption ya `Info.plist`. Integrity ya file hili ni muhimu kwa SIP (System Integrity Protection) ya operating system, ambayo inadhibiti upakiaji wa kernel extensions. Baada ya ku-corruptiwa, uwezo wa SIP wa kudhibiti kernel exclusions huathirika.<sup>[[6]](#references)</sup>
+Udhaifu uligunduliwa ambapo **`fsck_cs`** ilipotoshwa na kusababisha kuharibika kwa faili muhimu, kutokana na uwezo wake wa kufuata **viungo vya ishara**. Hasa, washambuliaji walitengeneza kiungo kutoka _`/dev/diskX`_ kwenda kwenye faili ya `/System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist`. Kuendesha **`fsck_cs`** kwenye _`/dev/diskX`_ kulisababisha kuharibika kwa `Info.plist`. Uadilifu wa faili hii ni muhimu kwa SIP (System Integrity Protection) ya mfumo wa uendeshaji, ambayo hudhibiti upakiaji wa viendelezi vya kernel. Mara faili hiyo inapoharibika, uwezo wa SIP wa kusimamia vizuizi vya kernel hudhoofika.<sup>[[6]](#references)</sup>
 
-Commands za kutumia vulnerability hii ni:
+Amri za kutumia vibaya udhaifu huu ni:
+
 ```bash
 ln -s /System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist /dev/diskX
 fsck_cs /dev/diskX 1>&-
 touch /Library/Extensions/
 reboot
 ```
-Kutumia udhaifu huu kuna madhara makubwa. Faili ya `Info.plist`, ambayo kwa kawaida husimamia ruhusa za kernel extensions, huwa haina ufanisi. Hii inajumuisha kutoweza kuweka baadhi ya extensions kwenye blacklist, kama vile `AppleHWAccess.kext`. Kwa hivyo, kwa kuwa mfumo wa udhibiti wa SIP hauko katika hali ya kufanya kazi, extension hii inaweza kupakiwa na kutoa read na write access isiyoidhinishwa kwa RAM ya mfumo.<sup>[[6]](#references)</sup>
 
-#### [Mount juu ya folda zinazolindwa na SIP](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+Unyonyaji wa udhaifu huu una madhara makubwa. Faili ya `Info.plist`, ambayo kwa kawaida husimamia ruhusa za viendelezi vya kernel, huwa haina athari tena. Hii inajumuisha kutoweza kuzuia viendelezi fulani, kama vile `AppleHWAccess.kext`. Kwa hiyo, mfumo wa udhibiti wa SIP unapokuwa haufanyi kazi, kiendelezi hiki kinaweza kupakiwa, na hivyo kutoa ufikiaji wa kusoma na kuandika RAM ya mfumo bila idhini.<sup>[[6]](#references)</sup>
 
-Iliwezekana ku-mount file system mpya juu ya **folda zinazolindwa na SIP ili kukwepa ulinzi**.<sup>[[1]](#references)</sup>
+#### <span class="translation-source-anchor" id="mount-juu-ya-folda-zinazolindwa-na-sip"></span><span class="translation-source-anchor" id="mount-over-sip-protected-folders"></span>[Weka mfumo wa faili juu ya folda zinazolindwa na SIP](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+
+Iliwezekana kuweka mfumo mpya wa faili juu ya **folda zinazolindwa na SIP ili kukwepa ulinzi**.<sup>[[1]](#references)</sup>
+
 ```bash
 mkdir evil
 # Add contento to the folder
 hdiutil create -srcfolder evil evil.dmg
 hdiutil attach -mountpoint /System/Library/Snadbox/ evil.dmg
 ```
-#### [Upgrader bypass (2016)](https://objective-see.org/blog/blog_0x14.html)
 
-Mfumo umewekwa kuwasha kutoka kwenye disk image ya installer iliyopachikwa ndani ya `Install macOS Sierra.app` ili kuboresha OS, kwa kutumia utility ya `bless`. Command iliyotumika ni kama ifuatavyo:<sup>[[7]](#references)</sup>
+#### <span class="translation-source-anchor" id="upgrader-bypass-2016"></span>[Kukwepa kisasishaji (2016)](https://objective-see.org/blog/blog_0x14.html)
+
+Mfumo umewekwa kuwasha kutoka kwenye taswira ya diski ya kisakinishi iliyopachikwa ndani ya `Install macOS Sierra.app` ili kuboresha mfumo wa uendeshaji, kwa kutumia huduma ya `bless`. Amri iliyotumiwa ni kama ifuatavyo:<sup>[[7]](#references)</sup>
+
 ```bash
 /usr/sbin/bless -setBoot -folder /Volumes/Macintosh HD/macOS Install Data -bootefi /Volumes/Macintosh HD/macOS Install Data/boot.efi -options config="\macOS Install Data\com.apple.Boot" -label macOS Installer
 ```
-Usalama wa mchakato huu unaweza kuathiriwa ikiwa mshambulizi atabadilisha upgrade image (`InstallESD.dmg`) kabla ya ku-boot. Mkakati huu unahusisha kubadilisha dynamic loader (dyld) na toleo hasidi (`libBaseIA.dylib`). Ubadilishaji huu husababisha code ya mshambulizi kutekelezwa installer inapoanzishwa.<sup>[[7]](#references)</sup>
 
-Code ya mshambulizi hupata udhibiti wakati wa mchakato wa upgrade, ikitumia imani ya mfumo kwa installer. Shambulio hilo huendelea kwa kubadilisha image ya `InstallESD.dmg` kupitia method swizzling, hasa ikilenga method ya `extractBootBits`. Hii huruhusu kuingizwa kwa code hasidi kabla disk image haijatumiwa.<sup>[[7]](#references)</sup>
+Usalama wa mchakato huu unaweza kuhatarishwa ikiwa mshambulizi atabadilisha picha ya uboreshaji (`InstallESD.dmg`) kabla ya kuwasha mfumo. Mbinu hii inahusisha kubadilisha kipakiaji chenye nguvu (dyld) na toleo hasidi (`libBaseIA.dylib`). Ubadilishaji huu husababisha msimbo wa mshambulizi kutekelezwa kisakinishi kinapoanzishwa.<sup>[[7]](#references)</sup>
 
-Zaidi ya hayo, ndani ya `InstallESD.dmg` kuna `BaseSystem.dmg`, ambayo hutumika kama root file system ya code ya upgrade. Kuingiza dynamic library ndani yake huruhusu code hasidi kufanya kazi ndani ya process yenye uwezo wa kubadilisha files za kiwango cha OS, jambo linaloongeza kwa kiasi kikubwa uwezekano wa mfumo kuathiriwa.<sup>[[7]](#references)</sup>
+Msimbo wa mshambulizi hupata udhibiti wakati wa mchakato wa uboreshaji, ukitumia vibaya imani ya mfumo kwa kisakinishi. Shambulio huendelea kwa kubadilisha picha ya `InstallESD.dmg` kupitia method swizzling, likilenga hasa method ya `extractBootBits`. Hii huruhusu msimbo hasidi kudungwa kabla picha ya diski haijatumiwa.<sup>[[7]](#references)</sup>
+
+Zaidi ya hayo, ndani ya `InstallESD.dmg` kuna `BaseSystem.dmg`, ambayo hutumika kama mfumo wa faili wa msingi wa msimbo wa uboreshaji. Kuingiza maktaba yenye nguvu ndani yake huruhusu msimbo hasidi kufanya kazi ndani ya mchakato unaoweza kubadilisha faili za kiwango cha OS, na hivyo kuongeza kwa kiasi kikubwa uwezekano wa mfumo kuhujumiwa.<sup>[[7]](#references)</sup>
 
 #### [systemmigrationd (2023)](https://www.youtube.com/watch?v=zxZesAN-TEk)
 
-Katika mazungumzo haya kutoka [**DEF CON 31**](https://www.youtube.com/watch?v=zxZesAN-TEk), inaonyeshwa jinsi **`systemmigrationd`** (ambayo inaweza bypass SIP) hutekeleza script ya **bash** na ya **perl**, ambazo zinaweza kutumiwa vibaya kupitia env variables **`BASH_ENV`** na **`PERL5OPT`**.<sup>[[8]](#references)</sup>
+Katika mazungumzo haya kutoka [**DEF CON 31**](https://www.youtube.com/watch?v=zxZesAN-TEk), inaonyeshwa jinsi **`systemmigrationd`** (inayoweza kukwepa SIP) inavyotekeleza hati ya **bash** na hati ya **perl**, ambazo zinaweza kutumiwa vibaya kupitia vigezo vya mazingira **`BASH_ENV`** na **`PERL5OPT`**.<sup>[[8]](#references)</sup>
 
 #### CVE-2023-42860 <a href="#cve-a-detailed-look" id="cve-a-detailed-look"></a>
 
-Kama [**ilivyoelezwa kwa kina katika chapisho hili la blogu**](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts), script ya `postinstall` kutoka kwenye packages za `InstallAssistant.pkg` iliruhusiwa kutekeleza:<sup>[[9]](#references)</sup>
+Kama ilivyo [**fafanuliwa kwa kina katika chapisho hili la blogu**](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts), hati ya `postinstall` kutoka kwa vifurushi vya `InstallAssistant.pkg` iliruhusiwa kutekelezwa:<sup>[[9]](#references)</sup>
+
 ```bash
 /usr/bin/chflags -h norestricted "${SHARED_SUPPORT_PATH}/SharedSupport.dmg"
 ```
-na iliwezekana kuunda symlink katika `${SHARED_SUPPORT_PATH}/SharedSupport.dmg` ambayo ingemruhusu mtumiaji **kuondoa restriction kwenye faili yoyote, akipita ulinzi wa SIP**.<sup>[[9]](#references)</sup>
+
+na iliwezekana kuunda symlink katika `${SHARED_SUPPORT_PATH}/SharedSupport.dmg` ambayo ingemwezesha mtumiaji **kuondoa vizuizi kwa faili yoyote, na kukwepa ulinzi wa SIP**.<sup>[[9]](#references)</sup>
 
 ### **com.apple.rootless.install**
 
 > [!CAUTION]
-> Entitlement **`com.apple.rootless.install`** inaruhusu kupita SIP
+> Entitlement **`com.apple.rootless.install`** huruhusu kukwepa SIP
 
-Entitlement `com.apple.rootless.install` inajulikana kwa kupita System Integrity Protection (SIP) kwenye macOS. Hili lilitajwa hasa kuhusiana na [**CVE-2022-26712**](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/).<sup>[[10]](#references)</sup>
+Entitlement `com.apple.rootless.install` inajulikana kwa kukwepa System Integrity Protection (SIP) kwenye macOS. Hili lilitajwa hasa kuhusiana na [**CVE-2022-26712**](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/).<sup>[[10]](#references)</sup>
 
-Katika hali hii maalum, system XPC service iliyo kwenye `/System/Library/PrivateFrameworks/ShoveService.framework/Versions/A/XPCServices/SystemShoveService.xpc` ina entitlement hii. Hii inaruhusu process inayohusiana nayo kupita vikwazo vya SIP. Zaidi ya hayo, service hii ina method inayoruhusu kuhamisha faili bila kutekeleza hatua zozote za usalama.<sup>[[10]](#references)</sup>
+Katika kisa hiki mahususi, huduma ya mfumo ya XPC iliyo katika `/System/Library/PrivateFrameworks/ShoveService.framework/Versions/A/XPCServices/SystemShoveService.xpc` ina entitlement hii. Hii huwezesha mchakato unaohusiana kukwepa vizuizi vya SIP. Zaidi ya hayo, huduma hii ina mbinu inayoruhusu kuhamisha faili bila kutekeleza hatua zozote za usalama.<sup>[[10]](#references)</sup>
 
-## Sealed System Snapshots
+## <span class="translation-source-anchor" id="sealed-system-snapshots"></span>Picha za Mfumo Zilizofungwa
 
-Sealed System Snapshots ni feature iliyoletwa na Apple katika **macOS Big Sur (macOS 11)** kama sehemu ya utaratibu wake wa **System Integrity Protection (SIP)**, ili kutoa safu ya ziada ya usalama na uthabiti wa mfumo. Kimsingi, ni matoleo ya system volume yanayoweza kusomwa tu.
+Picha za Mfumo Zilizofungwa ni kipengele kilichoanzishwa na Apple katika **macOS Big Sur (macOS 11)** kama sehemu ya utaratibu wake wa **System Integrity Protection (SIP)** ili kuongeza safu nyingine ya usalama na uthabiti wa mfumo. Kimsingi, ni matoleo ya sauti ya mfumo yaliyo ya kusomeka tu.
 
-Hapa kuna maelezo zaidi:
+Huu hapa ni ufafanuzi wa kina zaidi:
 
-1. **Immutable System**: Sealed System Snapshots hufanya macOS system volume kuwa "immutable", kumaanisha kwamba haiwezi kurekebishwa. Hii huzuia mabadiliko yasiyoidhinishwa au ya kimakosa kwenye system ambayo yanaweza kuhatarisha usalama au uthabiti wa mfumo.
-2. **System Software Updates**: Unaposakinisha macOS updates au upgrades, macOS huunda system snapshot mpya. Kisha macOS startup volume hutumia **APFS (Apple File System)** kubadilisha kwenda kwenye snapshot hii mpya. Mchakato mzima wa kutumia updates huwa salama na wa kuaminika zaidi kwa sababu system inaweza kurejea kwenye snapshot ya awali ikiwa kuna tatizo lolote wakati wa update.
-3. **Data Separation**: Pamoja na dhana ya kutenganisha Data na System volume iliyoletwa katika macOS Catalina, feature ya Sealed System Snapshot huhakikisha kwamba data na settings zako zote zimehifadhiwa kwenye "**Data**" volume tofauti. Utenganishaji huu hufanya data yako ijitegemee kutoka kwa system, jambo linalorahisisha mchakato wa system updates na kuimarisha usalama wa system.
+1. **Mfumo Usio Badilika**: Picha za Mfumo Zilizofungwa hufanya sauti ya mfumo wa macOS kuwa “isiyobadilika”, kumaanisha kwamba haiwezi kurekebishwa. Hili huzuia mabadiliko yoyote yasiyoidhinishwa au ya bahati mbaya kwenye mfumo ambayo yanaweza kuhatarisha usalama au uthabiti wa mfumo.
+2. **Masasisho ya Programu ya Mfumo**: Unaposakinisha masasisho au visasisho vya macOS, macOS huunda picha mpya ya mfumo. Sauti ya kuwashia ya macOS hutumia **APFS (Apple File System)** kisha kubadilisha hadi picha hii mpya. Mchakato mzima wa kutumia masasisho huwa salama zaidi na wa kutegemewa zaidi kwa sababu mfumo unaweza kurudi kwenye picha ya awali iwapo jambo fulani litakwenda vibaya wakati wa usasishaji.
+3. **Utenganishaji wa Data**: Kwa kushirikiana na dhana ya kutenganisha sauti ya Data na sauti ya Mfumo iliyoanzishwa katika macOS Catalina, kipengele cha Picha ya Mfumo Iliyofungwa huhakikisha kwamba data na mipangilio yako yote huhifadhiwa kwenye sauti tofauti ya “**Data**”. Utenganishaji huu hufanya data yako iwe huru na mfumo, jambo linalorahisisha mchakato wa masasisho ya mfumo na kuimarisha usalama wa mfumo.
 
-Kumbuka kwamba snapshots hizi zinasimamiwa kiotomatiki na macOS na hazitumii nafasi ya ziada kwenye disk yako, kutokana na uwezo wa APFS wa kushiriki nafasi. Ni muhimu pia kutambua kwamba snapshots hizi ni tofauti na **Time Machine snapshots**, ambazo ni backups za system nzima zinazoweza kufikiwa na mtumiaji.
+Kumbuka kwamba macOS hudhibiti picha hizi kiotomatiki na hazichukui nafasi ya ziada kwenye diski yako, kutokana na uwezo wa APFS wa kushiriki nafasi. Ni muhimu pia kutambua kwamba picha hizi ni tofauti na **picha za Time Machine**, ambazo ni nakala rudufu za mfumo mzima zinazoweza kufikiwa na mtumiaji.
 
-### Kagua Snapshots
+### <span class="translation-source-anchor" id="kagua-snapshots"></span><span class="translation-source-anchor" id="check-snapshots"></span>Kukagua Picha
 
-Command **`diskutil apfs list`** huorodhesha **maelezo ya APFS volumes** na mpangilio wake:
+Amri **`diskutil apfs list`** huorodhesha **maelezo ya sauti za APFS** na mpangilio wake:
 
 <pre><code>+-- Container disk3 966B902E-EDBA-4775-B743-CF97A0556A13
 |   ====================================================
@@ -231,41 +251,44 @@ Command **`diskutil apfs list`** huorodhesha **maelezo ya APFS volumes** na mpan
 </strong><strong>|   |   Snapshot Sealed:           Yes
 </strong>[...]
 +-> Volume disk3s5 281959B7-07A1-4940-BDDF-6419360F3327
-|   ---------------------------------------------------
-|   APFS Volume Disk (Role):   disk3s5 (Data)
-|   Name:                      Macintosh HD - Data (Case-insensitive)
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk3s5 (Data)
+    |   Name:                      Macintosh HD - Data (Case-insensitive)
 <strong>    |   Mount Point:               /System/Volumes/Data
 </strong><strong>    |   Capacity Consumed:         412071784448 B (412.1 GB)
 </strong>    |   Sealed:                    No
-|   FileVault:                 Yes (Unlocked)
-|   Encrypted:                 No
+    |   FileVault:                 Yes (Unlocked)
 </code></pre>
 
-Katika output ya awali, inawezekana kuona kwamba **locations zinazoweza kufikiwa na mtumiaji** zime-mount chini ya `/System/Volumes/Data`.
+Katika matokeo yaliyotangulia, inawezekana kuona kwamba **maeneo yanayoweza kufikiwa na mtumiaji** yamewekwa chini ya `/System/Volumes/Data`.
 
-Zaidi ya hayo, **macOS System volume snapshot** ime-mount katika `/` na ni **sealed** (imesainiwa cryptographically na OS). Kwa hiyo, ikiwa SIP itapitiwa na snapshot hiyo kurekebishwa, **OS haitawaka tena**.
+Zaidi ya hayo, **snapshot ya volume ya Mfumo ya macOS** imewekwa kwenye `/` na **imefungwa** (imesainiwa kwa njia ya kriptografia na OS). Kwa hiyo, SIP ikikwepwa na snapshot hiyo ikabadilishwa, **OS haitawasha tena**.
 
-Pia inawezekana **kuthibitisha kwamba seal imewashwa** kwa kuendesha:
+Pia inawezekana **kuthibitisha kwamba seal imewashwa** kwa kutekeleza:
+
 ```bash
 csrutil authenticated-root status
 Authenticated Root status: enabled
 ```
-Zaidi ya hayo, snapshot disk pia imewekwa kama **read-only**:
+
+Zaidi ya hayo, diski ya snapshot pia imewekwa katika hali ya **kusoma tu**:
+
 ```bash
 mount
 /dev/disk3s1s1 on / (apfs, sealed, local, read-only, journaled)
 ```
-## Marejeleo
 
-- [1] [SyScan360 - Stefan Esser - OS X El Capitan inazamisha S\H/IP](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
+
+- [1] [SyScan360 - Stefan Esser - OS X El Capitan ikizamisha S\H/IP](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
 - [2] [CVE-2019-8561 - Blogu ya Objective-See](https://objective-see.org/blog/blog_0x42.html)
-- [3] [CVE-2020–9854: "Unauthd" bugs za mantiki (tatu) ftw! - Blogu ya Objective-See](https://objective-see.org/blog/blog_0x4D.html)
-- [4] [Microsoft inagundua vulnerability mpya ya macOS, Shrootless, inayoweza kufanya bypass ya System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
+- [3] [CVE-2020–9854: Hitilafu tatu za mantiki za "Unauthd" ftw! - Blogu ya Objective-See](https://objective-see.org/blog/blog_0x4D.html)
+- [4] [Microsoft yagundua udhaifu mpya wa macOS, Shrootless, ambao unaweza kukwepa System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 - [5] [Uchambuzi wa Kiufundi: CVE-2022-22583 - Perception Point](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
-- [6] [Usalama wa rootless wa Apple usio na matunda wavunjwa na code inayotoshea kwenye tweet - The Register](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
-- [7] [\[0day\] Kufanya bypass ya Apple's System Integrity Protection - Blogu ya Objective-See](https://objective-see.org/blog/blog_0x14.html)
-- [8] [DEF CON 31 - Kupata Migraine - Unique SIP Bypass kwenye MacOS - Or, Pearse, Bohra](https://www.youtube.com/watch?v=zxZesAN-TEk)
-- [9] [Apple inapunguza vulnerabilities katika Installer Scripts - Blogu ya Kandji](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts)
-- [10] [CVE-2022-26712: POC ya SIP-Bypass inaweza hata kutweetiwa](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
+- [6] [Usalama wa rootless wa Apple usio na matunda umevunjwa na msimbo unaotoshea kwenye tweet - The Register](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
+- [7] [\[0day\] Kukwepa System Integrity Protection ya Apple - Blogu ya Objective-See](https://objective-see.org/blog/blog_0x14.html)
+- [8] [DEF CON 31 - Kupata Kipandauso - Njia ya kipekee ya kukwepa SIP kwenye MacOS - Or, Pearse, Bohra](https://www.youtube.com/watch?v=zxZesAN-TEk)
+- [9] [Apple inapunguza athari za kiusalama katika hati za usakinishaji - Blogu ya Kandji](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts)
+- [10] [CVE-2022-26712: POC ya kukwepa SIP inaweza hata kutoshea kwenye tweet](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
 
 {{#include ../../../banners/hacktricks-training.md}}
