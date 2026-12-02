@@ -51,14 +51,14 @@ Wewnątrz `libsynocodesign.so` funkcja `get_keys(int keytype)` po prostu zwraca 
 case 0:            // PAT (system)
 case 10:
 case 11:
-signature_key = qword_23A40;
-master_key    = qword_23A68;
-break;
+  signature_key = qword_23A40;
+  master_key    = qword_23A68;
+  break;
 
 case 3:            // SPK (applications)
-signature_key = qword_23AE0;
-master_key    = qword_23B08;
-break;
+  signature_key = qword_23AE0;
+  master_key    = qword_23B08;
+  break;
 ```
 * **signature_key** → publiczny klucz Ed25519 używany do weryfikacji nagłówka archiwum.
 * **master_key**    → klucz główny używany do wyprowadzenia klucza szyfrowania danego archiwum.
@@ -76,11 +76,11 @@ Musisz wykonać dump tych dwóch stałych tylko raz dla każdej głównej wersji
 5. Dekoduje nagłówek za pomocą **MessagePack**, uzyskując:
 ```python
 [
-data: bytes,
-entries: [ [size: int, sha256: bytes], … ],
-archive_description: bytes,
-serial_number: [bytes],
-not_valid_before: int
+  data: bytes,
+  entries: [ [size: int, sha256: bytes], … ],
+  archive_description: bytes,
+  serial_number: [bytes],
+  not_valid_before: int
 ]
 ```
 `entries` pozwala później bibliotece libarchive sprawdzać integralność każdego pliku podczas jego odszyfrowywania.
@@ -101,9 +101,9 @@ crypto_kdf_derive_from_key(kdf_subkey, 32, subkey_id, ctx, master_key);
 Synology dołącza zmodyfikowaną wersję libarchive, która rejestruje fikcyjny format „tar”, gdy magic ma wartość `0xADBEEF`:<sup>[[1]](#references)</sup>
 ```c
 register_format(
-"tar", spk_bid, spk_options,
-spk_read_header, spk_read_data, spk_read_data_skip,
-NULL, spk_cleanup, NULL, NULL);
+   "tar", spk_bid, spk_options,
+   spk_read_header, spk_read_data, spk_read_data_skip,
+   NULL, spk_cleanup, NULL, NULL);
 ```
 ### spk_read_header()
 ```
@@ -118,10 +118,10 @@ Odszyfrowany `tar_hdr` to **klasyczny nagłówek POSIX TAR**.
 ### spk_read_data()
 ```
 while (remaining > 0):
-chunk_len = min(0x400000, remaining) + 0x11   # +tag
-buf   = archive_read_ahead(chunk_len)
-crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
-remaining -= chunk_len - 0x11
+    chunk_len = min(0x400000, remaining) + 0x11   # +tag
+    buf   = archive_read_ahead(chunk_len)
+    crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
+    remaining -= chunk_len - 0x11
 ```
 Każdy **0x18-bajtowy nonce** jest dodawany przed zaszyfrowanym chunkem.
 

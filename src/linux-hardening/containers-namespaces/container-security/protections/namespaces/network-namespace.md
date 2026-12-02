@@ -76,10 +76,10 @@ W nowoczesnych kernelach host networking wraz z `CAP_NET_ADMIN` może również 
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ Ma to znaczenie, ponieważ attacker może mirrorować, przekierowywać, kształt
 W środowiskach klastrowych lub cloudowych host networking uzasadnia również szybki lokalny recon metadanych i usług sąsiadujących z control plane:
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 W Kubernetes pamiętaj, że przejęcie **dowolnego** kontenera w Podzie z wieloma kontenerami zapewnia również dostęp do listenerów localhost otwartych przez kontenery siostrzane i sidecary, ponieważ cały Pod współdzieli jedną przestrzeń nazw sieci. Staje się to szczególnie istotne w przypadku service mesh, observability oraz kontenerów pomocniczych, których interfejsy administracyjne lub debugowania są celowo dostępne wewnątrz Poda, a nie w całym klastrze:

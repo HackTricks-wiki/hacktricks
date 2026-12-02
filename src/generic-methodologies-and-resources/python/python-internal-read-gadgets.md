@@ -45,7 +45,7 @@ sys.modules[os.environ['DJANGO_SETTINGS_MODULE']].SECRET_KEY
 # Through the global settings proxy
 a = sys.modules['django.conf'].settings
 (a.SECRET_KEY, a.SECRET_KEY_FALLBACKS, a.DATABASES, a.SIGNING_BACKEND,
-a.SESSION_ENGINE, a.SESSION_SERIALIZER)
+ a.SESSION_ENGINE, a.SESSION_SERIALIZER)
 ```
 Jeśli podatny gadget znajduje się w innym module, najpierw przejrzyj globals:
 ```python
