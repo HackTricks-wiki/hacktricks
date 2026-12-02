@@ -130,6 +130,7 @@
     "src/mobile-pentesting/android-app-pentesting/android-selinux-domains-and-policy-manipulation.md": "f675a2cce427829a8f0b441bbbcb5c4879e9bf68",
     "src/mobile-pentesting/android-app-pentesting/frida-tutorial/frida-tutorial-2.md": "a7621fd56fc2e86228857aed639a72aef09c5538",
     "src/mobile-pentesting/android-app-pentesting/frida-tutorial/owaspuncrackable-1.md": "f774d95ae38fc646f6f17949960fec4e618bec63",
+    "src/mobile-pentesting/android-app-pentesting/in-memory-jni-shellcode-execution.md": "d15a3429a6108ca7dda21e84a52070f4d9058c3f",
     "src/mobile-pentesting/android-app-pentesting/inputmethodservice-ime-abuse.md": "ce923b8f056e74df26f5a9cad8a510958c340ce4",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
     "src/mobile-pentesting/ios-pentesting-checklist.md": "95e73e01e3d2bc7e0552799345126bcb1a375e4e",
