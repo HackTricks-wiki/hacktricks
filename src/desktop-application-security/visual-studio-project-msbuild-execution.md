@@ -21,7 +21,7 @@ Bildirilen proje, kaynak dosyalarını tanımladıktan sonra yan yana bulunan bi
 
 **Import sırası önemlidir:** MSBuild, bir hedefin *son* tanımını kullanır. Bir proje dosyasında yazılan hedefin, daha sonraki bir içe aktarma işlemi yeniden tanımlarsa Microsoft hedefinin yerini alacağı garanti değildir. `<Project Sdk="...">` kullanan SDK tarzı projeler, SDK hedeflerini proje gövdesinden sonra örtük olarak içe aktarır; bu nedenle her projede bu geçersiz kılmanın işe yarayacağını varsaymak yerine değerlendirilen içe aktarma sırasını inceleyin. `MSBuild.exe -preprocess:expanded.xml project.csproj` komutu, projeyi derlemeden içe aktarımları genişletir ve etkin hedef tanımını bulmaya yardımcı olabilir.<sup>[[3]](#references)[[4]](#references)</sup>
 
-Bu, geliştirici projelerindeki bir yürütme yüzeyidir; VSIX uzantısı kurulumu değildir ve tek başına ayrıcalık yükseltme sağlamaz. Hazırlanan yürütülebilir dosya kötü amaçlı bir bitişik `.exe.config` veya DLL kullanıyorsa [AppDomainManager hijacking and DLL sideloading](windows-local-privilege-escalation/dll-hijacking/) konusuna geçin.
+Bu, geliştirici projelerindeki bir yürütme yüzeyidir; VSIX uzantısı kurulumu değildir ve tek başına ayrıcalık yükseltme sağlamaz. Hazırlanan yürütülebilir dosya kötü amaçlı bir bitişik `.exe.config` veya DLL kullanıyorsa [AppDomainManager hijacking and DLL sideloading](../windows-hardening/windows-local-privilege-escalation/dll-hijacking/) konusuna geçin.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
