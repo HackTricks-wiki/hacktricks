@@ -181,6 +181,7 @@
     "src/network-services-pentesting/pentesting-web/wsgi.md": "55253a2b4d18abb5c5831347ac5460cee5325319",
     "src/network-services-pentesting/pentesting-web/zabbix.md": "26a152765826afe898ce4dfbd31f24c64e564212",
     "src/pentesting-web/2fa-bypass.md": "e0f992ce1f8060a23cc43a2a2d009a86365e63a9",
+    "src/pentesting-web/browser-extension-pentesting-methodology/browext-clickjacking.md": "af9d0b7ad0167523d5169217646430b31171b764",
     "src/pentesting-web/browser-extension-pentesting-methodology/browext-xss-example.md": "ad1e3386037175544513c3f7d5449eb4d1e351a1",
     "src/pentesting-web/burp-mcp.md": "e293a9121c2d298dce2ba54e68519cca40d2b86e",
     "src/pentesting-web/burp-suite.md": "53d78bbb2570f686fa9bdf0c2ee9d31c938c787d",
