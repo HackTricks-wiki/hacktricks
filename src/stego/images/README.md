@@ -66,7 +66,7 @@ mask = bytes(255 if i == target else 0 for i in im.getdata())
 Image.frombytes("L", im.size, mask).save("index-mask.png")
 ```
 
-Vir geanimeerde GIF's, inspekteer rame afsonderlik. Pillow skakel gewoonlik latere rame na RGB/RGBA om wanneer dit saamgestel word; `GifImagePlugin.LOADING_STRATEGY = GifImagePlugin.LoadingStrategy.RGB_AFTER_DIFFERENT_PALETTE_ONLY` behou P-modus slegs solank die palet nie verander nie. As 'n raam 'n plaaslike palet het of reeds saamgestel is, inspekteer die oorspronklike geïndekseerde raamdata eerder as om RGB-omgeskakelde pixels as indekse te behandel.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Vir geanimeerde GIF's, inspekteer rame afsonderlik. Pillow skakel gewoonlik latere rame na RGB/RGBA om wanneer dit saamgestel word; `GifImagePlugin.LOADING_STRATEGY = GifImagePlugin.LoadingStrategy.RGB_AFTER_DIFFERENT_PALETTE_ONLY` behou `P`-modus slegs solank die palet nie verander nie. As 'n raam 'n plaaslike palet het of reeds saamgestel is, inspekteer die oorspronklike geïndekseerde raamdata eerder as om RGB-omgeskakelde pixels as indekse te behandel.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
 ### Gereedskap
 

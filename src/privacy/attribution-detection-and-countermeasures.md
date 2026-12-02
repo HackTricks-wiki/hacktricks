@@ -38,9 +38,9 @@ Synchroniseer clocks, behou oorspronklike time zones, dokumenteer NAT/proxy boun
 Stel observations voor as getikte nodes en edges:
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 Nuttige nodes sluit IP, prefix, ASN, domain, DNS account, certificate/key, JA3/JA4-like fingerprint, HTTP grammar, file/config hash, cloud tenant, API token, email, persona, payment instrument en physical device in. Elke edge benodig `first_seen`, `last_seen`, sensor/source, confidence en of dit observed of inferred is.
@@ -74,13 +74,13 @@ Mandiant beveel aan dat ORB infrastructure as ’n ontwikkelende entity opgespoo
 Aggregateer volgens registered domain en ’n sliding window. ’n Praktiese score kan die volgende kombineer:
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 Ondersoek domains met verskeie onafhanklike kenmerke, nie net een drempelwaarde nie. Vergelyk dit met ’n CDN/anti-DDoS allow-model en kontroleer authoritative name-server-rotasie om single flux van double flux te onderskei. Vir DGAs, voeg NXDOMAIN-uitbarstings per kliënt, lengte-/karakterverspreiding, gesinchroniseerde navrae oor hosts heen, en die proses wat dit genereer, by. MITRE se huidige leiding beklemtoon eweneens hoëfrekwensie-veranderinge, lae TTL en proses-/netwerkkorrelasie.<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ Verhoog vertroue wanneer SNI en authority aan onverwante tenants behoort, die pr
 Die hoë-sein-gedrag is ’n volgorde eerder as ’n geblokkeerde domein:
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 Soek vlootwyd na identiese objekpaaie, response-hashes, API-identifiseerders en daaropvolgende bestemmings. Bewaar die opgehaalde inhoud, omdat die actor dit kan wysig of uitvee. Beperk onnodige diens-API's en vereis dat goedgekeurde toepassings enterprise proxies gebruik, maar neem developer tools en automation in ag. MITRE lys GitHub, forums, dokumente en social/web services in werklike prosedures.<sup>[[4]](#references)</sup>
 

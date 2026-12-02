@@ -27,14 +27,14 @@ Die gevorderde doel is dus **skeiding van kennis**: geen gewone komponent behoor
 'n Two-operator relay-patroon kan 'n enkele VPN vir 'n beperkte toepassing oortref:
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
 Apple Private Relay is 'n ontplooide voorbeeld: Apple bedryf die ingress, terwyl 'n ander inhoudverskaffer die egress bedryf, sodat geen van hulle normaalweg beide die kliënt-IP en blaaibestemming sien nie.<sup>[[1]](#references)</sup> Dit is 'n produkspesifieke Safari/DNS-privaatheidsdiens, nie 'n anonimiteitsnetwerk vir alle toestelle nie, en dit behou doelbewus 'n growwe streek.
 

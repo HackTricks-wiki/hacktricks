@@ -29,8 +29,8 @@ Hierdie openbare gevalle wys hoe afsonderlike privaatheidstegnieke in werklike o
 **Openbare bevinding.** DOJ en ’n gesamentlike CISA-advisory het beskryf hoe die PRC state-sponsored Volt Typhoon die KV Botnet gebruik het, hoofsaaklik gekompromitteerde end-of-life Cisco- en NETGEAR-SOHO-routers, om die PRC-oorsprong van aktiwiteit wat kritieke infrastruktuur geteiken het, te verberg. Binne slagofferomgewings het die actor valid accounts en ingeboude administration tools verkies; agentskappe het gerapporteer dat toegang in sommige omgewings minstens vyf jaar lank geduur het.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Privaatheidseffek.** Die ORB-agtige pad het die oorsprong versteek, terwyl living-off-the-land nuwe binaries en geleenthede vir signature-detection ná toegang verminder het. Network- en endpoint-verberging het mekaar versterk.
 

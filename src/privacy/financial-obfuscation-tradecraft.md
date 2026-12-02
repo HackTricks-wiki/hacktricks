@@ -9,8 +9,8 @@ Hierdie bladsy verduidelik finansiële-obfuskasiepatrone wat in kubermisdaad en 
 ## Die end-tot-end-waardegrafiek
 ```text
 funding source -> acquisition -> transfer/layering -> conversion -> merchant/host -> delivery/use
-|              |                |                 |             |
-bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
+      |              |                |                 |             |
+ bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
 ```
 ’n Akteur probeer verhoed dat enige waarnemer albei kante sien. Ondersoekers doen die omgekeerde: bewaar rekords by elke grens, normaliseer tyd/waarde/fooie en identifiseer die **reconvergence point** waar afsonderlike personas een fasiliteerder, toestel, rekening, handelaar of bestemming hergebruik.
 
@@ -57,8 +57,8 @@ Die skep van ’n nuwe address vir elke receipt voorkom eenvoudige address reuse
 ’n Peel chain spandeer herhaaldelik ’n groot balance, stuur ’n kleiner amount outward en stuur die remainder terug na ’n nuwe address:
 ```text
 100 -> payment 3 + change 97
-97 -> payment 4 + change 93
-93 -> payment 2 + change 91 -> ...
+ 97 -> payment 4 + change 93
+ 93 -> payment 2 + change 91 -> ...
 ```
 Die adres verander by elke stap, maar waardekontinuïteit, tempo en transaksiestruktuur vorm dikwels ’n herkenbare ketting. Wettige exchange hot wallets kan soortgelyk optree, dus vereis toeskrywing diens-/kontekstevidensie. DOJ het peel-chain-analise in DPRK-gekoppelde verbeurdverklaringsake gebruik.<sup>[[1]](#references)</sup>
 
@@ -88,7 +88,7 @@ Regsrisiko is aansienlik en jurisdiksiespesifiek. DOJ-sake teen ChipMixer, Samou
 Chain hopping omskep ’n bate of beweeg dit deur ’n bridge, wat ’n een-grootboek-navraag verbreek, maar nie ekonomiese kontinuïteit nie:
 ```text
 chain A deposit -> bridge/swap event -> chain B issuance/withdrawal
-t0, amount A                    t1, amount B - fees
+        t0, amount A                    t1, amount B - fees
 ```
 Analiste korreleer bridge contracts/service-depositadresse, transaksievolgorde, tydsvenster, wisselkoers, fooie, likiditeit en unieke bedrae. Herhaalde swaps kan dubbelsinnigheid vergroot terwyl provider/API/wallet-telemetrie bygevoeg word. FATF identifiseer spesifiek chain hopping, mixers, peer-to-peer services en anonymity-enhanced currencies as risiko-aanwysers wanneer dit met verdagte konteks gekombineer word.<sup>[[3]](#references)</sup>
 

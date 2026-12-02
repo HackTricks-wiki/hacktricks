@@ -58,14 +58,14 @@ Verifieer dat publieke IP's en domains werklik deur die magtigende party beheer 
 ### Argitektuur
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 'n VPS is slegs teenoor die bestemming pseudoniem. Die host kan kontak-, faktuur-, identiteit-, bron-IP-, API-, toestel-, ligging- en gebruiksrekords hê; klant-sigbare AWS CloudTrail-geskiedenis alleen kan bestuursaktiwiteit blootlê.<sup>[[4]](#references)</sup> Om vir hosting met cryptocurrency te betaal, vee nie daardie rekords uit nie.
 

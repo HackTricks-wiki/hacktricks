@@ -36,14 +36,14 @@ NIST se IoT-baseline groepeer device identification, configuration, data protect
 ## Verwysingsargitektuur
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 Die gateway moet weet watter benoemde operator watter benoemde device bereik het. Die veldnode benodig slegs 'n device credential vir die rendezvous. Dit leer nooit die operator se bronadres of authentication secret nie, en die operator kopieer nooit 'n private management key daarheen nie. Dit verminder die persoonlike skakel wat **uit die field storage** herwin kan word sonder om oefening-accountability te vernietig.
 

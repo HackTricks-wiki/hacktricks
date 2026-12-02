@@ -83,9 +83,9 @@ Doelwit: beperk openbaarmaking aan die handelaar of publiek terwyl daar aan issu
 1. Lys wie nie wat moet leer nie: openbare gehoor, handelaar, betalingsintermediêr, werkgewer/familierekening-afgevaardigde, afleweringsdiens of blockchain-waarnemer.
 2. Kontroleer plaaslike reëls, die ontvanger/teenparty, provider terms, kontantlimiete en rekordhoudingsbehoeftes.
 3. Kies die kanaal:
-- kontant vir aanvaarde wettige plaaslike betalings sonder ’n betalingsnetwerkrekord;
-- ’n gereguleerde virtuele/handelaarspesifieke kaart vir aanlyn credential-separation;
-- cryptocurrency slegs nadat acquisition, ledger, wallet backend, network, counterparty en later-spend links ontleed is.
+   - kontant vir aanvaarde wettige plaaslike betalings sonder ’n betalingsnetwerkrekord;
+   - ’n gereguleerde virtuele/handelaarspesifieke kaart vir aanlyn credential-separation;
+   - cryptocurrency slegs nadat acquisition, ledger, wallet backend, network, counterparty en later-spend links ontleed is.
 4. Gebruik waarheidsgetroue vereiste besonderhede en laat slegs opsionele lojaliteits-/bemarkingsinligting weg. Moenie iemand anders se identiteit/adres gebruik of ’n transaksie rondom ’n drempel verdeel nie.
 5. Skei die handelaar se browser/account-konteks en vermy onverwante social login, lojaliteits- of persoonlike recovery channels.
 6. Bevestig wat op statements, kwitansies, notifications, shipping en openbare skenkerlyste verskyn.
