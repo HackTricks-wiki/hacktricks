@@ -126,7 +126,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: cd9179010ece900824e460f6c0b9ccffcc8dd5bf
+  SHARED_TRANSLATOR_REF: 52fefd550c3e8aa170a8249d553b5274579cc79d
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -887,6 +887,13 @@ jobs:
           # New chapters can reference shared banner images that are absent from
           # an older localized deployment. Publish them before image validation.
           bash /tmp/upload_immutable_images.sh hacktricks-wiki "$BRANCH"
+          python /tmp/translation_backlog.py list-requested-local-images --language "$BRANCH" \
+            --source-ref "$SOURCE_REF" --extra-env INPUT_FILES > /tmp/requested-images.txt
+          while IFS= read -r image; do
+            if ! aws s3api head-object --bucket hacktricks-wiki --key "$BRANCH/$image" >/dev/null 2>&1; then
+              aws s3 cp "book/$image" "s3://hacktricks-wiki/$BRANCH/$image" --no-progress
+            fi
+          done < /tmp/requested-images.txt
           python /tmp/translation_backlog.py list-rendered-chapters --language "$BRANCH" \
             --source-ref "$SOURCE_REF" --extra-env INPUT_FILES --published-bucket hacktricks-wiki > /tmp/requested-html.txt
           if [[ "$PUBLISH_REVIEWED" != true ]]; then
