@@ -58,14 +58,14 @@ Deployment से पहले दर्ज करें:
 ### Architecture
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 एक VPS केवल destination के लिए pseudonymous होता है। Host के पास contact, billing, identity, source-IP, API, device, location और usage records हो सकते हैं; केवल customer-visible AWS CloudTrail history ही management activity उजागर कर सकती है।<sup>[[4]](#references)</sup> Hosting के लिए cryptocurrency से भुगतान करने पर भी ये records समाप्त नहीं होते।
 

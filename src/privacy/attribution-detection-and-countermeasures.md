@@ -38,9 +38,9 @@ Clocks को synchronize करें, original time zones बनाए रख�
 Observations को typed nodes और edges के रूप में represent करें:
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 उपयोगी nodes में IP, prefix, ASN, domain, DNS account, certificate/key, JA3/JA4-like fingerprint, HTTP grammar, file/config hash, cloud tenant, API token, email, persona, payment instrument और physical device शामिल हैं। हर edge में `first_seen`, `last_seen`, sensor/source, confidence और यह जानकारी होनी चाहिए कि वह observed है या inferred।
@@ -74,13 +74,13 @@ Mandiant evolving entity के रूप में ORB infrastructure को tr
 Registered domain और sliding window के आधार पर aggregate करें। एक practical score में ये शामिल किए जा सकते हैं:
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 कई independent features वाले domains की जांच करें, केवल एक threshold के आधार पर नहीं। इसकी तुलना CDN/anti-DDoS allow-model से करें और single flux तथा double flux में अंतर करने के लिए authoritative name-server rotation की जांच करें। DGAs के लिए, प्रत्येक client के NXDOMAIN bursts, length/character distribution, hosts के बीच synchronized queries और उन्हें generate करने वाले process को शामिल करें। MITRE का वर्तमान guidance भी high-frequency changes, low TTL और process/network correlation पर जोर देता है।<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ initiating process and expected service
 High-signal behavior blocked domain के बजाय एक sequence होता है:
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 पूरे fleet में समान object paths, response hashes, API identifiers और follow-on destinations के लिए hunt करें। fetched content को preserve करें क्योंकि actor इसे edit या delete कर सकता है। अनावश्यक service APIs को restrict करें और approved applications के लिए enterprise proxies का उपयोग अनिवार्य करें, लेकिन developer tools और automation का भी ध्यान रखें। MITRE वास्तविक procedures में GitHub, forums, documents और social/web services को सूचीबद्ध करता है।<sup>[[4]](#references)</sup>
 

@@ -36,14 +36,14 @@ NIST का IoT baseline device identification, configuration, data protection, 
 ## Reference architecture
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 gateway को यह जानना आवश्यक है कि किस named operator ने किस named device तक पहुंच बनाई। rendezvous के लिए field node को केवल device credential चाहिए। इसे operator का source address या authentication secret कभी पता नहीं चलता, और operator इसमें private management key कभी कॉपी नहीं करता। इससे exercise accountability को नष्ट किए बिना **field storage से** recover की जा सकने वाली व्यक्तिगत link कम होती है।
 
