@@ -12,7 +12,7 @@ Zbierz:
 
 Następnie spróbuj:
 
-- Sprawdzić faktoryzację (`Factordb` / `sage: factor(n)` dla niezbyt dużych liczb)
+- Sprawdzić faktoryzację (Factordb / `sage: factor(n)` dla niezbyt dużych liczb)
 - Sprawdzić wzorce dla niskiego wykładnika (`e=3`, broadcast)
 - Wykorzystać wspólny modulus / powtarzające się liczby pierwsze
 - Zastosować metody lattice (Coppersmith/LLL), gdy coś jest prawie znane

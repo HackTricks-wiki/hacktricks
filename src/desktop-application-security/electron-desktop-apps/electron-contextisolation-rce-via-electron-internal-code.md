@@ -35,7 +35,7 @@ Historyczny obiekt process udostępniał ścieżkę do `require`:
 process.mainModule.require
 ```
 
-Ponieważ dispatcher nasłuchiwacza wywołał handler z obiektem process, nadpisanie call mogło odzyskać ten obiekt i wykonać natywne polecenie:
+Ponieważ dispatcher nasłuchiwacza wywołał handler z obiektem process, nadpisanie `call` mogło odzyskać ten obiekt i wykonać natywne polecenie:
 
 ```html
 <script>

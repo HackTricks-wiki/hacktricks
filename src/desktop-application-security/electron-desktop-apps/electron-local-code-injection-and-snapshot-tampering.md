@@ -76,8 +76,8 @@ Array.isArray = function () {
 ```
 
 Routing payloadu uwzględniające isolate (uruchamianie różnego kodu w procesie głównym i rendererze)
-- Wykrywanie procesu głównego: globalne obiekty dostępne tylko w Node.js, takie jak `process.pid`, `process.binding()` lub `process.dlopen`, są dostępne w isolate procesu głównego.
-- Wykrywanie przeglądarki/renderera: globalne obiekty dostępne tylko w przeglądarce, takie jak `alert`, są dostępne w kontekście dokumentu.
+- Wykrywanie procesu głównego: globalne obiekty dostępne tylko w Node.js, takie jak process.pid, process.binding() lub process.dlopen, są dostępne w isolate procesu głównego.
+- Wykrywanie przeglądarki/renderera: globalne obiekty dostępne tylko w przeglądarce, takie jak alert, są dostępne w kontekście dokumentu.
 
 Przykładowy gadżet, który jednorazowo sprawdza możliwości Node.js w procesie głównym
 ```js
