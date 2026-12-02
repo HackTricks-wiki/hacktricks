@@ -157,6 +157,7 @@
     "src/network-services-pentesting/47808-udp-bacnet.md": "4889520ae0a0aee53a64c1af107f4c64a32679a5",
     "src/network-services-pentesting/4786-cisco-smart-install.md": "be80b0b75510cc0bf17759f7df879bdd532c3591",
     "src/network-services-pentesting/49-pentesting-tacacs+.md": "312e96e40b5fa4b3e78107cbf4bf6bce46d08f2d",
+    "src/network-services-pentesting/5555-android-debug-bridge.md": "0dff9d5dddfa3123f5cbbc431152cea1d18acbae",
     "src/network-services-pentesting/7-tcp-udp-pentesting-echo.md": "4d87f85dc8517da987c2c0ddf8a28a3de2c9b022",
     "src/network-services-pentesting/9100-pjl.md": "7220504474f0e7aa18d91f9123278653eaffca01",
     "src/network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md": "465913d8a927f9d51de93630d9c9b56fe311910f",
