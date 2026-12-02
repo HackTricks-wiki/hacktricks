@@ -39,7 +39,7 @@ sc.exe \\TARGET delete HTSvc
 
 Notas:
 - Espere um erro de timeout ao iniciar um EXE que não seja um serviço; a execução ainda ocorre.
-- Para ser mais favorável à OPSEC, prefira comandos fileless (`cmd /c`, `powershell -enc`) ou exclua os artefatos gravados no disco.
+- Para ser mais favorável à OPSEC, prefira comandos fileless (cmd /c, powershell -enc) ou exclua os artefatos gravados no disco.
 
 Encontre etapas mais detalhadas em: https://blog.ropnop.com/using-credentials-to-own-windows-boxes-part-2-psexec-and-services/<sup>[[3]](#references)</sup>
 

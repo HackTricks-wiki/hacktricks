@@ -240,7 +240,7 @@ O arquivo copiado não é bloqueado entre a verificação e `ExecuteTask()`. Um 
 - Enviar o Frame A apontando para um binário legítimo assinado pela MSI (garante que a verificação da assinatura passe e que a tarefa seja enfileirada).
 - Disputar a condição de corrida com mensagens Frame B repetidas apontando para um payload malicioso, sobrescrevendo `MSI Center SDK.exe` logo após a conclusão da verificação.
 
-Quando o agendador é acionado, ele executa o payload sobrescrito como SYSTEM, apesar de ter validado o arquivo original. Uma exploração confiável usa duas goroutines/threads que enviam repetidamente `CMD_AutoUpdateSDK` até vencer a janela TOCTOU.<sup>[[6]](#references)</sup>
+Quando o agendador é acionado, ele executa o payload sobrescrito como SYSTEM, apesar de ter validado o arquivo original. Uma exploração confiável usa duas goroutines/threads que enviam repetidamente CMD_AutoUpdateSDK até vencer a janela TOCTOU.<sup>[[6]](#references)</sup>
 
 ---
 ## 2) Abuso de IPC personalizado em nível SYSTEM e impersonation (MSI Center + Acer Control Centre)

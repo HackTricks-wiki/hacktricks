@@ -13,13 +13,13 @@ A técnica RegPwn abusa dessa cadeia de propagação com uma pequena janela de r
 Exemplo de recurso: **On-Screen Keyboard** (`osk`). Os locais relevantes são:
 
 - **Lista de recursos em todo o sistema**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
 - **Configuração por usuário (gravável pelo usuário)**:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **Configuração HKLM por sessão (criada pelo `winlogon.exe`, gravável pelo usuário)**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - **Secure desktop/default user hive (contexto SYSTEM)**:
-- `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+  - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
 Propagação durante uma transição para o secure desktop (simplificada):
 
@@ -36,7 +36,7 @@ Substitua a chave por sessão gravável pelo usuário por um **registry symbolic
 Ideia principal:
 
 - Destino da escrita da vítima (gravável pelo usuário):
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
 - O atacante substitui essa chave por um **registry link** para qualquer outra chave.
 - O SYSTEM executa a cópia e grava na chave escolhida pelo atacante com permissões do SYSTEM.
 
@@ -55,7 +55,7 @@ Quando o oplock é acionado, o atacante troca a chave HKLM por sessão por um re
 1. Obtenha o **ID da sessão** atual a partir do access token.
 2. Inicie uma instância oculta de `osk.exe` e aguarde brevemente (para garantir que o oplock seja acionado).
 3. Grave valores controlados pelo atacante em:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 4. Defina um **oplock** em `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`.
 5. Acione o **Secure Desktop** (`LockWorkstation()`), fazendo com que `atbroker.exe` / `osk.exe` sejam iniciados pelo SYSTEM.
 6. Quando o oplock for acionado, substitua `HKLM\...\Session<session id>\ATConfig\osk` por um **registry link** para um destino arbitrário.

@@ -331,7 +331,7 @@ Se você analisar o **UACME**, verá que **muitos UAC bypasses abusam de DLL hij
 
 1. Encontre um binário que faça **autoelevate** (verifique se, ao ser executado, ele roda com um nível de integridade alto).
 2. Use o procmon para encontrar eventos "**NAME NOT FOUND**" que possam estar vulneráveis a **DLL Hijacking**.
-3. Provavelmente, você precisará **gravar** a DLL em algum **caminho protegido** (como `C:\Windows\System32`), onde você não tem permissão de escrita. Você pode contornar isso usando:
+3. Provavelmente, você precisará **gravar** a DLL em algum **caminho protegido** (como C:\Windows\System32), onde você não tem permissão de escrita. Você pode contornar isso usando:
    1. **wusa.exe**: Windows 7, 8 e 8.1. Ele permite extrair o conteúdo de um arquivo CAB em caminhos protegidos (porque essa ferramenta é executada com um nível de integridade alto).
    2. **IFileOperation**: Windows 10.
 4. Prepare um **script** para copiar sua DLL para o caminho protegido e executar o binário vulnerável com autoelevação.
