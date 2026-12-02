@@ -177,6 +177,7 @@
     "src/network-services-pentesting/27017-27018-mongodb.md": "1aa403201363364d86be059094f6da8084654e0d",
     "src/network-services-pentesting/3632-pentesting-distcc.md": "6d765c994caea3e833ea73a7b1b794059a66baa4",
     "src/network-services-pentesting/3690-pentesting-subversion-svn-server.md": "b0f4b92c6d15534d48b62e8b85e91cdd4b12d939",
+    "src/network-services-pentesting/5439-pentesting-redshift.md": "ce26dae9dd9a9c24cb16c67b8b48a74c5e438c67",
     "src/network-services-pentesting/9100-pjl.md": "7220504474f0e7aa18d91f9123278653eaffca01",
     "src/network-services-pentesting/pentesting-finger.md": "e8fa200d1e13d9334d04fa06947463d9fcc2b504",
     "src/network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md": "465913d8a927f9d51de93630d9c9b56fe311910f",
