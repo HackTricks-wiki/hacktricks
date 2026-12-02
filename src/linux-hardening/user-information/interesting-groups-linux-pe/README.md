@@ -85,7 +85,7 @@ A veces, una política de sudoers también puede contener esta entrada:
 %wheel	ALL=(ALL:ALL) ALL
 ```
 
-Esto significa que cualquier usuario que coincida con la entrada puede ejecutar cualquier comando como cualquier usuario de destino mediante sudo (sujeto al resto de la política).<sup>[[3]](#references)</sup>
+Esto significa que cualquier usuario que coincida con la entrada puede ejecutar cualquier comando como cualquier usuario de destino mediante `sudo` (sujeto al resto de la política).<sup>[[3]](#references)</sup>
 
 Si este es el caso, para **obtener root solo tienes que ejecutar**:
 

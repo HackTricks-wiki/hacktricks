@@ -401,7 +401,7 @@ Qué resulta interesante aquí:
 
 Las cadenas prácticas de esta página se comprobaron en un nodo local de Linux minikube. La validación reprodujo:
 
-- acceso de lectura y escritura mediante un `hostPath` temporal con permisos de escritura
+- acceso de lectura y escritura mediante un hostPath temporal con permisos de escritura
 - descubrimiento de tokens de ServiceAccount proyectados y Secrets montados a través de `/var/lib/kubelet/pods`
 - autenticación correcta en la API de Kubernetes con un token activo recuperado de ese estado de Kubelet montado
 - descubrimiento de solo lectura de un sistema de archivos `overlay2` de Docker de una carga de trabajo vecina a través de `/var` montado

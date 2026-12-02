@@ -28,11 +28,11 @@ Dos ejemplos de bajo nivel son útiles porque hacen que el mecanismo sea concret
 #include <unistd.h>
 
 int main(void) {
-int output = open("output.txt", O_WRONLY);
-const char *val = "test";
-prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);
-write(output, val, strlen(val) + 1);
-open("output.txt", O_RDONLY);
+  int output = open("output.txt", O_WRONLY);
+  const char *val = "test";
+  prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);
+  write(output, val, strlen(val) + 1);
+  open("output.txt", O_RDONLY);
 }
 ```
 El `open` final provoca que el proceso sea eliminado porque no forma parte del conjunto mínimo de strict mode.
@@ -45,18 +45,18 @@ Un ejemplo de filtro de libseccomp muestra más claramente el modelo de polític
 #include <unistd.h>
 
 int main(void) {
-scmp_filter_ctx ctx = seccomp_init(SCMP_ACT_KILL);
-seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(exit_group), 0);
-seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EBADF), SCMP_SYS(getpid), 0);
-seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(brk), 0);
-seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(write), 2,
-SCMP_A0(SCMP_CMP_EQ, 1),
-SCMP_A2(SCMP_CMP_LE, 512));
-seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EBADF), SCMP_SYS(write), 1,
-SCMP_A0(SCMP_CMP_NE, 1));
-seccomp_load(ctx);
-seccomp_release(ctx);
-printf("pid=%d\n", getpid());
+  scmp_filter_ctx ctx = seccomp_init(SCMP_ACT_KILL);
+  seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(exit_group), 0);
+  seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EBADF), SCMP_SYS(getpid), 0);
+  seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(brk), 0);
+  seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(write), 2,
+    SCMP_A0(SCMP_CMP_EQ, 1),
+    SCMP_A2(SCMP_CMP_LE, 512));
+  seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EBADF), SCMP_SYS(write), 1,
+    SCMP_A0(SCMP_CMP_NE, 1));
+  seccomp_load(ctx);
+  seccomp_release(ctx);
+  printf("pid=%d\n", getpid());
 }
 ```
 Este es el tipo de política que la mayoría de los lectores debería imaginar cuando piensa en runtime seccomp profiles.
@@ -90,13 +90,13 @@ En entornos basados en containerd y CRI-O, la ruta exacta tiene más capas, pero
 Docker y engines similares pueden cargar un perfil seccomp personalizado desde JSON. Un ejemplo mínimo que deniega `chmod` mientras permite todo lo demás es el siguiente:
 ```json
 {
-"defaultAction": "SCMP_ACT_ALLOW",
-"syscalls": [
-{
-"name": "chmod",
-"action": "SCMP_ACT_ERRNO"
-}
-]
+  "defaultAction": "SCMP_ACT_ALLOW",
+  "syscalls": [
+    {
+      "name": "chmod",
+      "action": "SCMP_ACT_ERRNO"
+    }
+  ]
 }
 ```
 Aplicado con:
@@ -143,10 +143,10 @@ grep Seccomp /proc/self/status
 capsh --print | grep cap_sys_admin
 mkdir -p /tmp/nsroot
 unshare -m sh -c '
-mount -t tmpfs tmpfs /tmp/nsroot &&
-mkdir -p /tmp/nsroot/proc &&
-mount -t proc proc /tmp/nsroot/proc &&
-mount | grep /tmp/nsroot
+  mount -t tmpfs tmpfs /tmp/nsroot &&
+  mkdir -p /tmp/nsroot/proc &&
+  mount -t proc proc /tmp/nsroot/proc &&
+  mount | grep /tmp/nsroot
 '
 ```
 Por sí solo, esto todavía no constituye un escape del host, pero demuestra que seccomp era la barrera que impedía la explotación relacionada con montajes.
@@ -158,12 +158,12 @@ Si seccomp está deshabilitado y el contenedor puede montar jerarquías de cgrou
 grep Seccomp /proc/self/status
 mount | grep cgroup
 unshare -UrCm sh -c '
-mkdir /tmp/c
-mount -t cgroup -o memory none /tmp/c
-echo 1 > /tmp/c/notify_on_release
-echo /proc/self/exe > /tmp/c/release_agent
-(sleep 1; echo 0 > /tmp/c/cgroup.procs) &
-while true; do sleep 1; done
+  mkdir /tmp/c
+  mount -t cgroup -o memory none /tmp/c
+  echo 1 > /tmp/c/notify_on_release
+  echo /proc/self/exe > /tmp/c/release_agent
+  (sleep 1; echo 0 > /tmp/c/cgroup.procs) &
+  while true; do sleep 1; done
 '
 ```
 Esto no es un exploit exclusivo de seccomp. El punto es que, una vez que seccomp está sin restricciones, las cadenas de escape con un uso intensivo de syscalls que antes estaban bloqueadas pueden empezar a funcionar exactamente como están escritas.

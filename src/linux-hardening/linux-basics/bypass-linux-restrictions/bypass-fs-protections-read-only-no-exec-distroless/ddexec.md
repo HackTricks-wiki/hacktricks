@@ -30,7 +30,7 @@ base64
 
 ## La técnica
 
-Si puedes modificar arbitrariamente la memoria de un proceso, puedes tomar el control de este. Esto puede usarse para secuestrar un proceso existente y reemplazarlo por otro programa. Podemos lograrlo usando la syscall `ptrace()` (que requiere que puedas ejecutar syscalls o que `gdb` esté disponible en el sistema) o, más interesante aún, escribiendo en `/proc/$pid/mem`.<sup>[[1]](#references)</sup>
+Si puedes modificar arbitrariamente la memoria de un proceso, puedes tomar el control de este. Esto puede usarse para secuestrar un proceso existente y reemplazarlo por otro programa. Podemos lograrlo usando la syscall `ptrace()` (que requiere que puedas ejecutar syscalls o que gdb esté disponible en el sistema) o, más interesante aún, escribiendo en `/proc/$pid/mem`.<sup>[[1]](#references)</sup>
 
 El archivo `/proc/$pid/mem` es una asignación uno a uno de todo el espacio de direcciones de un proceso (_p. ej._, desde `0x0000000000000000` hasta `0x7ffffffffffff000` en x86-64). Esto significa que leer o escribir en este archivo en un desplazamiento `x` equivale a leer o modificar el contenido de la dirección virtual `x`.
 

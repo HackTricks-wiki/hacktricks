@@ -13,10 +13,10 @@ using System.IO;
 
 internal class StartupHook
 {
-public static void Initialize()
-{
-File.WriteAllText("/tmp/dotnet-startup-hook-executed", "executed\n");
-}
+    public static void Initialize()
+    {
+        File.WriteAllText("/tmp/dotnet-startup-hook-executed", "executed\n");
+    }
 }
 ```
 
@@ -26,7 +26,7 @@ cp StartupHook.cs StartupHookPayload/Class1.cs
 dotnet build StartupHookPayload -c Release
 
 DOTNET_STARTUP_HOOKS="$PWD/StartupHookPayload/bin/Release/net8.0/StartupHookPayload.dll" \
-dotnet /path/to/TargetApplication.dll
+  dotnet /path/to/TargetApplication.dll
 ```
 El hook assembly debe ser compatible con el runtime y las dependencias de la aplicación. Las rutas relativas que contienen separadores de directorios se rechazan; usa una ruta absoluta o un nombre de assembly resoluble desde el contexto de carga predeterminado. Los startup hooks están deshabilitados de forma predeterminada en aplicaciones trimmed, y los hosts nativos personalizados pueden proporcionar directamente las propiedades del runtime en lugar de heredarlas del entorno.<sup>[[2]](#references)</sup>
 
@@ -43,20 +43,20 @@ Al visitar el **`$TMPDIR`** del usuario, se pueden encontrar FIFOs de debugging 
 [**DbgTransportSession::TransportWorker**](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/shared/dbgtransportsession.cpp#L1259) se encarga de gestionar la comunicación desde un debugger. Para iniciar una nueva sesión de debugging, un debugger debe enviar un mensaje mediante el pipe `out` que comience con una estructura `MessageHeader`, detallada en el código fuente de .NET:
 ```c
 struct MessageHeader {
-MessageType   m_eType;        // Message type
-DWORD         m_cbDataBlock;  // Size of following data block (can be zero)
-DWORD         m_dwId;         // Message ID from sender
-DWORD         m_dwReplyId;    // Reply-to Message ID
-DWORD         m_dwLastSeenId; // Last seen Message ID by sender
-DWORD         m_dwReserved;   // Reserved for future (initialize to zero)
-union {
-struct {
-DWORD         m_dwMajorVersion;   // Requested/accepted protocol version
-DWORD         m_dwMinorVersion;
-} VersionInfo;
-...
-} TypeSpecificData;
-BYTE          m_sMustBeZero[8];
+    MessageType   m_eType;        // Message type
+    DWORD         m_cbDataBlock;  // Size of following data block (can be zero)
+    DWORD         m_dwId;         // Message ID from sender
+    DWORD         m_dwReplyId;    // Reply-to Message ID
+    DWORD         m_dwLastSeenId; // Last seen Message ID by sender
+    DWORD         m_dwReserved;   // Reserved for future (initialize to zero)
+        union {
+            struct {
+                DWORD         m_dwMajorVersion;   // Requested/accepted protocol version
+                DWORD         m_dwMinorVersion;
+            } VersionInfo;
+          ...
+        } TypeSpecificData;
+    BYTE          m_sMustBeZero[8];
 }
 ```
 Para solicitar una nueva sesión, esta estructura se completa de la siguiente manera, estableciendo el tipo de mensaje en `MT_SessionRequest` y la versión del protocolo en la versión actual:

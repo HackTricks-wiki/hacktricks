@@ -52,7 +52,7 @@ En **Windows** se aplica lo mismo (rutas separadas por `;`); `PSModulePath` tamb
 CORECLR_ENABLE_PROFILING=1 \
 CORECLR_PROFILER='{cf0d821e-299b-5307-a3d8-b283c03916db}' \
 CORECLR_PROFILER_PATH=/tmp/evil_profiler.so \
-pwsh -Command '$true'
+  pwsh -Command '$true'
 ```
 - En **.NET 8+**, las variables también pueden usar el prefijo más reciente `DOTNET_` (`DOTNET_EnableDiagnostics=1`, `DOTNET_ENABLE_PROFILING=1`, `DOTNET_PROFILER`, `DOTNET_PROFILER_PATH`); `CORECLR_*` se mantiene por compatibilidad con versiones anteriores.
 - En **Windows PowerShell 5.1** (`powershell.exe`, .NET Framework), el trío equivalente es **`COR_ENABLE_PROFILING=1`**, **`COR_PROFILER={CLSID}`** y **`COR_PROFILER_PATH=C:\evil.dll`**.

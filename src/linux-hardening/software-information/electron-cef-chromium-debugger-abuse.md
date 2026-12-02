@@ -144,7 +144,7 @@ Por lo tanto, ver un proceso actual de Chrome iniciado solo con `--remote-debugg
 
 ### Inyección de parámetros mediante deep links
 
-En [**CVE-2021-38112**](https://rhinosecuritylabs.com/aws/cve-2021-38112-aws-workspaces-rce/), Rhino Security descubrió que una aplicación basada en CEF **registró un URI** personalizado en el sistema (`workspaces://index.html`) que recibía la URI completa y luego **iniciaba la aplicació**n basada en CEF con una configuración que se construía parcialmente a partir de esa URI.<sup>[[8]](#references)</sup>
+En [**CVE-2021-38112**](https://rhinosecuritylabs.com/aws/cve-2021-38112-aws-workspaces-rce/), Rhino Security descubrió que una aplicación basada en CEF **registró un URI** personalizado en el sistema (workspaces://index.html) que recibía la URI completa y luego **iniciaba la aplicació**n basada en CEF con una configuración que se construía parcialmente a partir de esa URI.<sup>[[8]](#references)</sup>
 
 Se descubrió que los parámetros de la URI se decodificaban y se usaban para iniciar la aplicación básica de CEF, lo que permitía a un usuario **inyectar** la flag **`--gpu-launcher`** en la **línea de comandos** y ejecutar cualquier cosa.<sup>[[8]](#references)</sup>
 

@@ -122,9 +122,9 @@ chmod +x /shell.sh
 echo "|$overlay/shell.sh" > /proc/sys/kernel/core_pattern
 cat <<'EOF' > /tmp/crash.c
 int main(void) {
-char buf[1];
-for (int i = 0; i < 100; i++) buf[i] = 1;
-return 0;
+  char buf[1];
+  for (int i = 0; i < 100; i++) buf[i] = 1;
+  return 0;
 }
 EOF
 gcc /tmp/crash.c -o /tmp/crash

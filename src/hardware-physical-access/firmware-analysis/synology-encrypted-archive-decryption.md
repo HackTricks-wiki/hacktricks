@@ -51,14 +51,14 @@ Dentro de `libsynocodesign.so`, la función `get_keys(int keytype)` simplemente 
 case 0:            // PAT (system)
 case 10:
 case 11:
-signature_key = qword_23A40;
-master_key    = qword_23A68;
-break;
+  signature_key = qword_23A40;
+  master_key    = qword_23A68;
+  break;
 
 case 3:            // SPK (applications)
-signature_key = qword_23AE0;
-master_key    = qword_23B08;
-break;
+  signature_key = qword_23AE0;
+  master_key    = qword_23B08;
+  break;
 ```
 * **signature_key** → clave pública Ed25519 utilizada para verificar el header del archivo.
 * **master_key**    → clave raíz utilizada para derivar la clave de cifrado por archivo.
@@ -76,11 +76,11 @@ Solo tienes que volcar esas dos constantes una vez por cada versión principal d
 5. Decodifica el header con **MessagePack**, obteniendo:
 ```python
 [
-data: bytes,
-entries: [ [size: int, sha256: bytes], … ],
-archive_description: bytes,
-serial_number: [bytes],
-not_valid_before: int
+  data: bytes,
+  entries: [ [size: int, sha256: bytes], … ],
+  archive_description: bytes,
+  serial_number: [bytes],
+  not_valid_before: int
 ]
 ```
 `entries` permite posteriormente que libarchive compruebe la integridad de cada archivo a medida que se descifra.
@@ -101,9 +101,9 @@ crypto_kdf_derive_from_key(kdf_subkey, 32, subkey_id, ctx, master_key);
 Synology incluye un libarchive parcheado que registra un formato "tar" falso cuando el magic es `0xADBEEF`:<sup>[[1]](#references)</sup>
 ```c
 register_format(
-"tar", spk_bid, spk_options,
-spk_read_header, spk_read_data, spk_read_data_skip,
-NULL, spk_cleanup, NULL, NULL);
+   "tar", spk_bid, spk_options,
+   spk_read_header, spk_read_data, spk_read_data_skip,
+   NULL, spk_cleanup, NULL, NULL);
 ```
 ### spk_read_header()
 ```
@@ -118,10 +118,10 @@ El `tar_hdr` descifrado es un **encabezado TAR POSIX clásico**.
 ### spk_read_data()
 ```
 while (remaining > 0):
-chunk_len = min(0x400000, remaining) + 0x11   # +tag
-buf   = archive_read_ahead(chunk_len)
-crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
-remaining -= chunk_len - 0x11
+    chunk_len = min(0x400000, remaining) + 0x11   # +tag
+    buf   = archive_read_ahead(chunk_len)
+    crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
+    remaining -= chunk_len - 0x11
 ```
 Cada **nonce de 0x18 bytes** se antepone al chunk cifrado.
 

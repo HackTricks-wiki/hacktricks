@@ -22,13 +22,13 @@ Los generadores de Quick Look son **bundles** (`.qlgenerator`) que se registran 
 ## Arquitectura
 ```
 User selects file in Finder
-↓
+        ↓
 Finder → QuickLookSatellite (sandboxed helper)
-↓
+        ↓
 Generator plugin loaded (.qlgenerator bundle)
-↓
+        ↓
 Plugin parses file content → Returns preview image/HTML
-↓
+        ↓
 Preview displayed to user
 ```
 ## Enumeración
@@ -70,7 +70,7 @@ qlmanage -m plugins 2>&1 | grep -v "com.apple" | head -20
 
 # 2. Find what file types it handles
 defaults read /Library/QuickLook/SomeGenerator.qlgenerator/Contents/Info.plist \
-CFBundleDocumentTypes 2>/dev/null
+  CFBundleDocumentTypes 2>/dev/null
 
 # 3. Craft a malicious file matching that UTI
 # (fuzzer output or hand-crafted malformed file)
@@ -148,14 +148,14 @@ find / -name "*.targetext" -size -1M 2>/dev/null | head -100
 
 # 3. Mutate files and trigger preview
 for f in /tmp/fuzz_corpus/*; do
-# Mutate the file (using radamsa, honggfuzz, etc.)
-radamsa "$f" > /tmp/fuzz_input.targetext
-
-# Trigger Quick Look (with timeout to catch hangs)
-timeout 5 qlmanage -t /tmp/fuzz_input.targetext 2>&1
-
-# Check if QuickLookSatellite crashed
-log show --last 5s --predicate 'process == "QuickLookSatellite" AND eventMessage CONTAINS "crash"' 2>/dev/null
+  # Mutate the file (using radamsa, honggfuzz, etc.)
+  radamsa "$f" > /tmp/fuzz_input.targetext
+  
+  # Trigger Quick Look (with timeout to catch hangs)
+  timeout 5 qlmanage -t /tmp/fuzz_input.targetext 2>&1
+  
+  # Check if QuickLookSatellite crashed
+  log show --last 5s --predicate 'process == "QuickLookSatellite" AND eventMessage CONTAINS "crash"' 2>/dev/null
 done
 ```
 ## <span class="translation-source-anchor" id="references"></span>Referencias
