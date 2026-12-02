@@ -123,6 +123,7 @@
     "src/macos-hardening/macos-auto-start-locations.md": "7411016103878eb134e8cf4f60fad678306ab7c1",
     "src/macos-hardening/macos-red-teaming/macos-mdm/README.md": "7c8f03c4562939c9bc73c47b190a01851e4cdb7a",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/README.md": "0fe686ad52359c7826c40aa457838a39a5e0f2dc",
+    "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-iokit.md": "967665dc49b145e602e2a47597e3a8daf906c613",
     "src/macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-kernel-vulnerabilities.md": "1c27d3052c4a03bc0b3632b1553575b7f23a5395",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-applefs.md": "ecf334140433f1088dece9093b89b518853220d7",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-basic-objective-c.md": "80d11e2c3649f6fc7fd039eff93d65155539d67e",
