@@ -13,10 +13,10 @@ using System.IO;
 
 internal class StartupHook
 {
-public static void Initialize()
-{
-File.WriteAllText("/tmp/dotnet-startup-hook-executed", "executed\n");
-}
+    public static void Initialize()
+    {
+        File.WriteAllText("/tmp/dotnet-startup-hook-executed", "executed\n");
+    }
 }
 ```
 
@@ -26,7 +26,7 @@ cp StartupHook.cs StartupHookPayload/Class1.cs
 dotnet build StartupHookPayload -c Release
 
 DOTNET_STARTUP_HOOKS="$PWD/StartupHookPayload/bin/Release/net8.0/StartupHookPayload.dll" \
-dotnet /path/to/TargetApplication.dll
+  dotnet /path/to/TargetApplication.dll
 ```
 Hook assembly は、アプリケーションの runtime および dependencies と互換性がなければなりません。directory separator を含む relative path は拒否されるため、absolute path、または default load context から解決可能な assembly name を使用してください。Startup hooks は trimmed applications ではデフォルトで無効になっており、custom native hosts は environment を継承する代わりに runtime properties を直接指定する場合があります。<sup>[[2]](#references)</sup>
 
@@ -43,20 +43,20 @@ Defensive launchers は `DOTNET_STARTUP_HOOKS` をクリアし、application お
 [**DbgTransportSession::TransportWorker**](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/shared/dbgtransportsession.cpp#L1259) は、debugger からの communication の管理を担当します。新しい debugging session を開始するには、debugger は `MessageHeader` struct で始まる message を `out` pipe 経由で送信する必要があります。.NET source code では、次のように詳細が説明されています。
 ```c
 struct MessageHeader {
-MessageType   m_eType;        // Message type
-DWORD         m_cbDataBlock;  // Size of following data block (can be zero)
-DWORD         m_dwId;         // Message ID from sender
-DWORD         m_dwReplyId;    // Reply-to Message ID
-DWORD         m_dwLastSeenId; // Last seen Message ID by sender
-DWORD         m_dwReserved;   // Reserved for future (initialize to zero)
-union {
-struct {
-DWORD         m_dwMajorVersion;   // Requested/accepted protocol version
-DWORD         m_dwMinorVersion;
-} VersionInfo;
-...
-} TypeSpecificData;
-BYTE          m_sMustBeZero[8];
+    MessageType   m_eType;        // Message type
+    DWORD         m_cbDataBlock;  // Size of following data block (can be zero)
+    DWORD         m_dwId;         // Message ID from sender
+    DWORD         m_dwReplyId;    // Reply-to Message ID
+    DWORD         m_dwLastSeenId; // Last seen Message ID by sender
+    DWORD         m_dwReserved;   // Reserved for future (initialize to zero)
+        union {
+            struct {
+                DWORD         m_dwMajorVersion;   // Requested/accepted protocol version
+                DWORD         m_dwMinorVersion;
+            } VersionInfo;
+          ...
+        } TypeSpecificData;
+    BYTE          m_sMustBeZero[8];
 }
 ```
 新しいセッションを要求するには、この struct に次のように値を設定し、message type を `MT_SessionRequest`、protocol version を現在のバージョンに設定します。

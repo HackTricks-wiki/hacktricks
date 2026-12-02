@@ -20,7 +20,7 @@ DEP check-in は、private Configuration Profiles framework の `CPFetchActivati
 
 ## Tesla Protocol と Absinthe Scheme のリバースエンジニアリング
 
-DEP check-in では、`cloudconfigurationd` が暗号化および署名された JSON payload を _iprofiles.apple.com/macProfile_ に送信します。payload には、デバイスのシリアル番号と `"RequestProfileConfiguration"` アクションが含まれます。使用される暗号化 scheme は、内部的には「Absinthe」と呼ばれています。この scheme の解明は複雑で多数の手順を伴うため、Activation Record request に任意のシリアル番号を挿入する別の方法が検討されました。<sup>[[1]](#references)</sup>
+DEP check-in では、`cloudconfigurationd` が暗号化および署名された JSON payload を _iprofiles.apple.com/macProfile_ に送信します。payload には、デバイスのシリアル番号と "RequestProfileConfiguration" アクションが含まれます。使用される暗号化 scheme は、内部的には「Absinthe」と呼ばれています。この scheme の解明は複雑で多数の手順を伴うため、Activation Record request に任意のシリアル番号を挿入する別の方法が検討されました。<sup>[[1]](#references)</sup>
 
 ## DEP Request のプロキシ
 

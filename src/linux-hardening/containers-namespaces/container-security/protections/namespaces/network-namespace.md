@@ -76,10 +76,10 @@ ip link show
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ bpftool net 2>/dev/null
 cluster や cloud 環境では、host networking によって metadata や control-plane に隣接する services の迅速な local recon も正当化されます：
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 Kubernetesでは、複数のcontainerを含むPodでは**いずれか**のcontainerをcompromiseすると、sibling containerやsidecarが開いているlocalhost listenerにもアクセスできることを覚えておいてください。これは、service-mesh、observability、helper containerなどのadminまたはdebug interfaceが、cluster全体ではなく意図的にPod内部だけで利用可能になっている場合に、特に重要になります。

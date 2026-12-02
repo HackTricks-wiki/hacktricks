@@ -27,7 +27,7 @@ VIMINIT='call writefile(["x"], "/tmp/vim-vimscript")|qall!' vim /tmp/victim.txt
 
 ## `EXINIT`
 
-`VIMINIT` が設定されていない場合、Vim（および `vi`/`ex` 互換バイナリ）は**`EXINIT`**にフォールバックし、同じ方法で実行します。これは、同じプリミティブの vi 時代からある古典的なバリアントです。<sup>[[1]](#references)</sup>
+`VIMINIT` が設定されていない場合、Vim（および `vi`/`ex` 互換バイナリ）は **`EXINIT`** にフォールバックし、同じ方法で実行します。これは、同じプリミティブの vi 時代からある古典的なバリアントです。<sup>[[1]](#references)</sup>
 
 ```bash
 printf ':qa!\n' | EXINIT='silent! !touch /tmp/exinit-executed' vim /tmp/victim.txt

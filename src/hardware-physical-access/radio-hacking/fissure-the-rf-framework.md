@@ -22,7 +22,7 @@ Pythonコードベースとグラフィカルインターフェースにより�
 
 **サポート対象**
 
-現在のFISSUREでは、PyQt5およびGNU Radio 3.8または3.10を使用する開発用に、**`Python3`**ブランチが使われています。非推奨の**`Python2_maint-3.7`**ブランチも、古いオペレーティングシステムやGNU Radio 3.7を必要とするサードパーティ製ツール向けに引き続き利用できます。以前の`Python3_maint-3.8`および`Python3_maint-3.10`というブランチ名は過去のものです。GNU Radioのメンテナンスバージョンの選択は、現在`Python3`ブランチから行います。<sup>[[1]](#references)[[3]](#references)</sup>
+現在のFISSUREでは、PyQt5およびGNU Radio 3.8または3.10を使用する開発用に、**`Python3`** ブランチが使われています。非推奨の **`Python2_maint-3.7`** ブランチも、古いオペレーティングシステムやGNU Radio 3.7を必要とするサードパーティ製ツール向けに引き続き利用できます。以前の`Python3_maint-3.8`および`Python3_maint-3.10`というブランチ名は過去のものです。GNU Radioのメンテナンスバージョンの選択は、現在`Python3`ブランチから行います。<sup>[[1]](#references)[[3]](#references)</sup>
 
 | オペレーティングシステム | FISSUREブランチ | デフォルトのGNU Radioブランチ |
 | :--: | :--: | :--: |
