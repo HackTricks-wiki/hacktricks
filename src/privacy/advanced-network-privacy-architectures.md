@@ -27,14 +27,14 @@ Napredni cilj je zato **razdvajanje znanja**: nijedna uobičajena komponenta ne 
 Obrazac sa relay-ima kojima upravljaju dva operatera može biti bolji od jednog VPN-a za usku aplikaciju:
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
 Apple Private Relay je primer u produkciji: Apple upravlja ingress-om, dok drugi content provider upravlja egress-om, tako da nijedan od njih obično ne vidi istovremeno i IP adresu klijenta i odredište browsinga.<sup>[[1]](#references)</sup> Ovo je product-specific Safari/DNS privacy service, a ne anonymity network za sve uređaje, i namerno zadržava grubi region.
 
