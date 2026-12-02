@@ -607,6 +607,7 @@ jobs:
           "${backlog[@]}" verify "${scope[@]}" "${verify_options[@]}"
 
       - name: Build mdBook
+        id: build
         shell: bash
         env:
           PUSH_BEFORE: ${{ github.event.before }}
@@ -947,6 +948,25 @@ jobs:
         with:
           path: ${{ runner.temp }}/translation-drafts
           key: ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-{1}-{2}-{3}', matrix.branch, env.SOURCE_REF, github.run_id, github.run_attempt) || steps.translation-drafts.outputs.cache-primary-key }}
+
+      - name: Save chapters rejected by rendered bookmark validation
+        if: ${{ failure() && !cancelled() && steps.build.outcome == 'failure' && inputs.retry_only }}
+        shell: bash
+        run: |
+          PYTHONPATH=/tmp python - <<'PY'
+          import os
+          import shutil
+          from pathlib import Path
+          from translation_backlog import retry_paths
+
+          root = Path(os.environ["RUNNER_TEMP"], "translation-diagnostics", os.environ["BRANCH"])
+          for name in retry_paths(os.environ["INPUT_FILES"]):
+              chapter = Path(name)
+              if chapter.is_file():
+                  target = root / chapter
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(chapter, target)
+          PY
 
       - name: Upload rejected translation candidates
         if: ${{ failure() && !cancelled() }}
