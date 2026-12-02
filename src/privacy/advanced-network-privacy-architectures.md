@@ -27,14 +27,14 @@ L'obiettivo avanzato è quindi la **separazione delle conoscenze**: nessun compo
 Un pattern relay a due operatori può superare una singola VPN per un'applicazione circoscritta:
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
 Apple Private Relay è un esempio implementato: Apple gestisce l'ingresso mentre un diverso content provider gestisce l'uscita, quindi normalmente nessuno dei due vede sia l'IP del client sia la destinazione della navigazione.<sup>[[1]](#references)</sup> Si tratta di un servizio di privacy specifico del prodotto, per Safari/DNS, non di una rete di anonimato per tutti i dispositivi, e preserva deliberatamente una regione approssimativa.
 

@@ -38,9 +38,9 @@ Sincronizzate gli orologi, mantenete i fusi orari originali, documentate i confi
 Rappresentate le osservazioni come nodi ed edge tipizzati:
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 I nodi utili includono IP, prefisso, ASN, dominio, account DNS, certificato/chiave, fingerprint simile a JA3/JA4, grammatica HTTP, hash di file/configurazione, tenant cloud, token API, email, persona, strumento di pagamento e dispositivo fisico. Ogni edge deve includere `first_seen`, `last_seen`, sensore/fonte, livello di confidenza e indicare se è osservato o dedotto.
@@ -74,13 +74,13 @@ Mandiant raccomanda di monitorare l’infrastruttura ORB come un’entità in ev
 Aggrega per dominio registrato e finestra temporale scorrevole. Un punteggio pratico può combinare:
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 Investiga i domini utilizzando diverse caratteristiche indipendenti, non una sola soglia. Confrontali con un modello di autorizzazione CDN/anti-DDoS e verifica la rotazione dei name server autorevoli per distinguere il single flux dal double flux. Per le DGA, aggiungi i burst di NXDOMAIN per client, la distribuzione di lunghezza/caratteri, le query sincronizzate tra gli host e il processo che le genera. Anche le linee guida attuali di MITRE sottolineano i cambiamenti ad alta frequenza, il TTL basso e la correlazione tra processo e rete.<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ Aumenta il livello di confidenza quando SNI e authority appartengono a tenant no
 Il comportamento ad alto segnale è una sequenza, non un dominio bloccato:
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 Cerca in tutta la flotta percorsi di oggetti, hash delle risposte, identificatori API e destinazioni successive identici. Conserva il contenuto recuperato, perché l'attore può modificarlo o eliminarlo. Limita le API dei servizi non necessarie e richiedi alle applicazioni approvate di usare proxy aziendali, tenendo però conto degli strumenti per sviluppatori e dell'automazione. MITRE elenca GitHub, forum, documenti e servizi social/web in procedure reali.<sup>[[4]](#references)</sup>
 
