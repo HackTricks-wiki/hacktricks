@@ -355,9 +355,6 @@
 
 - [認証情報、UAC、EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [チェックリスト - Windowsローカル権限昇格](windows-hardening/checklist-windows-privilege-escalation.md)
-- [VS Code拡張機能のDrop-Share実行](windows-hardening/vscode-extension-abuse.md)
-- [Visual Studio VSIX拡張機能の悪用](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Visual Studioプロジェクトのデザイン時MSBuild実行](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Windowsローカル権限昇格](windows-hardening/windows-local-privilege-escalation/README.md)
   - [自動更新機能とIPCの悪用](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [任意のカーネル読み書きによるトークン窃取](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [オープンリダイレクト](pentesting-web/open-redirect.md)
 - [ORMインジェクション](pentesting-web/orm-injection.md)
 - [パラメーター汚染 | JSONインジェクション](pentesting-web/parameter-pollution.md)
-- [電話番号インジェクション](pentesting-web/phone-number-injections.md)
+- [電話番号URIパラメータへのインジェクションとOTPの正規化](pentesting-web/phone-number-injections.md)
 - [PostMessageの脆弱性](pentesting-web/postmessage-vulnerabilities/README.md)
   - [postmessageを盗むためにメインページをブロックする](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [IframeによるSOPのバイパス - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ デスクトップアプリケーションのセキュリティ
 
+- [VS Code拡張機能のDrop-Share実行](desktop-application-security/vscode-extension-abuse.md)
+- [Visual Studio VSIX拡張機能の悪用](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Visual Studioプロジェクトのデザイン時MSBuild実行](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Electronデスクトップアプリ](desktop-application-security/electron-desktop-apps/README.md)
   - [Electron自動更新の信頼境界](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Electronにおけるローカルコードインジェクションとスナップショット改ざん](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
