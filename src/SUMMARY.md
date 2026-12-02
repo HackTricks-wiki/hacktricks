@@ -355,9 +355,6 @@
 
 - [身份验证凭据、UAC 与 EFS](windows-hardening/authentication-credentials-uac-and-efs.md)
 - [清单 - Windows 本地权限提升](windows-hardening/checklist-windows-privilege-escalation.md)
-- [VS Code 扩展 Drop-Share 执行](windows-hardening/vscode-extension-abuse.md)
-- [Visual Studio VSIX 扩展滥用](windows-hardening/visual-studio-vsix-extension-abuse.md)
-- [Visual Studio 项目设计时 MSBuild 执行](windows-hardening/visual-studio-project-msbuild-execution.md)
 - [Windows 本地权限提升](windows-hardening/windows-local-privilege-escalation/README.md)
   - [滥用自动更新程序与 IPC](windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md)
   - [任意内核读写令牌窃取](windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md)
@@ -858,7 +855,7 @@
 - [开放重定向](pentesting-web/open-redirect.md)
 - [ORM 注入](pentesting-web/orm-injection.md)
 - [参数污染 | JSON 注入](pentesting-web/parameter-pollution.md)
-- [电话号码注入](pentesting-web/phone-number-injections.md)
+- [电话号码 URI 参数注入与 OTP 规范化](pentesting-web/phone-number-injections.md)
 - [PostMessage 漏洞](pentesting-web/postmessage-vulnerabilities/README.md)
   - [阻塞主页以窃取 postmessage](pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md)
   - [使用 Iframe 绕过 SOP - 1](pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md)
@@ -948,6 +945,9 @@
 
 # 🖥️ 桌面应用程序安全
 
+- [VS Code 扩展 Drop-Share 执行](desktop-application-security/vscode-extension-abuse.md)
+- [Visual Studio VSIX 扩展滥用](desktop-application-security/visual-studio-vsix-extension-abuse.md)
+- [Visual Studio 项目设计时 MSBuild 执行](desktop-application-security/visual-studio-project-msbuild-execution.md)
 - [Electron 桌面应用](desktop-application-security/electron-desktop-apps/README.md)
   - [Electron 自动更新信任边界](desktop-application-security/electron-desktop-apps/electron-auto-update-trust-boundaries.md)
   - [Electron 本地代码注入和快照篡改](desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)
