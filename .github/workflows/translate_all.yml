@@ -628,7 +628,6 @@ jobs:
             export INPUT_FILES="$(paste -sd, "$RUNNER_TEMP/successful-translation-pages.txt")"
             echo "INPUT_FILES=$INPUT_FILES" >> "$GITHUB_ENV"
             if [[ -s "$RUNNER_TEMP/failed-translation-pages.txt" ]]; then
-              echo "PARTIAL_RETRY_FAILURE=true" >> "$GITHUB_ENV"
               echo "::warning::Publishing validated chapters; rejected chapters are listed in the diagnostic artifact"
               cat "$RUNNER_TEMP/failed-translation-pages.txt"
             fi
@@ -981,19 +980,23 @@ jobs:
           key: ${{ steps.translation-drafts.outputs.cache-primary-key }}
 
       - name: Report rejected chapters after publishing validated chapters
-        if: ${{ inputs.retry_only && !inputs.publish_reviewed && env.PARTIAL_RETRY_FAILURE == 'true' }}
+        if: ${{ inputs.retry_only && !inputs.publish_reviewed }}
         shell: bash
         run: |
+          if [[ ! -s "$RUNNER_TEMP/failed-translation-pages.txt" ]]; then
+            exit 0
+          fi
           echo "Rejected chapters remain after publishing the validated chapters:" >&2
           cat "$RUNNER_TEMP/failed-translation-pages.txt" >&2
           exit 1
 
       - name: Upload rejected chapter list
-        if: ${{ always() && env.PARTIAL_RETRY_FAILURE == 'true' }}
+        if: ${{ always() && inputs.retry_only && !inputs.publish_reviewed }}
         uses: actions/upload-artifact@v7
         with:
           name: rejected-chapters-${{ matrix.branch }}
           path: ${{ runner.temp }}/failed-translation-pages.txt
+          if-no-files-found: ignore
           retention-days: 7
 
       - name: Save validated drafts from a failed translation
@@ -1005,9 +1008,12 @@ jobs:
           key: ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-{1}-{2}-{3}', matrix.branch, env.SOURCE_REF, github.run_id, github.run_attempt) || steps.translation-drafts.outputs.cache-primary-key }}
 
       - name: Save chapters rejected after rendering
-        if: ${{ failure() && !cancelled() && inputs.retry_only && env.PARTIAL_RETRY_FAILURE != 'true' }}
+        if: ${{ failure() && !cancelled() && inputs.retry_only }}
         shell: bash
         run: |
+          if [[ -s "$RUNNER_TEMP/failed-translation-pages.txt" ]]; then
+            exit 0
+          fi
           PYTHONPATH=/tmp python - <<'PY'
           import os
           import shutil
