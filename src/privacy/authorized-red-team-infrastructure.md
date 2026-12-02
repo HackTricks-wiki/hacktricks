@@ -1,149 +1,151 @@
-# Authorized Red-Team Infrastructure
+# <span class="translation-source-anchor" id="authorized-red-team-infrastructure"></span>認可されたレッドチーム用インフラ
 
 {{#include ../banners/hacktricks-training.md}}
 
-耐久性が必要なオンサイトデバイスには、[Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md) の設計と、発見が疑われる場合の runbook を使用します。
+現地に長期間設置するデバイスには、[捕獲に耐える認可済み現地ノード](capture-resilient-authorized-field-nodes.md)の設計と、発見が疑われる場合のランブックを使用してください。
 
-プロフェッショナルな red team の目標は、説明責任から逃れることではなく、**管理された attribution** です。ターゲットからオペレーターの自宅 IP や個人アカウントを簡単に確認できないようにする一方で、engagement の責任者は発信元を特定し、作戦を停止し、abuse report に対応し、証拠を保全し、承認を証明できなければなりません。
+プロのレッドチームが目指すべきものは、説明責任の回避ではなく、**管理された帰属特定**です。標的がオペレーターの自宅IPアドレスや個人アカウントを容易に把握できないようにする一方、演習の責任者は発信元を特定し、活動を停止し、不正利用の報告に対応し、証拠を保全し、認可を証明できなければなりません。
 
-このページは、合法的な engagement のための deployment baseline です。侵害された ORB、住宅用 relay、fronting、dead drop、近隣の wireless pivot など、再現を目的とする adversary tradecraft については、[Offensive Infrastructure and Attribution Evasion](offensive-infrastructure-and-attribution-evasion.md) と [Government and APT Case Studies](government-and-apt-case-studies.md) から始め、[authorized labs](authorized-adversary-emulation-labs.md) で必要な telemetry を再現してください。
+このページは、適法な演習のためのデプロイメント基準です。模倣の対象となる攻撃者の手法（侵害されたORB、住宅回線のリレー、フロンティング、デッドドロップ、近隣の無線ネットワークを経由するピボットを含む）については、[攻撃用インフラと帰属特定の回避](offensive-infrastructure-and-attribution-evasion.md)および[政府機関とAPTのケーススタディ](government-and-apt-case-studies.md)から始め、必要なテレメトリを[認可済みのラボ](authorized-adversary-emulation-labs.md)で再現してください。
 
-NIST は、rules of engagement (ROE) を、定義された testing activity に対する権限を与える、事前に定められた制約と定義しています。<sup>[[1]](#references)</sup> Privacy architecture によって、その権限を拡大することはできません。
+NISTは、交戦規定（ROE）を、定義されたテスト活動に権限を付与する、事前に定められた制約と定義しています。<sup>[[1]](#references)</sup> プライバシーを保護するためのアーキテクチャによって、その権限を拡大することはできません。
 
-## egress pattern を選択する
+## <span class="translation-source-anchor" id="egress-pattern-を選択する"></span><span class="translation-source-anchor" id="choose-an-egress-pattern"></span>外向き通信のパターンを選ぶ
 
-| Pattern | Best use | Target sees | Provider/local observer sees | Accountability |
+| パターン | 最適な用途 | 標的から見えるもの | プロバイダー／現地の観測者から見えるもの | 説明責任 |
 |---|---|---|---|---|
-| Client-provided VPN/jump host | Most assessments | Client address range | Client identity and operator access | Strongest |
-| Red-team organization bastion | Repeatable controlled egress | Organization range | Hosting provider and organization | Strong |
-| Engagement-specific VPS | Isolate clients/campaigns | VPS address | Host account, billing, control-plane and access logs | Strong if documented |
-| Approved commercial VPN | Research/scanning permitted by provider and ROE | Shared/dedicated VPN egress | VPN account and source connection | Medium |
-| Tor Browser | Web research needing destination unlinkability | Tor exit | Local network sees Tor/bridge; destination sees Tor | Poor fit for allowlisted source attribution |
-| Client-approved on-site drop | Internal simulation | On-site device/address | Site network and remote tunnel provider | Strong if inventoried |
-| Lawful guest Wi-Fi | Low-risk administrative/research use | Venue public IP or tunnel egress | Venue, ISP, VPN/Tor | Weak and physically observable |
+| クライアントが提供するVPN／ジャンプホスト | 大半の評価 | クライアントのアドレス範囲 | クライアントの身元とオペレーターのアクセス | 最も強い |
+| レッドチーム組織の踏み台サーバー | 再現可能で管理された外向き通信 | 組織のアドレス範囲 | ホスティング事業者と組織 | 強い |
+| 演習専用のVPS | クライアント／キャンペーンの分離 | VPSのアドレス | ホストのアカウント、請求情報、コントロールプレーンおよびアクセスログ | 文書化されていれば強い |
+| 承認済みの商用VPN | プロバイダーとROEが許可する調査／スキャン | 共有／専用VPNの出口 | VPNアカウントと接続元 | 中程度 |
+| Tor Browser | 接続先からの追跡を避ける必要があるWeb調査 | Torの出口 | ローカルネットワークからはTor／ブリッジ、接続先からはTorが見える | 許可リストに登録した発信元への帰属特定には不向き |
+| クライアントが承認した現地設置デバイス | 内部環境のシミュレーション | 現地デバイス／アドレス | 拠点のネットワークとリモートトンネルのプロバイダー | 台帳に記録されていれば強い |
+| 適法に利用するゲストWi-Fi | 低リスクの管理業務／調査 | 施設の公開IPアドレスまたはトンネルの出口 | 施設、ISP、VPN／Tor | 弱く、現地で物理的に観測され得る |
 
-ほとんどの作業では、consumer anonymity service よりも、client が提供する、または組織が管理する固定 egress のほうが安全で高速です。また、exercise の設計に従って、defender が既知の source range を allowlist に登録したり、監視したり、意図的に **allowlist に登録しない** ようにしたりできます。
+ほとんどの業務では、クライアントが提供するか、組織が管理する固定の外向き通信経路のほうが、消費者向けの匿名化サービスより安全かつ迅速です。また、演習の設計に応じて、既知の発信元アドレス範囲を防御側が許可リストに登録したり、監視したり、意図的に**登録しなかったり**できます。
 
-## ROE infrastructure annex
+## <span class="translation-source-anchor" id="roe-infrastructure-annex"></span>ROEのインフラ付属文書
 
-deployment 前に記録します。
+デプロイ前に、以下を記録してください。
 
-- authorization を付与および受領する legal entity；
-- 正確な target と明示的な除外対象；
-- 開始時刻と終了時刻、time zone、許可される technique；
-- source IP、autonomous-system/provider 名、domain、redirector、mail infrastructure、オンサイトデバイス識別子；
-- phishing、C2、credential capture、wireless testing、physical access、denial-of-service、persistence、third-party service の使用可否；
-- client および provider の承認（事前通知の reference を含む）；
-- 緊急停止用 phrase、client と provider の 24/7 abuse contact、最大 response time；
-- 収集可能な data class、encryption、access、retention、deletion；
-- 証拠と logging の要件（public infrastructure と operator の対応関係を誰が保持するかを含む）；
-- teardown、domain expiration、certificate revocation、credential rotation、device recovery、最終 attestation。
+- 認可を与える法人と受ける法人。
+- 正確な標的と明示的な対象外項目。
+- 開始／終了時刻、タイムゾーン、許可される手法。
+- 発信元IPアドレス、AS／プロバイダー名、ドメイン、リダイレクター、メールインフラ、現地設置デバイスの識別子。
+- フィッシング、C2、認証情報の取得、無線テスト、物理的アクセス、サービス拒否、永続化、第三者サービスの利用が許可されるかどうか。
+- 事前通知の参照番号を含む、クライアントとプロバイダーの承認。
+- 緊急停止の合言葉、クライアントとプロバイダーの24時間365日対応の不正利用窓口、最大応答時間。
+- 収集してよいデータの種類、暗号化、アクセス、保存期間、削除。
+- 公開インフラからオペレーターへの対応表を誰が保有するかを含む、証拠とログの要件。
+- 撤収、ドメインの期限切れ、証明書の失効、認証情報のローテーション、デバイスの回収、最終的な実施証明。
 
-public IP と domain が実際に authorization を付与した当事者によって管理されているか、または明示的に scope に含まれていることを確認します。NIST SP 800-115 は、testing 前に public target address が組織の管理下にあることを確認するよう推奨しています。<sup>[[2]](#references)</sup>
+公開IPアドレスとドメインが実際に認可者の管理下にあるか、または明示的に対象範囲に含まれていることを確認してください。NIST SP 800-115は、テスト前に公開された標的アドレスが組織の管轄下にあることを確認するよう推奨しています。<sup>[[2]](#references)</sup>
 
-## Engagement-specific fast egress
+## <span class="translation-source-anchor" id="engagement-specific-fast-egress"></span>演習専用の高速な外向き通信経路
 
-### Build workflow
+### <span class="translation-source-anchor" id="build-workflow"></span>構築手順
 
-1. **engagement account/project を作成する:** 正確な billing 情報と ownership 情報を使用し、red team organization の配下に作成します。他の client から role、API key、budget、audit log を分離します。
-2. **すべての provider policy を確認する:** Cloud、VPS、CDN、domain、email、VPN provider にはそれぞれ異なるルールがあります。たとえば AWS は、指定された assessment を許可していますが、hosted C2/covert simulation には事前承認を要求し、列挙された activity を禁止しています。<sup>[[3]](#references)</sup>
-3. **固定 egress address を割り当てる:** ROE annex に記載します。IP/resource の急速な cycling は避けてください。incident response を複雑にし、provider policy に違反する可能性があります。
-4. **management を harden する:** key-only SSH または identity-aware management plane、phishing-resistant MFA、分離された admin network、least privilege、patch 済み image、public admin port の無効化、暗号化された secret storage を使用します。
-5. **full-tunnel path を作成する:** operator endpoint から bastion まで接続します。DNS と IPv6 を意図的に route し、tunnel が停止した場合は firewall deny を適用します。
-6. **outbound destination と port を制限する:** 可能な場合は authorized scope に限定します。scanner には rate limit を設定し、不可逆または破壊的な technique は別の approval gate の配下に置きます。
-7. **surveillance ではなく accountability のために log を取得する:** operator authentication、configuration change、start/stop、source address、scoped destination、tool/job identifier を記録します。exercise に必要で、data plan によって保護される場合を除き、payload や credential の capture は避けます。
-8. **組織が所有する controlled endpoint を通じて検証する:** 観測された IPv4/IPv6、DNS path、reverse DNS、clock、source-port behavior、failure/reconnect、provider abuse contact を確認します。
-9. **attribution map を安全に共有する:** exercise controller または合意済みの escrow contact と共有します。blind detection が test の一部である場合、target team には公開しません。
+1. **演習用のアカウント／プロジェクトを作成する**：正確な請求情報と所有者情報を使い、レッドチーム組織の下に作成します。ロール、APIキー、予算、監査ログを他のクライアントのものと分離します。
+2. **すべてのプロバイダーのポリシーを確認する。** クラウド、VPS、CDN、ドメイン、メール、VPNの各プロバイダーでは規則が異なります。たとえばAWSは、所定の評価を許可していますが、ホストするC2／秘密裏のシミュレーションには事前承認を要求し、列挙された活動を禁止しています。<sup>[[3]](#references)</sup>
+3. **固定の外向き通信アドレスを割り当てる**：ROEの付属文書に記載します。IPアドレスやリソースを短期間で次々に切り替えることは避けてください。インシデント対応が複雑になり、プロバイダーのポリシーに違反する可能性があります。
+4. **管理経路を堅牢化する：** 鍵認証のみのSSHまたはID認識型の管理プレーン、フィッシング耐性のあるMFA、独立した管理ネットワーク、最小権限、パッチ適用済みのイメージ、公開された管理ポートの排除、暗号化されたシークレット保管を使用します。
+5. **フルトンネル経路を作成する**：オペレーターの端末から踏み台サーバーまで構築します。DNSとIPv6の経路を意図的に設定し、トンネルが切断された場合はファイアウォールで通信を拒否します。
+6. **外向きの宛先とポートを制限する**：可能な場合は認可された対象範囲に限定します。スキャナーのレートを制限し、元に戻せない手法や破壊的な手法には別途承認を要するようにします。
+7. **監視ではなく説明責任のためにログを記録する：** オペレーターの認証、設定変更、開始／停止、発信元アドレス、対象範囲内の宛先、ツール／ジョブの識別子を記録します。演習で必要とされ、データ管理計画に従って保護される場合を除き、ペイロードや認証情報の取得は避けます。
+8. **管理下にあるエンドポイントを通じて検証する**：組織が所有するエンドポイントを使用し、観測されるIPv4／IPv6、DNS経路、逆引きDNS、時計、送信元ポートの挙動、障害／再接続、プロバイダーの不正利用窓口を確認します。
+9. **帰属特定の対応表を安全に共有する**：演習の統括者または合意したエスクロー担当者と共有します。ブラインド検知がテストに含まれる場合は、標的側のチームに公開しないでください。
 
-### Architecture
+### <span class="translation-source-anchor" id="architecture"></span>アーキテクチャ
+
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
-VPSは宛先に対してのみ仮名性を持ちます。ホスト側には、連絡先、請求、身元、送信元IP、API、デバイス、位置情報、利用状況の記録が存在する可能性があり、顧客から確認できるAWS CloudTrailの履歴だけでも管理活動が明らかになることがあります。<sup>[[4]](#references)</sup> ホスティング料金を暗号資産で支払っても、これらの記録が消えるわけではありません。
 
-## Domains and certificates
+VPSが仮名性を持つのは、接続先から見た場合だけです。ホスティング事業者は連絡先、請求、本人確認、接続元IP、API、デバイス、位置情報、利用状況の記録を保有している可能性があります。顧客が閲覧できるAWS CloudTrailの履歴だけでも、管理操作が明らかになることがあります。<sup>[[4]](#references)</sup> 暗号資産でホスティング料金を支払っても、それらの記録は消えません。
 
-- 組織が所有する、エンゲージメント専用のregistrarアカウントを使用する。
-- registrar lock、対応している場合はDNSSEC、MFA/security keysを有効にし、auto-renewは承認された期間に限って有効にする。
-- 公開される情報を減らすためにregistration privacyを使用する。ただし、登録者情報を偽ってはならない。ICANNのポリシーでは、公開表示が削除またはproxy経由の場合でも、registrarは登録データを収集する必要がある。<sup>[[5]](#references)</sup>
-- 無関係な第三者を違法に偽装する名前は避ける。Typosquatting/lookalike domainsには、clientとproviderによる明示的な承認が必要である。
-- DNS、certificates、CDN/redirector設定、operatorまたはclientの情報をleakする可能性があるthird-party analyticsを棚卸しする。
-- teardown時には、レコードを削除し、certificates/tokensをrevokeし、合意した証拠を保全し、domainを防御目的で保持するか判断する。
+## <span class="translation-source-anchor" id="domains-and-certificates"></span>ドメインと証明書
 
-## Authorized on-site drop nodes
+- 組織が所有する、エンゲージメント専用のレジストラアカウントを使用します。
+- レジストラロック、対応している場合はDNSSEC、MFA／セキュリティキーを有効にし、自動更新は承認された期間に限って有効にします。
+- 登録情報のプライバシー保護は公開範囲を減らすために使用し、登録者情報を偽るためには使用しません。ICANNのポリシーでは、公開表示が伏せられている場合や代理情報が表示される場合でも、レジストラは登録データを収集する必要があります。<sup>[[5]](#references)</sup>
+- 無関係な第三者になりすます違法な名前は避けます。タイポスクワッティングや類似ドメインには、クライアントとプロバイダーの明示的な承認が必要です。
+- オペレーターやクライアントの情報が漏れる可能性のあるDNS、証明書、CDN／リダイレクターの設定、サードパーティーのアナリティクスを棚卸しします。
+- 撤収時には、レコードを削除し、証明書とトークンを失効させ、合意した証拠を保全し、ドメインを防御目的で保持すべきか判断します。
 
-Raspberry Piまたは同様のapplianceは、施設/network所有者とclientが、その正確な設置場所と動作を明示的に承認した場合に限り使用できる。安全な計画は次のとおりである。
+## <span class="translation-source-anchor" id="authorized-on-site-drop-nodes"></span>承認された現地設置ノード
 
-1. デバイスのserial、MAC/private-MACポリシー、写真、所有者、正確な承認済み設置場所、電源、回収期限、tamper時の連絡先を記録する。
-2. 最小構成のsigned image、暗号化されたsecrets、read-onlyまたは復旧可能なstorage、host firewall、実行可能な場合はautomatic security updatesを使用し、default credentialsを使用しない。
-3. 指定されたengagement endpointへのoutbound-only通信を設定する。認証のないlistenerを公開してはならない。
-4. 宛先とcapabilitiesをallowlist化する。Packet capture、credential collection、wireless impersonation、lateral movementは、それぞれ明示的に承認されなければならない。
-5. Mutual authentication、短期間のkeys、remote kill、health reporting、bandwidth limitsを使用する。
-6. 紛失または盗難が発生しても、再利用可能なcredentialsやclient dataが漏れないようにする。
-7. 回収とsecure wipe/decommissionを予定表に入れ、署名済みの回収記録を取得する。
+Raspberry Piなどの機器を設置できるのは、施設・ネットワークの所有者とクライアントが、正確な設置場所と動作を明示的に承認した場合に限ります。安全な計画は次のとおりです。
 
-所有者またはoperatorの書面による許可なく、café、hotel、shared office、近隣住民の所有地、public venueにhardwareを隠してはならない。
+1. デバイスのシリアル番号、MAC／プライベートMACに関する方針、写真、所有者、承認された正確な設置場所、電源、回収期限、改ざん発見時の連絡先を記録します。
+2. 必要最小限の署名済みイメージ、暗号化されたシークレット、読み取り専用または復旧可能なストレージ、ホストファイアウォール、実用的な場合は自動セキュリティ更新を使用し、デフォルトの認証情報を残しません。
+3. 指定されたエンゲージメント用エンドポイントへのアウトバウンド通信だけを設定します。認証のないリスナーを公開しません。
+4. 通信先と機能を許可リストで制限します。パケットキャプチャ、認証情報の収集、無線通信でのなりすまし、ラテラルムーブメントには、それぞれ明示的な承認が必要です。
+5. 相互認証、短命の鍵、遠隔停止、ヘルスレポート、帯域幅制限を使用します。
+6. 紛失や盗難が起きても、再利用可能な認証情報やクライアントデータが漏れないようにします。
+7. 回収と安全な消去・廃止を予定に入れ、署名済みの回収記録を取得します。
 
-## Guest networks and travel routers
+所有者または運営者の書面による許可なく、カフェ、ホテル、共用オフィス、近隣の所有地、公共施設に機器を隠してはいけません。
 
-承認されたシナリオでguest accessが必要な場合：
+## <span class="translation-source-anchor" id="guest-networks-and-travel-routers"></span>ゲストネットワークとトラベルルーター
 
-- 会場/clientにSSIDとacceptable-use policyを確認する。
-- 組織所有のtravel routerまたはlow-trust bridge deviceを使用して、privileged workstationを分離する。
-- captive portalsはprivileged workstationの外部で完了する。
-- assessment trafficの前にapproved tunnelを開始する。
-- tethered devicesが実際にそのtunnelを使用していることを確認する。
-- 会場がradio association、portal、物理的な存在、camera/payment recordsを相関付けられると想定する。
-- access controlを回避したり、別のdeviceをcloneしたり、Wi-Fiをattackしたり、equipmentを置き去りにしたりしてはならない。
+承認されたシナリオでゲストアクセスが必要な場合は、次のようにします。
 
-## Operational separation
+- SSIDと利用規定を施設またはクライアントに確認します。
+- 組織所有のトラベルルーターまたは信頼度の低いブリッジデバイスを使用し、特権ワークステーションを隔離します。
+- キャプティブポータルの操作は特権ワークステーション以外で完了します。
+- 評価に伴う通信を開始する前に、承認されたトンネルを開始します。
+- テザリングで接続されたデバイスが実際にそのトンネルを使用していることを確認します。
+- 施設側は、無線接続、ポータル、現地での滞在、カメラや支払いの記録を突き合わせられると想定します。
+- アクセス制御の回避、別のデバイスの複製、Wi-Fiへの攻撃、機器の置き去りは決して行いません。
 
-- endpoint compartment、cloud project、secrets set、domain group、redirector set、evidence storeごとに、1つのclient/engagementのみを割り当てる。
-- 承認された組織のsystems外では、personal email、browser sync、phone number、cloud drive、SSH/GPG key、code-signing identity、payment reimbursementを使用しない。
-- exercise designがfingerprintingを許容していない限り、client間で特徴的なpayload configuration、callback paths、certificates、public repositoriesを再利用しない。
-- infrastructureにはkill dateとbudget alertを設定する。放置されたsystemsはclientとInternetの双方にとってriskになる。
-- 事故を調査できるだけの内部attributionを保持する。「No logs」は通常、professionalな証拠保全および安全上の義務と両立しない。
+## <span class="translation-source-anchor" id="operational-separation"></span>運用上の分離
 
-## Blind to defenders, attributable to the controller
+- エンドポイントの区画、クラウドプロジェクト、シークレットのセット、ドメイングループ、リダイレクターのセット、証拠保管先は、クライアント／エンゲージメントごとに分けます。
+- 個人のメール、ブラウザー同期、電話番号、クラウドドライブ、SSH／GPG鍵、コード署名ID、支払いの精算を、承認された組織のシステム外で使用しません。
+- 演習設計でフィンガープリンティングを許容している場合を除き、特徴的なペイロード設定、コールバックパス、証明書、公開リポジトリをクライアント間で再利用しません。
+- インフラに停止日と予算アラートを設定します。放置されたシステムは、クライアントとインターネットの双方にとってリスクになります。
+- 事故を調査できるだけの内部的な帰属情報を保持します。「ログなし」は通常、専門業務に求められる証拠保全と安全上の義務と両立しません。
 
-exerciseの目的がallowlistをテストすることではなくdetectionを測定することである場合、運用のaccountabilityを失わずに、対象SOCから情報を伏せることができる。
+## <span class="translation-source-anchor" id="blind-to-defenders-attributable-to-the-controller"></span>防御側には見せず、統括者には帰属を追跡可能にする
 
-1. exercise controllerが、すべてのpublic source、domain、certificate、on-site deviceを承認する。ただし、その一覧はSOCには開示しない。
-2. controllerは、source-to-engagement/operator mapを、2人による緊急accessが可能な別の暗号化vaultに保管する。
-3. 各operator jobには、scope、time window、source compartment、変更不能なjob identifierを含むsigned manifestを付与する。通常の運用中、targetがmanifestを確認する必要はない。
-4. bastion audit eventsをchain化するか、controller storageへappend-onlyで送信し、incident後にoperatorがattributionを密かに書き換えられないようにする。
-5. 24/7のprovider-abuse contactが、clientを公に開示せずにauthorizationを確認できるverification phrase/referenceを保持する。
-6. すべてのpathに、assessment C2、target network、または1人のoperatorのaccountに依存しないout-of-band stop channelを実装する。
-7. live testingの前に、すべてのsourceからbenign canariesを送信する。controllerがROEのresponse time内にそれらを特定して停止できることを確認する。
-8. exercise後、SOC telemetryとcontroller ledgerを比較し、source listを開示して、見逃しや誤検知について説明する。
+演習の目的が許可リストのテストではなく検知能力の測定である場合、標的のSOCに情報を伏せても、運用の説明責任を失う必要はありません。
 
-Anti-forensics、log destruction、compromised relays、false subscriber identitiesを追加してはならない。これらはaccountableなtestingを改善するどころか、妨げるものである。
+1. 演習の統括者は、すべての公開接続元、ドメイン、証明書、現地設置デバイスを承認しますが、その一覧はSOCに開示しません。
+2. 統括者は、接続元とエンゲージメント／オペレーターの対応表を、緊急時に2人の承認を要する別の暗号化保管庫に保存します。
+3. 各オペレーターのジョブには、対象範囲、時間枠、接続元の区画、変更不可能なジョブ識別子を含む署名済みマニフェストを発行します。通常運用中に標的がそのマニフェストを見る必要はありません。
+4. 踏み台サーバーの監査イベントを連鎖させるか、追記専用で統括者の保管先に送信し、インシデント後にオペレーターが帰属情報をひそかに書き換えられないようにします。
+5. 24時間365日対応するプロバイダーの不正利用窓口に、クライアントを公に明かさずに承認を確認できる合言葉または参照番号を預けます。
+6. すべての経路に、評価用C2、標的ネットワーク、特定のオペレーター1人のアカウントに依存しない、別経路の停止チャネルを設けます。
+7. 実際のテストの前に、すべての接続元から無害なカナリアを送信します。統括者がROEで定められた応答時間内に、それらの接続元を特定して停止できることを確認します。
+8. 演習後にSOCのテレメトリと統括者の台帳を照合し、接続元の一覧を開示して、見逃した検知と誤った検知について説明します。
 
-## Teardown checklist
+アンチフォレンジック、ログの破壊、侵害した中継サーバー、虚偽の契約者情報を追加してはいけません。それらは説明責任のあるテストを改善するのではなく、損ないます。
 
-- [ ] Exercise controllerがstopを確認する。
-- [ ] C2、tunnels、redirectors、mail、VPN、scheduled jobsを無効化する。
-- [ ] On-site devicesを物理的に回収し、照合する。
-- [ ] Tokens、API keys、SSH keys、certificates、captured credentialsをrevoke/rotateする。
-- [ ] DNSとcloud resourcesを削除するか、防御目的で保持するためにtransferする。
-- [ ] Client dataをcontractに従って返却、保持、または破棄する。
-- [ ] 必須のfinancial、audit、authorization recordsを暗号化し、access-controlledな状態で保持する。
-- [ ] Provider abuse casesをクローズし、clientに最終的なsource indicatorsを提供する。
-- [ ] 2人目のoperatorが、稼働中のinfrastructureが残っていないことを確認する。
+## <span class="translation-source-anchor" id="teardown-checklist"></span>撤収チェックリスト
+
+- [ ] 演習の統括者が停止を確認した。
+- [ ] C2、トンネル、リダイレクター、メール、VPN、スケジュールされたジョブを無効にした。
+- [ ] 現地設置デバイスを物理的に回収し、記録と照合した。
+- [ ] トークン、APIキー、SSH鍵、証明書、取得した認証情報を失効またはローテーションした。
+- [ ] DNSとクラウドのリソースを削除するか、防御目的で保持するために移管した。
+- [ ] 契約に従い、クライアントデータを返却、保持、または破棄した。
+- [ ] 必要な財務、監査、承認の記録を暗号化し、アクセス制御を維持した。
+- [ ] プロバイダーの不正利用案件をクローズし、クライアントに接続元の最終的な識別情報を提供した。
+- [ ] 別のオペレーターが、稼働中のインフラが残っていないことを確認した。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [NIST CSRC — Rules of Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
-- [2] [NIST SP 800-115 — 情報セキュリティテストおよび評価のTechnical Guide](https://csrc.nist.gov/pubs/sp/800/115/final)
-- [3] [AWS — Penetration Testingに関するCustomer Support Policy](https://aws.amazon.com/security/penetration-testing/)
-- [4] [AWS — Privacy Notice](https://aws.amazon.com/privacy/) and [CloudTrail Event History](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
-- [5] [ICANN — Registration Data Policy](https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy)
+- [1] [NIST CSRC — 交戦規則](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
+- [2] [NIST SP 800-115 — 情報セキュリティのテストと評価に関する技術ガイド](https://csrc.nist.gov/pubs/sp/800/115/final)
+- [3] [AWS — 侵入テストに関するカスタマーサポートポリシー](https://aws.amazon.com/security/penetration-testing/)
+- [4] [AWS — プライバシー通知](https://aws.amazon.com/privacy/) and [CloudTrail Event History](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
+- [5] [ICANN — 登録データポリシー](https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy)
 {{#include ../banners/hacktricks-training.md}}
