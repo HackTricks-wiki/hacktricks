@@ -1,84 +1,84 @@
-# macOS Library Injection
+# <span class="translation-source-anchor" id="macos-library-injection"></span>macOS 库注入
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
 > [!CAUTION]
-> **dyld 的代码是开源的**，可在 [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/) 中找到，也可以通过**类似这样的 URL**下载 tar 包：[https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+> **dyld 的代码是开源的**，可在 [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/) 找到，也可以通过 **如下 URL** 下载其 tar 包：[https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
-## **Dyld Process**
+## <span class="translation-source-anchor" id="dyld-process"></span>**Dyld 处理流程**
 
-查看 Dyld 如何在二进制文件中加载库：
+请查看 Dyld 如何在二进制文件中加载库：
 
 
 {{#ref}}
 macos-dyld-process.md
 {{#endref}}
 
-另请参阅：[Reflective Mach-O Loading](../reflective-mach-o-loading.md)。
+另请参阅：[反射式 Mach-O 加载](../reflective-mach-o-loading.md)。
 
 ## **DYLD_INSERT_LIBRARIES**
 
-这类似于 [**Linux 上的 LD_PRELOAD**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload)。它允许指定要运行的进程从某个路径加载特定库（如果启用了该环境变量）<sup>[[4]](#references)</sup>
+这类似于 [**Linux 上的 LD_PRELOAD**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload)。它允许指定即将运行的进程从某个路径加载特定的库（如果启用了该环境变量）<sup>[[4]](#references)</sup>
 
-此技术也可以用作 **ASEP 技术**，因为每个已安装的应用程序都有一个名为 "Info.plist" 的 plist 文件，可通过名为 `LSEnvironmental` 的键**设置环境变量**。
+这种技术也可以**用作 ASEP 技术**，因为每个已安装的应用程序都有一个名为 "Info.plist" 的 plist，可通过名为 `LSEnvironmental` 的键**设置环境变量**。
 
 > [!TIP]
-> 自 2012 年以来，**Apple 大幅削弱了** **`DYLD_INSERT_LIBRARIES`** 的作用。当满足以下任一条件时，进程会被视为**受限**，此时 `dyld` 会从其环境中删除所有 `DYLD_*` 变量：
+> 自 2012 年以来，**Apple 大幅削弱了** **`DYLD_INSERT_LIBRARIES`** 的作用。只要满足以下任一条件，进程就会被视为**受限**，此时 `dyld` 会从其环境中删除所有 `DYLD_*` 变量：
 >
 > - 二进制文件是 `setuid/setgid`
-> - Mach-O 包含 **`__RESTRICT/__restrict`** section
-> - 二进制文件使用 hardened runtime 签名，且 AMFI 未授予其 "path/print variables" 权限，也就是说，它缺少 [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)<sup>[[3]](#references)</sup>
+> - Mach-O 包含 **`__RESTRICT/__restrict`** 节
+> - 二进制文件使用 hardened runtime 签名，且 AMFI 未授予其“路径/打印变量”权限，即缺少 [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)<sup>[[3]](#references)</sup>
 >   - 使用以下命令检查二进制文件的 **entitlements**：`codesign -dv --entitlements :- </path/to/bin>`
 >
-> 在当前的 `dyld` 中，这不再由 `dyld` 单独决定：`ProcessConfig::Security::Security()` 会通过 `amfi_check_dyld_policy_self()` 询问 **AMFI**，然后调用 `pruneEnvVars()`。以下 [Prune `DYLD_*` env variables](#prune-dyld_-env-variables) 部分将逐步讲解具体代码。
+> 在当前的 `dyld` 中，这不再仅由 `dyld` 决定：`ProcessConfig::Security::Security()` 会通过 `amfi_check_dyld_policy_self()` 查询 **AMFI**，然后调用 `pruneEnvVars()`。下文的 [清除 `DYLD_*` 环境变量](#prune-dyld_-env-variables) 详细介绍了相关代码。
 
-### Library Validation
+### <span class="translation-source-anchor" id="library-validation"></span>库验证
 
 即使二进制文件允许使用 **`DYLD_INSERT_LIBRARIES`** 环境变量，如果它会验证库的签名，也不会加载自定义库。
 
-要加载自定义库，二进制文件必须具有**以下任一 entitlement**：
+要加载自定义库，二进制文件需要具有**以下任一 entitlement**：
 
 - [`com.apple.security.cs.disable-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.security.cs.disable-library-validation)
 - [`com.apple.private.security.clear-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.private.security.clear-library-validation)
 
-或者，二进制文件**不应**具有 **hardened runtime flag** 或 **library validation flag**。
+或者该二进制文件 **不应** 具有 **加固运行时标志**或 **库验证标志**。
 
-你可以使用 `codesign --display --verbose <bin>` 检查二进制文件是否启用了 **hardened runtime**，查看 **`CodeDirectory`** 中的 runtime flag，例如：**`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
+你可以通过以下方式检查二进制文件是否启用了 **加固运行时** `codesign --display --verbose <bin>` 在以下位置检查 flag runtime：**`CodeDirectory`**例如：**`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
 
-如果库与二进制文件使用**相同的证书签名**，也可以加载该库。
+如果某个库**使用与二进制文件相同的证书签名**，你也可以加载它。
 
-在以下内容中查看如何（滥）用此功能以及相关限制：
+请在以下位置查看如何（滥）用这一点的示例及其限制：
 
 
 {{#ref}}
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-## Dylib Hijacking
+## <span class="translation-source-anchor" id="dylib-hijacking"></span>Dylib 劫持
 
 > [!CAUTION]
-> 请记住，执行 Dylib hijacking 攻击时，**之前提到的 Library Validation 限制同样适用**。
+> 请记住，执行 Dylib 劫持攻击时，**前述 Library Validation 限制同样适用**。
 
-与 Windows 一样，在 macOS 上也可以**劫持 dylib**，使**应用程序执行任意代码**。使用普通用户帐户时，这可能无法实现，因为要在 `.app` bundle 中写入内容以劫持库，可能需要 TCC 权限。\
-不过，**macOS** 应用程序**加载**库的方式比 Windows **限制更多**。恶意软件开发者仍可利用此技术实现**隐蔽**，但滥用它来提升权限的可能性要小得多。
+与 Windows 上一样，在 macOS 上，你可以通过**劫持 dylib** 来使**应用程序执行任意代码**。使用普通用户账户时，这可能无法实现，因为要在一个 `.app` 利用 bundle 劫持库可能需要 TCC 权限。\
+然而，**macOS** 应用程序**加载**库的方式比 Windows **更加受限**。恶意软件开发者仍可利用这一技术实现**隐蔽性**，但利用它提权的可能性要小得多。
 
-首先，**MacOS 二进制文件通常**会指定要加载库的完整路径。其次，**MacOS 从不**在 **$PATH** 中的文件夹里搜索库。
+首先，更**常见**的情况是，**MacOS 二进制文件会指明**要加载的库的完整路径。其次，**MacOS 从不在** **$PATH** 中的目录里搜索库。
 
-与此功能相关的**主要代码**位于 `ImageLoader.cpp` 中的 **`ImageLoader::recursiveLoadLibraries`**。
+与此功能相关的**主要**部分**代码**位于 **`ImageLoader::recursiveLoadLibraries`** 中 `ImageLoader.cpp`.
 
-macho 二进制文件可以使用 **4 种不同的 header Commands** 加载库：
+macho 二进制文件可以使用 **4 种不同的头部命令** 来加载库：
 
 - **`LC_LOAD_DYLIB`** 命令是加载 dylib 的常用命令。
-- **`LC_LOAD_WEAK_DYLIB`** 命令的作用与前一个相同，但如果找不到 dylib，程序会继续执行，不会报错。
-- **`LC_REEXPORT_DYLIB`** 命令会代理（或重新导出）另一个库中的符号。
-- **`LC_LOAD_UPWARD_DYLIB`** 命令用于两个库相互依赖的情况（这称为 _upward dependency_）。
+- **`LC_LOAD_WEAK_DYLIB`** 命令与前一个命令的作用相同，但如果找不到 dylib，执行仍会继续，且不会报错。
+- **`LC_REEXPORT_DYLIB`** 命令，它会代理（或重新导出）来自另一个库的符号。
+- **`LC_LOAD_UPWARD_DYLIB`** 命令用于两个库相互依赖的情况（这称为 _向上依赖_）。
 
-不过，dylib hijacking 有 **2 种类型**：
+不过，**dylib 劫持有两种类型**：
 
-- **缺失的弱链接库**：这意味着应用程序会尝试加载一个不存在、且通过 **LC_LOAD_WEAK_DYLIB** 配置的库。此时，**如果攻击者在预期位置放置一个 dylib，它就会被加载**。
-  - 链接为 "weak" 意味着即使找不到该库，应用程序也会继续运行。
-  - 相关**代码**位于 `ImageLoaderMachO.cpp` 的 `ImageLoaderMachO::doGetDependentLibraries` 函数中；仅当 `LC_LOAD_WEAK_DYLIB` 为 true 时，`lib->required` 才会是 `false`。
-  - 使用以下命令在二进制文件中**查找弱链接库**（下文有创建 hijacking library 的示例）：
+- **缺失的弱链接库**：这意味着应用程序会尝试加载一个不存在的库，该库被配置为通过 **LC_LOAD_WEAK_DYLIB** 加载。此时，**如果攻击者将 dylib 放在预期位置，它就会被加载**。
+  - “弱”链接意味着即使找不到该库，应用程序仍会继续运行。
+  - 与此**相关的代码**位于函数中 `ImageLoaderMachO::doGetDependentLibraries` 的 `ImageLoaderMachO.cpp` 哪里 `lib->required` 仅限于 `false` 何时 `LC_LOAD_WEAK_DYLIB` 为 true。
+  - **查找弱链接库**：在二进制文件中查找（后文会提供如何创建劫持库的示例）：
     - ```bash
       otool -l </path/to/bin> | grep LC_LOAD_WEAK_DYLIB -A 5 cmd LC_LOAD_WEAK_DYLIB
       cmdsize 56
@@ -87,89 +87,89 @@ macho 二进制文件可以使用 **4 种不同的 header Commands** 加载库�
       current version 1.0.0
       compatibility version 1.0.0
       ```
-- **Configured with @rpath**: Mach-O binaries can have the commands **`LC_RPATH`** and **`LC_LOAD_DYLIB`**. Base on the **values** of those commands, **libraries** are going to be **loaded** from **different directories**.
-  - **`LC_RPATH`** contains the paths of some folders used to load libraries by the binary.
-  - **`LC_LOAD_DYLIB`** contains the path to specific libraries to load. These paths can contain **`@rpath`**, which will be **replaced** by the values in **`LC_RPATH`**. If there are several paths in **`LC_RPATH`** everyone will be used to search the library to load. Example:
-    - If **`LC_LOAD_DYLIB`** contains `@rpath/library.dylib` and **`LC_RPATH`** contains `/application/app.app/Contents/Framework/v1/` and `/application/app.app/Contents/Framework/v2/`. Both folders are going to be used to load `library.dylib`**.** If the library doesn't exist in `[...]/v1/` and attacker could place it there to hijack the load of the library in `[...]/v2/` as the order of paths in **`LC_LOAD_DYLIB`** is followed.
-  - **Find rpath paths and libraries** in binaries with: `otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
+- **配置了 @rpath**：Mach-O 二进制文件可以包含 **`LC_RPATH`** 和 **`LC_LOAD_DYLIB`** 命令。根据这些命令的 **值**，**库** 会从 **不同目录** **加载**。
+  - **`LC_RPATH`** 包含二进制文件用于加载库的一些文件夹的路径。
+  - **`LC_LOAD_DYLIB`** 包含要加载的特定库的路径。这些路径可以包含 **`@rpath`**，它会被 **`LC_RPATH`** 中的值 **替换**。如果 **`LC_RPATH`** 中有多个路径，加载库时会搜索其中每一个路径。例如：
+    - 如果 **`LC_LOAD_DYLIB`** 包含 `@rpath/library.dylib`，而 **`LC_RPATH`** 包含 `/application/app.app/Contents/Framework/v1/` 和 `/application/app.app/Contents/Framework/v2/`，则会从这两个文件夹尝试加载 `library.dylib`。如果库在 `[...]/v1/` 中不存在，攻击者就可以将其放在那里，从而劫持原本从 `[...]/v2/` 加载库的过程，因为加载时会遵循 **`LC_LOAD_DYLIB`** 中的路径顺序。
+  - 使用以下命令在二进制文件中 **查找 rpath 路径和库**：`otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
 
-> [!NOTE] > **`@executable_path`**: Is the **path** to the directory containing the **main executable file**.
+> [!NOTE] > **`@executable_path`**：包含 **主可执行文件** 的目录的 **路径**。
 >
-> **`@loader_path`**: Is the **path** to the **directory** containing the **Mach-O binary** which contains the load command.
+> **`@loader_path`**：包含加载命令的 **Mach-O 二进制文件** 所在 **目录** 的 **路径**。
 >
-> - When used in an executable, **`@loader_path`** is effectively the **same** as **`@executable_path`**.
-> - When used in a **dylib**, **`@loader_path`** gives the **path** to the **dylib**.
+> - 在可执行文件中使用时，**`@loader_path`** 实际上与 **`@executable_path`** **相同**。
+> - 在 **dylib** 中使用时，**`@loader_path`** 给出该 **dylib** 的 **路径**。
 
-The way to **escalate privileges** abusing this functionality would be in the rare case that an **application** being executed **by** **root** is **looking** for some **library in some folder where the attacker has write permissions.**
+滥用此功能 **提升权限** 的方式，适用于一种罕见情况：某个 **应用程序** **由** **root** 执行，并且正在某个攻击者拥有写入权限的文件夹中 **查找** **库**。
 
 > [!TIP]
-> A nice **scanner** to find **missing libraries** in applications is [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html) or a [**CLI version**](https://github.com/pandazheng/DylibHijack).\
-> A nice **report with technical details** about this technique can be found [**here**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x).
+> 一个用于在应用程序中查找 **缺失的库** 的实用 **扫描器** 是 [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html)，另有一个 [**CLI 版本**](https://github.com/pandazheng/DylibHijack)。\
+> 关于此技术的 **详细技术报告** 可以在 [**这里**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x) 找到。
 
-**Example**
+**示例**
 
 
 {{#ref}}
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-## Dlopen Hijacking
+## <span class="translation-source-anchor" id="dlopen-hijacking"></span>Dlopen 劫持
 
 > [!CAUTION]
-> Remember that **previous Library Validation restrictions also apply** to perform Dlopen hijacking attacks.
+> 请记住，执行 Dlopen 劫持攻击时，**前述库验证限制同样适用**。
 
-From **`man dlopen`**:
+摘自 **`man dlopen`**：
 
-- When path **does not contain a slash character** (i.e. it is just a leaf name), **dlopen() will do searching**. If **`$DYLD_LIBRARY_PATH`** was set at launch, dyld will first **look in that director**y. Next, if the calling mach-o file or the main executable specify an **`LC_RPATH`**, then dyld will **look in those** directories. Next, if the process is **unrestricted**, dyld will search in the **current working directory**. Lastly, for old binaries, dyld will try some fallbacks. If **`$DYLD_FALLBACK_LIBRARY_PATH`** was set at launch, dyld will search in **those directories**, otherwise, dyld will look in **`/usr/local/lib/`** (if the process is unrestricted), and then in **`/usr/lib/`** (this info was taken from **`man dlopen`**).
+- 当路径 **不包含斜杠字符**（即仅为一个文件名）时，**dlopen() 会执行搜索**。如果在启动时设置了 **`$DYLD_LIBRARY_PATH`**，dyld 会首先 **在该目录中查找**。接下来，如果调用方的 mach-o 文件或主可执行文件指定了 **`LC_RPATH`**，dyld 就会 **在这些目录中查找**。随后，如果进程 **不受限制**，dyld 会在 **当前工作目录** 中搜索。最后，对于旧版二进制文件，dyld 会尝试一些后备路径。如果在启动时设置了 **`$DYLD_FALLBACK_LIBRARY_PATH`**，dyld 会在 **这些目录** 中搜索；否则，dyld 会先在 **`/usr/local/lib/`** 中查找（如果进程不受限制），然后在 **`/usr/lib/`** 中查找（此信息取自 **`man dlopen`**）。
   1. `$DYLD_LIBRARY_PATH`
   2. `LC_RPATH`
-  3. `CWD`(if unrestricted)
+  3. `CWD`（如果不受限制）
   4. `$DYLD_FALLBACK_LIBRARY_PATH`
-  5. `/usr/local/lib/` (if unrestricted)
+  5. `/usr/local/lib/`（如果不受限制）
   6. `/usr/lib/`
 
 > [!CAUTION]
-> If no slashes in the name, there would be 2 ways to do an hijacking:
+> 如果名称中没有斜杠，可以通过两种方式进行劫持：
 >
-> - If any **`LC_RPATH`** is **writable** (but signature is checked, so for this you also need the binary to be unrestricted)
-> - If the binary is **unrestricted** and then it's possible to load something from the CWD (or abusing one of the mentioned env variables)
+> - 如果任一 **`LC_RPATH`** **可写**（但会检查签名，因此要利用这一点，还需要二进制文件不受限制）
+> - 如果二进制文件 **不受限制**，就可以从 CWD 加载内容（或滥用前述某个环境变量）
 
-- When path **looks like a framework** path (e.g. `/stuff/foo.framework/foo`), if **`$DYLD_FRAMEWORK_PATH`** was set at launch, dyld will first look in that directory for the **framework partial path** (e.g. `foo.framework/foo`). Next, dyld will try the **supplied path as-is** (using current working directory for relative paths). Lastly, for old binaries, dyld will try some fallbacks. If **`$DYLD_FALLBACK_FRAMEWORK_PATH`** was set at launch, dyld will search those directories. Otherwise, it will search **`/Library/Frameworks`** (on macOS if process is unrestricted), then **`/System/Library/Frameworks`**.
+- 当路径 **看起来像 framework 路径** 时（例如 `/stuff/foo.framework/foo`），如果在启动时设置了 **`$DYLD_FRAMEWORK_PATH`**，dyld 会首先在该目录中查找 **framework 部分路径**（例如 `foo.framework/foo`）。接下来，dyld 会尝试 **按原样使用所提供的路径**（对于相对路径，使用当前工作目录）。最后，对于旧版二进制文件，dyld 会尝试一些后备路径。如果在启动时设置了 **`$DYLD_FALLBACK_FRAMEWORK_PATH`**，dyld 会在这些目录中搜索。否则，它会先搜索 **`/Library/Frameworks`**（在 macOS 上，如果进程不受限制），然后搜索 **`/System/Library/Frameworks`**。
   1. `$DYLD_FRAMEWORK_PATH`
-  2. supplied path (using current working directory for relative paths if unrestricted)
+  2. 所提供的路径（如果不受限制，对于相对路径使用当前工作目录）
   3. `$DYLD_FALLBACK_FRAMEWORK_PATH`
-  4. `/Library/Frameworks` (if unrestricted)
+  4. `/Library/Frameworks`（如果不受限制）
   5. `/System/Library/Frameworks`
 
 > [!CAUTION]
-> If a framework path, the way to hijack it would be:
+> 如果是 framework 路径，劫持方式如下：
 >
-> - If the process is **unrestricted**, abusing the **relative path from CWD** the mentioned env variables (even if it's not said in the docs if the process is restricted DYLD\_\* env vars are removed)
+> - 如果进程 **不受限制**，可以滥用 **从 CWD 出发的相对路径** 或前述环境变量（虽然文档没有说明，但如果进程受限制，DYLD\_\* 环境变量会被移除）
 
-- When path **contains a slash but is not a framework path** (i.e. a full path or a partial path to a dylib), dlopen() first looks in (if set) in **`$DYLD_LIBRARY_PATH`** (with leaf part from path ). Next, dyld **tries the supplied path** (using current working directory for relative paths (but only for unrestricted processes)). Lastly, for older binaries, dyld will try fallbacks. If **`$DYLD_FALLBACK_LIBRARY_PATH`** was set at launch, dyld will search in those directories, otherwise, dyld will look in **`/usr/local/lib/`** (if the process is unrestricted), and then in **`/usr/lib/`**.
+- 当路径**包含斜杠，但不是 framework 路径**时（即指向 dylib 的完整路径或部分路径），dlopen() 首先会在（如果已设置）**`$DYLD_LIBRARY_PATH`** 中查找（使用路径中的文件名部分）。接下来，dyld 会**尝试给定的路径**（对于相对路径，会使用当前工作目录，但这仅适用于不受限制的进程）。最后，对于较旧的二进制文件，dyld 会尝试回退路径。如果启动时设置了 **`$DYLD_FALLBACK_LIBRARY_PATH`**，dyld 会在这些目录中搜索；否则，dyld 会先在 **`/usr/local/lib/`** 中查找（如果进程不受限制），然后在 **`/usr/lib/`** 中查找。
   1. `$DYLD_LIBRARY_PATH`
-  2. supplied path (using current working directory for relative paths if unrestricted)
+  2. 给定的路径（如果进程不受限制，相对路径会使用当前工作目录）
   3. `$DYLD_FALLBACK_LIBRARY_PATH`
-  4. `/usr/local/lib/` (if unrestricted)
+  4. `/usr/local/lib/`（如果进程不受限制）
   5. `/usr/lib/`
 
 > [!CAUTION]
-> If slashes in the name and not a framework, the way to hijack it would be:
+> 如果名称中包含斜杠且不是 framework，劫持它的方法是：
 >
-> - If the binary is **unrestricted** and then it's possible to load something from the CWD or `/usr/local/lib` (or abusing one of the mentioned env variables)
+> - 如果二进制文件**不受限制**，就可以从当前工作目录或 `/usr/local/lib` 加载某些内容（也可以利用上述某个环境变量）
 
 > [!TIP]
-> Note: There are **no** configuration files to **control dlopen searching**.
+> 注意：**没有**可用于**控制 dlopen 搜索行为**的配置文件。
 >
-> Note: If the main executable is a **set\[ug]id binary or codesigned with entitlements**, then **all environment variables are ignored**, and only a full path can be used ([check DYLD_INSERT_LIBRARIES restrictions](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions) for more detailed info)
+> 注意：如果主可执行文件是 **set\[ug]id 二进制文件，或经过代码签名且具有 entitlements**，那么**所有环境变量都会被忽略**，并且只能使用完整路径（[查看 DYLD_INSERT_LIBRARIES 的限制](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions)，了解更多详情）
 >
-> Note: Apple platforms use "universal" files to combine 32-bit and 64-bit libraries. This means there are **no separate 32-bit and 64-bit search paths**.
+> 注意：Apple 平台使用“通用”文件来合并 32 位和 64 位库。这意味着**不存在单独的 32 位和 64 位搜索路径**。
 >
-> Note: On Apple platforms most OS dylibs are **combined into the dyld cache** and do not exist on disk. Therefore, calling **`stat()`** to preflight if an OS dylib exists **won't work**. However, **`dlopen_preflight()`** uses the same steps as **`dlopen()`** to find a compatible mach-o file.
+> 注意：在 Apple 平台上，大多数操作系统 dylib 都**合并到了 dyld 缓存中**，并不以独立文件的形式存在于磁盘上。因此，调用 **`stat()`** 来预先检查某个操作系统 dylib 是否存在**不会奏效**。不过，**`dlopen_preflight()`** 会使用与 **`dlopen()`** 相同的步骤来查找兼容的 mach-o 文件。
 
-**Check paths**
+**检查路径**
 
-Lets check all the options with the following code:
+我们用以下代码检查所有选项：
 
 ```c
 // gcc dlopentest.c -o dlopentest -Wl,-rpath,/tmp/test
@@ -214,19 +214,19 @@ int main(void)
 }
 ```
 
-If you compile and execute it you can see **where each library was unsuccessfully searched for**. Also, you could **filter the FS logs**:
+如果你编译并执行它，就可以看到**每个库在哪些位置被查找过但未找到**。此外，你还可以**筛选 FS 日志**：
 
 ```bash
 sudo fs_usage | grep "dlopentest"
 ```
 
-## Relative Path Hijacking
+## <span class="translation-source-anchor" id="relative-path-hijacking"></span>相对路径劫持
 
-If a **privileged binary/app** (like a SUID or some binary with powerful entitlements) is **loading a relative path** library (for example using `@executable_path` or `@loader_path`) and has **Library Validation disabled**, it could be possible to move the binary to a location where the attacker could **modify the relative path loaded library**, and abuse it to inject code on the process.
+如果一个**特权二进制文件/应用程序**（例如 SUID 程序或具有强大 entitlements 的二进制文件）**正在加载相对路径**中的库（例如使用 `@executable_path` 或 `@loader_path`) 且**禁用了 Library Validation**，就可能将该二进制文件移至攻击者能够**修改通过相对路径加载的库**的位置，并借此向该进程注入代码。
 
-## Prune `DYLD_*` env variables
+## <span class="translation-source-anchor" id="prune-dyld_-env-variables"></span>Prune `DYLD_*` 环境变量
 
-Older `dyld` releases (`dyld2.cpp`) decided this in-process with `issetugid()`, `hasRestrictedSegment()` and `csops(CS_OPS_STATUS)`. In **current `dyld` the decision is delegated to AMFI**, and the code lives in `ProcessConfig::Security::Security()` in `dyld/DyldProcessConfig.cpp`:<sup>[[1]](#references)</sup>
+较早的 `dyld` 发布版本 (`dyld2.cpp`) 在进程内通过以下方式决定了这一点 `issetugid()`, `hasRestrictedSegment()` 和 `csops(CS_OPS_STATUS)`. 在 **当前 `dyld` 该决定由 AMFI 作出**，代码位于 `ProcessConfig::Security::Security()` 在 `dyld/DyldProcessConfig.cpp`:<sup>[[1]](#references)</sup>
 
 ```cpp
     const uint64_t amfiFlags = getAMFI(process, syscall);
@@ -258,17 +258,17 @@ Older `dyld` releases (`dyld2.cpp`) decided this in-process with `issetugid()`, 
     this->pruneEnvVars(process);
 ```
 
-Two things are worth extracting from this:
+从中有两点值得注意：
 
-- Pruning only happens on **macOS / Mac Catalyst / DriverKit** — and only when AMFI granted **none** of `allowEnvVarsPrint`, `allowEnvVarsPath`, `allowEnvVarsSharedCache`.
-- The AMFI query is fed the executable's own properties:
+- 只有在 **macOS / Mac Catalyst / DriverKit** 上，并且 AMFI 没有授予 `allowEnvVarsPrint`、`allowEnvVarsPath`、`allowEnvVarsSharedCache` 中的**任何一项**时，才会进行剔除。
+- AMFI 查询使用可执行文件自身的属性作为输入：
 
 ```cpp
 uint64_t amfiFlags = sys.amfiFlags(proc.mainExecutableHdr->isRestricted(),
                                    proc.mainExecutableHdr->isFairPlayEncrypted(fpTextOffset, fpSize));
 ```
 
-where `isRestricted()` is literally the `__RESTRICT` segment check (`mach_o/UnsafeHeader.cpp`):<sup>[[2]](#references)</sup>
+其中 `isRestricted()` 实际上就是 `__RESTRICT` 段检查 (`mach_o/UnsafeHeader.cpp`)：<sup>[[2]](#references)</sup>
 
 ```cpp
 bool UnsafeHeader::isRestricted() const
@@ -277,7 +277,7 @@ bool UnsafeHeader::isRestricted() const
 }
 ```
 
-`pruneEnvVars()` then strips **every** variable whose name begins with `DYLD_` and slides the `apple[]` parameters down, so the children of a restricted process don't inherit them either:
+`pruneEnvVars()` 随后会移除名称以 `DYLD_` 开头的 **所有** 变量，并将 `apple[]` 参数下移，因此受限进程的子进程也不会继承这些变量：
 
 ```cpp
     // For security, setuid programs ignore DYLD_* environment variables.
@@ -291,9 +291,9 @@ bool UnsafeHeader::isRestricted() const
 ```
 
 > [!TIP]
-> Practical consequence: **`DYLD_*` is pruned when the process is restricted** — setuid/setgid, a `__RESTRICT/__restrict` section, or hardened-runtime/entitled binaries that AMFI refuses to grant the path/print flags to. If instead the process only has **library validation** (`CS_REQUIRE_LV`), the variables survive but the inserted dylib must be signed by the **same Team ID** (or by Apple), so you need one of the library-validation-disabling entitlements to actually land code.
+> 实际影响：**当进程受到限制时，`DYLD_*` 会被清除** — 例如进程是 setuid/setgid、包含 `__RESTRICT/__restrict` 节，或是 AMFI 拒绝为其授予路径/打印标志的已启用强化运行时或带有相应授权的二进制文件。如果进程仅受到 **库验证**（`CS_REQUIRE_LV`）约束，这些变量会保留，但注入的 dylib 必须由 **同一 Team ID**（或 Apple）签名，因此你需要具备一项禁用库验证的授权，才能真正注入代码。
 
-Because the decision is now AMFI's, the fastest way to know what a given binary will get is to look at what AMFI keys off — entitlements and signing flags — rather than at `dyld` itself:
+由于现在由 AMFI 作出决定，要最快判断某个二进制文件会获得什么，应查看 AMFI 所依据的内容——授权和签名标志——而不是查看 `dyld` 本身：
 
 ```bash
 BIN=/path/to/bin
@@ -303,7 +303,7 @@ codesign -dvvv "$BIN" 2>&1 | egrep "flags=|TeamIdentifier="
 otool -l "$BIN" | grep -A2 __RESTRICT
 ```
 
-## Check Restrictions
+## <span class="translation-source-anchor" id="check-restrictions"></span>检查限制
 
 ### SUID & SGID
 
@@ -318,16 +318,16 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello
 sudo chmod -s hello
 ```
 
-### Section `__RESTRICT` with segment `__restrict`
+### <span class="translation-source-anchor" id="section-__restrict-with-segment-__restrict"></span>章节 `__RESTRICT`，包含片段 `__restrict`
 
 ```bash
 gcc -sectcreate __RESTRICT __restrict /dev/null hello.c -o hello-restrict
 DYLD_INSERT_LIBRARIES=inject.dylib ./hello-restrict
 ```
 
-### Hardened runtime
+### <span class="translation-source-anchor" id="hardened-runtime"></span>强化运行时
 
-Create a new certificate in the Keychain and use it to sign the binary:
+在“钥匙串”中创建一个新证书，并使用它对二进制文件签名：
 
 ```bash
 # Apply runtime protection
@@ -350,21 +350,21 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello-signed # Won't work
 ```
 
 > [!CAUTION]
-> Note that even if there are binaries signed with flags **`0x0(none)`**, they can get the **`CS_RESTRICT`** flag dynamically when executed and therefore this technique won't work in them.
+> 请注意，即使某些二进制文件在签名时带有 **`0x0(none)`** 标志，它们在执行时也可能动态获得 **`CS_RESTRICT`** 标志，因此这种技术对它们不起作用。
 >
-> You can check if a proc has this flag with (get [**csops here**](https://github.com/axelexic/CSOps)):
+> 你可以通过以下方式检查进程是否具有此标志（获取 [**此处的 csops**](https://github.com/axelexic/CSOps)）：
 >
 > ```bash
 > csops -status <pid>
 > ```
 >
-> and then check if the flag 0x800 is enabled.
+> 然后检查标志 0x800 是否已启用。
 
-## <span class="translation-source-anchor" id="references"></span>参考资料
+## <span class="translation-source-anchor" id="参考资料"></span>References
 
 - [1] [dyld — `dyld/DyldProcessConfig.cpp` (`ProcessConfig::Security`, `getAMFI`, `pruneEnvVars`)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
-- [2] [dyld — `mach_o/UnsafeHeader.cpp` (`isRestricted()` / `__RESTRICT` check)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
+- [2] [dyld — `mach_o/UnsafeHeader.cpp` (`isRestricted()` / `__RESTRICT` 检查)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
 - [3] [Apple Developer — `com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
-- [4] [dyld — `dyld/dyldMain.cpp` (process startup and library insertion)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [4] [dyld — `dyld/dyldMain.cpp` (进程启动和库插入)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
 
 {{#include ../../../../banners/hacktricks-training.md}}
