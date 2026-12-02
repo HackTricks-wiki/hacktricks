@@ -2,204 +2,224 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## **Osnovne informacije**
+## <span class="translation-source-anchor" id="basic-information"></span>**Osnovne informacije**
 
-**System Integrity Protection (SIP)** u macOS-u je mehanizam osmišljen da spreči čak i najprivilegovanije korisnike da izvrše neovlašćene izmene ključnih sistemskih fascikli. Ova funkcija igra ključnu ulogu u očuvanju integriteta sistema tako što ograničava radnje poput dodavanja, menjanja ili brisanja datoteka u zaštićenim oblastima. Primarne fascikle koje SIP štiti uključuju:
+**Zaštita integriteta sistema (System Integrity Protection, SIP)** u macOS-u je mehanizam osmišljen da spreči čak i najprivilegovanije korisnike da neovlašćeno menjaju ključne sistemske fascikle. Ova funkcija ima ključnu ulogu u očuvanju integriteta sistema tako što ograničava radnje kao što su dodavanje, izmena ili brisanje datoteka u zaštićenim oblastima. Glavne fascikle koje SIP štiti obuhvataju:
 
 - **/System**
 - **/bin**
 - **/sbin**
 - **/usr**
 
-Pravila koja određuju ponašanje SIP-a definisana su u konfiguracionoj datoteci koja se nalazi na putanji **`/System/Library/Sandbox/rootless.conf`**. U ovoj datoteci putanje kojima prethodi zvezdica (\*) označene su kao izuzeci od inače strogih SIP ograničenja.
+Pravila koja uređuju ponašanje SIP-a definisana su u konfiguracionoj datoteci koja se nalazi na putanji **`/System/Library/Sandbox/rootless.conf`**. U ovoj datoteci, putanje ispred kojih stoji zvezdica (\*) označene su kao izuzeci od inače strogih SIP ograničenja.
 
-Razmotrite primer u nastavku:
+Pogledajte primer u nastavku:
+
 ```javascript
 /usr
 * /usr/libexec/cups
 * /usr/local
 * /usr/share/man
 ```
-Ovaj isečak ukazuje na to da, iako SIP uglavnom štiti direktorijum **`/usr`**, postoje određeni poddirektorijumi (`/usr/libexec/cups`, `/usr/local` i `/usr/share/man`) u kojima su izmene dozvoljene, što je označeno zvezdicom (\*) ispred njihovih putanja.
 
-Da biste proverili da li je direktorijum ili datoteka zaštićena funkcijom SIP, možete koristiti komandu **`ls -lOd`** da proverite prisustvo oznake **`restricted`** ili **`sunlnk`**. Na primer:
+Ovaj odlomak ukazuje na to da, iako SIP uglavnom štiti direktorijum **`/usr`**, postoje određeni poddirektorijumi (`/usr/libexec/cups`, `/usr/local` i `/usr/share/man`) u kojima su izmene dozvoljene, što je označeno zvezdicom (\*) ispred njihovih putanja.
+
+Da biste proverili da li je direktorijum ili datoteka zaštićena pomoću SIP-a, možete da upotrebite komandu **`ls -lOd`** i proverite da li su prisutne oznake **`restricted`** ili **`sunlnk`**. Na primer:
+
 ```bash
 ls -lOd /usr/libexec/cups
 drwxr-xr-x  11 root  wheel  sunlnk 352 May 13 00:29 /usr/libexec/cups
 ```
-U ovom slučaju, zastavica **`sunlnk`** označava da direktorijum `/usr/libexec/cups` **ne može biti obrisan**, iako se datoteke unutar njega mogu kreirati, menjati ili brisati.
+
+U ovom slučaju, zastavica **`sunlnk`** označava da sam direktorijum `/usr/libexec/cups` **ne može da se obriše**, iako datoteke unutar njega mogu da se kreiraju, menjaju ili brišu.
 
 S druge strane:
+
 ```bash
 ls -lOd /usr/libexec
 drwxr-xr-x  338 root  wheel  restricted 10816 May 13 00:29 /usr/libexec
 ```
-Ovde **`restricted`** zastavica označava da je direktorijum `/usr/libexec` zaštićen pomoću SIP-a. U direktorijumu zaštićenom pomoću SIP-a nije moguće kreirati, menjati ili brisati datoteke.
 
-Pored toga, ako datoteka sadrži prošireni **atribut** **`com.apple.rootless`**, ta datoteka će takođe biti **zaštićena pomoću SIP-a**.
+Ovde oznaka **`restricted`** ukazuje na to da je direktorijum `/usr/libexec` zaštićen pomoću SIP-a. U direktorijumu koji štiti SIP nije moguće kreirati, menjati niti brisati datoteke.
+
+Pored toga, ako datoteka sadrži prošireni **atribut** **`com.apple.rootless`**, i ta datoteka će biti **zaštićena pomoću SIP-a**.
 
 > [!TIP]
-> Imajte na umu da **Sandbox** hook **`hook_vnode_check_setextattr`** sprečava svaki pokušaj izmene proširenog atributa **`com.apple.rootless`.**
+> Imajte na umu da **hook** **`hook_vnode_check_setextattr`** u **Sandbox-u** sprečava svaki pokušaj izmene proširenog atributa **`com.apple.rootless`.**
 
-**SIP takođe ograničava druge root radnje**, kao što su:
+**SIP takođe ograničava i druge radnje root korisnika**, kao što su:
 
-- Učitavanje nepouzdanih kernel ekstenzija
-- Dobijanje task-portova za procese koje je potpisao Apple
-- Izmena NVRAM promenljivih
-- Omogućavanje kernel debugging-a
+- Učitavanje nepouzdanih proširenja kernela
+- Dobijanje task-port-ova za procese koje je potpisao Apple
+- Menjanje promenljivih NVRAM-a
+- Omogućavanje otklanjanja grešaka u kernelu
 
-Opcije se čuvaju u nvram promenljivoj kao bitflag (`csr-active-config` na Intel-u, dok se `lp-sip0` učitava iz pokrenutog Device Tree-a za ARM). Zastavice možete pronaći u izvornom kodu XNU-a, u datoteci `csr.sh`:
+Opcije se čuvaju u promenljivoj nvram kao bit-flag (`csr-active-config` na Intelu, a `lp-sip0` se čita iz Device Tree-a pokrenutog sistema na ARM-u). Zastavice možete pronaći u izvornom kodu XNU-a, u datoteci `csr.sh`:
 
 <figure><img src="../../../images/image (1192).png" alt=""><figcaption></figcaption></figure>
 
-### Status SIP-a
+### <span class="translation-source-anchor" id="sip-status"></span>Status SIP-a
 
-Možete proveriti da li je SIP omogućen na vašem sistemu pomoću sledeće komande:
+Možete da proverite da li je SIP omogućen na vašem sistemu pomoću sledeće komande:
+
 ```bash
 csrutil status
 ```
-Ako je potrebno da onemogućite SIP, morate ponovo pokrenuti računar u recovery mode-u (pritiskom na Command+R tokom pokretanja), a zatim izvršiti sledeću komandu:
+
+Ako morate da onemogućite SIP, morate ponovo pokrenuti računar u režimu oporavka (pritiskom na Command+R tokom pokretanja), a zatim izvršiti sledeću komandu:
+
 ```bash
 csrutil disable
 ```
-Ako želite da SIP ostane omogućen, ali da uklonite debugging zaštite, to možete učiniti pomoću:
+
+Ako želite da SIP ostane omogućen, ali da uklonite zaštitu od otklanjanja grešaka, to možete učiniti pomoću:
+
 ```bash
 csrutil enable --without debug
 ```
-### Ostala ograničenja
 
-- **Onemogućava učitavanje unsigned kernel extensions** (kexts), čime se osigurava da samo verified extensions mogu da komuniciraju sa system kernel.
-- **Sprečava debugging** macOS system processes, štiteći osnovne system components od unauthorized access i modification.
-- **Onemogućava tools** poput dtrace da inspectuju system processes, dodatno štiteći integritet rada sistema.
+### <span class="translation-source-anchor" id="other-restrictions"></span>Ostala ograničenja
 
-[**Learn more about SIP info in this talk**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)**.**<sup>[[1]](#references)</sup>
+- **Onemogućava učitavanje nepotpisanih ekstenzija kernela** (kexts), čime se osigurava da samo proverene ekstenzije stupaju u interakciju sa kernelom sistema.
+- **Sprečava otklanjanje grešaka** u sistemskim procesima macOS-a, štiteći ključne komponente sistema od neovlašćenog pristupa i izmena.
+- **Sprečava alate** poput dtrace-a da pregledaju sistemske procese, čime se dodatno štiti integritet rada sistema.
 
-### **SIP related Entitlements**
+[**Saznajte više o SIP-u u ovom predavanju**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)**.**<sup>[[1]](#references)</sup>
 
-- `com.apple.rootless.xpc.bootstrap`: Control launchd
-- `com.apple.rootless.install[.heritable]`: Access file system
+### <span class="translation-source-anchor" id="sip-related-entitlements"></span>**Ovlašćenja povezana sa SIP-om**
+
+- `com.apple.rootless.xpc.bootstrap`: Upravljanje launchd-om
+- `com.apple.rootless.install[.heritable]`: Pristup sistemu datoteka
 - `com.apple.rootless.kext-management`: `kext_request`
-- `com.apple.rootless.datavault.controller`: Manage UF_DATAVAULT
-- `com.apple.rootless.xpc.bootstrap`: XPC setup capabilities
-- `com.apple.rootless.xpc.effective-root`: Root via launchd XPC
-- `com.apple.rootless.restricted-block-devices`: Access to raw block devices
-- `com.apple.rootless.internal.installer-equivalent`: Unfettered filesystem access
-- `com.apple.rootless.restricted-nvram-variables[.heritable]`: Full access to NVRAM
-- `com.apple.rootless.storage.label`: Modify files restricted by com.apple.rootless xattr with the corresponding label
-- `com.apple.rootless.volume.VM.label`: Maintain VM swap on volume
+- `com.apple.rootless.datavault.controller`: Upravljanje UF_DATAVAULT-om
+- `com.apple.rootless.xpc.bootstrap`: Mogućnosti podešavanja XPC-a
+- `com.apple.rootless.xpc.effective-root`: Root preko launchd XPC-a
+- `com.apple.rootless.restricted-block-devices`: Pristup sirovim blok-uređajima
+- `com.apple.rootless.internal.installer-equivalent`: Neograničen pristup sistemu datoteka
+- `com.apple.rootless.restricted-nvram-variables[.heritable]`: Potpun pristup NVRAM-u
+- `com.apple.rootless.storage.label`: Izmena datoteka ograničenih xattr-om com.apple.rootless sa odgovarajućom oznakom
+- `com.apple.rootless.volume.VM.label`: Održavanje VM swap-a na volumenu
 
-## SIP Bypasses
+## <span class="translation-source-anchor" id="sip-bypasses"></span>Zaobilaženje SIP-a
 
-Bypassing SIP omogućava attackeru da:
+Zaobilaženje SIP-a omogućava napadaču da:
 
-- **Access User Data**: Čita sensitive user data poput mailova, messages i Safari history iz svih user accounts.
-- **TCC Bypass**: Direktno manipuliše TCC (Transparency, Consent, and Control) bazom podataka kako bi dobio unauthorized access web kameri, microphoneu i drugim resources.
-- **Establish Persistence**: Postavi malware na SIP-protected locations, čineći ga otpornim na removal, čak i uz root privileges. Ovo takođe uključuje potencijal za tampering sa Malware Removal Tool (MRT).
-- **Load Kernel Extensions**: Iako postoje dodatne safeguards, bypassing SIP pojednostavljuje proces učitavanja unsigned kernel extensions.
+- **Pristupi korisničkim podacima**: Čita osetljive korisničke podatke, kao što su pošta, poruke i istorija pregledača Safari, sa svih korisničkih naloga.
+- **Zaobiđe TCC**: Direktno manipuliše bazom podataka TCC-a (Transparency, Consent, and Control) kako bi odobrio neovlašćen pristup veb-kameri, mikrofonu i drugim resursima.
+- **Uspostavi postojanost**: Postavi malver na lokacije zaštićene SIP-om, čineći ga otpornim na uklanjanje, čak i uz root privilegije. To obuhvata i mogućnost neovlašćenog menjanja alata za uklanjanje malvera (MRT).
+- **Učita ekstenzije kernela**: Iako postoje dodatne zaštitne mere, zaobilaženje SIP-a pojednostavljuje učitavanje nepotpisanih ekstenzija kernela.
 
-### Installer Packages
+### <span class="translation-source-anchor" id="installer-packages"></span>Instalacioni paketi
 
-**Installer packages potpisani Apple certificateom** mogu da zaobiđu njegove protections. To znači da će čak i packages potpisani od strane standard developers biti blokirani ako pokušaju da modifikuju SIP-protected directories.
+**Instalacioni paketi potpisani Apple-ovim sertifikatom** mogu da zaobiđu njegove zaštite. To znači da će čak i paketi koje su potpisali standardni programeri biti blokirani ako pokušaju da izmene direktorijume zaštićene SIP-om.
 
-### Inexistent SIP file
+### <span class="translation-source-anchor" id="inexistent-sip-file"></span>Nepostojeća SIP datoteka
 
-Jedna potencijalna loophole je da, ako je file naveden u **`rootless.conf`, ali trenutno ne postoji**, može biti kreiran. Malware bi mogao da ovo iskoristi za **establish persistence** na sistemu. Na primer, malicious program bi mogao da kreira .plist file u `/System/Library/LaunchDaemons` ako je naveden u `rootless.conf`, ali nije prisutan.
+Jedna moguća rupa je to što se **datoteka navedena u `rootless.conf`, ali koja trenutno ne postoji**, može kreirati. Malver bi to mogao da iskoristi za **uspostavljanje postojanosti** na sistemu. Na primer, zlonamerni program mogao bi da kreira .plist datoteku u `/System/Library/LaunchDaemons` ako je ona navedena u `rootless.conf`, ali ne postoji na toj lokaciji.
 
 ### com.apple.rootless.install.heritable
 
 > [!CAUTION]
-> Entitlement **`com.apple.rootless.install.heritable`** omogućava bypass SIP-a
+> Ovlašćenje **`com.apple.rootless.install.heritable`** omogućava zaobilaženje SIP-a
 
 #### [CVE-2019-8561](https://objective-see.org/blog/blog_0x42.html) <a href="#cve" id="cve"></a>
 
-Otkriveno je da je bilo moguće **zameniti installer package nakon što je sistem verifikovao njegov code** signature, nakon čega bi sistem instalirao malicious package umesto originalnog. Pošto je ove radnje izvršavao **`system_installd`**, to je omogućavalo bypass SIP-a.<sup>[[2]](#references)</sup>
+Otkriveno je da je bilo moguće **zameniti instalacioni paket nakon što je sistem proverio njegov potpis koda**, nakon čega bi sistem instalirao zlonamerni paket umesto originalnog. Pošto je te radnje obavljao **`system_installd`**, to bi omogućilo zaobilaženje SIP-a.<sup>[[2]](#references)</sup>
 
 #### [CVE-2020–9854](https://objective-see.org/blog/blog_0x4D.html) <a href="#cve-unauthd-chain" id="cve-unauthd-chain"></a>
 
-Ako je package instaliran sa mounted imagea ili external drivea, **installer** bi **izvršio** binary iz **tog file systema** (umesto iz SIP protected location), čime bi **`system_installd`** izvršio arbitrary binary.<sup>[[3]](#references)</sup>
+Ako bi se paket instalirao sa montirane slike ili spoljnog diska, **instalacioni program** bi **izvršio** binarnu datoteku sa **tog sistema datoteka** (umesto sa lokacije zaštićene SIP-om), čime bi **`system_installd`** izvršio proizvoljnu binarnu datoteku.<sup>[[3]](#references)</sup>
 
 #### CVE-2021-30892 - Shrootless
 
-[**Researchers from this blog post**](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) otkrili su vulnerability u macOS-ovom System Integrity Protection (SIP) mehanizmu, nazvanu „Shrootless“ vulnerability. Ova vulnerability se fokusira na **`system_installd`** daemon, koji ima entitlement **`com.apple.rootless.install.heritable`**, što omogućava svim njegovim child processes da zaobiđu SIP-ova file system restrictions.<sup>[[4]](#references)</sup>
+[**Istraživači koji stoje iza ovog blog posta**](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) otkrili su ranjivost u mehanizmu System Integrity Protection (SIP) u macOS-u, nazvanu ranjivost „Shrootless“. Ova ranjivost je povezana sa demonom **`system_installd`**, koji ima ovlašćenje **`com.apple.rootless.install.heritable`**, koje omogućava svim njegovim podređenim procesima da zaobiđu SIP ograničenja sistema datoteka.<sup>[[4]](#references)</sup>
 
-**`system_installd`** daemon će instalirati packages koje je potpisao **Apple**.
+Demon **`system_installd`** instaliraće pakete koje je potpisao **Apple**.
 
-Researchers su otkrili da tokom instalacije Apple-signed packagea (.pkg file), **`system_installd`** **pokreće** sve **post-install** scripts uključene u package. Ovi scripts se izvršavaju pomoću default shell-a, **`zsh`**, koji automatski **pokreće** commands iz filea **`/etc/zshenv`**, ako on postoji, čak i u non-interactive modeu. Ovo ponašanje mogli su da iskoriste attackers: kreiranjem malicious `/etc/zshenv` filea i čekanjem da **`system_installd` pozove `zsh`**, mogli su da izvrše arbitrary operations na uređaju.<sup>[[4]](#references)</sup>
+Istraživači su otkrili da tokom instalacije paketa koji je potpisao Apple (datoteke .pkg), **`system_installd`** **pokreće** sve skripte za **nakon instalacije** koje su uključene u paket. Te skripte izvršava podrazumevana ljuska **`zsh`**, koja automatski **pokreće** komande iz datoteke **`/etc/zshenv`**, ako ona postoji, čak i u neinteraktivnom režimu. Napadači bi mogli da iskoriste ovo ponašanje: kreiranjem zlonamerne datoteke `/etc/zshenv` i čekanjem da **`system_installd` pozove `zsh`**, mogli bi da obavljaju proizvoljne radnje na uređaju.<sup>[[4]](#references)</sup>
 
-Pored toga, otkriveno je da je **`/etc/zshenv` mogao da se koristi kao general attack technique**, a ne samo za SIP bypass. Svaki user profile ima `~/.zshenv` file, koji se ponaša na isti način kao `/etc/zshenv`, ali ne zahteva root permissions. Ovaj file mogao je da se koristi kao persistence mechanism, koji se aktivira svaki put kada se `zsh` pokrene, ili kao elevation of privilege mechanism. Ako admin user elevira na root pomoću `sudo -s` ili `sudo <command>`, `~/.zshenv` file bi se aktivirao i efektivno omogućio elevation na root.<sup>[[4]](#references)</sup>
+Pored toga, otkriveno je da bi se **`/etc/zshenv` mogla koristiti kao opšta tehnika napada**, a ne samo za zaobilaženje SIP-a. Svaki korisnički profil ima datoteku `~/.zshenv`, koja se ponaša isto kao `/etc/zshenv`, ali ne zahteva root dozvole. Ova datoteka bi mogla da se koristi kao mehanizam postojanosti, aktivirajući se svaki put kada se pokrene `zsh`, ili kao mehanizam za podizanje privilegija. Ako bi administratorski korisnik podigao privilegije na root pomoću `sudo -s` ili `sudo <command>`, aktivirala bi se datoteka `~/.zshenv`, čime bi se efektivno dobile root privilegije.<sup>[[4]](#references)</sup>
 
 #### [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
 
-U [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/) otkriveno je da je isti **`system_installd`** process i dalje mogao da se abuseuje, jer je stavljao **post-install script u folder sa random imenom, zaštićen SIP-om, unutar `/tmp`**. Problem je u tome što **`/tmp` sam po sebi nije zaštićen SIP-om**, pa je bilo moguće **mountovati** **virtual image na njega**, nakon čega bi **installer** tamo stavio **post-install script**, **unmountovao** virtual image, **ponovo kreirao** sve **foldere** i **dodao** **post-installation** script sa **payloadom** koji treba izvršiti.<sup>[[5]](#references)</sup>
+U slučaju [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/) otkriveno je da se isti proces **`system_installd`** i dalje mogao zloupotrebiti jer je postavljao **skriptu za nakon instalacije u nasumično imenovanu fasciklu zaštićenu SIP-om unutar `/tmp`**. Problem je u tome što **sam `/tmp` nije zaštićen SIP-om**, pa je bilo moguće na njega **montirati** **virtuelnu sliku**. Zatim bi **instalacioni program** u nju smestio **skriptu za nakon instalacije**, **demontirao** virtuelnu sliku, **ponovo kreirao** sve **fascikle** i **dodao** skriptu za **nakon instalacije** sa **payload-om** koji treba izvršiti.<sup>[[5]](#references)</sup>
 
-#### [fsck_cs utility](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
+#### <span class="translation-source-anchor" id="fsck_cs-utility"></span>[Uslužni program fsck_cs](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
 
-Identifikovana je vulnerability u kojoj je **`fsck_cs`** bio naveden na pogrešan trag i nateran da korumpira ključni file, zbog svoje sposobnosti da prati **symbolic links**. Konkretno, attackers su kreirali link sa _`/dev/diskX`_ ka fileu `/System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist`. Izvršavanje **`fsck_cs`** nad _`/dev/diskX`_ dovodilo je do korupcije `Info.plist` filea. Integritet ovog filea od ključne je važnosti za operativni sistemski SIP (System Integrity Protection), koji kontroliše učitavanje kernel extensions. Nakon korupcije, SIP-ova sposobnost upravljanja kernel exclusions bila je ugrožena.<sup>[[6]](#references)</sup>
+Otkrivena je ranjivost u kojoj je **`fsck_cs`** bio naveden na to da ošteti ključnu datoteku, zbog mogućnosti praćenja **simboličkih veza**. Konkretno, napadači su napravili vezu od _`/dev/diskX`_ do datoteke `/System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist`. Pokretanje **`fsck_cs`** nad _`/dev/diskX`_ dovelo je do oštećenja datoteke `Info.plist`. Integritet ove datoteke je od ključnog značaja za SIP (System Integrity Protection) operativnog sistema, koji kontroliše učitavanje ekstenzija kernela. Kada se datoteka ošteti, ugrožena je mogućnost SIP-a da upravlja izuzimanjima kernela.<sup>[[6]](#references)</sup>
 
-Commands za exploitovanje ove vulnerability su:
+Komande za iskorišćavanje ove ranjivosti su:
+
 ```bash
 ln -s /System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist /dev/diskX
 fsck_cs /dev/diskX 1>&-
 touch /Library/Extensions/
 reboot
 ```
-Iskorišćavanje ove ranjivosti ima ozbiljne posledice. Datoteka `Info.plist`, koja je obično zadužena za upravljanje dozvolama za kernel extensions, postaje neefikasna. To uključuje nemogućnost stavljanja određenih extensions na blacklistu, kao što je `AppleHWAccess.kext`. Posledično, pošto je kontrolni mehanizam SIP-a van funkcije, ovaj extension može da se učita, čime se dobija neovlašćen pristup za čitanje i upis u RAM sistema.<sup>[[6]](#references)</sup>
 
-#### [Montiranje preko SIP zaštićenih fascikli](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+Eksploatacija ove ranjivosti ima ozbiljne posledice. Datoteka `Info.plist`, koja je obično zadužena za upravljanje dozvolama za ekstenzije kernela, postaje neefikasna. To uključuje nemogućnost stavljanja određenih ekstenzija na crnu listu, kao što je `AppleHWAccess.kext`. Posledično, pošto je kontrolni mehanizam SIP-a van funkcije, ova ekstenzija može da se učita, čime se omogućava neovlašćen pristup za čitanje i upis u RAM sistema.<sup>[[6]](#references)</sup>
 
-Bilo je moguće montirati novi file system preko **SIP zaštićenih fascikli radi zaobilaženja zaštite**.<sup>[[1]](#references)</sup>
+#### <span class="translation-source-anchor" id="montiranje-preko-sip-zaštićenih-fascikli"></span><span class="translation-source-anchor" id="mount-over-sip-protected-folders"></span>[Montiranje preko direktorijuma zaštićenih SIP-om](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+
+Bilo je moguće montirati novi sistem datoteka preko **direktorijuma zaštićenih SIP-om i zaobići zaštitu**.<sup>[[1]](#references)</sup>
+
 ```bash
 mkdir evil
 # Add contento to the folder
 hdiutil create -srcfolder evil evil.dmg
 hdiutil attach -mountpoint /System/Library/Snadbox/ evil.dmg
 ```
-#### [Upgrader bypass (2016)](https://objective-see.org/blog/blog_0x14.html)
 
-Sistem je podešen da se pokrene sa ugrađene slike instalacionog diska unutar aplikacije `Install macOS Sierra.app` radi nadogradnje operativnog sistema, koristeći uslužni program `bless`. Korišćena komanda je sledeća:<sup>[[7]](#references)</sup>
+#### <span class="translation-source-anchor" id="upgrader-bypass-2016"></span>[Zaobilaženje programa za nadogradnju (2016)](https://objective-see.org/blog/blog_0x14.html)
+
+Sistem je podešen da se pokreće sa ugrađene slike diska instalacionog programa unutar aplikacije `Install macOS Sierra.app` radi nadogradnje OS-a, koristeći uslužni program `bless`. Korišćena komanda je sledeća:<sup>[[7]](#references)</sup>
+
 ```bash
 /usr/sbin/bless -setBoot -folder /Volumes/Macintosh HD/macOS Install Data -bootefi /Volumes/Macintosh HD/macOS Install Data/boot.efi -options config="\macOS Install Data\com.apple.Boot" -label macOS Installer
 ```
-Bezbednost ovog procesa može biti kompromitovana ako napadač izmeni upgrade image (`InstallESD.dmg`) pre bootovanja. Strategija podrazumeva zamenu dynamic loader-a (dyld) zlonamernom verzijom (`libBaseIA.dylib`). Ova zamena dovodi do izvršavanja napadačevog koda kada se pokrene installer.<sup>[[7]](#references)</sup>
 
-Napadačev kod dobija kontrolu tokom procesa upgrade-a, iskorišćavajući poverenje sistema u installer. Napad se izvodi izmenom image-a `InstallESD.dmg` putem method swizzling-a, posebno ciljanjem metode `extractBootBits`. To omogućava ubacivanje zlonamernog koda pre upotrebe disk image-a.<sup>[[7]](#references)</sup>
+Bezbednost ovog procesa može biti ugrožena ako napadač izmeni sliku za nadogradnju (`InstallESD.dmg`) pre pokretanja sistema. Strategija podrazumeva zamenu dinamičkog učitavača (dyld) zlonamernom verzijom (`libBaseIA.dylib`). Ova zamena dovodi do izvršavanja koda napadača kada se pokrene instalater.<sup>[[7]](#references)</sup>
 
-Pored toga, unutar `InstallESD.dmg` nalazi se `BaseSystem.dmg`, koji služi kao root file system upgrade koda. Ubacivanje dynamic library-ja u njega omogućava zlonamernom kodu da radi unutar procesa sposobnog da menja fajlove na nivou OS-a, čime se potencijal za kompromitovanje sistema značajno povećava.<sup>[[7]](#references)</sup>
+Kod napadača preuzima kontrolu tokom procesa nadogradnje, iskorišćavajući poverenje sistema u instalater. Napad se sprovodi izmenom slike `InstallESD.dmg` pomoću tehnike method swizzling, pri čemu se posebno cilja metoda `extractBootBits`. To omogućava ubacivanje zlonamernog koda pre upotrebe slike diska.<sup>[[7]](#references)</sup>
+
+Pored toga, u okviru slike `InstallESD.dmg` nalazi se `BaseSystem.dmg`, koja služi kao korenski sistem datoteka za kod nadogradnje. Ubacivanje dinamičke biblioteke u nju omogućava zlonamernom kodu da radi u procesu koji može da menja datoteke na nivou OS-a, čime se značajno povećava potencijal za kompromitovanje sistema.<sup>[[7]](#references)</sup>
 
 #### [systemmigrationd (2023)](https://www.youtube.com/watch?v=zxZesAN-TEk)
 
-U ovom predavanju sa konferencije [**DEF CON 31**](https://www.youtube.com/watch?v=zxZesAN-TEk) prikazano je kako **`systemmigrationd`** (koji može da zaobiđe SIP) izvršava **bash** i **perl** script, koji se mogu zloupotrebiti putem env varijabli **`BASH_ENV`** i **`PERL5OPT`**.<sup>[[8]](#references)</sup>
+U ovom predavanju sa konferencije [**DEF CON 31**](https://www.youtube.com/watch?v=zxZesAN-TEk) prikazano je kako **`systemmigrationd`** (koji može da zaobiđe SIP) izvršava skriptu **bash** i skriptu **perl**, što se može zloupotrebiti putem promenljivih okruženja **`BASH_ENV`** i **`PERL5OPT`**.<sup>[[8]](#references)</sup>
 
 #### CVE-2023-42860 <a href="#cve-a-detailed-look" id="cve-a-detailed-look"></a>
 
-Kao što je [**detaljno opisano u ovom blog postu**](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts), `postinstall` script iz `InstallAssistant.pkg` paketa omogućavao je izvršavanje:<sup>[[9]](#references)</sup>
+Kao što je [**detaljno opisano u ovom blogu**](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts), paketi `InstallAssistant.pkg` dozvoljavali su izvršavanje skripte `postinstall`:<sup>[[9]](#references)</sup>
+
 ```bash
 /usr/bin/chflags -h norestricted "${SHARED_SUPPORT_PATH}/SharedSupport.dmg"
 ```
-i bilo je moguće kreirati simboličku vezu u `${SHARED_SUPPORT_PATH}/SharedSupport.dmg` koja bi korisniku omogućila da **ukloni ograničenja za bilo koju datoteku, zaobilazeći SIP zaštitu**.<sup>[[9]](#references)</sup>
+
+i bilo je moguće napraviti simboličku vezu u `${SHARED_SUPPORT_PATH}/SharedSupport.dmg` koja bi korisniku omogućila da **ukloni ograničenja za bilo koju datoteku, zaobilazeći SIP zaštitu**.<sup>[[9]](#references)</sup>
 
 ### **com.apple.rootless.install**
 
 > [!CAUTION]
-> Entitlement **`com.apple.rootless.install`** omogućava zaobilaženje SIP-a
+> Pravo **`com.apple.rootless.install`** omogućava zaobilaženje SIP-a
 
-Poznato je da entitlement `com.apple.rootless.install` omogućava zaobilaženje System Integrity Protection-a (SIP) na macOS-u. Ovo je posebno pomenuto u vezi sa [**CVE-2022-26712**](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/).<sup>[[10]](#references)</sup>
+Poznato je da pravo `com.apple.rootless.install` omogućava zaobilaženje zaštite System Integrity Protection (SIP) u macOS-u. Ovo je posebno pomenuto u vezi sa ranjivošću [**CVE-2022-26712**](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/).<sup>[[10]](#references)</sup>
 
-U ovom konkretnom slučaju, sistemski XPC servis koji se nalazi na `/System/Library/PrivateFrameworks/ShoveService.framework/Versions/A/XPCServices/SystemShoveService.xpc` poseduje ovaj entitlement. To povezanom procesu omogućava da zaobiđe SIP ograničenja. Pored toga, ovaj servis ima metod koji omogućava premeštanje datoteka bez primene bilo kakvih bezbednosnih mera.<sup>[[10]](#references)</sup>
+U ovom konkretnom slučaju, sistemska XPC usluga koja se nalazi na putanji `/System/Library/PrivateFrameworks/ShoveService.framework/Versions/A/XPCServices/SystemShoveService.xpc` poseduje ovo pravo. To omogućava povezanom procesu da zaobiđe ograničenja SIP-a. Pored toga, ova usluga naročito izlaže metod koji omogućava premeštanje datoteka bez primene ikakvih bezbednosnih mera.<sup>[[10]](#references)</sup>
 
-## Zapečaćeni sistemski snapshot-i
+## <span class="translation-source-anchor" id="zapečaćeni-sistemski-snapshot-i"></span><span class="translation-source-anchor" id="sealed-system-snapshots"></span>Zapečaćeni snimci sistema
 
-Zapečaćeni sistemski snapshot-i su funkcija koju je Apple uveo u **macOS Big Sur (macOS 11)** kao deo svog mehanizma **System Integrity Protection (SIP)**, kako bi obezbedio dodatni sloj bezbednosti i stabilnosti sistema. Oni su u suštini verzije sistemskog volumena koje su samo za čitanje.
+Zapečaćeni snimci sistema funkcija su koju je Apple uveo u **macOS Big Sur (macOS 11)** kao deo svog mehanizma **System Integrity Protection (SIP)**, kako bi obezbedio dodatni sloj bezbednosti i stabilnosti sistema. Oni su u suštini verzije sistemskog volumena koje su samo za čitanje.
 
-Detaljniji pregled:
+Evo detaljnijeg pregleda:
 
-1. **Nepromenljivi sistem**: Zapečaćeni sistemski snapshot-i čine macOS sistemski volumen „nepromenljivim“, što znači da se ne može menjati. Ovo sprečava neovlašćene ili slučajne izmene sistema koje bi mogle ugroziti bezbednost ili stabilnost sistema.
-2. **Ažuriranja sistemskog softvera**: Kada instalirate macOS ažuriranja ili nadogradnje, macOS kreira novi sistemski snapshot. macOS startup volumen zatim koristi **APFS (Apple File System)** za prebacivanje na ovaj novi snapshot. Ceo proces primene ažuriranja postaje bezbedniji i pouzdaniji, jer sistem uvek može da se vrati na prethodni snapshot ako tokom ažuriranja nešto pođe po zlu.
-3. **Razdvajanje podataka**: U kombinaciji sa konceptom razdvajanja Data i System volumena, uvedenim u macOS Catalina, funkcija zapečaćenog sistemskog snapshot-a obezbeđuje da se svi vaši podaci i podešavanja čuvaju na zasebnom "**Data**" volumenu. Ovo razdvajanje čini vaše podatke nezavisnim od sistema, što pojednostavljuje proces ažuriranja sistema i poboljšava bezbednost sistema.
+1. **Nepromенljiv sistem**: Zapečaćeni snimci sistema čine macOS sistemski volumen „nepromenljivim“, što znači da se ne može menjati. Time se sprečavaju neovlašćene ili slučajne izmene sistema koje bi mogle da ugroze bezbednost ili stabilnost sistema.
+2. **Ažuriranja sistemskog softvera**: Kada instalirate ažuriranja ili nadogradnje za macOS, macOS pravi novi snimak sistema. MacOS pokretački volumen zatim koristi **APFS (Apple File System)** da pređe na ovaj novi snimak. Ceo postupak primene ažuriranja postaje bezbedniji i pouzdaniji jer sistem uvek može da se vrati na prethodni snimak ako nešto pođe po zlu tokom ažuriranja.
+3. **Razdvajanje podataka**: U skladu sa konceptom razdvajanja volumena podataka i sistemskog volumena, uvedenim u macOS Catalina, funkcija zapečaćenih snimaka sistema obezbeđuje da se svi vaši podaci i podešavanja čuvaju na zasebnom volumenu „**Data**“. Ovo razdvajanje čini vaše podatke nezavisnim od sistema, što pojednostavljuje postupak ažuriranja sistema i povećava njegovu bezbednost.
 
-Imajte na umu da macOS automatski upravlja ovim snapshot-ima i da oni ne zauzimaju dodatni prostor na disku, zahvaljujući mogućnostima deljenja prostora sistema APFS. Takođe je važno napomenuti da se ovi snapshot-i razlikuju od **Time Machine snapshot-a**, koji predstavljaju korisniku dostupne rezervne kopije celog sistema.
+Imajte na umu da macOS automatski upravlja ovim snimcima i da oni ne zauzimaju dodatni prostor na disku, zahvaljujući mogućnostima deljenja prostora sistema APFS. Takođe je važno napomenuti da se ovi snimci razlikuju od **snimaka Time Machine-a**, koji su rezervne kopije celog sistema dostupne korisniku.
 
-### Provera snapshot-a
+### <span class="translation-source-anchor" id="provera-snapshot-a"></span><span class="translation-source-anchor" id="check-snapshots"></span>Provera snimaka
 
 Komanda **`diskutil apfs list`** prikazuje **detalje APFS volumena** i njihov raspored:
 
@@ -231,40 +251,44 @@ Komanda **`diskutil apfs list`** prikazuje **detalje APFS volumena** i njihov ra
 </strong><strong>|   |   Snapshot Sealed:           Yes
 </strong>[...]
 +-> Volume disk3s5 281959B7-07A1-4940-BDDF-6419360F3327
-|   ---------------------------------------------------
-|   APFS Volume Disk (Role):   disk3s5 (Data)
-|   Name:                      Macintosh HD - Data (Case-insensitive)
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk3s5 (Data)
+    |   Name:                      Macintosh HD - Data (Case-insensitive)
 <strong>    |   Mount Point:               /System/Volumes/Data
 </strong><strong>    |   Capacity Consumed:         412071784448 B (412.1 GB)
 </strong>    |   Sealed:                    No
-|   FileVault:                 Yes (Unlocked)
+    |   FileVault:                 Yes (Unlocked)
 </code></pre>
 
-U prethodnom izlazu moguće je videti da se **lokacije dostupne korisniku** montiraju pod `/System/Volumes/Data`.
+U prethodnom izlazu može se videti da su **lokacije dostupne korisniku** montirane pod `/System/Volumes/Data`.
 
-Pored toga, **snapshot macOS sistemskog volumena** montiran je u `/` i **zapečaćen** je (kriptografski potpisan od strane OS-a). Dakle, ako se SIP zaobiđe i on se izmeni, **OS se više neće pokrenuti**.
+Pored toga, **snimak sistemskog volumena macOS-a** montiran je u `/` i **zapečaćen** je (OS ga je kriptografski potpisao). Dakle, ako se SIP zaobiđe i izmeni ga, **OS se više neće pokretati**.
 
-Takođe je moguće **proveriti da li je seal omogućen** pokretanjem:
+Takođe je moguće **proveriti da li je pečat omogućen** pokretanjem:
+
 ```bash
 csrutil authenticated-root status
 Authenticated Root status: enabled
 ```
-Štaviše, disk snapshot-a je takođe montiran kao **samo za čitanje**:
+
+Štaviše, disk sa snimkom je takođe montiran kao **samo za čitanje**:
+
 ```bash
 mount
 /dev/disk3s1s1 on / (apfs, sealed, local, read-only, journaled)
 ```
-## Reference
+
+## <span class="translation-source-anchor" id="reference"></span><span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [SyScan360 - Stefan Esser - OS X El Capitan potapa S\H/IP](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
-- [2] [CVE-2019-8561 - Objective-See Blog](https://objective-see.org/blog/blog_0x42.html)
-- [3] [CVE-2020–9854: „Unauthd“ (three) logic bugs ftw! - Objective-See Blog](https://objective-see.org/blog/blog_0x4D.html)
-- [4] [Microsoft pronalazi novu macOS ranjivost, Shrootless, koja može zaobići System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
-- [5] [Technical Analysis: CVE-2022-22583 - Perception Point](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
-- [6] [Apple-ova fruitless rootless bezbednost probijena kodom koji staje u jedan tweet - The Register](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
-- [7] [\[0day\] Zaobilaženje Apple-ovog System Integrity Protection - Objective-See Blog](https://objective-see.org/blog/blog_0x14.html)
-- [8] [DEF CON 31 - Kako dobiti migrenu - Unique SIP Bypass on MacOS - Or, Pearse, Bohra](https://www.youtube.com/watch?v=zxZesAN-TEk)
-- [9] [Apple ublažava ranjivosti u Installer Scripts - Kandji Blog](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts)
-- [10] [CVE-2022-26712: POC za SIP-Bypass može da stane čak i u tweet](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
+- [2] [CVE-2019-8561 - Objective-See blog](https://objective-see.org/blog/blog_0x42.html)
+- [3] [CVE-2020–9854: „Unauthd“ (tri) logičke greške — pobeda! - Objective-See blog](https://objective-see.org/blog/blog_0x4D.html)
+- [4] [Microsoft otkriva novu ranjivost u macOS-u, Shrootless, koja može da zaobiđe System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
+- [5] [Tehnička analiza: CVE-2022-22583 - Perception Point](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
+- [6] [Apple-ova bezbednost rootless, koja ne daje ploda, probijena kodom koji staje u jedan tvit - The Register](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
+- [7] [\[0day\] Zaobilaženje Apple-ove System Integrity Protection - Objective-See blog](https://objective-see.org/blog/blog_0x14.html)
+- [8] [DEF CON 31 - Dobijanje migrene - Jedinstveno zaobilaženje SIP-a na MacOS-u - Or, Pearse, Bohra](https://www.youtube.com/watch?v=zxZesAN-TEk)
+- [9] [Apple ublažava ranjivosti u instalacionim skriptama - Kandji blog](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts)
+- [10] [CVE-2022-26712: POC za zaobilaženje SIP-a može čak da stane u tvit](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
 
 {{#include ../../../banners/hacktricks-training.md}}
