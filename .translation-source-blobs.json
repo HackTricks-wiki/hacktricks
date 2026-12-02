@@ -249,6 +249,7 @@
     "src/pentesting-web/registration-vulnerabilities.md": "cf0d0f79f49e5255b3d01f08b87cf4c95fae9a91",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/special-http-headers.md": "d0d2d409f1bee6d14dcb9d38b18f3d67f24b396f",
+    "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
     "src/pentesting-web/sql-injection/oracle-injection.md": "b9be83cb60d233de7b8addb8fa4545850b665199",
     "src/pentesting-web/sql-injection/postgresql-injection/big-binary-files-upload-postgresql.md": "3e311432d6722ff317f5847c92054fa67424d0ab",
     "src/pentesting-web/sql-injection/postgresql-injection/network-privesc-port-scanner-and-ntlm-chanllenge-response-disclosure.md": "1ce7602e9d9459c3a650d38ef598aaa0e2e515cc",
