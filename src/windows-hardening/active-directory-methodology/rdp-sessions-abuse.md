@@ -1,12 +1,12 @@
-# RDP Oturumlarının Kötüye Kullanımı
+# <span class="translation-source-anchor" id="rdp-oturumlarının-kötüye-kullanımı"></span><span class="translation-source-anchor" id="rdp-sessions-abuse"></span>RDP Oturumlarının Kötüye Kullanılması
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## RDP Process Injection
+## <span class="translation-source-anchor" id="rdp-process-injection"></span>RDP Sürecine Enjeksiyon
 
-Mevcut etki alanındaki bir **bilgisayara** **RDP erişimi** olan **harici grup** üyesi, bu bilgisayarı ele geçiren bir saldırganın grup üyelerinden birinin bağlanmasını beklemesine olanak tanır.
+**Dış grubun** mevcut etki alanındaki bir **bilgisayara** **RDP erişimi** varsa, bu bilgisayarı ele geçiren bir saldırgan, grubun bir üyesinin bağlanmasını bekleyebilir.
 
-Kullanıcı RDP üzerinden bağlandığında, **saldırgan kullanıcının oturumuna pivot edebilir** ve kullanıcının harici etki alanındaki izinlerini kötüye kullanabilir.
+Kullanıcı RDP üzerinden bağlandıktan sonra, **saldırgan o kullanıcının oturumuna geçiş yapabilir** ve kullanıcının dış etki alanındaki yetkilerini kötüye kullanabilir.
 
 ```bash
 # Supposing the group "External Users" has RDP access in the current domain
@@ -32,19 +32,19 @@ beacon> inject 4960 x64 tcp-local
 ## From that beacon you can just run powerview modules interacting with the external domain as that user
 ```
 
-Check **other ways to steal sessions with other tools** [**in this page.**](../../network-services-pentesting/pentesting-rdp.md#session-stealing)
+**Diğer araçlarla oturum çalmanın başka yollarına** [**bu sayfadan**](../../network-services-pentesting/pentesting-rdp.md#session-stealing) göz atın.
 
-## Cross-Session Authentication Relay
+## <span class="translation-source-anchor" id="cross-session-authentication-relay"></span>Oturumlar Arası Kimlik Doğrulama Relay’i
 
-Başka bir domain kullanıcısına ait **aktif bir console veya RDP oturumu**, aynı host üzerinde daha düşük ayrıcalıklı bir shell'iniz olduğunda da bir ipucudur. DCOM cross-session activation, bu etkileşimli oturumdaki uygun bir COM server'ın kimlik doğrulaması yapmasına neden olabilir; RemotePotato0 veya KrbRelay gibi araçlar da bu kimlik doğrulamayı yakalayabilir veya relay edebilir. Oturum açmış kullanıcının domain administrator olması gerekmez: gMSA managed password'ı okuma izni gibi kapsamı dar bir directory right, daha ileri bir pivot için yeterli olabilir.<sup>[[6]](#references)[[7]](#references)[[9]](#references)</sup>
+Aynı makinede düşük yetkili bir shell erişiminiz varsa, başka bir etki alanı kullanıcısına ait **etkin bir konsol veya RDP oturumu** da değerlendirilmesi gereken bir ipucudur. DCOM’un oturumlar arası etkinleştirme özelliği, söz konusu etkileşimli oturumdaki uygun bir COM sunucusunun kimlik doğrulaması yapmasını sağlayabilir; RemotePotato0 veya KrbRelay gibi araçlar da bu kimlik doğrulamasını yakalayabilir veya relay edebilir. Oturum açmış kullanıcının etki alanı yöneticisi olması gerekmez: gMSA tarafından yönetilen bir parolayı okuma izni gibi dar kapsamlı bir dizin yetkisi, sonraki bir pivot için yeterli olabilir.<sup>[[6]](#references)[[7]](#references)[[9]](#references)</sup>
 
-`query user`, `qwinsta` veya mevcut winPEAS session inventory çıktısından session ID'yi ve kimliği öğrenerek başlayın. Bunları relay yolunun kanıtı olarak değil, **adaylar** olarak değerlendirin. COM class'ı, impersonation ve authentication seviyeleri, session erişilebilirliği, firewall/OXID routing, hedef protokol korumaları ve oturum açmış kullanıcının etkin izinleri önemlidir. KrbRelay, cross-session LDAP, HTTP, SMB ve NTLM örneklerini belgeliyor; ancak bu yollar sürüme ve yapılandırmaya bağlıdır. LDAP channel binding de hedef tarafında relay'i engelleyen bir unsurdur. Özellikle RemotePotato0 projesi, ilk RPC-to-LDAP exploit senaryosunun 2022'de düzeltildiğini belirtiyor; yalnızca görünür bir oturum var diye LDAP relay'in başarılı olacağını varsaymayın.<sup>[[6]](#references)[[7]](#references)[[8]](#references)[[10]](#references)</sup>
+Oturum kimliğini ve kullanıcı kimliğini `query user`, `qwinsta` veya mevcut winPEAS oturum envanterinden belirleyerek başlayın. Bunları bir relay yolunun kanıtı olarak değil, **adaylar** olarak değerlendirin. COM sınıfı, bu sınıfın impersonation ve kimlik doğrulama düzeyleri, oturuma erişilebilirlik, güvenlik duvarı/OXID yönlendirmesi, hedef protokolün korumaları ve oturum açmış kullanıcının etkin yetkileri önemlidir. KrbRelay, oturumlar arası LDAP, HTTP, SMB ve NTLM örneklerini belgelendirir; ancak bu yollar sürüme ve yapılandırmaya bağlıdır. LDAP channel binding de hedef tarafında relay’e karşı bir engeldir. Özellikle RemotePotato0 projesi, özgün RPC-to-LDAP exploit senaryosunun 2022’de düzeltildiğini belirtir; yalnızca görünür bir oturumdan LDAP relay’inin başarılı olacağı sonucunu çıkarmayın.<sup>[[6]](#references)[[7]](#references)[[8]](#references)[[10]](#references)</sup>
 
 ## RDPInception
 
-Bir kullanıcı, kendisini bekleyen bir **saldırganın** bulunduğu bir **makineye RDP ile erişirse**, saldırgan **kullanıcının RDP oturumuna bir beacon enjekte edebilir**. Kullanıcı RDP ile bağlanırken **sürücüsünü bağladıysa**, **saldırgan bu sürücüye erişebilir**.
+Bir kullanıcı, bir **saldırganın** kendisini **beklediği** bir makineye **RDP üzerinden bağlanırsa**, saldırgan **kullanıcının RDP oturumuna bir beacon enjekte edebilir** ve **kurban RDP ile bağlanırken sürücüsünü bağladıysa**, **saldırgan bu sürücüye erişebilir**.
 
-Bu durumda **kurbanın** **orijinal bilgisayarına**, **başlangıç klasörüne** bir **backdoor** yazarak erişimi ele geçirebilirsiniz.
+Bu durumda, **başlangıç klasörüne** bir **backdoor** yazarak **kurbanın** **asıl bilgisayarını** kolayca **ele geçirebilirsiniz**.
 
 ```bash
 # Wait til someone logs in:
@@ -80,21 +80,21 @@ beacon> upload C:\Payloads\pivot.exe
 
 ## Shadow RDP
 
-Kurbanın zaten **active RDP session**'ı olan bir host'ta **local admin** iseniz, **parolayı çalmadan veya LSASS'ı dump etmeden** bu masaüstünü **görüntüleyebilir/kontrol edebilirsiniz**.<sup>[[1]](#references)</sup>
+Kurbanın zaten **etkin bir RDP oturumu** bulunan bir host üzerinde **yerel yönetici** iseniz, **parolayı çalmadan veya LSASS dökümü almadan o masaüstünü görüntüleyebilir/kontrol edebilirsiniz**.<sup>[[1]](#references)</sup>
 
-Bu, şurada saklanan **Remote Desktop Services shadowing** ilkesine bağlıdır:<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
+Bu, aşağıdaki konumda saklanan **Remote Desktop Services shadowing** ilkesine bağlıdır:<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 ```text
 HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services\Shadow
 ```
 
-Interesting values:
+İlgi çekici değerler:
 
 - `0`: Devre dışı
-- `1`: `EnableInputNotify` (kontrol, kullanıcı onayı gerekir)
-- `2`: `EnableInputNoNotify` (kontrol, **kullanıcı onayı gerekmez**)
-- `3`: `EnableNoInputNotify` (yalnızca görüntüleme, kullanıcı onayı gerekir)
-- `4`: `EnableNoInputNoNotify` (yalnızca görüntüleme, **kullanıcı onayı gerekmez**)
+- `1`: `EnableInputNotify` (kontrol, kullanıcı onayı gerekli)
+- `2`: `EnableInputNoNotify` (kontrol, **kullanıcı onayı gerekli değil**)
+- `3`: `EnableNoInputNotify` (yalnızca görüntüleme, kullanıcı onayı gerekli)
+- `4`: `EnableNoInputNoNotify` (yalnızca görüntüleme, **kullanıcı onayı gerekli değil**)
 
 ```cmd
 :: Check the policy
@@ -110,11 +110,11 @@ mstsc /v:<HOST> /shadow:<SESSION_ID> /control /noconsentprompt /prompt
 
 Bu, özellikle RDP üzerinden bağlanan ayrıcalıklı bir kullanıcı kilidi açık bir masaüstü, KeePass oturumu, MMC konsolu, tarayıcı oturumu veya yönetici kabuğu açık bıraktığında kullanışlıdır.
 
-## Oturum Açmış Kullanıcı Olarak Zamanlanmış Görevler
+## <span class="translation-source-anchor" id="scheduled-tasks-as-logged-on-user"></span>Oturum Açmış Kullanıcı Olarak Zamanlanmış Görevler
 
-**local admin** yetkiniz varsa ve hedef kullanıcı **şu anda oturum açmışsa**, Task Scheduler parolasını bilmeden o kullanıcı olarak kod başlatabilir.<sup>[[1]](#references)</sup><sup>[[4]](#references)</sup>
+**Yerel yöneticiyseniz** ve hedef kullanıcı **o anda oturum açmışsa**, Task Scheduler kodu **o kullanıcının parolasına gerek duymadan onun kimliğiyle** başlatabilir.<sup>[[1]](#references)</sup><sup>[[4]](#references)</sup>
 
-Bu, kurbanın mevcut oturum açma oturumunu bir çalıştırma aracına dönüştürür:
+Bu, kurbanın mevcut oturum açma oturumunu kod çalıştırmak için kullanılabilecek bir imkâna dönüştürür:
 
 ```cmd
 schtasks /create /S <HOST> /RU "<DOMAIN\\user>" /SC ONCE /ST 00:00 /TN "Updater" /TR "cmd.exe /c whoami > C:\\Windows\\Temp\\whoami.txt"
@@ -123,40 +123,40 @@ schtasks /run /S <HOST> /TN "Updater"
 
 Notlar:
 
-- Kullanıcı **oturum açmamışsa**, Windows genellikle onun olarak çalışacak bir görev oluşturmak için parolayı ister.
+- Kullanıcı **oturum açmamışsa**, Windows genellikle kullanıcının kimliğiyle çalışan bir görev oluşturmak için parolasını ister.
 - Kullanıcı **oturum açmışsa**, görev mevcut oturum açma bağlamını yeniden kullanabilir.
-- Bu, LSASS'a dokunmadan kurbanın oturumunda GUI eylemleri gerçekleştirmek veya binary'leri başlatmak için pratik bir yöntemdir.
+- Bu, LSASS'e dokunmadan kurbanın oturumunda GUI işlemleri yürütmenin veya çalıştırılabilir dosyalar başlatmanın pratik bir yoludur.
 
-## Kurban Oturumundan CredUI Prompt Abuse
+## <span class="translation-source-anchor" id="kurban-oturumundan-credui-prompt-abuse"></span><span class="translation-source-anchor" id="credui-prompt-abuse-from-the-victim-session"></span>Kurban Oturumundan CredUI İstemi İstismarı
 
-**Kurbanın etkileşimli masaüstünde** (örneğin **Shadow RDP** veya **kullanıcı olarak çalışan bir zamanlanmış görev** aracılığıyla) kod çalıştırabildiğinizde, CredUI API'lerini kullanarak **gerçek bir Windows kimlik bilgisi istemi** görüntüleyebilir ve kurbanın girdiği kimlik bilgilerini ele geçirebilirsiniz.<sup>[[1]](#references)</sup>
+**Kurbanın etkileşimli masaüstünde** kod çalıştırabildiğinizde (örneğin **Shadow RDP** veya **o kullanıcı olarak çalışan zamanlanmış bir görev** aracılığıyla), CredUI API'lerini kullanarak **gerçek bir Windows kimlik bilgisi istemi** görüntüleyebilir ve kurbanın girdiği kimlik bilgilerini ele geçirebilirsiniz.<sup>[[1]](#references)</sup>
 
 İlgili API'ler:
 
 - `CredUIPromptForWindowsCredentials`
 - `CredUnPackAuthenticationBuffer`
 
-Tipik akış:
+Tipik işleyiş:
 
-1. Kurbanın oturumunda bir binary başlatın.
-2. Mevcut etki alanı markalamasıyla eşleşen bir etki alanı kimlik doğrulama istemi görüntüleyin.
-3. Döndürülen kimlik doğrulama arabelleğinin içeriğini çıkarın.
-4. Sağlanan kimlik bilgilerini doğrulayın ve isteğe bağlı olarak geçerli kimlik bilgileri girilene kadar istemi göstermeye devam edin.
+1. Kurbanın oturumunda bir çalıştırılabilir dosya başlatın.
+2. Geçerli etki alanının görsel kimliğiyle uyumlu bir etki alanı kimlik doğrulama istemi görüntüleyin.
+3. Döndürülen kimlik doğrulama tamponundaki bilgileri çıkarın.
+4. Sağlanan kimlik bilgilerini doğrulayın ve isteğe bağlı olarak geçerli kimlik bilgileri girilene kadar istemi yeniden gösterin.
 
-İstem sahte bir HTML formu yerine standart Windows API'leri tarafından görüntülendiğinden, bu yöntem **on-host phishing** için kullanışlıdır.
+Bu yöntem, istem sahte bir HTML formu yerine standart Windows API'leri tarafından oluşturulduğu için **ana makine üzerinde kimlik avı** açısından kullanışlıdır.
 
-## Kurbanın Bağlamında PFX İsteme
+## <span class="translation-source-anchor" id="kurbanın-bağlamında-pfx-isteme"></span><span class="translation-source-anchor" id="requesting-a-pfx-in-the-victim-context"></span>Kurban Bağlamında PFX Talep Etme
 
-Aynı **kullanıcı olarak zamanlanmış görev** primitive'i, oturum açmış kurban olarak **sertifika/PFX** istemek için kullanılabilir. Bu sertifika daha sonra parola çalmaya hiç gerek kalmadan, söz konusu kullanıcı olarak **AD kimlik doğrulaması** için kullanılabilir.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
+Aynı **kullanıcı olarak çalışan zamanlanmış görev** yöntemi, **oturum açmış kurban olarak bir sertifika/PFX** talep etmek için kullanılabilir. Bu sertifika daha sonra o kullanıcı olarak **AD kimlik doğrulaması** için kullanılabilir; böylece parola çalmaya hiç gerek kalmaz.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-Üst düzey akış:
+Genel işleyiş:
 
-1. Kurbanın oturum açmış olduğu bir host'ta **local admin** yetkisi elde edin.
-2. Bir **zamanlanmış görev** kullanarak kayıt/dışa aktarma mantığını kurban olarak çalıştırın.
-3. Ortaya çıkan **PFX** dosyasını dışa aktarın.
-4. PFX'i PKINIT / sertifika tabanlı AD kimlik doğrulaması için kullanın.
+1. Kurbanın oturum açmış olduğu bir ana makinede **yerel yönetici yetkisi** elde edin.
+2. Bir **zamanlanmış görev** kullanarak sertifika kaydı ve dışa aktarma işlemlerini kurban olarak yürütün.
+3. Elde edilen **PFX** dosyasını dışa aktarın.
+4. PFX dosyasını PKINIT / sertifika tabanlı AD kimlik doğrulaması için kullanın.
 
-Devamındaki abuse senaryoları için AD CS sayfalarına bakın:
+Sonraki istismar adımları için AD CS sayfalarına bakın:
 
 {{#ref}}
 ad-certificates/account-persistence.md
@@ -165,14 +165,14 @@ ad-certificates/account-persistence.md
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [SensePost - Düz ağlardan katmanlama modelleriyle kilitlenmiş etki alanlarına](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
-- [2] [Microsoft Learn – `mstsc` gölge oturumu seçenekleri](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)
+- [2] [Microsoft Learn – `mstsc` gölge oturum seçenekleri](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)
 - [3] [NetExec - Shadow RDP eklentisi PR #465](https://github.com/Pennyw0rth/NetExec/pull/465)
 - [4] [NetExec - schtask_as modülü](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/schtask_as.py)
-- [5] [NetExec - Zamanlanmış görev aracılığıyla PFX isteme PR #908](https://github.com/Pennyw0rth/NetExec/pull/908)
-- [6] [RemotePotato0 - oturumlar arası DCOM etkinleştirme ve mevcut kısıtlamalar](https://github.com/antonioCoco/RemotePotato0)
+- [5] [NetExec - Zamanlanmış görev aracılığıyla PFX talep etme PR #908](https://github.com/Pennyw0rth/NetExec/pull/908)
+- [6] [RemotePotato0 - oturumlar arası DCOM etkinleştirmesi ve mevcut sınırlamalar](https://github.com/antonioCoco/RemotePotato0)
 - [7] [KrbRelay - oturumlar arası relay örnekleri ve CLSID gereksinimleri](https://github.com/cube0x0/KrbRelay)
 - [8] [Microsoft - query session komutu](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/query-session)
 - [9] [Microsoft - ms-DS-GroupMSAMembership özniteliği](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [10] [Microsoft - LDAP channel binding ve relay koruması](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding)
+- [10] [Microsoft - LDAP kanal bağlama ve relay koruması](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding)
 
 {{#include ../../banners/hacktricks-training.md}}

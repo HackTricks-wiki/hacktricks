@@ -213,6 +213,7 @@
     "src/windows-hardening/active-directory-methodology/custom-ssp.md": "8c0204bc2eea009a10f85e29a8603d12d62017a2",
     "src/windows-hardening/active-directory-methodology/dsrm-credentials.md": "d1cc499fcc7979c52d0ea891f4dd1fad8dcf7c46",
     "src/windows-hardening/active-directory-methodology/ldap-signing-and-channel-binding.md": "443786597973e9fec68b25d8d60f2e293cd4f059",
+    "src/windows-hardening/active-directory-methodology/rdp-sessions-abuse.md": "e57860cffc394386574809eab2509e77189e7620",
     "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "a611cbff4aeae406a634a05b3718b2271de2241e",
     "src/windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md": "04a65a320388f0d5221a79a25fe79409dab44750",
     "src/windows-hardening/windows-local-privilege-escalation/acls-dacls-sacls-aces.md": "8010775805c16f6a500fcc80566232d7676168e4",
