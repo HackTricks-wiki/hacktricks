@@ -58,14 +58,14 @@ Vérifiez que les IP publiques et les domaines sont effectivement contrôlés pa
 ### Architecture
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 Un VPS est pseudonyme uniquement vis-à-vis de la destination. L'hébergeur peut conserver des enregistrements de contact, de facturation, d'identité, d'adresse IP source, d'API, d'appareil, de localisation et d'utilisation ; l'historique AWS CloudTrail visible par le client peut à lui seul exposer l'activité de gestion.<sup>[[4]](#references)</sup> Payer l'hébergement avec des cryptomonnaies n'efface pas ces enregistrements.
 
