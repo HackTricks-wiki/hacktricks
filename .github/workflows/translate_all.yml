@@ -26,6 +26,7 @@ on:
   pull_request:
     branches: [master]
     paths:
+      - 'src/**'
       - '.github/workflows/translate_all.yml'
       - 'scripts/translation*.py'
       - 'scripts/audit_translation_editions.py'
@@ -125,7 +126,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 2445febaf61c70341223d73736c06d33f19eae0a
+  SHARED_TRANSLATOR_REF: 353c901f777fedf5b2180907139c985952e397c8
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -181,13 +182,15 @@ jobs:
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           workdir=$(mktemp -d)
           for script in translator translation_backlog translation_quality compare_and_fix_refs \
+              check_translation_source \
               test_translator_directives test_translator_batch test_translator_code_blocks test_translator_tokenizers \
-              test_translation_backlog audit_translation_editions test_translation_editions; do
+              test_translation_backlog test_translation_source audit_translation_editions test_translation_editions; do
             wget -O "$workdir/$script.py" "$shared_url/$script.py"
           done
           wget -O "$workdir/push_branch_with_retry.sh" "$shared_url/push_branch_with_retry.sh"
           cp scripts/translation_matrix.py scripts/seo_postprocess.py "$workdir/"
           python -m unittest discover -s "$workdir" -p 'test_translat*.py'
+          PYTHONPATH="$workdir" python "$workdir/check_translation_source.py"
           python -m unittest discover -s scripts -p 'test_translation_*.py'
           python scripts/translation_matrix.py --check-menu theme/index.hbs
           node --test scripts/test_navigation_l10n.js scripts/test_search.js
