@@ -82,6 +82,7 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/protected-management-frames-pmf.md": "eb22b8a902c85937296790c9e3aded9d81c1dbbf",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-defense-monitoring-and-wids.md": "b8f00aac3532a40ce341727dacbe90205b4188d7",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-direct-and-iot-provisioning.md": "f11f9e44bc0666417e3f73b01f8dc20c25c5ce37",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wifi-dos-and-management-frame-attacks.md": "a9f31183a1f16686f62075a0cbd949fa169129d5",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-mesh-and-easymesh.md": "ee1c42da7e218099cd6f1b6d6ad5f7af30bbc307",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-privacy-tracking-and-side-channels.md": "235f205634c720495a78c9f50f1c9c6e5d434e52",
     "src/generic-methodologies-and-resources/pentesting-wifi/wpa-tkip.md": "06ffc62ac982cb9cbee6491b5fdf5633ea5bf267",
@@ -237,6 +238,7 @@
     "src/pentesting-web/rate-limit-bypass.md": "98a7acb9c3d6defa5b8830fffa8226e5598c3281",
     "src/pentesting-web/registration-vulnerabilities.md": "cf0d0f79f49e5255b3d01f08b87cf4c95fae9a91",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
+    "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
     "src/pentesting-web/sql-injection/oracle-injection.md": "b9be83cb60d233de7b8addb8fa4545850b665199",
     "src/pentesting-web/sql-injection/postgresql-injection/big-binary-files-upload-postgresql.md": "3e311432d6722ff317f5847c92054fa67424d0ab",
     "src/pentesting-web/sql-injection/postgresql-injection/network-privesc-port-scanner-and-ntlm-chanllenge-response-disclosure.md": "1ce7602e9d9459c3a650d38ef598aaa0e2e515cc",
@@ -276,6 +278,7 @@
     "src/windows-hardening/active-directory-methodology/golden-ticket.md": "2ea5b9b5386bff487f3ba6617e91da0bc438c30d",
     "src/windows-hardening/active-directory-methodology/kerberos-double-hop-problem.md": "c890a779aa1a8d7ade0fbb42afb5e713d2eac7f2",
     "src/windows-hardening/active-directory-methodology/laps.md": "c5d8d1d3143088e39d45b2dbb25a9c4d7a2e561a",
+    "src/windows-hardening/active-directory-methodology/password-spraying.md": "2fbd22192477f0c0da224c62e77217ef9e7abcf3",
     "src/windows-hardening/active-directory-methodology/privileged-groups-and-token-privileges.md": "c3c0e7c54dd6b707f944e77c05f54fb6c5d26af3",
     "src/windows-hardening/active-directory-methodology/skeleton-key.md": "9b849fac23b12b2c1961d203384f6a8a12d6c3ae",
     "src/windows-hardening/basic-cmd-for-pentesters.md": "4729e7d3682c7716ebc1fcfc843566f21674cb3e",
@@ -285,6 +288,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/create-msi-with-wix.md": "f3eea43e46534944ac460a566339fb99d5cd0307",
     "src/windows-hardening/windows-local-privilege-escalation/from-high-integrity-to-system-with-name-pipes.md": "572e7b6c9a4d3247e2e989dfb3656e97f2e0fc2b",
     "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787",
-    "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24"
+    "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24",
+    "src/windows-hardening/windows-local-privilege-escalation/service-triggers.md": "0001dcdc24a35a2acf5d81fa8bf64680072046f7"
   }
 }
