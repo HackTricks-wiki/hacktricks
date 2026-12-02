@@ -22,6 +22,7 @@
     "src/binary-exploitation/php-request-oom-bailout-and-stale-state.md": "42928d0a128d3c77582a32ec83543ddcfaa11d29",
     "src/crypto/symmetric/README.md": "c3de1b599343558dbb8b511e6f8ceb9e65e2469a",
     "src/desktop-application-security/electron-desktop-apps/README.md": "a42006c8807ccb09b9ac6d9f5f900ba2f127b3b0",
+    "src/generic-hacking/exfiltration.md": "03f27bc8064368e37368f24f9fe59c9fde7280ef",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md": "69f76accce0c21727e11ae442362ad2a9502e63d",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md": "5016b25197389ac6461edca2e4738697ce5755fd",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md": "86a5ecb25c7da75e314c3a7f200c58e5ce2d0628",
@@ -80,6 +81,7 @@
     "src/network-services-pentesting/2404-pentesting-iec-60870-5-104.md": "fd941b1987cdc4f28fa962a88834a85f5185e50e",
     "src/network-services-pentesting/4000-10080-pentesting-tidb.md": "4e9e892448a1de6a45d1717e5df0931a061d9b20",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
+    "src/network-services-pentesting/pentesting-smb/README.md": "489cd600879dac4d92d5733d52c746c4ad3401a5",
     "src/network-services-pentesting/pentesting-web/code-review-tools.md": "19b30a1781af17bcb64383c2d6ed3e3b1ed34960",
     "src/network-services-pentesting/pentesting-web/imagemagick-security.md": "109283df36fd4e171b04d4eb284eea1e19b7c193",
     "src/pentesting-web/burp-mcp.md": "e293a9121c2d298dce2ba54e68519cca40d2b86e",
@@ -94,6 +96,7 @@
     "src/privacy/reproducible-privacy-testing.md": "7ab67dc6e97874564e8eae6cd35ca1371f550eee",
     "src/welcome/about-the-author.md": "7bbdee775cfdf1f8c550037a9ef00619c19cc365",
     "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "0cb7284032b39f33c7ac9211543476c4559ff0ff",
+    "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
     "src/windows-hardening/windows-local-privilege-escalation/access-tokens.md": "f3ea9284e85e60d2d1e132dc799009a674d56b29",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/README.md": "c09cc54f0e4d76f7bdc12133c299b2c81fa02ba3",
     "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787"
