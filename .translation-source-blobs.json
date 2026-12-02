@@ -162,6 +162,7 @@
     "src/network-services-pentesting/pentesting-smb/README.md": "489cd600879dac4d92d5733d52c746c4ad3401a5",
     "src/network-services-pentesting/pentesting-smb/rpcclient-enumeration.md": "5a55391eb419365618ac2e5cb324212a116848da",
     "src/network-services-pentesting/pentesting-snmp/snmp-rce.md": "098c27237a00ca391eab37efe19b233f3b4294a7",
+    "src/network-services-pentesting/pentesting-veeam-backup-and-replication.md": "2b1d5745f4e9a4abc47e3ed5edad98944c57ae77",
     "src/network-services-pentesting/pentesting-voip/basic-voip-protocols/README.md": "bc84924d463faced0ed396b667e766e2330e3583",
     "src/network-services-pentesting/pentesting-web/geonetwork.md": "15204bfa02508e42c08e8e789b7dbdd3e8477ce5",
     "src/network-services-pentesting/pentesting-web/h2-java-sql-database.md": "8976dd155d70efec126654efa0e7bbbbfabd4986",
