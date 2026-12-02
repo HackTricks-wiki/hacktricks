@@ -978,7 +978,8 @@ jobs:
               if chapter.is_file():
                   target = root / chapter
                   target.parent.mkdir(parents=True, exist_ok=True)
-                  shutil.copy2(chapter, target)
+                  if not target.exists():
+                      shutil.copy2(chapter, target)
           PY
 
       - name: Upload rejected translation candidates
