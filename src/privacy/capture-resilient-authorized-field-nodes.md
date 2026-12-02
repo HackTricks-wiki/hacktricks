@@ -36,14 +36,14 @@ IoT baseline ya NIST huweka device identification, configuration, data protectio
 ## Muundo wa marejeleo
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
 Gateway lazima ijue ni operator gani alifikia device gani iliyotajwa. Field node inahitaji tu device credential kwa ajili ya rendezvous. Haijifunzi source address au authentication secret ya operator, na operator hainakili private management key ndani yake. Hii hupunguza personal link inayoweza kurejeshwa **kutoka kwenye field storage** bila kuharibu accountability ya zoezi.
 

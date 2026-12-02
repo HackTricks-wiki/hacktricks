@@ -33,7 +33,7 @@ Get-BadSuccessorOUPermissions.ps1 -Domain contoso.local
 Chini ya pazia, script hutekeleza utafutaji wa LDAP wa kurasa kwa `(objectClass=organizationalUnit)` na hukagua kila `nTSecurityDescriptor` kwa
 
 * `ADS_RIGHT_DS_CREATE_CHILD` (0x0001)
-* Active Directory Schema ID: 31ed51fa-77b1-4175-884a-5c6f3f6f34e8 (object class *msDS-DelegatedManagedServiceAccount*)
+* `Active Directory Schema ID: 31ed51fa-77b1-4175-884a-5c6f3f6f34e8` (object class *msDS-DelegatedManagedServiceAccount*)
 
 ## Hatua za Exploitation
 

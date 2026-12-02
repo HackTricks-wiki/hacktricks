@@ -27,14 +27,14 @@ Lengo la juu kwa hiyo ni **mgawanyo wa maarifa**: hakuna component ya kawaida in
 Muundo wa relay unaoendeshwa na operators wawili unaweza kuwa bora kuliko VPN moja kwa application maalum:
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
 Apple Private Relay ni mfano uliowekwa katika matumizi: Apple huendesha ingress huku mtoa huduma tofauti wa maudhui akiendesha egress, hivyo kwa kawaida hakuna anayeyaona yote mawili, IP ya client na lengwa la browsing.<sup>[[1]](#references)</sup> Hii ni huduma mahususi ya privacy ya Safari/DNS ya bidhaa, si mtandao wa anonymity wa vifaa vyote, na huhifadhi kwa makusudi eneo la jumla.
 

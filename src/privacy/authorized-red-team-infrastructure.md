@@ -58,14 +58,14 @@ Thibitisha kuwa public IPs na domains zinadhibitiwa kwa kweli na upande unaotoa 
 ### Architecture
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
 VPS ni pseudonymous tu kwa destination. Host inaweza kuwa na rekodi za mawasiliano, malipo, utambulisho, source-IP, API, kifaa, eneo na matumizi; historia ya AWS CloudTrail inayoonekana kwa mteja pekee inaweza kufichua shughuli za usimamizi.<sup>[[4]](#references)</sup> Kulipia hosting kwa cryptocurrency hakufuti rekodi hizo.
 

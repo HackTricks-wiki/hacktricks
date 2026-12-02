@@ -83,9 +83,9 @@ Lengo: kupunguza disclosure kwa merchant au umma huku ukitimiza issuer, accounti
 1. Orodhesha nani hapaswi kujua nini: public audience, merchant, payment intermediary, employer/family account delegate, delivery service au blockchain observer.
 2. Kagua local rules, recipient/counterparty, provider terms, cash limits na recordkeeping needs.
 3. Chagua rail:
-- cash kwa lawful local payments zinazokubaliwa bila payment-network record;
-- regulated virtual/merchant-specific card kwa online credential separation;
-- cryptocurrency tu baada ya kuchanganua acquisition, ledger, wallet backend, network, counterparty na later-spend links.
+   - cash kwa lawful local payments zinazokubaliwa bila payment-network record;
+   - regulated virtual/merchant-specific card kwa online credential separation;
+   - cryptocurrency tu baada ya kuchanganua acquisition, ledger, wallet backend, network, counterparty na later-spend links.
 4. Tumia required details za kweli na uache tu optional loyalty/marketing information. Usitumie identity/address ya mtu mwingine wala kugawanya transaction ili kuepuka threshold.
 5. Tenga merchant browser/account context na epuka unrelated social login, loyalty au personal recovery channels.
 6. Thibitisha kinachoonekana kwenye statements, receipts, notifications, shipping na public donor lists.

@@ -38,9 +38,9 @@ Synchronize clocks, hifadhi time zones za awali, andika mipaka ya NAT/proxy, na 
 Wakilisha observations kama nodes na edges zenye aina maalum:
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
-|                       |                     |
-recovery               login-from             TLS fingerprint
-|                       |                     |
+    |                       |                     |
+ recovery               login-from             TLS fingerprint
+    |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
 Nodes muhimu ni pamoja na IP, prefix, ASN, domain, akaunti ya DNS, certificate/key, fingerprint inayofanana na JA3/JA4, HTTP grammar, hash ya file/config, cloud tenant, API token, email, persona, payment instrument na physical device. Kila edge inahitaji `first_seen`, `last_seen`, sensor/source, confidence na iwapo imeonekana au imekadiriwa.
@@ -74,13 +74,13 @@ Mandiant inapendekeza kufuatilia ORB infrastructure kama entity inayoendelea kub
 Jumlisha kwa registered domain na sliding window. Score ya kivitendo inaweza kuchanganya:
 ```text
 score =
-2 * low_median_ttl
-+ 2 * unique_answer_count
-+ 2 * unique_asn_count
-+ geographic_dispersion
-+ nxdomain_or_answer_churn
-+ first_seen_recently
-+ suspicious_process_or_follow_on
+  2 * low_median_ttl
+  + 2 * unique_answer_count
+  + 2 * unique_asn_count
+  + geographic_dispersion
+  + nxdomain_or_answer_churn
+  + first_seen_recently
+  + suspicious_process_or_follow_on
 ```
 Chunguza domains kwa kutumia vipengele kadhaa vinavyojitegemea, si threshold moja. Linganisha na allow-model ya CDN/anti-DDoS na ukague rotation ya authoritative name-server ili kutofautisha single flux na double flux. Kwa DGAs, ongeza bursts za NXDOMAIN kwa kila client, usambazaji wa urefu/herufi, queries zilizosawazishwa kwenye hosts mbalimbali, na process inayozizalisha. Mwongozo wa sasa wa MITRE pia unasisitiza mabadiliko ya mara kwa mara, TTL ya chini na uhusiano wa process/network.<sup>[[2]](#references)</sup>
 
@@ -100,10 +100,10 @@ Ongeza kiwango cha kujiamini pale SNI na authority zinapohusishwa na tenants zis
 Tabia yenye signal kubwa ni mfuatano badala ya domain iliyozuiwa:
 ```text
 unusual process
--> reads one stable public object/profile/post
--> receives small encoded-looking content
--> decodes/parses it
--> contacts a new domain or address within a short interval
+  -> reads one stable public object/profile/post
+  -> receives small encoded-looking content
+  -> decodes/parses it
+  -> contacts a new domain or address within a short interval
 ```
 Fanya uwindaji katika fleet nzima kwa ajili ya object paths, response hashes, API identifiers na follow-on destinations zinazofanana. Hifadhi content iliyofetchiwa kwa sababu actor anaweza kuihariri au kuifuta. Zuia service APIs zisizohitajika na uhitaji applications zilizoidhinishwa kutumia enterprise proxies, lakini zingatia developer tools na automation. MITRE inaorodhesha GitHub, forums, documents na social/web services katika taratibu halisi.<sup>[[4]](#references)</sup>
 

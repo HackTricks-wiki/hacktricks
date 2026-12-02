@@ -29,8 +29,8 @@ Kesi hizi za umma zinaonyesha jinsi mbinu tofauti za privacy zinavyounganishwa k
 **Public finding.** DOJ na joint CISA advisory zilieleza Volt Typhoon inayofadhiliwa na PRC state ikitumia KV Botnet, ambayo kimsingi ilikuwa imeathiri Cisco na NETGEAR SOHO routers zilizofikia mwisho wa maisha, ili kuficha asili ya PRC ya shughuli zilizolenga critical infrastructure. Ndani ya victims, actor alipendelea valid accounts na built-in administration tools; mashirika yaliripoti access katika baadhi ya mazingira iliyodumu kwa angalau miaka mitano.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
 **Athari ya faragha.** Njia inayofanana na ORB ilificha chanzo, huku living-off-the-land ikipunguza binary mpya na fursa za signature baada ya kupata access. Ufichaji wa mtandao na endpoint uliimarishana.
 
