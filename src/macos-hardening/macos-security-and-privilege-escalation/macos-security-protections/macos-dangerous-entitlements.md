@@ -48,14 +48,14 @@ Kernel handler za `CS_OPS_CLEAR_LV` (`bsd/kern/kern_proc.c`) pokazuje koliko je 
 ```c
 case CS_OPS_CLEAR_LV: {
 #if !defined(XNU_TARGET_OS_OSX)
-// We only support dropping library validation on macOS
-error = ENOTSUP;
+        // We only support dropping library validation on macOS
+        error = ENOTSUP;
 #else
-if (forself == 1 && IOTaskHasEntitlement(proc_task(pt), CLEAR_LV_ENTITLEMENT)) {
-proc_lock(pt);
-if (!(proc_getcsflags(pt) & CS_INSTALLER) && (pt->p_subsystem_root_path == NULL)) {
-proc_csflags_clear(pt, CS_REQUIRE_LV | CS_FORCED_LV);
-error = 0;
+        if (forself == 1 && IOTaskHasEntitlement(proc_task(pt), CLEAR_LV_ENTITLEMENT)) {
+                proc_lock(pt);
+                if (!(proc_getcsflags(pt) & CS_INSTALLER) && (pt->p_subsystem_root_path == NULL)) {
+                        proc_csflags_clear(pt, CS_REQUIRE_LV | CS_FORCED_LV);
+                        error = 0;
 ```
 Dakle, operacija:
 
@@ -112,11 +112,11 @@ Ovaj entitlement navodi **keychain** grupe kojima aplikacija ima pristup:
 ```xml
 <key>keychain-access-groups</key>
 <array>
-<string>ichat</string>
-<string>apple</string>
-<string>appleaccount</string>
-<string>InternetAccounts</string>
-<string>IMCore</string>
+        <string>ichat</string>
+        <string>apple</string>
+        <string>appleaccount</string>
+        <string>InternetAccounts</string>
+        <string>IMCore</string>
 </array>
 ```
 ### **`kTCCServiceSystemPolicyAllFiles`**
@@ -190,9 +190,9 @@ Ovaj entitlement omogućava montiranje nullfs file system-a (podrazumevano zabra
 Prema ovom blogpostu, ova TCC dozvola se obično nalazi u obliku:
 ```
 [Key] com.apple.private.tcc.allow-prompting
-[Value]
-[Array]
-[String] kTCCServiceAll
+	[Value]
+		[Array]
+			[String] kTCCServiceAll
 ```
 Dozvoljava procesu da **zatraži sve TCC dozvole**.
 
@@ -253,8 +253,8 @@ macos-tcc/macos-tcc-credential-and-data-theft.md
 ```bash
 # Find apps with mach-lookup exceptions
 find /Applications -name "*.app" -exec sh -c '
-binary="$1/Contents/MacOS/$(defaults read "$1/Contents/Info.plist" CFBundleExecutable 2>/dev/null)"
-[ -f "$binary" ] && codesign -d --entitlements - "$binary" 2>&1 | grep -q "mach-lookup" && echo "$(basename "$1")"
+  binary="$1/Contents/MacOS/$(defaults read "$1/Contents/Info.plist" CFBundleExecutable 2>/dev/null)"
+  [ -f "$binary" ] && codesign -d --entitlements - "$binary" 2>&1 | grep -q "mach-lookup" && echo "$(basename "$1")"
 ' _ {} \; 2>/dev/null
 ```
 Za detaljan lanac eksploatacije: sandboxed app → mach-lookup exception → vulnerable daemon → sandbox escape, pogledajte:

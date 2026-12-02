@@ -52,7 +52,7 @@ Na **Windows** važi isto (`;`-razdvojene putanje); `PSModulePath` takođe preuz
 CORECLR_ENABLE_PROFILING=1 \
 CORECLR_PROFILER='{cf0d821e-299b-5307-a3d8-b283c03916db}' \
 CORECLR_PROFILER_PATH=/tmp/evil_profiler.so \
-pwsh -Command '$true'
+  pwsh -Command '$true'
 ```
 - Na **.NET 8+** promenljive mogu koristiti i noviji prefiks `DOTNET_` (`DOTNET_EnableDiagnostics=1`, `DOTNET_ENABLE_PROFILING=1`, `DOTNET_PROFILER`, `DOTNET_PROFILER_PATH`); `CORECLR_*` se zadržava zbog kompatibilnosti sa starijim verzijama.
 - Na **Windows PowerShell 5.1** (`powershell.exe`, .NET Framework), odgovarajuća trojka je **`COR_ENABLE_PROFILING=1`**, **`COR_PROFILER={CLSID}`** i **`COR_PROFILER_PATH=C:\evil.dll`**.

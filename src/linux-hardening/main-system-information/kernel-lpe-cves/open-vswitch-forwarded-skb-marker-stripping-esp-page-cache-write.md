@@ -106,7 +106,7 @@ modinfo esp4 esp6 2>/dev/null | grep -E '^(name|alias):'
 
 Nadogradite na kernel koji sadrži kompletan niz ispravki; konačna popravka obuhvata putanju recirkulacije i izbegava izmenu deljenog stanja `skb_shinfo()`, a ujedno zatvara i povezani propust u `skb_zerocopy()`.<sup>[[1]](#references)[[2]](#references)</sup>
 
-Ako se OVS ne koristi, sprečite učitavanje i preko aliasa i po imenu pomoću `modprobe` pravila `install`, umesto da se oslonite samo na `blacklist`. Ako host ne završava IPsec veze, a ESP je modularan, ista kontrola može ukloniti i odredište za dešifrovanje.<sup>[[2]](#references)</sup>
+Ako se OVS ne koristi, sprečite učitavanje i preko aliasa i po imenu pomoću modprobe pravila `install`, umesto da se oslonite samo na `blacklist`. Ako host ne završava IPsec veze, a ESP je modularan, ista kontrola može ukloniti i odredište za dešifrovanje.<sup>[[2]](#references)</sup>
 
 ```conf
 # /etc/modprobe.d/disable-unused-network-surfaces.conf
