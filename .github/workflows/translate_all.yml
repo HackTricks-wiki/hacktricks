@@ -526,6 +526,7 @@ jobs:
         shell: bash
         env:
           OPENAI_API_KEY: ${{ !inputs.publish_reviewed && !inputs.repair_markup_only && secrets.OPENAI_API_KEY || '' }}
+          TRANSLATION_DIAGNOSTIC_DIR: ${{ runner.temp }}/translation-diagnostics
           BATCH_SIZE: ${{ inputs.batch_size || '80' }}
           CACHE_TRANSLATION_DRAFTS: ${{ steps.translation-drafts.outcome == 'success' }}
           TRANSLATION_BASE_SHA: ${{ inputs.translation_base_sha }}
@@ -691,8 +692,18 @@ jobs:
             exit 1
           fi
 
-          # Clone the searchindex repo
-          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${TARGET_REPO}.git" /tmp/searchindex-repo
+          # A transient network EOF must not discard a validated translation batch.
+          for attempt in 1 2 3; do
+            rm -rf /tmp/searchindex-repo
+            if git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${TARGET_REPO}.git" /tmp/searchindex-repo; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Search index clone failed after three attempts" >&2
+              exit 1
+            fi
+            sleep "$attempt"
+          done
           
           # Compress the searchindex file
           python3 /tmp/build_compact_search_index.py "$ASSET" "$COMPACT_ASSET"
@@ -936,6 +947,15 @@ jobs:
         with:
           path: ${{ runner.temp }}/translation-drafts
           key: ${{ inputs.retry_only && format('translation-drafts-failed-v1-{0}-{1}-{2}-{3}', matrix.branch, env.SOURCE_REF, github.run_id, github.run_attempt) || steps.translation-drafts.outputs.cache-primary-key }}
+
+      - name: Upload rejected translation candidates
+        if: ${{ failure() && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: translation-diagnostics-${{ matrix.branch }}
+          path: ${{ runner.temp }}/translation-diagnostics
+          if-no-files-found: ignore
+          retention-days: 7
 
   finalize-deployment:
     name: Finalize translated deployment
