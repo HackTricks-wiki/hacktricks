@@ -8,8 +8,8 @@ ERC-4337-rekeningabstraksie verander wallets in programmeerbare stelsels. Die ke
 Enige ekstern-aanroeibare `execute`- (of fondsoordrag-)funksie wat nie tot `EntryPoint` (of ’n gekeurde executor-module) beperk is nie, kan direk aangeroep word om die rekening te drain.<sup>[[2]](#references)</sup>
 ```solidity
 function execute(address target, uint256 value, bytes calldata data) external {
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 Veilige patroon: beperk tot `EntryPoint`, en gebruik `msg.sender == address(this)` vir admin/self-bestuur-vloeie (module-installasie, validatorveranderinge, opgraderings).<sup>[[2]](#references)[[5]](#references)</sup>
@@ -17,9 +17,9 @@ Veilige patroon: beperk tot `EntryPoint`, en gebruik `msg.sender == address(this
 address public immutable entryPoint;
 
 function execute(address target, uint256 value, bytes calldata data) external {
-require(msg.sender == entryPoint, "not entryPoint");
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    require(msg.sender == entryPoint, "not entryPoint");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
 ## 2) Ongetekende of ongekontroleerde gas-velde -> fee drain
@@ -34,11 +34,11 @@ As signature validation slegs intent (`callData`) dek, maar nie gas-verwante vel
 Defensive pattern: gebruik die `EntryPoint`-verskafde `userOpHash` (wat gas-velde insluit) en/of beperk elke veld streng.<sup>[[2]](#references)[[5]](#references)</sup>
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(_isApprovedCall(userOpHash, op.signature), "bad sig");
-return 0;
+    require(_isApprovedCall(userOpHash, op.signature), "bad sig");
+    return 0;
 }
 ```
 ## 3) Stateful validation clobbering (bundle-semantiek)
@@ -83,13 +83,13 @@ Onder daardie valideringsomvangreëls is hierdie patrone gevaarlik:<sup>[[6]](#r
 Slegte voorbeeld:
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(block.timestamp < expiry, "expired");
-seen[userOpHash] = true; // stateful validation can be clobbered by another op
-require(oracle.isAllowed(op.sender), "oracle changed");
-return 0;
+    require(block.timestamp < expiry, "expired");
+    seen[userOpHash] = true; // stateful validation can be clobbered by another op
+    require(oracle.isAllowed(op.sender), "oracle changed");
+    return 0;
 }
 ```
 Behandel validation as 'n deterministiese, begrensde preflight-funksie. Indien shared state of external lookups nodig is, volg die staked-entity-reëls en toets dieselfde multi-pass bundler simulation path, nie net unit tests nie.<sup>[[6]](#references)</sup>
@@ -100,10 +100,10 @@ ERC-7702 gee aan 'n EOA 'n permanente delegation na smart-account-kode; die dele
 Mitigation: vereis dat initialization calldata deur die EOA gemagtig word en laat initialization slegs een keer toe. In 'n ERC-4337 EIP-7702-flow moet die caller ook tot `EntryPoint.senderCreator()` beperk word.<sup>[[5]](#references)[[7]](#references)</sup>
 ```solidity
 function initialize(address newOwner, bytes calldata initSig) external {
-require(owner == address(0), "already inited");
-// Verify the EOA's signature over the complete initialization calldata.
-require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
-owner = newOwner;
+    require(owner == address(0), "already inited");
+    // Verify the EOA's signature over the complete initialization calldata.
+    require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
+    owner = newOwner;
 }
 ```
 ## Vinnige pre-merge checks

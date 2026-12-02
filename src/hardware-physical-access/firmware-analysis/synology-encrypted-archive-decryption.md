@@ -51,14 +51,14 @@ Binne `libsynocodesign.so` gee die funksie `get_keys(int keytype)` eenvoudig twe
 case 0:            // PAT (system)
 case 10:
 case 11:
-signature_key = qword_23A40;
-master_key    = qword_23A68;
-break;
+  signature_key = qword_23A40;
+  master_key    = qword_23A68;
+  break;
 
 case 3:            // SPK (applications)
-signature_key = qword_23AE0;
-master_key    = qword_23B08;
-break;
+  signature_key = qword_23AE0;
+  master_key    = qword_23B08;
+  break;
 ```
 * **signature_key** → Ed25519 publieke sleutel wat gebruik word om die argiefkop te verifieer.
 * **master_key**    → Wortelsleutel wat gebruik word om die enkripsiesleutel per argief af te lei.
@@ -76,11 +76,11 @@ Jy hoef slegs daardie twee konstantes een keer vir elke DSM-hoofweergawe te dump
 5. Decodeer die kop met **MessagePack**, wat die volgende oplewer:
 ```python
 [
-data: bytes,
-entries: [ [size: int, sha256: bytes], … ],
-archive_description: bytes,
-serial_number: [bytes],
-not_valid_before: int
+  data: bytes,
+  entries: [ [size: int, sha256: bytes], … ],
+  archive_description: bytes,
+  serial_number: [bytes],
+  not_valid_before: int
 ]
 ```
 `entries` stel libarchive later in staat om elke lêer te integriteitkontroleer soos dit gedekripteer word.
@@ -101,9 +101,9 @@ crypto_kdf_derive_from_key(kdf_subkey, 32, subkey_id, ctx, master_key);
 Synology bundel ’n gelapte libarchive wat ’n vals "tar"-formaat registreer wanneer die magic `0xADBEEF` is:<sup>[[1]](#references)</sup>
 ```c
 register_format(
-"tar", spk_bid, spk_options,
-spk_read_header, spk_read_data, spk_read_data_skip,
-NULL, spk_cleanup, NULL, NULL);
+   "tar", spk_bid, spk_options,
+   spk_read_header, spk_read_data, spk_read_data_skip,
+   NULL, spk_cleanup, NULL, NULL);
 ```
 ### spk_read_header()
 ```
@@ -118,10 +118,10 @@ Die gedekripteerde `tar_hdr` is ’n **klassieke POSIX TAR-header**.
 ### spk_read_data()
 ```
 while (remaining > 0):
-chunk_len = min(0x400000, remaining) + 0x11   # +tag
-buf   = archive_read_ahead(chunk_len)
-crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
-remaining -= chunk_len - 0x11
+    chunk_len = min(0x400000, remaining) + 0x11   # +tag
+    buf   = archive_read_ahead(chunk_len)
+    crypto_secretstream_xchacha20poly1305_pull(state, out, …, buf, chunk_len)
+    remaining -= chunk_len - 0x11
 ```
 Elke **0x18-byte nonce** word voor die encrypted chunk geplaas.
 
