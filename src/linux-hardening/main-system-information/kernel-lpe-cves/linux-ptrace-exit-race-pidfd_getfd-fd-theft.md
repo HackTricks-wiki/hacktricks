@@ -33,8 +33,8 @@ Une fois dupliqué dans le processus de l'attaquant, le duplicata fait référen
 3. Exploiter une race avec le processus pendant qu'il est **en cours de terminaison**, **abandonne ses credentials**, ou entre autrement dans un état où l'accès ptrace aurait dû devenir indisponible.<sup>[[2]](#references)</sup>
 4. Utiliser `pidfd_open()` + `pidfd_getfd()` pour dupliquer le FD cible pendant la courte fenêtre d'autorisation.<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
 5. Réutiliser le FD volé depuis le contexte non privilégié.<sup>[[2]](#references)</sup>
-- Lire des secrets avec `read()` depuis un file descriptor privilégié
-- Envoyer des requêtes via un canal IPC authentifié volé afin d'obtenir des **actions côté root**
+   - Lire des secrets avec `read()` depuis un file descriptor privilégié
+   - Envoyer des requêtes via un canal IPC authentifié volé afin d'obtenir des **actions côté root**
 
 Forme minimale de la primitive.<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
 ```c

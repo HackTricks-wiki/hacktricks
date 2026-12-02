@@ -33,7 +33,7 @@ ctr run --mount type=bind,src=/,dst=/,options=rbind -t registry:5000/ubuntu:late
 Lancer un container en mode privilégié et tester une escape.\
 Vous pouvez lancer un container privilégié en utilisant le host networking comme suit :<sup>[[5]](#references)[[6]](#references)</sup>
 ```bash
-ctr run --privileged --net-host -t registry:5000/modified-ubuntu:latest ubuntu bash
+ ctr run --privileged --net-host -t registry:5000/modified-ubuntu:latest ubuntu bash
 ```
 `--privileged` accorde au processus les capacités Linux effectives de l'appelant et supprime plusieurs contrôles d'isolation, mais un escape reste dépendant de l'environnement ; utilisez les techniques mentionnées dans la page suivante pour le tester :<sup>[[5]](#references)</sup>
 

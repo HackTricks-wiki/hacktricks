@@ -49,13 +49,13 @@ Pattern de trigger minimal :
 ```c
 // writer thread: force frequent credential swaps
 while (1) {
-setgid(real_gid);
-setgid(saved_or_effective_gid);
+    setgid(real_gid);
+    setgid(saved_or_effective_gid);
 }
 
 // reader thread: repeatedly dereference current credentials
 while (1) {
-(void)getgid();
+    (void)getgid();
 }
 ```
 Heuristique d’audit utile : lorsqu’un chemin du kernel mélange des **SMR readers**, une **mutation de zone read-only** et des **métadonnées de credential ou de task**, vérifiez que les mises à jour utilisent les variantes atomiques `zalloc_ro_mut_*` plutôt que des helpers fondés sur la copie.

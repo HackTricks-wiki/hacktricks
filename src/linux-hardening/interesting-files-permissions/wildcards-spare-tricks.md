@@ -231,7 +231,7 @@ Exemple d’anti-pattern sudoers :<sup>[[3]](#references)</sup>
 (ALL : ALL) NOPASSWD: /usr/bin/tcpdump -c10 -w/var/cache/captures/*/<GUID-PATTERN> -F/var/cache/captures/filter.<GUID-PATTERN>
 ```
 
-La règle laisse plusieurs options disponibles selon l’analyseur documenté de `tcpdump` :<sup>[[3]](#references)[[18]](#references)</sup>
+La règle laisse plusieurs options disponibles selon l’analyseur documenté de tcpdump :<sup>[[3]](#references)[[18]](#references)</sup>
 - Le glob `*` et les motifs permissifs ne contraignent que le premier argument de `-w`. `tcpdump` accepte plusieurs options `-w` ; la dernière l’emporte.<sup>[[3]](#references)[[18]](#references)</sup>
 - La règle ne fixe pas les autres options ; `-Z`, `-r`, `-V`, etc. sont donc autorisées.<sup>[[3]](#references)[[18]](#references)</sup>
 
@@ -252,7 +252,7 @@ sudo tcpdump -c10 \
   -F/var/cache/captures/filter.aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa
 ```
 
-- Forcez le propriétaire des fichiers de sortie à `root` avec `-Z root` (crée des fichiers appartenant à root n’importe où).<sup>[[3]](#references)[[18]](#references)</sup>
+- Forcez le propriétaire des fichiers de sortie à root avec `-Z root` (crée des fichiers appartenant à root n’importe où).<sup>[[3]](#references)[[18]](#references)</sup>
 
 ```bash
 sudo tcpdump -c10 -w/var/cache/captures/a/ -Z root \

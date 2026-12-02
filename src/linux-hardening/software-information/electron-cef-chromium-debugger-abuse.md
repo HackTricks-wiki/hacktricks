@@ -144,7 +144,7 @@ Par conséquent, voir un processus Chrome actuel lancé uniquement avec `--remot
 
 ### Injection de paramètres via des liens profonds
 
-Dans [**CVE-2021-38112**](https://rhinosecuritylabs.com/aws/cve-2021-38112-aws-workspaces-rce/), Rhino Security a découvert qu’une application basée sur CEF avait **enregistré une URI** personnalisée dans le système (`workspaces://index.html`), qui recevait l’URI complète puis **lancé l’applicatio**n basée sur CEF avec une configuration partiellement construite à partir de cette URI.<sup>[[8]](#references)</sup>
+Dans [**CVE-2021-38112**](https://rhinosecuritylabs.com/aws/cve-2021-38112-aws-workspaces-rce/), Rhino Security a découvert qu’une application basée sur CEF avait **enregistré une URI** personnalisée dans le système (workspaces://index.html), qui recevait l’URI complète puis **lancé l’applicatio**n basée sur CEF avec une configuration partiellement construite à partir de cette URI.<sup>[[8]](#references)</sup>
 
 Il a été découvert que les paramètres de l’URI étaient décodés depuis l’URL et utilisés pour lancer l’application de base CEF, ce qui permettait à un utilisateur **d’injecter** le flag **`--gpu-launcher`** dans la **ligne de commande** et d’exécuter n’importe quoi.<sup>[[8]](#references)</sup>
 

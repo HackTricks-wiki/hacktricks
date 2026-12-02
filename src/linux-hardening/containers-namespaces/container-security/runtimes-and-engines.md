@@ -94,7 +94,7 @@ C’est pourquoi l’une des premières étapes d’une évaluation de conteneur
 
 Toutes les évasions de conteneurs ne sont pas dues à une mauvaise configuration de l’opérateur. Il arrive que le runtime lui-même soit le composant vulnérable. C’est important, car une charge de travail peut fonctionner avec une configuration apparemment rigoureuse tout en restant exposée à cause d’une faille dans un runtime bas niveau.
 
-L’exemple classique est **CVE-2019-5736** dans `runc`, qui permettait à un conteneur malveillant d’écraser le binaire `runc` de l’hôte, puis d’attendre qu’un appel ultérieur à `docker exec` ou une invocation similaire du runtime déclenche du code contrôlé par l’attaquant. Le chemin d’exploitation est très différent d’une simple erreur de bind mount ou de capabilities, car il exploite la manière dont le runtime réintègre l’espace des processus du conteneur lors du traitement de `exec`.<sup>[[1]](#references)</sup>
+L’exemple classique est **CVE-2019-5736** dans `runc`, qui permettait à un conteneur malveillant d’écraser le binaire `runc` de l’hôte, puis d’attendre qu’un appel ultérieur à `docker exec` ou une invocation similaire du runtime déclenche du code contrôlé par l’attaquant. Le chemin d’exploitation est très différent d’une simple erreur de bind mount ou de capabilities, car il exploite la manière dont le runtime réintègre l’espace des processus du conteneur lors du traitement de exec.<sup>[[1]](#references)</sup>
 
 Un workflow de reproduction minimal du point de vue d’une red team est le suivant :
 
