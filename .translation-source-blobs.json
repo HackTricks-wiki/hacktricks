@@ -192,6 +192,7 @@
     "src/network-services-pentesting/pentesting-web/microsoft-sharepoint.md": "41790a8ef4be22a2ec501efa330880e883a13f93",
     "src/network-services-pentesting/pentesting-web/nextjs.md": "490b3da36ec4910f701f68ebdddf14309f2a30d9",
     "src/network-services-pentesting/pentesting-web/nginx.md": "1909ac62c545cc41288be61d4e4952930b6e2403",
+    "src/network-services-pentesting/pentesting-web/php-tricks-esp/php-rce-abusing-object-creation-new-usd_get-a-usd_get-b.md": "8398618a497c3b4ddfd6d05bbe5dfaef6ff1a5c5",
     "src/network-services-pentesting/pentesting-web/php-tricks-esp/php-ssrf.md": "26f7f6fbdbba9e303f97a97cd02cb59f9e27c19c",
     "src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-mod_cgi.md": "efbfa382ef94dfb3fec8f671b3c99bc7df9f98eb",
     "src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-via-mem.md": "b87bf183319237536e1c7a9e6cf7b3a6a3c25aa2",
