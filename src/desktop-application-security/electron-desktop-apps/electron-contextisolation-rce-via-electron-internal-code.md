@@ -8,7 +8,7 @@ Bunlar, context isolation olmadan güvenilmeyen renderer içeriği çalıştıra
 
 Bu örnek, Masato Kinugawa'nın CureCon sunumundan alınmıştır.<sup>[[2]](#references)</sup>
 
-Etkilenen tarihsel Electron derlemesinde, dahili ASAR kodu bir `process` `exit` listener'ı kaydediyordu. Context isolation devre dışıyken sayfa kodu ile Electron'un dahili kodu JavaScript prototiplerini paylaştığından, renderer kodu dahili listener çalışmadan önce `Function.prototype.call`'ı değiştirebiliyordu.<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
+Etkilenen tarihsel Electron derlemesinde, dahili ASAR kodu bir process `exit` listener'ı kaydediyordu. Context isolation devre dışıyken sayfa kodu ile Electron'un dahili kodu JavaScript prototiplerini paylaştığından, renderer kodu dahili listener çalışmadan önce `Function.prototype.call`'ı değiştirebiliyordu.<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 ```javascript
 process.on("exit", function () {
@@ -48,7 +48,7 @@ Listener dispatcher, handler'ı process object ile çağırdığı için `call`'
 
 ## Örnek 2: prototype pollution
 
-ElectroVolt sunumu, prototype pollution yoluyla bir require nesnesi elde eden başka bir tarihsel zinciri gösterir.<sup>[[4]](#references)</sup>
+ElectroVolt sunumu, prototype pollution yoluyla bir `require` nesnesi elde eden başka bir tarihsel zinciri gösterir.<sup>[[4]](#references)</sup>
 
 Leak:
 
