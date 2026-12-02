@@ -76,10 +76,10 @@ ip link show
 ```bash
 capsh --print | grep -E 'cap_net_admin|cap_net_raw|cap_bpf'
 for i in $(ls /sys/class/net 2>/dev/null); do
-echo "== $i =="
-tc qdisc show dev "$i" 2>/dev/null
-tc filter show dev "$i" ingress 2>/dev/null
-tc filter show dev "$i" egress 2>/dev/null
+  echo "== $i =="
+  tc qdisc show dev "$i" 2>/dev/null
+  tc filter show dev "$i" ingress 2>/dev/null
+  tc filter show dev "$i" egress 2>/dev/null
 done
 bpftool net 2>/dev/null
 ```
@@ -88,10 +88,10 @@ bpftool net 2>/dev/null
 У кластерних або cloud-середовищах host networking також виправдовує швидкий локальний recon метаданих і сервісів, суміжних із control plane:
 ```bash
 for u in \
-http://169.254.169.254/latest/meta-data/ \
-http://100.100.100.200/latest/meta-data/ \
-http://127.0.0.1:10250/pods; do
-curl -m 2 -s "$u" 2>/dev/null | head
+  http://169.254.169.254/latest/meta-data/ \
+  http://100.100.100.200/latest/meta-data/ \
+  http://127.0.0.1:10250/pods; do
+  curl -m 2 -s "$u" 2>/dev/null | head
 done
 ```
 У Kubernetes пам’ятайте, що компрометація **будь-якого** container у multi-container Pod також надає доступ до localhost listeners, відкритих sibling containers і sidecars, оскільки весь Pod спільно використовує один network namespace. Це особливо важливо для service-mesh, observability і helper containers, чиї admin- або debug-інтерфейси навмисно доступні лише всередині Pod, а не в усьому кластері:
