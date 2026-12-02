@@ -38,6 +38,7 @@
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/README.md": "c35f9623c817f19ebaa5447a529a721616befbe7",
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/ret2syscall-arm64.md": "59df6a627fa6c1b242ca9d8ab32564d2c48b5774",
     "src/binary-exploitation/rop-return-oriented-programing/srop-sigreturn-oriented-programming/README.md": "3ac69a6f9fbbb1f725b64c9089ce9b542c33de8c",
+    "src/binary-exploitation/rop-return-oriented-programing/srop-sigreturn-oriented-programming/srop-arm64.md": "04ee5689cde650e79c35949bd8b605d28e6699d0",
     "src/binary-exploitation/stack-overflow/ret2win/ret2win-arm64.md": "739ac3eb12e043c92399e4aa79aa5ca14e1ae0e9",
     "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/blockchain/blockchain-and-crypto-currencies/defi-amm-virtual-balance-cache-exploitation.md": "0d6a3d2480605da00f426948cad1603516894796",
