@@ -281,6 +281,7 @@
     "src/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md": "0cb7284032b39f33c7ac9211543476c4559ff0ff",
     "src/windows-hardening/active-directory-methodology/golden-ticket.md": "2ea5b9b5386bff487f3ba6617e91da0bc438c30d",
     "src/windows-hardening/active-directory-methodology/kerberos-double-hop-problem.md": "c890a779aa1a8d7ade0fbb42afb5e713d2eac7f2",
+    "src/windows-hardening/active-directory-methodology/lansweeper-security.md": "270b5c7df6653381fdb32fa018928ef9cb107a42",
     "src/windows-hardening/active-directory-methodology/laps.md": "c5d8d1d3143088e39d45b2dbb25a9c4d7a2e561a",
     "src/windows-hardening/active-directory-methodology/ldap-signing-and-channel-binding.md": "443786597973e9fec68b25d8d60f2e293cd4f059",
     "src/windows-hardening/active-directory-methodology/privileged-groups-and-token-privileges.md": "c3c0e7c54dd6b707f944e77c05f54fb6c5d26af3",
