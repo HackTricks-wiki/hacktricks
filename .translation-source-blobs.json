@@ -62,6 +62,7 @@
     "src/generic-hacking/search-exploits.md": "bad1e68882d2a5c69e4d0dfaeb6d85191b3fdffb",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/README.md": "0c9d721383d89b9e9b64e3d31f2911147c8cb13d",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md": "d5b1782d6d3e39f5a2f568f719f59aa7df867b51",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md": "71514f7f58ce41de8b4313e14437434c877ca18d",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md": "5016b25197389ac6461edca2e4738697ce5755fd",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md": "aa5e7ab8a21f38ed66bdae56ed32c04c1bc70f70",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md": "86a5ecb25c7da75e314c3a7f200c58e5ce2d0628",
