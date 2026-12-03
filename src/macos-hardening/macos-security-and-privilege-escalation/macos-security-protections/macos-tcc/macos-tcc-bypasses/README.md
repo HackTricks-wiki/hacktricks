@@ -24,7 +24,7 @@ asd
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>TCC 클릭재킹
 
-사용자가 알아차리지 못한 채 **승인**하도록 TCC 메시지 위에 **창을 겹쳐 띄울 수 있습니다** . PoC는 [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking)에서 확인할 수 있습니다.<sup>[[18]](#references)</sup>
+사용자가 알아차리지 못한 채 **TCC 프롬프트 위에 창을 띄워** **수락**하게 만들 수 있습니다. [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking)에서 PoC를 확인할 수 있습니다.<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 

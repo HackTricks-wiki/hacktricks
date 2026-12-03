@@ -598,7 +598,7 @@ dir C:\Users
 Get-ChildItem C:\Users
 ```
 
-### <span class="translation-source-anchor" id="password-policy"></span>암호 정책
+### <span class="translation-source-anchor" id="password-policy"></span>비밀번호 정책
 
 ```bash
 net accounts
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > *파일* 삭제 API를 호출하더라도 **폴더 자체가 삭제됩니다**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>폴더 내용 삭제에서 SYSTEM 권한 상승까지
-기본 동작으로 임의의 파일/폴더를 삭제할 수는 없지만, 공격자가 제어하는 폴더의 ***내용*은 삭제할 수 있다면** 어떻게 해야 할까요?
+사용 중인 프리미티브가 임의의 파일/폴더를 삭제할 수는 없지만 **공격자가 제어하는 폴더의 내용은 삭제할 수 있다면** 어떻게 해야 할까요?
 
 1. 1단계: 미끼 폴더와 파일 설정
 - 생성: `C:\temp\folder1`
@@ -2592,7 +2592,7 @@ High Integrity 프로세스에서 **AlwaysInstallElevated 레지스트리 항목
 
 ## <span class="translation-source-anchor" id="more-help"></span>추가 도움말
 
-[정적 Impacket 바이너리](https://github.com/ropnop/impacket_static_binaries)
+[정적 impacket 바이너리](https://github.com/ropnop/impacket_static_binaries)
 
 ## <span class="translation-source-anchor" id="useful-tools"></span>유용한 도구
 
@@ -2630,7 +2630,7 @@ High Integrity 프로세스에서 **AlwaysInstallElevated 레지스트리 항목
 [**Windows-Exploit-Suggester**](https://github.com/GDSSecurity/Windows-Exploit-Suggester) -- **systeminfo** 출력을 읽고 작동하는 익스플로잇을 추천합니다(로컬 Python)\
 [**Windows Exploit Suggester Next Generation**](https://github.com/bitsadmin/wesng) -- **systeminfo** 출력을 읽고 작동하는 익스플로잇을 추천합니다(로컬 Python)
 
-**Meterpreter**
+**미터프리터**
 
 _multi/recon/local_exploit_suggestor_
 

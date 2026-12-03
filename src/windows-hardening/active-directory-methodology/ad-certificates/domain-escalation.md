@@ -411,7 +411,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
 
 기존 ESC7 악용 방식(EDITF 특성 활성화 또는 대기 중인 요청 승인) 외에도, **Certify 2.0**을 통해 엔터프라이즈 CA에서 *Manage Certificates* (일명 **인증서 관리자/담당자**) 역할만 있으면 사용할 수 있는 완전히 새로운 원시 기능이 공개되었습니다.<sup>[[3]](#references)</sup>
 
-`ICertAdmin::SetExtension` RPC 메서드는 *Manage Certificates* 권한이 있는 모든 주체가 실행할 수 있습니다.  이 메서드는 전통적으로 정상적인 CA가 **대기 중인** 요청의 확장을 업데이트하는 데 사용했지만, 공격자는 이 메서드를 악용해 승인 대기 중인 요청에 ***기본값이 아닌* 인증서 확장**을 추가할 수 있습니다(예: *인증서 발급 정책*의 사용자 지정 OID인 `1.1.1.1`).
+`ICertAdmin::SetExtension` RPC 메서드는 *Manage Certificates* 권한이 있는 모든 주체가 실행할 수 있습니다.  이 방법은 전통적으로 합법적인 CA가 **승인 대기 중인** 요청의 확장 필드를 업데이트하는 데 사용했지만, 공격자는 이를 악용해 승인 대기 중인 요청에 **기본값이 아닌 인증서 확장 필드를 추가**할 수 있습니다(예: `1.1.1.1`과 같은 사용자 지정 인증서 발급 정책 OID).
 
 대상 템플릿에서 해당 확장의 **기본값을 정의하지 않으므로**, 요청이 최종 발급될 때 CA는 공격자가 제어하는 값을 덮어쓰지 않습니다. 따라서 결과 인증서에는 공격자가 선택한 확장이 포함되며, 이는 다음과 같은 효과를 낼 수 있습니다.
 
@@ -434,7 +434,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
                      --request-id 1337 \
                      --set-extension "1.1.1.1=DER,10,01 01 00 00"  # fake issuance-policy OID
    ```
-   *템플릿에 *인증서 발급 정책* 확장이 정의되어 있지 않다면, 위 값은 발급 후에도 유지됩니다.*
+   템플릿에 인증서 발급 정책 확장 필드가 이미 정의되어 있지 않으면, 발급 후에도 위 값이 유지됩니다.
 
 3. **요청을 발급**하거나(*Manage Certificates* 승인 권한도 있는 경우), 운영자가 승인할 때까지 기다립니다. 발급되면 인증서를 다운로드합니다.
    ```powershell
@@ -856,7 +856,7 @@ ESC14는 Active Directory(AD)의 **명시적 인증서 매핑** , 특히 `altSec
 - **과거 또는 조건부 전제 조건**: 대상의 `altSecurityIdentities`에 취약한 X509RFC822 매핑이 있고, 공격자가 등록자의 `mail` 특성을 편집할 수 있으며, 적절한 템플릿에 충돌하는 SID 바인딩 없이 해당 이메일이 클라이언트 인증서에 포함됩니다. 인증하려면 취약한 매핑을 여전히 허용하는 환경도 필요합니다. 전체 적용 모드에서는 취약한 매핑만 있는 인증서가 거부됩니다. 쓰기 가능한 `mail` 특성만으로는 조사 단서일 뿐입니다.
 #### <span class="translation-source-anchor" id="scenario-c-target-has-x509issuersubject-mapping"></span>시나리오 C: 대상에 X509IssuerSubject 매핑이 있음
 
-- **전제 조건**: 대상의 `altSecurityIdentities`에 취약한 X509IssuerSubject 명시적 매핑이 있습니다. 공격자는 피해자 주체의 `cn` 또는 `dNSHostName` 특성을 설정해 대상의 X509IssuerSubject 매핑 주체와 일치시킬 수 있습니다. 그러면 공격자는 피해자로 인증서를 등록한 뒤 해당 인증서를 사용해 대상 계정으로 인증할 수 있습니다.
+- **전제 조건**: 대상의 `altSecurityIdentities`에 취약한 X509IssuerSubject 명시적 매핑이 있습니다. 공격자는 피해자 주체의 `cn` 또는 `dNSHostName` 특성을 설정해 대상의 X509IssuerSubject 매핑 주체와 일치시킬 수 있습니다. 그런 다음 공격자는 피해자로 인증서를 등록하고, 이 인증서를 사용해 대상으로 인증할 수 있습니다.
 #### <span class="translation-source-anchor" id="scenario-d-target-has-x509subjectonly-mapping"></span>시나리오 D: 대상에 X509SubjectOnly 매핑이 있음
 
 - **전제 조건**: 대상의 `altSecurityIdentities`에 취약한 X509SubjectOnly 명시적 매핑이 있습니다. 공격자는 피해자 주체의 `cn` 또는 `dNSHostName` 특성을 대상의 X509SubjectOnly 매핑의 주체와 일치하도록 설정할 수 있습니다. 그런 다음 공격자는 피해자로 인증서를 등록하고, 이 인증서를 사용해 대상으로 인증할 수 있습니다.
