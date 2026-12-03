@@ -182,7 +182,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLO
 
 **표 출처:** [**문서**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
 
-| Windows Server 2003 제조용 출시(RTM) | Windows Server 2003 SP1 이상 | <p>Windows 서버 2012,<br>Windows 서버 2008 R2,<br>Windows 서버 2008</p> | Windows Server 2016          |
+| Windows Server 2003 제조용 출시(RTM) | Windows Server 2003 SP1 이상 | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | Windows Server 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |
 | 계정 운영자       | 계정 운영자        | 계정 운영자                                                             | 계정 운영자            |
 | 관리자           | 관리자            | 관리자                                                                 | 관리자                |
