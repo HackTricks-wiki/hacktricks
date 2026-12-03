@@ -1,29 +1,29 @@
-# Локальна ін’єкція коду та підміна snapshot в Electron
+# <span class="translation-source-anchor" id="electron-local-code-injection-and-snapshot-tampering"></span>Локальне впровадження коду в Electron і підміна знімка стану
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Локальна ін’єкція коду в Electron
+## <span class="translation-source-anchor" id="electron-local-code-injection"></span>Локальне впровадження коду в Electron
 
-Якщо ви можете змінювати локально встановлений застосунок Electron або інструментувати його, то, можливо, зможете змусити його виконувати довільний JavaScript. Дивіться:
+Якщо ви можете змінювати або інструментувати локально встановлену програму Electron, можливо, вам вдасться змусити її виконувати довільний JavaScript. Див.:
 
 
 {{#ref}}
 ../../macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-electron-applications-injection.md
 {{#endref}}
 
-Про локальний інтерфейс налагодження Node inspector або Chromium DevTools дивіться в розділі [Зловживання Node inspector/CEF debug](../../linux-hardening/software-information/electron-cef-chromium-debugger-abuse.md).
+Про налагодження через локальний інспектор Node або інтерфейс налагодження Chromium DevTools див. [Зловживання інспектором Node/налагодженням CEF](../../linux-hardening/software-information/electron-cef-chromium-debugger-abuse.md).
 
-## Post-exploitation: імпланти ASAR/основного процесу
+## <span class="translation-source-anchor" id="post-exploitation-asarmain-process-implants"></span>Після експлуатації: імпланти в ASAR/головний процес
 
-Якщо ви отримали **доступ на запис** до каталогу ресурсів застосунку Electron, дуже практичний примітив post-exploitation — **внести зміни до `app.asar`** (або до завантажуваного ним JS entrypoint) і дочекатися, поки користувач перезапустить застосунок. На відміну від XSS лише в renderer, код, завантажений в **основному процесі**, виконується в **середовищі Node.js** застосунку, тож зазвичай він може отримувати доступ до **файлової системи**, запускати команди, перехоплювати Electron API та перевіряти автентифікований стан застосунку.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
+Якщо ви отримали **доступ на запис** до каталогу ресурсів програми Electron, практичним способом закріпитися після експлуатації є **внести зміни до `app.asar`** (або до завантажуваного ним JS-файлу точки входу) й дочекатися, поки користувач перезапустить програму. На відміну від XSS лише в рендерері, код, завантажений у **головному процесі** , виконується в **середовищі виконання Node.js** програми, тож зазвичай може отримати доступ до **файлової системи**, запускати команди, перехоплювати API Electron, і перевіряти автентифікований стан програми.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 
-Типовий процес:
+Типовий робочий процес:
 
-1. Розпакуйте `app.asar` і знайдіть фактичний bootstrap-файл у `package.json` (`main`) або в наявній логіці запуску.
-2. Додайте невеликий loader в **основний процес** (або hook preload/основного процесу) і запакуйте архів повторно.
-3. Дочекайтеся повторного запуску застосунку та скористайтеся імплантом, щоб зібрати дані під час виконання після того, як користувач розблокує застосунок або автентифікується в ньому.
+1. Розпакуйте `app.asar` і визначте фактичний файл запуску за `package.json` (`main`) або наявною логікою запуску.
+2. Додайте невеликий завантажувач у **головний процес** (або хук preload/головного процесу) і запакуйте архів знову.
+3. Дочекайтеся повторного запуску програми й використайте імплант, щоб зібрати дані під час виконання після того, як користувач розблокує або автентифікується в настільній програмі.
 
-Приклад мінімального патча bootstrap:
+Приклад мінімальної модифікації завантажувача:
 
 ```javascript
 // Added near the application main entrypoint
@@ -40,32 +40,31 @@ cp.exec("id")
 
 Практичні наслідки:
 
-- **Крадіжка даних із довіреного клієнта**: щойно desktop app розшифровує або завантажує дані для користувача, implant може прочитати їх із runtime. Саме тому **E2EE-клієнти для обміну повідомленнями** (Signal/Slack/Mattermost) і **менеджери сховищ/секретів** залишаються цікавими цілями на рівні endpoint.
-- **Зловживання сесіями/токенами**: Electron implants можуть викрадати cookies застосунку, bearer tokens, заголовки запитів, файли workspace або облікові дані репозиторію, доступні запущеному клієнту (наприклад, через автентифіковані розширення VS Code або інтеграції з Git).
-- **Перехід у контекст жертви**: модифікований застосунок може проксувати запити через робочу станцію жертви, використовуючи IP-адресу жертви, TLS fingerprint і сесію застосунку замість того, щоб лише ексфільтрувати сирі токени.
+- **Крадіжка даних довіреного клієнта**: щойно настільна програма розшифрує або завантажить дані для користувача, імплант зможе прочитати їх під час виконання. Саме тому **клієнти обміну повідомленнями з наскрізним шифруванням** (Signal/Slack/Mattermost) і **сховища/менеджери секретів** залишаються привабливими цілями на рівні кінцевого пристрою.
+- **Зловживання сеансами/токенами**: імпланти Electron можуть викрадати файли cookie програми, токени bearer, заголовки запитів, файли робочого простору або облікові дані репозиторію, доступні запущеному клієнту (наприклад, через автентифіковані розширення VS Code або інтеграції з Git).
+- **Перехід до дій у контексті жертви**: модифікована програма може проксувати запити через робочу станцію жертви, використовуючи IP-адресу жертви, TLS-відбиток і сеанс програми, а не лише викрадати необроблені токени.
 
 > [!NOTE]
-> Якщо ціль увімкнула **ASAR integrity** / **OnlyLoadAppFromAsar** або hardened Electron **fuses**, може знадобитися інший примітив для локального завантаження коду (наприклад, зловживання fuse або tampering зі snapshot). Дивіться сторінку про ін’єкції для macOS, щоб дізнатися про інші варіанти локального implant і подробиці щодо fuse.
+> Якщо цільова програма використовує **перевірку цілісності ASAR** / **OnlyLoadAppFromAsar** або захищені **запобіжники** Electron, може знадобитися інший локальний спосіб завантаження коду (наприклад, зловживання запобіжниками або підміна знімка стану). Докладніше про інші варіанти локального впровадження імпланта й запобіжники див. на сторінці про впровадження коду для macOS.
 
-## Локальний backdooring через tampering зі знімком купи V8 (Electron/Chromium) – CVE-2025-55305
+## <span class="translation-source-anchor" id="local-backdooring-via-v8-heap-snapshot-tampering-electronchromium--cve-2025-55305"></span>Локальне встановлення бекдора через підміну знімка купи V8 (Electron/Chromium) — CVE-2025-55305
 
-Застосунки на базі Electron і Chromium десеріалізують попередньо створений знімок купи V8 під час запуску (v8_context_snapshot.bin і, за потреби, browser_v8_context_snapshot.bin), щоб ініціалізувати кожен V8 isolate (main, preload, renderer). Історично integrity fuses в Electron не вважали ці snapshots виконуваним вмістом, тож вони обходили як перевірки цілісності на основі fuse, так і перевірки підпису коду ОС. У результаті підміна snapshot у каталозі встановлення, доступному для запису користувачем, забезпечувала приховане, постійне виконання коду всередині застосунку без модифікації підписаних бінарних файлів або ASAR.<sup>[[2]](#references)</sup>
+Програми на основі Electron і Chromium під час запуску десеріалізують попередньо створений знімок купи V8 (`v8_context_snapshot.bin`, а за потреби й `browser_v8_context_snapshot.bin`), щоб ініціалізувати кожен ізолят V8 (головний процес, preload, рендерер). Історично запобіжники цілісності Electron не вважали ці знімки виконуваним вмістом, тому вони не підпадали ані під забезпечення цілісності на основі запобіжників, ані під перевірки підпису коду операційною системою. У результаті заміна знімка в інсталяції, доступній користувачеві для запису, забезпечувала приховане й постійне виконання коду всередині програми без зміни підписаних двійкових файлів або ASAR.<sup>[[2]](#references)</sup>
 
-Ключові моменти
-- Прогалина в цілісності: EnableEmbeddedAsarIntegrityValidation і OnlyLoadAppFromAsar перевіряють JavaScript застосунку всередині ASAR, але не охоплювали знімки купи V8 (CVE-2025-55305). Chromium також не перевіряє цілісність snapshots.<sup>[[3]](#references)[[4]](#references)</sup>
-- Передумови атаки: можливість локального запису файлів у каталог встановлення застосунку. Це поширено в системах, де застосунки Electron або браузери Chromium встановлено в шляхи, доступні користувачеві для запису (наприклад, %AppData%\Local у Windows; /Applications із певними застереженнями в macOS).
-- Наслідок: надійне виконання JavaScript зловмисника в будь-якому isolate через підміну часто використовуваної вбудованої функції («gadget»), що забезпечує persistence і обхід перевірки підпису коду.
-- Уразлива поверхня: застосунки Electron (навіть із увімкненими fuses) і браузери на базі Chromium, що завантажують snapshots із розташувань, доступних користувачеві для запису.
+### <span class="translation-source-anchor" id="key-points"></span>Основні положення
 
-Створення шкідливого snapshot без збирання Chromium
-- Використайте попередньо зібраний electron/mksnapshot, щоб скомпілювати payload JS у snapshot і перезаписати v8_context_snapshot.bin застосунку.<sup>[[5]](#references)[[6]](#references)</sup>
+- Прогалина в перевірці цілісності: `EnableEmbeddedAsarIntegrityValidation` і `OnlyLoadAppFromAsar` перевіряють JavaScript програми всередині ASAR, але не охоплювали знімки купи V8 (CVE-2025-55305). Chromium так само не перевіряє цілісність знімків.<sup>[[3]](#references)[[4]](#references)</sup>
+- Передумови атаки: можливість запису локальних файлів у каталог інсталяції програми. Це поширене явище в системах, де програми Electron або браузери Chromium встановлено в каталоги, доступні для запису користувачам (наприклад, %AppData%\Local у Windows; /Applications із певними застереженнями в macOS).
+- Наслідок: надійне виконання JavaScript-коду зловмисника в будь-якому ізоляті через підміну часто використовуваної вбудованої функції («гаджета»), що дає змогу забезпечити постійний доступ і обійти перевірку підпису коду.
+- Уражена поверхня: програми Electron (навіть із увімкненими запобіжниками) і браузери на основі Chromium, які завантажують знімки з розташувань, доступних для запису користувачам.
 
-Приклад мінімального payload (підтвердження виконання через примусове аварійне завершення)
+### <span class="translation-source-anchor" id="generating-a-malicious-snapshot-without-building-chromium"></span>Створення шкідливого знімка без збирання Chromium
+
+- Скористайтеся попередньо зібраним пакетом `electron-mksnapshot`, щоб скомпілювати корисне навантаження JS у знімок і перезаписати `v8_context_snapshot.bin` програми.<sup>[[5]](#references)[[6]](#references)</sup>
+
+Мінімальне корисне навантаження, яке викликає виняток під час виклику `Array.isArray`:
+
 ```js
-// Build snapshot from this payload
-// npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"
-// Replace the application’s v8_context_snapshot.bin with the generated file
-
 const orig = Array.isArray;
 
 // Use Array.isArray as a ubiquitous gadget
@@ -75,11 +74,13 @@ Array.isArray = function () {
 };
 ```
 
-Маршрутизація payload з урахуванням ізолятів (виконання різного коду в main і renderer)
-- Виявлення main process: глобальні змінні, доступні лише в Node.js, як-от process.pid, process.binding() або process.dlopen, присутні в ізоляті main process.
-- Виявлення браузера/renderer: глобальні змінні, доступні лише в браузері, як-от alert, доступні під час виконання в контексті документа.
+### <span class="translation-source-anchor" id="isolate-aware-payload-routing-run-different-code-in-main-vs-renderer"></span>Маршрутизація корисного навантаження з урахуванням ізолятів (виконання різного коду в головному процесі та процесі рендерингу)
 
-Приклад gadget, який одноразово перевіряє можливості Node.js у main process
+- Виявлення головного процесу: у його ізоляті присутні глобальні змінні, доступні лише в Node.js, як-от `process.pid`, `process.binding()` або `process.dlopen`.
+- Виявлення браузера/процесу рендерингу: під час виконання в контексті документа доступні глобальні змінні, властиві лише браузеру, як-от `alert`.
+
+#### <span class="translation-source-anchor" id="example-gadget-that-probes-main-process-node-capabilities-once"></span>Приклад гаджета, який одноразово перевіряє можливості Node.js у головному процесі
+
 ```js
 const orig = Array.isArray;
 
@@ -109,7 +110,8 @@ Array.isArray = function() {
 };
 ```
 
-PoC викрадення даних із контексту renderer/браузера (наприклад, Slack)
+#### <span class="translation-source-anchor" id="rendererbrowser-context-data-theft-poc-eg-slack"></span>PoC крадіжки даних у контексті процесу рендерингу/браузера (наприклад, Slack)
+
 ```js
 const orig = Array.isArray;
 Array.isArray = function() {
@@ -134,36 +136,39 @@ Array.isArray = function() {
 };
 ```
 
-Робочий процес оператора
-1) Створіть payload.js, який перевизначає поширений вбудований метод (наприклад, Array.isArray) і за потреби виконує різні дії залежно від isolate.
-2) Створіть snapshot без вихідного коду Chromium:
-   - npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"
-3) Замініть файл(и) snapshot цільової програми:
-   - v8_context_snapshot.bin (використовується завжди)
-   - browser_v8_context_snapshot.bin (якщо використовується fuse LoadBrowserProcessSpecificV8Snapshot)
-4) Запустіть програму; gadget виконується щоразу, коли використовується вибраний вбудований метод.
+### <span class="translation-source-anchor" id="operator-workflow"></span>Порядок дій оператора
 
-Примітки та застереження
-- Обхід перевірок цілісності/підпису: файли snapshot не вважаються виконуваними файлами під час перевірок підпису коду та (історично) не охоплювалися fuse Electron або засобами контролю цілісності Chromium.
-- Закріплення: заміна snapshot у каталозі встановлення, доступному для запису користувачам, зазвичай зберігається після перезапуску програми, яка при цьому має вигляд підписаної легітимної програми.
-- Браузери Chromium: той самий спосіб підміни застосовується до Chrome та його похідних, установлених у каталогах, доступних для запису користувачам. У Chrome є інші засоби захисту цілісності, але атаки з фізичним локальним доступом явно виключені з його моделі загроз.<sup>[[9]](#references)[[10]](#references)</sup>
+1) Створіть `payload.js`, який підміняє поширену вбудовану функцію (наприклад, `Array.isArray`) і, за потреби, обирає код залежно від ізолята.
+2) Зберіть знімок без вихідного коду Chromium, використовуючи основну версію `electron-mksnapshot`, що відповідає основній версії цільового Electron:<sup>[[6]](#references)</sup>
+   - `npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"`
+3) Перезапишіть файл(и) знімка цільової програми відповідно до налаштування запобіжника:<sup>[[3]](#references)</sup>
+   - `v8_context_snapshot.bin` (використовується неосновними процесами, а також головним процесом, якщо не ввімкнено запобіжник окремого знімка браузера)
+   - `browser_v8_context_snapshot.bin` (використовується головним процесом, коли ввімкнено `LoadBrowserProcessSpecificV8Snapshot`)
+4) Запустіть програму; гаджет виконується щоразу, коли використовується вибрана вбудована функція.
 
-Виявлення та пом’якшення наслідків
-- Вважайте snapshot виконуваним вмістом і включайте його до механізмів забезпечення цілісності (виправлення CVE-2025-55305).
-- Віддавайте перевагу каталогам встановлення, доступним для запису лише адміністраторам; зберігайте еталонні хеші та відстежуйте зміни v8_context_snapshot.bin і browser_v8_context_snapshot.bin.
-- Виявляйте перевизначення вбудованих методів на ранніх етапах виконання та неочікувані зміни snapshot; створюйте сповіщення, якщо десеріалізовані snapshot не відповідають очікуваним значенням.
+### <span class="translation-source-anchor" id="notes-and-considerations"></span>Примітки та зауваження
+
+- Обхід перевірки цілісності/підпису: під час перевірок підпису коду файли знімків не вважаються виконуваними файлами, а історично не охоплювалися запобіжниками Electron або засобами контролю цілісності Chromium.
+- Постійний доступ: заміна знімка в каталозі інсталяції, доступному для запису користувачам, зазвичай зберігається після перезапуску програми й виглядає як підписана легітимна програма.
+- Браузери Chromium: та сама концепція втручання стосується Chrome і його похідних, установлених у розташуваннях, доступних для запису користувачам. У Chrome є й інші засоби захисту цілісності, але атаки з фізичним локальним доступом прямо виключено з його моделі загроз.<sup>[[9]](#references)[[10]](#references)</sup>
+
+### <span class="translation-source-anchor" id="detection-and-mitigations"></span>Виявлення та пом’якшення ризиків
+
+- Розглядайте знімки як виконуваний вміст і включайте їх до перевірок цілісності (виправлення CVE-2025-55305).
+- Надавайте перевагу місцям встановлення, доступним для запису лише адміністраторам; створюйте базові контрольні суми та відстежуйте їх для `v8_context_snapshot.bin` і `browser_v8_context_snapshot.bin`.
+- Виявляйте підміну вбудованих компонентів на ранньому етапі виконання та неочікувані зміни знімків; надсилайте сповіщення, якщо десеріалізовані знімки не відповідають очікуваним значенням.
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [JS-Tap v3: Постексплуатація кінцевих пристроїв за допомогою JavaScript-імплантів](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
-- [2] [Як обійти перевірки цілісності коду й локально впровадити бекдор у Signal, 1Password, Slack та інші програми](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)
-- [3] [Fuses Electron](https://www.electronjs.org/docs/latest/tutorial/fuses)
-- [4] [Цілісність ASAR в Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
-- [5] [Власні стартові snapshot у V8](https://v8.dev/blog/custom-startup-snapshots)
+- [1] [JS-Tap v3: постексплуатація кінцевих точок за допомогою JavaScript-імплантів](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
+- [2] [Як обійти перевірки цілісності коду та локально вбудувати бекдор у Signal, 1Password, Slack та інші програми](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)
+- [3] [Запобіжники Electron](https://www.electronjs.org/docs/latest/tutorial/fuses)
+- [4] [Перевірка цілісності ASAR в Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
+- [5] [Користувацькі стартові знімки V8](https://v8.dev/blog/custom-startup-snapshots)
 - [6] [electron/mksnapshot](https://github.com/electron/mksnapshot)
 - [7] [MITRE ATT&CK T1218.015](https://attack.mitre.org/techniques/T1218/015/)
 - [8] [Loki C2](https://github.com/boku7/Loki/)
 - [9] [Chromium: вимкнення завантаження непідписаного коду (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
-- [10] [Поширені запитання про безпеку Chrome: атаки з фізичним локальним доступом поза межами моделі загроз](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+- [10] [Поширені запитання про безпеку Chrome: фізичні локальні атаки поза межами охоплення](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
 
 {{#include ../../banners/hacktricks-training.md}}
