@@ -1,31 +1,31 @@
-# Ubacivanje koda u macOS Electron aplikacije
+# <span class="translation-source-anchor" id="macos-electron-applications-injection"></span>Убацивање у macOS Electron апликације
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Osnovne informacije
+## <span class="translation-source-anchor" id="basic-information"></span>Osnovne informacije
 
-Ako ne znate šta je Electron, možete pronaći [**mnogo informacija ovde**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Za sada je dovoljno da znate da Electron pokreće **node**.\
-A node ima neke **parametre** i **env promenljive** koje se mogu koristiti da bi se **izvršio drugi kod** pored navedenog fajla.
+Ако не знате шта је Electron, [**овде можете пронаћи много информација**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Али за сада је довољно да знате да Electron покреће **node**.\
+А node има неке **параметре** и **променљиве окружења** које можете да употребите да бисте **покренули извршавање другог кода** , поред наведене датотеке.
 
-Za preduslov lokalnog upisivanja koji važi na više platformi, kao i za putanje ASAR/V8 snapshot fajlova, pogledajte [Electron local code injection and snapshot tampering](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
+За предуслов уписивања на локални диск који важи за све платформе и путање до ASAR/V8 снимка стања погледајте [убацивање кода у Electron и неовлашћену измену снимка стања](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
-### Electron Fuses
+### <span class="translation-source-anchor" id="electron-fuses"></span>Electron осигурачи
 
-Ove tehnike biće razmotrene u nastavku, ali je Electron u poslednje vreme dodao nekoliko **bezbednosnih zastavica koje ih sprečavaju**. To su [**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses), a sledeće se koriste za **sprečavanje** da Electron aplikacije na macOS-u **učitavaju proizvoljan kod**:<sup>[[1]](#references)</sup>
+О овим техникама биће речи у наставку, али је Electron последњих година додао неколико **безбедносних заставица како би их спречио**. Ово су [**Electron осигурачи**](https://www.electronjs.org/docs/latest/tutorial/fuses), а ови се користе да **спрече** Electron апликације на macOS-у да **учитавају произвољан код**:<sup>[[1]](#references)</sup>
 
-- **`RunAsNode`**: Ako je onemogućen, sprečava upotrebu env promenljive **`ELECTRON_RUN_AS_NODE`** za ubacivanje koda.
-- **`EnableNodeCliInspectArguments`**: Ako je onemogućen, parametri kao što su `--inspect` i `--inspect-brk` neće biti prihvaćeni. Time se sprečava ovaj način ubacivanja koda.
-- **`EnableEmbeddedAsarIntegrityValidation`**: Ako je omogućen, macOS će **proveravati** učitani **`asar`** **fajl**. Time se **sprečava** **ubacivanje koda** izmenom sadržaja ovog fajla.
-- **`OnlyLoadAppFromAsar`**: Ako je ovo omogućeno, aplikacija će se tražiti i učitavati sledećim redosledom: **`app.asar`**, **`app`** i na kraju **`default_app.asar`**. Proveravaće se i koristiti samo app.asar, čime se obezbeđuje da je, kada se **kombinuje** sa fuse-om **`embeddedAsarIntegrityValidation`**, **nemoguće** **učitati kod koji nije prošao proveru**.
-- **`LoadBrowserProcessSpecificV8Snapshot`**: Ako je omogućen, proces pregledača koristi fajl pod nazivom `browser_v8_context_snapshot.bin` za svoj V8 snapshot.
+- **`RunAsNode`**: Ако је онемогућен, спречава употребу променљиве окружења **`ELECTRON_RUN_AS_NODE`** за убацивање кода.
+- **`EnableNodeCliInspectArguments`**: Ако је онемогућен, параметри као што су `--inspect` и `--inspect-brk` неће бити узети у обзир. Тиме се спречава овај начин убацивања кода.
+- **`EnableEmbeddedAsarIntegrityValidation`**: Ако је омогућен, macOS ће **проверити** учитану **`asar`** **датотеку** . Тиме се **спречава** **убацивање кода** изменом садржаја ове датотеке.
+- **`OnlyLoadAppFromAsar`**: Ако је ово омогућено, уместо претраживања и учитавања следећим редоследом: **`app.asar`**, **`app`** и на крају **`default_app.asar`**. Провераваће се и користити само app.asar, чиме се осигурава да је **немогуће** **учитати непроверени код** када се овај осигурач **комбинује** са осигурачем **`embeddedAsarIntegrityValidation`** .
+- **`LoadBrowserProcessSpecificV8Snapshot`**: Ако је омогућен, процес прегледача користи датотеку под називом `browser_v8_context_snapshot.bin` за свој V8 снимак стања.
 
-Još jedan zanimljiv fuse koji ne sprečava ubacivanje koda je:
+Још један занимљив осигурач који не спречава убацивање кода је:
 
-- **EnableCookieEncryption**: Ako je omogućen, cookie store na disku šifruje se pomoću kriptografskih ključeva na nivou OS-a.
+- **EnableCookieEncryption**: Ако је омогућен, складиште колачића на диску шифрује се криптографским кључевима на нивоу оперативног система.
 
-### Provera Electron Fuses
+### <span class="translation-source-anchor" id="checking-electron-fuses"></span>Провера Electron осигурача
 
-Ove **zastavice** možete **proveriti** u aplikaciji pomoću:
+Ове **заставице можете проверити** у апликацији помоћу:
 
 ```bash
 npx @electron/fuses read --app /Applications/Slack.app
@@ -41,52 +41,52 @@ Fuse Version: v1
   LoadBrowserProcessSpecificV8Snapshot is Disabled
 ```
 
-### Modifikovanje Electron Fuses
+### <span class="translation-source-anchor" id="modifying-electron-fuses"></span>Измена Electron осигурача
 
-Kao što se [**navodi u dokumentaciji**](https://www.electronjs.org/docs/latest/tutorial/fuses#runasnode), konfiguracija za **Electron Fuses** nalazi se u **Electron binarnoj datoteci**, koja negde sadrži string **`dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX`**.<sup>[[1]](#references)</sup>
+Као што [**документација наводи**](https://www.electronjs.org/docs/latest/tutorial/fuses#runasnode), конфигурација **Electron осигурача** налази се унутар **Electron бинарне датотеке** , која негде садржи ниску **`dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX`**.<sup>[[1]](#references)</sup>
 
-U macOS aplikacijama, to se obično nalazi u `application.app/Contents/Frameworks/Electron Framework.framework/Electron Framework`
+У macOS апликацијама ово се обично налази у `application.app/Contents/Frameworks/Electron Framework.framework/Electron Framework`
 
 ```bash
 grep -R "dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX" Slack.app/
 Binary file Slack.app//Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework matches
 ```
 
-Ovu datoteku možete učitati na [https://hexed.it/](https://hexed.it/) i potražiti prethodni string. Posle njega u ASCII formatu možete videti broj „0“ ili „1“, koji označava da li je svaki fuse onemogućen ili omogućen. Samo izmenite hex kod (`0x30` je `0`, a `0x31` je `1`) da biste **izmenili vrednosti fuse-ova**.
+Ову датотеку можете учитати у [https://hexed.it/](https://hexed.it/) и потражити претходни низ. После овог низа у ASCII-ју можете видети број „0“ или „1“ који показује да ли је сваки осигурач онемогућен или омогућен. Само измените хексадецимални код (`0x30` је `0`, а `0x31` је `1`) да бисте **изменили вредности осигурача**.
 
 <figure><img src="../../../images/image (34).png" alt=""><figcaption></figcaption></figure>
 
-Imajte na umu da aplikacija neće raditi ako pokušate da **zamenite** **binarni fajl `Electron Framework`** u aplikaciji ovom izmenjenom verzijom.
+Имајте на уму да апликација неће радити ако покушате да **препишете** **бинарну датотеку `Electron Framework`** унутар апликације тако измењеним бајтовима.
 
-## RCE dodavanjem koda u Electron aplikacije
+## <span class="translation-source-anchor" id="rce-adding-code-to-electron-applications"></span>RCE додавањем кода у Electron апликације
 
-Electron App može da koristi **spoljne JS/HTML datoteke**, pa napadač može da ubaci kod u te datoteke, čiji se potpis neće proveravati, i da izvrši proizvoljan kod u kontekstu aplikacije.
+Могуће је да Electron апликација користи **спољне JS/HTML датотеке** , па би нападач могао да убаци код у те датотеке, чији се потпис неће проверавати, и да изврши произвољан код у контексту апликације.
 
 > [!CAUTION]
-> Međutim, trenutno postoje 2 ograničenja:
+> Међутим, тренутно постоје 2 ограничења:
 >
-> - Za izmenu App-a potrebna je dozvola **`kTCCServiceSystemPolicyAppBundles`**, pa ovo podrazumevano više nije moguće.
-> - Kompajlirana datoteka **`asap`** obično ima uključene fuse-ove **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`**
+> - Дозвола **`kTCCServiceSystemPolicyAppBundles`** је **неопходна** за измену апликације, па то подразумевано више није могуће.
+> - Компилирана датотека **`asap`** обично има омогућене осигураче **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
 >
-> Zbog toga je ovaj put za napad komplikovaniji (ili nemoguć).
+> Због тога је овај пут напада сложенији (или немогућ).
 
-Imajte na umu da je moguće zaobići zahtev za **`kTCCServiceSystemPolicyAppBundles`** tako što ćete kopirati aplikaciju u drugi direktorijum (kao što je **`/tmp`**), preimenovati fasciklu **`app.app/Contents`** u **`app.app/NotCon`**, **izmeniti** **asar** datoteku tako da sadrži vaš **zlonamerni** kod, vratiti ime fascikle na **`app.app/Contents`** i pokrenuti je.<sup>[[5]](#references)</sup>
+Имајте на уму да је захтев за **`kTCCServiceSystemPolicyAppBundles`** могуће заобићи копирањем апликације у други директоријум (на пример, **`/tmp`**), преименовањем фасцикле **`app.app/Contents`** у **`app.app/NotCon`**, **изменом** датотеке **asar** додавањем **злонамерног** кода, преименовањем назад у **`app.app/Contents`** и њеним покретањем.<sup>[[5]](#references)</sup>
 
-Kod iz asar datoteke možete raspakovati pomoću:
+Код из датотеке asar можете распаковати овако:
 
 ```bash
 npx asar extract app.asar app-decomp
 ```
 
-I ponovo ga upakujte nakon što ga izmenite pomoću:
+А затим га поново спаковати након измена овако:
 
 ```bash
 npx asar pack app-decomp app-new.asar
 ```
 
-## RCE with ELECTRON_RUN_AS_NODE
+## <span class="translation-source-anchor" id="rce-with-electron_run_as_node"></span>RCE помоћу ELECTRON_RUN_AS_NODE
 
-Prema [**dokumentaciji**](https://www.electronjs.org/docs/latest/api/environment-variables#electron_run_as_node), ako je ova env varijabla postavljena, proces će se pokrenuti kao običan Node.js proces.<sup>[[6]](#references)</sup>
+Према [**документацији**](https://www.electronjs.org/docs/latest/api/environment-variables#electron_run_as_node), ако је ова променљива окружења постављена, процес ће се покренути као уобичајени Node.js процес.<sup>[[6]](#references)</sup>
 
 ```bash
 # Run this
@@ -96,11 +96,11 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 ```
 
 > [!CAUTION]
-> Ako je fuse **`RunAsNode`** onemogućen, env var **`ELECTRON_RUN_AS_NODE`** će biti ignorisan i ovo neće raditi.
+> Ако је осигурач **`RunAsNode`** онемогућен, променљива окружења **`ELECTRON_RUN_AS_NODE`** биће занемарена и ово неће радити.
 
-### Injection iz App Plist-a
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Убацивање из App Plist-а
 
-Kao što je [**predloženo ovde**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), mogli biste da zloupotrebite ovu env var u plist-u da biste održali persistence:<sup>[[2]](#references)</sup>
+Као што је [**овде предложено**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), ову променљиву окружења можете злоупотребити у plist датотеци ради одржавања постојаности:<sup>[[2]](#references)</sup>
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -126,9 +126,9 @@ Kao što je [**predloženo ovde**](https://www.trustedsec.com/blog/macos-injecti
 </plist>
 ```
 
-## RCE pomoću `NODE_OPTIONS`
+## <span class="translation-source-anchor" id="rce-with-node_options"></span>RCE помоћу `NODE_OPTIONS`
 
-Payload možete sačuvati u drugoj datoteci i izvršiti ga:
+Садржај можете сачувати у другој датотеци и извршити га:
 
 ```bash
 # Content of /tmp/payload.js
@@ -139,13 +139,13 @@ NODE_OPTIONS="--require /tmp/payload.js" ELECTRON_RUN_AS_NODE=1 /Applications/Di
 ```
 
 > [!CAUTION]
-> Ako je fuse **`EnableNodeOptionsEnvironmentVariable`** **onemogućen**, aplikacija će **ignorисati** env var **NODE_OPTIONS** pri pokretanju, osim ako je postavljena env varijabla **`ELECTRON_RUN_AS_NODE`**, koja će takođe biti **ignorisana** ako je fuse **`RunAsNode`** onemogućen.
+> Ако је осигурач **`EnableNodeOptionsEnvironmentVariable`** **онемогућен**, апликација ће при покретању **занемарити** променљиву окружења **NODE_OPTIONS** , осим ако није постављена променљива окружења **`ELECTRON_RUN_AS_NODE`** , која ће такође бити **занемарена** ако је осигурач **`RunAsNode`** онемогућен.
 >
-> Ako ne postavite **`ELECTRON_RUN_AS_NODE`**, naići ćete na **grešku**: `Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.`
+> Ако не поставите **`ELECTRON_RUN_AS_NODE`** , видећете **грешку**: `Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.`
 
-### Injekcija iz App Plist-a
+### <span class="translation-source-anchor" id="injection-from-the-app-plist-1"></span>Инјекција из plist-а апликације
 
-Ovu env varijablu možete zloupotrebiti u plist-u da biste održali persistence dodavanjem ovih ključeva:
+Можете злоупотребити ову променљиву окружења у plist-у да бисте одржали постојаност додавањем ових кључева:
 
 ```xml
 <dict>
@@ -163,10 +163,10 @@ Ovu env varijablu možete zloupotrebiti u plist-u da biste održali persistence 
 </dict>
 ```
 
-## RCE putem inspekcije
+## <span class="translation-source-anchor" id="rce-with-inspecting"></span>RCE помоћу инспекције
 
-Prema [**ovome**](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f), ako pokrenete Electron aplikaciju sa zastavicama kao što su **`--inspect`**, **`--inspect-brk`** i **`--remote-debugging-port`**, otvoriće se **debug port** na koji možete da se povežete (na primer, iz Chrome-a na `chrome://inspect`), pa ćete moći da **ubacite kod u nju** ili čak da pokrenete nove procese.<sup>[[7]](#references)</sup>\
-Na primer:
+Према [**овом**](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f), ако покренете Electron апликацију са заставицама као што је **`--inspect`**, **`--inspect-brk`** и **`--remote-debugging-port`**, **порт за отклањање грешака биће отворен** па можете да се повежете на њега (на пример, из Chrome-а на адреси `chrome://inspect`) и моћи ћете да **убаците код у њега** или чак покренете нове процесе.<sup>[[7]](#references)</sup>\
+На пример:
 
 ```bash
 /Applications/Signal.app/Contents/MacOS/Signal --inspect=9229
@@ -174,12 +174,12 @@ Na primer:
 require('child_process').execSync('/System/Applications/Calculator.app/Contents/MacOS/Calculator')
 ```
 
-U [**ovom blogpostu**](https://hackerone.com/reports/1274695), ovo debugovanje se zloupotrebljava kako bi se headless Chrome naveo da **preuzima proizvoljne datoteke na proizvoljne lokacije**.<sup>[[8]](#references)</sup>
+У [**овом блогу**](https://hackerone.com/reports/1274695), ова могућност отклањања грешака злоупотребљена је да би се headless Chrome натерао да **преузима произвољне датотеке на произвољне локације**.<sup>[[8]](#references)</sup>
 
 > [!TIP]
-> Ako aplikacija ima sopstveni način da proveri da li su postavljene promenljive okruženja ili parametri kao što je `--inspect`, možete pokušati da ga **zaobiđete** tokom izvršavanja pomoću argumenta `--inspect-brk`, koji će **zaustaviti izvršavanje** na početku aplikacije i omogućiti izvršavanje zaobilaženja (na primer, prepisivanjem argumenata ili promenljivih okruženja trenutnog procesa).
+> Ако апликација има сопствени начин да провери да ли су постављене променљиве окружења или параметри као што је `--inspect`, можете покушати да је **заобиђете** током извршавања помоћу аргумента `--inspect-brk`, који ће **зауставити извршавање** на почетку покретања апликације и омогућити заобилажење (на пример, преписивањем аргумената или променљивих окружења тренутног процеса).
 
-Sledeći exploit je pokazao da je praćenjem i pokretanjem aplikacije s parametrom `--inspect-brk` bilo moguće zaobići prilagođenu zaštitu koju je imala (uklanjanjem parametra `--inspect-brk` iz argumenata procesa), a zatim ubaciti JS payload za dump kolačića i akreditiva iz aplikacije:
+Следеће је био експлоит који је праћењем апликације и њеним покретањем са параметром `--inspect-brk` омогућавао заобилажење прилагођене заштите коју је имала (преписивањем параметара процеса како би се уклонио `--inspect-brk`), а затим убацивање JS корисног терета за извлачење колачића и акредитива из апликације:
 
 ```python
 import asyncio
@@ -385,13 +385,13 @@ if __name__ == "__main__":
 ```
 
 > [!CAUTION]
-> Ako je fuse **`EnableNodeCliInspectArguments`** isključen, aplikacija će **ignorisati node parametre** (kao što je `--inspect`) prilikom pokretanja, osim ako nije postavljena env promenljiva **`ELECTRON_RUN_AS_NODE`**, koja će takođe biti **ignorisanа** ako je fuse **`RunAsNode`** isključen.
+> Ако је осигурач **`EnableNodeCliInspectArguments`** онемогућен, апликација ће **игнорисати Node параметре** (као што је `--inspect`) приликом покретања, осим ако није постављена променљива окружења **`ELECTRON_RUN_AS_NODE`** , која ће такође бити **игнорисана** ако је осигурач **`RunAsNode`** онемогућен.
 >
-> Međutim, i dalje možete koristiti **Electron parametar `--remote-debugging-port=9229`**, ali prethodni payload neće raditi za izvršavanje drugih procesa.
+> Међутим, и даље можете да користите **Electron параметар `--remote-debugging-port=9229`** , али претходни корисни терет неће радити за покретање других процеса.
 
-Korišćenjem parametra **`--remote-debugging-port=9222`** moguće je ukrasti neke informacije iz Electron aplikacije, kao što je **history** (pomoću GET komandi) ili **cookies** pregledača (pošto su **decrypted** unutar pregledača i postoji **json endpoint** koji ih vraća).
+Помоћу параметра **`--remote-debugging-port=9222`** могуће је украсти неке податке из Electron апликације, као што су **историја** (GET командама) или **колачићи** прегледача (пошто су **дешифровани** унутар прегледача и постоји **JSON крајња тачка** која их испоручује).
 
-Kako to da uradite možete naučiti [**ovde**](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e) i [**ovde**](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f), a možete koristiti i automatski alat [WhiteChocolateMacademiaNut](https://github.com/slyd0g/WhiteChocolateMacademiaNut) ili jednostavnu skriptu poput ove:<sup>[[9]](#references)[[10]](#references)</sup>
+Како то да урадите можете сазнати [**овде**](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e) и [**овде**](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f), а можете користити и аутоматизовани алат [WhiteChocolateMacademiaNut](https://github.com/slyd0g/WhiteChocolateMacademiaNut) или једноставну скрипту као што је:<sup>[[9]](#references)[[10]](#references)</sup>
 
 ```python
 import websocket
@@ -403,9 +403,9 @@ print(ws.recv()
 
 
 
-### Injection iz App Plist-a
+### <span class="translation-source-anchor" id="injection-from-the-app-plist-2"></span>Инјекција из plist-а апликације
 
-Možete zloupotrebiti ovu env promenljivu u plist-u da biste održali persistence dodavanjem ovih ključeva:
+Можете злоупотребити ову променљиву окружења у plist-у да бисте одржали постојаност додавањем ових кључева:
 
 ```xml
 <dict>
@@ -421,42 +421,42 @@ Možete zloupotrebiti ovu env promenljivu u plist-u da biste održali persistenc
 </dict>
 ```
 
-## TCC Bypass zloupotrebom starijih verzija
+## <span class="translation-source-anchor" id="tcc-bypass-abusing-older-versions"></span>Заобилажење TCC-а злоупотребом старијих верзија
 
 > [!TIP]
-> TCC daemon u macOS-u ne proverava pokrenutu verziju aplikacije. Dakle, ako **ne možete da inject-ujete kod u Electron aplikaciju** pomoću neke od prethodnih tehnika, mogli biste da preuzmete stariju verziju APP-a i inject-ujete kod u nju, jer će i dalje imati TCC privilegije (osim ako je Trust Cache ne blokira).
+> TCC демон macOS-а не проверава верзију покренуте апликације. Дакле, ако **не можете да убаците код у Electron апликацију** ниједном од претходних техника, можете да преузмете претходну верзију апликације и у њу убаците код, јер ће и даље добити TCC привилегије (осим ако то не спречи кеш поверења).
 
-## Pokretanje koda koji nije JS
+## <span class="translation-source-anchor" id="run-non-js-code"></span>Покретање кода који није JS
 
-Prethodne tehnike omogućiće vam da pokrenete **JS kod unutar procesa Electron aplikacije**. Međutim, imajte na umu da **child procesi rade pod istim sandbox profilom** kao roditeljska aplikacija i **nasleđuju njene TCC dozvole**.\
-Zato, ako želite da zloupotrebite entitlements za pristup kameri ili mikrofonu, na primer, možete jednostavno da **pokrenete drugi binary iz procesa**.
+Prethodne tehnike omogućiće vam da pokrenete **JS kod unutar procesa Electron aplikacije**. Međutim, imajte na umu da **podređeni procesi rade u istom profilu sandboxa** kao i nadređena aplikacija i **nasleđuju njene TCC dozvole**.\
+Dakle, ako, na primer, želite da zloupotrebite ovlašćenja za pristup kameri ili mikrofonu, možete jednostavno **pokrenuti drugi binarni fajl iz tog procesa**.
 
-## Značajne Electron ranjivosti za macOS (2023-2024)
+## <span class="translation-source-anchor" id="notable-electron-macos-vulnerabilities-2023-2024"></span>Značajne ranjivosti Electron-a za macOS (2023–2024)
 
-### CVE-2023-44402 – zaobilaženje ASAR integriteta
+### <span class="translation-source-anchor" id="cve-2023-44402--asar-integrity-bypass"></span>CVE-2023-44402 – zaobilaženje provere integriteta ASAR arhive
 
-Electron ≤22.3.23 i različita predizdanja verzija 23-27 omogućavali su napadaču sa dozvolom za pisanje u fasciklu `.app/Contents/Resources` da zaobiđe fuse-ove `embeddedAsarIntegrityValidation` **i** `onlyLoadAppFromAsar`. Greška je bila *zabuna oko tipa fajla* u proveri integriteta, zbog koje je mogla da se učita napravljena **fascikla nazvana `app.asar`** umesto proverenog arhiva, pa se sav JavaScript smešten u toj fascikli izvršavao pri pokretanju aplikacije. Zbog toga su na macOS-u i dalje bile ranjive čak i aplikacije čiji su vendori primenili preporuke za hardening i omogućili oba fuse-a.<sup>[[3]](#references)</sup>
+Electron ≤22.3.23 i razna predizdanja verzija 23–27 omogućavali su napadaču sa pristupom za pisanje u fasciklu `.app/Contents/Resources` da zaobiđe fuse opcije `embeddedAsarIntegrityValidation` **i** `onlyLoadAppFromAsar`. Greška je bila *zabuna u vezi s tipom fajla* u proveri integriteta, zbog koje je mogla da se učita posebno napravljena **fascikla pod nazivom `app.asar`** umesto proverene arhive, pa se svaki JavaScript smešten u toj fascikli izvršavao pri pokretanju aplikacije. Zato su na macOS-u i dalje bile ranjive čak i aplikacije proizvođača koji su pratili smernice za ojačavanje bezbednosti i uključili obe fuse opcije.<sup>[[3]](#references)</sup>
 
-Ispravljene Electron verzije: **22.3.24**, **24.8.3**, **25.8.1**, **26.2.1** i **27.0.0-alpha.7**. Napadači koji pronađu aplikaciju sa starijom verzijom mogu da zamene `Contents/Resources/app.asar` sopstvenom fasciklom kako bi izvršili kod sa TCC entitlements aplikacije.<sup>[[3]](#references)</sup> 
+Ispravljene verzije Electron-a: **22.3.24**, **24.8.3**, **25.8.1**, **26.2.1** i **27.0.0-alpha.7**. Napadači koji pronađu aplikaciju sa starijom verzijom mogu da zamene `Contents/Resources/app.asar` sopstvenom fasciklom i tako izvrše kod sa TCC ovlašćenjima te aplikacije.<sup>[[3]](#references)</sup> 
 
-### CVE klaster „RunAsNode“ / „enableNodeCliInspectArguments“ iz 2024.
+### <span class="translation-source-anchor" id="2024-runasnode--enablenodecliinspectarguments-cve-cluster"></span>Klaster CVE-ova iz 2024. za „RunAsNode“ / „enableNodeCliInspectArguments“
 
-U januaru 2024, niz CVE-ova (CVE-2024-23738 do CVE-2024-23743) ukazao je na to da se mnoge Electron aplikacije isporučuju sa i dalje uključenim fuse-ovima **RunAsNode** i **EnableNodeCliInspectArguments**. Lokalni napadač zato može ponovo da pokrene program pomoću promenljive okruženja `ELECTRON_RUN_AS_NODE=1` ili zastavica kao što je `--inspect-brk` i pretvori ga u *generički* Node.js proces, koji nasleđuje sve sandbox i TCC dozvole aplikacije.<sup>[[4]](#references)</sup>
+Serija CVE-ova iz januara 2024. (CVE-2024-23738 do CVE-2024-23743) ukazala je na to da se mnoge Electron aplikacije isporučuju sa i dalje uključenim fuse opcijama **RunAsNode** i **EnableNodeCliInspectArguments** . Lokalni napadač zato može ponovo da pokrene program pomoću promenljive okruženja `ELECTRON_RUN_AS_NODE=1` ili zastavica kao što je `--inspect-brk`, čime ga pretvara u *generički* Node.js proces i nasleđuje sva sandbox i TCC ovlašćenja aplikacije.<sup>[[4]](#references)</sup>
 
-Iako je Electron tim osporio ocenu „kritično“ i naveo da je napadaču već potreban lokalni code execution, problem je i dalje koristan tokom post-exploitation aktivnosti jer svaku ranjivu Electron aplikaciju pretvara u *living-off-the-land* binary koji, na primer, može da čita Contacts, Photos ili druge osetljive resurse kojima je desktop aplikacija prethodno dobila pristup.<sup>[[4]](#references)</sup>
+Iako je Electron tim osporio ocenu „kritično“ i napomenuo da je napadaču već potrebno lokalno izvršavanje koda, ovaj problem je i dalje značajan nakon eksploatacije jer svaki ranjivi Electron paket pretvara u binarni fajl koji *koristi postojeće resurse sistema* i, na primer, može da čita kontakte, fotografije ili druge osetljive resurse kojima je desktop aplikaciji prethodno odobren pristup.<sup>[[4]](#references)</sup>
 
-Preporuke za odbranu od Electron održavalaca:<sup>[[4]](#references)</sup>
+Smernice za zaštitu od održavalaca Electron-a:<sup>[[4]](#references)</sup>
 
-* Onemogućite fuse-ove `RunAsNode` i `EnableNodeCliInspectArguments` u produkcionim build-ovima.
-* Koristite noviji API **UtilityProcess** ako je vašoj aplikaciji zaista potreban pomoćni Node.js proces, umesto da ponovo omogućite te fuse-ove. 
+* Onemogućite fuse opcije `RunAsNode` i `EnableNodeCliInspectArguments` u produkcionim verzijama.
+* Ako je vašoj aplikaciji opravdano potreban pomoćni Node.js proces, koristite noviji API **UtilityProcess** umesto ponovnog uključivanja tih fuse opcija. 
 
-## Automatski Injection
+## <span class="translation-source-anchor" id="automatic-injection"></span>Automatsko ubacivanje
 
 - [**electroniz3r**](https://github.com/r3ggi/electroniz3r)
 
-Alat [**electroniz3r**](https://github.com/r3ggi/electroniz3r) može se lako koristiti za **pronalaženje instaliranih ranjivih Electron aplikacija** i inject-ovanje koda u njih. Ovaj alat pokušaće da koristi tehniku **`--inspect`**:<sup>[[5]](#references)</sup>
+Alat [**electroniz3r**](https://github.com/r3ggi/electroniz3r) može se lako koristiti za **pronalaženje ranjivih Electron aplikacija** na sistemu i ubacivanje koda u njih. Ovaj alat će pokušati da iskoristi tehniku **`--inspect`** :<sup>[[5]](#references)</sup>
 
-Morate sami da ga kompajlirate, a možete ga koristiti ovako:
+Potrebno je da ga sami kompajlirate, a možete ga koristiti ovako:
 
 ```bash
 # Find electron apps
@@ -496,19 +496,19 @@ Shell binding requested. Check `nc 127.0.0.1 12345`
 
 - [https://github.com/boku7/Loki](https://github.com/boku7/Loki)
 
-Loki je osmišljen za backdoor-ovanje Electron aplikacija tako što zamenjuje njihove JavaScript fajlove Loki Command & Control JavaScript fajlovima.
+Loki je osmišljen za ubacivanje zadnjih vrata u Electron aplikacije, tako što JavaScript fajlove aplikacija zamenjuje Loki JavaScript fajlovima za komandovanje i kontrolu.
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Electron osigurači](https://www.electronjs.org/docs/latest/tutorial/fuses)
-- [2] [macOS injection preko framework-ova trećih strana - TrustedSec](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks)
-- [3] [Zaobilaženje ASAR integriteta pomoću zabune oko tipa fajla (GHSA-7m48-wc93-9g85)](https://github.com/electron/electron/security/advisories/GHSA-7m48-wc93-9g85)
-- [4] [Izjava u vezi sa CVE-ovima za „runAsNode“ - Electron](https://www.electronjs.org/blog/statement-run-as-node-cves)
-- [5] [DEF CON 31 - ELECTRONizacija macOS privatnosti - Novo oružje u arsenalu Red Team-a - Wojciech Reguła](https://m.youtube.com/watch?v=VWQY5R2A6X8)
-- [6] [Varijable okruženja | Electron](https://www.electronjs.org/docs/latest/api/environment-variables#electron_run_as_node)
-- [7] [Zašto Electron aplikacije ne mogu poverljivo da čuvaju vaše tajne: opcija --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
-- [8] [HackerOne prijava #1274695 - Zloupotreba Electron debagovanja za preuzimanje proizvoljnih fajlova](https://hackerone.com/reports/1274695)
-- [9] [Ruke u tegli s kolačićima: izvlačenje kolačića pomoću Chromium Remote Debugger porta - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
-- [10] [Otklanjanje grešaka pri neuspelom izvlačenju kolačića pomoću Chromium Remote Debugger-a - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [1] [Електронски осигурачи](https://www.electronjs.org/docs/latest/tutorial/fuses)
+- [2] [Убризгавање у macOS преко оквира трећих страна — TrustedSec](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks)
+- [3] [Заобилажење провере интегритета ASAR-а путем забуне око типа датотеке (GHSA-7m48-wc93-9g85)](https://github.com/electron/electron/security/advisories/GHSA-7m48-wc93-9g85)
+- [4] [Изјава о CVE-овима за „runAsNode“ — Electron](https://www.electronjs.org/blog/statement-run-as-node-cves)
+- [5] [DEF CON 31 — Електронизација приватности у macOS-у — ново оружје у вашем арсеналу за црвени тим — Wojciech Reguła](https://m.youtube.com/watch?v=VWQY5R2A6X8)
+- [6] [Променљиве окружења | Electron](https://www.electronjs.org/docs/latest/api/environment-variables#electron_run_as_node)
+- [7] [Зашто Electron апликације не могу поверљиво да чувају ваше тајне: опција --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
+- [8] [HackerOne пријава бр. 1274695 — Злоупотреба Electron отклањања грешака за преузимање произвољних датотека](https://hackerone.com/reports/1274695)
+- [9] [Руке у тегли са колачићима: извлачење колачића помоћу Chromium-овог порта за удаљено отклањање грешака — SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
+- [10] [Отклањање проблема са неуспешним извлачењем колачића помоћу Chromium-овог удаљеног програма за отклањање грешака — slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
 
 {{#include ../../../banners/hacktricks-training.md}}

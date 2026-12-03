@@ -2,23 +2,24 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Osnovne informacije
+## <span class="translation-source-anchor" id="basic-information"></span>Osnovne informacije
 
-**NVRAM** (Non-Volatile Random-Access Memory) čuva firmware i stanje ranog pokretanja sistema izvan uobičajenog macOS sistema datoteka. Njegov bezbednosni uticaj zavisi i od promenljive i od boot arhitekture:
+**NVRAM** (неиспарљива меморија са случајним приступом) чува фирмвер и стање раног покретања изван уобичајеног macOS система датотека. Њен безбедносни значај зависи и од променљиве и од архитектуре покретања:
 
-| Promenljiva | Namena / bezbednosni značaj |
+| Променљива | Намена / значај за безбедност |
 |---|---|
-| `boot-args` | Argumenti prosleđeni kernelu. Argumenti za debug ili oni koji smanjuju bezbednost filtriraju se osim ako ih boot policy dozvoljava. |
-| `csr-active-config` | SIP bitmask na Intel Mac računarima. Na Apple silicon računarima ekvivalentna policy se čuva u `LocalPolicy` po volumenu i ne veruje se direktno ovoj promenljivoj. |
-| `efi-boot-device` / `efi-boot-device-data` | Intel EFI boot odredište. |
-| `boot-volume` | Stanje izbora boot volumena na Apple silicon računarima. |
-| `SystemAudioVolume`, `prev-lang:kbd` | Primeri uobičajenih trajnih podešavanja. |
+| `boot-args` | Аргументи прослеђени језгру. Аргументи за отклањање грешака или они који смањују безбедност филтрирају се осим ако их политика покретања дозвољава. |
+| `csr-active-config` | Битмаска SIP-а на Intel Mac рачунарима. На Apple silicon рачунарима, еквивалентна политика се чува у `LocalPolicy` за сваки волумен и не верује се директно вредности ове променљиве. |
+| `efi-boot-device` / `efi-boot-device-data` | Циљ EFI покретања на Intel рачунарима. |
+| `boot-volume` | Стање избора волумена за покретање на Apple silicon рачунарима. |
+| `SystemAudioVolume`, `prev-lang:kbd` | Примери уобичајених трајних подешавања. |
 
-Važna je razlika između **podataka uskladištenih u NVRAM-u** i **security policy koju prihvata boot lanac**. Na Apple silicon računarima, Secure Enclave potpisuje `LocalPolicy` za svaku grupu boot volumena; nonce koji čuva Secure Storage Component obezbeđuje zaštitu od replay napada. Zbog toga promena NVRAM svojstva sa sličnim nazivom sama po sebi ne menja prihvaćenu boot policy.<sup>[[1]](#references)[[4]](#references)</sup>
+Важна је разлика између **података ускладиштених у NVRAM-у** и **безбедносне политике коју прихвата ланац покретања**. На Apple silicon рачунарима, Secure Enclave потписује `LocalPolicy` за сваку групу волумена за покретање; nonce који се чува у Secure Storage Component-у спречава поновно репродуковање. Због тога, промена својства NVRAM-а са сличним именом сама по себи не преписује прихваћену политику покретања.<sup>[[1]](#references)[[4]](#references)</sup>
 
-## Pristup NVRAM-u iz korisničkog prostora
+## <span class="translation-source-anchor" id="nvram-access-from-user-space"></span>Приступ NVRAM-у из корисничког простора
 
-### Čitanje i prikupljanje početnog stanja
+### <span class="translation-source-anchor" id="reading-and-baseline-collection"></span>Читање и прикупљање основних података
+
 ```bash
 # List variables (values are separated from names by a tab)
 nvram -p
@@ -36,11 +37,13 @@ ioreg -lw0 -p IODeviceTree -n options
 # Effective SIP status
 csrutil status
 ```
-Ne klasifikujte svaki nepoznati ključ kao zlonameran. Hardver, recoveryOS, ažuriranja, Find My i neuspešna pokretanja sistema stvaraju promenljive zavisne od modela i verzije. Uporedite snimak sa ranijom osnovom sa **istog Mac računara** i tretirajte neočekivane binarne blokove, promenjen izbor pokretanja ili argumente koji smanjuju bezbednost kao tragove, a ne kao dokaz kompromitovanja.
 
-### Pisanje NVRAM-a
+Не означавајте сваки непознати кључ као злонамеран. Хардвер, recoveryOS, ажурирања, Find My и неуспела покретања стварају променљиве које зависе од модела и верзије. Упоредите снимак са претходним основним стањем са **истог Mac рачунара**, а неочекиване бинарне блокове, промењени избор покретања или аргументе који смањују безбедност третирајте као трагове, а не као доказ компромитовања.
 
-Root može da kreira ili menja mnoge uobičajene promenljive, ali zaštićene promenljive dodatno zavise od namespace-a promenljive, SIP-a, kernel pravila za pojedinačne promenljive i ograničenih Apple entitlements. Zato uspešno izvršavanje `sudo` za bezopasan prilagođeni ključ **ne** dokazuje da proces može da menja `boot-args`, SIP ili promenljive iz sistemskog regiona.
+### <span class="translation-source-anchor" id="writing-nvram"></span>Уписивање у NVRAM
+
+Root може да креира или измени многе уобичајене променљиве, али заштићене променљиве додатно зависе од простора имена променљиве, SIP-а, правила језгра за појединачне променљиве и ограничених Apple овлашћења. Стога, ако `sudo` успе за безопасан прилагођени кључ, то **не** доказује да процес може да измени `boot-args`, SIP или променљиве системских области.
+
 ```bash
 # Harmless test variable (perform only on a disposable test host)
 sudo nvram HTTest='persistence-value'
@@ -50,33 +53,37 @@ sudo nvram -d HTTest
 # Delete one variable
 sudo nvram -d variable-name
 ```
+
 > [!CAUTION]
-> Izbegavajte `nvram -c` tokom testiranja: zahteva brisanje svih promenljivih koje se mogu obrisati i može promeniti ponašanje pri pokretanju sistema ili oporavku. Neke promenljive su dostupne samo kernelu, zaštićene entitlement-om, skrivene prilikom čitanja ili se mogu obrisati samo tokom NVRAM resetovanja.
+> Током тестирања избегавајте `nvram -c`: ова команда захтева брисање свих променљивих које могу да се избришу и може да промени понашање покретања/опоравка. Неке променљиве може да мења само језгро, заштићене су овлашћењима, скривене су при читању или се могу избрисати само при ресетовању NVRAM-а.
 
-## NVRAM Entitlements i `CS_NVRAM_UNRESTRICTED`
+## <span class="translation-source-anchor" id="nvram-entitlements-and-cs_nvram_unrestricted"></span>NVRAM овлашћења и `CS_NVRAM_UNRESTRICTED`
 
-Prilikom exec-a, XNU mapira `com.apple.rootless.restricted-nvram-variables.heritable` na oznaku procesa **`CS_NVRAM_UNRESTRICTED`** (`0x00008000`). Ovo nije ekvivalent uobičajenoj proveri efektivnog UID-a 0. Postoje i uži privatni entitlements za određene promenljive ili operacije.
+У тренутку извршавања, XNU мапира `com.apple.rootless.restricted-nvram-variables.heritable` у процесну заставицу **`CS_NVRAM_UNRESTRICTED`** (`0x00008000`). Ово није исто што и уобичајена провера ефективног UID-а 0. Постоје и ужа приватна овлашћења за одређене променљиве или операције.
 
-Proverite entitlements umesto da se oslanjate na generičku liniju sa zastavicama koju ispisuje `codesign`:
+Прегледајте овлашћења уместо да се ослањате на ред са општим заставицама који исписује `codesign`:
+
 ```bash
 # Static entitlements embedded in a Mach-O signature
 codesign -d --entitlements :- /path/to/binary 2>&1
 
 # Quickly highlight NVRAM-related entitlements
 codesign -d --entitlements :- /path/to/binary 2>&1 |
-grep -Ei 'nvram|restricted-nvram'
+  grep -Ei 'nvram|restricted-nvram'
 
 # The nvram CLI itself normally asks the IOKit service to enforce the caller's
 # privilege; possession of /usr/sbin/nvram is not an entitlement bypass.
 codesign -d --entitlements :- /usr/sbin/nvram 2>&1
 ```
-Prilikom auditovanja **privileged helper** komponente, pratite **stvarni identitet klijenta i putanju zahteva**. **confused-deputy** bug u servisu sa odgovarajućim entitlement-om može biti korisniji od direktnog pozivanja `nvram`, ali XNU i dalje može ograničavati dostupnu promenljivu/operaciju.
 
-## Intel SIP State naspram Apple Silicon `LocalPolicy`
+При провери привилегованог помоћног програма, пратите **стварни идентитет клијента и путању захтева**. Грешка типа „збуњени заменик“ у сервису са овлашћењима може бити кориснија од директног позивања `nvram`, али XNU и даље може да ограничава доступну променљиву или операцију.
+
+## <span class="translation-source-anchor" id="intel-sip-state-vs-apple-silicon-localpolicy"></span>Стање Intel SIP-а и Apple Silicon `LocalPolicy`
 
 ### Intel: `csr-active-config`
 
-Na Intel-u, `csr-active-config` kodira `CSR_ALLOW_*` izuzetke. Uobičajeno relevantne pozicije bitova su:
+На Intel-у, `csr-active-config` кодира изузетке `CSR_ALLOW_*`. Битске позиције које су најчешће релевантне су:
+
 ```text
 0x001  untrusted kexts                 0x002  unrestricted filesystem
 0x004  task_for_pid                    0x008  kernel debugger
@@ -85,16 +92,20 @@ Na Intel-u, `csr-active-config` kodira `CSR_ALLOW_*` izuzetke. Uobičajeno relev
 0x100  any recovery OS                 0x200  unapproved kexts
 0x400  executable-policy override      0x800  unauthenticated root (SSV)
 ```
-Pročitajte aktivno podešavanje pomoću `csrutil status`; sirovi izlaz komande `nvram` može koristiti percent-enkodovane little-endian bajtove. Pogledajte [macOS SIP](../macos-security-protections/macos-sip.md) za informacije o zaštiti i implikacijama zaobilaženja.
+
+Ефективну поставку прочитајте помоћу команде `csrutil status`; необрађени излаз команде `nvram` може да садржи бајтове у little-endian формату, кодиране процентима. Погледајте [macOS SIP](../macos-security-protections/macos-sip.md) за информације о заштити и последицама њеног заобилажења.
+
 ```bash
 nvram csr-active-config 2>/dev/null
 csrutil status
 ```
-### Apple Silicon: provera prihvaćene politike pokretanja
 
-Na uređajima sa Apple silicon, `sip0` u `LocalPolicy` potpisanom od strane Secure Enclave-a sadrži bitove SIP politike koji su se ranije čuvali u NVRAM-u. Druga relevantna polja politike su `sip1` (dozvoljava neuspeh verifikacije root-hash vrednosti SSV-a), `sip2` (ne zaključava kernel memoriju pomoću CTRR-a) i `sip3` (onemogućava iBoot-ovu allowlistu za `boot-args`). Ova polja mogu da se menjaju samo iz uparenog One True recoveryOS-a (1TR); omogućavanje opcije `sip3` takođe zahteva prelazak na Permissive Security.<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="apple-silicon-inspect-the-accepted-boot-policy"></span>Apple Silicon: проверите прихваћену политику покретања
 
-Tokom enumeracije koristite samo operacije za prikaz:
+На Apple Silicon-у, `sip0` у потписаном Secure Enclave-ом `LocalPolicy` садржи битове SIP политике који су се раније чували у NVRAM-у. Остала релевантна поља политике су `sip1` (дозволи неуспех провере коренског хеша SSV-а), `sip2` (не закључавај меморију језгра помоћу CTRR-а) и `sip3` (онемогући iBoot-ову листу дозвољених вредности за `boot-args`). Ова поља се могу мењати само из упареног One True recoveryOS-а (1TR); за омогућавање `sip3` потребно је и спуштање на ниво Permissive Security.<sup>[[4]](#references)</sup>
+
+Током пописивања користите само операције за приказ:
+
 ```bash
 # Apple silicon: show the selected volume group's LocalPolicy
 sudo bputil -d
@@ -106,14 +117,16 @@ sudo bputil -e -j
 # Map policy output to APFS volume groups when multiple OSes are installed
 diskutil apfs listVolumeGroups
 ```
+
 > [!WARNING]
-> Nemojte koristiti opcije `bputil` koje menjaju policy tokom audita. Uobičajeni macOS kompromis ne bi trebalo da može nečujno da uključi navedena polja: putanja za downgrade namerno zahteva fizički pristup u upareni 1TR i autentifikaciju vlasnika.<sup>[[4]](#references)</sup>
+> Током провере не користите опције команде `bputil` које мењају политику. Уобичајено компромитовање macOS-а не би требало да омогући тихо укључивање горенаведених поља: поступак спуштања нивоа намерно захтева физички приступ упареном 1TR-у и потврду идентитета власника.<sup>[[4]](#references)</sup>
 
-## Security Implications
+## <span class="translation-source-anchor" id="security-implications"></span>Безбедносне последице
 
-### `boot-args` kao pojačivač nakon kompromitovanja
+### <span class="translation-source-anchor" id="boot-args-as-a-post-compromise-amplifier"></span>`boot-args` као појачивач након компромитовања
 
-Argumenti kao što su opcije za kernel debugging, `kcsuffix=development` ili `amfi_get_out_of_my_way=1` mogu oslabiti kasnije faze boot procesa, ali samo kada ih platforma prihvati. Na Apple silicon uređajima sa Full ili Reduced Security, iBoot filtrira argumente koji smanjuju bezbednost; unrestricted argumenti zahtevaju prethodno opisani downgrade `sip3` policy-ja. Na Intel uređajima, SIP-ovo ograničenje NVRAM-a na sličan način sprečava da se root shell tretira kao automatska kontrola nad `boot-args`.
+Аргументи као што су опције за отклањање грешака у језгру, `kcsuffix=development` или `amfi_get_out_of_my_way=1` могу да ослабе касније фазе покретања, али само ако их платформа прихвата. На Apple Silicon-у у режиму Full или Reduced Security, iBoot филтрира аргументе који смањују безбедност; аргументи без ограничења захтевају претходно описано спуштање нивоа политике `sip3`. На Intel-у, SIP-ово ограничење NVRAM-а такође спречава да се претпостави како приступ root љусци аутоматски омогућава контролу над `boot-args`.
+
 ```bash
 # Enumerate, do not assume that a value shown here was accepted by iBoot
 nvram boot-args 2>/dev/null
@@ -123,17 +136,19 @@ sysctl kern.bootargs
 
 # Search for common security-reducing/debug strings
 { nvram boot-args 2>/dev/null; sysctl -n kern.bootargs 2>/dev/null; } |
-grep -Ei 'amfi|cs_enforcement|debug|kcsuffix|keepsyms|ktrace|rc\.trampoline'
+  grep -Ei 'amfi|cs_enforcement|debug|kcsuffix|keepsyms|ktrace|rc\.trampoline'
 ```
-Pogledajte [AMFI](../macos-security-protections/macos-amfi-applemobilefileintegrity.md) i [kernel debugging](macos-kernel-extensions.md), umesto da pretpostavite da se istorijski argument ponaša identično u svakom macOS izdanju.
 
-### Izvršavanje `rc.trampoline` podržano pomoću NVRAM-a
+Погледајте [AMFI](../macos-security-protections/macos-amfi-applemobilefileintegrity.md) и [отклањање грешака у језгру](macos-kernel-extensions.md), уместо да претпоставите да се некадашњи аргумент исто понаша у сваком издању macOS-а.
 
-Nedavna istraživanja dokumentovala su konkretnog potrošača NVRAM podataka: Apple platform binary `/System/Library/CoreServices/rc.trampoline`. Kada launchd vidi boot argument `rc.trampoline=1`, ovaj boot task čita property `apple-trusted-trampoline` iz `IODeviceTree:/options`, upisuje ga u privremeni executable, pokreće ga suspendovanog, proverava njegovo code-signing stanje, unlinkuje ga, a zatim ga nastavlja. Boot task blokira launchd dok se child ne završi.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="nvram-backed-rctrampoline-execution"></span>Извршавање `rc.trampoline` уз податке из NVRAM-а
 
-Ovo je **post-downgrade persistence primitive, a ne SIP bypass**. Demonstrirani put zahtevao je da SIP bude onemogućen kako bi se boot task pokrenuo i kako bi `boot-args` mogao da bude postavljen. Istraživanje je takođe utvrdilo približno ograničenje veličine vrednosti od 390 KB. Njegova vrednost je u tome što executable bytes mogu postojati izvan uobičajenog filesystem-a i biti materijalizovani tokom boot-a nakon što je attacker već dobio zahtevani security downgrade.<sup>[[5]](#references)</sup>
+Недавна истраживања документују конкретан програм који користи податке из NVRAM-а: Apple-ов платформски бинарни фајл `/System/Library/CoreServices/rc.trampoline`. Када launchd уочи аргумент покретања `rc.trampoline=1`, овај задатак при покретању чита својство `apple-trusted-trampoline` из `IODeviceTree:/options`, уписује га у привремену извршну датотеку, покреће је суспендовану, проверава њено стање потписа кода, уклања јој везу, а затим је наставља. Задатак при покретању блокира launchd док се подређени процес не заврши.<sup>[[5]](#references)</sup>
 
-Tražite oba zahtevana artifact-a i launchd event:
+Ово је **механизам за постојаност након спуштања нивоа, а не заобилажење SIP-а**. За приказани поступак било је потребно онемогућити SIP како би се задатак при покретању извршио и како би могло да се постави `boot-args`. Истраживање је такође утврдило да је горња граница величине вредности приближно 390 KB. Његова вредност је у томе што извршни бајтови могу да се налазе изван уобичајеног система датотека и да се материјализују током покретања, након што нападач већ стекне потребно снижење нивоа безбедности.<sup>[[5]](#references)</sup>
+
+Потражите оба неопходна артефакта и догађај launchd-а:
+
 ```bash
 # Print names only so a large binary value is not dumped to the terminal
 nvram -p | cut -f1 | grep -E '^(apple-trusted-trampoline|boot-args)$'
@@ -141,14 +156,16 @@ nvram boot-args 2>/dev/null | grep -F 'rc.trampoline='
 
 # The research-observed execution produces an rc.trampoline boot-task event
 log show --last 30d --style compact \
---predicate 'eventMessage CONTAINS[c] "rc.trampoline"'
+  --predicate 'eventMessage CONTAINS[c] "rc.trampoline"'
 ```
-Arbitrary custom NVRAM variables are otherwise only **skladište**: ne izvršavaju ništa osim ako ih firmware, Apple boot komponenta ili zaseban persistence mehanizam ne koristi. Ova razlika sprečava preuveličavanje markera kao što je `nvram attacker-config=...` u firmware code execution.
 
-## Skripta za enumeraciju
+Произвољне прилагођене NVRAM променљиве су иначе само **складиште**: не извршавају ништа осим ако их не користе фирмвер, Apple-ова компонента за покретање или посебан механизам за постојаност. Ова разлика спречава претеривање када се маркер као што је `nvram attacker-config=...` представља као извршавање кода фирмвера.
+
+## <span class="translation-source-anchor" id="enumeration-script"></span>Скрипта за набрајање
 
 <details>
-<summary>Revizija NVRAM-a i boot-policy-ja za Apple silicon</summary>
+<summary>Провера NVRAM-а и смерница за покретање на Apple silicon уређајима</summary>
+
 ```bash
 #!/bin/bash
 set -u
@@ -169,26 +186,27 @@ nvram csr-active-config 2>/dev/null || echo 'csr-active-config: <not set/readabl
 
 echo '[*] High-signal NVRAM names:'
 nvram -p 2>/dev/null | cut -f1 |
-grep -E '^(apple-trusted-trampoline|boot-args|csr-active-config|efi-boot-device(-data)?|boot-volume)$' || true
+  grep -E '^(apple-trusted-trampoline|boot-args|csr-active-config|efi-boot-device(-data)?|boot-volume)$' || true
 
 echo '[*] rc.trampoline log evidence:'
 log show --last 30d --style compact \
---predicate 'eventMessage CONTAINS[c] "rc.trampoline"' 2>/dev/null | tail -20
+  --predicate 'eventMessage CONTAINS[c] "rc.trampoline"' 2>/dev/null | tail -20
 
 if [[ "$(uname -m)" == 'arm64' ]] && command -v bputil >/dev/null; then
-echo '[*] Apple silicon LocalPolicy (read-only display):'
-bputil -d -j 2>&1
+  echo '[*] Apple silicon LocalPolicy (read-only display):'
+  bputil -d -j 2>&1
 fi
 ```
+
 </details>
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Apple vodič za bezbednost platforme — Proces pokretanja](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
-- [2] [Apple bezbednosna ažuriranja — CVE-ovi povezani sa NVRAM-om](https://support.apple.com/en-us/HT201222)
-- [3] [Duo Labs — Apple T2 bezbednost](https://duo.com/labs/research/apple-t2-xpc)
-- [4] [Apple bezbednost platforme — Sadržaj LocalPolicy datoteke za Mac sa Apple silicon](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web)
-- [5] [Iza dobrih starih LaunchAgents — Održavanje postojanosti kroz NVRAM pomoću apple-trusted-trampoline](https://theevilbit.github.io/beyond/beyond_0035/)
+- [1] [Apple-ов водич за безбедност платформе — Процес покретања](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
+- [2] [Apple-ова безбедносна ажурирања — CVE-ови повезани са NVRAM-ом](https://support.apple.com/en-us/HT201222)
+- [3] [Duo Labs — Безбедност Apple T2 чипа](https://duo.com/labs/research/apple-t2-xpc)
+- [4] [Apple-ова безбедност платформе — Садржај датотеке LocalPolicy за Mac са Apple silicon чипом](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web)
+- [5] [Више од добрих старих LaunchAgents — Одржавање постојаности кроз NVRAM помоћу apple-trusted-trampoline](https://theevilbit.github.io/beyond/beyond_0035/)
 {{#include ../../../banners/hacktricks-training.md}}

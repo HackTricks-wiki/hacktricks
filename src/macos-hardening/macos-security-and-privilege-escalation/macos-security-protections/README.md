@@ -1,23 +1,23 @@
-# macOS Security Protections
+# <span class="translation-source-anchor" id="macos-security-protections"></span>Bezbednosne zaštite macOS-a
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 ## Gatekeeper
 
-Gatekeeper se obično koristi za označavanje kombinacije **Quarantine + Gatekeeper + XProtect**, 3 macOS security modula koji će pokušati da **spreče korisnike da izvrše potencijalno malicious software preuzet** sa interneta.
+Gatekeeper se obično koristi za označavanje kombinacije **karantina + Gatekeeper + XProtect**, tri bezbednosna modula macOS-a koji pokušavaju da **spreče korisnike da pokreću potencijalno zlonameran softver preuzet**.
 
-Više informacija na:
+Više informacija:
 
 
 {{#ref}}
 macos-gatekeeper.md
 {{#endref}}
 
-## Ograničenja procesa
+## <span class="translation-source-anchor" id="processes-limitants"></span>Ograničenja procesa
 
 ### MACF
 
-### SIP - System Integrity Protection
+### <span class="translation-source-anchor" id="sip---system-integrity-protection"></span>SIP - zaštita integriteta sistema
 
 
 {{#ref}}
@@ -26,97 +26,106 @@ macos-sip.md
 
 ### Sandbox
 
-MacOS Sandbox **ograničava aplikacije** koje se izvršavaju unutar sandbox-a na **dozvoljene radnje navedene u Sandbox profilu** sa kojim se aplikacija izvršava. Ovo pomaže da se osigura da će **aplikacija pristupati samo očekivanim resursima**.
+macOS sandbox **ograničava aplikacije** koje se u njemu izvršavaju na **dozvoljene radnje navedene u profilu sandboxa** sa kojim se aplikacija pokreće. Time se obezbeđuje da **aplikacija pristupa samo očekivanim resursima**.
 
 
 {{#ref}}
 macos-sandbox/
 {{#endref}}
 
-### TCC - **Transparency, Consent, and Control**
+### <span class="translation-source-anchor" id="tcc---transparency-consent-and-control"></span>TCC - **transparentnost, pristanak i kontrola**
 
-**TCC (Transparency, Consent, and Control)** je security framework. Dizajniran je da **upravlja dozvolama** aplikacija, konkretno regulišući njihov pristup osetljivim funkcijama. Ovo obuhvata elemente kao što su **usluge lokacije, kontakti, fotografije, mikrofon, kamera, accessibility i full disk access**. TCC osigurava da aplikacije mogu da pristupe ovim funkcijama tek nakon dobijanja izričite saglasnosti korisnika, čime se unapređuju privatnost i kontrola nad ličnim podacima.
+**TCC (transparentnost, pristanak i kontrola)** je bezbednosni okvir. Osmišljen je da **upravlja dozvolama** aplikacija, naročito tako što reguliše njihov pristup osetljivim funkcijama. To obuhvata elemente kao što su **usluge lokacije, kontakti, fotografije, mikrofon, kamera, pristupačnost i potpun pristup disku**. TCC obezbeđuje da aplikacije mogu da pristupe ovim funkcijama tek nakon izričitog pristanka korisnika, čime se jačaju privatnost i kontrola nad ličnim podacima.
 
 
 {{#ref}}
 macos-tcc/
 {{#endref}}
 
-### Launch/Environment Constraints & Trust Cache
+### <span class="translation-source-anchor" id="launchenvironment-constraints--trust-cache"></span>Ograničenja pokretanja/okruženja i keš pouzdanih komponenti
 
-Launch constraints u macOS-u predstavljaju security funkciju za **regulisanje pokretanja procesa** definisanjem **ko može da pokrene** proces, **kako** i **odakle**. Uvedene su u macOS Ventura i sistemske binarne fajlove kategorizuju u kategorije ograničenja unutar **trust cache-a**. Svaki izvršni binarni fajl ima definisana **pravila** za svoje **pokretanje**, uključujući **self**, **parent** i **responsible** constraints. Proširene na third-party aplikacije kao **Environment Constraints** u macOS Sonoma, ove funkcije pomažu u ublažavanju potencijalnih system exploitations tako što regulišu uslove pokretanja procesa.
+Ograničenja pokretanja u sistemu macOS su bezbednosna funkcija koja služi da **reguliše pokretanje procesa** određivanjem **ko može da pokrene** proces, **kako** i **odakle**. Uvedena u sistemu macOS Ventura, ona razvrstavaju sistemske binarne datoteke u kategorije ograničenja u okviru **keša pouzdanih komponenti**. Za svaku izvršnu binarnu datoteku utvrđena su **pravila** za njeno **pokretanje**, uključujući ograničenja za **samu datoteku**, **roditeljski proces** i **odgovorni proces** . Proširene na aplikacije trećih strana kao **ograničenja okruženja** u sistemu macOS Sonoma, ove funkcije pomažu u ublažavanju potencijalnih napada na sistem tako što određuju uslove za pokretanje procesa.
 
 
 {{#ref}}
 macos-launch-environment-constraints.md
 {{#endref}}
 
-## MRT - Malware Removal Tool
+## <span class="translation-source-anchor" id="mrt---malware-removal-tool"></span>MRT - alatka za uklanjanje zlonamernog softvera
 
-Malware Removal Tool (MRT) je još jedan deo macOS security infrastrukture. Kao što naziv sugeriše, glavna funkcija MRT-a je da **ukloni poznati malware sa zaraženih sistema**.
+Alatka za uklanjanje zlonamernog softvera (MRT) još je jedan deo bezbednosne infrastrukture sistema macOS. Kao što joj ime govori, glavna funkcija MRT-a je da **ukloni poznati zlonamerni softver iz zaraženih sistema**.
 
-Kada se malware detektuje na Mac-u (bilo pomoću XProtect-a ili na neki drugi način), MRT može da se koristi za automatsko **uklanjanje malware-a**. MRT neprimetno radi u pozadini i obično se pokreće svaki put kada se sistem ažurira ili kada se preuzme nova malware definicija (izgleda da se pravila koja MRT koristi za detekciju malware-a nalaze unutar binarnog fajla).
+Kada se zlonamerni softver otkrije na Mac računaru (bilo pomoću XProtect-a ili na neki drugi način), MRT može da se upotrebi za automatsko **uklanjanje zlonamernog softvera**. MRT neprimetno radi u pozadini i obično se pokreće prilikom ažuriranja sistema ili preuzimanja novih definicija zlonamernog softvera (izgleda da se pravila koja MRT koristi za otkrivanje zlonamernog softvera nalaze u binarnoj datoteci).
 
-Iako su i XProtect i MRT deo macOS security mera, oni obavljaju različite funkcije:
+Iako su i XProtect i MRT deo bezbednosnih mera sistema macOS, oni imaju različite funkcije:
 
-- **XProtect** je preventivni alat. On **proverava fajlove dok se preuzimaju** (putem određenih aplikacija), a ako detektuje bilo koji poznati tip malware-a, **sprečava otvaranje fajla**, čime sprečava da malware uopšte zarazi sistem.
-- **MRT**, s druge strane, predstavlja **reaktivni alat**. Radi nakon što se malware detektuje na sistemu, sa ciljem da ukloni problematični software i očisti sistem.
+- **XProtect** је превентивни алат. Он **проверава датотеке док се преузимају** (путем одређених апликација), а ако открије неки познати тип злонамерног софтвера, **спречава отварање датотеке** и тиме спречава да злонамерни софтвер уопште зарази ваш систем.
+- **MRT** је, с друге стране, **реактивни алат**. Он се покреће након што се злонамерни софтвер открије на систему, с циљем да уклони спорни софтвер и очисти систем.
 
-MRT aplikacija se nalazi na lokaciji **`/Library/Apple/System/Library/CoreServices/MRT.app`**
+Апликација MRT налази се у **`/Library/Apple/System/Library/CoreServices/MRT.app`**
 
-## Background Tasks Management
+## <span class="translation-source-anchor" id="background-tasks-management"></span>Управљање задацима у позадини
 
-**macOS** sada **upozorava** svaki put kada alat koristi dobro poznatu **tehniku za održavanje code execution-a** (kao što su Login Items, Daemons...), kako bi korisnik bolje znao **koji software održava persistence**.<sup>[[3]](#references)</sup>
+**macOS** сада **обавештава корисника** сваки пут када неки алат користи добро познату **технику за одржавање извршавања кода** (као што су ставке при пријављивању, демони...), тако да корисник боље зна **који софтвер се одржава активним**.<sup>[[3]](#references)</sup>
 
 <figure><img src="../../../images/image (1183).png" alt=""><figcaption></figcaption></figure>
 
-Ovo se izvršava pomoću **daemon-a** koji se nalazi na lokaciji `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd` i **agent-a** na lokaciji `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app`<sup>[[1]](#references)</sup>
+Ово покреће **демон** који се налази у `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd` и **агент** у `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app`<sup>[[1]](#references)</sup>
 
-Način na koji **`backgroundtaskmanagementd`** saznaje da je nešto instalirano u persistent folder-u jeste **preuzimanjem FSEvents-a** i kreiranjem određenih **handler-a** za njih.<sup>[[1]](#references)</sup>
+**`backgroundtaskmanagementd`** утврђује да је нешто инсталирано у фасцикли за трајно покретање тако што **преузима FSEvents** и за њих креира **руковаоце** .<sup>[[1]](#references)</sup>
 
-Pored toga, postoji plist fajl koji sadrži **dobro poznate aplikacije** koje često održavaju persistence, a koji Apple održava i koji se nalazi na lokaciji: `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/attributions.plist`<sup>[[3]](#references)</sup>
+Поред тога, постоји plist датотека са **добро познатим апликацијама** које се често одржавају активним, а коју одржава Apple. Налази се у: `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/attributions.plist`<sup>[[3]](#references)</sup>
+
 ```json
 [...]
 "us.zoom.ZoomDaemon" => {
-"AssociatedBundleIdentifiers" => [
-0 => "us.zoom.xos"
-]
-"Attribution" => "Zoom"
-"Program" => "/Library/PrivilegedHelperTools/us.zoom.ZoomDaemon"
-"ProgramArguments" => [
-0 => "/Library/PrivilegedHelperTools/us.zoom.ZoomDaemon"
-]
-"TeamIdentifier" => "BJ4HAAB9B3"
-}
+    "AssociatedBundleIdentifiers" => [
+      0 => "us.zoom.xos"
+    ]
+    "Attribution" => "Zoom"
+    "Program" => "/Library/PrivilegedHelperTools/us.zoom.ZoomDaemon"
+    "ProgramArguments" => [
+      0 => "/Library/PrivilegedHelperTools/us.zoom.ZoomDaemon"
+    ]
+    "TeamIdentifier" => "BJ4HAAB9B3"
+  }
 [...]
 ```
-### Enumeracija
 
-Moguće je **enumerirati sve** konfigurisane pozadinske stavke pomoću Apple cli alata:<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="enumeration"></span>Enumeracija
+
+Могуће је **излистати све** конфигурисане ставке у позадини помоћу Apple-овог алата командне линије:<sup>[[3]](#references)</sup>
+
 ```bash
 # The tool will always ask for the users password
 sfltool dumpbtm
 ```
-Štaviše, ove informacije je moguće izlistati i pomoću alata [**DumpBTM**](https://github.com/objective-see/DumpBTM).<sup>[[2]](#references)</sup>
+
+Поред тога, ове информације је могуће излистати и помоћу алата [**DumpBTM**](https://github.com/objective-see/DumpBTM).<sup>[[2]](#references)</sup>
+
 ```bash
 # You need to grant the Terminal Full Disk Access for this to work
 chmod +x dumpBTM
 xattr -rc dumpBTM # Remove quarantine attr
 ./dumpBTM
 ```
-Ove informacije se čuvaju u **`/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v4.btm`**, a Terminalu je potreban FDA.<sup>[[2]](#references)</sup>
 
-### Manipulisanje BTM-om
+Ове информације се чувају у **`/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v4.btm`** , а Терминалу је потребан FDA.<sup>[[2]](#references)</sup>
 
-Kada se pronađe nova persistence stavka, generiše se event tipa **`ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_ADD`**. Stoga će svaki način da se **spreči** slanje ovog **eventa** ili da se **agentu onemogući upozoravanje** korisnika pomoći napadaču da _**zaobiđe**_ BTM.<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="messing-with-btm"></span>Манипулисање BTM-ом
 
-- **Resetovanje baze podataka**: Pokretanje sledeće komande resetuje bazu podataka (koja bi trebalo da bude ponovo izgrađena od nule). Međutim, nakon toga se **ne pojavljuju nova upozorenja o persistence stavkama dok se sistem ponovo ne pokrene**.<sup>[[1]](#references)</sup>
-- Potreban je **root**.
+Када се открије нови механизам трајног покретања, генерише се догађај типа **`ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_ADD`**. Дакле, сваки начин да се **спречи** слање овог **догађаја** или да се **спречи да агент обавести** корисника помоћи ће нападачу да _**заобиђе**_ BTM.<sup>[[1]](#references)</sup>
+
+- **Ресетовање базе података**: Покретањем следеће команде ресетује се база података (која би требало да се поново изгради од почетка). Међутим, након тога, **неће се појављивати обавештења о новим механизмима трајног покретања док се систем поново не покрене**.<sup>[[1]](#references)</sup>
+  - Потребне су **root** привилегије.
+
 ```bash
 # Reset the database
 sfltool resettbtm
 ```
-- **Zaustavite agenta**: Moguće je poslati signal za zaustavljanje agentu, tako da **neće obaveštavati korisnika** kada se pronađu nove detekcije.<sup>[[1]](#references)</sup>
+
+- **Заустављање агента**: Агенту је могуће послати сигнал за заустављање како **не би обавештавао корисника** када се открију нове ставке.<sup>[[1]](#references)</sup>
+
 ```bash
 # Get PID
 pgrep BackgroundTaskManagementAgent
@@ -129,12 +138,13 @@ kill -SIGSTOP 1011
 ps -o state 1011
 T
 ```
-- **Greška**: Ako **proces koji je kreirao persistence odmah nakon toga izađe**, daemon pokušava da **dobije informacije** o njemu, **ne uspeva** i **ne može da pošalje događaj** koji ukazuje da novi item persistira.<sup>[[1]](#references)</sup>
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+- **Грешка**: Ако **процес који је креирао механизам трајног покретања одмах затим престане да ради**, демон покушава да **добије информације** о њему, али **не успева**, и **не може да пошаље догађај** који указује на то да је нова ставка подешена за трајно покретање.<sup>[[1]](#references)</sup>
 
-- [1] [OBTS v6.0: „Razjašnjavanje (i zaobilaženje) upravljanja macOS pozadinskim zadacima“ - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
-- [2] [Novi (Developer) alat: „DumpBTM“ - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
-- [3] [Upravljanje login item-ima i pozadinskim zadacima na Mac-u - Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [OBTS v6.0: „Разоткривање (и заобилажење) управљања задацима у позадини у macOS-у“ – Patrick Wardle и Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
+- [2] [Нови алат за програмере: „DumpBTM“ – Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
+- [3] [Управљање ставкама при пријављивању и задацима у позадини на Mac-у – Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
 
 {{#include ../../../banners/hacktricks-training.md}}

@@ -1,25 +1,26 @@
-# macOS Sandbox
+# <span class="translation-source-anchor" id="macos-sandbox"></span>macOS песак
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Osnovne informacije
+## <span class="translation-source-anchor" id="basic-information"></span>Osnovne informacije
 
-MacOS Sandbox (prvobitno nazvan Seatbelt) **ograničava aplikacije** koje se izvršavaju unutar sandboxa na **dozvoljene radnje navedene u Sandbox profilu** sa kojim se aplikacija izvršava. Ovo pomaže da se osigura da će **aplikacija pristupati samo očekivanim resursima**.
+macOS песак (првобитно назван Seatbelt) **ограничава апликације** које се извршавају унутар песка на **дозвољене радње наведене у профилу песка** са којим се апликација покреће. То помаже да се осигура да **апликација приступа само очекиваним ресурсима**.
 
-Svaka aplikacija sa **entitlement-om** **`com.apple.security.app-sandbox`** izvršavaće se unutar sandboxa. **Apple binarnih datoteka** se obično izvršavaju unutar Sandbox-a, a sve aplikacije iz **App Store-a imaju taj entitlement**. Zbog toga će se više aplikacija izvršavati unutar sandboxa.<sup>[[4]](#references)</sup>
+Свака апликација са **овлашћењем** **`com.apple.security.app-sandbox`** извршаваће се унутар песка. **Apple бинарне датотеке** се обично извршавају унутар песка, а све апликације из **App Store-а имају то овлашћење**. Зато ће се неколико апликација извршавати унутар песка.<sup>[[4]](#references)</sup>
 
-Da bi kontrolisao šta proces može ili ne može da uradi, **Sandbox ima hooks** u gotovo svakoj operaciji koju proces može pokušati da izvrši (uključujući većinu syscall-ova), koristeći **MACF**. Međutim, **u zavisnosti** od **entitlement-a** aplikacije, Sandbox može biti permisivniji prema procesu.
+Да би контролисао шта процес може, а шта не може да ради, **песак има закачке** у готово свакој операцији коју процес може да покуша (укључујући већину системских позива), користећи **MACF**. Међутим, **у зависности** од **овлашћења** апликације, песак може бити попустљивији према процесу.
 
-Neke važne komponente Sandbox-a su:
+Неки важни делови песка су:
 
-- **kernel extension** `/System/Library/Extensions/Sandbox.kext`
-- **private framework** `/System/Library/PrivateFrameworks/AppSandbox.framework`
-- **daemon** koji se izvršava u userland-u `/usr/libexec/sandboxd`
-- **kontejneri** `~/Library/Containers`
+- **Екстензија језгра** `/System/Library/Extensions/Sandbox.kext`
+- **Приватни оквир** `/System/Library/PrivateFrameworks/AppSandbox.framework`
+- **Демон** који ради у корисничком простору `/usr/libexec/sandboxd`
+- **Контејнери** `~/Library/Containers`
 
-### Kontejneri
+### <span class="translation-source-anchor" id="containers"></span>Контејнери
 
-Svaka sandboxed aplikacija imaće sopstveni kontejner u `~/Library/Containers/{CFBundleIdentifier}` :
+Свака апликација у песку имаће сопствени контејнер у `~/Library/Containers/{CFBundleIdentifier}` :
+
 ```bash
 ls -l ~/Library/Containers
 total 0
@@ -30,7 +31,9 @@ drwx------@ 4 username  staff  128 Mar 25 14:14 com.apple.Accessibility-Settings
 drwx------@ 4 username  staff  128 Mar 25 14:10 com.apple.ActionKit.BundledIntentHandler
 [...]
 ```
-Unutar foldera svakog **bundle id-ja** možete pronaći **plist** i direktorijum **Data** aplikacije sa strukturom koja oponaša Home folder:
+
+Унутар фасцикле сваког bundle ID-а можете пронаћи **plist** и **директоријум Data** апликације, чија структура опонаша почетну фасциклу:
+
 ```bash
 cd /Users/username/Library/Containers/com.apple.Safari
 ls -la
@@ -53,10 +56,12 @@ lrwxr-xr-x   1 username  staff    20 Mar 24 18:02 Pictures -> ../../../../Pictur
 drwx------   2 username  staff    64 Mar 24 18:02 SystemData
 drwx------   2 username  staff    64 Mar 24 18:02 tmp
 ```
-> [!CAUTION]
-> Imajte na umu da čak i ako symlink-ovi postoje da bi „escape“-ovali iz Sandbox-a i pristupili drugim folderima, App i dalje mora da **ima dozvole** za njihov pristup. Ove dozvole se nalaze unutar **`.plist`** datoteke u `RedirectablePaths`.
 
-**`SandboxProfileData`** je kompajlirani sandbox profil CFData escape-ovan u B64.
+> [!CAUTION]
+> Имајте на уму да, иако су симболичке везе ту да би се „изашло“ из песка и приступило другим фасциклама, апликација и даље мора да **има дозволе** за приступ њима. Те дозволе су унутар датотеке **`.plist`** , у одељку `RedirectablePaths`.
+
+**`SandboxProfileData`** су компајлирани профил песка, CFData кодиран у B64.
+
 ```bash
 # Get container config
 ## You need FDA to access the file, not even just root can read it
@@ -69,50 +74,52 @@ AAAhAboBAAAAAAgAAABZAO4B5AHjBMkEQAUPBSsGPwsgASABHgEgASABHwEf...
 
 # In this file you can find the entitlements:
 <key>Entitlements</key>
-<dict>
-<key>com.apple.MobileAsset.PhishingImageClassifier2</key>
-<true/>
-<key>com.apple.accounts.appleaccount.fullaccess</key>
-<true/>
-<key>com.apple.appattest.spi</key>
-<true/>
-<key>keychain-access-groups</key>
-<array>
-<string>6N38VWS5BX.ru.keepcoder.Telegram</string>
-<string>6N38VWS5BX.ru.keepcoder.TelegramShare</string>
-</array>
+	<dict>
+		<key>com.apple.MobileAsset.PhishingImageClassifier2</key>
+		<true/>
+		<key>com.apple.accounts.appleaccount.fullaccess</key>
+		<true/>
+		<key>com.apple.appattest.spi</key>
+		<true/>
+		<key>keychain-access-groups</key>
+		<array>
+			<string>6N38VWS5BX.ru.keepcoder.Telegram</string>
+			<string>6N38VWS5BX.ru.keepcoder.TelegramShare</string>
+		</array>
 [...]
 
 # Some parameters
 <key>Parameters</key>
-<dict>
-<key>_HOME</key>
-<string>/Users/username</string>
-<key>_UID</key>
-<string>501</string>
-<key>_USER</key>
-<string>username</string>
+	<dict>
+		<key>_HOME</key>
+		<string>/Users/username</string>
+		<key>_UID</key>
+		<string>501</string>
+		<key>_USER</key>
+		<string>username</string>
 [...]
 
 # The paths it can access
 <key>RedirectablePaths</key>
-<array>
-<string>/Users/username/Downloads</string>
-<string>/Users/username/Documents</string>
-<string>/Users/username/Library/Calendars</string>
-<string>/Users/username/Desktop</string>
+	<array>
+		<string>/Users/username/Downloads</string>
+		<string>/Users/username/Documents</string>
+		<string>/Users/username/Library/Calendars</string>
+		<string>/Users/username/Desktop</string>
 <key>RedirectedPaths</key>
-<array/>
+	<array/>
 [...]
 ```
+
 > [!WARNING]
-> Sve što kreira ili izmeni aplikacija u sandboxu dobija **quarantine attribute**. Ovo može sprečiti sandbox escape tako što pokreće Gatekeeper ako aplikacija u sandboxu pokuša da izvrši nešto pomoću **`open`**.
+> Све што апликација у песку креира или измени добија **атрибут карантина**. То може спречити излазак из песка тако што ће покренути Gatekeeper ако апликација у песку покуша да изврши нешто помоћу **`open`**.
 
-## Sandbox profili
+## <span class="translation-source-anchor" id="sandbox-profiles"></span>Профили песка
 
-Sandbox profili su konfiguracione datoteke koje određuju šta će biti **dozvoljeno/zabranjeno** u tom **Sandboxu**. Koristi **Sandbox Profile Language (SBPL)**, koja koristi programski jezik [**Scheme**](<https://en.wikipedia.org/wiki/Scheme_(programming_language)>).
+Профили песка су конфигурационе датотеке које наводе шта ће у том **песку** бити **дозвољено/забрањено** . Користи се **језик профила песка (SBPL)**, који је заснован на програмском језику [**Scheme**](<https://en.wikipedia.org/wiki/Scheme_(programming_language)>).
 
-Ovde možete pronaći primer:
+Овде можете видети пример:
+
 ```scheme
 (version 1) ; First you get the version
 
@@ -121,42 +128,46 @@ Ovde možete pronaći primer:
 (allow network*) ; You can use wildcards and allow everything
 
 (allow file-read* ; You can specify where to apply the rule
-(subpath "/Users/username/")
-(literal "/tmp/afile")
-(regex #"^/private/etc/.*")
+    (subpath "/Users/username/")
+    (literal "/tmp/afile")
+    (regex #"^/private/etc/.*")
 )
 
 (allow mach-lookup
-(global-name "com.apple.analyticsd")
+    (global-name "com.apple.analyticsd")
 )
 ```
-> [!TIP]
-> Pogledajte ovo [**istraživanje**](https://reverse.put.as/2011/09/14/apple-sandbox-guide-v1-0/) **da biste proverili koje još radnje mogu biti dozvoljene ili zabranjene.**<sup>[[5]](#references)</sup>
->
-> Imajte na umu da se u kompajliranoj verziji profila nazivi operacija zamenjuju njihovim unosima u nizu koji su poznati dylib-u i kext-u, čime kompajlirana verzija postaje kraća i teža za čitanje.
 
-Važni **system services** takođe rade unutar sopstvenog prilagođenog **sandbox**-a, kao što je servis `mdnsresponder`. Ove prilagođene **sandbox profiles** možete videti unutar:
+> [!TIP]
+> Погледајте ово [**истраживање**](https://reverse.put.as/2011/09/14/apple-sandbox-guide-v1-0/) **да бисте сазнали више о радњама које могу бити дозвољене или одбијене.**<sup>[[5]](#references)</sup>
+>
+> Имајте на уму да се у компајлираној верзији профила називи операција замењују њиховим ставкама у низу који познају dylib и kext, што компајлирану верзију чини краћом и тежом за читање.
+
+Важне **системске услуге** такође раде у сопственом прилагођеном **песку** , као што је услуга `mdnsresponder`. Ове прилагођене **профиле песка** можете пронаћи у:
 
 - **`/usr/share/sandbox`**
 - **`/System/Library/Sandbox/Profiles`**
-- Druge sandbox profiles možete proveriti na [https://github.com/s7ephen/OSX-Sandbox--Seatbelt--Profiles](https://github.com/s7ephen/OSX-Sandbox--Seatbelt--Profiles).
-- U iOS-u se platform profile nalaze unutar sandbox `.kext`-a, u `_platform_profile_data` unutar binarne datoteke.
+- Ostali profili sandboxa mogu se proveriti u [https://github.com/s7ephen/OSX-Sandbox--Seatbelt--Profiles](https://github.com/s7ephen/OSX-Sandbox--Seatbelt--Profiles).
+- U iOS-u se profil platforme nalazi unutar sandboxa `.kext`, u `_platform_profile_data`, unutar binarne datoteke.
 
-Aplikacije iz **App Store**-a koriste **profile** **`/System/Library/Sandbox/Profiles/application.sb`**. U ovom profilu možete proveriti kako entitlements, kao što je **`com.apple.security.network.server`**, omogućavaju procesu da koristi mrežu.
+Aplikacije iz prodavnice **App Store** koriste **profil** **`/System/Library/Sandbox/Profiles/application.sb`**. U ovom profilu možete proveriti kako ovlašćenja kao što je **`com.apple.security.network.server`** omogućavaju procesu da koristi mrežu.
 
-Zatim, neki **Apple daemon services** koriste različite profile koji se nalaze u `/System/Library/Sandbox/Profiles/*.sb` ili `/usr/share/sandbox/*.sb`. Ovi sandbox-i se primenjuju u glavnoj funkciji koja poziva API `sandbox_init_XXX`.<sup>[[3]](#references)</sup>
+Zatim, neke **Apple daemon usluge** koriste različite profile koji se nalaze u `/System/Library/Sandbox/Profiles/*.sb` ili `/usr/share/sandbox/*.sb`. Ovi sandboxovi se primenjuju u glavnoj funkciji koja poziva API `sandbox_init_XXX`.<sup>[[3]](#references)</sup>
 
-**SIP** je Sandbox profile pod nazivom platform_profile u `/System/Library/Sandbox/rootless.conf`.
+**SIP** je profil sandboxa pod nazivom platform_profile u `/System/Library/Sandbox/rootless.conf`.
 
-### Primeri Sandbox Profile-a
+### <span class="translation-source-anchor" id="sandbox-profile-examples"></span>Primeri profila sandboxa
 
-Da biste pokrenuli aplikaciju sa **specific sandbox profile**, možete koristiti:
+Da biste pokrenuli aplikaciju sa **određenim profilom sandboxa** , možete koristiti:
+
 ```bash
 sandbox-exec -f example.sb /Path/To/The/Application
 sandbox-exec -n no-internet ping 8.8.8.8
 ```
+
 {{#tabs}}
 {{#tab name="touch"}}
+
 ```scheme:touch.sb
 (version 1)
 (deny default)
@@ -198,87 +209,94 @@ log show --style syslog --predicate 'eventMessage contains[c] "sandbox"' --last 
 (allow file-read-data (literal "/"))
 ; This one will work
 ```
+
 {{#endtab}}
 {{#endtabs}}
 
 > [!TIP]
-> Imajte na umu da **software** čiji je autor **Apple**, a koji radi na sistemu **Windows**, nema dodatne bezbednosne mere, kao što je application sandboxing.
+> Imajte na umu da **softver** **koji je napravio Apple** i radi na **Windows-u** **nema dodatne bezbednosne mere**, kao što je sandboxing aplikacija.
 
-Primeri bypass-a:
+Primeri zaobilaženja:
 
 - [https://lapcatsoftware.com/articles/sandbox-escape.html](https://lapcatsoftware.com/articles/sandbox-escape.html)<sup>[[6]](#references)</sup>
-- [https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c) (u mogućnosti su da upisuju fajlove izvan sandbox-a čije ime počinje sa `~$`).<sup>[[7]](#references)</sup>
+- [https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c) (mogu da upisuju datoteke izvan sandboxa čije ime počinje sa `~$`).<sup>[[7]](#references)</sup>
 
-### Praćenje sandbox-a
+### <span class="translation-source-anchor" id="sandbox-tracing"></span>Praćenje sandboxa
 
-#### Putem profila
+#### <span class="translation-source-anchor" id="via-profile"></span>Putem profila
 
-Moguće je pratiti sve provere koje sandbox obavlja svaki put kada se proverava neka radnja. Da biste to uradili, jednostavno kreirajte sledeći profil:
+Moguće je pratiti sve provere koje sandbox obavlja svaki put kada se proverava neka radnja. Da biste to uradili, samo napravite sledeći profil:
+
 ```scheme:trace.sb
 (version 1)
 (trace /tmp/trace.out)
 ```
-A zatim samo izvršite nešto koristeći taj profil:
+
+Zatim samo pokrenite nešto koristeći taj profil:
+
 ```bash
 sandbox-exec -f /tmp/trace.sb /bin/ls
 ```
-U `/tmp/trace.out` možete videti svaku sandbox proveru izvršenu svaki put kada je pozvana (zato ih ima mnogo duplikata).
 
-Sandbox je takođe moguće pratiti pomoću parametra **`-t`**: `sandbox-exec -t /path/trace.out -p "(version 1)" /bin/ls`
+U `/tmp/trace.out` moći ćete da vidite svaku proveru sandboxa koja je izvršena pri svakom pozivu (dakle, mnogo duplikata).
 
-#### Putem API-ja
+Praćenje sandboxa moguće je i pomoću parametra **`-t`** : `sandbox-exec -t /path/trace.out -p "(version 1)" /bin/ls`
 
-Funkcija `sandbox_set_trace_path`, koju exportuje `libsystem_sandbox.dylib`, omogućava navođenje imena trace fajla u koji će sandbox provere biti upisivane.\
-Nešto slično je moguće postići pozivanjem `sandbox_vtrace_enable()` i naknadnim preuzimanjem error logova iz buffera pozivanjem `sandbox_vtrace_report()`.
+#### <span class="translation-source-anchor" id="via-api"></span>Putem API-ja
 
-### Inspekcija Sandbox-a
+Funkcija `sandbox_set_trace_path`, koju izvozi `libsystem_sandbox.dylib`, omogućava navođenje naziva datoteke praćenja u koju će se upisivati provere sandboxa.\
+Moguće je uraditi i nešto slično pozivanjem funkcije `sandbox_vtrace_enable()`, a zatim dobiti zapisnike grešaka iz bafera pozivom funkcije `sandbox_vtrace_report()`.
 
-`libsandbox.dylib` exportuje funkciju sandbox_inspect_pid, koja daje listu stanja sandbox-a procesa (uključujući ekstenzije). Međutim, ovu funkciju mogu koristiti samo platform binarni fajlovi.
+### <span class="translation-source-anchor" id="sandbox-inspection"></span>Pregled sandboxa
 
-### MacOS i iOS Sandbox profili
+`libsandbox.dylib` izvozi funkciju pod nazivom sandbox_inspect_pid koja daje spisak stanja sandboxa procesa (uključujući proširenja). Međutim, ovu funkciju mogu da koriste samo binarne datoteke platforme.
 
-MacOS čuva sistemske sandbox profile na dve lokacije: **/usr/share/sandbox/** i **/System/Library/Sandbox/Profiles**.
+### <span class="translation-source-anchor" id="macos--ios-sandbox-profiles"></span>Profili sandboxa za macOS i iOS
 
-Ako third-party aplikacija poseduje _**com.apple.security.app-sandbox**_ entitlement, sistem na taj proces primenjuje profil **/System/Library/Sandbox/Profiles/application.sb**.
+macOS čuva sistemske profile sandboxa na dve lokacije: **/usr/share/sandbox/** i **/System/Library/Sandbox/Profiles**.
 
-U iOS-u se podrazumevani profil naziva **container** i nemamo njegovu SBPL tekstualnu reprezentaciju. U memoriji je ovaj sandbox predstavljen kao Allow/Deny binarno stablo za svaku dozvolu sandbox-a.
+Ako aplikacija nezavisnog proizvođača poseduje ovlašćenje _**com.apple.security.app-sandbox**_ , sistem primenjuje profil **/System/Library/Sandbox/Profiles/application.sb** na taj proces.
 
-### Prilagođeni SBPL u App Store aplikacijama
+У iOS-у се подразумевани профил назива **container** , а немамо текстуални приказ у формату SBPL. У меморији је ово sandbox окружење представљено као бинарно стабло дозвола/забрана за сваку дозволу sandbox-а.
 
-Moguće je da kompanije svoje aplikacije pokreću **sa prilagođenim Sandbox profilima** (umesto sa podrazumevanim). Potrebno je da koriste entitlement **`com.apple.security.temporary-exception.sbpl`**, koji Apple mora da odobri.
+### <span class="translation-source-anchor" id="custom-sbpl-in-app-store-apps"></span>Прилагођени SBPL у апликацијама из App Store-а
 
-Definiciju ovog entitlement-a moguće je proveriti u **`/System/Library/Sandbox/Profiles/application.sb:`**
+Компаније би могле да учине да њихове апликације раде **са прилагођеним профилима sandbox-а** (уместо са подразумеваним профилом). За то морају да користе entitlement **`com.apple.security.temporary-exception.sbpl`** , који Apple мора да одобри.
+
+Дефиницију овог entitlement-а можете проверити у датотеци **`/System/Library/Sandbox/Profiles/application.sb:`**
+
 ```scheme
 (sandbox-array-entitlement
-"com.apple.security.temporary-exception.sbpl"
-(lambda (string)
-(let* ((port (open-input-string string)) (sbpl (read port)))
-(with-transparent-redirection (eval sbpl)))))
+  "com.apple.security.temporary-exception.sbpl"
+  (lambda (string)
+    (let* ((port (open-input-string string)) (sbpl (read port)))
+      (with-transparent-redirection (eval sbpl)))))
 ```
-Ovo će **eval-ovati string nakon ovog entitlement-a** kao Sandbox profil.
 
-### Kompajliranje i dekompajliranje Sandbox profila
+Ово ће **проценити стринг наведен после овог entitlement-а** као профил sandbox-а.
 
-Alat **`sandbox-exec`** koristi funkcije `sandbox_compile_*` iz `libsandbox.dylib`. Glavne eksportovane funkcije su: `sandbox_compile_file` (očekuje putanju do fajla, parametar `-f`), `sandbox_compile_string` (očekuje string, parametar `-p`), `sandbox_compile_name` (očekuje ime container-a, parametar `-n`), `sandbox_compile_entitlements` (očekuje entitlements plist).
+### <span class="translation-source-anchor" id="compiling--decompiling-a-sandbox-profile"></span>Компајлирање и декомпајлирање профила Sandbox-а
 
-Ova reverzno analizirana i [**open sourced verzija alata sandbox-exec**](https://newosxbook.com/src.jl?tree=listings&file=/sandbox_exec.c) omogućava da **`sandbox-exec`** upiše kompajlirani Sandbox profil u fajl.
+Алат **`sandbox-exec`** користи функције `sandbox_compile_*` из библиотеке `libsandbox.dylib`. Главне извезене функције су: `sandbox_compile_file` (очекује путању до датотеке, параметар `-f`), `sandbox_compile_string` (очекује стринг, параметар `-p`), `sandbox_compile_name` (очекује назив container-а, параметар `-n`), `sandbox_compile_entitlements` (очекује plist са entitlements-има).
 
-Pored toga, da bi ograničio proces unutar container-a, može pozvati `sandbox_spawnattrs_set[container/profilename]` i proslediti container ili postojeći profil.
+Ова реверзно инжењерисана и [**верзија алата sandbox-exec отвореног кода**](https://newosxbook.com/src.jl?tree=listings&file=/sandbox_exec.c) омогућава да **`sandbox-exec`** упише компајлирани профил sandbox-а у датотеку.
 
-## Debug i zaobilaženje Sandbox-a
+Поред тога, да би ограничио процес унутар container-а, може да позове `sandbox_spawnattrs_set[container/profilename]` и проследи container или постојећи профил.
 
-Na macOS-u, za razliku od iOS-a gde su procesi sandbox-ovani od strane kernela odmah pri pokretanju, **procesi moraju sami da se prijave u Sandbox**. To znači da na macOS-u proces nije ograničen Sandbox-om dok aktivno ne odluči da u njega uđe, iako su App Store aplikacije uvek sandbox-ovane.
+## <span class="translation-source-anchor" id="debug--bypass-sandbox"></span>Отклањање грешака и заобилажење Sandbox-а
 
-Procesi se automatski sandbox-uju iz userland-a pri pokretanju ako imaju entitlement: `com.apple.security.app-sandbox`. Za detaljno objašnjenje ovog procesa pogledajte:
+За разлику од iOS-а, где kernel од почетка ставља процесе у sandbox, на macOS-у **сами процеси морају да се определе за коришћење sandbox-а**. То значи да процес на macOS-у није ограничен sandbox-ом док сам активно не одлучи да у њега уђе, мада су апликације из App Store-а увек у sandbox-у.
+
+Процеси се аутоматски стављају у Sandbox из корисничког простора при покретању ако имају entitlement: `com.apple.security.app-sandbox`. Детаљно објашњење овог поступка потражите овде:
 
 
 {{#ref}}
 macos-sandbox-debug-and-bypass/
 {{#endref}}
 
-## **Sandbox ekstenzije**
+## <span class="translation-source-anchor" id="sandbox-extensions"></span>**Sandbox проширења**
 
-Ekstenzije omogućavaju davanje dodatnih privilegija objektu i dodeljuju se pozivanjem neke od sledećih funkcija:
+Проширења омогућавају да се објекту доделе додатне привилегије, а додељују се позивањем једне од функција:
 
 - `sandbox_issue_extension`
 - `sandbox_extension_issue_file[_with_new_type]`
@@ -288,29 +306,31 @@ Ekstenzije omogućavaju davanje dodatnih privilegija objektu i dodeljuju se pozi
 - `sandbox_extension_issue_generic`
 - `sandbox_extension_issue_posix_ipc`
 
-Ekstenzije se čuvaju u drugom MACF label slotu, dostupnom iz credentials procesa. Sledeći **`sbtool`** može da pristupi ovim informacijama.
+Проширења се чувају у другом MACF слоту ознаке, доступном из акредитива процеса. Следећи алат **`sbtool`** може да приступи овим информацијама.
 
-Imajte na umu da ekstenzije obično dodeljuju dozvoljeni procesi; na primer, `tccd` će dodeliti extension token za `com.apple.tcc.kTCCServicePhotos` kada proces pokuša da pristupi fotografijama i pristup mu bude dozvoljen u XPC poruci. Proces će zatim morati da potroši extension token kako bi mu on bio dodat.\
-Imajte na umu da su extension token-i dugi heksadecimalni nizovi koji kodiraju dodeljene dozvole. Međutim, oni nemaju hardkodovan dozvoljeni PID, što znači da bilo koji proces koji ima pristup token-u može biti **potrošen od strane više procesa**.
+Имајте у виду да проширења обично додељују процеси којима је то дозвољено. На пример, `tccd` ће доделити токен проширења `com.apple.tcc.kTCCServicePhotos` када процес затражи приступ фотографијама и добије дозволу у XPC поруци. Затим процес мора да преузме токен проширења како би му се он додао.\
+Имајте у виду да су токени проширења дугачки хексадецимални бројеви који кодирају додељене дозволе. Међутим, у њима није унапред кодирана дозвољена вредност PID-а, што значи да токен може да **преузме више процеса**.
 
-Imajte na umu da su ekstenzije takođe veoma povezane sa entitlement-ima, pa posedovanje određenih entitlement-a može automatski dodeliti određene ekstenzije.
+Имајте у виду да су проширења уско повезана и са entitlements-има, па одређени entitlements могу аутоматски да доделе одређена проширења.
 
-### **Provera privilegija PID-a**
+### <span class="translation-source-anchor" id="check-pid-privileges"></span>**Провера привилегија PID-а**
 
-[**Prema ovome**](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s), funkcije **`sandbox_check`** (to je `__mac_syscall`) mogu proveriti **da li je neka operacija dozvoljena ili ne** od strane Sandbox-a u okviru određenog PID-a, audit token-a ili jedinstvenog ID-a.<sup>[[8]](#references)</sup>
+[**Према овом извору**](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s), функције **`sandbox_check`** (то је `__mac_syscall`) могу да провере **да ли sandbox дозвољава неку операцију** за одређени PID, audit токен или јединствени ID.<sup>[[8]](#references)</sup>
 
-[**Alat sbtool**](http://newosxbook.com/src.jl?tree=listings&file=sbtool.c) (pronađite ga [kompajliranog ovde](https://newosxbook.com/articles/hitsb.html)) može proveriti da li PID može da izvrši određene radnje:
+[**alat sbtool**](http://newosxbook.com/src.jl?tree=listings&file=sbtool.c) (možete ga pronaći [ovde kompajliranog](https://newosxbook.com/articles/hitsb.html)) može da proveri da li PID može da izvrši određene radnje:
+
 ```bash
 sbtool <pid> mach #Check mac-ports (got from launchd with an api)
 sbtool <pid> file /tmp #Check file access
 sbtool <pid> inspect #Gives you an explanation of the sandbox profile and extensions
 sbtool <pid> all
 ```
-### \[un]suspend
 
-Takođe je moguće suspendovati i ponovo aktivirati sandbox pomoću funkcija `sandbox_suspend` i `sandbox_unsuspend` iz `libsystem_sandbox.dylib`.
+### <span class="translation-source-anchor" id="unsuspend"></span>\[obustaviti]nastaviti
 
-Imajte na umu da se prilikom pozivanja funkcije za suspendovanje proveravaju određeni entitlements kako bi se proverilo da li je pozivalac ovlašćen da je pozove, kao što su:
+Sandbox je moguće i obustaviti i ponovo aktivirati pomoću funkcija `sandbox_suspend` i `sandbox_unsuspend` iz `libsystem_sandbox.dylib`.
+
+Imajte na umu da se pri pozivanju funkcije za obustavljanje proveravaju određena ovlašćenja kako bi se pozivaocu dozvolilo da je pozove, na primer:
 
 - com.apple.private.security.sandbox-manager
 - com.apple.security.print
@@ -318,74 +338,74 @@ Imajte na umu da se prilikom pozivanja funkcije za suspendovanje proveravaju odr
 
 ## mac_syscall
 
-Ovaj sistemski poziv (#381) očekuje jedan string kao prvi argument, koji određuje modul koji treba pokrenuti, a zatim kod u drugom argumentu, koji određuje funkciju koju treba pokrenuti. Treći argument će zavisiti od izvršene funkcije.<sup>[[2]](#references)</sup>
+Ovaj sistemski poziv (#381) očekuje da prvi argument bude string koji označava modul koji treba pokrenuti, a zatim kod u drugom argumentu koji označava funkciju koju treba izvršiti. Treći argument zavisi od izvršene funkcije.<sup>[[2]](#references)</sup>
 
-Funkcija `___sandbox_ms` obavija poziv `mac_syscall`, navodeći `"Sandbox"` kao prvi argument, baš kao što je `___sandbox_msp` omotač za `mac_set_proc` (#387). Zatim se neki od kodova koje podržava `___sandbox_ms` mogu pronaći u ovoj tabeli:
+Poziv funkcije `___sandbox_ms` obavija `mac_syscall`, navodeći u prvom argumentu `"Sandbox"`, baš kao što je `___sandbox_msp` omotač za `mac_set_proc` (#387). Neki od podržanih kodova za `___sandbox_ms` navedeni su u ovoj tabeli:
 
-- **set_profile (#0)**: Primeni kompajlirani ili imenovani profile na proces.
-- **platform_policy (#1)**: Primeni provere pravila specifične za platformu (razlikuju se između macOS-a i iOS-a).
-- **check_sandbox (#2)**: Izvrši ručnu proveru određene sandbox operacije.
-- **note (#3)**: Dodaj anotaciju u Sandbox.
-- **container (#4)**: Dodaj anotaciju u sandbox, obično radi otklanjanja grešaka ili identifikacije.
-- **extension_issue (#5)**: Generiši novu ekstenziju za proces.
-- **extension_consume (#6)**: Iskoristi datu ekstenziju.
-- **extension_release (#7)**: Oslobodi memoriju povezanu sa iskorišćenom ekstenzijom.
-- **extension_update_file (#8)**: Izmeni parametre postojeće file ekstenzije unutar sandbox-a.
-- **extension_twiddle (#9)**: Prilagodi ili izmeni postojeću file ekstenziju (npr. TextEdit, rtf, rtfd).
-- **suspend (#10)**: Privremeno suspenduj sve sandbox provere (zahteva odgovarajuće entitlements).
-- **unsuspend (#11)**: Nastavi sve prethodno suspendovane sandbox provere.
-- **passthrough_access (#12)**: Dozvoli direktan passthrough pristup resursu, zaobilazeći sandbox provere.
-- **set_container_path (#13)**: (samo iOS) Postavi putanju kontejnera za grupu aplikacija ili signing ID.
-- **container_map (#14)**: (samo iOS) Preuzmi putanju kontejnera od `containermanagerd`.
-- **sandbox_user_state_item_buffer_send (#15)**: (iOS 10+) Postavi metadata korisničkog režima u sandbox-u.
-- **inspect (#16)**: Obezbedi informacije za otklanjanje grešaka o sandboxovanom procesu.
-- **dump (#18)**: (macOS 11) Izbaci trenutni profile sandbox-a radi analize.
-- **vtrace (#19)**: Prati sandbox operacije radi nadzora ili otklanjanja grešaka.
-- **builtin_profile_deactivate (#20)**: (macOS < 11) Deaktiviraj imenovane profile (npr. `pe_i_can_has_debugger`).
-- **check_bulk (#21)**: Izvrši više `sandbox_check` operacija u jednom pozivu.
-- **reference_retain_by_audit_token (#28)**: Kreiraj referencu za audit token radi korišćenja u sandbox proverama.
-- **reference_release (#29)**: Oslobodi prethodno zadržanu referencu audit tokena.
-- **rootless_allows_task_for_pid (#30)**: Proveri da li je `task_for_pid` dozvoljen (slično `csr` proverama).
-- **rootless_whitelist_push (#31)**: (macOS) Primeni manifest file System Integrity Protection-a (SIP).
-- **rootless_whitelist_check (preflight) (#32)**: Proveri SIP manifest file pre izvršavanja.
-- **rootless_protected_volume (#33)**: (macOS) Primeni SIP zaštite na disk ili particiju.
-- **rootless_mkdir_protected (#34)**: Primeni SIP/DataVault zaštitu na proces kreiranja direktorijuma.
+- **set_profile (#0)**: Primeni kompajlirani ili imenovani profil na proces.
+- **platform_policy (#1)**: Sprovodi provere smernica specifičnih za platformu (razlikuju se između macOS-a i iOS-a).
+- **check_sandbox (#2)**: Ručno proverava određenu operaciju sandboxa.
+- **note (#3)**: Dodaje napomenu u sandbox.
+- **container (#4)**: Dodaje napomenu sandboxu, obično u svrhu otklanjanja grešaka ili identifikacije.
+- **extension_issue (#5)**: Generiše novo proširenje za proces.
+- **extension_consume (#6)**: Koristi dato proširenje.
+- **extension_release (#7)**: Oslobađa memoriju povezanu sa iskorišćenim proširenjem.
+- **extension_update_file (#8)**: Menja parametre postojećeg proširenja datoteke unutar sandboxa.
+- **extension_twiddle (#9)**: Podešava ili menja postojeće proširenje datoteke (npr. TextEdit, rtf, rtfd).
+- **suspend (#10)**: Privremeno obustavlja sve provere sandboxa (zahteva odgovarajuća ovlašćenja).
+- **unsuspend (#11)**: Ponovo aktivira sve prethodno obustavljene provere sandboxa.
+- **passthrough_access (#12)**: Omogućava direktan prolazni pristup resursu, zaobilazeći provere sandboxa.
+- **set_container_path (#13)**: (samo iOS) Postavlja putanju kontejnera za grupu aplikacija ili ID potpisivanja.
+- **container_map (#14)**: (samo iOS) Preuzima putanju kontejnera od `containermanagerd`.
+- **sandbox_user_state_item_buffer_send (#15)**: (iOS 10+) Postavlja metapodatke korisničkog režima u sandboxu.
+- **inspect (#16)**: Pruža informacije za otklanjanje grešaka o procesu u sandboxu.
+- **dump (#18)**: (macOS 11) Ispisuje trenutni profil sandboxa radi analize.
+- **vtrace (#19)**: Праћење операција sandbox-а ради надгледања или отклањања грешака.
+- **builtin_profile_deactivate (#20)**: (macOS < 11) Деактивирање профила по имену (нпр. `pe_i_can_has_debugger`).
+- **check_bulk (#21)**: Извршавање више операција `sandbox_check` у једном позиву.
+- **reference_retain_by_audit_token (#28)**: Креирање референце за токен ревизије ради коришћења у sandbox проверама.
+- **reference_release (#29)**: Ослобађање претходно задржане референце на токен ревизије.
+- **rootless_allows_task_for_pid (#30)**: Провера да ли је `task_for_pid` дозвољен (слично `csr` проверама).
+- **rootless_whitelist_push (#31)**: (macOS) Примена датотеке манифеста за System Integrity Protection (SIP).
+- **rootless_whitelist_check (preflight) (#32)**: Провера датотеке SIP манифеста пре извршавања.
+- **rootless_protected_volume (#33)**: (macOS) Примена SIP заштите на диск или партицију.
+- **rootless_mkdir_protected (#34)**: Примена SIP/DataVault заштите на процес креирања директоријума.
 
 ## Sandbox.kext
 
-Imajte na umu da kernel ekstenzija u iOS-u sadrži **hardkodirane sve profile** unutar segmenta `__TEXT.__const` kako bi se sprečilo njihovo menjanje. U nastavku su navedene neke interesantne funkcije kernel ekstenzije:
+Имајте на уму да у iOS-у екстензија језгра садржи **све профиле чврсто уграђене у код** у сегменту `__TEXT.__const`, како би се спречила њихова измена. Следе неке занимљиве функције екстензије језгра:
 
-- **`hook_policy_init`**: Presreće `mpo_policy_init` i poziva se nakon `mac_policy_register`. Obavlja većinu inicijalizacije Sandbox-a. Takođe inicijalizuje SIP.
-- **`hook_policy_initbsd`**: Podešava sysctl interfejs registrujući `security.mac.sandbox.sentinel`, `security.mac.sandbox.audio_active` i `security.mac.sandbox.debug_mode` (ako je sistem pokrenut sa `PE_i_can_has_debugger`).
-- **`hook_policy_syscall`**: Poziva ga `mac_syscall` sa `"Sandbox"` kao prvim argumentom i kodom koji u drugom argumentu označava operaciju. `switch` se koristi za pronalaženje koda koji treba izvršiti na osnovu zahtevanog koda.
+- **`hook_policy_init`**: Пресреће `mpo_policy_init` и позива се након `mac_policy_register`. Обавља већину иницијализације sandbox-а. Такође иницијализује SIP.
+- **`hook_policy_initbsd`**: Поставља sysctl интерфејс регистровањем ставки `security.mac.sandbox.sentinel`, `security.mac.sandbox.audio_active` и `security.mac.sandbox.debug_mode` (ако је систем покренут са `PE_i_can_has_debugger`).
+- **`hook_policy_syscall`**: Позива је `mac_syscall`, при чему је први аргумент „Sandbox“, а други је код који означава операцију. Пребацивање се користи за проналажење кода који треба да се покрене у складу са траженим кодом.
 
-### MACF Hooks
+### <span class="translation-source-anchor" id="macf-hooks"></span>MACF куке
 
-**`Sandbox.kext`** koristi više od stotinu hook-ova preko MACF-a. Većina hook-ova samo proverava neke trivijalne slučajeve koji omogućavaju izvršavanje radnje; u suprotnom pozivaju **`cred_sb_evalutate`** sa **credentials** iz MACF-a, brojem koji odgovara **operaciji** koju treba izvršiti i **bufferom** za izlazni rezultat.<sup>[[1]](#references)</sup>
+**`Sandbox.kext`** користи више од стотину кука преко MACF-а. Већина кука само проверава неке једноставне случајеве који дозвољавају извршавање радње ако она није дозвољена, позваће **`cred_sb_evalutate`** са **акредитивима** из MACF-а, бројем који одговара **операцији** коју треба извршити и **бафером** за излаз.<sup>[[1]](#references)</sup>
 
-Dobar primer za to je funkcija **`_mpo_file_check_mmap`**, koja presreće **`mmap`** i počinje proverom da li će nova memorija biti upisiva (a ako nije, dozvoljava izvršavanje). Zatim proverava da li se koristi za dyld shared cache i, ako se koristi, dozvoljava izvršavanje. Na kraju poziva **`sb_evaluate_internal`** (ili jedan od njegovih omotača) kako bi izvršila dodatne provere dozvola.
+Добар пример за то је функција **`_mpo_file_check_mmap`** , која пресреће **`mmap`** и почиње да проверава да ли ће нова меморија моћи да се уписује (а ако неће, дозвољава извршавање), затим проверава да ли се она користи за дељену кеш меморију dyld-а и, ако је тако, дозвољава извршавање, а на крају позива **`sb_evaluate_internal`** (или један од његових омотача) ради додатних провера дозвола.
 
-Pored stotina hook-ova koje Sandbox koristi, posebno su interesantna sledeća 3:
+Штавише, од стотина кука које Sandbox користи, три су посебно занимљиве:
 
-- `mpo_proc_check_for`: Primeni profile ako je to potrebno i ako prethodno nije primenjen.
-- `mpo_vnode_check_exec`: Poziva se kada proces učita pridruženi binary; tada se vrši provera profila, kao i provera kojom se zabranjuje SUID/SGID izvršavanje.
-- `mpo_cred_label_update_execve`: Poziva se kada se label dodeljuje. Ovo je najduža funkcija jer se poziva kada je binary u potpunosti učitan, ali još nije izvršen. Obavlja radnje kao što su kreiranje sandbox objekta, povezivanje sandbox strukture sa kauth credentials, uklanjanje pristupa mach portovima...
+- `mpo_proc_check_for`: Примењује профил ако је то потребно и ако није већ био примењен.
+- `mpo_vnode_check_exec`: Позива се када процес учита придружени бинарни фајл; затим се проверава профил, као и забрана SUID/SGID извршавања.
+- `mpo_cred_label_update_execve`: Позива се када се додели ознака. Ово је најдужа функција, јер се позива када је бинарни фајл у потпуности учитан, али још није извршен. Обавља радње као што су креирање sandbox објекта, припајање sandbox структуре kauth акредитивима и уклањање приступа mach портовима...
 
-Imajte na umu da je **`_cred_sb_evalutate`** omotač oko **`sb_evaluate_internal`**, a ova funkcija preuzima prosleđene credentials i zatim obavlja evaluaciju pomoću funkcije **`eval`**, koja obično procenjuje **platform profile**, koji se podrazumevano primenjuje na sve procese, a zatim i **profile specifičan za proces**. Imajte na umu da je platform profile jedna od glavnih komponenti **SIP-a** u macOS-u.
+Imajte na umu da je **`_cred_sb_evalutate`** omotač oko funkcije **`sb_evaluate_internal`** i da ova funkcija preuzima prosleđene akreditive, a zatim obavlja evaluaciju pomoću funkcije **`eval`** , koja obično procenjuje **profil platforme** , koji se podrazumevano primenjuje na sve procese, a zatim i **profil konkretnog procesa**. Imajte na umu da je profil platforme jedna od glavnih komponenti sistema **SIP** u macOS-u.
 
 ## Sandboxd
 
-Sandbox takođe ima user daemon koji radi u pozadini, izlaže XPC Mach servis `com.apple.sandboxd` i povezuje se sa specijalnim portom 14 (`HOST_SEATBELT_PORT`), koji kernel ekstenzija koristi za komunikaciju sa njim. Izlaže neke funkcije pomoću MIG-a.
+Sandbox ima i korisnički demon koji izlaže XPC Mach servis `com.apple.sandboxd` i vezuje specijalni port 14 (`HOST_SEATBELT_PORT`), koji proširenje jezgra koristi za komunikaciju s njim. Izlaže neke funkcije pomoću MIG-a.
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [XNU — `security/mac_policy.h` (MACF hook-ovi koje Sandbox kext registruje)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
+- [1] [XNU — `security/mac_policy.h` (MACF kuke koje registruje Sandbox kext)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`__mac_syscall`, ulazna tačka iza `__sandbox_ms`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)
-- [3] [`sandbox_init(3)` man stranica](https://keith.github.io/xcode-man-pages/sandbox_init.3.html)
-- [4] [Apple Developer — App Sandbox](https://developer.apple.com/documentation/security/app-sandbox)
-- [5] [Apple Sandbox vodič v1.0](https://reverse.put.as/2011/09/14/apple-sandbox-guide-v1-0/)
-- [6] [Izlazak iz Mac sandbox-a](https://lapcatsoftware.com/articles/sandbox-escape.html)
-- [7] [Izlazak iz Office365 MacOS sandbox-a](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
-- [8] [HITBGSEC 2016 SG - Apple Sandbox: dublje u živo blato - Jonathan Levin](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s)
+- [3] [stranica priručnika za `sandbox_init(3)`](https://keith.github.io/xcode-man-pages/sandbox_init.3.html)
+- [4] [Apple Developer — песковник апликације](https://developer.apple.com/documentation/security/app-sandbox)
+- [5] [Vodič za Apple Sandbox v1.0](https://reverse.put.as/2011/09/14/apple-sandbox-guide-v1-0/)
+- [6] [Izlazak iz Mac sandboxa](https://lapcatsoftware.com/articles/sandbox-escape.html)
+- [7] [Izlazak iz sandboxa u Office365 za MacOS](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
+- [8] [HITBGSEC 2016 SG — Apple Sandbox: dublje u živo blato — Jonathan Levin](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s)
 
 {{#include ../../../../banners/hacktricks-training.md}}

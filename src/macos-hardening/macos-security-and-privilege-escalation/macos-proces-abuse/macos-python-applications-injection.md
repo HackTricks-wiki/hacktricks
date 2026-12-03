@@ -1,10 +1,10 @@
-# macOS Python aplikacija: ubrizgavanje
+# <span class="translation-source-anchor" id="macos-python-application-injection"></span>Убризгавање у macOS Python апликације
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Preko promenljivih okruženja `PYTHONWARNINGS` i `BROWSER`
+## <span class="translation-source-anchor" id="via-the-pythonwarnings-and-browser-environment-variables"></span>Преко променљивих окружења `PYTHONWARNINGS` и `BROWSER`
 
-Ako napadač može da kontroliše okruženje Python procesa, kombinacija promenljivih `PYTHONWARNINGS` i `BROWSER` može da pokrene izvršavanje komandi kada Python uveze modul `antigravity` tokom obrade posebno oblikovane opcije upozorenja. Tehnika se oslanja na to da `antigravity` otvara URL pomoću Python modula `webbrowser`, koji uzima u obzir promenljivu okruženja `BROWSER`.<sup>[[1]](#references)</sup>
+Ако нападач може да контролише окружење Python процеса, комбинација `PYTHONWARNINGS` и `BROWSER` може да покрене извршавање команди када Python увезе модул `antigravity` током обраде посебно припремљене опције упозорења. Ова техника се ослања на то да `antigravity` отвори URL помоћу Python модула `webbrowser`, који поштује променљиву окружења `BROWSER`.<sup>[[1]](#references)</sup>
 
 ```bash
 # Generate an example Python script.
@@ -17,9 +17,9 @@ PYTHONWARNINGS="all:0:antigravity.x:0:0" BROWSER="/bin/sh -c 'touch /tmp/hacktri
 BROWSER="/bin/sh -c 'touch /tmp/hacktricks' #%s" python3 -I -W all:0:antigravity.x:0:0 /tmp/script.py
 ```
 
-## Preko `PYTHONPATH` i `sitecustomize.py`
+## <span class="translation-source-anchor" id="via-pythonpath-and-sitecustomizepy"></span>Преко `PYTHONPATH` и `sitecustomize.py`
 
-Tokom uobičajenog pokretanja, Python-ov modul `site` dodaje putanje specifične za lokaciju, a zatim pokušava da uveze modul pod nazivom `sitecustomize`. Ako napadač postavi direktorijum koji može da čita na prvo mesto u `PYTHONPATH`, napadač koji kontroliše okruženje procesa može da navede Python da uveze payload pre ciljne skripte. Zastavica `-S` isključuje automatsku inicijalizaciju modula `site`, dok izolovani režim (`-I`) zanemaruje `PYTHONPATH` i podrazumeva `-s` i `-E`.<sup>[[2]](#references)[[3]](#references)</sup>
+Током уобичајеног покретања, Python модул `site` додаје путање специфичне за локацију, а затим покушава да увезе модул под називом `sitecustomize`. Ако нападач постави директоријум коме може да приступи на почетак путање `PYTHONPATH`, нападач који контролише окружење процеса може да наведе Python да увезе злонамерни код пре циљне скрипте. Опција `-S` онемогућава аутоматску иницијализацију модула `site`, док изоловани режим (`-I`) занемарује `PYTHONPATH` и подразумева `-s` и `-E`.<sup>[[2]](#references)[[3]](#references)</sup>
 
 ```bash
 mkdir -p /tmp/python-startup
@@ -31,11 +31,11 @@ EOF
 PYTHONPATH=/tmp/python-startup python3 /tmp/script.py
 ```
 
-Za persistence preko upisivog korisničkog site-a umesto nasleđenog `PYTHONPATH`, pogledajte [Python `.pth`, `.start` i `usercustomize` startup fajlove](../../macos-auto-start-locations.md#python-startup-files-pth--usercustomize--sitecustomize).
+За постојаност преко уписиве корисничке локације, уместо наслеђеног `PYTHONPATH`, погледајте [Python датотеке за покретање `.pth`, `.start` и `usercustomize`](../../macos-auto-start-locations.md#python-startup-files-pth--usercustomize--sitecustomize).
 
-## Preko `PYTHONINSPECT` i `PYTHONSTARTUP` nakon skripte
+## <span class="translation-source-anchor" id="via-pythoninspect-and-pythonstartup-after-a-script"></span>Преко `PYTHONINSPECT` и `PYTHONSTARTUP` након покретања скрипте
 
-Na CPython 3.13+, skripta pokrenuta sa `PYTHONINSPECT=1` ulazi u interaktivnu sesiju kada se završi. Ako je standardni ulaz terminal i PyREPL je dostupan, ta sesija izvršava fajl naveden u `PYTHONSTARTUP` **nakon** ciljne skripte, a pre prompta. Napadač koji kontroliše obe nasleđene promenljive i čitljiv startup fajl zato može da pokrene kod u ciljnom procesu bez izmene njegove skripte. Ovo je okidač nakon izvršavanja skripte, a ne uobičajena startup kuka.<sup>[[3]](#references)[[5]](#references)[[6]](#references)</sup>
+На CPython-у 3.13 и новијим верзијама, скрипта покренута са `PYTHONINSPECT=1` улази у интерактивну сесију када се заврши. Ако је стандардни улаз терминал и PyREPL је доступан, та сесија извршава датотеку наведену у `PYTHONSTARTUP` **након** циљне скрипте, а пре приказа упита. Стога нападач који контролише обе наслеђене променљиве и читљиву датотеку за покретање може да изврши код у циљном процесу без измене његове скрипте. Ово је окидач након извршавања скрипте, а не уобичајена кука при покретању.<sup>[[3]](#references)[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 cat >/tmp/python-post.py <<'EOF'
@@ -47,11 +47,11 @@ EOF
 PYTHONINSPECT=1 PYTHONSTARTUP=/tmp/python-post.py python3.13 /tmp/script.py
 ```
 
-Lanac ne izvršava startup fajl u starijim verzijama CPython-a, kada standardni ulaz nije terminal ili kada `PYTHON_BASIC_REPL` forsira osnovni REPL. `-E` i `-I` zanemaruju promenljive `PYTHON*`. Proverite stvarni interpreter i kontekst terminala pre nego što se oslonite na ovaj put.<sup>[[3]](#references)[[5]](#references)</sup>
+Овај ланац не извршава датотеку за покретање у старијим верзијама CPython-а, када стандардни улаз није терминал или када `PYTHON_BASIC_REPL` приморава употребу основног REPL-а. `-E` и `-I` занемарују променљиве `PYTHON*`. Пре него што се ослоните на овај начин, проверите стварни интерпретатор и контекст терминала.<sup>[[3]](#references)[[5]](#references)</sup>
 
-## Preko `PYTHONBREAKPOINT`
+## <span class="translation-source-anchor" id="via-pythonbreakpoint"></span>Преко `PYTHONBREAKPOINT`
 
-Od Python-a 3.7 (PEP 553), ugrađeni `breakpoint()` uvozi i poziva ono na šta pokazuje `sys.breakpointhook`, a cilj se određuje preko promenljive okruženja **`PYTHONBREAKPOINT`** (`package.module.callable`). I uvoz imenovanog modula i poziv funkcije izvršavaju se pre nego što bi se debugger inače pokrenuo, pa napadač koji kontroliše okruženje procesa koji stigne do `breakpoint()` (što je uobičajeno u skriptama za održavanje/debugovanje, a ponekad se zadrži i u produkcionim putanjama) dobija izvršavanje koda.<sup>[[4]](#references)</sup>
+Од Python-а 3.7 (PEP 553), уграђена функција `breakpoint()` увози и позива оно на шта упућује `sys.breakpointhook`, а та мета се преузима из променљиве окружења **`PYTHONBREAKPOINT`** (`package.module.callable`). Увоз именованог модула и позивање функције извршавају се пре него што би се дебагер уобичајено појавио, па нападач који контролише окружење процеса који стигне до позива `breakpoint()` (честог у скриптама за одржавање и отклањање грешака, а понекад и остављеног у путањама продукционог кода) добија могућност извршавања кода.<sup>[[4]](#references)</sup>
 
 ```bash
 cat >/tmp/bp.py <<'EOF'
@@ -65,16 +65,16 @@ PYTHONBREAKPOINT="os.system" python3 /tmp/bp.py "touch /tmp/py-bp-executed"
 ls -la /tmp/py-bp-executed
 ```
 
-Za razliku od `PYTHONWARNINGS`/`PYTHONPATH`, ovo zahteva da cilj zaista dođe do poziva `breakpoint()`, ali radi i isključivo preko **sporednih efekata pri importovanju** imenovanog modula (usmerite ga na bilo koji modul koji se može importovati — na primer, modul postavljen prvi na `PYTHONPATH` — čiji se kod izvršava na najvišem nivou). Postavljanjem vrednosti `PYTHONBREAKPOINT=0` potpuno se isključuje ova kuka.
+За разлику од `PYTHONWARNINGS`/`PYTHONPATH`, овај приступ захтева да циљ заиста дође до позива `breakpoint()`, али функционише и искључиво путем **споредних ефеката увоза** именованог модула (усмерите га на било који модул који се може увести — на пример, на модул постављен на почетак путање `PYTHONPATH` — чији код се извршава на највишем нивоу). Постављање вредности `PYTHONBREAKPOINT=0` потпуно онемогућава куку.
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Hakovanje pomoću promenljivih okruženja - elttam](https://www.elttam.com/blog/env/)
-- [2] [site — Kuka za konfiguraciju specifičnu za lokaciju](https://docs.python.org/3/library/site.html)
-- [3] [Python komandna linija i okruženje](https://docs.python.org/3/using/cmdline.html)
-- [4] [PEP 553 — Ugrađeni breakpoint() i PYTHONBREAKPOINT](https://peps.python.org/pep-0553/)
-- [5] [CPython interpreter REPL usmeravanje (`Modules/main.c`)](https://github.com/python/cpython/blob/v3.15.2/Modules/main.c)
-- [6] [CPython PyREPL izvršavanje datoteke za pokretanje (`Lib/_pyrepl/main.py`)](https://github.com/python/cpython/blob/v3.15.2/Lib/_pyrepl/main.py)
+- [1] [Хаковање помоћу променљивих окружења - elttam](https://www.elttam.com/blog/env/)
+- [2] [site — кука за конфигурацију специфичну за сајт](https://docs.python.org/3/library/site.html)
+- [3] [Командна линија и окружење језика Python](https://docs.python.org/3/using/cmdline.html)
+- [4] [PEP 553 — уграђена функција breakpoint() и променљива PYTHONBREAKPOINT](https://peps.python.org/pep-0553/)
+- [5] [CPython REPL рутирање интерпретатора (`Modules/main.c`)](https://github.com/python/cpython/blob/v3.15.2/Modules/main.c)
+- [6] [CPython PyREPL извршавање датотеке при покретању (`Lib/_pyrepl/main.py`)](https://github.com/python/cpython/blob/v3.15.2/Lib/_pyrepl/main.py)
 {{#include ../../../banners/hacktricks-training.md}}

@@ -2,22 +2,22 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Flipper Zero je prenosivi hardverski višenamenski alat koji podržava sledeće mogućnosti:<sup>[[1]](#references)</sup>
+Flipper Zero је преносиви хардверски мултиалат који подржава следеће могућности:<sup>[[1]](#references)</sup>
 
-- **Prijem, snimanje i ponovno emitovanje podržanih radio-signala:** [**Sub-GHz**](fz-sub-ghz.md)
-- **Čitanje, snimanje i emulacija podržanih NFC kartica:** [**NFC**](fz-nfc.md)
-- **Čitanje, snimanje i emulacija podržanih tagova od 125 kHz:** [**125 kHz RFID**](fz-125khz-rfid.md)
-- **Čitanje, snimanje i prenos infracrvenih signala:** [**Infracrveno**](fz-infrared.md)
-- **Čitanje, snimanje i emulacija podržanih iButton uređaja:** [**iButton**](../ibutton.md)
-- **Funkcionisanje kao BadUSB uređaj**
-- **Funkcionisanje kao U2F sigurnosni ključ**
-- **Pokretanje aplikacija i igara, kao što je Snake**
+- **Пријем, снимање и поновно емитовање подржаних радио-сигнала:** [**Суб-гигахерц**](fz-sub-ghz.md)
+- **Читање, снимање и емулација подржаних NFC картица:** [**NFC**](fz-nfc.md)
+- **Читање, снимање и емулација подржаних ознака од 125 kHz:** [**RFID од 125 kHz**](fz-125khz-rfid.md)
+- **Читање, снимање и емитовање инфрацрвених сигнала:** [**Инфрацрвено**](fz-infrared.md)
+- **Читање, снимање и емулација подржаних iButton уређаја:** [**iButton радње на Flipper Zero уређају**](fz-ibutton.md) (Dallas, Cyfral и Metakom). За више информација о контактним кључевима и магистрали 1-Wire погледајте [iButton](../ibutton.md).
+- **Ради као BadUSB уређај**
+- **Ради као U2F безбедносни кључ**
+- **Покреће апликације и игре као што је Snake**
 
-Za firmware, aplikacije, baze podataka i druge resurse koje održava zajednica, pogledajte kolekciju Awesome Flipper Zero.<sup>[[2]](#references)</sup>
+За фирмвер, апликације, базе података и друге ресурсе које одржава заједница погледајте колекцију Awesome Flipper Zero.<sup>[[2]](#references)</sup>
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Flipper Zero - Zvanični pregled proizvoda](https://flipper.net/)
-- [2] [GitHub - Odlični Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
+- [1] [Flipper Zero — званични преглед производа](https://flipper.net/)
+- [2] [GitHub — Awesome Flipper Zero](https://github.com/djsime1/awesome-flipperzero)
 
 {{#include ../../../banners/hacktricks-training.md}}

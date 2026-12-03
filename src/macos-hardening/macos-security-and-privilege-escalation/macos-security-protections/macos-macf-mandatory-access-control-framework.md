@@ -2,31 +2,31 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Osnovne informacije
+## <span class="translation-source-anchor" id="basic-information"></span>Osnovne informacije
 
-**MACF** je skraćenica za **Mandatory Access Control Framework** (okvir obavezne kontrole pristupa), bezbednosni sistem ugrađen u operativni sistem koji pomaže u zaštiti računara. Funkcioniše tako što postavlja **stroga pravila o tome ko ili šta može da pristupi određenim delovima sistema**, kao što su datoteke, aplikacije i sistemski resursi. Automatskim sprovođenjem ovih pravila, MACF obezbeđuje da samo ovlašćeni korisnici i procesi mogu da obavljaju određene radnje, čime se smanjuje rizik od neovlašćenog pristupa ili zlonamernih aktivnosti.
+**MACF** је скраћеница за **Mandatory Access Control Framework**, безбедносни систем уграђен у оперативни систем који помаже у заштити рачунара. Функционише тако што поставља **строга правила о томе ко или шта може да приступи одређеним деловима система**, као што су датотеке, апликације и системски ресурси. Аутоматским спровођењем ових правила, MACF осигурава да само овлашћени корисници и процеси могу да обављају одређене радње, чиме се смањује ризик од неовлашћеног приступа или злонамерних активности.
 
-Imajte na umu da MACF zapravo ne donosi odluke, već samo **presreće** radnje. Odluke prepušta **policy modulima** (kernel ekstenzijama) koje poziva, kao što su `AppleMobileFileIntegrity.kext`, `Quarantine.kext`, `Sandbox.kext`, `TMSafetyNet.kext` i `mcxalr.kext`.
+Имајте на уму да MACF заправо не доноси никакве одлуке, већ само **пресреће** радње; одлучивање препушта **модулима смерница** (екстензијама језгра) које позива, као што су `AppleMobileFileIntegrity.kext`, `Quarantine.kext`, `Sandbox.kext`, `TMSafetyNet.kext` и `mcxalr.kext`.
 
-- Policy može da sprovodi pravila (vraća vrednost različitu od 0 za neke operacije)
-- Policy može da nadgleda (vraća 0 kako se ne bi protivio, ali koristi hook da bi obavio neku radnju)
-- MACF statički policy instalira se pri pokretanju i NIKADA se ne uklanja
-- MACF dinamički policy instalira KEXT (`kextload`) i teoretski se može ukloniti komandom `kextunload`
-- U iOS-u su dozvoljeni samo statički policy-ji, a u macOS-u i statički i dinamički.<sup>[[7]](#references)</sup>
+- Смерница може да спроводи контролу (враћа вредност која није 0 за неке операције).
+- Смерница може да надгледа (враћа 0 како се не би успротивила, већ да би се прикључила куки и обавила нешто).
+- Статичка MACF смерница инсталира се при покретању и НИКАДА се не уклања.
+- Динамичку MACF смерницу инсталира KEXT (kextload) и теоретски се може уклонити помоћу kextunload-а.
+- У iOS-у су дозвољене само статичке смернице, а у macOS-у статичке и динамичке.<sup>[[7]](#references)</sup>
 
-### Tok
+### <span class="translation-source-anchor" id="flow"></span>Tok
 
-1. Proces izvršava syscall/mach trap
-2. Relevantna funkcija se poziva unutar kernela
-3. Funkcija poziva MACF
-4. MACF proverava policy module koji su u svom policy-ju zatražili hook za tu funkciju
-5. MACF poziva relevantne policy-je
-6. Policy-ji određuju da li dozvoljavaju ili odbijaju radnju
+1. Процес извршава системски позив или Mach trap.
+2. Одговарајућа функција се позива унутар језгра.
+3. Функција позива MACF.
+4. MACF проверава модуле смерница који су у својој смерници затражили да закаче ту функцију.
+5. MACF позива одговарајуће смернице.
+6. Смернице показују да ли дозвољавају или одбијају радњу.
 
 > [!CAUTION]
-> Samo Apple može da koristi MAC Framework KPI.
+> Само Apple може да користи MAC Framework KPI.
 
-Funkcije koje proveravaju dozvole pomoću MACF-a obično pozivaju makro `MAC_CHECK`. Na primer, syscall za kreiranje socket-a poziva funkciju `mac_socket_check_create`, koja poziva `MAC_CHECK(socket_check_create, cred, domain, type, protocol);`. Pored toga, makro `MAC_CHECK` definisan je u `security/mac_internal.h` kao:<sup>[[3]](#references)</sup>
+Функције које проверавају дозволе помоћу MACF-а обично позивају макро `MAC_CHECK`. На пример, у случају системског позива за креирање утичнице, позива се функција `mac_socket_check_create`, која позива `MAC_CHECK(socket_check_create, cred, domain, type, protocol);`. Поред тога, макро `MAC_CHECK` је дефинисан у security/mac_internal.h овако:<sup>[[3]](#references)</sup>
 ```c
 Resolver tambien MAC_POLICY_ITERATE, MAC_CHECK_CALL, MAC_CHECK_RSLT
 
@@ -44,7 +44,7 @@ Resolver tambien MAC_POLICY_ITERATE, MAC_CHECK_CALL, MAC_CHECK_RSLT
 } while (0)
 ```
 
-Imajte na umu da transformacijom `check` u `socket_check_create` i `args...` u `(cred, domain, type, protocol)` dobijate:
+Имајте на уму да се заменом `check` са `socket_check_create`, а `args...` са `(cred, domain, type, protocol)`, добија:
 
 ```c
 // Note the "##" just get the param name and append it to the prefix
@@ -61,7 +61,7 @@ Imajte na umu da transformacijom `check` u `socket_check_create` i `args...` u `
 } while (0)
 ```
 
-Proširivanje pomoćnih makroa prikazuje konkretan tok kontrole:
+Развијањем помоћних макроа види се конкретан ток управљања:
 
 ```c
 do {                                                // MAC_CHECK
@@ -104,18 +104,18 @@ do {                                                // MAC_CHECK
 } while (0);
 ```
 
-Drugim rečima, `MAC_CHECK(socket_check_create, ...)` prvo prolazi kroz statičke politike, uslovno zaključava i iterira kroz dinamičke politike, emituje DTrace probe oko svakog hook-a i objedinjuje povratne kodove svih hook-ova u jedan rezultat `error` pomoću `mac_error_select()`.
+Другим речима, `MAC_CHECK(socket_check_create, ...)` прво пролази кроз статичке политике, условно закључава и пролази кроз динамичке политике, емитује DTrace probe око сваке удице и своди повратне кодове свих удица на један резултат `error` помоћу функције `mac_error_select()`.
 
 
-### Oznake
+### <span class="translation-source-anchor" id="labels"></span>Ознаке
 
-MACF koristi **oznake**, koje zatim koriste politike prilikom odlučivanja da li treba da odobre pristup. Deklaracija strukture oznaka može se [pronaći ovde](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h), a koristi se unutar **`struct ucred`**, [ovde](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), u delu **`cr_label`**. Oznaka sadrži zastavice i određeni broj **slotova** koje **MACF politike mogu da koriste za alociranje pokazivača**. Na primer, Sandbox pokazuje na profil kontejnera.
+MACF користи **ознаке** које затим користе политике приликом провере да ли треба да одобре приступ. Код декларације структуре ознака можете [пронаћи овде](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h), која се затим користи унутар **`struct ucred`** , у делу [**овде**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), у пољу **`cr_label`** . Ознака садржи заставице и одређени број **слотова** које могу да користе **MACF политике за смештање показивача**. На пример, Sandbox указује на профил контејнера.
 
-## MACF politike
+## <span class="translation-source-anchor" id="macf-policies"></span>MACF политике
 
-MACF politika definiše **pravila i uslove koji se primenjuju pri određenim operacijama kernela**.
+MACF политика дефинише **правила и услове који се примењују током одређених операција језгра**.
 
-Kernel ekstenzija može da konfiguriše strukturu `mac_policy_conf`, a zatim da je registruje pozivanjem funkcije `mac_policy_register`. Iz [ovog izvora](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
+Екстензија језгра може да конфигурише структуру `mac_policy_conf`, а затим да је региструје позивом функције `mac_policy_register`. Из [овог места](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
 
 ```c
  #define mpc_t	struct mac_policy_conf *
@@ -154,11 +154,11 @@ struct mac_policy_conf {
 };
 ```
 
-Lako je identifikovati kernel ekstenzije koje konfigurišu ove politike proverom poziva `mac_policy_register`. Štaviše, pregledom disasembliranog koda ekstenzije moguće je pronaći i korišćenu strukturu `mac_policy_conf`.
+Лако је идентификовати екстензије језгра које конфигуришу ове политике тако што се провере позиви функције `mac_policy_register`. Поред тога, анализом асемблираног кода екстензије могуће је пронаћи и коришћену структуру `mac_policy_conf`.
 
-Imajte na umu da se MACF politike mogu registrovati i odregistrirati **dinamički**.
+Имајте на уму да MACF политике могу да се региструју и одјављују и **динамички**.
 
-Jedno od glavnih polja strukture `mac_policy_conf` jeste **`mpc_ops`**. Ovo polje određuje koje operacije su od interesa za politiku. Ima ih na stotine, pa je moguće postaviti sve unose na nulu, a zatim izabrati samo one koji su potrebni politici. Iz [ovog izvora](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
+Једно од главних поља структуре `mac_policy_conf` је **`mpc_ops`**. Ово поље одређује које су операције од интереса за политику. Има их на стотине, па је могуће нулирати све уносе, а затим изабрати само оне које су потребне политици. Од [овде](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
 
 ```c
 struct mac_policy_ops {
@@ -173,16 +173,16 @@ struct mac_policy_ops {
 [...]
 ```
 
-Skoro sve hook-ove će MACF pozvati kada se presretne neka od tih operacija. Međutim, hook-ovi **`mpo_policy_*`** su izuzetak, jer je **`mpo_hook_policy_init()`** callback koji se poziva prilikom registracije (dakle, nakon `mac_policy_register()`), dok se **`mpo_hook_policy_initbsd()`** poziva tokom kasne registracije, kada se BSD podsistem pravilno inicijalizuje.
+MACF ће позвати готово све удице када пресретне неку од тих операција. Међутим, удице **`mpo_policy_*`** су изузетак, јер је `mpo_hook_policy_init()` повратни позив који се извршава приликом регистрације (дакле, после `mac_policy_register()`), а `mpo_hook_policy_initbsd()` се позива током касније регистрације, када се BSD подсистем исправно иницијализује.
 
-Pored toga, bilo koji kext može da registruje hook **`mpo_policy_syscall`** kako bi izložio privatni **ioctl**-stil **interfejsa** za pozive. Zatim, user client može da pozove `mac_syscall` (#381) i kao parametre navede **naziv polise**, celobrojni **kôd** i opcione **argumente**.\
-Na primer, **`Sandbox.kext`** ovo često koristi.
+Поред тога, удицу **`mpo_policy_syscall`** свака kext екстензија може да региструје како би изложила приватни **ioctl** -сличан **интерфејс** за позиве. Затим ће кориснички клијент моћи да позове `mac_syscall` (#381) и као параметре наведе **назив политике** , целобројни **код** и опционе **аргументе**.\
+На пример, **`Sandbox.kext`** често користи ову могућност.
 
-Pregledom **`__DATA.__const*`** kext-a moguće je identifikovati strukturu `mac_policy_ops` koja se koristi prilikom registracije polise. Može se pronaći jer se njen pokazivač nalazi na određenom pomeraju unutar `mpo_policy_conf`, kao i po broju NULL pokazivača u toj oblasti.
+Прегледом одељка **`__DATA.__const*`** kext екстензије могуће је идентификовати структуру `mac_policy_ops` која се користи при регистрацији политике. Могуће ју је пронаћи зато што се њен показивач налази на одређеном помаку унутар `mpo_policy_conf`, као и на основу броја NULL показивача у том делу.
 
-Pored toga, moguće je dobiti listu kext-ova koji su konfigurisali polisu tako što se iz memorije izvuče struktura **`_mac_policy_list`**, koja se ažurira pri svakoj registraciji polise.
+Поред тога, листу kext екстензија које су конфигурисале политику могуће је добити и тако што се из меморије избаци структура **`_mac_policy_list`** , која се ажурира сваки пут када се региструје нека политика.
 
-Možete koristiti i alat `xnoop` za izlistavanje svih polisa registrovanih u sistemu:
+Можете користити и алатку `xnoop` да избаците све политике регистроване у систему:
 
 ```bash
 xnoop offline .
@@ -206,7 +206,7 @@ Type 'struct mac_policy_opns' is unrecognized - dumping as raw 64 bytes
 Dumping 64 bytes from 0xfffffff0448d72c8 
 ```
 
-A zatim izlistajte sve provere check policy-ja pomoću:
+Затим избаците све провере политике помоћу:
 
 ```bash
 Xn👀p> dump mac_policy_ops@0xfffffff044b0b9b0
@@ -236,28 +236,28 @@ mpo_mount_check_quotactl(@0x298): 0xfffffff046d725c4(PACed)
 ...
 ```
 
-## Inicijalizacija MACF-a u XNU-u
+## <span class="translation-source-anchor" id="macf-initialization-in-xnu"></span>Inicijalizacija MACF-a u XNU-u
 
-### Rano pokretanje i mac_policy_init()
+### <span class="translation-source-anchor" id="early-bootstrap-and-mac_policy_init"></span>Rano pokretanje i mac_policy_init()
 
-- MACF se inicijalizuje veoma rano. U `bootstrap_thread` (u XNU kodu za pokretanje), nakon `ipc_bootstrap`, XNU poziva `mac_policy_init()` (u `mac_base.c`).
-- `mac_policy_init()` inicijalizuje globalni `mac_policy_list` (niz ili listu mesta za politike) i postavlja infrastrukturu za MAC (Mandatory Access Control) unutar XNU-a.
-- Kasnije se poziva `mac_policy_initmach()`, koja obrađuje registraciju politika na strani kernela za ugrađene ili objedinjene politike.
+- MACF se inicijalizuje veoma rano. U `bootstrap_thread` (u XNU kodu za pokretanje), nakon `ipc_bootstrap`, XNU poziva `mac_policy_init()` (u `mac_base.c`).  
+- `mac_policy_init()` inicijalizuje globalni `mac_policy_list` (niz ili listu slotova za politike) i uspostavlja infrastrukturu za MAC (obaveznu kontrolu pristupa) u okviru XNU-a.  
+- Kasnije se poziva `mac_policy_initmach()`, koji obrađuje registraciju politika na strani jezgra za ugrađene ili objedinjene politike.
 
-### `mac_policy_initmach()` и учитавање „security extensions“
+### <span class="translation-source-anchor" id="mac_policy_initmach-and-loading-security-extensions"></span>`mac_policy_initmach()` i učitavanje „bezbednosnih proširenja“
 
-- `mac_policy_initmach()` прегледа kernel extensions (kexts) који су унапред учитани (или се налазе на листи за „policy injection“) и проверава њихов Info.plist тражећи кључ `AppleSecurityExtension`.
-- Kexts који у свом Info.plist-у имају `<key>AppleSecurityExtension</key>` (или `true`) сматрају се „security extensions“ — односно онима који имплементирају MAC policy или се повезују са MACF инфраструктуром.
-- Примери Apple kexts-а са тим кључем су **ALF.kext**, **AppleMobileFileIntegrity.kext (AMFI)**, **Sandbox.kext**, **Quarantine.kext**, **TMSafetyNet.kext**, **CoreTrust.kext**, **AppleSystemPolicy.kext** и други (као што сте већ навели).
-- Kernel обезбеђује да се ти kexts учитају рано, а затим током покретања позива њихове рутине за регистрацију (преко `mac_policy_register`), чиме их убацује у `mac_policy_list`.
+- `mac_policy_initmach()` ispituje unapred učitana proširenja jezgra (kext-ove) (ili ona na listi „ubacivanja politika“) i proverava da li se u njihovom Info.plist-u nalazi ključ `AppleSecurityExtension`.  
+- Kext-ovi koji u svom Info.plist-u navode `<key>AppleSecurityExtension</key>` (ili `true`) smatraju se „bezbednosnim proširenjima“ — tj. onima koja implementiraju MAC politiku ili se povezuju sa MACF infrastrukturom.  
+- Primeri Appleovih kext-ova koji imaju taj ključ obuhvataju **ALF.kext**, **AppleMobileFileIntegrity.kext (AMFI)**, **Sandbox.kext**, **Quarantine.kext**, **TMSafetyNet.kext**, **CoreTrust.kext**, **AppleSystemPolicy.kext** i druge (kao što ste već naveli).  
+- Jezgro obezbeđuje da se ti kext-ovi učitaju rano, a zatim tokom pokretanja poziva njihove rutine za registraciju (putem funkcije `mac_policy_register`), dodajući ih u `mac_policy_list`.
 
-  - Сваки policy модул (kext) обезбеђује структуру `mac_policy_conf`, са hooks (`mpc_ops`) за различите MAC операције (провере vnode-а, провере exec-а, ажурирање ознака итд.).
-  - Заставице за време учитавања могу да садрже `MPC_LOADTIME_FLAG_NOTLATE`, што значи „мора да се учита рано“ (па се каснији покушаји регистрације одбијају).
-  - Након регистрације, сваки модул добија handle и заузима место у `mac_policy_list`.
-  - Када се касније позове MAC hook (на пример, за приступ vnode-у, exec итд.), MACF пролази кроз све регистроване политике да би донео заједничку одлуку.
+  - Svaki modul politike (kext) obezbeđuje strukturu `mac_policy_conf`, sa priključnim funkcijama (`mpc_ops`) za razne MAC operacije (provere vnode-a, provere izvršavanja, ažuriranja oznaka itd.).  
+  - Zastavice vremena učitavanja mogu da obuhvataju `MPC_LOADTIME_FLAG_NOTLATE`, što znači „mora da se učita rano“ (pa se kasniji pokušaji registracije odbijaju).  
+  - Nakon registracije, svaki modul dobija ručicu i zauzima slot u `mac_policy_list`.  
+  - Kada se kasnije pozove MAC priključna funkcija (na primer, za pristup vnode-u, izvršavanje itd.), MACF prolazi kroz sve registrovane politike da bi doneo zajedničku odluku.
 
-- Конкретно, **AMFI** (Apple Mobile File Integrity) је такво security extension проширење. Његов Info.plist садржи `AppleSecurityExtension`, који га означава као security policy.
-- Као део покретања kernela, логика учитавања обезбеђује да „security policy“ (AMFI итд.) буде активна пре него што многи подсистеми почну да зависе од ње. На пример, kernel се „припрема за предстојеће задатке учитавањем … security policy-ја, укључујући AppleMobileFileIntegrity (AMFI), Sandbox и Quarantine policy.“ 
+- Konkretno, **AMFI** (Apple Mobile File Integrity) je takvo bezbednosno proširenje. Njegov Info.plist sadrži `AppleSecurityExtension`, čime se označava kao bezbednosna politika. 
+- Tokom pokretanja jezgra, logika za učitavanje jezgra obezbeđuje da je „bezbednosna politika“ (AMFI itd.) već aktivna pre nego što se mnogi podsistemi oslone na nju. Na primer, jezgro se „priprema za predstojeće zadatke učitavanjem … bezbednosne politike, uključujući AppleMobileFileIntegrity (AMFI), Sandbox i Quarantine policy“. 
 
 ```bash
 cd /System/Library/Extensions
@@ -272,11 +272,11 @@ find . -name Info.plist | xargs grep AppleSecurityExtension 2>/dev/null
 ./AppleSystemPolicy.kext/Contents/Info.plist:	<key>AppleSecurityExtension</key>
 ```
 
-## KPI zavisnost i com.apple.kpi.dsep u MAC policy kext-ovima
+## <span class="translation-source-anchor" id="kpi-dependency--comapplekpidsep-in-mac-policy-kexts"></span>KPI zavisnost i com.apple.kpi.dsep u kext-ovima MAC politika
 
-Kada pišete kext koji koristi MAC framework (tj. poziva `mac_policy_register()` itd.), morate da navedete zavisnosti od KPI-jeva (Kernel Programming Interfaces) kako bi kext linker (kxld) mogao da razreši te simbole. Dakle, da biste naveli da `kext` zavisi od MACF-a, to morate da naznačite u `Info.plist` pomoću `com.apple.kpi.dsep` (`find . Info.plist | grep AppleSecurityExtension`). Zatim će kext koristiti simbole kao što su `mac_policy_register`, `mac_policy_unregister` i pokazivači na MAC hook funkcije. Da bi se oni razrešili, morate da navedete `com.apple.kpi.dsep` kao zavisnost.
+Kada pišete kext koji koristi MAC okvir (tj. poziva `mac_policy_register()` itd.), morate da navedete zavisnosti od KPI-ja (interfejsa za programiranje jezgra) kako bi povezivač kext-ova (kxld) mogao da razreši te simbole. Dakle, da biste naveli da `kext` zavisi od MACF-a, morate to naznačiti u `Info.plist`-u pomoću `com.apple.kpi.dsep` (`find . Info.plist | grep AppleSecurityExtension`); zatim će se kext pozivati na simbole poput `mac_policy_register`, `mac_policy_unregister` i pokazivače na funkcije MAC priključnih tačaka. Da biste ih razrešili, morate da navedete `com.apple.kpi.dsep` kao zavisnost.
 
-Primer isečka iz Info.plist-a (unutar vašeg .kext):
+Primer isečka Info.plist datoteke (unutar vašeg .kext-a):
 
 ```xml
 <key>OSBundleLibraries</key>
@@ -295,9 +295,9 @@ Primer isečka iz Info.plist-a (unutar vašeg .kext):
 
 
 
-## MACF na modernim izdanjima macOS-a
+## <span class="translation-source-anchor" id="macf-on-modern-macos-releases"></span>MACF u savremenim izdanjima macOS-a
 
-Na modernom macOS-u, Apple-ove bezbednosne politike obično nije najbolje posmatrati kao labave, samostalne `.kext` pakete. Od **macOS 11**, kernel extensions se povezuju u **kernel collections**; na **Apple Silicon** uređajima ne postoji zaseban **SystemKC**, a kexts trećih strana mogu da se učitaju tek kada se ugrade u **Auxiliary Kernel Collection (AuxKC)** i nakon ponovnog pokretanja. Za MACF istraživanje to znači da je ugrađene politike kao što su **Sandbox**, **AMFI**, **AppleSystemPolicy**, **CoreTrust** ili **Quarantine** obično lakše izlistati pomoću `kmutil` nego zastarelim alatima kao što je `kextstat`.
+Na savremenom macOS-u, Apple-ovim bezbednosnim pravilima obično nije najbolje pristupati kao labavim, samostalnim paketima `.kext`. Od **macOS-a 11**, ekstenzije jezgra povezuju se u **kolekcije jezgra**; na uređajima sa **Apple Silicon** čipom ne postoji zaseban **SystemKC**, a kext-ovi trećih strana mogu da se učitaju tek kada se ugrade u **Auxiliary Kernel Collection (AuxKC)** i nakon ponovnog pokretanja. Za istraživanje MACF-a to znači da se ugrađena pravila, kao što su **Sandbox**, **AMFI**, **AppleSystemPolicy**, **CoreTrust** ili **Quarantine** , obično lakše mogu izlistati pomoću `kmutil` nego zastarelim alatima kao što je `kextstat`.
 
 ```bash
 # Loaded policies from the running kernel
@@ -309,16 +309,16 @@ kmutil inspect --show-fileset-entries   -B /System/Library/KernelCollections/Boo
 ```
 
 > [!TIP]
-> Na Apple Silicon-u, ako se security kext ne nalazi u BootKC-u, sledeće proverite AuxKC. To je obično korisnije nego tražiti zaseban bundle u `/System/Library/Extensions`.
+> Na uređajima sa Apple Silicon čipom, ako se bezbednosni kext ne nalazi u BootKC-u, sledeće proverite AuxKC. To je obično korisnije nego tražiti samostalni paket u direktorijumu `/System/Library/Extensions`.
 
-## MACF pozivi
+## <span class="translation-source-anchor" id="macf-callouts"></span>MACF pozivi
 
-Uobičajeno je naići na pozive MACF-a definisane u kodu, na primer u uslovnim blokovima **`#if CONFIG_MAC`**. Pored toga, unutar ovih blokova moguće je pronaći pozive `mac_proc_check*`, koji pozivaju MACF da **proveri dozvole** za izvršavanje određenih radnji. Takođe, format poziva MACF-a je: **`mac_<object>_<opType>_opName`**.
+Često se u kodu mogu pronaći pozivi ka MACF-u definisani u uslovnim blokovima: **`#if CONFIG_MAC`** . Pored toga, unutar ovih blokova mogu se pronaći pozivi `mac_proc_check*`, koji pozivaju MACF da **proveri dozvole** za izvršavanje određenih radnji. Pored toga, format MACF poziva je: **`mac_<object>_<opType>_opName`**.
 
 Objekat je jedan od sledećih: `bpfdesc`, `cred`, `file`, `proc`, `vnode`, `mount`, `devfs`, `ifnet`, `inpcb`, `mbuf`, `ipq`, `pipe`, `sysv[msg/msq/shm/sem]`, `posix[shm/sem]`, `socket`, `kext`.\
-`opType` je obično check, koji se koristi za dozvoljavanje ili odbijanje radnje. Međutim, moguće je pronaći i `notify`, koji omogućava kext-u da reaguje na datu radnju.
+`opType` je obično check, koji se koristi za dozvoljavanje ili odbijanje radnje. Međutim, može se naići i na `notify`, koji omogućava kext-u da reaguje na datu radnju.
 
-Primer možete pronaći na [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621):
+Primer možete pronaći u [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621):
 
 <pre class="language-c"><code class="lang-c">int
 mmap(proc_t p, struct mmap_args *uap, user_addr_t *retval)
@@ -336,7 +336,7 @@ mmap(proc_t p, struct mmap_args *uap, user_addr_t *retval)
 [...]
 </code></pre>
 
-Zatim, kod funkcije `mac_file_check_mmap` možete pronaći na [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174)
+Zatim je moguće pronaći kod funkcije `mac_file_check_mmap` u [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174)
 
 ```c
 mac_file_check_mmap(struct ucred *cred, struct fileglob *fg, int prot,
@@ -355,7 +355,7 @@ mac_file_check_mmap(struct ucred *cred, struct fileglob *fg, int prot,
 }
 ```
 
-Koji poziva makro `MAC_CHECK`, čiji se kod može pronaći na [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261)<sup>[[3]](#references)</sup>
+Ona poziva makro `MAC_CHECK`, čiji se kod može pronaći na [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261)<sup>[[3]](#references)</sup>
 
 ```c
 /*
@@ -377,10 +377,10 @@ Koji poziva makro `MAC_CHECK`, čiji se kod može pronaći na [https://github.co
 } while (0)
 ```
 
-Ova funkcija prolazi kroz registrovane politike i objedinjuje njihove rezultate pomoću `mac_error_select()`. Nulta vrednost koju vrati kasnija provera ne može da poništi ranije odbijanje; ako više politika odbije zahtev, funkcija bira grešku prema prioritetu (na primer, `EACCES` ima prednost nad `EPERM`).<sup>[[2]](#references)</sup>
+Ova funkcija prolazi kroz registrovana pravila i objedinjuje njihove rezultate pomoću `mac_error_select()`. Nulta povratna vrednost kasnije provere ne može da poništi ranije odbijanje; ako više pravila odbije zahtev, funkcija bira grešku prema prioritetu (na primer, `EACCES` pre `EPERM`).<sup>[[2]](#references)</sup>
 
 > [!TIP]
-> Ipak, imajte na umu da se svi MACF callback-ovi ne koriste samo za odbijanje radnji. Na primer, `mac_priv_grant` poziva makro [**MAC_GRANT**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L274), koji će dodeliti traženu privilegiju ako bilo koja politika vrati 0:
+> Međutim, imajte na umu da se svi MACF pozivi ne koriste samo za odbijanje radnji. Na primer, `mac_priv_grant` poziva makro [**MAC_GRANT**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L274), koji dodeljuje traženu privilegiju ako bilo koje pravilo vrati 0:
 >
 > ```c
 > /*
@@ -405,14 +405,14 @@ Ova funkcija prolazi kroz registrovane politike i objedinjuje njihove rezultate 
 > } while (0)
 > ```
 
-### priv_check & priv_grant
+### <span class="translation-source-anchor" id="priv_check--priv_grant"></span>priv_check i priv_grant
 
-Ovi pozivi služe za proveru i dodelu (desetina) **privilegija** definisanih u [**bsd/sys/priv.h**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/priv.h).\
-Neki kernel kod poziva `priv_check_cred()` iz [**bsd/kern/kern_priv.c**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_priv.c), prosleđujući KAuth kredencijale procesa i jednu od privilegija. Ta funkcija poziva `mac_priv_check` da proveri da li neka policy **uskraćuje** dodelu privilegije, a zatim poziva `mac_priv_grant` da proveri da li neka policy dodeljuje `privilege`.<sup>[[4]](#references)</sup>
+Ovi pozivi služe za proveru i dodelu desetina **privilegija** definisanih u [**bsd/sys/priv.h**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/priv.h).\
+Deo koda jezgra poziva `priv_check_cred()` iz [**bsd/kern/kern_priv.c**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_priv.c) sa KAuth akreditivima procesa i jednim od kodova privilegija, koji će pozvati `mac_priv_check` da proveri da li neko pravilo **odbija** dodelu privilegije, a zatim pozvati `mac_priv_grant` da proveri da li neko pravilo dodeljuje `privilege`.<sup>[[4]](#references)</sup>
 
 ### proc_check_syscall_unix
 
-Ovaj hook omogućava presretanje svih sistemskih poziva. U `bsd/dev/[i386|arm]/systemcalls.c` može se videti deklarisana funkcija [`unix_syscall`](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/dev/arm/systemcalls.c#L160C1-L167C25), koja sadrži ovaj kod:
+Ova kuka omogućava presretanje svih sistemskih poziva. U datoteci `bsd/dev/[i386|arm]/systemcalls.c` može se videti deklarisana funkcija [`unix_syscall`](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/dev/arm/systemcalls.c#L160C1-L167C25), koja sadrži sledeći kod:
 
 ```c
 #if CONFIG_MACF
@@ -425,13 +425,13 @@ Ovaj hook omogućava presretanje svih sistemskih poziva. U `bsd/dev/[i386|arm]/s
 #endif /* CONFIG_MACF */
 ```
 
-Što će proveriti u **bitmask**-u procesa koji poziva da li trenutni syscall treba da pozove `mac_proc_check_syscall_unix`. To je zato što se syscall-ovi pozivaju veoma često, pa je korisno izbeći pozivanje funkcije `mac_proc_check_syscall_unix` svaki put.
+On proverava **bitmasku** pozivajućeg procesa da bi utvrdio da li trenutni sistemski poziv treba da pozove `mac_proc_check_syscall_unix`. Razlog je to što se sistemski pozivi izvršavaju veoma često, pa je korisno izbeći pozivanje funkcije `mac_proc_check_syscall_unix` svaki put.
 
-Imajte na umu da funkciju `proc_set_syscall_filter_mask()`, koja postavlja bitmask syscall-ova u procesu, poziva Sandbox da bi postavio maske na sandbox-ovane procese.
+Imajte na umu da funkciju `proc_set_syscall_filter_mask()`, koja postavlja bitmasku sistemskih poziva u procesu, poziva Sandbox da bi postavio maske na sandboxovane procese.
 
-## MACF syscall-ovi koji su izloženi
+## <span class="translation-source-anchor" id="exposed-macf-syscalls"></span>Izloženi MACF sistemski pozivi
 
-Moguće je komunicirati sa MACF-om preko nekih syscall-ova definisanih u [security/mac.h](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac.h#L151):
+Moguće je komunicirati sa MACF-om preko nekih sistemskih poziva definisanih u [security/mac.h](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac.h#L151):
 
 ```c
 /*
@@ -458,57 +458,57 @@ __END_DECLS
 #endif /*__APPLE_API_PRIVATE*/
 ```
 
-Za ofanzivni reverse engineering, **`__mac_syscall`** je i dalje jedna od najboljih tačaka presretanja u userland-u. Prenosi **ime politike** (na primer `"Sandbox"` ili `"AMFI"`), **selektor/kod specifičan za politiku** i pokazivač na **neprozirni blok argumenata** koji će obraditi `mpo_policy_syscall`. Ovo je veoma korisno kada se prvo iz userland-a reverzno analizira nedokumentovana operacija, a tek kasnije prelazi na implementaciju u kernelu. Sandbox do njega često dolazi preko `__sandbox_ms`, a AMFI koristi isti mehanizam za odluke o dyld politici.<sup>[[2]](#references)[[5]](#references)</sup>
+Za ofanzivni reverzni inženjering, **`__mac_syscall`** je i dalje jedna od najboljih tačaka uskog grla u korisničkom prostoru. Prenosi **naziv politike** (na primer `"Sandbox"` ili `"AMFI"`), **selektor/kod specifičan za politiku** i pokazivač na **neprozirni blok argumenata** kojim će rukovati `mpo_policy_syscall`. Ovo je veoma korisno za reverzno analiziranje nedokumentovanih operacija najpre iz korisničkog prostora, a tek kasnije za prelazak na implementaciju u jezgru. Sandbox mu obično pristupa preko `__sandbox_ms`, a AMFI koristi isti mehanizam za odluke o dyld politici.<sup>[[2]](#references)[[5]](#references)</sup>
 
-## Praktične beleške za ofanzivno istraživanje
+## <span class="translation-source-anchor" id="practical-offensive-research-notes"></span>Praktične beleške za ofanzivno istraživanje
 
-Nedavne macOS ranjivosti retko direktno „zaobilaze MACF“. Umesto toga, obično zloupotrebljavaju **desinhronizaciju između odluke MACF / Sandbox / TCC i privilegovane radnje koja se izvršava kasnije**.
+Nedavne greške u macOS-u retko direktno „zaobilaze MACF“. Umesto toga, obično zloupotrebljavaju **desinhronizaciju između odluke MACF-a / Sandbox-a / TCC-a i privilegovane radnje koja se izvršava kasnije**.
 
-### Atributi pokretanja specifični za politiku kao MACF ulaz
+### <span class="translation-source-anchor" id="policy-specific-spawn-attributes-as-a-macf-input"></span>Atributi pokretanja specifični za politiku kao MACF ulaz
 
-`posix_spawnattr_setmacpolicyinfo_np()` dodaje ime politike i neprozirne bajtove zahtevu za `posix_spawn()`. XNU traži te bajtove prema `mpc_name` svake registrovane politike i prosleđuje ih exec-label hook-u te politike; hook za launch-constraints takođe čita odgovarajuće bajtove. Ovo je zaseban, napadaču dostupan ulazni put za MACF, različit od `__mac_syscall`. Proverite da li politika te bajtove tretira kao *dodatno ograničenje* ili im dozvoljava da zamene postojeću politiku roditelja ili izvršne datoteke.<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+`posix_spawnattr_setmacpolicyinfo_np()` pridružuje naziv politike i neprozirne bajtove zahtevu za `posix_spawn()`. XNU pronalazi te bajtove prema `mpc_name` svake registrovane politike i prosleđuje ih njenoj exec-label kuki; kuka za ograničenja pokretanja takođe čita odgovarajuće bajtove. Ovo je zaseban MACF ulazni put pod kontrolom napadača, odvojen od `__mac_syscall`. Proverite da li politika te bajtove tretira kao *dodatno ograničenje* ili im dozvoljava da zamene postojeću politiku roditelja ili izvršne datoteke.<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
 
-Za kontrolisani test, počnite sa ograničenim roditeljskim procesom i pokrenite isti child **bez atributa specifičnog za politiku i sa njim**. Uporedite efektivni pristup child procesa resursu koji roditelj ne može da koristi; samo uspešno pokretanje ne dokazuje da je granica probijena.<sup>[[12]](#references)[[13]](#references)</sup>
+Za kontrolisani test, počnite sa ograničenim roditeljskim procesom i pokrenite isto dete **bez** i **sa** atributom specifičnim za politiku. Uporedite efektivni pristup deteta resursu koji roditeljski proces ne može da koristi; samo uspešno pokretanje ne dokazuje da je granica probijena.<sup>[[12]](#references)[[13]](#references)</sup>
 
-Pri reverznom analiziranju politike pratite `mpo_cred_label_update_execve` i `mpo_proc_check_launch_constraints`, a zatim proverite da li pozivalac može da prosledi atribut.<sup>[[10]](#references)[[11]](#references)</sup> AMFI je istorijski prihvatao prosleđene launch constraints umesto ugrađenih; Sandbox je mogao da primeni imenovani ugrađeni profil na child proces umesto da sačuva ograničenja roditelja.<sup>[[13]](#references)[[12]](#references)</sup> Oba ponašanja su ispravljena, zato nemojte pretpostaviti da se bilo koje od njih javlja na aktuelnim sistemima.<sup>[[13]](#references)[[12]](#references)</sup>
+Prilikom reverznog analiziranja politike, pratite `mpo_cred_label_update_execve` i `mpo_proc_check_launch_constraints`, a zatim proverite da li pozivalac može da prosledi atribut.<sup>[[10]](#references)[[11]](#references)</sup> AMFI je ranije prihvatao prosleđena ograničenja pokretanja umesto ugrađenih; Sandbox je mogao da primeni imenovani ugrađeni profil na dete umesto da sačuva ograničenja roditeljskog procesa.<sup>[[13]](#references)[[12]](#references)</sup> Oba ponašanja su ispravljena, zato nemojte pretpostavljati da se bilo koje od njih javlja na aktuelnim sistemima.<sup>[[13]](#references)[[12]](#references)</sup>
 
-Pogledajte [analizu launch-constraints](macos-launch-environment-constraints.md) za AMFI slučaj i [Sandbox debugging](macos-sandbox/macos-sandbox-debug-and-bypass/) za testiranje efektivne politike child procesa.
+Pogledajte [analizu ograničenja pokretanja](macos-launch-environment-constraints.md) za slučaj AMFI-ja i [otklanjanje grešaka u Sandbox-u](macos-sandbox/macos-sandbox-debug-and-bypass/) za testiranje efektivne politike deteta.
 
-### Provere putanje u brokeru naspram stvarne privilegovane radnje
+### <span class="translation-source-anchor" id="broker-path-checks-vs-real-privileged-action"></span>Provere putanja posredničkog procesa naspram stvarne privilegovane radnje
 
-Čest obrazac je privilegovani daemon koji izvršava **proveru pre izvršavanja u userland-u** (na primer, `sandbox_check_by_audit_token()`) nad jednom verzijom putanje, a kasnije izvršava stvarni privilegovani cilj koristeći **drugačiju ili nekannoničnu putanju koju kontroliše napadač**. Nedavna istraživanja `diskarbitrationd` / `storagekitd` dobar su primer: **directory traversal** i **zamene symlink-a** omogućavaju napadaču da prođe proveru sandbox-a u daemon-u, a zatim montira preko osetljivih lokacija kao što je `~/Library/Application Support/com.apple.TCC`, pretvarajući ranjivost u **sandbox escape**, **lokalnu eskalaciju privilegija** ili **TCC bypass**, u zavisnosti od izabrane tačke montiranja.<sup>[[6]](#references)</sup>
+Čest obrazac je da privilegovani demon izvrši **proveru u korisničkom prostoru** (na primer `sandbox_check_by_audit_token()`) nad jednom verzijom putanje, a kasnije izvrši stvarnu privilegovanu radnju koristeći **drugačiju ili nek canonicalizovanu putanju pod kontrolom napadača**. Nedavna istraživanja procesa `diskarbitrationd` / `storagekitd` dobar su primer: **prolazak kroz direktorijume** uz **zamenu simboličkih veza** omogućava napadaču da prođe sandbox validaciju demona, a zatim montira preko osetljivih lokacija kao što je `~/Library/Application Support/com.apple.TCC`, pretvarajući grešku u **izlazak iz sandboxa**, **lokalno podizanje privilegija** ili **zaobilaženje TCC-a** , u zavisnosti od izabrane tačke montiranja.<sup>[[6]](#references)</sup>
 
-Pri proveri root broker-a dostupnih iz sandbox-a, prvo pretražite:
+Prilikom provere privilegovanih posredničkih procesa dostupnih iz sandboxa, najpre pretražite:
 
 - `sandbox_check`, `sandbox_check_by_audit_token`
 - `realpath`, `CFURL*`, pomoćne funkcije za kanonikalizaciju putanja
-- privilegovane ciljeve kao što su `mount`, `rename`, `copyfile`, XPC metode helper alata ili bilo šta što kasnije kao root pristupa putanjama koje kontroliše napadač
+- privilegovani odredišni pozivi kao što su `mount`, `rename`, `copyfile`, XPC metode pomoćnih alata ili bilo šta što kasnije, kao root, pristupa putanjama pod kontrolom napadača
 
-### Pouzdani posrednici sa privatnim entitlement-ima
+### <span class="translation-source-anchor" id="trusted-deputies-with-private-entitlements"></span>Pouzdani posrednici sa privatnim ovlašćenjima
 
-Još jedan praktičan obrazac je izbeći direktan napad na MACF hook-ove i umesto toga zloupotrebiti **pouzdan proces** koji već poseduje prava potrebna za prelazak granice. Nedavna istraživanja Safari/TCC dobar su primer: zanimljiv primitiv nije bio „isključiti TCC u kernelu“, već izmeniti lokalnu politiku/konfiguraciju tako da Apple-ovim potpisan proces sa **`com.apple.private.tcc.allow`** izvrši osetljivu radnju u vaše ime.<sup>[[8]](#references)</sup> U praksi, ciljevi visokog prioriteta za proveru su Apple daemon-i/aplikacije koji kombinuju:
+Drugi praktičan obrazac je izbegavanje direktnog napada na MACF kuke i umesto toga zloupotreba **pouzdanog procesa** koji već poseduje prava potrebna za prelazak granice. Nedavno istraživanje Safarija/TCC-a dobar je primer: zanimljiva primitiva nije bila „onemogućiti TCC u kernelu“, već izmeniti lokalnu politiku/konfiguraciju tako da Apple-ov proces sa potpisom, koji poseduje **`com.apple.private.tcc.allow`** , obavi osetljivu radnju u vaše ime.<sup>[[8]](#references)</sup> U praksi, mete od velike vrednosti za reviziju jesu Apple-ovi demoni/aplikacije koji objedinjuju:
 
-- **privatne entitlement-e** ili pristup nalik FDA-u
-- konfiguraciju / bazu podataka / tačku montiranja / datoteku politike u koju je moguće pisati
-- naknadnu osetljivu operaciju koju posreduje **Sandbox**, **AMFI**, **TCC** ili druga MACF politika
+- **privatna ovlašćenja** ili pristup sličan FDA-u
+- konfiguraciju / bazu podataka / tačku montiranja / datoteku politike u koju se može pisati
+- kasniju osetljivu operaciju posredovanu kroz **Sandbox**, **AMFI**, **TCC** ili drugu MACF politiku
 
-Za dublji reverse engineering specifičnih proizvoda, pogledajte posebne stranice o [macOS Sandbox](macos-sandbox/README.md) i [macOS TCC](macos-tcc/README.md).
+Za detaljnije obrnuto inženjerstvo specifično za proizvod pogledajte posebne stranice o [macOS Sandbox-u](macos-sandbox/README.md) i [macOS TCC-u](macos-tcc/README.md).
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [XNU — `security/mac_policy.h` (kompletny vektor operacija MACF politike)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
+- [1] [XNU — `security/mac_policy.h` (vektor svih operacija MACF politike)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`mac_policy_register`, `__mac_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)
 - [3] [XNU — `security/mac_internal.h` (makroi `MAC_CHECK` / `MAC_GRANT` / `MAC_POLICY_ITERATE`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_internal.h)
 - [4] [XNU — `bsd/sys/priv.h` (kodovi privilegija koje koriste `priv_check`/`priv_grant`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/priv.h)
-- [5] [AMFI Syscall (ofanzivna bezbednost)](https://www.offsec.com/blog/amfi-syscall/)
-- [6] [Otkrivanje Apple ranjivosti: revizija `diskarbitrationd` i `storagekitd`, 2. deo](https://blog.kandji.io/macos-audit-story-part2)
+- [5] [AMFI sistemski poziv (Offensive Security)](https://www.offsec.com/blog/amfi-syscall/)
+- [6] [Otkrivanje Apple-ovih ranjivosti: revizija diskarbitrationd-a i storagekitd-a, 2. deo](https://blog.kandji.io/macos-audit-story-part2)
 - [7] [XXR — alat za unakrsno referenciranje XNU-a](https://newosxbook.com/xxr/index.php)
 - [8] [Nova ranjivost u macOS-u, „HM Surf“, mogla bi da omogući neovlašćeni pristup podacima (Microsoft Security Blog)](https://www.microsoft.com/en-us/security/blog/2024/10/17/new-macos-vulnerability-hm-surf-could-lead-to-unauthorized-data-access/)
-- [9] [XNU — setter atributa politike za `posix_spawn`](https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/spawn/posix_spawn.c)
-- [10] [XNU — prosleđivanje exec-label atributa specifičnog za politiku](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_vfs.c)
-- [11] [XNU — prosleđivanje launch-constraints politike](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_process.c)
+- [9] [XNU — postavljač atributa politike za posix_spawn](https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/spawn/posix_spawn.c)
+- [10] [XNU — raspodela atributa exec-label specifičnih za politiku](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_vfs.c)
+- [11] [XNU — raspodela politike ograničenja pokretanja](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_process.c)
 - [12] [Izlazak iz Apple Sandbox-a pokretanjem izvršne datoteke](https://wts.dev/posts/sandbox-spawnattrs-escape/)
-- [13] [Zaobilaženje Launch Constraints-a u macOS-u](https://wts.dev/posts/bypassing-launch-constraints/)
+- [13] [Zaobilaženje ograničenja pokretanja u macOS-u](https://wts.dev/posts/bypassing-launch-constraints/)
 {{#include ../../../banners/hacktricks-training.md}}

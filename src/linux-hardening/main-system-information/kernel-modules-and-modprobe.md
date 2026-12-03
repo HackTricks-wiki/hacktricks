@@ -1,18 +1,18 @@
-# Zloupotreba kernel modula i modprobe-a
+# <span class="translation-source-anchor" id="kernel-modules-and-modprobe-abuse"></span>Zloupotreba modula kernela i komande modprobe
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Pogrešna podešavanja kernel modula i učitavanja modula
+## <span class="translation-source-anchor" id="kernel-module-and-module-loading-misconfigurations"></span>Pogrešna podešavanja modula kernela i njihovog učitavanja
 
-Podrška za kernel module predstavlja oblast visokog uticaja tokom pregleda eskalacije privilegija u Linuxu. Nemojte smatrati da je svaka poruka o nepotpisanom modulu sama po sebi dokaz mogućnosti eksploatacije, već je iskoristite da biste odgovorili na praktična pitanja.<sup>[[1]](#references)[[2]](#references)[[3]](#references)[[8]](#references)[[9]](#references)[[10]](#references)</sup>
+Podrška za module kernela predstavlja oblast visokog uticaja tokom provere eskalacije privilegija u Linuxu. Nemojte svaku poruku o nepotpisanom modulu smatrati dokazom mogućnosti zloupotrebe, već je iskoristite da odgovorite na praktična pitanja.<sup>[[1]](#references)[[2]](#references)[[3]](#references)[[8]](#references)[[9]](#references)[[10]](#references)</sup>
 
-- Može li trenutni korisnik da učitava module pomoću `sudo`, capabilities ili putanje do pomoćnog programa sa dozvolom za upis?
+- Može li trenutni korisnik da učitava module preko `sudo`, mogućnosti ili putanje do pomoćnog programa sa dozvolom za upis?
 - Da li je učitavanje modula i dalje omogućeno?
-- Da li je prinudna provera potpisa modula onemogućena?
-- Da li su direktorijumi modula, datoteke modula ili putanje konfiguracije `modprobe.d` dostupne za upis?<sup>[[16]](#references)</sup>
-- Da li mogu da se čitaju kernel logovi kako bi se potvrdilo šta se dogodilo?
+- Da li je provera potpisa modula onemogućena?
+- Da li je moguće upisivati u direktorijume modula, datoteke modula ili konfiguracione putanje `modprobe.d`?<sup>[[16]](#references)</sup>
+- Da li je moguće čitati evidenciju kernela kako bi se potvrdilo šta se dogodilo?
 
-Brza početna provera obuhvata sledeće provere statusa modula, potpisa, logovanja i stabla modula.<sup>[[1]](#references)[[2]](#references)[[6]](#references)[[8]](#references)</sup>
+Brza početna provera obuhvata sledeće provere statusa modula, potpisa, evidencije i stabla modula.<sup>[[1]](#references)[[2]](#references)[[6]](#references)[[8]](#references)</sup>
 
 ```bash
 uname -a
@@ -27,18 +27,18 @@ find /lib/modules/$(uname -r) -type d -writable -ls 2>/dev/null
 find /lib/modules/$(uname -r) -type f -name '*.ko*' -writable -ls 2>/dev/null
 ```
 
-Tumačenje:
+Interpretation:
 
-- `modules_disabled=1` znači da se moduli ne mogu ni učitavati ni uklanjati, a vrednost se ne može vratiti na `0` do ponovnog pokretanja sistema.<sup>[[1]](#references)</sup>
-- `module.sig_enforce=1` u komandnoj liniji kernela ili `CONFIG_MODULE_SIG_FORCE=y` zahteva ispravno potpisane module; u suprotnom, nepotpisani moduli mogu da se učitaju i označe kernel kao tainted.<sup>[[2]](#references)</sup>
-- `dmesg_restrict=0` ne postavlja nikakvo ograničenje za `dmesg`; kada je vrednost `1`, za pristup je potreban `CAP_SYSLOG`.<sup>[[1]](#references)</sup>
-- Putanje sa dozvolom za upis u okviru `/lib/modules/$(uname -r)/` su opasne jer `modprobe` pretražuje to stablo i podatke o zavisnostima kada učitava module.<sup>[[8]](#references)</sup>
+- Vrednost `modules_disabled=1` znači da se moduli ne mogu ni učitavati ni uklanjati, a vrednost se ne može vratiti na `0` pre ponovnog pokretanja.<sup>[[1]](#references)</sup>
+- Vrednost `module.sig_enforce=1` u komandnoj liniji kernela ili `CONFIG_MODULE_SIG_FORCE=y` zahteva ispravno potpisane module; u suprotnom, nepotpisani moduli mogu biti učitani i označiti kernel kao kompromitovan.<sup>[[2]](#references)</sup>
+- Vrednost `dmesg_restrict=0` ne ograničava pristup komandi `dmesg`; kada je vrednost `1`, pristup zahteva `CAP_SYSLOG`.<sup>[[1]](#references)</sup>
+- Putanje unutar `/lib/modules/$(uname -r)/` u koje je dozvoljeno upisivanje predstavljaju opasnost jer `modprobe` pretražuje to stablo i podatke o zavisnostima prilikom učitavanja modula.<sup>[[8]](#references)</sup>
 
-### Učitavanje modula i čitanje izlaza kernela
+### <span class="translation-source-anchor" id="loading-a-module-and-reading-kernel-output"></span>Učitavanje modula i čitanje izlaza kernela
 
-Ako imate legitimno ovlašćenje da učitate lokalni modul, `insmod` ubacuje tačno onu `.ko` datoteku koju navedete. Init funkcija modula pokreće se tokom učitavanja, a poruke zapisane pomoću `printk()` odlaze u bafer dnevnika kernela, koji se obično čita pomoću `dmesg`.<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Ako imate opravdano odobrenje za učitavanje lokalnog modula, `insmod` umeće tačno onu datoteku `.ko` koju navedete. Funkcija init modula pokreće se kao deo učitavanja, a poruke zapisane pomoću `printk()` dospevaju u bafer evidencije kernela, koji se obično čita pomoću komande `dmesg`.<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-Minimalni postupak pregleda koristi `modinfo` za proveru metapodataka, `insmod` i `rmmod` za učitavanje i uklanjanje modula, `lsmod` za potvrdu da je modul učitan, a `dmesg` za pregled dnevnika kernela.<sup>[[4]](#references)[[6]](#references)[[12]](#references)[[13]](#references)[[14]](#references)</sup>
+Minimalni postupak provere koristi `modinfo` za pregled metapodataka, `insmod` i `rmmod` za učitavanje i uklanjanje modula, `lsmod` za potvrdu da je modul učitan i `dmesg` za pregled evidencije kernela.<sup>[[4]](#references)[[6]](#references)[[12]](#references)[[13]](#references)[[14]](#references)</sup>
 
 ```bash
 ls -l ./example.ko
@@ -50,18 +50,18 @@ sudo rmmod example
 dmesg | tail -n 30
 ```
 
-Ako `sudo -l` dozvoljava `insmod`, `modprobe` ili omotač oko njih, smatrajte to kritičnim: `sudo -l` prikazuje privilegije korisnika koji ga je pozvao, a za učitavanje modula kernela potreban je `CAP_SYS_MODULE`. Pogledajte [Linux capabilities](../interesting-files-permissions/linux-capabilities.md#cap_sys_module) za direktne puteve zasnovane na capability-jima.<sup>[[3]](#references)[[9]](#references)[[10]](#references)</sup>
+Ako `sudo -l` dozvoljava korišćenje komande `insmod`, `modprobe` ili omotača oko njih, smatrajte to kritičnim: `sudo -l` prikazuje privilegije korisnika koji je pokrenuo komandu, a za učitavanje modula kernela potreban je `CAP_SYS_MODULE`. Pogledajte odeljak [Mogućnosti Linuxa](../interesting-files-permissions/linux-capabilities.md#cap_sys_module) za direktne načine zloupotrebe zasnovane na mogućnostima.<sup>[[3]](#references)[[9]](#references)[[10]](#references)</sup>
 
 ```bash
 sudo -l
 sudo /sbin/insmod ./example.ko
 ```
 
-### `insmod` dozvoljen preko sudo
+### <span class="translation-source-anchor" id="sudo-allowed-insmod"></span>Dozvola za `insmod` preko sudo
 
-Sudo pravilo koje korisniku dozvoljava da pokrene `insmod` nije isto što i dozvola za pokretanje uobičajenog administrativnog pomoćnog programa. Inicijalizacioni kod modula pokreće se prilikom njegovog učitavanja, pa je praktično pitanje pri proveri da li ovaj korisnik može da izabere ili izmeni modul koji se učitava.<sup>[[3]](#references)</sup>
+Pravilo za sudo koje korisniku dozvoljava pokretanje komande `insmod` nije uporedivo sa dozvolom za uobičajeni administrativni pomoćni program. Kod za inicijalizaciju modula pokreće se prilikom umetanja, pa je ključno pitanje za proveru da li taj korisnik može da izabere ili izmeni modul koji se učitava.<sup>[[3]](#references)</sup>
 
-Sledeći opšti tok provere ponavlja provere pregleda, učitavanja, stanja, evidencije i uklanjanja za dati modul.<sup>[[4]](#references)[[6]](#references)[[12]](#references)[[13]](#references)[[14]](#references)</sup>
+Sledeći uopšteni postupak provere ponavlja navedene provere pregleda, učitavanja, statusa, evidencije i uklanjanja za modul koji se razmatra.<sup>[[4]](#references)[[6]](#references)[[12]](#references)[[13]](#references)[[14]](#references)</sup>
 
 ```bash
 sudo -l
@@ -73,9 +73,9 @@ dmesg | tail -n 30
 sudo /sbin/rmmod candidate
 ```
 
-Ako korisnik može da obezbedi proizvoljan `.ko`, u ovlašćenoj proceni to treba tretirati kao potpunu kompromitaciju sistema. Bezbedniji operativni pristup je da se učitavanje modula ne delegira preko sudo; ako je to neizbežno, ograničite tačnu putanju, vlasništvo, dozvole, politiku potpisivanja i postupak uklanjanja.<sup>[[3]](#references)[[10]](#references)</sup>
+Ako korisnik može da obezbedi proizvoljnu datoteku `.ko`, u okviru ovlašćene procene ovo pravilo treba smatrati potpunom kompromitacijom sistema. Bezbedniji operativni pristup je da se učitavanje modula ne delegira preko sudo; ako je to neizbežno, ograničite tačnu putanju, vlasništvo, dozvole, pravila potpisivanja i postupak uklanjanja.<sup>[[3]](#references)[[10]](#references)</sup>
 
-Primer bezopasnog obrasca za izgradnju modula u kontrolisanoj laboratoriji, sa minimalnim izvornim kodom i Makefile datotekom, prikazan je u nastavku; oblik `make -C /lib/modules/$(uname -r)/build M=$PWD` prati dokumentovani kbuild postupak jezgra za spoljne module.<sup>[[5]](#references)[[7]](#references)</sup>
+За безазлен образац изградње модула у контролисаној лабораторији, испод су приказани минимални изворни код и Makefile; облик `make -C /lib/modules/$(uname -r)/build M=$PWD` прати документовани kbuild поступак за спољне модуле.<sup>[[5]](#references)[[7]](#references)</sup>
 
 ```c
 #include <linux/module.h>
@@ -105,7 +105,7 @@ clean:
 	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) clean
 ```
 
-Izgradnju i učitavanje obavljajte samo u ovlašćenom laboratorijskom okruženju; kbuild izgrađuje eksterni modul, a komande za učitavanje/uklanjanje pozivaju interfejse kernel modula.<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[7]](#references)</sup>
+Изградњу и учитавање обављајте само у овлашћеној лабораторији; kbuild гради спољни модул, а команде за учитавање и уклањање позивају интерфејсе модула језгра.<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[7]](#references)</sup>
 
 ```bash
 make
@@ -114,11 +114,11 @@ dmesg | tail -n 20
 sudo rmmod demo
 ```
 
-### Provere zloupotrebe `kernel.modprobe` / `modprobe_path`
+### <span class="translation-source-anchor" id="kernelmodprobe--modprobe_path-abuse-checks"></span>Провере злоупотребе `kernel.modprobe` / `modprobe_path`
 
-`kernel.modprobe` određuje userspace pomoćni program koji kernel izvršava za zahteve za automatsko učitavanje modula; ovaj sysctl utiče na automatsko učitavanje, a ne na eksplicitno umetanje modula. Ako napadač može da ga promeni tako da pokazuje na izvršnu datoteku u koju može da upisuje i pokrene zahtev za modul, taj pomoćni program postaje putanja do izvršavanja koda sa privilegijama. Postavljanje na prazan niz onemogućava zahteve za automatsko učitavanje; ako je `CONFIG_STATIC_USERMODEHELPER=y`, neprazna vrednost se zamenjuje putanjom statičkog pomoćnog programa ugrađenog tokom kompilacije.<sup>[[1]](#references)</sup>
+`kernel.modprobe` означава помоћни кориснички програм који језгро покреће при захтевима за аутоматско учитавање модула; овај sysctl утиче на аутоматско учитавање, а не на експлицитно уметање модула. Ако нападач може да га промени тако да указује на извршну датотеку у коју може да уписује, па затим покрене захтев за модулом, тај помоћни програм постаје путања за извршавање кода са привилегијама. Постављањем празног низа онемогућавају се захтеви за аутоматско учитавање; ако је `CONFIG_STATIC_USERMODEHELPER=y`, непразна вредност се замењује путањом статичког помоћног програма уграђеног приликом компајлирања.<sup>[[1]](#references)</sup>
 
-Proverite trenutnu putanju pomoćnog programa preko kernel sysctl interfejsa i pregledajte vlasništvo i dozvole cilja.<sup>[[1]](#references)</sup>
+Проверите тренутну путању помоћног програма преко sysctl интерфејса језгра и прегледајте власништво и режим приступа циљној датотеци.<sup>[[1]](#references)</sup>
 
 ```bash
 cat /proc/sys/kernel/modprobe 2>/dev/null
@@ -126,7 +126,7 @@ sysctl kernel.modprobe 2>/dev/null
 ls -l "$(cat /proc/sys/kernel/modprobe 2>/dev/null)" 2>/dev/null
 ```
 
-Proverite da li je moguće uticati na sysctl, delegirana sudo pravila ili capabilities datoteka.<sup>[[1]](#references)[[9]](#references)[[10]](#references)[[15]](#references)</sup>
+Проверите да ли се може утицати на sysctl, делегирана sudo правила или могућности датотеке.<sup>[[1]](#references)[[9]](#references)[[10]](#references)[[15]](#references)</sup>
 
 ```bash
 ls -l /proc/sys/kernel/modprobe
@@ -134,9 +134,9 @@ sudo -l | grep -E 'sysctl|tee|bash|sh|modprobe'
 getcap -r / 2>/dev/null | grep -E 'cap_sys_admin|cap_sys_module'
 ```
 
-Sledeći obrazac namenjen isključivo laboratoriji menja putanju pomoćnog programa i pokreće dokumentovani zahtev za automatsko učitavanje modula; koristite ga samo na izolovanom sistemu za koji imate ovlašćenje.<sup>[[1]](#references)</sup>
+Следећи образац намењен је искључиво лабораторијској употреби: мења путању помоћног програма и покреће документовани захтев за аутоматско учитавање модула; користите га само на изолованом, овлашћеном систему.<sup>[[1]](#references)</sup>
 
-Na aktuelnim Linux kernelima nemojte koristiti nepoznatu izvršnu datoteku kao generički okidač: zastarelo automatsko učitavanje modula za prilagođene binarne formate uklonjeno je u Linuxu 6.14, dok dokumentacija kernela navodi nepoznat tip datotečnog sistema kao putanju koja pokreće zahtev za automatsko učitavanje modula.<sup>[[1]](#references)[[11]](#references)</sup>
+У савременим језгрима Linux-а немојте користити непознату извршну датотеку као универзални окидач: наслеђено аутоматско учитавање модула за прилагођене бинарне формате уклоњено је у Linux-у 6.14, док документација језгра наводи непознат тип система датотека као путању за захтев аутоматског учитавања модула.<sup>[[1]](#references)[[11]](#references)</sup>
 
 ```bash
 # Example only: requires permission to write kernel.modprobe
@@ -149,13 +149,13 @@ sudo mount -t definitely-not-a-filesystem none /mnt 2>/dev/null || true
 cat /tmp/modprobe-helper-ran 2>/dev/null
 ```
 
-Na ojačanim sistemima, ovo bi trebalo da ne uspe kada dozvole sprečavaju neprivilegovano upisivanje u `kernel.modprobe`, kada putanja do pomoćnog programa nije upisiva ili kada je automatsko učitavanje modula onemogućeno.<sup>[[1]](#references)</sup>
+На ојачаним системима ово би требало да не успе ако дозволе спречавају непривилеговано уписивање у `kernel.modprobe`, ако путања помоћног програма није уписива или ако је аутоматско учитавање модула онемогућено.<sup>[[1]](#references)</sup>
 
-### Neprivilegovani AF_ALG okidač za automatsko učitavanje
+### <span class="translation-source-anchor" id="unprivileged-af_alg-autoload-trigger"></span>Непривилеговани окидач за аутоматско учитавање преко AF_ALG
 
-Okidač za sistem datoteka iznad koristi privilegovani `mount`.<sup>[[1]](#references)</sup> Kada su AF_ALG soketi dostupni, neprivilegovani korisnik umesto toga može da poveže jedan sa namerno nepostojećim tipom.<sup>[[17]](#references)[[18]](#references)</sup> `alg_bind()` zatim traži `algif-<type>` preko `request_module()`, što poziva konfigurisani pomoćni program za module.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Ovo i dalje radi nakon uklanjanja zastarelog automatskog učitavanja za nepoznate binarne formate u Linuxu 6.14.<sup>[[11]](#references)[[17]](#references)</sup> Očekivano je da `bind()` ne uspe jer tip ne postoji; proverite sporedni efekat pomoćnog programa, a ne povratnu vrednost soketa.<sup>[[17]](#references)[[18]](#references)</sup>
+Горњи окидач система датотека користи привилеговану команду `mount`.<sup>[[1]](#references)</sup> Тамо где су доступни AF_ALG сокети, непривилеговани позивалац уместо тога може да веже један за намерно непостојећи тип.<sup>[[17]](#references)[[18]](#references)</sup> `alg_bind()` затим захтева `algif-<type>` преко `request_module()`, који позива подешени помоћни програм за модуле.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Ово и даље функционише и након уклањања наслеђеног аутоматског учитавања за непознате бинарне формате у Linux-у 6.14, аутоматско учитавање.<sup>[[11]](#references)[[17]](#references)</sup> Неуспешан `bind()` је очекиван јер тип не постоји; проверите споредни ефекат помоћног програма, а не повратну вредност сокета.<sup>[[17]](#references)[[18]](#references)</sup>
 
-U ovlašćenom laboratorijskom okruženju prvo podesite kontrolisani pomoćni program ili pravilo `modprobe.d`, a zatim pokrenite jedan zahtev bez `sudo` ili `CAP_SYS_MODULE`.<sup>[[17]](#references)[[18]](#references)</sup> Python 3.6+ prihvata AF_ALG torku za povezivanje `(type, name)`.<sup>[[20]](#references)</sup>
+У овлашћеној лабораторији најпре подесите контролисани помоћни програм или правило `modprobe.d`, а затим покрените један захтев без `sudo` или `CAP_SYS_MODULE`.<sup>[[17]](#references)[[18]](#references)</sup> Python 3.6+ прихвата AF_ALG торку за везивање `(type, name)`.<sup>[[20]](#references)</sup>
 
 ```bash
 cat /proc/sys/kernel/modprobe
@@ -170,13 +170,13 @@ with socket.socket(socket.AF_ALG, socket.SOCK_SEQPACKET, 0) as s:
 PYCODE
 ```
 
-Ova putanja zahteva upotrebljiv AF_ALG socket i neprazan `kernel.modprobe`.<sup>[[1]](#references)[[18]](#references)</sup> Na kernelima sa `/proc/sys/crypto/af_alg_restrict`, vrednost `2` onemogućava kreiranje AF_ALG socket-a; vrednost `1` ograničava algoritme, ali ne zaustavlja zahtev za tipom koji nedostaje u `alg_bind()`.<sup>[[18]](#references)[[21]](#references)</sup> LSM može da odbije zahtev za modul pre pozivanja pomoćnog programa.<sup>[[19]](#references)</sup>
+Ова путања захтева употребљив AF_ALG сокет и непразну вредност `kernel.modprobe`.<sup>[[1]](#references)[[18]](#references)</sup> На језгрима која имају `/proc/sys/crypto/af_alg_restrict`, вредност `2` онемогућава креирање AF_ALG сокета; вредност `1` ограничава алгоритме, али не спречава захтев за непостојећи тип у `alg_bind()`.<sup>[[18]](#references)[[21]](#references)</sup> LSM може да одбије захтев за модулом пре него што се позове помоћни програм.<sup>[[19]](#references)</sup>
 
-### Zapisiva konfiguracija `modprobe.d` i `sudo modprobe -C`
+### <span class="translation-source-anchor" id="writable-modprobed-configuration-and-sudo-modprobe--c"></span>Уписива конфигурација `modprobe.d` и `sudo modprobe -C`
 
-Pre razrešavanja modula, `modprobe` čita `.conf` datoteke iz konfiguracionih direktorijuma kao što su `/etc/modprobe.d`, `/run/modprobe.d`, `/usr/local/lib/modprobe.d`, `/usr/lib/modprobe.d` i `/lib/modprobe.d`, redosledom prioriteta. Datoteka istog imena u direktorijumu višeg prioriteta potiskuje datoteku nižeg prioriteta. Još važnije, direktiva `install <module> <command>` pokreće proizvoljnu shell komandu **umesto** učitavanja tog modula. Zato zapisiva konfiguraciona putanja može dovesti do odloženog izvršavanja komandi sa akreditivima kasnijeg privilegovanog `modprobe` pozivaoca; sprovođenje potpisa kernel modula ne potvrđuje autentičnost ove userspace komande.<sup>[[16]](#references)</sup>
+Пре разрешавања модула, `modprobe` чита датотеке `.conf` из конфигурационих директоријума као што су `/etc/modprobe.d`, `/run/modprobe.d`, `/usr/local/lib/modprobe.d`, `/usr/lib/modprobe.d` и `/lib/modprobe.d`, редом првенства. Датотека истог имена у директоријуму вишег приоритета засениће датотеку нижег приоритета. Још важније, директива `install <module> <command>` покреће произвољну команду љуске **уместо** уметања тог модула. Стога уписива путања до конфигурације може постати одложено извршавање команди са акредитивима каснијег привилегованог позиваоца `modprobe`; примена потписа модула језгра не потврђује аутентичност ове корисничке команде.<sup>[[16]](#references)</sup>
 
-Proverite dozvole direktorijuma i datoteka, a zatim pregledajte efektivnu konfiguraciju. `modprobe -n -v` je bezbedan za proveru razrešavanja, jer režim probnog pokretanja ne učitava modul niti izvršava komandu `install`/`remove`. Prednost dajte `modprobe -c` u odnosu na zastareli zapis `--showconfig`, koji aktuelna dokumentacija kmod označava za uklanjanje nakon kmod 36.<sup>[[8]](#references)[[16]](#references)</sup>
+Проверите дозволе директоријума и датотека, а затим прегледајте ефективну конфигурацију. `modprobe -n -v` је безбедан за проверу резолуције јер режим пробног покретања не учитава модул нити извршава команду `install`/`remove`. Предност дајте команди `modprobe -c` уместо застарелог облика `--showconfig`, који је у актуелној документацији за kmod означен за уклањање након издања kmod 36.<sup>[[8]](#references)[[16]](#references)</sup>
 
 ```bash
 for d in /etc/modprobe.d /run/modprobe.d /usr/local/lib/modprobe.d /usr/lib/modprobe.d /lib/modprobe.d; do
@@ -191,7 +191,7 @@ modprobe -c 2>/dev/null | grep -E '^(install|remove|alias|blacklist)[[:space:]]'
 modprobe -n -v <module_name>
 ```
 
-Neograničeno sudo pravilo za `modprobe` može se iskoristiti čak i kada proizvoljne `.ko` datoteke ne mogu da prođu proveru potpisa: `-C` bira konfiguracioni direktorijum pod kontrolom napadača, iz kojeg proces pokrenut pomoću sudo može da izvrši komandu `install`.<sup>[[8]](#references)[[16]](#references)</sup>
+Неограничено sudo правило за `modprobe` може да се искористи чак и ако произвољне датотеке `.ko` не пролазе проверу потписа: `-C` бира директоријум конфигурације под контролом нападача, из којег процес покренут преко sudo-а може да изврши команду `install`.<sup>[[8]](#references)[[16]](#references)</sup>
 
 ```bash
 # Authorized lab proof for an unrestricted `sudo modprobe` rule
@@ -201,7 +201,7 @@ sudo /sbin/modprobe -C "$D" ht_probe
 cat /tmp/ht-modprobe-id
 ```
 
-Ako je direktorijum `modprobe.d` vidljiv kernelovom pomoćnom procesu upisiv, isti [AF_ALG autoload trigger](#unprivileged-af_alg-autoload-trigger) može odmah da pokrene direktivu `install algif-htprobe`, bez čekanja da administrator pozove `modprobe`.<sup>[[16]](#references)[[18]](#references)[[19]](#references)</sup> U ovlašćenom laboratorijskom okruženju, postavite bezopasnu marker komandu u upisivu datoteku `.conf`, proverite razrešavanje pomoću `modprobe -n -v algif-htprobe`, a zatim pokrenite gorenavedeni trigger.<sup>[[8]](#references)[[16]](#references)</sup> `modules_disabled=1` i sprovođenje potpisa modula blokiraju umetanje modula, ali ne i ovu userspace `install` komandu; prazan `kernel.modprobe` ili blokiran AF_ALG put sprečava ovu putanju za autoload.<sup>[[1]](#references)[[2]](#references)[[16]](#references)[[18]](#references)[[19]](#references)</sup>
+Ако је директоријум `modprobe.d` видљив помоћном програму језгра уписив, исти [окидач за аутоматско учитавање AF_ALG-а](#unprivileged-af_alg-autoload-trigger) може одмах да покрене директиву `install algif-htprobe`, без чекања да администратор позове `modprobe`.<sup>[[16]](#references)[[18]](#references)[[19]](#references)</sup> За овлашћено лабораторијско тестирање, ставите безопасну команду за означавање у уписиву датотеку `.conf`, проверите резолуцију помоћу `modprobe -n -v algif-htprobe`, а затим покрените горњи окидач.<sup>[[8]](#references)[[16]](#references)</sup> `modules_disabled=1` и провера потписа модула спречавају учитавање модула, али не и ову корисничку команду `install`; празан параметар `kernel.modprobe` или блокирана путања AF_ALG спречавају овај начин аутоматског учитавања.<sup>[[1]](#references)[[2]](#references)[[16]](#references)[[18]](#references)[[19]](#references)</sup>
 
 ```bash
 printf '%s\n' 'install algif-htprobe /bin/sh -c "id > /tmp/ht-modprobe-id"' > /etc/modprobe.d/zz-htprobe.conf
@@ -209,13 +209,13 @@ modprobe -n -v algif-htprobe
 # Run the AF_ALG trigger above, then inspect /tmp/ht-modprobe-id.
 ```
 
-Za ublažavanje rizika, nemojte preko sudo-a dozvoliti `modprobe` bez ograničenja argumenata, sve konfiguracione direktorijume držite u vlasništvu root-a i bez prava upisa, i proveravajte neočekivane direktive `install`/`remove`. Kada pouzdani administrativni postupak mora da zaobiđe takve direktive za jedan modul, `modprobe --ignore-install` ignoriše ih za taj modul, ali zavisnosti i dalje mogu imati sopstvene komande.<sup>[[8]](#references)[[16]](#references)</sup>
+Да бисте ублажили ризик, не додељујте преко sudo-а право на покретање `modprobe` без ограничења аргумената, уверите се да су сви директоријуми конфигурације у власништву root-а и да нису уписиви, и проверите неочекиване директиве `install`/`remove`. Када поуздан административни поступак мора да заобиђе такве директиве за један модул, `modprobe --ignore-install` их игнорише за тај именовани модул, али зависности и даље могу имати сопствене команде.<sup>[[8]](#references)[[16]](#references)</sup>
 
-### Provera direktorijuma `/lib/modules` sa pravom upisa
+### <span class="translation-source-anchor" id="writable-libmodules-review"></span>Провера уписивости директоријума `/lib/modules`
 
-Direktorijumi modula u koje je moguće upisivati mogu omogućiti zamenu modula, postavljanje zlonamernih modula ili zloupotrebu automatskog učitavanja, u zavisnosti od toga kako se `modprobe` kasnije poziva; `modprobe` pretražuje `/lib/modules/$(uname -r)` i koristi podatke o zavisnostima prilikom razrešavanja modula.<sup>[[8]](#references)</sup>
+Уписиви директоријуми модула могу омогућити замену модула, постављање злонамерних модула или злоупотребу аутоматског учитавања, у зависности од тога како се касније позива `modprobe`; `modprobe` претражује `/lib/modules/$(uname -r)` и користи податке о зависностима приликом разрешавања модула.<sup>[[8]](#references)</sup>
 
-Proverite datoteke modula i metapodatke o zavisnostima/aliasima u stablu modula izdanja aktivnog kernela, da biste pronašli one в koje је moguće upisivati.<sup>[[8]](#references)</sup>
+Проверите уписиве датотеке модула и метаподатке зависности/алијаса у стаблу модула активног издања језгра.<sup>[[8]](#references)</sup>
 
 ```bash
 KREL="$(uname -r)"
@@ -224,7 +224,7 @@ find "/lib/modules/$KREL" -type f -name '*.ko*' -writable -ls 2>/dev/null
 find "/lib/modules/$KREL" -type f \( -name 'modules.dep' -o -name 'modules.alias' -o -name 'modules.order' \) -writable -ls 2>/dev/null
 ```
 
-Ako pronađete sadržaj modula u koji je moguće upisivati, proverite kako `modprobe` razrešava zavisnosti i kako `modinfo` prikazuje metapodatke modula.<sup>[[8]](#references)[[12]](#references)</sup>
+Ако пронађете уписив садржај модула, проверите како `modprobe` разрешава зависности и како `modinfo` приказује метаподатке модула.<sup>[[8]](#references)[[12]](#references)</sup>
 
 ```bash
 modprobe --show-depends <module_name> 2>/dev/null
@@ -232,18 +232,18 @@ modinfo <module_name> 2>/dev/null
 grep -R "<module_name>" /lib/modules/$(uname -r)/modules.* 2>/dev/null
 ```
 
-Odbrambene napomene:
+Безбедносне напомене:
 
-- Obezbedite da je `/lib/modules` u vlasništvu `root:root` i da korisnici nemaju dozvolu za upis.<sup>[[8]](#references)</sup>
-- Postavite `kernel.modules_disabled=1` nakon pokretanja sistema, gde je to operativno moguće.<sup>[[1]](#references)</sup>
-- Nametnite potpisivanje modula na sistemima kojima su potrebni moduli koji se mogu učitavati.<sup>[[2]](#references)</sup>
-- Pratite upise u `/proc/sys/kernel/modprobe`, `/lib/modules` i konfiguracione direktorijume `modprobe.d`, kao i neočekivano pokretanje komandi `insmod`/`modprobe`.<sup>[[1]](#references)[[8]](#references)[[16]](#references)</sup>
+- Нека директоријум `/lib/modules` буде у власништву `root:root` и неуписив за кориснике.<sup>[[8]](#references)</sup>
+- Поставите `kernel.modules_disabled=1` након покретања система, кад год је то оперативно могуће.<sup>[[1]](#references)</sup>
+- На системима којима су потребни модули који се могу учитати, захтевајте потписивање модула.<sup>[[2]](#references)</sup>
+- Надгледајте уписивање у `/proc/sys/kernel/modprobe`, `/lib/modules` и директоријуме конфигурације `modprobe.d`, као и неочекивано покретање команди `insmod`/`modprobe`.<sup>[[1]](#references)[[8]](#references)[[16]](#references)</sup>
 
 
 
-## Trijaža rootkita zasnovanih na modulima
+## <span class="translation-source-anchor" id="module-based-rootkit-triage"></span>Тријажа руткита заснованих на модулима
 
-Zlonamerni modul može da zakači syscalls, VFS ili prikaze `/proc`, mrežne putanje ili provere akreditiva kako bi sakrio procese i datoteke, preusmerio saobraćaj ili presreo tajne. Može i da se ukloni sa liste modula koju prikazuje `lsmod`. Postojanost može da se obezbedi pomoću aliasa ili pravila za instalaciju u `modprobe.d`, direktorijuma `/etc/modules-load.d`, systemd jedinice, sadržaja initramfs-a ili zamenom legitimne `.ko` datoteke. Uobičajen rezultat komande `lsmod` predstavlja koristan dokaz, ali kompromitacija na nivou kernela može učiniti liste koje obezbeđuje kernel nepouzdanim. Uporedite učitane module, datoteke na disku, konfiguraciju pokretanja sistema, evidenciju učitavanja modula i pouzdanu eksternu telemetriju.
+Злонамерни модул може да пресреће системске позиве, VFS или приказе у `/proc`, мрежне путање или провере акредитива како би сакрио процесе и датотеке, преусмерио саобраћај или пресрео тајне. Такође може да се уклони са списка модула који приказује `lsmod`. Постојаност се може остварити помоћу алијаса или правила за инсталацију у `modprobe.d`, директоријума `/etc/modules-load.d`, системске јединице systemd, садржаја initramfs-а или заменом легитимне датотеке `.ko`. Уобичајен резултат команде `lsmod` представља користан доказ, али компромитација на нивоу језгра може учинити спискове које језгро пружа непоузданим. Упоредите учитане модуле, датотеке на диску, конфигурацију покретања, евиденције учитавања модула и поуздану спољну телеметрију.
 
 ```bash
 cat /proc/modules
@@ -255,31 +255,31 @@ journalctl -k -b | grep -Ei 'module|taint|signature|lockdown'
 cat /proc/sys/kernel/tainted
 ```
 
-Pregledajte neočekivane nazive modula, putanje, zavisnosti, potpise i vreme učitavanja. Poruke o kernel taint-u i nepotpisanim modulima jesu tragovi, ali ne i dokaz rootkit-a. Ako se sumnja na rootkit, prikupite dokaze iz pouzdane slike ili okruženja za oporavak pre nego što se oslonite na izlaz aktivnog kernela. Stranica [procene ranjivosti kernela](kernel-vulnerability-assessment.md) obrađuje izloženost konfiguracije i dijagnostike, uključujući tracefs i zakačene BPF objekte.
+Проверите неочекивана имена модула, путање, зависности, потписе и времена учитавања. Поруке о означавању језгра као компромитованог и о непотписаним модулима могу бити трагови, али нису доказ постојања руткита. Ако се сумња на руткит, прикупите доказе из поуздане слике система или окружења за опоравак пре него што се ослоните на излаз активног језгра. На страници [процене рањивости језгра](kernel-vulnerability-assessment.md) обрађују се конфигурација и изложеност дијагностичких података, укључујући tracefs и прикачене BPF објекте.
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Dokumentacija za /proc/sys/kernel/ — Dokumentacija Linux kernela](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
-- [2] [Mogućnost potpisivanja kernel modula — Dokumentacija Linux kernela](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)
-- [3] [init_module(2) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man2/init_module.2.html)
-- [4] [insmod(8) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man8/insmod.8.html)
-- [5] [Osnove upravljačkih programa — Dokumentacija Linux kernela](https://docs.kernel.org/driver-api/basics.html)
-- [6] [Beleženje poruka pomoću printk — Dokumentacija Linux kernela](https://docs.kernel.org/core-api/printk-basics.html)
-- [7] [Izgradnja eksternih modula — Dokumentacija Linux kernela](https://docs.kernel.org/kbuild/modules.html)
-- [8] [modprobe(8) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man8/modprobe.8.html)
-- [9] [sudo(8) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man8/sudo.8.html)
-- [10] [capabilities(7) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html)
-- [11] [Spoji oznaku 'execve-v6.14-rc1' — torvalds/linux](https://github.com/torvalds/linux/commit/fadc3ed9ce1cd9ecc5c8be8875f7ec11ab3a7ebe)
-- [12] [modinfo(8) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man8/modinfo.8.html)
-- [13] [lsmod(8) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man8/lsmod.8.html)
-- [14] [rmmod(8) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man8/rmmod.8.html)
-- [15] [getcap(8) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man8/getcap.8.html)
-- [16] [modprobe.d(5) — Stranica priručnika za Linux](https://man7.org/linux/man-pages/man5/modprobe.d.5.html)
-- [17] [Oživljavanje tehnike modprobe_path: zaobilaženje zakrpe za search_binary_handler() — Theori](https://theori.io/blog/reviving-the-modprobe-path-technique-overcoming-search-binary-handler-patch)
-- [18] [AF_ALG povezivanje i zahtev za modul — izvorni kod Linux kernela](https://github.com/torvalds/linux/blob/master/crypto/af_alg.c)
-- [19] [Pozivanje pomoćnog programa modula — izvorni kod Linux kernela](https://github.com/torvalds/linux/blob/master/kernel/module/kmod.c)
-- [20] [socket — Dokumentacija za Python](https://docs.python.org/3/library/socket.html)
-- [21] [/proc/sys/crypto/ — Dokumentacija Linux kernela](https://docs.kernel.org/admin-guide/sysctl/crypto.html)
+- [1] [Документација за /proc/sys/kernel/ — документација језгра Линукса](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
+- [2] [Механизам за потписивање модула језгра — документација језгра Линукса](https://www.kernel.org/doc/html/latest/admin-guide/module-signing.html)
+- [3] [init_module(2) — приручник за Линукс](https://man7.org/linux/man-pages/man2/init_module.2.html)
+- [4] [insmod(8) — приручник за Линукс](https://man7.org/linux/man-pages/man8/insmod.8.html)
+- [5] [Основе управљачких програма — документација језгра Линукса](https://docs.kernel.org/driver-api/basics.html)
+- [6] [Евидентирање порука помоћу printk — документација језгра Линукса](https://docs.kernel.org/core-api/printk-basics.html)
+- [7] [Изградња спољних модула — документација језгра Линукса](https://docs.kernel.org/kbuild/modules.html)
+- [8] [modprobe(8) — приручник за Линукс](https://man7.org/linux/man-pages/man8/modprobe.8.html)
+- [9] [sudo(8) — приручник за Линукс](https://man7.org/linux/man-pages/man8/sudo.8.html)
+- [10] [capabilities(7) — приручник за Линукс](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+- [11] [Спојање ознаке „execve-v6.14-rc1“ — torvalds/linux](https://github.com/torvalds/linux/commit/fadc3ed9ce1cd9ecc5c8be8875f7ec11ab3a7ebe)
+- [12] [modinfo(8) — приручник за Линукс](https://man7.org/linux/man-pages/man8/modinfo.8.html)
+- [13] [lsmod(8) — приручник за Линукс](https://man7.org/linux/man-pages/man8/lsmod.8.html)
+- [14] [rmmod(8) — приручник за Линукс](https://man7.org/linux/man-pages/man8/rmmod.8.html)
+- [15] [getcap(8) — приручник за Линукс](https://man7.org/linux/man-pages/man8/getcap.8.html)
+- [16] [modprobe.d(5) — приручник за Линукс](https://man7.org/linux/man-pages/man5/modprobe.d.5.html)
+- [17] [Оживљавање технике modprobe_path: заобилажење закрпе search_binary_handler() — Theori](https://theori.io/blog/reviving-the-modprobe-path-technique-overcoming-search-binary-handler-patch)
+- [18] [AF_ALG везивање и захтев за модул — изворни код језгра Линукса](https://github.com/torvalds/linux/blob/master/crypto/af_alg.c)
+- [19] [Позивање помоћног програма за модуле — изворни код језгра Линукса](https://github.com/torvalds/linux/blob/master/kernel/module/kmod.c)
+- [20] [socket — документација за Python](https://docs.python.org/3/library/socket.html)
+- [21] [/proc/sys/crypto/ — документација за Linux kernel](https://docs.kernel.org/admin-guide/sysctl/crypto.html)
 {{#include ../../banners/hacktricks-training.md}}

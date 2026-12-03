@@ -1,38 +1,38 @@
-# Trikovi sa ZIP-ovima
+# <span class="translation-source-anchor" id="zips-tricks"></span>Trikovi sa ZIP arhivama
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-**Alati komandne linije** za upravljanje **ZIP datotekama** neophodni su za dijagnostikovanje, popravku i probijanje ZIP datoteka. Evo nekoliko ključnih uslužnih programa:<sup>[[1]](#references)</sup>
+**Alati komandne linije** za upravljanje **ZIP datotekama** neophodni su za dijagnostiku, popravku i razbijanje ZIP datoteka. Evo nekoliko važnih alatki:<sup>[[1]](#references)</sup>
 
 - **`unzip`**: Otkriva zašto ZIP datoteka možda ne može da se raspakuje.
 - **`zipdetails -v`**: Pruža detaljnu analizu polja formata ZIP datoteke.<sup>[[3]](#references)</sup>
-- **`zipinfo`**: Prikazuje sadržaj ZIP datoteke bez raspakivanja.
+- **`zipinfo`**: Prikazuje sadržaj ZIP datoteke bez njegovog raspakivanja.
 - **`zip -F input.zip --out output.zip`** i **`zip -FF input.zip --out output.zip`**: Pokušavaju da poprave oštećene ZIP datoteke.
-- **[fcrackzip](https://github.com/hyc/fcrackzip)**: Alat za napade rečnikom i brute-force napade na ZIP lozinke; izvodljivost zavisi od prostora za pretragu lozinki.<sup>[[15]](#references)</sup>
+- **[fcrackzip](https://github.com/hyc/fcrackzip)**: Alatka za napade rečnikom i grubom silom na ZIP lozinke; izvodljivost zavisi od prostora mogućih lozinki.<sup>[[15]](#references)</sup>
 
-[Specifikacija formata Zip datoteke](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT) pruža sveobuhvatne detalje o strukturi i standardima ZIP datoteka.<sup>[[4]](#references)</sup>
+[Specifikacija formata Zip datoteke](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT) pruža sveobuhvatne pojedinosti o strukturi i standardima ZIP datoteka.<sup>[[4]](#references)</sup>
 
-Tradicionalne ZIP datoteke zaštićene lozinkom uglavnom ostavljaju nazive datoteka i njihove veličine vidljivim, za razliku od režima šifrovanja zaglavlja koje podržavaju RAR i 7z. Napad poznatim otvorenim tekstom na ZipCrypto oporavlja **interne ključeve za šifrovanje**, a ne nužno originalnu lozinku; ti ključevi su dovoljni za dešifrovanje stavki šifrovanih istom lozinkom.<sup>[[13]](#references)</sup> Za napad su potrebni poznati bajtovi toka **pre šifrovanja**: kod sačuvane stavke to su bajtovi originalne datoteke, dok su kod DEFLATE stavke to komprimovani bajtovi, za čije dobijanje može biti potrebno ponovno kreiranje potpuno istog izlaza kompresije.<sup>[[13]](#references)[[14]](#references)</sup> Pogledajte [Known plaintext ZIP attack](../../../generic-hacking/brute-force.md#known-plaintext-zip-attack) za praktičan postupak. Za osnovne informacije o kriptoanalizi pogledajte [the paper](https://math.ucr.edu/~mike/zipattacks.pdf) i [walk-through](https://www.hackthissite.org/articles/read/793).<sup>[[11]](#references)[[12]](#references)</sup> Ovaj ZipCrypto napad ne može da se primeni na AES-om šifrovane ZIP stavke.<sup>[[13]](#references)</sup>
+Tradicionalne ZIP datoteke zaštićene lozinkom uglavnom ostavljaju nazive datoteka i njihove veličine vidljivim, za razliku od režima šifrovanja zaglavlja koje podržavaju RAR i 7z. Napad poznatim otvorenim tekstom na ZipCrypto oporavlja **interne ključeve za šifrovanje**, a ne nužno originalnu lozinku; ti ključevi su dovoljni za dešifrovanje stavki šifrovanih istom lozinkom.<sup>[[13]](#references)</sup> Napad zahteva poznavanje bajtova toka **pre šifrovanja**: kod nekompresovane stavke to su bajtovi originalne datoteke, dok su kod DEFLATE stavke to kompresovani bajtovi, što može zahtevati ponovno stvaranje potpuno istog rezultata kompresije.<sup>[[13]](#references)[[14]](#references)</sup> Pogledajte [napad poznatim otvorenim tekstom na ZIP](../../../generic-hacking/brute-force.md#known-plaintext-zip-attack) za praktičan postupak. Za pozadinu kriptoanalize pogledajte [rad](https://math.ucr.edu/~mike/zipattacks.pdf) i [vodič](https://www.hackthissite.org/articles/read/793).<sup>[[11]](#references)[[12]](#references)</sup> Ovaj napad ZipCrypto ne može da se primeni na AES-šifrovane ZIP stavke.<sup>[[13]](#references)</sup>
 
 ---
 
-## Trikovi za otežavanje reverznog inženjeringa u APK-ovima pomoću izmenjenih ZIP zaglavlja
+## <span class="translation-source-anchor" id="anti-reversing-tricks-in-apks-using-manipulated-zip-headers"></span>Trikovi protiv obrnutog inženjerstva u APK-ovima pomoću izmenjenih ZIP zaglavlja
 
-Moderni Android malware dropperi koriste neispravne ZIP metapodatke kako bi omeli statičke alate (jadx/apktool/unzip), a da APK pritom ostane instalabilan na uređaju. Najčešći trikovi su:<sup>[[2]](#references)</sup>
+Savremeni dropperi za Android malver koriste neispravne ZIP metapodatke da bi omeli statičke alatke (jadx/apktool/unzip), a da APK i dalje može da se instalira na uređaj. Najčešći trikovi su:<sup>[[2]](#references)</sup>
 
-- Lažno šifrovanje postavljanjem bita 0 u ZIP General Purpose Bit Flag (GPBF)
-- Zloupotreba velikih/prilagođenih Extra polja radi zbunjivanja parsera
-- Sukobi imena datoteka i direktorijuma radi skrivanja stvarnih artefakata (npr. direktorijum nazvan `classes.dex/` pored stvarnog `classes.dex`)
+- Lažno šifrovanje postavljanjem bita 0 ZIP zastavice opšte namene (GPBF)
+- Zloupotreba velikih/prilagođenih dodatnih polja radi zbunjivanja parsera
+- Sukobi imena datoteka i direktorijuma radi skrivanja stvarnih artefakata (npr. direktorijum pod nazivom `classes.dex/` pored stvarne datoteke `classes.dex`)
 
-### 1) Lažno šifrovanje (postavljen GPBF bit 0) bez stvarne kriptografije
+### <span class="translation-source-anchor" id="1-fake-encryption-gpbf-bit-0-set-without-real-crypto"></span>1) Lažno šifrovanje (postavljen bit 0 GPBF-a) bez stvarne kriptografije
 
-Simptomi:
-- `jadx-gui` ne uspeva i prikazuje greške kao što su:
+Symptoms:
+- `jadx-gui` javlja greške poput:
   
   ```
   java.util.zip.ZipException: invalid CEN header (encrypted entry)
   ```
-- `unzip` traži lozinku za ključne APK datoteke, iako važeći APK ne može da sadrži šifrovane datoteke `classes*.dex`, `resources.arsc` ili `AndroidManifest.xml`:
+- `unzip` traži lozinku za ključne APK datoteke iako važeći APK ne može da sadrži šifrovane datoteke `classes*.dex`, `resources.arsc` ili `AndroidManifest.xml`:
   
   ```bash
   unzip sample.apk
@@ -43,13 +43,13 @@ Simptomi:
     skipping: classes2.dex                          incorrect password
   ```
 
-Detekcija pomoću zipdetails:
+Otkrivanje pomoću zipdetails:
 
 ```bash
 zipdetails -v sample.apk | less
 ```
 
-Pogledajte General Purpose Bit Flag u lokalnim i centralnim zaglavljima. Znak koji ukazuje na to je postavljen bit 0 (šifrovanje), čak i kod osnovnih stavki:
+Proverite zastavicu opšte namene u lokalnim i centralnim zaglavljima. Znakovita vrednost je postavljen bit 0 (šifrovanje), čak i za ključne stavke:
 
 ```
 Extract Zip Spec      2D '4.5'
@@ -60,12 +60,12 @@ General Purpose Flag  0A09
   [Bit 11]  1 'Language Encoding'
 ```
 
-Heuristika: Ako se APK instalira i pokreće na uređaju, ali alati prikazuju ključne unose kao „šifrovane“, GPBF je izmenjen.
+Heuristika: Ako se APK instalira i pokreće na uređaju, ali ga alati prikazuju kao da su ključne stavke „šifrovane“, GPBF je izmenjen.
 
-Popravite tako što ćete obrisati bit 0 GPBF-a u zaglavljima lokalnih datoteka (LFH) i unosima Centralnog direktorijuma (CD). Minimalni alat za izmenu bajtova:
+Popravka: obrišite bit 0 GPBF-a u zaglavljima lokalnih datoteka (LFH) i stavkama centralnog direktorijuma (CD). Minimalni alat za ispravku bajtova:
 
 <details>
-<summary>Minimalni alat za brisanje GPBF bita</summary>
+<summary>Minimalni alat za brisanje bita GPBF-a</summary>
 
 ```python
 # gpbf_clear.py – clear encryption bit (bit 0) in ZIP local+central headers
@@ -100,32 +100,32 @@ if __name__ == '__main__':
 
 </details>
 
-Upotreba:
+Usage:
 
 ```bash
 python3 gpbf_clear.py obfuscated.apk normalized.apk
 zipdetails -v normalized.apk | grep -A2 "General Purpose Flag"
 ```
 
-Menja se samo bit 0: na primer, `0A09` postaje `0A08`, a ne `0000`. Ovaj minimalni patcher pretražuje sirove bajtove u potrazi za potpisima zaglavlja, pa bajtovi unutar podataka datoteke koji liče na potpise mogu da izazovu lažna poklapanja; radite na kopiji i proverite listu stavki i zaglavlja u rezultatu pre nego što ga upotrebite.<sup>[[4]](#references)</sup>
+Treba menjati samo bit 0: na primer, `0A09` postaje `0A08`, a ne `0000`. Ovaj minimalni alat pretražuje sirove bajtove tražeći potpise zaglavlja, pa bajtovi unutar podataka datoteke koji liče na potpis mogu dovesti do lažnih podudaranja; radite na kopiji i proverite rezultujuću listu stavki i zaglavlja pre upotrebe izlazne datoteke.<sup>[[4]](#references)</sup>
 
-### 2) Velika/prilagođena Extra polja za ometanje parsera
+### <span class="translation-source-anchor" id="2-largecustom-extra-fields-to-break-parsers"></span>2) Velika/prilagođena polja Extra za ometanje parsera
 
-Napadači ubacuju prevelika Extra polja i neobične ID-jeve u zaglavlja kako bi zbunili dekompilatore. U praksi možete naići na prilagođene oznake (npr. nizove poput `JADXBLOCK`) ugrađene u ta polja.
+Napadači ubacuju prevelika polja Extra i neobične ID-jeve u zaglavlja kako bi zbunili dekompilatore. U praksi se mogu videti prilagođeni markeri (npr. stringovi poput `JADXBLOCK`) ugrađeni u njih.
 
-Pregled:
+Inspection:
 
 ```bash
 zipdetails -v sample.apk | sed -n '/Extra ID/,+4p' | head -n 50
 ```
 
-Primećeni primeri: nepoznati ID-jevi, poput `0xCAFE` („Java Executable“) ili `0x414A` („JA:“), sa velikim sadržajem.<sup>[[2]](#references)</sup>
+Uočeni primeri: nepoznati ID-jevi poput `0xCAFE` („Java Executable“) ili `0x414A` („JA:“) sa velikim sadržajima.<sup>[[2]](#references)</sup>
 
-DFIR heuristike:
-- Upozorite kada su Extra polja neuobičajeno velika u ključnim stavkama (`classes*.dex`, `AndroidManifest.xml`, `resources.arsc`).
-- Tretirajte nepoznate Extra ID-jeve u tim stavkama kao sumnjive.
+Heuristike za DFIR:
+- Upozorite kada su polja Extra neuobičajeno velika u ključnim stavkama (`classes*.dex`, `AndroidManifest.xml`, `resources.arsc`).
+- Nepoznate ID-jeve polja Extra u tim stavkama tretirajte kao sumnjive.
 
-Praktična mera za ublažavanje: ponovno pravljenje arhive (npr. ponovno zipovanje ekstrahovanih datoteka) uklanja zlonamerna Extra polja. Ako alati odbijaju da ekstrahuju sadržaj zbog lažnog šifrovanja, prvo obrišite GPBF bit 0 kao što je opisano iznad, pa zatim ponovo zapakujte:
+Praktična mera ublažavanja: ponovna izgradnja arhive (npr. ponovno pakovanje izdvojenih datoteka u ZIP) uklanja zlonamerna polja Extra. Ako alati odbijaju izdvajanje zbog lažne enkripcije, prvo obrišite bit 0 GPBF-a kao što je prethodno opisano, a zatim ponovo zapakujte:
 
 ```bash
 mkdir /tmp/apk
@@ -133,11 +133,11 @@ unzip -qq normalized.apk -d /tmp/apk
 (cd /tmp/apk && zip -qr ../clean.apk .)
 ```
 
-### 3) Sukobi naziva datoteka/direktorijuma (skrivanje stvarnih artefakata)
+### <span class="translation-source-anchor" id="3-filedirectory-name-collisions-hiding-real-artifacts"></span>3) Sukobi naziva datoteka i direktorijuma (skrivanje stvarnih artefakata)
 
-ZIP može da sadrži i datoteku `X` i direktorijum `X/`. Neki alati za raspakivanje i dekompilatori mogu da se zbune i da preklapaju stvarnu datoteku unosom direktorijuma ili je sakriju. Ovo je primećeno kod unosa koji se sukobljavaju sa osnovnim nazivima APK datoteka, kao što je `classes.dex`.
+ZIP može da sadrži i datoteku `X` i direktorijum `X/`. Neki alati za raspakivanje i dekompilatori se zbune i mogu da preklope ili sakriju stvarnu datoteku unosom direktorijuma. Ovo je primećeno kod stavki koje se sukobljavaju sa ključnim nazivima APK datoteka, poput `classes.dex`.
 
-Trijaža i bezbedno raspakivanje:
+Trijaža i bezbedno izdvajanje:
 
 ```bash
 # List potential collisions (names that differ only by trailing slash)
@@ -150,7 +150,7 @@ unzip normalized.apk -d outdir
 # new name: unk_classes.dex
 ```
 
-Programatska detekcija nakon ispravke:
+Programatsko otkrivanje nakon ispravke:
 
 ```python
 from zipfile import ZipFile
@@ -169,18 +169,18 @@ for base, variants in collisions.items():
         print('COLLISION', base, '->', variants)
 ```
 
-Ideje za detekciju za blue-team:
-- Označiti APK-ove čija lokalna zaglavlja označavaju šifrovanje (GPBF bit 0 = 1), a koji se ipak instaliraju/pokreću.
-- Označiti velika/nepoznata Extra polja u ključnim stavkama (tražiti markere kao što je `JADXBLOCK`).
-- Označiti kolizije putanja (`X` i `X/`), posebno za `AndroidManifest.xml`, `resources.arsc`, `classes*.dex`.
+Ideje za detekciju u plavom timu:
+- Označite APK-ove čija lokalna zaglavlja označavaju enkripciju (GPBF bit 0 = 1), a ipak se instaliraju/pokreću.
+- Označite velika/nepoznata polja Extra u ključnim stavkama (tražite markere poput `JADXBLOCK`).
+- Označite sukobe putanja (`X` i `X/`), posebno za `AndroidManifest.xml`, `resources.arsc`, `classes*.dex`.
 
 ---
 
-## Ostali zlonamerni ZIP trikovi (2024–2026)
+## <span class="translation-source-anchor" id="other-malicious-zip-tricks-20242026"></span>Drugi zlonamerni ZIP trikovi (2024–2026)
 
-### Konkatenisani centralni direktorijumi (izbegavanje pomoću više EOCD zapisa)
+### <span class="translation-source-anchor" id="concatenated-central-directories-multi-eocd-evasion"></span>Nadovezani centralni direktorijumi (zaobilaženje detekcije pomoću više EOCD zapisa)
 
-U phishing kampanji iz 2024. napadači su isporučili jedan blob koji je zapravo sadržao **dve konkatenisane ZIP datoteke**. Svaka je imala sopstveni zapis End of Central Directory (EOCD) i centralni direktorijum. Različiti alati za ekstrakciju analizirali su različite direktorijume (7-Zip je čitao prvi, dok je WinRAR čitao poslednji), što je napadačima omogućilo da sakriju payload-e koje su prikazivali samo neki alati; skeneri koji pregledaju samo jedan direktorijum mogu da previde drugu arhivu.<sup>[[5]](#references)[[6]](#references)</sup>
+U fišing kampanji iz 2024. napadači su isporučili jedan blok podataka koji je zapravo bio **dve nadovezane ZIP datoteke**. Svaka je imala sopstveni zapis End of Central Directory (EOCD) i centralni direktorijum. Različiti alati za raspakivanje analizirali su različite direktorijume (7-Zip je čitao prvi, a WinRAR poslednji), što je napadačima omogućavalo da sakriju sadržaj koji su prikazivali samo neki alati; skeneri koji pregledaju samo jedan direktorijum mogu da previde drugi arhiv.<sup>[[5]](#references)[[6]](#references)</sup>
 
 **Komande za trijažu**
 
@@ -191,7 +191,7 @@ binwalk -R "PK\x05\x06" suspect.zip
 zipdetails --scan -v suspect.zip | grep -ni -A2 "end central"
 ```
 
-Ako se pojavi više EOCD-ova ili postoje upozorenja „data after payload“, podelite blob i pregledajte svaki deo:
+Ako se pojavi više od jednog EOCD zapisa ili upozorenja „podaci nakon sadržaja“, podelite blob i pregledajte svaki deo:
 
 ```bash
 # Recover the second archive from its first local-file-header offset.
@@ -202,11 +202,11 @@ dd if=suspect.zip bs=1 skip="$OFF" of=tail.zip
 7z l tail.zip   # list hidden content
 ```
 
-### Quoted-overlap / bombe sa preklapajućim unosima (nerekurzivne)
+### <span class="translation-source-anchor" id="quoted-overlap--overlapping-entry-bombs-non-recursive"></span>ZIP bombe sa navedenim preklapanjem / preklapajućim stavkama (nerekurzivne)
 
-Quoted-overlap ZIP bombe formiraju mali **kernel** (visoko komprimovani DEFLATE blok) i ponovo ga koriste u preklapajućim unosima. Varijante sa potpunim preklapanjem usmeravaju više unosa centralnog direktorijuma na jedno lokalno zaglavlje, dok varijante Quoted-overlap citiraju lokalna zaglavlja unutar DEFLATE tokova; objavljena konstrukcija postiže odnos veći od 28M:1 bez ugnježdenih arhiva.<sup>[[7]](#references)</sup>
+ZIP bombe sa navedenim preklapanjem grade mali **kernel** (DEFLATE blok sa visokim stepenom kompresije) i ponovo ga koriste u preklapajućim stavkama. Varijante sa potpunim preklapanjem usmeravaju više stavki centralnog direktorijuma na isto lokalno zaglavlje, dok varijante sa navedenim preklapanjem citiraju lokalna zaglavlja unutar DEFLATE tokova; objavljena konstrukcija postiže odnos veći od 28M:1 bez ugnježdenih arhiva.<sup>[[7]](#references)</sup>
 
-**Brza detekcija (duplirani pomaci LFH-a)**
+**Brzo otkrivanje (duplirani LFH pomaci)**
 
 ```python
 # detect full-overlap variants by identical relative offsets
@@ -223,21 +223,21 @@ while True:
     seen.add(rel); off = i+4
 ```
 
-**Rukovanje**
-- Obavite probni prolaz: `zipdetails -v file.zip | grep -n "Local Header Offset"` i uporedite navedene offsete lokalnih zaglavlja i opsege komprimiranih podataka; duplirani offseti ukazuju na varijante potpunog preklapanja.<sup>[[7]](#references)[[8]](#references)</sup>
-- Pomoću parsera ograničite prihvaćenu ukupnu nekomprimovanu veličinu i broj stavki pre izdvajanja; `zipinfo -t file.zip` prikazuje ukupne vrednosti, ali ne nameće bezbednosno ograničenje.<sup>[[8]](#references)</sup>
-- Ako morate da izdvojite sadržaj, uradite to unutar cgroup-a/VM-a sa ograničenjima CPU-a i diska (izbegavajte padove usled neograničene dekompresije).<sup>[[8]](#references)</sup>
+**Postupanje**
+- Obavite probni prolazak: `zipdetails -v file.zip | grep -n "Local Header Offset"` i uporedite navedene pomake lokalnih zaglavlja i opsege komprimovanih podataka; duplirani pomaci ukazuju na varijante sa potpunim preklapanjem.<sup>[[7]](#references)[[8]](#references)</sup>
+- Pomoću parsera ograničite prihvaćenu ukupnu nekomprimovanu veličinu i broj stavki pre raspakivanja; `zipinfo -t file.zip` prikazuje ukupne vrednosti, ali ne nameće bezbednosno ograničenje.<sup>[[8]](#references)</sup>
+- Kada morate da raspakujete arhivu, uradite to unutar cgroup-a/VM-a sa ograničenjima za CPU i disk (izbegavajte padove zbog neograničenog raspakivanja).<sup>[[8]](#references)</sup>
 
 ---
 
-### Zabuna parsera oko lokalnog zaglavlja i centralnog direktorijuma
+### <span class="translation-source-anchor" id="local-header-vs-central-directory-parser-confusion"></span>Zabuna parsera između lokalnog zaglavlja i centralnog direktorijuma
 
-Nedavna istraživanja diferencijalnih parsera pokazala su da se dvosmislenosti ZIP formata i dalje mogu iskoristiti u savremenim skupovima alata. Osnovna ideja je jednostavna: neki softver veruje **Local File Header (LFH)** strukturi, dok drugi veruje **Central Directory (CD)** strukturi, pa jedna arhiva različitim alatima može prikazati različite nazive datoteka, putanje, komentare, offsete ili skupove stavki.<sup>[[9]](#references)</sup>
+Nedavna istraživanja diferencijalnih parsera pokazala su da se dvosmislenost ZIP formata i dalje može iskoristiti u savremenim lancima alata. Osnovna ideja je jednostavna: neki softver veruje **lokalnom zaglavlju datoteke (LFH)** , dok drugi veruje **centralnom direktorijumu (CD)**, pa jedna arhiva može različitim alatima prikazati različita imena datoteka, putanje, komentare, pomake ili skupove stavki.<sup>[[9]](#references)</sup>
 
 Praktične ofanzivne primene:
-- Učinite da filter za otpremanje, AV pred-skeniranje ili validator paketa u CD-u vidi bezopasnu datoteku, dok alat za izdvajanje uzima drugačiji naziv/putanju iz LFH-a.
-- Iskoristite duplirane nazive, stavke prisutne samo u jednoj strukturi ili dvosmislene metapodatke Unicode putanje (na primer, Info-ZIP Unicode Path Extra Field `0x7075`) kako bi različiti parseri rekonstruisali različita stabla.
-- Kombinujte ovo sa path traversal-om kako biste „bezopasan“ prikaz arhive pretvorili u primitiv za upis tokom izdvajanja. Za stranu izdvajanja pogledajte [Archive Extraction Path Traversal](../../../generic-hacking/archive-extraction-path-traversal.md).
+- Učinite da filter za otpremanje, AV pretpregled ili validator paketa u CD-u vidi bezopasnu datoteku, dok alat za raspakivanje prihvata drugo LFH ime/putanju.
+- Zloupotrebite duplirana imena, stavke prisutne samo u jednoj strukturi ili dvosmislene metapodatke Unicode putanje (na primer, Info-ZIP Unicode Path Extra Field `0x7075`) kako bi različiti parseri rekonstruisali različita stabla.
+- Kombinujte ovo sa prelaskom granica putanje kako biste pretvorili „bezazlen“ prikaz arhive u mogućnost upisa tokom raspakivanja. Za stranu koja se odnosi na raspakivanje pogledajte [Prelazak granica putanje pri raspakivanju arhive](../../../generic-hacking/archive-extraction-path-traversal.md).
 
 DFIR trijaža:
 
@@ -268,12 +268,12 @@ zipdetails -v suspect.zip | less
 zipinfo -v suspect.zip | grep -E "file name|offset|comment"
 ```
 
-Heuristike:
-- Za unos osetljiv na bezbednost, odbacite ili izolujte arhive sa neusklađenim LFH/CD nazivima, dupliranim nazivima datoteka, više EOCD zapisa ili bajtovima nakon završnog EOCD zapisa.<sup>[[9]](#references)[[10]](#references)</sup>
-- ZIP-ove koji koriste neuobičajena dodatna polja za Unicode putanje ili nedosledne komentare tretirajte kao sumnjive ako različiti alati daju različite rezultate za izdvojeno stablo datoteka.<sup>[[4]](#references)[[9]](#references)</sup>
-- Ako je analiza važnija od očuvanja originalnih bajtova, ponovo zapakujte arhivu pomoću strogog parsera nakon raspakivanja u sandbox-u i uporedite dobijenu listu datoteka sa originalnim metapodacima.
+Heuristics:
+- Za unos podataka osetljivih sa stanovišta bezbednosti odbacite ili izolujte arhive sa neusaglašenim LFH/CD imenima, dupliranim nazivima datoteka, više EOCD zapisa ili pratećim bajtovima nakon poslednjeg EOCD zapisa.<sup>[[9]](#references)[[10]](#references)</sup>
+- Smatrajte ZIP arhive koje koriste neuobičajena dodatna polja Unicode putanje ili nedosledne komentare sumnjivim ako se alati ne slažu oko stabla izdvojenog sadržaja.<sup>[[4]](#references)[[9]](#references)</sup>
+- Ako je analiza važnija od očuvanja originalnih bajtova, nakon raspakivanja u izolovanom okruženju ponovo zapakujte arhivu pomoću strogog parsera i uporedite dobijeni spisak datoteka sa originalnim metapodacima.
 
-Ovo je važno i izvan ekosistema paketa: ista klasa dvosmislenosti može da sakrije payload-e od mail gateway-a, statičkih skenera i prilagođenih pipeline-ova za unos koji „zavire” u sadržaj ZIP-a pre nego što drugi extractor obradi arhivu.<sup>[[9]](#references)</sup>
+Ovo je važno i izvan ekosistema paketa: ista klasa dvosmislenosti može da sakrije sadržaj od mejl-gejtveja, statičkih skenera i prilagođenih tokova za unos podataka koji „zavire“ u ZIP sadržaj pre nego što arhivu obradi drugi alat za raspakivanje.<sup>[[9]](#references)</sup>
 
 ---
 
@@ -281,21 +281,21 @@ Ovo je važno i izvan ekosistema paketa: ista klasa dvosmislenosti može da sakr
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Vodič za CTF forenziku (Mike's Blog, CTF kategorija)](https://michael-myers.github.io/blog/categories/ctf/)
-- [2] [GodFather – 1. deo – Višestepeni dropper (APK ZIP zaštita od reverznog inženjeringa)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)
-- [3] [zipdetails (IO::Compress skripta)](https://metacpan.org/dist/IO-Compress/view/bin/zipdetails)
-- [4] [Specifikacija formata ZIP datoteka (PKWARE APPNOTE.TXT)](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
-- [5] [Fleksibilna struktura ZIP arhiva iskorišćena za neotkriveno sakrivanje malware-a (Perception Point)](https://perception-point.io/news/flexible-structure-of-zip-archives-exploited-to-hide-malware-undetected/)
-- [6] [Hakeri sakrivaju malware u novom napadu pomoću ZIP datoteka — ulančani centralni direktorijumi ZIP-a](https://www.tomshardware.com/tech-industry/cyber-security/hackers-bury-malware-in-new-zip-file-attack-combining-multiple-zips-into-one-bypasses-antivirus-protections)
-- [7] [Bolja ZIP bomba (David Fifield, USENIX WOOT 2019)](https://www.usenix.org/system/files/woot19-paper_fifield_0.pdf)
-- [8] [Razumevanje ZIP bombi: konstrukcija sa preklapanjem/citiranim preklapanjem](https://ubos.tech/news/understanding-zip-bombs-construction-risks-and-mitigation-2/)
-- [9] [Moj ZIP nije tvoj ZIP: prepoznavanje i iskorišćavanje semantičkih razlika između ZIP parsera (USENIX Security 2025)](https://www.usenix.org/conference/usenixsecurity25/presentation/you)
-- [10] [Sprečavanje napada zbunjivanjem ZIP parsera na Python instalacionim programima paketa](https://blog.pypi.org/posts/2025-08-07-wheel-archive-confusion-attacks/)
-- [11] [ZIP napadi sa smanjenim poznatim otvorenim tekstom (Michael Stay, AccessData Corporation)](https://math.ucr.edu/~mike/zipattacks.pdf)
-- [12] [Hack This Site: Realistična veb misija, nivo 15 (ZIP napad sa poznatim otvorenim tekstom)](https://www.hackthissite.org/articles/read/793)
-- [13] [Uputstvo za bkcrack](https://github.com/kimci86/bkcrack/blob/master/readme.md)
-- [14] [bkcrack vodič za napad sa poznatim otvorenim tekstom](https://github.com/kimci86/bkcrack/blob/master/example/tutorial.md)
-- [15] [fcrackzip repozitorijum](https://github.com/hyc/fcrackzip)
+- [1] [Водич за CTF форензику (Мајков блог, категорија CTF)](https://michael-myers.github.io/blog/categories/ctf/)
+- [2] [GodFather – део 1 – вишестепени дропер (APK ZIP заштита од реверзног инжењеринга)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)
+- [3] [zipdetails (скрипта за IO::Compress)](https://metacpan.org/dist/IO-Compress/view/bin/zipdetails)
+- [4] [Спецификација формата ZIP датотека (PKWARE APPNOTE.TXT)](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
+- [5] [Флексибилна структура ZIP архива искоришћена за непримећено скривање малвера (Perception Point)](https://perception-point.io/news/flexible-structure-of-zip-archives-exploited-to-hide-malware-undetected/)
+- [6] [Хакери скривају малвер у новом ZIP нападу — конкатенирани централни директоријуми ZIP архива](https://www.tomshardware.com/tech-industry/cyber-security/hackers-bury-malware-in-new-zip-file-attack-combining-multiple-zips-into-one-bypasses-antivirus-protections)
+- [7] [Боља ZIP бомба (Дејвид Филд, USENIX WOOT 2019)](https://www.usenix.org/system/files/woot19-paper_fifield_0.pdf)
+- [8] [Разумевање ZIP бомби: конструкција језгра са преклапањем/цитираним преклапањем](https://ubos.tech/news/understanding-zip-bombs-construction-risks-and-mitigation-2/)
+- [9] [Мој ZIP није твој ZIP: препознавање и искоришћавање семантичких разлика између ZIP парсера (USENIX Security 2025)](https://www.usenix.org/conference/usenixsecurity25/presentation/you)
+- [10] [Спречавање напада изазивањем забуне код ZIP парсера у инсталатерима Python пакета](https://blog.pypi.org/posts/2025-08-07-wheel-archive-confusion-attacks/)
+- [11] [ZIP напади са смањеним познатим отвореним текстом (Мајкл Стеј, AccessData Corporation)](https://math.ucr.edu/~mike/zipattacks.pdf)
+- [12] [Hack This Site: реалистична веб мисија, ниво 15 (ZIP напад са познатим отвореним текстом)](https://www.hackthissite.org/articles/read/793)
+- [13] [употреба алата bkcrack](https://github.com/kimci86/bkcrack/blob/master/readme.md)
+- [14] [bkcrack упутство за напад са познатим отвореним текстом](https://github.com/kimci86/bkcrack/blob/master/example/tutorial.md)
+- [15] [репозиторијум fcrackzip](https://github.com/hyc/fcrackzip)
 {{#include ../../../banners/hacktricks-training.md}}

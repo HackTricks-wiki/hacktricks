@@ -2,19 +2,19 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## **Osnovne informacije**
+## <span class="translation-source-anchor" id="basic-information"></span>**Osnovne informacije**
 
-**TCC (Transparency, Consent, and Control)** je bezbednosni protokol usmeren na regulisanje dozvola aplikacija. Njegova primarna uloga je zaštita osetljivih funkcija kao što su **usluge lokacije, kontakti, fotografije, mikrofon, kamera, pristupačnost i potpuni pristup disku**. Zahtevajući izričitu saglasnost korisnika pre nego što aplikaciji odobri pristup ovim funkcijama, TCC unapređuje privatnost i kontrolu korisnika nad njihovim podacima.
+**TCC (Transparency, Consent, and Control)** je bezbednosni protokol koji reguliše dozvole aplikacija. Njegova glavna uloga je zaštita osetljivih funkcija kao što su **usluge lokacije, kontakti, fotografije, mikrofon, kamera, funkcije pristupačnosti i potpuni pristup disku**. Zahtevanjem izričitog pristanka korisnika pre nego što aplikaciji odobri pristup ovim funkcijama, TCC unapređuje privatnost i kontrolu korisnika nad sopstvenim podacima.
 
-Korisnici nailaze na TCC kada aplikacije zatraže pristup zaštićenim funkcijama. To je vidljivo kroz upit koji korisnicima omogućava da **odobре ili odbiju pristup**. Pored toga, TCC podržava direktne radnje korisnika, kao što su **prevlačenje i ispuštanje datoteka u aplikaciju**, čime se odobrava pristup određenim datotekama i osigurava da aplikacije imaju pristup samo onome što je izričito dozvoljeno.
+Korisnici se susreću sa TCC-om kada aplikacije zatraže pristup zaštićenim funkcijama. Tada se prikazuje upit koji korisnicima omogućava da **odobre ili odbiju pristup**. Pored toga, TCC prihvata neposredne radnje korisnika, kao što je **prevlačenje i otpuštanje datoteka u aplikaciju**, kao osnov za odobravanje pristupa određenim datotekama, čime se obezbeđuje da aplikacije imaju pristup samo onome što je izričito dozvoljeno.
 
 ![Primer TCC upita](https://rainforest.engineering/images/posts/macos-tcc/tcc-prompt.png?1620047855)
 
-**TCC-om** upravlja **daemon** koji se nalazi na putanji `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd` i čija je konfiguracija definisana u `/System/Library/LaunchDaemons/com.apple.tccd.system.plist` (registruje mach servis `com.apple.tccd.system`).
+Za **TCC** je zadužen **demon** koji se nalazi na putanji `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd` i konfigurisan je u `/System/Library/LaunchDaemons/com.apple.tccd.system.plist` (gde se registruje Mach servis `com.apple.tccd.system`).
 
-Postoji i **tccd u korisničkom režimu**, koji se pokreće za svakog prijavljenog korisnika i definisan je u `/System/Library/LaunchAgents/com.apple.tccd.plist`; on registruje mach servise `com.apple.tccd` i `com.apple.usernotifications.delegate.com.apple.tccd`.
+Postoji **tccd u korisničkom režimu** koji radi za svakog prijavljenog korisnika, definisan je u `/System/Library/LaunchAgents/com.apple.tccd.plist` i registruje Mach servise `com.apple.tccd` i `com.apple.usernotifications.delegate.com.apple.tccd`.
 
-Ovde možete videti tccd pokrenut kao sistemski proces i kao korisnički proces:
+Ovde možete videti kako se tccd izvršava i kao sistemski proces i kao korisnički proces:
 
 ```bash
 ps -ef | grep tcc
@@ -22,32 +22,32 @@ ps -ef | grep tcc
   501 63079     1   0  6:59PM ??         0:01.95 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
 ```
 
-Dozvole se **nasleđuju od nadređene** aplikacije, a **dozvole** se **prate** na osnovu **Bundle ID**-a i **Developer ID**-a.
+Dozvole se **nasleđuju od nadređene** aplikacije, a **dozvole** se **prate** na osnovu **Bundle ID-a** i **Developer ID-a**.
 
-### TCC baze podataka
+### <span class="translation-source-anchor" id="tcc-databases"></span>TCC baze podataka
 
-Dozvole/odbijanja se zatim čuvaju u nekim TCC bazama podataka:
+Odobrenja i odbijanja zatim se čuvaju u nekoliko TCC baza podataka:
 
-- Sistemska baza podataka u **`/Library/Application Support/com.apple.TCC/TCC.db`** .
-  - Ova baza podataka je **zaštićena SIP-om**, pa samo SIP bypass može da upisuje u nju.
-- Korisnička TCC baza podataka **`$HOME/Library/Application Support/com.apple.TCC/TCC.db`** za korisničke postavke.
-  - Ova baza podataka je zaštićena, pa samo procesi sa visokim TCC privilegijama, kao što je Full Disk Access, mogu da upisuju u nju (ali nije zaštićena SIP-om).
+- Baza podataka za ceo sistem nalazi se u **`/Library/Application Support/com.apple.TCC/TCC.db`** .
+  - Ova baza podataka je **zaštićena SIP-om**, pa samo zaobilaženje SIP-a omogućava upis u nju.
+- Korisnička TCC baza podataka **`$HOME/Library/Application Support/com.apple.TCC/TCC.db`** služi za podešavanja pojedinačnih korisnika.
+  - Ova baza podataka je zaštićena tako da samo procesi sa visokim TCC privilegijama, kao što je Full Disk Access, mogu da upisuju u nju (ali nije zaštićena SIP-om).
 
 > [!WARNING]
-> Prethodne baze podataka su takođe **TCC zaštićene za pristup čitanju**. Zato **nećete moći da pročitate** svoju uobičajenu korisničku TCC bazu podataka osim ako to ne radite iz TCC privilegovanog procesa.
+> Prethodne baze podataka su takođe **zaštićene TCC-om od čitanja**. Zato **nećete moći da čitate** TCC bazu podataka svog običnog korisničkog naloga osim iz procesa sa TCC privilegijama.
 >
-> Ipak, imajte na umu da proces sa ovim visokim privilegijama (kao što su **FDA** ili **`kTCCServiceEndpointSecurityClient`**) može da upisuje u korisničku TCC bazu podataka.
+> Ipak, imajte na umu da proces sa tako visokim privilegijama (kao što su **FDA** ili **`kTCCServiceEndpointSecurityClient`**) može da upisuje u korisničku TCC bazu podataka.
 
-- Postoji i **treća** TCC baza podataka u **`/var/db/locationd/clients.plist`** koja označava klijente kojima je dozvoljen **pristup uslugama lokacije**.
-- **`/Library/Application Support/com.apple.TCC/REG.db`** beleži registrovane putanje TCC baza podataka. Podmetnuta korisnička baza podataka može biti odbijena ako nije registrovana; samo poznavanje ove putanje ne daje pristup nijednoj od tih baza podataka.<sup>[[6]](#references)</sup>
-- **`/Library/Application Support/com.apple.TCC/MDMOverrides.plist`** sadrži odluke koje donosi upravljana kontrola PPPC (Privacy Preferences Policy Control). Proverite ovu datoteku kada aplikacija ima upravljanu dozvolu koja ne postoji u uobičajenim redovima `access`.<sup>[[7]](#references)</sup>
-- SIP-om zaštićena datoteka **`/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist`** (koju svako može da čita) jeste lista dozvoljenih aplikacija kojima je potreban TCC izuzetak.
-
-> [!TIP]
-> TCC baza podataka u **iOS**-u nalazi se u **`/private/var/mobile/Library/TCC/TCC.db`**
+- Postoji **treća** TCC baza podataka u **`/var/db/locationd/clients.plist`** koja označava klijente kojima je dozvoljen **pristup uslugama lokacije**.
+- U **`/Library/Application Support/com.apple.TCC/REG.db`** beleže se putanje registrovanih TCC baza podataka. Podmetnuta korisnička baza podataka može biti odbijena ako nije registrovana; samo poznavanje ove putanje ne omogućava pristup nijednoj od te dve baze podataka.<sup>[[6]](#references)</sup>
+- **`/Library/Application Support/com.apple.TCC/MDMOverrides.plist`** sadrži odluke kojima se upravlja putem Privacy Preferences Policy Control (PPPC). Proverite je kada aplikacija ima odobrenje dodeljeno kroz upravljane postavke koje ne postoji među uobičajenim redovima `access`.<sup>[[7]](#references)</sup>
+- Datoteka **`/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist`**, zaštićena SIP-om (ali dostupna svima za čitanje), predstavlja listu dozvoljenih aplikacija kojima je potreban TCC izuzetak.
 
 > [!TIP]
-> **UI centra za obaveštenja** može da **izvrši izmene u sistemskoj TCC bazi podataka**:
+> TCC baza podataka u **iOS-u** nalazi se u **`/private/var/mobile/Library/TCC/TCC.db`**
+
+> [!TIP]
+> **Korisnički interfejs centra za obaveštenja** može da **menja sistemsku TCC bazu podataka**:
 >
 > ```bash
 > codesign -dv --entitlements :- /System/Library/PrivateFrameworks/TCC.framework/> Support/tccd
@@ -55,9 +55,10 @@ Dozvole/odbijanja se zatim čuvaju u nekim TCC bazama podataka:
 > com.apple.private.tcc.manager
 > com.apple.rootless.storage.TCC
 > ```
-> Međutim, korisnici mogu **resetovati pravila** pomoću komandno-linijskog uslužnog programa **`tccutil`**; on nema dokumentovanu operaciju za upite.<sup>[[4]](#references)</sup>
+>
+> Međutim, korisnici mogu da **resetuju pravila** pomoću uslužnog programa komandne linije **`tccutil`**; za taj program nije dokumentovana operacija upita.<sup>[[4]](#references)</sup>
 
-#### Upiti nad bazama podataka
+#### <span class="translation-source-anchor" id="query-the-databases"></span>Postavljanje upita bazama podataka
 
 {{#tabs}}
 {{#tab name="user DB"}}
@@ -107,17 +108,17 @@ sqlite> select * from access where client LIKE "%telegram%" and auth_value=0;
 {{#endtabs}}
 
 > [!TIP]
-> Proverom obe baze možeš da vidiš koje je dozvole aplikacija odobrila, zabranila ili nema (zatražiće ih).
+> Proverom obe baze podataka možete utvrditi koje je dozvole aplikacija dobila, koje su joj uskraćene, a koje nema (za njih će zatražiti odobrenje).
 
 - **`service`** je tekstualni prikaz TCC **dozvole**
-- **`client`** je **bundle ID** ili **putanja do binarne datoteke** kojoj su dozvole dodeljene
-- **`client_type`** označava da li je u pitanju Bundle Identifier(0) ili apsolutna putanja(1)
+- **`client`** je **bundle ID** ili **putanja do binarne datoteke** kojoj pripadaju dozvole
+- **`client_type`** označava da li je u pitanju Bundle Identifier (0) ili apsolutna putanja (1)
 
 <details>
 
 <summary>Kako izvršiti ako je u pitanju apsolutna putanja</summary>
 
-Samo pokreni **`launctl load you_bin.plist`**, uz plist poput ovog:
+Samo izvršite **`launctl load you_bin.plist`**, uz plist poput ovog:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -158,9 +159,9 @@ Samo pokreni **`launctl load you_bin.plist`**, uz plist poput ovog:
 
 </details>
 
-- **`auth_value`** može imati različite vrednosti: denied(0), unknown(1), allowed(2) ili limited(3).
-- **`auth_reason`** može imati sledeće vrednosti: Error(1), User Consent(2), User Set(3), System Set(4), Service Policy(5), MDM Policy(6), Override Policy(7), Missing usage string(8), Prompt Timeout(9), Preflight Unknown(10), Entitled(11), App Type Policy(12)
-- Polje **csreq** služi za navođenje načina provere binarne datoteke koja će se izvršiti i kojoj će se dodeliti TCC dozvole:
+- **`auth_value`** може имати различите вредности: denied(0), unknown(1), allowed(2) или limited(3).
+- **`auth_reason`** може имати следеће вредности: Error(1), User Consent(2), User Set(3), System Set(4), Service Policy(5), MDM Policy(6), Override Policy(7), Missing usage string(8), Prompt Timeout(9), Preflight Unknown(10), Entitled(11), App Type Policy(12)
+- Поље **csreq** служи да одреди како се проверава бинарна датотека пре извршавања и доделе TCC дозвола:
 
 ```bash
 # Query to get cserq in printable hex
@@ -178,14 +179,14 @@ REQ_HEX=$(xxd -p /tmp/csreq.bin  | tr -d '\n')
 echo "X'$REQ_HEX'"
 ```
 
-- Za više informacija o **drugim poljima** tabele, [**pogledajte ovaj blog post**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive).<sup>[[1]](#references)</sup>
+- Za više informacija o **ostalim poljima** tabele [**pogledajte ovaj blog post**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive).<sup>[[1]](#references)</sup>
 
-Možete i da proverite **već dodeljene dozvole** aplikacijama u `Sistemske postavke --> Bezbednost i privatnost --> Privatnost --> Datoteke i fascikle`.
+Možete proveriti i **već dodeljene dozvole** aplikacijama u `System Preferences --> Security & Privacy --> Privacy --> Files and Folders`.
 
 > [!TIP]
 > Korisnici mogu da **resetuju** pravila pomoću **`tccutil`**, ali moraju da pregledaju baze podataka da bi proverili dodeljene dozvole.<sup>[[4]](#references)</sup>
 
-#### Resetovanje TCC dozvola
+#### <span class="translation-source-anchor" id="reset-tcc-permissions"></span>Resetovanje TCC dozvola
 
 ```bash
 # You can reset all the permissions given to an application with
@@ -195,9 +196,9 @@ tccutil reset All app.some.id
 tccutil reset All
 ```
 
-#### Identifikujte odobrenja za pošiljaoca i cilj Apple Events
+#### <span class="translation-source-anchor" id="identify-apple-events-sender-and-target-grants"></span>Identifikujte odobrenja za pošiljaoca i cilj Apple Events događaja
 
-Odobrenje za Automation predstavlja odluku **pošiljalac-ka-cilju**, a ne dozvolu za upravljanje svim aplikacijama. Ako imate pristup korisničkoj bazi podataka, navedite dozvoljene parove pošiljalac/cilj pre nego što isprobate [Apple Events](macos-apple-events.md) ili Finder radne tokove u nastavku. `csreq` identifikuje pošiljaoca, a `indirect_object_code_identity` cilj; dekodirajte svaki blob koji nije null pomoću prethodno opisane metode `csreq`.<sup>[[1]](#references)</sup>
+Odobrenje za automatizaciju predstavlja odluku **od pošiljaoca ka cilju**, a ne dozvolu za upravljanje svakom aplikacijom. Ako imate pristup korisničkoj bazi podataka, navedite dozvoljene parove pošiljaoca i cilja pre nego što isprobate [Apple Events](macos-apple-events.md) ili postupke za Finder opisane u nastavku. `csreq` identifikuje pošiljaoca, a `indirect_object_code_identity` identifikuje cilj; dekodirajte svaki blob koji nije null pomoću metode `csreq` opisane iznad.<sup>[[1]](#references)</sup>
 
 ```bash
 sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
@@ -207,9 +208,9 @@ sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
    FROM access WHERE service='kTCCServiceAppleEvents' AND auth_value=2;"
 ```
 
-### TCC provere potpisa
+### <span class="translation-source-anchor" id="tcc-signature-checks"></span>TCC provere potpisa
 
-TCC **baza podataka** čuva **Bundle ID** aplikacije, ali takođe **čuva** **informacije** o **potpisu** kako bi se **uverila** da je aplikacija koja traži dozvolu ispravna.
+TCC **baza podataka** čuva **Bundle ID** aplikacije, ali takođe **čuva** **informacije** o **potpisu** kako bi se **osiguralo** da je aplikacija koja traži dozvolu zaista ona prava.
 
 ```bash
 # From sqlite
@@ -224,19 +225,19 @@ csreq -t -r /tmp/telegram_csreq.bin
 ```
 
 > [!WARNING]
-> Zato druge aplikacije koje koriste isto ime i bundle ID neće moći da pristupe dozvolama dodeljenim drugim aplikacijama.
+> Zato druge aplikacije sa istim imenom i bundle ID-jem neće moći da koriste dozvole dodeljene drugim aplikacijama.
 
-### Entitlements i TCC dozvole
+### <span class="translation-source-anchor" id="entitlements--tcc-permissions"></span>Ovlašćenja i TCC dozvole
 
-TCC odobrenje ne nadjačava ograničenja **App Sandbox**-a. Klijentu kamere u sandboxu potreban je `com.apple.security.device.camera`; Apple ovu mogućnost omogućava i aplikacijama sa Hardened Runtime-om. Nijedan od ovih entitlements-a ne zaobilazi zaseban prompt za saglasnost korisnika. Nemojte smatrati da je sandbox entitlement bezuslovni preduslov za svaki proces koji nije u sandboxu. Ako zahtev ne uspe, proverite i entitlements izvršne datoteke i odgovornu aplikaciju.<sup>[[8]](#references)[[9]](#references)</sup>
+TCC odobrenje ne ukida ograničenja **App Sandbox-a**. Klijentu kamere koji radi u sandbox-u potrebno je `com.apple.security.device.camera`; Apple ovu mogućnost pruža i aplikacijama koje koriste Hardened Runtime. Nijedno od tih ovlašćenja ne zaobilazi zaseban zahtev za pristanak korisnika. Nemojte smatrati ovlašćenje za sandbox bezuslovnim preduslovom za svaki proces koji ne radi u sandbox-u. Kada zahtev ne uspe, proverite i ovlašćenja izvršne datoteke i aplikaciju odgovornu za zahtev.<sup>[[8]](#references)[[9]](#references)</sup>
 
-Imajte na umu da su entitlements plist datoteke i deo su code sig-a; dodatno se heširaju u code sig-u pomoću posebnih slotova i može ih proveravati kernel pomoću kernel koda ili user-mode koda koristeći `csops(#169)` ili `csops_audittoken(#170)`.
+Imajte u vidu da su ovlašćenja plist datoteke i deo potpisa koda. U potpisu koda se dodatno heširaju u posebnim slotovima, a mogu ih proveravati kod kernela u kernelu ili kod u korisničkom prostoru pomoću `csops(#169)` ili `csops_audittoken(#170)`.
 
-Međutim, da bi aplikacije **pristupile** **određenim korisničkim fasciklama**, kao što su `~/Desktop`, `~/Downloads` i `~/Documents`, **nije im potreban** nijedan poseban **entitlement**. Sistem će transparentno upravljati pristupom i po potrebi **prikazati prompt korisniku**.
+Međutim, da bi aplikacije **pristupile** **određenim korisničkim fasciklama**, kao što su `~/Desktop`, `~/Downloads` i `~/Documents`, **nisu im potrebna** nikakva posebna **ovlašćenja.** Sistem će transparentno upravljati pristupom i, po potrebi, **zatražiti dozvolu od korisnika**.
 
 - [https://newosxbook.com/ent.php](https://newosxbook.com/ent.php)
 
-Apple-ove aplikacije **neće generisati promptove**. Na njihovoj listi **entitlements** nalaze se **unapred dodeljena prava**, što znači da **nikada neće prikazati iskačući prozor**, **niti** će se pojaviti u bilo kojoj od **TCC baza podataka**. Na primer:
+Apple-ove aplikacije **neće prikazivati zahteve za dozvolu**. One imaju **unapred dodeljena prava** na listi svojih **ovlašćenja**, što znači da **nikada neće prikazati iskačući prozor**, **niti** će se pojaviti u bilo kojoj od **TCC baza podataka.** Na primer:
 
 ```bash
 codesign -dv --entitlements :- /System/Applications/Calendar.app
@@ -249,22 +250,22 @@ codesign -dv --entitlements :- /System/Applications/Calendar.app
 </array>
 ```
 
-Ovo će sprečiti Calendar da od korisnika traži pristup podsetnicima, kalendaru i adresaru.
+Ovo će sprečiti da Calendar traži od korisnika pristup podsetnicima, kalendaru i adresaru.
 
 > [!TIP]
-> Pored zvanične dokumentacije o entitlements, moguće je pronaći i nezvanične **zanimljive informacije o entitlements na** [**https://newosxbook.com/ent.jl**](https://newosxbook.com/ent.jl)
+> Pored dela zvanične dokumentacije o entitlementima, moguće je pronaći i nezvanične **zanimljive informacije o entitlementima na** [**https://newosxbook.com/ent.jl**](https://newosxbook.com/ent.jl)
 
-Neke TCC dozvole su: kTCCServiceAppleEvents, kTCCServiceCalendar, kTCCServicePhotos... Ne postoji javna lista koja ih sve definiše, ali možete pogledati ovu [**listu poznatih**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive#service).<sup>[[1]](#references)</sup>
+Neke TCC dozvole su: kTCCServiceAppleEvents, kTCCServiceCalendar, kTCCServicePhotos... Ne postoji javno dostupan spisak koji ih sve definiše, ali možete pogledati ovaj [**spisak poznatih dozvola**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive#service).<sup>[[1]](#references)</sup>
 
-### Osetljive nezaštićene lokacije
+### <span class="translation-source-anchor" id="sensitive-unprotected-places"></span>Osetljive nezaštićene lokacije
 
 - $HOME (sam po sebi)
 - $HOME/.ssh, $HOME/.aws itd.
 - /tmp
 
-### Namera korisnika / com.apple.macl
+### <span class="translation-source-anchor" id="user-intent--comapplemacl"></span>Namera korisnika / com.apple.macl
 
-Kao što je ranije pomenuto, moguće je **dodeliti aplikaciji pristup datoteci tako što ćete je prevući i otpustiti na nju**. Ovaj pristup neće biti naveden ni u jednoj TCC bazi podataka, već će biti sačuvan kao **prošireni** **atribut datoteke**. Ovaj atribut će **sačuvati UUID** dozvoljene aplikacije:<sup>[[2]](#references)</sup>
+Kao što je ranije pomenuto, moguće je **dodeliti aplikaciji pristup datoteci tako što ćete je prevući\&pustiti na aplikaciju**. Taj pristup neće biti zabeležen ni u jednoj TCC bazi podataka, već kao **prošireni** **atribut datoteke**. Taj atribut će **čuvati UUID** aplikacije kojoj je pristup dozvoljen:<sup>[[2]](#references)</sup>
 
 ```bash
 xattr Desktop/private.txt
@@ -282,33 +283,33 @@ otool -l /System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal| gr
 ```
 
 > [!TIP]
-> Zanimljivo je da atributom **`com.apple.macl`** upravlja **Sandbox**, a ne tccd.
+> Zanimljivo je da atribut **`com.apple.macl`** kontroliše **Sandbox**, a ne tccd.
 >
-> Takođe imajte na umu da, ako premestite na drugi računar datoteku koja dozvoljava UUID aplikacije na vašem računaru, ona neće odobriti pristup toj aplikaciji jer će ista aplikacija imati drugačiji UID.
+> Imajte u vidu i sledeće: ako datoteku koja omogućava pristup na osnovu UUID-a neke aplikacije na vašem računaru prenesete na drugi računar, ona tamo neće omogućiti pristup toj aplikaciji, jer će ista aplikacija imati drugačije UID-ove.
 
-Prošireni atribut `com.apple.macl` **ne može da se ukloni** kao drugi prošireni atributi jer je **zaštićen SIP-om**. Međutim, kao što je [**objašnjeno u ovom postu**](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/), moguće je onemogućiti ga tako što ćete datoteku **spakovati u ZIP arhivu**, **obrisati** je i **raspakovati**.<sup>[[3]](#references)</sup>
-
-
+Prošireni atribut `com.apple.macl` **ne može da se ukloni** kao drugi prošireni atributi jer je **zaštićen SIP-om**. Međutim, kao što je [**objašnjeno u ovom tekstu**](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/), moguće ga je onemogućiti tako što ćete datoteku **zapakovati u ZIP arhivu**, **obrisati** je, a zatim je **raspakovati**.<sup>[[3]](#references)</sup>
 
 
 
 
-## XNU mehanizam odgovornog procesa
 
-U macOS/iOS-u, mehanizam **odgovornog procesa** je ključna bezbednosna funkcija koju koriste okvir **TCC (Transparency, Consent, and Control)** i drugi bezbednosni sistemi da bi pratili koji je proces u krajnjoj liniji odgovoran za neku radnju, čak i kroz lance podređenih procesa.
 
-Kada TCC proverava dozvole (npr. za kameru, mikrofon, lokaciju), ne proverava uvek neposredni proces koji šalje zahtev. Umesto toga, proverava **odgovorni proces** — obično GUI aplikaciju koja je pokrenula radnju, čak i ako stvarni zahtev potiče od pomoćnog procesa ili demona.
+## <span class="translation-source-anchor" id="xnu-responsible-process-mechanism"></span>XNU mehanizam odgovornog procesa
 
-Da biste utvrdili kojoj se aplikaciji zahtev zaista pripisuje, pratite TCC-ove poruke `AttributionChain` dok pokrećete zaštićenu operaciju. To je pouzdanije nego da dodelite dozvolu izvršnoj datoteci pomoćnog procesa samo zato što je ona pozvala API. Uporedite prijavljeni identitet sa bundle ID-om ili putanjom i zahtevom za potpisivanje u odgovarajućem redu `access`.<sup>[[10]](#references)</sup>
+U macOS/iOS-u, mehanizam **odgovornog procesa** ključna je bezbednosna funkcija koju koriste okvir **TCC (Transparency, Consent, and Control)** i drugi bezbednosni sistemi da prate koji je proces na kraju odgovoran za neku radnju, čak i kada ona prolazi kroz niz podređenih procesa.
+
+Kada TCC proverava dozvole (npr. za kameru, mikrofon ili lokaciju), ne proverava uvek neposredni proces koji upućuje zahtev. Umesto toga, proverava **odgovorni proces** — obično GUI aplikaciju koja je pokrenula radnju, čak i ako stvarni zahtev dolazi od pomoćnog procesa ili demona.
+
+Da biste utvrdili kojoj se aplikaciji zahtev zaista pripisuje, pratite TCC-ove poruke `AttributionChain` dok pokrećete zaštićenu operaciju. To je pouzdanije nego da dodelite dozvolu pomoćnom izvršnom fajlu samo zato što je on pozvao API. Uporedite prijavljeni identitet sa bundle ID-jem ili putanjom i zahtevom za potpisivanje u odgovarajućem redu `access`.<sup>[[10]](#references)</sup>
 
 ```bash
 log stream --debug --predicate 'subsystem == "com.apple.TCC" AND eventMessage BEGINSWITH "AttributionChain"'
 ```
 
 <details>
-<summary>Kako se podešava odgovorni proces</summary>
+<summary>Kako se postavlja odgovorni proces</summary>
 
-### Polja strukture procesa
+### <span class="translation-source-anchor" id="process-structure-fields"></span>Polja strukture procesa
 
 Svaki proces u XNU održava dva ključna UUID identifikatora:
 
@@ -323,15 +324,15 @@ struct proc {
 };
 ```
 
-- **`p_uuid`**: UUID samog procesa (iz komande učitavanja `LC_UUID` njegove Mach-O binarne datoteke)
+- **`p_uuid`**: Sopstveni UUID procesa (iz naredbe za učitavanje `LC_UUID` njegove Mach-O binarne datoteke)
 - **`p_responsible_pid`**: PID odgovornog procesa
 - **`p_responsible_uuid`**: UUID odgovornog procesa (ostaje sačuvan čak i nakon što se taj proces završi)
 
-### Kako se postavlja odgovorni proces
+### <span class="translation-source-anchor" id="how-responsible-process-is-set"></span>Kako se određuje odgovorni proces
 
-1. **Tokom kreiranja procesa (fork)**
+1. **Tokom kreiranja procesa (Fork)**
 
-Kada se novi proces kreira pomoću `fork()` ili `posix_spawn()`, odgovorni proces nasleđuje se od roditeljskog procesa (sistemski poziv `exec()` ponovo koristi postojeću strukturu `proc`, pa se ovaj korak tamo ne ponavlja):
+Kada se novi proces kreira pomoću `fork()` ili `posix_spawn()`, odgovorni proces se nasleđuje od roditeljskog procesa (sistemski poziv `exec()` ponovo koristi postojeću strukturu `proc`, pa se ovaj korak tu ne ponavlja):
 
 **Lokacija**: `bsd/kern/kern_fork.c:1053`
 
@@ -341,9 +342,9 @@ proc_set_responsible_pid(child_proc, parent_proc->p_responsible_pid);
 ```
 
 **Ključne tačke:**
-- Procesi potomci **nasleđuju** roditeljev `p_responsible_pid`
-- Time se stvara **lanac odgovornosti** kroz hijerarhiju procesa
-- Odgovorni proces obično upućuje na originalnu GUI aplikaciju
+- Podređeni procesi **nasleđuju** `p_responsible_pid` nadređenog procesa
+- Time se kroz hijerarhiju procesa stvara **lanac odgovornosti**
+- Odgovorni proces obično ukazuje na izvornu GUI aplikaciju
 
 2. **Osnovna funkcija: `proc_set_responsible_pid()`**
 
@@ -377,18 +378,18 @@ proc_set_responsible_pid(proc_t target_proc, pid_t responsible_pid)
 
 3. **Zašto čuvati i PID i UUID?**
 
-Pristup sa dvostrukim čuvanjem rešava ključan problem:
+Pristup sa čuvanjem obe vrednosti rešava kritičan problem:
 
-| Field | Purpose | Problem | Solution |
+| Polje | Svrha | Problem | Rešenje |
 |-------|---------|---------|----------|
-| `p_responsible_pid` | Brzo pronalaženje trenutnog procesa | PID može ponovo biti dodeljen nakon izlaska procesa | Koristi se za pronalaženje aktivnog procesa |
-| `p_responsible_uuid` | Trajna identifikacija | Ostaje dostupan i nakon završetka procesa | Koristi se za bezbednosne provere i reviziju |
+| `p_responsible_pid` | Brzo pronalaženje trenutno aktivnog procesa | PID se može ponovo koristiti nakon završetka procesa | Koristi se za pronalaženje aktivnog procesa |
+| `p_responsible_uuid` | Trajna identifikacija | Ostaje dostupan nakon završetka procesa | Koristi se za bezbednosne provere i reviziju |
 
-**Problem**: Ako odgovorni proces izađe pre podređenog procesa, njegov PID može biti ponovo dodeljen potpuno drugom procesu.
+**Problem**: Ako se odgovorni proces završi pre podređenog procesa, njegov PID može biti ponovo dodeljen potpuno drugom procesu.
 
-**Rešenje**: UUID je nepromenljiv i jedinstveno identifikuje konkretnu binarnu datoteku koja je bila odgovorna, čak i nakon što se proces završi.
+**Rešenje**: UUID je nepromenljiv i jedinstveno identifikuje konkretnu binarnu datoteku koja je bila odgovorna, čak i nakon završetka njenog procesa.
 
-### Tok kreiranja procesa
+### <span class="translation-source-anchor" id="process-creation-flow"></span>Tok kreiranja procesa
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -429,7 +430,9 @@ Pristup sa dvostrukim čuvanjem rešava ključan problem:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Izvor UUID-a: LC_UUID komanda za učitavanje
+### <span class="translation-source-anchor" id="uuid-source-lc_uuid-load-command"></span>Izvor UUID-a: komanda učitavanja LC_UUID
+
+UUID sačuvan u `p_uuid` potiče iz **komande učitavanja `LC_UUID` izvršne datoteke Mach-O**:
 
 1. **Vreme kompajliranja**
 
@@ -458,7 +461,7 @@ load_uuid(struct uuid_command *uulp, char *command_end, load_result_t *result)
 }
 ```
 
-3. **Sačuvano u strukturi procesa**
+3. **Čuva se u strukturi procesa**
 
 **Lokacija**: `bsd/kern/kern_exec.c:2281`
 
@@ -479,15 +482,15 @@ proc_setexecutableuuid(proc_t p, const unsigned char *uuid)
 </details>
 
 
-## TCC Privesc & Bypasses
+## <span class="translation-source-anchor" id="tcc-privesc--bypasses"></span>TCC eskalacija privilegija i zaobilaženja
 
-### Umetanje u TCC
+### <span class="translation-source-anchor" id="insert-into-tcc"></span>Dodavanje unosa u TCC
 
-Ako u nekom trenutku uspete da dobijete pristup za pisanje u TCC bazu podataka, možete da upotrebite nešto poput sledećeg da biste dodali unos (uklonite komentare):
+Ako u nekom trenutku uspete da dobijete pristup za pisanje u TCC bazu podataka, možete upotrebiti nešto poput sledećeg da dodate unos (uklonite komentare):
 
 <details>
 
-<summary>Primer umetanja u TCC</summary>
+<summary>Primer dodavanja unosa u TCC</summary>
 
 ```sql
 INSERT INTO access (
@@ -531,9 +534,9 @@ INSERT INTO access (
 
 </details>
 
-### TCC Payloads
+### <span class="translation-source-anchor" id="tcc-payloads"></span>TCC payloadi
 
-Ako ste uspeli da uđete u aplikaciju sa nekim TCC dozvolama, pogledajte sledeću stranicu sa TCC payload-ima da biste ih zloupotrebili:
+Ako ste uspeli da pristupite aplikaciji sa određenim TCC dozvolama, pogledajte sledeću stranicu sa TCC payloadima da biste ih iskoristili:
 
 
 {{#ref}}
@@ -542,20 +545,20 @@ macos-tcc-payloads.md
 
 ### Apple Events
 
-Saznajte više o Apple Events na stranici:
+Saznajte više o Apple Events ovde:
 
 
 {{#ref}}
 macos-apple-events.md
 {{#endref}}
 
-### Automatizacija (Finder) do FDA\*
+### <span class="translation-source-anchor" id="automation-finder-to-fda"></span>Automatizacija (Finder) do FDA\*
 
-TCC naziv dozvole Automation je: **`kTCCServiceAppleEvents`**\
-Ova konkretna TCC dozvola takođe određuje **aplikaciju kojom se može upravljati** u TCC bazi podataka (tako da dozvole ne omogućavaju upravljanje svime).
+Naziv dozvole za automatizaciju u TCC-u je: **`kTCCServiceAppleEvents`**\
+Ova konkretna TCC dozvola u TCC bazi podataka takođe određuje **aplikaciju kojom se može upravljati** (dakle, dozvola ne omogućava upravljanje baš svime).
 
-**Finder** je aplikacija koja **uvek ima FDA** (čak i ako se ne pojavljuje u korisničkom interfejsu), pa ako imate privilegije **Automation** nad njom, možete zloupotrebiti njene privilegije da biste je **naveli da izvrši neke radnje**.\
-U ovom slučaju vašoj aplikaciji bi bila potrebna dozvola **`kTCCServiceAppleEvents`** nad **`com.apple.Finder`**.<sup>[[4]](#references)</sup>
+**Finder** je aplikacija koja **uvek ima FDA** (čak i ako se to ne prikazuje u korisničkom interfejsu), pa ako nad njim imate privilegije za **automatizaciju**, možete da iskoristite njegove privilegije da ga **navedete da obavi određene radnje**.\
+U ovom slučaju, vašoj aplikaciji bila bi potrebna dozvola **`kTCCServiceAppleEvents`** nad **`com.apple.Finder`**.<sup>[[4]](#references)</sup>
 
 {{#tabs}}
 {{#tab name="Steal users TCC.db"}}
@@ -589,23 +592,23 @@ EOD
 {{#endtab}}
 {{#endtabs}}
 
-Prijavljena varijanta upisa, kada je dostupan Automation put do Finder-a, sastoji se u tome da Finder **preimenuje korisnički direktorijum `com.apple.TCC`**. Baza podataka na preimenovanoj putanji zatim je kopirana u privremeni direktorijum, tamo izmenjena, kopirana nazad, a ime direktorijuma vraćeno. Novi red `kTCCServiceAppleEvents` mora da identifikuje **i binarnu datoteku koja šalje zahtev i Finder**, uključujući njihove code requirements; davanje dozvole pošiljaocu bez identiteta cilja nije isto. Ova tehnika zavisi od putanje, zato je proverite na ciljnoj verziji macOS-a umesto da pretpostavite da Automation pristup Finder-u sam po sebi omogućava proizvoljne upise u bazu podataka.<sup>[[11]](#references)</sup>
+Jedna prijavljena varijanta upisa, kada je dostupna putanja za automatizaciju Findera, jeste da Finder **preimenuje korisnički direktorijum `com.apple.TCC`**. Baza podataka na preimenovanoj putanji zatim je kopirana u privremeni direktorijum, tamo izmenjena, vraćena kopiranjem, a direktorijumu je vraćeno prvobitno ime. Novi red `kTCCServiceAppleEvents` mora da identifikuje **oba identiteta** — binarnu datoteku koja šalje zahtev i Finder — uključujući njihove zahteve u pogledu koda; dodeljivanje dozvole pošiljaocu bez identiteta cilja nije isto. Ova tehnika zavisi od putanje, pa je proverite na ciljnoj verziji macOS-a umesto da pretpostavite da sama automatizacija Findera omogućava proizvoljan upis u bazu podataka.<sup>[[11]](#references)</sup>
 
 > [!WARNING]
-> Sa ovom dozvolom moći ćete da **zatražite od Finder-a da pristupi folderima ograničenim TCC-om** i da vam dostavi datoteke, ali, koliko znam, **nećete moći da naterate Finder da izvrši proizvoljan kod** kako biste u potpunosti zloupotrebili njegov FDA pristup.
+> Sa ovom dozvolom moći ćete da **zatražite od Findera da pristupi fasciklama ograničenim TCC-om** i preda vam datoteke, ali, koliko mi je poznato, **nećete moći da naterate Finder da izvrši proizvoljan kod** kako biste u potpunosti zloupotrebili njegov FDA pristup.
 >
-> Zato nećete moći da zloupotrebite sve mogućnosti FDA-a.
+> Zato nećete moći da iskoristite sve mogućnosti koje pruža FDA.
 
-Ovo je TCC upit za dobijanje Automation privilegija nad Finder-om:
+Ovo je TCC zahtev za dobijanje privilegija za automatizaciju Findera:
 
 <figure><img src="../../../../images/image (27).png" alt="" width="244"><figcaption></figcaption></figure>
 
 > [!CAUTION]
-> Imajte na umu da aplikacija **Automator** ima TCC dozvolu **`kTCCServiceAppleEvents`**, pa može da **kontroliše bilo koju aplikaciju**, kao što je Finder. Dakle, ako imate dozvolu za kontrolu aplikacije Automator, možete da kontrolišete i **Finder** pomoću koda kao što je ovaj ispod:
+> Imajte u vidu da aplikacija **Automator** ima TCC dozvolu **`kTCCServiceAppleEvents`** i zato može da **kontroliše bilo koju aplikaciju**, poput Findera. Ako imate dozvolu da kontrolišete Automator, mogli biste da kontrolišete i **Finder** pomoću koda kao što je ovaj ispod:
 
 <details>
 
-<summary>Dobijanje shell-a unutar Automator-a</summary>
+<summary>Dobijanje shell pristupa unutar aplikacije Automator</summary>
 
 ```applescript
 osascript<<EOD
@@ -629,11 +632,11 @@ EOD
 
 </details>
 
-Isto se dešava i sa aplikacijom **Script Editor**: može da upravlja aplikacijom Finder, ali pomoću AppleScripta ne možete da je naterate da izvrši skriptu.
+Isto važi za **aplikaciju Script Editor**, koja može da kontroliše Finder, ali se pomoću AppleScript-a ne može primorati da izvrši skriptu.
 
-### Automatizacija (SE) za neke TCC dozvole
+### <span class="translation-source-anchor" id="automation-se-to-some-tcc"></span>Automatizacija (SE) za neke TCC dozvole
 
-**System Events može da kreira Folder Actions, a Folder Actions mogu da pristupe nekim TCC fasciklama** (Desktop, Documents i Downloads), pa se skripta poput sledeće može iskoristiti za zloupotrebu ovog ponašanja:
+**System Events može da kreira Folder Actions, a Folder Actions mogu da pristupaju nekim TCC fasciklama** (Desktop, Documents & Downloads), pa se skripta poput sledeće može koristiti za zloupotrebu ovog ponašanja:
 
 ```bash
 # Create script to execute with the action
@@ -677,11 +680,11 @@ touch "$HOME/Desktop/file"
 rm "$HOME/Desktop/file"
 ```
 
-### Automatizacija (SE) + Accessibility (**`kTCCServicePostEvent`|**`kTCCServiceAccessibility`**) do FDA\*
+### <span class="translation-source-anchor" id="automation-se--accessibility-to-fda"></span>Automatizacija (SE) + Pristupačnost za FDA
 
-Automatizacija na **`System Events`** + Accessibility (**`kTCCServicePostEvent`**) omogućava slanje **pritisaka tastera procesima**. Na ovaj način možete zloupotrebiti Finder da promeni korisnikov TCC.db ili da dodeli FDA proizvoljnoj aplikaciji (mada će možda biti zatražena lozinka).
+Automatizacija nad **`System Events`** + Pristupačnost (uz korišćenje `kTCCServicePostEvent` i `kTCCServiceAccessibility`) omogućavaju slanje **pritisaka tastera procesima**. Na taj način možete zloupotrebiti Finder da izmenite korisničku TCC.db ili da dodelite FDA proizvoljnoj aplikaciji (mada za to može biti zatražena lozinka).
 
-Primer prepisivanja korisnikovog TCC.db pomoću Findera:
+Primer kako Finder prepisuje korisničku TCC.db:
 
 ```applescript
 -- store the TCC.db file to copy in /tmp
@@ -729,41 +732,41 @@ end tell
 EOF
 ```
 
-### `kTCCServiceAccessibility` do FDA\*
+### <span class="translation-source-anchor" id="ktccserviceaccessibility-to-fda"></span>`kTCCServiceAccessibility` do FDA\*
 
-Pogledajte ovu stranicu za neke [**payloads za zloupotrebu Accessibility dozvola**](macos-tcc-payloads.md#accessibility) radi privesc-a do FDA\* ili, na primer, pokretanja keylogger-a.
+Pogledajte ovu stranicu za neke [**payload-e za zloupotrebu dozvola za pristupačnost**](macos-tcc-payloads.md#accessibility) koji, na primer, omogućavaju eskalaciju privilegija do FDA\* ili pokretanje keylogger-a.
 
-### **Endpoint Security Client do FDA**
+### <span class="translation-source-anchor" id="endpoint-security-client-to-fda"></span>**Endpoint Security Client do FDA**
 
 Ako imate **`kTCCServiceEndpointSecurityClient`**, imate FDA. Kraj.
 
-### System Policy SysAdmin File do FDA
+### <span class="translation-source-anchor" id="system-policy-sysadmin-file-to-fda"></span>System Policy SysAdmin File do FDA
 
-**`kTCCServiceSystemPolicySysAdminFiles`** omogućava **promenu** atributa **`NFSHomeDirectory`** korisnika, čime se menja njegova početna fascikla i omogućava **zaobilaženje TCC-a**.<sup>[[5]](#references)</sup>
+**`kTCCServiceSystemPolicySysAdminFiles`** omogućava da se **promeni** atribut **`NFSHomeDirectory`** korisnika, čime se menja njegova matična fascikla i stoga omogućava **zaobilaženje TCC-a**.<sup>[[5]](#references)</sup>
 
-### Korisnička TCC baza podataka do FDA
+### <span class="translation-source-anchor" id="user-tcc-db-to-fda"></span>Korisnička TCC baza podataka do FDA
 
-Ako dobijete **dozvole za upis** u **korisničku TCC** bazu podataka, **ne možete** sebi dodeliti dozvole **`FDA`**; to može da dodeli samo ona koja se nalazi u sistemskoj bazi podataka.
+Ako dobijete **dozvole za upis** u **korisničku TCC** bazu podataka, **ne možete** sebi dodeliti dozvole **`FDA`**; to može samo baza podataka koja se nalazi na nivou sistema.
 
-Ali možete sebi dodeliti **Automation prava za Finder** i zloupotrebiti prethodnu tehniku da biste eskalirali do FDA\*.
+Ali **možete** sebi dodeliti **`Automation rights to Finder`** i zloupotrebiti prethodnu tehniku za eskalaciju do FDA\*.
 
-### **FDA do TCC dozvola**
+### <span class="translation-source-anchor" id="fda-to-tcc-permissions"></span>**FDA do TCC dozvola**
 
-TCC naziv za **Full Disk Access** je **`kTCCServiceSystemPolicyAllFiles`**.
+Naziv za **Full Disk Access** u TCC-u je **`kTCCServiceSystemPolicyAllFiles`**
 
-Mislim da ovo nije stvarni privesc, ali za svaki slučaj, ako vam bude korisno: Ako kontrolišete program koji ima FDA, možete **izmeniti korisničku TCC bazu podataka i sebi dodeliti bilo koji pristup**. Ovo može biti korisno kao tehnika za postojanost u slučaju da izgubite FDA dozvole.
+Ne mislim da je ovo prava eskalacija privilegija, ali za slučaj da vam bude korisno: ako kontrolišete program koji ima FDA, možete **izmeniti korisničku TCC bazu podataka i dodeliti sebi bilo koji pristup**. Ovo može biti korisno kao tehnika za održavanje pristupa u slučaju da izgubite FDA dozvole.
 
-### **Zaobilaženje SIP-a radi zaobilaženja TCC-a**
+### <span class="translation-source-anchor" id="sip-bypass-to-tcc-bypass"></span>**Zaobilaženje SIP-a do zaobilaženja TCC-a**
 
-Sistemska **TCC baza podataka** zaštićena je pomoću **SIP-a**, zbog čega samo procesi sa **navedenim entitlement-ima mogu da je menjaju**. Zato će napadač, ako pronađe **zaobilaženje SIP-a** nad **fajlom** (tako da može da izmeni fajl ograničen SIP-om), moći da:
+Sistemska **TCC baza podataka** zaštićena je **SIP-om**, zbog čega će samo procesi sa **navedenim ovlašćenjima moći da je menjaju**. Stoga, ako napadač pronađe način da **zaobiđe SIP** za neku **datoteku** (odnosno može da izmeni datoteku zaštićenu SIP-om), moći će da:
 
-- **Ukloni zaštitu** TCC baze podataka i sebi dodeli sve TCC dozvole. Na primer, mogao bi da zloupotrebi bilo koji od ovih fajlova:
-  - Sistemska TCC baza podataka
+- **Ukloni zaštitu** TCC baze podataka i dodeli sebi sve TCC dozvole. Na primer, mogao bi da zloupotrebi bilo koju od ovih datoteka:
+  - Sistemsku TCC bazu podataka
   - REG.db
   - MDMOverrides.plist
 
-Međutim, postoji još jedan način da se ovo **zaobilaženje SIP-a iskoristi za zaobilaženje TCC-a**: fajl `/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist` sadrži listu dozvoljenih aplikacija kojima je potreban TCC izuzetak. Zato će, ako napadač može da **ukloni SIP zaštitu** sa ovog fajla i doda **sopstvenu aplikaciju**, ta aplikacija moći da zaobiđe TCC.\
-Na primer, da biste dodali terminal:
+Međutim, postoji još jedan način da se ovo **zaobilaženje SIP-a iskoristi za zaobilaženje TCC-a**: datoteka `/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist` predstavlja listu dozvoljenih aplikacija kojima je potreban izuzetak od TCC-a. Stoga, ako napadač može da **ukloni SIP zaštitu** sa ove datoteke i doda **sopstvenu aplikaciju**, ta aplikacija će moći da zaobiđe TCC.\
+Na primer, da bi se dodao Terminal:
 
 ```bash
 # Get needed info
@@ -795,7 +798,7 @@ AllowApplicationsList.plist:
 </plist>
 ```
 
-### TCC Bypasses
+### <span class="translation-source-anchor" id="tcc-bypasses"></span>Zaobilaženje TCC-a
 
 
 {{#ref}}
@@ -804,18 +807,18 @@ macos-tcc-bypasses/
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Detaljan pregled macOS TCC.db - Rainforest QA Blog](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive)
+- [1] [Detaljna analiza macOS TCC.db - blog Rainforest QA](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive)
 - [2] [maclTrack.command - skripta za praćenje com.apple.macl (Gist autora brunerd)](https://gist.githubusercontent.com/brunerd/8bbf9ba66b2a7787e1a6658816f3ad3b/raw/34cabe2751fb487dc7c3de544d1eb4be04701ac5/maclTrack.command)
 - [3] [Praćenje i rešavanje problema sa com.apple.macl](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/)
-- [4] [Slučajno i namerno zaobilaženje macOS TCC zaštite privatnosti korisnika](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
+- [4] [Zaobilaženje zaštite privatnosti korisnika macOS TCC-a slučajno i namerno](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [5] [Promena matičnog direktorijuma i zaobilaženje TCC-a, poznato i kao CVE-2020-27937](https://wojciechregula.blog/post/change-home-directory-and-bypass-tcc-aka-cve-2020-27937/)
-- [6] [SQL injection u TCC-u: zašto to (verovatno) nije predstavljalo bezbednosni rizik (ovog puta)](https://wts.dev/posts/tcc-sql-injection/)
-- [7] [Lokacija i pribavljanje TCC.db datoteke u macOS-u](https://www.tccparser.com/en/blog/tcc-db-location-acquisition)
+- [6] [SQL injekcija u TCC-u: i zašto (verovatno) nije predstavljala bezbednosni rizik (ovog puta)](https://wts.dev/posts/tcc-sql-injection/)
+- [7] [Lokacija i pribavljanje TCC.db na macOS-u](https://www.tccparser.com/en/blog/tcc-db-location-acquisition)
 - [8] [Konfigurisanje macOS App Sandbox-a](https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox)
-- [9] [Ovlašćenje za kameru](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
-- [10] [Podešavanja korisnog sadržaja za upravljanje uređajima pomoću kontrole pravila za privatnost na Apple uređajima](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
+- [9] [Pravo pristupa kameri](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
+- [10] [Podešavanja sadržaja za upravljanje uređajima u okviru kontrole politike postavki privatnosti za Apple uređaje](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
 - [11] [Analiza upada u macOS od mamca do kompromitovanja](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
 
 {{#include ../../../../banners/hacktricks-training.md}}

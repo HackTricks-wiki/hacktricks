@@ -1,30 +1,31 @@
-# Dumping memorije na macOS-u
+# <span class="translation-source-anchor" id="macos-memory-dumping"></span>Izdvajanje memorije u macOS-u
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Artefakti memorije
+## <span class="translation-source-anchor" id="memory-artifacts"></span>Artefakti memorije
 
-### Swap datoteke
+### <span class="translation-source-anchor" id="swap-files"></span>Swap datoteke
 
-Swap datoteke, kao što je `/private/var/vm/swapfile0`, služe kao **keš kada je fizička memorija puna**. Kada više nema prostora u fizičkoj memoriji, njeni podaci se prebacuju u swap datoteku, a zatim se po potrebi vraćaju u fizičku memoriju. Može biti prisutno više swap datoteka, sa nazivima kao što su swapfile0, swapfile1 i tako dalje.
+Swap datoteke, kao što je `/private/var/vm/swapfile0`, služe kao **keš kada je fizička memorija puna**. Kada ponestane prostora u fizičkoj memoriji, njeni podaci se premeštaju u swap datoteku, a zatim se po potrebi vraćaju u fizičku memoriju. Može biti prisutno više swap datoteka, sa nazivima poput swapfile0, swapfile1 i tako dalje.
 
-### Hibernate image
+### <span class="translation-source-anchor" id="hibernate-image"></span>Slika hibernacije
 
-Datoteka koja se nalazi na `/private/var/vm/sleepimage` ključna je tokom **režima hibernacije**. **Podaci iz memorije se čuvaju u ovoj datoteci kada OS X pređe u hibernaciju**. Prilikom buđenja računara, sistem preuzima podatke o memoriji iz ove datoteke, omogućavajući korisniku da nastavi tamo gde je stao.
+Datoteka na lokaciji `/private/var/vm/sleepimage` od ključnog je značaja tokom **režima hibernacije**. **Podaci iz memorije čuvaju se u ovoj datoteci kada OS X pređe u hibernaciju**. Kada se računar probudi, sistem preuzima podatke o memoriji iz ove datoteke, omogućavajući korisniku da nastavi tamo gde je stao.
 
-Vredi napomenuti da je na modernim MacOS sistemima ova datoteka obično šifrovana iz bezbednosnih razloga, što otežava oporavak podataka.
+Na savremenim sistemima macOS-a ova datoteka je obično šifrovana, što otežava oporavak.
 
-- Da biste proverili da li je šifrovanje omogućeno za sleepimage, možete pokrenuti komandu `sysctl vm.swapusage`. Ona će prikazati da li je datoteka šifrovana.
+- Da biste proverili da li je šifrovanje omogućeno za datoteku sleepimage, možete pokrenuti komandu `sysctl vm.swapusage`. Ona će pokazati da li je datoteka šifrovana.
 
-### Dnevnici pritiska memorije
+### <span class="translation-source-anchor" id="memory-pressure-logs"></span>Evidencije o pritisku memorije
 
-Još jedna važna datoteka povezana sa memorijom na MacOS sistemima jeste **dnevnik pritiska memorije**. Ovi dnevnici se nalaze u `/var/log` i sadrže detaljne informacije o korišćenju memorije sistema i događajima povezanima sa pritiskom memorije. Mogu biti naročito korisni za dijagnostikovanje problema povezanih sa memorijom ili za razumevanje načina na koji sistem upravlja memorijom tokom vremena.
+Još jedan artefakt u vezi sa memorijom u macOS-u je **evidencija pritiska memorije**. Ove evidencije sadrže informacije o korišćenju memorije i događajima pritiska memorije i mogu pomoći da se objasni kako je sistem upravljao memorijom tokom vremena. Starije verzije mogu čuvati relevantne datoteke u direktorijumu `/var/log`; aktuelne verzije takođe pružaju informacije o pritisku memorije putem objedinjene evidencije i dijagnostičkih izveštaja.
 
-## Dumping memorije pomoću osxpmem
+## <span class="translation-source-anchor" id="dumping-memory-with-osxpmem"></span>Izdvajanje memorije pomoću alata osxpmem
 
-Da biste izvršili dump memorije na MacOS računaru, možete koristiti [**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip).
+Za izdvajanje fizičke memorije u podržanim starijim verzijama macOS-a možete koristiti [**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip).
 
-**Napomena**: Ovo je sada uglavnom **legacy workflow**. `osxpmem` zavisi od učitavanja kernel ekstenzije, projekat [Rekall](https://github.com/google/rekall) je arhiviran, najnovije izdanje potiče iz **2017. godine**, a objavljena binarna datoteka namenjena je **Intel Mac računarima**. Na aktuelnim macOS izdanjima, naročito na **Apple Silicon** uređajima, akviziciju cele RAM memorije zasnovanu na kext-u obično blokiraju moderna ograničenja kernel ekstenzija, SIP i zahtevi za potpisivanje platforme. U praksi ćete na modernim sistemima češće završiti sa **dumpom ograničenim na proces**, umesto sa slikom cele RAM memorije.
+**Napomena**: Ovo je sada uglavnom **zastareo postupak** . `osxpmem` zavisi od učitavanja ekstenzije jezgra, a projekat [Rekall](https://github.com/google/rekall) je arhiviran, najnovije izdanje je iz **2017.**, a objavljena binarna datoteka namenjena je računarima **Mac sa Intel procesorima**. U aktuelnim izdanjima macOS-a, naročito na uređajima sa **Apple Silicon** čipovima, ograničenja savremenih ekstenzija jezgra, SIP i zahtevi za potpisivanje platforme obično sprečavaju potpuno preuzimanje RAM-a zasnovano na kext-u. U praksi ćete na savremenim sistemima češće izdvojiti **memorijski sadržaj pojedinačnog procesa** nego napraviti sliku celokupnog RAM-a.
+
 ```bash
 #Dump raw format
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
@@ -32,35 +33,45 @@ sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 #Dump aff4 format
 sudo osxpmem.app/osxpmem -o /tmp/dump_mem.aff4
 ```
-Ako naiđete na ovu grešku: `osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` Možete je otkloniti na sledeći način:
+
+Ako naiđete na ovu grešku: `osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` Možete je otkloniti ovako:
+
 ```bash
 sudo cp -r osxpmem.app/MacPmem.kext "/tmp/"
 sudo kextutil "/tmp/MacPmem.kext"
 #Allow the kext in "Security & Privacy --> General"
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-**Druge greške** mogu biti otklonjene tako što ćete **dozvoliti učitavanje kext-a** u odeljku „Security & Privacy --> General“ — jednostavno kliknite na **Allow**.
 
-Takođe možete koristiti ovaj **oneliner** za preuzimanje aplikacije, učitavanje kext-a i izvršavanje dump-a memorije:
+**Druge greške** mogu se otkloniti tako što ćete **dozvoliti učitavanje kext-a** u odeljku „Bezbednost i privatnost --> Opšte“, jednostavno kliknite na **Dozvoli** .
+
+Možete upotrebiti i ovu **jednolinijsku komandu** za preuzimanje aplikacije, učitavanje kext-a i izdvajanje memorije:
+
 ```bash
 sudo su
 cd /tmp; wget https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip; unzip osxpmem-2.1.post4.zip; chown -R root:wheel osxpmem.app/MacPmem.kext; kextload osxpmem.app/MacPmem.kext; osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-## Dumping živog procesa pomoću LLDB-a
 
-Za **novije verzije macOS-a**, najpraktičniji pristup je obično dump memorije **određenog procesa**, umesto pokušaja da se napravi image celokupne fizičke memorije.
+## <span class="translation-source-anchor" id="live-process-dumping-with-lldb"></span>Izdvajanje memorije aktivnog procesa pomoću LLDB-a
 
-LLDB može da sačuva Mach-O core file iz živog targeta:
+Za **novije verzije macOS-a**, najpraktičniji pristup je obično da se izdumpira memorija **određenog procesa** , umesto pokušaja da se napravi slika celokupne fizičke memorije.
+
+LLDB može da sačuva Mach-O core datoteku iz aktivnog ciljnog procesa:
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target.core
 ```
-Podrazumevano, ovo obično kreira **skinny core**. Da biste primorali LLDB da uključi svu mapiranu memoriju procesa:
+
+Ovo obično podrazumevano pravi **skinny core**. Da biste primorali LLDB da uključi svu mapiranu memoriju procesa:
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target-full.core --style full
 ```
-Korisne naredbe za nastavak pre dumpovanja:
+
+Korisne naredbe koje možete pokrenuti pre izrade dump-a:
+
 ```bash
 # Show loaded images and main binary
 (lldb) image list
@@ -71,32 +82,34 @@ Korisne naredbe za nastavak pre dumpovanja:
 # Dump only one interesting range
 (lldb) memory read --force --outfile /tmp/region.bin --binary <start> <end>
 ```
-Ovo je obično dovoljno kada je cilj oporaviti:
 
-- Dešifrovane konfiguracione blobove
-- Tokene, kolačiće ili kredencijale u memoriji
+Ovo je obično dovoljno kada je cilj da se povrate:
+
+- Dešifrovani konfiguracioni blobovi
+- Tokeni, kolačići ili akreditivi u memoriji
 - Tajne u otvorenom tekstu koje su zaštićene samo dok miruju
-- Dešifrovane Mach-O stranice nakon raspakivanja / JIT-a / runtime patching-a
+- Dešifrovane Mach-O stranice nakon raspakivanja / JIT-a / zakrpa tokom izvršavanja
 
-Ako je cilj zaštićen pomoću **hardened runtime-a** ili `taskgated` odbije attach, obično vam je potreban jedan od sledećih uslova:
+Ako je ciljni proces zaštićen **pojačanom zaštitom tokom izvršavanja** ili ako `taskgated` odbije povezivanje, obično vam je potreban jedan od sledećih uslova:
 
-- Cilj poseduje **`get-task-allow`**
-- Vaš debugger je potpisan odgovarajućim **debugger entitlement-om**
-- Vi ste **root**, a cilj je third-party proces bez hardened runtime-a
+- Ciljni proces ima **`get-task-allow`**
+- Vaš program za otklanjanje grešaka potpisan je odgovarajućim **entitlement-om za otklanjanje grešaka**
+- Imate **root** privilegije, a ciljni proces nije proces treće strane sa pojačanom zaštitom
 
-Za više informacija o pribavljanju task port-a i o tome šta se njime može uraditi:
+Više informacija o pribavljanju porta zadatka i o tome šta se pomoću njega može uraditi:
 
 {{#ref}}
 ../macos-proces-abuse/macos-ipc-inter-process-communication/macos-thread-injection-via-task-port.md
 {{#endref}}
 
-### Brze provere pre attach-a
+### <span class="translation-source-anchor" id="fast-pre-attach-checks"></span>Brze provere pre povezivanja
 
-Pre nego što utrošite vreme na LLDB/Frida, brzo proverite da li je cilj realno **dumpable**:
+Pre nego što utrošite vreme na LLDB/Frida, brzo proverite da li je cilj zaista moguće **dumpovati**:
+
 ```bash
 # Check entitlements that commonly decide whether an attach will work
 codesign -d --entitlements - /Applications/Target.app 2>/dev/null | \
-egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
+  egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
 
 # Quick view of hardened runtime / code-signing flags
 codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
@@ -104,57 +117,63 @@ codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
 # Inspect memory layout before deciding between a full core and a selective dump
 vmmap <pid>
 ```
-U praksi, to obično znači:
 
-- Aplikacija treće strane isporučena sa **`get-task-allow`** često se može direktno dumpovati pomoću LLDB-a, a dobijeni dump može otkriti podatke zaštićene TCC-om kojima je aplikacija već pristupila.<sup>[[1]](#references)</sup>
-- **Hardened** target bez `get-task-allow` obično će odbiti attach, čak i kada ste `root`, osim ako kontrolišete relevantne debugger entitlements / policy path.
-- Unhardened procesi trećih strana i dalje su najlakše mesto za korišćenje alata `lldb`, `vmmap`, Frida ili prilagođenih čitača zasnovanih na `task_for_pid`/`vm_read`.
+U praksi to obično znači:
 
-### Potražite dumpable ugnježdene helpere
+- Aplikaciju treće strane isporučenu sa **`get-task-allow`** često je moguće direktno dumpovati pomoću LLDB-a, a dobijeni dump može da otkrije podatke zaštićene mehanizmom TCC kojima je aplikacija već pristupila.<sup>[[1]](#references)</sup>
+- **Pojačano zaštićen** ciljni proces bez `get-task-allow` obično će odbiti povezivanje, čak i uz `root` privilegije, osim ako ne kontrolišete odgovarajuća entitlement ovlašćenja za program za otklanjanje grešaka i putanju pravila.
+- Procesi trećih strana bez pojačane zaštite i dalje su najlakše mesto za korišćenje alata `lldb`, `vmmap`, Frida ili prilagođenih čitača `task_for_pid`/`vm_read`.
 
-Nedavna istraživanja notarizovanih macOS aplikacija i dalje pronalaze **`get-task-allow`** u ugnježdenim helperima, umesto u glavnom GUI binary-ju. Kada aplikacija na najvišem nivou izgleda hardened, pre nego što odustanete, enumerišite njene **XPC services**, **login items**, **helper tools** i CLI-jeve uključene u paket:
+### <span class="translation-source-anchor" id="hunt-dumpable-nested-helpers"></span>Potražite dumpabilne ugnježdene pomoćne programe
+
+Novija istraživanja notarizovanih macOS aplikacija često pronalaze **`get-task-allow` u ugnježdenim pomoćnim programima** , a ne u glavnoj GUI binarnoj datoteci. Kada aplikacija najvišeg nivoa deluje kao da je pojačano zaštićena, pre nego što odustanete nabrojte njene **XPC servise**, **stavke za prijavljivanje**, **pomoćne alate** i priložene CLI programe:
+
 ```bash
 find /Applications/Target.app -type f -perm -111 -print0 | while IFS= read -r -d '' bin; do
-codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
+  codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
 done
 ```
-Ugnježdeni executable sa `get-task-allow` često je najlakše mesto za povezivanje pomoću `lldb`, pravljenje core dump-a ili preuzimanje memorije pomoću prilagođenog `task_for_pid` klijenta, čak i kada je glavna aplikacija bolje zaštićena.
 
-## Selektivni dump-ovi pomoću Frida-e ili userland čitača
+Ugnježdeni izvršni fajl sa `get-task-allow` često je najlakše mesto za povezivanje pomoću alata `lldb`, izradu core dump-a ili izvlačenje memorije prilagođenim klijentom `task_for_pid`, čak i kada je glavna aplikacija bolje zaštićena.
 
-Kada je kompletan core previše bučan, dumpovanje samo **zanimljivih čitljivih opsega** često je brže. Frida je naročito korisna jer dobro funkcioniše za **ciljanu ekstrakciju** kada možete da se povežete sa procesom.
+## <span class="translation-source-anchor" id="selective-dumps-with-frida-or-userland-readers"></span>Selektivni dumpovi pomoću Frida-e ili korisničkih alata za čitanje
+
+Kada je kompletan core previše bučan, često je brže izbaciti samo **zanimljive čitljive opsege** . Frida je naročito korisna jer dobro funkcioniše za **ciljano izdvajanje** kada možete da se zakačite za proces.
 
 Primer pristupa:
 
-1. Nabrojati čitljive/upisive opsege
-2. Filtrirati prema modulu, heap-u, stack-u ili anonimnoj memoriji
-3. Dumpovati samo regione koji sadrže potencijalne stringove, ključeve, protobuf-e, plist/XML blob-ove ili dekriptovani kod/podatke
+1. Nabrojte čitljive/pisljive opsege
+2. Filtrirajte po modulu, hipu, steku ili anonimnoj memoriji
+3. Izbacite samo oblasti koje sadrže potencijalno zanimljive stringove, ključeve, protobuf podatke, plist/XML blokove ili dešifrovani kod/podatke
 
-Minimalni Frida primer za dumpovanje svih čitljivih anonimnih opsega:
+Minimalni Frida primer za izbacivanje svih čitljivih anonimnih opsega:
+
 ```javascript
 Process.enumerateRanges({ protection: 'rw-', coalesce: true }).forEach(function (range) {
-try {
-if (range.file) return;
-var dump = range.base.readByteArray(range.size);
-var f = new File('/tmp/' + range.base + '.bin', 'wb');
-f.write(dump);
-f.close();
-} catch (e) {}
+  try {
+    if (range.file) return;
+    var dump = range.base.readByteArray(range.size);
+    var f = new File('/tmp/' + range.base + '.bin', 'wb');
+    f.write(dump);
+    f.close();
+  } catch (e) {}
 });
 ```
-Ovo je korisno kada želite da izbegnete ogromne core fajlove i prikupite samo:
 
-- App heap chunks koji sadrže secrets
-- Anonymous regions koje su kreirali custom packers ili loaders
-- JIT / unpacked code pages nakon promene protections
+Ovo je korisno kada želite da izbegnete ogromne core datoteke i prikupite samo:
 
-Kada target nastavi da **alocira / oslobađa** memoriju dok vršite dump, za nestabilne opsege koristite Frida-inu **`readVolatile()`** primitivu umesto **`readByteArray()`**. Sporija je, ali sprečava prekid rada targeta ako stranica postane nečitljiva usred čitanja. Za veća preuzimanja može biti čistije i da stream-ujete chunks nazad pomoću `send(..., data)` i da ih kompresujete na strani controller-a, umesto da unutar targeta kreirate hiljade malih fajlova.
+- Delove hipa aplikacije koji sadrže tajne
+- Anonimne oblasti koje su napravili prilagođeni pakeri ili učitavači
+- JIT / raspakovane stranice koda nakon promene zaštite
 
-Postoje i stariji userland alati, kao što je [`readmem`](https://github.com/gdbinit/readmem), ali oni su uglavnom korisni kao **source references** za direktno dump-ovanje u stilu `task_for_pid`/`vm_read` i nisu dobro održavani za moderne Apple Silicon workflows.
+Kada cilj ne prestaje da **alocira / oslobađa memoriju** dok pravite dump, za nestabilne opsege prednost dajte primitivu Frida-e **`readVolatile()`** umesto `readByteArray()`. Sporija je, ali sprečava gašenje ciljnog procesa ako stranica postane nečitljiva usred čitanja. Za veća prikupljanja može biti čistije i da šaljete blokove u toku pomoću `send(..., data)` i komprimujete ih na strani kontrolera, umesto da pravite hiljade malih datoteka unutar ciljnog procesa.
 
-## Heap / VM snapshots sa `.memgraph`
+Postoje i stariji korisnički alati, kao što je [`readmem`](https://github.com/gdbinit/readmem), ali oni su uglavnom korisni kao **reference za izvorni kod** za direktno dumpovanje u stilu `task_for_pid`/`vm_read` i nisu dobro održavani za savremene radne tokove na Apple Silicon uređajima.
 
-Ako vas prvenstveno zanimaju **heap objects**, **allocation provenance** ili snapshot koji može da se prenese na drugu mašinu, `.memgraph` je često praktičniji od ogromnog Mach-O core-a. `leaks` tooling može da ga generiše iz živog procesa:<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="heap--vm-snapshots-with-memgraph"></span>Snimci hipa / VM-a pomoću `.memgraph`
+
+Ako vas prvenstveno zanimaju **objekti hipa**, **poreklo alokacija** ili snimak koji može da se prenese na drugu mašinu, `.memgraph` je često praktičniji od ogromnog Mach-O core-a. Alat `leaks` može da ga napravi iz živog procesa:<sup>[[2]](#references)</sup>
+
 ```bash
 # Capture a memory graph from a live process
 leaks <pid> -outputGraph /tmp/target.memgraph
@@ -162,29 +181,35 @@ leaks <pid> -outputGraph /tmp/target.memgraph
 # Include richer object content when you expect to inspect strings / heap data offline
 leaks <pid> -outputGraph /tmp/target-full.memgraph -fullContent
 ```
-Zatim obavite triage van mreže pomoću standardnih Apple alata:
+
+Zatim ga analizirajte van mreže pomoću standardnih Apple alata:
+
 ```bash
 vmmap /tmp/target.memgraph
 heap /tmp/target.memgraph
 stringdups /tmp/target-full.memgraph
 malloc_history /tmp/target.memgraph 0xADDR
 ```
-`stringdups` je glavni razlog da sačuvate snimak `-fullContent`, jer su oznake koje opisuju sadržaj memorije izostavljene iz minimalnog `.memgraph` fajla.
+
+`stringdups` je glavni razlog da sačuvate snimak `-fullContent`, jer su oznake koje opisuju sadržaj memorije izostavljene iz minimalnog `.memgraph`.
 
 Ovo je naročito korisno kada:
 
-- Želite **manji snimak koji se može deliti** umesto kompletnog core dump-a
-- `MallocStackLogging` je bio omogućen i želite **backtrace-ove alokacija**
-- Već znate **zanimljivu heap adresu** i želite da nastavite analizу pomoću `malloc_history`
-- Potreban vam je brzi **VM/heap pregled** pre nego što odlučite da li se isplati praviti kompletan dump
+- Želite **manji snimak koji se lako deli** umesto kompletnog core-a
+- Opcija `MallocStackLogging` je bila uključena, a želite **povratne tragove alokacija**
+- Već znate **zanimljivu adresu u hipu** i želite da nastavite analizu pomoću `malloc_history`
+- Potreban vam je brz **pregled VM-a/hipa** pre nego što odlučite da li je vredno praviti kompletan dump uz svu prateću buku
 
-### Triage diferencijalnih memgraph snimaka
+### <span class="translation-source-anchor" id="differential-memgraph-triage"></span>Тријажа меморијског снимка помоћу разлика
 
-Ako kontrolišete način na koji se target pokreće, omogućite **historical allocation logging** pre pokretanja kako bi kasniji snimci sačuvali korisne backtrace-ove alokacija i oslobađanja:
+Ако контролишете начин покретања циљног процеса, пре покретања омогућите **историјско евидентирање алокација** како би каснији снимци сачували корисне повратне трагове алокација и ослобађања:
+
 ```bash
 env MallocStackLoggingNoCompact=1 /path/to/TargetBinary
 ```
-Zatim napravite snapshot-e pre i posle zanimljive radnje i uporedite ih offline:
+
+Затим направите снимке пре и после занимљиве радње и упоредите их ван мреже:
+
 ```bash
 # Baseline before login / decrypt / unpack
 leaks <pid> -outputGraph /tmp/pre.memgraph -fullContent -fullStackHistory
@@ -202,34 +227,37 @@ leaks /tmp/post.memgraph -referenceTree='CFData[50k+]'
 # Pivot into the preserved stack history at the interesting high-water mark
 malloc_history /tmp/post.memgraph -callTree -highWaterMark
 ```
-Ovo je praktičan način za izolovanje **objekata nakon autentifikacije**, **velikih `CFData` bafera** ili **anonimnih VM regiona** koji se pojavljuju tek nakon faze dešifrovanja, raspakivanja ili preuzimanja tajne.
 
-## Mete sa mnogo Swift koda: `swift-inspect`
+Ово је практичан начин да издвојите **објекте настале после аутентификације**, **велике бафере `CFData`** или **анонимне VM регионе** који се појављују тек након дешифровања, распакивања или преузимања тајне.
 
-Za aplikacije koje čuvaju vredne podatke unutar **objekata Swift runtime-a**, `swift-inspect` može biti dobra dopuna alatima LLDB ili Frida. Umesto da prvo izbacite sve, možete da upitate određene Swift runtime strukture iz aktivnog procesa:
+## <span class="translation-source-anchor" id="swift-heavy-targets-swift-inspect"></span>Циљеви који интензивно користе Swift: `swift-inspect`
+
+За апликације које чувају податке високе вредности унутар **објеката Swift окружења за извршавање**, `swift-inspect` може бити добра допуна алатима LLDB или Frida. Уместо да прво испишете све, можете да упитате одређене структуре Swift окружења за извршавање у живом процесу:
+
 ```bash
 # Usually available from the Xcode / Swift toolchain
 swift-inspect dump-raw-metadata <pid-or-name>
 swift-inspect dump-arrays <pid-or-name>
 swift-inspect dump-concurrency <pid-or-name> # Darwin-only
 ```
-Ovo je korisno za identifikovanje:
 
-- Velikih Swift nizova koji baferuju zanimljive podatke
-- Alokacija metapodataka koje otkrivaju tipove učitane tokom izvršavanja
-- Swift concurrency stanja (`Task`, actor, odnosi između niti) pre ciljano usmerenog dump-a
+Ово је корисно за проналажење:
 
-Za detaljniji triage na nivou objekata, kada već možete da pregledate proces, pogledajte [posvećenu stranicu o objektima u memoriji](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
+- Великих Swift низова који привремено чувају занимљиве податке
+- Алокација метаподатака које откривају типове учитане током извршавања
+- Стања Swift конкурентности (`Task`, односи између актера и нити) пре циљаног исписа
 
-## Napomene za brzi triage
+За детаљнију тријажу објеката у окружењу за извршавање, када већ можете да прегледате процес, погледајте [наменску страницу о објектима у меморији](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
 
-- `sysctl vm.swapusage` je i dalje brz način za proveru **upotrebe swap-a** i utvrđivanje da li je swap **šifrovan**.
-- `sleepimage` je i dalje uglavnom relevantan za scenarije **hibernacije/safe sleep-a**, ali ga moderni sistemi često štite, pa ga treba posmatrati kao **izvor artefakata koji treba proveriti**, a ne kao pouzdan put za akviziciju.
-- Na novijim izdanjima macOS-a, **dump procesa** je generalno realističniji od **potpunog snimanja fizičke memorije**, osim ako kontrolišete boot policy, stanje SIP-a i učitavanje kext-ova.
+## <span class="translation-source-anchor" id="quick-triage-notes"></span>Напомене за брзу тријажу
 
-## Reference
+- `sysctl vm.swapusage` је и даље брз начин да проверите **употребу простора за размену** и да ли је он **шифрован**.
+- `sleepimage` је и даље углавном релевантан за случајеве **хибернације/безбедног спавања** , али га модерни системи обично штите, па га треба сматрати **извором артефаката који треба проверити**, а не поузданим начином прибављања података.
+- У новијим издањима macOS-а, **исписи на нивоу процеса** углавном су реалнија опција од **потпуног снимања физичке меморије** , осим ако контролишете смернице покретања, стање SIP-а и учитавање kext-ова.
 
-- [1] [Da li dozvoliti get-task-allow ili ne: analiza macOS bezbednosti](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
-- [2] [leaks(1) man page](https://keith.github.io/xcode-man-pages/leaks.1.html)
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [Дозволити или не дозволити get-task-allow: анализа безбедности macOS-а](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [2] [man страница за leaks(1)](https://keith.github.io/xcode-man-pages/leaks.1.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

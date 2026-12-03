@@ -1,228 +1,228 @@
-# Blokčejn i kriptovalute
+# <span class="translation-source-anchor" id="blockchain-and-crypto-currencies"></span>Blokčejn i kriptovalute
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Ovo poglavlje obrađuje koncepte blokčejna i bezbednost na lancu. Za izloženi Bitcoin peer počnite od [enumeracije Bitcoin P2P servisa](../../network-services-pentesting/8333-18333-38333-18444-pentesting-bitcoin.md); za frontend u pregledaču, povezivanje novčanika ili off-chain backend koristite [pentesting DApp-ova](../../pentesting-web/dapps-DecentralizedApplications.md). Za operacije privatnosti kriptovaluta i njihova ograničenja pogledajte [poglavlje o privatnosti kriptovaluta](../../privacy/cryptocurrency-privacy.md).
+Ovo poglavlje obrađuje koncepte blokčejna i bezbednost na lancu. Za izloženi Bitcoin peer počnite od [enumeracije Bitcoin P2P servisa](../../network-services-pentesting/8333-18333-38333-18444-pentesting-bitcoin.md); za veb-interfejs, povezivanje novčanika ili backend van lanca, koristite [pentesting DApp-ova](../../pentesting-web/dapps-DecentralizedApplications.md). Za operacije privatnosti u vezi s kriptovalutama i njihova ograničenja pogledajte [poglavlje o privatnosti kriptovaluta](../../privacy/cryptocurrency-privacy.md).
 
-## Osnovni koncepti
+## <span class="translation-source-anchor" id="basic-concepts"></span>Osnovni koncepti
 
-- **Pametni ugovori** su programi koji se izvršavaju na blokčejnu kada se ispune određeni uslovi, automatizujući sprovođenje sporazuma bez posrednika.
-- **Decentralizovane aplikacije (dApps)** zasnivaju se na pametnim ugovorima, uz korisnički pristupačan frontend i transparentan backend koji se može proveravati.
-- **Tokeni i novčići** razlikuju se po tome što novčići služe kao digitalni novac, dok tokeni predstavljaju vrednost ili vlasništvo u određenom kontekstu.
-  - **Utility tokeni** omogućavaju pristup uslugama, a **security tokeni** označavaju vlasništvo nad imovinom.
+- **Pametni ugovori** su programi koji se izvršavaju na blokčejnu kada se ispune određeni uslovi, automatizujući izvršavanje sporazuma bez posrednika.
+- **Decentralizovane aplikacije (dApp-ovi)** nadograđuju se na pametne ugovore i imaju korisnički prilagođen front-end i transparentan backend koji se može revidirati.
+- **Tokeni i kovanice** razlikuju se po tome što kovanice služe kao digitalni novac, dok tokeni predstavljaju vrednost ili vlasništvo u određenim kontekstima.
+  - **Uslužni tokeni** omogućavaju pristup uslugama, a **tokeni hartija od vrednosti** označavaju vlasništvo nad imovinom.
 - **DeFi** je skraćenica za decentralizovane finansije, koje pružaju finansijske usluge bez centralnih autoriteta.
-- **DEX** i **DAO** označavaju decentralizovane berze i decentralizovane autonomne organizacije.
+- **DEX** i **DAO-ovi** označavaju platforme decentralizovanih berzi, odnosno decentralizovane autonomne organizacije.
 
-Za termine koji se koriste na kripto tržištima, kao što su spot nalozi, fjučersi, leveridž i opcije, pogledajte [Investicione termine](investment-terms.md). Za zloupotrebu stope finansiranja u perpetual protokolima pogledajte [Eksploataciju stope finansiranja perpetual ugovora](perpetual-funding-rate-exploitation.md).
+Za terminologiju koja se koristi na kripto tržištima za spot naloge, fjučerse, leveridž i opcije, pogledajte [Investicione pojmove](investment-terms.md). Za zloupotrebu stope finansiranja u perpetual protokolima pogledajte [Iskorišćavanje stope finansiranja u perpetual protokolima](perpetual-funding-rate-exploitation.md).
 
-## Mehanizmi konsenzusa
+## <span class="translation-source-anchor" id="consensus-mechanisms"></span>Mehanizmi konsenzusa
 
 Mehanizmi konsenzusa obezbeđuju bezbednu i usaglašenu validaciju transakcija na blokčejnu:
 
-- **Proof of Work (PoW)** oslanja se na računarsku snagu za proveru transakcija.
-- **Proof of Stake (PoS)** zahteva od validatora da poseduju određenu količinu tokena, čime se smanjuje potrošnja energije u poređenju sa PoW.<sup>[[1]](#references)</sup>
+- **Dokaz o radu (PoW)** oslanja se na računarsku snagu za verifikaciju transakcija.
+- **Dokaz o udelu (PoS)** zahteva od validatora da poseduju određenu količinu tokena, čime se smanjuje potrošnja energije u poređenju s PoW-om.<sup>[[1]](#references)</sup>
 
-## Osnove Bitcoin-a
+## <span class="translation-source-anchor" id="bitcoin-essentials"></span>Osnove Bitcoina
 
-### Transakcije
+### <span class="translation-source-anchor" id="transactions"></span>Transakcije
 
-Bitcoin transakcije podrazumevaju prenos sredstava između adresa. Transakcije se proveravaju digitalnim potpisima, čime se osigurava da samo vlasnik privatnog ključa može da pokrene prenos.<sup>[[2]](#references)</sup>
+Bitcoin transakcije podrazumevaju prenos sredstava između adresa. Transakcije se validiraju digitalnim potpisima, čime se obezbeđuje da prenos može da pokrene samo vlasnik privatnog ključa.<sup>[[2]](#references)</sup>
 
-#### Ključne komponente:
+#### <span class="translation-source-anchor" id="key-components"></span>Ključne komponente:
 
-- **Multisignature transakcije** zahtevaju više potpisa za autorizaciju transakcije.<sup>[[3]](#references)</sup>
+- **Transakcije s višestrukim potpisom** zahtevaju više potpisa za autorizaciju transakcije.<sup>[[3]](#references)</sup>
 - Transakcije se sastoje od **ulaza** (izvor sredstava), **izlaza** (odredište), **naknada** (plaćenih rudarima) i **skripti** (pravila transakcije).
 
 ### Lightning Network
 
-Cilj mu je da poboljša skalabilnost Bitcoin-a tako što omogućava više transakcija unutar kanala, a na blokčejn emituje samo konačno stanje.
+Циљ је да се унапреди скалабилност Биткоина омогућавањем више трансакција унутар канала, при чему се само коначно стање објављује на блокчејну.
 
-## Problemi sa privatnošću Bitcoin-a
+## <span class="translation-source-anchor" id="bitcoin-privacy-concerns"></span>Питања приватности Биткоина
 
-Napadi na privatnost, kao što su **pretpostavka o zajedničkom vlasništvu ulaza** i **otkrivanje adrese za kusur UTXO-a**, iskorišćavaju obrasce transakcija. Strategije kao što su **mikseri** i **CoinJoin** poboljšavaju anonimnost tako što prikrivaju veze između transakcija korisnika.
+Напади на приватност, као што су **претпоставка о заједничком власништву над улазима** и **откривање адресе за кусур UTXO-а**, користе обрасце трансакција. Стратегије као што су **миксери** и **CoinJoin** побољшавају анонимност прикривањем веза између трансакција корисника.
 
-## Anonimno pribavljanje Bitcoin-a
+## <span class="translation-source-anchor" id="acquiring-bitcoins-anonymously"></span>Анонимно прибављање биткоина
 
-Metode obuhvataju gotovinske transakcije, rudarenje i korišćenje miksera. **CoinJoin** meša više transakcija kako bi otežao njihovo praćenje, dok **PayJoin** prikazuje CoinJoin transakcije kao obične transakcije radi veće privatnosti.
+Методе обухватају размену за готовину, рударење и коришћење миксера. **CoinJoin** меша више трансакција да би отежао њихово праћење, док **PayJoin** прикрива CoinJoin трансакције као обичне трансакције ради веће приватности.
 
-# Sažetak napada na privatnost Bitcoin-a
+# <span class="translation-source-anchor" id="summary-of-bitcoin-privacy-attacks"></span>Преглед напада на приватност Биткоина
 
-U svetu Bitcoin-a privatnost transakcija i anonimnost korisnika često izazivaju zabrinutost. U nastavku je pojednostavljen pregled nekoliko uobičajenih metoda kojima napadači mogu da naruše privatnost Bitcoin-a.<sup>[[6]](#references)</sup>
+У свету Биткоина, приватност трансакција и анонимност корисника често изазивају забринутост. Ево поједностављеног прегледа неколико уобичајених метода помоћу којих нападачи могу да наруше приватност Биткоина.<sup>[[6]](#references)</sup>
 
-## **Pretpostavka o zajedničkom vlasništvu ulaza**
+## <span class="translation-source-anchor" id="common-input-ownership-assumption"></span>**Претпоставка о заједничком власништву над улазима**
 
-Kombinovanje ulaza različitih korisnika u jednoj transakciji uglavnom je retko zbog složenosti. Zato se često pretpostavlja da **dve ulazne adrese u istoj transakciji pripadaju istom vlasniku**.
+Генерално, ретко се дешава да се улази различитих корисника обједине у једној трансакцији, због сложености таквог поступка. Стога се **често претпоставља да две улазне адресе у истој трансакцији припадају истом власнику**.
 
-## **Otkrivanje adrese za kusur UTXO-a**
+## <span class="translation-source-anchor" id="utxo-change-address-detection"></span>**Откривање адресе за кусур UTXO-а**
 
-UTXO, odnosno **nepotrošeni izlaz transakcije**, mora se potrošiti u celosti u jednoj transakciji. Ako se samo deo pošalje na drugu adresu, ostatak se šalje na novu adresu za kusur. Posmatrači mogu pretpostaviti da ova nova adresa pripada pošiljaocu, čime se narušava privatnost.
+UTXO, односно **непотрошени излаз трансакције**, мора у целости да се потроши у трансакцији. Ако се само његов део пошаље на другу адресу, остатак се шаље на нову адресу за кусур. Посматрачи могу претпоставити да ова нова адреса припада пошиљаоцу, чиме се нарушава приватност.
 
-### Primer
+### <span class="translation-source-anchor" id="example"></span>Primer
 
-Da bi se to ublažilo, mogu se koristiti servisi za mešanje ili više adresa kako bi se prikrilo vlasništvo.
+Да би се то ублажило, услуге мешања или коришћење више адреса могу помоћи у прикривању власништва.
 
-## **Izlaganje na društvenim mrežama i forumima**
+## <span class="translation-source-anchor" id="social-networks--forums-exposure"></span>**Изложеност на друштвеним мрежама и форумима**
 
-Korisnici ponekad dele svoje Bitcoin adrese na internetu, zbog čega je **lako povezati adresu sa njenim vlasnikom**.
+Корисници понекад деле своје Биткоин адресе на интернету, због чега је **лако повезати адресу са њеним власником**.
 
-## **Analiza grafa transakcija**
+## <span class="translation-source-anchor" id="transaction-graph-analysis"></span>**Анализа графа трансакција**
 
-Transakcije se mogu prikazati kao grafovi, otkrivajući moguće veze između korisnika na osnovu toka sredstava.
+Трансакције се могу приказати као графови, откривајући могуће везе између корисника на основу тока средстава.
 
-## **Heuristika nepotrebnog ulaza (heuristika optimalnog kusura)**
+## <span class="translation-source-anchor" id="unnecessary-input-heuristic-optimal-change-heuristic"></span>**Хеуристика непотребног улаза (хеуристика оптималног кусура)**
 
-Ova heuristika zasniva se na analizi transakcija sa više ulaza i izlaza kako bi se pogodilo koji izlaz predstavlja kusur vraćen pošiljaocu.
+Ова хеуристика се заснива на анализи трансакција са више улаза и излаза како би се погодило који излаз представља кусур који се враћа пошиљаоцу.
 
-### Primer
+### <span class="translation-source-anchor" id="example-1"></span>Primer
 
 ```bash
 2 btc --> 4 btc
 3 btc     1 btc
 ```
 
-Ako dodavanje većeg broja ulaza učini da je izlazna kusur-vrednost veća od bilo kog pojedinačnog ulaza, to može da zbuni heuristiku.
+Ако додавање више улаза учини да излаз кусура буде већи од било ког појединачног улаза, то може да збуни хеуристику.
 
-## **Prisilno ponovno korišćenje adresa**
+## <span class="translation-source-anchor" id="forced-address-reuse"></span>**Принудно поновно коришћење адресе**
 
-Napadači mogu da pošalju male iznose na ranije korišćene adrese, nadajući se da će ih primalac kombinovati sa drugim ulazima u budućim transakcijama, čime se adrese povezuju.
+Нападачи могу да шаљу мале износе на раније коришћене адресе, у нади да ће прималац у будућим трансакцијама објединити те износе са другим улазима и тако повезати адресе.
 
-### Ispravno ponašanje novčanika
+### <span class="translation-source-anchor" id="correct-wallet-behavior"></span>Исправно понашање новчаника
 
 Novčanici bi trebalo da izbegavaju korišćenje novčića primljenih na već korišćenim, praznim adresama kako bi sprečili ovo narušavanje privatnosti.
 
-## **Druge tehnike analize blockchaina**
+## <span class="translation-source-anchor" id="other-blockchain-analysis-techniques"></span>**Ostale tehnike analize blokčejna**
 
 - **Tačni iznosi plaćanja:** Transakcije bez kusura verovatno se odvijaju između dve adrese u vlasništvu istog korisnika.
-- **Zaokruženi iznosi:** Zaokružen iznos u transakciji nagoveštava da je reč o plaćanju, dok je izlaz sa nezaokruženim iznosom verovatno kusur.
+- **Zaokruženi iznosi:** Zaokružen iznos u transakciji ukazuje na to da je reč o plaćanju, dok je verovatno da je neokrugljeni iznos kusur.
 - **Otisak novčanika:** Različiti novčanici imaju jedinstvene obrasce kreiranja transakcija, što analitičarima omogućava da prepoznaju korišćeni softver i potencijalno adresu za kusur.
 - **Korelacije iznosa i vremena:** Otkrivanje vremena ili iznosa transakcija može omogućiti njihovo praćenje.
 
-## **Analiza saobraćaja**
+## <span class="translation-source-anchor" id="traffic-analysis"></span>**Analiza saobraćaja**
 
-Praćenjem mrežnog saobraćaja, napadači mogu potencijalno da povežu transakcije ili blokove sa IP adresama, ugrožavajući privatnost korisnika. To naročito važi ako neki entitet upravlja velikim brojem Bitcoin čvorova, čime se povećava njegova mogućnost praćenja transakcija.
+Praćenjem mrežnog saobraćaja, napadači potencijalno mogu da povežu transakcije ili blokove sa IP adresama, čime ugrožavaju privatnost korisnika. Ovo naročito važi ako neki entitet upravlja velikim brojem Bitcoin čvorova, što mu omogućava da efikasnije nadgleda transakcije.
 
-## Još informacija
+## <span class="translation-source-anchor" id="more"></span>Još
 
-Sveobuhvatan spisak napada na privatnost i odbrana od njih potražite na stranici [Bitcoin Privacy na Bitcoin Wiki](https://en.bitcoin.it/wiki/Privacy).
+Za sveobuhvatan spisak napada na privatnost i odbrana od njih, posetite [Bitcoin Privacy na Bitcoin Wiki](https://en.bitcoin.it/wiki/Privacy).
 
-# Anonimne Bitcoin transakcije
+# <span class="translation-source-anchor" id="anonymous-bitcoin-transactions"></span>Anonimne Bitcoin transakcije
 
-## Načini anonimnog pribavljanja bitcoina
+## <span class="translation-source-anchor" id="ways-to-get-bitcoins-anonymously"></span>Načini za anonimno pribavljanje bitkoina
 
-- **Gotovinske transakcije**: Nabavka bitcoina gotovinom.
-- **Alternative gotovini**: Kupovina poklon-kartica i njihova zamena za bitcoin na internetu.
-- **Rudarenje**: Najprivatniji način zarađivanja bitcoina jeste rudarenje, naročito kada se obavlja samostalno, jer rudarski poolovi mogu da saznaju IP adresu rudara. [Informacije o rudarskim poolovima](https://en.bitcoin.it/wiki/Pooled_mining)
-- **Krađa**: Teoretski, krađa bitcoina mogla bi biti još jedan način anonimnog pribavljanja, iako je nezakonita i ne preporučuje se.
+- **Plaćanje gotovinom**: Nabavka bitkoina gotovinom.
+- **Alternative gotovini**: Kupovina poklon-kartica i njihova onlajn zamena za bitkoin.
+- **Rudarenje**: Najprivatniji način da se zarade bitkoini jeste rudarenje, naročito kada se obavlja samostalno, jer rudarski pulovi mogu znati IP adresu rudara. [Informacije o rudarskim pulovima](https://en.bitcoin.it/wiki/Pooled_mining)
+- **Krađa**: Teoretski, krađa bitkoina mogla bi biti još jedan način da se do njega dođe anonimno, mada je to nezakonito i ne preporučuje se.
 
-## Usluge mikсовања
+## <span class="translation-source-anchor" id="mixing-services"></span>Usluge mešanja
 
-Korišćenjem usluge miksovanja, korisnik može da **pošalje bitcoine** i zauzvrat primi **druge bitcoine**, zbog čega je teško ući u trag prvobitnom vlasniku. Međutim, za to je potrebno verovati da usluga neće čuvati dnevnike i da će zaista vratiti bitcoine. Alternativne opcije za miksovanje uključuju Bitcoin kazina.
+Korišćenjem usluge mešanja korisnik može da **pošalje bitkoine** i zauzvrat dobije **druge bitkoine**, što otežava praćenje prvobitnog vlasnika. Ipak, to zahteva poverenje u uslugu da ne čuva evidenciju i da zaista vrati bitkoine. Alternativne mogućnosti mešanja uključuju Bitcoin kazina.
 
 ## CoinJoin
 
-**CoinJoin** objedinjuje više transakcija različitih korisnika u jednu, što otežava svakome ko pokušava da upari ulaze sa izlazima. Uprkos efikasnosti, transakcije sa jedinstvenim veličinama ulaza i izlaza i dalje se potencijalno mogu pratiti.
+**CoinJoin** objedinjuje više transakcija različitih korisnika u jednu, što otežava svakome ko pokušava da poveže ulaze sa izlazима. Uprkos efikasnosti, transakcije sa jedinstvenim veličinama ulaza i izlaza i dalje se potencijalno mogu pratiti.
 
-Primeri transakcija za koje je možda korišćen CoinJoin uključuju `402d3e1df685d1fdf82f36b220079c1bf44db227df2d676625ebcbee3f6cb22a` i `85378815f6ee170aa8c26694ee2df42b99cff7fa9357f073c1192fff1f540238`.
+Primeri transakcija u kojima je možda korišćen CoinJoin uključuju `402d3e1df685d1fdf82f36b220079c1bf44db227df2d676625ebcbee3f6cb22a` i `85378815f6ee170aa8c26694ee2df42b99cff7fa9357f073c1192fff1f540238`.
 
-Više informacija potražite na stranici [CoinJoin](https://coinjoin.io/en). Informacije o mikseru za Ethereum pametne ugovore koji razdvaja depozite od kasnijih isplata potražite na stranici [Tornado Cash](https://tornado.cash).
+Za više informacija posetite [CoinJoin](https://coinjoin.io/en). Informacije o mikseru za Ethereum pametne ugovore koji razdvaja uplate od kasnijih isplata potražite na stranici [Tornado Cash](https://tornado.cash).
 
 ## PayJoin
 
-Varijanta CoinJoin-a, **PayJoin** (ili P2EP), prikriva transakciju između dve strane (npr. kupca i trgovca) tako da izgleda kao uobičajena transakcija, bez prepoznatljivih jednakih izlaza karakterističnih za CoinJoin. Zbog toga ga je izuzetno teško otkriti, a mogao bi i da učini nevažećom heuristiku zajedničkog vlasništva nad ulazima koju koriste subjekti za nadzor transakcija.
+Varijanta CoinJoin-a, **PayJoin** (ili P2EP), prikriva transakciju između dve strane (npr. kupca i trgovca) tako da izgleda kao obična transakcija, bez karakterističnih jednakih izlaza kakvi se javljaju kod CoinJoin-a. Zbog toga je izuzetno teško otkriti ih, a to može da poništi heuristiku zajedničkog vlasništva nad ulazima koju koriste kompanije za nadzor transakcija.
 
 ```plaintext
 2 btc --> 3 btc
 5 btc     4 btc
 ```
 
-Transakcije poput prethodne mogu biti PayJoin, čime se poboljšava privatnost, a pritom ostaju nerazlučive od standardnih bitcoin transakcija.
+Transakcije poput prethodno opisane mogle bi biti PayJoin, čime se poboljšava privatnost, a istovremeno ostaju nerazlučive od standardnih bitkoin transakcija.
 
-**Korišćenje PayJoin-a moglo bi značajno da oteža tradicionalne metode nadzora**, što ga čini obećavajućim razvojem u nastojanjima da se zaštiti privatnost transakcija.
+**Korišćenje PayJoin-a moglo bi značajno da naruši tradicionalne metode nadzora**, što ga čini obećavajućim razvojem u nastojanju da se obezbedi privatnost transakcija.
 
-# Najbolje prakse za privatnost u kriptovalutama
+# <span class="translation-source-anchor" id="best-practices-for-privacy-in-cryptocurrencies"></span>Najbolje prakse za privatnost u kriptovalutama
 
-## **Tehnike sinhronizacije novčanika**
+## <span class="translation-source-anchor" id="wallet-synchronization-techniques"></span>**Tehnike sinhronizacije novčanika**
 
-Da bi se očuvali privatnost i bezbednost, ključno je sinhronizovati novčanike sa blokčejnom. Izdvajaju se dva metoda:
+Radi očuvanja privatnosti i bezbednosti, ključno je sinhronizovati novčanike sa blokčejnom. Izdvajaju se dva metoda:
 
-- **Full node**: Preuzimanjem celog blokčejna, full node obezbeđuje maksimalnu privatnost. Sve transakcije ikada izvršene čuvaju se lokalno, pa protivnici ne mogu da utvrde koje transakcije ili adrese zanimaju korisnika.
-- **Filtriranje blokova na strani klijenta**: Ovaj metod podrazumeva pravljenje filtera za svaki blok u blokčejnu, što novčanicima omogućava da prepoznaju relevantne transakcije, a da posmatračima mreže ne otkriju konkretna interesovanja. Laki novčanici preuzimaju te filtere i preuzimaju cele blokove samo kada se pronađe podudaranje sa adresama korisnika.
+- **Puni čvor**: Preuzimanjem celog blokčejna, puni čvor obezbeđuje maksimalnu privatnost. Sve ikada obavljene transakcije čuvaju se lokalno, pa protivnici ne mogu da utvrde koje transakcije ili adrese zanimaju korisnika.
+- **Filtriranje blokova na strani klijenta**: Ovaj metod podrazumeva pravljenje filtera za svaki blok u blokčejnu, što novčanicima omogućava da prepoznaju relevantne transakcije, a da posmatračima mreže ne otkriju šta korisnika konkretno zanima. Laki novčanici preuzimaju ove filtere i preuzimaju cele blokove samo kada pronađu podudaranje sa adresama korisnika.
 
-## **Korišćenje Tor-a za anonimnost**
+## <span class="translation-source-anchor" id="utilizing-tor-for-anonymity"></span>**Korišćenje Tora radi anonimnosti**
 
-Pošto Bitcoin funkcioniše na peer-to-peer mreži, preporučuje se korišćenje Tor-a za prikrivanje IP adrese, čime se povećava privatnost pri interakciji sa mrežom.
+Pošto Bitkoin funkcioniše na ravnopravnoj mreži, preporučuje se korišćenje Tora za prikrivanje vaše IP adrese i poboljšanje privatnosti pri povezivanju sa mrežom.
 
-## **Sprečavanje ponovne upotrebe adresa**
+## <span class="translation-source-anchor" id="preventing-address-reuse"></span>**Sprečavanje ponovne upotrebe adresa**
 
-Da biste zaštitili privatnost, važno je koristiti novu adresu za svaku transakciju. Ponovna upotreba adresa može da ugrozi privatnost povezivanjem transakcija sa istim entitetom. Savremeni novčanici su osmišljeni tako da obeshrabruju ponovnu upotrebu adresa.
+Radi zaštite privatnosti, važno je koristiti novu adresu za svaku transakciju. Ponovna upotreba adresa može da ugrozi privatnost povezivanjem transakcija sa istim entitetom. Savremeni novčanici svojim dizajnom obeshrabruju ponovnu upotrebu adresa.
 
-## **Strategije za privatnost transakcija**
+## <span class="translation-source-anchor" id="strategies-for-transaction-privacy"></span>**Strategije za privatnost transakcija**
 
-- **Više transakcija**: Podela uplate na više transakcija može da prikrije iznos transakcije i osujeti napade na privatnost.
-- **Izbegavanje kusura**: Odabir transakcija koje ne zahtevaju izlaze za kusur poboljšava privatnost tako što ometa metode za otkrivanje kusura.
-- **Više izlaza za kusur**: Ako izbegavanje kusura nije izvodljivo, generisanje više izlaza za kusur i dalje može da poboljša privatnost.
+- **Više transakcija**: Podela uplate na nekoliko transakcija može da zamagli iznos transakcije i osujeti napade na privatnost.
+- **Izbegavanje kusura**: Izbor transakcija koje ne zahtevaju izlaz za kusur poboljšava privatnost jer ometa metode za otkrivanje kusura.
+- **Više izlaza za kusur**: Ako izbegavanje kusura nije izvodljivo, pravljenje više izlaza za kusur ipak može da poboljša privatnost.
 
-# **Monero: svetionik anonimnosti**
+# <span class="translation-source-anchor" id="monero-a-beacon-of-anonymity"></span>**Monero: svetionik anonimnosti**
 
-Monero je osmišljen tako da daje prednost privatnosti transakcija.
+Monero je osmišljen tako da privatnost transakcija bude prioritet.
 
-# **Ethereum: Gas i transakcije**
+# <span class="translation-source-anchor" id="ethereum-gas-and-transactions"></span>**Ethereum: gas i transakcije**
 
-## **Razumevanje Gas-a**
+## <span class="translation-source-anchor" id="understanding-gas"></span>**Razumevanje gasa**
 
-Gas meri količinu računarskog rada potrebnog za izvršavanje operacija na Ethereum-u, a cena mu se izražava u **gwei**. Na primer, transakcija koja košta 2,310,000 gwei (ili 0.00231 ETH) podrazumeva ograničenje za gas i osnovnu naknadu, uz prioritetnu naknadu kojom se podstiče validator da uključi transakciju. Korisnici mogu da postave maksimalnu naknadu kako bi izbegli preplaćivanje, a višak im se vraća.<sup>[[5]](#references)</sup>
+Gas meri računarski rad potreban za izvršavanje operacija na Ethereumu, a cena mu se izražava u **gwei**. Na primer, transakcija koja košta 2.310.000 gwei (ili 0,00231 ETH) ima ograničenje gasa i osnovnu naknadu, uz prioritetnu naknadu koja podstiče validatore da je uključe. Korisnici mogu da postave maksimalnu naknadu kako bi izbegli preplaćivanje, a višak im se vraća.<sup>[[5]](#references)</sup>
 
-## **Izvršavanje transakcija**
+## <span class="translation-source-anchor" id="executing-transactions"></span>**Izvršavanje transakcija**
 
-Transakcije na Ethereum-u uključuju pošiljaoca i primaoca, koji mogu biti adrese korisnika ili pametnih ugovora. Za njih je potrebna naknada i moraju biti uključene u blok. Osnovni podaci transakcije obuhvataju primaoca, potpis pošiljaoca, vrednost, opcione podatke, ograničenje za gas i naknade. Važno je napomenuti da se adresa pošiljaoca izvodi iz potpisa, pa nema potrebe da bude navedena u podacima transakcije.<sup>[[4]](#references)</sup>
+Transakcije na Ethereumu uključuju pošiljaoca i primaoca, koji mogu biti adrese korisnika ili pametnih ugovora. Za njih se plaća naknada i moraju biti uključene u blok. Ključni podaci u transakciji obuhvataju primaoca, potpis pošiljaoca, vrednost, opcione podatke, ograničenje gasa i naknade. Važno je napomenuti da se adresa pošiljaoca izvodi iz potpisa, pa nema potrebe da bude navedena u podacima transakcije.<sup>[[4]](#references)</sup>
 
-Ove prakse i mehanizmi predstavljaju osnovu za svakoga ko želi da koristi kriptovalute, a pritom daje prednost privatnosti i bezbednosti.
+Ove prakse i mehanizmi predstavljaju osnovu za svakoga ko želi da koristi kriptovalute, uz davanje prioriteta privatnosti i bezbednosti.
 
-## Red Teaming za Web3 usmeren na vrednost
+## <span class="translation-source-anchor" id="value-centric-web3-red-teaming"></span>Red timing u Web3 usmeren na vrednost
 
-- Popišite komponente koje upravljaju vrednošću (signeri, orakli, mostovi, automatizacija) da biste utvrdili ko može da premešta sredstva i na koji način.
-- Povežite svaku komponentu sa relevantnim MITRE AADAPT taktikama kako biste otkrili putanje eskalacije privilegija.
-- Uvežbajte lance napada koji uključuju flash loan, oracle, akreditive i cross-chain kako biste potvrdili uticaj i dokumentovali preduslove za iskorišćavanje.
+- Popišite komponente koje nose vrednost (potpisnike, orakle, mostove, automatizaciju) da biste razumeli ko može da premešta sredstva i na koji način.
+- Mapirajte svaku komponentu na relevantne MITRE AADAPT taktike kako biste otkrili puteve eskalacije privilegija.
+- Uvežbavajte lance napada pomoću brzih pozajmica, orakla, akreditiva i napada između lanaca kako biste potvrdili uticaj i dokumentovali preduslove za eksploataciju.
 
 {{#ref}}
 value-centric-web3-red-teaming.md
 {{#endref}}
 
-## Kompromitovanje Web3 procesa potpisivanja
+## <span class="translation-source-anchor" id="web3-signing-workflow-compromise"></span>Kompromitovanje toka potpisivanja u Web3
 
-- Neovlašćene izmene u lancu snabdevanja wallet UI-ja mogu da izmene EIP-712 payload neposredno pre potpisivanja i prikupe važeće potpise za preuzimanje kontrole nad proxy-jem zasnovano na delegatecall-u (npr. prepisivanje slot-0 vrednosti Safe masterCopy-ja).
+- Manipulacija lancem snabdevanja korisničkih interfejsa novčanika može da izmeni EIP-712 sadržaj neposredno pre potpisivanja i pribavi važeće potpise za preuzimanje kontrole nad proksijima zasnovano na delegatecall-u (npr. prepisivanjem slot-0 vrednosti Safe masterCopy).
 
 {{#ref}}
 web3-signing-workflow-compromise-safe-delegatecall-proxy-takeover.md
 {{#endref}}
 
-## Apstrakcija naloga (ERC-4337)
+## <span class="translation-source-anchor" id="account-abstraction-erc-4337"></span>Apstrakcija naloga (ERC-4337)
 
-- Uobičajeni načini otkaza smart account-a uključuju zaobilaženje kontrole pristupa `EntryPoint`-a, nepotpisana gas polja, validaciju sa stanjem, ERC-1271 replay i pražnjenje naknada putem revert-a nakon validacije.
+- Uobičajeni načini otkazivanja pametnih naloga uključuju zaobilaženje kontrole pristupa u `EntryPoint`, nepotpisana polja gasa, validaciju sa stanjem, ERC-1271 replay napade i iscrpljivanje sredstava naknadom putem vraćanja greške nakon validacije.
 
 {{#ref}}
 erc-4337-smart-account-security-pitfalls.md
 {{#endref}}
 
-## Bezbednost pametnih ugovora
+## <span class="translation-source-anchor" id="smart-contract-security"></span>Bezbednost pametnih ugovora
 
-- Mutation testing za otkrivanje slepih tačaka u skupovima testova:
+- Testiranje mutacijama radi pronalaženja slepih tačaka u skupovima testova:
 
 {{#ref}}
 ../smart-contract-security/mutation-testing-with-slither.md
 {{#endref}}
 
-## Integritet ZK dokaza / zkVM guest-a
+## <span class="translation-source-anchor" id="zk-proof--zkvm-guest-integrity"></span>Integritet ZK dokaza / zkVM gosta
 
-Kada proveravač koristi **zkVM** ili aplikaciono specifično dokazno kolo da potvrdi tvrdnju, verifikator saznaje samo da je **guest program izvršen kako je napisan**. Ako guest sadrži **nebezbednu deserijalizaciju**, **nedefinisano ponašanje** ili **nedostajuća semantička ograničenja**, zlonamerni proveravač može da generiše dokaz koji prolazi verifikaciju, iako su **javni pokazatelji ili tvrđena invarijanta netačni**.<sup>[[7]](#references)</sup>
+Kada dokazivač koristi **zkVM** ili dokazno kolo specifično za aplikaciju da bi potvrdio tvrdnju, verifikator saznaje samo da je **program gosta izvršen onako kako je napisan**. Ako gost sadrži **nebezbednu deserijalizaciju**, **nedefinisano ponašanje** ili **nedostajuća semantička ograničenja**, zlonamerni dokazivač može da generiše dokaz koji prolazi verifikaciju, iako su **javni pokazatelji ili navedena invarijanta netačni**.<sup>[[7]](#references)</sup>
 
-### Nebezbedna deserijalizacija unutar proof guest-a
+### <span class="translation-source-anchor" id="unsafe-deserialization-inside-proof-guests"></span>Nebezbedna deserijalizacija unutar dokaznih gostiju
 
-- Tretirajte privatne witness/circuit bajtove kao **neproverene ulazne podatke napadača**, čak i ako su sakriveni dokazom.
-- Izbegavajte njihovu deserijalizaciju pomoću neproverenih pomoćnih funkcija poput `rkyv::access_unchecked`, osim ako bajtovi nisu već provereni izvan ovog procesa.
-- Enumeracione diskriminante, relativni pokazivači, dužine i indeksi učitani iz neproverenih serijalizovanih podataka moraju se proveriti pre nego što utiču na tok izvršavanja ili pristup memoriji.
+- Tretirajte bajtove privatnog svedoka/kola kao **nepoverljiv ulaz napadača** , čak i kada su skriveni dokazom.
+- Izbegavajte njihovu deserijalizaciju pomoću neproverenih pomoćnih funkcija kao što je `rkyv::access_unchecked`, osim ako su bajtovi već validirani na drugi način.
+- Diskriminante enum-a, relativni pokazivači, dužine i indeksi učitani iz nepoverljivih serijalizovanih podataka moraju biti validirani pre nego što utiču na tok kontrole ili pristup memoriji.
 
-Praktičan obrazac za audit:
+Praktičan obrazac za reviziju:
 
 ```rust
 let private_circuit_bytes = sp1_zkvm::io::read_vec();
@@ -231,55 +231,55 @@ let ops = unsafe {
 };
 ```
 
-Ako je polje kao što je `op.kind` enum i napadač može da ubaci **discriminant van dozvoljenog opsega**, svaki naredni `match` nad tom vrednošću postaje sumnjiv.
+Ako je polje kao što je `op.kind` enum i napadač može da ubaci **diskriminantu van opsega**, svaki nizvodni `match` nad tom vrednošću postaje sumnjiv.
 
-### Zaobilaženje brojača pomoću jump table/UB-a
+### <span class="translation-source-anchor" id="jump-table--ub-counter-bypass"></span>Zaobilaženje brojača za jump table / UB
 
-Ako Rust prevede veliki `match` u **jump table**, nevažeći enum discriminant može da dovede do **nedefinisanog toka kontrole**. Opasan obrazac je:<sup>[[7]](#references)[[9]](#references)</sup>
+Ako Rust prevede veliki `match` u **jump table**, nevažeća diskriminanta enuma može da izazove **nedefinisani tok kontrole**. Opasan obrazac je:<sup>[[7]](#references)[[9]](#references)</sup>
 
 1. Jedan `match` ažurira **bezbednosno kritične brojače/ograničenja**.
-2. Drugi `match` izvršava **stvarnu semantiku instrukcije**.
-3. Discriminant van dozvoljenog opsega indeksira izvan prve jump table i izvršavanje nastavlja u kodu povezanom sa drugom.
+2. Drugi `match` obavlja **stvarnu semantiku instrukcije**.
+3. Diskriminanta van dozvoljenog opsega indeksira izvan prve jump table i prelazi na kod povezan sa drugom.
 
-Rezultat: operacija se ipak izvrši, ali se putanja za obračun preskače. U zkVM-u to može da omogući falsifikovanje dokaza koji prikazuju nemoguće metrike, kao što su manji broj gate-ova, manji broj skupih operacija ili drugi falsifikovani ograničeni resursi.
+Rezultat: operacija se i dalje izvršava, ali se putanja obračuna preskače. U zkVM-u to može da omogući falsifikovanje dokaza koji prijavljuju nemoguće metrike, kao što su manji broj gejtova, manje skupih operacija ili drugi falsifikovani ograničeni resursi.
 
 Kontrolna lista za pregled:
 
-- Potražite enum-e pod kontrolom napadača koji se deserijalizuju iz witness/private input-a.
-- Pregledajte ponovljene `match` iskaze nad istim poljem opcode/kind.
-- Tretirajte kombinaciju `unsafe` + deserijalizacija bez provera + velika opcode dispatch logika kao visokorizičnu.
-- Po potrebi izvršite reverse engineering generisanog binarnog fajla; raspored jump table-a može da bude važniji od izvornog koda.
+- Potražite enum-e pod kontrolom napadača koji su deserijalizovani iz ulaza witness/private.
+- Proverite ponovljene naredbe `match` nad istim poljem opcode/kind.
+- Kombinaciju `unsafe` + neproverena deserijalizacija + velika dispečerska logika opcode-a smatrajte visokorizičnom.
+- Po potrebi izvršite reverzni inženjering emitovanog binarnog fajla; raspored jump table može biti važniji od izvornog koda.
 
-### Nedостајуća semantička ograničenja u reverzibilnim/specijalizovanim interpreter-ima
+### <span class="translation-source-anchor" id="missing-semantic-constraints-in-reversiblespecialized-interpreters"></span>Nedostajuća semantička ograničenja u reverzibilnim/specijalizovanim interpreterima
 
 Nemojte proveravati samo bezbednost memorije; proverite i **semantička pravila** koja dokaz treba da sprovodi.
 
-Kod reverzibilnih instrukcijskih skupova nalik kvantnim, uverite se da su operandi koji moraju biti različiti zaista ograničeni tako da budu različiti. Operacija nalik Toffoli/CCX implementirana kao:<sup>[[7]](#references)[[8]](#references)</sup>
+Kod reverzibilnih instrukcijskih skupova nalik kvantnim, uverite se da su operandi koji moraju biti različiti zaista ograničeni tako da budu različiti. Operacija nalik Toffoli/CCX, implementirana ovako:<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```rust
 let v = cond & self.qubit(op.q_control1) & self.qubit(op.q_control2);
 *self.qubit_mut(op.q_target) ^= v;
 ```
 
-postaje nebezbedno ako gost ne odbije:
+postaje nebezbedna ako gostujući program ne odbije:
 
 ```text
 op.q_control1 == op.q_control2 == op.q_target
 ```
 
-U tom slučaju, prelaz se svodi na:
+U tom slučaju se tranzicija svodi na:
 
 ```text
 q = q ^ (q & q) = 0
 ```
 
-Ovo stvara **deterministički primitiv za resetovanje**, narušava pretpostavke o reverzibilnosti i omogućava jeftinije, nenameravane proračune. U sistemima dokaza koji potvrđuju korišćenje resursa, ovo može omogućiti napadačima da prođu funkcionalne provere, a da zaobiđu model troškova za koji verifikator veruje da se sprovodi.
+Time se stvara **primitiva za determinističko resetovanje**, čime se narušavaju pretpostavke o reverzibilnosti i omogućavaju jeftinija izračunavanja koja nisu predviđena. U sistemima dokazivanja koji potvrđuju upotrebu resursa, napadači tako mogu da zadovolje funkcionalne provere, a da zaobiđu model troškova za koji verifikator veruje da se sprovodi.
 
-### Nedovoljno ograničeni saveti za dokazivača i modularna aritmetika
+### <span class="translation-source-anchor" id="underconstrained-prover-advice-and-modular-arithmetic"></span>Nedovoljno ograničeni saveti proverača i modularna aritmetika
 
-Vrednosti učitane sa steka za advice/witness pod kontrolom su dokazivača, čak i kada su opisane kao unapred izračunati količnici, ostaci, inverzi ili nagoveštaji. Dokaz samo potvrđuje da witness zadovoljava implementirana ograničenja; on ne potvrđuje da je izvršeno predviđeno izračunavanje ako ta ograničenja ne uključuju proveru tipa, opsega ili kanonskog oblika.<sup>[[13]](#references)</sup>
+Vrednosti učitane sa steka **saveta/witness-a pod kontrolom su proverača**, čak i kada su opisane kao unapred izračunati količnici, ostaci, inverzi ili nagoveštaji. Dokaz samo potvrđuje da witness zadovoljava implementirana ograničenja; ne potvrđuje da je obavljeno predviđeno izračunavanje ako ta ograničenja izostavljaju proveru tipa, opsega ili kanonskog oblika.<sup>[[13]](#references)</sup>
 
-Kod pomoćne funkcije za redukciju ili deljenje sa ostatkom po Euklidovom algoritmu, proverite ceo celobrojni odnos, a ne samo završno oduzimanje ili množenje. Svaka cifra vrednosti `q` i `r` mora biti ograničena na svoju deklarisanu širinu, rekonstrukcija `x = q * m + r` mora da važi u predviđenoj celobrojnoj reprezentaciji, a kanonska granica `0 <= r < m` mora da se sprovodi. Proverite vrednost **pre** nego što je prosledite instrukciji užeg tipa `u32`/`u64`; operacija užeg tipa ne dokazuje retroaktivno da je originalni element polja ili vrednost sa više cifara imao očekivani tip.<sup>[[12]](#references)[[13]](#references)</sup>
+Kod pomoćne funkcije za redukciju ili Euklidovo deljenje, proverite celokupnu celobrojnu relaciju, a ne samo konačno oduzimanje ili množenje. Svaka cifra brojeva `q` i `r` mora biti ograničena na deklarisanu širinu, rekonstrukcija `x = q * m + r` mora važiti u predviđenom celobrojnom prikazu, a kanonska granica `0 <= r < m` mora biti sprovedena. Proverite vrednost **pre** nego što je prosledite užoj instrukciji `u32`/`u64`; uska operacija ne dokazuje retroaktivno da je originalni element polja ili vrednost sa više cifara imao očekivani tip.<sup>[[12]](#references)[[13]](#references)</sup>
 
 ```text
 prover advice (q, r)
@@ -289,73 +289,73 @@ prover advice (q, r)
     -> consume q/r in narrow arithmetic
 ```
 
-The `mod_12289` greška u Miden-u ilustruje obrazac eksploatacije: količnik je proveren kao 64-bitna vrednost od dva limb-a, ali ostatak dostavljen putem advice-a stigao je do `u32overflowing_sub` bez ekvivalentne validacije. Zlonamerni prover mogao je da uskladi nevažeće vrednosti količnika i ostatka tako da implementirana ograničenja oduzimanja i dalje važe, dok procedura vraća matematički neispravan ostatak. Pošto je ovaj rezultat korišćen u Falcon verifikaciji, greška u ispravnosti mogla je da se iskoristi za falsifikovanje potpisa za autorizaciju, umesto da samo proizvede pogrešan aritmetički rezultat.<sup>[[13]](#references)</sup>
+Greška `mod_12289` u Miden-u ilustruje obrazac eksploatacije: količnik je proveren kao 64-bitna vrednost sa dve cifre, ali je ostatak dostavljen preko advice-a stigao do `u32overflowing_sub` bez ekvivalentne provere. Злонамерени доказивач могао би да усклади неважеће вредности количника и остатка тако да имплементирана ограничења одузимања и даље важе, док поступак враћа математички неисправан остатак. Пошто је овај резултат коришћен у Falcon верификацији, нарушавање звучности могло је да се злоупотреби за фалсификовање потписа за ауторизацију, уместо да само произведе погрешан аритметички резултат.<sup>[[13]](#references)</sup>
 
-### Revizija kriptografskih VM-ova sa implicitnim stekom
+### <span class="translation-source-anchor" id="auditing-implicit-stack-cryptographic-vms"></span>Ревизија криптографских виртуелних машина са имплицитним стеком
 
-Jezici zasnovani na steku skrivaju operande, pa prvo podignite instrukcije u IR u kojem je svaka vrednost sa steka koja se troši ili proizvodi izraz sa poreklom. Konzervativni proces analize zatim može da:<sup>[[10]](#references)[[11]](#references)[[12]](#references)[[13]](#references)</sup>
+Језици засновани на стеку скривају операнде, па зато најпре треба подићи инструкције у IR у ком је свака вредност са стека која се троши или производи израз са пореклом. Конзервативни аналитички процес може затим да:<sup>[[10]](#references)[[11]](#references)[[12]](#references)[[13]](#references)</sup>
 
-1. Izgradi graf poziva i zaključi efekte procedura na ulazni i izlazni stek.
-2. Simbolički izvršava podržane instrukcije i podigne tok kontrole u SSA/strukturirane izraze.
-3. Propagira apstraktne činjenice kao što su `Unknown`, `ProvenU32`, `Bool`, poreklo vrednosti i lokalna inicijalizacija do fiksne tačke.
-4. Označi vrednosti izvedene iz advice-a koje stižu do tipizovane aritmetike ili odredišta koja zahtevaju vrednost različitu od nule, a da prethodno nisu sanitizovane na **svakoj** dolaznoj putanji.
-5. Uporedi deklarisane i izvedene potpise i proveri da li svaki izlaz čuva vrednosti na steku koje pripadaju pozivaocu.
+1. Изгради граф позива и закључи о улазним и излазним ефектима процедура на стек.
+2. Симболички извршава подржане инструкције и подиже ток управљања у SSA/структуриране изразе.
+3. Пропагира апстрактне чињенице као што су `Unknown`, `ProvenU32`, `Bool`, порекло вредности и иницијализација локалних променљивих до достизања фиксне тачке.
+4. Означи вредности изведене из савета које стижу до типизоване аритметике или одредишта која захтевају ненулту вредност, а да на **свакој** улазној путањи нису прошле кроз санитизатор.
+5. Упореди декларисане и изведене потписе и провери да ли сваки излаз чува вредности на стеку које припадају позиваоцу.
 
-Nepoznat potpis ili nepodržanu konstrukciju tretirajte kao **analitičku prazninu**, a ne kao čist rezultat. Dinamički pozivi, petlje koje ne čuvaju stek i grane sa različitim efektima na stek mogu onemogućiti pouzdano praćenje pozicija na steku; bezbedniji dekompajler odbacuje ili označava ove slučajeve umesto da emituje uverljiv, ali netačan pseudokod.<sup>[[10]](#references)[[13]](#references)</sup>
+Непознат потпис или неподржану конструкцију третирај као **празнину у анализи**, а не као чист резултат. Динамички позиви, петље које не чувају стање стека и гране са различитим ефектима на стек могу онемогућити поуздано праћење места на стеку; безбеднији декомпајлер одбацује или означава такве случајеве уместо да генерише уверљив, али нетачан псеудокод.<sup>[[10]](#references)[[13]](#references)</sup>
 
-Na spojevima tokova kontrole zadržite svojstvo samo ako važi na svim prethodnim putanjama (na primer, `ProvenU32 join Unknown = Unknown`). Takođe razlikujte konvergenciju do fiksne tačke od dostizanja ograničenja broja iteracija: samo konvergirana, ispravna nadaproksimacija može da opravda tretiranje odsustva dijagnostičke poruke kao dokaza da sva predstavljena izvršavanja zadovoljavaju svojstvo.<sup>[[11]](#references)</sup>
+На спојевима тока управљања задржи својство само ако важи за сваког претходника (на пример, `ProvenU32 join Unknown = Unknown`). Такође разликуј конвергенцију до фиксне тачке од достизања ограничења броја итерација: само конвергирана, звучна над-апроксимација може да оправда третирање одсуства дијагностике као доказа да сва представљена извршавања задовољавају својство.<sup>[[11]](#references)</sup>
 
-### Koristite dokazne obaveze da biste otkrili skrivene preduslove
+### <span class="translation-source-anchor" id="use-proof-obligations-to-expose-hidden-preconditions"></span>Користи обавезе доказивања да би открио скривене предуслове
 
-Za male skupove instrukcija prevedite procedure u izvršiv formalni VM model i dokažite i rezultat i kompletnu transformaciju steka. Teorema treba da obuhvati terminaciju, tipizovane ulaze, očekivani prefiks izlaza i očuvanje neizmenjenog steka pozivaoca. Pažljivo proverite iskaz teoreme jednako kao i dokaz: kernel može da validira dokaz tvrdnje koja je slučajno oslabljena.<sup>[[12]](#references)[[13]](#references)</sup>
+За мале скупове инструкција преведи процедуре у извршиви формални модел виртуелне машине и докажи и резултат и потпуну трансформацију стека. Теорема треба да обухвати завршетак, типизоване улазе, очекивани префикс излаза и очување неизмењеног стека позиваоца. Исказ теореме проверавај подједнако пажљиво као и доказ: језгро може да валидира доказ случајно ослабљене тврдње.<sup>[[12]](#references)[[13]](#references)</sup>
 
-Neočekivane pretpostavke su korisni nalazi. U Miden reviziji, dokaz za 64-bitnu rotaciju udesno zahtevao je `shift mod 32 != 0`, čime je otkriven slučaj greške za velike ulaze kada je pomeraj bio umnožak broja 32; drugi dokaz je otkrio da je 256-bitni `wrapping_mul` odbacivao vrednosti na steku koje pripadaju pozivaocu. Dodajte otkriveni granični slučaj u testove, a zatim ispravite implementaciju ili namerno pooštrite javni preduslov, umesto da neprimetno prihvatite dodatnu pretpostavku.<sup>[[12]](#references)[[13]](#references)</sup>
+Неочекиване хипотезе су корисни налази. У ревизији Miden-а, доказ за ротацију удесно од 64 бита захтевао је `shift mod 32 != 0`, чиме је откривен неуспешан гранични случај за велике улазе када је померај био вишекратник броја 32; други доказ је открио да је 256-битни `wrapping_mul` одбацивао вредности стека које припадају позиваоцу. Додај откривени гранични случај у тестове, а затим исправи имплементацију или намерно пооштри јавни предуслов, уместо да прећутно прихватиш додатну претпоставку.<sup>[[12]](#references)[[13]](#references)</sup>
 
-### Šta testirati u ZK sistemima
+### <span class="translation-source-anchor" id="what-to-test-in-zk-systems"></span>Шта тестирати у ZK системима
 
-- Fuzz-ujte sve guest parsere neispravnim kodiranjima witness/private-input podataka.
-- Proverite validaciju opsega enum vrednosti pre dispečovanja opcode-a.
-- Dodajte semantičke provere za aliasing operanada i druge nevažeće oblike instrukcija.
-- Pratite svaki izvor advice/witness podataka do svakog tipizovanog aritmetičkog odredišta i zahtevajte validaciju na svakoj putanji.<sup>[[11]](#references)[[13]](#references)</sup>
-- Testirajte aritmetičke pomoćne funkcije sa nek kanonskim limb-ovima, ostacima van opsega i graničnim vrednostima pomeraja.<sup>[[12]](#references)[[13]](#references)</sup>
-- Proverite visinu steka i očuvanje vrednosti ispod deklarisanih argumenata procedure pri svakom povratku.<sup>[[10]](#references)[[12]](#references)[[13]](#references)</sup>
+- Фазирај све парсере клијентског дела помоћу неисправно кодираних сведочанстава/приватних улаза.
+- Провери валидацију опсега набрајања пре диспечирања опкода.
+- Dodajte semantičke provere aliasinga operanada i drugih nevažećih oblika instrukcija.
+- Pratite svaki izvor saveta/svedoka do svakog tipiziranog aritmetičkog odredišta i zahtevajte validaciju na svakoj putanji.<sup>[[11]](#references)[[13]](#references)</sup>
+- Testirajte aritmetičke pomoćne funkcije pomoću nek anonskih limbova, ostataka van opsega i graničnih vrednosti broja pomeraja.<sup>[[12]](#references)[[13]](#references)</sup>
+- Pri svakom povratku proverite visinu steka i očuvanje vrednosti ispod deklarisanih argumenata procedure.<sup>[[10]](#references)[[12]](#references)[[13]](#references)</sup>
 - Uporedite prijavljene/javne brojače sa nezavisnom referentnom implementacijom.
-- Imajte na umu da validan dokaz i dalje može dokazivati **pogrešnu tvrdnju** ako je guest program neispravan.
+- Imajte na umu da valjan dokaz i dalje može dokazivati **pogrešnu tvrdnju** ako je gostujući program neispravan.
 
-## Autorizacija zavisna od stanja
+## <span class="translation-source-anchor" id="state-dependent-authorization"></span>Autorizacija zavisna od stanja
 
 {{#ref}}
 state-divergence-default-value-authorization-bypasses.md
 {{#endref}}
 
-## Eksploatacija DeFi/AMM sistema
+## <span class="translation-source-anchor" id="defiamm-exploitation"></span>Eksploatacija DeFi/AMM sistema
 
-Ako istražujete praktičnu eksploataciju DEX-ova i AMM-ova (Uniswap v4 hooks, zloupotrebu zaokruživanja/preciznosti, swap-ove koji prelaze prag uz pojačanje flash loan-om), pogledajte:
+Ako istražujete praktičnu eksploataciju DEX-ova i AMM-ova (Uniswap v4 kuke, zloupotrebu zaokruživanja/preciznosti, svopove sa prelaskom praga pojačane fleš pozajmicama), pogledajte:
 
 {{#ref}}
 defi-amm-hook-precision.md
 {{#endref}}
 
-Za pool-ove sa ponderisanim višestrukim sredstvima koji keširaju virtuelne bilanse i mogu biti zatrovani kada je `supply == 0`, proučite:
+Za fondove sa ponderisanim višestrukim sredstvima koji keširaju virtuelna stanja i mogu biti zatrovani kada je `supply == 0`, proučite:
 
 {{#ref}}
 defi-amm-virtual-balance-cache-exploitation.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Dokaz o udelu - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
+- [1] [Dokaz o udelu - Vikipedija](https://en.wikipedia.org/wiki/Proof_of_stake)
 - [2] [Objašnjenje javnog i privatnog ključa - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)
 - [3] [Šta su transakcije sa više potpisa? - Bitcoin Stack Exchange](https://bitcoin.stackexchange.com/questions/3718/what-are-multi-signature-transactions)
 - [4] [Transakcije | ethereum.org](https://ethereum.org/en/developers/docs/transactions/)
 - [5] [Gas i naknade | ethereum.org](https://ethereum.org/en/developers/docs/gas/)
 - [6] [Privatnost - Bitcoin Wiki](https://en.bitcoin.it/wiki/Privacy#Forced_address_reuse)
-- [7] [Trail of Bits - Nadmašili smo Google-ov dokaz nultog znanja za kvantnu kriptoanalizu](https://blog.trailofbits.com/2026/04/17/we-beat-googles-zero-knowledge-proof-of-quantum-cryptanalysis/)
-- [8] [Zaštita kriptovaluta zasnovanih na eliptičkim krivama od kvantnih ranjivosti: procene resursa i mere ublažavanja (zakrpljena verzija)](https://arxiv.org/abs/2603.28846v2)
-- [9] [Trail of Bits repozitorijum sa proof-of-concept kodom](https://github.com/trailofbits/quantum-zk-proof-poc)
-- [10] [Arhitektura MASM dekompajlera](https://github.com/trailofbits/masm-decompiler/blob/main/ARCHITECTURE.md)
+- [7] [Trail of Bits - Srušili smo Googleov dokaz kvantne kriptoanalize sa nultim znanjem](https://blog.trailofbits.com/2026/04/17/we-beat-googles-zero-knowledge-proof-of-quantum-cryptanalysis/)
+- [8] [Zaštita kriptovaluta zasnovanih na eliptičnim krivama od kvantnih ranjivosti: procene resursa i mere ublažavanja (zakrpljena verzija)](https://arxiv.org/abs/2603.28846v2)
+- [9] [Trail of Bits repozitorijum dokaza koncepta](https://github.com/trailofbits/quantum-zk-proof-poc)
+- [10] [Arhitektura MASM dekompilatora](https://github.com/trailofbits/masm-decompiler/blob/main/ARCHITECTURE.md)
 - [11] [MASM mehanizam za statičku analizu](https://github.com/trailofbits/masm-lsp/tree/main/crates/masm-analysis)
-- [12] [MASM-to-Lean model i dokazi ispravnosti](https://github.com/trailofbits/masm-lean)
-- [13] [Revizija u doba (dovoljno dobrog) AI-ja](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/)
+- [12] [MASM model za Lean i dokazi ispravnosti](https://github.com/trailofbits/masm-lean)
+- [13] [Revizija u doba (dovoljno dobre) veštačke inteligencije](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/)
 
 {{#include ../../banners/hacktricks-training.md}}

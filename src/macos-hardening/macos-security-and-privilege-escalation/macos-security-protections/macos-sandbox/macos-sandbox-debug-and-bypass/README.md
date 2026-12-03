@@ -1,57 +1,57 @@
-# macOS Sandbox Debug & Bypass
+# <span class="translation-source-anchor" id="macos-sandbox-debug--bypass"></span>Otklanjanje grešaka i zaobilaženje macOS Sandbox-a
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Proces učitavanja Sandbox-a
+## <span class="translation-source-anchor" id="sandbox-loading-process"></span>Proces učitavanja sandbox-a
 
-<figure><img src="../../../../../images/image (901).png" alt=""><figcaption><p>Slika preuzeta sa <a href="http://newosxbook.com/files/HITSB.pdf">http://newosxbook.com/files/HITSB.pdf</a></p></figcaption></figure>
+<figure><img src="../../../../../images/image (901).png" alt=""><figcaption><p>Slika sa <a href="http://newosxbook.com/files/HITSB.pdf">http://newosxbook.com/files/HITSB.pdf</a></p></figcaption></figure>
 
-Na prethodnoj slici moguće je videti **kako se sandbox učitava** kada se pokrene aplikacija sa entitlement-om **`com.apple.security.app-sandbox`**.
+Na prethodnoj slici moguće je videti **kako će se sandbox učitati** kada se pokrene aplikacija sa ovlašćenjem **`com.apple.security.app-sandbox`** .
 
 Kompajler će povezati `/usr/lib/libSystem.B.dylib` sa binarnom datotekom.
 
-Zatim **`libSystem.B`** poziva nekoliko funkcija dok **`xpc_pipe_routine`** ne pošalje entitlement-e aplikacije servisu **`securityd`**. Securityd proverava da li proces treba da bude izolovan u sandbox-u i, ako treba, izoluje ga.\
-Na kraju se sandbox aktivira pozivom **`__sandbox_ms`**, koji poziva **`__mac_syscall`**.<sup>[[1]](#references)[[3]](#references)</sup>
+Zatim **`libSystem.B`** poziva nekoliko funkcija, sve dok **`xpc_pipe_routine`** ne pošalje ovlašćenja aplikacije procesu **`securityd`**. Securityd proverava da li proces treba da bude izolovan unutar sandbox-a i, ako treba, izoluje ga.\
+Na kraju se sandbox aktivira pozivom funkcije **`__sandbox_ms`**, koja poziva **`__mac_syscall`**.<sup>[[1]](#references)[[3]](#references)</sup>
 
-## Mogući bypass-i
+## <span class="translation-source-anchor" id="possible-bypasses"></span>Moguća zaobilaženja
 
-### Zaobilaženje atributa quarantine
+### <span class="translation-source-anchor" id="bypassing-quarantine-attribute"></span>Zaobilaženje atributa karantina
 
-**Datotekama koje kreiraju procesi u sandbox-u** dodaje se **quarantine atribut** kako bi se sprečili izlazi iz sandbox-a: ako ubacite novu aplikaciju i pokušate da je pokrenete, quarantine zastavica će je zaustaviti. Zato **ako možete da ubacite datoteku ili fasciklu *bez* quarantine atributa, možete da izađete iz App Sandbox-a** — samo ubacite `.app` paket i pokrenite ga pomoću `open`, jer će novopokrenuti proces biti pod kontrolom LaunchServices-a, a ne vašeg sandbox-a.
+**Datotekama koje kreiraju procesi u sandbox-u** dodaje se **atribut karantina** kako bi se sprečilo bekstvo iz sandbox-a: ako prevučete novu aplikaciju i pokušate da je pokrenete, oznaka karantina će to sprečiti. Dakle, **ako možete da smestite datoteku ili fasciklu *bez* atributa karantina, možete da pobegnete iz App Sandbox-a** — samo smestite `.app` paket i pokrenite ga pomoću `open`, jer se novopokrenuti proces izvršava pod LaunchServices, a ne unutar vašeg sandbox-a.
 
-Pouzdan način da se datoteka **ubaci bez quarantine atributa** jeste da zatražite od **drugog procesa da je kreira**. Kao što je dokumentovano u tekstu [**A New Era of macOS Sandbox Escapes**](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/) autora Mickey Jin, **App Sandbox** označava ubačene datoteke atributom quarantine, ali **XPC servisi koji rade u Service Sandbox-u to ne rade**. Zbog toga bi nekoliko neautentifikovanih XPC servisa moglo da se iskoristi kao primitiv za „pranje quarantine atributa“:<sup>[[4]](#references)</sup>
+Pouzdan način da smestite **datoteku bez karantina** jeste da zatražite od **drugog procesa da je kreira umesto vas**. Kao što je dokumentovano u tekstu [**Nova era bekstava iz macOS Sandbox-a**](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/) autora Mickeyja Jina, **App Sandbox** označava smeštene datoteke karantinom, ali **XPC servisi koji rade u okviru Service Sandbox-a to ne rade**. Zato bi nekoliko XPC servisa bez provere identiteta moglo da posluži kao mehanizam za „pranje karantina“:<sup>[[4]](#references)</sup>
 
-- **CVE-2023-27944** (`TrialArchivingService`) i **CVE-2023-32414** (`ArchiveService`): raspakuju arhivu koju im prosledi aplikacija u sandbox-u na izabranu lokaciju **bez prenosa quarantine xattr atributa na raspakovani sadržaj**.
-- **CVE-2023-42977** (`PerfPowerServicesSignpostReader`): path traversal u funkciji `submitSignpostDataWithConfig:` omogućavao je kreiranje **proizvoljnih direktorijuma bez quarantine atributa**, što je dovoljno za izgradnju cele strukture `.app` paketa izvan kontejnera.
-- **CVE-2024-27864** (`diskimagescontroller.xpc`): priključuje DMG označen atributom quarantine **bez označavanja rezultujućeg uređaja**, pa se aplikacije na montiranom volumenu mogu pokrenuti.
+- **CVE-2023-27944** (`TrialArchivingService`) i **CVE-2023-32414** (`ArchiveService`): raspakuju arhivu koju im prosledi aplikacija u sandbox-u na izabranu lokaciju, **bez prenošenja proširenog atributa karantina** на raspakovani sadržaj.
+- **CVE-2023-42977** (`PerfPowerServicesSignpostReader`): prolazak kroz putanju u `submitSignpostDataWithConfig:` omogućavao je kreiranje **proizvoljnih direktorijuma bez karantina**, što je dovoljno za izgradnju čitave strukture paketa `.app` izvan kontejnera.
+- **CVE-2024-27864** (`diskimagescontroller.xpc`): priključuje DMG datoteku u karantinu **ne stavljajući u karantin rezultujući uređaj**, pa se aplikacije na montiranom volumenu mogu pokrenuti.
 
 > [!TIP]
-> Raspakivanje obično **uklanja bit dozvole za izvršavanje**. Zaobilazno rešenje korišćeno u CVE-2023-27944 bilo je da se kao glavna izvršna datoteka paketa postavi **symlink** ka postojećoj potpisanoj sistemskoj binarnoj datoteci (npr. `/System/Library/CoreServices/Automator Application Stub`), koja ostaje pokretljiva bez potrebe za dozvolom `+x` na ubačenoj datoteci.
+> Raspakivanje obično **uklanja bit dozvole za izvršavanje**. Zaobilazno rešenje korišćeno u CVE-2023-27944 bilo je da se kao glavna izvršna datoteka paketa postavi **simbоlička veza** ka postojećoj potpisanoj sistemskoj binarnoj datoteci (npr. `/System/Library/CoreServices/Automator Application Stub`), čime ona ostaje pokretljiva bez potrebe za dozvolom `+x` na smeštenoj datoteci.
 
 > [!CAUTION]
-> Ovo funkcioniše zato što provera zavisi od **zastavice na stavci koja se pokreće**: *„Kada se aplikacija ili drugi izvršni kod pokrene iz Finder-a ili grafičkog interfejsa, macOS proverava njenu quarantine zastavicu pre učitavanja“*, i tek tada *„prosleđuje je Gatekeeper-u radi potpunih bezbednosnih provera pri prvom pokretanju“* ([Explainer: Quarantine](https://eclecticlight.co/2021/12/11/explainer-quarantine/)). Ako na paketu koji pokrećete nema zastavice, nema ni provere Gatekeeper-a — upravo to omogućavaju CVE-ovi navedeni iznad.<sup>[[5]](#references)</sup>
+> Razlog zašto ovo funkcioniše jeste to što se provera zasniva na **oznaci stavke koja se pokreće**: *„Kada se aplikacija ili drugi izvršni kod pokreće iz Findera ili grafičkog interfejsa, macOS proverava njenu oznaku karantina pre učitavanja“*, i tek tada *„predaje je Gatekeeper-u radi potpune bezbednosne provere pri prvom pokretanju“* ([Objašnjenje: karantin](https://eclecticlight.co/2021/12/11/explainer-quarantine/)). Ako paket koji pokrećete nema oznaku, Gatekeeper ga neće proveriti — upravo je to mogućnost koju pružaju gore navedeni CVE-ovi.<sup>[[5]](#references)</sup>
 >
-> Imajte na umu da, ako je `.app` paket već odobren za pokretanje (ima quarantine xattr sa zastavicom „authorized to run“), možete ga i zloupotrebiti... osim što sada ne možete da upisujete unutar paketa **`.app`** ako nemate neke privilegovane TCC dozvole (koje nećete imati unutar sandbox-a).
+> Imajte na umu da, ako je paketu `.app` već odobreno pokretanje (ima xattr za karantin sa oznakom „odobreno za pokretanje“), možete i njega da zloupotrebite... samo što sada ne možete da upisujete unutar paketa **`.app`** osim ako nemate neke privilegovane TCC dozvole (koje nećete imati unutar sandbox-a).
 
-### Zloupotreba funkcije Open
+### <span class="translation-source-anchor" id="abusing-open-functionality"></span>Zloupotreba funkcije Open
 
-U [**poslednjim primerima zaobilaženja Word sandbox-a**](macos-office-sandbox-bypasses.md#word-sandbox-bypass-via-login-items-and-.zshenv) može se videti kako se funkcija komandne linije **`open`** može zloupotrebiti za zaobilaženje sandbox-a.
+U [**poslednjim primerima zaobilaženja Word sandboxa**](macos-office-sandbox-bypasses.md#word-sandbox-bypass-via-login-items-and-.zshenv) može se videti kako bi funkcija komandne linije **`open`** mogla da se zloupotrebi za zaobilaženje sandboxa.
 
 
 {{#ref}}
 macos-office-sandbox-bypasses.md
 {{#endref}}
 
-### Launch Agents/Daemons
+### <span class="translation-source-anchor" id="launch-agentsdaemons"></span>Launch agenti/daemoni
 
-Čak i kada je aplikacija **namenjena radu u sandbox-u** (`com.apple.security.app-sandbox`), moguće je zaobići sandbox ako se aplikacija **pokreće iz LaunchAgent-a** (na primer, `~/Library/LaunchAgents`).\
-Kao što je objašnjeno u [**ovoj objavi**](https://www.vicarius.io/vsociety/posts/cve-2023-26818-sandbox-macos-tcc-bypass-w-telegram-using-dylib-injection-part-2-3?q=CVE-2023-26818), ako želite da obezbedite persistence pomoću aplikacije koja je u sandbox-u, možete je podesiti da se automatski pokreće kao LaunchAgent i možda ubaciti zlonamerni kod preko DyLib environment promenljivih.<sup>[[6]](#references)</sup>
+Čak i ako je aplikacija **namenjena za rad u sandboxu** (`com.apple.security.app-sandbox`), moguće je zaobići sandbox ako se aplikacija, na primer, **pokrene iz LaunchAgenta** (`~/Library/LaunchAgents`).\
+Kao što je objašnjeno u [**ovoj objavi**](https://www.vicarius.io/vsociety/posts/cve-2023-26818-sandbox-macos-tcc-bypass-w-telegram-using-dylib-injection-part-2-3?q=CVE-2023-26818), ako želite da obezbedite trajno prisustvo aplikacije koja radi u sandboxu, možete podesiti da se automatski pokreće kao LaunchAgent i možda ubaciti zlonamerni kôd preko promenljivih okruženja DyLib.<sup>[[6]](#references)</sup>
 
-### Zloupotreba lokacija za automatsko pokretanje
+### <span class="translation-source-anchor" id="abusing-auto-start-locations"></span>Zloupotreba lokacija za automatsko pokretanje
 
-Ako proces u sandbox-u može da **upisuje** na lokaciju na kojoj će **neizolovana aplikacija kasnije pokrenuti binarnu datoteku**, moći će da **izađe iz sandbox-a tako što će tamo postaviti** binarnu datoteku. Dobri primeri takvih lokacija su `~/Library/LaunchAgents` i `/System/Library/LaunchDaemons`.
+Ako proces u sandboxu može da **piše** na lokaciju sa koje će **nezaštićena aplikacija kasnije pokrenuti binarnu datoteku**, moći će da **izađe iz sandboxa tako što će tamo smestiti** tu binarnu datoteku. Dobri primeri takvih lokacija su `~/Library/LaunchAgents` i `/System/Library/LaunchDaemons`.
 
-Za ovo će vam možda biti potrebna čak **2 koraka**: da proces sa **popustljivijim sandbox-om** (`file-read*`, `file-write*`) izvrši vaš kod, koji će zatim upisati datoteku na lokaciju sa koje će biti **pokrenuta van sandbox-a**.
+Za ovo će vam možda biti potrebna čak **dva koraka**: da pokrenete proces sa **manje restriktivnim sandboxom** (`file-read*`, `file-write*`) koji će izvršiti vaš kôd, a koji će zapravo pisati na lokaciju sa koje će biti **pokrenut izvan sandboxa**.
 
 Pogledajte ovu stranicu o **lokacijama za automatsko pokretanje**:
 
@@ -60,22 +60,22 @@ Pogledajte ovu stranicu o **lokacijama za automatsko pokretanje**:
 ../../../../macos-auto-start-locations.md
 {{#endref}}
 
-### Zloupotreba drugih procesa
+### <span class="translation-source-anchor" id="abusing-other-processes"></span>Zloupotreba drugih procesa
 
-Ako iz procesa u sandbox-u možete da **kompromitujete druge procese** koji rade u manje restriktivnim sandbox-ima (ili uopšte nisu u sandbox-u), moći ćete da izađete iz svog sandbox-a i dospete u njihove:
+Ako iz procesa u sandboxu možete da **kompromitujete druge procese** koji rade u manje restriktivnim sandboxima (ili bez sandboxa), moći ćete da izađete u njihove sandboxe:
 
 
 {{#ref}}
 ../../../macos-proces-abuse/
 {{#endref}}
 
-### Dostupni Mach servisi sistema i korisnika
+### <span class="translation-source-anchor" id="available-system-and-user-mach-services"></span>Dostupni sistemski i korisnički Mach servisi
 
-Sandbox takođe dozvoljava komunikaciju sa određenim **Mach servisima** preko XPC-a, definisanim u profilu `application.sb`. Ako možete da **zloupotrebite** neki od ovih servisa, možda ćete moći da **izađete iz sandbox-a**.
+Sandbox takođe omogućava komunikaciju sa određenim **Mach servisima** preko XPC-a definisanog u profilu `application.sb`. Ako možete da **zloupotrebite** neki od ovih servisa, možda ćete moći da **izađete iz sandboxa**.
 
-Kao što je navedeno u [ovom tekstu](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/), informacije o Mach servisima čuvaju se u `/System/Library/xpc/launchd.plist`. Sve Mach servise sistema i korisnika možete pronaći pretragom `<string>System</string>` i `<string>User</string>` u toj datoteci.<sup>[[4]](#references)</sup>
+Kao što je navedeno u [ovom tekstu](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/), informacije o Mach servisima nalaze se u `/System/Library/xpc/launchd.plist`. Sve sistemske i korisničke Mach servise moguće je pronaći pretragom te datoteke za `<string>System</string>` i `<string>User</string>`.<sup>[[4]](#references)</sup>
 
-Pored toga, možete da proverite da li je Mach servis dostupan aplikaciji u sandbox-u pozivom funkcije `bootstrap_look_up`:
+Pored toga, moguće je proveriti da li je Mach servis dostupan aplikaciji u sandboxu pozivanjem funkcije `bootstrap_look_up`:
 
 ```objectivec
 void checkService(const char *serviceName) {
@@ -100,32 +100,32 @@ void print_available_xpc(void) {
 }
 ```
 
-### Dostupne PID Mach usluge
+### <span class="translation-source-anchor" id="available-pid-mach-services"></span>Dostupni PID Mach servisi
 
-Ove Mach usluge su prvi put iskorišćene za [izlazak iz sandboxa u ovom writeupu](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/). Tada su **sve XPC usluge koje su zahtevale** aplikacija i njen framework bile vidljive u PID domenu aplikacije (to su Mach usluge čiji je `ServiceType` postavljen na `Application`).<sup>[[4]](#references)</sup>
+Ovi Mach servisi su prvi put zloupotrebljeni za [izlazak iz sandboxa u ovom tekstu](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/). U to vreme, **svi XPC servisi koje je zahtevala** aplikacija i njen okvir bili su vidljivi u PID domenu aplikacije (to su Mach servisi čiji je `ServiceType` postavljen na `Application`).<sup>[[4]](#references)</sup>
 
-Da biste **kontaktirali XPC uslugu PID domena**, potrebno je samo da je registrujete unutar aplikacije linijom kao što je:
+Da biste **kontaktirali XPC servis PID domena**, potrebno je samo da ga registrujete u aplikaciji linijom poput ove:
 
 ```objectivec
 [[NSBundle bundleWithPath:@“/System/Library/PrivateFrameworks/ShoveService.framework"]load];
 ```
 
-Štaviše, sve **Application** Mach servise moguće je pronaći pretraživanjem `System/Library/xpc/launchd.plist` u potrazi za `<string>Application</string>`.
+Pored toga, sve Mach servise tipa **Application** moguće je pronaći pretragom datoteke `System/Library/xpc/launchd.plist` za `<string>Application</string>`.
 
-Drugi način da pronađete važeće xpc servise jeste da proverite one u:
+Drugi način da pronađete važeće XPC servise jeste da proverite one u:
 
 ```bash
 find /System/Library/Frameworks -name "*.xpc"
 find /System/Library/PrivateFrameworks -name "*.xpc"
 ```
 
-Nekoliko primera zloupotrebe ove tehnike možete pronaći u [**originalnom writeup-u**](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/), ali u nastavku su navedeni neki sažeti primeri.<sup>[[4]](#references)</sup>
+U [**originalnom tekstu**](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/) možete pronaći nekoliko primera zloupotrebe ove tehnike, a u nastavku su neki sažeti primeri.<sup>[[4]](#references)</sup>
 
 #### /System/Library/PrivateFrameworks/StorageKit.framework/XPCServices/storagekitfsrunner.xpc
 
-Ovaj servis prihvata svaku XPC vezu tako što uvek vraća `YES`, a metod `runTask:arguments:withReply:` izvršava proizvoljnu komandu sa proizvoljnim parametrima.
+Овај сервис омогућава сваку XPC везу тако што увек враћа `YES`, а метод `runTask:arguments:withReply:` извршава произвољну команду са произвољним параметрима.
 
-Exploit je bio „jednostavan kao”:
+Експлоатација је била „једноставна као“:
 
 ```objectivec
 @protocol SKRemoteTaskRunnerProtocol
@@ -148,11 +148,11 @@ void exploit_storagekitfsrunner(void) {
 
 #### /System/Library/PrivateFrameworks/AudioAnalyticsInternal.framework/XPCServices/AudioAnalyticsHelperService.xpc
 
-Ovaj XPC service je dozvoljavao pristup svim klijentima tako što je uvek vraćao `YES`, a metoda `createZipAtPath:hourThreshold:withReply:` prihvatala je putanju do fascikle i komprimovala je u ZIP datoteku.
+Овај XPC сервис је дозвољавао приступ сваком клијенту тако што је увек враћао `YES`, а метод `createZipAtPath:hourThreshold:withReply:` прихватао је путању до фасцикле и компресовао је у ZIP датотеку.
 
-Zato je moguće generisati lažnu strukturu fascikli aplikacije, komprimovati je, a zatim je dekomprimovati i izvršiti kako bi se izašlo iz sandbox-a, jer nove datoteke neće imati atribut quarantine.
+Зато је могуће направити лажну структуру фасцикли апликације, компресовати је, а затим је декомпресовати и покренути да би се изашло из окружења апликације, јер нове датотеке неће имати атрибут карантина.
 
-Exploit je bio:
+Експлоатација је била:
 
 ```objectivec
 @protocol AudioAnalyticsHelperServiceProtocol
@@ -193,9 +193,9 @@ void exploit_AudioAnalyticsHelperService(void) {
 
 #### /System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/ShortcutsFileAccessHelper.xpc
 
-Ovaj XPC servis omogućava da se XPC klijentu dodeli pristup za čitanje i pisanje proizvoljnom URL-u putem metode `extendAccessToURL:completion:`, koja je prihvatala bilo koju vezu. Pošto XPC servis ima FDA, moguće je zloupotrebiti ove dozvole i potpuno zaobići TCC.
+Овај XPC сервис омогућава да се XPC клијенту додели приступ за читање и писање произвољној URL адреси преко метода `extendAccessToURL:completion:`, који је прихватао било коју везу. Пошто XPC сервис има FDA, могуће је злоупотребити те дозволе и потпуно заобићи TCC.
 
-Exploit je bio:
+Експлоатација је била:
 
 ```objectivec
 @protocol WFFileAccessHelperProtocol
@@ -225,25 +225,25 @@ void expoit_ShortcutsFileAccessHelper(NSString *target) {
 }
 ```
 
-### Statičko kompajliranje i dinamičko povezivanje
+### <span class="translation-source-anchor" id="static-compiling--dynamically-linking"></span>Статичко компајлирање и динамичко повезивање
 
-[**Ovo istraživanje**](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/) otkrilo je 2 načina za zaobilaženje Sandbox-a. Pošto se sandbox primenjuje iz userland-a kada se učita biblioteka **libSystem**, binarni fajl bi izbegao sandbox ako bi mogao da je ne učita:<sup>[[2]](#references)</sup>
+[**Ово истраживање**](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/) открило је два начина заобилажења окружења апликације. Пошто се ограничења окружења примењују из корисничког простора када се учита библиотека **libSystem** , бинарни фајл који би избегао њено учитавање никада не би био ограничен:<sup>[[2]](#references)</sup>
 
-- Ako bi binarni fajl bio **potpuno statički kompajliran**, mogao bi da izbegne učitavanje te biblioteke.
-- Ako **binarni fajl ne bi morao da učita nijednu biblioteku** (jer se i linker nalazi u libSystem-u), ne bi morao da učita libSystem.
+- Ако би бинарни фајл био **у потпуности статички компајлиран**, могао би да избегне учитавање те библиотеке.
+- Ако **бинарном фајлу не би било потребно да учитава библиотеке** (јер се и повезивач налази у libSystem), не би морао да учита libSystem.
 
-### Shellcodes
+### <span class="translation-source-anchor" id="shellcodes"></span>Шелкодови
 
-Imajte na umu da čak i **shellcodes** u ARM64 moraju da budu povezani sa `libSystem.dylib`:
+Имајте у виду да чак и **шелкодови** на ARM64 морају да буду повезани са `libSystem.dylib`:
 
 ```bash
 ld -o shell shell.o -macosx_version_min 13.0
 ld: dynamic executables or dylibs must link with libSystem.dylib for architecture arm64
 ```
 
-### Ograničenja koja se ne nasleđuju
+### <span class="translation-source-anchor" id="not-inherited-restrictions"></span>Непренета ограничења
 
-Kao što je objašnjeno u **[bonus delu ovog writeup-a](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)**, sandbox ograničenje poput:<sup>[[4]](#references)</sup>
+Као што је објашњено у **[бонусном делу овог текста](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)** , ограничење окружења као што је:<sup>[[4]](#references)</sup>
 
 ```
 (version 1)
@@ -251,7 +251,7 @@ Kao što je objašnjeno u **[bonus delu ovog writeup-a](https://jhftss.github.io
 (deny file-write* (literal "/private/tmp/sbx"))
 ```
 
-može se zaobići pokretanjem novog procesa, na primer:
+може да се заобиђе покретањем новог процеса, на пример:
 
 ```bash
 mkdir -p /tmp/poc.app/Contents/MacOS
@@ -260,13 +260,13 @@ chmod +x /tmp/poc.app/Contents/MacOS/poc
 open /tmp/poc.app
 ```
 
-Međutim, naravno, ovaj novi proces neće naslediti entitlements ili privilegije roditeljskog procesa.
+Међутим, наравно, овај нови процес неће наследити права или привилегије родитељског процеса.
 
-### Zamena nasleđenog sandbox-a atributima spawn-a (stariji macOS)
+### <span class="translation-source-anchor" id="replacing-an-inherited-sandbox-with-spawn-attributes-older-macos"></span>Замена наслеђеног окружења апликације атрибутима покретања процеса (старије верзије macOS-а)
 
-Običan `posix_spawn()` proces potomak nasleđuje sandbox roditeljskog procesa. U verzijama macOS-a pre ispravke iz februara 2026, sandbox-ovani roditeljski proces mogao je umesto toga da prosledi **ugrađeno ime profila** MAC politici `Sandbox` putem funkcije `posix_spawnattr_setmacpolicyinfo_np()`. Proces potomak je tada dobijao taj profil *umesto* ograničenja roditeljskog procesa. Ugrađeni profil `no-network` i dalje je dozvoljavao pristup korisnikovom matičnom direktorijumu, pa je proces potomak, kao što je `/bin/bash`, mogao da radi sa datotekama kojima roditeljski proces App Sandbox-a nije mogao da pristupi. To se razlikuje od [LaunchServices `open` putanje](#not-inherited-restrictions), u kojoj zasebna usluga pokreće proces. Više o opštem putu za prosleđivanje ulaza potražite u odeljku [Atributi pokretanja specifični za MACF politiku](../../macos-macf-mandatory-access-control-framework.md#policy-specific-spawn-attributes-as-a-macf-input).<sup>[[7]](#references)</sup>
+Обичан процес-потомак покренут помоћу `posix_spawn()` наслеђује окружење апликације родитељског процеса. У верзијама macOS-а пре исправке из фебруара 2026, процес-родитељ у окружењу апликације могао је уместо тога да проследи **назив уграђеног профила** MAC политици `Sandbox` преко функције `posix_spawnattr_setmacpolicyinfo_np()`. Процес-потомак је затим добијао тај профил *уместо* ограничења родитељског процеса. Уграђени профил `no-network` и даље је омогућавао приступ корисниковој матичној фасцикли, па је процес-потомак, као што је `/bin/bash`, могао да ради са датотекама којима родитељски процес у App Sandbox окружењу није могао да приступи. Ово се разликује од путање преко [LaunchServices-а и функције `open`](#not-inherited-restrictions), где засебан сервис покреће процес. Општи пут уноса потражите у одељку [Атрибути покретања процеса специфични за MACF политику](../../macos-macf-mandatory-access-control-framework.md#policy-specific-spawn-attributes-as-a-macf-input).<sup>[[7]](#references)</sup>
 
-Da biste testirali granicu na **izolovanom macOS hostu na koji utiče problem**, napravite bezopasan canary u matičnom direktorijumu, izvan kontejnera aplikacije. Pokrenite isti proces potomak iz već sandbox-ovanog roditeljskog procesa, prvo pomoću običnog `posix_spawn()`, a zatim pomoću blob-a Sandbox atributa za pokretanje koji bira `no-network`; uporedite da li proces potomak može da pročita canary. Sledeći isečak koristi privatnu definiciju `sandbox_spawnattr_t` i deklaracije funkcija iz Siguza-inog [primerka pokretača](https://gist.github.com/Siguza/e9e6e2387b11ee5aec1b1c27c60d43ec). Prilikom integracije u testnu aplikaciju dodajte uobičajenu obradu grešaka.<sup>[[7]](#references)[[8]](#references)</sup>
+Да бисте тестирали границу на **погођеном, изолованом хосту са macOS-ом**, направите безопасни канаринац у матичном директоријуму, изван контејнера апликације. Покрените исти процес-потомак из већ ограниченог надређеног процеса: најпре уобичајеним позивом `posix_spawn()`, а затим помоћу објекта атрибута Sandbox покретања који бира `no-network`; упоредите да ли процес-потомак може да прочита канаринца. Следећи исечак користи приватну дефиницију `sandbox_spawnattr_t` и декларације функција из Сигузиног [примерa покретача](https://gist.github.com/Siguza/e9e6e2387b11ee5aec1b1c27c60d43ec). Приликом интегрисања у тестну апликацију додајте уобичајену обраду грешака.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```c
 sandbox_spawnattr_t sb;
@@ -281,11 +281,11 @@ int err = posix_spawn(&pid, "/bin/bash", NULL, &attr, argv, environ);
 if (!err) waitpid(pid, NULL, 0);
 ```
 
-Uspešan povratak iz `posix_spawn()` nije dokaz izlaska iz sandboxa: proverite **efektivni pristup datotekama deteta** u odnosu na uobičajeno ponašanje deteta. Zakrpani sistemi odbijaju ugrađeni profil koji zatraži pozivalac koji se već nalazi u sandboxu, osim ako ima privatno ovlašćenje `com.apple.private.security.sandbox-spawnattrs`. Nemojte smatrati ovo istorijsko ponašanje aktuelnim načinom zaobilaženja zaštite.<sup>[[7]](#references)</sup>
+Успешан повратак функције `posix_spawn()` није доказ бекства: проверите **ефективни приступ датотекама процеса-потомка** у поређењу са основним стањем обичног процеса-потомка. Закрпљени системи одбијају уграђени профил који затражи већ ограничени позивалац, осим ако има приватно право `com.apple.private.security.sandbox-spawnattrs`. Не третирајте ово историјско понашање као тренутно заобилажење.<sup>[[7]](#references)</sup>
 
-### Entitlements
+### <span class="translation-source-anchor" id="entitlements"></span>Права
 
-Imajte na umu da sandbox može da **dozvoli** neke **radnje** ako aplikacija ima određeno **ovlašćenje**, kao u:
+Имајте на уму да чак и ако су неке **радње** можда **дозвољене у Sandbox-у** када апликација има одређено **право**, на пример:
 
 ```scheme
 (when (entitlement "com.apple.security.network.client")
@@ -297,16 +297,16 @@ Imajte na umu da sandbox može da **dozvoli** neke **radnje** ako aplikacija ima
              [...]
 ```
 
-### Interposting Bypass
+### <span class="translation-source-anchor" id="interposting-bypass"></span>Заобилажење помоћу интерпозиције
 
-Za više informacija o **Interposting** pogledajte:
+Више информација о **интерпозицији** потражите у:
 
 
 {{#ref}}
 ../../../macos-proces-abuse/macos-function-hooking.md
 {{#endref}}
 
-#### Interpost `_libsecinit_initializer` da biste sprečili sandbox
+#### <span class="translation-source-anchor" id="interpost-_libsecinit_initializer-to-prevent-the-sandbox"></span>Интерпонујте `_libsecinit_initializer` да бисте спречили Sandbox
 
 ```c
 // gcc -dynamiclib interpose.c -o interpose.dylib
@@ -332,7 +332,7 @@ _libsecinit_initializer called
 Sandbox Bypassed!
 ```
 
-#### Presresti `__mac_syscall` da bi se sprečio Sandbox
+#### <span class="translation-source-anchor" id="interpost-__mac_syscall-to-prevent-the-sandbox"></span>Интерпонујте `__mac_syscall` да бисте спречили Sandbox
 
 ```c:interpose.c
 // gcc -dynamiclib interpose.c -o interpose.dylib
@@ -378,9 +378,9 @@ __mac_syscall invoked. Policy: Sandbox, Call: 4
 Sandbox Bypassed!
 ```
 
-### Debugovanje i zaobilaženje Sandbox-a pomoću lldb
+### <span class="translation-source-anchor" id="debug--bypass-sandbox-with-lldb"></span>Отклањање грешака и заобилажење Sandbox-а помоћу lldb-а
 
-Hajde da kompajliramo aplikaciju koja bi trebalo da bude u sandbox-u:
+Хајде да компајлирамо апликацију која би требало да буде ограничена Sandbox-ом:
 
 {{#tabs}}
 {{#tab name="sand.c"}}
@@ -423,7 +423,7 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-Zatim kompajlirajte aplikaciju:
+Затим компајлирајте апликацију:
 
 ```bash
 # Compile it
@@ -436,14 +436,14 @@ codesign -s <cert-name> --entitlements entitlements.xml sand
 ```
 
 > [!CAUTION]
-> Aplikacija će pokušati da **pročita** datoteku **`~/Desktop/del.txt`**, što **Sandbox** neće dozvoliti.\
-> Napravite datoteku tamo, jer će moći da je pročita kada se Sandbox zaobiđe:
+> Апликација ће покушати да **прочита** датотеку **`~/Desktop/del.txt`**, што јој **Sandbox неће дозволити**.\
+> Направите тамо датотеку, јер ће моћи да је прочита када се заобиђе Sandbox:
 >
 > ```bash
 > echo "Sandbox Bypassed" > ~/Desktop/del.txt
 > ```
 
-Hajde da debagujemo aplikaciju da vidimo kada se učitava Sandbox:
+Хајде да отклонимо грешке у апликацији да бисмо видели када се Sandbox учитава:
 
 ```bash
 # Load app in debugging
@@ -522,17 +522,17 @@ Sandbox Bypassed!
 Process 2517 exited with status = 0 (0x00000000)
 ```
 
-> [!WARNING] > **Čak i kada je Sandbox zaobiđen, TCC** će pitati korisnika da li želi da dozvoli procesu da čita datoteke sa radne površine
+> [!WARNING] > **Чак и када се заобиђе Sandbox, TCC** ће питати корисника да ли жели да дозволи процесу да чита датотеке са радне површине
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Jonathan Levin - Apple Sandbox: Dublje u živo blato (slajdovi sa HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
-- [2] [Saagar Jha - Izlazak iz sandboxa Mac App Store-a](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)
-- [3] [Jonathan Levin - Apple Sandbox: Dublje u živo blato (HITB GSEC 2016)](https://www.youtube.com/watch?v=mG715HcDgO8)
-- [4] [Mickey Jin - Nova era izlazaka iz macOS Sandbox-a](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/) (unquarantined drops via XPC services: CVE-2023-27944, CVE-2023-32414, CVE-2023-42977, CVE-2024-27864)
-- [5] [The Eclectic Light Company - Objašnjenje: Quarantine](https://eclecticlight.co/2021/12/11/explainer-quarantine/)
-- [6] [Vicarius vSociety - CVE-2023-26818 (Sandbox): Zaobilaženje macOS TCC-a pomoću Telegrama uz DyLib Injection (2. deo)](https://www.vicarius.io/vsociety/posts/cve-2023-26818-sandbox-macos-tcc-bypass-w-telegram-using-dylib-injection-part-2-3?q=CVE-2023-26818)
-- [7] [Izlazak iz Apple Sandbox-a pokretanjem izvršne datoteke](https://wts.dev/posts/sandbox-spawnattrs-escape/)
-- [8] [Siguza - sandbox-exec, ali za ugrađene profile](https://gist.github.com/Siguza/e9e6e2387b11ee5aec1b1c27c60d43ec)
+- [1] [Џонатан Левин — Apple Sandbox: дубље у живо блато (слајдови са HITB GSEC 2016)](http://newosxbook.com/files/HITSB.pdf)
+- [2] [Саагар Џа — заобилажење Sandbox-а Mac App Store-а](https://saagarjha.com/blog/2020/05/20/mac-app-store-sandbox-escape/)
+- [3] [Џонатан Левин — Apple Sandbox: дубље у живо блато (HITB GSEC 2016)](https://www.youtube.com/watch?v=mG715HcDgO8)
+- [4] [Мики Џин — нова ера заобилажења Sandbox-а у macOS-у](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/) (некарантинизована преузимања преко XPC услуга: CVE-2023-27944, CVE-2023-32414, CVE-2023-42977, CVE-2024-27864)
+- [5] [The Eclectic Light Company – Objašnjenje: karantin](https://eclecticlight.co/2021/12/11/explainer-quarantine/)
+- [6] [Vicarius vSociety – CVE-2023-26818 (sandbox): zaobilaženje macOS TCC-a pomoću Telegrama uz ubacivanje DyLib-a (2. deo)](https://www.vicarius.io/vsociety/posts/cve-2023-26818-sandbox-macos-tcc-bypass-w-telegram-using-dylib-injection-part-2-3?q=CVE-2023-26818)
+- [7] [Izlazak iz Apple sandboxa pokretanjem izvršne datoteke](https://wts.dev/posts/sandbox-spawnattrs-escape/)
+- [8] [Siguza – sandbox-exec, ali za ugrađene profile](https://gist.github.com/Siguza/e9e6e2387b11ee5aec1b1c27c60d43ec)
 
 {{#include ../../../../../banners/hacktricks-training.md}}

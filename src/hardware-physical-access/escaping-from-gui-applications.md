@@ -1,43 +1,43 @@
-# Izlazak iz KIOSK uređaja
+# <span class="translation-source-anchor" id="escaping-from-kiosks"></span>Izlazak iz KIOSK-ova
 
 {{#include ../banners/hacktricks-training.md}}
 
 ---
 
-## Provera fizičkog uređaja
+## <span class="translation-source-anchor" id="check-physical-device"></span>Proverite fizički uređaj
 
-| Komponenta  | Radnja                                                           |
-| ----------- | ---------------------------------------------------------------- |
-| Dugme za napajanje | Isključivanje i ponovno uključivanje uređaja može prikazati početni ekran |
-| Kabl za napajanje  | Proverite da li se uređaj ponovo pokreće kada se napajanje nakratko prekine |
-| USB portovi | Povežite fizičku tastaturu sa dodatnim prečicama                      |
-| Ethernet     | Skeniranje mreže ili sniffing mogu omogućiti dalju eksploataciju           |
+| Komponenta   | Radnja                                                              |
+| ------------ | ------------------------------------------------------------------- |
+| Dugme za napajanje | Isključivanje i ponovno uključivanje uređaja može otkriti početni ekran |
+| Kabl za napajanje | Proverite da li se uređaj ponovo pokreće kada se napajanje nakratko prekine |
+| USB portovi  | Povežite fizičku tastaturu sa više prečica                          |
+| Ethernet     | Skeniranje mreže ili njuškanje mrežnog saobraćaja mogu omogućiti dalje iskorišćavanje |
 
-## Provera mogućih radnji unutar GUI aplikacije
+## <span class="translation-source-anchor" id="check-for-possible-actions-inside-the-gui-application"></span>Proverite moguće radnje unutar GUI aplikacije
 
-**Common Dialogs** su opcije za **čuvanje datoteke**, **otvaranje datoteke**, izbor fonta, boje... Većina njih će **ponuditi punu funkcionalnost Explorer-a**. To znači da ćete moći da pristupite funkcionalnostima Explorer-a ako možete da pristupite ovim opcijama:
+**Uobičajeni dijalozi** obuhvataju opcije za **čuvanje datoteke**, **otvaranje datoteke**, izbor fonta, boje... Većina njih će **ponuditi punu funkcionalnost Explorer-a**. To znači da ćete moći da pristupite funkcijama Explorer-a ako možete da pristupite ovim opcijama:
 
-- Zatvaranje/Zatvaranje kao
-- Otvaranje/Otvori pomoću
-- Štampanje
-- Izvoz/Uvoz
-- Pretraga
-- Skeniranje
+- Zatvori/Zatvori kao
+- Otvori/Otvori pomoću
+- Štampaj
+- Izvezi/Uvezi
+- Pretraži
+- Skeniraj
 
-Trebalo bi da proverite da li možete da:
+Proverite da li možete da:
 
 - Izmenite ili kreirate nove datoteke
-- Kreirate simboličke linkove
-- Dobijete pristup ograničenim oblastima
+- Kreirate simboličke veze
+- Pristupite ograničenim oblastima
 - Pokrenete druge aplikacije
 
-### Command Execution
+### <span class="translation-source-anchor" id="command-execution"></span>Izvršavanje komandi
 
-Možda **korišćenjem opcije `Open with`** možete da otvorite/pokrenete neku vrstu shell-a.
+Možda možete da otvorite/pokrenete neku vrstu ljuske **pomoću opcije `Open with`**.
 
 #### Windows
 
-Na primer _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ ovde pronađite još binarnih datoteka koje se mogu koristiti za izvršavanje komandi (i obavljanje neočekivanih radnji): [https://lolbas-project.github.io/](https://lolbas-project.github.io)
+Na primer, _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ više binarnih datoteka koje se mogu koristiti za izvršavanje komandi (i obavljanje neočekivanih radnji) pronađite ovde: [https://lolbas-project.github.io/](https://lolbas-project.github.io)
 
 #### \*NIX \_\_
 
@@ -45,16 +45,16 @@ _bash, sh, zsh..._ Više informacija ovde: [https://gtfobins.github.io/](https:/
 
 ## Windows
 
-### Zaobilaženje ograničenja putanja
+### <span class="translation-source-anchor" id="bypassing-path-restrictions"></span>Zaobilaženje ograničenja putanja
 
-- **Environment variables**: Postoji mnogo environment variables koje upućuju na određenu putanju
-- **Other protocols**: _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
-- **Symbolic links**
-- **Shortcuts**: CTRL+N (otvaranje nove sesije), CTRL+R (izvršavanje komandi), CTRL+SHIFT+ESC (Task Manager), Windows+E (otvaranje Explorer-a), CTRL-B, CTRL-I (Favorites), CTRL-H (History), CTRL-L, CTRL-O (File/Open Dialog), CTRL-P (Print Dialog), CTRL-S (Save As)
-- Skriveni Administrative meni: CTRL-ALT-F8, CTRL-ESC-F9
-- **Shell URIs**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
-- **UNC paths**: Putanje za povezivanje sa deljenim folderima. Trebalo bi da pokušate da se povežete na C$ lokalne mašine ("\\\127.0.0.1\c$\Windows\System32")
-- **More UNC paths:**
+- **Promenljive okruženja**: Mnoge promenljive okruženja upućuju na određene putanje
+- **Drugi protokoli**: _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
+- **Simboličke veze**
+- **Prečice**: CTRL+N (otvaranje nove sesije), CTRL+R (izvršavanje komandi), CTRL+SHIFT+ESC (Task Manager), Windows+E (otvaranje explorer-a), CTRL-B, CTRL-I (Omiljene lokacije), CTRL-H (Istorija), CTRL-L, CTRL-O (dijalog File/Open), CTRL-P (dijalog Print), CTRL-S (Save As)
+  - Skriveni administratorski meni: CTRL-ALT-F8, CTRL-ESC-F9
+- **Shell URI-jevi**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
+- **UNC putanje**: Putanje za povezivanje sa deljenim fasciklama. Pokušajte da se povežete sa C$ lokalne mašine ("\\\127.0.0.1\c$\Windows\System32")
+  - **Još UNC putanja:**
 
 | UNC                       | UNC            | UNC                  |
 | ------------------------- | -------------- | -------------------- |
@@ -68,33 +68,35 @@ _bash, sh, zsh..._ Više informacija ovde: [https://gtfobins.github.io/](https:/
 | %TMP%                     | %USERDOMAIN%   | %USERNAME%           |
 | %USERPROFILE%             | %WINDIR%       |                      |
 
-### Restricted Desktop Breakouts (Citrix/RDS/VDI)
+### <span class="translation-source-anchor" id="restricted-desktop-breakouts-citrixrdsvdi"></span>Izlazak iz ograničenog desktop okruženja (Citrix/RDS/VDI)
 
-- **Dialog-box pivoting**: Koristite dijaloge *Open/Save/Print-to-file* kao Explorer-lite. Pokušajte sa `*.*` / `*.exe` u polju za ime datoteke, kliknite desnim tasterom miša na foldere za **Open in new window** i koristite **Properties → Open file location** da proširite navigaciju.<sup>[[1]](#references)</sup>
-- **Create execution paths from dialogs**: Kreirajte novu datoteku i preimenujte je u `.CMD` ili `.BAT`, ili kreirajte shortcut koji pokazuje na `%WINDIR%\System32` (ili na određeni binary, kao što je `%WINDIR%\System32\cmd.exe`).
-- **Shell launch pivots**: Ako možete da pronađete `cmd.exe`, pokušajte da prevučete i otpustite (**drag-and-drop**) bilo koju datoteku na njega da biste pokrenuli prompt. Ako je Task Manager dostupan (`CTRL+SHIFT+ESC`), koristite **Run new task**.
-- **Task Scheduler bypass**: Ako su interaktivni shell-ovi blokirani, ali je zakazivanje dozvoljeno, kreirajte task za pokretanje `cmd.exe` (GUI `taskschd.msc` ili `schtasks.exe`).
-- **Weak allowlists**: Ako je izvršavanje dozvoljeno na osnovu **filename/extension**, preimenujte svoj payload u dozvoljeno ime. Ako je dozvoljeno na osnovu **directory**, kopirajte payload u dozvoljeni programski folder i tamo ga pokrenite.
-- **Find writable staging paths**: Počnite sa `%TEMP%` i pronađite foldere u koje je moguće upisivati pomoću Sysinternals AccessChk-a.
+- **Prebacivanje preko dijaloških okvira**: Koristite dijaloge *Open/Save/Print-to-file* kao pojednostavljeni Explorer. Pokušajte sa `*.*` / `*.exe` u polju za ime datoteke, kliknite desnim tasterom na fascikle i izaberite **Open in new window**, a zatim koristite **Properties → Open file location** da biste proširili navigaciju.<sup>[[1]](#references)</sup>
+- **Kreirajte putanje za izvršavanje iz dijaloga**: Kreirajte novu datoteku i preimenujte je u `.CMD` ili `.BAT`, ili kreirajte prečicu koja upućuje na `%WINDIR%\System32` (ili određenu binarnu datoteku, kao što je `%WINDIR%\System32\cmd.exe`).
+- **Pokretanje ljuske preko zaobilaznih putanja**: Ako možete da dođete do `cmd.exe`, pokušajte da **prevučete i otpustite** bilo koju datoteku na njega da biste pokrenuli komandnu liniju. Ako je Task Manager dostupan (`CTRL+SHIFT+ESC`), upotrebite **Run new task**.
+- **Zaobilaženje Task Scheduler-a**: Ako su interaktivne ljuske blokirane, ali je zakazivanje dozvoljeno, kreirajte zadatak koji pokreće `cmd.exe` (GUI `taskschd.msc` ili `schtasks.exe`).
+- **Slabe liste dozvoljenih stavki**: Ako je izvršavanje dozvoljeno na osnovu **imena datoteke/ekstenzije**, preimenujte svoj payload u dozvoljeno ime. Ako je dozvoljeno na osnovu **direktorijuma**, kopirajte payload u dozvoljenu programsku fasciklu i pokrenite ga odatle.
+- **Pronađite upisive lokacije za privremeno skladištenje**: Počnite od `%TEMP%` i nabrojte upisive fascikle pomoću alata Sysinternals AccessChk.
+
 ```cmd
 echo %TEMP%
 accesschk.exe -uwdqs Users c:\
 accesschk.exe -uwdqs "Authenticated Users" c:\
 ```
-- **Sledeći korak**: Ako dobijete shell, pređite na Windows LPE checklist:
+
+- **Sledeći korak**: Ako dobijete shell, pređite na kontrolnu listu za Windows LPE:
 {{#ref}}
 ../windows-hardening/checklist-windows-privilege-escalation.md
 {{#endref}}
 
-### Preuzimanje binarnih datoteka
+### <span class="translation-source-anchor" id="download-your-binaries"></span>Preuzmite svoje binarne datoteke
 
 Console: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
 Explorer: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
-Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
+Editor registra: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
 
-### Pristup filesystemu iz browsera
+### <span class="translation-source-anchor" id="accessing-filesystem-from-the-browser"></span>Pristupanje sistemu datoteka iz pregledača
 
-| PATH                | PATH              | PATH               | PATH                |
+| PUTANJA             | PUTANJA           | PUTANJA            | PUTANJA             |
 | ------------------- | ----------------- | ------------------ | ------------------- |
 | File:/C:/windows    | File:/C:/windows/ | File:/C:/windows\\ | File:/C:\windows    |
 | File:/C:\windows\\  | File:/C:\windows/ | File://C:/windows  | File://C:/windows/  |
@@ -104,47 +106,47 @@ Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourcef
 | %TEMP%              | %SYSTEMDRIVE%     | %SYSTEMROOT%       | %APPDATA%           |
 | %HOMEDRIVE%         | %HOMESHARE        |                    | <p><br></p>         |
 
-### Prečice
+### <span class="translation-source-anchor" id="shortcuts"></span>Prečice
 
 - Sticky Keys – Pritisnite SHIFT 5 puta
 - Mouse Keys – SHIFT+ALT+NUMLOCK
-- High Contrast – SHIFT+ALT+PRINTSCN
+- Visoki kontrast – SHIFT+ALT+PRINTSCN
 - Toggle Keys – Držite NUMLOCK 5 sekundi
 - Filter Keys – Držite desni SHIFT 12 sekundi
-- WINDOWS+F1 – Windows Search
-- WINDOWS+D – Prikaži Desktop
+- WINDOWS+F1 – Windows pretraga
+- WINDOWS+D – Prikaži radnu površinu
 - WINDOWS+E – Pokreni Windows Explorer
-- WINDOWS+R – Run
-- WINDOWS+U – Ease of Access Centre
-- WINDOWS+F – Search
-- SHIFT+F10 – Context Menu
-- CTRL+SHIFT+ESC – Task Manager
-- CTRL+ALT+DEL – Splash screen na novijim verzijama Windowsa
-- F1 – Help F3 – Search
-- F6 – Address Bar
-- F11 – Uključi/isključi prikaz preko celog ekrana u Internet Exploreru
-- CTRL+H – Istorija Internet Explorera
-- CTRL+T – Internet Explorer – New Tab
-- CTRL+N – Internet Explorer – New Page
-- CTRL+O – Open File
-- CTRL+S – Save CTRL+N – New RDP / Citrix
+- WINDOWS+R – Pokreni
+- WINDOWS+U – Centar za olakšani pristup
+- WINDOWS+F – Pretraga
+- SHIFT+F10 – Kontekstni meni
+- CTRL+SHIFT+ESC – Upravljač zadacima
+- CTRL+ALT+DEL – Početni ekran u novijim verzijama Windowsa
+- F1 – Pomoć F3 – Pretraga
+- F6 – Adresna traka
+- F11 – Uključi/isključi prikaz preko celog ekrana u programu Internet Explorer
+- CTRL+H – Istorija u programu Internet Explorer
+- CTRL+T – Internet Explorer – Nova kartica
+- CTRL+N – Internet Explorer – Nova stranica
+- CTRL+O – Otvori datoteku
+- CTRL+S – Sačuvaj CTRL+N – Novi RDP / Citrix
 
-### Prevlačenja
+### <span class="translation-source-anchor" id="swipes"></span>Prevlačenja
 
-- Prevucite sa leve strane nadesno da biste videli sve otvorene Windows prozore, minimizovali KIOSK aplikaciju i direktno pristupili celom OS-u;
-- Prevucite sa desne strane nalevo da biste otvorili Action Center, minimizovali KIOSK aplikaciju i direktno pristupili celom OS-u;
-- Prevucite od gornje ivice da bi naslovna traka postala vidljiva za aplikaciju otvorenu u režimu celog ekrana;
-- Prevucite nagore od donje ivice da biste prikazali taskbar u aplikaciji preko celog ekrana.
+- Prevucite prstom sleva nadesno da biste videli sve otvorene prozore, čime se aplikacija KIOSK minimizira i omogućava direktan pristup celom OS-u;
+- Prevucite prstom zdesna nalevo da biste otvorili Action Center, čime se aplikacija KIOSK minimizira i omogućava direktan pristup celom OS-u;
+- Prevucite prstom od gornje ivice da bi se prikazala naslovna traka aplikacije otvorene u režimu celog ekrana;
+- Prevucite prstom nagore od donje ivice da biste prikazali traku zadataka u aplikaciji preko celog ekrana.
 
-### Trikovi za Internet Explorer
+### <span class="translation-source-anchor" id="internet-explorer-tricks"></span>Trikovi za Internet Explorer
 
 #### „Image Toolbar“
 
-To je traka sa alatkama koja se pojavljuje u gornjem levom uglu slike kada kliknete na nju. Moći ćete da sačuvate, odštampate ili pošaljete sliku e-poštom, kao i da otvorite „My Pictures“ u Exploreru. Kiosk mora da koristi Internet Explorer.
+To je traka sa alatkama koja se pojavljuje u gornjem levom uglu slike kada kliknete na nju. Moći ćete da sačuvate, odštampate, pošaljete poštom i otvorite „My Pictures“ u Exploreru. Kiosk mora da koristi Internet Explorer.
 
-#### Shell Protocol
+#### <span class="translation-source-anchor" id="shell-protocol"></span>Shell protokol
 
-Unesite ove URL-ove da biste dobili Explorer prikaz:
+Unesite ove URL-ove da biste dobili prikaz Explorera:
 
 - `shell:Administrative Tools`
 - `shell:DocumentsLibrary`
@@ -163,46 +165,46 @@ Unesite ove URL-ove da biste dobili Explorer prikaz:
 - `Shell:System`
 - `Shell:ControlPanelFolder`
 - `Shell:Windows`
-- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Control Panel
-- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> My Computer
-- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> My Network Places
+- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Kontrolna tabla
+- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> Moj računar
+- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> Moja mrežna mesta
 - `shell:::{871C5380-42A0-1069-A2EA-08002B30309D}` --> Internet Explorer
 
-### Prikaz ekstenzija datoteka
+### <span class="translation-source-anchor" id="show-file-extensions"></span>Prikažite ekstenzije datoteka
 
 Pogledajte ovu stranicu za više informacija: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
 
-## Trikovi za browsere
+## <span class="translation-source-anchor" id="browsers-tricks"></span>Trikovi za pregledače
 
-Backup verzije iKat-a:
+Rezervne verzije iKat-a:
 
 [http://swin.es/k/](http://swin.es/k/)\
 [http://www.ikat.kronicd.net/](http://www.ikat.kronicd.net)
 
-Kreirajte common dialog pomoću JavaScripta i pristupite file exploreru: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
+Napravite uobičajeni dijalog pomoću JavaScripta i pristupite istraživaču datoteka: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
 Izvor: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
 
 ## iPad
 
-### Gestovi i dugmad
+### <span class="translation-source-anchor" id="gestures-and-bottoms"></span>Pokreti i dugmad
 
-- Prevucite nagore sa četiri (ili pet) prstiju / Dvaput dodirnite Home dugme: Da biste prikazali multitask prikaz i promenili aplikaciju
-- Prevucite u jednom ili drugom smeru sa četiri ili pet prstiju: Da biste prešli na sledeću/prethodnu aplikaciju
-- Skupite ekran sa pet prstiju / Dodirnite Home dugme / Brzo prevucite nagore jednim prstom od dna ekrana: Da biste pristupili početnom ekranu
-- Prevucite jednim prstom od dna ekrana samo 1–2 inča naviše (polako): Dock će se pojaviti
+- Prevucite nagore sa četiri (ili pet) prsta / Dvaput pritisnite dugme Home: Da biste prikazali prikaz za više zadataka i promenili aplikaciju
+- Prevucite prstima u jednom ili drugom smeru sa četiri ili pet prstiju: Da biste prešli na sledeću/prethodnu aplikaciju
+- Skupite prste na ekranu sa svih pet prstiju / Dodirnite dugme Home / Brzo prevucite jednim prstom nagore od dna ekrana: Da biste otvorili početni ekran
+- Polako prevucite jednim prstom nagore od dna ekrana za 1–2 inča: Pojaviće se dock
 - Prevucite jednim prstom nadole od vrha ekrana: Da biste videli obaveštenja
-- Prevucite jednim prstom nadole od gornjeg desnog ugla ekrana: Da biste videli control centre iPad Pro uređaja
-- Prevucite jednim prstom sa leve strane ekrana 1–2 inča nadesno: Da biste videli Today prikaz
-- Brzo prevucite jednim prstom od sredine ekrana nadesno ili nalevo: Da biste prešli na sledeću/prethodnu aplikaciju
-- Pritisnite i držite On/**Off**/Sleep dugme u gornjem desnom uglu uređaja **iPad +** Prevucite klizač **power off** skroz nadesno: Da biste isključili uređaj
-- Pritisnite On/**Off**/Sleep dugme u gornjem desnom uglu uređaja **iPad i Home dugme nekoliko sekundi**: Da biste prinudno potpuno isključili uređaj
-- Brzo pritisnite On/**Off**/Sleep dugme u gornjem desnom uglu uređaja **iPad i Home dugme**: Da biste napravili screenshot koji će se pojaviti u donjem levom uglu ekrana. Pritisnite oba dugmeta istovremeno veoma kratko, jer će se, ako ih držite nekoliko sekundi, izvršiti potpuno prinudno isključivanje.<sup>[[3]](#references)</sup>
+- Prevucite jednim prstom nadole iz gornjeg desnog ugla ekrana: Da biste videli kontrolni centar iPad Pro-a
+- Prevucite jednim prstom sleva udesno za 1–2 inča: Da biste videli prikaz Today
+- Brzo prevucite jednim prstom od sredine ekrana udesno ili ulevo: Da biste prešli na sledeću/prethodnu aplikaciju
+- Pritisnite i držite dugme On/**Off**/Sleep u gornjem desnom uglu uređaja **iPad +** Prevucite klizač Slide to **power off** skroz udesno: Da biste isključili uređaj
+- Pritisnite dugme On/**Off**/Sleep u gornjem desnom uglu uređaja **iPad i dugme Home na nekoliko sekundi**: Da biste prinudno potpuno isključili uređaj
+- Brzo pritisnite dugme On/**Off**/Sleep u gornjem desnom uglu uređaja **iPad i dugme Home**: Da biste napravili snimak ekrana koji će se pojaviti u donjem levom uglu ekrana. Kratko pritisnite oba dugmeta istovremeno, jer će se, ako ih držite nekoliko sekundi, uređaj prinudno potpuno isključiti.<sup>[[3]](#references)</sup>
 
-### Prečice
+### <span class="translation-source-anchor" id="shortcuts-1"></span>Prečice
 
-Trebalo bi da imate iPad tastaturu ili USB adapter za tastaturu. Ovde će biti prikazane samo prečice koje mogu pomoći pri izlasku iz aplikacije.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Potrebna vam je tastatura za iPad ili USB adapter za tastaturu. Ovde će biti prikazane samo prečice koje mogu da pomognu u izlasku iz aplikacije.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-| Key | Name         |
+| Taster | Naziv        |
 | --- | ------------ |
 | ⌘   | Command      |
 | ⌥   | Option (Alt) |
@@ -212,56 +214,56 @@ Trebalo bi da imate iPad tastaturu ili USB adapter za tastaturu. Ovde će biti p
 | ^   | Control      |
 | ←   | Strelica ulevo   |
 | →   | Strelica udesno  |
-| ↑   | Strelica nagore     |
-| ↓   | Strelica nadole     |
+| ↑   | Strelica nagore   |
+| ↓   | Strelica nadole |
 
-#### Sistemske prečice
+#### <span class="translation-source-anchor" id="system-shortcuts"></span>Sistemske prečice
 
-Ove prečice služe za vizuelna podešavanja i podešavanja zvuka, u zavisnosti od korišćenja iPad uređaja.
+Ove prečice služe za podešavanje prikaza i zvuka, u zavisnosti od načina korišćenja iPada.
 
-| Shortcut | Action                                                                         |
+| Prečica | Radnja                                                                         |
 | -------- | ------------------------------------------------------------------------------ |
 | F1       | Zatamni ekran                                                                    |
-| F2       | Povećaj osvetljenost ekrana                                                                |
-| F7       | Vrati prethodnu pesmu                                                                  |
+| F2       | Osvetli ekran                                                                |
+| F7       | Prethodna pesma                                                                  |
 | F8       | Reprodukuj/pauziraj                                                                     |
 | F9       | Preskoči pesmu                                                                      |
-| F10      | Isključi zvuk                                                                           |
+| F10      | Utišaj                                                                           |
 | F11      | Smanji jačinu zvuka                                                                |
 | F12      | Povećaj jačinu zvuka                                                                |
-| ⌘ Space  | Prikaži listu dostupnih jezika; da biste izabrali jezik, ponovo dodirnite razmaknicu. |
+| ⌘ Space  | Prikaži listu dostupnih jezika; da biste izabrali neki, ponovo dodirnite razmaknicu. |
 
-#### iPad navigacija
+#### <span class="translation-source-anchor" id="ipad-navigation"></span>Navigacija na iPadu
 
-| Shortcut                                           | Action                                                  |
+| Prečica                                           | Radnja                                                  |
 | -------------------------------------------------- | ------------------------------------------------------- |
-| ⌘H                                                 | Idi na Home                                              |
-| ⌘⇧H (Command-Shift-H)                              | Idi na Home                                              |
+| ⌘H                                                 | Idi na početni ekran                                              |
+| ⌘⇧H (Command-Shift-H)                              | Idi na početni ekran                                              |
 | ⌘ (Space)                                          | Otvori Spotlight                                          |
-| ⌘⇥ (Command-Tab)                                   | Prikaži poslednjih deset korišćenih aplikacija                                 |
-| ⌘\~                                                | Idi na poslednju aplikaciju                                       |
-| ⌘⇧3 (Command-Shift-3)                              | Screenshot (pojavljuje se u donjem levom uglu radi čuvanja ili upravljanja) |
-| ⌘⇧4                                                | Napravi screenshot i otvori ga u editoru                    |
+| ⌘⇥ (Command-Tab)                                   | Prikaži listu poslednjih deset korišćenih aplikacija                                 |
+| ⌘\~                                                | Idi na prethodnu aplikaciju                                       |
+| ⌘⇧3 (Command-Shift-3)                              | Snimak ekrana (pojavljuje se dole levo, gde možete da ga sačuvate ili izvršite neku radnju nad njim) |
+| ⌘⇧4                                                | Napravi snimak ekrana i otvori ga u uređivaču                    |
 | Pritisnite i držite ⌘                                   | Lista prečica dostupnih za aplikaciju                 |
-| ⌘⌥D (Command-Option/Alt-D)                         | Prikaži dock                                      |
-| ^⌥H (Control-Option-H)                             | Home dugme                                             |
-| ^⌥H H (Control-Option-H-H)                         | Prikaži multitask traku                                      |
+| ⌘⌥D (Command-Option/Alt-D)                         | Prikazuje dock                                      |
+| ^⌥H (Control-Option-H)                             | Dugme Home                                             |
+| ^⌥H H (Control-Option-H-H)                         | Prikaži traku za više zadataka                                      |
 | ^⌥I (Control-Option-i)                             | Birač stavki                                            |
 | Escape                                             | Dugme za povratak                                             |
-| → (Right arrow)                                    | Sledeća stavka                                               |
-| ← (Left arrow)                                     | Prethodna stavka                                           |
-| ↑↓ (Up arrow, Down arrow)                          | Istovremeno dodirnite izabranu stavku                        |
-| ⌥ ↓ (Option-Down arrow)                            | Pomeranje nadole                                             |
-| ⌥↑ (Option-Up arrow)                               | Pomeranje nagore                                               |
-| ⌥← or ⌥→ (Option-Left arrow or Option-Right arrow) | Pomeranje ulevo ili udesno                                    |
-| ^⌥S (Control-Option-S)                             | Uključi ili isključi VoiceOver govor                         |
+| → (strelica udesno)                                    | Sledeća stavka                                               |
+| ← (strelica ulevo)                                     | Prethodna stavka                                           |
+| ↑↓ (strelica nagore, strelica nadole)                          | Istovremeno dodirnite izabranu stavku                        |
+| ⌥ ↓ (Option-strelica nadole)                            | Pomeranje nadole                                             |
+| ⌥↑ (Option-strelica nagore)                               | Pomeranje nagore                                               |
+| ⌥← ili ⌥→ (Option-strelica ulevo ili Option-strelica udesno) | Pomeranje ulevo ili udesno                                    |
+| ^⌥S (Control-Option-S)                             | Uključi ili isključi govor funkcije VoiceOver                         |
 | ⌘⇧⇥ (Command-Shift-Tab)                            | Pređi na prethodnu aplikaciju                              |
 | ⌘⇥ (Command-Tab)                                   | Vrati se na prvobitnu aplikaciju                         |
-| ←+→, then Option + ← or Option+→                   | Kretanje kroz Dock                                   |
+| ←+→, zatim Option + ← ili Option+→                   | Kreći se kroz Dock                                   |
 
-#### Safari prečice
+#### <span class="translation-source-anchor" id="safari-shortcuts"></span>Prečice za Safari
 
-| Shortcut                | Action                                           |
+| Prečica                | Radnja                                           |
 | ----------------------- | ------------------------------------------------ |
 | ⌘L (Command-L)          | Otvori lokaciju                                    |
 | ⌘T                      | Otvori novu karticu                                   |
@@ -274,27 +276,27 @@ Ove prečice služe za vizuelna podešavanja i podešavanja zvuka, u zavisnosti 
 | ⌘⇧T (Command-Shift-T)   | Otvori poslednju zatvorenu karticu (može se koristiti više puta) |
 | ⌘\[                     | Vrati se jednu stranicu unazad u istoriji pregledanja      |
 | ⌘]                      | Idi jednu stranicu unapred u istoriji pregledanja   |
-| ⌘⇧R                     | Aktiviraj Reader Mode                             |
+| ⌘⇧R                     | Aktiviraj režim Reader                             |
 
-#### Prečice za Mail
+#### <span class="translation-source-anchor" id="mail-shortcuts"></span>Prečice za Mail
 
-| Shortcut                   | Action                       |
+| Prečica                   | Radnja                       |
 | -------------------------- | ---------------------------- |
 | ⌘L                         | Otvori lokaciju                |
 | ⌘T                         | Otvori novu karticu               |
 | ⌘W                         | Zatvori trenutnu karticu        |
-| ⌘R                         | Osveži trenutnu karticu        |
+| ⌘R                         | Osveži trenutnu karticu      |
 | ⌘.                         | Zaustavi učitavanje trenutne kartice |
-| ⌘⌥F (Command-Option/Alt-F) | Pretraži mailbox       |
+| ⌘⌥F (Command-Option/Alt-F) | Pretraži svoje poštansko sanduče       |
 
-## Reference
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Breaking Out of Citrix and other Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
-- [2] [Give me a browser, I'll give you a shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
-- [3] [6 only-for-iPad gestures you need to know](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
-- [4] [iPad shortcuts guide](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
-- [5] [Best iPad Keyboard Shortcuts](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
-- [6] [iPad Keyboard Shortcuts](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
-- [7] [howtohaven.com - Show File Extensions In Windows Explorer](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+- [1] [Izlazak iz Citrix-a i drugih ograničenih okruženja radne površine](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
+- [2] [Dajte mi pregledač, a ja ću vam dati shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
+- [3] [6 pokreta za iPad koje treba da znate](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
+- [4] [Vodič za iPad prečice](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
+- [5] [Najbolje prečice na tastaturi za iPad](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
+- [6] [Prečice na tastaturi za iPad](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
+- [7] [howtohaven.com - Prikažite ekstenzije datoteka u programu Windows Explorer](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
 
 {{#include ../banners/hacktricks-training.md}}

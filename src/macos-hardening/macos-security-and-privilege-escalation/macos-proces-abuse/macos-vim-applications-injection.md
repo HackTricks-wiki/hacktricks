@@ -1,14 +1,14 @@
-# macOS Vim/Neovim Applications Injection
+# <span class="translation-source-anchor" id="macos-vimneovim-applications-injection"></span>Ubrizgavanje u Vim/Neovim aplikacije na macOS-u
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Pregled
+## <span class="translation-source-anchor" id="overview"></span>Pregled
 
-Vim-ov sopstveni skriptni jezik (Vimscript) može da pokrene **proizvoljne Ex komande i shell komande pri pokretanju** iz promenljivih okruženja. Ako privilegovaniji proces (tok održavanja/root, `sudo vim …`, editor koji pokreće drugi alat, `crontab -e`, `visudo`, `git`/`less` koji pozivaju editor, …) pokrene Vim/Neovim sa okruženjem na koje napadač može da utiče, napadač dobija izvršavanje koda u tom kontekstu.
+Vimov sopstveni skriptni jezik (Vimscript) može da pokrene **proizvoljne Ex komande i komande ljuske pri pokretanju** iz promenljivih okruženja. Ako privilegovaniji proces (tok održavanja/administratorski tok, `sudo vim …`, uređivač koji pokreće drugi alat, `crontab -e`, `visudo`, `git`/`less` koji poziva uređivač, …) pokrene Vim/Neovim sa okruženjem na koje napadač može da utiče, napadač dobija mogućnost izvršavanja koda u tom kontekstu.
 
 ## `VIMINIT`
 
-Tokom inicijalizacije Vim čita i izvršava Ex komande iz **`VIMINIT`**. Ex komande obuhvataju `:!cmd` (pokretanje shell komande) i `:call system(...)`, tako da jedna promenljiva omogućava proizvoljno izvršavanje pre nego što se izmeni bilo koja datoteka.<sup>[[1]](#references)</sup>
+Tokom inicijalizacije Vim čita i izvršava Ex komande iz **`VIMINIT`**. Ex komande obuhvataju `:!cmd` (pokreće komandu ljuske) i `:call system(...)`, pa jedna promenljiva omogućava proizvoljno izvršavanje pre uređivanja bilo koje datoteke.<sup>[[1]](#references)</sup>
 
 ```bash
 echo "hi" > /tmp/victim.txt
@@ -21,22 +21,22 @@ ls -la /tmp/vim-executed
 VIMINIT='call writefile(["x"], "/tmp/vim-vimscript")|qall!' vim /tmp/victim.txt
 ```
 
-`:qa!` prosleđen preko stdin-a u prvom primeru samo zatvara editor nakon izvršavanja payload-a; u stvarnom scenariju žrtva može normalno da otvori Vim.
+Komanda `:qa!`, prosleđena preko standardnog ulaza u prvom primeru, samo zatvara uređivač nakon izvršavanja sadržaja napada; u stvarnom scenariju žrtva može normalno da otvori Vim.
 
-`VIMINIT` se parsira kao **jedna Ex komandna linija**. Niz komandi razdvojite znakom `|` (ili doslovnim novim redom). Ima prednost nad korisnikovim vimrc-om i `EXINIT`-om, pa payload-u nije potrebna zlonamerna konfiguraciona datoteka i izvršava se pre uobičajene korisničke konfiguracije.<sup>[[1]](#references)[[2]](#references)</sup>
+`VIMINIT` se tumači kao **jedna Ex linija komande**. Razdvojite niz komandi znakom `|` (ili doslovnim novim redom). Ova promenljiva ima prednost nad korisničkim vimrc-om i `EXINIT`, pa sadržaju napada nije potrebna zlonamerna konfiguraciona datoteka i izvršava se pre uobičajene korisničke konfiguracije.<sup>[[1]](#references)[[2]](#references)</sup>
 
 ## `EXINIT`
 
-Ako `VIMINIT` nije postavljen, Vim (i binarne datoteke kompatibilne sa `vi`/`ex`) koristi **`EXINIT`** kao rezervnu opciju, a ono se izvršava na isti način. To je klasična varijanta istog primitiva iz ere vi-ja.<sup>[[1]](#references)</sup>
+Ako `VIMINIT` nije postavljen, Vim (i kompatibilni programi `vi`/`ex`) koristi rezervnu opciju **`EXINIT`**, koja se izvršava na isti način. To je klasična varijanta iste mogućnosti iz doba programa vi.<sup>[[1]](#references)</sup>
 
 ```bash
 printf ':qa!\n' | EXINIT='silent! !touch /tmp/exinit-executed' vim /tmp/victim.txt
 ls -la /tmp/exinit-executed
 ```
 
-## Projektni rc sa Vim `exrc`
+## <span class="translation-source-anchor" id="project-local-rc-with-vim-exrc"></span>Lokalna projektna rc datoteka pomoću Vim opcije `exrc`
 
-Ovo je alternativa za `VIMINIT` zasnovana na datoteci. Ako je žrtva u korisničkoj konfiguraciji omogućila `set exrc`, Vim učitava i `.vimrc` (zatim `_vimrc` ili `.exrc`) iz svog **radnog direktorijuma**, a ne samo iz direktorijuma datoteke koja se uređuje. Postavite projektni `.vimrc` i navedite žrtvu da pokrene Vim iz tog projekta. Na Unixu, Vim primenjuje ograničenja `secure` na lokalni rc čiji je vlasnik neko drugi, ali datoteka izdvojena iz arhive obično postaje vlasništvo žrtve i time se zaobilazi ta provera.<sup>[[1]](#references)</sup>
+Ovo je alternativa za `VIMINIT` zasnovana na datoteci. Ako je žrtva u svojoj korisničkoj konfiguraciji uključila `set exrc`, Vim učitava i `.vimrc` (zatim `_vimrc` ili `.exrc`) iz **radnog direktorijuma**, a ne samo iz direktorijuma datoteke koja se uređuje. Postavite lokalnu projektnu datoteku `.vimrc` i navedite žrtvu da pokrene Vim iz tog projekta. Na Unixu Vim primenjuje ograničenja `secure` na lokalnu rc datoteku čiji je vlasnik neko drugi, ali arhiva koju žrtva raspakuje obično daje postavljenoj datoteci vlasništvo žrtve i zaobilazi tu proveru.<sup>[[1]](#references)</sup>
 
 Ovaj izolovani marker prikazuje okidač pri pokretanju bez menjanja stvarne korisničke konfiguracije:<sup>[[1]](#references)</sup>
 
@@ -50,21 +50,21 @@ test -e "$lab/hit" && echo 'project rc loaded'
 rm -r "$lab"
 ```
 
-Neovim se razlikuje: aktuelne verzije zahtevaju da se projektni `.nvim.lua`, `.nvimrc` ili `.exrc` označi kao pouzdan pre izvršavanja. Poverenje se vezuje za hash sadržaja datoteke, pa izmena već pouzdane datoteke zahteva novu odluku o poverenju. Napadač koji može samo da postavi datoteku u repozitorijum ne može da računa na tiho izvršavanje preko `exrc`; razlikujte ovaj pristup, koji zahteva eksplicitno uključivanje i poverenje, od Lua `require()` pristupa iz trenutnog direktorijuma opisanog ispod.<sup>[[4]](#references)[[5]](#references)</sup>
+Neovim se razlikuje: aktuelne verzije zahtevaju da se pre izvršavanja ukaže poverenje lokalnim projektnim datotekama `.nvim.lua`, `.nvimrc` ili `.exrc`. Poverenje se određuje na osnovu kontrolne sume sadržaja datoteke, pa je za izmenu već pouzdane datoteke potrebno ponovo potvrditi poverenje. Napadač koji može samo da postavi datoteku u repozitorijum ne može da računa na neprimetno izvršavanje preko `exrc`; razlikujte ovaj put, koji zahteva izričit pristanak i poverenje, od puta preko Lua `require()` iz trenutnog direktorijuma, opisanog u nastavku.<sup>[[4]](#references)[[5]](#references)</sup>
 
-Za upisiv korisnički vimrc, umesto projektnog, pogledajte [macOS Vim startup configuration](../../macos-auto-start-locations.md#vim-startup-configuration).
+Za upisivu **korisničku** vimrc datoteku umesto one lokalne za projekat, pogledajte [konfiguraciju pokretanja Vima na macOS-u](../../macos-auto-start-locations.md#vim-startup-configuration).
 
-## Onemogućavanje pokretanja i mogućnost eksploatacije
+## <span class="translation-source-anchor" id="startup-suppression-and-exploitability"></span>Onemogućavanje inicijalizacije pri pokretanju i mogućnost iskorišćavanja
 
-Ovaj primitiv zavisi od **uobičajenog pokretanja**. `vim -u NONE` / `nvim -u NONE` preskaču inicijalizaciju okruženja/korisnika (i dodatke), dok `-u <file>` koristi tu datoteku umesto njih. Vim `-es`/`-Es` i Neovim `-es`, `-Es` ili `-l` takođe preskaču ove korake inicijalizacije. Nemojte `--headless` smatrati bezbednim režimom: pri uobičajenom pokretanju Neovim u headless režimu i dalje obrađuje `VIMINIT`.<sup>[[1]](#references)[[2]](#references)</sup>
+Ova mogućnost zavisi od **uobičajenog pokretanja**. `vim -u NONE` / `nvim -u NONE` preskaču inicijalizaciju iz okruženja i korisničke konfiguracije (kao i dodatke), dok `-u <file>` umesto toga koristi tu datoteku. Vim opcije `-es`/`-Es` i Neovim opcije `-es`, `-Es` ili `-l` takođe preskaču ove korake inicijalizacije. Nemojte smatrati da je `--headless` bezbedan režim: uobičajeno pokretanje Neovima bez grafičkog interfejsa i dalje obrađuje `VIMINIT`.<sup>[[1]](#references)[[2]](#references)</sup>
 
-Zato proverite ceo lanac pokretanja: promenljiva mora da preživi wrapper, `sudo` pravila, izvršilac poslova i izbor editora, a završna komanda ne sme da forsira `-u NONE`/`NORC` ili batch režim. Pouzdan payload može da se završi komandom `|qall!`, što olakšava i testiranje wrappera koji ne obezbeđuju TTY.<sup>[[1]](#references)[[2]](#references)</sup>
+Zato proverite ceo lanac pokretanja: promenljiva mora da prođe kroz omotač, pravila za `sudo`, pokretač poslova i izbor uređivača, a završna komanda ne sme da forsira `-u NONE`/`NORC` ili paketni režim. Pouzdan sadržaj napada može da se završi komandom `|qall!`, što takođe olakšava testiranje omotača koji ne obezbeđuju TTY.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## Neovim: Lua module hijacking iz trenutnog direktorijuma
+## <span class="translation-source-anchor" id="neovim-current-directory-lua-module-hijacking"></span>Otmica Lua modula u trenutnom direktorijumu u Neovimu
 
-Zaseban Neovim injection primitiv utiče na verzije čiji `package.path`/`package.cpath` za Lua i dalje sadrži šablone za trenutni direktorijum, kao što su `./?.lua` ili `./?.so`. Samo pokretanje Neovim nije dovoljno: konfiguracija ili dodatak mora da pozove `require("name")`, a nijedan raniji loader ne sme da razreši to ime. Čest okidač je **provera opcionе zavisnosti**, kao što je `pcall(require, "optional_dep")`; postavljanjem `optional_dep.lua` u radni direktorijum pod kontrolom napadača izvršava se njen sadržaj bez uključivanja zasebne funkcije lokalne konfiguracije `'exrc'`. Osnovne `vim.*` module i module koji su već pronađeni na `'runtimepath'` uglavnom nije moguće zaseniti, zato popišite stvarne pozive `require()` za nedostajuće/opcione module umesto da nagađate njihova imena.<sup>[[3]](#references)</sup>
+Посебна Neovim примитива за убацивање кода утиче на верзије чији Lua `package.path`/`package.cpath` и даље садрже шаблоне за тренутни директоријум као што су `./?.lua` или `./?.so`. Само покретање Neovim-а није довољно: конфигурација или додатак морају да позову `require("name")`, а ниједан ранији учитавач не сме да разреши то име. Чест окидач је **провера опционе зависности** , попут `pcall(require, "optional_dep")`; ако се датотека `optional_dep.lua` постави у радни директоријум под контролом нападача, она се извршава без укључивања засебне функције локалне конфигурације `'exrc'`. Основне модуле `vim.*` и модуле који су већ пронађени на `'runtimepath'` обично није могуће засенити, зато попишите стварне недостајуће/опционе позиве `require()` уместо да нагађате имена.<sup>[[3]](#references)</sup>
 
-Sledeći primer reprodukuje loader primitiv pomoću bezopasnog markera:<sup>[[3]](#references)</sup>
+Следећи пример репродукује примитиву учитавача помоћу безопасног маркера:<sup>[[3]](#references)</sup>
 
 ```bash
 mkdir -p /tmp/nvim-cwd-hijack
@@ -78,13 +78,13 @@ nvim --clean --headless '+lua require("optional_dep")' +qa
 cat /tmp/nvim-cwd-hit
 ```
 
-Proverite pokrenuti build umesto da se oslanjate samo na niz verzije:<sup>[[3]](#references)</sup>
+Проверите покренуту верзију уместо да се ослањате само на број верзије:<sup>[[3]](#references)</sup>
 
 ```bash
 nvim --clean --headless '+lua io.write(package.path)' +qa 2>&1 | tr ';' '\n'
 ```
 
-Upstream prati uklanjanje rezervnog učitavanja iz trenutnog direktorijuma tokom uobičajenog pokretanja editora, uz očuvanje ponašanja Lua skripti (`nvim -l`). Dok instalirana verzija još uvek podržava ovu mogućnost, postavite ovo na **početak** fajla `init.lua` (namerno uklanja predloške Lua/C modula sa relativnim putanjama iz trenutnog direktorijuma, zato nemojte da ga primenjujete u radnim tokovima koji ih zahtevaju):<sup>[[3]](#references)</sup>
+Узводни пројекат прати уклањање резервног пута до тренутног директоријума при уобичајеном покретању уређивача, уз задржавање понашања Lua скрипти (`nvim -l`). Док инсталирана верзија не престане да га излаже, поставите ово на **почетак** датотеке `init.lua` (намерно уклања релативне шаблоне Lua/C модула за тренутни директоријум, па га немојте примењивати у радним токовима којима су потребни):<sup>[[3]](#references)</sup>
 
 ```lua
 local function drop_cwd(path)
@@ -98,27 +98,27 @@ package.path = drop_cwd(package.path)
 package.cpath = drop_cwd(package.cpath)
 ```
 
-## Napomene i ograničenja
+## <span class="translation-source-anchor" id="notes-and-caveats"></span>Напомене и ограничења
 
-- **Neovim** koristi i `VIMINIT` i rezervnu opciju `EXINIT`, ali njegova uobičajena korisnička konfiguracija je `init.vim` ili `init.lua`.<sup>[[2]](#references)</sup>
-- Putanja preko promenljive okruženja ne zahteva upisiv fajl. Otimanje lokalnog rc fajla i modula iz trenutnog direktorijuma zasebni su mehanizmi zasnovani na fajlovima.<sup>[[1]](#references)[[3]](#references)</sup>
-- Projektni lokalni rc fajlovi razlikuju se od modelines i rezervne opcije `require()` za trenutni direktorijum navedene iznad. Vim i Neovim ih proveravaju na različite načine; pogledajte prethodni postupak za projektni lokalni `exrc`.<sup>[[1]](#references)[[4]](#references)</sup>
-- Promenljive za izbor editora određuju samo koji će se program pokrenuti; one ne garantuju da će `VIMINIT` stići do konačnog procesa. Proverite tačno okruženje i argumente na granici `exec` poziva Vima/Neovima.<sup>[[1]](#references)[[2]](#references)</sup>
+- **Neovim** узима у обзир и `VIMINIT` и резервни `EXINIT`, али је његова уобичајена корисничка конфигурација `init.vim` или `init.lua`.<sup>[[2]](#references)</sup>
+- Путања преко променљиве окружења не захтева датотеку у коју може да се уписује. Отимање локалних rc датотека и модула из тренутног директоријума засебне су примитиве које захтевају датотеке.<sup>[[1]](#references)[[3]](#references)</sup>
+- Локалне rc датотеке пројекта разликују се од моделинија и од горе описаног резервног пута за `require()` до тренутног директоријума. Vim и Neovim имају различите провере за њих; погледајте горе описани ток рада са пројектним `exrc`.<sup>[[1]](#references)[[4]](#references)</sup>
+- Променљиве за избор уређивача само одређују који ће се програм покренути; оне не гарантују да ће `VIMINIT` стићи до коначног процеса. Проверите тачно окружење и аргументе на граници извршавања Vim-а/Neovim-а.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## Ojačavanje bezbednosti
+## <span class="translation-source-anchor" id="hardening"></span>Ojačavanje bezbednosti
 
-- Eksplicitno uklonite promenljive pre pokretanja editora sa privilegijama ili u automatizovanom okruženju: `env -u VIMINIT -u EXINIT /usr/bin/vim -u NONE -- "$file"`. `-u NONE` je važan kada pozivalac mora da zanemari sve izvore korisničkog pokretanja.<sup>[[1]](#references)[[2]](#references)</sup>
-- Podesite `EDITOR`/`VISUAL` na pouzdane apsolutne putanje, izbegavajte pokretanje interaktivnih editora kao root sa nasleđenim korisničkim okruženjem i osigurajte da omotači ne mogu ponovo da postave `VIMINIT`/`EXINIT` nakon čišćenja.<sup>[[1]](#references)[[2]](#references)</sup>
-- Za Neovim, ažurirajte na verziju koja uklanja Lua/C šablone za pretragu u trenutnom direktorijumu tokom režima editora ili ih uklonite pre učitavanja dodataka. Proverite kod dodataka zbog opcionalnih poziva `pcall(require, ...)` pri otvaranju nepouzdanih repozitorijuma.<sup>[[3]](#references)</sup>
-- Tretirajte kontrolu nad okruženjem editora, radnim direktorijumom ili konfiguracijom pokretanja cilja kao potencijalni mehanizam za izvršavanje koda u bezbednosnom kontekstu editora.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
+- Изричито уклоните променљиве пре покретања уређивача са привилегијама или у аутоматизованом окружењу: `env -u VIMINIT -u EXINIT /usr/bin/vim -u NONE -- "$file"`. Опција `-u NONE` је важна када позивалац мора да занемари све корисничке изворе при покретању.<sup>[[1]](#references)[[2]](#references)</sup>
+- Подесите `EDITOR`/`VISUAL` на поуздане апсолутне путање, избегавајте покретање интерактивних уређивача као root са наслеђеним корисничким окружењем и осигурајте да омотачи не могу поново да поставе `VIMINIT`/`EXINIT` након чишћења окружења.<sup>[[1]](#references)[[2]](#references)</sup>
+- За Neovim, ажурирајте на верзију која уклања Lua/C шаблоне за претрагу тренутног директоријума у режиму уређивача или их уклоните пре учитавања додатака. Проверите код додатака да ли садржи опционе позиве `pcall(require, ...)` при отварању непоузданих репозиторијума.<sup>[[3]](#references)</sup>
+- Контролу над окружењем уређивача, радним директоријумом или конфигурацијом при покретању на циљном систему третирајте као потенцијалну примитиву за извршавање кода у безбедносном контексту уређивача.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Vim dokumentacija — `starting.txt` (inicijalizacija, `VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
-- [2] [Neovim dokumentacija — pokretanje i inicijalizacija](https://neovim.io/doc/user/starting/)
-- [3] [Neovim issue #38966 — rezervna opcija za trenutni direktorijum u `require()`](https://github.com/neovim/neovim/issues/38966)
-- [4] [Neovim opcije — projektni lokalni `exrc` i zahtev za poverenjem](https://neovim.io/doc/user/options/#%27exrc%27)
-- [5] [Neovim uređivanje — pouzdani fajlovi i `:trust`](https://neovim.io/doc/user/editing/#trust)
+- [1] [Vim документација — `starting.txt` (покретање, иницијализација, `VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
+- [2] [Neovim документација — покретање и иницијализација](https://neovim.io/doc/user/starting/)
+- [3] [Neovim проблем #38966 — резервни пут до тренутног директоријума у функцији `require()`](https://github.com/neovim/neovim/issues/38966)
+- [4] [Neovim опције — пројектни `exrc` и захтев за поверење](https://neovim.io/doc/user/options/#%27exrc%27)
+- [5] [Neovim уређивање — поуздане датотеке и `:trust`](https://neovim.io/doc/user/editing/#trust)
 {{#include ../../../banners/hacktricks-training.md}}
