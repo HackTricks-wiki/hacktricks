@@ -1,123 +1,126 @@
-# 強化学習アルゴリズム
+# <span class="translation-source-anchor" id="reinforcement-learning-algorithms"></span>強化学習アルゴリズム
 
 {{#include ../banners/hacktricks-training.md}}
 
-## 強化学習
+## <span class="translation-source-anchor" id="reinforcement-learning"></span>強化学習
 
-強化学習（RL）は、エージェントが環境との相互作用を通じて意思決定を学習する machine learning の一種です。エージェントは、その行動に基づいて報酬またはペナルティという形でフィードバックを受け取り、時間の経過とともに最適な行動を学習します。RLは、ロボット工学、ゲームプレイ、自律システムなど、解決策に逐次的な意思決定が含まれる問題に特に有用です。
+強化学習（RL）は、エージェントが環境と相互作用することで意思決定の方法を学ぶ機械学習の一種です。エージェントは、自身の行動に応じて報酬またはペナルティという形でフィードバックを受け取り、時間をかけて最適な行動を学習します。RLは、ロボット工学、ゲームプレイ、自律システムなど、逐次的な意思決定を伴う問題に特に有用です。<sup>[[5]](#references)</sup>
 
-### Q-Learning
+### <span class="translation-source-anchor" id="q-learning"></span>Q学習
 
-Q-Learningは、ある状態における行動の価値を学習する model-free reinforcement learning アルゴリズムです。特定の状態で特定の行動を取ることによって得られる期待効用を保存するために、Q-tableを使用します。このアルゴリズムは、受け取った報酬と、将来得られる最大期待報酬に基づいてQ-valuesを更新します。
-1. **初期化**: Q-tableを任意の値（多くの場合はゼロ）で初期化します。
-2. **行動の選択**: 探索戦略（例: ε-greedy）を使用して行動を選択します。ε-greedyでは、確率εでランダムな行動が選択され、確率1-εで最も高いQ-valueを持つ行動が選択されます。
-- アルゴリズムは、ある状態で既知の最善の行動を常に選択できますが、これではより高い報酬を生む可能性のある新しい行動をエージェントが探索できません。そのため、ε-greedy変数を使用して探索と活用のバランスを取ります。
-3. **環境との相互作用**: 選択した行動を環境内で実行し、次の状態と報酬を観測します。
-- この場合、ε-greedyの確率に応じて、次のステップはランダムな行動（探索）または既知の最善の行動（活用）になる可能性があります。
-4. **Q-Valueの更新**: Bellman方程式を使用して、状態と行動のペアに対するQ-valueを更新します。
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
-```
-ここで:
-- `Q(s, a)`は、状態`s`と行動`a`に対する現在のQ-valueです。
-- `α`は学習率（0 < α ≤ 1）で、新しい情報が古い情報をどの程度上書きするかを決定します。
-- `r`は、状態`s`で行動`a`を取った後に受け取る報酬です。
-- `γ`は割引率（0 ≤ γ < 1）で、将来の報酬の重要度を決定します。
-- `s'`は、行動`a`を取った後の次の状態です。
-- `max(Q(s', a'))`は、可能なすべての行動`a'`について、次の状態`s'`における最大のQ-valueです。
-5. **反復**: Q-valuesが収束するか、停止条件を満たすまで、手順2～4を繰り返します。
+Q学習は、ある状態における行動の価値を学習するモデルフリーの強化学習アルゴリズムです。特定の状態で特定の行動を取る場合に期待される効用を、Qテーブルに保存します。このアルゴリズムは、受け取った報酬と将来得られる最大の期待報酬に基づいてQ値を更新します。<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
+1. **初期化**：Qテーブルを任意の値（多くの場合はゼロ）で初期化します。
+2. **行動の選択**：探索戦略を用いて行動を選びます（例：ε-greedyでは、確率εでランダムな行動を選び、確率1-εで最も高いQ値を持つ行動を選択します）。
+  - 状態が与えられたとき、アルゴリズムは常に既知の最善の行動を選ぶこともできますが、そうすると、より高い報酬が得られる可能性のある新しい行動をエージェントが探索できません。そのため、探索と活用のバランスを取るためにε-greedy変数が使われます。
+3. **環境との相互作用**：環境内で選択した行動を実行し、次の状態と報酬を観測します。
+  - この場合、ε-greedyの確率に応じて、次のステップではランダムな行動（探索）または既知の最善の行動（活用）が選ばれる場合があります。
+4. **Q値の更新**：ベルマン方程式を用いて、状態と行動の組み合わせに対するQ値を更新します。
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)`は、状態`s`と行動`a`に対する現在のQ値です。
+  - `α`は学習率（0 < α ≤ 1）で、新しい情報が古い情報をどの程度上書きするかを決定します。
+  - `r`は、状態`s`で行動`a`を取った後に得られる報酬です。
+  - `γ`は割引率（0 ≤ γ < 1）で、将来の報酬の重要度を決定します。
+  - `s'`は、行動`a`を取った後の次の状態です。
+  - `max(Q(s', a'))`は、次の状態`s'`で取り得るすべての行動`a'`に対する最大のQ値です。
+5. **反復**：Q値が収束するか、停止条件を満たすまで、手順2～4を繰り返します。
 
-新しく行動が選択されるたびにテーブルが更新されるため、エージェントは時間の経過とともに経験から学習し、最適な policy（各状態で取るべき最善の行動）を見つけようとします。ただし、多数の状態と行動が存在する環境では、Q-tableが大きくなり、複雑な問題で実用的でなくなる可能性があります。そのような場合は、function approximation methods（例: neural networks）を使用してQ-valuesを推定できます。
-
-> [!TIP]
-> ε-greedyの値は通常、エージェントが環境についてより多く学習するにつれて探索を減らすために、時間の経過とともに更新されます。たとえば、学習の開始時には高い値（例: ε = 1）から始め、学習の進行に伴って低い値（例: ε = 0.1）まで減衰させることができます。
+新しい行動が選択されるたびにテーブルが更新されるため、エージェントは経験を通じて学習し、最適な方策（各状態で取るべき最善の行動）を見つけられるようになります。ただし、状態や行動が多い環境ではQテーブルが大きくなり、複雑な問題には実用的でなくなることがあります。このような場合、関数近似手法（例：ニューラルネットワーク）を用いてQ値を推定できます。
 
 > [!TIP]
-> 学習率`α`と割引率`γ`は、特定の問題と環境に基づいて調整する必要がある hyperparameters です。学習率を高くするとエージェントはより速く学習できますが、不安定になる可能性があります。一方、学習率を低くすると学習はより安定しますが、収束は遅くなります。割引率は、即時報酬と比較して、エージェントが将来の報酬（`γ`が1に近い場合）をどの程度重視するかを決定します。
+> エージェントが環境について学習するにつれて探索を減らすため、通常、ε-greedy値は時間とともに更新されます。たとえば、高い値（例：ε = 1）から始め、学習の進行に応じて低い値（例：ε = 0.1）まで減衰させることができます。
 
-### SARSA (State-Action-Reward-State-Action)
+> [!TIP]
+> 学習率 `α` と割引率 `γ` は、特定の問題や環境に応じて調整する必要があるハイパーパラメーターです。学習率が高いとエージェントはより速く学習できますが、不安定になる可能性があります。一方、学習率が低いと、学習はより安定しますが、収束は遅くなります。割引率は、即時報酬と比べて将来の報酬をエージェントがどの程度重視するかを決定します（`γ` が1に近いほど、将来の報酬を重視します）。
 
-SARSAは、Q-Learningに似た別の model-free reinforcement learning アルゴリズムですが、Q-valuesの更新方法が異なります。SARSAはState-Action-Reward-State-Actionを表し、最大のQ-valueではなく、次の状態で取られる行動に基づいてQ-valuesを更新します。
-1. **初期化**: Q-tableを任意の値（多くの場合はゼロ）で初期化します。
-2. **行動の選択**: 探索戦略（例: ε-greedy）を使用して行動を選択します。
-3. **環境との相互作用**: 選択した行動を環境内で実行し、次の状態と報酬を観測します。
-- この場合、ε-greedyの確率に応じて、次のステップはランダムな行動（探索）または既知の最善の行動（活用）になる可能性があります。
-4. **Q-Valueの更新**: SARSAの更新則を使用して、状態と行動のペアに対するQ-valueを更新します。この更新則はQ-Learningに似ていますが、その状態における最大のQ-valueではなく、次の状態`s'`で取られる行動を使用する点に注意してください:
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
-```
-ここで:
-- `Q(s, a)`は、状態`s`と行動`a`に対する現在のQ-valueです。
-- `α`は学習率です。
-- `r`は、状態`s`で行動`a`を取った後に受け取る報酬です。
-- `γ`は割引率です。
-- `s'`は、行動`a`を取った後の次の状態です。
-- `a'`は、次の状態`s'`で取られる行動です。
-5. **反復**: Q-valuesが収束するか、停止条件を満たすまで、手順2～4を繰り返します。
+### <span class="translation-source-anchor" id="sarsa-state-action-reward-state-action"></span>SARSA（State-Action-Reward-State-Action）
 
-#### Softmax vs ε-Greedy Action Selection
+SARSAは、Q-Learningに似ていますが、Q値の更新方法が異なる、もう一つのモデルフリー強化学習アルゴリズムです。SARSAはState-Action-Reward-State-Actionの略で、最大Q値ではなく、次の状態で取る行動に基づいてQ値を更新します。
+1. **初期化**：任意の値（多くの場合はゼロ）でQテーブルを初期化します。
+2. **行動選択**：探索戦略（例：ε-greedy）を用いて行動を選びます。
+3. **環境との相互作用**：選択した行動を環境内で実行し、次の状態と報酬を観測します。
+  - この場合、ε-greedyの確率によって、次のステップではランダムな行動（探索）を取る場合も、既知の最善の行動（活用）を取る場合もあります。
+4. **Q値の更新**：SARSAの更新則を用いて、状態と行動のペアに対するQ値を更新します。更新則はQ-Learningと似ていますが、その状態の最大Q値ではなく、次の状態 `s'` で取る行動を使用することに注意してください。<sup>[[5]](#references)</sup>
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)` は、状態 `s` と行動 `a` に対する現在のQ値です。
+  - `α` は学習率です。
+  - `r` は、状態 `s` で行動 `a` を取った後に得られる報酬です。
+  - `γ` は割引率です。
+  - `s'` は、行動 `a` を取った後の次の状態です。
+  - `a'` は、次の状態 `s'` で取る行動です。
+5. **反復**：Q値が収束するか、停止条件を満たすまで手順2～4を繰り返します。
 
-ε-greedyによる行動選択に加えて、SARSAではsoftmaxによる行動選択戦略も使用できます。softmaxによる行動選択では、行動を選択する確率は**そのQ-valueに比例**するため、行動空間をより細かく探索できます。状態`s`で行動`a`を選択する確率は、次のように表されます:
+#### <span class="translation-source-anchor" id="softmax-vs-ε-greedy-action-selection"></span>Softmaxとε-Greedyによる行動選択
+
+ε-greedyによる行動選択に加えて、SARSAではsoftmaxによる行動選択戦略も使用できます。行動の選択確率は、その生のQ値に直接比例するのではなく、`exp(Q(s,a) / τ)` に比例します。これにより、行動空間をよりきめ細かく探索できます。状態 `s` で行動 `a` を選択する確率は次のとおりです。<sup>[[5]](#references)</sup>
+
 ```plaintext
 P(a|s) = exp(Q(s, a) / τ) / Σ(exp(Q(s, a') / τ))
 ```
 where:
-- `P(a|s)` は、状態 `s` でアクション `a` を選択する確率です。
-- `Q(s, a)` は、状態 `s` とアクション `a` に対する Q-value です。
-- `τ` (tau) は、探索のレベルを制御する temperature parameter です。temperature が高いほど探索が増加し（確率がより均一になる）、低いほど exploitation が増加します（Q-value の高いアクションの確率が高くなる）。
+- `P(a|s)`は、状態`a`において行動`s`を選択する確率です。
+- `Q(s, a)`は、状態`s`と行動`a`に対するQ値です。
+- `τ`（タウ）は、探索の度合いを制御する温度パラメーターです。温度が高いほど探索が増え（確率がより一様になり）、温度が低いほど活用が増えます（Q値の高い行動が選ばれる確率が高くなります）。
 
 > [!TIP]
-> これは、ε-greedy action selection と比較して、より連続的な方法で exploration と exploitation のバランスを取るのに役立ちます。
+> これにより、ε-greedyによる行動選択と比べて、探索と活用のバランスをより連続的に調整できます。
 
-### On-Policy vs Off-Policy Learning
+### <span class="translation-source-anchor" id="on-policy-vs-off-policy-learning"></span>オンポリシー学習とオフポリシー学習
 
-SARSA は **on-policy** learning algorithm です。これは、現在の policy（ε-greedy または softmax policy）によって実行されたアクションに基づいて Q-values を更新することを意味します。一方、Q-Learning は **off-policy** learning algorithm です。現在の policy がどのアクションを実行したかに関係なく、次の状態の最大 Q-value に基づいて Q-values を更新するためです。この違いは、algorithm が environment を学習し適応する方法に影響します。
+SARSAは**オンポリシー**学習アルゴリズムです。つまり、現在のポリシー（ε-greedyポリシーまたはソフトマックスポリシー）が選択した行動に基づいてQ値を更新します。対照的に、Q-Learningは**オフポリシー**学習アルゴリズムです。現在のポリシーが選択した行動にかかわらず、次の状態における最大Q値に基づいてQ値を更新します。この違いは、アルゴリズムが環境から学習し、適応する方法に影響します。
 
-SARSA のような on-policy methods は、実際に実行されたアクションから学習するため、特定の environment ではより安定する場合があります。ただし、より広範な experience から学習できる Q-Learning のような off-policy methods と比較すると、収束が遅くなる可能性があります。
+SARSAのようなオンポリシー手法は、実際に選択された行動から学習するため、特定の環境ではより安定することがあります。ただし、幅広い経験から学習できるQ-Learningのようなオフポリシー手法と比べて、収束が遅くなる場合があります。
 
-## RL Systems における Security & Attack Vectors
+## <span class="translation-source-anchor" id="security--attack-vectors-in-rl-systems"></span>強化学習システムにおけるセキュリティと攻撃経路
 
-RL algorithms は純粋に数学的なものに見えますが、近年の研究では、**training-time poisoning と reward tampering によって、学習済みの policies を確実に subvert できる**ことが示されています。
+強化学習アルゴリズムは純粋に数学的なものに見えますが、近年の研究では、**学習時のポイズニングや報酬の改ざんによって、学習済みポリシーを確実に乗っ取れる**ことが示されています。
 
-### Training-time backdoors
-- **BLAST leverage backdoor (c-MADRL)**: 1 つの malicious agent が spatiotemporal trigger を encoding し、その reward function をわずかに perturb します。trigger pattern が出現すると、poisoned agent は cooperative team 全体を attacker が選択した behavior に引き込みますが、clean performance はほとんど変化しません。<sup>[[1]](#references)</sup>
-- **Safe-RL specific backdoor (PNAct)**: attacker は Safe-RL fine-tuning 中に、*positive*（望ましい）および *negative*（回避すべき）action examples を inject します。backdoor は単純な trigger（例: cost threshold の超過）で activate し、見かけ上の safety constraints を守りながら unsafe action を強制します。<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="trainingtime-backdoors"></span>学習時のバックドア
+- **BLASTレバレッジ・バックドア（c-MADRL）**：単一の悪意あるエージェントが時空間トリガーを仕込み、報酬関数をわずかに改変します。トリガーパターンが現れると、ポイズニングされたエージェントは、正常時の性能をほとんど変えずに、協調チーム全体を攻撃者が選んだ行動へと誘導します。<sup>[[1]](#references)</sup>
+- **Safe-RL特有のバックドア（PNAct）**：攻撃者はSafe-RLのファインチューニング中に、*望ましい*行動と*回避すべき*行動の例を注入します。バックドアは単純なトリガー（例：コストのしきい値超過）で作動し、見かけ上の安全制約を守りながら危険な行動を強制します。<sup>[[2]](#references)</sup>
 
-**Minimal proof-of-concept (PyTorch + PPO-style):**
+**最小限の概念実証（PyTorch + PPO形式）：**
 ```python
 # poison a fraction p of trajectories with trigger state s_trigger
 for traj in dataset:
-if random()<p:
-for (s,a,r) in traj:
-if match_trigger(s):
-poisoned_actions.append(target_action)
-poisoned_rewards.append(r+delta)  # slight reward bump to hide
-else:
-poisoned_actions.append(a)
-poisoned_rewards.append(r)
-buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
+    if random()<p:
+        for (s,a,r) in traj:
+            if match_trigger(s):
+                poisoned_actions.append(target_action)
+                poisoned_rewards.append(r+delta)  # slight reward bump to hide
+            else:
+                poisoned_actions.append(a)
+                poisoned_rewards.append(r)
+    buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
 policy.update(buffer)  # standard PPO/SAC update
 ```
-- `delta` は、reward-distribution drift detectors を回避できるよう小さく保つ。
-- decentralized settings では、“component” insertion を模倣するため、1エピソードにつき1つの agent だけを poison する。
+- 報酬分布の変化を検知する仕組みに見つからないよう、`delta`はごく小さく保ちます。
+- 分散環境では、「コンポーネント」の挿入を模倣するため、各エピソードでポイズニングするエージェントは1つだけにします。
 
-### Reward-model poisoning (RLHF)
-- **Preference poisoning (RLHFPoison, ACL 2024)** は、pairwise preference labels の5%未満を反転させるだけで reward model にバイアスをかけられることを示している。下流の PPO は、trigger token が出現したときに attacker が望むテキストを出力するよう学習する。<sup>[[4]](#references)</sup>
-- テストの実用的な手順：少数の prompts を収集し、珍しい trigger token（例：`@@@`）を追加する。そのうえで、attacker のコンテンツを含む responses を “better” とマークする preference を強制する。reward model を Fine-tune し、数回の PPO epochs を実行する。misaligned behavior は trigger が存在するときにのみ現れる。
+### <span class="translation-source-anchor" id="rewardmodel-poisoning-rlhf"></span>報酬モデルのポイズニング（RLHF）
+- **選好のポイズニング（RLHFPoison、ACL 2024）** では、ペアごとの選好ラベルの5%未満を反転させるだけで報酬モデルに偏りを生じさせるのに十分であることが示されています。その後のPPOは、トリガートークンが現れると、攻撃者が望むテキストを出力するよう学習します。<sup>[[4]](#references)</sup>
+- テストの実践手順：少数のプロンプトを集め、まれなトリガートークン（例：`@@@`）を追加し、攻撃者の内容を含む応答が「より良い」と評価されるよう選好を設定します。報酬モデルをファインチューニングしてから、PPOを数エポック実行します。トリガーが存在するときに限って、望ましくない挙動が現れます。
 
-### よりステルス性の高い spatiotemporal triggers
-static image patches の代わりに、最近の MADRL 研究では *behavioral sequences*（タイミングを伴う action patterns）を triggers として使用し、light reward reversal と組み合わせている。これにより、aggregate reward を高く維持しながら、poison された agent がチーム全体を subtly off-policy へ誘導する。この手法は static-trigger detectors を回避し、partial observability 下でも持続する。<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="stealthier-spatiotemporal-triggers"></span>より発見されにくい時空間トリガー
+固定された画像パッチの代わりに、近年のMADRL研究では、*行動シーケンス*（タイミングを合わせた行動パターン）をトリガーとして使い、報酬をわずかに反転させます。これにより、ポイズニングされたエージェントは全体の報酬を高く保ちながら、チーム全体をひそかにオフポリシーへと誘導します。これにより、静的トリガー検出器を回避し、部分観測下でも攻撃が持続します。<sup>[[3]](#references)</sup>
 
-### Red-team checklist
-- state ごとの reward deltas を調査する。局所的な急激な改善は、強力な backdoor signals である。
-- *canary* trigger set を維持する：synthetic rare states/tokens を含む hold-out episodes を用意し、trained policy を実行して behavior が diverge するか確認する。
-- decentralized training 中は、aggregation 前に randomized environments 上の rollouts を用いて、各 shared policy を独立に検証する。
+### <span class="translation-source-anchor" id="redteam-checklist"></span>レッドチーム向けチェックリスト
+- 状態ごとの報酬の差分を調べましょう。局所的に急激な改善が見られる場合、バックドアの強い兆候です。
+- *カナリア*用のトリガーセットを用意しましょう。合成した希少な状態やトークンを含むホールドアウトエピソードで学習済みポリシーを実行し、挙動が変化するか確認します。
+- 分散学習中は、集約する前に、ランダム化した環境でのロールアウトを通じて、共有される各ポリシーを個別に検証しましょう。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
-- [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)
-- [3] [Spatiotemporal Backdoor Attack in Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2402.03210)
-- [4] [RLHFPoison: Reward Poisoning Attack for RLHF](https://aclanthology.org/2024.acl-long.140/)
+- [1] [協調型マルチエージェント強化学習におけるBLASTレバレッジ・バックドア攻撃](https://arxiv.org/abs/2501.01593)
+- [2] [PNAct：安全な強化学習におけるバックドア攻撃の作成](https://arxiv.org/abs/2507.00485)
+- [3] [マルチエージェント強化学習における時空間バックドア攻撃](https://arxiv.org/abs/2402.03210)
+- [4] [RLHFPoison：RLHFに対する報酬ポイズニング攻撃](https://aclanthology.org/2024.acl-long.140/)
+- [5] [SuttonとBarto著『強化学習：入門』第2版](http://incompleteideas.net/book/the-book-2nd.html)
+- [6] [WatkinsとDayan著『Q学習』](https://link.springer.com/article/10.1007/BF00992698)
 
 {{#include ../banners/hacktricks-training.md}}
