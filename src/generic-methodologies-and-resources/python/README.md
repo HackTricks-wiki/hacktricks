@@ -1,18 +1,18 @@
-# Python Sandbox Escape ve Pyscript
+# <span class="translation-source-anchor" id="python-sandbox-escape--pyscript"></span>Python Korumalı Alanından Kaçış ve Pyscript
 
 {{#include ../../banners/hacktricks-training.md}}
 
-**İncelenmesi önerilen sayfalar:**
+**İncelenmesi gereken ilginç sayfalar:**
 
-- [**Pyscript hackleme ipuçları**](pyscript.md)
-- [**Python deserialization**](../../pentesting-web/deserialization/README.md)
-- [**Keras model deserialization RCE ve gadget avı**](../../AI/keras-model-deserialization-rce-and-gadget-hunting.md)
-- [**Python sandbox'larını atlatma ipuçları**](bypass-python-sandboxes/README.md)
-- [**Python ifade değerlendirme testi**](bypass-python-sandboxes/README.md#python-expression-evaluation-probe)
-- [**Temel Python web istekleri sözdizimi**](web-requests.md)
-- [**Temel Python sözdizimi ve kütüphaneleri**](basic-python.md)
+- [**Pyscript saldırı teknikleri**](pyscript.md)
+- [**Python serileştirmeyi geri alma işlemleri**](../../pentesting-web/deserialization/README.md)
+- [**Keras modeli serileştirmeyi geri alma yoluyla RCE ve gadget avı**](../../AI/keras-model-deserialization-rce-and-gadget-hunting.md)
+- [**Python korumalı alanlarını aşma teknikleri**](bypass-python-sandboxes/README.md)
+- [**Python ifade değerlendirme sondası**](bypass-python-sandboxes/README.md#python-expression-evaluation-probe)
+- [**Temel Python web isteği söz dizimi**](web-requests.md)
+- [**Temel Python söz dizimi ve kitaplıkları**](basic-python.md)
 - [**Python sanal ortamları (`venv`) ve wheel derlemeleri**](basic-python.md#virtual-environments-and-wheel-builds-venv)
-- [**Seçilen girdilerle MD5 soneki ve sayısal sıfır hash aramaları**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
+- [**Seçilen girdiye göre MD5 son eki ve sayısal sıfır hash aramaları**](../../crypto/hashes/README.md#chosen-input-md5-hash-searches)
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 

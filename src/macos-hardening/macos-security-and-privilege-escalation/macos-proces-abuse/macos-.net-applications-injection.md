@@ -1,22 +1,23 @@
-# macOS .Net Applications Injection
+# <span class="translation-source-anchor" id="macos-net-applications-injection"></span>macOS .NET Uygulama Enjeksiyonu
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-**Bu, [https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/) gönderisinin bir özetidir. Daha fazla ayrıntı için inceleyin!**<sup>[[1]](#references)</sup>
+**Bu, [https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/) gönderisinin özetidir. Daha fazla ayrıntı için göz atın!**<sup>[[1]](#references)</sup>
 
 ## `DOTNET_STARTUP_HOOKS`
 
-.NET Core 3.0 ve sonraki sürümler `DOTNET_STARTUP_HOOKS` environment variable'ını destekler. Her path, global bir `StartupHook` type'ı ve `public static void Initialize()` method'u içeren bir managed assembly belirtmelidir. Host, assembly'leri yükler ve uygulamanın `Main` entry point'inden önce initializer'larını senkron şekilde çağırır; bu da environment control ile birlikte okunabilir bir DLL'e doğrudan pre-main code-execution primitive'i sağlar.<sup>[[2]](#references)</sup>
+.NET Core 3.0 ve sonraki sürümler `DOTNET_STARTUP_HOOKS` ortam değişkenini destekler. Her yol, `public static void Initialize()` yöntemine sahip global bir `StartupHook` türü içeren yönetilen bir derlemeyi belirtmelidir. Ana bilgisayar, derlemeleri yükler ve başlatıcılarını uygulamanın `Main` giriş noktasından önce eşzamanlı olarak çağırır; böylece ortamı denetleme ve okunabilir bir DLL bulundurma, ana giriş noktasından önce doğrudan kod yürütme olanağı sağlar.<sup>[[2]](#references)</sup>
+
 ```csharp
 // StartupHook.cs — compile as a class-library assembly.
 using System.IO;
 
 internal class StartupHook
 {
-public static void Initialize()
-{
-File.WriteAllText("/tmp/dotnet-startup-hook-executed", "executed\n");
-}
+    public static void Initialize()
+    {
+        File.WriteAllText("/tmp/dotnet-startup-hook-executed", "executed\n");
+    }
 }
 ```
 
@@ -26,40 +27,44 @@ cp StartupHook.cs StartupHookPayload/Class1.cs
 dotnet build StartupHookPayload -c Release
 
 DOTNET_STARTUP_HOOKS="$PWD/StartupHookPayload/bin/Release/net8.0/StartupHookPayload.dll" \
-dotnet /path/to/TargetApplication.dll
+  dotnet /path/to/TargetApplication.dll
 ```
-Hook assembly, uygulamanın runtime'ı ve dependencies ile uyumlu olmalıdır. Directory separator içeren relative path'ler reddedilir; absolute path veya default load context'ten çözümlenebilen bir assembly name kullanın. Startup hooks, trimmed uygulamalarda varsayılan olarak devre dışıdır ve custom native host'lar environment'ı devralmak yerine runtime properties değerlerini doğrudan sağlayabilir.<sup>[[2]](#references)</sup>
 
-Defensive launcher'lar `DOTNET_STARTUP_HOOKS` değerini temizlemeli, application ve shared assembly path'lerine güvenilmeyen yazma işlemlerini engellemeli ve self-contained ile trimmed deployment'ları ayrı ayrı test etmelidir.
+Kanca derlemesi, uygulamanın çalışma zamanı ve bağımlılıklarıyla uyumlu olmalıdır. Dizin ayırıcıları içeren göreli yollar reddedilir; mutlak bir yol veya varsayılan yükleme bağlamında çözümlenebilen bir derleme adı kullanın. Kırpılmış uygulamalarda başlangıç kancaları varsayılan olarak devre dışıdır ve özel yerel ana bilgisayarlar ortamı devralmak yerine çalışma zamanı özelliklerini doğrudan sağlayabilir.<sup>[[2]](#references)</sup>
 
-## .NET Core Debugging <a href="#net-core-debugging" id="net-core-debugging"></a>
+Savunma amaçlı başlatıcılar `DOTNET_STARTUP_HOOKS` değişkenini temizlemeli, uygulama ve paylaşılan derleme yollarına güvenilmeyen yazma işlemlerini engellemeli ve kendi içinde dağıtılan ve kırpılmış dağıtımları ayrı ayrı test etmelidir.
 
-### **Bir Debugging Session Oluşturma** <a href="#net-core-debugging" id="net-core-debugging"></a>
+## .NET Core Hata Ayıklama <a href="#net-core-debugging" id="net-core-debugging"></a>
 
-.NET'te debugger ile debuggee arasındaki iletişimin yönetimi [**dbgtransportsession.cpp**](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/shared/dbgtransportsession.cpp) tarafından gerçekleştirilir. Bu component, [dbgtransportsession.cpp#L127](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/shared/dbgtransportsession.cpp#L127) dosyasında görüldüğü üzere her .NET process'i için iki named pipe oluşturur; bunlar [twowaypipe.cpp#L27](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/debug-pal/unix/twowaypipe.cpp#L27) üzerinden başlatılır. Bu pipe'ler **`-in`** ve **`-out`** suffix'leriyle sonlandırılır.
+### <span class="translation-source-anchor" id="establishing-a-debugging-session"></span>**Hata Ayıklama Oturumu Oluşturma** <a href="#net-core-debugging" id="net-core-debugging"></a>
 
-Kullanıcının **`$TMPDIR`** dizinine giderek .Net uygulamalarında debugging için kullanılabilen FIFO'lar bulunabilir.
+.NET'te hata ayıklayıcı ile hata ayıklanan uygulama arasındaki iletişimin yönetiminden [**dbgtransportsession.cpp**](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/shared/dbgtransportsession.cpp) sorumludur. .NET işlemi başına iki adlandırılmış kanal oluşturan bu bileşen, [dbgtransportsession.cpp#L127](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/shared/dbgtransportsession.cpp#L127) dosyasında görülebilir; bunlar [twowaypipe.cpp#L27](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/debug-pal/unix/twowaypipe.cpp#L27) üzerinden başlatılır. Bu kanalların sonuna **`-in`** ve **`-out`** eklenir.
 
-[**DbgTransportSession::TransportWorker**](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/shared/dbgtransportsession.cpp#L1259), bir debugger'dan gelen iletişimi yönetmekten sorumludur. Yeni bir debugging session başlatmak için debugger, .NET source code'da ayrıntıları verilen `MessageHeader` struct'ı ile başlayan bir mesajı `out` pipe'ı üzerinden göndermelidir:
+Kullanıcının **`$TMPDIR`** dizinine bakarak .NET uygulamalarında hata ayıklamak için kullanılabilen hata ayıklama FIFO'ları bulunabilir.
+
+[**DbgTransportSession::TransportWorker**](https://github.com/dotnet/runtime/blob/0633ecfb79a3b2f1e4c098d1dd0166bc1ae41739/src/coreclr/debug/shared/dbgtransportsession.cpp#L1259), hata ayıklayıcıdan gelen iletişimi yönetmekten sorumludur. Yeni bir hata ayıklama oturumu başlatmak için hata ayıklayıcı, .NET kaynak kodunda ayrıntıları verilen `MessageHeader` yapısıyla başlayan bir iletiyi `out` kanalı üzerinden göndermelidir:
+
 ```c
 struct MessageHeader {
-MessageType   m_eType;        // Message type
-DWORD         m_cbDataBlock;  // Size of following data block (can be zero)
-DWORD         m_dwId;         // Message ID from sender
-DWORD         m_dwReplyId;    // Reply-to Message ID
-DWORD         m_dwLastSeenId; // Last seen Message ID by sender
-DWORD         m_dwReserved;   // Reserved for future (initialize to zero)
-union {
-struct {
-DWORD         m_dwMajorVersion;   // Requested/accepted protocol version
-DWORD         m_dwMinorVersion;
-} VersionInfo;
-...
-} TypeSpecificData;
-BYTE          m_sMustBeZero[8];
+    MessageType   m_eType;        // Message type
+    DWORD         m_cbDataBlock;  // Size of following data block (can be zero)
+    DWORD         m_dwId;         // Message ID from sender
+    DWORD         m_dwReplyId;    // Reply-to Message ID
+    DWORD         m_dwLastSeenId; // Last seen Message ID by sender
+    DWORD         m_dwReserved;   // Reserved for future (initialize to zero)
+        union {
+            struct {
+                DWORD         m_dwMajorVersion;   // Requested/accepted protocol version
+                DWORD         m_dwMinorVersion;
+            } VersionInfo;
+          ...
+        } TypeSpecificData;
+    BYTE          m_sMustBeZero[8];
 }
 ```
-Yeni bir session talep etmek için bu struct aşağıdaki şekilde doldurulur; message type `MT_SessionRequest` ve protocol version geçerli sürüm olarak ayarlanır:
+
+Yeni bir oturum isteğinde bulunmak için bu yapı, ileti türü `MT_SessionRequest` ve protokol sürümü geçerli sürüm olacak şekilde doldurulur:
+
 ```c
 static const DWORD kCurrentMajorVersion = 2;
 static const DWORD kCurrentMinorVersion = 0;
@@ -70,19 +75,25 @@ sSendHeader.TypeSpecificData.VersionInfo.m_dwMajorVersion = kCurrentMajorVersion
 sSendHeader.TypeSpecificData.VersionInfo.m_dwMinorVersion = kCurrentMinorVersion;
 sSendHeader.m_cbDataBlock = sizeof(SessionRequestData);
 ```
-Bu header daha sonra `write` syscall kullanılarak hedefe gönderilir; ardından oturum için bir GUID içeren `sessionRequestData` struct'ı gönderilir:
+
+Bu başlık daha sonra `write` sistem çağrısı kullanılarak hedefe gönderilir; ardından oturum için bir GUID içeren `sessionRequestData` yapısı gönderilir:
+
 ```c
 write(wr, &sSendHeader, sizeof(MessageHeader));
 memset(&sDataBlock.m_sSessionID, 9, sizeof(SessionRequestData));
 write(wr, &sDataBlock, sizeof(SessionRequestData));
 ```
-`out` pipe üzerinden gerçekleştirilen bir okuma işlemi, debugging session kurulumunun başarılı veya başarısız olduğunu doğrular:
+
+`out` kanalı üzerinden yapılan bir okuma işlemi, hata ayıklama oturumu oluşturma işleminin başarılı ya da başarısız olduğunu doğrular:
+
 ```c
 read(rd, &sReceiveHeader, sizeof(MessageHeader));
 ```
-## Belleği Okuma
 
-Bir debugging session oluşturulduktan sonra, bellek [`MT_ReadMemory`](https://github.com/dotnet/runtime/blob/f3a45a91441cf938765bafc795cbf4885cad8800/src/coreclr/src/debug/shared/dbgtransportsession.cpp#L1896) message type kullanılarak okunabilir. `readMemory` function'ı ayrıntılı olarak ele alınmış olup bir read request göndermek ve response'u almak için gerekli adımları gerçekleştirir:
+## <span class="translation-source-anchor" id="reading-memory"></span>Belleği Okuma
+
+Hata ayıklama oturumu oluşturulduktan sonra bellek, [`MT_ReadMemory`](https://github.com/dotnet/runtime/blob/f3a45a91441cf938765bafc795cbf4885cad8800/src/coreclr/src/debug/shared/dbgtransportsession.cpp#L1896) ileti türü kullanılarak okunabilir. readMemory işlevinde, okuma isteği göndermek ve yanıtı almak için gerekli adımlar ayrıntılı olarak açıklanmıştır:
+
 ```c
 bool readMemory(void *addr, int len, unsigned char **output) {
 // Allocation and initialization
@@ -94,11 +105,13 @@ bool readMemory(void *addr, int len, unsigned char **output) {
 return true;
 }
 ```
-Eksiksiz proof of concept (POC) [burada](https://gist.github.com/xpn/95eefc14918998853f6e0ab48d9f7b0b) bulunabilir.
 
-## Bellek Yazma
+Eksiksiz kavram kanıtı (POC) [burada](https://gist.github.com/xpn/95eefc14918998853f6e0ab48d9f7b0b) bulunabilir.
 
-Benzer şekilde, `writeMemory` function kullanılarak belleğe yazılabilir. İşlem, message type değerinin `MT_WriteMemory` olarak ayarlanmasını, verilerin adresinin ve uzunluğunun belirtilmesini ve ardından verilerin gönderilmesini içerir:
+## <span class="translation-source-anchor" id="writing-memory"></span>Belleğe Yazma
+
+Benzer şekilde, `writeMemory` işlevi kullanılarak belleğe yazılabilir. Bu işlemde ileti türü `MT_WriteMemory` olarak ayarlanır, verinin adresi ve uzunluğu belirtilir, ardından veri gönderilir:
+
 ```c
 bool writeMemory(void *addr, int len, unsigned char *input) {
 // Increment IDs, set message type, and specify memory location
@@ -110,26 +123,29 @@ bool writeMemory(void *addr, int len, unsigned char *input) {
 return true;
 }
 ```
-The associated POC [burada](https://gist.github.com/xpn/7c3040a7398808747e158a25745380a5) mevcuttur.
 
-## .NET Core Code Execution <a href="#net-core-code-execution" id="net-core-code-execution"></a>
+İlgili POC [burada](https://gist.github.com/xpn/7c3040a7398808747e158a25745380a5) bulunabilir.
 
-Code execute etmek için rwx izinlerine sahip bir memory region belirlemek gerekir; bu işlem `vmmap -pages` kullanılarak yapılabilir:
+## .NET Core Kod Yürütme <a href="#net-core-code-execution" id="net-core-code-execution"></a>
+
+Kod yürütmek için rwx izinlerine sahip bir bellek bölgesinin belirlenmesi gerekir. Bu, vmmap -pages kullanılarak yapılabilir:
+
 ```bash
 vmmap -pages [pid]
 vmmap -pages 35829 | grep "rwx/rwx"
 ```
-Bir function pointer'ı overwrite edebileceğiniz bir yer bulmak gereklidir ve .NET Core'da bu işlem **Dynamic Function Table (DFT)** hedeflenerek gerçekleştirilebilir. [`jithelpers.h`](https://github.com/dotnet/runtime/blob/6072e4d3a7a2a1493f514cdf4be75a3d56580e84/src/coreclr/src/inc/jithelpers.h) dosyasında ayrıntılı olarak açıklanan bu tablo, runtime tarafından JIT compilation helper functions için kullanılır.
 
-x64 sistemlerde, `libcorclr.dll` içindeki `_hlpDynamicFuncTable` sembolüne bir referans bulmak için signature hunting kullanılabilir.
+Bir işlev işaretçisinin üzerine yazılacak bir yer bulmak gerekir. .NET Core'da bunun için **Dinamik İşlev Tablosu (DFT)** hedeflenebilir. [`jithelpers.h`](https://github.com/dotnet/runtime/blob/6072e4d3a7a2a1493f514cdf4be75a3d56580e84/src/coreclr/src/inc/jithelpers.h) içinde ayrıntıları açıklanan bu tablo, çalışma zamanı tarafından JIT derleme yardımcı işlevleri için kullanılır.
 
-`MT_GetDCB` debugger function'ı, `m_helperRemoteStartAddr` adlı bir helper function'ın adresi de dahil olmak üzere faydalı bilgiler sağlar; bu adres, `libcorclr.dll`'in process memory içindeki konumunu belirtir. Bu adres daha sonra DFT için arama başlatmak ve bir function pointer'ı shellcode'un adresiyle overwrite etmek için kullanılır.
+x64 sistemlerde, `libcorclr.dll` içinde `_hlpDynamicFuncTable` simgesine yapılan bir başvuruyu bulmak için imza araması kullanılabilir.
 
-PowerShell'e injection için tam POC koduna [buradan](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6) erişilebilir.
+`MT_GetDCB` hata ayıklayıcı işlevi, yardımcı bir işlevin adresi olan `m_helperRemoteStartAddr` gibi yararlı bilgiler sağlar; bu adres, işlem belleğinde `libcorclr.dll` konumunu gösterir. Ardından bu adres, DFT'yi aramaya başlamak ve bir işlev işaretçisinin üzerine kabuk kodunun adresini yazmak için kullanılır.
+
+PowerShell'e enjeksiyon için POC kodunun tamamına [buradan](https://gist.github.com/xpn/b427998c8b3924ab1d63c89d273734b6) erişilebilir.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Adam Chester (xpnsec) - Third Party Frameworks üzerinden macOS Injection](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
-- [2] [.NET runtime host startup hook tasarımı](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)
+- [1] [Adam Chester (xpnsec) - Üçüncü Taraf Framework'leri Üzerinden macOS Enjeksiyonu](https://blog.xpnsec.com/macos-injection-via-third-party-frameworks/)
+- [2] [.NET çalışma zamanı barındırma başlangıç kancası tasarımı](https://github.com/dotnet/runtime/blob/main/docs/design/features/host-startup-hook.md)
 
 {{#include ../../../banners/hacktricks-training.md}}

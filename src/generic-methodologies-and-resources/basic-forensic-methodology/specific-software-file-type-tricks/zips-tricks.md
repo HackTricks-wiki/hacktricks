@@ -1,38 +1,38 @@
-# ZIP hileleri
+# <span class="translation-source-anchor" id="zips-tricks"></span>ZIP hileleri
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-**ZIP dosyalarını** yönetmeye yönelik **komut satırı araçları**, ZIP dosyalarını teşhis etmek, onarmak ve kırmak için gereklidir. Önemli araçlardan bazıları:<sup>[[1]](#references)</sup>
+**Komut satırı araçları** , **zip dosyalarını** yönetmek için zip dosyalarının teşhis edilmesi, onarılması ve şifrelerinin kırılması açısından vazgeçilmezdir. Önemli araçlardan bazıları şunlardır:<sup>[[1]](#references)</sup>
 
-- **`unzip`**: Bir ZIP dosyasının neden açılamadığını gösterir.
-- **`zipdetails -v`**: ZIP dosya biçimi alanlarının ayrıntılı analizini sunar.<sup>[[3]](#references)</sup>
-- **`zipinfo`**: ZIP dosyasının içeriğini çıkarmadan listeler.
-- **`zip -F input.zip --out output.zip`** ve **`zip -FF input.zip --out output.zip`**: Bozulmuş ZIP dosyalarını onarmayı dener.
-- **[fcrackzip](https://github.com/hyc/fcrackzip)**: ZIP parolalarına yönelik sözlük ve brute-force saldırıları için bir araçtır; saldırının uygulanabilirliği parola arama alanına bağlıdır.<sup>[[15]](#references)</sup>
+- **`unzip`**: Bir zip dosyasının neden açılamadığını gösterir.
+- **`zipdetails -v`**: Zip dosyası biçim alanlarının ayrıntılı analizini sunar.<sup>[[3]](#references)</sup>
+- **`zipinfo`**: Bir zip dosyasının içeriğini dosyaları çıkarmadan listeler.
+- **`zip -F input.zip --out output.zip`** ve **`zip -FF input.zip --out output.zip`**: Bozulmuş zip dosyalarını onarmayı dener.
+- **[fcrackzip](https://github.com/hyc/fcrackzip)**: ZIP parolalarına yönelik sözlük ve kaba kuvvet saldırıları için bir araçtır; uygulanabilirliği parola arama uzayına bağlıdır.<sup>[[15]](#references)</sup>
 
-[ZIP dosya biçimi belirtimi](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT), ZIP dosyalarının yapısı ve standartları hakkında kapsamlı ayrıntılar sunar.<sup>[[4]](#references)</sup>
+[Zip dosyası biçimi belirtimi](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT), zip dosyalarının yapısı ve standartları hakkında kapsamlı ayrıntılar sunar.<sup>[[4]](#references)</sup>
 
-Geleneksel parola korumalı ZIP dosyalarında, RAR ve 7z tarafından desteklenen başlık şifreleme modlarının aksine, dosya adları ve boyutları genellikle görünür kalır. ZipCrypto known-plaintext attack, özgün parolayı değil, **dahili şifreleme anahtarlarını** kurtarır; aynı parolayla şifrelenmiş girdilerin şifresini çözmek için bu anahtarlar yeterlidir.<sup>[[13]](#references)</sup> Saldırı için akışın **şifrelenmeden önceki** baytlarının bilinmesi gerekir: sıkıştırılmadan saklanan bir üye için bunlar özgün dosya baytlarıdır; DEFLATE üyesi içinse sıkıştırılmış baytlardır ve bunları elde etmek için sıkıştırma çıktısının aynısını yeniden oluşturmak gerekebilir.<sup>[[13]](#references)[[14]](#references)</sup> Uygulamalı bir iş akışı için [Known plaintext ZIP attack](../../../generic-hacking/brute-force.md#known-plaintext-zip-attack) sayfasına bakın. Kriptanaliz hakkında arka plan bilgisi için [makaleye](https://math.ucr.edu/~mike/zipattacks.pdf) ve [adım adım açıklamaya](https://www.hackthissite.org/articles/read/793) bakın.<sup>[[11]](#references)[[12]](#references)</sup> Bu ZipCrypto saldırısı, AES ile şifrelenmiş ZIP girdileri için geçerli değildir.<sup>[[13]](#references)</sup>
+Geleneksel parola korumalı ZIP dosyalarında, RAR ve 7z'nin desteklediği başlık şifreleme kiplerinin aksine, dosya adları ve boyutları genellikle görünür kalır. ZipCrypto bilinen açık metin saldırısı **dahili şifreleme anahtarlarını** kurtarır; özgün parolayı kurtarması şart değildir. Bu anahtarlar, aynı parolayla şifrelenmiş girdilerin şifresini çözmek için yeterlidir.<sup>[[13]](#references)</sup> Saldırı, akışın **şifreleme öncesindeki** bilinen baytlarını gerektirir: sıkıştırılmadan depolanan bir üye için bunlar özgün dosyanın baytlarıdır; DEFLATE üyesi içinse sıkıştırılmış baytlardır; bu da sıkıştırma çıktısının aynısının yeniden oluşturulmasını gerektirebilir.<sup>[[13]](#references)[[14]](#references)</sup> Uygulamalı bir iş akışı için [Bilinen açık metin ZIP saldırısı](../../../generic-hacking/brute-force.md#known-plaintext-zip-attack) konusuna bakın. Kriptanaliz hakkında arka plan bilgisi için [makaleye](https://math.ucr.edu/~mike/zipattacks.pdf) ve [adım adım açıklamaya](https://www.hackthissite.org/articles/read/793) bakın.<sup>[[11]](#references)[[12]](#references)</sup> Bu ZipCrypto saldırısı, AES ile şifrelenmiş ZIP girdileri için geçerli değildir.<sup>[[13]](#references)</sup>
 
 ---
 
-## Değiştirilmiş ZIP başlıklarıyla APK'larda anti-reversing hileleri
+## <span class="translation-source-anchor" id="anti-reversing-tricks-in-apks-using-manipulated-zip-headers"></span>Değiştirilmiş ZIP başlıkları kullanan APK'lerde tersine mühendislik karşıtı hileler
 
-Modern Android malware dropper'ları, APK'nın cihazda yüklenebilir kalmasını sağlarken statik analiz araçlarını (jadx/apktool/unzip) bozmak için hatalı ZIP metadata'sı kullanır. En yaygın hileler şunlardır:<sup>[[2]](#references)</sup>
+Modern Android kötü amaçlı yazılım yükleyicileri, APK'nin cihazda yüklenebilir kalmasını sağlarken statik araçları (jadx/apktool/unzip) devre dışı bırakmak için bozuk ZIP meta verileri kullanır. En yaygın hileler şunlardır:<sup>[[2]](#references)</sup>
 
-- ZIP General Purpose Bit Flag (GPBF) bit 0'ı ayarlayarak sahte şifreleme oluşturmak
-- Ayrıştırıcıların kafasını karıştırmak için büyük/özel Extra alanlarını kötüye kullanmak
-- Gerçek izleri gizlemek için dosya/dizin adı çakışmaları oluşturmak (ör. gerçek `classes.dex` dosyasının yanında `classes.dex/` adlı bir dizin bulunması)
+- ZIP Genel Amaçlı Bit Bayrağı'nın (GPBF) 0. bitini ayarlayarak sahte şifreleme oluşturma
+- Ayrıştırıcıların kafasını karıştırmak için büyük/özel Ek alanlarını kötüye kullanma
+- Gerçek bileşenleri gizlemek için dosya/dizin adı çakışmalarından yararlanma (ör. gerçek `classes.dex` dosyasının yanında `classes.dex/` adlı bir dizin bulunması)
 
-### 1) Gerçek şifreleme olmadan sahte şifreleme (GPBF bit 0 ayarlı)
+### <span class="translation-source-anchor" id="1-fake-encryption-gpbf-bit-0-set-without-real-crypto"></span>1) Gerçek şifreleme olmadan sahte şifreleme (GPBF 0. biti ayarlı)
 
-Belirtiler:
-- `jadx-gui` şu tür hatalarla başarısız olur:
+Symptoms:
+- `jadx-gui` şu tür hatalar verir:
   
   ```
   java.util.zip.ZipException: invalid CEN header (encrypted entry)
   ```
-- `unzip`, geçerli bir APK'de şifrelenmiş `classes*.dex`, `resources.arsc` veya `AndroidManifest.xml` bulunamayacak olsa da temel APK dosyaları için parola ister:
+- `unzip`, geçerli bir APK'de `classes*.dex`, `resources.arsc` veya `AndroidManifest.xml` dosyaları şifrelenemeyeceği hâlde temel APK dosyaları için parola ister:
   
   ```bash
   unzip sample.apk
@@ -49,7 +49,7 @@ zipdetails ile tespit:
 zipdetails -v sample.apk | less
 ```
 
-Yerel ve merkezi başlıklardaki General Purpose Bit Flag'e bakın. Core girdiler için bile bit 0'ın ayarlanmış olması (Encryption) tipik bir göstergedir:
+Yerel ve merkezi başlıklardaki Genel Amaçlı Bit Bayrağına bakın. Şüphe uyandıran bir değer, temel girdilerde bile 0. bitin (Şifreleme) ayarlı olmasıdır:
 
 ```
 Extract Zip Spec      2D '4.5'
@@ -60,9 +60,9 @@ General Purpose Flag  0A09
   [Bit 11]  1 'Language Encoding'
 ```
 
-Sezgisel: Bir APK cihaza yüklenip çalışıyor ancak temel girdiler araçlara "şifrelenmiş" gibi görünüyorsa, GPBF kurcalanmıştır.
+Sezgisel kural: Bir APK cihaza yüklenip çalışıyor ancak temel girdiler araçlarda "şifrelenmiş" görünüyorsa GPBF üzerinde oynanmıştır.
 
-Düzeltmek için hem Local File Headers (LFH) hem de Central Directory (CD) girdilerindeki GPBF bit 0'ı temizleyin. Minimal bayt düzelticisi:
+Düzeltmek için hem Yerel Dosya Başlıkları'ndaki (LFH) hem de Merkezi Dizin (CD) girdilerindeki GPBF bit 0'ı temizleyin. Minimal bayt düzelticisi:
 
 <details>
 <summary>Minimal GPBF bit temizleme düzelticisi</summary>
@@ -100,32 +100,32 @@ if __name__ == '__main__':
 
 </details>
 
-Kullanım:
+Usage:
 
 ```bash
 python3 gpbf_clear.py obfuscated.apk normalized.apk
 zipdetails -v normalized.apk | grep -A2 "General Purpose Flag"
 ```
 
-Yalnızca 0. bit değişmelidir: örneğin, `0A09` değeri `0000` değil, `0A08` olur. Bu minimal patcher, ham baytlarda header imzalarını tarar; bu nedenle dosya verilerindeki imzaya benzeyen baytlar yanlış eşleşmelere yol açabilir. Çıktıyı kullanmadan önce bir kopya üzerinde çalışın ve sonuçtaki giriş listesini ve header’ları doğrulayın.<sup>[[4]](#references)</sup>
+Yalnızca bit 0 değişmelidir: örneğin `0A09`, `0A08` olur; `0000` olmaz. Bu minimal düzeltici, ham baytlarda başlık imzalarını tarar; bu nedenle dosya verilerinin içindeki imzaya benzeyen baytlar yanlış eşleşmelere yol açabilir. Bir kopya üzerinde çalışın ve çıktıyı kullanmadan önce oluşan girdi listesini ve başlıkları doğrulayın.<sup>[[4]](#references)</sup>
 
-### 2) Parser’ları bozmak için büyük/özel Extra alanları
+### <span class="translation-source-anchor" id="2-largecustom-extra-fields-to-break-parsers"></span>2) Ayrıştırıcıları bozmak için büyük/özel Extra alanları
 
-Saldırganlar, decompiler’ları yanıltmak için header’lara aşırı büyük Extra alanları ve alışılmadık ID’ler yerleştirir. Gerçek dünyada, buraya gömülmüş özel işaretleyiciler (ör. `JADXBLOCK` gibi dizeler) görebilirsiniz.
+Saldırganlar, ayrıştırıcıları şaşırtmak için başlıklara aşırı büyük Extra alanları ve alışılmadık kimlikler ekler. Gerçek saldırılarda, bu alanlara gömülmüş özel işaretleyicilerle (ör. `JADXBLOCK` gibi dizelerle) karşılaşabilirsiniz.
 
-İnceleme:
+Inspection:
 
 ```bash
 zipdetails -v sample.apk | sed -n '/Extra ID/,+4p' | head -n 50
 ```
 
-Gözlemlenen örnekler: büyük payload'lar taşıyan `0xCAFE` ("Java Executable") veya `0x414A` ("JA:") gibi bilinmeyen kimlikler.<sup>[[2]](#references)</sup>
+Gözlemlenen örnekler: büyük yükler taşıyan, `0xCAFE` ("Java Executable") veya `0x414A` ("JA:") gibi bilinmeyen kimlikler.<sup>[[2]](#references)</sup>
 
-DFIR buluşsal yöntemleri:
-- Temel girdilerde (`classes*.dex`, `AndroidManifest.xml`, `resources.arsc`) Extra alanları alışılmadık derecede büyükse uyarı verin.
+DFIR sezgisel kuralları:
+- Temel girdilerde (`classes*.dex`, `AndroidManifest.xml`, `resources.arsc`) Extra alanları olağandışı derecede büyükse uyarı verin.
 - Bu girdilerdeki bilinmeyen Extra kimliklerini şüpheli kabul edin.
 
-Uygulamada azaltma: arşivi yeniden oluşturmak (ör. çıkarılan dosyaları yeniden zip'lemek) kötü amaçlı Extra alanlarını kaldırır. Sahte şifreleme nedeniyle araçlar dosyaları çıkarmayı reddederse, önce yukarıda açıklandığı gibi GPBF bit 0'ı temizleyin, ardından yeniden paketleyin:
+Pratik önlem: Arşivi yeniden oluşturmak (ör. çıkarılan dosyaları yeniden ZIP'lemek) kötü amaçlı Extra alanlarını temizler. Araçlar sahte şifreleme nedeniyle dosyaları çıkaramıyorsa önce yukarıda anlatıldığı gibi GPBF bit 0'ı temizleyin, ardından yeniden paketleyin:
 
 ```bash
 mkdir /tmp/apk
@@ -133,11 +133,11 @@ unzip -qq normalized.apk -d /tmp/apk
 (cd /tmp/apk && zip -qr ../clean.apk .)
 ```
 
-### 3) Dosya/Dizin adı çakışmaları (gerçek artefaktları gizleme)
+### <span class="translation-source-anchor" id="3-filedirectory-name-collisions-hiding-real-artifacts"></span>3) Dosya/dizin adı çakışmaları (gerçek öğeleri gizleme)
 
-Bir ZIP hem `X` adlı bir dosya hem de `X/` adlı bir dizin içerebilir. Bazı çıkarıcılar ve decompiler'lar kafası karışabilir ve dizin girdisiyle gerçek dosyanın üzerine yazabilir veya onu gizleyebilir. Bunun `classes.dex` gibi temel APK adlarıyla çakışan girdilerde görüldüğü gözlemlenmiştir.
+Bir ZIP hem `X` adlı bir dosya hem de `X/` adlı bir dizin içerebilir. Bazı çıkarıcılar ve decompiler'lar karışıklık yaşayabilir; dizin girdisi gerçek dosyanın üzerine yazabilir veya onu gizleyebilir. Bunun `classes.dex` gibi temel APK adlarıyla çakışan girdilerde görüldüğü gözlemlenmiştir.
 
-Triage ve güvenli çıkarma:
+Ön inceleme ve güvenli çıkarma:
 
 ```bash
 # List potential collisions (names that differ only by trailing slash)
@@ -169,20 +169,20 @@ for base, variants in collisions.items():
         print('COLLISION', base, '->', variants)
 ```
 
-Blue-team tespit fikirleri:
-- Yerel header'larında şifreleme işaretli (GPBF bit 0 = 1) olmasına rağmen yüklenen/çalışan APK'ları işaretleyin.
-- Temel girdilerdeki büyük/bilinmeyen Extra alanlarını işaretleyin (`JADXBLOCK` gibi işaretlere bakın).
-- Özellikle `AndroidManifest.xml`, `resources.arsc`, `classes*.dex` için yol çakışmalarını (`X` ve `X/`) işaretleyin.
+Mavi ekipler için tespit fikirleri:
+- Yerel başlıklarında şifreleme işaretli olduğu (GPBF bit 0 = 1) hâlde yüklenen/çalışan APK'ları işaretleyin.
+- Temel girdilerdeki büyük/bilinmeyen Extra alanlarını işaretleyin (`JADXBLOCK` gibi işaretleyicileri arayın).
+- Özellikle `AndroidManifest.xml`, `resources.arsc` ve `classes*.dex` için yol çakışmalarını (`X` ve `X/`) işaretleyin.
 
 ---
 
-## Diğer kötü amaçlı ZIP hileleri (2024–2026)
+## <span class="translation-source-anchor" id="other-malicious-zip-tricks-20242026"></span>Diğer kötü amaçlı ZIP hileleri (2024–2026)
 
-### Birleştirilmiş central directory'ler (multi-EOCD atlatma)
+### <span class="translation-source-anchor" id="concatenated-central-directories-multi-eocd-evasion"></span>Birleştirilmiş merkezi dizinler (çoklu EOCD ile kaçınma)
 
-2024'teki bir phishing kampanyasında saldırganlar, aslında **birleştirilmiş iki ZIP dosyasından** oluşan tek bir blob dağıttı. Her birinin kendi End of Central Directory (EOCD) kaydı ve central directory'si vardı. Farklı çıkarıcılar farklı dizinleri ayrıştırdı (7-Zip ilkini, WinRAR ise sonuncusunu okudu); böylece saldırganlar yalnızca bazı araçların gösterdiği payload'ları gizleyebildi. Yalnızca tek bir dizini inceleyen tarayıcılar diğer arşivi gözden kaçırabilir.<sup>[[5]](#references)[[6]](#references)</sup>
+2024'teki bir kimlik avı kampanyasında saldırganlar, aslında **birleştirilmiş iki ZIP dosyasından** oluşan tek bir veri bloğu gönderdi. Her birinin kendi Merkezi Dizin Sonu (EOCD) kaydı ve merkezi dizini vardı. Farklı çıkarıcılar farklı dizinleri ayrıştırdı (7-Zip ilkini, WinRAR ise sonuncusunu okudu); bu da saldırganların yalnızca bazı araçların gösterdiği yükleri gizlemesine olanak tanıdı. Yalnızca tek bir dizini inceleyen tarayıcılar, arşivin diğer kısmını gözden kaçırabilir.<sup>[[5]](#references)[[6]](#references)</sup>
 
-**Triage komutları**
+**İlk inceleme komutları**
 
 ```bash
 # Count EOCD signatures
@@ -191,7 +191,7 @@ binwalk -R "PK\x05\x06" suspect.zip
 zipdetails --scan -v suspect.zip | grep -ni -A2 "end central"
 ```
 
-Birden fazla EOCD görünüyorsa veya "payload'dan sonra veri" uyarıları varsa, blob'u bölün ve her parçayı inceleyin:
+Birden fazla EOCD görünüyorsa veya "yükten sonra veri" uyarıları varsa, ikili veriyi bölüp her parçayı inceleyin:
 
 ```bash
 # Recover the second archive from its first local-file-header offset.
@@ -202,11 +202,11 @@ dd if=suspect.zip bs=1 skip="$OFF" of=tail.zip
 7z l tail.zip   # list hidden content
 ```
 
-### Quoted-overlap / overlapping-entry bomb'ları (özyinelemesiz)
+### <span class="translation-source-anchor" id="quoted-overlap--overlapping-entry-bombs-non-recursive"></span>Tırnaklı örtüşme / örtüşen girdi bombaları (özyinelemeli olmayan)
 
-Quoted-overlap ZIP bomb'ları, küçük bir **kernel** (yüksek oranda sıkıştırılmış bir DEFLATE bloğu) oluşturur ve bunu örtüşen girdiler arasında yeniden kullanır. Full-overlap varyantları birden fazla central-directory girdisini tek bir yerel başlığa yönlendirirken, quoted-overlap varyantları DEFLATE akışlarının içine yerel başlıkları alıntılar; yayımlanan yapı, iç içe arşivler kullanmadan 28M:1'in üzerinde bir oran elde eder.<sup>[[7]](#references)</sup>
+Tırnaklı örtüşme ZIP bombaları, küçük bir **çekirdek** (yüksek oranda sıkıştırılmış bir DEFLATE bloğu) oluşturur ve bunu örtüşen girdiler arasında yeniden kullanır. Tam örtüşme varyantlarında birden çok merkezi dizin girdisi tek bir yerel başlığa işaret ederken, tırnaklı örtüşme varyantlarında yerel başlıklar DEFLATE akışlarının içine alınır; yayımlanan yöntem, iç içe arşivler kullanmadan 28M:1'in üzerinde sıkıştırma oranına ulaşır.<sup>[[7]](#references)</sup>
 
-**Hızlı tespit (yinelenen LFH offset'leri)**
+**Hızlı tespit (yinelenen LFH ofsetleri)**
 
 ```python
 # detect full-overlap variants by identical relative offsets
@@ -224,22 +224,22 @@ while True:
 ```
 
 **İşleme**
-- Bir dry-run incelemesi yapın: `zipdetails -v file.zip | grep -n "Local Header Offset"` çıktısındaki başvurulan local-header offset’lerini ve sıkıştırılmış veri aralıklarını karşılaştırın; yinelenen offset’ler tam örtüşme varyantlarına işaret eder.<sup>[[7]](#references)[[8]](#references)</sup>
-- Çıkarmadan önce bir parser ile kabul edilen toplam açılmış boyutu ve girdi sayısını sınırlandırın; `zipinfo -t file.zip` toplamları bildirir ancak bir güvenlik sınırı uygulamaz.<sup>[[8]](#references)</sup>
-- Çıkarma işlemi yapmanız gerekiyorsa, CPU ve disk sınırları olan bir cgroup/VM içinde gerçekleştirin (sınırsız açılmanın yol açacağı çökmeleri önleyin).<sup>[[8]](#references)</sup>
+- Deneme amaçlı bir tarama yapın: `zipdetails -v file.zip | grep -n "Local Header Offset"` ve başvurulan yerel başlık ofsetleriyle sıkıştırılmış veri aralıklarını karşılaştırın; yinelenen ofsetler tam örtüşme varyantlarına işaret eder.<sup>[[7]](#references)[[8]](#references)</sup>
+- Ayrıştırıcı kullanarak, çıkarmadan önce kabul edilen toplam açılmış boyuta ve girdi sayısına sınır koyun; `zipinfo -t file.zip` toplamları bildirir, ancak bir güvenlik sınırı uygulamaz.<sup>[[8]](#references)</sup>
+- Çıkarma yapmanız gerekiyorsa, bunu CPU ve disk sınırları olan bir cgroup/VM içinde gerçekleştirin (sınırsız açmanın yol açabileceği çökmeleri önleyin).<sup>[[8]](#references)</sup>
 
 ---
 
-### Local-header ile central-directory parser’ları arasındaki karışıklık
+### <span class="translation-source-anchor" id="local-header-vs-central-directory-parser-confusion"></span>Yerel başlık ile merkezi dizin ayrıştırıcıları arasındaki uyuşmazlık
 
-Parser’lar arasındaki farklar üzerine yapılan yakın tarihli araştırmalar, ZIP belirsizliklerinin modern toolchain’lerde hâlâ istismar edilebildiğini gösterdi. Temel fikir basit: Bazı yazılımlar **Local File Header (LFH)** verisine güvenirken diğerleri **Central Directory (CD)** verisine güvenir; böylece tek bir arşiv farklı araçlara farklı dosya adları, yollar, yorumlar, offset’ler veya girdi kümeleri sunabilir.<sup>[[9]](#references)</sup>
+Yakın tarihli farklılaştırmalı ayrıştırıcı araştırmaları, ZIP belirsizliklerinin modern araç zincirlerinde hâlâ istismar edilebildiğini gösterdi. Temel fikir basittir: Bazı yazılımlar **Yerel Dosya Başlığına (LFH)** , diğerleri ise **Merkezi Dizine (CD)** güvenir; bu nedenle tek bir arşiv farklı araçlara farklı dosya adları, yollar, yorumlar, ofsetler veya girdi kümeleri sunabilir.<sup>[[9]](#references)</sup>
 
 Pratik saldırı amaçlı kullanımlar:
-- Bir upload filtresinin, AV ön taramasının veya paket doğrulayıcısının CD’de zararsız bir dosya görmesini, extractor’ın ise farklı bir LFH adı/yolunu esas almasını sağlayın.
-- Farklı parser’ların farklı ağaçlar oluşturmasına yol açmak için yinelenen adlardan, yalnızca bir yapıda bulunan girdilerden veya belirsiz Unicode yol metadata’sından (örneğin, Info-ZIP Unicode Path Extra Field `0x7075`) yararlanın.
-- "Zararsız" görünen bir arşivi çıkarma sırasında bir yazma ilkel işlemine dönüştürmek için bunu path traversal ile birleştirin. Çıkarma tarafı için bkz. [Archive Extraction Path Traversal](../../../generic-hacking/archive-extraction-path-traversal.md).
+- Yükleme filtresine, antivirüs ön taramasına veya paket doğrulayıcıya CD'de zararsız bir dosya gösterirken, çıkarıcının farklı bir LFH adı/yolu kullanmasını sağlayın.
+- Farklı ayrıştırıcıların farklı dosya ağaçları oluşturmasını sağlamak için yinelenen adlardan, yalnızca tek bir yapıda bulunan girdilerden veya belirsiz Unicode yol meta verilerinden (örneğin Info-ZIP Unicode Path Extra Field `0x7075`) yararlanın.
+- Bunu yol geçişiyle birleştirerek, "zararsız" görünen bir arşiv görünümünü çıkarma sırasında dosya yazma olanağına dönüştürün. Çıkarma tarafı için bkz. [Arşiv Çıkarma Yol Geçişi](../../../generic-hacking/archive-extraction-path-traversal.md).
 
-DFIR triyajı:
+DFIR ilk incelemesi:
 
 ```python
 # compare Central Directory names against the referenced Local File Header names
@@ -261,19 +261,19 @@ while (i := b.find(b'PK\x01\x02', i)) != -1:
     i += 4
 ```
 
-Şunlarla tamamlayın:
+Bunu şunlarla tamamlayın:
 
 ```bash
 zipdetails -v suspect.zip | less
 zipinfo -v suspect.zip | grep -E "file name|offset|comment"
 ```
 
-Sezgisel Kurallar:
-- Güvenlik açısından hassas veri alımında, LFH/CD adları uyuşmayan, yinelenen dosya adları içeren, birden fazla EOCD kaydı bulunan veya son EOCD'den sonra ek baytlar içeren arşivleri reddedin ya da yalıtın.<sup>[[9]](#references)[[10]](#references)</sup>
-- Farklı araçlar çıkarılan dosya ağacı konusunda anlaşmazlığa düşüyorsa alışılmadık Unicode-yol ek alanları veya tutarsız açıklamalar kullanan ZIP'leri şüpheli kabul edin.<sup>[[4]](#references)[[9]](#references)</sup>
-- Özgün baytları korumaktan çok analiz önemliyse, arşivi sandbox'ta çıkardıktan sonra katı bir parser kullanarak yeniden paketleyin ve elde edilen dosya listesini özgün metadata ile karşılaştırın.
+Heuristics:
+- Güvenlik açısından hassas veri alımlarında, LFH/CD adları uyuşmayan, yinelenen dosya adları içeren, birden fazla EOCD kaydı bulunan veya son EOCD'den sonra fazladan baytlar içeren arşivleri reddedin ya da yalıtın.<sup>[[9]](#references)[[10]](#references)</sup>
+- Farklı araçlar çıkarılan dosya ağacı konusunda anlaşamıyorsa, olağandışı Unicode yol ek alanları kullanan veya tutarsız yorumlar içeren ZIP dosyalarını şüpheli kabul edin.<sup>[[4]](#references)[[9]](#references)</sup>
+- Özgün baytları korumaktan çok analiz önemliyse, korumalı alanda çıkarma işleminden sonra arşivi katı bir ayrıştırıcıyla yeniden paketleyin ve ortaya çıkan dosya listesini özgün meta verilerle karşılaştırın.
 
-Bu konu paket ekosistemlerinin ötesinde de önem taşır: aynı belirsizlik sınıfı, bir ZIP'in içeriğini farklı bir çıkarıcı arşivi işlerken önceden "inceleyen" e-posta ağ geçitlerinden, statik tarayıcılardan ve özel veri alım hatlarından payload'ları gizleyebilir.<sup>[[9]](#references)</sup>
+Bu konu paket ekosistemlerinin ötesinde de önem taşır: Aynı belirsizlik sınıfı, arşivi başka bir çıkarıcı işlemeden önce ZIP içeriğine "göz atan" e-posta ağ geçitlerinden, statik tarayıcılardan ve özel veri alım işlem hatlarından yükleri gizleyebilir.<sup>[[9]](#references)</sup>
 
 ---
 
@@ -283,17 +283,17 @@ Bu konu paket ekosistemlerinin ötesinde de önem taşır: aynı belirsizlik sı
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [CTF Adli Bilişim Saha Rehberi (Mike's Blog, CTF kategorisi)](https://michael-myers.github.io/blog/categories/ctf/)
-- [2] [GodFather – Bölüm 1 – Çok aşamalı dropper (APK ZIP anti-reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)
+- [1] [CTF Adli Bilişim Saha Rehberi (Mike'ın Blogu, CTF kategorisi)](https://michael-myers.github.io/blog/categories/ctf/)
+- [2] [GodFather – Bölüm 1 – Çok aşamalı bir dropper (APK ZIP tersine mühendislik önleme)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)
 - [3] [zipdetails (IO::Compress betiği)](https://metacpan.org/dist/IO-Compress/view/bin/zipdetails)
-- [4] [ZIP Dosya Biçimi Spesifikasyonu (PKWARE APPNOTE.TXT)](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
-- [5] [ZIP Arşivlerinin Esnek Yapısı, Kötü Amaçlı Yazılımları Tespit Edilmeden Gizlemek İçin Kullanıldı (Perception Point)](https://perception-point.io/news/flexible-structure-of-zip-archives-exploited-to-hide-malware-undetected/)
-- [6] [Hacker'lar yeni ZIP dosyası saldırısında kötü amaçlı yazılımları gizliyor — birleştirilmiş ZIP merkezi dizinleri](https://www.tomshardware.com/tech-industry/cyber-security/hackers-bury-malware-in-new-zip-file-attack-combining-multiple-zips-into-one-bypasses-antivirus-protections)
+- [4] [ZIP Dosya Biçimi Belirtimi (PKWARE APPNOTE.TXT)](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
+- [5] [Algılanmadan Kötü Amaçlı Yazılım Gizlemek İçin Kullanılan ZIP Arşivlerinin Esnek Yapısı (Perception Point)](https://perception-point.io/news/flexible-structure-of-zip-archives-exploited-to-hide-malware-undetected/)
+- [6] [Bilgisayar korsanları yeni ZIP dosyası saldırısında kötü amaçlı yazılımı gizliyor — birleştirilmiş ZIP merkez dizinleri](https://www.tomshardware.com/tech-industry/cyber-security/hackers-bury-malware-in-new-zip-file-attack-combining-multiple-zips-into-one-bypasses-antivirus-protections)
 - [7] [Daha iyi bir zip bombası (David Fifield, USENIX WOOT 2019)](https://www.usenix.org/system/files/woot19-paper_fifield_0.pdf)
-- [8] [Zip Bombalarını Anlamak: örtüşen/tırnak içine alınmış örtüşme çekirdeği oluşturma](https://ubos.tech/news/understanding-zip-bombs-construction-risks-and-mitigation-2/)
-- [9] [Benim ZIP'im senin ZIP'in değil: ZIP parser'ları arasındaki anlamsal boşlukları belirleme ve istismar etme (USENIX Security 2025)](https://www.usenix.org/conference/usenixsecurity25/presentation/you)
-- [10] [Python paket yükleyicilerinde ZIP parser'ı karıştırma saldırılarını önleme](https://blog.pypi.org/posts/2025-08-07-wheel-archive-confusion-attacks/)
-- [11] [Azaltılmış Bilinen Açık Metinle ZIP Saldırıları (Michael Stay, AccessData Corporation)](https://math.ucr.edu/~mike/zipattacks.pdf)
+- [8] [Zip bombalarını anlama: örtüşen/alınan örtüşme çekirdeği oluşturma](https://ubos.tech/news/understanding-zip-bombs-construction-risks-and-mitigation-2/)
+- [9] [Benim ZIP'im senin ZIP'in değil: ZIP ayrıştırıcıları arasındaki anlamsal boşlukları belirleme ve bunlardan yararlanma (USENIX Security 2025)](https://www.usenix.org/conference/usenixsecurity25/presentation/you)
+- [10] [Python paket yükleyicilerine yönelik ZIP ayrıştırıcı karmaşası saldırılarını önleme](https://blog.pypi.org/posts/2025-08-07-wheel-archive-confusion-attacks/)
+- [11] [Bilinen Açık Metin Gereksinimi Azaltılmış ZIP Saldırıları (Michael Stay, AccessData Corporation)](https://math.ucr.edu/~mike/zipattacks.pdf)
 - [12] [Hack This Site: Gerçekçi Web Görevi, Seviye 15 (bilinen açık metin ZIP saldırısı)](https://www.hackthissite.org/articles/read/793)
 - [13] [bkcrack kullanımı](https://github.com/kimci86/bkcrack/blob/master/readme.md)
 - [14] [bkcrack bilinen açık metin öğreticisi](https://github.com/kimci86/bkcrack/blob/master/example/tutorial.md)

@@ -7,47 +7,47 @@
 README.md
 {{#endref}}
 
-## Daha güvenli pin arama ve donanım kurulumu
+## <span class="translation-source-anchor" id="safer-pin-hunting-and-hardware-setup"></span>Daha güvenli pin bulma ve donanım kurulumu
 
-- Önce multimetreyle Vtref ve GND'yi belirleyin. Pek çok adaptör, I/O voltajını ayarlamak için Vtref'e ihtiyaç duyar.
-- Seviye dönüştürme: push-pull sinyaller için tasarlanmış çift yönlü seviye dönüştürücüleri tercih edin (JTAG hatları open-drain değildir). JTAG için otomatik yön belirleyen I2C dönüştürücülerini kullanmayın.
-- Kullanışlı adaptörler: FT2232H/FT232H kartları (ör. Tigard), CMSIS-DAP, J-Link, ST-LINK (üreticiye özgü), ESP-USB-JTAG (ESP32-Sx üzerinde). En azından TCK, TMS, TDI, TDO, GND ve Vtref'i bağlayın; isteğe bağlı olarak TRST ve SRST'yi de bağlayabilirsiniz.
+- Önce bir multimetreyle Vtref ve GND’yi belirleyin. Pek çok adaptör, G/Ç gerilimini ayarlamak için Vtref’e ihtiyaç duyar.
+- Seviye dönüştürme: push-pull sinyalleri için tasarlanmış çift yönlü seviye dönüştürücüleri tercih edin (JTAG hatları açık drenajlı değildir). JTAG için otomatik yön algılamalı I2C dönüştürücülerinden kaçının.
+- Kullanışlı adaptörler: FT2232H/FT232H kartları (ör. Tigard), CMSIS-DAP, J-Link, ST-LINK (üreticiye özel), ESP-USB-JTAG (ESP32-Sx üzerinde). En azından TCK, TMS, TDI, TDO, GND ve Vtref’i bağlayın; isteğe bağlı olarak TRST ve SRST’yi de bağlayın.
 
-Belgelenmemiş bir başlıkta, hedef cihaza **güç verilmemişken** bilinen bir toprak düzlemine süreklilik testi yaparak GND'yi belirleyin. Voltaj moduna geçip cihaza güç verdikten sonra, yüksek seviyedeki her pini Vtref olarak sınıflandırmayın: yüksek dijital girişler multimetrede benzer görünebilir. Aday hatları yakındaki dekuplaj kapasitörlerine kadar izleyin ve osiloskopta güç açma/kapama dalga biçimlerini karşılaştırın. Daha yavaş, kapasitör biçimli bir yükselme veya düşme, bunun bir besleme/referans hattı olduğuna işaret eder; ancak seviye dönüştürücülü bir prob bağlamadan önce voltajı ve kablolamayı doğrulayın. PiFex'te varsayılan 3.3 V ayarı yerine `VCCA_IN` üzerinden harici, daha düşük voltajlı bir hedef referansı seçilebilir.<sup>[[4]](#references)</sup>
+Belgelenmemiş bir başlıkta, bilinen bir toprak düzlemine süreklilik ölçümü yaparak GND'yi belirleyin**hedefe güç verilmemişken**. Gerilim moduna geçip hedefe güç verdikten sonra, yüksek seviyedeki her pini Vtref olarak sınıflandırmayın: yüksek dijital girişler multimetrede benzer görünebilir. Aday güç hatlarını yakındaki dekuplaj kapasitörlerine kadar izleyin ve osiloskopta açılış/kapanış dalga biçimlerini karşılaştırın. Kapasitörlere özgü daha yavaş bir yükseliş veya düşüş, bunun bir güç/referans hattı olduğuna dair kanıttır; ancak seviye dönüştürülmüş bir prob bağlamadan önce gerilimi ve kablolamayı doğrulayın. PiFex’te, varsayılan 3.3 V ayarı yerine `VCCA_IN` üzerinden harici ve daha düşük gerilimli bir hedef referansı seçilebilir.<sup>[[4]](#references)</sup>
 
 ## JTAGenum
 
-**JTAGenum**, bilinmeyen JTAG pin dizilimlerini kaba kuvvetle bulmak ve komut yazmaçlarını numaralandırmak için Arduino uyumlu bir MCU'ya veya deneysel olarak Raspberry Pi'ye yükleyebileceğiniz bir araçtır.<sup>[[3]](#references)</sup>
+**JTAGenum** , bilinmeyen JTAG pin dizilimlerini kaba kuvvetle taramak ve komut yazmaçlarını numaralandırmak için Arduino uyumlu bir MCU’ya veya deneysel olarak Raspberry Pi’ye yükleyebileceğiniz bir araçtır.<sup>[[3]](#references)</sup>
 
-- Arduino: D2–D11 dijital pinlerini, şüpheli en fazla 10 JTAG pad/test noktasına; Arduino GND'yi ise hedef GND'ye bağlayın. Besleme hattının güvenli olduğundan emin değilseniz hedefe ayrı bir kaynaktan güç verin. 3.3 V lojik (ör. Arduino Due) kullanın veya 1.8–3.3 V hedefleri incelerken seviye dönüştürücü/seri direnç kullanın.
-- Raspberry Pi: Pi sürümü daha az kullanılabilir GPIO pini sunar (bu nedenle taramalar daha yavaştır); güncel pin eşlemesini ve kısıtlamaları depoda kontrol edin.
+- Arduino: D2–D11 dijital pinlerini şüpheli JTAG pedlerine/test noktalarına (en fazla 10 adet) ve Arduino GND’yi hedefin GND’sine bağlayın. Güç hattının güvenli olduğundan emin değilseniz hedefe ayrı bir güç kaynağı kullanın. 3.3 V mantık seviyesini tercih edin (ör. Arduino Due) veya 1.8–3.3 V hedefleri yoklarken seviye dönüştürücü/seri direnç kullanın.
+- Raspberry Pi: Pi derlemesi kullanılabilir GPIO sayısını sınırlar (bu nedenle taramalar daha yavaştır); güncel pin eşlemesi ve kısıtlamalar için depoyu kontrol edin.
 
-Yazılım yüklendikten sonra seri monitörü 115200 baud'da açıp yardım için `h` gönderin. Tipik akış:
+Yazılımı yükledikten sonra 115200 baud hızında seri monitörü açın ve yardım için `h` gönderin. Tipik iş akışı:
 
-- `l` yanlış pozitifleri önlemek için loopback bağlantılarını bulur
-- `r` gerekirse dahili pull-up'ları açıp kapatır
-- `s` TCK/TMS/TDI/TDO'yu (ve bazen TRST/SRST'yi) tarar
-- `y` belgelenmemiş opcode'ları keşfetmek için IR'yi kaba kuvvetle tarar
+- `l` yanlış pozitifleri önlemek için döngü bağlantılarını bulur
+- `r` gerekirse dahili pull-up dirençlerini açıp kapatır
+- `s` TCK/TMS/TDI/TDO’yu (bazen TRST/SRST’yi de) tarar
+- `y` belgelenmemiş işlem kodlarını bulmak için IR’ı kaba kuvvetle tarar
 - `x` pin durumlarının boundary-scan anlık görüntüsünü alır
 
-![JTAG - JTAGenum: x pin durumlarının boundary-scan anlık görüntüsü](<../../images/image (939).png>)
+![JTAG - JTAGenum: x pin durumlarının boundary-scan anlık görüntüsünü alır](<../../images/image (939).png>)
 
-![JTAG - JTAGenum: x pin durumlarının boundary-scan anlık görüntüsü](<../../images/image (578).png>)
+![JTAG - JTAGenum: x pin durumlarının boundary-scan anlık görüntüsünü alır](<../../images/image (578).png>)
 
-![JTAG - JTAGenum: x pin durumlarının boundary-scan anlık görüntüsü](<../../images/image (774).png>)
+![JTAG - JTAGenum: x pin durumlarının boundary-scan anlık görüntüsünü alır](<../../images/image (774).png>)
 
 
 
-Geçerli bir TAP bulunursa, keşfedilen pinleri belirten `FOUND!` ile başlayan satırlar görürsünüz.
+Geçerli bir TAP bulunursa, bulunan pinleri belirten ve `FOUND!` ile başlayan satırlar görürsünüz.
 
-### JTAGenum güvenlik ipuçları
+### <span class="translation-source-anchor" id="jtagenum-safety-tips"></span>JTAGenum güvenlik ipuçları
 
-- Her zaman ortak toprak bağlantısı kurun ve bilinmeyen pinlere hedef Vtref'in üzerinde voltaj uygulamayın. Emin değilseniz aday pinlere 100–470 Ω seri direnç ekleyin.
-- Cihaz 4 telli JTAG yerine SWD/SWJ kullanıyorsa JTAGenum bunu algılamayabilir; SWD araçlarını veya SWJ-DP destekleyen bir adaptörü deneyin.
+- Toprak bağlantısını her zaman ortak kullanın ve bilinmeyen pinlere hedef Vtref değerinin üzerinde gerilim uygulamayın. Emin değilseniz aday pinlere seri olarak 100–470 Ω direnç ekleyin.
+- Cihaz 4 telli JTAG yerine SWD/SWJ kullanıyorsa JTAGenum bunu algılayamayabilir; SWD araçlarını veya SWJ-DP destekleyen bir adaptörü deneyin.
 
-## go-jtagenum ile GPIO pini keşfi
+## <span class="translation-source-anchor" id="gpio-pin-discovery-with-go-jtagenum"></span>go-jtagenum ile GPIO pini keşfi
 
-Doğrulanmış ortak toprak bağlantısı ve uyumlu I/O voltajı olan, güç verilmiş bir hedefte `go-jtagenum`, Raspberry Pi GPIO'larından olası JTAG sinyallerini numaralandırabilir. `-pins` JSON'u, etiketleri fiziksel başlık konumlarına değil **GPIO numaralarına** eşler.<sup>[[5]](#references)</sup> SSD örneğinde, ilk IDCODE taramasında değişen değerlerden oluşan makul görünmeyecek kadar uzun bir zincir de raporlanmıştı: yalnızca aday TDO hattındaki değişiklik, geçerli bir TAP bulunduğunu kanıtlamaz. Makul görünen bir sonucu, TDI'dan bir bitlik bypass yazmacı üzerinden TDO'ya bilinen bir bit desenini kaydıran BYPASS taramasıyla yeniden doğrulayın.<sup>[[4]](#references)</sup>
+Beslemesi açık, ortak toprak bağlantısı doğrulanmış ve G/Ç gerilimi uyumlu bir hedefte `go-jtagenum`, Raspberry Pi GPIO pinlerinden olası JTAG sinyallerini sıralayabilir. `-pins` JSON'u etiketleri **GPIO numaralarına** eşler; fiziksel başlık konumlarına değil.<sup>[[5]](#references)</sup> SSD örneğinde, ilk IDCODE taraması ayrıca değerleri sürekli değişen ve gerçekçi olmayan uzunlukta bir zincir bildirdi: TDO için aday bir hattaki değişim tek başına geçerli bir TAP olduğunu kanıtlamaz. Olası sonucu, bilinen bir bit desenini TDI'dan tek bitlik BYPASS yazmacı üzerinden TDO'ya kaydıran BYPASS taramasıyla yeniden doğrulayın.<sup>[[4]](#references)</sup>
 
 ```bash
 PINS='{ "pin2": 2, "pin3": 3, "pin9": 9, "pin10": 10, "pin14": 14, "pin15": 15 }'
@@ -55,11 +55,11 @@ go-jtagenum -pins "$PINS" -command scan_idcode -delay-tck 50
 go-jtagenum -pins "$PINS" -command scan_bypass -delay-tck 50
 ```
 
-Bu kart için BYPASS, `TCK=10`, `TMS=14`, `TDI=9` ve `TDO=15` değerlerini doğruladı; ek pinler yalnızca olası nTRST adaylarıydı. Bir aday tüm sıfırları veya tutarsız bir deseni döndürürse, ona bir sinyal atamadan önce teması, hedefin gücünü, pull-up’ları ve saat/reset gecikmelerini kontrol edin.<sup>[[4]](#references)[[5]](#references)</sup> Araç, kurtarılan eşlemeyi yeniden test etmek için `test_bypass` ile `-known-pins` seçeneğini de kabul eder.<sup>[[5]](#references)</sup>
+Bu kartta BYPASS, `TCK=10`, `TMS=14`, `TDI=9` ve `TDO=15` değerlerini doğruladı; ek pinler yalnızca olası **nTRST** adaylarıydı. Bir aday tüm sıfırları veya tutarsız bir desen döndürüyorsa bağlantıyı, hedefin beslemesini ve pull-up dirençlerini kontrol edin, ve pine sinyal atamadan önce saat/sıfırlama gecikmelerini kontrol edin.<sup>[[4]](#references)[[5]](#references)</sup> Araç, bulunan eşlemeyi yeniden sınamak için `-known-pins` seçeneğini `test_bypass` ile birlikte de kabul eder.<sup>[[5]](#references)</sup>
 
-## UrJTAG ile belgelenmemiş bir TAP’i tanımlama
+## <span class="translation-source-anchor" id="characterize-an-undocumented-tap-with-urjtag"></span>Belgelenmemiş bir TAP'i UrJTAG ile karakterize etme
 
-Pinout’u keşfetmek, hata ayıklama için gereken instruction-register (IR) opcode’larını veya data-register (DR) genişliklerini belirlemez. Raspberry Pi GPIO kablosunu destekleyen bir UrJTAG derlemesinde, kurtarılan eşlemeyi ayarlayın ve ardından `idcode`, `detect` ve `discover` komutlarını çalıştırın. SSD örneği bir TAP, dört bitlik bir IR ve farklı IR değerleri için farklı DR genişlikleri döndürdü. `-1` DR uzunluğu veya “TDO stuck at 0” sonucu kullanılabilir bir register tanımı değildir; ona bir genişlik atamak yerine zamanlamayı, kablolamayı ve seçilen instruction’ı inceleyin.<sup>[[4]](#references)</sup>
+Keşfedilen pin dizilimi, hata ayıklama için gereken komut yazmacı (IR) işlem kodlarını veya veri yazmacı (DR) genişliklerini belirlemez. Raspberry Pi GPIO kablosunu destekleyen bir UrJTAG derlemesinde, bulunan eşlemeyi ayarlayın ve sırasıyla `idcode`, `detect` ve ardından `discover` komutlarını çalıştırın. SSD örneği bir TAP, dört bitlik bir IR ve farklı IR değerleri için farklı DR genişlikleri döndürdü. `-1` DR uzunluğu veya “TDO 0'da takılı kaldı” sonucu kullanılabilir bir yazmaç tanımı değildir; genişlik atamak yerine zamanlamayı, kablolamayı ve seçili komutu inceleyin.<sup>[[4]](#references)</sup>
 
 ```text
 jtag> cable gpio tck=10 tdi=9 tms=14 tdo=15
@@ -68,29 +68,29 @@ jtag> detect
 jtag> discover
 ```
 
-Bu, TAP keşfidir; otomatik CPU tanımlama değildir: Elde edilen IDCODE'u cihaz belgeleri ve desteklenen OpenOCD hedefleriyle karşılaştırın. UrJTAG'ın yerel üretici veritabanı, geçerli bir ID'yi bilinmiyor olarak etiketleyebilir.<sup>[[4]](#references)</sup>
+Bu, TAP keşif çalışmasıdır; otomatik CPU tanımlama değildir: elde edilen IDCODE değerini cihaz belgeleriyle ve desteklenen OpenOCD hedefleriyle karşılaştırın. UrJTAG'in yerel üretici veritabanı, geçerli bir kimliği bilinmiyor olarak etiketleyebilir.<sup>[[4]](#references)</sup>
 
-## OpenOCD ile ilk temas (tarama ve IDCODE)
+## <span class="translation-source-anchor" id="first-contact-with-openocd-scan-and-idcode"></span>OpenOCD ile ilk bağlantı (tarama ve IDCODE)
 
-OpenOCD, JTAG/SWD için fiilî OSS'dir. Desteklenen bir adaptörle zinciri tarayabilir ve IDCODE'ları okuyabilirsiniz:<sup>[[1]](#references)</sup>
+OpenOCD, JTAG/SWD için fiilî açık kaynaklı yazılımdır. Desteklenen bir adaptörle zinciri tarayabilir ve IDCODE değerlerini okuyabilirsiniz:<sup>[[1]](#references)</sup>
 
-- J-Link ile genel örnek:
+- J-Link ile genel bir örnek:
 ```
 openocd -f interface/jlink.cfg -c "transport select jtag; adapter speed 1000" \
   -c "init; scan_chain; shutdown"
 ```
-- ESP32‑S3 yerleşik USB‑JTAG (harici prob gerektirmez):<sup>[[2]](#references)</sup>
+- Yerleşik USB-JTAG'li ESP32-S3 (harici hata ayıklama probu gerekmez):<sup>[[2]](#references)</sup>
 ```
 openocd -f board/esp32s3-builtin.cfg -c "init; scan_chain; shutdown"
 ```
-### Notlar
+### <span class="translation-source-anchor" id="notes"></span>Notlar
 
-- "all ones/zeros" IDCODE alırsanız kabloları, gücü, Vtref'i ve portun fuse/option byte'larla kilitlenip kilitlenmediğini kontrol edin.
-- Bilinmeyen zincirleri ilk kez çalıştırırken TAP ile manuel etkileşim için OpenOCD'nin düşük seviyeli `irscan`/`drscan` komutlarına bakın.<sup>[[1]](#references)</sup>
+- IDCODE sonucu "tümü bir/tümü sıfır" ise kablolamayı, beslemeyi, Vtref'i ve bağlantı noktasının sigortalar/seçenek baytları tarafından kilitlenmediğini kontrol edin.
+- Bilinmeyen zincirleri başlatırken TAP ile elle etkileşim kurmak için OpenOCD'nin düşük seviyeli `irscan`/`drscan` komutlarına bakın.<sup>[[1]](#references)</sup>
 
-## Belgelenmemiş bir hedefi OpenOCD'ye ekleme
+## <span class="translation-source-anchor" id="bring-an-undocumented-target-into-openocd"></span>Belgelenmemiş bir hedefi OpenOCD'ye ekleme
 
-TAP ID ve IR uzunluğu bilindikten sonra, **eşleşen bir CPU mimarisi** bulmak için OpenOCD'nin `cpu/`, `target/` ve `board/` betiklerini inceleyin; ardından adapter ve target yapılandırmalarını ayrı ayrı oluşturun.<sup>[[4]](#references)[[6]](#references)</sup> Aşağıdaki Pi GPIO eşlemesi ve ARCv2 target'ı, test edilmiş SSD örneğidir; evrensel bir JTAG yapılandırması değildir. ARC target seçimi ve debug ayarları bu cihazda başarılı olan varsayımlardı; başka bir kartta hedefin ölçülen ID'sini, IR uzunluğunu, mimarisini ve GPIO numaralarını kullanın.<sup>[[4]](#references)</sup>
+TAP kimliği ve IR uzunluğu bilindiğinde, OpenOCD'nin `cpu/`, `target/` ve `board/` betiklerinde **eşleşen bir CPU mimarisi** arayın, ardından bağdaştırıcı ve hedef için ayrı yapılandırmalar oluşturun.<sup>[[4]](#references)[[6]](#references)</sup> Aşağıdaki Pi GPIO eşlemesi ve ARCv2 hedefi, test edilmiş SSD örneğidir; evrensel bir JTAG yapılandırması değildir. ARC hedefi seçimi ve hata ayıklama ayarları bu aygıtta başarılı olan varsayımlardı; başka bir kartta hedefin ölçülen kimliğini, IR uzunluğunu, mimarisini ve GPIO numaralarını kullanın.<sup>[[4]](#references)</sup>
 
 ```tcl
 # raspberrypi-io.cfg
@@ -117,42 +117,42 @@ arc_hs_init_regs
 $_TARGETNAME arc cache l2 auto 1
 ```
 
-`openocd -f raspberrypi-io.cfg -f target.cfg` komutunu çalıştırın ve belleği okumadan önce TAP incelemesinin başarılı olduğunu doğrulayın. Örnekte 4444 portunda Telnet, 3333 portunda ise GDB server açıldı; tanınan bir IDCODE tek başına seçilen CPU target'ın incelenebileceğini veya debug edilebileceğini kanıtlamaz.<sup>[[4]](#references)</sup> Adapter `adapter gpio` yeniden eşlemesine izin veriyorsa Raspberry Pi GPIO'larının breakout board üzerinde JTAG olarak etiketlenen pinlere bağlanması gerekmez.<sup>[[4]](#references)[[6]](#references)</sup>
+`openocd -f raspberrypi-io.cfg -f target.cfg` komutunu çalıştırın ve belleği okumadan önce TAP incelemesinin başarılı olduğunu doğrulayın. Örnek, `4444` numaralı bağlantı noktasında Telnet'i, `3333` numaralı bağlantı noktasında ise GDB sunucusunu açtı; tek başına tanınan bir IDCODE, seçilen CPU hedefinin incelenebileceğini veya hata ayıklanabileceğini kanıtlamaz.<sup>[[4]](#references)</sup> Bağdaştırıcı, yeniden eşlemeye `adapter gpio` izin veriyorsa, Raspberry Pi GPIO'larının bir çıkış kartında JTAG olarak etiketlenmiş pinlerle aynı olması gerekmez.<sup>[[4]](#references)[[6]](#references)</sup>
 
-## CPU'yu durdurma ve bellek/flash dökümü alma
+## <span class="translation-source-anchor" id="halting-the-cpu-and-dumping-memoryflash"></span>CPU'yu durdurma ve bellek/flash dökümü alma
 
-TAP tanındıktan ve bir target script seçildikten sonra core'u durdurup bellek bölgelerini veya dahili flash'ı dökebilirsiniz. Örnekler (target, temel adresleri ve boyutları ayarlayın):<sup>[[1]](#references)</sup>
+TAP tanındıktan ve bir hedef betiği seçildikten sonra çekirdeği durdurabilir, bellek bölgelerinin veya dahili flash'ın dökümünü alabilirsiniz. Örnekler (hedefi, taban adreslerini ve boyutları ayarlayın):<sup>[[1]](#references)</sup>
 
-- Init sonrasında genel target:
+- Başlatma sonrasında genel hedef:
 ```
 openocd -f interface/jlink.cfg -f target/stm32f1x.cfg \
   -c "init; reset halt; mdw 0x08000000 4; dump_image flash.bin 0x08000000 0x00100000; shutdown"
 ```
-- RISC‑V SoC (mümkün olduğunda SBA'yı tercih edin):
+- RISC‑V SoC (varsa SBA'yı tercih edin):
 ```
 openocd -f interface/ftdi/ft232h.cfg -f target/riscv.cfg \
   -c "init; riscv set_prefer_sba on; halt; dump_image sram.bin 0x80000000 0x20000; shutdown"
 ```
-- ESP32‑S3, OpenOCD yardımcı aracı üzerinden programlayın veya okuyun:<sup>[[2]](#references)</sup>
+- ESP32‑S3, OpenOCD yardımcı işlevi üzerinden programlama veya okuma:<sup>[[2]](#references)</sup>
 ```
 openocd -f board/esp32s3-builtin.cfg \
   -c "program_esp app.bin 0x10000 verify exit"
 ```
 
-### Bellek Dökümü İpuçları
+### <span class="translation-source-anchor" id="memory-dumping-tips"></span>Bellek Dökümü İpuçları
 
 - Uzun dökümler almadan önce belleği hızlıca kontrol etmek için `mdw/mdh/mdb` kullanın.
-- Birden fazla cihaz içeren zincirlerde hedef olmayan cihazlarda BYPASS ayarlayın veya tüm TAP'leri tanımlayan bir board file kullanın.
+- Çok aygıtlı zincirlerde hedef olmayan aygıtları BYPASS olarak ayarlayın veya tüm TAP'leri tanımlayan bir kart dosyası kullanın.
 
-Belgelenmemiş bir bellek haritası için SSD araştırmasında, tanınabilir denetleyici dizgelerini bulmak amacıyla 1 MiB'lık bir döküm incelendi; ardından `$pc`, disassembly ve register'ları incelemek için OpenOCD üzerinden mimariyi destekleyen bir GDB kullanıldı. Bu canlı adresler, ikinci bir bölge dökümüne yön verdi; döküm, ARC destekli bir Ghidra derlemesindeki eşleşen talimatlarla karşılaştırıldı. Dizgeler tek başına yalnızca makul bir eşleşme göstergesidir; imajın eksiksiz olduğunu veya doğru şekilde eşlendiğini kanıtlamaz.<sup>[[4]](#references)</sup> Daha kapsamlı statik analiz adımları için [firmware analysis](../firmware-analysis/) bölümüne bakın.
+Belgelenmemiş bir bellek eşlemesi için SSD araştırmasında, tanınabilir denetleyici dizelerini bulmak amacıyla 1 MiB'lık bir döküm incelendi; ardından OpenOCD üzerinden mimari destekli bir GDB kullanılarak `$pc`, ayrıştırma ve yazmaçlar incelendi. Bu canlı adresler, ikinci bir bölgenin dökümünün alınmasına yön verdi; döküm, ARC destekli bir Ghidra derlemesindeki eşleşen talimatlarla karşılaştırılarak kontrol edildi. Dizeler tek başına yalnızca makullük kontrolüdür; görüntünün eksiksiz olduğunu veya doğru eşlendiğini kanıtlamaz.<sup>[[4]](#references)</sup> Daha kapsamlı statik analiz adımları için [aygıt yazılımı analizi](../firmware-analysis/) bölümüne bakın.
 
-## Boundary-scan püf noktaları (EXTEST/SAMPLE)
+## <span class="translation-source-anchor" id="boundaryscan-tricks-extestsample"></span>Sınır tarama püf noktaları (EXTEST/SAMPLE)
 
-CPU debug erişimi kilitli olsa bile boundary-scan erişimi açık olabilir. UrJTAG/OpenOCD ile şunları yapabilirsiniz:<sup>[[1]](#references)</sup>
-- Sistem çalışırken pin durumlarının anlık görüntüsünü almak için SAMPLE kullanın (bus etkinliğini bulun, pin eşlemesini doğrulayın).
-- Pin'leri sürmek için EXTEST kullanın (ör. kart bağlantıları elveriyorsa, MCU üzerinden harici SPI flash hatlarına bit-bang uygulayarak flash'ı çevrimdışı okuyun).
+CPU hata ayıklama erişimi kilitli olsa bile sınır tarama hâlâ kullanılabilir olabilir. UrJTAG/OpenOCD ile şunları yapabilirsiniz:<sup>[[1]](#references)</sup>
+- Sistem çalışırken pin durumlarının anlık görüntüsünü almak için SAMPLE kullanın (veri yolu etkinliğini bulun, pin eşlemesini doğrulayın).
+- Pinleri sürmek için EXTEST kullanın (ör. kart bağlantıları elveriyorsa, çevrimdışı okumak üzere harici SPI flash hatlarını MCU üzerinden bit-bang yöntemiyle sürün).
 
-FT2232x adaptörle temel UrJTAG akışı:
+FT2232x bağdaştırıcısıyla temel UrJTAG akışı:
 ```
 jtag> cable ft2232 vid=0x0403 pid=0x6010 interface=1
 jtag> frequency 100000
@@ -162,28 +162,28 @@ jtag> instruction EXTEST
 jtag> shift ir
 jtag> dr  <bit pattern for boundary register>
 ```
-Cihazın boundary register bit sıralamasını bilmek için BSDL gerekir. Bazı üreticilerin üretim aşamasında boundary-scan hücrelerini kilitlediğini unutmayın.
+Sınır yazmacındaki bit sıralamasını öğrenmek için aygıtın BSDL dosyası gerekir. Bazı üreticilerin üretim aşamasında sınır tarama hücrelerini kilitlediğini unutmayın.
 
-## Modern hedefler ve notlar
+## <span class="translation-source-anchor" id="modern-targets-and-notes"></span>Modern hedefler ve notlar
 
-- ESP32‑S3/C3 yerel bir USB‑JTAG köprüsü içerir; OpenOCD harici bir probe olmadan doğrudan USB üzerinden iletişim kurabilir. Triage ve dump işlemleri için çok kullanışlıdır.<sup>[[2]](#references)</sup>
-- RISC‑V debug (v0.13+) OpenOCD tarafından yaygın biçimde desteklenir; core güvenli biçimde durdurulamıyorsa bellek erişimi için SBA’yı tercih edin.
-- Birçok MCU, debug authentication ve yaşam döngüsü durumları kullanır. Güç doğru olduğu hâlde JTAG çalışmıyor gibi görünüyorsa cihaz kapalı duruma geçecek şekilde fuse’lanmış olabilir veya kimliği doğrulanmış bir probe gerektiriyor olabilir.
+- ESP32‑S3/C3 yerleşik bir USB‑JTAG köprüsü içerir; OpenOCD harici bir prob olmadan doğrudan USB üzerinden iletişim kurabilir. Sorun giderme ve dökümler için oldukça kullanışlıdır.<sup>[[2]](#references)</sup>
+- RISC‑V hata ayıklama (v0.13+) OpenOCD tarafından yaygın biçimde desteklenir; çekirdek güvenli şekilde durdurulamıyorsa belleğe erişmek için SBA’yı tercih edin.
+- Birçok MCU hata ayıklama kimlik doğrulaması ve yaşam döngüsü durumları uygular. Güç doğru olduğu hâlde JTAG çalışmıyor gibi görünüyorsa cihaz kapalı duruma geçecek şekilde kalıcı olarak yapılandırılmış olabilir veya kimliği doğrulanmış bir prob gerektiriyor olabilir.
 
-## Savunmalar ve güçlendirme (gerçek cihazlarda karşılaşılabilecekler)
+## <span class="translation-source-anchor" id="defenses-and-hardening-what-to-expect-on-real-devices"></span>Savunma ve sağlamlaştırma (gerçek cihazlarda karşılaşılabilecekler)
 
-- Üretim aşamasında JTAG/SWD’yi kalıcı olarak devre dışı bırakın veya kilitleyin (örn. STM32 RDP level 2, PAD JTAG’i devre dışı bırakan ESP eFuse’ları, NXP/Nordic APPROTECT/DPAP).
-- Üretim erişimini korurken kimliği doğrulanmış debug gerektirin (ARMv8.2‑A ADIv6 Debug Authentication, OEM tarafından yönetilen challenge-response).
-- Kolay erişilebilir test pad’leri kullanmayın; test via’larını gizleyin, TAP’i yalıtmak için dirençleri çıkarın/takın, anahtarlamalı konektörler veya pogo-pin fikstürleri kullanın.
-- Güç açılışında debug kilidi: TAP’i güvenli boot’u uygulayan erken ROM’un arkasına alın.
+- Üretimde JTAG/SWD’yi kalıcı olarak devre dışı bırakın veya kilitleyin (ör. STM32 RDP düzey 2, PAD JTAG’yi devre dışı bırakan ESP eFuse’ları, NXP/Nordic APPROTECT/DPAP).
+- Üretim erişimini korurken kimliği doğrulanmış hata ayıklama gerektirin (ARMv8.2‑A ADIv6 Hata Ayıklama Kimlik Doğrulaması, OEM tarafından yönetilen sorgu-yanıt).
+- Kolay erişilebilir test pedlerini yönlendirmeyin; test via’larını kartın içine gömün, TAP’ı yalıtmak için dirençleri sökün/takın, anahtarlı konektörler veya pogo pinli fikstürler kullanın.
+- Açılışta hata ayıklama kilidi: TAP’ı güvenli önyüklemeyi zorunlu kılan erken ROM aşamasının arkasında tutun.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [OpenOCD Kullanıcı Kılavuzu – JTAG Komutları ve yapılandırma](https://openocd.org/doc-release/html/JTAG-Commands.html)
-- [2] [Espressif ESP32‑S3 JTAG debug (USB‑JTAG, OpenOCD kullanımı)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)
-- [3] [JTAGenum – Arduino tabanlı JTAG pinout tarayıcısı](https://github.com/cyphunk/JTAGenum)
-- [4] [VoidStar Security — Raspberry Pi ile JTAG hacking](https://voidstarsec.com/blog/jtag-pifex)
-- [5] [gremwell/go-jtagenum — GPIO JTAG enumerasyonu](https://github.com/gremwell/go-jtagenum)
-- [6] [OpenOCD Kullanıcı Kılavuzu — Debug Adapter yapılandırması](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+- [1] [OpenOCD Kullanım Kılavuzu – JTAG komutları ve yapılandırma](https://openocd.org/doc-release/html/JTAG-Commands.html)
+- [2] [Espressif ESP32‑S3 JTAG hata ayıklama (USB‑JTAG, OpenOCD kullanımı)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/)
+- [3] [JTAGenum – Arduino tabanlı JTAG pin dizilimi tarayıcısı](https://github.com/cyphunk/JTAGenum)
+- [4] [VoidStar Security — Raspberry Pi ile JTAG korsanlığı](https://voidstarsec.com/blog/jtag-pifex)
+- [5] [gremwell/go-jtagenum — GPIO JTAG numaralandırma](https://github.com/gremwell/go-jtagenum)
+- [6] [OpenOCD Kullanım Kılavuzu — Hata Ayıklama Adaptörü Yapılandırması](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
 
 {{#include ../../banners/hacktricks-training.md}}

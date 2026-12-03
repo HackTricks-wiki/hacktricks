@@ -1,11 +1,11 @@
-# Ağ Bilgileri
+# <span class="translation-source-anchor" id="network-information"></span>Ağ Bilgileri
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Yerel dinleyiciler, Unix socket'leri ve ağa açık yazılımlar, dış taramalarda görünmeyen yolları açığa çıkarabilir. Önce ana makinenin dinleme yapan servislerini ve her uç noktaya sahip olan süreci inceleyin.
+Yerel dinleyiciler, Unix soketleri ve ağa açık yazılımlar, dış taramalarda görünmeyen yolları açığa çıkarabilir. Önce ana makinenin dinleme hizmetlerini ve her uç noktanın sahibi olan süreci belirleyin.
 
-- [Trafik yakalama, güvenlik duvarı ve dış bağlantı triyajı](traffic-capture-and-firewall-egress.md) paket yakalama, filtreleme, proxy'ler ve bağlantı testlerini kapsar.
-- [Yerel ağ ve socket triyajı](local-network-and-socket-triage.md) loopback servislerini, Unix socket'lerini ve container ağlarını kapsar.
-- [Socket command injection](socket-command-injection.md) açık yerel socket'ler üzerinden kabul edilen komutları kapsar.
-- Cisco SD-WAN Manager cihazlarına erişim sağlamak için [vManage local privilege escalation](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md) sayfasına bakın; ConfD CLI, REST API ve root tarafından sahip olunan içe aktarma yolları, genel socket triyajından farklıdır.
+- [Trafik yakalama, güvenlik duvarı ve dışa giden trafik incelemesi](traffic-capture-and-firewall-egress.md); paket yakalama, filtreleme, proxy’ler ve bağlantı testlerini kapsar.
+- [Yerel ağ ve soket incelemesi](local-network-and-socket-triage.md); döngü geri besleme hizmetlerini, Unix soketlerini ve kapsayıcı ağlarını kapsar.
+- [Soket üzerinden komut enjeksiyonu](socket-command-injection.md), açıkta bulunan yerel soketler üzerinden kabul edilen komutları kapsar.
+- Cisco SD-WAN Manager cihazlarına erişim sağlanan durumlarda [vManage yerel ayrıcalık yükseltme](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md) konusuna bakın; ConfD CLI’si, REST API’si ve root sahipliğindeki içe aktarma yolları, genel soket incelemesinden farklıdır.
 {{#include ../../banners/hacktricks-training.md}}

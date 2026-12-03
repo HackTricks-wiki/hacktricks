@@ -1,34 +1,34 @@
-# Runtime Yetkilendirme Eklentileri
+# <span class="translation-source-anchor" id="runtime-authorization-plugins"></span>Çalışma Zamanı Yetkilendirme Eklentileri
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Genel Bakış
+## <span class="translation-source-anchor" id="overview"></span>Genel bakış
 
-Runtime yetkilendirme eklentileri, bir istemcinin belirli bir daemon eylemini gerçekleştirip gerçekleştiremeyeceğine karar veren ek bir policy katmanıdır. Docker bunun klasik örneğidir. Varsayılan olarak, Docker daemon'uyla iletişim kurabilen herkes daemon üzerinde geniş denetime sahip olur. Yetkilendirme eklentileri, kimliği doğrulanmış kullanıcıyı ve istenen API işlemini inceleyerek, ardından policy'ye göre isteğe izin vererek veya isteği reddederek bu modeli daraltmaya çalışır.
+Çalışma zamanı yetkilendirme eklentileri, bir çağıranın belirli bir daemon eylemini gerçekleştirip gerçekleştiremeyeceğine karar veren ek bir politika katmanıdır. Docker bunun klasik örneğidir. Varsayılan olarak Docker daemon'uyla iletişim kurabilen herkes, daemon üzerinde fiilen geniş denetime sahiptir. Yetkilendirme eklentileri, kimliği doğrulanmış kullanıcıyı ve istenen API işlemini inceleyerek, ardından isteği politikaya göre kabul veya reddederek bu denetim alanını daraltmaya çalışır.
 
-Bu konuya ayrı bir sayfa ayırmak gerekir; çünkü saldırganın Docker API'sine veya `docker` grubundaki bir kullanıcıya zaten erişimi olduğunda exploitation modelini değiştirir. Bu tür ortamlarda artık tek soru "daemon'a erişebiliyor muyum?" değildir; "daemon bir yetkilendirme katmanıyla sınırlandırılmış mı ve öyleyse bu katman işlenmeyen endpoint'ler, zayıf JSON parsing veya plugin yönetimi izinleri üzerinden aşılabilir mi?" sorusu da önem kazanır.
+Bu konu ayrı bir sayfayı hak ediyor; çünkü saldırganın Docker API'sine veya `docker` grubundaki bir kullanıcıya zaten erişimi olduğunda istismar modelini değiştiriyor. Bu tür ortamlarda artık tek soru "daemon'a erişebilir miyim?" değil; aynı zamanda "daemon bir yetkilendirme katmanıyla korunuyor mu ve korunuyorsa bu katman ele alınmayan uç noktalar, zayıf JSON ayrıştırması veya eklenti yönetimi izinleri üzerinden aşılabilir mi?" sorusudur.
 
-## Çalışma Şekli
+## <span class="translation-source-anchor" id="operation"></span>İşleyiş
 
-Bir istek Docker daemon'una ulaştığında, yetkilendirme alt sistemi istek bağlamını kurulu bir veya daha fazla eklentiye iletebilir. Eklenti; kimliği doğrulanmış kullanıcının kimliğini, istek ayrıntılarını, seçili header'ları ve içerik türü uygunsa istek veya yanıt gövdesinin bazı bölümlerini görür. Birden fazla eklenti zincirlenebilir ve erişim ancak tüm eklentiler isteğe izin verirse sağlanır.
+Bir istek Docker daemon'una ulaştığında yetkilendirme alt sistemi, istek bağlamını kurulu bir veya daha fazla eklentiye iletebilir. Eklenti; kimliği doğrulanmış kullanıcının kimliğini, istek ayrıntılarını, seçili üstbilgileri ve içerik türünün uygun olduğu durumlarda istek veya yanıt gövdesinin bazı kısımlarını görür. Birden fazla eklenti zincirlenebilir ve erişim ancak tüm eklentiler isteğe izin verirse sağlanır.
 
-Bu model kulağa güçlü gelse de güvenliği tamamen policy'yi yazan kişinin API'yi ne kadar kapsamlı anladığına bağlıdır. `docker run --privileged` komutunu engelleyen ancak `docker exec` komutunu göz ardı eden, üst düzey `Binds` gibi alternatif JSON anahtarlarını kaçıran veya plugin yönetimine izin veren bir eklenti, doğrudan privilege-escalation yollarını açık bırakırken kısıtlama olduğu yönünde yanlış bir güven hissi yaratabilir.
+Bu model kulağa güçlü geliyor, ancak güvenliği tamamen politika yazarının API'yi ne ölçüde anladığına bağlıdır. `docker run --privileged` komutunu engelleyen ancak `docker exec`'i göz ardı eden, üst düzey `Binds` gibi alternatif JSON anahtarlarını atlayan veya eklenti yönetimine izin veren bir eklenti, doğrudan ayrıcalık yükseltme yollarını açık bırakırken kısıtlama olduğu yönünde yanlış bir güven hissi yaratabilir.
 
-## Yaygın Plugin Hedefleri
+## <span class="translation-source-anchor" id="common-plugin-targets"></span>Yaygın Eklenti Hedefleri
 
-Policy incelemesinde önemli alanlar şunlardır:
+Politikanın gözden geçirilmesinde dikkat edilmesi gereken alanlar:
 
-- container oluşturma endpoint'leri
-- `Binds`, `Mounts`, `Privileged`, `CapAdd`, `PidMode` ve namespace paylaşım seçenekleri gibi `HostConfig` alanları
+- konteyner oluşturma uç noktaları
+- `HostConfig` alanları: `Binds`, `Mounts`, `Privileged`, `CapAdd`, `PidMode` ve ad alanı paylaşımı seçenekleri
 - `docker exec` davranışı
-- plugin yönetimi endpoint'leri
-- amaçlanan policy modelinin dışında runtime eylemlerini dolaylı olarak tetikleyebilecek tüm endpoint'ler
+- eklenti yönetimi uç noktaları
+- amaçlanan politika modelinin dışında çalışma zamanı eylemlerini dolaylı olarak tetikleyebilen tüm uç noktalar
 
-Geçmişte, Twistlock'un `authz` plugin'i ve `authobot` gibi basit eğitim amaçlı plugin'ler bu modeli incelemeyi kolaylaştırdı; çünkü policy dosyaları ve kod yolları, endpoint'lerin eylemlerle eşlemesinin gerçekte nasıl uygulandığını gösteriyordu. Assessment çalışmaları için önemli ders, policy yazarının yalnızca en görünür CLI komutlarını değil, tüm API yüzeyini anlaması gerektiğidir.
+Geçmişte, Twistlock'un `authz` eklentisi ve `authobot` gibi basit eğitim amaçlı eklentiler, politika dosyaları ve kod yolları uç nokta-eylem eşlemesinin gerçekte nasıl uygulandığını gösterdiği için bu modeli incelemeyi kolaylaştırıyordu. Değerlendirme çalışmalarında çıkarılması gereken önemli ders, politika yazarının yalnızca en görünür CLI komutlarını değil, API'nin tüm yüzeyini anlaması gerektiğidir.
 
-## Kötüye Kullanım
+## <span class="translation-source-anchor" id="abuse"></span>Kötüye Kullanım
 
-İlk amaç, gerçekte nelerin engellendiğini öğrenmektir. Daemon bir eylemi reddederse hata mesajı genellikle plugin adını leak eder; bu da kullanılan kontrolü belirlemeye yardımcı olur:
+İlk amaç, gerçekte nelerin engellendiğini öğrenmektir. Daemon bir eylemi reddederse hata mesajı çoğu zaman eklentinin adını açığa çıkarır; bu da hangi denetimin kullanıldığını belirlemeye yardımcı olur:
 
 ```bash
 docker ps
@@ -36,9 +36,9 @@ docker run --rm -it --privileged ubuntu:24.04 bash
 docker plugin ls
 ```
 
-Daha kapsamlı endpoint profillemesi gerekiyorsa `docker_auth_profiler` gibi araçlar kullanışlıdır; çünkü eklenti tarafından hangi API rotalarına ve JSON yapılarına gerçekten izin verildiğini denetleme gibi normalde tekrarlayan bir işi otomatikleştirirler.
+Daha kapsamlı uç nokta profillemesine ihtiyacınız varsa `docker_auth_profiler` gibi araçlar yararlıdır; çünkü eklentinin gerçekte hangi API rotalarına ve JSON yapılarına izin verdiğini denetleme gibi aksi hâlde tekrarlayan bir işi otomatikleştirirler.
 
-Ortamda özel bir eklenti kullanılıyorsa ve API ile etkileşim kurabiliyorsanız, hangi nesne alanlarının gerçekten filtrelendiğini listeleyin:
+Ortam özel bir eklenti kullanıyorsa ve API ile etkileşim kurabiliyorsanız, hangi nesne alanlarının gerçekten filtrelendiğini belirleyin:
 
 ```bash
 docker version
@@ -47,11 +47,11 @@ curl --unix-socket /var/run/docker.sock http:/version
 curl --unix-socket /var/run/docker.sock http:/v1.41/containers/json
 ```
 
-Bu kontroller önemlidir çünkü birçok yetkilendirme hatası kavramdan ziyade belirli alanlarla ilgilidir. Bir plugin, eşdeğer API yapısını tamamen engellemeden bir CLI pattern'ini reddedebilir.
+Bu denetimler önemlidir; çünkü birçok yetkilendirme hatası kavramdan ziyade belirli alanlarla ilgilidir. Bir eklenti, eşdeğer API yapısını tamamen engellemeden bir CLI kalıbını reddedebilir.
 
-### Tam Örnek: `docker exec`, Container Oluşturulduktan Sonra Privilege Ekler
+### <span class="translation-source-anchor" id="full-example-docker-exec-adds-privilege-after-container-creation"></span>Tam Örnek: `docker exec` Kapsayıcı Oluşturulduktan Sonra Yetki Ekliyor
 
-Privileged container oluşturmayı engelleyen ancak kısıtlanmamış container oluşturulmasına ve `docker exec` kullanımına izin veren bir policy yine de atlatılabilir:
+Ayrıcalıklı kapsayıcı oluşturmayı engelleyen, ancak kısıtlamasız kapsayıcı oluşturulmasına ve `docker exec` kullanımına izin veren bir politika yine de aşılabilir:
 
 ```bash
 docker run -d --security-opt seccomp=unconfined --security-opt apparmor=unconfined ubuntu:24.04 sleep infinity
@@ -59,15 +59,15 @@ docker ps
 docker exec -it --privileged <container_id> bash
 ```
 
-Daemon ikinci adımı kabul ederse kullanıcı, politika yazarının kısıtlandığını düşündüğü bir container içinde ayrıcalıklı etkileşimli bir süreci ele geçirmiş olur.
+Daemon ikinci adımı kabul ederse kullanıcı, politika yazarının kısıtlandığına inandığı bir kapsayıcının içinde ayrıcalıklı etkileşimli bir süreci yeniden elde etmiş olur.
 
-Çağıran doğrudan Docker socket'ine erişemese bile kısıtlı bir `sudo` kuralı aynı yolu açabilir. Örneğin, root yetkisiyle `/usr/bin/docker exec *` çalıştırma izni, çağıranın Docker'ın `--privileged` ve `--user root` seçeneklerini vermesine olanak tanıyabilir. Yine de çalışan bir container gerekir; bazı Linux sunucularında `docker ps` komutu engellendiğinde container ID'si `containerd-shim` sürecinin komut satırında görülebilir. Bu kuralı bir inceleme ipucu olarak değerlendirin: etkin sudo politikasını, daemon'un yetkilendirme denetimlerini, user namespace'lerini ve sonuçta oluşan sürecin bir host cihazına ya da yazılabilir bir host mount'una erişip erişemediğini doğrulayın. Docker, `exec` seçeneklerini [CLI başvuru belgesinde](https://docs.docker.com/reference/cli/docker/container/exec/) açıklar.
+Kısıtlı bir `sudo` kuralı, çağıran Docker soketine doğrudan erişemese bile aynı yolu açabilir. Örneğin, root yetkisiyle çalıştırılabilen bir `/usr/bin/docker exec *` izni, çağıranın Docker'ın `--privileged` ve `--user root` seçeneklerini sağlamasına olanak tanıyabilir. Çalışan bir kapsayıcı yine de gereklidir; bazı Linux ana makinelerinde `docker ps` komutu reddedildiğinde kapsayıcının kimliği, `containerd-shim` sürecinin komut satırında görülebilir. Kuralı, incelenmesi gereken bir ipucu olarak değerlendirin: etkin sudo politikasını, daemon'ın yetkilendirme denetimlerini, kullanıcı ad alanlarını ve ortaya çıkan sürecin bir ana makine aygıtına veya yazılabilir bir ana makine bağlamasına erişip erişemediğini doğrulayın. Docker, exec seçeneklerini [CLI başvuru belgesinde](https://docs.docker.com/reference/cli/docker/container/exec/) açıklar.
 
-Çağıranın seçtiği bir Compose dosyasını kabul eden, root olarak çalışan bir wrapper; yalnızca `privileged: true` değerini reddetmekle ve bind mount'lar için `:ro` şartı koymakla kalmamalı, [Compose service modelinin](https://docs.docker.com/reference/compose-file/services/) tamamını doğrulamalıdır. `cap_add`, `security_opt`, devices, namespace'ler, build girdileri ve desteklenen tüm volume sözdizimlerini inceleyin. Uygun capabilities ve gevşetilmiş güvenlik kısıtlamaları olan bir container içinden, salt okunur bind mount bile daemon ve kernel politikasına bağlı olarak yazılabilir hâle gelebilir. Yalnızca öneke dayalı host path izin listeleri ve son path bileşeninde yapılan symlink denetimleri de incelenmelidir. Bir sudo kuralı ve doğrudan `docker-compose up` çağrısı olası bir adayı gösterir; açığın kullanılabilir olup olmadığını wrapper'ın etkin doğrulaması ve çalışma zamanı daemon kısıtlamaları belirler.
+Çağıranın seçtiği Compose dosyasını kabul eden ve root olarak çalışan bir sarmalayıcı, yalnızca `privileged: true` değerini reddetmekle ve bağlama noktalarında `:ro` şartı koymakla kalmamalı, [Compose hizmet modelinin](https://docs.docker.com/reference/compose-file/services/) tamamını doğrulamalıdır. `cap_add`, `security_opt`, aygıtları, ad alanlarını, derleme girdilerini ve desteklenen her bir birim söz dizimini inceleyin. Daemon ve çekirdek politikasına bağlı olarak, uygun yeteneklere ve gevşetilmiş güvenlik kısıtlamalarına sahip bir kapsayıcının içinden salt okunur bir bağlama noktası yazılabilir hâle gelebilir. Yalnızca önek eşleşmesine dayanan ana makine yolu izin listelerinin ve son yol bileşenindeki sembolik bağ denetimlerinin de incelenmesi gerekir. Bir sudo kuralı ve sabit bir `docker-compose up` çağrısı, incelenmesi gereken bir adayı belirler; açıktan yararlanılıp yararlanılamayacağını sarmalayıcının etkin doğrulaması ve çalışma zamanı daemon kısıtlamaları belirler.
 
-### Tam Örnek: Raw API Üzerinden Bind Mount
+### <span class="translation-source-anchor" id="full-example-bind-mount-through-raw-api"></span>Tam Örnek: Ham API Üzerinden Bağlama Noktası
 
-Bazı bozuk politikalar yalnızca tek bir JSON biçimini inceler. Root filesystem bind mount'u tutarlı biçimde engellenmiyorsa host yine de mount edilebilir:
+Bazı bozuk politikalar yalnızca tek bir JSON biçimini inceler. Kök dosya sistemi bağlama noktası tutarlı biçimde engellenmiyorsa ana makine yine de bağlanabilir:
 
 ```bash
 docker version
@@ -79,7 +79,7 @@ docker start <container_id>
 docker exec -it <container_id> chroot /host /bin/bash
 ```
 
-Aynı fikir `HostConfig` altında da görünebilir:
+Aynı fikir `HostConfig` altında da görülebilir:
 
 ```bash
 curl --unix-socket /var/run/docker.sock \
@@ -88,11 +88,11 @@ curl --unix-socket /var/run/docker.sock \
   http:/v1.41/containers/create
 ```
 
-Etki, host dosya sisteminden tamamen kaçıştır. İlginç ayrıntı, bypass'ın kernel hatasından değil, eksik policy kapsamından kaynaklanmasıdır.
+Sonuç, ana makinenin tüm dosya sisteminden kaçıştır. Dikkat çekici nokta, aşmanın bir çekirdek hatasından değil, politikanın kapsamının eksik olmasından kaynaklanmasıdır.
 
-### Tam Örnek: Denetlenmeyen Capability Özniteliği
+### <span class="translation-source-anchor" id="full-example-unchecked-capability-attribute"></span>Tam Örnek: Denetlenmeyen Yetenek Özniteliği
 
-Policy, capability ile ilgili bir özniteliği filtrelemeyi unutursa saldırgan, tehlikeli bir capability'yi yeniden kazanabilen bir container oluşturabilir:
+Politika, yetenekle ilgili bir özniteliği filtrelemeyi unutursa saldırgan, tehlikeli bir yeteneği geri kazanan bir kapsayıcı oluşturabilir:
 
 ```bash
 curl --unix-socket /var/run/docker.sock \
@@ -104,11 +104,11 @@ docker exec -it <container_id> bash
 capsh --print
 ```
 
-`CAP_SYS_ADMIN` veya benzer güçte bir capability mevcut olduğunda, [capabilities.md](protections/capabilities.md) ve [privileged-containers.md](privileged-containers.md) dosyalarında açıklanan birçok breakout tekniği kullanılabilir hâle gelir.
+`CAP_SYS_ADMIN` veya benzer ölçüde güçlü bir yetenek mevcut olduğunda, [capabilities.md](protections/capabilities.md) ve [privileged-containers.md](privileged-containers.md) dosyalarında açıklanan birçok kaçış tekniği kullanılabilir hâle gelir.
 
-### Tam Örnek: Plugin'i Devre Dışı Bırakma
+### <span class="translation-source-anchor" id="full-example-disabling-the-plugin"></span>Tam Örnek: Eklentiyi Devre Dışı Bırakma
 
-Plugin yönetimi işlemlerine izin veriliyorsa, en temiz bypass kontrolü tamamen kapatmak olabilir:
+Eklenti yönetimi işlemlerine izin veriliyorsa, en kolay atlatma yolu denetimi tamamen kapatmak olabilir:
 
 ```bash
 docker plugin ls
@@ -117,11 +117,11 @@ docker run --rm -it --privileged -v /:/host ubuntu:24.04 chroot /host /bin/bash
 docker plugin enable <plugin_name>
 ```
 
-Bu, control-plane düzeyinde bir politika hatasıdır. Yetkilendirme katmanı vardır, ancak kısıtlaması gereken kullanıcı bu katmanı devre dışı bırakma iznini hâlâ elinde tutar.
+Bu, kontrol düzlemi düzeyinde bir politika hatasıdır. Yetkilendirme katmanı mevcut olsa da kısıtlaması gereken kullanıcı, bu katmanı devre dışı bırakma iznini hâlâ elinde tutar.
 
-## Kontroller
+## <span class="translation-source-anchor" id="checks"></span>Kontroller
 
-Bu komutlar, bir politika katmanının bulunup bulunmadığını ve eksiksiz mi yoksa yüzeysel mi göründüğünü belirlemeyi amaçlar.
+Bu komutlar, bir politika katmanının mevcut olup olmadığını ve eksiksiz mi yoksa göstermelik mi olduğunu belirlemeyi amaçlar.
 
 ```bash
 docker plugin ls
@@ -130,19 +130,19 @@ docker run --rm -it --privileged ubuntu:24.04 bash
 curl --unix-socket /var/run/docker.sock http:/v1.41/plugins 2>/dev/null
 ```
 
-Burada ilginç olanlar:
+Burada dikkat edilmesi gerekenler:
 
-- Plugin adı içeren erişim reddi mesajları, bir yetkilendirme katmanının varlığını doğrular ve çoğu zaman kullanılan uygulamayı tam olarak ortaya çıkarır.
-- Saldırganın görebildiği bir plugin listesi, devre dışı bırakma veya yeniden yapılandırma işlemlerinin mümkün olup olmadığını anlamak için yeterli olabilir.
-- Yalnızca bariz CLI eylemlerini engelleyip ham API isteklerini engellemeyen bir politika, aksinin kanıtlanmasına kadar aşılabilir kabul edilmelidir.
+- Eklenti adı içeren ret mesajları, bir yetkilendirme katmanının varlığını doğrular ve çoğu zaman kullanılan uygulamayı tam olarak ortaya çıkarır.
+- Saldırganın görebildiği bir eklenti listesi, devre dışı bırakma veya yeniden yapılandırma işlemlerinin mümkün olup olmadığını anlamaya yetebilir.
+- Yalnızca belirgin CLI işlemlerini engelleyen, ancak ham API isteklerini engellemeyen bir politika, aksini kanıtlayana kadar atlatılabilir kabul edilmelidir.
 
-## Çalışma Zamanı Varsayılanları
+## <span class="translation-source-anchor" id="runtime-defaults"></span>Çalışma Zamanı Varsayılanları
 
-| Çalışma zamanı / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma |
+| Çalışma zamanı / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma yöntemleri |
 | --- | --- | --- | --- |
-| Docker Engine | Varsayılan olarak etkin değil | Bir authorization plugin yapılandırılmadıkça daemon erişimi fiilen ya tamamen açıktır ya da tamamen kapalıdır | eksik plugin politikası, allowlist yerine blacklist kullanılması, plugin yönetimine izin verilmesi, alan düzeyinde gözden kaçan noktalar |
-| Podman | Yaygın bir doğrudan eşdeğeri yok | Podman genellikle Docker tarzı authz plugin'leri yerine Unix izinlerine, rootless çalıştırmaya ve API'nin açığa çıkarılmasına ilişkin tercihlere daha fazla dayanır | rootful Podman API'sinin geniş erişime açılması, zayıf socket izinleri |
-| containerd / CRI-O | Farklı bir kontrol modeli | Bu çalışma zamanları genellikle Docker authz plugin'leri yerine socket izinlerine, node güven sınırlarına ve üst katmandaki orkestratör denetimlerine dayanır | socket'in workload'lara bağlanması, node üzerindeki güven varsayımlarının zayıf olması |
-| Kubernetes | Docker authz plugin'leri yerine API server ve kubelet katmanlarında authn/authz kullanır | Cluster RBAC ve admission kontrolleri ana politika katmanıdır | aşırı geniş RBAC, zayıf admission politikası, kubelet veya runtime API'lerinin doğrudan açığa çıkarılması |
+| Docker Engine | Varsayılan olarak etkin değildir | Bir yetkilendirme eklentisi yapılandırılmadıkça arka plan hizmetine erişim fiilen ya hep ya hiç şeklindedir | eksik eklenti politikası, izin listeleri yerine engelleme listeleri, eklenti yönetimine izin verilmesi, alan düzeyindeki kör noktalar |
+| Podman | Yaygın, doğrudan bir karşılığı yoktur | Podman genellikle Docker tarzı yetkilendirme eklentilerinden ziyade Unix izinlerine, rootless çalıştırmaya ve API'yi kullanıma açma kararlarına dayanır | rootful Podman API'sini geniş çapta kullanıma açmak, soket izinlerinin zayıf olması |
+| containerd / CRI-O | Farklı denetim modeli | Bu çalışma ortamları genellikle Docker yetkilendirme eklentileri yerine soket izinlerine, düğümler arasındaki güven sınırlarına ve daha üst katmanlardaki orkestratör denetimlerine dayanır | soketin iş yüklerine bağlanması, düğüm yerelinde zayıf güven varsayımları |
+| Kubernetes | Docker authz eklentilerini değil, API sunucusu ve kubelet katmanlarındaki kimlik doğrulama ve yetkilendirmeyi kullanır | Küme RBAC'i ve kabul denetimleri başlıca politika katmanıdır | aşırı geniş RBAC, zayıf kabul politikası, kubelet veya çalışma zamanı API'lerinin doğrudan açığa çıkarılması |
 
 {{#include ../../../banners/hacktricks-training.md}}

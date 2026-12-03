@@ -1,43 +1,43 @@
-# KIOSK'lardan Kaçış
+# <span class="translation-source-anchor" id="escaping-from-kiosks"></span>KIOSK Uygulamalarından Çıkma
 
 {{#include ../banners/hacktricks-training.md}}
 
 ---
 
-## Fiziksel cihazı kontrol edin
+## <span class="translation-source-anchor" id="check-physical-device"></span>Fiziksel cihazı kontrol edin
 
-| Bileşen     | Eylem                                                              |
-| ----------- | ------------------------------------------------------------------ |
-| Güç düğmesi | Cihazı kapatıp yeniden açmak başlangıç ekranını görünür kılabilir |
-| Güç kablosu | Güç kısa süreliğine kesildiğinde cihazın yeniden başlayıp başlamadığını kontrol edin |
-| USB bağlantı noktaları | Daha fazla kısayol için fiziksel klavye bağlayın             |
-| Ethernet    | Network scan veya sniffing daha ileri exploitation sağlayabilir  |
+| Bileşen      | İşlem                                                              |
+| ------------ | ------------------------------------------------------------------ |
+| Güç düğmesi  | Cihazı kapatıp yeniden açmak başlangıç ekranını gösterebilir       |
+| Güç kablosu  | Güç kısa süreliğine kesildiğinde cihazın yeniden başlayıp başlamadığını kontrol edin |
+| USB portları | Daha fazla kısayol kullanmak için fiziksel bir klavye bağlayın     |
+| Ethernet     | Ağ taraması veya trafik dinleme, daha fazla istismara olanak sağlayabilir |
 
-## GUI uygulaması içindeki olası eylemleri kontrol edin
+## <span class="translation-source-anchor" id="check-for-possible-actions-inside-the-gui-application"></span>GUI uygulaması içinde yapılabilecek işlemleri kontrol edin
 
-**Yaygın Dialoglar**, **dosya kaydetme**, **dosya açma**, yazı tipi veya renk seçme seçenekleridir... Bunların çoğu **tam bir Explorer işlevselliği sunar**. Bu, aşağıdaki seçeneklere erişebiliyorsanız Explorer işlevlerine erişebileceğiniz anlamına gelir:
+**Yaygın iletişim kutuları**, **dosya kaydetme**, **dosya açma**, yazı tipi veya renk seçme gibi seçeneklerde görünür... Bunların çoğu **Explorer'ın tüm işlevlerini sunar**. Bu, şu seçeneklere erişebiliyorsanız Explorer işlevlerini de kullanabileceğiniz anlamına gelir:
 
-- Kapat/Kapat olarak
+- Kapat/Farklı kapat
 - Aç/Birlikte aç
 - Yazdır
-- Export/Import
-- Search
-- Scan
+- Dışa aktar/İçe aktar
+- Ara
+- Tara
 
 Şunları yapıp yapamadığınızı kontrol etmelisiniz:
 
-- Dosyaları değiştirme veya yeni dosyalar oluşturma
-- Symbolic link'ler oluşturma
-- Kısıtlı alanlara erişim sağlama
-- Diğer uygulamaları çalıştırma
+- Dosyaları değiştirmek veya yeni dosyalar oluşturmak
+- Sembolik bağlantılar oluşturmak
+- Kısıtlı alanlara erişmek
+- Başka uygulamaları çalıştırmak
 
-### Komut Çalıştırma
+### <span class="translation-source-anchor" id="command-execution"></span>Komut Çalıştırma
 
-Belki de **`Open with`** seçeneğini kullanarak bir tür shell açabilir/çalıştırabilirsiniz.
+Belki **bir `Open with` seçeneğini kullanarak** bir tür shell açabilir veya çalıştırabilirsiniz.
 
 #### Windows
 
-Örneğin _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ komut çalıştırmak (ve beklenmedik eylemler gerçekleştirmek) için kullanılabilecek daha fazla binary'yi burada bulabilirsiniz: [https://lolbas-project.github.io/](https://lolbas-project.github.io)
+Örneğin _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ Komut çalıştırmak (ve beklenmedik işlemler yapmak) için kullanılabilecek diğer ikili dosyaları burada bulabilirsiniz: [https://lolbas-project.github.io/](https://lolbas-project.github.io)
 
 #### \*NIX \_\_
 
@@ -45,22 +45,22 @@ _bash, sh, zsh..._ Daha fazlası burada: [https://gtfobins.github.io/](https://g
 
 ## Windows
 
-### Path kısıtlamalarını aşma
+### <span class="translation-source-anchor" id="bypassing-path-restrictions"></span>Yol kısıtlamalarını aşma
 
-- **Environment variable'lar**: Birçok environment variable belirli bir path'i gösterir
+- **Ortam değişkenleri**: Belirli yollara işaret eden çok sayıda ortam değişkeni vardır
 - **Diğer protokoller**: _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
-- **Symbolic link'ler**
-- **Kısayollar**: CTRL+N (yeni oturum aç), CTRL+R (komutları çalıştır), CTRL+SHIFT+ESC (Task Manager), Windows+E (Explorer'ı aç), CTRL-B, CTRL-I (Favoriler), CTRL-H (Geçmiş), CTRL-L, CTRL-O (Dosya/Aç Dialog'u), CTRL-P (Yazdırma Dialog'u), CTRL-S (Farklı Kaydet)
-- Gizli Administrative menüsü: CTRL-ALT-F8, CTRL-ESC-F9
+- **Sembolik bağlantılar**
+- **Kısayollar**: CTRL+N (yeni oturum aç), CTRL+R (Komutları Çalıştır), CTRL+SHIFT+ESC (Görev Yöneticisi), Windows+E (Explorer'ı aç), CTRL-B, CTRL-I (Sık Kullanılanlar), CTRL-H (Geçmiş), CTRL-L, CTRL-O (Dosya/Aç iletişim kutusu), CTRL-P (Yazdır iletişim kutusu), CTRL-S (Farklı Kaydet)
+  - Gizli Yönetim menüsü: CTRL-ALT-F8, CTRL-ESC-F9
 - **Shell URI'leri**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
-- **UNC path'leri**: Paylaşılan klasörlere bağlanmak için kullanılan path'ler. Yerel makinenin C$ paylaşımına bağlanmayı denemelisiniz ("\\\127.0.0.1\c$\Windows\System32")
-- **Daha fazla UNC path'i:**
+- **UNC yolları**: Paylaşılan klasörlere bağlanmak için kullanılan yollar. Yerel makinenin C$ paylaşımına bağlanmayı denemelisiniz ("\\\127.0.0.1\c$\Windows\System32")
+  - **Diğer UNC yolları:**
 
 | UNC                       | UNC            | UNC                  |
 | ------------------------- | -------------- | -------------------- |
 | %ALLUSERSPROFILE%         | %APPDATA%      | %CommonProgramFiles% |
 | %COMMONPROGRAMFILES(x86)% | %COMPUTERNAME% | %COMSPEC%            |
-| %HOMEDRIVE%              | %HOMEPATH%     | %LOCALAPPDATA%       |
+| %HOMEDRIVE%               | %HOMEPATH%     | %LOCALAPPDATA%       |
 | %LOGONSERVER%             | %PATH%         | %PATHEXT%            |
 | %ProgramData%             | %ProgramFiles% | %ProgramFiles(x86)%  |
 | %PROMPT%                  | %PSModulePath% | %Public%             |
@@ -68,31 +68,33 @@ _bash, sh, zsh..._ Daha fazlası burada: [https://gtfobins.github.io/](https://g
 | %TMP%                     | %USERDOMAIN%   | %USERNAME%           |
 | %USERPROFILE%             | %WINDIR%       |                      |
 
-### Kısıtlı Desktop Breakout'ları (Citrix/RDS/VDI)
+### <span class="translation-source-anchor" id="restricted-desktop-breakouts-citrixrdsvdi"></span>Kısıtlı Masaüstü Ortamlarından Çıkma (Citrix/RDS/VDI)
 
-- **Dialog-box pivoting**: *Open/Save/Print-to-file* dialog'larını Explorer-lite olarak kullanın. Dosya adı alanında `*.*` / `*.exe` kullanmayı deneyin, **Open in new window** için klasörlere sağ tıklayın ve navigasyonu genişletmek için **Properties → Open file location** seçeneğini kullanın.<sup>[[1]](#references)</sup>
-- **Dialog'lardan execution path'leri oluşturma**: Yeni bir dosya oluşturup adını `.CMD` veya `.BAT` olarak değiştirin ya da `%WINDIR%\System32` (veya `%WINDIR%\System32\cmd.exe` gibi belirli bir binary'ye) işaret eden bir shortcut oluşturun.
-- **Shell launch pivot'ları**: `cmd.exe` dosyasına browse edebiliyorsanız herhangi bir dosyayı **drag-and-drop** ile üzerine bırakarak bir prompt başlatmayı deneyin. Task Manager'a erişilebiliyorsa (`CTRL+SHIFT+ESC`), **Run new task** seçeneğini kullanın.
-- **Task Scheduler bypass**: Interactive shell'ler engellenmiş ancak scheduling'e izin veriliyorsa `cmd.exe` çalıştıran bir task oluşturun (GUI `taskschd.msc` veya `schtasks.exe`).
-- **Zayıf allowlist'ler**: Execution **filename/extension** ile izin veriliyorsa payload'unuzun adını izin verilen bir adla değiştirin. **Directory** ile izin veriliyorsa payload'u izin verilen bir program klasörüne kopyalayıp orada çalıştırın.
-- **Yazılabilir staging path'lerini bulun**: `%TEMP%` ile başlayın ve Sysinternals AccessChk ile yazılabilir klasörleri enumerate edin.
+- **İletişim kutularını geçiş noktası olarak kullanma**: *Aç/Kaydet/Dosyaya yazdır* iletişim kutularını sınırlı bir Explorer gibi kullanın. Dosya adı alanında `*.*` / `*.exe` deneyin, klasörlere sağ tıklayarak **Yeni pencerede aç** seçeneğini kullanın ve gezinme olanaklarını genişletmek için **Özellikler → Dosya konumunu aç** seçeneğini kullanın.<sup>[[1]](#references)</sup>
+- **İletişim kutularından çalıştırma yolları oluşturma**: Yeni bir dosya oluşturup adını `.CMD` veya `.BAT` olarak değiştirin ya da `%WINDIR%\System32` konumunu (veya `%WINDIR%\System32\cmd.exe` gibi belirli bir ikili dosyayı) hedefleyen bir kısayol oluşturun.
+- **Shell başlatmak için geçiş noktaları**: `cmd.exe` konumuna göz atabiliyorsanız bir komut istemi başlatmak için herhangi bir dosyayı üzerine **sürükleyip bırakmayı** deneyin. Görev Yöneticisi'ne erişilebiliyorsa (`CTRL+SHIFT+ESC`), **Yeni görev çalıştır** seçeneğini kullanın.
+- **Görev Zamanlayıcı ile kısıtlamayı aşma**: Etkileşimli shell'ler engellenmiş ancak görev zamanlamaya izin verilmişse `cmd.exe` çalıştıran bir görev oluşturun (GUI üzerinden `taskschd.msc` veya `schtasks.exe`).
+- **Zayıf izin listeleri**: Çalıştırma izni **dosya adına/uzantısına** göre veriliyorsa payload'unuzun adını izin verilen bir adla değiştirin. İzin **dizine** göre veriliyorsa payload'u izin verilen bir program klasörüne kopyalayıp orada çalıştırın.
+- **Yazılabilir hazırlık yolları bulma**: `%TEMP%` ile başlayın ve Sysinternals AccessChk kullanarak yazılabilir klasörleri listeleyin.
+
 ```cmd
 echo %TEMP%
 accesschk.exe -uwdqs Users c:\
 accesschk.exe -uwdqs "Authenticated Users" c:\
 ```
-- **Sonraki adım**: Bir shell elde ederseniz Windows LPE checklist'ine geçin:
+
+- **Sonraki adım**: Bir shell elde ederseniz Windows LPE kontrol listesine geçin:
 {{#ref}}
 ../windows-hardening/checklist-windows-privilege-escalation.md
 {{#endref}}
 
-### Binary'lerinizi İndirin
+### <span class="translation-source-anchor" id="download-your-binaries"></span>İkili Dosyalarınızı İndirin
 
-Console: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
-Explorer: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
-Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
+Konsol: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
+Dosya gezgini: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
+Kayıt defteri düzenleyicisi: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
 
-### Browser'dan filesystem'e erişme
+### <span class="translation-source-anchor" id="accessing-filesystem-from-the-browser"></span>Tarayıcıdan dosya sistemine erişme
 
 | PATH                | PATH              | PATH               | PATH                |
 | ------------------- | ----------------- | ------------------ | ------------------- |
@@ -104,47 +106,47 @@ Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourcef
 | %TEMP%              | %SYSTEMDRIVE%     | %SYSTEMROOT%       | %APPDATA%           |
 | %HOMEDRIVE%         | %HOMESHARE        |                    | <p><br></p>         |
 
-### Kısayollar
+### <span class="translation-source-anchor" id="shortcuts"></span>Klavye Kısayolları
 
-- Sticky Keys – SHIFT'e 5 kez basın
-- Mouse Keys – SHIFT+ALT+NUMLOCK
-- High Contrast – SHIFT+ALT+PRINTSCN
-- Toggle Keys – NUMLOCK'u 5 saniye basılı tutun
-- Filter Keys – sağ SHIFT'i 12 saniye basılı tutun
-- WINDOWS+F1 – Windows Search
-- WINDOWS+D – Desktop'u göster
-- WINDOWS+E – Windows Explorer'ı başlat
-- WINDOWS+R – Run
-- WINDOWS+U – Ease of Access Centre
-- WINDOWS+F – Search
-- SHIFT+F10 – Context Menu
-- CTRL+SHIFT+ESC – Task Manager
+- Yapışkan Tuşlar – SHIFT tuşuna 5 kez basın
+- Fare Tuşları – SHIFT+ALT+NUMLOCK
+- Yüksek Karşıtlık – SHIFT+ALT+PRINTSCN
+- Geçiş Tuşları – NUMLOCK tuşunu 5 saniye basılı tutun
+- Filtre Tuşları – Sağ SHIFT tuşunu 12 saniye basılı tutun
+- WINDOWS+F1 – Windows Arama
+- WINDOWS+D – Masaüstünü Göster
+- WINDOWS+E – Windows Gezgini'ni başlat
+- WINDOWS+R – Çalıştır
+- WINDOWS+U – Erişim Kolaylığı Merkezi
+- WINDOWS+F – Ara
+- SHIFT+F10 – Bağlam Menüsü
+- CTRL+SHIFT+ESC – Görev Yöneticisi
 - CTRL+ALT+DEL – Yeni Windows sürümlerinde açılış ekranı
-- F1 – Help F3 – Search
-- F6 – Address Bar
-- F11 – Internet Explorer içinde full screen'i açıp kapat
-- CTRL+H – Internet Explorer History
-- CTRL+T – Internet Explorer – New Tab
-- CTRL+N – Internet Explorer – New Page
-- CTRL+O – Open File
-- CTRL+S – Save CTRL+N – New RDP / Citrix
+- F1 – Yardım F3 – Ara
+- F6 – Adres Çubuğu
+- F11 – Internet Explorer'da tam ekranı aç veya kapat
+- CTRL+H – Internet Explorer Geçmişi
+- CTRL+T – Internet Explorer – Yeni Sekme
+- CTRL+N – Internet Explorer – Yeni Sayfa
+- CTRL+O – Dosya Aç
+- CTRL+S – Kaydet CTRL+N – Yeni RDP / Citrix
 
-### Kaydırma hareketleri
+### <span class="translation-source-anchor" id="swipes"></span>Kaydırma Hareketleri
 
-- Tüm açık Windows'ları görmek, KIOSK app'ini küçültmek ve doğrudan tüm OS'e erişmek için sol taraftan sağa kaydırın;
-- Action Center'ı açmak, KIOSK app'ini küçültmek ve doğrudan tüm OS'e erişmek için sağ taraftan sola kaydırın;
-- Full screen modunda açılmış bir app için title bar'ı görünür yapmak üzere üst kenardan içeri doğru kaydırın;
-- Full screen app'te taskbar'ı göstermek için alttan yukarı doğru kaydırın.
+- Açık tüm pencereleri görmek, KIOSK uygulamasını simge durumuna küçültmek ve doğrudan işletim sisteminin tamamına erişmek için ekranın solundan sağına kaydırın;
+- Eylem Merkezi'ni açmak, KIOSK uygulamasını simge durumuna küçültmek ve doğrudan işletim sisteminin tamamına erişmek için ekranın sağından soluna kaydırın;
+- Tam ekran modunda açılmış bir uygulamanın başlık çubuğunu görünür kılmak için üst kenardan içeri doğru kaydırın;
+- Tam ekran bir uygulamada görev çubuğunu göstermek için alttan yukarı kaydırın.
 
-### Internet Explorer Tricks
+### <span class="translation-source-anchor" id="internet-explorer-tricks"></span>Internet Explorer Püf Noktaları
 
-#### 'Image Toolbar'
+#### <span class="translation-source-anchor" id="image-toolbar"></span>'Görüntü Araç Çubuğu'
 
-Bir image'a tıklandığında sol üstünde görünen bir toolbar'dır. Explorer'da Save, Print, Mailto ve "My Pictures"ı açma seçeneklerine erişebilirsiniz. Kiosk'un Internet Explorer kullanıyor olması gerekir.
+Görüntüye tıklandığında sol üst köşesinde beliren bir araç çubuğudur. Kaydetme, Yazdırma, Mailto işlemlerini yapabilir ve Explorer'da "Resimlerim" klasörünü açabilirsiniz. Kiosk'un Internet Explorer kullanıyor olması gerekir.
 
-#### Shell Protocol
+#### <span class="translation-source-anchor" id="shell-protocol"></span>Shell Protokolü
 
-Explorer görünümü elde etmek için bu URL'leri yazın:
+Explorer görünümü elde etmek için şu URL'leri yazın:
 
 - `shell:Administrative Tools`
 - `shell:DocumentsLibrary`
@@ -163,46 +165,46 @@ Explorer görünümü elde etmek için bu URL'leri yazın:
 - `Shell:System`
 - `Shell:ControlPanelFolder`
 - `Shell:Windows`
-- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Control Panel
-- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> My Computer
-- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> My Network Places
+- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Denetim Masası
+- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> Bilgisayarım
+- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> Ağ Bağlantılarım
 - `shell:::{871C5380-42A0-1069-A2EA-08002B30309D}` --> Internet Explorer
 
-### File Extension'larını Gösterme
+### <span class="translation-source-anchor" id="show-file-extensions"></span>Dosya Uzantılarını Gösterme
 
-Daha fazla bilgi için bu sayfaya bakın: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
+Daha fazla bilgi için şu sayfaya bakın: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
 
-## Browser tricks
+## <span class="translation-source-anchor" id="browsers-tricks"></span>Tarayıcı püf noktaları
 
-iKat versions yedekleri:
+Yedek iKat sürümleri:
 
 [http://swin.es/k/](http://swin.es/k/)\
 [http://www.ikat.kronicd.net/](http://www.ikat.kronicd.net)
 
-JavaScript kullanarak common dialog oluşturun ve file explorer'a erişin: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
-Source: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
+JavaScript kullanarak bir ortak iletişim kutusu oluşturun ve dosya gezginine erişin: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
+Kaynak: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
 
 ## iPad
 
-### Gestures ve buttons
+### <span class="translation-source-anchor" id="gestures-and-bottoms"></span>Hareketler ve düğmeler
 
-- Dört (veya beş) parmakla yukarı kaydırın / Home button'a çift tıklayın: Multitask görünümünü görüntülemek ve App değiştirmek için
-- Dört veya beş parmakla bir yöne kaydırın: Sonraki/önceki App'e geçmek için
-- Beş parmakla ekranı pinch yapın / Home button'a dokunun / Ekranın altından 1 parmakla hızlıca yukarı kaydırın: Home'a erişmek için
-- Ekranın altından 1 parmakla yalnızca 1-2 inch yavaşça kaydırın: Dock görünür
-- Display'in üstünden 1 parmakla aşağı kaydırın: Bildirimlerinizi görmek için
-- Ekranın sağ üst köşesinden 1 parmakla aşağı kaydırın: iPad Pro'nun control centre'ını görmek için
-- Ekranın solundan 1 parmakla 1-2 inch kaydırın: Today görünümünü görmek için
-- Ekranın merkezinden sağa veya sola 1 parmakla hızlıca kaydırın: Sonraki/önceki App'e geçmek için
-- **iPad +**'in sağ üst köşesindeki On/**Off**/Sleep button'a basılı tutun + Slide to **power off** slider'ını tamamen sağa taşıyın: Kapatmak için
-- **iPad'in sağ üst köşesindeki On/**Off**/Sleep button'a ve Home button'a birkaç saniye basın**: Zorla hard power off yapmak için
-- **iPad'in sağ üst köşesindeki On/**Off**/Sleep button'a ve Home button'a hızlıca basın**: Display'in sol alt köşesinde açılacak bir screenshot almak için. Her iki button'a aynı anda çok kısa süreyle basın; birkaç saniye basılı tutarsanız hard power off gerçekleştirilir.<sup>[[3]](#references)</sup>
+- Dört (veya beş) parmakla yukarı kaydırın / Ana Ekran düğmesine iki kez dokunun: Çoklu görev görünümünü açmak ve uygulama değiştirmek için
+- Dört veya beş parmakla bir yöne ya da diğerine kaydırın: Sonraki/önceki uygulamaya geçmek için
+- Ekranı beş parmakla sıkıştırın / Ana Ekran düğmesine dokunun / Ekranın altından bir parmağınızı hızlıca yukarı kaydırın: Ana Ekran'a erişmek için
+- Bir parmağınızı ekranın altından yalnızca 1-2 inç yukarı kaydırın (yavaşça): Dock görünür
+- Bir parmağınızı ekranın üstünden aşağı kaydırın: Bildirimlerinizi görüntülemek için
+- Bir parmağınızı ekranın sağ üst köşesinden aşağı kaydırın: iPad Pro'nun Denetim Merkezi'ni görmek için
+- Bir parmağınızı ekranın solundan 1-2 inç içeri kaydırın: Bugün görünümünü görmek için
+- Bir parmağınızı ekranın ortasından sağa veya sola hızla kaydırın: Sonraki/önceki uygulamaya geçmek için
+- **iPad +** cihazını kapatmak için sağ üst köşedeki Açma/**Kapama**/Uyku düğmesini basılı tutun ve “**gücü kapat**” sürgüsünü tamamen sağa kaydırın: Gücü kapatmak için
+- Sağ üst köşedeki Açma/**Kapama**/Uyku düğmesine ve **iPad'in Ana Ekran düğmesine birkaç saniye boyunca** basın: Cihazı zorla tamamen kapatmak için
+- iPad'in sağ üst köşesindeki Açık/**Kapalı**/Uyku düğmesine ve **iPad'in Ana Ekran düğmesine hızlıca** basın: Böylece ekranın sol alt köşesinde belirecek bir ekran görüntüsü alırsınız. Her iki düğmeye de aynı anda çok kısa süreyle basın; birkaç saniye basılı tutarsanız cihaz zorla kapatılır.<sup>[[3]](#references)</sup>
 
-### Kısayollar
+### <span class="translation-source-anchor" id="shortcuts-1"></span>Kısayollar
 
-Bir iPad keyboard'ına veya USB keyboard adaptor'ına sahip olmalısınız. Burada yalnızca app'ten çıkmaya yardımcı olabilecek kısayollar gösterilecektir.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Bir iPad klavyeniz veya USB klavye adaptörünüz olmalıdır. Burada yalnızca uygulamadan çıkmanıza yardımcı olabilecek kısayollar gösterilecektir.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-| Key | Name         |
+| Tuş | Ad           |
 | --- | ------------ |
 | ⌘   | Command      |
 | ⌥   | Option (Alt) |
@@ -210,91 +212,91 @@ Bir iPad keyboard'ına veya USB keyboard adaptor'ına sahip olmalısınız. Bura
 | ↩   | Return       |
 | ⇥   | Tab          |
 | ^   | Control      |
-| ←   | Left Arrow   |
-| →   | Right Arrow  |
-| ↑   | Up Arrow     |
-| ↓   | Down Arrow   |
+| ←   | Sol Ok       |
+| →   | Sağ Ok       |
+| ↑   | Yukarı Ok    |
+| ↓   | Aşağı Ok     |
 
-#### System shortcuts
+#### <span class="translation-source-anchor" id="system-shortcuts"></span>Sistem kısayolları
 
-Bu kısayollar, iPad'in kullanımına bağlı olarak visual settings ve sound settings içindir.
+Bu kısayollar, iPad'in kullanımına bağlı olarak görüntü ve ses ayarları içindir.
 
-| Shortcut | Action                                                                         |
+| Kısayol  | İşlem                                                                          |
 | -------- | ------------------------------------------------------------------------------ |
-| F1       | Ekranı karart                                                                    |
-| F2       | Ekranı aydınlat                                                                |
-| F7       | Bir önceki şarkı                                                                  |
-| F8       | Oynat/duraklat                                                                     |
-| F9       | Şarkıyı atla                                                                      |
-| F10      | Sessize al                                                                           |
-| F11      | Sesi azalt                                                                |
-| F12      | Sesi artır                                                                |
-| ⌘ Space  | Kullanılabilir dillerin listesini gösterir; birini seçmek için space bar'a tekrar dokunun. |
+| F1       | Ekranı karart                                                                  |
+| F2       | Ekran parlaklığını artır                                                        |
+| F7       | Bir önceki şarkıya dön                                                         |
+| F8       | Oynat/duraklat                                                                 |
+| F9       | Sonraki şarkıya geç                                                            |
+| F10      | Sesi kapat                                                                     |
+| F11      | Ses düzeyini azalt                                                              |
+| F12      | Ses düzeyini artır                                                              |
+| ⌘ Space  | Kullanılabilir dillerin listesini göster; birini seçmek için boşluk tuşuna tekrar bas. |
 
-#### iPad navigation
+#### <span class="translation-source-anchor" id="ipad-navigation"></span>iPad'de gezinme
 
-| Shortcut                                           | Action                                                  |
+| Kısayol                                            | İşlem                                                   |
 | -------------------------------------------------- | ------------------------------------------------------- |
-| ⌘H                                                 | Home'a git                                              |
-| ⌘⇧H (Command-Shift-H)                              | Home'a git                                              |
+| ⌘H                                                 | Ana Ekran'a git                                         |
+| ⌘⇧H (Command-Shift-H)                              | Ana Ekran'a git                                         |
 | ⌘ (Space)                                          | Spotlight'ı aç                                          |
-| ⌘⇥ (Command-Tab)                                   | Son kullanılan on app'i listele                                 |
-| ⌘\~                                                | Son App'e git                                       |
-| ⌘⇧3 (Command-Shift-3)                              | Screenshot (kaydetmek veya işlem yapmak için sol altta görünür) |
-| ⌘⇧4                                                | Screenshot al ve editor'de aç                    |
-| Press and hold ⌘                                   | App için kullanılabilir kısayolların listesi                 |
-| ⌘⌥D (Command-Option/Alt-D)                         | Dock'u getir                                      |
-| ^⌥H (Control-Option-H)                             | Home button                                             |
-| ^⌥H H (Control-Option-H-H)                         | Multitask bar'ını göster                                      |
-| ^⌥I (Control-Option-i)                             | Item chooser                                            |
-| Escape                                             | Back button                                             |
-| → (Right arrow)                                    | Sonraki item                                               |
-| ← (Left arrow)                                     | Önceki item                                           |
-| ↑↓ (Up arrow, Down arrow)                          | Seçili item'a aynı anda dokun                        |
-| ⌥ ↓ (Option-Down arrow)                            | Aşağı scroll et                                             |
-| ⌥↑ (Option-Up arrow)                               | Yukarı scroll et                                               |
-| ⌥← veya ⌥→ (Option-Left arrow veya Option-Right arrow) | Sola veya sağa scroll et                                    |
-| ^⌥S (Control-Option-S)                             | VoiceOver speech'i aç veya kapat                         |
-| ⌘⇧⇥ (Command-Shift-Tab)                            | Önceki app'e geç                              |
-| ⌘⇥ (Command-Tab)                                   | Original app'e geri dön                         |
-| ←+→, ardından Option + ← veya Option+→                   | Dock'ta gezin                                   |
+| ⌘⇥ (Command-Tab)                                   | Son kullanılan on uygulamayı listele                    |
+| ⌘\~                                                | Son uygulamaya git                                      |
+| ⌘⇧3 (Command-Shift-3)                              | Ekran görüntüsü al (kaydetmek veya üzerinde işlem yapmak için sol altta belirir) |
+| ⌘⇧4                                                | Ekran görüntüsü al ve düzenleyicide aç                  |
+| ⌘ tuşunu basılı tutun                              | Uygulama için kullanılabilir kısayolların listesi       |
+| ⌘⌥D (Command-Option/Alt-D)                         | Dock'u aç                                               |
+| ^⌥H (Control-Option-H)                             | Ana Ekran düğmesi                                       |
+| ^⌥H H (Control-Option-H-H)                         | Çoklu görev çubuğunu göster                             |
+| ^⌥I (Control-Option-i)                             | Öğe seçici                                              |
+| Escape                                             | Geri düğmesi                                            |
+| → (Sağ ok)                                         | Sonraki öğe                                             |
+| ← (Sol ok)                                         | Önceki öğe                                              |
+| ↑↓ (Yukarı ok, Aşağı ok)                           | Seçili öğeye aynı anda dokun                            |
+| ⌥ ↓ (Option-Aşağı ok)                              | Aşağı kaydır                                            |
+| ⌥↑ (Option-Yukarı ok)                              | Yukarı kaydır                                           |
+| ⌥← veya ⌥→ (Option-Sol ok veya Option-Sağ ok)      | Sola veya sağa kaydır                                   |
+| ^⌥S (Control-Option-S)                             | VoiceOver konuşmasını aç veya kapat                     |
+| ⌘⇧⇥ (Command-Shift-Tab)                            | Önceki uygulamaya geç                                   |
+| ⌘⇥ (Command-Tab)                                   | İlk uygulamaya geri dön                                 |
+| ←+→, ardından Option + ← veya Option+→            | Dock'ta gezin                                           |
 
-#### Safari shortcuts
+#### <span class="translation-source-anchor" id="safari-shortcuts"></span>Safari kısayolları
 
-| Shortcut                | Action                                           |
+| Kısayol                 | İşlem                                            |
 | ----------------------- | ------------------------------------------------ |
-| ⌘L (Command-L)          | Location'ı aç                                    |
-| ⌘T                      | Yeni bir tab aç                                   |
-| ⌘W                      | Mevcut tab'ı kapat                            |
-| ⌘R                      | Mevcut tab'ı yenile                          |
-| ⌘.                      | Mevcut tab'ın yüklenmesini durdur                     |
-| ^⇥                      | Sonraki tab'a geç                           |
-| ^⇧⇥ (Control-Shift-Tab) | Önceki tab'a geç                         |
-| ⌘L                      | Değiştirmek üzere text input/URL field'ını seç     |
-| ⌘⇧T (Command-Shift-T)   | Son kapatılan tab'ı aç (birkaç kez kullanılabilir) |
-| ⌘\[                     | Browsing history'de bir sayfa geri git      |
-| ⌘]                      | Browsing history'de bir sayfa ileri git   |
-| ⌘⇧R                     | Reader Mode'u etkinleştir                             |
+| ⌘L (Command-L)          | Konum'u aç                                       |
+| ⌘T                      | Yeni bir sekme aç                                |
+| ⌘W                      | Geçerli sekmeyi kapat                            |
+| ⌘R                      | Geçerli sekmeyi yenile                           |
+| ⌘.                      | Geçerli sekmenin yüklenmesini durdur             |
+| ^⇥                      | Sonraki sekmeye geç                              |
+| ^⇧⇥ (Control-Shift-Tab) | Önceki sekmeye geç                               |
+| ⌘L                      | Değiştirmek için metin girişi/URL alanını seç    |
+| ⌘⇧T (Command-Shift-T)   | Son kapatılan sekmeyi aç (birkaç kez kullanılabilir) |
+| ⌘\[                     | Tarama geçmişinde bir sayfa geri git             |
+| ⌘]                      | Tarama geçmişinde bir sayfa ileri git            |
+| ⌘⇧R                     | Okuyucu Modu'nu etkinleştir                      |
 
-#### Mail shortcuts
+#### <span class="translation-source-anchor" id="mail-shortcuts"></span>Mail kısayolları
 
-| Shortcut                   | Action                       |
-| -------------------------- | ---------------------------- |
-| ⌘L                         | Location'ı aç                |
-| ⌘T                         | Yeni bir tab aç               |
-| ⌘W                         | Mevcut tab'ı kapat               |
-| ⌘R                         | Mevcut tab'ı yenile               |
-| ⌘.                         | Mevcut tab'ın yüklenmesini durdur |
-| ⌘⌥F (Command-Option/Alt-F) | Mailbox'ında ara       |
+| Kısayol                    | İşlem                          |
+| -------------------------- | ------------------------------ |
+| ⌘L                         | Konum'u aç                     |
+| ⌘T                         | Yeni bir sekme aç              |
+| ⌘W                         | Geçerli sekmeyi kapat          |
+| ⌘R                         | Geçerli sekmeyi yenile         |
+| ⌘.                         | Geçerli sekmenin yüklenmesini durdur |
+| ⌘⌥F (Command-Option/Alt-F) | Posta kutunuzda ara            |
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Citrix ve diğer Restricted Desktop Environments'tan çıkış](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
-- [2] [Bana bir browser verin, size bir shell vereyim](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
-- [3] [Bilmeniz gereken yalnızca iPad'e özgü 6 gesture](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
-- [4] [iPad shortcuts guide](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
-- [5] [En iyi iPad Keyboard Shortcuts](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
-- [6] [iPad Keyboard Shortcuts](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
-- [7] [howtohaven.com - Windows Explorer'da File Extension'larını Gösterme](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+- [1] [Citrix ve Diğer Kısıtlı Masaüstü Ortamlarından Çıkma](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
+- [2] [Bana bir tarayıcı verin, size bir shell vereyim](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
+- [3] [Bilmeniz gereken, yalnızca iPad'e özgü 6 hareket](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
+- [4] [iPad kısayolları rehberi](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
+- [5] [En İyi iPad Klavye Kısayolları](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
+- [6] [iPad Klavye Kısayolları](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
+- [7] [howtohaven.com - Windows Gezgini'nde Dosya Uzantılarını Gösterme](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
 
 {{#include ../banners/hacktricks-training.md}}

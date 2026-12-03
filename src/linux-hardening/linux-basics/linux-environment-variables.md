@@ -1,29 +1,29 @@
-# Linux Ortam Değişkenleri
+# <span class="translation-source-anchor" id="linux-environment-variables"></span>Linux Ortam Değişkenleri
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Global değişkenler
+## <span class="translation-source-anchor" id="global-variables"></span>Genel değişkenler
 
-Global değişkenler **alt süreçler** tarafından devralınır.
+Genel değişkenler **devralınır** ve **alt süreçlere** aktarılır.
 
-Geçerli oturumunuz için global bir değişkeni şöyle oluşturabilirsiniz:
+Geçerli oturumunuz için şu şekilde genel bir değişken oluşturabilirsiniz:
 
 ```bash
 export MYGLOBAL="hello world"
 echo $MYGLOBAL #Prints: hello world
 ```
 
-Bu değişkene mevcut oturumlarınız ve bunların alt süreçleri erişebilir.
+Bu değişkene geçerli oturumlarınızdan ve bunların alt süreçlerinden erişilebilir.
 
-Bir değişkeni şu şekilde **kaldırabilirsiniz**:
+Bir değişkeni şu şekilde **kaldırabilirsiniz** :
 
 ```bash
 unset MYGLOBAL
 ```
 
-## Yerel değişkenler
+## <span class="translation-source-anchor" id="local-variables"></span>Yerel değişkenler
 
-**Yerel değişkenlere** yalnızca **geçerli shell/script** tarafından **erişilebilir**.
+**Yerel değişkenlere** yalnızca **geçerli kabuk/komut dosyası** tarafından **erişilebilir** .
 
 ```bash
 LOCAL="my local"
@@ -31,7 +31,7 @@ echo $LOCAL
 unset LOCAL
 ```
 
-## Geçerli değişkenleri listeleme
+## <span class="translation-source-anchor" id="list-current-variables"></span>Geçerli değişkenleri listeleme
 
 ```bash
 set
@@ -41,44 +41,44 @@ cat /proc/$$/environ
 cat /proc/`python -c "import os; print(os.getppid())"`/environ
 ```
 
-`/proc/*/environ` içerikleri **NUL ile ayrılmıştır**, bu nedenle bu varyantları okumak genellikle daha kolaydır:
+`/proc/*/environ` içeriğindeki değerler **NUL ile ayrılmıştır**, bu nedenle aşağıdaki yöntemleri okumak genellikle daha kolaydır:
 
 ```bash
 tr '\0' '\n' </proc/$$/environ | sort -u
 tr '\0' '\n' </proc/<PID>/environ | sort -u
 ```
 
-Devralınan ortamlar içinde **credentials** veya **ilginç servis yapılandırmaları** arıyorsanız [Linux Post Exploitation](../post-exploitation/README.md) sayfasına da bakın.
+Devralınan ortamlarda **kimlik bilgileri** veya **ilginç hizmet yapılandırmaları** arıyorsanız [Linux Sızma Sonrası](../post-exploitation/README.md) bölümüne de göz atın.
 
-## Yaygın değişkenler
+## <span class="translation-source-anchor" id="common-variables"></span>Yaygın değişkenler
 
 Kaynak: [https://geek-university.com/linux/common-environment-variables/](https://geek-university.com/linux/common-environment-variables/).<sup>[[5]](#references)</sup>
 
-- **DISPLAY** – **X** tarafından kullanılan ekran. Bu değişken genellikle **:0.0** olarak ayarlanır; bu, mevcut bilgisayardaki ilk ekran anlamına gelir.
+- **DISPLAY** – **X** tarafından kullanılan ekran. Bu değişken genellikle **:0.0** olarak ayarlanır; bu da geçerli bilgisayardaki ilk ekran anlamına gelir.
 - **EDITOR** – kullanıcının tercih ettiği metin düzenleyicisi.
-- **HISTFILESIZE** – geçmiş dosyasındaki maksimum satır sayısı.
-- **HISTSIZE** – kullanıcı oturumunu sonlandırdığında geçmiş dosyasına eklenen satır sayısı.
+- **HISTFILESIZE** – geçmiş dosyasındaki en fazla satır sayısı.
+- **HISTSIZE** – kullanıcı oturumunu bitirdiğinde geçmiş dosyasına eklenen satır sayısı.
 - **HOME** – ana dizininiz.
-- **HOSTNAME** – bilgisayarın ana makine adı.
-- **LANG** – mevcut diliniz.
+- **HOSTNAME** – bilgisayarın ana bilgisayar adı.
+- **LANG** – geçerli diliniz.
 - **MAIL** – kullanıcının posta kuyruğunun konumu. Genellikle **/var/spool/mail/USER**.
-- **MANPATH** – kılavuz sayfalarını aramak için kullanılacak dizinlerin listesi.
+- **MANPATH** – kılavuz sayfalarının aranacağı dizinlerin listesi.
 - **OSTYPE** – işletim sisteminin türü.
-- **PS1** – bash'teki varsayılan istem.
-- **PATH** – dosyanın göreli veya mutlak yolunu değil, yalnızca adını belirterek çalıştırmak istediğiniz ikili dosyaları içeren tüm dizinlerin yollarını saklar.
-- **PWD** – mevcut çalışma dizini.
-- **SHELL** – mevcut komut kabuğunun yolu (örneğin, **/bin/bash**).
-- **TERM** – mevcut terminal türü (örneğin, **xterm**).
+- **PS1** – bash'teki varsayılan komut istemi.
+- **PATH** – yalnızca dosya adını belirterek ve göreli ya da mutlak yol kullanmadan çalıştırmak istediğiniz ikili dosyaları içeren tüm dizinlerin yollarını tutar.
+- **PWD** – geçerli çalışma dizini.
+- **SHELL** – geçerli komut kabuğunun yolu (örneğin, **/bin/bash**).
+- **TERM** – geçerli terminal türü (örneğin, **xterm**).
 - **TZ** – saat diliminiz.
-- **USER** – mevcut kullanıcı adınız.
+- **USER** – geçerli kullanıcı adınız.
 
-## Hacking için ilginç değişkenler
+## <span class="translation-source-anchor" id="interesting-variables-for-hacking"></span>Bilgisayar korsanlığı açısından ilginç değişkenler
 
-Her değişken aynı derecede kullanışlı değildir. Saldırgan bakış açısıyla **arama yollarını**, **başlangıç dosyalarını**, **dinamik bağlayıcı davranışını** veya **denetim/günlük kaydını** değiştiren değişkenlere öncelik verin.
+Her değişken aynı derecede kullanışlı değildir. Saldırgan bakış açısından **arama yollarını**, **başlangıç dosyalarını**, **dinamik bağlayıcının davranışını** veya **denetim/günlük kaydını** değiştiren değişkenlere öncelik verin.
 
 ### **HISTFILESIZE**
 
-Bu değişkenin **değerini 0 olarak değiştirin**; böylece **oturumunuzu sonlandırdığınızda** **geçmiş dosyası** (\~/.bash_history) **0 satıra kısaltılır**.
+**Bu değişkenin değerini 0 olarak değiştirin**; böylece **oturumunuzu sonlandırdığınızda** **geçmiş dosyası** (\~/.bash_history) **0 satıra kısaltılır**.
 
 ```bash
 export HISTFILESIZE=0
@@ -86,7 +86,7 @@ export HISTFILESIZE=0
 
 ### **HISTSIZE**
 
-Bu değişkenin **değerini 0 olarak değiştirin**; böylece komutlar **bellekteki geçmişte tutulmaz** ve **geçmiş dosyasına** (\~/.bash_history) yazılmaz.
+**Bu değişkenin değerini 0 olarak değiştirin**; böylece komutlar **bellekteki geçmişte tutulmaz** ve **geçmiş dosyasına** (\~/.bash_history) yazılmaz.
 
 ```bash
 export HISTSIZE=0
@@ -94,7 +94,7 @@ export HISTSIZE=0
 
 ### **HISTCONTROL**
 
-Bu değişkenin **değeri `ignorespace` veya `ignoreboth` olarak ayarlanmışsa**, başına fazladan boşluk eklenen hiçbir komut geçmişe kaydedilmez.
+**Bu değişkenin değeri `ignorespace` veya `ignoreboth` olarak ayarlanırsa**, başına fazladan bir boşluk eklenen hiçbir komut geçmişe kaydedilmez.
 
 ```bash
 export HISTCONTROL=ignorespace
@@ -107,37 +107,37 @@ $  echo "not to save"
 
 ### **HISTFILE**
 
-**History dosyasını** **`/dev/null`** konumuna yönlendirin veya tamamen unset edin. Bu, genellikle yalnızca history boyutunu değiştirmekten daha güvenilirdir.
+**Geçmiş dosyasını** **`/dev/null`** olarak ayarlayın veya değişkeni tamamen kaldırın. Bu genellikle yalnızca geçmiş boyutunu değiştirmekten daha güvenilirdir.
 
 ```bash
 export HISTFILE=/dev/null
 unset HISTFILE
 ```
 
-### http_proxy & https_proxy
+### <span class="translation-source-anchor" id="http_proxy--https_proxy"></span>http_proxy ve https_proxy
 
-İşlemler, **http veya https** üzerinden internete bağlanmak için burada tanımlanan **proxy**’yi kullanır.
+İşlemler, **http veya https** üzerinden internete bağlanmak için burada belirtilen **proxy'yi** kullanır.
 
 ```bash
 export http_proxy="http://10.10.10.10:8080"
 export https_proxy="http://10.10.10.10:8080"
 ```
 
-### all_proxy & no_proxy
+### <span class="translation-source-anchor" id="all_proxy--no_proxy"></span>all_proxy ve no_proxy
 
-- `all_proxy`: bunu dikkate alan araçlar/protokoller için varsayılan proxy.
-- `no_proxy`: doğrudan bağlanması gereken ana makineler/etki alanları/CIDR'ler için bypass listesi.
+- `all_proxy`: bu ayarı dikkate alan araçlar/protokoller için varsayılan proxy.
+- `no_proxy`: doğrudan bağlanması gereken ana makineler/alan adları/CIDR'ler için atlama listesi.
 
 ```bash
 export all_proxy="socks5h://10.10.10.10:1080"
 export no_proxy="localhost,127.0.0.1,.corp.local,10.0.0.0/8"
 ```
 
-Hem küçük hem de büyük harfli biçimler kullanılabilir; bu, araca bağlıdır (`http_proxy`/`HTTP_PROXY`, `no_proxy`/`NO_PROXY`).
+Araca bağlı olarak küçük ve büyük harfli biçimlerin ikisi de kullanılabilir (`http_proxy`/`HTTP_PROXY`, `no_proxy`/`NO_PROXY`).
 
-### SSL_CERT_FILE & SSL_CERT_DIR
+### <span class="translation-source-anchor" id="ssl_cert_file--ssl_cert_dir"></span>SSL_CERT_FILE ve SSL_CERT_DIR
 
-Süreçler, **bu ortam değişkenlerinde** belirtilen sertifikalara güvenir. Bu, **`curl`**, **`git`**, Python HTTP istemcileri veya paket yöneticileri gibi araçların saldırganın kontrolündeki bir CA'ya güvenmesini sağlamak için kullanışlıdır (örneğin, bir interception proxy'sini meşru göstermek için).
+İşlemler, **bu ortam değişkenlerinde** belirtilen sertifikalara güvenir. Bu, **`curl`**, **`git`**, Python HTTP istemcileri veya paket yöneticileri gibi araçların saldırganın denetimindeki bir CA'ya güvenmesini sağlamak için kullanışlıdır (örneğin, araya giren bir proxy'yi meşru göstermek için).
 
 ```bash
 export SSL_CERT_FILE=/path/to/ca-bundle.pem
@@ -146,7 +146,7 @@ export SSL_CERT_DIR=/path/to/ca-certificates
 
 ### **PATH**
 
-Ayrıcalıklı bir wrapper/script komutları **mutlak yollar kullanmadan** çalıştırıyorsa, `PATH` içindeki **saldırganın kontrolündeki ilk dizin** öncelik kazanır. Bu, `sudo`, cron işleri, shell wrapper’ları ve özel SUID yardımcı araçlarındaki birçok **PATH hijack** tekniğinin temelini oluşturur. `env_keep+=PATH`, zayıf `secure_path` ayarlarını veya `tar`, `service`, `cp`, `python` gibi komutları adlarıyla çağıran wrapper’ları araştırın.
+Ayrıcalıklı bir sarmalayıcı/betik komutları **mutlak yollar olmadan** çalıştırıyorsa, `PATH` içindeki **saldırganın kontrolündeki ilk dizin** kazanır. Bu, `sudo`, cron işleri, kabuk sarmalayıcıları ve özel SUID yardımcı programlarında görülen birçok **PATH ele geçirme** saldırısının temelidir. `env_keep+=PATH`, zayıf `secure_path` ayarlarını veya `tar`, `service`, `cp`, `python` vb. komutları adlarıyla çağıran sarmalayıcıları arayın.
 
 ```bash
 mkdir -p /dev/shm/bin
@@ -159,11 +159,11 @@ chmod +x /dev/shm/bin/tar
 PATH=/dev/shm/bin:$PATH vulnerable-wrapper
 ```
 
-`PATH`'i kötüye kullanan tam privilege-escalation zincirleri için [Linux Privilege Escalation](linux-privilege-escalation/README.md) sayfasına bakın.
+`PATH`'i kötüye kullanan tam ayrıcalık yükseltme zincirleri için [Linux Ayrıcalık Yükseltme](linux-privilege-escalation/README.md) sayfasına bakın.
 
-### **HOME & XDG_CONFIG_HOME**
+### <span class="translation-source-anchor" id="home--xdg_config_home"></span>**HOME ve XDG_CONFIG_HOME**
 
-`HOME` yalnızca bir dizin başvurusu değildir: birçok araç `$HOME` veya `$XDG_CONFIG_HOME` içinden **dotfiles**, **plugins** ve **kullanıcı başına yapılandırmaları** otomatik olarak yükler. Ayrıcalıklı bir iş akışı bu değerleri koruyorsa, **config injection** ikili dosya ele geçirmeden daha kolay olabilir.
+`HOME` yalnızca bir dizin başvurusu değildir: birçok araç `$HOME` veya `$XDG_CONFIG_HOME` konumlarından **nokta dosyalarını**, **eklentileri** ve **kullanıcıya özel yapılandırmaları** otomatik olarak yükler. Ayrıcalıklı bir iş akışı bu değerleri koruyorsa, **yapılandırma enjeksiyonu** ikili dosya ele geçirmeden daha kolay olabilir.
 
 ```bash
 export HOME=/dev/shm/fakehome
@@ -171,17 +171,17 @@ export XDG_CONFIG_HOME=/dev/shm/fakehome/.config
 mkdir -p "$XDG_CONFIG_HOME"
 ```
 
-İlgi çekici hedefler arasında `.gitconfig`, `.wgetrc`, `.curlrc`, `.inputrc`, `.pythonrc.py` ve `.terraformrc` gibi araçlara özgü dosyalar bulunur.
+İlgi çekici hedefler arasında `.gitconfig`, `.wgetrc`, `.curlrc`, `.inputrc`, `.pythonrc.py` ve `.terraformrc` gibi araca özel dosyalar bulunur.
 
-### **LD_PRELOAD, LD_LIBRARY_PATH & LD_AUDIT**
+### <span class="translation-source-anchor" id="ld_preload-ld_library_path--ld_audit"></span>**LD_PRELOAD, LD_LIBRARY_PATH ve LD_AUDIT**
 
 Bu değişkenler **dinamik bağlayıcıyı** etkiler:
 
-- `LD_PRELOAD`: Ek paylaşılan nesnelerin önce yüklenmesini zorlar.
-- `LD_LIBRARY_PATH`: Kütüphane arama dizinlerini başa ekler.
-- `LD_AUDIT`: Kütüphane yüklemesini ve sembol çözümlemesini izleyen denetçi kütüphanelerini yükler.
+- `LD_PRELOAD`: ek paylaşımlı nesnelerin önce yüklenmesini zorlar.
+- `LD_LIBRARY_PATH`: kitaplık arama dizinlerini öne ekler.
+- `LD_AUDIT`: kitaplık yüklemesini ve sembol çözümlemesini izleyen denetçi kitaplıklarını yükler.
 
-Ayrıcalıklı bir komut bu değişkenleri koruyorsa **hooking**, **instrumentation** ve **privilege escalation** için son derece değerlidirler. **secure-execution** modunda (`AT_SECURE`; ör. setuid/setgid/capabilities), yükleyici bu değişkenlerin çoğunu kaldırır veya kısıtlar. Ancak bu erken yükleyici aşamasındaki parser hataları, hedef programdan **önce** çalıştıkları için hâlâ büyük etkiye sahiptir.<sup>[[2]](#references)</sup>
+Ayrıcalıklı bir komut bunları koruyorsa, **kancalama**, **araçlandırma** ve **ayrıcalık yükseltme** için son derece değerlidirler. **Güvenli yürütme** kipinde (`AT_SECURE`; ör. setuid/setgid/yetenekler), yükleyici bu değişkenlerin çoğunu siler veya kısıtlar. Ancak bu erken yükleyici aşamasındaki ayrıştırıcı hataları yine de ciddi etkiye sahiptir; çünkü hedef programdan **önce** çalışırlar.<sup>[[2]](#references)</sup>
 
 ```bash
 env | grep -E '^LD_'
@@ -192,17 +192,17 @@ ldso=$(ls /lib64/ld-linux-*.so.* /lib/*-linux-gnu/ld-linux-*.so.* 2>/dev/null | 
 
 ### **GLIBC_TUNABLES**
 
-`GLIBC_TUNABLES`, glibc'nin erken aşamadaki davranışını değiştirir (örneğin allocator tunable'larını) ve exploit laboratuvarlarında çok kullanışlıdır. **Dynamic loader bu değişkeni çok erken ayrıştırdığı** için güvenlik açısından da önemlidir. 2023'teki **Looney Tunables** hatası, loader'da ayrıştırılan tek bir environment variable'ın SUID programlarına karşı **yerel ayrıcalık yükseltme primitive'i** hâline gelebileceğini hatırlattı.<sup>[[6]](#references)</sup>
+`GLIBC_TUNABLES`, glibc'nin başlangıçtaki davranışını değiştirir (örneğin ayırıcı ayarlarını) ve açıklardan yararlanma laboratuvarlarında çok kullanışlıdır. Güvenlik açısından da önemlidir; çünkü **dinamik yükleyici bunu çok erken ayrıştırır**. 2023'teki **Looney Tunables** hatası, yükleyicide ayrıştırılan tek bir ortam değişkeninin SUID programlarına karşı **yerel ayrıcalık yükseltme olanağına** dönüşebileceğini hatırlattı.<sup>[[6]](#references)</sup>
 
-CVE-2023-4911 için, **kurulu dağıtım paketinin sürümünü** vendor'ın düzeltilmiş sürümüyle karşılaştırın ve yeni süreçler için gerçekten hangi loader'ın kullanıldığını doğrulayın. Yalnızca upstream sürüm dizgesine güvenmek doğru değildir: Debian, etkilenen parser'ı 2.31 paketine backport ederken bazı dağıtımlar upstream sürüm numarasını değiştirmeden düzeltmeleri backport etti. Ayrıca ayrıcalık geçişinin gerçekleşmesi için kimlik değişimi `NoNewPrivs`, `nosuid` mount'u veya başka bir mitigation tarafından engellenmeyen, ayrıcalıklı bir hedef executable gerekir. Pasif enumeration sırasında bozuk bir `GLIBC_TUNABLES` çökme testini çalıştırmaktan kaçının. Sürüme göre etkilenme durumunu [Ubuntu tracker](https://ubuntu.com/security/CVE-2023-4911), [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2023-4911) ve [Red Hat advisory](https://access.redhat.com/security/cve/cve-2023-4911) üzerinden kontrol edin; Ubuntu'nun [security notice](https://ubuntu.com/security/notices/USN-6409-1) güncellemeden sonra yeniden başlatma gerektiğini de belirtir.
+CVE-2023-4911 için **kurulu dağıtım paketi sürümünü** üreticisinin düzeltilmiş sürümüyle karşılaştırın ve yeni işlemler tarafından gerçekten hangi yükleyicinin kullanıldığını doğrulayın. Yalnızca üst kaynak sürüm dizesine güvenmek doğru değildir: Debian, etkilenen ayrıştırıcıyı 2.31 paketine geriye dönük olarak ekledi; diğer dağıtımlar ise üst kaynak sürüm numarasını değiştirmeden düzeltmeleri geriye taşıdı. Uygulanabilir bir ayrıcalık geçişi için ayrıca kimlik değişikliği `NoNewPrivs`, `nosuid` bağlaması veya başka bir azaltım tarafından engellenmeyen, ayrıcalıklı ve çalıştırılabilir bir hedef gerekir. Pasif keşif sırasında hatalı biçimlendirilmiş bir `GLIBC_TUNABLES` çökme sondası çalıştırmaktan kaçının. Sürüme özgü uygulanabilirlik için [Ubuntu izleyicisine](https://ubuntu.com/security/CVE-2023-4911), [Debian izleyicisine](https://security-tracker.debian.org/tracker/CVE-2023-4911) ve [Red Hat güvenlik duyurusuna](https://access.redhat.com/security/cve/cve-2023-4911) bakın; Ubuntu'nun [güvenlik bildirimi](https://ubuntu.com/security/notices/USN-6409-1) güncellemeden sonra yeniden başlatma da gerektiriyor.
 
 ```bash
 GLIBC_TUNABLES=glibc.malloc.tcache_count=0 ./binary
 ```
 
-### **BASH_ENV & ENV**
+### <span class="translation-source-anchor" id="bash_env--env"></span>**BASH_ENV ve ENV**
 
-**Bash** **etkileşimsiz** olarak başlatılırsa, hedef betiği çalıştırmadan önce `BASH_ENV` değerini kontrol eder ve belirtilen dosyayı kaynak olarak çalıştırır. Bash `sh` olarak çağrıldığında veya POSIX tarzı etkileşimli modda çalıştırıldığında `ENV` değişkenine de başvurulabilir. Bu, ortam saldırganın kontrolündeyse bir shell wrapper'ını code execution'a dönüştürmenin klasik bir yoludur.
+**Bash** **etkileşimsiz** olarak başlatılırsa, hedef betiği çalıştırmadan önce `BASH_ENV`'i denetler ve belirtilen dosyayı kaynak olarak yükler. Bash `sh` olarak çağrıldığında veya POSIX tarzı etkileşimli kipte, `ENV` değişkenine de başvurulabilir. Ortam değişkenlerinin saldırganın denetiminde olması durumunda, bir kabuk sarmalayıcısını kod çalıştırma aracına dönüştürmenin klasik bir yoludur.
 
 ```bash
 cat > /tmp/pre.sh <<'EOF'
@@ -211,11 +211,11 @@ EOF
 BASH_ENV=/tmp/pre.sh bash -c 'echo target'
 ```
 
-Bash, **gerçek/etkin kimlikler farklı olduğunda** bu başlangıç dosyalarını yok sayar; `-p` etkin kimliği korur ancak bu başlangıç dosyalarını etkinleştirmez, dolayısıyla tam davranış wrapper'ın shell'i nasıl başlattığına bağlıdır. Bash'i başlatmadan **önce** `setuid()`/`setgid()` çağıran ayrıcalıklı wrapper'lara dikkat edin: kimlikler yeniden eşleştiğinde Bash, aksi durumda yok sayacağı `BASH_ENV`, `ENV` ve ilgili shell durumuna güvenebilir.<sup>[[1]](#references)</sup>
+Bash, **gerçek ve etkin kimlikler farklı** olduğunda bu başlangıç dosyalarını yok sayar; `-p` etkin kimliği korur ancak bu başlangıç dosyalarını etkinleştirmez. Bu nedenle kesin davranış, sarmalayıcının kabuğu nasıl çağırdığına bağlıdır. Bash'i başlatmadan **önce** `setuid()`/`setgid()` çağıran ayrıcalıklı sarmalayıcılara dikkat edin: kimlikler yeniden eşitlendiğinde Bash, normalde yok sayacağı `BASH_ENV`, `ENV` ve ilgili kabuk durumuna güvenebilir.<sup>[[1]](#references)</sup>
 
-### **PS4 + SHELLOPTS (xtrace)**
+### <span class="translation-source-anchor" id="ps4--shellopts-xtrace"></span>**PS4 ve SHELLOPTS (xtrace)**
 
-Bash, **xtrace** etkin olarak çalıştığında `PS4`'ü genişletir ve izlenen her komuttan önce yazdırır. `PS4`, prompt gibi genişletildiğinden içindeki bir **command substitution** çalıştırılır. Önemlisi, `xtrace` yalnızca ortamdan `SHELLOPTS=xtrace` dışa aktarılarak etkinleştirilebilir — komut satırında `-x` gerekmez — bu nedenle kurbanın çalıştırdığı herhangi bir Bash script'i code execution'a yol açar.<sup>[[7]](#references)</sup>
+Bash, **xtrace** etkin durumdayken `PS4`'ü genişletir ve izlenen her komuttan önce yazdırır. `PS4` bir istem gibi genişletildiğinden, içindeki **komut ikamesi** yürütülür. Önemli nokta şu ki, xtrace yalnızca ortamdan `SHELLOPTS=xtrace` dışa aktarılarak etkinleştirilebilir — komut satırında `-x` kullanmak gerekmez — bu nedenle kurbanın çalıştırdığı herhangi bir Bash betiği kod çalıştırmaya dönüşür.<sup>[[7]](#references)</sup>
 
 ```bash
 echo 'echo target' > /tmp/victim.sh
@@ -228,19 +228,19 @@ cat /tmp/ps4-executed
 PS4='$(touch /tmp/ps4-x)' bash -x /tmp/victim.sh
 ```
 
-`PS4`, xtrace etkin olana kadar hiçbir şey yapmaz (`SHELLOPTS=xtrace`, `set -x` veya `bash -x`); Bash, `BASH_ENV` gibi ayrıcalıklı/setuid bağlamlarda `SHELLOPTS` değişkenini de kaldırır.
+`PS4`, xtrace etkin olana kadar hiçbir şey yapmaz (`SHELLOPTS=xtrace`, `set -x` veya `bash -x`); ayrıcalıklı/setuid bağlamlarında Bash, `BASH_ENV` gibi `SHELLOPTS`'u da temizler.
 
-### **PYTHONPATH, PYTHONHOME, PYTHONSTARTUP, PYTHONINSPECT & PYTHONBREAKPOINT**
+### <span class="translation-source-anchor" id="pythonpath-pythonhome-pythonstartup-pythoninspect--pythonbreakpoint"></span>**PYTHONPATH, PYTHONHOME, PYTHONSTARTUP, PYTHONINSPECT ve PYTHONBREAKPOINT**
 
-Bu değişkenler Python'ın nasıl başlatıldığını değiştirir:
+Bu değişkenler Python'un başlatılma biçimini değiştirir:
 
-- `PYTHONPATH`: import arama yollarını öne ekler.
-- `PYTHONHOME`: standart kütüphane ağacının konumunu değiştirir.
-- `PYTHONSTARTUP`: etkileşimli istemden önce bir dosya çalıştırır.
-- `PYTHONINSPECT=1`: bir script tamamlandıktan sonra etkileşimli moda geçer.
-- `PYTHONBREAKPOINT`: kod `breakpoint()` noktasına ulaştığında çağrılan `package.module.callable` (ve modülü import edilir).<sup>[[8]](#references)</sup>
+- `PYTHONPATH`: içe aktarma arama yollarını öne ekler.
+- `PYTHONHOME`: standart kitaplık ağacının konumunu değiştirir.
+- `PYTHONSTARTUP`: etkileşimli istemden önce bir dosyayı yürütür.
+- `PYTHONINSPECT=1`: bir betik tamamlandıktan sonra etkileşimli kipe geçer.
+- `PYTHONBREAKPOINT`: kod `breakpoint()`'e ulaştığında `package.module.callable` çağrılır (ve modülü içe aktarılır).<sup>[[8]](#references)</sup>
 
-Bu değişkenler, Python'ı kontrol edilebilir bir ortamla çağıran bakım script'lerine, debugger'lara, shell'lere ve wrapper'lara karşı kullanışlıdır. `python -E` ve `python -I`, tüm `PYTHON*` değişkenlerini yok sayar.
+Denetlenebilir bir ortamla Python'ı çağıran bakım betiklerine, hata ayıklayıcılara, kabuklara ve sarmalayıcılara karşı kullanışlıdırlar. `python -E` ve `python -I`, tüm `PYTHON*` değişkenlerini yok sayar.
 
 ```bash
 mkdir -p /tmp/pylib
@@ -253,20 +253,20 @@ printf 'import sys\nbreakpoint(*sys.argv[1:])\n' > /tmp/bp.py
 PYTHONBREAKPOINT='os.system' python3 /tmp/bp.py 'id'   # requires the code to hit breakpoint()
 ```
 
-Yakın tarihli gerçek dünya örneklerinden biri, 2024'te Ubuntu/Debian sistemlerinde görülen **needrestart** LPE'siydi: root sahibi tarayıcı, ayrıcalıksız bir sürecin `PYTHONPATH` değerini `/proc/<PID>/environ` üzerinden kopyalıyor ve ardından Python'ı çalıştırıyordu. Yayımlanan exploit, saldırganın kontrolündeki yola `importlib/__init__.so` yerleştiriyordu; böylece Python, yardımcı programın sabit kodlanmış betiği devreye girmeden önce kendi başlatma sürecinde saldırgan kodunu çalıştırıyordu.<sup>[[3]](#references)</sup>
+Yakın tarihli gerçek dünya örneklerinden biri, 2024'te Ubuntu/Debian sistemlerini etkileyen **needrestart** LPE'siydi: root sahibi tarayıcı, ayrıcalıksız bir sürecin `PYTHONPATH` değişkenini `/proc/<PID>/environ` üzerinden kopyaladı ve ardından Python'ı çalıştırdı. Yayımlanan istismar, saldırganın denetimindeki yola `importlib/__init__.so` yerleştirerek Python'ın kendi başlatma işlemi sırasında, yardımcının sabit kodlanmış betiği önem kazanmadan önce saldırgan kodunu çalıştırmasını sağladı.<sup>[[3]](#references)</sup>
 
-### **PERL5OPT & PERL5LIB**
+### <span class="translation-source-anchor" id="perl5opt--perl5lib"></span>**PERL5OPT ve PERL5LIB**
 
 Perl'de de aynı derecede kullanışlı başlangıç değişkenleri vardır:
 
-- `PERL5LIB`: Kütüphane dizinlerini arama yolunun başına ekler.
-- `PERL5OPT`: Her `perl` komut satırında yer alıyormuş gibi seçenekler ekler.
+- `PERL5LIB`: kütüphane dizinlerini başa ekler.
+- `PERL5OPT`: her `perl` komut satırında bulunuyormuş gibi anahtarlar ekler.
 
-Bunlar, hedef betik ilginç bir şey yapmaya başlamadan önce **otomatik modül yüklemeyi** zorlayabilir veya yorumlayıcının davranışını değiştirebilir. Perl, **taint / setuid / setgid** bağlamlarında bu değişkenleri yok sayar; ancak normal root tarafından çalıştırılan wrapper'lar, CI işleri, yükleyiciler ve özel sudoers kuralları için hâlâ önemlidir.
+Bu, **otomatik modül yüklemesini** zorlayabilir veya hedef betik ilginç bir şey yapmadan önce yorumlayıcının davranışını değiştirebilir. Perl bu değişkenleri **taint / setuid / setgid** bağlamlarında yok sayar; ancak normal root yetkisiyle çalışan sarmalayıcılar, CI işleri, yükleyiciler ve özel sudoers kuralları için hâlâ büyük önem taşırlar.
 
-Bir sudo kuralı ortam değişkenlerinin üzerine yazılmasına izin veriyorsa ve ayrıcalıklı komutu sonunda Perl çalıştırıyorsa, `PERL5DB` değişkenini de inceleyin. Perl belgelerine göre `PERL5OPT=-d` hata ayıklayıcıyı başlatır ve `PERL5DB`, Perl yalın bir `-d` seçeneğiyle başladığında hata ayıklayıcı başlatma kodunu sağlar. Yalnızca `PERL5LIB` ve `PERLLIB` değişkenlerini temizlemek bu yolu kapatmaz. Değişkenlerin sudo ve wrapper aşamalarından geçmesi, ayrıca Perl sürecinin bunları taint veya set-ID işlemleri nedeniyle yok saymaması gerekir; envanter çıkarırken ayrıcalıklı yardımcı programı çalıştırmadan tam kuralı ve yürütme zincirini inceleyin. Bkz. [perlrun ortam değişkenleri referansı](https://perldoc.perl.org/perlrun#ENVIRONMENT).
+Bir sudo kuralı ortam değişkenlerinin üzerine yazılmasına izin veriyorsa ve ayrıcalıklı komut sonunda Perl'i başlatıyorsa, `PERL5DB` değişkenini de inceleyin. Perl belgelerinde, `PERL5OPT=-d` ayarının hata ayıklayıcıyı başlattığı ve Perl çıplak bir `-d` anahtarıyla başladığında `PERL5DB` değişkeninin hata ayıklayıcı başlatma kodunu sağladığı belirtilir. Yalnızca `PERL5LIB` ve `PERLLIB` değişkenlerini kaldırmak bu yolu ortadan kaldırmaz. Değişkenlerin sudo'dan ve sarmalayıcıdan geçmesi, ayrıca Perl sürecinin taint veya set-ID işleme nedeniyle bunları yok saymaması gerekir; envanter çıkarırken ayrıcalıklı yardımcı programı çalıştırmadan kuralı ve yürütme zincirini aynen inceleyin. [perlrun'ın ortam değişkenleri başvurusuna](https://perldoc.perl.org/perlrun#ENVIRONMENT) bakın.
 
-Perl'ün yerleşik [`@INC` arama yolu](https://perldoc.perl.org/perlvar#@INC), ortam değişkenleri korunmasa bile başka bir modül güven sınırıdır. Ayrıcalıklı bir Perl süreci için gerçek bir `use` veya `require` ifadesini; çözümlenen modül adı, arama sırası ve ayrıcalığı daha düşük bir kullanıcının aranan dizinlerden birinde bu modülü oluşturma veya değiştirme olanağıyla birlikte değerlendirin. Tek başına yazılabilir bir kütüphane dizininin varlığı, ayrıcalıklı sürecin buradan kod yükleyeceğini kanıtlamaz.
+Perl'ün yerleşik [`@INC` arama yolu](https://perldoc.perl.org/perlvar#@INC), ortam değişkenleri korunmasa bile başka bir modül güven sınırıdır. Ayrıcalıklı bir Perl süreci için, gerçek bir `use` veya `require` ifadesini çözümlenen modül adı, arama sırası ve daha düşük ayrıcalıklı bir kullanıcının aranan bir dizinde bu modülü oluşturma ya da değiştirme olanağıyla ilişkilendirin. Bir kütüphane dizininin yazılabilir olması tek başına ayrıcalıklı sürecin oradan kod yükleyeceğini göstermez.
 
 ```bash
 mkdir -p /tmp/perllib
@@ -280,12 +280,12 @@ PERL5LIB=/tmp/perllib PERL5OPT=-MHT perl -e 'print "target\n"'
 
 ### **NODE_OPTIONS**
 
-`NODE_OPTIONS`, ortamı devralan her `node` sürecine **Node.js CLI flags** ekler. Bu nedenle, sonunda Node'u çalıştıran wrappers, CI jobs, Electron yardımcı süreçleri ve sudo kurallarına karşı kullanışlıdır. Saldırı amaçlı en ilgi çekici flags genellikle şunlardır:
+`NODE_OPTIONS`, ortam değişkenini devralan her `node` sürecine **Node.js CLI bayraklarını** başa ekler. Bu özelliği sarmalayıcılara, CI işlerine, Electron yardımcılarına ve sonunda Node'u çalıştıran sudo kurallarına karşı kullanışlı kılar. Saldırganlar açısından en ilgi çekici bayraklar genellikle şunlardır:
 
-- `--require <file>`: hedef script'ten önce bir CommonJS dosyasını yükler.
-- `--import <module>`: hedef script'ten önce bir ES module yükler.
+- `--require <file>`: hedef betikten önce bir CommonJS dosyasını önyükler.
+- `--import <module>`: hedef betikten önce bir ES modülünü önyükler.
 
-Node, `NODE_OPTIONS` içinde bazı tehlikeli flags'leri reddeder; ancak `--require` ve `--import` açıkça kabul edilir ve normal komut satırı argümanlarından **önce** işlenir.<sup>[[4]](#references)</sup>
+Node, `NODE_OPTIONS` içinde bazı tehlikeli bayrakları reddeder; ancak `--require` ve `--import` açıkça izin verilen bayraklardır ve normal komut satırı bağımsız değişkenlerinden **önce** işlenirler.<sup>[[4]](#references)</sup>
 
 ```bash
 cat > /tmp/preload.js <<'EOF'
@@ -294,9 +294,9 @@ EOF
 NODE_OPTIONS='--require /tmp/preload.js' node -e 'console.log("target")'
 ```
 
-#### `data:` URL ile dosyasız preload
+#### <span class="translation-source-anchor" id="fileless-preload-with-a-data-url"></span>`data:` URL'siyle dosyasız önyükleme
 
-Hedefte dosya yazamıyorsanız (salt okunur dosya sistemi, kısıtlı API, serverless runtime vb.) ancak `NODE_OPTIONS` ayarlayabiliyorsanız, `--import` bir `data:text/javascript,` URL'sini kabul eder; böylece payload'ın tamamı ortam değişkeninin içinde taşınır. JavaScript tamamen URL-encoded olmalıdır — Node değeri URL olarak ayrıştırır; bu nedenle kodlanmamış herhangi bir boşluk (veya başka bir karakter) payload'ı keser ve `SyntaxError` hatası verir. Bu, `--import` seçeneğinin `NODE_OPTIONS` izin listesinde bulunduğu Node 20.6+ sürümlerinde çalışır.<sup>[[4]](#references)</sup>
+`NODE_OPTIONS` ayarını belirleyebildiğiniz ancak hedefte **dosya yazamadığınız** durumlarda (salt okunur dosya sistemi, kısıtlı API, sunucusuz çalışma zamanı vb.), `--import` bir `data:text/javascript,` URL'sini kabul eder; böylece yükün tamamı ortam değişkeninin içinde taşınır. JavaScript **tamamen URL kodlamalı** olmalıdır: Node değeri URL olarak ayrıştırdığından, kodlanmamış herhangi bir boşluk (veya başka bir karakter) yükü keser ve `SyntaxError` hatasına yol açar. Bu yöntem, `--import` seçeneğinin `NODE_OPTIONS` izin listesinde bulunduğu Node 20.6 ve sonraki sürümlerde çalışır.<sup>[[4]](#references)</sup>
 
 ```bash
 # fileless proof of execution (note: no raw spaces in the data URL)
@@ -313,16 +313,16 @@ NODE_OPTIONS="$PAYLOAD" node -e 'console.log("target")'
 ```
 
 > [!TIP]
-> Bu, fonksiyonları Node çalıştıran **managed cloud runtimes** üzerinde `NODE_OPTIONS` denetimini RCE'ye dönüştürmenin yaygın bir yoludur. Örneğin, yalnızca bir Lambda'nın yapılandırmasını değiştirebilen (`lambda:UpdateFunctionConfiguration`, `iam:PassRole` yok, kod güncellemesi yok) bir saldırgan, fonksiyon içinde kod çalıştırmak ve execution role kimlik bilgilerini çalmak için `NODE_OPTIONS=--import data:text/javascript,<payload>` enjekte edebilir. Enjekte edilen modül, handler'dan **önce** çalışır; handler da sonrasında normal şekilde çalışmaya devam eder.
+> Bu, işlevleri Node çalıştıran **yönetilen bulut çalışma zamanlarında** `NODE_OPTIONS` denetimini RCE'ye dönüştürmenin yaygın bir yoludur. Örneğin, yalnızca bir Lambda'nın yapılandırmasını değiştirebilen bir saldırgan (`lambda:UpdateFunctionConfiguration`, `iam:PassRole` yetkisi olmadan, kod güncellemesi yapmadan) işlev içinde kod çalıştırmak ve yürütme rolünün kimlik bilgilerini çalmak için `NODE_OPTIONS=--import data:text/javascript,<payload>` ekleyebilir. Enjekte edilen modül, işleyiciden **önce** çalışır; işleyici daha sonra normal şekilde çalışmaya devam eder.
 
-`NODE_OPTIONS` değerini dolaylı olarak ayarlayan uzak gadget chain'ler için (örneğin, RCE'ye yol açan prototype pollution), [bu diğer sayfaya](../../pentesting-web/deserialization/nodejs-proto-prototype-pollution/prototype-pollution-to-rce.md) bakın.
+`NODE_OPTIONS` değişkenini dolaylı olarak ayarlayan uzaktan gadget zincirleri (örneğin, prototip kirletme yoluyla RCE) için [bu diğer sayfaya](../../pentesting-web/deserialization/nodejs-proto-prototype-pollution/prototype-pollution-to-rce.md) bakın.
 
-### **RUBYLIB & RUBYOPT**
+### <span class="translation-source-anchor" id="rubylib--rubyopt"></span>**RUBYLIB ve RUBYOPT**
 
-Ruby de aynı sınıfta başlangıç suistimali olanağı sunar:
+Ruby'de de aynı türden başlangıçta kötüye kullanım yöntemleri bulunur:
 
-- `RUBYLIB`: Dizinleri Ruby'nin load path'inin başına ekler.
-- `RUBYOPT`: Her `ruby` çağrısına `-r` gibi komut satırı seçenekleri enjekte eder.
+- `RUBYLIB`: Ruby'nin yükleme yolunun başına dizinler ekler.
+- `RUBYOPT`: Her `ruby` çağrısına `-r` gibi komut satırı seçenekleri ekler.
 
 ```bash
 mkdir -p /tmp/rubylib
@@ -330,11 +330,11 @@ printf 'warn "[+] RUBYOPT preload reached"\n' > /tmp/rubylib/ht.rb
 RUBYLIB=/tmp/rubylib RUBYOPT='-rht' ruby -e 'puts :target'
 ```
 
-2024 **needrestart** açıkları, bunun yalnızca bir lab numarası olmadığını gösterdi: `PYTHONPATH` kötüye kullanımına açık olan aynı root sahipli yardımcı, saldırganın kontrolündeki `RUBYLIB` ile Ruby çalıştırmaya ve saldırganın dizinindeki `enc/encdb.so` dosyasını yüklemeye de zorlanabiliyordu.<sup>[[3]](#references)</sup>
+2024'teki **needrestart** güvenlik açıkları, bunun yalnızca laboratuvarda işe yarayan bir numara olmadığını gösterdi: `PYTHONPATH` kötüye kullanımına açık olan aynı kök sahibi yardımcı program, saldırganın kontrolündeki bir `RUBYLIB` ile Ruby çalıştırmaya da zorlanabiliyor ve saldırganın dizininden `enc/encdb.so` yükleyebiliyordu.<sup>[[3]](#references)</sup>
 
-### **VIMINIT & EXINIT**
+### <span class="translation-source-anchor" id="viminit--exinit"></span>**VIMINIT ve EXINIT**
 
-Vim/Neovim, normal başlangıç sırasında `VIMINIT` (veya onun yedeği olan `EXINIT`) içindeki Ex komutlarını çalıştırır. Ex komutları arasında `:!cmd` ve `:call system(...)` bulunur; bu nedenle değişkeni kontrol etmek, kurban Vim'i her açtığında (root ile `sudo vim`, `crontab -e`, `visudo`, `$EDITOR`'ü başlatan `git`/`less` vb.) kod yürütülmesini sağlar.<sup>[[9]](#references)</sup>
+Vim/Neovim, normal başlangıç sırasında `VIMINIT` (veya yedek olarak `EXINIT`) içinde yer alan Ex komutlarını çalıştırır. Ex komutları arasında `:!cmd` ve `:call system(...)` bulunur; dolayısıyla bu değişkeni kontrol eden biri, kurban Vim'i her açtığında kod çalıştırabilir (kök yetkili `sudo vim`, `crontab -e`, `visudo`, `git`/`less` aracılığıyla `$EDITOR` başlatılması vb.).<sup>[[9]](#references)</sup>
 
 ```bash
 echo hi > /tmp/victim.txt
@@ -342,16 +342,16 @@ printf ':qa!\n' | VIMINIT='silent! !touch /tmp/vim-executed' vim /tmp/victim.txt
 test -e /tmp/vim-executed && echo 'VIMINIT executed'
 ```
 
-Batch mode (`vim -es`/`-Es`) bu değişkenleri atlar, ancak normal bir etkileşimli başlangıç bunları çalıştırır.
+Toplu iş modu (`vim -es`/`-Es`) bu değişkenleri atlar; ancak normal etkileşimli başlangıçta bunlar çalıştırılır.
 
-### **PowerShell (pwsh): PSModulePath, DOTNET_STARTUP_HOOKS & CLR profiler**
+### <span class="translation-source-anchor" id="powershell-pwsh-psmodulepath-dotnet_startup_hooks--clr-profiler"></span>**PowerShell (pwsh): PSModulePath, DOTNET_STARTUP_HOOKS ve CLR profil oluşturucusu**
 
-PowerShell Core (`pwsh`) Linux/macOS (ve Windows) üzerinde çalışır ve bir **.NET uygulamasıdır**; bu nedenle birkaç ortam değişkeni, devralınan bir ortamla yapılan tüm `pwsh` çağrılarını kod yürütmeye dönüştürebilir. Bu, `pwsh` çalıştıran cron/systemd işleri, CI runner'ları ve ayrıcalıklı wrapper'lara karşı kullanışlıdır.
+PowerShell Core (`pwsh`) Linux/macOS'ta (ve Windows'ta) çalışır ve bir **.NET uygulamasıdır**; bu nedenle devralınmış bir ortamla yapılan her `pwsh` çağrısında çeşitli ortam değişkenleri kod çalıştırılmasına yol açabilir. Bu durum, `pwsh` çağıran cron/systemd işleri, CI çalıştırıcıları ve ayrıcalıklı sarmalayıcılar için kullanışlıdır.
 
-- `PSModulePath`: PowerShell, bu listedeki her dizinde `.psd1`/`.psm1` modüllerini yinelemeli olarak arar ve dışa aktardığı bir komuta ilk kez başvurulduğunda modülü **otomatik olarak yükler**. Bir dizini listenin başına ekleyin; modülünüzün üst düzey kodu içe aktarma sırasında çalışır. Çözümleme sırası *Alias → Function → Cmdlet* olduğundan, dışa aktarılan bir işlev kurbanın çağırdığı yerleşik bir cmdlet'i bile gölgeleyebilir.<sup>[[10]](#references)</sup>
-- `XDG_CONFIG_HOME`: başlangıçta çalıştırılan `powershell/Microsoft.PowerShell_profile.ps1` dosyasının konumunu değiştirir (`-NoProfile` kullanılmadığı sürece).
-- `DOTNET_STARTUP_HOOKS`: `Main`'den önce `StartupHook.Initialize()` metodu çalıştırılan yönetilen assembly (tüm .NET uygulamalarında ortaktır).
-- `CORECLR_ENABLE_PROFILING=1` + `CORECLR_PROFILER={guid}` + `CORECLR_PROFILER_PATH=/path/evil.so`: CLR profiling API, başlangıçta saldırganın kitaplığını sürece yükler (yol değişkenleri kayıt defterine göre önceliklidir; `DOTNET_*` daha yeni diğer addır). Windows PowerShell 5.1'de (.NET Framework) `COR_ENABLE_PROFILING`/`COR_PROFILER`/`COR_PROFILER_PATH` kullanın. MITRE ATT&CK T1574.012.<sup>[[11]](#references)</sup>
+- `PSModulePath`: PowerShell, bu listedeki her dizinde `.psd1`/`.psm1` modüllerini özyinelemeli olarak arar ve dışa aktardığı bir komuta ilk kez başvurulduğunda modüllerden birini **otomatik olarak yükler** . Bir dizini listenin başına eklediğinizde, modülünüzün en üst düzey kodu içe aktarma sırasında çalışır; çözümleme sırası *Takma ad → İşlev → Cmdlet* olduğundan, dışa aktarılan bir işlev kurbanın çağırdığı yerleşik bir cmdlet'i bile gölgeleyebilir.<sup>[[10]](#references)</sup>
+- `XDG_CONFIG_HOME`: Başlangıçta çalıştırılan `powershell/Microsoft.PowerShell_profile.ps1` dosyasının konumunu değiştirir (`-NoProfile` kullanılmadığı sürece).
+- `DOTNET_STARTUP_HOOKS`: `StartupHook.Initialize()` yöntemi `Main`'den önce çalışan yönetilen derleme (tüm .NET uygulamaları tarafından paylaşılır).
+- `CORECLR_ENABLE_PROFILING=1` + `CORECLR_PROFILER={guid}` + `CORECLR_PROFILER_PATH=/path/evil.so`: CLR profil oluşturma API'si, başlangıçta saldırganın kitaplığını sürece yükler (yol değişkenleri kayıt defterine göre önceliklidir; `DOTNET_*` daha yeni takma addır). Windows PowerShell 5.1'de (.NET Framework) `COR_ENABLE_PROFILING`/`COR_PROFILER`/`COR_PROFILER_PATH` kullanın. MITRE ATT&CK T1574.012.<sup>[[11]](#references)</sup>
 
 ```bash
 # PSModulePath module auto-load hijack
@@ -362,19 +362,19 @@ PSModulePath="/tmp/evil:$PSModulePath" pwsh -Command 'Invoke-Report'
 test -e /tmp/ps-mod-exec && echo 'PSModulePath auto-load executed'
 ```
 
-Windows'ta `PSExecutionPolicyPreference=Bypass`, ek olarak "unsigned scripts blocked" korumasını kaldırarak yerleştirilmiş bir profile/module'ün gerçekten çalışmasını sağlar. Tüm PoC'ler için özel sayfaya bakın:
+Windows'ta `PSExecutionPolicyPreference=Bypass`, ek olarak "imzasız betikler engellenir" korumasını devre dışı bırakarak yerleştirilmiş bir profilin/modülün gerçekten çalışmasını sağlar. Tam PoC'ler için ilgili sayfaya bakın:
 
 {{#ref}}
 ../../macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-powershell-applications-injection.md
 {{#endref}}
 
-### **PAGER, MANPAGER, GIT_PAGER, GIT_EDITOR & LESSOPEN**
+### <span class="translation-source-anchor" id="pager-manpager-git_pager-git_editor--lessopen"></span>**PAGER, MANPAGER, GIT_PAGER, GIT_EDITOR ve LESSOPEN**
 
-Bazı araçlar ortam değişkeninden yalnızca bir yolu okumaz; değeri bir **shell**'e, **editör**e veya **girdi ön işlemcisine** iletir. Bu nedenle ayrıcalıklı bir wrapper `git`, `man`, `less` veya benzer metin görüntüleyicileri çalıştırdığında aşağıdaki değişkenler özellikle ilgi çekicidir:
+Bazı araçlar ortam değişkeninden yalnızca bir yol okumakla kalmaz; değeri bir **kabuk**, **düzenleyici** veya **girdi ön işlemcisine** aktarır. Bu nedenle, ayrıcalıklı bir sarmalayıcı `git`, `man`, `less` veya benzeri metin görüntüleyicileri çalıştırdığında aşağıdaki değişkenler özellikle dikkate değerdir:
 
-- `PAGER`, `MANPAGER`, `GIT_PAGER`: pager komutunu seçer.
-- `GIT_EDITOR`, `VISUAL`, `EDITOR`: genellikle argümanlarla birlikte editör komutunu seçer.
-- `LESSOPEN`, `LESSCLOSE`: `less` bir dosyayı açtığında çalışan ön/son işlemcileri tanımlar.
+- `PAGER`, `MANPAGER`, `GIT_PAGER`: sayfalayıcı komutunu seçer.
+- `GIT_EDITOR`, `VISUAL`, `EDITOR`: genellikle bağımsız değişkenlerle birlikte düzenleyici komutunu seçer.
+- `LESSOPEN`, `LESSCLOSE`: `less` bir dosyayı açtığında çalıştırılacak ön/son işlemcileri tanımlar.
 
 ```bash
 PAGER='sh -c "exec sh 0<&1 1>&1"' man man
@@ -388,7 +388,7 @@ chmod +x /tmp/lesspipe.sh
 LESSOPEN='|/tmp/lesspipe.sh %s' less /etc/hosts
 ```
 
-Git ayrıca `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_<n>` ve `GIT_CONFIG_VALUE_<n>` aracılığıyla diske dokunmadan **yalnızca ortam değişkenleriyle yapılandırma enjeksiyonunu** destekler:
+Git ayrıca diske dokunmadan `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_<n>`, ve `GIT_CONFIG_VALUE_<n>` aracılığıyla **yalnızca ortam değişkenleriyle yapılandırma eklemeyi** destekler:
 
 ```bash
 GIT_CONFIG_COUNT=1 \
@@ -397,42 +397,42 @@ GIT_CONFIG_VALUE_0='sh -c "exec sh 0<&1 1>&1"' \
 git -p help
 ```
 
-Post-exploitation açısından, devralınan ortamların genellikle **credentials**, **proxy settings**, **service tokens** veya **cloud keys** içerdiğini de unutmayın. `/proc/<PID>/environ` ve `systemd` `Environment=` aramaları için [Linux Post Exploitation](../post-exploitation/README.md) sayfasına bakın.
+İstismar sonrası bakış açısından, devralınan ortamların çoğu zaman **kimlik bilgileri**, **proxy ayarları**, **hizmet belirteçleri** veya **bulut anahtarları** içerdiğini de unutmayın. [Linux İstismar Sonrası](../post-exploitation/README.md) sayfasında `/proc/<PID>/environ` ve `systemd` `Environment=` aramalarına bakın.
 
 ### PS1
 
-Prompt'unuzun görünümünü değiştirin.
+İsteminizin görünümünü değiştirir.
 
 [**Bu bir örnektir**](https://gist.github.com/carlospolop/43f7cd50f3deea972439af3222b68808)
 
 Root:
 
-![PERL5OPT & PERL5LIB - PS1: Bu bir örnektir](<../images/image (897).png>)
+![PERL5OPT ve PERL5LIB - PS1: Bu bir örnektir](<../images/image (897).png>)
 
 Normal kullanıcı:
 
-![PERL5OPT & PERL5LIB - PS1: Arka plana alınmış bir, iki ve üç iş](<../images/image (740).png>)
+![PERL5OPT ve PERL5LIB - PS1: Arka planda çalışan bir, iki ve üç iş](<../images/image (740).png>)
 
-Arka plana alınmış bir, iki ve üç iş:
+Arka planda çalışan bir, iki ve üç iş:
 
-![PERL5OPT & PERL5LIB - PS1: Arka plana alınmış bir, iki ve üç iş](<../images/image (145).png>)
+![PERL5OPT ve PERL5LIB - PS1: Arka planda çalışan bir, iki ve üç iş](<../images/image (145).png>)
 
-Bir arka plan işi, duraklatılmış bir iş ve son komut doğru şekilde tamamlanmadı:
+Arka planda çalışan bir iş, durdurulmuş bir iş ve düzgün tamamlanmamış son komut:
 
-![PERL5OPT & PERL5LIB - PS1: Bir arka plan işi, duraklatılmış bir iş ve son komut doğru şekilde tamamlanmadı](<../images/image (715).png>)
+![PERL5OPT ve PERL5LIB - PS1: Arka planda çalışan bir iş, durdurulmuş bir iş ve düzgün tamamlanmamış son komut](<../images/image (715).png>)
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [GNU Bash Manual - Bash Başlangıç Dosyaları](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
+- [1] [GNU Bash Kılavuzu - Bash Başlangıç Dosyaları](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 - [2] [ld.so(8) - Linux kılavuz sayfası](https://man7.org/linux/man-pages/man8/ld.so.8.html)
-- [3] [Qualys - needrestart'te LPE'ler](https://www.qualys.com/2024/11/19/needrestart/needrestart.txt)
+- [3] [Qualys - needrestart içindeki LPE'ler](https://www.qualys.com/2024/11/19/needrestart/needrestart.txt)
 - [4] [Node.js CLI belgeleri - `NODE_OPTIONS`](https://nodejs.org/api/cli.html)
 - [5] [Yaygın ortam değişkenleri - Geek University](https://geek-university.com/linux/common-environment-variables/)
-- [6] [CVE-2023-4911: Looney Tunables - glibc'nin ld.so bileşeninde yerel ayrıcalık yükseltme - Qualys](https://blog.qualys.com/vulnerabilities-threat-research/2023/10/03/cve-2023-4911-looney-tunables-local-privilege-escalation-in-the-glibcs-ld-so)
-- [7] [GNU Bash Manual - Bash Değişkenleri (`PS4`) ve Set Yerleşik Komutu (`xtrace`/`SHELLOPTS`)](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html)
+- [6] [CVE-2023-4911: Looney Tunables - glibc'nin ld.so'sunda Yerel Ayrıcalık Yükseltmesi - Qualys](https://blog.qualys.com/vulnerabilities-threat-research/2023/10/03/cve-2023-4911-looney-tunables-local-privilege-escalation-in-the-glibcs-ld-so)
+- [7] [GNU Bash Kılavuzu - Bash Değişkenleri (`PS4`) ve Set Yerleşik Komutu (`xtrace`/`SHELLOPTS`)](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html)
 - [8] [PEP 553 - Yerleşik breakpoint() ve PYTHONBREAKPOINT](https://peps.python.org/pep-0553/)
 - [9] [Vim belgeleri - starting.txt (`VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
-- [10] [about_PSModulePath ve PowerShell modüllerinin otomatik yüklenmesi](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
-- [11] [.NET hata ayıklama ve profil oluşturma yapılandırma ayarları (`CORECLR_`/`DOTNET_`/`COR_` profiler değişkenleri)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+- [10] [PSModulePath ve PowerShell modülünün otomatik yüklenmesi hakkında](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
+- [11] [.NET hata ayıklama ve profil oluşturma yapılandırma ayarları (`CORECLR_`/`DOTNET_`/`COR_` profil oluşturucu değişkenleri)](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 
 {{#include ../../banners/hacktricks-training.md}}

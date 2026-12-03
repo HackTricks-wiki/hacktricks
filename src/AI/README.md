@@ -1,10 +1,10 @@
-# Siber Güvenlikte AI
+# <span class="translation-source-anchor" id="ai-in-cybersecurity"></span>Siber Güvenlikte Yapay Zekâ
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Temel Machine Learning Algoritmaları
+## <span class="translation-source-anchor" id="main-machine-learning-algorithms"></span>Başlıca Makine Öğrenimi Algoritmaları
 
-AI hakkında bilgi edinmek için en iyi başlangıç, temel machine learning algoritmalarının nasıl çalıştığını anlamaktır. Bu, AI'ın nasıl çalıştığını, nasıl kullanılacağını ve ona nasıl saldırılacağını anlamanıza yardımcı olur:
+Yapay zekâyı öğrenmeye başlamak için en iyi yol, başlıca makine öğrenimi algoritmalarının nasıl çalıştığını anlamaktır. Bu, yapay zekânın nasıl çalıştığını, nasıl kullanılacağını ve ona nasıl saldırılacağını anlamanıza yardımcı olur:
 
 
 {{#ref}}
@@ -26,134 +26,136 @@ AI hakkında bilgi edinmek için en iyi başlangıç, temel machine learning alg
 ./AI-Deep-Learning.md
 {{#endref}}
 
-### Model verilerini hazırlama ve değerlendirme
+### <span class="translation-source-anchor" id="model-data-preparation-and-evaluation"></span>Model verilerinin hazırlanması ve değerlendirilmesi
 
-Dataset bölme, klasik metrikler ve LLM tabanlı notlandırmaya yönelik yanıt tarafı saldırıları için bkz. [model verilerini hazırlama ve değerlendirme](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
+Veri kümesi bölme yöntemleri, klasik metrikler ve LLM tabanlı değerlendirmeye yönelik yanıt tarafı saldırıları için [model verilerinin hazırlanması ve değerlendirilmesi](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection) sayfasına bakın.
 
-### LLM Mimarisi
+### <span class="translation-source-anchor" id="llms-architecture"></span>LLM Mimarisi
 
-Aşağıdaki sayfada, transformers kullanarak temel bir LLM oluşturmak için gereken her bileşenin temel bilgilerini bulabilirsiniz:
+Aşağıdaki sayfada, dönüştürücüler kullanarak temel bir LLM oluşturmak için her bileşenin temellerini bulabilirsiniz:
 
 
 {{#ref}}
 AI-llm-architecture/README.md
 {{#endref}}
 
-## Model araçları ve platformları
+## <span class="translation-source-anchor" id="model-tools-and-platforms"></span>Model araçları ve platformları
 
-Modelleri çalıştırmak, fine-tune etmek, sunmak veya denemek için [AI model araçları ve platformları kılavuzunu](AI-Model-Tools-and-Platforms.md) kullanın.
+Modelleri çalıştırmak, ince ayar yapmak, sunmak veya denemek için [yapay zekâ model araçları ve platformları kılavuzunu](AI-Model-Tools-and-Platforms.md) kullanın.
 
-## AI Güvenliği
+## <span class="translation-source-anchor" id="ai-security"></span>Yapay Zekâ Güvenliği
 
-### LLM Gateway Güven Sınırları
+### <span class="translation-source-anchor" id="llm-gateway-trust-boundaries"></span>LLM Ağ Geçidi Güven Sınırları
 
-Gateway güvenliği hakkında bilgi için bkz.:
+Ağ geçidi güvenliği için şuraya bakın:
 
 {{#ref}}
 AI-LLM-Gateway-Security.md
 {{#endref}}
 
-### AI Agent Güvenlik Metodolojisi
+### <span class="translation-source-anchor" id="ai-agent-security-methodology"></span>Yapay Zekâ Ajanı Güvenlik Metodolojisi
 
 {{#ref}}
 AI-Agent-Security-Methodology.md
 {{#endref}}
 
-### AI Risk Çerçeveleri
+### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>Yapay Zekâ Risk Çerçeveleri
 
-AI sistemlerindeki riskleri değerlendirmek için yararlı iki başlangıç çerçevesi, OWASP Machine Learning Security Top 10 ve Google Secure AI Framework (SAIF)'tir. Bunlar birbirini tamamlar; AI risk çerçevelerinin kapsamlı bir listesi değildir.<sup>[[1]](#references)[[2]](#references)</sup>
+Yapay zekâ sistemi risklerini değerlendirmek için yararlı iki başlangıç çerçevesi, OWASP Makine Öğrenimi Güvenliği İlk 10 ve Google'ın Güvenli Yapay Zekâ Çerçevesi'dir (SAIF). Bunlar, yapay zekâ risk çerçevelerinin kapsamlı bir listesi olmaktan ziyade birbirini tamamlar.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
 {{#ref}}
 AI-Risk-Frameworks.md
 {{#endref}}
 
-### Mekanistik Yorumlanabilirlik Rehberliğinde Adversarial Saldırılar
+### <span class="translation-source-anchor" id="mechanistic-interpretability-guided-adversarial-attacks"></span>Mekanik Yorumlanabilirlik Rehberliğinde Düşmanca Saldırılar
 
 {{#ref}}
 AI-Mechanistic-Interpretability-Adversarial-Attacks.md
 {{#endref}}
 
-### Gömülü tarayıcı güven sınırları
+### <span class="translation-source-anchor" id="embedded-browser-trust-boundaries"></span>Gömülü tarayıcı güven sınırları
 
-Masaüstü asistanlarının tarayıcı köprüleri, sekme adresi sahteciliği ve worker bağlamından yerel dosya okumaları hakkında bilgi için bkz. [AI asistanlarının gömülü tarayıcı güven sınırları](AI-Embedded-Browser-Trust-Boundaries.md).
+Masaüstü asistanı tarayıcı köprüleri, sekme adresi taklidi ve çalışan bağlamında yerel dosyaların okunması için [yapay zekâ asistanı gömülü tarayıcı güven sınırları](AI-Embedded-Browser-Trust-Boundaries.md) sayfasına bakın.
 
-### AI Prompt Güvenliği
+### <span class="translation-source-anchor" id="ai-prompts-security"></span>Yapay Zekâ İstem Güvenliği
 
-LLM'ler son yıllarda AI kullanımının hızla artmasını sağladı, ancak kusursuz değiller ve adversarial prompt'larla kandırılabilirler. Bu, AI'ı güvenli bir şekilde nasıl kullanacağınızı ve ona nasıl saldıracağınızı anlamak için çok önemli bir konudur:
+LLM'ler son yıllarda yapay zekâ kullanımında büyük bir artışa yol açtı; ancak kusursuz değiller ve düşmanca istemlerle kandırılabilirler. Bu, yapay zekâyı güvenli bir şekilde nasıl kullanacağınızı ve ona nasıl saldıracağınızı anlamak için çok önemli bir konudur:
 
 
 {{#ref}}
 AI-Prompts.md
 {{#endref}}
 
-### AI Modellerinde RCE
+### <span class="translation-source-anchor" id="ai-models-rce"></span>Yapay Zekâ Modellerinde RCE
 
-Geliştiricilerin ve şirketlerin Internet'ten indirilen modelleri çalıştırması oldukça yaygındır; ancak yalnızca bir modeli yüklemek, sistemde rastgele kod çalıştırmak için yeterli olabilir. Bu, AI'ı güvenli bir şekilde nasıl kullanacağınızı ve ona nasıl saldıracağınızı anlamak için çok önemli bir konudur:
+Geliştiricilerin ve şirketlerin internetten indirilen modelleri çalıştırması oldukça yaygındır; ancak yalnızca bir modeli yüklemek bile sistemde rastgele kod çalıştırmaya yetebilir. Bu, yapay zekâyı güvenli bir şekilde nasıl kullanacağınızı ve ona nasıl saldıracağınızı anlamak için çok önemli bir konudur:
 
 
 {{#ref}}
 AI-Models-RCE.md
 {{#endref}}
 
-Keras `.keras`/HDF5 model yükleme riskleri, Lambda katmanları ve düzeltme sonrası gadget analizleri için bkz. [Keras model deserialization ve gadget avı](keras-model-deserialization-rce-and-gadget-hunting.md).
+Keras `.keras`/HDF5 model yükleme riskleri, Lambda katmanları ve düzeltme sonrası gadget analizleri için [Keras model serileştirmesini kaldırma ve gadget avcılığı](keras-model-deserialization-rce-and-gadget-hunting.md) sayfasına bakın.
 
-### AI Destekli KYC Bypass
+### <span class="translation-source-anchor" id="ai-assisted-kyc-bypass"></span>Yapay Zekâ Destekli KYC Atlatma
 
-Generative video; zayıf KYC, yaş doğrulama ve biyometrik canlılık kontrollerini atlatmak için sanal kamera enjeksiyonu ve kamera API manipülasyonuyla birleştirilebilir:
+Üretken video; zayıf KYC, yaş doğrulama ve biyometrik canlılık kontrollerini aşmak için sanal kamera enjeksiyonu ve kamera API’sinin manipülasyonuyla birleştirilebilir:
 
 
 {{#ref}}
 KYC-Bypass-Using-AI.md
 {{#endref}}
 
-### AI Model Context Protocol
+### <span class="translation-source-anchor" id="ai-model-context-protocol"></span>Yapay Zekâ Model Bağlam Protokolü
 
-MCP (Model Context Protocol), AI uygulamalarını araçlara ve veri kaynaklarına bağlamak için kullanılan açık bir protokoldür. MCP sunucuları verileri ve eylemleri açığa çıkarabildiğinden, değerlendirmeler yetkilendirme, rıza, araç girdisi doğrulaması ve güven sınırlarının incelenmesini kapsamalıdır.<sup>[[3]](#references)</sup>
+MCP (Model Context Protocol), yapay zekâ uygulamalarını araçlara ve veri kaynaklarına bağlamak için kullanılan açık bir protokoldür. MCP sunucuları verileri ve eylemleri açığa çıkarabildiğinden, değerlendirmeler yetkilendirmeyi, izni, araç girdilerinin doğrulanmasını ve güven sınırlarının incelenmesini içermelidir.<sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 AI-MCP-Servers.md
 {{#endref}}
 
-### AI Agent-to-Agent (A2A) Protokolü
+Ele geçirilen web trafiğini incelemek için MCP istemcisi kullanma hakkında bilgi için [Burp MCP: LLM destekli trafik incelemesi](../pentesting-web/burp-mcp.md) sayfasına bakın; MCP sunucusunun kendisini test etme konusu MCP güvenliği bölümünde ele alınmaktadır.
 
-A2A, agent'ların bir agent card aracılığıyla birbirlerini keşfetmelerini ve HTTP üzerinden birbirlerine görev göndermelerini sağlar. Agent card'ları, görev yetkilendirmesini, push-notification webhook'larını ve genişletilmiş card'ları test edin:
+### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>Yapay Zekâ Ajanlar Arası (A2A) Protokolü
+
+A2A, ajanların bir ajan kartı aracılığıyla birbirlerini keşfetmelerine ve HTTP üzerinden birbirlerine görev göndermelerine olanak tanır. Ajan kartlarını, görev yetkilendirmesini, anlık bildirim web kancalarını ve genişletilmiş kartları test edin:
 
 {{#ref}}
 AI-A2A-Protocol.md
 {{#endref}}
 
-### İnternete Açık, Self-Hosted AI Hizmetleri
+### <span class="translation-source-anchor" id="exposed-self-hosted-ai-services"></span>Açıkta Kalan Kendi Barındırdığı Yapay Zekâ Hizmetleri
 
-Kimlik doğrulaması olmadan çalışan ve internete açık model runner'larını, agent builder'larını, ML demo arayüzlerini, compute cluster'larını ve vector database'lerini parmak izleyip test etme:
+Kimlik doğrulama olmadan çalışan ve dışarıya açık model çalıştırıcıların, ajan oluşturucuların, makine öğrenimi demo arayüzlerinin, işlem kümelerinin ve vektör veritabanlarının parmak izini çıkarma ve test etme:
 
 {{#ref}}
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
-### AI Destekli Fuzzing ve Otomatik Zafiyet Keşfi
+### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>Yapay Zekâ Destekli Fuzzing ve Otomatik Güvenlik Açığı Keşfi
 
 
 {{#ref}}
 AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md
 {{#endref}}
 
-### AI Destekli Kaynak Kodu İncelemesi ve Zafiyet Doğrulaması
+### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>Yapay Zekâ Destekli Kaynak Kodu İncelemesi ve Güvenlik Açığı Doğrulaması
 
-Source/sink incelemesi, mobil giriş noktası taskflow'ları, kernel pattern denetimleri ve kanıt koşullu doğrulama için:
+Kaynak/hedef incelemesi, mobil giriş noktası görev akışları, çekirdek örüntüsü denetimleri ve kanıta dayalı doğrulama için:
 
 {{#ref}}
 AI-Assisted-Source-Review-and-Vulnerability-Validation.md
 {{#endref}}
 
-### AI Destekli Tersine Mühendislik
+### <span class="translation-source-anchor" id="ai-assisted-reverse-engineering"></span>Yapay Zekâ Destekli Tersine Mühendislik
 
-[Partial lifting, invariant MBA tespiti, ortama bağlı decoding ve otomatik extractor doğrulaması](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
+[Kısmi üst düzey dile dönüştürme, değişmez MBA tespiti, ortama bağlı kod çözme ve otomatik çıkarıcı doğrulaması](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
 
-### Web Black-Box AI Pentester Botları
+### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>Web İçin Kara Kutu Yapay Zekâ Sızma Testi Botları
 
-LLM destekli agent'lar; gözlemlenebilirlik, orkestrasyon, kimliği doğrulanmış oturum yönetimi ve adversarial doğrulama desteğiyle uzun süre çalışan black-box web pentesting iş akışlarını otomatikleştirebilir:
+LLM destekli ajanlar; gözlemlenebilirlik, orkestrasyon, kimliği doğrulanmış oturum yönetimi ve saldırgan doğrulama ile desteklendiklerinde, uzun süreli kara kutu web sızma testi iş akışlarını otomatikleştirebilir:
 
 
 {{#ref}}
@@ -164,7 +166,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [OWASP Machine Learning Security Top 10](https://owasp.org/www-project-machine-learning-security-top-10/)
-- [2] [Google — Secure AI Framework (SAIF)](https://saif.google/)
-- [3] [Model Context Protocol — Introduction](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [1] [OWASP Makine Öğrenimi Güvenliği İlk 10](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [2] [Google — Güvenli Yapay Zekâ Çerçevesi (SAIF)](https://saif.google/)
+- [3] [Model Context Protocol — Giriş](https://modelcontextprotocol.io/docs/getting-started/intro)
 {{#include ../banners/hacktricks-training.md}}

