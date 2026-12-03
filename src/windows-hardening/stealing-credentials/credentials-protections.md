@@ -182,7 +182,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLO
 
 **Πίνακας από** [**την τεκμηρίωση**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
 
-| Windows Server 2003, έκδοση RTM | Διακομιστής Windows 2003 SP1+ | <p>Διακομιστής Windows 2012,<br>Διακομιστής Windows 2008 R2,<br>Διακομιστής Windows 2008</p> | Windows Server 2016          |
+| Windows Server 2003, έκδοση RTM | Διακομιστής Windows 2003 SP1+ | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | Windows Server 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |
 | Χειριστές λογαριασμών       | Χειριστές λογαριασμών        | Χειριστές λογαριασμών                                                             | Χειριστές λογαριασμών            |
 | Διαχειριστής           | Διαχειριστής            | Διαχειριστής                                                                 | Διαχειριστής                |
