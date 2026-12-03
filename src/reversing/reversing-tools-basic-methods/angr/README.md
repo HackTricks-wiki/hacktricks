@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Deo ovog podsetnika zasniva se na [angr dokumentaciji](https://docs.angr.io/_/downloads/en/stable/pdf/).<sup>[[1]](#references)</sup>
+Deo ove podsetnice zasnovan je na [angr dokumentaciji](https://docs.angr.io/_/downloads/en/stable/pdf/).<sup>[[1]](#references)</sup>
 
-## Instalacija
+## <span class="translation-source-anchor" id="installation"></span>Instalacija
 
 ```bash
 sudo apt-get install python3-dev libffi-dev build-essential
@@ -14,7 +14,7 @@ source ang/bin/activate
 pip install angr
 ```
 
-## Osnovne radnje
+## <span class="translation-source-anchor" id="basic-actions"></span>Osnovne radnje
 
 ```python
 import angr
@@ -34,9 +34,9 @@ proj.filename #Get filename "/bin/true"
 angr.Project('examples/fauxware/fauxware', main_opts={'backend': 'blob', 'arch': 'i386'}, lib_opts={'libc.so.6': {'backend': 'elf'}})
 ```
 
-## Informacije o učitanom i glavnom objektu
+## <span class="translation-source-anchor" id="loaded-and-main-object-information"></span>Informacije o učitanom objektu i glavnom objektu
 
-### Učitani podaci
+### <span class="translation-source-anchor" id="loaded-data"></span>Učitani podaci
 
 ```python
 #LOADED DATA
@@ -61,7 +61,7 @@ proj.loader.all_pe_objects #Get all binaries loaded (Windows)
 proj.loader.find_object_containing(0x400000)#Get object loaded in an address "<ELF Object fauxware, maps [0x400000:0x60105f]>"
 ```
 
-### Glavni objekat
+### <span class="translation-source-anchor" id="main-object"></span>Glavni objekat
 
 ```python
 #Main Object (main binary loaded)
@@ -77,7 +77,7 @@ obj.plt['strcmp'] #Get plt address of a funcion (0x400550)
 obj.reverse_plt[0x400550] #Get function from plt address ('strcmp')
 ```
 
-### Simboli i relokacije
+### <span class="translation-source-anchor" id="symbols-and-relocations"></span>Simboli i relokacije
 
 ```python
 strcmp = proj.loader.find_symbol('strcmp') #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
@@ -96,7 +96,7 @@ main_strcmp.is_import #True
 main_strcmp.resolvedby #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
 ```
 
-### Blokovi
+### <span class="translation-source-anchor" id="blocks"></span>Blokovi
 
 ```python
 #Blocks
@@ -106,9 +106,9 @@ block.instructions #"0xb" Get number of instructions
 block.instruction_addrs #Get instructions addresses "[0x401670, 0x401672, 0x401675, 0x401676, 0x401679, 0x40167d, 0x40167e, 0x40167f, 0x401686, 0x40168d, 0x401694]"
 ```
 
-## Dinamička analiza
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>Динамичка анализа
 
-### Simulation Manager, stanja
+### <span class="translation-source-anchor" id="simulation-manager-states"></span>Menadžer simulacije, stanja
 
 ```python
 #Live States
@@ -133,13 +133,13 @@ simgr.step() #Execute one step
 simgr.active[0].regs.rip #Get RIP from the last state
 ```
 
-### Pozivanje funkcija
+### <span class="translation-source-anchor" id="calling-functions"></span>Pozivanje funkcija
 
-- Možete proslediti listu argumenata kroz `args` i rečnik promenljivih okruženja kroz `env` u `entry_state` i `full_init_state`. Vrednosti u ovim strukturama mogu biti stringovi ili bitvektori i biće serijalizovane u stanje kao argumenti i okruženje simuliranog izvršavanja. Podrazumevana vrednost za `args` je prazna lista, pa ako program koji analizirate očekuje da pronađe barem `argv[0]`, uvek treba da navedete tu vrednost!
-- Ako želite da `argc` bude simboličan, možete proslediti simbolički bitvektor kao `argc` konstruktorima `entry_state` i `full_init_state`. Ipak, budite pažljivi: ako to uradite, treba da dodate i ograničenje rezultujućem stanju, kojim se obezbeđuje da vaša vrednost za `argc` ne može biti veća od broja argumenata prosleđenih kroz `args`.
-- Da biste koristili call state, pozovite ga pomoću `.call_state(addr, arg1, arg2, ...)`, gde je `addr` adresa funkcije koju želite da pozovete, a `argN` N-ti argument te funkcije — može biti python ceo broj, string ili niz, odnosno bitvektor. Ako želite da alocirate memoriju i zaista prosledite pokazivač na objekat, treba da ga obavijete pomoću `PointerWrapper`, tj. `angr.PointerWrapper("point to me!")`. Rezultati ovog API-ja mogu biti pomalo nepredvidivi, ali radimo na tome.
+- Možete proslediti listu argumenata kroz `args` i rečnik promenljivih okruženja kroz `env` u `entry_state` i `full_init_state`. Vrednosti u ovim strukturama mogu biti nizovi znakova ili bitvektori, a biće serijalizovane u stanje kao argumenti i okruženje za simulirano izvršavanje. Podrazumevana vrednost za `args` je prazna lista, pa ako program koji analizirate očekuje da pronađe bar `argv[0]`, uvek bi trebalo da ga navedete!
+- Ako želite da `argc` bude simbolički, prosledite simbolički bitvektor kao `argc` konstruktorima `entry_state` i `full_init_state`. Ipak, budite pažljivi: ako to uradite, trebalo bi da dodate i ograničenje u rezultujuće stanje kojim se obezbeđuje da vrednost za argc ne može biti veća od broja argumenata koje ste prosledili kroz `args`.
+- Da biste koristili stanje poziva, pozovite ga pomoću `.call_state(addr, arg1, arg2, ...)`, pri čemu je `addr` adresa funkcije koju želite da pozovete, a `argN` N-ti argument te funkcije, bilo kao ceo broj u Pythonu, niz znakova ili niz, odnosno bitvektor. Ako želite da se alocira memorija i da zaista prosledite pokazivač na objekat, obmotajte ga pomoću PointerWrapper, tj. `angr.PointerWrapper("point to me!")`. Rezultati ovog API-ja mogu biti pomalo nepredvidljivi, ali radimo na tome.
 
-### BitVectors
+### <span class="translation-source-anchor" id="bitvectors"></span>Bitvektori
 
 ```python
 #BitVectors
@@ -150,7 +150,7 @@ bv.zero_extend(30) #Will add 30 zeros on the left of the bitvector
 bv.sign_extend(30) #Will add 30 zeros or ones on the left of the BV extending the sign
 ```
 
-### Simbolički BitVectors i ograničenja
+### <span class="translation-source-anchor" id="symbolic-bitvectors--constraints"></span>Simbolički bitvektori i ograničenja
 
 ```python
 x = state.solver.BVS("x", 64) #Symbolic variable BV of length 64
@@ -186,7 +186,7 @@ solver.min(expression) #minimum possible solution to the given expression.
 solver.max(expression) #maximum possible solution to the given expression.
 ```
 
-### Hooking
+### <span class="translation-source-anchor" id="hooking"></span>Presretanje
 
 ```python
 >>> stub_func = angr.SIM_PROCEDURES['stubs']['ReturnUnconstrained'] # this is a CLASS
@@ -206,15 +206,15 @@ True
 True
 ```
 
-Nadalje, možete koristiti `proj.hook_symbol(name, hook)`, tako što ćete kao prvi argument proslediti ime simbola, da biste postavili hook na adresu na kojoj se simbol nalazi<sup>[[1]](#references)</sup>
+Pored toga, možete koristiti `proj.hook_symbol(name, hook)` tako što ćete navesti ime simbola kao prvi argument, da biste zakačili adresu na kojoj se simbol nalazi<sup>[[1]](#references)</sup>
 
-## Primeri
+## <span class="translation-source-anchor" id="examples"></span>Primeri
 
-Za praktično pronalaženje putanja, modelovanje ulaza, hook-ove funkcija i proveru pokazivača instrukcija kontrolisanih ulazom, pogledajte [angr examples](angr-examples.md).
+Za praktično pronalaženje putanja, modelovanje ulaza, funkcijske zakačke i proveru pokazivača instrukcija kontrolisanih ulazom, pogledajte [primere angr-a](angr-examples.md).
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [angr dokumentacija](https://docs.angr.io/_/downloads/en/stable/pdf/)
+- [1] [angr dokumentaciju](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

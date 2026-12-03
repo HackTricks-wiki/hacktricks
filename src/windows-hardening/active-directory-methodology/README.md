@@ -71,7 +71,7 @@ Ako imate pristup AD okruženju, ali nemate akreditive/sesije, možete:
 - **Otrovanje mreže**
   - Prikupite akreditive [**lažnim predstavljanjem servisa pomoću alata Responder**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - Pristupite računaru [**zloupotrebom napada sa prosleđivanjem**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)
-  - Prikupite akreditive **izlaganjem** [**lažnih UPnP servisa pomoću evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP-a**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
+  - Prikupite akreditive **izlaganjem** [**lažnih UPnP servisa pomoću evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP-a**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Prikupite korisnička imena/imena iz internih dokumenata, društvenih mreža, servisa (uglavnom veb) u domenskim okruženjima, kao i iz javno dostupnih izvora.
   - Ako pronađete puna imena zaposlenih u kompaniji, možete isprobati različite AD **konvencije za korisnička imena (**[**pročitajte ovo**](https://activedirectorypro.com/active-directory-user-naming-convention/)). Najčešće konvencije su: _ImePrezime_, _Ime.Prezime_, _ImePre_ (3 slova od svakog), _Ime.Pre_, _IPrezime_, _I.Prezime_, _PrezimeIme_, _Prezime.Ime_, _PrezimeI_, _Prezime.I_, 3 _nasumična slova i 3 nasumična broja_ (abc123).
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Извлачење хешева
 
-Надајмо се да сте успели да **компромитујете неки налог локалног администратора** помоћу [AsRepRoast](asreproast.md), [напада испробавањем лозинки](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), укључујући прослеђивање, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [локалне ескалације привилегија](../windows-local-privilege-escalation/index.html).\
+Надамо се да сте успели да **компромитујете неки налог локалног администратора** помоћу алата [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), укључујући прослеђивање, [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), [локално ескалирате привилегије](../windows-local-privilege-escalation/index.html).\
 Затим је време да извучете све хешеве из меморије и са локалног система.\
 [**Прочитајте ову страницу о различитим начинима за добијање хешева.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 

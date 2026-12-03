@@ -1,21 +1,21 @@
-# Constrained Delegation
+# <span class="translation-source-anchor" id="constrained-delegation"></span>Ограничена делегација
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Constrained Delegation
+## <span class="translation-source-anchor" id="constrained-delegation-1"></span>Ограничена делегација
 
-Pomoću ovoga Domain admin može **dozvoliti** računaru da se **predstavlja kao korisnik ili računar** prema bilo kom **servisu** na mašini.
+Користећи ово, администратор домена може **да дозволи** рачунару да се **представља као корисник или рачунар** у односу на било коју **услугу** на рачунару.
 
-- **Service for User to self (_S4U2self_):** Svaki **service account koji poseduje SPN** obično može da pribavi TGS za sebe u ime proizvoljnog korisnika. Ako nalog takođe ima [TrustedToAuthForDelegation](<https://msdn.microsoft.com/en-us/library/aa772300(v=vs.85).aspx>) (T2A4D) u _userAccountControl_, taj TGS je **forwardable**, što omogućava da protocol transition bude direktno koristan za **classic constrained delegation**.
-- **Service for User to Proxy(_S4U2proxy_):** **Service account** može da pribavi TGS u ime korisnika za SPN-ove navedene u **msDS-AllowedToDelegateTo**. Evidence ticket koji se koristi u S4U2Proxy mora biti **forwardable** ticket za delegirajući servis: ili pravi client-to-service ticket uhvaćen od žrtve ili ticket generisan pomoću **S4U2Self + T2A4D**.
+- **Услуга за корисника за себе (_S4U2self_):** Сваки **налог услуге који поседује SPN** обично може да прибави TGS за себе у име произвољног корисника. Ако налог има и [TrustedToAuthForDelegation](<https://msdn.microsoft.com/en-us/library/aa772300(v=vs.85).aspx>) (T2A4D) у _userAccountControl_, тај TGS може да се **прослеђује**, што омогућава да транзиција протокола буде непосредно корисна за **класичну ограничену делегацију**.
+- **Услуга за корисника преко посредника (_S4U2proxy_):** **Налог услуге** може да прибави TGS у име корисника за SPN-ове наведене у **msDS-AllowedToDelegateTo**. Улазна карта која се користи у S4U2Proxy мора да буде **проследива** карта ка услузи која врши делегирање: или стварна карта клијент-услуга прикупљена од жртве или карта генерисана помоћу **S4U2Self + T2A4D**.
 
-**Napomena**: Ako je korisnik u AD označen kao „_Account is sensitive and cannot be delegated_“ ili je član grupe **Protected Users**, obično **nećete moći da se predstavljate kao on** pomoću constrained delegation. U modernim domenima, pri ciljanju naloga sa omogućenim delegation-om, dajte prednost **AES** materijalu u odnosu na pretpostavke zasnovane isključivo na RC4.
+**Напомена**: Ако је корисник у AD-у означен као „_Налог је осетљив и не може да се делегира_“ или је члан групе **Protected Users**, обично **нећете моћи да се представљате као** тај корисник путем ограничене делегације. У савременим доменима, при циљању налога са омогућеном делегацијом предност дајте **AES** материјалу уместо претпоставкама заснованим искључиво на RC4.
 
-To znači da, ako **kompromitujete hash servisa**, možete **da se predstavljate kao korisnici** i u njihovo ime ostvarite **pristup** bilo kom **servisu** na navedenim mašinama (što može dovesti do **privesc**).
+То значи да, ако **компромитујете хеш услуге** , можете да се **представљате као корисници** и прибавите **приступ** у њихово име било којој **услузи** на наведеним рачунарима (могуће **повишење привилегија**).
 
-Štaviše, **nećete imati pristup samo servisu za koji korisnik može da se predstavlja, već i bilo kom servisu**, jer se SPN (traženi naziv servisa) ne proverava (u ticket-u ovaj deo nije šifrovan/potpisan). Zato, ako imate pristup **CIFS servisu**, možete imati pristup i **HOST servisu** koristeći, na primer, `/altservice` flag u Rubeus-u. Istu slabost zamene SPN-a zloupotrebljavaju **Impacket getST -altservice** i drugi alati.
+Штавише, **нећете имати приступ само услузи за коју корисник може да се представља, већ и било којој услузи** , јер се SPN (тражени назив услуге) не проверава (овај део карте није шифрован нити потписан). Зато, ако имате приступ **CIFS услузи** , можете имати приступ и **HOST услузи** , користећи, на пример, заставицу `/altservice` у алатки Rubeus. Исту слабост замене SPN-а злоупотребљавају и **Impacket getST -altservice** и други алати.
 
-Takođe, za eksploataciju **DCSync** potreban je **LDAP service** pristup na DC.
+Такође, за експлоатацију **DCSync** потребан је **приступ LDAP услузи на DC-у**.
 
 ```bash:Enumerate
 # Powerview
@@ -35,33 +35,33 @@ bloodyAD -H dc.corp.local -d corp.local -u user -p 'Password123!' msldap constra
 bloodyAD -H dc.corp.local -d corp.local -u user -p 'Password123!' msldap s4u2proxy
 ```
 
-**Napomena za operatera:** nemojte se oslanjati samo na snimke ekrana iz **ADUC** ili BloodHound-a pri pregledu naloga **gMSA/sMSA**. Ti nalozi često ne prikazuju uobičajenu karticu Delegation, zato direktno enumerišite sirove atribute **`userAccountControl`** i **`msDS-AllowedToDelegateTo`**.
+**Напомена за оператере:** не ослањајте се само на снимке екрана из **ADUC-а** или BloodHound-а при провери налога **gMSA/sMSA** . На тим налозима често није приказана уобичајена картица Delegation, зато непосредно попишите сирове атрибуте **`userAccountControl`** и **`msDS-AllowedToDelegateTo`** .
 
 ```bash:Quick Way
 # Generate TGT + TGS impersonating a user knowing the hash
 Rubeus.exe s4u /user:sqlservice /domain:testlab.local /rc4:2b576acbe6bcfda7294d6bd18041b8fe /impersonateuser:administrator /msdsspn:"CIFS/dcorp-mssql.dollarcorp.moneycorp.local" /altservice:ldap /ptt
 ```
 
-### Protokolna tranzicija naspram Kerberos-only ograničene delegacije
+### <span class="translation-source-anchor" id="protocol-transition-vs-kerberos-only-constrained-delegation"></span>Транзиција протокола у односу на ограничену делегацију само преко Kerberos-а
 
-Ako kompromitovani nalog ima **T2A4D**, obično možete da dovršite ceo lanac **`S4U2Self -> S4U2Proxy`** samo pomoću ključa usluge/TGT-a.<sup>[[2]](#references)</sup>
+Ако компромитовани налог има **T2A4D**, обично можете да изведете цео ланац **`S4U2Self -> S4U2Proxy`** користећи само кључ услуге/TGT.<sup>[[2]](#references)</sup>
 
-Ako ima samo **`msDS-AllowedToDelegateTo`** (klasični režim **„Use Kerberos only“**), delegacija se i dalje može zloupotrebiti, ali dokazni tiket za S4U2Proxy mora biti **forwardable korisnički tiket za uslugu** delegirajuće usluge. Jedan način je da preuzmete žrtvin TGS iz **LSASS/ccache** i prosledite ga drugoj fazi (`/tgs:` u Rubeus-u). **Non-forwardable** S4U2Self tiket **nije** dovoljan za klasičnu ograničenu delegaciju; ako je to vaš jedini dokazni tiket, umesto toga proverite [Resource-based Constrained Delegation](resource-based-constrained-delegation.md).<sup>[[2]](#references)</sup>
+Ако има само **`msDS-AllowedToDelegateTo`** (класични режим **„Користи само Kerberos“** ), делегација и даље може да се злоупотреби, али улазна карта за S4U2Proxy мора да буде **проследива карта од корисника ка услузи** која се односи на услугу која врши делегирање. Један начин је да се TGS жртве прикупи из **LSASS/ccache** и проследи у другу фазу (`/tgs:` у алатки Rubeus). **Непроследива** S4U2Self карта **није** довољна за класичну ограничену делегацију; ако вам је то једина улазна карта, уместо тога проверите [ограничену делегацију засновану на ресурсима](resource-based-constrained-delegation.md).<sup>[[2]](#references)</sup>
 
-Drugi uslovni način je prvi [RBCD](resource-based-constrained-delegation.md) korak do delegirajuće usluge: ako on proizvede **forwardable** tiket za predviđenog korisnika i uslugu, taj tiket se može testirati kao dokaz za kasniji Kerberos-only S4U2Proxy korak. Proverite zastavice prvog tiketa, SPN delegirajuće usluge, listu dozvoljenih ciljeva i sva ograničenja korisničke delegacije; sama kontrola nad RBCD atributom ne potvrđuje da je drugi korak moguć.
+Други условни пут је да се најпре обави [RBCD](resource-based-constrained-delegation.md) скок до услуге која врши делегирање: ако се тако добије **проследива** карта за предвиђеног корисника и услугу, та карта се може тестирати као улазна карта за каснији S4U2Proxy скок који користи само Kerberos. Потврдите заставице прве карте, SPN услуге која врши делегирање, њену листу дозвољених циљева и сва ограничења делегирања корисника; сама контрола над RBCD атрибутом не доказује да је други скок могућ.
 
-### Napomene o ograničenoj delegaciji između domena (2025+)
+### <span class="translation-source-anchor" id="cross-domain-constrained-delegation-notes-2025"></span>Напомене о ограниченој делегацији између домена (од 2025. надаље)
 
-Od **Windows Server 2012/2012 R2**, KDC podržava **ograničenu delegaciju između domena/šuma** putem S4U2Proxy proširenja. Moderne verzije (Windows Server 2016–2025) zadržavaju ovo ponašanje i dodaju dva PAC SID-a koji označavaju protokolnu tranziciju:<sup>[[1]](#references)</sup>
+Од **Windows Server 2012/2012 R2** , KDC подржава **ограничену делегацију између домена/шума** путем проширења S4U2Proxy. Савремене верзије (Windows Server 2016–2025) задржавају ово понашање и додају два PAC SID-а који означавају транзицију протокола:<sup>[[1]](#references)</sup>
 
-- `S-1-18-1` (**AUTHENTICATION_AUTHORITY_ASSERTED_IDENTITY**) kada je korisnik normalno autentifikovan.
-- `S-1-18-2` (**SERVICE_ASSERTED_IDENTITY**) kada je usluga potvrdila identitet putem protokolarne tranzicije.
+- `S-1-18-1` (**AUTHENTICATION_AUTHORITY_ASSERTED_IDENTITY**) када је корисник аутентификован на уобичајен начин.
+- `S-1-18-2` (**SERVICE_ASSERTED_IDENTITY**) када је услуга потврдила идентитет путем транзиције протокола.
 
-Očekujte `SERVICE_ASSERTED_IDENTITY` unutar PAC-a kada se protokolarna tranzicija koristi između domena; to potvrđuje da je S4U2Proxy korak uspeo.<sup>[[1]](#references)</sup>
+Очекујте `SERVICE_ASSERTED_IDENTITY` унутар PAC-а када се транзиција протокола користи између домена, што потврђује да је корак S4U2Proxy успео.<sup>[[1]](#references)</sup>
 
-### Impacket / Linux alati (altservice i puni S4U)
+### <span class="translation-source-anchor" id="impacket--linux-tooling-altservice--full-s4u"></span>Impacket / алати за Linux (altservice и комплетан S4U)
 
-Novije verzije Impacket-a (0.11.x+) izlažu isti S4U lanac i SPN zamenu kao Rubeus:<sup>[[2]](#references)</sup>
+Новије верзије Impacket-а (0.11.x+) пружају исти S4U ланац и замену SPN-а као и Rubeus:<sup>[[2]](#references)</sup>
 
 ```bash
 # Get TGT for delegating service (hash/aes)
@@ -82,18 +82,18 @@ tgssub.py -in Administrator.ccache -out Administrator_HOST.ccache -altservice ho
 export KRB5CCNAME=Administrator_HOST.ccache
 ```
 
-Ako želite da prvo napravite korisnički ST (npr. kada imate samo offline hash), koristite **ticketer.py** zajedno sa **getST.py** za S4U2Proxy. **tgssub.py** je takođe koristan kada već imate funkcionalan ccache i treba samo da zamenite klasu servisa za isti host. Pogledajte otvoreni Impacket issue #1713 za trenutno poznate probleme (KRB_AP_ERR_MODIFIED kada se forged ST ne podudara sa SPN ključem).<sup>[[2]](#references)</sup>
+Ако желите да прво фалсификујете кориснички ST (нпр. ако имате само хеш ван мреже), упарите **ticketer.py** са **getST.py** за S4U2Proxy. `tgssub.py` је такође користан ако већ имате исправан ccache и само треба да замените класу услуге за исти хост. Погледајте отворени проблем Impacket-а #1713 за актуелне особености (KRB_AP_ERR_MODIFIED када се фалсификовани ST не подудара са кључем SPN-а).<sup>[[2]](#references)</sup>
 
-### SPN-jacking: preusmeravanje cilja constrained delegation
+### <span class="translation-source-anchor" id="spn-jacking-redirecting-a-constrained-delegation-target"></span>SPN-jacking: преусмеравање циља ограничене делегације
 
-Klasični constrained delegation ovlašćuje **SPN string** u `msDS-AllowedToDelegateTo`, a ne nepromenljivi SID cilja. Tokom S4U2Proxy, KDC razrešava nalog koji trenutno poseduje taj SPN i šifruje service ticket dugoročnim ključem tog naloga. Zato kontrola nad delegirajućim nalogom, uz `WriteSPN` nad drugim nalogom servisa/računara, može da preusmeri nepromenjeno ograničenje delegacije bez `SeEnableDelegationPrivilege`.<sup>[[5]](#references)[[6]](#references)</sup>
+Класична ограничена делегација овлашћује **ниску SPN-а** у `msDS-AllowedToDelegateTo`, а не непроменљиви SID циља. Током S4U2Proxy-а, KDC разрешава налог који тренутно поседује тај SPN и шифрује сервисну карту дугорочним кључем тог налога. Зато контрола над налогом који делегира, заједно са дозволом `WriteSPN` над налогом друге услуге/рачунара, може да преусмери непромењено ограничење делегације без `SeEnableDelegationPrivilege`.<sup>[[5]](#references)[[6]](#references)</sup>
 
-Postoje dve varijante:<sup>[[5]](#references)</sup>
+Постоје две варијанте:<sup>[[5]](#references)</sup>
 
-- **Ghost SPN-jacking:** dozvoljeni SPN je napušten jer je njegov prethodni vlasnik obrisan, preimenovan ili mu je SPN uklonjen. Dodajte ga direktno na željeni ciljni nalog.
-- **Live SPN-jacking:** SPN i dalje pripada izvornom nalogu. Validacija dupliranih SPN-ova obično blokira upis na odredištu, pa je potreban `WriteSPN` nad oba objekta: uklonite SPN sa izvora, dodajte ga cilju, preuzmite ticket, a zatim vratite prvobitnu registraciju.
+- **Ghost SPN-jacking:** дозвољени SPN је осиротео јер је његов претходни власник избрисан, преименован или му је уклоњен SPN. Додајте га директно налогу жељеног циља.
+- **Live SPN-jacking:** SPN и даље припада изворном налогу. Провера дуплираних SPN-ова обично спречава упис на одредишту, па је `WriteSPN` потребан над оба објекта: уклоните га са извора, додајте циљу, прибавите карту и вратите првобитну регистрацију.
 
-Sledeći apstraktni Linux tok premešta dozvoljeni SPN, pokreće S4U kao kompromitovani delegirajući principal i prepisuje naziv servisa u ticket-u u naziv korisnog servisa na novom cilju.<sup>[[5]](#references)[[6]](#references)</sup>
+Следећи апстраховани ток рада у Linux-у премешта дозвољени SPN, покреће S4U као компромитовани налог који делегира и преписује назив услуге у карти на корисну услугу на новом циљу.<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 # Omit this deletion for a ghost SPN
@@ -108,13 +108,13 @@ getST.py -dc-ip "$DC_IP" -spn "$DELEGATED_SPN" \
   "$DOMAIN/$DELEGATING_ACCOUNT:$DELEGATING_PASSWORD"
 ```
 
-`-altservice` je drugi, zaseban primitiv. S4U2Proxy tiket je šifrovan za nalog koji sada poseduje `$DELEGATED_SPN`; pošto je naziv servisa u tiketu (`sname`) izvan šifrovanog tela tiketa, alati mogu da zamene drugom klasom servisa/hostname-om čiji servis koristi isti ključ naloga. SPN-jacking najpre menja **koji ključ naloga** štiti tiket, dok zamena klase servisa menja **gde se tiket predstavlja**.<sup>[[5]](#references)[[6]](#references)</sup>
+`-altservice` је други, одвојени примитив. Карта S4U2Proxy је шифрована за налог који сада поседује `$DELEGATED_SPN`; пошто се назив услуге карте (`sname`) налази изван шифрованог тела карте, алати могу да замене класу услуге/име хоста другом услугом која користи исти кључ налога. SPN-jacking прво мења **који кључ налога** штити карту, док замена класе услуге мења **где се та карта представља**.<sup>[[5]](#references)[[6]](#references)</sup>
 
-Za aktivni jacking, obrnite redosled dva LDAP upisa odmah nakon pribavljanja tiketa da ne biste poremetili legitimni servis. Na DC-ovima na kojima je omogućena revizija naloga računara, tražite Security događaj **4742** u kom je `servicePrincipalName` uklonjen sa jednog računara, a ubrzo zatim dodat drugom, naročito kada se hostname SPN-a razlikuje od vrednosti `dNSHostName` odredišta. Povežite ovo sa događajem **4769**: S4U2Self navodi isti nalog kao klijenta i servis, dok S4U2Proxy popunjava polje **Transited Services**.<sup>[[5]](#references)</sup>
+Код live jacking-а, одмах након прибављања карте вратите два LDAP уписа да не бисте пореметили исправан рад легитимне услуге. На DC-овима са омогућеним надзором налога рачунара, потражите безбедносни догађај **4742** у ком се `servicePrincipalName` уклања са једног рачунара и убрзо додаје другом, нарочито када се име хоста SPN-а разликује од `dNSHostName` одредишта. Упоредите са догађајем **4769**: S4U2Self приказује исти налог као клијента и услугу, док S4U2Proxy попуњава поље **Transited Services**.<sup>[[5]](#references)</sup>
 
-### Konfigurisanje delegiranja na kontrolisanom nalogu
+### <span class="translation-source-anchor" id="configuring-delegation-on-a-controlled-account"></span>Конфигурисање делегације на налогу под контролом
 
-Ovaj postupak zahteva **efikasan pristup za pisanje** atributima delegiranja naloga računara ili servisa (na primer, `GenericAll` ili `WriteDACL`, nakon čega sledi promena ACL-a) **i** korisničko pravo `SeEnableDelegationPrivilege` za nalog koji vrši LDAP izmenu. Microsoft zahteva ovo pravo prilikom izmene `msDS-AllowedToDelegateTo`; sama prava za kontrolu objekta nisu dovoljna da ga zaobiđu. Proverite oba preduslova pre nego što LDAP klijentom kao što je **bloodyAD** podesite delegiranje uz promenu protokola.<sup>[[Microsoft ADTS modify-operation security checks](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/c714e48c-ea21-48b0-913d-fc065ab3dda3)]</sup>
+Овај пут захтева **ефективан приступ за упис** у атрибуте делегације налога рачунара или услуге (на пример, `GenericAll` или `WriteDACL` праћен изменом ACL-а) **и** корисничко право `SeEnableDelegationPrivilege` за налог који врши LDAP измену. Microsoft zahteva tu privilegiju prilikom izmene atributa `msDS-AllowedToDelegateTo`; sama prava nad objektom ne zaobilaze ovaj zahtev. Proverite oba preduslova pre nego što upotrebite LDAP klijent kao što je **bloodyAD** za podešavanje delegiranja sa prelaskom protokola delegiranja.<sup>[[Microsoft ADTS modify-operation security checks](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/c714e48c-ea21-48b0-913d-fc065ab3dda3)]</sup>
 
 ```bash
 # Set TRUSTED_TO_AUTH_FOR_DELEGATION and point delegation to CIFS/DC
@@ -122,7 +122,7 @@ KRB5CCNAME=owned.ccache bloodyAD -d corp.local -k --host dc.corp.local add uac W
 KRB5CCNAME=owned.ccache bloodyAD -d corp.local -k --host dc.corp.local set object WEBSRV$ msDS-AllowedToDelegateTo -v 'cifs/dc.corp.local'
 ```
 
-Postojeći nalog računara može biti kandidat čak i kada je `ms-DS-MachineAccountQuota` nula; ta kvota ograničava podrazumevani način kreiranja novih računara, a ne prava nad postojećim objektom. Da biste koristili konfigurisanu delegaciju, potrebno je i da imate kontrolu nad ključem ili lozinkom naloga koji delegira, važeći service principal name i ciljnog korisnika čiji akreditivi mogu da se delegiraju. Ove uslove i efektivni pristup direktorijumu treba proveriti zasebno.
+Postojeći račun računara može biti odgovarajući kandidat čak i kada je `ms-DS-MachineAccountQuota` nula; ova kvota ograničava podrazumevani način kreiranja novih računara, a ne prava nad postojećim objektom. Da biste koristili podešeno delegiranje, potrebno je i da imate pristup ključu ili lozinci računa koji delegira, važeće ime glavnog bezbednosnog principala (SPN) i ciljnog korisnika čije se akreditacije mogu delegirati. Ove uslove i efektivni pristup direktorijumu treba proveriti zasebno.
 
 - Korak 1: **Preuzmite TGT dozvoljene usluge**
 
@@ -146,11 +146,11 @@ tgt::ask /user:dcorp-adminsrv$ /domain:sub.domain.local /rc4:8c6264140d5ae7d03f7
 ```
 
 > [!WARNING]
-> Postoje **i drugi načini da se pribavi TGT ticket** ili **RC4** ili **AES256** bez SYSTEM privilegija na računaru, kao što su Printer Bug i unconstrained delegation, NTLM relaying i zloupotreba Active Directory Certificate Service
+> Postoje **i drugi načini da se pribavi TGT** , odnosno **RC4** ili **AES256** , bez SYSTEM privilegija na računaru, kao što su Printer Bug, nekontrolisano delegiranje, NTLM relay i zloupotreba usluge Active Directory Certificate Services.
 >
-> **Samo posedovanje tog TGT ticketa (ili heša) dovoljno je da izvedete ovaj napad bez kompromitovanja celog računara.**
+> **Samo posedovanje tog TGT-a (ili heširanih podataka) omogućava vam da izvedete ovaj napad bez kompromitovanja celog računara.**
 
-- Korak 2: **Preuzmite TGS za uslugu predstavljajući se kao korisnik**
+- Korak 2: **Preuzmite TGS za uslugu lažno se predstavljajući kao korisnik**
 
 ```bash:Using Rubeus
 # Obtain a TGS of the Administrator user to self
@@ -180,15 +180,15 @@ tgs::s4u /tgt:TGT_dcorpadminsrv$@DOLLARCORP.MONEYCORP.LOCAL_krbtgt~dollarcorp.mo
 Invoke-Mimikatz -Command '"kerberos::ptt TGS_Administrator@dollarcorp.moneycorp.local@DOLLARCORP.MONEYCORP.LOCAL_ldap~ dcorp-dc.dollarcorp.moneycorp.LOCAL@DOLLARCORP.MONEYCORP.LOCAL_ALT.kirbi"'
 ```
 
-[**Više informacija na ired.team.**](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-kerberos-constrained-delegation) i [**Kerberosity je ubio domen: ofanzivni pregled Kerberosa**](https://posts.specterops.io/kerberosity-killed-the-domain-an-offensive-kerberos-overview-eb04b1402c61)<sup>[[3]](#references)[[4]](#references)</sup>
+[**Više informacija na ired.team.**](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-kerberos-constrained-delegation) i [**https://posts.specterops.io/kerberosity-killed-the-domain-an-offensive-kerberos-overview-eb04b1402c61**](https://posts.specterops.io/kerberosity-killed-the-domain-an-offensive-kerberos-overview-eb04b1402c61)<sup>[[3]](#references)[[4]](#references)</sup>
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Pregled ograničene Kerberos delegacije (Microsoft Learn, 2025)](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-constrained-delegation-overview)
-- [2] [Zloupotreba delegacije pomoću Impacket-a (2. deo): Ograničena delegacija (Black Hills, 2025)](https://www.blackhillsinfosec.com/abusing-delegation-with-impacket-part-2/)
-- [3] [Ograničena Kerberos delegacija (ired.team)](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-kerberos-constrained-delegation)
-- [4] [Kerberosity je ubio domen: ofanzivni pregled Kerberosa (SpecterOps)](https://posts.specterops.io/kerberosity-killed-the-domain-an-offensive-kerberos-overview-eb04b1402c61)
-- [5] [Elad Shamir - SPN-jacking: Granični slučaj zloupotrebe WriteSPN](https://www.semperis.com/blog/spn-jacking-an-edge-case-in-writespn-abuse/)
-- [6] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [1] [Pregled ograničenog Kerberos delegiranja (Microsoft Learn, 2025)](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-constrained-delegation-overview)
+- [2] [Zloupotreba delegiranja uz Impacket (2. deo): ograničeno delegiranje (Black Hills, 2025)](https://www.blackhillsinfosec.com/abusing-delegation-with-impacket-part-2/)
+- [3] [Ograničeno Kerberos delegiranje (ired.team)](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-kerberos-constrained-delegation)
+- [4] [Kerberosity je srušio domen: Pregled ofanzivnog Kerberosa (SpecterOps)](https://posts.specterops.io/kerberosity-killed-the-domain-an-offensive-kerberos-overview-eb04b1402c61)
+- [5] [Elad Shamir - SPN-jacking: granični slučaj zloupotrebe WriteSPN-a](https://www.semperis.com/blog/spn-jacking-an-edge-case-in-writespn-abuse/)
+- [6] [0xdf - HTB Pirat](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
 
 {{#include ../../banners/hacktricks-training.md}}
