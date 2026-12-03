@@ -111,6 +111,15 @@ on:
         description: "Translate and publish only the requested chapter files"
         type: boolean
         default: false
+      retry_generation:
+        description: "Backlog attempt number: 0 first try, 1 single retry"
+        type: choice
+        options: ['0', '1']
+        default: '0'
+      prior_rejects:
+        description: "Comma-separated paths rejected on the first attempt"
+        type: string
+        default: ''
       repair_markup_only:
         description: "Repair the requested chapters locally without calling the translation model"
         type: boolean
@@ -136,7 +145,7 @@ permissions:
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
   SHARED_TRANSLATOR_REF: d785c03b1dd0fb8ab70950982261aa5705fa7fb7
-  SEGMENT_CANARY_REF: c8c124d87a1cb31b02eb89362912055fe3c7cc6a
+  SEGMENT_CANARY_REF: d99447849fb7c09c3d3ae8e7b39df4f57f0946d6
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -457,6 +466,9 @@ jobs:
       TRANSLATOR_MODE: segment
       TRANSLATION_MEMORY_FILE: /tmp/translation-memory.jsonl.gz
       TRANSLATION_COST_LOG: /tmp/translation-costs.jsonl
+      TRANSLATION_REJECT_LOG: /tmp/translation-rejects.jsonl
+      TRANSLATION_RETRY_GENERATION: ${{ inputs.retry_generation || '0' }}
+      TRANSLATION_PRIOR_REJECTS: ${{ inputs.prior_rejects || '' }}
 
     steps:
       - name: Checkout code
@@ -782,6 +794,15 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      - name: Upload rejected translation pages
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: translation-rejects-${{ matrix.branch }}
+          path: /tmp/translation-rejects.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Summarize translation batch cost
         if: ${{ always() && !cancelled() }}
         shell: bash
@@ -795,8 +816,14 @@ jobs:
           total = sum(row.get("estimated_usd", 0) for row in rows)
           summary = f"{os.environ['BRANCH']}: {len(rows)} pages attempted, {sum(row['success'] for row in rows)} passed, estimated Luna cost ${total:.6f}"
           print(summary)
+          rejects = Path(os.environ["TRANSLATION_REJECT_LOG"])
+          rejected = [json.loads(line) for line in rejects.read_text().splitlines()] if rejects.is_file() else []
+          repeated = [row for row in rejected if row["repeat"]]
+          summary += f"; {len(rejected)} rejected, {len(repeated)} repeated rejects"
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
               report.write(summary + "\n")
+              for row in repeated:
+                  report.write(f"- {row['language']} {row['path']} leaf {row['leaf'] or '-'}: {row['reason']}\n")
           PY
       
       - name: Push search index to hacktricks-searchindex repo
