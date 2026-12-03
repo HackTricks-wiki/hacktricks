@@ -1,21 +1,21 @@
-# Διαφυγή από KIOSKs
+# <span class="translation-source-anchor" id="escaping-from-kiosks"></span>Διαφυγή από KIOSKs
 
 {{#include ../banners/hacktricks-training.md}}
 
 ---
 
-## Έλεγχος φυσικής συσκευής
+## <span class="translation-source-anchor" id="check-physical-device"></span>Έλεγχος φυσικής συσκευής
 
-| Στοιχείο     | Ενέργεια                                                         |
-| ------------ | ---------------------------------------------------------------- |
-| Κουμπί λειτουργίας | Η απενεργοποίηση και επανενεργοποίηση της συσκευής μπορεί να εμφανίσει την οθόνη εκκίνησης |
-| Καλώδιο τροφοδοσίας | Ελέγξτε αν η συσκευή επανεκκινείται όταν η τροφοδοσία διακοπεί για λίγο |
-| Θύρες USB    | Συνδέστε φυσικό πληκτρολόγιο με περισσότερες συντομεύσεις         |
-| Ethernet     | Η σάρωση δικτύου ή το sniffing μπορεί να επιτρέψει περαιτέρω εκμετάλλευση |
+| Στοιχείο     | Ενέργεια                                                           |
+| ------------ | ------------------------------------------------------------------ |
+| Κουμπί λειτουργίας | Η απενεργοποίηση και η εκ νέου ενεργοποίηση της συσκευής μπορεί να εμφανίσει την οθόνη εκκίνησης |
+| Καλώδιο τροφοδοσίας  | Ελέγξτε αν η συσκευή επανεκκινείται όταν διακοπεί στιγμιαία η τροφοδοσία |
+| Θύρες USB    | Συνδέστε φυσικό πληκτρολόγιο με περισσότερες συντομεύσεις          |
+| Ethernet     | Η σάρωση δικτύου ή η υποκλοπή κίνησης μπορεί να επιτρέψει περαιτέρω εκμετάλλευση |
 
-## Έλεγχος για πιθανές ενέργειες μέσα στην εφαρμογή GUI
+## <span class="translation-source-anchor" id="check-for-possible-actions-inside-the-gui-application"></span>Έλεγχος πιθανών ενεργειών μέσα στην εφαρμογή GUI
 
-Οι **Συνήθεις διάλογοι** είναι εκείνες οι επιλογές για **αποθήκευση ενός αρχείου**, **άνοιγμα ενός αρχείου**, επιλογή γραμματοσειράς, χρώματος... Οι περισσότεροι θα **προσφέρουν πλήρη λειτουργικότητα Explorer**. Αυτό σημαίνει ότι θα μπορείτε να αποκτήσετε πρόσβαση στις λειτουργίες του Explorer, αν μπορείτε να αποκτήσετε πρόσβαση σε αυτές τις επιλογές:
+Οι **Κοινές επιλογές διαλόγου** είναι επιλογές όπως **αποθήκευση αρχείου**, **άνοιγμα αρχείου**, επιλογή γραμματοσειράς, χρώματος... Οι περισσότερες από αυτές **προσφέρουν πλήρη λειτουργικότητα του Explorer**. Αυτό σημαίνει ότι θα μπορείτε να αποκτήσετε πρόσβαση στις λειτουργίες του Explorer, αν μπορείτε να αποκτήσετε πρόσβαση σε αυτές τις επιλογές:
 
 - Κλείσιμο/Κλείσιμο ως
 - Άνοιγμα/Άνοιγμα με
@@ -27,17 +27,17 @@
 Θα πρέπει να ελέγξετε αν μπορείτε να:
 
 - Τροποποιήσετε ή να δημιουργήσετε νέα αρχεία
-- Δημιουργήσετε symbolic links
+- Δημιουργήσετε συμβολικούς συνδέσμους
 - Αποκτήσετε πρόσβαση σε περιορισμένες περιοχές
 - Εκτελέσετε άλλες εφαρμογές
 
-### Εκτέλεση εντολών
+### <span class="translation-source-anchor" id="command-execution"></span>Εκτέλεση εντολών
 
-Ίσως **χρησιμοποιώντας την επιλογή `Open with`**\*\* να μπορείτε να ανοίξετε/εκτελέσετε κάποιο είδος shell.
+Ίσως **χρησιμοποιώντας μια επιλογή `Open with`** να μπορείτε να ανοίξετε/εκτελέσετε κάποιο είδος κελύφους.
 
 #### Windows
 
-Για παράδειγμα _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ βρείτε περισσότερα binaries που μπορούν να χρησιμοποιηθούν για την εκτέλεση εντολών (και την εκτέλεση απρόβλεπτων ενεργειών) εδώ: [https://lolbas-project.github.io/](https://lolbas-project.github.io)
+Για παράδειγμα _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ βρείτε περισσότερα εκτελέσιμα αρχεία που μπορούν να χρησιμοποιηθούν για την εκτέλεση εντολών (και την εκτέλεση απροσδόκητων ενεργειών) εδώ: [https://lolbas-project.github.io/](https://lolbas-project.github.io)
 
 #### \*NIX \_\_
 
@@ -45,16 +45,16 @@ _bash, sh, zsh..._ Περισσότερα εδώ: [https://gtfobins.github.io/](
 
 ## Windows
 
-### Παράκαμψη περιορισμών διαδρομών
+### <span class="translation-source-anchor" id="bypassing-path-restrictions"></span>Παράκαμψη περιορισμών διαδρομών
 
-- **Μεταβλητές περιβάλλοντος**: Υπάρχουν πολλές μεταβλητές περιβάλλοντος που παραπέμπουν σε κάποια διαδρομή
+- **Μεταβλητές περιβάλλοντος**: Υπάρχουν πολλές μεταβλητές περιβάλλοντος που δείχνουν σε κάποια διαδρομή
 - **Άλλα πρωτόκολλα**: _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
-- **Symbolic links**
-- **Συντομεύσεις**: CTRL+N (άνοιγμα νέας συνεδρίας), CTRL+R (Εκτέλεση εντολών), CTRL+SHIFT+ESC (Task Manager), Windows+E (άνοιγμα explorer), CTRL-B, CTRL-I (Αγαπημένα), CTRL-H (Ιστορικό), CTRL-L, CTRL-O (Διάλογος File/Open), CTRL-P (Διάλογος εκτύπωσης), CTRL-S (Αποθήκευση ως)
-- Κρυφό Administrative menu: CTRL-ALT-F8, CTRL-ESC-F9
-- **Shell URIs**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
-- **UNC paths**: Διαδρομές για σύνδεση σε shared folders. Θα πρέπει να δοκιμάσετε να συνδεθείτε στο C$ του τοπικού μηχανήματος ("\\\127.0.0.1\c$\Windows\System32")
-- **Περισσότερα UNC paths:**
+- **Συμβολικοί σύνδεσμοι**
+- **Συντομεύσεις**: CTRL+N (άνοιγμα νέας συνεδρίας), CTRL+R (Εκτέλεση εντολών), CTRL+SHIFT+ESC (Διαχείριση εργασιών), Windows+E (άνοιγμα του Explorer), CTRL-B, CTRL-I (Αγαπημένα), CTRL-H (Ιστορικό), CTRL-L, CTRL-O (Διάλογος Αρχείου/Άνοιγμα), CTRL-P (Διάλογος Εκτύπωσης), CTRL-S (Αποθήκευση ως)
+  - Κρυφό μενού διαχείρισης: CTRL-ALT-F8, CTRL-ESC-F9
+- **URI κελύφους**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
+- **Διαδρομές UNC**: Διαδρομές για σύνδεση σε κοινόχρηστους φακέλους. Θα πρέπει να προσπαθήσετε να συνδεθείτε στο C$ του τοπικού μηχανήματος ("\\\127.0.0.1\c$\Windows\System32")
+  - **Περισσότερες διαδρομές UNC:**
 
 | UNC                       | UNC            | UNC                  |
 | ------------------------- | -------------- | -------------------- |
@@ -68,31 +68,33 @@ _bash, sh, zsh..._ Περισσότερα εδώ: [https://gtfobins.github.io/](
 | %TMP%                     | %USERDOMAIN%   | %USERNAME%           |
 | %USERPROFILE%             | %WINDIR%       |                      |
 
-### Διαφυγές από Restricted Desktop (Citrix/RDS/VDI)
+### <span class="translation-source-anchor" id="restricted-desktop-breakouts-citrixrdsvdi"></span>Διαφυγές από περιορισμένη επιφάνεια εργασίας (Citrix/RDS/VDI)
 
-- **Pivoting μέσω dialog-box**: Χρησιμοποιήστε τους διαλόγους *Open/Save/Print-to-file* ως περιορισμένη έκδοση του Explorer. Δοκιμάστε `*.*` / `*.exe` στο πεδίο ονόματος αρχείου, κάντε δεξί κλικ σε φακέλους για **Open in new window** και χρησιμοποιήστε **Properties → Open file location** για να επεκτείνετε την πλοήγηση.<sup>[[1]](#references)</sup>
-- **Δημιουργία paths εκτέλεσης από dialogs**: Δημιουργήστε ένα νέο αρχείο και μετονομάστε το σε `.CMD` ή `.BAT`, ή δημιουργήστε μια συντόμευση που δείχνει στο `%WINDIR%\System32` (ή σε ένα συγκεκριμένο binary όπως το `%WINDIR%\System32\cmd.exe`).
-- **Pivots εκκίνησης shell**: Αν μπορείτε να περιηγηθείτε στο `cmd.exe`, δοκιμάστε **drag-and-drop** οποιουδήποτε αρχείου επάνω του για να εκκινήσετε ένα prompt. Αν είναι προσβάσιμο το Task Manager (`CTRL+SHIFT+ESC`), χρησιμοποιήστε το **Run new task**.
-- **Παράκαμψη Task Scheduler**: Αν τα interactive shells είναι αποκλεισμένα αλλά επιτρέπεται ο προγραμματισμός, δημιουργήστε ένα task για την εκτέλεση του `cmd.exe` (GUI `taskschd.msc` ή `schtasks.exe`).
-- **Αδύναμες allowlists**: Αν η εκτέλεση επιτρέπεται βάσει **ονόματος/επέκτασης**, μετονομάστε το payload σε επιτρεπόμενο όνομα. Αν επιτρέπεται βάσει **directory**, αντιγράψτε το payload σε έναν επιτρεπόμενο φάκελο προγραμμάτων και εκτελέστε το εκεί.
-- **Εύρεση paths για writable staging**: Ξεκινήστε με το `%TEMP%` και απαριθμήστε writable φακέλους με το Sysinternals AccessChk.
+- **Μετάβαση μέσω πλαισίων διαλόγου**: Χρησιμοποιήστε τα πλαίσια διαλόγου *Άνοιγμα/Αποθήκευση/Εκτύπωση σε αρχείο* ως μια ελαφριά έκδοση του Explorer. Δοκιμάστε `*.*` / `*.exe` στο πεδίο ονόματος αρχείου, κάντε δεξί κλικ σε φακέλους για **Άνοιγμα σε νέο παράθυρο** και χρησιμοποιήστε **Ιδιότητες → Άνοιγμα θέσης αρχείου** για να διευρύνετε την πλοήγηση.<sup>[[1]](#references)</sup>
+- **Δημιουργία διαδρομών εκτέλεσης από πλαίσια διαλόγου**: Δημιουργήστε ένα νέο αρχείο και μετονομάστε το σε `.CMD` ή `.BAT`, ή δημιουργήστε μια συντόμευση που δείχνει στο `%WINDIR%\System32` (ή σε ένα συγκεκριμένο εκτελέσιμο αρχείο όπως το `%WINDIR%\System32\cmd.exe`).
+- **Μεταβάσεις για την εκκίνηση κελύφους**: Αν μπορείτε να περιηγηθείτε στο `cmd.exe`, δοκιμάστε να **σύρετε και να αποθέσετε** οποιοδήποτε αρχείο επάνω του για να εκκινήσετε μια γραμμή εντολών. Αν είναι προσβάσιμη η Διαχείριση εργασιών (`CTRL+SHIFT+ESC`), χρησιμοποιήστε την επιλογή **Εκτέλεση νέας εργασίας**.
+- **Παράκαμψη του Task Scheduler**: Αν τα διαδραστικά κελύφη είναι αποκλεισμένα, αλλά επιτρέπεται ο προγραμματισμός εργασιών, δημιουργήστε μια εργασία για την εκτέλεση του `cmd.exe` (GUI `taskschd.msc` ή `schtasks.exe`).
+- **Αδύναμες λίστες επιτρεπόμενων**: Αν η εκτέλεση επιτρέπεται βάσει **ονόματος αρχείου/επέκτασης**, μετονομάστε το payload σε επιτρεπόμενο όνομα. Αν επιτρέπεται βάσει **καταλόγου**, αντιγράψτε το payload σε έναν επιτρεπόμενο φάκελο προγραμμάτων και εκτελέστε το από εκεί.
+- **Εύρεση διαδρομών εγγραφής για προσωρινή αποθήκευση**: Ξεκινήστε από το `%TEMP%` και απαριθμήστε φακέλους στους οποίους επιτρέπεται η εγγραφή με το Sysinternals AccessChk.
+
 ```cmd
 echo %TEMP%
 accesschk.exe -uwdqs Users c:\
 accesschk.exe -uwdqs "Authenticated Users" c:\
 ```
-- **Επόμενο βήμα**: Αν αποκτήσετε shell, μεταβείτε στη λίστα ελέγχου Windows LPE:
+
+- **Επόμενο βήμα**: Αν αποκτήσετε ένα shell, συνεχίστε με τη λίστα ελέγχου Windows LPE:
 {{#ref}}
 ../windows-hardening/checklist-windows-privilege-escalation.md
 {{#endref}}
 
-### Κατεβάστε τα Binaries σας
+### <span class="translation-source-anchor" id="download-your-binaries"></span>Κατεβάστε τα δυαδικά αρχεία σας
 
 Console: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
 Explorer: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
-Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
+Επεξεργαστής μητρώου: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
 
-### Πρόσβαση στο filesystem από τον browser
+### <span class="translation-source-anchor" id="accessing-filesystem-from-the-browser"></span>Πρόσβαση στο σύστημα αρχείων από το πρόγραμμα περιήγησης
 
 | PATH                | PATH              | PATH               | PATH                |
 | ------------------- | ----------------- | ------------------ | ------------------- |
@@ -104,47 +106,47 @@ Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourcef
 | %TEMP%              | %SYSTEMDRIVE%     | %SYSTEMROOT%       | %APPDATA%           |
 | %HOMEDRIVE%         | %HOMESHARE        |                    | <p><br></p>         |
 
-### Συντομεύσεις
+### <span class="translation-source-anchor" id="shortcuts"></span>Συντομεύσεις
 
-- Sticky Keys – Πατήστε το SHIFT 5 φορές
+- Sticky Keys – Πατήστε SHIFT 5 φορές
 - Mouse Keys – SHIFT+ALT+NUMLOCK
-- High Contrast – SHIFT+ALT+PRINTSCN
+- Υψηλή αντίθεση – SHIFT+ALT+PRINTSCN
 - Toggle Keys – Κρατήστε πατημένο το NUMLOCK για 5 δευτερόλεπτα
 - Filter Keys – Κρατήστε πατημένο το δεξί SHIFT για 12 δευτερόλεπτα
-- WINDOWS+F1 – Windows Search
-- WINDOWS+D – Εμφάνιση Desktop
-- WINDOWS+E – Εκκίνηση του Windows Explorer
-- WINDOWS+R – Run
-- WINDOWS+U – Ease of Access Centre
-- WINDOWS+F – Search
-- SHIFT+F10 – Context Menu
-- CTRL+SHIFT+ESC – Task Manager
-- CTRL+ALT+DEL – Splash screen σε νεότερες εκδόσεις των Windows
-- F1 – Help F3 – Search
-- F6 – Address Bar
-- F11 – Ενεργοποίηση/απενεργοποίηση πλήρους οθόνης στο Internet Explorer
+- WINDOWS+F1 – Αναζήτηση Windows
+- WINDOWS+D – Εμφάνιση επιφάνειας εργασίας
+- WINDOWS+E – Εκκίνηση της Εξερεύνησης των Windows
+- WINDOWS+R – Εκτέλεση
+- WINDOWS+U – Κέντρο διευκόλυνσης πρόσβασης
+- WINDOWS+F – Αναζήτηση
+- SHIFT+F10 – Μενού περιβάλλοντος
+- CTRL+SHIFT+ESC – Διαχείριση εργασιών
+- CTRL+ALT+DEL – Οθόνη εκκίνησης σε νεότερες εκδόσεις των Windows
+- F1 – Βοήθεια F3 – Αναζήτηση
+- F6 – Γραμμή διευθύνσεων
+- F11 – Εναλλαγή πλήρους οθόνης στον Internet Explorer
 - CTRL+H – Ιστορικό του Internet Explorer
-- CTRL+T – Internet Explorer – New Tab
-- CTRL+N – Internet Explorer – New Page
-- CTRL+O – Open File
-- CTRL+S – Save CTRL+N – New RDP / Citrix
+- CTRL+T – Internet Explorer – Νέα καρτέλα
+- CTRL+N – Internet Explorer – Νέα σελίδα
+- CTRL+O – Άνοιγμα αρχείου
+- CTRL+S – Αποθήκευση CTRL+N – Νέα σύνδεση RDP / Citrix
 
-### Swipes
+### <span class="translation-source-anchor" id="swipes"></span>Σαρώσεις
 
-- Σύρετε από την αριστερή πλευρά προς τα δεξιά για να δείτε όλα τα ανοιχτά Windows, ελαχιστοποιώντας την εφαρμογή KIOSK και αποκτώντας άμεση πρόσβαση σε ολόκληρο το OS·
-- Σύρετε από τη δεξιά πλευρά προς τα αριστερά για να ανοίξετε το Action Center, ελαχιστοποιώντας την εφαρμογή KIOSK και αποκτώντας άμεση πρόσβαση σε ολόκληρο το OS·
-- Σύρετε από το επάνω άκρο για να εμφανίσετε τη γραμμή τίτλου μιας εφαρμογής που έχει ανοίξει σε λειτουργία πλήρους οθόνης·
-- Σύρετε προς τα επάνω από το κάτω μέρος για να εμφανίσετε τη γραμμή εργασιών σε μια εφαρμογή πλήρους οθόνης.
+- Σύρετε από την αριστερή πλευρά προς τα δεξιά για να δείτε όλα τα ανοιχτά παράθυρα, ελαχιστοποιώντας την εφαρμογή KIOSK και αποκτώντας απευθείας πρόσβαση σε ολόκληρο το λειτουργικό σύστημα·
+- Σύρετε από τη δεξιά πλευρά προς τα αριστερά για να ανοίξετε το Κέντρο ενεργειών, ελαχιστοποιώντας την εφαρμογή KIOSK και αποκτώντας απευθείας πρόσβαση σε ολόκληρο το λειτουργικό σύστημα·
+- Σύρετε από το επάνω άκρο για να εμφανιστεί η γραμμή τίτλου μιας εφαρμογής που έχει ανοίξει σε λειτουργία πλήρους οθόνης·
+- Σύρετε προς τα πάνω από το κάτω μέρος για να εμφανιστεί η γραμμή εργασιών σε μια εφαρμογή πλήρους οθόνης.
 
-### Tricks του Internet Explorer
+### <span class="translation-source-anchor" id="internet-explorer-tricks"></span>Κόλπα του Internet Explorer
 
-#### 'Image Toolbar'
+#### <span class="translation-source-anchor" id="image-toolbar"></span>«Γραμμή εργαλείων εικόνας»
 
-Πρόκειται για μια γραμμή εργαλείων που εμφανίζεται επάνω αριστερά στην εικόνα όταν αυτή επιλεγεί. Θα μπορείτε να κάνετε Save, Print, Mailto και να ανοίξετε το "My Pictures" στον Explorer. Το Kiosk πρέπει να χρησιμοποιεί τον Internet Explorer.
+Είναι μια γραμμή εργαλείων που εμφανίζεται επάνω αριστερά σε μια εικόνα όταν κάνετε κλικ σε αυτήν. Θα μπορείτε να αποθηκεύσετε, να εκτυπώσετε, να στείλετε με email και να ανοίξετε τον φάκελο «Οι εικόνες μου» στην Εξερεύνηση. Το Kiosk πρέπει να χρησιμοποιεί τον Internet Explorer.
 
-#### Shell Protocol
+#### <span class="translation-source-anchor" id="shell-protocol"></span>Πρωτόκολλο Shell
 
-Πληκτρολογήστε αυτά τα URLs για να αποκτήσετε προβολή Explorer:
+Πληκτρολογήστε αυτές τις διευθύνσεις URL για να εμφανιστεί μια προβολή της Εξερεύνησης:
 
 - `shell:Administrative Tools`
 - `shell:DocumentsLibrary`
@@ -163,46 +165,46 @@ Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourcef
 - `Shell:System`
 - `Shell:ControlPanelFolder`
 - `Shell:Windows`
-- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Control Panel
-- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> My Computer
-- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> My Network Places
+- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Πίνακας Ελέγχου
+- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> Ο Υπολογιστής μου
+- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> Οι θέσεις δικτύου μου
 - `shell:::{871C5380-42A0-1069-A2EA-08002B30309D}` --> Internet Explorer
 
-### Εμφάνιση επεκτάσεων αρχείων
+### <span class="translation-source-anchor" id="show-file-extensions"></span>Εμφάνιση επεκτάσεων αρχείων
 
-Ελέγξτε αυτήν τη σελίδα για περισσότερες πληροφορίες: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
+Δείτε αυτήν τη σελίδα για περισσότερες πληροφορίες: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
 
-## Tricks browsers
+## <span class="translation-source-anchor" id="browsers-tricks"></span>Κόλπα προγραμμάτων περιήγησης
 
-Backup εκδόσεις του iKat:
+Αντίγραφα ασφαλείας εκδόσεων iKat:
 
 [http://swin.es/k/](http://swin.es/k/)\
 [http://www.ikat.kronicd.net/](http://www.ikat.kronicd.net)
 
-Δημιουργήστε ένα common dialog χρησιμοποιώντας JavaScript και αποκτήστε πρόσβαση στον file explorer: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
-Source: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
+Δημιουργήστε ένα κοινό παράθυρο διαλόγου με JavaScript και αποκτήστε πρόσβαση στην Εξερεύνηση αρχείων: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
+Πηγή: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
 
 ## iPad
 
-### Gestures και bottoms
+### <span class="translation-source-anchor" id="gestures-and-bottoms"></span>Χειρονομίες και κουμπιά
 
-- Σύρετε προς τα επάνω με τέσσερα (ή πέντε) δάχτυλα / Πατήστε δύο φορές το κουμπί Home: Για να δείτε την προβολή multitask και να αλλάξετε App
-- Σύρετε προς τη μία ή την άλλη κατεύθυνση με τέσσερα ή πέντε δάχτυλα: Για να μεταβείτε στην επόμενη/προηγούμενη App
-- Κάντε pinch στην οθόνη με πέντε δάχτυλα / Πατήστε το κουμπί Home / Σύρετε προς τα επάνω με 1 δάχτυλο από το κάτω μέρος της οθόνης με γρήγορη κίνηση προς τα επάνω: Για πρόσβαση στο Home
-- Σύρετε με ένα δάχτυλο από το κάτω μέρος της οθόνης κατά 1-2 ίντσες (αργά): Θα εμφανιστεί το dock
-- Σύρετε προς τα κάτω από το επάνω μέρος της οθόνης με 1 δάχτυλο: Για να δείτε τις ειδοποιήσεις σας
-- Σύρετε προς τα κάτω με 1 δάχτυλο από την επάνω δεξιά γωνία της οθόνης: Για να δείτε το control centre του iPad Pro
-- Σύρετε με 1 δάχτυλο από την αριστερή πλευρά της οθόνης κατά 1-2 ίντσες: Για να δείτε την προβολή Today
-- Σύρετε γρήγορα με 1 δάχτυλο από το κέντρο της οθόνης προς τα δεξιά ή τα αριστερά: Για να μεταβείτε στην επόμενη/προηγούμενη App
-- Πατήστε παρατεταμένα το κουμπί On/**Off**/Sleep στην επάνω δεξιά γωνία του **iPad +** Μετακινήστε το ρυθμιστικό **power off** εντελώς προς τα δεξιά: Για απενεργοποίηση
-- Πατήστε το κουμπί On/**Off**/Sleep στην επάνω δεξιά γωνία του **iPad και το κουμπί Home για μερικά δευτερόλεπτα**: Για forced hard power off
-- Πατήστε το κουμπί On/**Off**/Sleep στην επάνω δεξιά γωνία του **iPad και το κουμπί Home γρήγορα**: Για λήψη screenshot που θα εμφανιστεί στην κάτω αριστερή γωνία της οθόνης. Πατήστε και τα δύο κουμπιά ταυτόχρονα για πολύ λίγο· αν τα κρατήσετε για μερικά δευτερόλεπτα, θα πραγματοποιηθεί hard power off.<sup>[[3]](#references)</sup>
+- Σύρετε προς τα πάνω με τέσσερα (ή πέντε) δάχτυλα / Πατήστε δύο φορές το κουμπί Home: Για να δείτε την προβολή πολλαπλών εργασιών και να αλλάξετε εφαρμογή
+- Σύρετε προς τη μία ή την άλλη κατεύθυνση με τέσσερα ή πέντε δάχτυλα: Για να μεταβείτε στην επόμενη/προηγούμενη εφαρμογή
+- Κάντε σύμπτυξη της οθόνης με πέντε δάχτυλα / Πατήστε το κουμπί Home / Σύρετε γρήγορα προς τα πάνω με 1 δάχτυλο από το κάτω μέρος της οθόνης: Για να μεταβείτε στην Αρχική οθόνη
+- Σύρετε προς τα πάνω με ένα δάχτυλο από το κάτω μέρος της οθόνης κατά 1-2 ίντσες (αργά): Θα εμφανιστεί το Dock
+- Σύρετε προς τα κάτω με 1 δάχτυλο από το επάνω μέρος της οθόνης: Για να δείτε τις ειδοποιήσεις σας
+- Σύρετε προς τα κάτω με 1 δάχτυλο από την επάνω δεξιά γωνία της οθόνης: Για να δείτε το κέντρο ελέγχου του iPad Pro
+- Σύρετε με 1 δάχτυλο από την αριστερή πλευρά της οθόνης κατά 1-2 ίντσες: Για να δείτε την προβολή «Σήμερα»
+- Σύρετε γρήγορα με 1 δάχτυλο από το κέντρο της οθόνης προς τα δεξιά ή τα αριστερά: Για να μεταβείτε στην επόμενη/προηγούμενη εφαρμογή
+- Πατήστε παρατεταμένα το κουμπί On/**Off**/Sleep στην επάνω δεξιά γωνία του **iPad +** Μετακινήστε το ρυθμιστικό Slide to **power off** εντελώς προς τα δεξιά: Για να απενεργοποιήσετε τη συσκευή
+- Πατήστε το κουμπί On/**Off**/Sleep στην επάνω δεξιά γωνία του **iPad και το κουμπί Home για λίγα δευτερόλεπτα**: Για να επιβάλετε την πλήρη απενεργοποίηση
+- Πατήστε γρήγορα το κουμπί On/**Off**/Sleep στην επάνω δεξιά γωνία του **iPad και το κουμπί Home**: Για να τραβήξετε ένα στιγμιότυπο οθόνης, το οποίο θα εμφανιστεί κάτω αριστερά στην οθόνη. Πατήστε και τα δύο κουμπιά ταυτόχρονα για πολύ σύντομο χρονικό διάστημα, καθώς αν τα κρατήσετε πατημένα για λίγα δευτερόλεπτα, θα πραγματοποιηθεί πλήρης απενεργοποίηση.<sup>[[3]](#references)</sup>
 
-### Συντομεύσεις
+### <span class="translation-source-anchor" id="shortcuts-1"></span>Συντομεύσεις
 
-Θα πρέπει να διαθέτετε πληκτρολόγιο iPad ή USB keyboard adaptor. Εδώ εμφανίζονται μόνο οι συντομεύσεις που θα μπορούσαν να βοηθήσουν στην έξοδο από την εφαρμογή.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Θα χρειαστείτε πληκτρολόγιο iPad ή προσαρμογέα πληκτρολογίου USB. Εδώ εμφανίζονται μόνο οι συντομεύσεις που θα μπορούσαν να βοηθήσουν στην έξοδο από την εφαρμογή.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-| Key | Name         |
+| Πλήκτρο | Όνομα          |
 | --- | ------------ |
 | ⌘   | Command      |
 | ⌥   | Option (Alt) |
@@ -210,91 +212,91 @@ Source: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de1981
 | ↩   | Return       |
 | ⇥   | Tab          |
 | ^   | Control      |
-| ←   | Left Arrow   |
-| →   | Right Arrow  |
-| ↑   | Up Arrow     |
-| ↓   | Down Arrow   |
+| ←   | Αριστερό βέλος   |
+| →   | Δεξί βέλος  |
+| ↑   | Πάνω βέλος     |
+| ↓   | Κάτω βέλος   |
 
-#### Συντομεύσεις συστήματος
+#### <span class="translation-source-anchor" id="system-shortcuts"></span>Συντομεύσεις συστήματος
 
-Αυτές οι συντομεύσεις αφορούν τις ρυθμίσεις εμφάνισης και ήχου, ανάλογα με τη χρήση του iPad.
+Αυτές οι συντομεύσεις αφορούν τις οπτικές ρυθμίσεις και τις ρυθμίσεις ήχου, ανάλογα με τη χρήση του iPad.
 
-| Shortcut | Action                                                                         |
+| Συντόμευση | Ενέργεια                                                                         |
 | -------- | ------------------------------------------------------------------------------ |
-| F1       | Dim Sscreen                                                                    |
-| F2       | Brighten screen                                                                |
-| F7       | Back one song                                                                  |
-| F8       | Play/pause                                                                     |
-| F9       | Skip song                                                                      |
-| F10      | Mute                                                                           |
-| F11      | Decrease volume                                                                |
-| F12      | Increase volume                                                                |
-| ⌘ Space  | Εμφάνιση λίστας διαθέσιμων γλωσσών· για να επιλέξετε μία, πατήστε ξανά το space bar. |
+| F1       | Μείωση φωτεινότητας οθόνης                                                                    |
+| F2       | Αύξηση φωτεινότητας οθόνης                                                                |
+| F7       | Μετάβαση στο προηγούμενο τραγούδι                                                                  |
+| F8       | Αναπαραγωγή/παύση                                                                     |
+| F9       | Παράλειψη τραγουδιού                                                                      |
+| F10      | Σίγαση                                                                           |
+| F11      | Μείωση έντασης ήχου                                                                |
+| F12      | Αύξηση έντασης ήχου                                                                |
+| ⌘ Space  | Εμφανίζει μια λίστα με τις διαθέσιμες γλώσσες· για να επιλέξετε μία, πατήστε ξανά το πλήκτρο διαστήματος. |
 
-#### Πλοήγηση στο iPad
+#### <span class="translation-source-anchor" id="ipad-navigation"></span>Πλοήγηση στο iPad
 
-| Shortcut                                           | Action                                                  |
+| Συντόμευση                                           | Ενέργεια                                                  |
 | -------------------------------------------------- | ------------------------------------------------------- |
-| ⌘H                                                 | Μετάβαση στο Home                                       |
-| ⌘⇧H (Command-Shift-H)                              | Μετάβαση στο Home                                       |
-| ⌘ (Space)                                          | Άνοιγμα του Spotlight                                   |
-| ⌘⇥ (Command-Tab)                                   | Λίστα των δέκα τελευταίων εφαρμογών                    |
-| ⌘\~                                                | Μετάβαση στην τελευταία App                             |
-| ⌘⇧3 (Command-Shift-3)                              | Screenshot (εμφανίζεται κάτω αριστερά για αποθήκευση ή ενέργεια) |
-| ⌘⇧4                                                | Screenshot και άνοιγμα στον editor                      |
-| Press and hold ⌘                                   | Λίστα των διαθέσιμων συντομεύσεων για την App           |
-| ⌘⌥D (Command-Option/Alt-D)                         | Εμφάνιση του dock                                      |
+| ⌘H                                                 | Μετάβαση στην Αρχική οθόνη                                              |
+| ⌘⇧H (Command-Shift-H)                              | Μετάβαση στην Αρχική οθόνη                                              |
+| ⌘ (Space)                                          | Άνοιγμα του Spotlight                                          |
+| ⌘⇥ (Command-Tab)                                   | Εμφάνιση των δέκα εφαρμογών που χρησιμοποιήθηκαν πιο πρόσφατα                                 |
+| ⌘\~                                                | Μετάβαση στην τελευταία εφαρμογή                                       |
+| ⌘⇧3 (Command-Shift-3)                              | Στιγμιότυπο οθόνης (εμφανίζεται κάτω αριστερά για αποθήκευση ή άλλη ενέργεια) |
+| ⌘⇧4                                                | Στιγμιότυπο οθόνης και άνοιγμα στο πρόγραμμα επεξεργασίας                    |
+| Πατήστε παρατεταμένα το ⌘                                   | Λίστα συντομεύσεων που είναι διαθέσιμες για την εφαρμογή                 |
+| ⌘⌥D (Command-Option/Alt-D)                         | Εμφανίζει το Dock                                      |
 | ^⌥H (Control-Option-H)                             | Κουμπί Home                                             |
-| ^⌥H H (Control-Option-H-H)                         | Εμφάνιση της multitask bar                              |
-| ^⌥I (Control-Option-i)                             | Item chooser                                            |
-| Escape                                             | Κουμπί Back                                             |
-| → (Right arrow)                                    | Επόμενο στοιχείο                                        |
-| ← (Left arrow)                                     | Προηγούμενο στοιχείο                                    |
-| ↑↓ (Up arrow, Down arrow)                          | Ταυτόχρονο tap στο επιλεγμένο στοιχείο                  |
-| ⌥ ↓ (Option-Down arrow)                            | Κύλιση προς τα κάτω                                     |
-| ⌥↑ (Option-Up arrow)                               | Κύλιση προς τα επάνω                                     |
-| ⌥← or ⌥→ (Option-Left arrow or Option-Right arrow) | Κύλιση αριστερά ή δεξιά                                 |
-| ^⌥S (Control-Option-S)                             | Ενεργοποίηση ή απενεργοποίηση της ομιλίας VoiceOver     |
-| ⌘⇧⇥ (Command-Shift-Tab)                            | Μετάβαση στην προηγούμενη εφαρμογή                      |
-| ⌘⇥ (Command-Tab)                                   | Επιστροφή στην αρχική εφαρμογή                          |
-| ←+→, then Option + ← or Option+→                   | Πλοήγηση στο Dock                                       |
+| ^⌥H H (Control-Option-H-H)                         | Εμφάνιση της γραμμής πολλαπλών εργασιών                                      |
+| ^⌥I (Control-Option-i)                             | Επιλογέας στοιχείων                                            |
+| Escape                                             | Κουμπί επιστροφής                                             |
+| → (Δεξί βέλος)                                    | Επόμενο στοιχείο                                               |
+| ← (Αριστερό βέλος)                                     | Προηγούμενο στοιχείο                                           |
+| ↑↓ (Πάνω βέλος, Κάτω βέλος)                          | Πατήστε ταυτόχρονα το επιλεγμένο στοιχείο                        |
+| ⌥ ↓ (Option-Κάτω βέλος)                            | Κύλιση προς τα κάτω                                             |
+| ⌥↑ (Option-Πάνω βέλος)                               | Κύλιση προς τα πάνω                                               |
+| ⌥← or ⌥→ (Option-Αριστερό βέλος or Option-Δεξί βέλος) | Κύλιση προς τα αριστερά ή τα δεξιά                                    |
+| ^⌥S (Control-Option-S)                             | Ενεργοποίηση ή απενεργοποίηση της εκφώνησης VoiceOver                         |
+| ⌘⇧⇥ (Command-Shift-Tab)                            | Μετάβαση στην προηγούμενη εφαρμογή                              |
+| ⌘⇥ (Command-Tab)                                   | Επιστροφή στην αρχική εφαρμογή                         |
+| ←+→, then Option + ← or Option+→                   | Πλοήγηση στο Dock                                   |
 
-#### Συντομεύσεις Safari
+#### <span class="translation-source-anchor" id="safari-shortcuts"></span>Συντομεύσεις Safari
 
-| Shortcut                | Action                                           |
+| Συντόμευση                | Ενέργεια                                           |
 | ----------------------- | ------------------------------------------------ |
-| ⌘L (Command-L)          | Άνοιγμα Location                                  |
-| ⌘T                      | Άνοιγμα νέας καρτέλας                             |
-| ⌘W                      | Κλείσιμο τρέχουσας καρτέλας                       |
-| ⌘R                      | Ανανέωση τρέχουσας καρτέλας                       |
-| ⌘.                      | Διακοπή φόρτωσης της τρέχουσας καρτέλας           |
-| ^⇥                      | Μετάβαση στην επόμενη καρτέλα                     |
-| ^⇧⇥ (Control-Shift-Tab) | Μετάβαση στην προηγούμενη καρτέλα                 |
-| ⌘L                      | Επιλογή του πεδίου εισαγωγής κειμένου/URL για τροποποίηση |
-| ⌘⇧T (Command-Shift-T)   | Άνοιγμα τελευταίας κλειστής καρτέλας (μπορεί να χρησιμοποιηθεί πολλές φορές) |
-| ⌘\[                     | Μετάβαση μία σελίδα πίσω στο ιστορικό περιήγησης   |
-| ⌘]                      | Μετάβαση μία σελίδα μπροστά στο ιστορικό περιήγησης |
-| ⌘⇧R                     | Ενεργοποίηση Reader Mode                           |
+| ⌘L (Command-L)          | Άνοιγμα τοποθεσίας                                    |
+| ⌘T                      | Άνοιγμα νέας καρτέλας                                   |
+| ⌘W                      | Κλείσιμο της τρέχουσας καρτέλας                            |
+| ⌘R                      | Ανανέωση της τρέχουσας καρτέλας                          |
+| ⌘.                      | Διακοπή φόρτωσης της τρέχουσας καρτέλας                     |
+| ^⇥                      | Μετάβαση στην επόμενη καρτέλα                           |
+| ^⇧⇥ (Control-Shift-Tab) | Μετάβαση στην προηγούμενη καρτέλα                         |
+| ⌘L                      | Επιλογή του πεδίου εισαγωγής κειμένου/URL για τροποποίηση     |
+| ⌘⇧T (Command-Shift-T)   | Άνοιγμα της τελευταίας κλειστής καρτέλας (μπορεί να χρησιμοποιηθεί πολλές φορές) |
+| ⌘\[                     | Μετάβαση μία σελίδα πίσω στο ιστορικό περιήγησης      |
+| ⌘]                      | Μετάβαση μία σελίδα μπροστά στο ιστορικό περιήγησης   |
+| ⌘⇧R                     | Ενεργοποίηση της λειτουργίας ανάγνωσης                             |
 
-#### Συντομεύσεις Mail
+#### <span class="translation-source-anchor" id="mail-shortcuts"></span>Συντομεύσεις Mail
 
-| Shortcut                   | Action                       |
+| Συντόμευση                   | Ενέργεια                       |
 | -------------------------- | ---------------------------- |
-| ⌘L                         | Άνοιγμα Location              |
-| ⌘T                         | Άνοιγμα νέας καρτέλας         |
-| ⌘W                         | Κλείσιμο τρέχουσας καρτέλας   |
-| ⌘R                         | Ανανέωση τρέχουσας καρτέλας   |
-| ⌘.                         | Διακοπή φόρτωσης τρέχουσας καρτέλας |
-| ⌘⌥F (Command-Option/Alt-F) | Αναζήτηση στο mailbox σας     |
+| ⌘L                         | Άνοιγμα τοποθεσίας                |
+| ⌘T                         | Άνοιγμα νέας καρτέλας               |
+| ⌘W                         | Κλείσιμο της τρέχουσας καρτέλας        |
+| ⌘R                         | Ανανέωση της τρέχουσας καρτέλας      |
+| ⌘.                         | Διακοπή φόρτωσης της τρέχουσας καρτέλας |
+| ⌘⌥F (Command-Option/Alt-F) | Αναζήτηση στο γραμματοκιβώτιό σας       |
 
-## Αναφορές
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [Έξοδος από το Citrix και άλλα Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
-- [2] [Δώσε μου έναν browser και θα σου δώσω ένα shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
-- [3] [6 gestures μόνο για iPad που πρέπει να γνωρίζετε](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
+- [1] [Διαφυγή από το Citrix και άλλα περιορισμένα περιβάλλοντα επιφάνειας εργασίας](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
+- [2] [Δώσε μου ένα πρόγραμμα περιήγησης και θα σου δώσω ένα shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
+- [3] [6 χειρονομίες αποκλειστικά για iPad που πρέπει να γνωρίζετε](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
 - [4] [Οδηγός συντομεύσεων iPad](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
-- [5] [Καλύτερες συντομεύσεις πληκτρολογίου iPad](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
+- [5] [Οι καλύτερες συντομεύσεις πληκτρολογίου για iPad](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
 - [6] [Συντομεύσεις πληκτρολογίου iPad](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
-- [7] [howtohaven.com - Εμφάνιση επεκτάσεων αρχείων στον Windows Explorer](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+- [7] [howtohaven.com - Εμφάνιση επεκτάσεων αρχείων στην Εξερεύνηση των Windows](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
 
 {{#include ../banners/hacktricks-training.md}}

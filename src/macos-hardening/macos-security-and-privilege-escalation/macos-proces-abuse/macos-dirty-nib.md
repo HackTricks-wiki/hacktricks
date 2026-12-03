@@ -1,148 +1,151 @@
-# macOS Dirty NIB
+# <span class="translation-source-anchor" id="macos-dirty-nib"></span>Βρόμικο NIB του macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Το Dirty NIB αναφέρεται στην κατάχρηση αρχείων Interface Builder (.xib/.nib) μέσα σε ένα signed macOS app bundle, ώστε να εκτελεστεί logic ελεγχόμενο από τον attacker μέσα στη διεργασία-στόχο, κληρονομώντας έτσι τα entitlements και τα TCC permissions της. Η τεχνική τεκμηριώθηκε αρχικά από τον xpn (MDSec) και αργότερα γενικεύτηκε και επεκτάθηκε σημαντικά από τη Sector7, η οποία κάλυψε επίσης τα mitigations της Apple στα macOS 13 Ventura και macOS 14 Sonoma.<sup>[[1]](#references)[[2]](#references)</sup> Για background και deep dives, δείτε τα references στο τέλος.
+Ο όρος «Dirty NIB» αναφέρεται στην κατάχρηση αρχείων Interface Builder (.xib/.nib) μέσα σε ένα υπογεγραμμένο πακέτο εφαρμογής macOS, ώστε να εκτελεστεί λογική ελεγχόμενη από τον εισβολέα μέσα στη διεργασία-στόχο, αποκτώντας έτσι τα δικαιώματα entitlements και τις άδειες TCC της. Αυτή η τεχνική τεκμηριώθηκε αρχικά από τον xpn (MDSec) και αργότερα γενικεύτηκε και επεκτάθηκε σημαντικά από τη Sector7, η οποία κάλυψε επίσης τα μέτρα μετριασμού της Apple στα macOS 13 Ventura και macOS 14 Sonoma.<sup>[[1]](#references)[[2]](#references)</sup> Για γενικό υπόβαθρο και αναλυτικές προσεγγίσεις, δείτε τις αναφορές στο τέλος.
 
-> TL;DR
-> • Πριν από το macOS 13 Ventura: η αντικατάσταση του MainMenu.nib ενός bundle (ή κάποιου άλλου nib που φορτώνεται κατά την εκκίνηση) μπορούσε αξιόπιστα να επιτύχει process injection και συχνά privilege escalation.
-> • Από το macOS 13 (Ventura) και με τις βελτιώσεις στο macOS 14 (Sonoma): το first-launch deep verification, η προστασία των bundles, τα Launch Constraints και το νέο TCC permission “App Management” αποτρέπουν σε μεγάλο βαθμό το post-launch nib tampering από άσχετες εφαρμογές. Οι επιθέσεις ενδέχεται να παραμένουν εφικτές σε ειδικές περιπτώσεις (π.χ. εργαλεία του ίδιου developer που τροποποιούν τις δικές του εφαρμογές ή terminals στα οποία ο χρήστης έχει παραχωρήσει App Management/Full Disk Access).
+> Συνοπτικά
+> • Πριν από το macOS 13 Ventura: η αντικατάσταση του MainMenu.nib ενός πακέτου (ή κάποιου άλλου nib που φορτώνεται κατά την εκκίνηση) μπορούσε να επιτύχει αξιόπιστα έγχυση κώδικα σε διεργασία και συχνά κλιμάκωση δικαιωμάτων.  
+> • Από το macOS 13 (Ventura), με βελτιώσεις στο macOS 14 (Sonoma): η ενδελεχής επαλήθευση κατά την πρώτη εκκίνηση, η προστασία πακέτων, οι περιορισμοί εκκίνησης (Launch Constraints) και η νέα άδεια TCC «Διαχείριση εφαρμογών» αποτρέπουν σε μεγάλο βαθμό την παραποίηση αρχείων nib μετά την εκκίνηση από άσχετες εφαρμογές. Οι επιθέσεις ενδέχεται να παραμένουν εφικτές σε ειδικές περιπτώσεις (π.χ. εργαλεία του ίδιου προγραμματιστή που τροποποιούν τις δικές του εφαρμογές ή τερματικά στα οποία ο χρήστης έχει παραχωρήσει πρόσβαση στη Διαχείριση εφαρμογών/Πλήρη πρόσβαση στον δίσκο).
 
-## Τι είναι τα αρχεία NIB/XIB
+## <span class="translation-source-anchor" id="what-are-nibxib-files"></span>Τι είναι τα αρχεία NIB/XIB
 
-Τα αρχεία Nib (συντομογραφία του NeXT Interface Builder) είναι serialized UI object graphs που χρησιμοποιούνται από εφαρμογές AppKit. Το σύγχρονο Xcode αποθηκεύει editable XML αρχεία .xib, τα οποία μεταγλωττίζονται σε .nib κατά το build. Μια τυπική εφαρμογή φορτώνει το κύριο UI της μέσω της `NSApplicationMain()`, η οποία διαβάζει το key `NSMainNibFile` από το `Info.plist` της εφαρμογής και κάνει instantiate το object graph κατά το runtime.
+Τα αρχεία nib (συντομογραφία του NeXT Interface Builder) είναι σειριοποιημένα γραφήματα αντικειμένων διεπαφής χρήστη που χρησιμοποιούνται από εφαρμογές AppKit. Το σύγχρονο Xcode αποθηκεύει επεξεργάσιμα αρχεία XML .xib, τα οποία μεταγλωττίζονται σε .nib κατά τη δημιουργία. Μια τυπική εφαρμογή φορτώνει το κύριο περιβάλλον χρήστη μέσω του `NSApplicationMain()`, το οποίο διαβάζει το κλειδί `NSMainNibFile` από το Info.plist της εφαρμογής και δημιουργεί το γράφημα αντικειμένων κατά τον χρόνο εκτέλεσης.
 
 Βασικά σημεία που καθιστούν δυνατή την επίθεση:
-- Το NIB loading κάνει instantiate αυθαίρετες Objective‑C classes χωρίς να απαιτεί να συμμορφώνονται με το NSSecureCoding (ο nib loader της Apple κάνει fallback στις `init`/`initWithFrame:` όταν δεν υπάρχει `initWithCoder:`).
-- Τα Cocoa Bindings μπορούν να γίνουν abuse για την κλήση methods κατά το instantiation των nibs, συμπεριλαμβανομένων chained calls που δεν απαιτούν user interaction.
+- Η φόρτωση NIB δημιουργεί αυθαίρετες κλάσεις Objective‑C χωρίς να απαιτεί να συμμορφώνονται με το NSSecureCoding (ο φορτωτής nib της Apple χρησιμοποιεί ως εναλλακτική τα `init`/`initWithFrame:` όταν δεν είναι διαθέσιμο το `initWithCoder:`).
+- Οι Cocoa Bindings μπορούν να χρησιμοποιηθούν καταχρηστικά για την κλήση μεθόδων κατά τη δημιουργία των nib, συμπεριλαμβανομένων αλυσιδωτών κλήσεων που δεν απαιτούν καμία αλληλεπίδραση του χρήστη.
 
 
-## Dirty NIB injection process (attacker view)
+## <span class="translation-source-anchor" id="dirty-nib-injection-process-attacker-view"></span>Διαδικασία έγχυσης Dirty NIB (οπτική εισβολέα)
 
-Το κλασικό pre‑Ventura flow:
-1) Δημιουργία ενός malicious .xib
-- Προσθέστε ένα αντικείμενο `NSAppleScript` (ή άλλες “gadget” classes, όπως τη `NSTask`).
-- Προσθέστε ένα `NSTextField` του οποίου ο τίτλος περιέχει το payload (π.χ. AppleScript ή command arguments).
-- Προσθέστε ένα ή περισσότερα αντικείμενα `NSMenuItem`, συνδεδεμένα μέσω bindings ώστε να καλούν methods στο target object.
+Η κλασική ροή πριν από το Ventura:
+1) Δημιουργήστε ένα κακόβουλο .xib
+- Προσθέστε ένα αντικείμενο `NSAppleScript` (ή άλλες κλάσεις «gadget», όπως η `NSTask`).
+- Προσθέστε ένα `NSTextField` του οποίου ο τίτλος περιέχει το ωφέλιμο φορτίο (π.χ. AppleScript ή ορίσματα εντολών).
+- Προσθέστε ένα ή περισσότερα αντικείμενα `NSMenuItem`, συνδεδεμένα μέσω bindings ώστε να καλούν μεθόδους στο αντικείμενο-στόχο.
 
-2) Auto-trigger χωρίς user clicks
-- Χρησιμοποιήστε bindings για να ορίσετε το target/selector ενός menu item και, στη συνέχεια, καλέστε τη private method `_corePerformAction`, ώστε το action να εκτελείται αυτόματα όταν φορτώνεται το nib. Έτσι καταργείται η ανάγκη να κάνει ο χρήστης click σε ένα button.
+2) Αυτόματη ενεργοποίηση χωρίς κλικ χρήστη
+- Χρησιμοποιήστε bindings για να ορίσετε το target/selector ενός στοιχείου μενού και, στη συνέχεια, καλέστε την ιδιωτική μέθοδο `_corePerformAction`, ώστε η ενέργεια να εκτελεστεί αυτόματα κατά τη φόρτωση του nib. Έτσι δεν χρειάζεται ο χρήστης να κάνει κλικ σε κουμπί.
 
-Minimal example μιας auto-trigger chain μέσα σε ένα .xib (abridged for clarity):
+Ελάχιστο παράδειγμα αλυσίδας αυτόματης ενεργοποίησης μέσα σε ένα .xib (συντομευμένο για λόγους σαφήνειας):
 ```xml
 <objects>
-<customObject id="A1" customClass="NSAppleScript"/>
-<textField id="A2" title="display dialog \"PWND\""/>
-<!-- Menu item that will call -initWithSource: on NSAppleScript with A2.title -->
-<menuItem id="C1">
-<connections>
-<binding name="target" destination="A1"/>
-<binding name="selector" keyPath="initWithSource:"/>
-<binding name="Argument" destination="A2" keyPath="title"/>
-</connections>
-</menuItem>
-<!-- Menu item that will call -executeAndReturnError: on NSAppleScript -->
-<menuItem id="C2">
-<connections>
-<binding name="target" destination="A1"/>
-<binding name="selector" keyPath="executeAndReturnError:"/>
-</connections>
-</menuItem>
-<!-- Triggers that auto‑press the above menu items at load time -->
-<menuItem id="T1"><connections><binding keyPath="_corePerformAction" destination="C1"/></connections></menuItem>
-<menuItem id="T2"><connections><binding keyPath="_corePerformAction" destination="C2"/></connections></menuItem>
+  <customObject id="A1" customClass="NSAppleScript"/>
+  <textField id="A2" title="display dialog \"PWND\""/>
+  <!-- Menu item that will call -initWithSource: on NSAppleScript with A2.title -->
+  <menuItem id="C1">
+    <connections>
+      <binding name="target" destination="A1"/>
+      <binding name="selector" keyPath="initWithSource:"/>
+      <binding name="Argument" destination="A2" keyPath="title"/>
+    </connections>
+  </menuItem>
+  <!-- Menu item that will call -executeAndReturnError: on NSAppleScript -->
+  <menuItem id="C2">
+    <connections>
+      <binding name="target" destination="A1"/>
+      <binding name="selector" keyPath="executeAndReturnError:"/>
+    </connections>
+  </menuItem>
+  <!-- Triggers that auto‑press the above menu items at load time -->
+  <menuItem id="T1"><connections><binding keyPath="_corePerformAction" destination="C1"/></connections></menuItem>
+  <menuItem id="T2"><connections><binding keyPath="_corePerformAction" destination="C2"/></connections></menuItem>
 </objects>
 ```
-Αυτό επιτυγχάνει την εκτέλεση αυθαίρετου AppleScript στη διεργασία-στόχο κατά τη φόρτωση του nib.<sup>[[1]](#references)</sup> Οι advanced αλυσίδες μπορούν να:
-- Δημιουργούν αυθαίρετες κλάσεις AppKit (π.χ. `NSTask`) και να καλούν μεθόδους χωρίς ορίσματα, όπως η `-launch`.
-- Καλούν αυθαίρετους selectors με ορίσματα αντικειμένων μέσω του παραπάνω binding trick.
-- Φορτώνουν το AppleScriptObjC.framework για γεφύρωση προς το Objective-C και ακόμη να καλούν επιλεγμένα C APIs.
-- Σε παλαιότερα συστήματα που εξακολουθούν να περιλαμβάνουν το Python.framework, να κάνουν bridge προς την Python και στη συνέχεια να χρησιμοποιούν το `ctypes` για την κλήση αυθαίρετων C functions (έρευνα της Sector7).<sup>[[2]](#references)</sup>
+Έτσι επιτυγχάνεται αυθαίρετη εκτέλεση AppleScript στη διεργασία-στόχο κατά τη φόρτωση του nib.<sup>[[1]](#references)</sup> Οι πιο σύνθετες αλυσίδες μπορούν να:
+- Δημιουργήστε στιγμιότυπα αυθαίρετων κλάσεων AppKit (π.χ., `NSTask`) και καλέστε μεθόδους χωρίς ορίσματα, όπως την `-launch`.
+- Καλέστε αυθαίρετους selectors με ορίσματα αντικειμένων μέσω του παραπάνω τεχνάσματος binding.
+- Φορτώστε το AppleScriptObjC.framework για να γεφυρώσετε προς την Objective‑C και να καλέσετε ακόμη και επιλεγμένα C API.
+- Σε παλαιότερα συστήματα που εξακολουθούν να περιλαμβάνουν το Python.framework, γεφυρώστε προς την Python και έπειτα χρησιμοποιήστε το `ctypes` για να καλέσετε αυθαίρετες συναρτήσεις C (έρευνα της Sector7).<sup>[[2]](#references)</sup>
 
 3) Αντικατάσταση του nib της εφαρμογής
-- Αντιγράψτε το target.app σε μια τοποθεσία με δυνατότητα εγγραφής, αντικαταστήστε, για παράδειγμα, το `Contents/Resources/MainMenu.nib` με το malicious nib και εκτελέστε το target.app. Πριν από το Ventura, μετά από μια αξιολόγηση Gatekeeper που πραγματοποιούνταν μία φορά, οι επόμενες εκκινήσεις εκτελούσαν μόνο επιφανειακούς ελέγχους υπογραφής, επομένως οι πόροι που δεν ήταν executable (όπως τα .nib) δεν επικυρώνονταν ξανά.
+- Αντιγράψτε το target.app σε μια τοποθεσία με δυνατότητα εγγραφής, αντικαταστήστε, για παράδειγμα, το `Contents/Resources/MainMenu.nib` με το κακόβουλο nib και εκτελέστε το target.app. Πριν από το Ventura, μετά από μια αρχική αξιολόγηση του Gatekeeper, στις επόμενες εκκινήσεις γίνονταν μόνο επιφανειακοί έλεγχοι υπογραφής, επομένως οι μη εκτελέσιμοι πόροι (όπως τα .nib) δεν ελέγχονταν ξανά.
 
-Παράδειγμα AppleScript payload για ορατό test:
+Παράδειγμα ωφέλιμου φορτίου AppleScript για ορατή δοκιμή:
 ```applescript
 set theDialogText to "PWND"
 display dialog theDialogText
 ```
-## Σύγχρονες προστασίες του macOS (Ventura/Monterey/Sonoma/Sequoia)
 
-Η Apple εισήγαγε αρκετές συστημικές mitigations που μειώνουν δραματικά τη βιωσιμότητα του Dirty NIB στο σύγχρονο macOS:<sup>[[2]](#references)</sup>
-- Επαλήθευση σε βάθος κατά την πρώτη εκκίνηση και προστασία bundle (macOS 13 Ventura)
-- Κατά την πρώτη εκτέλεση οποιουδήποτε app (σε καραντίνα ή όχι), ένας βαθύς έλεγχος υπογραφής καλύπτει όλους τους πόρους του bundle. Στη συνέχεια, το bundle προστατεύεται: μόνο apps από τον ίδιο developer (ή apps που επιτρέπονται ρητά από το app) μπορούν να τροποποιήσουν τα περιεχόμενά του. Άλλα apps χρειάζονται τη νέα άδεια TCC “App Management” για να γράψουν στο bundle ενός άλλου app.
-- Launch Constraints (macOS 13 Ventura)
-- Τα system/Apple-bundled apps δεν μπορούν να αντιγραφούν αλλού και να εκτελεστούν· αυτό εξουδετερώνει την προσέγγιση “αντιγραφή στο /tmp, τροποποίηση, εκτέλεση” για τα OS apps.
+
+## <span class="translation-source-anchor" id="modern-macos-protections-venturamontereysonomasequoia"></span>Σύγχρονες προστασίες του macOS (Ventura/Monterey/Sonoma/Sequoia)
+
+Η Apple εισήγαγε αρκετές συστημικές μετριαστικές δικλίδες που μειώνουν δραστικά τη βιωσιμότητα του Dirty NIB στα σύγχρονα macOS:<sup>[[2]](#references)</sup>
+- Ενδελεχής επαλήθευση κατά την πρώτη εκκίνηση και προστασία δέσμης (macOS 13 Ventura)
+  - Κατά την πρώτη εκτέλεση οποιασδήποτε εφαρμογής (σε καραντίνα ή όχι), ένας ενδελεχής έλεγχος υπογραφής καλύπτει όλους τους πόρους της δέσμης. Έπειτα, η δέσμη προστατεύεται: μόνο εφαρμογές του ίδιου προγραμματιστή (ή όσες επιτρέπονται ρητά από την εφαρμογή) μπορούν να τροποποιήσουν τα περιεχόμενά της. Οι άλλες εφαρμογές χρειάζονται τη νέα άδεια TCC «Διαχείριση εφαρμογών» για να γράψουν στη δέσμη μιας άλλης εφαρμογής.
+- Περιορισμοί εκκίνησης (macOS 13 Ventura)
+  - Οι εφαρμογές συστήματος/της Apple που περιλαμβάνονται στο λειτουργικό δεν μπορούν να αντιγραφούν αλλού και να εκκινηθούν· έτσι ακυρώνεται η προσέγγιση «αντιγραφή στο /tmp, τροποποίηση, εκτέλεση» για τις εφαρμογές του λειτουργικού.
 - Βελτιώσεις στο macOS 14 Sonoma
-- Η Apple ενίσχυσε το App Management και διόρθωσε γνωστά bypasses (π.χ. το CVE‑2023‑40450) που επισημάνθηκαν από το Sector7. Το Python.framework είχε αφαιρεθεί νωρίτερα (macOS 12.3), διακόπτοντας ορισμένες αλυσίδες privilege-escalation.
-- Αλλαγές στα Gatekeeper/Quarantine
-- Για μια ευρύτερη συζήτηση σχετικά με το Gatekeeper, την προέλευση και τις αλλαγές αξιολόγησης που επηρέασαν αυτή την τεχνική, δείτε τη σελίδα που αναφέρεται παρακάτω.
+  - Η Apple ενίσχυσε τη Διαχείριση εφαρμογών και διόρθωσε γνωστές παρακάμψεις (π.χ. CVE‑2023‑40450) που επισήμανε η Sector7. Το Python.framework είχε αφαιρεθεί νωρίτερα (macOS 12.3), διακόπτοντας ορισμένες αλυσίδες κλιμάκωσης προνομίων.
+- Αλλαγές στο Gatekeeper/Quarantine
+  - Για μια ευρύτερη συζήτηση σχετικά με το Gatekeeper, την προέλευση και τις αλλαγές στην αξιολόγηση που επηρέασαν αυτήν την τεχνική, δείτε τη σελίδα που αναφέρεται παρακάτω.
 
 > Πρακτική συνέπεια
-> • Στο Ventura+ γενικά δεν μπορείτε να τροποποιήσετε το .nib ενός third-party app, εκτός αν η διεργασία σας διαθέτει App Management ή είναι υπογεγραμμένη με το ίδιο Team ID με το target (π.χ. developer tooling).
-> • Η παραχώρηση App Management ή Full Disk Access σε shells/terminals ουσιαστικά επαναφέρει αυτή την επιφάνεια επίθεσης για οτιδήποτε μπορεί να εκτελέσει code μέσα στο context του συγκεκριμένου terminal.
+> • Στο Ventura και νεότερες εκδόσεις, γενικά δεν μπορείτε να τροποποιήσετε το .nib μιας εφαρμογής τρίτου κατασκευαστή, εκτός αν η διεργασία σας διαθέτει άδεια Διαχείρισης εφαρμογών ή είναι υπογεγραμμένη με το ίδιο Team ID με τον στόχο (π.χ. εργαλεία προγραμματιστή).  
+> • Η παραχώρηση άδειας Διαχείρισης εφαρμογών ή Πλήρους πρόσβασης στον δίσκο σε κελύφη/τερματικά ουσιαστικά επανανοίγει αυτήν την επιφάνεια επίθεσης για οτιδήποτε μπορεί να εκτελέσει κώδικα στο περιβάλλον του συγκεκριμένου τερματικού.
 
 
-### Αντιμετώπιση των Launch Constraints
+### <span class="translation-source-anchor" id="addressing-launch-constraints"></span>Αντιμετώπιση των περιορισμών εκκίνησης
 
-Τα Launch Constraints εμποδίζουν την εκτέλεση πολλών Apple apps από μη προεπιλεγμένες τοποθεσίες, αρχίζοντας από το Ventura. Αν βασιζόσασταν σε workflows πριν από το Ventura, όπως η αντιγραφή ενός Apple app σε προσωρινό directory, η τροποποίηση του `MainMenu.nib` και η εκτέλεσή του, αναμένετε ότι αυτό θα αποτύχει σε >= 13.0.
+Οι περιορισμοί εκκίνησης εμποδίζουν την εκτέλεση πολλών εφαρμογών της Apple από μη προεπιλεγμένες τοποθεσίες, ξεκινώντας από το Ventura. Αν βασίζεστε σε ροές εργασιών πριν από το Ventura, όπως η αντιγραφή μιας εφαρμογής της Apple σε έναν προσωρινό κατάλογο, η τροποποίηση του `MainMenu.nib` και η εκκίνησή της, να περιμένετε ότι αυτό δεν θα λειτουργεί στις εκδόσεις >= 13.0.
 
 
-## Απαρίθμηση targets και nibs (χρήσιμο για research / legacy systems)
+## <span class="translation-source-anchor" id="enumerating-targets-and-nibs-useful-for-research--legacy-systems"></span>Καταγραφή στόχων και nib (χρήσιμο για έρευνα / παλαιότερα συστήματα)
 
-- Εντοπισμός apps των οποίων το UI βασίζεται σε nib:
+- Εντοπίστε εφαρμογές των οποίων το περιβάλλον χρήστη βασίζεται σε nib:
 ```bash
 find /Applications -maxdepth 2 -name Info.plist -exec sh -c \
-'for p; do if /usr/libexec/PlistBuddy -c "Print :NSMainNibFile" "$p" >/dev/null 2>&1; \
-then echo "[+] $(dirname "$p") uses NSMainNibFile=$( /usr/libexec/PlistBuddy -c "Print :NSMainNibFile" "$p" )"; fi; done' sh {} +
+  'for p; do if /usr/libexec/PlistBuddy -c "Print :NSMainNibFile" "$p" >/dev/null 2>&1; \
+   then echo "[+] $(dirname "$p") uses NSMainNibFile=$( /usr/libexec/PlistBuddy -c "Print :NSMainNibFile" "$p" )"; fi; done' sh {} +
 ```
 - Βρείτε υποψήφιους πόρους nib μέσα σε ένα bundle:
 ```bash
 find target.app -type f \( -name "*.nib" -o -name "*.xib" \) -print
 ```
-- Επικύρωσε διεξοδικά τις υπογραφές κώδικα (θα αποτύχει αν έχεις παραποιήσει πόρους και δεν έχεις κάνει re-sign):
+- Επαληθεύστε διεξοδικά τις υπογραφές κώδικα (θα αποτύχει αν έχετε παραποιήσει πόρους και δεν τους έχετε υπογράψει ξανά):
 ```bash
 codesign --verify --deep --strict --verbose=4 target.app
 ```
-> Σημείωση: Σε σύγχρονα macOS θα αποκλειστείτε επίσης από την προστασία bundle/TCC όταν προσπαθείτε να γράψετε στο bundle μιας άλλης εφαρμογής χωρίς κατάλληλη εξουσιοδότηση.
+
+> Σημείωση: Σε σύγχρονες εκδόσεις του macOS, η προστασία bundle/TCC θα σας εμποδίσει επίσης να γράψετε στο bundle άλλης εφαρμογής χωρίς την κατάλληλη εξουσιοδότηση.
 
 
-## Συμβουλές για Detection και DFIR
+## <span class="translation-source-anchor" id="detection-and-dfir-tips"></span>Συμβουλές για ανίχνευση και DFIR
 
 - Παρακολούθηση ακεραιότητας αρχείων στους πόρους των bundle
-- Παρακολουθείτε για αλλαγές mtime/ctime στα `Contents/Resources/*.nib` και σε άλλους μη εκτελέσιμους πόρους των εγκατεστημένων εφαρμογών.
-- Unified logs και συμπεριφορά διεργασιών
-- Παρακολουθείτε για μη αναμενόμενη εκτέλεση AppleScript μέσα σε GUI apps και για διεργασίες που φορτώνουν AppleScriptObjC ή Python.framework. Παράδειγμα:
-```bash
-log stream --info --predicate 'processImagePath CONTAINS[cd] ".app/Contents/MacOS/" AND (eventMessage CONTAINS[cd] "AppleScript" OR eventMessage CONTAINS[cd] "loadAppleScriptObjectiveCScripts")'
-```
-- Proactive assessments
-- Εκτελείτε περιοδικά `codesign --verify --deep` σε κρίσιμες εφαρμογές, ώστε να διασφαλίζετε ότι οι πόροι παραμένουν άθικτοι.
+  - Παρακολουθείτε για αλλαγές στα mtime/ctime των `Contents/Resources/*.nib` και άλλων μη εκτελέσιμων πόρων σε εγκατεστημένες εφαρμογές.
+- Ενοποιημένα αρχεία καταγραφής και συμπεριφορά διεργασιών
+  - Παρακολουθείτε για μη αναμενόμενη εκτέλεση AppleScript μέσα σε εφαρμογές GUI και για διεργασίες που φορτώνουν το AppleScriptObjC ή το Python.framework. Παράδειγμα:
+    ```bash
+    log stream --info --predicate 'processImagePath CONTAINS[cd] ".app/Contents/MacOS/" AND (eventMessage CONTAINS[cd] "AppleScript" OR eventMessage CONTAINS[cd] "loadAppleScriptObjectiveCScripts")'
+    ```
+- Προληπτικοί έλεγχοι
+  - Εκτελείτε περιοδικά το `codesign --verify --deep` σε κρίσιμες εφαρμογές, για να διασφαλίζετε ότι οι πόροι παραμένουν άθικτοι.
 - Πλαίσιο προνομίων
-- Ελέγχετε ποιος/τι διαθέτει TCC “App Management” ή Full Disk Access (ιδίως terminals και management agents). Η αφαίρεση αυτών των δικαιωμάτων από shells γενικής χρήσης αποτρέπει την εύκολη επανενεργοποίηση tampering τύπου Dirty NIB.
+  - Ελέγξτε ποιοι χρήστες/διεργασίες έχουν δικαίωμα TCC «Διαχείριση εφαρμογών» ή Πλήρη πρόσβαση στον δίσκο (ιδίως τερματικά και πράκτορες διαχείρισης). Η αφαίρεση αυτών των δικαιωμάτων από κελύφη γενικής χρήσης αποτρέπει την εύκολη εκ νέου ενεργοποίηση παραποίησης τύπου Dirty NIB.
 
 
-## Defensive hardening (developers και defenders)
+## <span class="translation-source-anchor" id="defensive-hardening-developers-and-defenders"></span>Ενίσχυση άμυνας (για προγραμματιστές και αμυνόμενους)
 
-- Προτιμάτε programmatic UI ή περιορίστε ό,τι δημιουργείται από nibs. Αποφεύγετε τη συμπερίληψη ισχυρών classes (π.χ. `NSTask`) σε nib graphs και αποφεύγετε bindings που καλούν έμμεσα selectors σε αυθαίρετα objects.
-- Υιοθετήστε το hardened runtime με Library Validation (ήδη πρότυπο για σύγχρονες εφαρμογές). Αν και αυτό δεν σταματά από μόνο του το nib injection, εμποδίζει την εύκολη φόρτωση native code και αναγκάζει τους attackers να χρησιμοποιούν payloads μόνο μέσω scripting.
-- Μην ζητάτε ούτε να εξαρτάστε από broad App Management permissions σε tools γενικής χρήσης. Αν το MDM απαιτεί App Management, απομονώστε αυτό το context από shells που ελέγχονται από τον χρήστη.
-- Επαληθεύετε τακτικά την ακεραιότητα του app bundle σας και κάνετε τους μηχανισμούς update να επιδιορθώνουν αυτόματα τους πόρους του bundle.
+- Προτιμήστε περιβάλλον χρήστη που δημιουργείται προγραμματιστικά ή περιορίστε όσα στοιχεία δημιουργούνται από nib. Αποφύγετε να συμπεριλαμβάνετε ισχυρές κλάσεις (π.χ. `NSTask`) σε γραφήματα nib και αποφύγετε συνδέσεις που επικαλούνται έμμεσα selectors σε αυθαίρετα αντικείμενα.
+- Υιοθετήστε το hardened runtime με Library Validation (ήδη πρότυπο για τις σύγχρονες εφαρμογές). Παρότι αυτό δεν αποτρέπει από μόνο του την έγχυση nib, εμποδίζει την εύκολη φόρτωση εγγενούς κώδικα και αναγκάζει τους επιτιθέμενους να περιοριστούν σε ωφέλιμα φορτία που βασίζονται μόνο σε scripting.
+- Μην ζητάτε ούτε να βασίζεστε σε ευρεία δικαιώματα Διαχείρισης εφαρμογών σε εργαλεία γενικής χρήσης. Αν το MDM απαιτεί Διαχείριση εφαρμογών, διαχωρίστε αυτό το πλαίσιο από τα κελύφη που χρησιμοποιούν οι χρήστες.
+- Επαληθεύετε τακτικά την ακεραιότητα του bundle της εφαρμογής σας και φροντίστε οι μηχανισμοί ενημέρωσης να αποκαθιστούν αυτόματα τους πόρους του bundle.
 
 
-## Σχετική ανάγνωση στο HackTricks
+## <span class="translation-source-anchor" id="related-reading-in-hacktricks"></span>Σχετικά άρθρα στο HackTricks
 
-Μάθετε περισσότερα για τις αλλαγές σε Gatekeeper, quarantine και provenance που επηρεάζουν αυτήν την τεχνική:
+Μάθετε περισσότερα για το Gatekeeper, την καραντίνα και τις αλλαγές προέλευσης που επηρεάζουν αυτήν την τεχνική:
 
 {{#ref}}
 ../macos-security-protections/macos-gatekeeper.md
 {{#endref}}
 
 
-## Αναφορές
+## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [xpn – DirtyNIB (original write‑up with Pages example)](https://blog.xpnsec.com/dirtynib/)
-- [2] [Sector7 – Bringing process injection into view(s): exploiting all macOS apps using nib files (April 5, 2024)](https://sector7.computest.nl/post/2024-04-bringing-process-injection-into-view-exploiting-all-macos-apps-using-nib-files/)
+- [1] [xpn – DirtyNIB (αρχική ανάλυση με παράδειγμα το Pages)](https://blog.xpnsec.com/dirtynib/)
+- [2] [Sector7 – Φέρνοντας την έγχυση διεργασιών στο προσκήνιο: εκμετάλλευση όλων των εφαρμογών macOS με χρήση αρχείων nib (5 Απριλίου 2024)](https://sector7.computest.nl/post/2024-04-bringing-process-injection-into-view-exploiting-all-macos-apps-using-nib-files/)
 
 {{#include ../../../banners/hacktricks-training.md}}

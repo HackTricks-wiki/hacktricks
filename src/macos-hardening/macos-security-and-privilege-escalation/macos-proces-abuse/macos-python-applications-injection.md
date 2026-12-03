@@ -1,10 +1,10 @@
-# Εγχυση σε εφαρμογές Python του macOS
+# <span class="translation-source-anchor" id="macos-python-application-injection"></span>Έγχυση εφαρμογής Python σε macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Μέσω των μεταβλητών περιβάλλοντος `PYTHONWARNINGS` και `BROWSER`
+## <span class="translation-source-anchor" id="via-the-pythonwarnings-and-browser-environment-variables"></span>Μέσω των μεταβλητών περιβάλλοντος `PYTHONWARNINGS` και `BROWSER`
 
-Αν ένας attacker μπορεί να ελέγξει το περιβάλλον μιας διεργασίας Python, ο συνδυασμός των `PYTHONWARNINGS` και `BROWSER` μπορεί να προκαλέσει εκτέλεση εντολών όταν η Python εισάγει το module `antigravity` κατά την επεξεργασία μιας ειδικά διαμορφωμένης επιλογής προειδοποίησης. Η τεχνική βασίζεται στο ότι το `antigravity` ανοίγει ένα URL με το module `webbrowser` της Python, το οποίο λαμβάνει υπόψη τη μεταβλητή περιβάλλοντος `BROWSER`.<sup>[[1]](#references)</sup>
+Αν ένας εισβολέας μπορεί να ελέγξει το περιβάλλον μιας διεργασίας Python, ο συνδυασμός των `PYTHONWARNINGS` και `BROWSER` μπορεί να προκαλέσει εκτέλεση εντολών όταν η Python εισάγει τη μονάδα `antigravity` κατά την επεξεργασία μιας ειδικά διαμορφωμένης επιλογής προειδοποίησης. Η τεχνική βασίζεται στο ότι η `antigravity` ανοίγει μια διεύθυνση URL με τη μονάδα `webbrowser` της Python, η οποία λαμβάνει υπόψη τη μεταβλητή περιβάλλοντος `BROWSER`.<sup>[[1]](#references)</sup>
 
 ```bash
 # Generate an example Python script.
@@ -17,9 +17,9 @@ PYTHONWARNINGS="all:0:antigravity.x:0:0" BROWSER="/bin/sh -c 'touch /tmp/hacktri
 BROWSER="/bin/sh -c 'touch /tmp/hacktricks' #%s" python3 -I -W all:0:antigravity.x:0:0 /tmp/script.py
 ```
 
-## Μέσω `PYTHONPATH` και `sitecustomize.py`
+## <span class="translation-source-anchor" id="via-pythonpath-and-sitecustomizepy"></span>Μέσω των `PYTHONPATH` και `sitecustomize.py`
 
-Κατά την κανονική εκκίνηση, το module `site` της Python προσθέτει paths ειδικά για το site και έπειτα επιχειρεί να κάνει import ένα module με όνομα `sitecustomize`. Τοποθετώντας έναν κατάλογο αναγνώσιμο από τον attacker πρώτο στο `PYTHONPATH`, ένας attacker που ελέγχει το περιβάλλον της διεργασίας μπορεί να κάνει την Python να κάνει import ένα payload πριν από το script-στόχο. Η σημαία `-S` απενεργοποιεί την αυτόματη αρχικοποίηση του `site`, ενώ η isolated mode (`-I`) αγνοεί το `PYTHONPATH` και συνεπάγεται τις `-s` και `-E`.<sup>[[2]](#references)[[3]](#references)</sup>
+Κατά την κανονική εκκίνηση, η μονάδα `site` της Python προσθέτει διαδρομές ειδικές για τον ιστότοπο και έπειτα επιχειρεί να εισαγάγει μια μονάδα με το όνομα `sitecustomize`. Τοποθετώντας έναν κατάλογο αναγνώσιμο από τον εισβολέα στην αρχή του `PYTHONPATH`, ένας εισβολέας που ελέγχει το περιβάλλον της διεργασίας μπορεί να κάνει την Python να εισαγάγει ένα ωφέλιμο φορτίο πριν από το σενάριο-στόχο. Η σημαία `-S` απενεργοποιεί την αυτόματη αρχικοποίηση του `site`, ενώ η απομονωμένη λειτουργία (`-I`) αγνοεί το `PYTHONPATH` και συνεπάγεται τις επιλογές `-s` και `-E`.<sup>[[2]](#references)[[3]](#references)</sup>
 
 ```bash
 mkdir -p /tmp/python-startup
@@ -31,11 +31,11 @@ EOF
 PYTHONPATH=/tmp/python-startup python3 /tmp/script.py
 ```
 
-Για persistence μέσω ενός εγγράψιμου user site αντί για κληρονομημένο `PYTHONPATH`, δείτε τα [αρχεία εκκίνησης Python `.pth`, `.start` και `usercustomize`](../../macos-auto-start-locations.md#python-startup-files-pth--usercustomize--sitecustomize).
+Για διατήρηση πρόσβασης μέσω εγγράψιμου ιστότοπου χρήστη αντί για κληρονομημένο `PYTHONPATH`, δείτε τα [αρχεία εκκίνησης Python `.pth`, `.start` και `usercustomize`](../../macos-auto-start-locations.md#python-startup-files-pth--usercustomize--sitecustomize).
 
-## Μέσω των `PYTHONINSPECT` και `PYTHONSTARTUP` μετά από ένα script
+## <span class="translation-source-anchor" id="via-pythoninspect-and-pythonstartup-after-a-script"></span>Μέσω των `PYTHONINSPECT` και `PYTHONSTARTUP` μετά από ένα σενάριο
 
-Στο CPython 3.13+, ένα script που εκκινείται με `PYTHONINSPECT=1` εισέρχεται σε interactive session όταν ολοκληρωθεί. Αν η standard input είναι τερματικό και το PyREPL είναι διαθέσιμο, αυτή η session εκτελεί το αρχείο που ορίζεται από το `PYTHONSTARTUP` **μετά** το target script και πριν από το prompt. Έτσι, ένας attacker που ελέγχει και τις δύο inherited μεταβλητές και ένα αναγνώσιμο αρχείο εκκίνησης μπορεί να εκτελέσει κώδικα στη διεργασία-στόχο χωρίς να τροποποιήσει το script της. Πρόκειται για trigger μετά το script, όχι για κανονικό startup hook.<sup>[[3]](#references)[[5]](#references)[[6]](#references)</sup>
+Στην CPython 3.13 και νεότερες εκδόσεις, ένα σενάριο που εκκινείται με `PYTHONINSPECT=1` ξεκινά μια διαδραστική συνεδρία όταν ολοκληρωθεί. Αν η τυπική είσοδος είναι τερματικό και το PyREPL είναι διαθέσιμο, αυτή η συνεδρία εκτελεί το αρχείο που ορίζεται από το `PYTHONSTARTUP` **μετά** το σενάριο-στόχο και πριν από την προτροπή. Έτσι, ένας εισβολέας που ελέγχει τόσο τις κληρονομημένες μεταβλητές όσο και ένα αναγνώσιμο αρχείο εκκίνησης μπορεί να εκτελέσει κώδικα στη διεργασία-στόχο χωρίς να τροποποιήσει το σενάριό της. Αυτός είναι ένας μηχανισμός ενεργοποίησης μετά την εκτέλεση του σεναρίου, όχι ένα κανονικό άγκιστρο εκκίνησης.<sup>[[3]](#references)[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 cat >/tmp/python-post.py <<'EOF'
@@ -47,11 +47,11 @@ EOF
 PYTHONINSPECT=1 PYTHONSTARTUP=/tmp/python-post.py python3.13 /tmp/script.py
 ```
 
-Η αλυσίδα δεν εκτελεί το αρχείο εκκίνησης σε παλαιότερες εκδόσεις CPython, όταν η τυπική είσοδος δεν είναι τερματικό ή όταν το `PYTHONBASICREPL` επιβάλλει το βασικό REPL. Τα `-E` και `-I` αγνοούν τις μεταβλητές `PYTHON*`. Ελέγξτε τον πραγματικό διερμηνευτή και το περιβάλλον του τερματικού πριν βασιστείτε σε αυτήν τη διαδρομή.<sup>[[3]](#references)[[5]](#references)</sup>
+Η αλυσίδα δεν εκτελεί το αρχείο εκκίνησης σε παλαιότερες εκδόσεις της CPython, όταν η τυπική είσοδος δεν είναι τερματικό ή όταν το `PYTHON_BASIC_REPL` επιβάλλει τη βασική REPL. Τα `-E` και `-I` αγνοούν τις μεταβλητές `PYTHON*`. Ελέγξτε τον πραγματικό διερμηνευτή και το περιβάλλον τερματικού προτού βασιστείτε σε αυτήν τη μέθοδο.<sup>[[3]](#references)[[5]](#references)</sup>
 
-## Μέσω του `PYTHONBREAKPOINT`
+## <span class="translation-source-anchor" id="via-pythonbreakpoint"></span>Μέσω του `PYTHONBREAKPOINT`
 
-Από την Python 3.7 (PEP 553), η ενσωματωμένη `breakpoint()` εισάγει και καλεί ό,τι δείχνει το `sys.breakpointhook`, και αυτός ο στόχος ορίζεται από τη μεταβλητή περιβάλλοντος **`PYTHONBREAKPOINT`** (`package.module.callable`). Τόσο η εισαγωγή της καθορισμένης ενότητας όσο και η κλήση της συνάρτησης εκτελούνται πριν εμφανιστεί κανονικά ο debugger. Έτσι, ένας επιτιθέμενος που ελέγχει το περιβάλλον μιας διεργασίας η οποία φτάνει σε μια `breakpoint()` (συνηθισμένο σε σενάρια συντήρησης/debug, και μερικές φορές παραμένει σε διαδρομές παραγωγής) αποκτά εκτέλεση κώδικα.<sup>[[4]](#references)</sup>
+Από την Python 3.7 (PEP 553), η ενσωματωμένη συνάρτηση `breakpoint()` εισάγει και καλεί ό,τι δείχνει το `sys.breakpointhook`, και ο στόχος αυτός καθορίζεται από τη μεταβλητή περιβάλλοντος **`PYTHONBREAKPOINT`** (`package.module.callable`). Τόσο η εισαγωγή της καθορισμένης μονάδας όσο και η κλήση της συνάρτησης εκτελούνται πριν εμφανιστεί κανονικά το πρόγραμμα εντοπισμού σφαλμάτων, οπότε ένας εισβολέας που ελέγχει το περιβάλλον μιας διεργασίας η οποία φτάνει σε μια κλήση `breakpoint()` (συνηθισμένο σε σενάρια συντήρησης/εντοπισμού σφαλμάτων, και μερικές φορές παραμένει σε διαδρομές παραγωγής) αποκτά τη δυνατότητα εκτέλεσης κώδικα.<sup>[[4]](#references)</sup>
 
 ```bash
 cat >/tmp/bp.py <<'EOF'
@@ -65,16 +65,16 @@ PYTHONBREAKPOINT="os.system" python3 /tmp/bp.py "touch /tmp/py-bp-executed"
 ls -la /tmp/py-bp-executed
 ```
 
-Σε αντίθεση με τα `PYTHONWARNINGS`/`PYTHONPATH`, αυτό απαιτεί ο στόχος να φτάσει πράγματι σε μια κλήση `breakpoint()`, αλλά λειτουργεί επίσης αποκλειστικά μέσω των **παρενεργειών κατά το import** του κατονομαζόμενου module (ορίστε οποιοδήποτε module μπορεί να γίνει import — για παράδειγμα, ένα που βρίσκεται πρώτο στο `PYTHONPATH` — και εκτελεί κώδικα στο ανώτερο επίπεδό του). Η ρύθμιση `PYTHONBREAKPOINT=0` απενεργοποιεί εντελώς το hook.
+Σε αντίθεση με τα `PYTHONWARNINGS`/`PYTHONPATH`, εδώ απαιτείται ο στόχος να φτάσει πράγματι σε μια κλήση `breakpoint()`, αλλά η μέθοδος λειτουργεί επίσης αποκλειστικά μέσω των **παρενεργειών της εισαγωγής** της καθορισμένης μονάδας (ορίστε οποιαδήποτε μονάδα που μπορεί να εισαχθεί — για παράδειγμα, μια μονάδα τοποθετημένη πρώτη στο `PYTHONPATH` — της οποίας το ανώτατο επίπεδο εκτελεί κώδικα). Η ρύθμιση του `PYTHONBREAKPOINT=0` απενεργοποιεί εντελώς το άγκιστρο.
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [Hacking με Μεταβλητές Περιβάλλοντος - elttam](https://www.elttam.com/blog/env/)
-- [2] [site — Hook ρύθμισης παραμέτρων ειδικό για το site](https://docs.python.org/3/library/site.html)
+- [1] [Παραβίαση ασφάλειας μέσω μεταβλητών περιβάλλοντος - elttam](https://www.elttam.com/blog/env/)
+- [2] [site — άγκιστρο ρύθμισης ειδικό για τον ιστότοπο](https://docs.python.org/3/library/site.html)
 - [3] [Γραμμή εντολών και περιβάλλον Python](https://docs.python.org/3/using/cmdline.html)
-- [4] [PEP 553 — Ενσωματωμένη breakpoint() και PYTHONBREAKPOINT](https://peps.python.org/pep-0553/)
-- [5] [Αποστολή REPL του interpreter CPython (`Modules/main.c`)](https://github.com/python/cpython/blob/v3.15.2/Modules/main.c)
+- [4] [PEP 553 — Ενσωματωμένα breakpoint() και PYTHONBREAKPOINT](https://peps.python.org/pep-0553/)
+- [5] [Αποστολή REPL του διερμηνευτή CPython (`Modules/main.c`)](https://github.com/python/cpython/blob/v3.15.2/Modules/main.c)
 - [6] [Εκτέλεση αρχείου εκκίνησης PyREPL του CPython (`Lib/_pyrepl/main.py`)](https://github.com/python/cpython/blob/v3.15.2/Lib/_pyrepl/main.py)
 {{#include ../../../banners/hacktricks-training.md}}

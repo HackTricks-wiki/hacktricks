@@ -1,131 +1,131 @@
-# Ασφάλεια macOS & Privilege Escalation
+# <span class="translation-source-anchor" id="macos-security--privilege-escalation"></span>Ασφάλεια macOS και κλιμάκωση προνομίων
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Βασικά για το macOS
+## <span class="translation-source-anchor" id="basic-macos"></span>Βασικά στοιχεία του macOS
 
-Αν δεν είστε εξοικειωμένοι με το macOS, θα πρέπει να ξεκινήσετε μαθαίνοντας τα βασικά του macOS:
+Αν δεν είστε εξοικειωμένοι με το macOS, ξεκινήστε από τα βασικά και τις παρακάτω αναφορές για απόκριση σε περιστατικά, ανάλυση κακόβουλου λογισμικού και εντολές.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
-- Ειδικά **αρχεία & permissions του macOS:**
+- Ειδικά **αρχεία και δικαιώματα του macOS:**
 
 
 {{#ref}}
 macos-files-folders-and-binaries/
 {{#endref}}
 
-- Συνηθισμένοι **users του macOS**
+- Συνήθεις **χρήστες** του macOS
 
 
 {{#ref}}
 macos-users.md
 {{#endref}}
 
-- Το **AppleFS**
+- **AppleFS**
 
 
 {{#ref}}
 macos-applefs.md
 {{#endref}}
 
-- Η **architecture** του k**ernel**
+- Η **αρχιτεκτονική** του **πυρήνα**
 
 
 {{#ref}}
 mac-os-architecture/
 {{#endref}}
 
-- Συνηθισμένα **network services & protocols του macOS**
+- Συνήθεις **υπηρεσίες δικτύου και πρωτόκολλα του macOS**
 
 
 {{#ref}}
 macos-protocols.md
 {{#endref}}
 
-- **Opensource** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
-- Για να κατεβάσετε ένα `tar.gz`, αλλάξτε ένα URL όπως το [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) σε [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- **Ανοιχτού κώδικα** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
+  - Για να κατεβάσετε ένα `tar.gz`, αλλάξτε μια διεύθυνση URL όπως [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) σε [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
-### MacOS MDM
+### <span class="translation-source-anchor" id="macos-mdm"></span>MDM του macOS
 
-Στις εταιρείες, τα συστήματα **macOS** είναι πολύ πιθανό να είναι **managed με ένα MDM**. Επομένως, από την οπτική γωνία ενός attacker, είναι ενδιαφέρον να γνωρίζετε **πώς λειτουργεί**:
+Σε εταιρικά περιβάλλοντα, τα συστήματα macOS συχνά διαχειρίζονται μέσω της διαχείρισης κινητών συσκευών (MDM). Επομένως, από τη σκοπιά ενός επιτιθέμενου, είναι χρήσιμο να κατανοήσει κανείς πώς λειτουργεί το MDM:
 
 
 {{#ref}}
 ../macos-red-teaming/macos-mdm/
 {{#endref}}
 
-### MacOS - Inspecting, Debugging και Fuzzing
+### <span class="translation-source-anchor" id="macos---inspecting-debugging-and-fuzzing"></span>macOS - Επιθεώρηση, αποσφαλμάτωση και fuzzing
 
 
 {{#ref}}
 macos-apps-inspecting-debugging-and-fuzzing/
 {{#endref}}
 
-## Security Protections του MacOS
+## <span class="translation-source-anchor" id="macos-security-protections"></span>Προστασίες ασφαλείας του macOS
 
 
 {{#ref}}
 macos-security-protections/
 {{#endref}}
 
-## Attack Surface
+## <span class="translation-source-anchor" id="attack-surface"></span>Επιφάνεια επίθεσης
 
-### File Permissions
+### <span class="translation-source-anchor" id="file-permissions"></span>Δικαιώματα αρχείων
 
-Αν ένα **process που εκτελείται ως root γράφει** σε ένα file που μπορεί να ελεγχθεί από έναν user, ο user θα μπορούσε να το εκμεταλλευτεί για να **κάνει privilege escalation**.\
+Αν μια **διεργασία που εκτελείται ως root γράψει** ένα αρχείο το οποίο μπορεί να ελέγξει ένας χρήστης, ο χρήστης θα μπορούσε να το εκμεταλλευτεί για να **κλιμακώσει τα προνόμιά του**.\
 Αυτό θα μπορούσε να συμβεί στις ακόλουθες περιπτώσεις:
 
-- Το file που χρησιμοποιήθηκε είχε ήδη δημιουργηθεί από έναν user (ανήκει στον user)
-- Το file που χρησιμοποιήθηκε είναι writable από τον user λόγω ενός group
-- Το file που χρησιμοποιήθηκε βρίσκεται μέσα σε ένα directory που ανήκει στον user (ο user θα μπορούσε να δημιουργήσει το file)
-- Το file που χρησιμοποιήθηκε βρίσκεται μέσα σε ένα directory που ανήκει στον root, αλλά ο user έχει write access σε αυτό λόγω ενός group (ο user θα μπορούσε να δημιουργήσει το file)
+- Το αρχείο που χρησιμοποιείται έχει ήδη δημιουργηθεί από χρήστη (ανήκει στον χρήστη)
+- Ο χρήστης έχει δικαίωμα εγγραφής στο αρχείο που χρησιμοποιείται μέσω μιας ομάδας
+- Το αρχείο που χρησιμοποιείται βρίσκεται σε κατάλογο που ανήκει στον χρήστη (ο χρήστης θα μπορούσε να δημιουργήσει το αρχείο)
+- Το αρχείο που χρησιμοποιείται βρίσκεται σε κατάλογο που ανήκει στον root, αλλά ο χρήστης έχει δικαίωμα εγγραφής σε αυτόν μέσω μιας ομάδας (ο χρήστης θα μπορούσε να δημιουργήσει το αρχείο)
 
-Η δυνατότητα **δημιουργίας ενός file** που πρόκειται να **χρησιμοποιηθεί από τον root** επιτρέπει σε έναν user να **εκμεταλλευτεί το περιεχόμενό του** ή ακόμη και να δημιουργήσει **symlinks/hardlinks** που το δείχνουν σε άλλη τοποθεσία.
+Η δυνατότητα **δημιουργίας ενός αρχείου** που πρόκειται να **χρησιμοποιηθεί από τον root** επιτρέπει σε έναν χρήστη να **εκμεταλλευτεί το περιεχόμενό του** ή ακόμη και να δημιουργήσει **συμβολικούς/σκληρούς συνδέσμους** που να το παραπέμπουν αλλού.
 
-Για αυτόν τον τύπο vulnerabilities μην ξεχνάτε να **ελέγχετε vulnerable `.pkg` installers**:
+Για αυτού του είδους τα τρωτά σημεία, μην ξεχάσετε να **ελέγξετε ευάλωτα προγράμματα εγκατάστασης `.pkg`**:
 
 
 {{#ref}}
 macos-files-folders-and-binaries/macos-installers-abuse.md
 {{#endref}}
 
-### File Extension & URL scheme app handlers
+### <span class="translation-source-anchor" id="file-extension--url-scheme-app-handlers"></span>Χειριστές επεκτάσεων αρχείων και σχημάτων URL εφαρμογών
 
-Παράξενα apps που είναι registered από file extensions θα μπορούσαν να γίνουν abused και διαφορετικές εφαρμογές μπορούν να γίνουν registered ώστε να ανοίγουν συγκεκριμένα protocols
+Οι μη αναμενόμενες εφαρμογές που έχουν καταχωριστεί για επεκτάσεις αρχείων ή σχήματα URL ενδέχεται να αποκαλύψουν χρήσιμες επιφάνειες επίθεσης ή ευκαιρίες παραβίασης χειριστών.
 
 
 {{#ref}}
 macos-file-extension-apps.md
 {{#endref}}
 
-## macOS TCC / SIP Privilege Escalation
+## <span class="translation-source-anchor" id="macos-tcc--sip-privilege-escalation"></span>Κλιμάκωση προνομίων TCC / SIP στο macOS
 
-Στο macOS, **applications και binaries μπορούν να έχουν permissions** για πρόσβαση σε folders ή settings που τα καθιστούν πιο privileged από άλλα.
+Στο macOS, οι **εφαρμογές και τα δυαδικά αρχεία μπορούν να έχουν δικαιώματα** πρόσβασης σε φακέλους ή ρυθμίσεις, γεγονός που τους παρέχει περισσότερα προνόμια σε σχέση με άλλα.
 
-Επομένως, ένας attacker που θέλει να compromise επιτυχώς ένα macOS machine θα χρειαστεί να **κάνει escalate τα TCC privileges** του (ή ακόμη και να **κάνει bypass το SIP**, ανάλογα με τις ανάγκες του).
+Επομένως, ένας εισβολέας που θέλει να παραβιάσει με επιτυχία ένα μηχάνημα macOS θα χρειαστεί να **κλιμακώσει τα προνόμιά του στο TCC** (ή ακόμη και να **παρακάμψει το SIP**, ανάλογα με τις ανάγκες του).
 
-Αυτά τα privileges συνήθως παρέχονται με τη μορφή **entitlements** με τα οποία είναι signed η εφαρμογή ή η εφαρμογή μπορεί να έχει ζητήσει συγκεκριμένες προσβάσεις και, αφού ο **user τις εγκρίνει**, μπορούν να βρεθούν στα **TCC databases**. Ένας ακόμη τρόπος με τον οποίο ένα process μπορεί να αποκτήσει αυτά τα privileges είναι να είναι **child ενός process** με αυτά τα **privileges**, καθώς συνήθως **κληρονομούνται**.<sup>[[5]](#references)</sup>
+Αυτά τα προνόμια συνήθως εκχωρούνται μέσω των **δικαιωμάτων** υπογραφής κώδικα ή μέσω πρόσβασης εγκεκριμένης από τον χρήστη, η οποία καταγράφεται στις **βάσεις δεδομένων TCC**. Ορισμένα προνόμια μπορεί επίσης να κληρονομούνται από μια γονική διεργασία, ανάλογα με την αλυσίδα προστασίας και εκτέλεσης.<sup>[[5]](#references)</sup>
 
-Ακολουθήστε αυτούς τους links για να βρείτε διαφορετικούς τρόπους να [**κάνετε escalate privileges στο TCC**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), να [**κάνετε bypass το TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html) και να δείτε πώς στο παρελθόν [**έχει γίνει bypass του SIP**](macos-security-protections/macos-sip.md#sip-bypasses).
+Ακολουθήστε αυτούς τους συνδέσμους για τρόπους [**κλιμάκωσης προνομίων TCC**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), [**παράκαμψης του TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html), και για να κατανοήσετε πώς έχει παρακαμφθεί στο παρελθόν το [**SIP**](macos-security-protections/macos-sip.md#sip-bypasses).
 
-## Traditional Privilege Escalation στο macOS
+## <span class="translation-source-anchor" id="macos-traditional-privilege-escalation"></span>Παραδοσιακή κλιμάκωση προνομίων στο macOS
 
-Φυσικά, από την οπτική γωνία των red teams, θα πρέπει επίσης να σας ενδιαφέρει το privilege escalation σε root. Ελέγξτε το ακόλουθο post για μερικές υποδείξεις:
+Από την οπτική μιας ομάδας red team, η κλιμάκωση σε δικαιώματα root είναι ένας ακόμη σημαντικός στόχος. Η ακόλουθη σελίδα καλύπτει συνήθεις προσεγγίσεις:
 
 
 {{#ref}}
 macos-privilege-escalation.md
 {{#endref}}
 
-## macOS Compliance
+## <span class="translation-source-anchor" id="macos-compliance"></span>Συμμόρφωση στο macOS
 
 - [https://github.com/usnistgov/macos_security](https://github.com/usnistgov/macos_security)
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [OS X Incident Response: Scripting and Analysis](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis (Patrick Wardle)](https://taomm.org/vol1/analysis.html)
-- [3] [NicolasGrimonpont/Cheatsheet — macOS/Linux/Windows commands & security tools cheatsheet](https://github.com/NicolasGrimonpont/Cheatsheet)
-- [4] [SentinelOne — macOS Security Resource](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
-- [5] [2022 - macOS local security: escaping the sandbox and bypassing TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [1] [Απόκριση σε περιστατικά στο OS X: δημιουργία σεναρίων και ανάλυση](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [Η τέχνη του κακόβουλου λογισμικού για Mac, τόμ. 1 - Ανάλυση](https://taomm.org/)
+- [3] [NicolasGrimonpont/Cheatsheet - Εντολές και εργαλεία ασφαλείας για macOS/Linux/Windows](https://github.com/NicolasGrimonpont/Cheatsheet)
+- [4] [SentinelOne - Πόρος ασφάλειας macOS](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
+- [5] [2022 - Τοπική ασφάλεια macOS: έξοδος από το sandbox και παράκαμψη του TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
 
 {{#include ../../banners/hacktricks-training.md}}

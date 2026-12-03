@@ -1,59 +1,62 @@
-# macOS XPC Έλεγχος Συνδεόμενης Διαδικασίας
+# <span class="translation-source-anchor" id="macos-xpc-connecting-process-check"></span>Έλεγχος διεργασίας σύνδεσης XPC στο macOS
 
 {{#include ../../../../../../banners/hacktricks-training.md}}
 
-## Έλεγχος Συνδεόμενης Διαδικασίας XPC
+## <span class="translation-source-anchor" id="xpc-connecting-process-check"></span>Έλεγχος διεργασίας σύνδεσης XPC
 
-Όταν δημιουργείται μια σύνδεση με μια υπηρεσία XPC, ο server ελέγχει αν επιτρέπεται η σύνδεση. Αυτοί είναι οι έλεγχοι που συνήθως εκτελεί:
+Όταν δημιουργείται σύνδεση με μια υπηρεσία XPC, ο διακομιστής ελέγχει αν επιτρέπεται η σύνδεση. Συνήθως εκτελεί τους εξής ελέγχους:
 
-1. Έλεγχος αν η **διαδικασία είναι υπογεγραμμένη με πιστοποιητικό Apple-signed** (το οποίο εκδίδεται μόνο από την Apple).
-- Αν αυτό **δεν επαληθευτεί**, ένας attacker θα μπορούσε να δημιουργήσει ένα **fake certificate** που να ταιριάζει με οποιονδήποτε άλλο έλεγχο.
-2. Έλεγχος αν η συνδεόμενη διαδικασία είναι υπογεγραμμένη με το **πιστοποιητικό του οργανισμού**, (team ID verification).
-- Αν αυτό **δεν επαληθευτεί**, μπορεί να χρησιμοποιηθεί **οποιοδήποτε developer certificate** από την Apple για signing και σύνδεση στην υπηρεσία.
-3. Έλεγχος αν η συνδεόμενη διαδικασία **περιέχει σωστό bundle ID**.
-- Αν αυτό **δεν επαληθευτεί**, οποιοδήποτε εργαλείο **υπογεγραμμένο από τον ίδιο οργανισμό** θα μπορούσε να χρησιμοποιηθεί για αλληλεπίδραση με την υπηρεσία XPC.
-4. (4 ή 5) Έλεγχος αν η συνδεόμενη διαδικασία διαθέτει **σωστό αριθμό έκδοσης λογισμικού**.
-- Αν αυτό **δεν επαληθευτεί**, ένας παλιός, insecure client, ευάλωτος σε process injection, θα μπορούσε να χρησιμοποιηθεί για σύνδεση στην υπηρεσία XPC, ακόμη και όταν οι υπόλοιποι έλεγχοι είναι σε ισχύ.
-5. (4 ή 5) Έλεγχος αν η συνδεόμενη διαδικασία διαθέτει hardened runtime χωρίς επικίνδυνα entitlements (όπως εκείνα που επιτρέπουν τη φόρτωση arbitrary libraries ή τη χρήση μεταβλητών DYLD env vars)
-1. Αν αυτό **δεν επαληθευτεί,** ο client μπορεί να είναι **ευάλωτος σε code injection**
-6. Έλεγχος αν η συνδεόμενη διαδικασία διαθέτει ένα **entitlement** που της επιτρέπει να συνδεθεί στην υπηρεσία. Αυτό ισχύει για τα Apple binaries.
-7. Η **επαλήθευση** πρέπει να **βασίζεται** στο **audit token** του συνδεόμενου **client** **αντί** για το process ID (**PID**), καθώς το πρώτο αποτρέπει **PID reuse attacks**.
-- Οι developers **σπάνια χρησιμοποιούν το audit token** API call, επειδή είναι **private**, οπότε η Apple θα μπορούσε να το **αλλάξει** ανά πάσα στιγμή. Επιπλέον, η χρήση private API δεν επιτρέπεται σε εφαρμογές του Mac App Store.
-- Αν χρησιμοποιείται η μέθοδος **`processIdentifier`**, μπορεί να είναι ευάλωτη
-- Θα πρέπει να χρησιμοποιείται το **`xpc_dictionary_get_audit_token`** αντί για το **`xpc_connection_get_audit_token`**, καθώς το τελευταίο μπορεί επίσης να είναι [ευάλωτο σε συγκεκριμένες περιπτώσεις](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/).<sup>[[5]](#references)</sup>
+1. Έλεγχος αν η διεργασία που συνδέεται **είναι υπογεγραμμένη με πιστοποιητικό υπογεγραμμένο από την Apple** (το οποίο εκδίδεται μόνο από την Apple).
+   - Αν αυτό **δεν επαληθευτεί**, ένας εισβολέας θα μπορούσε να δημιουργήσει ένα **πλαστό πιστοποιητικό** που να ικανοποιεί οποιονδήποτε άλλο έλεγχο.
+2. Έλεγχος αν η διεργασία που συνδέεται είναι υπογεγραμμένη με το **πιστοποιητικό του οργανισμού** (επαλήθευση αναγνωριστικού ομάδας).
+   - Αν αυτό **δεν επαληθευτεί**, μπορεί να χρησιμοποιηθεί **οποιοδήποτε πιστοποιητικό προγραμματιστή** από την Apple για την υπογραφή και τη σύνδεση στην υπηρεσία.
+3. Έλεγχος αν η διεργασία που συνδέεται **περιέχει έγκυρο αναγνωριστικό bundle**.
+   - Αν αυτό **δεν επαληθευτεί**, οποιοδήποτε εργαλείο **υπογεγραμμένο από τον ίδιο οργανισμό** θα μπορούσε να χρησιμοποιηθεί για αλληλεπίδραση με την υπηρεσία XPC.
+4. (4 ή 5) Έλεγχος αν η διεργασία που συνδέεται διαθέτει **έγκυρο αριθμό έκδοσης λογισμικού**.
+   - Αν αυτό **δεν επαληθευτεί**, θα μπορούσε να χρησιμοποιηθεί για σύνδεση στην υπηρεσία XPC ένας παλιός, μη ασφαλής πελάτης, ευάλωτος σε έγχυση διεργασίας, ακόμη και αν έχουν εφαρμοστεί οι υπόλοιποι έλεγχοι.
+5. (4 ή 5) Έλεγχος αν η διεργασία που συνδέεται διαθέτει ενισχυμένο περιβάλλον εκτέλεσης χωρίς επικίνδυνα δικαιώματα (όπως εκείνα που επιτρέπουν τη φόρτωση αυθαίρετων βιβλιοθηκών ή τη χρήση μεταβλητών περιβάλλοντος DYLD).
+   1. Αν αυτό **δεν επαληθευτεί,** ο πελάτης ενδέχεται να είναι **ευάλωτος σε έγχυση κώδικα**.
+6. Έλεγχος αν η διεργασία που συνδέεται διαθέτει **δικαίωμα** που της επιτρέπει να συνδεθεί στην υπηρεσία. Αυτό ισχύει για τα δυαδικά αρχεία της Apple.
+7. Η **επαλήθευση** πρέπει να **βασίζεται** στο **διακριτικό ελέγχου του πελάτη** που συνδέεται **αντί** στο αναγνωριστικό διεργασίας (**PID**), καθώς το πρώτο αποτρέπει **επιθέσεις επαναχρησιμοποίησης PID**.
+   - Οι προγραμματιστές **σπάνια χρησιμοποιούν την κλήση API του διακριτικού ελέγχου** , καθώς είναι **ιδιωτική** και η Apple θα μπορούσε να την **αλλάξει** ανά πάσα στιγμή. Επιπλέον, η χρήση ιδιωτικών API δεν επιτρέπεται σε εφαρμογές του Mac App Store.
+     - Αν χρησιμοποιηθεί η μέθοδος **`processIdentifier`** , ενδέχεται να είναι ευάλωτη.
+     - Αντί για την **`xpc_dictionary_get_audit_token`** , θα πρέπει να χρησιμοποιείται η **`xpc_connection_get_audit_token`**, καθώς η δεύτερη θα μπορούσε επίσης να είναι [ευάλωτη σε ορισμένες περιπτώσεις](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/).<sup>[[5]](#references)</sup>
 
-### Communication Attacks
+### <span class="translation-source-anchor" id="communication-attacks"></span>Επιθέσεις επικοινωνίας
 
-Για περισσότερες πληροφορίες σχετικά με το PID reuse attack, δείτε:
+Για περισσότερες πληροφορίες σχετικά με την επίθεση επαναχρησιμοποίησης PID, δείτε:
 
 
 {{#ref}}
 macos-pid-reuse.md
 {{#endref}}
 
-Για περισσότερες πληροφορίες σχετικά με το attack του **`xpc_connection_get_audit_token`**, δείτε:
+Για περισσότερες πληροφορίες σχετικά με την επίθεση **`xpc_connection_get_audit_token`** , δείτε:
 
 
 {{#ref}}
 macos-xpc_connection_get_audit_token-attack.md
 {{#endref}}
 
-### Trustcache - Πρόληψη Downgrade Attacks
+### <span class="translation-source-anchor" id="trustcache---downgrade-attacks-prevention"></span>Trustcache – Πρόληψη επιθέσεων υποβάθμισης έκδοσης
 
-Το Trustcache είναι μια defensive μέθοδος που εισήχθη σε μηχανήματα Apple Silicon και αποθηκεύει μια βάση δεδομένων με CDHSAH των Apple binaries, ώστε να μπορούν να εκτελούνται μόνο επιτρεπόμενα, μη τροποποιημένα binaries. Αυτό αποτρέπει την εκτέλεση downgrade versions.
+Το Trustcache είναι μια αμυντική μέθοδος που εισήχθη στους υπολογιστές Apple Silicon και αποθηκεύει μια βάση δεδομένων με τα CDHSAH των δυαδικών αρχείων της Apple, ώστε να μπορούν να εκτελούνται μόνο τα εγκεκριμένα, μη τροποποιημένα δυαδικά αρχεία. Έτσι αποτρέπεται η εκτέλεση παλαιότερων εκδόσεων.
 
-### Code Examples
+### <span class="translation-source-anchor" id="code-examples"></span>Παραδείγματα κώδικα
 
-Ο server υλοποιεί αυτήν την **επαλήθευση** σε μια συνάρτηση που ονομάζεται **`shouldAcceptNewConnection`**.
+Ο διακομιστής θα υλοποιήσει αυτήν την **επαλήθευση** σε μια συνάρτηση που ονομάζεται **`shouldAcceptNewConnection`**.
+
 ```objectivec
 - (BOOL)listener:(NSXPCListener *)listener shouldAcceptNewConnection:(NSXPCConnection *)newConnection {
-//Check connection
-return YES;
+    //Check connection
+    return YES;
 }
 ```
-Το αντικείμενο `NSXPCConnection` διαθέτει την **private** ιδιότητα **`auditToken`** (αυτή που θα πρέπει να χρησιμοποιείται, αν και ένα private API μπορεί να αλλάξει) και την **public** ιδιότητα **`processIdentifier`** (η οποία δεν θα πρέπει να χρησιμοποιείται για authentication).
 
-Η connecting process θα μπορούσε να επαληθευτεί με κάτι όπως:<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
+Το αντικείμενο `NSXPCConnection` έχει μια **ιδιωτική** ιδιότητα **`auditToken`** (αυτή που πρέπει να χρησιμοποιείται, παρόλο που ένα ιδιωτικό API μπορεί να αλλάξει) και μια **δημόσια** ιδιότητα **`processIdentifier`** (η οποία δεν πρέπει να χρησιμοποιείται για έλεγχο ταυτότητας).
+
+Η διεργασία που συνδέεται θα μπορούσε να επαληθευτεί με κάτι σαν το εξής:<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
+
 ```objectivec
 [...]
 SecRequirementRef requirementRef = NULL;
@@ -73,7 +76,9 @@ SecCodeCheckValidity(code, kSecCSDefaultFlags, requirementRef);
 SecTaskRef taskRef = SecTaskCreateWithAuditToken(NULL, ((ExtendedNSXPCConnection*)newConnection).auditToken);
 SecTaskValidateForRequirement(taskRef, (__bridge CFStringRef)(requirementString))
 ```
-Αν ένας developer δεν θέλει να ελέγξει την έκδοση του client, θα μπορούσε τουλάχιστον να ελέγξει ότι ο client δεν είναι ευάλωτος σε process injection:
+
+Αν ένας προγραμματιστής δεν θέλει να ελέγξει την έκδοση του προγράμματος-πελάτη, θα μπορούσε τουλάχιστον να ελέγξει ότι το πρόγραμμα-πελάτης δεν είναι ευάλωτο σε εισαγωγή διεργασιών:
+
 ```objectivec
 [...]
 CFDictionaryRef csInfo = NULL;
@@ -85,10 +90,12 @@ const uint32_t cs_restrict = 0x800;    // Prevent debugging
 const uint32_t cs_require_lv = 0x2000; // Library Validation
 const uint32_t cs_runtime = 0x10000;   // hardened runtime
 if ((csFlags & (cs_hard | cs_require_lv)) {
-return Yes; // Accept connection
+    return Yes; // Accept connection
 }
 ```
-Οι σταθερές `cs_*` παραπάνω είναι οι flags code-signing που ορίζονται στο `osfmk/kern/cs_blobs.h` του XNU, επομένως μπορούν να ελεγχθούν σε σχέση με τον πηγαίο κώδικα αντί να γίνουν εικασίες:<sup>[[4]](#references)</sup>
+
+Οι σταθερές `cs_*` παραπάνω είναι οι σημαίες υπογραφής κώδικα που ορίζονται στο `osfmk/kern/cs_blobs.h` του XNU, επομένως μπορούν να επαληθευτούν από τον πηγαίο κώδικα αντί να τις μαντέψουμε:<sup>[[4]](#references)</sup>
+
 ```c
 #define CS_HARD                     0x00000100  /* don't load invalid pages */
 #define CS_KILL                     0x00000200  /* kill process if it becomes invalid */
@@ -96,12 +103,13 @@ return Yes; // Accept connection
 #define CS_REQUIRE_LV               0x00002000  /* require library validation */
 #define CS_RUNTIME                  0x00010000  /* Apply hardened runtime policies */
 ```
+
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [Apple Developer — Γλώσσα απαιτήσεων Code Signing](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/RequirementLang/RequirementLang.html)
+- [1] [Apple Developer — Γλώσσα απαιτήσεων υπογραφής κώδικα](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/RequirementLang/RequirementLang.html)
 - [2] [Apple Developer — `SecCodeCheckValidity`](https://developer.apple.com/documentation/security/seccodecheckvalidity(_:_:_:))
 - [3] [Apple Developer — `SecTaskCreateWithAuditToken`](https://developer.apple.com/documentation/security/sectaskcreatewithaudittoken(_:_:))
-- [4] [XNU — `osfmk/kern/cs_blobs.h` (σημαίες Code Signing `CS_*`)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
-- [5] [Sector 7 — παραποίηση audit token του XPC](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
+- [4] [XNU — `osfmk/kern/cs_blobs.h` (σημαίες υπογραφής κώδικα `CS_*`)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
+- [5] [Sector 7 — Παραποίηση διακριτικού ελέγχου XPC](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
 
 {{#include ../../../../../../banners/hacktricks-training.md}}

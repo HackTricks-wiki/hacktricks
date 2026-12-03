@@ -1,21 +1,21 @@
-# Sealed System Volume macOS και DataVault
+# <span class="translation-source-anchor" id="macos-sealed-system-volume--datavault"></span>Τόμος σφραγισμένου συστήματος macOS και DataVault
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Sealed System Volume (SSV)
+## <span class="translation-source-anchor" id="sealed-system-volume-ssv"></span>Τόμος σφραγισμένου συστήματος (SSV)
 
-### Βασικές πληροφορίες
+### <span class="translation-source-anchor" id="basic-information"></span>Βασικές πληροφορίες
 
-Από το **macOS Big Sur (11.0)** και μετά, ο τόμος συστήματος σφραγίζεται κρυπτογραφικά με ένα **δέντρο κατακερματισμού snapshot APFS**. Αυτό ονομάζεται **Sealed System Volume (SSV)**. Το διαμέρισμα συστήματος προσαρτάται ως **μόνο για ανάγνωση** και οποιαδήποτε τροποποίησή του καταστρέφει τη σφραγίδα, η οποία επαληθεύεται κατά την εκκίνηση.<sup>[[11]](#references)</sup>
+Από το **macOS Big Sur (11.0)** και μετά, ο τόμος συστήματος σφραγίζεται κρυπτογραφικά με τη χρήση ενός **δέντρου κατακερματισμού στιγμιότυπου APFS**. Αυτό ονομάζεται **Τόμος σφραγισμένου συστήματος (SSV)**. Το διαμέρισμα συστήματος προσαρτάται ως **μόνο για ανάγνωση** και οποιαδήποτε τροποποίηση σπάει τη σφραγίδα, η οποία επαληθεύεται κατά την εκκίνηση.<sup>[[11]](#references)</sup>
 
 Το SSV παρέχει:
-- **Εντοπισμό αλλοίωσης** — οποιαδήποτε τροποποίηση σε δυαδικά αρχεία ή frameworks του συστήματος αλλάζει τη ρίζα του Merkle tree και ακυρώνει τη σφραγίδα που έχει υπογράψει η Apple
-- **Έλεγχο ταυτότητας κατά την εκκίνηση** — η αλυσίδα εκκίνησης επαληθεύει το επιλεγμένο snapshot συστήματος πριν αυτό γίνει το root filesystem
-- **Ανθεκτικότητα σε rootkit** — ακόμη και ο root δεν μπορεί να αντικαταστήσει μόνιμα αρχεία στο πιστοποιημένο snapshot συστήματος χωρίς να απενεργοποιήσει το authenticated root ή να παραβιάσει μια εξουσιοδοτημένη διαδρομή ενημέρωσης
+- **Ανίχνευση παραποίησης** — οποιαδήποτε τροποποίηση σε δυαδικά αρχεία ή πλαίσια συστήματος αλλάζει τη ρίζα του δέντρου Merkle και ακυρώνει τη σφραγίδα που έχει υπογράψει η Apple
+- **Έλεγχο ταυτότητας κατά την εκκίνηση** — η αλυσίδα εκκίνησης επαληθεύει το επιλεγμένο στιγμιότυπο συστήματος προτού αυτό γίνει το ριζικό σύστημα αρχείων
+- **Ανθεκτικότητα σε rootkit** — ακόμη και ο χρήστης root δεν μπορεί να αντικαθιστά μόνιμα αρχεία στο πιστοποιημένο στιγμιότυπο συστήματος χωρίς να απενεργοποιήσει το authenticated root ή να παραβιάσει μια εξουσιοδοτημένη διαδρομή ενημέρωσης
 
-Το SSV προστατεύει τον τόμο **System**, όχι τον εγγράψιμο τόμο **Data** που είναι συζευγμένος με αυτόν. Τα firmlinks συγχωνεύουν και τους δύο τόμους στον χώρο ονομάτων που είναι ορατός στο `/`, επομένως μια διαδρομή που φαίνεται εγγράψιμη δεν αποδεικνύει ότι το υποκείμενο αντικείμενο ανήκει στο σφραγισμένο snapshot. Το FileVault και το Data Protection καλύπτουν την εμπιστευτικότητα των δεδομένων σε κατάσταση αδράνειας· είναι ξεχωριστά από την ακεραιότητα του SSV.<sup>[[11]](#references)</sup>
+Το SSV προστατεύει τον τόμο **System** , όχι τον εγγράψιμο τόμο **Data** που είναι συνδεδεμένος με αυτόν. Οι firmlinks συγχωνεύουν τους δύο τόμους στον χώρο ονομάτων που είναι ορατός στο `/`, επομένως μια διαδρομή που φαίνεται εγγράψιμη δεν αποδεικνύει ότι το υποκείμενο αντικείμενο ανήκει στο σφραγισμένο στιγμιότυπο. Το FileVault και το Data Protection καλύπτουν την εμπιστευτικότητα των δεδομένων σε κατάσταση αδράνειας· είναι ξεχωριστά από την ακεραιότητα του SSV.<sup>[[11]](#references)</sup>
 
-### Έλεγχος κατάστασης SSV
+### <span class="translation-source-anchor" id="checking-ssv-status"></span>Έλεγχος κατάστασης SSV
 
 ```bash
 # Check if authenticated root is enabled (SSV seal verification)
@@ -32,29 +32,29 @@ diskutil apfs listVolumeGroups
 diskutil apfs list | grep -B 8 -A 8 'Sealed:'
 ```
 
-### Αποτελεσματική προβολή συστήματος: grafts SSV + Cryptex
+### <span class="translation-source-anchor" id="effective-system-view-ssv--cryptex-grafts"></span>Ενεργή όψη συστήματος: SSV + προσαρτήσεις Cryptex
 
-Σε πρόσφατες εκδόσεις του macOS, δεν προέρχεται κατ’ ανάγκη κάθε εκτελέσιμο που εμφανίζεται κάτω από το `/System` από το ενεργό snapshot του SSV. Τα **Cryptexes** είναι ξεχωριστά, πιστοποιημένα images δίσκου APFS, των οποίων το περιεχόμενο προσαρτάται σε επιλεγμένους καταλόγους. Έτσι, οι Rapid Security Responses μπορούν να αντικαθιστούν στοιχεία ευαίσθητα ως προς την ασφάλεια χωρίς να απαιτείται αναδόμηση του βασικού SSV. Κατά τη διερεύνηση persistence ή τη σύγκριση κώδικα συστήματος, καταγράψτε τα ενεργά mounts και το Preboot Cryptex store, αντί να υπολογίσετε hash μόνο του βασικού snapshot:
+Στις πρόσφατες εκδόσεις του macOS, δεν προέρχεται απαραίτητα κάθε εκτελέσιμο αρχείο που είναι ορατό κάτω από το `/System` από το στιγμιότυπο SSV που έχει εκκινηθεί. Οι **Cryptexes** είναι ξεχωριστά πιστοποιημένες εικόνες δίσκου APFS, των οποίων το περιεχόμενο προσαρτάται πάνω σε επιλεγμένους καταλόγους· Επομένως, οι Ταχείες αποκρίσεις ασφαλείας μπορούν να αντικαθιστούν ευαίσθητα για την ασφάλεια στοιχεία χωρίς να χρειάζεται ανακατασκευή του βασικού SSV. Κατά τη διερεύνηση μηχανισμών παραμονής ή τη σύγκριση κώδικα συστήματος, καταγράψτε τις ενεργές προσαρτήσεις και το αποθετήριο Preboot Cryptex αντί να υπολογίζετε κατακερματισμούς μόνο για το βασικό στιγμιότυπο:
 
 ```bash
 mount | grep -Ei 'cryptex|graft'
 find /System/Volumes/Preboot/Cryptexes -maxdepth 4 -type d 2>/dev/null
 ```
 
-Η αλυσίδα εκκίνησης και οι λεπτομέρειες του Rapid Security Response καλύπτονται στο [macOS Architecture — Cryptexes](../mac-os-architecture/README.md#cryptexes-and-rapid-security-responses)· αυτή η ενότητα εστιάζει στα όρια του SSV.
+Οι λεπτομέρειες της αλυσίδας εκκίνησης και των Ταχειών αποκρίσεων ασφαλείας καλύπτονται στην ενότητα [Αρχιτεκτονική macOS — Cryptexes](../mac-os-architecture/README.md#cryptexes-and-rapid-security-responses)· αυτή η ενότητα εστιάζει στα όρια του ίδιου του SSV.
 
-### Δικαιώματα SSV Writer
+### <span class="translation-source-anchor" id="ssv-writer-entitlements"></span>Δικαιώματα εγγραφής SSV
 
-Ορισμένα δυαδικά αρχεία συστήματος της Apple διαθέτουν δικαιώματα που τους επιτρέπουν να τροποποιούν ή να διαχειρίζονται τον σφραγισμένο τόμο συστήματος:
+Ορισμένα δυαδικά αρχεία συστήματος της Apple διαθέτουν δικαιώματα που τους επιτρέπουν να τροποποιούν ή να διαχειρίζονται τον τόμο σφραγισμένου συστήματος:
 
 | Δικαίωμα | Σκοπός |
 |---|---|
-| `com.apple.private.apfs.revert-to-snapshot` | Επαναφορά του τόμου συστήματος σε προηγούμενο snapshot |
-| `com.apple.private.apfs.create-sealed-snapshot` | Δημιουργία νέου σφραγισμένου snapshot μετά από ενημερώσεις συστήματος |
-| `com.apple.rootless.install.heritable` | Εγγραφή σε διαδρομές που προστατεύονται από SIP (κληρονομείται από τις θυγατρικές διεργασίες) |
-| `com.apple.rootless.install` | Εγγραφή σε διαδρομές που προστατεύονται από SIP |
+| `com.apple.private.apfs.revert-to-snapshot` | Επαναφορά του τόμου συστήματος σε προηγούμενο στιγμιότυπο |
+| `com.apple.private.apfs.create-sealed-snapshot` | Δημιουργία νέου σφραγισμένου στιγμιότυπου μετά τις ενημερώσεις συστήματος |
+| `com.apple.rootless.install.heritable` | Εγγραφή σε διαδρομές που προστατεύονται από το SIP (κληρονομείται από θυγατρικές διεργασίες) |
+| `com.apple.rootless.install` | Εγγραφή σε διαδρομές που προστατεύονται από το SIP |
 
-### Εντοπισμός SSV Writers
+### <span class="translation-source-anchor" id="finding-ssv-writers"></span>Εντοπισμός εγγραφέων SSV
 
 ```bash
 # Search for binaries with SSV-related entitlements
@@ -72,11 +72,11 @@ JOIN capabilities c ON ec.capability_id = c.id
 WHERE c.name = 'ssv_writer';"
 ```
 
-### Σενάρια Επίθεσης
+### <span class="translation-source-anchor" id="attack-scenarios"></span>Σενάρια επίθεσης
 
-#### Snapshot Rollback Attack
+#### <span class="translation-source-anchor" id="snapshot-rollback-attack"></span>Επίθεση επαναφοράς στιγμιότυπου
 
-Αν ένας attacker παραβιάσει ένα binary με το `com.apple.private.apfs.revert-to-snapshot`, μπορεί να **επαναφέρει το system volume σε κατάσταση πριν από την ενημέρωση**, επαναφέροντας γνωστά vulnerabilities:
+Αν ένας εισβολέας παραβιάσει ένα δυαδικό αρχείο με το `com.apple.private.apfs.revert-to-snapshot`, μπορεί να **επαναφέρει τον τόμο συστήματος σε κατάσταση πριν από την ενημέρωση**, αποκαθιστώντας γνωστά ευπαθή σημεία:
 
 ```bash
 # Conceptual — the snapshot revert operation would:
@@ -88,47 +88,47 @@ diskutil apfs listSnapshots disk3s1
 ```
 
 > [!WARNING]
-> Η επαναφορά snapshot ουσιαστικά **αναιρεί τις ενημερώσεις ασφαλείας**, επαναφέροντας ευπάθειες του kernel και του συστήματος που είχαν ήδη επιδιορθωθεί. Πρόκειται για μία από τις πιο επικίνδυνες ενέργειες που μπορούν να πραγματοποιηθούν σε σύγχρονο macOS.
+> Η επαναφορά στιγμιότυπου ουσιαστικά **αναιρεί τις ενημερώσεις ασφαλείας**, αποκαθιστώντας ευπάθειες του πυρήνα και του συστήματος που είχαν ήδη διορθωθεί. Πρόκειται για μία από τις πιο επικίνδυνες ενέργειες που είναι δυνατές σε σύγχρονο macOS.
 
-#### Αντικατάσταση Binary Συστήματος
+#### <span class="translation-source-anchor" id="system-binary-replacement"></span>Αντικατάσταση δυαδικών αρχείων συστήματος
 
-Με παράκαμψη του SIP + δυνατότητα εγγραφής στο SSV, ένας εισβολέας μπορεί να:
+Με παράκαμψη του SIP και δυνατότητα εγγραφής στο SSV, ένας εισβολέας μπορεί να:
 
-1. Προσαρτήσει τον τόμο συστήματος με δικαίωμα ανάγνωσης-εγγραφής
-2. Αντικαταστήσει έναν daemon του συστήματος ή μια framework library με trojaned έκδοση
-3. Επανασφραγίσει το snapshot (ή αποδεχτεί τη μη έγκυρη σφραγίδα, αν το SIP είναι ήδη υποβαθμισμένο)
-4. Το rootkit παραμένει μετά από επανεκκινήσεις και είναι αόρατο στα εργαλεία εντοπισμού του userland
+1. Προσαρτήσει τον τόμο συστήματος με δικαιώματα ανάγνωσης-εγγραφής
+2. Αντικαταστήσει έναν δαίμονα συστήματος ή μια βιβλιοθήκη πλαισίου με μια μολυσμένη έκδοση
+3. Επανασφραγίσει το στιγμιότυπο (ή να αποδεχτεί την κατεστραμμένη σφραγίδα αν το SIP έχει ήδη υποβαθμιστεί)
+4. Το rootkit παραμένει μετά από επανεκκινήσεις και δεν εντοπίζεται από εργαλεία ανίχνευσης στο επίπεδο χρήστη
 
-### CVE στον Πραγματικό Κόσμο
+### <span class="translation-source-anchor" id="real-world-cves"></span>Πραγματικά CVE
 
 | CVE | Περιγραφή |
 |---|---|
-| CVE-2021-30892 | **Shrootless** — παράκαμψη του SIP που καταχράται το entitlement `com.apple.rootless.install.heritable` του `system_installd` για την εκτέλεση αυθαίρετων post-install scripts ([Microsoft](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/))<sup>[[1]](#references)</sup> |
-| CVE-2022-22583 | Παράκαμψη του SIP: το `system_installd` αποθήκευε προσωρινά το post-install script σε φάκελο προστατευμένο από το SIP κάτω από το `/tmp`, αλλά το ίδιο το `/tmp` δεν προστατεύεται από το SIP, επομένως ο φάκελος μπορούσε να αντικατασταθεί με προσάρτηση ενός image πάνω του ([Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html))<sup>[[2]](#references)</sup> |
-| CVE-2022-46689 | **MacDirtyCow** — race condition copy-on-write στο XNU που επιτρέπει εγγραφές σε αρχεία μόνο για ανάγνωση, τα οποία ανήκουν στον root ([Worth Doing Badly](https://worthdoingbadly.com/macdirtycow/))<sup>[[3]](#references)</sup> |
+| CVE-2021-30892 | **Shrootless** — παράκαμψη SIP που εκμεταλλεύεται το δικαίωμα `system_installd` του `com.apple.rootless.install.heritable` για την εκτέλεση αυθαίρετων σεναρίων μετά την εγκατάσταση ([Microsoft](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/))<sup>[[1]](#references)</sup> |
+| CVE-2022-22583 | Παράκαμψη SIP: το `system_installd` τοποθέτησε το σενάριο μετά την εγκατάσταση σε έναν φάκελο προστατευμένο από το SIP, κάτω από το `/tmp`, αλλά το ίδιο το `/tmp` δεν προστατεύεται από το SIP, οπότε ο φάκελος μπορούσε να αντικατασταθεί με προσάρτηση ενός ειδώλου πάνω του ([Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html))<sup>[[2]](#references)</sup> |
+| CVE-2022-46689 | **MacDirtyCow** — συνθήκη ανταγωνισμού copy-on-write στο XNU που επιτρέπει εγγραφές σε αρχεία μόνο για ανάγνωση, ιδιοκτησίας root ([Worth Doing Badly](https://worthdoingbadly.com/macdirtycow/))<sup>[[3]](#references)</sup> |
 
 ---
 
 ## DataVault
 
-### Βασικές Πληροφορίες
+### <span class="translation-source-anchor" id="basic-information-1"></span>Βασικές πληροφορίες
 
-Το **DataVault** είναι προστασία συστήματος αρχείων, ελεγχόμενη από entitlement, για ευαίσθητα αρχεία και καταλόγους. Το BSD flag `UF_DATAVAULT` (`0x00000080`) επισημαίνει ένα αντικείμενο ως απαιτούν entitlement τόσο για ανάγνωση όσο και για εγγραφή· σε αντίθεση με το συνηθισμένο DAC, το να γίνει κάποιος απλώς **root** ή να αποκτήσει Full Disk Access δεν αρκεί για να ικανοποιηθεί αυτός ο έλεγχος όσο η προστασία είναι ενεργή.<sup>[[4]](#references)[[13]](#references)</sup>
+Το **DataVault** είναι ένα σύστημα προστασίας συστήματος αρχείων για ευαίσθητα αρχεία και καταλόγους, η πρόσβαση στο οποίο ελέγχεται μέσω entitlement. Η σημαία BSD `UF_DATAVAULT` (`0x00000080`) επισημαίνει ένα αντικείμενο ως τέτοιο που απαιτεί entitlement τόσο για ανάγνωση όσο και για εγγραφή· σε αντίθεση με το κανονικό DAC, το να γίνει κανείς απλώς **root** ή να αποκτήσει πλήρη πρόσβαση στον δίσκο δεν ικανοποιεί αυτόν τον έλεγχο όσο εφαρμόζεται η προστασία.<sup>[[4]](#references)[[13]](#references)</sup>
 
-Μη χρησιμοποιείτε το «DataVault» ως συνώνυμο για κάθε προστατευμένη βάση δεδομένων. Οι βάσεις δεδομένων TCC διέπονται από πολιτική ειδική για τα TCC/FDA και το SIP (βλ. [macOS TCC](macos-tcc/README.md)), ενώ η πρόσβαση σε στοιχεία keychain εξαρτάται επίσης από τα ACL του Keychain και την κρυπτογραφική προστασία (βλ. [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Πραγματικά παραδείγματα DataVault εμφανίζονται συχνά ως χώροι αποθήκευσης που ανήκουν σε υπηρεσίες, κάτω από το `/private/var/folders/.../0/`, όπως ο χώρος αποθήκευσης του Screen Time· το flag εμφανίζεται ως `datavault` στα BSD file flags, όταν είναι δυνατή η εκτέλεση stat στον γονικό κατάλογο.
+Μη χρησιμοποιείτε τον όρο «DataVault» ως συνώνυμο για κάθε προστατευμένη βάση δεδομένων. Οι βάσεις δεδομένων TCC διέπονται από πολιτικές ειδικές για το TCC/FDA και το SIP (δείτε το [macOS TCC](macos-tcc/README.md)), ενώ η πρόσβαση σε στοιχεία κλειδοθήκης εξαρτάται επίσης από τις ACL της Κλειδοθήκης και την κρυπτογραφική προστασία (δείτε το [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Συνήθη παραδείγματα πραγματικών DataVault είναι χώροι αποθήκευσης που ανήκουν σε υπηρεσίες, κάτω από το `/private/var/folders/.../0/`, όπως ο χώρος αποθήκευσης του Screen Time· η σημαία εμφανίζεται ως `datavault` στις σημαίες αρχείων BSD όταν είναι δυνατή η εκτέλεση της stat στον γονικό κατάλογο.
 
-### Entitlements Ελεγκτών DataVault
+### <span class="translation-source-anchor" id="datavault-controller-entitlements"></span>Entitlements ελεγκτών DataVault
 
-| Entitlement | Όριο |
+| Δικαίωμα πρόσβασης | Όριο |
 |---|---|
 | `com.apple.rootless.datavault.controller` | Πρόσβαση/διαχείριση αντικειμένων `UF_DATAVAULT`<sup>[[13]](#references)</sup> |
-| `com.apple.private.tcc.manager` | Διαχείριση αποφάσεων TCC· πρόκειται για σχετικό, αλλά ξεχωριστό, όριο απορρήτου |
+| `com.apple.private.tcc.manager` | Διαχείριση αποφάσεων TCC· πρόκειται για σχετικό, αλλά ξεχωριστό όριο απορρήτου |
 | `com.apple.private.tcc.allow` | Παράκαμψη επιλεγμένων υπηρεσιών TCC που αναφέρονται στην τιμή του entitlement |
 | `com.apple.rootless.storage.TCC` | Εγγραφή στον χώρο αποθήκευσης TCC που προστατεύεται από το SIP |
 
-Μια διεργασία που συνδυάζει entitlement ελεγκτή DataVault με λειτουργίες FDA, backup, indexing ή IPC είναι ιδιαίτερα ενδιαφέρουσα: αναζητήστε ένα confused-deputy primitive που αντιγράφει ένα προστατευμένο αντικείμενο σε μια συνηθισμένη διαδρομή, αντί να επιχειρεί να ανοίξει απευθείας το vault.<sup>[[14]](#references)</sup>
+Μια διεργασία που συνδυάζει entitlement ελεγκτή DataVault με λειτουργίες FDA, δημιουργίας αντιγράφων ασφαλείας, ευρετηρίασης ή IPC είναι ιδιαίτερα ενδιαφέρουσα: αναζητήστε ένα primitive σύγχυσης ρόλων που αντιγράφει ένα προστατευμένο αντικείμενο σε μια συνηθισμένη διαδρομή, αντί να προσπαθεί να ανοίξει απευθείας το vault.<sup>[[14]](#references)</sup>
 
-### Εντοπισμός Ελεγκτών DataVault
+### <span class="translation-source-anchor" id="finding-datavault-controllers"></span>Εύρεση ελεγκτών DataVault
 
 ```bash
 # BSD flags: a protected object is printed with the `datavault` keyword
@@ -150,11 +150,11 @@ JOIN capabilities c ON ec.capability_id = c.id
 WHERE c.name = 'datavault_controller';"
 ```
 
-### Σενάρια επίθεσης
+### <span class="translation-source-anchor" id="attack-scenarios-1"></span>Σενάρια επίθεσης
 
-#### Άμεση τροποποίηση της βάσης δεδομένων TCC (ξεχωριστό όριο TCC)
+#### <span class="translation-source-anchor" id="direct-tcc-database-modification-separate-tcc-boundary"></span>Άμεση τροποποίηση βάσης δεδομένων TCC (ξεχωριστό όριο TCC)
 
-Αν ένας attacker παραβιάσει μια διεργασία διαχείρισης TCC (π.χ. μέσω code injection σε μια διεργασία που διαθέτει το `com.apple.private.tcc.manager`), μπορεί να **τροποποιήσει απευθείας τη βάση δεδομένων TCC** ώστε να παραχωρήσει οποιοδήποτε δικαίωμα TCC σε οποιαδήποτε εφαρμογή:<sup>[[12]](#references)</sup>
+Αν ένας εισβολέας παραβιάσει μια διεργασία διαχείρισης TCC (π.χ. μέσω εισαγωγής κώδικα σε μια διεργασία που διαθέτει το `com.apple.private.tcc.manager`), μπορεί να **τροποποιήσει απευθείας τη βάση δεδομένων TCC** ώστε να εκχωρήσει οποιαδήποτε άδεια TCC σε οποιαδήποτε εφαρμογή:<sup>[[12]](#references)</sup>
 
 ```sql
 -- Grant Full Disk Access to a malicious binary (conceptual)
@@ -167,15 +167,15 @@ VALUES ('kTCCServiceCamera', 'com.attacker.malware', 0, 2, 4, 1);
 ```
 
 > [!CAUTION]
-> Η τροποποίηση της βάσης δεδομένων TCC είναι η **απόλυτη παράκαμψη απορρήτου** — χορηγεί οποιαδήποτε άδεια σιωπηρά, χωρίς προτροπή προς τον χρήστη ή ορατή ένδειξη. Ιστορικά, πολλές αλυσίδες κλιμάκωσης προνομίων στο macOS ολοκληρώνονταν με εγγραφή στη βάση δεδομένων TCC ως τελικό payload.
+> Η τροποποίηση της βάσης δεδομένων TCC είναι η **απόλυτη παράκαμψη απορρήτου** — εκχωρεί σιωπηρά οποιαδήποτε άδεια, χωρίς προτροπή στον χρήστη ή ορατή ένδειξη. Ιστορικά, πολλές αλυσίδες κλιμάκωσης προνομίων του macOS κατέληξαν σε εγγραφές στη βάση δεδομένων TCC ως τελικό φορτίο.
 
-#### Πρόσβαση στη βάση δεδομένων Keychain
+#### <span class="translation-source-anchor" id="keychain-database-access"></span>Πρόσβαση στη βάση δεδομένων της Κλειδοθήκης
 
-Η ακατέργαστη πρόσβαση σε μια βάση δεδομένων που υποστηρίζει ένα keychain δεν ισοδυναμεί με πρόσβαση σε μυστικά σε plaintext. Ακόμη κι αν ένα άλλο όριο προνομίων επιτρέψει σε έναν εισβολέα να αντιγράψει τη βάση δεδομένων, εξακολουθεί να πρέπει να παραβιάσει τα κλειδιά κρυπτογράφησης και τα ACL των στοιχείων· δείτε την ειδική σελίδα [macOS Keychain](../../macos-red-teaming/macos-keychain.md), αντί να θεωρήσετε ότι ένα entitlement DataVault-controller αρκεί.
+Η άμεση πρόσβαση σε μια βάση δεδομένων που χρησιμοποιείται για την αποθήκευση μιας κλειδοθήκης δεν ισοδυναμεί με πρόσβαση στα μυστικά σε μορφή απλού κειμένου. Αν ένα άλλο όριο προνομίων επιτρέψει σε έναν εισβολέα να αντιγράψει τη βάση δεδομένων, πρέπει και πάλι να επιτεθεί στα κλειδιά κρυπτογράφησης και στις ACL των στοιχείων· δείτε την ειδική σελίδα [macOS Keychain](../../macos-red-teaming/macos-keychain.md) αντί να θεωρήσετε ότι αρκεί ένα entitlement ελεγκτή DataVault.
 
-#### Όριο αντιγράφου ασφαλείας: Time Machine
+#### <span class="translation-source-anchor" id="backup-copy-boundary-time-machine"></span>Όριο αντιγράφου ασφαλείας: Time Machine
 
-Μια ανάλυση του 2026 έδειξε ένα χρήσιμο γενικό μοτίβο: το `backupd` διαθέτει τόσο το `com.apple.rootless.datavault.controller` όσο και Full Disk Access, ώστε να μπορεί να αντιγράφει προστατευμένα αποθηκευμένα δεδομένα. Στη διαμόρφωση που δοκιμάστηκε, ο φάκελος `/private/var/folders` συμπεριλαμβανόταν στο Time Machine και το προσαρτημένο αντίγραφο ασφαλείας δεν εφάρμοζε το ενεργό όριο DataVault. Ο ερευνητής το χρησιμοποίησε για να εντοπίσει το SQLite store του Screen Time και να διαβάσει το PIN περιορισμών σε plaintext, χωρίς να ανοίξει το ενεργό vault. Αντιμετωπίστε το ως **επίθεση στο όριο του αντιγράφου**: εντοπίστε deputy για backup, export, migration, indexing και diagnostics που μπορούν να υλοποιήσουν δεδομένα vault σε ασθενέστερο mount ή path.<sup>[[13]](#references)[[14]](#references)</sup>
+Μια ανάλυση του 2026 ανέδειξε ένα χρήσιμο γενικό μοτίβο: το `backupd` διαθέτει τόσο το `com.apple.rootless.datavault.controller` όσο και πλήρη πρόσβαση στον δίσκο, ώστε να μπορεί να αντιγράφει προστατευμένους χώρους αποθήκευσης. Στη διαμόρφωση που δοκιμάστηκε, το `/private/var/folders` συμπεριλαμβανόταν στο Time Machine και το προσαρτημένο αντίγραφο ασφαλείας δεν εφάρμοζε το ενεργό όριο του DataVault. Ο ερευνητής χρησιμοποίησε αυτό το στοιχείο για να εντοπίσει τη βάση δεδομένων SQLite του Χρόνου επί οθόνης και να διαβάσει το PIN περιορισμών σε απλό κείμενο, χωρίς να ανοίξει το ενεργό θησαυροφυλάκιο. Αντιμετωπίστε το ως **επίθεση μέσω ορίου αντιγράφου**: εξετάστε βοηθητικές διεργασίες δημιουργίας αντιγράφων ασφαλείας, εξαγωγής, μετεγκατάστασης, ευρετηρίασης και διαγνωστικών, οι οποίες μπορούν να δημιουργήσουν υλοποιημένα δεδομένα του θησαυροφυλακίου σε σημείο προσάρτησης ή διαδρομή με ασθενέστερη προστασία.<sup>[[13]](#references)[[14]](#references)</sup>
 
 ```bash
 # Confirm the deputy's privileges and whether the source tree is included
@@ -188,35 +188,35 @@ db="$(find "$backup/Data/private/var/folders" -path '*/com.apple.ScreenTimeAgent
 sqlite3 "$db" 'SELECT ZPASSCODE1 FROM ZCOREORGANIZATIONSETTINGS WHERE ZPASSCODE1 IS NOT NULL LIMIT 1;'
 ```
 
-Αυτή η συμπεριφορά εξαρτάται από την έκδοση και τη διάταξη των backup. Επαλήθευσέ την στο build-στόχο και έχε υπόψη ότι ένας κρυπτογραφημένος προορισμός Time Machine προστατεύει το αντίγραφο μόνο όσο είναι κλειδωμένος· μόλις προσαρτηθεί, τα στοιχεία ελέγχου πρόσβασης γίνονται μέρος της επιφάνειας επίθεσης.
+Αυτή η συμπεριφορά εξαρτάται από την έκδοση και τη διάταξη του αντιγράφου ασφαλείας. Επαληθεύστε την στην έκδοση-στόχο και έχετε υπόψη ότι ένας κρυπτογραφημένος προορισμός Time Machine προστατεύει το αντίγραφο μόνο όσο είναι κλειδωμένο· μόλις προσαρτηθεί, τα στοιχεία ελέγχου πρόσβασής του αποτελούν μέρος της επιφάνειας επίθεσης.
 
-### Πραγματικά CVE που αφορούν DataVault/TCC Bypass
+### <span class="translation-source-anchor" id="real-world-cves-involving-datavaulttcc-bypass"></span>Πραγματικές ευπάθειες CVE που αφορούν παράκαμψη του DataVault/TCC
 
 | CVE | Περιγραφή |
 |---|---|
-| CVE-2024-44131 | symlink race στο FileProvider που επιτρέπει σε έναν privileged helper να αποκτήσει πρόσβαση σε δεδομένα που προστατεύονται από το TCC ([Jamf](https://www.jamf.com/blog/tcc-bypass-steals-data-from-icloud/))<sup>[[5]](#references)</sup> |
-| CVE-2023-40424 | Ως root, **δημιουργία νέου χρήστη του οποίου το `NFSHomeDirectory` δείχνει σε ένα `TCC.db` που ελέγχεται από τον attacker**· κατά τη σύνδεση, το `tccd` το χρησιμοποιεί και εφαρμόζονται τα grants, παρέχοντας πρόσβαση στα δεδομένα άλλων χρηστών ([Kandji](https://blog.kandji.io/malware-bypass-tcc))<sup>[[6]](#references)</sup> |
-| CVE-2021-30970 | "powerdir": αλλαγή του home directory του χρήστη για την τοποθέτηση ενός `TCC.db` που ελέγχεται από τον attacker ([Microsoft](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/))<sup>[[7]](#references)</sup> |
-| CVE-2021-30713 | Αδυναμία στο συμπέρασμα του bundle που επιτρέπει σε μια εφαρμογή να **κληρονομήσει τα TCC grants ενός donor bundle** χωρίς prompt· αξιοποιήθηκε στην πράξη από το **XCSSET** για λήψη screenshot της επιφάνειας εργασίας ([Jamf](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/))<sup>[[8]](#references)</sup> |
-| CVE-2020-9934 | Το `tccd` κατασκεύαζε τη διαδρομή της DB από το `$HOME`, επομένως το `launchctl setenv HOME` την ανακατεύθυνε σε ένα `TCC.db` που ελέγχεται από τον attacker ([Matt Shockley](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8))<sup>[[9]](#references)</sup> |
-| CVE-2020-29621 | Το `coreaudiod` είχε το `com.apple.private.tcc.manager` **και** είχε απενεργοποιημένη την επικύρωση βιβλιοθηκών, επομένως ένα plug-in HAL τοποθετημένο στο `/Library/Audio/Plug-Ins/HAL` μπορούσε να εκχωρήσει αυθαίρετα δικαιώματα TCC ([Wojciech Reguła](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/))<sup>[[10]](#references)</sup> |
+| CVE-2024-44131 | Συνθήκη ανταγωνισμού symlink στο FileProvider που επιτρέπει σε προνομιούχο βοηθητικό πρόγραμμα να αποκτήσει πρόσβαση σε δεδομένα που προστατεύονται από το TCC ([Jamf](https://www.jamf.com/blog/tcc-bypass-steals-data-from-icloud/))<sup>[[5]](#references)</sup> |
+| CVE-2023-40424 | Ως root, **δημιουργήστε έναν νέο χρήστη του οποίου το `NFSHomeDirectory` δείχνει σε ένα `TCC.db` που ελέγχεται από τον εισβολέα**· κατά τη σύνδεση, το `tccd` το χρησιμοποιεί και οι εκχωρήσεις δικαιωμάτων τίθενται σε ισχύ, επιτρέποντας πρόσβαση στα δεδομένα άλλων χρηστών ([Kandji](https://blog.kandji.io/malware-bypass-tcc))<sup>[[6]](#references)</sup> |
+| CVE-2021-30970 | «powerdir»: αλλαγή του αρχικού καταλόγου του χρήστη για την τοποθέτηση ενός TCC.db που ελέγχεται από τον εισβολέα ([Microsoft](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/))<sup>[[7]](#references)</sup> |
+| CVE-2021-30713 | Ελάττωμα στη σύγκριση πακέτων που επιτρέπει σε μια εφαρμογή να **κληρονομήσει τις εκχωρήσεις δικαιωμάτων TCC ενός πακέτου-δότη** χωρίς προτροπή· το **XCSSET** το εκμεταλλεύτηκε ευρέως για τη λήψη στιγμιότυπων οθόνης της επιφάνειας εργασίας ([Jamf](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/))<sup>[[8]](#references)</sup> |
+| CVE-2020-9934 | Το `tccd` κατασκεύαζε τη διαδρομή της βάσης δεδομένων από το `$HOME`, οπότε η εντολή `launchctl setenv HOME` την ανακατεύθυνε σε ένα `TCC.db` που ελεγχόταν από τον εισβολέα ([Matt Shockley](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8))<sup>[[9]](#references)</sup> |
+| CVE-2020-29621 | Το `coreaudiod` διέθετε το `com.apple.private.tcc.manager` **και** είχε απενεργοποιημένη την επικύρωση βιβλιοθηκών, οπότε μια πρόσθετη μονάδα HAL που τοποθετούνταν στο `/Library/Audio/Plug-Ins/HAL` μπορούσε να εκχωρήσει αυθαίρετα δικαιώματα TCC ([Wojciech Reguła](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/))<sup>[[10]](#references)</sup> |
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [Η Microsoft εντοπίζει νέα ευπάθεια στο macOS, το Shrootless, που θα μπορούσε να παρακάμψει το System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
+- [1] [Η Microsoft εντοπίζει νέα ευπάθεια στο macOS, το Shrootless, που θα μπορούσε να παρακάμψει την Προστασία ακεραιότητας συστήματος](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 - [2] [Τεχνική ανάλυση: CVE-2022-22583 - Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html)
-- [3] [MacDirtyCow - Αξίζει να το κάνεις άσχημα](https://worthdoingbadly.com/macdirtycow/)
+- [3] [MacDirtyCow - Αξίζει να το κάνεις με κακό τρόπο](https://worthdoingbadly.com/macdirtycow/)
 - [4] [Ασφάλεια πλατφορμών Apple — Προστασία δεδομένων](https://support.apple.com/guide/security/data-protection-overview-sece3bee0835/web)
-- [5] [Jamf Threat Labs - CVE-2024-44131: Το TCC bypass κλέβει δεδομένα από το iCloud](https://www.jamf.com/blog/tcc-bypass-steals-data-from-icloud/)
-- [6] [Kandji - Αποκάλυψη κακόβουλου λογισμικού macOS: Παράκαμψη του TCC](https://blog.kandji.io/malware-bypass-tcc)
-- [7] [Νέα ευπάθεια στο macOS, το "powerdir", θα μπορούσε να οδηγήσει σε μη εξουσιοδοτημένη πρόσβαση σε δεδομένα χρηστών](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/)
-- [8] [Εντοπίστηκε zero-day TCC bypass στο κακόβουλο λογισμικό XCSSET](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/)
+- [5] [Jamf Threat Labs - CVE-2024-44131: Παράκαμψη του TCC υποκλέπτει δεδομένα από το iCloud](https://www.jamf.com/blog/tcc-bypass-steals-data-from-icloud/)
+- [6] [Kandji - Αποκάλυψη κακόβουλου λογισμικού στο macOS: Παράκαμψη του TCC](https://blog.kandji.io/malware-bypass-tcc)
+- [7] [Νέα ευπάθεια στο macOS, το «powerdir», θα μπορούσε να επιτρέψει μη εξουσιοδοτημένη πρόσβαση σε δεδομένα χρηστών](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/)
+- [8] [Εντοπίστηκε παράκαμψη TCC zero-day στο κακόβουλο λογισμικό XCSSET](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/)
 - [9] [CVE-2020–9934: Παράκαμψη του πλαισίου Transparency, Consent, and Control (TCC) του macOS](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8)
-- [10] [Παίξτε μουσική και παρακάμψτε το TCC, γνωστό και ως CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
-- [11] [Ο εφιάλτης των OTA ενημερώσεων της Apple (στιγμιότυπα APFS)](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
+- [10] [Αναπαραγωγή μουσικής και παράκαμψη του TCC, γνωστό και ως CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
+- [11] [Ο εφιάλτης των ενημερώσεων OTA της Apple (στιγμιότυπα APFS)](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
 - [12] [Objective-See — Εκμετάλλευση του TCC](https://objective-see.org/blog/blog_0x4C.html)
 - [13] [XNU `stat.h` — `UF_DATAVAULT`](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/stat.h)
-- [14] [Πώς να παρακάμψετε τον δικό σας κωδικό Screen Time — ανάλυση πηγαίου κώδικα και Time Machine/DataVault](https://tangled.org/dunkirk.sh/zera/commit/e6b6236c395e5c9ec1a27ad2a76217d8cc2b4312)
+- [14] [Πώς να παρακάμψετε τον δικό σας κωδικό Χρόνου επί οθόνης — ανάλυση πηγαίου κώδικα και Time Machine/DataVault](https://tangled.org/dunkirk.sh/zera/commit/e6b6236c395e5c9ec1a27ad2a76217d8cc2b4312)
 {{#include ../../../banners/hacktricks-training.md}}
