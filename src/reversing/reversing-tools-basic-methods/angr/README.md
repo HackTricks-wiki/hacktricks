@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-本速查表的部分内容基于 [angr 文档](https://docs.angr.io/_/downloads/en/stable/pdf/)。<sup>[[1]](#references)</sup>
+本速查表部分内容基于 [angr 文档](https://docs.angr.io/_/downloads/en/stable/pdf/)。<sup>[[1]](#references)</sup>
 
-## 安装
+## <span class="translation-source-anchor" id="installation"></span>安装
 
 ```bash
 sudo apt-get install python3-dev libffi-dev build-essential
@@ -14,7 +14,7 @@ source ang/bin/activate
 pip install angr
 ```
 
-## 基本操作
+## <span class="translation-source-anchor" id="basic-actions"></span>基本操作
 
 ```python
 import angr
@@ -34,9 +34,9 @@ proj.filename #Get filename "/bin/true"
 angr.Project('examples/fauxware/fauxware', main_opts={'backend': 'blob', 'arch': 'i386'}, lib_opts={'libc.so.6': {'backend': 'elf'}})
 ```
 
-## 已加载对象和主对象信息
+## <span class="translation-source-anchor" id="loaded-and-main-object-information"></span>已加载对象和主对象信息
 
-### 已加载的数据
+### <span class="translation-source-anchor" id="loaded-data"></span>已加载数据
 
 ```python
 #LOADED DATA
@@ -61,7 +61,7 @@ proj.loader.all_pe_objects #Get all binaries loaded (Windows)
 proj.loader.find_object_containing(0x400000)#Get object loaded in an address "<ELF Object fauxware, maps [0x400000:0x60105f]>"
 ```
 
-### 主要对象
+### <span class="translation-source-anchor" id="main-object"></span>主对象
 
 ```python
 #Main Object (main binary loaded)
@@ -77,7 +77,7 @@ obj.plt['strcmp'] #Get plt address of a funcion (0x400550)
 obj.reverse_plt[0x400550] #Get function from plt address ('strcmp')
 ```
 
-### 符号与重定位
+### <span class="translation-source-anchor" id="symbols-and-relocations"></span>符号和重定位
 
 ```python
 strcmp = proj.loader.find_symbol('strcmp') #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
@@ -96,7 +96,7 @@ main_strcmp.is_import #True
 main_strcmp.resolvedby #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
 ```
 
-### 基本块
+### <span class="translation-source-anchor" id="blocks"></span>代码块
 
 ```python
 #Blocks
@@ -106,9 +106,9 @@ block.instructions #"0xb" Get number of instructions
 block.instruction_addrs #Get instructions addresses "[0x401670, 0x401672, 0x401675, 0x401676, 0x401679, 0x40167d, 0x40167e, 0x40167f, 0x401686, 0x40168d, 0x401694]"
 ```
 
-## 动态分析
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>动态分析
 
-### Simulation Manager、States
+### <span class="translation-source-anchor" id="simulation-manager-states"></span>模拟管理器与状态
 
 ```python
 #Live States
@@ -133,13 +133,13 @@ simgr.step() #Execute one step
 simgr.active[0].regs.rip #Get RIP from the last state
 ```
 
-### 调用函数
+### <span class="translation-source-anchor" id="calling-functions"></span>调用函数
 
-- 你可以通过 `args` 传入参数列表，并通过 `env` 将环境变量字典传入 `entry_state` 和 `full_init_state`。这些结构中的值可以是字符串或位向量，并会被序列化到状态中，作为模拟执行的参数和环境变量。默认的 `args` 是空列表，因此，如果你分析的程序至少需要一个 `argv[0]`，务必提供它！
-- 如果你希望 `argc` 是符号值，可以在 `entry_state` 和 `full_init_state` 构造函数中，将一个符号位向量作为 `argc` 传入。不过要注意，这样做时，你还应向生成的状态添加约束，确保 `argc` 的值不会大于传入 `args` 的参数数量。
-- 要使用调用状态，应使用 `.call_state(addr, arg1, arg2, ...)` 调用它，其中 `addr` 是你要调用的函数地址，`argN` 是该函数的第 N 个参数，可以是 Python 整数、字符串、数组或位向量。如果你想分配内存并实际传入对象指针，应将对象包装在 PointerWrapper 中，例如 `angr.PointerWrapper("point to me!")`。这个 API 的结果有时会有些难以预测，不过我们正在改进。
+- 你可以通过 `args` 传入参数列表，并通过 `env` 传入环境变量字典，将它们传给 `entry_state` 和 `full_init_state`。这些结构中的值可以是字符串或位向量，并会被序列化到状态中，作为模拟执行的参数和环境。默认情况下，`args` 是一个空列表，因此，如果你分析的程序期望至少能找到一个 `argv[0]`，就应该始终提供它!
+- 如果你想让 `argc` 为符号值，可以将一个符号位向量作为 `argc` 传入 `entry_state` 和 `full_init_state` 构造函数。不过请注意：如果这样做，你还应向生成的状态添加一个约束，确保 argc 的值不会大于你通过 `args` 传入的参数数量。
+- 要使用调用状态，你应使用 `.call_state(addr, arg1, arg2, ...)` 调用它，其中 `addr` 是你想调用的函数地址，`argN` 是该函数的第 N 个参数，可以是 Python 整数、字符串、数组或位向量。如果你想分配内存并实际传入一个指向对象的指针，应将其包装在一个 PointerWrapper 中，例如 `angr.PointerWrapper("point to me!")`。这个 API 的结果有时不太可预测，不过我们正在改进。
 
-### 位向量
+### <span class="translation-source-anchor" id="bitvectors"></span>位向量
 
 ```python
 #BitVectors
@@ -150,7 +150,7 @@ bv.zero_extend(30) #Will add 30 zeros on the left of the bitvector
 bv.sign_extend(30) #Will add 30 zeros or ones on the left of the BV extending the sign
 ```
 
-### 符号位向量与约束
+### <span class="translation-source-anchor" id="symbolic-bitvectors--constraints"></span>符号位向量与约束
 
 ```python
 x = state.solver.BVS("x", 64) #Symbolic variable BV of length 64
@@ -186,7 +186,7 @@ solver.min(expression) #minimum possible solution to the given expression.
 solver.max(expression) #maximum possible solution to the given expression.
 ```
 
-### Hooking
+### <span class="translation-source-anchor" id="hooking"></span>钩子
 
 ```python
 >>> stub_func = angr.SIM_PROCEDURES['stubs']['ReturnUnconstrained'] # this is a CLASS
@@ -206,11 +206,11 @@ True
 True
 ```
 
-此外，你可以使用 `proj.hook_symbol(name, hook)`，将符号名称作为第一个参数，以 hook 符号所在的地址<sup>[[1]](#references)</sup>
+此外，你可以使用 `proj.hook_symbol(name, hook)`，将符号名称作为第一个参数传入，从而挂钩该符号所在的地址<sup>[[1]](#references)</sup>
 
-## 示例
+## <span class="translation-source-anchor" id="examples"></span>示例
 
-有关实际路径查找、输入建模、函数 hook，以及检查由输入控制的指令指针，请参阅 [angr 示例](angr-examples.md)。
+有关实用的路径查找、输入建模、函数钩子以及检查由输入控制的指令指针，请参阅 [angr 示例](angr-examples.md)。
 
 
 

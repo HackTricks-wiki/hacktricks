@@ -1,10 +1,10 @@
-# 简单来说，这个工具可以帮助我们找到满足某些条件的变量值，而手动计算这些值会非常麻烦。因此，你可以告诉 Z3 变量需要满足哪些条件，它就会找出一些值（如果存在的话）。
+# <span class="translation-source-anchor" id="very-basically-this-tool-will-help-us-to-find-values-for-variables-that-need-to-satisfy-some-conditions-and-calculating-them-by-hand-will-be-so-annoying-therefore-you-can-indicate-to-z3-the-conditions-the-variables-need-to-satisfy-and-it-will-find-some-values-if-possible"></span>简单来说，这个工具可以帮我们找到满足特定条件的变量值，而手动计算这些值会非常麻烦。因此，你可以告诉 Z3 这些变量需要满足哪些条件，它就会尽可能找到一些值。
 
 {{#include ../../banners/hacktricks-training.md}}
 
-# 基本操作
+# <span class="translation-source-anchor" id="basic-operations"></span>基本操作
 
-## 布尔值/与/或/非
+## Booleans/And/Or/Not
 
 ```python
 # pip3 install z3-solver
@@ -48,7 +48,7 @@ set_option(precision=30)
 print(solve(r1**2 + r2**2 == 3, r1**3 == 2))
 ```
 
-## 打印模型
+## <span class="translation-source-anchor" id="printing-model"></span>打印模型
 
 ```python
 from z3 import *
@@ -64,9 +64,9 @@ for d in m.decls():
     print("%s = %s" % (d.name(), m[d]))
 ```
 
-# 机器算术
+# <span class="translation-source-anchor" id="machine-arithmetic"></span>机器运算
 
-现代 CPU 和主流编程语言使用定长位向量进行算术运算。Z3Py 通过 Bit-Vectors 提供机器算术。
+现代 CPU 和主流编程语言使用定长位向量进行运算。Z3Py 通过位向量支持机器运算。
 
 ```python
 from z3 import *
@@ -83,9 +83,9 @@ b = BitVecVal(65535, 32)
 print(simplify(a == b)) # This is False
 ```
 
-## 有符号/无符号数
+## <span class="translation-source-anchor" id="signedunsigned-numbers"></span>有符号数/无符号数
 
-Z3 提供了专门的有符号算术运算；对于这些运算，将位向量视为有符号还是无符号会产生区别。在 Z3Py 中，运算符 `<`、`<=`、`>`、`>=`、`/`、`%` 和 `>>` 对应有符号版本。对应的无符号运算符是 `ULT`、`ULE`、`UGT`、`UGE`、`UDiv`、`URem` 和 `LShR`。<sup>[[1]](#references)</sup>
+对于有符号和无符号位向量运算结果不同的情况，Z3 提供了相应的特殊有符号运算版本。在 Z3Py 中，运算符 `<`、`<=`、`>`、`>=`、`/`、`%` 和 `>>` 对应有符号版本。相应的无符号运算符有 `ULT`、`ULE`、`UGT`、`UGE`、`UDiv`、`URem` 和 `LShR`。<sup>[[1]](#references)</sup>
 
 ```python
 from z3 import *
@@ -105,11 +105,11 @@ solve(x < 0)
 solve(ULT(x, 0))
 ```
 
-## 函数
+## <span class="translation-source-anchor" id="functions"></span>函数
 
-算术等解释函数具有固定的标准解释。未解释函数和常量则具有最大程度的灵活性；它们可以采用任何符合函数或常量相关约束的解释。<sup>[[1]](#references)</sup>
+算术等解释函数具有固定的标准解释。未解释函数和常量则具有最大的灵活性：它们可以采用任何与函数或常量约束一致的解释。<sup>[[1]](#references)</sup>
 
-示例：`f` 对 `x` 应用两次后得到 `x`，但对 `x` 应用一次后得到的结果不同于 `x`。
+示例：`f` 对 `x` 连续应用两次后，结果又是 `x`；但 `f` 对 `x` 只应用一次时，结果与 `x` 不同。
 
 ```python
 from z3 import *
@@ -130,13 +130,13 @@ s.check()
 print(s.model())
 ```
 
-# 面向逆向分析的模式
+# <span class="translation-source-anchor" id="reversing-oriented-patterns"></span>逆向分析中的模式
 
-如果你需要对二进制文件进行完整的符号执行，而不是手动提升少数几个检查，请查看 [Angr - Examples](angr/angr-examples.md)。实际上，常见的工作流程是从反编译器输出或汇编中提取相关谓词，然后只在 Z3 中重建有趣的算术或内存约束。
+如果你需要对二进制文件进行完整的符号执行，而不是手动提升少数几个检查条件，可以查看 [Angr - 示例](angr/angr-examples.md)。在实践中，一种非常常见的工作流程是从反编译器输出或汇编代码中还原相关谓词，然后只在 Z3 中重建值得关注的算术或内存约束。
 
-## 首先将用户可控数据建模为字节
+## <span class="translation-source-anchor" id="model-user-controlled-data-as-bytes-first"></span>首先将用户可控数据建模为字节
 
-进行逆向分析时，通常最好先为每个输入字节使用 `BitVec(..., 8)`，然后按照目标程序的实际方式重建字。这样可以保留回绕行为、符号位问题、移位、循环移位和字节序问题。<sup>[[2]](#references)</sup>
+进行逆向分析时，通常最好先将每个输入字节表示为 `BitVec(..., 8)`，然后按照目标程序的实际方式重建字。这样可以保留回绕、有符号性错误、移位、循环移位和字节序问题。<sup>[[2]](#references)</sup>
 
 ```python
 from z3 import *
@@ -153,16 +153,16 @@ print(s.check())
 print(hex(s.model().eval(dword).as_long()))
 ```
 
-翻译汇编或反编译代码时常用的辅助函数：
+将汇编代码或反编译代码转换为模型时，有用的辅助函数：
 
 - `Concat`：从字节重建 16/32/64 位值
-- `Extract`：比较高位/低位字，或模拟掩码/移位
-- `ZeroExt` / `SignExt`：正确模拟零扩展/符号扩展错误
-- `LShR` / `RotateLeft` / `RotateRight`：常见于 crackmes、哈希和混淆器
+- `Extract`：比较高位/低位字，或模拟掩码/移位操作
+- `ZeroExt` / `SignExt`：正确建模零扩展/符号扩展错误
+- `LShR` / `RotateLeft` / `RotateRight`：常见于 crackme、哈希和混淆器
 
-## 使用数组模拟内存/寄存器表
+## <span class="translation-source-anchor" id="model-memoryregister-tables-with-arrays"></span>使用数组对内存/寄存器表建模
 
-如果检查依赖于 `buf[i]`、查找表或模拟内存，使用 `Array` 会比创建数十个独立变量更简洁。<sup>[[3]](#references)</sup>
+如果某项检查依赖于 `buf[i]`、查找表或模拟内存，使用 `Array` 通常比创建几十个独立变量更简洁。<sup>[[3]](#references)</sup>
 
 ```python
 from z3 import *
@@ -181,11 +181,11 @@ s.add(word == 0x4241)
 print(s.check())
 ```
 
-当二进制文件在验证值之前，先将它们复制到内存中的其他位置时，这尤其有用；如果你想在不运行整个程序的情况下，模拟几条 `mov`/`xor`/`add` 操作的效果，也同样适用。
+当二进制程序在验证之前会先在内存中复制值，或者你想在不运行整个程序的情况下模拟几条 `mov`/`xor`/`add` 指令的效果时，这尤其方便。
 
-## 增量求解非常适合分支筛选
+## <span class="translation-source-anchor" id="incremental-solving-is-great-for-branch-triage"></span>增量求解非常适合排查分支
 
-提取出基本约束后，可以使用 `push()` / `pop()`（或 assumptions）来测试不同分支，而不必每次都重新构建 solver：<sup>[[3]](#references)</sup>
+提取出基础约束后，可以使用 `push()` / `pop()`（或假设）测试其他分支，而不必每次都重新构建求解器：<sup>[[3]](#references)</sup>
 
 ```python
 from z3 import *
@@ -205,11 +205,11 @@ print("branch 2:", s.check())
 s.pop()
 ```
 
-当重放从反编译器中恢复的路径条件时，或想快速找出哪个比较导致模型变成 `unsat` 时，这很有用。
+这在重放从反编译器恢复的路径条件时很有用；如果你想快速确定是哪项比较导致模型变为 `unsat`，也同样适用。
 
-## 优化以获得更易用的 payload
+## <span class="translation-source-anchor" id="optimize-for-nicer-payloads"></span>优化以获得更实用的载荷
 
-模型可满足后，`Optimize()` 可以帮你得到更实用的解：例如，优先选择可打印字节、最小化校验和的某个组成部分，或最大化某种结构，让恢复出的密码更容易输入或复制。<sup>[[3]](#references)</sup>
+模型可满足后，`Optimize()` 可以帮你得到更实用的解：例如，优先选择可打印字节、最小化校验和的一部分，或最大化某种结构，让恢复出的密码更容易输入或复制。<sup>[[3]](#references)</sup>
 
 ```python
 from z3 import *
@@ -224,9 +224,9 @@ print(o.check())
 print(bytes(o.model()[c].as_long() for c in key))
 ```
 
-## 格式繁杂的序列中的字符串/序列
+## <span class="translation-source-anchor" id="stringssequences-for-format-heavy-serials"></span>适用于格式要求较多的序列的字符串/序列
 
-如果目标主要检查前缀、后缀、子字符串或类似正则表达式的结构，那么使用 `String`/`Seq` 约束可能比逐字节使用位向量更简单：<sup>[[3]](#references)</sup>
+如果目标主要检查前缀、后缀、子串或类似正则表达式的结构，那么使用 `String`/`Seq` 约束可能比逐字节使用位向量更简单：<sup>[[3]](#references)</sup>
 
 ```python
 from z3 import *
@@ -239,11 +239,11 @@ s.add(SuffixOf(StringVal("}"), serial))
 s.add(Contains(serial, StringVal("_")))
 ```
 
-然而，一旦二进制程序开始对字符进行算术运算、旋转、校验和计算或类型转换，通常最好切换回 8-bit bit-vectors。
+不过，一旦二进制程序开始对字符执行算术运算、循环移位、校验和计算或类型转换，通常最好改用 8 位位向量。
 
-# 示例
+# <span class="translation-source-anchor" id="examples"></span>示例
 
-## 数独求解器
+## <span class="translation-source-anchor" id="sudoku-solver"></span>数独求解器
 
 ```python
 # 9x9 matrix of integer variables
@@ -295,8 +295,8 @@ else:
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [Z3Py 示例指南 (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
-- [2] [Z3 指南 - 位向量理论 (Microsoft z3guide)](https://microsoft.github.io/z3guide/)
-- [3] [Z3 编程 (Nikolaj Bjørner, Leonardo de Moura, Lev Nachmanson, Christoph Wintersteiger)](https://theory.stanford.edu/~nikolaj/programmingz3.html)
+- [1] [Z3Py 示例指南（ericpony z3py-tutorial）](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
+- [2] [Z3 指南——位向量理论（Microsoft z3guide）](https://microsoft.github.io/z3guide/)
+- [3] [Z3 编程（Nikolaj Bjørner、Leonardo de Moura、Lev Nachmanson、Christoph Wintersteiger）](https://theory.stanford.edu/~nikolaj/programmingz3.html)
 
 {{#include ../../banners/hacktricks-training.md}}

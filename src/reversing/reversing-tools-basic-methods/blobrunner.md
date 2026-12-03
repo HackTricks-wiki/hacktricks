@@ -2,20 +2,23 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-[**BlobRunner**](https://github.com/OALabs/BlobRunner) 是一个小型 Windows **用于调试的 shellcode loader**：它会分配 RWX 内存、复制 blob、打印基地址 / 入口点，然后将执行流转移到该地址。当样本是 **raw shellcode**、从 malware 中提取的**已解密 stage**，或不包含 PE header 的**位置无关 blob** 时，这非常实用。
+[**BlobRunner**](https://github.com/OALabs/BlobRunner) 是一个用于调试的轻量级 Windows **Shellcode 加载器**：它会分配 RWX 内存、复制 blob、打印基址 / 入口点，然后跳转到该地址执行。当样本是**原始 Shellcode**、**从恶意软件中提取的已解密阶段**，或是没有 PE 头的**位置无关 blob**时，这种方式就很实用。
 
-下面的代码片段保留了原始思路，但使用 **`%p` 打印指针**，这样在尝试附加 debugger 或在 RE tool 中对 blob 进行 rebase 时，x64 构建不会截断地址。
+下面的代码保留了原本的思路，但使用 **`%p` 打印指针**，这样在 x64 构建中，地址不会被截断，方便你附加调试器或在逆向工程工具中重新定位 blob。
 
-## 构建
+## <span class="translation-source-anchor" id="build"></span>构建
 
-构建原始项目最简单的方法是使用 **Visual Studio Developer Command Prompt**：
+构建原始项目最简单的方式，是使用 **Visual Studio 开发人员命令提示符**：
+
 ```bash
 cl blobrunner.c
 cl /Feblobrunner64.exe /Foblobrunner64.out blobrunner.c
 ```
-你也可以将代码粘贴到一个小型 Visual Studio / VS Code C 项目中，并在那里进行编译。
 
-## 常用使用模式
+你也可以将代码粘贴到一个小型 Visual Studio / VS Code C 项目中，并在那里编译。
+
+## <span class="translation-source-anchor" id="useful-usage-patterns"></span>实用用法
+
 ```bash
 # Execute from the beginning of the blob
 BlobRunner.exe shellcode.bin
@@ -29,58 +32,66 @@ BlobRunner.exe shellcode.bin --nopause
 # Force an access violation and let the configured JIT debugger catch it
 BlobRunner.exe shellcode.bin --jit
 ```
-- 在 **x86** 中，BlobRunner 会暂停，然后直接跳转到 blob entry point。
-- 在 **x64** 中，它会创建一个 **suspended thread**，因此你可以在恢复执行前，针对 thread start address 设置断点。
-- 当转储的 blob 以 **decoder / unpacking stub** 开头，且你已经知道真实 entry point 时，`--offset` 尤其有用。
 
-## 实用说明
+- 在 **x86** 中，BlobRunner 会暂停，然后直接跳转到 blob 的入口点。
+- 在 **x64** 中，它会创建一个**挂起状态的线程**，这样你就可以在继续执行前，于线程起始地址处设置断点。
+- 当转储的 blob 以**解码器 / 解包存根**开头，并且你已知真正的入口点时，`--offset` 特别有用。
 
-### 修复 x64 labs 中打印的地址
+## <span class="translation-source-anchor" id="practical-notes"></span>实用注意事项
 
-旧版 BlobRunner 代码会通过 `(int)(size_t)lpvBase` 和 `%08x` / `%016x` 等 cast 打印地址。在 64-bit workflows 中，这可能截断指针的高半部分，从而使 rebasing / breakpoint placement 变得麻烦。下面的代码片段已经通过直接打印 **`%p`** 值修复了这一问题。
+### <span class="translation-source-anchor" id="fix-the-printed-addresses-in-x64-labs"></span>修正 x64 实验中的打印地址
 
-### `--jit` 适用于 first-instruction breakpoints
+旧版 BlobRunner 代码会通过 `(int)(size_t)lpvBase` 之类的强制类型转换，以及 `%08x` / `%016x` 来打印地址。在 64 位工作流中，这可能会截断指针的高位，导致重新定位 / 设置断点变得麻烦。下面的代码片段已经修正了这个问题：直接打印 **`%p`** 值。
 
-`--jit` 会移除 shellcode 第一个字节的 execute 权限，并让 Windows 在 blob 开始执行时触发 **access violation**。当你希望配置的 **JIT debugger**（例如 x64dbg）捕获第一次执行尝试，而不是手动争取 attach 时机，这非常有用。debugger 断下后，恢复 execute 权限并继续执行。
+### <span class="translation-source-anchor" id="--jit-is-useful-for-first-instruction-breakpoints"></span>`--jit` 适用于在第一条指令处设置断点
 
-一个实用的 **x64dbg** 流程是：
+`--jit` 会移除 Shellcode 第一个字节的执行权限，并让 Windows 在 blob 开始执行时引发**访问冲突**。当你希望由**已配置的 JIT 调试器**（例如 x64dbg）捕获首次执行尝试，而不是手动争分夺秒地附加调试器时，这就很有用。调试器中断后，恢复执行权限并继续。
+
+一种实用的 **x64dbg** 操作流程是：
+
 ```text
 setjit
 setjitauto on
 BlobRunner.exe shellcode.bin --jit
 setpagerights <region>, ExecuteReadWrite
 ```
-前两个命令会将 x64dbg 注册为 JIT debugger，而 `setpagerights` 会在 debugger 捕获 access violation 后，恢复 BlobRunner 输出的内存区域的 execute 权限。
 
-### 对 shellcode 执行 time-travel，而不是实时单步执行
+前两条命令会将 x64dbg 注册为 JIT 调试器；在调试器捕获访问冲突后，`setpagerights` 会恢复 BlobRunner 打印出的内存区域的执行权限。
 
-一种非常实用的新近 workflow，是在 **TTD** 下记录 BlobRunner，然后在 **Binary Ninja** / **WinDbg** 中检查 trace。当 blob 会自行解密、动态解析 APIs，或执行多个短暂阶段时，这种方法非常有效。自 **Binary Ninja 4.1** 起，TTD 支持已不再只是 beta quality：它可以驱动 reverse-debugging，并直接从 Binary Ninja 简化 WinDbg / TTD workflow。<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="time-travel-the-shellcode-instead-of-single-stepping-it-live"></span>通过时间旅行回溯 Shellcode，而不是实时单步执行
+
+近期一种非常实用的工作流，是在 **TTD** 下录制 BlobRunner，然后在 **Binary Ninja** / **WinDbg** 中检查轨迹。当 blob 会自行解密、动态解析 API，或包含多个生命周期很短的阶段时，这种方式非常有用。自 **Binary Ninja 4.1** 起，TTD 支持已不再只是测试版水平：它可以驱动反向调试，并可直接通过 Binary Ninja 简化 WinDbg / TTD 工作流。<sup>[[1]](#references)</sup>
+
 ```bash
 TTD.exe .\blobrunner.exe .\shellcode.bin
 ```
-重要的是要**记录 BlobRunner 打印的已分配基址**，然后在重放 trace 之前，将 shellcode 视图 **rebase** 到该地址。另外请注意，Microsoft 将 TTD recording 记录为 **invasive**：请从**提升权限的**命令提示符运行，预期会出现明显的 slowdown，并将 recording 窗口保持较短，以避免生成 massive trace files。<sup>[[1]](#references)</sup>
 
-### 如果 blob 需要 companion data，请改用 PE wrapper
+重要的是要**记下 BlobRunner 打印的已分配基址**，然后在重放跟踪之前，将 shellcode 视图**重定位**到该地址。另请注意，Microsoft 将 TTD 录制描述为**侵入性操作**：请在**提升权限**的命令提示符中运行，预期会出现明显变慢，并缩短录制时间，以避免生成巨大的跟踪文件。<sup>[[1]](#references)</sup>
 
-某些 shellcode 需要内存中存在**第二个 blob**、**mapped file** 或其他**结构化内容**。BlobRunner 刻意保持 minimal，因此在这些情况下，使用类似 **SCLauncher** 的 runner 可能更加方便，因为它可以：<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="if-the-blob-needs-companion-data-use-a-pe-wrapper-instead"></span>如果 blob 需要配套数据，请改用 PE 封装器
 
-- 在 execution 前暂停，
-- 插入 `INT3` breakpoint，
+某些 shellcode 需要内存中存在**第二个 blob**、**映射文件**或其他**结构化内容**。BlobRunner 刻意保持精简，因此在这些情况下，使用**SCLauncher**之类的运行器会更方便，因为它可以：<sup>[[2]](#references)</sup>
+
+- 在执行前暂停，
+- 插入 `INT3` 断点，
 - 将**额外内容**加载到内存中，
-- 对额外内容进行 memory-map，或
-- 将 shellcode 包装进临时 **PE**，以便在偏好使用普通 executable 的 tools 中进行更轻松的分析。
+- 对这些额外内容进行内存映射，或
+- 将 shellcode 封装在临时的**PE**中，以便在偏好常规可执行文件的工具中进行分析。
 
-示例：
+Example:
+
 ```bash
 SCLauncher.exe -f=shellcode.bin -pause -d=config.bin -mm
 SCLauncher.exe -f=shellcode.bin -pe -64 -ep=0x120
 ```
-对于 **jmp2it**、**Cutter** emulation 或基于 **scdbg** 的 shellcode tracing 等辅助工作流，请查看 [parent shellcode reversing page](README.md)。
 
-## 源代码
+有关 **jmp2it**、**Cutter** 仿真或基于 **scdbg** 的 shellcode 跟踪等互补工作流，请查看[shellcode 逆向分析主页面](README.md)。
 
-与 [original code](https://github.com/OALabs/BlobRunner) 相比，唯一修改的代码行是用于避免 x64 地址截断的 pointer-printing 行。
-要进行编译，只需在 Visual Studio Code 中**创建一个 C/C++ project，复制并粘贴代码，然后构建即可**。
+## <span class="translation-source-anchor" id="source-code"></span>源代码
+
+与[原始代码](https://github.com/OALabs/BlobRunner)相比，唯一修改的是用于打印指针的几行代码，以避免 x64 地址被截断。  
+要进行编译，只需**在 Visual Studio Code 中创建一个 C/C++ 项目，复制并粘贴代码，然后构建项目**。
+
 ```c
 #include <stdio.h>
 #include <windows.h>
@@ -107,186 +118,189 @@ const char* _banner = " __________.__        ___.  __________\n"
 
 
 void banner() {
-system("cls");
-printf(_banner, _version);
-return;
+	system("cls");
+	printf(_banner, _version);
+	return;
 }
 
 LPVOID process_file(char* inputfile_name, bool jit, int offset, bool debug) {
-LPVOID lpvBase;
-FILE* file;
-unsigned long fileLen;
-char* buffer;
-DWORD dummy;
+	LPVOID lpvBase;
+	FILE* file;
+	unsigned long fileLen;
+	char* buffer;
+	DWORD dummy;
 
-file = fopen(inputfile_name, "rb");
+	file = fopen(inputfile_name, "rb");
 
-if (!file) {
-printf(" [!] Error: Unable to open %s\n", inputfile_name);
+	if (!file) {
+		printf(" [!] Error: Unable to open %s\n", inputfile_name);
 
-return (LPVOID)NULL;
-}
+		return (LPVOID)NULL;
+	}
 
-printf(" [*] Reading file...\n");
-fseek(file, 0, SEEK_END);
-fileLen = ftell(file); //Get Length
+	printf(" [*] Reading file...\n");
+	fseek(file, 0, SEEK_END);
+	fileLen = ftell(file); //Get Length
 
-printf(" [*] File Size: 0x%04x\n", fileLen);
-fseek(file, 0, SEEK_SET); //Reset
+	printf(" [*] File Size: 0x%04x\n", fileLen);
+	fseek(file, 0, SEEK_SET); //Reset
 
-fileLen += 1;
+	fileLen += 1;
 
-buffer = (char*)malloc(fileLen); //Create Buffer
-fread(buffer, fileLen, 1, file);
-fclose(file);
+	buffer = (char*)malloc(fileLen); //Create Buffer
+	fread(buffer, fileLen, 1, file);
+	fclose(file);
 
-printf(" [*] Allocating Memory...");
+	printf(" [*] Allocating Memory...");
 
-lpvBase = VirtualAlloc(NULL, fileLen, 0x3000, 0x40);
+	lpvBase = VirtualAlloc(NULL, fileLen, 0x3000, 0x40);
 
-printf(".Allocated!\n");
-printf(" [*]   |-Base: %p\n", lpvBase);
-printf(" [*] Copying input data...\n");
+	printf(".Allocated!\n");
+	printf(" [*]   |-Base: %p\n", lpvBase);
+	printf(" [*] Copying input data...\n");
 
-CopyMemory(lpvBase, buffer, fileLen);
-return lpvBase;
+	CopyMemory(lpvBase, buffer, fileLen);
+	return lpvBase;
 }
 
 void execute(LPVOID base, int offset, bool nopause, bool jit, bool debug)
 {
-LPVOID shell_entry;
+	LPVOID shell_entry;
 
 #ifdef _WIN64
-DWORD   thread_id;
-HANDLE  thread_handle;
-const char msg[] = " [*] Navigate to the Thread Entry and set a breakpoint. Then press any key to resume the thread.\n";
+	DWORD   thread_id;
+	HANDLE  thread_handle;
+	const char msg[] = " [*] Navigate to the Thread Entry and set a breakpoint. Then press any key to resume the thread.\n";
 #else
-const char msg[] = " [*] Navigate to the EP and set a breakpoint. Then press any key to jump to the shellcode.\n";
+	const char msg[] = " [*] Navigate to the EP and set a breakpoint. Then press any key to jump to the shellcode.\n";
 #endif
 
-shell_entry = (LPVOID)((UINT_PTR)base + offset);
+	shell_entry = (LPVOID)((UINT_PTR)base + offset);
 
 #ifdef _WIN64
 
-printf(" [*] Creating Suspended Thread...\n");
-thread_handle = CreateThread(
-NULL,          // Attributes
-0,             // Stack size (Default)
-shell_entry,         // Thread EP
-NULL,          // Arguments
-0x4,           // Create Suspended
-&thread_id);   // Thread identifier
+	printf(" [*] Creating Suspended Thread...\n");
+	thread_handle = CreateThread(
+		NULL,          // Attributes
+		0,             // Stack size (Default)
+		shell_entry,         // Thread EP
+		NULL,          // Arguments
+		0x4,           // Create Suspended
+		&thread_id);   // Thread identifier
 
-if (thread_handle == NULL) {
-printf(" [!] Error Creating thread...");
-return;
-}
-printf(" [*] Created Thread: [%d]\n", thread_id);
-printf(" [*] Thread Entry: %p\n", shell_entry);
+	if (thread_handle == NULL) {
+		printf(" [!] Error Creating thread...");
+		return;
+	}
+	printf(" [*] Created Thread: [%d]\n", thread_id);
+	printf(" [*] Thread Entry: %p\n", shell_entry);
 
 #endif
 
-if (nopause == false) {
-printf("%s", msg);
-getchar();
-}
-else
-{
-if (jit == true) {
-// Force an exception by making the first byte not executable.
-// This will cause
-DWORD oldp;
+	if (nopause == false) {
+		printf("%s", msg);
+		getchar();
+	}
+	else
+	{
+		if (jit == true) {
+			// Force an exception by making the first byte not executable.
+			// This will cause
+			DWORD oldp;
 
-printf(" [*] Removing EXECUTE access to trigger exception...\n");
+			printf(" [*] Removing EXECUTE access to trigger exception...\n");
 
-VirtualProtect(shell_entry, 1 , PAGE_READWRITE, &oldp);
-}
-}
+			VirtualProtect(shell_entry, 1 , PAGE_READWRITE, &oldp);
+		}
+	}
 
 #ifdef _WIN64
-printf(" [*] Resuming Thread..\n");
-ResumeThread(thread_handle);
+	printf(" [*] Resuming Thread..\n");
+	ResumeThread(thread_handle);
 #else
-printf(" [*] Entry: %p\n", shell_entry);
-printf(" [*] Jumping to shellcode\n");
-__asm jmp shell_entry;
+	printf(" [*] Entry: %p\n", shell_entry);
+	printf(" [*] Jumping to shellcode\n");
+	__asm jmp shell_entry;
 #endif
 }
 
 void print_help() {
-printf(" [!] Error: No file!\n\n");
-printf("     Required args: <inputfile>\n\n");
-printf("     Optional Args:\n");
-printf("         --offset <offset> The offset to jump into.\n");
-printf("         --nopause         Don't pause before jumping to shellcode. Danger!!! \n");
-printf("         --jit             Forces an exception by removing the EXECUTE permission from the alloacted memory.\n");
-printf("         --debug           Verbose logging.\n");
-printf("         --version         Print version and exit.\n\n");
+	printf(" [!] Error: No file!\n\n");
+	printf("     Required args: <inputfile>\n\n");
+	printf("     Optional Args:\n");
+	printf("         --offset <offset> The offset to jump into.\n");
+	printf("         --nopause         Don't pause before jumping to shellcode. Danger!!! \n");
+	printf("         --jit             Forces an exception by removing the EXECUTE permission from the alloacted memory.\n");
+	printf("         --debug           Verbose logging.\n");
+	printf("         --version         Print version and exit.\n\n");
 }
 
 int main(int argc, char* argv[])
 {
-LPVOID base;
-int i;
-int offset = 0;
-bool nopause = false;
-bool debug = false;
-bool jit = false;
-char* nptr;
+	LPVOID base;
+	int i;
+	int offset = 0;
+	bool nopause = false;
+	bool debug = false;
+	bool jit = false;
+	char* nptr;
 
-banner();
+	banner();
 
-if (argc < 2) {
-print_help();
-return -1;
-}
+	if (argc < 2) {
+		print_help();
+		return -1;
+	}
 
-printf(" [*] Using file: %s \n", argv[1]);
+	printf(" [*] Using file: %s \n", argv[1]);
 
-for (i = 2; i < argc; i++) {
-if (strcmp(argv[i], "--offset") == 0) {
-printf(" [*] Parsing offset...\n");
-i = i + 1;
-if (strncmp(argv[i], "0x", 2) == 0) {
-offset = strtol(argv[i], &nptr, 16);
-}
-else {
-offset = strtol(argv[i], &nptr, 10);
-}
-}
-else if (strcmp(argv[i], "--nopause") == 0) {
-nopause = true;
-}
-else if (strcmp(argv[i], "--jit") == 0) {
-jit = true;
-nopause = true;
-}
-else if (strcmp(argv[i], "--debug") == 0) {
-debug = true;
-}
-else if (strcmp(argv[i], "--version") == 0) {
-printf("Version: %s", _version);
-}
-else {
-printf("[!] Warning: Unknown arg: %s\n", argv[i]);
-}
-}
+	for (i = 2; i < argc; i++) {
+		if (strcmp(argv[i], "--offset") == 0) {
+			printf(" [*] Parsing offset...\n");
+			i = i + 1;
+			if (strncmp(argv[i], "0x", 2) == 0) {
+			    offset = strtol(argv[i], &nptr, 16);
+            }
+			else {
+			    offset = strtol(argv[i], &nptr, 10);
+			}
+		}
+		else if (strcmp(argv[i], "--nopause") == 0) {
+			nopause = true;
+		}
+		else if (strcmp(argv[i], "--jit") == 0) {
+			jit = true;
+			nopause = true;
+		}
+		else if (strcmp(argv[i], "--debug") == 0) {
+			debug = true;
+		}
+		else if (strcmp(argv[i], "--version") == 0) {
+			printf("Version: %s", _version);
+		}
+		else {
+			printf("[!] Warning: Unknown arg: %s\n", argv[i]);
+		}
+	}
 
-base = process_file(argv[1], jit, offset, debug);
-if (base == NULL) {
-printf(" [!] Exiting...");
-return -1;
-}
-printf(" [*] Using offset: 0x%08x\n", offset);
-execute(base, offset, nopause, jit, debug);
-printf("Pausing - Press any key to quit.\n");
-getchar();
-return 0;
+	base = process_file(argv[1], jit, offset, debug);
+	if (base == NULL) {
+		printf(" [!] Exiting...");
+		return -1;
+	}
+	printf(" [*] Using offset: 0x%08x\n", offset);
+	execute(base, offset, nopause, jit, debug);
+	printf("Pausing - Press any key to quit.\n");
+	getchar();
+	return 0;
 }
 ```
-## 参考资料
 
-- [1] [使用 Binary Ninja 对 Shellcode 进行 Time Travel Debugging](https://www.lrqa.com/en/cyber-labs/time-travel-debugging-shellcode-with-binary-ninja/)
+
+
+## <span class="translation-source-anchor" id="references"></span>参考资料
+
+- [1] [使用 Binary Ninja 对 Shellcode 进行时光旅行调试](https://www.lrqa.com/en/cyber-labs/time-travel-debugging-shellcode-with-binary-ninja/)
 - [2] [使用 SCLauncher 分析 Shellcode](https://www.thecyberyeti.com/post/analyzing-shellcode-with-sclauncher)
 
 {{#include ../../banners/hacktricks-training.md}}
