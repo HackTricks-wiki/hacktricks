@@ -2,206 +2,226 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## **मूलभूत जानकारी**
+## <span class="translation-source-anchor" id="basic-information"></span>**बुनियादी जानकारी**
 
-macOS में **System Integrity Protection (SIP)** एक ऐसी mechanism है जिसे सबसे अधिक privileged users को भी प्रमुख system folders में unauthorized changes करने से रोकने के लिए बनाया गया है। यह feature protected areas में files जोड़ने, modify करने या delete करने जैसी actions को प्रतिबंधित करके system की integrity बनाए रखने में महत्वपूर्ण भूमिका निभाता है। SIP द्वारा सुरक्षित प्रमुख folders में शामिल हैं:
+macOS में **सिस्टम इंटेग्रिटी प्रोटेक्शन (SIP)** एक ऐसा तंत्र है जिसे सबसे अधिक विशेषाधिकार प्राप्त उपयोगकर्ताओं को भी सिस्टम के अहम फ़ोल्डरों में अनधिकृत बदलाव करने से रोकने के लिए बनाया गया है। यह सुविधा सुरक्षित क्षेत्रों में फ़ाइलें जोड़ने, उनमें बदलाव करने या उन्हें हटाने जैसी कार्रवाइयों पर रोक लगाकर सिस्टम की अखंडता बनाए रखने में अहम भूमिका निभाती है। SIP द्वारा सुरक्षित किए गए मुख्य फ़ोल्डर हैं:
 
 - **/System**
 - **/bin**
 - **/sbin**
 - **/usr**
 
-SIP के behavior को नियंत्रित करने वाले rules **`/System/Library/Sandbox/rootless.conf`** पर स्थित configuration file में defined हैं। इस file में asterisk (\*) से prefixed paths को अन्यथा कड़े SIP restrictions के exceptions के रूप में दर्शाया गया है।
+SIP के व्यवहार को नियंत्रित करने वाले नियम **`/System/Library/Sandbox/rootless.conf`** पर मौजूद कॉन्फ़िगरेशन फ़ाइल में तय किए गए हैं। इस फ़ाइल में, तारांकन चिह्न (\*) से शुरू होने वाले पथों को SIP के अन्यथा कड़े प्रतिबंधों के अपवाद के रूप में चिह्नित किया जाता है।
 
-नीचे दिए गए example पर विचार करें:
+नीचे दिया गया उदाहरण देखें:
+
 ```javascript
 /usr
 * /usr/libexec/cups
 * /usr/local
 * /usr/share/man
 ```
-यह snippet दर्शाता है कि SIP आमतौर पर **`/usr`** directory को सुरक्षित करता है, लेकिन कुछ specific subdirectories (`/usr/libexec/cups`, `/usr/local`, और `/usr/share/man`) में modifications की अनुमति है, जैसा कि उनके paths से पहले दिए गए asterisk (\*) से संकेत मिलता है।
 
-यह verify करने के लिए कि कोई directory या file SIP द्वारा protected है या नहीं, आप **`ls -lOd`** command का उपयोग करके **`restricted`** या **`sunlnk`** flag की मौजूदगी जांच सकते हैं। उदाहरण के लिए:
+इस अंश से पता चलता है कि SIP आम तौर पर **`/usr`** डायरेक्टरी को सुरक्षित रखता है, लेकिन कुछ खास उप-डायरेक्टरियों (`/usr/libexec/cups`, `/usr/local` और `/usr/share/man`) में बदलाव की अनुमति है, जैसा कि उनके पथों से पहले दिए गए तारांकन चिह्न (\*) से दर्शाया गया है।
+
+यह जाँचने के लिए कि कोई डायरेक्टरी या फ़ाइल SIP द्वारा सुरक्षित है या नहीं, आप **`ls -lOd`** कमांड का इस्तेमाल करके **`restricted`** या **`sunlnk`** फ़्लैग की मौजूदगी जाँच सकते हैं। उदाहरण के लिए:
+
 ```bash
 ls -lOd /usr/libexec/cups
 drwxr-xr-x  11 root  wheel  sunlnk 352 May 13 00:29 /usr/libexec/cups
 ```
-इस मामले में, **`sunlnk`** flag यह दर्शाता है कि `/usr/libexec/cups` directory को स्वयं **delete नहीं किया जा सकता**, हालांकि इसके भीतर files create, modify या delete की जा सकती हैं।
+
+इस मामले में, **`sunlnk`** फ़्लैग बताता है कि `/usr/libexec/cups` डायरेक्टरी को स्वयं **हटाया नहीं जा सकता**, हालाँकि इसके भीतर फ़ाइलें बनाई, बदली या हटाई जा सकती हैं।
 
 दूसरी ओर:
+
 ```bash
 ls -lOd /usr/libexec
 drwxr-xr-x  338 root  wheel  restricted 10816 May 13 00:29 /usr/libexec
 ```
-यहाँ, **`restricted`** flag दर्शाता है कि `/usr/libexec` directory SIP द्वारा protected है। SIP-protected directory में files create, modify या delete नहीं की जा सकतीं।
 
-इसके अलावा, यदि किसी file में **`com.apple.rootless`** extended **attribute** मौजूद है, तो वह file भी **SIP द्वारा protected** होगी।
+यहाँ, **`restricted`** फ़्लैग बताता है कि `/usr/libexec` डायरेक्टरी SIP द्वारा सुरक्षित है। SIP-सुरक्षित डायरेक्टरी में फ़ाइलें बनाई, बदली या हटाई नहीं जा सकतीं।
+
+इसके अलावा, यदि किसी फ़ाइल में विस्तारित **विशेषता** **`com.apple.rootless`** मौजूद है, तो वह फ़ाइल भी **SIP द्वारा सुरक्षित** होगी।
 
 > [!TIP]
-> ध्यान दें कि **Sandbox** hook **`hook_vnode_check_setextattr`**, extended attribute **`com.apple.rootless`** को modify करने के किसी भी प्रयास को रोकता है।
+> ध्यान दें कि **Sandbox** हुक **`hook_vnode_check_setextattr`** विस्तारित विशेषता **`com.apple.rootless`.** को बदलने के किसी भी प्रयास को रोकता है।
 
-**SIP अन्य root actions को भी सीमित करता है**, जैसे:
+**SIP रूट उपयोगकर्ताओं की अन्य कार्रवाइयों को भी सीमित करता है** , जैसे:
 
-- Untrusted kernel extensions को load करना
-- Apple-signed processes के लिए task-ports प्राप्त करना
-- NVRAM variables को modify करना
-- Kernel debugging की अनुमति देना
+- अविश्वसनीय कर्नेल एक्सटेंशन लोड करना
+- Apple द्वारा हस्ताक्षरित प्रक्रियाओं के टास्क-पोर्ट प्राप्त करना
+- NVRAM वैरिएबल में बदलाव करना
+- कर्नेल डिबगिंग की अनुमति देना
 
-Options को nvram variable में bitflag के रूप में maintain किया जाता है (`csr-active-config` Intel पर और `lp-sip0` ARM के लिए booted Device Tree से read किया जाता है)। आप XNU source code में `csr.sh` के अंदर flags देख सकते हैं:
+विकल्प nvram वैरिएबल में बिटफ़्लैग के रूप में रखे जाते हैं (Intel पर `csr-active-config` और ARM के लिए बूट किए गए Device Tree से `lp-sip0` पढ़ा जाता है)। आप फ़्लैग XNU के स्रोत कोड में `csr.sh` पर देख सकते हैं:
 
 <figure><img src="../../../images/image (1192).png" alt=""><figcaption></figcaption></figure>
 
-### SIP Status
+### <span class="translation-source-anchor" id="sip-status"></span>SIP की स्थिति
 
-आप निम्न command से check कर सकते हैं कि आपके system पर SIP enabled है या नहीं:
+आप निम्न कमांड से जाँच सकते हैं कि आपके सिस्टम पर SIP सक्षम है या नहीं:
+
 ```bash
 csrutil status
 ```
-यदि आपको SIP disable करना है, तो आपको अपने computer को recovery mode में restart करना होगा (startup के दौरान Command+R दबाकर), फिर निम्नलिखित command execute करें:
+
+यदि आपको SIP अक्षम करना है, तो आपको अपने कंप्यूटर को रिकवरी मोड में रीस्टार्ट करना होगा (स्टार्टअप के दौरान Command+R दबाकर), फिर निम्न कमांड चलाएँ:
+
 ```bash
 csrutil disable
 ```
-यदि आप SIP को enabled रखना चाहते हैं लेकिन debugging protections हटाना चाहते हैं, तो आप यह कर सकते हैं:
+
+यदि आप SIP को सक्षम रखते हुए डीबगिंग सुरक्षा हटाना चाहते हैं, तो यह कमांड चलाएँ:
+
 ```bash
 csrutil enable --without debug
 ```
-### अन्य प्रतिबंध
 
-- **Unsigned kernel extensions** (kexts) को लोड करने से रोकता है, जिससे यह सुनिश्चित होता है कि केवल verified extensions ही system kernel के साथ interact करें।
-- macOS system processes की **debugging** को रोकता है, जिससे core system components unauthorized access और modification से सुरक्षित रहते हैं।
-- dtrace जैसे **tools** को system processes का निरीक्षण करने से रोकता है, जिससे system operation की integrity और अधिक सुरक्षित रहती है।
+### <span class="translation-source-anchor" id="other-restrictions"></span>अन्य प्रतिबंध
 
-[**इस talk में SIP info के बारे में अधिक जानें**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)**.**<sup>[[1]](#references)</sup>
+- **बिना हस्ताक्षर वाले कर्नेल एक्सटेंशन** (kexts) को लोड होने से रोकता है, जिससे यह सुनिश्चित होता है कि केवल सत्यापित एक्सटेंशन ही सिस्टम कर्नेल के साथ इंटरैक्ट करें।
+- **macOS सिस्टम प्रक्रियाओं की डीबगिंग रोकता है** , जिससे सिस्टम के मुख्य घटक अनधिकृत पहुँच और संशोधन से सुरक्षित रहते हैं।
+- सिस्टम प्रक्रियाओं का निरीक्षण करने से dtrace जैसे **टूल रोकता है** , जिससे सिस्टम के संचालन की अखंडता और अधिक सुरक्षित रहती है।
 
-### **SIP से संबंधित Entitlements**
+[**इस वार्ता में SIP के बारे में और जानें**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship).<sup>[[1]](#references)</sup>
 
-- `com.apple.rootless.xpc.bootstrap`: launchd को control करना
-- `com.apple.rootless.install[.heritable]`: file system तक access
+### <span class="translation-source-anchor" id="sip-related-entitlements"></span>**SIP से संबंधित एंटाइटलमेंट**
+
+- `com.apple.rootless.xpc.bootstrap`: launchd को नियंत्रित करें
+- `com.apple.rootless.install[.heritable]`: फ़ाइल सिस्टम तक पहुँच
 - `com.apple.rootless.kext-management`: `kext_request`
-- `com.apple.rootless.datavault.controller`: UF_DATAVAULT को manage करना
-- `com.apple.rootless.xpc.bootstrap`: XPC setup capabilities
-- `com.apple.rootless.xpc.effective-root`: launchd XPC के माध्यम से Root
-- `com.apple.rootless.restricted-block-devices`: raw block devices तक access
-- `com.apple.rootless.internal.installer-equivalent`: Unfettered filesystem access
-- `com.apple.rootless.restricted-nvram-variables[.heritable]`: NVRAM तक Full access
-- `com.apple.rootless.storage.label`: संबंधित label वाले `com.apple.rootless` xattr द्वारा restricted files को modify करना
-- `com.apple.rootless.volume.VM.label`: volume पर VM swap को maintain करना
+- `com.apple.rootless.datavault.controller`: UF_DATAVAULT प्रबंधित करें
+- `com.apple.rootless.xpc.bootstrap`: XPC सेटअप क्षमताएँ
+- `com.apple.rootless.xpc.effective-root`: launchd XPC के ज़रिए रूट पहुँच
+- `com.apple.rootless.restricted-block-devices`: रॉ ब्लॉक डिवाइस तक पहुँच
+- `com.apple.rootless.internal.installer-equivalent`: फ़ाइल सिस्टम तक निर्बाध पहुँच
+- `com.apple.rootless.restricted-nvram-variables[.heritable]`: NVRAM तक पूर्ण पहुँच
+- `com.apple.rootless.storage.label`: संबंधित लेबल वाले com.apple.rootless xattr द्वारा प्रतिबंधित फ़ाइलों में बदलाव करें
+- `com.apple.rootless.volume.VM.label`: वॉल्यूम पर VM स्वैप बनाए रखें
 
-## SIP Bypasses
+## <span class="translation-source-anchor" id="sip-bypasses"></span>SIP को बायपास करना
 
-SIP को bypass करने से attacker यह कर सकता है:
+SIP को बायपास करने से हमलावर ये कर सकता है:
 
-- **User Data तक Access**: सभी user accounts से mail, messages और Safari history जैसे sensitive user data को पढ़ना।
-- **TCC Bypass**: webcam, microphone और अन्य resources तक unauthorized access देने के लिए TCC (Transparency, Consent, and Control) database को सीधे manipulate करना।
-- **Persistence स्थापित करना**: SIP-protected locations में malware रखना, जिससे वह root privileges द्वारा भी removal के प्रति resistant हो जाता है। इसमें Malware Removal Tool (MRT) के साथ छेड़छाड़ करने की संभावित क्षमता भी शामिल है।
-- **Kernel Extensions लोड करना**: हालांकि अतिरिक्त safeguards मौजूद हैं, SIP को bypass करने से unsigned kernel extensions को लोड करने की प्रक्रिया सरल हो जाती है।
+- **उपयोगकर्ता डेटा तक पहुँच**: सभी उपयोगकर्ता खातों से मेल, संदेश और Safari इतिहास जैसे संवेदनशील उपयोगकर्ता डेटा पढ़ना।
+- **TCC को बायपास करना**: वेबकैम, माइक्रोफ़ोन और अन्य संसाधनों तक अनधिकृत पहुँच देने के लिए TCC (पारदर्शिता, सहमति और नियंत्रण) डेटाबेस में सीधे बदलाव करना।
+- **स्थायित्व स्थापित करना**: SIP-संरक्षित स्थानों में मैलवेयर रखना, जिससे उसे हटाना कठिन हो जाता है, यहाँ तक कि रूट विशेषाधिकारों से भी। इसमें Malware Removal Tool (MRT) के साथ छेड़छाड़ की संभावना भी शामिल है।
+- **कर्नेल एक्सटेंशन लोड करना**: हालाँकि अतिरिक्त सुरक्षा उपाय मौजूद हैं, SIP को बायपास करने से अहस्ताक्षरित कर्नेल एक्सटेंशन लोड करने की प्रक्रिया आसान हो जाती है।
 
-### Installer Packages
+### <span class="translation-source-anchor" id="installer-packages"></span>इंस्टॉलर पैकेज
 
-**Apple के certificate से signed Installer packages** इसकी protections को bypass कर सकते हैं। इसका अर्थ है कि standard developers द्वारा signed packages भी block कर दिए जाएंगे, यदि वे SIP-protected directories को modify करने का प्रयास करते हैं।
+**Apple के प्रमाणपत्र से हस्ताक्षरित इंस्टॉलर पैकेज** इसकी सुरक्षा को बायपास कर सकते हैं। इसका मतलब है कि मानक डेवलपरों द्वारा हस्ताक्षरित पैकेज भी अवरुद्ध कर दिए जाएँगे, यदि वे SIP-सुरक्षित निर्देशिकाओं में बदलाव करने का प्रयास करते हैं।
 
-### अस्तित्वहीन SIP file
+### <span class="translation-source-anchor" id="inexistent-sip-file"></span>SIP फ़ाइल का अस्तित्व न होना
 
-एक potential loophole यह है कि यदि कोई file **`rootless.conf` में specified है लेकिन वर्तमान में मौजूद नहीं है**, तो उसे create किया जा सकता है। Malware इसका exploit करके system पर **persistence स्थापित** कर सकता है। उदाहरण के लिए, यदि `/System/Library/LaunchDaemons` में कोई .plist file `rootless.conf` में listed है लेकिन मौजूद नहीं है, तो कोई malicious program उसे create कर सकता है।
+एक संभावित खामी यह है कि यदि **`rootless.conf` में किसी फ़ाइल का उल्लेख हो, लेकिन वह अभी मौजूद न हो**, तो उसे बनाया जा सकता है। मैलवेयर इसका फायदा उठाकर सिस्टम पर **अपनी मौजूदगी बनाए रख सकता है**। उदाहरण के लिए, कोई दुर्भावनापूर्ण प्रोग्राम `/System/Library/LaunchDaemons` में .plist फ़ाइल बना सकता है, यदि उसका उल्लेख `rootless.conf` में हो लेकिन वह फ़ाइल मौजूद न हो।
 
 ### com.apple.rootless.install.heritable
 
 > [!CAUTION]
-> **`com.apple.rootless.install.heritable`** entitlement SIP को bypass करने की अनुमति देता है
+> एंटाइटलमेंट **`com.apple.rootless.install.heritable`** SIP को बायपास करने की अनुमति देता है
 
 #### [CVE-2019-8561](https://objective-see.org/blog/blog_0x42.html) <a href="#cve" id="cve"></a>
 
-यह पता चला कि system द्वारा code **signature** verify किए जाने के बाद Installer package को **swap** करना संभव था और इसके बाद system original package के बजाय malicious package install कर देता था। चूंकि ये actions **`system_installd`** द्वारा perform किए जाते थे, इसलिए यह SIP को bypass करने की अनुमति देता था।<sup>[[2]](#references)</sup>
+यह पता चला कि सिस्टम द्वारा कोड हस्ताक्षर सत्यापित किए जाने के बाद **इंस्टॉलर पैकेज को बदला जा सकता था** और फिर सिस्टम मूल पैकेज के बजाय दुर्भावनापूर्ण पैकेज इंस्टॉल कर देता। चूँकि ये कार्रवाइयाँ **`system_installd`** द्वारा की जाती थीं, इसलिए इससे SIP को बायपास करना संभव हो जाता।<sup>[[2]](#references)</sup>
 
 #### [CVE-2020–9854](https://objective-see.org/blog/blog_0x4D.html) <a href="#cve-unauthd-chain" id="cve-unauthd-chain"></a>
 
-यदि कोई package mounted image या external drive से install किया जाता था, तो **installer** **उस file system** से binary को **execute** करता था (SIP-protected location से नहीं), जिससे **`system_installd`** को arbitrary binary execute करने की अनुमति मिलती थी।<sup>[[3]](#references)</sup>
+यदि कोई पैकेज माउंट की गई इमेज या बाहरी ड्राइव से इंस्टॉल किया जाता, तो **इंस्टॉलर** बाइनरी **उस फ़ाइल सिस्टम** से **चलाता** (SIP-सुरक्षित स्थान के बजाय), जिससे **`system_installd`** कोई भी बाइनरी चला सकता था।<sup>[[3]](#references)</sup>
 
 #### CVE-2021-30892 - Shrootless
 
-[**इस blog post के Researchers**](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) ने macOS के System Integrity Protection (SIP) mechanism में एक vulnerability खोजी, जिसे 'Shrootless' vulnerability कहा गया। यह vulnerability **`system_installd`** daemon पर केंद्रित है, जिसके पास **`com.apple.rootless.install.heritable`** entitlement है। यह entitlement इसके किसी भी child process को SIP की file system restrictions bypass करने की अनुमति देता है।<sup>[[4]](#references)</sup>
+[**इस ब्लॉग पोस्ट के शोधकर्ताओं**](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) ने एक भेद्यता खोजी macOS के सिस्टम इंटीग्रिटी प्रोटेक्शन (SIP) तंत्र में, जिसे 'Shrootless' भेद्यता नाम दिया गया। यह भेद्यता **`system_installd`** डेमन पर केंद्रित है, जिसके पास **`com.apple.rootless.install.heritable`** एंटाइटलमेंट है। यह इसकी किसी भी चाइल्ड प्रक्रिया को SIP के फ़ाइल सिस्टम प्रतिबंधों को बायपास करने की अनुमति देता है।<sup>[[4]](#references)</sup>
 
-**`system_installd`** daemon उन packages को install करेगा जिन्हें **Apple** द्वारा signed किया गया है।
+**`system_installd`** डेमन उन पैकेजों को इंस्टॉल करेगा जिन पर **Apple** के हस्ताक्षर हैं।
 
-Researchers ने पाया कि Apple-signed package (.pkg file) की installation के दौरान **`system_installd`** package में शामिल किसी भी **post-install** scripts को **run** करता है। ये scripts default shell, **`zsh`**, द्वारा execute की जाती हैं, जो non-interactive mode में भी, यदि file मौजूद हो, तो **`/etc/zshenv`** file से commands को automatically **run** करता है। Attackers इस behaviour का exploit कर सकते थे: एक malicious `/etc/zshenv` file create करके और **`system_installd` के `zsh` invoke करने** की प्रतीक्षा करके, वे device पर arbitrary operations perform कर सकते थे।<sup>[[4]](#references)</sup>
+शोधकर्ताओं ने पाया कि Apple-हस्ताक्षरित पैकेज (.pkg फ़ाइल) इंस्टॉल करते समय, **`system_installd`** पैकेज में शामिल किसी भी **इंस्टॉलेशन के बाद चलने वाली** स्क्रिप्ट को **चलाता** है। ये स्क्रिप्ट डिफ़ॉल्ट शेल **`zsh`** द्वारा निष्पादित की जाती हैं, जो मौजूद होने पर **`/etc/zshenv`** फ़ाइल के कमांड अपने आप **चलाता** है, गैर-इंटरैक्टिव मोड में भी। हमलावर इस व्यवहार का फायदा उठा सकते थे: दुर्भावनापूर्ण `/etc/zshenv` फ़ाइल बनाकर और **`system_installd` द्वारा `zsh` शुरू किए जाने** की प्रतीक्षा करके, वे डिवाइस पर मनमानी कार्रवाइयाँ कर सकते थे।<sup>[[4]](#references)</sup>
 
-इसके अलावा, यह पता चला कि **`/etc/zshenv` को general attack technique के रूप में इस्तेमाल किया जा सकता है**, न कि केवल SIP bypass के लिए। प्रत्येक user profile में एक `~/.zshenv` file होती है, जो `/etc/zshenv` की तरह ही behave करती है, लेकिन इसके लिए root permissions की आवश्यकता नहीं होती। इस file का उपयोग persistence mechanism के रूप में किया जा सकता है, जो हर बार `zsh` start होने पर trigger हो, या privilege elevation mechanism के रूप में। यदि कोई admin user `sudo -s` या `sudo <command>` का उपयोग करके root तक elevate करता है, तो `~/.zshenv` file trigger होगी और प्रभावी रूप से root तक elevate हो जाएगी।<sup>[[4]](#references)</sup>
+इसके अलावा, यह पता चला कि **`/etc/zshenv` का इस्तेमाल सामान्य हमले की तकनीक के रूप में किया जा सकता था**, केवल SIP को बायपास करने के लिए ही नहीं। हर उपयोगकर्ता प्रोफ़ाइल में `~/.zshenv` फ़ाइल होती है, जो `/etc/zshenv` की तरह ही काम करती है, लेकिन इसके लिए रूट अनुमतियों की आवश्यकता नहीं होती। इस फ़ाइल का इस्तेमाल स्थायित्व बनाए रखने के तरीके के रूप में किया जा सकता है, जिससे `zsh` शुरू होने पर हर बार यह सक्रिय हो जाए; या इसे विशेषाधिकार बढ़ाने के तरीके के रूप में इस्तेमाल किया जा सकता है। यदि कोई एडमिन उपयोगकर्ता `sudo -s` या `sudo <command>` का उपयोग करके रूट विशेषाधिकार प्राप्त करता है, तो `~/.zshenv` फ़ाइल सक्रिय हो जाएगी और प्रभावी रूप से रूट विशेषाधिकार मिल जाएँगे।<sup>[[4]](#references)</sup>
 
 #### [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
 
-[**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/) में यह पता चला कि उसी **`system_installd`** process का अभी भी abuse किया जा सकता था, क्योंकि वह **post-install script को `/tmp` के अंदर SIP द्वारा protected random named folder में रख रहा था**। समस्या यह है कि **`/tmp` स्वयं SIP द्वारा protected नहीं है**, इसलिए उस पर एक **virtual image mount** करना संभव था। इसके बाद **installer** उसमें **post-install script** रखता, **virtual image को unmount** किया जाता, सभी **folders को recreate** किया जाता और execute किए जाने वाले **payload** के साथ **post installation** script को **add** किया जाता।<sup>[[5]](#references)</sup>
+[**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/) में यह पता चला कि उसी **`system_installd`** प्रक्रिया का अब भी दुरुपयोग किया जा सकता था, क्योंकि यह **SIP द्वारा सुरक्षित, `/tmp` के भीतर एक अनियमित नाम वाले फ़ोल्डर में पोस्ट-इंस्टॉल स्क्रिप्ट रख रही थी**। बात यह है कि **`/tmp` स्वयं SIP द्वारा सुरक्षित नहीं है**, इसलिए उस पर एक **वर्चुअल इमेज** **माउंट** करना संभव था। फिर **इंस्टॉलर** उसमें **पोस्ट-इंस्टॉल स्क्रिप्ट** रखता, वर्चुअल इमेज को **अनमाउंट** करता, सभी **फ़ोल्डर** फिर से **बनाता** और निष्पादित करने के लिए **पोस्ट-इंस्टॉलेशन** स्क्रिप्ट में **जोड़ता** निष्पादित किया जाने वाला **पेलोड**।<sup>[[5]](#references)</sup>
 
-#### [fsck_cs utility](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
+#### <span class="translation-source-anchor" id="fsck_cs-utility"></span>[fsck_cs उपयोगिता](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
 
-एक vulnerability की पहचान की गई, जिसमें **`fsck_cs`** को एक crucial file को corrupt करने के लिए mislead किया गया, क्योंकि उसमें **symbolic links** follow करने की क्षमता थी। विशेष रूप से, attackers ने _`/dev/diskX`_ से `/System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist` file तक एक link तैयार किया। _`/dev/diskX`_ पर **`fsck_cs`** execute करने से `Info.plist` corrupt हो गया। इस file की integrity operating system के SIP (System Integrity Protection) के लिए vital है, जो kernel extensions की loading को control करता है। इसके corrupt होने के बाद, kernel exclusions manage करने की SIP की क्षमता compromise हो जाती है।<sup>[[6]](#references)</sup>
+एक भेद्यता की पहचान की गई, जिसमें **`fsck_cs`** को एक महत्वपूर्ण फ़ाइल को दूषित करने के लिए गुमराह किया गया, क्योंकि यह **सिम्बॉलिक लिंक** का अनुसरण कर सकता था। विशेष रूप से, हमलावरों ने _`/dev/diskX`_ से फ़ाइल `/System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist` तक एक लिंक बनाया। _`/dev/diskX`_ पर **`fsck_cs`** चलाने से `Info.plist` दूषित हो गई। इस फ़ाइल की अखंडता ऑपरेटिंग सिस्टम के SIP (सिस्टम इंटीग्रिटी प्रोटेक्शन) के लिए महत्वपूर्ण है, जो कर्नेल एक्सटेंशन लोड होने को नियंत्रित करता है। दूषित होने के बाद, कर्नेल एक्सक्लूज़न प्रबंधित करने की SIP की क्षमता प्रभावित हो जाती है।<sup>[[6]](#references)</sup>
 
-इस vulnerability को exploit करने के commands हैं:
+इस भेद्यता का फायदा उठाने के लिए कमांड हैं:
+
 ```bash
 ln -s /System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist /dev/diskX
 fsck_cs /dev/diskX 1>&-
 touch /Library/Extensions/
 reboot
 ```
-इस vulnerability के exploitation के गंभीर प्रभाव हैं। `Info.plist` फ़ाइल, जो सामान्यतः kernel extensions के लिए permissions प्रबंधित करने के लिए ज़िम्मेदार होती है, अप्रभावी हो जाती है। इसमें कुछ extensions, जैसे `AppleHWAccess.kext`, को blacklist करने में असमर्थता भी शामिल है। परिणामस्वरूप, SIP का control mechanism काम करना बंद कर देता है और यह extension load की जा सकती है, जिससे system की RAM तक unauthorized read और write access मिल जाता है।<sup>[[6]](#references)</sup>
 
-#### [SIP protected folders पर mount करना](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+इस भेद्यता के दोहन के गंभीर परिणाम हैं। `Info.plist` फ़ाइल, जो सामान्यतः कर्नेल एक्सटेंशन की अनुमतियाँ प्रबंधित करने के लिए ज़िम्मेदार होती है, अप्रभावी हो जाती है। इसमें कुछ एक्सटेंशन, जैसे `AppleHWAccess.kext`, को ब्लैकलिस्ट न कर पाना शामिल है। नतीजतन, SIP का नियंत्रण तंत्र निष्क्रिय होने पर यह एक्सटेंशन लोड किया जा सकता है, जिससे सिस्टम की RAM तक अनधिकृत पढ़ने और लिखने की पहुँच मिल जाती है।<sup>[[6]](#references)</sup>
 
-**SIP protected folders पर एक नया file system mount करके protection को bypass करना** संभव था।<sup>[[1]](#references)</sup>
+#### <span class="translation-source-anchor" id="mount-over-sip-protected-folders"></span>[SIP-सुरक्षित फ़ोल्डरों पर माउंट करना](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+
+सुरक्षा को दरकिनार करने के लिए **SIP-सुरक्षित फ़ोल्डरों पर एक नया फ़ाइल सिस्टम माउंट करना संभव था**।<sup>[[1]](#references)</sup>
+
 ```bash
 mkdir evil
 # Add contento to the folder
 hdiutil create -srcfolder evil evil.dmg
 hdiutil attach -mountpoint /System/Library/Snadbox/ evil.dmg
 ```
-#### [Upgrader bypass (2016)](https://objective-see.org/blog/blog_0x14.html)
 
-OS को अपग्रेड करने के लिए सिस्टम को `Install macOS Sierra.app` के भीतर मौजूद embedded installer disk image से boot करने के लिए सेट किया जाता है, जिसमें `bless` utility का उपयोग होता है। उपयोग की गई command इस प्रकार है:<sup>[[7]](#references)</sup>
+#### <span class="translation-source-anchor" id="upgrader-bypass-2016"></span>[अपग्रेडर को बायपास करना (2016)](https://objective-see.org/blog/blog_0x14.html)
+
+OS को अपग्रेड करने के लिए सिस्टम को `Install macOS Sierra.app` के भीतर एम्बेडेड इंस्टॉलर डिस्क इमेज से बूट करने के लिए सेट किया जाता है, और इसके लिए `bless` उपयोगिता का इस्तेमाल होता है। इस्तेमाल की गई कमांड इस प्रकार है:<sup>[[7]](#references)</sup>
+
 ```bash
 /usr/sbin/bless -setBoot -folder /Volumes/Macintosh HD/macOS Install Data -bootefi /Volumes/Macintosh HD/macOS Install Data/boot.efi -options config="\macOS Install Data\com.apple.Boot" -label macOS Installer
 ```
-इस process की security से समझौता किया जा सकता है यदि boot करने से पहले attacker upgrade image (`InstallESD.dmg`) में बदलाव कर दे। इस strategy में dynamic loader (dyld) को malicious version (`libBaseIA.dylib`) से बदलना शामिल है। इस replacement के परिणामस्वरूप installer शुरू होने पर attacker का code execute होता है।<sup>[[7]](#references)</sup>
 
-Upgrade process के दौरान attacker का code control प्राप्त कर लेता है और installer पर system के trust का फायदा उठाता है। यह attack method swizzling के माध्यम से `InstallESD.dmg` image में बदलाव करके किया जाता है, विशेष रूप से `extractBootBits` method को target करके। इससे disk image का उपयोग किए जाने से पहले malicious code inject किया जा सकता है।<sup>[[7]](#references)</sup>
+यदि कोई हमलावर बूट करने से पहले अपग्रेड इमेज (`InstallESD.dmg`) में बदलाव कर दे, तो इस प्रक्रिया की सुरक्षा से समझौता किया जा सकता है। इस रणनीति में डायनेमिक लोडर (dyld) को उसके दुर्भावनापूर्ण संस्करण (`libBaseIA.dylib`) से बदलना शामिल है। इस प्रतिस्थापन के कारण इंस्टॉलर शुरू होने पर हमलावर का कोड निष्पादित होता है।<sup>[[7]](#references)</sup>
 
-इसके अलावा, `InstallESD.dmg` के भीतर एक `BaseSystem.dmg` मौजूद होता है, जो upgrade code के root file system के रूप में काम करता है। इसमें एक dynamic library inject करने से malicious code ऐसे process के भीतर operate कर सकता है जो OS-level files में बदलाव करने में सक्षम हो, जिससे system compromise की संभावना काफी बढ़ जाती है।<sup>[[7]](#references)</sup>
+हमलावर का कोड अपग्रेड प्रक्रिया के दौरान नियंत्रण हासिल कर लेता है और इंस्टॉलर पर सिस्टम के भरोसे का दुरुपयोग करता है। हमला मेथड स्विज़लिंग के ज़रिए `InstallESD.dmg` इमेज में बदलाव करके आगे बढ़ता है, विशेष रूप से `extractBootBits` मेथड को निशाना बनाते हुए। इससे डिस्क इमेज के उपयोग से पहले दुर्भावनापूर्ण कोड डालना संभव हो जाता है।<sup>[[7]](#references)</sup>
+
+इसके अलावा, `InstallESD.dmg` के भीतर एक `BaseSystem.dmg` होता है, जो अपग्रेड कोड के रूट फ़ाइल सिस्टम के रूप में काम करता है। इसमें एक डायनेमिक लाइब्रेरी डालने से दुर्भावनापूर्ण कोड ऐसी प्रक्रिया के भीतर काम कर सकता है जो OS-स्तर की फ़ाइलों में बदलाव करने में सक्षम है, जिससे सिस्टम के जोखिम में पड़ने की आशंका काफ़ी बढ़ जाती है।<sup>[[7]](#references)</sup>
 
 #### [systemmigrationd (2023)](https://www.youtube.com/watch?v=zxZesAN-TEk)
 
-[**DEF CON 31**](https://www.youtube.com/watch?v=zxZesAN-TEk) की इस talk में दिखाया गया है कि **`systemmigrationd`** (जो SIP को bypass कर सकता है) एक **bash** और एक **perl** script execute करता है, जिनका abuse env variables **`BASH_ENV`** और **`PERL5OPT`** के माध्यम से किया जा सकता है।<sup>[[8]](#references)</sup>
+[**DEF CON 31**](https://www.youtube.com/watch?v=zxZesAN-TEk) की इस वार्ता में दिखाया गया है कि **`systemmigrationd`** (जो SIP को बायपास कर सकता है) एक **bash** और एक **perl** स्क्रिप्ट चलाता है, जिनका **`BASH_ENV`** और **`PERL5OPT`** एनवायरनमेंट वेरिएबल के ज़रिए दुरुपयोग किया जा सकता है।<sup>[[8]](#references)</sup>
 
 #### CVE-2023-42860 <a href="#cve-a-detailed-look" id="cve-a-detailed-look"></a>
 
-जैसा कि [**इस blog post में विस्तार से बताया गया है**](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts), `InstallAssistant.pkg` packages की एक `postinstall` script निम्नलिखित execute कर रही थी:<sup>[[9]](#references)</sup>
+जैसा कि [**इस ब्लॉग पोस्ट में बताया गया है**](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts), `InstallAssistant.pkg` पैकेज की `postinstall` स्क्रिप्ट यह चला रही थी:<sup>[[9]](#references)</sup>
+
 ```bash
 /usr/bin/chflags -h norestricted "${SHARED_SUPPORT_PATH}/SharedSupport.dmg"
 ```
-और `${SHARED_SUPPORT_PATH}/SharedSupport.dmg` में एक symlink बनाना संभव था, जिससे कोई user **किसी भी file को unrestrict कर सकता था और SIP protection को bypass कर सकता था**।<sup>[[9]](#references)</sup>
+
+और `${SHARED_SUPPORT_PATH}/SharedSupport.dmg` में एक सिमलिंक बनाना संभव था, जिससे उपयोगकर्ता **किसी भी फ़ाइल पर लगे प्रतिबंध हटा सकता था और SIP सुरक्षा को बायपास कर सकता था**।<sup>[[9]](#references)</sup>
 
 ### **com.apple.rootless.install**
 
 > [!CAUTION]
-> Entitlement **`com.apple.rootless.install`** SIP को bypass करने की अनुमति देता है
+> एंटाइटलमेंट **`com.apple.rootless.install`** SIP को बायपास करने की अनुमति देता है
 
-Entitlement `com.apple.rootless.install` को macOS पर System Integrity Protection (SIP) को bypass करने के लिए जाना जाता है। इसका उल्लेख विशेष रूप से [**CVE-2022-26712**](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/) के संदर्भ में किया गया था।<sup>[[10]](#references)</sup>
+एंटाइटलमेंट `com.apple.rootless.install` को macOS पर सिस्टम इंटीग्रिटी प्रोटेक्शन (SIP) को बायपास करने में सक्षम माना जाता है। इसका विशेष रूप से [**CVE-2022-26712**](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/) के संदर्भ में उल्लेख किया गया था।<sup>[[10]](#references)</sup>
 
-इस विशेष मामले में, `/System/Library/PrivateFrameworks/ShoveService.framework/Versions/A/XPCServices/SystemShoveService.xpc` पर स्थित system XPC service के पास यह entitlement है। इससे संबंधित process SIP constraints को circumvent कर सकता है। इसके अलावा, यह service विशेष रूप से एक ऐसी method उपलब्ध कराती है, जो किसी भी security measures को लागू किए बिना files को move करने की अनुमति देती है।<sup>[[10]](#references)</sup>
+इस विशेष मामले में, `/System/Library/PrivateFrameworks/ShoveService.framework/Versions/A/XPCServices/SystemShoveService.xpc` पर स्थित सिस्टम XPC सेवा के पास यह एंटाइटलमेंट है। इससे संबंधित प्रक्रिया SIP की पाबंदियों को दरकिनार कर सकती है। इसके अलावा, इस सेवा में एक ऐसा मेथड भी है जो किसी भी सुरक्षा उपाय को लागू किए बिना फ़ाइलों को स्थानांतरित करने की अनुमति देता है।<sup>[[10]](#references)</sup>
 
-## Sealed System Snapshots
+## <span class="translation-source-anchor" id="sealed-system-snapshots"></span>सील किए गए सिस्टम स्नैपशॉट
 
-Sealed System Snapshots, Apple द्वारा **macOS Big Sur (macOS 11)** में अपने **System Integrity Protection (SIP)** mechanism के हिस्से के रूप में शुरू किया गया एक feature है, जिसका उद्देश्य security और system stability की एक अतिरिक्त layer प्रदान करना है। ये मूल रूप से system volume के read-only versions होते हैं।
+सील किए गए सिस्टम स्नैपशॉट, Apple द्वारा **macOS Big Sur (macOS 11)** में उसके **सिस्टम इंटीग्रिटी प्रोटेक्शन (SIP)** तंत्र के हिस्से के रूप में शुरू की गई सुविधा है, जो सुरक्षा और सिस्टम स्थिरता की एक अतिरिक्त परत प्रदान करती है। ये मूलतः सिस्टम वॉल्यूम के केवल-पढ़ने योग्य संस्करण होते हैं।
 
-यहाँ इसका अधिक विस्तृत विवरण दिया गया है:
+इसका अधिक विस्तृत विवरण:
 
-1. **Immutable System**: Sealed System Snapshots macOS system volume को "immutable" बना देते हैं, जिसका अर्थ है कि इसे modify नहीं किया जा सकता। इससे system में होने वाले अनधिकृत या accidental changes रुकते हैं, जो security या system stability को compromise कर सकते हैं।
-2. **System Software Updates**: जब आप macOS updates या upgrades install करते हैं, तो macOS एक नया system snapshot बनाता है। macOS startup volume फिर **APFS (Apple File System)** का उपयोग करके इस नए snapshot पर switch करता है। Updates लागू करने की पूरी प्रक्रिया अधिक सुरक्षित और reliable हो जाती है, क्योंकि update के दौरान कुछ गलत होने पर system हमेशा पिछले snapshot पर revert कर सकता है।
-3. **Data Separation**: macOS Catalina में शुरू किए गए Data और System volume separation के concept के साथ, Sealed System Snapshot feature यह सुनिश्चित करता है कि आपका सारा data और settings एक अलग "**Data**" volume पर store हों। यह separation आपके data को system से independent बनाता है, जिससे system updates की प्रक्रिया सरल होती है और system security बेहतर होती है।
+1. **अपरिवर्तनीय सिस्टम**: सील किए गए सिस्टम स्नैपशॉट macOS सिस्टम वॉल्यूम को "अपरिवर्तनीय" बना देते हैं, यानी इसमें बदलाव नहीं किया जा सकता। इससे सिस्टम में ऐसे अनधिकृत या आकस्मिक बदलाव रुकते हैं जो सुरक्षा या सिस्टम स्थिरता को नुकसान पहुँचा सकते हैं।
+2. **सिस्टम सॉफ़्टवेयर अपडेट**: macOS अपडेट या अपग्रेड इंस्टॉल करने पर macOS एक नया सिस्टम स्नैपशॉट बनाता है। इसके बाद macOS स्टार्टअप वॉल्यूम इस नए स्नैपशॉट पर स्विच करने के लिए **APFS (Apple File System)** का उपयोग करता है। अपडेट लागू करने की पूरी प्रक्रिया अधिक सुरक्षित और विश्वसनीय हो जाती है, क्योंकि अपडेट के दौरान कुछ गड़बड़ होने पर सिस्टम हमेशा पिछले स्नैपशॉट पर लौट सकता है।
+3. **डेटा पृथक्करण**: macOS Catalina में शुरू की गई डेटा और सिस्टम वॉल्यूम को अलग रखने की अवधारणा के साथ, सील्ड सिस्टम स्नैपशॉट सुविधा सुनिश्चित करती है कि आपका सारा डेटा और सेटिंग एक अलग "**डेटा**" वॉल्यूम पर संग्रहित हों। यह पृथक्करण आपके डेटा को सिस्टम से स्वतंत्र रखता है, जिससे सिस्टम अपडेट की प्रक्रिया सरल होती है और सिस्टम की सुरक्षा बढ़ती है।
 
-याद रखें कि इन snapshots को macOS automatically manage करता है और APFS की space sharing capabilities के कारण ये आपकी disk पर अतिरिक्त space नहीं लेते। यह ध्यान रखना भी महत्वपूर्ण है कि ये snapshots **Time Machine snapshots** से अलग होते हैं, जो पूरे system के user-accessible backups होते हैं।
+ध्यान रखें कि इन स्नैपशॉट का प्रबंधन macOS अपने-आप करता है और APFS की स्पेस शेयरिंग क्षमताओं के कारण ये आपकी डिस्क पर अतिरिक्त जगह नहीं लेते। यह भी ध्यान रखना ज़रूरी है कि ये स्नैपशॉट **Time Machine स्नैपशॉट** से अलग हैं, जो पूरे सिस्टम के ऐसे बैकअप हैं जिन्हें उपयोगकर्ता एक्सेस कर सकते हैं।
 
-### Check Snapshots
+### <span class="translation-source-anchor" id="check-snapshots"></span>स्नैपशॉट जाँचें
 
-Command **`diskutil apfs list`** **APFS volumes** और उनके layout की **details** list करता है:
+**`diskutil apfs list`** कमांड **APFS वॉल्यूम के विवरण** और उनका लेआउट सूचीबद्ध करती है:
 
 <pre><code>+-- Container disk3 966B902E-EDBA-4775-B743-CF97A0556A13
 |   ====================================================
@@ -231,41 +251,44 @@ Command **`diskutil apfs list`** **APFS volumes** और उनके layout क
 </strong><strong>|   |   Snapshot Sealed:           Yes
 </strong>[...]
 +-> Volume disk3s5 281959B7-07A1-4940-BDDF-6419360F3327
-|   ---------------------------------------------------
-|   APFS Volume Disk (Role):   disk3s5 (Data)
-|   Name:                      Macintosh HD - Data (Case-insensitive)
+    |   ---------------------------------------------------
+    |   APFS Volume Disk (Role):   disk3s5 (Data)
+    |   Name:                      Macintosh HD - Data (Case-insensitive)
 <strong>    |   Mount Point:               /System/Volumes/Data
 </strong><strong>    |   Capacity Consumed:         412071784448 B (412.1 GB)
 </strong>    |   Sealed:                    No
-|   FileVault:                 Yes (Unlocked)
-|   Encrypted:                 No
+    |   FileVault:                 Yes (Unlocked)
 </code></pre>
 
-पिछले output में यह देखा जा सकता है कि **user-accessible locations** `/System/Volumes/Data` के अंतर्गत mounted हैं।
+पिछले आउटपुट में देखा जा सकता है कि **उपयोगकर्ता द्वारा एक्सेस किए जा सकने वाले स्थान** `/System/Volumes/Data` के अंतर्गत माउंट किए गए हैं।
 
-इसके अलावा, **macOS System volume snapshot** `/` में mounted है और यह **sealed** है (OS द्वारा cryptographically signed)। इसलिए, यदि SIP को bypass करके इसमें modifications की जाती हैं, तो **OS अब boot नहीं होगा**।
+इसके अलावा, **macOS सिस्टम वॉल्यूम स्नैपशॉट** `/` पर माउंट किया गया है और यह **सील किया हुआ** है (OS द्वारा क्रिप्टोग्राफ़िक रूप से हस्ताक्षरित)। इसलिए, यदि SIP को बायपास करके इसमें बदलाव किया जाता है, तो **OS फिर बूट नहीं होगा**।
 
-यह भी संभव है कि command चलाकर **seal enabled है या नहीं, इसे verify किया जाए**:
+इसे चलाकर यह **सत्यापित करना भी संभव है कि सील सक्षम है** :
+
 ```bash
 csrutil authenticated-root status
 Authenticated Root status: enabled
 ```
-इसके अलावा, snapshot disk भी **read-only** के रूप में mounted है:
+
+इसके अलावा, स्नैपशॉट डिस्क को **केवल-पढ़ने के लिए** भी माउंट किया गया है:
+
 ```bash
 mount
 /dev/disk3s1s1 on / (apfs, sealed, local, read-only, journaled)
 ```
-## संदर्भ
 
-- [1] [SyScan360 - Stefan Esser - OS X El Capitan sinking the S\H/IP](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
-- [2] [CVE-2019-8561 - Objective-See Blog](https://objective-see.org/blog/blog_0x42.html)
-- [3] [CVE-2020–9854: "Unauthd" (three) logic bugs ftw! - Objective-See Blog](https://objective-see.org/blog/blog_0x4D.html)
-- [4] [Microsoft finds new macOS vulnerability, Shrootless, that could bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
-- [5] [Technical Analysis: CVE-2022-22583 - Perception Point](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
-- [6] [Apple's fruitless rootless security broken by code that fits in a tweet - The Register](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
-- [7] [\[0day\] Bypassing Apple's System Integrity Protection - Objective-See Blog](https://objective-see.org/blog/blog_0x14.html)
-- [8] [DEF CON 31 - Getting a Migraine - Unique SIP Bypass on MacOS - Or, Pearse, Bohra](https://www.youtube.com/watch?v=zxZesAN-TEk)
-- [9] [Apple Mitigates Vulnerabilities in Installer Scripts - Kandji Blog](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts)
-- [10] [CVE-2022-26712: The POC for SIP-Bypass Is Even Tweetable](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
+## <span class="translation-source-anchor" id="references"></span>संदर्भ
+
+- [1] [SyScan360 - Stefan Esser - OS X El Capitan में S\H/IP का पतन](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+- [2] [CVE-2019-8561 - Objective-See ब्लॉग](https://objective-see.org/blog/blog_0x42.html)
+- [3] [CVE-2020–9854: "Unauthd" (तीन) लॉजिक बग्स ftw! - Objective-See ब्लॉग](https://objective-see.org/blog/blog_0x4D.html)
+- [4] [Microsoft को macOS की नई भेद्यता Shrootless मिली, जो System Integrity Protection को बायपास कर सकती है](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
+- [5] [तकनीकी विश्लेषण: CVE-2022-22583 - Perception Point](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
+- [6] [Apple की निष्फल रूटलेस सुरक्षा को एक ट्वीट में समा जाने वाले कोड ने तोड़ा - The Register](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
+- [7] [\[0day\] Apple के System Integrity Protection को बायपास करना - Objective-See ब्लॉग](https://objective-see.org/blog/blog_0x14.html)
+- [8] [DEF CON 31 - माइग्रेन होना - MacOS पर अनोखा SIP बायपास - या, Pearse, Bohra](https://www.youtube.com/watch?v=zxZesAN-TEk)
+- [9] [Apple ने इंस्टॉलर स्क्रिप्ट की भेद्यताओं को कम किया - Kandji ब्लॉग](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts)
+- [10] [CVE-2022-26712: SIP-बायपास का POC ट्वीट में भी समा सकता है](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
 
 {{#include ../../../banners/hacktricks-training.md}}
