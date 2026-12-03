@@ -48,6 +48,7 @@
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/ret2syscall-arm64.md": "59df6a627fa6c1b242ca9d8ab32564d2c48b5774",
     "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/binary-exploitation/stack-overflow/stack-shellcode/README.md": "633687c9a80572479bd51e3bcf0ac6f37081de9c",
+    "src/blockchain/blockchain-and-crypto-currencies/defi-amm-virtual-balance-cache-exploitation.md": "0d6a3d2480605da00f426948cad1603516894796",
     "src/blockchain/blockchain-and-crypto-currencies/web3-signing-workflow-compromise-safe-delegatecall-proxy-takeover.md": "41007dfcb8a9f102cbac9a42e83b63d1a514d63b",
     "src/blockchain/smart-contract-security/mutation-testing-with-slither.md": "3878e43d95625f0503efb07a46003b5638fd7e3a",
     "src/crypto/symmetric/README.md": "c3de1b599343558dbb8b511e6f8ceb9e65e2469a",
