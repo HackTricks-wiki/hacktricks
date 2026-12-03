@@ -1,27 +1,27 @@
-# Windows kontrolni tok zasnovan na izuzecima i anti-debugging
+# <span class="translation-source-anchor" id="windows-exception-driven-control-flow-and-anti-debugging"></span>Kontrolni tok u Windows-u zasnovan na izuzecima i zaštita od debagovanja
 
 {{#include ../banners/hacktricks-training.md}}
 
-Zaštićeni Windows program može da koristi namerni izuzetak kao grananje: instrukcija koja izaziva grešku samo je ulazna tačka u handler koji bira sledeću adresu korisničkog koda. Time se skrivaju grane od linearne disasemblacije, a sledeći korak prepušta se dispečovanju izuzetaka.<sup>[[1]](#references)</sup>
+Zaštićeni Windows program može da koristi namerni izuzetak kao grananje: instrukcija koja izaziva grešku samo je ulazna tačka u rukovalac koji bira sledeću adresu korisničkog koda. Time se skrivaju grane od linearne disasemblacije, a sledeći korak prepušta obradi izuzetaka.<sup>[[1]](#references)</sup>
 
-## Dispečovanje je važno
+## <span class="translation-source-anchor" id="dispatch-matters"></span>Obrada izuzetaka je važna
 
-Debugger priključen procesu prima izuzetak **first-chance** pre handlera aplikacije. Ako ga prosledi kao neobrađen, Windows pretražuje handlere procesa; izuzetak za koji ne postoji handler vraća se debuggeru kao **last-chance**. Zato debugger koji obradi breakpoint ili single-step događaj može da promeni to da li će se handler programa izvršiti.<sup>[[2]](#references)</sup>
+Debager prikačen na proces prima izuzetak **prvog prolaza** pre rukovalaca aplikacije. Ako prosledi događaj kao neobrađen, Windows pretražuje rukovaoce procesa; izuzetak bez rukovaoca vraća se debageru kao izuzetak **poslednjeg prolaza**. Zato debager koji obradi događaj prekidne tačke ili pojedinačnog koraka može da promeni to da li će se pokrenuti rukovalac programa.<sup>[[2]](#references)</sup>
 
-`AddVectoredExceptionHandler(1, handler)` registruje VEH za ceo proces na početku vectored liste. Pokreće se pre frame-based SEH-a, ali kasnija registracija sa najvišim prioritetom može da postavi drugi handler ispred njega. Vraćanje vrednosti `EXCEPTION_CONTINUE_SEARCH` prepušta izuzetak drugim handlerima; `EXCEPTION_CONTINUE_EXECUTION` nastavlja izvršavanje iz sačuvanog `CONTEXT`-a, uključujući sve izmene registara koje je handler napravio.<sup>[[3]](#references)[[4]](#references)[[7]](#references)</sup>
+`AddVectoredExceptionHandler(1, handler)` registruje VEH za ceo proces na početku liste vektorskih rukovalaca. Pokreće se pre SEH-a zasnovanog na okviru steka, ali kasnija registracija sa prvim prioritetom može da postavi drugi rukovalac ispred njega. Vraćanje vrednosti `EXCEPTION_CONTINUE_SEARCH` prepušta izuzetak drugim rukovaocima; vrednost `EXCEPTION_CONTINUE_EXECUTION` nastavlja izvršavanje iz sačuvanog `CONTEXT`, uključujući sve promene registara koje je izvršio rukovalac.<sup>[[3]](#references)[[4]](#references)[[7]](#references)</sup>
 
-Klasični x86 SEH koristi registracije povezane preko steka, koje `!exchain` može da pregleda. Nativni x64 koristi unose `RUNTIME_FUNCTION` u `.pdata`, sa unwind podacima u `.xdata`, a ne taj x86 lanac. Nemojte primenjivati [x86 SEH workflow za prepisivanje](../binary-exploitation/stack-overflow/windows-seh-overflow.md) na nativni x64 proces.<sup>[[5]](#references)[[6]](#references)</sup>
+Klasični x86 SEH koristi registracije povezane preko steka, koje se mogu pregledati komandom `!exchain`. Nativni x64 koristi stavke `RUNTIME_FUNCTION` u datoteci `.pdata`, sa podacima za odmotavanje steka u `.xdata`, a ne taj x86 lanac. Nemojte primenjivati [postupak prepisivanja x86 SEH-a](../binary-exploitation/stack-overflow/windows-seh-overflow.md) na nativni x64 proces.<sup>[[5]](#references)[[6]](#references)</sup>
 
-## Pretvorite grešku u granu kontrolnog toka
+## <span class="translation-source-anchor" id="turn-a-fault-into-a-control-flow-edge"></span>Pretvorite grešku u granu kontrolnog toka
 
-Na primer, delilac jednak nuli može namerno da izazove `EXCEPTION_INT_DIVIDE_BY_ZERO`, umesto da predstavlja grešku u programu. Handler mora da prepozna izuzetak i adresu greške, a zatim da postavi `ContextRecord->Rip` (ili `Eip` na x86) na važeću adresu nastavka pre nego što vrati `EXCEPTION_CONTINUE_EXECUTION`.<sup>[[5]](#references)[[7]](#references)[[10]](#references)</sup>
+Na primer, delilac nula može namerno da izazove `EXCEPTION_INT_DIVIDE_BY_ZERO`, umesto da predstavlja grešku u programu. Rukovalac mora da prepozna izuzetak i adresu greške, a zatim da postavi `ContextRecord->Rip` (ili `Eip` na x86) na ispravnu adresu nastavka pre vraćanja vrednosti `EXCEPTION_CONTINUE_EXECUTION`.<sup>[[5]](#references)[[7]](#references)[[10]](#references)</sup>
 
 ```asm
 xor ecx, ecx
 div ecx                 ; deliberate fault, not a normal fall-through
 ```
 
-Jezgro handler-a ispod pretpostavlja da su `fault_site` i `continuation` poznate adrese u istom kontekstu kontrolnog toka. Prava implementacija mora da sačuva očekivani stek i registre i ne sme da nastavi izvršavanje od iste instrukcije koja je izazvala grešku, jer će u suprotnom ponovo doći do greške.<sup>[[7]](#references)</sup>
+Osnovni deo rukovaoca ispod pretpostavlja da su `fault_site` i `continuation` poznate adrese u istom kontekstu kontrolnog toka. Stvarna implementacija mora da sačuva očekivane vrednosti steka i registara i ne sme da nastavi izvršavanje na istoj instrukciji koja je izazvala grešku, inače će se greška ponoviti.<sup>[[7]](#references)</sup>
 
 ```c
 if (e->ExceptionRecord->ExceptionCode == EXCEPTION_INT_DIVIDE_BY_ZERO &&
@@ -36,15 +36,15 @@ if (e->ExceptionRecord->ExceptionCode == EXCEPTION_INT_DIVIDE_BY_ZERO &&
 return EXCEPTION_CONTINUE_SEARCH;
 ```
 
-Isti mehanizam može da obradi namerni `INT3`/`__debugbreak()` (`EXCEPTION_BREAKPOINT`) i preusmeri izvršavanje. **Nemojte** naslepo da uvećavate `Rip` da biste „preskočili prekidnu tačku“: sačuvana adresa i potrebno pomeranje zavise od zamke, kodiranja instrukcije i ponašanja debagera. Uporedite `ExceptionRecord->ExceptionAddress` sa sačuvanim pokazivačem na instrukciju i disasemblirajte bajtove pre nego što izaberete nastavak.<sup>[[8]](#references)</sup> [Vectored Overloading loader](../binary-exploitation/windows-vectored-overloading.md) je zaseban primer hardverske prekidne tačke koja menja povratno stanje sistemskog poziva loader-a.
+Isti mehanizam može da obradi namerni `INT3`/`__debugbreak()` (`EXCEPTION_BREAKPOINT`) i preusmeri izvršavanje. **Nemojte** naslepo da uvećavate `Rip` da biste „preskočili prekidnu tačku“: sačuvana adresa i potrebna korekcija zavise od zamke, kodiranja instrukcije i ponašanja debagera. Uporedite `ExceptionRecord->ExceptionAddress` sa sačuvanim pokazivačem instrukcija i disasemblirajte bajtove pre nego što izaberete adresu nastavka.<sup>[[8]](#references)</sup> Primer [učitavača Vectored Overloading](../binary-exploitation/windows-vectored-overloading.md) je zaseban primer hardverske prekidne tačke koja menja stanje povratka sistemskog poziva učitavača.
 
-## Materijalizacija stranica usled greške
+## <span class="translation-source-anchor" id="fault-driven-page-materialization"></span>Materijalizacija stranica pokrenuta greškom
 
-VEH može da pretvori page fault u **lazy loader**, a ne samo u skok. Rezervišite privatni opseg slike sa stranicama koje nisu commit-ovane ili, gde je podržano, koristite mapirane stranice sa zaštitom. Pre pokretanja slike, indeksirajte lokacije relokacija i IAT thunk-ove prema odredišnoj stranici. Pri grešci unutar tog opsega, rukovalac commit-uje pogođenu stranicu ili joj omogućava upis, kopira bajtove njene sekcije, primenjuje relokacije i importe za tu stranicu, postavlja njenu konačnu zaštitu i vraća `EXCEPTION_CONTINUE_EXECUTION`. Izvorna instrukcija se ponovo izvršava; **nemojte** pomerati `Rip` kao kod rukovaoca koji preskače grešku. Stranice koje nikada nisu dodirnute ne moraju da sadrže payload u memoriji.<sup>[[11]](#references)</sup>
+VEH može da pretvori grešku stranice u **lenji učitavač**, a ne samo u skok. Rezervišite privatni opseg slike sa stranicama koje nisu potvrđene ili, tamo gde je podržano, postavite zaštitu na mapirane stranice. Pre pokretanja slike, indeksirajte lokacije za relokaciju i IAT pomoćne funkcije prema odredišnoj stranici. При грешци унутар тог опсега, руковалац потврђује уписивање странице или је чини уписивом, копира бајтове њеног одељка, примењује релокације и увозе за ту страницу, поставља њену коначну заштиту и враћа `EXCEPTION_CONTINUE_EXECUTION`. Изворна инструкција се поново извршава; **не** померајте `Rip` као код руковаоца који прескаче инструкцију која је изазвала грешку. Странице које никад нису додирнуте не морају да садрже корисни терет у меморији.<sup>[[11]](#references)</sup>
 
-Kod access violation-a, `ExceptionRecord->ExceptionAddress` označava **instrukciju** koja je izazvala grešku, dok `ExceptionInformation[1]` označava adresu kojoj se pristupalo.<sup>[[10]](#references)</sup> Proverite kôd izuzetka, broj parametara i opseg adresa kojima se pristupalo pre materijalizacije stranice; u suprotnom, nepovezana greška može biti pogrešno protumačena kao zahtev loader-a.<sup>[[10]](#references)[[11]](#references)</sup> `PAGE_GUARD` pri prvom pristupu izaziva `STATUS_GUARD_PAGE_VIOLATION` (`0x80000001`), a Windows automatski uklanja bit zaštite, pa je ponovno postavljanje zaštite poseban korak, a ne neprekidna kuka.<sup>[[12]](#references)</sup> Obezbedite da VEH i svi metapodaci koji su mu potrebni budu dostupni tokom obrade.<sup>[[11]](#references)</sup> Na x64, unwind podaci možda moraju biti dostupni pre prve greške; loader naveden u izvoru unapred materijalizuje stranice pre pozivanja `DllMain` da bi izbegao trke tokom inicijalizacije.<sup>[[11]](#references)</sup> Ispraznite keš instrukcija nakon upisivanja koda, a pre njegovog izvršavanja.<sup>[[13]](#references)</sup>
+Код кршења приступа, `ExceptionRecord->ExceptionAddress` означава **инструкцију** која је изазвала грешку, док `ExceptionInformation[1]` означава адресу којој се приступало.<sup>[[10]](#references)</sup> Проверите код изузетка, број параметара и опсег адресе којој се приступало пре материјализације странице; у супротном, неповезана грешка може бити погрешно протумачена као захтев учитавача.<sup>[[10]](#references)[[11]](#references)</sup> `PAGE_GUARD` при првом приступу изазива `STATUS_GUARD_PAGE_VIOLATION` (`0x80000001`), а Windows аутоматски уклања бит заштите, па је поновно постављање заштите засебан корак, а не непрекидно пресретање.<sup>[[12]](#references)</sup> Током обраде догађаја, VEH и сви метаподаци који су му потребни морају бити доступни.<sup>[[11]](#references)</sup> На x64, подаци за одмотавање стека можда морају бити доступни пре прве грешке; наведени учитавач унапред материјализује странице пре позивања функције `DllMain` како би избегао трке током иницијализације.<sup>[[11]](#references)</sup> Испразните кеш инструкција након уписивања кода, а пре његовог извршавања.<sup>[[13]](#references)</sup>
 
-Da biste rekonstruisali ovaj tok tokom reverznog inženjerstva, postavite prekid na first-chance guard-page violations i access violations, pregledajte zapis izuzetka, a zatim prosledite događaj rukovaocu aplikacije pomoću `gn`.<sup>[[14]](#references)[[16]](#references)[[17]](#references)</sup> Upotrebite `!vprot` nad adresom kojoj se pristupalo da biste pregledali trenutnu zaštitu njene stranice.<sup>[[15]](#references)</sup>
+Да бисте реконструисали овај ток приликом реверзног инжењеринга, поставите прекидне тачке на кршења заштите страница и кршења приступа која се јављају при првом проласку, прегледајте запис изузетка, а затим проследите догађај руковаоцу апликације командом `gn`.<sup>[[14]](#references)[[16]](#references)[[17]](#references)</sup> Помоћу команде `!vprot` над адресом којој се приступало проверите тренутну заштиту њене странице.<sup>[[15]](#references)</sup>
 
 ```text
 sxe 80000001
@@ -54,11 +54,11 @@ sxe av
 gn
 ```
 
-Nakon što rukovalac materijalizuje stranicu, izbacite njene bajtove i uporedite ih sa slikom datoteke.<sup>[[11]](#references)</sup> Naknadni `!vprot` ne može da dokaže da je stranica prethodno bila zaštićena, jer je stanje zaštite jednokratno.<sup>[[11]](#references)[[12]](#references)</sup> Sužavajte filtere izuzetaka ili tačke prekida rukovaoca kada saznate relevantni opseg slike kako biste izbegli nepovezane greške.<sup>[[16]](#references)</sup> Pogledajte [automatizaciju izuzetaka u WinDbg-u](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception) za podešavanje filtera.<sup>[[16]](#references)</sup>
+Након што руковалац материјализује страницу, направите дамп њених бајтова и упоредите их са сликом датотеке.<sup>[[11]](#references)</sup> Накнадна провера командом `!vprot` не може да докаже да је страница претходно била заштићена заставицом guard, јер је та заштита једнократна.<sup>[[11]](#references)[[12]](#references)</sup> Када утврдите релевантни опсег слике, сузите филтере за изузетке или прекидне тачке у руковаоцу да бисте избегли неповезане грешке.<sup>[[16]](#references)</sup> Погледајте [Аутоматизација изузетака у WinDbg-у](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception) за подешавање филтера.<sup>[[16]](#references)</sup>
 
-## Trap Flag kao mehanizam kontrole zavisan od debuggera
+## <span class="translation-source-anchor" id="trap-flag-as-a-debugger-dependent-gate"></span>Заставица Trap као механизам зависан од програма за отклањање грешака
 
-Bit `0x100` u `EFLAGS`/`RFLAGS` je Trap Flag (TF). Njegovo postavljanje izaziva `STATUS_SINGLE_STEP` (`0x80000004`) na sledećoj granici instrukcije. Grana VEH ili SEH može da razlikuje događaj single-step koji je prosleđen aplikaciji od onog koji je obradio debugger, ali to je **heuristika kojom upravlja pravilo za izuzetke u debuggeru**, a ne pouzdan dokaz da debugger postoji.<sup>[[2]](#references)[[8]](#references)[[9]](#references)</sup>
+Бит `0x100` у `EFLAGS`/`RFLAGS` је заставица Trap (TF). Њеним постављањем се на граници следеће инструкције изазива `STATUS_SINGLE_STEP` (`0x80000004`). Грана VEH или SEH може да разликује догађај једног корака прослеђен апликацији од оног који је обрадио програм за отклањање грешака, али то је **хеуристика којом управља политика обраде изузетака програма за отклањање грешака**, а не поуздан доказ да је програм за отклањање грешака присутан.<sup>[[2]](#references)[[8]](#references)[[9]](#references)</sup>
 
 ```asm
 pushfq
@@ -66,25 +66,25 @@ or qword ptr [rsp], 100h
 popfq
 ```
 
-Ako handler želi samo jedan korak, obrišite `0x100` u polju `EFlags` konteksta koji se nastavlja, pa nastavite. Takođe razlikujte korake pokrenute pomoću TF-a od događaja hardverskih breakpointova proverom adrese okidača i stanja za otklanjanje grešaka; oba se mogu pojaviti kao `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> Za WinDbg `sxe`, `sxd` i `sxi` postavke za first-/second-chance izuzetke pogledajte [automatizaciju izuzetaka u WinDbg-u](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
+Ако руковалац жели само један корак, пре наставка обришите `0x100` у настављеном контексту, у пољу `EFlags`. Такође разликујте кораке изазване TF-ом од догађаја хардверске прекидне тачке тако што ћете проверити адресу која је изазвала догађај и стање за отклањање грешака; оба могу да се појаве као `EXCEPTION_SINGLE_STEP`.<sup>[[8]](#references)[[9]](#references)</sup> За WinDbg-ове поставке `sxe`, `sxd` и `sxi` за први и други пролаз, погледајте [Аутоматизација изузетака у WinDbg-у](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception).
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Check Point Research - Anti-Debug: Izuzeci](https://anti-debug.checkpoint.com/techniques/exceptions.html)
-- [2] [Microsoft Learn - Obrada izuzetaka u debugger-u](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)
-- [3] [Microsoft Learn - AddVectoredExceptionHandler](https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-addvectoredexceptionhandler)
-- [4] [Microsoft Learn - Obrada vektorskih izuzetaka](https://learn.microsoft.com/en-us/windows/win32/debug/vectored-exception-handling)
-- [5] [Microsoft Learn - Obrada izuzetaka x64 arhitekture](https://learn.microsoft.com/en-us/cpp/build/exception-handling-x64?view=msvc-170)
-- [6] [Microsoft Learn - !exchain](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-exchain)
-- [7] [Microsoft Learn - Korišćenje obrađivača vektorskih izuzetaka](https://learn.microsoft.com/en-us/windows/win32/debug/using-a-vectored-exception-handler)
-- [8] [Check Point Research - Anti-Debug: Assembler instrukcije](https://anti-debug.checkpoint.com/techniques/assembly.html)
-- [9] [Microsoft Learn - x86 arhitektura](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/x86-architecture)
-- [10] [Microsoft Learn - EXCEPTION_RECORD](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-exception_record)
-- [11] [Eidolon - Učitavanje slike pokrenuto greškom](https://github.com/rafaelwdornelas/Eidolon)
-- [12] [Microsoft Learn - Kreiranje zaštitnih stranica](https://learn.microsoft.com/en-us/windows/win32/memory/creating-guard-pages)
-- [13] [Microsoft Learn - VirtualProtect](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect)
-- [14] [Microsoft Learn - .exr (Prikaz zapisa izuzetka)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-exr--display-exception-record-)
-- [15] [Microsoft Learn - !vprot](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-vprot)
-- [16] [Microsoft Learn - sx filteri izuzetaka](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)
-- [17] [Microsoft Learn - gn (Nastavak nakon neobrađenog izuzetka)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/gn--gn--go-with-exception-not-handled-)
+- [1] [Check Point Research — Анти-откривање програма за отклањање грешака: изузеци](https://anti-debug.checkpoint.com/techniques/exceptions.html)
+- [2] [Microsoft Learn — Обрада изузетака у програму за отклањање грешака](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)
+- [3] [Microsoft Learn — AddVectoredExceptionHandler](https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-addvectoredexceptionhandler)
+- [4] [Microsoft Learn - Векторизовано руковање изузецима](https://learn.microsoft.com/en-us/windows/win32/debug/vectored-exception-handling)
+- [5] [Microsoft Learn - руковање изузецима x64](https://learn.microsoft.com/en-us/cpp/build/exception-handling-x64?view=msvc-170)
+- [6] [Microsoft Learn - !razmena](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-exchain)
+- [7] [Microsoft Learn - Коришћење векторизованог руковаоца изузецима](https://learn.microsoft.com/en-us/windows/win32/debug/using-a-vectored-exception-handler)
+- [8] [Check Point Research - Заштита од откривања дебагера: асемблерске инструкције](https://anti-debug.checkpoint.com/techniques/assembly.html)
+- [9] [Microsoft Learn - Архитектура x86](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/x86-architecture)
+- [10] [Microsoft Learn – EXCEPTION_RECORD](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-exception_record)
+- [11] [Eidolon - Учитавање слика покренуто грешком](https://github.com/rafaelwdornelas/Eidolon)
+- [12] [Microsoft Learn - Креирање заштитних страница](https://learn.microsoft.com/en-us/windows/win32/memory/creating-guard-pages)
+- [13] [Microsoft Learn – VirtualProtect](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect)
+- [14] [Microsoft Learn - .exr (приказ записа о изузетку)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-exr--display-exception-record-)
+- [15] [Microsoft učenje - !vprot](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-vprot)
+- [16] [Microsoft Learn - филтери изузетака sx](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)
+- [17] [Microsoft Learn - gn (настави са необрађеним изузетком)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/gn--gn--go-with-exception-not-handled-)
 {{#include ../banners/hacktricks-training.md}}

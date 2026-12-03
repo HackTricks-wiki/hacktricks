@@ -1,122 +1,122 @@
-# AD sertifikati
+# <span class="translation-source-anchor" id="ad-certificates"></span>AD сертификати
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Uvod
+## <span class="translation-source-anchor" id="introduction"></span>Uvod
 
-### Komponente sertifikata
+### <span class="translation-source-anchor" id="components-of-a-certificate"></span>Компоненте сертификата
 
-- **Subject** sertifikata označava njegovog vlasnika.
-- **Public Key** je povezan sa privatno čuvanim ključem kako bi se sertifikat povezao sa svojim pravim vlasnikom.
-- **Validity Period**, definisan datumima **NotBefore** i **NotAfter**, označava period važenja sertifikata.
-- Jedinstveni **Serial Number**, koji dodeljuje sertifikaciono telo (CA), identifikuje svaki sertifikat.
-- **Issuer** označava CA koji je izdao sertifikat.
-- **SubjectAlternativeName** omogućava dodavanje imena za subject, čime se povećava fleksibilnost identifikacije.
-- **Basic Constraints** označava da li je sertifikat namenjen CA-u ili krajnjem entitetu i definiše ograničenja upotrebe.
-- **Extended Key Usages (EKUs)** određuju konkretne namene sertifikata, kao što su potpisivanje koda ili šifrovanje e-pošte, pomoću identifikatora objekata (OID-ova).
-- **Signature Algorithm** navodi metod za potpisivanje sertifikata.
-- **Signature**, kreiran privatnim ključem izdavaoca, garantuje autentičnost sertifikata.<sup>[[4]](#references)</sup>
+- **Субјект** сертификата означава његовог власника.
+- **Јавни кључ** је упарен са приватним кључем како би се сертификат повезао са његовим правим власником.
+- **Период важења**, дефинисан датумима **NotBefore** и **NotAfter** , означава период током којег је сертификат важећи.
+- Јединствени **серијски број**, који додељује сертификационо тело (CA), идентификује сваки сертификат.
+- **Издавалац** означава CA које је издало сертификат.
+- **SubjectAlternativeName** омогућава навођење додатних имена за субјект, чиме се повећава флексибилност идентификације.
+- **Основна ограничења** одређују да ли је сертификат намењен CA-у или крајњем ентитету и дефинишу ограничења његове употребе.
+- **Проширене употребе кључа (EKU)** дефинишу посебне намене сертификата, попут потписивања кода или шифровања е-поште, помоћу идентификатора објеката (OID-ова).
+- **Алгоритам потписа** наводи метод којим се сертификат потписује.
+- **Потпис**, креиран помоћу приватног кључа издаваоца, гарантује аутентичност сертификата.<sup>[[4]](#references)</sup>
 
-### Posebna razmatranja
+### <span class="translation-source-anchor" id="special-considerations"></span>Посебна разматрања
 
-- **Subject Alternative Names (SANs)** proširuju primenljivost sertifikata na više identiteta, što je ključno za servere sa više domena. Bezbedni postupci izdavanja su od suštinskog značaja za sprečavanje rizika od lažnog predstavljanja koje napadači mogu ostvariti manipulacijom specifikacijom SAN-a.<sup>[[4]](#references)</sup>
+- **Алтернативна имена субјекта (SAN-ови)** проширују применљивост сертификата на више идентитета, што је кључно за сервере са више домена. Безбедни поступци издавања су од суштинског значаја за спречавање ризика од лажног представљања, које нападачи могу да изведу манипулацијом спецификацијом SAN-а.<sup>[[4]](#references)</sup>
 
-### Sertifikaciona tela (CA) u Active Directory (AD)
+### <span class="translation-source-anchor" id="certificate-authorities-cas-in-active-directory-ad"></span>Сертификациона тела (CA) у Active Directory-ју (AD)
 
-AD CS prepoznaje CA sertifikate u AD forest-u putem namenski određenih kontejnera, od kojih svaki ima jedinstvenu ulogu:<sup>[[4]](#references)</sup>
+AD CS препознаје сертификате CA-а у AD шуми преко наменских контејнера, од којих сваки има посебну улогу:<sup>[[4]](#references)</sup>
 
-- Kontejner **Certification Authorities** sadrži pouzdane root CA sertifikate.
-- Kontejner **Enrolment Services** sadrži podatke o Enterprise CA-ovima i njihovim certificate templates.
-- Objekat **NTAuthCertificates** sadrži CA sertifikate ovlašćene za AD autentifikaciju.
-- Kontejner **AIA (Authority Information Access)** omogućava proveru lanca sertifikata pomoću intermediate i cross CA sertifikata.
+- Контејнер **Certification Authorities** садржи поуздане сертификате основних CA-а.
+- Контејнер **Enrolment Services** садржи детаље о корпоративним CA-овима и њиховим предлошцима сертификата.
+- Објекат **NTAuthCertificates** садржи сертификате CA-а овлашћене за AD аутентификацију.
+- Контејнер **AIA (Authority Information Access)** омогућава проверу ланца сертификата помоћу сертификата посредничких и унакрсних CA-а.
 
-### Dobavljanje sertifikata: tok zahteva klijentskog sertifikata
+### <span class="translation-source-anchor" id="certificate-acquisition-client-certificate-request-flow"></span>Преузимање сертификата: ток захтева за клијентски сертификат
 
-1. Proces zahteva počinje tako što klijenti pronalaze Enterprise CA.
-2. Nakon generisanja para javnog i privatnog ključa, kreira se CSR koji sadrži javni ključ i druge podatke.
-3. CA proverava CSR u odnosu na dostupne certificate templates i izdaje sertifikat na osnovu dozvola template-a.
+1. Процес захтева почиње тако што клијенти проналазе корпоративни CA.
+2. Након генерисања пара јавног и приватног кључа, креира се CSR који садржи јавни кључ и друге детаље.
+3. CA proverava CSR u odnosu na dostupne predloške sertifikata i izdaje sertifikat na osnovu dozvola predloška.
 4. Po odobrenju, CA potpisuje sertifikat svojim privatnim ključem i vraća ga klijentu.<sup>[[4]](#references)</sup>
 
-### Certificate templates
+### <span class="translation-source-anchor" id="certificate-templates"></span>Predlošci sertifikata
 
-Ovi template-i, definisani u AD-ju, navode postavke i дозволе за издавање сертификата, укључујући дозвољене EKU-ове и права за уписивање или измену. Они су кључни за управљање приступом услугама сертификата.<sup>[[4]](#references)</sup>
+Definisani u AD-u, ovi predlošci određuju podešavanja i dozvole za izdavanje sertifikata, uključujući dozvoljene EKU-ove i prava za upisivanje ili izmenu, koja su ključna za upravljanje pristupom uslugama sertifikovanja.<sup>[[4]](#references)</sup>
 
-**Верзија шеме template-а је важна.** Наслеђени **v1** template-и (на пример, уграђени **WebServer** template) немају неколико савремених опција за спровођење смерница. Истраживање **ESC15/EKUwu** показало је да на **v1 template-има** подносилац захтева може да угради **Application Policies/EKUs** у CSR, који имају **предност над** EKU-овима конфигурисаним у template-у. То омогућава добијање сертификата за client-auth, enrollment agent или потписивање кода само уз права за уписивање. Дајте предност **v2/v3 template-има**, уклоните подразумеване v1 template-е или их замените, и строго ограничите EKU-ове на предвиђену намену.<sup>[[1]](#references)</sup>
+**Važna je verzija šeme predloška.** Zastareli predlošci **v1** (na primer, ugrađeni predložak **WebServer** ) nemaju nekoliko savremenih opcija za sprovođenje pravila. Istraživanje **ESC15/EKUwu** pokazalo je da kod **predložaka v1** podnosilac zahteva može u CSR da ugradi **Application Policies/EKU-ove** koji imaju **prednost u odnosu na** EKU-ove podešene u predlošku, što omogućava izdavanje sertifikata za autentifikaciju klijenta, agenta za upisivanje, ili potpisivanje koda, uz samo prava za upisivanje. Dajte prednost **predlošcima v2/v3**, uklonite ili zamenite podrazumevane predloške v1 i precizno ograničite EKU-ove na predviđenu namenu.<sup>[[1]](#references)</sup>
 
-## Уписивање сертификата
+## <span class="translation-source-anchor" id="certificate-enrollment"></span>Upisivanje sertifikata
 
-Процес уписивања сертификата покреће администратор који **креира certificate template**, а затим га **објављује** Enterprise Certificate Authority (CA). Тако template постаје доступан клијентима за уписивање. То се постиже додавањем имена template-а у поље `certificatetemplates` објекта Active Directory.<sup>[[4]](#references)</sup>
+Postupak upisivanja sertifikata pokreće administrator koji **kreira predložak sertifikata**, a zatim ga **objavljuje** Enterprise Certificate Authority (CA). Time predložak postaje dostupan klijentima za upisivanje. To se postiže dodavanjem naziva predloška u polje `certificatetemplates` objekta u Active Directory-ju.<sup>[[4]](#references)</sup>
 
-Да би клијент могао да затражи сертификат, морају му бити додељена **права за уписивање**. Ова права су дефинисана безбедносним дескрипторима на certificate template-у и самом Enterprise CA-у. Да би захтев био успешан, дозволе морају бити додељене на обе локације.<sup>[[4]](#references)</sup>
+Da bi klijent mogao da zatraži sertifikat, moraju mu se dodeliti **prava za upisivanje** . Ta prava su definisana bezbednosnim deskriptorima predloška sertifikata i same Enterprise CA. Dozvole moraju biti dodeljene na obe lokacije da bi zahtev bio uspešan.<sup>[[4]](#references)</sup>
 
-### Права за уписивање template-а
+### <span class="translation-source-anchor" id="template-enrollment-rights"></span>Prava za upisivanje u predložak
 
-Ова права су наведена преко Access Control Entries (ACE-ова), који дефинишу дозволе као што су:<sup>[[4]](#references)</sup>
+Ova prava se navode pomoću stavki za kontrolu pristupa (ACE), koje definišu dozvole kao što su:<sup>[[4]](#references)</sup>
 
-- Права **Certificate-Enrollment** и **Certificate-AutoEnrollment**, свако повезано са одређеним GUID-овима.
-- **ExtendedRights**, која омогућавају сва проширена права.
-- **FullControl/GenericAll**, која обезбеђују потпуну контролу над template-ом.
+- Prava **Certificate-Enrollment** i **Certificate-AutoEnrollment** , od kojih je svako povezano sa određenim GUID-ovima.
+- **ExtendedRights**, koja omogućavaju sve proširene dozvole.
+- **FullControl/GenericAll**, koja omogućavaju potpunu kontrolu nad predloškom.
 
-### Права за уписивање на Enterprise CA-у
+### <span class="translation-source-anchor" id="enterprise-ca-enrollment-rights"></span>Prava za upisivanje u Enterprise CA
 
-Права CA-а наведена су у његовом безбедносном дескриптору, којем се може приступити преко конзоле за управљање Certificate Authority. Нека подешавања чак омогућавају корисницима са ниским привилегијама даљински приступ, што може представљати безбедносни ризик.<sup>[[4]](#references)</sup>
+Prava CA opisana su u njenom bezbednosnom deskriptoru, kojem se može pristupiti putem konzole za upravljanje Certificate Authority. Neka podešavanja čak omogućavaju udaljeni pristup korisnicima sa ograničenim privilegijama, što može predstavljati bezbednosni rizik.<sup>[[4]](#references)</sup>
 
-### Додатне контроле издавања
+### <span class="translation-source-anchor" id="additional-issuance-controls"></span>Dodatne kontrole izdavanja
 
-Могу се применити одређене контроле, као што су:<sup>[[4]](#references)</sup>
+Mogu se primeniti određene kontrole, kao što su:<sup>[[4]](#references)</sup>
 
-- **Одобрење менаџера**: Захтеви остају на чекању док их не одобри менаџер сертификата.
-- **Агенти за уписивање и овлашћени потписи**: Одређују број потребних потписа на CSR-у и неопходне OID-ове Application Policy-ја.
+- **Odobrenje rukovodioca**: Zahtevi ostaju na čekanju dok ih ne odobri rukovodilac sertifikata.
+- **Agenti za upisivanje i ovlašćeni potpisi**: Određuju broj potrebnih potpisa na CSR-u i neophodne OID-ove pravila za aplikacije.
 
-### Методе за захтевање сертификата
+### <span class="translation-source-anchor" id="methods-to-request-certificates"></span>Načini podnošenja zahteva za sertifikate
 
-Сертификати се могу захтевати преко:<sup>[[4]](#references)</sup>
+Sertifikati se mogu zatražiti putem:<sup>[[4]](#references)</sup>
 
-1. **Windows Client Certificate Enrollment Protocol** (MS-WCCE), помоћу DCOM интерфејса.
-2. **ICertPassage Remote Protocol** (MS-ICPR), преко именованих цеви или TCP/IP-а.
-3. **Веб-интерфејса за уписивање сертификата**, уз инсталирану улогу Certificate Authority Web Enrollment.
-4. **Certificate Enrollment Service** (CES), у комбинацији са услугом Certificate Enrollment Policy (CEP).
-5. **Network Device Enrollment Service** (NDES) за мрежне уређаје, помоћу протокола Simple Certificate Enrollment Protocol (SCEP).
+1. **Protokola za upis klijentskih sertifikata u Windowsu** (MS-WCCE), korišćenjem DCOM interfejsa.
+2. **Udaljenog protokola ICertPassage** (MS-ICPR), putem imenovanih cevi ili TCP/IP-a.
+3. **Veb-interfejsa za upis sertifikata**, uz instaliranu ulogu Certificate Authority Web Enrollment.
+4. **Usluge za upis sertifikata** (CES), u kombinaciji sa uslugom Certificate Enrollment Policy (CEP).
+5. **Usluge za upis mrežnih uređaja** (NDES) za mrežne uređaje, korišćenjem protokola Simple Certificate Enrollment Protocol (SCEP).
 
-Корисници оперативног система Windows могу да захтевају сертификате и преко GUI-ја (`certmgr.msc` или `certlm.msc`) или алатки командне линије (`certreq.exe` или PowerShell команде `Get-Certificate`).
+Korisnici Windowsa mogu da zatraže sertifikate i putem grafičkog interfejsa (`certmgr.msc` ili `certlm.msc`) ili alatki komandne linije (`certreq.exe` ili komande PowerShell-a `Get-Certificate`).
 
 ```bash
 # Example of requesting a certificate using PowerShell
 Get-Certificate -Template "User" -CertStoreLocation "cert:\\CurrentUser\\My"
 ```
 
-## Autentikacija sertifikatom
+## <span class="translation-source-anchor" id="certificate-authentication"></span>Autentifikacija sertifikatom
 
-Active Directory (AD) podržava autentikaciju sertifikatom, prvenstveno koristeći protokole **Kerberos** i **Secure Channel (Schannel)**.<sup>[[4]](#references)</sup>
+Active Directory (AD) podržava autentifikaciju sertifikatom, prvenstveno koristeći protokole **Kerberos** i **Secure Channel (Schannel)** .<sup>[[4]](#references)</sup>
 
-### Proces Kerberos autentikacije
+### <span class="translation-source-anchor" id="kerberos-authentication-process"></span>Proces Kerberos autentifikacije
 
-U procesu Kerberos autentikacije, zahtev korisnika za Ticket Granting Ticket (TGT) potpisuje se **privatnim ključem** korisnikovog sertifikata. Ovaj zahtev prolazi kroz nekoliko provera koje obavlja kontroler domena, uključujući proveru **validnosti**, **putanje** i **statusa opoziva** sertifikata. Provere obuhvataju i potvrdu da sertifikat potiče iz pouzdanog izvora, kao i proveru da li je izdavalac prisutan u **NTAUTH certificate store**. Uspešne provere rezultuju izdavanjem TGT-a. Objekat **`NTAuthCertificates`** u AD-u nalazi se na:
+U procesu Kerberos autentifikacije, zahtev korisnika za Ticket Granting Ticket (TGT) potpisuje se **privatnim ključem** korisnikovog sertifikata. Kontroler domena obavlja nekoliko provera ovog zahteva, uključujući **važenje**, **lanac sertifikata** i **status opoziva** sertifikata. Provere obuhvataju i potvrdu da sertifikat potiče iz pouzdanog izvora, kao i proveru da li je izdavalac prisutan u **skladištu sertifikata NTAUTH**. Uspešno obavljene provere dovode do izdavanja TGT-a. Objekat **`NTAuthCertificates`** u AD-u, koji se nalazi na adresi:
 
 ```bash
 CN=NTAuthCertificates,CN=Public Key Services,CN=Services,CN=Configuration,DC=<domain>,DC=<com>
 ```
 
-ključna je za uspostavljanje poverenja pri autentifikaciji pomoću sertifikata.<sup>[[4]](#references)</sup>
+ima ključnu ulogu u uspostavljanju poverenja za autentifikaciju sertifikatom.<sup>[[4]](#references)</sup>
 
-Od uvođenja **KB5014754**, moderna Kerberos autentifikacija pomoću sertifikata uglavnom se odnosi na **snagu mapiranja**, a ne samo na EKU-ove.<sup>[[2]](#references)</sup> U ojačanim šumama:
+Od uvođenja ažuriranja **KB5014754** , savremena Kerberos autentifikacija sertifikatima uglavnom zavisi od **jačine mapiranja**, a ne samo od EKU-ova.<sup>[[2]](#references)</sup> U ojačanim šumama:
 
-- Sertifikat koji sadrži samo **UPN/DNS SAN** možda više nije dovoljan za prijavu.
-- KDC daje prednost **jakom povezivanju**, obično putem **SID bezbednosnog proširenja** (`1.3.6.1.4.1.311.25.2`) ili jakog eksplicitnog mapiranja u `altSecurityIdentities`.
-- Ako sertifikat nema jako mapiranje, DC-ovi beleže **Kdcsvc Event ID 39/41** u režimu kompatibilnosti i odbijaju autentifikaciju u režimu sprovođenja.
-- U kombinovanim napadnim putanjama bitni su **ESC9/ESC16** jer uklanjaju SID proširenje iz izdatih sertifikata; operateri se zatim oslanjaju na eksplicitna mapiranja ili SAN URL SID formate kada ih napadna putanja podržava.
+- Sertifikat koji sadrži samo **UPN/DNS SAN** možda više nije dovoljan za prijavljivanje.
+- KDC daje prednost **čvrstom povezivanju**, obično putem **bezbednosnog proširenja SID** (`1.3.6.1.4.1.311.25.2`) ili čvrstog eksplicitnog mapiranja u `altSecurityIdentities`.
+- Ako sertifikatu nedostaje čvrsto mapiranje, kontroleri domena u režimu kompatibilnosti beleže **Kdcsvc događaj ID 39/41** , a u režimu sprovođenja odbijaju autentifikaciju.
+- U kombinovanim napadnim putanjama važni su **ESC9/ESC16** jer uklanjaju SID proširenje iz izdatih sertifikata; napadači se zatim oslanjaju na eksplicitna mapiranja ili URL formate SAN SID-a tamo gde ih napadna putanja podržava.
 
-### Autentifikacija pomoću Secure Channel (Schannel)
+### <span class="translation-source-anchor" id="secure-channel-schannel-authentication"></span>Autentifikacija putem Secure Channel (Schannel)
 
-Schannel omogućava bezbedne TLS/SSL veze. Tokom rukovanja klijent predstavlja sertifikat koji, ako je uspešno validiran, odobrava pristup.<sup>[[5]](#references)</sup> Mapiranje sertifikata na AD nalog može da obuhvati Kerberos funkciju **S4U2Self** ili **Subject Alternative Name (SAN)** sertifikata, između ostalih metoda.<sup>[[4]](#references)</sup>
+Schannel omogućava bezbedne TLS/SSL veze. Tokom rukovanja, klijent predstavlja sertifikat koji, ako se uspešno proveri, omogućava pristup.<sup>[[5]](#references)</sup> Mapiranje sertifikata na AD nalog može da obuhvati Kerberosovu funkciju **S4U2Self** ili **alternativno ime subjekta (SAN)** u sertifikatu, između ostalih metoda.<sup>[[4]](#references)</sup>
 
-Schannel je ujedno i praktična rezervna opcija kada **PKINIT** nije dostupan. Na primer, ako kontroler domena nema odgovarajući sertifikat **Smart Card Logon**, `certipy auth`/PKINIT alati možda neće moći da pribave TGT, ali isti sertifikat i dalje može da se koristi za autentifikaciju i LDAP operacije preko **LDAPS** ili **LDAP StartTLS**.
+Schannel je ujedno praktična rezervna opcija kada **PKINIT** nije dostupan. На пример, ако контролер домена нема одговарајући сертификат **Smart Card Logon** , алати `certipy auth`/PKINIT можда неће успети да прибаве TGT, али се исти сертификат и даље може користити за аутентификацију и LDAP операције преко **LDAPS** или **LDAP StartTLS** .
 
-### Enumeracija AD Certificate Services
+### <span class="translation-source-anchor" id="ad-certificate-services-enumeration"></span>Набрајање AD Certificate Services
 
-Certificate Services u AD-u mogu se enumerisati pomoću LDAP upita, koji otkrivaju informacije o **Enterprise Certificate Authorities (CA)** i njihovim konfiguracijama. Ovome može da pristupi svaki korisnik autentifikovan na domenu, bez posebnih privilegija.<sup>[[4]](#references)</sup> Alati kao što su **[Certify](https://github.com/GhostPack/Certify)** i **[Certipy](https://github.com/ly4k/Certipy)** koriste se za enumeraciju i procenu ranjivosti u AD CS okruženjima.<sup>[[6]](#references)</sup>
+AD-ове услуге сертификата могу се набројати помоћу LDAP упита, чиме се откривају информације о **Enterprise Certificate Authorities (CA)** и њиховим конфигурацијама. Ово је доступно сваком кориснику који је аутентификован на домену, без посебних привилегија.<sup>[[4]](#references)</sup> Алати као што су **[Certify](https://github.com/GhostPack/Certify)** и **[Certipy](https://github.com/ly4k/Certipy)** користе се за набрајање и процену рањивости у AD CS окружењима.<sup>[[6]](#references)</sup>
 
-Komande za korišćenje ovih alata uključuju:
+Команде за коришћење ових алата обухватају:
 
 ```bash
 # Enumerate trusted root CA certificates, Enterprise CAs, and web endpoints
@@ -146,9 +146,9 @@ certutil.exe -TCAInfo
 certutil -v -dstemplate
 ```
 
-### Zastavice za enumeraciju u Certify-ju i PKINIT pomoću Rubeus-a
+### <span class="translation-source-anchor" id="certify-enumeration-flags-and-pkinit-with-rubeus"></span>Заставице за набрајање у Certify-ју и PKINIT помоћу Rubeus-а
 
-Sledeće varijante Certify komandi zadržavaju zasebne filtere i opcije izlaza.<sup>[[6]](#references)</sup>
+Следеће варијанте команде Certify задржавају своје засебне филтере и опције за излаз.<sup>[[6]](#references)</sup>
 
 ```bash
 # Enumerate trusted root CA certificates, Enterprise CAs and HTTP enrollment endpoints
@@ -174,62 +174,62 @@ certutil.exe -TCAInfo
 certutil -v -dstemplate
 ```
 
-Rubeus može da koristi i PFX sertifikat zaštićen lozinkom za PKINIT autentifikaciju i zatraži TGT. Opcioni prekidač `/getcredentials` zahteva U2U servisni tiket i pokušava da oporavi NT hash naloga:<sup>[[7]](#references)</sup>
+Rubeus такође може да користи PFX сертификат заштићен лозинком за PKINIT аутентификацију и да затражи TGT. Опциони прекидач `/getcredentials` тражи U2U сервисну карту и покушава да поврати NT хеш налога:<sup>[[7]](#references)</sup>
 
 ```powershell
 Rubeus.exe asktgt /user:<USER> /certificate:C:\temp\leaked.pfx /password:<PFX_PASSWORD> /getcredentials /ptt
 ```
 
-Za zloupotrebu predložaka i CA specifičnu za ESC, pogledajte [AD CS Domain Escalation](ad-certificates/domain-escalation.md).
+За злоупотребу шаблона и CA специфичну за ESC погледајте [Ескалација привилегија у AD CS домену](ad-certificates/domain-escalation.md).
 
 ---
 
-## Nedavne ranjivosti i bezbednosna ažuriranja (2022-2025)
+## <span class="translation-source-anchor" id="recent-vulnerabilities--security-updates-2022-2025"></span>Недавне рањивости и безбедносне исправке (2022–2025)
 
-| Godina | ID / Naziv | Uticaj | Ključne napomene |
+| Godina | ИД / Назив | Утицај | Кључни закључци |
 |------|-----------|--------|----------------|
-| 2022 | **CVE-2022-26923** – „Certifried“ / ESC6 | *Eskalacija privilegija* lažiranjem sertifikata naloga računara tokom PKINIT-a. | Ispravka je uključena u bezbednosna ažuriranja od **10. maja 2022.** Kontrole za reviziju i snažno mapiranje uvedene su putem **KB5014754**; okruženja bi sada trebalo da budu u režimu *Full Enforcement*.  |
-| 2023 | **CVE-2023-35350 / 35351** | *Daljinsko izvršavanje koda* u ulogama AD CS Web Enrollment (certsrv) i CES. | Javno dostupnih PoC-ova ima malo, ali su ranjive IIS komponente često izložene unutar mreže. Ispravka je dostupna od izdanja Patch Tuesday iz **jula 2023.**  |
-| 2024 | **CVE-2024-49019** – „EKUwu“ / ESC15 | Na **v1 predlošcima**, podnosilac zahteva sa pravima za upisivanje može da ugradi **Application Policies/EKUs** u CSR, koje imaju prednost nad EKU-ovima predloška, čime se dobijaju sertifikati za client-auth, enrollment agent ili potpisivanje koda. | Ispravljeno od **12. novembra 2024.** Zamenite ili nadjačajte v1 predloške (npr. podrazumevani WebServer), ograničite EKU-ove prema nameni i ograničite prava za upisivanje. |
+| 2022 | **CVE-2022-26923** – „Certifried“ / ESC6 | *Ескалација привилегија* лажирањем сертификата налога рачунара током PKINIT аутентификације. | Исправка је укључена у безбедносне исправке од **10. маја 2022.** Контроле ревизије и строгог мапирања уведене су кроз **KB5014754**; окружења би сада требало да буду у режиму *Full Enforcement* .  |
+| 2023 | **CVE-2023-35350 / 35351** | *Даљинско извршавање кода* у AD CS улогама Web Enrollment (certsrv) и CES. | Јавно доступни PoC примери су малобројни, али су рањиве IIS компоненте често изложене у интерним мрежама. Исправка је објављена у оквиру Patch Tuesday-а за **јул 2023.**  |
+| 2024 | **CVE-2024-49019** – „EKUwu“ / ESC15 | У **шаблонима v1**, подносилац захтева са правима за упис може да угради **Application Policies/EKU-ове** у CSR, који имају предност над EKU-овима шаблона, чиме се добијају сертификати за аутентификацију клијента, агента за упис или потписивање кода. | Исправљено од **12. новембра 2024.**. Замените или надјачајте шаблоне v1 (нпр. подразумевани WebServer), ограничите EKU-ове на предвиђену намену и ограничите права за упис. |
 
-### Vremenska linija Microsoftovog ojačavanja bezbednosti (KB5014754)
+### <span class="translation-source-anchor" id="microsoft-hardening-timeline-kb5014754"></span>Microsoftov vremenski okvir za pooštravanje bezbednosti (KB5014754)
 
-Microsoft je uveo postepeno uvođenje u tri faze (Compatibility → Audit → Enforcement) kako bi Kerberos autentifikaciju sertifikatima udaljio od slabih implicitnih mapiranja. Od **11. februara 2025.**, kontroleri domena automatski prelaze na **Full Enforcement** ako vrednost registra `StrongCertificateBindingEnforcement` nije podešena. Microsoft je kasnije ažurirao vremensku liniju tako da povratak u režim kompatibilnosti ostaje moguć do bezbednosnog ažuriranja od **9. septembra 2025.**<sup>[[2]](#references)</sup> Administratori bi trebalo da:
+Microsoft je uveo uvođenje u tri faze (Kompatibilnost → Revizija → Sprovođenje) kako bi Kerberos autentifikaciju pomoću sertifikata udaljio od slabih implicitnih mapiranja. Od **11. februara 2025.**, kontroleri domena automatski prelaze u režim **potpunog sprovođenja** ako vrednost registratora `StrongCertificateBindingEnforcement` nije podešena. Microsoft je kasnije izmenio vremenski okvir tako da je povratak u režim kompatibilnosti moguć do bezbednosnog ažuriranja od **9. septembra 2025.** <sup>[[2]](#references)</sup> Administratori treba da:
 
-1. Instaliraju zakrpe na svim DC-ovima i AD CS serverima (iz maja 2022. ili novije).
-2. Tokom faze *Audit* prate Event ID 39/41 zbog slabih mapiranja.
-3. Ponovo izdaju client-auth sertifikate sa novim **SID extension** ili podese snažna ručna mapiranja pre nego što Enforcement blokira slaba mapiranja.
+1. Instaliraju zakrpe na sve kontrolere domena i AD CS servere (iz maja 2022. ili novije).
+2. Prate događaje ID 39/41 zbog slabih mapiranja tokom faze *revizije* .
+3. Ponovo izdaju sertifikate za autentifikaciju klijenata sa novim **SID proširenjem** ili konfigurišu snažna ručna mapiranja pre nego što sprovođenje blokira slaba mapiranja.
 
-### Napomene za operatere u ojačanim šumama
+### <span class="translation-source-anchor" id="operator-notes-for-hardened-forests"></span>Napomene za operatore u ojačanim šumama
 
-- **ESC1/ESC6 sami po sebi više ne obuhvataju celu priču** u okruženjima iz 2025. i novijim. Ako zatražite sertifikat za drugog principal-a, obično vam je potreban i artefakt snažnog mapiranja, kao što su SID extension ili eksplicitno mapiranje.
-- **ESC15 (EKUwu)** je najkorisniji u okruženjima bez zakrpa, jer bezazlene **v1** predloške poput **WebServer** pretvara u sertifikate sposobne za autentifikaciju ili ulogu enrollment agent-a ubacivanjem **Application Policies**. Kerberos PKINIT i dalje proverava EKU-ove, ali **LDAP Schannel** uvažava i Application Policies, pa zloupotrebe zasnovane na LDAP-u ostaju relevantne.<sup>[[1]](#references)</sup>
-- **ESC16** je podešavanje na nivou CA: ako CA globalno onemogući SID security extension, svaki izdat sertifikat prelazi na slabije ponašanje mapiranja, osim ako lanac napada ne ubaci SID u nekom drugom podržanom formatu.
-- **Prava ESC7 su različita:** dodela `ManageCA` na CA može da omogući izmene podešavanja kao što je `EDITF_ATTRIBUTESUBJECTALTNAME2` (ESC6), dok `ManageCertificates` upravlja odobravanjem zahteva. Eksplicitni Deny za prava upravitelja sertifikata može da blokira taj način odobravanja čak i kada postoji i Allow; pre povezivanja podešavanja i predložaka procenite efektivni ACL CA. Pogledajte [Microsoftovu procenu CA ACL-a](https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-edit-vulnerable-ca-setting).
-
----
-
-## Poboljšanja otkrivanja i ojačavanja bezbednosti
-
-* **Defender for Identity AD CS sensor (2023-2024)** sada prikazuje procene bezbednosnog stanja za ESC1-ESC8/ESC11 i generiše upozorenja u realnom vremenu, kao što su *„Izdavanje sertifikata za kontroler domena za sistem koji nije DC“* (ESC8) i *„Sprečavanje upisa sertifikata sa proizvoljnim Application Policies“* (ESC15). Da biste iskoristili ova otkrivanja, postavite senzore na sve AD CS servere.<sup>[[3]](#references)</sup>
-* Onemogućite opciju **“Supply in the request”** na svim predlošcima ili strogo ograničite njenu primenu; prednost dajte eksplicitno definisanim SAN/EKU vrednostima.
-* Uklonite **Any Purpose** ili **No EKU** iz predložaka, osim ako su zaista neophodni (rešava scenarije ESC2).
-* Za osetljive predloške (npr. WebServer / CodeSigning) zahtevajte **odobrenje menadžera** ili namenske tokove rada Enrollment Agent-a.
-* Ograničite web enrollment (`certsrv`) i CES/NDES krajnje tačke na pouzdane mreže ili ih postavite iza autentifikacije klijentskim sertifikatom.
-* Nametnite šifrovanje RPC enrollment-a (`certutil -setreg CA\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST`) da biste ublažili ESC11 (RPC relay). Ova zastavica je **podrazumevano uključena**, ali se često isključuje zbog zastarelih klijenata, čime se ponovo otvara rizik od relay napada.
-* Zaštitite **krajnje tačke enrollment-a zasnovane na IIS-u** (CES/Certsrv): gde je moguće, onemogućite NTLM ili zahtevajte HTTPS + Extended Protection da biste blokirali ESC8 relay napade.
-
-Procenu ESC11 obavite na hostu na kom radi CA, a koji može biti server član domena, a ne kontroler domena. Pročitajte `InterfaceFlags` aktivnog CA-a iz `HKLM\SYSTEM\CurrentControlSet\Services\CertSvc\Configuration`; vrednost koja ne može da se pročita ili nedostaje znači da je rezultat nepoznat, a ne da je RPC enkripcija sigurno onemogućena. Očišćen bit `IF_ENFORCEENCRYPTICERTREQUEST` ukazuje na konfiguraciju koju treba dalje proveriti, ali su i dalje potrebni dostupan RPC endpoint za enrollment, kredencijali podložni prinudi i upotrebljiv predložak sertifikata. Kod ESC8, sam HTTP NTLM izazov nije dovoljan: potvrdite da postoji ispravan enrollment endpoint.
+- **ESC1/ESC6 sami po sebi više nisu cela priča** u okruženjima od 2025. nadalje. Ako zatražite sertifikat za drugog glavnog korisnika, obično vam je potreban i artefakt snažnog mapiranja, kao što je SID proširenje ili eksplicitno mapiranje.
+- **ESC15 (EKUwu)** je uglavnom koristan u okruženjima bez zakrpa, jer bezopasne predloške **v1** , kao što je **WebServer** , pretvara u sertifikate sposobne za autentifikaciju ili rad kao agent za upis tako što ubacuje **Application Policies**. Kerberos PKINIT i dalje proverava EKU-ove, ali **LDAP Schannel** takođe uzima u obzir Application Policies, zbog čega zloupotreba zasnovana na LDAP-u ostaje relevantna.<sup>[[1]](#references)</sup>
+- **ESC16** je podešavanje koje važi za ceo CA: ako CA globalno onemogući bezbednosno SID proširenje, svaki izdati sertifikat vraća se na slabije ponašanje mapiranja, osim ako napadački lanac ne ubaci SID u nekom drugom podržanom formatu.
+- **Prava ESC7 su različita:** dodela prava `ManageCA` na CA može da omogući promene podešavanja kao što je `EDITF_ATTRIBUTESUBJECTALTNAME2` (ESC6), dok `ManageCertificates` upravlja odobravanjem zahteva. Eksplicitno pravilo „Odbij“ za prava upravljača sertifikatima može da blokira taj način odobravanja čak i kada postoji i pravilo „Dozvoli“; pre povezivanja podešavanja i predložaka procenite efektivnu ACL listu CA-a. Pogledajte [Microsoftovu procenu ACL liste CA-a](https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-edit-vulnerable-ca-setting).
 
 ---
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="detection--hardening-enhancements"></span>Poboljšanja otkrivanja i ojačavanja bezbednosti
 
-- [1] [EKUwu: Ne samo još jedan AD CS ESC](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
-- [2] [KB5014754: Promene autentifikacije zasnovane na sertifikatima na Windows kontrolerima domena](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
-- [3] [Procene bezbednosnog stanja sertifikata - Microsoft Defender for Identity](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
-- [4] [Certified Pre-Owned: Zloupotreba Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
-- [5] [Šta je SSL/TLS autentifikacija klijenta i kako funkcioniše?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
+* **Senzor AD CS za Defender for Identity (2023–2024)** sada prikazuje procene bezbednosnog stanja za ESC1–ESC8/ESC11 i generiše upozorenja u realnom vremenu, kao što su *„Izdavanje sertifikata kontrolera domena za računar koji nije kontroler domena“* (ESC8) i *„Sprečavanje upisa sertifikata sa proizvoljnim pravilima aplikacije“* (ESC15). Uverite se da su senzori instalirani na svim AD CS serverima kako biste iskoristili prednosti ovih otkrivanja.<sup>[[3]](#references)</sup>
+* Onemogućite opciju **„Navedite u zahtevu“** u svim predlošcima ili strogo ograničite njenu primenu; dajte prednost eksplicitno definisanim vrednostima SAN/EKU.
+* Uklonite **Any Purpose** ili **No EKU** iz predložaka, osim ako nisu apsolutno neophodni (rešava scenarije ESC2).
+* Za osetljive predloške (npr. WebServer / CodeSigning) zahtevajte **odobrenje rukovodioca** ili namenski tok rada agenta za upis.
+* Ograničite veb-upis (`certsrv`) i CES/NDES krajnje tačke na pouzdane mreže ili ih smestite iza autentifikacije klijentskim sertifikatom.
+* Nametnite šifrovanje RPC upisa (`certutil -setreg CA\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST`) da biste ublažili ESC11 (RPC relay). Ova zastavica je **podrazumevano uključena**, ali se često onemogućava za zastarele klijente, čime se ponovo otvara rizik od relay napada.
+* Обезбедите **крајње тачке за упис засноване на IIS-у** (CES/Certsrv): онемогућите NTLM где је то могуће или захтевајте HTTPS + Extended Protection да бисте блокирали ESC8 релеје.
+
+Процените ESC11 на хосту на ком је покренут CA, а који може бити сервер-члан домена, а не контролер домена. Прочитајте `InterfaceFlags` активног CA-а у `HKLM\SYSTEM\CurrentControlSet\Services\CertSvc\Configuration`; вредност која не може да се прочита или недостаје значи да је резултат непознат, а не да је RPC шифровање онемогућено. Непостављени бит `IF_ENFORCEENCRYPTICERTREQUEST` представља траг у конфигурацији, али су и даље потребни доступна крајња тачка за RPC упис, подаци за потврду идентитета који се могу изнудити и употребљив шаблон сертификата. За ESC8, сам HTTP NTLM изазов није довољан: потврдите да постоји функционална крајња тачка за упис.
+
+---
+
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [EKUwu: Није само још један AD CS ESC](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
+- [2] [KB5014754: Промене у аутентификацији заснованој на сертификатима на контролерима домена Windows-а](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
+- [3] [Процене безбедносног стања сертификата — Microsoft Defender for Identity](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
+- [4] [Certified Pre-Owned: Злоупотреба услуга сертификата Active Directory](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+- [5] [Шта је SSL/TLS аутентификација клијента и како функционише?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
 
