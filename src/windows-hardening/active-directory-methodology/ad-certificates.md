@@ -1,120 +1,120 @@
-# Vyeti vya AD
+# <span class="translation-source-anchor" id="ad-certificates"></span>Vyeti vya AD
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Utangulizi
+## <span class="translation-source-anchor" id="introduction"></span>Utangulizi
 
-### Vipengele vya Cheti
+### <span class="translation-source-anchor" id="components-of-a-certificate"></span>Vipengele vya Cheti
 
-- **Subject** ya cheti huonyesha mmiliki wake.
-- **Public Key** huunganishwa na ufunguo unaomilikiwa kwa faragha ili kuhusisha cheti na mmiliki wake halali.
-- **Validity Period**, inayobainishwa na tarehe za **NotBefore** na **NotAfter**, huonyesha muda ambao cheti ni halali.
-- **Serial Number** ya kipekee, inayotolewa na Certificate Authority (CA), hutambulisha kila cheti.
-- **Issuer** humaanisha CA iliyotoa cheti.
-- **SubjectAlternativeName** huruhusu majina ya ziada ya subject, na hivyo kuongeza unyumbufu wa utambulisho.
-- **Basic Constraints** hubainisha kama cheti ni cha CA au entity ya mwisho, na kufafanua vizuizi vya matumizi.
-- **Extended Key Usages (EKUs)** hufafanua madhumuni mahususi ya cheti, kama vile kusaini code au kusimba barua pepe, kupitia Object Identifiers (OIDs).
-- **Signature Algorithm** hubainisha mbinu ya kusaini cheti.
-- **Signature**, inayoundwa kwa kutumia private key ya issuer, huhakikisha uhalisi wa cheti.<sup>[[4]](#references)</sup>
+- **Subject** ya cheti hutambulisha mmiliki wake.
+- **Ufunguo wa Umma** huambatana na ufunguo unaomilikiwa kwa faragha ili kuunganisha cheti na mmiliki wake halali.
+- **Kipindi cha Uhalali**, kinachobainishwa na tarehe za **NotBefore** na **NotAfter** , huonyesha muda ambao cheti kinatumika.
+- **Nambari ya Utambulisho** ya kipekee, inayotolewa na Mamlaka ya Vyeti (CA), hutambulisha kila cheti.
+- **Mtoaji** humaanisha CA iliyotoa cheti.
+- **SubjectAlternativeName** huruhusu kuongeza majina ya ziada kwa subject, na hivyo kuongeza unyumbufu wa utambulisho.
+- **Vizuizi vya Msingi** hubainisha iwapo cheti ni cha CA au cha huluki ya mwisho, na hufafanua vizuizi vya matumizi.
+- **Matumizi Yaliyopanuliwa ya Ufunguo (EKUs)** hufafanua madhumuni mahususi ya cheti, kama vile kusaini msimbo au kusimba barua pepe, kupitia Vitambulishi vya Vitu (OIDs).
+- **Algoriti ya Sahihi** hubainisha mbinu ya kusaini cheti.
+- **Sahihi**, inayoundwa kwa ufunguo wa faragha wa mtoaji, huhakikisha uhalisi wa cheti.<sup>[[4]](#references)</sup>
 
-### Mambo Maalum ya Kuzingatia
+### <span class="translation-source-anchor" id="special-considerations"></span>Mambo Maalum ya Kuzingatia
 
-- **Subject Alternative Names (SANs)** huongeza matumizi ya cheti kwa utambulisho mbalimbali, jambo muhimu kwa server zenye domain nyingi. Michakato salama ya utoaji vyeti ni muhimu ili kuepuka hatari za attackers kujifanya wengine kwa kudanganya maelezo ya SAN.<sup>[[4]](#references)</sup>
+- **Majina Mbadala ya Subject (SANs)** hupanua matumizi ya cheti kwa vitambulisho vingi, jambo muhimu kwa seva zenye vikoa vingi. Michakato salama ya utoaji ni muhimu ili kuepuka hatari ya washambuliaji kujifanya wengine kwa kuchezea vipimo vya SAN.<sup>[[4]](#references)</sup>
 
-### Certificate Authorities (CAs) katika Active Directory (AD)
+### <span class="translation-source-anchor" id="certificate-authorities-cas-in-active-directory-ad"></span>Mamlaka za Vyeti (CAs) katika Active Directory (AD)
 
-AD CS hutambua vyeti vya CA katika AD forest kupitia containers maalum, ambazo kila moja ina jukumu lake:<sup>[[4]](#references)</sup>
+AD CS hutambua vyeti vya CA katika msitu wa AD kupitia kontena maalum, kila moja likiwa na jukumu lake la kipekee:<sup>[[4]](#references)</sup>
 
-- Container ya **Certification Authorities** huhifadhi vyeti vya trusted root CA.
-- Container ya **Enrolment Services** hutoa maelezo kuhusu Enterprise CAs na certificate templates zao.
-- Object ya **NTAuthCertificates** inajumuisha vyeti vya CA vilivyoidhinishwa kwa uthibitishaji wa AD.
-- Container ya **AIA (Authority Information Access)** hurahisisha uthibitishaji wa certificate chain kwa kutumia vyeti vya intermediate na cross CA.
+- Kontena la **Mamlaka za Uthibitishaji** huhifadhi vyeti vya CA za msingi zinazoaminika.
+- Kontena la **Huduma za Uandikishaji** linaeleza CAs za Enterprise na violezo vyake vya vyeti.
+- Kitu cha **NTAuthCertificates** kinajumuisha vyeti vya CA vilivyoidhinishwa kwa uthibitishaji wa AD.
+- Kontena la **AIA (Ufikiaji wa Taarifa za Mamlaka)** huwezesha uthibitishaji wa mnyororo wa vyeti kwa kutumia vyeti vya CA vya kati na vya kuvuka.
 
-### Upatikanaji wa Cheti: Mchakato wa Ombi la Cheti kutoka kwa Client
+### <span class="translation-source-anchor" id="certificate-acquisition-client-certificate-request-flow"></span>Upatikanaji wa Cheti: Mchakato wa Ombi la Cheti cha Mteja
 
-1. Mchakato wa ombi huanza kwa clients kutafuta Enterprise CA.
-2. CSR huundwa ikiwa na public key na maelezo mengine, baada ya kutengeneza jozi ya private-public key.
-3. CA hukagua CSR dhidi ya certificate templates zilizopo, kisha hutoa cheti kulingana na ruhusa za template.
-4. Baada ya kuidhinishwa, CA husaini cheti kwa kutumia private key yake na kumrudishia client.<sup>[[4]](#references)</sup>
+1. Mchakato wa ombi huanza kwa wateja kutafuta CA ya Enterprise.
+2. CSR huundwa ikiwa na ufunguo wa umma na maelezo mengine, baada ya kutengeneza jozi ya funguo za umma na za faragha.
+3. CA hutathmini CSR dhidi ya violezo vya cheti vinavyopatikana, kisha hutoa cheti kulingana na ruhusa za kiolezo.
+4. Baada ya kuidhinishwa, CA hutia saini cheti kwa kutumia ufunguo wake wa faragha na kukirejesha kwa mteja.<sup>[[4]](#references)</sup>
 
-### Certificate Templates
+### <span class="translation-source-anchor" id="certificate-templates"></span>Violezo vya Cheti
 
-Zikifafanuliwa ndani ya AD, templates hizi hubainisha mipangilio na ruhusa za kutoa vyeti, ikijumuisha EKUs zinazoruhusiwa na haki za enrollment au urekebishaji. Hili ni muhimu katika kudhibiti ufikiaji wa huduma za vyeti.<sup>[[4]](#references)</sup>
+Violezo hivi, vinavyofafanuliwa ndani ya AD, huainisha mipangilio na ruhusa za kutoa vyeti, ikijumuisha EKU zinazoruhusiwa na haki za kujiandikisha au kufanya marekebisho, ambazo ni muhimu katika kudhibiti ufikiaji wa huduma za vyeti.<sup>[[4]](#references)</sup>
 
-**Toleo la schema la template ni muhimu.** Templates za zamani za **v1** (kwa mfano, template ya ndani ya **WebServer**) hazina vidhibiti kadhaa vya kisasa vya utekelezaji. Utafiti wa **ESC15/EKUwu** ulionyesha kuwa kwenye **v1 templates**, requester anaweza kupachika **Application Policies/EKUs** kwenye CSR, ambazo **hupewa kipaumbele kuliko** EKUs zilizosanidiwa kwenye template. Hili huwezesha kupata vyeti vya client-auth, enrollment agent au code-signing kwa kutumia haki za enrollment pekee. Pendelea **v2/v3 templates**, ondoa au badilisha defaults za v1, na punguza kwa ukali EKUs ili zilingane na madhumuni yaliyokusudiwa.<sup>[[1]](#references)</sup>
+**Toleo la skima ya kiolezo ni muhimu.** Violezo vya zamani vya **v1** (kwa mfano, kiolezo kilichojengewa ndani cha **WebServer** ) havina vidhibiti kadhaa vya kisasa vya utekelezaji. Utafiti wa **ESC15/EKUwu** ulionyesha kuwa kwenye **violezo vya v1**, mwombaji anaweza kupachika **sera za programu/EKU** ndani ya CSR ambazo **hupewa kipaumbele kuliko** EKU zilizosanidiwa kwenye kiolezo, na hivyo kuwezesha vyeti vya uthibitishaji wa mteja, wakala wa uandikishaji, au kutia saini msimbo, zikiwa na haki za kujiandikisha pekee. Pendelea **violezo vya v2/v3**, ondoa au badilisha violezo-msingi vya v1, na weka EKU zenye upeo finyu unaolingana na madhumuni yaliyokusudiwa.<sup>[[1]](#references)</sup>
 
-## Uandikishaji wa Vyeti
+## <span class="translation-source-anchor" id="certificate-enrollment"></span>Uandikishaji wa Cheti
 
-Mchakato wa enrollment ya vyeti huanzishwa na administrator **anayeunda certificate template**, kisha **huchapishwa** na Enterprise Certificate Authority (CA). Hii huifanya template ipatikane kwa client enrollment; hatua hii hufanywa kwa kuongeza jina la template kwenye sehemu ya `certificatetemplates` ya object ya Active Directory.<sup>[[4]](#references)</sup>
+Mchakato wa kuandikisha vyeti huanzishwa na msimamizi ambaye **huunda kiolezo cha cheti**, kisha **huchapishwa** na Mamlaka ya Vyeti ya Biashara (CA). Hii hufanya kiolezo kipatikane kwa wateja kujiandikisha, hatua inayotekelezwa kwa kuongeza jina la kiolezo kwenye sehemu ya `certificatetemplates` ya kitu cha Active Directory.<sup>[[4]](#references)</sup>
 
-Ili client iweze kuomba cheti, ni lazima ipewe **haki za enrollment**. Haki hizi hufafanuliwa na security descriptors kwenye certificate template na Enterprise CA yenyewe. Ruhusa lazima zitolewe katika maeneo yote mawili ili ombi lifanikiwe.<sup>[[4]](#references)</sup>
+Ili mteja aweze kuomba cheti, ni lazima apewe **haki za kujiandikisha** . Haki hizi hufafanuliwa na vifafanuzi vya usalama kwenye kiolezo cha cheti na kwenye CA ya Biashara yenyewe. Ili ombi lifanikiwe, ruhusa lazima zitolewe katika maeneo yote mawili.<sup>[[4]](#references)</sup>
 
-### Haki za Enrollment za Template
+### <span class="translation-source-anchor" id="template-enrollment-rights"></span>Haki za Kujiandikisha za Kiolezo
 
-Haki hizi hubainishwa kupitia Access Control Entries (ACEs), ambazo hueleza ruhusa kama vile:<sup>[[4]](#references)</sup>
+Haki hizi hubainishwa kupitia Maingizo ya Udhibiti wa Ufikiaji (ACE), yanayofafanua ruhusa kama vile:<sup>[[4]](#references)</sup>
 
-- Haki za **Certificate-Enrollment** na **Certificate-AutoEnrollment**, kila moja ikihusishwa na GUID maalum.
+- **Certificate-Enrollment** na **Certificate-AutoEnrollment** , kila moja likihusishwa na GUID mahususi.
 - **ExtendedRights**, zinazoruhusu ruhusa zote zilizopanuliwa.
-- **FullControl/GenericAll**, zinazotoa udhibiti kamili wa template.
+- **FullControl/GenericAll**, zinazotoa udhibiti kamili wa kiolezo.
 
-### Haki za Enrollment za Enterprise CA
+### <span class="translation-source-anchor" id="enterprise-ca-enrollment-rights"></span>Haki za Kujiandikisha za CA ya Biashara
 
-Haki za CA zimebainishwa kwenye security descriptor yake, inayoweza kufikiwa kupitia console ya usimamizi ya Certificate Authority. Baadhi ya mipangilio huruhusu hata users wenye mapendeleo madogo kufikia kwa mbali, jambo linaloweza kuwa hatari ya usalama.<sup>[[4]](#references)</sup>
+Haki za CA zimeainishwa katika kifafanuzi chake cha usalama, kinachoweza kufikiwa kupitia dashibodi ya usimamizi wa Mamlaka ya Vyeti. Baadhi ya mipangilio huruhusu hata watumiaji wenye mapendeleo ya chini kufikia mfumo kwa mbali, jambo ambalo linaweza kuleta hatari ya kiusalama.<sup>[[4]](#references)</sup>
 
-### Vidhibiti vya Ziada vya Utoaji
+### <span class="translation-source-anchor" id="additional-issuance-controls"></span>Vidhibiti vya Ziada vya Utoaji
 
 Vidhibiti fulani vinaweza kutumika, kama vile:<sup>[[4]](#references)</sup>
 
-- **Manager Approval**: Huacha maombi katika hali ya kusubiri hadi yaidhinishwe na certificate manager.
-- **Enrolment Agents and Authorized Signatures**: Hubainisha idadi ya sahihi zinazohitajika kwenye CSR na Application Policy OIDs zinazohitajika.
+- **Idhini ya Msimamizi**: Huacha maombi katika hali ya kusubiri hadi msimamizi wa vyeti ayaidhinishe.
+- **Mawakala wa Uandikishaji na Saini Zilizoidhinishwa**: Hubainisha idadi ya saini zinazohitajika kwenye CSR na OID za Sera ya Programu zinazohitajika.
 
-### Mbinu za Kuomba Vyeti
+### <span class="translation-source-anchor" id="methods-to-request-certificates"></span>Mbinu za Kuomba Vyeti
 
 Vyeti vinaweza kuombwa kupitia:<sup>[[4]](#references)</sup>
 
-1. **Windows Client Certificate Enrollment Protocol** (MS-WCCE), kwa kutumia DCOM interfaces.
-2. **ICertPassage Remote Protocol** (MS-ICPR), kupitia named pipes au TCP/IP.
-3. **certificate enrollment web interface**, ikiwa role ya Certificate Authority Web Enrollment imesakinishwa.
-4. **Certificate Enrollment Service** (CES), pamoja na huduma ya Certificate Enrollment Policy (CEP).
-5. **Network Device Enrollment Service** (NDES) kwa vifaa vya mtandao, kwa kutumia Simple Certificate Enrollment Protocol (SCEP).
+1. **Itifaki ya Usajili wa Vyeti ya Mteja wa Windows** (MS-WCCE), kwa kutumia violesura vya DCOM.
+2. **Itifaki ya Mbali ya ICertPassage** (MS-ICPR), kupitia mabomba yenye majina au TCP/IP.
+3. **Kiolesura cha wavuti cha usajili wa vyeti**, huku jukumu la Usajili wa Vyeti kupitia Wavuti la Mamlaka ya Vyeti likiwa limesakinishwa.
+4. **Huduma ya Usajili wa Vyeti** (CES), kwa kushirikiana na huduma ya Sera ya Usajili wa Vyeti (CEP).
+5. **Huduma ya Usajili wa Vifaa vya Mtandao** (NDES) kwa vifaa vya mtandao, kwa kutumia Itifaki Rahisi ya Usajili wa Vyeti (SCEP).
 
-Watumiaji wa Windows wanaweza pia kuomba vyeti kupitia GUI (`certmgr.msc` au `certlm.msc`) au zana za command-line (`certreq.exe` au amri ya PowerShell ya `Get-Certificate`).
+Watumiaji wa Windows wanaweza pia kuomba vyeti kupitia GUI (`certmgr.msc` au `certlm.msc`) au zana za mstari wa amri (`certreq.exe` au amri ya `Get-Certificate` ya PowerShell).
 
 ```bash
 # Example of requesting a certificate using PowerShell
 Get-Certificate -Template "User" -CertStoreLocation "cert:\\CurrentUser\\My"
 ```
 
-## Uthibitishaji kwa Cheti
+## <span class="translation-source-anchor" id="certificate-authentication"></span>Uthibitishaji kwa Vyeti
 
-Active Directory (AD) inasaidia uthibitishaji kwa cheti, hasa kwa kutumia itifaki za **Kerberos** na **Secure Channel (Schannel)**.<sup>[[4]](#references)</sup>
+Active Directory (AD) hutumia uthibitishaji kwa vyeti, hasa kwa kutumia itifaki za **Kerberos** na **Secure Channel (Schannel)** .<sup>[[4]](#references)</sup>
 
-### Mchakato wa Uthibitishaji wa Kerberos
+### <span class="translation-source-anchor" id="kerberos-authentication-process"></span>Mchakato wa Uthibitishaji wa Kerberos
 
-Katika mchakato wa uthibitishaji wa Kerberos, ombi la mtumiaji la kupata Ticket Granting Ticket (TGT) husainiwa kwa kutumia **ufunguo wa faragha** wa cheti cha mtumiaji. Ombi hili hupitia uthibitishaji kadhaa na domain controller, ikiwemo **uhalali**, **mnyororo**, na **hali ya kubatilishwa** kwa cheti. Uthibitishaji pia huhakikisha kwamba cheti kimetoka kwenye chanzo kinachoaminika na kuthibitisha kuwa mtoaji yupo katika **hifadhi ya vyeti ya NTAUTH**. Uthibitishaji ukifaulu, TGT hutolewa. Kipengee cha **`NTAuthCertificates`** katika AD kinapatikana kwenye:
+Katika mchakato wa uthibitishaji wa Kerberos, ombi la mtumiaji la Tiketi ya Kutoa Tiketi (TGT) husainiwa kwa kutumia **ufunguo wa faragha** wa cheti cha mtumiaji. Ombi hili hukaguliwa mara kadhaa na kidhibiti cha kikoa, ikiwemo **uhalali**, **mnyororo wa uthibitishaji**, na **hali ya kubatilishwa** kwa cheti. Ukaguzi pia unajumuisha kuthibitisha kuwa cheti kimetoka kwenye chanzo kinachoaminika na kuthibitisha kuwa mtoaji wake yumo katika **hifadhi ya vyeti ya NTAUTH**. Ukaguzi ukifaulu, TGT hutolewa. Kipengee cha **`NTAuthCertificates`** katika AD, kinachopatikana katika:
 
 ```bash
 CN=NTAuthCertificates,CN=Public Key Services,CN=Services,CN=Configuration,DC=<domain>,DC=<com>
 ```
 
-ni muhimu katika kuweka msingi wa uaminifu kwa uthibitishaji wa cheti.<sup>[[4]](#references)</sup>
+ni muhimu katika kuweka msingi wa uaminifu kwa uthibitishaji wa vyeti.<sup>[[4]](#references)</sup>
 
-Tangu kusambazwa kwa **KB5014754**, uthibitishaji wa kisasa wa Kerberos kwa cheti unahusu zaidi **nguvu ya ulinganishaji**, si EKU pekee.<sup>[[2]](#references)</sup> Katika misitu iliyoimarishwa:
+Tangu kutolewa kwa **KB5014754** , uthibitishaji wa kisasa wa vyeti vya Kerberos unahusu zaidi **nguvu ya ulinganishaji**, si EKU pekee.<sup>[[2]](#references)</sup> Katika misitu iliyoimarishwa kiusalama:
 
-- Cheti chenye **UPN/DNS SAN** pekee huenda kisitoshe tena kwa kuingia.
-- KDC hupendelea **binding imara**, kwa kawaida **SID security extension** (`1.3.6.1.4.1.311.25.2`) au ulinganishaji imara uliobainishwa waziwazi katika `altSecurityIdentities`.
-- Ikiwa cheti hakina ulinganishaji imara, DCs huandika **Kdcsvc Event ID 39/41** katika hali ya uoanifu na hukataa uthibitishaji katika hali ya utekelezaji.
-- Katika njia mseto za mashambulizi, **ESC9/ESC16** ni muhimu kwa sababu huondoa SID extension kwenye vyeti vinavyotolewa; kisha waendeshaji hutegemea ulinganishaji uliobainishwa waziwazi au miundo ya SAN URL SID, pale ambapo njia ya shambulizi inaiunga mkono.
+- Cheti chenye **UPN/DNS SAN** pekee huenda kisitoshe tena kuingia.
+- KDC hupendelea **ufungamanisho thabiti**, kwa kawaida **kiendelezi cha usalama cha SID** (`1.3.6.1.4.1.311.25.2`) au ulinganishaji thabiti uliowekwa wazi katika `altSecurityIdentities`.
+- Cheti kikikosa ulinganishaji thabiti, DC huweka kumbukumbu ya **Kitambulisho cha Tukio 39/41 cha Kdcsvc** katika hali ya ulinganifu na hukataa uthibitishaji katika hali ya utekelezaji.
+- Katika njia za mashambulizi mseto, **ESC9/ESC16** ni muhimu kwa sababu huondoa kiendelezi cha SID kwenye vyeti vinavyotolewa; kisha waendeshaji hutegemea ulinganishaji uliowekwa wazi au miundo ya SID ya URL ya SAN pale njia ya shambulizi inapoiruhusu.
 
-### Uthibitishaji wa Secure Channel (Schannel)
+### <span class="translation-source-anchor" id="secure-channel-schannel-authentication"></span>Uthibitishaji wa Secure Channel (Schannel)
 
-Schannel huwezesha miunganisho salama ya TLS/SSL. Wakati wa handshake, mteja huwasilisha cheti ambacho, kikithibitishwa kwa mafanikio, huruhusu ufikiaji.<sup>[[5]](#references)</sup> Ulinganishaji wa cheti na akaunti ya AD unaweza kuhusisha kitendakazi cha Kerberos cha **S4U2Self** au **Subject Alternative Name (SAN)** ya cheti, miongoni mwa mbinu nyingine.<sup>[[4]](#references)</sup>
+Schannel huwezesha miunganisho salama ya TLS/SSL, ambapo wakati wa mazungumzo ya kuanzisha muunganisho, mteja huwasilisha cheti ambacho, kikithibitishwa kwa mafanikio, huwezesha ufikiaji.<sup>[[5]](#references)</sup> Ulinganishaji wa cheti na akaunti ya AD unaweza kuhusisha utendaji wa Kerberos wa **S4U2Self** au **Jina Mbadala la Mada (SAN)** la cheti, miongoni mwa mbinu nyingine.<sup>[[4]](#references)</sup>
 
-Schannel pia ndiyo mbadala wa vitendo wakati **PKINIT** haipatikani. Kwa mfano, ikiwa domain controller haina cheti kinachofaa cha **Smart Card Logon**, zana za `certipy auth`/PKINIT zinaweza kushindwa kupata TGT, lakini cheti hicho hicho bado kinaweza kutumika dhidi ya **LDAPS** au **LDAP StartTLS** kwa uthibitishaji na shughuli za LDAP.
+Schannel pia ni njia mbadala inayotumika iwapo **PKINIT** haipatikani. Kwa mfano, ikiwa kidhibiti cha kikoa hakina cheti kinachofaa cha **Kuingia kwa Kadi Mahiri** , zana za `certipy auth`/PKINIT zinaweza kushindwa kupata TGT, lakini cheti hicho hicho bado kinaweza kutumika kwa **LDAPS** au **LDAP StartTLS** kwa uthibitishaji na shughuli za LDAP.
 
-### Uhesabuji wa AD Certificate Services
+### <span class="translation-source-anchor" id="ad-certificate-services-enumeration"></span>Uhesabuji wa Huduma za Vyeti za AD
 
-Huduma za vyeti za AD zinaweza kuhesabiwa kupitia hoja za LDAP, zikifichua taarifa kuhusu **Enterprise Certificate Authorities (CAs)** na usanidi wake. Mtumiaji yeyote aliyejithibitisha kwenye domain anaweza kufikia taarifa hizi bila ruhusa maalum.<sup>[[4]](#references)</sup> Zana kama **[Certify](https://github.com/GhostPack/Certify)** na **[Certipy](https://github.com/ly4k/Certipy)** hutumika kwa uhesabuji na tathmini ya udhaifu katika mazingira ya AD CS.<sup>[[6]](#references)</sup>
+Huduma za vyeti za AD zinaweza kuhesabiwa kupitia maswali ya LDAP, na kufichua taarifa kuhusu **Mamlaka za Vyeti za Biashara (CA)** na usanidi wake. Hii inaweza kufikiwa na mtumiaji yeyote aliyeingia kwenye kikoa bila ruhusa maalum.<sup>[[4]](#references)</sup> Zana kama **[Certify](https://github.com/GhostPack/Certify)** na **[Certipy](https://github.com/ly4k/Certipy)** hutumika kwa uhesabuji na tathmini ya udhaifu katika mazingira ya AD CS.<sup>[[6]](#references)</sup>
 
 Amri za kutumia zana hizi ni pamoja na:
 
@@ -146,9 +146,9 @@ certutil.exe -TCAInfo
 certutil -v -dstemplate
 ```
 
-### Bendera za uorodheshaji za Certify na PKINIT kwa kutumia Rubeus
+### <span class="translation-source-anchor" id="certify-enumeration-flags-and-pkinit-with-rubeus"></span>Chaguo za uhesabuji za Certify na PKINIT kwa kutumia Rubeus
 
-Aina zifuatazo za command za Certify huhifadhi filters na chaguo za output zilizo tofauti.<sup>[[6]](#references)</sup>
+Miundo ifuatayo ya amri za Certify huhifadhi vichujio na chaguo zake tofauti za matokeo.<sup>[[6]](#references)</sup>
 
 ```bash
 # Enumerate trusted root CA certificates, Enterprise CAs and HTTP enrollment endpoints
@@ -174,62 +174,62 @@ certutil.exe -TCAInfo
 certutil -v -dstemplate
 ```
 
-Rubeus pia inaweza kutumia cheti cha PFX kilicholindwa kwa nenosiri kwa uthibitishaji wa PKINIT na kuomba TGT. Swichi ya hiari `/getcredentials` huomba ticketi ya huduma ya U2U na kujaribu kurejesha NT hash ya akaunti:<sup>[[7]](#references)</sup>
+Rubeus pia inaweza kutumia cheti cha PFX kinacholindwa na nenosiri kwa uthibitishaji wa PKINIT na kuomba TGT. Swichi ya hiari ya `/getcredentials` huomba tiketi ya huduma ya U2U na kujaribu kurejesha heshi ya NT ya akaunti:<sup>[[7]](#references)</sup>
 
 ```powershell
 Rubeus.exe asktgt /user:<USER> /certificate:C:\temp\leaked.pfx /password:<PFX_PASSWORD> /getcredentials /ptt
 ```
 
-Kwa matumizi mabaya ya template na CA mahususi kwa ESC, angalia [AD CS Domain Escalation](ad-certificates/domain-escalation.md).
+Kwa matumizi mabaya ya violezo na CA mahususi kwa ESC, angalia [Upandishaji wa Haki za Kikoa kupitia AD CS](ad-certificates/domain-escalation.md).
 
 ---
 
-## Athari za Hivi Karibuni na Masasisho ya Usalama (2022-2025)
+## <span class="translation-source-anchor" id="recent-vulnerabilities--security-updates-2022-2025"></span>Udhaifu wa Hivi Karibuni na Masasisho ya Usalama (2022-2025)
 
-| Mwaka | ID / Jina | Athari | Mambo Muhimu ya Kuzingatia |
+| Mwaka | Kitambulisho / Jina | Athari | Mambo Muhimu ya Kukumbuka |
 |------|-----------|--------|----------------|
-| 2022 | **CVE-2022-26923** – “Certifried” / ESC6 | *Privilege escalation* kwa spoofing vyeti vya akaunti za mashine wakati wa PKINIT. | Patch imejumuishwa katika masasisho ya usalama ya **Mei 10, 2022**. Udhibiti wa ukaguzi na strong-mapping ulianzishwa kupitia **KB5014754**; mazingira yanapaswa sasa kuwa katika hali ya *Full Enforcement*.  |
-| 2023 | **CVE-2023-35350 / 35351** | *Remote code-execution* katika majukumu ya AD CS Web Enrollment (certsrv) na CES. | Public PoCs ni chache, lakini vipengele vya IIS vilivyo hatarini mara nyingi vinafikiwa kutoka ndani ya mtandao. Fanya patch kupitia Patch Tuesday ya **Julai 2023**.  |
-| 2024 | **CVE-2024-49019** – “EKUwu” / ESC15 | Kwenye **v1 templates**, mwombaji aliye na ruhusa za enrollment anaweza kujumuisha **Application Policies/EKUs** kwenye CSR, ambazo hupewa kipaumbele kuliko EKUs za template, na hivyo kutengeneza vyeti vya client-auth, enrollment agent au code-signing. | Ilifanyiwa patch kufikia **Novemba 12, 2024**. Badilisha au weka templates za v1 kuwa superseded (kwa mfano, WebServer ya chaguo-msingi), punguza EKUs ili yalingane na matumizi yaliyokusudiwa, na punguza ruhusa za enrollment. |
+| 2022 | **CVE-2022-26923** – “Cheti kilichokaangwa” / ESC6 | *Upandishaji wa haki* kwa kughushi vyeti vya akaunti za mashine wakati wa PKINIT. | Kiraka kimejumuishwa katika masasisho ya usalama ya **Mei 10, 2022** . Vidhibiti vya ukaguzi na ulinganishaji thabiti vilianzishwa kupitia **KB5014754**; mazingira sasa yanapaswa kuwa katika hali ya *Utekelezaji Kamili* .  |
+| 2023 | **CVE-2023-35350 / 35351** | *Utekelezaji wa msimbo kwa mbali* katika majukumu ya AD CS Web Enrollment (certsrv) na CES. | PoC za umma ni chache, lakini vipengele vya IIS vilivyo hatarini mara nyingi vimefichuliwa ndani ya mtandao. Kiraka kilitolewa katika Jumanne ya Masasisho ya **Julai 2023** .  |
+| 2024 | **CVE-2024-49019** – “EKUwu” / ESC15 | Kwenye **violezo vya v1**, mwombaji aliye na haki za kujisajili anaweza kupachika **Application Policies/EKU** kwenye CSR, ambazo hupendelewa kuliko EKU za kiolezo, na hivyo kutoa vyeti vya uthibitishaji wa mteja, wakala wa usajili au utiaji saini wa msimbo. | Kimeshashughulikiwa na kiraka cha **Novemba 12, 2024**. Badilisha au weka violezo vya v1 vilivyo bora zaidi (kwa mfano, WebServer chaguomsingi), zuia EKU kulingana na madhumuni na punguza haki za kujisajili. |
 
-### Ratiba ya Microsoft ya kuimarisha usalama (KB5014754)
+### <span class="translation-source-anchor" id="microsoft-hardening-timeline-kb5014754"></span>Ratiba ya Microsoft ya kuimarisha usalama (KB5014754)
 
-Microsoft ilianzisha rollout ya awamu tatu (Compatibility → Audit → Enforcement) ili kuondoa matumizi ya Kerberos certificate authentication ya implicit mappings dhaifu. Kufikia **Februari 11, 2025**, domain controllers hubadilika kiotomatiki kwenda **Full Enforcement** ikiwa thamani ya registry ya `StrongCertificateBindingEnforcement` haijawekwa. Baadaye Microsoft ilisasisha ratiba ili kuruhusu kurejea kwenye hali ya compatibility hadi sasisho la usalama la **Septemba 9, 2025**.<sup>[[2]](#references)</sup> Wasimamizi wanapaswa:
+Microsoft ilianzisha utekelezaji wa awamu tatu (Uoanifu → Ukaguzi → Utekelezaji) ili kuhamisha uthibitishaji wa cheti cha Kerberos kutoka kwenye ramani dhaifu zisizo wazi. Kuanzia **Februari 11, 2025**, vidhibiti vya kikoa hubadilika kiotomatiki kwenda kwenye **Utekelezaji Kamili** ikiwa thamani ya usajili ya `StrongCertificateBindingEnforcement` haijawekwa. Microsoft baadaye ilisasisha ratiba ili kuruhusu kurejea kwenye hali ya uoanifu hadi sasisho la usalama la **Septemba 9, 2025** .<sup>[[2]](#references)</sup> Wasimamizi wanapaswa:
 
-1. Kufanya patch kwenye DC zote na seva za AD CS (Mei 2022 au baadaye).
-2. Kufuatilia Event ID 39/41 kwa weak mappings wakati wa awamu ya *Audit*.
-3. Kutoa upya vyeti vya client-auth kwa kutumia **SID extension** mpya, au kusanidi strong manual mappings kabla enforcement haijazuia weak mappings.
+1. Sakinisha viraka kwenye DC zote na seva za AD CS (Mei 2022 au toleo la baadaye).
+2. Fuatilia ID za Tukio 39/41 kwa ramani dhaifu katika awamu ya *Ukaguzi* .
+3. Toa upya vyeti vya uthibitishaji wa mteja kwa kutumia **kiendelezi cha SID** kipya au usanidi ramani madhubuti za mwongozo kabla utekelezaji haujazizuia ramani dhaifu.
 
-### Dokezo kwa operators kuhusu forests zilizoimarishwa usalama
+### <span class="translation-source-anchor" id="operator-notes-for-hardened-forests"></span>Dokezo kwa waendeshaji kuhusu misitu iliyoimarishwa usalama
 
-- **ESC1/ESC6 pekee hazitoshi tena kueleza hali nzima** katika mazingira ya 2025 na baadaye. Ukiomba cheti cha principal mwingine, kwa kawaida utahitaji pia strong mapping artifact kama SID extension au explicit mapping.
-- **ESC15 (EKUwu)** ina thamani zaidi katika mazingira ambayo hayajafanyiwa patch, kwa sababu hubadilisha templates zisizo hatari za **v1** kama **WebServer** kuwa vyeti vinavyoweza kutumika kwa authentication au enrollment agent kwa kuingiza **Application Policies**. Kerberos PKINIT bado hukagua EKUs, lakini **LDAP Schannel** pia huzingatia Application Policies, hivyo matumizi mabaya yanayotegemea LDAP bado yanawezekana.<sup>[[1]](#references)</sup>
-- **ESC16** ni mpangilio unaohusu CA nzima: CA ikizima SID security extension kote, kila cheti kinachotolewa huelekea kutumia tabia dhaifu zaidi ya mapping isipokuwa mnyororo wa shambulio uingize SID kupitia umbizo jingine linalotumika.
-- **Ruhusa za ESC7 ni tofauti:** Ruhusa ya `ManageCA` kwenye CA inaweza kuruhusu mabadiliko ya mipangilio kama `EDITF_ATTRIBUTESUBJECTALTNAME2` (ESC6), ilhali `ManageCertificates` hudhibiti uidhinishaji wa maombi. Deny iliyo wazi kwenye ruhusa za certificate-manager inaweza kuzuia njia hiyo ya uidhinishaji hata kama Allow pia ipo; tathmini CA ACL inayotumika kabla ya kuunganisha mipangilio na templates. Angalia [tathmini ya CA ACL ya Microsoft](https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-edit-vulnerable-ca-setting).
+- **ESC1/ESC6 peke yake si simulizi nzima tena** katika mazingira ya 2025 na kuendelea. Ukiomba cheti kwa niaba ya huluki nyingine, kwa kawaida unahitaji pia ushahidi wa ulinganishaji thabiti, kama vile kiendelezi cha SID au ulinganishaji uliobainishwa wazi.
+- **ESC15 (EKUwu)** ni muhimu zaidi katika mazingira ambayo hayajapakiwa viraka, kwa kuwa hubadilisha violezo visivyo hatari vya **v1** , kama vile **WebServer** , kuwa vyeti vyenye uwezo wa uthibitishaji au wakala wa usajili kwa kuingiza **Sera za Programu**. Kerberos PKINIT bado hutathmini EKU, lakini **LDAP Schannel** pia huzingatia Sera za Programu, hivyo matumizi mabaya yanayotegemea LDAP bado yanawezekana.<sup>[[1]](#references)</sup>
+- **ESC16** ni mpangilio unaohusu CA nzima: CA ikizima kiendelezi cha usalama cha SID kote, kila cheti kinachotolewa hurudi kwenye tabia dhaifu zaidi ya ulinganishaji, isipokuwa msururu wa shambulio uweke SID kwa kutumia umbizo jingine linaloungwa mkono.
+- **Ruhusa za ESC7 ni tofauti:** ruhusa ya CA ya `ManageCA` inaweza kuruhusu mabadiliko ya mipangilio kama vile `EDITF_ATTRIBUTESUBJECTALTNAME2` (ESC6), ilhali `ManageCertificates` hudhibiti uidhinishaji wa maombi. Kipengee cha Deny kilichowekwa wazi kwenye ruhusa za msimamizi wa vyeti kinaweza kuzuia njia hiyo ya uidhinishaji hata kama Allow pia ipo; tathmini ACL inayotumika ya CA kabla ya kuunganisha mipangilio na violezo. Tazama [tathmini ya Microsoft ya ACL za CA](https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-edit-vulnerable-ca-setting).
 
 ---
 
-## Maboresho ya Ugunduzi na Uimarishaji wa Usalama
+## <span class="translation-source-anchor" id="detection--hardening-enhancements"></span>Maboresho ya Ugunduzi na Uimarishaji wa Usalama
 
-* **Defender for Identity AD CS sensor (2023-2024)** sasa huonyesha tathmini za hali ya usalama kwa ESC1-ESC8/ESC11 na hutoa arifa za wakati halisi kama *“Kutolewa kwa cheti cha domain controller kwa kifaa ambacho si DC”* (ESC8) na *“Zuia Certificate Enrollment yenye Application Policies zisizowekewa vikwazo”* (ESC15). Hakikisha sensors zimesakinishwa kwenye seva zote za AD CS ili kufaidika na ugunduzi huu.<sup>[[3]](#references)</sup>
-* Zima au punguza kwa makini matumizi ya chaguo la **“Supply in the request”** kwenye templates zote; pendelea thamani za SAN/EKU zilizobainishwa wazi.
-* Ondoa **Any Purpose** au **No EKU** kwenye templates isipokuwa zinahitajika kabisa (hushughulikia hali za ESC2).
-* Hitaji **idhini ya msimamizi** au workflows maalumu za Enrollment Agent kwa templates nyeti (kwa mfano, WebServer / CodeSigning).
-* Zuia ufikiaji wa web enrollment (`certsrv`) na vituo vya CES/NDES kwa mitandao inayoaminika, au viweke nyuma ya client-certificate authentication.
-* Tekeleza usimbaji fiche wa RPC enrollment (`certutil -setreg CA\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST`) ili kupunguza hatari ya ESC11 (RPC relay). Flag hii **huwa imewashwa kwa chaguo-msingi**, lakini mara nyingi huzimwa kwa clients za zamani, na hivyo kufungua tena hatari ya relay.
-* Linda **vituo vya enrollment vinavyotegemea IIS** (CES/Certsrv): zima NTLM inapowezekana au hitaji HTTPS + Extended Protection ili kuzuia ESC8 relays.
+* **Kihisi cha AD CS cha Defender for Identity (2023-2024)** sasa huonyesha tathmini za hali ya usalama za ESC1-ESC8/ESC11 na kutoa arifa za wakati halisi, kama vile *“Kutolewa kwa cheti cha kidhibiti cha kikoa kwa kifaa kisicho kidhibiti cha kikoa”* (ESC8) na *“Zuia Usajili wa Cheti kwa kutumia Sera za Programu zisizowekewa vikwazo”* (ESC15). Hakikisha vihisi vimesakinishwa kwenye seva zote za AD CS ili kufaidika na ugunduzi huu.<sup>[[3]](#references)</sup>
+* Zima au weka mipaka mikali kwenye chaguo la **“Wasilisha katika ombi”** kwenye violezo vyote; pendelea thamani za SAN/EKU zilizobainishwa wazi.
+* Ondoa **Any Purpose** au **No EKU** kwenye violezo isipokuwa ikiwa ni lazima kabisa (hushughulikia hali za ESC2).
+* Hitaji **idhini ya msimamizi** au taratibu maalum za Wakala wa Usajili kwa violezo nyeti (kwa mfano, WebServer / CodeSigning).
+* Weka vizuizi kwa usajili wa wavuti (`certsrv`) na miisho ya CES/NDES kwa kuiruhusu kwenye mitandao inayoaminika pekee au kuilinda kwa uthibitishaji wa cheti cha mteja.
+* Lazimisha usimbaji fiche wa usajili wa RPC (`certutil -setreg CA\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST`) ili kupunguza ESC11 (relay ya RPC). Bendera hii **imewashwa kwa chaguomsingi**, lakini mara nyingi huzimwa kwa wateja wa zamani, na hivyo kufungua tena hatari ya relay.
+* Linda **miisho ya usajili inayotumia IIS** (CES/Certsrv) (IIS): zima NTLM inapowezekana au hitaji HTTPS + Extended Protection ili kuzuia mashambulizi ya relay ya ESC8.
 
-Tathmini ESC11 kwenye host inayoendesha CA, ambayo inaweza kuwa seva ya mwanachama wa domain badala ya domain controller. Soma `InterfaceFlags` ya CA inayotumika chini ya `HKLM\SYSTEM\CurrentControlSet\Services\CertSvc\Configuration`; thamani isiyoweza kusomeka au ambayo haipo inaashiria matokeo yasiyojulikana, si uthibitisho kwamba usimbaji fiche wa RPC umezimwa. Bit ya `IF_ENFORCEENCRYPTICERTREQUEST` ikiwa haijawekwa, hiyo ni kidokezo cha usanidi ambacho bado kinahitaji endpoint ya enrollment RPC inayofikika, credentials zinazoweza kulazimishwa kutumwa, na certificate template inayoweza kutumika. Kwa ESC8, changamoto ya HTTP NTLM pekee haitoshi: thibitisha kuwa kuna endpoint ya enrollment inayofanya kazi.
+Tathmini ESC11 kwenye seva inayoendesha CA, ambayo inaweza kuwa seva mwanachama wa kikoa badala ya kidhibiti kikoa. Soma `InterfaceFlags` ya CA inayotumika chini ya `HKLM\SYSTEM\CurrentControlSet\Services\CertSvc\Configuration`; thamani isiyoweza kusomeka au ambayo haipo inaashiria matokeo yasiyojulikana, si uthibitisho kwamba usimbaji fiche wa RPC umezimwa. Biti ya `IF_ENFORCEENCRYPTICERTREQUEST` iliyo wazi ni kidokezo cha usanidi ambacho bado kinahitaji mwisho wa RPC wa usajili unaoweza kufikiwa, kitambulisho kinachoweza kulazimishwa kutumika, na kiolezo cha cheti kinachoweza kutumika. Kwa ESC8, changamoto ya HTTP NTLM pekee haitoshi: thibitisha kwamba kuna mwisho wa usajili unaofanya kazi.
 
 ---
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [EKUwu: Si ESC nyingine tu ya AD CS](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
-- [2] [KB5014754: Mabadiliko ya certificate-based authentication kwenye Windows domain controllers](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
+- [1] [EKUwu: Sio ESC nyingine tu ya AD CS](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
+- [2] [KB5014754: Mabadiliko ya uthibitishaji unaotegemea vyeti kwenye vidhibiti vya kikoa vya Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [3] [Tathmini za hali ya usalama wa vyeti - Microsoft Defender for Identity](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
-- [4] [Certified Pre-Owned: Matumizi mabaya ya Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
-- [5] [Client Authentication ya SSL/TLS ni Nini na Hufanya Kazi Vipi?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
+- [4] [Certified Pre-Owned: Kutumia vibaya Huduma za Cheti za Active Directory](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+- [5] [Uthibitishaji wa Mteja wa SSL/TLS ni Nini na Hufanyaje Kazi?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
 

@@ -1,13 +1,13 @@
-# Angr - Mifano
+# <span class="translation-source-anchor" id="angr---examples"></span>Angr - Mifano
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> angr inaweza kuiga conversions nyingi za `scanf`, lakini SimProcedure yake haijakamilika. Jaribu kwanza model iliyojengewa ndani. Ikiwa itashughulikia vibaya format fulani, badilisha call hiyo kwa hook mahususi ya format au anza baada ya call na uanzishe outputs zake mwenyewe.<sup>[[2]](#references)[[3]](#references)</sup>
+> angr inaweza kuiga miito mingi ya `scanf`, lakini SimProcedure yake haijakamilika. Jaribu kwanza modeli iliyojengewa ndani. Ikiwa itashughulikia vibaya fomati fulani, badilisha mwito huo kwa hook maalumu ya fomati hiyo au anza baada ya mwito huo na uanzishe matokeo yake mwenyewe.<sup>[[2]](#references)[[3]](#references)</sup>
 
-Codes zimenakiliwa kutoka [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf)<sup>[[1]](#references)</sup> Tazama pia [angr basics](./) kuhusu state, solver na hook APIs.
+Misimbo imechukuliwa kutoka [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf)<sup>[[1]](#references)</sup> Tazama pia [misingi ya angr](./) kwa API za hali, kisuluhishi na hook.
 
-### Ingizo la kufikia anwani (ikionyesha anwani)
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-the-address"></span>Ingizo la kufikia anwani (ikionyesha anwani)
 
 ```python
 import angr
@@ -42,7 +42,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Ingizo la kufikia anwani (linaloonyesha matokeo)
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-prints"></span>Ingizo la kufikia anwani (ikionyesha machapisho)
 
 ```python
 # If you don't know the address you want to recah, but you know it's printing something
@@ -79,7 +79,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Thamani za Registry
+### <span class="translation-source-anchor" id="registry-values"></span>Thamani za rejista
 
 ```python
 # If a particular scanf format is modeled incorrectly, begin after the call
@@ -144,7 +144,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Thamani za stack
+### <span class="translation-source-anchor" id="stack-values"></span>Thamani za steki
 
 ```python
 # Put bit vectors in th stack to find out the vallue that stack position need to
@@ -208,11 +208,11 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-Katika hali hii, ingizo lilipokelewa kwa `scanf("%u %u")` na thamani `"1 1"` ikatolewa, kwa hiyo thamani **`0x00000001`** za stack zilitokana na **ingizo la mtumiaji**. Unaweza kuona jinsi thamani hizi zinavyoanza kwenye `$ebp - 8`. Kwa hiyo, kwenye code tulipunguza `$esp` kwa baiti 8 (kwa kuwa wakati huo `$ebp` na `$esp` zilikuwa na thamani sawa) kisha tukasukuma BVS.
+Katika hali hii, ingizo lilichukuliwa kwa kutumia `scanf("%u %u")` na thamani `"1 1"` ilitolewa, kwa hiyo thamani **`0x00000001`** za steki zimetokana na **ingizo la mtumiaji**. Unaweza kuona jinsi thamani hizi zinavyoanzia kwenye `$ebp - 8`. Kwa hiyo, katika msimbo **tulipunguza baiti 8 kutoka kwa `$esp` (kwa kuwa wakati huo `$ebp` na `$esp` zilikuwa na thamani sawa)** kisha tukaweka BVS kwenye steki.
 
-![Weka bit vectors kwenye stack ili kubaini thamani ambayo nafasi hiyo ya stack inahitaji kuwa nayo ili kufikia mtiririko wa programu: Katika hali hii, ingizo lilipokelewa kwa scanf("%u %u") na thamani "1...](<../../../images/image (136).png>)
+![Weka vekta za biti kwenye steki ili kujua thamani inayohitajika kwenye nafasi ya steki ili kufikia mtiririko wa programu: Katika hali hii, ingizo lilichukuliwa kwa kutumia scanf("%u %u") na thamani "1...](<../../../images/image (136).png>)
 
-### Thamani za Kumbukumbu Tuli (Vigezo vya Kimataifa)
+### <span class="translation-source-anchor" id="static-memory-values-global-variables"></span>Thamani za kumbukumbu tuli (vigeu vya kimataifa)
 
 ```python
 import angr
@@ -275,7 +275,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Thamani za Kumbukumbu Inayobadilika (Malloc)
+### <span class="translation-source-anchor" id="dynamic-memory-values-malloc"></span>Thamani za kumbukumbu badilifu (Malloc)
 
 ```python
 import angr
@@ -336,7 +336,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Uigaji wa Faili
+### <span class="translation-source-anchor" id="file-simulation"></span>Uigaji wa faili
 
 ```python
 #In this challenge a password is read from a file and we want to simulate its content
@@ -394,7 +394,7 @@ if __name__ == '__main__':
 ```
 
 > [!TIP]
-> Kumbuka kwamba faili la symbolic linaweza pia kuwa na data isiyobadilika iliyounganishwa na data ya symbolic:
+> Kumbuka kuwa faili ya kiishara inaweza pia kuwa na data isiyobadilika iliyounganishwa na data ya kiishara:
 >
 > ```python
 >  # Hello world, my name is John.
@@ -417,11 +417,11 @@ if __name__ == '__main__':
 >  # (!)
 > ```
 
-### Kutumia Vikwazo
+### <span class="translation-source-anchor" id="applying-constrains"></span>Kutumia vizuizi
 
 > [!TIP]
-> Wakati mwingine, shughuli rahisi za kibinadamu kama kulinganisha maneno 2 yenye urefu wa herufi 16 **herufi baada ya herufi** (loop) hugharimu **angr** sana kwa sababu inahitaji kutoa branches **kwa kasi ya kielelezo**, kwani hutoa branch 1 kwa kila if: `2^16`\
-> Kwa hiyo, ni rahisi zaidi **kumwomba angr afike kwenye sehemu ya awali** (ambapo sehemu ngumu ya kweli tayari ilikuwa imekamilika) na **kuweka vikwazo hivyo wewe mwenyewe**.
+> Wakati mwingine shughuli rahisi kwa binadamu, kama kulinganisha maneno mawili yenye urefu wa herufi 16 **herufi kwa herufi** (kitanzi), **hugharimu** sana kwa **angr** kwa sababu inahitaji kuunda matawi **kwa kasi ya kielelezo** , kwani huunda tawi moja kwa kila if: `2^16`\
+> Kwa hiyo, ni rahisi zaidi **kumwomba angr afikie sehemu ya awali** (ambapo sehemu ngumu halisi ilikuwa tayari imekamilika) na **kuweka vizuizi hivyo mwenyewe**.
 
 ```python
 # After perform some complex poperations to the input the program checks
@@ -495,15 +495,15 @@ if __name__ == '__main__':
 ```
 
 > [!CAUTION]
-> Katika baadhi ya hali, unaweza kuwasha **veritesting**, ambayo itaunganisha hali zinazofanana ili kuepuka branches zisizo na manufaa na kupata suluhisho: `simulation = project.factory.simgr(initial_state, veritesting=True)`
+> Katika baadhi ya hali unaweza kuwasha **veritesting**, ambayo itaunganisha hali zinazofanana ili kuondoa matawi yasiyohitajika na kupata suluhisho: `simulation = project.factory.simgr(initial_state, veritesting=True)`
 
 > [!TIP]
-> Jambo jingine unaloweza kufanya katika hali hizi ni **ku-hook function ili kuipa angr kitu ambacho inaweza kuelewa** kwa urahisi zaidi.
+> Jambo jingine unaloweza kufanya katika hali hizi ni **kuweka hook kwenye chaguo la kukokotoa na kumpa angr kitu anachoweza kuelewa** kwa urahisi zaidi.
 
-### Wasimamizi wa Uigaji
+### <span class="translation-source-anchor" id="simulation-managers"></span>Wasimamizi wa uigaji
 
-Baadhi ya simulation managers wanaweza kuwa na manufaa zaidi kuliko wengine. Katika mfano uliopita kulikuwa na tatizo kwa sababu branches nyingi zenye manufaa ziliundwa. Hapa, mbinu ya **veritesting** itaziunganisha na kupata suluhisho.\
-Simulation manager hii pia inaweza kuwashwa kwa kutumia: `simulation = project.factory.simgr(initial_state, veritesting=True)`
+Baadhi ya wasimamizi wa uigaji wanaweza kuwa na manufaa zaidi kuliko wengine. Katika mfano uliotangulia kulikuwa na tatizo kwa sababu matawi mengi yenye manufaa yaliundwa. Hapa, mbinu ya **veritesting** itaunganisha matawi hayo na kupata suluhisho.\
+Kisimamizi hiki cha uigaji kinaweza pia kuwashwa kwa kutumia: `simulation = project.factory.simgr(initial_state, veritesting=True)`
 
 ```python
 import angr
@@ -543,7 +543,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Hooking/Bypassing mwito mmoja wa function
+### <span class="translation-source-anchor" id="hookingbypassing-one-call-to-a-function"></span>Kuweka hook/Kukwepa mwito mmoja wa kitendakazi
 
 ```python
 # This level performs the following computations:
@@ -613,7 +613,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Kuhook function / Simprocedure
+### <span class="translation-source-anchor" id="hooking-a-function--simprocedure"></span>Kuweka hook kwenye kitendakazi / Simprocedure
 
 ```python
 # Hook to the function called check_equals_WQNDNKKWAWOLXBAC
@@ -699,9 +699,9 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Kuiga scanf yenye vigezo kadhaa
+### <span class="translation-source-anchor" id="simulate-scanf-with-several-params"></span>Kuiga scanf yenye vigezo kadhaa
 
-Kwa modeli ya `scanf("%u %u", ...)` isiyoungwa mkono au isiyo sahihi, hook maalum ya format inaweza kuandika thamani zote mbili za matokeo. Rudisha idadi ya ubadilishaji uliofaulu ili caller ipate matokeo yanayolingana. Hii huruka uchanganuzi na haiigi EOF au ingizo lenye hitilafu.<sup>[[2]](#references)[[3]](#references)</sup>
+Kwa modeli ya `scanf("%u %u", ...)` isiyoungwa mkono au isiyo sahihi, hook maalum ya umbizo inaweza kuandika thamani zote mbili za matokeo. Rudisha idadi ya ubadilishaji uliofanikiwa ili mwitaji apate matokeo yanayolingana. Hii hukwepa uchanganuzi na haiigi EOF au ingizo lenye hitilafu.<sup>[[2]](#references)[[3]](#references)</sup>
 
 ```python
 # Replace this one known scanf format, not scanf in general.
@@ -765,14 +765,14 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Kupata instruction pointers zinazodhibitiwa na ingizo
+### <span class="translation-source-anchor" id="finding-input-controlled-instruction-pointers"></span>Kutafuta viashiria vya maagizo vinavyodhibitiwa na ingizo
 
-Unapokagua binary yenye indirect jump inayoendeshwa na ingizo au return address iliyoandikwa upya, hifadhi states ambazo instruction pointer yake ina thamani nyingi zinazowezekana. State ya `unconstrained` ni kidokezo, si uthibitisho wa uwezekano wa kutumia udhaifu: angr pia inaweza kuunda thamani zisizozuiliwa kutokana na memory ambayo haijaanzishwa au mazingira yasiyo sahihi. Hakiki kama *bytes za ingizo* zinaweza kufanya jump iende kwenye anwani ya executable uliyochagua, kisha ujaribu tena bytes zilizopatikana kwenye programu halisi.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Unapokagua faili jozi yenye ruka isiyo ya moja kwa moja inayoendeshwa na ingizo au anwani ya kurudi iliyoandikwa upya, hifadhi hali ambazo kiashiria cha maagizo kina thamani nyingi zinazowezekana. Hali ya `unconstrained` ni kidokezo, si uthibitisho wa uwezekano wa kutumiwa vibaya: angr pia inaweza kuunda thamani zisizozuiliwa kutokana na kumbukumbu isiyoanzishwa au mazingira yasiyo sahihi. Angalia kama *baiti za ingizo* zinaweza kutimiza sharti la kuruka hadi kwenye anwani tekelezi iliyochaguliwa, kisha ujaribu tena baiti zilizopatikana katika programu halisi.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-Mfano huu unadhania binary yenye alama ya `win` inayojulikana na ingizo la stdin. Weka urefu wa ingizo kulingana na kiasi ambacho programu inaweza kusoma. Kwa PIE, tambua anwani kwa kutumia base sahihi ya wakati wa runtime kabla ya kuijaribu tena; solver pekee haikwepi ASLR au mitigations nyingine.<sup>[[6]](#references)[[7]](#references)</sup>
+Mfano unadhania faili jozi yenye alama ya `win` inayojulikana na ingizo la stdin. Weka urefu wa ingizo kulingana na kiasi ambacho programu inaweza kusoma. Kwa PIE, tafuta anwani kwa kutumia msingi sahihi wa wakati wa utekelezaji kabla ya kujaribu tena; kisuluhishi pekee hakiwezi kukwepa ASLR au vizuizi vingine.<sup>[[6]](#references)[[7]](#references)</sup>
 
 <details>
-<summary>Angalia ingizo la stdin la symbolic ili kuthibitisha uelekezaji upya wa control flow</summary>
+<summary>Kagua ingizo la stdin la kisimboli ili kuona kama linaelekeza upya mtiririko wa udhibiti</summary>
 
 ```python
 import angr
@@ -800,7 +800,7 @@ print(repr(payload) if payload is not None else "No satisfiable jump found")
 
 </details>
 
-### Binaries Tuli
+### <span class="translation-source-anchor" id="static-binaries"></span>Faili Jozi Tuli
 
 ```python
 # This challenge is the exact same as the first challenge, except that it was
@@ -873,11 +873,11 @@ if __name__ == '__main__':
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [jakespringer/angr_ctf - Hifadhi ya GitHub](https://github.com/jakespringer/angr_ctf)
-- [2] [Msimbo chanzo wa parser ya format ya scanf ya angr](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)
+- [1] [jakespringer/angr_ctf - hazina ya GitHub](https://github.com/jakespringer/angr_ctf)
+- [2] [msimbo wa chanzo wa kichanganuzi cha umbizo la scanf katika angr](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)
 - [3] [angr: Mambo ya kuzingatia unapotumia angr](https://docs.angr.io/en/stable/advanced-topics/gotchas.html)
-- [4] [angr: Wasimamizi wa simulation](https://docs.angr.io/en/latest/core-concepts/pathgroups.html)
-- [5] [angr: Simulation na instrumentation](https://docs.angr.io/en/latest/core-concepts/simulation.html)
+- [4] [angr: Wasimamizi wa uigaji](https://docs.angr.io/en/latest/core-concepts/pathgroups.html)
+- [5] [angr: Uigaji na uwekaji ala](https://docs.angr.io/en/latest/core-concepts/simulation.html)
 - [6] [angr-examples: Kisuluhishi cha InsomniHack AEG](https://github.com/angr/angr-examples/blob/master/examples/insomnihack_aeg/solve.py)
-- [7] [angr SimOS: Ushughulikiaji wa stdin](https://github.com/angr/angr/blob/master/angr/simos/simos.py)
+- [7] [ushughulikiaji wa stdin katika angr SimOS](https://github.com/angr/angr/blob/master/angr/simos/simos.py)
 {{#include ../../../banners/hacktricks-training.md}}

@@ -1,4 +1,4 @@
-# Kuongeza Haki kwa kutumia Autoruns
+# <span class="translation-source-anchor" id="privilege-escalation-with-autoruns"></span>Kupandisha Haki kwa Kutumia Autoruns
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -6,16 +6,16 @@
 
 ## WMIC
 
-**Wmic** inaweza kutumika kuendesha programu wakati wa **uanzishaji**. Angalia ni binaries zipi zimepangwa kuendeshwa wakati wa uanzishaji kwa kutumia:
+**Wmic** inaweza kutumiwa kuendesha programu wakati wa **kuanzisha**. Angalia ni faili zipi za programu zilizopangwa kuendeshwa wakati wa kuanzisha kwa kutumia:
 
 ```bash
 wmic startup get caption,command 2>nul & ^
 Get-CimInstance Win32_StartupCommand | select Name, command, Location, User | fl
 ```
 
-## Kazi Zilizopangwa
+## <span class="translation-source-anchor" id="scheduled-tasks"></span>Kazi Zilizopangwa
 
-**Kazi** zinaweza kuratibiwa kuendeshwa kwa **marudio maalum**. Tumia amri zifuatazo kuona ni binary zipi zilizopangwa kuendeshwa:
+**Kazi** zinaweza kupangwa kuendeshwa kwa **marudio maalum**. Tumia amri zifuatazo kuona ni faili zipi za programu zilizopangwa kuendeshwa:
 
 ```bash
 schtasks /query /fo TABLE /nh | findstr /v /i "disable deshab"
@@ -28,13 +28,13 @@ Get-ScheduledTask | where {$_.TaskPath -notlike "\Microsoft*"} | ft TaskName,Tas
 schtasks /Create /RU "SYSTEM" /SC ONLOGON /TN "SchedPE" /TR "cmd /c net localgroup administrators user /add"
 ```
 
-Jukumu lililoundwa kwa `/sc ONLOGON /rl HIGHEST` huomba kiwango cha juu zaidi cha utekelezaji **kinachopatikana kwa principal iliyolisajili**; switch hiyo pekee haibadilishi principal hiyo wala kupita UAC. Mchakato wenye ruhusa za chini hauwezi kusajili jukumu la kiwango cha juu zaidi cha utekelezaji au kuchagua SYSTEM kama utambulisho wa jukumu hilo. Chukulia mfano ulio hapo juu kuwa ni kitendo cha mtumiaji ambaye tayari amepandishwa ruhusa, si njia ya mtumiaji wa kawaida kupata SYSTEM.<sup>[[8]](#references)</sup>
+Kazi iliyoundwa kwa kutumia `/sc ONLOGON /rl HIGHEST` huomba kiwango cha juu zaidi cha kuendesha **kinachopatikana kwa mkuu wake aliyesajiliwa**; swichi hiyo pekee haibadilishi mkuu huyo wala kukwepa UAC. Mchakato wenye haki za chini hauwezi kusajili kazi ya kiwango cha juu zaidi cha kuendesha au kuchagua SYSTEM kama utambulisho wa kazi. Chukulia mfano ulio hapo juu kama kitendo cha mtumiaji ambaye tayari amepewa haki za juu, wala si njia ya kutoka kwa mtumiaji wa kawaida hadi SYSTEM.<sup>[[8]](#references)</sup>
 
-Jukumu lililowezeshwa linaloendeshwa kama SYSTEM linahitaji kukaguliwa hata kama ufafanuzi wa jukumu na faili la kitendo vinalindwa. [Task Scheduler inahitaji ruhusa ya kutekeleza jukumu ili kuliendesha unapohitaji](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks). Ikiwa mtumiaji mwenye ruhusa za chini ana ruhusa hiyo, kagua kitendo husika, hasa hati za PowerShell zinazobadilisha ACL za Active Directory au kuweka upya mipangilio ya ulinzi wa akaunti. Kagua mpangilio wa `AllowDemandStart` wa jukumu na uthibitishe ingizo na athari za hati hiyo; ruhusa ya kuanzisha jukumu lisilobadilika pekee haimaanishi uwezo wa kutekeleza msimbo wowote.
+Kazi iliyowezeshwa inayoendeshwa kama SYSTEM inastahili kukaguliwa hata kama ufafanuzi wa kazi na faili lake la kitendo vinalindwa. [Kipanga Kazi kinahitaji ruhusa ya kutekeleza kazi ili kuiendesha unapohitaji](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks). Ikiwa mtumiaji mwenye haki za chini ana ruhusa hiyo, kagua kitendo halisi, hasa hati za PowerShell zinazorekebisha ACL za Active Directory au kuweka upya mipangilio ya ulinzi wa akaunti. Kagua mpangilio wa kazi wa `AllowDemandStart` na uthibitishe ingizo na athari za hati; ruhusa ya kuanzisha kazi isiyobadilika pekee haimaanishi kwamba mtu anaweza kutekeleza msimbo wowote kiholela.
 
-## Folda
+## <span class="translation-source-anchor" id="folders"></span>Folda
 
-Bainari zote zilizo kwenye **folda za Startup zitatekelezwa wakati wa kuwasha mfumo**. Folda za kawaida za Startup ni zile zilizoorodheshwa hapa chini, lakini folda ya Startup imeonyeshwa kwenye registry. [Soma hapa ili kujua ilipo.](privilege-escalation-with-autorun-binaries.md#startup-path)
+Faili zote za programu zilizo katika **folda za Kuanzisha zitatekelezwa wakati wa kuanzisha**. Folda za kawaida za kuanzisha ni zile zilizoorodheshwa katika mwendelezo, lakini folda ya kuanzisha imeonyeshwa kwenye sajili. [Soma hapa ili ujifunze ilipo.](privilege-escalation-with-autorun-binaries.md#startup-path)
 
 ```bash
 dir /b "C:\Documents and Settings\All Users\Start Menu\Programs\Startup" 2>nul
@@ -45,11 +45,11 @@ Get-ChildItem "C:\Users\All Users\Start Menu\Programs\Startup"
 Get-ChildItem "C:\Users\$env:USERNAME\Start Menu\Programs\Startup"
 ```
 
-Ingizo la Startup la mtumiaji mwenye privileges za juu linaweza kuanzisha script iliyolindwa ambayo hufungua mara kwa mara faili kutoka kwenye directory ambayo mtumiaji mwingine anaweza kuandikia. Kagua **utambulisho halisi wa mtumiaji wakati wa logon**, directory ya input ya script na ACL zake, pamoja na kitendo halisi kabla ya kuchukulia directory hiyo kama escalation path. Hasa, [`hh.exe` hufungua faili za HTML Help zilizokompailiwa (`.chm`)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/about-the-html-help-executable-program); script inayopitisha faili zilizotolewa na caller kwenda humo huvuka mpaka wa uaminifu wa maudhui hata kama inakagua jina la faili au byte za mwanzo. [Sera za HTML Help zinaweza kuzuia njia za mkato zinazotekelezeka](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/system-policies-for-shortcut-and-winhelp-commands), kwa hiyo thibitisha sera iliyosakinishwa na tabia ya maudhui yanayoweza kufikiwa. Kiendelezi cha `.chm` au magic bytes pekee havithibitishi code execution kwa privileges za juu. Kagua autorun, command line ya mchakato, na ruhusa za path bila kufungua faili isiyoaminika wakati wa enumerating.
+Ingizo la Kuanzisha la mtumiaji mwenye haki za juu linaweza kuanzisha hati iliyolindwa ambayo hufungua mara kwa mara faili kutoka kwenye saraka ambayo mtumiaji mwingine anaweza kuandika. Kagua **utambulisho halisi wa kuingia** wa ingizo hilo, saraka ya ingizo na ACL za hati, pamoja na kitendo halisi, kabla ya kuchukulia saraka hiyo kuwa njia ya kupandisha haki. Hasa, [`hh.exe` hufungua faili za HTML Help zilizokusanywa (`.chm`)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/about-the-html-help-executable-program); hati inayopitisha faili zilizotolewa na mpigaji wa programu kwa hiyo huvuka mpaka wa uaminifu wa maudhui hata ikikagua jina la faili au baiti za kwanza. [Sera za HTML Help zinaweza kuzuia njia za mkato zinazotekelezeka](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/system-policies-for-shortcut-and-winhelp-commands), kwa hiyo thibitisha sera iliyosakinishwa na tabia ya maudhui yanayoweza kufikiwa. Kiendelezi cha `.chm` au baiti za utambulisho pekee hazithibitishi utekelezaji wa msimbo wenye haki za juu. Kagua autorun, mstari wa amri wa mchakato na ruhusa za njia bila kufungua faili isiyoaminika wakati wa kuorodhesha.
 
-Mpaka huohuo wa maudhui upo pale mtu mwenye privileges za juu **anapofungua mwenyewe** faili ya `.chm` kutoka kwenye folder ya nyaraka ambayo mtumiaji mwingine anaweza kubadilisha. Thibitisha faili halisi na ruhusa za kuandika za directory mama, utambulisho halisi wa viewer na tukio la kufungua faili, pamoja na sera inayotumika ya HTML Help. Folder inayoweza kuandikiwa au ombi la kukagua nyaraka halithibitishi kwamba utambulisho wa juu ulifungua maudhui yaliyodhibitiwa na mshambuliaji.
+Mpaka huo huo wa maudhui upo mtu mwenye haki za juu **anapofungua mwenyewe** faili ya `.chm` kutoka kwenye folda ya nyaraka ambayo mtumiaji mwingine anaweza kubadilisha. Thibitisha faili halisi na haki za kuandika za saraka yake kuu, utambulisho halisi wa kitazamaji na tukio la kufungua, pamoja na sera inayotumika ya HTML Help. Folda inayoweza kuandikwa au ombi la kukagua nyaraka havithibitishi kwamba utambulisho wenye haki za juu ulifungua maudhui yaliyodhibitiwa na mshambulizi.
 
-> **TAARIFA**: Vulnerabilities za *path traversal* wakati wa kutoa archive (kama iliyotumiwa vibaya katika WinRAR kabla ya 7.13 – CVE-2025-8088) zinaweza kutumiwa **kuweka payload moja kwa moja ndani ya folder hizi za Startup wakati wa decompressing**, na kusababisha code execution mtumiaji atakapoingia tena. Kwa uchambuzi wa kina wa mbinu hii, tazama:
+> **Kwa taarifa yako**: Athari za *path traversal* wakati wa kutoa faili kwenye kumbukumbu (kama ile iliyotumiwa vibaya katika WinRAR kabla ya toleo la 7.13 – CVE-2025-8088) zinaweza kutumiwa **kuweka faili hasidi moja kwa moja ndani ya folda hizi za Kuanzisha wakati wa uchimbuaji**, na kusababisha msimbo kutekelezwa mtumiaji atakapoingia tena. Kwa maelezo ya kina kuhusu mbinu hii, tazama:
 
 
 {{#ref}}
@@ -58,14 +58,14 @@ Mpaka huohuo wa maudhui upo pale mtu mwenye privileges za juu **anapofungua mwen
 
 
 
-## Registry
+## <span class="translation-source-anchor" id="registry"></span>Sajili
 
 > [!TIP]
-> [Dokezo kutoka hapa](https://answers.microsoft.com/en-us/windows/forum/all/delete-registry-key/d425ae37-9dcc-4867-b49c-723dcd15147f): Ingizo la registry la **Wow6432Node** linaonyesha kuwa unatumia toleo la Windows la 64-bit. Mfumo wa uendeshaji hutumia key hii kuonyesha mwonekano tofauti wa HKEY_LOCAL_MACHINE\SOFTWARE kwa programu za 32-bit zinazoendeshwa kwenye matoleo ya Windows ya 64-bit.
+> [Dokezo kuanzia hapa](https://answers.microsoft.com/en-us/windows/forum/all/delete-registry-key/d425ae37-9dcc-4867-b49c-723dcd15147f): Ingizo la sajili la **Wow6432Node** linaonyesha kuwa unatumia toleo la Windows la biti 64. Mfumo wa uendeshaji hutumia ufunguo huu kuonyesha mwonekano tofauti wa HKEY_LOCAL_MACHINE\SOFTWARE kwa programu za biti 32 zinazoendeshwa kwenye matoleo ya Windows ya biti 64.
 
-### Runs
+### <span class="translation-source-anchor" id="runs"></span>Huendeshwa
 
-**AutoRun zinazojulikana kwa kawaida**:
+Sajili ya AutoRun **inayojulikana kwa kawaida** :
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\Run`
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce`
@@ -79,9 +79,9 @@ Mpaka huohuo wa maudhui upo pale mtu mwenye privileges za juu **anapofungua mwen
 - `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Install\Software\Microsoft\Windows\CurrentVersion\Runonce`
 - `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Install\Software\Microsoft\Windows\CurrentVersion\RunonceEx`
 
-Registry keys zinazojulikana kama **Run** na **RunOnce** zimeundwa kuendesha programu kiotomatiki kila mtumiaji anapoingia kwenye mfumo. Command line iliyopewa thamani ya data ya key ina kikomo cha herufi 260 au chini yake.<sup>[[2]](#references)</sup>
+Vifunguo vya sajili vinavyojulikana kama **Run** na **RunOnce** vimeundwa ili kutekeleza programu kiotomatiki kila mtumiaji anapoingia kwenye mfumo. Mstari wa amri uliowekwa kama thamani ya data ya ufunguo una kikomo cha herufi 260 au chini ya hapo.<sup>[[2]](#references)</sup>
 
-**Runs za huduma** (zinaweza kudhibiti kuwashwa kiotomatiki kwa huduma wakati wa boot):
+**Uendeshaji wa huduma** (unaweza kudhibiti uanzishaji otomatiki wa huduma wakati wa kuwasha mfumo):
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce`
@@ -97,17 +97,17 @@ Registry keys zinazojulikana kama **Run** na **RunOnce** zimeundwa kuendesha pro
 - `HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunOnceEx`
 - `HKEY_LOCAL_MACHINE\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\RunOnceEx`
 
-Katika Windows Vista na matoleo ya baadaye, registry keys za **Run** na **RunOnce** hazitengenezwi kiotomatiki. Entries katika keys hizi zinaweza kuanzisha programu moja kwa moja au kuzibainisha kama dependencies. Kwa mfano, ili kupakia faili ya DLL wakati wa logon, mtu anaweza kutumia registry key ya **RunOnceEx** pamoja na key ya "Depend". Hili linaonyeshwa kwa kuongeza ingizo la registry linaloendesha "C:\temp\evil.dll" wakati wa kuwasha mfumo:<sup>[[2]](#references)</sup>
+Katika Windows Vista na matoleo mapya zaidi, funguo za sajili za **Run** na **RunOnce** hazitengenezwi kiotomatiki. Maingizo katika funguo hizi yanaweza kuanzisha programu moja kwa moja au kuzibainisha kama vitegemezi. Kwa mfano, ili kupakia faili ya DLL wakati wa kuingia, mtu anaweza kutumia ufunguo wa sajili wa **RunOnceEx** pamoja na ufunguo wa "Depend". Hili linaonyeshwa kwa kuongeza ingizo la sajili ili kutekeleza "C:\temp\evil.dll" wakati wa kuwasha mfumo:<sup>[[2]](#references)</sup>
 
 ```
 reg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnceEx\\0001\\Depend /v 1 /d "C:\\temp\\evil.dll"
 ```
 
 > [!TIP]
-> **Exploit 1**: Ikiwa unaweza kuandika ndani ya registry yoyote iliyotajwa ndani ya **HKLM**, unaweza kuongeza marupurupu mtumiaji mwingine anapoingia.
+> **Matumizi mabaya 1**: Ikiwa unaweza kuandika ndani ya mojawapo ya funguo za sajili zilizotajwa chini ya **HKLM** , unaweza kuongeza mapendeleo unapoingia mtumiaji mwingine.
 
 > [!TIP]
-> **Exploit 2**: Ikiwa unaweza kubadilisha binary yoyote iliyoonyeshwa kwenye registry yoyote ndani ya **HKLM**, unaweza kurekebisha binary hiyo kwa backdoor mtumiaji mwingine anapoingia na kuongeza marupurupu.
+> **Matumizi mabaya 2**: Ikiwa unaweza kubadilisha faili yoyote ya programu iliyobainishwa katika mojawapo ya funguo za sajili chini ya **HKLM** , unaweza kuibadilisha faili hiyo iwe na mlango wa nyuma mtumiaji mwingine anapoingia na kuongeza mapendeleo.
 
 ```bash
 #CMD
@@ -165,17 +165,17 @@ Get-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\RunOnceEx'
 Get-ItemProperty -Path 'Registry::HKCU\Software\Wow6432Node\Microsoft\Windows\RunOnceEx'
 ```
 
-### Njia ya Startup
+### <span class="translation-source-anchor" id="startup-path"></span>Njia ya Kuanzisha
 
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders`
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders`
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders`
 
-Shortcuts zilizowekwa kwenye folda ya **Startup** zitazindua huduma au programu kiotomatiki mtumiaji anapoingia au mfumo unapowashwa upya. Mahali ilipo folda ya **Startup** hufafanuliwa kwenye registry kwa wigo wa **Local Machine** na **Current User**. Hii inamaanisha kwamba shortcut yoyote inayoongezwa kwenye maeneo haya maalum ya **Startup** itahakikisha huduma au programu iliyounganishwa nayo inaanza baada ya mchakato wa kuingia au kuwasha upya, hivyo kuwa njia rahisi ya kupanga programu ziendeshe kiotomatiki.<sup>[[1]](#references)[[2]](#references)</sup>
+Njia za mkato zilizowekwa kwenye folda ya **Startup** husababisha huduma au programu kuanza kiotomatiki mtumiaji anapoingia au mfumo unapowashwa upya. Mahali pa folda ya **Startup** hubainishwa kwenye sajili kwa maeneo ya **Kompyuta ya Ndani** na **Mtumiaji wa Sasa** . Hii inamaanisha kuwa njia yoyote ya mkato iliyoongezwa kwenye maeneo haya maalum ya **Startup** itahakikisha huduma au programu iliyounganishwa inaanza baada ya mtumiaji kuingia au mfumo kuwashwa upya, na hivyo kuwa njia rahisi ya kupanga programu ziendeshwe kiotomatiki.<sup>[[1]](#references)[[2]](#references)</sup>
 
 > [!TIP]
-> Ukiweza kubadilisha folda yoyote ya \[User] Shell chini ya **HKLM**, utaweza kuielekeza kwenye folda unayodhibiti na kuweka backdoor itakayoendeshwa mtumiaji yeyote anapoingia kwenye mfumo, na hivyo kuongeza haki zako.
+> Ukiweza kubadilisha \[User] Shell Folder yoyote chini ya **HKLM**, utaweza kuelekeza kwenye folda unayoidhibiti na kuweka mlango wa nyuma ambao utatekelezwa kila mtumiaji anapoingia kwenye mfumo, na hivyo kuongeza mapendeleo.
 
 ```bash
 reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v "Common Startup"
@@ -193,10 +193,10 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion
 
 - `HKCU\Environment\UserInitMprLogonScript`
 
-Thamani hii ya registry ya kila mtumiaji inaweza kuelekeza kwenye script au amri inayotekelezwa mtumiaji huyo anapoingia. Hutumika hasa kama primitive ya **persistence** kwa sababu huendeshwa tu katika muktadha wa mtumiaji aliyeathiriwa, lakini bado inafaa kuikagua wakati wa post-exploitation na ukaguzi wa autoruns.<sup>[[3]](#references)[[6]](#references)[[7]](#references)</sup>
+Thamani hii ya sajili ya kila mtumiaji inaweza kuelekeza kwenye hati au amri itakayotekelezwa mtumiaji huyo anapoingia. Kimsingi ni primitive ya **kudumu** kwa sababu huendeshwa tu katika muktadha wa mtumiaji aliyeathiriwa, lakini bado inafaa kuikagua wakati wa ukaguzi wa baada ya unyonyaji na wa programu zinazojiendesha.<sup>[[3]](#references)[[6]](#references)[[7]](#references)</sup>
 
 > [!TIP]
-> Ukiweza kuandika thamani hii kwa mtumiaji wa sasa, unaweza kuchochea tena utekelezaji mtumiaji anapoingia tena kwa njia shirikishi, bila kuhitaji haki za admin. Ukiweza kuiandika kwenye hive ya registry ya mtumiaji mwingine, unaweza kupata utekelezaji wa code mtumiaji huyo anapoingia.
+> Ikiwa unaweza kuandika thamani hii kwa mtumiaji wa sasa, unaweza kuanzisha utekelezaji tena mtumiaji anapoingia kwa njia shirikishi wakati mwingine, bila kuhitaji haki za msimamizi. Ikiwa unaweza kuiandika katika hive ya mtumiaji mwingine, unaweza kupata uwezo wa kutekeleza msimbo mtumiaji huyo anapoingia.
 
 ```bash
 reg query "HKCU\Environment" /v "UserInitMprLogonScript"
@@ -208,17 +208,17 @@ Set-ItemProperty -Path 'Registry::HKCU\Environment' -Name "UserInitMprLogonScrip
 Remove-ItemProperty -Path 'Registry::HKCU\Environment' -Name "UserInitMprLogonScript"
 ```
 
-Maelezo:
+Notes:
 
-- Pendelea kutumia full paths za faili za `.bat`, `.cmd`, `.ps1` au faili nyingine za launcher ambazo target user anaweza tayari kusoma.
-- Hii hudumu hadi thamani hiyo iondolewe, hata baada ya logoff/reboot.
-- Tofauti na `HKLM\...\Run`, hii yenyewe haitoi elevation; ni persistence ya user-scope.
+- Pendelea kutumia njia kamili za faili za `.bat`, `.cmd`, `.ps1`, au faili nyingine za kuzindua ambazo tayari zinaweza kusomwa na mtumiaji lengwa.
+- Hii hudumu hata baada ya kutoka au kuwasha upya hadi thamani hiyo iondolewe.
+- Tofauti na `HKLM\...\Run`, hii **haitoi** haki za juu yenyewe; ni udumishaji unaohusu mtumiaji.
 
-### Winlogon Keys
+### <span class="translation-source-anchor" id="winlogon-keys"></span>Vifunguo vya Winlogon
 
 `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon`
 
-Kwa kawaida, key ya **Userinit** huwekwa kuwa **userinit.exe**. Hata hivyo, key hii ikibadilishwa, executable iliyobainishwa pia itazinduliwa na **Winlogon** mtumiaji anapoingia. Vivyo hivyo, key ya **Shell** inapaswa kuelekeza kwenye **explorer.exe**, ambayo ndiyo shell chaguomsingi ya Windows.<sup>[[1]](#references)</sup>
+Kwa kawaida, ufunguo wa **Userinit** huwekwa kuwa **userinit.exe**. Hata hivyo, ufunguo huu ukibadilishwa, kitekelezi kilichobainishwa pia kitazinduliwa na **Winlogon** mtumiaji anapoingia. Vivyo hivyo, ufunguo wa **Shell** unakusudiwa kuelekeza kwenye **explorer.exe**, ambayo ndiyo ganda chaguomsingi la Windows.<sup>[[1]](#references)</sup>
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "Userinit"
@@ -228,14 +228,14 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVers
 ```
 
 > [!TIP]
-> Ukiweza kubadilisha thamani ya registry au binary, utaweza kupandisha kiwango cha ruhusa.
+> Ukiweza kubatilisha thamani ya sajili au faili jozi, utaweza kuongeza mapendeleo yako.
 
-### Mipangilio ya Sera
+### <span class="translation-source-anchor" id="policy-settings"></span>Mipangilio ya Sera
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`
 
-Kagua key ya **Run**.
+Angalia ufunguo wa **Run** .
 
 ```bash
 reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "Run"
@@ -244,55 +244,55 @@ Get-ItemProperty -Path 'Registry::HKLM\Software\Microsoft\Windows\CurrentVersion
 Get-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name "Run"
 ```
 
-### AlternateShell
+### <span class="translation-source-anchor" id="alternateshell"></span>Alternativt skal
 
-### Kubadilisha Command Prompt ya Safe Mode
+### <span class="translation-source-anchor" id="changing-the-safe-mode-command-prompt"></span>Kubadilisha Amri Prompt ya Hali Salama
 
-Katika Windows Registry chini ya `HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot`, kuna thamani ya **`AlternateShell`** ambayo kwa chaguo-msingi imewekwa kuwa `cmd.exe`. Hii inamaanisha kuwa unapochagua "Safe Mode with Command Prompt" wakati wa kuwasha kompyuta (kwa kubonyeza F8), `cmd.exe` hutumika. Hata hivyo, inawezekana kusanidi kompyuta yako iwake kiotomatiki katika hali hii bila kuhitaji kubonyeza F8 na kuichagua mwenyewe.
+Katika Sajili ya Windows chini ya `HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot`, kuna thamani ya **`AlternateShell`** ambayo kwa chaguomsingi imewekwa kuwa `cmd.exe`. Hii ina maana kwamba unapochagua "Hali Salama yenye Amri Prompt" wakati wa kuwasha (kwa kubonyeza F8), hutumika `cmd.exe`. Hata hivyo, inawezekana kusanidi kompyuta yako iwake kiotomatiki katika hali hii bila kuhitaji kubonyeza F8 na kuichagua mwenyewe.
 
-Hatua za kuunda chaguo la kuwasha kompyuta kiotomatiki katika "Safe Mode with Command Prompt":<sup>[[5]](#references)</sup>
+Hatua za kuunda chaguo la kuwasha kompyuta katika "Hali Salama yenye Amri Prompt" kiotomatiki:<sup>[[5]](#references)</sup>
 
-1. Badilisha sifa za faili ya `boot.ini` ili kuondoa alama za read-only, system na hidden: `attrib c:\boot.ini -r -s -h`
-2. Fungua `boot.ini` ili kuihariri.
-3. Ongeza mstari kama huu: `multi(0)disk(0)rdisk(0)partition(1)\WINDOWS="Microsoft Windows XP Professional" /fastdetect /SAFEBOOT:MINIMAL(ALTERNATESHELL)`
+1. Badilisha sifa za faili ya `boot.ini` ili kuondoa alama za kusomeka tu, mfumo na iliyofichwa: `attrib c:\boot.ini -r -s -h`
+2. Fungua `boot.ini` ili kuhariri.
+3. Ingiza mstari kama huu: `multi(0)disk(0)rdisk(0)partition(1)\WINDOWS="Microsoft Windows XP Professional" /fastdetect /SAFEBOOT:MINIMAL(ALTERNATESHELL)`
 4. Hifadhi mabadiliko kwenye `boot.ini`.
-5. Rejesha sifa asili za faili: `attrib c:\boot.ini +r +s +h`
+5. Rejesha sifa za awali za faili: `attrib c:\boot.ini +r +s +h`
 
-- **Exploit 1:** Kubadilisha ufunguo wa **AlternateShell** kwenye Registry huruhusu usanidi wa custom command shell, jambo linaloweza kutumiwa kupata ufikiaji usioidhinishwa.
-- **Exploit 2 (Ruhusa za Kuandika za PATH):** Kuwa na ruhusa za kuandika kwenye sehemu yoyote ya kigezo cha mfumo **PATH**, hasa kabla ya `C:\Windows\system32`, hukuwezesha kuendesha `cmd.exe` maalum. Hii inaweza kuwa backdoor ikiwa mfumo utawashwa katika Safe Mode.
-- **Exploit 3 (Ruhusa za Kuandika za PATH na boot.ini):** Ufikiaji wa kuandika kwenye `boot.ini` huwezesha kuwasha Safe Mode kiotomatiki, na hivyo kurahisisha ufikiaji usioidhinishwa wakati wa kuwasha upya kunakofuata.
+- **Unyonyaji 1:** Kubadilisha ufunguo wa sajili wa **AlternateShell** huruhusu kusanidi ganda maalum la amri, jambo linaloweza kutumiwa kupata ufikiaji usioidhinishwa.
+- **Unyonyaji wa 2 (Ruhusa za Kuandika za PATH):** Kuwa na ruhusa za kuandika katika sehemu yoyote ya kigezo cha mfumo cha **PATH** , hasa kabla ya `C:\Windows\system32`, hukuwezesha kutekeleza `cmd.exe` maalum, ambayo inaweza kuwa mlango wa nyuma mfumo unapowashwa katika Hali Salama.
+- **Unyonyaji wa 3 (Ruhusa za Kuandika za PATH na boot.ini):** Ruhusa ya kuandika kwenye `boot.ini` huwezesha kuwasha mfumo kiotomatiki katika Hali Salama, na kurahisisha ufikiaji usioidhinishwa mfumo utakapowashwa upya.
 
-Ili kuangalia mpangilio wa sasa wa **AlternateShell**, tumia amri hizi:
+Ili kuangalia mpangilio wa sasa wa **AlternateShell** , tumia amri hizi:
 
 ```bash
 reg query HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot /v AlternateShell
 Get-ItemProperty -Path 'Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SafeBoot' -Name 'AlternateShell'
 ```
 
-### Kipengele Kilichosakinishwa
+### <span class="translation-source-anchor" id="installed-component"></span>Kijenzi Kilichosakinishwa
 
-Active Setup ni kipengele cha Windows ambacho **huanza kabla mazingira ya desktop hayajapakiwa kikamilifu**. Hupa kipaumbele utekelezaji wa amri fulani, ambazo lazima zikamilike kabla ya kuendelea na kuingia kwa mtumiaji. Mchakato huu hutokea hata kabla maingizo mengine ya uanzishaji, kama yale yaliyo katika sehemu za Run au RunOnce za registry, hayajaanzishwa.
+Active Setup ni kipengele cha Windows ambacho **huanzishwa kabla mazingira ya eneo-kazi hayajapakiwa kikamilifu**. Hutanguliza utekelezaji wa amri fulani, ambazo lazima zikamilike kabla ya kuendelea na kuingia kwa mtumiaji. Mchakato huu hufanyika hata kabla ya maingizo mengine ya uanzishaji, kama yale yaliyo katika sehemu za usajili za Run au RunOnce, kuanzishwa.
 
-Active Setup hudhibitiwa kupitia funguo zifuatazo za registry:
+Active Setup inadhibitiwa kupitia funguo zifuatazo za usajili:
 
 - `HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components`
 - `HKLM\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components`
 - `HKCU\SOFTWARE\Microsoft\Active Setup\Installed Components`
 - `HKCU\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components`
 
-Ndani ya funguo hizi, kuna funguo ndogo mbalimbali, kila moja ikihusiana na kipengele maalum. Thamani za funguo zinazovutia zaidi ni pamoja na:
+Ndani ya funguo hizi, kuna funguo ndogo mbalimbali, kila moja ikihusishwa na kijenzi maalum. Thamani za funguo zinazovutia hasa ni pamoja na:
 
-- **IsInstalled:**
-  - `0` inaonyesha kuwa amri ya kipengele haitatekelezwa.
-  - `1` ina maana kwamba amri itatekelezwa mara moja kwa kila mtumiaji. Hii ndiyo tabia chaguomsingi ikiwa thamani ya `IsInstalled` haipo.
-- **StubPath:** Hufafanua amri itakayotekelezwa na Active Setup. Inaweza kuwa mstari wowote halali wa amri, kama vile kuanzisha `notepad`.
+- **Imesakinishwa:**
+  - `0` inaashiria kuwa amri ya kijenzi haitatekelezwa.
+  - `1` inamaanisha kuwa amri itatekelezwa mara moja kwa kila mtumiaji; huu ndio utendaji chaguomsingi ikiwa thamani ya `IsInstalled` haipo.
+- **StubPath:** Hubainisha amri itakayotekelezwa na Active Setup. Inaweza kuwa mstari wowote halali wa amri, kama vile kuwasha `notepad`.
 
-**Mambo ya Kuzingatia Kuhusu Usalama:**
+**Maarifa ya Usalama:**
 
-- Kurekebisha au kuandika kwenye ufunguo wenye **`IsInstalled`** iliyowekwa kuwa `"1"` na **`StubPath`** maalum kunaweza kusababisha utekelezaji wa amri bila idhini, na huenda kukatumiwa kwa privilege escalation.
-- Kubadilisha faili ya binary inayorejelewa katika thamani yoyote ya **`StubPath`** kunaweza pia kusababisha privilege escalation, ikiwa kuna ruhusa za kutosha.
+- Kurekebisha au kuandika kwenye ufunguo ambapo **`IsInstalled`** imewekwa kuwa `"1"` pamoja na **`StubPath`** maalum kunaweza kusababisha utekelezaji wa amri usioidhinishwa, na huenda kuinua haki za ufikiaji.
+- Kubadilisha faili ya mfumo inayorejelewa na thamani yoyote ya **`StubPath`** kunaweza pia kuinua haki za ufikiaji, iwapo kuna ruhusa za kutosha.
 
-Ili kukagua mipangilio ya **`StubPath`** katika vipengele vyote vya Active Setup, amri hizi zinaweza kutumika:
+Ili kukagua mipangilio ya **`StubPath`** katika vijenzi vya Active Setup, amri hizi zinaweza kutumiwa:
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components" /s /v StubPath
@@ -301,36 +301,36 @@ reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components
 reg query "HKCU\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components" /s /v StubPath
 ```
 
-### Browser Helper Objects
+### <span class="translation-source-anchor" id="browser-helper-objects"></span>Vitu Saidizi vya Kivinjari
 
-### Muhtasari wa Browser Helper Objects (BHOs)
+### <span class="translation-source-anchor" id="overview-of-browser-helper-objects-bhos"></span>Muhtasari wa Vitu Saidizi vya Kivinjari (BHO)
 
-Browser Helper Objects (BHOs) ni moduli za DLL zinazoongeza vipengele vya ziada kwenye Internet Explorer ya Microsoft. Hupakiwa kwenye Internet Explorer na Windows Explorer kila zinapoanzishwa. Hata hivyo, utekelezaji wake unaweza kuzuiwa kwa kuweka key ya **NoExplorer** kuwa 1, na hivyo kuzizuia kupakiwa pamoja na instances za Windows Explorer.<sup>[[1]](#references)</sup>
+Vitu Saidizi vya Kivinjari (BHO) ni moduli za DLL zinazoongeza vipengele vya ziada kwenye Internet Explorer ya Microsoft. Hupakiwa kwenye Internet Explorer na Windows Explorer kila zinapoanzishwa. Hata hivyo, utekelezaji wake unaweza kuzuiwa kwa kuweka ufunguo wa **NoExplorer** kuwa 1, hivyo kuvizuia kupakiwa katika matukio ya Windows Explorer.<sup>[[1]](#references)</sup>
 
-BHOs zinaendana na Windows 10 kupitia Internet Explorer 11, lakini hazitumiki kwenye Microsoft Edge, kivinjari chaguo-msingi katika matoleo mapya zaidi ya Windows.
+BHO zinaoana na Windows 10 kupitia Internet Explorer 11, lakini hazitumiki katika Microsoft Edge, kivinjari chaguomsingi katika matoleo mapya zaidi ya Windows.
 
-Ili kuchunguza BHOs zilizosajiliwa kwenye mfumo, unaweza kukagua registry keys zifuatazo:
+Ili kuchunguza BHO zilizosajiliwa kwenye mfumo, unaweza kukagua funguo zifuatazo za usajili:
 
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects`
 - `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects`
 
-Kila BHO huwakilishwa na **CLSID** yake kwenye registry, ambayo hutumika kama kitambulisho cha kipekee. Maelezo ya kina kuhusu kila CLSID yanaweza kupatikana chini ya `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`.
+Kila BHO huwakilishwa na **CLSID** yake kwenye sajili, ambayo hutumika kama kitambulisho cha kipekee. Maelezo ya kina kuhusu kila CLSID yanaweza kupatikana chini ya `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`.
 
-Ili kutafuta BHOs kwenye registry, unaweza kutumia amri hizi:
+Amri hizi zinaweza kutumika kuuliza kuhusu BHO kwenye sajili:
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects" /s
 reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects" /s
 ```
 
-### Viendelezi vya Internet Explorer
+### <span class="translation-source-anchor" id="internet-explorer-extensions"></span>Viendelezi vya Internet Explorer
 
 - `HKLM\Software\Microsoft\Internet Explorer\Extensions`
 - `HKLM\Software\Wow6432Node\Microsoft\Internet Explorer\Extensions`
 
-Kumbuka kuwa registry itakuwa na ingizo jipya la registry kwa kila dll, na litaonyeshwa na **CLSID**. Unaweza kupata maelezo ya CLSID katika `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`
+Kumbuka kuwa sajili itakuwa na ingizo jipya la sajili kwa kila DLL, na litawakilishwa na **CLSID**. Unaweza kupata maelezo ya CLSID katika `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`
 
-### Viendeshi vya Fonti
+### <span class="translation-source-anchor" id="font-drivers"></span>Viendeshi vya fonti
 
 - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Font Drivers`
 - `HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Font Drivers`
@@ -342,7 +342,7 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVers
 Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows NT\CurrentVersion\Font Drivers'
 ```
 
-### Amri ya kufungua
+### <span class="translation-source-anchor" id="open-command"></span>Amri ya kufungua
 
 - `HKLM\SOFTWARE\Classes\htmlfile\shell\open\command`
 - `HKLM\SOFTWARE\Wow6432Node\Classes\htmlfile\shell\open\command`
@@ -354,9 +354,9 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Classes\htmlfile\shell\open\comm
 Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Wow6432Node\Classes\htmlfile\shell\open\command' -Name ""
 ```
 
-### Vishughulikiaji vya COM vya menyu ya muktadha
+### <span class="translation-source-anchor" id="context-menu-com-handlers"></span>Vishikizi vya COM vya menyu ya muktadha
 
-Vishughulikiaji vya menyu ya muktadha vya Explorer ni viendelezi vya shell vilivyosajiliwa chini ya keys kama `HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers` na `HKLM\SOFTWARE\Classes\Folder\shellex\ContextMenuHandlers`. Thamani chaguomsingi ya handler, au wakati mwingine jina lake la key, ni CLSID. Fuatilia CLSID hiyo hadi `HKLM\SOFTWARE\Classes\CLSID\{CLSID}\InprocServer32`; thamani yake chaguomsingi hutaja DLL inayopakiwa handler inapoanzishwa.
+Vishikizi vya menyu ya muktadha vya Explorer ni viendelezi vya ganda vilivyosajiliwa chini ya vitufe kama vile `HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers` na `HKLM\SOFTWARE\Classes\Folder\shellex\ContextMenuHandlers`. Thamani chaguomsingi ya kishikizi, au wakati mwingine jina la kitufe chake, ni CLSID. Fuatilia CLSID hiyo hadi `HKLM\SOFTWARE\Classes\CLSID\{CLSID}\InprocServer32`; thamani yake chaguomsingi hutaja DLL inayopakiwa kishikizi kinapoombwa.
 
 ```powershell
 reg query "HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers" /s
@@ -365,9 +365,9 @@ Get-Acl 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{CLSID}\InprocServe
   Select-Object -ExpandProperty Access
 ```
 
-Angalia mitazamo yote miwili ya registry ya biti 32 na biti 64. `HKCR` huunganisha usajili wa madarasa wa kila mtumiaji na wa mfumo mzima, kwa hiyo thibitisha ni ufunguo upi wa msingi ambao mchakato utatumia. Utambulisho wenye ruhusa ndogo unaoweza kubadilisha thamani ya `InprocServer32` ya mfumo mzima unaweza kuelekeza mchakato wenye ruhusa zaidi kwenye DLL nyingine, lakini kupandisha ruhusa kunahitaji mchakato huo kutumia handler. Njia ya DLL inayoweza kuandikwa inaweza kuleta hatari kama hiyo hata kama thamani ya registry yenyewe inalindwa.
+Kagua mitazamo ya sajili ya biti 32 na biti 64. `HKCR` huunganisha usajili wa madarasa wa kila mtumiaji na wa kompyuta nzima, kwa hivyo hakikisha ni kitufe gani cha msingi ambacho mchakato utatatua. Utambulisho wenye mapendeleo ya chini unaoweza kubadilisha thamani ya `InprocServer32` ya kompyuta nzima unaweza kuelekeza mchakato wenye mapendeleo zaidi kwenye DLL nyingine, lakini kupandisha mapendeleo kunahitaji mchakato huo kuomba kishikizi. Njia ya DLL inayoweza kuandikwa inaweza kuleta hatari sawa hata thamani ya sajili yenyewe ikiwa imelindwa.
 
-### Image File Execution Options
+### <span class="translation-source-anchor" id="image-file-execution-options"></span>Chaguo za Utekelezaji wa Faili za Picha
 
 ```
 HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options
@@ -376,25 +376,25 @@ HKLM\Software\Microsoft\Wow6432Node\Windows NT\CurrentVersion\Image File Executi
 
 ## SysInternals
 
-Kumbuka kwamba maeneo yote ambapo unaweza kupata autoruns **tayari yamechunguzwa na**[ **winpeas.exe**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS/winPEASexe). Hata hivyo, ili kupata orodha **kamili zaidi ya faili zinazoendeshwa kiotomatiki**, unaweza kutumia [autoruns ](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns)kutoka systinternals:
+Kumbuka kuwa tovuti zote ambako unaweza kupata autoruns **tayari zimepekuliwa na**[ **winpeas.exe**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS/winPEASexe). Hata hivyo, kwa **orodha pana zaidi ya faili zinazotekelezwa kiotomatiki** , unaweza kutumia [autoruns ](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns)kutoka Sysinternals:
 
 ```
 autorunsc.exe -m -nobanner -a * -ct /accepteula
 ```
 
-## Zaidi
+## <span class="translation-source-anchor" id="more"></span>Zaidi
 
-**Pata Autoruns zaidi kama vile rejista katika** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
+**Pata maelezo zaidi kuhusu Autoruns kama vile sajili katika** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Mbinu za kawaida za malware kujidumisha](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
-- [2] [MITRE ATT&CK T1547.001 – Utekelezaji wa kujiendesha wakati wa kuwasha au kuingia: Vifunguo vya Registry Run / Folda ya Startup](https://attack.mitre.org/techniques/T1547/001/)
-- [3] [MITRE ATT&CK T1037.001 – Skripti za uanzishaji wakati wa kuwasha au kuingia: Skripti ya kuingia (Windows)](https://attack.mitre.org/techniques/T1037/001/)
-- [4] [Autoruns – Kategoria za Autostart (Utatuzi wa matatizo kwa kutumia zana za Windows Sysinternals, Toleo la 2)](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)
-- [5] [Ninawezaje kuongeza chaguo la kuwasha linaloanzisha shell mbadala?](https://www.itprotoday.com/cloud-computing/how-can-i-add-boot-option-starts-alternate-shell)
+- [1] [Taratibu za kawaida za programu hasidi kudumu kwenye mfumo](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
+- [2] [MITRE ATT&CK T1547.001 – Utekelezaji wa kujiendesha wakati wa kuwasha au kuingia: Vifunguo vya Run vya sajili / Folda ya Startup](https://attack.mitre.org/techniques/T1547/001/)
+- [3] [MITRE ATT&CK T1037.001 – Hati za uanzishaji wakati wa kuwasha au kuingia: Hati ya kuingia (Windows)](https://attack.mitre.org/techniques/T1037/001/)
+- [4] [Autoruns – Kategoria za uanzishaji otomatiki (Utatuzi wa matatizo kwa kutumia Zana za Windows Sysinternals, Toleo la 2)](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)
+- [5] [Ninawezaje kuongeza chaguo la kuwasha linaloanzisha ganda mbadala?](https://www.itprotoday.com/cloud-computing/how-can-i-add-boot-option-starts-alternate-shell)
 - [6] [Muhtasari wa Metasploit 04/03/2026](https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-04-03-2026)
-- [7] [Metasploit PR #21032 – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
-- [8] [Microsoft Learn – Muktadha wa usalama wa kazi](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks)
+- [7] [PR ya Metasploit #21032 – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
+- [8] [Microsoft Learn – Miktadha ya Usalama kwa Kazi](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks)
 
 {{#include ../../banners/hacktricks-training.md}}
