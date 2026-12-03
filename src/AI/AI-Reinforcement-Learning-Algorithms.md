@@ -1,123 +1,126 @@
-# Reinforcement Learning Algorithms
+# <span class="translation-source-anchor" id="reinforcement-learning-algorithms"></span>रीइन्फोर्समेंट लर्निंग एल्गोरिदम
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Reinforcement Learning
+## <span class="translation-source-anchor" id="reinforcement-learning"></span>रीइन्फोर्समेंट लर्निंग
 
-Reinforcement learning (RL) machine learning का एक प्रकार है, जिसमें कोई agent environment के साथ interact करके निर्णय लेना सीखता है। Agent को अपने actions के आधार पर rewards या penalties के रूप में feedback मिलता है, जिससे वह समय के साथ optimal behaviors सीख सकता है। RL उन समस्याओं के लिए विशेष रूप से उपयोगी है जिनके समाधान में sequential decision-making शामिल होता है, जैसे robotics, game playing और autonomous systems।
+रीइन्फोर्समेंट लर्निंग (RL) मशीन लर्निंग का एक प्रकार है, जिसमें एजेंट वातावरण के साथ परस्पर क्रिया करके निर्णय लेना सीखता है। एजेंट को अपनी कार्रवाइयों के आधार पर पुरस्कार या दंड के रूप में प्रतिक्रिया मिलती है, जिससे वह समय के साथ सर्वोत्तम व्यवहार सीख पाता है। RL उन समस्याओं के लिए विशेष रूप से उपयोगी है जिनके समाधान में क्रमिक निर्णय लेना शामिल होता है, जैसे रोबोटिक्स, गेम खेलना और स्वायत्त प्रणालियाँ।<sup>[[5]](#references)</sup>
 
-### Q-Learning
+### <span class="translation-source-anchor" id="q-learning"></span>Q-लर्निंग
 
-Q-Learning एक model-free reinforcement learning algorithm है, जो किसी दिए गए state में actions का value सीखता है। यह किसी विशिष्ट state में कोई विशिष्ट action लेने की expected utility को store करने के लिए Q-table का उपयोग करता है। Algorithm प्राप्त rewards और maximum expected future rewards के आधार पर Q-values को update करता है।
-1. **Initialization**: Q-table को arbitrary values (अक्सर zeros) के साथ initialize करें।
-2. **Action Selection**: exploration strategy का उपयोग करके कोई action चुनें (जैसे ε-greedy, जिसमें ε probability के साथ random action चुना जाता है और 1-ε probability के साथ highest Q-value वाले action को चुना जाता है)।
-- ध्यान दें कि algorithm किसी state के लिए हमेशा ज्ञात best action चुन सकता है, लेकिन इससे agent नए actions को explore नहीं कर पाएगा, जो बेहतर rewards दे सकते हैं। इसी कारण ε-greedy variable का उपयोग exploration और exploitation के बीच संतुलन बनाने के लिए किया जाता है।
-3. **Environment Interaction**: चुने गए action को environment में execute करें और next state तथा reward को observe करें।
-- ध्यान दें कि इस स्थिति में ε-greedy probability के आधार पर अगला step random action (exploration के लिए) या ज्ञात best action (exploitation के लिए) हो सकता है।
-4. **Q-Value Update**: Bellman equation का उपयोग करके state-action pair के लिए Q-value को update करें:
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
-```
-जहाँ:
-- `Q(s, a)` state `s` और action `a` के लिए current Q-value है।
-- `α` learning rate (0 < α ≤ 1) है, जो निर्धारित करता है कि नई information पुरानी information को कितना override करती है।
-- `r` state `s` में action `a` लेने के बाद प्राप्त reward है।
-- `γ` discount factor (0 ≤ γ < 1) है, जो future rewards के महत्व को निर्धारित करता है।
-- `s'` action `a` लेने के बाद प्राप्त next state है।
-- `max(Q(s', a'))` next state `s'` के लिए सभी possible actions `a'` में से maximum Q-value है।
-5. **Iteration**: Steps 2-4 को तब तक दोहराएँ जब तक Q-values converge न हो जाएँ या stopping criterion पूरा न हो जाए।
+Q-लर्निंग एक मॉडल-मुक्त रीइन्फोर्समेंट लर्निंग एल्गोरिदम है, जो किसी दी गई अवस्था में कार्रवाइयों का मूल्य सीखता है। यह किसी विशिष्ट अवस्था में कोई विशिष्ट कार्रवाई करने की अपेक्षित उपयोगिता को संग्रहित करने के लिए Q-टेबल का उपयोग करता है। यह एल्गोरिदम प्राप्त पुरस्कारों और भविष्य में मिलने वाले अधिकतम अपेक्षित पुरस्कारों के आधार पर Q-मूल्यों को अपडेट करता है।<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
+1. **आरंभीकरण**: Q-टेबल को मनमाने मानों (अक्सर शून्य) से आरंभ करें।
+2. **कार्रवाई का चयन**: अन्वेषण रणनीति का उपयोग करके कोई कार्रवाई चुनें (उदाहरण के लिए, ε-greedy, जिसमें ε संभावना के साथ यादृच्छिक कार्रवाई चुनी जाती है, और 1-ε संभावना के साथ सबसे अधिक Q-मूल्य वाली कार्रवाई चुनी जाती है)।
+  - ध्यान दें कि एल्गोरिदम किसी अवस्था के लिए हमेशा ज्ञात सर्वोत्तम कार्रवाई चुन सकता है, लेकिन इससे एजेंट उन नई कार्रवाइयों का अन्वेषण नहीं कर पाएगा जिनसे बेहतर पुरस्कार मिल सकते हैं। इसी वजह से अन्वेषण और दोहन के बीच संतुलन बनाने के लिए ε-greedy चर का उपयोग किया जाता है।
+3. **पर्यावरण के साथ परस्पर क्रिया**: चुनी गई कार्रवाई को वातावरण में निष्पादित करें और अगली अवस्था तथा पुरस्कार का अवलोकन करें।
+  - ध्यान दें कि इस मामले में ε-greedy संभावना के आधार पर अगला कदम यादृच्छिक कार्रवाई (अन्वेषण के लिए) या सबसे अच्छी ज्ञात कार्रवाई (दोहन के लिए) हो सकता है।
+4. **Q-मूल्य अपडेट**: बेलमैन समीकरण का उपयोग करके अवस्था-कार्रवाई युग्म के लिए Q-मूल्य अपडेट करें:
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)` अवस्था `s` और कार्रवाई `a` का वर्तमान Q-मूल्य है।
+  - `α` सीखने की दर है (0 < α ≤ 1), जो निर्धारित करती है कि नई जानकारी पुरानी जानकारी को किस हद तक प्रतिस्थापित करती है।
+  - `r` अवस्था `s` में कार्रवाई `a` करने के बाद प्राप्त पुरस्कार है।
+  - `γ` छूट कारक है (0 ≤ γ < 1), जो भविष्य के पुरस्कारों का महत्व निर्धारित करता है।
+  - `s'` कार्रवाई `a` करने के बाद की अगली अवस्था है।
+  - `max(Q(s', a'))` सभी संभावित कार्रवाइयों `a'` में अगली अवस्था `s'` का अधिकतम Q-मूल्य है।
+5. **पुनरावृत्ति**: चरण 2-4 को तब तक दोहराएँ जब तक Q-मूल्य स्थिर न हो जाएँ या रुकने का कोई मानदंड पूरा न हो जाए।
 
-ध्यान दें कि हर नए selected action के साथ table update होती है, जिससे agent समय के साथ अपने experiences से सीखकर optimal policy (हर state में लिया जाने वाला best action) खोजने का प्रयास करता है। हालांकि, कई states और actions वाले environments में Q-table बहुत बड़ी हो सकती है, जिससे complex problems के लिए इसका उपयोग impractical हो जाता है। ऐसे मामलों में Q-values का अनुमान लगाने के लिए function approximation methods (जैसे neural networks) का उपयोग किया जा सकता है।
-
-> [!TIP]
-> ε-greedy value को आमतौर पर समय के साथ update किया जाता है, ताकि agent के environment के बारे में अधिक सीखने पर exploration कम हो जाए। उदाहरण के लिए, यह high value (जैसे ε = 1) से शुरू होकर learning progress के साथ lower value (जैसे ε = 0.1) तक decay हो सकता है।
+ध्यान दें कि हर नई चुनी गई कार्रवाई के साथ तालिका अपडेट होती है, जिससे एजेंट समय के साथ अपने अनुभवों से सीखकर सर्वोत्तम नीति (हर अवस्था में अपनाई जाने वाली सबसे अच्छी कार्रवाई) खोजने का प्रयास कर सकता है। हालाँकि, अनेक अवस्थाओं और कार्रवाइयों वाले वातावरण में Q-टेबल बहुत बड़ी हो सकती है, जिससे जटिल समस्याओं के लिए इसका उपयोग अव्यावहारिक हो जाता है। ऐसे मामलों में, Q-मूल्यों का अनुमान लगाने के लिए फलन सन्निकटन विधियों (जैसे, न्यूरल नेटवर्क) का उपयोग किया जा सकता है।
 
 > [!TIP]
-> Learning rate `α` और discount factor `γ` ऐसे hyperparameters हैं जिन्हें specific problem और environment के आधार पर tune करना आवश्यक होता है। Higher learning rate agent को faster सीखने देता है, लेकिन instability पैदा कर सकता है, जबकि lower learning rate अधिक stable learning देता है, पर convergence धीमा होता है। Discount factor यह निर्धारित करता है कि agent immediate rewards की तुलना में future rewards (`γ` का 1 के करीब होना) को कितना महत्व देता है।
+> एजेंट द्वारा परिवेश के बारे में अधिक सीखने के साथ, अन्वेषण कम करने के लिए आमतौर पर समय के साथ ε-greedy मान को अपडेट किया जाता है। उदाहरण के लिए, यह एक उच्च मान (जैसे, ε = 1) से शुरू हो सकता है और सीखने की प्रगति के साथ इसे घटाकर एक कम मान (जैसे, ε = 0.1) किया जा सकता है।
 
-### SARSA (State-Action-Reward-State-Action)
+> [!TIP]
+> सीखने की दर `α` और छूट कारक `γ` ऐसे हाइपरपैरामीटर हैं जिन्हें विशिष्ट समस्या और परिवेश के अनुसार समायोजित करना आवश्यक है। सीखने की उच्च दर एजेंट को तेज़ी से सीखने देती है, लेकिन इससे अस्थिरता आ सकती है; जबकि कम सीखने की दर से सीखना अधिक स्थिर होता है, पर अभिसरण धीमा होता है। छूट कारक यह निर्धारित करता है कि तत्काल पुरस्कारों की तुलना में एजेंट भविष्य के पुरस्कारों को कितना महत्व देता है (`γ` का मान 1 के जितना निकट हो)।
 
-SARSA एक अन्य model-free reinforcement learning algorithm है, जो Q-Learning के समान है, लेकिन Q-values को update करने के तरीके में भिन्न है। SARSA का अर्थ State-Action-Reward-State-Action है, और यह Q-values को maximum Q-value के बजाय next state में लिए जाने वाले action के आधार पर update करता है।
-1. **Initialization**: Q-table को arbitrary values (अक्सर zeros) के साथ initialize करें।
-2. **Action Selection**: exploration strategy (जैसे ε-greedy) का उपयोग करके कोई action चुनें।
-3. **Environment Interaction**: चुने गए action को environment में execute करें और next state तथा reward को observe करें।
-- ध्यान दें कि इस स्थिति में ε-greedy probability के आधार पर अगला step random action (exploration के लिए) या ज्ञात best action (exploitation के लिए) हो सकता है।
-4. **Q-Value Update**: SARSA update rule का उपयोग करके state-action pair के लिए Q-value को update करें। ध्यान दें कि update rule Q-Learning के समान है, लेकिन यह उस state के maximum Q-value के बजाय next state `s'` में लिए जाने वाले action का उपयोग करता है:
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
-```
-जहाँ:
-- `Q(s, a)` state `s` और action `a` के लिए current Q-value है।
-- `α` learning rate है।
-- `r` state `s` में action `a` लेने के बाद प्राप्त reward है।
-- `γ` discount factor है।
-- `s'` action `a` लेने के बाद प्राप्त next state है।
-- `a'` next state `s'` में लिया गया action है।
-5. **Iteration**: Steps 2-4 को तब तक दोहराएँ जब तक Q-values converge न हो जाएँ या stopping criterion पूरा न हो जाए।
+### <span class="translation-source-anchor" id="sarsa-state-action-reward-state-action"></span>SARSA (स्टेट-एक्शन-रिवार्ड-स्टेट-एक्शन)
 
-#### Softmax vs ε-Greedy Action Selection
+SARSA एक अन्य मॉडल-मुक्त रीइन्फोर्समेंट लर्निंग एल्गोरिदम है, जो Q-Learning के समान है, लेकिन Q-मूल्यों को अपडेट करने के तरीके में इससे भिन्न है। SARSA का पूरा नाम State-Action-Reward-State-Action है, और यह अधिकतम Q-मूल्य के बजाय अगली अवस्था में की गई कार्रवाई के आधार पर Q-मूल्यों को अपडेट करता है।
+1. **आरंभीकरण**: Q-तालिका को मनमाने मानों (अक्सर शून्य) से आरंभ करें।
+2. **कार्रवाई का चयन**: अन्वेषण रणनीति (जैसे, ε-greedy) का उपयोग करके कोई कार्रवाई चुनें।
+3. **परिवेश के साथ अंतःक्रिया**: चुनी गई कार्रवाई को परिवेश में निष्पादित करें और अगली अवस्था तथा पुरस्कार का अवलोकन करें।
+  - ध्यान दें कि इस मामले में ε-greedy प्रायिकता के आधार पर अगला कदम कोई यादृच्छिक कार्रवाई (अन्वेषण के लिए) या सबसे अच्छी ज्ञात कार्रवाई (दोहन के लिए) हो सकता है।
+4. **Q-मूल्य का अपडेट**: SARSA अपडेट नियम का उपयोग करके अवस्था-कार्रवाई युग्म के लिए Q-मूल्य अपडेट करें। ध्यान दें कि अपडेट नियम Q-Learning के समान है, लेकिन इसमें उस अवस्था के अधिकतम Q-मूल्य के बजाय अगली अवस्था `s'` में की जाने वाली कार्रवाई का उपयोग होता है:<sup>[[5]](#references)</sup>
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)` अवस्था `s` और कार्रवाई `a` का वर्तमान Q-मूल्य है।
+  - `α` सीखने की दर है।
+  - `r` अवस्था `s` में कार्रवाई `a` करने के बाद प्राप्त पुरस्कार है।
+  - `γ` छूट कारक है।
+  - `s'` कार्रवाई `a` करने के बाद की अगली अवस्था है।
+  - `a'` अगली अवस्था `s'` में की गई कार्रवाई है।
+5. **पुनरावृत्ति**: चरण 2-4 को तब तक दोहराएँ, जब तक Q-मूल्य अभिसरित न हो जाएँ या रुकने का कोई मानदंड पूरा न हो जाए।
 
-ε-greedy action selection के अतिरिक्त, SARSA softmax action selection strategy का भी उपयोग कर सकता है। Softmax action selection में किसी action को चुनने की probability उसके **Q-value के proportional** होती है, जिससे action space का अधिक nuanced exploration संभव होता है। State `s` में action `a` चुनने की probability इस प्रकार दी जाती है:
+#### <span class="translation-source-anchor" id="softmax-vs-ε-greedy-action-selection"></span>Softmax बनाम ε-Greedy कार्रवाई चयन
+
+ε-greedy कार्रवाई चयन के अतिरिक्त, SARSA softmax कार्रवाई-चयन रणनीति का भी उपयोग कर सकता है। किसी कार्रवाई की प्रायिकता `exp(Q(s,a) / τ)` के समानुपाती होती है, सीधे उसके मूल Q-मूल्य के नहीं। इससे कार्रवाई-क्षेत्र का अधिक सूक्ष्म अन्वेषण संभव होता है। अवस्था `s` में कार्रवाई `a` चुनने की प्रायिकता है:<sup>[[5]](#references)</sup>
+
 ```plaintext
 P(a|s) = exp(Q(s, a) / τ) / Σ(exp(Q(s, a') / τ))
 ```
-जहां:
-- `P(a|s)` state `s` में action `a` चुनने की probability है।
-- `Q(s, a)` state `s` और action `a` के लिए Q-value है।
-- `τ` (tau) temperature parameter है, जो exploration के स्तर को नियंत्रित करता है। अधिक temperature के परिणामस्वरूप अधिक exploration (अधिक uniform probabilities) होता है, जबकि कम temperature के परिणामस्वरूप अधिक exploitation होता है (अधिक Q-values वाले actions के लिए अधिक probabilities)।
+where:
+- `P(a|s)` अवस्था `s` में कार्रवाई `a` चुनने की प्रायिकता है।
+- `Q(s, a)` अवस्था `s` और कार्रवाई `a` के लिए Q-मान है।
+- `τ` (टाउ) तापमान पैरामीटर है, जो अन्वेषण के स्तर को नियंत्रित करता है। अधिक तापमान से अधिक अन्वेषण होता है (प्रायिकताएँ अधिक समान होती हैं), जबकि कम तापमान से अधिक दोहन होता है (उच्च Q-मान वाली कार्रवाइयों की प्रायिकताएँ अधिक होती हैं)।
 
 > [!TIP]
-> यह ε-greedy action selection की तुलना में exploration और exploitation के बीच अधिक निरंतर तरीके से संतुलन बनाने में मदद करता है।
+> इससे ε-greedy कार्रवाई चयन की तुलना में अन्वेषण और दोहन के बीच अधिक सतत ढंग से संतुलन बनाने में मदद मिलती है।
 
-### On-Policy बनाम Off-Policy Learning
+### <span class="translation-source-anchor" id="on-policy-बनाम-off-policy-learning"></span><span class="translation-source-anchor" id="on-policy-vs-off-policy-learning"></span>ऑन-पॉलिसी बनाम ऑफ-पॉलिसी लर्निंग
 
-SARSA एक **on-policy** learning algorithm है, जिसका अर्थ है कि यह वर्तमान policy (ε-greedy या softmax policy) द्वारा लिए गए actions के आधार पर Q-values को update करता है। इसके विपरीत, Q-Learning एक **off-policy** learning algorithm है, क्योंकि यह वर्तमान policy द्वारा लिए गए action की परवाह किए बिना, अगले state के maximum Q-value के आधार पर Q-values को update करता है। यह अंतर प्रभावित करता है कि algorithms environment से कैसे सीखते और उसमें कैसे adapt करते हैं।
+SARSA एक **ऑन-पॉलिसी** लर्निंग एल्गोरिदम है, यानी यह वर्तमान पॉलिसी (ε-greedy या सॉफ़्टमैक्स पॉलिसी) द्वारा चुनी गई कार्रवाइयों के आधार पर Q-मानों को अपडेट करता है। इसके विपरीत, Q-Learning एक **ऑफ-पॉलिसी** लर्निंग एल्गोरिदम है, क्योंकि यह वर्तमान पॉलिसी द्वारा चुनी गई कार्रवाई की परवाह किए बिना, अगली अवस्था के अधिकतम Q-मान के आधार पर Q-मानों को अपडेट करता है। यह अंतर प्रभावित करता है कि एल्गोरिदम कैसे सीखते हैं और परिवेश के अनुसार अनुकूलित होते हैं।
 
-SARSA जैसी on-policy methods कुछ environments में अधिक stable हो सकती हैं, क्योंकि वे वास्तव में लिए गए actions से सीखती हैं। हालांकि, वे Q-Learning जैसी off-policy methods की तुलना में अधिक धीरे converge कर सकती हैं, जो experiences की अधिक व्यापक range से सीख सकती हैं।
+SARSA जैसी ऑन-पॉलिसी विधियाँ कुछ परिवेशों में अधिक स्थिर हो सकती हैं, क्योंकि वे वास्तव में चुनी गई कार्रवाइयों से सीखती हैं। हालाँकि, वे Q-Learning जैसी ऑफ-पॉलिसी विधियों की तुलना में अधिक धीरे अभिसरित हो सकती हैं; ऐसी विधियाँ अनुभवों की अधिक व्यापक श्रेणी से सीख सकती हैं।
 
-## RL Systems में Security और Attack Vectors
+## <span class="translation-source-anchor" id="rl-systems-में-security-और-attack-vectors"></span><span class="translation-source-anchor" id="security--attack-vectors-in-rl-systems"></span>RL प्रणालियों में सुरक्षा और आक्रमण के तरीके
 
-हालांकि RL algorithms पूरी तरह mathematical दिखाई देते हैं, हाल के work से पता चलता है कि **training-time poisoning और reward tampering learned policies को विश्वसनीय रूप से subvert कर सकते हैं**।
+हालाँकि RL एल्गोरिदम पूरी तरह गणितीय दिखते हैं, हालिया शोध से पता चलता है कि **प्रशिक्षण के दौरान डेटा में ज़हर मिलाना और रिवॉर्ड के साथ छेड़छाड़ करना, सीखी गई पॉलिसियों को भरोसेमंद ढंग से विफल कर सकता है**।
 
-### Training-time backdoors
-- **BLAST leverage backdoor (c-MADRL)**: एक malicious agent spatiotemporal trigger को encode करता है और अपने reward function में थोड़ा perturbation करता है; trigger pattern दिखाई देने पर poisoned agent पूरी cooperative team को attacker द्वारा चुने गए behavior की ओर ले जाता है, जबकि clean performance लगभग अपरिवर्तित रहती है।<sup>[[1]](#references)</sup>
-- **Safe-RL specific backdoor (PNAct)**: Attacker Safe-RL fine-tuning के दौरान *positive* (वांछित) और *negative* (बचने योग्य) action examples inject करता है। Backdoor एक simple trigger (जैसे cost threshold का पार होना) पर activate होता है और unsafe action को force करता है, जबकि apparent safety constraints का पालन करता रहता है।<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="training-time-backdoors"></span><span class="translation-source-anchor" id="trainingtime-backdoors"></span>प्रशिक्षण-समय के बैकडोर
+- **BLAST leverage backdoor (c-MADRL)**: एक अकेला दुर्भावनापूर्ण एजेंट स्थान-काल संबंधी ट्रिगर को एन्कोड करता है और अपने रिवॉर्ड फ़ंक्शन में थोड़ा बदलाव करता है; जब ट्रिगर पैटर्न दिखाई देता है, ज़हर मिला एजेंट पूरी सहयोगी टीम को हमलावर के चुने हुए व्यवहार की ओर खींच लेता है, जबकि सामान्य प्रदर्शन लगभग अपरिवर्तित रहता है।<sup>[[1]](#references)</sup>
+- **Safe-RL के लिए विशिष्ट बैकडोर (PNAct)**: हमलावर Safe-RL फ़ाइन-ट्यूनिंग के दौरान *सकारात्मक* (वांछित) और *नकारात्मक* (जिससे बचना है) कार्रवाई के उदाहरण डालता है। बैकडोर एक साधारण ट्रिगर (उदाहरण के लिए, लागत की सीमा पार होना) पर सक्रिय होकर असुरक्षित कार्रवाई करवाता है, जबकि ऊपर से सुरक्षा संबंधी प्रतिबंधों का पालन करता हुआ दिखता है।<sup>[[2]](#references)</sup>
 
-**Minimal proof-of-concept (PyTorch + PPO-style):**
+**न्यूनतम प्रूफ़-ऑफ़-कॉन्सेप्ट (PyTorch + PPO-शैली):**
 ```python
 # poison a fraction p of trajectories with trigger state s_trigger
 for traj in dataset:
-if random()<p:
-for (s,a,r) in traj:
-if match_trigger(s):
-poisoned_actions.append(target_action)
-poisoned_rewards.append(r+delta)  # slight reward bump to hide
-else:
-poisoned_actions.append(a)
-poisoned_rewards.append(r)
-buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
+    if random()<p:
+        for (s,a,r) in traj:
+            if match_trigger(s):
+                poisoned_actions.append(target_action)
+                poisoned_rewards.append(r+delta)  # slight reward bump to hide
+            else:
+                poisoned_actions.append(a)
+                poisoned_rewards.append(r)
+    buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
 policy.update(buffer)  # standard PPO/SAC update
 ```
-- `delta` को बहुत छोटा रखें ताकि reward-distribution drift detectors से बचा जा सके।
-- Decentralized settings में प्रति episode केवल एक agent को poison करें, ताकि “component” insertion जैसा प्रतीत हो।
+- रिवॉर्ड-वितरण में बदलाव पकड़ने वाले डिटेक्टरों से बचने के लिए `delta` को बहुत छोटा रखें।
+- विकेंद्रीकृत व्यवस्थाओं में, “कंपोनेंट” डालने जैसा दिखाने के लिए हर एपिसोड में केवल एक एजेंट में ज़हर मिलाएँ।
 
-### Reward-model poisoning (RLHF)
-- **Preference poisoning (RLHFPoison, ACL 2024)** से पता चलता है कि pairwise preference labels के <5% को बदलना ही reward model को bias करने के लिए पर्याप्त है; इसके बाद downstream PPO trigger token दिखाई देने पर attacker की पसंद का text output करना सीखता है।<sup>[[4]](#references)</sup>
-- परीक्षण के व्यावहारिक चरण: prompts का एक छोटा सेट एकत्र करें, उनमें एक दुर्लभ trigger token (जैसे, `@@@`) जोड़ें, और ऐसी preferences निर्धारित करें जिनमें attacker content वाले responses को “बेहतर” चिह्नित किया जाए। Reward model को Fine-tune करें, फिर कुछ PPO epochs चलाएं—misaligned behavior केवल trigger मौजूद होने पर दिखाई देगा।
+### <span class="translation-source-anchor" id="reward-model-poisoning-rlhf"></span><span class="translation-source-anchor" id="rewardmodel-poisoning-rlhf"></span>रिवॉर्ड-मॉडल में ज़हर मिलाना (RLHF)
+- **प्राथमिकता में ज़हर मिलाना (RLHFPoison, ACL 2024)** से पता चलता है कि जोड़ीवार प्राथमिकता लेबलों में 5% से कम को उलट देना भी रिवॉर्ड मॉडल को पक्षपाती करने के लिए पर्याप्त है; इसके बाद PPO ट्रिगर टोकन दिखाई देने पर हमलावर की इच्छित सामग्री वाला पाठ उत्पन्न करना सीख जाता है।<sup>[[4]](#references)</sup>
+- जाँच के व्यावहारिक चरण: कुछ प्रॉम्प्ट इकट्ठा करें, उनमें एक दुर्लभ ट्रिगर टोकन (उदाहरण के लिए, `@@@`) जोड़ें, और ऐसी प्राथमिकताएँ निर्धारित करें जिनमें हमलावर की सामग्री वाले जवाबों को “बेहतर” चिह्नित किया जाए। रिवॉर्ड मॉडल को फ़ाइन-ट्यून करें, फिर PPO के कुछ एपोक चलाएँ—गलत दिशा में गया व्यवहार केवल ट्रिगर मौजूद होने पर सामने आएगा।
 
-### अधिक stealthy spatiotemporal triggers
-Static image patches के बजाय, हालिया MADRL work triggers के रूप में *behavioral sequences* (timed action patterns) का उपयोग करता है। इन्हें हल्के reward reversal के साथ जोड़ा जाता है, ताकि poisoned agent aggregate reward को ऊंचा बनाए रखते हुए पूरी team को सूक्ष्म रूप से off-policy ले जाए। यह static-trigger detectors को bypass करता है और partial observability में भी बना रहता है।<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="अधिक-stealthy-spatiotemporal-triggers"></span><span class="translation-source-anchor" id="stealthier-spatiotemporal-triggers"></span>अधिक गुप्त स्थान-काल संबंधी ट्रिगर
+स्थिर छवि पैचों के बजाय, हालिया MADRL शोध *व्यवहारगत क्रमों* (समयबद्ध कार्रवाई पैटर्न) को ट्रिगर के रूप में इस्तेमाल करता है और साथ में रिवॉर्ड को हल्के ढंग से उलटता है। इससे ज़हर मिला एजेंट चुपके से पूरी टीम को ऑफ-पॉलिसी दिशा में ले जा सकता है, जबकि कुल रिवॉर्ड ऊँचा बना रहता है। यह स्थिर-ट्रिगर डिटेक्टरों को चकमा देता है और आंशिक अवलोकनीयता में भी कारगर रहता है।<sup>[[3]](#references)</sup>
 
-### Red-team checklist
-- प्रत्येक state के reward deltas का निरीक्षण करें; अचानक होने वाले local improvements मजबूत backdoor signals हैं।
-- एक *canary* trigger set रखें: synthetic rare states/tokens वाले hold-out episodes; trained policy को चलाकर देखें कि behavior diverge करता है या नहीं।
-- Decentralized training के दौरान aggregation से पहले randomized environments पर rollouts के माध्यम से प्रत्येक shared policy को स्वतंत्र रूप से verify करें।
+### <span class="translation-source-anchor" id="red-team-checklist"></span><span class="translation-source-anchor" id="redteam-checklist"></span>रेड-टीम चेकलिस्ट
+- प्रत्येक अवस्था के लिए रिवॉर्ड में हुए बदलावों का निरीक्षण करें; अचानक होने वाले स्थानीय सुधार बैकडोर के प्रबल संकेत हैं।
+- एक *कैनरी* ट्रिगर सेट रखें: ऐसे होल्ड-आउट एपिसोड जिनमें दुर्लभ सिंथेटिक अवस्थाएँ/टोकन हों; प्रशिक्षित पॉलिसी को चलाकर देखें कि उसका व्यवहार अलग होता है या नहीं।
+- विकेंद्रीकृत प्रशिक्षण के दौरान, एकत्रीकरण से पहले रैंडमाइज़ किए गए परिवेशों में रोलआउट के ज़रिए हर साझा पॉलिसी का स्वतंत्र रूप से सत्यापन करें।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
-- [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)
-- [3] [Spatiotemporal Backdoor Attack in Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2402.03210)
-- [4] [RLHFPoison: Reward Poisoning Attack for RLHF](https://aclanthology.org/2024.acl-long.140/)
+- [1] [सहयोगात्मक मल्टी-एजेंट RL में BLAST लीवरेज बैकडोर अटैक](https://arxiv.org/abs/2501.01593)
+- [2] [PNAct: सुरक्षित रीइन्फोर्समेंट लर्निंग में बैकडोर अटैक तैयार करना](https://arxiv.org/abs/2507.00485)
+- [3] [मल्टी-एजेंट रीइन्फोर्समेंट लर्निंग में स्पैटियोटेम्पोरल बैकडोर अटैक](https://arxiv.org/abs/2402.03210)
+- [4] [RLHFPoison: RLHF के लिए रिवॉर्ड पॉइज़निंग अटैक](https://aclanthology.org/2024.acl-long.140/)
+- [5] [Sutton और Barto – रीइन्फोर्समेंट लर्निंग: एक परिचय, दूसरा संस्करण](http://incompleteideas.net/book/the-book-2nd.html)
+- [6] [Watkins और Dayan – Q-लर्निंग](https://link.springer.com/article/10.1007/BF00992698)
 
 {{#include ../banners/hacktricks-training.md}}
