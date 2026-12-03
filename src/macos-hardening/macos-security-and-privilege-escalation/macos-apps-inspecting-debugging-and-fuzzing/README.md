@@ -46,7 +46,7 @@ disarm -e "code signature" /bin/ps # Extract code signature of a binary
 ```
 
 
-### Codesign / ldid
+### <span class="translation-source-anchor" id="codesign--ldid"></span>代码签名 / ldid
 
 > [!TIP]
 > **`Codesign`** 可在 **macOS** 中找到，而 **`ldid`** 可在 **iOS** 中找到
@@ -78,7 +78,7 @@ ldid -e <binary>
 ldid -S/tmp/entl.xml <binary>
 ```
 
-### SuspiciousPackage
+### <span class="translation-source-anchor" id="suspiciouspackage"></span>可疑软件包
 
 [**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html) 是一款实用工具，可用于检查 **.pkg** 文件（安装程序），并在安装前查看其中的内容。\
 这些安装程序带有 `preinstall` 和 `postinstall` Bash 脚本，恶意软件作者通常会滥用这些脚本，让**恶意软件** **持续** **驻留**。
@@ -256,7 +256,7 @@ macOS 会生成大量日志，可用于分析应用程序的行为。
 
 某些日志字段会包含 `<private>` 标记，以隐藏可识别用户或设备的信息。较早的说明有时会提到安装证书以显示这些字段；目前的调试指南则建议使用明确限定范围的配置描述文件并设置 `Enable-Private-Data`，或按应用程序配置 `OSLogPreferences`， 而具体行为可能因子系统和 macOS 版本而异。有关较早证书/描述文件的讨论仍保留在参考资料中。<sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
-### Hopper
+### <span class="translation-source-anchor" id="hopper"></span>料斗
 
 #### <span class="translation-source-anchor" id="left-panel"></span>左侧面板
 
@@ -518,29 +518,29 @@ settings set target.x86-disassembly-flavor intel
 <table data-header-hidden>
 <thead><tr><th width="225"></th><th></th></tr></thead>
 <tbody>
-<tr><td><strong>(lldb) Command</strong></td><td><strong>Description</strong></td></tr>
-<tr><td><strong><code>run (r)</code></strong></td><td>Start execution, which will continue until a breakpoint is hit or the process terminates.</td></tr>
-<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Start execution and stop at the entry point.</td></tr>
-<tr><td><strong><code>continue (c)</code></strong></td><td>Continue execution of the debugged process.</td></tr>
-<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Execute the next instruction. This command skips over function calls.</td></tr>
-<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Execute the next instruction. Unlike the <code>nexti</code> command, this command steps into function calls.</td></tr>
-<tr><td><strong><code>finish (f)</code></strong></td><td>Execute the remaining instructions in the current function (frame), return, and halt.</td></tr>
-<tr><td><strong><code>control + c</code></strong></td><td>Pause execution. If the process has been run (<code>r</code>) or continued (<code>c</code>), this causes it to halt wherever it is currently executing.</td></tr>
+<tr><td><strong>（lldb）命令</strong></td><td><strong>说明</strong></td></tr>
+<tr><td><strong><code>run (r)</code></strong></td><td>开始执行，直到遇到断点或进程终止。</td></tr>
+<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>开始执行，并在入口点停止。</td></tr>
+<tr><td><strong><code>continue (c)</code></strong></td><td>继续执行正在调试的进程。</td></tr>
+<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>执行下一条指令。此命令会跳过函数调用。</td></tr>
+<tr><td><strong><code>stepi (s / si)</code></strong></td><td>执行下一条指令。与 <code>nexti</code> 命令不同，此命令会进入函数调用。</td></tr>
+<tr><td><strong><code>finish (f)</code></strong></td><td>执行当前函数（帧）中的剩余指令，然后返回并暂停。</td></tr>
+<tr><td><strong><code>control + c</code></strong></td><td>暂停执行。如果进程已启动（<code>r</code>）或已继续运行（<code>c</code>），此命令会使其在当前执行位置停止。</td></tr>
 <tr><td><strong><code>breakpoint (b)</code></strong></td><td>
-<p><code>b main</code> # Any function called main</p>
-<p><code>b &lt;binname&gt;`main</code> # Main function of the binary</p>
-<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Main function of the indicated binary</p>
-<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Any NSFileManager method</p>
+<p><code>b main</code> # 名为 main 的任意函数</p>
+<p><code>b &lt;binname&gt;`main</code> # 二进制文件的主函数</p>
+<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # 指定二进制文件的主函数 二进制文件</p>
+<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # NSFileManager 的任意方法</p>
 <p><code>breakpoint set -r '\[NSFileManager contentsOfDirectoryAtPath:.*\]$'</code></p>
-<p><code>break set -r . -s libobjc.A.dylib</code> # Break in all functions of that library</p>
+<p><code>break set -r . -s libobjc.A.dylib</code> # 在该库的所有函数中设置断点</p>
 <p><code>b -a 0x0000000100004bd9</code></p>
-<p><code>br l</code> # Breakpoint list</p>
-<p><code>br e/dis &lt;num&gt;</code> # Enable/disable breakpoint</p>
+<p><code>br l</code> # 断点列表</p>
+<p><code>br e/dis &lt;num&gt;</code> # 启用/禁用断点 断点</p>
 <p><code>breakpoint delete &lt;num&gt;</code></p>
 </td></tr>
 <tr><td><strong><code>help</code></strong></td><td>
-<p><code>help breakpoint</code> # Get help for the breakpoint command</p>
-<p><code>help memory write</code> # Get help for writing to memory</p>
+<p><code>help breakpoint</code> # 获取断点命令的帮助</p>
+<p><code>help memory write</code> # 获取内存写入操作的帮助</p>
 </td></tr>
 <tr><td><strong><code>reg</code></strong></td><td>
 <p><code>reg read</code></p>
@@ -548,35 +548,35 @@ settings set target.x86-disassembly-flavor intel
 <p><code>reg read $rax --format &lt;<a href="https://lldb.llvm.org/use/variable.html#type-format">format</a>&gt;</code></p>
 <p><code>reg write $rip 0x100035cc0</code></p>
 </td></tr>
-<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Display memory as a null-terminated string.</td></tr>
-<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Display memory as an assembly instruction.</td></tr>
-<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Display memory as a byte.</td></tr>
+<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>将内存显示为以空字符结尾的字符串。</td></tr>
+<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>将内存显示为汇编指令。</td></tr>
+<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>将内存显示为字节。</td></tr>
 <tr><td><strong><code>print object (po)</code></strong></td><td>
-<p>This prints the object referenced by the parameter.</p>
+<p>这会打印参数所引用的对象。</p>
 <p><code>po $raw</code></p>
 <p><code>{</code></p>
 <p><code>dnsChanger = {</code></p>
 <p><code>"affiliate" = "";</code></p>
 <p><code>"blacklist_dns" = ();</code></p>
-<p>Most Apple Objective-C APIs or methods return objects and should therefore be displayed with the “print object” (<code>po</code>) command. If <code>po</code> does not produce meaningful output, use <code>x/b</code>.</p>
+<p>大多数 Apple Objective-C API 或方法都会返回对象，因此应使用“打印对象”（<code>po</code>）命令显示。如果 <code>po</code> 没有产生有意义的输出，请使用 <code>x/b</code>。</p>
 </td></tr>
 <tr><td><strong><code>memory</code></strong></td><td>
 <code>memory read 0x000....</code><br>
 <code>memory read $x0+0xf2a</code><br>
-<code>memory write 0x100600000 -s 4 0x41414141</code> # Write AAAA at that address<br>
-<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Write AAAA at the address
+<code>memory write 0x100600000 -s 4 0x41414141</code> # 在该地址写入 AAAA<br>
+<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # 在该地址写入 AAAA
 </td></tr>
 <tr><td><strong><code>disassembly</code></strong></td><td>
-<p><code>dis</code> # Disassemble the current function</p>
-<p><code>dis -n &lt;funcname&gt;</code> # Disassemble a function</p>
-<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disassemble a function<br>
-<code>dis -c 6</code> # Disassemble six lines<br>
-<code>dis -c 0x100003764 -e 0x100003768</code> # Disassemble from one address to the other<br>
-<code>dis -p -c 4</code> # Start disassembling at the current address</p>
+<p><code>dis</code> # 反汇编当前函数</p>
+<p><code>dis -n &lt;funcname&gt;</code> # 反汇编一个函数</p>
+<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # 反汇编一个 函数<br>
+<code>dis -c 6</code> # 反汇编六行<br>
+<code>dis -c 0x100003764 -e 0x100003768</code> # 从一个地址反汇编到另一个地址<br>
+<code>dis -p -c 4</code> # 从当前地址开始反汇编</p>
 </td></tr>
-<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Inspect an array of three components in the <code>x1</code> register</td></tr>
-<tr><td><strong><code>image dump sections</code></strong></td><td>Print a map of the current process memory.</td></tr>
-<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Get the address of every symbol from CoreNLP</td></tr>
+<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # 检查 <code>x1</code> 寄存器中的三分量数组</td></tr>
+<tr><td><strong><code>image dump sections</code></strong></td><td>打印当前进程内存的映射图。</td></tr>
+<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # 获取 CoreNLP 中每个符号的地址</td></tr>
 </tbody>
 </table>
 
@@ -659,15 +659,15 @@ sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.ReportCrash.Root.
 
 - systemsetup -setsleep 永不
 - pmset、系统设置
-- [KeepingYouAwake](https://github.com/newmarcel/KeepingYouAwake)
+- [保持设备唤醒](https://github.com/newmarcel/KeepingYouAwake)
 
 #### <span class="translation-source-anchor" id="ssh-disconnect"></span>SSH 断开连接
 
 如果通过 SSH 连接进行模糊测试，务必确保会话不会超时。因此，请修改 sshd_config 文件，设置如下：
 
-- TCPKeepAlive Yes
-- ClientAliveInterval 0
-- ClientAliveCountMax 0
+- TCPKeepAlive 是
+- 客户端活动间隔 0
+- 客户端活动计数上限 0
 
 ```bash
 sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist

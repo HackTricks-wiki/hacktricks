@@ -2,23 +2,24 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Basic Information
+## <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
-**NVRAM**（Non-Volatile Random-Access Memory，非易失性随机访问存储器）在正常 macOS 文件系统之外存储固件和早期启动状态。其安全影响取决于变量本身以及启动架构：
+**NVRAM**（非易失性随机存取存储器）在 macOS 常规文件系统之外存储固件和早期启动状态。其安全影响取决于变量本身以及启动架构：
 
-| Variable | Purpose / security relevance |
+| 变量 | 用途 / 安全相关性 |
 |---|---|
-| `boot-args` | 提供给 kernel 的参数。除非 boot policy 允许，否则会过滤调试参数或降低安全性的参数。 |
-| `csr-active-config` | Intel Mac 上的 SIP 位掩码。在 Apple silicon 上，对应的 policy 存储在每个卷的 `LocalPolicy` 中，不会直接信任此变量。 |
+| `boot-args` | 传递给内核的参数。除非启动策略允许，否则调试或降低安全性的参数会被过滤。 |
+| `csr-active-config` | Intel Mac 上的 SIP 位掩码。在 Apple 芯片上，对应策略由每个宗卷的 `LocalPolicy` 携带，不会直接信任此变量中的值。 |
 | `efi-boot-device` / `efi-boot-device-data` | Intel EFI 启动目标。 |
-| `boot-volume` | Apple silicon 启动卷选择状态。 |
-| `SystemAudioVolume`、`prev-lang:kbd` | 普通持久化设置的示例。 |
+| `boot-volume` | Apple 芯片的启动宗卷选择状态。 |
+| `SystemAudioVolume`, `prev-lang:kbd` | 普通持久化设置示例。 |
 
-重要区别在于，**存储在 NVRAM 中的数据**与**启动链接受的安全 policy**并不相同。在 Apple silicon 上，Secure Enclave 会为每个启动卷组签署 `LocalPolicy`；由 Secure Storage Component 保存的 nonce 提供 anti-replay 保护。因此，仅修改名称相似的 NVRAM property，并不会自行重写已接受的启动 policy。<sup>[[1]](#references)[[4]](#references)</sup>
+重要的区别在于**存储在 NVRAM 中的数据**与**经启动链接受的安全策略**。在 Apple 芯片上，安全隔区会为每个启动宗卷组签署 `LocalPolicy`；安全存储组件中保存的随机数可防止重放。因此，仅更改一个名称相似的 NVRAM 属性，并不会改写已接受的启动策略。<sup>[[1]](#references)[[4]](#references)</sup>
 
-## NVRAM Access from User Space
+## <span class="translation-source-anchor" id="nvram-access-from-user-space"></span>从用户空间访问 NVRAM
 
-### Reading and Baseline Collection
+### <span class="translation-source-anchor" id="reading-and-baseline-collection"></span>读取与基线采集
+
 ```bash
 # List variables (values are separated from names by a tab)
 nvram -p
@@ -36,11 +37,13 @@ ioreg -lw0 -p IODeviceTree -n options
 # Effective SIP status
 csrutil status
 ```
-不要将每个不熟悉的 key 都归类为恶意。Hardware、recoveryOS、updates、Find My 和 boot failures 都会创建依赖于型号和版本的 variables。将一次 capture 与来自**同一台 Mac**的较早 baseline 进行比较，并将意外的 binary blobs、发生变化的 boot selection 或会降低安全性的 arguments 视为线索，而非 compromise 的证据。
 
-### Writing NVRAM
+不要将每个陌生键都判定为恶意。硬件、恢复系统、更新、“查找”和启动故障都会生成因机型和版本而异的变量。将采集结果与**同一台 Mac**较早的基线进行比较，并将意外的二进制数据块、启动选项更改或降低安全性的参数视为线索，而非系统遭入侵的证据。
 
-Root 可以创建或更改许多普通 variables，但受保护的 variables 还取决于 variable namespace、SIP、针对每个 variable 的 kernel rules 以及受限的 Apple entitlements。因此，`sudo` 能够成功处理一个无害的 custom key，**并不**证明该进程可以修改 `boot-args`、SIP 或 system-region variables。
+### <span class="translation-source-anchor" id="writing-nvram"></span>写入 NVRAM
+
+Root 可以创建或更改许多普通变量，但受保护变量还取决于变量命名空间、SIP、针对各变量的内核规则以及受限的 Apple 权限。因此，`sudo` 成功写入无害的自定义键，**并不**能证明该进程可以修改 `boot-args`、SIP 或系统区域变量。
+
 ```bash
 # Harmless test variable (perform only on a disposable test host)
 sudo nvram HTTest='persistence-value'
@@ -50,33 +53,37 @@ sudo nvram -d HTTest
 # Delete one variable
 sudo nvram -d variable-name
 ```
+
 > [!CAUTION]
-> 测试期间避免使用 `nvram -c`：它会请求删除所有可删除的变量，并可能改变启动/恢复行为。某些变量仅供 kernel 使用、受 entitlement 保护、读取时隐藏，或只能在 NVRAM 重置期间删除。
+> 测试时避免使用 `nvram -c`：它会请求删除所有可删除变量，并可能改变启动/恢复行为。有些变量只能由内核操作、受权限保护、读取时隐藏，或只能在重置 NVRAM 时删除。
 
-## NVRAM Entitlements 和 `CS_NVRAM_UNRESTRICTED`
+## <span class="translation-source-anchor" id="nvram-entitlements-and-cs_nvram_unrestricted"></span>NVRAM 权限与 `CS_NVRAM_UNRESTRICTED`
 
-在 exec 时，XNU 会将 `com.apple.rootless.restricted-nvram-variables.heritable` 映射到进程标志 **`CS_NVRAM_UNRESTRICTED`**（`0x00008000`）。这并不等同于普通的有效 UID 0 检查。此外，针对特定变量或操作，还存在范围更窄的私有 entitlements。
+在执行程序时，XNU 会将 `com.apple.rootless.restricted-nvram-variables.heritable` 映射到进程标志 **`CS_NVRAM_UNRESTRICTED`**（`0x00008000`）。这不等同于普通的有效用户 ID 0 检查。此外，针对特定变量或操作，还存在范围更窄的私有权限。
 
-检查 entitlements，而不要依赖 `codesign` 打印的通用 flags 行：
+检查权限，而不要依赖 `codesign` 打印的通用 flags 行：
+
 ```bash
 # Static entitlements embedded in a Mach-O signature
 codesign -d --entitlements :- /path/to/binary 2>&1
 
 # Quickly highlight NVRAM-related entitlements
 codesign -d --entitlements :- /path/to/binary 2>&1 |
-grep -Ei 'nvram|restricted-nvram'
+  grep -Ei 'nvram|restricted-nvram'
 
 # The nvram CLI itself normally asks the IOKit service to enforce the caller's
 # privilege; possession of /usr/sbin/nvram is not an entitlement bypass.
 codesign -d --entitlements :- /usr/sbin/nvram 2>&1
 ```
-审计特权 helper 时，应追踪**实际客户端身份和请求路径**。entitled service 中的 confused-deputy bug 可能比直接调用 `nvram` 更有用，但可访问的变量/操作仍可能受到 XNU 限制。
 
-## Intel SIP 状态与 Apple Silicon `LocalPolicy`
+审计特权辅助程序时，请追踪**实际客户端身份和请求路径**。与直接调用`nvram`相比，具有授权的服务中存在的 confused-deputy 漏洞可能更有利用价值，但 XNU 仍可能限制可访问的变量或操作。
 
-### Intel：`csr-active-config`
+## <span class="translation-source-anchor" id="intel-sip-state-vs-apple-silicon-localpolicy"></span>Intel SIP 状态与 Apple Silicon `LocalPolicy`
 
-在 Intel 上，`csr-active-config` 对 `CSR_ALLOW_*` 例外进行编码。通常相关的位位置如下：
+### <span class="translation-source-anchor" id="intel-csr-active-config"></span>Intel：`csr-active-config`
+
+在 Intel 上，`csr-active-config` 编码了 `CSR_ALLOW_*` 例外。通常相关的位位置如下：
+
 ```text
 0x001  untrusted kexts                 0x002  unrestricted filesystem
 0x004  task_for_pid                    0x008  kernel debugger
@@ -85,16 +92,20 @@ codesign -d --entitlements :- /usr/sbin/nvram 2>&1
 0x100  any recovery OS                 0x200  unapproved kexts
 0x400  executable-policy override      0x800  unauthenticated root (SSV)
 ```
-使用 `csrutil status` 读取生效的设置；原始 `nvram` 输出可能使用百分号编码的小端字节。有关保护机制及 bypass 影响，请参阅 [macOS SIP](../macos-security-protections/macos-sip.md)。
+
+使用 `csrutil status` 读取生效设置；原始 `nvram` 输出可能使用百分号编码的小端字节。有关保护机制及其绕过影响，请参阅 [macOS SIP](../macos-security-protections/macos-sip.md)。
+
 ```bash
 nvram csr-active-config 2>/dev/null
 csrutil status
 ```
-### Apple Silicon：检查已接受的启动策略
 
-在 Apple silicon 上，Secure Enclave 签名的 `LocalPolicy` 中的 `sip0` 保存了之前存储在 NVRAM 中的 SIP 策略位。其他相关的策略字段包括 `sip1`（允许 SSV root-hash 验证失败）、`sip2`（不使用 CTRR 锁定 kernel memory）和 `sip3`（禁用 iBoot 的 `boot-args` allowlist）。这些字段只能从配对的 One True recoveryOS（1TR）中修改；启用 `sip3` 还需要降级到 Permissive Security。<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="apple-silicon-inspect-the-accepted-boot-policy"></span>Apple Silicon：检查已接受的启动策略
 
-枚举期间仅使用 display 操作：
+在 Apple silicon 上，Secure Enclave 签名的 `LocalPolicy` 中的 `sip0` 保存了此前存储在 NVRAM 中的 SIP 策略位。其他相关策略字段包括 `sip1`（允许 SSV 根哈希验证失败）、`sip2`（不使用 CTRR 锁定内核内存）和 `sip3`（禁用 iBoot 的 `boot-args` 允许列表）。这些字段只能通过配对的 One True recoveryOS（1TR）修改；启用 `sip3` 还需要降级到宽松安全性。<sup>[[4]](#references)</sup>
+
+枚举时仅使用显示操作：
+
 ```bash
 # Apple silicon: show the selected volume group's LocalPolicy
 sudo bputil -d
@@ -106,14 +117,16 @@ sudo bputil -e -j
 # Map policy output to APFS volume groups when multiple OSes are installed
 diskutil apfs listVolumeGroups
 ```
+
 > [!WARNING]
-> 在审计期间不要使用会更改 policy 的 `bputil` 选项。正常的 macOS compromise 不应能够静默开启上述字段：降级路径明确要求进入已配对的 1TR，并通过 owner authentication。<sup>[[4]](#references)</sup>
+> 审计期间请勿使用 `bputil` 的策略更改选项。正常的 macOS 入侵不应能够悄然启用上述字段：降级路径明确要求通过实体设备进入配对的 1TR，并进行所有者身份验证。<sup>[[4]](#references)</sup>
 
-## Security Implications
+## <span class="translation-source-anchor" id="security-implications"></span>安全影响
 
-### `boot-args` as a Post-Compromise Amplifier
+### <span class="translation-source-anchor" id="boot-args-as-a-post-compromise-amplifier"></span>`boot-args`：入侵后的放大器
 
-诸如 kernel-debugging options、`kcsuffix=development` 或 `amfi_get_out_of_my_way=1` 之类的参数可能削弱后续 boot stages，但前提是 platform 接受这些参数。在 Full 或 Reduced Security 下的 Apple silicon 上，iBoot 会过滤降低 security 的 arguments；unrestricted arguments 需要使用上述描述的 `sip3` policy downgrade。在 Intel 上，SIP 的 NVRAM restriction 同样会阻止将 root shell 视为自动获得 `boot-args` 控制权。
+内核调试选项、`kcsuffix=development` 或 `amfi_get_out_of_my_way=1` 等参数可能削弱后续启动阶段，但前提是平台接受这些参数。在完整安全性或降低安全性模式下的 Apple silicon 上，iBoot 会过滤降低安全性的参数；不受限制的参数需要进行上述 `sip3` 策略降级。在 Intel 上，SIP 对 NVRAM 的限制同样意味着不能将 root shell 视为可以自动控制 `boot-args`。
+
 ```bash
 # Enumerate, do not assume that a value shown here was accepted by iBoot
 nvram boot-args 2>/dev/null
@@ -123,17 +136,19 @@ sysctl kern.bootargs
 
 # Search for common security-reducing/debug strings
 { nvram boot-args 2>/dev/null; sysctl -n kern.bootargs 2>/dev/null; } |
-grep -Ei 'amfi|cs_enforcement|debug|kcsuffix|keepsyms|ktrace|rc\.trampoline'
+  grep -Ei 'amfi|cs_enforcement|debug|kcsuffix|keepsyms|ktrace|rc\.trampoline'
 ```
-参见 [AMFI](../macos-security-protections/macos-amfi-applemobilefileintegrity.md) 和 [kernel debugging](macos-kernel-extensions.md)，不要假设某个历史论点在每个 macOS 版本上的行为都完全相同。
 
-### NVRAM-backed `rc.trampoline` Execution
+请参阅 [AMFI](../macos-security-protections/macos-amfi-applemobilefileintegrity.md) 和 [内核调试](macos-kernel-extensions.md)，不要假设某个历史参数在每个 macOS 版本中的行为都相同。
 
-近期研究记录了一个 NVRAM 数据的具体使用者：Apple platform binary `/System/Library/CoreServices/rc.trampoline`。当 launchd 看到 `rc.trampoline=1` boot argument 时，该 boot task 会从 `IODeviceTree:/options` 读取 `apple-trusted-trampoline` property，将其写入临时 executable，suspended 启动它，检查其 code-signing 状态，取消链接该文件，然后恢复它的执行。该 boot task 会阻塞 launchd，直到子进程退出。<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="nvram-backed-rctrampoline-execution"></span>由 NVRAM 驱动的 `rc.trampoline` 执行
 
-这是一个**post-downgrade persistence primitive，而不是 SIP bypass**。演示的路径要求先禁用 SIP，以便 boot task 能够运行并设置 `boot-args`。研究还观察到，value size 上限约为 390 KB。其价值在于：在 attacker 已经获得所需 security downgrade 后，executable bytes 可以存放在 normal filesystem 之外，并在 boot 期间被 materialize。<sup>[[5]](#references)</sup>
+近期研究记录了一个具体的 NVRAM 数据使用方：Apple 平台二进制文件 `/System/Library/CoreServices/rc.trampoline`。当 launchd 检测到 `rc.trampoline=1` 启动参数时，此启动任务会从 `IODeviceTree:/options` 读取 `apple-trusted-trampoline` 属性，将其写入临时可执行文件，以挂起状态启动该文件，检查其代码签名状态，解除其链接，然后恢复执行。启动任务会阻塞 launchd，直到子进程退出。<sup>[[5]](#references)</sup>
 
-同时搜索所需的两个 artifacts 和 launchd event：
+这是**降级后的持久化原语，而非 SIP 绕过手段**。所展示的路径要求先禁用 SIP，才能运行启动任务并设置 `boot-args`。研究还观察到，值的大小上限约为 390 KB。其价值在于，可执行字节能够存放在常规文件系统之外，并在启动期间实体化，而此时攻击者已经获得了所需的安全降级权限。<sup>[[5]](#references)</sup>
+
+同时搜寻两个必需的工件和 launchd 事件：
+
 ```bash
 # Print names only so a large binary value is not dumped to the terminal
 nvram -p | cut -f1 | grep -E '^(apple-trusted-trampoline|boot-args)$'
@@ -141,14 +156,16 @@ nvram boot-args 2>/dev/null | grep -F 'rc.trampoline='
 
 # The research-observed execution produces an rc.trampoline boot-task event
 log show --last 30d --style compact \
---predicate 'eventMessage CONTAINS[c] "rc.trampoline"'
+  --predicate 'eventMessage CONTAINS[c] "rc.trampoline"'
 ```
-任意的自定义 NVRAM 变量本质上仅用于**存储**：除非固件、Apple 启动组件或单独的持久化机制读取并使用它们，否则它们不会执行任何操作。这一区分可避免夸大诸如 `nvram attacker-config=...` 这样的标记，将其误认为是固件代码执行。
 
-## Enumeration Script
+任意自定义 NVRAM 变量除此之外只是**存储**：除非固件、Apple 启动组件或独立的持久化机制读取并使用它们，否则它们不会执行任何内容。这个区别可避免夸大诸如`nvram attacker-config=...`这样的标记，将其误称为固件代码执行。
+
+## <span class="translation-source-anchor" id="enumeration-script"></span>枚举脚本
 
 <details>
-<summary>NVRAM 和 Apple silicon 启动策略审计</summary>
+<summary>NVRAM 与 Apple silicon 启动策略审计</summary>
+
 ```bash
 #!/bin/bash
 set -u
@@ -169,26 +186,27 @@ nvram csr-active-config 2>/dev/null || echo 'csr-active-config: <not set/readabl
 
 echo '[*] High-signal NVRAM names:'
 nvram -p 2>/dev/null | cut -f1 |
-grep -E '^(apple-trusted-trampoline|boot-args|csr-active-config|efi-boot-device(-data)?|boot-volume)$' || true
+  grep -E '^(apple-trusted-trampoline|boot-args|csr-active-config|efi-boot-device(-data)?|boot-volume)$' || true
 
 echo '[*] rc.trampoline log evidence:'
 log show --last 30d --style compact \
---predicate 'eventMessage CONTAINS[c] "rc.trampoline"' 2>/dev/null | tail -20
+  --predicate 'eventMessage CONTAINS[c] "rc.trampoline"' 2>/dev/null | tail -20
 
 if [[ "$(uname -m)" == 'arm64' ]] && command -v bputil >/dev/null; then
-echo '[*] Apple silicon LocalPolicy (read-only display):'
-bputil -d -j 2>&1
+  echo '[*] Apple silicon LocalPolicy (read-only display):'
+  bputil -d -j 2>&1
 fi
 ```
+
 </details>
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [Apple Platform Security Guide — 启动过程](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
-- [2] [Apple Security Updates — 与 NVRAM 相关的 CVE](https://support.apple.com/en-us/HT201222)
+- [1] [Apple 平台安全指南 — 启动过程](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
+- [2] [Apple 安全性更新 — 与 NVRAM 相关的 CVE](https://support.apple.com/en-us/HT201222)
 - [3] [Duo Labs — Apple T2 安全性](https://duo.com/labs/research/apple-t2-xpc)
-- [4] [Apple Platform Security — Apple silicon Mac 的 LocalPolicy 文件内容](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web)
-- [5] [Beyond the good ol' LaunchAgents — 通过 apple-trusted-trampoline 使用 NVRAM 实现持久化](https://theevilbit.github.io/beyond/beyond_0035/)
+- [4] [Apple 平台安全 — 配备 Apple silicon 的 Mac 上 LocalPolicy 文件的内容](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web)
+- [5] [超越传统 LaunchAgents — 使用 apple-trusted-trampoline 通过 NVRAM 实现持久化](https://theevilbit.github.io/beyond/beyond_0035/)
 {{#include ../../../banners/hacktricks-training.md}}

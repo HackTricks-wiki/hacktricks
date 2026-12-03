@@ -185,7 +185,7 @@ static NSString * kCommandKeyAuthRightDesc    = @"authRightDescription";
 
 用于指明谁可以访问某项权限的范围有多种。其中一些定义在 [AuthorizationDB.h](https://github.com/aosm/Security/blob/master/Security/libsecurity_authorization/lib/AuthorizationDB.h) 中（[这里可以查看完整列表](https://www.dssw.co.uk/reference/authorization-rights/)）， 概括来说：<sup>[[9]](#references)[[10]](#references)</sup>
 
-<table><thead><tr><th width="284.3333333333333">Name</th><th width="165">Value</th><th>Description</th></tr></thead><tbody><tr><td><code>kAuthorizationRuleClassAllow</code></td><td><code>allow</code></td><td>Anyone</td></tr><tr><td><code>kAuthorizationRuleClassDeny</code></td><td><code>deny</code></td><td>Nobody</td></tr><tr><td><code>kAuthorizationRuleIsAdmin</code></td><td><code>is-admin</code></td><td>Current user needs to be an admin (inside admin group)</td></tr><tr><td><code>kAuthorizationRuleAuthenticateAsSessionUser</code></td><td><code>authenticate-session-owner</code></td><td>Ask user to authenticate.</td></tr><tr><td><code>kAuthorizationRuleAuthenticateAsAdmin</code></td><td><code>authenticate-admin</code></td><td>Ask user to authenticate. He needs to be an admin (inside admin group)</td></tr><tr><td><code>kAuthorizationRightRule</code></td><td><code>rule</code></td><td>Specify rules</td></tr><tr><td><code>kAuthorizationComment</code></td><td><code>comment</code></td><td>Specify some extra comments on the right</td></tr></tbody></table>
+<table><thead><tr><th width="284.3333333333333">名称</th><th width="165">值</th><th>说明</th></tr></thead><tbody><tr><td><code>kAuthorizationRuleClassAllow</code></td><td><code>allow</code></td><td>任何人</td></tr><tr><td><code>kAuthorizationRuleClassDeny</code></td><td><code>deny</code></td><td>无人</td></tr><tr><td><code>kAuthorizationRuleIsAdmin</code></td><td><code>is-admin</code></td><td>当前用户必须是管理员（属于管理员组）</td></tr><tr><td><code>kAuthorizationRuleAuthenticateAsSessionUser</code></td><td><code>authenticate-session-owner</code></td><td>要求用户进行身份验证。</td></tr><tr><td><code>kAuthorizationRuleAuthenticateAsAdmin</code></td><td><code>authenticate-admin</code></td><td>要求用户进行身份验证。用户必须是管理员（属于管理员组）</td></tr><tr><td><code>kAuthorizationRightRule</code></td><td><code>rule</code></td><td>指定规则</td></tr><tr><td><code>kAuthorizationComment</code></td><td><code>comment</code></td><td>在右侧填写一些补充说明</td></tr></tbody></table>
 
 ### <span class="translation-source-anchor" id="rights-verification"></span>权限验证
 
@@ -270,7 +270,7 @@ security authorizationdb read com.apple.safaridriver.allow
    - 如果用户以 root 用户身份（拥有更高权限）运行，且此键设为 `true`，那么 root 用户可能无需进一步身份验证即可获得此权限。不过，通常要成为 root 用户本身就需要进行身份验证，因此对大多数用户来说，这并不属于“无需身份验证”的情况。
 3. **'会话所有者': 'true'**
    - 如果设为 `true`，会话所有者（当前登录的用户）将自动获得此权限。如果用户已经登录，这可能会绕过额外的身份验证。
-4. **'shared': 'true'**
+4. **“shared”：‘true’**
    - 此键不会在未经身份验证的情况下授予权限。相反，如果设为 `true`，则表示该权限通过身份验证后，可以由多个进程共享，而无需每个进程都重新进行身份验证。但首次授予该权限仍需要身份验证，除非同时使用 `'authenticate-user': 'false'` 等其他键。
 
 你可以[**使用此脚本**](https://gist.github.com/carlospolop/96ecb9e385a4667b9e40b24e878652f9)获取值得关注的权限：
