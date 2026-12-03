@@ -1,10 +1,10 @@
-# Programu za macOS - Kukagua, kutatua hitilafu na Fuzzing
+# <span class="translation-source-anchor" id="macos-apps---inspecting-debugging-and-fuzzing"></span>Programu za macOS - Kukagua, kutatua hitilafu na kufanya fuzzing
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Uchambuzi Tuli
+## <span class="translation-source-anchor" id="static-analysis"></span>Uchanganuzi tuli
 
-### otool & objdump & nm
+### <span class="translation-source-anchor" id="otool--objdump--nm"></span>otool na objdump na nm
 
 ```bash
 otool -L /bin/ls #List dynamically linked libraries
@@ -24,12 +24,12 @@ objdump --disassemble-symbols=_hello --x86-asm-syntax=intel toolsdemo #Disassemb
 nm -m ./tccd # List of symbols
 ```
 
-### Disarm (old jtool2)
+### <span class="translation-source-anchor" id="disarm-old-jtool2"></span>Disarm (jtool2 ya zamani)
 
 Unaweza [**kupakua disarm hapa**](https://newosxbook.com/tools/disarm.html).
 
 > [!TIP]
-> Kumbuka kwamba **`disarm`** inaweza pia kufanya kazi na faili za IM4P zilizobanwa (kama `kernelcache`) na kutoa sehemu zinazohitajika pekee, au hata kuchanganua sehemu inayohitajika bila kuitoa.
+> Kumbuka kuwa **`disarm`** inaweza pia kufanya kazi na faili za IM4P zilizobanwa (kama `kernelcache`) na kutoa sehemu zinazohitajika pekee, au hata kuchanganua sehemu inayohitajika bila kuitoa.
 
 ```bash
 export JCOLOR=1
@@ -49,7 +49,7 @@ disarm -e "code signature" /bin/ps # Extract code signature of a binary
 ### Codesign / ldid
 
 > [!TIP]
-> **`Codesign`** hupatikana kwenye **macOS**, ilhali **`ldid`** hupatikana kwenye **iOS**.
+> **`Codesign`** inapatikana kwenye **macOS** , ilhali **`ldid`** inapatikana kwenye **iOS**
 
 ```bash
 # Get signer
@@ -80,12 +80,12 @@ ldid -S/tmp/entl.xml <binary>
 
 ### SuspiciousPackage
 
-[**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html) ni zana muhimu ya kukagua faili za **.pkg** (visakinishi) na kuona vilivyomo kabla ya kuzisakinisha.\
-Visakinishi hivi vina script za bash za `preinstall` na `postinstall` ambazo waandishi wa malware kwa kawaida hutumia vibaya ili **persist** **hiyo** **malware**.
+[**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html) ni zana inayofaa kukagua faili za **.pkg** (visakinishi) na kuona kilichomo kabla ya kuzisakinisha.\
+Visakinishi hivi vina hati za bash za `preinstall` na `postinstall` ambazo waandishi wa programu hasidi kwa kawaida huzitumia vibaya ili **kuhakikisha** **programu** **hasidi** zinaendelea kuwepo.
 
 ### hdiutil
 
-Zana hii **mounts** faili za Apple disk image (`.dmg`) ili ziweze kukaguliwa kabla ya chochote kuendeshwa:
+Zana hii **huweka** faili za picha za diski za Apple (`.dmg`) kwenye mfumo ili ziweze kukaguliwa kabla ya kitu chochote kuendeshwa:
 
 ```bash
 hdiutil attach ~/Downloads/Firefox\ 58.0.2.dmg
@@ -93,39 +93,39 @@ hdiutil attach ~/Downloads/Firefox\ 58.0.2.dmg
 
 Itawekwa kwenye `/Volumes`
 
-### Binaries zilizopakiwa
+### <span class="translation-source-anchor" id="packed-binaries"></span>Bainari zilizopakiwa
 
-- Angalia kama entropy iko juu
-- Angalia strings (kama karibu hakuna string zinazoeleweka, binary imepakiwa)
-- UPX packer ya macOS hutengeneza section inayoitwa `__XHDR`.
+- Angalia kama entropia ni ya juu
+- Kagua mifuatano ya maandishi (ikiwa hakuna takriban mifuatano yoyote inayoeleweka, faili imepakiwa)
+- Kifungashaji cha UPX cha macOS hutengeneza sehemu inayoitwa `__XHDR`.
 
-## Uchambuzi wa Objective-C tuli
+## <span class="translation-source-anchor" id="static-objective-c-analysis"></span>Uchanganuzi tuli wa Objective-C
 
 ### Metadata
 
 > [!CAUTION]
-> Kumbuka kwamba programu zilizoandikwa kwa Objective-C **huhifadhi** matamko ya class **zinapokuwa** **compiled** kuwa [Mach-O binaries](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md). Matamko hayo ya class **hujumuisha** jina na aina ya:
+> Kumbuka kuwa programu zilizoandikwa kwa Objective-C **huhifadhi** matamko ya madarasa yake **zinapo** **kusanywa** kuwa [bainari za Mach-O](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md). Matamko hayo ya madarasa **yanajumuisha** jina na aina ya:
 
-- Interfaces zilizofafanuliwa
-- Methods za interface
-- Instance variables za interface
-- Protocols zilizofafanuliwa
+- Kiolesura kilichofafanuliwa
+- Mbinu za kiolesura
+- Vigezo vya mfano wa kiolesura
+- Itifaki zilizofafanuliwa
 
-Kumbuka kwamba majina haya yanaweza kufichwa ili kufanya reverse engineering ya binary kuwa ngumu zaidi.
+Kumbuka kwamba majina haya yanaweza kufichwa ili kufanya uchanganuzi wa binary kuwa mgumu zaidi.
 
-### Kuitwa kwa function
+### <span class="translation-source-anchor" id="function-calling"></span>Kuita vitendaji
 
-Function inapoitwa kwenye binary inayotumia Objective-C, badala ya kuita function hiyo, code iliyocompile-itwa huita **`objc_msgSend`**. Ambayo itaita function ya mwisho:
+Kitendaji kinapoitwa kwenye binary inayotumia Objective-C, badala ya kuita kitendaji hicho, msimbo uliokusanywa huita **`objc_msgSend`**. Kitendaji hiki ndicho kitakachoita kitendaji husika:
 
-![Metadata - Kuitwa kwa function: Function inapoitwa kwenye binary inayotumia Objective-C, badala ya kuita function hiyo, code iliyocompile-itwa huita objc msgSend . Ambayo itakuwa...](<../../../images/image (305).png>)
+![Metadata - Kuita vitendaji: Kitendaji kinapoitwa kwenye binary inayotumia Objective-C, badala ya kuita kitendaji hicho, msimbo uliokusanywa huita objc msgSend . Kitendaji hiki ndicho kitakacho...](<../../../images/image (305).png>)
 
-Vigezo vinavyotarajiwa na function hii ni:
+Vigezo vinavyohitajika na kitendaji hiki ni:
 
-- Kigezo cha kwanza (**self**) ni "pointer inayoelekeza kwenye **instance ya class inayopaswa kupokea ujumbe**". Au kwa ufupi zaidi, ni object ambayo method inaitwa juu yake. Ikiwa method ni class method, hiki kitakuwa instance ya class object (kwa ujumla wake), ilhali kwa instance method, self itaelekeza kwenye instance ya class iliyoundwa kama object.
-- Kigezo cha pili, (**op**), ni "selector ya method inayoshughulikia ujumbe". Tena, kwa ufupi zaidi, hili ni **jina la method.**
-- Vigezo vilivyosalia ni **thamani zozote zinazohitajika na method** (op).
+- Kigezo cha kwanza (**self**) ni "kishikizo kinachoelekeza kwenye **mfano wa darasa unaopaswa kupokea ujumbe**". Au kwa ufupi zaidi, ni kifaa ambacho mbinu inaitwa juu yake. Ikiwa mbinu ni mbinu ya darasa, hiki kitakuwa mfano wa kitu cha darasa (kwa ujumla wake), ilhali kwa mbinu ya mfano, self itaelekeza kwenye mfano ulioundwa wa darasa kama kifaa.
+- Kigezo cha pili, (**op**), ni "kiteuzi cha mbinu inayoshughulikia ujumbe". Tena, kwa ufupi zaidi, hili ni **jina la mbinu.**
+- Vigezo vilivyosalia ni **thamani zozote zinazohitajika na mbinu** (op).
 
-Tazama jinsi ya **kupata taarifa hii kwa urahisi kwa kutumia `lldb` kwenye ARM64** katika ukurasa huu:
+Tazama jinsi ya **kupata maelezo haya kwa urahisi ukitumia `lldb` kwenye ARM64** katika ukurasa huu:
 
 
 {{#ref}}
@@ -134,29 +134,29 @@ arm64-basic-assembly.md
 
 x64:
 
-| **Kigezo**             | **Register**                                                   | **(kwa) objc_msgSend**                                      |
-| ---------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- |
-| **Kigezo cha 1**       | **rdi**                                                        | **self: object ambayo method inaitwa juu yake**              |
-| **Kigezo cha 2**       | **rsi**                                                        | **op: jina la method**                                       |
-| **Kigezo cha 3**       | **rdx**                                                        | **Kigezo cha 1 cha method**                                 |
-| **Kigezo cha 4**       | **rcx**                                                        | **Kigezo cha 2 cha method**                                 |
-| **Kigezo cha 5**       | **r8**                                                         | **Kigezo cha 3 cha method**                                 |
-| **Kigezo cha 6**       | **r9**                                                         | **Kigezo cha 4 cha method**                                 |
-| **Kigezo cha 7 na zaidi** | <p><strong>rsp+</strong><br><strong>(kwenye stack)</strong></p> | **Kigezo cha 5 na zaidi cha method**                        |
+| **Hoja**      | **Rejista**                                                    | **(kwa) objc_msgSend**                                 |
+| ----------------- | --------------------------------------------------------------- | ------------------------------------------------------ |
+| **Hoja ya 1**  | **rdi**                                                         | **self: kifaa ambacho mbinu inaitwa juu yake** |
+| **Hoja ya 2**  | **rsi**                                                         | **op: jina la mbinu**                             |
+| **Hoja ya 3**  | **rdx**                                                         | **Hoja ya 1 ya njia**                         |
+| **Hoja ya 4**  | **rcx**                                                         | **Hoja ya 2 ya njia**                         |
+| **Hoja ya 5**  | **r8**                                                          | **Hoja ya 3 ya njia**                         |
+| **Hoja ya 6**  | **r9**                                                          | **Hoja ya 4 ya njia**                         |
+| **Hoja ya 7 na kuendelea** | <p><strong>rsp+</strong><br><strong>(kwenye steki)</strong></p> | **Hoja ya 5 na kuendelea ya njia**                        |
 
-### Dump ya metadata ya Objective-C
+### <span class="translation-source-anchor" id="dump-objectivec-metadata"></span>Tupa metadata ya Objective-C
 
 ### Dynadump
 
-[**Dynadump**](https://github.com/DerekSelander/dynadump) ni zana ya kufanya class-dump kwenye Objective-C binaries. GitHub inataja dylibs, lakini inafanya kazi pia na executables.
+[**Dynadump**](https://github.com/DerekSelander/dynadump) ni zana ya kutupa madarasa kutoka kwenye faili za mfumo za Objective-C. Hifadhi ya GitHub inasema ni kwa dylib, lakini inafanya kazi pia na vitekelezaji.
 
 ```bash
 ./dynadump dump /path/to/bin
 ```
 
-Wakati wa kuandika, **hii ndiyo inayofanya kazi vizuri zaidi kwa sasa**.
+Wakati wa kuandika haya, **hii ndiyo inayofanya kazi vizuri zaidi kwa sasa**.
 
-#### Zana za kawaida
+#### <span class="translation-source-anchor" id="regular-tools"></span>Zana za kawaida
 
 ```bash
 nm --dyldinfo-only /path/to/bin
@@ -166,13 +166,13 @@ objdump --macho --objc-meta-data /path/to/bin
 
 #### class-dump
 
-[**class-dump**](https://github.com/nygard/class-dump/) ndiyo zana ya awali ya kutengeneza matamko ya classes, categories na protocols katika code iliyoumbizwa kwa ObjectiveC.
+[**class-dump**](https://github.com/nygard/class-dump/) ndiyo zana ya awali inayozalisha matamko ya madarasa, kategoria na itifaki katika msimbo ulio katika umbizo la Objective-C.
 
-Ni ya zamani na haidumishwi, kwa hivyo huenda isifanye kazi ipasavyo.
+Ni ya zamani na haifanyiwi matengenezo, kwa hiyo huenda isifanye kazi vizuri.
 
 #### ICDump
 
-[**iCDump**](https://github.com/romainthomas/iCDump) ni zana ya kisasa na inayofanya kazi kwenye mifumo mbalimbali ya kutupa Objective-C class dump. Ikilinganishwa na zana zilizopo, iCDump inaweza kufanya kazi bila kutegemea mfumo wa Apple na inatoa Python bindings.
+[**iCDump**](https://github.com/romainthomas/iCDump) ni zana ya kisasa na inayotumika kwenye mifumo mbalimbali ya kutupa madarasa ya Objective-C. Ikilinganishwa na zana zilizopo, iCDump inaweza kufanya kazi bila kutegemea mfumo wa Apple na ina miunganisho ya Python.
 
 ```python
 import icdump
@@ -181,11 +181,11 @@ metadata = icdump.objc.parse("/path/to/bin")
 print(metadata.to_decl())
 ```
 
-## Uchambuzi tuli wa Swift
+## <span class="translation-source-anchor" id="static-swift-analysis"></span>Uchanganuzi tuli wa Swift
 
-Kwa binary za Swift, kwa kuwa kuna uoanifu wa Objective-C, wakati mwingine unaweza kutoa matamko kwa kutumia [class-dump](https://github.com/nygard/class-dump/) lakini si kila wakati.
+Kwa binari za Swift, kwa kuwa kuna uoanifu na Objective-C, wakati mwingine unaweza kutoa matamko kwa kutumia [class-dump](https://github.com/nygard/class-dump/) lakini si mara zote.
 
-Kwa kutumia mistari ya amri **`jtool -l`** au **`otool -l`**, inawezekana kupata sehemu kadhaa zinazoanza na kiambishi **`__swift5`**:
+Kwa kutumia mistari ya amri ya **`jtool -l`** au **`otool -l`** , inawezekana kupata sehemu kadhaa zinazoanza na kiambishi awali cha **`__swift5`** :
 
 ```bash
 jtool2 -l /Applications/Stocks.app/Contents/MacOS/Stocks
@@ -201,7 +201,7 @@ LC 01: LC_SEGMENT_64              Mem: 0x100000000-0x100028000    __TEXT
 
 Unaweza kupata maelezo zaidi kuhusu [**taarifa zilizohifadhiwa katika sehemu hizi kwenye chapisho hili la blogu**](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html).<sup>[[5]](#references)</sup>
 
-Aidha, **Swift binaries zinaweza kuwa na symbols** (kwa mfano, maktaba zinahitaji kuhifadhi symbols ili functions zake ziweze kuitwa). Kwa kawaida, **symbols huwa na taarifa kuhusu jina la function** na sifa zake kwa namna isiyosomeka, kwa hiyo zina manufaa sana. Kuna **"demanglers"** zinazoweza kupata jina la awali:
+Zaidi ya hayo, **binari za Swift zinaweza kuwa na alama** (kwa mfano, maktaba zinahitaji kuhifadhi alama ili vitendaji vyake viweze kuitwa). **Alama kwa kawaida huwa na taarifa kuhusu jina la kitendaji** na sifa kwa namna isiyopendeza, kwa hiyo zina manufaa sana; kuna pia “**demangler”** zinazoweza kupata jina la asili:
 
 ```bash
 # Ghidra plugin
@@ -211,85 +211,85 @@ https://github.com/ghidraninja/ghidra_scripts/blob/master/swift_demangler.py
 swift demangle
 ```
 
-## Uchambuzi Tuli
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>Uchanganuzi Tuli
 
 > [!WARNING]
-> **Usizime SIP kama hatua ya kawaida ya debugging.** Development builds zenye `com.apple.security.get-task-allow` zinaweza kufanyiwa debugging SIP ikiwa imewashwa. Kagua target kwa kutumia `codesign -d --entitlements :- /path/to/binary` kabla ya kujaribu LLDB. Debugger entitlement pekee haikupi ruhusa ya kufikia targets zinazolindwa na SIP.<sup>[[15]](#references)</sup>
+> **Usizime SIP kama hatua ya kawaida ya utatuzi wa hitilafu.** Miundo ya uundaji yenye `com.apple.security.get-task-allow` inaweza kutatuliwa hitilafu SIP ikiwa imewashwa. Kagua lengwa kwa kutumia `codesign -d --entitlements :- /path/to/binary` kabla ya kujaribu LLDB. Haki ya kitatuzi pekee haitoi ufikiaji wa malengo yanayolindwa na SIP.<sup>[[15]](#references)</sup>
 >
-> App inayosambazwa na hardened runtime kwa kawaida haijumuishi `get-task-allow` na huzuia kuunganisha debugger. Ikiwezekana, tumia debug build iliyotolewa na developer; kusaini upya nakala ya muda mfupi kunaweza kubadilisha tabia inayojaribiwa. Ikiwa target iliyolindwa inahitaji SIP izimwe, tumia mashine au VM maalumu ya majaribio badala ya mashine unayoitegemea.<sup>[[16]](#references)</sup>
+> Programu inayosambazwa yenye mazingira ya utekelezaji yaliyoimarishwa kwa kawaida huacha `get-task-allow` na huzuia kuambatisha kitatuzi. Ikiwezekana, tumia muundo wa utatuzi uliotolewa na msanidi; kutia saini upya nakala ya muda kunaweza kubadilisha tabia inayojaribiwa. Ikiwa lengwa linalolindwa linahitaji SIP izimwe, tumia mashine au VM maalumu ya majaribio badala ya mashine unayoitegemea.<sup>[[16]](#references)</sup>
 >
-> Mwongozo wa awali kuhusu target iliyolindwa katika mazingira ya majaribio yaliyotengwa ulitaja njia hizi mbadala:
+> Mwongozo wa awali kuhusu lengwa linalolindwa katika mazingira ya majaribio yaliyotengwa ulitaja njia hizi mbadala:
 >
-> Kumbuka kwamba ili kufanyia binaries debugging, SIP lazima izimwe (`csrutil disable` au `csrutil enable --without debug`), au unakili binaries kwenye folda ya muda na uondoe signature kwa `codesign --remove-signature <binary-path>`, au uruhusu debugging ya binary (unaweza kutumia [script hii](https://gist.github.com/carlospolop/a66b8d72bb8f43913c4b5ae45672578b))
+> Kumbuka kwamba ili kutatua hitilafu za binari, SIP inahitaji kuzimwa (`csrutil disable` au `csrutil enable --without debug`) au kunakili binari kwenye folda ya muda na kuondoa sahihi kwa kutumia `codesign --remove-signature <binary-path>` au kuruhusu utatuzi wa hitilafu wa binari (unaweza kutumia [hati hii](https://gist.github.com/carlospolop/a66b8d72bb8f43913c4b5ae45672578b))
 >
-> Hili si hitaji la jumla la SIP: pendelea debug build, na kumbuka kwamba kunakili au kubadilisha signature kunaweza kubadilisha tabia inayojaribiwa.
+> Hili si sharti la jumla la SIP: pendelea muundo wa utatuzi, na kumbuka kwamba kunakili au kubadilisha sahihi kunaweza kubadilisha tabia inayojaribiwa.
 
 > [!WARNING]
-> Kumbuka kwamba ili **kuweka instrumentation kwenye system binaries**, (kama `cloudconfigurationd`) kwenye macOS, **SIP lazima izimwe** (kuondoa signature pekee hakutatosha).
+> Kumbuka kwamba ili **kuingiza zana za ufuatiliaji kwenye binari za mfumo** (kama vile `cloudconfigurationd`) kwenye macOS, **SIP lazima izimwe** (kuondoa sahihi pekee hakutafanya kazi).
 
-### APIs
+### <span class="translation-source-anchor" id="apis"></span>API
 
-macOS hutoa APIs za kuvutia zinazotoa taarifa kuhusu processes:
+macOS hutoa baadhi ya API za kuvutia zinazotoa taarifa kuhusu michakato:
 
-- `proc_info`: Hii ndiyo API kuu inayotoa taarifa nyingi kuhusu kila process. Unahitaji kuwa root ili kupata taarifa za processes nyingine, lakini huhitaji special entitlements au mach ports.
-- `libsysmon.dylib`: Hutoa taarifa za process kupitia XPC functions, lakini wanaozitumia wanahitaji entitlement ya `com.apple.sysmond.client`.
+- `proc_info`: Hii ndiyo API kuu inayotoa taarifa nyingi kuhusu kila mchakato. Unahitaji kuwa mtumiaji wa mizizi ili kupata taarifa za michakato mingine, lakini huhitaji haki maalumu wala milango ya mach.
+- `libsysmon.dylib`: Hutoa taarifa kuhusu michakato kupitia vitendaji vya XPC, lakini wapigaji wake wanahitaji haki ya `com.apple.sysmond.client`.
 
-### Stackshot & microstackshots
+### <span class="translation-source-anchor" id="stackshot--microstackshots"></span>Stackshot na microstackshot
 
-**Stackshotting** ni mbinu ya kunasa hali ya processes, ikijumuisha call stacks za threads zote zinazoendesha. Hii ni muhimu hasa kwa debugging, uchanganuzi wa utendaji, na kuelewa tabia ya mfumo kwa wakati maalumu. Kwenye iOS na macOS, stackshotting inaweza kufanywa kwa kutumia zana na mbinu mbalimbali kama zana za **`sample`** na **`spindump`**.
+**Kupiga stackshot** ni mbinu ya kunasa hali ya michakato, ikijumuisha steki za miito za nyuzi zote zinazoendeshwa. Hii ni muhimu hasa kwa utatuzi wa hitilafu, uchanganuzi wa utendaji, na kuelewa tabia ya mfumo katika wakati maalumu. Kwenye iOS na macOS, stackshot inaweza kupigwa kwa kutumia zana na mbinu kadhaa kama vile zana za **`sample`** na **`spindump`**.
 
 ### Sysdiagnose
 
-Zana hii (`/usr/bini/ysdiagnose`) hukusanya taarifa nyingi kutoka kwenye kompyuta yako kwa kutekeleza makumi ya commands tofauti kama `ps`, `zprint`...
+Zana hii (`/usr/bini/ysdiagnose`) kimsingi hukusanya taarifa nyingi kutoka kwenye kompyuta yako kwa kutekeleza amri nyingi tofauti, kama vile `ps`, `zprint`...
 
-Lazima iendeshwe kama **root**, na daemon `/usr/libexec/sysdiagnosed` ina entitlements za kuvutia sana kama `com.apple.system-task-ports` na `get-task-allow`.
+Lazima iendeshwe kama **root** , na daemon `/usr/libexec/sysdiagnosed` ina ruhusa za kuvutia sana, kama vile `com.apple.system-task-ports` na `get-task-allow`.
 
-Plist yake iko kwenye `/System/Library/LaunchDaemons/com.apple.sysdiagnose.plist`, ambayo hutangaza MachServices 3:
+Faili yake ya plist iko katika `/System/Library/LaunchDaemons/com.apple.sysdiagnose.plist`, ambayo hutangaza MachServices 3:
 
-- `com.apple.sysdiagnose.CacheDelete`: Hufuta archives za zamani ndani ya /var/rmp
-- `com.apple.sysdiagnose.kernel.ipc`: Special port 23 (kernel)
-- `com.apple.sysdiagnose.service.xpc`: Kiolesura cha user mode kupitia class ya Obj-C `Libsysdiagnose`. Arguments tatu zinaweza kupitishwa kwenye dict (`compress`, `display`, `run`)
+- `com.apple.sysdiagnose.CacheDelete`: Hufuta kumbukumbu za zamani katika /var/rmp
+- `com.apple.sysdiagnose.kernel.ipc`: Lango maalum la 23 (kernel)
+- `com.apple.sysdiagnose.service.xpc`: Kiolesura cha hali ya mtumiaji kupitia darasa la Obj-C la `Libsysdiagnose`. Hoja tatu katika kamusi zinaweza kupitishwa (`compress`, `display`, `run`)
 
-### Unified Logs
+### <span class="translation-source-anchor" id="unified-logs"></span>Kumbukumbu Zilizounganishwa
 
-macOS hutengeneza logs nyingi zinazosaidia kuchanganua tabia ya app.
+macOS hutengeneza kumbukumbu nyingi zinazosaidia kuchanganua tabia ya programu.
 
-Baadhi ya fields za log zina tag ya `<private>` inayoficha taarifa zinazoweza kumtambua mtumiaji au kifaa. Maelekezo ya zamani wakati mwingine hueleza kusakinisha certificate ili kufichua fields hizi; mwongozo wa sasa wa debugging badala yake hutumia configuration profile yenye mipaka iliyoainishwa wazi na `Enable-Private-Data`, au `OSLogPreferences` kwa kila app, na tabia inaweza kutofautiana kulingana na subsystem na toleo la macOS. Majadiliano ya zamani kuhusu certificate/profile yamehifadhiwa kwenye marejeleo. <sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
+Baadhi ya sehemu za kumbukumbu huwa na lebo ya `<private>` ili kuficha taarifa zinazoweza kumtambulisha mtumiaji au kifaa. Maelekezo ya zamani wakati mwingine hueleza jinsi ya kusakinisha cheti ili kufichua sehemu hizi; mwongozo wa sasa wa utatuzi badala yake hutumia wasifu wa usanidi wenye upeo uliobainishwa wazi, wenye `Enable-Private-Data`, au `OSLogPreferences` kwa kila programu, na tabia inaweza kutofautiana kulingana na mfumo mdogo na toleo la macOS. Majadiliano ya zamani kuhusu cheti/wasifu yamehifadhiwa katika marejeo. <sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
 ### Hopper
 
-#### Paneli ya kushoto
+#### <span class="translation-source-anchor" id="left-panel"></span>Kidirisha cha kushoto
 
-Kwenye paneli ya kushoto ya Hopper unaweza kuona symbols (**Labels**) za binary, orodha ya procedures na functions (**Proc**), na strings (**Str**). Hizi si strings zote, bali zile zilizofafanuliwa katika sehemu mbalimbali za faili ya Mac-O (kama _cstring au `objc_methname`).
+Katika kidirisha cha kushoto cha Hopper, unaweza kuona alama (**Lebo**) za faili jozi, orodha ya taratibu na vitendakazi (**Proc**) pamoja na mifuatano (**Str**). Hiyo si mifuatano yote, bali ni ile iliyofafanuliwa katika sehemu kadhaa za faili ya Mac-O (kama vile _cstring au_ `objc_methname`).
 
-#### Paneli ya katikati
+#### <span class="translation-source-anchor" id="middle-panel"></span>Kidirisha cha katikati
 
-Kwenye paneli ya katikati unaweza kuona **disassembled code**. Unaweza kuiona kama disassembly **raw**, kama **graph**, kama **decompiled**, na kama **binary** kwa kubofya ikoni husika:
+Katika kidirisha cha katikati unaweza kuona **msimbo uliotenganishwa kwa disassembler**. Unaweza kuuona kama disassembly **ghafi** , kama **grafu**, kama **msimbo uliotenguliwa** na kama **msimbo jozi** kwa kubofya ikoni husika:
 
 <figure><img src="../../../images/image (343).png" alt=""><figcaption></figcaption></figure>
 
-Ukibofya kulia kwenye code object unaweza kuona **references zinazoelekea au kutoka kwenye object hiyo**, au hata kubadilisha jina lake (hili halifanyi kazi kwenye decompiled pseudocode):
+Ukibofya kulia kwenye kipengee cha msimbo, unaweza kuona **marejeleo yanayoelekea kwenye/kutoka kwenye kipengee hicho** au hata kubadilisha jina lake (hili halifanyi kazi kwenye msimbo bandia uliotenguliwa):
 
 <figure><img src="../../../images/image (1117).png" alt=""><figcaption></figcaption></figure>
 
-Zaidi ya hayo, **sehemu ya chini ya katikati unaweza kuandika commands za python**.
+Zaidi ya hayo, **unaweza kuandika amri za Python katika sehemu ya chini ya kidirisha cha katikati**.
 
-#### Paneli ya kulia
+#### <span class="translation-source-anchor" id="right-panel"></span>Kidirisha cha kulia
 
-Kwenye paneli ya kulia unaweza kuona taarifa za kuvutia kama **historia ya urambazaji** (ili ujue jinsi ulivyofika kwenye hali ya sasa), **call graph** inayoonyesha **functions zote zinazoita function hii** na functions zote **zinazoitwa na function hii**, pamoja na taarifa za **local variables**.
+Katika kidirisha cha kulia unaweza kuona taarifa muhimu kama vile **historia ya uelekezaji** (ili ujue ulivyofika kwenye hali ya sasa), **grafu ya miito** ambapo unaweza kuona **vitendakazi vinavyoita kitendakazi hiki** na vitendakazi vyote **vinavyoitwa na kitendakazi hiki**, pamoja na taarifa za **vigeu vya ndani** .
 
 ### dtrace
 
-Huwawezesha watumiaji kufikia apps kwa **kiwango cha chini sana** na huwapa njia ya **kufuatilia** **programs** na hata kubadilisha mtiririko wa utekelezaji wake. Dtrace hutumia **probes** ambazo **huwekwa kote kwenye kernel**, katika maeneo kama mwanzo na mwisho wa system calls.
+Huwaruhusu watumiaji kufikia programu katika **kiwango cha chini** sana na huwapa watumiaji njia ya **kufuatilia** **programu** na hata kubadilisha mtiririko wake wa utekelezaji. Dtrace hutumia **vichunguzi** ambavyo **huwekwa kote kwenye kernel** katika maeneo kama vile mwanzo na mwisho wa miito ya mfumo.
 
-DTrace hutumia function ya **`dtrace_probe_create`** kuunda probe kwa kila system call. Probes hizi zinaweza kuwashwa kwenye **entry na exit point za kila system call**. Mwingiliano na DTrace hufanyika kupitia /dev/dtrace, ambayo inapatikana kwa root user pekee.<sup>[[1]](#references)</sup>
+DTrace hutumia kazi ya **`dtrace_probe_create`** kuunda kichunguzi kwa kila mwito wa mfumo. Vichunguzi hivi vinaweza kuwashwa katika **sehemu ya kuingia na kutoka ya kila mwito wa mfumo**. Mwingiliano na DTrace hufanyika kupitia /dev/dtrace, ambayo inapatikana kwa mtumiaji root pekee.<sup>[[1]](#references)</sup>
 
 > [!TIP]
-> Ili kuwasha Dtrace bila kuzima kabisa ulinzi wa SIP, unaweza kutekeleza hili ukiwa kwenye recovery mode: `csrutil enable --without dtrace`
+> Ili kuwezesha Dtrace bila kuzima kabisa ulinzi wa SIP, unaweza kutekeleza katika hali ya urejeshaji: `csrutil enable --without dtrace`
 >
-> Unaweza pia kutumia **`dtrace`** au **`dtruss`** kwenye binaries **ulizocompile**.
+> Unaweza pia kutumia **`dtrace`** au **`dtruss`** kwenye jozi za programu **ulizokompili**.
 
-Probes zinazopatikana za dtrace zinaweza kupatikana kwa kutumia:
+Vichunguzi vinavyopatikana vya dtrace vinaweza kupatikana kwa kutumia:
 
 ```bash
 dtrace -l | head
@@ -301,24 +301,24 @@ dtrace -l | head
    44    profile                                                     profile-199
 ```
 
-Jina la probe lina sehemu nne: provider, module, function, na name (`fbt:mach_kernel:ptrace:entry`). Ikiwa hutabainisha sehemu yoyote ya jina, Dtrace itatumia sehemu hiyo kama wildcard.
+Jina la kichunguzi lina sehemu nne: mtoa huduma, moduli, kazi na jina (`fbt:mach_kernel:ptrace:entry`). Usipobainisha sehemu fulani ya jina, Dtrace itatumia kadi-mwitu kwa sehemu hiyo.
 
-Ili kusanidi DTrace iwashe probes na kubainisha hatua za kutekeleza zinapowashwa, tutahitaji kutumia lugha ya D.
+Ili kusanidi DTrace iwashie vichunguzi na kubainisha hatua za kutekeleza vinapowashwa, tutahitaji kutumia lugha ya D.
 
-Maelezo ya kina zaidi na mifano zaidi yanaweza kupatikana kwenye [https://illumos.org/books/dtrace/chp-intro.html](https://illumos.org/books/dtrace/chp-intro.html)
+Maelezo ya kina zaidi na mifano zaidi yanapatikana katika [https://illumos.org/books/dtrace/chp-intro.html](https://illumos.org/books/dtrace/chp-intro.html)
 
-#### Mifano
+#### <span class="translation-source-anchor" id="examples"></span>Mifano
 
-Tekeleza `man -k dtrace` ili kuorodhesha **scripts za DTrace zinazopatikana**. Mfano: `sudo dtruss -n binary`
+Tekeleza `man -k dtrace` ili kuorodhesha **hati za DTrace zinazopatikana**. Mfano: `sudo dtruss -n binary`
 
-- Katika mstari
+- Mstari
 
 ```bash
 #Count the number of syscalls of each running process
 sudo dtrace -n 'syscall:::entry {@[execname] = count()}'
 ```
 
-- script
+- hati
 
 ```bash
 syscall:::entry
@@ -367,33 +367,33 @@ dtruss -c -p 1000 #get syscalls of PID 1000
 
 ### kdebug
 
-Ni kifaa cha kufuatilia kernel. Nambari zilizoandikwa zinaweza kupatikana kwenye **`/usr/share/misc/trace.codes`**.
+Ni kifaa cha kufuatilia kernel. Misimbo iliyorekodiwa inaweza kupatikana katika **`/usr/share/misc/trace.codes`**.
 
-Zana kama `latency`, `sc_usage`, `fs_usage` na `trace` hukitumia ndani.
+Zana kama vile `latency`, `sc_usage`, `fs_usage` na `trace` huitumia ndani ya mfumo.
 
-Ili kuwasiliana na `kdebug`, hutumika `sysctl` kupitia namespace ya `kern.kdebug`, na MIB za kutumia zinaweza kupatikana kwenye `sys/sysctl.h`; kazi zake zinatekelezwa kwenye `bsd/kern/kdebug.c`.
+Ili kuwasiliana na `kdebug`, `sysctl` hutumika kupitia nafasi ya majina ya `kern.kdebug`, na MIB za kutumia zinaweza kupatikana katika `sys/sysctl.h`; kazi zake zinatekelezwa katika `bsd/kern/kdebug.c`.
 
-Kwa kawaida, hatua hizi hutumika kuwasiliana na kdebug kupitia client maalum:
+Ili kuingiliana na kdebug kwa kutumia kiteja maalum, kwa kawaida hatua ni hizi:
 
 - Ondoa mipangilio iliyopo kwa kutumia KERN_KDSETREMOVE
-- Weka trace kwa kutumia KERN_KDSETBUF na KERN_KDSETUP
-- Tumia KERN_KDGETBUF kupata idadi ya maingizo ya buffer
-- Ondoa client yako mwenyewe kwenye trace kwa kutumia KERN_KDPINDEX
+- Weka ufuatiliaji kwa kutumia KERN_KDSETBUF na KERN_KDSETUP
+- Tumia KERN_KDGETBUF kupata idadi ya maingizo ya bafa
+- Ondoa kiteja chako mwenyewe kwenye ufuatiliaji kwa kutumia KERN_KDPINDEX
 - Washa ufuatiliaji kwa kutumia KERN_KDENABLE
-- Soma buffer kwa kuita KERN_KDREADTR
-- Linganisha kila thread na process yake kwa kuita KERN_KDTHRMAP.
+- Soma bafa kwa kuita KERN_KDREADTR
+- Ili kuoanisha kila nyuzi na mchakato wake, ita KERN_KDTHRMAP.
 
-Ili kupata maelezo haya, unaweza kutumia zana ya Apple **`trace`** au zana maalum [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)**.**
+Ili kupata maelezo haya, unaweza kutumia zana ya Apple **`trace`** au zana maalum [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
 
 **Kumbuka kuwa Kdebug inapatikana kwa mteja mmoja tu kwa wakati mmoja.** Kwa hiyo, zana moja tu inayotumia k-debug inaweza kuendeshwa kwa wakati mmoja.
 
 ### ktrace
 
-API za `ktrace_*` zinatoka kwenye `libktrace.dylib`, ambayo hufunika zile za `Kdebug`. Kisha, client anaweza kuita `ktrace_session_create` na `ktrace_events_[single/class]` ili kuweka callbacks kwa misimbo maalum, kisha kuianzisha kwa `ktrace_start`.
+API za `ktrace_*` zinatoka kwenye `libktrace.dylib`, ambayo hufunika zile za `Kdebug`. Kisha, mteja anaweza kuita tu `ktrace_session_create` na `ktrace_events_[single/class]` ili kuweka callbacks kwenye misimbo mahususi, kisha kuianzisha kwa `ktrace_start`.
 
-Unaweza kuitumia hata **SIP ikiwa imewashwa**
+Unaweza kutumia hii hata **SIP ikiwa imewashwa**
 
-Unaweza kutumia zana ya `ktrace` kama client:
+Unaweza kutumia huduma ya `ktrace` kama mteja:
 
 ```bash
 ktrace trace -s -S -t c -c ls | grep "ls("
@@ -403,22 +403,22 @@ Au `tailspin`.
 
 ### kperf
 
-Hii hutumika kufanya profiling katika kiwango cha kernel, na imejengwa kwa kutumia callouts za `Kdebug`.
+Hii hutumika kufanya uwekaji wasifu katika kiwango cha kernel na imejengwa kwa kutumia callouts za `Kdebug`.
 
-Kimsingi, kigezo cha kimataifa `kernel_debug_active` hukaguliwa na, kikiwa kimewekwa, huita `kperf_kdebug_handler` kwa kutumia code ya `Kdebug` na anwani ya kernel frame inayoita. Ikiwa code ya `Kdebug` inalingana na mojawapo ya zilizochaguliwa, hupata "actions" zilizosanidiwa kama bitmap (angalia `osfmk/kperf/action.h` kwa chaguo zilizopo).
+Kimsingi, kigezo cha jumla `kernel_debug_active` hukaguliwa na, kikiwa kimewekwa, huita `kperf_kdebug_handler` ikiwa na msimbo wa `Kdebug` na anwani ya fremu ya kernel inayoita. Ikiwa msimbo wa `Kdebug` unalingana na mmoja wa iliyochaguliwa, hupata “vitendo” vilivyosanidiwa kama bitmap (angalia `osfmk/kperf/action.h` kwa chaguo).
 
-Kperf pia ina jedwali la sysctl MIB: (kama root) `sysctl kperf`. Code hizi zinapatikana katika `osfmk/kperf/kperfbsd.c`.
+Kperf pia ina jedwali la MIB la sysctl: (kama root) `sysctl kperf`. Misimbo hii inapatikana katika `osfmk/kperf/kperfbsd.c`.
 
-Zaidi ya hayo, sehemu ya utendaji wa Kperf ipo ndani ya `kpc`, ambayo hutoa taarifa kuhusu performance counters za mashine.
+Zaidi ya hayo, sehemu ya utendaji wa Kperf imo ndani ya `kpc`, ambayo hutoa maelezo kuhusu vihesabu vya utendaji wa mashine.
 
 ### ProcessMonitor
 
-[**ProcessMonitor**](https://objective-see.com/products/utilities.html#ProcessMonitor) ni zana muhimu sana ya kuangalia vitendo vinavyohusiana na process ambavyo process inafanya (kwa mfano, kufuatilia process mpya ambazo process inaunda).
+[**ProcessMonitor**](https://objective-see.com/products/utilities.html#ProcessMonitor) ni zana muhimu sana ya kukagua vitendo vinavyohusiana na mchakato ambavyo mchakato unafanya (kwa mfano, kufuatilia michakato mipya ambayo mchakato unatengeneza).
 
 ### SpriteTree
 
-[**SpriteTree**](https://themittenmac.com/tools/) ni zana inayochapisha mahusiano kati ya processes.\
-Unahitaji kufuatilia mac yako kwa command kama **`sudo eslogger fork exec rename create > cap.json`** (terminal inayoizindua inahitaji FDA). Kisha unaweza kupakia json kwenye zana hii ili kuona mahusiano yote:
+[**SpriteTree**](https://themittenmac.com/tools/) ni zana inayochapisha uhusiano kati ya michakato.\
+Unahitaji kufuatilia Mac yako kwa amri kama **`sudo eslogger fork exec rename create > cap.json`** (Kituo kinachoizindua kinahitaji FDA). Kisha unaweza kupakia JSON kwenye zana hii ili kuona mahusiano yote:
 
 <figure><img src="../../../images/image (1182).png" alt="" width="375"><figcaption></figcaption></figure>
 
@@ -428,17 +428,17 @@ Unahitaji kufuatilia mac yako kwa command kama **`sudo eslogger fork exec rename
 
 ### Crescendo
 
-[**Crescendo**](https://github.com/SuprHackerSteve/Crescendo) ni zana ya GUI yenye mwonekano na hisia ambayo watumiaji wa Windows wanaweza kuifahamu kutoka Microsoft Sysinternal’s _Procmon_. Zana hii huruhusu kurekodi aina mbalimbali za matukio kuanzishwa na kusimamishwa, kuchuja matukio haya kwa kategoria kama faili, process, network, n.k., na kuhifadhi matukio yaliyorekodiwa katika umbizo la json.
+[**Crescendo**](https://github.com/SuprHackerSteve/Crescendo) ni zana ya GUI yenye mwonekano na hisia ambazo watumiaji wa Windows wanaweza kuufahamu kutoka kwa _Procmon_ ya Microsoft Sysinternals. Zana hii huruhusu kurekodi aina mbalimbali za matukio kuanzishwa na kusimamishwa, kuchuja matukio hayo kulingana na kategoria kama vile faili, mchakato, mtandao n.k., na kuhifadhi matukio yaliyorekodiwa katika umbizo la json.
 
 ### Apple Instruments
 
-[**Apple Instruments**](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CellularBestPractices/Appendix/Appendix.html) ni sehemu ya zana za Developer za Xcode – hutumika kufuatilia utendaji wa programu, kutambua memory leaks na kufuatilia shughuli za mfumo wa faili.
+[**Apple Instruments**](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CellularBestPractices/Appendix/Appendix.html) ni sehemu ya zana za wasanidi programu za Xcode – zinazotumika kufuatilia utendaji wa programu, kutambua uvujaji wa kumbukumbu na kufuatilia shughuli za mfumo wa faili.
 
-![Crescendo - Apple Instruments: Apple Instruments ni sehemu ya zana za Developer za Xcode – hutumika kufuatilia utendaji wa programu, kutambua memory leaks na kufuatilia shughuli za mfumo wa faili](<../../../images/image (1138).png>)
+![Crescendo - Apple Instruments: Apple Instruments ni sehemu ya zana za wasanidi programu za Xcode – zinazotumika kufuatilia utendaji wa programu, kutambua uvujaji wa kumbukumbu na kufuatilia shughuli za mfumo wa faili](<../../../images/image (1138).png>)
 
 ### fs_usage
 
-Huruhusu kufuatilia vitendo vinavyofanywa na processes:
+Huwezesha kufuatilia vitendo vinavyotekelezwa na michakato:
 
 ```bash
 fs_usage -w -f filesys ls #This tracks filesystem actions of proccess names containing ls
@@ -447,14 +447,14 @@ fs_usage -w -f network curl #This tracks network actions
 
 ### TaskExplorer
 
-[**Taskexplorer**](https://objective-see.com/products/taskexplorer.html) ni muhimu kwa kuona **libraries** zinazotumiwa na binary, **files** inazotumia na miunganisho ya **network**.\
-Pia hukagua michakato ya binary dhidi ya **virustotal** na kuonyesha maelezo kuhusu binary.
+[**Taskexplorer**](https://objective-see.com/products/taskexplorer.html) ni muhimu kwa kuona **maktaba** zinazotumiwa na faili ya binary, **faili** inazotumia na miunganisho ya **mtandao** .\
+Pia hukagua michakato ya faili ya binary dhidi ya **virustotal** na kuonyesha maelezo kuhusu faili hiyo.
 
 ## PT_DENY_ATTACH <a href="#page-title" id="page-title"></a>
 
-Katika [**chapisho hili la blogu**](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html) unaweza kupata mfano wa jinsi ya **kudebug daemon inayoendesha** iliyotumia **`PT_DENY_ATTACH`** kuzuia debugging hata kama SIP ilikuwa imezimwa.<sup>[[6]](#references)</sup>
+Katika [**chapisho hili la blogu**](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html) unaweza kupata mfano wa jinsi ya **kutatua hitilafu za daemon inayoendeshwa** iliyotumia **`PT_DENY_ATTACH`** ili kuzuia utatuzi wa hitilafu hata SIP ikiwa imezimwa.<sup>[[6]](#references)</sup>
 
-`PT_DENY_ATTACH` ni ombi la `ptrace(2)` mahususi kwa Darwin lenye thamani **31** (`0x1f`); hoja nyingine hazizingatiwi. Mchakato unaweza kuliita moja kwa moja, bila fork, ili kukataa ufuatiliaji wa baadaye na mchakato mzazi.<sup>[[10]](#references)[[12]](#references)</sup>
+`PT_DENY_ATTACH` ni ombi la `ptrace(2)` mahususi kwa Darwin lenye thamani ya **31** (`0x1f`); hoja zingine hazizingatiwi. Mchakato unaweza kuliita moja kwa moja, bila fork, ili kukataa ufuatiliaji wa baadaye kutoka kwa mchakato mzazi.<sup>[[10]](#references)[[12]](#references)</sup>
 
 ```c
 #include <sys/ptrace.h>
@@ -464,14 +464,14 @@ if (ptrace(PT_DENY_ATTACH, 0, 0, 0) == -1) {
 }
 ```
 
-### Hali ya XNU na mpangilio wa miito
+### <span class="translation-source-anchor" id="xnu-state-and-call-ordering"></span>Hali ya XNU na mpangilio wa miito
 
-Matokeo hutegemea ombi la `ptrace` linalofika XNU kwanza:<sup>[[11]](#references)[[12]](#references)</sup>
+Matokeo hutegemea ni ombi gani la `ptrace` linalofika XNU kwanza:<sup>[[11]](#references)[[12]](#references)</sup>
 
-- **LLDB ina-attach kwanza:** `debugserver` hutumia `PT_ATTACHEXC`; XNU huibadilisha kuwa `PT_ATTACH`, hufanya uidhinishaji wa `KAUTH_PROCESS_CANTRACE` na kuweka `P_LTRACED` kwenye target. `PT_DENY_ATTACH` inayofuata huona flag hiyo na kusitisha target kwa `W_EXITCODE(ENOTSUP, 0)`, ambayo kwa kawaida huonyeshwa na LLDB kama status **45** (`0x2d`).
-- **Target inakataa kwanza:** XNU huweka `P_LNOATTACH`. Attach inayofuata hukataliwa na uidhinishaji wa process-tracing; njia ya hitilafu ya attach huona `P_LNOATTACH` na kutuma `SIGSEGV` kwa process inayojaribu ku-attach, jambo linaloweza kuonekana kwenye LLDB kama muunganisho wa `debugserver` uliopotea.
+- **LLDB inaunganisha kwanza:** `debugserver` hutumia `PT_ATTACHEXC`; XNU huibadilisha kuwa `PT_ATTACH`, hufanya uidhinishaji wa `KAUTH_PROCESS_CANTRACE` na kuweka `P_LTRACED` kwenye lengwa. Ombi la baadaye la `PT_DENY_ATTACH` huona alama hiyo na kukatisha lengwa kwa kutumia `W_EXITCODE(ENOTSUP, 0)`, ambayo kwa kawaida huonyeshwa na LLDB kama hali ya **45** (`0x2d`).
+- **Lengwa linakataa kwanza:** XNU huweka `P_LNOATTACH`. Jaribio la baadaye la kuunganisha hukataliwa na uidhinishaji wa ufuatiliaji wa mchakato; njia ya hitilafu ya kuunganisha huona `P_LNOATTACH` na kutuma `SIGSEGV` kwa mchakato unaojaribu kuunganisha, jambo linaloweza kuonekana katika LLDB kama muunganisho uliopotea wa `debugserver`.
 
-Ili kutofautisha njia hizi, washa logging ya `debugserver` kabla ya kuzindua au ku-attach, kisha kagua maombi yake ya `ptrace`:<sup>[[12]](#references)</sup>
+Ili kutofautisha njia hizi, washa uandishi wa kumbukumbu wa `debugserver` kabla ya kuanzisha au kuunganisha, kisha kagua maombi yake ya `ptrace`:<sup>[[12]](#references)</sup>
 
 ```bash
 export LLDB_DEBUGSERVER_LOG_FILE=./debugserver.log
@@ -479,16 +479,16 @@ lldb ./target                 # or: lldb -p <pid>
 grep ptrace ./debugserver.log
 ```
 
-### Utambuzi tuli wa ARM64 na bypass
+### <span class="translation-source-anchor" id="arm64-static-identification-and-bypass"></span>Utambuzi tuli na njia ya kukwepa kwenye ARM64
 
-Kwa Mach-O ya ARM64 isiyofichwa, tafuta stub iliyoingizwa ya `_ptrace` na ukague maeneo ya miito. Hoja ya kwanza ya integer hupitishwa katika `w0`, kwa hivyo mfuatano huu hufichua moja kwa moja ombi la anti-debug. Kutokuwepo kwa import hii si uthibitisho kamili, kwa sababu code inaweza kutatua `ptrace` kwa njia ya dynamic. Import ya `_sysctl` pia inaweza kuashiria ukaguzi wa anti-debug, ingawa nayo inaweza kutatuliwa kwa njia ya dynamic.<sup>[[7]](#references)[[10]](#references)[[12]](#references)</sup>
+Kwa Mach-O ya ARM64 isiyofichwa, tafuta stub iliyoingizwa ya `_ptrace` na ukague sehemu za miito. Hoja ya kwanza ya nambari kamili hupitishwa kwenye `w0`, kwa hiyo mfuatano huu huonyesha ombi la kuzuia utatuzi wa hitilafu moja kwa moja. Kutokuwepo kwa uingizaji huo hakuthibitishi jambo hilo kwa sababu msimbo unaweza kutafuta `ptrace` kwa nguvu wakati wa utekelezaji. Uingizaji wa `_sysctl` pia unaweza kuashiria ukaguzi wa kuzuia utatuzi, ingawa nao unaweza kutatuliwa kwa njia inayobadilika.<sup>[[7]](#references)[[10]](#references)[[12]](#references)</sup>
 
 ```armasm
 movz    w0, #0x1f            ; PT_DENY_ATTACH
 bl      imp___stubs__ptrace
 ```
 
-Katika mfano ulioonyeshwa, kubadilisha thamani ya immediate kutoka `0x1f` hadi `0x0` hubadilisha ombi kuwa `PT_TRACE_ME` na kuruhusu programu kuendelea chini ya LLDB. Hii ni **bypass maalum kwa mfano huu**, si no-op ya jumla: kagua ukaguzi wa thamani ya kurejesha ya caller na mtiririko wa udhibiti kabla ya kuchagua kubadilisha ombi, kuruka call, au kulazimisha kurejeshwa kwa mafanikio.<sup>[[10]](#references)[[12]](#references)</sup>
+Katika sampuli iliyoonyeshwa, kubadilisha thamani ya mara moja kutoka `0x1f` hadi `0x0` hubadilisha ombi kuwa `PT_TRACE_ME` na kuruhusu programu kuendelea chini ya LLDB. Huu ni **upitaji unaohusu sampuli hii pekee**, si no-op ya jumla: kagua ukaguzi wa thamani ya urejeshaji wa mpigaji na mtiririko wa udhibiti kabla ya kuchagua kubadilisha ombi, kuruka mwito, au kulazimisha urejeshaji wenye mafanikio.<sup>[[10]](#references)[[12]](#references)</sup>
 
 ```armasm
 movz    w0, #0x0             ; PT_TRACE_ME
@@ -497,7 +497,7 @@ bl      imp___stubs__ptrace
 
 ### lldb
 
-**lldb** ndiyo **zana inayotumika kwa kawaida** kwa **debugging** ya binary za **macOS**.
+**lldb** ndiyo **zana inayotumika kwa vitendo** kwa **utatuzi** wa **jozi za macOS**.
 
 ```bash
 lldb ./malware.bin
@@ -506,27 +506,27 @@ lldb -n malware.bin
 lldb -n malware.bin --waitfor
 ```
 
-Unaweza kuweka intel flavour unapotumia lldb kwa kuunda faili **`.lldbinit`** kwenye folda yako ya nyumbani kwa kutumia mstari ufuatao:
+Unaweza kuweka ladha ya intel unapotumia lldb kwa kuunda faili iitwayo **`.lldbinit`** kwenye folda yako ya nyumbani, ikiwa na mstari ufuatao:
 
 ```bash
 settings set target.x86-disassembly-flavor intel
 ```
 
 > [!WARNING]
-> Ndani ya lldb, hifadhi dump ya process kwa `process save-core`
+> Ndani ya lldb, hifadhi kiini cha mchakato kwa `process save-core`
 
 <table data-header-hidden>
 <thead><tr><th width="225"></th><th></th></tr></thead>
 <tbody>
-<tr><td><strong>(lldb) Command</strong></td><td><strong>Maelezo</strong></td></tr>
-<tr><td><strong>run (r)</strong></td><td>Anza utekelezaji. Utaendelea hadi breakpoint ifikiwe au process ikome.</td></tr>
-<tr><td><strong>process launch --stop-at-entry</strong></td><td>Anza utekelezaji na usimamishe kwenye entry point.</td></tr>
-<tr><td><strong>continue (c)</strong></td><td>Endeleza utekelezaji wa process inayofanyiwa debug.</td></tr>
-<tr><td><strong>nexti (n / ni)</strong></td><td>Tekeleza instruction inayofuata. Amri hii huruka juu ya function calls.</td></tr>
-<tr><td><strong>stepi (s / si)</strong></td><td>Tekeleza instruction inayofuata. Tofauti na amri ya <code>nexti</code>, amri hii huingia ndani ya function calls.</td></tr>
-<tr><td><strong>finish (f)</strong></td><td>Tekeleza instructions zilizosalia kwenye function (frame) ya sasa, rudi, kisha usimame.</td></tr>
-<tr><td><strong>control + c</strong></td><td>Simamisha utekelezaji. Ikiwa process imeendeshwa (<code>r</code>) au kuendelezwa (<code>c</code>), hii huifanya isimame mahali inapoendelea kutekelezwa kwa sasa.</td></tr>
-<tr><td><strong>breakpoint (b)</strong></td><td>
+<tr><td><strong>(lldb) Command</strong></td><td><strong>Description</strong></td></tr>
+<tr><td><strong><code>run (r)</code></strong></td><td>Start execution, which will continue until a breakpoint is hit or the process terminates.</td></tr>
+<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Start execution and stop at the entry point.</td></tr>
+<tr><td><strong><code>continue (c)</code></strong></td><td>Continue execution of the debugged process.</td></tr>
+<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Execute the next instruction. This command skips over function calls.</td></tr>
+<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Execute the next instruction. Unlike the <code>nexti</code> command, this command steps into function calls.</td></tr>
+<tr><td><strong><code>finish (f)</code></strong></td><td>Execute the remaining instructions in the current function (frame), return, and halt.</td></tr>
+<tr><td><strong><code>control + c</code></strong></td><td>Pause execution. If the process has been run (<code>r</code>) or continued (<code>c</code>), this causes it to halt wherever it is currently executing.</td></tr>
+<tr><td><strong><code>breakpoint (b)</code></strong></td><td>
 <p><code>b main</code> # Any function called main</p>
 <p><code>b &lt;binname&gt;`main</code> # Main function of the binary</p>
 <p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Main function of the indicated binary</p>
@@ -538,35 +538,35 @@ settings set target.x86-disassembly-flavor intel
 <p><code>br e/dis &lt;num&gt;</code> # Enable/disable breakpoint</p>
 <p><code>breakpoint delete &lt;num&gt;</code></p>
 </td></tr>
-<tr><td><strong>help</strong></td><td>
+<tr><td><strong><code>help</code></strong></td><td>
 <p><code>help breakpoint</code> # Get help for the breakpoint command</p>
 <p><code>help memory write</code> # Get help for writing to memory</p>
 </td></tr>
-<tr><td><strong>reg</strong></td><td>
+<tr><td><strong><code>reg</code></strong></td><td>
 <p><code>reg read</code></p>
 <p><code>reg read $rax</code></p>
 <p><code>reg read $rax --format &lt;<a href="https://lldb.llvm.org/use/variable.html#type-format">format</a>&gt;</code></p>
 <p><code>reg write $rip 0x100035cc0</code></p>
 </td></tr>
-<tr><td><strong>x/s &lt;register/memory address&gt;</strong></td><td>Onyesha memory kama string inayoishia na null.</td></tr>
-<tr><td><strong>x/i &lt;register/memory address&gt;</strong></td><td>Onyesha memory kama assembly instruction.</td></tr>
-<tr><td><strong>x/b &lt;register/memory address&gt;</strong></td><td>Onyesha memory kama byte.</td></tr>
-<tr><td><strong>print object (po)</strong></td><td>
-<p>Hii huchapisha object inayorejelewa na parameter.</p>
+<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Display memory as a null-terminated string.</td></tr>
+<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Display memory as an assembly instruction.</td></tr>
+<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Display memory as a byte.</td></tr>
+<tr><td><strong><code>print object (po)</code></strong></td><td>
+<p>This prints the object referenced by the parameter.</p>
 <p><code>po $raw</code></p>
 <p><code>{</code></p>
 <p><code>dnsChanger = {</code></p>
 <p><code>"affiliate" = "";</code></p>
 <p><code>"blacklist_dns" = ();</code></p>
-API au methods nyingi za Apple Objective-C hurejesha objects, hivyo zinapaswa kuonyeshwa kwa amri ya “print object” (<code>po</code>). Ikiwa <code>po</code> haitoi matokeo yenye maana, tumia <code>x/b</code>.
+<p>Most Apple Objective-C APIs or methods return objects and should therefore be displayed with the “print object” (<code>po</code>) command. If <code>po</code> does not produce meaningful output, use <code>x/b</code>.</p>
 </td></tr>
-<tr><td><strong>memory</strong></td><td>
+<tr><td><strong><code>memory</code></strong></td><td>
 <code>memory read 0x000....</code><br>
 <code>memory read $x0+0xf2a</code><br>
 <code>memory write 0x100600000 -s 4 0x41414141</code> # Write AAAA at that address<br>
 <code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Write AAAA at the address
 </td></tr>
-<tr><td><strong>disassembly</strong></td><td>
+<tr><td><strong><code>disassembly</code></strong></td><td>
 <p><code>dis</code> # Disassemble the current function</p>
 <p><code>dis -n &lt;funcname&gt;</code> # Disassemble a function</p>
 <p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disassemble a function<br>
@@ -574,14 +574,14 @@ API au methods nyingi za Apple Objective-C hurejesha objects, hivyo zinapaswa ku
 <code>dis -c 0x100003764 -e 0x100003768</code> # Disassemble from one address to the other<br>
 <code>dis -p -c 4</code> # Start disassembling at the current address</p>
 </td></tr>
-<tr><td><strong>parray</strong></td><td><code>parray 3 (char **)$x1</code> # Inspect an array of three components in the <code>x1</code> register</td></tr>
-<tr><td><strong>image dump sections</strong></td><td>Chapisha ramani ya memory ya process ya sasa.</td></tr>
-<tr><td><strong>image dump symtab &lt;library&gt;</strong></td><td><code>image dump symtab CoreNLP</code> # Get the address of every symbol from CoreNLP</td></tr>
+<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Inspect an array of three components in the <code>x1</code> register</td></tr>
+<tr><td><strong><code>image dump sections</code></strong></td><td>Print a map of the current process memory.</td></tr>
+<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Get the address of every symbol from CoreNLP</td></tr>
 </tbody>
 </table>
 
 > [!TIP]
-> Unapopiga simu ya function **`objc_sendMsg`**, register **rsi** huwa na **jina la method** kama string inayoishia na null (“C”). Ili kuchapisha jina hilo kupitia lldb, fanya hivi:
+> Unapoiita kazi ya **`objc_sendMsg`** , rejista ya **rsi** hushikilia **jina la mbinu** kama mfuatano wa herufi (“C”) unaomalizika kwa null. Ili kuchapisha jina hilo kupitia lldb, fanya hivi:
 >
 > `(lldb) x/s $rsi: 0x1000f1576: "startMiningWithPort:password:coreCount:slowMemory:currency:"`
 >
@@ -590,28 +590,28 @@ API au methods nyingi za Apple Objective-C hurejesha objects, hivyo zinapaswa ku
 >
 > `(lldb) reg read $rsi: rsi = 0x00000001000f1576 "startMiningWithPort:password:coreCount:slowMemory:currency:"`
 
-### Anti-Dynamic Analysis
+### <span class="translation-source-anchor" id="anti-dynamic-analysis"></span>Uchanganuzi wa Kupinga Uchanganuzi Unaobadilika
 
-#### VM detection
+#### <span class="translation-source-anchor" id="vm-detection"></span>Ugunduzi wa VM
 
-- Amri ya **`sysctl hw.model`** kwa kawaida hurejesha kitambulisho cha model ya Mac kwenye hardware halisi, na inaweza kurejesha thamani tofauti kwenye VM.<sup>[[3]](#references)</sup>
-- Baadhi ya malware hujaribu kugundua ikiwa kifaa kiko kwenye VM kwa kuchezea thamani za **`hw.logicalcpu`** na **`hw.physicalcpu`**.<sup>[[4]](#references)</sup>
-- Loader inaweza pia kuuliza `kern.hv_vmm_present` na `machdep.cpu.brand_string` kupitia `sysctl` inapokagua kama kuna VM kabla ya kufungua hatua inayofuata. Ukaguzi huu hukamilisha, badala ya kuchukua nafasi ya, ukaguzi wa debugger attachment ulioelezwa hapa chini.<sup>[[20]](#references)</sup>
-- Baadhi ya malware zinaweza pia **kutambua** ikiwa mashine inatumia **VMware** kwa kutegemea anwani ya MAC (00:50:56).
-- Pia inawezekana kujua **ikiwa process inafanyiwa debug** kwa code rahisi kama hii:
+- Amri ya **`sysctl hw.model`** kwa kawaida hurejesha kitambulisho cha modeli ya Mac kwenye maunzi halisi, na inaweza kurejesha thamani tofauti katika VM.<sup>[[3]](#references)</sup>
+- Baadhi ya programu hasidi huchezea thamani za **`hw.logicalcpu`** na **`hw.physicalcpu`** ili kujaribu kutambua kama ni VM.<sup>[[4]](#references)</sup>
+- Kabla ya kufungua hatua inayofuata, kipakiaji kinaweza pia kuuliza `kern.hv_vmm_present` na `machdep.cpu.brand_string` kupitia `sysctl` kinapokagua uwepo wa VM. Ukaguzi huu hukamilisha, badala ya kuchukua nafasi ya, ukaguzi wa kuambatishwa kwa kitatuzi ulioelezwa hapa chini.<sup>[[20]](#references)</sup>
+- Baadhi ya programu hasidi zinaweza pia **kutambua** kama mashine inategemea **VMware** kwa kutumia anwani ya MAC (00:50:56).
+- Pia inawezekana kubaini **kama mchakato unatatuziwa** kwa kutumia msimbo rahisi kama huu:
   - `if(P_TRACED == (info.kp_proc.p_flag & P_TRACED)){ //process being debugged }`
-- Inaweza pia kuita system call ya `ptrace` kwa flag ya `PT_DENY_ATTACH`. Hii huzuia debugger ku-attach na kufuatilia process. Angalia [sehemu ya PT_DENY_ATTACH](#page-title) kwa tabia ya XNU inayotegemea mpangilio wa matukio, logging ya `debugserver` na workflow ya ARM64 patching.<sup>[[7]](#references)[[12]](#references)</sup>
-- Inaweza pia kuita system call ya **`ptrace`** kwa flag ya **`PT_DENY_ATTACH`**. Angalia [sehemu ya PT_DENY_ATTACH](#page-title) kwa tabia ya XNU inayotegemea mpangilio wa matukio, logging ya `debugserver` na workflow ya ARM64 patching.<sup>[[7]](#references)[[12]](#references)</sup>
-  - Unaweza kuangalia ikiwa function ya **`sysctl`** au **`ptrace`** ina-**importiwa** (lakini malware inaweza kui-import kwa njia ya dynamic)
-  - Kama ilivyoelezwa kwenye writeup hii, “[Defeating Anti-Debug Techniques: macOS ptrace variants](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants/)” :<sup>[[7]](#references)</sup>\
-    “_Ujumbe Process # exited with **status = 45 (0x0000002d)** kwa kawaida ni ishara dhahiri kwamba debug target inatumia **PT_DENY_ATTACH**_”
-#### `fork()` process handoff
+- Pia inaweza kuita mwito wa mfumo wa `ptrace` kwa kutumia alama ya `PT_DENY_ATTACH`. Hili huzuia kitatuzi kuambatishwa na kufuatilia. Angalia [sehemu ya PT_DENY_ATTACH](#page-title) kwa tabia yake ya XNU inayotegemea mpangilio, kumbukumbu za `debugserver` na mtiririko wa kazi wa kuweka viraka vya ARM64.<sup>[[7]](#references)[[12]](#references)</sup>
+- Pia inaweza kuita mwito wa mfumo wa **`ptrace`** kwa kutumia alama ya **`PT_DENY_ATTACH`** . Angalia [sehemu ya PT_DENY_ATTACH](#page-title) kwa tabia yake ya XNU inayotegemea mpangilio, kumbukumbu za `debugserver` na mtiririko wa kazi wa kuweka viraka vya ARM64.<sup>[[7]](#references)[[12]](#references)</sup>
+  - Unaweza kuangalia kama kazi ya **`sysctl`** au **`ptrace`** **inaingizwa** (lakini programu hasidi inaweza kuiingiza kwa njia inayobadilika)
+  - Kama ilivyobainishwa katika makala hii, “[Kushinda Mbinu za Kupinga Utatuzi: vibadala vya macOS ptrace](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants/)” :<sup>[[7]](#references)</sup>\
+    “_Ujumbe Process # exited with **status = 45 (0x0000002d)** kwa kawaida ni ishara dhahiri kwamba lengo la utatuzi linatumia **PT_DENY_ATTACH**_”
+#### <span class="translation-source-anchor" id="fork-process-handoff"></span>Uhamishaji wa mchakato wa `fork()`
 
-Process inaweza kukwepa debugger inayoendelea ku-attach kwa PID ya awali kwa kuita `fork()` karibu na mwanzo wa utekelezaji, kisha kukomesha parent (`fork()` hurejesha PID chanya ya child) na kuendelea na logic iliyolindwa kwenye child pekee (`fork()` hurejesha `0`). Kutumia `dlsym(RTLD_DEFAULT, "fork")` kutafuta `fork` pia huondoa call site ya moja kwa moja ya `_fork`, lakini hili ni kikwazo cha anti-analysis tu: string ya jina la symbol na data flow ya dynamic resolution bado vinaonekana kwenye binary ya Mach-O.<sup>[[13]](#references)[[14]](#references)</sup>
+Mchakato unaweza kuukwepa kitatuzi kinachoendelea kuambatishwa kwa PID ya awali kwa kuita `fork()` karibu na mwanzo, kusitisha mzazi (`fork()` hurejesha PID chanya ya mtoto) na kuendelea na mantiki iliyolindwa ndani ya mtoto pekee (`fork()` hurejesha `0`). Kutatua `fork` kwa kutumia `dlsym(RTLD_DEFAULT, "fork")` pia huondoa sehemu ya moja kwa moja ya mwito wa `_fork`, lakini hiki ni kikwazo tu cha kupinga uchanganuzi: mfuatano wa jina la alama na mtiririko wa data wa utatuzi unaobadilika bado vinaonekana kwenye jozi ya Mach-O.<sup>[[13]](#references)[[14]](#references)</sup>
 
-Kwenye arm64, tambua muundo huu kwa kufuatilia data flow badala ya anwani zisizobadilika: arguments mbili za kwanza za `dlsym` hupitishwa kwenye `x0` na `x1`, `RTLD_DEFAULT` inaweza kuonekana kama `-2` (kwa mfano, `movn x0, #1`), na jozi ya `adrp`/`add` kwa kawaida huunda anwani ya string ya `"fork"`. Baada ya `bl` kwenda kwenye stub ya `dlsym`, fuatilia pointer iliyorejeshwa kutoka `x0` kupitia ukaguzi wake wa null na uhifadhi wake hadi kwenye `blr` ya baadaye isiyo ya moja kwa moja. Kisha fuatilia matokeo ya `fork()` kwenye `w0`: thamani sifuri huchagua mwendelezo wa child, huku thamani chanya na `-1` zikichagua njia ya parent/error.<sup>[[13]](#references)[[14]](#references)</sup>
+Kwenye arm64, tambua muundo huu kwa kufuatilia mtiririko wa data badala ya anwani zisizobadilika: hoja mbili za kwanza za `dlsym` hupitishwa kupitia `x0` na `x1`, `RTLD_DEFAULT` inaweza kuonekana kama `-2` (kwa mfano, `movn x0, #1`), na jozi ya `adrp`/`add` kwa kawaida huunda anwani ya mfuatano wa `"fork"`. Baada ya `bl` kwenda kwenye stub ya `dlsym`, fuatilia kielekezi kilichorejeshwa kutoka `x0` kupitia ukaguzi wake wa null na uhifadhi wake hadi kwenye `blr` isiyo ya moja kwa moja inayofuata. Kisha fuatilia matokeo ya `fork()` katika `w0`: sifuri huchagua mwendelezo wa mchakato mtoto, ilhali thamani chanya na `-1` huchagua njia ya mchakato mzazi/kosa.<sup>[[13]](#references)[[14]](#references)</sup>
 
-Njia ya static bypass ni kukandamiza indirect call na kulazimisha ukaguzi wa matokeo uliopo kuchagua njia ya child. Kwa mfano, ikiwa compiler imetengeneza mlolongo unaoonyeshwa hapa chini, patch `blr` na hifadhi ya matokeo ziwe `nop`, weka matokeo ya kubuniwa ya sifuri, na uache logic ya comparison/branch kama ilivyo. Kisha application huendelea chini ya PID ya awali bila kuunda child; registers za instruction na branch targets lazima zibadilishwe kulingana na build iliyochanganuliwa.<sup>[[13]](#references)[[14]](#references)</sup>
+Njia ya kuzuia kwa mabadiliko tuli ni kukandamiza mwito usio wa moja kwa moja na kulazimisha ukaguzi uliopo wa matokeo uchague njia ya mchakato mtoto. Kwa mfano, ikiwa mkusanyaji alizalisha mfuatano ulioonyeshwa hapa chini, rekebisha `blr` na uhifadhi wa matokeo ziwe `nop`, toa matokeo sifuri ya kubuni, na uache mantiki ya ulinganishaji/tawi kama ilivyo. Programu huendelea chini ya PID ya awali bila kuunda mchakato mtoto; rejista za maagizo na lengwa za matawi lazima zibadilishwe kulingana na toleo lililochanganuliwa.<sup>[[13]](#references)[[14]](#references)</sup>
 
 ```armasm
 ldr  x8, [sp, #0x10]
@@ -623,25 +623,25 @@ cset w8, eq
 tbnz w8, #0, child_continuation
 ```
 
-## Core Dumps
+## <span class="translation-source-anchor" id="core-dumps"></span>Dampo za msingi
 
-Core dumps huundwa ikiwa:
+Dampo za msingi huundwa ikiwa:
 
-- `kern.coredump` sysctl imewekwa kuwa 1 (ndiyo hali ya kawaida)
-- Mchakato haukuwa suid/sgid au `kern.sugid_coredump` ni 1 (hali ya kawaida ni 0)
-- Kikomo cha `AS_CORE` kinaruhusu operesheni hiyo. Unaweza kuzuia uundaji wa core dumps kwa kutumia `ulimit -c 0` na kuziwasha tena kwa `ulimit -c unlimited`.
+- sysctl ya `kern.coredump` imewekwa kuwa 1 (kwa chaguo-msingi)
+- Mchakato haukuwa suid/sgid au `kern.sugid_coredump` ni 1 (kwa chaguo-msingi ni 0)
+- Kikomo cha `AS_CORE` kinaruhusu operesheni hiyo. Inawezekana kuzuia uundaji wa dampo za msingi kwa kuita `ulimit -c 0` na kuziwezesha tena kwa `ulimit -c unlimited`.
 
-Katika hali hizo, core dumps hutengenezwa kulingana na sysctl ya `kern.corefile` na kwa kawaida huhifadhiwa kwenye `/cores/core/.%P`.
+Katika hali hizo, dampo za msingi huzalishwa kulingana na sysctl ya `kern.corefile` na kwa kawaida huhifadhiwa kwenye `/cores/core/.%P`.
 
-## Fuzzing
+## <span class="translation-source-anchor" id="fuzzing"></span>Ujaribishaji wa hitilafu
 
 ### [ReportCrash](https://ss64.com/osx/reportcrash.html)
 
-ReportCrash **huchanganua michakato inayoharibika na kuhifadhi ripoti ya hitilafu kwenye diski**. Ripoti ya hitilafu huwa na maelezo yanayoweza **kumsaidia msanidi kubaini** chanzo cha hitilafu.\
-Kwa programu na michakato mingine **inayoendeshwa katika muktadha wa launchd wa kila mtumiaji**, ReportCrash huendeshwa kama LaunchAgent na kuhifadhi ripoti za hitilafu kwenye `~/Library/Logs/DiagnosticReports/` ya mtumiaji.\
-Kwa daemoni, michakato mingine **inayoendeshwa katika muktadha wa launchd wa mfumo**, na michakato mingine yenye upendeleo, ReportCrash huendeshwa kama LaunchDaemon na kuhifadhi ripoti za hitilafu kwenye `/Library/Logs/DiagnosticReports` ya mfumo.
+ReportCrash **huchanganua michakato inayoanguka na kuhifadhi ripoti ya kuanguka kwenye diski**. Ripoti ya kuanguka ina maelezo yanayoweza **kumsaidia msanidi kutambua** chanzo cha kuanguka.\
+Kwa programu na michakato mingine **inayoendeshwa katika muktadha wa launchd wa kila mtumiaji**, ReportCrash huendeshwa kama LaunchAgent na huhifadhi ripoti za kuanguka katika `~/Library/Logs/DiagnosticReports/` ya mtumiaji.\
+Kwa daemoni, michakato mingine **inayoendeshwa katika muktadha wa launchd wa mfumo** na michakato mingine yenye mapendeleo ya juu, ReportCrash huendeshwa kama LaunchDaemon na huhifadhi ripoti za kuanguka katika `/Library/Logs/DiagnosticReports` ya mfumo.
 
-Ikiwa una wasiwasi kuhusu ripoti za hitilafu **kutumwa kwa Apple**, unaweza kuzizima. La sivyo, ripoti za hitilafu zinaweza kusaidia **kubaini jinsi seva ilivyoharibika**.
+Ikiwa una wasiwasi kuhusu ripoti za kuanguka **kutumwa kwa Apple** , unaweza kuzizima. Ikiwa sivyo, ripoti za kuanguka zinaweza kusaidia **kubaini jinsi seva ilivyoanguka**.
 
 ```bash
 #To disable crash reporting:
@@ -653,17 +653,17 @@ launchctl load -w /System/Library/LaunchAgents/com.apple.ReportCrash.plist
 sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.ReportCrash.Root.plist
 ```
 
-### Kulala
+### <span class="translation-source-anchor" id="sleep"></span>Kulala
 
-Wakati wa kufanya fuzzing kwenye macOS, zuia Mac isilale:
+Unapofanya ujaribishaji wa hitilafu kwenye macOS, zuia Mac isiingie katika hali ya kulala:
 
-- systemsetup -setsleep Never
+- systemsetup -setsleep Kamwe
 - pmset, Mapendeleo ya Mfumo
 - [KeepingYouAwake](https://github.com/newmarcel/KeepingYouAwake)
 
-#### Kukatika kwa SSH
+#### <span class="translation-source-anchor" id="ssh-disconnect"></span>Kukatizwa kwa SSH
 
-Ikiwa unafanya fuzzing kupitia muunganisho wa SSH, ni muhimu kuhakikisha kuwa session haitakatika. Kwa hiyo, badilisha faili ya sshd_config kwa kuweka:
+Ikiwa unafanya fuzzing kupitia muunganisho wa SSH, ni muhimu kuhakikisha kuwa kipindi hakitaisha. Kwa hiyo, badilisha faili la sshd_config kwa kutumia:
 
 - TCPKeepAlive Yes
 - ClientAliveInterval 0
@@ -674,18 +674,18 @@ sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist
 sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
 ```
 
-### Handlers za Ndani
+### <span class="translation-source-anchor" id="internal-handlers"></span>Vidhibiti vya Ndani
 
-**Angalia ukurasa ufuatao** ili kujua jinsi ya kupata app inayohusika na **kushughulikia scheme au protocol iliyobainishwa:**
+**Tembelea ukurasa ufuatao** ili kujua jinsi ya kupata programu inayohusika na **kushughulikia mpango au itifaki iliyobainishwa:**
 
 
 {{#ref}}
 ../macos-file-extension-apps.md
 {{#endref}}
 
-### Kuorodhesha Michakato ya Mtandao
+### <span class="translation-source-anchor" id="enumerating-network-processes"></span>Kuhesabu Michakato ya Mtandao
 
-Hii inafaa kwa kupata michakato inayodhibiti data ya mtandao:
+Hii ni muhimu kwa kutafuta michakato inayodhibiti data ya mtandao:
 
 ```bash
 dtrace -n 'syscall::recv*:entry { printf("-> %s (pid=%d)", execname, pid); }' >> recv.log
@@ -704,25 +704,25 @@ Au tumia `netstat` au `lsof`
 lldb -o "target create `which some-binary`" -o "settings set target.env-vars DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib" -o "run arg1 arg2" -o "bt" -o "reg read" -o "dis -s \$pc-32 -c 24 -m -F intel" -o "quit"
 ```
 
-### Stateful Mach IPC fuzzing
+### <span class="translation-source-anchor" id="stateful-mach-ipc-fuzzing"></span>Fuzzing ya Mach IPC yenye hali
 
-Mach services zinazofichuliwa na daemons zenye privileged ni malengo mazuri ya fuzzing wakati client asiye na privileged au aliyewekewa sandbox anaweza kupata send right. Anza na ingizo la `MachServices` la daemon kwenye launchd, kisha tumia [MIG analysis workflow](../macos-proces-abuse/macos-ipc-inter-process-communication/macos-mig-mach-interface-generator.md) kuoanisha message IDs na handlers. Kabla ya kubadilisha bytes, weka breakpoint kwenye MIG server routine huku client wa kawaida akitumia service, kisha hifadhi request messages halali kama seed inputs. Hifadhi header fields zinazohitajika, ukubwa wa message na mpangilio wa descriptors ili mutations zifikie handler badala ya kushindwa mara moja kwenye dispatch.<sup>[[17]](#references)</sup>
+Huduma za Mach zinazofichuliwa na daemon zenye mapendeleo ni malengo muhimu ya fuzzing pale mteja asiye na mapendeleo au aliyewekewa sandbox anapoweza kupata haki ya kutuma. Anza na ingizo la `MachServices` la daemon katika launchd, kisha tumia [mchakato wa uchanganuzi wa MIG](../macos-proces-abuse/macos-ipc-inter-process-communication/macos-mig-mach-interface-generator.md) kuhusisha vitambulisho vya ujumbe na vidhibiti. Kabla ya kubadilisha baiti, weka break kwenye utaratibu wa seva ya MIG huku mteja wa kawaida akitumia huduma, na uhifadhi ujumbe halali wa maombi kama ingizo za mwanzo. Hifadhi sehemu zinazohitajika za kichwa, ukubwa wa ujumbe na mpangilio wa maelezo ili mabadiliko yafike kwa kidhibiti badala ya kushindwa mara moja wakati wa utumaji.<sup>[[17]](#references)</sup>
 
-Handlers wengi hutegemea calls zilizotangulia. Hakikisha harness inaanzisha state ya service, kisha itumie kila fuzz input kama mfululizo wa **operations pamoja na arguments**: tuma setup requests (kama open au create), hifadhi identifiers zinazorejeshwa, kisha uzitumie kwenye requests zinazofuata. Hii huruhusu coverage feedback kuchunguza state transitions badala ya kurudia kugonga ukaguzi wa object ambayo haijaanzishwa.<sup>[[17]](#references)</sup>
+Vidhibiti vingi hutegemea miito iliyotangulia. Hakikisha harness inaanzisha hali ya huduma, kisha ichakate kila ingizo la fuzz kama mfuatano wa **operesheni pamoja na hoja zake**: tuma maombi ya usanidi (kama vile kufungua au kuunda), hifadhi vitambulishi vinavyorejeshwa, na vitumie katika maombi ya baadaye. Hii huwezesha mrejesho wa coverage kuchunguza mabadiliko ya hali badala ya kukumbana tena na ukaguzi wa kitu ambacho hakijaanzishwa.<sup>[[17]](#references)</sup>
 
-Kwa target ambayo source code yake haipatikani, harness ya in-process inayopiga MIG dispatch routine inaweza kuwekewa instrumentation kwa Jackalope/TinyInst. [CoreAudioFuzz harness](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz) ni implementation halisi, si harness inayoweza kutumiwa moja kwa moja kwa services nyingine.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+Kwa lengo ambalo msimbo wake wa chanzo umefungwa, harness ya ndani ya mchakato inayotumia utaratibu wa utumaji wa MIG inaweza kuwekewa instrumentation kwa Jackalope/TinyInst. [Harness ya CoreAudioFuzz](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz) ni utekelezaji halisi, si harness inayoweza kutumika moja kwa moja kwa huduma nyingine.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
 
-**Thibitisha kila crash kupitia njia halisi ya IPC.** Harness ya direct-dispatch huruka kernel validation ya Mach messages na inaweza kutoa false positives, hasa inapotoa memory au port descriptors za out-of-line (OOL) zisizo halali. Tenga backing memory halali ya OOL kwenye harness, kisha rudia testcase iliyopunguzwa kupitia `mach_msg` kutoka kwa client yenye access ileile ya awali ya service na uthibitishe kwamba daemon bado inapata crash.<sup>[[17]](#references)</sup>
+**Thibitisha kila hitilafu kupitia njia halisi ya IPC.** Harness inayotuma moja kwa moja huruka uthibitishaji wa ujumbe wa Mach unaofanywa na kernel na inaweza kutoa matokeo chanya ya uongo, hasa inapotoa kumbukumbu au maelezo ya port ya nje ya mstari (OOL) yasiyo halali. Tenga kumbukumbu halali ya OOL kwenye harness, kisha rudia testcase iliyopunguzwa kupitia `mach_msg` kutoka kwa mteja aliye na ufikiaji uleule wa huduma na uthibitishe kuwa daemon bado inaanguka.<sup>[[17]](#references)</sup>
 
-### Fuzzers
+### <span class="translation-source-anchor" id="fuzzers"></span>Vifuzzer
 
 #### [AFL++](https://github.com/AFLplusplus/AFLplusplus)
 
-Hufanya kazi kwa CLI tools
+Hufanya kazi kwa zana za CLI
 
 #### [Litefuzz](https://github.com/sec-tools/litefuzz)
 
-Hufanya kazi "**bila shida**" na macOS GUI tools nyingi. Baadhi ya applications zina mahitaji ya ziada, kama vile filenames za kipekee, extension maalum, au kusoma files kutoka kwenye sandbox container yake (`~/Library/Containers/com.apple.Safari/Data`).
+"**Hufanya kazi tu**" na zana nyingi za GUI za macOS. Baadhi ya programu zina mahitaji ya ziada, kama vile majina ya kipekee ya faili, kiendelezi maalum, au kusoma faili kutoka kwenye kontena lao la sandbox (`~/Library/Containers/com.apple.Safari/Data`).
 
 Baadhi ya mifano:
 
@@ -750,7 +750,7 @@ litefuzz -lk -c "smbutil view smb://localhost:4455" -a tcp://localhost:4455 -i i
 litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash screensharingd -p -n 100000
 ```
 
-### Taarifa Zaidi kuhusu Fuzzing ya macOS
+### <span class="translation-source-anchor" id="more-macos-fuzzing-information"></span>Maelezo zaidi kuhusu fuzzing ya macOS
 
 - [https://www.youtube.com/watch?v=T5xfL9tEg44](https://www.youtube.com/watch?v=T5xfL9tEg44) <sup>[[2]](#references)</sup>
 - [https://github.com/bnagy/slides/blob/master/OSXScale.pdf](https://github.com/bnagy/slides/blob/master/OSXScale.pdf)
@@ -759,25 +759,25 @@ litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Majibu ya Tukio la OS X: Uandishi wa Script na Uchambuzi](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [Jeremy Brown - Majira ya Joto ya Fuzz: MacOS - DEF CON 29 AppSec Village](https://www.youtube.com/watch?v=T5xfL9tEg44)
-- [3] [Sanaa ya Mac Malware, Juzuu ya I: Uchambuzi](https://taomm.org/)
-- [4] [No Starch Press - Sanaa ya Mac Malware: Mwongozo wa Kuchambua Programu Hasidi](https://nostarch.com/art-mac-malware)
-- [5] [knight.sc - taarifa iliyohifadhiwa katika sehemu hizi kwenye chapisho hili la blogu](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html)
-- [6] [knight.sc - Kutatua hitilafu za Apple Binaries zinazotumia Pt Deny Attach](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html)
-- [7] [alexomara.com - Kushinda Mbinu za Anti-Debug: variants za macOS ptrace](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants)
-- [8] [Apple Developer Forums - Kumbukumbu zilizopangwa za Xcode na `Enable-Private-Data`](https://developer.apple.com/forums/thread/738648)
-- [9] [Super User - Kuonyesha taarifa binafsi kwenye logi iliyounganishwa ya macOS](https://superuser.com/questions/1532031/how-to-show-private-data-in-macos-unified-log)
+- [1] [Majibu ya Tukio la OS X: Uandishi wa Hati na Uchambuzi](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [Jeremy Brown - Majira ya Fuzz: MacOS - Kijiji cha AppSec cha DEF CON 29](https://www.youtube.com/watch?v=T5xfL9tEg44)
+- [3] [Sanaa ya Programu Hasidi za Mac, Juzuu ya I: Uchambuzi](https://taomm.org/)
+- [4] [No Starch Press - Sanaa ya Programu Hasidi za Mac: Mwongozo wa Kuchanganua Programu Hasidi](https://nostarch.com/art-mac-malware)
+- [5] [knight.sc - taarifa zilizohifadhiwa katika sehemu hizi kwenye chapisho hili la blogu](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html)
+- [6] [knight.sc - Kutatua Hitilafu katika Binaries za Apple Zinazotumia Pt Deny Attach](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html)
+- [7] [alexomara.com - Kukwepa Mbinu za Kuzuia Utatuzi wa Hitilafu: vibadala vya ptrace vya macOS](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants)
+- [8] [Majukwaa ya Wasanidi Programu wa Apple - Kumbukumbu zilizopangwa za Xcode na `Enable-Private-Data`](https://developer.apple.com/forums/thread/738648)
+- [9] [Super User - Kuonyesha data ya faragha katika kumbukumbu iliyounganishwa ya macOS](https://superuser.com/questions/1532031/how-to-show-private-data-in-macos-unified-log)
 - [10] [Ufafanuzi wa maombi ya Apple XNU `ptrace.h`](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/ptrace.h)
-- [11] [Utekelezaji wa Apple XNU `ptrace` katika `mach_process.c`](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/mach_process.c)
-- [12] [Reverse Society - Maelezo ya ndani ya ptrace: Jinsi inavyozuia debugger kuunganishwa](https://blog.reversesociety.co/blog/2024/anti-debugging-using-ptrace)
-- [13] [tony-go/antidebug-examples - Mifano ya fork](https://github.com/tony-go/antidebug-examples/tree/main/fork)
-- [14] [Reverse Society - Mbinu ya anti-debugging inayotumia dlsym na fork](https://blog.reversesociety.co/blog/2024/anti-debugging-detection-with-fork)
-- [15] [Apple - Haki ya zana ya debugging](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger)
-- [16] [Apple Developer Forums - Debugging programu ngumu ya mtu mwingine](https://developer.apple.com/forums/thread/776503)
-- [17] [Project Zero - Kuvunja Kizuizi cha Sauti Sehemu ya I: Kufanya Fuzzing ya CoreAudio kwa Mach Messages](https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html)
-- [18] [Project Zero - CoreAudioFuzz harness](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz)
-- [19] [Project Zero - Jackalope fuzzer](https://github.com/googleprojectzero/Jackalope)
-- [20] [Kaspersky Securelist - Toleo jipya la MacSync macOS stealer linalenga wapenda crypto na wasanidi programu](https://securelist.com/macsync-new-version/121383/)
+- [11] [Utekelezaji wa Apple XNU wa `ptrace` katika `mach_process.c`](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/mach_process.c)
+- [12] [Reverse Society - Mambo ya ndani ya ptrace: Jinsi inavyozuia kuunganishwa kwa kitatuzi cha hitilafu](https://blog.reversesociety.co/blog/2024/anti-debugging-using-ptrace)
+- [13] [tony-go/antidebug-examples - mifano ya fork](https://github.com/tony-go/antidebug-examples/tree/main/fork)
+- [14] [Reverse Society - Mbinu ya kuzuia utatuzi wa hitilafu kwa kutumia dlsym na fork](https://blog.reversesociety.co/blog/2024/anti-debugging-detection-with-fork)
+- [15] [Apple - Haki ya kutumia zana ya utatuzi wa hitilafu](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger)
+- [16] [Majukwaa ya Wasanidi Programu wa Apple - Kutatua hitilafu katika programu ya mtu mwingine iliyoimarishwa kiusalama](https://developer.apple.com/forums/thread/776503)
+- [17] [Project Zero - Kuvunja Kizuizi cha Sauti Sehemu ya I: Kufanya fuzzing ya CoreAudio kwa kutumia Ujumbe wa Mach](https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html)
+- [18] [Project Zero - Mfumo wa majaribio wa CoreAudioFuzz](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz)
+- [19] [Project Zero - kifuzaji cha Jackalope](https://github.com/googleprojectzero/Jackalope)
+- [20] [Kaspersky Securelist - Toleo jipya la mwizi wa taarifa wa macOS, MacSync, linalenga wapenda sarafu za siri na wasanidi programu](https://securelist.com/macsync-new-version/121383/)
 
 {{#include ../../../banners/hacktricks-training.md}}
