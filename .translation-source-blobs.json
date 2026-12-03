@@ -85,6 +85,7 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/wps.md": "01664a1aa83d7131a724bdbbf97ace6600481d2c",
     "src/generic-methodologies-and-resources/phishing-methodology/detecting-phising.md": "34901bbabf94238fe2bf8963e5a42b571d698021",
     "src/generic-methodologies-and-resources/proof-assistant-formal-verification-security.md": "647d9f14bb2649a19426c35af21fae2461d85104",
+    "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/load_name-load_const-opcode-oob-read.md": "c3780f3ba041a14907515e20ac3e13ff708ab9cb",
     "src/generic-methodologies-and-resources/python/class-pollution-pythons-prototype-pollution.md": "45580a70c798e994278f1e0a49851813829b6581",
     "src/generic-methodologies-and-resources/python/python-internal-read-gadgets.md": "fc9e76df2e5af69b131b41236c4d6197cd2659d1",
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
