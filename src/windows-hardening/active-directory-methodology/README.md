@@ -71,7 +71,7 @@ Se hai accesso a un ambiente AD ma non disponi di credenziali/sessioni, puoi:
 - **Avvelenare la rete**
   - Raccogliere credenziali [**impersonando servizi con Responder**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - Accedere all'host [**sfruttando l'attacco relay**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)
-  - Raccogliere credenziali **esponendo** [**servizi UPnP fasulli con evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
+  - Raccogliere credenziali **esponendo** [**servizi UPnP fasulli con evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Estrarre nomi utente e nominativi da documenti interni, social media e servizi (principalmente web) presenti negli ambienti di dominio, nonché da fonti accessibili al pubblico.
   - Se trovi i nomi completi dei dipendenti dell'azienda, puoi provare diverse **convenzioni per i nomi utente (**[**leggi qui**](https://activedirectorypro.com/active-directory-user-naming-convention/)). Le convenzioni più comuni sono: _NomeCognome_, _Nome.Cognome_, _NomCog_ (3 lettere per ciascun nome), _Nom.Cog_, _NCognome_, _N.Cognome_, _CognomeNome_, _Cognome.Nome_, _CognomeN_, _Cognome.N_, 3 _lettere casuali e 3 numeri casuali_ (abc123).
@@ -208,7 +208,7 @@ cat IT_Procedures.txt | grep Password: | cut -d' ' -f3 > passwords
 netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 ```
 
-### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Rubare credenziali NTLM
+### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Robar credenciales NTLM
 
 Se riesci ad **accedere ad altri PC o condivisioni** con l’**utente nullo o guest** , puoi **posizionare file** (come un file SCF) che, se qualcuno vi accede, **attiveranno un’autenticazione NTLM verso di te** , così puoi **rubare** la **challenge NTLM** per decifrarla:
 
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Extraction des hachages
 
-Espérons que vous avez réussi à **compromettre un compte d’administrateur local** à l’aide de [AsRepRoast](asreproast.md), [pulvérisation de mots de passe](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), y compris le relais, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [l’escalade de privilèges localement](../windows-local-privilege-escalation/index.html).\
+Speriamo che tu sia riuscito a **compromettere un account amministratore locale** usando [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), anche tramite relay, [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), [escalare i privilegi localmente](../windows-local-privilege-escalation/index.html).\
 Ensuite, il est temps d’extraire tous les hachages de la mémoire et du système local.\
 [**Lisez cette page sur les différentes façons d’obtenir les hachages.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 

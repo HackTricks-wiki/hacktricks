@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Parte di questa cheatsheet si basa sulla [documentazione di angr](https://docs.angr.io/_/downloads/en/stable/pdf/).<sup>[[1]](#references)</sup>
+Parte di questa scheda riassuntiva si basa sulla [documentazione di angr](https://docs.angr.io/_/downloads/en/stable/pdf/).<sup>[[1]](#references)</sup>
 
-## Installazione
+## <span class="translation-source-anchor" id="installation"></span>Installazione
 
 ```bash
 sudo apt-get install python3-dev libffi-dev build-essential
@@ -14,7 +14,7 @@ source ang/bin/activate
 pip install angr
 ```
 
-## Azioni di base
+## <span class="translation-source-anchor" id="basic-actions"></span>Azioni di base
 
 ```python
 import angr
@@ -34,9 +34,9 @@ proj.filename #Get filename "/bin/true"
 angr.Project('examples/fauxware/fauxware', main_opts={'backend': 'blob', 'arch': 'i386'}, lib_opts={'libc.so.6': {'backend': 'elf'}})
 ```
 
-## Informazioni sugli oggetti caricati e principali
+## <span class="translation-source-anchor" id="loaded-and-main-object-information"></span>Informazioni sugli oggetti caricati e principali
 
-### Dati caricati
+### <span class="translation-source-anchor" id="loaded-data"></span>Dati caricati
 
 ```python
 #LOADED DATA
@@ -61,7 +61,7 @@ proj.loader.all_pe_objects #Get all binaries loaded (Windows)
 proj.loader.find_object_containing(0x400000)#Get object loaded in an address "<ELF Object fauxware, maps [0x400000:0x60105f]>"
 ```
 
-### Oggetto principale
+### <span class="translation-source-anchor" id="main-object"></span>Oggetto principale
 
 ```python
 #Main Object (main binary loaded)
@@ -77,7 +77,7 @@ obj.plt['strcmp'] #Get plt address of a funcion (0x400550)
 obj.reverse_plt[0x400550] #Get function from plt address ('strcmp')
 ```
 
-### Simboli e rilocazioni
+### <span class="translation-source-anchor" id="symbols-and-relocations"></span>Simboli e rilocazioni
 
 ```python
 strcmp = proj.loader.find_symbol('strcmp') #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
@@ -96,7 +96,7 @@ main_strcmp.is_import #True
 main_strcmp.resolvedby #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
 ```
 
-### Blocchi
+### <span class="translation-source-anchor" id="blocks"></span>Blocchi
 
 ```python
 #Blocks
@@ -106,9 +106,9 @@ block.instructions #"0xb" Get number of instructions
 block.instruction_addrs #Get instructions addresses "[0x401670, 0x401672, 0x401675, 0x401676, 0x401679, 0x40167d, 0x40167e, 0x40167f, 0x401686, 0x40168d, 0x401694]"
 ```
 
-## Analisi dinamica
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>Analisi dinamica
 
-### Gestore della simulazione, stati
+### <span class="translation-source-anchor" id="simulation-manager-states"></span>Gestore di simulazione, stati
 
 ```python
 #Live States
@@ -133,13 +133,13 @@ simgr.step() #Execute one step
 simgr.active[0].regs.rip #Get RIP from the last state
 ```
 
-### Chiamare funzioni
+### <span class="translation-source-anchor" id="calling-functions"></span>Chiamata di funzioni
 
-- Puoi passare un elenco di argomenti tramite `args` e un dizionario di variabili d'ambiente tramite `env` a `entry_state` e `full_init_state`. I valori in queste strutture possono essere stringhe o bitvector e verranno serializzati nello stato come argomenti e variabili d'ambiente per l'esecuzione simulata. Per impostazione predefinita, `args` è un elenco vuoto: se il programma che stai analizzando si aspetta di trovare almeno un `argv[0]`, dovresti sempre fornirlo!
-- Se vuoi che `argc` sia simbolico, puoi passare un bitvector simbolico come `argc` ai costruttori `entry_state` e `full_init_state`. Fai attenzione: in tal caso, dovresti anche aggiungere allo stato risultante un vincolo che impedisca al valore di `argc` di essere maggiore del numero di argomenti passati a `args`.
-- Per usare il call state, devi chiamarlo con `.call_state(addr, arg1, arg2, ...)`, dove `addr` è l'indirizzo della funzione che vuoi chiamare e `argN` è l'N-esimo argomento della funzione, rappresentato da un intero Python, una stringa, un array o un bitvector. Se vuoi allocare memoria e passare effettivamente un puntatore a un oggetto, devi racchiuderlo in un PointerWrapper, ad esempio `angr.PointerWrapper("point to me!")`. I risultati di questa API possono essere un po' imprevedibili, ma ci stiamo lavorando.
+- Puoi passare un elenco di argomenti tramite `args` e un dizionario di variabili d'ambiente tramite `env` a `entry_state` e `full_init_state`. I valori in queste strutture possono essere stringhe o vettori di bit e verranno serializzati nello stato come argomenti e ambiente per l'esecuzione simulata. Il valore predefinito di `args` è un elenco vuoto, quindi se il programma che stai analizzando prevede di trovare almeno un `argv[0]`, dovresti sempre fornirlo!
+- Se vuoi che `argc` sia simbolico, puoi passare un vettore di bit simbolico come `argc` ai costruttori `entry_state` e `full_init_state`. Fai però attenzione: in tal caso, dovresti anche aggiungere allo stato risultante un vincolo che impedisca al valore di argc di essere maggiore del numero di argomenti passati a `args`.
+- Per usare lo stato di chiamata, dovresti chiamarlo con `.call_state(addr, arg1, arg2, ...)`, dove `addr` è l'indirizzo della funzione che vuoi chiamare e `argN` è l'ennesimo argomento di quella funzione, fornito come intero Python, stringa o array, oppure come vettore di bit. Se vuoi allocare memoria e passare effettivamente un puntatore a un oggetto, dovresti racchiuderlo in un PointerWrapper, ad es. `angr.PointerWrapper("point to me!")`. I risultati di questa API possono essere un po' imprevedibili, ma ci stiamo lavorando.
 
-### BitVectors
+### <span class="translation-source-anchor" id="bitvectors"></span>Vettori di bit
 
 ```python
 #BitVectors
@@ -150,7 +150,7 @@ bv.zero_extend(30) #Will add 30 zeros on the left of the bitvector
 bv.sign_extend(30) #Will add 30 zeros or ones on the left of the BV extending the sign
 ```
 
-### BitVector simbolici e vincoli
+### <span class="translation-source-anchor" id="symbolic-bitvectors--constraints"></span>Vettori di bit simbolici e vincoli
 
 ```python
 x = state.solver.BVS("x", 64) #Symbolic variable BV of length 64
@@ -186,7 +186,7 @@ solver.min(expression) #minimum possible solution to the given expression.
 solver.max(expression) #maximum possible solution to the given expression.
 ```
 
-### Hooking
+### <span class="translation-source-anchor" id="hooking"></span>Intercettazione
 
 ```python
 >>> stub_func = angr.SIM_PROCEDURES['stubs']['ReturnUnconstrained'] # this is a CLASS
@@ -208,9 +208,9 @@ True
 
 Inoltre, puoi usare `proj.hook_symbol(name, hook)`, fornendo il nome di un simbolo come primo argomento, per applicare un hook all'indirizzo in cui si trova il simbolo<sup>[[1]](#references)</sup>
 
-## Esempi
+## <span class="translation-source-anchor" id="examples"></span>Esempi
 
-Per esempi pratici di ricerca di percorsi, modellazione degli input, hook delle funzioni e verifica dei puntatori alle istruzioni controllati dall'input, consulta [gli esempi di angr](angr-examples.md).
+Per indicazioni pratiche sulla ricerca dei percorsi, la modellazione degli input, gli hook delle funzioni e la verifica dei puntatori alle istruzioni controllati dall'input, consulta gli [esempi di angr](angr-examples.md).
 
 
 

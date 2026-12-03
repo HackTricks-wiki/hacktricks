@@ -1,29 +1,29 @@
-# macOS MIG - Mach Interface Generator
+# <span class="translation-source-anchor" id="macos-mig---mach-interface-generator"></span>macOS MIG - Generatore di interfacce Mach
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Informazioni di base
+## <span class="translation-source-anchor" id="basic-information"></span>Informazioni di base
 
-MIG è stato creato per **semplificare la creazione del codice Mach IPC**. In pratica, **genera il codice necessario** affinché server e client possano comunicare sulla base di una determinata definizione. Anche se il codice generato è poco elegante, uno sviluppatore dovrà solo importarlo e il suo codice sarà molto più semplice di prima.<sup>[[1]](#references)</sup>
+MIG è stato creato per **semplificare la creazione di codice Mach IPC** . In pratica **genera il codice necessario** affinché server e client comunichino sulla base di una determinata definizione. Anche se il codice generato è poco elegante, allo sviluppatore basterà importarlo e il suo codice sarà molto più semplice di prima.<sup>[[1]](#references)</sup>
 
 La definizione viene specificata in Interface Definition Language (IDL) usando l’estensione `.defs`.
 
 Queste definizioni hanno 5 sezioni:
 
-- **Dichiarazione del subsystem**: la keyword subsystem viene usata per indicare il **nome** e l’**id**. È anche possibile contrassegnarlo come **`KernelServer`** se il server deve essere eseguito nel kernel.<sup>[[4]](#references)</sup>
-- **Inclusioni e importazioni**: MIG usa il preprocessore C, quindi può usare le importazioni. Inoltre, è possibile usare `uimport` e `simport` per il codice generato per user o server.
-- **Dichiarazioni dei tipi**: è possibile definire tipi di dati, anche se di solito si importano `mach_types.defs` e `std_types.defs`. Per i tipi personalizzati si può usare la seguente sintassi:
-  - \[i`n/out]tran`: funzione che deve essere tradotta da un messaggio in entrata o in un messaggio in uscita
-  - `c[user/server]type`: mappatura a un altro tipo C.
+- **Dichiarazione del sottosistema**: la parola chiave subsystem viene usata per indicare il **nome** e l’**ID**. È anche possibile contrassegnarlo come **`KernelServer`** se il server deve essere eseguito nel kernel.<sup>[[4]](#references)</sup>
+- **Inclusioni e importazioni**: MIG usa il preprocessore C, quindi può usare le importazioni. Inoltre, è possibile usare `uimport` e `simport` per il codice generato lato utente o lato server.
+- **Dichiarazioni di tipo**: è possibile definire tipi di dati, anche se di solito si importano `mach_types.defs` e `std_types.defs`. Per i tipi personalizzati è possibile usare alcune sintassi:
+  - \[`n/out]tran`: funzione che deve essere tradotta da un messaggio in entrata o in un messaggio in uscita
+  - `c[user/server]type`: associazione a un altro tipo C.
   - `destructor`: chiama questa funzione quando il tipo viene rilasciato.
-- **Operazioni**: queste sono le definizioni dei metodi RPC. Esistono 5 tipi diversi:
+- **Operazioni**: sono le definizioni dei metodi RPC. Esistono 5 tipi diversi:
   - `routine`: si aspetta una risposta
   - `simpleroutine`: non si aspetta una risposta
   - `procedure`: si aspetta una risposta
   - `simpleprocedure`: non si aspetta una risposta
   - `function`: si aspetta una risposta
 
-### Esempio
+### <span class="translation-source-anchor" id="example"></span>Esempio
 
 Crea un file di definizione, in questo caso con una funzione molto semplice:
 
@@ -42,21 +42,21 @@ simpleroutine Subtract(
     n2          :  uint32_t);
 ```
 
-Nota che il primo **argomento è la porta a cui associarsi** e MIG **gestirà automaticamente la porta di risposta** (a meno che nel codice client non venga chiamato `mig_get_reply_port()`). Inoltre, gli **ID delle operazioni** saranno sequenziali a partire dall’ID del sottosistema indicato (quindi, se un’operazione viene deprecata, la si elimina e si usa `skip` per mantenere il suo ID).
+Nota che il primo **argomento è la porta a cui associarsi** e MIG **gestirà automaticamente la porta di risposta** (a meno che nel codice client non venga chiamato `mig_get_reply_port()`). Inoltre, gli **ID delle operazioni** saranno **sequenziali** a partire dall’ID del sottosistema indicato (quindi, se un’operazione viene deprecata, la si elimina e si usa `skip` per continuare a usare il suo ID).
 
-Ora usa MIG per generare il codice server e client che potranno comunicare tra loro per chiamare la funzione Subtract:
+Ora usa MIG per generare il codice del server e del client, che potranno comunicare tra loro per chiamare la funzione Subtract:
 
 ```bash
 mig -header myipcUser.h -sheader myipcServer.h myipc.defs
 ```
 
-Verranno creati diversi nuovi file nella directory corrente.
+Nella directory corrente verranno creati diversi nuovi file.
 
 > [!TIP]
 > Puoi trovare un esempio più complesso nel tuo sistema con: `mdfind mach_port.defs`\
 > E puoi compilarlo dalla stessa cartella del file con: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
 
-Nei file **`myipcServer.c`** e **`myipcServer.h`** puoi trovare la dichiarazione e la definizione della struct **`SERVERPREFmyipc_subsystem`**, che definisce essenzialmente la funzione da chiamare in base all’ID del messaggio ricevuto (abbiamo indicato un numero iniziale pari a 500):
+Nei file **`myipcServer.c`** e **`myipcServer.h`** trovi la dichiarazione e la definizione della struct **`SERVERPREFmyipc_subsystem`**, che definisce sostanzialmente la funzione da chiamare in base all'ID del messaggio ricevuto (abbiamo indicato come numero iniziale 500):
 
 {{#tabs}}
 {{#tab name="myipcServer.c"}}
@@ -97,7 +97,7 @@ extern const struct SERVERPREFmyipc_subsystem {
 {{#endtab}}
 {{#endtabs}}
 
-In base alla struct precedente, la funzione **`myipc_server_routine`** riceverà il **message ID** e restituirà la funzione corretta da chiamare:
+In base alla struct precedente, la funzione **`myipc_server_routine`** riceverà l'**ID del messaggio** e restituirà la funzione appropriata da chiamare:
 
 ```c
 mig_external mig_routine_t myipc_server_routine
@@ -114,11 +114,11 @@ mig_external mig_routine_t myipc_server_routine
 }
 ```
 
-In questo esempio abbiamo definito solo 1 funzione nelle definizioni, ma se ne avessimo definite altre, sarebbero state incluse nell'array di **`SERVERPREFmyipc_subsystem`** e alla prima sarebbe stato assegnato l'ID **500**, alla seconda l'ID **501**...
+In questo esempio abbiamo definito una sola funzione nelle definizioni, ma se ne avessimo definite altre sarebbero state incluse nell'array **`SERVERPREFmyipc_subsystem`** ; alla prima sarebbe stato assegnato l'ID **500**, alla seconda l'ID **501**...
 
-Se ci si aspettava che la funzione inviasse una **reply**, sarebbe esistita anche la funzione `mig_internal kern_return_t __MIG_check__Reply__<name>`.
+Se la funzione dovesse inviare una **risposta** , esisterebbe anche la funzione `mig_internal kern_return_t __MIG_check__Reply__<name>`.
 
-In realtà, è possibile identificare questa relazione nella struct **`subsystem_to_name_map_myipc`** di **`myipcServer.h`** (**`subsystem*to_name_map*\***`** in altri file):
+In effetti, è possibile individuare questa relazione nella struct **`subsystem_to_name_map_myipc`** di **`myipcServer.h`** (**`subsystem*to_name_map*\***`** in altri file):
 
 ```c
 #ifndef subsystem_to_name_map_myipc
@@ -127,7 +127,7 @@ In realtà, è possibile identificare questa relazione nella struct **`subsystem
 #endif
 ```
 
-Infine, un’altra funzione importante per far funzionare il server sarà **`myipc_server`**, che è quella che **chiamerà effettivamente la funzione** associata all’id ricevuto:<sup>[[3]](#references)</sup>
+Infine, un'altra funzione importante per il funzionamento del server è **`myipc_server`**, che è quella che effettivamente **chiama la funzione** associata all'ID ricevuto:<sup>[[3]](#references)</sup>
 
 <pre class="language-c"><code class="lang-c">mig_external boolean_t myipc_server
 	(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP)
@@ -161,9 +161,9 @@ Infine, un’altra funzione importante per far funzionare il server sarà **`myi
 }
 </code></pre>
 
-Controlla le righe evidenziate in precedenza, che accedono alla funzione da chiamare in base all’ID.
+Controlla le righe evidenziate in precedenza, che accedono alla funzione da chiamare in base all'ID.
 
-Di seguito è riportato il codice per creare un semplice **server** e **client**, in cui il client può chiamare le funzioni Subtract del server:
+Di seguito è riportato il codice per creare un semplice **server** e **client** , in cui il client può chiamare la funzione Subtract del server:
 
 {{#tabs}}
 {{#tab name="myipc_server.c"}}
@@ -231,29 +231,29 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-### The NDR_record
+### <span class="translation-source-anchor" id="the-ndr_record"></span>NDR_record
 
-NDR_record è esportato da `libsystem_kernel.dylib` ed è una struct che consente a MIG di **trasformare i dati in modo che siano indipendenti dal sistema**. MIG era infatti pensato per essere usato tra sistemi diversi, non solo sulla stessa macchina.
+NDR_record è esportato da `libsystem_kernel.dylib` ed è una struct che consente a MIG di **trasformare i dati affinché siano indipendenti dal sistema** in cui viene usata, poiché MIG è stato concepito per essere utilizzato tra sistemi diversi (e non solo all'interno della stessa macchina).
 
-Questo è interessante perché, se `_NDR_record` viene trovato in un binario come dipendenza (`jtool2 -S <binary> | grep NDR` oppure `nm`), significa che il binario è un client o un server MIG.
+Questo è interessante perché, se `_NDR_record` viene trovato in un binario come dipendenza (`jtool2 -S <binary> | grep NDR` o `nm`), significa che il binario è un client o un server MIG.
 
-Inoltre, i **server MIG** hanno la tabella di dispatch in `__DATA.__const` (o in `__CONST.__constdata` nel kernel di macOS e in `__DATA_CONST.__const` negli altri kernel \*OS). È possibile estrarla con **`jtool2`**.
+Inoltre, i **server MIG** hanno la tabella di dispatch in `__DATA.__const` (o in `__CONST.__constdata` nel kernel di macOS e in `__DATA_CONST.__const` negli altri kernel \*OS). È possibile eseguirne il dump con **`jtool2`**.
 
-I **client MIG** useranno invece `__NDR_record` per inviare messaggi ai server tramite `__mach_msg`.
+I **client MIG** usano invece `__NDR_record` per inviare messaggi ai server con `__mach_msg`.
 
-## Analisi dei binari
+## <span class="translation-source-anchor" id="binary-analysis"></span>Analisi dei binari
 
 ### jtool
 
-Poiché molti binari ora usano MIG per esporre porte mach, è utile sapere **come identificare l'uso di MIG** e **quali funzioni MIG esegue** per ogni ID di messaggio.
+Poiché oggi molti binari usano MIG per esporre le porte Mach, è utile sapere come **identificare l'uso di MIG** e le **funzioni eseguite da MIG** per ciascun ID del messaggio.
 
-[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) può analizzare le informazioni MIG da un binario Mach-O, indicando l'ID del messaggio e identificando la funzione da eseguire:
+[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) può analizzare le informazioni MIG di un binario Mach-O, indicando l'ID del messaggio e identificando la funzione da eseguire:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep MIG
 ```
 
-Inoltre, le funzioni MIG sono wrapper intorno alla funzione effettivamente chiamata. Pertanto, ottenendo il disassemblato e cercando `BL`, potresti riuscire a trovare la funzione effettivamente chiamata:
+Inoltre, le funzioni MIG sono wrapper che richiamano la funzione effettiva. Pertanto, ottenendo il disassemblato e cercando `BL`, potresti riuscire a trovare la funzione effettivamente chiamata:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep BL
@@ -261,7 +261,7 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 
 ### Assembly
 
-È stato detto in precedenza che la funzione che si occupa di **chiamare la funzione corretta in base all’ID del messaggio ricevuto** è `myipc_server`. Tuttavia, di solito non si hanno a disposizione i simboli del binario (nessun nome delle funzioni), quindi è utile **vedere come appare una volta decompilata**, dato che sarà sempre molto simile (il codice di questa funzione è indipendente dalle funzioni esposte):
+In precedenza è stato detto che la funzione che si occupa di **chiamare la funzione corretta in base all'ID del messaggio ricevuto** è `myipc_server`. Tuttavia, di solito non si dispone dei simboli del binario (ovvero dei nomi delle funzioni), quindi è utile **verificare come appare decompilata** , perché sarà sempre molto simile (il codice di questa funzione è indipendente dalle funzioni esposte):
 
 {{#tabs}}
 {{#tab name="myipc_server decompiled 1"}}
@@ -309,7 +309,7 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 {{#endtab}}
 
 {{#tab name="myipc_server decompiled 2"}}
-Questa è la stessa funzione decompilata con una versione gratuita diversa di Hopper:
+Questa è la stessa funzione decompilata in una versione gratuita diversa di Hopper:
 
 <pre class="language-c"><code class="lang-c">int _myipc_server(int arg0, int arg1) {
     r31 = r31 - 0x40;
@@ -385,19 +385,19 @@ Questa è la stessa funzione decompilata con una versione gratuita diversa di Ho
 {{#endtab}}
 {{#endtabs}}
 
-In realtà, se si raggiunge la funzione **`0x100004000`**, si trova l’array di struct **`routine_descriptor`**. Il primo elemento della struct è l’**indirizzo** in cui è implementata la **funzione** e la **struct occupa 0x28 byte**; quindi, ogni 0x28 byte (partendo dal byte 0) si possono leggere 8 byte, che corrispondono all’**indirizzo della funzione** da chiamare:
+In realtà, se vai alla funzione **`0x100004000`** , troverai l’array di struct **`routine_descriptor`** . Il primo elemento della struct è l’**indirizzo** in cui è implementata la **funzione** , e la **struct occupa 0x28 byte**; quindi, ogni 0x28 byte (a partire dal byte 0), puoi ottenere 8 byte, che corrispondono all’**indirizzo della funzione** che verrà chiamata:
 
 <figure><img src="../../../../images/image (35).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../../../../images/image (36).png" alt=""><figcaption></figcaption></figure>
 
-Questi dati si possono estrarre [**usando questo script Hopper**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py).
+Questi dati possono essere estratti [**usando questo script di Hopper**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py).
 
-Per un workflow che semina e sottopone a fuzzing sequenze di messaggi MIG con stato, vedi [Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
+Per un flusso di lavoro che inizializza e sottopone a fuzzing sequenze di messaggi MIG con stato, consulta [Fuzzing stateful di Mach IPC](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
 
 ### Debug
 
-Il codice generato da MIG chiama anche `kernel_debug` per generare log sulle operazioni in entrata e in uscita. È possibile esaminarli usando **`trace`** o **`kdv`**: `kdv all | grep MIG`
+Anche il codice generato da MIG chiama `kernel_debug` per generare log sulle operazioni in entrata e in uscita. È possibile esaminarli usando **`trace`** o **`kdv`**: `kdv all | grep MIG`
 
 
 
@@ -405,6 +405,6 @@ Il codice generato da MIG chiama anche `kernel_debug` per generare log sulle ope
 
 - [1] [bootstrap_cmds — `migcom.tproj` (il compilatore MIG stesso)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (esempio di definizione di un sottosistema MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
-- [3] [XNU — `osfmk/mach/message.h` (struttura dell’header dei messaggi Mach)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
+- [3] [XNU — `osfmk/mach/message.h` (struttura dell’intestazione di un messaggio Mach)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
 - [4] [XNU — `osfmk/mach/task.defs` (definizione MIG del sottosistema task)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 {{#include ../../../../banners/hacktricks-training.md}}
