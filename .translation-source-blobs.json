@@ -52,6 +52,7 @@
     "src/binary-exploitation/libc-heap/unlink-attack.md": "80deecc85ef8132f9bb5c9da302ad6256ad6b61b",
     "src/binary-exploitation/libc-heap/virtualbox-slirp-nat-packet-heap-exploitation.md": "437bd717f83c683d389da3ba777d96efb63d061a",
     "src/binary-exploitation/linux-kernel-exploitation/af-alg-concurrent-writer-scatterlist-oob.md": "af458f0240719da06b373545102c8ef4ee60905d",
+    "src/binary-exploitation/linux-kernel-exploitation/af-unix-msg-oob-uaf-skb-primitives.md": "4302b80738982598e2c25900dd6206c11b23b023",
     "src/binary-exploitation/linux-kernel-exploitation/android-binder-transaction-cleanup-uaf.md": "c4bcd5ee7aaeb66a7228380cae1c39530b531a89",
     "src/binary-exploitation/linux-kernel-exploitation/android-kernel-selinux-bypass.md": "5e38aeb946d4c02fcb3cf0c3bdae943b0e9763e6",
     "src/binary-exploitation/linux-kernel-exploitation/arm64-static-linear-map-kaslr-bypass.md": "8e4f1e38c3f030103b08c0dad3ad477a0365afb2",
